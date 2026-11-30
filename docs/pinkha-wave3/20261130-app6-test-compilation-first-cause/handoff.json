@@ -1,0 +1,139 @@
+{
+  "schema": "pinkha-app6-test-compilation-original-handoff-v1",
+  "status": "SEALED_ORIGINAL_FAILURE_AND_COMPLETE_CAUSE_NO_PRODUCT_ACCEPTANCE",
+  "repository": "davidpovarsky/anytype-swift",
+  "publicationPrefix": "docs/pinkha-wave3/20261130-app6-test-compilation-first-cause",
+  "run": 46360703055,
+  "job": 141654975028,
+  "sourceCommit": "c51d304a3a825fb3589350b7472f59c3cfbc5bc7",
+  "sourceIndex": {
+    "git": "30b5ed933421d0f05ef7f2e9b8b622492180444c",
+    "bytes": 13675,
+    "sha256": "809e0dd738b2c6595347411a6583c228fc66000b4944f3b912c92e6c88d595d1"
+  },
+  "payloadCount": 47,
+  "payloadBytes": 1176703,
+  "review": {
+    "path": "review.json",
+    "mode": "100644",
+    "type": "blob",
+    "git": "5d5a395d42d0598d5c788ef289ecd0f5937bf1c1",
+    "bytes": 10943,
+    "sha256": "abd648ec6ff345c654d40176212f1327124d4d6c8afe525777dbd73b51a6ef6d"
+  },
+  "actualFailure": {
+    "path": "originals/failure.json",
+    "mode": "100644",
+    "type": "blob",
+    "git": "e617b19233949e940f38f69202292a4d9ef269e7",
+    "bytes": 209358,
+    "sha256": "bfcb47438bb8f3f73b39c5eed081ccec10de38605f72bd925aea0090c91b1e40"
+  },
+  "actualAppResult": {
+    "path": "originals/commands/app/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "git": "c4b769724ad09dfd279c0c102756fa54016f5948",
+    "bytes": 2272,
+    "sha256": "b0f363beb86415fb1352cfe1a9c9f1356af69d7def2e612d62e56aff92e0afa0"
+  },
+  "completeCompilerContexts": {
+    "path": "intake/causal-contexts.original.json",
+    "mode": "100644",
+    "type": "blob",
+    "git": "9e243a82d0fa85e3acbcd40ff0d7d9cd4d606c3d",
+    "bytes": 110057,
+    "sha256": "fc4314ca3f3fcadd9f10b1bb7fe7fc4dd4c59b278f5687e5df55c9610919e35f"
+  },
+  "wholeLocalIntake": {
+    "path": "intake/receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "git": "0d7f3a33d7bddf48a02a9565c183c60bbc1db3b5",
+    "bytes": 1705,
+    "sha256": "43c81c52634e4a8d76451d3ed3ef1539806f2bb1b6208c145d7803c63e938c30"
+  },
+  "wholeMemberIndex": {
+    "path": "intake/app.zip-members.original.json",
+    "mode": "100644",
+    "type": "blob",
+    "git": "ac243ccb1b162c88616d60b792728f1ab530ab8f",
+    "bytes": 174658,
+    "sha256": "52aa6438a7c39049a8e43decd4a8f019ffb1eee42b062157947e636b6e3d6f17"
+  },
+  "sourceSnapshotJoin": {
+    "path": "intake/selected-originals-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "git": "c2751887b2767e41187554a80339ef5429f56ae0",
+    "bytes": 8748,
+    "sha256": "337ad20c0d2ea84a38e4fe89720a1b6dfc72187039faf9246196ce189d8c7922"
+  },
+  "causes": [
+    {
+      "path": "AnyTypeTests/Pinkha/HanlinOriginalMessageProjectionTests.swift",
+      "beforeGit": "3f25c83a91c0ced504ed94ba0fe18ea2fda892f7",
+      "method": "fullDisplayReceiptHistoryStillClosesTheSharedRunGate(app:)",
+      "diagnosticSourceLines": [
+        104,
+        105,
+        111,
+        115,
+        119
+      ],
+      "allOriginalObserveCalls": [
+        104,
+        105,
+        107,
+        111,
+        115,
+        119,
+        120
+      ],
+      "message": "cannot use mutating member on immutable value: '$0' is immutable"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift",
+      "beforeGit": "421aabecc0e1686ff62a1096b2c0b937c9b9ae81",
+      "method": "accountRuntimeAccount(_:)",
+      "diagnosticSourceLines": [
+        281
+      ],
+      "message": "type 'Anytype_Model_Account.Status' has no member 'active'"
+    }
+  ],
+  "archive": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/app6-original-custody/app.evidence.original.zip",
+    "bytes": 446535398,
+    "sha256": "bd4e9b79fae752f7139491dd7a8b746651a6574b1cabc53d07dacc1fe110994a",
+    "artifactID": 15350838912,
+    "connectorFileID": "file_00000000431c81f4adb51efd9afa0352",
+    "upstreamDownloads": 1,
+    "memberCount": 758,
+    "wholeMembersCRCAndSHA": true,
+    "libraryStatus": "Root reported successful Library custody from this existing exact file; Root retains persistent identity. Its metadata event is explicitly separated in selected-originals custody."
+  },
+  "wholeCompiler": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/app6-original-custody/app.compiler.original.log",
+    "archiveMember": "commands/app/original.log",
+    "bytes": 13840016,
+    "sha256": "cccf5c3cc7d7fb33a13a37312806d249e1672bfd26c6b5a073846c567ff09f30",
+    "lines": 65617,
+    "primaryErrors": 6,
+    "distinctFamilies": 2,
+    "warningsSeparate": true
+  },
+  "scope": {
+    "originalOverallStatus": "FAIL",
+    "appBuildForTestingExitCode": 65,
+    "all133FinalOwnedGroupsAbsent": true,
+    "newTests": 0,
+    "newCompilerOrGeneratorInvocations": 0,
+    "separateUIPhase": "NOT_REACHED",
+    "completeAppProduct": "NOT_QUALIFIED",
+    "sourceFixOwner": "Root",
+    "refsChanged": 0,
+    "sourceEditsByCustodian": 0
+  },
+  "remaining": "Root owns the exact preserving two-test source correction, any other independently reviewed product changes, and one successor activation."
+}

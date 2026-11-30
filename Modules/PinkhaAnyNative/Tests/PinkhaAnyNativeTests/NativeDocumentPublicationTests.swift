@@ -512,6 +512,7 @@ final class NativeDocumentPublicationTests: XCTestCase {
     }
 
     private func withDocument(expectedBuild: AnyEmbeddedBuild = nativePublicationExpectedBuild,
+        requiresStructuralDiscovery: Bool = false,
         _ body: @MainActor (NativePublicationFixture) async throws -> Void) async throws {
         XCTAssertEqual(AnyEmbeddedBuild.linked, expectedBuild)
         let directory = FileManager.default.temporaryDirectory
@@ -529,6 +530,12 @@ final class NativeDocumentPublicationTests: XCTestCase {
             let space = try await application.createSpace(name: "Disposable editor publication")
             spaceID = space
             let owner = try await application.connectSpace(id: space)
+            if requiresStructuralDiscovery {
+                guard owner.capabilities.structuralKeyboardQualified, owner.personalNavigation != nil else {
+                    XCTFail("This new structural boundary requires the actual qualified native capability and owner.")
+                    throw AnyNativeApplicationError.invalidConfiguration
+                }
+            }
             let operations = try AnyGuardedTorahOperationStore(client: owner.client, workspace: owner.workspace)
             let marker = try await AnyNoteBootstrap.install(client: owner.client, session: owner.session)
             try await owner.session.perform { lease in
@@ -553,7 +560,8 @@ final class NativeDocumentPublicationTests: XCTestCase {
             let model = try AnyDocumentPresentation(client: owner.client, session: owner.session,
                 objects: owner.objects, blocks: owner.blocks, capabilities: owner.capabilities,
                 operations: operations, noteMarker: marker, objectID: objectID, lifetime: lifetime,
-                recovery: AnyNativeLibraryRecovery(workspace: owner.workspace))
+                recovery: AnyNativeLibraryRecovery(workspace: owner.workspace),
+                personalNavigation: requiresStructuralDiscovery ? owner.personalNavigation : nil)
             let gate = NativePublicationReadGate()
             model.editorReadOperation = { purpose, documents, objectID, lease in
                 try await gate.read(purpose, documents: documents, objectID: objectID, lease: lease)
@@ -968,6 +976,76 @@ extension NativeDocumentPublicationTests {
                     trigger: "one original consumeMiniAppsResults call with two pending results")
             }
         }
+    }
+
+    /// The future structural-qualified native product is required explicitly.
+    /// This exercises the real mounted MiniApps mutation owner and native CAS
+    /// boundary; it does not claim companion execution or structural editing.
+    func testMountedMiniAppsMutationRefusesAfterStructuralDiscoveryStarts() async throws {
+        executionTimeAllowance = 300
+        continueAfterFailure = false
+        try requireMountedMiniAppsInputs()
+        try await withDocument(expectedBuild: .pinkhaUnifiedV1, requiresStructuralDiscovery: true) { fixture in
+            try await withMountedMiniAppsEditor(fixture) { _ in
+                let model = fixture.model
+                XCTAssertTrue(model.canMountStructuralSurface)
+                XCTAssertFalse(model.blocksLegacyStructuralAccess)
+                let before = try await fixture.read()
+                let held = await fixture.gate.arm(.mutationReadback)
+                let outcome = MiniAppsStructuralRevocationOutcome()
+                let documents = model.documents, objectID = model.objectID, blockID = fixture.blockID
+                let gate = fixture.gate
+                let mutation = fixture.start {
+                    do {
+                        try await model.performMiniAppsMutation { lease, authorize in
+                            // The existing bounded gate delays only delivery of
+                            // an actual native read, before the next real write.
+                            let current = try await gate.read(.mutationReadback,
+                                documents: documents, objectID: objectID, lease: lease)
+                            try await authorize()
+                            let edit = try documents.prepareTextEdit(current, blockID: blockID,
+                                inlineMarkdown: "Must remain unapplied after structural discovery")
+                            let receipt = try await documents.apply(edit, lease: lease, authorize: authorize)
+                            guard receipt.readback == .verifiedCurrent else { throw AnyHostError.writeUncertain }
+                            let readback = try await documents.read(objectID: objectID, lease: lease)
+                            return ((), readback, receipt.undo)
+                        }
+                        outcome.completed = true
+                    } catch AnyHostError.changedDocument {
+                        outcome.refused = true
+                    } catch {
+                        outcome.failure = String(describing: error)
+                    }
+                }
+                try await gate.waitUntilCaptured(held)
+                XCTAssertTrue(model.isApplyingMiniApps)
+                // This is the same action as the document's ordinary Refresh.
+                // Discovery refuses the in-flight mutation but must also revoke
+                // that mutation's subsequent dispatch/publication authority.
+                await model.retryObservation()
+                XCTAssertTrue(model.blocksLegacyStructuralAccess)
+                XCTAssertFalse(model.canMutate)
+                await gate.release(held)
+                await mutation.value
+                XCTAssertTrue(outcome.refused)
+                XCTAssertFalse(outcome.completed)
+                XCTAssertNil(outcome.failure)
+                XCTAssertFalse(model.isApplyingMiniApps)
+                let after = try await fixture.read()
+                XCTAssertEqual(after.nativeVersion, before.nativeVersion)
+                XCTAssertEqual(after.snapshot, before.snapshot)
+                XCTAssertEqual(model.read?.snapshot, before.snapshot)
+                XCTAssertEqual(model.workspace, fixture.owner.workspace)
+                XCTAssertTrue(model.blocksLegacyStructuralAccess)
+            }
+        }
+    }
+
+    @MainActor
+    private final class MiniAppsStructuralRevocationOutcome {
+        var completed = false
+        var refused = false
+        var failure: String?
     }
 
     private struct MountedMiniAppsPair {

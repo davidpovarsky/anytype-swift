@@ -1682,7 +1682,8 @@ extension AnyDocumentPresentation {
 
     private func requireMiniAppsMutation(_ mutation: UUID, owner: UUID) throws {
         try requireMounted(owner)
-        guard ownsNativeMutation(mutation, owner: owner), isApplyingMiniApps,
+        guard !blocksLegacyStructuralAccess,
+              ownsNativeMutation(mutation, owner: owner), isApplyingMiniApps,
               canWrite, !requiresDraftReview, !isComposing, drafts.isEmpty else {
             throw AnyHostError.changedDocument
         }

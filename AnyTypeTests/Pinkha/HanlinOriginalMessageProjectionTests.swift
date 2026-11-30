@@ -101,23 +101,30 @@ struct HanlinOriginalMessageProjectionTests {
         let identity = try session(app: app)
         var state = PinkhaHanlinReceiptPresentationState(session: identity)
         let first = try result(session: identity, effect: .confirmedNoEffect)
-        #expect(state.observe(first))
-        #expect(!state.observe(first))
+        let observedFirst = state.observe(first)
+        #expect(observedFirst)
+        let observedDuplicateFirst = state.observe(first)
+        #expect(!observedDuplicateFirst)
         for _ in 1..<PinkhaHanlinReceiptPresentationState.maximumDisplayReceipts {
-            #expect(state.observe(try result(session: identity, effect: .confirmedNoEffect)))
+            let observed = state.observe(try result(session: identity, effect: .confirmedNoEffect))
+            #expect(observed)
         }
         #expect(state.displayReceiptCount == 256 && state.permitsNewRun)
         let foreign = try result(session: session(app: app, account: "other-account"), effect: .uncertain)
-        #expect(!state.observe(foreign))
+        let observedForeign = state.observe(foreign)
+        #expect(!observedForeign)
         #expect(state.permitsNewRun)
 
         let uncertain = try result(session: identity, effect: .uncertain)
-        #expect(!state.observe(uncertain)) // Display remains bounded.
+        let observedUncertain = state.observe(uncertain)
+        #expect(!observedUncertain) // Display remains bounded.
         #expect(state.displayReceiptCount == 256)
         // Send, Retry and Continue all use this exact shared presentation gate.
         #expect(state.requiresReconciliation && !state.permitsNewRun)
-        #expect(!state.observe(uncertain))
-        #expect(!state.observe(try result(session: identity, effect: .confirmedCommitted)))
+        let observedDuplicateUncertain = state.observe(uncertain)
+        #expect(!observedDuplicateUncertain)
+        let observedCommitted = state.observe(try result(session: identity, effect: .confirmedCommitted))
+        #expect(!observedCommitted)
         #expect(state.displayReceiptCount == 256 && !state.permitsNewRun)
     }
 

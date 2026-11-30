@@ -278,7 +278,7 @@ private func accountRuntimeFailed<Value>(_ result: Result<Value, any Error>) -> 
 private func accountRuntimeAccount(_ id: String) throws -> AccountData {
     var original = Anytype_Model_Account()
     original.id = id
-    original.status = .active
+    original.status.statusType = .active
     original.info.accountSpaceID = "component-space"
     original.info.spaceViewID = "component-view"
     original.info.techSpaceID = "component-tech-space"

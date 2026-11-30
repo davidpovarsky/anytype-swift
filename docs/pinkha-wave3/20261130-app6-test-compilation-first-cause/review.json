@@ -1,0 +1,272 @@
+{
+  "schema": "pinkha-app6-complete-compiler-first-cause-v1",
+  "status": "PASS_WHOLE_ORIGINAL_FAILURE_QUALIFICATION_NO_PRODUCT_ACCEPTANCE",
+  "repository": "davidpovarsky/anytype-swift",
+  "run": 46360703055,
+  "attempt": 1,
+  "job": 141654975028,
+  "sourceCommit": "c51d304a3a825fb3589350b7472f59c3cfbc5bc7",
+  "sourceTree": "311e51e262c174bdeeb12e224f2d0f84b0d30828",
+  "artifact": [
+    {
+      "id": 15350838912,
+      "name": "pinkha-current-native-evidence-46360703055-1",
+      "size_in_bytes": 446535398,
+      "digest": "sha256:bd4e9b79fae752f7139491dd7a8b746651a6574b1cabc53d07dacc1fe110994a",
+      "expires_at": "2026-12-14T06:03:18Z",
+      "expired": false,
+      "workflow_run": {
+        "id": 46360703055,
+        "head_sha": "c51d304a3a825fb3589350b7472f59c3cfbc5bc7"
+      },
+      "metadataOrigin": "Root original primary metadata plus same-run original job upload log"
+    }
+  ],
+  "actualCommand": {
+    "admissionFreeBytes": 39547031552,
+    "argv": [
+      "xcodebuild",
+      "build-for-testing",
+      "-project",
+      "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj",
+      "-scheme",
+      "Anytype",
+      "-configuration",
+      "Debug-Anytype",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-derivedDataPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46360703055-1/app-derived",
+      "-clonedSourcePackagesDirPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46360703055-1/app-derived/SourcePackages",
+      "-resultBundlePath",
+      "/Users/runner/work/_temp/pinkha-current-native-46360703055-1/evidence/App.xcresult",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-disableAutomaticPackageResolution",
+      "-jobs",
+      "2",
+      "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+      "ENABLE_TESTABILITY=YES",
+      "ONLY_ACTIVE_ARCH=YES",
+      "ARCHS=arm64",
+      "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGNING_REQUIRED=YES",
+      "PROVISIONING_PROFILE_SPECIFIER="
+    ],
+    "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+    "environment": {
+      "DEVELOPER_DIR": "/Applications/Xcode_27.app/Contents/Developer",
+      "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+      "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+    },
+    "name": "app",
+    "overallRemainingSecondsAtAdmission": 19730.890889125,
+    "pgid": 34446,
+    "phaseAllowanceBytes": 21474836480,
+    "pid": 34446,
+    "sourceCommit": "c51d304a3a825fb3589350b7472f59c3cfbc5bc7",
+    "startedAt": 1796017682.718434,
+    "timeoutSeconds": 7200
+  },
+  "actualResult": {
+    "admissionFreeBytes": 39547031552,
+    "argv": [
+      "xcodebuild",
+      "build-for-testing",
+      "-project",
+      "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj",
+      "-scheme",
+      "Anytype",
+      "-configuration",
+      "Debug-Anytype",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-derivedDataPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46360703055-1/app-derived",
+      "-clonedSourcePackagesDirPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46360703055-1/app-derived/SourcePackages",
+      "-resultBundlePath",
+      "/Users/runner/work/_temp/pinkha-current-native-46360703055-1/evidence/App.xcresult",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-disableAutomaticPackageResolution",
+      "-jobs",
+      "2",
+      "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+      "ENABLE_TESTABILITY=YES",
+      "ONLY_ACTIVE_ARCH=YES",
+      "ARCHS=arm64",
+      "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGNING_REQUIRED=YES",
+      "PROVISIONING_PROFILE_SPECIFIER="
+    ],
+    "cleanupErrors": [],
+    "controllerError": null,
+    "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+    "elapsedSeconds": 914.1497550419999,
+    "environment": {
+      "DEVELOPER_DIR": "/Applications/Xcode_27.app/Contents/Developer",
+      "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+      "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+    },
+    "exitCode": 65,
+    "finishedAt": 1796018596.976404,
+    "freeBytesAfter": 32268025856,
+    "logBytes": 13840016,
+    "logSHA256": "cccf5c3cc7d7fb33a13a37312806d249e1672bfd26c6b5a073846c567ff09f30",
+    "minimumFreeBytes": 32268120064,
+    "name": "app",
+    "overallRemainingSecondsAtAdmission": 19730.890889125,
+    "ownedGroupAbsent": true,
+    "pgid": 34446,
+    "phaseAllowanceBytes": 21474836480,
+    "pid": 34446,
+    "processExitReceiptSHA256": "df4c431929acf35a4b65f78e88bb0ac2e1edf9b2c10ad89dcbca922373165aaf",
+    "sourceCommit": "c51d304a3a825fb3589350b7472f59c3cfbc5bc7",
+    "startedAt": 1796017682.718434,
+    "status": "FAIL",
+    "stopReason": null,
+    "termination": [],
+    "timeoutSeconds": 7200
+  },
+  "causalSources": [
+    {
+      "path": "AnyTypeTests/Pinkha/HanlinOriginalMessageProjectionTests.swift",
+      "compilerSpelling": "AnytypeTests/Pinkha/HanlinOriginalMessageProjectionTests.swift",
+      "git": "3f25c83a91c0ced504ed94ba0fe18ea2fda892f7",
+      "bytes": 8202,
+      "sha256": "58859eca620a99b68f2db62b7532f903a542cf0703f691549f410288ec1d777f",
+      "mode": "100644"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift",
+      "compilerSpelling": "AnytypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift",
+      "git": "421aabecc0e1686ff62a1096b2c0b937c9b9ae81",
+      "bytes": 32653,
+      "sha256": "3156332458bcccccbac05404db172db49d992a163b4531543aa2577d2d5a695e",
+      "mode": "100644"
+    }
+  ],
+  "diagnostics": [
+    {
+      "family": "Swift Testing macro mutating receiver",
+      "path": "AnyTypeTests/Pinkha/HanlinOriginalMessageProjectionTests.swift",
+      "method": "fullDisplayReceiptHistoryStillClosesTheSharedRunGate(app:)",
+      "parameters": [
+        "anytype",
+        "anytype-any"
+      ],
+      "sourceDiagnosticLines": [
+        104,
+        105,
+        111,
+        115,
+        119
+      ],
+      "compilerDiagnosticLines": [
+        64222,
+        64237,
+        64252,
+        64267,
+        64282
+      ],
+      "text": "cannot use mutating member on immutable value: '$0' is immutable",
+      "allObserveCalls": [
+        104,
+        105,
+        107,
+        111,
+        115,
+        119,
+        120
+      ],
+      "note": "Five printed errors. Seven source observe calls; 107 and 120 have no printed error. Preserving a repair requires exactly one call in the original order, including the loop and throwing argument construction."
+    },
+    {
+      "family": "Fixture does not match generated Account.Status shape",
+      "path": "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift",
+      "method": "accountRuntimeAccount(_:)",
+      "sourceDiagnosticLines": [
+        281
+      ],
+      "compilerDiagnosticLines": [
+        64398
+      ],
+      "text": "type 'Anytype_Model_Account.Status' has no member 'active'",
+      "expression": "original.status = .active",
+      "note": "Private fixture helper, not a production API. Root independently joins the actual generated statusType API and owns the correction."
+    }
+  ],
+  "errorClassification": {
+    "compilerLines": 65617,
+    "primaryGenuineErrors": 6,
+    "distinctFamilies": 2,
+    "diagnosticEchoes": 6,
+    "allTwentyNineErrorTokenOccurrencesReviewed": true,
+    "otherErrorTokenOccurrences": "Source excerpts mentioning Error/error parameters; retained candidateErrorLines and full log, not additional compiler diagnostics.",
+    "firstQualifierLimitation": "The original anchored-path genuineCompilerDiagnostics field contains only the account error. Its candidateErrorLines preserve all five macro errors; the whole context review classifies them explicitly without rewriting the qualifier.",
+    "warnings": {
+      "canonicalBytes": 322406,
+      "distinctCount": 1146,
+      "retainedWholeInOriginalCompilerLog": true,
+      "sha256": "2a1fb7f61d2cbf2dd68840d47cfac7771d3799ed6c16696bd5d09f9b95293c82"
+    },
+    "warningOccurrences": 1621
+  },
+  "commandLedger": {
+    "count": 133,
+    "allFinalOwnedGroupsAbsent": true,
+    "allTerminationEmpty": true,
+    "allCleanupErrorsEmpty": true,
+    "nonzero": [
+      {
+        "cleanupErrors": [],
+        "exitCode": 65,
+        "finalOwnedGroupAbsent": true,
+        "ownedGroupAbsent": true,
+        "path": "commands/app/result.json",
+        "pgid": 34446,
+        "status": "FAIL",
+        "stopReason": null,
+        "termination": []
+      }
+    ]
+  },
+  "progress": {
+    "previousProtobufMessagesIntegration": "Real framework CodeSign/Touch recorded at31586/31597; no repeated conformance error.",
+    "previousHanlinCopyFix": "Actual MessageView SwiftCompile43117 and PinkhaHanlinUI product Touch60256; no repeated optional-closure error.",
+    "mainExecutable": "Main __preview.dylib/Anytype.debug.dylib/Anytype Ld commands at60385/60389/61019 and subsequent embedding. No complete main product/whole-build acceptance claimed.",
+    "failingTarget": "AnytypeTests",
+    "appBuildForTesting": "FAIL65",
+    "separateUICompilerPhase": "NOT_REACHED",
+    "testsExecuted": false,
+    "shippingNativeRebuilds": 0,
+    "newCompilerOrGeneratorInvocations": 0
+  },
+  "custody": {
+    "archivePath": "/workspace/scratch/ae335eba85e3/apple_release/app6-original-custody/app.evidence.original.zip",
+    "archiveBytes": 446535398,
+    "archiveSHA256": "bd4e9b79fae752f7139491dd7a8b746651a6574b1cabc53d07dacc1fe110994a",
+    "memberCount": 758,
+    "expandedBytes": 484316445,
+    "wholeArchiveAndEveryMemberVerified": true,
+    "compilerPath": "/workspace/scratch/ae335eba85e3/apple_release/app6-original-custody/app.compiler.original.log",
+    "compilerBytes": 13840016,
+    "compilerSHA256": "cccf5c3cc7d7fb33a13a37312806d249e1672bfd26c6b5a073846c567ff09f30",
+    "upstreamArtifactDownloads": 1,
+    "localConnectorReads": 1,
+    "initialMacRefusalPreserved": true,
+    "localPlatform": "Linux UID/GID1000; distinct from Mac501/20",
+    "originalIntakeFloorsUnchanged": true,
+    "libraryCustody": "Root owns a separate byte-identical Library publication from the existing local ZIP; any helper xattr change is a separate metadata event, not source mutation or a replacement of the original intake proof."
+  },
+  "sourceRepairOwner": "Root; no test/production source edits made by this packet",
+  "limits": [
+    "No tests executed by intake.",
+    "No complete App/UI product, runtime, device, signing or Release acceptance.",
+    "Actual native and Swift input original receipts remain their own execution identities."
+  ]
+}

@@ -107,6 +107,7 @@ final class AnyNativeAttachmentsPresentation: Identifiable {
     let document: AnyDocumentPresentation
     let owner: UUID
     var files: [AnyNativeAttachment] = []
+    private(set) var hasLoaded = false
     var preview: AnyNativeAttachmentPreview?
     var error: String?
     var busy = false
@@ -152,6 +153,7 @@ final class AnyNativeAttachmentsPresentation: Identifiable {
             }
             try requireActive()
             files = result.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            hasLoaded = true
             error = nil
         } catch {
             if active {
@@ -333,6 +335,7 @@ final class AnyNativeAttachmentsPresentation: Identifiable {
 
     private func discardVisibleFiles() {
         files = []
+        hasLoaded = false
         preview = nil
         storageStatuses = [:]
         storageNotice = nil
@@ -705,7 +708,7 @@ struct AnyNativeAttachmentsView: View {
                     Text(notice).font(.footnote).foregroundStyle(.secondary)
                         .accessibilityIdentifier("any-native-file-retry-notice")
                 }
-                if model.busy { ProgressView() }
+                if model.busy || (!model.hasLoaded && model.error == nil) { ProgressView() }
                 if let notice = model.uploadNotice {
                     Section {
                         Text(notice).font(.footnote).foregroundStyle(.secondary)
@@ -722,8 +725,9 @@ struct AnyNativeAttachmentsView: View {
                         }
                     }
                 }
-                if !model.busy && model.files.isEmpty && model.error == nil {
+                if model.hasLoaded && !model.busy && model.files.isEmpty && model.error == nil {
                     Text(AnyUIErrorText.text("אין קבצים מצורפים במסמך.", "This document has no attachments."))
+                        .accessibilityIdentifier("any-native-attachments-empty")
                 }
                 ForEach(model.files) { file in
                     VStack(alignment: .leading, spacing: 8) {

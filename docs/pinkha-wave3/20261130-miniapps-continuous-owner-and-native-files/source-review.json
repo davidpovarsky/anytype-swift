@@ -1,0 +1,311 @@
+{
+  "schema": "pinkha-miniapps-file-and-structural-product-review-v1",
+  "baseCommit": "c51d304a3a825fb3589350b7472f59c3cfbc5bc7",
+  "baseTree": "311e51e262c174bdeeb12e224f2d0f84b0d30828",
+  "status": "SOURCE_CANDIDATE_NOT_COMPILED_OR_EXECUTED",
+  "scope": {
+    "shippingFiles": 3,
+    "existingTestFiles": 2,
+    "newNativeMethods": 1,
+    "newPairedUIMethods": 1,
+    "newProtocol": 0,
+    "newRuntimeCapabilities": 0,
+    "newAppTargets": 0,
+    "refChanges": 0,
+    "hostInvocations": 0
+  },
+  "findings": [
+    {
+      "id": "continuous-miniapps-legacy-authority",
+      "existing": "AnyDocumentPresentation.canMutate checks blocksLegacyStructuralAccess at entry. retryObservation clears structuralCheckedOwner; load invokes checkStructuralDocument before its saving guard. checkStructuralDocument sets structuralChecking/structuralDiscoveryBlocked before requireStructuralOwner refuses isApplyingMiniApps. requireMiniAppsMutation did not recheck that new block, permitting later authorization/publication after the await.",
+      "change": "Require !blocksLegacyStructuralAccess at every MiniApps native dispatch/postflight authority check. Also recheck immediately before the actual SDK ACK after the awaited mutation returns. No await separates that final check from ACK.",
+      "result": "If structural discovery starts while native work awaits, future dispatch/publication and ACK refuse. Already committed native data/receipt is not discarded; the result stays pending and original completed-journal recovery avoids duplicate commits.",
+      "nativeGate": "No structuralKeyboardQualified capability is synthesized or enabled. The added regression requires a genuine future qualified native capability and personal-navigation owner; current49d is explicitly ineligible."
+    },
+    {
+      "id": "native-file-empty-state",
+      "existing": "AnyNativeAttachmentsPresentation starts with files=[] and busy=false; the view could display the empty collection before the first native list read completed.",
+      "change": "Add hasLoaded=false, set true only after actual owner-authorized list completion and successful final requireActive, clear it with discarded visible files. Show initial progress and gate the existing empty text on hasLoaded; expose a specific empty-state AX identifier.",
+      "result": "A displayed empty list now means the native list read completed for the current owner. No files API, remote metadata, commit, retry, deletion or durability policy changes."
+    },
+    {
+      "id": "any-file-workshop-coverage",
+      "existing": "The original full FileWorkshop journey covered Heart. Any already supports explicit single-attachment download through AnyNativeAttachments.open, bracketed metadata/lease checks, private copy, original SDK import, captured document context and prepared native file commit/readback. That full Any roundtrip lacked its own real paired UI method.",
+      "change": "Add one real Any FileWorkshop method using existing UI and production APIs. Create A/B accounts/Spaces/documents through normal UI; verify UTF-8 warm file save; select the original native attachment row, edit it, switch to the foreign account/Heart and terminate the source; return through the actual companion button. Require explicit authentication/Space reopening, a pending unacknowledged result under B with no A journal, then automatic exact-document route under A and real journal/ACK. Read both native files again by their actual attachment rows, cancel edited outputs, replay callbacks across engines, cold-reopen and verify both original native byte payloads/file IDs plus unchanged B context/empty attachment collection.",
+      "result": "The test records actual bridge records and original native receipt JSON rather than writing them. It neither silently exports every attachment nor claims a general two-engine UI matrix.",
+      "independentFixture": "The new case checks only originalText in the Heart fixture; it does not depend on prior TextStudio returns or simulate them. All existing five UI cases keep their original three-text checks."
+    }
+  ],
+  "preservation": {
+    "originalUICases": {
+      "count": 5,
+      "wholeBodies": "EXACT_ORIGINAL; new method/helpers are one additive source span",
+      "selectors": [
+        "func testNativeEditorPickerTextStudioReturnAndColdReopen",
+        "func testDuplicateCallbackDoesNotInsertAgain",
+        "func testNativeFilesRoundTripColdReopenCancelAndReplay",
+        "func testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+        "func testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen"
+      ]
+    },
+    "originalNativeCases": {
+      "count": 14,
+      "wholeBodies": "EXACT_ORIGINAL; only shared fixture signature/conditional gate/optional original owner argument gain opt-in behavior",
+      "selectors": [
+        "func testAcknowledgedNativeEditsRetireOlderReadsAndKeepUndo",
+        "func testStaleReadFailureAndDeferCannotReplaceNewOwnerState",
+        "func testTypingAndCompositionBackToBaseDuringNativeSaveRetainNewRevision",
+        "func testSemanticAnchorCancelCaptureEditsResolveAndUndoUseRealNativeStore",
+        "func testSemanticAnchorStaleIntentAndRetiredReadbackCannotWriteOrPublishAgain",
+        "func testSemanticSourceLinksPersistCanonicalIdentityAndRejectMissingOrForeignTargets",
+        "func testNativeBinRestoresExactObjectAndBodyAndRejectsRetiredPresentation",
+        "func testMiniAppsNativeReplacementPreservesFormattingAndAcknowledgesAfterReadback",
+        "func testMiniAppsNativeReturnPreservesNewerContentAndCreatesOneDurableResultBlock",
+        "func testMiniAppsNativeFileReturnReadsExactStoredBytesBeforeAcknowledging",
+        "func testRetiredMiniAppsDocumentCannotWriteOrAcknowledgeItsNativeReturn",
+        "func testIssuedMiniAppsNativeMutationDoesNotAppendAfterLaterUserEdit",
+        "func testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+        "func testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults"
+      ]
+    },
+    "fixtureDefault": "requiresStructuralDiscovery=false preserves every existing fixture call and its original nil personalNavigation argument. New structural case requires actual qualified capability; no skip or test-only capability setter.",
+    "controls": "Existing Mini8, original file/isolation verifiers, process owner, timeout/resource contracts, App source pins and active manifests remain unchanged.",
+    "nativeSDK": "No change to native products/49d, Hanlin SDK source/import pins, FileWorkshop archive/source, existing bridge interfaces, account selection, engine selector, CAS/ACL/session lease, prepared commit or result journal schema.",
+    "retention": "All five current beforeimages and complete restoring operations remain in the packet. Root’s later 1c248 central additions are reported product-neutral; candidate binds the observed c51d beforeimages."
+  },
+  "methodCensus": {
+    "uiOriginalMethods": [
+      "func testNativeEditorPickerTextStudioReturnAndColdReopen",
+      "func testDuplicateCallbackDoesNotInsertAgain",
+      "func testNativeFilesRoundTripColdReopenCancelAndReplay",
+      "func testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+      "func testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen"
+    ],
+    "uiSelectedMethods": [
+      "func testNativeEditorPickerTextStudioReturnAndColdReopen",
+      "func testDuplicateCallbackDoesNotInsertAgain",
+      "func testNativeFilesRoundTripColdReopenCancelAndReplay",
+      "func testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+      "func testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+      "func testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles"
+    ],
+    "nativeOriginalMethods": [
+      "func testAcknowledgedNativeEditsRetireOlderReadsAndKeepUndo",
+      "func testStaleReadFailureAndDeferCannotReplaceNewOwnerState",
+      "func testTypingAndCompositionBackToBaseDuringNativeSaveRetainNewRevision",
+      "func testSemanticAnchorCancelCaptureEditsResolveAndUndoUseRealNativeStore",
+      "func testSemanticAnchorStaleIntentAndRetiredReadbackCannotWriteOrPublishAgain",
+      "func testSemanticSourceLinksPersistCanonicalIdentityAndRejectMissingOrForeignTargets",
+      "func testNativeBinRestoresExactObjectAndBodyAndRejectsRetiredPresentation",
+      "func testMiniAppsNativeReplacementPreservesFormattingAndAcknowledgesAfterReadback",
+      "func testMiniAppsNativeReturnPreservesNewerContentAndCreatesOneDurableResultBlock",
+      "func testMiniAppsNativeFileReturnReadsExactStoredBytesBeforeAcknowledging",
+      "func testRetiredMiniAppsDocumentCannotWriteOrAcknowledgeItsNativeReturn",
+      "func testIssuedMiniAppsNativeMutationDoesNotAppendAfterLaterUserEdit",
+      "func testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+      "func testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults"
+    ],
+    "nativeSelectedMethods": [
+      "func testAcknowledgedNativeEditsRetireOlderReadsAndKeepUndo",
+      "func testStaleReadFailureAndDeferCannotReplaceNewOwnerState",
+      "func testTypingAndCompositionBackToBaseDuringNativeSaveRetainNewRevision",
+      "func testSemanticAnchorCancelCaptureEditsResolveAndUndoUseRealNativeStore",
+      "func testSemanticAnchorStaleIntentAndRetiredReadbackCannotWriteOrPublishAgain",
+      "func testSemanticSourceLinksPersistCanonicalIdentityAndRejectMissingOrForeignTargets",
+      "func testNativeBinRestoresExactObjectAndBodyAndRejectsRetiredPresentation",
+      "func testMiniAppsNativeReplacementPreservesFormattingAndAcknowledgesAfterReadback",
+      "func testMiniAppsNativeReturnPreservesNewerContentAndCreatesOneDurableResultBlock",
+      "func testMiniAppsNativeFileReturnReadsExactStoredBytesBeforeAcknowledging",
+      "func testRetiredMiniAppsDocumentCannotWriteOrAcknowledgeItsNativeReturn",
+      "func testIssuedMiniAppsNativeMutationDoesNotAppendAfterLaterUserEdit",
+      "func testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+      "func testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+      "func testMountedMiniAppsMutationRefusesAfterStructuralDiscoveryStarts"
+    ],
+    "swiftCompile": "NOT_RUN",
+    "runtime": "NOT_RUN"
+  },
+  "sourceWitnesses": [
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsContext.swift",
+      "gitBlob": "db73c83a7e1a6a95f00e7db48cba865a9f89cda3",
+      "bytes": 8503,
+      "sha256": "a3bf37fce3eb2ab29e2a6345326f4f86cfd1f730d4e6a46ec75ed1ab2c07e6af",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+      "gitBlob": "a68acdf48c61a71f8bef855b686c2c3073b95dee",
+      "bytes": 18565,
+      "sha256": "9f7033655764f1a3251aeb911895026fa25ad08fcae848a34f5907d799fa46ce",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeDocumentView.swift",
+      "gitBlob": "544e335176d880ca7ee44b87979229fee8ea0ad8",
+      "bytes": 38967,
+      "sha256": "06122ae49eb8c3639a9eefb5e00992d6d9634ca0ada925e111dbad6728ae58e2",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsJournal.swift",
+      "gitBlob": "3955c14c183ee43cf12c52478bdca73bb248d561",
+      "bytes": 4282,
+      "sha256": "624e0fa4a7bc14b6fd255f57be469f0796bdd87373a6bc7f588f93a54a95f7ce",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyUIFoundationCapabilities.swift",
+      "gitBlob": "66d36ecdb8a66c48821efeb1fb8849e468d58390",
+      "bytes": 4580,
+      "sha256": "2ae5e65ac8fd4de7a05db8f3a85149ab95dac8dc32c98aeeb115c205b4ac629f",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryView.swift",
+      "gitBlob": "8a508ab9080e833bb32d90c0b7ff04e9af8c15ed",
+      "bytes": 37119,
+      "sha256": "313b6d17d06b5a282c3dca3112f37a0b936846139c3de7e0d2e1def7d65fbcae",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Sources/PinkhaAnyNative/AnyNativeApplication.swift",
+      "gitBlob": "87251644beb1bd01a73550cdf520d3808ee29945",
+      "bytes": 25643,
+      "sha256": "6a29358b6676909bff950f84d1f6a2c39c735729e225f93326c674cdce19d1b2",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift",
+      "gitBlob": "1d44782ca9d6d27f1d19f60e6b0b95558f1fa308",
+      "bytes": 37602,
+      "sha256": "f3e80202d5509e9529507bda731273186694ab24a2ac3c89d7b8c3489a6b292f",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsCoordinator.swift",
+      "gitBlob": "21f34173f16d957f4584f76970fd95af3bef7f9a",
+      "bytes": 25191,
+      "sha256": "39e741e5b6a387a048a018164a0cd084c6d35cebc9ff20f33eec7c6ad99951ac",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsContext.swift",
+      "gitBlob": "141ccdef7646d6c0f1ff61feefeabfc3609fb705",
+      "bytes": 17813,
+      "sha256": "82cbcc998393c683174a5a2ed2a961b9a66f4fbdbabdec9f2f5d1540deb8a42d",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "MiniApps/FileWorkshop/source/nativescript/app/bundle.mjs",
+      "gitBlob": "68c6cf8fc1d02ceab40f4bfb3fc2caef90a191db",
+      "bytes": 10557,
+      "sha256": "120977275cf7f28447fcfe422b8c3c26b604cda0bd7e5af67ca11f8550a8eeaf",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "MiniApps/FileWorkshop/source/script.json",
+      "gitBlob": "97d1266a7aba3ae3a1093ce2461886a3d1c94ea4",
+      "bytes": 709,
+      "sha256": "1646e3433362ee59bdd3993403ed4be82b83d62937d78ea7219540dac7f3ca5b",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "MiniApps/FileWorkshop/PACKAGE.json",
+      "gitBlob": "7c8e2f903f4e203edfdbee8e25792d81fc250407",
+      "bytes": 607,
+      "sha256": "05a3ac7c447614023402e911eeb8b896c5be6297610e46dbe0155c0768ddee97",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Tools/MiniApps/file_acceptance.py",
+      "gitBlob": "cd73c24ce0424b93f604629fb86fb161a46fa3bf",
+      "bytes": 9344,
+      "sha256": "56d5a19adb4ce7c2b945e8becab5808357dff9c12933f518e6a9c5e31af5e5e9",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Tools/MiniApps/isolation_acceptance.py",
+      "gitBlob": "d2839f25c80118eb470c2c5e3858d6daa159fed0",
+      "bytes": 9681,
+      "sha256": "72def94c96f36902439ccde96335a6bc4fa2bddb44615bf5ac84249cb2676015",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    },
+    {
+      "path": "Tools/MiniApps/selection.py",
+      "gitBlob": "ba7b5b59a145d5e6b5b6b2fc31732900cfea5f2b",
+      "bytes": 4172,
+      "sha256": "97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951",
+      "disposition": "UNCHANGED_PRIMARY_C51D"
+    }
+  ],
+  "moduleTreeFollowers": [
+    {
+      "prefix": "Modules/PinkhaAnyUI/",
+      "before": "206ce01db3923e92a1bad7c4a32d8e5b3d7d15ce",
+      "after": "9b0b5db238aea81886068c97e453fdb446476f68",
+      "physicalGitTreeCreated": false,
+      "totalLeaves": 76,
+      "changedLeaves": 3,
+      "unchangedLeaves": 73,
+      "changes": [
+        {
+          "path": "Sources/PinkhaAnyUI/AnyDocumentPresentation.swift",
+          "before": "c5d231166eb032e2fcaaa4e7404f0d926c7f45a8",
+          "after": "c4c304ed57b9f24846b109ca0bc4c16a09e5478a",
+          "bytes": 91635
+        },
+        {
+          "path": "Sources/PinkhaAnyUI/AnyNativeAttachments.swift",
+          "before": "0a8772af7f70fb22665ee4eac2e8470af5554f79",
+          "after": "4f8dfa654321870a1dbc40820a0bbd88d86562e2",
+          "bytes": 42488
+        },
+        {
+          "path": "Sources/PinkhaAnyUI/AnyMiniAppsResultApplier.swift",
+          "before": "c5f55cca1e9e36d2e13740f234cb5dc9f0b36809",
+          "after": "fcf055396abbe7d52ae1adabfb44c2e7e4b96ebc",
+          "bytes": 17332
+        }
+      ],
+      "forward": "EXACT_VIRTUAL_TREE",
+      "reverse": "EXACT_PRIMARY_BEFORE_TREE"
+    },
+    {
+      "prefix": "Modules/PinkhaAnyNative/",
+      "before": "97dcd405b44646b4d4294f4167435d117dbbb657",
+      "after": "2cc340f9b6006fcd580d6c0a9a50b89ecf455c96",
+      "physicalGitTreeCreated": false,
+      "totalLeaves": 12,
+      "changedLeaves": 1,
+      "unchangedLeaves": 11,
+      "changes": [
+        {
+          "path": "Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+          "before": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+          "after": "fba042527f5146d00bf0c659aae4fd0e583fed08",
+          "bytes": 73876
+        }
+      ],
+      "forward": "EXACT_VIRTUAL_TREE",
+      "reverse": "EXACT_PRIMARY_BEFORE_TREE"
+    }
+  ],
+  "verification": {
+    "wholeForwardReversePairs": 5,
+    "totalSplices": 12,
+    "primaryBeforeMembership": "Exact c51d tree/contents/blob reads",
+    "virtualModuleTrees": "Both original module trees independently rebuilt from complete primary leaf tables, candidate leaves substituted, reverse restored exact original trees",
+    "swiftCompile": "NOT_RUN",
+    "UIKit": "NOT_RUN",
+    "native": "NOT_RUN",
+    "companion": "NOT_RUN"
+  },
+  "risksAndGates": [
+    "New UIKit test and native test must compile with the actual shared App source; no current product is relabeled after these source changes.",
+    "The structural case requires an actually qualified structural-native capability. Current native49d keeps that flag false; it is not a current eligible selector.",
+    "The FileWorkshop case requires the unchanged original installable archive and a genuine qualified companion plus current App/UI products. It uses English UI, both UTF-8 English/Hebrew file payloads, and one exact device/appearance selection; other visual matrix dimensions remain separate.",
+    "The existing engine/account isolation method remains required and is preserved, not replaced by the new file method.",
+    "No test was executed for this proposal."
+  ]
+}

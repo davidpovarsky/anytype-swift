@@ -1,0 +1,69 @@
+{
+  "schema": "pinkha-app6-original-causal-reader-local-binding-v1",
+  "before": {
+    "gitBlob": "4cd2f2784ba0723bc822fe533dd85313b0283161",
+    "bytes": 9403,
+    "sha256": "2fe5bec80b78f136569ff9da195696a219d86cd8a0934d3e60705b9cc8da138f"
+  },
+  "after": {
+    "gitBlob": "166f0285a8410396116b6f48c710fca6920c85a9",
+    "bytes": 9911,
+    "sha256": "ed70309d634ca3da1bec870f50e198b2294f0ecf6960c92ffcf3b9ec97a4c382"
+  },
+  "operations": [
+    {
+      "before": "S=json.loads(\"{\\\"root\\\":\\\"/Users/m1/builds/pinkha-current-app-run-46349827990-20261130-1\\\",\\\"archive\\\":{\\\"bytes\\\":446027128,\\\"mode\\\":384,\\\"path\\\":\\\"/Users/m1/builds/pinkha-current-app-run-46349827990-20261130-1/app.evidence.original.zip\\\",\\\"sha256\\\":\\\"a5a8ded33a7f16de3605a40c12abd55244533d728bfcc89aa4bf5c8b737089cf\\\"},\\\"index\\\":{\\\"name\\\":\\\"app.zip-members.original.json\\\",\\\"bytes\\\":174637,\\\"sha256\\\":\\\"400534f4abb906f1368acc65f395652ebe6299dac4a76e55e94f69f625d59090\\\"},\\\"rows\\\":[\\\"commands/app/command.json\\\",\\\"commands/app/process-exit.json\\\",\\\"commands/app/result.json\\\",\\\"current-sdk-materialization.json\\\",\\\"equatable-macro-approval-before-app.json\\\",\\\"main56-resolution-before-compiler.json\\\",\\\"native-original-identity.json\\\"],\\\"log\\\":\\\"commands/app/original.log\\\",\\\"failure\\\":\\\"failure.json\\\",\\\"admissionBytes\\\":2315255808,\\\"liveBytes\\\":2281701376,\\\"memoryBytes\\\":1073741824,\\\"maxSelectedBytes\\\":65536,\\\"maxLogBytes\\\":33554432,\\\"deadline\\\":40}\")",
+      "after": "S=json.loads(\"{\\\"root\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/app6-original-custody\\\",\\\"archive\\\":{\\\"bytes\\\":446535398,\\\"mode\\\":384,\\\"path\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/app6-original-custody/app.evidence.original.zip\\\",\\\"sha256\\\":\\\"bd4e9b79fae752f7139491dd7a8b746651a6574b1cabc53d07dacc1fe110994a\\\"},\\\"index\\\":{\\\"name\\\":\\\"app.zip-members.original.json\\\",\\\"bytes\\\":174658,\\\"sha256\\\":\\\"52aa6438a7c39049a8e43decd4a8f019ffb1eee42b062157947e636b6e3d6f17\\\"},\\\"rows\\\":[\\\"commands/app/command.json\\\",\\\"commands/app/process-exit.json\\\",\\\"commands/app/result.json\\\",\\\"current-sdk-materialization.json\\\",\\\"equatable-macro-approval-before-app.json\\\",\\\"main56-resolution-before-compiler.json\\\",\\\"native-original-identity.json\\\"],\\\"log\\\":\\\"commands/app/original.log\\\",\\\"failure\\\":\\\"failure.json\\\",\\\"admissionBytes\\\":2315255808,\\\"liveBytes\\\":2281701376,\\\"memoryBytes\\\":1073741824,\\\"maxSelectedBytes\\\":65536,\\\"maxLogBytes\\\":33554432,\\\"deadline\\\":40}\")"
+    },
+    {
+      "before": "def mac_memory():\n require(sys.platform==\"darwin\" and os.uname().machine==\"arm64\" and (os.geteuid(),os.getegid())==(501,20),\"exact existing Mac identity\")\n lib=ctypes.CDLL(\"/usr/lib/libSystem.B.dylib\")\n lib.mach_host_self.restype=ctypes.c_uint32\n lib.host_page_size.argtypes=[ctypes.c_uint32,ctypes.POINTER(ctypes.c_uint32)]\n lib.host_page_size.restype=ctypes.c_int\n lib.host_statistics.argtypes=[ctypes.c_uint32,ctypes.c_int,ctypes.POINTER(ctypes.c_uint32),ctypes.POINTER(ctypes.c_uint32)]\n lib.host_statistics.restype=ctypes.c_int\n host=lib.mach_host_self(); page=ctypes.c_uint32(); data=(ctypes.c_uint32*15)(); count=ctypes.c_uint32(15)\n require(lib.host_page_size(host,ctypes.byref(page))==0 and page.value in (4096,16384),\"original Mach page size\")\n require(lib.host_statistics(host,2,data,ctypes.byref(count))==0 and count.value>=12,\"original Mach VM counters\")\n free=int(data[0])*page.value; inactive=int(data[2])*page.value\n return {\"availableBytes\":free+inactive,\"freeBytes\":free,\"inactiveBytes\":inactive,\"pageBytes\":page.value,\"flavor\":2,\"counterCount\":count.value,\"method\":\"Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count\"}\n",
+      "after": "def local_memory():\n require(sys.platform==\"linux\" and (os.geteuid(),os.getegid())==(1000,1000),\"exact admitted local Linux identity\")\n values={}\n with open(\"/proc/meminfo\",\"r\",encoding=\"ascii\") as stream:\n  for line in stream:\n   key,colon,value=line.partition(\":\")\n   if key in (\"MemTotal\",\"MemAvailable\"):\n    words=value.split()\n    require(colon==\":\" and len(words)==2 and words[1]==\"kB\" and words[0].isdigit() and key not in values,\"original kernel memory grammar\")\n    values[key]=int(words[0])*1024\n require(set(values)=={\"MemTotal\",\"MemAvailable\"} and 0<values[\"MemAvailable\"]<=values[\"MemTotal\"],\"positive kernel memory availability\")\n return {\"availableBytes\":values[\"MemAvailable\"],\"totalBytes\":values[\"MemTotal\"],\"method\":\"Local Linux /proc/meminfo MemAvailable kB times1024; no cache or swap estimate\"}\n"
+    },
+    {
+      "before": "memory=mac_memory();v=os.statvfs(ROOT)",
+      "after": "memory=local_memory();v=os.statvfs(ROOT)"
+    },
+    {
+      "before": "fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)",
+      "after": "fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME)"
+    },
+    {
+      "before": "st.st_uid==501 and st.st_gid==20",
+      "after": "st.st_uid==1000 and st.st_gid==1000"
+    },
+    {
+      "before": "\"ownedGroupAbsent\":end.get(\"ownedGroupAbsent\"),",
+      "after": "\"ownedGroupAbsent\":end.get(\"ownedGroupAbsent\"),\"finalOwnedGroupAbsent\":result.get(\"ownedGroupAbsent\"),"
+    },
+    {
+      "before": "\"targetFilesCreated\":0}",
+      "after": "\"targetFilesCreated\":1}"
+    },
+    {
+      "before": "peakResidentBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)",
+      "after": "peakResidentBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024)"
+    },
+    {
+      "before": "print(encoded,flush=True)\n",
+      "after": "output=ROOT/\"causal-qualification.original.json\"\nfd=os.open(output,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\nwith os.fdopen(fd,\"wb\") as stream:stream.write((encoded+\"\\n\").encode())\nprint(json.dumps({\"qualification\":{\"path\":str(output),\"bytes\":len((encoded+\"\\n\").encode()),\"sha256\":hashlib.sha256((encoded+\"\\n\").encode()).hexdigest()},\"status\":out[\"status\"],\"appLog\":{k:out[\"appLog\"][k] for k in (\"original\",\"lineCount\",\"errorOccurrences\",\"candidateErrorLines\",\"genuineCompilerDiagnostics\",\"terminal\",\"moduleProgress\")},\"failures\":[r for r in out[\"commandClosures\"] if r[\"exitCode\"]!=0 or r.get(\"finalOwnedGroupAbsent\") is not True],\"elapsedSeconds\":out[\"elapsedSeconds\"],\"freeAfter\":out[\"freeAfter\"],\"allMetadataUnchanged\":out[\"allMetadataUnchanged\"]},sort_keys=True),flush=True)\n"
+    }
+  ],
+  "wholeForwardAndReverse": true,
+  "changes": [
+    "exact App6 archive/index/root",
+    "same reviewed Linux memory/UID binding",
+    "Linux owned-file O_NOATIME preserves original eleven metadata fields",
+    "retain both original early-exit and final-result group statuses",
+    "retain full bounded qualification JSON; no oversized provider response",
+    "Linux RSS conversion"
+  ],
+  "resources": {
+    "admissionBytes": 2315255808,
+    "liveBytes": 2281701376,
+    "memoryBytes": 1073741824,
+    "deadline": 40,
+    "maxLogBytes": 33554432,
+    "originalNumbersUnchanged": true
+  },
+  "noDownload": true
+}

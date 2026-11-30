@@ -632,6 +632,263 @@ final class MiniAppsNativeAcceptanceUITests: XCTestCase {
         source.terminate()
     }
 
+    /// Real File Workshop, native Any file commits/readback and explicit account
+    /// reopening. Attachments are selected through their existing row action;
+    /// this never exports every file implicitly or writes a native test fixture.
+    func testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles() async throws {
+        executionTimeAllowance = 1_500
+        let environment = ProcessInfo.processInfo.environment
+        let shared = URL(fileURLWithPath: try XCTUnwrap(environment["PINKHA_MINIAPPS_SHARED_BRIDGE"]))
+        let sourceData = URL(fileURLWithPath: try XCTUnwrap(environment["PINKHA_MINIAPPS_SOURCE_DATA"]))
+        let archive = URL(fileURLWithPath: try XCTUnwrap(environment["PINKHA_MINIAPPS_FILE_ARCHIVE"]))
+        XCTAssertEqual(fwDigest(try Data(contentsOf: archive)), environment["PINKHA_MINIAPPS_FILE_ARCHIVE_SHA256"])
+        let suffix = UUID().uuidString
+        let bSpace = "File foreign Space " + suffix, bTitle = "File foreign document " + suffix
+        let aSpace = "File owner Space " + suffix, aTitle = "File owner document " + suffix
+        let bText = "Foreign native text " + suffix, aText = "Original file context שלום " + suffix
+        let firstText = "First original file\nשלום 🙂\n" + suffix
+        let secondText = "Second edited file\nעברית and English\n" + suffix
+        let firstBytes = Data(firstText.utf8), secondBytes = Data(secondText.utf8)
+
+        companion.launch()
+        try fwInstall()
+        source.launch()
+        try openSource()
+        try await isolationSelectEngine("any")
+        let bBlock = try await isolationCreateAnyDocument(space: bSpace, title: bTitle, text: bText)
+        try await anyFilesOpen(expectedIDs: [])
+        try anyFilesClose()
+        let bBefore = try await isolationLaunch(shared, engine: "any", appID: "org.itorah.miniapps.fileworkshop")
+        let bScope = try isolationScope(bBefore.request, engine: "any")
+        XCTAssertEqual(bBefore.request.source.documentText, bText)
+        try fwPress("fileworkshop.cancel")
+        XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+        let bBeforeCancelled = try await fwAcknowledged(bBefore.request.id, shared)
+        XCTAssertEqual(bBeforeCancelled.result?.status, "cancelled")
+        try await isolationSignOutAny()
+
+        let aBlock = try await isolationCreateAnyDocument(space: aSpace, title: aTitle, text: aText)
+        let warm = try await isolationLaunch(shared, engine: "any", appID: "org.itorah.miniapps.fileworkshop")
+        let aScope = try isolationScope(warm.request, engine: "any")
+        XCTAssertNotEqual(aScope.account, bScope.account)
+        XCTAssertEqual(warm.request.source.documentText, aText)
+        XCTAssertTrue(warm.request.inputs.filter { $0.kind == "file" }.isEmpty)
+        let warmEditor = try await fwEditor()
+        XCTAssertEqual(warmEditor.value as? String, aText)
+        try await fwReplace(warmEditor, with: firstText)
+        try fwPress("fileworkshop.return")
+        XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+        try await isolationRequireEngine("any")
+        let warmSaved = try await fwAcknowledged(warm.request.id, shared)
+        XCTAssertEqual(warmSaved.result?.status, "success")
+        let warmItems = try XCTUnwrap(warmSaved.result).items
+        XCTAssertEqual(warmItems.count, 1)
+        XCTAssertEqual(try fwBytes(XCTUnwrap(warmItems.first), shared), firstBytes)
+        let first = try anyFileReceipt(warm.request, sourceData: sourceData, bytes: firstBytes)
+        _ = try await isolationAnyRows([aText], originalBlock: aBlock)
+
+        // This action reads the original native file through its real HTTP
+        // attachment API, brackets metadata and imports those exact bytes.
+        let cold = try await anyFileLaunch(shared, owner: warm.request, expectedIDs: [first.id],
+                                           selectedID: first.id, bytes: firstBytes)
+        try await fwReplace(try await fwEditor(), with: secondText)
+        source.activate()
+        try await isolationSignOutAny()
+        try await isolationOpenAny(account: bScope.account, space: bSpace, title: bTitle)
+        _ = try await isolationAnyRows([bText], originalBlock: bBlock)
+        try await isolationSelectEngine("heart")
+        try openSource()
+        try expectNativeText(keys: ["originalText"])
+        source.terminate()
+        XCTAssertTrue(source.wait(for: .notRunning, timeout: 20))
+        companion.activate()
+        try fwPress("fileworkshop.return")
+        // Only the actual companion button launches the terminated source.
+        XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+        try await isolationRequireEngine("any")
+        let coldJournal = try anyReturnJournalURL(cold.request, sourceData: sourceData)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: coldJournal.path))
+        let saved = source.buttons.matching(identifier: "any-native-saved-account")
+        XCTAssertTrue(saved.firstMatch.waitForExistence(timeout: 90))
+        XCTAssertFalse(source.descendants(matching: .any).matching(identifier: "any-native-editor-blocks").firstMatch.exists)
+        try await isolationRequireUnacknowledged(cold.request.id, shared)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: coldJournal.path))
+
+        // Required user interaction: deliberately open the other saved account.
+        // Its native document and attachment collection must stay unchanged.
+        try await isolationOpenAny(account: bScope.account, space: bSpace, title: bTitle)
+        _ = try await isolationAnyRows([bText], originalBlock: bBlock)
+        try await anyFilesOpen(expectedIDs: [])
+        try anyFilesClose()
+        try await isolationRequireUnacknowledged(cold.request.id, shared)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: coldJournal.path))
+        let foreignPending = try isolationPendingSnapshot(cold.request.id, shared, selectedAccount: bScope.account)
+        screenshot("miniapps-any-file-foreign-account-pending")
+
+        try await isolationSignOutAny()
+        let originalAccount = source.buttons.matching(identifier: "any-native-saved-account")
+            .matching(NSPredicate(format: "label CONTAINS %@", String(aScope.account.suffix(8))))
+        XCTAssertTrue(originalAccount.firstMatch.waitForExistence(timeout: 90))
+        XCTAssertEqual(originalAccount.count, 1)
+        try isolationTap(originalAccount.firstMatch)
+        try isolationTap(source.buttons[aSpace].firstMatch, timeout: 90)
+        // The retained callback must route its document without a document tap.
+        _ = try await isolationAnyRows([aText], originalBlock: aBlock)
+        let coldSaved = try await fwAcknowledged(cold.request.id, shared)
+        XCTAssertEqual(coldSaved.result?.status, "success")
+        let coldItems = try XCTUnwrap(coldSaved.result).items
+        XCTAssertEqual(coldItems.count, 1)
+        XCTAssertEqual(try fwBytes(XCTUnwrap(coldItems.first), shared), secondBytes)
+        let second = try anyFileReceipt(cold.request, sourceData: sourceData, bytes: secondBytes)
+        XCTAssertNotEqual(first.id, second.id)
+        let ids = Set([first.id, second.id])
+
+        var cancellations: [String] = []
+        for (id, bytes) in [(first.id, firstBytes), (second.id, secondBytes)] {
+            let probe = try await anyFileLaunch(shared, owner: warm.request, expectedIDs: ids,
+                                                selectedID: id, bytes: bytes)
+            try await fwReplace(try await fwEditor(), with: "Cancelled edits must not replace native file " + suffix)
+            try fwPress("fileworkshop.cancel")
+            XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+            let cancelled = try await fwAcknowledged(probe.request.id, shared)
+            XCTAssertEqual(cancelled.result?.status, "cancelled")
+            XCTAssertTrue(try XCTUnwrap(cancelled.result).items.isEmpty)
+            XCTAssertFalse(FileManager.default.fileExists(
+                atPath: try anyReturnJournalURL(probe.request, sourceData: sourceData).path))
+            cancellations.append(probe.request.id.uuidString.lowercased())
+        }
+        for original in [warm, cold] {
+            try await isolationSelectEngine("heart")
+            XCUIDevice.shared.system.open(try isolationCallback(original.request))
+            XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+            try await isolationRequireEngine("any")
+            _ = try await isolationAnyRows([aText], originalBlock: aBlock)
+            try await anyFilesOpen(expectedIDs: ids)
+            try anyFilesClose()
+        }
+        source.terminate()
+        XCTAssertTrue(source.wait(for: .notRunning, timeout: 20))
+        source.launch()
+        try await isolationSelectEngine("any")
+        try await isolationOpenAny(account: aScope.account, space: aSpace, title: aTitle)
+        // Both original files, not merely UI labels or bridge copies, are read
+        // again from the native store after cancel, replay and process reopen.
+        for (id, bytes) in [(first.id, firstBytes), (second.id, secondBytes)] {
+            let reopened = try await anyFileLaunch(shared, owner: warm.request, expectedIDs: ids,
+                                                   selectedID: id, bytes: bytes)
+            try fwPress("fileworkshop.cancel")
+            XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+            let reopenedCancelled = try await fwAcknowledged(reopened.request.id, shared)
+            XCTAssertEqual(reopenedCancelled.result?.status, "cancelled")
+            cancellations.append(reopened.request.id.uuidString.lowercased())
+        }
+        try await isolationSignOutAny()
+        try await isolationOpenAny(account: bScope.account, space: bSpace, title: bTitle)
+        try await anyFilesOpen(expectedIDs: [])
+        try anyFilesClose()
+        let bAfter = try await isolationLaunch(shared, engine: "any", appID: "org.itorah.miniapps.fileworkshop")
+        XCTAssertEqual(bAfter.request.source.documentID, bBefore.request.source.documentID)
+        XCTAssertEqual(bAfter.request.source.documentText, bBefore.request.source.documentText)
+        for key in ["anytype.accountID", "anytype.spaceID", "anytype.blocks", "anytype.nativeVersion"] {
+            XCTAssertEqual(bAfter.request.source.metadata[key], bBefore.request.source.metadata[key])
+        }
+        try fwPress("fileworkshop.cancel")
+        XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+        let bAfterCancelled = try await fwAcknowledged(bAfter.request.id, shared)
+        XCTAssertEqual(bAfterCancelled.result?.status, "cancelled")
+        try await isolationSignOutAny()
+        try await isolationSelectEngine("heart")
+        try openSource()
+        try expectNativeText(keys: ["originalText"])
+        let report: [String: Any] = [
+            "status": "REAL_ANY_FILE_WORKSHOP_UI_PASS",
+            "sourceSHA": try XCTUnwrap(fixture["sourceSHA"]), "runID": try XCTUnwrap(fixture["runID"]),
+            "warmRequestID": warm.request.id.uuidString.lowercased(),
+            "coldRequestID": cold.request.id.uuidString.lowercased(),
+            "nativeFileIDs": ids.sorted(), "firstSHA256": fwDigest(firstBytes),
+            "secondSHA256": fwDigest(secondBytes), "nativeReceipts": [first.original, second.original],
+            "foreignPending": foreignPending, "foreignReadRequestIDs": [bBefore, bAfter].map { $0.request.id.uuidString.lowercased() },
+            "cancelledRequests": cancellations, "replayedCallbacks": 2,
+            "manualOriginalAccountAndSpaceReopen": true, "actualColdCompanionReturn": true,
+            "syntheticRequests": 0, "syntheticResults": 0, "directNativeTestMutations": 0
+        ]
+        try JSONSerialization.data(withJSONObject: report, options: [.sortedKeys])
+            .write(to: shared.appendingPathComponent("miniapps-any-file-workshop-report.json"), options: .withoutOverwriting)
+        screenshot("miniapps-any-file-roundtrip-isolation-complete")
+        source.terminate()
+    }
+
+    private func anyFileReceipt(_ request: FWRequest, sourceData: URL, bytes: Data) throws
+        -> (id: String, original: [String: Any]) {
+        let original = try anyReturnReceipt(request, sourceData: sourceData)
+        let text = try XCTUnwrap(original["wholeOriginalJSON"] as? String)
+        let value = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any])
+        let files = try XCTUnwrap(value["files"] as? [String: [String: Any]])
+        XCTAssertEqual(files.count, 1)
+        let file = try XCTUnwrap(files["miniapps-result-0"])
+        let id = try XCTUnwrap(file["fileID"] as? String)
+        XCTAssertFalse(id.isEmpty)
+        XCTAssertEqual(file["bytes"] as? Int, bytes.count)
+        XCTAssertEqual(file["sha256"] as? String, fwDigest(bytes))
+        XCTAssertEqual(file["name"] as? String, "document.txt")
+        let plan = try XCTUnwrap(value["plan"] as? [String: Any])
+        XCTAssertEqual(UUID(uuidString: try XCTUnwrap(plan["requestID"] as? String)), request.id)
+        XCTAssertEqual((plan["insertedBlocks"] as? [String: String])?.count, 0)
+        return (id, original)
+    }
+
+    private func anyFilesOpen(expectedIDs: Set<String>) async throws {
+        try isolationTap(source.buttons["any-native-document-options"])
+        try isolationTap(source.buttons["any-native-attachments"])
+        XCTAssertTrue(source.navigationBars["Attachments"].firstMatch.waitForExistence(timeout: 60))
+        let rows = source.buttons.matching(NSPredicate(format:
+            "identifier BEGINSWITH %@ AND NOT (identifier BEGINSWITH %@)",
+            "any-native-attachment-", "any-native-attachment-miniapps-"))
+        let expected = Set(expectedIDs.map { "any-native-attachment-" + $0 })
+        if expected.isEmpty {
+            XCTAssertTrue(source.staticTexts["any-native-attachments-empty"].firstMatch.waitForExistence(timeout: 90),
+                "Only a completed native file-list read may certify an empty collection.")
+        }
+        try await fwWait(timeout: .seconds(90)) {
+            let actual = rows.allElementsBoundByIndex.map(\.identifier)
+            return actual.count == expected.count && Set(actual) == expected
+        }
+        XCTAssertEqual(Set(rows.allElementsBoundByIndex.map(\.identifier)), expected)
+    }
+
+    private func anyFilesClose() throws {
+        try isolationTap(source.navigationBars["Attachments"].buttons["Close"].firstMatch)
+        XCTAssertTrue(source.navigationBars["Attachments"].firstMatch.waitForNonExistence(timeout: 30))
+    }
+
+    private func anyFileLaunch(_ shared: URL, owner: FWRequest, expectedIDs: Set<String>,
+                               selectedID: String, bytes: Data) async throws -> FWRecord {
+        let before = Set(try fwRecords(shared).map { $0.request.id })
+        try await anyFilesOpen(expectedIDs: expectedIDs)
+        try isolationTap(source.buttons["any-native-attachment-miniapps-" + selectedID])
+        let launch = source.buttons["miniapps-launch-org.itorah.miniapps.fileworkshop"].firstMatch
+        if !launch.waitForExistence(timeout: 3) { try isolationTap(source.buttons["miniapps-more"].firstMatch) }
+        try isolationTap(launch)
+        XCTAssertTrue(companion.wait(for: .runningForeground, timeout: 90))
+        let editor = try await fwEditor()
+        let added = try fwRecords(shared).filter { !before.contains($0.request.id) }
+        XCTAssertEqual(added.count, 1)
+        let record = try XCTUnwrap(added.first)
+        XCTAssertEqual(record.request.appID, "org.itorah.miniapps.fileworkshop")
+        XCTAssertEqual(record.request.source.documentID, owner.source.documentID)
+        XCTAssertEqual(record.request.source.documentText, owner.source.documentText)
+        for key in ["pinkha.engine", "anytype.accountID", "anytype.spaceID", "anytype.blocks"] {
+            XCTAssertEqual(record.request.source.metadata[key], owner.source.metadata[key])
+        }
+        XCTAssertFalse(record.acknowledged); XCTAssertNil(record.result)
+        let files = record.request.inputs.filter { $0.kind == "file" }
+        XCTAssertEqual(files.count, 1)
+        XCTAssertEqual(try fwBytes(XCTUnwrap(files.first), shared), bytes)
+        let expectedText = try XCTUnwrap(String(data: bytes, encoding: .utf8))
+        try await fwWait { editor.value as? String == expectedText }
+        return record
+    }
+
     private struct AnyReturnCapturedBlock: Decodable { let id: String; let text: String }
 
     private func anyReturnCapturedBlocks(_ request: FWRequest, texts: [String],

@@ -173,6 +173,7 @@ enum AnyMiniAppsResultApplier {
         // A closed or switched document keeps its pending bridge result.
         guard AnyMiniAppsCodec.matches(request, document: document) else { throw MiniAppBridgeError.wrongSource }
         try document.requireMounted(document.mountedOwnerID)
+        guard !document.blocksLegacyStructuralAccess else { throw AnyHostError.changedDocument }
         _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)
         return preserved
     }
