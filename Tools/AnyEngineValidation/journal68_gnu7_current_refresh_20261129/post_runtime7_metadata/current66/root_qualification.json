@@ -1,0 +1,324 @@
+{
+  "schema": "pinkha-root-gnu7-current66-one-actual-metadata-qualification-v1",
+  "status": "PASS_TWO_STABLE_METADATA_PASSES_NINE_FILES_FOUR_LINKS_ATIME_ONLY_NOT_BYTE_OR_REUSE_ACCEPTANCE",
+  "source": {
+    "gitBlob": "634b9441bc2149777417dc2810bd2aa029dfe150",
+    "bytes": 39753,
+    "sha256": "420509656bb368828b0b6c6d4bea945d9f0632114a03a1bcbca5d012d9877835"
+  },
+  "projection": {
+    "gitBlob": "120abe4f28e442c473e12eccb7d58125c3b81920",
+    "bytes": 24543,
+    "sha256": "efd85a83cf2cdd3c11895041eaccdeb0991785f35f5d1a0f243ab5daefd13b4b"
+  },
+  "sourcePeer": {
+    "gitBlob": "4229fb4c7c50527a072a95f42173bc35a1a5be21",
+    "bytes": 11288,
+    "sha256": "3518475301aa4a06d675bdc19f2bee803089d0097ef380557af8bc4c351ed1a3"
+  },
+  "contract": {
+    "gitBlob": "8a12a0e16fdbf9e5a3aa08eb2306a2eee50f44a9",
+    "bytes": 9002,
+    "sha256": "b048974e45e7387fa00045440216016f41db6373b1d717b590a2006bc2ac1f84"
+  },
+  "originals": {
+    "provider": {
+      "gitBlob": "8e8d17239a3b0868407faba3a1f99586cfb2f2db",
+      "bytes": 5396,
+      "sha256": "4befe0ec1e320a8ce2227fa5be68e5cb91debc5f47acda8ebfb01146789cad5b"
+    },
+    "stdout": {
+      "gitBlob": "d85ea9353c7c488500a4a78a4ad95168b5ed266a",
+      "bytes": 4992,
+      "sha256": "c2b3cdcbb4d9ca11d8d0fea03fc8cf053b02e5487b1e40b945fe335f6d3f5914"
+    }
+  },
+  "completeDecodedOriginal": {
+    "gitBlob": "67eb269af75fee24ba09d31f3b6a0f7443c0d413",
+    "bytes": 29946,
+    "sha256": "9ad76b4b19891a9aefdb09595f356026e61536f47c44382fc95bfbd9d3a3eef9"
+  },
+  "originalProvider": {
+    "ok": true,
+    "returncode": 0,
+    "durationSeconds": 0.13,
+    "filename": "gnu7_filelink66_current_diagnostic.py",
+    "args": [],
+    "outerTimeoutSeconds": 15,
+    "outputTruncatedField": "ABSENT_NOT_INVENTED",
+    "returnedOutputTrailingLF": false
+  },
+  "frame": {
+    "exactFourKeys": true,
+    "canonicalBase64": true,
+    "gzipBytes": 3651,
+    "rawBytes": 29946,
+    "rawSHA256": "9ad76b4b19891a9aefdb09595f356026e61536f47c44382fc95bfbd9d3a3eef9",
+    "completeGzipEOFCRCISIZE": true,
+    "decoder": {
+      "gitBlob": "0691c5d21685732103e65f2dd904066936e52f99",
+      "bytes": 5141,
+      "sha256": "d15f1bff947b2b86116ba11db49c81bd5a54a905e3aaa82b3c0a0fd8fa09f4c9"
+    },
+    "wholeCanonicalRawJSON": true
+  },
+  "actual": {
+    "paths": 66,
+    "files": 50,
+    "symlinks": 16,
+    "passes": 2,
+    "operations": 5184,
+    "peakOwnedFDs": 10,
+    "elapsedSeconds": 0.05289890896528959,
+    "custody": {
+      "allClosed": true,
+      "closeErrors": [],
+      "ownedDescriptors": 0,
+      "ownedScanners": 0,
+      "uncertainDescriptors": [],
+      "uncertainScannerClose": false
+    },
+    "alarmRestorationErrors": [],
+    "resourceLimits": [
+      {
+        "applied": [
+          "67108864",
+          "67108864"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "hardCeiling": 67108864,
+        "name": "AS",
+        "requested": [
+          "67108864",
+          "67108864"
+        ],
+        "softCeiling": 67108864
+      },
+      {
+        "applied": [
+          "2",
+          "3"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "hardCeiling": 3,
+        "name": "CPU",
+        "requested": [
+          "2",
+          "3"
+        ],
+        "softCeiling": 2
+      },
+      {
+        "applied": [
+          "32",
+          "32"
+        ],
+        "before": [
+          "1024",
+          "524288"
+        ],
+        "hardCeiling": 32,
+        "name": "NOFILE",
+        "requested": [
+          "32",
+          "32"
+        ],
+        "softCeiling": 32
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "hardCeiling": 0,
+        "name": "FSIZE",
+        "requested": [
+          "0",
+          "0"
+        ],
+        "softCeiling": 0
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "0",
+          "-1"
+        ],
+        "hardCeiling": 0,
+        "name": "CORE",
+        "requested": [
+          "0",
+          "0"
+        ],
+        "softCeiling": 0
+      }
+    ]
+  },
+  "comparison": {
+    "changedFiles": 9,
+    "changedSymlinks": 4,
+    "unchangedFiles": 41,
+    "unchangedSymlinks": 12,
+    "changedPaths": [
+      {
+        "path": "/usr/bin/aarch64-linux-gnu-as",
+        "kind": "file",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795880060493340455",
+        "currentAtime": "1795990780556007853",
+        "bytes": 464304
+      },
+      {
+        "path": "/usr/bin/python3.12",
+        "kind": "file",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795904599677730172",
+        "currentAtime": "1795990999451293676",
+        "bytes": 7845048
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libisl.so.23.3.0",
+        "kind": "file",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795838902990511701",
+        "currentAtime": "1795990780388006866",
+        "bytes": 2104984
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libmpc.so.3.3.1",
+        "kind": "file",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795838902997511742",
+        "currentAtime": "1795990780394006901",
+        "bytes": 134232
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libopcodes-2.42-system.so",
+        "kind": "file",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795880060499340488",
+        "currentAtime": "1795990780561007882",
+        "bytes": 1381392
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libseccomp.so.2.5.5",
+        "kind": "file",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795904224016542845",
+        "currentAtime": "1795990624669092276",
+        "bytes": 133296
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5",
+        "kind": "file",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795903408157781731",
+        "currentAtime": "1795989885364744326",
+        "bytes": 657432
+      },
+      {
+        "path": "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1",
+        "kind": "file",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795880060365339748",
+        "currentAtime": "1795990780379006813",
+        "bytes": 26761448
+      },
+      {
+        "path": "/usr/libexec/gcc/aarch64-linux-gnu/13/collect2",
+        "kind": "file",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795838903120512459",
+        "currentAtime": "1795990781571013815",
+        "bytes": 331800
+      },
+      {
+        "path": "/bin",
+        "kind": "symlink",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795903428448900120",
+        "currentAtime": "1795989864082619060",
+        "bytes": 7
+      },
+      {
+        "path": "/lib",
+        "kind": "symlink",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795903402378748013",
+        "currentAtime": "1795989802797258286",
+        "bytes": 7
+      },
+      {
+        "path": "/usr/bin/as",
+        "kind": "symlink",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795880060492340450",
+        "currentAtime": "1795990780555007847",
+        "bytes": 20
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libzstd.so.1",
+        "kind": "symlink",
+        "changedIndices": [
+          8
+        ],
+        "previousAtime": "1795903408157781731",
+        "currentAtime": "1795989885364744326",
+        "bytes": 16
+      }
+    ],
+    "allOtherTenFieldsExact": true,
+    "normalization": false
+  },
+  "scope": {
+    "currentMetadataOnly": true,
+    "noPayloadReads": true,
+    "noReadlink": true,
+    "noTargetWrites": true,
+    "noChildrenOrGNU": true,
+    "noCauseAttribution": true,
+    "priorFailureStillFailed": true,
+    "byteIdentityNotYetRequalified": true,
+    "old19NotReplayed": true,
+    "otherAcceptedSuitesNotReplayed": true
+  },
+  "next": "Only separately reviewed bounded full-byte/target witnesses for the proved changed9files/4links; unchanged41file payloads and12link targets must be reused. Exact namespace/current full11 and cumulative input budget still bind a future attempt.",
+  "executionCount": 1
+}
