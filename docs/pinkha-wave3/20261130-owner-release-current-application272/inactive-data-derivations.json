@@ -1,0 +1,556 @@
+{
+  "schema": "pinkha-owner-release-application-inactive-data-derivations-v1",
+  "derivations": [
+    {
+      "beforePath": "Tools/OwnerRelease/request.inactive.json",
+      "afterPath": "Tools/OwnerRelease/request.application.inactive.json",
+      "before": {
+        "bytes": 5470,
+        "sha256": "c5e314dec8fe2b57e2137e67c49fea94cb5927428ce4f71397b86edfc2f55d9d",
+        "gitBlob": "65b23db3f9919e38ba575bc2649456922d3fe981"
+      },
+      "after": {
+        "bytes": 8072,
+        "sha256": "96dc272aa62a6c41c4e287dec3cd2492b68625baf761536feba8a68e37953ded",
+        "gitBlob": "ad121089ffe66c1fe4a261138f078788c950b44b"
+      },
+      "operations": [
+        {
+          "path": [
+            "controls",
+            "appHelper",
+            "bytes"
+          ],
+          "operation": "replace",
+          "before": 82768,
+          "after": 51709
+        },
+        {
+          "path": [
+            "controls",
+            "appHelper",
+            "gitBlob"
+          ],
+          "operation": "replace",
+          "before": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+          "after": "d82f216013eabf51c275fa38e5ecde51e914f0c3"
+        },
+        {
+          "path": [
+            "controls",
+            "appHelper",
+            "sha256"
+          ],
+          "operation": "replace",
+          "before": "b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c",
+          "after": "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74"
+        },
+        {
+          "path": [
+            "controls",
+            "applicationContext"
+          ],
+          "operation": "add",
+          "after": {
+            "path": null,
+            "bytes": 16846,
+            "sha256": "219ecd15c9fa940833717284152e036f11150f38164659df5b4000bc384f9e31",
+            "gitBlob": "28e12f0e3e6abda3e6f280be1bebafeaab3b4198"
+          }
+        },
+        {
+          "path": [
+            "controls",
+            "currentProductAdmission",
+            "bytes"
+          ],
+          "operation": "replace",
+          "before": 61307,
+          "after": 9351
+        },
+        {
+          "path": [
+            "controls",
+            "currentProductAdmission",
+            "currentFollowupRequired"
+          ],
+          "operation": "remove",
+          "before": "Must explicitly admit the actual later App and the reviewed1024+1 companion boundary; no substitution is accepted here."
+        },
+        {
+          "path": [
+            "controls",
+            "currentProductAdmission",
+            "gitBlob"
+          ],
+          "operation": "replace",
+          "before": "a3a9aabee316e9960b5fa45e1e75ddc623404b6a",
+          "after": "64ab040622c7579a1caf87e244b5dc8a33bc9ac7"
+        },
+        {
+          "path": [
+            "controls",
+            "currentProductAdmission",
+            "sha256"
+          ],
+          "operation": "replace",
+          "before": "5aef29032549fb414997dc450c650887ffdbc0c807492afa72576f7754fd4486",
+          "after": "83ca44cb65049699bbfc01705c1aeac4513395a488e184f74231ded1a2e89173"
+        },
+        {
+          "path": [
+            "controls",
+            "internalDelivery"
+          ],
+          "operation": "add",
+          "after": {
+            "path": null,
+            "bytes": 40691,
+            "sha256": "0b5ca37ee27a3621861db5753adbb00f389b7d957fac9a7198084c0038e923ed",
+            "gitBlob": "d1a7a97ecea7f7095c8989182bbd7b5f6eee3132"
+          }
+        },
+        {
+          "path": [
+            "controls",
+            "originalASCAuth"
+          ],
+          "operation": "add",
+          "after": {
+            "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-1/main/apple-readonly-controller79770.py",
+            "gitBlob": "e15df46001d1696212419397b727285ccbb0ff79",
+            "bytes": 13863,
+            "sha256": "79770ca8f986ac8be3961f36c8a2c2612fd7811cf28c727e7c6713db562d053b"
+          }
+        },
+        {
+          "path": [
+            "controls",
+            "releaseRunner"
+          ],
+          "operation": "add",
+          "after": {
+            "path": null,
+            "bytes": 50871,
+            "sha256": "2124a8bd0b835e05e7872c0b0d30e8adae1565e59608610dbcee8ceee0ddf1a7",
+            "gitBlob": "2a2a24d50c60eecbebdf8dc9a643b98c580d9696"
+          }
+        },
+        {
+          "path": [
+            "notes"
+          ],
+          "operation": "replace",
+          "before": [
+            "This is new inactive source orchestration, not an archive/signing execution grant.",
+            "Current simulator/debug build acceptance does not establish owner Release signing or physical-device acceptance.",
+            "All actions require independently reviewed ready source/native/SDK/acceptance and final owner profile/Bundle decisions.",
+            "Production APS is supplied by the separate Release-only entitlement source; original Debug entitlements remain unchanged.",
+            "The original template MyTeam export file must never be used for activation.",
+            "The local phase reuses exact current graph pins and the original Main56 verifier; any genuine lock mutation stops before archive.",
+            "No credentials/private keys/profile contents belong in this source-controlled request."
+          ],
+          "after": [
+            "This is new inactive source orchestration, not an archive/signing execution grant.",
+            "Current simulator/debug build acceptance does not establish owner Release signing or physical-device acceptance.",
+            "All actions require independently reviewed ready source/native/SDK/acceptance and final owner profile/Bundle decisions.",
+            "Production APS is supplied by the separate Release-only entitlement source; original Debug entitlements remain unchanged.",
+            "The original template MyTeam export file must never be used for activation.",
+            "The Application-only phase calls the unchanged d82f full remote/local checkout verifier. The genuine lock must already be committed; any mutation stops before archive.",
+            "No credentials/private keys/profile contents belong in this source-controlled request.",
+            "This Application-only request is inactive. Its complete controls are identical across all four phases; the legacy request and fifteen-field legacy binding remain unchanged.",
+            "Fresh actual Scaleway Xcode 27.2/27B52, Swift 6.4.2, selected physical tools and the device SDK must pass preflight. Hosted evidence does not establish the Mac installation or free capacity.",
+            "qualifiedProducts.contract must be the explicitly bound release-archive-input contract, with genuine successful full App/UI artifacts and all current source/graph/stage proofs. A resolution-only or failed receipt is insufficient.",
+            "Root must independently qualify current acceptance, complete effective source, committed genuine lock, unchanged physical native/SDK inventories and only the four original Application marker path relocations.",
+            "Existing exact Equatable/A2UI public approval files must be separately available and pinned. This route creates no approvals, aliases, profiles or source changes.",
+            "Historical Xcode27.0 generation/typecheck remains source provenance; the genuine current App and this device archive have separate compiler acceptance."
+          ]
+        },
+        {
+          "path": [
+            "releaseApplication"
+          ],
+          "operation": "add",
+          "after": {
+            "controlsRoot": null,
+            "admissionPurpose": "release-archive-input",
+            "markerRelocation": null,
+            "packageApprovalFiles": {
+              "macros": null,
+              "plugins": null
+            }
+          }
+        },
+        {
+          "path": [
+            "sourceMode"
+          ],
+          "operation": "add",
+          "after": "application-v1"
+        },
+        {
+          "path": [
+            "toolchain"
+          ],
+          "operation": "add",
+          "after": {
+            "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+            "xcodeVersion": "Xcode 27.2\nBuild version 27B52\n",
+            "swiftVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+            "sdkSelector": "iphoneos"
+          }
+        }
+      ],
+      "oldFileChanged": false
+    },
+    {
+      "beforePath": "Tools/OwnerRelease/request.internal-delivery.inactive.json",
+      "afterPath": "Tools/OwnerRelease/request.application.internal-delivery.inactive.json",
+      "before": {
+        "bytes": 8667,
+        "sha256": "8bee42d6c31167566c81e9e7f7b4bce854bf7a0092138daf9d33bab9690ac8e8",
+        "gitBlob": "9e41ac8a911af460ea59add9c7d5b877bd720a1e"
+      },
+      "after": {
+        "bytes": 10513,
+        "sha256": "05443b82ef3951585560315dd3d2dd085117c40c9100927404cb44d8686b7634",
+        "gitBlob": "07ee675d31c2a99e130f5d12b615f1c66efe1956"
+      },
+      "operations": [
+        {
+          "path": [
+            "controls",
+            "appHelper",
+            "bytes"
+          ],
+          "operation": "replace",
+          "before": 82768,
+          "after": 51709
+        },
+        {
+          "path": [
+            "controls",
+            "appHelper",
+            "gitBlob"
+          ],
+          "operation": "replace",
+          "before": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+          "after": "d82f216013eabf51c275fa38e5ecde51e914f0c3"
+        },
+        {
+          "path": [
+            "controls",
+            "appHelper",
+            "sha256"
+          ],
+          "operation": "replace",
+          "before": "b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c",
+          "after": "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74"
+        },
+        {
+          "path": [
+            "controls",
+            "applicationContext"
+          ],
+          "operation": "add",
+          "after": {
+            "path": null,
+            "bytes": 16846,
+            "sha256": "219ecd15c9fa940833717284152e036f11150f38164659df5b4000bc384f9e31",
+            "gitBlob": "28e12f0e3e6abda3e6f280be1bebafeaab3b4198"
+          }
+        },
+        {
+          "path": [
+            "controls",
+            "currentProductAdmission",
+            "bytes"
+          ],
+          "operation": "replace",
+          "before": 61307,
+          "after": 9351
+        },
+        {
+          "path": [
+            "controls",
+            "currentProductAdmission",
+            "currentFollowupRequired"
+          ],
+          "operation": "remove",
+          "before": "Must explicitly admit the actual later App and the reviewed1024+1 companion boundary; no substitution is accepted here."
+        },
+        {
+          "path": [
+            "controls",
+            "currentProductAdmission",
+            "gitBlob"
+          ],
+          "operation": "replace",
+          "before": "a3a9aabee316e9960b5fa45e1e75ddc623404b6a",
+          "after": "64ab040622c7579a1caf87e244b5dc8a33bc9ac7"
+        },
+        {
+          "path": [
+            "controls",
+            "currentProductAdmission",
+            "sha256"
+          ],
+          "operation": "replace",
+          "before": "5aef29032549fb414997dc450c650887ffdbc0c807492afa72576f7754fd4486",
+          "after": "83ca44cb65049699bbfc01705c1aeac4513395a488e184f74231ded1a2e89173"
+        },
+        {
+          "path": [
+            "controls",
+            "internalDelivery",
+            "bytes"
+          ],
+          "operation": "replace",
+          "before": 40564,
+          "after": 40691
+        },
+        {
+          "path": [
+            "controls",
+            "internalDelivery",
+            "gitBlob"
+          ],
+          "operation": "replace",
+          "before": "82f31c092487271f5aeb34279f7b08f788ec14fc",
+          "after": "d1a7a97ecea7f7095c8989182bbd7b5f6eee3132"
+        },
+        {
+          "path": [
+            "controls",
+            "internalDelivery",
+            "sha256"
+          ],
+          "operation": "replace",
+          "before": "589b53bbecdd75466f7ea33afffe6b7802976d832622133d9c05601cadd1902c",
+          "after": "0b5ca37ee27a3621861db5753adbb00f389b7d957fac9a7198084c0038e923ed"
+        },
+        {
+          "path": [
+            "controls",
+            "releaseRunner",
+            "bytes"
+          ],
+          "operation": "replace",
+          "before": 46621,
+          "after": 50871
+        },
+        {
+          "path": [
+            "controls",
+            "releaseRunner",
+            "gitBlob"
+          ],
+          "operation": "replace",
+          "before": "7040a81769e34becf082b124d0eaf8364196fb01",
+          "after": "2a2a24d50c60eecbebdf8dc9a643b98c580d9696"
+        },
+        {
+          "path": [
+            "controls",
+            "releaseRunner",
+            "sha256"
+          ],
+          "operation": "replace",
+          "before": "cb3da8fd37e19bd5df15aaa315c3f6d884c9a4e139d1f4b2294a7be0bfc411f4",
+          "after": "2124a8bd0b835e05e7872c0b0d30e8adae1565e59608610dbcee8ceee0ddf1a7"
+        },
+        {
+          "path": [
+            "notes"
+          ],
+          "operation": "replace",
+          "before": [
+            "This is new inactive source orchestration, not an archive/signing execution grant.",
+            "Current simulator/debug build acceptance does not establish owner Release signing or physical-device acceptance.",
+            "All actions require independently reviewed ready source/native/SDK/acceptance and final owner profile/Bundle decisions.",
+            "Production APS is supplied by the separate Release-only entitlement source; original Debug entitlements remain unchanged.",
+            "The original template MyTeam export file must never be used for activation.",
+            "The local phase reuses exact current graph pins and the original Main56 verifier; any genuine lock mutation stops before archive.",
+            "No credentials/private keys/profile contents belong in this source-controlled request.",
+            "The post-upload phase never uploads an IPA again. priorPhase must be the literal successful original asc-upload receipt, with its exact IPA/source/command/status/positive closure and pre-upload absence proof.",
+            "Existing legal classification and any approved declaration must be supplied and independently qualified against the actual IPA/source. No Info.plist absence, app code or API null is interpreted as an encryption answer.",
+            "Only one explicitly selected existing internal group may receive the exact build; no group/tester creation, invitation, public link, beta review, App Store version assignment or release operation exists.",
+            "Processing VALID alone does not establish delivery. Exact group readback plus IN_BETA_TESTING is required. Bounded pending, ambiguous writes and failures remain non-successful; no automatic mutation retry.",
+            "Root must separately close minimum OS per target and native-input compatibility before activation. The original two go.o slices encode 18.4, project-level and ProtobufMessages targets differ; this source does not change supported OS or product metadata.",
+            "48 GiB owned growth remains an unvalidated workload estimate inherited from archive/IPA verification, not observed capacity. A reviewed phase-specific adequate capacity profile is still required.",
+            "Original App/native/SDK source qualification and final owner Bundle/Multicast/profile gates remain unmet. Existing currentProductAdmission requires its exact reviewed product/source follower before this request can activate."
+          ],
+          "after": [
+            "This is new inactive source orchestration, not an archive/signing execution grant.",
+            "Current simulator/debug build acceptance does not establish owner Release signing or physical-device acceptance.",
+            "All actions require independently reviewed ready source/native/SDK/acceptance and final owner profile/Bundle decisions.",
+            "Production APS is supplied by the separate Release-only entitlement source; original Debug entitlements remain unchanged.",
+            "The original template MyTeam export file must never be used for activation.",
+            "The Application-only phase calls the unchanged d82f full remote/local checkout verifier. The genuine lock must already be committed; any mutation stops before archive.",
+            "No credentials/private keys/profile contents belong in this source-controlled request.",
+            "The post-upload phase never uploads an IPA again. priorPhase must be the literal successful original asc-upload receipt, with its exact IPA/source/command/status/positive closure and pre-upload absence proof.",
+            "Existing legal classification and any approved declaration must be supplied and independently qualified against the actual IPA/source. No Info.plist absence, app code or API null is interpreted as an encryption answer.",
+            "Only one explicitly selected existing internal group may receive the exact build; no group/tester creation, invitation, public link, beta review, App Store version assignment or release operation exists.",
+            "Processing VALID alone does not establish delivery. Exact group readback plus IN_BETA_TESTING is required. Bounded pending, ambiguous writes and failures remain non-successful; no automatic mutation retry.",
+            "Root must separately close minimum OS per target and native-input compatibility before activation. The original two go.o slices encode 18.4, project-level and ProtobufMessages targets differ; this source does not change supported OS or product metadata.",
+            "48 GiB owned growth remains an unvalidated workload estimate inherited from archive/IPA verification, not observed capacity. A reviewed phase-specific adequate capacity profile is still required.",
+            "Original App/native/SDK source qualification and final owner Bundle/Multicast/profile gates remain unmet. Existing currentProductAdmission requires its exact reviewed product/source follower before this request can activate.",
+            "This Application-only request is inactive. Its complete controls are identical across all four phases; the legacy request and fifteen-field legacy binding remain unchanged.",
+            "Fresh actual Scaleway Xcode 27.2/27B52, Swift 6.4.2, selected physical tools and the device SDK must pass preflight. Hosted evidence does not establish the Mac installation or free capacity.",
+            "qualifiedProducts.contract must be the explicitly bound release-archive-input contract, with genuine successful full App/UI artifacts and all current source/graph/stage proofs. A resolution-only or failed receipt is insufficient.",
+            "Root must independently qualify current acceptance, complete effective source, committed genuine lock, unchanged physical native/SDK inventories and only the four original Application marker path relocations.",
+            "Existing exact Equatable/A2UI public approval files must be separately available and pinned. This route creates no approvals, aliases, profiles or source changes.",
+            "Historical Xcode27.0 generation/typecheck remains source provenance; the genuine current App and this device archive have separate compiler acceptance."
+          ]
+        },
+        {
+          "path": [
+            "releaseApplication"
+          ],
+          "operation": "add",
+          "after": {
+            "controlsRoot": null,
+            "admissionPurpose": "release-archive-input",
+            "markerRelocation": null,
+            "packageApprovalFiles": {
+              "macros": null,
+              "plugins": null
+            }
+          }
+        },
+        {
+          "path": [
+            "sourceMode"
+          ],
+          "operation": "add",
+          "after": "application-v1"
+        },
+        {
+          "path": [
+            "toolchain"
+          ],
+          "operation": "add",
+          "after": {
+            "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+            "xcodeVersion": "Xcode 27.2\nBuild version 27B52\n",
+            "swiftVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+            "sdkSelector": "iphoneos"
+          }
+        }
+      ],
+      "oldFileChanged": false
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_application_components/contracts/native-ui-compiler-application-input.inactive.json",
+      "before": {
+        "bytes": 12090,
+        "sha256": "f6b451797f96827efe92eee773771ad4f44253d1a611590cf7d567101886d9f8",
+        "gitBlob": "bf0eea45c2934a36540aad04643a953eb39c9398"
+      },
+      "selectionPointer": [
+        "productContract"
+      ],
+      "afterPath": "Tools/OwnerRelease/application-product-input.inactive.json",
+      "after": {
+        "bytes": 10905,
+        "sha256": "1c9ad7ac0f039676368e6ede8adffc785aec4af9a52c1d094b9ac5464a053a93",
+        "gitBlob": "5957c6a688ce0b939e56358c503dca529db30e3d"
+      },
+      "operations": [
+        {
+          "path": [
+            "activationRequirements"
+          ],
+          "operation": "replace",
+          "before": [
+            "Root must bind the genuine successful full Application producer, literal original owner commands, complete products and descriptors, SDK inventory/full remote-local graph, all 29 modules, complete64/10 compiler witnesses and six distinct stage copies.",
+            "Every selected test compiles from its current whole source; exact declaration-only inverses and original method spans confer no runtime credit. No source is replaced or projected into the build.",
+            "Supply actual artifact/member/tar/custody and allocation observations. Explicit retained simulator/result/private-witness caps and all original child deadlines remain mandatory.",
+            "A dependent component also requires its own genuine current NativeUI compiler artifact and fixed Root reader; no same-job9b/build16 receipt is synthesized.",
+            "Root alone selects one exact cohort, registers the inactive workflow and publishes one ready current-components request. No current products or allocations are implied by this source."
+          ],
+          "after": [
+            "Bind the literal successful current full Application producer and complete App/UI product families, unchanged original commands, source/29 modules, native49d/split generated source, selected13 physical inventory, genuine full78/one-Hanlin graph and all six stage copies.",
+            "Bind a nonempty exact current compiled Swift source-witness map; the original Common admission remains authoritative. This explicit input purpose executes zero component methods or cases.",
+            "Root must separately qualify complete source acceptance before Release. This input contract confers no C\u2013F/T2\u2013T6, editor, MiniApps, physical-device, Release-signing or TestFlight acceptance.",
+            "Preserve all original absolute paths in custody; never translate a failed or resolution-only receipt into a successful product receipt. The Release source has its own complete source snapshot and actual device SDK observation.",
+            "The existing OwnerRelease runner alone consumes this bound product-only contract. It does not call the component runtime, create a simulator or compile new test products."
+          ]
+        },
+        {
+          "path": [
+            "componentSourceWitnesses"
+          ],
+          "operation": "replace",
+          "before": {},
+          "after": null
+        },
+        {
+          "path": [
+            "profile"
+          ],
+          "operation": "replace",
+          "before": "native-ui-compiler-input",
+          "after": "release-archive-input"
+        },
+        {
+          "path": [
+            "releasePurposeDefinition"
+          ],
+          "operation": "add",
+          "after": {
+            "schema": "pinkha-release-application-input-purpose-v1",
+            "source": "Tools/OwnerRelease/release_application_inputs.py",
+            "sourcePin": {
+              "bytes": 21875,
+              "sha256": "12e5128b926870453fc34097185aa6d16d7c8e82d33deadaf0a40f44cfe45fb2",
+              "gitBlob": "c19c6a08bf63aa16cdcd48ce712c213710a81824"
+            },
+            "originalCommonManifest": {
+              "path": "Tools/PinkhaDualEngineRuntime/hosted_application_components/original_sources.json",
+              "bytes": 109914,
+              "sha256": "52cd264d93d3fbc8cc35b43c2b900a69c479f0c7feb898e2a9eb5937774d7962",
+              "gitBlob": "6c063e168b15f96cf0c656c095c447e7b9f3a857"
+            },
+            "privateAddedInputPurpose": {
+              "release-archive-input": {
+                "lanes": [],
+                "laneScope": {},
+                "methods": 0,
+                "cases": 0
+              }
+            },
+            "originalManifestWritten": false,
+            "componentRuntimeCalled": false
+          }
+        },
+        {
+          "path": [
+            "sdk",
+            "scope"
+          ],
+          "operation": "replace",
+          "before": "GENUINE_FULL_APPLICATION_COMPONENT_INPUTS_ONLY",
+          "after": "GENUINE_FULL_APPLICATION_RELEASE_INPUTS_ONLY"
+        },
+        {
+          "path": [
+            "status"
+          ],
+          "operation": "replace",
+          "before": "INACTIVE_GENUINE_FULL_APPLICATION_COMPONENT_INPUTS_REQUIRED",
+          "after": "INACTIVE_GENUINE_FULL_APPLICATION_RELEASE_INPUTS_REQUIRED"
+        }
+      ],
+      "oldFileChanged": false
+    }
+  ],
+  "reverseTypedEquality": true,
+  "allExecutionRequestsInactive": true,
+  "currentProductBindings": null,
+  "finalBundleDecision": null,
+  "version": null,
+  "build": null,
+  "profileBindings": null,
+  "runtime": "NOT_RUN"
+}

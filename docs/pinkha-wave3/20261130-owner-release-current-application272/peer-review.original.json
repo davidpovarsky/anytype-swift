@@ -1,0 +1,167 @@
+{
+  "schema": "pinkha-owner-release272-independent-source-peer-v1",
+  "status": "PASS_SOURCE_ONLY_AFTER_ONE_CONCRETE_CORRECTION",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "/root/miniapps_otzaria",
+  "author": "/root/apple_release",
+  "scope": {
+    "requested": "Finite current Application source/admission/resolver and cross-phase data-shape review; preservation of original Release Archive/IPA/signature/ASC routines.",
+    "sourceRoot": "/workspace/scratch/ae335eba85e3/apple_release/release-existing-route-review1",
+    "primaryWholeReadbacks": [
+      {
+        "name": "run_owner_release.py",
+        "gitBlob": "2a2a24d50c60eecbebdf8dc9a643b98c580d9696",
+        "bytes": 50871,
+        "sha256": "2124a8bd0b835e05e7872c0b0d30e8adae1565e59608610dbcee8ceee0ddf1a7",
+        "wholePrimaryUTF8Readback": true
+      },
+      {
+        "name": "release_application_inputs.py",
+        "gitBlob": "c19c6a08bf63aa16cdcd48ce712c213710a81824",
+        "bytes": 21875,
+        "sha256": "12e5128b926870453fc34097185aa6d16d7c8e82d33deadaf0a40f44cfe45fb2",
+        "wholePrimaryUTF8Readback": true
+      },
+      {
+        "name": "asc_internal_delivery.py",
+        "gitBlob": "d1a7a97ecea7f7095c8989182bbd7b5f6eee3132",
+        "bytes": 40691,
+        "sha256": "0b5ca37ee27a3621861db5753adbb00f389b7d957fac9a7198084c0038e923ed",
+        "wholePrimaryUTF8Readback": true
+      },
+      {
+        "name": "request.application.inactive.json",
+        "gitBlob": "ad121089ffe66c1fe4a261138f078788c950b44b",
+        "bytes": 8072,
+        "sha256": "96dc272aa62a6c41c4e287dec3cd2492b68625baf761536feba8a68e37953ded",
+        "wholePrimaryUTF8Readback": true
+      },
+      {
+        "name": "request.application.internal-delivery.inactive.json",
+        "gitBlob": "07ee675d31c2a99e130f5d12b615f1c66efe1956",
+        "bytes": 10513,
+        "sha256": "05443b82ef3951585560315dd3d2dd085117c40c9100927404cb44d8686b7634",
+        "wholePrimaryUTF8Readback": true
+      },
+      {
+        "name": "application-product-input.inactive.json",
+        "gitBlob": "5957c6a688ce0b939e56358c503dca529db30e3d",
+        "bytes": 10905,
+        "sha256": "1c9ad7ac0f039676368e6ede8adffc785aec4af9a52c1d094b9ac5464a053a93",
+        "wholePrimaryUTF8Readback": true
+      }
+    ],
+    "candidatePythonImported": false,
+    "candidateASTParsed": false,
+    "testsExecuted": 0,
+    "hostReads": 0,
+    "appleAPIRequests": 0,
+    "builds": 0,
+    "archives": 0,
+    "signingActions": 0,
+    "uploads": 0,
+    "refMutations": 0,
+    "wholeAuthorInverse": "Root retains independent whole inverse and tree/publication ownership; this peer does not duplicate that gate."
+  },
+  "correctedFinding": {
+    "severity": "BLOCKING_BEFORE_CORRECTION",
+    "issue": "The first new runner hashed four Application-only fields, while the original ASC release_binding still hashed only the fifteen legacy fields. The same Application request therefore could not satisfy the literal upload/parent Release binding.",
+    "before": {
+      "runner": "6b93903da0c8193952c6198291253eb6b8418f14",
+      "asc": "82f31c092487271f5aeb34279f7b08f788ec14fc"
+    },
+    "after": {
+      "runner": "2a2a24d50c60eecbebdf8dc9a643b98c580d9696",
+      "asc": "d1a7a97ecea7f7095c8989182bbd7b5f6eee3132"
+    },
+    "exactCorrection": "Add only sourceMode, toolchain, releaseApplication and controls to ASC release_binding for sourceMode application-v1; follow its whole SHA in the runner. Both complete inactive request controls are identical.",
+    "result": "CLOSED_BY_SOURCE_REVIEW",
+    "legacyFieldsUnchanged": 15,
+    "applicationFieldsAdded": 4,
+    "noOtherScopedBlockerFound": true
+  },
+  "findings": [
+    {
+      "id": "CURRENT_APPLICATION_PRODUCT",
+      "paths": [
+        "Tools/OwnerRelease/release_application_inputs.py:admit",
+        "Tools/OwnerRelease/run_owner_release.py:admission"
+      ],
+      "outcome": "PASS_SOURCE_ONLY",
+      "evidence": "The helper pins the original Common admission/context/manifest, adds one private zero-method and zero-case release-archive-input purpose in memory, and preserves the Common admission body except its explicit import binding. It requires nonempty actual compiled source witnesses and literal successful full App/UI product evidence, then the existing Root qualification, complete effective source and native/SDK inventories.",
+      "exactSources": {
+        "commonAdmission": "64ab040622c7579a1caf87e244b5dc8a33bc9ac7",
+        "commonContext": "28e12f0e3e6abda3e6f280be1bebafeaab3b4198",
+        "commonManifest": "6c063e168b15f96cf0c656c095c447e7b9f3a857",
+        "applicationAdmission": "9612e8076847075914d1ba6332e3f8afff5680b0",
+        "sixStageCopies": "db690e00c67ff5a4275223c3de84f25710710cfd",
+        "fullApplicationBuilder": "6dfcc96ff0ceeb2650a96f664fd60695f04e81c9",
+        "fullApplicationReader": "ff2a763cb5380af894a8e3543e4a09522388c17e"
+      }
+    },
+    {
+      "id": "GENUINE_RESOLVER_AND_SDK",
+      "paths": [
+        "Tools/OwnerRelease/release_application_inputs.py:Application.checkouts",
+        "Tools/OwnerRelease/release_application_inputs.py:Application.check_sdk",
+        "Tools/OwnerRelease/run_owner_release.py:run_phase"
+      ],
+      "outcome": "PASS_SOURCE_ONLY",
+      "evidence": "The actual genuine committed lock and complete approved 78-remote/one-Hanlin graph remain required. The Release path invokes the unchanged d82f checkout verifier using a finite view supplying its used fields, retains separate after-resolve/after-app whole workspace-state and lock copies, and refuses lock/source mutation. The original application-v1 importer --check remains literal. Only the four explicitly qualified marker absolute-path fields may relocate, and their whole referenced bytes and all other marker fields remain exact.",
+      "originalApplicationHelper": "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+      "originalImporterSource": "6ee696cad110e9d867dc0a02420927bb2642575c",
+      "originalInstallerSource": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+      "relocatedMarkerFields": [
+        "originalInstallation",
+        "originalNativeInstallation",
+        "generated.Package.swift",
+        "generated.docs/agent-sdk/unified-package-manifest.json"
+      ],
+      "originalCheckOnly": true,
+      "installerExecutionAdded": false
+    },
+    {
+      "id": "CURRENT_DEVICE_TOOLCHAIN_AND_APPROVALS",
+      "paths": [
+        "Tools/OwnerRelease/release_application_inputs.py:validate_request",
+        "Tools/OwnerRelease/release_application_inputs.py:Application.actual_toolchain",
+        "Tools/OwnerRelease/release_application_inputs.py:Application.public_approvals",
+        "Tools/OwnerRelease/run_owner_release.py:Execution"
+      ],
+      "outcome": "PASS_SOURCE_ONLY",
+      "evidence": "Application-only parent and child DEVELOPER_DIR is exactly Xcode_27.2.app; the existing xcode-version command plus nine finite current identity queries must observe the physical selected developer root/tools and actual iphoneos SDK. Xcode and raw Swift identity join the genuine App observation; historical 27.0 generated-source provenance is not promoted to current device compilation. Existing exact public Equatable/A2UI approvals are read and matched to the approved graph; no approval creation, blanket environment forwarding or trust bypass is introduced.",
+      "nativeEnvironment": {
+        "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+        "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+      },
+      "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "deviceSDKSelector": "iphoneos"
+    },
+    {
+      "id": "ORIGINAL_RELEASE_AND_ASC_ROUTINES",
+      "outcome": "PASS_SOURCE_ONLY",
+      "evidence": "Thirteen original runner top-level declarations are byte-identical, including archive_command, verify_bundle, qualify_prior, asc_command and complete_internal_delivery. Thirty-two unaffected ASC declarations are byte-identical; only release_binding changes. The complete 41,331-byte release_contracts.py is unchanged. Existing per-target Bundle/profile/production APS/Multicast/signature/IPA/minimumOS gates, ownership, first-failure/closure and existing legal declaration/internal-group readback routines remain authoritative.",
+      "originalContracts": {
+        "gitBlob": "f3e51b6567a5624deb026deb5505937c5b89bb2b",
+        "bytes": 41331,
+        "sha256": "73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59"
+      },
+      "lexicalProof": "declaration-preservation.json"
+    },
+    {
+      "id": "INACTIVE_PHASE_AND_PRODUCT_TEMPLATES",
+      "outcome": "PASS_SOURCE_ONLY",
+      "evidence": "The two phase templates preserve identical complete controls and all nineteen source-binding values. All readiness/authorization flags remain false; final Bundle, version/build, qualified profile/Multicast, actual product/source/module/full-graph/custody, four-path relocation and public-approval inputs remain unbound. The product-only contract retains all six genuine stage copies and zero component methods/cases. It confers no existing cohort, physical-device, signing or TestFlight acceptance.",
+      "proof": "template-source-join.json"
+    }
+  ],
+  "limits": [
+    "This is source review only; no candidate imports, AST checks, tests, compiler or live Apple/host action were performed.",
+    "Activation still requires a Root-qualified successful current full Application product and acceptance, exact effective committed source/lock, physical native and SDK inputs, and the genuine full dependency graph. Failed or resolution-only receipts remain ineligible.",
+    "Actual Mac Xcode 27.2/27B52, Swift 6.4.2, device SDK/tools, existing public approvals and adequate capacity remain fresh activation observations.",
+    "Final owner Bundle decision, qualified installed per-target profiles, main Multicast, production APS and Apple Distribution identity remain existing mandatory gates; this peer makes no new entitlement or legal-export classification decision.",
+    "The inherited 48-GiB owned-growth allowance is an unvalidated estimate. This source peer does not close actual native static-input minimum-OS compatibility or physical-device acceptance.",
+    "Original legacy packages-v1 receipts and fifteen-field binding remain their literal historical route; no current acceptance is inferred from them."
+  ],
+  "artifactPolicy": "Repository-backed source and peer evidence only. No archive/Library upload or cleanup; Root owns any separate Host441 artifact custody."
+}

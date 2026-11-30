@@ -1,0 +1,282 @@
+{
+  "schema": "pinkha-release-candidate-profile-mapping-v1",
+  "status": "INACTIVE_CANDIDATE_ONLY",
+  "ready": false,
+  "baseCommit": "1030aa6a230a510c6b351bf9fa377fd6804064f7",
+  "rootReportedNewerSigningEquivalentCommit": "ff1f16d0e980db7eeeb73f403f52e56879765fe5",
+  "candidateBundleID": "io.anytype.app.NA6HPWARQ2",
+  "ownerFinalBundleDecision": null,
+  "teamID": "NA6HPWARQ2",
+  "distributionIdentity": {
+    "commonName": "Apple Distribution: David Povarsky (NA6HPWARQ2)",
+    "sha1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+    "certificateSHA256": "5aefaf80b344410af7da85678fcb19de9a4be6885a846644df974b1ee38eba4b",
+    "freshReadinessGit": "518abbf38672821b07e1bad65bad5504ceaddab1",
+    "originalSigningExecutionGit": "24cb212b1d3db39bb8e61b028b7f0cb473f134ba",
+    "executionBoundary": "normal m1 via the existing pinned SSH signing context; no direct Sentinel signing inferred"
+  },
+  "ascRecord": {
+    "id": "6839398256",
+    "name": "Pinkha Notes",
+    "bundleID": "io.anytype.app.NA6HPWARQ2",
+    "sku": "pinkha-ios",
+    "primaryLocale": "en-US",
+    "selection": "EXISTING_CANDIDATE_NOT_OWNER_FINAL_DECISION"
+  },
+  "sourceConfiguration": "Release-MiniAppsOwner",
+  "scheme": "Anytype",
+  "project": "Anytype.xcodeproj",
+  "profiles": [
+    {
+      "target": "Anytype",
+      "configurationID": "FAB500022F112300006805CC",
+      "product": "Anytype.app",
+      "bundle": "io.anytype.app.NA6HPWARQ2",
+      "profile": "0A466CDF-7A7E-4153-A179-F4EE2F61385D",
+      "profileName": "iTorah Integration App Store Pinkha Main 20261126 4ce34f33",
+      "profileID": "9RF3H8H69R",
+      "role": "main",
+      "settingsSlots": 1,
+      "profileState": "ACTIVE",
+      "profileType": "IOS_APP_STORE",
+      "expiresAt": "2027-09-07T07:25:00.000+00:00",
+      "profileCMS": {
+        "bytes": 12959,
+        "sha256": "5a10c348ff0cde6927f5f9ca0bca419422a63e45fe3e1d6fa5819da8bbae4b55",
+        "rawPayloadNotIncluded": true
+      },
+      "requiredEffectiveEntitlements": {
+        "aps-environment": "production",
+        "com.apple.developer.associated-domains": [
+          "applinks:invite-stage.any.coop",
+          "applinks:invite.any.coop"
+        ],
+        "com.apple.developer.networking.multicast": true,
+        "com.apple.developer.usernotifications.communication": true,
+        "com.apple.security.application-groups": [
+          "group.io.anytype.app.NA6HPWARQ2",
+          "group.com.itorah.shared"
+        ]
+      },
+      "applicationIdentifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2",
+      "getTaskAllow": false,
+      "readiness": "BLOCKED_MULTICAST_ABSENT_AND_NAMED_INSTALLATIONS_ABSENT",
+      "candidateUUIDIsFutureGrant": false,
+      "activationProfile": null,
+      "installedObservations": [
+        {
+          "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/0A466CDF-7A7E-4153-A179-F4EE2F61385D.mobileprovision",
+          "status": "ABSENT",
+          "sha256": null
+        },
+        {
+          "path": "/Users/m1/Library/MobileDevice/Provisioning Profiles/0A466CDF-7A7E-4153-A179-F4EE2F61385D.mobileprovision",
+          "status": "ABSENT",
+          "sha256": null
+        }
+      ],
+      "sourceEntitlements": "Config/Signing/AnytypeOwner.entitlements",
+      "sourceAPS": "development"
+    },
+    {
+      "target": "AnytypeNotificationServiceExtension",
+      "configurationID": "FAB500042F112300006805CC",
+      "product": "PlugIns/AnytypeNotificationServiceExtension.appex",
+      "bundle": "io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+      "profile": "E4EED30F-DD96-4CDD-BE87-C7A0F5444403",
+      "profileName": "iTorah Integration App Store Pinkha Notification 20261126 4ce34f33",
+      "profileID": "38SUL7R597",
+      "role": "notification",
+      "settingsSlots": 2,
+      "profileState": "ACTIVE",
+      "profileType": "IOS_APP_STORE",
+      "expiresAt": "2027-09-07T07:25:00.000+00:00",
+      "profileCMS": {
+        "bytes": 12637,
+        "sha256": "ffdf2d7165059e8c4e1110bb1eb87a913174dcd9c7d29e9fb77d1178c13a0c9f",
+        "rawPayloadNotIncluded": true
+      },
+      "requiredEffectiveEntitlements": {
+        "com.apple.security.application-groups": [
+          "group.io.anytype.app.NA6HPWARQ2"
+        ]
+      },
+      "applicationIdentifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+      "getTaskAllow": false,
+      "readiness": "EXACT_CURRENT_LITERAL_ENTITLEMENTS_COVERED_AT_OBSERVATION",
+      "candidateUUIDIsFutureGrant": false,
+      "activationProfile": {
+        "uuid": "E4EED30F-DD96-4CDD-BE87-C7A0F5444403",
+        "requiresRevalidationAtActivation": true
+      },
+      "installedObservations": [
+        {
+          "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision",
+          "status": "PRESENT_WHOLE_HASHED_NO_CMS_REPLAY",
+          "sha256": "ffdf2d7165059e8c4e1110bb1eb87a913174dcd9c7d29e9fb77d1178c13a0c9f"
+        },
+        {
+          "path": "/Users/m1/Library/MobileDevice/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision",
+          "status": "ABSENT",
+          "sha256": null
+        }
+      ],
+      "sourceEntitlements": "Config/Signing/AnytypeNotificationOwner.entitlements",
+      "sourceAPS": null
+    },
+    {
+      "target": "AnytypeShareExtension",
+      "configurationID": "FAB500052F112300006805CC",
+      "product": "PlugIns/AnytypeShareExtension.appex",
+      "bundle": "io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+      "profile": "87260B2C-E4A1-4282-B22F-05A21BED7B07",
+      "profileName": "iTorah Integration App Store Pinkha Share 20261126 4ce34f33",
+      "profileID": "229UX55GR2",
+      "role": "share",
+      "settingsSlots": 2,
+      "profileState": "ACTIVE",
+      "profileType": "IOS_APP_STORE",
+      "expiresAt": "2027-09-07T07:25:00.000+00:00",
+      "profileCMS": {
+        "bytes": 12573,
+        "sha256": "61e5be554263a7440d1bf7e4d2ed11b3eb8ba4858c312f103ad6662eef976e22",
+        "rawPayloadNotIncluded": true
+      },
+      "requiredEffectiveEntitlements": {
+        "com.apple.security.application-groups": [
+          "group.io.anytype.app.NA6HPWARQ2"
+        ]
+      },
+      "applicationIdentifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+      "getTaskAllow": false,
+      "readiness": "EXACT_CURRENT_LITERAL_ENTITLEMENTS_COVERED_AT_OBSERVATION",
+      "candidateUUIDIsFutureGrant": false,
+      "activationProfile": {
+        "uuid": "87260B2C-E4A1-4282-B22F-05A21BED7B07",
+        "requiresRevalidationAtActivation": true
+      },
+      "installedObservations": [
+        {
+          "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision",
+          "status": "PRESENT_WHOLE_HASHED_NO_CMS_REPLAY",
+          "sha256": "61e5be554263a7440d1bf7e4d2ed11b3eb8ba4858c312f103ad6662eef976e22"
+        },
+        {
+          "path": "/Users/m1/Library/MobileDevice/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision",
+          "status": "ABSENT",
+          "sha256": null
+        }
+      ],
+      "sourceEntitlements": "Config/Signing/AnytypeShareOwner.entitlements",
+      "sourceAPS": null
+    },
+    {
+      "target": "AnytypeWidgetExtension",
+      "configurationID": "FAB500062F112300006805CC",
+      "product": "PlugIns/AnytypeWidgetExtension.appex",
+      "bundle": "io.anytype.app.NA6HPWARQ2.homewidget",
+      "profile": "96311b3b-ceb3-461d-9f28-b343ca780c75",
+      "profileName": "MiniApps owner readback anytype_widget 45297066926",
+      "profileID": "NVG9HUHDN6",
+      "role": "widget",
+      "settingsSlots": 1,
+      "profileState": "ACTIVE",
+      "profileType": "IOS_APP_STORE",
+      "expiresAt": "2027-09-07T07:25:00.000+00:00",
+      "profileCMS": {
+        "bytes": 12405,
+        "sha256": "57feb03c52900e7d312b748d1798456e3929308a6bac8aac608e4822b92a5694",
+        "rawPayloadNotIncluded": true
+      },
+      "requiredEffectiveEntitlements": {},
+      "applicationIdentifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2.homewidget",
+      "getTaskAllow": false,
+      "readiness": "EXACT_CURRENT_LITERAL_ENTITLEMENTS_COVERED_AT_OBSERVATION",
+      "candidateUUIDIsFutureGrant": false,
+      "activationProfile": {
+        "uuid": "96311b3b-ceb3-461d-9f28-b343ca780c75",
+        "requiresRevalidationAtActivation": true
+      },
+      "installedObservations": [
+        {
+          "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision",
+          "status": "PRESENT_WHOLE_HASHED_NO_CMS_REPLAY",
+          "sha256": "57feb03c52900e7d312b748d1798456e3929308a6bac8aac608e4822b92a5694"
+        },
+        {
+          "path": "/Users/m1/Library/MobileDevice/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision",
+          "status": "PRESENT_WHOLE_HASHED_NO_CMS_REPLAY",
+          "sha256": "57feb03c52900e7d312b748d1798456e3929308a6bac8aac608e4822b92a5694"
+        }
+      ],
+      "sourceEntitlements": null,
+      "sourceAPS": null
+    }
+  ],
+  "originalMap": {
+    "bytes": 4676,
+    "gitBlobSHA1": "79d52696fa5de338b033db7011649c5bb0ec8cee",
+    "metadata": {
+      "st_ctime_ns": 1795646401023632600,
+      "st_dev": 16777232,
+      "st_gid": 20,
+      "st_ino": 39247253,
+      "st_mode": 33152,
+      "st_mtime_ns": 1795646401023632600,
+      "st_nlink": 1,
+      "st_size": 4676,
+      "st_uid": 501
+    },
+    "path": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-release-signing-map.json",
+    "redactions": [],
+    "schema": "pinkha-existing-release-signing-map-read-v1",
+    "sha256": "e3bb406527d152e18b5870fa7f412561eb0f5e716d537ed6af9cce4328a7e3f9",
+    "unchanged": true
+  },
+  "originalMapDisposition": "unchanged. It lists the main candidate as blocked and has only Hanlin-MiniApps/Otzaria export options. This proposal does not amend that operational map.",
+  "exportOptions": {
+    "candidate": {
+      "bytes": 1246,
+      "sha256": "c59f4d4c50f45711c57dfa9947d8d408080d416a9ef3fecbc84b47dccdb1877e",
+      "gitBlob": "5509afe406019d7e13645be421c1486018a90dd1"
+    },
+    "method": "app-store",
+    "methodBasis": "literal original retained; supported installed-Xcode spelling/options must be captured before activation",
+    "teamID": "NA6HPWARQ2",
+    "signingStyle": "manual",
+    "destination": "export",
+    "manageAppVersionAndBuildNumber": false
+  },
+  "blockers": [
+    "Owner has not selected the final bundle ID; the existing candidate and ASC record are not replaced.",
+    "The observed main profile 0A466CDF has no Multicast grant. Its UUID is a deliberate blocked preview, never a future-qualified profile.",
+    "The exact main profile was absent at both named installation paths. This is not a directory-wide absence claim.",
+    "Config/Signing/AnytypeOwner.entitlements retains aps-environment=development. Effective signed Archive AND IPA must show production. No automatic conversion is assumed and no entitlement is edited here.",
+    "Tools/MiniApps/owner-signing.json remains PENDING_APPLE_GRANT with null profile_evidence_run_id. The unchanged signed verify() gate therefore remains closed.",
+    "Accepted full current App, native/product/source/SDK/runtime evidence, release build number and release resource window remain unbound.",
+    "No qualified current owner-specific whole Archive/IPA receipt controller or installed-version Apple upload validator was located. The plan names actual existing source/system validators and leaves this orchestration gap explicit."
+  ],
+  "changes": {
+    "proposedProjectOnly": {
+      "targetBlocks": 4,
+      "settingValues": 10,
+      "otherWholeConfigurationsPreserved": 32
+    },
+    "proposedExportOptionsOnly": true,
+    "activeSigningMapChanged": false,
+    "activeEntitlementsChanged": false,
+    "activeProfilesChanged": false,
+    "activeCertificatesChanged": false,
+    "activeProjectChanged": false
+  },
+  "acceptance": {
+    "sourceStaticPreservation": "PASS",
+    "runtime": "NOT_RUN",
+    "archive": "NOT_RUN",
+    "ipa": "NOT_RUN",
+    "appleValidation": "NOT_RUN",
+    "upload": "NOT_RUN",
+    "testflightProcessing": "NOT_RUN",
+    "physicalDevice": "NOT_RUN"
+  }
+}

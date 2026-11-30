@@ -1,0 +1,80 @@
+{
+  "schema": "pinkha-owner-release272-independent-peer-handoff-v1",
+  "status": "PASS_SOURCE_ONLY_AFTER_CORRECTION",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "/root/miniapps_otzaria",
+  "reviewedSource": [
+    {
+      "name": "run_owner_release.py",
+      "gitBlob": "2a2a24d50c60eecbebdf8dc9a643b98c580d9696",
+      "bytes": 50871,
+      "sha256": "2124a8bd0b835e05e7872c0b0d30e8adae1565e59608610dbcee8ceee0ddf1a7",
+      "wholePrimaryUTF8Readback": true
+    },
+    {
+      "name": "release_application_inputs.py",
+      "gitBlob": "c19c6a08bf63aa16cdcd48ce712c213710a81824",
+      "bytes": 21875,
+      "sha256": "12e5128b926870453fc34097185aa6d16d7c8e82d33deadaf0a40f44cfe45fb2",
+      "wholePrimaryUTF8Readback": true
+    },
+    {
+      "name": "asc_internal_delivery.py",
+      "gitBlob": "d1a7a97ecea7f7095c8989182bbd7b5f6eee3132",
+      "bytes": 40691,
+      "sha256": "0b5ca37ee27a3621861db5753adbb00f389b7d957fac9a7198084c0038e923ed",
+      "wholePrimaryUTF8Readback": true
+    },
+    {
+      "name": "request.application.inactive.json",
+      "gitBlob": "ad121089ffe66c1fe4a261138f078788c950b44b",
+      "bytes": 8072,
+      "sha256": "96dc272aa62a6c41c4e287dec3cd2492b68625baf761536feba8a68e37953ded",
+      "wholePrimaryUTF8Readback": true
+    },
+    {
+      "name": "request.application.internal-delivery.inactive.json",
+      "gitBlob": "07ee675d31c2a99e130f5d12b615f1c66efe1956",
+      "bytes": 10513,
+      "sha256": "05443b82ef3951585560315dd3d2dd085117c40c9100927404cb44d8686b7634",
+      "wholePrimaryUTF8Readback": true
+    },
+    {
+      "name": "application-product-input.inactive.json",
+      "gitBlob": "5957c6a688ce0b939e56358c503dca529db30e3d",
+      "bytes": 10905,
+      "sha256": "1c9ad7ac0f039676368e6ede8adffc785aec4af9a52c1d094b9ac5464a053a93",
+      "wholePrimaryUTF8Readback": true
+    }
+  ],
+  "rows": [
+    {
+      "path": "review.json",
+      "gitBlob": "36cd2862a85369b29c63eab8bd2271877a47a946",
+      "bytes": 10516,
+      "sha256": "19a31dc892ebbb35d17c5a28f5f5b924614b0daa65f348c911f7fd47dd122aee",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "declaration-preservation.json",
+      "gitBlob": "042755a0a2383e1d9bb48663a2e794c9b6193e02",
+      "bytes": 4668,
+      "sha256": "3f4ac1b988d262d5cd23e9bf25ad405ff45d496f33617e4aced9f93897d7ba54",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "template-source-join.json",
+      "gitBlob": "28304f6ca2d1a4313a0f179d22042f91a203fd81",
+      "bytes": 6304,
+      "sha256": "8f5d244ac5e8f5da49fa0f249780f8af885af985ca94c3cd4e1a416fd9c67af4",
+      "wholePrimaryReadback": true
+    }
+  ],
+  "bytes": 21488,
+  "selectedSourceEdits": 0,
+  "originalBlockedDraftPreserved": "6b93903da0c8193952c6198291253eb6b8418f14",
+  "correctedBlocker": "Application-only cross-phase binding fields now identical in runner and ASC.",
+  "newScopedBlockers": [],
+  "runtime": "NOT_RUN; source-only review, no candidate import/AST/tests/host/Apple/ref action",
+  "rootOwns": "Whole author inverse, source integration, activation, qualification and all runtime"
+}
