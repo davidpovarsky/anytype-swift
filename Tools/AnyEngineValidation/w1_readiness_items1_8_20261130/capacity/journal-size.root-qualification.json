@@ -1,0 +1,35 @@
+{
+  "schema": "pinkha-w1-system-journal-size-original-qualification-v1",
+  "status": "READ_ONLY_SIZE_DIAGNOSTIC_NO_RECLAMATION",
+  "dispatch": {
+    "tool": "sentinel_exec",
+    "command": "/usr/bin/journalctl --disk-usage --no-pager",
+    "timeout": 15,
+    "background": false,
+    "scope": "One new read-only system-journal size diagnostic to evaluate an additional storage lead; no log payload output, no vacuum/rotation/delete or release."
+  },
+  "provider": {
+    "gitBlob": "74db4bddc7549458a6bcdc84ffd90989010ebaf4",
+    "bytes": 116,
+    "sha256": "e068909487a32e6e36dc069e964170a8b81ea9d817e5df57b1c55bb9a25dc713"
+  },
+  "output": {
+    "gitBlob": "9239718e01701d9b26a926de2aa670c705c12d53",
+    "bytes": 62,
+    "sha256": "d5b347b5faaba9b6effaa184e147c486ee0ad0cbf4e108c19ca0aaeffdae8334"
+  },
+  "observedText": "Archived and active journals take up 36.6M in the file system.",
+  "returncode": 0,
+  "duration": 0.07,
+  "exactByteCount": false,
+  "activeVersusArchivedBreakdown": false,
+  "memberInventory": false,
+  "recoveryEstablished": false,
+  "reclaimableBytesQualified": 0,
+  "release": false,
+  "rotation": false,
+  "vacuum": false,
+  "deletion": false,
+  "logPayloadRead": false,
+  "scope": "The new lead's reported combined36.6M is far below the last268,800,000-byte GNU initial shortfall even before active-file protection. No new capacity observation or release plan is derived. No further journal probe requested."
+}
