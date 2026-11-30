@@ -1,0 +1,167 @@
+{
+  "archive": {
+    "identity": {
+      "blocks512": 251464,
+      "bytes": 128748638,
+      "ctimeNS": 1795531454071258339,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 1558759,
+      "mode": 33188,
+      "mtimeNS": 1795531454071258339,
+      "nlink": 1,
+      "uid": 501
+    },
+    "openFiles": {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "-Fpn",
+        "/Users/m1/actions-runner-anytype/actions-runner-osx-arm64-2.338.2.tar.gz"
+      ],
+      "returncode": 1,
+      "stderr": "",
+      "stdout": ""
+    },
+    "path": "/Users/m1/actions-runner-anytype/actions-runner-osx-arm64-2.338.2.tar.gz",
+    "sha256": "25a065af409ffa317ab4d5a3b614dd15fc9c40f2172bc1b35a1b1258e919a388",
+    "stable": true
+  },
+  "at": "2026-11-30T20:24:06.256310+00:00",
+  "availableBytesObserved": 4588032000,
+  "budget": {
+    "actualFutureExtractionPeakMeasured": false,
+    "completePayloadChargeAllowancePerCopy": 469721088,
+    "directoryAndLinkBlockAllowancePerCopy": 8843264,
+    "filesystemBlockBytes": 4096,
+    "fullCopyRoundedFileBytes": 460877824,
+    "initialAdmissionBytes": 3623755776,
+    "logicalRegularBytesPerCopy": 438491542,
+    "osFloor": 2147483648,
+    "proofCap": 67108864,
+    "threeRolePayloadAllowance": 1409163264
+  },
+  "destinations": [
+    {
+      "exists": false,
+      "identity": null,
+      "path": "/Users/m1/builds/otzaria-original-sdk-runner-20261130"
+    },
+    {
+      "exists": false,
+      "identity": null,
+      "path": "/Users/m1/builds/otzaria-original-sdk-runner-20261130/debug"
+    },
+    {
+      "exists": false,
+      "identity": null,
+      "path": "/Users/m1/builds/otzaria-original-sdk-runner-20261130/iphoneos"
+    },
+    {
+      "exists": false,
+      "identity": null,
+      "path": "/Users/m1/builds/otzaria-original-sdk-runner-20261130/iphonesimulator"
+    }
+  ],
+  "elapsedSeconds": 4.174451833,
+  "guidance": [
+    {
+      "bytes": 7599,
+      "path": "/Users/m1/AGENTS.md",
+      "sha256": "d4285df272ba7837b57a48e27f6e11edc12012caa3017a713555b4baef4954ee",
+      "text": "\n\n<!-- mac-storage-daemon-v3 -->\n## Live shared Mac storage supervisor (2026-11-30)\n- The Mac runner has a persistent system LaunchDaemon `com.scaleway.mac-storage`, running as m1 every 600 seconds. Use actual live status, not historic free-space figures: `ssh -o BatchMode=yes scaleway-mac /Users/m1/.local/bin/mac-storage status`. Machine-readable receipt: `~/.local/state/mac-storage/status.json`. Manual bounded safe maintenance: `mac-storage maintain --seconds 180`; inspect first with `--dry-run`. If another cleanup owner holds the lock, do not start a second one.\n- BEFORE a new Apple build, reuse the exact compatible isolated source workspace, estimate actual next-phase incremental space need, and call `mac-storage plan --workspace \"$PWD\" --project PROJECT --profile SDK-CONFIGURATION` on Mac. Prefer the managed Xcode wrapper: `mac-storage build --workspace \"$PWD\" --project PROJECT --profile SDK-CONFIGURATION --need-gib ESTIMATED_INCREMENTAL_GIB -- -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' build`. Substitute real project/workspace/scheme/action. Use `-workspace` instead of `-project` when appropriate. The wrapper owns `-derivedDataPath`, `-clonedSourcePackagesDirPath`, and `-packageCachePath`; do not supply those flags to it. Existing custom/signing workflows may retain necessary manual commands, but must use live status, unique ownership, explicit paths, and safe maintenance at completion. Do not change signing or release gates.\n- Package download cache keys include Xcode version, architecture and dependency manifest/lockfile digests. Compatible dependency keys share the package download cache. DerivedData and mutable SourcePackages are isolated by workspace and build profile. Use `--dependency-file PATH` repeatedly to key additional relevant dependency files. Without a detected manifest/lock, the cache is scoped to the workspace. Do not share writable build products or mutable source checkouts across independent jobs.\n- Mark a genuinely disposable build `--ephemeral` only when its generated intermediates/index/module caches are no longer needed. The supervisor can retire those caches under pressure after completion; products, logs, archives, evidence and source are preserved. Reusable workspaces remain reusable; clean legacy compiler caches only after inactivity and live reference checks. Use `touch .storage-pin` in workspaces with planned work or special retention; remove only your own pin. Never perform arbitrary whole-workspace rm, mass simulator erasure, or deletion of unique release evidence.\n- 200 GiB free is aspirational, 100/50 GiB are warning/urgent cleanup levels, not admission gates. Estimate actual incremental need, include appropriate configurable OS margin (`--margin-gib`, default 2), and defer only operations that cannot fit. No fixed concurrency ceiling. Keep one writer per source workspace, independently scoped scratch for parallel jobs, and the same shared maintenance lock. The supervisor records actions and free-space measurements, and uses SHA-256 verified APFS copy-on-write for eligible identical immutable build products, Git packs and OS resources of shutdown test simulators. It does not remove simulator devices, sign-in state, credentials, Git history or unique evidence.\n- New jobs should adopt the wrapper; independently launched legacy jobs are not forcibly restarted or intercepted. If a required legacy workflow cannot adopt it, document why and follow the existing storage lifecycle policy.\n<!-- /mac-storage-daemon-v3 -->\n\n<!-- development-archive-v1 -->\n## Mandatory encrypted Development Archive (2026-11-30)\nThe owner's existing Google One/AI Pro 5 TB quota is connected to Windows, Scaleway Mac and Oracle using the verified private rclone crypt remote `dev_archive_crypt:` (backed by My Drive/Development Archive; encrypted names and contents). Cross-host synthetic upload, readback SHA-256 and OAuth refresh were verified. This is the default cold archive and cross-host artifact exchange for authorized development work. It is not a local filesystem, live build cache, Git remote, or production database. Do not buy extra cloud capacity solely for archived artifacts without explicit approval.\n- Before staging a heavy build, check actual free disk, existing archive receipts, and the live archive status. At completion or disk pressure, put closed unique build artifacts, IPA, archives, backups and evidence into `dev_archive_crypt:{builds|archives|backups|IPA|evidence}/<project>/<SHA-or-run-id>/`. Preserve all project-specific retention and release gates. Reuse existing verified archived artifacts instead of repeatedly downloading or duplicating.\n- Use the verified immutable single-file helper `archive-object.py` with the host's authorized rclone account. On Mac: `python3 ~/.local/bin/archive-object.py status`; on Oracle use ubuntu: `sudo -n -u ubuntu -H /usr/bin/python3 /home/ubuntu/.local/bin/archive-object.py status` (or logged-in ubuntu, or the authorized SentinelX account); on Windows: `py -3 \"$env:USERPROFILE\\.local\\bin\\archive-object.py\" status`. Actual upload: `archive-object.py put --category evidence --subpath PROJECT/RUN --source /exact/closed/file.tar.gz` with the appropriate Python interpreter. Restore: `archive-object.py get --remote evidence/PROJECT/RUN/file.tar.gz --sha256 EXACT_HASH --dest /new/local/file.tar.gz`. Existing helpers archive-offload.sh/.ps1 and archive-restore.sh/.ps1 are supplementary only: do not assume single-file/metadata fidelity without a successful test; prefer archive-object.py for individual immutable archives. For source trees, signed apps, xcarchives, xcresults, simulator/device state or directories requiring metadata/symlinks/xattrs/ACLs, archive to a portable metadata-preserving container first, with a verified restore recipe; check incremental staging capacity or use a separately reviewed streaming approach. Never assume ordinary object copy preserves filesystem semantics.\n- One owner per archive object/workspace. No credential/config/signing secret uploads, public links, raw unencrypted backend writes, destructive rclone sync/move/purge, active worktree deletion, or overwriting archived objects. Use explicit category/project/run paths. Record SHA-256, bytes, encrypted remote logical path, host, exact source, commit/run and verified read-back status; restore to a new local path and compare the recorded SHA-256. Only retire a local copy if owner/lease and open-file checks, unchanged source, backup/restore proof, retention/acceptance, and the user's deletion authority all permit it. Do not delete unique data automatically or merely because cloud space is large.\n- Google upload quotas and network throughput are finite; bound transfers, avoid duplicate uploads, observe actual errors and available quota, use stable verified receipts. Shared rclone OAuth client retirement notice is an outstanding risk; refresh/authenticate with the existing approved account, arrange dedicated OAuth before interruption, never expose tokens, passwords, or crypt configuration. No unapproved paid service or credential sharing.\n- Use this archive now for eligible cold artifacts, not for live Xcode/SwiftPM/Node builds. Maintain local working data and essential recent caches. The private archive is a new destination, not a claim that existing real project files have already been uploaded. Report actual verified bytes, destination, errors and local free-space measurements separately; coordinate archive work with other agents and Heartbeat.\n<!-- /development-archive-v1 -->\n"
+    },
+    {
+      "bytes": 7599,
+      "path": "/Users/m1/builds/AGENTS.md",
+      "sha256": "d4285df272ba7837b57a48e27f6e11edc12012caa3017a713555b4baef4954ee",
+      "text": "\n\n<!-- mac-storage-daemon-v3 -->\n## Live shared Mac storage supervisor (2026-11-30)\n- The Mac runner has a persistent system LaunchDaemon `com.scaleway.mac-storage`, running as m1 every 600 seconds. Use actual live status, not historic free-space figures: `ssh -o BatchMode=yes scaleway-mac /Users/m1/.local/bin/mac-storage status`. Machine-readable receipt: `~/.local/state/mac-storage/status.json`. Manual bounded safe maintenance: `mac-storage maintain --seconds 180`; inspect first with `--dry-run`. If another cleanup owner holds the lock, do not start a second one.\n- BEFORE a new Apple build, reuse the exact compatible isolated source workspace, estimate actual next-phase incremental space need, and call `mac-storage plan --workspace \"$PWD\" --project PROJECT --profile SDK-CONFIGURATION` on Mac. Prefer the managed Xcode wrapper: `mac-storage build --workspace \"$PWD\" --project PROJECT --profile SDK-CONFIGURATION --need-gib ESTIMATED_INCREMENTAL_GIB -- -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' build`. Substitute real project/workspace/scheme/action. Use `-workspace` instead of `-project` when appropriate. The wrapper owns `-derivedDataPath`, `-clonedSourcePackagesDirPath`, and `-packageCachePath`; do not supply those flags to it. Existing custom/signing workflows may retain necessary manual commands, but must use live status, unique ownership, explicit paths, and safe maintenance at completion. Do not change signing or release gates.\n- Package download cache keys include Xcode version, architecture and dependency manifest/lockfile digests. Compatible dependency keys share the package download cache. DerivedData and mutable SourcePackages are isolated by workspace and build profile. Use `--dependency-file PATH` repeatedly to key additional relevant dependency files. Without a detected manifest/lock, the cache is scoped to the workspace. Do not share writable build products or mutable source checkouts across independent jobs.\n- Mark a genuinely disposable build `--ephemeral` only when its generated intermediates/index/module caches are no longer needed. The supervisor can retire those caches under pressure after completion; products, logs, archives, evidence and source are preserved. Reusable workspaces remain reusable; clean legacy compiler caches only after inactivity and live reference checks. Use `touch .storage-pin` in workspaces with planned work or special retention; remove only your own pin. Never perform arbitrary whole-workspace rm, mass simulator erasure, or deletion of unique release evidence.\n- 200 GiB free is aspirational, 100/50 GiB are warning/urgent cleanup levels, not admission gates. Estimate actual incremental need, include appropriate configurable OS margin (`--margin-gib`, default 2), and defer only operations that cannot fit. No fixed concurrency ceiling. Keep one writer per source workspace, independently scoped scratch for parallel jobs, and the same shared maintenance lock. The supervisor records actions and free-space measurements, and uses SHA-256 verified APFS copy-on-write for eligible identical immutable build products, Git packs and OS resources of shutdown test simulators. It does not remove simulator devices, sign-in state, credentials, Git history or unique evidence.\n- New jobs should adopt the wrapper; independently launched legacy jobs are not forcibly restarted or intercepted. If a required legacy workflow cannot adopt it, document why and follow the existing storage lifecycle policy.\n<!-- /mac-storage-daemon-v3 -->\n\n<!-- development-archive-v1 -->\n## Mandatory encrypted Development Archive (2026-11-30)\nThe owner's existing Google One/AI Pro 5 TB quota is connected to Windows, Scaleway Mac and Oracle using the verified private rclone crypt remote `dev_archive_crypt:` (backed by My Drive/Development Archive; encrypted names and contents). Cross-host synthetic upload, readback SHA-256 and OAuth refresh were verified. This is the default cold archive and cross-host artifact exchange for authorized development work. It is not a local filesystem, live build cache, Git remote, or production database. Do not buy extra cloud capacity solely for archived artifacts without explicit approval.\n- Before staging a heavy build, check actual free disk, existing archive receipts, and the live archive status. At completion or disk pressure, put closed unique build artifacts, IPA, archives, backups and evidence into `dev_archive_crypt:{builds|archives|backups|IPA|evidence}/<project>/<SHA-or-run-id>/`. Preserve all project-specific retention and release gates. Reuse existing verified archived artifacts instead of repeatedly downloading or duplicating.\n- Use the verified immutable single-file helper `archive-object.py` with the host's authorized rclone account. On Mac: `python3 ~/.local/bin/archive-object.py status`; on Oracle use ubuntu: `sudo -n -u ubuntu -H /usr/bin/python3 /home/ubuntu/.local/bin/archive-object.py status` (or logged-in ubuntu, or the authorized SentinelX account); on Windows: `py -3 \"$env:USERPROFILE\\.local\\bin\\archive-object.py\" status`. Actual upload: `archive-object.py put --category evidence --subpath PROJECT/RUN --source /exact/closed/file.tar.gz` with the appropriate Python interpreter. Restore: `archive-object.py get --remote evidence/PROJECT/RUN/file.tar.gz --sha256 EXACT_HASH --dest /new/local/file.tar.gz`. Existing helpers archive-offload.sh/.ps1 and archive-restore.sh/.ps1 are supplementary only: do not assume single-file/metadata fidelity without a successful test; prefer archive-object.py for individual immutable archives. For source trees, signed apps, xcarchives, xcresults, simulator/device state or directories requiring metadata/symlinks/xattrs/ACLs, archive to a portable metadata-preserving container first, with a verified restore recipe; check incremental staging capacity or use a separately reviewed streaming approach. Never assume ordinary object copy preserves filesystem semantics.\n- One owner per archive object/workspace. No credential/config/signing secret uploads, public links, raw unencrypted backend writes, destructive rclone sync/move/purge, active worktree deletion, or overwriting archived objects. Use explicit category/project/run paths. Record SHA-256, bytes, encrypted remote logical path, host, exact source, commit/run and verified read-back status; restore to a new local path and compare the recorded SHA-256. Only retire a local copy if owner/lease and open-file checks, unchanged source, backup/restore proof, retention/acceptance, and the user's deletion authority all permit it. Do not delete unique data automatically or merely because cloud space is large.\n- Google upload quotas and network throughput are finite; bound transfers, avoid duplicate uploads, observe actual errors and available quota, use stable verified receipts. Shared rclone OAuth client retirement notice is an outstanding risk; refresh/authenticate with the existing approved account, arrange dedicated OAuth before interruption, never expose tokens, passwords, or crypt configuration. No unapproved paid service or credential sharing.\n- Use this archive now for eligible cold artifacts, not for live Xcode/SwiftPM/Node builds. Maintain local working data and essential recent caches. The private archive is a new destination, not a claim that existing real project files have already been uploaded. Report actual verified bytes, destination, errors and local free-space measurements separately; coordinate archive work with other agents and Heartbeat.\n<!-- /development-archive-v1 -->\n"
+    }
+  ],
+  "mutations": {
+    "archive": 0,
+    "builds": 0,
+    "destinationWrites": 0,
+    "listener": 0,
+    "locks": 0,
+    "registration": 0,
+    "toolInstallation": 0
+  },
+  "payload": {
+    "actualManifestSHA256": "86406811f27446cb4db56f56acaa5afdd86ad2f6b08e188c07416bf32c0d6706",
+    "allEntriesIdentical": true,
+    "forbiddenConfigurationMembers": [],
+    "identitiesStable": true,
+    "identityManifestSHA256": "bf475bef7577d8c7a1748c656d7cf5d0a9c38535c3117e1eec57d1e23e9b9ea9",
+    "mismatchCount": 0,
+    "mismatches": [],
+    "officialAllocatedBytesObserved": 460877824,
+    "officialEntriesCompared": {
+      "directories": 2152,
+      "regularBytes": 438491542,
+      "regularFiles": 9390,
+      "symlinks": 6
+    },
+    "officialLinks": [
+      {
+        "path": "externals/node24/bin/corepack",
+        "target": "../lib/node_modules/corepack/dist/corepack.js"
+      },
+      {
+        "path": "externals/node24/bin/npx",
+        "target": "../lib/node_modules/npm/bin/npx-cli.js"
+      },
+      {
+        "path": "externals/node24/bin/npm",
+        "target": "../lib/node_modules/npm/bin/npm-cli.js"
+      },
+      {
+        "path": "externals/node20/bin/corepack",
+        "target": "../lib/node_modules/corepack/dist/corepack.js"
+      },
+      {
+        "path": "externals/node20/bin/npx",
+        "target": "../lib/node_modules/npm/bin/npx-cli.js"
+      },
+      {
+        "path": "externals/node20/bin/npm",
+        "target": "../lib/node_modules/npm/bin/npm-cli.js"
+      }
+    ],
+    "officialManifestSHA256": "86406811f27446cb4db56f56acaa5afdd86ad2f6b08e188c07416bf32c0d6706",
+    "officialModeCounts": {
+      "directory:0o755": 2152,
+      "file:0o644": 9015,
+      "file:0o744": 233,
+      "file:0o755": 142,
+      "symlink:0o755": 6
+    },
+    "officialTopLevelNames": [
+      "bin",
+      "config.sh",
+      "env.sh",
+      "externals",
+      "run-helper.cmd.template",
+      "run-helper.sh.template",
+      "run.sh",
+      "safe_sleep.sh"
+    ],
+    "path": "/Users/m1/builds/otzaria-system-integration-runner-77df16aa-20261130",
+    "privateConfigurationContentRead": false,
+    "reserved": true,
+    "rootModeActual": 493,
+    "rootModeExpected": 493,
+    "sourceForCopy": false
+  },
+  "processCheck": {
+    "argv": [
+      "/bin/ps",
+      "-axo",
+      "pid=,ppid=,etime=,comm="
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "schema": "otzaria.sdk-runner-payload-readonly/1"
+}
