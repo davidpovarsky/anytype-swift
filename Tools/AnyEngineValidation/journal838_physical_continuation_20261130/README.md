@@ -13,8 +13,8 @@ This carrier supplies the previously missing seventeen-control installer and a p
 
 ## Current source
 
-- Installer template: `11960a770833d0eeb201c23129acfc4a1e5c43fd`.
-- Pure binding and qualification module: `f03f71217662e70b0f75c2670b3b4194d73f1bb1`.
+- Installer template: `9ae1f1ee76f186f8cabbff942ff06ec16a1dc625`.
+- Pure binding and qualification module: `37d25bf9f25f9f28c83e7fd8107dd663a839e64b`.
 - Static gzip packet: `d60a55cf2b0c12e4d5b35ca1627f0a874778ea37`.
 - Complete API, gates and exact future sequence: `contract.json`.
 - Complete source/donor/compression correspondence: `composition.json`.

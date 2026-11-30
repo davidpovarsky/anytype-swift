@@ -1,0 +1,75 @@
+{
+  "schema": "pinkha-journal838-timer-active-locator-doc-inverse-v1",
+  "status": "DOCUMENTATION_ONLY_NO_SOURCE_OR_POLICY_CHANGE",
+  "sourceCommit": "d5b7d7705e226616a00e917a2cd8b8a9371f7372",
+  "before": {
+    "contract": {
+      "gitBlob": "41ba86bbbd0734c2b8c090576d3912ebb6c67ac2",
+      "bytes": 30678,
+      "sha256": "14e4b16d83100a45f36faf7081b2e169d7b26610f74d7d22d678fa4d895eb357"
+    },
+    "README": {
+      "gitBlob": "bf3edf29abc82302d1848134cc87a13bb141de18",
+      "bytes": 5907,
+      "sha256": "4344188470a242a063c0a2ae7f557ba2a9da62b1e68a12a9ac4962134c35b452"
+    }
+  },
+  "after": {
+    "contract": {
+      "gitBlob": "08784badee314e77e63108b0fbfdda239b59d29e",
+      "bytes": 30714,
+      "sha256": "a458f3b571bd9f7da1289a1efed482b448db1aa8de88e755692e0175f7d910ea"
+    },
+    "README": {
+      "gitBlob": "db3b6411aaf783c9c35da21de33184fc9a7800e7",
+      "bytes": 5907,
+      "sha256": "6a321a15ddd782ab56ad5a4601a60431443167e7316cfb7f72ebf29dcba46b8e"
+    }
+  },
+  "rules": [
+    {
+      "subject": "contract",
+      "before": "exact11960 template",
+      "after": "exact 9ae1f1ee76f186f8cabbff942ff06ec16a1dc625 template",
+      "occurrences": 1
+    },
+    {
+      "subject": "README",
+      "before": "- Installer template: `11960a770833d0eeb201c23129acfc4a1e5c43fd`.",
+      "after": "- Installer template: `9ae1f1ee76f186f8cabbff942ff06ec16a1dc625`.",
+      "occurrences": 1
+    },
+    {
+      "subject": "README",
+      "before": "- Pure binding and qualification module: `f03f71217662e70b0f75c2670b3b4194d73f1bb1`.",
+      "after": "- Pure binding and qualification module: `37d25bf9f25f9f28c83e7fd8107dd663a839e64b`.",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardAndReverseExact": true,
+  "allPredecessorReferencesRetained": true,
+  "codeUnchanged": {
+    "installer": {
+      "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+      "bytes": 34423,
+      "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+    },
+    "continuation": {
+      "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+      "bytes": 70697,
+      "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
+    },
+    "composition": {
+      "gitBlob": "6dad02da4538a95bc45769ebe7b0dadfcaf080cb",
+      "bytes": 41934,
+      "sha256": "c1592b3bbbd1dd966272d50f9c8a1c26f6cb26cc17ad24cc2640715ca0fb7566"
+    }
+  },
+  "reason": "Root correctly noted that active step3 and two active README bullets retained the prior template/module locator after the code-only timer correction. Only those three current instructions change; historical references remain exact.",
+  "activity": {
+    "host": false,
+    "pythonParse": false,
+    "execution": false,
+    "suiteReplay": false
+  }
+}
