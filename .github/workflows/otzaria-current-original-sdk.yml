@@ -53,6 +53,16 @@ jobs:
         with:
           python-version: '3.12.10'
           architecture: arm64
+      - name: Verify current and historical ownership controls
+        working-directory: candidate
+        timeout-minutes: 2
+        env:
+          PYTHONPATH: Tools/OriginalEditor
+        run: >-
+          python3 -B -m unittest
+          HostedSDK.test_current_logging_ownership
+          HostedSDK.test_private_asset_names
+          SharedRuntime.test_shared_runtime_ownership -v
       - name: Restore qualified native input and execute the full original SDK
         id: sdk
         shell: bash

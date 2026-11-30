@@ -9,8 +9,9 @@ from pbx_source import require
 from release_contract import write
 from release_process import command
 from release_symbols import complete_definitions
-from verify_framework_ownership import (RUNTIME, EDITOR, HOST_PRODUCTS, DEPENDENCY_MODULE_OWNERS, verify_definitions,
+from HostedSDK.verify_hosted_framework_ownership import (RUNTIME, EDITOR, HOST_PRODUCTS, DEPENDENCY_MODULE_OWNERS, verify_definitions,
     dependency_source_inventory)
+from hosted_logging_ownership import observe_current_logging_product
 
 
 def verify_ownership(root, evidence, work, qualification, source, before, platform_name):
@@ -55,6 +56,7 @@ def verify_ownership(root, evidence, work, qualification, source, before, platfo
         binaries[key] = {'path': str(binary.relative_to(work)), 'sha256': sha256(binary)}
         symbols[key] = set(command(['xcrun', 'nm', '-gjU', str(binary)], root, evidence,
                                    'shared-provider-definitions-' + key, 600).splitlines())
+    logging_profile = observe_current_logging_product(root, distribution, pins, binaries)
     definitions = verify_definitions(symbols)
     loads = command(['xcrun', 'otool', '-L', str(distribution / 'Frameworks' / (EDITOR + '.framework') / EDITOR)],
                     root, evidence, 'shared-provider-original-loads', 30)
@@ -85,6 +87,7 @@ def verify_ownership(root, evidence, work, qualification, source, before, platfo
         binary_identity=binaries, complete_symbol_extractions=extractions,
         shared_host_products=HOST_PRODUCTS, shared_module_declarations=modules,
         shared_dependency_module_owners=DEPENDENCY_MODULE_OWNERS,
+        current_hosted_logging_profile=logging_profile,
         definition_count=definitions['selected_definition_count'],
         selected_definitions_sha256=sha256(evidence / 'shared-provider-selected-definitions.json'),
         host_module_definition_counts=definitions['host_module_definition_counts'],

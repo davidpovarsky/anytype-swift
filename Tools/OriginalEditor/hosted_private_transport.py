@@ -64,17 +64,45 @@ def download(expected, path):
     return path
 
 
+def upload_error_metadata(result):
+    """Retain bounded error enums/status, never raw API output or credentials."""
+    detail = {'returncode': result.returncode}
+    match = re.search(rb'\(HTTP ([1-5][0-9]{2})\)', result.stderr[:16384])
+    if match:
+        detail['http_status'] = int(match.group(1))
+    if len(result.stdout) <= 16384:
+        try:
+            body = json.loads(result.stdout)
+        except (ValueError, UnicodeError, RecursionError):
+            body = {}
+        if isinstance(body, dict) and isinstance(body.get('errors'), list):
+            errors = []
+            for item in body['errors'][:8]:
+                if isinstance(item, dict):
+                    allowed = {'resource': {'ReleaseAsset'}, 'code': {'already_exists'}, 'field': {'name'}}
+                    safe = {key: item[key] for key, values in allowed.items()
+                            if isinstance(item.get(key), str) and item[key] in values}
+                    if safe:
+                        errors.append(safe)
+            if errors:
+                detail['errors'] = errors
+    else:
+        detail['body_omitted_over_bytes'] = 16384
+    return detail
+
+
 def upload(path, name):
     release = private_release()
     require(re.fullmatch(r'[A-Za-z0-9._-]+', name)
-            and not any(x['name'] == name for x in release['assets']),
+            and not any(x['name'].casefold() == name.casefold() for x in release['assets']),
             'Private artifact name is unsafe or already exists; no replacement allowed')
     digest = sha(path)
     result = subprocess.run(['gh', 'api', '--method', 'POST',
         'https://uploads.github.com/repos/' + REPOSITORY + '/releases/' + str(RELEASE) + '/assets?name=' + name,
         '-H', 'Content-Type: application/octet-stream', '--input', str(path)],
         capture_output=True, timeout=1800)
-    require(result.returncode == 0, 'Private draft artifact upload failed')
+    require(result.returncode == 0, 'Private draft artifact upload failed: '
+            + json.dumps(upload_error_metadata(result), sort_keys=True))
     value = json.loads(result.stdout)
     require(value['state'] == 'uploaded' and value['size'] == path.stat().st_size
             and value['digest'] == 'sha256:' + digest, 'Private uploaded digest or byte count differs')

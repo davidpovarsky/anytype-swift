@@ -204,7 +204,7 @@ def main():
                            ('QUALIFICATION.json', work / 'distribution/QUALIFICATION.json')):
             if path.is_file():
                 try:
-                    terminal.append(upload(path, prefix + '-' + name))
+                    terminal.append(upload(path, prefix + '-terminal-' + name))
                 except BaseException as error:
                     result.setdefault('terminal_upload_errors', []).append({'name': name, 'error': str(error)})
         result['terminal_assets'] = terminal

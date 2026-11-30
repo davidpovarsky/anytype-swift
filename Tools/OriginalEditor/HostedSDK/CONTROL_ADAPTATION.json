@@ -131,7 +131,7 @@
     "Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py": {
       "original_path": "Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py",
       "original_sha256": "e235c753c4b898017d74c37f7386a3251d9f0221062552d69540b1b72a9139c1",
-      "adapted_sha256": "d3603c153106fe6a0888f9dd3898a50496cc5daf52856346cd73dcd1c46bc15d",
+      "adapted_sha256": "222007868b4f524774da7e90043e857c521017689804fd2de6853db30a2298cf",
       "edits": [
         {
           "before": "from framework_profile import source_observation, sha256, blob",
@@ -140,6 +140,18 @@
         {
           "before": "from run_framework_acceptance import command, write",
           "after": "from run_hosted_framework_acceptance import command, write"
+        },
+        {
+          "before": "# The original dynamic Logger product owns the shared swift-log module. MCP\n# must bind to that same implementation after its admitted dependency upgrade.\nDEPENDENCY_MODULE_OWNERS = {'Logging': 'Logger'}",
+          "after": "# The current hosted profile is source- and binary-bound before symbol checks;\n# the historical SharedRuntime profile and its Logger expectation are unchanged.\nfrom hosted_logging_ownership import DEPENDENCY_MODULE_OWNERS, observe_current_logging_product"
+        },
+        {
+          "before": "    definitions = verify_definitions(symbols)",
+          "after": "    logging_profile = observe_current_logging_product(root, distribution, pins, binaries)\n    definitions = verify_definitions(symbols)"
+        },
+        {
+          "before": "        shared_dependency_module_owners=DEPENDENCY_MODULE_OWNERS,",
+          "after": "        shared_dependency_module_owners=DEPENDENCY_MODULE_OWNERS,\n        current_hosted_logging_profile=logging_profile,"
         }
       ]
     },
@@ -251,7 +263,7 @@
     "Tools/OriginalEditor/HostedRelease/release_ownership.py": {
       "original_path": "Tools/OriginalEditor/DeviceRelease/release_ownership.py",
       "original_sha256": "a843afe2e0715fd3d6be1fbf3c412be9bd8a7b4fd1847aab5e6ba2f562efa996",
-      "adapted_sha256": "4f6026b3dd621ca5983ae43e1f2ef1b4901d8f2d9aa9bf572666beca0a0620d5",
+      "adapted_sha256": "87e6cbe89f8b340ca792caabbd775f1ecbe993c4e1209e85b1a43d55483ed221",
       "edits": [
         {
           "before": "from framework_profile import source_observation, sha256",
@@ -272,6 +284,18 @@
         {
           "before": "        hanlin_package_files=hanlin['files'],",
           "after": "        hanlin_package_files=hanlin['files'],\n        hanlin_assistant_capabilities=hanlin.get('assistantCapabilities'),\n        hanlin_original_native_inputs=hanlin.get('nativeInputs'),"
+        },
+        {
+          "before": "from verify_framework_ownership import (RUNTIME, EDITOR, HOST_PRODUCTS, DEPENDENCY_MODULE_OWNERS, verify_definitions,\n    dependency_source_inventory)",
+          "after": "from HostedSDK.verify_hosted_framework_ownership import (RUNTIME, EDITOR, HOST_PRODUCTS, DEPENDENCY_MODULE_OWNERS, verify_definitions,\n    dependency_source_inventory)\nfrom hosted_logging_ownership import observe_current_logging_product"
+        },
+        {
+          "before": "    definitions = verify_definitions(symbols)",
+          "after": "    logging_profile = observe_current_logging_product(root, distribution, pins, binaries)\n    definitions = verify_definitions(symbols)"
+        },
+        {
+          "before": "        shared_dependency_module_owners=DEPENDENCY_MODULE_OWNERS,",
+          "after": "        shared_dependency_module_owners=DEPENDENCY_MODULE_OWNERS,\n        current_hosted_logging_profile=logging_profile,"
         }
       ]
     },
@@ -442,5 +466,20 @@
     "AI_Hanlin_is_original_shared_host_product": true,
     "native_product_source_changed": false,
     "original_debug_controls_removed": false
+  },
+  "current_hosted_logging_profile": {
+    "schema": "otzaria.current-hosted-logging-product/1",
+    "validator": "Tools/OriginalEditor/hosted_logging_ownership.py",
+    "validator_sha256": "e4fefe9b5b481d837849de4490f19eaf17345dc78e0e6a8652c0ee2cfc627ec4",
+    "dependency_module_owners": {
+      "Logging": "Logging_35C93DA702091ECE_PackageProduct"
+    },
+    "historical_shared_runtime_default_unchanged": {
+      "Logging": "Logger"
+    },
+    "native_product_source_changed": false,
+    "single_provider_requirement_removed": false,
+    "observed_original_run_id": 46322771839,
+    "source_identity_only": true
   }
 }
