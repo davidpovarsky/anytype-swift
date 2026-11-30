@@ -1,0 +1,133 @@
+{
+  "actions": {
+    "ASTParses": 0,
+    "artifactReads": 0,
+    "candidateImports": 0,
+    "hostActions": 0,
+    "refMutations": 0,
+    "runtimeInvocations": 0,
+    "sourceEdits": 0,
+    "testsExecuted": 0
+  },
+  "activation": {
+    "ciphertextActuallyProduced": false,
+    "finalProducerTuple": null,
+    "privateRestoreVerified": false,
+    "productsAccepted": false,
+    "requestReady": false,
+    "runtimeAccepted": false,
+    "t5Ready": false
+  },
+  "concreteBlockers": [],
+  "findings": [
+    {
+      "area": "First failure and receipt failure",
+      "finding": "Uses the literal original FirstFailure and execute_lane declarations. Original command/stage failure is observed before later runtime,cleanup,custody or write failure. FirstFailure.retain mutates the result to FAIL and records receipt failures if write fails. A failed plan/checkpoint prevents the next fresh plan. No later encryption success replaces the initial failure."
+    },
+    {
+      "area": "Final custody and closure",
+      "finding": "Before encryption the source rechecks original inputs/products/custody/control identities,requires actual original groups closed and every invoked owned simulator observed Shutdown. No unresolved group may start Node. Only pending successful runtime with no first failure becomes success after authenticated ciphertext. Post-encryption group observation,whole-job budget/closure/final-input gates and retained terminal receipt remain required. Return0 needs both success and receipt retention."
+    },
+    {
+      "area": "Original two-plan Consumer",
+      "finding": "Original Consumer __init__,command,container,installed,create,appearance,read_private,stage,preserve,native_ui andfreshness bodies are loaded unchanged. New wrappers admit only five sequential invocations: native preparation,core UI2,HE/light R08,HE/dark R08,and separate native freshness. This is five unique methods/six executions. Wrappers call super().stage/super().appearance whole and advance only after original PASS. Original tokens,fixture/current note data,source/run identities,strict environment equality and the original allowance=300 parameter are preserved; the delegated native/UI timeout selection remains the original stage implementation."
+    },
+    {
+      "area": "Original semantic evidence",
+      "finding": "Original native_ui keeps native credential/fixture identity,actual mutations,note lifecycle receipt,distinct original process exclusions and both R08 receipts/setting readbacks. Original freshness keeps source contract,native account root and exact original gateway validator. These callbacks are delegated,not reproduced by a source-only surrogate. No historical36 or pending9 behavior is claimed executed."
+    },
+    {
+      "area": "Exact Node admission",
+      "finding": "T5Commands extends the unchanged HostedCommands/owner. It permits only one exact120s checked capacity-admitted preflight and one exact120s seal with fixed Node executable,original crypto script SHA,exact private plan path and exact labels. Node injection environment variables are removed. Every attempted Node phase is consumed even after a run failure; seal additionally requires all known groups absent. Publication/crypto independently verify the full Node/non-system-image identity and the existing public-only recipient."
+    },
+    {
+      "area": "Privacy and resource boundaries",
+      "finding": "Publication is byte-identical apart from its profile import. Whole original26407-byte encryptor and625-byte public key are unchanged. It preserves8GiB plaintext/16MiB manifest bounds,extra ciphertext allocation and2GiB+512MiB disk reserve. Materialized App/NativeUI input custody is separately charged and kept outside the runtime encryption scope. Public upload remains only allowlisted/scanned public evidence and ciphertext; raw account stores,credentials,XCResults and arbitrary receipts are not exposed by the new workflow."
+    }
+  ],
+  "notReviewedAsAcceptance": [
+    "Actual current App/NativeUI product or allocation binding",
+    "Runtime Node/SDK/toolchain/device observation",
+    "Execution of original T5 methods,encrypted custody or restored bytes",
+    "Complete broader T5 inverse/fixture/compiler source selection",
+    "Release,TestFlight,physical device,VoiceOver or full-space reader acceptance"
+  ],
+  "originalCryptoWholeUnchanged": true,
+  "originalPublicRecipientWholeUnchanged": true,
+  "originalPublicationChangeOnly": "from profile import -> from t5_profile import",
+  "originalRuntimeDeclarationsWhole": {
+    "FirstFailure": {
+      "bytes": 1656,
+      "gitBlob": "8aba15ce2a23896a812b8d6291d79c7094bb7627",
+      "sha256": "c096521a7303ee03d1db472dc0b03a7abc7e87c30fa2b445506393059af216af"
+    },
+    "execute_lane": {
+      "bytes": 4360,
+      "gitBlob": "e8672cbe8fcf0818bcbe06d6023c705197b50911",
+      "sha256": "2ddc6ad44e35f4858c7c69c4b61fcdb1e3f5eb69e1a2d46edf4dd7de825d7e18"
+    }
+  },
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "apple_release",
+  "schema": "pinkha-current-application-t5-finite-independent-peer-v1",
+  "scope": "Finite independent review of current run.py final first-failure/encrypted-custody flow and t5_bridge.py original Consumer delegation/exact Node admission. Mini/Root own the broader source/compiler/profile/inverse review.",
+  "sourceBodies": {
+    "after/publication.py": {
+      "bytes": 12178,
+      "gitBlob": "01173a7682e13e66500c6c536d8d0b2821cf46cc",
+      "sha256": "16d3e5acad9170a14d624bd447cf952b68ac47ad55a701f0943baf0f1ee8028e"
+    },
+    "after/registration/pinkha-current-application-t5.yml.inactive": {
+      "bytes": 2642,
+      "gitBlob": "d4ccda2eace123fc9e8badc716b6704d20d25a86",
+      "sha256": "9cb4c7a0dfed29fe7903a4e8686fb2912a67f48f09d402be564e6ef626d6b3fa"
+    },
+    "after/run.py": {
+      "bytes": 30108,
+      "gitBlob": "de1e7d8af13114728c0dbd368335e025ac98f8e8",
+      "sha256": "a14043d564e5bb3ed4c94e19759d6f708405fedd887d6be16c9732a54cbf2fd8"
+    },
+    "after/t5_bridge.py": {
+      "bytes": 10200,
+      "gitBlob": "2baa0642990ebc2578fae3c91f8f9b65c4207b2c",
+      "sha256": "b0b2e9b612881bac3303c3e2d35e873af3e8644a87a936c552beac7eec871c7f"
+    },
+    "after/t5_originals.py": {
+      "bytes": 6759,
+      "gitBlob": "bc31379d9c66ccd8d5b15434263880ae27aaa9d7",
+      "sha256": "cd4100c8af61119c511346091443d0632d7b2061fa8eebba1a3cc5238e04a3f7"
+    },
+    "after/t5_profile.py": {
+      "bytes": 12662,
+      "gitBlob": "ea4d6508d1e9037c3f60b2cdaaaf7603fa9ffddc",
+      "sha256": "738b84fac2a5126dc64d330b8adc06e798a1b08e28de164ac17b18b506dd353d"
+    },
+    "before/custody_crypto.mjs": {
+      "bytes": 26407,
+      "gitBlob": "41f0dd2bb2bbafa551ae68369c79906c2dbd3990",
+      "sha256": "469ec4884cb377972265b2b58bc6fd1ef7db757a050b5204019ae00b64f3af0a"
+    },
+    "before/publication.py": {
+      "bytes": 12175,
+      "gitBlob": "bd483c873f9fb4f850c19ee8cb55509bc8cbd796",
+      "sha256": "bbdcb6cd24ea4f0a1629692cd86f74df0dacd47d078efe4d7dbcd1de77e00d5b"
+    },
+    "before/recipient-public.pem": {
+      "bytes": 625,
+      "gitBlob": "6639a443c00a1bf74ee7848ff18ae08a7445013f",
+      "sha256": "47a137c28c8564ba8c913b00db9a9e47e5669092b7112e10adfec59949cf6853"
+    },
+    "before/run.py": {
+      "bytes": 23922,
+      "gitBlob": "a5baab80ca541057b369994b01cd35c8cb736777",
+      "sha256": "b95a9c72d1a9b048df36216ea81d49966462e04f7c2887473b1ed11f84698d47"
+    }
+  },
+  "status": "PASS_SOURCE_ONLY",
+  "wholePrimaryEqualsLocal": [
+    "after/run.py",
+    "after/t5_bridge.py",
+    "before/run.py",
+    "before/publication.py"
+  ]
+}

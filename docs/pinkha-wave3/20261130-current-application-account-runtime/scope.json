@@ -1,0 +1,148 @@
+{
+  "allProductsAndAllocationsUnbound": true,
+  "currentSupportCount": 21,
+  "currentTestSource": {
+    "bytes": 32664,
+    "gitBlob": "b8cd5f02d0bd0833f65a24debea01a56d2d7fa8c",
+    "sha256": "ad220f6e26175308251b11efb892bc9ce0fd2bf05ad84fe6dfd1433d41cf44fc"
+  },
+  "newRuntimeSource": {
+    "bytes": 30140,
+    "gitBlob": "5c069c1300dd1312f1c25a7f6cc7645889dc8037",
+    "sha256": "f7d4e502d88acd4c34ec5e7916625793932ddf4c969345562cafb4d5d898b724"
+  },
+  "noExistingSharedSourcesModified": true,
+  "originalProfile": {
+    "Tools/PinkhaDualEngineRuntime/hosted_account_runtime/profile.json": {
+      "bytes": 15175,
+      "gitBlob": "710c5a02674a1021afc74289d45d6aae00f44bae",
+      "sha256": "a3dd1da0b02427ec597e59538fd2dad873f84f10fdad719953a6ea86eff6f855"
+    },
+    "Tools/PinkhaDualEngineRuntime/hosted_account_runtime/profile.py": {
+      "bytes": 18715,
+      "gitBlob": "eb21bea02c35f651baf2bad72efc903c42a5ea7f",
+      "sha256": "a640265a8f37b0a108e7e15092646a9afd3f211eedb3a620ba68bd4ebb92a612"
+    },
+    "Tools/PinkhaDualEngineRuntime/hosted_account_runtime/source-inverse.json": {
+      "bytes": 853,
+      "gitBlob": "c008d8039675bed8bbb33c43196526da2320ec14",
+      "sha256": "2b7ca55648670b8f9766c2539d93bdd4742d5ff919e294dcbdcc46665c186585"
+    }
+  },
+  "parentCommonManifest": {
+    "bytes": 109914,
+    "gitBlob": "6c063e168b15f96cf0c656c095c447e7b9f3a857",
+    "sha256": "52cd264d93d3fbc8cc35b43c2b900a69c479f0c7feb898e2a9eb5937774d7962"
+  },
+  "processContract": {
+    "caseSignalWaitSeconds": 20,
+    "enumerationTimeoutSeconds": 180,
+    "existingConsumerOnly": true,
+    "newWorkflowOrRuntimeRouteCreated": false,
+    "originalCommandBarrierRequiredBeforeCompilerWitness": true,
+    "originalRawXCResultAndLogsRequired": true,
+    "parallelTestingEnabled": false,
+    "sameValidatorInstanceRequired": true,
+    "suiteTimeoutSeconds": 600,
+    "testTimeLimitSeconds": 120
+  },
+  "scope": {
+    "appLanguage": "en",
+    "appearance": "light",
+    "cases": 5,
+    "currentNativeUIRequired": false,
+    "deviceFamily": "ipad",
+    "laneScope": {
+      "account-startup-stop-retry-hosted": [
+        4,
+        5
+      ]
+    },
+    "laneSuccessStatus": "PASS_ORIGINAL_ACCOUNT_RUNTIME4_SUITE",
+    "lanes": [
+      "account-startup-stop-retry-hosted"
+    ],
+    "methods": 4,
+    "originalRoute": "Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/original_lane.py",
+    "originalRuntimeDeclarations": {
+      "CommandAdmission": {
+        "bytes": 1902,
+        "gitBlob": "941eeece6ede65e433302d116102b15356824e56",
+        "sha256": "0f32018057529e88ecff5373d893bfccd0f8ad0e17e60ad10382c85e3fc962a3"
+      },
+      "execute_lane": {
+        "bytes": 5254,
+        "gitBlob": "616ba5fcc91c5c743bb688ea3509d06cafec0c91",
+        "sha256": "7dfeb981ce528f52220f6ac09a39e31b16a8a31550d3fd7e8f53d9b7ecea525a"
+      },
+      "include_lane_cleanup": {
+        "bytes": 566,
+        "gitBlob": "a10554c03a62420bc0ea2deb545e80c26c1b0cf8",
+        "sha256": "de73e0851bfc88c43b817ebfe33e727454d5d09e1df909983bb07dd72a3021bd"
+      },
+      "lane_summary": {
+        "bytes": 2491,
+        "gitBlob": "842c1d07325810cdaa595b49f8e184b4286bebf8",
+        "sha256": "f3583e73ae683f5dafb616fc3a61dff2be3ecc7cb8de64b9b3a01eac113bcdf8"
+      },
+      "retain_receipt": {
+        "bytes": 484,
+        "gitBlob": "5a2026e8fea9d836f9db26dc956b2a36fef5eb33",
+        "sha256": "1c68010a29d4dff62ed91eb24c5ff61562acaf2fe663892716fc6f97a062b94f"
+      },
+      "select_runtime": {
+        "bytes": 1607,
+        "gitBlob": "764dae2b1e554bc59f4a955519e00a8e587525af",
+        "sha256": "36132229859cd49b156db5b2db7d96ad18904a49aa6fe3e569768d265944fbd7"
+      },
+      "verify_created_device": {
+        "bytes": 1227,
+        "gitBlob": "426c2dd68ec9c1e2e79c299dcd5ae73f7903cb82",
+        "sha256": "0ef1ce6d530dd57b6c672d3546828f96499f5624b949f770b80cfe4309837385"
+      }
+    },
+    "originalTargets": {
+      "account-startup-stop-retry-hosted": "AnytypeTests"
+    },
+    "profileDirectory": "Tools/PinkhaDualEngineRuntime/hosted_account_runtime",
+    "requiredTestSources": {
+      "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift": "ad220f6e26175308251b11efb892bc9ce0fd2bf05ad84fe6dfd1433d41cf44fc"
+    },
+    "runtimeMethods": [
+      "CommandAdmission",
+      "retain_receipt",
+      "select_runtime",
+      "verify_created_device",
+      "execute_lane",
+      "lane_summary",
+      "include_lane_cleanup"
+    ],
+    "selectedTarget": "AnytypeTests"
+  },
+  "wholeSelectedMethodsUnchanged": {
+    "accountReplacementRejectsPendingSelectionAndLateBootstrap": {
+      "afterOffset": 7779,
+      "beforeOffset": 7779,
+      "bytes": 2650,
+      "sha256": "ade53a2a8abfe3319a1ede1f727bad8949c070acf38642a5321315ca8a22adbb"
+    },
+    "cachedSameSpaceFailedBootstrapRetriesOnceWithoutWorkspaceReopen": {
+      "afterOffset": 10430,
+      "beforeOffset": 10430,
+      "bytes": 2290,
+      "sha256": "f0e7834616860cb4b6b70e3fc7fa24e1890e92f948ce095aefb29325187b24da"
+    },
+    "queuedPublicationCannotReopenOwnersAfterStop": {
+      "afterOffset": 5337,
+      "beforeOffset": 5337,
+      "bytes": 2441,
+      "sha256": "f537f10f05ba4f244c225820a8d724c99e8656c0e9fc4abd1149975a061c0471"
+    },
+    "startupStopRetiresOriginalAttemptAndDrainsBeforeReplacement": {
+      "afterOffset": 2366,
+      "beforeOffset": 2366,
+      "bytes": 2970,
+      "sha256": "c2a667b448e01c8dbc4d96acbc9ead0e61cccef641c6f1dd092df330d91ca8dd"
+    }
+  }
+}

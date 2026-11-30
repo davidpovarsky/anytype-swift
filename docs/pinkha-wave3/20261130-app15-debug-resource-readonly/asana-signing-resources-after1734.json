@@ -1,0 +1,164 @@
+{
+  "schema": "pinkha-asana-bounded-signing-resource-observation-v1",
+  "observedDate": "2026-11-30",
+  "readWindowUTC": {
+    "start": "18:22:52",
+    "complete": "18:24:07"
+  },
+  "cutoff": "2026-11-30T17:34:00.000Z",
+  "taskCount": 5,
+  "readCalls": 5,
+  "scope": "Only the five Root-specified tasks and their notes/returned comments; no linked task expansion.",
+  "tasks": [
+    {
+      "role": "HQ",
+      "task": "1220972745449584",
+      "name": "[W3][HQ-51 המשך 29.11] אינטגרציה, קבלה ו־TestFlight — יומן המשך",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1220972745449584",
+      "modified_at": "2026-11-30T18:23:01.933Z",
+      "commentLimit": 50,
+      "returnedComments": 50,
+      "oldestReturned": "2026-11-30T05:13:11.972Z",
+      "latestReturned": "2026-11-30T18:23:01.933Z",
+      "latestStory": "1221031120744906",
+      "recent": [
+        {
+          "gid": "1221029479530190",
+          "created_at": "2026-11-30T17:39:18.594Z",
+          "created_by": {
+            "gid": "1219597879016933",
+            "name": "דוד פוברסקי",
+            "resource_type": "user"
+          },
+          "resource_type": "story",
+          "text": "W3 — קבלת Host מקורית ואימות מקור כלי הקבלה (30.11, סביב 17:38 UTC)\n\nריצת Hanlin המקורית 46464161362, ניסיון 2, על 441b0cb4ca01e4bbd4db477cb5ca9e68a514f868: בדיקות Host עברו 191/191, lifecycle עברו 7/7, CLI עבר 1/1 וגם packed jitless probe עבר. אין כישלונות או דילוגים בקבוצות אלה. הארכיון המקורי 15402863731 נשמר ואומת; RuntimeHostResources.zip המקורי הוא SHA256 a443719925fc6089eb9b81b5d338d3d2cbb07e21b688032b41d7a1eb4a214cf7.\n\nה־job הכולל נכשל לאחר הבדיקות, בשער הייצוא המקורי: NativeScript launcher has not received Hanlin's original wrapper. סדר ההתקנה במקור מסביר כיצד npm ci מאוחר החליף את ה־launcher המוכן; גוף ה־launcher שנדרס לא נשמר ולכן אין טענת אימות שלו. SDK מכין המשך מצומצם שמשחזר את ארכיון Host ואת מסמכי המקור האמיתיים, שומר את שער הייצוא, ואינו מריץ מחדש את הבדיקות שכבר עברו. טרם אושרה ריצת המשך.\n\nApp3 על f39622b6e32894501f1b46fd100ff29443b79e9c: ניסיון 1 הסתיים בביטול לפני הקצאת runner, ללא steps וללא artifacts. סיבת הביטול UNKNOWN. הראיות המקוריות: handoff 58fe00890cfb71f51aad4e583b6def1b932ef3db, index 42d9b6d76841d8d4c1ca3f9c7fd061e410d83f18. Root הפעיל פעם אחת rerun ל־job המבוטל 142027830236. ניסיון 2 / job 142042002991 עדיין בתור בתצפית 17:32:53; אין תוצאת קומפיילר חדשה.\n\nבדיקת Root למקור Consumer272 + Editor הושלמה: 33 קבצי כלים, 97 שינויים מדויקים ו־304 שינויי נתונים משחזרים במלואם את תמונות המקור בענף f396. בדיקת Native23 החדשה הושלמה גם היא: 39 קבצי ראיות, שישה זוגות מקור, 43 שינויים ושחזור מלא למקור המקורי ב־20 פעולות. כל בקשות ההפעלה עדיין כבויות, קלטי המוצרים והקצאת המשאבים אינם קשורים, ואין קבלת runtime חדשה. המקור מיועד לפרסום רגיל לאחר סגירת בדיקת זהות ה־checkout.\n\nHeartbeat חזר לפעול: job_040ccf0cd2a0 הסתיים exit 0 ב־17:33:22 UTC. המשימות נשארות פתוחות; אין Release Archive, IPA או TestFlight חדש.",
+          "type": "comment",
+          "resource_subtype": "comment_added"
+        },
+        {
+          "gid": "1221029731189787",
+          "created_at": "2026-11-30T17:49:49.153Z",
+          "created_by": {
+            "gid": "1219597879016933",
+            "name": "דוד פוברסקי",
+            "resource_type": "user"
+          },
+          "resource_type": "story",
+          "text": "W3 — מקור משולב פורסם: Consumer272 / Editor / Native23\n\nענף האינטגרציה codex/chatgpt-wave15-final-20261125 התקדם בפרסום רגיל וללא force:\n• 6dc7b34563acee0b6834e1589870bde57447a4a5, הורה יחיד f39622b6e32894501f1b46fd100ff29443b79e9c. Tree: 49c5091e7bf30ef20163cb201093dc3d77a94b6f. השוואה ראשית מלאה: 196 נתיבים, 33 שינויים ו־163 הוספות. שחזור כל הנתיבים מחזיר בדיוק את tree 55f07bd9226f65741bc23b3be3d0215447776c1e.\n• 709c30f05300fa7778ca4acb5cac329badcc091b, הורה יחיד 6dc7b345. Tree נוכחי: 7a78a9e7d3448d1fa96e46f8e0c6946d43a1d8a5. זהו קומיט של 11 מסמכי ראיות בלבד; ה־inverse מחזיר את 49c5091e.\n\nפורסמו 136 קבצי המקור והראיות המלאים של שלוש החבילות, האינדקסים הראשיים ושתי סקירות Root. Consumer/Editor: 97 שינויים מדויקים ו־304 פעולות נתונים, כולל שחזור מלא של Stage1 המקורי בזיכרון. Native23: 43 שינויים בשישה זוגות מקור, שחזור מלא למקור 17a3 ב־20 פעולות, 57 קובצי מקור/בקרה/נתונים, וכל פונקציות c249 נשמרות. כל הבקשות עדיין inactive וכל המוצרים וההקצאות עדיין דורשים קישור אמיתי. לא נרשם workflow חדש ולא הורצו בדיקות runtime בפרסום זה.\n\nזהויות Modules, Anytype, NativeApp, Scripts ו־.github נשארו שלמות. אין שינוי ב־Hanlin SDK 9e35545895e5da16fc7f8e961ee6d42cc75e2140, במנוע המאוחד 49d16088…, או ב־TorahInspectorKit 6da2de8f… . מקור מוצר App3 נשאר f396; הכלים העתידיים יתייחסו לתוצריו רק אם תתקבל בנייה תקינה.\n\nApp3 ניסיון 2 הסתיים גם הוא לפני ביצוע: run 46469673728 / job 142042002991, cancelled ב־17:43:20, runner 0, steps 0, artifacts 0. הסיבה UNKNOWN. אין ניסיון שלישי. חבילת הראיות f6355c0071ab9dce03189fa61c1964fcf0ca198c / e7dded336e1270062ef9ee8adbaaab5feab1df4d פורסמה תחת docs/pinkha-wave3/20261130-full-application3-provider-terminal/attempt2. הוכחת הפרסום הראשית היא blob 2d08a23389ed5d9751855f2b0a5a79f6f9cd11b6.\n\nApple בודק קריאה בלבד של קבלת App15 המקורית ושל אפשרות פינוי intermediates שבבעלות Root ב־Mac הקיים, תוך שימור כל המוצרים, המקור, הראיות, עבודת הסוכנים וסימולטור אוצריא. אין פינוי ואין בנייה מאושרת חדשה בשלב זה. SDK משלים המשך מדויק שמשתמש בקבלת Host191/7/1 שכבר עברה, ו־Mini ממשיך AccountRuntime4 ו־T5 הנוכחיים. F וכל קבלות המוצר שלא הושלמו נשארים פתוחים.",
+          "type": "comment",
+          "resource_subtype": "comment_added"
+        },
+        {
+          "gid": "1221030637718555",
+          "created_at": "2026-11-30T18:08:34.210Z",
+          "created_by": {
+            "gid": "1219597879016933",
+            "name": "דוד פוברסקי",
+            "resource_type": "user"
+          },
+          "resource_type": "story",
+          "text": "W3 — מקור Hanlin המקורי ותחילת קבלת הגירה אמיתית (2026-11-30 18:07 UTC)\n\nענף המוצר Anytype נשאר709c30f05300fa7778ca4acb5cac329badcc091b. Root אימת בנפרד את כל68 תכולות המקור של חבילת Hanlin,27 שינויים בשני ענפי הקבלה עם inverse מלא, עצי המקור המקוריים,41 pins וכל532/533 מקורות הספרייה ו107 מקורות הבדיקות. שלושת שערי הקבלה החדשים הורצו פעם אחת:3/3 PASS,0.045918s, ללא subprocess/network; אין בכך קבלת Swift/App/מיגרציה.\n\nמקור הכתיבה המקורית פורסם ב92933d3dca0ee1b495a961ceed9a03d318097897, tree86bfa26bb354ab7ae99090ae119b44aeee53b67e, בענףcodex/chatgpt-wave3-original-application-old-20261130: ילד ישיר של4f1be30b,12A+2M, כל מקור המוצר נשמר. ההפעלה היחידה היא ready של old writer. המסלול הנוכחי נשאר inactive עד שיש נתוני SQL ותוצאות מקוריים מאומתים.\n\nרישום הworkflow הידני בלבד:main1900ede53a731848c2984ba8affa5ce2b2035e57,1A, [skip ci], lease/inverse/primary readback מאומתים. נבדקו26 קובצי workflow מלאים למניעת הרצה רחבה.\n\nשליחת ההרצה:control d886957cd7bd495e0b65edde6b0f62ab42aa0ae9;run46480757753/job142067104225 SUCCESS. המקור תועד בפועל:5 בקשות תחומות, POST204,3.118s,0 ילדים, role=old. הרצת המוצר436012701/run46480782148 נצפתהqueued@92933d3d, attempt1; SDK הוא משמר הראיות היחיד. אין עדיין קומפילציה או קבלת writer.\n\nHost441:191+7+1 PASS והpacked probe נשמרו; הexporter המקורי נכשל. חבילת המשך594ffe0601e9ad89585b27490393f3bc0752d303/indexe6984330e7f738815d8fa004f6eb6235ff3c42bc נמצאת כעת בסקירת Root, בלי replay של199 הבדיקות. מסלול Apple עדיין חסום ביכולת הבנייה ובבחירת Bundle/Multicast; אין Archive/IPA/TestFlight חדש.",
+          "type": "comment",
+          "resource_subtype": "comment_added"
+        },
+        {
+          "gid": "1221031120744906",
+          "created_at": "2026-11-30T18:23:01.933Z",
+          "created_by": {
+            "gid": "1219597879016933",
+            "name": "דוד פוברסקי",
+            "resource_type": "user"
+          },
+          "resource_type": "story",
+          "text": "גל 3 — אבן דרך 18:22 UTC: המשך SDK/Hanlin פורסם ב־codex/chatgpt-wave3-companion-diagnostics-20261130, commit 56f06088a05dae88bc1a4dbc9fb691cde267cf51, tree 63cdd8caa05a82425e4f3088986a7cce04c2d5e5, בן ישיר של 441b0cb4. ארבעה קבצים בלבד; סקירת מקור מלאה והיפוך כל הדלתאות החזירו בדיוק את עץ האב. סקירת Apple הנפרדת 20c3475920e4b70b8c923b864d49313749ff95ed עברה בתחום המקור בלבד. נשמרת ראיית Host191+lifecycle7+CLI1 המקורית שעברה; הכשל המקורי ביצוא NativeScript נשמר במפורש. ההמשך מאמת ומשחזר את ה־archive האמיתי ומפעיל את היצוא/האימות המקוריים, ללא הרצה כפולה של 199 הבדיקות. התקציב המקורי נשמר: 61+7+5=73 פקודות מתוך80.\nשליחת ההרצה בוצעה בפועל באמצעות control cb453e66f9b9d936577b923e04d9e049e9e1c9e6: run46482447526/job142073087615 SUCCESS, POST204, 2.0456שניות, ללא תהליכי־בן. ההרצה האמיתית היא46482464098 attempt1/job142073157443 @56f06088; בתצפית18:22 עדיין QUEUED ללא runner/steps. אין עדיין תוצאת קבלה חדשה.\nה־old writer המקורי @92933d3d, run46480782148/job142067199449, בוטל לפני runner/steps בשעה18:22; הסיבה עדיין UNKNOWN. SDK הוא בעל התצפית ושימור הראיות היחיד בשתי ההרצות. אין retry אוטומטי. ענף Anytype הסופי עדיין709c30f0; שילוב Account4/T5 והראיות החדשות ממשיך. לא נוצרו Release Archive/IPA/TestFlight ולא סומנה השלמה.",
+          "type": "comment",
+          "resource_subtype": "comment_added"
+        }
+      ]
+    },
+    {
+      "role": "F",
+      "task": "1220709808645143",
+      "name": "F — Apple build, קבלה מקצה לקצה ודוח מסירה",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1220709808645143",
+      "modified_at": "2026-11-30T17:49:50.960Z",
+      "commentLimit": 50,
+      "returnedComments": 50,
+      "oldestReturned": "2026-11-27T19:27:01.068Z",
+      "latestReturned": "2026-11-30T17:49:50.959Z",
+      "latestStory": "1221029933373597",
+      "recent": [
+        {
+          "gid": "1221029933373597",
+          "created_at": "2026-11-30T17:49:50.959Z",
+          "created_by": {
+            "gid": "1219597879016933",
+            "name": "דוד פוברסקי",
+            "resource_type": "user"
+          },
+          "resource_type": "story",
+          "text": "W3 — אבן דרך מקור בלבד, ללא אישור מוצר/Release/TestFlight\n\nHEAD נוכחי בענף האינטגרציה: 709c30f05300fa7778ca4acb5cac329badcc091b (tree 7a78a9e7d3448d1fa96e46f8e0c6946d43a1d8a5). קומיט המקור 6dc7b345 שילב Consumer272, Editor ו־Native23 עם 136 קובצי ראיות ואימות מלא של המקור; 709c מוסיף רק ראיות. קוד האפליקציה וה־pins נשמרו. כל בקשות הקבלה החדשות עדיין כבויות עד לקישור מוצרים ומשאבים אמיתיים.\n\nשני ניסיונות App3 על f39622b6 הסתיימו בביטול לפני הקצאת runner: בשניהם אפס steps ואפס artifacts. סיבת הספק UNKNOWN; אין אבחנת קומפיילר ואין ניסיון שלישי. הראיות המקוריות והאינדקסים פורסמו ב־docs/pinkha-wave3/20261130-full-application3-provider-terminal, כולל attempt2. נבדקת חלופה ב־Scaleway Mac הקיים מקריאת App15 המקורי; אין מחיקה או בנייה נוספת כרגע.\n\nבדיקות Hanlin Host191, lifecycle7 ו־CLI1 וה־packed jitless probe עברו בפועל בריצה 46464161362 ניסיון2. שער הייצוא NativeScript שלאחריהן נכשל; מתבצע תיקון המשך שישמר את הקבלה ולא ישחזר בדיקות שעברו. אין עדיין מוצר משולב חדש, Release Archive, IPA, Validation או TestFlight. בחירת Bundle ID סופית ו־Multicast נשארות חסמים חיצוניים שטרם נסגרו. פירוט מלא ב־HQ-51 המשך1220972745449584.",
+          "type": "comment",
+          "resource_subtype": "comment_added"
+        }
+      ]
+    },
+    {
+      "role": "MASTER",
+      "task": "1221014094580415",
+      "name": "MASTER — מיפוי UI/UX ו־RTL מקצה לקצה: Pinkha מול Anytype המקורית",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221014094580415",
+      "modified_at": "2026-11-30T16:56:18.128Z",
+      "commentLimit": 50,
+      "returnedComments": 3,
+      "oldestReturned": "2026-11-30T15:31:04.700Z",
+      "latestReturned": "2026-11-30T16:56:18.128Z",
+      "latestStory": "1221027968293293",
+      "recent": []
+    },
+    {
+      "role": "resources",
+      "task": "1220934194215218",
+      "name": "[QUESTION][סוכן 1] הקצאת שטח ל־Anytype ול־MiniApps על ה־Mac",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220934194215218",
+      "modified_at": "2026-11-30T16:11:56.833Z",
+      "commentLimit": 50,
+      "returnedComments": 50,
+      "oldestReturned": "2026-11-29T10:59:52.667Z",
+      "latestReturned": "2026-11-30T16:11:56.832Z",
+      "latestStory": "1221025668060376",
+      "recent": []
+    },
+    {
+      "role": "Apple",
+      "task": "1220828323139535",
+      "name": "[MINIAPPS-BRIDGE-06] אינטגרציה, חתימה משותפת ובדיקות Apple ממוקדות",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220828323139535",
+      "modified_at": "2026-11-29T06:06:43.983Z",
+      "commentLimit": 50,
+      "returnedComments": 40,
+      "oldestReturned": "2026-11-23T21:34:12.702Z",
+      "latestReturned": "2026-11-29T06:06:43.983Z",
+      "latestStory": "1220972106233858",
+      "recent": []
+    }
+  ],
+  "conclusion": "NO_NEW_FINAL_BUNDLE_MULTICAST_OR_CAPACITY_HANDBACK_DECISION",
+  "latestRelevantStories": [
+    "1221029933373597",
+    "1221030637718555"
+  ],
+  "remainingGates": {
+    "finalBundle": "No verified final owner choice; io.anytype.app.NA6HPWARQ2 remains the recorded candidate.",
+    "multicast": "No newly recorded approval/denial for XQ2TUWC284; status remains UNKNOWN. This scan is not an Apple portal/profile observation.",
+    "capacity": "No new exact owner-qualified lease release or capacity handback. Existing thirty-GiB App admission remains unchanged; historical cleanup notes are not a current build allocation."
+  },
+  "noActions": {
+    "asanaWrites": 0,
+    "portalRequests": 0,
+    "macProbes": 0,
+    "cleanup": 0,
+    "builds": 0,
+    "jobPolling": 0
+  }
+}
