@@ -1,0 +1,148 @@
+{
+  "schema": "pinkha-root-upstream-audit-integration-review-v1",
+  "currentSource": "94e45d879d3dcfd896798cfe7b3e3bff55b228b4",
+  "frozenAudit": "794f4ab41f705ac4efb93809792d5685cf10a7d6",
+  "frozenAuditBase": "1030aa6a230a510c6b351bf9fa377fd6804064f7",
+  "wholePayloadsVerified": 42,
+  "wholePayloadBytes": 4422350,
+  "comparisonRows": [
+    {
+      "key": "pr2-ancestry",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 1096,
+      "mergeBase": "4ce34f33ae515840bfbc9458f5904438200987de",
+      "returnedFiles": 0
+    },
+    {
+      "key": "hanlin18-in-2ae",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 664,
+      "mergeBase": "86a6dde354947be9329fe1e8f4d45a433fe488c4",
+      "returnedFiles": 0
+    },
+    {
+      "key": "hanlin19-in-2ae",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 995,
+      "mergeBase": "4159aa9441ce83171dd4707a8bef09ffccf00c83",
+      "returnedFiles": 0
+    },
+    {
+      "key": "hanlin23-in-2ae",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 63,
+      "mergeBase": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+      "returnedFiles": 0
+    },
+    {
+      "key": "kit-c3-in-6da",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 24,
+      "mergeBase": "c3fbb6c8173858b26fc5b4ce8496ee09fef2b9f9",
+      "returnedFiles": 0
+    },
+    {
+      "key": "kit-e77-in-6da",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3,
+      "mergeBase": "e77c9d448882b74ddcf6c3d30622708ae25a21ba",
+      "returnedFiles": 0
+    },
+    {
+      "key": "any-port-in-1030",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 1667,
+      "mergeBase": "31ae2e63890b6e10af8413625534f6234ed263bb",
+      "returnedFiles": 0
+    },
+    {
+      "key": "u10-validator-in-1030",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 2004,
+      "mergeBase": "825437fb0f145ebe0430f27c3f099d0621246484",
+      "returnedFiles": 0
+    },
+    {
+      "key": "u-sync-candidate-in-1030",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 2007,
+      "mergeBase": "5641eab469141bf99133cd42eb9cdea7113f12bc",
+      "returnedFiles": 0
+    },
+    {
+      "key": "upstream-current-ancestry",
+      "status": "diverged",
+      "ahead": 4,
+      "behind": 2063,
+      "mergeBase": "d5650321577a209505a3277c8437b7608cff1cb9",
+      "returnedFiles": 3
+    },
+    {
+      "key": "sdk8ae-in-1030",
+      "status": "diverged",
+      "ahead": 275,
+      "behind": 1655,
+      "mergeBase": "a05088b98844bba30f90b794effb8cf579e2ef08",
+      "returnedFiles": 300
+    },
+    {
+      "key": "sdk4318-in-1030",
+      "status": "diverged",
+      "ahead": 344,
+      "behind": 1655,
+      "mergeBase": "a05088b98844bba30f90b794effb8cf579e2ef08",
+      "returnedFiles": 300
+    }
+  ],
+  "currentScopeFollower": {
+    "retentionRows": 153,
+    "previousRows": 152,
+    "reason": "ff1 adds only the missing error catalog retention mapping; original152 records retained. Original audit remains dated1030.",
+    "kitFollower": "ff1 updates the last AnyNative414e requirement to selected6da; original SDK2ae/native49d authority unchanged.",
+    "currentBuild": "46341280621 at94e45, no outcome credited"
+  },
+  "laterSDKOwnerUpdate": {
+    "task": "1220941959967667",
+    "taskModifiedAt": "2026-11-30T02:29:58.614Z",
+    "authority": "Fresh whole owner task notes, not independently opened SDK artifact or runtime",
+    "source": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+    "run": "46335203733",
+    "reportedTerminal": "FAIL at2026-11-30T02:18:59Z",
+    "reportedPassed": [
+      "Framework compilation",
+      "External consumer compilation",
+      "Dependency lock",
+      "Relocatable install names"
+    ],
+    "reportedFailed": "consumer-en-launch 30-second deadline,02:08:04.189–02:08:34.346, return -15",
+    "reportedSkipped": [
+      "Both Release variants"
+    ],
+    "runtimeENHEAccepted": false,
+    "ownerPending": "Canonical12 host_products /13 implementation_modules + exact Logging fix; originalRuby12 guard preserved",
+    "duplicateArtifactRead": false,
+    "duplicateImplementation": false
+  },
+  "portalFollowup": {
+    "owner": "apple_release",
+    "observedAtUTC": "2026-11-30T02:43:48Z",
+    "request": "XQ2TUWC284",
+    "result": "UNKNOWN",
+    "connectedBrowser": "Browser access requires the originating browser context",
+    "cloudInventory": "failed to start helper: No such file or directory (os error 2)",
+    "applePageObserved": false,
+    "loginAttempted": false,
+    "profileAPIRepeated": false,
+    "capabilitiesChanged": false
+  },
+  "integrationScope": "Only add the exact original evidence packet and this dated follower. No production source, pins, build request or acceptance gate changes."
+}

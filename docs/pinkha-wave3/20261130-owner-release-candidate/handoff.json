@@ -1,0 +1,125 @@
+{
+  "schema": "pinkha-owner-release-candidate-handoff-v1",
+  "status": "INACTIVE_SOURCE_PROPOSAL_COMPLETE_EXECUTION_BLOCKED",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceBaseCommit": "1030aa6a230a510c6b351bf9fa377fd6804064f7",
+  "sourceBaseTree": "98a7ca440005d422bf571596f46c55a109584772",
+  "proposedEvidencePrefix": "docs/pinkha-wave3/20261130-owner-release-candidate",
+  "sourceIndex": {
+    "path": "source-index.json",
+    "mode": "100644",
+    "gitBlob": "f3bae9d3df6b9627f8fdc754b066bad1c646c4cb",
+    "bytes": 5594,
+    "sha256": "4f55d34ffcbff00b7260f2e43130c7f4abe775b205058a5f1909452ab0afdafe",
+    "wholePrimaryReadback": true
+  },
+  "review": {
+    "path": "README.md",
+    "role": "README.md",
+    "mode": "100644",
+    "gitBlob": "258cc1c5a0aab35b46e4c1ed9781ca8b94ed7725",
+    "bytes": 8048,
+    "sha256": "6157cf3c251e9cba9384453657a400584c83251d385f9e999283d2eb07eab392",
+    "wholePrimaryReadback": true
+  },
+  "primaryCandidates": [
+    {
+      "path": "candidate/Anytype.xcodeproj/project.pbxproj",
+      "role": "inactive whole candidate project",
+      "mode": "100644",
+      "gitBlob": "a137e86dc2da40ca95339cf13ec586b671bbc4f2",
+      "bytes": 164615,
+      "sha256": "5187c4a564ae7856182d846d523ddf0978d158acdf2c5d20b84f36632bfeb257",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "candidate/Distribution/ExportOptions.plist",
+      "role": "inactive whole candidate export options",
+      "mode": "100644",
+      "gitBlob": "5509afe406019d7e13645be421c1486018a90dd1",
+      "bytes": 1246,
+      "sha256": "c59f4d4c50f45711c57dfa9947d8d408080d416a9ef3fecbc84b47dccdb1877e",
+      "wholePrimaryReadback": true
+    }
+  ],
+  "fullInverse": {
+    "path": "full-inverse.json",
+    "role": "full-inverse.json",
+    "mode": "100644",
+    "gitBlob": "0b56d6acadf4f79ede9fbae4602d131e9d32f013",
+    "bytes": 20300,
+    "sha256": "a3caf1d61176e4f6eeb85c9fb5ccad2d28b9599ae53195edd55c61b0a7299d71",
+    "wholePrimaryReadback": true
+  },
+  "profileMapping": {
+    "path": "profile-mapping.json",
+    "role": "profile-mapping.json",
+    "mode": "100644",
+    "gitBlob": "42d3246ac9a386ab8f4f8dfd698ab00ae64aba2a",
+    "bytes": 12246,
+    "sha256": "00df98468dbd0c2bc300220ea541ad99cffa56d63db8cf2da617eaa58c84e5a3",
+    "wholePrimaryReadback": true
+  },
+  "activationAndValidationPlan": {
+    "path": "activation-and-validation-plan.json",
+    "role": "activation-and-validation-plan.json",
+    "mode": "100644",
+    "gitBlob": "9b9a46487e5dce800ea3df4b9ee099eecf1bc8b9",
+    "bytes": 14964,
+    "sha256": "85601672d8390af397092b716579189fdc1dbdaf2d14c4c413c3679792ba582f",
+    "wholePrimaryReadback": true
+  },
+  "sourceProof": {
+    "path": "source-proof.json",
+    "role": "source-proof.json",
+    "mode": "100644",
+    "gitBlob": "271416cf228bb075ae34d57bdddc182580f2c3a2",
+    "bytes": 7457,
+    "sha256": "91e3822ae90694f6abe90dfae03e962d8e26356ed220a87494d31e5d73187b1f",
+    "wholePrimaryReadback": true
+  },
+  "scope": {
+    "wholeCandidateFiles": 2,
+    "wholeInverseSplices": 7,
+    "targetConfigurationBlocks": 4,
+    "changedSettingValues": 10,
+    "otherWholeAppConfigurationBlocksPreserved": 32,
+    "originalAppProtectedBlocks": 24,
+    "originalAcceptanceProtectedBlocks": 8,
+    "activeSourceChanges": 0,
+    "entitlementChanges": 0,
+    "certificateOrProfileChanges": 0,
+    "existingSigningMapChanges": 0,
+    "AppleRequests": 0,
+    "childProcesses": 0,
+    "GitTreesCommitsRefs": 0
+  },
+  "supplied": {
+    "teamID": "NA6HPWARQ2",
+    "distributionIdentitySHA1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+    "existingCandidateASCApp": "6839398256",
+    "candidateMainBundle": "io.anytype.app.NA6HPWARQ2",
+    "finalOwnerBundleDecision": null
+  },
+  "authenticReuse": {
+    "existingOwnerValidator": "76d7873f015e8bc4f242a3499c8a7c27a1713066",
+    "ownerDeclarationStillPending": "c6df224ea7bacc3665a2f70475e081ed22ecb394",
+    "readiness": "518abbf38672821b07e1bad65bad5504ceaddab1",
+    "sanitizedOriginals": "254f2f09f7f76acc8128e10aab6c3485f53eb547",
+    "strictSigningContextReceipt": "24cb212b1d3db39bb8e61b028b7f0cb473f134ba"
+  },
+  "blockers": [
+    "Final owner bundle remains unconfirmed.",
+    "Observed main0A466CDF is active but lacks required Multicast and is absent at both checked installation paths. Main mapping must follow an actual qualified profile, not this preview.",
+    "Literal source APS development is untouched. Production APS in actual signed Archive and exported IPA is mandatory; no automatic correction is presumed.",
+    "Original owner_signing signed gate remains PENDING_APPLE_GRANT; no bypass.",
+    "Current exact accepted full-App/runtime/source/native/SDK/generated/lock tuple, unique build number and resource/lock window remain unbound.",
+    "No qualified owner-specific complete Archive/IPA orchestration/installed-version Apple validation command was found. The plan retains actual existing tools, documents this missing wiring, and does not invent an accepted release system."
+  ],
+  "sourceVerification": "Whole primary source identities; four full-block plus three export splices forward/inverse; exact target profile map; 32 untouched App configurations; 24+8 original digest comparison, all in V8.",
+  "runtimeVerification": "NOT_RUN: no plist/Xcode parser, build settings, signing, archive, export, validation, upload, processing or physical device test.",
+  "observation": "One exact 4,676-byte map read under zero-child bounds, full hash and stable metadata. Initial macOS RLIMIT_AS refusal occurred before open and is preserved with the sole observer correction.",
+  "requiredRootAction": "Review/preserve this inactive packet only. Do not install candidate afterimages at live project paths or invoke archive/export until the explicit missing source/profile/owner inputs and original process/validation wiring are bound.",
+  "rollback": "No live mutation to roll back. Deleting only the proposed new evidence prefix would remove the packet. The two complete candidate inverses reproduce exact original project948536b8 and exportb8650f1a; originals remain independently addressable.",
+  "allIndexedBodiesPrimaryReadback": true
+}

@@ -1,0 +1,302 @@
+{
+  "schema": "pinkha-owner-release-archive-export-plan-v1",
+  "status": "INACTIVE_SOURCE_PROPOSAL_EXECUTION_BLOCKED",
+  "active": false,
+  "ready": false,
+  "automaticExecution": false,
+  "sourceBasis": {
+    "repository": "davidpovarsky/anytype-swift",
+    "commit": "1030aa6a230a510c6b351bf9fa377fd6804064f7",
+    "tree": "98a7ca440005d422bf571596f46c55a109584772",
+    "rootReportsSigningTreesUnchangedAt": "ff1f16d0e980db7eeeb73f403f52e56879765fe5",
+    "acceptedReleaseCommit": null,
+    "acceptedReleaseTree": null
+  },
+  "suppliedIdentity": {
+    "team": "NA6HPWARQ2",
+    "certificateSHA1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+    "candidateMainBundle": "io.anytype.app.NA6HPWARQ2",
+    "candidateASCApp": "6839398256"
+  },
+  "activation": {
+    "finalOwnerBundleDecision": null,
+    "finalOwnerBundleID": null,
+    "multicastGrantOriginal": null,
+    "currentMainProfile": null,
+    "profileInstallationCustody": null,
+    "authoritativeProfileGrantReceipt": null,
+    "acceptedCurrentAppAndSDKReceipt": null,
+    "acceptedNativeReceipt": null,
+    "acceptedGeneratedSwiftReceipt": null,
+    "acceptedMountedAndRemainingRuntimeReceipts": null,
+    "exactAcceptedMain56Lock": null,
+    "releaseVersion": null,
+    "uniqueBuildNumber": null,
+    "duplicateBuildCheck": null,
+    "ownerSigningDeclarationSuccessor": null,
+    "installedXcodeHelpOriginal": null,
+    "resourceAdmission": null,
+    "sourceQualifiedArchiveReceipt": null,
+    "exportedIPAReceipt": null,
+    "appleValidationReceipt": null,
+    "authorizedUploadOriginal": null,
+    "testflightProcessingReceipt": null,
+    "requirements": [
+      "A real owner final bundle choice must equal this candidate family, or every affected target/profile/export/source binding must be reviewed anew. Do not silently replace the candidate app.",
+      "A currently active distribution main profile must grant the existing requested Multicast, both app groups, associated domains, notification communication and production APS. The observed 0A466CDF is not acceptable.",
+      "Preserve all original entitlements. The literal source APS development value is unchanged here; require production in the actual signed Archive and IPA and stop on a mismatch.",
+      "Use the existing signing-map process to admit a qualified main profile and the exact extension profiles. Preserve the original blocked map and every superseded profile observation.",
+      "The existing owner-signing.json gate must become authoritative through a real grant receipt; never call verify(..., require_profile_grants=False) to qualify a signed/device product.",
+      "Qualify exact full source, current native, generated Swift, imported SDK and genuine resolved dependencies. No original simulator, native-only, package-only or unsigned build is substituted for this Release archive.",
+      "Select and independently check a unique version/build for the same ASC app before compiler/signing actions. The current source marketing 0.49.0/build 0 is only an observation, not a chosen deliverable.",
+      "Root schedules one bounded release phase through the established Mac owner and signing SSH context. Resource budgets, allocated-growth limits, phase and child deadlines, lock identity and reusable caches must be bound from actual admitted products; no speculative lowered floor."
+    ]
+  },
+  "existingReusableTools": [
+    {
+      "path": "Tools/MiniApps/owner_signing.py",
+      "gitBlob": "76d7873f015e8bc4f242a3499c8a7c27a1713066",
+      "entryPoint": "verify(Path(acceptedCheckout))",
+      "use": "Unchanged authoritative source/group/original-configuration verification; require_profile_grants stays true for signed qualification.",
+      "currentOutcome": "NOT_INVOKED; original declaration would refuse because PENDING_APPLE_GRANT."
+    },
+    {
+      "path": "Tools/MiniApps/original-configurations.json",
+      "gitBlob": "57094c9d87a936bedca6d11b6c6e279f8ffe6c59",
+      "use": "Keep 24 original App configuration blocks and 8 acceptance-project blocks at their original whole hashes."
+    },
+    {
+      "path": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-source/audit_release_resources.py",
+      "sha256": "7e32c559616e9525ab630ce2fde5924037323a679ec3e2c893f0274b3e2480da",
+      "use": "Existing read-only Apple profile/resource audit lineage only; no claim that it validates a complete archive or IPA.",
+      "custody": "Exact path/helper SHA and three function hashes retained by original readiness; whole helper not reread in this task."
+    },
+    {
+      "path": "/Users/m1/.config/apple-signing/env.sh",
+      "use": "Existing approved environment helper; contents not read or republished."
+    },
+    {
+      "path": "/Users/m1/.config/apple-signing/unlock.sh",
+      "use": "Existing approved unlock helper, only in a later authorized actual signing phase; not invoked here."
+    },
+    {
+      "executable": "/usr/bin/codesign",
+      "originalReceiptGit": "24cb212b1d3db39bb8e61b028b7f0cb473f134ba",
+      "use": "Reuse actual strict Apple anchor + leaf TeamOU requirement for every actual embedded code object, then each extension and main app. Historical tiny-probe success is not application signature acceptance."
+    }
+  ],
+  "candidateWiring": {
+    "liveChangesNow": 0,
+    "proposedProject": "candidate/Anytype.xcodeproj/project.pbxproj",
+    "proposedExportOptions": "candidate/Distribution/ExportOptions.plist",
+    "proposedProjectDisposition": "Review-only whole afterimage. Four Release-MiniAppsOwner target blocks change Automatic to Manual and their six empty selectors to the exact observed UUIDs. Do not copy this preview into an active project while main is blocked.",
+    "proposedExportDisposition": "Review-only plist. Preserves original app-store method and binds explicit team/certificate/four profiles, local export and no automatic version/build rewrite. Actual installed Xcode help must support the exact spelling and keys before activation.",
+    "mainProfileFollower": "Both project and export entries for main must be replaced together by a newly qualified Multicast-capable profile; retain this observed 0A466CDF preview as an original.",
+    "scheme": "Existing Anytype scheme; explicit Release-MiniAppsOwner command flag avoids its Release-Nightly ArchiveAction default.",
+    "globalProfileOverride": false,
+    "provisioningUpdatesFlag": false,
+    "automaticSigning": false,
+    "entitlementChanges": false,
+    "upstreamFastlaneRouteExcluded": true
+  },
+  "originalAndProposedCommands": [
+    {
+      "id": "source-owner-validator",
+      "kind": "EXISTING_PYTHON_API",
+      "module": "Tools/MiniApps/owner_signing.py",
+      "call": "verify(Path(acceptedCheckout))",
+      "mustUseDefaultRequireProfileGrants": true,
+      "executed": false
+    },
+    {
+      "id": "installed-export-options",
+      "kind": "EXISTING_APPLE_TOOL_QUERY",
+      "argv": [
+        "xcodebuild",
+        "-help"
+      ],
+      "executed": false,
+      "purpose": "Bind exact installed version export keys/method. This task did not invoke another toolchain/profile/device probe."
+    },
+    {
+      "id": "effective-target-settings",
+      "kind": "NEW_WIRING_TO_EXISTING_XCODE_COMMAND",
+      "argv": [
+        "xcodebuild",
+        "-project",
+        "Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-configuration",
+        "Release-MiniAppsOwner",
+        "-destination",
+        "generic/platform=iOS",
+        "-showBuildSettings",
+        "-json"
+      ],
+      "executed": false,
+      "requires": "Actual accepted dependency lock/materialization first; retain whole settings and verify all four target-specific UUIDs/team/bundles/entitlement paths."
+    },
+    {
+      "id": "archive",
+      "kind": "INACTIVE_ARGV_TEMPLATE",
+      "argv": [
+        "xcodebuild",
+        "-project",
+        "Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-configuration",
+        "Release-MiniAppsOwner",
+        "-destination",
+        "generic/platform=iOS",
+        "-archivePath",
+        "{newOwnedArchivePath}",
+        "-derivedDataPath",
+        "{admittedDerivedDataPath}",
+        "-resultBundlePath",
+        "{newOwnedArchiveResultBundlePath}",
+        "CODE_SIGN_IDENTITY=644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+        "CURRENT_PROJECT_VERSION={approvedUniqueBuildNumber}",
+        "archive"
+      ],
+      "executed": false,
+      "note": "No -allowProvisioningUpdates, single global profile selector, force tags or upload. Root must bind values and unchanged original owner/resource lifecycle before execution."
+    },
+    {
+      "id": "verify-code",
+      "kind": "EXISTING_OBSERVED_CODESIGN_COMMAND_TEMPLATE",
+      "argv": [
+        "codesign",
+        "--verify",
+        "--strict",
+        "-R=anchor apple generic and certificate leaf[subject.OU] = \"NA6HPWARQ2\"",
+        "{oneInventoryQualifiedCodeObject}"
+      ],
+      "executed": false,
+      "note": "Retain separate invocation/result for each actual code object; do not use a re-sign operation to repair validation."
+    },
+    {
+      "id": "inspect-signature",
+      "kind": "EXISTING_OBSERVED_CODESIGN_COMMAND_TEMPLATE",
+      "argv": [
+        "codesign",
+        "-d",
+        "--verbose=4",
+        "{oneInventoryQualifiedCodeObject}"
+      ],
+      "executed": false
+    },
+    {
+      "id": "export",
+      "kind": "INACTIVE_ARGV_TEMPLATE",
+      "argv": [
+        "xcodebuild",
+        "-exportArchive",
+        "-archivePath",
+        "{qualifiedArchivePath}",
+        "-exportOptionsPlist",
+        "{reviewedActivatedOwnerExportOptionsPath}",
+        "-exportPath",
+        "{newOwnedExportPath}"
+      ],
+      "executed": false,
+      "note": "A local export only. Capture whole export log, xcdistributionlogs, effective export options and output inventory."
+    },
+    {
+      "id": "apple-validation",
+      "kind": "UNBOUND_ORIGINAL_TOOL_VERSION_INPUT",
+      "argv": null,
+      "executed": false,
+      "note": "No repository-qualified full owner IPA-validation controller was found. Bind the installed supported Apple validator/arguments and existing credentials through the established signing skill before actual delivery; do not invent an accepted altool/upload result."
+    },
+    {
+      "id": "upload-and-processing",
+      "kind": "INACTIVE_SEPARATE_AUTHORIZED_DELIVERY",
+      "argv": null,
+      "executed": false,
+      "note": "No upload operation in this proposal. Match exact app/version/build/IPA hash, reject duplicates, and observe real processing separately once Root authorizes the original supported route."
+    }
+  ],
+  "archiveAndIPARequiredChecks": [
+    {
+      "scope": "source",
+      "checks": [
+        "Exact accepted commit/tree and all generated/effective-input exceptions retained",
+        "Unchanged protected source snapshots before/after actual compiler and signer",
+        "Actual Main56 resolution, SDK1025 and native/current Swift source/profile bindings retained"
+      ]
+    },
+    {
+      "scope": "archive",
+      "checks": [
+        "Archive Info.plist identifies the expected application and exact unique version/build",
+        "Exactly Anytype.app with all three original PlugIns: AnytypeShareExtension.appex, AnytypeNotificationServiceExtension.appex, AnytypeWidgetExtension.appex",
+        "No missing required extension or extra unreviewed executable bundle",
+        "Whole inventory of code, Info.plists, embedded profiles, dSYMs and signatures",
+        "Actual device architectures/deployment platform, UUID/dSYM linkage and exact current native composition; no simulator artifact substituted"
+      ]
+    },
+    {
+      "scope": "each-of-four-bundles",
+      "checks": [
+        "Bundle identifier exactly matches the reviewed mapping and application-identifier prefix/team",
+        "Embedded distribution profile exact UUID/hash/current expiry and same valid certificate; get-task-allow false; no development/ad-hoc substitution",
+        "Actual codesign strict Apple anchor/TeamOU success and code identity",
+        "Effective entitlements satisfy exact requested capabilities within profile grants",
+        "Main: both app groups, required Multicast=true, usernotification communication=true, required associated domains and production APS",
+        "Share+Notification: original native group only; do not invent shared-group membership",
+        "Widget: preserve original no-requested-group scope"
+      ]
+    },
+    {
+      "scope": "exported-ipa",
+      "checks": [
+        "Hash complete IPA and enumerate safe members; one expected Payload app",
+        "Recheck each exported code signature/profile/bundle/entitlement after export rather than assume archive checks transfer",
+        "Require exact same app/version/build and accepted source/native provenance; retain any exporter-generated changes explicitly",
+        "Preserve all original Archive/IPA/dSYM/xcresult/logs/options/inventory until durable verified custody and owner retention release"
+      ]
+    },
+    {
+      "scope": "acceptance",
+      "checks": [
+        "Source preparation alone is not Release/runtime/physical-device acceptance",
+        "Existing source-qualified tests can be reused; do not duplicate them to label the signature checks",
+        "C-F/T2-T6/mounted/shared-data behavior and any available physical-device acceptance remain separately reported",
+        "Apple validation, upload, processing and TestFlight distribution are distinct statuses"
+      ]
+    }
+  ],
+  "orchestrationGap": {
+    "status": "EXPLICIT_NOT_IMPLEMENTED",
+    "description": "No new generic signing controller was authored. Existing source verifier, scheme/Release configuration, Apple xcodebuild export and strict codesign commands are retained. Root must bind the existing owner/phase lifecycle to the reviewed future profile/source/version tuple and a supported Apple IPA validation route before activation.",
+    "reason": "Final bundle, main Multicast profile, accepted full product and supported installed export/validation tuple are not yet available."
+  },
+  "mutations": {
+    "AppleAPI": 0,
+    "profiles": 0,
+    "certificates": 0,
+    "entitlements": 0,
+    "keychain": 0,
+    "archive": 0,
+    "export": 0,
+    "upload": 0,
+    "activeSourcePaths": 0,
+    "refs": 0
+  },
+  "officialReferences": [
+    {
+      "url": "https://developer.apple.com/library/archive/technotes/tn2339/",
+      "claim": "xcodebuild archive/exportArchive and exportOptionsPlist usage; installed xcodebuild -help is the supported-key authority."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/xcode/build-settings-reference",
+      "claim": "Manual code-sign style, target provisioning profile and code-sign identity are separate build settings."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/technotes/tn2318/",
+      "claim": "Archive target signing selection and distribution/export profile selection both matter."
+    }
+  ]
+}

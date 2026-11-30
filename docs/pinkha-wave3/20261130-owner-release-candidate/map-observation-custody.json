@@ -1,0 +1,186 @@
+{
+  "schema": "pinkha-release-candidate-readonly-map-custody-v1",
+  "readinessOriginalsGit": "254f2f09f7f76acc8128e10aab6c3485f53eb547",
+  "initialObserverFailure": {
+    "source": "import os,json,hashlib,stat,resource\nresource.setrlimit(resource.RLIMIT_CPU,(2,2))\nresource.setrlimit(resource.RLIMIT_AS,(64*1024*1024,64*1024*1024))\nresource.setrlimit(resource.RLIMIT_NOFILE,(32,32))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\nresource.setrlimit(resource.RLIMIT_FSIZE,(0,0))\np=\"/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-release-signing-map.json\"\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n a=os.fstat(fd)\n assert stat.S_ISREG(a.st_mode) and 0<a.st_size<=262144,(a.st_mode,a.st_size)\n data=b\"\"\n while len(data)<a.st_size:\n  block=os.read(fd,min(65536,a.st_size-len(data)))\n  assert block,\"short read\"\n  data+=block\n assert not os.read(fd,1),\"file grew\"\n b=os.fstat(fd)\n fields=(\"st_dev\",\"st_ino\",\"st_mode\",\"st_uid\",\"st_gid\",\"st_nlink\",\"st_size\",\"st_mtime_ns\",\"st_ctime_ns\")\n assert all(getattr(a,k)==getattr(b,k) for k in fields),\"changed\"\n assert hashlib.sha256(data).hexdigest()==\"e3bb406527d152e18b5870fa7f412561eb0f5e716d537ed6af9cce4328a7e3f9\"\n value=json.loads(data)\n redactions=[]\n def clean(x,path=\"\"):\n  if isinstance(x,dict):\n   out={}\n   for k,v in x.items():\n    q=path+\"/\"+k\n    if k.lower().replace(\"_\",\"\") in {\"password\",\"passphrase\",\"privatekey\",\"profilecontent\",\"certificatecontent\",\"accesstoken\",\"refreshtoken\",\"jwt\",\"p8content\"}:\n     redactions.append(q);out[k]=\"REDACTED\"\n    else:out[k]=clean(v,q)\n   return out\n  if isinstance(x,list):return [clean(v,path+\"/\"+str(i)) for i,v in enumerate(x)]\n  if isinstance(x,str) and (\"BEGIN PRIVATE KEY\" in x or \"BEGIN ENCRYPTED PRIVATE KEY\" in x):\n   redactions.append(path);return \"REDACTED\"\n  return x\n public=clean(value)\n print(json.dumps({\"schema\":\"pinkha-existing-release-signing-map-read-v1\",\"path\":p,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlobSHA1\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"metadata\":{k:getattr(a,k) for k in fields},\"unchanged\":True,\"redactions\":redactions,\"publicMap\":public},sort_keys=True))\nfinally:os.close(fd)\n",
+    "provider": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_377a46c9bfd1467bb9b2f8a43d666389/read_existing_signing_map.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_377a46c9bfd1467bb9b2f8a43d666389/read_existing_signing_map.py\\\", line 3, in <module>\\n    resource.setrlimit(resource.RLIMIT_AS,(64*1024*1024,64*1024*1024))\\nValueError: current limit exceeds maximum limit\",\"duration\":0.1,\"returncode\":1,\"hub_request_id\":\"hreq_cb6877c0724a46c1\"}"
+        }
+      ],
+      "structuredContent": {
+        "ok": false,
+        "interpreter": "python3",
+        "sudo": false,
+        "cwd": null,
+        "cleanup": true,
+        "command": [
+          "python3",
+          "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_377a46c9bfd1467bb9b2f8a43d666389/read_existing_signing_map.py"
+        ],
+        "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_377a46c9bfd1467bb9b2f8a43d666389/read_existing_signing_map.py\", line 3, in <module>\n    resource.setrlimit(resource.RLIMIT_AS,(64*1024*1024,64*1024*1024))\nValueError: current limit exceeds maximum limit",
+        "duration": 0.1,
+        "returncode": 1,
+        "hub_request_id": "hreq_cb6877c0724a46c1"
+      },
+      "isError": false
+    },
+    "outcome": "NO_MAP_OPEN; macOS RLIMIT_AS rejected observer limit"
+  },
+  "correctedObserver": {
+    "source": "import os,json,hashlib,stat,resource\nresource.setrlimit(resource.RLIMIT_CPU,(2,2))\nresource.setrlimit(resource.RLIMIT_NOFILE,(32,32))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\nresource.setrlimit(resource.RLIMIT_FSIZE,(0,0))\np=\"/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-release-signing-map.json\"\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n a=os.fstat(fd)\n assert stat.S_ISREG(a.st_mode) and 0<a.st_size<=262144,(a.st_mode,a.st_size)\n data=b\"\"\n while len(data)<a.st_size:\n  block=os.read(fd,min(65536,a.st_size-len(data)))\n  assert block,\"short read\"\n  data+=block\n assert not os.read(fd,1),\"file grew\"\n b=os.fstat(fd)\n fields=(\"st_dev\",\"st_ino\",\"st_mode\",\"st_uid\",\"st_gid\",\"st_nlink\",\"st_size\",\"st_mtime_ns\",\"st_ctime_ns\")\n assert all(getattr(a,k)==getattr(b,k) for k in fields),\"changed\"\n assert hashlib.sha256(data).hexdigest()==\"e3bb406527d152e18b5870fa7f412561eb0f5e716d537ed6af9cce4328a7e3f9\"\n value=json.loads(data)\n redactions=[]\n def clean(x,path=\"\"):\n  if isinstance(x,dict):\n   out={}\n   for k,v in x.items():\n    q=path+\"/\"+k\n    if k.lower().replace(\"_\",\"\") in {\"password\",\"passphrase\",\"privatekey\",\"profilecontent\",\"certificatecontent\",\"accesstoken\",\"refreshtoken\",\"jwt\",\"p8content\"}:\n     redactions.append(q);out[k]=\"REDACTED\"\n    else:out[k]=clean(v,q)\n   return out\n  if isinstance(x,list):return [clean(v,path+\"/\"+str(i)) for i,v in enumerate(x)]\n  if isinstance(x,str) and (\"BEGIN PRIVATE KEY\" in x or \"BEGIN ENCRYPTED PRIVATE KEY\" in x):\n   redactions.append(path);return \"REDACTED\"\n  return x\n public=clean(value)\n print(json.dumps({\"schema\":\"pinkha-existing-release-signing-map-read-v1\",\"path\":p,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"gitBlobSHA1\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"metadata\":{k:getattr(a,k) for k in fields},\"unchanged\":True,\"redactions\":redactions,\"publicMap\":public},sort_keys=True))\nfinally:os.close(fd)\n",
+    "inverse": {
+      "before": {
+        "bytes": 2013,
+        "sha256": "b7d77d69e650b813c68c522074577e57c377c7f158199d7a5c498f9cbd19eb48"
+      },
+      "after": {
+        "bytes": 1946,
+        "sha256": "fc2a8c6fdf0716d092a8fba8468e9696febd752645e7ea625f549f6e12780363"
+      },
+      "operation": {
+        "before": "resource.setrlimit(resource.RLIMIT_AS,(64*1024*1024,64*1024*1024))\n",
+        "after": "",
+        "occurrences": 1
+      },
+      "cause": "macOS RLIMIT_AS refused before file open"
+    },
+    "provider": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_60131d6bdc774db291fd62c807d31212/read_existing_signing_map.py\"],\"output\":\"{\\\"bytes\\\": 4676, \\\"gitBlobSHA1\\\": \\\"79d52696fa5de338b033db7011649c5bb0ec8cee\\\", \\\"metadata\\\": {\\\"st_ctime_ns\\\": 1795646401023632605, \\\"st_dev\\\": 16777232, \\\"st_gid\\\": 20, \\\"st_ino\\\": 39247253, \\\"st_mode\\\": 33152, \\\"st_mtime_ns\\\": 1795646401023632605, \\\"st_nlink\\\": 1, \\\"st_size\\\": 4676, \\\"st_uid\\\": 501}, \\\"path\\\": \\\"/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-release-signing-map.json\\\", \\\"publicMap\\\": {\\\"blocked_bundle_ids\\\": [\\\"io.anytype.app.NA6HPWARQ2\\\"], \\\"distribution_identity_sha1\\\": \\\"644940FCF25D1730DBD1BF7596AEBA7229E2B8FD\\\", \\\"export_options\\\": {\\\"Hanlin-MiniApps\\\": \\\"/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/Hanlin-MiniApps-ExportOptions.plist\\\", \\\"Otzaria\\\": \\\"/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/Otzaria-ExportOptions.plist\\\"}, \\\"profiles_by_bundle_id\\\": {\\\"com.davidpovarsky.chavrusatext\\\": {\\\"paths\\\": [\\\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/B8A435AD-BFF8-4A9D-B43F-E96A0905D690.mobileprovision\\\", \\\"/Users/m1/Library/MobileDevice/Provisioning Profiles/B8A435AD-BFF8-4A9D-B43F-E96A0905D690.mobileprovision\\\"], \\\"profile_name\\\": \\\"iTorah Integration App Store Otzaria Main 20261126 bd8bb2d3\\\", \\\"uuid\\\": \\\"B8A435AD-BFF8-4A9D-B43F-E96A0905D690\\\"}, \\\"com.itorah.hanlinminiapps\\\": {\\\"paths\\\": [\\\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/CF891208-A85E-4C35-AC83-48CDB7753F03.mobileprovision\\\", \\\"/Users/m1/Library/MobileDevice/Provisioning Profiles/CF891208-A85E-4C35-AC83-48CDB7753F03.mobileprovision\\\"], \\\"profile_name\\\": \\\"iTorah Integration App Store MiniApps Main 20261126 86a6dde3\\\", \\\"uuid\\\": \\\"CF891208-A85E-4C35-AC83-48CDB7753F03\\\"}, \\\"com.itorah.hanlinminiapps.notification-service\\\": {\\\"paths\\\": [\\\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/0C80E458-27BC-4714-B6A2-3A9B53F43236.mobileprovision\\\", \\\"/Users/m1/Library/MobileDevice/Provisioning Profiles/0C80E458-27BC-4714-B6A2-3A9B53F43236.mobileprovision\\\"], \\\"profile_name\\\": \\\"iTorah Integration App Store MiniApps Notification 20261126 86a6dde3\\\", \\\"uuid\\\": \\\"0C80E458-27BC-4714-B6A2-3A9B53F43236\\\"}, \\\"com.itorah.hanlinminiapps.share\\\": {\\\"paths\\\": [\\\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/47E96F5D-5EA5-4AAA-9242-EB68ADBFE6C0.mobileprovision\\\", \\\"/Users/m1/Library/MobileDevice/Provisioning Profiles/47E96F5D-5EA5-4AAA-9242-EB68ADBFE6C0.mobileprovision\\\"], \\\"profile_name\\\": \\\"iTorah Integration App Store MiniApps Share 20261126 86a6dde3\\\", \\\"uuid\\\": \\\"47E96F5D-5EA5-4AAA-9242-EB68ADBFE6C0\\\"}, \\\"com.itorah.hanlinminiapps.translation-provider\\\": {\\\"paths\\\": [\\\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/1DE54C0C-CD5C-41EC-A44B-83A9F265E47B.mobileprovision\\\", \\\"/Users/m1/Library/MobileDevice/Provisioning Profiles/1DE54C0C-CD5C-41EC-A44B-83A9F265E47B.mobileprovision\\\"], \\\"profile_name\\\": \\\"iTorah Integration App Store MiniApps Translation 20261126 86a6dde3\\\", \\\"uuid\\\": \\\"1DE54C0C-CD5C-41EC-A44B-83A9F265E47B\\\"}, \\\"com.itorah.hanlinminiapps.widgets\\\": {\\\"paths\\\": [\\\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/7D57A716-BA2B-45DE-A18B-B32A7F01627D.mobileprovision\\\", \\\"/Users/m1/Library/MobileDevice/Provisioning Profiles/7D57A716-BA2B-45DE-A18B-B32A7F01627D.mobileprovision\\\"], \\\"profile_name\\\": \\\"iTorah Integration App Store MiniApps Widgets 20261126 86a6dde3\\\", \\\"uuid\\\": \\\"7D57A716-BA2B-45DE-A18B-B32A7F01627D\\\"}, \\\"io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension\\\": {\\\"paths\\\": [\\\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision\\\", \\\"/Users/m1/Library/MobileDevice/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision\\\"], \\\"profile_name\\\": \\\"iTorah Integration App Store Pinkha Notification 20261126 4ce34f33\\\", \\\"uuid\\\": \\\"E4EED30F-DD96-4CDD-BE87-C7A0F5444403\\\"}, \\\"io.anytype.app.NA6HPWARQ2.AnytypeShareExtension\\\": {\\\"paths\\\": [\\\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision\\\", \\\"/Users/m1/Library/MobileDevice/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision\\\"], \\\"profile_name\\\": \\\"iTorah Integration App Store Pinkha Share 20261126 4ce34f33\\\", \\\"uuid\\\": \\\"87260B2C-E4A1-4282-B22F-05A21BED7B07\\\"}, \\\"io.anytype.app.NA6HPWARQ2.homewidget\\\": {\\\"paths\\\": [\\\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision\\\", \\\"/Users/m1/Library/MobileDevice/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision\\\"], \\\"profile_name\\\": \\\"MiniApps owner readback anytype_widget 45297066926\\\", \\\"uuid\\\": \\\"96311b3b-ceb3-461d-9f28-b343ca780c75\\\"}}, \\\"team_id\\\": \\\"NA6HPWARQ2\\\"}, \\\"redactions\\\": [], \\\"schema\\\": \\\"pinkha-existing-release-signing-map-read-v1\\\", \\\"sha256\\\": \\\"e3bb406527d152e18b5870fa7f412561eb0f5e716d537ed6af9cce4328a7e3f9\\\", \\\"unchanged\\\": true}\",\"duration\":0.05,\"returncode\":0}"
+        }
+      ],
+      "structuredContent": {
+        "ok": true,
+        "interpreter": "python3",
+        "sudo": false,
+        "cwd": null,
+        "cleanup": true,
+        "command": [
+          "python3",
+          "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_60131d6bdc774db291fd62c807d31212/read_existing_signing_map.py"
+        ],
+        "output": "{\"bytes\": 4676, \"gitBlobSHA1\": \"79d52696fa5de338b033db7011649c5bb0ec8cee\", \"metadata\": {\"st_ctime_ns\": 1795646401023632605, \"st_dev\": 16777232, \"st_gid\": 20, \"st_ino\": 39247253, \"st_mode\": 33152, \"st_mtime_ns\": 1795646401023632605, \"st_nlink\": 1, \"st_size\": 4676, \"st_uid\": 501}, \"path\": \"/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-release-signing-map.json\", \"publicMap\": {\"blocked_bundle_ids\": [\"io.anytype.app.NA6HPWARQ2\"], \"distribution_identity_sha1\": \"644940FCF25D1730DBD1BF7596AEBA7229E2B8FD\", \"export_options\": {\"Hanlin-MiniApps\": \"/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/Hanlin-MiniApps-ExportOptions.plist\", \"Otzaria\": \"/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/Otzaria-ExportOptions.plist\"}, \"profiles_by_bundle_id\": {\"com.davidpovarsky.chavrusatext\": {\"paths\": [\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/B8A435AD-BFF8-4A9D-B43F-E96A0905D690.mobileprovision\", \"/Users/m1/Library/MobileDevice/Provisioning Profiles/B8A435AD-BFF8-4A9D-B43F-E96A0905D690.mobileprovision\"], \"profile_name\": \"iTorah Integration App Store Otzaria Main 20261126 bd8bb2d3\", \"uuid\": \"B8A435AD-BFF8-4A9D-B43F-E96A0905D690\"}, \"com.itorah.hanlinminiapps\": {\"paths\": [\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/CF891208-A85E-4C35-AC83-48CDB7753F03.mobileprovision\", \"/Users/m1/Library/MobileDevice/Provisioning Profiles/CF891208-A85E-4C35-AC83-48CDB7753F03.mobileprovision\"], \"profile_name\": \"iTorah Integration App Store MiniApps Main 20261126 86a6dde3\", \"uuid\": \"CF891208-A85E-4C35-AC83-48CDB7753F03\"}, \"com.itorah.hanlinminiapps.notification-service\": {\"paths\": [\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/0C80E458-27BC-4714-B6A2-3A9B53F43236.mobileprovision\", \"/Users/m1/Library/MobileDevice/Provisioning Profiles/0C80E458-27BC-4714-B6A2-3A9B53F43236.mobileprovision\"], \"profile_name\": \"iTorah Integration App Store MiniApps Notification 20261126 86a6dde3\", \"uuid\": \"0C80E458-27BC-4714-B6A2-3A9B53F43236\"}, \"com.itorah.hanlinminiapps.share\": {\"paths\": [\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/47E96F5D-5EA5-4AAA-9242-EB68ADBFE6C0.mobileprovision\", \"/Users/m1/Library/MobileDevice/Provisioning Profiles/47E96F5D-5EA5-4AAA-9242-EB68ADBFE6C0.mobileprovision\"], \"profile_name\": \"iTorah Integration App Store MiniApps Share 20261126 86a6dde3\", \"uuid\": \"47E96F5D-5EA5-4AAA-9242-EB68ADBFE6C0\"}, \"com.itorah.hanlinminiapps.translation-provider\": {\"paths\": [\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/1DE54C0C-CD5C-41EC-A44B-83A9F265E47B.mobileprovision\", \"/Users/m1/Library/MobileDevice/Provisioning Profiles/1DE54C0C-CD5C-41EC-A44B-83A9F265E47B.mobileprovision\"], \"profile_name\": \"iTorah Integration App Store MiniApps Translation 20261126 86a6dde3\", \"uuid\": \"1DE54C0C-CD5C-41EC-A44B-83A9F265E47B\"}, \"com.itorah.hanlinminiapps.widgets\": {\"paths\": [\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/7D57A716-BA2B-45DE-A18B-B32A7F01627D.mobileprovision\", \"/Users/m1/Library/MobileDevice/Provisioning Profiles/7D57A716-BA2B-45DE-A18B-B32A7F01627D.mobileprovision\"], \"profile_name\": \"iTorah Integration App Store MiniApps Widgets 20261126 86a6dde3\", \"uuid\": \"7D57A716-BA2B-45DE-A18B-B32A7F01627D\"}, \"io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension\": {\"paths\": [\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision\", \"/Users/m1/Library/MobileDevice/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision\"], \"profile_name\": \"iTorah Integration App Store Pinkha Notification 20261126 4ce34f33\", \"uuid\": \"E4EED30F-DD96-4CDD-BE87-C7A0F5444403\"}, \"io.anytype.app.NA6HPWARQ2.AnytypeShareExtension\": {\"paths\": [\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision\", \"/Users/m1/Library/MobileDevice/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision\"], \"profile_name\": \"iTorah Integration App Store Pinkha Share 20261126 4ce34f33\", \"uuid\": \"87260B2C-E4A1-4282-B22F-05A21BED7B07\"}, \"io.anytype.app.NA6HPWARQ2.homewidget\": {\"paths\": [\"/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision\", \"/Users/m1/Library/MobileDevice/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision\"], \"profile_name\": \"MiniApps owner readback anytype_widget 45297066926\", \"uuid\": \"96311b3b-ceb3-461d-9f28-b343ca780c75\"}}, \"team_id\": \"NA6HPWARQ2\"}, \"redactions\": [], \"schema\": \"pinkha-existing-release-signing-map-read-v1\", \"sha256\": \"e3bb406527d152e18b5870fa7f412561eb0f5e716d537ed6af9cce4328a7e3f9\", \"unchanged\": true}",
+        "duration": 0.05,
+        "returncode": 0
+      },
+      "isError": false
+    },
+    "output": {
+      "bytes": 4676,
+      "gitBlobSHA1": "79d52696fa5de338b033db7011649c5bb0ec8cee",
+      "metadata": {
+        "st_ctime_ns": 1795646401023632600,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 39247253,
+        "st_mode": 33152,
+        "st_mtime_ns": 1795646401023632600,
+        "st_nlink": 1,
+        "st_size": 4676,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-release-signing-map.json",
+      "publicMap": {
+        "blocked_bundle_ids": [
+          "io.anytype.app.NA6HPWARQ2"
+        ],
+        "distribution_identity_sha1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+        "export_options": {
+          "Hanlin-MiniApps": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/Hanlin-MiniApps-ExportOptions.plist",
+          "Otzaria": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/Otzaria-ExportOptions.plist"
+        },
+        "profiles_by_bundle_id": {
+          "com.davidpovarsky.chavrusatext": {
+            "paths": [
+              "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/B8A435AD-BFF8-4A9D-B43F-E96A0905D690.mobileprovision",
+              "/Users/m1/Library/MobileDevice/Provisioning Profiles/B8A435AD-BFF8-4A9D-B43F-E96A0905D690.mobileprovision"
+            ],
+            "profile_name": "iTorah Integration App Store Otzaria Main 20261126 bd8bb2d3",
+            "uuid": "B8A435AD-BFF8-4A9D-B43F-E96A0905D690"
+          },
+          "com.itorah.hanlinminiapps": {
+            "paths": [
+              "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/CF891208-A85E-4C35-AC83-48CDB7753F03.mobileprovision",
+              "/Users/m1/Library/MobileDevice/Provisioning Profiles/CF891208-A85E-4C35-AC83-48CDB7753F03.mobileprovision"
+            ],
+            "profile_name": "iTorah Integration App Store MiniApps Main 20261126 86a6dde3",
+            "uuid": "CF891208-A85E-4C35-AC83-48CDB7753F03"
+          },
+          "com.itorah.hanlinminiapps.notification-service": {
+            "paths": [
+              "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/0C80E458-27BC-4714-B6A2-3A9B53F43236.mobileprovision",
+              "/Users/m1/Library/MobileDevice/Provisioning Profiles/0C80E458-27BC-4714-B6A2-3A9B53F43236.mobileprovision"
+            ],
+            "profile_name": "iTorah Integration App Store MiniApps Notification 20261126 86a6dde3",
+            "uuid": "0C80E458-27BC-4714-B6A2-3A9B53F43236"
+          },
+          "com.itorah.hanlinminiapps.share": {
+            "paths": [
+              "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/47E96F5D-5EA5-4AAA-9242-EB68ADBFE6C0.mobileprovision",
+              "/Users/m1/Library/MobileDevice/Provisioning Profiles/47E96F5D-5EA5-4AAA-9242-EB68ADBFE6C0.mobileprovision"
+            ],
+            "profile_name": "iTorah Integration App Store MiniApps Share 20261126 86a6dde3",
+            "uuid": "47E96F5D-5EA5-4AAA-9242-EB68ADBFE6C0"
+          },
+          "com.itorah.hanlinminiapps.translation-provider": {
+            "paths": [
+              "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/1DE54C0C-CD5C-41EC-A44B-83A9F265E47B.mobileprovision",
+              "/Users/m1/Library/MobileDevice/Provisioning Profiles/1DE54C0C-CD5C-41EC-A44B-83A9F265E47B.mobileprovision"
+            ],
+            "profile_name": "iTorah Integration App Store MiniApps Translation 20261126 86a6dde3",
+            "uuid": "1DE54C0C-CD5C-41EC-A44B-83A9F265E47B"
+          },
+          "com.itorah.hanlinminiapps.widgets": {
+            "paths": [
+              "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/7D57A716-BA2B-45DE-A18B-B32A7F01627D.mobileprovision",
+              "/Users/m1/Library/MobileDevice/Provisioning Profiles/7D57A716-BA2B-45DE-A18B-B32A7F01627D.mobileprovision"
+            ],
+            "profile_name": "iTorah Integration App Store MiniApps Widgets 20261126 86a6dde3",
+            "uuid": "7D57A716-BA2B-45DE-A18B-B32A7F01627D"
+          },
+          "io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension": {
+            "paths": [
+              "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision",
+              "/Users/m1/Library/MobileDevice/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision"
+            ],
+            "profile_name": "iTorah Integration App Store Pinkha Notification 20261126 4ce34f33",
+            "uuid": "E4EED30F-DD96-4CDD-BE87-C7A0F5444403"
+          },
+          "io.anytype.app.NA6HPWARQ2.AnytypeShareExtension": {
+            "paths": [
+              "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision",
+              "/Users/m1/Library/MobileDevice/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision"
+            ],
+            "profile_name": "iTorah Integration App Store Pinkha Share 20261126 4ce34f33",
+            "uuid": "87260B2C-E4A1-4282-B22F-05A21BED7B07"
+          },
+          "io.anytype.app.NA6HPWARQ2.homewidget": {
+            "paths": [
+              "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision",
+              "/Users/m1/Library/MobileDevice/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision"
+            ],
+            "profile_name": "MiniApps owner readback anytype_widget 45297066926",
+            "uuid": "96311b3b-ceb3-461d-9f28-b343ca780c75"
+          }
+        },
+        "team_id": "NA6HPWARQ2"
+      },
+      "redactions": [],
+      "schema": "pinkha-existing-release-signing-map-read-v1",
+      "sha256": "e3bb406527d152e18b5870fa7f412561eb0f5e716d537ed6af9cce4328a7e3f9",
+      "unchanged": true
+    }
+  },
+  "physicalMapReadCount": 1,
+  "children": 0,
+  "AppleOrSigningActions": 0,
+  "rawSecretOrProfilePayloadRetained": false,
+  "rawMapWholeTextNotRetained": true,
+  "rawMapIdentityAndCompletePublicObjectRetained": true,
+  "noMapMutation": true
+}
