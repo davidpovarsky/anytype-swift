@@ -1,0 +1,250 @@
+{
+  "schema": "pinkha-root-w1-root-inventory-resource-lifecycle-peer-v1",
+  "reviewedAt": "2026-11-30 03:53:49 UTC",
+  "status": "SOURCE_RESOURCE_LIFECYCLE_REVIEW_CLOSED_PENDING_N_SCOPE_PEER_AND_ONE_ORIGINAL_DISPATCH",
+  "source": {
+    "gitBlob": "b790ac7ab739fc7b33ec89b83d62a21769f79188",
+    "bytes": 28464,
+    "sha256": "1bde4f3b048646f36da36e0c671bb39a7907631ffbe3709c7a7795904ada28ba"
+  },
+  "contract": {
+    "gitBlob": "27426bc44235dc16b15d11b1726381596335dfcf",
+    "bytes": 13136,
+    "sha256": "9a639a08189785b8105a6c2982123113594ac15d85dcdd217b4148260cdcf69d"
+  },
+  "composition": {
+    "gitBlob": "9f63fed6c3a940c76b59114f66465bf73177fb30",
+    "bytes": 37592,
+    "sha256": "63f707c03aaf57d7096d9e649172c652fca7f35df4e5ddfb06e256c345cb34b8"
+  },
+  "completeChecks": {
+    "subject": {
+      "gitBlob": "b790ac7ab739fc7b33ec89b83d62a21769f79188",
+      "bytes": 28464,
+      "sha256": "1bde4f3b048646f36da36e0c671bb39a7907631ffbe3709c7a7795904ada28ba"
+    },
+    "nineParts": [
+      {
+        "name": "newPrelude",
+        "kind": "explicit-new-source",
+        "pin": {
+          "bytes": 3242,
+          "gitBlob": "c4445aa8a6f246c51aaa11ef0858c05c076cff64",
+          "sha256": "ebf25bd728b8a974364a7da54f540055920a022f3ba696aa93818c3612eb9748"
+        },
+        "targetByteOffset": 0,
+        "donor": null,
+        "wholeBody": true
+      },
+      {
+        "name": "meta",
+        "kind": "complete-verbatim-function",
+        "pin": {
+          "bytes": 162,
+          "gitBlob": "c0b5c3fc9df36f6172c5a911d2602ca27e5b31b0",
+          "sha256": "47dd4d362e76431c1e1d140261ff6cfbeea1921efe3ee1d35e9b260bc419e7f3"
+        },
+        "targetByteOffset": 3243,
+        "donor": {
+          "bytes": 10861,
+          "gitBlob": "3bd8d7b2b063df84b047571698546561a52f6496",
+          "sha256": "00b8a72f8727faf75d22adfad8649d112118aea52b79d4246de0b9c411cebb3a"
+        },
+        "wholeBody": true
+      },
+      {
+        "name": "acquire",
+        "kind": "complete-verbatim-function",
+        "pin": {
+          "bytes": 660,
+          "gitBlob": "1656159b512eccacc3d0b11995ce9fc5bf751421",
+          "sha256": "0962f5250ffeee3c96870be25583af7c081d4d663ebb8e305da075cdf155a432"
+        },
+        "targetByteOffset": 3406,
+        "donor": {
+          "bytes": 10861,
+          "gitBlob": "3bd8d7b2b063df84b047571698546561a52f6496",
+          "sha256": "00b8a72f8727faf75d22adfad8649d112118aea52b79d4246de0b9c411cebb3a"
+        },
+        "wholeBody": true
+      },
+      {
+        "name": "release",
+        "kind": "complete-verbatim-function",
+        "pin": {
+          "bytes": 784,
+          "gitBlob": "bc926f83bd368acbd0e2ae1f73a7595a371f9985",
+          "sha256": "776c79e31ed445b4f81b055306a7804ce2decdaf23acc3d791bc202548e21e40"
+        },
+        "targetByteOffset": 4067,
+        "donor": {
+          "bytes": 10861,
+          "gitBlob": "3bd8d7b2b063df84b047571698546561a52f6496",
+          "sha256": "00b8a72f8727faf75d22adfad8649d112118aea52b79d4246de0b9c411cebb3a"
+        },
+        "wholeBody": true
+      },
+      {
+        "name": "close_scanner",
+        "kind": "complete-verbatim-function",
+        "pin": {
+          "bytes": 688,
+          "gitBlob": "d46a19622518daadfe5258cd1b9fd6438b6235ab",
+          "sha256": "04c976723ac54f472cd2758a53ddcd59730b9b0c4647c89501e213f6ef59cc6b"
+        },
+        "targetByteOffset": 4852,
+        "donor": {
+          "bytes": 35005,
+          "gitBlob": "e446752427ef2a7502bf438520c5ce57446aa378",
+          "sha256": "86f920b482cb715a2f0207d6724fdb53b1010dea1f560af8a3b3c6c6ad296585"
+        },
+        "wholeBody": true
+      },
+      {
+        "name": "scan",
+        "kind": "complete-verbatim-function",
+        "pin": {
+          "bytes": 1116,
+          "gitBlob": "5c4b29f85d03924c0476d2e9579460cea0e3d4fe",
+          "sha256": "84c14d0add05fe166e0acc9b4fdb9a3b3289a964b05d75c294de2684c7159064"
+        },
+        "targetByteOffset": 5541,
+        "donor": {
+          "bytes": 35005,
+          "gitBlob": "e446752427ef2a7502bf438520c5ce57446aa378",
+          "sha256": "86f920b482cb715a2f0207d6724fdb53b1010dea1f560af8a3b3c6c6ad296585"
+        },
+        "wholeBody": true
+      },
+      {
+        "name": "names",
+        "kind": "complete-verbatim-function",
+        "pin": {
+          "bytes": 189,
+          "gitBlob": "1322c3da3f3ef06db0900b307b2875d05042cf2f",
+          "sha256": "eed7e6aee88c5d1f8a3578b6f61dc931206d2cb2d9773d41dbc898ea02dbf8eb"
+        },
+        "targetByteOffset": 6658,
+        "donor": {
+          "bytes": 35005,
+          "gitBlob": "e446752427ef2a7502bf438520c5ce57446aa378",
+          "sha256": "86f920b482cb715a2f0207d6724fdb53b1010dea1f560af8a3b3c6c6ad296585"
+        },
+        "wholeBody": true
+      },
+      {
+        "name": "newTraversal",
+        "kind": "explicit-new-source",
+        "pin": {
+          "bytes": 12728,
+          "gitBlob": "5b18bbc0f9d4639409001ec7396107de1a680cf2",
+          "sha256": "e1011ac68a3db64d1c9b08173ebdc88ccc8b4600d2dece2ace9b9fe61b3166d8"
+        },
+        "targetByteOffset": 6848,
+        "donor": null,
+        "wholeBody": true
+      },
+      {
+        "name": "newMain",
+        "kind": "explicit-new-source",
+        "pin": {
+          "bytes": 8887,
+          "gitBlob": "3ab6c37dc7c79a3e66850951fd0412a51cb7f0cf",
+          "sha256": "9d3c4058f15ec0b60514eeea2fb1598eaa07a22acf12c470ba424799e98036e6"
+        },
+        "targetByteOffset": 19577,
+        "donor": null,
+        "wholeBody": true
+      }
+    ],
+    "separator": "LF",
+    "separatorCount": 8,
+    "fullByteEquality": true,
+    "definitionCount": 26,
+    "allDefinitionPinsVerified": true
+  },
+  "review": {
+    "wholeSourceRead": true,
+    "newTaskScope": "A new metadata-only prefix inventory; not a rerun of the empty Native10 temporary candidate, mount parser or process census. Six reviewed custody/iterator/meta definitions are exact, while all other source is separately explicit new code.",
+    "execution": "Exact direct /usr/bin/python3 -I -B -c with one literal source argument; isolated/unoptimized/no-bytecode uid/euid/gid/egid0 on torah-social/aarch64 and argv length1 enforced before target IO. No interpreter bootstrap or flag spoofing.",
+    "commandLiteralRoundtrip": true,
+    "resourcePolicy": {
+      "acceptedMetadataEntries": 100000,
+      "acceptedNameIteratorNote": "The exact inherited scan reads at most one additional name to detect a per-iterator overflow. Each next() is prospectively work-guarded; a detected overflow is a strict failure and does not increment an accepted-name count.",
+      "deadlineScope": "Cooperative monotonic checks before census work and after final flush, plus the owner40s outer bound. This source installs no alarm or handler; atomic signal masking is only custody bookkeeping.",
+      "depthBelowSelectedRoot": 16,
+      "directVarLibAcceptedNames": 8192,
+      "finalizationAbsoluteSecondsFromStart": 30,
+      "guardCount": 2000000,
+      "handlersInstalled": 0,
+      "inheritedLimits": "Each soft/hard result is the minimum of the existing applicable bound and the declared ceiling, with exact read-back recorded. A tighter inherited limit is never raised.",
+      "limits": {
+        "AS": [
+          268435456,
+          268435456
+        ],
+        "CORE": [
+          0,
+          0
+        ],
+        "CPU": [
+          20,
+          25
+        ],
+        "FSIZE": [
+          0,
+          0
+        ],
+        "NOFILE": [
+          32,
+          32
+        ]
+      },
+      "metadataHashStreamBytes": 67108864,
+      "noRuntimeFitClaim": true,
+      "outerSeconds": 40,
+      "relativePathBytes": 4096,
+      "retainedSkipSamples": 32,
+      "selectedRoots": 256,
+      "singleEncodedMetadataRowBytes": 16384,
+      "timersInstalled": 0,
+      "workSeconds": 25
+    },
+    "fdPeak": "Three anchors plus selected-root depth0..16 gives at most20 owned directory descriptors, plus one scanner implementation descriptor and inherited process descriptors, all under actual RLIMIT_NOFILE32. A tighter inherited limit refuses naturally and is never raised.",
+    "custody": "No file payload descriptor is opened. Directory open/register and mark-before-close reuse exact reviewed helpers. The scanner is closed before recursion. Per-root errors rethrow to the outer failure and do not continue work. Final cleanup only retries still-certain owned slots; uncertain state remains explicit.",
+    "globalMemoryBounds": "At most8192 accepted base names,256 selected root reports,100000 accepted metadata entries,2million guarded operations and64MiB canonical computational metadata stream. CPU20/25 and AS256MiB bound interpreter work and allocation; prospective checks preserve partial failure rather than truncate success.",
+    "allScopesObserved": "The complete 28464-byte source was read, including first/after anchor and namespace checks, path/inode accounting, skipped-root records, guarded per-root traversal, exception/finally flow and both output branches.",
+    "effects": "No target regular/symlink/special payload read, no link target resolution, no /proc or mountinfo read, no subprocess, compiler, Go query, other-process signal, timer/handler installation, write or deletion calls in the observer. Standard interpreter startup is outside the program's target-IO counters.",
+    "namesAndIdentity": "NOFOLLOW/NOATIME directory opens and no-follow metadata pairs preserve the checked full11 identities; complete per-directory names are checked before/after descendants. This is an observation interval, not a globally atomic filesystem/content snapshot.",
+    "excludedScope": "Prefix and UID0 admit metadata inspection only. Explicit current roots and case-insensitive protection markers are skipped before descent. Their metadata and exclusions can be reported; no omitted descendant allocation is estimated. Same-device bind aliases are explicitly not independently excluded.",
+    "accounting": "Logical/allocated/max(logical,allocated) named-entry sums and within-root/global-first observed inode allocations are separate. Multiple links and exclusions remain explicit; no path total equals reclaimable bytes. Metadata stream hashes do not retain every descendant and are not recovery manifests.",
+    "failure": "A failed work guard, inode/name change, bound or cleanup remains failure. NOT_VISITED and partial roots are retained. Encoding failure has a smaller explicit FAIL frame and no completeness claim. Any failure after emitted provisional success still requires actual provider nonzero to remain failed.",
+    "transport": "CanonicalASCII raw<=2MiB; deterministic gzip<=131072; frame<=196608 with final post-flush30s check. Root will independently join full original provider exit, exact returned output, frame, gzipEOF/CRC/ISIZE and whole raw pins; optional provider fields will not be invented.",
+    "ceilingsFieldNote": "The raw limits.requested pair is the source's declared soft/hard ceiling; actual setrlimit values are the inherited minima reported in applied. Actual qualification must recompute the minima from before rather than assume ceilings were applied unchanged."
+  },
+  "preparedInvocation": {
+    "tool": "sentinel_exec",
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_299cf75f6b338ecd",
+    "commandPin": {
+      "gitBlob": "7a1058040b699689526b9a981cd753b4a94f289e",
+      "bytes": 28492,
+      "sha256": "d20812c34d4bd5cfe1e6bd2f9505e3cb755108ecdae010d9b977ef840302d990"
+    },
+    "timeout": 40,
+    "background": false,
+    "notify_resend": false,
+    "notify_telegram": false
+  },
+  "sourceOnly": true,
+  "hostCallsByThisReview": 0,
+  "PythonParseOrExecution": false,
+  "notAuthorizedByThisPeer": [
+    "disposal",
+    "borrower-absence assertion",
+    "reclaimed-byte or duplicate-content credit",
+    "Native/GNU/Journal acceptance",
+    "any resource-floor relaxation"
+  ],
+  "next": "After N exact scope/custody peer closes, one actual bounded observation may be dispatched. Keep its complete original and qualify the observed scope before selecting any further evidence-preservation action."
+}
