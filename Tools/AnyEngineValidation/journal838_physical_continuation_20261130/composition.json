@@ -3,14 +3,14 @@
   "status": "SOURCE_ONLY_UNBOUND_FUTURE_ORIGINALS_REQUIRED",
   "sources": {
     "installer": {
-      "gitBlob": "11960a770833d0eeb201c23129acfc4a1e5c43fd",
+      "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
       "bytes": 34423,
-      "sha256": "d9588ecb513ffda2d66285cef17b2835b61c8dcfac5d4983d625de06bc9ae4f2"
+      "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
     },
     "continuation": {
-      "gitBlob": "f03f71217662e70b0f75c2670b3b4194d73f1bb1",
+      "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
       "bytes": 70697,
-      "sha256": "838f66c3128846f8e82b1da55cf681194bc3689d26bd8ec696bbd94b561d5987"
+      "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
     },
     "staticPayload": {
       "gitBlob": "d60a55cf2b0c12e4d5b35ca1627f0a874778ea37",
@@ -63,6 +63,34 @@
         "bytes": 25526,
         "sha256": "5710634d96b9ba24570f39b110a0793d12015d163ac488b9bc8700f3af9cbaf7"
       }
+    },
+    "preservedTimerPredecessors": {
+      "installer": {
+        "gitBlob": "11960a770833d0eeb201c23129acfc4a1e5c43fd",
+        "bytes": 34423,
+        "sha256": "d9588ecb513ffda2d66285cef17b2835b61c8dcfac5d4983d625de06bc9ae4f2"
+      },
+      "continuation": {
+        "gitBlob": "f03f71217662e70b0f75c2670b3b4194d73f1bb1",
+        "bytes": 70697,
+        "sha256": "838f66c3128846f8e82b1da55cf681194bc3689d26bd8ec696bbd94b561d5987"
+      },
+      "composition": {
+        "gitBlob": "ea96899c998db8f5ac9fc61718178992871ab86c",
+        "bytes": 39513,
+        "sha256": "1b52f7542ffb9627ed4d40184a1a94b0b97391c3eda0e5a9bb85f82fc51a6686"
+      },
+      "contract": {
+        "gitBlob": "5b85ee517591d48bc4acca9ad8092d24afc7684d",
+        "bytes": 27539,
+        "sha256": "fed6128a0a9419b7667edfd51f3bd882a2d016e684eb8e03c5c87804c43fa0d9"
+      },
+      "normalHead": "c7d8f673bd61c0fde16f71ec817695d790dedd42"
+    },
+    "timerOwnershipInverse": {
+      "gitBlob": "1f5ea040dd54682027904263d3c1c0b69ee56147",
+      "bytes": 4865,
+      "sha256": "2fdddca84fce1de111578672b4c1dd762d270ee906b5f0babf9e4ac560da77c7"
     }
   },
   "creationBoundary": {
@@ -369,9 +397,9 @@
         "name": "main",
         "start": 32321,
         "end": 34369,
-        "gitBlob": "f4a68c091ca99dd048f82f6fb9a1e9d7c1c23fe6",
+        "gitBlob": "b8b5007d9b56d9bc298a3384d4199eaf1d81f308",
         "bytes": 2048,
-        "sha256": "9c089aab011cf78b3566a9c2a767c783f92ce5f4c3dde42e3d07e8b14e0c091f"
+        "sha256": "7e802f697ff48514f62e1a2669830e5b47cf240ff65c682963a50a0b7ea7dcee"
       },
       {
         "kind": "module-tail",
@@ -387,9 +415,9 @@
         "kind": "module-prefix",
         "start": 0,
         "end": 10680,
-        "gitBlob": "24ce5ed4641229ccdad39c6de09037a1e94429eb",
+        "gitBlob": "9718b20107fabdaa7013f23d1226ff705df71a78",
         "bytes": 10680,
-        "sha256": "5d765d4c0ae420f6dfbd187933d0c15362e8a975c52ecec5bcbaa3a8294d322c"
+        "sha256": "f4d5189d78f2b88793ccaf892acd2ab75fd14df0e264672030efd5118e79ef12"
       },
       {
         "kind": "definition",
@@ -1108,9 +1136,9 @@
       "occurrences": 1
     },
     "staticBoundTemplate": {
-      "gitBlob": "e0129abd12cce4ebd62b6c46ba7484b33b22c548",
+      "gitBlob": "230e9570327be2b2076cec5789cb7b1058962ae4",
       "bytes": 809140,
-      "sha256": "d5390cda2252e17561bbee98e79dedd0165f52b33cfdcd9dd6c765576baffb7a"
+      "sha256": "64f2ea06f3a50da65bf805b49aa971b6cd8a847d9f8eddc2a0154b1141a96b7f"
     },
     "maximumAdditionalBoundBytes": 239436,
     "bindingMustPassRealSourceCap": true,
@@ -1126,7 +1154,14 @@
     "pythonParseExecution": false,
     "hostCalls": false,
     "all32InstallerDefinitionsUnchangedAcrossImportFix": true,
-    "all30ContinuationDefinitionsUnchangedAcrossImportFix": true
+    "all30ContinuationDefinitionsUnchangedAcrossImportFix": true,
+    "timerOwnershipScope": {
+      "installer31OtherDefinitionsExact": true,
+      "installerOnlyMainChanges": true,
+      "continuationAll30DefinitionsExact": true,
+      "continuationOnlyPinnedTemplateTupleChanges": true,
+      "noLengthChange": true
+    }
   },
   "bytecodePolicy": {
     "firstImport": "sys",
@@ -1139,5 +1174,31 @@
       "bytes": 4231,
       "sha256": "6a9caaa2ac659941965d18325f339560f68b21efcc0b7cee567819c9b15850af"
     }
+  },
+  "timerOwnership": {
+    "inverse": {
+      "gitBlob": "1f5ea040dd54682027904263d3c1c0b69ee56147",
+      "bytes": 4865,
+      "sha256": "2fdddca84fce1de111578672b4c1dd762d270ee906b5f0babf9e4ac560da77c7"
+    },
+    "specificOrder": "Admit no inherited active ITIMER_REAL; install owned handlers; set timer_owned=True; attempt original setitimer. Existing finally disarms whenever ownership was claimed.",
+    "unchangedAbsoluteSeconds": 20,
+    "unchangedWorkSeconds": 18,
+    "findings": {
+      "combinedFinding": {
+        "gitBlob": "c98ac186fbd95ffedacab38c6fd92d9b187ecff9",
+        "bytes": 4103,
+        "sha256": "ad590123259092d0a7312db97cb245558372484fa7861bcd25fdc1a513766fdd"
+      },
+      "rootTimerContext": {
+        "gitBlob": "2b14813a31b1bc69055907c6d82c981359830430",
+        "bytes": 2240,
+        "sha256": "261d6d431fede2307de505eba101cf3b5c8101ccc026ac96ef325b2a14b78f59"
+      }
+    },
+    "actualLeakObserved": false,
+    "providerReuseClaim": false,
+    "positiveBypassClaim": false,
+    "sourceOnly": true
   }
 }

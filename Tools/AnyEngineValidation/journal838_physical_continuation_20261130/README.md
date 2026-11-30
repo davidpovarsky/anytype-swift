@@ -1,5 +1,14 @@
 # Journal838 physical continuation — source only
 
+## Timer ownership correction
+
+The current installer is `9ae1f1ee76f186f8cabbff942ff06ec16a1dc625` and the pure continuation is `37d25bf9f25f9f28c83e7fd8107dd663a839e64b`. Only the installer alarm ownership assignment moves before the existing timer arm, followed by the exact dependent template pin. The original c7d8 source, findings and reviews remain preserved in history.
+
+The source-only issue is an interruption between arming the timer and recording ownership. The corrected finally path always attempts to disarm an owned timer; no actual timer leak, reused-provider behavior or successful-result bypass was observed. The dedicated original runpy process, all absolute/work limits, resource floors, static payloads and actual-original requirements are unchanged. No runtime, source parse or accepted suite was replayed.
+
+The exact three-rule whole inverse, predecessor bodies and related Root/N source findings are in `history/`. The current composition and contract retain the 809,140-byte static-bound source and 239,436-byte remaining dynamic-literal allowance. Actual dynamic originals, fresh physical admission and a source-bound successful original result remain required.
+
+
 This carrier supplies the previously missing seventeen-control installer and a pure received-byte binding and result qualifier. The reviewed Journal838 parent, adapter, test shim, boundary, model, selection and external entry remain exact. The existing a1e4 contract explicitly admitted no Journal installer or physical preparation owner.
 
 ## Current source

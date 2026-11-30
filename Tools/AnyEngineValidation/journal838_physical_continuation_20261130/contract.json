@@ -4,14 +4,14 @@
   "owner": "C /root/migration; Root alone dispatches and independently binds actual originals.",
   "frozen": {
     "installerTemplate": {
-      "gitBlob": "11960a770833d0eeb201c23129acfc4a1e5c43fd",
+      "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
       "bytes": 34423,
-      "sha256": "d9588ecb513ffda2d66285cef17b2835b61c8dcfac5d4983d625de06bc9ae4f2"
+      "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
     },
     "pureContinuation": {
-      "gitBlob": "f03f71217662e70b0f75c2670b3b4194d73f1bb1",
+      "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
       "bytes": 70697,
-      "sha256": "838f66c3128846f8e82b1da55cf681194bc3689d26bd8ec696bbd94b561d5987"
+      "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
     },
     "staticPayload": {
       "gitBlob": "d60a55cf2b0c12e4d5b35ca1627f0a874778ea37",
@@ -19,9 +19,9 @@
       "sha256": "daa2dc60d3eebb4f2dab7aace87df53c0ecff819386d849c8f13b4f7464f39b2"
     },
     "completeComposition": {
-      "gitBlob": "ea96899c998db8f5ac9fc61718178992871ab86c",
-      "bytes": 39513,
-      "sha256": "1b52f7542ffb9627ed4d40184a1a94b0b97391c3eda0e5a9bb85f82fc51a6686"
+      "gitBlob": "6dad02da4538a95bc45769ebe7b0dadfcaf080cb",
+      "bytes": 41934,
+      "sha256": "c1592b3bbbd1dd966272d50f9c8a1c26f6cb26cc17ad24cc2640715ca0fb7566"
     },
     "sgidCorrection": {
       "gitBlob": "283add792d7795539a9396b97ce6d58653339278",
@@ -74,6 +74,46 @@
       "gitBlob": "1fc60a819726f490cd67162d8707565647e69c1f",
       "bytes": 4231,
       "sha256": "6a9caaa2ac659941965d18325f339560f68b21efcc0b7cee567819c9b15850af"
+    },
+    "timerOwnershipCorrection": {
+      "gitBlob": "1f5ea040dd54682027904263d3c1c0b69ee56147",
+      "bytes": 4865,
+      "sha256": "2fdddca84fce1de111578672b4c1dd762d270ee906b5f0babf9e4ac560da77c7"
+    },
+    "preservedTimerPredecessors": {
+      "installer": {
+        "gitBlob": "11960a770833d0eeb201c23129acfc4a1e5c43fd",
+        "bytes": 34423,
+        "sha256": "d9588ecb513ffda2d66285cef17b2835b61c8dcfac5d4983d625de06bc9ae4f2"
+      },
+      "continuation": {
+        "gitBlob": "f03f71217662e70b0f75c2670b3b4194d73f1bb1",
+        "bytes": 70697,
+        "sha256": "838f66c3128846f8e82b1da55cf681194bc3689d26bd8ec696bbd94b561d5987"
+      },
+      "composition": {
+        "gitBlob": "ea96899c998db8f5ac9fc61718178992871ab86c",
+        "bytes": 39513,
+        "sha256": "1b52f7542ffb9627ed4d40184a1a94b0b97391c3eda0e5a9bb85f82fc51a6686"
+      },
+      "contract": {
+        "gitBlob": "5b85ee517591d48bc4acca9ad8092d24afc7684d",
+        "bytes": 27539,
+        "sha256": "fed6128a0a9419b7667edfd51f3bd882a2d016e684eb8e03c5c87804c43fa0d9"
+      },
+      "normalHead": "c7d8f673bd61c0fde16f71ec817695d790dedd42"
+    },
+    "relatedTimerFindings": {
+      "combinedFinding": {
+        "gitBlob": "c98ac186fbd95ffedacab38c6fd92d9b187ecff9",
+        "bytes": 4103,
+        "sha256": "ad590123259092d0a7312db97cb245558372484fa7861bcd25fdc1a513766fdd"
+      },
+      "rootTimerContext": {
+        "gitBlob": "2b14813a31b1bc69055907c6d82c981359830430",
+        "bytes": 2240,
+        "sha256": "261d6d431fede2307de505eba101cf3b5c8101ccc026ac96ef325b2a14b78f59"
+      }
     }
   },
   "existingProductionUnchanged": {
@@ -229,9 +269,9 @@
         "occurrences": 1
       },
       "staticBoundTemplate": {
-        "gitBlob": "e0129abd12cce4ebd62b6c46ba7484b33b22c548",
+        "gitBlob": "230e9570327be2b2076cec5789cb7b1058962ae4",
         "bytes": 809140,
-        "sha256": "d5390cda2252e17561bbee98e79dedd0165f52b33cfdcd9dd6c765576baffb7a"
+        "sha256": "64f2ea06f3a50da65bf805b49aa971b6cd8a847d9f8eddc2a0154b1141a96b7f"
       },
       "maximumAdditionalBoundBytes": 239436,
       "bindingMustPassRealSourceCap": true,
@@ -299,6 +339,32 @@
         "bytes": 4231,
         "sha256": "6a9caaa2ac659941965d18325f339560f68b21efcc0b7cee567819c9b15850af"
       }
+    },
+    "timerOwnership": {
+      "inverse": {
+        "gitBlob": "1f5ea040dd54682027904263d3c1c0b69ee56147",
+        "bytes": 4865,
+        "sha256": "2fdddca84fce1de111578672b4c1dd762d270ee906b5f0babf9e4ac560da77c7"
+      },
+      "specificOrder": "Admit no inherited active ITIMER_REAL; install owned handlers; set timer_owned=True; attempt original setitimer. Existing finally disarms whenever ownership was claimed.",
+      "unchangedAbsoluteSeconds": 20,
+      "unchangedWorkSeconds": 18,
+      "findings": {
+        "combinedFinding": {
+          "gitBlob": "c98ac186fbd95ffedacab38c6fd92d9b187ecff9",
+          "bytes": 4103,
+          "sha256": "ad590123259092d0a7312db97cb245558372484fa7861bcd25fdc1a513766fdd"
+        },
+        "rootTimerContext": {
+          "gitBlob": "2b14813a31b1bc69055907c6d82c981359830430",
+          "bytes": 2240,
+          "sha256": "261d6d431fede2307de505eba101cf3b5c8101ccc026ac96ef325b2a14b78f59"
+        }
+      },
+      "actualLeakObserved": false,
+      "providerReuseClaim": false,
+      "positiveBypassClaim": false,
+      "sourceOnly": true
     }
   },
   "receivedOriginalInputs": {
@@ -513,7 +579,18 @@
       "sha256": "cb31bfec7a27e09f335f2f0fb27e32c9ad3bea266d8e9dedbb6b04bf4e4fab87"
     },
     "currentImportDeltaPeer": "PENDING",
-    "installerLifecyclePeer": "PENDING"
+    "installerLifecyclePeer": "PENDING",
+    "preservedImportDeltaPeer": {
+      "gitBlob": "187d149f26604cd03c8b951fd3f1ec2c0c3dc602",
+      "bytes": 4740,
+      "sha256": "df8ce04981b9d6ff9b57e4b88233c36d045cc872e4eabe0252a66521183ddfb7"
+    },
+    "preservedInstallerLifecyclePeer": {
+      "gitBlob": "bc84a34c59b6d25555b4069c9405c71bd9f0ab2d",
+      "bytes": 12861,
+      "sha256": "02f444dc8bf460cd4ccbb612057c3a110032d6bfd46319043b9b79ea9a785c05"
+    },
+    "timerOwnershipDeltaPeer": "PENDING_AT_FREEZE"
   },
   "limitsOnMeaning": {
     "oldSuitesNotReplayed": true,

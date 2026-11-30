@@ -655,8 +655,8 @@ def main():
         for sig in OWNED_SIGNALS:
             previous[sig]=signal.getsignal(sig)
             signal.signal(sig,interrupted)
-        signal.setitimer(signal.ITIMER_REAL,max(.001,ABSOLUTE-time.monotonic()))
         timer_owned=True
+        signal.setitimer(signal.ITIMER_REAL,max(.001,ABSOLUTE-time.monotonic()))
         os.umask(0o077)
         preserve_inherited_limits()
         report=perform()
