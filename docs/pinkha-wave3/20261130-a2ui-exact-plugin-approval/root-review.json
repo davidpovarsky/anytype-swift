@@ -1,0 +1,122 @@
+{
+  "schema": "pinkha-root-exact-a2ui-plugin-approval-review-v1",
+  "status": "REVIEWED_NARROW_BUILD_FIX_ACTUAL_COMPILATION_PENDING",
+  "baseCommit": "c0093c568e6c76bde587c2ffb97e2f9d4a8533df",
+  "failure": {
+    "runID": 46428401704,
+    "jobID": 141881300741,
+    "sourceCommit": "5781d0ae82b8953e473072330048c8483c32de0f",
+    "handoffGitBlob": "41bb4b390dc04d819b2c6244ffe6e72a69ac690d",
+    "indexGitBlob": "56d40cb57f28a859d35c2521cada6a48807a3df2",
+    "literal": "Plugin “A2UISchemaGeneratorPlugin” from package “A2UISwiftCore” must be enabled before it can be used",
+    "appExitCode": 65,
+    "all78RemoteAnd1LocalChecksPassed": true,
+    "swiftCompilationReached": false,
+    "wholeFailureGitBlob": "da4cc200514186473ddcd12b20b38f8d7f33649a",
+    "originalArchive": {
+      "libraryFileID": "libfile_fde3_f-6f2b3066026081919ecc1ee89ae9a7b5_d52b211aea588191a4774fdc87e8f421",
+      "fileID": "file_00000000d7ec81f5b8e6f2decc4c8222",
+      "version": 0,
+      "localMetadataApplied": true
+    }
+  },
+  "authorization": "Owner explicitly authorized development, fixes, source integration, builds and TestFlight; this authorizes only the reviewed pinned build plugin needed by the selected product.",
+  "approval": {
+    "record": {
+      "fingerprint": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "packageIdentity": "a2ui",
+      "targetName": "A2UISchemaGeneratorPlugin"
+    },
+    "raw": "[\n  {\n    \"fingerprint\": \"3ed9601862ecc78027e20ac80ad8b1b98a5d9079\",\n    \"packageIdentity\": \"a2ui\",\n    \"targetName\": \"A2UISchemaGeneratorPlugin\"\n  }\n]\n",
+    "bytes": 152,
+    "sha256": "c9339dadbb1a67ef7aa3c779a83d5bc9c8e1a9253b7ed1723b5e115f1d49899e"
+  },
+  "reviewedSources": [
+    {
+      "path": "Package.swift",
+      "gitBlob": "0aee0fc535d6741406f004fd76474f502cd5a0ae",
+      "bytes": 4198,
+      "sha256": "28501404ddc90b9b9f6d753584e055a0a052b6d867b5688c6bc37d30ffbe55bb",
+      "primaryURL": "https://github.com/a2ui-project/a2ui/blob/3ed9601862ecc78027e20ac80ad8b1b98a5d9079/Package.swift"
+    },
+    {
+      "path": "swift/core/Plugins/A2UISchemaGeneratorPlugin/A2UISchemaGeneratorPlugin.swift",
+      "gitBlob": "a17366587984bcd0a4d8b80d8d4a882ad1c08d8a",
+      "bytes": 2566,
+      "sha256": "91601e8696f428eb2a088a8dc897ce7c30a2c843377b4822b2bd0b5b491e5a6a",
+      "primaryURL": "https://github.com/a2ui-project/a2ui/blob/3ed9601862ecc78027e20ac80ad8b1b98a5d9079/swift/core/Plugins/A2UISchemaGeneratorPlugin/A2UISchemaGeneratorPlugin.swift"
+    },
+    {
+      "path": "swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift",
+      "gitBlob": "2e3d883a9070451942875b0b63148d8b4b38c73a",
+      "bytes": 23414,
+      "sha256": "0d39e7e6ebdf922847bb82679250dc2ac67132d0515002055e3a0563b1bea972",
+      "primaryURL": "https://github.com/a2ui-project/a2ui/blob/3ed9601862ecc78027e20ac80ad8b1b98a5d9079/swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift"
+    }
+  ],
+  "sourceReview": {
+    "pluginTarget": "A2UISchemaGeneratorPlugin",
+    "generatorTarget": "A2UISchemaGenerator",
+    "appliedTo": [
+      "A2UIJSON",
+      "BasicCatalog"
+    ],
+    "inputPaths": 11,
+    "pluginCommand": "One declared build command invokes the package-local generator with exact target, repository root and output path in pluginWorkDirectoryURL.",
+    "generator": "Reads local JSON schema files and writes the generated Swift output. The reviewed generator contains no process launch or network request. HTTPS strings are schema identifiers/reference-rewrite keys.",
+    "existingMacroApproval": "Original Equatable function and all calls remain byte-identical."
+  },
+  "primaryApprovalFormatEvidence": {
+    "repository": "numerique-gouv/ami-design-system-ios",
+    "readme": {
+      "path": "Readme.md",
+      "gitBlob": "aa3f855504025eeb01b771c265d88443b6fedc92",
+      "bytes": 4835,
+      "sha256": "cc08b789ebe003d7cca5cf63b2741acf5803b81137dc6559bbad7805cbeecc7f"
+    },
+    "resolved": {
+      "path": "Package.resolved",
+      "gitBlob": "3936dd2ed4586bf563d64cd2e45bf8715213333d",
+      "bytes": 394,
+      "sha256": "8d4e9c9aa76c6d735359e30a3d07ed935d062bb1c653852c2e26aad5f953a57c"
+    },
+    "fact": "The project's own README documents the per-plugin fingerprint/packageIdentity/targetName entry under Library/org.swift.swiftpm/security/plugins.json. Its own Package.resolved binds the same fingerprint879b85a470cacd70c19e22eb7e11a3aed66f4068 to SwiftGenPlugin6.6.2.",
+    "inference": "The same documented Xcode per-plugin record format is applied to the reviewed A2UI revision. Actual Xcode27 acceptance remains to be observed; no prior approval is claimed.",
+    "urls": [
+      "https://github.com/numerique-gouv/ami-design-system-ios/blob/main/Readme.md",
+      "https://github.com/numerique-gouv/ami-design-system-ios/blob/main/Package.resolved"
+    ]
+  },
+  "macPublicRecordRead": {
+    "children": 0,
+    "createdFiles": 0,
+    "durationSeconds": 0.00019754199999999847,
+    "network": 0,
+    "path": "/Users/m1/Library/org.swift.swiftpm/security/plugins.json",
+    "readOnly": true,
+    "schema": "root-read-existing-public-package-plugin-approval-v1",
+    "status": "ABSENT"
+  },
+  "scope": {
+    "newDeclaration": "a2ui_schema_plugin_approval",
+    "newApprovalRecords": 1,
+    "bytes": 152,
+    "wholeOriginalDeclarationsUnchanged": 34,
+    "existingHomeFromPwdOnly": true,
+    "exactGenuineResolvedLockRequired": true,
+    "actualCheckoutProofRequired": true,
+    "wholeManifestPluginGeneratorRequired": true,
+    "createExclusiveNoFollowMode": "0600",
+    "existingDifferentRecordRefused": true,
+    "otherRecordChanges": 0,
+    "beforeAppCreateOnly": true,
+    "afterAppAndAfterUIReadOnly": true,
+    "globalDefaultsChanged": false,
+    "skipPackagePluginValidationAdded": false,
+    "originalCommandsSettingsBoundsAndProductInputsUnchanged": true,
+    "testsExecuted": 0,
+    "runtimeAcceptance": false,
+    "releaseAcceptance": false
+  },
+  "consumerFollowers": "Exact producer/readers/profile pins will be updated separately before any consumer admission; no previous product receipt is rewritten or credited."
+}

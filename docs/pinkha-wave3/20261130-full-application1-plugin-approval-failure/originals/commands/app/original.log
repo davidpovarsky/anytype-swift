@@ -1,0 +1,151 @@
+Command line invocation:
+    /Applications/Xcode_27.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project /Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj -scheme Anytype -configuration Debug-Anytype -destination "generic/platform=iOS Simulator" -derivedDataPath /Users/runner/work/_temp/pinkha-application-46428401704-1/app-derived -clonedSourcePackagesDirPath /Users/runner/work/_temp/pinkha-application-46428401704-1/app-derived/SourcePackages -resultBundlePath /Users/runner/work/_temp/pinkha-application-46428401704-1/evidence/App.xcresult -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution -jobs 2 "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1" ENABLE_TESTABILITY=YES ONLY_ACTIVE_ARCH=YES ARCHS=arm64 SWIFT_OPTIMIZATION_LEVEL=-Onone CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES PROVISIONING_PROFILE_SPECIFIER=
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGNING_ALLOWED = YES
+    CODE_SIGNING_REQUIRED = YES
+    ENABLE_TESTABILITY = YES
+    ONLY_ACTIVE_ARCH = YES
+    OTHER_SWIFT_FLAGS = $(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+    PROVISIONING_PROFILE_SPECIFIER = 
+    SWIFT_OPTIMIZATION_LEVEL = -Onone
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  TreeSitterBash: https://github.com/tree-sitter/tree-sitter-bash @ a06c2e4
+  HTMLEntities: https://github.com/Kitura/swift-html-entities @ 4.0.1
+  Kingfisher: https://github.com/onevcat/Kingfisher @ 8.2.0
+  cmark-gfm: https://github.com/swiftlang/swift-cmark.git @ 0.9.0
+  SwiftSoup: https://github.com/scinfu/SwiftSoup @ bba848d
+  PinkhaEngineHost: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaEngineHost
+  swift-async-algorithms: https://github.com/apple/swift-async-algorithms @ 1.0.3 (4c3ea81)
+  swift-asn1: https://github.com/apple/swift-asn1.git @ 1.7.4
+  Loc: /Users/runner/work/anytype-swift/anytype-swift/Modules/Loc
+  swift-crypto: https://github.com/apple/swift-crypto.git @ 3.12.3
+  mcp-swift-sdk: https://github.com/modelcontextprotocol/swift-sdk.git @ a0ae212
+  AsyncTools: /Users/runner/work/anytype-swift/anytype-swift/Modules/AsyncTools
+  swift-collections: https://github.com/apple/swift-collections.git @ 1.3.0
+  HighlightSwift: https://github.com/appstefan/highlightswift @ 99c431b
+  Assets: /Users/runner/work/anytype-swift/anytype-swift/Modules/Assets
+  A2UISwiftCore: https://github.com/a2ui-project/a2ui @ 3ed9601
+  swift-qrcode-generator: https://github.com/dagronf/swift-qrcode-generator @ 2.0.2
+  Services: /Users/runner/work/anytype-swift/anytype-swift/Modules/Services
+  Factory: https://github.com/hmlongco/Factory @ 2.3.1 (8ca11a7)
+  GoogleUtilities: https://github.com/google/GoogleUtilities.git @ 8.0.2
+  StoredHashMacro: /Users/runner/work/anytype-swift/anytype-swift/Modules/StoredHashMacro
+  SwiftEntryKit: https://github.com/huri000/SwiftEntryKit @ 2.0.0
+  EventSource: https://github.com/mattt/eventsource.git @ 1.1.0
+  PinkhaAnyUI: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyUI
+  Promises: https://github.com/google/promises.git @ 2.4.0
+  SwiftAISDK: https://github.com/davidpovarsky/swift-ai-sdk.git @ abf0921
+  PinkhaAnyRuntime: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyRuntime
+  LRUCache: https://github.com/nicklockwood/LRUCache.git @ 1.3.0
+  swift-markdown-ui: https://github.com/gonzalezreal/MarkdownUI.git @ 5f61335
+  PinkhaTorahPresentation: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaTorahPresentation
+  WrappingHStack: https://github.com/ksemianov/WrappingHStack @ 0.2.0
+  swift-syntax: https://github.com/swiftlang/swift-syntax.git @ 600.0.1
+  SharedContentManager: /Users/runner/work/anytype-swift/anytype-swift/Modules/SharedContentManager
+  HanlinSDK: /Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin @ local
+  Pulse: https://github.com/kean/Pulse @ 5.1.2 (c102aaa)
+  LayoutKit: /Users/runner/work/anytype-swift/anytype-swift/Modules/LayoutKit
+  GoogleDataTransport: https://github.com/google/GoogleDataTransport.git @ 10.1.0
+  leveldb: https://github.com/firebase/leveldb.git @ 1.22.5
+  PinkhaAnyHanlin: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin
+  SwiftStreamingMarkdown: https://github.com/davidpovarsky/hanlin-streaming-markdown @ 3233b49
+  AppCheck: https://github.com/google/app-check.git @ 11.2.0
+  analytics-connector-ios: https://github.com/amplitude/analytics-connector-ios.git @ 1.3.1
+  PinkhaAnyIntegration: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyIntegration
+  BigInt: https://github.com/attaswift/BigInt.git @ 5.5.2
+  SwiftyJSON: https://github.com/SwiftyJSON/SwiftyJSON.git @ 5.0.1
+  AnytypeCore: /Users/runner/work/anytype-swift/anytype-swift/Modules/AnytypeCore
+  Logger: /Users/runner/work/anytype-swift/anytype-swift/Modules/Logger
+  QRCode: https://github.com/dagronf/QRCode @ 27.11.0
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation @ 0.9.19
+  DesignKit: /Users/runner/work/anytype-swift/anytype-swift/Modules/DesignKit
+  AppTarget: /Users/runner/work/anytype-swift/anytype-swift/Modules/AppTarget
+  iosMath: https://github.com/junyan72/iosMath @ ba9ab77
+  SwiftImageReadWrite: https://github.com/dagronf/SwiftImageReadWrite @ 1.9.2
+  SecureService: /Users/runner/work/anytype-swift/anytype-swift/Modules/SecureService
+  NotificationsCore: /Users/runner/work/anytype-swift/anytype-swift/Modules/NotificationsCore
+  InteropForGoogle: https://github.com/google/interop-ios-for-google-sdks.git @ 100.0.0
+  PinkhaHeartEngine: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaHeartEngine
+  TorahInspectorKit: https://github.com/davidpovarsky/TorahInspectorKit.git @ 6da2de8
+  PinkhaSharing: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaSharing
+  AmplitudeCore: https://github.com/amplitude/AmplitudeCore-Swift.git @ 1.1.0
+  PinkhaHeartNative: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaHeartNative
+  XMLCoder: https://github.com/maxdesiatov/XMLCoder.git @ 0.14.0
+  PinkhaAnyEngine: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyEngine
+  swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.1
+  PinkhaAnyHost: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHost
+  ProtobufMessages: /Users/runner/work/anytype-swift/anytype-swift/Modules/ProtobufMessages
+  SwiftProtobuf: https://github.com/apple/swift-protobuf @ 1.32.0 (c6fe644)
+  PinkhaKit: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaKit
+  DeepLinks: /Users/runner/work/anytype-swift/anytype-swift/Modules/DeepLinks
+  SWCompression: https://github.com/tsolomko/SWCompression.git @ c729f0b
+  PinkhaAnyNative: /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyNative
+  ShimmerSwift: https://github.com/BeauNouvelle/ShimmerSwift @ 2.2.0
+  Cache: https://github.com/hyperoslo/Cache.git @ 7.4.0
+  NativeScriptSDK: https://github.com/NativeScript/ios-spm.git @ 9.1.1
+  CoreXLSX: https://github.com/CoreOffice/CoreXLSX @ 1391f38
+  GoogleAppMeasurement: https://github.com/google/GoogleAppMeasurement.git @ 11.7.0
+  SwiftUI-Shimmer: https://github.com/markiv/SwiftUI-Shimmer @ 1.5.1
+  MathJaxSwift: https://github.com/colinc86/MathJaxSwift @ 3.4.0
+  Amplitude-Swift: https://github.com/amplitude/Amplitude-Swift @ 1.13.7
+  SwiftDraw: https://github.com/swhitty/SwiftDraw @ 0.21.0
+  TreeSitter: https://github.com/tree-sitter/tree-sitter @ da6fe9b
+  LaTeXSwiftUI: https://github.com/colinc86/LaTeXSwiftUI @ c45e0fd
+  GTMSessionFetcher: https://github.com/google/gtm-session-fetcher.git @ 4.3.0
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.1.0
+  Sentry: https://github.com/getsentry/sentry-cocoa @ 8.58.2
+  nanopb: https://github.com/firebase/nanopb.git @ 2.30910.0
+  LLM: https://github.com/eastriverlee/LLM.swift/ @ 4b25178
+  SwiftTreeSitter: https://github.com/tree-sitter/swift-tree-sitter @ 08ef81e
+  swift-log: https://github.com/apple/swift-log @ 96a2f8a
+  opentelemetry-swift-core: https://github.com/open-telemetry/opentelemetry-swift-core.git @ 2.6.0
+  Highlightr: https://github.com/raspu/Highlightr @ 2.2.0
+  RichTextKit: https://github.com/danielsaidi/RichTextKit.git @ 8aa44cf
+  gRPC: https://github.com/google/grpc-binary.git @ 1.65.1
+  NetworkImage: https://github.com/gonzalezreal/NetworkImage @ 6.0.1
+  swift-nio: https://github.com/apple/swift-nio.git @ 2.94.0
+  swift-system: https://github.com/apple/swift-system.git @ 1.4.0
+  Equatable: https://github.com/ordo-one/equatable @ 1.4.1
+  ConfettiSwiftUI: https://github.com/simibac/ConfettiSwiftUI.git @ 1.1.0
+  swift-argument-parser: https://github.com/apple/swift-argument-parser @ 1.8.2
+  FloatingPanel: https://github.com/scenee/FloatingPanel @ 2.8.3
+  DeviceKit: https://github.com/devicekit/DeviceKit @ 5.2.2
+  abseil: https://github.com/google/abseil-cpp-binary.git @ 1.2024011602.0
+  Yams: https://github.com/jpsim/Yams.git @ 6.2.2
+  swift-json-schema: https://github.com/ajevans99/swift-json-schema @ 0.13.2
+  Firebase: https://github.com/firebase/firebase-ios-sdk @ 11.8.1
+  AnyCryptoSwift: https://github.com/anyproto/any-crypto-swift @ 1.0.1
+  swift-markdown: https://github.com/swiftlang/swift-markdown.git @ 0.7.3
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/pinkha-application-46428401704-1/evidence/App.xcresult
+
+Build Preparation
+Build task concurrency set to 2 via user default IDEBuildOperationMaxNumberOfConcurrentCompileTasks
+
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+Validate plug-in “A2UISchemaGeneratorPlugin” in package “a2ui”
+
+
+Result bundle written to path:
+	/Users/runner/work/_temp/pinkha-application-46428401704-1/evidence/App.xcresult
+
+** TEST BUILD FAILED **
+
+
+The following build commands failed:
+	Validate plug-in “A2UISchemaGeneratorPlugin” in package “a2ui”
+	eyJibHVlcHJpbnRQcm92aWRlcl9wcm92aWRlckZpbGVQYXRoU3RyaW5nIjoiXC9Vc2Vyc1wvcnVubmVyXC93b3JrXC9hbnl0eXBlLXN3aWZ0XC9hbnl0eXBlLXN3aWZ0XC9Bbnl0eXBlLnhjb2RlcHJvaiIsInR5cGUiOnsiYmx1ZXByaW50UHJvdmlkZXIiOnt9fX0=
+	Building project Anytype for testing with scheme Anytype
+(3 failures)

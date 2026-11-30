@@ -984,6 +984,134 @@ def equatable_macro_approval(stage, original=None):
     return {"approval": approval, "evidence": proof}
 
 
+def a2ui_schema_plugin_approval(stage, original=None):
+    """Approve only the reviewed schema plugin at the genuine resolved commit."""
+    require(stage in ("before-app", "after-app", "after-ui"),
+            "Fixed A2UI plugin approval stage required")
+    require((stage == "before-app") == (original is None),
+            "Initial plugin approval and read-only rechecks must remain separate")
+    remaining("a2ui-plugin-approval:" + stage)
+    expected = {"fingerprint": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+                "packageIdentity": "a2ui", "targetName": "A2UISchemaGeneratorPlugin"}
+    expected_pin = {"identity": "a2ui", "kind": "remoteSourceControl",
+                    "location": "https://github.com/a2ui-project/a2ui",
+                    "state": {"revision": expected["fingerprint"]}}
+    lock_path = SOURCE / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    lock_raw = read_regular(lock_path)
+    require(RESOLVED_LOCK_SHA is not None
+            and hashlib.sha256(lock_raw).hexdigest() == RESOLVED_LOCK_SHA
+            and package_rows(lock_raw)["a2ui"] == expected_pin,
+            "Only the exact reviewed A2UI pin in the genuine Application graph may be approved")
+    checkout_stage = "after-resolve" if stage == "before-app" else stage
+    checkout_path = EVIDENCE / ("application-checkouts-" + checkout_stage + ".json")
+    checkout = json.loads(read_regular(checkout_path))["checkouts"]["a2ui"]
+    checkout_root = physical(Path(checkout["path"]), directory=True)
+    require(checkout_root.parent == APP_DERIVED / "SourcePackages/checkouts"
+            and checkout["revision"] == expected["fingerprint"]
+            and checkout["packageRef"]["identity"] == "a2ui"
+            and checkout["packageRef"]["location"] == expected_pin["location"],
+            "Actual resolved A2UI checkout or source location differs")
+    reviewed_sources = {
+        "Package.swift": (4198, "28501404ddc90b9b9f6d753584e055a0a052b6d867b5688c6bc37d30ffbe55bb",
+                          "0aee0fc535d6741406f004fd76474f502cd5a0ae"),
+        "swift/core/Plugins/A2UISchemaGeneratorPlugin/A2UISchemaGeneratorPlugin.swift":
+            (2566, "91601e8696f428eb2a088a8dc897ce7c30a2c843377b4822b2bd0b5b491e5a6a",
+             "a17366587984bcd0a4d8b80d8d4a882ad1c08d8a"),
+        "swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift":
+            (23414, "0d39e7e6ebdf922847bb82679250dc2ac67132d0515002055e3a0563b1bea972",
+             "2e3d883a9070451942875b0b63148d8b4b38c73a"),
+    }
+    source_proofs = {}
+    for name, expected_source in reviewed_sources.items():
+        remaining("a2ui-reviewed-source:" + name)
+        path = checkout_root / name
+        body = read_regular(path, 65536)
+        observed = (len(body), hashlib.sha256(body).hexdigest(),
+                    hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest())
+        require(observed == expected_source,
+                "Whole reviewed A2UI manifest, plugin or generator differs: " + name)
+        source_proofs[name] = {"path": str(path), "bytes": observed[0],
+                               "sha256": observed[1], "gitBlob": observed[2]}
+    approval_raw = (json.dumps([expected], indent=2, sort_keys=True) + "\n").encode()
+    require(len(approval_raw) == 152 and hashlib.sha256(approval_raw).hexdigest()
+            == "c9339dadbb1a67ef7aa3c779a83d5bc9c8e1a9253b7ed1723b5e115f1d49899e",
+            "Whole reviewed public plugin record differs")
+    home = physical(Path(pwd.getpwuid(os.getuid()).pw_dir), directory=True)
+    require(home == Path.home() and home.stat().st_uid == os.getuid(),
+            "Actual hosted runner's unchanged physical home required")
+    security = home / "Library/org.swift.swiftpm/security"
+    created = []
+    for directory in (home / "Library", home / "Library/org.swift.swiftpm", security):
+        if not os.path.lexists(directory):
+            require(stage == "before-app", "Plugin approval parent disappeared after admission")
+            os.mkdir(directory, 0o700)
+            created.append(str(directory))
+        physical(directory, directory=True)
+        meta = directory.lstat()
+        require(meta.st_uid == os.getuid() and stat.S_IMODE(meta.st_mode) & 0o022 == 0,
+                "Per-user plugin security parent ownership or permissions differ")
+    target = security / "plugins.json"
+    existed = os.path.lexists(target)
+    prior = None
+    if existed:
+        raw = read_regular(target, 65536)
+        require(raw == approval_raw,
+                "Existing plugin approvals differ; no approval is overwritten or broadened")
+        prior = {"path": str(target), "bytes": len(raw),
+                 "sha256": hashlib.sha256(raw).hexdigest()}
+    else:
+        require(stage == "before-app", "Previously admitted plugin approval disappeared")
+        require(shutil.disk_usage(home).free >= FLOOR,
+                "Original live floor required for the bounded plugin approval record")
+        physical(target)
+        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        try:
+            view = memoryview(approval_raw)
+            while view:
+                remaining("a2ui-plugin-write")
+                written = os.write(fd, view)
+                require(written > 0, "Short plugin approval write")
+                view = view[written:]
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        directory_fd = os.open(security, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
+        raw = read_regular(target, 65536)
+        require(raw == approval_raw, "New plugin approval readback differs")
+    meta = target.lstat()
+    require(stat.S_ISREG(meta.st_mode) and meta.st_uid == os.getuid()
+            and stat.S_IMODE(meta.st_mode) == 0o600 and meta.st_nlink == 1,
+            "One private physical plugin approval file required")
+    approval = {"path": str(target), "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest()}
+    if original is not None:
+        require(approval == original["approval"] and json.loads(raw) == [expected]
+                and source_proofs == original["reviewedSources"] and created == [],
+                "Admitted per-plugin approval or reviewed source changed during compilation")
+    proof = write(EVIDENCE / ("a2ui-plugin-approval-" + stage + ".json"), {
+        "schema": "pinkha-exact-a2ui-plugin-approval-v1",
+        "status": "EXACT_REVIEWED_COMMIT_BOUND_PLUGIN_APPROVAL",
+        "stage": stage, "sourceCommit": EXPECTED, "record": expected,
+        "lock": file_ref(lock_path), "pin": expected_pin,
+        "actualCheckoutProof": file_ref(checkout_path), "actualCheckout": checkout,
+        "reviewedSources": source_proofs,
+        "approval": approval, "approvalOriginalUTF8": raw.decode("utf-8"),
+        "approvalMetadata": {key: getattr(meta, key) for key in (
+            "st_dev", "st_ino", "st_size", "st_mode", "st_uid", "st_gid",
+            "st_nlink", "st_mtime_ns", "st_ctime_ns")},
+        "existingFileBefore": prior, "createdDirectories": created,
+        "createdApprovalFile": not existed, "otherApprovalRecords": 0,
+        "skipPackagePluginValidationAdded": False, "globalDefaultsChanged": False,
+        "originalBuildFlagsChanged": False, "testsExecuted": 0,
+    })
+    remaining("a2ui-plugin-approval-complete:" + stage)
+    return {"approval": approval, "reviewedSources": source_proofs, "evidence": proof}
+
+
 def main():
     global SOURCE, ROOT, EVIDENCE, APP_DERIVED, ENV, EXPECTED, INITIAL_FREE, DEADLINE, APPLICATION
     DEADLINE = time.monotonic() + OVERALL_SECONDS
@@ -1109,6 +1237,7 @@ def main():
     effective, application_resolution = finish_application_resolution(resolver_seed, before)
     verify_dependencies("after-resolve", expected_native, identity)
     macro_approval = equatable_macro_approval("before-app")
+    plugin_approval = a2ui_schema_plugin_approval("before-app")
     settings = ["OTHER_SWIFT_FLAGS=" + FLAGS, "ENABLE_TESTABILITY=YES", "ONLY_ACTIVE_ARCH=YES",
                 "ARCHS=arm64", "SWIFT_OPTIMIZATION_LEVEL=-Onone", "CODE_SIGN_IDENTITY=-",
                 "CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_REQUIRED=YES", "PROVISIONING_PROFILE_SPECIFIER="]
@@ -1152,6 +1281,7 @@ def main():
         "app", APP_DERIVED, SOURCE, membership["native"], effective)
     verify_dependencies("after-app", expected_native, identity)
     macro_after_app = equatable_macro_approval("after-app", macro_approval)
+    plugin_after_app = a2ui_schema_plugin_approval("after-app", plugin_approval)
     require(effective == source_state("after-app", resolved_lock=RESOLVED_LOCK_SHA),
             "Effective compiler source changed during App compilation")
     ui_source = ROOT / "ui-source"
@@ -1203,6 +1333,7 @@ def main():
         "testsExecuted": 0, "legacyWarmProducerSchemaClaimed": False})
     verify_dependencies("after-ui", expected_native, identity)
     macro_after_ui = equatable_macro_approval("after-ui", macro_approval)
+    plugin_after_ui = a2ui_schema_plugin_approval("after-ui", plugin_approval)
     require(effective == source_state("after-ui", resolved_lock=RESOLVED_LOCK_SHA),
             "Effective compiler source changed during UI compilation")
     application_resolution["checkoutProofs"] = {
@@ -1249,6 +1380,9 @@ def main():
         "equatableMacroApproval": {"beforeApp": macro_approval["evidence"],
                                    "afterApp": macro_after_app["evidence"],
                                    "afterUI": macro_after_ui["evidence"]},
+        "a2uiPluginApproval": {"beforeApp": plugin_approval["evidence"],
+                              "afterApp": plugin_after_app["evidence"],
+                              "afterUI": plugin_after_ui["evidence"]},
         "compilerInputRetention": {
             "schema": "pinkha-hosted-runtime-compiler-originals-v1",
             "sourceMembership": membership_record,

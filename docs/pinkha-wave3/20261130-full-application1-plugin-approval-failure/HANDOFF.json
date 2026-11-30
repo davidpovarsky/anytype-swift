@@ -1,0 +1,92 @@
+{
+  "schema": "pinkha-full-application-first-failure-critical-handoff-v1",
+  "status": "ACTUAL_APPLICATION_FAIL_ORIGINAL_INTAKE_PASS",
+  "identity": {
+    "runID": 46428401704,
+    "jobID": 141881300741,
+    "source": "5781d0ae82b8953e473072330048c8483c32de0f",
+    "artifactID": 15385108862,
+    "archiveBytes": 453151698,
+    "archiveSHA256": "f1115b34c8413f61d1eb7c3b6d7d47a0b1b7b8d5851f857fe6de816c6fe2b0ad",
+    "root": "/workspace/scratch/ae335eba85e3/apple_release/full-application-original-custody-1"
+  },
+  "index": {
+    "bytes": 2787,
+    "sha256": "10362781df4fb781f6f6cf876c2fe727fd5616e8dc63e06df8ac6b836c122e6f",
+    "gitBlob": "56d40cb57f28a859d35c2521cada6a48807a3df2"
+  },
+  "actualFailure": {
+    "command": "app",
+    "exitCode": 65,
+    "elapsedSeconds": 62.10825404100001,
+    "literal": "Plugin “A2UISchemaGeneratorPlugin” from package “A2UISwiftCore” must be enabled before it can be used",
+    "distinctXCResultErrors": 1,
+    "XCResultWarnings": 0,
+    "tests": 0,
+    "compilerReached": false,
+    "originalAppLog": "7685f2cc52c61e2d9673bffcb8f1aa651e6c1b11",
+    "actualArgv": "0479e60aadff2b8762749c86e302e6b12029903f",
+    "originalResult": "c4826459f9fbb62d6caec228d5d0965c09619a71",
+    "wholeFailure": "da4cc200514186473ddcd12b20b38f8d7f33649a",
+    "xcresultByteBundle": "1897254d1d11f2fabb4953ec4cef2c9f41cc3c33"
+  },
+  "completedScope": {
+    "selected13Installation": true,
+    "genuineResolver": true,
+    "genuineResolverSeconds": 411.49453437499994,
+    "afterResolveSourceCheck": true,
+    "all78RemoteAnd1LocalCheckouts": true,
+    "AppOrUITestAcceptance": false,
+    "sourceMode": "application-v1",
+    "SDK": "9e35545895e5da16fc7f8e961ee6d42cc75e2140"
+  },
+  "processScope": {
+    "originalCommandRows": 180,
+    "directRows": 177,
+    "observedOwnerRows": 3,
+    "directGroupsAllPositivelyAbsent": true,
+    "directSignals": 0,
+    "observedScopes": [
+      {
+        "name": "install",
+        "processes": 327,
+        "provisional": 3,
+        "groups": 161,
+        "closed": true
+      },
+      {
+        "name": "check-before",
+        "processes": 15,
+        "provisional": 0,
+        "groups": 1,
+        "closed": true
+      },
+      {
+        "name": "check-after-resolve",
+        "processes": 15,
+        "provisional": 0,
+        "groups": 1,
+        "closed": true
+      }
+    ],
+    "unobservedDescendantClosureClaimed": false
+  },
+  "custody": {
+    "singleGitHubArtifactDownload": true,
+    "singleConnectorFileRead": true,
+    "wholeArchiveAndAll1021MembersVerified": true,
+    "expandedBytes": 522954853,
+    "localArchive": "/workspace/scratch/ae335eba85e3/apple_release/full-application-original-custody-1/application.evidence.original.zip",
+    "selectedOriginals": 959,
+    "selectedBytes": 62743063,
+    "upstreamInputArchivesAndOriginalsRemainWholeInArchive": true,
+    "library": {
+      "libraryFileID": "libfile_fde3_f-6f2b3066026081919ecc1ee89ae9a7b5_d52b211aea588191a4774fdc87e8f421",
+      "fileID": "file_00000000d7ec81f5b8e6f2decc4c8222",
+      "version": 0,
+      "localMetadataApplied": true
+    },
+    "libraryMetadataEvent": "Prepared save applied Library identity xattrs; original archive content, size and source identity are preserved."
+  },
+  "remaining": "Complete wider custody packet follows; no new source fix, approval bypass, build or resolver invoked."
+}

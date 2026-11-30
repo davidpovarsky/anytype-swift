@@ -1,0 +1,57 @@
+{
+  "schema": "pinkha-a2ui-plugin-approval-exact-source-inverse-v1",
+  "baseCommit": "c0093c568e6c76bde587c2ffb97e2f9d4a8533df",
+  "builder": {
+    "path": "Tools/PinkhaHostedAcceptance/build_application.py",
+    "before": {
+      "bytes": 72218,
+      "sha256": "720eb8d5c4f8534c5f81ddf4530a2a5ab511818572dab3fba51b1c80941d6d79",
+      "gitBlob": "710611daae87411f3d4aab5d18a156c169f6132c"
+    },
+    "after": {
+      "bytes": 80232,
+      "sha256": "a36a39bc0eb80e485129ffe6063f1da4ff8d44deae76ea16037e27586e4dd4d8",
+      "gitBlob": "15b0f09c7b9560ee363934d567b88719aac53f49"
+    },
+    "forwardAndReverseExact": true,
+    "splices": [
+      {
+        "before": "def main():\n",
+        "after": "def a2ui_schema_plugin_approval(stage, original=None):\n    \"\"\"Approve only the reviewed schema plugin at the genuine resolved commit.\"\"\"\n    require(stage in (\"before-app\", \"after-app\", \"after-ui\"),\n            \"Fixed A2UI plugin approval stage required\")\n    require((stage == \"before-app\") == (original is None),\n            \"Initial plugin approval and read-only rechecks must remain separate\")\n    remaining(\"a2ui-plugin-approval:\" + stage)\n    expected = {\"fingerprint\": \"3ed9601862ecc78027e20ac80ad8b1b98a5d9079\",\n                \"packageIdentity\": \"a2ui\", \"targetName\": \"A2UISchemaGeneratorPlugin\"}\n    expected_pin = {\"identity\": \"a2ui\", \"kind\": \"remoteSourceControl\",\n                    \"location\": \"https://github.com/a2ui-project/a2ui\",\n                    \"state\": {\"revision\": expected[\"fingerprint\"]}}\n    lock_path = SOURCE / \"Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\"\n    lock_raw = read_regular(lock_path)\n    require(RESOLVED_LOCK_SHA is not None\n            and hashlib.sha256(lock_raw).hexdigest() == RESOLVED_LOCK_SHA\n            and package_rows(lock_raw)[\"a2ui\"] == expected_pin,\n            \"Only the exact reviewed A2UI pin in the genuine Application graph may be approved\")\n    checkout_stage = \"after-resolve\" if stage == \"before-app\" else stage\n    checkout_path = EVIDENCE / (\"application-checkouts-\" + checkout_stage + \".json\")\n    checkout = json.loads(read_regular(checkout_path))[\"checkouts\"][\"a2ui\"]\n    checkout_root = physical(Path(checkout[\"path\"]), directory=True)\n    require(checkout_root.parent == APP_DERIVED / \"SourcePackages/checkouts\"\n            and checkout[\"revision\"] == expected[\"fingerprint\"]\n            and checkout[\"packageRef\"][\"identity\"] == \"a2ui\"\n            and checkout[\"packageRef\"][\"location\"] == expected_pin[\"location\"],\n            \"Actual resolved A2UI checkout or source location differs\")\n    reviewed_sources = {\n        \"Package.swift\": (4198, \"28501404ddc90b9b9f6d753584e055a0a052b6d867b5688c6bc37d30ffbe55bb\",\n                          \"0aee0fc535d6741406f004fd76474f502cd5a0ae\"),\n        \"swift/core/Plugins/A2UISchemaGeneratorPlugin/A2UISchemaGeneratorPlugin.swift\":\n            (2566, \"91601e8696f428eb2a088a8dc897ce7c30a2c843377b4822b2bd0b5b491e5a6a\",\n             \"a17366587984bcd0a4d8b80d8d4a882ad1c08d8a\"),\n        \"swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift\":\n            (23414, \"0d39e7e6ebdf922847bb82679250dc2ac67132d0515002055e3a0563b1bea972\",\n             \"2e3d883a9070451942875b0b63148d8b4b38c73a\"),\n    }\n    source_proofs = {}\n    for name, expected_source in reviewed_sources.items():\n        remaining(\"a2ui-reviewed-source:\" + name)\n        path = checkout_root / name\n        body = read_regular(path, 65536)\n        observed = (len(body), hashlib.sha256(body).hexdigest(),\n                    hashlib.sha1(b\"blob \" + str(len(body)).encode() + b\"\\0\" + body).hexdigest())\n        require(observed == expected_source,\n                \"Whole reviewed A2UI manifest, plugin or generator differs: \" + name)\n        source_proofs[name] = {\"path\": str(path), \"bytes\": observed[0],\n                               \"sha256\": observed[1], \"gitBlob\": observed[2]}\n    approval_raw = (json.dumps([expected], indent=2, sort_keys=True) + \"\\n\").encode()\n    require(len(approval_raw) == 152 and hashlib.sha256(approval_raw).hexdigest()\n            == \"c9339dadbb1a67ef7aa3c779a83d5bc9c8e1a9253b7ed1723b5e115f1d49899e\",\n            \"Whole reviewed public plugin record differs\")\n    home = physical(Path(pwd.getpwuid(os.getuid()).pw_dir), directory=True)\n    require(home == Path.home() and home.stat().st_uid == os.getuid(),\n            \"Actual hosted runner's unchanged physical home required\")\n    security = home / \"Library/org.swift.swiftpm/security\"\n    created = []\n    for directory in (home / \"Library\", home / \"Library/org.swift.swiftpm\", security):\n        if not os.path.lexists(directory):\n            require(stage == \"before-app\", \"Plugin approval parent disappeared after admission\")\n            os.mkdir(directory, 0o700)\n            created.append(str(directory))\n        physical(directory, directory=True)\n        meta = directory.lstat()\n        require(meta.st_uid == os.getuid() and stat.S_IMODE(meta.st_mode) & 0o022 == 0,\n                \"Per-user plugin security parent ownership or permissions differ\")\n    target = security / \"plugins.json\"\n    existed = os.path.lexists(target)\n    prior = None\n    if existed:\n        raw = read_regular(target, 65536)\n        require(raw == approval_raw,\n                \"Existing plugin approvals differ; no approval is overwritten or broadened\")\n        prior = {\"path\": str(target), \"bytes\": len(raw),\n                 \"sha256\": hashlib.sha256(raw).hexdigest()}\n    else:\n        require(stage == \"before-app\", \"Previously admitted plugin approval disappeared\")\n        require(shutil.disk_usage(home).free >= FLOOR,\n                \"Original live floor required for the bounded plugin approval record\")\n        physical(target)\n        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)\n        try:\n            view = memoryview(approval_raw)\n            while view:\n                remaining(\"a2ui-plugin-write\")\n                written = os.write(fd, view)\n                require(written > 0, \"Short plugin approval write\")\n                view = view[written:]\n            os.fsync(fd)\n        finally:\n            os.close(fd)\n        directory_fd = os.open(security, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\n        try:\n            os.fsync(directory_fd)\n        finally:\n            os.close(directory_fd)\n        raw = read_regular(target, 65536)\n        require(raw == approval_raw, \"New plugin approval readback differs\")\n    meta = target.lstat()\n    require(stat.S_ISREG(meta.st_mode) and meta.st_uid == os.getuid()\n            and stat.S_IMODE(meta.st_mode) == 0o600 and meta.st_nlink == 1,\n            \"One private physical plugin approval file required\")\n    approval = {\"path\": str(target), \"bytes\": len(raw),\n                \"sha256\": hashlib.sha256(raw).hexdigest()}\n    if original is not None:\n        require(approval == original[\"approval\"] and json.loads(raw) == [expected]\n                and source_proofs == original[\"reviewedSources\"] and created == [],\n                \"Admitted per-plugin approval or reviewed source changed during compilation\")\n    proof = write(EVIDENCE / (\"a2ui-plugin-approval-\" + stage + \".json\"), {\n        \"schema\": \"pinkha-exact-a2ui-plugin-approval-v1\",\n        \"status\": \"EXACT_REVIEWED_COMMIT_BOUND_PLUGIN_APPROVAL\",\n        \"stage\": stage, \"sourceCommit\": EXPECTED, \"record\": expected,\n        \"lock\": file_ref(lock_path), \"pin\": expected_pin,\n        \"actualCheckoutProof\": file_ref(checkout_path), \"actualCheckout\": checkout,\n        \"reviewedSources\": source_proofs,\n        \"approval\": approval, \"approvalOriginalUTF8\": raw.decode(\"utf-8\"),\n        \"approvalMetadata\": {key: getattr(meta, key) for key in (\n            \"st_dev\", \"st_ino\", \"st_size\", \"st_mode\", \"st_uid\", \"st_gid\",\n            \"st_nlink\", \"st_mtime_ns\", \"st_ctime_ns\")},\n        \"existingFileBefore\": prior, \"createdDirectories\": created,\n        \"createdApprovalFile\": not existed, \"otherApprovalRecords\": 0,\n        \"skipPackagePluginValidationAdded\": False, \"globalDefaultsChanged\": False,\n        \"originalBuildFlagsChanged\": False, \"testsExecuted\": 0,\n    })\n    remaining(\"a2ui-plugin-approval-complete:\" + stage)\n    return {\"approval\": approval, \"reviewedSources\": source_proofs, \"evidence\": proof}\n\n\ndef main():\n"
+      },
+      {
+        "before": "    macro_approval = equatable_macro_approval(\"before-app\")\n",
+        "after": "    macro_approval = equatable_macro_approval(\"before-app\")\n    plugin_approval = a2ui_schema_plugin_approval(\"before-app\")\n"
+      },
+      {
+        "before": "    macro_after_app = equatable_macro_approval(\"after-app\", macro_approval)\n",
+        "after": "    macro_after_app = equatable_macro_approval(\"after-app\", macro_approval)\n    plugin_after_app = a2ui_schema_plugin_approval(\"after-app\", plugin_approval)\n"
+      },
+      {
+        "before": "    macro_after_ui = equatable_macro_approval(\"after-ui\", macro_approval)\n",
+        "after": "    macro_after_ui = equatable_macro_approval(\"after-ui\", macro_approval)\n    plugin_after_ui = a2ui_schema_plugin_approval(\"after-ui\", plugin_approval)\n"
+      },
+      {
+        "before": "        \"compilerInputRetention\": {\n",
+        "after": "        \"a2uiPluginApproval\": {\"beforeApp\": plugin_approval[\"evidence\"],\n                              \"afterApp\": plugin_after_app[\"evidence\"],\n                              \"afterUI\": plugin_after_ui[\"evidence\"]},\n        \"compilerInputRetention\": {\n"
+      }
+    ]
+  },
+  "request": {
+    "path": "Tools/PinkhaHostedAcceptance/application-request.json",
+    "before": {
+      "bytes": 6213,
+      "sha256": "1184d96963c84dbdf192a5959c8c8cf2cbdb97f60f1accab6911ad9acd34eb13",
+      "gitBlob": "f2b36d090792b4ce7e4f42d4283aad5153f6dc96"
+    },
+    "after": {
+      "bytes": 6227,
+      "sha256": "df1a4dd525ff02c2924501dcc9961a78b10ea5e81aae5490067fcf019296f906"
+    },
+    "beforeLiteral": "w3-original-full-application-20261130-sdk9e355",
+    "afterLiteral": "w3-original-full-application-a2ui-approved-20261130-sdk9e355",
+    "onlyRootWindowChanged": true
+  },
+  "productSourceEdits": 0,
+  "testsExecuted": 0
+}
