@@ -675,7 +675,7 @@ class ApplicationResolutionInputs:
             location = expected[name]["location"].rstrip("/")
             canonical = location[:-4] if location.endswith(".git") else location
             require(name not in found and package.get("kind") == "remoteSourceControl"
-                    and package.get("location") in {location, canonical, canonical + ".git"},
+                    and package.get("location") in {expected[name]["location"], location, canonical, canonical + ".git"},
                     "Duplicate or relocated actual remote checkout")
             subpath = dep.get("subpath")
             require(isinstance(subpath, str) and Path(subpath).name == subpath and subpath not in ("", ".", ".."),

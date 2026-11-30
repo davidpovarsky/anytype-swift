@@ -1,0 +1,102 @@
+{
+  "schema": "pinkha-root-fresh-physical-device-original-review-v1",
+  "reviewedAt": "2026-11-30 13:11:27 UTC",
+  "status": "ACCEPT_READ_ONLY_ORIGINAL_NO_PHYSICAL_IPHONE_IPAD",
+  "handoff": "8428678343cb2abf4b1540b50424de72b48ca5e0",
+  "index": "d4758c31c932d2f95a3ed7fa1427eb6a05c71067",
+  "wholePrimaryPayloads": 20,
+  "wholePayloadBytes": 223803,
+  "wholeSourceInverse": [
+    {
+      "label": "stage",
+      "operations": 9,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "label": "collector",
+      "operations": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "wholePrivateOriginalQualification": {
+    "schema": "pinkha-root-whole-private-device-original-qualification-v1",
+    "envelopeBytes": 12482,
+    "envelopeSHA256": "88732b7cbaa38a487bc7482b43742ab57eeece6b561dc9aef25f5d22f3bde37c",
+    "files": [
+      {
+        "role": "devices-receipt",
+        "bytes": 3671,
+        "sha256": "515a42387ff44f51087a76f440d37717cf2d105dbafd015fab3ee698cc51f7d2",
+        "wholeAndStatExact": true
+      },
+      {
+        "role": "devices-output",
+        "bytes": 5520,
+        "sha256": "8b87e11040f3b45fbd3eef4967ac1272dcbde34cd5d4b23b64dc8eb2cb4d9836",
+        "wholeAndStatExact": true
+      },
+      {
+        "role": "devices-process-exit",
+        "bytes": 601,
+        "sha256": "6840768370497bfb1daa2b2b39a5bc832583c946295b9e9207e65ec0f7ba1da2",
+        "wholeAndStatExact": true
+      }
+    ],
+    "devicesSectionNonemptyLines": 1,
+    "physicalIPhoneOrIPadListed": false,
+    "separateSimulatorSectionPreserved": true,
+    "finalPGID": 30775,
+    "positiveESRCH": true,
+    "signals": 0,
+    "inventoryExecutionRepeated": false
+  },
+  "readBoundaryDiagnostic": {
+    "firstWholeReadRefusals": 1,
+    "firstReason": "whole mismatch source-and-custody-proof.json",
+    "firstResponseBodyPreserved": false,
+    "secondIndependentRead": {
+      "bytes": 1810,
+      "sha256": "472814ab9b0717d67b9cd424e9f6e1f1c547a8296c7cdb541575edfa9af1d29d",
+      "exact": true
+    },
+    "sourceMismatchProven": false
+  },
+  "observedUTC": {
+    "started": "2026-11-30T12:50:11.758963Z",
+    "finished": "2026-11-30T12:50:16.097282Z"
+  },
+  "source": {
+    "collectorUnchanged": "69eddc357396bb59b3dcad524561a5da65385a14",
+    "originalOwnerSHA256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+    "stageCreatesOnlyTwoRolePlanFiles": true,
+    "originalReadOnlyDeviceCommandCapsUnchanged": true
+  },
+  "actual": {
+    "status": "PASS_READ_ONLY_DEVICE_INVENTORY",
+    "allKnownGroupsClosed": true,
+    "finalGroup": "ABSENT_ESRCH",
+    "signals": 0,
+    "physicalDeviceExposed": false
+  },
+  "resourceObservation": {
+    "freeBefore": 2563989504,
+    "freeAfter": 2563563520,
+    "sourceCollectorFreeAfter": 2561232896,
+    "buildAdmission": false,
+    "cause": "UNATTRIBUTED"
+  },
+  "limitations": {
+    "wholeHostIdleClaimed": false,
+    "buildAdmission": false,
+    "physicalDeviceAcceptance": false,
+    "releaseAcceptance": false,
+    "noNewPortalOrAppleAPIQuery": true
+  },
+  "privateOriginalCustody": {
+    "libraryFileID": "libfile_fde3_f-b8deb957e004819183c3dd74574f62f6_d52b211aea588191a4774fdc87e8f421",
+    "bytes": 12482,
+    "sha256": "88732b7cbaa38a487bc7482b43742ab57eeece6b561dc9aef25f5d22f3bde37c"
+  }
+}

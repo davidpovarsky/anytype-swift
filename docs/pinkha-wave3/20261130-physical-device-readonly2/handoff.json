@@ -1,0 +1,116 @@
+{
+  "schema": "pinkha-fresh-physical-device-handoff-v1",
+  "status": "ACTUAL_PASS_READ_ONLY_NO_PHYSICAL_IPHONE_IPAD_EXPOSED",
+  "sourceIndex": {
+    "gitBlob": "d4758c31c932d2f95a3ed7fa1427eb6a05c71067",
+    "bytes": 5466,
+    "sha256": "926455d44bfb0e38a7dcb0136fd901cd161c18b449f9b137cabb862adbe64dd5"
+  },
+  "observedUTC": {
+    "started": "2026-11-30T12:50:11.758963Z",
+    "finished": "2026-11-30T12:50:16.097282Z"
+  },
+  "command": [
+    "/usr/bin/xcrun",
+    "xctrace",
+    "list",
+    "devices"
+  ],
+  "pid": 30775,
+  "pgid": 30775,
+  "finalGroup": "ABSENT_ESRCH",
+  "signals": 0,
+  "originals": {
+    "wholeFiles": 3,
+    "wholeBytes": 9792,
+    "custodyEnvelopeBytes": 12482,
+    "custodyEnvelopeSHA256": "88732b7cbaa38a487bc7482b43742ab57eeece6b561dc9aef25f5d22f3bde37c",
+    "libraryFileID": "libfile_fde3_f-b8deb957e004819183c3dd74574f62f6_d52b211aea588191a4774fdc87e8f421",
+    "originalMacRoot": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-2",
+    "rawInventoryPrivate": true,
+    "scopeRecord": {
+      "path": "actual-device-scope.json",
+      "gitBlob": "b991c7d91e8388d271696b3b767f2cb84692c865",
+      "bytes": 2955,
+      "sha256": "6fc4bb390b08cc33d568f2e87fe62796a3837141db40d95e6477ab281ef3d337",
+      "mode": "100644"
+    },
+    "literalReceipt": {
+      "path": "originals/receipt.original.json",
+      "gitBlob": "2356edc8f5b32e049cd4399073debbe2dc1baa37",
+      "bytes": 3671,
+      "sha256": "515a42387ff44f51087a76f440d37717cf2d105dbafd015fab3ee698cc51f7d2",
+      "mode": "100644"
+    }
+  },
+  "source": {
+    "collectorGit": "69eddc357396bb59b3dcad524561a5da65385a14",
+    "collectorUnchanged": true,
+    "owner73bbUnchanged": true,
+    "plan": {
+      "path": "controls/devices.authorized.json",
+      "gitBlob": "4831b3eea9b738f75c9b27c967d5aa96f9069bc9",
+      "bytes": 889,
+      "sha256": "f4554d92e3c2c9c1984072e50923e4d730aca52ba2b3bb4f701c322f0eb675e5",
+      "mode": "100644"
+    },
+    "grant": {
+      "path": "controls/devices.root-window.json",
+      "gitBlob": "b8b9bb5def796a4026cbe4458746056cbbc18db2",
+      "bytes": 736,
+      "sha256": "ff4cdba3a6a1071d572071c6fa5634c06f2ba95f32b77239f79f68fcd6b35a97",
+      "mode": "100644"
+    },
+    "stageWholeInverse": {
+      "path": "controls/stage-full-inverse.json",
+      "gitBlob": "a13d1b5a778a98e2e4bf9dd58b1af8aaacc037d7",
+      "bytes": 75343,
+      "sha256": "681e0acbb70aa32a9212c8815332abc0107958ceff280a0ffb71436137bf5898",
+      "mode": "100644"
+    },
+    "collectorWholeInverse": {
+      "path": "controls/collect-three-full-inverse.json",
+      "gitBlob": "c6e882acffa707f50b262e4f3cdc2a6c6535b474",
+      "bytes": 1550,
+      "sha256": "60cb1375255cedbfec2cc940394ebac4364b2194bc061189677cb47f36701e9a",
+      "mode": "100644"
+    },
+    "stageOps": 9,
+    "collectorOps": 1
+  },
+  "limits": {
+    "actualCommandSeconds": 4.332397937774658,
+    "wholeCollectorSeconds": 4.3383190631866455,
+    "commandCap": 30,
+    "outerCap": 90,
+    "providerCap": 90,
+    "freshAdmissionBytes": 2155872256,
+    "liveFloorBytes": 2147483648
+  },
+  "resources": {
+    "freeBefore": 2563989504,
+    "freeAfter": 2563563520,
+    "sourceCollectorFreeAfter": 2561232896,
+    "buildAdmission": false,
+    "cause": "UNATTRIBUTED"
+  },
+  "result": "Only the Mac appears in the Devices section. No physical iPhone or iPad was exposed at the actual observation. The separate simulator list does not provide physical-device acceptance.",
+  "preservedBoundaries": {
+    "pairing": false,
+    "install": false,
+    "deviceAuthentication": false,
+    "simulatorBoot": false,
+    "build": false,
+    "sourceMutation": false,
+    "appleAPIRefresh": false,
+    "finalBundleDecision": false,
+    "portalMulticast": "UNKNOWN"
+  },
+  "capacityQuestion": {
+    "task": "1220934194215218",
+    "story": "1221011649412489",
+    "at": "2026-11-30T12:54:32.418Z",
+    "removalsAuthorized": false
+  },
+  "repoPublicationBy": "Root only"
+}

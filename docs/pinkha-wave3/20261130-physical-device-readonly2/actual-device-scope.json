@@ -1,0 +1,83 @@
+{
+  "schema": "pinkha-actual-connected-device-observation-v1",
+  "status": "PASS_READ_ONLY_DEVICE_INVENTORY_NO_PHYSICAL_IPHONE_IPAD_EXPOSED",
+  "actualCommand": [
+    "/usr/bin/xcrun",
+    "xctrace",
+    "list",
+    "devices"
+  ],
+  "startedAt": 1796043011.7589629,
+  "finishedAt": 1796043016.097282,
+  "elapsedSeconds": 4.3383190631866455,
+  "originalReceipt": {
+    "gitBlob": "2356edc8f5b32e049cd4399073debbe2dc1baa37",
+    "bytes": 3671,
+    "sha256": "515a42387ff44f51087a76f440d37717cf2d105dbafd015fab3ee698cc51f7d2"
+  },
+  "originalLog": {
+    "bytes": 5520,
+    "sha256": "8b87e11040f3b45fbd3eef4967ac1272dcbde34cd5d4b23b64dc8eb2cb4d9836",
+    "path": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-2/commands/1-original-observation/original.log"
+  },
+  "devicesSection": "109bcd84-6a7a-475f-9c53-0cf427912d04 (225B67B3-1508-555B-9F40-808D25382398)",
+  "devicesSectionInterpretation": "Only the Mac is exposed; no physical iPhone or iPad is listed at this observation.",
+  "simulatorInventoryEquivalentToPhysicalDevice": false,
+  "process": {
+    "pid": 30775,
+    "pgid": 30775,
+    "finalOwnedGroupObservation": "ABSENT_ESRCH",
+    "allKnownGroupsClosed": true,
+    "termination": [],
+    "firstFailure": null
+  },
+  "earlyProcessExitReceipt": "Preserved literally; final closure is established by the complete owner receipt rather than its early pending-closure state.",
+  "resources": {
+    "before": {
+      "admissionAllowanceBytes": 8388608,
+      "aggregateGrowthContinuousEnforcementClaimed": false,
+      "boundaryLogBytes": 4194304,
+      "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+      "freeBytes": 2563989504,
+      "liveFloorBytes": 2147483648
+    },
+    "after": {
+      "admissionAllowanceBytes": 8388608,
+      "aggregateGrowthContinuousEnforcementClaimed": false,
+      "boundaryLogBytes": 4194304,
+      "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+      "freeBytes": 2563563520,
+      "liveFloorBytes": 2147483648
+    },
+    "collectorFreeAfter": 2561232896,
+    "subsequentBuildAdmission": false,
+    "causeOfSpaceFluctuation": "UNATTRIBUTED"
+  },
+  "zeroActions": [
+    "pairing",
+    "authentication",
+    "device install",
+    "simulator boot",
+    "Apple API/profile refresh",
+    "build",
+    "foreign process signals"
+  ],
+  "acceptance": {
+    "physicalDeviceAcceptance": false,
+    "releaseAcceptance": false
+  },
+  "sourceAuthority": {
+    "collector": {
+      "gitBlob": "69eddc357396bb59b3dcad524561a5da65385a14",
+      "bytes": 18817,
+      "sha256": "94cb57811504b68345ac0e7893c255d98724972bb0ca60615f5c9b145f8fa421"
+    },
+    "originalOwner": {
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+      "bytes": 63344,
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+    },
+    "noRuntimeSourceChange": true
+  },
+  "libraryOriginals": "libfile_fde3_f-b8deb957e004819183c3dd74574f62f6_d52b211aea588191a4774fdc87e8f421"
+}

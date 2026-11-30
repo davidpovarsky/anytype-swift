@@ -1,0 +1,105 @@
+{
+  "allKnownGroupsClosed": true,
+  "appleMutations": 0,
+  "commands": [
+    {
+      "label": "1-original-observation",
+      "mergedOutput": {
+        "bytes": 5520,
+        "path": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-2/commands/1-original-observation/original.log",
+        "sha256": "8b87e11040f3b45fbd3eef4967ac1272dcbde34cd5d4b23b64dc8eb2cb4d9836"
+      },
+      "result": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "xctrace",
+          "list",
+          "devices"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-2",
+        "exitCode": 0,
+        "finishedAt": 1796043016.0917919,
+        "freeBytesBefore": 2563977216,
+        "logBytes": 5520,
+        "logSHA256": "8b87e11040f3b45fbd3eef4967ac1272dcbde34cd5d4b23b64dc8eb2cb4d9836",
+        "minimumFreeBytes": 2563649536,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1796043016.094949,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 30775,
+        "pid": 30775,
+        "processExitReceipt": {
+          "bytes": 601,
+          "path": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-2/commands/1-original-observation/process-exit.json",
+          "sha256": "6840768370497bfb1daa2b2b39a5bc832583c946295b9e9207e65ec0f7ba1da2"
+        },
+        "startedAt": 1796043011.759394,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 30
+      }
+    }
+  ],
+  "controller": {
+    "bytes": 18817,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/main/collect_apple_observations.py",
+    "sha256": "94cb57811504b68345ac0e7893c255d98724972bb0ca60615f5c9b145f8fa421"
+  },
+  "deviceCommandScope": "original native inventory only; no parsing-based acceptance",
+  "devicePairBootInstall": 0,
+  "finishedAt": 1796043016.097282,
+  "firstFailure": null,
+  "fullProcessCensus": 0,
+  "helperMainImported": false,
+  "keychainMutations": 0,
+  "latchedAbsentGroups": [
+    30775
+  ],
+  "originalPinnedLifecycleImported": true,
+  "outputRoot": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-2",
+  "ownedGroups": [
+    30775
+  ],
+  "ownerFinalBundleChoice": false,
+  "plan": {
+    "bytes": 889,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/main/devices.authorized.json",
+    "sha256": "f4554d92e3c2c9c1984072e50923e4d730aca52ba2b3bb4f701c322f0eb675e5"
+  },
+  "readyForBuild": false,
+  "readyForStaging": false,
+  "releaseAcceptance": false,
+  "resourcesAfter": {
+    "admissionAllowanceBytes": 8388608,
+    "aggregateGrowthContinuousEnforcementClaimed": false,
+    "boundaryLogBytes": 4194304,
+    "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+    "freeBytes": 2563563520,
+    "liveFloorBytes": 2147483648
+  },
+  "resourcesBefore": {
+    "admissionAllowanceBytes": 8388608,
+    "aggregateGrowthContinuousEnforcementClaimed": false,
+    "boundaryLogBytes": 4194304,
+    "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+    "freeBytes": 2563989504,
+    "liveFloorBytes": 2147483648
+  },
+  "role": "devices",
+  "rootWindow": {
+    "bytes": 736,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/main/devices.root-window.json",
+    "sha256": "ff4cdba3a6a1071d572071c6fa5634c06f2ba95f32b77239f79f68fcd6b35a97"
+  },
+  "schema": "pinkha-apple-owned-observation-v1",
+  "secondaryErrors": [],
+  "startedAt": 1796043011.7589629,
+  "status": "PASS_READ_ONLY_DEVICE_INVENTORY"
+}

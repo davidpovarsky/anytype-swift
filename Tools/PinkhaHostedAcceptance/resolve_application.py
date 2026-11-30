@@ -74,7 +74,7 @@ DEADLINE = None
 COMMANDS = []
 APPLICATION = None
 APPLICATION_HELPER_PATH = "Tools/PinkhaHostedAcceptance/application_resolution_inputs.py"
-APPLICATION_HELPER_SHA = "13e871cf3b26a3aa6ce46d9f7fdc8a4703426f7eea802454069ec61022172e80"
+APPLICATION_HELPER_SHA = "2be230fcab5405732eec8dc7e2f7d4d67f9bbb1a3e4d08b0696333839989f353"
 
 
 def load_application_inputs(request):

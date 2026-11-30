@@ -1,0 +1,179 @@
+{
+  "schema": "pinkha-root-genuine-resolution-literal-location-correction-v1",
+  "reviewedAt": "2026-11-30 13:11:27 UTC",
+  "status": "SOURCE_FIX_ONLY_ORIGINAL_RUN_REMAINS_FAIL",
+  "basis": {
+    "commit": "cd38808c6f84468d92eca606d10fde25ef4d922d",
+    "tree": "8e5647dff3cceac9d57cd4419618adcc1bb328de"
+  },
+  "actualRun": {
+    "id": 46420429490,
+    "jobID": 141853875897,
+    "sourceCommit": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+    "sdkCommit": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "failure": "a8f47d12a4d3ec01c834685c61ec507f22e3f6a3",
+    "originalStatus": "FAIL",
+    "testsExecuted": 0
+  },
+  "originals": [
+    {
+      "role": "failure",
+      "gitBlob": "a8f47d12a4d3ec01c834685c61ec507f22e3f6a3",
+      "bytes": 133407,
+      "sha256": "78550cd55aa61dda13d24dfd5c0b7f554352d014e7c3d7fb444382c8a2f41942"
+    },
+    {
+      "role": "lock",
+      "gitBlob": "8b3d8481536f0267760ed8b3dfe609f0775aefa8",
+      "bytes": 20820,
+      "sha256": "2d6cc976c6a26fe2cb491a95ec5231c82823c4b89dac8fc39eacfb8c2b0d293b"
+    },
+    {
+      "role": "workspace",
+      "gitBlob": "6f5c84146e8adc3cb4699d01b8b6e1992523fdd3",
+      "bytes": 73926,
+      "sha256": "487dd098acd49a0a4d25b03edfc2d8ff3503caebf1cdf0ae4f94da318f7504b1"
+    },
+    {
+      "role": "terminalMap",
+      "gitBlob": "522b221a046d6ec2d8a1754d93dc5fdd0f1a764d",
+      "bytes": 907,
+      "sha256": "83bc18ef3b27f7431f0b350f4debec127a435cb7fd4bc986247bc325980d4c21"
+    },
+    {
+      "role": "observation",
+      "gitBlob": "d5fbae2293ab3c102aaad205830aeb1e73ddb118",
+      "bytes": 36720,
+      "sha256": "05f96b5e877b016ddb74eb9d585e0d570d775746dced3eb6d991cbc356855646"
+    }
+  ],
+  "genuineObservation": {
+    "status": "PASS_GENUINE_RESOLUTION_OBSERVATION_NOT_BUILD_ADMISSION",
+    "authoredCandidateExactMatch": true,
+    "authoredCandidateDifferences": [],
+    "remoteCount": 78,
+    "localPackages": {
+      "hanlin": "Dependencies/Hanlin"
+    },
+    "fullBuildAdmission": false
+  },
+  "independentActualMetadataReview": {
+    "totalDependencies": 79,
+    "remote": 78,
+    "local": [
+      {
+        "index": 23,
+        "packageRef": {
+          "identity": "hanlin",
+          "kind": "fileSystem",
+          "location": "/Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin",
+          "name": "HanlinSDK"
+        },
+        "subpath": "hanlin"
+      }
+    ],
+    "oldRefusals": [
+      {
+        "index": 33,
+        "identity": "llm.swift",
+        "expected": "https://github.com/eastriverlee/LLM.swift/",
+        "actual": "https://github.com/eastriverlee/LLM.swift/",
+        "old": false,
+        "corrected": true,
+        "revision": "4b2517839f24498bea0695bae8967b359b9a35c4",
+        "workspaceRevision": "4b2517839f24498bea0695bae8967b359b9a35c4"
+      }
+    ],
+    "correctedMetadataPredicatePass": 78,
+    "physicalCheckoutChecksConferred": false
+  },
+  "cause": "The observation parser admitted the exact actual trailing-slash URL. The checkout predicate stripped that slash only from the expected URL and then excluded the unchanged exact actual URL. This was not a duplicate or a relocated repository.",
+  "minimalCorrection": "Retain the exact already-admitted expected location in the existing allowed set. Keep all original identity uniqueness, remote kind, canonical variants, physical path, immutable revision, dirty-checkout, complete membership, source and resource checks.",
+  "scope": {
+    "helperOneLiteralSplice": true,
+    "callerOnlyHelperDigest": true,
+    "completedResolutionRequestDeactivated": true,
+    "unchangedRequestWindowRetained": true,
+    "noNewRootExecutionGrant": true,
+    "fullApplication7106d82fUnchanged": true,
+    "fullApplicationApprovedLocationAlreadyAdmitsLiteral": true,
+    "physicalHEADAndCleanChecksAfterWorkspaceIndex32NotExecuted": true,
+    "physicalArchiveNotProduced": true,
+    "existingInstallerAndResolverEvidencePreserved": true,
+    "noResolutionReplay": true,
+    "noAppBuildOrRuntimeAcceptance": true
+  },
+  "fullSourceInverse": [
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application_resolution_inputs.py",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "9e05827639be01cc15c8199ebb3ecac31112fb5d",
+        "bytes": 60624,
+        "sha256": "13e871cf3b26a3aa6ce46d9f7fdc8a4703426f7eea802454069ec61022172e80"
+      },
+      "after": {
+        "gitBlob": "52f84b99622e841f59a4bf16363dca76d5d8abc3",
+        "bytes": 60652,
+        "sha256": "2be230fcab5405732eec8dc7e2f7d4d67f9bbb1a3e4d08b0696333839989f353"
+      },
+      "operation": {
+        "before": "and package.get(\"location\") in {location, canonical, canonical + \".git\"},",
+        "after": "and package.get(\"location\") in {expected[name][\"location\"], location, canonical, canonical + \".git\"},",
+        "occurrences": 1
+      },
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/resolve_application.py",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "990d043b259cc9bfa268a2f74523d3df428ab9b0",
+        "bytes": 65409,
+        "sha256": "ff5af8e1b0639e668059e21484a016e057fba6e6ed5354e101e06c902397b4c3"
+      },
+      "after": {
+        "gitBlob": "f2431d796dd3a1541e3740f82e47a667e8ecf55e",
+        "bytes": 65409,
+        "sha256": "7971551791a765b520820e72e6bf0e3889f46bd334481121a4a0161684711a10"
+      },
+      "operation": {
+        "before": "APPLICATION_HELPER_SHA = \"13e871cf3b26a3aa6ce46d9f7fdc8a4703426f7eea802454069ec61022172e80\"",
+        "after": "APPLICATION_HELPER_SHA = \"2be230fcab5405732eec8dc7e2f7d4d67f9bbb1a3e4d08b0696333839989f353\"",
+        "occurrences": 1
+      },
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application-resolution-request.json",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "e97554d433d5a7b48229b1260d9dd6467f8fa7b8",
+        "bytes": 6240,
+        "sha256": "f5fef338e20551c9724dcd6111f91ccfcc476eec9002b396f8adbbe5d85102f7"
+      },
+      "after": {
+        "gitBlob": "8184decee755619e9e1327775d3d8ad89a0f903d",
+        "bytes": 6241,
+        "sha256": "caf29bd3b14d69ebfbc1dbaa949c1abfa863d06d5c0a5577fa8bc7a533cb4b5e"
+      },
+      "operation": {
+        "before": "\"readyForResolution\": true",
+        "after": "\"readyForResolution\": false",
+        "occurrences": 1
+      },
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "verification": {
+    "wholeBeforeBodies": true,
+    "allAfterPrimaryBodies": true,
+    "candidateImports": 0,
+    "newRuntimeTests": 0,
+    "metadataCounterexampleOnly": true,
+    "finalTreeInverseRequired": true
+  }
+}
