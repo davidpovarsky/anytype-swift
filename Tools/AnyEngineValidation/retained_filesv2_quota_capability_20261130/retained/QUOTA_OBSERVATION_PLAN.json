@@ -1,0 +1,175 @@
+{
+  "protocol": "pinkha-retained-cloud-quota-observation-plan-v1",
+  "scope": "One startup of the existing Alice store and one GET /v1/account/limits. Original queued upload work may resume. Controller sends no domain mutation, upload, retry, redeem, payment or account-creation requests.",
+  "output": "/mnt/development/projects/evidence/pinkha-n-retained-cloud-quota-20261128-attempt1",
+  "account": {
+    "id": "AAgW9UF9iqUH1KrjQcAz5K2FDCc9kQgniwmnK2rei1M5ah2H",
+    "techSpaceId": "bafyreignqvjrpw76mh25xjqjtv7ndiwbu6evdnesomjqjuuwtv4r7bfud4.361psf76ieku2",
+    "dataDir": "/var/lib/pinkha-w1-cloud-filesv2-20261127/attempt2/alice"
+  },
+  "networkId": "N83gJpVd9MuNRZAuJLZ7LiMntTThhPc6DtzWWVjb1M3PouVU",
+  "spaceId": "bafyreiet62u77nehvmtgn45ltxrk6itepoighks3u4y2f3pjjotaczcsfi.361psf76ieku2",
+  "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+  "pendingFileIds": [
+    "YhnuHkqoHza",
+    "AXSnqoZ52w3"
+  ],
+  "expectedFiles": [
+    {
+      "fileId": "AXSnqoZ52w3",
+      "inline": false,
+      "name": "cloud-large.bin",
+      "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+      "rootCid": "bafybeid64idpxoh2g52tt6yzjlxqg7m3fytcxy3iscj7umu7ccurd2sk6u",
+      "size": 8388608
+    },
+    {
+      "fileId": "BEaHYwGfZiM",
+      "inline": false,
+      "name": "cloud-binary.bin",
+      "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+      "rootCid": "bafybeibfvxnwxvg6mufc4lksm4t544hwm3233ph3asn4lgdhjjifmj567i",
+      "size": 8192
+    },
+    {
+      "fileId": "YhnuHkqoHza",
+      "inline": false,
+      "mime": "image/png",
+      "name": "cloud-original.png",
+      "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+      "rootCid": "bafybeic6eoyyki3ui7kldlkel2efjuv2isx5qc47clybrjrbsvmtub3nt4",
+      "size": 49363
+    },
+    {
+      "fileId": "ahKeFKn7uta",
+      "inline": false,
+      "mime": "image/png",
+      "name": "cloud-thumb.png",
+      "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+      "rootCid": "bafybeighhcuudwqvbo36hmty4mrfdkp4cuuvzn3ddzspi7vjt7klnugg7e",
+      "size": 12420,
+      "variant": "thumb",
+      "variantOf": "YhnuHkqoHza"
+    }
+  ],
+  "historicalLimits": {
+    "sharedSpaces": {
+      "fetchedAt": "2026-11-27T05:42:46.340108716Z",
+      "limit": 3
+    },
+    "storage": {
+      "fetchedAt": "2026-11-27T05:42:45.579472201Z",
+      "limitBytes": 0,
+      "usageBytes": 21070
+    }
+  },
+  "quotaFreshness": "Preserve the exact RFC3339 string and integer nanosecond value. A storage answer is freshly fetched during this startup only if its fetchedAt lies between the recorded pre-start wall time and this one response completion wall time. An older answer is explicitly cached/stale; absent is unavailable. HTTP 200 alone never establishes freshness.",
+  "quotaAuthority": "storage is the account-wide file-node pool; sharedSpaces is a distinct coordinator answer. No inferred activation, new grant, future upload success or complete cloud custody.",
+  "queuedUploadEffects": "Native ordinary startup may reset/resume the two original jobs and consume any legitimately available quota. Before/final job observations are taken after startup; the controller cannot claim to observe the instant before native startup or attribute every intermediate transition.",
+  "native": {
+    "path": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/any",
+    "bytes": 78294169,
+    "sha256": "84a4432a0f6b330444dc35f1cf024d95fe9eea1e4e8eb3e2dfb1b99dcb24e974",
+    "mode": 448
+  },
+  "sourceRoot": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source",
+  "sourceFiles": 1638,
+  "sdkSourceFiles": 750,
+  "publicInputs": {
+    "quotaHistory": {
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/account-limits-read1/result.json",
+      "bytes": 11640,
+      "sha256": "aa61aadca348b2c89bc0321f6239a299c4d2fb3d62014366e1c4b707defef100"
+    },
+    "healthHistory": {
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/account-limits-read1/response-1.json",
+      "bytes": 311,
+      "sha256": "d1aeedfb10abd803c9121016ec0d780ea78e92773a69856a81e1aa5d8ccfb603"
+    },
+    "accountHistory": {
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/account-limits-read1/response-2.json",
+      "bytes": 148,
+      "sha256": "ecf1c4857cf516d31c1b43769d6e62386b7ba9aa906bb0a167f11d89cfc7714d"
+    },
+    "memberHistory": {
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/account-limits-read1/response-3.json",
+      "bytes": 103,
+      "sha256": "c60ed44a5907a76748b504e535d1730ffa7bb2d95bef39b5a4c56fe99e7bc2aa"
+    },
+    "config": {
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/attempt2/config.yml",
+      "bytes": 195,
+      "sha256": "a441343df6def76ba2738f9e4fb722004bd54ad59dc4f7432df0ab3e8c37ad76"
+    },
+    "nodeconf": {
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/attempt2/public-nodeconf.yml",
+      "bytes": 8945,
+      "sha256": "6554bc5841fbef2a1ee6ab65ac3b14a9117dbb762d8cc8d419633c8cd413b060"
+    },
+    "producer": {
+      "path": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/result.json",
+      "bytes": 19865,
+      "sha256": "f832753c0d365e984ed7f53ad6f4e3b20b125562b1871e0d7c5d5c54794fdfe2"
+    },
+    "compiledInputs": {
+      "path": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/compiled-source-inputs.json",
+      "bytes": 369957,
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    },
+    "actualHTTP4": {
+      "path": "/mnt/development/projects/evidence/pinkha-n-runtime-state-http-20261127/attempt1/result.json",
+      "bytes": 22162,
+      "sha256": "e33a43090d3cddf238b0a91b4641a4a354aaf2016b9d269dfcc2a6cbffeb26a9"
+    },
+    "ownership": {
+      "path": "/mnt/development/projects/evidence/pinkha-n-runtime-state-http-source-20261127-attempt1/owned_swift_commands.py",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "ownerProof": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/swift-lifecycle-controls1/result.json",
+      "sha256": "040ffa3fcf93094369e24928732aeba9eb10fdb673db76ab7540a887748aa27d"
+    },
+    "timerSource": {
+      "path": "/mnt/development/projects/evidence/pinkha-n-runtime-state-http-source-20261127-attempt1/verify_runtime_state_http.py",
+      "bytes": 41423,
+      "sha256": "a7f0fbe8067946d35865be61d3c35a1b82fe3e1b85df6f06040c758273c4a18d"
+    },
+    "timerProof": {
+      "path": "/mnt/development/projects/evidence/pinkha-current-authority-http-controls-20261127/attempt1/result.json",
+      "sha256": "0a2da3fdb8c1d962a0e6d74e750292dc934ff5c826c0b025bb38702717394db6"
+    }
+  },
+  "timerFunction": {
+    "bytes": 1745,
+    "sha256": "b92bf5edfce867716532a89c17880cbc6cafe3afe1b97b8e81647c497103be81"
+  },
+  "resourcePolicy": {
+    "rootFloorBytes": 2147483648,
+    "developmentFloorBytes": 536870912,
+    "rootAdmissionReserveBytes": 134217728,
+    "developmentAdmissionReserveBytes": 33554432,
+    "ownedOutputCapBytes": 33554432,
+    "logCapBytes": 8388608,
+    "controllerSeconds": 360,
+    "phaseSeconds": 240,
+    "finalSeconds": 60,
+    "outerSeconds": 480,
+    "maximumNativeProcesses": 1,
+    "maximumQuotaGETs": 1,
+    "maximumHTTPRequests": 80,
+    "maximumResponseBytes": 65536,
+    "memoryAdmissionBytes": 2147483648,
+    "nativeGoMemoryLimit": "512MiB",
+    "nativeWorkers": 2
+  },
+  "finalAssertions": [
+    "Exactly one limits dispatch and complete response retention, even when cached/absent.",
+    "Same original account, techSpace, network and active owner membership before/final.",
+    "Same four original file identities/root CIDs/sizes/variant association; cached/durable and job outcomes are observations, not frozen state.",
+    "One owned native group, normal exit and positive absence; no uncertain resend.",
+    "All immutable public controls, complete 1638-source bytes/modes and current native product remain unchanged."
+  ],
+  "futureStatus": "NOT_RUN; requires independent source review and Root's separate native window grant.",
+  "nativeExecutableMetadata": "Exact device/inode/mode/nlink/owner/size/blocks/mtime/ctime and bytes remain fixed. Kernel executable access may advance atime; record both actual nanosecond values explicitly, with no timestamp restoration. Public input/source reads use NOATIME and full stable metadata."
+}
