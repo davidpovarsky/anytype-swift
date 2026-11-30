@@ -1,0 +1,104 @@
+{
+  "schema": "pinkha-full-application-actual-graph-input-handoff-v1",
+  "status": "SOURCE_ONLY_INACTIVE_DATA_PROPOSAL",
+  "index": {
+    "gitBlob": "0627d7f28c99a48016b55e071952d6e2e26b8294",
+    "bytes": 3637,
+    "sha256": "70fbf971486822c19fe69780c2dbd64afc77508e38e4f4585d4b7cc6abac0ced"
+  },
+  "baseSource": "cd38808c6f84468d92eca606d10fde25ef4d922d",
+  "actualSource": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+  "sdkSource": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+  "operationalChanges": [
+    {
+      "path": "after/application-inputs.json",
+      "gitBlob": "010322aca6509e16f465f9b008f1db184b9d41dc",
+      "bytes": 85237,
+      "sha256": "9b0b6f1989eb48464e88c1b6e2bcabe73408d6aa7f649c8b0d88cf6678f6a195",
+      "mode": "100644"
+    },
+    {
+      "path": "after/application-request.json",
+      "gitBlob": "3dde11118ab9c589a131a5f2549d6263bf3235bf",
+      "bytes": 6170,
+      "sha256": "57538d6cf80d08f9db7d72604e06bdd8508647a0401cbdd91544dbfae3c85aaf",
+      "mode": "100644"
+    }
+  ],
+  "sourceInverse": {
+    "path": "full-source-inverse.json",
+    "gitBlob": "a7d4e784abb3629e3d1987e85f7cbef88c55277b",
+    "bytes": 8596,
+    "sha256": "8b32527bdfe6d35a7cbc25116c5ee399427259049be80bf4409b5f8218e9cd5f",
+    "mode": "100644"
+  },
+  "scopeProof": {
+    "path": "source-scope-proof.json",
+    "gitBlob": "62cbdc91c7df0b3d5d2b2dc949c97f43b6718a64",
+    "bytes": 6357,
+    "sha256": "d5bbf99c3fbcefd8e5e074a3bc91902aa03bd84361a2b260057de5de58679ebd",
+    "mode": "100644"
+  },
+  "originalRuntimeControls": {
+    "caller": "710611daae87411f3d4aab5d18a156c169f6132c",
+    "helper": "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+    "unchanged": true
+  },
+  "actualGraph": {
+    "run": 46420429490,
+    "job": 141853875897,
+    "installer": "PASS_COMMAND_EXIT0",
+    "resolver": "PASS_COMMAND_EXIT0",
+    "afterResolveOriginalCheck": "PASS_COMMAND_EXIT0",
+    "aggregateRun": "FAIL",
+    "literalFailure": "Duplicate or relocated actual remote checkout",
+    "exactCause": "The resolution-only helper excluded the exact admitted trailing-slash LLM.swift URL; the full App helper already permits that exact literal.",
+    "remotePins": 78,
+    "workspaceRows": 79,
+    "localTable": {
+      "hanlin": "Dependencies/Hanlin"
+    },
+    "authoredCandidateDifferences": [],
+    "remainingLiveHeadAndCleanChecks": "Indices33–78 NOT_RUN; original full App gate remains mandatory",
+    "originalFailure": {
+      "path": "originals/failure.json",
+      "gitBlob": "a8f47d12a4d3ec01c834685c61ec507f22e3f6a3",
+      "bytes": 133407,
+      "sha256": "78550cd55aa61dda13d24dfd5c0b7f554352d014e7c3d7fb444382c8a2f41942",
+      "mode": "100644"
+    }
+  },
+  "boundedProposal": {
+    "dataTypedChanges": 8,
+    "requestTypedChanges": 4,
+    "wholePairs": 2,
+    "literalInverseOps": 8,
+    "ready": false,
+    "readyForBuild": false,
+    "rootWindow": null,
+    "requestsDispatched": 0,
+    "sourceRefWrites": 0,
+    "runtimeInvocations": 0,
+    "original78ApprovedRowsAndAuthoredSeedUnchanged": true,
+    "sourceContractAndNormalGenerationJoinedFromActualRunInput": true,
+    "requestModuleTrees": "Two exact current followers; other27 unchanged; all29 primary-current directories joined",
+    "allArtifactOriginsUnchanged": true
+  },
+  "physicalArchive": {
+    "produced": false,
+    "reuseClaimed": false,
+    "nextBuildMustPerformOwnOriginalInstallationAndResolver": true
+  },
+  "originalWholeArtifact": {
+    "artifactID": 15378689067,
+    "bytes": 453070775,
+    "sha256": "f331b4af934f0f8242432f3b73839cdd2ed9cf7f1b690e4458b7beb946c88db0",
+    "libraryFileID": "libfile_fde3_f-fee4f560b0688191b522dc371ac05afb_d52b211aea588191a4774fdc87e8f421"
+  },
+  "rootOwns": [
+    "review",
+    "activation data binding",
+    "publication",
+    "one necessary full App/UI dispatch"
+  ]
+}

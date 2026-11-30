@@ -1,9 +1,13 @@
 {
   "schema": "pinkha-hosted-application-inputs-v1",
-  "ready": false,
+  "ready": true,
   "sourceMode": "application-v1",
-  "sdkSourceCommit": null,
-  "sourceContract": null,
+  "sdkSourceCommit": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+  "sourceContract": {
+    "gitBlob": "b36916fe01c82557ecc58aa928cd587d4164c93c",
+    "bytes": 4691,
+    "sha256": "8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f"
+  },
   "sourceContractBefore": {
     "gitBlob": "ddbfdd068fe03774b743b907a467c1ae9f32271e",
     "bytes": 4653,
@@ -65,16 +69,38 @@
     "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2"
   },
   "normalGeneration": {
-    "status": null,
-    "sourceCommit": null,
+    "status": "ROOT_QUALIFIED_AND_COMMITTED",
+    "sourceCommit": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
     "generationSourceCommit": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
     "generationSourceTree": "81e9d8f4a0950744a70eb2ff2be2b913a615fc0d",
-    "originalReceipt": null,
-    "committedOutputs": null,
+    "originalReceipt": {
+      "gitBlob": "3b075dfbcc184b7323b9022f6d38583fe2c2c415",
+      "bytes": 962464,
+      "sha256": "7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6",
+      "repositoryPath": "docs/pinkha-wave3/20261130-h6-original-generator-actual/originals/receipt.json"
+    },
+    "committedOutputs": {
+      "Package.swift": {
+        "gitBlob": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819",
+        "bytes": 88986,
+        "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a"
+      },
+      "docs/agent-sdk/unified-package-manifest.json": {
+        "gitBlob": "0d526b78a57827fc74997368fb9aa65d34ec239d",
+        "bytes": 4053,
+        "sha256": "d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562"
+      }
+    },
     "installerProfileClaimed": false,
     "sourceContractGit": "9386108118e5aef15a20b3aaa72cc345a9e07b86",
     "historicalSourceContractGit": "ccf5397c1bf7e634329a72588e4e91be53b89200",
-    "actualRun": null
+    "actualRun": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "runID": 46386554860,
+      "attempt": 1,
+      "jobID": 141738270949,
+      "workflowSourceCommit": "e32ff91374e1e833089d27aecc7fdf5f2a54bc52"
+    }
   },
   "nativeCatalog": {
     "gitBlob": "4e35a7eed958b03bbd817208263dbc9f1161eb2d",
@@ -1298,7 +1324,9 @@
     }
   },
   "expectedRemoteIdentities": 78,
-  "expectedLocalPackages": null,
+  "expectedLocalPackages": {
+    "hanlin": "Dependencies/Hanlin"
+  },
   "resolverInvocations": 1,
   "installationBudgetSeconds": 1800,
   "checkBudgetSeconds": 300,

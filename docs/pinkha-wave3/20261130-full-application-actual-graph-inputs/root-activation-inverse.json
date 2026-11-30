@@ -1,0 +1,49 @@
+{
+  "schema": "pinkha-root-full-application-four-literal-activation-inverse-v1",
+  "rows": [
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application-inputs.json",
+      "beforeProposalGit": "010322aca6509e16f465f9b008f1db184b9d41dc",
+      "after": {
+        "gitBlob": "459aaf5d1f680a7ead0cde36d5887c6d6b0236d6",
+        "bytes": 85236,
+        "sha256": "cee4bff76ca1bae8bfb9a23341f7c6071397d2560150b3afce63eb99b20857f5"
+      },
+      "operations": [
+        {
+          "before": "  \"ready\": false",
+          "after": "  \"ready\": true"
+        }
+      ],
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application-request.json",
+      "beforeProposalGit": "3dde11118ab9c589a131a5f2549d6263bf3235bf",
+      "after": {
+        "gitBlob": "f2b36d090792b4ce7e4f42d4283aad5153f6dc96",
+        "bytes": 6213,
+        "sha256": "1184d96963c84dbdf192a5959c8c8cf2cbdb97f60f1accab6911ad9acd34eb13"
+      },
+      "operations": [
+        {
+          "before": "  \"readyForBuild\": false",
+          "after": "  \"readyForBuild\": true"
+        },
+        {
+          "before": "  \"rootWindow\": null",
+          "after": "  \"rootWindow\": \"w3-original-full-application-20261130-sdk9e355\""
+        },
+        {
+          "before": "  \"applicationInputsSHA256\": \"9b0b6f1989eb48464e88c1b6e2bcabe73408d6aa7f649c8b0d88cf6678f6a195\"",
+          "after": "  \"applicationInputsSHA256\": \"cee4bff76ca1bae8bfb9a23341f7c6071397d2560150b3afce63eb99b20857f5\""
+        }
+      ],
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "operations": 4,
+  "changesOtherThanRootActivation": false
+}

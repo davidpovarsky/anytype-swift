@@ -1,0 +1,206 @@
+{
+  "schema": "pinkha-full-application-actual-graph-two-data-inverse-v1",
+  "baseSource": "cd38808c6f84468d92eca606d10fde25ef4d922d",
+  "pairs": [
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application-inputs.json",
+      "before": {
+        "gitBlob": "9ae3ea16c2a3061f055218e9dfc4135c603b63aa",
+        "bytes": 84018,
+        "sha256": "bc3bfd09c42c8f4c7d55c32af3583a3c252ce92600adb4cd0003b1b0a2b7bb46"
+      },
+      "after": {
+        "gitBlob": "010322aca6509e16f465f9b008f1db184b9d41dc",
+        "bytes": 85237,
+        "sha256": "9b0b6f1989eb48464e88c1b6e2bcabe73408d6aa7f649c8b0d88cf6678f6a195"
+      },
+      "operations": [
+        {
+          "before": "  \"sdkSourceCommit\": null",
+          "after": "  \"sdkSourceCommit\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\"",
+          "occurrences": 1
+        },
+        {
+          "before": "  \"sourceContract\": null",
+          "after": "  \"sourceContract\": {\n    \"gitBlob\": \"b36916fe01c82557ecc58aa928cd587d4164c93c\",\n    \"bytes\": 4691,\n    \"sha256\": \"8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f\"\n  }",
+          "occurrences": 1
+        },
+        {
+          "before": "  \"normalGeneration\": {\n    \"status\": null,\n    \"sourceCommit\": null,\n    \"generationSourceCommit\": \"2819de8802adb6a658c2f9289fcb2c423bddee6f\",\n    \"generationSourceTree\": \"81e9d8f4a0950744a70eb2ff2be2b913a615fc0d\",\n    \"originalReceipt\": null,\n    \"committedOutputs\": null,\n    \"installerProfileClaimed\": false,\n    \"sourceContractGit\": \"9386108118e5aef15a20b3aaa72cc345a9e07b86\",\n    \"historicalSourceContractGit\": \"ccf5397c1bf7e634329a72588e4e91be53b89200\",\n    \"actualRun\": null\n  }",
+          "after": "  \"normalGeneration\": {\n    \"status\": \"ROOT_QUALIFIED_AND_COMMITTED\",\n    \"sourceCommit\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n    \"generationSourceCommit\": \"2819de8802adb6a658c2f9289fcb2c423bddee6f\",\n    \"generationSourceTree\": \"81e9d8f4a0950744a70eb2ff2be2b913a615fc0d\",\n    \"originalReceipt\": {\n      \"gitBlob\": \"3b075dfbcc184b7323b9022f6d38583fe2c2c415\",\n      \"bytes\": 962464,\n      \"sha256\": \"7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6\",\n      \"repositoryPath\": \"docs/pinkha-wave3/20261130-h6-original-generator-actual/originals/receipt.json\"\n    },\n    \"committedOutputs\": {\n      \"Package.swift\": {\n        \"gitBlob\": \"52d5d0de543b0f8dac916587d98e8f2f8ee5f819\",\n        \"bytes\": 88986,\n        \"sha256\": \"593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a\"\n      },\n      \"docs/agent-sdk/unified-package-manifest.json\": {\n        \"gitBlob\": \"0d526b78a57827fc74997368fb9aa65d34ec239d\",\n        \"bytes\": 4053,\n        \"sha256\": \"d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562\"\n      }\n    },\n    \"installerProfileClaimed\": false,\n    \"sourceContractGit\": \"9386108118e5aef15a20b3aaa72cc345a9e07b86\",\n    \"historicalSourceContractGit\": \"ccf5397c1bf7e634329a72588e4e91be53b89200\",\n    \"actualRun\": {\n      \"repository\": \"davidpovarsky/hanlin-ai\",\n      \"runID\": 46386554860,\n      \"attempt\": 1,\n      \"jobID\": 141738270949,\n      \"workflowSourceCommit\": \"e32ff91374e1e833089d27aecc7fdf5f2a54bc52\"\n    }\n  }",
+          "occurrences": 1
+        },
+        {
+          "before": "  \"expectedLocalPackages\": null",
+          "after": "  \"expectedLocalPackages\": {\n    \"hanlin\": \"Dependencies/Hanlin\"\n  }",
+          "occurrences": 1
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application-request.json",
+      "before": {
+        "gitBlob": "824b59ae3d3749aa809b15cf19799f7a7e95a2a6",
+        "bytes": 6132,
+        "sha256": "56065735205e0ea416943578900740f0f1d85b2d43d4e84e13282920217ada99"
+      },
+      "after": {
+        "gitBlob": "3dde11118ab9c589a131a5f2549d6263bf3235bf",
+        "bytes": 6170,
+        "sha256": "57538d6cf80d08f9db7d72604e06bdd8508647a0401cbdd91544dbfae3c85aaf"
+      },
+      "operations": [
+        {
+          "before": "    \"Modules/PinkhaAnyHanlin\": \"1031b34e0a052a8507f7470a5bc2f1b4d9525a1a\"",
+          "after": "    \"Modules/PinkhaAnyHanlin\": \"20cdc0c76d6781280d63d5ba3536d73ba870ef81\"",
+          "occurrences": 1
+        },
+        {
+          "before": "    \"Modules/PinkhaAnyUI\": \"dbcbbd00a4480d7a890a402b75614f283965b5ab\"",
+          "after": "    \"Modules/PinkhaAnyUI\": \"4dff81aef5bfbf780627da65967ee8797fc11119\"",
+          "occurrences": 1
+        },
+        {
+          "before": "  \"sdkRevision\": null",
+          "after": "  \"sdkRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\"",
+          "occurrences": 1
+        },
+        {
+          "before": "  \"applicationInputsSHA256\": \"bc3bfd09c42c8f4c7d55c32af3583a3c252ce92600adb4cd0003b1b0a2b7bb46\"",
+          "after": "  \"applicationInputsSHA256\": \"9b0b6f1989eb48464e88c1b6e2bcabe73408d6aa7f649c8b0d88cf6678f6a195\"",
+          "occurrences": 1
+        }
+      ],
+      "wholeForwardReverse": true
+    }
+  ],
+  "literalOperationCount": 8,
+  "typedOperations": {
+    "data": [
+      {
+        "path": [
+          "sdkSourceCommit"
+        ],
+        "before": null,
+        "after": "9e35545895e5da16fc7f8e961ee6d42cc75e2140"
+      },
+      {
+        "path": [
+          "sourceContract"
+        ],
+        "before": null,
+        "after": {
+          "gitBlob": "b36916fe01c82557ecc58aa928cd587d4164c93c",
+          "bytes": 4691,
+          "sha256": "8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f"
+        }
+      },
+      {
+        "path": [
+          "normalGeneration",
+          "status"
+        ],
+        "before": null,
+        "after": "ROOT_QUALIFIED_AND_COMMITTED"
+      },
+      {
+        "path": [
+          "normalGeneration",
+          "sourceCommit"
+        ],
+        "before": null,
+        "after": "9e35545895e5da16fc7f8e961ee6d42cc75e2140"
+      },
+      {
+        "path": [
+          "normalGeneration",
+          "originalReceipt"
+        ],
+        "before": null,
+        "after": {
+          "gitBlob": "3b075dfbcc184b7323b9022f6d38583fe2c2c415",
+          "bytes": 962464,
+          "sha256": "7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6",
+          "repositoryPath": "docs/pinkha-wave3/20261130-h6-original-generator-actual/originals/receipt.json"
+        }
+      },
+      {
+        "path": [
+          "normalGeneration",
+          "committedOutputs"
+        ],
+        "before": null,
+        "after": {
+          "Package.swift": {
+            "gitBlob": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819",
+            "bytes": 88986,
+            "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a"
+          },
+          "docs/agent-sdk/unified-package-manifest.json": {
+            "gitBlob": "0d526b78a57827fc74997368fb9aa65d34ec239d",
+            "bytes": 4053,
+            "sha256": "d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562"
+          }
+        }
+      },
+      {
+        "path": [
+          "normalGeneration",
+          "actualRun"
+        ],
+        "before": null,
+        "after": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "runID": 46386554860,
+          "attempt": 1,
+          "jobID": 141738270949,
+          "workflowSourceCommit": "e32ff91374e1e833089d27aecc7fdf5f2a54bc52"
+        }
+      },
+      {
+        "path": [
+          "expectedLocalPackages"
+        ],
+        "before": null,
+        "after": {
+          "hanlin": "Dependencies/Hanlin"
+        }
+      }
+    ],
+    "request": [
+      {
+        "path": [
+          "moduleTrees",
+          "Modules/PinkhaAnyHanlin"
+        ],
+        "before": "1031b34e0a052a8507f7470a5bc2f1b4d9525a1a",
+        "after": "20cdc0c76d6781280d63d5ba3536d73ba870ef81"
+      },
+      {
+        "path": [
+          "moduleTrees",
+          "Modules/PinkhaAnyUI"
+        ],
+        "before": "dbcbbd00a4480d7a890a402b75614f283965b5ab",
+        "after": "4dff81aef5bfbf780627da65967ee8797fc11119"
+      },
+      {
+        "path": [
+          "sdkRevision"
+        ],
+        "before": null,
+        "after": "9e35545895e5da16fc7f8e961ee6d42cc75e2140"
+      },
+      {
+        "path": [
+          "applicationInputsSHA256"
+        ],
+        "before": "bc3bfd09c42c8f4c7d55c32af3583a3c252ce92600adb4cd0003b1b0a2b7bb46",
+        "after": "9b0b6f1989eb48464e88c1b6e2bcabe73408d6aa7f649c8b0d88cf6678f6a195"
+      }
+    ]
+  },
+  "activation": false,
+  "originalCallerAndHelperUnchanged": true
+}
