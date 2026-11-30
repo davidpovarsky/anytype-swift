@@ -1,0 +1,120 @@
+{
+  "schema": "pinkha-root-current-app-ui-second-activation-v1",
+  "sourceParent": "ff1f16d0e980db7eeeb73f403f52e56879765fe5",
+  "sourceTree": "2eb01cb9e865ee32dbd42d86004c5b2a27d2584a",
+  "observedRetention": {
+    "job": "job_978f268c88b0",
+    "status": "PASS_ORIGINAL_SOURCE_RETENTION_153_ROWS",
+    "allKnownGroupsClosed": true,
+    "commands": 5,
+    "gateSHA256": "f69d6a465db0517c5b41143c9b54aa275ecc6cbc63de6e9d20bc074d98feabf0",
+    "original": {
+      "bytes": 53949,
+      "path": "/mnt/development/projects/anytype-wave3-evidence/20261130-retention-ff1f16d0-1/source-retention.original.json",
+      "sha256": "d6336add0aa6c42b818aecaddcf13469bc66b42627fabf90558263f3457f650a"
+    },
+    "summary": {
+      "baseIsAncestor": true,
+      "baselineFileCount": 5790,
+      "checkedTree": "2eb01cb9e865ee32dbd42d86004c5b2a27d2584a",
+      "currentFileCount": 6794,
+      "inventoryCapabilityCount": 38,
+      "inventoryErrors": [],
+      "inventorySourceCount": 320,
+      "sourceRetentionPassed": true,
+      "unchangedBaselineFileCount": 5637,
+      "unreviewedChangedExistingFiles": []
+    },
+    "reviewedRows": 153,
+    "scope": "Original unchanged retention gate passed on ff1. This publication changes only the hosted build request and adds evidence; protected source and capability inventory are unchanged."
+  },
+  "requestChange": {
+    "path": "Tools/PinkhaHostedAcceptance/request.json",
+    "beforeGitBlob": "b2557808bf485fc76bd12bac39b471d4a33c8455",
+    "beforeBytes": 6460,
+    "beforeSHA256": "413447d6f0483d3ff6e4a4e8d787a36543033583d17f48acb45bfe161d13322e",
+    "afterBytes": 6586,
+    "afterSHA256": "7a3e5f14451649d5173cced4a3d5bd208acb9e012aa8442197231180645bf4ab",
+    "changedFields": [
+      "rootWindow",
+      "moduleTrees.Modules/PinkhaAnyNative",
+      "moduleTrees.Modules/ProtobufMessages"
+    ],
+    "wholeInverseVerified": true,
+    "moduleDelta": [
+      {
+        "path": "Modules/PinkhaAnyNative",
+        "before": "a29b97205a21d6c148d7def13e37ec2a49a5d856",
+        "after": "97dcd405b44646b4d4294f4167435d117dbbb657"
+      },
+      {
+        "path": "Modules/ProtobufMessages",
+        "before": "541c256b4d5b349b524dc4846a9e2ba01fc5d962",
+        "after": "cc0afd6f029b56263bbe14e5c4f886dc7cdba706"
+      }
+    ],
+    "other27ModuleIdentitiesUnchanged": true
+  },
+  "admission": {
+    "compatibilityReviewGitBlob": "cbdd13b9997f5ac19b5d9e833ea48051f030ca9f",
+    "callerGitBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+    "helperGitBlob": "1cbb77ab87205d02aec4886d48cd1722c520e444",
+    "workflowGitBlob": "248e5238f8f706ad8bcf639f82675c545fac846c",
+    "compilerMembershipGitBlob": "204d69d453621d123e13617c3b48f0537e856e26",
+    "guardsChanged": false,
+    "artifactInputsChanged": false,
+    "SDKRevisionChanged": false,
+    "allOtherRequestBytesRestoredByInverse": true,
+    "oldFailure": {
+      "run": 46332579136,
+      "source": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "firstCommand": "resolve-current-main56",
+      "exit": 74,
+      "status": "FAIL",
+      "retained": true
+    }
+  },
+  "dispatch": {
+    "owner": "Root",
+    "mechanism": "One push updating Tools/PinkhaHostedAcceptance/request.json triggers existing workflow. No additional workflow_dispatch.",
+    "jobs": 2,
+    "coldGiB": 30,
+    "liveFloorGiB": 2,
+    "reserveMiB": 512,
+    "phaseSeconds": 20400,
+    "reuse": "Exact native49d and actual original Swift typecheck artifacts retained; completed generator/typecheck/native scopes are not replayed.",
+    "accepted": false
+  },
+  "nonClaims": [
+    "App compilation and UI product build pending actual execution",
+    "No release/archive/signing/IPA/Apple validation/upload/TestFlight credit",
+    "No current Mini cross-app/companion runtime or 5,000 migration acceptance"
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs/pinkha-wave3/20261130-full-app-ui-build2/source-retention.original.json",
+      "bytes": 53949,
+      "sha256": "d6336add0aa6c42b818aecaddcf13469bc66b42627fabf90558263f3457f650a"
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-full-app-ui-build2/source-retention.provider.original.json",
+      "bytes": 155374,
+      "sha256": "379b0d1faa772c892a1965949202985bc6d098055444ba40d55c5389ac3f5265"
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-full-app-ui-build2/source-retention.controller.py",
+      "bytes": 4144,
+      "sha256": "f75ed87328d9e432061c3f418f1521cad39068f6c2277d142a2f27821c679fcf"
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-full-app-ui-build2/canonical-ff.provider.original.json",
+      "bytes": 106918,
+      "sha256": "3f6cf1fc056c12b54a9bb4b75b9208676bf0870c0e7f991e0dded880a586119b"
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-full-app-ui-build2/canonical-ff.controller.py",
+      "bytes": 4186,
+      "sha256": "43a3e9722470e7b2ebc7383a104bf88d7b0fbcc8541b91eff4589194c9388be0"
+    }
+  ]
+}
