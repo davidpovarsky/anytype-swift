@@ -1,0 +1,186 @@
+{
+  "schema": "pinkha-w1-existing-local-capacity-topology-diagnostic-v1",
+  "status": "READ_ONLY_EXISTING_CAPACITY_DIAGNOSTIC_NOT_RUNTIME_ADMISSION",
+  "records": [
+    {
+      "dispatch": {
+        "tool": "sentinel_exec",
+        "command": "/usr/bin/df -l -B1",
+        "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+        "host_id": "host_299cf75f6b338ecd",
+        "timeout": 15,
+        "background": false,
+        "scope": "One new read-only local-filesystem topology/capacity diagnostic; no payload scan, no release or runtime admission."
+      },
+      "provider": {
+        "gitBlob": "662a2ea62d62846f16790e9c676fa8d6a7b000b0",
+        "bytes": 6790,
+        "sha256": "e6cbb4fa59f4044e6d6a5e004db3bf15a9330dc9d9dfa09f8b322355422c0579"
+      },
+      "output": {
+        "gitBlob": "e845cb9a3dc757c96cd45cd949a8a7f9e20093b7",
+        "bytes": 6690,
+        "sha256": "8ed8e268f7beb0dc0c5c977cafd05b7a420be7122f3f263ad293f048fd541ec3"
+      },
+      "returncode": 0,
+      "duration": 0.02,
+      "wholeReadback": true
+    },
+    {
+      "dispatch": {
+        "tool": "sentinel_exec",
+        "command": "/usr/bin/lsblk -b -J -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS",
+        "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+        "host_id": "host_299cf75f6b338ecd",
+        "timeout": 15,
+        "background": false,
+        "scope": "Read-only existing block-device topology to test whether already allocated disk space exceeds mounted filesystem; no resize, partition, format, mount or release."
+      },
+      "provider": {
+        "gitBlob": "ecb5317f4eff37a66546a41878888c2c65d51001",
+        "bytes": 1952,
+        "sha256": "2564f53eb826162aadd8691f70ed789ed5f49d1ef191ff2ebdd91966ae6da4b3"
+      },
+      "output": {
+        "gitBlob": "4dac9184dc1fecf52c5eb3f8da25bca9ad144cc6",
+        "bytes": 1683,
+        "sha256": "1ef8dc6a4818c27a969f7b1c8fa0106257e2a022e149c32267298d73902c41c2"
+      },
+      "returncode": 0,
+      "duration": 0.03,
+      "wholeReadback": true
+    },
+    {
+      "dispatch": {
+        "tool": "sentinel_exec",
+        "command": "/usr/sbin/dumpe2fs -h /dev/sda1",
+        "timeout": 15,
+        "background": false,
+        "scope": "Read-only ext4 superblock header; compare existing block count with allocated device. No resize/partition/tune/mount/write."
+      },
+      "provider": {
+        "gitBlob": "6483efebad5b041b8fecb36515341621c3822c9e",
+        "bytes": 2357,
+        "sha256": "05fa1d7a7ae73e4fc6ed3d991894e4f733269378bb82f3efc13d7657d10a295b"
+      },
+      "output": {
+        "gitBlob": "775501fde8b2ae60bda588336dc504de69a3f6f8",
+        "bytes": 2245,
+        "sha256": "2ed6223217a1f9d14b7ff5fe2a8a9e5c5f8624264e957484e44238ac7bf9daf9"
+      },
+      "returncode": 0,
+      "duration": 0.02,
+      "wholeReadback": true
+    },
+    {
+      "dispatch": {
+        "tool": "sentinel_exec",
+        "command": "/usr/sbin/dumpe2fs -h /dev/sdb",
+        "timeout": 15,
+        "background": false,
+        "scope": "Read-only ext4 superblock header; compare existing block count with allocated device. No resize/partition/tune/mount/write."
+      },
+      "provider": {
+        "gitBlob": "9e70a5598089f95f2cf8c52393cf4764658e0993",
+        "bytes": 2405,
+        "sha256": "23c12db45ce34142b53b3a2d2c2845b201158077ff6f6e0c1330e574c3be269e"
+      },
+      "output": {
+        "gitBlob": "3d395c92e0e5adcc3e9478b907437b608db8b31b",
+        "bytes": 2292,
+        "sha256": "d271c16468f41638a69519e61cb5b25b357f772e7a777774dc5f1f7172178112"
+      },
+      "returncode": 0,
+      "duration": 0.03,
+      "wholeReadback": true
+    }
+  ],
+  "observedDf": {
+    "rootAvailable": 821719040,
+    "developmentAvailable": 1871159296,
+    "rootFilesystemSize": 50884108288,
+    "developmentFilesystemSize": 108259958784,
+    "rootUsedPercent": 99,
+    "developmentUsedPercent": 99,
+    "tmpfsRunAvailable": 1219502080,
+    "tmpfsShmAvailable": 1046790144,
+    "completeRawOutputRetained": true
+  },
+  "observedBlockTopology": {
+    "disks": [
+      {
+        "name": "sda",
+        "type": "disk",
+        "size": 53687091200,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ],
+        "children": [
+          {
+            "name": "sda1",
+            "type": "part",
+            "size": 52612283904,
+            "fstype": "ext4",
+            "mountpoints": [
+              "/"
+            ]
+          },
+          {
+            "name": "sda15",
+            "type": "part",
+            "size": 103809536,
+            "fstype": "vfat",
+            "mountpoints": [
+              "/boot/efi"
+            ]
+          },
+          {
+            "name": "sda16",
+            "type": "part",
+            "size": 967836160,
+            "fstype": "ext4",
+            "mountpoints": [
+              "/boot"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "sdb",
+        "type": "disk",
+        "size": 110595407872,
+        "fstype": "ext4",
+        "mountpoints": [
+          "/mnt/development"
+        ]
+      }
+    ],
+    "rootFilesystemBytes": 52612280320,
+    "rootDeviceBytes": 52612283904,
+    "rootDeviceMinusFilesystemBytes": 3584,
+    "rootDiskMinusListedPartitionBytes": 3161600,
+    "developmentFilesystemBytes": 110595407872,
+    "developmentDeviceBytes": 110595407872,
+    "developmentUnusedInsideDevice": 0,
+    "reservedExt4BlocksRoot": 0,
+    "reservedExt4BlocksDevelopment": 0
+  },
+  "arithmetic": {
+    "GNUInitial": 1090519040,
+    "GNUShortfall": 268800000,
+    "combinedNominalCandidateAllocation": 180629504,
+    "shortfallEvenAfterUnqualifiedFullCandidateCredit": 88170496,
+    "captureInitialShortfall": 260411392,
+    "native56InitialShortfall": 1359319040,
+    "native11CopyInitialShortfall": 1996853248
+  },
+  "limitations": [
+    "These are four separate original read-only commands, not one atomic snapshot. Superblock free-block counters on mounted active filesystems are not a newer statvfs admission and are not substituted for df available bytes.",
+    "df overlays refer to the same ROOT backing storage and must not be added as independent capacity. /run,/dev/shm and user tmpfs are volatile; boot/EFI are not project data destinations.",
+    "Only two general-purpose persistent devices are listed. Root filesystem uses all but3,584bytes of its partition; DEV filesystem spans its whole block device. Total unlisted partition alignment/GPT space on sda is3,161,600bytes, insufficient for the observed gaps. No meaningful already allocated growth room or reserved-block pool was found.",
+    "No filesystem resize, partition edit, tuning, mount change, deletion, Docker action, cache release, billing action or cloud provisioning occurred.",
+    "Capacity movement relative to earlier916,135,936ROOT and2,175,369,216DEV observations is not attributed to any owner or action. The sixE plus twoN root allocations remain unqualified preservation leads; copying and any future release stay held until a sufficient capacity path and independent ownership/preservation/consumer gates.",
+    "Current GNU8/capture/Native gates are unchanged; no command here performs runtime admission or attempts a failed build again."
+  ]
+}

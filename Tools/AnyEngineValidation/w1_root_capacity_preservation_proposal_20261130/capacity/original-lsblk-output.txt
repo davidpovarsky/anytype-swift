@@ -1,0 +1,72 @@
+{
+   "blockdevices": [
+      {
+         "name": "loop0",
+         "type": "loop",
+         "size": 51548160,
+         "fstype": "squashfs",
+         "mountpoints": [
+             "/snap/core18/3269"
+         ]
+      },{
+         "name": "loop1",
+         "type": "loop",
+         "size": 105037824,
+         "fstype": "squashfs",
+         "mountpoints": [
+             "/snap/oracle-cloud-agent/125"
+         ]
+      },{
+         "name": "loop2",
+         "type": "loop",
+         "size": 29261824,
+         "fstype": "squashfs",
+         "mountpoints": [
+             "/snap/snapd/28331"
+         ]
+      },{
+         "name": "sda",
+         "type": "disk",
+         "size": 53687091200,
+         "fstype": null,
+         "mountpoints": [
+             null
+         ],
+         "children": [
+            {
+               "name": "sda1",
+               "type": "part",
+               "size": 52612283904,
+               "fstype": "ext4",
+               "mountpoints": [
+                   "/"
+               ]
+            },{
+               "name": "sda15",
+               "type": "part",
+               "size": 103809536,
+               "fstype": "vfat",
+               "mountpoints": [
+                   "/boot/efi"
+               ]
+            },{
+               "name": "sda16",
+               "type": "part",
+               "size": 967836160,
+               "fstype": "ext4",
+               "mountpoints": [
+                   "/boot"
+               ]
+            }
+         ]
+      },{
+         "name": "sdb",
+         "type": "disk",
+         "size": 110595407872,
+         "fstype": "ext4",
+         "mountpoints": [
+             "/mnt/development"
+         ]
+      }
+   ]
+}
