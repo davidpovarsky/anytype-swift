@@ -1,0 +1,84 @@
+{
+  "schema": "pinkha-root-release-native-environment-offline-review-v1",
+  "status": "REVIEWED_FOR_ONE_NEW_FIVE_METHOD_INVOCATION",
+  "handoff": "75867cadaa68a71879839006c51b657206041bac",
+  "wrapper": "aaff9c9beb7243d3e1b972f7b593e4a7dd3f4f37",
+  "inputs": {
+    "run_owner_release.py": {
+      "bytes": 41657,
+      "sha256": "9c29c611ed5861f856d80d0f5b9b7837b85324e1b447f7c86082f531a9f4a7c8",
+      "gitBlob": "2f23b1d0b9c01a8ca9cfc7ef06c2e491ac40c388"
+    },
+    "release_contracts.py": {
+      "bytes": 32840,
+      "sha256": "790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734",
+      "gitBlob": "ecc00eb7048a367682e5adf2fb934499e6e5cb4a"
+    },
+    "test_owner_release_boundaries.py": {
+      "bytes": 15632,
+      "sha256": "e83ee5647ca371c8cca1cf9561e824cc3b1cd2e3192a7e218981486f9896d97a",
+      "gitBlob": "a2e141f61f2faf97dffaa7ecbb0fc92cf67c7b3a"
+    },
+    "test_owner_release_environment.py": {
+      "bytes": 13535,
+      "sha256": "510e0982fa104183437fa25f9c720a6882fa13c2f83e90cb366a5b97b35f0621",
+      "gitBlob": "7fd03df0203b7b0065fe22830cd579be5e90bb80"
+    },
+    "request.inactive.json": {
+      "bytes": 5470,
+      "sha256": "c5e314dec8fe2b57e2137e67c49fea94cb5927428ce4f71397b86edfc2f55d9d",
+      "gitBlob": "65b23db3f9919e38ba575bc2649456922d3fe981"
+    },
+    "owned73bb.py": {
+      "bytes": 63344,
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187"
+    }
+  },
+  "totalWholeBytes": 172478,
+  "sourceInverse": {
+    "source": [
+      {
+        "role": "runner",
+        "splices": 11,
+        "wholeForwardReverse": true
+      },
+      {
+        "role": "request",
+        "splices": 1,
+        "wholeForwardReverse": true
+      },
+      {
+        "role": "new-tests",
+        "wholeNewFile": true
+      }
+    ],
+    "wrapperSplices": 8,
+    "wholeWrapperForwardReverse": true,
+    "AST": "NOT_RUN",
+    "actualTests": "NOT_RUN"
+  },
+  "selectedNewMethods": [
+    "test_missing_or_different_request_pair_refuses_before_output_or_owner_import",
+    "test_bound_environment_excludes_credentials_and_acceptance_switches",
+    "test_original_resolve_settings_and_archive_routes_share_exact_bound_environment",
+    "test_unbound_or_mutated_xcode_environment_refuses_before_owner_run",
+    "test_native_inventory_must_use_original_manifest_lib_path"
+  ],
+  "original12Replayed": false,
+  "semanticReview": "Exact two-key request binding is required before output; only original basic environment plus native pair reach every xcodebuild route; original showBuildSettings restores the same environment object; native physical root agrees with fixed Protobuf binaryTarget; actual product qualification/lock/owner/signing/source checks stay intact.",
+  "limits": {
+    "freshBytes": 2298478592,
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "ownedCapBytes": 16777216,
+    "conservativeOwnedBytes": 4194304,
+    "perFile": 2097152,
+    "childSeconds": 60,
+    "phaseSeconds": 120,
+    "providerSeconds": 180,
+    "processGroups": 1
+  },
+  "newAST": 2,
+  "actualResult": "NOT_RUN"
+}

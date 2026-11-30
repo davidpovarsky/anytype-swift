@@ -1,0 +1,7 @@
+{
+  "schema": "pinkha-app3-finite-module-progress-selection-inverse-v1",
+  "before": " if line.startswith((\"SwiftCompile normal arm64 /\",\"SwiftEmitModule \",\"Ld \",\"CodeSign \",\"Touch \",\"SwiftDriverJobDiscovery \")) and (\"ProtobufMessages\" in line or \"PinkhaHeartCutoverResponseConformance\" in line):",
+  "after": " if (line.startswith(\"SwiftCompile normal arm64 /\") and \"PinkhaHeartCutoverResponseConformance.swift\" in line) or (line.startswith((\"SwiftEmitModule \",\"Ld \",\"CodeSign \",\"Touch \")) and \"ProtobufMessages\" in line):",
+  "wholeInverse": true,
+  "reason": "Previous output selector included every Protocol compilation; finite successor names only actual new conformance compilation and module emit/link/codesign/touch phases."
+}

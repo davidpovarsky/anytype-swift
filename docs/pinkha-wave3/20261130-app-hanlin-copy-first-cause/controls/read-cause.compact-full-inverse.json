@@ -1,0 +1,21 @@
+{
+  "before": {
+    "gitBlob": "057cd32712075ba4f776d09f99d3af3fc81ce114",
+    "bytes": 9065,
+    "sha256": "4d1a9819a3c9b1ccb9189dff07f16ae04545376c4e91a8b5df57cff49c15026a"
+  },
+  "after": {
+    "gitBlob": "7ffcbbfd97a7fb1c969f8d48a41aab4b4a3e03a1",
+    "bytes": 9373,
+    "sha256": "5e307137893c70210361041c518acb9bd57955bb10cad86c96abcfebd3a1f312"
+  },
+  "operations": [
+    {
+      "before": "encoded=json.dumps(out,sort_keys=True,separators=(\",\",\":\"))",
+      "after": "for row in out[\"commandClosures\"]:\n for key in (\"resultOriginal\",\"commandOriginal\",\"processExitOriginal\"):row.pop(key,None)\nout[\"appLog\"].pop(\"firstContexts\",None)\nout[\"appLog\"].pop(\"tail\",None)\nout[\"appLog\"][\"largeContextLinesNotReturned\"]=True\nout[\"appLog\"][\"allDistinctErrorAndWarningLinesReturned\"]=True\nencoded=json.dumps(out,sort_keys=True,separators=(\",\",\":\"))"
+    }
+  ],
+  "fullInverse": true,
+  "changesOriginalEvidence": false,
+  "reason": "First read authenticated full originals but refused oversized observation after metadata closure; omit only repeated custody references and huge non-error context/tail, return every distinct original error and warning unchanged."
+}

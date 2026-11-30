@@ -1,0 +1,178 @@
+{
+  "schema": "pinkha-owner-release-request-v1",
+  "ready": false,
+  "phase": "archive-export",
+  "authorization": {
+    "archive": false,
+    "export": false,
+    "ascValidation": false,
+    "testFlightUpload": false
+  },
+  "source": {
+    "root": null,
+    "commit": null,
+    "tree": null,
+    "fileCount": null
+  },
+  "outputRoot": null,
+  "ownerDecision": {
+    "confirmed": false,
+    "teamID": "NA6HPWARQ2",
+    "bundleIDs": {
+      "Anytype": null,
+      "AnytypeShareExtension": null,
+      "AnytypeNotificationServiceExtension": null,
+      "AnytypeWidgetExtension": null
+    },
+    "nativeAppGroup": "group.io.anytype.app.NA6HPWARQ2",
+    "sharedAppGroup": "group.com.itorah.shared"
+  },
+  "ownerDecisionReceipt": null,
+  "certificateSHA1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+  "version": null,
+  "build": null,
+  "profiles": {
+    "Anytype": {
+      "qualified": false,
+      "installed": false,
+      "kind": "IOS_APP_STORE",
+      "bundleID": null,
+      "uuid": null,
+      "name": null,
+      "multicastQualified": false,
+      "installedCMS": null,
+      "qualification": null
+    },
+    "AnytypeShareExtension": {
+      "qualified": false,
+      "installed": false,
+      "kind": "IOS_APP_STORE",
+      "bundleID": null,
+      "uuid": null,
+      "name": null,
+      "multicastQualified": false,
+      "installedCMS": null,
+      "qualification": null
+    },
+    "AnytypeNotificationServiceExtension": {
+      "qualified": false,
+      "installed": false,
+      "kind": "IOS_APP_STORE",
+      "bundleID": null,
+      "uuid": null,
+      "name": null,
+      "multicastQualified": false,
+      "installedCMS": null,
+      "qualification": null
+    },
+    "AnytypeWidgetExtension": {
+      "qualified": false,
+      "installed": false,
+      "kind": "IOS_APP_STORE",
+      "bundleID": null,
+      "uuid": null,
+      "name": null,
+      "multicastQualified": false,
+      "installedCMS": null,
+      "qualification": null
+    }
+  },
+  "expectedEntitlements": {
+    "Anytype": null,
+    "AnytypeShareExtension": null,
+    "AnytypeNotificationServiceExtension": null,
+    "AnytypeWidgetExtension": null
+  },
+  "controls": {
+    "owner": {
+      "path": null,
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+      "bytes": 63344,
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+    },
+    "currentProductAdmission": {
+      "path": null,
+      "gitBlob": "a3a9aabee316e9960b5fa45e1e75ddc623404b6a",
+      "bytes": 61307,
+      "sha256": "5aef29032549fb414997dc450c650887ffdbc0c807492afa72576f7754fd4486",
+      "currentFollowupRequired": "Must explicitly admit the actual later App and the reviewed1024+1 companion boundary; no substitution is accepted here."
+    },
+    "appHelper": {
+      "path": null,
+      "gitBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+      "bytes": 82768,
+      "sha256": "b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c"
+    }
+  },
+  "qualifiedProducts": {
+    "contract": null
+  },
+  "rootQualification": null,
+  "qualifiedSourceSnapshot": null,
+  "nativeBuildEnvironment": {
+    "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+    "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+  },
+  "effectiveInputs": {
+    "nativeXCFramework": {
+      "root": null,
+      "inventory": null
+    },
+    "materializedSDK": {
+      "root": null,
+      "inventory": null
+    }
+  },
+  "sdkImporter": null,
+  "exportOptions": null,
+  "priorPhase": null,
+  "signingSession": "existing-pinned-ssh-m1",
+  "profileMutation": false,
+  "sourceMutation": false,
+  "automaticProvisioning": false,
+  "automaticVersioning": false,
+  "asc": {
+    "appID": null,
+    "bundleID": null,
+    "apiKeyID": null,
+    "issuerID": null,
+    "duplicateBuildQualification": null
+  },
+  "limits": {
+    "phaseSeconds": 10800,
+    "archiveSeconds": 7200,
+    "exportSeconds": 900,
+    "validationSeconds": 600,
+    "uploadSeconds": 1200,
+    "processingSeconds": 600,
+    "resolveSeconds": 600,
+    "perReadSeconds": 60,
+    "maxCommands": 2048,
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "ownedGrowthBytes": 51539607552,
+    "maxFileBytes": 8589934592,
+    "maxArchiveBytes": 17179869184,
+    "maxUncompressedBytes": 25769803776,
+    "maxMembers": 100000,
+    "maxCodeObjects": 384,
+    "maxLogBytes": 536870912
+  },
+  "observedReadinessOnly": {
+    "readinessGit": "518abbf38672821b07e1bad65bad5504ceaddab1",
+    "sanitizedOriginalsGit": "254f2f09f7f76acc8128e10aab6c3485f53eb547",
+    "profilePreviewGit": "42d3246ac9a386ab8f4f8dfd698ab00ae64aba2a",
+    "finalBundleChoice": false,
+    "mainMulticastGrant": false,
+    "mainProfileInstalled": false
+  },
+  "notes": [
+    "This is new inactive source orchestration, not an archive/signing execution grant.",
+    "Current simulator/debug build acceptance does not establish owner Release signing or physical-device acceptance.",
+    "All actions require independently reviewed ready source/native/SDK/acceptance and final owner profile/Bundle decisions.",
+    "Production APS is supplied by the separate Release-only entitlement source; original Debug entitlements remain unchanged.",
+    "The original template MyTeam export file must never be used for activation.",
+    "The local phase reuses exact current graph pins and the original Main56 verifier; any genuine lock mutation stops before archive.",
+    "No credentials/private keys/profile contents belong in this source-controlled request."
+  ]
+}

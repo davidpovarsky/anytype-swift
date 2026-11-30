@@ -1,0 +1,163 @@
+{
+  "apiActions": 0,
+  "archiveActions": 0,
+  "ast": [
+    {
+      "bytes": 41657,
+      "gitBlob": "2f23b1d0b9c01a8ca9cfc7ef06c2e491ac40c388",
+      "path": "run_owner_release.py",
+      "sha256": "9c29c611ed5861f856d80d0f5b9b7837b85324e1b447f7c86082f531a9f4a7c8",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 13535,
+      "gitBlob": "7fd03df0203b7b0065fe22830cd579be5e90bb80",
+      "path": "test_owner_release_environment.py",
+      "sha256": "510e0982fa104183437fa25f9c720a6882fa13c2f83e90cb366a5b97b35f0621",
+      "status": "PASS_AST_PARSE"
+    }
+  ],
+  "command": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_owner_release_environment.ReleaseEnvironmentTests.test_missing_or_different_request_pair_refuses_before_output_or_owner_import",
+      "test_owner_release_environment.ReleaseEnvironmentTests.test_bound_environment_excludes_credentials_and_acceptance_switches",
+      "test_owner_release_environment.ReleaseEnvironmentTests.test_original_resolve_settings_and_archive_routes_share_exact_bound_environment",
+      "test_owner_release_environment.ReleaseEnvironmentTests.test_unbound_or_mutated_xcode_environment_refuses_before_owner_run",
+      "test_owner_release_environment.ReleaseEnvironmentTests.test_native_inventory_must_use_original_manifest_lib_path"
+    ],
+    "cleanupErrors": [],
+    "commandStatus": "PASS_COMMAND",
+    "cwd": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1",
+    "exitCode": 0,
+    "finishedAt": 1796011277.083491,
+    "freeBytesBefore": 4284198912,
+    "logBytes": 1118,
+    "logSHA256": "88e79507912d33b83f2701d613d051073f909bfda9b05926ac2d9abd7b3410bb",
+    "minimumFreeBytes": 4284194816,
+    "ownedGroupObservationStatus": "ABSENT_ESRCH",
+    "ownedGroupObservations": [
+      {
+        "at": 1796011277.086457,
+        "status": "ABSENT_ESRCH"
+      }
+    ],
+    "ownedGroupPresentAfterExit": false,
+    "pgid": 17846,
+    "pid": 17846,
+    "processExitReceipt": {
+      "bytes": 1313,
+      "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/commands/release-native-environment-new5/process-exit.json",
+      "sha256": "b7976a780c0902e129c37016c6dad768a68be760b4a32e3bd9c55c3d5ac79b29"
+    },
+    "startedAt": 1796011275.930541,
+    "status": "PASS_COMMAND",
+    "termination": [],
+    "timeoutSeconds": 60
+  },
+  "controller": {
+    "bytes": 190252,
+    "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/controller.executed.py",
+    "sha256": "a7b13909e8cd3ab081106b8c70017fefaac373958bcfeecf5f8b9d65f7ac89c1"
+  },
+  "durationSeconds": 1.1915539999608882,
+  "freeAfter": 4284039168,
+  "groups": [
+    {
+      "absentAtOriginalExit": true,
+      "historicalGroupReprobed": false,
+      "pgid": 17846
+    }
+  ],
+  "locks": [
+    {
+      "after": {
+        "st_ctime_ns": 1795635154463577992,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795635154463577992,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": 1795635154463577992,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795635154463577992,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "released": true,
+      "unchanged": true
+    },
+    {
+      "after": {
+        "st_ctime_ns": 1795710884745391182,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795710884745391182,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": 1795710884745391182,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795710884745391182,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+      "released": true,
+      "unchanged": true
+    }
+  ],
+  "log": {
+    "bytes": 1118,
+    "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/commands/release-native-environment-new5/original.log",
+    "sha256": "88e79507912d33b83f2701d613d051073f909bfda9b05926ac2d9abd7b3410bb"
+  },
+  "logText": "test_missing_or_different_request_pair_refuses_before_output_or_owner_import (test_owner_release_environment.ReleaseEnvironmentTests.test_missing_or_different_request_pair_refuses_before_output_or_owner_import) ... ok\ntest_bound_environment_excludes_credentials_and_acceptance_switches (test_owner_release_environment.ReleaseEnvironmentTests.test_bound_environment_excludes_credentials_and_acceptance_switches) ... ok\ntest_original_resolve_settings_and_archive_routes_share_exact_bound_environment (test_owner_release_environment.ReleaseEnvironmentTests.test_original_resolve_settings_and_archive_routes_share_exact_bound_environment) ... ok\ntest_unbound_or_mutated_xcode_environment_refuses_before_owner_run (test_owner_release_environment.ReleaseEnvironmentTests.test_unbound_or_mutated_xcode_environment_refuses_before_owner_run) ... ok\ntest_native_inventory_must_use_original_manifest_lib_path (test_owner_release_environment.ReleaseEnvironmentTests.test_native_inventory_must_use_original_manifest_lib_path) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nOK\n",
+  "methods": [
+    "test_missing_or_different_request_pair_refuses_before_output_or_owner_import",
+    "test_bound_environment_excludes_credentials_and_acceptance_switches",
+    "test_original_resolve_settings_and_archive_routes_share_exact_bound_environment",
+    "test_unbound_or_mutated_xcode_environment_refuses_before_owner_run",
+    "test_native_inventory_must_use_original_manifest_lib_path"
+  ],
+  "nativeOrProductCompilerActions": 0,
+  "ownedAllocatedBeforeReceipt": 405504,
+  "previousTwelveReplayed": false,
+  "schema": "pinkha-release-native-environment-fixtures-v1",
+  "sourceAfter": {
+    "bytes": 2977,
+    "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/source-after.json",
+    "sha256": "2ebb99f9a432ff0258a786070cd61b6a1317e4c7dcdd7660cd01823fd0ddfce0"
+  },
+  "sourceBefore": {
+    "bytes": 2977,
+    "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/source-before.json",
+    "sha256": "2ebb99f9a432ff0258a786070cd61b6a1317e4c7dcdd7660cd01823fd0ddfce0"
+  },
+  "sourceOnly": true,
+  "status": "PASS_FIVE_NATIVE_ENVIRONMENT_BOUNDARIES_AND_TWO_AST_NOT_PRODUCT_ACCEPTANCE",
+  "testsExpected": 5,
+  "testsPassed": 5
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "pinkha-current-app-original-connector-mac-custody-v1",
+  "root": "/Users/m1/builds/pinkha-current-app-run-46346122871-20261130-1",
+  "runID": 46346122871,
+  "jobID": 141608699867,
+  "source": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+  "files": [
+    {
+      "role": "app",
+      "artifactID": 15344658787,
+      "fileID": "file_00000000417081f489f273e1a12dbe13",
+      "connectorHost": "sdmntprnortheu.oaiusercontent.com",
+      "connectorPath": "/files/00000000-4170-81f4-89f2-73e1a12dbe13/raw",
+      "bytes": 445810384,
+      "sha256": "1f0144f25f9467d4d45d3997bb89e492e48853f60244d786a362faa99a075314"
+    }
+  ],
+  "originalHostIntakeRefusal": null,
+  "profile": {
+    "admissionBytes": 2828175056,
+    "liveBytes": 2281701376,
+    "memoryAdmissionBytes": 1610612736,
+    "packedCap": 445810384,
+    "expandedCap": 2147483648,
+    "retainedCap": 546473680,
+    "deadlineSeconds": 270
+  },
+  "artifactMetadata": [
+    {
+      "id": 15344658787,
+      "name": "pinkha-current-native-evidence-46346122871-1",
+      "size_in_bytes": 445810384,
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15344658787",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15344658787/zip",
+      "expired": false,
+      "created_at": "2026-11-30T03:35:49Z",
+      "expires_at": "2026-12-14T03:35:36Z",
+      "updated_at": "2026-11-30T03:35:49Z",
+      "digest": "sha256:1f0144f25f9467d4d45d3997bb89e492e48853f60244d786a362faa99a075314",
+      "workflow_run": {
+        "id": 46346122871,
+        "repository_id": 1289863025,
+        "head_repository_id": 1289863025,
+        "head_branch": "codex/chatgpt-wave15-final-20261125",
+        "head_sha": "9defae612c368a89aa33aaf91739942ac1ac2f84"
+      }
+    }
+  ],
+  "upstreamArtifactDownloads": 1,
+  "sourceController": {
+    "gitBlob": "11f4af48b120ce8412f4ac55cd074f3027f4c938",
+    "originalBytes": 12608,
+    "sha256": "c573cedec34e19079eb61714adc7a44747ea29249413d597783d1412dac27b91"
+  },
+  "priorNumericAdmission": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_113d22ff70724d739a1495d028422785/app_46346122871_original_admission.py"
+    ],
+    "output": "{\"artifactDownloads\": 0, \"at\": 1796009952.218116, \"childrenStarted\": 0, \"freeBytes\": 7092633600, \"memory\": {\"availableBytes\": 4697391104, \"counterCount\": 15, \"flavor\": 2, \"freeBytes\": 148832256, \"inactiveBytes\": 4548558848, \"method\": \"Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count\", \"pageBytes\": 16384}, \"parentPhysical\": true, \"policy\": {\"archiveBytes\": 445810384, \"concurrentReserveBytes\": 134217728, \"controlsIndexesReceiptsBudgetBytes\": 33554432, \"liveFloorBytes\": 2147483648, \"originalCopiesPerArchive\": 1, \"ownedAllowanceBytes\": 546473680, \"requiredFreeBytes\": 2828175056, \"requiredMemoryBytes\": 1610612736, \"selectedOriginalsBudgetBytes\": 67108864}, \"root\": \"/Users/m1/builds/pinkha-current-app-run-46346122871-20261130-1\", \"rootAbsent\": true, \"schema\": \"pinkha-current-app-original-artifact-admission-v1\", \"targetFilesCreated\": 0}",
+    "duration": 0.07,
+    "returncode": 0
+  },
+  "allowanceDerivation": {
+    "archiveBytes": 445810384,
+    "originalCopiesPerArchive": 1,
+    "selectedOriginalsBudgetBytes": 67108864,
+    "controlsIndexesReceiptsBudgetBytes": 33554432,
+    "ownedAllowanceBytes": 546473680,
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "requiredFreeBytes": 2828175056,
+    "requiredMemoryBytes": 1610612736
+  }
+}

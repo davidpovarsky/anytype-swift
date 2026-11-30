@@ -1,0 +1,381 @@
+{
+  "schema": "pinkha-owner-release-environment5-actual-qualification-v1",
+  "status": "ACTUAL_FIVE_NEW_ENVIRONMENT_BOUNDARIES_AND_TWO_AST_PASS",
+  "sourceHandoff": "75867cadaa68a71879839006c51b657206041bac",
+  "rootInvocation": {
+    "jobID": "job_d947687e3848",
+    "providerSeconds": 1.37,
+    "exitCode": 0,
+    "provider": {
+      "gitBlob": "bcb99d2093887f7527545a3d47193ecd8807766d",
+      "bytes": 15505,
+      "sha256": "5f856ee03219baff4d15145c9d3ed267ab17dcb8d03e083f1ad6610c0e4afd4c"
+    }
+  },
+  "sourceInputs": {
+    "owned73bb.py": {
+      "identity": {
+        "bytes": 63344,
+        "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+        "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796011275901080150",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90456452,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796011275901080150",
+        "st_nlink": 1,
+        "st_size": 63344,
+        "st_uid": 501
+      }
+    },
+    "release_contracts.py": {
+      "identity": {
+        "bytes": 32840,
+        "gitBlob": "ecc00eb7048a367682e5adf2fb934499e6e5cb4a",
+        "sha256": "790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796011275900622568",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90456448,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796011275900622568",
+        "st_nlink": 1,
+        "st_size": 32840,
+        "st_uid": 501
+      }
+    },
+    "request.inactive.json": {
+      "identity": {
+        "bytes": 5470,
+        "gitBlob": "65b23db3f9919e38ba575bc2649456922d3fe981",
+        "sha256": "c5e314dec8fe2b57e2137e67c49fea94cb5927428ce4f71397b86edfc2f55d9d"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796011275900983442",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90456451,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796011275900983442",
+        "st_nlink": 1,
+        "st_size": 5470,
+        "st_uid": 501
+      }
+    },
+    "run_owner_release.py": {
+      "identity": {
+        "bytes": 41657,
+        "gitBlob": "2f23b1d0b9c01a8ca9cfc7ef06c2e491ac40c388",
+        "sha256": "9c29c611ed5861f856d80d0f5b9b7837b85324e1b447f7c86082f531a9f4a7c8"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796011275900525193",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90456447,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796011275900525193",
+        "st_nlink": 1,
+        "st_size": 41657,
+        "st_uid": 501
+      }
+    },
+    "test_owner_release_boundaries.py": {
+      "identity": {
+        "bytes": 15632,
+        "gitBlob": "a2e141f61f2faf97dffaa7ecbb0fc92cf67c7b3a",
+        "sha256": "e83ee5647ca371c8cca1cf9561e824cc3b1cd2e3192a7e218981486f9896d97a"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796011275900771776",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90456449,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796011275900771776",
+        "st_nlink": 1,
+        "st_size": 15632,
+        "st_uid": 501
+      }
+    },
+    "test_owner_release_environment.py": {
+      "identity": {
+        "bytes": 13535,
+        "gitBlob": "7fd03df0203b7b0065fe22830cd579be5e90bb80",
+        "sha256": "510e0982fa104183437fa25f9c720a6882fa13c2f83e90cb366a5b97b35f0621"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796011275900903692",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90456450,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796011275900903692",
+        "st_nlink": 1,
+        "st_size": 13535,
+        "st_uid": 501
+      }
+    }
+  },
+  "tests": {
+    "count": 5,
+    "methods": [
+      "test_missing_or_different_request_pair_refuses_before_output_or_owner_import",
+      "test_bound_environment_excludes_credentials_and_acceptance_switches",
+      "test_original_resolve_settings_and_archive_routes_share_exact_bound_environment",
+      "test_unbound_or_mutated_xcode_environment_refuses_before_owner_run",
+      "test_native_inventory_must_use_original_manifest_lib_path"
+    ],
+    "seconds": 0.01,
+    "previousTwelveReplayed": false,
+    "AST": [
+      {
+        "bytes": 41657,
+        "gitBlob": "2f23b1d0b9c01a8ca9cfc7ef06c2e491ac40c388",
+        "path": "run_owner_release.py",
+        "sha256": "9c29c611ed5861f856d80d0f5b9b7837b85324e1b447f7c86082f531a9f4a7c8",
+        "status": "PASS_AST_PARSE"
+      },
+      {
+        "bytes": 13535,
+        "gitBlob": "7fd03df0203b7b0065fe22830cd579be5e90bb80",
+        "path": "test_owner_release_environment.py",
+        "sha256": "510e0982fa104183437fa25f9c720a6882fa13c2f83e90cb366a5b97b35f0621",
+        "status": "PASS_AST_PARSE"
+      }
+    ]
+  },
+  "command": {
+    "status": "PASS_COMMAND",
+    "processExitStatus": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION",
+    "exitCode": 0,
+    "pid": 17846,
+    "pgid": 17846,
+    "ownedGroupObservationStatus": "ABSENT_ESRCH",
+    "ownedGroupPresentAfterExit": false,
+    "ownedGroupObservations": [
+      {
+        "at": 1796011277.086457,
+        "status": "ABSENT_ESRCH"
+      }
+    ],
+    "cleanupErrors": [],
+    "termination": []
+  },
+  "originalReceiptWholeMatchesRootProvider": true,
+  "originalResultWholeMatchesReceiptCommand": true,
+  "originalExitAllSharedFieldsMatchFinalCommand": true,
+  "originalExitStatusPreserved": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION is the literal earlier exit receipt. The final original result separately records ABSENT_ESRCH; this audit did not reprobe that historical PID.",
+  "sourceBeforeAfterWholeBytesEqual": true,
+  "locks": [
+    {
+      "after": {
+        "st_ctime_ns": "1795635154463577992",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": "1795635154463577992",
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": "1795635154463577992",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": "1795635154463577992",
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "released": true,
+      "unchanged": true
+    },
+    {
+      "after": {
+        "st_ctime_ns": "1795710884745391182",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": "1795710884745391182",
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": "1795710884745391182",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": "1795710884745391182",
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+      "released": true,
+      "unchanged": true
+    }
+  ],
+  "freeAfter": 4284039168,
+  "ownedAllocatedBeforeReceipt": 405504,
+  "readOnlyCustody": {
+    "files": 6,
+    "totalBytes": 17046,
+    "elapsedSeconds": 0.002317582999999998,
+    "children": 0,
+    "targetFileWrites": 0,
+    "metadataFieldsUnchanged": 9,
+    "reader": {
+      "gitBlob": "0c05296611b2072259abb0267d8081a6a4d3a8c5",
+      "bytes": 2256,
+      "sha256": "83e2e36a54427aa54351f18b201084d3fa1884eba9a26ee3b9703f9833948dde"
+    },
+    "originals": [
+      {
+        "bytes": 6896,
+        "gitBlob": "8b42cc4c5850670c479b1cdafe8ad2c50656e0e4",
+        "metadata": {
+          "st_ctime_ns": "1796011277094099714",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 90456503,
+          "st_mode": 33152,
+          "st_mtime_ns": "1796011277094099714",
+          "st_nlink": 1,
+          "st_size": 6896,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/receipt.json",
+        "relativePath": "receipt.json",
+        "sha256": "4cc769439b995e714a1690d77ef49b36862433ad3b5409a333dadafefc0b63ae"
+      },
+      {
+        "bytes": 1118,
+        "gitBlob": "d098e8a00465b56543ffeeacf33bbb5d557a37a8",
+        "metadata": {
+          "st_ctime_ns": "1796011276034874150",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 90456456,
+          "st_mode": 33152,
+          "st_mtime_ns": "1796011276034874150",
+          "st_nlink": 1,
+          "st_size": 1118,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/commands/release-native-environment-new5/original.log",
+        "relativePath": "commands/release-native-environment-new5/original.log",
+        "sha256": "88e79507912d33b83f2701d613d051073f909bfda9b05926ac2d9abd7b3410bb"
+      },
+      {
+        "bytes": 1765,
+        "gitBlob": "41efc659a76fac38d91151cc759fb67a0b261429",
+        "metadata": {
+          "st_ctime_ns": "1796011277087457271",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 90456501,
+          "st_mode": 33152,
+          "st_mtime_ns": "1796011277087237271",
+          "st_nlink": 1,
+          "st_size": 1765,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/commands/release-native-environment-new5/result.json",
+        "relativePath": "commands/release-native-environment-new5/result.json",
+        "sha256": "3d4aff2c5e4f917b15d50ae80c552633a8bdb29df21bcf4d760fee1d67baca3f"
+      },
+      {
+        "bytes": 1313,
+        "gitBlob": "f662b670b621a0ef92d1b046dd98bea97df7bf2c",
+        "metadata": {
+          "st_ctime_ns": "1796011277086042399",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 90456500,
+          "st_mode": 33152,
+          "st_mtime_ns": "1796011277085716483",
+          "st_nlink": 1,
+          "st_size": 1313,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/commands/release-native-environment-new5/process-exit.json",
+        "relativePath": "commands/release-native-environment-new5/process-exit.json",
+        "sha256": "b7976a780c0902e129c37016c6dad768a68be760b4a32e3bd9c55c3d5ac79b29"
+      },
+      {
+        "bytes": 2977,
+        "gitBlob": "eda8570be294eabc13e0b9ed029dc66342bf92db",
+        "metadata": {
+          "st_ctime_ns": "1796011275901555940",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 90456453,
+          "st_mode": 33152,
+          "st_mtime_ns": "1796011275901555940",
+          "st_nlink": 1,
+          "st_size": 2977,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/source-before.json",
+        "relativePath": "source-before.json",
+        "sha256": "2ebb99f9a432ff0258a786070cd61b6a1317e4c7dcdd7660cd01823fd0ddfce0"
+      },
+      {
+        "bytes": 2977,
+        "gitBlob": "eda8570be294eabc13e0b9ed029dc66342bf92db",
+        "metadata": {
+          "st_ctime_ns": "1796011277090925555",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 90456502,
+          "st_mode": 33152,
+          "st_mtime_ns": "1796011277090925555",
+          "st_nlink": 1,
+          "st_size": 2977,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1/source-after.json",
+        "relativePath": "source-after.json",
+        "sha256": "2ebb99f9a432ff0258a786070cd61b6a1317e4c7dcdd7660cd01823fd0ddfce0"
+      }
+    ]
+  },
+  "metadataNumericPolicy": "Derived nanosecond integer fields are exact decimal strings; original whole UTF-8 files and raw provider bodies remain unchanged.",
+  "localQualifierCorrections": [
+    {
+      "stage": "V8 derived metadata parse",
+      "status": "REFUSED_BEFORE_QUALIFICATION",
+      "reason": "Naive integer quoting matched an escaped body string; corrected to a quote-aware JSON token scanner. No source, original or host read changed."
+    },
+    {
+      "stage": "V8 exit/command equality",
+      "status": "REFUSED_BEFORE_QUALIFICATION",
+      "reason": "The original process-exit status is a separate status vocabulary from the final owner command result. Compare exact shared command fields and retain both literal statuses, rather than require status equality."
+    },
+    {
+      "stage": "V8 source table shape",
+      "reason": "Used the original nested identity record rather than assuming flat fields. No original source, receipt or host read changed."
+    }
+  ],
+  "archiveOrSigningOrAPIOrUploadOrProductAcceptanceClaimed": false,
+  "requestStillInactive": true,
+  "remainingReleaseGates": [
+    "Exact source/native/SDK/product acceptance",
+    "Owner final Bundle decision and production APS/Multicast-qualified profiles",
+    "Qualified capacity rather than the48GiB workload estimate",
+    "Per-target deployment/minimum-OS and native static-input proof recorded in e70efc2007d8d8f01dcff1ceb80e381a2602164b"
+  ]
+}

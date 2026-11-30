@@ -1,0 +1,131 @@
+{
+  "schema": "pinkha-owner-release-native-environment-handoff-v1",
+  "status": "INACTIVE_SOURCE_SUCCESSOR_FROZEN_ROOT_REVIEW_AND_NEW5_EXECUTION_PENDING",
+  "repository": "davidpovarsky/anytype-swift",
+  "index": {
+    "bytes": 4392,
+    "sha256": "fbf35863320e3270a4ab08fd6c687751ab0e56ec4e358e0ac33da9e2edbb70e9",
+    "gitBlob": "aad91b08a4690ec08e409392614f114e2ba51fd2"
+  },
+  "proposedSourceEntries": [
+    {
+      "path": "Tools/OwnerRelease/run_owner_release.py",
+      "mode": "100644",
+      "role": "runner",
+      "gitBlob": "2f23b1d0b9c01a8ca9cfc7ef06c2e491ac40c388",
+      "bytes": 41657,
+      "sha256": "9c29c611ed5861f856d80d0f5b9b7837b85324e1b447f7c86082f531a9f4a7c8"
+    },
+    {
+      "path": "Tools/OwnerRelease/request.inactive.json",
+      "mode": "100644",
+      "role": "request",
+      "gitBlob": "65b23db3f9919e38ba575bc2649456922d3fe981",
+      "bytes": 5470,
+      "sha256": "c5e314dec8fe2b57e2137e67c49fea94cb5927428ce4f71397b86edfc2f55d9d"
+    },
+    {
+      "path": "Tools/OwnerRelease/test_owner_release_environment.py",
+      "mode": "100644",
+      "role": "new-tests",
+      "gitBlob": "7fd03df0203b7b0065fe22830cd579be5e90bb80",
+      "bytes": 13535,
+      "sha256": "510e0982fa104183437fa25f9c720a6882fa13c2f83e90cb366a5b97b35f0621"
+    }
+  ],
+  "exactDelta": "11 runner splices + one request insertion + one new standalone5-test module. Whole original73bb, contracts and12-test module remain exact. Wrapper8 splices restore actual executedfb75 whole.",
+  "wholeSourceInverse": {
+    "role": "source-inverse",
+    "bytes": 121432,
+    "sha256": "65829079f9a8bb3da2ccc62e059a34f4b331fac0aa70525b67a751e74b21a238",
+    "gitBlob": "5287fb6969567b86a1b7a39f958eb435fc9cf10c"
+  },
+  "wholeWrapperInverse": {
+    "role": "wrapper-inverse",
+    "bytes": 386030,
+    "sha256": "db789875f7fffba053a20459831c85d38be7a5cd397079846425e83f33754418",
+    "gitBlob": "63d1a22b094672f3987077e290d29b22fcd1db2d"
+  },
+  "sourceProof": {
+    "role": "proof",
+    "bytes": 6603,
+    "sha256": "fbbb81d82284f4624e63df390c08d4d7b68f0a711d39650ce091b1b7d231b486",
+    "gitBlob": "ed6b4c75b3ff315352dfaf84f6d0b6c0bb8e3776"
+  },
+  "primarySourceCensus": {
+    "role": "source-census",
+    "bytes": 14677,
+    "sha256": "1cc51b20fe6e0ef3bac4d3acea03448aaa6b6d20ac25aac965809e9d56ac0395",
+    "gitBlob": "eb2bb540092ed307261b080bf378113909e0362f"
+  },
+  "focusedFixture": {
+    "wrapper": {
+      "role": "wrapper",
+      "gitBlob": "aaff9c9beb7243d3e1b972f7b593e4a7dd3f4f37",
+      "bytes": 190252,
+      "sha256": "a7b13909e8cd3ab081106b8c70017fefaac373958bcfeecf5f8b9d65f7ac89c1"
+    },
+    "plan": {
+      "role": "plan",
+      "gitBlob": "a9fb7d6f3fdd422a4b26f96abccc5aaf6d55a2bc",
+      "bytes": 3743,
+      "sha256": "c35d04d059a514153e7ae3e7da4fbfd7ab21b0349a0fd78bceb0cd580af05cd5"
+    },
+    "methods": [
+      "test_missing_or_different_request_pair_refuses_before_output_or_owner_import",
+      "test_bound_environment_excludes_credentials_and_acceptance_switches",
+      "test_original_resolve_settings_and_archive_routes_share_exact_bound_environment",
+      "test_unbound_or_mutated_xcode_environment_refuses_before_owner_run",
+      "test_native_inventory_must_use_original_manifest_lib_path"
+    ],
+    "newOnly": 5,
+    "actualAST": 2,
+    "inputFiles": 6,
+    "inputBytes": 172478,
+    "freshAdmission": 2298478592,
+    "liveFloor": 2147483648,
+    "reserve": 134217728,
+    "ownedCap": 16777216,
+    "conservativeOwned": 4194304,
+    "childSeconds": 60,
+    "phaseSeconds": 120,
+    "providerSeconds": 180,
+    "originalTwoLocks": true,
+    "invocations": 0,
+    "status": "NOT_RUN"
+  },
+  "priorAcceptance": {
+    "handoffGit": "fe19cbf993525362b5b70b12f89dbc36b0ff5352",
+    "actualNewOfflineMethods": 12,
+    "actualAST": 3,
+    "replayed": false,
+    "scope": "Original actual source-boundary acceptance remains immutable; it is not Release/archive/product acceptance and does not claim the new5."
+  },
+  "requiredBinding": {
+    "nativeBuildEnvironment": {
+      "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+      "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+    },
+    "fixedManifestNativeRoot": "Dependencies/Middleware/Lib.xcframework",
+    "distinction": "Selector is a token, not an artifact path. Whole physical native inventory and actual qualified source/product gates remain."
+  },
+  "currentSourceFacts": {
+    "primaryManifestCommit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+    "originalImportedSDK": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "localManifests": 28,
+    "importedManifests": 4,
+    "wholeBytes": 58127
+  },
+  "exclusions": {
+    "archiveExecuted": false,
+    "signingExecuted": false,
+    "profileMutation": false,
+    "appleAPIExecuted": false,
+    "compilerExecuted": false,
+    "workflowDispatch": false,
+    "refsChanged": false,
+    "oldAcceptanceReplayed": false
+  },
+  "remaining": "Release activation is still blocked by current product/source acceptance, separately reviewed current mounted-admission follower, final owner Bundle decision, Multicast-qualified installed main profile and genuine workload/capacity admission. Default48GiB is an unvalidated estimate; no floor was lowered.",
+  "parentOwns": "Root reviews, publishes and grants any single fixture invocation. Root alone activates Release/archive/export/ASC."
+}

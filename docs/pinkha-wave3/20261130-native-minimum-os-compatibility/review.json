@@ -1,0 +1,318 @@
+{
+  "schema": "pinkha-native-minimum-os-independent-review-v1",
+  "status": "SOURCE_AND_ORIGINAL_EVIDENCE_REVIEWED_COMPATIBILITY_GAPS_EXPLICIT",
+  "repository": "davidpovarsky/anytype-swift",
+  "basis": {
+    "sourceCommit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+    "project": {
+      "role": "current-project",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "ae11231a013b9769b0da697502342a6faac9eb4b",
+      "bytes": 164629,
+      "sha256": "7583d982d7f0fb141d354f4802b030339c13911fba628207984cf8a7347e9a33",
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84"
+    },
+    "nativeManifest": {
+      "role": "native-manifest",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "40bbd57bb9587c70c25914544069db426e2b517c",
+      "bytes": 890148,
+      "sha256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-manifest.json",
+      "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84"
+    },
+    "evidence": {
+      "path": "evidence-joins.json",
+      "mode": "100644",
+      "gitBlob": "e3578a838f1dbd57306edfe83e3f7ae87b3ef381",
+      "bytes": 49471,
+      "sha256": "f4209bf655ec9c52fb46b098dea6e277f7a7d6d0538758aa59565a7f563cfb59"
+    }
+  },
+  "mainFinding": "The actual device and simulator Go objects encode 18.4 and the original bind commands request 18.4. Current main Anytype source declares 27.0, so the retained warnings do not establish a main-App 17.0 compatibility failure. A real declared-package mismatch remains: ProtobufMessages declares 17.0 while linking the current 18.4 native library.",
+  "findings": [
+    {
+      "id": "NATIVE_18_4_BOTH_PLATFORMS",
+      "status": "CONFIRMED_ORIGINAL_BINARY_AND_COMMAND_EVIDENCE",
+      "detail": "Both original platform-specific bind commands completed successfully with -iosversion=18.4. Independently retained LC_BUILD_VERSION records in the actual device go.o (platform 2) and simulator go.o (platform 7) encode minOS 18.4.0, SDK 27.0.0. This is not an inference from a simulator warning.",
+      "refs": [
+        {
+          "role": "native-device-command",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "c81720a62c119ec7a2e2f8713488374743ee9582",
+          "bytes": 4015,
+          "sha256": "2dd726f6b4be48807a34ea86f579f137b99b56a9448fe9ee73d04b07b6dbee11"
+        },
+        {
+          "role": "native-simulator-command",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "88350ce822216c7f4b0f0c8290679ffa568373ba",
+          "bytes": 4043,
+          "sha256": "6ddfd3557db6643dc8a1f056315a3ea5e91e9f108e991ae006ac8948aa016794"
+        },
+        {
+          "role": "native-encoded-deployment",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "4be7660a8f354f73c69575d72eb2a81323689334",
+          "bytes": 3834,
+          "sha256": "180c4e2d8b0372b9a02480b30e6218e327176af2a430aa2a683ea45b8773c706"
+        },
+        {
+          "role": "native-framework-inventory",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "94f3c91cc4ada3e831bcdbdaa8f9a61c157f9b07",
+          "bytes": 2986,
+          "sha256": "c3886dc9839d2af27d802daa3d978cd45987f87676d3a1bee368b5346a39520c"
+        },
+        {
+          "role": "app-native-identity",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "d94cb9182cd034b74dc3af24a0d413664b339d9d",
+          "bytes": 4559,
+          "sha256": "89c3fb5bf1c622d107e279df35310ff1d4f09a369c31dedee1ab9125840bbfac"
+        }
+      ],
+      "limit": "At least the first Go object is 18.4 in each binary; a complete per-member maximum remains unqualified."
+    },
+    {
+      "id": "CURRENT_DECLARED_TARGETS",
+      "status": "CONFIRMED_SOURCE",
+      "detail": "All six main Anytype configurations and all six test configurations explicitly set 27.0. All six project defaults and all 18 extension configurations set 17.0. ProtobufMessages is 17.0; PinkhaAnyRuntime is 18.4; PinkhaAnyNative, PinkhaAnyUI, PinkhaAnyHanlin, PinkhaEngineHost and the four imported Hanlin package manifests are 27.0. This audit does not change these source declarations.",
+      "refs": [
+        {
+          "role": "current-project",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "ae11231a013b9769b0da697502342a6faac9eb4b",
+          "bytes": 164629,
+          "sha256": "7583d982d7f0fb141d354f4802b030339c13911fba628207984cf8a7347e9a33",
+          "path": "Anytype.xcodeproj/project.pbxproj",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84"
+        },
+        {
+          "repository": "davidpovarsky/anytype-swift",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+          "path": "Modules/PinkhaAnyHanlin/Package.swift",
+          "gitBlob": "820a95f9a40734f6f9bf3f8c10fe67b4dd14d56b",
+          "bytes": 4635,
+          "sha256": "f51304a92ce788e90587ebaa6e6ec5750aa5a78b48c84bbd43c9e744e888dd0b",
+          "environmentNames": [
+            "PINKHA_ANY_NATIVE_ARTIFACT"
+          ]
+        },
+        {
+          "repository": "davidpovarsky/anytype-swift",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+          "path": "Modules/PinkhaAnyNative/Package.swift",
+          "gitBlob": "3e986ee4a55d889992eb94dc087fdb26d1537787",
+          "bytes": 2344,
+          "sha256": "4092b25e24c927b26f0b364bb36e61b2e3cd137f73f9bb25f4e16c0aeacd38f6",
+          "environmentNames": [
+            "PINKHA_ANY_NATIVE_ARTIFACT"
+          ]
+        },
+        {
+          "repository": "davidpovarsky/anytype-swift",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+          "path": "Modules/PinkhaAnyRuntime/Package.swift",
+          "gitBlob": "123ab4e2f156cec417c47d0948d9a2d17fa7c98b",
+          "bytes": 5415,
+          "sha256": "e382900163fdd960f1e9c59df0ae5f4f336e5b049e0f608c540b741e57bc2bd5",
+          "environmentNames": [
+            "PINKHA_ANY_NATIVE_ARTIFACT",
+            "PINKHA_ANY_AUTHORIZED_READ_ACCEPTANCE"
+          ]
+        },
+        {
+          "repository": "davidpovarsky/anytype-swift",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+          "path": "Modules/PinkhaAnyUI/Package.swift",
+          "gitBlob": "cd0a5db5212bf907b65723a3e28c89eef822fb81",
+          "bytes": 2441,
+          "sha256": "2615c502ab6331cefd92f7d368b7e3a93c7a7176ad3ea6efb323f36d2ec89287",
+          "environmentNames": []
+        },
+        {
+          "repository": "davidpovarsky/anytype-swift",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+          "path": "Modules/PinkhaEngineHost/Package.swift",
+          "gitBlob": "3abede4c18c7e608fd630ef30c9bb0e57af2fa9b",
+          "bytes": 1249,
+          "sha256": "c2f33b0401d4f73f1e274ee74ef4b7a4bf806c4b8e1585d403ff5bfb6e09a477",
+          "environmentNames": [
+            "PINKHA_ANY_NATIVE_ARTIFACT"
+          ]
+        },
+        {
+          "repository": "davidpovarsky/anytype-swift",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+          "path": "Modules/ProtobufMessages/Package.swift",
+          "gitBlob": "b688ee88408f58af27ca2183646ebd160384fe46",
+          "bytes": 2513,
+          "sha256": "1cc18e497d8385c9f6a34c039aac3678b72963507f095567660a1fa51db64220",
+          "environmentNames": [
+            "PINKHA_ANY_NATIVE_ARTIFACT",
+            "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1",
+            "PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+            "PINKHA_NATIVE_T2_AUTHORIZED_READ_FIXTURE"
+          ]
+        }
+      ],
+      "limit": "No actual owner Release product or supported-device runtime result is claimed."
+    },
+    {
+      "id": "WARNING_SCOPE",
+      "status": "CONFIRMED_121_ORIGINAL_WARNINGS",
+      "detail": "The retained App3 qualification contains 121 distinct Lib member warnings, original log lines 33303–33423. They identify ProtobufMessages-product linking for iOS Simulator 17.0 against archive members 18.4. The first is go.o. The main App source target 27.0 is separate. Root and Apple's original causal review identifies the later PinkhaHanlinMessageView compiler diagnostic as the fatal App failure, so these warnings are not relabeled as that fatal cause.",
+      "refs": [
+        {
+          "role": "app-full-qualification",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "f45c09f7abbd0c1e2d1a035cf4c0e5cb5d9db82c",
+          "bytes": 141643,
+          "sha256": "6606fc5d6e40008afe268cb304de5e08cd89bb66581e72fe87f25c96b5848cc3"
+        },
+        {
+          "role": "app-causal",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "6ca1298706d072ff0600ab8d27b31ef834b6e1a6",
+          "bytes": 13351,
+          "sha256": "bf6b3706cbf78dacb7d292fe968807c6ad7fcad3fcd38572201f02a60c9d26d7"
+        }
+      ]
+    },
+    {
+      "id": "EXTENSION_DEPENDENCY_SCOPE",
+      "status": "SOURCE_LOCAL_CLOSURE_CONFIRMED",
+      "detail": "Notification's local closure is AnytypeCore/AppTarget/Loc/Logger/NotificationsCore/SecureService; Share's is AnytypeCore/AppTarget/DeepLinks/LayoutKit/Logger/SharedContentManager; Widget's is AppTarget/DeepLinks/Loc. The original PBX frameworks phases and these nine local manifests contain no ProtobufMessages/PinkhaAnyRuntime/Lib edge. Actual extension binary and remote dependency runtime compatibility remain to be checked during the real archive.",
+      "refs": [
+        {
+          "role": "current-project",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "ae11231a013b9769b0da697502342a6faac9eb4b",
+          "bytes": 164629,
+          "sha256": "7583d982d7f0fb141d354f4802b030339c13911fba628207984cf8a7347e9a33",
+          "path": "Anytype.xcodeproj/project.pbxproj",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84"
+        }
+      ],
+      "limit": "This closes the concrete local source route only, not a blanket all-dependency or runtime claim."
+    },
+    {
+      "id": "RELEASE_VERIFIER_GAP",
+      "status": "CONCRETE_INACTIVE_SOURCE_GAP",
+      "detail": "verify_bundle currently compares every discovered final Mach-O minimumOS with Anytype's main Info.MinimumOSVersion. bundle_identity/build_settings_check do not bind the four targets' declared minima. macho parses final signed Mach-O but returns no rows for ar inputs. Thus the current checker can establish final Mach-O compatibility with the main App's minimum, but cannot establish each extension's own declared 17.0 minimum or a linked static input's 17.0 compatibility. The same verify_bundle body is unchanged in the exact environment successor 2f23.",
+      "refs": [
+        {
+          "role": "inactive-release-runner-original",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "9041dc97a1874bb2008f732540c47a09770b568d",
+          "bytes": 39511,
+          "sha256": "be5e724c8f64b77f9ae45277e140620d8c79dcd886b98200ce4c1c49967b2c4e",
+          "path": "Tools/OwnerRelease/run_owner_release.py"
+        },
+        {
+          "role": "inactive-release-environment-successor",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "2f23b1d0b9c01a8ca9cfc7ef06c2e491ac40c388",
+          "bytes": 41657,
+          "sha256": "9c29c611ed5861f856d80d0f5b9b7837b85324e1b447f7c86082f531a9f4a7c8",
+          "path": "Tools/OwnerRelease/run_owner_release.py"
+        },
+        {
+          "role": "inactive-release-contracts",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "ecc00eb7048a367682e5adf2fb934499e6e5cb4a",
+          "bytes": 32840,
+          "sha256": "790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734"
+        }
+      ],
+      "methods": [
+        "verify_bundle",
+        "bundle_identity",
+        "build_settings_check",
+        "macho",
+        "code_inventory"
+      ],
+      "limit": "No archive has been run through this inactive checker."
+    },
+    {
+      "id": "IDENTITY_PROPAGATION",
+      "status": "CONFIRMED_SOURCE",
+      "detail": "run_current_native.py reads -iosversion from the exact full source manifest, retains tags/packages/capabilities, then repacks the original platform-specific Tantivy archive. runtime_identity.py incorporates the whole manifest SHA into linker version identities and the Swift profile. The producer's generated Swift entry is typechecked for 27.0. Changing a native deployment target therefore requires a new honest manifest/runtime identity and genuinely rebuilt affected native objects; the existing 49d product cannot be relabeled as 17.0.",
+      "refs": [
+        {
+          "role": "native-producer",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "359f9afd0ccc925d855df26a92cf47fda2babbb2",
+          "bytes": 32456,
+          "sha256": "65ad6f5fbe5bdad44c8025062ce5cf687c30426675a988662ae7f2c2cf4230d4",
+          "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/run_current_native.py",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84"
+        },
+        {
+          "role": "runtime-identity",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "240088b3db41016fde1b305168afcec3abd068da",
+          "bytes": 10849,
+          "sha256": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48",
+          "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/runtime_identity.py",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84"
+        },
+        {
+          "role": "native-assembler",
+          "repository": "davidpovarsky/anytype-swift",
+          "gitBlob": "0e1130a9d90a73ebd0e72be37d05f3f89cb6a7d2",
+          "bytes": 16477,
+          "sha256": "76181160641ee53fcf69ffe5167da438a27e9348aea85418fadb0dabd1f92956",
+          "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/assemble_current_native.py",
+          "commit": "9defae612c368a89aa33aaf91739942ac1ac2f84"
+        }
+      ]
+    }
+  ],
+  "smallestPreservingProposal": {
+    "status": "RECOMMENDATION_ONLY_NO_SOURCE_OR_RUNTIME_CHANGE",
+    "immediateReleaseControl": [
+      "Bind a four-target deployment map to exact qualified project/build settings and verify each resulting bundle's MinimumOSVersion and executable load commands against its own declared value. Preserve current 27/17 values, capabilities and profile gates.",
+      "For embedded/shared frameworks, use the actual linked consumer graph and each consumer's required minimum; do not infer consumer ownership solely from a filesystem prefix.",
+      "Retain native ar-input deployment evidence independently of final Mach-O checks. Before claiming17.0 compatibility, require a complete original object-level deployment census and genuine current build/runtime evidence at the intended minimum."
+    ],
+    "if17NativeCompatibilityIsRequired": [
+      "Keep existing 17.0 declarations and all features. Prepare a source-visible original native manifest/producer follower for 17.0 only after verifying toolchain/source support, and use the original build route for every affected Go, C, C++ and Tantivy object. Reuse an input only if its exact encoded deployment is already compatible.",
+      "Regenerate the honest whole manifest/runtime identity/Swift profile and require actual device and simulator outputs with complete per-object platform/minOS evidence. No binary load-command edits, warning suppression, metadata-only relabel or OS-support increase.",
+      "Do not conflate this product-support decision with the separately diagnosed App3 compiler error or rerun already accepted unrelated cohorts."
+    ]
+  },
+  "unresolved": [
+    "Exact supported minimum intended for the complete current App should be stated against its real 27.0 main source and higher package dependencies, rather than inferred from project defaults 17.0.",
+    "The full maximum minOS of every static archive member, including the original repacked Tantivy objects, is not proved by the existing first-go.o prefix receipt.",
+    "Current owner Release build settings, final binaries, extension/framework consumer closure and real older-OS runtime acceptance are still unexecuted."
+  ],
+  "actions": {
+    "hostCalls": 0,
+    "artifactDownloads": 0,
+    "children": 0,
+    "compilers": 0,
+    "runtimeTests": 0,
+    "shippingSourceEdits": 0,
+    "refMutations": 0,
+    "cleanup": 0,
+    "loweredFloors": 0
+  },
+  "mechanicalProof": {
+    "wholePrimarySourceRows": 22,
+    "wholeManifestRows": 32,
+    "wholeBytes": 1567707,
+    "binaryChains": 2,
+    "eachCommandPassAndGroupClosed": true,
+    "actualDeviceAndSimulatorGoMinOS": "18.4.0",
+    "releaseVerifyBundleUnchangedAcrossEnvironmentSuccessor": true,
+    "warningCount": 121,
+    "artifactDownloads": 0,
+    "hostCalls": 0,
+    "subprocesses": 0,
+    "sourceMutations": 0,
+    "refMutations": 0
+  }
+}

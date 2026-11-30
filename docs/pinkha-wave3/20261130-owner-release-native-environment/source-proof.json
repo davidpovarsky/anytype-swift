@@ -1,0 +1,144 @@
+{
+  "schema": "pinkha-owner-release-native-environment-source-proof-v1",
+  "status": "SOURCE_AND_WHOLE_INVERSES_VERIFIED_NEW_EXECUTION_NOT_RUN",
+  "discoveredDefect": {
+    "oldRunner": {
+      "bytes": 39511,
+      "sha256": "be5e724c8f64b77f9ae45277e140620d8c79dcd886b98200ce4c1c49967b2c4e",
+      "gitBlob": "9041dc97a1874bb2008f732540c47a09770b568d"
+    },
+    "oldRequest": {
+      "bytes": 5331,
+      "sha256": "794eb5703982141095af81e90d45dc24a72c60700057ca71abf27a1e13604066",
+      "gitBlob": "e42edb77709c5601689a1d371f2c31dddebfb637"
+    },
+    "explanation": "The original owner inherits environment. The old Release request does not bind native selectors and showBuildSettings removes them. The current runtime manifest then selects a different native package graph. No actual Release was run."
+  },
+  "sourceCensus": {
+    "bytes": 14677,
+    "sha256": "1cc51b20fe6e0ef3bac4d3acea03448aaa6b6d20ac25aac965809e9d56ac0395",
+    "gitBlob": "eb2bb540092ed307261b080bf378113909e0362f"
+  },
+  "correctedSource": {
+    "runner": {
+      "bytes": 41657,
+      "sha256": "9c29c611ed5861f856d80d0f5b9b7837b85324e1b447f7c86082f531a9f4a7c8",
+      "gitBlob": "2f23b1d0b9c01a8ca9cfc7ef06c2e491ac40c388"
+    },
+    "request": {
+      "bytes": 5470,
+      "sha256": "c5e314dec8fe2b57e2137e67c49fea94cb5927428ce4f71397b86edfc2f55d9d",
+      "gitBlob": "65b23db3f9919e38ba575bc2649456922d3fe981"
+    },
+    "newTests": {
+      "bytes": 13535,
+      "sha256": "510e0982fa104183437fa25f9c720a6882fa13c2f83e90cb366a5b97b35f0621",
+      "gitBlob": "7fd03df0203b7b0065fe22830cd579be5e90bb80"
+    }
+  },
+  "splices": {
+    "runner": 11,
+    "request": 1,
+    "newWholeTestFile": 1,
+    "wholeSourceInverse": {
+      "bytes": 121432,
+      "sha256": "65829079f9a8bb3da2ccc62e059a34f4b331fac0aa70525b67a751e74b21a238",
+      "gitBlob": "5287fb6969567b86a1b7a39f958eb435fc9cf10c"
+    },
+    "wrapper": 8,
+    "wholeWrapperInverse": {
+      "bytes": 386030,
+      "sha256": "db789875f7fffba053a20459831c85d38be7a5cd397079846425e83f33754418",
+      "gitBlob": "63d1a22b094672f3987077e290d29b22fcd1db2d"
+    }
+  },
+  "declarations": {
+    "unchanged": [
+      "require",
+      "module",
+      "write",
+      "metadata",
+      "Budget",
+      "closure",
+      "source_snapshot",
+      "preflight",
+      "archive_command",
+      "verify_bundle",
+      "qualify_prior",
+      "asc_command",
+      "run_phase"
+    ],
+    "changed": [
+      "Execution",
+      "source_input_maps",
+      "admission",
+      "build_settings",
+      "binding",
+      "main"
+    ],
+    "added": [
+      "bound_native_environment"
+    ]
+  },
+  "gates": [
+    "The ready-false request still refuses before outputs, owner import, locks or children.",
+    "For a future activated request both exact shipping selectors must be present, with no extra request environment keys; no ambient fallback.",
+    "Original73bb bytes remain whole. Only its Commands.environment instance is narrowed to the pre-existing basic settings keys plus the two bound selectors.",
+    "Every Xcode child checks the complete allowed environment key set and both exact values before original Owner.run; its command row records only the two nonsecret native values.",
+    "The original resolve, showBuildSettings and archive command construction remains unchanged.",
+    "showBuildSettings retains both bound values while retaining its original environment restoration and secret filtering.",
+    "The native inventory root is the same physical Dependencies/Middleware/Lib.xcframework used by the real ProtobufMessages manifest.",
+    "The exact values participate in Root source qualification, admission evidence and prior-phase binding.",
+    "All original source/native/SDK/Main56/profile/certificate/entitlement/Multicast/production-APS/identity/version/signature/IPA checks remain.",
+    "No fixture values, compiler definitions, source modules, original package manifests or live signing settings are changed."
+  ],
+  "previousAcceptance": {
+    "handoffGit": "fe19cbf993525362b5b70b12f89dbc36b0ff5352",
+    "originalRunnerGit": "9041dc97a1874bb2008f732540c47a09770b568d",
+    "originalContractsGit": "ecc00eb7048a367682e5adf2fb934499e6e5cb4a",
+    "originalTwelveTestModuleGit": "a2e141f61f2faf97dffaa7ecbb0fc92cf67c7b3a",
+    "actualTwelveMethodsPassed": true,
+    "replayed": false,
+    "exactScope": "Actual prior12/3AST originals remain immutable. This source successor does not inherit unexecuted new5 or new2AST credit."
+  },
+  "proposedExecution": {
+    "plan": {
+      "bytes": 3743,
+      "sha256": "c35d04d059a514153e7ae3e7da4fbfd7ab21b0349a0fd78bceb0cd580af05cd5",
+      "gitBlob": "a9fb7d6f3fdd422a4b26f96abccc5aaf6d55a2bc"
+    },
+    "wrapper": {
+      "bytes": 190252,
+      "sha256": "a7b13909e8cd3ab081106b8c70017fefaac373958bcfeecf5f8b9d65f7ac89c1",
+      "gitBlob": "aaff9c9beb7243d3e1b972f7b593e4a7dd3f4f37"
+    },
+    "explicitNewMethods": [
+      "test_missing_or_different_request_pair_refuses_before_output_or_owner_import",
+      "test_bound_environment_excludes_credentials_and_acceptance_switches",
+      "test_original_resolve_settings_and_archive_routes_share_exact_bound_environment",
+      "test_unbound_or_mutated_xcode_environment_refuses_before_owner_run",
+      "test_native_inventory_must_use_original_manifest_lib_path"
+    ],
+    "actualAST": 2,
+    "previousMethodsReplayed": 0,
+    "status": "NOT_RUN",
+    "compilerActions": 0,
+    "archiveActions": 0,
+    "signingActions": 0,
+    "appleAPIActions": 0,
+    "networkChildren": 0
+  },
+  "remainingActivationGates": [
+    "Root source review and a single explicit source-fixture invocation grant.",
+    "Latest mounted current-product admission5c7 and ready-false contractea86 require their own review and a separate explicit Release admission constant/request follower; olda3 remains honestly pinned in this environment-only successor.",
+    "Actual current App/companion product and all requested source acceptance must be qualified; source references remain null.",
+    "Final owner Bundle decision and installed Multicast-qualified main profile remain missing.",
+    "The Release48GiB owned allowance is an estimate, not validated capacity; latest observed7,827,988,480B fails53,821,308,928B admission.",
+    "No archive/sign/profile/API/upload execution is authorized by this packet."
+  ],
+  "protected19Erratum": {
+    "originalAssertionGit": "eeae99e8a4db4c4456a0ae9679c29e41e989310c",
+    "actualReviewGit": "92a90df110b1d2d78dab0177ef2be979bc3bc35d",
+    "correction": "PBX is absent from original protected19. No protected-file waiver is authored or required."
+  }
+}

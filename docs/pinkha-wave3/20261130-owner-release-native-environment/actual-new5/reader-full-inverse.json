@@ -1,0 +1,35 @@
+{
+  "schema": "pinkha-three-data-only-reader-splices-v1",
+  "before": {
+    "gitBlob": "404755e078d1d16f9740cbfb0522ca128da230ef",
+    "bytes": 2214,
+    "sha256": "214e374da50f06dac027817abb19623acf831f64f4c4a13570be5c11f13f3b0d"
+  },
+  "after": {
+    "gitBlob": "0c05296611b2072259abb0267d8081a6a4d3a8c5",
+    "bytes": 2256,
+    "sha256": "83e2e36a54427aa54351f18b201084d3fa1884eba9a26ee3b9703f9833948dde"
+  },
+  "splices": [
+    {
+      "before": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1",
+      "after": "/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1"
+    },
+    {
+      "before": "ITEMS=[\n (\"receipt.json\",\"dd1bdb1186fce1e9c31f7927548893dde6fb620fa0f29948e8532b3ef8dc0db1\",7209),\n (\"commands/release-boundary-new12/original.log\",\"b14904d253bfdb0eba98d8097090be64c7d6b6e13b1b1295d036038a114fee54\",2311),\n (\"commands/release-boundary-new12/result.json\",None,None),\n (\"commands/release-boundary-new12/process-exit.json\",\"69aca1de0887e17adf2cfd4dbacefe16e522d24b4ab040bb94b7025c3edc3f07\",699),\n (\"source-before.json\",\"e6fab97db985af8fad960975575fecc2fd1ad2a8c2c725ed57687d8ada69a5f5\",2471),\n (\"source-after.json\",\"e6fab97db985af8fad960975575fecc2fd1ad2a8c2c725ed57687d8ada69a5f5\",2471)\n]",
+      "after": "ITEMS=[\n (\"receipt.json\",\"4cc769439b995e714a1690d77ef49b36862433ad3b5409a333dadafefc0b63ae\",6896),\n (\"commands/release-native-environment-new5/original.log\",\"88e79507912d33b83f2701d613d051073f909bfda9b05926ac2d9abd7b3410bb\",1118),\n (\"commands/release-native-environment-new5/result.json\",None,None),\n (\"commands/release-native-environment-new5/process-exit.json\",\"b7976a780c0902e129c37016c6dad768a68be760b4a32e3bd9c55c3d5ac79b29\",1313),\n (\"source-before.json\",\"2ebb99f9a432ff0258a786070cd61b6a1317e4c7dcdd7660cd01823fd0ddfce0\",2977),\n (\"source-after.json\",\"2ebb99f9a432ff0258a786070cd61b6a1317e4c7dcdd7660cd01823fd0ddfce0\",2977)\n]"
+    },
+    {
+      "before": "pinkha-owner-release-offline12-original-six-read-v1",
+      "after": "pinkha-owner-release-environment5-original-six-read-v1"
+    }
+  ],
+  "wholeBefore": "import os, pathlib, stat, hashlib, json, time, signal\nROOT=pathlib.Path(\"/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1\")\nITEMS=[\n (\"receipt.json\",\"dd1bdb1186fce1e9c31f7927548893dde6fb620fa0f29948e8532b3ef8dc0db1\",7209),\n (\"commands/release-boundary-new12/original.log\",\"b14904d253bfdb0eba98d8097090be64c7d6b6e13b1b1295d036038a114fee54\",2311),\n (\"commands/release-boundary-new12/result.json\",None,None),\n (\"commands/release-boundary-new12/process-exit.json\",\"69aca1de0887e17adf2cfd4dbacefe16e522d24b4ab040bb94b7025c3edc3f07\",699),\n (\"source-before.json\",\"e6fab97db985af8fad960975575fecc2fd1ad2a8c2c725ed57687d8ada69a5f5\",2471),\n (\"source-after.json\",\"e6fab97db985af8fad960975575fecc2fd1ad2a8c2c725ed57687d8ada69a5f5\",2471)\n]\nFIELDS=(\"st_dev\",\"st_ino\",\"st_mode\",\"st_uid\",\"st_gid\",\"st_nlink\",\"st_size\",\"st_mtime_ns\",\"st_ctime_ns\")\nSTART=time.monotonic()\nsignal.alarm(20)\nrows=[];total=0\nfor name,expected,size in ITEMS:\n p=ROOT/name\n assert p.is_absolute() and p.resolve(strict=True)==p\n fd=os.open(p,os.O_RDONLY|getattr(os,\"O_NOFOLLOW\",0))\n try:\n  a=os.fstat(fd)\n  assert stat.S_ISREG(a.st_mode) and a.st_uid==501 and a.st_gid==20 and a.st_nlink==1\n  assert 0<=a.st_size<=65536 and total+a.st_size<=65536\n  data=b\"\"\n  while len(data)<a.st_size:\n   assert time.monotonic()-START<20\n   chunk=os.read(fd,min(8192,a.st_size-len(data)))\n   assert chunk\n   data+=chunk\n  assert not os.read(fd,1)\n  b=os.fstat(fd);c=p.lstat()\n  assert all(getattr(a,k)==getattr(b,k)==getattr(c,k) for k in FIELDS)\n finally: os.close(fd)\n digest=hashlib.sha256(data).hexdigest()\n assert expected is None or digest==expected\n assert size is None or len(data)==size\n total+=len(data)\n rows.append({\"path\":str(p),\"relativePath\":name,\"bytes\":len(data),\"sha256\":digest,\n  \"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\n  \"metadata\":{k:getattr(a,k) for k in FIELDS},\"body_utf8\":data.decode(\"utf-8\")})\nassert len(rows)==6\nsignal.alarm(0)\nprint(json.dumps({\"schema\":\"pinkha-owner-release-offline12-original-six-read-v1\",\n \"status\":\"PASS_WHOLE_ORIGINALS_READ_ONLY\",\"files\":rows,\"totalBytes\":total,\n \"elapsedSeconds\":time.monotonic()-START,\"children\":0,\"fileWrites\":0},sort_keys=True),flush=True)\n",
+  "wholeAfter": "import os, pathlib, stat, hashlib, json, time, signal\nROOT=pathlib.Path(\"/Users/m1/builds/pinkha-owner-release-native-environment-fixtures-20261130-1\")\nITEMS=[\n (\"receipt.json\",\"4cc769439b995e714a1690d77ef49b36862433ad3b5409a333dadafefc0b63ae\",6896),\n (\"commands/release-native-environment-new5/original.log\",\"88e79507912d33b83f2701d613d051073f909bfda9b05926ac2d9abd7b3410bb\",1118),\n (\"commands/release-native-environment-new5/result.json\",None,None),\n (\"commands/release-native-environment-new5/process-exit.json\",\"b7976a780c0902e129c37016c6dad768a68be760b4a32e3bd9c55c3d5ac79b29\",1313),\n (\"source-before.json\",\"2ebb99f9a432ff0258a786070cd61b6a1317e4c7dcdd7660cd01823fd0ddfce0\",2977),\n (\"source-after.json\",\"2ebb99f9a432ff0258a786070cd61b6a1317e4c7dcdd7660cd01823fd0ddfce0\",2977)\n]\nFIELDS=(\"st_dev\",\"st_ino\",\"st_mode\",\"st_uid\",\"st_gid\",\"st_nlink\",\"st_size\",\"st_mtime_ns\",\"st_ctime_ns\")\nSTART=time.monotonic()\nsignal.alarm(20)\nrows=[];total=0\nfor name,expected,size in ITEMS:\n p=ROOT/name\n assert p.is_absolute() and p.resolve(strict=True)==p\n fd=os.open(p,os.O_RDONLY|getattr(os,\"O_NOFOLLOW\",0))\n try:\n  a=os.fstat(fd)\n  assert stat.S_ISREG(a.st_mode) and a.st_uid==501 and a.st_gid==20 and a.st_nlink==1\n  assert 0<=a.st_size<=65536 and total+a.st_size<=65536\n  data=b\"\"\n  while len(data)<a.st_size:\n   assert time.monotonic()-START<20\n   chunk=os.read(fd,min(8192,a.st_size-len(data)))\n   assert chunk\n   data+=chunk\n  assert not os.read(fd,1)\n  b=os.fstat(fd);c=p.lstat()\n  assert all(getattr(a,k)==getattr(b,k)==getattr(c,k) for k in FIELDS)\n finally: os.close(fd)\n digest=hashlib.sha256(data).hexdigest()\n assert expected is None or digest==expected\n assert size is None or len(data)==size\n total+=len(data)\n rows.append({\"path\":str(p),\"relativePath\":name,\"bytes\":len(data),\"sha256\":digest,\n  \"gitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\n  \"metadata\":{k:getattr(a,k) for k in FIELDS},\"body_utf8\":data.decode(\"utf-8\")})\nassert len(rows)==6\nsignal.alarm(0)\nprint(json.dumps({\"schema\":\"pinkha-owner-release-environment5-original-six-read-v1\",\n \"status\":\"PASS_WHOLE_ORIGINALS_READ_ONLY\",\"files\":rows,\"totalBytes\":total,\n \"elapsedSeconds\":time.monotonic()-START,\"children\":0,\"fileWrites\":0},sort_keys=True),flush=True)\n",
+  "wholeForwardReversePass": true,
+  "unchangedLimits": {
+    "seconds": 20,
+    "aggregateBytes": 65536,
+    "children": 0
+  }
+}

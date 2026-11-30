@@ -1,0 +1,68 @@
+{
+  "schema": "pinkha-native-minimum-os-audit-handoff-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "status": "READ_ONLY_AUDIT_CLOSED_WITH_EXPLICIT_COMPATIBILITY_GAPS",
+  "sourceCommit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+  "sourceManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+  "index": {
+    "path": "source-index.json",
+    "mode": "100644",
+    "gitBlob": "aabf451eee985c14c4bdfd0dc7761b83fcd04572",
+    "bytes": 871,
+    "sha256": "2fb99d1de005e234870f697be0db4e1bd8950cd9bbbfab34ef5422015d07531e"
+  },
+  "review": {
+    "path": "review.json",
+    "mode": "100644",
+    "gitBlob": "85d1ca5bd7c874564e4c3dde10fa7a2e7feda025",
+    "bytes": 17013,
+    "sha256": "b0342d7426145009cf37be8af39b721bc55d66031bdd18683d33d09fd0d0a251"
+  },
+  "evidence": {
+    "path": "evidence-joins.json",
+    "mode": "100644",
+    "gitBlob": "e3578a838f1dbd57306edfe83e3f7ae87b3ef381",
+    "bytes": 49471,
+    "sha256": "f4209bf655ec9c52fb46b098dea6e277f7a7d6d0538758aa59565a7f563cfb59"
+  },
+  "headline": "Both original device and simulator go.o encode 18.4. Current main App source is 27.0; ProtobufMessages 17.0 is the warning-producing declared contract.",
+  "conclusion": [
+    "Original device/simulator commands, complete binary identities and retained independent Mach-O prefixes join exactly; 18.4 is not inferred from a simulator warning.",
+    "All 36 current PBX deployment configurations and 32 package manifests are included. Main 27.0 is distinct from project/extension 17.0 and the ProtobufMessages 17.0 declaration.",
+    "Current extension PBX and all reachable local manifests do not link ProtobufMessages/Lib. This is scoped source closure, not an actual extension-runtime claim.",
+    "The inactive Release verifier needs per-target minimum binding and separate static-input deployment proof before lower-minimum compatibility can be claimed.",
+    "No OS requirement is raised. If 17.0 native compatibility is required, only genuine original target 17.0 builds of all affected objects plus honest runtime identity/profile followers can establish it."
+  ],
+  "remaining": [
+    "Maximum minOS across all original static archive members",
+    "Actual owner Release build settings and per-target executable/framework compatibility",
+    "Real runtime acceptance at each intended supported minimum"
+  ],
+  "noAction": {
+    "hostCalls": 0,
+    "artifactDownloads": 0,
+    "children": 0,
+    "shippingSourceEdits": 0,
+    "refMutations": 0,
+    "builds": 0,
+    "tests": 0,
+    "signing": 0,
+    "cleanup": 0
+  },
+  "exactSourceVerification": {
+    "wholePrimarySourceRows": 22,
+    "wholeManifestRows": 32,
+    "wholeBytes": 1567707,
+    "binaryChains": 2,
+    "eachCommandPassAndGroupClosed": true,
+    "actualDeviceAndSimulatorGoMinOS": "18.4.0",
+    "releaseVerifyBundleUnchangedAcrossEnvironmentSuccessor": true,
+    "warningCount": 121,
+    "artifactDownloads": 0,
+    "hostCalls": 0,
+    "subprocesses": 0,
+    "sourceMutations": 0,
+    "refMutations": 0
+  },
+  "parentOwns": "Root owns any subsequent source proposal adoption, native rebuild, archive, activation and final ref."
+}
