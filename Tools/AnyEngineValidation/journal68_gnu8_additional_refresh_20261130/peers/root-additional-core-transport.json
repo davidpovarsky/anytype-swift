@@ -1,0 +1,296 @@
+{
+  "schema": "pinkha-root-gnu-additional13-core-capsule-transport-source-peer-v1",
+  "status": "RECEIVED_SOURCE_DATA_AND_BOUNDED_TRANSPORT_VERIFIED_NOT_RUNTIME_GRANT",
+  "reviewer": "Root",
+  "reviewUTC": "2026-11-30 01:30:34 UTC",
+  "contract": {
+    "gitBlob": "c2a776e2cf4a23b56747e0cf97d83cb37a79b201",
+    "bytes": 22570,
+    "sha256": "ec8ee9becf26c8925859a4972021dca02ed8853dd153e50c9720bce72a1369e1"
+  },
+  "subjects": {
+    "capacityOnlySixControlPayload": {
+      "bytes": 890682,
+      "gitBlob": "b4e17c4f56cd1286bfacf2d0484b5eddf55d7e24",
+      "sha256": "ba99ae5a3ba17c921543e44ff021a08e957a3721c41e683ba6982149b0686675"
+    },
+    "capsule": {
+      "bytes": 152191,
+      "gitBlob": "4d10ca447cd11da9a78801a406de9db1c8621ac8",
+      "sha256": "059d91ff44566a29512915bb4305905475a544d4bbda8a033424b8626bad062e"
+    },
+    "completeCoreInverse": {
+      "bytes": 83433,
+      "gitBlob": "c87849dd98232dc4a4e06f0ed0f26ef7fdedf91f",
+      "sha256": "1d78cb747051492a6f75f0c957573c19a12870ec401d2396ec885f9ff68bd84c"
+    },
+    "completeTransportInverse": {
+      "bytes": 950829,
+      "gitBlob": "c62c8ab00130ade72b45539a66ff169c6e067591",
+      "sha256": "8154b92b434dc3391175d3c7944c0dc79c2c644d5899f91218e2cfb9eaf34334"
+    },
+    "core": {
+      "bytes": 148730,
+      "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+      "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+    },
+    "newPureBlock": {
+      "bytes": 27628,
+      "gitBlob": "e7860f88e072f50230e562fc18d3fc4f6daedab6",
+      "sha256": "4903df8b21949c158a77c162dfcd9a397c4b037bb332ee600241ed717f89ea2b"
+    },
+    "projectionArtifact": {
+      "bytes": 65791,
+      "gitBlob": "07a7eea0b0912bbf87a1f54c8707f44ce1675359",
+      "sha256": "51b17bbb803e97f83e20871c6b73a342fd09ecc171d6e74f9d732fcb01d3f7e4"
+    },
+    "unboundInstallerTransportTemplate": {
+      "bytes": 23548,
+      "gitBlob": "e6397e1ce8710fc15a14f3c3b08519f4bad7231b",
+      "sha256": "817612134ebaa92ed29f37ff6f7034bdfe3734935d970992aa83ef72e5bdecf6"
+    }
+  },
+  "independentCoreSourceAndData": {
+    "rules": [
+      {
+        "label": "insert distinct additional-refresh constants and two pure definitions",
+        "occurrences": 1,
+        "beforeSHA256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34",
+        "afterSHA256": "064c3b79105be344d60a9196bbae40579581d32d3ec8cdb7aa6eeab2c51296a8"
+      },
+      {
+        "label": "Inputs.__init__ adds separate additional-refresh state",
+        "occurrences": 1,
+        "beforeSHA256": "064c3b79105be344d60a9196bbae40579581d32d3ec8cdb7aa6eeab2c51296a8",
+        "afterSHA256": "06d9d57396539fd34a17afb60c34734a7804eab759bbc870eb168469df44429c"
+      },
+      {
+        "label": "Inputs.restore_retained_prefix preserves prior history and charges new refresh",
+        "occurrences": 1,
+        "beforeSHA256": "06d9d57396539fd34a17afb60c34734a7804eab759bbc870eb168469df44429c",
+        "afterSHA256": "3f598a603068a1b89890a4d26b5b0e547b20bcdff23c993ac02bafd74427dcc9"
+      },
+      {
+        "label": "Inputs.summary explicit v6 additional fields and cumulative accounting",
+        "occurrences": 1,
+        "beforeSHA256": "3f598a603068a1b89890a4d26b5b0e547b20bcdff23c993ac02bafd74427dcc9",
+        "afterSHA256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+      }
+    ],
+    "wholeForwardReverse": true,
+    "oldPriorGzipWholeExact": true,
+    "oldPriorRawWholeExact": true,
+    "allSixOriginalMembersWholePins": true,
+    "canonicalCapsuleExact": true,
+    "originalLedgerSHA256": "c1b754bed2df0febcbe3710fd677809966b9cc5d141fe9a15b33988a51f9d7db",
+    "priorTransitionSHA256": "5ba54fc06287a5bb40a19cad01597d2dd2d1a1f64afc944a418035af68a49fb2",
+    "priorRefreshSHA256": "1c53c44ac9d0fce241c3dec49e44244bef4e8a312fb59d8ee33375171a17744a",
+    "newProjectionSHA256": "d347ce6e7d5642fda418acaeb1fa59afaa8288b9fd55bb797d9e22cb553928f2",
+    "completeNewProjectionFileExact": true,
+    "counts": {
+      "files": 50,
+      "namespaces": 23,
+      "symlinks": 16,
+      "logicalAliases": 77
+    },
+    "completeDefinitions": {
+      "unchanged": 40,
+      "added": [
+        "additional_refresh_prior_bytes",
+        "qualify_additional_refresh"
+      ],
+      "changed": [
+        "Inputs.__init__",
+        "Inputs.restore_retained_prefix",
+        "Inputs.summary"
+      ],
+      "wholePinnedRangesExact": true
+    },
+    "newActualContentJoins": {
+      "files": 9,
+      "links": 4,
+      "fileBytes": 39813936,
+      "targetBytes": 50,
+      "nineAncestors": 9,
+      "allBeforeOpenedNamedAfterCurrent11Exact": true,
+      "allHashesAndTargetsOriginalExact": true
+    },
+    "historicalCharges": {
+      "original": 62996828,
+      "transition": 50828,
+      "priorRefresh": 3691973,
+      "additional": 39813986,
+      "total": 106553615,
+      "unchangedCap": 234881024,
+      "remaining": 128327409
+    }
+  },
+  "independentTransport": {
+    "completeRules": [
+      {
+        "label": "explicit unbound template title",
+        "occurrences": 1,
+        "beforeSHA256": "0c01b37c197733f8035602f14f4e606ad8cb37a96b8f1c4639074d94410fda0b",
+        "afterSHA256": "e1a74e262cd18ac66533c0748d7d3d331e9096f4e3d657785dcd163df33997f5"
+      },
+      {
+        "label": "unbound complete payload literal",
+        "occurrences": 1,
+        "beforeSHA256": "e1a74e262cd18ac66533c0748d7d3d331e9096f4e3d657785dcd163df33997f5",
+        "afterSHA256": "b4caf45deffd7bb72ea70402835ca6139650aee68d74bf041c2333810ee9cdca"
+      },
+      {
+        "label": "unbound payload hash and exact logical byte total",
+        "occurrences": 1,
+        "beforeSHA256": "b4caf45deffd7bb72ea70402835ca6139650aee68d74bf041c2333810ee9cdca",
+        "afterSHA256": "d380e8d7aef8321d397a5792433aa5d24092f753c31969b8faa828d744d2b89d"
+      },
+      {
+        "label": "unbound preparation path",
+        "occurrences": 1,
+        "beforeSHA256": "d380e8d7aef8321d397a5792433aa5d24092f753c31969b8faa828d744d2b89d",
+        "afterSHA256": "9a2898b73294d2cbf6111ed3628f03ab508fdb2cdcec464e2f4830baa67b9bdc"
+      },
+      {
+        "label": "unbound runtime output path",
+        "occurrences": 1,
+        "beforeSHA256": "9a2898b73294d2cbf6111ed3628f03ab508fdb2cdcec464e2f4830baa67b9bdc",
+        "afterSHA256": "8ac4de0c7e44f5e4b301cecd539cc4f54bbae9065be3d49ae604a7b1079bbdf1"
+      },
+      {
+        "label": "refuse unbound template before target paths or source reads",
+        "occurrences": 1,
+        "beforeSHA256": "8ac4de0c7e44f5e4b301cecd539cc4f54bbae9065be3d49ae604a7b1079bbdf1",
+        "afterSHA256": "9b21bd8484a04d157c4294ab9d4364074b467c2c2970822bb226d2f0a7fea8f2"
+      },
+      {
+        "label": "explicit versioned payload transport schema",
+        "occurrences": 2,
+        "beforeSHA256": "9b21bd8484a04d157c4294ab9d4364074b467c2c2970822bb226d2f0a7fea8f2",
+        "afterSHA256": "1056bf66389f7363a71b5905b3816c417d0a94cdbbadf73b3d5a799aa3d7abf1"
+      },
+      {
+        "label": "compress only fixed core and capsule rows",
+        "occurrences": 1,
+        "beforeSHA256": "1056bf66389f7363a71b5905b3816c417d0a94cdbbadf73b3d5a799aa3d7abf1",
+        "afterSHA256": "b544ed3f87b5df8a22d40a4ce161a790d99bc3b8272b45894d495dc2d1af3788"
+      },
+      {
+        "label": "exact compressed roles diagnostic",
+        "occurrences": 1,
+        "beforeSHA256": "b544ed3f87b5df8a22d40a4ce161a790d99bc3b8272b45894d495dc2d1af3788",
+        "afterSHA256": "2bf79c1750337248f4d7db28970828a6fcd6d37fbd4a8873adc96eaf78a341f2"
+      },
+      {
+        "label": "exact raw roles diagnostic",
+        "occurrences": 1,
+        "beforeSHA256": "2bf79c1750337248f4d7db28970828a6fcd6d37fbd4a8873adc96eaf78a341f2",
+        "afterSHA256": "9655b04646ceedcd897d53dae53e2f7a8934bd56f882d85414a9c4ba3e56612b"
+      },
+      {
+        "label": "mandatory future exact raw total binding",
+        "occurrences": 1,
+        "beforeSHA256": "9655b04646ceedcd897d53dae53e2f7a8934bd56f882d85414a9c4ba3e56612b",
+        "afterSHA256": "04cb4639c6b1f6eeeb77693dcdacae1d089bad28f09700d2e55a41edfd4439b4"
+      },
+      {
+        "label": "explicit result count and core compressed bytes",
+        "occurrences": 1,
+        "beforeSHA256": "04cb4639c6b1f6eeeb77693dcdacae1d089bad28f09700d2e55a41edfd4439b4",
+        "afterSHA256": "817612134ebaa92ed29f37ff6f7034bdfe3734935d970992aa83ef72e5bdecf6"
+      }
+    ],
+    "wholeForwardReverse": true,
+    "originalInstallerWholeExact": true,
+    "decodedControls": [
+      {
+        "index": 0,
+        "name": "gnu_seam.py",
+        "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e",
+        "bytes": 69621,
+        "compressed": false,
+        "gzipBytes": null
+      },
+      {
+        "index": 1,
+        "name": "gnu_boundary_probe.py",
+        "gitBlob": "f2c2a0878a4750890b97ce2ec60492b110e7a4b5",
+        "bytes": 90555,
+        "compressed": false,
+        "gzipBytes": null
+      },
+      {
+        "index": 2,
+        "name": "gnu_inputs.py",
+        "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+        "bytes": 148730,
+        "compressed": true,
+        "gzipBytes": 42290
+      },
+      {
+        "index": 3,
+        "name": "gnu-packet.json",
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+        "bytes": 152926,
+        "compressed": false,
+        "gzipBytes": null
+      },
+      {
+        "index": 4,
+        "name": "gnu-retained-attempt3.json",
+        "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+        "bytes": 205280,
+        "compressed": false,
+        "gzipBytes": null
+      },
+      {
+        "index": 5,
+        "name": "gnu-current-transition.json",
+        "gitBlob": "4d10ca447cd11da9a78801a406de9db1c8621ac8",
+        "bytes": 152191,
+        "compressed": true,
+        "gzipBytes": 106182
+      }
+    ],
+    "rawTotal": 819303,
+    "rounded": 835584,
+    "allocationReservation": 966656,
+    "cap": 1048576,
+    "payloadBytes": 890682,
+    "capacityOnlyCallerPinsHistorical": true,
+    "notBoundOrDispatchable": true,
+    "all26HelpersCompleteUnchanged": true,
+    "capacitySourceBytes": 914405,
+    "capacitySourceSHA256": "b0a9e6b75b210451e678cc5deba968f9d069cf0f9bb87a384af79ca40f88d355",
+    "sourceHeadroom": 134171,
+    "fiveUnboundLiterals": true,
+    "unboundRefusesBeforeTargetOperations": true,
+    "allOriginalResourceAndSourceCapsExact": true,
+    "localRepresentationNote": "Initial local sizing used a JSON-quoted Python payload literal; the retained installer uses a raw triple-quoted literal. Using that exact representation reproduced all914405 source bytes and b0a9e6 SHA. No source or cap changed."
+  },
+  "reviewedSemantics": {
+    "newPureQualification": "Exact pinned prior compressed bytes decode under fixed bounds and preserve ff0d's complete qualifiers/originals; all three new originals plus Root qualifications bind one fixed0/9/4 additional transition.",
+    "strictIdentity": "All original eleven fields are compared. Only thirteen specific actual atime values enter this fixed projection; every other field remains exact. No generic freshness or atime waiver.",
+    "history": "Three prior projections independently reconstructed from original recorded bytes; every historical canonical hash and the complete new projection match. New projection does not mutate historical ledger objects.",
+    "content": "All nine current whole file hashes and four exact raw targets independently join the same original content and current metadata; all nine ancestors join the unchanged namespace array. All77 aliases preserved.",
+    "restore": "Same three-argument API, once-only empty ledger gate, old summaries retained, separate additional summary/byte bucket, cumulative historical charge106553615 before fresh reads. Existing full current audit/preload checks remain mandatory.",
+    "transport": "Only fixed rows2 and5 use bounded gzip. Whole SHA256/Git, canonical base64, single member/EOF/CRC/ISIZE, exact six roles, all old raw and allocation caps remain. Five-None template refuses before target path/source admission. Capacity payload contains historical producer pins and is explicitly not dispatchable.",
+    "custody": "Forty unrelated core definitions and26 installer helpers are complete-byte-identical; no new resolver/open/close behavior in this delta."
+  },
+  "findings": [],
+  "pending": [
+    "Exact attempt8 parent/supervisor/entry and installed payload propagation with independent final size/reservation review.",
+    "One new genuine received-data qualifier execution included in E's focused portable witness; no accepted-suite replay.",
+    "Current source-bound resource/owner admission and all unchanged limits, including ROOT initial1090519040/live1073741824.",
+    "A genuinely successful original GNU job with all remaining actual actions and whole final evidence; original runtime7 remains failed."
+  ],
+  "effects": {
+    "PythonParse": false,
+    "PythonExecution": false,
+    "hostIO": false,
+    "metadataReplay": false,
+    "payloadReplay": false,
+    "GNURuntime": false,
+    "sourceInstallation": false
+  }
+}
