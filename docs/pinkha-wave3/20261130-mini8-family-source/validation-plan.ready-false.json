@@ -1,0 +1,76 @@
+{
+  "schema": "pinkha-original-mini8-family-source-validation-v1",
+  "ready": false,
+  "status": "NOT_RUN",
+  "scope": "Five new pure consumer source-boundary methods only; zero App/companion/native/simulator operations",
+  "inputs": [
+    {
+      "path": "current_mounted_admission.py",
+      "repository": "davidpovarsky/anytype-swift",
+      "bytes": 70508,
+      "sha256": "9d0b284f22f20157c4348387994f276daab0d4960c03adb500f542960219c9d2",
+      "gitBlob": "ec692ef415143be7d6ded7f45763a42586f8310f"
+    },
+    {
+      "path": "tests/test_current_mounted_family_source.py",
+      "repository": "davidpovarsky/anytype-swift",
+      "bytes": 6027,
+      "sha256": "48c2ba2e2b5424b0c38a3b16b7628f191a5166f3d2f030dffc9aaaac293501c6",
+      "gitBlob": "767d9a6d9a5e1557637d0ede2ae3943e75ec8ff9"
+    },
+    {
+      "path": "tests/inputs/approved-b6d1.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 1473281,
+      "sha256": "b1dc5236ad9c81bb522ab889a462c58beb2fac57487b97cf7c342a1dbbc8c6e9",
+      "gitBlob": "b6d1d210b265cd4e300e2898a0958928b5a97346"
+    },
+    {
+      "path": "tests/inputs/executed-c12d.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 1473280,
+      "sha256": "15b65b5a2394a6f871121c3e5d87b278bc5369e83793eb65fb404e3c2ee71719",
+      "gitBlob": "c12d720103449bb5335e746a6f1a2f8029bd8c03"
+    },
+    {
+      "path": "tests/inputs/helper-b2dae.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "bytes": 73198,
+      "sha256": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386",
+      "gitBlob": "b2dae74212c8e0e6d5970afee166dcf1b920edcb"
+    }
+  ],
+  "inputFiles": 5,
+  "inputBytes": 3096294,
+  "astSources": [
+    "current_mounted_admission.py",
+    "tests/test_current_mounted_family_source.py"
+  ],
+  "methodClass": "CurrentMini8FamilySourceTests",
+  "methods": [
+    "test_exact_family_join_preserves_original_failures_without_product_claim",
+    "test_historical_aa992_cannot_be_relabelled_current_family",
+    "test_wrong_immediate_parent_refuses_current_source",
+    "test_executed_spec_requires_exact_one_boolean_successor",
+    "test_changed_producer_helper_is_not_imported"
+  ],
+  "argv": [
+    "<actual-authorized-python3.12>",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_current_mounted_family_source.py",
+    "-v"
+  ],
+  "expectedUniqueMethods": 5,
+  "expectedResult": "5 unique starts/terminal OK; zero failed/skipped tests; genuine positive process closure",
+  "runtimeCredit": false,
+  "priorAcceptedCasesReplayed": false,
+  "invocationOwner": "Root",
+  "hostProfile": "Not granted by this packet; preserve original owner73bb/lifecycle and fresh source-fixture floor/reserve/cap in an explicitly reviewed wrapper. No test or floor monkeypatch.",
+  "newAppProductsRequired": false
+}

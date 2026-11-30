@@ -1,0 +1,174 @@
+--- before/Tools/MiniApps/current_mounted_admission.py
++++ after/Tools/MiniApps/current_mounted_admission.py
+@@ -53,9 +53,9 @@
+ )
+ REQUIRED_MOUNTED_SOURCES = {
+     "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift":
+-        "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b",
++        "3cbc365d3d156da89978e05b806ec659176344a387b2bc937918e70367484ebb",
+     "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift":
+-        "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308",
++        "634e077779b5222069388be45f40a81adfffeb1e9e4c06fbdc0a31c7b728b5b7",
+ }
+ 
+ def require(ok, message):
+
+--- before/Tools/MiniApps/current_mounted_inputs.ready-false.json
++++ after/Tools/MiniApps/current_mounted_inputs.ready-false.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "pinkha-current-mounted-product-input-v1",
+   "ready": false,
+-  "status": "INACTIVE_ORIGINAL_MINI8_CURRENT_FAMILY_SOURCE_ADMISSION_PRODUCTS_UNQUALIFIED",
++  "status": "INACTIVE_ORIGINAL_MINI8_APP7_CURRENT_FAMILY_SOURCE_ADMISSION_PRODUCTS_UNQUALIFIED",
+   "methods": [
+     [
+       "heart-prepare",
+@@ -75,9 +75,9 @@
+       "path": null,
+       "repository": "davidpovarsky/anytype-swift",
+       "repositoryPath": "Tools/MiniApps/current_mounted_admission.py",
+-      "gitBlob": "ec692ef415143be7d6ded7f45763a42586f8310f",
++      "gitBlob": "8f18b037d1c7899fd56c9b18eae3b6b836b29380",
+       "bytes": 70508,
+-      "sha256": "9d0b284f22f20157c4348387994f276daab0d4960c03adb500f542960219c9d2"
++      "sha256": "6f9a49f3c6a6201f466db9569c398688487e531ac28728cbdbb3acf66a10396a"
+     },
+     "owner": {
+       "path": null,
+@@ -184,7 +184,7 @@
+   },
+   "fixtureCheckout": {
+     "root": null,
+-    "requiredCommit": null,
++    "requiredCommit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
+     "mustBeSeparateCleanCheckout": true,
+     "sourceWrites": false
+   },
+@@ -198,10 +198,10 @@
+   },
+   "app": {
+     "source": {
+-      "commit": null,
+-      "tree": null
+-    },
+-    "sourceObservation": "No successful current App/UI product is qualified by this source packet. Root must bind the same actual App receipt, Products archive/inventory and effective source as the hosted editor input; no historical aa1d/947f build is substituted.",
++      "commit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
++      "tree": "bcce0cdb5fb483518e2c9a4152a5131a0c530450"
++    },
++    "sourceObservation": "Exact App7 source selection only. Run46368741556 has no qualified successful App/UI receipt or Products in this packet. All actual product, artifact, workflow and custody references remain null. Root must bind this source to the same genuine qualified App/UI products used by the separate hosted editor job; no earlier build or source-only result is substituted.",
+     "artifactOrigin": null,
+     "receipt": null,
+     "builderSource": {
+@@ -221,7 +221,37 @@
+       "sha256": "db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d"
+     },
+     "workflow": null,
+-    "moduleTrees": null,
++    "moduleTrees": {
++      "Modules/AnytypeCore": "eaec0569367cada62e370d9365c1e18402028ce7",
++      "Modules/AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
++      "Modules/Assets": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
++      "Modules/AsyncTools": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
++      "Modules/DeepLinks": "2adbab31ee6d1f070b30c92f3325661d82638045",
++      "Modules/DesignKit": "904fd687ea517912f47fda535c7de25414a5f09d",
++      "Modules/LayoutKit": "95415f847cc6f4381e91b22730611fee018ee968",
++      "Modules/Loc": "e9adc2f46434a2510295125f5d034dc7cec3edd8",
++      "Modules/Logger": "34a010bc4bf3c1775fe8f94f782355d794c0e1c0",
++      "Modules/NotificationsCore": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
++      "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
++      "Modules/PinkhaAnyHanlin": "65b501f17ab53bda0e89fbe6430fe31588611557",
++      "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
++      "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
++      "Modules/PinkhaAnyNative": "2cc340f9b6006fcd580d6c0a9a50b89ecf455c96",
++      "Modules/PinkhaAnyRuntime": "e3677c026b2ecd0f6b962fec7261d116af76c010",
++      "Modules/PinkhaAnyUI": "9b0b5db238aea81886068c97e453fdb446476f68",
++      "Modules/PinkhaEngineHost": "8b9261bad98656e635b2f5e87e30321bde596742",
++      "Modules/PinkhaHeart": "59c0e8876344fbb1de5279825eac4e3f299b38d9",
++      "Modules/PinkhaHeartEngine": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
++      "Modules/PinkhaHeartNative": "896795558a4d2b67d5238117521a688247638e51",
++      "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
++      "Modules/PinkhaSharing": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
++      "Modules/PinkhaTorahPresentation": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
++      "Modules/ProtobufMessages": "18537310722a3e7335ff82e4be4c0a44ad1cdf3d",
++      "Modules/SecureService": "435acce4a3773f747e9e3f856dc67974229d8484",
++      "Modules/Services": "a83266a989497cee2fad5121fefa2c0a000693f2",
++      "Modules/SharedContentManager": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
++      "Modules/StoredHashMacro": "0b53de52de3772fc70276cd451ab11414dcd72f1"
++    },
+     "originalEvidenceRoot": null,
+     "originalRunRoot": null,
+     "originalSourceRoot": null,
+
+--- before/separate-original-mini8-job.ready-false.json
++++ after/separate-original-mini8-job.ready-false.json
+@@ -22,14 +22,14 @@
+     },
+     "selectedAdmission": {
+       "bytes": 70508,
+-      "sha256": "9d0b284f22f20157c4348387994f276daab0d4960c03adb500f542960219c9d2",
+-      "gitBlob": "ec692ef415143be7d6ded7f45763a42586f8310f",
++      "sha256": "6f9a49f3c6a6201f466db9569c398688487e531ac28728cbdbb3acf66a10396a",
++      "gitBlob": "8f18b037d1c7899fd56c9b18eae3b6b836b29380",
+       "repositoryPath": "Tools/MiniApps/current_mounted_admission.py"
+     },
+     "currentInactiveContract": {
+-      "bytes": 17812,
+-      "sha256": "1d753d12ad1f669c53ad4dab04e39f0a7e3a536f886b80e1aed4c773248a0934",
+-      "gitBlob": "51f98bdef747f48ff8cbac86b9c1a86401502cc6",
++      "bytes": 20227,
++      "sha256": "0ef7d7e07f1baceb11085e461256e6e4b47bf09572645f17e5a8737661f4c3c3",
++      "gitBlob": "267b03a1d0f3b69ef8c527107c908693cc89b025",
+       "repositoryPath": "Tools/MiniApps/current_mounted_inputs.ready-false.json"
+     },
+     "historicalReviewedUnactivatedAdmission": {
+@@ -200,5 +200,49 @@
+     "requiredCurrentFivePasses": 5,
+     "productionAndResourceDifferences": [],
+     "whole1025EqualityClaimed": false
++  },
++  "plannedAppSource": {
++    "commit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
++    "tree": "bcce0cdb5fb483518e2c9a4152a5131a0c530450",
++    "moduleTrees": {
++      "Modules/AnytypeCore": "eaec0569367cada62e370d9365c1e18402028ce7",
++      "Modules/AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
++      "Modules/Assets": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
++      "Modules/AsyncTools": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
++      "Modules/DeepLinks": "2adbab31ee6d1f070b30c92f3325661d82638045",
++      "Modules/DesignKit": "904fd687ea517912f47fda535c7de25414a5f09d",
++      "Modules/LayoutKit": "95415f847cc6f4381e91b22730611fee018ee968",
++      "Modules/Loc": "e9adc2f46434a2510295125f5d034dc7cec3edd8",
++      "Modules/Logger": "34a010bc4bf3c1775fe8f94f782355d794c0e1c0",
++      "Modules/NotificationsCore": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
++      "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
++      "Modules/PinkhaAnyHanlin": "65b501f17ab53bda0e89fbe6430fe31588611557",
++      "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
++      "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
++      "Modules/PinkhaAnyNative": "2cc340f9b6006fcd580d6c0a9a50b89ecf455c96",
++      "Modules/PinkhaAnyRuntime": "e3677c026b2ecd0f6b962fec7261d116af76c010",
++      "Modules/PinkhaAnyUI": "9b0b5db238aea81886068c97e453fdb446476f68",
++      "Modules/PinkhaEngineHost": "8b9261bad98656e635b2f5e87e30321bde596742",
++      "Modules/PinkhaHeart": "59c0e8876344fbb1de5279825eac4e3f299b38d9",
++      "Modules/PinkhaHeartEngine": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
++      "Modules/PinkhaHeartNative": "896795558a4d2b67d5238117521a688247638e51",
++      "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
++      "Modules/PinkhaSharing": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
++      "Modules/PinkhaTorahPresentation": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
++      "Modules/ProtobufMessages": "18537310722a3e7335ff82e4be4c0a44ad1cdf3d",
++      "Modules/SecureService": "435acce4a3773f747e9e3f856dc67974229d8484",
++      "Modules/Services": "a83266a989497cee2fad5121fefa2c0a000693f2",
++      "Modules/SharedContentManager": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
++      "Modules/StoredHashMacro": "0b53de52de3772fc70276cd451ab11414dcd72f1"
++    },
++    "sourceRequest": {
++      "repositoryPath": "Tools/PinkhaHostedAcceptance/request.json",
++      "bytes": 6832,
++      "sha256": "0500b6fe4a31cfde6c60f31edb117973553809ef71e4cb47687f8069e479aa9f",
++      "gitBlob": "1e5cebfb9556584ab79a75db9d24ed3ee6ac6850"
++    },
++    "status": "EXACT_SOURCE_SELECTION_NOT_PRODUCT_QUALIFICATION",
++    "observedBuildRun": "46368741556",
++    "actualProduct": null
+   }
+ }

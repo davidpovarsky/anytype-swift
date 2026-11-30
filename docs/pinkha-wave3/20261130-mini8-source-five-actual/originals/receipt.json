@@ -1,0 +1,208 @@
+{
+  "admission": {
+    "childPythonExecutable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "free": 7815323648,
+    "memoryLiveFloorBytes": 268435456,
+    "memoryOriginal": {
+      "availableBytes": 3745906688,
+      "counterCount": 15,
+      "flavor": 2,
+      "freeBytes": 209764352,
+      "inactiveBytes": 3536142336,
+      "method": "Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count",
+      "pageBytes": 16384
+    },
+    "ownedCap": 16777216,
+    "phase": "before-admission",
+    "pythonExecutable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "pythonVersion": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "required": 2298478592,
+    "requiredMemoryBytes": 536870912
+  },
+  "apiActions": 0,
+  "ast": [
+    {
+      "bytes": 70508,
+      "gitBlob": "ec692ef415143be7d6ded7f45763a42586f8310f",
+      "path": "current_mounted_admission.py",
+      "sha256": "9d0b284f22f20157c4348387994f276daab0d4960c03adb500f542960219c9d2",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 6027,
+      "gitBlob": "767d9a6d9a5e1557637d0ede2ae3943e75ec8ff9",
+      "path": "tests/test_current_mounted_family_source.py",
+      "sha256": "48c2ba2e2b5424b0c38a3b16b7628f191a5166f3d2f030dffc9aaaac293501c6",
+      "status": "PASS_AST_PARSE"
+    }
+  ],
+  "command": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/m1/builds/pinkha-mini8-family-source-five-20261130-1/tests",
+      "-p",
+      "test_current_mounted_family_source.py",
+      "-v"
+    ],
+    "cleanupErrors": [],
+    "commandStatus": "PASS_COMMAND",
+    "cwd": "/Users/m1/builds/pinkha-mini8-family-source-five-20261130-1",
+    "exitCode": 0,
+    "finishedAt": 1796020244.891875,
+    "freeBytesBefore": 7805583360,
+    "logBytes": 1034,
+    "logSHA256": "3df24b7015fc741d21a233617ab0b62f82b374ca6604ddaf821fafbc39d3659f",
+    "minimumFreeBytes": 7805579264,
+    "ownedGroupObservationStatus": "ABSENT_ESRCH",
+    "ownedGroupObservations": [
+      {
+        "at": 1796020244.8929868,
+        "status": "ABSENT_ESRCH"
+      }
+    ],
+    "ownedGroupPresentAfterExit": false,
+    "pgid": 1223,
+    "pid": 1223,
+    "processExitReceipt": {
+      "bytes": 787,
+      "path": "/Users/m1/builds/pinkha-mini8-family-source-five-20261130-1/commands/mini8-family-five-new-boundaries/process-exit.json",
+      "sha256": "19359a953085869d674e32852831babff9f24b708b62426c3e8447215e5e8f69"
+    },
+    "startedAt": 1796020243.83876,
+    "status": "PASS_COMMAND",
+    "termination": [],
+    "timeoutSeconds": 60
+  },
+  "controller": {
+    "bytes": 3877486,
+    "path": "/Users/m1/builds/pinkha-mini8-family-source-five-20261130-1/controller.executed.py",
+    "sha256": "fe8ed34efa005282f00fe3d5044ea8084a8394ea9639801fe324e1d4ce587895"
+  },
+  "durationSeconds": 1.1295388329890557,
+  "externalTransportAllocationChargedBytes": 8388608,
+  "freeAfter": 7773941760,
+  "groups": [
+    {
+      "absentAtOriginalExit": true,
+      "historicalGroupReprobed": false,
+      "pgid": 1223
+    }
+  ],
+  "historicalHostedElevenReplayed": false,
+  "locks": [
+    {
+      "after": {
+        "st_ctime_ns": 1795635154463577992,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795635154463577992,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": 1795635154463577992,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795635154463577992,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "released": true,
+      "unchanged": true
+    },
+    {
+      "after": {
+        "st_ctime_ns": 1795710884745391182,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795710884745391182,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": 1795710884745391182,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795710884745391182,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+      "released": true,
+      "unchanged": true
+    }
+  ],
+  "log": {
+    "bytes": 1034,
+    "path": "/Users/m1/builds/pinkha-mini8-family-source-five-20261130-1/commands/mini8-family-five-new-boundaries/original.log",
+    "sha256": "3df24b7015fc741d21a233617ab0b62f82b374ca6604ddaf821fafbc39d3659f"
+  },
+  "logText": "test_changed_producer_helper_is_not_imported (test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_changed_producer_helper_is_not_imported) ... ok\ntest_exact_family_join_preserves_original_failures_without_product_claim (test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_exact_family_join_preserves_original_failures_without_product_claim) ... ok\ntest_executed_spec_requires_exact_one_boolean_successor (test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_executed_spec_requires_exact_one_boolean_successor) ... ok\ntest_historical_aa992_cannot_be_relabelled_current_family (test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_historical_aa992_cannot_be_relabelled_current_family) ... ok\ntest_wrong_immediate_parent_refuses_current_source (test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_wrong_immediate_parent_refuses_current_source) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.084s\n\nOK\n",
+  "memoryAfter": {
+    "availableBytes": 3742236672,
+    "counterCount": 15,
+    "flavor": 2,
+    "freeBytes": 237895680,
+    "inactiveBytes": 3504340992,
+    "method": "Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count",
+    "pageBytes": 16384
+  },
+  "methods": [
+    "test_exact_family_join_preserves_original_failures_without_product_claim",
+    "test_historical_aa992_cannot_be_relabelled_current_family",
+    "test_wrong_immediate_parent_refuses_current_source",
+    "test_executed_spec_requires_exact_one_boolean_successor",
+    "test_changed_producer_helper_is_not_imported"
+  ],
+  "minimumMemoryAvailableBytes": 3742236672,
+  "nativeOrProductCompilerActions": 0,
+  "originalAcceptanceReplayed": false,
+  "originalEnvironmentFiveReplayed": false,
+  "originalReleaseEighteenReplayed": false,
+  "originalTwelveReplayed": false,
+  "ownedAllocatedBeforeReceipt": 15462400,
+  "productArchiveActions": 0,
+  "schema": "pinkha-mini8-family-five-offline-boundaries-v1",
+  "selectors": [
+    "test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_exact_family_join_preserves_original_failures_without_product_claim",
+    "test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_historical_aa992_cannot_be_relabelled_current_family",
+    "test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_wrong_immediate_parent_refuses_current_source",
+    "test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_executed_spec_requires_exact_one_boolean_successor",
+    "test_current_mounted_family_source.CurrentMini8FamilySourceTests.test_changed_producer_helper_is_not_imported"
+  ],
+  "simulatorActions": 0,
+  "sourceAfter": {
+    "bytes": 3035,
+    "path": "/Users/m1/builds/pinkha-mini8-family-source-five-20261130-1/source-after.json",
+    "sha256": "b3c35b503f6d1243b874c31be05734c06633f70a11118e6ac9852530bdd88e0c"
+  },
+  "sourceBefore": {
+    "bytes": 3035,
+    "path": "/Users/m1/builds/pinkha-mini8-family-source-five-20261130-1/source-before.json",
+    "sha256": "b3c35b503f6d1243b874c31be05734c06633f70a11118e6ac9852530bdd88e0c"
+  },
+  "sourceOnly": true,
+  "status": "PASS_FIVE_MINI8_FAMILY_BOUNDARIES_AND_TWO_AST_SOURCE_ONLY",
+  "syntheticArchiveFixtures": false,
+  "syntheticSourceBoundaryFixtures": true,
+  "testsExpected": 5,
+  "testsPassed": 5
+}

@@ -1,0 +1,324 @@
+﻿2026-11-30T08:02:54.2718090Z Current runner version: '2.338.2'
+2026-11-30T08:02:54.2741730Z ##[group]Runner Image Provisioner
+2026-11-30T08:02:54.2742430Z Hosted Compute Agent
+2026-11-30T08:02:54.2742800Z Version: 20261111.635
+2026-11-30T08:02:54.2743200Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T08:02:54.2743700Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T08:02:54.2744140Z Worker ID: {6375e603-8e87-4f55-a5a4-a0e1a9d30bfd}
+2026-11-30T08:02:54.2744620Z Region: westus
+2026-11-30T08:02:54.2744990Z Cloud: MacCloud
+2026-11-30T08:02:54.2745390Z ##[endgroup]
+2026-11-30T08:02:54.2746540Z ##[group]Operating System
+2026-11-30T08:02:54.2746960Z macOS
+2026-11-30T08:02:54.2747370Z 27.0.1
+2026-11-30T08:02:54.2747730Z 26A434
+2026-11-30T08:02:54.2748060Z ##[endgroup]
+2026-11-30T08:02:54.2748430Z ##[group]Runner Image
+2026-11-30T08:02:54.2748830Z Image: xcode-27-arm64
+2026-11-30T08:02:54.2749210Z Version: 20261123.0387.2
+2026-11-30T08:02:54.2750110Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-11-30T08:02:54.2751230Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-11-30T08:02:54.2751940Z ##[endgroup]
+2026-11-30T08:02:54.2752760Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T08:02:54.2754250Z Actions: read
+2026-11-30T08:02:54.2754610Z Contents: read
+2026-11-30T08:02:54.2754970Z Metadata: read
+2026-11-30T08:02:54.2755330Z ##[endgroup]
+2026-11-30T08:02:54.2756880Z Secret source: Actions
+2026-11-30T08:02:54.2757440Z Cache mode: write
+2026-11-30T08:02:54.2757900Z Prepare workflow directory
+2026-11-30T08:02:54.3240180Z Prepare all required actions
+2026-11-30T08:02:54.3299740Z Getting action download info
+2026-11-30T08:02:54.8161870Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T08:02:55.1767940Z Download action repository 'actions/setup-python@v7.1.0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-11-30T08:02:55.3069410Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-11-30T08:02:55.4641110Z Complete job name: Diagnose the original five ScriptWidget lifetime methods
+2026-11-30T08:02:55.5175900Z ##[group]Run echo "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"
+2026-11-30T08:02:55.5176650Z [36;1mecho "COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)" >> "$GITHUB_ENV"[0m
+2026-11-30T08:02:55.5214580Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T08:02:55.5215200Z env:
+2026-11-30T08:02:55.5215610Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-11-30T08:02:55.5216120Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T08:02:55.5216480Z ##[endgroup]
+2026-11-30T08:02:55.6149350Z ##[group]Run actions/checkout@v7.0.1
+2026-11-30T08:02:55.6149910Z with:
+2026-11-30T08:02:55.6150210Z   fetch-depth: 3
+2026-11-30T08:02:55.6150560Z   repository: davidpovarsky/hanlin-ai
+2026-11-30T08:02:55.6153220Z   token: ***
+2026-11-30T08:02:55.6153550Z   ssh-strict: true
+2026-11-30T08:02:55.6153900Z   ssh-user: git
+2026-11-30T08:02:55.6154230Z   persist-credentials: true
+2026-11-30T08:02:55.6154580Z   clean: true
+2026-11-30T08:02:55.6154920Z   sparse-checkout-cone-mode: true
+2026-11-30T08:02:55.6155310Z   fetch-tags: false
+2026-11-30T08:02:55.6155640Z   show-progress: true
+2026-11-30T08:02:55.6155960Z   lfs: false
+2026-11-30T08:02:55.6156260Z   submodules: false
+2026-11-30T08:02:55.6156590Z   set-safe-directory: true
+2026-11-30T08:02:55.6156960Z   allow-unsafe-pr-checkout: false
+2026-11-30T08:02:55.6157320Z env:
+2026-11-30T08:02:55.6157720Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-11-30T08:02:55.6158220Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T08:02:55.6158660Z   COMPOSITION_ROUTE_STARTED_UNIX: 1796025775
+2026-11-30T08:02:55.6159070Z ##[endgroup]
+2026-11-30T08:02:55.7970120Z Syncing repository: davidpovarsky/hanlin-ai
+2026-11-30T08:02:55.7971630Z ##[group]Getting Git version info
+2026-11-30T08:02:55.7972190Z Working directory is '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-11-30T08:02:55.7974010Z [command]/opt/homebrew/bin/git version
+2026-11-30T08:02:55.8217690Z git version 2.56.1
+2026-11-30T08:02:55.8228940Z ##[endgroup]
+2026-11-30T08:02:55.8234460Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/e34d4192-f124-458d-b222-b7e51455ba79/.gitconfig'
+2026-11-30T08:02:55.8240370Z Temporarily overriding HOME='/Users/runner/work/_temp/e34d4192-f124-458d-b222-b7e51455ba79' before making global git config changes
+2026-11-30T08:02:55.8241360Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T08:02:55.8244440Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-11-30T08:02:55.8341060Z Deleting the contents of '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-11-30T08:02:55.8343880Z ##[group]Determining repository object format
+2026-11-30T08:02:55.8345290Z ##[endgroup]
+2026-11-30T08:02:55.8345870Z ##[group]Initializing the repository
+2026-11-30T08:02:55.8347680Z [command]/opt/homebrew/bin/git init /Users/runner/work/hanlin-ai/hanlin-ai
+2026-11-30T08:02:55.8601330Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T08:02:55.8603770Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T08:02:55.8605810Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T08:02:55.8607510Z hint: call:
+2026-11-30T08:02:55.8608410Z hint:
+2026-11-30T08:02:55.8609560Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T08:02:55.8610780Z hint:
+2026-11-30T08:02:55.8612110Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T08:02:55.8614180Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T08:02:55.8615650Z hint:
+2026-11-30T08:02:55.8616590Z hint: 	git branch -m <name>
+2026-11-30T08:02:55.8617620Z hint:
+2026-11-30T08:02:55.8618910Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T08:02:55.8621210Z Initialized empty Git repository in /Users/runner/work/hanlin-ai/hanlin-ai/.git/
+2026-11-30T08:02:55.8625000Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-11-30T08:02:55.8694780Z ##[endgroup]
+2026-11-30T08:02:55.8695580Z ##[group]Disabling automatic garbage collection
+2026-11-30T08:02:55.8697920Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-11-30T08:02:55.8769270Z ##[endgroup]
+2026-11-30T08:02:55.8770060Z ##[group]Setting up auth
+2026-11-30T08:02:55.8771780Z Removing SSH command configuration
+2026-11-30T08:02:55.8775490Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T08:02:55.8842340Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T08:02:55.9702380Z Removing HTTP extra header
+2026-11-30T08:02:55.9705830Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T08:02:55.9766360Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T08:02:56.0508570Z Removing includeIf entries pointing to credentials config files
+2026-11-30T08:02:56.0514880Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T08:02:56.0578430Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T08:02:56.1810370Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T08:02:56.1887650Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path /Users/runner/work/_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config
+2026-11-30T08:02:56.1961440Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config
+2026-11-30T08:02:56.2036530Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config
+2026-11-30T08:02:56.2103200Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config
+2026-11-30T08:02:56.2168550Z ##[endgroup]
+2026-11-30T08:02:56.2184740Z ##[group]Fetching the repository
+2026-11-30T08:02:56.2187900Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=3 origin +f9f9d5035047f5a5b3753143a63cacf450171f9c:refs/remotes/origin/codex/chatgpt-wave3-scriptwidget-origin-chain-20261130
+2026-11-30T08:03:03.5980140Z From https://github.com/davidpovarsky/hanlin-ai
+2026-11-30T08:03:03.5982340Z  * [new ref]           f9f9d5035047f5a5b3753143a63cacf450171f9c -> origin/codex/chatgpt-wave3-scriptwidget-origin-chain-20261130
+2026-11-30T08:03:03.5992520Z [command]/opt/homebrew/bin/git branch --list --remote origin/codex/chatgpt-wave3-scriptwidget-origin-chain-20261130
+2026-11-30T08:03:03.6074550Z   origin/codex/chatgpt-wave3-scriptwidget-origin-chain-20261130
+2026-11-30T08:03:03.6083280Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/codex/chatgpt-wave3-scriptwidget-origin-chain-20261130
+2026-11-30T08:03:03.6159080Z f9f9d5035047f5a5b3753143a63cacf450171f9c
+2026-11-30T08:03:03.6214450Z ##[endgroup]
+2026-11-30T08:03:03.6215310Z ##[group]Determining the checkout info
+2026-11-30T08:03:03.6216180Z ##[endgroup]
+2026-11-30T08:03:03.6216970Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-11-30T08:03:03.6275560Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T08:03:03.6375450Z ##[group]Checking out the ref
+2026-11-30T08:03:03.6377520Z [command]/opt/homebrew/bin/git checkout --progress --force -B codex/chatgpt-wave3-scriptwidget-origin-chain-20261130 refs/remotes/origin/codex/chatgpt-wave3-scriptwidget-origin-chain-20261130
+2026-11-30T08:03:04.7568530Z Updating files:  28% (5975/20833)
+2026-11-30T08:03:04.7808850Z Updating files:  29% (6042/20833)
+2026-11-30T08:03:04.8069730Z Updating files:  30% (6250/20833)
+2026-11-30T08:03:04.8522680Z Updating files:  31% (6459/20833)
+2026-11-30T08:03:04.8877070Z Updating files:  32% (6667/20833)
+2026-11-30T08:03:04.9193870Z Updating files:  33% (6875/20833)
+2026-11-30T08:03:04.9476090Z Updating files:  34% (7084/20833)
+2026-11-30T08:03:04.9764260Z Updating files:  35% (7292/20833)
+2026-11-30T08:03:05.0038650Z Updating files:  36% (7500/20833)
+2026-11-30T08:03:05.0573870Z Updating files:  37% (7709/20833)
+2026-11-30T08:03:05.0935140Z Updating files:  38% (7917/20833)
+2026-11-30T08:03:05.1229550Z Updating files:  39% (8125/20833)
+2026-11-30T08:03:05.1687880Z Updating files:  40% (8334/20833)
+2026-11-30T08:03:05.2517850Z Updating files:  41% (8542/20833)
+2026-11-30T08:03:05.2954060Z Updating files:  42% (8750/20833)
+2026-11-30T08:03:05.3386600Z Updating files:  43% (8959/20833)
+2026-11-30T08:03:05.3926870Z Updating files:  44% (9167/20833)
+2026-11-30T08:03:05.4375340Z Updating files:  45% (9375/20833)
+2026-11-30T08:03:05.4794990Z Updating files:  46% (9584/20833)
+2026-11-30T08:03:05.5233040Z Updating files:  47% (9792/20833)
+2026-11-30T08:03:05.5819050Z Updating files:  48% (10000/20833)
+2026-11-30T08:03:05.6459340Z Updating files:  49% (10209/20833)
+2026-11-30T08:03:05.6733080Z Updating files:  50% (10417/20833)
+2026-11-30T08:03:05.6962740Z Updating files:  50% (10523/20833)
+2026-11-30T08:03:05.7399810Z Updating files:  51% (10625/20833)
+2026-11-30T08:03:05.8013540Z Updating files:  52% (10834/20833)
+2026-11-30T08:03:05.8611460Z Updating files:  53% (11042/20833)
+2026-11-30T08:03:05.9254340Z Updating files:  54% (11250/20833)
+2026-11-30T08:03:05.9890460Z Updating files:  55% (11459/20833)
+2026-11-30T08:03:06.0414800Z Updating files:  56% (11667/20833)
+2026-11-30T08:03:06.0879100Z Updating files:  57% (11875/20833)
+2026-11-30T08:03:06.1680110Z Updating files:  58% (12084/20833)
+2026-11-30T08:03:06.2026600Z Updating files:  59% (12292/20833)
+2026-11-30T08:03:06.2420610Z Updating files:  60% (12500/20833)
+2026-11-30T08:03:06.2995740Z Updating files:  61% (12709/20833)
+2026-11-30T08:03:06.3746240Z Updating files:  62% (12917/20833)
+2026-11-30T08:03:06.4119770Z Updating files:  63% (13125/20833)
+2026-11-30T08:03:06.4377030Z Updating files:  64% (13334/20833)
+2026-11-30T08:03:06.4558920Z Updating files:  65% (13542/20833)
+2026-11-30T08:03:06.4865560Z Updating files:  66% (13750/20833)
+2026-11-30T08:03:06.5568110Z Updating files:  67% (13959/20833)
+2026-11-30T08:03:06.6083630Z Updating files:  68% (14167/20833)
+2026-11-30T08:03:06.6761770Z Updating files:  69% (14375/20833)
+2026-11-30T08:03:06.6930940Z Updating files:  69% (14551/20833)
+2026-11-30T08:03:06.7603500Z Updating files:  70% (14584/20833)
+2026-11-30T08:03:06.8431140Z Updating files:  71% (14792/20833)
+2026-11-30T08:03:06.9106170Z Updating files:  72% (15000/20833)
+2026-11-30T08:03:06.9942610Z Updating files:  73% (15209/20833)
+2026-11-30T08:03:07.0521530Z Updating files:  74% (15417/20833)
+2026-11-30T08:03:07.1336650Z Updating files:  75% (15625/20833)
+2026-11-30T08:03:07.1956860Z Updating files:  76% (15834/20833)
+2026-11-30T08:03:07.2360740Z Updating files:  77% (16042/20833)
+2026-11-30T08:03:07.2907200Z Updating files:  78% (16250/20833)
+2026-11-30T08:03:07.3236380Z Updating files:  79% (16459/20833)
+2026-11-30T08:03:07.3472540Z Updating files:  80% (16667/20833)
+2026-11-30T08:03:07.4169040Z Updating files:  81% (16875/20833)
+2026-11-30T08:03:07.5050730Z Updating files:  82% (17084/20833)
+2026-11-30T08:03:07.5717200Z Updating files:  83% (17292/20833)
+2026-11-30T08:03:07.6050270Z Updating files:  84% (17500/20833)
+2026-11-30T08:03:07.6487330Z Updating files:  85% (17709/20833)
+2026-11-30T08:03:07.6759590Z Updating files:  86% (17917/20833)
+2026-11-30T08:03:07.6961830Z Updating files:  86% (18059/20833)
+2026-11-30T08:03:07.7321410Z Updating files:  87% (18125/20833)
+2026-11-30T08:03:07.8328900Z Updating files:  88% (18334/20833)
+2026-11-30T08:03:07.8872350Z Updating files:  89% (18542/20833)
+2026-11-30T08:03:07.9620310Z Updating files:  90% (18750/20833)
+2026-11-30T08:03:08.0210990Z Updating files:  91% (18959/20833)
+2026-11-30T08:03:08.0960440Z Updating files:  92% (19167/20833)
+2026-11-30T08:03:08.1382910Z Updating files:  93% (19375/20833)
+2026-11-30T08:03:08.1819600Z Updating files:  94% (19584/20833)
+2026-11-30T08:03:08.2130950Z Updating files:  95% (19792/20833)
+2026-11-30T08:03:08.2400950Z Updating files:  96% (20000/20833)
+2026-11-30T08:03:08.2633230Z Updating files:  97% (20209/20833)
+2026-11-30T08:03:08.2964480Z Updating files:  98% (20417/20833)
+2026-11-30T08:03:08.3263740Z Updating files:  99% (20625/20833)
+2026-11-30T08:03:08.3264460Z Updating files: 100% (20833/20833)
+2026-11-30T08:03:08.3264770Z Updating files: 100% (20833/20833), done.
+2026-11-30T08:03:08.3665150Z Switched to a new branch 'codex/chatgpt-wave3-scriptwidget-origin-chain-20261130'
+2026-11-30T08:03:08.3692110Z branch 'codex/chatgpt-wave3-scriptwidget-origin-chain-20261130' set up to track 'origin/codex/chatgpt-wave3-scriptwidget-origin-chain-20261130'.
+2026-11-30T08:03:08.3739170Z ##[endgroup]
+2026-11-30T08:03:08.3917530Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-11-30T08:03:08.4015630Z f9f9d5035047f5a5b3753143a63cacf450171f9c
+2026-11-30T08:03:08.4349570Z ##[group]Run actions/setup-python@v7.1.0
+2026-11-30T08:03:08.4349900Z with:
+2026-11-30T08:03:08.4350100Z   python-version: 3.12.10
+2026-11-30T08:03:08.4350290Z   check-latest: false
+2026-11-30T08:03:08.4353250Z   token: ***
+2026-11-30T08:03:08.4353870Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-11-30T08:03:08.4354180Z   update-environment: true
+2026-11-30T08:03:08.4354360Z   allow-prereleases: false
+2026-11-30T08:03:08.4354530Z   freethreaded: false
+2026-11-30T08:03:08.4354690Z env:
+2026-11-30T08:03:08.4354900Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-11-30T08:03:08.4355180Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T08:03:08.4355380Z   COMPOSITION_ROUTE_STARTED_UNIX: 1796025775
+2026-11-30T08:03:08.4355580Z ##[endgroup]
+2026-11-30T08:03:08.6131330Z ##[group]Installed versions
+2026-11-30T08:03:08.6156070Z Successfully set up CPython (3.12.10)
+2026-11-30T08:03:08.6156730Z ##[endgroup]
+2026-11-30T08:03:08.6216970Z ##[group]Run python3 Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py
+2026-11-30T08:03:08.6217480Z [36;1mpython3 Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py[0m
+2026-11-30T08:03:08.6276800Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T08:03:08.6277110Z env:
+2026-11-30T08:03:08.6277350Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-11-30T08:03:08.6277680Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T08:03:08.6277940Z   COMPOSITION_ROUTE_STARTED_UNIX: 1796025775
+2026-11-30T08:03:08.6278250Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T08:03:08.6278680Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-30T08:03:08.6279110Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T08:03:08.6279490Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T08:03:08.6279920Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T08:03:08.6280230Z ##[endgroup]
+2026-11-30T08:06:33.7816990Z Traceback (most recent call last):
+2026-11-30T08:06:33.7901380Z   File "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py", line 748, in <module>
+2026-11-30T08:06:33.7905240Z     main()
+2026-11-30T08:06:33.7909480Z   File "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py", line 744, in main
+2026-11-30T08:06:33.7936120Z     raise error
+2026-11-30T08:06:33.7937020Z   File "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/scriptwidget_lifetime_diagnostic.py", line 658, in main
+2026-11-30T08:06:33.7938240Z     output = owner.run(["swift", "test", "--package-path", "Packages/HanlinPlatform",
+2026-11-30T08:06:33.7938910Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T08:06:33.7939990Z   File "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/query_isolation_route_observed.py", line 239, in run
+2026-11-30T08:06:33.7940820Z     raise error
+2026-11-30T08:06:33.7941430Z   File "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/query_isolation_route_observed.py", line 176, in run
+2026-11-30T08:06:33.7942430Z     descendants.check()
+2026-11-30T08:06:33.7943300Z   File "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py", line 276, in check
+2026-11-30T08:06:33.7944250Z     require(not self.errors, "Darwin descendant observation failed: " + repr(self.errors))
+2026-11-30T08:06:33.7946170Z   File "/Users/runner/work/hanlin-ai/hanlin-ai/Scripts/ProductSplit/LifetimeDiagnostic/darwin_owned_processes.py", line 34, in require
+2026-11-30T08:06:33.7949190Z     raise ValueError(message)
+2026-11-30T08:06:33.7951160Z ValueError: Darwin descendant observation failed: [{'type': 'ValueError', 'message': 'Owned and provisional process bound exceeded'}]
+2026-11-30T08:06:33.8323860Z ##[error]Process completed with exit code 1.
+2026-11-30T08:06:33.8967750Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-11-30T08:06:33.8968160Z with:
+2026-11-30T08:06:33.8968560Z   name: scriptwidget-lifetime-diagnostic-46378393380-1
+2026-11-30T08:06:33.8969070Z   path: build/scriptwidget-lifetime-diagnostic
+2026-11-30T08:06:33.8970380Z   if-no-files-found: warn
+2026-11-30T08:06:33.8970620Z   retention-days: 14
+2026-11-30T08:06:33.8970880Z   compression-level: 6
+2026-11-30T08:06:33.8971180Z   overwrite: false
+2026-11-30T08:06:33.8971430Z   include-hidden-files: false
+2026-11-30T08:06:33.8971790Z   archive: true
+2026-11-30T08:06:33.8971940Z env:
+2026-11-30T08:06:33.8972340Z   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+2026-11-30T08:06:33.8972710Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T08:06:33.8978710Z   COMPOSITION_ROUTE_STARTED_UNIX: 1796025775
+2026-11-30T08:06:33.8979280Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T08:06:33.8980010Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-30T08:06:33.8980540Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T08:06:33.8980980Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T08:06:33.8981530Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T08:06:33.8981880Z ##[endgroup]
+2026-11-30T08:06:35.0087390Z With the provided path, there will be 70 files uploaded
+2026-11-30T08:06:35.0089220Z Artifact name is valid!
+2026-11-30T08:06:35.0089900Z Root directory input is valid!
+2026-11-30T08:06:35.4272880Z Uploading artifact: scriptwidget-lifetime-diagnostic-46378393380-1.zip
+2026-11-30T08:06:35.4274380Z Beginning upload of artifact content to blob storage
+2026-11-30T08:06:36.2395340Z Uploaded bytes 349605
+2026-11-30T08:06:36.3194950Z Finished uploading artifact content to blob storage!
+2026-11-30T08:06:36.3197040Z SHA256 digest of uploaded artifact is 63a4898388cfb52d01b235530c05be72990e374bca277521b535d506ec9d0180
+2026-11-30T08:06:36.3198250Z Finalizing artifact upload
+2026-11-30T08:06:36.8885000Z Artifact scriptwidget-lifetime-diagnostic-46378393380-1 successfully finalized. Artifact ID 15358430014
+2026-11-30T08:06:36.8887840Z Artifact scriptwidget-lifetime-diagnostic-46378393380-1 has been successfully uploaded! Final size is 349605 bytes. Artifact ID is 15358430014
+2026-11-30T08:06:36.8890440Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/46378393380/artifacts/15358430014
+2026-11-30T08:06:36.9198180Z Post job cleanup.
+2026-11-30T08:06:37.1853160Z [command]/opt/homebrew/bin/git version
+2026-11-30T08:06:37.2900740Z git version 2.56.1
+2026-11-30T08:06:37.3418280Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/8aad77ab-c698-44d1-96e9-9997b2757689/.gitconfig'
+2026-11-30T08:06:37.3521610Z Temporarily overriding HOME='/Users/runner/work/_temp/8aad77ab-c698-44d1-96e9-9997b2757689' before making global git config changes
+2026-11-30T08:06:37.3540780Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T08:06:37.3642640Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-11-30T08:06:37.3715600Z Removing SSH command configuration
+2026-11-30T08:06:37.3744240Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T08:06:37.3911490Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T08:06:37.6698780Z Removing HTTP extra header
+2026-11-30T08:06:37.6739420Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T08:06:37.6798360Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T08:06:37.8947460Z Removing includeIf entries pointing to credentials config files
+2026-11-30T08:06:37.9052990Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T08:06:37.9160660Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-11-30T08:06:37.9265170Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-11-30T08:06:37.9368800Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T08:06:37.9471570Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T08:06:37.9744530Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-11-30T08:06:37.9847670Z /Users/runner/work/_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config
+2026-11-30T08:06:38.0139520Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-3e77f6ba\-15f4\-4fdb\-a055\-bb44d0fe4102\.config
+2026-11-30T08:06:38.0155930Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-11-30T08:06:38.0156780Z /Users/runner/work/_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config
+2026-11-30T08:06:38.0228050Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-3e77f6ba\-15f4\-4fdb\-a055\-bb44d0fe4102\.config
+2026-11-30T08:06:38.0259300Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T08:06:38.0260070Z /github/runner_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config
+2026-11-30T08:06:38.0261640Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3e77f6ba\-15f4\-4fdb\-a055\-bb44d0fe4102\.config
+2026-11-30T08:06:38.0271300Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T08:06:38.0272150Z /github/runner_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config
+2026-11-30T08:06:38.0283330Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3e77f6ba\-15f4\-4fdb\-a055\-bb44d0fe4102\.config
+2026-11-30T08:06:38.0324050Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T08:06:38.2118670Z Removing credentials config '/Users/runner/work/_temp/git-credentials-3e77f6ba-15f4-4fdb-a055-bb44d0fe4102.config'
+2026-11-30T08:06:38.2322330Z Cleaning up orphan processes
