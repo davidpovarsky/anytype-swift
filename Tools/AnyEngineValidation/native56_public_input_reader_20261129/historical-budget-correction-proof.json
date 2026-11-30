@@ -1,0 +1,521 @@
+{
+  "schema": "pinkha-native56-public-input-reader-source-derivation-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNRUN_NO_HOST_ADMISSION",
+  "source": {
+    "gitBlob": "f4ad5dac69964ce2e51ebcd9f4fb45fa5c3628c6",
+    "bytes": 57679,
+    "sha256": "a3997c9c503b957cf7bf82b5471a0c57c52ef7b8170ef8bdc0ac7fe4e9d7e788"
+  },
+  "implementationContract": {
+    "gitBlob": "30945ee7279022cc099fb190fda5630b50f6a530",
+    "bytes": 14821,
+    "sha256": "e6c378ffa3c4616d5f52489798e51cc22c3bd0112d030ef740ed54a988c13c6c"
+  },
+  "manifest": {
+    "gitBlob": "eeb50818e9e1365062e141a595630370cc54dd75",
+    "bytes": 2232149,
+    "sha256": "c7ea36b944c7d61480941d43682f86febff07334e3ce4313ecd8b9d6c4abc5a2"
+  },
+  "retainedCapsule": {
+    "gitBlob": "c73e6df109016feb36308aba87b7f3a06f7ccb5a",
+    "bytes": 1531070,
+    "sha256": "cddcffcdb4186a791a54a2f69a2c64affc6a888aa67a59c90591e071d787f004"
+  },
+  "originalRawPins": {
+    "tool": {
+      "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+      "bytes": 2456,
+      "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb"
+    },
+    "stdout": {
+      "gitBlob": "84f7000d4cf98390fa8240b7be4c81f43ae97a28",
+      "bytes": 1793,
+      "sha256": "cc9ea51fa703203054b19fdced8ba3fbaabc85a00a87d0293691c67c6df01cab"
+    },
+    "primary": {
+      "gitBlob": "ef39327a781edde80eaef52a87cad83d35c053fc",
+      "bytes": 1434344,
+      "sha256": "161a2e8a0647633d214dc8f8800b0c23aea1a74aabece62fa0ec53edec011bc1"
+    },
+    "terminal": {
+      "gitBlob": "12492c0cb6e8753cdb9097bd2e5b1ab7d6d37d84",
+      "bytes": 1957,
+      "sha256": "0a960587adf1327342de6b732fec41c7363204031cd70030228e6de61ea0ee7a"
+    },
+    "qualification": {
+      "gitBlob": "826107dfad88876b4787105c70adc599b08f1075",
+      "bytes": 10365,
+      "sha256": "82109d494fab78830fc0d2fdcf39680b13ea7c8e840d58cf7262b76651b38adf"
+    }
+  },
+  "scope": "Exactly one new native56_public_inputs.py file. It does not replace the original os/user reader, public inputs or any aggregate owner.",
+  "predecessor": {
+    "pin": {
+      "gitBlob": "8f78e3ca47cd9b13015cd8150253dce75cd89762",
+      "bytes": 57699,
+      "sha256": "c3f19a0dcf79055619ed6a0e107ae1af8ea5e8f2f298ecccc1496cf8564668fc"
+    },
+    "status": "PRESERVED_UNRUN_INITIAL_DRAFT_OPERATION_BUDGET_DEFECT",
+    "finding": "The exact fixed path-depth lower bound is 2,170,125 redundant guarded operations for the three mandatory passes, before control/payload/caller work, above the unchanged 2,000,000 limit."
+  },
+  "correction": {
+    "rules": [
+      {
+        "number": 1,
+        "occurrences": 1,
+        "old": "        for index, name in enumerate(parts):\n            self._tick()\n            need(self._fstat(fd) == lineage[-1][1],",
+        "new": "        for index, name in enumerate(parts):\n            need(self._fstat(fd) == lineage[-1][1],"
+      },
+      {
+        "number": 2,
+        "occurrences": 1,
+        "old": "    def _finish_leaf(self, observed, label):",
+        "new": "    def _finish_leaf(self, observed, label, *, roots=True):"
+      },
+      {
+        "number": 3,
+        "occurrences": 1,
+        "old": "        need(meta == after == named and parent == observed[\"lineage\"][-1][1],\n             \"held after/named full11 and exact parent used by the actual open\")\n        self._finish_roots(observed)",
+        "new": "        need(meta == after == named and parent == observed[\"lineage\"][-1][1],\n             \"held after/named full11 and exact parent used by the actual open\")\n        if roots:\n            self._finish_roots(observed)"
+      },
+      {
+        "number": 4,
+        "occurrences": 1,
+        "old": "        self._finish_leaf(first, \"first\")\n        final = self._walk",
+        "new": "        self._finish_leaf(first, \"first\", roots=False)\n        final = self._walk"
+      },
+      {
+        "number": 5,
+        "occurrences": 1,
+        "old": "        self._finish_leaf(final, \"final\")\n        self._finish_leaf(first, \"heldFinal\")",
+        "new": "        self._finish_leaf(final, \"final\", roots=False)\n        self._finish_leaf(first, \"heldFinal\")"
+      },
+      {
+        "number": 6,
+        "occurrences": 1,
+        "old": "            for path in self._order:\n                self._tick()\n                _, whole, admission, observed = self._observe(path, \"admit\")",
+        "new": "            for path in self._order:\n                _, whole, admission, observed = self._observe(path, \"admit\")"
+      },
+      {
+        "number": 7,
+        "occurrences": 1,
+        "old": "            for path in selected:\n                self._tick()\n                self._observe(path, \"audit\")",
+        "new": "            for path in selected:\n                self._observe(path, \"audit\")"
+      }
+    ],
+    "forwardRestoresWholeCurrent": true,
+    "inverseRestoresWholePredecessor": true,
+    "changedWholeMethods": [
+      "_walk",
+      "_finish_leaf",
+      "_observe",
+      "admit_all",
+      "audit"
+    ],
+    "unchangedCompleteTopLevelFunctions": [
+      "need",
+      "metadata11",
+      "identity",
+      "pin",
+      "_hex",
+      "_pin_shape",
+      "_pairs",
+      "_finite_float",
+      "_invalid_constant",
+      "_json",
+      "_numeric_identity",
+      "_owner",
+      "_absolute",
+      "_raw_pin",
+      "_original_artifact",
+      "qualify_retained",
+      "validate_manifest",
+      "_plain"
+    ],
+    "unchangedCompleteMethods": [
+      "__init__",
+      "_tick",
+      "_fstat",
+      "_stat",
+      "_acquire",
+      "_release",
+      "_cleanup",
+      "_latch",
+      "_namespace",
+      "_borrowed_meta",
+      "_release_walk",
+      "_finish_roots",
+      "_leaf_rules",
+      "_read_chunk",
+      "_stream",
+      "_make_row",
+      "_row_copy",
+      "_begin",
+      "_ready_path",
+      "read",
+      "file",
+      "tool",
+      "summary",
+      "close"
+    ],
+    "unchangedDefinitionCount": 42,
+    "interpretation": "Only duplicate non-I/O loop checkpoints and repeated same-root fstats inside one observation are removed. Every actual syscall retains a prospective guard; the actual leaf lineage, both full no-follow walks, held before/open/after/named metadata, and final borrowed-root checks remain."
+  },
+  "completeCurrentDefinitionMap": {
+    "normalization": "Complete original source spans at their original indentation, trim trailing blank lines and retain one LF. Multiline strings and brackets are tracked; this is text/byte analysis, not Python parsing or execution.",
+    "topLevel": {
+      "need": {
+        "gitBlob": "22f33b23933efa7d53fdcada4eff59984c643db9",
+        "bytes": 109,
+        "sha256": "d7e014b7a8fe4b7793d9d1bd83aa3ca451df523db09df80a98f3d08b9ac835de"
+      },
+      "metadata11": {
+        "gitBlob": "9715a739823ffa1ff03646948bfba6d76119f2d0",
+        "bytes": 218,
+        "sha256": "d523ff4fa69af025af822a203fb37e18e39220a7069f8657c3c1cd4a9ac8767a"
+      },
+      "identity": {
+        "gitBlob": "0f12620571b33700c49228e255e7ddbe2c23b5b1",
+        "bytes": 287,
+        "sha256": "e80dcd6e43ac7c54e54eee9fed171609abbe3fd69024654f267efab583571b08"
+      },
+      "pin": {
+        "gitBlob": "7f631b800b1a6a2f0735271fad884f62a589c75e",
+        "bytes": 276,
+        "sha256": "d4108a9e2fb62a75c84cdc4c3eafd5ab70f09f76e37e5c81369cb58759349721"
+      },
+      "_hex": {
+        "gitBlob": "acb975a9749bdb1b2a6141f903ce2ff088bd715f",
+        "bytes": 142,
+        "sha256": "c7e82dc8a1221be58d510cd990ef4d8dfe1fd3e4b898ffe20ab623801933e5a9"
+      },
+      "_pin_shape": {
+        "gitBlob": "34346d68bd208b8164aa33ed38a5827c2a0c318c",
+        "bytes": 301,
+        "sha256": "8e3e46a589581ed2df4a055a218072423ea02aa03948d45b02aa51f53aa22ef5"
+      },
+      "_pairs": {
+        "gitBlob": "5ea50d715714604059e0a50513d077b4256edb29",
+        "bytes": 175,
+        "sha256": "b6d69b712aa2785ddb412f85e6478e110d8bbfbfdf30cd0ca200699a75db86e4"
+      },
+      "_finite_float": {
+        "gitBlob": "958198ef002be1b229cac511fb111129105c4ffa",
+        "bytes": 119,
+        "sha256": "2ef2573ddaf06318bbc6a4af652bfd544b9fdf6286524ceb4ca01516936597ee"
+      },
+      "_invalid_constant": {
+        "gitBlob": "0da4a5474628f99ec8c8b27ece09daacc53cd5b2",
+        "bytes": 104,
+        "sha256": "5b42180b7f663afc84b346c879ce197b01220f29992a7b92799b20cdadf4e678"
+      },
+      "_json": {
+        "gitBlob": "ae662b60792318c6ce0d898d23ea0b789cf6a517",
+        "bytes": 272,
+        "sha256": "1da1043006bf1a730889f2bc3809a13339a45066ebf829cf7589763e0be86b3d"
+      },
+      "_numeric_identity": {
+        "gitBlob": "722f39b4e6e168c3234f625ddcf9429713485249",
+        "bytes": 258,
+        "sha256": "05ab2fb08402ffbcaa236643098849ff473a03eb3ed7a8a5a82607c65d1d83a3"
+      },
+      "_owner": {
+        "gitBlob": "bdea3d81071d2763ce5ee590442044e7b1ae347b",
+        "bytes": 271,
+        "sha256": "76741edbdad5d22591c999575e1917e5220d730673958bebdd8a72cc3aae7559"
+      },
+      "_absolute": {
+        "gitBlob": "dbc20263bba4dec4f2c0df79f73a5b10db2682a7",
+        "bytes": 415,
+        "sha256": "830d6fffceeb230252f309a2988c7573115f973e82417c5fcbaf225932131299"
+      },
+      "_raw_pin": {
+        "gitBlob": "b348af6d93a6c8ea815053f927e092b48482af93",
+        "bytes": 220,
+        "sha256": "cfa92efe443dd2eff4eda9fa88738109479c4a5a62fb60993430489fe4209b6b"
+      },
+      "_original_artifact": {
+        "gitBlob": "2e511f19189f3035255e105e25ffd1575a0437fb",
+        "bytes": 867,
+        "sha256": "a179e263b8d3b826c4977592d95cb0899d49951aa8dc47309fc16ecb0e76090e"
+      },
+      "qualify_retained": {
+        "gitBlob": "cb9c266ce7ad85e63c8a08ec4c9f8adacba787b4",
+        "bytes": 11216,
+        "sha256": "bffa9fb20f2b61ea0b59edb27444822a2f3504d93a1ed5fb36def1e5b9f85a01"
+      },
+      "validate_manifest": {
+        "gitBlob": "10a2e8b3518925b4100cfe6180a5228959ed49d7",
+        "bytes": 5201,
+        "sha256": "cb5045835d38b9a3cb19d6fb32975496022470461c322887a9092e4078ac563e"
+      },
+      "_plain": {
+        "gitBlob": "726046123f8a0e442cb06e0564c1b80dc84dc830",
+        "bytes": 309,
+        "sha256": "2194ca1ca65d3bf5a88e7e965d9596812f20f2dacd71c76b630f7d6f2acd754e"
+      }
+    },
+    "methods": {
+      "__init__": {
+        "gitBlob": "4934160c85ebde7225729870a1f62b5e02c09351",
+        "bytes": 4215,
+        "sha256": "8237011ce22b847e01a21bccaae184f56c8109bfab6fec6bdb861ef1dd42ff53"
+      },
+      "_tick": {
+        "gitBlob": "135587001f68f52ca7e06136f5c296bce46bbfea",
+        "bytes": 628,
+        "sha256": "a80a911797b78d090baf29dfa78ad3012908ed590ecacc7938eaabb1f0ccc109"
+      },
+      "_fstat": {
+        "gitBlob": "5cb14bc019135acbf3ce9bd3266667e72eb86577",
+        "bytes": 94,
+        "sha256": "b1b8a7bb63cfb71f65a05f692497b2aea1ff1e12302a5882991e40e651db388f"
+      },
+      "_stat": {
+        "gitBlob": "c3c0fb0e9f3c5fa7080802b68e2c2c5c02c37ac5",
+        "bytes": 551,
+        "sha256": "b55f6476426d73a885370cee196bd04115065716e16f5b90b26b80feecb3ebfa"
+      },
+      "_acquire": {
+        "gitBlob": "fab998d3f245f38daeb90822427b340cd06ede2a",
+        "bytes": 524,
+        "sha256": "ad6f5ece438dbcbc7174a1647d0253e79f162a3eab48be4c99f1bd94e0d7e0f8"
+      },
+      "_release": {
+        "gitBlob": "ed0558ac5ed6787a1e64c3e2159613b45387fb85",
+        "bytes": 438,
+        "sha256": "69f01941d460340bc1eb2c7466b262eb217fa5ac40b60ac745b1126328b28dcc"
+      },
+      "_cleanup": {
+        "gitBlob": "acecff29f4176f212decb059c56d8c9d1a2289ab",
+        "bytes": 437,
+        "sha256": "2709fe7f8035e14b0c0e4da660ac44ed5aaf9e81930f30aa49078220c98a544b"
+      },
+      "_latch": {
+        "gitBlob": "fb8c4f1726552cdfe03adc458b5f889b5e251433",
+        "bytes": 180,
+        "sha256": "a8cce984334b6c1d446ac568f637e2a7a6541b945130303c7adecc6ec6d90564"
+      },
+      "_namespace": {
+        "gitBlob": "9b05197863d4b6ae4067921467bb033e128425ce",
+        "bytes": 1041,
+        "sha256": "6ad4df16cbdda7551f34e9ab15464ad354a4f978d308f9f67da6d78e8c431ee4"
+      },
+      "_borrowed_meta": {
+        "gitBlob": "ee9ed0c290cf8fdab8788fb4cf63bb9dcc7deb8a",
+        "bytes": 234,
+        "sha256": "589b6c8378d19cd60b09c14c7926d79d87bba5b73f69f0c5edce8b8b6df42dc6"
+      },
+      "_walk": {
+        "gitBlob": "395ae04b1616b44c702bdd8394a457f89258d222",
+        "bytes": 3737,
+        "sha256": "a50208e4777e12aa0a1936ed1d096f110c68913ec3b31e5cac20c1a2638d25f5"
+      },
+      "_release_walk": {
+        "gitBlob": "06fdcf5a10e0858d456f6b13f21ca517d2617a0b",
+        "bytes": 225,
+        "sha256": "53d0139a813a0ce70a3acb2c469a493ad9f38e28914349ca9cf5dd3d22ee3664"
+      },
+      "_finish_roots": {
+        "gitBlob": "cd63193e8d20a9b48e147ed35956381c6d337e1c",
+        "bytes": 276,
+        "sha256": "087fdd4239aacdc3dd03b9b456eae74853c6ff82ec67fef57f3af6fa253167c1"
+      },
+      "_finish_leaf": {
+        "gitBlob": "a9681c38efd182f93edfd95a619391e8b3a4c374",
+        "bytes": 630,
+        "sha256": "e5afac1a90301a693f038a2199cb9657446b8bc586fea067be6f4ac960b3dda8"
+      },
+      "_leaf_rules": {
+        "gitBlob": "a9f964a4086f659ae70b78c238cf3a5a6a5516a3",
+        "bytes": 981,
+        "sha256": "c467f831c6eb19cf5b3c6ddb1a6bc2dc85f86fade94db00b2d5b94e7128bf35e"
+      },
+      "_read_chunk": {
+        "gitBlob": "fa8a2e99dedc73d266372e2552f6aa5fc490a2e7",
+        "bytes": 630,
+        "sha256": "a435c225f1dd6ec5bcca9e2b01951c0f13dc823984071c7be331b458f1c359b4"
+      },
+      "_stream": {
+        "gitBlob": "9f9d073088bccfdc744496d8d06d2b822201e3b9",
+        "bytes": 1480,
+        "sha256": "ecb736e17a39aa678f02e2ac2c8cb0566f2a1215e4b049b8c1cc73d97a6a642d"
+      },
+      "_observe": {
+        "gitBlob": "2294edf9f2011bec7c360c7921e983c62b09a294",
+        "bytes": 2859,
+        "sha256": "173df0d61880e7215b249525c9d59476f15195eadb12c8e5a69407486a5bfffb"
+      },
+      "_make_row": {
+        "gitBlob": "c596cf4bf48d3bbc24e52b74c82472b1cb305b47",
+        "bytes": 1061,
+        "sha256": "c4e9bdf74bc3a10a64924a8258aa5602afc77abc1e4f58e3388d0ddde520a374"
+      },
+      "_row_copy": {
+        "gitBlob": "96e7e032da95529e0a50e289af73b41eab7ff2ca",
+        "bytes": 251,
+        "sha256": "ef0a167ed167f690efa5699fe6c9cebb05b986255d0aa20aad4b102e0d0d7308"
+      },
+      "_begin": {
+        "gitBlob": "c7ad94d3790eeeeaecd4a06aeec16979afa785fa",
+        "bytes": 295,
+        "sha256": "564d5cbdd1ebf573ea74bbbe7b157be51c3738a589aca8552274d894f32cd40d"
+      },
+      "_ready_path": {
+        "gitBlob": "6d78d1d50a1be3b00e1bf518972da485566d21c0",
+        "bytes": 190,
+        "sha256": "0d3281700542089c237923911fd0a8b5f25c02dd5b15a0a42d7acb83eb3c64b5"
+      },
+      "admit_all": {
+        "gitBlob": "807b5ce95de87f99a85bb4e73af72c31fae4be03",
+        "bytes": 1314,
+        "sha256": "aed97c50c43d32197d53769b3972c92dab2d63844332f0996f75d1c1d8e464a0"
+      },
+      "read": {
+        "gitBlob": "509ed26519854e69121235fa42f727f9ea452765",
+        "bytes": 859,
+        "sha256": "b737f8147cc37dcbaa451b1cdcce8ed5d3b8ce44d1542624e4cb634cc04161e3"
+      },
+      "file": {
+        "gitBlob": "99a29c49c4241b9f6bd1e8db468c2faf74a86c58",
+        "bytes": 312,
+        "sha256": "9b96ba3631d6160f4b5563eee5b57b229729fead239d2d490529137b9411b1f4"
+      },
+      "tool": {
+        "gitBlob": "94bad23c750a050985fd5e044a6ebce321794ca0",
+        "bytes": 466,
+        "sha256": "71c9330933a94d36aa07b7a3613efd874e237930e54e0e76ad15655ba88cd910"
+      },
+      "audit": {
+        "gitBlob": "65bca99321079fee00ae98bedfee52479de3f622",
+        "bytes": 1758,
+        "sha256": "b7270a5288b2732b6fe53395f74b61be3b221c2f2b25a77c45eb05bc8f14adcd"
+      },
+      "summary": {
+        "gitBlob": "81c703cc1b03ebee6765b1d43bf1156c9da1078e",
+        "bytes": 1846,
+        "sha256": "8e43b3d9228f79eb0159983da9219a94bb18e82274aea0e90997535baf2f7742"
+      },
+      "close": {
+        "gitBlob": "65dcf5e08375ca4b3834de3bc20ead3e6d363e79",
+        "bytes": 482,
+        "sha256": "a25996b3d2967fb1eadd851477632720a94750ef795732fe9e5aac39ed2245da"
+      }
+    }
+  },
+  "wholeUnchangedDonorHelpers": {
+    "donor": {
+      "gitBlob": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047",
+      "bytes": 36783,
+      "sha256": "7a9103ecf224a886dd27210461b0b7eca1dbda6b8a1e10ed791be00805b4f099"
+    },
+    "sourcePeer": {
+      "gitBlob": "05da55eb613a43f35b69c11ea99b7e0f7d5dfcdf",
+      "bytes": 15187,
+      "sha256": "d921c101d415a4856b5da9ef474aa878be0e9358e94aca9d8b0568103bcab490"
+    },
+    "copies": [
+      {
+        "name": "metadata11",
+        "pin": {
+          "gitBlob": "9715a739823ffa1ff03646948bfba6d76119f2d0",
+          "bytes": 218,
+          "sha256": "d523ff4fa69af025af822a203fb37e18e39220a7069f8657c3c1cd4a9ac8767a"
+        },
+        "donorFile": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047"
+      },
+      {
+        "name": "identity",
+        "pin": {
+          "gitBlob": "0f12620571b33700c49228e255e7ddbe2c23b5b1",
+          "bytes": 287,
+          "sha256": "e80dcd6e43ac7c54e54eee9fed171609abbe3fd69024654f267efab583571b08"
+        },
+        "donorFile": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047"
+      },
+      {
+        "name": "pin",
+        "pin": {
+          "gitBlob": "7f631b800b1a6a2f0735271fad884f62a589c75e",
+          "bytes": 276,
+          "sha256": "d4108a9e2fb62a75c84cdc4c3eafd5ab70f09f76e37e5c81369cb58759349721"
+        },
+        "donorFile": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047"
+      }
+    ],
+    "note": "All other module definitions are explicit new code. Similar descriptor design is not represented as an unchanged whole prior class or lifecycle clearance."
+  },
+  "fixedDataJoins": {
+    "rawOriginalsWholeSHA256BytesGit": true,
+    "originalNumericNanosecondsPreservedInUTF8": true,
+    "retainedPrimaryRows": 2141,
+    "manifestRows": 4691,
+    "retainedManifestBytePinsExactlyJoined": 1312,
+    "freshRequiredRows": 3379,
+    "knownAncestorOwnersExactlyJoined": 276,
+    "derivedLiteralAncestors": 1435,
+    "allKnownOwnersBelongToLiteralAncestorUnion": true,
+    "goToolPaths": 6,
+    "supportHeaderPaths": 5,
+    "standardModulePaths": 2,
+    "excludedProjectDirectPaths": 562,
+    "originalNineNullExpectationRowsPreserved": true,
+    "historicalAssemblyProof": {
+      "sources": 60,
+      "visited": 67,
+      "edges": 66
+    },
+    "currentAssemblyProofClaim": false
+  },
+  "operationAccounting": {
+    "initial": {
+      "rows": 4691,
+      "sumAbsoluteComponents": 43963,
+      "perPass": 723375,
+      "threePasses": 2170125,
+      "excludesControlAndPayload": true,
+      "cap": 2000000
+    },
+    "corrected": {
+      "rows": 4691,
+      "sumAbsoluteComponents": 43963,
+      "perPass": 611994,
+      "threePasses": 1835982,
+      "cap": 2000000,
+      "otherConstructorAndReadOperationsRemainCharged": true
+    },
+    "formula": "For N=4691 files and D=43963 absolute path components, one full corrected metadata pass uses 18*N+12*D=611994 checkpoint calls. Three required passes use 1835982. Constructor guards, wrapper calls, fresh whole reads/EOF probes, user read/file/tool calls and any further audits remain cumulatively charged; the remaining 164018 is not a resettable allowance or actual fit claim.",
+    "limitsChanged": false
+  },
+  "EOFClarification": {
+    "authority": "E closed interface clarification in current collaboration",
+    "admittedSizeLimits": {
+      "ordinary": 8388608,
+      "goTool": 134217728
+    },
+    "perFileRequestedAllowance": "Observed size plus one explicit EOF integrity byte",
+    "acceptedBody": "Exactly observed size; any extra byte refuses",
+    "cumulativeRequestedAdmission": "Every actual request, including EOF, prospectively fits remaining 536870912-byte lifetime allowance; charge actual returned bytes afterward",
+    "cumulativeCapChanged": false
+  },
+  "outputOwnership": {
+    "originalAdmissionRowsPreserved": true,
+    "allReturnedListsDictionariesCopied": true,
+    "metadataOnlyReuseGitBlob": null,
+    "readPreservesInitialAdmissionLabelAndRow": true,
+    "noDescriptorNumbersInLineage": true,
+    "summaryIsStateNotRuntimeSuccess": true
+  },
+  "validation": {
+    "wholeSourceCreatedAndReadBack": true,
+    "exactSevenRuleForwardInverse": true,
+    "fortyTwoWholeUnchangedDefinitions": true,
+    "threeWholeDonorHelpersExact": true,
+    "manifestCapsuleOriginalByteJoins": true,
+    "pythonParse": false,
+    "pythonImport": false,
+    "hostExecution": false,
+    "runtimeCapture": false,
+    "compilerTests": false
+  }
+}

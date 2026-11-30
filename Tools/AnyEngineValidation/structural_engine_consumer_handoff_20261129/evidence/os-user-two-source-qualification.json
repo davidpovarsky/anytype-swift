@@ -1,0 +1,114 @@
+{
+  "schema": "pinkha-root-native56-two-osuser-source-whole-byte-read-v1",
+  "status": "QUALIFIED_SOURCE_READ_NOT_GNU_OR_NATIVE_ACCEPTANCE",
+  "sourceModelManifest": "b72a4765f2a699eb474b544030becc7841a1be09",
+  "cgoComparison": "6484beb5be63b8fab6b54dd806ef05c21e6d77dc",
+  "members": [
+    {
+      "path": "osuser-reader.py",
+      "gitBlob": "49b144ff9002ab4d96b2a2fcef0c1f75a005967e",
+      "bytes": 6177,
+      "sha256": "82e583f79039c2a122986177b303dd5eb8d66796943db82215663478d907f093",
+      "wholeReadBack": true
+    },
+    {
+      "path": "original-osuser-tool.json",
+      "gitBlob": "e307ffd55c2a97f74acf9c7cc15d1832c96284e0",
+      "bytes": 3402,
+      "sha256": "a4d903862d56ab0647135b9e134598c2118792a1a80d199c7b17b23f77e50b0a",
+      "wholeReadBack": true
+    },
+    {
+      "path": "original-osuser-stdout.json",
+      "gitBlob": "eba1b87e767164112b5c720263a8701733675049",
+      "bytes": 3000,
+      "sha256": "9d8f40d968d379c04c234ce38820358f6332b7256abeb790937095f8e3bbe876",
+      "wholeReadBack": true
+    },
+    {
+      "path": "original-osuser-decoded.json",
+      "gitBlob": "9356fba635d993ab83ae5a5c21050e2826db8997",
+      "bytes": 8417,
+      "sha256": "2474b09d44020786613e2f36b511be8d628b877c8ae66237f2961f69d4596afc",
+      "wholeReadBack": true
+    },
+    {
+      "path": "cgo_lookup_cgo.go",
+      "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+      "bytes": 3526,
+      "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f",
+      "wholeReadBack": true
+    },
+    {
+      "path": "getgrouplist_unix.go",
+      "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+      "bytes": 601,
+      "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674",
+      "wholeReadBack": true
+    }
+  ],
+  "originalDurationSeconds": 0.05,
+  "originalExitCode": 0,
+  "payloadBytesRead": 4127,
+  "allOwnedDescriptorsClosed": true,
+  "rows": [
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+      "bytes": 3526,
+      "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f",
+      "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+      "fullMetadata11": [
+        "2064",
+        "4729586",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "3526",
+        "8",
+        "1795915070726389306",
+        "1793651780000000000",
+        "1795390907741457233"
+      ],
+      "beforeOpenAfterFinalEqual": true,
+      "expectedBytesAndHashEqualAsOriginallyReported": false
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go",
+      "bytes": 601,
+      "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674",
+      "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+      "fullMetadata11": [
+        "2064",
+        "4729592",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "601",
+        "8",
+        "1795915070732389343",
+        "1793651780000000000",
+        "1795390907742501560"
+      ],
+      "beforeOpenAfterFinalEqual": true,
+      "expectedBytesAndHashEqualAsOriginallyReported": false
+    }
+  ],
+  "scope": {
+    "wholeSourceBytesAndRawPreambles": true,
+    "unmodifiedGenuineGoToolchain": true,
+    "NOATIME": true,
+    "NOFOLLOW": true,
+    "noDirectoryScan": true,
+    "noChildren": true,
+    "noGCCInvocation": true,
+    "noGoCompilerOrTestInvocation": true,
+    "sharedNetRuntimeInputsNotReadOrReplayed": true
+  },
+  "remaining": [
+    "Current full11 binding at later use.",
+    "Exact os/user preamble/header and Cgo-generated-input delta under the actual SDK/ANY compiler contexts.",
+    "No complete native56 or GNU/runtime/release acceptance from these two source observations."
+  ]
+}

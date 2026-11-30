@@ -1,0 +1,118 @@
+{
+  "schema": "pinkha-root-native56-public-reader-source-findings-v1",
+  "status": "SOURCE_CORRECTION_REQUIRED_BEFORE_FIRST_RUNTIME",
+  "subject": {
+    "gitBlob": "f4ad5dac69964ce2e51ebcd9f4fb45fa5c3628c6",
+    "bytes": 57679,
+    "sha256": "a3997c9c503b957cf7bf82b5471a0c57c52ef7b8170ef8bdc0ac7fe4e9d7e788"
+  },
+  "scope": "Root read the complete57679-byte module, independently joined all five original raw bodies and entire4691-path manifest, seven-rule predecessor inverse, all47definition pins,42unchanged spans and3whole donor helpers.",
+  "mechanical": {
+    "currentSource": {
+      "gitBlob": "f4ad5dac69964ce2e51ebcd9f4fb45fa5c3628c6",
+      "bytes": 57679,
+      "sha256": "a3997c9c503b957cf7bf82b5471a0c57c52ef7b8170ef8bdc0ac7fe4e9d7e788"
+    },
+    "predecessorInverseRules": 7,
+    "wholeForward": true,
+    "wholeReverse": true,
+    "controlPins": {
+      "manifest": {
+        "gitBlob": "eeb50818e9e1365062e141a595630370cc54dd75",
+        "bytes": 2232149,
+        "sha256": "c7ea36b944c7d61480941d43682f86febff07334e3ce4313ecd8b9d6c4abc5a2"
+      },
+      "capsule": {
+        "gitBlob": "c73e6df109016feb36308aba87b7f3a06f7ccb5a",
+        "bytes": 1531070,
+        "sha256": "cddcffcdb4186a791a54a2f69a2c64affc6a888aa67a59c90591e071d787f004"
+      }
+    },
+    "originalPins": {
+      "tool": {
+        "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+        "bytes": 2456,
+        "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb"
+      },
+      "stdout": {
+        "gitBlob": "84f7000d4cf98390fa8240b7be4c81f43ae97a28",
+        "bytes": 1793,
+        "sha256": "cc9ea51fa703203054b19fdced8ba3fbaabc85a00a87d0293691c67c6df01cab"
+      },
+      "primary": {
+        "gitBlob": "ef39327a781edde80eaef52a87cad83d35c053fc",
+        "bytes": 1434344,
+        "sha256": "161a2e8a0647633d214dc8f8800b0c23aea1a74aabece62fa0ec53edec011bc1"
+      },
+      "terminal": {
+        "gitBlob": "12492c0cb6e8753cdb9097bd2e5b1ab7d6d37d84",
+        "bytes": 1957,
+        "sha256": "0a960587adf1327342de6b732fec41c7363204031cd70030228e6de61ea0ee7a"
+      },
+      "qualification": {
+        "gitBlob": "826107dfad88876b4787105c70adc599b08f1075",
+        "bytes": 10365,
+        "sha256": "82109d494fab78830fc0d2fdcf39680b13ea7c8e840d58cf7262b76651b38adf"
+      }
+    },
+    "rawOriginalIntegerParsing": true,
+    "rows": 4691,
+    "retained": 1312,
+    "newCount": 3379,
+    "roots": {
+      "goroot": 1448,
+      "module": 3243
+    },
+    "kinds": {
+      "go-tool": 6,
+      "assembly-support": 5,
+      "direct-source": 4554,
+      "standard-module": 2,
+      "effective-go-mod": 124
+    },
+    "knownOwners": 276,
+    "literalAncestors": 1435,
+    "absoluteComponents": 43963,
+    "metadataPassOperations": 611994,
+    "threePassOperations": 1835982,
+    "originalPaths": 2141,
+    "wholeDefinitionMap": {
+      "topLevel": 18,
+      "methods": 29,
+      "allPinsExact": true,
+      "unchangedDefinitions": 42,
+      "exactDonorHelpers": 3
+    }
+  },
+  "findings": [
+    {
+      "id": "FD_REGISTRATION_EXCEPTION",
+      "method": "_acquire",
+      "code": "fd = os.open(...); self._opened[fd] = ...",
+      "issue": "A successful os.open followed by a registration exception can leave an acquired descriptor absent from the ownership registry. Signal masking alone does not cover allocation/registration failure.",
+      "required": "Close the newly acquired descriptor explicitly if registration fails; preserve any uncertain close in bounded fatal custody. Existing aggregate deadlines/FD bound remain."
+    },
+    {
+      "id": "CLOSE_FAILURE_CUSTODY",
+      "method": "_release",
+      "code": "try: os.close(fd) finally: self._opened.pop(fd,None)",
+      "issue": "The finally pop erases ownership on a close exception. During a normal release it does not add closeErrors; later cleanup can show no owned descriptors although closure was not proven.",
+      "required": "Keep explicit bounded uncertain-close custody and failure, never blindly retry an uncertain numeric descriptor that may be reused, and do not claim complete closure while uncertainty remains."
+    },
+    {
+      "id": "GUARD_SCOPE_PRECISION",
+      "kind": "report precision",
+      "issue": "The source report says every syscall has an independent preguard, but signal masks, noninheritability housekeeping and closure bookkeeping are not each preceded by _tick.",
+      "required": "State the actual guarded observation/open/read and bounded atomic cleanup scope precisely. Do not inflate2M or create enough redundant guards to make the original fixed traversal impossible."
+    }
+  ],
+  "runtime": {
+    "hostCalls": 0,
+    "parserCalls": 0,
+    "readerConstruction": 0,
+    "physicalPayloadReads": 0,
+    "compilerOrTests": 0
+  },
+  "priorOperationFinding": "C's preserved8f78 initial duplicate-guard defect and exact correction are independently reproduced. Correctedf4ad three-pass metadata formula1835982 is static, not an actual fit claim.",
+  "next": "C corrects only the finite descriptor/error bookkeeping and report. Root will review the exact delta and retain this original finding before final source clearance."
+}
