@@ -1,0 +1,206 @@
+FILE_CAPABILITY_MODE = "scoped-connector-artifact-file-v1"
+FILE_CAPABILITY_SECRET = "PINKHA_MINIAPPS_COMPANION_FILE_SECRET"
+FILE_CAPABILITY_HOST = "sdmntprnortheu.oaiusercontent.com"
+FILE_CAPABILITY_KEYS = {"mode", "credentialAuthority", "credentialSourceReference",
+    "credentialEnvironmentSlot", "workflowBinding", "credentialDeploymentAuthorized",
+    "sameRepositoryTokenFallbackAllowed", "capability"}
+
+
+def capability_time(value):
+    require(isinstance(value, str) and len(value) <= 64, "Bounded literal capability expiry required")
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    require(parsed.tzinfo is not None and parsed.utcoffset().total_seconds() == 0,
+            "Actual UTC capability expiry required")
+    return parsed.timestamp()
+
+
+def capability_public(transport, minimum_remaining):
+    """Validate public qualification, never infer origin authority from a URL."""
+    require(set(transport) == FILE_CAPABILITY_KEYS and transport["mode"] == FILE_CAPABILITY_MODE
+            and transport["credentialAuthority"] == "ROOT_QUALIFIED_ONE_ARTIFACT_FILE_CAPABILITY"
+            and transport["credentialEnvironmentSlot"] == FILE_CAPABILITY_SECRET
+            and transport["credentialDeploymentAuthorized"] is True
+            and transport["sameRepositoryTokenFallbackAllowed"] is False,
+            "One explicitly qualified dedicated file capability is required")
+    require(transport["workflowBinding"] == {
+        "repository": "davidpovarsky/anytype-swift",
+        "workflowPath": ".github/workflows/pinkha-current-miniapps.yml",
+        "environmentSlot": FILE_CAPABILITY_SECRET, "secretName": FILE_CAPABILITY_SECRET,
+        "publicWorkflowInputAllowed": False}, "Exact private step-secret binding required")
+    value = transport["capability"]
+    require(isinstance(value, dict) and set(value) == {"schema", "provider", "host", "fileId",
+        "fileName", "mimeType", "urlSHA256", "pathSHA256", "expiresAt", "capturedUnix", "artifact"}
+        and value["schema"] == "pinkha-single-artifact-file-capability-v1"
+        and value["provider"] == "GITHUB_CONNECTOR_ARTIFACT_FILE_REFERENCE"
+        and value["host"] == FILE_CAPABILITY_HOST,
+        "Only the observed connector single-file capability interface is supported")
+    require(isinstance(value["fileId"], str) and re.fullmatch(r"[A-Za-z0-9_-]{1,200}", value["fileId"])
+            and isinstance(value["fileName"], str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,240}\.zip", value["fileName"])
+            and value["mimeType"] in ("application/zip", "application/octet-stream")
+            and all(re.fullmatch(r"[0-9a-f]{64}", value[key] or "") for key in ("urlSHA256", "pathSHA256")),
+            "Actual single-file name, identity and capability fingerprints are required")
+    artifact = value["artifact"]
+    require(isinstance(artifact, dict) and set(artifact) == {"repository", "artifactId", "runID", "attempt",
+        "sourceCommit", "bytes", "sha256"} and artifact["repository"] == "davidpovarsky/hanlin-ai"
+        and type(artifact["artifactId"]) is int and artifact["artifactId"] > 0
+        and isinstance(artifact["runID"], str) and re.fullmatch(r"[1-9][0-9]*", artifact["runID"])
+        and type(artifact["attempt"]) is int and artifact["attempt"] > 0
+        and re.fullmatch(r"[0-9a-f]{40}", artifact["sourceCommit"] or "")
+        and type(artifact["bytes"]) is int and 0 < artifact["bytes"] <= ROLE_CAPS["companionEvidence"]
+        and re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"] or ""),
+        "The capability must bind exactly one original companion artifact")
+    source = transport["credentialSourceReference"]
+    require(isinstance(source, dict) and set(source) == {"schema", "tool", "repository", "artifact_id",
+        "file_uri", "originalResponse", "capturedUnix"}
+        and source["schema"] == "pinkha-authenticated-artifact-file-reference-v1"
+        and source["tool"] == "github.download_workflow_artifact"
+        and source["repository"] == artifact["repository"] and source["artifact_id"] == artifact["artifactId"]
+        and source["file_uri"] == {"file_id": value["fileId"], "file_name": value["fileName"],
+            "mime_type": value["mimeType"], "download_url_sha256": value["urlSHA256"]}
+        and set(source["originalResponse"]) == {"bytes", "sha256"}
+        and type(source["originalResponse"]["bytes"]) is int and 0 < source["originalResponse"]["bytes"] <= 65536
+        and re.fullmatch(r"[0-9a-f]{64}", source["originalResponse"]["sha256"] or ""),
+        "Sanitized authenticated tool reference and private original-response fingerprint required")
+    now = time.time()
+    expiry = capability_time(value["expiresAt"])
+    captured = value["capturedUnix"]
+    require(type(captured) in (int, float) and source["capturedUnix"] == captured
+            and 0 < captured <= now and 0 < expiry - captured <= 86400
+            and 0 <= minimum_remaining <= 2100 and expiry - now >= minimum_remaining,
+            "Actual capability expiry cannot cover the bound input window")
+    return {"mode": FILE_CAPABILITY_MODE, "fileId": value["fileId"], "fileName": value["fileName"],
+        "host": value["host"], "urlSHA256": value["urlSHA256"], "pathSHA256": value["pathSHA256"],
+        "expiresAt": value["expiresAt"], "expiresUnix": expiry, "capturedUnix": captured,
+        "artifact": artifact, "credentialRetained": False, "originAcceptanceConferred": False}
+
+
+def capability_secret(transport, minimum_remaining):
+    """Return the private URL only to the downloader; errors never carry it."""
+    try:
+        public = capability_public(transport, minimum_remaining)
+        secret = os.environ.get(FILE_CAPABILITY_SECRET)
+        require(isinstance(secret, str) and 0 < len(secret) <= 16384
+                and not any(character.isspace() or ord(character) < 32 for character in secret)
+                and sha(secret.encode("utf-8")) == public["urlSHA256"],
+                "Missing or mismatched private file capability")
+        parsed = urllib.parse.urlsplit(secret)
+        require(parsed.scheme == "https" and parsed.netloc == FILE_CAPABILITY_HOST
+                and parsed.hostname == FILE_CAPABILITY_HOST and parsed.port is None
+                and not parsed.username and not parsed.password and not parsed.fragment
+                and parsed.path.startswith("/") and not parsed.path.startswith("//")
+                and sha(parsed.path.encode("utf-8")) == public["pathSHA256"],
+                "Unexpected capability origin or object path")
+        decoded = urllib.parse.unquote(parsed.path)
+        require(not any(character.isspace() or ord(character) < 32 for character in decoded)
+                and "\\" not in decoded and all(part not in (".", "..") for part in decoded.split("/")),
+                "Noncanonical capability object path")
+        pairs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True)
+        query = dict(pairs)
+        allowed = {"se", "sp", "sv", "sr", "scid", "skoid", "sktid", "skt", "ske", "sks", "skv", "sig", "st", "spr"}
+        require(0 < len(query) == len(pairs) <= len(allowed) and set(query) <= allowed
+                and {"se", "sp", "sv", "sr", "sig"} <= set(query)
+                and query["sp"] == "r" and query["sr"] == "b"
+                and query["se"] == transport["capability"]["expiresAt"]
+                and capability_time(query["se"]) == public["expiresUnix"]
+                and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", query["sv"])
+                and 16 <= len(query["sig"]) <= 4096 and not any(c.isspace() for c in query["sig"])
+                and all(0 < len(value) <= 4096 for value in query.values())
+                and ("spr" not in query or query["spr"] == "https")
+                and ("st" not in query or capability_time(query["st"]) <= time.time()),
+                "Capability must be one read-only expiring blob with exact signed expiry")
+        return secret, public
+    except BaseException as error:
+        raise ValueError("Private single-artifact capability admission refused (" + type(error).__name__ + ")") from None
+
+
+def transport_admission(request, require_secret=False):
+    transport = request["companionTransport"]
+    mode = transport.get("mode", "actions-token-v1")
+    if mode == "actions-token-v1":
+        require(transport["credentialAuthority"] == "ROOT_QUALIFIED_EXISTING_HANLIN_READ_ROUTE"
+                and isinstance(transport["credentialSourceReference"], dict)
+                and (not require_secret or bool(os.environ.get("PINKHA_COMPANION_ACTIONS_READ_TOKEN"))),
+                "Separate existing Hanlin artifact-read authority is unbound; no same-repository token fallback")
+        return {"mode": mode, "existingOriginalActionsRoute": True}
+    require(mode == FILE_CAPABILITY_MODE, "Unknown companion byte-transport authority")
+    minimum = request["resources"]["inputSeconds"] + request["resources"]["controllerReserveSeconds"]
+    require(minimum == 2100, "Original input and controller-reserve timing must stay exact")
+    public = capability_public(transport, minimum)
+    row = request["inputs"]["artifacts"]["companionEvidence"]
+    source = request["productContract"]["companion"]["source"]["commit"]
+    origin = origin_checked(row, source, "companionEvidence")
+    expected = {"repository": origin["repository"], "artifactId": int(origin["artifactID"]),
+        "runID": str(origin["runID"]), "attempt": origin["attempt"], "sourceCommit": source,
+        "bytes": row["download"]["bytes"], "sha256": row["download"]["sha256"]}
+    require(public["artifact"] == expected and row["download"]["url"] ==
+        "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/" + str(expected["artifactId"]) + "/zip",
+        "Original origin metadata and byte-capability scope differ")
+    if require_secret:
+        capability_secret(transport, minimum)
+    return public
+
+
+def download_capability_artifact(row, origin):
+    """One bounded direct GET; preserve all original archive/source admission."""
+    secret = None
+    try:
+        require(set(origin) == FILE_CAPABILITY_KEYS | {"repository", "artifactId", "artifactBytes", "artifactSHA256"},
+                "Closed one-file transport binding required")
+        transport = {key: origin[key] for key in FILE_CAPABILITY_KEYS}
+        seconds = min(900, remaining("artifact-capability-admission:companionEvidence"))
+        secret, public = capability_secret(transport, seconds)
+        require(public["artifact"]["repository"] == origin["repository"] == "davidpovarsky/hanlin-ai"
+                and public["artifact"]["artifactId"] == origin["artifactId"]
+                and public["artifact"]["bytes"] == origin["artifactBytes"] == row["bytes"]
+                and public["artifact"]["sha256"] == origin["artifactSHA256"] == row["sha256"],
+                "The single-file capability does not name this original archive")
+        os.environ.pop(FILE_CAPABILITY_SECRET, None)
+        target = EVIDENCE / "input-artifacts" / "companionEvidence.download"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        physical(target)
+        deadline = min(time.monotonic() + seconds, DEADLINE)
+        count, digest = 0, hashlib.sha256()
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, request, response, code, message, headers, newurl):
+                raise ValueError("A single-file capability cannot redirect")
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+        request = urllib.request.Request(secret, method="GET", headers={
+            "User-Agent": "Pinkha-Hosted-Original-MiniApps", "Accept": "application/octet-stream"})
+        with opener.open(request, timeout=min(30, remaining("artifact-capability-open:companionEvidence", limit=deadline))) as response:
+            require(response.status == 200 and response.geturl() == secret
+                    and response.headers.get("Content-Encoding", "identity") == "identity",
+                    "Unexpected single-file capability response")
+            length = response.headers.get("Content-Length")
+            require(length is None or (length.isdecimal() and int(length) == row["bytes"]),
+                    "Capability response length differs from original archive")
+            fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, "wb") as stream:
+                while True:
+                    PULSE("artifact-capability-chunk:companionEvidence")
+                    require(time.monotonic() < deadline and time.time() < public["expiresUnix"],
+                            "Single-file capability download deadline")
+                    require(shutil.disk_usage(ROOT).free >= FLOOR, "Artifact download emergency floor")
+                    block = response.read(MIB)
+                    if not block:
+                        break
+                    count += len(block)
+                    require(count <= row["bytes"], "Artifact exceeds frozen length")
+                    digest.update(block)
+                    require(stream.write(block) == len(block), "Complete artifact original write required")
+                stream.flush()
+                os.fsync(stream.fileno())
+        require(count == row["bytes"] and digest.hexdigest() == row["sha256"], "Downloaded artifact identity differs")
+        write(EVIDENCE / "companionEvidence-download.json", dict(row, localPath=str(target),
+            origin=origin, byteTransport=public, wholeBytesVerified=True, credentialRetained=False,
+            capabilityEnvironmentRemoved=True, networkAuthorizationHeaderUsed=False,
+            originalOriginAndProductAdmissionStillRequired=True))
+        return target
+    except BaseException as error:
+        status = getattr(error, "code", None)
+        suffix = " HTTP=" + str(status) if type(status) is int and 100 <= status <= 599 else ""
+        raise ValueError("Single-artifact capability transfer failed (" + type(error).__name__ + suffix + "); no retry") from None
+    finally:
+        os.environ.pop(FILE_CAPABILITY_SECRET, None)
+        secret = None
+
+

@@ -1,0 +1,88 @@
+{
+  "schema": "pinkha-scoped-companion-six-pure-qualification-v1",
+  "status": "PASS_SIX_NEW_SOURCE_BOUNDARIES_ONLY",
+  "preparedHandoff": "f52929756829c5dd104a28463b4282757e47d648",
+  "preparedSourceUnchanged": true,
+  "plan": {
+    "bytes": 2439,
+    "sha256": "39e2af11a0efbe710206785538ddaaf10c107c59cefa7614cda6660505904081",
+    "gitBlob": "6413b148798db1ca2d5a913b55107746c3f88c91"
+  },
+  "originalReceipt": {
+    "bytes": 3908,
+    "sha256": "4719c311bdc8aee0158919c5fc9d9a2f076f294a06c3e6dbb0657129bae36dc4",
+    "gitBlob": "3f3266b1ced0eb546579af4f15b81634a27216d9"
+  },
+  "originalLog": {
+    "bytes": 1278,
+    "sha256": "7ad5c75ee0381a9d313bcbbdce153424a37368e7519c6000eb3ee165eeda291c",
+    "gitBlob": "498d1d2efd806af5026e664f6b25a6af7838e434"
+  },
+  "originalResult": {
+    "bytes": 2703,
+    "sha256": "1df00914f772c628b32c7e05056403cd3a103a3d8621cc85e116fa3dd1134121",
+    "gitBlob": "96b3596a1a13c4bc8e206beff49da86517aade67"
+  },
+  "provider": {
+    "bytes": 795,
+    "sha256": "9f735bc67b5f38281889ab8c1ad5a45911201a3f6308f610686a74178298f6a7",
+    "gitBlob": "0054b551970143537195c24411a4e9a105e380f6"
+  },
+  "actualUniqueStartedMethods": [
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testExactPrivateFileCapabilityKeepsOriginAcceptanceSeparate",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testWriteContainerOrDifferentHostCapabilitiesAreRefused",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testExpiryMustCoverTheWholeOriginalInputAndReserveWindow",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testCapabilityCannotReplaceTheOriginalArtifactSourceBinding",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testPrivateFailureDoesNotExposeTheURLOrUseARepositoryTokenFallback",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testOriginalActionsRouteStillRequiresItsOwnQualifiedAuthority"
+  ],
+  "actualUniquePassedMethods": [
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testExactPrivateFileCapabilityKeepsOriginAcceptanceSeparate",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testWriteContainerOrDifferentHostCapabilitiesAreRefused",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testExpiryMustCoverTheWholeOriginalInputAndReserveWindow",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testCapabilityCannotReplaceTheOriginalArtifactSourceBinding",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testPrivateFailureDoesNotExposeTheURLOrUseARepositoryTokenFallback",
+    "test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.testOriginalActionsRouteStillRequiresItsOwnQualifiedAuthority"
+  ],
+  "observedMethods": 6,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "wholeOwnerInverse": {
+    "operations": 19,
+    "forwardReverse": true,
+    "before": {
+      "bytes": 17311,
+      "sha256": "ca7aff701c32accdd178e717430b856ad4e3b2b02edf801b8a24e04596d98610",
+      "gitBlob": "14db1c6e5b352852a5716b3a36dd71ed7f0f8c7b"
+    },
+    "after": {
+      "bytes": 17325,
+      "sha256": "eb3d42979d6886bf431d905df86e27e5593550214b2ef2b08d0dba9e5962463e",
+      "gitBlob": "260f93efaed194ff590dd526e2c1e729c7327c99"
+    }
+  },
+  "sameFrozenAndStagedBytesAndMetadata": true,
+  "closure": {
+    "sameProcess": true,
+    "auditProcessAttempts": 0,
+    "auditNetworkAttempts": 0,
+    "auditDenials": [],
+    "actualWaitidBeforeAndAfter": "NO_CHILDREN_ECHILD",
+    "reapingRequested": false,
+    "remainingFixtureDirectories": []
+  },
+  "execution": {
+    "providerExitCode": 0,
+    "ownerDurationSeconds": 0.09595648699905723,
+    "unittestDurationFromOriginalLogSeconds": 0.015,
+    "maxRSSKiB": 23940,
+    "ownedAllocatedBytesBeforeFinalReceipt": 139264
+  },
+  "limitations": [
+    "Synthetic capability metadata only; no live credential was acquired or used.",
+    "No real HTTP/archive/product/simulator/Darwin/Swift/native acceptance.",
+    "All product references and activation flags remain unchanged and inactive.",
+    "No previous12, other accepted pure suites or original mounted methods were replayed."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "pinkha-hosted-scoped-transport-source-review-v1",
+  "status": "SOURCE_COMPLETE_INACTIVE_RUNTIME_NOT_RUN",
+  "operationalChanges": {
+    "modified": 8,
+    "added": 5,
+    "activeWorkflowChanges": 0,
+    "sourceMethodsChanged": [
+      "hosted_inputs.download_artifact",
+      "run_hosted_miniapps.inspect",
+      "run_hosted_miniapps.run"
+    ],
+    "newHelpers": [
+      "capability_time",
+      "capability_public",
+      "capability_secret",
+      "transport_admission",
+      "download_capability_artifact"
+    ]
+  },
+  "reviews": [
+    "The two-line companion branch occurs only after the original role/length/digest/repository/artifact/API-origin checks.",
+    "The original Actions branch is byte-identical after removing those two added lines. No same-repository token is used for the new capability route.",
+    "Exact authenticated origin and product admission remain independent of a valid byte capability. Original run/metadata bodies are retained and compared after materialization.",
+    "The URL exists only in a dedicated private environment slot and downloader locals. Public request/receipt fields contain hashes, expiry, file identity and sanitized original-response metadata.",
+    "Closed-schema URL validation pins HTTPS, exact host, exact URL and object-path fingerprints, no credentials/fragment/port, no traversal, read-only blob scope, actual signed expiry and bounded lifetime.",
+    "One direct GET disables proxy use and redirects, sends no Authorization header, writes create-only with O_NOFOLLOW, enforces original byte/time/disk bounds and validates the whole original archive digest.",
+    "Private admission/transfer exceptions are replaced with a constant message plus exception type and optional numeric HTTP status. Suppressed exception context is not printed into the outer original traceback.",
+    "The private environment slot is removed before the transfer and in its finally path. Original safe_environment also excludes secret-suffixed variables; native journey children are created after artifact materialization.",
+    "The complete ZIP/tar/member/path/case/source/custody/materializer/product checks, original child owner, account/ACK/CAS/cold-return methods, timeouts and cleanup are unchanged.",
+    "Six existing profiles change only the whole identities of two controls. Three new Application capability profiles preserve complete methods/resources/data and remain ready=false with all actual references null.",
+    "The separate inactive workflow template adds only the dedicated step-secret binding and explanatory comments. The original template is preserved whole and no registration or dispatch occurred."
+  ],
+  "verification": {
+    "wholeModifiedPairs": 8,
+    "exactAdditions": 5,
+    "splices": 330,
+    "templateDerivationSplices": 37,
+    "actualAST": 3,
+    "candidateImports": 0,
+    "newTestsAuthored": 6,
+    "newTestsExecuted": 0
+  },
+  "remainingRisks": [
+    "No current successful companion/App product is bound; transport cannot confer product acceptance.",
+    "No actual capability scope values or expiry have been read by this lane. A returned scope/host/expiry that fails the strict schema refuses without fallback.",
+    "Queue time may exhaust the capability lifetime; both inspection and run recheck, and transfer checks actual expiry. There is no automatic refresh or retry.",
+    "The credential-bearing raw connector response is retained outside the public repository under Root custody; runtime receives only its qualified sanitized fingerprint.",
+    "The six newly authored validation methods remain NOT_RUN. They do not exercise an actual HTTP transfer, archive, simulator, App or companion."
+  ]
+}

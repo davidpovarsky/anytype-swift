@@ -1,0 +1,2422 @@
+{
+  "schema": "pinkha-scoped-artifact-transport-whole-source-inverse-v1",
+  "receiverHandoffGit": "3e55725207ce7db9d36d54a3f305960f97ad90c8",
+  "pairs": [
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+      "status": "modified",
+      "before": {
+        "bytes": 37149,
+        "sha256": "a24f602c93132dcd6def798ea9b3d77b677a1c787cc858be00b8bbf6ecd5360e",
+        "gitBlob": "5501fe1093696ee1a6b4f08d383c823dddc8a1a1"
+      },
+      "after": {
+        "bytes": 51517,
+        "sha256": "c86e45c353e35ade0d6b028b24c416df64e7497a15ec327b2e07e7ae1789dc0d",
+        "gitBlob": "69c2ced09128b1dac2af5d34e787adcf529e71cc"
+      },
+      "splices": [
+        {
+          "beforeOffset": 432,
+          "afterOffset": 432,
+          "before": "",
+          "after": "\nfrom datetime import datetime"
+        },
+        {
+          "beforeOffset": 1940,
+          "afterOffset": 1970,
+          "before": "",
+          "after": "FILE_CAPABILITY_MODE = \"scoped-connector-artifact-file-v1\"\nFILE_CAPABILITY_SECRET = \"PINKHA_MINIAPPS_COMPANION_FILE_SECRET\"\nFILE_CAPABILITY_HOST = \"sdmntprnortheu.oaiusercontent.com\"\nFILE_CAPABILITY_KEYS = {\"mode\", \"credentialAuthority\", \"credentialSourceReference\",\n    \"credentialEnvironmentSlot\", \"workflowBinding\", \"credentialDeploymentAuthorized\",\n    \"sameRepositoryTokenFallbackAllowed\", \"capability\"}\n\n\ndef capability_time(value):\n    require(isinstance(value, str) and len(value) <= 64, \"Bounded literal capability expiry required\")\n    parsed = datetime.fromisoformat(value.replace(\"Z\", \"+00:00\"))\n    require(parsed.tzinfo is not None and parsed.utcoffset().total_seconds() == 0,\n            \"Actual UTC capability expiry required\")\n    return parsed.timestamp()\n\n\ndef capability_public(transport, minimum_remaining):\n    \"\"\"Validate public qualification, never infer origin authority from a URL.\"\"\"\n    require(set(transport) == FILE_CAPABILITY_KEYS and transport[\"mode\"] == FILE_CAPABILITY_MODE\n            and transport[\"credentialAuthority\"] == \"ROOT_QUALIFIED_ONE_ARTIFACT_FILE_CAPABILITY\"\n            and transport[\"credentialEnvironmentSlot\"] == FILE_CAPABILITY_SECRET\n            and transport[\"credentialDeploymentAuthorized\"] is True\n            and transport[\"sameRepositoryTokenFallbackAllowed\"] is False,\n            \"One explicitly qualified dedicated file capability is required\")\n    require(transport[\"workflowBinding\"] == {\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"workflowPath\": \".github/workflows/pinkha-current-miniapps.yml\",\n        \"environmentSlot\": FILE_CAPABILITY_SECRET, \"secretName\": FILE_CAPABILITY_SECRET,\n        \"publicWorkflowInputAllowed\": False}, \"Exact private step-secret binding required\")\n    value = transport[\"capability\"]\n    require(isinstance(value, dict) and set(value) == {\"schema\", \"provider\", \"host\", \"fileId\",\n        \"fileName\", \"mimeType\", \"urlSHA256\", \"pathSHA256\", \"expiresAt\", \"capturedUnix\", \"artifact\"}\n        and value[\"schema\"] == \"pinkha-single-artifact-file-capability-v1\"\n        and value[\"provider\"] == \"GITHUB_CONNECTOR_ARTIFACT_FILE_REFERENCE\"\n        and value[\"host\"] == FILE_CAPABILITY_HOST,\n        \"Only the observed connector single-file capability interface is supported\")\n    require(isinstance(value[\"fileId\"], str) and re.fullmatch(r\"[A-Za-z0-9_-]{1,200}\", value[\"fileId\"])\n            and isinstance(value[\"fileName\"], str) and re.fullmatch(r\"[A-Za-z0-9_.-]{1,240}\\.zip\", value[\"fileName\"])\n            and value[\"mimeType\"] in (\"application/zip\", \"application/octet-stream\")\n            and all(re.fullmatch(r\"[0-9a-f]{64}\", value[key] or \"\") for key in (\"urlSHA256\", \"pathSHA256\")),\n            \"Actual single-file name, identity and capability fingerprints are required\")\n    artifact = value[\"artifact\"]\n    require(isinstance(artifact, dict) and set(artifact) == {\"repository\", \"artifactId\", \"runID\", \"attempt\",\n        \"sourceCommit\", \"bytes\", \"sha256\"} and artifact[\"repository\"] == \"davidpovarsky/hanlin-ai\"\n        and type(artifact[\"artifactId\"]) is int and artifact[\"artifactId\"] > 0\n        and isinstance(artifact[\"runID\"], str) and re.fullmatch(r\"[1-9][0-9]*\", artifact[\"runID\"])\n        and type(artifact[\"attempt\"]) is int and artifact[\"attempt\"] > 0\n        and re.fullmatch(r\"[0-9a-f]{40}\", artifact[\"sourceCommit\"] or \"\")\n        and type(artifact[\"bytes\"]) is int and 0 < artifact[\"bytes\"] <= ROLE_CAPS[\"companionEvidence\"]\n        and re.fullmatch(r\"[0-9a-f]{64}\", artifact[\"sha256\"] or \"\"),\n        \"The capability must bind exactly one original companion artifact\")\n    source = transport[\"credentialSourceReference\"]\n    require(isinstance(source, dict) and set(source) == {\"schema\", \"tool\", \"repository\", \"artifact_id\",\n        \"file_uri\", \"originalResponse\", \"capturedUnix\"}\n        and source[\"schema\"] == \"pinkha-authenticated-artifact-file-reference-v1\"\n        and source[\"tool\"] == \"github.download_workflow_artifact\"\n        and source[\"repository\"] == artifact[\"repository\"] and source[\"artifact_id\"] == artifact[\"artifactId\"]\n        and source[\"file_uri\"] == {\"file_id\": value[\"fileId\"], \"file_name\": value[\"fileName\"],\n            \"mime_type\": value[\"mimeType\"], \"download_url_sha256\": value[\"urlSHA256\"]}\n        and set(source[\"originalResponse\"]) == {\"bytes\", \"sha256\"}\n        and type(source[\"originalResponse\"][\"bytes\"]) is int and 0 < source[\"originalResponse\"][\"bytes\"] <= 65536\n        and re.fullmatch(r\"[0-9a-f]{64}\", source[\"originalResponse\"][\"sha256\"] or \"\"),\n        \"Sanitized authenticated tool reference and private original-response fingerprint required\")\n    now = time.time()\n    expiry = capability_time(value[\"expiresAt\"])\n    captured = value[\"capturedUnix\"]\n    require(type(captured) in (int, float) and source[\"capturedUnix\"] == captured\n            and 0 < captured <= now and 0 < expiry - captured <= 86400\n            and 0 <= minimum_remaining <= 2100 and expiry - now >= minimum_remaining,\n            \"Actual capability expiry cannot cover the bound input window\")\n    return {\"mode\": FILE_CAPABILITY_MODE, \"fileId\": value[\"fileId\"], \"fileName\": value[\"fileName\"],\n        \"host\": value[\"host\"], \"urlSHA256\": value[\"urlSHA256\"], \"pathSHA256\": value[\"pathSHA256\"],\n        \"expiresAt\": value[\"expiresAt\"], \"expiresUnix\": expiry, \"capturedUnix\": captured,\n        \"artifact\": artifact, \"credentialRetained\": False, \"originAcceptanceConferred\": False}\n\n\ndef capability_secret(transport, minimum_remaining):\n    \"\"\"Return the private URL only to the downloader; errors never carry it.\"\"\"\n    try:\n        public = capability_public(transport, minimum_remaining)\n        secret = os.environ.get(FILE_CAPABILITY_SECRET)\n        require(isinstance(secret, str) and 0 < len(secret) <= 16384\n                and not any(character.isspace() or ord(character) < 32 for character in secret)\n                and sha(secret.encode(\"utf-8\")) == public[\"urlSHA256\"],\n                \"Missing or mismatched private file capability\")\n        parsed = urllib.parse.urlsplit(secret)\n        require(parsed.scheme == \"https\" and parsed.netloc == FILE_CAPABILITY_HOST\n                and parsed.hostname == FILE_CAPABILITY_HOST and parsed.port is None\n                and not parsed.username and not parsed.password and not parsed.fragment\n                and parsed.path.startswith(\"/\") and not parsed.path.startswith(\"//\")\n                and sha(parsed.path.encode(\"utf-8\")) == public[\"pathSHA256\"],\n                \"Unexpected capability origin or object path\")\n        decoded = urllib.parse.unquote(parsed.path)\n        require(not any(character.isspace() or ord(character) < 32 for character in decoded)\n                and \"\\\\\" not in decoded and all(part not in (\".\", \"..\") for part in decoded.split(\"/\")),\n                \"Noncanonical capability object path\")\n        pairs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True)\n        query = dict(pairs)\n        allowed = {\"se\", \"sp\", \"sv\", \"sr\", \"scid\", \"skoid\", \"sktid\", \"skt\", \"ske\", \"sks\", \"skv\", \"sig\", \"st\", \"spr\"}\n        require(0 < len(query) == len(pairs) <= len(allowed) and set(query) <= allowed\n                and {\"se\", \"sp\", \"sv\", \"sr\", \"sig\"} <= set(query)\n                and query[\"sp\"] == \"r\" and query[\"sr\"] == \"b\"\n                and query[\"se\"] == transport[\"capability\"][\"expiresAt\"]\n                and capability_time(query[\"se\"]) == public[\"expiresUnix\"]\n                and re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\", query[\"sv\"])\n                and 16 <= len(query[\"sig\"]) <= 4096 and not any(c.isspace() for c in query[\"sig\"])\n                and all(0 < len(value) <= 4096 for value in query.values())\n                and (\"spr\" not in query or query[\"spr\"] == \"https\")\n                and (\"st\" not in query or capability_time(query[\"st\"]) <= time.time()),\n                \"Capability must be one read-only expiring blob with exact signed expiry\")\n        return secret, public\n    except BaseException as error:\n        raise ValueError(\"Private single-artifact capability admission refused (\" + type(error).__name__ + \")\") from None\n\n\ndef transport_admission(request, require_secret=False):\n    transport = request[\"companionTransport\"]\n    mode = transport.get(\"mode\", \"actions-token-v1\")\n    if mode == \"actions-token-v1\":\n        require(transport[\"credentialAuthority\"] == \"ROOT_QUALIFIED_EXISTING_HANLIN_READ_ROUTE\"\n                and isinstance(transport[\"credentialSourceReference\"], dict)\n                and (not require_secret or bool(os.environ.get(\"PINKHA_COMPANION_ACTIONS_READ_TOKEN\"))),\n                \"Separate existing Hanlin artifact-read authority is unbound; no same-repository token fallback\")\n        return {\"mode\": mode, \"existingOriginalActionsRoute\": True}\n    require(mode == FILE_CAPABILITY_MODE, \"Unknown companion byte-transport authority\")\n    minimum = request[\"resources\"][\"inputSeconds\"] + request[\"resources\"][\"controllerReserveSeconds\"]\n    require(minimum == 2100, \"Original input and controller-reserve timing must stay exact\")\n    public = capability_public(transport, minimum)\n    row = request[\"inputs\"][\"artifacts\"][\"companionEvidence\"]\n    source = request[\"productContract\"][\"companion\"][\"source\"][\"commit\"]\n    origin = origin_checked(row, source, \"companionEvidence\")\n    expected = {\"repository\": origin[\"repository\"], \"artifactId\": int(origin[\"artifactID\"]),\n        \"runID\": str(origin[\"runID\"]), \"attempt\": origin[\"attempt\"], \"sourceCommit\": source,\n        \"bytes\": row[\"download\"][\"bytes\"], \"sha256\": row[\"download\"][\"sha256\"]}\n    require(public[\"artifact\"] == expected and row[\"download\"][\"url\"] ==\n        \"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/\" + str(expected[\"artifactId\"]) + \"/zip\",\n        \"Original origin metadata and byte-capability scope differ\")\n    if require_secret:\n        capability_secret(transport, minimum)\n    return public\n\n\ndef download_capability_artifact(row, origin):\n    \"\"\"One bounded direct GET; preserve all original archive/source admission.\"\"\"\n    secret = None\n    try:\n        require(set(origin) == FILE_CAPABILITY_KEYS | {\"repository\", \"artifactId\", \"artifactBytes\", \"artifactSHA256\"},\n                \"Closed one-file transport binding required\")\n        transport = {key: origin[key] for key in FILE_CAPABILITY_KEYS}\n        seconds = min(900, remaining(\"artifact-capability-admission:companionEvidence\"))\n        secret, public = capability_secret(transport, seconds)\n        require(public[\"artifact\"][\"repository\"] == origin[\"repository\"] == \"davidpovarsky/hanlin-ai\"\n                and public[\"artifact\"][\"artifactId\"] == origin[\"artifactId\"]\n                and public[\"artifact\"][\"bytes\"] == origin[\"artifactBytes\"] == row[\"bytes\"]\n                and public[\"artifact\"][\"sha256\"] == origin[\"artifactSHA256\"] == row[\"sha256\"],\n                \"The single-file capability does not name this original archive\")\n        os.environ.pop(FILE_CAPABILITY_SECRET, None)\n        target = EVIDENCE / \"input-artifacts\" / \"companionEvidence.download\"\n        target.parent.mkdir(parents=True, exist_ok=True)\n        physical(target)\n        deadline = min(time.monotonic() + seconds, DEADLINE)\n        count, digest = 0, hashlib.sha256()\n        class NoRedirect(urllib.request.HTTPRedirectHandler):\n            def redirect_request(self, request, response, code, message, headers, newurl):\n                raise ValueError(\"A single-file capability cannot redirect\")\n        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())\n        request = urllib.request.Request(secret, method=\"GET\", headers={\n            \"User-Agent\": \"Pinkha-Hosted-Original-MiniApps\", \"Accept\": \"application/octet-stream\"})\n        with opener.open(request, timeout=min(30, remaining(\"artifact-capability-open:companionEvidence\", limit=deadline))) as response:\n            require(response.status == 200 and response.geturl() == secret\n                    and response.headers.get(\"Content-Encoding\", \"identity\") == \"identity\",\n                    \"Unexpected single-file capability response\")\n            length = response.headers.get(\"Content-Length\")\n            require(length is None or (length.isdecimal() and int(length) == row[\"bytes\"]),\n                    \"Capability response length differs from original archive\")\n            fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)\n            with os.fdopen(fd, \"wb\") as stream:\n                while True:\n                    PULSE(\"artifact-capability-chunk:companionEvidence\")\n                    require(time.monotonic() < deadline and time.time() < public[\"expiresUnix\"],\n                            \"Single-file capability download deadline\")\n                    require(shutil.disk_usage(ROOT).free >= FLOOR, \"Artifact download emergency floor\")\n                    block = response.read(MIB)\n                    if not block:\n                        break\n                    count += len(block)\n                    require(count <= row[\"bytes\"], \"Artifact exceeds frozen length\")\n                    digest.update(block)\n                    require(stream.write(block) == len(block), \"Complete artifact original write required\")\n                stream.flush()\n                os.fsync(stream.fileno())\n        require(count == row[\"bytes\"] and digest.hexdigest() == row[\"sha256\"], \"Downloaded artifact identity differs\")\n        write(EVIDENCE / \"companionEvidence-download.json\", dict(row, localPath=str(target),\n            origin=origin, byteTransport=public, wholeBytesVerified=True, credentialRetained=False,\n            capabilityEnvironmentRemoved=True, networkAuthorizationHeaderUsed=False,\n            originalOriginAndProductAdmissionStillRequired=True))\n        return target\n    except BaseException as error:\n        status = getattr(error, \"code\", None)\n        suffix = \" HTTP=\" + str(status) if type(status) is int and 100 <= status <= 599 else \"\"\n        raise ValueError(\"Single-artifact capability transfer failed (\" + type(error).__name__ + suffix + \"); no retry\") from None\n    finally:\n        os.environ.pop(FILE_CAPABILITY_SECRET, None)\n        secret = None\n\n\n\n"
+        },
+        {
+          "beforeOffset": 3195,
+          "afterOffset": 17423,
+          "before": "",
+          "after": ")\n    if role == \"companionEvidence\" and origin.get(\"mode\") == FILE_CAPABILITY_MODE:\n        return download_capability_artifact(row, origin"
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.file-capability.ready-false.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "bytes": 41524,
+        "sha256": "541f52d8ea3f0279eda68b2f3f50cdf170ea09f4a50b1d5594cba83a0d4502b2",
+        "gitBlob": "4e19c9f7dcb8ea90edba1c24fd2b2b89ef7bd7e1"
+      },
+      "restoringAction": "Remove only this exact new path",
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.ready-false.json",
+      "status": "modified",
+      "before": {
+        "bytes": 40543,
+        "sha256": "e2ee62b31107b570e1910035dd51c999b5622cfee60ce5a2ec8621fc59d946e9",
+        "gitBlob": "fa057139f65ba84f91a27f1aa0992c27cf6109d6"
+      },
+      "after": {
+        "bytes": 40543,
+        "sha256": "2105abe5804f72d7bf7c9d33e33444d050a4bc6dd2e9a541ee4527fe42f8a9f0",
+        "gitBlob": "42b413d36c173a22226c3234dfba5bba1d727abc"
+      },
+      "splices": [
+        {
+          "beforeOffset": 3336,
+          "afterOffset": 3336,
+          "before": "3",
+          "after": "5151"
+        },
+        {
+          "beforeOffset": 3338,
+          "afterOffset": 3341,
+          "before": "149",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3360,
+          "afterOffset": 3360,
+          "before": "",
+          "after": "c86e45c353e35"
+        },
+        {
+          "beforeOffset": 3361,
+          "afterOffset": 3374,
+          "before": "",
+          "after": "de0d6b028b"
+        },
+        {
+          "beforeOffset": 3363,
+          "afterOffset": 3386,
+          "before": "",
+          "after": "c416d"
+        },
+        {
+          "beforeOffset": 3365,
+          "afterOffset": 3393,
+          "before": "02c",
+          "after": "4e74"
+        },
+        {
+          "beforeOffset": 3369,
+          "afterOffset": 3398,
+          "before": "3132dcd6def798ea9b3d77b67",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3397,
+          "afterOffset": 3401,
+          "before": "",
+          "after": "5e"
+        },
+        {
+          "beforeOffset": 3398,
+          "afterOffset": 3404,
+          "before": "",
+          "after": "327b2e07e7ae1"
+        },
+        {
+          "beforeOffset": 3400,
+          "afterOffset": 3419,
+          "before": "7",
+          "after": "9d"
+        },
+        {
+          "beforeOffset": 3402,
+          "afterOffset": 3422,
+          "before": "c858be",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3409,
+          "afterOffset": 3423,
+          "before": "0b8bbf6ec",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3419,
+          "afterOffset": 3424,
+          "before": "5360e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3445,
+          "afterOffset": 3445,
+          "before": "5501f",
+          "after": "69c2c"
+        },
+        {
+          "beforeOffset": 3451,
+          "afterOffset": 3451,
+          "before": "1",
+          "after": "d"
+        },
+        {
+          "beforeOffset": 3454,
+          "afterOffset": 3454,
+          "before": "3696ee",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3461,
+          "afterOffset": 3455,
+          "before": "",
+          "after": "28b1d"
+        },
+        {
+          "beforeOffset": 3462,
+          "afterOffset": 3461,
+          "before": "6b4",
+          "after": "c2a"
+        },
+        {
+          "beforeOffset": 3466,
+          "afterOffset": 3465,
+          "before": "08",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 3470,
+          "afterOffset": 3468,
+          "before": "",
+          "after": "4e7"
+        },
+        {
+          "beforeOffset": 3471,
+          "afterOffset": 3472,
+          "before": "3c823dd",
+          "after": "7a"
+        },
+        {
+          "beforeOffset": 3480,
+          "afterOffset": 3476,
+          "before": "8a",
+          "after": "f529e7"
+        },
+        {
+          "beforeOffset": 3483,
+          "afterOffset": 3483,
+          "before": "a1",
+          "after": "cc"
+        },
+        {
+          "beforeOffset": 4025,
+          "afterOffset": 4025,
+          "before": "",
+          "after": "35"
+        },
+        {
+          "beforeOffset": 4026,
+          "afterOffset": 4028,
+          "before": "102",
+          "after": "9"
+        },
+        {
+          "beforeOffset": 4048,
+          "afterOffset": 4048,
+          "before": "",
+          "after": "be09f298dd08e285f"
+        },
+        {
+          "beforeOffset": 4050,
+          "afterOffset": 4067,
+          "before": "7",
+          "after": "c69"
+        },
+        {
+          "beforeOffset": 4052,
+          "afterOffset": 4071,
+          "before": "c",
+          "after": "663665"
+        },
+        {
+          "beforeOffset": 4056,
+          "afterOffset": 4080,
+          "before": "62",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4059,
+          "afterOffset": 4081,
+          "before": "",
+          "after": "b"
+        },
+        {
+          "beforeOffset": 4060,
+          "afterOffset": 4083,
+          "before": "",
+          "after": "ddc8f3a"
+        },
+        {
+          "beforeOffset": 4061,
+          "afterOffset": 4091,
+          "before": "b2",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4065,
+          "afterOffset": 4093,
+          "before": "67",
+          "after": "4d44a01"
+        },
+        {
+          "beforeOffset": 4069,
+          "afterOffset": 4102,
+          "before": "",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4070,
+          "afterOffset": 4104,
+          "before": "48819785ca",
+          "after": "0e"
+        },
+        {
+          "beforeOffset": 4081,
+          "afterOffset": 4107,
+          "before": "fd",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4085,
+          "afterOffset": 4109,
+          "before": "",
+          "after": "7"
+        },
+        {
+          "beforeOffset": 4086,
+          "afterOffset": 4111,
+          "before": "50cb0e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4093,
+          "afterOffset": 4112,
+          "before": "bd9d895c4f6d556fb25",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4133,
+          "afterOffset": 4133,
+          "before": "",
+          "after": "b7b"
+        },
+        {
+          "beforeOffset": 4134,
+          "afterOffset": 4137,
+          "before": "9",
+          "after": "6b8"
+        },
+        {
+          "beforeOffset": 4136,
+          "afterOffset": 4141,
+          "before": "1",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4138,
+          "afterOffset": 4142,
+          "before": "d",
+          "after": "a6"
+        },
+        {
+          "beforeOffset": 4140,
+          "afterOffset": 4145,
+          "before": "2",
+          "after": "8"
+        },
+        {
+          "beforeOffset": 4143,
+          "afterOffset": 4148,
+          "before": "",
+          "after": "288b000b"
+        },
+        {
+          "beforeOffset": 4144,
+          "afterOffset": 4157,
+          "before": "d26",
+          "after": "4a070e"
+        },
+        {
+          "beforeOffset": 4148,
+          "afterOffset": 4164,
+          "before": "022c3047",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4157,
+          "afterOffset": 4166,
+          "before": "2acc61669a",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4169,
+          "afterOffset": 4168,
+          "before": "0",
+          "after": "f"
+        },
+        {
+          "beforeOffset": 4171,
+          "afterOffset": 4170,
+          "before": "e4",
+          "after": "71a"
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.ready-false.json",
+      "status": "modified",
+      "before": {
+        "bytes": 33560,
+        "sha256": "c5bd640a3bc9541c24ca404c38a6ef5efd30a14d658b9b08b693ad505bfac465",
+        "gitBlob": "7de565e233f67a088ee0cbd1ed2ccba4f35a4728"
+      },
+      "after": {
+        "bytes": 33560,
+        "sha256": "52dc0f5b969a5d87d203afd62bd082e399f51dcd00207dfb060227bd5d483c54",
+        "gitBlob": "9fdfaa4d7426ebc1d6ce7371fdb952b8a74b98fe"
+      },
+      "splices": [
+        {
+          "beforeOffset": 3421,
+          "afterOffset": 3421,
+          "before": "3",
+          "after": "5151"
+        },
+        {
+          "beforeOffset": 3423,
+          "afterOffset": 3426,
+          "before": "149",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3445,
+          "afterOffset": 3445,
+          "before": "",
+          "after": "c86e45c353e35"
+        },
+        {
+          "beforeOffset": 3446,
+          "afterOffset": 3459,
+          "before": "",
+          "after": "de0d6b028b"
+        },
+        {
+          "beforeOffset": 3448,
+          "afterOffset": 3471,
+          "before": "",
+          "after": "c416d"
+        },
+        {
+          "beforeOffset": 3450,
+          "afterOffset": 3478,
+          "before": "02c",
+          "after": "4e74"
+        },
+        {
+          "beforeOffset": 3454,
+          "afterOffset": 3483,
+          "before": "3132dcd6def798ea9b3d77b67",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3482,
+          "afterOffset": 3486,
+          "before": "",
+          "after": "5e"
+        },
+        {
+          "beforeOffset": 3483,
+          "afterOffset": 3489,
+          "before": "",
+          "after": "327b2e07e7ae1"
+        },
+        {
+          "beforeOffset": 3485,
+          "afterOffset": 3504,
+          "before": "7",
+          "after": "9d"
+        },
+        {
+          "beforeOffset": 3487,
+          "afterOffset": 3507,
+          "before": "c858be",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3494,
+          "afterOffset": 3508,
+          "before": "0b8bbf6ec",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3504,
+          "afterOffset": 3509,
+          "before": "5360e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3530,
+          "afterOffset": 3530,
+          "before": "5501f",
+          "after": "69c2c"
+        },
+        {
+          "beforeOffset": 3536,
+          "afterOffset": 3536,
+          "before": "1",
+          "after": "d"
+        },
+        {
+          "beforeOffset": 3539,
+          "afterOffset": 3539,
+          "before": "3696ee",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3546,
+          "afterOffset": 3540,
+          "before": "",
+          "after": "28b1d"
+        },
+        {
+          "beforeOffset": 3547,
+          "afterOffset": 3546,
+          "before": "6b4",
+          "after": "c2a"
+        },
+        {
+          "beforeOffset": 3551,
+          "afterOffset": 3550,
+          "before": "08",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 3555,
+          "afterOffset": 3553,
+          "before": "",
+          "after": "4e7"
+        },
+        {
+          "beforeOffset": 3556,
+          "afterOffset": 3557,
+          "before": "3c823dd",
+          "after": "7a"
+        },
+        {
+          "beforeOffset": 3565,
+          "afterOffset": 3561,
+          "before": "8a",
+          "after": "f529e7"
+        },
+        {
+          "beforeOffset": 3568,
+          "afterOffset": 3568,
+          "before": "a1",
+          "after": "cc"
+        },
+        {
+          "beforeOffset": 4110,
+          "afterOffset": 4110,
+          "before": "",
+          "after": "35"
+        },
+        {
+          "beforeOffset": 4111,
+          "afterOffset": 4113,
+          "before": "102",
+          "after": "9"
+        },
+        {
+          "beforeOffset": 4133,
+          "afterOffset": 4133,
+          "before": "",
+          "after": "be09f298dd08e285f"
+        },
+        {
+          "beforeOffset": 4135,
+          "afterOffset": 4152,
+          "before": "7",
+          "after": "c69"
+        },
+        {
+          "beforeOffset": 4137,
+          "afterOffset": 4156,
+          "before": "c",
+          "after": "663665"
+        },
+        {
+          "beforeOffset": 4141,
+          "afterOffset": 4165,
+          "before": "62",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4144,
+          "afterOffset": 4166,
+          "before": "",
+          "after": "b"
+        },
+        {
+          "beforeOffset": 4145,
+          "afterOffset": 4168,
+          "before": "",
+          "after": "ddc8f3a"
+        },
+        {
+          "beforeOffset": 4146,
+          "afterOffset": 4176,
+          "before": "b2",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4150,
+          "afterOffset": 4178,
+          "before": "67",
+          "after": "4d44a01"
+        },
+        {
+          "beforeOffset": 4154,
+          "afterOffset": 4187,
+          "before": "",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4155,
+          "afterOffset": 4189,
+          "before": "48819785ca",
+          "after": "0e"
+        },
+        {
+          "beforeOffset": 4166,
+          "afterOffset": 4192,
+          "before": "fd",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4170,
+          "afterOffset": 4194,
+          "before": "",
+          "after": "7"
+        },
+        {
+          "beforeOffset": 4171,
+          "afterOffset": 4196,
+          "before": "50cb0e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4178,
+          "afterOffset": 4197,
+          "before": "bd9d895c4f6d556fb25",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4218,
+          "afterOffset": 4218,
+          "before": "",
+          "after": "b7b"
+        },
+        {
+          "beforeOffset": 4219,
+          "afterOffset": 4222,
+          "before": "9",
+          "after": "6b8"
+        },
+        {
+          "beforeOffset": 4221,
+          "afterOffset": 4226,
+          "before": "1",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4223,
+          "afterOffset": 4227,
+          "before": "d",
+          "after": "a6"
+        },
+        {
+          "beforeOffset": 4225,
+          "afterOffset": 4230,
+          "before": "2",
+          "after": "8"
+        },
+        {
+          "beforeOffset": 4228,
+          "afterOffset": 4233,
+          "before": "",
+          "after": "288b000b"
+        },
+        {
+          "beforeOffset": 4229,
+          "afterOffset": 4242,
+          "before": "d26",
+          "after": "4a070e"
+        },
+        {
+          "beforeOffset": 4233,
+          "afterOffset": 4249,
+          "before": "022c3047",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4242,
+          "afterOffset": 4251,
+          "before": "2acc61669a",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4254,
+          "afterOffset": 4253,
+          "before": "0",
+          "after": "f"
+        },
+        {
+          "beforeOffset": 4256,
+          "afterOffset": 4255,
+          "before": "e4",
+          "after": "71a"
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.file-capability.ready-false.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "bytes": 42059,
+        "sha256": "b7f364d57f9710417087f2d6d79a7475a7c0c1091f553d277620f3d910b4a830",
+        "gitBlob": "9cd4cda959f8714cd9e7172cb6e75b8ba363aceb"
+      },
+      "restoringAction": "Remove only this exact new path",
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.ready-false.json",
+      "status": "modified",
+      "before": {
+        "bytes": 41078,
+        "sha256": "66e05909ac3b3be675075dd3bf6dde4183d846ddeeecd932f4bafce28cb67c21",
+        "gitBlob": "d96d2c8f43ba11d61eaf7b27e692e559957b7b06"
+      },
+      "after": {
+        "bytes": 41078,
+        "sha256": "8b700807761c968be308d250135724251ddf1b5ce2c3fcd52afe47d0d2602535",
+        "gitBlob": "55806d958e1d76d34ee16a1445f1907f8965140f"
+      },
+      "splices": [
+        {
+          "beforeOffset": 3330,
+          "afterOffset": 3330,
+          "before": "3",
+          "after": "5151"
+        },
+        {
+          "beforeOffset": 3332,
+          "afterOffset": 3335,
+          "before": "149",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3354,
+          "afterOffset": 3354,
+          "before": "",
+          "after": "c86e45c353e35"
+        },
+        {
+          "beforeOffset": 3355,
+          "afterOffset": 3368,
+          "before": "",
+          "after": "de0d6b028b"
+        },
+        {
+          "beforeOffset": 3357,
+          "afterOffset": 3380,
+          "before": "",
+          "after": "c416d"
+        },
+        {
+          "beforeOffset": 3359,
+          "afterOffset": 3387,
+          "before": "02c",
+          "after": "4e74"
+        },
+        {
+          "beforeOffset": 3363,
+          "afterOffset": 3392,
+          "before": "3132dcd6def798ea9b3d77b67",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3391,
+          "afterOffset": 3395,
+          "before": "",
+          "after": "5e"
+        },
+        {
+          "beforeOffset": 3392,
+          "afterOffset": 3398,
+          "before": "",
+          "after": "327b2e07e7ae1"
+        },
+        {
+          "beforeOffset": 3394,
+          "afterOffset": 3413,
+          "before": "7",
+          "after": "9d"
+        },
+        {
+          "beforeOffset": 3396,
+          "afterOffset": 3416,
+          "before": "c858be",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3403,
+          "afterOffset": 3417,
+          "before": "0b8bbf6ec",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3413,
+          "afterOffset": 3418,
+          "before": "5360e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3439,
+          "afterOffset": 3439,
+          "before": "5501f",
+          "after": "69c2c"
+        },
+        {
+          "beforeOffset": 3445,
+          "afterOffset": 3445,
+          "before": "1",
+          "after": "d"
+        },
+        {
+          "beforeOffset": 3448,
+          "afterOffset": 3448,
+          "before": "3696ee",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3455,
+          "afterOffset": 3449,
+          "before": "",
+          "after": "28b1d"
+        },
+        {
+          "beforeOffset": 3456,
+          "afterOffset": 3455,
+          "before": "6b4",
+          "after": "c2a"
+        },
+        {
+          "beforeOffset": 3460,
+          "afterOffset": 3459,
+          "before": "08",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 3464,
+          "afterOffset": 3462,
+          "before": "",
+          "after": "4e7"
+        },
+        {
+          "beforeOffset": 3465,
+          "afterOffset": 3466,
+          "before": "3c823dd",
+          "after": "7a"
+        },
+        {
+          "beforeOffset": 3474,
+          "afterOffset": 3470,
+          "before": "8a",
+          "after": "f529e7"
+        },
+        {
+          "beforeOffset": 3477,
+          "afterOffset": 3477,
+          "before": "a1",
+          "after": "cc"
+        },
+        {
+          "beforeOffset": 4019,
+          "afterOffset": 4019,
+          "before": "",
+          "after": "35"
+        },
+        {
+          "beforeOffset": 4020,
+          "afterOffset": 4022,
+          "before": "102",
+          "after": "9"
+        },
+        {
+          "beforeOffset": 4042,
+          "afterOffset": 4042,
+          "before": "",
+          "after": "be09f298dd08e285f"
+        },
+        {
+          "beforeOffset": 4044,
+          "afterOffset": 4061,
+          "before": "7",
+          "after": "c69"
+        },
+        {
+          "beforeOffset": 4046,
+          "afterOffset": 4065,
+          "before": "c",
+          "after": "663665"
+        },
+        {
+          "beforeOffset": 4050,
+          "afterOffset": 4074,
+          "before": "62",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4053,
+          "afterOffset": 4075,
+          "before": "",
+          "after": "b"
+        },
+        {
+          "beforeOffset": 4054,
+          "afterOffset": 4077,
+          "before": "",
+          "after": "ddc8f3a"
+        },
+        {
+          "beforeOffset": 4055,
+          "afterOffset": 4085,
+          "before": "b2",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4059,
+          "afterOffset": 4087,
+          "before": "67",
+          "after": "4d44a01"
+        },
+        {
+          "beforeOffset": 4063,
+          "afterOffset": 4096,
+          "before": "",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4064,
+          "afterOffset": 4098,
+          "before": "48819785ca",
+          "after": "0e"
+        },
+        {
+          "beforeOffset": 4075,
+          "afterOffset": 4101,
+          "before": "fd",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4079,
+          "afterOffset": 4103,
+          "before": "",
+          "after": "7"
+        },
+        {
+          "beforeOffset": 4080,
+          "afterOffset": 4105,
+          "before": "50cb0e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4087,
+          "afterOffset": 4106,
+          "before": "bd9d895c4f6d556fb25",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4127,
+          "afterOffset": 4127,
+          "before": "",
+          "after": "b7b"
+        },
+        {
+          "beforeOffset": 4128,
+          "afterOffset": 4131,
+          "before": "9",
+          "after": "6b8"
+        },
+        {
+          "beforeOffset": 4130,
+          "afterOffset": 4135,
+          "before": "1",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4132,
+          "afterOffset": 4136,
+          "before": "d",
+          "after": "a6"
+        },
+        {
+          "beforeOffset": 4134,
+          "afterOffset": 4139,
+          "before": "2",
+          "after": "8"
+        },
+        {
+          "beforeOffset": 4137,
+          "afterOffset": 4142,
+          "before": "",
+          "after": "288b000b"
+        },
+        {
+          "beforeOffset": 4138,
+          "afterOffset": 4151,
+          "before": "d26",
+          "after": "4a070e"
+        },
+        {
+          "beforeOffset": 4142,
+          "afterOffset": 4158,
+          "before": "022c3047",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4151,
+          "afterOffset": 4160,
+          "before": "2acc61669a",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4163,
+          "afterOffset": 4162,
+          "before": "0",
+          "after": "f"
+        },
+        {
+          "beforeOffset": 4165,
+          "afterOffset": 4164,
+          "before": "e4",
+          "after": "71a"
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.ready-false.json",
+      "status": "modified",
+      "before": {
+        "bytes": 34095,
+        "sha256": "f9e6ef983446b96914c418b4fbb5c6fb7ddbc8f6017987699789a81c150da5f0",
+        "gitBlob": "584b184dbdb66587fdad7489e98b12e15e593179"
+      },
+      "after": {
+        "bytes": 34095,
+        "sha256": "358c6a1e4ee6c58ac8a7c471024cbc1a10d74227140521fc40551d8d75e705ef",
+        "gitBlob": "cf6b4906306f59e5a4ed2d5caf928dc0d1f06a98"
+      },
+      "splices": [
+        {
+          "beforeOffset": 3415,
+          "afterOffset": 3415,
+          "before": "3",
+          "after": "5151"
+        },
+        {
+          "beforeOffset": 3417,
+          "afterOffset": 3420,
+          "before": "149",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3439,
+          "afterOffset": 3439,
+          "before": "",
+          "after": "c86e45c353e35"
+        },
+        {
+          "beforeOffset": 3440,
+          "afterOffset": 3453,
+          "before": "",
+          "after": "de0d6b028b"
+        },
+        {
+          "beforeOffset": 3442,
+          "afterOffset": 3465,
+          "before": "",
+          "after": "c416d"
+        },
+        {
+          "beforeOffset": 3444,
+          "afterOffset": 3472,
+          "before": "02c",
+          "after": "4e74"
+        },
+        {
+          "beforeOffset": 3448,
+          "afterOffset": 3477,
+          "before": "3132dcd6def798ea9b3d77b67",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3476,
+          "afterOffset": 3480,
+          "before": "",
+          "after": "5e"
+        },
+        {
+          "beforeOffset": 3477,
+          "afterOffset": 3483,
+          "before": "",
+          "after": "327b2e07e7ae1"
+        },
+        {
+          "beforeOffset": 3479,
+          "afterOffset": 3498,
+          "before": "7",
+          "after": "9d"
+        },
+        {
+          "beforeOffset": 3481,
+          "afterOffset": 3501,
+          "before": "c858be",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3488,
+          "afterOffset": 3502,
+          "before": "0b8bbf6ec",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3498,
+          "afterOffset": 3503,
+          "before": "5360e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3524,
+          "afterOffset": 3524,
+          "before": "5501f",
+          "after": "69c2c"
+        },
+        {
+          "beforeOffset": 3530,
+          "afterOffset": 3530,
+          "before": "1",
+          "after": "d"
+        },
+        {
+          "beforeOffset": 3533,
+          "afterOffset": 3533,
+          "before": "3696ee",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3540,
+          "afterOffset": 3534,
+          "before": "",
+          "after": "28b1d"
+        },
+        {
+          "beforeOffset": 3541,
+          "afterOffset": 3540,
+          "before": "6b4",
+          "after": "c2a"
+        },
+        {
+          "beforeOffset": 3545,
+          "afterOffset": 3544,
+          "before": "08",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 3549,
+          "afterOffset": 3547,
+          "before": "",
+          "after": "4e7"
+        },
+        {
+          "beforeOffset": 3550,
+          "afterOffset": 3551,
+          "before": "3c823dd",
+          "after": "7a"
+        },
+        {
+          "beforeOffset": 3559,
+          "afterOffset": 3555,
+          "before": "8a",
+          "after": "f529e7"
+        },
+        {
+          "beforeOffset": 3562,
+          "afterOffset": 3562,
+          "before": "a1",
+          "after": "cc"
+        },
+        {
+          "beforeOffset": 4104,
+          "afterOffset": 4104,
+          "before": "",
+          "after": "35"
+        },
+        {
+          "beforeOffset": 4105,
+          "afterOffset": 4107,
+          "before": "102",
+          "after": "9"
+        },
+        {
+          "beforeOffset": 4127,
+          "afterOffset": 4127,
+          "before": "",
+          "after": "be09f298dd08e285f"
+        },
+        {
+          "beforeOffset": 4129,
+          "afterOffset": 4146,
+          "before": "7",
+          "after": "c69"
+        },
+        {
+          "beforeOffset": 4131,
+          "afterOffset": 4150,
+          "before": "c",
+          "after": "663665"
+        },
+        {
+          "beforeOffset": 4135,
+          "afterOffset": 4159,
+          "before": "62",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4138,
+          "afterOffset": 4160,
+          "before": "",
+          "after": "b"
+        },
+        {
+          "beforeOffset": 4139,
+          "afterOffset": 4162,
+          "before": "",
+          "after": "ddc8f3a"
+        },
+        {
+          "beforeOffset": 4140,
+          "afterOffset": 4170,
+          "before": "b2",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4144,
+          "afterOffset": 4172,
+          "before": "67",
+          "after": "4d44a01"
+        },
+        {
+          "beforeOffset": 4148,
+          "afterOffset": 4181,
+          "before": "",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4149,
+          "afterOffset": 4183,
+          "before": "48819785ca",
+          "after": "0e"
+        },
+        {
+          "beforeOffset": 4160,
+          "afterOffset": 4186,
+          "before": "fd",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4164,
+          "afterOffset": 4188,
+          "before": "",
+          "after": "7"
+        },
+        {
+          "beforeOffset": 4165,
+          "afterOffset": 4190,
+          "before": "50cb0e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4172,
+          "afterOffset": 4191,
+          "before": "bd9d895c4f6d556fb25",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4212,
+          "afterOffset": 4212,
+          "before": "",
+          "after": "b7b"
+        },
+        {
+          "beforeOffset": 4213,
+          "afterOffset": 4216,
+          "before": "9",
+          "after": "6b8"
+        },
+        {
+          "beforeOffset": 4215,
+          "afterOffset": 4220,
+          "before": "1",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4217,
+          "afterOffset": 4221,
+          "before": "d",
+          "after": "a6"
+        },
+        {
+          "beforeOffset": 4219,
+          "afterOffset": 4224,
+          "before": "2",
+          "after": "8"
+        },
+        {
+          "beforeOffset": 4222,
+          "afterOffset": 4227,
+          "before": "",
+          "after": "288b000b"
+        },
+        {
+          "beforeOffset": 4223,
+          "afterOffset": 4236,
+          "before": "d26",
+          "after": "4a070e"
+        },
+        {
+          "beforeOffset": 4227,
+          "afterOffset": 4243,
+          "before": "022c3047",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4236,
+          "afterOffset": 4245,
+          "before": "2acc61669a",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4248,
+          "afterOffset": 4247,
+          "before": "0",
+          "after": "f"
+        },
+        {
+          "beforeOffset": 4250,
+          "afterOffset": 4249,
+          "before": "e4",
+          "after": "71a"
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.file-capability.ready-false.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "bytes": 41129,
+        "sha256": "fa708a319ae038cf4be06e246e803e13a50442243966a1cf023fb3f9093691f9",
+        "gitBlob": "0111bba383588a93ebb20d3fb3506d5df0b76464"
+      },
+      "restoringAction": "Remove only this exact new path",
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.ready-false.json",
+      "status": "modified",
+      "before": {
+        "bytes": 40148,
+        "sha256": "56d6f89c33d0f325482ec04b838dc30e46e0fd12fcc7e208c145f51d25e05050",
+        "gitBlob": "8e9af3bea3c9c4db5fb00a8da21bf1f0bb88a5ce"
+      },
+      "after": {
+        "bytes": 40148,
+        "sha256": "35b94ffb68a939648f61de9dfab13ff084933cf7ecbbea8cbe6a389470ed9b43",
+        "gitBlob": "266f22851e5052954a630d959a6172e71eb0cd4d"
+      },
+      "splices": [
+        {
+          "beforeOffset": 3318,
+          "afterOffset": 3318,
+          "before": "3",
+          "after": "5151"
+        },
+        {
+          "beforeOffset": 3320,
+          "afterOffset": 3323,
+          "before": "149",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3342,
+          "afterOffset": 3342,
+          "before": "",
+          "after": "c86e45c353e35"
+        },
+        {
+          "beforeOffset": 3343,
+          "afterOffset": 3356,
+          "before": "",
+          "after": "de0d6b028b"
+        },
+        {
+          "beforeOffset": 3345,
+          "afterOffset": 3368,
+          "before": "",
+          "after": "c416d"
+        },
+        {
+          "beforeOffset": 3347,
+          "afterOffset": 3375,
+          "before": "02c",
+          "after": "4e74"
+        },
+        {
+          "beforeOffset": 3351,
+          "afterOffset": 3380,
+          "before": "3132dcd6def798ea9b3d77b67",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3379,
+          "afterOffset": 3383,
+          "before": "",
+          "after": "5e"
+        },
+        {
+          "beforeOffset": 3380,
+          "afterOffset": 3386,
+          "before": "",
+          "after": "327b2e07e7ae1"
+        },
+        {
+          "beforeOffset": 3382,
+          "afterOffset": 3401,
+          "before": "7",
+          "after": "9d"
+        },
+        {
+          "beforeOffset": 3384,
+          "afterOffset": 3404,
+          "before": "c858be",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3391,
+          "afterOffset": 3405,
+          "before": "0b8bbf6ec",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3401,
+          "afterOffset": 3406,
+          "before": "5360e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3427,
+          "afterOffset": 3427,
+          "before": "5501f",
+          "after": "69c2c"
+        },
+        {
+          "beforeOffset": 3433,
+          "afterOffset": 3433,
+          "before": "1",
+          "after": "d"
+        },
+        {
+          "beforeOffset": 3436,
+          "afterOffset": 3436,
+          "before": "3696ee",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3443,
+          "afterOffset": 3437,
+          "before": "",
+          "after": "28b1d"
+        },
+        {
+          "beforeOffset": 3444,
+          "afterOffset": 3443,
+          "before": "6b4",
+          "after": "c2a"
+        },
+        {
+          "beforeOffset": 3448,
+          "afterOffset": 3447,
+          "before": "08",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 3452,
+          "afterOffset": 3450,
+          "before": "",
+          "after": "4e7"
+        },
+        {
+          "beforeOffset": 3453,
+          "afterOffset": 3454,
+          "before": "3c823dd",
+          "after": "7a"
+        },
+        {
+          "beforeOffset": 3462,
+          "afterOffset": 3458,
+          "before": "8a",
+          "after": "f529e7"
+        },
+        {
+          "beforeOffset": 3465,
+          "afterOffset": 3465,
+          "before": "a1",
+          "after": "cc"
+        },
+        {
+          "beforeOffset": 4007,
+          "afterOffset": 4007,
+          "before": "",
+          "after": "35"
+        },
+        {
+          "beforeOffset": 4008,
+          "afterOffset": 4010,
+          "before": "102",
+          "after": "9"
+        },
+        {
+          "beforeOffset": 4030,
+          "afterOffset": 4030,
+          "before": "",
+          "after": "be09f298dd08e285f"
+        },
+        {
+          "beforeOffset": 4032,
+          "afterOffset": 4049,
+          "before": "7",
+          "after": "c69"
+        },
+        {
+          "beforeOffset": 4034,
+          "afterOffset": 4053,
+          "before": "c",
+          "after": "663665"
+        },
+        {
+          "beforeOffset": 4038,
+          "afterOffset": 4062,
+          "before": "62",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4041,
+          "afterOffset": 4063,
+          "before": "",
+          "after": "b"
+        },
+        {
+          "beforeOffset": 4042,
+          "afterOffset": 4065,
+          "before": "",
+          "after": "ddc8f3a"
+        },
+        {
+          "beforeOffset": 4043,
+          "afterOffset": 4073,
+          "before": "b2",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4047,
+          "afterOffset": 4075,
+          "before": "67",
+          "after": "4d44a01"
+        },
+        {
+          "beforeOffset": 4051,
+          "afterOffset": 4084,
+          "before": "",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4052,
+          "afterOffset": 4086,
+          "before": "48819785ca",
+          "after": "0e"
+        },
+        {
+          "beforeOffset": 4063,
+          "afterOffset": 4089,
+          "before": "fd",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4067,
+          "afterOffset": 4091,
+          "before": "",
+          "after": "7"
+        },
+        {
+          "beforeOffset": 4068,
+          "afterOffset": 4093,
+          "before": "50cb0e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4075,
+          "afterOffset": 4094,
+          "before": "bd9d895c4f6d556fb25",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4115,
+          "afterOffset": 4115,
+          "before": "",
+          "after": "b7b"
+        },
+        {
+          "beforeOffset": 4116,
+          "afterOffset": 4119,
+          "before": "9",
+          "after": "6b8"
+        },
+        {
+          "beforeOffset": 4118,
+          "afterOffset": 4123,
+          "before": "1",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4120,
+          "afterOffset": 4124,
+          "before": "d",
+          "after": "a6"
+        },
+        {
+          "beforeOffset": 4122,
+          "afterOffset": 4127,
+          "before": "2",
+          "after": "8"
+        },
+        {
+          "beforeOffset": 4125,
+          "afterOffset": 4130,
+          "before": "",
+          "after": "288b000b"
+        },
+        {
+          "beforeOffset": 4126,
+          "afterOffset": 4139,
+          "before": "d26",
+          "after": "4a070e"
+        },
+        {
+          "beforeOffset": 4130,
+          "afterOffset": 4146,
+          "before": "022c3047",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4139,
+          "afterOffset": 4148,
+          "before": "2acc61669a",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4151,
+          "afterOffset": 4150,
+          "before": "0",
+          "after": "f"
+        },
+        {
+          "beforeOffset": 4153,
+          "afterOffset": 4152,
+          "before": "e4",
+          "after": "71a"
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.ready-false.json",
+      "status": "modified",
+      "before": {
+        "bytes": 33165,
+        "sha256": "45e89de6adf00cd827e68c8ad83dbd212a82c4800bb2ef8a9eb1c4565833bd22",
+        "gitBlob": "d4f928fa117cb4daf5e304ba3d319d450a693c7d"
+      },
+      "after": {
+        "bytes": 33165,
+        "sha256": "d8b64ebf0ef9b276cba94f77ea1efa50c8c2ee701f037f8604b25cd70296e888",
+        "gitBlob": "e89bbe7ff08084ba8b9e3db83e8f31bbacc1fab1"
+      },
+      "splices": [
+        {
+          "beforeOffset": 3403,
+          "afterOffset": 3403,
+          "before": "3",
+          "after": "5151"
+        },
+        {
+          "beforeOffset": 3405,
+          "afterOffset": 3408,
+          "before": "149",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3427,
+          "afterOffset": 3427,
+          "before": "",
+          "after": "c86e45c353e35"
+        },
+        {
+          "beforeOffset": 3428,
+          "afterOffset": 3441,
+          "before": "",
+          "after": "de0d6b028b"
+        },
+        {
+          "beforeOffset": 3430,
+          "afterOffset": 3453,
+          "before": "",
+          "after": "c416d"
+        },
+        {
+          "beforeOffset": 3432,
+          "afterOffset": 3460,
+          "before": "02c",
+          "after": "4e74"
+        },
+        {
+          "beforeOffset": 3436,
+          "afterOffset": 3465,
+          "before": "3132dcd6def798ea9b3d77b67",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3464,
+          "afterOffset": 3468,
+          "before": "",
+          "after": "5e"
+        },
+        {
+          "beforeOffset": 3465,
+          "afterOffset": 3471,
+          "before": "",
+          "after": "327b2e07e7ae1"
+        },
+        {
+          "beforeOffset": 3467,
+          "afterOffset": 3486,
+          "before": "7",
+          "after": "9d"
+        },
+        {
+          "beforeOffset": 3469,
+          "afterOffset": 3489,
+          "before": "c858be",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3476,
+          "afterOffset": 3490,
+          "before": "0b8bbf6ec",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3486,
+          "afterOffset": 3491,
+          "before": "5360e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3512,
+          "afterOffset": 3512,
+          "before": "5501f",
+          "after": "69c2c"
+        },
+        {
+          "beforeOffset": 3518,
+          "afterOffset": 3518,
+          "before": "1",
+          "after": "d"
+        },
+        {
+          "beforeOffset": 3521,
+          "afterOffset": 3521,
+          "before": "3696ee",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3528,
+          "afterOffset": 3522,
+          "before": "",
+          "after": "28b1d"
+        },
+        {
+          "beforeOffset": 3529,
+          "afterOffset": 3528,
+          "before": "6b4",
+          "after": "c2a"
+        },
+        {
+          "beforeOffset": 3533,
+          "afterOffset": 3532,
+          "before": "08",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 3537,
+          "afterOffset": 3535,
+          "before": "",
+          "after": "4e7"
+        },
+        {
+          "beforeOffset": 3538,
+          "afterOffset": 3539,
+          "before": "3c823dd",
+          "after": "7a"
+        },
+        {
+          "beforeOffset": 3547,
+          "afterOffset": 3543,
+          "before": "8a",
+          "after": "f529e7"
+        },
+        {
+          "beforeOffset": 3550,
+          "afterOffset": 3550,
+          "before": "a1",
+          "after": "cc"
+        },
+        {
+          "beforeOffset": 4092,
+          "afterOffset": 4092,
+          "before": "",
+          "after": "35"
+        },
+        {
+          "beforeOffset": 4093,
+          "afterOffset": 4095,
+          "before": "102",
+          "after": "9"
+        },
+        {
+          "beforeOffset": 4115,
+          "afterOffset": 4115,
+          "before": "",
+          "after": "be09f298dd08e285f"
+        },
+        {
+          "beforeOffset": 4117,
+          "afterOffset": 4134,
+          "before": "7",
+          "after": "c69"
+        },
+        {
+          "beforeOffset": 4119,
+          "afterOffset": 4138,
+          "before": "c",
+          "after": "663665"
+        },
+        {
+          "beforeOffset": 4123,
+          "afterOffset": 4147,
+          "before": "62",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4126,
+          "afterOffset": 4148,
+          "before": "",
+          "after": "b"
+        },
+        {
+          "beforeOffset": 4127,
+          "afterOffset": 4150,
+          "before": "",
+          "after": "ddc8f3a"
+        },
+        {
+          "beforeOffset": 4128,
+          "afterOffset": 4158,
+          "before": "b2",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4132,
+          "afterOffset": 4160,
+          "before": "67",
+          "after": "4d44a01"
+        },
+        {
+          "beforeOffset": 4136,
+          "afterOffset": 4169,
+          "before": "",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4137,
+          "afterOffset": 4171,
+          "before": "48819785ca",
+          "after": "0e"
+        },
+        {
+          "beforeOffset": 4148,
+          "afterOffset": 4174,
+          "before": "fd",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4152,
+          "afterOffset": 4176,
+          "before": "",
+          "after": "7"
+        },
+        {
+          "beforeOffset": 4153,
+          "afterOffset": 4178,
+          "before": "50cb0e",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4160,
+          "afterOffset": 4179,
+          "before": "bd9d895c4f6d556fb25",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4200,
+          "afterOffset": 4200,
+          "before": "",
+          "after": "b7b"
+        },
+        {
+          "beforeOffset": 4201,
+          "afterOffset": 4204,
+          "before": "9",
+          "after": "6b8"
+        },
+        {
+          "beforeOffset": 4203,
+          "afterOffset": 4208,
+          "before": "1",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4205,
+          "afterOffset": 4209,
+          "before": "d",
+          "after": "a6"
+        },
+        {
+          "beforeOffset": 4207,
+          "afterOffset": 4212,
+          "before": "2",
+          "after": "8"
+        },
+        {
+          "beforeOffset": 4210,
+          "afterOffset": 4215,
+          "before": "",
+          "after": "288b000b"
+        },
+        {
+          "beforeOffset": 4211,
+          "afterOffset": 4224,
+          "before": "d26",
+          "after": "4a070e"
+        },
+        {
+          "beforeOffset": 4215,
+          "afterOffset": 4231,
+          "before": "022c3047",
+          "after": "5"
+        },
+        {
+          "beforeOffset": 4224,
+          "afterOffset": 4233,
+          "before": "2acc61669a",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4236,
+          "afterOffset": 4235,
+          "before": "0",
+          "after": "f"
+        },
+        {
+          "beforeOffset": 4238,
+          "afterOffset": 4237,
+          "before": "e4",
+          "after": "71a"
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/registration/pinkha-current-miniapps-file-capability.yml.inactive",
+      "status": "added",
+      "before": null,
+      "after": {
+        "bytes": 3753,
+        "sha256": "0ad121312f7091faff2da63b573ac6f38d80be5bf15fa75303eb0e36d1262ce1",
+        "gitBlob": "15c51708b96e8ccebfd64094ee5bbfb552aa4abd"
+      },
+      "restoringAction": "Remove only this exact new path",
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/run_hosted_miniapps.py",
+      "status": "modified",
+      "before": {
+        "bytes": 14102,
+        "sha256": "437ec79162f79b2e46737f48819785ca3fd21150cb0e8bd9d895c4f6d556fb25",
+        "gitBlob": "a9514db224ad263022c3047e2acc61669ab705e4"
+      },
+      "after": {
+        "bytes": 13549,
+        "sha256": "be09f298dd08e285f43c69e663665791fb7ddc8f3a9e44d44a01375f0e321718",
+        "gitBlob": "b7ba6b854a6b824288b000ba4a070e35eb7f571a"
+      },
+      "splices": [
+        {
+          "beforeOffset": 3328,
+          "afterOffset": 3328,
+          "before": "req",
+          "after": "inp"
+        },
+        {
+          "beforeOffset": 3332,
+          "afterOffset": 3332,
+          "before": "ire(value[\"companionT",
+          "after": "ts.t"
+        },
+        {
+          "beforeOffset": 3361,
+          "afterOffset": 3344,
+          "before": "\"][\"cre",
+          "after": "_a"
+        },
+        {
+          "beforeOffset": 3369,
+          "afterOffset": 3347,
+          "before": "entialAuthority\"]==\"ROOT_QUALIFIED_EXISTING_HANLIN_READ_ROUTE\"\n            and ",
+          "after": "m"
+        },
+        {
+          "beforeOffset": 3450,
+          "afterOffset": 3350,
+          "before": "",
+          "after": "s"
+        },
+        {
+          "beforeOffset": 3451,
+          "afterOffset": 3352,
+          "before": "",
+          "after": "o"
+        },
+        {
+          "beforeOffset": 3452,
+          "afterOffset": 3354,
+          "before": "stance",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3464,
+          "afterOffset": 3360,
+          "before": "[\"compan",
+          "after": ", requ"
+        },
+        {
+          "beforeOffset": 3473,
+          "afterOffset": 3367,
+          "before": "onT",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3477,
+          "afterOffset": 3368,
+          "before": "an",
+          "after": "e_"
+        },
+        {
+          "beforeOffset": 3480,
+          "afterOffset": 3371,
+          "before": "port\"][\"",
+          "after": "e"
+        },
+        {
+          "beforeOffset": 3491,
+          "afterOffset": 3375,
+          "before": "den",
+          "after": ""
+        },
+        {
+          "beforeOffset": 3495,
+          "afterOffset": 3376,
+          "before": "i",
+          "after": "=F"
+        },
+        {
+          "beforeOffset": 3498,
+          "afterOffset": 3380,
+          "before": "Sourc",
+          "after": "s"
+        },
+        {
+          "beforeOffset": 3504,
+          "afterOffset": 3382,
+          "before": "Reference\"],dict),\n            \"No existing qualified Hanlin artifact credential route has been bound\"",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4291,
+          "afterOffset": 4067,
+          "before": "",
+          "after": "inputs.t"
+        },
+        {
+          "beforeOffset": 4292,
+          "afterOffset": 4076,
+          "before": "equ",
+          "after": "ansport_adm"
+        },
+        {
+          "beforeOffset": 4296,
+          "afterOffset": 4088,
+          "before": "re",
+          "after": "ssion"
+        },
+        {
+          "beforeOffset": 4307,
+          "afterOffset": 4102,
+          "before": "[\"compan",
+          "after": ", requ"
+        },
+        {
+          "beforeOffset": 4316,
+          "afterOffset": 4109,
+          "before": "onT",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4320,
+          "afterOffset": 4110,
+          "before": "an",
+          "after": "e_"
+        },
+        {
+          "beforeOffset": 4323,
+          "afterOffset": 4113,
+          "before": "port\"][\"",
+          "after": "e"
+        },
+        {
+          "beforeOffset": 4334,
+          "afterOffset": 4117,
+          "before": "den",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4338,
+          "afterOffset": 4118,
+          "before": "ialAuthority\"]",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4353,
+          "afterOffset": 4119,
+          "before": "=\"ROOT_QUALIFIED_EXISTING_HANLIN_READ_ROUTE\"\n            and isinstance(selected[\"companion",
+          "after": ""
+        },
+        {
+          "beforeOffset": 4446,
+          "afterOffset": 4121,
+          "before": "ansport\"][\"cr",
+          "after": "u"
+        },
+        {
+          "beforeOffset": 4460,
+          "afterOffset": 4123,
+          "before": "dentialSourceReference\"],dict)\n            and bool(os.environ.get(\"PINKHA_COMPANION_ACTIONS_READ_TOKEN\")),\n            \"Separate existing Hanlin artifact-read authority is unbound; no same-repository token fallback\"",
+          "after": ""
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/tests/test_scoped_artifact_capability.py",
+      "status": "added",
+      "before": null,
+      "after": {
+        "bytes": 8563,
+        "sha256": "dffad351228b162c25f5aab1f08f159b2aaac6ed70ca571e7ef419261922b78d",
+        "gitBlob": "5d39131c6c2e660d7afec205f9f8310a9cd67e98"
+      },
+      "restoringAction": "Remove only this exact new path",
+      "wholeForwardReverse": true
+    }
+  ],
+  "wholeModifiedPairs": 8,
+  "exactAdditions": 5,
+  "allForwardReverse": true,
+  "separateTemplateDerivation": {
+    "before": {
+      "bytes": 3662,
+      "sha256": "4bdaa0567df454922e3dc861aee07b9a0dc788a6c761f85439398c16199dae15",
+      "gitBlob": "3544b683bcfb69a426c4834838fc10e2de845707"
+    },
+    "after": {
+      "bytes": 3753,
+      "sha256": "0ad121312f7091faff2da63b573ac6f38d80be5bf15fa75303eb0e36d1262ce1",
+      "gitBlob": "15c51708b96e8ccebfd64094ee5bbfb552aa4abd"
+    },
+    "splices": [
+      {
+        "beforeOffset": 314,
+        "afterOffset": 314,
+        "before": "",
+        "after": "separate "
+      },
+      {
+        "beforeOffset": 326,
+        "afterOffset": 335,
+        "before": "",
+        "after": "i"
+      },
+      {
+        "beforeOffset": 327,
+        "afterOffset": 337,
+        "before": "o",
+        "after": "ac"
+      },
+      {
+        "beforeOffset": 329,
+        "afterOffset": 340,
+        "before": " a r",
+        "after": "iv"
+      },
+      {
+        "beforeOffset": 334,
+        "afterOffset": 343,
+        "before": "gistered workflow",
+        "after": ""
+      },
+      {
+        "beforeOffset": 383,
+        "afterOffset": 375,
+        "before": "",
+        "after": " actual"
+      },
+      {
+        "beforeOffset": 414,
+        "afterOffset": 413,
+        "before": "a",
+        "after": "o"
+      },
+      {
+        "beforeOffset": 416,
+        "afterOffset": 415,
+        "before": "",
+        "after": "e"
+      },
+      {
+        "beforeOffset": 417,
+        "afterOffset": 417,
+        "before": "EXISTING Hanlin ",
+        "after": "f"
+      },
+      {
+        "beforeOffset": 435,
+        "afterOffset": 420,
+        "before": "",
+        "after": "sh "
+      },
+      {
+        "beforeOffset": 436,
+        "afterOffset": 424,
+        "before": "d-cred",
+        "after": "uth"
+      },
+      {
+        "beforeOffset": 446,
+        "afterOffset": 431,
+        "before": "",
+        "after": "c"
+      },
+      {
+        "beforeOffset": 447,
+        "afterOffset": 433,
+        "before": "l rou",
+        "after": ""
+      },
+      {
+        "beforeOffset": 454,
+        "afterOffset": 435,
+        "before": "",
+        "after": "d artifact-file capability,\n# then create the NEW dedicated secret"
+      },
+      {
+        "beforeOffset": 461,
+        "afterOffset": 508,
+        "before": "\n#",
+        "after": ""
+      },
+      {
+        "beforeOffset": 475,
+        "afterOffset": 520,
+        "before": "",
+        "after": "th"
+      },
+      {
+        "beforeOffset": 476,
+        "afterOffset": 523,
+        "before": "t",
+        "after": "s workflow"
+      },
+      {
+        "beforeOffset": 478,
+        "afterOffset": 534,
+        "before": "",
+        "after": "\n#"
+      },
+      {
+        "beforeOffset": 482,
+        "afterOffset": 540,
+        "before": "",
+        "after": "se"
+      },
+      {
+        "beforeOffset": 484,
+        "afterOffset": 544,
+        "before": "",
+        "after": "et exists or is created by this source prop"
+      },
+      {
+        "beforeOffset": 486,
+        "afterOffset": 589,
+        "before": "",
+        "after": "al. The "
+      },
+      {
+        "beforeOffset": 487,
+        "afterOffset": 598,
+        "before": "-",
+        "after": "igned URL must\n# never be supplied as a workflow input, "
+      },
+      {
+        "beforeOffset": 499,
+        "afterOffset": 665,
+        "before": "s",
+        "after": "fil"
+      },
+      {
+        "beforeOffset": 501,
+        "afterOffset": 669,
+        "before": "cre",
+        "after": ", ou"
+      },
+      {
+        "beforeOffset": 505,
+        "afterOffset": 674,
+        "before": " binding is g",
+        "after": "p"
+      },
+      {
+        "beforeOffset": 519,
+        "afterOffset": 676,
+        "before": "essed",
+        "after": "t"
+      },
+      {
+        "beforeOffset": 528,
+        "afterOffset": 681,
+        "before": "dep",
+        "after": ""
+      },
+      {
+        "beforeOffset": 533,
+        "afterOffset": 683,
+        "before": "yed here",
+        "after": "g"
+      },
+      {
+        "beforeOffset": 2127,
+        "afterOffset": 2270,
+        "before": "# ",
+        "after": ""
+      },
+      {
+        "beforeOffset": 2135,
+        "afterOffset": 2276,
+        "before": "",
+        "after": "_MINIAPPS"
+      },
+      {
+        "beforeOffset": 2146,
+        "afterOffset": 2296,
+        "before": "",
+        "after": "FILE_SECRET: ${{ secrets.PINKH"
+      },
+      {
+        "beforeOffset": 2147,
+        "afterOffset": 2327,
+        "before": "",
+        "after": "_MINIAPPS_"
+      },
+      {
+        "beforeOffset": 2148,
+        "afterOffset": 2338,
+        "before": "T",
+        "after": "OMPAN"
+      },
+      {
+        "beforeOffset": 2152,
+        "afterOffset": 2346,
+        "before": "",
+        "after": "_FILE_"
+      },
+      {
+        "beforeOffset": 2153,
+        "afterOffset": 2353,
+        "before": "_",
+        "after": "EC"
+      },
+      {
+        "beforeOffset": 2156,
+        "afterOffset": 2357,
+        "before": "AD_TOKEN is deliberately NO",
+        "after": ""
+      },
+      {
+        "beforeOffset": 2185,
+        "afterOffset": 2359,
+        "before": "bound.\n          # A reviewed existing-authority/workflow follower is required first.",
+        "after": "}}"
+      }
+    ],
+    "originalTemplateRemovedOrChanged": false
+  }
+}

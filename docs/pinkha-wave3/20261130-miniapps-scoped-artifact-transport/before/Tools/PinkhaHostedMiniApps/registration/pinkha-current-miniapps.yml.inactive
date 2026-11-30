@@ -1,0 +1,80 @@
+name: Pinkha Hosted Original MiniApps
+
+on:
+  push:
+    branches: [codex/chatgpt-wave15-final-20261125]
+    paths: [Tools/PinkhaHostedMiniApps/requests/current-miniapps.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinkha-hosted-original-miniapps-${{ github.ref }}
+  cancel-in-progress: false
+
+# This template is not a registered workflow. Root must qualify the complete
+# App/UI/companion inputs and an EXISTING Hanlin read-credential route before
+# installing it. No cross-repository secret binding is guessed or deployed here.
+# One request selects exactly one complete fresh-device journey. The other
+# profiles require separate Root-owned requests, using the same actual builds.
+jobs:
+  miniapps:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - name: Checkout exact reviewed controls
+        timeout-minutes: 3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          ref: ${{ github.sha }}
+          path: controls-source
+      - name: Select original Python
+        timeout-minutes: 2
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Admit the bound complete original journey request
+        timeout-minutes: 1
+        id: request
+        run: >-
+          python3 controls-source/Tools/PinkhaHostedMiniApps/run_hosted_miniapps.py inspect
+          --request "${{ github.workspace }}/controls-source/Tools/PinkhaHostedMiniApps/requests/current-miniapps.json"
+      - name: Checkout the exact successful App fixture source
+        timeout-minutes: 3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          ref: ${{ steps.request.outputs.app-source }}
+          path: app-source
+      - name: Run one unchanged original mounted or fresh-file journey
+        timeout-minutes: 340
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # PINKHA_COMPANION_ACTIONS_READ_TOKEN is deliberately NOT bound.
+          # A reviewed existing-authority/workflow follower is required first.
+        run: >-
+          python3 controls-source/Tools/PinkhaHostedMiniApps/run_hosted_miniapps.py run
+          --request "${{ github.workspace }}/controls-source/Tools/PinkhaHostedMiniApps/requests/current-miniapps.json"
+      - name: Retain complete original current journey evidence
+        if: always()
+        timeout-minutes: 6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-hosted-miniapps-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.request.outputs.profile }}
+          path: |
+            ${{ runner.temp }}/pinkha-hosted-miniapps-${{ github.run_id }}-${{ github.run_attempt }}-*/owner.json
+            ${{ runner.temp }}/pinkha-hosted-miniapps-${{ github.run_id }}-${{ github.run_attempt }}-*/evidence
+            ${{ runner.temp }}/pinkha-hosted-miniapps-${{ github.run_id }}-${{ github.run_attempt }}-*/inputs
+            !${{ runner.temp }}/pinkha-hosted-miniapps-${{ github.run_id }}-${{ github.run_attempt }}-*/inputs/products
+            !${{ runner.temp }}/pinkha-hosted-miniapps-${{ github.run_id }}-${{ github.run_attempt }}-*/inputs/companion
+            ${{ runner.temp }}/pinkha-hosted-miniapps-${{ github.run_id }}-${{ github.run_attempt }}-*/commands
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

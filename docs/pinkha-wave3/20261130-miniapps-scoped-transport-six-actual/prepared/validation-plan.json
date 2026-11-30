@@ -1,0 +1,69 @@
+{
+  "schema": "pinkha-scoped-transport-six-new-pure-boundaries-v1",
+  "ready": false,
+  "status": "PREPARED_NOT_RUN",
+  "owner": "Root",
+  "methods": [
+    "testExactPrivateFileCapabilityKeepsOriginAcceptanceSeparate",
+    "testWriteContainerOrDifferentHostCapabilitiesAreRefused",
+    "testExpiryMustCoverTheWholeOriginalInputAndReserveWindow",
+    "testCapabilityCannotReplaceTheOriginalArtifactSourceBinding",
+    "testPrivateFailureDoesNotExposeTheURLOrUseARepositoryTokenFallback",
+    "testOriginalActionsRouteStillRequiresItsOwnQualifiedAuthority"
+  ],
+  "exactSourceInputs": [
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_context.py",
+      "bytes": 16632,
+      "sha256": "93068fb2e2fac5cc4556908c5e96e8210278c5c1113c85c814b791d74dfcaa98",
+      "gitBlob": "8ab7123ccfa98f54357dfbe012b9bc427d8ac2bc"
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+      "bytes": 51517,
+      "sha256": "c86e45c353e35ade0d6b028b24c416df64e7497a15ec327b2e07e7ae1789dc0d",
+      "gitBlob": "69c2ced09128b1dac2af5d34e787adcf529e71cc"
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/tests/test_scoped_artifact_capability.py",
+      "bytes": 8563,
+      "sha256": "dffad351228b162c25f5aab1f08f159b2aaac6ed70ca571e7ef419261922b78d",
+      "gitBlob": "5d39131c6c2e660d7afec205f9f8310a9cd67e98"
+    }
+  ],
+  "executionShape": "One finite same-process unittest execution with exact source hashes, no subprocess/fork/network permitted by owner audit hook.",
+  "environment": {
+    "PINKHA_TRANSPORT_SOURCE_ROOT": "An exact isolated source directory containing the two pinned input bodies",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "entry": [
+    "python3",
+    "-B",
+    "test_scoped_artifact_capability.py",
+    "-v"
+  ],
+  "proposedBounds": {
+    "wallSeconds": 30,
+    "cpuSeconds": 20,
+    "addressSpaceBytes": 268435456,
+    "fileBytes": 8388608,
+    "openFiles": 64,
+    "ownedBytes": 16777216
+  },
+  "prohibitions": [
+    "No real capability or repository token",
+    "No artifact download",
+    "No network or child process",
+    "No Darwin/Swift/simulator command",
+    "No earlier accepted case replay"
+  ],
+  "requiredOriginals": [
+    "Exact owner/controller",
+    "Whole source-before and after",
+    "Full six-method stdout/stderr",
+    "Literal result and any refusal",
+    "Actual resource/closure receipt"
+  ],
+  "existingASTIsSeparate": true,
+  "realTransferOrProductAcceptanceClaimed": false
+}

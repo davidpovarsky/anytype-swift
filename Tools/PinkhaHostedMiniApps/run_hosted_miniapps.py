@@ -77,9 +77,7 @@ def inspect(args):
     value,body,context,_=request(args)
     timing=timing_admission(value)
     allocation_admission(value)
-    require(value["companionTransport"]["credentialAuthority"]=="ROOT_QUALIFIED_EXISTING_HANLIN_READ_ROUTE"
-            and isinstance(value["companionTransport"]["credentialSourceReference"],dict),
-            "No existing qualified Hanlin artifact credential route has been bound")
+    inputs.transport_admission(value, require_secret=False)
     output=Path(os.environ["GITHUB_OUTPUT"])
     require(output.is_absolute() and output.parent.is_dir(),"Actual owned action output required")
     with output.open("a") as stream:
@@ -93,10 +91,7 @@ def run(args):
     selected,request_raw,context,controls=request(args)
     timing=timing_admission(selected)
     maximum=allocation_admission(selected)
-    require(selected["companionTransport"]["credentialAuthority"]=="ROOT_QUALIFIED_EXISTING_HANLIN_READ_ROUTE"
-            and isinstance(selected["companionTransport"]["credentialSourceReference"],dict)
-            and bool(os.environ.get("PINKHA_COMPANION_ACTIONS_READ_TOKEN")),
-            "Separate existing Hanlin artifact-read authority is unbound; no same-repository token fallback")
+    inputs.transport_admission(selected, require_secret=True)
     fixture=physical(Path(context["workspace"])/"app-source",True)
     require(fixture!=controls,"Actual compiled fixture and workflow checkouts must be distinct")
     root=Path(context["runnerTemp"])/("pinkha-hosted-miniapps-"+context["runID"]+"-"+context["runAttempt"]+"-"+selected["profile"])

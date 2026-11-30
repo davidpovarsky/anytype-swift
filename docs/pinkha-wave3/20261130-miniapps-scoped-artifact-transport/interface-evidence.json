@@ -1,0 +1,71 @@
+{
+  "schema": "pinkha-single-artifact-capability-interface-evidence-v1",
+  "status": "SOURCE_INTERFACE_ONLY_NO_CAPABILITY_ACQUIRED",
+  "githubPrimaryDocumentation": {
+    "url": "https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#download-an-artifact",
+    "facts": [
+      "The Actions artifact download API requires appropriate Actions read permission.",
+      "Its response redirects to a temporary download URL; the documented redirect URL lifetime is one minute."
+    ],
+    "limit": "That lifetime is not assigned to the connector's separately hosted file capability. The actual signed se field governs the proposed route."
+  },
+  "purposeBuiltConnector": {
+    "tool": "github.download_workflow_artifact",
+    "requiredArguments": [
+      "repo_full_name",
+      "artifact_id"
+    ],
+    "optionalArguments": [
+      "file_name"
+    ],
+    "metadataDescription": "Follows the GitHub artifact redirect and returns a reusable file reference for the ZIP bytes.",
+    "invokedForThisProposal": false
+  },
+  "retainedSchemaObservationFromSDKCustodian": {
+    "responseFields": [
+      "artifact_id",
+      "file_uri.download_url",
+      "file_uri.file_id",
+      "file_uri.mime_type",
+      "file_uri.file_name"
+    ],
+    "separateExpiryFieldObserved": false,
+    "exactHostObserved": "sdmntprnortheu.oaiusercontent.com",
+    "queryKeyNamesObserved": [
+      "se",
+      "sp",
+      "sv",
+      "sr",
+      "scid",
+      "skoid",
+      "sktid",
+      "skt",
+      "ske",
+      "sks",
+      "skv",
+      "sig"
+    ],
+    "queryValuesReadByThisProposal": false,
+    "readOnlyBlobScopeObservedAsValues": false,
+    "futureRequiredValues": {
+      "sp": "r",
+      "sr": "b"
+    }
+  },
+  "libraryBoundary": {
+    "skill": "openai-library:library",
+    "reference": "skill://plugin_connector_1p_1b8ff8edfc1481918b252c8277e23125/library/references/materialization.md",
+    "decision": "No Library transfer is implemented. Its complete transfer object and prescribed helper must not be flattened into a custom URL downloader.",
+    "operationsPerformed": 0
+  },
+  "existingSecretNamesReportedByRoot": [
+    "NOTIFY_DEVICE_ID",
+    "NOTIFY_DEVICE_TOKEN",
+    "PINKHA_NATIVE_COMPILER_URL",
+    "PINKHA_NATIVE_SOURCE_URL"
+  ],
+  "existingSecretValuesRead": false,
+  "existingSecretsRepurposed": false,
+  "newSecretCreated": false,
+  "newCapabilityOrArtifactDownload": false
+}

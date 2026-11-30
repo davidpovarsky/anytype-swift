@@ -1,0 +1,112 @@
+{
+  "schema": "pinkha-scoped-transport-six-owner-whole-inverse-v1",
+  "before": {
+    "bytes": 17311,
+    "sha256": "ca7aff701c32accdd178e717430b856ad4e3b2b02edf801b8a24e04596d98610",
+    "gitBlob": "14db1c6e5b352852a5716b3a36dd71ed7f0f8c7b"
+  },
+  "after": {
+    "bytes": 17325,
+    "sha256": "eb3d42979d6886bf431d905df86e27e5593550214b2ef2b08d0dba9e5962463e",
+    "gitBlob": "260f93efaed194ff590dd526e2c1e729c7327c99"
+  },
+  "operations": [
+    {
+      "before": "One local, same-process invocation of twelve newly authored hosted boundaries.",
+      "after": "One local, same-process invocation of six newly authored scoped transport boundaries.",
+      "count": 1
+    },
+    {
+      "before": "ROOT = Path('/workspace/scratch/ae335eba85e3/miniapps_otzaria/hosted-mini8/offline12-actual1')\nFROZEN = ROOT.parent / 'prepared1/after/Tools/PinkhaHostedMiniApps'\nPLAN = ROOT.parent / 'prepared1/validation-plan.ready-false.json'\nPLAN_PIN = {'bytes': 3161, 'sha256': '28845a9986ae4968e10ca9cd07873b5e36af3e289a3a66f43bd2db5648e4f000', 'gitBlob': '57caff4c1872be191aed007b07a65f3d81619b09'}\nPINS = {'hosted_context.py': {'bytes': 14237, 'sha256': '84604dc2eca27b960e5d0100191a878315131c876e3d998d8010f4fe0abf763b', 'gitBlob': '75495d1593c12d1713978ff3aa3e0b5a681d6625'}, 'hosted_inputs.py': {'bytes': 36629, 'sha256': 'e23295d860f2697eb82f2b414bc05630050d87e01a6c067289d40f122682879a', 'gitBlob': '29e79746d7655b1bff743ddc91f4ae59f48e8b64'}, 'hosted_runtime.py': {'bytes': 16416, 'sha256': 'e0e84846b47836548f3a6d1dbd5899876a5361c14259618e2a4337b6f17d9af2', 'gitBlob': '4c100193423ff7de24c08c4aa75db15a44b1ba89'}, 'tests/test_hosted_miniapps_boundaries.py': {'bytes': 13021, 'sha256': 'fad3e41ad1d85d6ae030f0fcde877fade2b5ae33915210d5c7fe3dd59d0644cd', 'gitBlob': 'a753ca87417ab522b3bfb0748cb805051c66edb2'}}\nMETHODS = ['test_complete_journey_keeps_original_timeouts_and_accounts_for_owner_closure', 'test_unbound_inventory_cannot_activate_or_assume_small_product', 'test_capacity_counts_whole_originals_and_both_product_clones', 'test_original_child_owner_changes_only_bound_developer_and_owned_tmp', 'test_transport_credential_is_refused_before_child_owner_use', 'test_full_timeout_refuses_instead_of_silently_shortening_command', 'test_unresolved_original_group_blocks_every_later_child_without_reprobe', 'test_companion_cannot_fall_back_to_anytype_workflow_token', 'test_whole_companion_zip_reaches_only_exact_original_extractor_after_preflight', 'test_companion_content_mode_case_alias_and_link_parent_drift_stop_before_extraction', 'test_protected_or_preexisting_uuid_never_becomes_cleanup_owned', 'test_later_companion_aggregate_failure_is_retained_without_app_success_relabel']\n",
+      "after": "ROOT = Path('/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-offline6-actual1')\nFROZEN = {'hosted_context.py': '/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/originals/hosted_context.py', 'hosted_inputs.py': '/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/after/Tools/PinkhaHostedMiniApps/hosted_inputs.py', 'tests/test_scoped_artifact_capability.py': '/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/after/Tools/PinkhaHostedMiniApps/tests/test_scoped_artifact_capability.py'}\nPLAN = Path('/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/validation-plan.json')\nPLAN_PIN = {'bytes': 2439, 'sha256': '39e2af11a0efbe710206785538ddaaf10c107c59cefa7614cda6660505904081', 'gitBlob': '6413b148798db1ca2d5a913b55107746c3f88c91'}\nPINS = {'hosted_context.py': {'bytes': 16632, 'sha256': '93068fb2e2fac5cc4556908c5e96e8210278c5c1113c85c814b791d74dfcaa98', 'gitBlob': '8ab7123ccfa98f54357dfbe012b9bc427d8ac2bc'}, 'hosted_inputs.py': {'bytes': 51517, 'sha256': 'c86e45c353e35ade0d6b028b24c416df64e7497a15ec327b2e07e7ae1789dc0d', 'gitBlob': '69c2ced09128b1dac2af5d34e787adcf529e71cc'}, 'tests/test_scoped_artifact_capability.py': {'bytes': 8563, 'sha256': 'dffad351228b162c25f5aab1f08f159b2aaac6ed70ca571e7ef419261922b78d', 'gitBlob': '5d39131c6c2e660d7afec205f9f8310a9cd67e98'}}\nMETHODS = ['testExactPrivateFileCapabilityKeepsOriginAcceptanceSeparate', 'testWriteContainerOrDifferentHostCapabilitiesAreRefused', 'testExpiryMustCoverTheWholeOriginalInputAndReserveWindow', 'testCapabilityCannotReplaceTheOriginalArtifactSourceBinding', 'testPrivateFailureDoesNotExposeTheURLOrUseARepositoryTokenFallback', 'testOriginalActionsRouteStillRequiresItsOwnQualifiedAuthority']\n",
+      "count": 1
+    },
+    {
+      "before": "POLICY = {'wallSeconds':60, 'cpuSeconds':15, 'addressSpaceBytes':256*1024**2,\n          'fileBytes':16*1024**2, 'ownedBytes':16*1024**2, 'maximumOwnedEntries':512,\n          'freshFreeBytes':1024**3+128*1024**2+16*1024**2,\n          'liveFreeBytes':1024**3+128*1024**2,\n          'expectedMethods':12, 'candidateChildren':0, 'networkOperations':0}",
+      "after": "POLICY = {'wallSeconds':30, 'cpuSeconds':20, 'addressSpaceBytes':256*1024**2,\n          'fileBytes':8*1024**2, 'ownedBytes':16*1024**2, 'maximumOwnedEntries':512,\n          'freshFreeBytes':1024**3+128*1024**2+16*1024**2,\n          'liveFreeBytes':1024**3+128*1024**2, 'openFiles':64,\n          'expectedMethods':6, 'candidateChildren':0, 'networkOperations':0}",
+      "count": 1
+    },
+    {
+      "before": "'schema':'pinkha-hosted-miniapps-offline-twelve-actual-v1'",
+      "after": "'schema':'pinkha-scoped-transport-offline-six-actual-v1'",
+      "count": 1
+    },
+    {
+      "before": "'fixtureScope':'Twelve new pure hosted-boundary fixtures only; no Darwin, original journeys, network, product or native acceptance.'",
+      "after": "'fixtureScope':'Six new pure capability/expiry/origin/refusal fixtures only; no real secrets, downloads, Darwin, original journeys or product acceptance.'",
+      "count": 1
+    },
+    {
+      "before": "require(selected_plan['newMethods']==METHODS and selected_plan['newMethodCount']==12,\n                'Exact sealed twelve-method validation plan')",
+      "after": "require(selected_plan['methods']==METHODS and len(METHODS)==6,\n                'Exact sealed six-method validation plan')",
+      "count": 1
+    },
+    {
+      "before": "resource.setrlimit(resource.RLIMIT_CORE,(0,0))",
+      "after": "resource.setrlimit(resource.RLIMIT_CORE,(0,0))\n        resource.setrlimit(resource.RLIMIT_NOFILE,(POLICY['openFiles'],POLICY['openFiles']))",
+      "count": 1
+    },
+    {
+      "before": "row,raw=original(FROZEN/name,pin);before[name]=row",
+      "after": "row,raw=original(Path(FROZEN[name]),pin);before[name]=row",
+      "count": 1
+    },
+    {
+      "before": "os.environ['PINKHA_HOSTED_MINIAPPS_TEST_ROOT']=str(ROOT/'tmp')",
+      "after": "os.environ['PINKHA_TRANSPORT_SOURCE_ROOT']=str(ROOT/'source')",
+      "count": 1
+    },
+    {
+      "before": "test_path=ROOT/'source/tests/test_hosted_miniapps_boundaries.py'",
+      "after": "test_path=ROOT/'source/tests/test_scoped_artifact_capability.py'",
+      "count": 1
+    },
+    {
+      "before": "classes=[n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='HostedBoundaryTests']",
+      "after": "classes=[n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='ScopedArtifactCapabilityBoundaries']",
+      "count": 1
+    },
+    {
+      "before": "require(declared==METHODS,'Exact twelve-method source membership')",
+      "after": "require(declared==METHODS,'Exact six-method source membership')",
+      "count": 1
+    },
+    {
+      "before": "spec=importlib.util.spec_from_file_location('test_hosted_miniapps_boundaries',test_path)",
+      "after": "spec=importlib.util.spec_from_file_location('test_scoped_artifact_capability',test_path)",
+      "count": 1
+    },
+    {
+      "before": "suite=unittest.TestSuite(module.HostedBoundaryTests(name) for name in METHODS)",
+      "after": "suite=unittest.TestSuite(module.ScopedArtifactCapabilityBoundaries(name) for name in METHODS)",
+      "count": 1
+    },
+    {
+      "before": "expected_ids=['test_hosted_miniapps_boundaries.HostedBoundaryTests.'+n for n in METHODS]",
+      "after": "expected_ids=['test_scoped_artifact_capability.ScopedArtifactCapabilityBoundaries.'+n for n in METHODS]",
+      "count": 1
+    },
+    {
+      "before": "require(actual.testsRun==12 and actual.wasSuccessful() and not actual.skipped\n                and not actual.expectedFailures and not actual.unexpectedSuccesses,'All twelve actual new boundaries must pass')",
+      "after": "require(actual.testsRun==6 and actual.wasSuccessful() and not actual.skipped\n                and not actual.expectedFailures and not actual.unexpectedSuccesses,'All six actual new boundaries must pass')",
+      "count": 1
+    },
+    {
+      "before": "and [e['id'] for e in EVENTS if e['event']=='passed']==expected_ids,'Exact twelve complete terminal events')",
+      "after": "and [e['id'] for e in EVENTS if e['event']=='passed']==expected_ids,'Exact six complete terminal events')",
+      "count": 1
+    },
+    {
+      "before": "receipt['status']='PASS_TWELVE_NEW_PURE_HOSTED_BOUNDARIES_ONLY';code=0",
+      "after": "receipt['status']='PASS_SIX_NEW_PURE_SCOPED_TRANSPORT_BOUNDARIES_ONLY';code=0",
+      "count": 1
+    },
+    {
+      "before": "after={name:original(FROZEN/name,pin)[0] for name,pin in PINS.items()}",
+      "after": "after={name:original(Path(FROZEN[name]),pin)[0] for name,pin in PINS.items()}",
+      "count": 1
+    }
+  ],
+  "wholeForwardReverse": true,
+  "candidateTestsExecuted": false
+}

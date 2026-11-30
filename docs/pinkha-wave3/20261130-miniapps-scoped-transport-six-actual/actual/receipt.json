@@ -1,0 +1,118 @@
+{
+  "schema": "pinkha-scoped-transport-offline-six-actual-v1",
+  "status": "PASS_SIX_NEW_PURE_SCOPED_TRANSPORT_BOUNDARIES_ONLY",
+  "startedAt": 1796041670.9924035,
+  "pid": 2,
+  "ppid": 1,
+  "policy": {
+    "wallSeconds": 30,
+    "cpuSeconds": 20,
+    "addressSpaceBytes": 268435456,
+    "fileBytes": 8388608,
+    "ownedBytes": 16777216,
+    "maximumOwnedEntries": 512,
+    "freshFreeBytes": 1224736768,
+    "liveFreeBytes": 1207959552,
+    "openFiles": 64,
+    "expectedMethods": 6,
+    "candidateChildren": 0,
+    "networkOperations": 0
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "selectedMethods": [
+    "testExactPrivateFileCapabilityKeepsOriginAcceptanceSeparate",
+    "testWriteContainerOrDifferentHostCapabilitiesAreRefused",
+    "testExpiryMustCoverTheWholeOriginalInputAndReserveWindow",
+    "testCapabilityCannotReplaceTheOriginalArtifactSourceBinding",
+    "testPrivateFailureDoesNotExposeTheURLOrUseARepositoryTokenFallback",
+    "testOriginalActionsRouteStillRequiresItsOwnQualifiedAuthority"
+  ],
+  "productAcceptance": false,
+  "swiftTests": 0,
+  "simulatorTests": 0,
+  "remoteCalls": 0,
+  "fixtureScope": "Six new pure capability/expiry/origin/refusal fixtures only; no real secrets, downloads, Darwin, original journeys or product acceptance.",
+  "controllerOriginal": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-offline6-control1/run_pure_boundaries.py",
+    "bytes": 17325,
+    "sha256": "eb3d42979d6886bf431d905df86e27e5593550214b2ef2b08d0dba9e5962463e",
+    "gitBlob": "260f93efaed194ff590dd526e2c1e729c7327c99",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 265078,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 17325,
+      "st_mtime_ns": 1796041650727898917,
+      "st_ctime_ns": 1796041650727898917
+    }
+  },
+  "validationPlan": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/validation-plan.json",
+    "bytes": 2439,
+    "sha256": "39e2af11a0efbe710206785538ddaaf10c107c59cefa7614cda6660505904081",
+    "gitBlob": "6413b148798db1ca2d5a913b55107746c3f88c91",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 264916,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 2439,
+      "st_mtime_ns": 1796041157829434676,
+      "st_ctime_ns": 1796041157829434676
+    }
+  },
+  "freeBefore": 9181757440,
+  "childrenBefore": [],
+  "result": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-offline6-actual1/result.json",
+    "bytes": 2703,
+    "sha256": "1df00914f772c628b32c7e05056403cd3a103a3d8621cc85e116fa3dd1134121",
+    "gitBlob": "96b3596a1a13c4bc8e206beff49da86517aade67"
+  },
+  "sourceUnchanged": true,
+  "childrenAfter": [],
+  "owned": {
+    "allocatedBytes": 139264,
+    "entries": 12
+  },
+  "fixtureDirectoriesRemaining": [],
+  "audit": {
+    "denied": [],
+    "writeChecks": 4,
+    "processAttempts": 0,
+    "networkAttempts": 0
+  },
+  "childObservations": [
+    {
+      "pid": 2,
+      "at": 1796041670.992723,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    },
+    {
+      "pid": 2,
+      "at": 1796041671.0877626,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    }
+  ],
+  "durationSeconds": 0.09595648699905723,
+  "freeAfter": 9181614080,
+  "rusage": {
+    "userCPUSeconds": 0.115007,
+    "systemCPUSeconds": 0.014891999999999999,
+    "maximumRSSKiB": 23940
+  },
+  "exitCode": 0,
+  "finishedAt": 1796041671.0883794
+}
