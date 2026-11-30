@@ -1,0 +1,220 @@
+{
+  "schema": "pinkha-w1-new-source-syntax-worker-n-final-source-peer-v1",
+  "status": "SOURCE_CLEAR_UNBOUND_TEMPLATE_ONLY",
+  "reviewer": "N /root/network_files",
+  "currentTemplate": {
+    "gitBlob": "4094d08316a5bea1593ae5171bb9aa11fe4b6de9",
+    "bytes": 8145,
+    "sha256": "3241af02077c4261530fb3f7a08aeccfc0cc94405453bf06628a37c5750715ae"
+  },
+  "preservedPredecessors": [
+    {
+      "gitBlob": "ef8110c99f465edd322eb16789d73718c7714a64",
+      "bytes": 7957,
+      "sha256": "860151c01ef9fe0e51b9355b4d38f91af540341385902b671936743d3843cc3f"
+    },
+    {
+      "gitBlob": "9122a9a4a6d9bdc053754facb501a1440c9429a3",
+      "bytes": 8145,
+      "sha256": "a3f36a9e35f1d15c141473897f19e6fbbe725c5fcbad22b3a197ff2f662d7f15"
+    }
+  ],
+  "priorCorrection": {
+    "gitBlob": "949d6273837eda50ce9f5304abef55c1676c15f4",
+    "bytes": 3850,
+    "sha256": "1ea4982df3a68c4cadae74561d3b695cbdbe7621fe88a838f90d63845311995d"
+  },
+  "timerCorrection": {
+    "gitBlob": "2b14813a31b1bc69055907c6d82c981359830430",
+    "bytes": 2240,
+    "sha256": "261d6d431fede2307de505eba101cf3b5c8101ccc026ac96ef325b2a14b78f59"
+  },
+  "preservedFindings": {
+    "gitBlob": "c98ac186fbd95ffedacab38c6fd92d9b187ecff9",
+    "bytes": 4103,
+    "sha256": "ad590123259092d0a7312db97cb245558372484fa7861bcd25fdc1a513766fdd"
+  },
+  "wholeMechanical": {
+    "allThreeTemplateBodiesWholeReadAndPinsRecomputed": true,
+    "fourLiteralForwardInverseAndAllIntermediateSHA256Exact": true,
+    "finalOneBlockForwardInverseExact": true,
+    "combinedFiveLiteralForwardInverseExact": true,
+    "finalTimerSwapPreservesSourceLength": true,
+    "soleUnboundCASESPlaceholder": true,
+    "completeFinalFunctions": [
+      {
+        "name": "need",
+        "startLine": 27,
+        "endLine": 30,
+        "bytes": 75,
+        "sha256": "2845292dbd0d91507119c4c8f36bf55d535598a7bfc6e0e7ecf339b16f239196"
+      },
+      {
+        "name": "check",
+        "startLine": 31,
+        "endLine": 35,
+        "bytes": 224,
+        "sha256": "90135454493500a32c10bc009c94d669080908aceb64a8fe2fc09492b8dc79fc"
+      },
+      {
+        "name": "interrupt",
+        "startLine": 36,
+        "endLine": 38,
+        "bytes": 97,
+        "sha256": "37b3ced12625bbf9e8e0b26432c9792ea6fb73017fb3a864b8e1259c3daaff54"
+      },
+      {
+        "name": "pin",
+        "startLine": 39,
+        "endLine": 42,
+        "bytes": 194,
+        "sha256": "5a3e5c328114e868c427193862f834ebb9293c04cb6b687fbbac48d7b735ef2f"
+      },
+      {
+        "name": "set_limits",
+        "startLine": 43,
+        "endLine": 60,
+        "bytes": 943,
+        "sha256": "7f670a7d4cd1c49362431e5476985dfe77d1307f96518b392ab5e42dc3a2a609"
+      },
+      {
+        "name": "compile_one",
+        "startLine": 61,
+        "endLine": 110,
+        "bytes": 2510,
+        "sha256": "771ee8f71f7888076d041506fffa2213dc98c48dcc2d7e1f082a7e7951ece9a8"
+      },
+      {
+        "name": "perform",
+        "startLine": 111,
+        "endLine": 136,
+        "bytes": 1654,
+        "sha256": "02787ff1a4ce1a4d5052868752c4d4034c75c7260865d13ec293cf07f02e5e1e"
+      },
+      {
+        "name": "emit",
+        "startLine": 137,
+        "endLine": 147,
+        "bytes": 387,
+        "sha256": "36538e1de098dafbaa189735661a297b3d764a7eb0db8e41c24ef8710e4b5e7f"
+      },
+      {
+        "name": "main",
+        "startLine": 148,
+        "endLine": 186,
+        "bytes": 1408,
+        "sha256": "9f7cb849fe8dc2b723c6757f5da305d6a6cd8c048fb6fcd1607241a5374dc7dd"
+      }
+    ],
+    "finalEightOtherDefinitionsUnchangedFrom9122": true,
+    "finalHeadConstantsImportsAndTailUnchangedFrom9122": true
+  },
+  "closedCorrections": [
+    {
+      "finding": "Compiler warnings could bypass the bounded emitter and consult source lines.",
+      "resolution": "Both ast.parse(raw) and compile(tree) execute under separate warnings.catch_warnings contexts with simplefilter('error'). Normal and exceptional context exit restores the inherited warning filters. There is no inherited default warning emission from these two guarded calls.",
+      "actualWarningOrTargetReadObserved": false
+    },
+    {
+      "finding": "Ambiguous RSS naming.",
+      "resolution": "processLifetimeMaxRSSBytes is exactly ru_maxrss*1024 on the required Linux host. The128MiB check includes the process's earlier high-water history and is not a fresh-worker peak."
+    },
+    {
+      "finding": "Clock ordering before bound data construction.",
+      "resolution": "START precedes the sole CASES placeholder. Future bound json.loads evaluation is included in that source clock. Interpreter startup and prior standard-library imports remain outside it."
+    },
+    {
+      "finding": "Timer setup could raise after arming but before recording ownership.",
+      "resolution": "The inherited real timer must be zero; provisional timer_owned=True now precedes setitimer. Finally attempts disarm on every attempted installation, then independently restores each saved handler. A cleanup exception forces exit1.",
+      "observedTimerEscape": false,
+      "observedPositiveBypass": false,
+      "reusedInterpreterClaim": false,
+      "providerScope": "Root states the script_run route launches a dedicated Python runpy process; this is a failed-path source ownership correction only."
+    }
+  ],
+  "receivedSourceBoundary": {
+    "closedCaseKeys": [
+      "case",
+      "source",
+      "base64"
+    ],
+    "caseLabel": "ASCII [a-z0-9_-],1..48 characters; duplicate labels refuse.",
+    "closedSourceKeys": [
+      "gitBlob",
+      "bytes",
+      "sha256"
+    ],
+    "exactTypes": "Positive integer bytes excluding bool; lowercase40/64hex pins; string base64.",
+    "caseCount": [
+      1,
+      8
+    ],
+    "perSourceBytes": 262144,
+    "aggregateSourceBytes": 1048576,
+    "canonicalTransport": "Length4*ceil(expectedBytes/3) is checked prospectively, strict base64 validation is used, and re-encoding must equal the entire supplied string.",
+    "wholeByteIdentity": "Actual decoded byte count, SHA256 and Git blob SHA1 including exact header must equal the received pin before parsing; no source newline or other byte transformation.",
+    "targetCompiler": "ast.parse on the received bytes; AST walk with100000 per-source/250000 total nodes; compile(tree,syntheticFilename,'exec',dont_inherit=True,optimize=0). In-memory code object only; no call/exec/eval/import of the target and no .pyc write.",
+    "descriptiveOutput": "At most128 top-level definition names and in-memory module bytecode byte count. These are syntax descriptions, not behavior or target runtime results.",
+    "failure": "Malformed or warning/error-bearing source refuses; no continuation to a fabricated successful result."
+  },
+  "resourceAndLifecycle": {
+    "host": "Linux/aarch64/torah-social/euid0; unoptimized worker and sys.dont_write_bytecode required.",
+    "bytecodeSuppression": "import sys is first, then dont_write_bytecode=True before all remaining standard-library imports.",
+    "clockSeconds": 15,
+    "requiredExternalProviderTimeoutSeconds": 25,
+    "processLifetimeRSSCeilingBytes": 134217728,
+    "ASTChecksEvery128Nodes": true,
+    "limits": {
+      "AS": [
+        268435456,
+        268435456
+      ],
+      "CPU": [
+        10,
+        12
+      ],
+      "NOFILE": [
+        32,
+        32
+      ],
+      "FSIZE": [
+        0,
+        0
+      ],
+      "CORE": [
+        0,
+        0
+      ]
+    },
+    "inheritedLimits": "Each soft/hard value uses the minimum of the inherited finite value and its own ceiling; infinity is replaced by the own ceiling. No inherited tighter limit is raised. Before/requested/applied values are retained and the applied tuple must match.",
+    "scopeOfApplication": "main applies these limits before received-source validation/decoding/AST compilation. The control module's initial imports and the future trusted literal CASES constructor precede set_limits; the independent <=1MiB whole-worker binding and25s provider boundary remain mandatory.",
+    "signals": [
+      "SIGALRM",
+      "SIGTERM",
+      "SIGINT"
+    ],
+    "signalRestoration": "Only an initially idle ITIMER_REAL is owned. Each captured handler is restored independently. Cleanup errors force nonzero exit.",
+    "descriptorScope": "No target open/read/write/list operation or new child is present. stdout is the inherited output channel; standard-library/provider source loading is not represented as zero process-wide filesystem activity.",
+    "emission": "ASCII canonical JSON with one emittedLF is bounded to16384 bytes; a positive check occurs before write and after flush. A post-emission or cleanup failure cannot qualify from rawPASS alone because original returncode must be0.",
+    "failureOutput": "Error class/message is bounded to2048 characters; if a complete failure envelope cannot fit or emit, no success is invented and the worker remains nonzero."
+  },
+  "necessaryBindingAndQualification": [
+    "Root must bind only the exact genuinely new unexecuted final C and E control sources after their tuples/peers close; neither predecessor template is executed.",
+    "Replace the sole CASES=None literal once and independently verify the whole forward/inverse, canonical rows, whole source pins and final worker source <=1048576 bytes. Source-count/aggregate maxima do not guarantee an encoded worker fit.",
+    "All original input floors/caps and native/GNU/runtime policies remain unchanged; this received-source operation grants no installation or behavior acceptance.",
+    "Retain the exact original provider response and returned output representation. The source emits LF, but no omitted provider LF or truncation Boolean may be invented.",
+    "Require successful original returncode, complete bounded closed-schema output, all exact ordered rows/pins and zero runtime acceptance; source compilation does not establish loadability, callbacks, dispatch success or functional tests."
+  ],
+  "activity": {
+    "GitReads": true,
+    "pureJSByteAndLiteralChecks": true,
+    "PythonParseOrCompile": false,
+    "workerExecution": false,
+    "hostCalls": 0,
+    "filesystemOperations": 0,
+    "targetCodeExecuted": 0,
+    "oldSuiteReplay": false,
+    "sourceEditsByN": 0
+  },
+  "newUnresolvedSourceFinding": null
+}

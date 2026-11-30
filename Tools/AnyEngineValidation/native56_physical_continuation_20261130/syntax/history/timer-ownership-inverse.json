@@ -1,0 +1,45 @@
+{
+  "schema": "pinkha-w1-syntax-worker-provisional-timer-ownership-correction-v1",
+  "status": "NARROW_PRE_EXECUTION_FAILED_PATH_CLEANUP_CORRECTION",
+  "predecessor": {
+    "gitBlob": "9122a9a4a6d9bdc053754facb501a1440c9429a3",
+    "bytes": 8145,
+    "sha256": "a3f36a9e35f1d15c141473897f19e6fbbe725c5fcbad22b3a197ff2f662d7f15"
+  },
+  "current": {
+    "gitBlob": "4094d08316a5bea1593ae5171bb9aa11fe4b6de9",
+    "bytes": 8145,
+    "sha256": "3241af02077c4261530fb3f7a08aeccfc0cc94405453bf06628a37c5750715ae"
+  },
+  "finding": {
+    "author": "N",
+    "record": {
+      "gitBlob": "c98ac186fbd95ffedacab38c6fd92d9b187ecff9",
+      "bytes": 4103,
+      "sha256": "ad590123259092d0a7312db97cb245558372484fa7861bcd25fdc1a513766fdd"
+    },
+    "boundary": "After setitimer arms the owned timer, SIGTERM/SIGINT could raise before the following ownership flag assignment, so finally could skip disarming that owned timer.",
+    "observedTimerLeak": false,
+    "observedPASSBypass": false,
+    "reusedProviderInterpreterClaim": false,
+    "provider": "The original script_run route launches a dedicated Python runpy process. This correction closes the source-level failed-path ownership boundary; it does not assert timer escape beyond that process."
+  },
+  "rule": {
+    "before": "        signal.setitimer(signal.ITIMER_REAL, max(.001, START + WORK_SECONDS - time.monotonic()))\n        timer_owned = True\n",
+    "after": "        timer_owned = True\n        signal.setitimer(signal.ITIMER_REAL, max(.001, START + WORK_SECONDS - time.monotonic()))\n",
+    "occurrences": 1
+  },
+  "proof": {
+    "wholeForwardAndInverseExact": true,
+    "sourceLengthUnchanged": true,
+    "precondition": "Inherited real timer is already required zero; provisional ownership is recorded before attempting setitimer. Failure cleanup may safely disarm even if attempted arming failed.",
+    "allOtherBytesUnchanged": true
+  },
+  "scope": {
+    "hostActions": 0,
+    "PythonParseOrExecution": 0,
+    "acceptedSuiteReplay": false,
+    "targetCodeExecution": false
+  },
+  "relatedNewSource": "The identical just-reviewed Journal11960 ordering is being narrowly corrected by C under its own branch. No broader existing-source search or old-suite replay is requested."
+}
