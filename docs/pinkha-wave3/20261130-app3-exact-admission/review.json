@@ -1,0 +1,143 @@
+{
+  "schema": "pinkha-app3-cutover-release-admission-source-review-v1",
+  "status": "PASS_SOURCE_ONLY_EXACT_REQUEST_FOLLOWER_NO_ADMISSION_WAIVER",
+  "sourceReviewed": "94e45d879d3dcfd896798cfe7b3e3bff55b228b4",
+  "unchangedCaller": {
+    "path": "Tools/PinkhaHostedAcceptance/build_current.py",
+    "gitBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+    "bytes": 82768,
+    "sha256": "b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c"
+  },
+  "unchangedHelper": {
+    "path": "Tools/PinkhaHostedAcceptance/current_inputs.py",
+    "gitBlob": "1cbb77ab87205d02aec4886d48cd1722c520e444",
+    "bytes": 81389,
+    "sha256": "db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d"
+  },
+  "sourceProposals": [
+    {
+      "path": "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverResponseConformance.swift",
+      "mode": "100644",
+      "gitBlob": "19a86b4f07a12ead02fbc56d537d41620d8a4d11",
+      "bytes": 695,
+      "sha256": "7c7f894671ff80f53e90cfe186cacf2861838a3219467bd1f3383c0f612f63d4",
+      "disposition": "NEW_HANDWRITTEN_MODULE_CONFORMANCE_NOT_A_GENERATED_OUTPUT"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "gitBlob": "ae11231a013b9769b0da697502342a6faac9eb4b",
+      "bytes": 164629,
+      "sha256": "7583d982d7f0fb141d354f4802b030339c13911fba628207984cf8a7347e9a33",
+      "mode": "100644",
+      "before": {
+        "path": "Anytype.xcodeproj/project.pbxproj",
+        "gitBlob": "948536b8f2dc5544f43ca99035c501f906809dce",
+        "bytes": 164411,
+        "sha256": "25b450e6ad52bd5c32b1a6c592ca2fa14bd7024ec7e98fcddcc077657e073943"
+      },
+      "disposition": "EXACT_SINGLE_OWNER_RELEASE_CONFIGURATION_CHANGE"
+    },
+    {
+      "path": "Config/Signing/AnytypeOwnerRelease.entitlements",
+      "gitBlob": "f51b373918374214e8036490ba6a7c1f50021fca",
+      "bytes": 702,
+      "sha256": "e48bad224ee719f0d8920fee0dfc4e4272e10770e422caeec53a800e846f946e",
+      "mode": "100644",
+      "before": null,
+      "disposition": "ADDITION_FROM_EXISTING_ENTITLEMENT_ONLY_APS_VALUE_CHANGES"
+    }
+  ],
+  "releaseWholeInverse": {
+    "path": "release-two-file-inverse.original.json",
+    "gitBlob": "2dc7d3a16103cc746e7e4976e1af109a082db821",
+    "bytes": 7633,
+    "sha256": "5c29125560b46d7b8ea0773b14fefe568c700ac2edaa270fb8962817110251a1"
+  },
+  "releaseOriginalProof": {
+    "path": "release-live-follower-proof.original.json",
+    "gitBlob": "eeae99e8a4db4c4456a0ae9679c29e41e989310c",
+    "bytes": 3445,
+    "sha256": "2cafa6f039e5ab34cd3f1358b7d12d387a038091e1daabaeb3c00e107529e251"
+  },
+  "releaseInverseCheck": {
+    "wholeForward": true,
+    "wholeReverse": true,
+    "changedConfiguration": "FAB500022F112300006805CC",
+    "unchangedSelectors": [
+      "CODE_SIGN_STYLE = Automatic;",
+      "PROVISIONING_PROFILE_SPECIFIER = \"\";",
+      "PRODUCT_BUNDLE_IDENTIFIER = \"$(PINKHA_OWNER_APP_BUNDLE_ID)\";",
+      "DEVELOPMENT_TEAM = \"$(PINKHA_OWNER_TEAM_ID)\";",
+      "CODE_SIGN_IDENTITY = \"iPhone Distribution\";"
+    ],
+    "onlyEntitlementValueDelta": "development to production",
+    "productionEditsPerformed": 0
+  },
+  "originalGeneratedAuthority": {
+    "qualification": {
+      "gitBlob": "cb298aa4207ce8870184bc8b5ca7a7330c9c5abc",
+      "bytes": 1050054,
+      "sha256": "a37343e62b578cba1cdfc7278bc5980bf833de234e97235fc469f8b0a89dd410"
+    },
+    "generatedSourceMap": {
+      "bytes": 1124321,
+      "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification3/current-input-originals/swift/generated-source-map.original.json",
+      "sha256": "4f2bb63ae17be9e3a197e7c5f8ade1c99f48bf3a0a8eb179b3de3f0c81751572"
+    },
+    "literalInputs": {
+      "bytes": 228432,
+      "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification3/current-input-originals/swift/source-inputs.original.json",
+      "sha256": "31bec4d255db08119909bb8212ab91c1822314374358c99b24819fa102aa8ac3"
+    }
+  },
+  "preservedQualificationScope": {
+    "selected": 716,
+    "protected": 19,
+    "protocolTypecheckInputs": 692,
+    "originalGenerationAggregateStatus": "FAIL",
+    "currentTypecheckRun": "46325261019",
+    "originalGenerationRun": "46315551150",
+    "newFileInOriginalTypecheck": false,
+    "originalMapAndOutputsUntouched": true
+  },
+  "finding": {
+    "protected19": "Exact original list contains only Protobuf source files; no Xcode project or entitlements.",
+    "fixedContract": "Neither the caller fixed source-contract table nor the helper has an old project hash/blob requirement.",
+    "cleanCheckout": "source_state includes .pbxproj, .entitlements and .swift from the exact dispatched clean Git checkout. Before/after checks remain exact except the explicitly generated Package.resolved.",
+    "moduleContract": "verify_current_module_trees binds all 29 Modules subtrees. Only ProtobufMessages changes for this source proposal.",
+    "generatedContract": "New handwritten conformance lies outside every generated scope and the exact protected19 set. It does not change the complete 716 selected-source comparison.",
+    "uiGeneration": "Caller copies the original PinkhaStage1Acceptance subtree and passes that private subtree to the unchanged ui_only_project function. The main project is not passed to that generator.",
+    "compileScope": "The unchanged Package.swift includes Sources. The new file will be compiled by the next full App module build; prior 692-file Protocol typecheck does not qualify it.",
+    "releaseScope": "The ordinary hosted App/UI command remains Debug-Anytype with its original flags. This source change provides no Release archive/signing/device/Multicast approval."
+  },
+  "exactRequestChanges": [
+    {
+      "field": "moduleTrees.Modules/ProtobufMessages",
+      "before": "cc0afd6f029b56263bbe14e5c4f886dc7cdba706",
+      "after": "18537310722a3e7335ff82e4be4c0a44ad1cdf3d"
+    },
+    {
+      "field": "rootWindow",
+      "before": "current active request value",
+      "after": "Root-owned fresh one-build window",
+      "valueChosenByThisReview": false
+    }
+  ],
+  "unchangedRequestFields": "All other 28 module roots, four exact artifact/origin bindings, native manifest49d, framework byte operands, SDK2ae/marker, schema and false App/Release acceptance fields remain unchanged.",
+  "noCallerOrHelperFollowerRequired": true,
+  "noGeneratedMapFollowerRequired": true,
+  "noProtected19FollowerRequired": true,
+  "supersededAssertion": {
+    "originalProofGit": "eeae99e8a4db4c4456a0ae9679c29e41e989310c",
+    "field": "protected19Implication.requiresExplicitReviewedProjectFollowerInFutureAppAdmission",
+    "originalValue": true,
+    "status": "SUPERSEDED_BY_EXACT_ORIGINAL_PROTECTED19_AND_WHOLE_CALLER_HELPER_READ",
+    "originalProofPreserved": true
+  },
+  "pending": "Root alone publishes exact source and request; next genuine App/UI compilation is required. No replay, compiler, tests, artifacts, profile/portal/device action in this review.",
+  "testsExecuted": 0,
+  "hostActions": 0,
+  "artifactDownloads": 0,
+  "sourceMutations": 0,
+  "refMutations": 0
+}

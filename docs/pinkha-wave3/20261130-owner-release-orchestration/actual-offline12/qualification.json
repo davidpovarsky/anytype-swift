@@ -1,0 +1,225 @@
+{
+  "schema": "pinkha-owner-release-offline12-qualification-v1",
+  "status": "PASS_TWELVE_NEW_SOURCE_BOUNDARIES_AND_THREE_AST_ONLY",
+  "actualOwnerJob": "job_b99d6fea20e9",
+  "reviewedHandoff": "defeae08058d8a8f8638593288192f4a65dab4c3",
+  "executedWrapper": {
+    "gitBlob": "fb75a45c7b1b3ab6fcb634bd2a37b8ce02529960",
+    "bytes": 172822,
+    "sha256": "d9d5e89d70bc13de440525d78350afb5955451f037f1c5e1fece27a9a42e0677"
+  },
+  "fixedPlan": {
+    "gitBlob": "0ebfef5dc5ec7873b45ff077cb9e7caa1508127a",
+    "bytes": 2505,
+    "sha256": "15e92584d0b39cca465d2e344418f67e988e7b4cba59b492bfb63edff827cf4d"
+  },
+  "completeWrapperInverse": "af8b453503369a0222e7bf9ba1f5efe5de11115c",
+  "testedInputs": {
+    "owned73bb.py": {
+      "bytes": 63344,
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+    },
+    "release_contracts.py": {
+      "bytes": 32840,
+      "gitBlob": "ecc00eb7048a367682e5adf2fb934499e6e5cb4a",
+      "sha256": "790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734"
+    },
+    "request.inactive.json": {
+      "bytes": 5331,
+      "gitBlob": "e42edb77709c5601689a1d371f2c31dddebfb637",
+      "sha256": "794eb5703982141095af81e90d45dc24a72c60700057ca71abf27a1e13604066"
+    },
+    "run_owner_release.py": {
+      "bytes": 39511,
+      "gitBlob": "9041dc97a1874bb2008f732540c47a09770b568d",
+      "sha256": "be5e724c8f64b77f9ae45277e140620d8c79dcd886b98200ce4c1c49967b2c4e"
+    },
+    "test_owner_release_boundaries.py": {
+      "bytes": 15632,
+      "gitBlob": "a2e141f61f2faf97dffaa7ecbb0fc92cf67c7b3a",
+      "sha256": "e83ee5647ca371c8cca1cf9561e824cc3b1cd2e3192a7e218981486f9896d97a"
+    }
+  },
+  "exactMethods": [
+    "test_build_settings_require_all_four_profiles_and_release_flags",
+    "test_effective_entitlements_preserve_groups_aps_and_profile_allowlist",
+    "test_failed_original_command_is_recorded_before_terminal_raise",
+    "test_inactive_request_refuses_before_output_or_owner_import",
+    "test_ipa_traversal_case_collision_and_symlink_parent_are_refused",
+    "test_macho_requires_device_arm64_and_complete_signature_command",
+    "test_manual_export_refuses_template_upload_or_missing_extension",
+    "test_missing_multicast_expired_and_debug_profiles_are_refused",
+    "test_release_entitlement_copy_changes_only_aps",
+    "test_safe_ipa_extract_preserves_regular_bytes_modes_and_internal_link",
+    "test_separate_authorization_profile_and_resource_gates",
+    "test_source_follower_cannot_hide_shipping_changes_as_evidence"
+  ],
+  "actualTests": 12,
+  "actualAST": [
+    {
+      "bytes": 39511,
+      "gitBlob": "9041dc97a1874bb2008f732540c47a09770b568d",
+      "path": "run_owner_release.py",
+      "sha256": "be5e724c8f64b77f9ae45277e140620d8c79dcd886b98200ce4c1c49967b2c4e",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 32840,
+      "gitBlob": "ecc00eb7048a367682e5adf2fb934499e6e5cb4a",
+      "path": "release_contracts.py",
+      "sha256": "790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 15632,
+      "gitBlob": "a2e141f61f2faf97dffaa7ecbb0fc92cf67c7b3a",
+      "path": "test_owner_release_boundaries.py",
+      "sha256": "e83ee5647ca371c8cca1cf9561e824cc3b1cd2e3192a7e218981486f9896d97a",
+      "status": "PASS_AST_PARSE"
+    }
+  ],
+  "unitSeconds": 0.042,
+  "wrapperSeconds": 1.2463586250087246,
+  "originalArgv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_owner_release_boundaries.ReleaseBoundaryTests"
+  ],
+  "originalCommandStatus": "PASS_COMMAND",
+  "exitCode": 0,
+  "pgid": 95933,
+  "groupClosure": "ABSENT_ESRCH",
+  "signals": [],
+  "cleanupErrors": [],
+  "allInputsAndTheirNineFieldMetadataByteIdentical": true,
+  "locks": [
+    {
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "released": true,
+      "unchanged": true,
+      "originalMetadataRetainedInReceipt": true
+    },
+    {
+      "path": "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+      "released": true,
+      "unchanged": true,
+      "originalMetadataRetainedInReceipt": true
+    }
+  ],
+  "originalOwnerSHA256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+  "resources": {
+    "freshAdmissionBytes": 2298478592,
+    "liveFloorBytes": 2147483648,
+    "reserveBytes": 134217728,
+    "ownedCapBytes": 16777216,
+    "childSeconds": 60,
+    "phaseSeconds": 120,
+    "providerSeconds": 180,
+    "actualOwnedBeforeReceipt": 368640,
+    "actualFreeAfter": 7827988480,
+    "floorsModified": false
+  },
+  "originalRecords": [
+    {
+      "role": "original",
+      "originalPath": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/receipt.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-owner-release-orchestration/actual-offline12/originals/receipt.json",
+      "bytes": 7209,
+      "sha256": "dd1bdb1186fce1e9c31f7927548893dde6fb620fa0f29948e8532b3ef8dc0db1",
+      "gitBlob": "db3977aab675e32bb709debd0b2e9e987cdd6171",
+      "mode": "100644"
+    },
+    {
+      "role": "original",
+      "originalPath": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/commands/release-boundary-new12/original.log",
+      "repositoryPath": "docs/pinkha-wave3/20261130-owner-release-orchestration/actual-offline12/originals/commands/release-boundary-new12/original.log",
+      "bytes": 2311,
+      "sha256": "b14904d253bfdb0eba98d8097090be64c7d6b6e13b1b1295d036038a114fee54",
+      "gitBlob": "bf43e37c9d1f27ef9b4da6d80cbb1cbd7374ac87",
+      "mode": "100644"
+    },
+    {
+      "role": "original",
+      "originalPath": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/commands/release-boundary-new12/result.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-owner-release-orchestration/actual-offline12/originals/commands/release-boundary-new12/result.json",
+      "bytes": 1131,
+      "sha256": "da976e1a9fa9bb9123e99204809eb110d93ddcc61f4a97f46824c6fa3050f22b",
+      "gitBlob": "f49e1d12e6e02b5999f50c89e3e818228d52c993",
+      "mode": "100644"
+    },
+    {
+      "role": "original",
+      "originalPath": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/commands/release-boundary-new12/process-exit.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-owner-release-orchestration/actual-offline12/originals/commands/release-boundary-new12/process-exit.json",
+      "bytes": 699,
+      "sha256": "69aca1de0887e17adf2cfd4dbacefe16e522d24b4ab040bb94b7025c3edc3f07",
+      "gitBlob": "c45eee485dfe4d2da20aa9c01f7aaa1e5fe7e935",
+      "mode": "100644"
+    },
+    {
+      "role": "original",
+      "originalPath": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/source-before.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-owner-release-orchestration/actual-offline12/originals/source-before.json",
+      "bytes": 2471,
+      "sha256": "e6fab97db985af8fad960975575fecc2fd1ad2a8c2c725ed57687d8ada69a5f5",
+      "gitBlob": "8a8ee829357c7d44da362eb81892e6b47c283496",
+      "mode": "100644"
+    },
+    {
+      "role": "original",
+      "originalPath": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/source-after.json",
+      "repositoryPath": "docs/pinkha-wave3/20261130-owner-release-orchestration/actual-offline12/originals/source-after.json",
+      "bytes": 2471,
+      "sha256": "e6fab97db985af8fad960975575fecc2fd1ad2a8c2c725ed57687d8ada69a5f5",
+      "gitBlob": "8a8ee829357c7d44da362eb81892e6b47c283496",
+      "mode": "100644"
+    },
+    {
+      "role": "reader-custody",
+      "repositoryPath": "docs/pinkha-wave3/20261130-owner-release-orchestration/actual-offline12/original-read.json",
+      "bytes": 20918,
+      "sha256": "414a0d51d09b474c23d36693fb33a70a6bdba2834e9cfe2582989dc661764161",
+      "gitBlob": "3cf8c8b98d07abf83789cecf4e88a65ad6265749",
+      "mode": "100644"
+    },
+    {
+      "role": "reader-custody",
+      "repositoryPath": "docs/pinkha-wave3/20261130-owner-release-orchestration/actual-offline12/original-reader-provider.json",
+      "bytes": 23492,
+      "sha256": "6cb28713fe8099aa9ebf7d1e87cd3404976256041b85e6774d230d1119816f5e",
+      "gitBlob": "ead021824ac961037aaa49cadc03617a5731a117",
+      "mode": "100644"
+    }
+  ],
+  "custody": {
+    "reader": {
+      "gitBlob": "404755e078d1d16f9740cbfb0522ca128da230ef",
+      "bytes": 2214,
+      "sha256": "214e374da50f06dac027817abb19623acf831f64f4c4a13570be5c11f13f3b0d"
+    },
+    "actualReadBytes": 16292,
+    "sourceReadSeconds": 0.026782791999999986,
+    "children": 0,
+    "fileWrites": 0,
+    "wholePrimaryReadback": true,
+    "originalJSONRewritten": false
+  },
+  "scope": {
+    "newUnitFixtures": true,
+    "actualCryptographicSigning": false,
+    "archive": false,
+    "export": false,
+    "AppleAPI": false,
+    "upload": false,
+    "productCompiler": false,
+    "currentAppOrCompanionAcceptance": false,
+    "mountedFollower13629Executed": false
+  },
+  "sourceOnly": true,
+  "originalInactiveRequestPreserved": true,
+  "oldUnexecutedDraftsPreserved": true
+}

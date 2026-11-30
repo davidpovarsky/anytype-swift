@@ -1,0 +1,158 @@
+{
+  "apiActions": 0,
+  "archiveActions": 0,
+  "ast": [
+    {
+      "bytes": 39511,
+      "gitBlob": "9041dc97a1874bb2008f732540c47a09770b568d",
+      "path": "run_owner_release.py",
+      "sha256": "be5e724c8f64b77f9ae45277e140620d8c79dcd886b98200ce4c1c49967b2c4e",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 32840,
+      "gitBlob": "ecc00eb7048a367682e5adf2fb934499e6e5cb4a",
+      "path": "release_contracts.py",
+      "sha256": "790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 15632,
+      "gitBlob": "a2e141f61f2faf97dffaa7ecbb0fc92cf67c7b3a",
+      "path": "test_owner_release_boundaries.py",
+      "sha256": "e83ee5647ca371c8cca1cf9561e824cc3b1cd2e3192a7e218981486f9896d97a",
+      "status": "PASS_AST_PARSE"
+    }
+  ],
+  "command": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_owner_release_boundaries.ReleaseBoundaryTests"
+    ],
+    "cleanupErrors": [],
+    "commandStatus": "PASS_COMMAND",
+    "cwd": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1",
+    "exitCode": 0,
+    "finishedAt": 1796009145.37997,
+    "freeBytesBefore": 7922868224,
+    "logBytes": 2311,
+    "logSHA256": "b14904d253bfdb0eba98d8097090be64c7d6b6e13b1b1295d036038a114fee54",
+    "minimumFreeBytes": 7922855936,
+    "ownedGroupObservationStatus": "ABSENT_ESRCH",
+    "ownedGroupObservations": [
+      {
+        "at": 1796009145.3809679,
+        "status": "ABSENT_ESRCH"
+      }
+    ],
+    "ownedGroupPresentAfterExit": false,
+    "pgid": 95933,
+    "pid": 95933,
+    "processExitReceipt": {
+      "bytes": 699,
+      "path": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/commands/release-boundary-new12/process-exit.json",
+      "sha256": "69aca1de0887e17adf2cfd4dbacefe16e522d24b4ab040bb94b7025c3edc3f07"
+    },
+    "startedAt": 1796009144.247992,
+    "status": "PASS_COMMAND",
+    "termination": [],
+    "timeoutSeconds": 60
+  },
+  "controller": {
+    "bytes": 172822,
+    "path": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/controller.executed.py",
+    "sha256": "d9d5e89d70bc13de440525d78350afb5955451f037f1c5e1fece27a9a42e0677"
+  },
+  "durationSeconds": 1.2463586250087246,
+  "freeAfter": 7827988480,
+  "groups": [
+    {
+      "absentAtOriginalExit": true,
+      "historicalGroupReprobed": false,
+      "pgid": 95933
+    }
+  ],
+  "locks": [
+    {
+      "after": {
+        "st_ctime_ns": 1795635154463577992,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795635154463577992,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": 1795635154463577992,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795635154463577992,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "released": true,
+      "unchanged": true
+    },
+    {
+      "after": {
+        "st_ctime_ns": 1795710884745391182,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795710884745391182,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": 1795710884745391182,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795710884745391182,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+      "released": true,
+      "unchanged": true
+    }
+  ],
+  "log": {
+    "bytes": 2311,
+    "path": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/commands/release-boundary-new12/original.log",
+    "sha256": "b14904d253bfdb0eba98d8097090be64c7d6b6e13b1b1295d036038a114fee54"
+  },
+  "logText": "test_build_settings_require_all_four_profiles_and_release_flags (test_owner_release_boundaries.ReleaseBoundaryTests.test_build_settings_require_all_four_profiles_and_release_flags) ... ok\ntest_effective_entitlements_preserve_groups_aps_and_profile_allowlist (test_owner_release_boundaries.ReleaseBoundaryTests.test_effective_entitlements_preserve_groups_aps_and_profile_allowlist) ... ok\ntest_failed_original_command_is_recorded_before_terminal_raise (test_owner_release_boundaries.ReleaseBoundaryTests.test_failed_original_command_is_recorded_before_terminal_raise) ... ok\ntest_inactive_request_refuses_before_output_or_owner_import (test_owner_release_boundaries.ReleaseBoundaryTests.test_inactive_request_refuses_before_output_or_owner_import) ... ok\ntest_ipa_traversal_case_collision_and_symlink_parent_are_refused (test_owner_release_boundaries.ReleaseBoundaryTests.test_ipa_traversal_case_collision_and_symlink_parent_are_refused) ... ok\ntest_macho_requires_device_arm64_and_complete_signature_command (test_owner_release_boundaries.ReleaseBoundaryTests.test_macho_requires_device_arm64_and_complete_signature_command) ... ok\ntest_manual_export_refuses_template_upload_or_missing_extension (test_owner_release_boundaries.ReleaseBoundaryTests.test_manual_export_refuses_template_upload_or_missing_extension) ... ok\ntest_missing_multicast_expired_and_debug_profiles_are_refused (test_owner_release_boundaries.ReleaseBoundaryTests.test_missing_multicast_expired_and_debug_profiles_are_refused) ... ok\ntest_release_entitlement_copy_changes_only_aps (test_owner_release_boundaries.ReleaseBoundaryTests.test_release_entitlement_copy_changes_only_aps) ... ok\ntest_safe_ipa_extract_preserves_regular_bytes_modes_and_internal_link (test_owner_release_boundaries.ReleaseBoundaryTests.test_safe_ipa_extract_preserves_regular_bytes_modes_and_internal_link) ... ok\ntest_separate_authorization_profile_and_resource_gates (test_owner_release_boundaries.ReleaseBoundaryTests.test_separate_authorization_profile_and_resource_gates) ... ok\ntest_source_follower_cannot_hide_shipping_changes_as_evidence (test_owner_release_boundaries.ReleaseBoundaryTests.test_source_follower_cannot_hide_shipping_changes_as_evidence) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.042s\n\nOK\n",
+  "nativeOrProductCompilerActions": 0,
+  "ownedAllocatedBeforeReceipt": 368640,
+  "schema": "pinkha-release-offline-boundary-fixtures-v1",
+  "sourceAfter": {
+    "bytes": 2471,
+    "path": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/source-after.json",
+    "sha256": "e6fab97db985af8fad960975575fecc2fd1ad2a8c2c725ed57687d8ada69a5f5"
+  },
+  "sourceBefore": {
+    "bytes": 2471,
+    "path": "/Users/m1/builds/pinkha-owner-release-offline-fixtures-20261130-1/source-before.json",
+    "sha256": "e6fab97db985af8fad960975575fecc2fd1ad2a8c2c725ed57687d8ada69a5f5"
+  },
+  "sourceOnly": true,
+  "status": "PASS_TWELVE_NEW_OFFLINE_BOUNDARIES_AND_THREE_AST_NOT_PRODUCT_ACCEPTANCE",
+  "testsExpected": 12,
+  "testsPassed": 12
+}

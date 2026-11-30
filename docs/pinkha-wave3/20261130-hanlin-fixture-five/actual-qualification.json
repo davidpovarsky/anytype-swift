@@ -1,0 +1,308 @@
+{
+  "schema": "pinkha-hanlin-five-fixture-admission-independent-qualification-v1",
+  "status": "PASS_FIVE_NEW_PYTHON_SOURCE_ADMISSION_REGRESSIONS",
+  "executionSource": {
+    "gitBlob": "591e5a972b9db9e8e33641738b182c353dc1ff11",
+    "bytes": 1936503,
+    "sha256": "fb7bcf78af62bdbc4b2cc6a06e4a8bcc562e4aca879b698ec06d0eec0ffa2c27"
+  },
+  "sourceHandoff": {
+    "gitBlob": "8b73dd57a5e942c797f316e702d8faba64a4a29c",
+    "bytes": 9297,
+    "sha256": "eb2a602a7ee56f221418cec8a1ae7bf784327007d747701e615c039ef98b0605"
+  },
+  "wrapperHandoff": {
+    "gitBlob": "905011bb59504f167664a4153fcd5a9bacd9ee66",
+    "bytes": 7530,
+    "sha256": "c7951f3c2ec58038ca144bfbcb38caba1b39fa29e74dd04fc9f9408a2edbcdbd"
+  },
+  "index": {
+    "gitBlob": "1b503580b4028d2960e3081874152577a940fbf6",
+    "bytes": 2529,
+    "sha256": "19cfe75eeca3100db35ceaff1b1733584ba9d9a70827f19b84e5a9d704cd77c0"
+  },
+  "verified": {
+    "status": "PASS",
+    "tests": 5,
+    "testDurationSeconds": 0.117,
+    "actualASTs": 3,
+    "inputCount": 8,
+    "inputBytes": 1782026,
+    "wholeSnapshotSHA256": "22703c2fccf093f2a939a6c8445ed8d8fe2df3d85dc6074e2ac2907c32bf7c0c",
+    "pgid": 94394,
+    "exitCode": 0,
+    "positiveClosure": "ABSENT_ESRCH",
+    "signals": 0,
+    "cleanupErrors": 0,
+    "lockReleases": 2,
+    "totalOwnedChargedBytes": 7970816,
+    "ownedAllocatedBytes": 3776512,
+    "scope": "NEW_PYTHON_SOURCE_ADMISSION_ONLY"
+  },
+  "originalSevenFiles": [
+    {
+      "path": "receipt.original.json",
+      "bytes": 4484,
+      "sha256": "370aef693108e4c4cc894d63cd9418314901c1a08b8570a5cb081a72a5eb0ef6",
+      "gitBlob": "66c14d4f7c7ce5e49fa0aebfc09407b63349869d"
+    },
+    {
+      "path": "commands/new-fixture-admission-five/original.log",
+      "bytes": 1185,
+      "sha256": "bd53fb8b3337af0259794715174f499aaea22a4710a370915e27959c95bdb4ad",
+      "gitBlob": "0d46bb837efb6617c521bab98552ad43705f1437"
+    },
+    {
+      "path": "commands/new-fixture-admission-five/result.json",
+      "bytes": 1827,
+      "sha256": "0b33ee6a231e48e89ee4757d2de942abe0b8057c7d024700197af55fd86780fa",
+      "gitBlob": "b1385621bcfad992f2e675e9b1e9a305d5ba4c55"
+    },
+    {
+      "path": "commands/new-fixture-admission-five/process-exit.json",
+      "bytes": 1378,
+      "sha256": "f226d49af4b9e4c04213aa82bdfd7bac90f0ccb3496a533fe59e8ccb00b5908c",
+      "gitBlob": "7c86b01bef4b07956e2d727f02f8281f064b806e"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 3842,
+      "sha256": "22703c2fccf093f2a939a6c8445ed8d8fe2df3d85dc6074e2ac2907c32bf7c0c",
+      "gitBlob": "b65f2df66d68b3dcb19ad06b002405c9fbf4e132"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 3842,
+      "sha256": "22703c2fccf093f2a939a6c8445ed8d8fe2df3d85dc6074e2ac2907c32bf7c0c",
+      "gitBlob": "b65f2df66d68b3dcb19ad06b002405c9fbf4e132"
+    },
+    {
+      "path": "syntax.original.json",
+      "bytes": 593,
+      "sha256": "c9c687d2f38ae2e32fdaf188fafce378aa7679f0dcfbc6586244dd10659f4d52",
+      "gitBlob": "2b2f81e17090ac4842b739492502ff3ce9cb2776"
+    }
+  ],
+  "actualMethods": [
+    "test_full_sdk_selection_requires_exact_one_fixture_and_preserves_other_1024",
+    "test_direct_child_preserves_all_three_literal_generations_and_refuses_relabel",
+    "test_physical_census_refuses_second_source_change_or_fixture_guard_bypass",
+    "test_real_originals_reuse_only_four_passes_and_preserve_failed_five",
+    "test_original_log_command_status_and_current_test_source_drift_are_refused"
+  ],
+  "actualSummary": "Ran 5 tests in 0.117s; OK",
+  "commandJoin": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_fixture_continuation.FixtureContinuationAdmissionTests.test_full_sdk_selection_requires_exact_one_fixture_and_preserves_other_1024",
+      "test_fixture_continuation.FixtureContinuationAdmissionTests.test_direct_child_preserves_all_three_literal_generations_and_refuses_relabel",
+      "test_fixture_continuation.FixtureContinuationAdmissionTests.test_physical_census_refuses_second_source_change_or_fixture_guard_bypass",
+      "test_fixture_continuation.FixtureContinuationAdmissionTests.test_real_originals_reuse_only_four_passes_and_preserve_failed_five",
+      "test_fixture_continuation.FixtureContinuationAdmissionTests.test_original_log_command_status_and_current_test_source_drift_are_refused"
+    ],
+    "cwd": "/Users/m1/builds/pinkha-hanlin-63bc-fixture-admission-qualification-20261130-1/source/inputs",
+    "timeoutSeconds": 60,
+    "commandStatus": "PASS_COMMAND",
+    "exitCode": 0,
+    "pgid": 94394,
+    "originalExitState": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION",
+    "groupObservationCount": 1,
+    "groupObservationStatus": "ABSENT_ESRCH",
+    "termination": [],
+    "cleanupErrors": [],
+    "minimumFreeBytes": 10864558080
+  },
+  "wholeSourceJoin": {
+    "inputCount": 8,
+    "inputBytes": 1782026,
+    "inputs": [
+      {
+        "path": "inputs/current_preparation_reuse.py",
+        "bytes": 71114,
+        "sha256": "2cc42080f091c2948786ee3b393a4982b9567f03840be158183e65e26843e482",
+        "gitBlob": "38bccc16929a77be918edf8853807f34e0d3a530"
+      },
+      {
+        "path": "inputs/sdk_mini_composition_inputs.json",
+        "bytes": 1453136,
+        "sha256": "216cc449d6a96c562e942969447c5a256f6a66ce3b1a67694076efe4f8b81419",
+        "gitBlob": "d9b0e2d24a65cede68e3ef766d2970ae45869cb8"
+      },
+      {
+        "path": "inputs/sdk_mini_composition.py",
+        "bytes": 146797,
+        "sha256": "42f1ebe478f48618c794deadf77ff32f5936d56a41a086745bbea5fd89ed7856",
+        "gitBlob": "40075c5f34dd1b5a08d35883eff8d9c528667758"
+      },
+      {
+        "path": "inputs/test_fixture_continuation.py",
+        "bytes": 13869,
+        "sha256": "e3e15ffd96e29c77038d7c8d1158655d9550e9585564d548b978384fbc118867",
+        "gitBlob": "7984f8a983de3fcb9b1f39e4137d5941aa0f0630"
+      },
+      {
+        "path": "inputs/test_system_compiler_admission.py",
+        "bytes": 7536,
+        "sha256": "7c372ebd48d3f175159493c62391f6790fc0b939bcdad5a1604b5295bb8ff48c",
+        "gitBlob": "3a8714352ed9a1d62092b80f7af71aab90efe36d"
+      },
+      {
+        "path": "inputs/test_current_preparation_reuse.py",
+        "bytes": 4572,
+        "sha256": "aa6efc43562977d6d1702d293b0078a9f9e0f4e69f9e19e2f350de49b2cde3dc",
+        "gitBlob": "12316c756107cdfe33d4f1afd5308cb2ec3bd0bd"
+      },
+      {
+        "path": "inputs/HanlinScriptWidgetExecutionLifetimeTests.swift",
+        "bytes": 21658,
+        "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+        "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+      },
+      {
+        "path": "controls/owned73bb.py",
+        "bytes": 63344,
+        "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+        "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187"
+      }
+    ],
+    "beforeAfterWholeSHA256": "22703c2fccf093f2a939a6c8445ed8d8fe2df3d85dc6074e2ac2907c32bf7c0c",
+    "wholeSnapshotBytesIdentical": true,
+    "allExpectedSHABytesGitAndMetadataMatch": true
+  },
+  "actualAST": [
+    {
+      "bytes": 146797,
+      "path": "inputs/sdk_mini_composition.py",
+      "result": "PASS_REAL_AST_PARSE",
+      "sha256": "42f1ebe478f48618c794deadf77ff32f5936d56a41a086745bbea5fd89ed7856"
+    },
+    {
+      "bytes": 71114,
+      "path": "inputs/current_preparation_reuse.py",
+      "result": "PASS_REAL_AST_PARSE",
+      "sha256": "2cc42080f091c2948786ee3b393a4982b9567f03840be158183e65e26843e482"
+    },
+    {
+      "bytes": 13869,
+      "path": "inputs/test_fixture_continuation.py",
+      "result": "PASS_REAL_AST_PARSE",
+      "sha256": "e3e15ffd96e29c77038d7c8d1158655d9550e9585564d548b978384fbc118867"
+    }
+  ],
+  "resource": {
+    "childMaximumSeconds": 60,
+    "concurrentReserveBytes": 134217728,
+    "freshAdmissionBytes": 2298478592,
+    "liveFloorBytes": 2147483648,
+    "maximumBoundSentinelContentBytes": 2097152,
+    "originalOwnerFloorChanged": false,
+    "ownedAllocationCapBytes": 16777216,
+    "phaseMaximumSeconds": 120,
+    "providerControlAllowanceBytes": 4194304,
+    "stagingMaximumSeconds": 45,
+    "ownedAllocatedBytes": 3776512,
+    "totalOwnedChargedBytes": 7970816,
+    "freeBytesBefore": 10868355072,
+    "freeBytesAfter": 10864402432,
+    "originalOwnerChanged": false
+  },
+  "locks": {
+    "expected": [
+      "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+      "/Users/m1/caches/.scaleway-cache-maintenance.lock"
+    ],
+    "bothStatus": "RELEASED_UNCHANGED",
+    "originalBeforeAfterWholeMetadataEqual": true
+  },
+  "independentReader": {
+    "source": {
+      "gitBlob": "7ac8a1415fe479dd1932436e7a46b8682d0c6ffd",
+      "bytes": 5069,
+      "sha256": "7296113a22b3ad292259bd47ab46dedbc2349a1296ad604462b1c3fd35675095"
+    },
+    "provider": {
+      "gitBlob": "b4770d56fa6f936f42001f35f9579400af0b67f0",
+      "bytes": 61217,
+      "sha256": "a00f3dcb699977371fd7d9d8f0e5c8c6c83f2248bd2e009e424b8c08ff441fc5"
+    },
+    "providerSeconds": 0.44,
+    "readerSeconds": 0.030218458000000004,
+    "files": 7,
+    "logicalBytes": 17151,
+    "children": 0,
+    "programWrites": 0,
+    "testsReplayed": 0,
+    "networkRequests": 0,
+    "minimumFreeBytes": 8805130240
+  },
+  "qualificationProvider": {
+    "authority": "Root's actual terminal provider; Root retains and publishes the whole provider separately",
+    "jobId": "job_6117cab11e03",
+    "reportedExitCode": 0,
+    "reportedDurationSeconds": 1.32,
+    "reportedStartedAt": "2026-11-30T03:23:06.212715Z",
+    "reportedFinishedAt": "2026-11-30T03:23:07.530871Z",
+    "wholeProviderGitBlob": null
+  },
+  "refusedPredecessor": {
+    "requestId": "hreq_0792e94d15b84e08",
+    "error": "request_too_large",
+    "serializedEnvelopeBytes": 2183324,
+    "serviceLimitBytes": 2080768,
+    "unchangedSourceBytes": 1936503,
+    "outcome": "REJECTED_BEFORE_SEND",
+    "hostMutation": false,
+    "astExecuted": false,
+    "testExecuted": false,
+    "provenance": "Literal Root report; original provider response remains with Root. This is not a fabricated replacement provider receipt."
+  },
+  "transport": {
+    "preflight": {
+      "gitBlob": "7f982bf1b7645c3e9bec2e859a4debd52e4267a5",
+      "bytes": 2313,
+      "sha256": "1c46ec7e9ea302496231352b490aee064138329a458a89ad3d554ff5f716a65c"
+    },
+    "launcher": {
+      "gitBlob": "158d6fd30da3275631fa53114dd324755bc7ff7c",
+      "bytes": 6220,
+      "sha256": "9a91ea332bd4f51c44293c7a106e08d8930363119ba19fbea5f8d6f225b026c5"
+    },
+    "plan": {
+      "gitBlob": "51ed3ec0735044ee7e203da56d9106c8f8230ed6",
+      "bytes": 9299,
+      "sha256": "26bf56dab72c1dd327b96cf44c1af91c3bfc538932f7e3b0ccf7eee9332b7fa9"
+    },
+    "delta": {
+      "gitBlob": "28beaa2cd7e0c1e5c95020ad01c1e7b8efe06e56",
+      "bytes": 16662,
+      "sha256": "f85ed17b943743bae373b653c9abca020dc453837df351be10738f09a169ccf5"
+    },
+    "proof": {
+      "gitBlob": "533c350b0cddad58d2286eb6c03b8567d1392ec6",
+      "bytes": 2542,
+      "sha256": "6284f5f04eef59b5fdd0f69e94aebbe16bdc0ba0499e9f79a553519defd7f179"
+    },
+    "actualReturnedPrivatePath": "/Users/m1/sentinelx/uploads/Users/m1/builds/pinkha-hanlin-fixture-five-591e5a97.py",
+    "actualSourceAllocationBytes": 1937408,
+    "launcherTwoCopiesPlusAllowanceBytes": 4071424,
+    "qualificationSourceWholeUnchanged": true,
+    "actualUploadProvider": "Retained by Root. The source plan's target_path was a proposed label; the actual returned private path was admitted by the same frozen launcher. No guessed completed path is used."
+  },
+  "scope": {
+    "acceptedFourMethodsReplayed": false,
+    "acceptedLineageMethodReplayed": false,
+    "Host191Replayed": false,
+    "foreground53Replayed": false,
+    "realSystemCompilerMetadataOrVersionInvoked": false,
+    "SwiftCompilerInvoked": false,
+    "currentSwiftFiveExecuted": false,
+    "currentCompanionProduced": false,
+    "AppOrNativeAcceptance": false,
+    "qualification": "The five NEW source/admission regressions and three AST checks only; original hardware/runtime compiler metadata is deliberately represented by the already-reviewed test doubles in its focused fixture."
+  },
+  "residual": "The actual five Swift lifetime methods and genuine producer/paired/companion work still require the Root-owned continuation. The original63bc aggregate and five-method FAIL are retained literally; original54 restore and four-method PASS are separately applicable as reviewed."
+}
