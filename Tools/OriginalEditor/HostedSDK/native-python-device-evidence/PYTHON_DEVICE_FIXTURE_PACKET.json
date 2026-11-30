@@ -1,0 +1,62 @@
+{
+  "allocation": {
+    "aggregate_budget_bytes": 134217728,
+    "complete_fixture_reservation_bytes": 55812026,
+    "copy_or_retention_count": 6,
+    "framework_copy_bound_bytes": 47423418,
+    "original_framework_bytes": 7903903,
+    "reserve_bytes": 2147483648,
+    "signature_and_evidence_allowance_bytes": 8388608
+  },
+  "archive_downloads_performed": 0,
+  "capacity_rule": "Reserve the entire fixture before any output creation; count both prior fixture work and the common private evidence root via repeated --owned-path. Late capacity/measurement failure preserves earlier failure or emits FAIL_COMPLETION_CAPACITY_GUARD and exits nonzero after receipt.",
+  "expected_negative_controls": 0,
+  "expected_positive_exports": 1,
+  "hosted_argv_template": [
+    "<existing-python3.11+>",
+    "-B",
+    "<source-root>/Tools/OriginalEditor/HostedSDK/apple_python_device_export_fixture.py",
+    "--source-root",
+    "<source-root>",
+    "--work-dir",
+    "<source-root>/build/hosted-python-device-export-preflight-work",
+    "--evidence-dir",
+    "<source-root>/build/hosted-sdk-controller/device-export-preflight/python-evidence",
+    "--owned-path",
+    "<source-root>/build/hosted-device-export-preflight-work",
+    "--owned-path",
+    "<source-root>/build/hosted-sdk-controller/device-export-preflight"
+  ],
+  "native_execution_done": false,
+  "original_archive_provenance": {
+    "bytes": 38395469,
+    "catalog_source": "c5aab9df32b2e910f3ba6beb5ec0849c23285ca2",
+    "checksum": "2763371026f221ea5c391325ed3e1a0923c751913b6d2ea69ae0c73815957cd5",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-dfc187ca2a8b05996e5afaf370c40d82851596a7b8d54fd2fa103e39cbcbc9bb/Python.xcframework.zip"
+  },
+  "prepared_framework_path": "Dependencies/Hanlin/Vendor/Python/Python.xcframework/ios-arm64/Python.framework",
+  "prepared_source_requirement": "Genuine9bc marker and complete287-file original device framework, independently validated by the unchanged source_identity chain and current Python helper. No synthetic marker or ZIP-directory-mode assumption.",
+  "prior_two_device_fixture_modified_or_replayed": false,
+  "prior_two_device_fixture_sha256": "e59360fbfc7aec680c2457f832e6d669e8db624c4e21d2a4f978fad6b5c86610",
+  "release_accepted": false,
+  "result_status": "PASS_ONE_ACTUAL_PYTHON_DEVICE_EXPORT",
+  "retained_helper_receipt": "native-device-Python-export.json",
+  "runner": {
+    "bytes": 12678,
+    "local_path": "/workspace/scratch/be6ce13610e6/signature-preflight-65d60/apple-python-device-export-fixture.py",
+    "sha256": "a7eeb5f29e88b638530f24ded1681fe5f8a7e21a8861f0a20ad4c79335fcd62b"
+  },
+  "schema": "otzaria.one-python-device-fixture-source-packet/1",
+  "sdk_qualified": false,
+  "source_pins": {
+    "HostedRelease/release_process.py": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503",
+    "HostedRelease/release_signing.py": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1",
+    "HostedSDK/native-python-device-export.json": "523ec47b92cd650d99e589d0c044122c89f418119cb2d56dd6907b7b859a806d",
+    "hosted_native_device_export.py": "92528e00a439bffaafd1cf0cb3b363100ff849a7cc1401f09750299836e43935",
+    "hosted_native_simulator_signing.py": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2",
+    "hosted_python_device_export.py": "1f0e55089463dec423c15c0aab88675c66bf1058ea83bfeac8a73e9eeb7c292a"
+  },
+  "status": "SOURCE_READY_NOT_EXECUTED",
+  "testflight_uploaded": false,
+  "validation": "Python AST syntax PASS only; no script/helper/native execution."
+}

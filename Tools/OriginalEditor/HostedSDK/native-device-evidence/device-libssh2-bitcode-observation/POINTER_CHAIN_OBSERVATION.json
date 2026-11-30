@@ -1,0 +1,68 @@
+{
+  "after_sha256": "f9df33d34879f7e48e483e3787b2c1ff41e05a084ee2b9d2b58deb63380e80e3",
+  "all_bind_ordinals_valid": true,
+  "all_chained_pointer_bytes_unchanged": true,
+  "apple_header_sha256": "64836772232f1a90c5dea06e9592a0e632bf167120612991d4d4a1f4051eb67d",
+  "apple_pointer_definitions": {
+    "dyld_chained_ptr_64_bind": "struct dyld_chained_ptr_64_bind\n{\n    uint64_t    ordinal   : 24,\n                addend    :  8,   // 0 thru 255\n                reserved  : 19,   // all zeros\n                next      : 12,   // 4-byte stride\n                bind      :  1;   // == 1\n};",
+    "dyld_chained_ptr_64_rebase": "struct dyld_chained_ptr_64_rebase\n{\n    uint64_t    target    : 36,    // 64GB max image size (DYLD_CHAINED_PTR_64 => vmAddr, DYLD_CHAINED_PTR_64_OFFSET => runtimeOffset)\n                high8     :  8,    // top 8 bits set to this (DYLD_CHAINED_PTR_64 => after slide added, DYLD_CHAINED_PTR_64_OFFSET => before slide added)\n                reserved  :  7,    // all zeros\n                next      : 12,    // 4-byte stride\n                bind      :  1;    // == 0\n};"
+  },
+  "before_sha256": "7313a44e91163d64e7eb8e9141c374074b8468a823133b6ae7ffb2c524c002b2",
+  "chains": [
+    {
+      "bind_count": 181,
+      "bind_ordinal_max": 176,
+      "bind_ordinal_min": 0,
+      "page": 0,
+      "page_size": 16384,
+      "pointer_format": 2,
+      "rebase_count": 261,
+      "rebase_max": 233200,
+      "rebase_min": 55228,
+      "segment": "__DATA_CONST",
+      "start_offset": 229376,
+      "terminated_at_offset": 234096
+    },
+    {
+      "bind_count": 0,
+      "bind_ordinal_max": null,
+      "bind_ordinal_min": null,
+      "page": 0,
+      "page_size": 16384,
+      "pointer_format": 2,
+      "rebase_count": 45,
+      "rebase_max": 233752,
+      "rebase_min": 33296,
+      "segment": "__DATA",
+      "start_offset": 245760,
+      "terminated_at_offset": 246144
+    }
+  ],
+  "excluded_vm_ranges": {
+    "linkedit_after": [
+      262144,
+      311296
+    ],
+    "linkedit_before": [
+      933888,
+      983040
+    ],
+    "removed_llvm": [
+      262144,
+      933888
+    ]
+  },
+  "imports_count": 177,
+  "max_rebase_target": 233752,
+  "min_rebase_target": 33296,
+  "native_invocations": 0,
+  "observed_at": "2026-11-29T18:07:11.044899+00:00",
+  "ordered_semantic_record_sha256": "4650196d627cdccbda68157f2888e9dd5e289243ed01291ce654151ff423662f",
+  "rebase_targets_in_excluded_ranges": [],
+  "scope": "READ_ONLY_EXISTING_POINTER_FORMAT_2_CHAINS",
+  "sdk_qualified": false,
+  "total_bind_count": 181,
+  "total_pointer_count": 487,
+  "total_rebase_count": 306,
+  "writes": 0
+}

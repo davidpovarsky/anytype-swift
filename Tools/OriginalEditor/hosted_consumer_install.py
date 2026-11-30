@@ -48,6 +48,8 @@ def install_signed_consumer(root, evidence, app, udid, command):
     try:
         command(["xcrun", "simctl", "install", udid, str(app)],
                 root, evidence, "install-external-consumer", INSTALL_TIMEOUT_SECONDS)
+    except InterruptedError:
+        raise
     except Exception as failure:
         value.update(status="FAIL", error_type=type(failure).__name__, error=str(failure))
         # Capture only the requested simulator. Diagnostic failures must never
@@ -65,6 +67,8 @@ def install_signed_consumer(root, evidence, app, udid, command):
             try:
                 command(argv, root, evidence, label, seconds)
                 item["status"] = "CAPTURED"
+            except InterruptedError:
+                raise
             except Exception as diagnostic_failure:
                 item.update(status="CAPTURE_FAILED", error_type=type(diagnostic_failure).__name__,
                             error=str(diagnostic_failure))
@@ -72,6 +76,8 @@ def install_signed_consumer(root, evidence, app, udid, command):
         try:
             value.update(finished_unix=time.time(), free_bytes_after=shutil.disk_usage(root).free)
             write(receipt, value)
+        except InterruptedError:
+            raise
         except BaseException:
             pass
         raise
@@ -116,6 +122,8 @@ def boot_owned_consumer_simulator(root, evidence, udid, command, *,
         write(receipt, value)
         command(["xcrun", "simctl", "bootstatus", udid, "-b"],
                 root, evidence, status_label, BOOT_STATUS_TIMEOUT_SECONDS)
+    except InterruptedError:
+        raise
     except Exception as failure:
         value.update(status="FAIL", error_type=type(failure).__name__, error=str(failure))
         # One finite diagnostic pass preserves the original failure. It never
@@ -134,6 +142,8 @@ def boot_owned_consumer_simulator(root, evidence, udid, command, *,
             try:
                 command(argv, root, evidence, label, seconds)
                 item["status"] = "CAPTURED"
+            except InterruptedError:
+                raise
             except Exception as diagnostic_failure:
                 item.update(status="CAPTURE_FAILED", error_type=type(diagnostic_failure).__name__,
                             error=str(diagnostic_failure))
@@ -141,6 +151,8 @@ def boot_owned_consumer_simulator(root, evidence, udid, command, *,
         try:
             value.update(finished_unix=time.time(), free_bytes_after=shutil.disk_usage(root).free)
             write(receipt, value)
+        except InterruptedError:
+            raise
         except BaseException:
             pass
         raise

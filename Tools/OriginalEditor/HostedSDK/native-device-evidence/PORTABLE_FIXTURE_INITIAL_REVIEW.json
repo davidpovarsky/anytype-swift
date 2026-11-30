@@ -1,0 +1,52 @@
+{
+  "execution": {
+    "builds": 0,
+    "native_tools": 0,
+    "product_source_edits": 0,
+    "tests_rerun": 0
+  },
+  "findings": [
+    {
+      "also_reported_by": "/root/wave1_engines",
+      "boundary": "Final measure_capacity after setting PASS",
+      "id": "LATE_CAPACITY_PASS",
+      "issue": "A late inadmissible result records FAILED_NO_FURTHER_EXECUTION_AUTHORIZED but leaves status PASS and exits zero.",
+      "required_change": "Preserve an existing original failure; otherwise record a distinct capacity failure and exit nonzero after durable receipt."
+    },
+    {
+      "base_excludes_small_signature_strip_log_json_allowance": true,
+      "boundary": "pair/extract_original/copytree allocations after current-byte-only capacity check",
+      "id": "PREWRITE_AGGREGATE_RESERVATION",
+      "issue": "Additional counted owned inputs near128MiB can pass initial check, then two framework copies exceed the remaining budget before the next guard.",
+      "known_profile_file_bytes": {
+        "libssh2.framework": 2100579,
+        "openssl.framework": 4212713
+      },
+      "remaining_file_copy_upper_base_bytes": 52583805,
+      "required_change": "Reserve the bounded remaining fixture allocation or exact per-phase projection before writes, using pinned profile sizes."
+    }
+  ],
+  "observed_at": "2026-11-29T18:54:09.785817+00:00",
+  "ownership": {
+    "actual_fixture_execution": "/root/wave3_ui",
+    "sdk_producer": "/root/wave1_engines",
+    "wrapper_writer": "/root/wave3_ui"
+  },
+  "reviewed_clear_boundaries": [
+    "Fresh separate work/evidence under original source build; parent alias checks; no source cleanup.",
+    "All six exact current helper/profile pins; prepared9bc source marker authenticated by original helper.",
+    "Archives authenticated against the exact source profiles before extraction.",
+    "Original positive native command implementation retains original exit, timeout, process-group and log semantics.",
+    "Historical pure proof explicitly reused by exact receipt and verifier hashes; current positive supplies its own actual before/after bytes.",
+    "Fifteen refusal controls retain the original semantic mutations and explicit no-native boundaries; only the tool-path lookup refusal has a labelled response double.",
+    "Source snapshots, original framework metadata, archive hashes and fail receipts preserved; no SDK/native consumer/TestFlight credit."
+  ],
+  "reviewer": "/root/wave2_library",
+  "schema": "otzaria.independent-portable-device-fixture-review/1",
+  "source": {
+    "bytes": 21470,
+    "path": "/workspace/scratch/be6ce13610e6/signature-preflight-65d60/apple-device-export-fixture-attempt2.py",
+    "sha256": "67ec13c2e93f98efeda7fa8a127b14bac92d525ec7e220fe1fb868319d86c708"
+  },
+  "status": "REQUIRES_TWO_CAPACITY_BOUNDARY_FIXES"
+}

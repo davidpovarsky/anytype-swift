@@ -156,87 +156,95 @@
       ]
     },
     "Tools/OriginalEditor/HostedRelease/run_release.py": {
-      "original_path": "Tools/OriginalEditor/DeviceRelease/run_release.py",
-      "original_sha256": "4c15b5e8c8bfb2a32540fd3bb2166bbc3388bc3096dcef693a96bb916eae435b",
-      "adapted_sha256": "1f0be6fe6d1eb38f1735271a15529a7a7f56a5514c28164c84508dee15c6432b",
+      "adapted_sha256": "561f4c984f9c848ad60139ce1b78c3eaafffd8f78f7ebd1628a5ad914a7db567",
       "edits": [
         {
-          "before": "    from framework_profile import TARGET",
-          "after": "    from hosted_framework_profile import TARGET"
+          "after": "    from hosted_framework_profile import TARGET",
+          "before": "    from framework_profile import TARGET"
         },
         {
-          "before": "    from framework_profile import read_manifest, source_observation",
-          "after": "    from hosted_framework_profile import read_manifest, source_observation"
+          "after": "    from hosted_framework_profile import read_manifest, source_observation",
+          "before": "    from framework_profile import read_manifest, source_observation"
         },
         {
-          "before": "            from framework_profile import source_observation",
-          "after": "            from hosted_framework_profile import source_observation"
+          "after": "            from hosted_framework_profile import source_observation",
+          "before": "            from framework_profile import source_observation"
         },
         {
-          "before": "    from import_abi_input import verify as verify_abi",
-          "after": "    from hosted_native_sdk_input import verify as verify_abi"
+          "after": "    from hosted_native_sdk_input import verify as verify_abi",
+          "before": "    from import_abi_input import verify as verify_abi"
         },
         {
-          "before": "    os.environ.update({key: original_environment[key] for key in ['OTZARIA_LOCAL_EXECUTION', 'OTZARIA_LOCAL_EXECUTION_SHA256']})",
-          "after": "    require(original_environment == dict(os.environ) and not os.environ.get('OTZARIA_LOCAL_EXECUTION'),\n            'Hosted Release must retain its actual current workflow environment')"
+          "after": "    require(original_environment == dict(os.environ) and not os.environ.get('OTZARIA_LOCAL_EXECUTION'),\n            'Hosted Release must retain its actual current workflow environment')",
+          "before": "    os.environ.update({key: original_environment[key] for key in ['OTZARIA_LOCAL_EXECUTION', 'OTZARIA_LOCAL_EXECUTION_SHA256']})"
         },
         {
-          "before": "'status': 'QUALIFIED_LOCAL_RELEASE_SDK_INPUT_REQUIRES_COMMITTED_ADMISSION'",
-          "after": "'status': 'QUALIFIED_HOSTED_RELEASE_SDK_INPUT_REQUIRES_COMMITTED_ADMISSION'"
+          "after": "'status': 'QUALIFIED_HOSTED_RELEASE_SDK_INPUT_REQUIRES_COMMITTED_ADMISSION'",
+          "before": "'status': 'QUALIFIED_LOCAL_RELEASE_SDK_INPUT_REQUIRES_COMMITTED_ADMISSION'"
         },
         {
-          "before": "'schema': 'otzaria.original-editor.production-input/1', 'producer_kind': 'local-mac'",
-          "after": "'schema': 'otzaria.original-editor.production-input/1', 'producer_kind': 'github-actions'"
+          "after": "'schema': 'otzaria.original-editor.production-input/1', 'producer_kind': 'github-actions'",
+          "before": "'schema': 'otzaria.original-editor.production-input/1', 'producer_kind': 'local-mac'"
         },
         {
-          "before": "'local_execution_sha256': digest(descriptor), 'archive_path':",
-          "after": "'hosted_execution_sha256': digest(descriptor), 'archive_path':"
+          "after": "'hosted_execution_sha256': digest(descriptor), 'archive_path':",
+          "before": "'local_execution_sha256': digest(descriptor), 'archive_path':"
         },
         {
-          "before": "'local_receipts': {k:",
-          "after": "'hosted_receipts': {k:"
+          "after": "'hosted_receipts': {k:",
+          "before": "'local_receipts': {k:"
         },
         {
-          "before": "digest(descriptor) == receipt['execution_identity']['local_execution_sha256']",
-          "after": "digest(descriptor) == receipt['execution_identity']['hosted_execution_sha256']"
+          "after": "digest(descriptor) == receipt['execution_identity']['hosted_execution_sha256']",
+          "before": "digest(descriptor) == receipt['execution_identity']['local_execution_sha256']"
         },
         {
-          "before": "    dynamic, install, seals = verify_frameworks(root, work, evidence, exported_proof, args.platform)\n    receipt['actual_framework_install_name'] = install\n    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),\n                                      'receipt_sha256': digest(evidence / 'owned-export-signing.json')}\n    graph_dir = evidence / 'actual-public-symbol-graphs'\n    collection = collect(root, derived, evidence, checked['sdk_path'], graph_dir, args.platform, context)\n    graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]\n    contract = json.loads((root / 'Tools/OriginalEditor/public_host_contract.json').read_text())\n    receipt['actual_public_surface'] = verify_public_surface(graphs, root, contract)\n    write(evidence / 'actual-public-surface.json', receipt['actual_public_surface'])\n    clang = export_clang_declarations(derived, exported, collection, context,\n                                      root / profile['package_resolved_path'], args.platform)\n    write(evidence / 'clang-declaration-export.json', clang)\n    receipt['original_clang_declarations'] = {'module_map_count': len(clang['module_maps']),\n        'header_root_count': len(clang['header_search_paths']), 'declaration_file_count': len(clang['files']),\n        'manifest_sha256': digest(exported / 'SourceProvenance/ClangImportContext.json')}\n    clang_identity = {k: clang[k] for k in ['source_sha', 'run_id', 'run_attempt', 'original_package_lock_sha256']}\n    clang_identity['manifest_sha256'] = receipt['original_clang_declarations']['manifest_sha256']\n",
-          "after": "    # Preserve the original full compiler graphs/headers before export sealing.\n    graph_dir = evidence / 'actual-public-symbol-graphs'\n    collection = collect(root, derived, evidence, checked['sdk_path'], graph_dir, args.platform, context)\n    graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]\n    contract = json.loads((root / 'Tools/OriginalEditor/public_host_contract.json').read_text())\n    receipt['actual_public_surface'] = verify_public_surface(graphs, root, contract)\n    write(evidence / 'actual-public-surface.json', receipt['actual_public_surface'])\n    clang = export_clang_declarations(derived, exported, collection, context,\n                                      root / profile['package_resolved_path'], args.platform)\n    write(evidence / 'clang-declaration-export.json', clang)\n    receipt['original_clang_declarations'] = {'module_map_count': len(clang['module_maps']),\n        'header_root_count': len(clang['header_search_paths']), 'declaration_file_count': len(clang['files']),\n        'manifest_sha256': digest(exported / 'SourceProvenance/ClangImportContext.json')}\n    clang_identity = {k: clang[k] for k in ['source_sha', 'run_id', 'run_attempt', 'original_package_lock_sha256']}\n    clang_identity['manifest_sha256'] = receipt['original_clang_declarations']['manifest_sha256']\n    dynamic, install, seals = verify_frameworks(root, work, evidence, exported_proof, args.platform)\n    receipt['actual_framework_install_name'] = install\n    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),\n                                      'receipt_sha256': digest(evidence / 'owned-export-signing.json')}\n"
+          "after": "    # Preserve the original full compiler graphs/headers before export sealing.\n    graph_dir = evidence / 'actual-public-symbol-graphs'\n    collection = collect(root, derived, evidence, checked['sdk_path'], graph_dir, args.platform, context)\n    graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]\n    contract = json.loads((root / 'Tools/OriginalEditor/public_host_contract.json').read_text())\n    receipt['actual_public_surface'] = verify_public_surface(graphs, root, contract)\n    write(evidence / 'actual-public-surface.json', receipt['actual_public_surface'])\n    clang = export_clang_declarations(derived, exported, collection, context,\n                                      root / profile['package_resolved_path'], args.platform)\n    write(evidence / 'clang-declaration-export.json', clang)\n    receipt['original_clang_declarations'] = {'module_map_count': len(clang['module_maps']),\n        'header_root_count': len(clang['header_search_paths']), 'declaration_file_count': len(clang['files']),\n        'manifest_sha256': digest(exported / 'SourceProvenance/ClangImportContext.json')}\n    clang_identity = {k: clang[k] for k in ['source_sha', 'run_id', 'run_attempt', 'original_package_lock_sha256']}\n    clang_identity['manifest_sha256'] = receipt['original_clang_declarations']['manifest_sha256']\n    dynamic, install, seals = verify_frameworks(root, work, evidence, exported_proof, args.platform)\n    receipt['actual_framework_install_name'] = install\n    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),\n                                      'receipt_sha256': digest(evidence / 'owned-export-signing.json')}\n",
+          "before": "    dynamic, install, seals = verify_frameworks(root, work, evidence, exported_proof, args.platform)\n    receipt['actual_framework_install_name'] = install\n    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),\n                                      'receipt_sha256': digest(evidence / 'owned-export-signing.json')}\n    graph_dir = evidence / 'actual-public-symbol-graphs'\n    collection = collect(root, derived, evidence, checked['sdk_path'], graph_dir, args.platform, context)\n    graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]\n    contract = json.loads((root / 'Tools/OriginalEditor/public_host_contract.json').read_text())\n    receipt['actual_public_surface'] = verify_public_surface(graphs, root, contract)\n    write(evidence / 'actual-public-surface.json', receipt['actual_public_surface'])\n    clang = export_clang_declarations(derived, exported, collection, context,\n                                      root / profile['package_resolved_path'], args.platform)\n    write(evidence / 'clang-declaration-export.json', clang)\n    receipt['original_clang_declarations'] = {'module_map_count': len(clang['module_maps']),\n        'header_root_count': len(clang['header_search_paths']), 'declaration_file_count': len(clang['files']),\n        'manifest_sha256': digest(exported / 'SourceProvenance/ClangImportContext.json')}\n    clang_identity = {k: clang[k] for k in ['source_sha', 'run_id', 'run_attempt', 'original_package_lock_sha256']}\n    clang_identity['manifest_sha256'] = receipt['original_clang_declarations']['manifest_sha256']\n"
         },
         {
-          "before": "    from release_clang import export_clang_declarations\n",
-          "after": "    from release_clang import export_clang_declarations\n    from hosted_hanlin_clang import retain_actual_clang_inputs\n"
+          "after": "    from release_clang import export_clang_declarations\n    from hosted_hanlin_clang import retain_actual_clang_inputs\n",
+          "before": "    from release_clang import export_clang_declarations\n"
         },
         {
-          "before": "    graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]\n",
-          "after": "    retain_actual_clang_inputs(derived, collection, context,\n        root / profile['package_resolved_path'], evidence, CONFIGURATION, args.platform)\n    graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]\n"
+          "after": "    retain_actual_clang_inputs(derived, collection, context,\n        root / profile['package_resolved_path'], evidence, CONFIGURATION, args.platform)\n    graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]\n",
+          "before": "    graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]\n"
         },
         {
-          "before": "    from release_signing import seal_framework\n",
-          "after": "    from release_signing import seal_framework\n    from hosted_native_simulator_signing import (NAMES, PRESERVED_NAMES,\n        prepare_native_simulator_export, preserve_original_simulator_seal)\n"
+          "after": "    from release_signing import seal_framework\n    from hosted_native_simulator_signing import (NAMES, PRESERVED_NAMES,\n        prepare_native_simulator_export, preserve_original_simulator_seal)\n",
+          "before": "    from release_signing import seal_framework\n"
         },
         {
-          "before": "    exported = work / 'distribution'\n    dynamic, seals = [], []\n",
-          "after": "    exported = work / 'distribution'\n    products = work / 'producer-derived' / ('Build/Products/' + CONFIGURATION + '-' + platform_name)\n    dynamic, seals = [], []\n"
+          "after": "    exported = work / 'distribution'\n    products = work / 'producer-derived' / ('Build/Products/' + CONFIGURATION + '-' + platform_name)\n    dynamic, seals = [], []\n",
+          "before": "    exported = work / 'distribution'\n    dynamic, seals = [], []\n"
         },
         {
-          "before": "            seals.append(seal_framework(root, exported, name, platform_name, evidence, command))\n",
-          "after": "            if platform_name == 'iphonesimulator' and name in NAMES:\n                seals.append(prepare_native_simulator_export(root, products, exported, evidence, name, command))\n            elif platform_name == 'iphonesimulator' and name in PRESERVED_NAMES:\n                seals.append(preserve_original_simulator_seal(root, products, exported, evidence, name, command))\n            else:\n                seals.append(seal_framework(root, exported, name, platform_name, evidence, command))\n"
+          "after": "            if platform_name == 'iphonesimulator' and name in NAMES:\n                seals.append(prepare_native_simulator_export(root, products, exported, evidence, name, command))\n            elif platform_name == 'iphonesimulator' and name in PRESERVED_NAMES:\n                seals.append(preserve_original_simulator_seal(root, products, exported, evidence, name, command))\n            else:\n                seals.append(seal_framework(root, exported, name, platform_name, evidence, command))\n",
+          "before": "            seals.append(seal_framework(root, exported, name, platform_name, evidence, command))\n"
         },
         {
-          "before": "    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),\n                                      'receipt_sha256': digest(evidence / 'owned-export-signing.json')}\n",
-          "after": "    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),\n        'preserved_original_seals': sum(v.get('signing_executed') is False for v in seals),\n        'new_export_seals': sum(v.get('signing_executed') is not False for v in seals),\n        'receipt_sha256': digest(evidence / 'owned-export-signing.json')}\n"
+          "after": "    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),\n        'preserved_original_seals': sum(v.get('signing_executed') is False for v in seals),\n        'new_export_seals': sum(v.get('signing_executed') is not False for v in seals),\n        'receipt_sha256': digest(evidence / 'owned-export-signing.json')}\n",
+          "before": "    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),\n                                      'receipt_sha256': digest(evidence / 'owned-export-signing.json')}\n"
         },
         {
-          "before": "    command(['xcrun', 'simctl', 'install', udid, str(app)], root, evidence, 'install-external-consumer', 300)",
-          "after": "    from hosted_consumer_install import install_signed_consumer\n    install_signed_consumer(root, evidence, app, udid, command)"
+          "after": "    from hosted_consumer_install import install_signed_consumer\n    install_signed_consumer(root, evidence, app, udid, command)",
+          "before": "    command(['xcrun', 'simctl', 'install', udid, str(app)], root, evidence, 'install-external-consumer', 300)"
         },
         {
-          "before": "    command(['xcrun', 'simctl', 'boot', udid], root, evidence, 'boot-owned-simulator', 60)\n    command(['xcrun', 'simctl', 'bootstatus', udid, '-b'], root, evidence, 'owned-simulator-bootstatus', 180)\n    from hosted_consumer_install import install_signed_consumer\n",
-          "after": "    from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer\n    boot_owned_consumer_simulator(root, evidence, udid, command,\n                                  status_label='owned-simulator-bootstatus')\n"
+          "after": "    from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer\n    boot_owned_consumer_simulator(root, evidence, udid, command,\n                                  status_label='owned-simulator-bootstatus')\n",
+          "before": "    command(['xcrun', 'simctl', 'boot', udid], root, evidence, 'boot-owned-simulator', 60)\n    command(['xcrun', 'simctl', 'bootstatus', udid, '-b'], root, evidence, 'owned-simulator-bootstatus', 180)\n    from hosted_consumer_install import install_signed_consumer\n"
+        },
+        {
+          "after": "    from hosted_native_simulator_signing import (NAMES, PRESERVED_NAMES,\n        prepare_native_simulator_export, preserve_original_simulator_seal)\n    from hosted_native_device_export import NAMES as DEVICE_NAMES, prepare_native_device_export\n    from hosted_python_device_export import prepare_python_device_export\n",
+          "before": "    from hosted_native_simulator_signing import (NAMES, PRESERVED_NAMES,\n        prepare_native_simulator_export, preserve_original_simulator_seal)\n"
+        },
+        {
+          "after": "            elif platform_name == 'iphoneos' and name in DEVICE_NAMES:\n                seals.append(prepare_native_device_export(root, products, exported, evidence, name, command))\n            elif platform_name == 'iphoneos' and name == 'Python.framework':\n                seals.append(prepare_python_device_export(root, products, exported, evidence, command))\n            else:\n                seals.append(seal_framework(root, exported, name, platform_name, evidence, command))\n",
+          "before": "            else:\n                seals.append(seal_framework(root, exported, name, platform_name, evidence, command))\n"
         }
-      ]
+      ],
+      "original_path": "Tools/OriginalEditor/DeviceRelease/run_release.py",
+      "original_sha256": "4c15b5e8c8bfb2a32540fd3bb2166bbc3388bc3096dcef693a96bb916eae435b"
     },
     "Tools/OriginalEditor/HostedRelease/collect_release_graphs.py": {
       "original_path": "Tools/OriginalEditor/DeviceRelease/collect_release_graphs.py",

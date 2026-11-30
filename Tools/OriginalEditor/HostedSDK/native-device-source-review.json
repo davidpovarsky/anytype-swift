@@ -1,0 +1,104 @@
+{
+  "control_evidence_read": {
+    "errors": 0,
+    "failures": 0,
+    "install_synthetic_tests_run": 9,
+    "metadata_only": true,
+    "rerun_by_reviewer": false
+  },
+  "current_sdk_status": {
+    "conclusion": "failure",
+    "mirror_executed": false,
+    "release_jobs": "skipped",
+    "run_id": 46288845411,
+    "source": "638cdda52cf6ad8d347dc432c059a88525c91ad1"
+  },
+  "execution": {
+    "apple_tool_invocations": 0,
+    "fixture_execution_pending_with_owner": true,
+    "native_or_framework_builds": 0,
+    "signatures_created": 0,
+    "source_mutations": 0
+  },
+  "finding": {
+    "actual_refusal_control_owner": "/root/wave3_ui",
+    "issue": "Dangling symlink could pass Path.exists freshness guard and be followed by tool output/final receipt write.",
+    "original_sha256": "c273a868f9477851e377e0bd353736fe955de08c0a03d64d9a8b15b91f72e94f",
+    "resolution": "Both new evidence entries reject dangling symlinks; final receipt uses exclusive creation. Reverse of only these three exact edits reproduces the reviewed original helper hash.",
+    "status": "CLOSED_IN_REVIEWED_SOURCE"
+  },
+  "observation_authentication": {
+    "all_size_and_sha256_matched": true,
+    "new_network_downloads": 0,
+    "profile_observation_files_checked": 7,
+    "source": "already-retained signature-preflight-65d60 files"
+  },
+  "observed_at": "2026-11-29T18:19:12.121677+00:00",
+  "preserved_boundaries": [
+    "Same 9bc source/catalog/prepared native marker and exact archive profiles.",
+    "Both complete original framework membership/modes/metadata closures and source bytes.",
+    "Exact selected arm64/runtime sections, load-command accounting, LINKEDIT tables and pointer chains through independent pure verifier27048.",
+    "Only final exported executable/signature addition, plus libssh2 exact Info.plist minimum repair; all other resources unchanged.",
+    "Original command group draining remains in release_process.command.",
+    "Device branch limited to iphoneos and exactly two names; simulator/other product dispatch unchanged."
+  ],
+  "reviewed_files": {
+    "HostedRelease/release_process.py": {
+      "bytes": 2957,
+      "sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503"
+    },
+    "HostedRelease/release_signing.py": {
+      "bytes": 11367,
+      "sha256": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1"
+    },
+    "HostedRelease/run_release.py": {
+      "bytes": 35031,
+      "sha256": "124bb1e5d3655b9a5ec9361bc53606a2f172357e86c13698c7f57f9a305d970b"
+    },
+    "HostedSDK/CONTROL_ADAPTATION.json": {
+      "bytes": 87646,
+      "sha256": "9a18439dcff046f52d5ed6057a766af74e40e3ffc06940537bd54564861fde02"
+    },
+    "HostedSDK/native-device-exports.json": {
+      "bytes": 30790,
+      "sha256": "15240d6783790deeae1e1ab80db892b76d83ab22ffbe1ca8a79c281868172e6b"
+    },
+    "HostedSDK/simulator-install-control.json": {
+      "bytes": 364,
+      "sha256": "9ffc2b712a417a1f7793d1df9e472f5ee77eca2fa5004e512f5256f725b2cfbc"
+    },
+    "HostedSDK/test_simulator_install_control.py": {
+      "bytes": 7351,
+      "sha256": "1b21dcab93cc4f4e7c145625d08874602926d5f0eec326f3c5e3ce70157c0a14"
+    },
+    "hosted_libssh2_bitcode.py": {
+      "bytes": 20198,
+      "sha256": "27048f09af1cb590d808d5afbb8b00219a3f5cf3cab0429f7d2e1233e219fcd0"
+    },
+    "hosted_native_device_export.py": {
+      "bytes": 17559,
+      "sha256": "afee3ec09cac5cdb4eb20e44675cc7e9e43402abe6c050d0e7fcc260d882479e"
+    },
+    "hosted_native_simulator_signing.py": {
+      "bytes": 32545,
+      "sha256": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2"
+    },
+    "hosted_simulator_install.py": {
+      "bytes": 3955,
+      "sha256": "e310812bc4817f2bf26959ed9421582867d561a7b4f11ab535d1b847d552c9e8"
+    },
+    "run_hosted_framework_acceptance.py": {
+      "bytes": 50349,
+      "sha256": "1119de8083fc2d70ddd11fa7aa28e1a145d6022e208f3c7137a8fe1bd2079281"
+    }
+  },
+  "reviewer": "/root/wave2_library",
+  "schema": "otzaria.independent-device-export-and-install-source-review/1",
+  "scope": [
+    "Exact source/profile/caller review only; no original native or App Store acceptance inferred.",
+    "Two pinned original device exports only: arm64 selection preserves complete original FAT/source; the selected libssh2 export alone receives actual Apple strip semantic proof and one exact minimum-OS literal repair.",
+    "Unchanged original Release sealer, remaining framework/API/resource/consumer gates and full original source/artifact identity remain required.",
+    "Install adapter performs one 900-second attempt, two failure-only 20-second diagnostics, preserves original failure and unchanged EN/HE resource observations."
+  ],
+  "status": "SOURCE_REVIEW_CLEAR_AFTER_CONCRETE_ALIAS_FIX"
+}

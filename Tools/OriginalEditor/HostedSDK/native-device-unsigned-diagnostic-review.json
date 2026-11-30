@@ -1,0 +1,108 @@
+{
+  "actual_observations": [
+    {
+      "command": {
+        "bytes": 787,
+        "path": "/workspace/scratch/be6ce13610e6/signature-preflight-65d60/device-fixture-attempt1/positive-libssh2/evidence/native-device-libssh2-original-strict-signature.command.json",
+        "sha256": "d59b92b7b155fa1e5c278fda1f5ba70dab1b8a2b4ac49f75daddcd9a5f37d481"
+      },
+      "stderr": {
+        "bytes": 218,
+        "path": "/workspace/scratch/be6ce13610e6/signature-preflight-65d60/device-fixture-attempt1/positive-libssh2/evidence/native-device-libssh2-original-strict-signature.stderr.log",
+        "sha256": "2801f69c192857813e471d0684d694b0b98cf13f0f2c44981dc9eaab5f4b6721"
+      }
+    },
+    {
+      "command": {
+        "bytes": 765,
+        "path": "/workspace/scratch/be6ce13610e6/signature-preflight-65d60/device-original-openssl-strict-observation/original-openssl-device-strict.command.json",
+        "sha256": "3b732248e39cdbb29fb40c629cb757268665b73c271ca336fef61720700e6426"
+      },
+      "stderr": {
+        "bytes": 195,
+        "path": "/workspace/scratch/be6ce13610e6/signature-preflight-65d60/device-original-openssl-strict-observation/original-openssl-device-strict.stderr.log",
+        "sha256": "4ead2780ebadb9d92c8fe4d640c62d3e64792b01005506e25ec1dfb4a52e3759"
+      }
+    }
+  ],
+  "actual_pure_proof": {
+    "bytes": 7725,
+    "path": "/workspace/scratch/be6ce13610e6/signature-preflight-65d60/device-fixture-attempt1/ACTUAL_RETAINED_BITCODE_PRESERVATION.json",
+    "sha256": "a3469e3ef6209905e64ef70b1571c88a57af2ef926212f9928bf20117ed0e7b4"
+  },
+  "diff_accounting": {
+    "helper_changes": [
+      "Profile SHA pin",
+      "Device-only matcher with original Release exception and complete command/result/log validation",
+      "Replace only original unsigned-preflight matcher call"
+    ],
+    "prior_helper_sha256": "afee3ec09cac5cdb4eb20e44675cc7e9e43402abe6c050d0e7fcc260d882479e",
+    "prior_profile_sha256": "15240d6783790deeae1e1ab80db892b76d83ab22ffbe1ca8a79c281868172e6b",
+    "profile_changes": [
+      "libssh2: exact unsigned line followed by In architecture: arm64e",
+      "openssl: exact unsigned line followed by In architecture: arm64"
+    ],
+    "removing_only_two_added_fields_reproduces_prior_profile_bytes": true
+  },
+  "execution_scope": {
+    "app_store_accepted": false,
+    "followup_fixture_owner": "/root/wave3_ui",
+    "full_first_device_fixture": "FAIL_PRESERVED_BEFORE_STRIP_OR_SIGN",
+    "pure_verifier_actual_before_after": "PASS_UNSEALED",
+    "reviewer_builds_or_signatures": 0,
+    "reviewer_native_invocations": 0,
+    "reviewer_tests_rerun": 0,
+    "sdk_qualified": false
+  },
+  "findings": [],
+  "independently_checked": [
+    "Exact full command/path and actual per-profile stderr bytes",
+    "Return code1, timeout30 seconds, timed_out false",
+    "Empty stdout SHA and exact retained stderr SHA",
+    "Owned process group drained, unexpected children false",
+    "Original Release command raises the exact RuntimeError admitted by new matcher",
+    "Success or any other exception/log/result refuses preparation"
+  ],
+  "observed_at": "2026-11-29T18:35:07.487520+00:00",
+  "previous_review": {
+    "bytes": 4754,
+    "path": "/workspace/scratch/be6ce13610e6/wave2-device-export-review/SOURCE_REVIEW.json",
+    "sha256": "9ba964faee027d60e6494dcac118a9fe44aa66168e0453be42823881ec4c9ebd"
+  },
+  "reviewed_helper": {
+    "bytes": 19123,
+    "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/Tools/OriginalEditor/hosted_native_device_export.py",
+    "sha256": "92528e00a439bffaafd1cf0cb3b363100ff849a7cc1401f09750299836e43935"
+  },
+  "reviewed_profile": {
+    "bytes": 31001,
+    "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/Tools/OriginalEditor/HostedSDK/native-device-exports.json",
+    "sha256": "79dc18267c91baf59dca76eeec87f2542d96ecb573486dc96e180bf1c911683b"
+  },
+  "reviewer": "/root/wave2_library",
+  "schema": "otzaria.independent-device-unsigned-diagnostic-followup/1",
+  "scope": "Only exact measured unsigned-device diagnostic recognition; no transformation, signing or installation logic change.",
+  "status": "SOURCE_REVIEW_CLEAR",
+  "unchanged": {
+    "HostedRelease/release_process.py": {
+      "bytes": 2957,
+      "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/Tools/OriginalEditor/HostedRelease/release_process.py",
+      "sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503"
+    },
+    "HostedRelease/release_signing.py": {
+      "bytes": 11367,
+      "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/Tools/OriginalEditor/HostedRelease/release_signing.py",
+      "sha256": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1"
+    },
+    "hosted_libssh2_bitcode.py": {
+      "bytes": 20198,
+      "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/Tools/OriginalEditor/hosted_libssh2_bitcode.py",
+      "sha256": "27048f09af1cb590d808d5afbb8b00219a3f5cf3cab0429f7d2e1233e219fcd0"
+    },
+    "hosted_native_simulator_signing.py": {
+      "bytes": 32545,
+      "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/Tools/OriginalEditor/hosted_native_simulator_signing.py",
+      "sha256": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2"
+    }
+  }
+}

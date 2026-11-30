@@ -1,0 +1,24 @@
+{
+  "actual_byte_positive_executed_by_reviewer": false,
+  "findings": [],
+  "native_tools_executed": 0,
+  "reviewed_boundaries": [
+    "Exact pinned arm64 input/output sizes and hashes are additional constraints after semantic preservation",
+    "Remove only original152-byte LLVM command and671744-byte non-runtime LLVM segment",
+    "Preserve runtime segments/sections/header padding and zero vacated command region",
+    "Relocate only exact LINKEDIT offsets with all other command fields and order retained",
+    "Preserve all symbol/string/export/function/indirect table bytes; reject N_SECT references to removed sections",
+    "Permit only empty-LLVM starts_in_image segment-count correction in complete LINKEDIT",
+    "Traverse bounded pointer-format2 chains; preserve all runtime pointer words/imports and reject rebases outside retained runtime"
+  ],
+  "reviewer": "ChatGPT builtin wave1 engine owner",
+  "schema": "otzaria.independent-bitcode-verifier-source-review/1",
+  "scope": "Independent semantic source review only; no Apple tool or native execution",
+  "sdk_qualification": false,
+  "status": "CLEAR_READ_ONLY_SOURCE_REVIEW",
+  "verifier": {
+    "bytes": 20198,
+    "path": "Tools/OriginalEditor/hosted_libssh2_bitcode.py",
+    "sha256": "27048f09af1cb590d808d5afbb8b00219a3f5cf3cab0429f7d2e1233e219fcd0"
+  }
+}

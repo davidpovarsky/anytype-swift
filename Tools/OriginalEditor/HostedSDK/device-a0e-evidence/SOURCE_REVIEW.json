@@ -1,0 +1,49 @@
+{
+  "actual_source_control_receipt": {
+    "bytes": 12491,
+    "expected_original_red_failures": 2,
+    "original_inverses": 19,
+    "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/disjoint-device-a0e-controls/device-cancellation-execution-1/RESULT.json",
+    "positive_cases": 19,
+    "sha256": "6e5e94b0e2c2fe901d7e999e7abfaf6d83948f3cd1336a8120a4212084569e7f"
+  },
+  "all_manifest_members_bytes_and_sha256_checked": true,
+  "candidate_manifest": {
+    "file_count": 44,
+    "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/disjoint-device-a0e/CANDIDATE_FILES.json",
+    "sha256": "1e220abf00c22e1947b9d3a8bc45c14b3e9b1765ff8b5675dc9389255c77262e"
+  },
+  "new_device_fixture_execution": false,
+  "reviewed_boundaries": [
+    "Controller is exact previously reviewed88276b: prepare genuine Hanlin once, run fixed two-device and Python preflights before donor restore/compiler, retain original failures and raw evidence.",
+    "Release source adds only two imports and fixed iphoneos libssh2/openssl and Python dispatches to genuine a0e. All a0e boot/install paths and ordinary original sealer behavior remain.",
+    "Cancellation helper is exact reviewed1d492296, whose six rethrows invert to original58fd; observed7 new controls and unchanged6 install plus6 boot controls pass.",
+    "Thirty-nine reused device additions remain their prior reviewed42a inputs according to the actual source-composition receipt; all44 local candidate members match their pinned bytes.",
+    "No Logging/packet/observer/workflow replacement is included. Root must compose the shared controller/adaptation manifest with the other owner\u2019s bd9 fix, preserving both reviewed deltas and recomputing original inverses."
+  ],
+  "reviewed_new_composition": {
+    "Tools/OriginalEditor/HostedRelease/run_release.py": {
+      "bytes": 35222,
+      "sha256": "561f4c984f9c848ad60139ce1b78c3eaafffd8f78f7ebd1628a5ad914a7db567"
+    },
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json": {
+      "bytes": 89113,
+      "sha256": "39f9c4175a2b0099eeeeae9ff74e27fda76de8b4834b0a164f66092e283e0bcc"
+    },
+    "Tools/OriginalEditor/hosted_consumer_install.py": {
+      "bytes": 7361,
+      "sha256": "1d492296b00819a8e5b839990897479450ad0c0f837d592116acffe7f07ca8dc"
+    },
+    "Tools/OriginalEditor/hosted_sdk_job.py": {
+      "bytes": 26180,
+      "sha256": "88276b274260b03e12395e7d3780619002b5df7cd6d18358fd3f0317e4aa97dc"
+    }
+  },
+  "reviewer_native_commands": 0,
+  "reviewer_network_operations": 0,
+  "reviewer_source_edits": 0,
+  "reviewer_test_execution": 0,
+  "schema": "otzaria.disjoint-a0e-device-cancellation-composition-review/1",
+  "sdk_or_release_acceptance_granted": false,
+  "status": "CLEAR_NO_CONCRETE_BLOCKING_FINDING"
+}

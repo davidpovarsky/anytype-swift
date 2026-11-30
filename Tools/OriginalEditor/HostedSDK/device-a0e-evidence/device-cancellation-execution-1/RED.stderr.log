@@ -1,0 +1,55 @@
+test_install_signal_starts_no_diagnostic (__main__.ConsumerCancellation.test_install_signal_starts_no_diagnostic) ... FAIL
+test_boot_signal_starts_no_diagnostic (__main__.ConsumerCancellation.test_boot_signal_starts_no_diagnostic) ... FAIL
+
+======================================================================
+FAIL: test_install_signal_starts_no_diagnostic (__main__.ConsumerCancellation.test_install_signal_starts_no_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\otzaria-sdk-ownership-recovery-20261130-wave1\Tools\OriginalEditor\HostedSDK\test_consumer_cancellation.py", line 57, in test_install_signal_starts_no_diagnostic
+    self.assert_immediate('install', 'install-external-consumer', ['install-external-consumer'])
+  File "C:\Users\DAVID\Code\otzaria-sdk-ownership-recovery-20261130-wave1\Tools\OriginalEditor\HostedSDK\test_consumer_cancellation.py", line 54, in assert_immediate
+    self.assertEqual(self.calls, expected_labels)
+AssertionError: Lists differ: ['ins[18 chars]umer', 'install-failure-device-state', 'instal[53 chars]ion'] != ['ins[18 chars]umer']
+
+First list contains 3 additional elements.
+First extra element 1:
+'install-failure-device-state'
+
+- ['install-external-consumer',
+?                             ^
+
++ ['install-external-consumer']
+?                             ^
+
+-  'install-failure-device-state',
+-  'install-failure-services',
+-  'install-failure-mobileinstallation']
+
+======================================================================
+FAIL: test_boot_signal_starts_no_diagnostic (__main__.ConsumerCancellation.test_boot_signal_starts_no_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\otzaria-sdk-ownership-recovery-20261130-wave1\Tools\OriginalEditor\HostedSDK\test_consumer_cancellation.py", line 64, in test_boot_signal_starts_no_diagnostic
+    self.assert_immediate('boot', 'boot-owned-simulator', ['boot-owned-simulator'])
+  File "C:\Users\DAVID\Code\otzaria-sdk-ownership-recovery-20261130-wave1\Tools\OriginalEditor\HostedSDK\test_consumer_cancellation.py", line 54, in assert_immediate
+    self.assertEqual(self.calls, expected_labels)
+AssertionError: Lists differ: ['boo[13 chars]ator', 'boot-failure-device-state', 'boot-fail[37 chars]nts'] != ['boo[13 chars]ator']
+
+First list contains 3 additional elements.
+First extra element 1:
+'boot-failure-device-state'
+
+- ['boot-owned-simulator',
+?                        ^
+
++ ['boot-owned-simulator']
+?                        ^
+
+-  'boot-failure-device-state',
+-  'boot-failure-services',
+-  'boot-failure-host-events']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.022s
+
+FAILED (failures=2)

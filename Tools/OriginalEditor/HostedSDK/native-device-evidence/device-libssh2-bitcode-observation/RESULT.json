@@ -1,0 +1,128 @@
+{
+  "archive_sha256": "cacfe1789b197b727119f7e32f561eaf9acc27bf38cd19975b74fce107f868a6",
+  "archive_unchanged": true,
+  "before": {
+    "bytes": 970464,
+    "path": "/Users/m1/builds/otzaria-retained-sdk-signatures-20261129-65d60/device-libssh2-bitcode-observation-1/original/arm64/libssh2.framework/libssh2",
+    "sha256": "7313a44e91163d64e7eb8e9141c374074b8468a823133b6ae7ffb2c524c002b2"
+  },
+  "budget_bytes": 134217728,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip",
+    "/Users/m1/builds/otzaria-retained-sdk-signatures-20261129-65d60/device-libssh2-bitcode-observation-1/original/arm64/libssh2.framework/libssh2",
+    "-r",
+    "-o",
+    "/Users/m1/builds/otzaria-retained-sdk-signatures-20261129-65d60/device-libssh2-bitcode-observation-1/observed/libssh2.after-bitcode-strip"
+  ],
+  "compiler_invocations": 0,
+  "finished_at": "2026-11-29T17:58:43.405288+00:00",
+  "free_after_bytes": 4527370240,
+  "free_before_bytes": 4530917376,
+  "llvm_after": [],
+  "llvm_before": [
+    "__LLVM"
+  ],
+  "non_llvm_section_observations": [
+    {
+      "after_offset": 30476,
+      "before_offset": 30476,
+      "content_bytes_sha256_unchanged": true,
+      "index": 0,
+      "present": true,
+      "section": "__text",
+      "segment": "__TEXT"
+    },
+    {
+      "after_offset": 197732,
+      "before_offset": 197732,
+      "content_bytes_sha256_unchanged": true,
+      "index": 1,
+      "present": true,
+      "section": "__stubs",
+      "segment": "__TEXT"
+    },
+    {
+      "after_offset": 199664,
+      "before_offset": 199664,
+      "content_bytes_sha256_unchanged": true,
+      "index": 2,
+      "present": true,
+      "section": "__const",
+      "segment": "__TEXT"
+    },
+    {
+      "after_offset": 207704,
+      "before_offset": 207704,
+      "content_bytes_sha256_unchanged": true,
+      "index": 3,
+      "present": true,
+      "section": "__cstring",
+      "segment": "__TEXT"
+    },
+    {
+      "after_offset": 228268,
+      "before_offset": 228268,
+      "content_bytes_sha256_unchanged": true,
+      "index": 4,
+      "present": true,
+      "section": "__unwind_info",
+      "segment": "__TEXT"
+    },
+    {
+      "after_offset": 229376,
+      "before_offset": 229376,
+      "content_bytes_sha256_unchanged": true,
+      "index": 0,
+      "present": true,
+      "section": "__got",
+      "segment": "__DATA_CONST"
+    },
+    {
+      "after_offset": 230712,
+      "before_offset": 230712,
+      "content_bytes_sha256_unchanged": true,
+      "index": 1,
+      "present": true,
+      "section": "__const",
+      "segment": "__DATA_CONST"
+    },
+    {
+      "after_offset": 245760,
+      "before_offset": 245760,
+      "content_bytes_sha256_unchanged": true,
+      "index": 0,
+      "present": true,
+      "section": "__data",
+      "segment": "__DATA"
+    },
+    {
+      "after_offset": 0,
+      "before_offset": 0,
+      "content_bytes_sha256_unchanged": true,
+      "index": 1,
+      "present": true,
+      "section": "__bss",
+      "segment": "__DATA"
+    }
+  ],
+  "original_arm64_framework_unchanged": true,
+  "original_full_framework_unchanged": true,
+  "output": {
+    "bytes": 298720,
+    "path": "/Users/m1/builds/otzaria-retained-sdk-signatures-20261129-65d60/device-libssh2-bitcode-observation-1/observed/libssh2.after-bitcode-strip",
+    "sha256": "f9df33d34879f7e48e483e3787b2c1ff41e05a084ee2b9d2b58deb63380e80e3"
+  },
+  "owned_bytes": 3489000,
+  "release_accepted": false,
+  "reserve_bytes": 2147483648,
+  "scope": "ONE_ORIGINAL_LIBSSH2_ARM64_BITCODE_STRIP_OBSERVATION_UNSEALED",
+  "sdk_qualified": false,
+  "signing_invocations": 0,
+  "started_at": "2026-11-29T17:58:43.360325+00:00",
+  "status": "OBSERVED_ONE_ACTUAL_APPLE_BITCODE_STRIP_OUTPUT",
+  "tool": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip",
+  "tool_sha256": "70b9fe86542463de78c261a0d43434967c86144aecac165194c233eafa1a5066",
+  "tool_unchanged": true,
+  "xcode": "27.0",
+  "xcode_build": "27A266a"
+}

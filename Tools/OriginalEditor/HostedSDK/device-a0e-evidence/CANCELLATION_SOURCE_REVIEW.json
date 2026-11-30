@@ -1,0 +1,29 @@
+{
+  "control_execution": "Owned by W1; this review does not execute or claim its pending actual control results.",
+  "controls_source": {
+    "bytes": 5447,
+    "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/recovery-a0e/Tools/OriginalEditor/HostedSDK/test_consumer_cancellation.py",
+    "sha256": "8af88f6f08eb705ddfcba9c7e2a82b1d4598645ff47f8190c5bb2cfb1fdcb7d0"
+  },
+  "exact_six_two_line_inverse": true,
+  "helper": {
+    "bytes": 7361,
+    "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/recovery-a0e/Tools/OriginalEditor/hosted_consumer_install.py",
+    "sha256": "1d492296b00819a8e5b839990897479450ad0c0f837d592116acffe7f07ca8dc"
+  },
+  "native_commands": 0,
+  "network_operations": 0,
+  "original_a0e_helper_sha256": "58fd9366b4c47bca78f63ed188d77a161479f4c3efab88c40a0c83c7dc48ef2e",
+  "reviewed_boundaries": [
+    "Install, boot command and bootstatus InterruptedError immediately propagate before diagnostic collection.",
+    "InterruptedError during either diagnostic loop stops that loop immediately and preserves the same exception object.",
+    "InterruptedError during either failure-receipt write propagates rather than being swallowed or replaced by the ordinary command failure.",
+    "The actual a0e600-second install and600-second bootstatus, existing60-second boot command, all diagnostic commands/timeouts and ordinary failure behavior remain byte-identical after the six inverses.",
+    "Seven controls use deterministic synthetic commands and retain original exception identity; no native command is executed by their fixture."
+  ],
+  "schema": "otzaria.a0e-consumer-cancellation-source-review/1",
+  "sdk_or_native_acceptance_granted": false,
+  "source_mutations": 0,
+  "status": "CLEAR_NO_CONCRETE_BLOCKING_FINDING",
+  "tests_rerun": 0
+}

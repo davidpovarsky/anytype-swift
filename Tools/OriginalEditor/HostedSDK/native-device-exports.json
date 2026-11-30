@@ -1,0 +1,910 @@
+{
+  "observations": {
+    "DEVICE_FRAMEWORK_INVENTORY.json": {
+      "bytes": 74382,
+      "sha256": "92db17a19f88b5c1f9f811486c5dd866055cab57f1117c74bd0c76a9167b546d"
+    },
+    "DEVICE_PACKAGING_FIELDS.json": {
+      "bytes": 3763,
+      "sha256": "cadb4cfd9fa1be842e16907c02c5a2cf8df10d30a3405a18f2cf49be8b240cc2"
+    },
+    "device-libssh2-bitcode-observation/AFTER_MACHO.json": {
+      "bytes": 16383,
+      "sha256": "7b67643e3ecdb536f0fd73381eb188db46d22f5cf3fbe2191f67ed6559b36e24"
+    },
+    "device-libssh2-bitcode-observation/BEFORE_MACHO.json": {
+      "bytes": 17967,
+      "sha256": "87306d80dfa2ec093155daeec82d5d632f8847253541e54cbacdf432e398e4b9"
+    },
+    "device-libssh2-bitcode-observation/CHAINED_FIXUPS_DELTA.json": {
+      "bytes": 21718,
+      "sha256": "6649537280ef8e3cb379096cb6dcf9be9d682cb1038b32f107f44476e7680be4"
+    },
+    "device-libssh2-bitcode-observation/PADDING_AND_RUNTIME_DELTA.json": {
+      "bytes": 1385,
+      "sha256": "fc8147c5b58bb7344a9e00bc963eb12685de2a5233f1eeb57caf56a15c7a439f"
+    },
+    "device-libssh2-bitcode-observation/RESULT.json": {
+      "bytes": 4021,
+      "sha256": "3d957e86c06e39d2c82b9603a621e946ec4b5403fc63d3e7855c4ec4338e0237"
+    }
+  },
+  "original_helpers": {
+    "Tools/OriginalEditor/HostedRelease/release_signing.py": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1",
+    "Tools/OriginalEditor/hosted_native_simulator_signing.py": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2"
+  },
+  "prepared_source_profile": {
+    "path": "Tools/OriginalEditor/HostedSDK/native-simulator-signing.json",
+    "sha256": "cc3146e24bfd3d8a5e049443c8533607d388ca5149f8ddf1d74912e30fd3f421"
+  },
+  "profiles": {
+    "libssh2.framework": {
+      "architectures": [
+        {
+          "alignment": 14,
+          "build_platforms": [
+            2
+          ],
+          "bytes": 970464,
+          "cpu": 16777228,
+          "index": 0,
+          "install_names": [
+            "@rpath/libssh2.framework/libssh2"
+          ],
+          "mach_o_header": [
+            4277009103,
+            16777228,
+            0,
+            6,
+            20,
+            1744,
+            34603141,
+            0
+          ],
+          "offset": 16384,
+          "sha256": "7313a44e91163d64e7eb8e9141c374074b8468a823133b6ae7ffb2c524c002b2",
+          "subtype": 0
+        },
+        {
+          "alignment": 14,
+          "build_platforms": [
+            2
+          ],
+          "bytes": 1019656,
+          "cpu": 16777228,
+          "index": 1,
+          "install_names": [
+            "@rpath/libssh2.framework/libssh2"
+          ],
+          "mach_o_header": [
+            4277009103,
+            16777228,
+            2147483650,
+            6,
+            20,
+            1904,
+            34603141,
+            0
+          ],
+          "offset": 999424,
+          "sha256": "9647519a875176bd4307f5fca25d82e937fc83ee7ebcf231e5025f97d18a35e2",
+          "subtype": 2147483650
+        }
+      ],
+      "artifact": {
+        "bytes": 6378994,
+        "checksum": "cacfe1789b197b727119f7e32f561eaf9acc27bf38cd19975b74fce107f868a6",
+        "framework_prefix": "libssh2.xcframework/ios-arm64_arm64e/libssh2.framework/",
+        "library": {
+          "LibraryIdentifier": "ios-arm64_arm64e",
+          "LibraryPath": "libssh2.framework",
+          "SupportedArchitectures": [
+            "arm64",
+            "arm64e"
+          ],
+          "SupportedPlatform": "ios"
+        },
+        "url": "https://github.com/holzschu/libssh2-apple/releases/download/v1.11.0/libssh2-dynamic.xcframework.zip"
+      },
+      "device_packaging": {
+        "apple_bitcode_strip": {
+          "bytes": 214688,
+          "sha256": "70b9fe86542463de78c261a0d43434967c86144aecac165194c233eafa1a5066"
+        },
+        "minimum_os_literal": {
+          "after": "14.0",
+          "before": "ios_version_min",
+          "output": {
+            "bytes": 1074,
+            "sha256": "7e54f4a251900010be29f355749f9731b4bb1511e047bcffde877c173f7ea5a3"
+          }
+        },
+        "minimum_os_raw": 917504,
+        "original_arm64": {
+          "bytes": 970464,
+          "sha256": "7313a44e91163d64e7eb8e9141c374074b8468a823133b6ae7ffb2c524c002b2"
+        },
+        "sdk_raw": 1049088,
+        "stripped_arm64": {
+          "bytes": 298720,
+          "sha256": "f9df33d34879f7e48e483e3787b2c1ff41e05a084ee2b9d2b58deb63380e80e3"
+        }
+      },
+      "directories": {
+        ".": 493,
+        "Headers": 493,
+        "Modules": 493
+      },
+      "executable": "libssh2",
+      "files": {
+        "Headers/libssh2.h": {
+          "bytes": 58692,
+          "mode": 420,
+          "sha256": "b736289d422c394163262bf333f77cadf7387b41f17e13e0ae771e6da6756b82"
+        },
+        "Headers/libssh2_publickey.h": {
+          "bytes": 4909,
+          "mode": 420,
+          "sha256": "d8f24d3166835b6598e5a962058046207edabaa646548d453056f7b3319d0ee8"
+        },
+        "Headers/libssh2_sftp.h": {
+          "bytes": 16768,
+          "mode": 420,
+          "sha256": "2b9960c388e213113781bb3b8287098339cffaf42f8933fa5ec88dc86e2ff24d"
+        },
+        "Info.plist": {
+          "bytes": 1085,
+          "mode": 420,
+          "sha256": "37707ce97e9801472bdf1b8c65a6b05c337aa2dd2e14cec98f2bd80abb2ff4e6"
+        },
+        "Modules/module.modulemap": {
+          "bytes": 45,
+          "mode": 420,
+          "sha256": "a954e764d1c5218160a4217d4893632592119d563aa592768d5774040e910df5"
+        },
+        "libssh2": {
+          "bytes": 2019080,
+          "mode": 493,
+          "sha256": "16cd6c9c3636235dc54a15e859e7b7052f635a61caff9f9d229c993cfdca9679"
+        }
+      },
+      "framework": "libssh2.framework",
+      "identifier": "org.libssh2",
+      "original_info": {
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleExecutable": "libssh2",
+        "CFBundleIdentifier": "org.libssh2",
+        "CFBundleInfoDictionaryVersion": "6.0",
+        "CFBundleName": "libssh2",
+        "CFBundlePackageType": "FMWK",
+        "CFBundleShortVersionString": "1.11.0",
+        "CFBundleSupportedPlatforms": [
+          "iPhoneOS"
+        ],
+        "CFBundleVersion": "1",
+        "DTPlatformName": "iphoneos",
+        "DTPlatformVersion": "16.2",
+        "DTSDKName": "iphoneos16.2",
+        "MinimumOSVersion": "ios_version_min",
+        "UIDeviceFamily": [
+          1,
+          2
+        ]
+      },
+      "original_unsigned_stderr_suffix": ": code object is not signed at all\nIn architecture: arm64e\n",
+      "selected_arm64": {
+        "alignment": 14,
+        "build_platforms": [
+          2
+        ],
+        "bytes": 970464,
+        "cpu": 16777228,
+        "index": 0,
+        "install_names": [
+          "@rpath/libssh2.framework/libssh2"
+        ],
+        "mach_o_header": [
+          4277009103,
+          16777228,
+          0,
+          6,
+          20,
+          1744,
+          34603141,
+          0
+        ],
+        "offset": 16384,
+        "sha256": "7313a44e91163d64e7eb8e9141c374074b8468a823133b6ae7ffb2c524c002b2",
+        "subtype": 0
+      }
+    },
+    "openssl.framework": {
+      "architectures": [
+        {
+          "alignment": 14,
+          "build_platforms": [
+            2
+          ],
+          "bytes": 2761080,
+          "cpu": 16777228,
+          "index": 0,
+          "install_names": [
+            "@rpath/openssl.framework/openssl"
+          ],
+          "mach_o_header": [
+            4277009103,
+            16777228,
+            0,
+            6,
+            16,
+            1632,
+            34603141,
+            0
+          ],
+          "offset": 16384,
+          "sha256": "c0391b63ad685e33e9863ea955a603637928bfc155d84346426497c03a515a17",
+          "subtype": 0
+        }
+      ],
+      "artifact": {
+        "bytes": 13879626,
+        "checksum": "329e8317cf9bee8e138da5d032330a7a1bd2473cf44c9c083cb2f0636abb8b80",
+        "framework_prefix": "openssl.xcframework/ios-arm64/openssl.framework/",
+        "library": {
+          "BinaryPath": "openssl.framework/openssl",
+          "LibraryIdentifier": "ios-arm64",
+          "LibraryPath": "openssl.framework",
+          "SupportedArchitectures": [
+            "arm64"
+          ],
+          "SupportedPlatform": "ios"
+        },
+        "url": "https://github.com/holzschu/openssl-apple/releases/download/v1.1.1w/openssl-dynamic.xcframework.zip"
+      },
+      "directories": {
+        ".": 493,
+        "Headers": 493
+      },
+      "executable": "openssl",
+      "files": {
+        "Headers/aes.h": {
+          "bytes": 3349,
+          "mode": 420,
+          "sha256": "f6ba27e87d97ea578f01540a8f84b7eab05d42c178badce712d0cc668d8a9981"
+        },
+        "Headers/asn1.h": {
+          "bytes": 33627,
+          "mode": 420,
+          "sha256": "851313b1176baa3d6896aaeeebef56216ebdd38dcdabb39b3eca36b6645352bc"
+        },
+        "Headers/asn1_mac.h": {
+          "bytes": 395,
+          "mode": 420,
+          "sha256": "db4883ed3aa74e07338001b31ec7e3e68546521c54bbdfe68c473b33f8511ca6"
+        },
+        "Headers/asn1err.h": {
+          "bytes": 14687,
+          "mode": 420,
+          "sha256": "b89b16216ddd35f028f5bfd3fe0db4f2ead6c9415e7749b7115b0393b427ef2f"
+        },
+        "Headers/asn1t.h": {
+          "bytes": 32940,
+          "mode": 420,
+          "sha256": "2702f569302248b8228e493177cf0a469f127f1ce5c76bc684bc90fbdfc45743"
+        },
+        "Headers/async.h": {
+          "bytes": 2398,
+          "mode": 420,
+          "sha256": "ef96c716cac393f2cd6da304af029155ecd9f021869cd5a4c341ebdf249036bc"
+        },
+        "Headers/asyncerr.h": {
+          "bytes": 1326,
+          "mode": 420,
+          "sha256": "cacc9ca951aa523d3ed6b9df2366022633925a6729d30cd134a05d2ffe5fb156"
+        },
+        "Headers/bio.h": {
+          "bytes": 34907,
+          "mode": 420,
+          "sha256": "78b055555957eec2bfb4ce5f91b27bdcfdf73128026be9ce85fcca0126fdcd3d"
+        },
+        "Headers/bioerr.h": {
+          "bytes": 6400,
+          "mode": 420,
+          "sha256": "ad29fe4ef37fd7c4b256b690caf9371a74e29981f6561b94436dac54a61bf74b"
+        },
+        "Headers/blowfish.h": {
+          "bytes": 1847,
+          "mode": 420,
+          "sha256": "813b2c7cff888b5b709b90d4da584afef59b5ce1ea888617d682f1af48578faf"
+        },
+        "Headers/bn.h": {
+          "bytes": 22135,
+          "mode": 420,
+          "sha256": "8f79b29c5ad479186acaae962a598d9868dc434fd5fa49a008eecfaff1b998ca"
+        },
+        "Headers/bnerr.h": {
+          "bytes": 4969,
+          "mode": 420,
+          "sha256": "8098ab9545307d6e2c9cc28ae995d6fda0e8959b6167cc03d67716b02abb27ff"
+        },
+        "Headers/buffer.h": {
+          "bytes": 1600,
+          "mode": 420,
+          "sha256": "a4fa292b903cb8c2ce1761ba4980cf5bdfb66dcadcbb5c8aecc45b012bc64c23"
+        },
+        "Headers/buffererr.h": {
+          "bytes": 820,
+          "mode": 420,
+          "sha256": "722f6ea87711b7c0cb6ee29c15762c2839e5ad17b9ef579b6e81b6121f035c30"
+        },
+        "Headers/camellia.h": {
+          "bytes": 3179,
+          "mode": 420,
+          "sha256": "561bdb2e985458e809e656c60e4bc83e1d6707746dd8b5badbc10b64198d4770"
+        },
+        "Headers/cast.h": {
+          "bytes": 1674,
+          "mode": 420,
+          "sha256": "a14c51a129b3ae5795dafd98065be0bb0cbf00b4d4528e85adbf629966f42f53"
+        },
+        "Headers/cmac.h": {
+          "bytes": 1064,
+          "mode": 420,
+          "sha256": "75bf95d1da118ff1e2f143ccb7a564d949de440097b97a49725c03976e167b52"
+        },
+        "Headers/cms.h": {
+          "bytes": 16379,
+          "mode": 420,
+          "sha256": "07e4b0a779c957ef9026d69c0cb5a621ddc2060af967e0dd5e91ac861fdfbdb2"
+        },
+        "Headers/cmserr.h": {
+          "bytes": 11223,
+          "mode": 420,
+          "sha256": "7e0fddaba85fb3d11262aee2c60272592dee1a6234a52a94b06bafd1c0a54350"
+        },
+        "Headers/comp.h": {
+          "bytes": 1328,
+          "mode": 420,
+          "sha256": "98a877c62723e6042e4e4740cd1a6e7799df752d9234386d73a28a098e6eb31c"
+        },
+        "Headers/comperr.h": {
+          "bytes": 1212,
+          "mode": 420,
+          "sha256": "f64be205d08af2557187ec19c03678aa9e29f66e428de29cebdd62cd7c3b5515"
+        },
+        "Headers/conf.h": {
+          "bytes": 5601,
+          "mode": 420,
+          "sha256": "e54341e30523dadc09d821366f5afb13c9286d540b34c1945406918ed588fa21"
+        },
+        "Headers/conf_api.h": {
+          "bytes": 1300,
+          "mode": 420,
+          "sha256": "175f86b69b58b0cd1da6c9b27d87ab4e4ed52f37dc76b7895c210c43469504eb"
+        },
+        "Headers/conferr.h": {
+          "bytes": 3429,
+          "mode": 420,
+          "sha256": "abfe26485cd43a80e0c476e628979612ad28a635577baf68eee476850425a498"
+        },
+        "Headers/crypto.h": {
+          "bytes": 17239,
+          "mode": 420,
+          "sha256": "d2cd84e695e68051fe67fa7cf901ccba4fadccc71a6b30090df20a01b91d3ec7"
+        },
+        "Headers/cryptoerr.h": {
+          "bytes": 2261,
+          "mode": 420,
+          "sha256": "e752d7d3da32a6c009cf264450726367fd69e7c2a4c185d580ce650021d68e7a"
+        },
+        "Headers/ct.h": {
+          "bytes": 15872,
+          "mode": 420,
+          "sha256": "b27aaf0d39609500b4fce3b3b65f6752116acb30420de1d53943074a481043f0"
+        },
+        "Headers/cterr.h": {
+          "bytes": 3470,
+          "mode": 420,
+          "sha256": "ab6e70b52e341247c4b217883980ff1e98e4453d1020b0b038cdbf096c4ab8a5"
+        },
+        "Headers/des.h": {
+          "bytes": 7627,
+          "mode": 420,
+          "sha256": "3cb68fbb498e34e19e46f9d41561596ab69ccf78b1d8bdf2f312e892c060015f"
+        },
+        "Headers/dh.h": {
+          "bytes": 13505,
+          "mode": 420,
+          "sha256": "46d0c489e6b8063792cf9d8193f52738f0d8feca4eb84455e0a359636d41a9e0"
+        },
+        "Headers/dherr.h": {
+          "bytes": 4037,
+          "mode": 420,
+          "sha256": "72990dc5ecf857be321c88b921502c853657f809ec53eaf91a011c099a85770d"
+        },
+        "Headers/dsa.h": {
+          "bytes": 10051,
+          "mode": 420,
+          "sha256": "1525e5adf242643a7d36312580314f5ce61ecadf82223a49ff5c32220d78f9b9"
+        },
+        "Headers/dsaerr.h": {
+          "bytes": 2972,
+          "mode": 420,
+          "sha256": "65ea8b47cb25ae82d611337cd47da7c1c5cdb9451982beec9d841413d4a923a9"
+        },
+        "Headers/dtls1.h": {
+          "bytes": 1578,
+          "mode": 420,
+          "sha256": "7304f17cc9998bd7c16539ae9a5ea545f2e0c64086d5e688caba104b6a7ffecc"
+        },
+        "Headers/e_os2.h": {
+          "bytes": 8920,
+          "mode": 420,
+          "sha256": "87c55abdb4755ffc04cd5e35a36d8b1ff2f19f3d8b9c7ef10357a78ff887503b"
+        },
+        "Headers/ebcdic.h": {
+          "bytes": 924,
+          "mode": 420,
+          "sha256": "2289f14f11e75ac739d1123651d16e841f3c74e36daa483c1fed9f8c5c144720"
+        },
+        "Headers/ec.h": {
+          "bytes": 63684,
+          "mode": 420,
+          "sha256": "4e624064531986560789f8509dfd10bc5ed82eb65599e03ed3bfed57be6df199"
+        },
+        "Headers/ecdh.h": {
+          "bytes": 358,
+          "mode": 420,
+          "sha256": "95fb89add3bd32b6d43dcf1a51d1839b915e774d7138afaf618e690efbf414bb"
+        },
+        "Headers/ecdsa.h": {
+          "bytes": 358,
+          "mode": 420,
+          "sha256": "95fb89add3bd32b6d43dcf1a51d1839b915e774d7138afaf618e690efbf414bb"
+        },
+        "Headers/ecerr.h": {
+          "bytes": 15821,
+          "mode": 420,
+          "sha256": "85a3b64c0644420a18295c8001a06bad5d7c3e84d4f871c925a1b45fb89ef182"
+        },
+        "Headers/engine.h": {
+          "bytes": 34726,
+          "mode": 420,
+          "sha256": "a98df07aeac579293b186ea61c35edce3eebde1fd03d8553563f18023de47c95"
+        },
+        "Headers/engineerr.h": {
+          "bytes": 5447,
+          "mode": 420,
+          "sha256": "6f3d1e91ba1b7971929530cb8ac3ef934c0b82a8cd459caf224e241a3e5ad6e9"
+        },
+        "Headers/err.h": {
+          "bytes": 11269,
+          "mode": 420,
+          "sha256": "1447263f0a840e8135c586e16c3d858cee939deddf4fd905e391869809b4daa2"
+        },
+        "Headers/evp.h": {
+          "bytes": 76828,
+          "mode": 420,
+          "sha256": "9d963bdda81802988170663ccfcef437aea69042f42aef3a11ab4a217b800aef"
+        },
+        "Headers/evperr.h": {
+          "bytes": 11453,
+          "mode": 420,
+          "sha256": "45d68b462f25239488c020bee5fbf69700b0cd7b4dc2b3ba7015bddc499476a4"
+        },
+        "Headers/hmac.h": {
+          "bytes": 1591,
+          "mode": 420,
+          "sha256": "76386c2273f105f54c5749f2fc854573c371ab185f9248ce295a748e126caae8"
+        },
+        "Headers/idea.h": {
+          "bytes": 2099,
+          "mode": 420,
+          "sha256": "bab682c5cc06027c82d126ed8e65d7dd9dcc75fa464ccbc95d7f168bd69c732d"
+        },
+        "Headers/kdf.h": {
+          "bytes": 4326,
+          "mode": 420,
+          "sha256": "aaafd4a962ba9b9f2a2462076c7f7b4991d9d87e7bef71d87e9308125e0e29c0"
+        },
+        "Headers/kdferr.h": {
+          "bytes": 2122,
+          "mode": 420,
+          "sha256": "e406cbc8a8a7956bcb0e06a949454b48d2702339caf4a2e621ac0cde9c2463e3"
+        },
+        "Headers/lhash.h": {
+          "bytes": 9271,
+          "mode": 420,
+          "sha256": "1036e20aba00e0585b96b91a00ae7792dc12501160e117d1f824833de7fe3752"
+        },
+        "Headers/md2.h": {
+          "bytes": 1054,
+          "mode": 420,
+          "sha256": "9e28f0a8d5e2297649af298f5e3209d32fe9486edb1793cc698a757c91270662"
+        },
+        "Headers/md4.h": {
+          "bytes": 1322,
+          "mode": 420,
+          "sha256": "03d3fc9dceec6c168d219eb9f404ca08b478d5521622834bc24b7d45945702e4"
+        },
+        "Headers/md5.h": {
+          "bytes": 1320,
+          "mode": 420,
+          "sha256": "a0612a8f7e69e3bc166fc186ca44be1e5b1d020b5da8b5be021f73d48c270b82"
+        },
+        "Headers/mdc2.h": {
+          "bytes": 1053,
+          "mode": 420,
+          "sha256": "f13b01ec09c45c2634673d1b9b1a79adbd6ec32bdff94287308e2bb27408e537"
+        },
+        "Headers/modes.h": {
+          "bytes": 10478,
+          "mode": 420,
+          "sha256": "f4e527987e296a26fc1c06f4f896baa5f457b7e67f94957d176eed469b0fe602"
+        },
+        "Headers/obj_mac.h": {
+          "bytes": 217522,
+          "mode": 420,
+          "sha256": "81ebca20cc370ccf72f3103d1231c6a42e064730bb22261a97d86ddd0e7bc08a"
+        },
+        "Headers/objects.h": {
+          "bytes": 6633,
+          "mode": 420,
+          "sha256": "4018d7c54e6f19c3230af063f4dbc8523f1450528a4af15a97a0a1ff3fb3ba38"
+        },
+        "Headers/objectserr.h": {
+          "bytes": 1316,
+          "mode": 420,
+          "sha256": "0ec7330c122ae2b3174df95ddecea65ff661a6152cd0192529dd1411ef3f62a1"
+        },
+        "Headers/ocsp.h": {
+          "bytes": 15305,
+          "mode": 420,
+          "sha256": "cfbbc3434b56c4671080326aeb8c3d007dab7d2c3621d5146c11aba347158b80"
+        },
+        "Headers/ocsperr.h": {
+          "bytes": 3356,
+          "mode": 420,
+          "sha256": "c73a57b1919601ff8c04f2dc9c62dbd130ef2d3ae39bb0fcdf25bc9e6eaf327a"
+        },
+        "Headers/opensslconf.h": {
+          "bytes": 1342,
+          "mode": 420,
+          "sha256": "6e82afd4a6227faec9419868666dce197aafc5358e318ebfb5f0004cf0372468"
+        },
+        "Headers/opensslconf_catalyst_arm64.h": {
+          "bytes": 5004,
+          "mode": 420,
+          "sha256": "0ba138ab76081ca36a798979bd6c1f5befaf36e456ff514ceab7b03aeadaacde"
+        },
+        "Headers/opensslconf_catalyst_x86_64.h": {
+          "bytes": 5004,
+          "mode": 420,
+          "sha256": "0ba138ab76081ca36a798979bd6c1f5befaf36e456ff514ceab7b03aeadaacde"
+        },
+        "Headers/opensslconf_ios_arm64.h": {
+          "bytes": 4999,
+          "mode": 420,
+          "sha256": "849636bdb60ec13b4bf55e46981b646d9b3a0086a0da604bd34c6236d012657c"
+        },
+        "Headers/opensslconf_ios_arm64e.h": {
+          "bytes": 4999,
+          "mode": 420,
+          "sha256": "849636bdb60ec13b4bf55e46981b646d9b3a0086a0da604bd34c6236d012657c"
+        },
+        "Headers/opensslconf_ios_sim_arm64.h": {
+          "bytes": 4998,
+          "mode": 420,
+          "sha256": "6b802d1539d96ff735ab0717c670d289cf228e76c5b6c37f02d92beff3f4040d"
+        },
+        "Headers/opensslconf_ios_sim_x86_64.h": {
+          "bytes": 4998,
+          "mode": 420,
+          "sha256": "6b802d1539d96ff735ab0717c670d289cf228e76c5b6c37f02d92beff3f4040d"
+        },
+        "Headers/opensslconf_macos_arm64.h": {
+          "bytes": 5004,
+          "mode": 420,
+          "sha256": "0ba138ab76081ca36a798979bd6c1f5befaf36e456ff514ceab7b03aeadaacde"
+        },
+        "Headers/opensslconf_macos_x86_64.h": {
+          "bytes": 5004,
+          "mode": 420,
+          "sha256": "0ba138ab76081ca36a798979bd6c1f5befaf36e456ff514ceab7b03aeadaacde"
+        },
+        "Headers/opensslconf_tvos_arm64.h": {
+          "bytes": 5001,
+          "mode": 420,
+          "sha256": "d7f404ab965e5ec641762f4cae69a3aed5c4afe31fe38dfe1201fbcc66429310"
+        },
+        "Headers/opensslconf_tvos_sim_x86_64.h": {
+          "bytes": 5000,
+          "mode": 420,
+          "sha256": "c230a31fc408a00622196f54b05840cdfaf818939651a62886561503eb10236e"
+        },
+        "Headers/opensslconf_watchos_arm64_32.h": {
+          "bytes": 5008,
+          "mode": 420,
+          "sha256": "9d2f47ac909198b638883aab51c1fd9552b981a6a96663630674a1cce2ca8ba0"
+        },
+        "Headers/opensslconf_watchos_armv7k.h": {
+          "bytes": 5008,
+          "mode": 420,
+          "sha256": "9d2f47ac909198b638883aab51c1fd9552b981a6a96663630674a1cce2ca8ba0"
+        },
+        "Headers/opensslconf_watchos_sim_x86_64.h": {
+          "bytes": 5006,
+          "mode": 420,
+          "sha256": "ba65a0234323400457dceecba57cc57dfded47f69e691614bf34ed4bba00133e"
+        },
+        "Headers/opensslv.h": {
+          "bytes": 4102,
+          "mode": 420,
+          "sha256": "0ca12c2aba8bfbe24c4c06861e9d57b939c5e72d1c08f3798a442d698deb7599"
+        },
+        "Headers/ossl_typ.h": {
+          "bytes": 6266,
+          "mode": 420,
+          "sha256": "46f541a1cc49bf08908ab3bde05e2683fc56ea268ca3e7f2e27628653ecb4a14"
+        },
+        "Headers/pem.h": {
+          "bytes": 15468,
+          "mode": 420,
+          "sha256": "32d62036d0c35d03fe7f7ddaaffe3caeafcf984ec16e4db7ed19d3e202e9d7ba"
+        },
+        "Headers/pem2.h": {
+          "bytes": 415,
+          "mode": 420,
+          "sha256": "6833ee5712125d1ce8f7b52437a752e40c2f4793276859a8228c0de71d35c3e0"
+        },
+        "Headers/pemerr.h": {
+          "bytes": 5222,
+          "mode": 420,
+          "sha256": "d91c6016f3c1ba70683b92fde55500ec334777defb6486c41b0a9c4e402aa295"
+        },
+        "Headers/pkcs12.h": {
+          "bytes": 9871,
+          "mode": 420,
+          "sha256": "97c129c6c9a493d7e5d3af123d96040d87c4e54fc5e41aec450832cb32a634d6"
+        },
+        "Headers/pkcs12err.h": {
+          "bytes": 3749,
+          "mode": 420,
+          "sha256": "b7340727a0480f351823b669f55cd3989c065d373c8cf6ff8745b8356f61d5ff"
+        },
+        "Headers/pkcs7.h": {
+          "bytes": 11590,
+          "mode": 420,
+          "sha256": "cdc3505c9bb9168a6fad434dd9d9a49ad630b9ae9216bd665b11051e04a709bc"
+        },
+        "Headers/pkcs7err.h": {
+          "bytes": 5110,
+          "mode": 420,
+          "sha256": "ecee11e9fbddab20f78a018009e6a2daf287ff5df00679298b137fe9996d9386"
+        },
+        "Headers/rand.h": {
+          "bytes": 2213,
+          "mode": 420,
+          "sha256": "5a91abcbdd14dcf2fc62761ccc58ee9407274ea558c292fa77ad625204ac2bd7"
+        },
+        "Headers/rand_drbg.h": {
+          "bytes": 4763,
+          "mode": 420,
+          "sha256": "12379cc0a7f168cbff8e08828da72dc0e87773bc6c3bd14c4b57506339b61fa5"
+        },
+        "Headers/randerr.h": {
+          "bytes": 4633,
+          "mode": 420,
+          "sha256": "41fcebfb0767afa03f3de2732d3f0ce46cd2367ec34b2016cdb5c9e84a9a8994"
+        },
+        "Headers/rc2.h": {
+          "bytes": 1534,
+          "mode": 420,
+          "sha256": "ec2b9196898bbc45ff2ab00204f93a6f20c974225510f29097ad69a6eeebcdfe"
+        },
+        "Headers/rc4.h": {
+          "bytes": 825,
+          "mode": 420,
+          "sha256": "6fc023442f524349685d13d50854ad773b12b8c7a153d72d615ab27dd4a3d609"
+        },
+        "Headers/rc5.h": {
+          "bytes": 1988,
+          "mode": 420,
+          "sha256": "c238954a1df23f52362d6e5fa78df2c7a5a2ad6ef9536e489f0a23295efa0cab"
+        },
+        "Headers/ripemd.h": {
+          "bytes": 1243,
+          "mode": 420,
+          "sha256": "8c74b93c10a9e83abc17ced3a8021af7506f39a0fadab07b5db2d4faebcf68b6"
+        },
+        "Headers/rsa.h": {
+          "bytes": 22202,
+          "mode": 420,
+          "sha256": "509c4db9081195cf6c9e5fd4683890aeb39509f2997a1989dd5a57cf43039bc2"
+        },
+        "Headers/rsaerr.h": {
+          "bytes": 9075,
+          "mode": 420,
+          "sha256": "e032a933b1a4c13ec901d7561ad23ace01881b60cdcc86af0e4cb0a25a2a3252"
+        },
+        "Headers/safestack.h": {
+          "bytes": 8139,
+          "mode": 420,
+          "sha256": "57665dabb37f4f0bd853539d93c64cb8adf37fd9552dc9fad215cc8f47a991c4"
+        },
+        "Headers/seed.h": {
+          "bytes": 3479,
+          "mode": 420,
+          "sha256": "6bf2373dfb10dc5cbc626cf2fe86b9b1c82373d799bdd6be13eedaf7d4540d55"
+        },
+        "Headers/sha.h": {
+          "bytes": 3831,
+          "mode": 420,
+          "sha256": "0bb6745481ac56b67f450d09033e813bf8f6a5f2025e90d5eb539eab1ad5e323"
+        },
+        "Headers/srp.h": {
+          "bytes": 3827,
+          "mode": 420,
+          "sha256": "82a08bf9a866dec1b7deb66b4077690cee0f6caf91eb00136c5eed4e8d943d06"
+        },
+        "Headers/srtp.h": {
+          "bytes": 1316,
+          "mode": 420,
+          "sha256": "e50e2dd5df6a0db219091cd1c6768a6d319ef6485b16e1f361fce43067847626"
+        },
+        "Headers/ssl.h": {
+          "bytes": 111816,
+          "mode": 420,
+          "sha256": "67e8553fa3a5a723f3b0f29f7f6dd51ff75b4a3d4e799eb1d98ef5d1af609e52"
+        },
+        "Headers/ssl2.h": {
+          "bytes": 542,
+          "mode": 420,
+          "sha256": "7fb557a32488ad44a25420abff8279abd0bd1f4ab768e73d3e1d5c2dab36c0c5"
+        },
+        "Headers/ssl3.h": {
+          "bytes": 14705,
+          "mode": 420,
+          "sha256": "d04cfec2a9f9da2aa299f55884215e200b490a6e0a9423255262648bd8a6d1c0"
+        },
+        "Headers/sslerr.h": {
+          "bytes": 46862,
+          "mode": 420,
+          "sha256": "54a3c784ebfab631d21bb9b7db3ce38167acc0299e8920b5ce6e419a3736930a"
+        },
+        "Headers/stack.h": {
+          "bytes": 3095,
+          "mode": 420,
+          "sha256": "45ba803bbe14007e494bb24b2ca954f6362ef700a10480efa3d2f3acb159deec"
+        },
+        "Headers/store.h": {
+          "bytes": 11199,
+          "mode": 420,
+          "sha256": "1105bad1a309d3122a2cfbdc4098a33e33d50c8118e70bb332f3b7d6ef2bbb58"
+        },
+        "Headers/storeerr.h": {
+          "bytes": 4399,
+          "mode": 420,
+          "sha256": "071c66bcc03ed5c2a24f1964f45e8d1a633f3cb4b183c718ded3e25312f8c4e0"
+        },
+        "Headers/symhacks.h": {
+          "bytes": 1311,
+          "mode": 420,
+          "sha256": "0c9e026a5932a2432e3cdf7defb789610c4272010e51e5ff0471809eabb7aa2d"
+        },
+        "Headers/tls1.h": {
+          "bytes": 72490,
+          "mode": 420,
+          "sha256": "d4104ca8720332b9852f4725d4660a6cf77a52b587e7d96ec263e996c1d0ae2f"
+        },
+        "Headers/ts.h": {
+          "bytes": 22429,
+          "mode": 420,
+          "sha256": "9bd039ebce7bf6b6e71fc9667e44e017fc0cb7c79c023be1c965894e61b79238"
+        },
+        "Headers/tserr.h": {
+          "bytes": 6746,
+          "mode": 420,
+          "sha256": "b6e1bbc8c53e4f7c054768dec55272d001dfbfee788a85ba8b0c069e08cbbe85"
+        },
+        "Headers/txt_db.h": {
+          "bytes": 1666,
+          "mode": 420,
+          "sha256": "903696bd5b9908530f8a8578fef47721f47f3fe8507bac7761473e925e942159"
+        },
+        "Headers/ui.h": {
+          "bytes": 16052,
+          "mode": 420,
+          "sha256": "f5ea3f5d2e7beb3e81db8c23c6e618e38e511c213fd93a11ef51b9ae4ad03619"
+        },
+        "Headers/uierr.h": {
+          "bytes": 2737,
+          "mode": 420,
+          "sha256": "bb39377c702d9765547ce95f9e758b46a54ee4e2689f892033cf2a4ea57d5d0b"
+        },
+        "Headers/whrlpool.h": {
+          "bytes": 1377,
+          "mode": 420,
+          "sha256": "38750722d1737083fa8caedfccd3bce574080e35692010d2f91dd303b154af69"
+        },
+        "Headers/x509.h": {
+          "bytes": 43326,
+          "mode": 420,
+          "sha256": "f1b8b356d649da24236d5aabdfafe047b516b2008d8d5d09da5e99fbc4b4a98c"
+        },
+        "Headers/x509_vfy.h": {
+          "bytes": 32451,
+          "mode": 420,
+          "sha256": "f621ac4c38a89bd010656ca00937773126a7ef348b29a14b04cc5ec5c095b531"
+        },
+        "Headers/x509err.h": {
+          "bytes": 6803,
+          "mode": 420,
+          "sha256": "622499b9aaa546957c802da9aee36794c24c9c7d2e105ae69b47841ecdac6b7a"
+        },
+        "Headers/x509v3.h": {
+          "bytes": 33441,
+          "mode": 420,
+          "sha256": "a7e78a1858697e75940b416ba1fb6f4e135722e88c0c280af8a979975c5443da"
+        },
+        "Headers/x509v3err.h": {
+          "bytes": 8901,
+          "mode": 420,
+          "sha256": "3d17dcca277cd6f6373a30a6e07e1a2c44024a0b980ccccc2533d78bf0c22776"
+        },
+        "Info.plist": {
+          "bytes": 708,
+          "mode": 493,
+          "sha256": "8f0e16c7089b0b06a28fc252c9471e3fe31051e5a0ae418ee27416424b0d403f"
+        },
+        "openssl": {
+          "bytes": 2777464,
+          "mode": 493,
+          "sha256": "13e69d432c61e8e0d45e274a3745c6ea0172702d9b133d8d3d2fe0cc16799f85"
+        }
+      },
+      "framework": "openssl.framework",
+      "identifier": "org.openssl.OpenSSL",
+      "original_info": {
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleExecutable": "openssl",
+        "CFBundleIdentifier": "org.openssl.OpenSSL",
+        "CFBundleInfoDictionaryVersion": "6.0",
+        "CFBundleName": "openssl",
+        "CFBundlePackageType": "FMWK",
+        "CFBundleShortVersionString": "1.1.123",
+        "CFBundleVersion": "1",
+        "MinimumOSVersion": "14.0"
+      },
+      "original_unsigned_stderr_suffix": ": code object is not signed at all\nIn architecture: arm64\n",
+      "selected_arm64": {
+        "alignment": 14,
+        "build_platforms": [
+          2
+        ],
+        "bytes": 2761080,
+        "cpu": 16777228,
+        "index": 0,
+        "install_names": [
+          "@rpath/openssl.framework/openssl"
+        ],
+        "mach_o_header": [
+          4277009103,
+          16777228,
+          0,
+          6,
+          16,
+          1632,
+          34603141,
+          0
+        ],
+        "offset": 16384,
+        "sha256": "c0391b63ad685e33e9863ea955a603637928bfc155d84346426497c03a515a17",
+        "subtype": 0
+      }
+    }
+  },
+  "schema": "otzaria.pinned-native-device-exports/1",
+  "scope": "Source-pinned original device export packaging only; no SDK, consumer, native UI or App Store acceptance",
+  "source_revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa"
+}
