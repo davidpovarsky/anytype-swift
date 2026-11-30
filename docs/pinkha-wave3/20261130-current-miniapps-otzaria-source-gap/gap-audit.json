@@ -1,0 +1,482 @@
+{
+  "schema": "pinkha-current-miniapps-otzaria-gap-audit-v1",
+  "status": "SOURCE_MAPPING_CLOSED_CURRENT_PRODUCT_ACCEPTANCE_PENDING",
+  "createdAt": "2026-11-30T05:11:05.064Z",
+  "scope": {
+    "readOnly": true,
+    "sourceEdits": 0,
+    "hostActions": 0,
+    "compilerCalls": 0,
+    "testsExecuted": 0,
+    "artifactDownloads": 0,
+    "appleCalls": 0,
+    "refChanges": 0,
+    "sourceBodiesWholeRead": 20,
+    "sourceBodyBytes": 1321358
+  },
+  "currentAnytype": {
+    "commit": "947f95730a7e45a1a3fc39cba369004fcfcd45d7",
+    "tree": "ce82056b8a3a74b63beeec060aed3d86db3c3678",
+    "parent": "7e2ae31949e32d84dc4509d386c931b1c32e51b5",
+    "runtimeObservation": "No App5/Hanlin watch or result read; Root owns current runs."
+  },
+  "currentExternalConsumer": {
+    "repository": "davidpovarsky/Maktabah",
+    "branch": "codex/otzaria-release-completion-20261129",
+    "observedHead": "16ecd00cebed29727cf86368da66668434f14839",
+    "tree": "47368bd7c84df88e1be5e5bfad3c91d1e87ac1d9",
+    "previousOwnerNoteHead": "de7db96be716e2a65192eba907bd4af2ee4360c7",
+    "adoptedCarrier": "df87ef96b941864829ce3d00084e7d0c974ff7fb",
+    "ownerProduction": "e6a4ea10a6b2c9be0b520055f492f877b84da68b",
+    "adoptionCherryPick": "6527b9b136f9dda0c0e042436ec4995d2a9b5dfc",
+    "newCommitScope": {
+      "ahead": 3,
+      "behind": 0,
+      "filesAdded": 6,
+      "productSourcesChanged": false,
+      "description": "One original settings receipt helper restored and five evidence files added."
+    },
+    "productTreeEqualities": [
+      {
+        "path": "Source",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "228f464233945698e7f36740b00ba35ae9a30b56",
+        "df87Equal": true,
+        "de7Equal": true
+      },
+      {
+        "path": "Vendor",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+        "df87Equal": true,
+        "de7Equal": true
+      },
+      {
+        "path": "Maktabah.xcodeproj",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+        "df87Equal": true,
+        "de7Equal": true
+      },
+      {
+        "path": "Maktabah-iOSNativeTests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2e8b47fb335ed5b9d2b64f7e54514b4390b07f05",
+        "df87Equal": true,
+        "de7Equal": true
+      },
+      {
+        "path": "Maktabah-iOSUITests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+        "df87Equal": true,
+        "de7Equal": true
+      }
+    ]
+  },
+  "positiveAdoption": {
+    "kind": "GUARDED_EXTERNAL_PRODUCTION_SDK_ADAPTER_AND_PROJECT_MEMBERSHIP",
+    "notClaimed": [
+      "A named Otzaria binding inside central Anytype modules",
+      "A direct central Anytype-app to Otzaria-app shipping link",
+      "A current compiled or accepted AnytypeOriginalEditor SDK",
+      "A complete two-way native or CloudKit synchronization acceptance"
+    ],
+    "ui": {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "gitBlob": "acad57d089e3c14c7e2ed4ec779a513663723942",
+      "bytes": 52774,
+      "sha256": "4691b555290e0863664346ebbccbd9d95d7f69f0d5c09c2701d186451efaf3ba"
+    },
+    "mount": {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+      "gitBlob": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+      "bytes": 21971,
+      "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+    },
+    "miniApps": {
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+      "gitBlob": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
+      "bytes": 38732,
+      "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
+    },
+    "project": {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "gitBlob": "805141949c93d201a6b2679da4355740978b2504",
+      "bytes": 663276,
+      "sha256": "a87b523840725bf02f7c77ed4f018ce168239af09ff3efcddf2a63e2220ef760"
+    },
+    "projectMembership": {
+      "target": "Maktabah-iOS",
+      "targetID": "F30576DD2FA46222005732C6",
+      "sourcesPhase": "F30576E22FA46222005732C6",
+      "mountBuildFile": "0A5B8A034B694C2818E41C8A",
+      "productionUIBuildFile": "A23C88CD6F7976C532E4814B",
+      "condition": "#if os(iOS) && canImport(AnytypeOriginalEditor)"
+    },
+    "callChain": [
+      "ProductionPresentation.open -> AnnotationOriginalEditorMount.openLocalAnnotation",
+      "Mount -> AnytypeOriginalEditorModule.openExistingEditor/openLocalAnnotation -> actual makeViewController",
+      "Mount captures actual native snapshot and enters local prepareSave/save or saveMiniApps CAS path",
+      "OtzariaMiniAppsCoordinator.applyOriginal accepts only matching mutationID and annotationUUID committed receipt, then acknowledges the original bridge result"
+    ]
+  },
+  "preservedAnytypeBehavior": [
+    {
+      "behavior": "No callback-driven account selection",
+      "source": {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+        "gitBlob": "a68acdf48c61a71f8bef855b686c2c3073b95dee",
+        "bytes": 18565,
+        "sha256": "9f7033655764f1a3251aeb911895026fa25ad08fcae848a34f5907d799fa46ce"
+      },
+      "detail": "Callback re-resolves the retained request and original result; engine/account/Space/document match controls routing. Library routing requires the user's ready current session."
+    },
+    {
+      "behavior": "Structural discovery/current ownership blocks legacy capture and mutation",
+      "sources": [
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsContext.swift",
+          "gitBlob": "db73c83a7e1a6a95f00e7db48cba865a9f89cda3",
+          "bytes": 8503,
+          "sha256": "a3bf37fce3eb2ab29e2a6345326f4f86cfd1f730d4e6a46ec75ed1ab2c07e6af"
+        },
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+          "gitBlob": "a68acdf48c61a71f8bef855b686c2c3073b95dee",
+          "bytes": 18565,
+          "sha256": "9f7033655764f1a3251aeb911895026fa25ad08fcae848a34f5907d799fa46ce"
+        },
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift",
+          "gitBlob": "c5d231166eb032e2fcaaa4e7404f0d926c7f45a8",
+          "bytes": 91590,
+          "sha256": "70beea3a68dec70de3d4d2d32fd22ddd4afa7b9564bfeb5e0411142b0b496248"
+        }
+      ],
+      "detail": "Capture validates before/after awaits; picker publication/launch recheck. Successful mutating results remain pending when canMutate is false; no legacy PATCH/ACK bypass."
+    },
+    {
+      "behavior": "R1/R2 drain after actual progress",
+      "source": {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+        "gitBlob": "a68acdf48c61a71f8bef855b686c2c3073b95dee",
+        "bytes": 18565,
+        "sha256": "9f7033655764f1a3251aeb911895026fa25ad08fcae848a34f5907d799fa46ce"
+      },
+      "detail": "Clears entry.task before consuming again, and only after ACK/apply/explicit defer with the exact active registration. Error/cancel/revocation does not spin."
+    },
+    {
+      "behavior": "Native CAS/readback and durable journal precede ACK",
+      "source": {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsResultApplier.swift",
+        "gitBlob": "c5f55cca1e9e36d2e13740f234cb5dc9f0b36809",
+        "bytes": 17235,
+        "sha256": "c25abfe724ffe0f303bad47bf07b77d7957a682ff2473e2ca825ddf11774d55c"
+      },
+      "detail": "Exact original source/result identity, durable dispatch fences, actual native prepare/commit/readback and completed journal precede bridge ACK. Newer content is preserved; unknown partial application refuses."
+    },
+    {
+      "behavior": "External source close drains admitted work",
+      "sources": [
+        {
+          "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+          "gitBlob": "51e4e337c1b4ac9c9d5d423f8dadc0b65929e85d",
+          "bytes": 45438,
+          "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e"
+        },
+        {
+          "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycle.swift",
+          "gitBlob": "36082d42989841439f1513426ebce28b305b9060",
+          "bytes": 35988,
+          "sha256": "75f79b73ac0a5a794db4ccf7b5a8ba2423930f1798c0b906844ff235abb3d4be"
+        }
+      ],
+      "detail": "Cancels/awaits startup and pending operations, drains admitted revision outcome, then closes the presentation. onDrained records are not relabeled remote acknowledgements."
+    }
+  ],
+  "implementationDecision": {
+    "newProductionPatch": false,
+    "reason": "No concrete new Anytype-owned product defect was established by this bounded review. The positive external adopter and existing preserved current guards close the reported source-discovery question. Runtime gaps require genuine products and original selected methods, not a new stand-in adapter/test."
+  },
+  "mountedContract": {
+    "path": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+    "gitBlob": "2a8e7b83ac60dcc5ba5862be0bfd3fa2888cba41",
+    "ready": false,
+    "runner": {
+      "path": "Tools/MiniApps/run_current_mounted_acceptance.py",
+      "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9"
+    },
+    "admission": {
+      "path": "Tools/MiniApps/current_mounted_admission.py",
+      "gitBlob": "a3a9aabee316e9960b5fa45e1e75ddc623404b6a"
+    },
+    "selection": {
+      "path": "Tools/MiniApps/selection.py",
+      "gitBlob": "ba7b5b59a145d5e6b5b6b2fc31732900cfea5f2b",
+      "bytes": 4172,
+      "sha256": "97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951"
+    },
+    "actualProductRefs": null,
+    "sourceBindingLimit": "Contract retains historical aa1d source placeholders and old companion proposal. Root must bind actual qualified current App/UI and exact companion schema/whole originals; this audit does not activate or relabel it."
+  },
+  "selectedEight": [
+    {
+      "id": "heart-prepare",
+      "target": "AnytypeTests",
+      "method": "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+      "selector": "AnytypeTests/PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument()",
+      "seconds": 600,
+      "status": "NOT_RUN_CURRENT_MOUNTED_PRODUCT",
+      "source": {
+        "path": "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift",
+        "gitBlob": "6daa1935c3d8ad332c157c7a99edbf334e94c381",
+        "bytes": 58367,
+        "sha256": "fbf92e77900cd402e070d53cb280e681967193a56461288d27d23ba9f61bb6eb"
+      },
+      "proves": "Actual local Heart account, Space and ordinary Page fixture through original services.",
+      "limits": "A fixture producer; does not itself test a companion return."
+    },
+    {
+      "id": "heart-return-ui",
+      "target": "PinkhaStage1AcceptanceUITests",
+      "method": "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+      "selector": "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+      "seconds": 600,
+      "status": "NOT_RUN_CURRENT_MOUNTED_PRODUCT",
+      "source": {
+        "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+        "gitBlob": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+        "bytes": 60112,
+        "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308"
+      },
+      "proves": "Real Text Studio picker, warm callback, OS cold callback and later document reopen with original and returned text.",
+      "limits": "Requires current source App and genuine companion product; no claim about account-isolation switch matrix."
+    },
+    {
+      "id": "heart-replay-ui",
+      "target": "PinkhaStage1AcceptanceUITests",
+      "method": "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
+      "selector": "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
+      "seconds": 600,
+      "status": "NOT_RUN_CURRENT_MOUNTED_PRODUCT",
+      "source": {
+        "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+        "gitBlob": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+        "bytes": 60112,
+        "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308"
+      },
+      "proves": "Repeated original warm/cold callback IDs through the OS; same warm process and no duplicate visible text.",
+      "limits": "Reuses genuine preceding requests; no manufactured producer result."
+    },
+    {
+      "id": "heart-native-readback",
+      "target": "AnytypeTests",
+      "method": "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument",
+      "selector": "AnytypeTests/PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument()",
+      "seconds": 600,
+      "status": "NOT_RUN_CURRENT_MOUNTED_PRODUCT",
+      "source": {
+        "path": "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift",
+        "gitBlob": "6daa1935c3d8ad332c157c7a99edbf334e94c381",
+        "bytes": 58367,
+        "sha256": "fbf92e77900cd402e070d53cb280e681967193a56461288d27d23ba9f61bb6eb"
+      },
+      "proves": "Actual Heart native object readback, one original block, one warm result, one cold result, exact receipt fields and no pending bridge result.",
+      "limits": "Completes the preceding UI journey; not a two-client sync result."
+    },
+    {
+      "id": "heart-native-adapter",
+      "target": "AnytypeTests",
+      "method": "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent",
+      "selector": "AnytypeTests/PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent()",
+      "seconds": 600,
+      "status": "NOT_RUN_CURRENT_MOUNTED_PRODUCT",
+      "source": {
+        "path": "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift",
+        "gitBlob": "6daa1935c3d8ad332c157c7a99edbf334e94c381",
+        "bytes": 58367,
+        "sha256": "fbf92e77900cd402e070d53cb280e681967193a56461288d27d23ba9f61bb6eb"
+      },
+      "proves": "Original native adapter: selected Hebrew/emoji text, formatting/content preservation, newer-content policy, real file upload/readback and ACK conditions.",
+      "limits": "Uses an isolated mailbox in the actual entitled container; explicitly not a companion/UI journey."
+    },
+    {
+      "id": "any-mounted-r2",
+      "target": "AnytypeTests",
+      "method": "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+      "selector": "AnytypeTests/NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+      "seconds": 300,
+      "status": "NOT_RUN_CURRENT_MOUNTED_PRODUCT",
+      "source": {
+        "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+        "gitBlob": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+        "bytes": 69388,
+        "sha256": "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b"
+      },
+      "proves": "Actual mounted UIKit/native coordinator: R2 callback while R1 is selected; exactly one result block each, completed journals, native readback, ACK and idempotent callback replay.",
+      "limits": "Two scoped producer-boundary records; explicitly no companion execution or physical gesture claim."
+    },
+    {
+      "id": "any-mounted-pending",
+      "target": "AnytypeTests",
+      "method": "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+      "selector": "AnytypeTests/NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+      "seconds": 300,
+      "status": "NOT_RUN_CURRENT_MOUNTED_PRODUCT",
+      "source": {
+        "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+        "gitBlob": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+        "bytes": 69388,
+        "sha256": "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b"
+      },
+      "proves": "One original consume call drains two already pending results on the same actual mounted owner after successful task completion.",
+      "limits": "Same producer-boundary fixture limitation; no artificial revision triggers or repeated consumes."
+    },
+    {
+      "id": "any-real-warm-cold",
+      "target": "PinkhaStage1AcceptanceUITests",
+      "method": "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+      "selector": "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+      "seconds": 1200,
+      "status": "NOT_RUN_CURRENT_MOUNTED_PRODUCT",
+      "source": {
+        "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+        "gitBlob": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+        "bytes": 60112,
+        "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308"
+      },
+      "proves": "Real Any document and Text Studio warm return; OS cold callback with no automatic account choice/no ACK/no journal write, then real saved-account and Space reopening; native receipt/readback, duplicate callback and restart persistence.",
+      "limits": "Required user interaction remains explicit. FileWorkshop is used for native context verification, not the full file-return journey."
+    }
+  ],
+  "remaining": [
+    {
+      "scope": "File return, cancellation and replay",
+      "selector": "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay",
+      "source": {
+        "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+        "gitBlob": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+        "bytes": 60112,
+        "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308"
+      },
+      "existingVerifier": {
+        "path": "Tools/MiniApps/file_acceptance.py",
+        "gitBlob": "cd73c24ce0424b93f604629fb86fb161a46fa3bf",
+        "bytes": 9344,
+        "sha256": "56d5a19adb4ce7c2b945e8becab5808357dff9c12933f518e6a9c5e31af5e5e9"
+      },
+      "requiredFixture": {
+        "appID": "org.itorah.miniapps.fileworkshop",
+        "archive": "MiniApps/FileWorkshop/FileWorkshop.hanlinNativeScript",
+        "gitBlob": "6ef7250205553cb605ec458b6cc5c8927269a258",
+        "sha256": "4b514641bae4700e6cc2a722eabad2f1316a6fb4558496b647a47c5a70a02c69",
+        "hashAuthority": "Existing file_acceptance.py PACKAGE_SHA256, not a fresh archive extraction"
+      },
+      "status": "EXISTING_METHOD_OUTSIDE_MOUNTED8; needs exact current App/companion/native inputs and Root selection"
+    },
+    {
+      "scope": "Pending result engine and account isolation across cold reopening",
+      "selector": "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+      "source": {
+        "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+        "gitBlob": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+        "bytes": 60112,
+        "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308"
+      },
+      "existingVerifier": {
+        "path": "Tools/MiniApps/isolation_acceptance.py",
+        "gitBlob": "d2839f25c80118eb470c2c5e3858d6daa159fed0",
+        "bytes": 9681,
+        "sha256": "72def94c96f36902439ccde96335a6bc4fa2bddb44615bf5ac84249cb2676015"
+      },
+      "pairedNativeSelector": "AnytypeTests/PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback()",
+      "pairedNativeSource": {
+        "path": "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift",
+        "gitBlob": "6daa1935c3d8ad332c157c7a99edbf334e94c381",
+        "bytes": 58367,
+        "sha256": "fbf92e77900cd402e070d53cb280e681967193a56461288d27d23ba9f61bb6eb"
+      },
+      "status": "EXISTING_METHODS_OUTSIDE_MOUNTED8; no additional dispatch proposed here"
+    },
+    {
+      "scope": "Additional real Any native adapter regressions",
+      "selectors": [
+        "AnytypeTests/NativeDocumentPublicationTests/testMiniAppsNativeReplacementPreservesFormattingAndAcknowledgesAfterReadback",
+        "AnytypeTests/NativeDocumentPublicationTests/testMiniAppsNativeReturnPreservesNewerContentAndCreatesOneDurableResultBlock",
+        "AnytypeTests/NativeDocumentPublicationTests/testMiniAppsNativeFileReturnReadsExactStoredBytesBeforeAcknowledging",
+        "AnytypeTests/NativeDocumentPublicationTests/testRetiredMiniAppsDocumentCannotWriteOrAcknowledgeItsNativeReturn",
+        "AnytypeTests/NativeDocumentPublicationTests/testIssuedMiniAppsNativeMutationDoesNotAppendAfterLaterUserEdit"
+      ],
+      "source": {
+        "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+        "gitBlob": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+        "bytes": 69388,
+        "sha256": "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b"
+      },
+      "status": "EXISTING_OWNER_COHORT; no replay or reassignment of W1/W2 native acceptance"
+    },
+    {
+      "scope": "iPhone and iPad, Hebrew and English, light and dark, accessibility, screenshots and performance",
+      "status": "NOT_ESTABLISHED_BY_EIGHT; separate original editor matrix owned by apple_release; no selector invented here"
+    },
+    {
+      "scope": "Otzaria current embedded native editor, current-ledger 5000 migration, live CloudKit and two-client offline/recovery synchronization",
+      "status": "OWNER_PRODUCT_GATES_OPEN; source adoption does not qualify these; no migration replay"
+    },
+    {
+      "scope": "Physical device, release archive/signing, TestFlight/internal delivery",
+      "status": "OUTSIDE_MOUNTED8_AND_THIS_SOURCE_AUDIT; separate Root-owned gates"
+    }
+  ],
+  "ownerEvidence": {
+    "otzariaTask": "1220545194715722",
+    "originalEditorTask": "1220941959967667",
+    "hqTask": "1220972745449584",
+    "questionStory": "1221005271680855",
+    "componentResult": {
+      "authority": "Existing owner task original comment, not a new artifact intake",
+      "run": "46271799237",
+      "source": "f3bdcde904cc3cc7c1364598e97ca5cfcd296c71",
+      "fresh": 111,
+      "reusedReplay": 16,
+      "processReopens": 2,
+      "limits": "Component/SQLite ownership scope; not current SDK65bc or full native App acceptance."
+    },
+    "legacy5000": {
+      "authority": "Previously qualified original owner scope, retained in task notes",
+      "sourcePrefix": "c15e148e",
+      "sdkPrefixes": [
+        "e11353a4",
+        "8bcf64b8"
+      ],
+      "scope": "Historical 5000 and four workspace reopens; planner/catalog and seven schema/26 SQL literal preservation remain source evidence only for changed current ledger.",
+      "currentLedgerNativeApplicability": "PENDING_OWNER_EVIDENCE",
+      "replayed": false
+    },
+    "currentSDK65bc": {
+      "authority": "OriginalEditor owner notes at 2026-11-30T04:31:31.131Z",
+      "source": "65bc46aa427e2b82852205678425ee80911728ec",
+      "run": "46344236369",
+      "reportedStatus": "FAIL",
+      "reportedBoundary": "Debug framework/external consumer built and signed; EN launch timeout, zero EN/HE runtime observations. Secondary source-after timeout remains distinct.",
+      "newArtifactIntake": false
+    },
+    "cloudKit": {
+      "status": "CURRENT_LIVE_ACCEPTANCE_NOT_ESTABLISHED",
+      "detail": "Source envelopes and owner component tests do not establish live deployment, current native two-client application or remote ACK."
+    }
+  },
+  "nextAction": "Root can relay the positive external project/source mapping immediately. Continue sole current product owners; once genuine App/UI and companion products are qualified, bind exact current whole-source/native/SDK/fixture inputs and run the original eight once. Preserve separate file/isolation/Otzaria/HE/EN/device gates without replaying owner cohorts.",
+  "limitations": [
+    "Git primary membership and whole blob hashing performed; no independent complete repository rehash claimed.",
+    "Asana runtime statements are retained owner reports, not new runtime qualification.",
+    "An incomplete GitHub code search returned zero; it is not used as absence evidence. Exact-cased AnyTypeTests/Pinkha source was subsequently located by primary trees.",
+    "No replacement fixture, callback-generated account login, auto-ACK, OS-floor change or capability weakening."
+  ]
+}
