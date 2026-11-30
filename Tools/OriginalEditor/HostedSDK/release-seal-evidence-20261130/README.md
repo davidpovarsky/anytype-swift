@@ -69,3 +69,43 @@ The normalized actual main payload is 91f94bcd220f19ef5311ba408f9ac6abd74724d06d
 Apple's Mach-O definitions describe ncmds, sizeofcmds, the eight-byte load-command header and the legacy iPhoneOS version command: https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h .
 
 Rollback is a revert of this isolated verification commit. It does not modify or invalidate the preserved original source, raw failures or dependency input artifacts.
+
+## Explicit Hosted prerequisite source-pin refresh
+
+Run 46407054117 at b8841fcaf40de3ecc8d0890482ea8b94d319d4dd passed the
+complete original source admission and all 19 inverse declarations, then stopped
+at ACTUAL_PINNED_DEVICE_EXPORT_PREFLIGHT with the authentic error
+“An original device export prerequisite helper differs”. Its FINAL, PACKET,
+raw-retention identity, source observation and selected original command receipts
+are retained in hosted-prerequisite-source-controls.tar.gz. The original private
+raw part is asset 812357757, 42,674,799 bytes, SHA256
+0ad83209ea1a041eac24f2be3ee77aab6dd7cf83c9fcb28a23286e754c46f75a.
+
+The two explicit device export profiles still pinned the Hosted signing adapter
+to its old 8225c253 identity. Commit 045c2deb4d1f170d5efd9e03366f540c366ba5b6
+updates exactly 21 SHA256 literals across the nine files enumerated in
+hosted-prerequisite-pin-graph.json. Every other byte and every file length is
+unchanged. The actual Hosted parser remains da293357, and immutable
+DeviceRelease/release_signing.py remains 8225c253. No assertion body, path policy,
+inverse predicate, framework input, workload, deadline or acceptance requirement
+changes.
+
+The exact original Apple fixture CLIs executed against that frozen source and
+the genuinely prepared Hanlin 9bcdecfc input: two actual libssh2/OpenSSL device
+exports, all fifteen original expected refusals, and one actual prepared Python
+device export passed. The combined owned fixture closure remained 116,489,064
+bytes under the original 128 MiB bound, with the original OS reserve intact.
+The original commands, full results, source bindings, preparation receipt,
+earlier local wrapper/path setup failures and an inventory of all 1,713 retained
+raw evidence files are in actual-hosted-prerequisite-fixtures.tar.gz (76 text
+members, SHA256 b15eae19275839676c16820d7f52e65afc06b274a7187d0cb6207c28745822c2).
+Actual raw preimages, signed outputs and the two deliberate dangling-link
+refusal fixtures remain in the owned Mac stage; those links are recorded as
+metadata and are not followed or put into the evidence archive.
+
+The complete original inverse/source observation also passed at 045c2deb:
+19 adapters, 66 unchanged unrelated package pins, zero generated-source or
+native-ABI changes. The verify_adapters function body is unchanged. These are
+component and source-control results only. No SDK, app/native UI, archive,
+App Store or TestFlight acceptance is granted; the full original producer must
+still succeed.
