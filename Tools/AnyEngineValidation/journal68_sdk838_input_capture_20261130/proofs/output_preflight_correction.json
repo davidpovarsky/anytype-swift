@@ -1,0 +1,55 @@
+{
+  "schema": "pinkha-journal838-capture-preflight-ownership-correction-v1",
+  "status": "SOURCE_ONLY_NO_CAPTURE",
+  "before": {
+    "gitBlob": "9d6120ca5312a2a038d04a3aa0728da6e14b8eb5",
+    "bytes": 977958,
+    "sha256": "664079896f38f2fb67477c014b3af461a744c869d95a6a9967765ed88c7b2483"
+  },
+  "after": {
+    "gitBlob": "163da324af78a0132620d3d7e4d991328b511091",
+    "bytes": 978819,
+    "sha256": "4efeca6955178927fcde89b1fce25873c89dbfaab9d5bd50b89df7731e57cd91"
+  },
+  "preservedContract": {
+    "gitBlob": "9ad809a5bbe46bbe4922fa4983fac7010dadc8d2",
+    "bytes": 34206,
+    "sha256": "ceb2170b20b3a3caeb82965521fd6c79704920160b4d70ca6d3a0d83f0c1dc36"
+  },
+  "rules": [
+    {
+      "label": "complete output_preflight",
+      "count": 1,
+      "before": "def output_preflight():\n    global OUTPUT_ADMITTED, OUTPUT_ROOT_OWNER, OUTPUT_ROOT_BEFORE_CONTENT\n    parent = output_parent()\n    directory = None\n    try:\n        output_absent(parent)\n        before = identity(os.fstat(parent))\n        free = root_output_guard(OUTPUT_RESERVE)\n        OUTPUT_CREATION_ATTEMPTS.append(OUTPUT_ROOT)\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK,OWNED_SIGNALS)\n        try:\n            os.mkdir(OUTPUT_NAME,0o700,dir_fd=parent)\n            OUTPUT_CREATED.append(OUTPUT_ROOT)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n        directory = open_owned(OUTPUT_NAME,directory_flags(),parent)\n        os.fchown(directory,0,0)\n        os.fchmod(directory,0o700)\n        root_meta = identity(os.fstat(directory))\n        demand(root_meta[0] == \"2049\" and root_meta[2] == str(stat.S_IFDIR | 0o700) and\n               root_meta[3:6] == [\"0\",\"0\",\"2\"], \"new private empty capture directory\")\n        demand(scan_names(directory,0) == [], \"exclusive output directory is empty\")\n        demand(root_meta == identity(os.fstat(directory)) ==\n               identity(os.stat(OUTPUT_NAME,dir_fd=parent,follow_symlinks=False)),\n               \"empty capture directory before/open/name full11\")\n        OUTPUT_ROOT_OWNER = root_meta[:5]\n        OUTPUT_ROOT_BEFORE_CONTENT = list(root_meta)\n        charged = max(int(root_meta[6]),int(root_meta[7]) * 512)\n        demand(charged <= OUTPUT_RESERVE, \"initial owned directory within8MiB\")\n        os.fsync(directory)\n        os.fsync(parent)\n        after = identity(os.fstat(parent))\n        demand(after[:5] == OUTPUT_PARENT_OWNER, \"output parent owner survives creation\")\n        root_output_guard()\n        OUTPUT_ADMITTED = True\n        return {\"path\":OUTPUT_ROOT,\"parentMetadata11BeforeCreation\":before,\n                \"parentMetadata11AtSourceEpoch\":after,\"parentOwner5\":OUTPUT_PARENT_OWNER,\n                \"initialDirectoryMetadata11\":root_meta,\"initialOwnedAllocatedBytes\":charged,\n                \"initialRootFreeBytes\":free,\"initialRequiredFreeBytes\":ROOT_LIVE_FLOOR + OUTPUT_RESERVE,\n                \"absentBeforeSourcePayload\":True,\"created\":True,\n                \"createdBeforeSourceNamespaceBaselines\":True,\n                \"fsyncEmptyDirectoryAndParentBeforeSourceEpoch\":True}\n    finally:\n        cleanup_owned((directory,parent))\n\n",
+      "after": "def output_preflight():\n    global OUTPUT_ADMITTED, OUTPUT_ROOT_OWNER, OUTPUT_ROOT_BEFORE_CONTENT\n    parent = output_parent()\n    directory = None\n    try:\n        output_absent(parent)\n        before = identity(os.fstat(parent))\n        free = root_output_guard(OUTPUT_RESERVE)\n        OUTPUT_CREATION_ATTEMPTS.append(OUTPUT_ROOT)\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK,OWNED_SIGNALS)\n        try:\n            os.mkdir(OUTPUT_NAME,0o700,dir_fd=parent)\n            OUTPUT_CREATED.append(OUTPUT_ROOT)\n            created_before = identity(os.stat(OUTPUT_NAME,dir_fd=parent,follow_symlinks=False))\n            demand(created_before[0] == \"2049\" and stat.S_ISDIR(int(created_before[2])) and\n                   created_before[3:6] == [\"0\",\"0\",\"2\"],\n                   \"new named directory owner/type before any normalization\")\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n        directory = open_owned(OUTPUT_NAME,directory_flags(),parent)\n        demand(identity(os.fstat(directory)) == created_before ==\n               identity(os.stat(OUTPUT_NAME,dir_fd=parent,follow_symlinks=False)),\n               \"new directory before/open/name full11 before normalization\")\n        os.fchown(directory,0,0)\n        os.fchmod(directory,0o700)\n        root_meta = identity(os.fstat(directory))\n        demand(root_meta[:2] == created_before[:2] and root_meta ==\n               identity(os.stat(OUTPUT_NAME,dir_fd=parent,follow_symlinks=False)),\n               \"same created inode and full named identity after normalization\")\n        demand(root_meta[0] == \"2049\" and root_meta[2] == str(stat.S_IFDIR | 0o700) and\n               root_meta[3:6] == [\"0\",\"0\",\"2\"], \"new private empty capture directory\")\n        demand(scan_names(directory,0) == [], \"exclusive output directory is empty\")\n        demand(root_meta == identity(os.fstat(directory)) ==\n               identity(os.stat(OUTPUT_NAME,dir_fd=parent,follow_symlinks=False)),\n               \"empty capture directory before/open/name full11\")\n        OUTPUT_ROOT_OWNER = root_meta[:5]\n        OUTPUT_ROOT_BEFORE_CONTENT = list(root_meta)\n        charged = max(int(root_meta[6]),int(root_meta[7]) * 512)\n        demand(charged <= OUTPUT_RESERVE, \"initial owned directory within8MiB\")\n        os.fsync(directory)\n        os.fsync(parent)\n        after = identity(os.fstat(parent))\n        demand(after[:5] == OUTPUT_PARENT_OWNER, \"output parent owner survives creation\")\n        root_output_guard()\n        OUTPUT_ADMITTED = True\n        return {\"path\":OUTPUT_ROOT,\"parentMetadata11BeforeCreation\":before,\n                \"parentMetadata11AtSourceEpoch\":after,\"parentOwner5\":OUTPUT_PARENT_OWNER,\n                \"createdDirectoryMetadata11BeforeNormalization\":created_before,\n                \"initialDirectoryMetadata11\":root_meta,\"initialOwnedAllocatedBytes\":charged,\n                \"initialRootFreeBytes\":free,\"initialRequiredFreeBytes\":ROOT_LIVE_FLOOR + OUTPUT_RESERVE,\n                \"absentBeforeSourcePayload\":True,\"created\":True,\n                \"createdBeforeSourceNamespaceBaselines\":True,\n                \"fsyncEmptyDirectoryAndParentBeforeSourceEpoch\":True}\n    finally:\n        cleanup_owned((directory,parent))\n\n"
+    }
+  ],
+  "innerRules": [
+    {
+      "count": 1,
+      "before": "            os.mkdir(OUTPUT_NAME,0o700,dir_fd=parent)\n            OUTPUT_CREATED.append(OUTPUT_ROOT)",
+      "after": "            os.mkdir(OUTPUT_NAME,0o700,dir_fd=parent)\n            OUTPUT_CREATED.append(OUTPUT_ROOT)\n            created_before = identity(os.stat(OUTPUT_NAME,dir_fd=parent,follow_symlinks=False))\n            demand(created_before[0] == \"2049\" and stat.S_ISDIR(int(created_before[2])) and\n                   created_before[3:6] == [\"0\",\"0\",\"2\"],\n                   \"new named directory owner/type before any normalization\")"
+    },
+    {
+      "count": 1,
+      "before": "        directory = open_owned(OUTPUT_NAME,directory_flags(),parent)\n        os.fchown(directory,0,0)",
+      "after": "        directory = open_owned(OUTPUT_NAME,directory_flags(),parent)\n        demand(identity(os.fstat(directory)) == created_before ==\n               identity(os.stat(OUTPUT_NAME,dir_fd=parent,follow_symlinks=False)),\n               \"new directory before/open/name full11 before normalization\")\n        os.fchown(directory,0,0)"
+    },
+    {
+      "count": 1,
+      "before": "        root_meta = identity(os.fstat(directory))\n        demand(root_meta[0] == \"2049\" and root_meta[2] == str(stat.S_IFDIR | 0o700)",
+      "after": "        root_meta = identity(os.fstat(directory))\n        demand(root_meta[:2] == created_before[:2] and root_meta ==\n               identity(os.stat(OUTPUT_NAME,dir_fd=parent,follow_symlinks=False)),\n               \"same created inode and full named identity after normalization\")\n        demand(root_meta[0] == \"2049\" and root_meta[2] == str(stat.S_IFDIR | 0o700)"
+    },
+    {
+      "count": 1,
+      "before": "                \"initialDirectoryMetadata11\":root_meta,\"initialOwnedAllocatedBytes\":charged,",
+      "after": "                \"createdDirectoryMetadata11BeforeNormalization\":created_before,\n                \"initialDirectoryMetadata11\":root_meta,\"initialOwnedAllocatedBytes\":charged,"
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "scope": "Only newly created output directory named/open identity before fchown/fchmod and same inode/name after normalization; all other bytes unchanged.",
+  "countsCapsPacketAndCustodyMethodsUnchanged": true,
+  "hostCalls": 0,
+  "pythonParses": 0
+}

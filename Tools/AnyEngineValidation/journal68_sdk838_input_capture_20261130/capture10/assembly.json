@@ -1,0 +1,850 @@
+{
+  "schema": "pinkha-journal838-capture-context10-assembly-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "originalCaptureSource": {
+    "gitBlob": "163da324af78a0132620d3d7e4d991328b511091",
+    "bytes": 978819,
+    "sha256": "4efeca6955178927fcde89b1fce25873c89dbfaab9d5bd50b89df7731e57cd91"
+  },
+  "sourcePeers": {
+    "dataIdentity": {
+      "gitBlob": "3aa5740caf24e05d15b185bb079312f7367966ca",
+      "bytes": 10973,
+      "sha256": "c790e8cc3a7e6e562366df763320a381b90947774cc906163c5cfec99e5bd015"
+    },
+    "custodyOutput": {
+      "gitBlob": "ec22f262443a28c9c3cc6eaae1cc965bd43b03a3",
+      "bytes": 34352,
+      "sha256": "802076b3ed387fc60d1a8ae6a3b37032f25d5cbbf76ea76ba41af6a05a5f543f"
+    }
+  },
+  "collection": {
+    "gitBlob": "edb8ec3e98e2cc97ec9906a787a13452b29a38bd",
+    "bytes": 20559,
+    "sha256": "f4c2924fe48aa2ed50e7638549324214560f4b3e3174b23276cd7d782af52eae"
+  },
+  "extraction": {
+    "gitBlob": "7d99d205c850cdfbe3e35cd08efb57eda4703296",
+    "bytes": 16709,
+    "sha256": "e278879748ca73cbb2605742bf065ff9e0cce19a0fc6b774c98ff6419836e4bd"
+  },
+  "sourceExtraction": {
+    "completeFunctions": 21,
+    "exactInertDeclarations": 27,
+    "rows": [
+      {
+        "name": "MAX_RSS",
+        "kind": "constant",
+        "startLine": 1,
+        "endLine": 1,
+        "originalStartLine": 23,
+        "originalEndLine": 23,
+        "originalOffset": 927182,
+        "bytes": 28,
+        "sha256": "d55e99abfcacd754708b56d937c1063cb4379e9c4eb990ded65e1e2884f0e6b0"
+      },
+      {
+        "name": "MAX_RAW",
+        "kind": "constant",
+        "startLine": 3,
+        "endLine": 3,
+        "originalStartLine": 26,
+        "originalEndLine": 26,
+        "originalOffset": 927266,
+        "bytes": 26,
+        "sha256": "d8832aa4fba3d835c0b58e06773ddc1a0369ccb0773cca67a3b49adc7b37f051"
+      },
+      {
+        "name": "MAX_NAMESPACES",
+        "kind": "constant",
+        "startLine": 5,
+        "endLine": 5,
+        "originalStartLine": 28,
+        "originalEndLine": 28,
+        "originalOffset": 927313,
+        "bytes": 22,
+        "sha256": "1df47e6a5f60c13d51007c6158d47c696087b819a0274461b4479e7bf218c348"
+      },
+      {
+        "name": "DEADLINE",
+        "kind": "constant",
+        "startLine": 7,
+        "endLine": 7,
+        "originalStartLine": 32,
+        "originalEndLine": 32,
+        "originalOffset": 927477,
+        "bytes": 16,
+        "sha256": "6074c493563ce263c84d991503674b49b7df6d3c3156138c71ea0567ca518629"
+      },
+      {
+        "name": "CAPTURE_CUSTODY",
+        "kind": "constant",
+        "startLine": 9,
+        "endLine": 9,
+        "originalStartLine": 33,
+        "originalEndLine": 33,
+        "originalOffset": 927493,
+        "bytes": 84,
+        "sha256": "e8522fde8c9c69023a3f3e5cec9437bebaa3bf409fe59f4e061bd0c72b443378"
+      },
+      {
+        "name": "OWNED_SIGNALS",
+        "kind": "constant",
+        "startLine": 11,
+        "endLine": 11,
+        "originalStartLine": 34,
+        "originalEndLine": 34,
+        "originalOffset": 927577,
+        "bytes": 62,
+        "sha256": "a801126a1e5a5b86887263410d65f84ddb63139f900bff2ab7bc58b31c1c7f6c"
+      },
+      {
+        "name": "SCANNER",
+        "kind": "constant",
+        "startLine": 13,
+        "endLine": 13,
+        "originalStartLine": 35,
+        "originalEndLine": 35,
+        "originalOffset": 927639,
+        "bytes": 15,
+        "sha256": "72ba5fb1813c92a69c50894e736966a3ee79cec7ba3c92acf8c5e88451002a00"
+      },
+      {
+        "name": "NAMESPACES",
+        "kind": "constant",
+        "startLine": 15,
+        "endLine": 15,
+        "originalStartLine": 37,
+        "originalEndLine": 37,
+        "originalOffset": 927678,
+        "bytes": 16,
+        "sha256": "d9844dbcd50fafe1542a19b344967541b45867a9406bbbdedd9e9bb2e03b8010"
+      },
+      {
+        "name": "ANCHOR_META",
+        "kind": "constant",
+        "startLine": 17,
+        "endLine": 17,
+        "originalStartLine": 38,
+        "originalEndLine": 38,
+        "originalOffset": 927694,
+        "bytes": 17,
+        "sha256": "deab8b161bb83f4c00b995f7b5ec91e30d0dffb2770f5268bcc081e0f54a465c"
+      },
+      {
+        "name": "ANCHORS",
+        "kind": "constant",
+        "startLine": 19,
+        "endLine": 19,
+        "originalStartLine": 39,
+        "originalEndLine": 39,
+        "originalOffset": 927711,
+        "bytes": 13,
+        "sha256": "c60d03c02784c86194c4abd0faef923a35dc6f6df69fb5d47f85912b9d274adc"
+      },
+      {
+        "name": "EXPECTED_NAMESPACES",
+        "kind": "constant",
+        "startLine": 21,
+        "endLine": 21,
+        "originalStartLine": 40,
+        "originalEndLine": 40,
+        "originalOffset": 927724,
+        "bytes": 25,
+        "sha256": "e0ce97407eb2a5359c6fc7ebaa8ca1a41653b7b40f374cb57c42fb17f46970e7"
+      },
+      {
+        "name": "SDK_ROOT",
+        "kind": "constant",
+        "startLine": 23,
+        "endLine": 23,
+        "originalStartLine": 44,
+        "originalEndLine": 44,
+        "originalOffset": 927857,
+        "bytes": 79,
+        "sha256": "316bf92ea802d4908ec4a3167ebe220f676982152682c9a6ca4ef169b4727af0"
+      },
+      {
+        "name": "CLOSE_ERRORS",
+        "kind": "constant",
+        "startLine": 25,
+        "endLine": 25,
+        "originalStartLine": 47,
+        "originalEndLine": 47,
+        "originalOffset": 927971,
+        "bytes": 18,
+        "sha256": "ac3638dca7c738ab7215265d9e2967e51682e3c1f1c7563137d5cffaad722dcb"
+      },
+      {
+        "name": "OUTPUT_ROOT",
+        "kind": "constant",
+        "startLine": 27,
+        "endLine": 27,
+        "originalStartLine": 49,
+        "originalEndLine": 49,
+        "originalOffset": 928012,
+        "bytes": 76,
+        "sha256": "44d12d3e0ae54a27c3f588a395ddb9d6e91ee0a638953aa90095b0f2dabc0a2b"
+      },
+      {
+        "name": "OUTPUT_NAME",
+        "kind": "constant",
+        "startLine": 29,
+        "endLine": 29,
+        "originalStartLine": 50,
+        "originalEndLine": 50,
+        "originalOffset": 928088,
+        "bytes": 67,
+        "sha256": "23dc1da0b89c7de98d2eb578d11eb1bcb95c62e4de154135d87e595ce5e2a3b7"
+      },
+      {
+        "name": "OUTPUT_FILE",
+        "kind": "constant",
+        "startLine": 31,
+        "endLine": 31,
+        "originalStartLine": 51,
+        "originalEndLine": 51,
+        "originalOffset": 928155,
+        "bytes": 31,
+        "sha256": "d6e77a2319c1781ab08a690a9fd8f644b2dd95ab3efa7caf88a2046d097f0edc"
+      },
+      {
+        "name": "OUTPUT_PARENT_OWNER",
+        "kind": "constant",
+        "startLine": 33,
+        "endLine": 33,
+        "originalStartLine": 52,
+        "originalEndLine": 52,
+        "originalOffset": 928186,
+        "bytes": 59,
+        "sha256": "fe044f9a97722681ea26d72aafe61a8074b87fad03473072e01d0e8914a9e96f"
+      },
+      {
+        "name": "ROOT_LIVE_FLOOR",
+        "kind": "constant",
+        "startLine": 35,
+        "endLine": 35,
+        "originalStartLine": 53,
+        "originalEndLine": 53,
+        "originalOffset": 928245,
+        "bytes": 37,
+        "sha256": "644a3a7b20afc0ce163f58156056833d66a77b9b63d9b5a93a89f4b2f5cededa"
+      },
+      {
+        "name": "OUTPUT_RESERVE",
+        "kind": "constant",
+        "startLine": 37,
+        "endLine": 37,
+        "originalStartLine": 54,
+        "originalEndLine": 54,
+        "originalOffset": 928282,
+        "bytes": 33,
+        "sha256": "e8247df8fecb8b91e997450fa8ce8f05b49f0fbbdd4c825cfca409a821863711"
+      },
+      {
+        "name": "MAX_GZIP",
+        "kind": "constant",
+        "startLine": 39,
+        "endLine": 39,
+        "originalStartLine": 55,
+        "originalEndLine": 55,
+        "originalOffset": 928315,
+        "bytes": 27,
+        "sha256": "e409419b4291e747ce110906c1c3e19d818a96c0efa4b05e906d66155adec617"
+      },
+      {
+        "name": "OUTPUT_ADMITTED",
+        "kind": "constant",
+        "startLine": 41,
+        "endLine": 41,
+        "originalStartLine": 56,
+        "originalEndLine": 56,
+        "originalOffset": 928342,
+        "bytes": 24,
+        "sha256": "6398edf6449c9d50581ee1de146c0621cdffccc490f304a28c2869aed224da25"
+      },
+      {
+        "name": "OUTPUT_LAST_GUARD",
+        "kind": "constant",
+        "startLine": 43,
+        "endLine": 43,
+        "originalStartLine": 57,
+        "originalEndLine": 57,
+        "originalOffset": 928366,
+        "bytes": 24,
+        "sha256": "b5504efca4a79a56236368f6d79a22c4c9493bd8eb8200efdba4b391069c18fb"
+      },
+      {
+        "name": "OUTPUT_ANCESTORS",
+        "kind": "constant",
+        "startLine": 45,
+        "endLine": 45,
+        "originalStartLine": 58,
+        "originalEndLine": 58,
+        "originalOffset": 928390,
+        "bytes": 22,
+        "sha256": "a867f9ff84089eebee127b6ad703061e77a605b155532cdad11e8d118a4f222c"
+      },
+      {
+        "name": "OUTPUT_CREATED",
+        "kind": "constant",
+        "startLine": 47,
+        "endLine": 47,
+        "originalStartLine": 59,
+        "originalEndLine": 59,
+        "originalOffset": 928412,
+        "bytes": 20,
+        "sha256": "84d9a560252ea69cd50a562ad69052cba45adebae4dac5cefd7e53135aa7b577"
+      },
+      {
+        "name": "OUTPUT_ROOT_OWNER",
+        "kind": "constant",
+        "startLine": 49,
+        "endLine": 49,
+        "originalStartLine": 60,
+        "originalEndLine": 60,
+        "originalOffset": 928432,
+        "bytes": 25,
+        "sha256": "706b9c1d5041b0f25b6f06ea4fee33c608c1ddc82ba50edbac04ea21fbd9a414"
+      },
+      {
+        "name": "OUTPUT_ROOT_BEFORE_CONTENT",
+        "kind": "constant",
+        "startLine": 51,
+        "endLine": 51,
+        "originalStartLine": 61,
+        "originalEndLine": 61,
+        "originalOffset": 928457,
+        "bytes": 34,
+        "sha256": "d466248c4c3a67fe1d2500f939040082776ff5789db0d62e42f97e22a6e06a43"
+      },
+      {
+        "name": "OUTPUT_CREATION_ATTEMPTS",
+        "kind": "constant",
+        "startLine": 53,
+        "endLine": 53,
+        "originalStartLine": 62,
+        "originalEndLine": 62,
+        "originalOffset": 928491,
+        "bytes": 30,
+        "sha256": "e62058dfe492393857740e0d04307da4146a876d8001af70fb0594a3bdd86094"
+      },
+      {
+        "name": "demand",
+        "kind": "definition",
+        "startLine": 55,
+        "endLine": 57,
+        "originalStartLine": 65,
+        "originalEndLine": 67,
+        "originalOffset": 928523,
+        "bytes": 76,
+        "sha256": "7b3486ea202116280350c368da215dd560ca324445b44cfaa310d0a68361d741"
+      },
+      {
+        "name": "canonical",
+        "kind": "definition",
+        "startLine": 59,
+        "endLine": 61,
+        "originalStartLine": 70,
+        "originalEndLine": 72,
+        "originalOffset": 928601,
+        "bytes": 147,
+        "sha256": "f90c1112c11d2a09301d5c789e5bbbaaab140ab6d4b996557476b5344a89e8a7"
+      },
+      {
+        "name": "identity",
+        "kind": "definition",
+        "startLine": 63,
+        "endLine": 66,
+        "originalStartLine": 79,
+        "originalEndLine": 82,
+        "originalOffset": 928827,
+        "bytes": 215,
+        "sha256": "de5750cf4ed644fca278fbaf0d9c545ee295b049ad907a2ae238297759e8416f"
+      },
+      {
+        "name": "check",
+        "kind": "definition",
+        "startLine": 68,
+        "endLine": 73,
+        "originalStartLine": 85,
+        "originalEndLine": 90,
+        "originalOffset": 929044,
+        "bytes": 326,
+        "sha256": "531f93fc119968e6c3358bc04e4106e680c77e1413049423235f8eb0795c4a08"
+      },
+      {
+        "name": "custody_error",
+        "kind": "definition",
+        "startLine": 75,
+        "endLine": 78,
+        "originalStartLine": 97,
+        "originalEndLine": 100,
+        "originalOffset": 929475,
+        "bytes": 192,
+        "sha256": "93b610a315cffd49c5799b775b7d348b55a9745d0945fff10c18f395c2204b3e"
+      },
+      {
+        "name": "custody",
+        "kind": "definition",
+        "startLine": 80,
+        "endLine": 87,
+        "originalStartLine": 103,
+        "originalEndLine": 110,
+        "originalOffset": 929669,
+        "bytes": 507,
+        "sha256": "a98e639dee65b750cf8327db07ac83b71ca40f4a106b598c5c3352e5641a7baa"
+      },
+      {
+        "name": "open_owned",
+        "kind": "definition",
+        "startLine": 89,
+        "endLine": 112,
+        "originalStartLine": 113,
+        "originalEndLine": 136,
+        "originalOffset": 930178,
+        "bytes": 1045,
+        "sha256": "024d5e0453dff5284bd837de3377c526e154fc5da0c1fbb4ec8b2ec31aa6c5f0"
+      },
+      {
+        "name": "close_owned",
+        "kind": "definition",
+        "startLine": 114,
+        "endLine": 134,
+        "originalStartLine": 139,
+        "originalEndLine": 159,
+        "originalOffset": 931225,
+        "bytes": 818,
+        "sha256": "c4e9e28fb5b0f0532f9b8ac8768636040e7e5748c50a441cac69db66ba3d455c"
+      },
+      {
+        "name": "close_scanner",
+        "kind": "definition",
+        "startLine": 136,
+        "endLine": 151,
+        "originalStartLine": 162,
+        "originalEndLine": 177,
+        "originalOffset": 932045,
+        "bytes": 548,
+        "sha256": "e3adc7a984ec3337ae1ddf1ae95c8231209dbcfdf3a2ed5c19ad915470905a3e"
+      },
+      {
+        "name": "cleanup_owned",
+        "kind": "definition",
+        "startLine": 153,
+        "endLine": 188,
+        "originalStartLine": 180,
+        "originalEndLine": 215,
+        "originalOffset": 932595,
+        "bytes": 1452,
+        "sha256": "abb912f00b4e7c582eafb0df76e54345bb1892db1c74eb4f2c66965fc8a4316f"
+      },
+      {
+        "name": "scan_names",
+        "kind": "definition",
+        "startLine": 190,
+        "endLine": 219,
+        "originalStartLine": 218,
+        "originalEndLine": 247,
+        "originalOffset": 934049,
+        "bytes": 1032,
+        "sha256": "00818839f6f6a216d0201b5d75693f0fcd0adf186f4bd78b4f0f83437d94993d"
+      },
+      {
+        "name": "remember_directory",
+        "kind": "definition",
+        "startLine": 221,
+        "endLine": 240,
+        "originalStartLine": 291,
+        "originalEndLine": 310,
+        "originalOffset": 937259,
+        "bytes": 1078,
+        "sha256": "ed18762c97dc0eeab7a4696203c6f4a57a5de90f6f967075136766b8d622bea5"
+      },
+      {
+        "name": "directory_flags",
+        "kind": "definition",
+        "startLine": 242,
+        "endLine": 243,
+        "originalStartLine": 313,
+        "originalEndLine": 314,
+        "originalOffset": 938339,
+        "bytes": 109,
+        "sha256": "52102ba381b7dae14bac7ae400c1d1c01d27bb8749f7288f73c3e408db85e757"
+      },
+      {
+        "name": "parent_fd",
+        "kind": "definition",
+        "startLine": 245,
+        "endLine": 273,
+        "originalStartLine": 317,
+        "originalEndLine": 345,
+        "originalOffset": 938450,
+        "bytes": 1291,
+        "sha256": "07076a9b24cf2ff937c49cef90a2b201adece9ee02c4ab4294f3701b718fd2e7"
+      },
+      {
+        "name": "root_output_guard",
+        "kind": "definition",
+        "startLine": 275,
+        "endLine": 282,
+        "originalStartLine": 656,
+        "originalEndLine": 663,
+        "originalOffset": 955970,
+        "bytes": 296,
+        "sha256": "5630619ede2532d85f78288f3089249fd01671429ec711ace459efc1ca56d173"
+      },
+      {
+        "name": "output_parent",
+        "kind": "definition",
+        "startLine": 284,
+        "endLine": 315,
+        "originalStartLine": 666,
+        "originalEndLine": 697,
+        "originalOffset": 956268,
+        "bytes": 1547,
+        "sha256": "9044bdb2cf6d258e9a647af4220abfedb3cc52e99380c5c72b3e9b31e5bbd22c"
+      },
+      {
+        "name": "output_absent",
+        "kind": "definition",
+        "startLine": 317,
+        "endLine": 322,
+        "originalStartLine": 700,
+        "originalEndLine": 705,
+        "originalOffset": 957817,
+        "bytes": 212,
+        "sha256": "dbe3151648523a633f90cad585abbc974251898b3d527ed8eed6470829159e66"
+      },
+      {
+        "name": "output_preflight",
+        "kind": "definition",
+        "startLine": 324,
+        "endLine": 378,
+        "originalStartLine": 708,
+        "originalEndLine": 762,
+        "originalOffset": 958031,
+        "bytes": 3221,
+        "sha256": "3e0b7797d34f2fe4d432de738cc9d87bbec1a2858b200a600f400b36b224037d"
+      },
+      {
+        "name": "owned_output_state",
+        "kind": "definition",
+        "startLine": 380,
+        "endLine": 394,
+        "originalStartLine": 765,
+        "originalEndLine": 779,
+        "originalOffset": 961254,
+        "bytes": 843,
+        "sha256": "e8db67186f80148a597fe7807a300c8649fc972abade97cb8b2179b3799f6d2d"
+      },
+      {
+        "name": "persist_capture",
+        "kind": "definition",
+        "startLine": 396,
+        "endLine": 474,
+        "originalStartLine": 782,
+        "originalEndLine": 860,
+        "originalOffset": 962099,
+        "bytes": 3839,
+        "sha256": "6e5b2df26c901f160085bed4863e36411290227705a2fe3d15b6e53370a73a99"
+      },
+      {
+        "name": "final_capture",
+        "kind": "definition",
+        "startLine": 476,
+        "endLine": 492,
+        "originalStartLine": 863,
+        "originalEndLine": 879,
+        "originalOffset": 965940,
+        "bytes": 787,
+        "sha256": "443bfea54f22ada036ba40960391bf4a2ef0551237ee4aac12ce0563171cbfb0"
+      }
+    ],
+    "originalSourceBytesReceivedByWorker": 0,
+    "declarationBytesReceivedByWorker": 20559,
+    "noImportsNoPacketNoMain": true,
+    "wholeSourceAuthority": "The exact whole 978819-byte source and its peers remain separate references. This worker hashes and parses only the exact 20559-byte extracted collection; it makes no whole-source-read claim."
+  },
+  "assembly": {
+    "template": {
+      "gitBlob": "87eb52bde94e6846ebae85c9f2d7182209fd8210",
+      "bytes": 56274,
+      "sha256": "8ca4f40f06d80be424c27cad711c6b31d93d30595bebcf0b3314adca3b7839d4"
+    },
+    "config": {
+      "gitBlob": "f16c7292ade404b2e97366d8813fdc315d0a854f",
+      "bytes": 8564,
+      "sha256": "7a74621d3f65253ccd191bb4aab14d36d5f1ad6e909804115b93f228c9739218"
+    },
+    "bundle": {
+      "gitBlob": "b948a6268834e854529003c2b5474bec7769894f",
+      "bytes": 27683,
+      "sha256": "a2a611386762a5c31a67809b61d055982b477f642c317e1f1cb0387ba6217476"
+    },
+    "worker": {
+      "gitBlob": "5cdb10df156f0723f205014c7d42e5deb054b97b",
+      "bytes": 92615,
+      "sha256": "52f8f944aa5ac459db4b86741b0f236c88dc79ecdd64d9a1a687a9dedcbdc3b2"
+    },
+    "substitutions": [
+      {
+        "before": "__CONFIG_PIN_TEXT__",
+        "after": "{\"gitBlob\":\"f16c7292ade404b2e97366d8813fdc315d0a854f\",\"bytes\":8564,\"sha256\":\"7a74621d3f65253ccd191bb4aab14d36d5f1ad6e909804115b93f228c9739218\"}",
+        "occurrences": 1
+      },
+      {
+        "before": "__CONFIG_TEXT__",
+        "after": "{\"schema\":\"pinkha-journal838-capture-context-fault-config-v1\",\"bundle\":{\"gitBlob\":\"b948a6268834e854529003c2b5474bec7769894f\",\"bytes\":27683,\"sha256\":\"a2a611386762a5c31a67809b61d055982b477f642c317e1f1cb0387ba6217476\"},\"originalWholeSource\":{\"gitBlob\":\"163da324af78a0132620d3d7e4d991328b511091\",\"bytes\":978819,\"sha256\":\"4efeca6955178927fcde89b1fce25873c89dbfaab9d5bd50b89df7731e57cd91\"},\"extractionProof\":{\"gitBlob\":\"7d99d205c850cdfbe3e35cd08efb57eda4703296\",\"bytes\":16709,\"sha256\":\"e278879748ca73cbb2605742bf065ff9e0cce19a0fc6b774c98ff6419836e4bd\"},\"receivedCollection\":{\"gitBlob\":\"edb8ec3e98e2cc97ec9906a787a13452b29a38bd\",\"bytes\":20559,\"sha256\":\"f4c2924fe48aa2ed50e7638549324214560f4b3e3174b23276cd7d782af52eae\"},\"subject\":{\"collection\":{\"gitBlob\":\"edb8ec3e98e2cc97ec9906a787a13452b29a38bd\",\"bytes\":20559,\"sha256\":\"f4c2924fe48aa2ed50e7638549324214560f4b3e3174b23276cd7d782af52eae\"},\"definitions\":[{\"name\":\"demand\",\"startLine\":55,\"endLine\":57,\"bytes\":76,\"sha256\":\"7b3486ea202116280350c368da215dd560ca324445b44cfaa310d0a68361d741\"},{\"name\":\"canonical\",\"startLine\":59,\"endLine\":61,\"bytes\":147,\"sha256\":\"f90c1112c11d2a09301d5c789e5bbbaaab140ab6d4b996557476b5344a89e8a7\"},{\"name\":\"identity\",\"startLine\":63,\"endLine\":66,\"bytes\":215,\"sha256\":\"de5750cf4ed644fca278fbaf0d9c545ee295b049ad907a2ae238297759e8416f\"},{\"name\":\"check\",\"startLine\":68,\"endLine\":73,\"bytes\":326,\"sha256\":\"531f93fc119968e6c3358bc04e4106e680c77e1413049423235f8eb0795c4a08\"},{\"name\":\"custody_error\",\"startLine\":75,\"endLine\":78,\"bytes\":192,\"sha256\":\"93b610a315cffd49c5799b775b7d348b55a9745d0945fff10c18f395c2204b3e\"},{\"name\":\"custody\",\"startLine\":80,\"endLine\":87,\"bytes\":507,\"sha256\":\"a98e639dee65b750cf8327db07ac83b71ca40f4a106b598c5c3352e5641a7baa\"},{\"name\":\"open_owned\",\"startLine\":89,\"endLine\":112,\"bytes\":1045,\"sha256\":\"024d5e0453dff5284bd837de3377c526e154fc5da0c1fbb4ec8b2ec31aa6c5f0\"},{\"name\":\"close_owned\",\"startLine\":114,\"endLine\":134,\"bytes\":818,\"sha256\":\"c4e9e28fb5b0f0532f9b8ac8768636040e7e5748c50a441cac69db66ba3d455c\"},{\"name\":\"close_scanner\",\"startLine\":136,\"endLine\":151,\"bytes\":548,\"sha256\":\"e3adc7a984ec3337ae1ddf1ae95c8231209dbcfdf3a2ed5c19ad915470905a3e\"},{\"name\":\"cleanup_owned\",\"startLine\":153,\"endLine\":188,\"bytes\":1452,\"sha256\":\"abb912f00b4e7c582eafb0df76e54345bb1892db1c74eb4f2c66965fc8a4316f\"},{\"name\":\"scan_names\",\"startLine\":190,\"endLine\":219,\"bytes\":1032,\"sha256\":\"00818839f6f6a216d0201b5d75693f0fcd0adf186f4bd78b4f0f83437d94993d\"},{\"name\":\"remember_directory\",\"startLine\":221,\"endLine\":240,\"bytes\":1078,\"sha256\":\"ed18762c97dc0eeab7a4696203c6f4a57a5de90f6f967075136766b8d622bea5\"},{\"name\":\"directory_flags\",\"startLine\":242,\"endLine\":243,\"bytes\":109,\"sha256\":\"52102ba381b7dae14bac7ae400c1d1c01d27bb8749f7288f73c3e408db85e757\"},{\"name\":\"parent_fd\",\"startLine\":245,\"endLine\":273,\"bytes\":1291,\"sha256\":\"07076a9b24cf2ff937c49cef90a2b201adece9ee02c4ab4294f3701b718fd2e7\"},{\"name\":\"root_output_guard\",\"startLine\":275,\"endLine\":282,\"bytes\":296,\"sha256\":\"5630619ede2532d85f78288f3089249fd01671429ec711ace459efc1ca56d173\"},{\"name\":\"output_parent\",\"startLine\":284,\"endLine\":315,\"bytes\":1547,\"sha256\":\"9044bdb2cf6d258e9a647af4220abfedb3cc52e99380c5c72b3e9b31e5bbd22c\"},{\"name\":\"output_absent\",\"startLine\":317,\"endLine\":322,\"bytes\":212,\"sha256\":\"dbe3151648523a633f90cad585abbc974251898b3d527ed8eed6470829159e66\"},{\"name\":\"output_preflight\",\"startLine\":324,\"endLine\":378,\"bytes\":3221,\"sha256\":\"3e0b7797d34f2fe4d432de738cc9d87bbec1a2858b200a600f400b36b224037d\"},{\"name\":\"owned_output_state\",\"startLine\":380,\"endLine\":394,\"bytes\":843,\"sha256\":\"e8db67186f80148a597fe7807a300c8649fc972abade97cb8b2179b3799f6d2d\"},{\"name\":\"persist_capture\",\"startLine\":396,\"endLine\":474,\"bytes\":3839,\"sha256\":\"6e5b2df26c901f160085bed4863e36411290227705a2fe3d15b6e53370a73a99\"},{\"name\":\"final_capture\",\"startLine\":476,\"endLine\":492,\"bytes\":787,\"sha256\":\"443bfea54f22ada036ba40960391bf4a2ef0551237ee4aac12ce0563171cbfb0\"}],\"constants\":[{\"name\":\"MAX_RSS\",\"startLine\":1,\"endLine\":1,\"bytes\":28,\"sha256\":\"d55e99abfcacd754708b56d937c1063cb4379e9c4eb990ded65e1e2884f0e6b0\"},{\"name\":\"MAX_RAW\",\"startLine\":3,\"endLine\":3,\"bytes\":26,\"sha256\":\"d8832aa4fba3d835c0b58e06773ddc1a0369ccb0773cca67a3b49adc7b37f051\"},{\"name\":\"MAX_NAMESPACES\",\"startLine\":5,\"endLine\":5,\"bytes\":22,\"sha256\":\"1df47e6a5f60c13d51007c6158d47c696087b819a0274461b4479e7bf218c348\"},{\"name\":\"DEADLINE\",\"startLine\":7,\"endLine\":7,\"bytes\":16,\"sha256\":\"6074c493563ce263c84d991503674b49b7df6d3c3156138c71ea0567ca518629\"},{\"name\":\"CAPTURE_CUSTODY\",\"startLine\":9,\"endLine\":9,\"bytes\":84,\"sha256\":\"e8522fde8c9c69023a3f3e5cec9437bebaa3bf409fe59f4e061bd0c72b443378\"},{\"name\":\"OWNED_SIGNALS\",\"startLine\":11,\"endLine\":11,\"bytes\":62,\"sha256\":\"a801126a1e5a5b86887263410d65f84ddb63139f900bff2ab7bc58b31c1c7f6c\"},{\"name\":\"SCANNER\",\"startLine\":13,\"endLine\":13,\"bytes\":15,\"sha256\":\"72ba5fb1813c92a69c50894e736966a3ee79cec7ba3c92acf8c5e88451002a00\"},{\"name\":\"NAMESPACES\",\"startLine\":15,\"endLine\":15,\"bytes\":16,\"sha256\":\"d9844dbcd50fafe1542a19b344967541b45867a9406bbbdedd9e9bb2e03b8010\"},{\"name\":\"ANCHOR_META\",\"startLine\":17,\"endLine\":17,\"bytes\":17,\"sha256\":\"deab8b161bb83f4c00b995f7b5ec91e30d0dffb2770f5268bcc081e0f54a465c\"},{\"name\":\"ANCHORS\",\"startLine\":19,\"endLine\":19,\"bytes\":13,\"sha256\":\"c60d03c02784c86194c4abd0faef923a35dc6f6df69fb5d47f85912b9d274adc\"},{\"name\":\"EXPECTED_NAMESPACES\",\"startLine\":21,\"endLine\":21,\"bytes\":25,\"sha256\":\"e0ce97407eb2a5359c6fc7ebaa8ca1a41653b7b40f374cb57c42fb17f46970e7\"},{\"name\":\"SDK_ROOT\",\"startLine\":23,\"endLine\":23,\"bytes\":79,\"sha256\":\"316bf92ea802d4908ec4a3167ebe220f676982152682c9a6ca4ef169b4727af0\"},{\"name\":\"CLOSE_ERRORS\",\"startLine\":25,\"endLine\":25,\"bytes\":18,\"sha256\":\"ac3638dca7c738ab7215265d9e2967e51682e3c1f1c7563137d5cffaad722dcb\"},{\"name\":\"OUTPUT_ROOT\",\"startLine\":27,\"endLine\":27,\"bytes\":76,\"sha256\":\"44d12d3e0ae54a27c3f588a395ddb9d6e91ee0a638953aa90095b0f2dabc0a2b\"},{\"name\":\"OUTPUT_NAME\",\"startLine\":29,\"endLine\":29,\"bytes\":67,\"sha256\":\"23dc1da0b89c7de98d2eb578d11eb1bcb95c62e4de154135d87e595ce5e2a3b7\"},{\"name\":\"OUTPUT_FILE\",\"startLine\":31,\"endLine\":31,\"bytes\":31,\"sha256\":\"d6e77a2319c1781ab08a690a9fd8f644b2dd95ab3efa7caf88a2046d097f0edc\"},{\"name\":\"OUTPUT_PARENT_OWNER\",\"startLine\":33,\"endLine\":33,\"bytes\":59,\"sha256\":\"fe044f9a97722681ea26d72aafe61a8074b87fad03473072e01d0e8914a9e96f\"},{\"name\":\"ROOT_LIVE_FLOOR\",\"startLine\":35,\"endLine\":35,\"bytes\":37,\"sha256\":\"644a3a7b20afc0ce163f58156056833d66a77b9b63d9b5a93a89f4b2f5cededa\"},{\"name\":\"OUTPUT_RESERVE\",\"startLine\":37,\"endLine\":37,\"bytes\":33,\"sha256\":\"e8247df8fecb8b91e997450fa8ce8f05b49f0fbbdd4c825cfca409a821863711\"},{\"name\":\"MAX_GZIP\",\"startLine\":39,\"endLine\":39,\"bytes\":27,\"sha256\":\"e409419b4291e747ce110906c1c3e19d818a96c0efa4b05e906d66155adec617\"},{\"name\":\"OUTPUT_ADMITTED\",\"startLine\":41,\"endLine\":41,\"bytes\":24,\"sha256\":\"6398edf6449c9d50581ee1de146c0621cdffccc490f304a28c2869aed224da25\"},{\"name\":\"OUTPUT_LAST_GUARD\",\"startLine\":43,\"endLine\":43,\"bytes\":24,\"sha256\":\"b5504efca4a79a56236368f6d79a22c4c9493bd8eb8200efdba4b391069c18fb\"},{\"name\":\"OUTPUT_ANCESTORS\",\"startLine\":45,\"endLine\":45,\"bytes\":22,\"sha256\":\"a867f9ff84089eebee127b6ad703061e77a605b155532cdad11e8d118a4f222c\"},{\"name\":\"OUTPUT_CREATED\",\"startLine\":47,\"endLine\":47,\"bytes\":20,\"sha256\":\"84d9a560252ea69cd50a562ad69052cba45adebae4dac5cefd7e53135aa7b577\"},{\"name\":\"OUTPUT_ROOT_OWNER\",\"startLine\":49,\"endLine\":49,\"bytes\":25,\"sha256\":\"706b9c1d5041b0f25b6f06ea4fee33c608c1ddc82ba50edbac04ea21fbd9a414\"},{\"name\":\"OUTPUT_ROOT_BEFORE_CONTENT\",\"startLine\":51,\"endLine\":51,\"bytes\":34,\"sha256\":\"d466248c4c3a67fe1d2500f939040082776ff5789db0d62e42f97e22a6e06a43\"},{\"name\":\"OUTPUT_CREATION_ATTEMPTS\",\"startLine\":53,\"endLine\":53,\"bytes\":30,\"sha256\":\"e62058dfe492393857740e0d04307da4146a876d8001af70fb0594a3bdd86094\"}]},\"expectedCaseNames\":[\"capture-normal-fixed24-and-combined-scanner-bound\",\"capture-returned-scanner-mask-restore-failure\",\"capture-uncertain-scanner-close-before-release\",\"capture-uncertain-scanner-close-after-release\",\"capture-walker-cancelled-return-preserves-existing-handles\",\"capture-output-root-mismatch-before-normalization\",\"capture-output-root-mismatch-after-normalization\",\"capture-empty-directory-source-epoch-single-file-order\",\"capture-output-epoch-drift-before-file-create\",\"capture-cleanup-mask-failure-retains-positive-accounting\"],\"receivedRecords\":1,\"receivedBytes\":20559,\"actualDefinitionRoots\":21,\"constantDeclarations\":27,\"syntheticContextGroups\":10,\"syntheticFixtureCount\":13,\"maxBundleBytes\":131072,\"maxConfigBytes\":16384,\"maxSourceBytes\":131072,\"maxAggregateSourceBytes\":98304,\"maxASTNodes\":100000,\"maxFakeCalls\":4096,\"wallSeconds\":15,\"outerSeconds\":25,\"maxOutputBytes\":16384}\n",
+        "occurrences": 1
+      },
+      {
+        "before": "__BUNDLE_TEXT__",
+        "after": "{\"schema\":\"pinkha-journal838-capture-context-source-bundle-v1\",\"sources\":[{\"role\":\"capture-declarations\",\"pin\":{\"gitBlob\":\"edb8ec3e98e2cc97ec9906a787a13452b29a38bd\",\"bytes\":20559,\"sha256\":\"f4c2924fe48aa2ed50e7638549324214560f4b3e3174b23276cd7d782af52eae\"},\"base64\":\"TUFYX1JTUyA9IDEyOCAqIDEwMjQgKiAxMDI0CgpNQVhfUkFXID0gNCAqIDEwMjQgKiAxMDI0CgpNQVhfTkFNRVNQQUNFUyA9IDgwMDAKCkRFQURMSU5FID0gTm9uZQoKQ0FQVFVSRV9DVVNUT0RZID0geydmYWlsZWQnOkZhbHNlLCdyZWNvcmRzJzpbW05vbmUsRmFsc2UsTm9uZV0gZm9yIF8gaW4gcmFuZ2UoMjQpXX0KCk9XTkVEX1NJR05BTFMgPSB7c2lnbmFsLlNJR0FMUk0sc2lnbmFsLlNJR1RFUk0sc2lnbmFsLlNJR0lOVH0KClNDQU5ORVIgPSBOb25lCgpOQU1FU1BBQ0VTID0ge30KCkFOQ0hPUl9NRVRBID0ge30KCkFOQ0hPUlMgPSB7fQoKRVhQRUNURURfTkFNRVNQQUNFUyA9IHt9CgpTREtfUk9PVCA9ICIvdmFyL2xpYi9waW5raGEtdzEtc3RydWN0dXJhbC1zZGs4MzgtMjAyNjExMjktbWV0YWRhdGExL2NhbmRpZGF0ZSIKCkNMT1NFX0VSUk9SUyA9IFtdCgpPVVRQVVRfUk9PVCA9ICIvdmFyL2xpYi9waW5raGEtYy1qb3VybmFsNjgtc2RrODM4LWlucHV0cy0yMDI2MTEzMC1jYXB0dXJlMSIKCk9VVFBVVF9OQU1FID0gInBpbmtoYS1jLWpvdXJuYWw2OC1zZGs4MzgtaW5wdXRzLTIwMjYxMTMwLWNhcHR1cmUxIgoKT1VUUFVUX0ZJTEUgPSAiaW5wdXRzLmpzb24uZ3oiCgpPVVRQVVRfUEFSRU5UX09XTkVSID0gWyIyMDQ5IiwgIjgzNjU3IiwgIjE2ODc3IiwgIjAiLCAiMCJdCgpST09UX0xJVkVfRkxPT1IgPSAxMDI0ICogMTAyNCAqIDEwMjQKCk9VVFBVVF9SRVNFUlZFID0gOCAqIDEwMjQgKiAxMDI0CgpNQVhfR1pJUCA9IDQgKiAxMDI0ICogMTAyNAoKT1VUUFVUX0FETUlUVEVEID0gRmFsc2UKCk9VVFBVVF9MQVNUX0dVQVJEID0gMC4wCgpPVVRQVVRfQU5DRVNUT1JTID0ge30KCk9VVFBVVF9DUkVBVEVEID0gW10KCk9VVFBVVF9ST09UX09XTkVSID0gTm9uZQoKT1VUUFVUX1JPT1RfQkVGT1JFX0NPTlRFTlQgPSBOb25lCgpPVVRQVVRfQ1JFQVRJT05fQVRURU1QVFMgPSBbXQoKZGVmIGRlbWFuZChvaywgbWVzc2FnZSk6CiAgICBpZiBub3Qgb2s6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKG1lc3NhZ2UpCgpkZWYgY2Fub25pY2FsKHZhbHVlKToKICAgIHJldHVybiBqc29uLmR1bXBzKHZhbHVlLCBzb3J0X2tleXM9VHJ1ZSwgZW5zdXJlX2FzY2lpPVRydWUsCiAgICAgICAgICAgICAgICAgICAgICBzZXBhcmF0b3JzPSgiLCIsICI6IikpLmVuY29kZSgiYXNjaWkiKQoKZGVmIGlkZW50aXR5KHN0KToKICAgIHJldHVybiBbc3RyKHYpIGZvciB2IGluIChzdC5zdF9kZXYsIHN0LnN0X2lubywgc3Quc3RfbW9kZSwgc3Quc3RfdWlkLAogICAgICAgICAgICBzdC5zdF9naWQsIHN0LnN0X25saW5rLCBzdC5zdF9zaXplLCBzdC5zdF9ibG9ja3MsCiAgICAgICAgICAgIHN0LnN0X2F0aW1lX25zLCBzdC5zdF9tdGltZV9ucywgc3Quc3RfY3RpbWVfbnMpXQoKZGVmIGNoZWNrKCk6CiAgICBkZW1hbmQodGltZS5tb25vdG9uaWMoKSA8IERFQURMSU5FLCAiNDUtc2Vjb25kIHNvdXJjZS1vYnNlcnZhdGlvbiBkZWFkbGluZSIpCiAgICBkZW1hbmQocmVzb3VyY2UuZ2V0cnVzYWdlKHJlc291cmNlLlJVU0FHRV9TRUxGKS5ydV9tYXhyc3MgKiAxMDI0IDw9IE1BWF9SU1MsCiAgICAgICAgICAgIjEyOC1NaUIgcGFyZW50IFJTUyBvYnNlcnZhdGlvbiBib3VuZCIpCiAgICBpZiBPVVRQVVRfQURNSVRURUQgYW5kIHRpbWUubW9ub3RvbmljKCkgLSBPVVRQVVRfTEFTVF9HVUFSRCA+PSAwLjE6CiAgICAgICAgcm9vdF9vdXRwdXRfZ3VhcmQoKQoKZGVmIGN1c3RvZHlfZXJyb3IobGFiZWwsIGVycm9yKToKICAgIENBUFRVUkVfQ1VTVE9EWVsnZmFpbGVkJ10gPSBUcnVlCiAgICBpZiBsZW4oQ0xPU0VfRVJST1JTKSA8IDQ4OgogICAgICAgIENMT1NFX0VSUk9SUy5hcHBlbmQobGFiZWwgKyAiOiAiICsgdHlwZShlcnJvcikuX19uYW1lX18gKyAiOiAiICsgc3RyKGVycm9yKVs6MTYwXSkKCmRlZiBjdXN0b2R5KCk6CiAgICBoZWxkID0gW3IgZm9yIHIgaW4gQ0FQVFVSRV9DVVNUT0RZWydyZWNvcmRzJ10gaWYgclswXSBpcyBub3QgTm9uZV0KICAgIHJldHVybiB7Im93bmVkRGVzY3JpcHRvcnMiOmxlbihoZWxkKSwib3duZWRTY2FubmVycyI6aW50KFNDQU5ORVIgaXMgbm90IE5vbmUpLAogICAgICAgICJ1bmNlcnRhaW5EZXNjcmlwdG9ycyI6W3JbMF0gZm9yIHIgaW4gaGVsZCBpZiByWzFdXSwKICAgICAgICAidW5jZXJ0YWluU2Nhbm5lckNsb3NlIjpTQ0FOTkVSIGlzIG5vdCBOb25lIGFuZCBTQ0FOTkVSWyJ1bmNlcnRhaW5DbG9zZSJdLAogICAgICAgICJmYWlsZWQiOkNBUFRVUkVfQ1VTVE9EWVsnZmFpbGVkJ10sImNsb3NlRXJyb3JzIjpsaXN0KENMT1NFX0VSUk9SUyksCiAgICAgICAgImFsbENsb3NlZCI6bm90IGhlbGQgYW5kIFNDQU5ORVIgaXMgTm9uZSBhbmQKICAgICAgICAgICAgbm90IENBUFRVUkVfQ1VTVE9EWVsnZmFpbGVkJ10gYW5kIG5vdCBDTE9TRV9FUlJPUlN9CgpkZWYgb3Blbl9vd25lZChwYXRoLCBmbGFncywgZGlyX2ZkPU5vbmUsIG1vZGU9MG83NzcpOgogICAgY2hlY2soKQogICAgZGVtYW5kKG5vdCBDQVBUVVJFX0NVU1RPRFlbJ2ZhaWxlZCddLCAibm8gYWNxdWlzaXRpb24gYWZ0ZXIgY2FwdHVyZSBjdXN0b2R5IGZhaWx1cmUiKQogICAgcmVjb3JkID0gTm9uZQogICAgdHJ5OgogICAgICAgIGRlbWFuZChzdW0oclswXSBpcyBub3QgTm9uZSBmb3IgciBpbiBDQVBUVVJFX0NVU1RPRFlbJ3JlY29yZHMnXSkgKwogICAgICAgICAgICAgICBpbnQoU0NBTk5FUiBpcyBub3QgTm9uZSkgPCAyNCwgIm93bmVkIGRlc2NyaXB0b3IgYW5kIHNjYW5uZXIgYm91bmQiKQogICAgICAgIGZvciBjYW5kaWRhdGUgaW4gQ0FQVFVSRV9DVVNUT0RZWydyZWNvcmRzJ106CiAgICAgICAgICAgIGlmIGNhbmRpZGF0ZVswXSBpcyBOb25lOgogICAgICAgICAgICAgICAgcmVjb3JkID0gY2FuZGlkYXRlCiAgICAgICAgICAgICAgICBicmVhawogICAgICAgIGRlbWFuZChyZWNvcmQgaXMgbm90IE5vbmUsICJwcmVhbGxvY2F0ZWQgY2FwdHVyZSBkZXNjcmlwdG9yIHJlY29yZCIpCiAgICAgICAgcmVjb3JkWzFdID0gRmFsc2UKICAgICAgICByZWNvcmRbMl0gPSBOb25lCiAgICAgICAgcHJldmlvdXMgPSBzaWduYWwucHRocmVhZF9zaWdtYXNrKHNpZ25hbC5TSUdfQkxPQ0ssIE9XTkVEX1NJR05BTFMpCiAgICAgICAgdHJ5OgogICAgICAgICAgICByZWNvcmRbMF0gPSBvcy5vcGVuKHBhdGgsIGZsYWdzIHwgb3MuT19DTE9FWEVDLCBtb2RlLCBkaXJfZmQ9ZGlyX2ZkKQogICAgICAgICAgICBvcy5zZXRfaW5oZXJpdGFibGUocmVjb3JkWzBdLCBGYWxzZSkKICAgICAgICAgICAgcmV0dXJuIHJlY29yZFswXQogICAgICAgIGZpbmFsbHk6CiAgICAgICAgICAgIHNpZ25hbC5wdGhyZWFkX3NpZ21hc2soc2lnbmFsLlNJR19TRVRNQVNLLCBwcmV2aW91cykKICAgIGV4Y2VwdCBCYXNlRXhjZXB0aW9uIGFzIGVycm9yOgogICAgICAgIGN1c3RvZHlfZXJyb3IoIm93bmVkIGFjcXVpc2l0aW9uIiwgZXJyb3IpCiAgICAgICAgcmFpc2UKCmRlZiBjbG9zZV9vd25lZChmZCk6CiAgICByZWNvcmQgPSBOb25lCiAgICB0cnk6CiAgICAgICAgZm9yIGNhbmRpZGF0ZSBpbiBDQVBUVVJFX0NVU1RPRFlbJ3JlY29yZHMnXToKICAgICAgICAgICAgaWYgY2FuZGlkYXRlWzBdIGlzIG5vdCBOb25lIGFuZCBjYW5kaWRhdGVbMF0gPT0gZmQ6CiAgICAgICAgICAgICAgICByZWNvcmQgPSBjYW5kaWRhdGUKICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgZGVtYW5kKHJlY29yZCBpcyBub3QgTm9uZSwgIm9ubHkgYSByZWdpc3RlcmVkIGNhcHR1cmUgZGVzY3JpcHRvciBpcyBjbG9zZWQiKQogICAgICAgIGRlbWFuZChub3QgcmVjb3JkWzFdLCAibmV2ZXIgcmV0cnkgYW4gdW5jZXJ0YWluIG51bWVyaWMgZGVzY3JpcHRvciIpCiAgICAgICAgcHJldmlvdXMgPSBzaWduYWwucHRocmVhZF9zaWdtYXNrKHNpZ25hbC5TSUdfQkxPQ0ssIE9XTkVEX1NJR05BTFMpCiAgICAgICAgdHJ5OgogICAgICAgICAgICByZWNvcmRbMV0gPSBUcnVlCiAgICAgICAgICAgIG9zLmNsb3NlKGZkKQogICAgICAgICAgICByZWNvcmRbMF0gPSBOb25lCiAgICAgICAgZmluYWxseToKICAgICAgICAgICAgc2lnbmFsLnB0aHJlYWRfc2lnbWFzayhzaWduYWwuU0lHX1NFVE1BU0ssIHByZXZpb3VzKQogICAgZXhjZXB0IEJhc2VFeGNlcHRpb24gYXMgZXJyb3I6CiAgICAgICAgaWYgcmVjb3JkIGlzIG5vdCBOb25lIGFuZCByZWNvcmRbMl0gaXMgTm9uZToKICAgICAgICAgICAgcmVjb3JkWzJdID0gZXJyb3IKICAgICAgICBjdXN0b2R5X2Vycm9yKCJvd25lZCBkZXNjcmlwdG9yIiwgZXJyb3IpCiAgICAgICAgcmFpc2UKCmRlZiBjbG9zZV9zY2FubmVyKCk6CiAgICBnbG9iYWwgU0NBTk5FUgogICAgaWYgU0NBTk5FUiBpcyBOb25lOgogICAgICAgIHJldHVybgogICAgdHJ5OgogICAgICAgIGRlbWFuZChub3QgU0NBTk5FUlsidW5jZXJ0YWluQ2xvc2UiXSwgIm5ldmVyIHJldHJ5IGFuIHVuY2VydGFpbiBpdGVyYXRvciIpCiAgICAgICAgcHJldmlvdXMgPSBzaWduYWwucHRocmVhZF9zaWdtYXNrKHNpZ25hbC5TSUdfQkxPQ0ssIE9XTkVEX1NJR05BTFMpCiAgICAgICAgdHJ5OgogICAgICAgICAgICBTQ0FOTkVSWyJ1bmNlcnRhaW5DbG9zZSJdID0gVHJ1ZQogICAgICAgICAgICBTQ0FOTkVSWyJpdGVyYXRvciJdLmNsb3NlKCkKICAgICAgICAgICAgU0NBTk5FUiA9IE5vbmUKICAgICAgICBmaW5hbGx5OgogICAgICAgICAgICBzaWduYWwucHRocmVhZF9zaWdtYXNrKHNpZ25hbC5TSUdfU0VUTUFTSywgcHJldmlvdXMpCiAgICBleGNlcHQgQmFzZUV4Y2VwdGlvbiBhcyBlcnJvcjoKICAgICAgICBjdXN0b2R5X2Vycm9yKCJvd25lZCBzY2FubmVyIiwgZXJyb3IpCiAgICAgICAgcmFpc2UKCmRlZiBjbGVhbnVwX293bmVkKGZkcz1Ob25lKToKICAgIGZpcnN0X2Vycm9yID0gTm9uZQogICAgcHJldmlvdXMgPSBOb25lCiAgICB0cnk6CiAgICAgICAgcHJldmlvdXMgPSBzaWduYWwucHRocmVhZF9zaWdtYXNrKHNpZ25hbC5TSUdfQkxPQ0ssIE9XTkVEX1NJR05BTFMpCiAgICAgICAgaWYgZmRzIGlzIE5vbmUgYW5kIFNDQU5ORVIgaXMgbm90IE5vbmUgYW5kIG5vdCBTQ0FOTkVSWyJ1bmNlcnRhaW5DbG9zZSJdOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBjbG9zZV9zY2FubmVyKCkKICAgICAgICAgICAgZXhjZXB0IEJhc2VFeGNlcHRpb24gYXMgZXJyb3I6CiAgICAgICAgICAgICAgICBmaXJzdF9lcnJvciA9IGVycm9yCiAgICAgICAgZm9yIHJlY29yZCBpbiByZXZlcnNlZChDQVBUVVJFX0NVU1RPRFlbJ3JlY29yZHMnXSk6CiAgICAgICAgICAgIGZkID0gcmVjb3JkWzBdCiAgICAgICAgICAgIGlmIGZkIGlzIE5vbmUgb3IgKGZkcyBpcyBub3QgTm9uZSBhbmQgZmQgbm90IGluIGZkcyk6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBpZiByZWNvcmRbMV06CiAgICAgICAgICAgICAgICBpZiBmaXJzdF9lcnJvciBpcyBOb25lOgogICAgICAgICAgICAgICAgICAgIGZpcnN0X2Vycm9yID0gUnVudGltZUVycm9yKCJ1bmNlcnRhaW4gZGVzY3JpcHRvciByZXRhaW5lZCB3aXRob3V0IHJldHJ5IikKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGNsb3NlX293bmVkKGZkKQogICAgICAgICAgICBleGNlcHQgQmFzZUV4Y2VwdGlvbiBhcyBlcnJvcjoKICAgICAgICAgICAgICAgIGlmIGZpcnN0X2Vycm9yIGlzIE5vbmU6CiAgICAgICAgICAgICAgICAgICAgZmlyc3RfZXJyb3IgPSBlcnJvcgogICAgZXhjZXB0IEJhc2VFeGNlcHRpb24gYXMgZXJyb3I6CiAgICAgICAgaWYgZmlyc3RfZXJyb3IgaXMgTm9uZToKICAgICAgICAgICAgZmlyc3RfZXJyb3IgPSBlcnJvcgogICAgZmluYWxseToKICAgICAgICBpZiBwcmV2aW91cyBpcyBub3QgTm9uZToKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgc2lnbmFsLnB0aHJlYWRfc2lnbWFzayhzaWduYWwuU0lHX1NFVE1BU0ssIHByZXZpb3VzKQogICAgICAgICAgICBleGNlcHQgQmFzZUV4Y2VwdGlvbiBhcyBlcnJvcjoKICAgICAgICAgICAgICAgIGlmIGZpcnN0X2Vycm9yIGlzIE5vbmU6CiAgICAgICAgICAgICAgICAgICAgZmlyc3RfZXJyb3IgPSBlcnJvcgogICAgaWYgZmlyc3RfZXJyb3IgaXMgbm90IE5vbmU6CiAgICAgICAgY3VzdG9keV9lcnJvcigiaW5kZXBlbmRlbnQgY2xlYW51cCIsIGZpcnN0X2Vycm9yKQogICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcigiY2FwdHVyZSBjbGVhbnVwIGZhaWxlZDsgcmV0YWluZWQgY3VzdG9keSAiICsgcmVwcihjdXN0b2R5KCkpKSBmcm9tIGZpcnN0X2Vycm9yCgpkZWYgc2Nhbl9uYW1lcyhmZCwgbGltaXQpOgogICAgZ2xvYmFsIFNDQU5ORVIKICAgIGNoZWNrKCkKICAgIGRlbWFuZChub3QgQ0FQVFVSRV9DVVNUT0RZWydmYWlsZWQnXSBhbmQgU0NBTk5FUiBpcyBOb25lIGFuZAogICAgICAgICAgIHN1bShyWzBdIGlzIG5vdCBOb25lIGZvciByIGluIENBUFRVUkVfQ1VTVE9EWVsncmVjb3JkcyddKSA8IDI0LAogICAgICAgICAgICJvbmUgc2Nhbm5lciB3aXRoaW4gdGhlIG9yaWdpbmFsIGNvbWJpbmVkIGhhbmRsZSBib3VuZCIpCiAgICBlbnRyeSA9IHsiaXRlcmF0b3IiOk5vbmUsInVuY2VydGFpbkNsb3NlIjpGYWxzZX0KICAgIHRyeToKICAgICAgICBwcmV2aW91cyA9IHNpZ25hbC5wdGhyZWFkX3NpZ21hc2soc2lnbmFsLlNJR19CTE9DSywgT1dORURfU0lHTkFMUykKICAgICAgICB0cnk6CiAgICAgICAgICAgIFNDQU5ORVIgPSBlbnRyeQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBlbnRyeVsiaXRlcmF0b3IiXSA9IG9zLnNjYW5kaXIoZmQpCiAgICAgICAgICAgIGV4Y2VwdCBCYXNlRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgU0NBTk5FUiA9IE5vbmUKICAgICAgICAgICAgICAgIHJhaXNlCiAgICAgICAgZmluYWxseToKICAgICAgICAgICAgc2lnbmFsLnB0aHJlYWRfc2lnbWFzayhzaWduYWwuU0lHX1NFVE1BU0ssIHByZXZpb3VzKQogICAgZXhjZXB0IEJhc2VFeGNlcHRpb24gYXMgZXJyb3I6CiAgICAgICAgY3VzdG9keV9lcnJvcigic2Nhbm5lciBhY3F1aXNpdGlvbiIsIGVycm9yKQogICAgICAgIHJhaXNlCiAgICBmb3VuZCA9IFtdCiAgICB0cnk6CiAgICAgICAgZm9yIGl0ZW0gaW4gZW50cnlbIml0ZXJhdG9yIl06CiAgICAgICAgICAgIGNoZWNrKCkKICAgICAgICAgICAgZGVtYW5kKGxlbihmb3VuZCkgPCBsaW1pdCwgImZpeGVkIG5hbWUgYm91bmQgYmVmb3JlIGNvbGxlY3Rpb24iKQogICAgICAgICAgICBmb3VuZC5hcHBlbmQoaXRlbS5uYW1lKQogICAgZmluYWxseToKICAgICAgICBjbG9zZV9zY2FubmVyKCkKICAgIHJldHVybiBmb3VuZAoKZGVmIHJlbWVtYmVyX2RpcmVjdG9yeShwYXRoLCBtZXRhKToKICAgIGRlbWFuZChzdGF0LlNfSVNESVIoaW50KG1ldGFbMl0pKSwgIm5vbi1kaXJlY3RvcnkgYW5jZXN0b3IiKQogICAgZGVtYW5kKHBhdGggaW4gRVhQRUNURURfTkFNRVNQQUNFUywgIm91dHNpZGUgdGhlIGV4YWN0IGZpbml0ZSBuYW1lc3BhY2UgdW5pb24iKQogICAgb3duZXIgPSBtZXRhWzo1XQogICAgZXhwZWN0ZWQgPSBFWFBFQ1RFRF9OQU1FU1BBQ0VTW3BhdGhdCiAgICBpZiBleHBlY3RlZCBpcyBOb25lOgogICAgICAgIGRlbWFuZChwYXRoLnN0YXJ0c3dpdGgoU0RLX1JPT1QgKyAiLyIpIGFuZCBvd25lclswXSA9PSAiMjA0OSIgYW5kCiAgICAgICAgICAgICAgIG93bmVyWzI6XSA9PSBbIjE2ODMyIiwiMCIsIjAiXSwKICAgICAgICAgICAgICAgImZpcnN0IGN1cnJlbnQgcHJpdmF0ZSBTREsgZGVzY2VuZGFudCBvd25lciB1bmRlciB0aGUgcXVhbGlmaWVkIHJvb3QiKQogICAgZWxzZToKICAgICAgICBkZW1hbmQob3duZXIgPT0gZXhwZWN0ZWQsICJxdWFsaWZpZWQgbmFtZXNwYWNlIG93bmVyIG1pc21hdGNoOiAiICsgcGF0aCkKICAgIGlmIHBhdGggbm90IGluIE5BTUVTUEFDRVM6CiAgICAgICAgZGVtYW5kKGxlbihOQU1FU1BBQ0VTKSA8IE1BWF9OQU1FU1BBQ0VTLCAibmFtZXNwYWNlIGlkZW50aXR5IGNvdW50IGJvdW5kIikKICAgICAgICBOQU1FU1BBQ0VTW3BhdGhdID0gbGlzdChtZXRhKQogICAgZGVtYW5kKE5BTUVTUEFDRVNbcGF0aF0gPT0gbWV0YSwgImN1cnJlbnQgZnVsbDExIGFuY2VzdG9yIGNoYW5nZWQ6ICIgKyBwYXRoKQogICAgaWYgcGF0aCBpbiBBTkNIT1JTOgogICAgICAgIGRlbWFuZChvd25lciA9PSBBTkNIT1JTW3BhdGhdLCAiZml4ZWQgc291cmNlIHJvb3Qgb3duZXIgbWlzbWF0Y2g6ICIgKyBwYXRoKQogICAgICAgIGlmIHBhdGggbm90IGluIEFOQ0hPUl9NRVRBOgogICAgICAgICAgICBBTkNIT1JfTUVUQVtwYXRoXSA9IGxpc3QobWV0YSkKICAgICAgICBkZW1hbmQoQU5DSE9SX01FVEFbcGF0aF0gPT0gbWV0YSwgInNvdXJjZSByb290IGZ1bGwgbWV0YWRhdGEgY2hhbmdlZDogIiArIHBhdGgpCgpkZWYgZGlyZWN0b3J5X2ZsYWdzKCk6CiAgICByZXR1cm4gb3MuT19SRE9OTFkgfCBvcy5PX0RJUkVDVE9SWSB8IG9zLk9fTk9GT0xMT1cgfCBvcy5PX05PQVRJTUUgfCBvcy5PX0NMT0VYRUMKCmRlZiBwYXJlbnRfZmQocGF0aCk6CiAgICBkZW1hbmQocGF0aC5zdGFydHN3aXRoKCIvIikgYW5kICIvLyIgbm90IGluIHBhdGggYW5kCiAgICAgICAgICAgYWxsKHAgbm90IGluICgiIiwgIi4iLCAiLi4iKSBmb3IgcCBpbiBwYXRoLnNwbGl0KCIvIilbMTpdKSwKICAgICAgICAgICAibm9uY2Fub25pY2FsIGZpeGVkIHBhdGgiKQogICAgcGFydHMgPSBwYXRoLnNwbGl0KCIvIilbMTpdCiAgICBzY29wZSA9IFtyIGZvciByIGluIENBUFRVUkVfQ1VTVE9EWVsncmVjb3JkcyddIGlmIHJbMF0gaXMgTm9uZV0KICAgIHRyeToKICAgICAgICBmZCA9IG9wZW5fb3duZWQoIi8iLCBkaXJlY3RvcnlfZmxhZ3MoKSkKICAgICAgICByb290X21ldGEgPSBpZGVudGl0eShvcy5mc3RhdChmZCkpCiAgICAgICAgZGVtYW5kKHJvb3RfbWV0YSA9PSBpZGVudGl0eShvcy5zdGF0KCIvIiwgZm9sbG93X3N5bWxpbmtzPUZhbHNlKSksCiAgICAgICAgICAgICAgICJyb290IG9wZW4vbmFtZSBmdWxsMTEiKQogICAgICAgIHJlbWVtYmVyX2RpcmVjdG9yeSgiLyIsIHJvb3RfbWV0YSkKICAgICAgICBidWlsdCA9ICIiCiAgICAgICAgZm9yIG5hbWUgaW4gcGFydHNbOi0xXToKICAgICAgICAgICAgY2hlY2soKQogICAgICAgICAgICBiZWZvcmUgPSBpZGVudGl0eShvcy5zdGF0KG5hbWUsIGRpcl9mZD1mZCwgZm9sbG93X3N5bWxpbmtzPUZhbHNlKSkKICAgICAgICAgICAgZGVtYW5kKHN0YXQuU19JU0RJUihpbnQoYmVmb3JlWzJdKSksICJzeW1saW5rL25vbi1kaXJlY3RvcnkgYW5jZXN0b3IiKQogICAgICAgICAgICBueHQgPSBvcGVuX293bmVkKG5hbWUsIGRpcmVjdG9yeV9mbGFncygpLCBmZCkKICAgICAgICAgICAgZGVtYW5kKGlkZW50aXR5KG9zLmZzdGF0KG54dCkpID09IGJlZm9yZSA9PQogICAgICAgICAgICAgICAgICAgaWRlbnRpdHkob3Muc3RhdChuYW1lLCBkaXJfZmQ9ZmQsIGZvbGxvd19zeW1saW5rcz1GYWxzZSkpLAogICAgICAgICAgICAgICAgICAgImFuY2VzdG9yIGJlZm9yZS9vcGVuL25hbWUgZnVsbDExIikKICAgICAgICAgICAgYnVpbHQgKz0gIi8iICsgbmFtZQogICAgICAgICAgICByZW1lbWJlcl9kaXJlY3RvcnkoYnVpbHQsIGJlZm9yZSkKICAgICAgICAgICAgY2xvc2Vfb3duZWQoZmQpCiAgICAgICAgICAgIGZkID0gbnh0CiAgICAgICAgcmV0dXJuIGZkLCBwYXJ0c1stMV0KICAgIGV4Y2VwdCBCYXNlRXhjZXB0aW9uOgogICAgICAgIGNsZWFudXBfb3duZWQodHVwbGUoclswXSBmb3IgciBpbiBzY29wZSBpZiByWzBdIGlzIG5vdCBOb25lKSkKICAgICAgICByYWlzZQoKZGVmIHJvb3Rfb3V0cHV0X2d1YXJkKHJlc2VydmU9MCk6CiAgICBnbG9iYWwgT1VUUFVUX0xBU1RfR1VBUkQKICAgIHN0ID0gb3Muc3RhdHZmcygiLyIpCiAgICBmcmVlID0gc3QuZl9iYXZhaWwgKiBzdC5mX2Zyc2l6ZQogICAgZGVtYW5kKGZyZWUgPj0gUk9PVF9MSVZFX0ZMT09SICsgcmVzZXJ2ZSwKICAgICAgICAgICAiUk9PVCBsaXZlIGZsb29yIG9yIGV4YWN0IHJlbWFpbmluZy1vdXRwdXQgcmVzZXJ2YXRpb24iKQogICAgT1VUUFVUX0xBU1RfR1VBUkQgPSB0aW1lLm1vbm90b25pYygpCiAgICByZXR1cm4gZnJlZQoKZGVmIG91dHB1dF9wYXJlbnQoKToKICAgIHNjb3BlID0gW3IgZm9yIHIgaW4gQ0FQVFVSRV9DVVNUT0RZWydyZWNvcmRzJ10gaWYgclswXSBpcyBOb25lXQogICAgdHJ5OgogICAgICAgIGZkID0gb3Blbl9vd25lZCgiLyIsIGRpcmVjdG9yeV9mbGFncygpKQogICAgICAgIGJ1aWx0ID0gIi8iCiAgICAgICAgbWV0YSA9IGlkZW50aXR5KG9zLmZzdGF0KGZkKSkKICAgICAgICBkZW1hbmQobWV0YSA9PSBpZGVudGl0eShvcy5zdGF0KCIvIixmb2xsb3dfc3ltbGlua3M9RmFsc2UpKSwgIm91dHB1dCByb290IG9wZW4vbmFtZSBmdWxsMTEiKQogICAgICAgIG93bmVyID0gbWV0YVs6NV0KICAgICAgICBpZiBidWlsdCBub3QgaW4gT1VUUFVUX0FOQ0VTVE9SUzoKICAgICAgICAgICAgT1VUUFVUX0FOQ0VTVE9SU1tidWlsdF0gPSBvd25lcgogICAgICAgIGRlbWFuZChPVVRQVVRfQU5DRVNUT1JTW2J1aWx0XSA9PSBvd25lciwgIm91dHB1dCBhbmNlc3RvciBvd25lciBjaGFuZ2VkIikKICAgICAgICBmb3IgbmFtZSBpbiAoInZhciIsImxpYiIpOgogICAgICAgICAgICBjaGVjaygpCiAgICAgICAgICAgIGJlZm9yZSA9IGlkZW50aXR5KG9zLnN0YXQobmFtZSxkaXJfZmQ9ZmQsZm9sbG93X3N5bWxpbmtzPUZhbHNlKSkKICAgICAgICAgICAgZGVtYW5kKHN0YXQuU19JU0RJUihpbnQoYmVmb3JlWzJdKSksICJvdXRwdXQgYW5jZXN0b3IgaXMgbm90IGEgZGlyZWN0b3J5IikKICAgICAgICAgICAgbnh0ID0gb3Blbl9vd25lZChuYW1lLGRpcmVjdG9yeV9mbGFncygpLGZkKQogICAgICAgICAgICBkZW1hbmQoaWRlbnRpdHkob3MuZnN0YXQobnh0KSkgPT0gYmVmb3JlID09CiAgICAgICAgICAgICAgICAgICBpZGVudGl0eShvcy5zdGF0KG5hbWUsZGlyX2ZkPWZkLGZvbGxvd19zeW1saW5rcz1GYWxzZSkpLAogICAgICAgICAgICAgICAgICAgIm91dHB1dCBhbmNlc3RvciBiZWZvcmUvb3Blbi9uYW1lIGZ1bGwxMSIpCiAgICAgICAgICAgIGJ1aWx0ID0gIi8iICsgbmFtZSBpZiBidWlsdCA9PSAiLyIgZWxzZSBidWlsdCArICIvIiArIG5hbWUKICAgICAgICAgICAgb3duZXIgPSBiZWZvcmVbOjVdCiAgICAgICAgICAgIGlmIGJ1aWx0IG5vdCBpbiBPVVRQVVRfQU5DRVNUT1JTOgogICAgICAgICAgICAgICAgT1VUUFVUX0FOQ0VTVE9SU1tidWlsdF0gPSBvd25lcgogICAgICAgICAgICBkZW1hbmQoT1VUUFVUX0FOQ0VTVE9SU1tidWlsdF0gPT0gb3duZXIsICJvdXRwdXQgYW5jZXN0b3Igb3duZXIgY2hhbmdlZCIpCiAgICAgICAgICAgIGNsb3NlX293bmVkKGZkKQogICAgICAgICAgICBmZCA9IG54dAogICAgICAgIGRlbWFuZChpZGVudGl0eShvcy5mc3RhdChmZCkpWzo1XSA9PSBPVVRQVVRfUEFSRU5UX09XTkVSLAogICAgICAgICAgICAgICAiZml4ZWQgL3Zhci9saWIgcGFyZW50IG93bmVyIG1pc21hdGNoIikKICAgICAgICByZXR1cm4gZmQKICAgIGV4Y2VwdCBCYXNlRXhjZXB0aW9uOgogICAgICAgIGNsZWFudXBfb3duZWQodHVwbGUoclswXSBmb3IgciBpbiBzY29wZSBpZiByWzBdIGlzIG5vdCBOb25lKSkKICAgICAgICByYWlzZQoKZGVmIG91dHB1dF9hYnNlbnQocGFyZW50KToKICAgIHRyeToKICAgICAgICBvcy5zdGF0KE9VVFBVVF9OQU1FLCBkaXJfZmQ9cGFyZW50LCBmb2xsb3dfc3ltbGlua3M9RmFsc2UpCiAgICBleGNlcHQgRmlsZU5vdEZvdW5kRXJyb3I6CiAgICAgICAgcmV0dXJuCiAgICByYWlzZSBSdW50aW1lRXJyb3IoImV4Y2x1c2l2ZSBjYXB0dXJlIHJvb3QgYWxyZWFkeSBleGlzdHMiKQoKZGVmIG91dHB1dF9wcmVmbGlnaHQoKToKICAgIGdsb2JhbCBPVVRQVVRfQURNSVRURUQsIE9VVFBVVF9ST09UX09XTkVSLCBPVVRQVVRfUk9PVF9CRUZPUkVfQ09OVEVOVAogICAgcGFyZW50ID0gb3V0cHV0X3BhcmVudCgpCiAgICBkaXJlY3RvcnkgPSBOb25lCiAgICB0cnk6CiAgICAgICAgb3V0cHV0X2Fic2VudChwYXJlbnQpCiAgICAgICAgYmVmb3JlID0gaWRlbnRpdHkob3MuZnN0YXQocGFyZW50KSkKICAgICAgICBmcmVlID0gcm9vdF9vdXRwdXRfZ3VhcmQoT1VUUFVUX1JFU0VSVkUpCiAgICAgICAgT1VUUFVUX0NSRUFUSU9OX0FUVEVNUFRTLmFwcGVuZChPVVRQVVRfUk9PVCkKICAgICAgICBwcmV2aW91cyA9IHNpZ25hbC5wdGhyZWFkX3NpZ21hc2soc2lnbmFsLlNJR19CTE9DSyxPV05FRF9TSUdOQUxTKQogICAgICAgIHRyeToKICAgICAgICAgICAgb3MubWtkaXIoT1VUUFVUX05BTUUsMG83MDAsZGlyX2ZkPXBhcmVudCkKICAgICAgICAgICAgT1VUUFVUX0NSRUFURUQuYXBwZW5kKE9VVFBVVF9ST09UKQogICAgICAgICAgICBjcmVhdGVkX2JlZm9yZSA9IGlkZW50aXR5KG9zLnN0YXQoT1VUUFVUX05BTUUsZGlyX2ZkPXBhcmVudCxmb2xsb3dfc3ltbGlua3M9RmFsc2UpKQogICAgICAgICAgICBkZW1hbmQoY3JlYXRlZF9iZWZvcmVbMF0gPT0gIjIwNDkiIGFuZCBzdGF0LlNfSVNESVIoaW50KGNyZWF0ZWRfYmVmb3JlWzJdKSkgYW5kCiAgICAgICAgICAgICAgICAgICBjcmVhdGVkX2JlZm9yZVszOjZdID09IFsiMCIsIjAiLCIyIl0sCiAgICAgICAgICAgICAgICAgICAibmV3IG5hbWVkIGRpcmVjdG9yeSBvd25lci90eXBlIGJlZm9yZSBhbnkgbm9ybWFsaXphdGlvbiIpCiAgICAgICAgZmluYWxseToKICAgICAgICAgICAgc2lnbmFsLnB0aHJlYWRfc2lnbWFzayhzaWduYWwuU0lHX1NFVE1BU0sscHJldmlvdXMpCiAgICAgICAgZGlyZWN0b3J5ID0gb3Blbl9vd25lZChPVVRQVVRfTkFNRSxkaXJlY3RvcnlfZmxhZ3MoKSxwYXJlbnQpCiAgICAgICAgZGVtYW5kKGlkZW50aXR5KG9zLmZzdGF0KGRpcmVjdG9yeSkpID09IGNyZWF0ZWRfYmVmb3JlID09CiAgICAgICAgICAgICAgIGlkZW50aXR5KG9zLnN0YXQoT1VUUFVUX05BTUUsZGlyX2ZkPXBhcmVudCxmb2xsb3dfc3ltbGlua3M9RmFsc2UpKSwKICAgICAgICAgICAgICAgIm5ldyBkaXJlY3RvcnkgYmVmb3JlL29wZW4vbmFtZSBmdWxsMTEgYmVmb3JlIG5vcm1hbGl6YXRpb24iKQogICAgICAgIG9zLmZjaG93bihkaXJlY3RvcnksMCwwKQogICAgICAgIG9zLmZjaG1vZChkaXJlY3RvcnksMG83MDApCiAgICAgICAgcm9vdF9tZXRhID0gaWRlbnRpdHkob3MuZnN0YXQoZGlyZWN0b3J5KSkKICAgICAgICBkZW1hbmQocm9vdF9tZXRhWzoyXSA9PSBjcmVhdGVkX2JlZm9yZVs6Ml0gYW5kIHJvb3RfbWV0YSA9PQogICAgICAgICAgICAgICBpZGVudGl0eShvcy5zdGF0KE9VVFBVVF9OQU1FLGRpcl9mZD1wYXJlbnQsZm9sbG93X3N5bWxpbmtzPUZhbHNlKSksCiAgICAgICAgICAgICAgICJzYW1lIGNyZWF0ZWQgaW5vZGUgYW5kIGZ1bGwgbmFtZWQgaWRlbnRpdHkgYWZ0ZXIgbm9ybWFsaXphdGlvbiIpCiAgICAgICAgZGVtYW5kKHJvb3RfbWV0YVswXSA9PSAiMjA0OSIgYW5kIHJvb3RfbWV0YVsyXSA9PSBzdHIoc3RhdC5TX0lGRElSIHwgMG83MDApIGFuZAogICAgICAgICAgICAgICByb290X21ldGFbMzo2XSA9PSBbIjAiLCIwIiwiMiJdLCAibmV3IHByaXZhdGUgZW1wdHkgY2FwdHVyZSBkaXJlY3RvcnkiKQogICAgICAgIGRlbWFuZChzY2FuX25hbWVzKGRpcmVjdG9yeSwwKSA9PSBbXSwgImV4Y2x1c2l2ZSBvdXRwdXQgZGlyZWN0b3J5IGlzIGVtcHR5IikKICAgICAgICBkZW1hbmQocm9vdF9tZXRhID09IGlkZW50aXR5KG9zLmZzdGF0KGRpcmVjdG9yeSkpID09CiAgICAgICAgICAgICAgIGlkZW50aXR5KG9zLnN0YXQoT1VUUFVUX05BTUUsZGlyX2ZkPXBhcmVudCxmb2xsb3dfc3ltbGlua3M9RmFsc2UpKSwKICAgICAgICAgICAgICAgImVtcHR5IGNhcHR1cmUgZGlyZWN0b3J5IGJlZm9yZS9vcGVuL25hbWUgZnVsbDExIikKICAgICAgICBPVVRQVVRfUk9PVF9PV05FUiA9IHJvb3RfbWV0YVs6NV0KICAgICAgICBPVVRQVVRfUk9PVF9CRUZPUkVfQ09OVEVOVCA9IGxpc3Qocm9vdF9tZXRhKQogICAgICAgIGNoYXJnZWQgPSBtYXgoaW50KHJvb3RfbWV0YVs2XSksaW50KHJvb3RfbWV0YVs3XSkgKiA1MTIpCiAgICAgICAgZGVtYW5kKGNoYXJnZWQgPD0gT1VUUFVUX1JFU0VSVkUsICJpbml0aWFsIG93bmVkIGRpcmVjdG9yeSB3aXRoaW44TWlCIikKICAgICAgICBvcy5mc3luYyhkaXJlY3RvcnkpCiAgICAgICAgb3MuZnN5bmMocGFyZW50KQogICAgICAgIGFmdGVyID0gaWRlbnRpdHkob3MuZnN0YXQocGFyZW50KSkKICAgICAgICBkZW1hbmQoYWZ0ZXJbOjVdID09IE9VVFBVVF9QQVJFTlRfT1dORVIsICJvdXRwdXQgcGFyZW50IG93bmVyIHN1cnZpdmVzIGNyZWF0aW9uIikKICAgICAgICByb290X291dHB1dF9ndWFyZCgpCiAgICAgICAgT1VUUFVUX0FETUlUVEVEID0gVHJ1ZQogICAgICAgIHJldHVybiB7InBhdGgiOk9VVFBVVF9ST09ULCJwYXJlbnRNZXRhZGF0YTExQmVmb3JlQ3JlYXRpb24iOmJlZm9yZSwKICAgICAgICAgICAgICAgICJwYXJlbnRNZXRhZGF0YTExQXRTb3VyY2VFcG9jaCI6YWZ0ZXIsInBhcmVudE93bmVyNSI6T1VUUFVUX1BBUkVOVF9PV05FUiwKICAgICAgICAgICAgICAgICJjcmVhdGVkRGlyZWN0b3J5TWV0YWRhdGExMUJlZm9yZU5vcm1hbGl6YXRpb24iOmNyZWF0ZWRfYmVmb3JlLAogICAgICAgICAgICAgICAgImluaXRpYWxEaXJlY3RvcnlNZXRhZGF0YTExIjpyb290X21ldGEsImluaXRpYWxPd25lZEFsbG9jYXRlZEJ5dGVzIjpjaGFyZ2VkLAogICAgICAgICAgICAgICAgImluaXRpYWxSb290RnJlZUJ5dGVzIjpmcmVlLCJpbml0aWFsUmVxdWlyZWRGcmVlQnl0ZXMiOlJPT1RfTElWRV9GTE9PUiArIE9VVFBVVF9SRVNFUlZFLAogICAgICAgICAgICAgICAgImFic2VudEJlZm9yZVNvdXJjZVBheWxvYWQiOlRydWUsImNyZWF0ZWQiOlRydWUsCiAgICAgICAgICAgICAgICAiY3JlYXRlZEJlZm9yZVNvdXJjZU5hbWVzcGFjZUJhc2VsaW5lcyI6VHJ1ZSwKICAgICAgICAgICAgICAgICJmc3luY0VtcHR5RGlyZWN0b3J5QW5kUGFyZW50QmVmb3JlU291cmNlRXBvY2giOlRydWV9CiAgICBmaW5hbGx5OgogICAgICAgIGNsZWFudXBfb3duZWQoKGRpcmVjdG9yeSxwYXJlbnQpKQoKZGVmIG93bmVkX291dHB1dF9zdGF0ZShkaXJlY3RvcnkpOgogICAgY2hlY2soKQogICAgcm9vdF9tZXRhID0gaWRlbnRpdHkob3MuZnN0YXQoZGlyZWN0b3J5KSkKICAgIGRlbWFuZChyb290X21ldGFbOjVdID09IE9VVFBVVF9ST09UX09XTkVSIGFuZCByb290X21ldGFbNV0gPT0gIjIiLAogICAgICAgICAgICJjYXB0dXJlIHJvb3Qgb3duZXIvbGluayBjb3VudCIpCiAgICBuYW1lcyA9IHNjYW5fbmFtZXMoZGlyZWN0b3J5LDEpCiAgICBkZW1hbmQobmFtZXMgPT0gW09VVFBVVF9GSUxFXSwgImNsb3NlZCBvd25lZCBvdXRwdXQgbmFtZXMiKQogICAgZmlsZV9tZXRhID0gaWRlbnRpdHkob3Muc3RhdChPVVRQVVRfRklMRSxkaXJfZmQ9ZGlyZWN0b3J5LGZvbGxvd19zeW1saW5rcz1GYWxzZSkpCiAgICBkZW1hbmQoc3RhdC5TX0lTUkVHKGludChmaWxlX21ldGFbMl0pKSBhbmQgZmlsZV9tZXRhWzBdID09ICIyMDQ5IiBhbmQKICAgICAgICAgICBmaWxlX21ldGFbMl0gPT0gc3RyKHN0YXQuU19JRlJFRyB8IDBvNjAwKSBhbmQKICAgICAgICAgICBmaWxlX21ldGFbMzo2XSA9PSBbIjAiLCIwIiwiMSJdLCAiY2FwdHVyZSBmaWxlIG1vZGUvb3duZXIvdHlwZSIpCiAgICBjaGFyZ2VkID0gbWF4KGludChyb290X21ldGFbNl0pLGludChyb290X21ldGFbN10pICogNTEyKSArIFwKICAgICAgICAgICAgICBtYXgoaW50KGZpbGVfbWV0YVs2XSksaW50KGZpbGVfbWV0YVs3XSkgKiA1MTIpCiAgICBkZW1hbmQoY2hhcmdlZCA8PSBPVVRQVVRfUkVTRVJWRSwgIjgtTWlCIHRvdGFsIG93bmVkIG91dHB1dCBhbGxvY2F0aW9uIikKICAgIHJldHVybiByb290X21ldGEsZmlsZV9tZXRhLGNoYXJnZWQKCmRlZiBwZXJzaXN0X2NhcHR1cmUocmVzdWx0KToKICAgIGNoZWNrKCkKICAgIHJhdyA9IGNhbm9uaWNhbChyZXN1bHQpCiAgICBkZW1hbmQobGVuKHJhdykgPD0gTUFYX1JBVywgImNvbXBsZXRlIHJhdyByZXN1bHQgZXhjZWVkczRNaUIiKQogICAgemlwcGVkID0gZ3ppcC5jb21wcmVzcyhyYXcsIGNvbXByZXNzbGV2ZWw9OSwgbXRpbWU9MCkKICAgIGRlbWFuZChsZW4oemlwcGVkKSA8PSBNQVhfR1pJUCwgImNvbXBsZXRlIGd6aXAgZXhjZWVkczRNaUIiKQogICAgZ3ppcF9oYXNoID0gaGFzaGxpYi5zaGEyNTYoemlwcGVkKS5oZXhkaWdlc3QoKQogICAgcmF3X2hhc2ggPSBoYXNobGliLnNoYTI1NihyYXcpLmhleGRpZ2VzdCgpCiAgICByZXNlcnZlID0gKChsZW4oemlwcGVkKSArIDQwOTUpIC8vIDQwOTYpICogNDA5NiArIDY1NTM2CiAgICBkZW1hbmQocmVzZXJ2ZSA8PSBPVVRQVVRfUkVTRVJWRSwgImJvdW5kZWQgc3RhZ2luZyByZXNlcnZhdGlvbiIpCiAgICByb290X291dHB1dF9ndWFyZChyZXNlcnZlKQogICAgcGFyZW50ID0gb3V0cHV0X3BhcmVudCgpCiAgICBkaXJlY3RvcnkgPSBOb25lCiAgICB3cml0ZXIgPSBOb25lCiAgICByZWFkZXIgPSBOb25lCiAgICB0cnk6CiAgICAgICAgZGVtYW5kKE9VVFBVVF9BRE1JVFRFRCBhbmQgT1VUUFVUX1JPT1RfQkVGT1JFX0NPTlRFTlQgaXMgbm90IE5vbmUsCiAgICAgICAgICAgICAgICJleGNsdXNpdmUgb3V0cHV0IGRpcmVjdG9yeSB3YXMgY3JlYXRlZCBiZWZvcmUgdGhlIHNvdXJjZSBlcG9jaCIpCiAgICAgICAgZGlyZWN0b3J5ID0gb3Blbl9vd25lZChPVVRQVVRfTkFNRSwgZGlyZWN0b3J5X2ZsYWdzKCksIHBhcmVudCkKICAgICAgICBkZW1hbmQoaWRlbnRpdHkob3MuZnN0YXQoZGlyZWN0b3J5KSkgPT0gT1VUUFVUX1JPT1RfQkVGT1JFX0NPTlRFTlQgPT0KICAgICAgICAgICAgICAgaWRlbnRpdHkob3Muc3RhdChPVVRQVVRfTkFNRSxkaXJfZmQ9cGFyZW50LGZvbGxvd19zeW1saW5rcz1GYWxzZSkpLAogICAgICAgICAgICAgICAic2FtZSBlbXB0eSBvdXRwdXQgZGlyZWN0b3J5IGF0IHBlcnNpc3RlbmNlIikKICAgICAgICBkZW1hbmQoc2Nhbl9uYW1lcyhkaXJlY3RvcnksMCkgPT0gW10sICJubyBvdXRwdXQgY29udGVudCBiZWZvcmUgZXhjbHVzaXZlIGNyZWF0aW9uIikKICAgICAgICBPVVRQVVRfQ1JFQVRJT05fQVRURU1QVFMuYXBwZW5kKE9VVFBVVF9ST09UICsgIi8iICsgT1VUUFVUX0ZJTEUpCiAgICAgICAgcHJldmlvdXMgPSBzaWduYWwucHRocmVhZF9zaWdtYXNrKHNpZ25hbC5TSUdfQkxPQ0ssT1dORURfU0lHTkFMUykKICAgICAgICB0cnk6CiAgICAgICAgICAgIHdyaXRlciA9IG9wZW5fb3duZWQoT1VUUFVUX0ZJTEUsIG9zLk9fV1JPTkxZIHwgb3MuT19DUkVBVCB8IG9zLk9fRVhDTCB8CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgb3MuT19OT0ZPTExPVyB8IG9zLk9fTk9BVElNRSB8IG9zLk9fQ0xPRVhFQywKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBkaXJlY3RvcnksIDBvNjAwKQogICAgICAgICAgICBPVVRQVVRfQ1JFQVRFRC5hcHBlbmQoT1VUUFVUX1JPT1QgKyAiLyIgKyBPVVRQVVRfRklMRSkKICAgICAgICBmaW5hbGx5OgogICAgICAgICAgICBzaWduYWwucHRocmVhZF9zaWdtYXNrKHNpZ25hbC5TSUdfU0VUTUFTSyxwcmV2aW91cykKICAgICAgICBvcy5mY2hvd24od3JpdGVyLCAwLCAwKQogICAgICAgIG9zLmZjaG1vZCh3cml0ZXIsIDBvNjAwKQogICAgICAgIG9mZnNldCA9IDAKICAgICAgICB3aGlsZSBvZmZzZXQgPCBsZW4oemlwcGVkKToKICAgICAgICAgICAgY2hlY2soKQogICAgICAgICAgICByZW1haW5pbmcgPSBsZW4oemlwcGVkKSAtIG9mZnNldAogICAgICAgICAgICByb290X291dHB1dF9ndWFyZCgoKHJlbWFpbmluZyArIDQwOTUpIC8vIDQwOTYpICogNDA5NikKICAgICAgICAgICAgd3JpdHRlbiA9IG9zLndyaXRlKHdyaXRlciwgemlwcGVkW29mZnNldDpvZmZzZXQgKyA2NTUzNl0pCiAgICAgICAgICAgIGRlbWFuZCh3cml0dGVuID4gMCwgInNob3J0IGd6aXAgd3JpdGUiKQogICAgICAgICAgICBvZmZzZXQgKz0gd3JpdHRlbgogICAgICAgIG9zLmZzeW5jKHdyaXRlcikKICAgICAgICB3cml0dGVuX21ldGEgPSBpZGVudGl0eShvcy5mc3RhdCh3cml0ZXIpKQogICAgICAgIGRlbWFuZChpbnQod3JpdHRlbl9tZXRhWzZdKSA9PSBsZW4oemlwcGVkKSwgImNvbXBsZXRlIGd6aXAgZmlsZSBsZW5ndGgiKQogICAgICAgIGNsb3NlX293bmVkKHdyaXRlcikKICAgICAgICB3cml0ZXIgPSBOb25lCiAgICAgICAgb3MuZnN5bmMoZGlyZWN0b3J5KQogICAgICAgIG9zLmZzeW5jKHBhcmVudCkKICAgICAgICByZWFkZXIgPSBvcGVuX293bmVkKE9VVFBVVF9GSUxFLCBvcy5PX1JET05MWSB8IG9zLk9fTk9GT0xMT1cgfAogICAgICAgICAgICAgICAgICAgICAgICAgICAgb3MuT19OT0FUSU1FIHwgb3MuT19DTE9FWEVDLCBkaXJlY3RvcnkpCiAgICAgICAgZGVtYW5kKGlkZW50aXR5KG9zLmZzdGF0KHJlYWRlcikpID09IHdyaXR0ZW5fbWV0YSwgImd6aXAgYmVmb3JlL29wZW4gZnVsbDExIikKICAgICAgICBoID0gaGFzaGxpYi5zaGEyNTYoKQogICAgICAgIHNlZW4gPSAwCiAgICAgICAgd2hpbGUgVHJ1ZToKICAgICAgICAgICAgY2hlY2soKQogICAgICAgICAgICBkYXRhID0gb3MucmVhZChyZWFkZXIsIG1pbig2NTUzNiwgbGVuKHppcHBlZCkgLSBzZWVuICsgMSkpCiAgICAgICAgICAgIGlmIG5vdCBkYXRhOgogICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgc2VlbiArPSBsZW4oZGF0YSkKICAgICAgICAgICAgZGVtYW5kKHNlZW4gPD0gbGVuKHppcHBlZCksICJnemlwIHJlYWRiYWNrIGdyZXciKQogICAgICAgICAgICBoLnVwZGF0ZShkYXRhKQogICAgICAgIGRlbWFuZChzZWVuID09IGxlbih6aXBwZWQpIGFuZCBoLmhleGRpZ2VzdCgpID09IGd6aXBfaGFzaCwKICAgICAgICAgICAgICAgIndob2xlIGd6aXAgTk9BVElNRSByZWFkYmFjayIpCiAgICAgICAgZGVtYW5kKGlkZW50aXR5KG9zLmZzdGF0KHJlYWRlcikpID09IHdyaXR0ZW5fbWV0YSwgImd6aXAgYWZ0ZXItcmVhZCBmdWxsMTEiKQogICAgICAgIGNsb3NlX293bmVkKHJlYWRlcikKICAgICAgICByZWFkZXIgPSBOb25lCiAgICAgICAgcm9vdF9tZXRhLCBmaWxlX21ldGEsIGNoYXJnZWQgPSBvd25lZF9vdXRwdXRfc3RhdGUoZGlyZWN0b3J5KQogICAgICAgIGRlbWFuZChmaWxlX21ldGEgPT0gd3JpdHRlbl9tZXRhLCAiZ3ppcCBwYXRoL3JlYWRiYWNrIGZ1bGwxMSIpCiAgICAgICAgcm9vdF9vdXRwdXRfZ3VhcmQoKQogICAgICAgIHJldHVybiB7InBhdGgiOk9VVFBVVF9ST09UICsgIi8iICsgT1VUUFVUX0ZJTEUsImJ5dGVzIjpsZW4oemlwcGVkKSwKICAgICAgICAgICAgICAgICJzaGEyNTYiOmd6aXBfaGFzaCwibWV0YWRhdGExMSI6ZmlsZV9tZXRhLCJyYXdCeXRlcyI6bGVuKHJhdyksCiAgICAgICAgICAgICAgICAicmF3U0hBMjU2IjpyYXdfaGFzaCwiY29kZWMiOiJnemlwIiwKICAgICAgICAgICAgICAgICJkaXJlY3RvcnlNZXRhZGF0YTExIjpyb290X21ldGEsInJvb3RPd25lcjUiOk9VVFBVVF9ST09UX09XTkVSLAogICAgICAgICAgICAgICAgIm93bmVkQWxsb2NhdGVkQnl0ZXMiOmNoYXJnZWQsInJlYWRiYWNrQnl0ZXMiOnNlZW4sCiAgICAgICAgICAgICAgICAiZnN5bmNGaWxlRGlyZWN0b3J5QW5kUGFyZW50IjpUcnVlLAogICAgICAgICAgICAgICAgIndob2xlTk9BVElNRVJlYWRiYWNrQW5kTWV0YWRhdGFFcXVhbCI6VHJ1ZX0KICAgIGZpbmFsbHk6CiAgICAgICAgY2xlYW51cF9vd25lZCgocmVhZGVyLHdyaXRlcixkaXJlY3RvcnkscGFyZW50KSkKCmRlZiBmaW5hbF9jYXB0dXJlKGNhcHR1cmUpOgogICAgcGFyZW50ID0gb3V0cHV0X3BhcmVudCgpCiAgICBkaXJlY3RvcnkgPSBOb25lCiAgICBmZCA9IE5vbmUKICAgIHRyeToKICAgICAgICBkaXJlY3RvcnkgPSBvcGVuX293bmVkKE9VVFBVVF9OQU1FLCBkaXJlY3RvcnlfZmxhZ3MoKSwgcGFyZW50KQogICAgICAgIHJvb3RfbWV0YSwgZmlsZV9tZXRhLCBjaGFyZ2VkID0gb3duZWRfb3V0cHV0X3N0YXRlKGRpcmVjdG9yeSkKICAgICAgICBkZW1hbmQocm9vdF9tZXRhID09IGNhcHR1cmVbImRpcmVjdG9yeU1ldGFkYXRhMTEiXSBhbmQKICAgICAgICAgICAgICAgZmlsZV9tZXRhID09IGNhcHR1cmVbIm1ldGFkYXRhMTEiXSBhbmQKICAgICAgICAgICAgICAgY2hhcmdlZCA9PSBjYXB0dXJlWyJvd25lZEFsbG9jYXRlZEJ5dGVzIl0sICJmaW5hbCBvd25lZCBjYXB0dXJlIGZ1bGwgbWV0YWRhdGEiKQogICAgICAgIGZkID0gb3Blbl9vd25lZChPVVRQVVRfRklMRSwgb3MuT19SRE9OTFkgfCBvcy5PX05PRk9MTE9XIHwKICAgICAgICAgICAgICAgICAgICAgICAgb3MuT19OT0FUSU1FIHwgb3MuT19DTE9FWEVDLCBkaXJlY3RvcnkpCiAgICAgICAgZGVtYW5kKGlkZW50aXR5KG9zLmZzdGF0KGZkKSkgPT0gY2FwdHVyZVsibWV0YWRhdGExMSJdLAogICAgICAgICAgICAgICAiZmluYWwgY2FwdHVyZSBkZXNjcmlwdG9yIGlkZW50aXR5IikKICAgICAgICByb290X291dHB1dF9ndWFyZCgpCiAgICBmaW5hbGx5OgogICAgICAgIGNsZWFudXBfb3duZWQoKGZkLGRpcmVjdG9yeSxwYXJlbnQpKQoK\"}]}\n",
+        "occurrences": 1
+      }
+    ],
+    "forwardExact": true,
+    "reverseExact": true,
+    "templateCoverage": [
+      {
+        "role": "head_working",
+        "offset": 0,
+        "bytes": 8175,
+        "sha256": "907938384e7a8ab8643a45937b47471e50f1eed9fe9594607ad40395a19f9812"
+      },
+      {
+        "role": "single-LF separator",
+        "offset": 8175,
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "role": "loader_working",
+        "offset": 8176,
+        "bytes": 5849,
+        "sha256": "5ad3d6e857a9994ae93fda522ca75d84b784d7a0df898967432e54922d5453c9"
+      },
+      {
+        "role": "single-LF separator",
+        "offset": 14025,
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "role": "fixture_signal",
+        "offset": 14026,
+        "bytes": 3333,
+        "sha256": "6d5c1d8c2603423211b3d59d6cc4c29e62434906c7426faef696151861db139e"
+      },
+      {
+        "role": "single-LF separator",
+        "offset": 17359,
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "role": "fixture_kernel",
+        "offset": 17360,
+        "bytes": 11536,
+        "sha256": "01739c382af3dbda922913b306c6eb8fc3445316aa689d74eb9eca62d4e7a5aa"
+      },
+      {
+        "role": "single-LF separator",
+        "offset": 28896,
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "role": "cases_working",
+        "offset": 28897,
+        "bytes": 19201,
+        "sha256": "5c32ea8b0a4d4cbc11a962541161c30184969bc2bdb1a073549b7db1abcc888f"
+      },
+      {
+        "role": "single-LF separator",
+        "offset": 48098,
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "role": "perform_working",
+        "offset": 48099,
+        "bytes": 5986,
+        "sha256": "4e278a56004216e6200e4bc993633c6c74203d074274cc7cecc21547daf40c0e"
+      },
+      {
+        "role": "single-LF separator",
+        "offset": 54085,
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "role": "tail_working",
+        "offset": 54086,
+        "bytes": 2188,
+        "sha256": "5ac66cbcf03f52dc074efe9e3e2b5d6becd4cbc3da2be8b992257e4b114ac7ac"
+      }
+    ],
+    "canonicalBase64WholeCollection": true
+  },
+  "donor": {
+    "template": {
+      "gitBlob": "838a962a9a0f91f470b41038f6adf2fb795c7005",
+      "bytes": 36596,
+      "sha256": "9364cfc27913d502d09b5d4c5bb8dabcc88a3882f1ccc6f87aefd791cf89b427"
+    },
+    "unchangedCompleteFunctions": [
+      {
+        "name": "need",
+        "donorOffset": 734,
+        "currentOffset": 742,
+        "bytes": 110,
+        "sha256": "b297724f09ec47b8e7d0871e42dcf197263bedb4af0b2c2d2cbe10937bc3c187"
+      },
+      {
+        "name": "checkpoint",
+        "donorOffset": 845,
+        "currentOffset": 853,
+        "bytes": 89,
+        "sha256": "0c184b1a33d2e8c2f627625e0c020cabaea74d4d9980d4207a1e3e310a068c3d"
+      },
+      {
+        "name": "deadline_signal",
+        "donorOffset": 935,
+        "currentOffset": 943,
+        "bytes": 117,
+        "sha256": "1e1e9dfb87ad74c0c27bc914d73fdf9206c507798624a284685518fd7f85a3f4"
+      },
+      {
+        "name": "reject_constant",
+        "donorOffset": 1053,
+        "currentOffset": 1061,
+        "bytes": 109,
+        "sha256": "1042199c2cbfb8e757bf897da3cbb7c03c3688b82d57a0b50623619e00a63ee3"
+      },
+      {
+        "name": "canonical",
+        "donorOffset": 1163,
+        "currentOffset": 1171,
+        "bytes": 164,
+        "sha256": "ec53536b8145270dcd3250022d38d061c249d1da0ea48d909ee0783cfc00a420"
+      },
+      {
+        "name": "pin",
+        "donorOffset": 1328,
+        "currentOffset": 1336,
+        "bytes": 193,
+        "sha256": "0a89376f1e688b17be1a9d7ed24b3ebc8701b868c2d1c43ca5c558e8901de949"
+      },
+      {
+        "name": "exact",
+        "donorOffset": 1522,
+        "currentOffset": 1530,
+        "bytes": 221,
+        "sha256": "4a6c913df37ba849fbf6effb144db73eb6a0541623849c26d7a1623f491d0781"
+      },
+      {
+        "name": "unique_object",
+        "donorOffset": 1744,
+        "currentOffset": 1752,
+        "bytes": 181,
+        "sha256": "c0b1371a5f6bed2943a6d834e42b53b5b28e9a5c4eb805690b92e34f4b6f0607"
+      },
+      {
+        "name": "harness_json",
+        "donorOffset": 1926,
+        "currentOffset": 1934,
+        "bytes": 115,
+        "sha256": "e3da34a6491c18571cf13f5f26d791694711a32f2963c8a3947174c2626d273a"
+      },
+      {
+        "name": "finite_min",
+        "donorOffset": 2042,
+        "currentOffset": 2050,
+        "bytes": 111,
+        "sha256": "6bbafeb6b237c229c50d38c27c85ce62b3ccd4e39808291276a7bcc27678fd4f"
+      },
+      {
+        "name": "apply_limits",
+        "donorOffset": 2154,
+        "currentOffset": 2162,
+        "bytes": 944,
+        "sha256": "8ac6b434fb57292bfc12abc8e700149c6e807495f153bf2525c327365390080b"
+      },
+      {
+        "name": "install_deadline",
+        "donorOffset": 3099,
+        "currentOffset": 3107,
+        "bytes": 409,
+        "sha256": "cabb5554d564c21cef2ad348aec99f67f596b70f87b84f814e76a22eda3377d5"
+      },
+      {
+        "name": "span",
+        "donorOffset": 3509,
+        "currentOffset": 3517,
+        "bytes": 414,
+        "sha256": "f49a610ad3828a5f52db80e51aa52921257ca4e08ff78ef3c6d6e03cea25087a"
+      },
+      {
+        "name": "checked_function",
+        "donorOffset": 3924,
+        "currentOffset": 3932,
+        "bytes": 976,
+        "sha256": "fb11d1d527bf2f4d9f77ffdf33b86df92663ed00ca0f0c94d1141773c27c40ee"
+      },
+      {
+        "name": "bounded_tree",
+        "donorOffset": 5174,
+        "currentOffset": 5266,
+        "bytes": 515,
+        "sha256": "53868c82d32087a0f09d845651a10db5cf0e3232fa53682b72b34129f3bc346e"
+      },
+      {
+        "name": "fake_call",
+        "donorOffset": 13410,
+        "currentOffset": 13798,
+        "bytes": 227,
+        "sha256": "2eac5d6359ddd0b04d258ef5acd591c69054ee7663494c96fc5418e0d0a8ee6c"
+      }
+    ],
+    "unchangedFunctionCount": 16,
+    "tail": {
+      "before": "\nresult = None\nexit_code = 1\ntry:\n    result = perform()\n    exit_code = 0\nexcept BaseException as exc:\n    result = {\n        \"schema\": \"pinkha-journal838-caller-custody-fault-result-v1\",\n        \"status\": \"FAIL_RECEIVED_JOURNAL_CALLER_CUSTODY\",\n        \"phase\": ACTIVE, \"error\": {\"type\": type(exc).__name__, \"message\": str(exc)[:800]},\n        \"completedCases\": ROWS,\n        \"simulatedOperationCount\": FAKE_CALLS,\n        \"runtimeAcceptance\": False,\n    }\nfinally:\n    if TIMER_INSTALLED:\n        try:\n            signal.setitimer(signal.ITIMER_REAL, 0.0)\n        except BaseException as exc:\n            RESTORATION_ERRORS.append(\"cancel alarm: \" + type(exc).__name__)\n        try:\n            signal.signal(signal.SIGALRM, OLD_HANDLER)\n        except BaseException as exc:\n            RESTORATION_ERRORS.append(\"restore handler: \" + type(exc).__name__)\n\nif RESTORATION_ERRORS:\n    exit_code = 1\n    result[\"status\"] = \"FAIL_RECEIVED_JOURNAL_CALLER_CUSTODY\"\nresult[\"alarmRestorationErrors\"] = RESTORATION_ERRORS\nresult[\"appliedLimits\"] = LIMIT_ROWS\nresult[\"elapsedSeconds\"] = time.monotonic() - START\nresult[\"providerProcessLifetimeMaxRSSKiBBefore\"] = INITIAL_LIFETIME_RSS_KIB\nresult[\"providerProcessLifetimeMaxRSSKiBAfter\"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss\nresult[\"rssCounterScope\"] = \"Inherited process-lifetime high-water mark; not a fresh-worker peak and never reset.\"\nresult[\"pythonFlags\"] = {\n    \"isolated\": sys.flags.isolated, \"noSite\": sys.flags.no_site,\n    \"dontWriteBytecode\": sys.dont_write_bytecode, \"optimize\": sys.flags.optimize,\n}\nif result[\"elapsedSeconds\"] >= 15.0:\n    exit_code = 1\n    result[\"status\"] = \"FAIL_RECEIVED_JOURNAL_CALLER_CUSTODY\"\n    result[\"deadlineExceeded\"] = True\nwire = canonical(result) + b\"\\n\"\nif len(wire) > 16384:\n    exit_code = 1\n    wire = canonical({\n        \"schema\": \"pinkha-journal838-caller-custody-fault-result-v1\",\n        \"status\": \"FAIL_RECEIVED_JOURNAL_CALLER_CUSTODY\",\n        \"error\": \"bounded original result exceeded16KiB; no partial PASS\",\n        \"originalResultBytes\": len(wire), \"runtimeAcceptance\": False,\n    }) + b\"\\n\"\nsys.stdout.write(wire.decode(\"ascii\"))\nsys.stdout.flush()\ncheckpoint()\nraise SystemExit(exit_code)\n",
+      "after": "\nresult = None\nexit_code = 1\ntry:\n    result = perform()\n    exit_code = 0\nexcept BaseException as exc:\n    result = {\n        \"schema\": \"pinkha-journal838-capture-context-fault-result-v1\",\n        \"status\": \"FAIL_RECEIVED_CAPTURE_CONTEXTS\",\n        \"phase\": ACTIVE, \"error\": {\"type\": type(exc).__name__, \"message\": str(exc)[:800]},\n        \"completedCases\": ROWS,\n        \"simulatedOperationCount\": FAKE_CALLS,\n        \"runtimeAcceptance\": False,\n    }\nfinally:\n    if TIMER_INSTALLED:\n        try:\n            signal.setitimer(signal.ITIMER_REAL, 0.0)\n        except BaseException as exc:\n            RESTORATION_ERRORS.append(\"cancel alarm: \" + type(exc).__name__)\n        try:\n            signal.signal(signal.SIGALRM, OLD_HANDLER)\n        except BaseException as exc:\n            RESTORATION_ERRORS.append(\"restore handler: \" + type(exc).__name__)\n\nif RESTORATION_ERRORS:\n    exit_code = 1\n    result[\"status\"] = \"FAIL_RECEIVED_CAPTURE_CONTEXTS\"\nresult[\"alarmRestorationErrors\"] = RESTORATION_ERRORS\nresult[\"appliedLimits\"] = LIMIT_ROWS\nresult[\"elapsedSeconds\"] = time.monotonic() - START\nresult[\"providerProcessLifetimeMaxRSSKiBBefore\"] = INITIAL_LIFETIME_RSS_KIB\nresult[\"providerProcessLifetimeMaxRSSKiBAfter\"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss\nresult[\"rssCounterScope\"] = \"Inherited process-lifetime high-water mark; not a fresh-worker peak and never reset.\"\nresult[\"pythonFlags\"] = {\n    \"isolated\": sys.flags.isolated, \"noSite\": sys.flags.no_site,\n    \"dontWriteBytecode\": sys.dont_write_bytecode, \"optimize\": sys.flags.optimize,\n}\nif result[\"elapsedSeconds\"] >= 15.0:\n    exit_code = 1\n    result[\"status\"] = \"FAIL_RECEIVED_CAPTURE_CONTEXTS\"\n    result[\"deadlineExceeded\"] = True\nwire = canonical(result) + b\"\\n\"\nif len(wire) > 16384:\n    exit_code = 1\n    wire = canonical({\n        \"schema\": \"pinkha-journal838-capture-context-fault-result-v1\",\n        \"status\": \"FAIL_RECEIVED_CAPTURE_CONTEXTS\",\n        \"error\": \"bounded original result exceeded16KiB; no partial PASS\",\n        \"originalResultBytes\": len(wire), \"runtimeAcceptance\": False,\n    }) + b\"\\n\"\nsys.stdout.write(wire.decode(\"ascii\"))\nsys.stdout.flush()\ncheckpoint()\nraise SystemExit(exit_code)\n",
+      "rules": [
+        {
+          "before": "pinkha-journal838-caller-custody-fault-result-v1",
+          "after": "pinkha-journal838-capture-context-fault-result-v1",
+          "occurrences": 2
+        },
+        {
+          "before": "FAIL_RECEIVED_JOURNAL_CALLER_CUSTODY",
+          "after": "FAIL_RECEIVED_CAPTURE_CONTEXTS",
+          "occurrences": 4
+        }
+      ],
+      "exact": true
+    },
+    "changedSourceScope": [
+      "Added pure in-memory gzip import.",
+      "Explicit bounded builtins needed by the actual capture definitions.",
+      "Trusted inert constant interpreter adds only bounded nonnegative integer multiplication, zero float, and exact24 record comprehension instead of donor64.",
+      "One declaration-collection loader replaces full two-source/caller-guard extraction; actual free-name availability is checked before cases.",
+      "New finite fake scanner/filesystem/signals, ten groups, closed result schema and counts. No old case function is included."
+    ]
+  },
+  "caseOrder": [
+    "capture-normal-fixed24-and-combined-scanner-bound",
+    "capture-returned-scanner-mask-restore-failure",
+    "capture-uncertain-scanner-close-before-release",
+    "capture-uncertain-scanner-close-after-release",
+    "capture-walker-cancelled-return-preserves-existing-handles",
+    "capture-output-root-mismatch-before-normalization",
+    "capture-output-root-mismatch-after-normalization",
+    "capture-empty-directory-source-epoch-single-file-order",
+    "capture-output-epoch-drift-before-file-create",
+    "capture-cleanup-mask-failure-retains-positive-accounting"
+  ],
+  "actualStatus": "NOT_RUN; no Python parsing/import/execution, host I/O or worker dispatch performed by C."
+}
