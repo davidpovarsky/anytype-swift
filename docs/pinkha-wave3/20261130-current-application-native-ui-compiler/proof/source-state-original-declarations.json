@@ -1,0 +1,29 @@
+{
+  "candidateImports": 0,
+  "compiledSourceAdmission": "source_before == current[before]; source_after == source_before",
+  "declarations": {
+    "actualApplicationCaller": {
+      "bytes": 1448,
+      "declaration": "def source_state(stage, *, resolved_lock=None):\n    head = git(stage + \"-head\", \"rev-parse\", \"HEAD\").strip()\n    tree = git(stage + \"-tree\", \"rev-parse\", \"HEAD^{tree}\").strip()\n    status = git(stage + \"-status\", \"status\", \"--porcelain\")\n    expected_status = \"\" if resolved_lock is None else \" M \" + MAIN56_LOCK_PATH + \"\\n\"\n    require(head == EXPECTED and status == expected_status,\n            \"Checkout identity or tracked/untracked source differs outside the explicit resolved lock\")\n    if resolved_lock is not None:\n        require(re.fullmatch(r\"[0-9a-f]{64}\", resolved_lock)\n                and sha(SOURCE / MAIN56_LOCK_PATH) == resolved_lock,\n                \"Actual generated lock changed after its genuine resolver closure\")\n    names = git(stage + \"-files\", \"ls-files\", \"-z\").split(\"\\0\")\n    suffixes = {\".swift\", \".m\", \".mm\", \".h\", \".c\", \".cpp\", \".pbxproj\",\n                \".xcconfig\", \".xcscheme\", \".xctestplan\", \".plist\", \".entitlements\"}\n    rows = {}\n    for name in names:\n        if not name:\n            continue\n        p = SOURCE / name\n        if p.suffix in suffixes or name.endswith(\"Package.resolved\"):\n            require(p.is_file() and not p.is_symlink(), \"Unexpected source member \" + name)\n            rows[name] = {\"bytes\": p.stat().st_size, \"sha256\": sha(p)}\n    result = {\"commit\": head, \"tree\": tree, \"status\": status, \"files\": rows}\n    write(EVIDENCE / (\"source-\" + stage + \".json\"), result)\n    return result",
+      "sha256": "ed6d008875ed5a90a267937adad92d898bead461ab30d761bcf2fbb2814f3c84",
+      "source": {
+        "bytes": 80232,
+        "gitBlob": "15b0f09c7b9560ee363934d567b88719aac53f49",
+        "sha256": "a36a39bc0eb80e485129ffe6063f1da4ff8d44deae76ea16037e27586e4dd4d8"
+      }
+    },
+    "originalSupervisor": {
+      "bytes": 518,
+      "declaration": "def source_state():\n files=git(\"ls-files\",\"-z\").split(\"\\0\")\n suffixes={\".swift\",\".m\",\".mm\",\".h\",\".c\",\".cpp\",\".pbxproj\",\".xcconfig\",\".xcscheme\",\".xctestplan\",\".plist\",\".entitlements\"}\n rows={}\n for name in files:\n  if not name:continue\n  p=SOURCE/name\n  if p.suffix in suffixes or name.endswith(\"Package.resolved\"):\n   rows[name]={\"bytes\":p.stat().st_size,\"sha256\":sha(p)}\n return {\"commit\":git(\"rev-parse\",\"HEAD\").strip(),\"status\":git(\"status\",\"--porcelain\"),\"tree\":git(\"rev-parse\",\"HEAD^{tree}\").strip(),\"files\":rows}",
+      "sha256": "c641ab23ac254ed6d020e9ea580a93db6d2b522756c4391bab19dc1b16dfe265",
+      "source": {
+        "bytes": 18767,
+        "gitBlob": "d922bb50256fa019c692bbd386bd8c78224d6811",
+        "sha256": "9b1405ea44ba9cce3fca47a88127fc798fedab3d1b05f6e3728da3597d19929c"
+      }
+    }
+  },
+  "effectiveResolvedSource": "preserved separately, not written to fixture",
+  "status": "PRIMARY_SOURCE_JOIN_WHOLE_RUNTIME_EQUALITY_REQUIRED",
+  "testsRun": 0
+}

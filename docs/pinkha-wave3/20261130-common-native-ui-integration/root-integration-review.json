@@ -1,0 +1,462 @@
+{
+  "schema": "pinkha-root-common-native-ui-source-integration-v1",
+  "base": {
+    "repository": "davidpovarsky/anytype-swift",
+    "branch": "codex/chatgpt-wave15-final-20261125",
+    "commit": "a0f052d0c744b40276c248799e61bd9c057b1ac1",
+    "tree": "a7da35cf2409bbdd8f40dffdb64ca0ac5deff0aa"
+  },
+  "status": "PASS_ADDITIVE_INACTIVE_SOURCE_INTEGRATION_ONLY",
+  "scope": {
+    "commonNewOperationalFiles": 20,
+    "nativeUICompilerNewOperationalFiles": 9,
+    "currentReaderNewOperationalFiles": 1,
+    "legacyFilesChanged": 0,
+    "registeredWorkflows": 0,
+    "dispatches": 0,
+    "applicationSourceChanges": 0,
+    "sdkPinChanges": 0
+  },
+  "common": {
+    "handoff": "09968e832d875fc6a99c185ad0fc2ad52f8485e3",
+    "index": "e2b80e89dd72fe3590698cf3ed72dca757c0a12a",
+    "independentPrimaryAndInverse": {
+      "status": "PASS_ROOT_ALL_LOCAL_BODIES_AND_TWO_INVERSE_COHORTS",
+      "bodies": 125,
+      "bytes": 3510466,
+      "inverse": {
+        "derivationPairs": {
+          "pairs": 16,
+          "splices": 373,
+          "wholeForwardInverse": "PASS"
+        },
+        "inputDeadlineSuccessorPairs": {
+          "pairs": 9,
+          "splices": 25,
+          "wholeForwardInverse": "PASS"
+        }
+      },
+      "lineageKeys": [
+        "compilerInputsRewritten",
+        "currentSource",
+        "rows",
+        "runtimeTestsExecuted",
+        "schema",
+        "scope"
+      ],
+      "firstLineageRow": {
+        "after": [
+          "bytes",
+          "gitBlob",
+          "mode",
+          "sha256"
+        ],
+        "before": [
+          "bytes",
+          "gitBlob",
+          "mode",
+          "sha256"
+        ],
+        "fixtureChanges": "Complete original body is an exact prefix; additive tests/helpers remain compiled and unselected.",
+        "operations": 1,
+        "selectedMethodSpans": [
+          "sourceDropPreviewHonorsNativePropertyRestrictions",
+          "sourceDropPreviewRequiresExplicitWritableDetails"
+        ]
+      },
+      "newTestsExecuted": 0
+    },
+    "actualPureValidation": {
+      "index": "b02c6790ffda7787fa485d8330f773b9f5cd6d07",
+      "qualification": "6e605d90b36f8bcbe22c30154fad6aa81e423921",
+      "receipt": "68f1d0bd26ef78d4ee815ec6c02e01918bb1dfba",
+      "result": "9f5c6d96b18b0be5721fc3e3b74c3bc43750162c",
+      "testsRun": 6,
+      "passed": 6,
+      "failures": 0,
+      "skipped": 0,
+      "invocations": 1,
+      "sourceAndMetadataUnchanged": true,
+      "positiveECHILDObservations": 2,
+      "networkOperations": 0,
+      "processAttempts": 0,
+      "productAcceptance": false
+    }
+  },
+  "nativeUICompiler": {
+    "handoff": "e530ebfae53c45fd39bb8da4925465f72e698d12",
+    "index": "6b6126e9a4d5189fd7c13dbe83c05835174117f7",
+    "independentInverse": {
+      "schema": "pinkha-root-current-native-ui-independent-inverse-v1",
+      "status": "PASS_SOURCE_ONLY_NO_CANDIDATE_IMPORT",
+      "reviewedBaseCommit": "a0f052d0c744b40276c248799e61bd9c057b1ac1",
+      "before": {
+        "bytes": 31104,
+        "gitBlob": "86759eea4e6500b79fa726e6d501e3af899d3c78",
+        "sha256": "9d6d8410507955d340ffc7c6fceb52477965ec8ec380255dce7d936b30fb643d"
+      },
+      "after": {
+        "bytes": 38917,
+        "gitBlob": "cc24684017dd8c039cc704cbb4a15ad883731a62",
+        "sha256": "2e3747f8676989d4c418ac9245646369fdd21e5210ace5ea2103f3fcd783ec27"
+      },
+      "compilerOperations": [
+        {
+          "kind": "module-description",
+          "at": 0,
+          "removed": 382,
+          "inserted": 330
+        },
+        {
+          "kind": "new-explicit-standard-library-and-context-imports",
+          "at": 548,
+          "removed": 23,
+          "inserted": 94
+        },
+        {
+          "kind": "new-namespace",
+          "at": 708,
+          "removed": 61,
+          "inserted": 38
+        },
+        {
+          "kind": "current-contract-name",
+          "at": 747,
+          "removed": 46,
+          "inserted": 47
+        },
+        {
+          "kind": "current-contract-whole-digest",
+          "at": 795,
+          "removed": 84,
+          "inserted": 84
+        },
+        {
+          "kind": "explicit-current-application-contract",
+          "at": 2061,
+          "removed": 691,
+          "inserted": 842
+        },
+        {
+          "kind": "explicit-current-application-declared_plan",
+          "at": 2906,
+          "removed": 402,
+          "inserted": 542
+        },
+        {
+          "kind": "explicit-current-application-preflight",
+          "at": 4104,
+          "removed": 1842,
+          "inserted": 2669
+        },
+        {
+          "kind": "explicit-current-application-supervisor",
+          "at": 14827,
+          "removed": 1229,
+          "inserted": 1397
+        },
+        {
+          "kind": "explicit-current-application-build",
+          "at": 27037,
+          "removed": 5349,
+          "inserted": 9194
+        },
+        {
+          "kind": "genuine-current-product-inventory-no-build16-translation",
+          "at": 16227,
+          "removed": 1405,
+          "inserted": 814
+        },
+        {
+          "kind": "literal-current-application-origin-fields",
+          "at": 17044,
+          "removed": 2777,
+          "inserted": 602
+        },
+        {
+          "kind": "retained-source-and-one-family-archive",
+          "at": 24271,
+          "removed": 9194,
+          "inserted": 14645
+        }
+      ],
+      "wholeForward": true,
+      "wholeReverse": true,
+      "declaredUnchanged": {
+        "PhaseCustody": {
+          "bytes": 2854,
+          "gitBlob": "185c3790c701ab8393192327e98e0757c02978a4",
+          "sha256": "22e4f2935201a47633ac456e572b827a9eead24519f1926a070b98777696b674"
+        },
+        "compiler_proof": {
+          "bytes": 2641,
+          "gitBlob": "e49425c704a47f446bd728fdc8c15eef8f8159ac",
+          "sha256": "b5b475194c81284f169bb7c9806f95bf94a5963bf2092a0712d1c4bc776a3947"
+        },
+        "descriptor_proof": {
+          "bytes": 2820,
+          "gitBlob": "41a0ed131bdc70d7a2e71900710bfb7c4c000616",
+          "sha256": "4ef33067ee27576b53d2b0fd874fe6759a0dd8f67a8db41eba6fdb6718e41f8d"
+        },
+        "error": {
+          "bytes": 82,
+          "gitBlob": "37e2e56f22f12b6806058caa9396346fa3290766",
+          "sha256": "a8fb7d400088fcf374e15921545f8c360eabee0e430abcd69303d5d5f1d7706e"
+        },
+        "finish_record": {
+          "bytes": 1152,
+          "gitBlob": "53107184e6254a3751a28f5f43d16a6425ccaa97",
+          "sha256": "ad033cfa808afef6d1408d3abf64f162be082892e67e9c4fb172320f5b8e819a"
+        },
+        "original_argv": {
+          "bytes": 1914,
+          "gitBlob": "38df76b8b9f08c0b60d8fa5c47f0c1bd5cabcf6c",
+          "sha256": "1aabf40a58c44c46cb9a60bd6dc3b891cf7e8390deb07979580bf5f6ca16b8dd"
+        },
+        "original_functions": {
+          "bytes": 913,
+          "gitBlob": "fe19933bb72a2b95c919a1dd650a8e3d6803ad59",
+          "sha256": "d2e1603c9ddae23608ee02ed8872903e532469788553ca37eeeb6de2de0ee1c4"
+        },
+        "original_module": {
+          "bytes": 384,
+          "gitBlob": "7c23b28fc9bd601d3413e7d777d703d4ce4cfa6a",
+          "sha256": "3f59fe5aa07991923904a430652b01d237a9238c24407ae3b29c3b6bb5955cb3"
+        },
+        "projected_source": {
+          "bytes": 1971,
+          "gitBlob": "64e180c80a2e652a8c143924c687b26b16a99295",
+          "sha256": "8f16d78d0ba78c37eb3a44e6d9e388c6ea053271392b6384d25f18bc0f4868ba"
+        },
+        "ref": {
+          "bytes": 76,
+          "gitBlob": "0a3cbc3d8f209ffa25eae94726e94a649096fa3c",
+          "sha256": "3cc143e2ec185633efc5c03b5fefceffea62dd6bed1725216e46699eb5310937"
+        },
+        "regular": {
+          "bytes": 288,
+          "gitBlob": "754b3ae34185d22f075deec40003c04a64d220c0",
+          "sha256": "33398bcfea2624f21aef4d60d48edf034d82fdaef8b1d95b6e6315dfff4a9430"
+        },
+        "require": {
+          "bytes": 78,
+          "gitBlob": "96140ed33a3a98a250d29734db39a912af6ffa87",
+          "sha256": "5bd59df650372261d6867a85133cb091aaa6f998ad279ecc1c120b966ecb10b1"
+        },
+        "sha": {
+          "bytes": 121,
+          "gitBlob": "be83d49984412c30f5a8adb1b9faa07dc58a1c91",
+          "sha256": "5106c2427e1655e2f34cf33a94f3589fd397ac288bbf0f1047a4f8236e447950"
+        },
+        "source_rows": {
+          "bytes": 650,
+          "gitBlob": "f8df0693414b9bc065ac3440fbb75d65d4c96384",
+          "sha256": "46d526c6862f6a450b11ba4657381bb4a7fab2edbce10e844bb0294879f9085d"
+        },
+        "write": {
+          "bytes": 224,
+          "gitBlob": "04d0a5b3a258fee97319cbc0eb2a890a354e05fc",
+          "sha256": "680d1f08b034b6654ebffd6eb7a7fadec8400e76b38206be662945ff7e2ed36d"
+        }
+      },
+      "contract": {
+        "before": {
+          "bytes": 24503,
+          "gitBlob": "b0671d6e14bcf238abaae400f3a16e6244132ff8",
+          "sha256": "dc228b291736fa472c852232e09e79e27a70720ff235a762512ba4337b7d77e0"
+        },
+        "after": {
+          "bytes": 38722,
+          "gitBlob": "d4fd6471e74493bac950b73da49ac6d8628400c2",
+          "sha256": "008d64d8b9ca9fd364294cf8ecd41f9dfda22ebfaeec3e70173d9d1b0973c10b"
+        },
+        "wholeOriginalTexts": true,
+        "resourcePolicy": {
+          "concurrentGrowthAllowanceBytes": 536870912,
+          "emergencyFloorBytes": 2147483648,
+          "jobs": 4,
+          "phaseGrowthAllowanceBytes": 536870912,
+          "phaseTimeoutSeconds": 1200
+        },
+        "sixExactChangedSourceRows": [
+          {
+            "after": {
+              "bytes": 2420,
+              "gitBlob": "3f96ed1f18b809293052de13700687ebf5b7cffd",
+              "sha256": "646934eb2b728de0f6797ad0d41b05d0c5274e1429f94e90b5de5c6015dab984"
+            },
+            "before": {
+              "bytes": 2328,
+              "gitBlob": "d45cd6ba0b21a92266942220e50f0d7c40d8b9f7",
+              "sha256": "173395dde0549705a14b51a7d36fb2799e80f659cc7211d13798710e1f0b1096"
+            },
+            "path": "Modules/PinkhaAnyUI/Package.swift"
+          },
+          {
+            "after": {
+              "bytes": 91635,
+              "gitBlob": "c4c304ed57b9f24846b109ca0bc4c16a09e5478a",
+              "sha256": "f57e901dbe2319f0b1f160a6da5d9008e24b23b3a1f4e14397df1b05e04f8441"
+            },
+            "before": {
+              "bytes": 73179,
+              "gitBlob": "475624e12bbb9c97dc96295b107e21611a798639",
+              "sha256": "82b5b2dd0ac3978ec6a867cb3f9220527e1a111e89a601c4f4e9baf15d2c38fb"
+            },
+            "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift"
+          },
+          {
+            "after": {
+              "bytes": 38967,
+              "gitBlob": "544e335176d880ca7ee44b87979229fee8ea0ad8",
+              "sha256": "06122ae49eb8c3639a9eefb5e00992d6d9634ca0ada925e111dbad6728ae58e2"
+            },
+            "before": {
+              "bytes": 36414,
+              "gitBlob": "44418e9710c16412d3dced2e8ce53ae94eb264cc",
+              "sha256": "31f5200514b239b777679568c215a0ddb89fb0af9c41987d178deb2a06c408db"
+            },
+            "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeDocumentView.swift"
+          },
+          {
+            "after": {
+              "bytes": 63610,
+              "gitBlob": "ff8664ca4aa0ec47372ad7b0421b81e92befbfa3",
+              "sha256": "1bbdfcc1aec4a25c91b90d1bbb19a000e7f6415d50532cf0ebe9dad35b718ed4"
+            },
+            "before": {
+              "bytes": 61405,
+              "gitBlob": "45144274ff51800b21d608d2a2df8f1db8b11477",
+              "sha256": "ec8f72a34e9823c7ba84ab8dbb013d9827c9302fc6143436de3ec8a3bfdf2f37"
+            },
+            "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeEditor.swift"
+          },
+          {
+            "after": {
+              "bytes": 14013,
+              "gitBlob": "3f13901c41357487114391f52316ef0622bbe8cb",
+              "sha256": "0e74a6b778b68899b83d0ef3e638a32cf5525696fb41e00a6e54ac7ac53eda4c"
+            },
+            "before": {
+              "bytes": 9956,
+              "gitBlob": "dfaed11629ffaef0f188cd3be2bad11d076f8dd2",
+              "sha256": "2abe0317ede786772c8fb1f427f476d24605031fb7f929394f548cd9196e1155"
+            },
+            "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryRecovery.swift"
+          },
+          {
+            "after": {
+              "bytes": 319986,
+              "gitBlob": "b0cb22635c7b908b27b9013c7615926790308bad",
+              "sha256": "e06c55a6ed9dd6153f8aabd528f0c225246ec08da96bb515431477c234bdc03c"
+            },
+            "before": {
+              "bytes": 295880,
+              "gitBlob": "83fd25121f27f789dcce4cde088dd29e3df738a2",
+              "sha256": "e2979e777dd61f7eb8be06bd38028b15cc6f7e2d944fe6adce9603a3f7817358"
+            },
+            "path": "NativeApp/UITests/NativeLaunchTests.swift"
+          }
+        ]
+      },
+      "primaryBodyChecks": [
+        {
+          "gitBlob": "86759eea4e6500b79fa726e6d501e3af899d3c78",
+          "bytes": 31104,
+          "sha256": "9d6d8410507955d340ffc7c6fceb52477965ec8ec380255dce7d936b30fb643d"
+        },
+        {
+          "gitBlob": "cc24684017dd8c039cc704cbb4a15ad883731a62",
+          "bytes": 38917,
+          "sha256": "2e3747f8676989d4c418ac9245646369fdd21e5210ace5ea2103f3fcd783ec27"
+        },
+        {
+          "gitBlob": "b0671d6e14bcf238abaae400f3a16e6244132ff8",
+          "bytes": 24503,
+          "sha256": "dc228b291736fa472c852232e09e79e27a70720ff235a762512ba4337b7d77e0"
+        },
+        {
+          "gitBlob": "d4fd6471e74493bac950b73da49ac6d8628400c2",
+          "bytes": 38722,
+          "sha256": "008d64d8b9ca9fd364294cf8ecd41f9dfda22ebfaeec3e70173d9d1b0973c10b"
+        }
+      ],
+      "testsExecuted": 0,
+      "compilerInvocations": 0,
+      "runtimeAcceptance": false
+    },
+    "independentLocalPrimaryJoin": {
+      "allBytes": 1979162,
+      "allPrimaryJoinedPayloads": 68,
+      "changedPins": [
+        "Modules/PinkhaAnyUI/Package.swift",
+        "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift",
+        "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeDocumentView.swift",
+        "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeEditor.swift",
+        "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryRecovery.swift",
+        "NativeApp/UITests/NativeLaunchTests.swift"
+      ],
+      "compilerInvocations": 0,
+      "requestReady": false,
+      "resourcePolicy": {
+        "concurrentGrowthAllowanceBytes": 536870912,
+        "emergencyFloorBytes": 2147483648,
+        "jobs": 4,
+        "phaseGrowthAllowanceBytes": 536870912,
+        "phaseTimeoutSeconds": 1200
+      },
+      "schema": "pinkha-root-native-ui-local-primary-join-v1",
+      "sourcePins": 28,
+      "status": "PASS_SOURCE_ONLY_NO_IMPORT",
+      "testsExecuted": 0,
+      "unchangedPins": 22,
+      "wholeOriginalDeclarations": [
+        "PhaseCustody",
+        "compiler_proof",
+        "descriptor_proof",
+        "error",
+        "finish_record",
+        "original_argv",
+        "original_functions",
+        "original_module",
+        "projected_source",
+        "ref",
+        "regular",
+        "require",
+        "sha",
+        "source_rows",
+        "write"
+      ]
+    },
+    "purePlan": "857e531175ffa1678d2c998e8a31d157eff42221",
+    "pureTestsStatus": "NOT_RUN",
+    "originalProjectionAndArgvPreserved": true,
+    "compilerInvocations": 0
+  },
+  "reader": {
+    "path": "Tools/PinkhaDualEngineRuntime/hosted_native23/current_application_receipts.py",
+    "gitBlob": "d9c05ef2fc5b83e026e3d182c28fa41b8b9af38a",
+    "bytes": 40417,
+    "sha256": "aad9fc685dea74fcaab252c4e912cff62498bb13c177294e99a7f23e9558506d",
+    "independentPeer": "fa32d32396de59ab5f2df5155360d029231512ac",
+    "syntax": "PASS_NOT_IMPORTED",
+    "execution": "NOT_RUN_NO_CURRENT_NATIVE_UI_PRODUCTS",
+    "design": [
+      "Literal original App and NativeUI custody joins; no fabricated build16 receipt or historical path alias.",
+      "Whole current committed source before/after equality; actual control paths and retained bytes checked independently.",
+      "Four original toolchain command results, logs, exits and positive group-absence evidence; actual SDK/runtime identity.",
+      "Whole original two-source compiler argv and source witnesses, product family/modes, compiled descriptor, controls and App product preservation.",
+      "No runtime method, bookmark, simulator, Release or TestFlight credit."
+    ]
+  },
+  "pending": {
+    "genuineApplicationProducts": true,
+    "genuineNativeUIProducts": true,
+    "rootBoundActualProductInputs": true,
+    "runtimeProfiles": true,
+    "release": true,
+    "testFlight": true
+  },
+  "testsReplayed": 0,
+  "runtimeAcceptance": false
+}

@@ -1,0 +1,107 @@
+
+def materialize_current_native_ui(request, controls, fixture, root, owner, pulse, deadline):
+    """Whole originals only; no build16 receipt or App-derived UI substitution."""
+    spec = request["nativeUIInputs"]
+    binding = copy.deepcopy(request["currentNativeUI"])
+    require(binding["schema"] == "pinkha-current-application-native-ui-product-input-v1"
+            and binding["ready"] is True and binding["custody"]["entries"] == {}
+            and binding["productsRoot"] is None
+            and binding["productPrefix"] == "native-ui/derived/Build/Products",
+            "Exact separately bound current NativeUI product input required")
+    require(set(spec["artifacts"]) == {"nativeUIEvidence", "nativeUIProducts"},
+            "Exactly two genuine NativeUI artifacts required")
+    control_sha = binding["controlSource"]["commit"]
+    require(re.fullmatch(r"[0-9a-f]{40}", control_sha)
+            and re.fullmatch(r"[0-9a-f]{40}", binding["controlSource"]["tree"])
+            and binding["compilerSource"] == request["appSource"],
+            "NativeUI control identity and exact current Application compiler source are mandatory")
+    identities = [(str(r["origin"]["runID"]),r["origin"]["attempt"]) for r in spec["artifacts"].values()]
+    require(len(set(identities)) == 1
+            and len({r["origin"]["artifactID"] for r in spec["artifacts"].values()}) == 2
+            and binding["artifactOrigins"] == {k:r["origin"] for k,r in spec["artifacts"].items()},
+            "Two distinct NativeUI artifacts must retain one exact compiler run and their literal origins")
+    product_members = spec["artifacts"]["nativeUIProducts"]["members"]
+    require(len(product_members) == 1 and product_members[0]["path"] == "native-ui-products.tar"
+            and product_members[0].get("directory",False) is False,
+            "The separate NativeUI products artifact contains exactly its one original product tar")
+    destination = Path(root)/"current-native-ui"
+    require(not os.path.lexists(destination), "Fresh separate NativeUI custody root required")
+    destination.mkdir(mode=0o700); (destination/"evidence").mkdir(mode=0o700)
+    configure(destination,pulse,deadline)
+    archives,copies,catalog,origins = {},{},{},{}
+    for role in ("nativeUIEvidence","nativeUIProducts"):
+        row=spec["artifacts"][role]
+        require(row["role"] == role,"NativeUI artifact role differs from its literal binding")
+        origin=origin_checked(row,control_sha)
+        stem="pinkha-current-native-ui-evidence-" if role=="nativeUIEvidence" else "pinkha-current-native-ui-products-"
+        require(row["name"]==stem+str(origin["runID"])+"-"+str(origin["attempt"]),
+                "Exact original NativeUI artifact name differs")
+        identity={"repository":origin["repository"],"artifactId":int(origin["artifactID"]),
+                  "artifactBytes":row["download"]["bytes"],"artifactSHA256":row["download"]["sha256"]}
+        archive=download_artifact(role,row["download"],identity)
+        archives[role]={"path":str(archive),"bytes":row["download"]["bytes"],"sha256":row["download"]["sha256"]}
+        bundle,indexed=archive_index(archive,row["download"],row["members"],role)
+        try:
+            for name,pin in indexed.items():
+                if not pin.get("directory"):
+                    copies[(role,name)]=retain_member(bundle,name,pin,destination/"inputs"/role/relative(name))
+        finally: bundle.close()
+        origins[role]=origin
+        catalog[role]={"archive":archives[role],"memberCount":len(indexed),
+                       "expandedBytes":sum(x.get("bytes",0) for x in indexed.values()),
+                       "wholeMemberHashesAndCRCVerified":True}
+    custody={}; custody_sources={}; physical_paths=set()
+    require(isinstance(spec["custody"],list) and 0<len(spec["custody"])<=20000,
+            "Complete literal NativeUI original custody is unbound")
+    for row in spec["custody"]:
+        old=row["originalPath"]; original=PurePosixPath(old)
+        require(original.is_absolute() and original.as_posix()==old and ".." not in original.parts
+                and old not in custody,"Unique literal NativeUI original path required")
+        mechanism=row["mechanism"]
+        if mechanism=="artifact-member":
+            local=copies[(row["role"],relative(row["member"]))]; kind="github-artifact-member"
+        elif mechanism=="whole-artifact":
+            local=archives[row["role"]]; kind="github-artifact-member"
+        elif mechanism=="primary-source":
+            require(row["sourceRoot"] in ("app","controls"),"Exact already-admitted source root required")
+            path=(Path(fixture) if row["sourceRoot"]=="app" else Path(controls))/relative(row["sourcePath"])
+            data=stable(path,row,PULSE,16*MIB)
+            require(git_blob(data)==row["gitBlob"],"Whole primary NativeUI source witness differs")
+            local=put(destination/"inputs/primary"/relative(row["retainedName"]),data,PULSE);kind="primary-git-body"
+        else: raise ValueError("Unsupported NativeUI custody mechanism")
+        require({k:local[k] for k in ("bytes","sha256")}=={k:row[k] for k in ("bytes","sha256")}
+                and local["path"] not in physical_paths,"Ambiguous or changed physical NativeUI original")
+        physical_paths.add(local["path"])
+        custody[old]={"originalPath":old,"bytes":row["bytes"],"sha256":row["sha256"],"originKind":kind,"local":local}
+        custody_sources[old]=row
+    for role,row in spec["artifacts"].items():
+        for key in ("run","metadata"):
+            ref=row[key+"Reference"]
+            require(ref["path"] in custody,"Whole NativeUI provider originals must be retained")
+            raw=stable(custody[ref["path"]]["local"]["path"],ref,PULSE,2*MIB)
+            require(decode(raw)==row[key+"Body"],"Original NativeUI provider identity differs")
+    for key in ("receipt","productInventory","productsArchive","compiledDescriptor","compilerProof"):
+        require(binding[key]["path"] in custody,"Mandatory literal NativeUI original is absent: "+key)
+    for key,role,member in (("receipt","nativeUIEvidence","native-ui/evidence/receipt.json"),
+                            ("productsArchive","nativeUIProducts","native-ui-products.tar")):
+        selected=custody_sources[binding[key]["path"]]
+        require(selected["mechanism"] == "artifact-member" and selected["role"] == role
+                and selected["member"] == member,
+                "NativeUI receipt/product archive must be the exact original member of its distinct artifact")
+    inv=binding["productInventory"]; archive=binding["productsArchive"]
+    inventory=decode(stable(custody[inv["path"]]["local"]["path"],inv,PULSE,32*MIB))
+    tar=Path(custody[archive["path"]]["local"]["path"])
+    stable(tar,archive,PULSE,2*GIB,keep=False)
+    products=tar_products(tar,spec["productTar"],destination/"products",inventory,owner)
+    binding["custody"]["entries"]=custody
+    binding["productsRoot"]=str(products)
+    bound=write(destination/"inputs/current-native-ui.bound.json",binding)
+    proof=write(destination/"evidence/materialization.json",{
+        "schema":"pinkha-current-native-ui-original-materialization-v1",
+        "status":"WHOLE_NATIVE_UI_ORIGINALS_MATERIALIZED_ADMISSION_PENDING",
+        "boundInput":bound,"controlSource":binding["controlSource"],"compilerSource":binding["compilerSource"],
+        "artifactOrigins":origins,"archives":catalog,"custodyCount":len(custody),
+        "productsRoot":str(products),"productPrefix":binding["productPrefix"],
+        "originalJSONRewritten":False,"syntheticAppUIInventory":False,"nativeUIAcceptanceClaimed":False,
+        "compilerInvocations":0,"packageResolution":0,"testsExecuted":0})
+    return binding,proof

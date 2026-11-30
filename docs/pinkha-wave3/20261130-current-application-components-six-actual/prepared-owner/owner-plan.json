@@ -1,0 +1,134 @@
+{
+  "caller": {
+    "bytes": 21469,
+    "gitBlob": "8706049539a1e652b260c2cead84498f67a56abe",
+    "sha256": "f5fd0a84b2f0cac2e942ade2fdc1e631ac3a5dd0d81acdceba29e15395a260fd"
+  },
+  "candidateChildProcesses": 0,
+  "candidateImportsDuringPreparation": 0,
+  "closure": [
+    "Exact eleven input source and stat before/after",
+    "All six ordered starts and passes, no skips/failures/errors",
+    "Same-process audit refuses subprocess/fork/spawn/network and outside-root writes",
+    "Positive waitid ECHILD before and after, no fabricated process census",
+    "Original temporary-directory cleanups, only exact empty scaffold closed",
+    "Whole log/result/receipt/controller/exit/before/after retained"
+  ],
+  "environment": {
+    "platform": "linux",
+    "pythonVersion": "3.12.14"
+  },
+  "exactMethods": [
+    "test_exact_four_current_sources_restore_only_in_memory",
+    "test_changed_current_source_is_refused",
+    "test_changed_selected_method_span_is_refused",
+    "test_native_ui_mixed_run_refuses_before_materialization",
+    "test_app_product_archive_cannot_replace_native_ui_archive",
+    "test_one_native_ui_family_keeps_original_inventory_and_modes"
+  ],
+  "freshFreeBytes": 1224736768,
+  "inputBytes": 542069,
+  "inputCount": 11,
+  "inputs": {
+    "candidate/context.py": {
+      "bytes": 16130,
+      "gitBlob": "40b16e685a2599afe6e1fe0ffee0d37a620b961c",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/after/Tools/PinkhaDualEngineRuntime/hosted_application_components/context.py",
+      "sha256": "5b0526c26b3b6907a38f4d74511e094b169350ca0a4aad3b4c2aef43d6eb662b"
+    },
+    "candidate/current_native_ui_materialize.py": {
+      "bytes": 23517,
+      "gitBlob": "9d00a8ce63461ddf9f77d4f93184b063ac6aacd6",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/after/Tools/PinkhaDualEngineRuntime/hosted_application_components/current_native_ui_materialize.py",
+      "sha256": "474ea7d77eb4ab138be9c4050604c7fb3d7cf141f2b2c0158bbf7c5fedb08350"
+    },
+    "candidate/source_lineage.py": {
+      "bytes": 3479,
+      "gitBlob": "39a79f8e3d4b0c74ce7b139d16cb3dc3e29cde06",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/after/Tools/PinkhaDualEngineRuntime/hosted_application_components/source_lineage.py",
+      "sha256": "5e6f5d542aba61ad0fd6b357cde3a8b6d9463af08897c30ffb027b83c3f2d72f"
+    },
+    "candidate/test-source-lineage.json": {
+      "bytes": 155133,
+      "gitBlob": "8e369f270f770275534bae39b9a43ab5c57c2d70",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/after/Tools/PinkhaDualEngineRuntime/hosted_application_components/test-source-lineage.json",
+      "sha256": "fb7bd630c44a4340eb26345475d34fe1da263ab15c98a2a2c0408c02cab8d243"
+    },
+    "current-tests/AnyTypeTests/Pinkha/TorahAssociationNativeRepositoryTests.swift": {
+      "bytes": 98718,
+      "gitBlob": "e187f8a307a79705010058cc4f21238398d72927",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/current-tests/AnyTypeTests/Pinkha/TorahAssociationNativeRepositoryTests.swift",
+      "sha256": "5c992907c09ab5a1fb249cb4d70d8e132735981709a030f1b3c3bba62e851e53"
+    },
+    "current-tests/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift": {
+      "bytes": 45731,
+      "gitBlob": "d5e24d03a800cc845d438c05a76b8e277cd733f6",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/current-tests/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift",
+      "sha256": "69b0ecc771343caecc6d135ee684b8433c3da6c573d9be6ceee585593ddcd99e"
+    },
+    "current-tests/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeAttachmentIntentStoreTests.swift": {
+      "bytes": 47302,
+      "gitBlob": "290284dd21b3fe9ec17814b865819b03d6c6a6f0",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/current-tests/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeAttachmentIntentStoreTests.swift",
+      "sha256": "a02e081d56d58b3fa964c601e712fd969901096755daf67bffb22499b5c7aa25"
+    },
+    "current-tests/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift": {
+      "bytes": 77680,
+      "gitBlob": "3164d75258f27e59f618209a98baaf66ee9c06a5",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/current-tests/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift",
+      "sha256": "f16cf8dbc9f4b9b86a1385ac13e48ba817e1bcb6e250923666fa762993b861f6"
+    },
+    "fixture-inputs.json": {
+      "bytes": 2246,
+      "gitBlob": "86b4d5ab0fad0d648fcd3fb972dec42ff4185d23",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/validation/fixture-inputs.json",
+      "sha256": "daa81f78ec8389aa766dc4111b5ac8bd0d382cb2a4f3d64fcb6eeec4cbd4aed5"
+    },
+    "original/owned73bb.original.py": {
+      "bytes": 63344,
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/originals/Tools/PinkhaCurrentProductEditor/basis/owned73bb.original.py",
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+    },
+    "tests/test_application_component_boundaries.py": {
+      "bytes": 8789,
+      "gitBlob": "a756580bdd9f3b4295ae91e6a1e113d9b509137e",
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/validation/test_application_component_boundaries.py",
+      "sha256": "921b19642b855a477cc1472aea79915edb091d7c6edc2253c8ce057f64737ba4"
+    }
+  },
+  "invocation": [
+    "python3",
+    "-B",
+    "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-components-offline6-control1/run_pure_boundaries.py"
+  ],
+  "limits": {
+    "addressSpaceBytes": 536870912,
+    "cpuSeconds": 30,
+    "ownedAllowanceBytes": 16777216,
+    "singleFileBytes": 8388608,
+    "wallSeconds": 60
+  },
+  "liveFreeBytes": 1207959552,
+  "networkOperations": 0,
+  "ownedRoot": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-components-offline6-actual1",
+  "previousSuitesReplayed": false,
+  "priorActualOwner": {
+    "bytes": 17325,
+    "gitBlob": "260f93efaed194ff590dd526e2c1e729c7327c99",
+    "sha256": "eb3d42979d6886bf431d905df86e27e5593550214b2ef2b08d0dba9e5962463e"
+  },
+  "productInvocations": 0,
+  "ready": false,
+  "resourceLimitsInheritedByNoChild": true,
+  "schema": "pinkha-common-components-six-owner-plan-v1",
+  "selectedValidationPlan": {
+    "bytes": 7168,
+    "gitBlob": "39d3a9ec0ee11a58ce08b6bcc85340df964baf60",
+    "sha256": "414caee48dbd78564eb2aad01ee8c79a963296c404ce656585387fb33a29cc49"
+  },
+  "sourceHandoff": "09968e832d875fc6a99c185ad0fc2ad52f8485e3",
+  "sourceIndex": "e2b80e89dd72fe3590698cf3ed72dca757c0a12a",
+  "status": "NOT_RUN_ROOT_REVIEW_REQUIRED",
+  "testsExecutedDuringPreparation": 0
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "pinkha-application-components-offline-six-actual-v1",
+  "status": "PASS_SIX_NEW_PURE_APPLICATION_COMPONENT_BOUNDARIES_ONLY",
+  "startedAt": 1796051314.273385,
+  "pid": 2,
+  "ppid": 1,
+  "policy": {
+    "wallSeconds": 60,
+    "cpuSeconds": 30,
+    "addressSpaceBytes": 536870912,
+    "fileBytes": 8388608,
+    "ownedBytes": 16777216,
+    "maximumOwnedEntries": 512,
+    "freshFreeBytes": 1224736768,
+    "liveFreeBytes": 1207959552,
+    "openFiles": 64,
+    "expectedMethods": 6,
+    "candidateChildren": 0,
+    "networkOperations": 0
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "selectedMethods": [
+    "test_exact_four_current_sources_restore_only_in_memory",
+    "test_changed_current_source_is_refused",
+    "test_changed_selected_method_span_is_refused",
+    "test_native_ui_mixed_run_refuses_before_materialization",
+    "test_app_product_archive_cannot_replace_native_ui_archive",
+    "test_one_native_ui_family_keeps_original_inventory_and_modes"
+  ],
+  "productAcceptance": false,
+  "swiftTests": 0,
+  "simulatorTests": 0,
+  "remoteCalls": 0,
+  "fixtureScope": "Six new pure source-lineage and NativeUI archive/identity refusal boundaries only; synthetic tiny tar only; no downloads, Darwin, original journeys or product acceptance.",
+  "controllerOriginal": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-components-offline6-control1/run_pure_boundaries.py",
+    "bytes": 21469,
+    "sha256": "f5fd0a84b2f0cac2e942ade2fdc1e631ac3a5dd0d81acdceba29e15395a260fd",
+    "gitBlob": "8706049539a1e652b260c2cead84498f67a56abe",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 403345,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 21469,
+      "st_mtime_ns": 1796051171090498414,
+      "st_ctime_ns": 1796051171090498414
+    }
+  },
+  "validationPlan": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-adapter-prepared1/validation/validation-plan.json",
+    "bytes": 7168,
+    "sha256": "414caee48dbd78564eb2aad01ee8c79a963296c404ce656585387fb33a29cc49",
+    "gitBlob": "39d3a9ec0ee11a58ce08b6bcc85340df964baf60",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 399355,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 7168,
+      "st_mtime_ns": 1796050266042241375,
+      "st_ctime_ns": 1796050266042241375
+    }
+  },
+  "freeBefore": 7044919296,
+  "childrenBefore": [],
+  "result": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-components-offline6-actual1/result.json",
+    "bytes": 2669,
+    "sha256": "a156762913a8d6054922d08f6f2c34d1a545750fe0922ad422e28a96ce562d9a",
+    "gitBlob": "9f5c6d96b18b0be5721fc3e3b74c3bc43750162c"
+  },
+  "sourceUnchanged": true,
+  "childrenAfter": [],
+  "owned": {
+    "allocatedBytes": 684032,
+    "entries": 30
+  },
+  "closedEmptySetupScaffold": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/shared-application-components-offline6-actual1/temporary",
+  "fixtureDirectoriesRemaining": [],
+  "audit": {
+    "denied": [],
+    "writeChecks": 293,
+    "processAttempts": 0,
+    "networkAttempts": 0
+  },
+  "childObservations": [
+    {
+      "pid": 2,
+      "at": 1796051314.2752528,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    },
+    {
+      "pid": 2,
+      "at": 1796051314.4487977,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    }
+  ],
+  "durationSeconds": 0.1767461160052335,
+  "freeAfter": 7044235264,
+  "rusage": {
+    "userCPUSeconds": 0.12066199999999999,
+    "systemCPUSeconds": 0.09430899999999999,
+    "maximumRSSKiB": 25480
+  },
+  "exitCode": 0,
+  "finishedAt": 1796051314.4501517
+}
