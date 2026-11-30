@@ -1,0 +1,61 @@
+{
+  "schema": "pinkha-application-stage-original-custody-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "basisConsumer": "41b822e13cb5a58e40ad71e5ef9bf914f69a5a2e",
+  "currentActivationSource": "1b99d7261cb7e4b0da5335d33ba3c0beb8aae497",
+  "pairs": [
+    {
+      "beforePath": "before/application_inputs.py",
+      "afterPath": "after/application_inputs.py",
+      "before": {
+        "gitBlob": "15a58ead224dbef4695a975d5774454936e5ce91",
+        "bytes": 49998,
+        "sha256": "076c27b49f070b38de9ead251d451a6b0839f17830d0a885311c3ba6e123ca2f"
+      },
+      "after": {
+        "gitBlob": "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+        "bytes": 51709,
+        "sha256": "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74"
+      },
+      "operations": [
+        {
+          "offset": 39545,
+          "before": "        result = {\"workspaceState\": self.h[\"file_ref\"](state_path), \"checkouts\": found, \"localPackages\": local,\n                  \"actualResolvedLock\": self.h[\"file_ref\"](lock_path), \"historicalMain56Claimed\": False}\n        self.h[\"write\"](self.evidence / (\"application-checkouts-\" + stage + \".json\"), result)",
+          "after": "        require(stage in (\"after-resolve\", \"after-app\", \"after-ui\"),\n                \"Fixed original compiler checkout stage required\")\n        workspace_origin, lock_origin = self.h[\"file_ref\"](state_path), self.h[\"file_ref\"](lock_path)\n        require(workspace_origin[\"bytes\"] == len(state_raw) and workspace_origin[\"sha256\"] == digest(state_raw)\n                and lock_origin[\"bytes\"] == len(raw) and lock_origin[\"sha256\"] == digest(raw),\n                \"Actual original workspace/lock changed before stage custody\")\n        workspace_original = self.retain(stage + \".workspace-state.original.json\", state_raw)\n        lock_original = self.retain(stage + \".resolved-lock.original.json\", raw)\n        result = {\"stage\": stage, \"workspaceState\": workspace_origin, \"checkouts\": found, \"localPackages\": local,\n                  \"actualResolvedLock\": lock_origin, \"historicalMain56Claimed\": False,\n                  \"workspaceStateOriginal\": workspace_original, \"actualResolvedLockOriginal\": lock_original}\n        self.h[\"write\"](self.evidence / (\"application-checkouts-\" + stage + \".json\"), result)"
+        },
+        {
+          "offset": 48662,
+          "before": "    for reference in resolution[\"checkoutProofs\"].values():\n        proof = decode(body(reference))\n        require(body(proof[\"actualResolvedLock\"]) == genuine_lock\n                and set(proof[\"checkouts\"]) == set(expected) and proof[\"localPackages\"] == spec[\"expectedLocalPackages\"],\n                \"Actual complete compiler checkout identity set differs\")\n        body(proof[\"workspaceState\"])",
+          "after": "    for stage, reference in resolution[\"checkoutProofs\"].items():\n        proof = decode(body(reference))\n        require(proof.get(\"stage\") == stage, \"Actual checkout evidence stage differs\")\n        originals = {}\n        for key, copied_key, suffix in ((\"workspaceState\", \"workspaceStateOriginal\", \".workspace-state.original.json\"),\n                                        (\"actualResolvedLock\", \"actualResolvedLockOriginal\", \".resolved-lock.original.json\")):\n            origin, copied = proof[key], proof[copied_key]\n            raw = body(copied)\n            require(isinstance(origin, dict) and set(origin) == {\"path\", \"bytes\", \"sha256\"}\n                    and isinstance(origin[\"path\"], str) and Path(origin[\"path\"]).is_absolute()\n                    and origin[\"path\"] != copied[\"path\"] and Path(copied[\"path\"]).name == stage + suffix\n                    and origin[\"bytes\"] == len(raw) and origin[\"sha256\"] == digest(raw),\n                    \"Copied stage original differs from its literal live-origin reference\")\n            originals[key] = raw\n        require(originals[\"actualResolvedLock\"] == genuine_lock\n                and set(proof[\"checkouts\"]) == set(expected) and proof[\"localPackages\"] == spec[\"expectedLocalPackages\"],\n                \"Actual complete compiler checkout identity set differs\")"
+        }
+      ]
+    },
+    {
+      "beforePath": "before/build_application.py",
+      "afterPath": "after/build_application.py",
+      "before": {
+        "gitBlob": "434c289d3721b6807d1726849607f6ed67e7d3c7",
+        "bytes": 72218,
+        "sha256": "8fecd01bc74dadd081de11414563ca2c334ab5435a3036f39d1df15c58f46d54"
+      },
+      "after": {
+        "gitBlob": "710611daae87411f3d4aab5d18a156c169f6132c",
+        "bytes": 72218,
+        "sha256": "720eb8d5c4f8534c5f81ddf4530a2a5ab511818572dab3fba51b1c80941d6d79"
+      },
+      "operations": [
+        {
+          "offset": 3447,
+          "before": "APPLICATION_HELPER_SHA = \"076c27b49f070b38de9ead251d451a6b0839f17830d0a885311c3ba6e123ca2f\"",
+          "after": "APPLICATION_HELPER_SHA = \"f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74\""
+        }
+      ]
+    }
+  ],
+  "wholeForward": true,
+  "wholeReverse": true,
+  "pairCount": 2,
+  "operationCount": 3,
+  "scope": "Retain original per-stage workspace-state and lock bytes; read those copied originals with exact live-origin size/hash joins. Full build caller only follows helper SHA. No installation, resolver, compilation, graph, module, budget or ownership change.",
+  "selected13SourceUnchanged": true
+}

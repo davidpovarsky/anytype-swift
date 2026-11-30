@@ -1,0 +1,196 @@
+{
+  "schema": "pinkha-hosted-miniapps-source-resource-proof-v1",
+  "profiles": [
+    {
+      "profile": "mounted-eight",
+      "originalMethods": [
+        [
+          "heart-prepare",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+          600
+        ],
+        [
+          "heart-return-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+          600
+        ],
+        [
+          "heart-replay-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
+          600
+        ],
+        [
+          "heart-native-readback",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument",
+          600
+        ],
+        [
+          "heart-native-adapter",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent",
+          600
+        ],
+        [
+          "any-mounted-r2",
+          "AnytypeTests",
+          "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+          300
+        ],
+        [
+          "any-mounted-pending",
+          "AnytypeTests",
+          "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+          300
+        ],
+        [
+          "any-real-warm-cold",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+          1200
+        ]
+      ],
+      "sourceMethodsUnchanged": true,
+      "originalWorstCaseAt80": {
+        "liveFloorBytes": 2147483648,
+        "concurrentReserveBytes": 134217728,
+        "maximumOwnedBytes": null,
+        "phaseSeconds": 30000,
+        "cleanupSeconds": 600,
+        "maximumDirectCommands": 256,
+        "derivedWorstCaseDirectCalls": 230,
+        "sumOfDeclaredChildTimeoutSeconds": 28590,
+        "actualProductAndSimulatorAllocationBound": null,
+        "executionWindowGranted": false
+      },
+      "hostedFixedChildSeconds": 14430,
+      "hostedFixedDirectCommands": 72,
+      "binaryContribution": "180 seconds and two original read-only commands per actual App binary",
+      "ownerClosureAllowance": "five seconds per direct call plus 26 terminal seconds",
+      "inputSeconds": 1800,
+      "pureControllerReserveSeconds": 300,
+      "activeSeconds": 19800,
+      "cleanupSeconds": 600,
+      "maximumActualBinaryCountForThisWholeJourney": 15,
+      "actualBinaryCount": null,
+      "actualAllocatedCapacity": null,
+      "perCommandTimeoutsChanged": false
+    },
+    {
+      "profile": "heart-files-and-isolation",
+      "originalMethods": [
+        [
+          "heart-prepare",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+          600
+        ],
+        [
+          "heart-return-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+          600
+        ],
+        [
+          "heart-file-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay",
+          720
+        ],
+        [
+          "isolation-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+          1620
+        ],
+        [
+          "isolation-native",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback",
+          600
+        ]
+      ],
+      "sourceMethodsUnchanged": true,
+      "originalWorstCaseAt80": {
+        "liveFloorBytes": 2147483648,
+        "concurrentReserveBytes": 134217728,
+        "maximumOwnedBytes": null,
+        "phaseSeconds": 30000,
+        "cleanupSeconds": 600,
+        "maximumDirectCommands": 256,
+        "derivedWorstCaseDirectCalls": 215,
+        "sumOfDeclaredChildTimeoutSeconds": 25590,
+        "actualProductAndSimulatorAllocationBound": null,
+        "executionWindowGranted": false
+      },
+      "hostedFixedChildSeconds": 11430,
+      "hostedFixedDirectCommands": 57,
+      "binaryContribution": "180 seconds and two original read-only commands per actual App binary",
+      "ownerClosureAllowance": "five seconds per direct call plus 26 terminal seconds",
+      "inputSeconds": 1800,
+      "pureControllerReserveSeconds": 300,
+      "activeSeconds": 19800,
+      "cleanupSeconds": 600,
+      "maximumActualBinaryCountForThisWholeJourney": 31,
+      "actualBinaryCount": null,
+      "actualAllocatedCapacity": null,
+      "perCommandTimeoutsChanged": false
+    },
+    {
+      "profile": "any-files-and-account-isolation",
+      "originalMethods": [
+        [
+          "heart-prepare",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+          600
+        ],
+        [
+          "any-file-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles",
+          1620
+        ]
+      ],
+      "sourceMethodsUnchanged": true,
+      "originalWorstCaseAt80": {
+        "liveFloorBytes": 2147483648,
+        "concurrentReserveBytes": 134217728,
+        "maximumOwnedBytes": null,
+        "phaseSeconds": 30000,
+        "cleanupSeconds": 600,
+        "maximumDirectCommands": 256,
+        "derivedWorstCaseDirectCalls": 200,
+        "sumOfDeclaredChildTimeoutSeconds": 21330,
+        "actualProductAndSimulatorAllocationBound": null,
+        "executionWindowGranted": false
+      },
+      "hostedFixedChildSeconds": 7170,
+      "hostedFixedDirectCommands": 42,
+      "binaryContribution": "180 seconds and two original read-only commands per actual App binary",
+      "ownerClosureAllowance": "five seconds per direct call plus 26 terminal seconds",
+      "inputSeconds": 1800,
+      "pureControllerReserveSeconds": 300,
+      "activeSeconds": 19800,
+      "cleanupSeconds": 600,
+      "maximumActualBinaryCountForThisWholeJourney": 54,
+      "actualBinaryCount": null,
+      "actualAllocatedCapacity": null,
+      "perCommandTimeoutsChanged": false
+    }
+  ],
+  "githubHostedJobMaximumSeconds": 21600,
+  "primaryDocumentation": "https://docs.github.com/en/actions/reference/limits",
+  "actionStepBudgetSeconds": 900,
+  "entryActiveAndCleanupBudgetSeconds": 20400,
+  "unallocatedWorkflowOverheadSeconds": 300,
+  "actualResourceObservationPerformed": false,
+  "allocationFieldsRemainNull": true,
+  "wholeInputAndProductRoundingBytes": 16384,
+  "capacityIsNotValidatedBySource": true,
+  "originalMacRoutesUnchanged": true,
+  "ifActualBoundEnvelopeDoesNotFit": "Refuse this hosted profile before any child or device; retain original Mac fallback. No timeout truncation, omitted binary, reduced method cohort or invented acceptance is allowed."
+}

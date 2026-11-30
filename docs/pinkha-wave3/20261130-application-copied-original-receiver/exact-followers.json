@@ -1,0 +1,159 @@
+{
+  "schema": "pinkha-hosted-miniapps-application-origin-follower-map-v1",
+  "status": "EXACT_SOURCE_FOLLOWERS_IDENTIFIED_PENDING_ORIGINAL_PRODUCTS",
+  "currentConsumer": "41b822e13cb5a58e40ad71e5ef9bf914f69a5a2e",
+  "currentSDK": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+  "primaryFullBuildInputs": [
+    {
+      "path": "Tools/PinkhaHostedAcceptance/build_application.py",
+      "commit": "41b822e13cb5a58e40ad71e5ef9bf914f69a5a2e",
+      "gitBlob": "434c289d3721b6807d1726849607f6ed67e7d3c7",
+      "bytes": 72218,
+      "sha256": "8fecd01bc74dadd081de11414563ca2c334ab5435a3036f39d1df15c58f46d54"
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application_inputs.py",
+      "commit": "41b822e13cb5a58e40ad71e5ef9bf914f69a5a2e",
+      "gitBlob": "15a58ead224dbef4695a975d5774454936e5ce91",
+      "bytes": 49998,
+      "sha256": "076c27b49f070b38de9ead251d451a6b0839f17830d0a885311c3ba6e123ca2f"
+    },
+    {
+      "path": ".github/workflows/pinkha-application-build.yml",
+      "commit": "41b822e13cb5a58e40ad71e5ef9bf914f69a5a2e",
+      "gitBlob": "4ff7e73304a76de44bd1822d3aa9e57b7ae7e30c",
+      "bytes": 2205,
+      "sha256": "80116a294913867c596109dd53d692932d71ccab160df4eb40169026136caf77"
+    }
+  ],
+  "preservedHostedPacket": {
+    "handoff": "38ef5a1ae96a30adb1ec08e513266f3512eca923",
+    "index": "66525b0c9e49d3df1a28b63d2b3e3ac69e757633",
+    "admission": "bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6",
+    "materializer": "29e79746d7655b1bff743ddc91f4ae59f48e8b64"
+  },
+  "findings": [
+    {
+      "id": "producer-copy-custody",
+      "state": "SOURCE_CORRECTION_SEALED_NOT_RUN",
+      "paths": [
+        "Tools/PinkhaHostedAcceptance/application_inputs.py",
+        "Tools/PinkhaHostedAcceptance/build_application.py"
+      ],
+      "before": [
+        "15a58ead224dbef4695a975d5774454936e5ce91",
+        "434c289d3721b6807d1726849607f6ed67e7d3c7"
+      ],
+      "after": [
+        "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+        "710611daae87411f3d4aab5d18a156c169f6132c"
+      ],
+      "detail": "The old full-build helper emitted live workspace/lock refs but the build artifact retained only evidence/Products. Its receiver needed those whole bytes. Apple now copies both originals at each of three compiler stages and reads the copies after matching their literal live-origin metadata. The selected13 observation route remains unchanged."
+    },
+    {
+      "id": "six-copy-receiver",
+      "state": "PREPARED_PURE_SOURCE_NOT_INTEGRATED_OR_EXECUTED",
+      "paths": [
+        "Tools/PinkhaHostedMiniApps/application_stage_custody.py"
+      ],
+      "after": [
+        "29455de5e20aadd8b488e62f0115d93d7191d815"
+      ],
+      "detail": "The new fixed six-copy input proof reads only stage-qualified copied refs via the existing authenticated read_original callback, checks exact original path/bytes/SHA and all stage locks against the genuine generated lock, and permits workspace-state to differ between stages. It creates no global live-path alias and grants no full product acceptance."
+    },
+    {
+      "id": "application-origin-gate",
+      "state": "NECESSARY_FOLLOWER_PENDING_FINAL_FULL_GRAPH",
+      "paths": [
+        "Tools/PinkhaHostedMiniApps/current_mounted_admission.py",
+        "Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py"
+      ],
+      "functions": [
+        "admit",
+        "source_and_resolution",
+        "sdk_materialization"
+      ],
+      "detail": "Add an explicit application-v1 path with the exact new producer caller and original application_inputs helper. Reuse its existing admit_application_product_inputs; do not substitute selected13 observation PASS. Preserve the packages-v1 path whole. Keep complete App/UI source snapshots,29 module roots,64native/10UI compiler FileLists,actual native49d/split Swift,Products inventory/descriptors and actual signature/runtime checks."
+    },
+    {
+      "id": "application-command-custody",
+      "state": "NECESSARY_FOLLOWER_PENDING",
+      "paths": [
+        "Tools/PinkhaHostedMiniApps/current_mounted_admission.py"
+      ],
+      "functions": [
+        "command",
+        "admit"
+      ],
+      "detail": "Original full Application installer and four check commands use original73bb owner records with ownerSchema/originalResult and application-owned paths, while ordinary compiler commands use the retained outer PASS_EXIT_0 shape. Admit only those exact fixed installer/check labels and their original result/log/process-exit/witnessed-descendant refs; retain existing compiler command checks. Do not treat differently shaped records as generic successful commands."
+    },
+    {
+      "id": "application-graph",
+      "state": "ACTUAL_OBSERVATION_AND_ROOT_REVIEW_REQUIRED",
+      "paths": [
+        "Tools/PinkhaHostedAcceptance/application-inputs.json",
+        "Tools/PinkhaHostedMiniApps/current_mounted_admission.py"
+      ],
+      "detail": "The old receiver hard-pins Main56 and two state changes. The full Application graph is a different explicit contract. Current prepared candidate78 has no approved actual local table. The selected13 route observes its genuine lock/workspace/local table; Root must review those actuals and publish a full-build input follower. Historical56 or source-only78 is not runtime approval."
+    },
+    {
+      "id": "application-artifact-names",
+      "state": "NECESSARY_EXACT_MODE_FOLLOWER_PENDING_PRODUCTS",
+      "paths": [
+        "Tools/PinkhaHostedMiniApps/hosted_inputs.py"
+      ],
+      "functions": [
+        "materialize"
+      ],
+      "detail": "For application-v1 use source-declared pinkha-application-evidence-<run>-<attempt> and pinkha-application-products-<run>-<attempt>; old packages-v1 names remain intact. Require one successful actual App run, exact metadata/digests/member inventory and the existing complete Products tar checks. No archive download or source graph resolution occurs in this proposal."
+    },
+    {
+      "id": "source-control-closure",
+      "state": "NECESSARY_EXACT_FOLLOWER_PENDING",
+      "paths": [
+        "Tools/PinkhaHostedMiniApps/hosted_context.py",
+        "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.ready-false.json",
+        "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.ready-false.json",
+        "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.ready-false.json"
+      ],
+      "detail": "Retain all22 existing required control paths and add only the exact Application helper/copy-proof dependencies used by a future integrated receiver. Refresh each whole pin and actual source/module binding; do not relax the complete control-set check or infer runtime admission from hashes alone."
+    },
+    {
+      "id": "companion-focused-reuse",
+      "state": "SOURCE_PEER_CLOSED_EXACT_RECEIVER_FOLLOWER_PENDING",
+      "paths": [
+        "Tools/PinkhaHostedMiniApps/current_mounted_admission.py"
+      ],
+      "functions": [
+        "companion_repository_selection",
+        "companion"
+      ],
+      "producerHandoff": "d70eadf1bc3241ba5c28b19cc508d70627b140bf",
+      "peer": "84295ef16c78a187b8219394a53d469c9956ffbd",
+      "detail": "Bind explicit companionPredecessor, future executed specification/ready delta and exact new helper/reader. Read REUSED_VERIFIED_UNMODIFIED_FIVE_PASS with original46390710577 full384/six-pin/runtime proof and focusedTestsExecutedHere=0/focusedResolverExecutedHere=false. Preserve original2ae1024+1 plus genuine Platform lock, full actual pre/post source rows, paired Mini compiler/signature/archive checks and literal later UI failures."
+    },
+    {
+      "id": "application-companion-compatibility",
+      "state": "SDK_OWNER_SOURCE_AUDIT_PENDING_NO_EQUIVALENCE_CLAIM",
+      "owner": "sdk_hanlin",
+      "detail": "The pending companion deliberately remains4f/packages-v1/2ae1024+fixture. Applicationd07 includes H6, AgentSession/model-host and Presentation input changes. The existing imported1025 equality gate cannot be relabeled as application-v1. SDK owns the exact target/bridge/runtime dependency-closure comparison; any permitted compatibility must be specific and source-qualified, followed by actual product acceptance."
+    },
+    {
+      "id": "companion-artifact-authority",
+      "state": "EXISTING_AUTHORITY_NOT_ESTABLISHED",
+      "detail": "Root's exact names-only Anytype Actions census found only NOTIFY_DEVICE_ID,NOTIFY_DEVICE_TOKEN,PINKHA_NATIVE_COMPILER_URL,PINKHA_NATIVE_SOURCE_URL. No existing Hanlin artifact-read credential is established. Public repository status does not authorize the Actions download. Keep cross-repository transport inactive; do not repurpose native URLs or presume the Anytype job token can read Hanlin. Original Scaleway fallback remains when its unchanged capacity/identity gates fit."
+    }
+  ],
+  "preservedAcceptance": {
+    "originalMini8": "Unchanged eight exact selectors, original Heart preparation/readback, real mounted R1/R2, warm/cold authentication and ACK/CAS/engine/account gates.",
+    "freshJourneys": "Fresh Heart FileWorkshop/isolation and Any FileWorkshop/account isolation remain separate profiles with original install/source-state ordering; cannot append them after Mini8's installed FileWorkshop state.",
+    "runtimeScopes": "No source proof or prior pure unit PASS is product/UI/runtime acceptance.",
+    "products": {
+      "app": null,
+      "ui": null,
+      "companion": null
+    },
+    "additionalTestsExecuted": 0
+  },
+  "conclusion": "Finish the narrow copied-original source join now; integrate the complete Application receiver only after actual selected13 observation is reviewed and companion source compatibility is explicitly qualified. No old packages-v1 gate will be executed against Application41b/d07."
+}

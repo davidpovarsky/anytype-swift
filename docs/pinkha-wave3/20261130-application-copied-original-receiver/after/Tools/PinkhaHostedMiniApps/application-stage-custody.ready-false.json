@@ -1,0 +1,69 @@
+{
+  "schema": "pinkha-hosted-application-stage-custody-binding-v1",
+  "ready": false,
+  "status": "PREPARED_SOURCE_ONLY_FULL_APPLICATION_RECEIVER_AND_PRODUCTS_PENDING",
+  "applicationStageCustody": {
+    "path": "Tools/PinkhaHostedMiniApps/application_stage_custody.py",
+    "mode": "100644",
+    "gitBlob": "29455de5e20aadd8b488e62f0115d93d7191d815",
+    "bytes": 7366,
+    "sha256": "07e1d1075c9d1bf3ae1d8af4b3ab3a7322820f3d7f4239930aeeaf9a78cef53e"
+  },
+  "producer": {
+    "sourceBasis": "41b822e13cb5a58e40ad71e5ef9bf914f69a5a2e",
+    "sourceHandoff": "4ace1d4b5bf5866df7a13cd53692a0b4c8983fec",
+    "sourceIndex": "18550e4bc408cd85f75cbddf9f2b74a955305301",
+    "caller": {
+      "repositoryPath": "Tools/PinkhaHostedAcceptance/build_application.py",
+      "gitBlob": "710611daae87411f3d4aab5d18a156c169f6132c",
+      "bytes": 72218,
+      "sha256": "720eb8d5c4f8534c5f81ddf4530a2a5ab511818572dab3fba51b1c80941d6d79"
+    },
+    "helper": {
+      "repositoryPath": "Tools/PinkhaHostedAcceptance/application_inputs.py",
+      "gitBlob": "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+      "bytes": 51709,
+      "sha256": "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74"
+    },
+    "custodyContract": "3dbb9cde53237defda392582e00d2dacbb2caf16",
+    "fullInverse": "2ba2acf48c128422e003c9af703c705b6060e75d"
+  },
+  "scope": {
+    "stages": [
+      "after-resolve",
+      "after-app",
+      "after-ui"
+    ],
+    "copiesPerStage": 2,
+    "copiedFields": [
+      "workspaceStateOriginal",
+      "actualResolvedLockOriginal"
+    ],
+    "preservedLiveOriginFields": [
+      "workspaceState",
+      "actualResolvedLock"
+    ],
+    "originalLivePathsNeverOpened": true,
+    "globalAliasMapForbidden": true,
+    "fullDependencyGraphAdmission": false,
+    "AppProductAdmission": false,
+    "companionAdmission": false,
+    "runtimeAcceptance": false
+  },
+  "runtimeBindings": {
+    "sourceCommit": null,
+    "sourceTree": null,
+    "runID": null,
+    "runAttempt": null,
+    "appEvidence": null,
+    "appProducts": null,
+    "companionEvidence": null
+  },
+  "integration": {
+    "call": "admit_application_stage_copies(receipt, contract['app'], custody.read)",
+    "requirePrior": "Whole artifact/member custody and exact Application mode/control/source binding.",
+    "requireAfter": "Unchanged full-product, compiler FileList, native/generated-Swift, complete graph and original Application input admission; separately qualified companion compatibility.",
+    "materializerRule": "Each of the six distinct copied refs maps directly to its own exact artifact member. Existing uniqueness rules remain. Live-origin paths remain inside the unchanged original stage proof and are not keys in a new global alias table.",
+    "legacyRoute": "The frozen packages-v1/1025 receiver and original eight methods remain unchanged."
+  }
+}

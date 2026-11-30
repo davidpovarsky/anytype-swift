@@ -1,0 +1,14 @@
+{
+  "schema": "pinkha-read-only-qualification-observer-refusal-v1",
+  "candidateRerun": false,
+  "originalProvider": {
+    "chunk_id": "b34491",
+    "exit_code": 1,
+    "wall_time_seconds": 4.6874e-05,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 20, in <module>\n  File \"<stdin>\", line 18, in ident\nAssertionError\n"
+  },
+  "failedPredicate": "assert p.lstat()==s after p.read_bytes()",
+  "scope": "Read-only evidence identity observer after actual successful twelve-test invocation; no test or source mutation.",
+  "limitation": "Original observer did not print the failing path/stat tuple. Complete stat_result equality includes access time; its exact changed field was not retained.",
+  "correction": "Use the same explicit nine stable metadata fields as the accepted test owner, O_NOATIME and O_NOFOLLOW; compare path/opened descriptor before and after each whole read. Preserve this original observer refusal, and do not rerun tests."
+}

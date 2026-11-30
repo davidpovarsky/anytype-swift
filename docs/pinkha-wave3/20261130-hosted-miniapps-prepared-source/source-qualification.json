@@ -1,0 +1,461 @@
+{
+  "schema": "pinkha-hosted-miniapps-source-qualification-v1",
+  "status": "PASS_WHOLE_SOURCE_DATA_INVERSES_AND_STATIC_PARSE_RUNTIME_NOT_RUN",
+  "startedAt": 1796031732.2966774,
+  "finishedAt": 1796031732.5495396,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "pid": 2,
+  "pairs": [
+    {
+      "beforePath": "before/hosted_context.py",
+      "afterPath": "Tools/PinkhaHostedMiniApps/hosted_context.py",
+      "before": {
+        "bytes": 11836,
+        "sha256": "92cb8f7a81ffed1bf6cf2708ebabe42beee14f8d3fe75994c03732ced19f6757",
+        "gitBlob": "c600b7b6da80ce20f06a2b648acba4473ff02395"
+      },
+      "after": {
+        "bytes": 14237,
+        "sha256": "84604dc2eca27b960e5d0100191a878315131c876e3d998d8010f4fe0abf763b",
+        "gitBlob": "75495d1593c12d1713978ff3aa3e0b5a681d6625"
+      },
+      "operations": 5,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "unchangedDeclarations": [
+        "require",
+        "decode",
+        "sha",
+        "git_blob",
+        "relative",
+        "physical",
+        "stable",
+        "put",
+        "write",
+        "mac_memory",
+        "safe_environment"
+      ],
+      "changedDeclarations": [
+        "environment",
+        "request_input"
+      ],
+      "removedDeclarations": [],
+      "addedDeclarations": []
+    },
+    {
+      "beforePath": "before/run_hosted_mounted.py",
+      "afterPath": "Tools/PinkhaHostedMiniApps/run_hosted_mounted.py",
+      "before": {
+        "bytes": 56539,
+        "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6",
+        "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9"
+      },
+      "after": {
+        "bytes": 56066,
+        "sha256": "0e6ecc7cc06a496a4fc90794054c247d1581bf24e1e6a72b4f1d0078013ce6dc",
+        "gitBlob": "2dbcde9db438a67ab7817a079c82ff386cf34f22"
+      },
+      "operations": 20,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "unchangedDeclarations": [
+        "require",
+        "raw",
+        "sha",
+        "write_bytes",
+        "write",
+        "load",
+        "lock_pair",
+        "unlock_pair",
+        "Budget",
+        "DiskGuard",
+        "Calls",
+        "OriginalHelperCommands",
+        "target_entry",
+        "set_at",
+        "bind_descriptor",
+        "owned_container",
+        "retain_report",
+        "qualify_mounted_report",
+        "qualify_any_report"
+      ],
+      "changedDeclarations": [],
+      "removedDeclarations": [
+        "main"
+      ],
+      "addedDeclarations": [
+        "run_hosted"
+      ],
+      "completeOriginalExecuteMethod": {
+        "bytes": 5493,
+        "sha256": "2be8f882afc01c214b2c66d7d884674b630f58730328dbb3e1183523354d9f0a",
+        "gitBlob": "586fa889e7097faca20e479f2fc5b36181a5cfbf"
+      }
+    },
+    {
+      "beforePath": "before/run_hosted_files.py",
+      "afterPath": "Tools/PinkhaHostedMiniApps/run_hosted_files.py",
+      "before": {
+        "bytes": 58014,
+        "sha256": "78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55",
+        "gitBlob": "dd3fdff091c712b6f9784272c5535cb93c04e370"
+      },
+      "after": {
+        "bytes": 57529,
+        "sha256": "2599e9308583bcbe3595ce45ad5bcc5f4b96911e06064a44a880fd3933d9745e",
+        "gitBlob": "14dce2dbd1fd052cad62f1388eea4f3967195472"
+      },
+      "operations": 20,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "unchangedDeclarations": [
+        "require",
+        "raw",
+        "sha",
+        "write_bytes",
+        "write",
+        "load",
+        "lock_pair",
+        "unlock_pair",
+        "Budget",
+        "DiskGuard",
+        "Calls",
+        "OriginalHelperCommands",
+        "target_entry",
+        "set_at",
+        "bind_descriptor",
+        "owned_container",
+        "retain_report",
+        "qualify_mounted_report",
+        "qualify_any_report"
+      ],
+      "changedDeclarations": [],
+      "removedDeclarations": [
+        "main"
+      ],
+      "addedDeclarations": [
+        "run_hosted"
+      ],
+      "completeOriginalExecuteMethod": {
+        "bytes": 5484,
+        "sha256": "b9b9acb768231cd887918c5e715ffff481e734b603cef9ba0f4ca3c91eda6aef",
+        "gitBlob": "0a848f14e41f720cc5130580621d50082c8e5676"
+      }
+    },
+    {
+      "beforePath": "before/hosted_inputs.py",
+      "afterPath": "Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+      "before": {
+        "bytes": 27513,
+        "sha256": "b02dd9051f3462432dc1c9a3f0a9f17543a4d3677190362cfdf3321f6871fdf2",
+        "gitBlob": "e358eb7a944ba47eeda3daa041bb6e8f22af1d12"
+      },
+      "after": {
+        "bytes": 36629,
+        "sha256": "e23295d860f2697eb82f2b414bc05630050d87e01a6c067289d40f122682879a",
+        "gitBlob": "29e79746d7655b1bff743ddc91f4ae59f48e8b64"
+      },
+      "operations": 25,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "unchangedDeclarations": [
+        "physical",
+        "configure",
+        "remaining",
+        "write",
+        "archive_index",
+        "retain_member",
+        "tar_products",
+        "preceding_artifact_metadata",
+        "previous_window"
+      ],
+      "changedDeclarations": [
+        "download_artifact",
+        "origin_checked",
+        "materialize"
+      ],
+      "removedDeclarations": [],
+      "addedDeclarations": [
+        "companion_products"
+      ]
+    },
+    {
+      "beforePath": "before/profiles/mounted-eight.ready-false.json",
+      "afterPath": "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.ready-false.json",
+      "before": {
+        "bytes": 20227,
+        "sha256": "0ef7d7e07f1baceb11085e461256e6e4b47bf09572645f17e5a8737661f4c3c3",
+        "gitBlob": "267b03a1d0f3b69ef8c527107c908693cc89b025"
+      },
+      "after": {
+        "bytes": 33165,
+        "sha256": "c73ad0327a5bdf85343dcd068e16574449754dbfbb32ec24141f923cba4cfbd9",
+        "gitBlob": "9d7c36bb51679f447d0f93dd181be90eafe1deab"
+      },
+      "operations": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "beforePath": "before/profiles/heart-files-and-isolation.ready-false.json",
+      "afterPath": "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.ready-false.json",
+      "before": {
+        "bytes": 20253,
+        "sha256": "d8bf45714a0ec5213e0acd79275f47ccdc5e378d6cdaefcc870d5b47d8e9b8c1",
+        "gitBlob": "37383f25ce47c9f6f5a3d7389266850383b2db7a"
+      },
+      "after": {
+        "bytes": 34095,
+        "sha256": "6ecc84cd6b41e507622d4a0be8a918b1967d4f9c11e6c1b25e1a297fd4e200d7",
+        "gitBlob": "68f7515d3a1275033b8ceb90eb9b40115ab0dc46"
+      },
+      "operations": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "beforePath": "before/profiles/any-files-and-account-isolation.ready-false.json",
+      "afterPath": "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.ready-false.json",
+      "before": {
+        "bytes": 19748,
+        "sha256": "65fc04274c04a57f946aeb7fae020ea4a942808e90549cbf5debf3c8b3287bb3",
+        "gitBlob": "5caa1154c1abb3c75e5042bdabda132a62b97351"
+      },
+      "after": {
+        "bytes": 33560,
+        "sha256": "69dfa76cca532f78e7035a6bf1308d939dea112c08d95a17fc4c252cd45f6ffa",
+        "gitBlob": "58e600c07865fa2cc199137527e48dc49373d40b"
+      },
+      "operations": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "beforePath": "before/registration/pinkha-current-product-editor.yml.inactive",
+      "afterPath": "Tools/PinkhaHostedMiniApps/registration/pinkha-current-miniapps.yml.inactive",
+      "before": {
+        "bytes": 7623,
+        "sha256": "ee3160159e5238dad485dd82cd9e4fd06681393143f8bef3d631931b6aaca933",
+        "gitBlob": "a8406be38d2d9512faed8c56dc8cd21e8dba6cfc"
+      },
+      "after": {
+        "bytes": 3662,
+        "sha256": "4bdaa0567df454922e3dc861aee07b9a0dc788a6c761f85439398c16199dae15",
+        "gitBlob": "3544b683bcfb69a426c4834838fc10e2de845707"
+      },
+      "operations": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "wholeCopies": [
+    {
+      "path": "Tools/PinkhaHostedMiniApps/current_mounted_admission.py",
+      "bytes": 70508,
+      "sha256": "1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd",
+      "gitBlob": "bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6",
+      "wholeOriginalPreserved": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py",
+      "bytes": 71202,
+      "sha256": "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
+      "gitBlob": "fc31c4827c7775976ace48d28223f5bdef588a65",
+      "wholeOriginalPreserved": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/current_file_isolation_results.py",
+      "bytes": 11398,
+      "sha256": "f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470",
+      "gitBlob": "659d35a7685f4abed32b4bed4f11247fc3f70360",
+      "wholeOriginalPreserved": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/current_file_isolation_selection.py",
+      "bytes": 4270,
+      "sha256": "b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08",
+      "gitBlob": "82d80e533408a65140eb247c65387ed92e8fc2ca",
+      "wholeOriginalPreserved": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/data/sdk-physical-map.original.json",
+      "bytes": 181326,
+      "sha256": "8bfa9f1bb98b3611a7f3ea74568e216c9e6a6c6c22c7fb53e54d6fdbdb82f42b",
+      "gitBlob": "39a3f7a0cd314a45e3e85d617052da751cee4d3d",
+      "wholeOriginalPreserved": true
+    },
+    {
+      "path": "Tools/AnyEnginePort/native_ui_transition_contract.py",
+      "bytes": 12615,
+      "sha256": "42d56e2193643fde5ae6f329b63a123fee89a2ef22d858e3bea8aeb94cd0d3d5",
+      "gitBlob": "242cfe6ecaa6302a106f0f908ca47124f47e393b",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation/w3_native_apple_device_continuation_20261129/mac/runtime_identity.py",
+      "bytes": 10849,
+      "sha256": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48",
+      "gitBlob": "240088b3db41016fde1b305168afcec3abd068da",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/owned73bb.py",
+      "bytes": 63344,
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/MiniApps/acceptance_profile.py",
+      "bytes": 2060,
+      "sha256": "a59b175d5e8fcd000224bc2399207557f60b64e5955e76f57ebe4a1e14264de6",
+      "gitBlob": "e742c69de981688c43cc24afaac64d5f98f00c1b",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/MiniApps/consumer_runtime_boundary.py",
+      "bytes": 4898,
+      "sha256": "dded54e5c5dda69a68215d1872ce8c6ad01873e11b49a806b4d78a2acc57d807",
+      "gitBlob": "5ffe7b4a97a4b376d406887a778f26f523e5ea50",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/MiniApps/file_acceptance.py",
+      "bytes": 9344,
+      "sha256": "56d5a19adb4ce7c2b945e8becab5808357dff9c12933f518e6a9c5e31af5e5e9",
+      "gitBlob": "cd73c24ce0424b93f604629fb86fb161a46fa3bf",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/MiniApps/isolation_acceptance.py",
+      "bytes": 9681,
+      "sha256": "72def94c96f36902439ccde96335a6bc4fa2bddb44615bf5ac84249cb2676015",
+      "gitBlob": "d2839f25c80118eb470c2c5e3858d6daa159fed0",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/MiniApps/receipt_admission.py",
+      "bytes": 29997,
+      "sha256": "0290645de02ecbc9511af9b647e2f70befad79d7805de617476d6ddb84cc4285",
+      "gitBlob": "e2e0a1263c9d24d1d4512e8f93c62616bde589e9",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/MiniApps/run_receipt_acceptance.py",
+      "bytes": 26211,
+      "sha256": "2ac119a3504fd27a8c628c37eb5e29f4fb66c2dcaa4b2021c39ec9eb1bc00251",
+      "gitBlob": "c4d14ca282dd987ccdd37e5802bd82f05d53a1f0",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/MiniApps/selection.py",
+      "bytes": 4172,
+      "sha256": "97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951",
+      "gitBlob": "ba7b5b59a145d5e6b5b6b2fc31732900cfea5f2b",
+      "existingRepositoryBodyUnchanged": true
+    },
+    {
+      "path": "Tools/MiniApps/simulator_entitlements.py",
+      "bytes": 3658,
+      "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8",
+      "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+      "existingRepositoryBodyUnchanged": true
+    }
+  ],
+  "AST": [
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py",
+      "bytes": 71202,
+      "sha256": "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
+      "gitBlob": "fc31c4827c7775976ace48d28223f5bdef588a65",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/current_file_isolation_results.py",
+      "bytes": 11398,
+      "sha256": "f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470",
+      "gitBlob": "659d35a7685f4abed32b4bed4f11247fc3f70360",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/current_file_isolation_selection.py",
+      "bytes": 4270,
+      "sha256": "b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08",
+      "gitBlob": "82d80e533408a65140eb247c65387ed92e8fc2ca",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/current_mounted_admission.py",
+      "bytes": 70508,
+      "sha256": "1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd",
+      "gitBlob": "bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/hosted_context.py",
+      "bytes": 14237,
+      "sha256": "84604dc2eca27b960e5d0100191a878315131c876e3d998d8010f4fe0abf763b",
+      "gitBlob": "75495d1593c12d1713978ff3aa3e0b5a681d6625",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+      "bytes": 36629,
+      "sha256": "e23295d860f2697eb82f2b414bc05630050d87e01a6c067289d40f122682879a",
+      "gitBlob": "29e79746d7655b1bff743ddc91f4ae59f48e8b64",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/hosted_runtime.py",
+      "bytes": 16416,
+      "sha256": "e0e84846b47836548f3a6d1dbd5899876a5361c14259618e2a4337b6f17d9af2",
+      "gitBlob": "4c100193423ff7de24c08c4aa75db15a44b1ba89",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/run_hosted_files.py",
+      "bytes": 57529,
+      "sha256": "2599e9308583bcbe3595ce45ad5bcc5f4b96911e06064a44a880fd3933d9745e",
+      "gitBlob": "14dce2dbd1fd052cad62f1388eea4f3967195472",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/run_hosted_miniapps.py",
+      "bytes": 14102,
+      "sha256": "437ec79162f79b2e46737f48819785ca3fd21150cb0e8bd9d895c4f6d556fb25",
+      "gitBlob": "a9514db224ad263022c3047e2acc61669ab705e4",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/run_hosted_mounted.py",
+      "bytes": 56066,
+      "sha256": "0e6ecc7cc06a496a4fc90794054c247d1581bf24e1e6a72b4f1d0078013ce6dc",
+      "gitBlob": "2dbcde9db438a67ab7817a079c82ff386cf34f22",
+      "status": "PARSED_NOT_IMPORTED"
+    },
+    {
+      "path": "after/Tools/PinkhaHostedMiniApps/tests/test_hosted_miniapps_boundaries.py",
+      "bytes": 13021,
+      "sha256": "fad3e41ad1d85d6ae030f0fcde877fade2b5ae33915210d5c7fe3dd59d0644cd",
+      "gitBlob": "a753ca87417ab522b3bfb0748cb805051c66edb2",
+      "status": "PARSED_NOT_IMPORTED"
+    }
+  ],
+  "sourcePairs": 4,
+  "sourceSplices": 70,
+  "dataAndWorkflowPairs": 4,
+  "wholeForwardReversePairs": 8,
+  "newTestMethods": 12,
+  "testMethodsExecuted": 0,
+  "candidateImports": 0,
+  "hostInvocations": 0,
+  "artifactDownloads": 0,
+  "SwiftOrSimulatorOrCompilerInvocations": 0,
+  "virtualTreeInverseClosed": true,
+  "actualProductReferencesQualified": false,
+  "companionCredentialAuthorityQualified": false,
+  "originalMacSourceModified": false,
+  "workflowParsed": "PyYAML BaseLoader; original action pins and all step/job permissions reviewed",
+  "newWorkflowRegisteredOrDispatched": false,
+  "remainingRuntimeGates": "Whole actual App/UI and companion; exact qualified transport authority; actual toolchain/runtime; product-based time/allocation admission; one Root-owned activation."
+}

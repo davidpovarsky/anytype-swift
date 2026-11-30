@@ -1,0 +1,37 @@
+{
+  "schema": "pinkha-app9-post-library-observer-refusal-v1",
+  "originalProvider": {
+    "chunk_id": "590932",
+    "exit_code": 1,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 17, in <module>\nAssertionError\n"
+  },
+  "originalPredicate": "set(changed)<= {'st_atime_ns','st_ctime_ns'}",
+  "cause": "Content hash matched, but the observer omitted the actual8 filesystem blocks allocated by the two new Library xattrs.",
+  "preservedOriginalMetadata": {
+    "st_dev": "65040",
+    "st_ino": "138288",
+    "st_mode": "33152",
+    "st_uid": "1000",
+    "st_gid": "1000",
+    "st_nlink": "1",
+    "st_size": "446657608",
+    "st_atime_ns": "1796033432311848632",
+    "st_mtime_ns": "1796033430791812152",
+    "st_ctime_ns": "1796033430791812152",
+    "st_blocks": "872384"
+  },
+  "actualMetadata": {
+    "st_dev": "65040",
+    "st_ino": "138288",
+    "st_mode": "33152",
+    "st_uid": "1000",
+    "st_gid": "1000",
+    "st_nlink": "1",
+    "st_size": "446657608",
+    "st_atime_ns": "1796033432311848632",
+    "st_mtime_ns": "1796033430791812152",
+    "st_ctime_ns": "1796033788384444968",
+    "st_blocks": "872392"
+  },
+  "correction": "Verify exact unchanged content and all fields except recordedctime+8blocks; verify both exact Library xattr values. No save/upload/download or runtime replay."
+}

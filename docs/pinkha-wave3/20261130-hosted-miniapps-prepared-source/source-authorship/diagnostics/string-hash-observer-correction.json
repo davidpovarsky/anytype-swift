@@ -1,0 +1,7 @@
+{
+  "initialFailure": "Whole source identity mismatch README.md",
+  "reason": "V8 C.sha256 and C.gitBlob take a string, while the initial verifier passed C.utf8(body). The local Python identities were unchanged/correct. The same interface misuse affected three draft credential-source metadata rows; those are corrected from the retained whole original workflow strings, and the draft metadata is preserved separately.",
+  "candidateImports": 0,
+  "gitObjectsCreatedBeforeRefusal": 0,
+  "credentialValuesRead": false
+}

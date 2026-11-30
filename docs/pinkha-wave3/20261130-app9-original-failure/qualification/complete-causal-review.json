@@ -1,0 +1,2203 @@
+{
+  "schema": "pinkha-app9-complete-original-causal-review-v1",
+  "status": "QUALIFIED_ORIGINAL_APP9_FAILURE_SOURCE_REPAIR_ONLY",
+  "runID": 46387767870,
+  "jobID": 141742313024,
+  "sourceCommit": "7dd842aaf12b0c2adf3de3013edca3ba7600113b",
+  "sourceTree": "b2b42894a02207dda0ceff19635ace80d00f4293",
+  "artifact": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/app9/original-custody/app.evidence.original.zip",
+    "bytes": 446657608,
+    "sha256": "64fe9ba3856c474ac2a7da04c5d108999f82bd09e5fd811b74f4759360390cb8"
+  },
+  "durableOriginal": {
+    "local_path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/app9/original-custody/app.evidence.original.zip",
+    "purpose": "create_library_file",
+    "status": "succeeded",
+    "file_id": "file_000000004c088212b3f024bee62f61ef",
+    "library_file_id": "libfile_fde3_f-08f6caad7ae08191904615ef3633978d_d52b211aea588191a4774fdc87e8f421",
+    "file_name": "app.evidence.original(2).zip",
+    "local_metadata_applied": true,
+    "path": "/app.evidence.original(2).zip",
+    "current_version_number": 0
+  },
+  "completeOriginalMembers": 758,
+  "completeExpandedBytes": 485084408,
+  "wholeCRCAndSHA256": true,
+  "originalAppCommand": {
+    "admissionFreeBytes": 38986989568,
+    "argv": [
+      "xcodebuild",
+      "build-for-testing",
+      "-project",
+      "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj",
+      "-scheme",
+      "Anytype",
+      "-configuration",
+      "Debug-Anytype",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-derivedDataPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived",
+      "-clonedSourcePackagesDirPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/SourcePackages",
+      "-resultBundlePath",
+      "/Users/runner/work/_temp/pinkha-current-native-46387767870-1/evidence/App.xcresult",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-disableAutomaticPackageResolution",
+      "-jobs",
+      "2",
+      "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+      "ENABLE_TESTABILITY=YES",
+      "ONLY_ACTIVE_ARCH=YES",
+      "ARCHS=arm64",
+      "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGNING_REQUIRED=YES",
+      "PROVISIONING_PROFILE_SPECIFIER="
+    ],
+    "cleanupErrors": [],
+    "controllerError": null,
+    "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+    "elapsedSeconds": 1647.823631542,
+    "environment": {
+      "DEVELOPER_DIR": "/Applications/Xcode_27.app/Contents/Developer",
+      "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+      "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+    },
+    "exitCode": 65,
+    "finishedAt": 1796032096.171229,
+    "freeBytesAfter": 32121856000,
+    "logBytes": 14081515,
+    "logSHA256": "3d2cc72b1c329065283ef7d08dbe57fe1d68bdaa73cb5977684a3021b9c93d31",
+    "minimumFreeBytes": 32115032064,
+    "name": "app",
+    "overallRemainingSecondsAtAdmission": 19709.362920084,
+    "ownedGroupAbsent": true,
+    "pgid": 27402,
+    "phaseAllowanceBytes": 21474836480,
+    "pid": 27402,
+    "processExitReceiptSHA256": "c4b90fb56eb48363d0abc6cb837c58685687a6e72c8436735503c9f8f3b66462",
+    "sourceCommit": "7dd842aaf12b0c2adf3de3013edca3ba7600113b",
+    "startedAt": 1796030448.3475971,
+    "status": "FAIL",
+    "stopReason": null,
+    "termination": [],
+    "timeoutSeconds": 7200
+  },
+  "testsExecuted": 0,
+  "genuineCompilerDiagnostics": [
+    {
+      "lines": [
+        67978
+      ],
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/AnytypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift:113:24: error: cannot find 'PinkhaMiniAppsEngineScope' in scope"
+    }
+  ],
+  "diagnosticEchoes": [
+    {
+      "lines": [
+        67982
+      ],
+      "text": "    |                        `- error: cannot find 'PinkhaMiniAppsEngineScope' in scope"
+    }
+  ],
+  "rawTextErrorOccurrences": 20,
+  "allCompleteLogRead": true,
+  "buildTerminals": [
+    {
+      "line": 68786,
+      "text": "** TEST BUILD FAILED **"
+    }
+  ],
+  "failedBuildCommandSummary": "The three failed command summaries are the one source compile, its batch compile and the overall build-for-testing invocation; not three separate diagnostics.",
+  "completeWarnings": {
+    "canonicalBytes": 425423,
+    "distinctCount": 1687,
+    "retainedWholeInOriginalCompilerLog": true,
+    "sha256": "a730eed3dd7129bce8aaea3c047cee4d9ee165266a84acdd7a029be5bfb18c14"
+  },
+  "warningsRetainedInWholeOriginalLog": true,
+  "knownRecordedCommands": 133,
+  "distinctRecordedGroupIdentifiers": 133,
+  "allRecordedGroupsClosed": true,
+  "knownCommandSignals": 0,
+  "commandClosures": [
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/after-resolve-files/result.json",
+      "pgid": 17510,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/after-resolve-head/result.json",
+      "pgid": 17385,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/after-resolve-status/result.json",
+      "pgid": 17396,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/after-resolve-tree/result.json",
+      "pgid": 17392,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 65,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/app/result.json",
+      "pgid": 27402,
+      "status": "FAIL",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/before-files/result.json",
+      "pgid": 1980,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/before-head/result.json",
+      "pgid": 1907,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/before-status/result.json",
+      "pgid": 1943,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/before-tree/result.json",
+      "pgid": 1925,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/current-module-trees/result.json",
+      "pgid": 2089,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/host-cpus/result.json",
+      "pgid": 1898,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/host-memory/result.json",
+      "pgid": 1901,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-0-head/result.json",
+      "pgid": 17769,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-0-status/result.json",
+      "pgid": 17780,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-1-head/result.json",
+      "pgid": 17816,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-1-status/result.json",
+      "pgid": 18033,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-10-head/result.json",
+      "pgid": 19384,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-10-status/result.json",
+      "pgid": 19479,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-11-head/result.json",
+      "pgid": 19758,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-11-status/result.json",
+      "pgid": 19775,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-12-head/result.json",
+      "pgid": 19806,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-12-status/result.json",
+      "pgid": 19840,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-13-head/result.json",
+      "pgid": 19873,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-13-status/result.json",
+      "pgid": 19965,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-14-head/result.json",
+      "pgid": 20234,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-14-status/result.json",
+      "pgid": 20266,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-15-head/result.json",
+      "pgid": 20280,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-15-status/result.json",
+      "pgid": 20300,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-16-head/result.json",
+      "pgid": 20324,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-16-status/result.json",
+      "pgid": 20393,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-17-head/result.json",
+      "pgid": 20683,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-17-status/result.json",
+      "pgid": 20711,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-18-head/result.json",
+      "pgid": 20735,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-18-status/result.json",
+      "pgid": 20757,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-19-head/result.json",
+      "pgid": 20782,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-19-status/result.json",
+      "pgid": 20841,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-2-head/result.json",
+      "pgid": 18147,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-2-status/result.json",
+      "pgid": 18171,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-20-head/result.json",
+      "pgid": 21118,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-20-status/result.json",
+      "pgid": 21217,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-25-head/result.json",
+      "pgid": 21316,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-25-status/result.json",
+      "pgid": 21450,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-26-head/result.json",
+      "pgid": 21561,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-26-status/result.json",
+      "pgid": 21626,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-27-head/result.json",
+      "pgid": 21945,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-27-status/result.json",
+      "pgid": 21985,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-28-head/result.json",
+      "pgid": 22010,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-28-status/result.json",
+      "pgid": 22020,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-29-head/result.json",
+      "pgid": 22034,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-29-status/result.json",
+      "pgid": 22119,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-3-head/result.json",
+      "pgid": 18198,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-3-status/result.json",
+      "pgid": 18256,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-30-head/result.json",
+      "pgid": 22383,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-30-status/result.json",
+      "pgid": 22412,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-31-head/result.json",
+      "pgid": 22434,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-31-status/result.json",
+      "pgid": 22449,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-32-head/result.json",
+      "pgid": 22472,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-32-status/result.json",
+      "pgid": 22590,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-33-head/result.json",
+      "pgid": 22843,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-33-status/result.json",
+      "pgid": 22873,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-34-head/result.json",
+      "pgid": 22902,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-34-status/result.json",
+      "pgid": 22926,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-35-head/result.json",
+      "pgid": 22956,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-35-status/result.json",
+      "pgid": 23134,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-36-head/result.json",
+      "pgid": 23317,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-36-status/result.json",
+      "pgid": 23333,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-37-head/result.json",
+      "pgid": 23352,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-37-status/result.json",
+      "pgid": 23356,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-38-head/result.json",
+      "pgid": 23372,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-38-status/result.json",
+      "pgid": 23605,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-39-head/result.json",
+      "pgid": 23723,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-39-status/result.json",
+      "pgid": 23730,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-4-head/result.json",
+      "pgid": 18366,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-4-status/result.json",
+      "pgid": 18603,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-40-head/result.json",
+      "pgid": 23757,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-40-status/result.json",
+      "pgid": 23780,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-41-head/result.json",
+      "pgid": 23799,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-41-status/result.json",
+      "pgid": 24081,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-42-head/result.json",
+      "pgid": 24277,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-42-status/result.json",
+      "pgid": 24385,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-43-head/result.json",
+      "pgid": 24504,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-43-status/result.json",
+      "pgid": 24561,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-44-head/result.json",
+      "pgid": 24588,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-44-status/result.json",
+      "pgid": 24875,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-45-head/result.json",
+      "pgid": 24946,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-45-status/result.json",
+      "pgid": 24979,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-46-head/result.json",
+      "pgid": 24990,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-46-status/result.json",
+      "pgid": 25020,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-47-head/result.json",
+      "pgid": 25075,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-47-status/result.json",
+      "pgid": 25396,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-48-head/result.json",
+      "pgid": 25428,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-48-status/result.json",
+      "pgid": 25458,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-49-head/result.json",
+      "pgid": 25484,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-49-status/result.json",
+      "pgid": 25519,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-5-head/result.json",
+      "pgid": 18867,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-5-status/result.json",
+      "pgid": 18927,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-50-head/result.json",
+      "pgid": 25628,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-50-status/result.json",
+      "pgid": 25865,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-51-head/result.json",
+      "pgid": 25882,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-51-status/result.json",
+      "pgid": 25886,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-52-head/result.json",
+      "pgid": 25908,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-52-status/result.json",
+      "pgid": 25914,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-53-head/result.json",
+      "pgid": 26106,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-53-status/result.json",
+      "pgid": 26272,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-54-head/result.json",
+      "pgid": 26285,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-54-status/result.json",
+      "pgid": 26314,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-55-head/result.json",
+      "pgid": 26341,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-55-status/result.json",
+      "pgid": 26369,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-56-head/result.json",
+      "pgid": 26534,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-56-status/result.json",
+      "pgid": 26728,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-57-head/result.json",
+      "pgid": 26743,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-57-status/result.json",
+      "pgid": 26764,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-58-head/result.json",
+      "pgid": 26781,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-58-status/result.json",
+      "pgid": 26827,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-59-head/result.json",
+      "pgid": 27045,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-59-status/result.json",
+      "pgid": 27316,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-6-head/result.json",
+      "pgid": 18934,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-6-status/result.json",
+      "pgid": 18968,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-7-head/result.json",
+      "pgid": 18987,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-7-status/result.json",
+      "pgid": 19099,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-8-head/result.json",
+      "pgid": 19333,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-8-status/result.json",
+      "pgid": 19359,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-9-head/result.json",
+      "pgid": 19362,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/main56-after-resolve-9-status/result.json",
+      "pgid": 19365,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/resolve-current-main56/result.json",
+      "pgid": 3184,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/sdk-check-after-resolve/result.json",
+      "pgid": 17758,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/sdk-check-before/result.json",
+      "pgid": 3061,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/sdk-materialize/result.json",
+      "pgid": 2981,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/sdk-source-fetch/result.json",
+      "pgid": 2776,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/sdk-source-init/result.json",
+      "pgid": 2754,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/swift-version/result.json",
+      "pgid": 1785,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/xcode-sdks/result.json",
+      "pgid": 1782,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    },
+    {
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "finalOwnedGroupAbsent": true,
+      "ownedGroupAbsent": true,
+      "path": "commands/xcode-version/result.json",
+      "pgid": 1775,
+      "status": "PASS_EXIT_0",
+      "stopReason": null,
+      "termination": []
+    }
+  ],
+  "GitHubRunnerFinalCleanup": [
+    "2026-11-30T09:48:34.6927230Z Terminate orphan process: pid (86629) (ibtoold)"
+  ],
+  "closureScope": "All133 recorded command groups closed; original GitHub cleanup separately killed one ibtoold orphan. No universal absence of untracked descendants is claimed.",
+  "sourceBeforeAndAfterResolveChangedPaths": [
+    "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+  ],
+  "callbackTestWholeEqualInBothActualSourceSnapshots": true,
+  "sourceRepairHandoff": "35ccfe6db1fb12ee3d88a295c8eed7e1ad9d6353",
+  "sourceRepairAfter": "7e6c33aab010aaa8594c91f47f9f26c058ad2cd6",
+  "sourceRepairScope": "One import PinkhaHanlinUI; all8 methods/39 assertion lines remain exact. No production, module, dependency, membership, builder, original typed continuation or selector change.",
+  "reportedBuildProgress": [
+    {
+      "line": 61402,
+      "text": "Ld /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/__preview.dylib normal (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62024,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/iosMath_44BECE163071ABDC_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62032,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/cmark-gfm.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62040,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/cmark-gfm-extensions_-5BB516D967F054FA_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62048,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/TorahInspectorUI_-34E075219D9C2A9D_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62056,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/TorahInspectorCore.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62064,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/SwiftStreamingMarkdown_-504EC1C7D1AEC0F0_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62072,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62089,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/SwiftEntryKit_-1E31F0A33FE693AC_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62097,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/SwiftAISDK_6FA7094CA5C06683_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62105,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Shimmer_3962051978DE45DC_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62113,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Sentry.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62120,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaTorahPresentation_-6663E3BC08A48F94_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62128,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaSharing_-2E95F4BACAAC84CC_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62136,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaKit_-61E21269EE91C774_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62144,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaHanlinUI_32DA143A82A91D61_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62152,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaHanlinCore.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62160,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaEngineHost_-234E37ABD108A8A1_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62168,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaAnyUI_-2F3485EBA2160AD4_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62176,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaAnyRuntime_-4CB92FD257651F89_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62184,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaAnyNative_-2DF43AF315B01C07_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62192,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaAnyIntegration_64B56E79D6B6D61B_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62200,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaAnyHost_-37AFDC5F0CC79FD2_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62208,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaAnyHanlin.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62216,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/PinkhaAnyEngine_-32845DACDCEBC418_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62224,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/OrderedCollections_1222128174265B56_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62232,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/OpenTelemetrySdk_-BB873E213A09381_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62240,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/OpenTelemetryApi.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62248,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/OpenAIProvider_-2301E57905F4388B_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62256,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62264,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/NotificationsCore_5AD5AD79262EBF4_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62272,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Markdown_-41C1F4010F78A9B5_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62280,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Loc_1E069A29_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62288,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Lib.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62296,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/LayoutKit_-64C62331227F1651_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62304,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/InternalCollectionsUtilities.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62312,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HighlightSwift_-2F406FEDB9CAE34D_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62320,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinScriptUI_1A54938DEE62D27B_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62328,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinRichUI.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62336,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinPresentationKit.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62344,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinPlatformContracts.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62352,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinPersistenceAdapters_-2F7E82B1E9C686D4_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62360,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinMiniAppsPicker_543BCB781658C6ED_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62368,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinMiniAppsBridge.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62376,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinLocalization.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62384,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinHostContracts.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62392,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinChatUI.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62400,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinChatCore.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62408,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinAgentCore_-7D838ACD7D66B21F_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62416,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinAgentActivityUI_E62BFE09872DD49_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62424,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/HanlinAgentActivityCore.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62432,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62440,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Factory_32A9B87E1196645F_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62448,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/EventSourceParser.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62456,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Equatable_-35D8E7FC36476C63_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62464,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/DesignKit_37B43263A497F18B_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62472,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/DequeModule_307A0402D40AB265_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62480,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Crypto_17A3B1FFC41E47_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62488,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Cache_B6CEBFC72F9_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62496,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/BigInt_175F1397B99A03_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62504,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AsyncTools_35A88DF50F856619_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62512,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AsyncAlgorithms_-33263E09A32564D9_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62520,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Assets_171F635ECD6CB9_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62528,
+      "text": "Ld /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Anytype.debug.dylib normal (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62532,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AppTarget_-256A0C750C206F_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62544,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62552,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AnthropicProvider_1131E7754C45D704_PackageProduct.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62560,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AmplitudeCore.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62568,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AISDKZodAdapter.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62576,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AISDKProviderUtils.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62584,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AISDKProvider.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62597,
+      "text": "Ld /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Anytype normal (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62625,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/SharedContentManager.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62633,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Services.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62641,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/SecureService.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62649,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/Logger.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62657,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/AnytypeCore.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 62665,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Frameworks/ProtobufMessages.framework (in target 'Anytype' from project 'Anytype')"
+    },
+    {
+      "line": 65811,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/iosMath_44BECE163071ABDC_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65819,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/cmark-gfm.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65827,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/cmark-gfm-extensions_-5BB516D967F054FA_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65835,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/TorahInspectorUI_-34E075219D9C2A9D_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65843,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/TorahInspectorCore.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65851,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/SwiftStreamingMarkdown_-504EC1C7D1AEC0F0_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65859,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65867,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/SwiftEntryKit_-1E31F0A33FE693AC_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65875,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/SwiftAISDK_6FA7094CA5C06683_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65883,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Shimmer_3962051978DE45DC_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65891,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/SecureService.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65923,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaTorahPresentation_-6663E3BC08A48F94_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65931,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaSharing_-2E95F4BACAAC84CC_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65939,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaKit_-61E21269EE91C774_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65947,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaHanlinUI_32DA143A82A91D61_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65955,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaHanlinCore.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65963,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaEngineHost_-234E37ABD108A8A1_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65971,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaAnyUI_-2F3485EBA2160AD4_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65979,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaAnyRuntime_-4CB92FD257651F89_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65987,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaAnyNative_-2DF43AF315B01C07_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 65995,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaAnyIntegration_64B56E79D6B6D61B_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66003,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaAnyHost_-37AFDC5F0CC79FD2_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66011,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaAnyHanlin.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66019,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/PinkhaAnyEngine_-32845DACDCEBC418_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66027,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/OrderedCollections_1222128174265B56_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66035,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/OpenTelemetrySdk_-BB873E213A09381_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66043,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/OpenTelemetryApi.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66051,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/OpenAIProvider_-2301E57905F4388B_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66059,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66067,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/NotificationsCore_5AD5AD79262EBF4_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66075,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Markdown_-41C1F4010F78A9B5_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66083,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Logger.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66091,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Loc_1E069A29_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66099,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Lib.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66107,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/LayoutKit_-64C62331227F1651_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66115,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/InternalCollectionsUtilities.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66123,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HighlightSwift_-2F406FEDB9CAE34D_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66131,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinScriptUI_1A54938DEE62D27B_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66139,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinRichUI.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66147,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinPresentationKit.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66155,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinPlatformContracts.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66163,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinPersistenceAdapters_-2F7E82B1E9C686D4_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66171,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinMiniAppsPicker_543BCB781658C6ED_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66179,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinMiniAppsBridge.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66187,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinLocalization.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66195,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinHostContracts.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66203,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinChatUI.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66211,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinChatCore.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66219,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinAgentCore_-7D838ACD7D66B21F_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66227,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinAgentActivityUI_E62BFE09872DD49_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66235,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/HanlinAgentActivityCore.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66243,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66251,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Factory_32A9B87E1196645F_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66259,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/EventSourceParser.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66267,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Equatable_-35D8E7FC36476C63_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66275,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/DesignKit_37B43263A497F18B_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66283,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/DequeModule_307A0402D40AB265_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66291,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Crypto_17A3B1FFC41E47_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66299,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Cache_B6CEBFC72F9_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66307,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/BigInt_175F1397B99A03_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66315,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/AsyncTools_35A88DF50F856619_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66323,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/AsyncAlgorithms_-33263E09A32564D9_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66331,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/Assets_171F635ECD6CB9_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66339,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/AppTarget_-256A0C750C206F_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66347,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66355,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/AnthropicProvider_1131E7754C45D704_PackageProduct.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66363,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/AISDKZodAdapter.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66371,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/AISDKProviderUtils.framework (in target 'AnytypeTests' from project 'Anytype')"
+    },
+    {
+      "line": 66379,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46387767870-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/PlugIns/AnytypeTests.xctest/Frameworks/AISDKProvider.framework (in target 'AnytypeTests' from project 'Anytype')"
+    }
+  ],
+  "AppOrUIProductsAccepted": false,
+  "reusableProductsUpload": "SKIPPED",
+  "newCompilerOrTestsInvoked": false,
+  "genuineOriginalArtifactDownloads": 1,
+  "sourceFixCompiled": false,
+  "originalReadObserverQualification": {
+    "path": "original-custody/causal-qualification.original.json",
+    "bytes": 58707,
+    "sha256": "d9e2db034ab55082bda62224991cbfdc3cefad2d3280c81f4673afa0ad2a859e"
+  },
+  "terminalObserverClarification": "The original reused causal reader filtered only ** BUILD; this additive review also records the actual ** TEST BUILD FAILED ** terminal. Original reader/output stay unchanged."
+}

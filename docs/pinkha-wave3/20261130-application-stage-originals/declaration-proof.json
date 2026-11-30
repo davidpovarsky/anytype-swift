@@ -1,0 +1,108 @@
+{
+  "schema": "pinkha-application-stage-originals-source-proof-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "proof": {
+    "application_inputs.py": {
+      "wholeBefore": {
+        "bytes": 49998,
+        "sha256": "076c27b49f070b38de9ead251d451a6b0839f17830d0a885311c3ba6e123ca2f"
+      },
+      "wholeAfter": {
+        "bytes": 51709,
+        "sha256": "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74"
+      },
+      "changedDefinitions": [
+        "ApplicationInputs.checkouts",
+        "admit_application_product_inputs"
+      ],
+      "unchangedDefinitions": [
+        "require",
+        "digest",
+        "git_blob",
+        "decode",
+        "decode.unique",
+        "relative",
+        "full_pin",
+        "graph_rows",
+        "authored_seed",
+        "validate_application_record",
+        "same_inventory",
+        "ApplicationInputs.__init__",
+        "ApplicationInputs.graph",
+        "ApplicationInputs.retain",
+        "ApplicationInputs.ref",
+        "ApplicationInputs.recheck_controls",
+        "ApplicationInputs.load_code",
+        "ApplicationInputs.verify_source",
+        "ApplicationInputs.join_committed_generation",
+        "ApplicationInputs.run_original",
+        "ApplicationInputs.run_original.interrupt",
+        "ApplicationInputs.physical_inventory",
+        "ApplicationInputs.capture",
+        "ApplicationInputs.install",
+        "ApplicationInputs.verify",
+        "ApplicationInputs.finish_materialization",
+        "ApplicationInputs.stage_seed",
+        "ApplicationInputs.finish_resolution",
+        "admit_application_product_inputs.body"
+      ],
+      "unchangedDefinitionCount": 29,
+      "sameDefinitionSet": true
+    },
+    "build_application.py": {
+      "wholeBefore": {
+        "bytes": 72218,
+        "sha256": "8fecd01bc74dadd081de11414563ca2c334ab5435a3036f39d1df15c58f46d54"
+      },
+      "wholeAfter": {
+        "bytes": 72218,
+        "sha256": "720eb8d5c4f8534c5f81ddf4530a2a5ab511818572dab3fba51b1c80941d6d79"
+      },
+      "changedDefinitions": [],
+      "unchangedDefinitions": [
+        "load_application_inputs",
+        "require",
+        "remaining",
+        "sha",
+        "write",
+        "group_absent",
+        "terminate_owned",
+        "run",
+        "text_command",
+        "git",
+        "source_state",
+        "verify_source_contract",
+        "download_artifact",
+        "download_artifact.safe_redirect",
+        "download_artifact.ArtifactRedirect.redirect_request",
+        "original_bytes",
+        "load_current_input_reader",
+        "verify_current_module_trees",
+        "load_native_provenance",
+        "unpack_native",
+        "physical",
+        "read_regular",
+        "file_ref",
+        "package_rows",
+        "retained_resolution_body",
+        "validate_application_graph",
+        "stage_application_seed",
+        "finish_application_resolution",
+        "checkout_proof",
+        "verify_dependencies",
+        "exact_function",
+        "product_inventory",
+        "retain_compiler_file",
+        "retain_generated_ui_project",
+        "retain_actual_compiler_inputs",
+        "equatable_macro_approval",
+        "main"
+      ],
+      "unchangedDefinitionCount": 37,
+      "sameDefinitionSet": true
+    }
+  },
+  "candidateImports": 0,
+  "runtimeInvocations": 0,
+  "testsExecuted": 0
+}

@@ -1,0 +1,419 @@
+{
+  "schema": "pinkha-hosted-miniapps-whole-source-inverse-v1",
+  "pairs": [
+    {
+      "afterPath": "Tools/PinkhaHostedMiniApps/hosted_context.py",
+      "beforePath": "before/hosted_context.py",
+      "before": {
+        "bytes": 11836,
+        "sha256": "92cb8f7a81ffed1bf6cf2708ebabe42beee14f8d3fe75994c03732ced19f6757",
+        "gitBlob": "c600b7b6da80ce20f06a2b648acba4473ff02395"
+      },
+      "after": {
+        "bytes": 14237,
+        "sha256": "84604dc2eca27b960e5d0100191a878315131c876e3d998d8010f4fe0abf763b",
+        "gitBlob": "75495d1593c12d1713978ff3aa3e0b5a681d6625"
+      },
+      "operations": [
+        {
+          "offset": 476,
+          "before": "WORKFLOW = \".github/workflows/pinkha-current-product-editor.yml\"",
+          "after": "WORKFLOW = \".github/workflows/pinkha-current-miniapps.yml\""
+        },
+        {
+          "offset": 535,
+          "before": "PREFIX = \"Tools/PinkhaCurrentProductEditor\"",
+          "after": "PREFIX = \"Tools/PinkhaHostedMiniApps\""
+        },
+        {
+          "offset": 573,
+          "before": "DEVELOPER = \"/Applications/Xcode_27.app/Contents/Developer\"\n",
+          "after": ""
+        },
+        {
+          "offset": 5697,
+          "before": "def environment():\n    require(platform.system() == \"Darwin\" and platform.machine() == \"arm64\"\n            and sys.version_info[:2] == (3, 12), \"Actual hosted Darwin arm64 Python3.12 required\")\n    require(os.environ.get(\"GITHUB_ACTIONS\") == \"true\" and os.environ.get(\"RUNNER_OS\") == \"macOS\"\n            and os.environ.get(\"RUNNER_ARCH\") == \"ARM64\"\n            and os.environ.get(\"GITHUB_REPOSITORY\") == REPOSITORY\n            and os.environ.get(\"GITHUB_EVENT_NAME\") == \"push\" and os.environ.get(\"GITHUB_REF\") == BRANCH,\n            \"Only the existing authenticated repository hosted push route is admitted\")\n    require(os.environ.get(\"GITHUB_WORKFLOW_REF\") == REPOSITORY + \"/\" + WORKFLOW + \"@\" + BRANCH,\n            \"Exact isolated hosted workflow identity required\")\n    for name in (\"GITHUB_RUN_ID\", \"GITHUB_RUN_ATTEMPT\"):\n        require(re.fullmatch(r\"[1-9][0-9]*\", os.environ.get(name, \"\")), \"Actual hosted run identity required\")\n    require(re.fullmatch(r\"[0-9a-f]{40}\", os.environ.get(\"GITHUB_SHA\", \"\")), \"Actual workflow source SHA required\")\n    job = os.environ.get(\"GITHUB_JOB\")\n    require(job in (\"editor_en\", \"editor_he\"), \"Fixed original editor job role required\")\n    uid, gid = os.getuid(), os.getgid()\n    require(uid == os.geteuid() and gid == os.getegid() and uid > 0, \"Actual non-root hosted account required\")\n    home = physical(Path(pwd.getpwuid(uid).pw_dir), True)\n    require(home == physical(Path.home(), True) and home.stat().st_uid == uid, \"Actual hosted home differs\")\n    workspace = physical(Path(os.environ[\"GITHUB_WORKSPACE\"]), True)\n    temporary = physical(Path(os.environ[\"RUNNER_TEMP\"]), True)\n    require(workspace.stat().st_uid == temporary.stat().st_uid == uid, \"Current hosted roots have another owner\")\n    developer = physical(Path(DEVELOPER), True)\n    return {\"schema\": \"pinkha-current-product-editor-hosted-context-v1\",\n            \"executionEnvironment\": \"GitHub-Actions-owned-current-product\",\n            \"repository\": REPOSITORY, \"workflowPath\": WORKFLOW,\n            \"workflowSourceCommit\": os.environ[\"GITHUB_SHA\"],\n            \"runID\": os.environ[\"GITHUB_RUN_ID\"], \"runAttempt\": os.environ[\"GITHUB_RUN_ATTEMPT\"],\n            \"job\": job, \"runnerName\": os.environ.get(\"RUNNER_NAME\"),\n            \"runnerUID\": uid, \"runnerGID\": gid, \"home\": str(home), \"workspace\": str(workspace),\n            \"runnerTemp\": str(temporary), \"developerDir\": str(developer),\n            \"architecture\": platform.machine(), \"platform\": platform.system(),\n            \"pythonExecutable\": str(Path(sys.executable).resolve()), \"pythonVersion\": sys.version}\n",
+          "after": "def environment(developer_directory):\n    require(platform.system() == \"Darwin\" and platform.machine() == \"arm64\"\n            and sys.version_info[:2] == (3, 12), \"Actual hosted Darwin arm64 Python3.12 required\")\n    require(os.environ.get(\"GITHUB_ACTIONS\") == \"true\" and os.environ.get(\"RUNNER_OS\") == \"macOS\"\n            and os.environ.get(\"RUNNER_ARCH\") == \"ARM64\"\n            and os.environ.get(\"GITHUB_REPOSITORY\") == REPOSITORY\n            and os.environ.get(\"GITHUB_EVENT_NAME\") == \"push\" and os.environ.get(\"GITHUB_REF\") == BRANCH,\n            \"Only the exact repository-owned hosted request push is admitted\")\n    require(os.environ.get(\"GITHUB_WORKFLOW_REF\") == REPOSITORY + \"/\" + WORKFLOW + \"@\" + BRANCH,\n            \"Exact new hosted MiniApps workflow identity required\")\n    for name in (\"GITHUB_RUN_ID\", \"GITHUB_RUN_ATTEMPT\"):\n        require(re.fullmatch(r\"[1-9][0-9]*\", os.environ.get(name, \"\")), \"Actual hosted run identity required\")\n    require(re.fullmatch(r\"[0-9a-f]{40}\", os.environ.get(\"GITHUB_SHA\", \"\")), \"Actual workflow source SHA required\")\n    require(os.environ.get(\"GITHUB_JOB\") == \"miniapps\", \"One selected complete journey per hosted job\")\n    uid, gid = os.getuid(), os.getgid()\n    require(uid == os.geteuid() and gid == os.getegid() and uid > 0, \"Actual non-root hosted account required\")\n    home = physical(Path(pwd.getpwuid(uid).pw_dir), True)\n    require(home == physical(Path.home(), True) and home.stat().st_uid == uid, \"Actual hosted home differs\")\n    workspace = physical(Path(os.environ[\"GITHUB_WORKSPACE\"]), True)\n    temporary = physical(Path(os.environ[\"RUNNER_TEMP\"]), True)\n    require(workspace.stat().st_uid == temporary.stat().st_uid == uid, \"Current hosted roots have another owner\")\n    require(isinstance(developer_directory, str) and developer_directory.startswith(\"/Applications/Xcode\")\n            and developer_directory.endswith(\".app/Contents/Developer\"), \"Qualified exact installed Xcode path is unbound\")\n    developer = physical(Path(developer_directory), True)\n    require(os.environ.get(\"DEVELOPER_DIR\") == str(developer), \"The exact admitted developer path must be selected\")\n    return {\"schema\": \"pinkha-hosted-miniapps-context-v1\",\n            \"executionEnvironment\": \"GitHub-Actions-owned-current-miniapps\",\n            \"repository\": REPOSITORY, \"workflowPath\": WORKFLOW,\n            \"workflowSourceCommit\": os.environ[\"GITHUB_SHA\"],\n            \"runID\": os.environ[\"GITHUB_RUN_ID\"], \"runAttempt\": os.environ[\"GITHUB_RUN_ATTEMPT\"],\n            \"job\": \"miniapps\", \"runnerName\": os.environ.get(\"RUNNER_NAME\"),\n            \"runnerUID\": uid, \"runnerGID\": gid, \"home\": str(home), \"workspace\": str(workspace),\n            \"runnerTemp\": str(temporary), \"developerDir\": str(developer),\n            \"architecture\": platform.machine(), \"platform\": platform.system(),\n            \"pythonExecutable\": str(Path(sys.executable).resolve()), \"pythonVersion\": sys.version,\n            \"scalewayIdentityOrLocksClaimed\": False}"
+        },
+        {
+          "offset": 8678,
+          "before": "def request_input(path, controls_root, require_ready=True):\n    controls_root = physical(controls_root, True)\n    path = physical(path)\n    require(path == controls_root / PREFIX / \"requests/current-editor.json\", \"Exact isolated request path required\")\n    body = path.read_bytes()\n    require(len(body) <= 16 * MIB, \"Finite complete request required\")\n    value = decode(body)\n    require(value[\"schema\"] == \"pinkha-hosted-current-product-editor-request-v1\", \"Unknown hosted editor request\")\n    if require_ready:\n        require(value[\"ready\"] is True and isinstance(value[\"rootWindow\"], str)\n                and re.fullmatch(r\"[A-Za-z0-9-]{12,160}\", value[\"rootWindow\"]), \"Root-reviewed active window required\")\n    require(value[\"family\"] in (\"iphone\", \"ipad\") and value[\"languages\"] == [\"en\", \"he\"]\n            and value[\"appearances\"] == [\"light\", \"dark\"]\n            and value[\"builds\"] == value[\"packageResolution\"] == value[\"nativeGeneration\"] == 0,\n            \"Only the original prebuilt four-cell family window is admitted\")\n    policy = value[\"resources\"]\n    require(policy[\"liveFloorBytes\"] == FLOOR and policy[\"concurrentReserveBytes\"] == RESERVE\n            and policy[\"phaseSeconds\"] == 14400 and policy[\"cleanupSeconds\"] == 600\n            and policy[\"maximumDirectCommands\"] == 256 and policy[\"maximumCommandsPerJob\"] == 128\n            and policy[\"maximumWindowActiveAndCleanupSeconds\"] == 30000\n            and policy[\"memoryAdmissionBytes\"] == 512 * MIB and policy[\"memoryLiveBytes\"] == 256 * MIB,\n            \"Explicit original bounded hosted resource profile differs\")\n    source = value[\"appSource\"]\n    require(re.fullmatch(r\"[0-9a-f]{40}\", source[\"commit\"] or \"\")\n            and re.fullmatch(r\"[0-9a-f]{40}\", source[\"tree\"] or \"\"), \"Actual successful App source is unbound\")\n    require(value[\"nativeManifestSHA256\"] == \"49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35\",\n            \"Current native source identity differs\")\n    rows = value[\"controlFiles\"]\n    required_controls = {\n        \"run_hosted_current_editor.py\", \"hosted_editor_context.py\", \"hosted_editor_inputs.py\",\n        \"hosted_editor_runtime.py\", \"hosted_editor_originals.py\", \"hosted_editor_profile.py\",\n        \"hosted_editor_startup.py\", \"current_editor_admission.py\", \"original_sources.json\",\n        \"external_sources.json\", \"basis/mounted_runner.original.py\", \"basis/warm_run.original.py\",\n        \"basis/owned73bb.original.py\", \"basis/preflight.original.py\", \"basis/runtime_identity.original.py\",\n        \"data/sdk-physical-map.original.json\",\n    }\n    require(isinstance(rows, dict) and set(rows) == required_controls,\n            \"Every exact executing control, original loader basis and SDK source map is required\")\n    observed = {}\n    for relative_name, row in rows.items():\n        relative(relative_name)\n        candidate = controls_root / PREFIX / relative_name\n        data = stable(candidate, row, maximum=2 * MIB)\n        require(git_blob(data) == row[\"gitBlob\"], \"Primary executing source Git identity differs\")\n        observed[relative_name] = dict(row)\n    return value, body, observed\n",
+          "after": "def request_input(path, controls_root, require_ready=True):\n    controls_root = physical(controls_root, True)\n    path = physical(path)\n    require(path == controls_root / PREFIX / \"requests/current-miniapps.json\", \"Exact isolated request path required\")\n    body = path.read_bytes()\n    require(len(body) <= 32 * MIB, \"Finite complete three-artifact request required\")\n    value = decode(body)\n    require(value[\"schema\"] == \"pinkha-hosted-miniapps-request-v1\", \"Unknown hosted MiniApps request\")\n    if require_ready:\n        require(value[\"ready\"] is True and isinstance(value[\"rootWindow\"], str)\n                and re.fullmatch(r\"[A-Za-z0-9-]{12,160}\", value[\"rootWindow\"]), \"Root-reviewed active window required\")\n    require(value[\"profile\"] in (\"mounted-eight\", \"heart-files-and-isolation\", \"any-files-and-account-isolation\")\n            and value[\"builds\"] == value[\"packageResolution\"] == value[\"nativeGeneration\"] == 0,\n            \"Only one exact original prebuilt journey is admitted\")\n    policy = value[\"resources\"]\n    require(policy[\"liveFloorBytes\"] == FLOOR and policy[\"concurrentReserveBytes\"] == RESERVE\n            and policy[\"phaseSeconds\"] == 19800 and policy[\"cleanupSeconds\"] == 600\n            and policy[\"maximumDirectCommands\"] == 256\n            and policy[\"memoryAdmissionBytes\"] == 512 * MIB and policy[\"memoryLiveBytes\"] == 256 * MIB\n            and policy[\"inputSeconds\"] == 1800 and policy[\"controllerReserveSeconds\"] == 300,\n            \"Explicit hosted window preserves original floors, child timeouts and command ceiling\")\n    require(policy[\"executionWindowGranted\"] is True\n            and isinstance(policy[\"actualProductAndSimulatorAllocationBound\"],dict),\n            \"Root-qualified actual whole-product and runtime allocation evidence is unbound\")\n    require(value[\"productContract\"][\"resources\"] == policy and value[\"productContract\"][\"ready\"] is True,\n            \"One original owner budget and ready current product contract required\")\n    source = value[\"appSource\"]\n    require(re.fullmatch(r\"[0-9a-f]{40}\", source[\"commit\"] or \"\")\n            and re.fullmatch(r\"[0-9a-f]{40}\", source[\"tree\"] or \"\")\n            and source == value[\"productContract\"][\"app\"][\"source\"], \"Actual successful App source is unbound\")\n    require(value[\"nativeManifestSHA256\"] == \"49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35\",\n            \"Current native source identity differs\")\n    require(value[\"productContract\"][\"fixtureCheckout\"][\"requiredCommit\"] == source[\"commit\"],\n            \"Fixture checkout must be the exact compiled App source\")\n    require(value[\"runtime\"] == value[\"productContract\"][\"runtime\"]\n            and value[\"runtime\"][\"identifier\"] == \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\"\n            and value[\"runtime\"][\"version\"] == \"27.0\" and value[\"runtime\"][\"architecture\"] == \"arm64\"\n            and value[\"runtime\"][\"family\"] == \"ipad\"\n            and value[\"runtime\"][\"deviceType\"] == \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB\"\n            and re.fullmatch(r\"[A-Za-z0-9]+\", value[\"runtime\"][\"build\"] or \"\"),\n            \"Actual current original iPad runtime/build identity is unbound\")\n    require(value[\"toolchain\"][\"runnerLabel\"] == \"xcode-27\"\n            and re.fullmatch(r\"Xcode 27\\.[0-9]+\\nBuild version [A-Za-z0-9]+\", value[\"toolchain\"][\"xcode\"] or \"\")\n            and isinstance(value[\"toolchain\"][\"swift\"], str) and \"Swift version 6.4\" in value[\"toolchain\"][\"swift\"],\n            \"Whole actual current App toolchain strings are required\")\n    rows = value[\"controlFiles\"]\n    required_controls = {\n        PREFIX + \"/run_hosted_miniapps.py\", PREFIX + \"/hosted_context.py\",\n        PREFIX + \"/hosted_inputs.py\", PREFIX + \"/hosted_runtime.py\",\n        PREFIX + \"/run_hosted_mounted.py\", PREFIX + \"/run_hosted_files.py\",\n        PREFIX + \"/current_mounted_admission.py\", PREFIX + \"/current_file_isolation_admission.py\",\n        PREFIX + \"/current_file_isolation_selection.py\", PREFIX + \"/current_file_isolation_results.py\",\n        PREFIX + \"/data/sdk-physical-map.original.json\",\n        \"Tools/CurrentAnySwiftAcceptance/owned73bb.py\",\n        \"Tools/AnyEngineValidation/w3_native_apple_device_continuation_20261129/mac/runtime_identity.py\",\n        \"Tools/MiniApps/receipt_admission.py\", \"Tools/MiniApps/run_receipt_acceptance.py\",\n        \"Tools/MiniApps/acceptance_profile.py\", \"Tools/AnyEnginePort/native_ui_transition_contract.py\",\n        \"Tools/MiniApps/selection.py\", \"Tools/MiniApps/simulator_entitlements.py\",\n        \"Tools/MiniApps/consumer_runtime_boundary.py\", \"Tools/MiniApps/file_acceptance.py\",\n        \"Tools/MiniApps/isolation_acceptance.py\",\n    }\n    require(isinstance(rows, dict) and set(rows) == required_controls,\n            \"Every exact hosted control and original transitive source is required\")\n    observed = {}\n    for relative_name, row in rows.items():\n        relative(relative_name)\n        candidate = controls_root / relative_name\n        data = stable(candidate, row, maximum=2 * MIB)\n        require(git_blob(data) == row[\"gitBlob\"], \"Primary executing source Git identity differs\")\n        observed[relative_name] = dict(row)\n    return value, body, observed"
+        }
+      ]
+    },
+    {
+      "afterPath": "Tools/PinkhaHostedMiniApps/run_hosted_mounted.py",
+      "beforePath": "before/run_hosted_mounted.py",
+      "before": {
+        "bytes": 56539,
+        "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6",
+        "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9"
+      },
+      "after": {
+        "bytes": 56066,
+        "sha256": "0e6ecc7cc06a496a4fc90794054c247d1581bf24e1e6a72b4f1d0078013ce6dc",
+        "gitBlob": "2dbcde9db438a67ab7817a079c82ff386cf34f22"
+      },
+      "operations": [
+        {
+          "offset": 24879,
+          "before": "def main():\n    global gate\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--contract\", type=Path, required=True)\n    parser.add_argument(\"--contract-sha256\", required=True)\n    parser.add_argument(\"--admission\", type=Path, required=True)\n    parser.add_argument(\"--admission-sha256\", required=True)\n    parser.add_argument(\"--root\", type=Path, required=True)\n    args = parser.parse_args()\n    require(platform.system() == \"Darwin\" and platform.machine() == \"arm64\"\n            and os.getuid() == 501 and os.getgid() == 20 and sys.version_info[:2] == (3, 12),\n            \"Original owned ARM64 Mac and explicit Python 3.12 are required\")\n    require(Path(pwd.getpwuid(os.getuid()).pw_dir) == Path.home() == Path(\"/Users/m1\"),\n            \"Actual unchanged original Mac account is required\")\n    require(args.root.is_absolute() and args.root.parent.resolve(strict=True) == args.root.parent\n            and not os.path.lexists(args.root), \"Fresh exact source-independent execution root required\")\n",
+          "after": "def run_hosted(args, hosted):\n    global gate\n    require(hosted.context[\"executionEnvironment\"] == \"GitHub-Actions-owned-current-miniapps\"\n            and args.root == hosted.root and args.root.is_dir(),\n            \"One actual hosted owner/materialization root is required\")\n"
+        },
+        {
+          "offset": 25858,
+          "before": "    locks = lock_pair()",
+          "after": "    locks = []  # Hosted ephemeral owner; original Scaleway locks are not impersonated."
+        },
+        {
+          "offset": 25946,
+          "before": "    budget = None",
+          "after": "    budget = hosted.budget"
+        },
+        {
+          "offset": 26028,
+          "before": "    admitted = calls = None",
+          "after": "    admitted, calls = None, hosted.calls"
+        },
+        {
+          "offset": 26280,
+          "before": "\"executionOrigin\": \"local-mac\", \"githubRunID\": None, \"builds\": 0,",
+          "after": "\"executionOrigin\": \"github-actions-hosted\", \"githubRunID\": hosted.context[\"runID\"],\n        \"hostedContext\": hosted.context, \"builds\": 0,"
+        },
+        {
+          "offset": 27061,
+          "before": "        budget = Budget(root, contract[\"resources\"])",
+          "after": "        require(budget.policy == contract[\"resources\"], \"One unchanged whole-job budget required\")"
+        },
+        {
+          "offset": 27397,
+          "before": "        root.mkdir(mode=0o700)\n        evidence.mkdir(mode=0o700)",
+          "after": "        require(root.is_dir() and evidence.is_dir() and hosted.admitted_root == root,\n                \"Exclusive hosted materialization root differs\")"
+        },
+        {
+          "offset": 28837,
+          "before": "        calls = Calls(owner, root, budget)",
+          "after": "        require(calls is hosted.calls, \"The original command owner must span extraction and runtime\")"
+        },
+        {
+          "offset": 30513,
+          "before": "        require(raw(xcode_log).decode().strip() == receipt[\"toolchain\"][\"xcode\"].strip()\n                == \"Xcode 27.0\\nBuild version 27A266a\"\n                and raw(swift_log).decode() == receipt[\"toolchain\"][\"swift\"],\n                \"Installed original Mac toolchain differs from the actual App/Swift producer\")",
+          "after": "        hosted.verify_toolchain(raw(xcode_log), raw(swift_log), receipt)\n        hosted.verify_checkout(admitted, \"before-runtime\")"
+        },
+        {
+          "offset": 36078,
+          "before": "        require(0 < len(binary_paths) <= 80, \"Actual consumer binary count exceeds the reviewed finite route\")",
+          "after": "        require(0 < len(binary_paths) <= 80, \"Actual consumer binary count exceeds the reviewed finite route\")\n        hosted.verify_binaries(app, binary_paths, owner.inventory(app))"
+        },
+        {
+          "offset": 36723,
+          "before": "        require(runtime == {\"identifier\": \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\",\n                \"version\": \"27.0\", \"build\": \"24A434\", \"architecture\": \"arm64\", \"family\": \"ipad\",\n                \"deviceType\": \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB\"},\n                \"Original exact iPad runtime profile differs\")",
+          "after": "        hosted.verify_runtime(runtime)"
+        },
+        {
+          "offset": 37363,
+          "before": "        name = \"PinkhaCurrentMounted-\" + str(uuid.uuid4())",
+          "after": "        name = \"PinkhaHostedMini-\" + hosted.context[\"runID\"] + \"-\" + str(uuid.uuid4())"
+        },
+        {
+          "offset": 37865,
+          "before": "        udid = observed_udid\n        device_root",
+          "after": "        hosted.verify_new_device(calls, observed_udid, name, runtime, prior_devices)\n        udid = observed_udid\n        device_root"
+        },
+        {
+          "offset": 38633,
+          "before": "        run_id = \"local-\" + str(uuid.uuid4())",
+          "after": "        run_id = hosted.context[\"runID\"]"
+        },
+        {
+          "offset": 38857,
+          "before": "\"GITHUB_SHA\": receipt[\"sourceCommit\"], \"GITHUB_RUN_ID\": run_id, \"GITHUB_RUN_ATTEMPT\": \"1\",",
+          "after": "\"GITHUB_SHA\": receipt[\"sourceCommit\"], \"GITHUB_RUN_ID\": run_id,\n            \"GITHUB_RUN_ATTEMPT\": hosted.context[\"runAttempt\"],"
+        },
+        {
+          "offset": 39349,
+          "before": "        outcome.update(localExecutionID=run_id, ownedSimulator=udid,",
+          "after": "        outcome.update(hostedExecutionID=run_id, ownedSimulator=udid,"
+        },
+        {
+          "offset": 50640,
+          "before": "    finally:\n        if calls is not None and udid is not None:",
+          "after": "    finally:\n        hosted.begin_cleanup()\n        if calls is not None and udid is not None:"
+        },
+        {
+          "offset": 52686,
+          "before": "                outcome[\"sourceAndOriginalProductsUnchanged\"] = True",
+          "after": "                outcome[\"sourceAndOriginalProductsUnchanged\"] = True\n                hosted.verify_checkout(admitted, \"after-runtime\")"
+        },
+        {
+          "offset": 51295,
+          "before": "                outcome[\"ownedSimulatorRetention\"] = \"SHUTDOWN_NOT_DELETED\"",
+          "after": "                outcome[\"ownedSimulatorRetention\"] = \"SHUTDOWN_ON_EPHEMERAL_HOST_NOT_DELETED_BY_CONTROLLER\""
+        },
+        {
+          "offset": 55949,
+          "before": "if __name__ == \"__main__\":\n    main()",
+          "after": "if __name__ == \"__main__\":\n    raise SystemExit(\"Use the exact reviewed hosted entry; direct execution is inactive\")"
+        }
+      ]
+    },
+    {
+      "afterPath": "Tools/PinkhaHostedMiniApps/run_hosted_files.py",
+      "beforePath": "before/run_hosted_files.py",
+      "before": {
+        "bytes": 58014,
+        "sha256": "78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55",
+        "gitBlob": "dd3fdff091c712b6f9784272c5535cb93c04e370"
+      },
+      "after": {
+        "bytes": 57529,
+        "sha256": "2599e9308583bcbe3595ce45ad5bcc5f4b96911e06064a44a880fd3933d9745e",
+        "gitBlob": "14dce2dbd1fd052cad62f1388eea4f3967195472"
+      },
+      "operations": [
+        {
+          "offset": 24993,
+          "before": "def main():\n    global gate\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--contract\", type=Path, required=True)\n    parser.add_argument(\"--contract-sha256\", required=True)\n    parser.add_argument(\"--admission\", type=Path, required=True)\n    parser.add_argument(\"--admission-sha256\", required=True)\n    parser.add_argument(\"--root\", type=Path, required=True)\n    args = parser.parse_args()\n    require(platform.system() == \"Darwin\" and platform.machine() == \"arm64\"\n            and os.getuid() == 501 and os.getgid() == 20 and sys.version_info[:2] == (3, 12),\n            \"Original owned ARM64 Mac and explicit Python 3.12 are required\")\n    require(Path(pwd.getpwuid(os.getuid()).pw_dir) == Path.home() == Path(\"/Users/m1\"),\n            \"Actual unchanged original Mac account is required\")\n    require(args.root.is_absolute() and args.root.parent.resolve(strict=True) == args.root.parent\n            and not os.path.lexists(args.root), \"Fresh exact source-independent execution root required\")\n",
+          "after": "def run_hosted(args, hosted):\n    global gate\n    require(hosted.context[\"executionEnvironment\"] == \"GitHub-Actions-owned-current-miniapps\"\n            and args.root == hosted.root and args.root.is_dir(),\n            \"One actual hosted owner/materialization root is required\")\n"
+        },
+        {
+          "offset": 26165,
+          "before": "    locks = lock_pair()",
+          "after": "    locks = []  # Hosted ephemeral owner; original Scaleway locks are not impersonated."
+        },
+        {
+          "offset": 26253,
+          "before": "    budget = None",
+          "after": "    budget = hosted.budget"
+        },
+        {
+          "offset": 26335,
+          "before": "    admitted = calls = None",
+          "after": "    admitted, calls = None, hosted.calls"
+        },
+        {
+          "offset": 26605,
+          "before": "\"executionOrigin\": \"local-mac\", \"githubRunID\": None, \"builds\": 0,",
+          "after": "\"executionOrigin\": \"github-actions-hosted\", \"githubRunID\": hosted.context[\"runID\"],\n        \"hostedContext\": hosted.context, \"builds\": 0,"
+        },
+        {
+          "offset": 27386,
+          "before": "        budget = Budget(root, contract[\"resources\"])",
+          "after": "        require(budget.policy == contract[\"resources\"], \"One unchanged whole-job budget required\")"
+        },
+        {
+          "offset": 27735,
+          "before": "        root.mkdir(mode=0o700)\n        evidence.mkdir(mode=0o700)",
+          "after": "        require(root.is_dir() and evidence.is_dir() and hosted.admitted_root == root,\n                \"Exclusive hosted materialization root differs\")"
+        },
+        {
+          "offset": 29175,
+          "before": "        calls = Calls(owner, root, budget)",
+          "after": "        require(calls is hosted.calls, \"The original command owner must span extraction and runtime\")"
+        },
+        {
+          "offset": 30935,
+          "before": "        require(raw(xcode_log).decode().strip() == receipt[\"toolchain\"][\"xcode\"].strip()\n                == \"Xcode 27.0\\nBuild version 27A266a\"\n                and raw(swift_log).decode() == receipt[\"toolchain\"][\"swift\"],\n                \"Installed original Mac toolchain differs from the actual App/Swift producer\")",
+          "after": "        hosted.verify_toolchain(raw(xcode_log), raw(swift_log), receipt)\n        hosted.verify_checkout(admitted, \"before-runtime\")"
+        },
+        {
+          "offset": 36500,
+          "before": "        require(0 < len(binary_paths) <= 80, \"Actual consumer binary count exceeds the reviewed finite route\")",
+          "after": "        require(0 < len(binary_paths) <= 80, \"Actual consumer binary count exceeds the reviewed finite route\")\n        hosted.verify_binaries(app, binary_paths, owner.inventory(app))"
+        },
+        {
+          "offset": 37145,
+          "before": "        require(runtime == {\"identifier\": \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\",\n                \"version\": \"27.0\", \"build\": \"24A434\", \"architecture\": \"arm64\", \"family\": \"ipad\",\n                \"deviceType\": \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB\"},\n                \"Original exact iPad runtime profile differs\")",
+          "after": "        hosted.verify_runtime(runtime)"
+        },
+        {
+          "offset": 37785,
+          "before": "        name = \"PinkhaFreshFiles-\" + profile + \"-\" + str(uuid.uuid4())",
+          "after": "        name = \"PinkhaHostedMini-\" + hosted.context[\"runID\"] + \"-\" + str(uuid.uuid4())"
+        },
+        {
+          "offset": 38287,
+          "before": "        udid = observed_udid\n        device_root",
+          "after": "        hosted.verify_new_device(calls, observed_udid, name, runtime, prior_devices)\n        udid = observed_udid\n        device_root"
+        },
+        {
+          "offset": 39055,
+          "before": "        run_id = \"local-\" + str(uuid.uuid4())",
+          "after": "        run_id = hosted.context[\"runID\"]"
+        },
+        {
+          "offset": 39279,
+          "before": "\"GITHUB_SHA\": receipt[\"sourceCommit\"], \"GITHUB_RUN_ID\": run_id, \"GITHUB_RUN_ATTEMPT\": \"1\",",
+          "after": "\"GITHUB_SHA\": receipt[\"sourceCommit\"], \"GITHUB_RUN_ID\": run_id,\n            \"GITHUB_RUN_ATTEMPT\": hosted.context[\"runAttempt\"],"
+        },
+        {
+          "offset": 39771,
+          "before": "        outcome.update(localExecutionID=run_id, ownedSimulator=udid,",
+          "after": "        outcome.update(hostedExecutionID=run_id, ownedSimulator=udid,"
+        },
+        {
+          "offset": 52113,
+          "before": "    finally:\n        if calls is not None and udid is not None:",
+          "after": "    finally:\n        hosted.begin_cleanup()\n        if calls is not None and udid is not None:"
+        },
+        {
+          "offset": 54159,
+          "before": "                outcome[\"sourceAndOriginalProductsUnchanged\"] = True",
+          "after": "                outcome[\"sourceAndOriginalProductsUnchanged\"] = True\n                hosted.verify_checkout(admitted, \"after-runtime\")"
+        },
+        {
+          "offset": 52768,
+          "before": "                outcome[\"ownedSimulatorRetention\"] = \"SHUTDOWN_NOT_DELETED\"",
+          "after": "                outcome[\"ownedSimulatorRetention\"] = \"SHUTDOWN_ON_EPHEMERAL_HOST_NOT_DELETED_BY_CONTROLLER\""
+        },
+        {
+          "offset": 57412,
+          "before": "if __name__ == \"__main__\":\n    main()",
+          "after": "if __name__ == \"__main__\":\n    raise SystemExit(\"Use the exact reviewed hosted entry; direct execution is inactive\")"
+        }
+      ]
+    },
+    {
+      "afterPath": "Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+      "beforePath": "before/hosted_inputs.py",
+      "before": {
+        "bytes": 27513,
+        "sha256": "b02dd9051f3462432dc1c9a3f0a9f17543a4d3677190362cfdf3321f6871fdf2",
+        "gitBlob": "e358eb7a944ba47eeda3daa041bb6e8f22af1d12"
+      },
+      "after": {
+        "bytes": 36629,
+        "sha256": "e23295d860f2697eb82f2b414bc05630050d87e01a6c067289d40f122682879a",
+        "gitBlob": "29e79746d7655b1bff743ddc91f4ae59f48e8b64"
+      },
+      "operations": [
+        {
+          "offset": 568,
+          "before": "from hosted_editor_context import require, relative, stable, sha, git_blob, decode, put, write as context_write",
+          "after": "from hosted_context import require, relative, stable, sha, git_blob, decode, put, write as context_write, safe_environment"
+        },
+        {
+          "offset": 723,
+          "before": "ROLE_CAPS = {\"appEvidence\": 512 * MIB, \"appProducts\": 2 * GIB + 32 * MIB, \"previousWindow\": 2 * MIB}",
+          "after": "ROLE_CAPS = {\"appEvidence\": 512 * MIB, \"appProducts\": 2 * GIB + 32 * MIB, \"companionEvidence\": 2 * GIB + 32 * MIB, \"previousWindow\": 2 * MIB}"
+        },
+        {
+          "offset": 2242,
+          "before": "    require(role in (\"appEvidence\", \"appProducts\", \"previousWindow\"),",
+          "after": "    require(role in (\"appEvidence\", \"appProducts\", \"companionEvidence\", \"previousWindow\"),"
+        },
+        {
+          "offset": 2417,
+          "before": "    require(isinstance(origin, dict) and origin.get(\"repository\") == \"davidpovarsky/anytype-swift\"",
+          "after": "    repository = \"davidpovarsky/hanlin-ai\" if role == \"companionEvidence\" else \"davidpovarsky/anytype-swift\"\n    require(isinstance(origin, dict) and origin.get(\"repository\") == repository"
+        },
+        {
+          "offset": 2869,
+          "before": "    expected_url = (\"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/\"",
+          "after": "    expected_url = (\"https://api.github.com/repos/\" + repository + \"/actions/artifacts/\""
+        },
+        {
+          "offset": 3016,
+          "before": "    require(row[\"url\"] == expected_url, \"Only the exact same-repository original artifact is permitted\")\n    token = os.environ.get(\"GH_TOKEN\") or os.environ.get(\"GITHUB_TOKEN\")",
+          "after": "    require(row[\"url\"] == expected_url, \"Only the exact repository-specific original artifact is permitted\")\n    if role == \"companionEvidence\":\n        require(origin.get(\"credentialAuthority\") == \"ROOT_QUALIFIED_EXISTING_HANLIN_READ_ROUTE\"\n                and isinstance(origin.get(\"credentialSourceReference\"), dict),\n                \"Companion transport is inactive until an existing read authority is explicitly qualified\")\n        token = os.environ.get(\"PINKHA_COMPANION_ACTIONS_READ_TOKEN\")\n    else:\n        token = os.environ.get(\"GH_TOKEN\") or os.environ.get(\"GITHUB_TOKEN\")"
+        },
+        {
+          "offset": 5105,
+          "before": "        \"User-Agent\": \"Pinkha-Current-Product-Editor\",",
+          "after": "        \"User-Agent\": \"Pinkha-Hosted-Original-MiniApps\","
+        },
+        {
+          "offset": 9877,
+          "before": "def origin_checked(record, repository_source):",
+          "after": "def origin_checked(record, repository_source, role):"
+        },
+        {
+          "offset": 10028,
+          "before": "    require(original[\"repository\"] == \"davidpovarsky/anytype-swift\"\n",
+          "after": "    repository = \"davidpovarsky/hanlin-ai\" if role == \"companionEvidence\" else \"davidpovarsky/anytype-swift\"\n    require(original[\"repository\"] == repository\n"
+        },
+        {
+          "offset": 10296,
+          "before": "            and run[\"status\"] == \"completed\" and run[\"conclusion\"] == \"success\"",
+          "after": "            and run[\"status\"] == \"completed\" and (role == \"companionEvidence\" or run[\"conclusion\"] == \"success\")"
+        },
+        {
+          "offset": 16910,
+          "before": "def materialize(request, controls, fixture, root, owner):",
+          "after": "def materialize(request, controls, fixture, root, owner, command_factory):"
+        },
+        {
+          "offset": 17014,
+          "before": "    require(set(spec[\"artifacts\"]) == {\"appEvidence\", \"appProducts\"}, \"Exactly two original current App artifacts required\")",
+          "after": "    require(set(spec[\"artifacts\"]) == {\"appEvidence\", \"appProducts\", \"companionEvidence\"},\n            \"Exactly two actual App artifacts and the separate original companion envelope required\")"
+        },
+        {
+          "offset": 17270,
+          "before": "    identities = [(str(row[\"origin\"][\"runID\"]), row[\"origin\"][\"attempt\"]) for row in spec[\"artifacts\"].values()]",
+          "after": "    identities = [(str(spec[\"artifacts\"][name][\"origin\"][\"runID\"]), spec[\"artifacts\"][name][\"origin\"][\"attempt\"])\n                  for name in (\"appEvidence\", \"appProducts\")]"
+        },
+        {
+          "offset": 17555,
+          "before": "    for role in (\"appEvidence\", \"appProducts\"):\n        row = spec[\"artifacts\"][role]\n        origin = origin_checked(row, request[\"appSource\"][\"commit\"])",
+          "after": "    for role in (\"appEvidence\", \"appProducts\", \"companionEvidence\"):\n        row = spec[\"artifacts\"][role]\n        source = (request[\"productContract\"][\"companion\"][\"source\"][\"commit\"] if role == \"companionEvidence\"\n                  else request[\"appSource\"][\"commit\"])\n        origin = origin_checked(row, source, role)"
+        },
+        {
+          "offset": 18080,
+          "before": "        require(row[\"name\"] == expected_name, \"Current App artifact name differs\")",
+          "after": "        if role == \"companionEvidence\":\n            expected_name = \"app-split-\" + str(origin[\"runID\"])\n        require(row[\"name\"] == expected_name, \"Exact source-declared original artifact name differs\")"
+        },
+        {
+          "offset": 18382,
+          "before": "                   \"artifactBytes\": row[\"download\"][\"bytes\"], \"artifactSHA256\": row[\"download\"][\"sha256\"]}\n        path = download_artifact",
+          "after": "                   \"artifactBytes\": row[\"download\"][\"bytes\"], \"artifactSHA256\": row[\"download\"][\"sha256\"]}\n        if role == \"companionEvidence\":\n            binding.update(request[\"companionTransport\"])\n        path = download_artifact"
+        },
+        {
+          "offset": 21951,
+          "before": "            and contract[\"schema\"] == \"pinkha-current-editor-matrix-product-input-v1\",\n            \"Only the reviewed current editor contract may be materially bound\")",
+          "after": "            and contract[\"schema\"] in (\"pinkha-current-mounted-product-input-v1\", \"pinkha-current-files-isolation-product-input-v1\"),\n            \"Only a reviewed whole original MiniApps product contract may be materially bound\")"
+        },
+        {
+          "offset": 22226,
+          "before": "    for key in (\"owner\", \"runtime\"):\n        row = contract[\"controls\"][key]\n        require(row[\"path\"] is None, \"Only an unbound control physical path may be bound\")\n        path = controls / relative(row[\"repositoryPath\"])\n        stable(path, row, PULSE, 2 * MIB)\n        contract[\"controls\"][key] = dict(row, path=str(path))",
+          "after": "    control_rows = [(contract[\"controls\"], key) for key in (\"runner\", \"admission\", \"owner\", \"runtime\")]\n    control_rows += [(contract[\"controls\"][\"helpers\"], key) for key in contract[\"controls\"][\"helpers\"]]\n    for table, key in control_rows:\n        row = table[key]\n        require(row[\"path\"] is None, \"Only an unbound control physical path may be bound\")\n        location = relative(row[\"repositoryPath\"])\n        require(location in request[\"controlFiles\"] and all(row[k] == request[\"controlFiles\"][location][k]\n                for k in (\"bytes\", \"sha256\", \"gitBlob\")), \"Control is outside the full reviewed closure\")\n        path = controls / location\n        stable(path, row, PULSE, 2 * MIB)\n        table[key] = dict(row, path=str(path))"
+        },
+        {
+          "offset": 24099,
+          "before": "    contract_ref = write(root / \"inputs/product-contract.bound.json\", contract)",
+          "after": "    cfg = contract[\"companion\"]\n    companion_ref, manifest_ref = cfg[\"archive\"], cfg[\"manifest\"]\n    require(companion_ref[\"path\"] in custody and manifest_ref[\"path\"] in custody and cfg[\"appRoot\"] is None,\n            \"Whole literal companion original custody and fresh app destination required\")\n    manifest = decode(stable(custody[manifest_ref[\"path\"]][\"local\"][\"path\"], manifest_ref, PULSE, 32*MIB))\n    companion_zip = Path(custody[companion_ref[\"path\"]][\"local\"][\"path\"])\n    stable(companion_zip, companion_ref, PULSE, ROLE_CAPS[\"companionEvidence\"], keep=False)\n    removed = safe_environment()\n    calls = command_factory(owner)\n    app = companion_products(companion_zip, spec[\"companionZip\"], root/\"inputs/companion\", manifest, owner, calls)\n    stable(companion_zip, companion_ref, PULSE, ROLE_CAPS[\"companionEvidence\"], keep=False)\n    cfg[\"appRoot\"] = str(app)\n    contract_ref = write(root / \"inputs/product-contract.bound.json\", contract)"
+        },
+        {
+          "offset": 25134,
+          "before": "\"schema\": \"pinkha-current-product-editor-original-materialization-v1\",",
+          "after": "\"schema\": \"pinkha-hosted-miniapps-original-materialization-v1\","
+        },
+        {
+          "offset": 25266,
+          "before": "        \"actualAppSource\": request[\"appSource\"], \"artifactOrigins\": providers,",
+          "after": "        \"actualAppSource\": request[\"appSource\"], \"actualCompanionSource\":cfg[\"source\"], \"artifactOrigins\": providers,\n        \"credentialEnvironmentRemovedBeforeAnyChild\":removed, \"sameRunAcrossRepositoriesClaimed\":False,"
+        },
+        {
+          "offset": 25734,
+          "before": "    return contract_ref, proof",
+          "after": "    return contract_ref, proof, calls"
+        },
+        {
+          "offset": 16910,
+          "before": "def materialize(request, controls, fixture, root, owner, command_factory):",
+          "after": "def companion_products(archive, specification, destination, manifest, owner, calls):\n    \"\"\"Preflight the whole actual original ditto ZIP, then use its original extractor.\"\"\"\n    require(specification[\"rootName\"] == manifest[\"app_relative_path\"] == \"HanlinMiniApps.app\",\n            \"One exact original companion app root is required\")\n    expected = {row[\"path\"]: row for row in specification[\"members\"]}\n    require(len(expected) == len(specification[\"members\"]) and 0 < len(expected) <= 100000,\n            \"Complete bounded companion ZIP membership is required\")\n    folded, paths, symlinks, total = set(), set(), set(), 0\n    for name, row in expected.items():\n        literal = relative(name.rstrip(\"/\"))\n        require(literal not in paths and literal.casefold() not in folded, \"Companion ZIP alias refused\")\n        paths.add(literal); folded.add(literal.casefold())\n        mode = row[\"mode\"]\n        require(type(mode) is int and not mode & 0o7000\n                and stat.S_IFMT(mode) in (stat.S_IFREG, stat.S_IFDIR, stat.S_IFLNK),\n                \"Exact ordinary file/directory/link metadata required\")\n        if stat.S_ISLNK(mode):\n            symlinks.add(literal)\n        total += row[\"bytes\"]\n    require(total <= 4*GIB, \"Complete companion expanded-byte cap exceeded\")\n    for name in paths:\n        require(not any(str(p) in symlinks for p in PurePosixPath(name).parents),\n                \"Archive cannot write through a preceding or following symbolic link\")\n    known = manifest[\"app_files\"]\n    require(0 < len(known) <= 100000, \"Whole original exporter inventory is required\")\n    found = set()\n    with zipfile.ZipFile(archive) as bundle:\n        infos = bundle.infolist()\n        require(len(infos) == len(expected), \"Complete companion ZIP count differs\")\n        seen = set()\n        for item in infos:\n            remaining(\"companion-zip-header\")\n            require(item.filename in expected and item.filename not in seen and not item.flag_bits & 1,\n                    \"Unknown, repeated or encrypted companion member\")\n            seen.add(item.filename)\n            row = expected[item.filename]\n            mode = item.external_attr >> 16\n            require(mode == row[\"mode\"] and item.file_size == row[\"bytes\"] and item.CRC == row[\"CRC\"],\n                    \"Whole companion header/CRC/mode differs\")\n            name = item.filename.rstrip(\"/\")\n            metadata_only = name == \"__MACOSX\" or name.startswith(\"__MACOSX/\")\n            if name == \"HanlinMiniApps.app\":\n                require(item.is_dir() and stat.S_IMODE(mode) == specification[\"rootMode\"],\n                        \"Whole original app root mode differs\")\n                matched = {\"kind\":\"directory\", \"mode\":stat.S_IMODE(mode)}\n            elif name.startswith(\"HanlinMiniApps.app/\"):\n                key = name[len(\"HanlinMiniApps.app/\"):]\n                require(key in known and key not in found, \"ZIP differs from full original built app\")\n                found.add(key); matched = known[key]\n            else:\n                require(metadata_only, \"Unrelated companion output member refused\")\n                matched = None\n            h, count, small = hashlib.sha256(), 0, bytearray()\n            with bundle.open(item) as stream:\n                while True:\n                    remaining(\"companion-zip-whole-member\")\n                    block = stream.read(MIB)\n                    if not block:\n                        break\n                    count += len(block)\n                    require(count <= row[\"bytes\"], \"Companion member expanded beyond exact whole bound\")\n                    h.update(block)\n                    if stat.S_ISLNK(mode):\n                        require(count <= 4096, \"Bounded original relative link required\")\n                        small.extend(block)\n            require(count == row[\"bytes\"] and h.hexdigest() == row[\"sha256\"],\n                    \"Whole actual companion member differs\")\n            if matched is not None:\n                if stat.S_ISDIR(mode):\n                    require(item.is_dir() and count == 0 and matched == {\"kind\":\"directory\",\"mode\":stat.S_IMODE(mode)},\n                            \"Whole original directory differs\")\n                elif stat.S_ISREG(mode):\n                    require(matched == {\"kind\":\"file\",\"bytes\":count,\"sha256\":h.hexdigest(),\"mode\":stat.S_IMODE(mode)},\n                            \"Whole original regular companion file differs\")\n                else:\n                    target = small.decode(\"utf-8\")\n                    require(matched == {\"kind\":\"symlink\",\"target\":target} and target and not target.startswith(\"/\")\n                            and \"\\0\" not in target and \"\\\\\" not in target, \"Whole original internal link differs\")\n                    lexical = os.path.normpath(str(PurePosixPath(name).parent / target))\n                    require(lexical == \"HanlinMiniApps.app\" or lexical.startswith(\"HanlinMiniApps.app/\"),\n                            \"Companion link escapes the original app\")\n            else:\n                require(not stat.S_ISLNK(mode) and (item.is_dir() or PurePosixPath(name).name.startswith(\"._\")),\n                        \"Only literal original ditto metadata members may accompany the app\")\n    require(found == set(known), \"Companion archive omits built app inventory members\")\n    require(not os.path.lexists(destination) and destination.parent.is_dir(), \"Fresh owned ditto destination required\")\n    # Exact original download_producer.py extraction argv; it is now owned and\n    # bounded, after full ZIP preflight and after transport tokens are removed.\n    calls.run([\"ditto\", \"-x\", \"-k\", str(archive), str(destination)], \"companion-extract\", 180)\n    app = physical(destination / \"HanlinMiniApps.app\", True)\n    require(set(p.name for p in destination.iterdir()) == {\"HanlinMiniApps.app\"}, \"Unexpected extracted companion root\")\n    actual = owner.inventory(app)\n    projected = {name:{k:v for k,v in row.items() if not (row[\"kind\"] == \"symlink\" and k == \"mode\")}\n                 for name,row in actual.items()}\n    require(projected == known and stat.S_IMODE(app.stat().st_mode) == specification[\"rootMode\"],\n            \"Original ditto materialization changed built app bytes or metadata\")\n    return app\n\n\ndef materialize(request, controls, fixture, root, owner, command_factory):"
+        },
+        {
+          "offset": 0,
+          "before": "\"\"\"Finite original App evidence/products materialization for the hosted editor.\n\nOnly reviewed exact members of the two genuine App artifacts are retained.\nOriginal absolute paths are provenance keys; they are never rewritten in JSON.\nNo code, package, native or generator command is invoked by this receiver.\n\"\"\"",
+          "after": "\"\"\"Whole original App/UI and companion artifacts for a hosted MiniApps journey.\n\nAll reviewed members of the two genuine App artifacts and separate Hanlin\nenvelope are retained. Original absolute paths remain unchanged provenance\nkeys. The original ditto extractor is one bounded owned child; there is no\ncompilation, package resolution, generator, callback or native-store writer.\n\"\"\""
+        },
+        {
+          "offset": 5852,
+          "before": "            while True:\n                require(time.monotonic() < deadline, \"Artifact download deadline\")",
+          "after": "            while True:\n                PULSE(\"artifact-download-chunk:\" + role)\n                require(time.monotonic() < deadline, \"Artifact download deadline\")"
+        }
+      ]
+    }
+  ]
+}

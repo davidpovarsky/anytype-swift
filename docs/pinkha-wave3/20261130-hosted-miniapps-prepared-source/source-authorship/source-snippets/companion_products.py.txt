@@ -1,0 +1,97 @@
+def companion_products(archive, specification, destination, manifest, owner, calls):
+    """Preflight the whole actual original ditto ZIP, then use its original extractor."""
+    require(specification["rootName"] == manifest["app_relative_path"] == "HanlinMiniApps.app",
+            "One exact original companion app root is required")
+    expected = {row["path"]: row for row in specification["members"]}
+    require(len(expected) == len(specification["members"]) and 0 < len(expected) <= 100000,
+            "Complete bounded companion ZIP membership is required")
+    folded, paths, symlinks, total = set(), set(), set(), 0
+    for name, row in expected.items():
+        literal = relative(name.rstrip("/"))
+        require(literal not in paths and literal.casefold() not in folded, "Companion ZIP alias refused")
+        paths.add(literal); folded.add(literal.casefold())
+        mode = row["mode"]
+        require(type(mode) is int and not mode & 0o7000
+                and stat.S_IFMT(mode) in (stat.S_IFREG, stat.S_IFDIR, stat.S_IFLNK),
+                "Exact ordinary file/directory/link metadata required")
+        if stat.S_ISLNK(mode):
+            symlinks.add(literal)
+        total += row["bytes"]
+    require(total <= 4*GIB, "Complete companion expanded-byte cap exceeded")
+    for name in paths:
+        require(not any(str(p) in symlinks for p in PurePosixPath(name).parents),
+                "Archive cannot write through a preceding or following symbolic link")
+    known = manifest["app_files"]
+    require(0 < len(known) <= 100000, "Whole original exporter inventory is required")
+    found = set()
+    with zipfile.ZipFile(archive) as bundle:
+        infos = bundle.infolist()
+        require(len(infos) == len(expected), "Complete companion ZIP count differs")
+        seen = set()
+        for item in infos:
+            remaining("companion-zip-header")
+            require(item.filename in expected and item.filename not in seen and not item.flag_bits & 1,
+                    "Unknown, repeated or encrypted companion member")
+            seen.add(item.filename)
+            row = expected[item.filename]
+            mode = item.external_attr >> 16
+            require(mode == row["mode"] and item.file_size == row["bytes"] and item.CRC == row["CRC"],
+                    "Whole companion header/CRC/mode differs")
+            name = item.filename.rstrip("/")
+            metadata_only = name == "__MACOSX" or name.startswith("__MACOSX/")
+            if name == "HanlinMiniApps.app":
+                require(item.is_dir() and stat.S_IMODE(mode) == specification["rootMode"],
+                        "Whole original app root mode differs")
+                matched = {"kind":"directory", "mode":stat.S_IMODE(mode)}
+            elif name.startswith("HanlinMiniApps.app/"):
+                key = name[len("HanlinMiniApps.app/"):]
+                require(key in known and key not in found, "ZIP differs from full original built app")
+                found.add(key); matched = known[key]
+            else:
+                require(metadata_only, "Unrelated companion output member refused")
+                matched = None
+            h, count, small = hashlib.sha256(), 0, bytearray()
+            with bundle.open(item) as stream:
+                while True:
+                    remaining("companion-zip-whole-member")
+                    block = stream.read(MIB)
+                    if not block:
+                        break
+                    count += len(block)
+                    require(count <= row["bytes"], "Companion member expanded beyond exact whole bound")
+                    h.update(block)
+                    if stat.S_ISLNK(mode):
+                        require(count <= 4096, "Bounded original relative link required")
+                        small.extend(block)
+            require(count == row["bytes"] and h.hexdigest() == row["sha256"],
+                    "Whole actual companion member differs")
+            if matched is not None:
+                if stat.S_ISDIR(mode):
+                    require(item.is_dir() and count == 0 and matched == {"kind":"directory","mode":stat.S_IMODE(mode)},
+                            "Whole original directory differs")
+                elif stat.S_ISREG(mode):
+                    require(matched == {"kind":"file","bytes":count,"sha256":h.hexdigest(),"mode":stat.S_IMODE(mode)},
+                            "Whole original regular companion file differs")
+                else:
+                    target = small.decode("utf-8")
+                    require(matched == {"kind":"symlink","target":target} and target and not target.startswith("/")
+                            and "\0" not in target and "\\" not in target, "Whole original internal link differs")
+                    lexical = os.path.normpath(str(PurePosixPath(name).parent / target))
+                    require(lexical == "HanlinMiniApps.app" or lexical.startswith("HanlinMiniApps.app/"),
+                            "Companion link escapes the original app")
+            else:
+                require(not stat.S_ISLNK(mode) and (item.is_dir() or PurePosixPath(name).name.startswith("._")),
+                        "Only literal original ditto metadata members may accompany the app")
+    require(found == set(known), "Companion archive omits built app inventory members")
+    require(not os.path.lexists(destination) and destination.parent.is_dir(), "Fresh owned ditto destination required")
+    # Exact original download_producer.py extraction argv; it is now owned and
+    # bounded, after full ZIP preflight and after transport tokens are removed.
+    calls.run(["ditto", "-x", "-k", str(archive), str(destination)], "companion-extract", 180)
+    app = physical(destination / "HanlinMiniApps.app", True)
+    require(set(p.name for p in destination.iterdir()) == {"HanlinMiniApps.app"}, "Unexpected extracted companion root")
+    actual = owner.inventory(app)
+    projected = {name:{k:v for k,v in row.items() if not (row["kind"] == "symlink" and k == "mode")}
+                 for name,row in actual.items()}
+    require(projected == known and stat.S_IMODE(app.stat().st_mode) == specification["rootMode"],
+            "Original ditto materialization changed built app bytes or metadata")
+    return app

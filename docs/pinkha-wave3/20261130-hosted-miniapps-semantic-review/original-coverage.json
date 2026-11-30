@@ -1,0 +1,134 @@
+{
+  "schema": "pinkha-hosted-miniapps-original-behavior-coverage-v1",
+  "status": "SOURCE_MAPPING_ONLY_ALL_PRODUCT_JOURNEYS_NOT_RUN",
+  "currentSource": "41b822e13cb5a58e40ad71e5ef9bf914f69a5a2e",
+  "columns": [
+    "stage",
+    "target",
+    "originalSelector",
+    "wholeOriginalCommandTimeoutSeconds"
+  ],
+  "profiles": {
+    "mounted-eight": [
+      [
+        "heart-prepare",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+        600
+      ],
+      [
+        "heart-return-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+        600
+      ],
+      [
+        "heart-replay-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
+        600
+      ],
+      [
+        "heart-native-readback",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument",
+        600
+      ],
+      [
+        "heart-native-adapter",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent",
+        600
+      ],
+      [
+        "any-mounted-r2",
+        "AnytypeTests",
+        "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+        300
+      ],
+      [
+        "any-mounted-pending",
+        "AnytypeTests",
+        "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+        300
+      ],
+      [
+        "any-real-warm-cold",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+        1200
+      ]
+    ],
+    "heart-files-and-isolation": [
+      [
+        "heart-prepare",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+        600
+      ],
+      [
+        "heart-return-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+        600
+      ],
+      [
+        "heart-file-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay",
+        720
+      ],
+      [
+        "isolation-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+        1620
+      ],
+      [
+        "isolation-native",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback",
+        600
+      ]
+    ],
+    "any-files-and-account-isolation": [
+      [
+        "heart-prepare",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+        600
+      ],
+      [
+        "any-file-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles",
+        1620
+      ]
+    ]
+  },
+  "requiredOrder": "Each profile starts a fresh qualified device/App/companion state; never chain file isolation onto Mini8's installed-FileWorkshop end state. Heart readback stays after actual original isolation UI.",
+  "scope": {
+    "mounted-eight": "Heart TextStudio warm/cold/replay/native readback and original adapter; two true mounted UIKit+native R1/R2 tests supplied only producer-boundary records; real Any companion warm/cold with manual account/Space reopening and native result/dedup.",
+    "heart-files-and-isolation": "Original fresh Heart native preparation and warm/cold source, actual original FileWorkshop installation/files/cancel/replay, real engine/two-Any-account pending return, then independent Heart native readback.",
+    "any-files-and-account-isolation": "Fresh original Heart preparation only supplies the genuine source fixture; the actual Any FileWorkshop UI creates two independent accounts/documents through ordinary UI, writes two native files, reads their original bytes after cancel/replay/reopen, and preserves the foreign account."
+  },
+  "requiredOriginalEvidence": [
+    "Each original xcodebuild command/result/exit and real XCTest method terminal.",
+    "Actual fixture source and native product identities; complete App/UI/companion provenance and unchanged source snapshots.",
+    "Original bridge requests/results, source-scoped journals, whole native readback reports and file SHA/bytes.",
+    "Real process identities and cold pending/no-ACK observation before explicit authentication.",
+    "Literal aggregate failure if any method, readback, artifact/source/ownership closure fails."
+  ],
+  "excludedClaims": [
+    "Physical device or complete iPhone/iPad EN/HE appearance matrix.",
+    "Atomic native store plus bridge ACK, universal crash/power-loss recovery.",
+    "Automatic callback-selected account authentication.",
+    "Companion execution from the two producer-boundary R1/R2 fixtures.",
+    "Structural mutation support from ordinary legacy MiniApps tests.",
+    "Any external Otzaria5000 migration acceptance or W1/W2 generic native acceptance."
+  ],
+  "executedHere": 0,
+  "pure12EvidenceSeparate": "23c488eb98412da9cf6ee61b98fe086b44109ae9",
+  "newSelectorsAdded": 0,
+  "originalTimeoutsChanged": false
+}

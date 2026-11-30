@@ -1,0 +1,158 @@
+{
+  "schema": "pinkha-app9-original-failure-handoff-v1",
+  "status": "ACTUAL_FAILURE_QUALIFIED_NARROW_SOURCE_FIX_SEALED",
+  "repository": "davidpovarsky/anytype-swift",
+  "publicationPrefix": "docs/pinkha-wave3/20261130-app9-original-failure",
+  "sourceCommit": "7dd842aaf12b0c2adf3de3013edca3ba7600113b",
+  "sourceTree": "b2b42894a02207dda0ceff19635ace80d00f4293",
+  "runID": 46387767870,
+  "jobID": 141742313024,
+  "attempt": 1,
+  "sourceIndex": {
+    "path": "source-index.json",
+    "mode": "100644",
+    "bytes": 14919,
+    "sha256": "ae50ab01db9e9a755f61b20efdae2e5b0ce675254401748a589ee5e126c734b9",
+    "gitBlob": "fa43f01d215277ccd95bdcfee9da0e2b8f0c5bf3"
+  },
+  "primaryReadback": {
+    "path": "primary-readback-qualification.json",
+    "mode": "100644",
+    "bytes": 25310,
+    "sha256": "a86fcb29b85a8eed202875cd79167613eb653b7544f2ad0c43164b77278ddac9",
+    "gitBlob": "a28256bd322271d1136ef1ef0e846f5cad4a1820"
+  },
+  "originalTextFiles": 51,
+  "originalTextBytes": 3276311,
+  "artifact": {
+    "artifactID": 15364088319,
+    "bytes": 446657608,
+    "sha256": "64fe9ba3856c474ac2a7da04c5d108999f82bd09e5fd811b74f4759360390cb8",
+    "library_file_id": "libfile_fde3_f-08f6caad7ae08191904615ef3633978d_d52b211aea588191a4774fdc87e8f421",
+    "libraryVersion": 0,
+    "wholeOriginalMembers": 758,
+    "expandedBytes": 485084408
+  },
+  "actual": {
+    "buildExitCode": 65,
+    "buildElapsedSeconds": 1647.823631542,
+    "buildTimeoutSeconds": 7200,
+    "testsExecuted": 0,
+    "compilerDiagnostic": [
+      {
+        "lines": [
+          67978
+        ],
+        "text": "/Users/runner/work/anytype-swift/anytype-swift/AnytypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift:113:24: error: cannot find 'PinkhaMiniAppsEngineScope' in scope"
+      }
+    ],
+    "buildTerminals": [
+      {
+        "line": 68786,
+        "text": "** TEST BUILD FAILED **"
+      }
+    ],
+    "knownRecordedCommands": 133,
+    "allRecordedGroupsClosed": true,
+    "knownCommandSignals": 0,
+    "GitHubRunnerFinalCleanup": [
+      "2026-11-30T09:48:34.6927230Z Terminate orphan process: pid (86629) (ibtoold)"
+    ],
+    "closureScope": "All133 recorded command groups closed; original GitHub cleanup separately killed one ibtoold orphan. No universal absence of untracked descendants is claimed.",
+    "sourceBeforeAfterResolveDelta": [
+      "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    ],
+    "AppOrUIProductsAccepted": false,
+    "reusableProductsUpload": "SKIPPED"
+  },
+  "originalFailure": {
+    "path": "originals/evidence/failure.json",
+    "mode": "100644",
+    "bytes": 209301,
+    "sha256": "9be6b0ea17cd92188968dbd7b77b9e2f2ad4494c04c85880dbf30f12c94ce720",
+    "gitBlob": "b45f5e0ccaeb991a7a68efd716d2a7cdddb0cdbb"
+  },
+  "originalCommand": {
+    "path": "originals/evidence/commands/app/command.json",
+    "mode": "100644",
+    "bytes": 1767,
+    "sha256": "6e8132b74f53280cbb99058a41a00c7aeb136b9609760f3beb434439b2d8a15c",
+    "gitBlob": "d223fe6d77f6045910bfe6809f7491bf54d2a2ea"
+  },
+  "originalResult": {
+    "path": "originals/evidence/commands/app/result.json",
+    "mode": "100644",
+    "bytes": 2270,
+    "sha256": "ef1bc9c60ec7e1adb9c5408a2ca2ce9dbd197bd9c6960d1175ff050555ed9926",
+    "gitBlob": "847615e5a7ea3502101ba5a3387d48df3fdebc27"
+  },
+  "originalProcessExit": {
+    "path": "originals/evidence/commands/app/process-exit.json",
+    "mode": "100644",
+    "bytes": 2065,
+    "sha256": "c4b90fb56eb48363d0abc6cb837c58685687a6e72c8436735503c9f8f3b66462",
+    "gitBlob": "cbe83b22f16c6aa3c8a64080187395419601a503"
+  },
+  "wholeCompilerLog": {
+    "CRC": 2214375876,
+    "bytes": 14081515,
+    "mode": 33188,
+    "path": "commands/app/original.log",
+    "sha256": "3d2cc72b1c329065283ef7d08dbe57fe1d68bdaa73cb5977684a3021b9c93d31"
+  },
+  "wholeJobLog": {
+    "path": "originals/job.original.log",
+    "mode": "100644",
+    "bytes": 31294,
+    "sha256": "06e4f3aff9de60c831c001452b5c33271864767c746127ce047f407f9296cb26",
+    "gitBlob": "f05795babec9888cf17d9ff56f2b2c63856c869c"
+  },
+  "causalReview": {
+    "path": "qualification/complete-causal-review.json",
+    "mode": "100644",
+    "bytes": 90829,
+    "sha256": "4db470671bac56d084f214a576ae4d4a4124d33b307ebdeb44cae22a69871b25",
+    "gitBlob": "e26806a381b7b8f0044c60f23be3b3774a3e8911"
+  },
+  "preservedOriginalCausalReader": {
+    "path": "qualification/original-causal-reader.json",
+    "mode": "100644",
+    "bytes": 58707,
+    "sha256": "d9e2db034ab55082bda62224991cbfdc3cefad2d3280c81f4673afa0ad2a859e",
+    "gitBlob": "255fa5c841b3d450ea109d9741063358cf1f495b"
+  },
+  "sourceRepair": {
+    "handoff": "35ccfe6db1fb12ee3d88a295c8eed7e1ad9d6353",
+    "index": "cf9e30034e59f3c5c2870787fc2a4121a97a99a0",
+    "before": "bd6c2783954c5c83767c8b8b7347495f30fbe344",
+    "after": "7e6c33aab010aaa8594c91f47f9f26c058ad2cd6",
+    "inverse": "2fe508582a7eb81b482834dd2b515a8403ec70a9",
+    "change": "Only import PinkhaHanlinUI. Eight original methods and39 assertion lines, all29 module trees, native64/UI10 membership and App9 typed continuations preserved.",
+    "reportedRootIntegrationCommit": "41b822e13cb5a58e40ad71e5ef9bf914f69a5a2e",
+    "integrationObservation": "Parent-reported; this custodian did not mutate refs or dispatch."
+  },
+  "honesty": {
+    "fullCompilerLogInWholeArchive": true,
+    "notUniversalNoOrphanClaim": true,
+    "originalObserverRefusalRetained": {
+      "path": "custody/library-observer-refusal.original.json",
+      "mode": "100644",
+      "bytes": 1327,
+      "sha256": "0ce79c6910da1a81ce2e6f3a2c12307dfc04db9473d45ea3244ae65c45ed1003",
+      "gitBlob": "3ebd3125d7003a45a8a1b4e5ac9b69c9723beb0a"
+    },
+    "metadataQualification": {
+      "path": "custody/library-custody.json",
+      "mode": "100644",
+      "bytes": 2188,
+      "sha256": "03e678771cff82a7d995347681a6b8c87c1c7b664d5125704fef36e0dddb9c51",
+      "gitBlob": "9166738c7fca2a2b61433d8c5a13cfb6452589fc"
+    },
+    "originalCausalReaderTerminalFilterWasIncomplete": true,
+    "additiveTerminalReviewRetainsActualTestBuildFailure": true,
+    "sourceFixCompiled": false,
+    "newTestsOrBuilds": 0,
+    "artifactDownloads": 1,
+    "refsChanged": false
+  }
+}
