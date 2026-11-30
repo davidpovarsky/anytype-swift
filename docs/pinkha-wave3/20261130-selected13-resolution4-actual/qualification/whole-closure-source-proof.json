@@ -1,0 +1,208 @@
+{
+  "commands": {
+    "all": 87,
+    "direct": 83,
+    "observedOwners": 4,
+    "allRecordedPass": true,
+    "allRecordedDirectGroupsClosed": true,
+    "signals": 0
+  },
+  "phases": [
+    {
+      "name": "original-application-install",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py",
+        "--mode",
+        "application-v1",
+        "--source",
+        "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/canonical-hanlin.git",
+        "--application-contract",
+        "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application-source.json",
+        "--application-cache",
+        "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/application-native-cache"
+      ],
+      "outerElapsedSeconds": 121.63522066599998,
+      "commandElapsedSeconds": 121.5774028301239,
+      "status": "PASS_COMMAND",
+      "exitCode": 0,
+      "rootPID": 4178,
+      "rootPGID": 4178,
+      "directGroup": "ABSENT_ESRCH",
+      "resultOriginal": {
+        "bytes": 624354,
+        "path": "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/evidence/application-owned/original-application-install/result.json",
+        "sha256": "3f7b0c14ff53198882b63716046284bfb8a1e322c25b1948d837b2288b8706fa"
+      },
+      "observedProcessRecords": 296,
+      "provisionalRecords": 1,
+      "observedGroups": 132,
+      "processRecordAccounting": {
+        "closedPIDsReprobedForAccounting": false,
+        "closedRecordsEvicted": false,
+        "cumulativeLimit": 2048,
+        "retainedOwned": 296,
+        "retainedProvisional": 1,
+        "retainedTotal": 297,
+        "unclosedLimit": 512,
+        "unclosedOwned": 0,
+        "unclosedTotal": 0,
+        "unresolvedProvisional": 0
+      },
+      "closed": true,
+      "events": 684,
+      "traceBytes": 440036,
+      "signals": 0,
+      "failures": []
+    },
+    {
+      "name": "original-application-check-before",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py",
+        "--mode",
+        "application-v1",
+        "--check",
+        "--application-contract",
+        "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application-source.json"
+      ],
+      "outerElapsedSeconds": 24.652945042,
+      "commandElapsedSeconds": 24.59532880783081,
+      "status": "PASS_COMMAND",
+      "exitCode": 0,
+      "rootPID": 8761,
+      "rootPGID": 8761,
+      "directGroup": "ABSENT_ESRCH",
+      "resultOriginal": {
+        "bytes": 32878,
+        "path": "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/evidence/application-owned/original-application-check-before/result.json",
+        "sha256": "bb0f12e3b0d122cebfa209d757539cabda34f2de42f8ce7a3702d0e30acdd717"
+      },
+      "observedProcessRecords": 15,
+      "provisionalRecords": 0,
+      "observedGroups": 1,
+      "processRecordAccounting": {
+        "closedPIDsReprobedForAccounting": false,
+        "closedRecordsEvicted": false,
+        "cumulativeLimit": 2048,
+        "retainedOwned": 15,
+        "retainedProvisional": 0,
+        "retainedTotal": 15,
+        "unclosedLimit": 512,
+        "unclosedOwned": 0,
+        "unclosedTotal": 0,
+        "unresolvedProvisional": 0
+      },
+      "closed": true,
+      "events": 40,
+      "traceBytes": 21657,
+      "signals": 0,
+      "failures": []
+    },
+    {
+      "name": "resolve-original-application-graph",
+      "argv": [
+        "xcodebuild",
+        "-resolvePackageDependencies",
+        "-project",
+        "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-clonedSourcePackagesDirPath",
+        "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/app-derived/SourcePackages"
+      ],
+      "outerElapsedSeconds": 478.2765955,
+      "commandElapsedSeconds": 477.9317789077759,
+      "status": "PASS_COMMAND",
+      "exitCode": 0,
+      "rootPID": 9964,
+      "rootPGID": 9964,
+      "directGroup": "ABSENT_ESRCH",
+      "resultOriginal": {
+        "bytes": 3482698,
+        "path": "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/evidence/application-owned/resolve-original-application-graph/result.json",
+        "sha256": "e209c1803b2464cedc6f82fc154b3893a902a16488c87c9b3828a6c3f6b2b86a"
+      },
+      "observedProcessRecords": 1612,
+      "provisionalRecords": 38,
+      "observedGroups": 1112,
+      "processRecordAccounting": {
+        "closedPIDsReprobedForAccounting": false,
+        "closedRecordsEvicted": false,
+        "cumulativeLimit": 2048,
+        "retainedOwned": 1612,
+        "retainedProvisional": 38,
+        "retainedTotal": 1650,
+        "unclosedLimit": 512,
+        "unclosedOwned": 0,
+        "unclosedTotal": 0,
+        "unresolvedProvisional": 0
+      },
+      "closed": true,
+      "events": 5716,
+      "traceBytes": 2503175,
+      "signals": 0,
+      "failures": []
+    },
+    {
+      "name": "original-application-check-after-resolve",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py",
+        "--mode",
+        "application-v1",
+        "--check",
+        "--application-contract",
+        "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application-source.json"
+      ],
+      "outerElapsedSeconds": 30.665005209000014,
+      "commandElapsedSeconds": 30.64061713218689,
+      "status": "PASS_COMMAND",
+      "exitCode": 0,
+      "rootPID": 30328,
+      "rootPGID": 30328,
+      "directGroup": "ABSENT_ESRCH",
+      "resultOriginal": {
+        "bytes": 30777,
+        "path": "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/evidence/application-owned/original-application-check-after-resolve/result.json",
+        "sha256": "b0d76ba6c7c7dfec2c277fc04c0053dc19787652ee32951f2b15a4eed70f13eb"
+      },
+      "observedProcessRecords": 14,
+      "provisionalRecords": 0,
+      "observedGroups": 1,
+      "processRecordAccounting": {
+        "closedPIDsReprobedForAccounting": false,
+        "closedRecordsEvicted": false,
+        "cumulativeLimit": 2048,
+        "retainedOwned": 14,
+        "retainedProvisional": 0,
+        "retainedTotal": 14,
+        "unclosedLimit": 512,
+        "unclosedOwned": 0,
+        "unclosedTotal": 0,
+        "unresolvedProvisional": 0
+      },
+      "closed": true,
+      "events": 38,
+      "traceBytes": 20368,
+      "signals": 0,
+      "failures": []
+    }
+  ],
+  "physicalSourceComparisons": {
+    "beforeAfterInventoryWholeEqual": true,
+    "installedBeforeInventoryWholeEqual": true,
+    "beforeAfterTrackedSourceJoinWholeEqual": true,
+    "installedBeforeTrackedSourceJoinWholeEqual": true,
+    "inventoryRows": 27194,
+    "trackedSourceRows": 3127,
+    "originalReferenceKeys": [
+      "installation",
+      "marker",
+      "metadata",
+      "nativeInstallation",
+      "package"
+    ]
+  },
+  "libraryMetadataPresent": true
+}

@@ -19,7 +19,9 @@ import time
 import urllib.parse
 import urllib.request
 import zipfile
-from hosted_editor_context import require, relative, stable, sha, git_blob, decode, put, write as context_write
+from hosted_editor_context import (
+    require, relative, stable, sha, git_blob, decode, put, write as context_write,
+    application_control_rows)
 MIB = 1024 ** 2
 GIB = 1024 ** 3
 ROLE_CAPS = {"appEvidence": 512 * MIB, "appProducts": 2 * GIB + 32 * MIB, "previousWindow": 2 * MIB}
@@ -285,6 +287,8 @@ def tar_products(archive, specification, destination, inventory, owner):
 
 def materialize(request, controls, fixture, root, owner):
     spec = request["inputs"]
+    application_rows = application_control_rows(request)
+    source_mode = request["productContract"]["app"].get("sourceMode", "packages-v1")
     require(set(spec["artifacts"]) == {"appEvidence", "appProducts"}, "Exactly two original current App artifacts required")
     archive_files, copies, catalog, providers = {}, {}, {}, {}
     identities = [(str(row["origin"]["runID"]), row["origin"]["attempt"]) for row in spec["artifacts"].values()]
@@ -292,8 +296,11 @@ def materialize(request, controls, fixture, root, owner):
     for role in ("appEvidence", "appProducts"):
         row = spec["artifacts"][role]
         origin = origin_checked(row, request["appSource"]["commit"])
-        expected_name = ("pinkha-current-native-evidence-" if role == "appEvidence"
-                         else "pinkha-current-native-products-") + str(origin["runID"]) + "-" + str(origin["attempt"])
+        if source_mode == "application-v1":
+            prefix = "pinkha-application-evidence-" if role == "appEvidence" else "pinkha-application-products-"
+        else:
+            prefix = "pinkha-current-native-evidence-" if role == "appEvidence" else "pinkha-current-native-products-"
+        expected_name = prefix + str(origin["runID"]) + "-" + str(origin["attempt"])
         require(row["name"] == expected_name, "Current App artifact name differs")
         binding = {"repository": origin["repository"], "artifactId": int(origin["artifactID"]),
                    "artifactBytes": row["download"]["bytes"], "artifactSHA256": row["download"]["sha256"]}
@@ -359,6 +366,15 @@ def materialize(request, controls, fixture, root, owner):
         path = controls / relative(row["repositoryPath"])
         stable(path, row, PULSE, 2 * MIB)
         contract["controls"][key] = dict(row, path=str(path))
+    for key, row in contract["controls"].get("sourceAdmissions", {}).items():
+        location = relative(row["repositoryPath"])
+        require(row["path"] is None and location in application_rows
+                and {k: row[k] for k in ("bytes", "sha256", "gitBlob")} == application_rows[location],
+                "Application admission is outside the exact reviewed source closure")
+        path = controls / location
+        data = stable(path, row, PULSE, 2 * MIB)
+        require(git_blob(data) == row["gitBlob"], "Whole Application admission control changed")
+        contract["controls"]["sourceAdmissions"][key] = dict(row, path=str(path))
     inventory_ref = contract["app"]["productsInventoryReference"]
     require(inventory_ref["path"] in custody, "Original complete product inventory must be retained")
     inventory = decode(stable(custody[inventory_ref["path"]]["local"]["path"], inventory_ref, PULSE, 32 * MIB))
@@ -378,7 +394,7 @@ def materialize(request, controls, fixture, root, owner):
     proof = write(EVIDENCE / "current-product-materialization.json", {
         "schema": "pinkha-current-product-editor-original-materialization-v1",
         "status": "WHOLE_ORIGINALS_MATERIALIZED_ADMISSION_PENDING",
-        "actualAppSource": request["appSource"], "artifactOrigins": providers,
+        "actualAppSource": request["appSource"], "sourceMode": source_mode, "artifactOrigins": providers,
         "archives": catalog, "custodyCount": len(custody), "boundContract": contract_ref,
         "originalJSONChanged": False, "productModeOrBytesChanged": False,
         "compilerInvocations": 0, "packageResolution": 0, "nativeGeneration": 0})

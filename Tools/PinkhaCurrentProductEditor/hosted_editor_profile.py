@@ -69,7 +69,8 @@ class RuntimeBindings:
             "sourceCommit": current["receipt"]["sourceCommit"],
             "sourceTree": current["receipt"]["sourceTree"],
             "currentAppInputAdmission": current["proof"],
-            "requiredCompilerSources": {"native": 63, "ui": 10},
+            "requiredCompilerSources": {role: current["proof"]["compilerInputs"][role]["requiredSources"]
+                                        for role in ("native", "ui")},
             "editorPreparationMethods": 1, "editorUIMethods": 4,
             "originalMacStartupProfileSHA256": "6960a4f74aa6b582e783addf358cc1806728dffd520483336c877e473b63aeb9",
             "hostedStartupProfileSHA256": "65d0f8d37dbbb9f173dbb84f9718704125c18985001f242da2d9f3eb65c32fbe",

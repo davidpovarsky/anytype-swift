@@ -39,6 +39,8 @@ LOCK_PATH = "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.
 LOCK_SEED_SHA = "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f"
 MEMBERSHIP_SHA = "7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb"
 UI_GENERATOR_SHA = "7bf69636b42875aa7dd0fa39c11393e02e6760ef502cf68ef47b740f3bd066c0"
+APPLICATION_ADMISSION_SHA = "54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2"
+APPLICATION_MEMBERSHIP_SHA = "ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f"
 STAT_FIELDS = ("st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_nlink",
                "st_size", "st_mtime_ns", "st_ctime_ns")
 METHODS = (
@@ -364,15 +366,18 @@ def source_and_resolution(custody, contract, receipt, command_root):
         "changedPins": specification["changedPinIdentities"], "checkouts": checkout_summary,
         "genuineResolverInvocations": 1, "onlyEffectiveSourceDelta": LOCK_PATH}
 
-def compiler_inputs(custody, receipt, effective, command_root):
+def compiler_inputs(custody, receipt, effective, command_root, *, source_mode="packages-v1"):
+    require(source_mode in ("packages-v1", "application-v1"), "Explicit compiler source mode required")
+    membership_sha, native_count = ((APPLICATION_MEMBERSHIP_SHA, 64) if source_mode == "application-v1"
+                                    else (MEMBERSHIP_SHA, 63))
     retention = receipt["compilerInputRetention"]
     require(retention["schema"] == "pinkha-hosted-runtime-compiler-originals-v1"
             and retention["testsExecuted"] == 0, "Original complete compiler retention required")
     membership_raw = custody.read(retention["sourceMembership"]["retained"])
-    require(digest(membership_raw) == MEMBERSHIP_SHA, "Complete reviewed compiler membership differs")
+    require(digest(membership_raw) == membership_sha, "Complete reviewed compiler membership differs")
     membership = json.loads(membership_raw)
-    require(len(membership["native"]) == 63 and len(membership["ui"]) == 10,
-            "All original 62+1 native and 10 UI sources required")
+    require(len(membership["native"]) == native_count and len(membership["ui"]) == 10,
+            "All original native and 10 UI sources for the explicit source mode are required")
     result = {}
     for role, target, label in (("native", "AnytypeTests", "app"), ("ui", "PinkhaStage1AcceptanceUITests", "ui")):
         proof = custody.json(retention[role])
@@ -811,18 +816,32 @@ def admit(contract_path, expected_sha, pulse):
     owner = load_control(contract["controls"]["owner"], OWNER_SHA, "current_mounted_original73bb", pulse)
     runtime = load_control(contract["controls"]["runtime"], RUNTIME_SHA, "current_mounted_identity780", pulse)
     receipt = custody.json(contract["app"]["receipt"])
-    require(receipt["status"] == APP_STATUS and receipt["controllerSHA256"] == APP_CALLER_SHA
-            and receipt["testsExecuted"] == 0 and receipt["runtimeAcceptance"] is False
-            and receipt["physicalDeviceAcceptance"] is False
-            and receipt["sourceUnchanged"] is False
-            and receipt["sourceFilesOtherThanResolvedLockUnchanged"] is True
-            and receipt["effectiveCompilerInputsUnchanged"] is True,
-            "Current original App/UI build receipt is required, without runtime credit")
-    require(contract["app"]["builderSource"]["sha256"] == APP_CALLER_SHA
-            and digest(custody.read(contract["app"]["builderSource"])) == APP_CALLER_SHA
-            and contract["app"]["inputReaderSource"]["sha256"] == APP_READER_SHA
-            and digest(custody.read(contract["app"]["inputReaderSource"])) == APP_READER_SHA,
-            "The actual current builder/reader source differs")
+    source_mode = contract["app"].get("sourceMode", "packages-v1")
+    require(source_mode in ("packages-v1", "application-v1"), "Explicit admitted SDK source mode required")
+    expected_admissions = {"application", "applicationStageCustody"} if source_mode == "application-v1" else set()
+    require(set(contract["controls"].get("sourceAdmissions", {})) == expected_admissions,
+            "Exact transitive editor source-admission controls required")
+    application = application_state = None
+    # Reuse the whole original admission while retaining this editor's exact
+    # four source witnesses. No MiniApps companion or callback is accepted here.
+    application_base = dict(globals(), REQUIRED_MOUNTED_SOURCES=REQUIRED_EDITOR_SOURCES)
+    if source_mode == "application-v1":
+        application = load_control(contract["controls"]["sourceAdmissions"]["application"],
+            APPLICATION_ADMISSION_SHA, "current_editor_original_application_admission", pulse)
+        application_state = application.begin(custody, contract, receipt, pulse, application_base)
+    else:
+        require(receipt["status"] == APP_STATUS and receipt["controllerSHA256"] == APP_CALLER_SHA
+                and receipt["testsExecuted"] == 0 and receipt["runtimeAcceptance"] is False
+                and receipt["physicalDeviceAcceptance"] is False
+                and receipt["sourceUnchanged"] is False
+                and receipt["sourceFilesOtherThanResolvedLockUnchanged"] is True
+                and receipt["effectiveCompilerInputsUnchanged"] is True,
+                "Current original App/UI build receipt is required, without runtime credit")
+        require(contract["app"]["builderSource"]["sha256"] == APP_CALLER_SHA
+                and digest(custody.read(contract["app"]["builderSource"])) == APP_CALLER_SHA
+                and contract["app"]["inputReaderSource"]["sha256"] == APP_READER_SHA
+                and digest(custody.read(contract["app"]["inputReaderSource"])) == APP_READER_SHA,
+                "The actual current builder/reader source differs")
     app_origin = artifact_origin(custody, contract["app"]["artifactOrigin"],
                                  contract["app"]["source"]["commit"], allow_failure=False)
     require(str(receipt["workflowRun"]) == app_origin["runID"]
@@ -834,23 +853,40 @@ def admit(contract_path, expected_sha, pulse):
     command_root = contract["app"]["originalEvidenceRoot"]
     require(contract["app"]["receipt"]["path"] == command_root + "/receipt.json",
             "Actual build evidence root is not explicit")
-    labels = [row["name"] for row in receipt["commands"]]
-    require(len(labels) == len(set(labels)) and 0 < len(labels) <= 1024,
-            "Complete bounded unique original App command set required")
-    for label in labels:
-        row = command(custody, receipt, label, command_root)
-        require(row["sourceCommit"] == receipt["sourceCommit"]
-                and row["cwd"] == contract["app"]["originalSourceRoot"], "Original command source identity differs")
-    before, effective, resolution = source_and_resolution(custody, contract, receipt, command_root)
+    if source_mode == "application-v1":
+        application.original_commands(custody, receipt, contract["app"], application_state, application_base)
+        before, effective, resolution = application.sources_and_graph(custody, contract, receipt,
+                                                                       application_state, application_base)
+    else:
+        labels = [row["name"] for row in receipt["commands"]]
+        require(len(labels) == len(set(labels)) and 0 < len(labels) <= 1024,
+                "Complete bounded unique original App command set required")
+        for label in labels:
+            row = command(custody, receipt, label, command_root)
+            require(row["sourceCommit"] == receipt["sourceCommit"]
+                    and row["cwd"] == contract["app"]["originalSourceRoot"], "Original command source identity differs")
+        before, effective, resolution = source_and_resolution(custody, contract, receipt, command_root)
     modules = custody.json(receipt["currentModuleInputs"])
     require(modules["schema"] == "pinkha-current-hosted-app-module-inputs-v1"
             and modules["sourceCommit"] == receipt["sourceCommit"] and modules["moduleCount"] == 29
             and modules["moduleTrees"] == modules["expectedModuleTrees"] == contract["app"]["moduleTrees"]
             and len(modules["moduleTrees"]) == 29 and modules["testsExecuted"] == 0
             and modules["runtimeAcceptance"] is False, "Current complete 29-module compilation identity differs")
-    compiler = compiler_inputs(custody, receipt, effective, command_root)
+    compiler = compiler_inputs(custody, receipt, effective, command_root, source_mode=source_mode)
     native = native_and_generated(custody, contract, receipt, effective, runtime)
-    imported, sdk = sdk_materialization(custody, receipt, contract, command_root)
+    if source_mode == "application-v1":
+        # begin() already calls the authentic producer's complete input validator
+        # and verifies every installed/check-stage physical source inventory.
+        # The historical 1,025-row map is not an Application or editor input.
+        sdk = {"sourceMode": "application-v1", "revision": receipt["sdkRevision"],
+            "originalInputJoin": application_state["inputJoin"],
+            "materialization": receipt["currentApplicationMaterialization"],
+            "originalOwnedCommands": application_state["originalOwnedCommands"],
+            "applicationSourceContract": contract["app"]["application"]["sourceContract"],
+            "legacy1025ScopeClaimed": False, "companionComparisonPerformed": False,
+            "fullProductAdmissionPerformedByThisInputJoin": False, "runtimeAcceptance": False}
+    else:
+        imported, sdk = sdk_materialization(custody, receipt, contract, command_root)
     product_raw = custody.read(receipt["productsInventory"], 32 * MIB)
     product_rows = json.loads(product_raw)
     require(set(product_rows) == set(contract["app"]["products"]) == {"app-derived", "ui-derived"},
@@ -891,7 +927,9 @@ def admit(contract_path, expected_sha, pulse):
         "status": "ADMITTED_CURRENT_ORIGINAL_PRODUCTS_NO_RUNTIME_ACCEPTANCE",
         "contractSHA256": expected_sha, "appOrigin": app_origin,
         "sourceCommit": receipt["sourceCommit"], "sourceTree": receipt["sourceTree"],
-        "moduleTrees": modules["moduleTrees"], "main56": resolution,
+        "moduleTrees": modules["moduleTrees"], "sourceMode": source_mode,
+        **({"applicationResolution": resolution, "historicalMain56Claimed": False}
+           if source_mode == "application-v1" else {"main56": resolution}),
         "compilerInputs": compiler, "nativeAndGenerated": native, "sdk": sdk,
         "companionAccepted": False, "editorProfile": contract["profile"],
         "productsInventory": receipt["productsInventory"],

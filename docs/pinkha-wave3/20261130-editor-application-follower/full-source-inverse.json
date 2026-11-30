@@ -1,0 +1,298 @@
+{
+  "schema": "whole-source-byte-inverse-v1",
+  "base": "cd38808c6f84468d92eca606d10fde25ef4d922d",
+  "pairs": [
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/Tests/test_application_source_boundary.py",
+      "before": null,
+      "after": {
+        "bytes": 5793,
+        "sha256": "162d565e8ac56e9f203cd929d9fab3dcde8ad133a6e97d9fa68f976d204eb12e",
+        "gitBlob": "68fe4818f686588a9dae28bf58a7c983cfeda675"
+      },
+      "afterUTF8": "\"\"\"New pure editor control-boundary cases; never admit or execute a product.\n\nThis file is outside the runtime control closure and the original editor suite.\nThe source packet keeps it NOT_RUN until its separate bounded owner is approved.\n\"\"\"\nfrom pathlib import Path\nimport copy\nimport hashlib\nimport importlib.util\nimport json\nimport unittest\n\nHERE = Path(__file__).resolve().parents[1]\nPINS = {\n    \"hosted_editor_context.py\": (13937, \"3d5bfa47f431b5a8dad00a7da7f4dbf448783ebaea33d89278d286fa7e55497e\", \"e783f6e71da735d980b8ec8d2ba6f5d6ad207a4d\"),\n    \"requests/current-editor.inactive.json\": (18321, \"c5210ef55cc2cda303cf7b7b17ca4be21097387a103683b8a65333f9eacd85fb\", \"6959037edf932ca9ef8a1aeebd808287a605e1d8\"),\n    \"requests/current-editor.application.inactive.json\": (21635, \"d5c459b36a17198ea08d71ded722cf342edf08449e2e5807148786f0f9176dd0\", \"a492ce3ba428ce3a45b984224bdf78a0640c4deb\"),\n}\n\n\nclass ApplicationSourceBoundaryTests(unittest.TestCase):\n    @classmethod\n    def setUpClass(cls):\n        raw = {}\n        for name, expected in PINS.items():\n            path = HERE / name\n            if path.is_symlink() or path.resolve() != path:\n                raise ValueError(\"Exact physical reviewed fixture source is required\")\n            body = path.read_bytes()\n            actual = (len(body), hashlib.sha256(body).hexdigest(),\n                      hashlib.sha1(b\"blob \" + str(len(body)).encode() + b\"\\0\" + body).hexdigest())\n            if actual != expected:\n                raise ValueError(\"Whole reviewed boundary source differs: \" + name)\n            raw[name] = body\n        spec = importlib.util.spec_from_file_location(\"reviewed_editor_context\", HERE / \"hosted_editor_context.py\")\n        cls.context = importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(cls.context)\n        cls.legacy = json.loads(raw[\"requests/current-editor.inactive.json\"])\n        cls.application = json.loads(raw[\"requests/current-editor.application.inactive.json\"])\n\n    def test_legacy_mode_keeps_empty_additional_admission_closure(self):\n        value = copy.deepcopy(self.legacy)\n        self.assertFalse(value[\"ready\"])\n        self.assertEqual(self.context.application_control_rows(value), {})\n        self.assertNotIn(\"sourceMode\", value[\"productContract\"][\"app\"])\n        self.assertEqual(value, self.legacy)\n\n    def test_application_mode_requires_exact_two_shared_controls_without_product_credit(self):\n        value = copy.deepcopy(self.application)\n        self.assertEqual(self.context.application_control_rows(value), self.context.APPLICATION_CONTROLS)\n        self.assertEqual(len(value[\"applicationControlFiles\"]), 2)\n        self.assertEqual(set(value[\"productContract\"][\"controls\"][\"sourceAdmissions\"]),\n                         {\"application\", \"applicationStageCustody\"})\n        self.assertFalse(value[\"ready\"])\n        self.assertFalse(value[\"productContract\"][\"ready\"])\n        self.assertIsNone(value[\"productContract\"][\"app\"][\"receipt\"])\n        self.assertIsNone(value[\"productContract\"][\"app\"][\"application\"][\"inputSpecification\"])\n        self.assertEqual(value, self.application)\n\n    def test_missing_replaced_or_extra_application_control_is_refused(self):\n        for mutation in (\"missing\", \"sha\", \"git\", \"extra\"):\n            with self.subTest(mutation=mutation):\n                value = copy.deepcopy(self.application)\n                rows = value[\"applicationControlFiles\"]\n                key = sorted(rows)[0]\n                if mutation == \"missing\":\n                    del rows[key]\n                elif mutation == \"sha\":\n                    rows[key][\"sha256\"] = \"0\" * 64\n                elif mutation == \"git\":\n                    rows[key][\"gitBlob\"] = \"0\" * 40\n                else:\n                    rows[\"Tools/PinkhaHostedMiniApps/companion_reuse_admission.py\"] = copy.deepcopy(rows[key])\n                with self.assertRaises(ValueError):\n                    self.context.application_control_rows(value)\n\n    def test_role_swap_foreign_repository_or_prebound_path_is_refused(self):\n        for mutation in (\"role\", \"repository\", \"path\", \"identity\"):\n            with self.subTest(mutation=mutation):\n                value = copy.deepcopy(self.application)\n                rows = value[\"productContract\"][\"controls\"][\"sourceAdmissions\"]\n                row = rows[\"application\"]\n                if mutation == \"role\":\n                    rows[\"application\"], rows[\"applicationStageCustody\"] = rows[\"applicationStageCustody\"], row\n                elif mutation == \"repository\":\n                    row[\"repository\"] = \"unreviewed/repository\"\n                elif mutation == \"path\":\n                    row[\"path\"] = \"/unreviewed/prebound.py\"\n                else:\n                    row[\"sha256\"] = \"0\" * 64\n                with self.assertRaises(ValueError):\n                    self.context.application_control_rows(value)\n\n    def test_legacy_injection_and_unknown_source_mode_are_refused(self):\n        for mutation in (\"controls\", \"admissions\", \"unknown\"):\n            with self.subTest(mutation=mutation):\n                value = copy.deepcopy(self.legacy)\n                if mutation == \"controls\":\n                    value[\"applicationControlFiles\"] = copy.deepcopy(self.application[\"applicationControlFiles\"])\n                elif mutation == \"admissions\":\n                    value[\"productContract\"][\"controls\"][\"sourceAdmissions\"] = copy.deepcopy(\n                        self.application[\"productContract\"][\"controls\"][\"sourceAdmissions\"])\n                else:\n                    value[\"productContract\"][\"app\"][\"sourceMode\"] = \"application-v2\"\n                with self.assertRaises(ValueError):\n                    self.context.application_control_rows(value)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+      "inverse": "REMOVE_ONLY_NEW_PATH"
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/current_editor_admission.py",
+      "before": {
+        "bytes": 61458,
+        "sha256": "04e00401d0767825e5da83e64882aad76b58596ec0667203782509d2cd1e9b1d",
+        "gitBlob": "0807995c8165843f4b8a6abae8e0043f9e2609f8"
+      },
+      "after": {
+        "bytes": 64571,
+        "sha256": "1adae64b9e124baffb86e58a85620e6add439eb801668b7b4d0fd0c9240e3840",
+        "gitBlob": "d75704e435a3532f292780850cbabab44c15d8b6"
+      },
+      "splices": [
+        {
+          "beforeOffsetUTF8": 2130,
+          "afterOffsetUTF8": 2130,
+          "beforeUTF8": "",
+          "afterUTF8": "APPLICATION_ADMISSION_SHA = \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\"\nAPPLICATION_MEMBERSHIP_SHA = \"ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f\"\n"
+        },
+        {
+          "beforeOffsetUTF8": 22103,
+          "afterOffsetUTF8": 22294,
+          "beforeUTF8": "def compiler_inputs(custody, receipt, effective, command_root):\n",
+          "afterUTF8": "def compiler_inputs(custody, receipt, effective, command_root, *, source_mode=\"packages-v1\"):\n    require(source_mode in (\"packages-v1\", \"application-v1\"), \"Explicit compiler source mode required\")\n    membership_sha, native_count = ((APPLICATION_MEMBERSHIP_SHA, 64) if source_mode == \"application-v1\"\n                                    else (MEMBERSHIP_SHA, 63))\n"
+        },
+        {
+          "beforeOffsetUTF8": 22473,
+          "afterOffsetUTF8": 22965,
+          "beforeUTF8": "    require(digest(membership_raw) == MEMBERSHIP_SHA, \"Complete reviewed compiler membership differs\")\n",
+          "afterUTF8": "    require(digest(membership_raw) == membership_sha, \"Complete reviewed compiler membership differs\")\n"
+        },
+        {
+          "beforeOffsetUTF8": 22620,
+          "afterOffsetUTF8": 23112,
+          "beforeUTF8": "    require(len(membership[\"native\"]) == 63 and len(membership[\"ui\"]) == 10,\n            \"All original 62+1 native and 10 UI sources required\")\n",
+          "afterUTF8": "    require(len(membership[\"native\"]) == native_count and len(membership[\"ui\"]) == 10,\n            \"All original native and 10 UI sources for the explicit source mode are required\")\n"
+        },
+        {
+          "beforeOffsetUTF8": 54939,
+          "afterOffsetUTF8": 55469,
+          "beforeUTF8": "    require(receipt[\"status\"] == APP_STATUS and receipt[\"controllerSHA256\"] == APP_CALLER_SHA\n            and receipt[\"testsExecuted\"] == 0 and receipt[\"runtimeAcceptance\"] is False\n            and receipt[\"physicalDeviceAcceptance\"] is False\n            and receipt[\"sourceUnchanged\"] is False\n            and receipt[\"sourceFilesOtherThanResolvedLockUnchanged\"] is True\n            and receipt[\"effectiveCompilerInputsUnchanged\"] is True,\n            \"Current original App/UI build receipt is required, without runtime credit\")\n    require(contract[\"app\"][\"builderSource\"][\"sha256\"] == APP_CALLER_SHA\n            and digest(custody.read(contract[\"app\"][\"builderSource\"])) == APP_CALLER_SHA\n            and contract[\"app\"][\"inputReaderSource\"][\"sha256\"] == APP_READER_SHA\n            and digest(custody.read(contract[\"app\"][\"inputReaderSource\"])) == APP_READER_SHA,\n            \"The actual current builder/reader source differs\")\n",
+          "afterUTF8": "    source_mode = contract[\"app\"].get(\"sourceMode\", \"packages-v1\")\n    require(source_mode in (\"packages-v1\", \"application-v1\"), \"Explicit admitted SDK source mode required\")\n    expected_admissions = {\"application\", \"applicationStageCustody\"} if source_mode == \"application-v1\" else set()\n    require(set(contract[\"controls\"].get(\"sourceAdmissions\", {})) == expected_admissions,\n            \"Exact transitive editor source-admission controls required\")\n    application = application_state = None\n    # Reuse the whole original admission while retaining this editor's exact\n    # four source witnesses. No MiniApps companion or callback is accepted here.\n    application_base = dict(globals(), REQUIRED_MOUNTED_SOURCES=REQUIRED_EDITOR_SOURCES)\n    if source_mode == \"application-v1\":\n        application = load_control(contract[\"controls\"][\"sourceAdmissions\"][\"application\"],\n            APPLICATION_ADMISSION_SHA, \"current_editor_original_application_admission\", pulse)\n        application_state = application.begin(custody, contract, receipt, pulse, application_base)\n    else:\n        require(receipt[\"status\"] == APP_STATUS and receipt[\"controllerSHA256\"] == APP_CALLER_SHA\n                and receipt[\"testsExecuted\"] == 0 and receipt[\"runtimeAcceptance\"] is False\n                and receipt[\"physicalDeviceAcceptance\"] is False\n                and receipt[\"sourceUnchanged\"] is False\n                and receipt[\"sourceFilesOtherThanResolvedLockUnchanged\"] is True\n                and receipt[\"effectiveCompilerInputsUnchanged\"] is True,\n                \"Current original App/UI build receipt is required, without runtime credit\")\n        require(contract[\"app\"][\"builderSource\"][\"sha256\"] == APP_CALLER_SHA\n                and digest(custody.read(contract[\"app\"][\"builderSource\"])) == APP_CALLER_SHA\n                and contract[\"app\"][\"inputReaderSource\"][\"sha256\"] == APP_READER_SHA\n                and digest(custody.read(contract[\"app\"][\"inputReaderSource\"])) == APP_READER_SHA,\n                \"The actual current builder/reader source differs\")\n"
+        },
+        {
+          "beforeOffsetUTF8": 56673,
+          "afterOffsetUTF8": 58331,
+          "beforeUTF8": "    labels = [row[\"name\"] for row in receipt[\"commands\"]]\n    require(len(labels) == len(set(labels)) and 0 < len(labels) <= 1024,\n            \"Complete bounded unique original App command set required\")\n    for label in labels:\n        row = command(custody, receipt, label, command_root)\n        require(row[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n                and row[\"cwd\"] == contract[\"app\"][\"originalSourceRoot\"], \"Original command source identity differs\")\n    before, effective, resolution = source_and_resolution(custody, contract, receipt, command_root)\n",
+          "afterUTF8": "    if source_mode == \"application-v1\":\n        application.original_commands(custody, receipt, contract[\"app\"], application_state, application_base)\n        before, effective, resolution = application.sources_and_graph(custody, contract, receipt,\n                                                                       application_state, application_base)\n    else:\n        labels = [row[\"name\"] for row in receipt[\"commands\"]]\n        require(len(labels) == len(set(labels)) and 0 < len(labels) <= 1024,\n                \"Complete bounded unique original App command set required\")\n        for label in labels:\n            row = command(custody, receipt, label, command_root)\n            require(row[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n                    and row[\"cwd\"] == contract[\"app\"][\"originalSourceRoot\"], \"Original command source identity differs\")\n        before, effective, resolution = source_and_resolution(custody, contract, receipt, command_root)\n"
+        },
+        {
+          "beforeOffsetUTF8": 57785,
+          "afterOffsetUTF8": 59841,
+          "beforeUTF8": "    compiler = compiler_inputs(custody, receipt, effective, command_root)\n",
+          "afterUTF8": "    compiler = compiler_inputs(custody, receipt, effective, command_root, source_mode=source_mode)\n"
+        },
+        {
+          "beforeOffsetUTF8": 57941,
+          "afterOffsetUTF8": 60022,
+          "beforeUTF8": "    imported, sdk = sdk_materialization(custody, receipt, contract, command_root)\n",
+          "afterUTF8": "    if source_mode == \"application-v1\":\n        # begin() already calls the authentic producer's complete input validator\n        # and verifies every installed/check-stage physical source inventory.\n        # The historical 1,025-row map is not an Application or editor input.\n        sdk = {\"sourceMode\": \"application-v1\", \"revision\": receipt[\"sdkRevision\"],\n            \"originalInputJoin\": application_state[\"inputJoin\"],\n            \"materialization\": receipt[\"currentApplicationMaterialization\"],\n            \"originalOwnedCommands\": application_state[\"originalOwnedCommands\"],\n            \"applicationSourceContract\": contract[\"app\"][\"application\"][\"sourceContract\"],\n            \"legacy1025ScopeClaimed\": False, \"companionComparisonPerformed\": False,\n            \"fullProductAdmissionPerformedByThisInputJoin\": False, \"runtimeAcceptance\": False}\n    else:\n        imported, sdk = sdk_materialization(custody, receipt, contract, command_root)\n"
+        },
+        {
+          "beforeOffsetUTF8": 60805,
+          "afterOffsetUTF8": 63754,
+          "beforeUTF8": "        \"moduleTrees\": modules[\"moduleTrees\"], \"main56\": resolution,\n",
+          "afterUTF8": "        \"moduleTrees\": modules[\"moduleTrees\"], \"sourceMode\": source_mode,\n        **({\"applicationResolution\": resolution, \"historicalMain56Claimed\": False}\n           if source_mode == \"application-v1\" else {\"main56\": resolution}),\n"
+        }
+      ],
+      "forward": "PASS",
+      "inverse": "PASS"
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_context.py",
+      "before": {
+        "bytes": 11836,
+        "sha256": "92cb8f7a81ffed1bf6cf2708ebabe42beee14f8d3fe75994c03732ced19f6757",
+        "gitBlob": "c600b7b6da80ce20f06a2b648acba4473ff02395"
+      },
+      "after": {
+        "bytes": 13937,
+        "sha256": "3d5bfa47f431b5a8dad00a7da7f4dbf448783ebaea33d89278d286fa7e55497e",
+        "gitBlob": "e783f6e71da735d980b8ec8d2ba6f5d6ad207a4d"
+      },
+      "splices": [
+        {
+          "beforeOffsetUTF8": 808,
+          "afterOffsetUTF8": 808,
+          "beforeUTF8": "",
+          "afterUTF8": "APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 51493, 'sha256': '54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2', 'gitBlob': 'cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': '07e1d1075c9d1bf3ae1d8af4b3ab3a7322820f3d7f4239930aeeaf9a78cef53e', 'gitBlob': '29455de5e20aadd8b488e62f0115d93d7191d815'}}\n"
+        },
+        {
+          "beforeOffsetUTF8": 8357,
+          "afterOffsetUTF8": 8804,
+          "beforeUTF8": "",
+          "afterUTF8": "def application_control_rows(request):\n    mode = request[\"productContract\"][\"app\"].get(\"sourceMode\", \"packages-v1\")\n    require(mode in (\"packages-v1\", \"application-v1\"), \"Explicit editor product source mode required\")\n    expected = APPLICATION_CONTROLS if mode == \"application-v1\" else {}\n    rows = request.get(\"applicationControlFiles\", {})\n    require(rows == expected, \"Exact separate Application admission source closure required\")\n    admissions = request[\"productContract\"][\"controls\"].get(\"sourceAdmissions\", {})\n    keys = {\"application\", \"applicationStageCustody\"} if mode == \"application-v1\" else set()\n    require(set(admissions) == keys, \"Only the source-mode-specific editor admission controls are permitted\")\n    role_paths = {\"application\": \"Tools/PinkhaHostedMiniApps/application_product_admission.py\",\n                  \"applicationStageCustody\": \"Tools/PinkhaHostedMiniApps/application_stage_custody.py\"}\n    for key, row in admissions.items():\n        path = role_paths[key]\n        require(row[\"path\"] is None and row[\"repository\"] == REPOSITORY\n                and row[\"repositoryPath\"] == path\n                and {k: row[k] for k in (\"bytes\", \"sha256\", \"gitBlob\")} == expected[path],\n                \"Application control identity or unbound physical path differs\")\n    return rows\n\n"
+        },
+        {
+          "beforeOffsetUTF8": 11449,
+          "afterOffsetUTF8": 13205,
+          "beforeUTF8": "",
+          "afterUTF8": "    for repository_path, row in application_control_rows(value).items():\n        candidate = controls_root / relative(repository_path)\n        data = stable(candidate, row, maximum=2 * MIB)\n        require(git_blob(data) == row[\"gitBlob\"], \"Whole shared Application admission Git identity differs\")\n        observed[repository_path] = dict(row)\n"
+        }
+      ],
+      "forward": "PASS",
+      "inverse": "PASS"
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_inputs.py",
+      "before": {
+        "bytes": 27513,
+        "sha256": "b02dd9051f3462432dc1c9a3f0a9f17543a4d3677190362cfdf3321f6871fdf2",
+        "gitBlob": "e358eb7a944ba47eeda3daa041bb6e8f22af1d12"
+      },
+      "after": {
+        "bytes": 28541,
+        "sha256": "b4f01ea50b515e58f2e243990698f629061a649cc9fa3d4efa14a07eec67b2d5",
+        "gitBlob": "308fefe28e252aa80f571f12550d987c4f5b977f"
+      },
+      "splices": [
+        {
+          "beforeOffsetUTF8": 568,
+          "afterOffsetUTF8": 568,
+          "beforeUTF8": "from hosted_editor_context import require, relative, stable, sha, git_blob, decode, put, write as context_write\n",
+          "afterUTF8": "from hosted_editor_context import (\n    require, relative, stable, sha, git_blob, decode, put, write as context_write,\n    application_control_rows)\n"
+        },
+        {
+          "beforeOffsetUTF8": 16304,
+          "afterOffsetUTF8": 16341,
+          "beforeUTF8": "",
+          "afterUTF8": "    application_rows = application_control_rows(request)\n    source_mode = request[\"productContract\"][\"app\"].get(\"sourceMode\", \"packages-v1\")\n"
+        },
+        {
+          "beforeOffsetUTF8": 16869,
+          "afterOffsetUTF8": 17048,
+          "beforeUTF8": "        expected_name = (\"pinkha-current-native-evidence-\" if role == \"appEvidence\"\n                         else \"pinkha-current-native-products-\") + str(origin[\"runID\"]) + \"-\" + str(origin[\"attempt\"])\n",
+          "afterUTF8": "        if source_mode == \"application-v1\":\n            prefix = \"pinkha-application-evidence-\" if role == \"appEvidence\" else \"pinkha-application-products-\"\n        else:\n            prefix = \"pinkha-current-native-evidence-\" if role == \"appEvidence\" else \"pinkha-current-native-products-\"\n        expected_name = prefix + str(origin[\"runID\"]) + \"-\" + str(origin[\"attempt\"])\n"
+        },
+        {
+          "beforeOffsetUTF8": 21265,
+          "afterOffsetUTF8": 21616,
+          "beforeUTF8": "",
+          "afterUTF8": "    for key, row in contract[\"controls\"].get(\"sourceAdmissions\", {}).items():\n        location = relative(row[\"repositoryPath\"])\n        require(row[\"path\"] is None and location in application_rows\n                and {k: row[k] for k in (\"bytes\", \"sha256\", \"gitBlob\")} == application_rows[location],\n                \"Application admission is outside the exact reviewed source closure\")\n        path = controls / location\n        data = stable(path, row, PULSE, 2 * MIB)\n        require(git_blob(data) == row[\"gitBlob\"], \"Whole Application admission control changed\")\n        contract[\"controls\"][\"sourceAdmissions\"][key] = dict(row, path=str(path))\n"
+        },
+        {
+          "beforeOffsetUTF8": 22688,
+          "afterOffsetUTF8": 23689,
+          "beforeUTF8": "        \"actualAppSource\": request[\"appSource\"], \"artifactOrigins\": providers,\n",
+          "afterUTF8": "        \"actualAppSource\": request[\"appSource\"], \"sourceMode\": source_mode, \"artifactOrigins\": providers,\n"
+        }
+      ],
+      "forward": "PASS",
+      "inverse": "PASS"
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_profile.py",
+      "before": {
+        "bytes": 7139,
+        "sha256": "840ddfe8dd0c0a33a33b432b72b8aa7a623fc00ac1674a3c794512aae8c32fac",
+        "gitBlob": "6905323f55cd1faff32381a68b33ce0912534707"
+      },
+      "after": {
+        "bytes": 7251,
+        "sha256": "893650883d7129be36c1b01eff0e1e593dc443eda4ba815819f13af84b1433a7",
+        "gitBlob": "c7993641ed8bbfeab5011933eaff89c0e1b6bcd1"
+      },
+      "splices": [
+        {
+          "beforeOffsetUTF8": 3854,
+          "afterOffsetUTF8": 3854,
+          "beforeUTF8": "            \"requiredCompilerSources\": {\"native\": 63, \"ui\": 10},\n",
+          "afterUTF8": "            \"requiredCompilerSources\": {role: current[\"proof\"][\"compilerInputs\"][role][\"requiredSources\"]\n                                        for role in (\"native\", \"ui\")},\n"
+        }
+      ],
+      "forward": "PASS",
+      "inverse": "PASS"
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/requests/current-editor.application.inactive.json",
+      "before": null,
+      "after": {
+        "bytes": 21635,
+        "sha256": "d5c459b36a17198ea08d71ded722cf342edf08449e2e5807148786f0f9176dd0",
+        "gitBlob": "a492ce3ba428ce3a45b984224bdf78a0640c4deb"
+      },
+      "afterUTF8": "{\n  \"schema\": \"pinkha-hosted-current-product-editor-request-v1\",\n  \"ready\": false,\n  \"rootWindow\": null,\n  \"status\": \"INACTIVE_EXACT_FULL_APPLICATION_APP_UI_PRODUCT_BINDING_REQUIRED\",\n  \"prospectiveSourceOnly\": {\n    \"commit\": \"947f95730a7e45a1a3fc39cba369004fcfcd45d7\",\n    \"rootReportedRunID\": \"46353993787\",\n    \"observation\": \"Root owned in-progress App5; no query, product, or acceptance from this source packet\"\n  },\n  \"family\": \"iphone\",\n  \"languages\": [\n    \"en\",\n    \"he\"\n  ],\n  \"appearances\": [\n    \"light\",\n    \"dark\"\n  ],\n  \"builds\": 0,\n  \"packageResolution\": 0,\n  \"nativeGeneration\": 0,\n  \"continuationRequired\": true,\n  \"appSource\": {\n    \"commit\": null,\n    \"tree\": null\n  },\n  \"nativeManifestSHA256\": \"49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35\",\n  \"runtime\": {\n    \"identifier\": \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\",\n    \"version\": \"27.0\",\n    \"build\": null,\n    \"buildBinding\": \"ACTUAL_PRECREATION_ORIGINAL_INVENTORY\",\n    \"architecture\": \"arm64\",\n    \"family\": null,\n    \"deviceType\": null\n  },\n  \"selection\": {\n    \"preparationSelector\": \"AnytypeTests/PinkhaStage1AcceptancePreparationTests/prepareRealApplicationState()\",\n    \"selectors\": [\n      \"PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testAppWideDirectionPersistenceAndInteractiveBack\",\n      \"PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testMultiBlockEnterCreationAndTypingLifecycle\",\n      \"PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testDocumentSourcesEntryOpensExistingSearch\",\n      \"PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen\"\n    ],\n    \"fixture\": \"pinkha-stage1-acceptance-state.json\",\n    \"sources\": [\n      {\n        \"path\": \"AnyTypeTests/Pinkha/PinkhaStage1AcceptancePreparationTests.swift\",\n        \"bytes\": 27599,\n        \"gitBlob\": \"84717e6220135a30aa7bbce65e10b3e2ec94b9d5\",\n        \"sha256\": \"ad708e3d7b3609e7e5a88b60457d0c890a6e9127388c61169c31a42c1be8a696\"\n      },\n      {\n        \"path\": \"PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift\",\n        \"bytes\": 103720,\n        \"gitBlob\": \"9e1766d81529f1716f13ffb8a5f146dc4ade8e43\",\n        \"sha256\": \"c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906\"\n      },\n      {\n        \"path\": \"PinkhaStage1Acceptance/Tests/AnytypeComprehensiveAcceptanceUITests.swift\",\n        \"bytes\": 78853,\n        \"gitBlob\": \"a11cbeb6e19d1ba3ab02478575e4f3881665b1c5\",\n        \"sha256\": \"d7e512cb695695ea88e14bf8527d0051aeb9b315e40a7a52289a8f0b0323d6f3\"\n      },\n      {\n        \"path\": \"PinkhaStage1Acceptance/Tests/PinkhaTorahQuoteAcceptanceUITests.swift\",\n        \"bytes\": 18333,\n        \"gitBlob\": \"1d4abf8ff2ae2afbb9369f2f9b72173fe19c9a70\",\n        \"sha256\": \"66c18c084ed66baf9b58d45b094e985127e77f8b627fc924f67be7201125f219\"\n      }\n    ],\n    \"uiTimeBudget\": {\n      \"default_seconds\": 300,\n      \"maximum_seconds\": 300,\n      \"total_method_seconds\": 1200\n    }\n  },\n  \"resources\": {\n    \"liveFloorBytes\": 2147483648,\n    \"concurrentReserveBytes\": 134217728,\n    \"phaseSeconds\": 14400,\n    \"cleanupSeconds\": 600,\n    \"maximumDirectCommands\": 256,\n    \"maximumCommandsPerJob\": 128,\n    \"maximumWindowActiveAndCleanupSeconds\": 30000,\n    \"memoryAdmissionBytes\": 536870912,\n    \"memoryLiveBytes\": 268435456,\n    \"maximumOwnedBytes\": null,\n    \"inputSeconds\": 1800,\n    \"minimumCellSeconds\": 5940,\n    \"allocationFactsAreActualProductsAndExplicitRuntimeCaps\": true,\n    \"allocationBasis\": {\n      \"originalPackedArtifacts\": null,\n      \"originalExpandedEvidence\": null,\n      \"originalInnerProductsArchive\": null,\n      \"completeProductsAndTwoClones\": null,\n      \"twoOwnedSimulatorCaps\": 8589934592,\n      \"twoXCResultAndAttachmentCaps\": 4294967296,\n      \"twoPrivateWitnessCaps\": 6710886400,\n      \"sourceAndControlCap\": 1073741824,\n      \"receiptAndTransportCap\": 67108864\n    },\n    \"allocationStatus\": \"Actual artifact and product fields UNBOUND; simulator/result/source/private-witness fields are explicit caps, not measurements\"\n  },\n  \"controlFiles\": {\n    \"run_hosted_current_editor.py\": {\n      \"bytes\": 25175,\n      \"sha256\": \"802dec2839a7fe95eef3c2533e23e25586c763af730402c2de34fc72af6d3a43\",\n      \"gitBlob\": \"921ea90b8e9cb2c21a39f364b868a9cbd727b479\"\n    },\n    \"hosted_editor_context.py\": {\n      \"bytes\": 13937,\n      \"sha256\": \"3d5bfa47f431b5a8dad00a7da7f4dbf448783ebaea33d89278d286fa7e55497e\",\n      \"gitBlob\": \"e783f6e71da735d980b8ec8d2ba6f5d6ad207a4d\"\n    },\n    \"hosted_editor_inputs.py\": {\n      \"bytes\": 28541,\n      \"sha256\": \"b4f01ea50b515e58f2e243990698f629061a649cc9fa3d4efa14a07eec67b2d5\",\n      \"gitBlob\": \"308fefe28e252aa80f571f12550d987c4f5b977f\"\n    },\n    \"hosted_editor_runtime.py\": {\n      \"bytes\": 19668,\n      \"sha256\": \"1581e622780f3ee378a12de31ee63e22788b71b3b95639246f77a44bd0d203d6\",\n      \"gitBlob\": \"0e5b71120adc7cca3194c1d88859d033dd8d0cf8\"\n    },\n    \"hosted_editor_originals.py\": {\n      \"bytes\": 19910,\n      \"sha256\": \"df0f41167085fc71438d0979a03ad38557750e0c39cfbf078ef7fcaabf171040\",\n      \"gitBlob\": \"2c09a78b65e1e03cecc032079e26fbbe02121f07\"\n    },\n    \"hosted_editor_profile.py\": {\n      \"bytes\": 7251,\n      \"sha256\": \"893650883d7129be36c1b01eff0e1e593dc443eda4ba815819f13af84b1433a7\",\n      \"gitBlob\": \"c7993641ed8bbfeab5011933eaff89c0e1b6bcd1\"\n    },\n    \"hosted_editor_startup.py\": {\n      \"bytes\": 21065,\n      \"sha256\": \"65d0f8d37dbbb9f173dbb84f9718704125c18985001f242da2d9f3eb65c32fbe\",\n      \"gitBlob\": \"7fa7fd3248c4185faf4ac79eff7628fb4d60b61c\"\n    },\n    \"current_editor_admission.py\": {\n      \"bytes\": 64571,\n      \"sha256\": \"1adae64b9e124baffb86e58a85620e6add439eb801668b7b4d0fd0c9240e3840\",\n      \"gitBlob\": \"d75704e435a3532f292780850cbabab44c15d8b6\"\n    },\n    \"original_sources.json\": {\n      \"bytes\": 5777,\n      \"sha256\": \"fccdd0205c1f9047241754fe739994f7baa92def857fa8495faf3fec83abb10c\",\n      \"gitBlob\": \"1a18bd86a504f02e3d525c1ad3e14f6bb50aac23\"\n    },\n    \"external_sources.json\": {\n      \"bytes\": 1145,\n      \"sha256\": \"e9ac649711c3abb8961038d52a7a45e069bfaa712aee6131c7ae3dd99eb9e81f\",\n      \"gitBlob\": \"ff8e4ce95b0e891852171e7aac5d79c95d43e338\"\n    },\n    \"basis/mounted_runner.original.py\": {\n      \"bytes\": 56539,\n      \"sha256\": \"adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6\",\n      \"gitBlob\": \"ce0971472c24c526eb2bc3a0920c5045c09827b9\"\n    },\n    \"basis/warm_run.original.py\": {\n      \"bytes\": 32804,\n      \"sha256\": \"427944e260920c95df5f4341fbda99a9d7013b7d79835d8f36b630386e6cd36b\",\n      \"gitBlob\": \"747ace60e24e65b8d5de6510d572814158c82b7e\"\n    },\n    \"basis/owned73bb.original.py\": {\n      \"bytes\": 63344,\n      \"sha256\": \"73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a\",\n      \"gitBlob\": \"84d83377bf23fa25e7b4cd598bcf3a6fd9159187\"\n    },\n    \"basis/preflight.original.py\": {\n      \"bytes\": 4319,\n      \"sha256\": \"0e1c6491e8bb30d9e97cf65cf3b820a8860d0a32237676f2c3a7613668ddee66\",\n      \"gitBlob\": \"2628b345d5743bbe1ddc0d1afaeef9fb410f3daf\"\n    },\n    \"basis/runtime_identity.original.py\": {\n      \"bytes\": 10849,\n      \"sha256\": \"780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48\",\n      \"gitBlob\": \"240088b3db41016fde1b305168afcec3abd068da\"\n    },\n    \"data/sdk-physical-map.original.json\": {\n      \"bytes\": 181326,\n      \"sha256\": \"8bfa9f1bb98b3611a7f3ea74568e216c9e6a6c6c22c7fb53e54d6fdbdb82f42b\",\n      \"gitBlob\": \"39a3f7a0cd314a45e3e85d617052da751cee4d3d\"\n    }\n  },\n  \"inputs\": {\n    \"artifacts\": {\n      \"appEvidence\": {\n        \"role\": \"appEvidence\",\n        \"name\": null,\n        \"origin\": null,\n        \"download\": {\n          \"url\": null,\n          \"bytes\": null,\n          \"sha256\": null\n        },\n        \"runBody\": null,\n        \"runReference\": null,\n        \"metadataBody\": null,\n        \"metadataReference\": null,\n        \"members\": []\n      },\n      \"appProducts\": {\n        \"role\": \"appProducts\",\n        \"name\": null,\n        \"origin\": null,\n        \"download\": {\n          \"url\": null,\n          \"bytes\": null,\n          \"sha256\": null\n        },\n        \"runBody\": null,\n        \"runReference\": null,\n        \"metadataBody\": null,\n        \"metadataReference\": null,\n        \"members\": []\n      }\n    },\n    \"custody\": [],\n    \"productTar\": {\n      \"members\": [],\n      \"rootModes\": {\n        \"app-derived\": null,\n        \"ui-derived\": null\n      }\n    }\n  },\n  \"productContract\": {\n    \"schema\": \"pinkha-current-editor-matrix-product-input-v1\",\n    \"ready\": false,\n    \"status\": \"INACTIVE_GENUINE_FULL_APPLICATION_PRODUCT_REQUIRED\",\n    \"methods\": [\n      [\n        \"editor-preparation\",\n        \"AnytypeTests\",\n        \"PinkhaStage1AcceptancePreparationTests/prepareRealApplicationState()\",\n        300\n      ],\n      [\n        \"editor-direction\",\n        \"PinkhaStage1AcceptanceUITests\",\n        \"PinkhaStage1AcceptanceUITests/testAppWideDirectionPersistenceAndInteractiveBack\",\n        300\n      ],\n      [\n        \"editor-enter\",\n        \"PinkhaStage1AcceptanceUITests\",\n        \"PinkhaStage1AcceptanceUITests/testMultiBlockEnterCreationAndTypingLifecycle\",\n        300\n      ],\n      [\n        \"editor-sources\",\n        \"PinkhaStage1AcceptanceUITests\",\n        \"PinkhaStage1AcceptanceUITests/testDocumentSourcesEntryOpensExistingSearch\",\n        300\n      ],\n      [\n        \"editor-engine-switch\",\n        \"PinkhaStage1AcceptanceUITests\",\n        \"PinkhaStage1AcceptanceUITests/testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen\",\n        300\n      ]\n    ],\n    \"execution\": {\n      \"builds\": 0,\n      \"sourceMutation\": false,\n      \"callbackDrivenAccountSelection\": false,\n      \"artifactDownloads\": 0,\n      \"packageResolution\": 0,\n      \"nativeGeneration\": 0,\n      \"acceptedPackage22Replay\": false,\n      \"otherOwnerW1W2CohortsReplay\": false,\n      \"companionInvocations\": 0\n    },\n    \"controls\": {\n      \"runner\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py\",\n        \"bytes\": 25175,\n        \"sha256\": \"802dec2839a7fe95eef3c2533e23e25586c763af730402c2de34fc72af6d3a43\",\n        \"gitBlob\": \"921ea90b8e9cb2c21a39f364b868a9cbd727b479\"\n      },\n      \"admission\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/PinkhaCurrentProductEditor/current_editor_admission.py\",\n        \"bytes\": 64571,\n        \"sha256\": \"1adae64b9e124baffb86e58a85620e6add439eb801668b7b4d0fd0c9240e3840\",\n        \"gitBlob\": \"d75704e435a3532f292780850cbabab44c15d8b6\"\n      },\n      \"owner\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/PinkhaCurrentProductEditor/basis/owned73bb.original.py\",\n        \"gitBlob\": \"84d83377bf23fa25e7b4cd598bcf3a6fd9159187\",\n        \"bytes\": 63344,\n        \"sha256\": \"73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a\"\n      },\n      \"runtime\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/PinkhaCurrentProductEditor/basis/runtime_identity.original.py\",\n        \"gitBlob\": \"240088b3db41016fde1b305168afcec3abd068da\",\n        \"bytes\": 10849,\n        \"sha256\": \"780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48\"\n      },\n      \"sourceAdmissions\": {\n        \"application\": {\n          \"path\": null,\n          \"repository\": \"davidpovarsky/anytype-swift\",\n          \"repositoryPath\": \"Tools/PinkhaHostedMiniApps/application_product_admission.py\",\n          \"bytes\": 51493,\n          \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n          \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n        },\n        \"applicationStageCustody\": {\n          \"path\": null,\n          \"repository\": \"davidpovarsky/anytype-swift\",\n          \"repositoryPath\": \"Tools/PinkhaHostedMiniApps/application_stage_custody.py\",\n          \"bytes\": 7366,\n          \"sha256\": \"07e1d1075c9d1bf3ae1d8af4b3ab3a7322820f3d7f4239930aeeaf9a78cef53e\",\n          \"gitBlob\": \"29455de5e20aadd8b488e62f0115d93d7191d815\"\n        }\n      }\n    },\n    \"runtime\": {\n      \"identifier\": \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\",\n      \"version\": \"27.0\",\n      \"build\": null,\n      \"buildBinding\": \"ACTUAL_PRECREATION_ORIGINAL_INVENTORY\",\n      \"architecture\": \"arm64\",\n      \"family\": null,\n      \"deviceType\": null\n    },\n    \"fixtureCheckout\": {\n      \"root\": null,\n      \"requiredCommit\": null,\n      \"mustBeSeparateCleanCheckout\": true,\n      \"sourceWrites\": false\n    },\n    \"custody\": {\n      \"entries\": {},\n      \"schema\": \"EXPLICIT_ORIGINAL_ABSOLUTE_PATH_TO_RETAINED_LOCAL_WHOLE_BYTES\",\n      \"maximumEntries\": 20000,\n      \"bindingStatus\": \"NOT_AUTHORED_UNTIL_ACTUAL_ARTIFACT_CUSTODY\",\n      \"originalJSONRewritingPermitted\": false,\n      \"basenameInferencePermitted\": false\n    },\n    \"app\": {\n      \"source\": {\n        \"commit\": null,\n        \"tree\": null\n      },\n      \"sourceObservation\": \"No successful current App output is selected by this inactive source. Root alone binds actual successful original artifacts after terminal qualification.\",\n      \"artifactOrigin\": null,\n      \"receipt\": null,\n      \"builderSource\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/PinkhaHostedAcceptance/build_application.py\",\n        \"bytes\": 72218,\n        \"sha256\": \"720eb8d5c4f8534c5f81ddf4530a2a5ab511818572dab3fba51b1c80941d6d79\",\n        \"gitBlob\": \"710611daae87411f3d4aab5d18a156c169f6132c\",\n        \"mode\": \"100644\"\n      },\n      \"inputReaderSource\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/PinkhaHostedAcceptance/current_inputs.py\",\n        \"gitBlob\": \"1cbb77ab87205d02aec4886d48cd1722c520e444\",\n        \"bytes\": 81389,\n        \"sha256\": \"db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d\"\n      },\n      \"workflow\": null,\n      \"moduleTrees\": null,\n      \"originalEvidenceRoot\": null,\n      \"originalRunRoot\": null,\n      \"originalSourceRoot\": null,\n      \"products\": {\n        \"app-derived\": {\n          \"root\": null,\n          \"descriptor\": null\n        },\n        \"ui-derived\": {\n          \"root\": null,\n          \"descriptor\": null\n        }\n      },\n      \"productsArchive\": null,\n      \"appRelativePath\": null,\n      \"committedBridge\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift\",\n        \"gitBlob\": \"dac076c6daa331e196cbdedd0c911f7bbb1d5b72\",\n        \"bytes\": 2843,\n        \"sha256\": \"a10c42ed1ad21521b47ef45a4d1773fb1f62e0e1863918b2b92a616eae94d90e\"\n      },\n      \"productsInventoryReference\": null,\n      \"sourceMode\": \"application-v1\",\n      \"applicationInputsSource\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/PinkhaHostedAcceptance/application_inputs.py\",\n        \"bytes\": 51709,\n        \"sha256\": \"f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74\",\n        \"gitBlob\": \"d82f216013eabf51c275fa38e5ecde51e914f0c3\",\n        \"mode\": \"100644\"\n      },\n      \"application\": {\n        \"inputSpecification\": null,\n        \"sourceContract\": null,\n        \"sourceWitnesses\": null,\n        \"bindingStatus\": \"UNBOUND_UNTIL_GENUINE_FULL_APPLICATION_PRODUCT\",\n        \"requiredRemoteGraph\": \"Complete Root-qualified actual approvedPins, never the unqualified authored78 comparison\",\n        \"requiredLocalGraph\": \"Complete actual expectedLocalPackages; no nested Hanlin package identities\",\n        \"requiredStageCopies\": [\n          \"after-resolve.workspace-state.original.json\",\n          \"after-resolve.resolved-lock.original.json\",\n          \"after-app.workspace-state.original.json\",\n          \"after-app.resolved-lock.original.json\",\n          \"after-ui.workspace-state.original.json\",\n          \"after-ui.resolved-lock.original.json\"\n        ],\n        \"liveWorkspacePathsAreMetadataOnly\": true,\n        \"duplicatePhysicalCustodyAllowed\": false,\n        \"requiredSourceWitnesses\": [\n          \"Every actual sourceControls and consumerManifests entry from the bound specification\",\n          \"The exact original owner and descendant monitor\",\n          \"Tools/Hanlin/application-source.json\",\n          \"Tools/PinkhaHostedAcceptance/application-inputs.json\"\n        ]\n      }\n    },\n    \"native\": {\n      \"sourceManifest\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-manifest.json\",\n        \"gitBlob\": \"40bbd57bb9587c70c25914544069db426e2b517c\",\n        \"bytes\": 890148,\n        \"sha256\": \"49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35\"\n      },\n      \"frameworkArchiveSHA256\": \"3651d9300744dd5a005f9a0b22576cf4e90628eb7f2d71245f29f0bc840113d1\",\n      \"frameworkInventorySHA256\": \"c3886dc9839d2af27d802daa3d978cd45987f87676d3a1bee368b5346a39520c\",\n      \"sameRun\": null,\n      \"qualifiedRunID\": \"46315551122\",\n      \"qualifiedSourceCommit\": \"6f857df53f1c3541a813ddce0b2d615740d8c62a\",\n      \"scope\": \"TWO_ARM_ORIGINAL_BUILD_AND_ABI_ONLY\",\n      \"x86_64\": false,\n      \"InvocationLinked\": false,\n      \"currentNativeHTTPAcceptance\": false\n    },\n    \"swift\": {\n      \"actualTypecheckRunID\": \"46325261019\",\n      \"qualificationGit\": \"cb298aa4207ce8870184bc8b5ca7a7330c9c5abc\",\n      \"artifactBindingsGit\": \"2752a30ed74a8933d7dbc8d86dda5ca576036603\",\n      \"generationOriginRunID\": \"46315551150\",\n      \"generationOriginAggregateStatus\": \"FAIL\",\n      \"currentGeneratorInvocations\": 0,\n      \"selectedSourceCount\": 716,\n      \"protectedCurrentCount\": 19,\n      \"originalBeforeimageCount\": 712,\n      \"protocolTypecheckFileCount\": 692,\n      \"appCommittedSelectionJoin\": null\n    },\n    \"sdk\": {\n      \"applicationRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n      \"applicationPhysicalInventoryRequired\": true,\n      \"scope\": \"GENUINE_FULL_APPLICATION_EDITOR_INPUTS_ONLY\",\n      \"legacy1025ScopeClaimed\": false,\n      \"companionComparisonPerformed\": false,\n      \"applicationSourceEqualityWithHistorical1025Claimed\": false\n    },\n    \"companion\": null,\n    \"activationRequirements\": [\n      \"Bind a genuinely successful original full Application 7106/d82f build with both complete Application evidence/products artifacts, immutable run/source identities, full member lists, tar headers and two genuine App/Stage1 descriptors. Resolution-only results do not qualify products.\",\n      \"Bind the actual ready input specification/source contract and the complete approved remote/local graph. Require the original unmodified owner/descendant command evidence, actual installed source inventory and all six distinct copied workspace/lock bodies; live origin paths remain metadata only.\",\n      \"Retain the original 29-module, 64-native/10-UI compiler FileLists, actual invocation logs, native49d two-ARM/ABI and split Swift identities. Keep the four original editor source witnesses byte exact.\",\n      \"Choose one family and Root window; the same immutable source and product contract covers sequential EN and HE two-cell jobs. A separate explicit Root activation selects the other family.\",\n      \"Supply exact original source commit/tree, descriptor paths and complete root modes. No fixture source change or generated descriptor replacement.\",\n      \"Derive packed/expanded/product allocations from the actual retained original artifacts, preserve explicit simulator/XCResult/private-witness caps, then use fresh numeric hosted admission. No historical free-space value is an admission.\",\n      \"Root alone registers the distinct workflow and publishes a ready request after source review and any bounded new-controller checks. No compiler is invoked by this consumer.\"\n    ],\n    \"scopeExclusions\": [\n      \"Full C\\u2013F/T2\\u2013T6/SDK06 acceptance\",\n      \"Any-engine CRUD/CAS/ACK and MiniApps returns\",\n      \"W1 native117/GNU and owned SDK launch\",\n      \"Physical devices, arbitrary rotation/windows and performance/leak/energy benchmarks\",\n      \"Unselected native64/UI10 selectors\",\n      \"5000-record migration/CloudKit acceptance\"\n    ],\n    \"profile\": \"original-editor-four-eight-cells\"\n  },\n  \"applicationControlFiles\": {\n    \"Tools/PinkhaHostedMiniApps/application_product_admission.py\": {\n      \"bytes\": 51493,\n      \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n      \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n    },\n    \"Tools/PinkhaHostedMiniApps/application_stage_custody.py\": {\n      \"bytes\": 7366,\n      \"sha256\": \"07e1d1075c9d1bf3ae1d8af4b3ab3a7322820f3d7f4239930aeeaf9a78cef53e\",\n      \"gitBlob\": \"29455de5e20aadd8b488e62f0115d93d7191d815\"\n    }\n  },\n  \"sourceMode\": \"application-v1\",\n  \"sourceProposalBasis\": {\n    \"consumerCommit\": \"cd38808c6f84468d92eca606d10fde25ef4d922d\",\n    \"laterCentralSourceObservation\": \"5b1a8ee2cbb45afcf35412b438de9981f7f2b157\",\n    \"editorBeforeimagesUnchanged\": true,\n    \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n    \"currentSourceContractProposal\": {\n      \"bytes\": 4691,\n      \"sha256\": \"8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f\",\n      \"gitBlob\": \"b36916fe01c82557ecc58aa928cd587d4164c93c\",\n      \"repositoryPath\": \"Tools/Hanlin/application-source.json\",\n      \"revision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n      \"observedSourceOnly\": true,\n      \"actualFullAppGraphOrProductConferred\": false\n    },\n    \"actualGraphOrFullProductClaimed\": false,\n    \"selected13ResolutionAloneIsNotProductAdmission\": true\n  }\n}\n",
+      "inverse": "REMOVE_ONLY_NEW_PATH"
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/requests/current-editor.inactive.json",
+      "before": {
+        "bytes": 18315,
+        "sha256": "c2d5d8d024cdcb3d5c38f3bb248b1b10bc313dad89c2ece2b0343cb3b24b0416",
+        "gitBlob": "3389e169f8a24496b7b6d332a97f60cf6e7054f8"
+      },
+      "after": {
+        "bytes": 18321,
+        "sha256": "c5210ef55cc2cda303cf7b7b17ca4be21097387a103683b8a65333f9eacd85fb",
+        "gitBlob": "6959037edf932ca9ef8a1aeebd808287a605e1d8"
+      },
+      "splices": [
+        {
+          "beforeOffsetUTF8": 4092,
+          "afterOffsetUTF8": 4092,
+          "beforeUTF8": "      \"bytes\": 24484,\n      \"sha256\": \"724df9ba7fce90ad3ddbe4bb07ff97f93698bd1ef45f044786c853a5c202a389\",\n      \"gitBlob\": \"fe8ffc66942fc07435a62a295cf0ca5eb156d53e\"\n",
+          "afterUTF8": "      \"bytes\": 25175,\n      \"sha256\": \"802dec2839a7fe95eef3c2533e23e25586c763af730402c2de34fc72af6d3a43\",\n      \"gitBlob\": \"921ea90b8e9cb2c21a39f364b868a9cbd727b479\"\n"
+        },
+        {
+          "beforeOffsetUTF8": 4299,
+          "afterOffsetUTF8": 4299,
+          "beforeUTF8": "      \"bytes\": 11836,\n      \"sha256\": \"92cb8f7a81ffed1bf6cf2708ebabe42beee14f8d3fe75994c03732ced19f6757\",\n      \"gitBlob\": \"c600b7b6da80ce20f06a2b648acba4473ff02395\"\n",
+          "afterUTF8": "      \"bytes\": 13937,\n      \"sha256\": \"3d5bfa47f431b5a8dad00a7da7f4dbf448783ebaea33d89278d286fa7e55497e\",\n      \"gitBlob\": \"e783f6e71da735d980b8ec8d2ba6f5d6ad207a4d\"\n"
+        },
+        {
+          "beforeOffsetUTF8": 4505,
+          "afterOffsetUTF8": 4505,
+          "beforeUTF8": "      \"bytes\": 27513,\n      \"sha256\": \"b02dd9051f3462432dc1c9a3f0a9f17543a4d3677190362cfdf3321f6871fdf2\",\n      \"gitBlob\": \"e358eb7a944ba47eeda3daa041bb6e8f22af1d12\"\n",
+          "afterUTF8": "      \"bytes\": 28541,\n      \"sha256\": \"b4f01ea50b515e58f2e243990698f629061a649cc9fa3d4efa14a07eec67b2d5\",\n      \"gitBlob\": \"308fefe28e252aa80f571f12550d987c4f5b977f\"\n"
+        },
+        {
+          "beforeOffsetUTF8": 5128,
+          "afterOffsetUTF8": 5128,
+          "beforeUTF8": "      \"bytes\": 7139,\n      \"sha256\": \"840ddfe8dd0c0a33a33b432b72b8aa7a623fc00ac1674a3c794512aae8c32fac\",\n      \"gitBlob\": \"6905323f55cd1faff32381a68b33ce0912534707\"\n",
+          "afterUTF8": "      \"bytes\": 7251,\n      \"sha256\": \"893650883d7129be36c1b01eff0e1e593dc443eda4ba815819f13af84b1433a7\",\n      \"gitBlob\": \"c7993641ed8bbfeab5011933eaff89c0e1b6bcd1\"\n"
+        },
+        {
+          "beforeOffsetUTF8": 5544,
+          "afterOffsetUTF8": 5544,
+          "beforeUTF8": "      \"bytes\": 61458,\n      \"sha256\": \"04e00401d0767825e5da83e64882aad76b58596ec0667203782509d2cd1e9b1d\",\n      \"gitBlob\": \"0807995c8165843f4b8a6abae8e0043f9e2609f8\"\n",
+          "afterUTF8": "      \"bytes\": 64571,\n      \"sha256\": \"1adae64b9e124baffb86e58a85620e6add439eb801668b7b4d0fd0c9240e3840\",\n      \"gitBlob\": \"d75704e435a3532f292780850cbabab44c15d8b6\"\n"
+        },
+        {
+          "beforeOffsetUTF8": 9957,
+          "afterOffsetUTF8": 9957,
+          "beforeUTF8": "        \"bytes\": 24484,\n        \"sha256\": \"724df9ba7fce90ad3ddbe4bb07ff97f93698bd1ef45f044786c853a5c202a389\",\n        \"gitBlob\": \"fe8ffc66942fc07435a62a295cf0ca5eb156d53e\"\n",
+          "afterUTF8": "        \"bytes\": 25175,\n        \"sha256\": \"802dec2839a7fe95eef3c2533e23e25586c763af730402c2de34fc72af6d3a43\",\n        \"gitBlob\": \"921ea90b8e9cb2c21a39f364b868a9cbd727b479\"\n"
+        },
+        {
+          "beforeOffsetUTF8": 10324,
+          "afterOffsetUTF8": 10324,
+          "beforeUTF8": "        \"bytes\": 61458,\n        \"sha256\": \"04e00401d0767825e5da83e64882aad76b58596ec0667203782509d2cd1e9b1d\",\n        \"gitBlob\": \"0807995c8165843f4b8a6abae8e0043f9e2609f8\"\n",
+          "afterUTF8": "        \"bytes\": 64571,\n        \"sha256\": \"1adae64b9e124baffb86e58a85620e6add439eb801668b7b4d0fd0c9240e3840\",\n        \"gitBlob\": \"d75704e435a3532f292780850cbabab44c15d8b6\"\n"
+        },
+        {
+          "beforeOffsetUTF8": 17919,
+          "afterOffsetUTF8": 17919,
+          "beforeUTF8": "      \"Full C–F/T2–T6/SDK06 acceptance\",\n",
+          "afterUTF8": "      \"Full C\\u2013F/T2\\u2013T6/SDK06 acceptance\",\n"
+        }
+      ],
+      "forward": "PASS",
+      "inverse": "PASS"
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py",
+      "before": {
+        "bytes": 24484,
+        "sha256": "724df9ba7fce90ad3ddbe4bb07ff97f93698bd1ef45f044786c853a5c202a389",
+        "gitBlob": "fe8ffc66942fc07435a62a295cf0ca5eb156d53e"
+      },
+      "after": {
+        "bytes": 25175,
+        "sha256": "802dec2839a7fe95eef3c2533e23e25586c763af730402c2de34fc72af6d3a43",
+        "gitBlob": "921ea90b8e9cb2c21a39f364b868a9cbd727b479"
+      },
+      "splices": [
+        {
+          "beforeOffsetUTF8": 749,
+          "afterOffsetUTF8": 749,
+          "beforeUTF8": "    safe_environment, mac_memory, PREFIX, FLOOR, RESERVE, MIB, GIB, PROTECTED)\n",
+          "afterUTF8": "    safe_environment, mac_memory, PREFIX, FLOOR, RESERVE, MIB, GIB, PROTECTED, application_control_rows)\n"
+        },
+        {
+          "beforeOffsetUTF8": 3555,
+          "afterOffsetUTF8": 3581,
+          "beforeUTF8": "",
+          "afterUTF8": "        result[name] = {\"reference\": {\"path\": str(path), **row},\n                       \"metadata\": {k: str(getattr(m, k)) for k in admission.STAT_FIELDS}}\n    repository_root = physical(controls.parent.parent, True)\n    require(controls == repository_root / PREFIX, \"Exact editor namespace root required\")\n    for name, row in application_control_rows(request).items():\n        path = repository_root / name\n        data = stable(path, row, pulse, 2 * MIB)\n        require(admission.git_blob(data) == row[\"gitBlob\"], \"Shared Application admission source changed\")\n        m = path.lstat()\n        require(name not in result, \"Repeated executing control identity\")\n"
+        }
+      ],
+      "forward": "PASS",
+      "inverse": "PASS"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ import sys
 
 from originals import HOST_PATH, require
 
-DEPENDENCY_SHA256 = "ed12ab3f36baa1070a41560667c70af4e64bc544d7f732917be4a98250d8a493"
+DEPENDENCY_SHA256 = "3f497a6b8cf337a90e64d58a05c63db68a70a8d7542cfd096a9011b7b61446ee"
 ACTIVATION_SHA256 = "7e8241372b2c7c63b4edc3709807a7fa1575b4f96271fd1b9f82c88015b29820"
 W2_PREFIX = "Tools/PinkhaDualEngineRuntime/hosted_attachment_components/"
 W2_MODULE_NAME = "hosted_attachment_components_original_profile"

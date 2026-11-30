@@ -1,0 +1,53 @@
+{
+  "schema": "new-editor-application-boundaries-validation-plan-v1",
+  "status": "NOT_RUN_SOURCE_ONLY_PROPOSAL",
+  "newPureTests": {
+    "path": "Tools/PinkhaCurrentProductEditor/Tests/test_application_source_boundary.py",
+    "bytes": 5793,
+    "sha256": "162d565e8ac56e9f203cd929d9fab3dcde8ad133a6e97d9fa68f976d204eb12e",
+    "gitBlob": "68fe4818f686588a9dae28bf58a7c983cfeda675",
+    "methods": [
+      "test_legacy_mode_keeps_empty_additional_admission_closure",
+      "test_application_mode_requires_exact_two_shared_controls_without_product_credit",
+      "test_missing_replaced_or_extra_application_control_is_refused",
+      "test_role_swap_foreign_repository_or_prebound_path_is_refused",
+      "test_legacy_injection_and_unknown_source_mode_are_refused"
+    ],
+    "exactInputFiles": [
+      {
+        "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_context.py",
+        "bytes": 13937,
+        "sha256": "3d5bfa47f431b5a8dad00a7da7f4dbf448783ebaea33d89278d286fa7e55497e",
+        "gitBlob": "e783f6e71da735d980b8ec8d2ba6f5d6ad207a4d"
+      },
+      {
+        "path": "Tools/PinkhaCurrentProductEditor/requests/current-editor.inactive.json",
+        "bytes": 18321,
+        "sha256": "c5210ef55cc2cda303cf7b7b17ca4be21097387a103683b8a65333f9eacd85fb",
+        "gitBlob": "6959037edf932ca9ef8a1aeebd808287a605e1d8"
+      },
+      {
+        "path": "Tools/PinkhaCurrentProductEditor/requests/current-editor.application.inactive.json",
+        "bytes": 21635,
+        "sha256": "d5c459b36a17198ea08d71ded722cf342edf08449e2e5807148786f0f9176dd0",
+        "gitBlob": "a492ce3ba428ce3a45b984224bdf78a0640c4deb"
+      }
+    ],
+    "scope": "Only explicit source-mode/control-closure acceptance and refusal. No artifact/materializer/product/Swift/simulator acceptance.",
+    "proposedMaximumWallSeconds": 60,
+    "proposedMaximumAddressSpaceBytes": 536870912,
+    "proposedMaximumOwnedBytes": 8388608,
+    "subprocessForkNetwork": "FORBIDDEN_BY_EXTERNAL_PURE_OWNER",
+    "executionAuthority": "Root alone authorizes one separate finite invocation"
+  },
+  "staticChecks": {
+    "path": "static-proof.json",
+    "bytes": 6781,
+    "sha256": "f98257d83f517b94399029c27bbeb258e3bf90a8a87ee3b6e50b33cbf68c4db3",
+    "gitBlob": "a10e10c6680b1acf6298fc814176463696b752a1"
+  },
+  "originalEditor11Replayed": false,
+  "transport6Replayed": false,
+  "originalRuntimeMatrixReplayed": false,
+  "allProductAcceptance": "NOT_RUN"
+}

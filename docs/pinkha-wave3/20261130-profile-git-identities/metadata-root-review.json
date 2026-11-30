@@ -1,0 +1,151 @@
+{
+  "schema": "root-profile-metadata-review-v1",
+  "status": "PASS_EXACT_SOURCE_METADATA_CORRECTION_ONLY",
+  "base": "5781d0ae82b8953e473072330048c8483c32de0f",
+  "sourceRead": "Twelve whole primary bodies fetched at exact5781d0ae, with byte counts/SHA256/Git object IDs; six afterimages primary-read back whole.",
+  "problem": "Six profile source Git blob fields did not match their authentic source bodies, although all six byte counts and SHA256 values matched.",
+  "change": "Only two Git identities per metadata file and the single exact metadata SHA256 constant in each matching reader.",
+  "unchanged": [
+    "all original profile source and tests",
+    "all binder function bodies including strict three-way identity comparison",
+    "all historical sourceOrigins",
+    "all activation flags and runtime tuples",
+    "all source/SDK/native/product/runtime acceptance"
+  ],
+  "wholeInverse": {
+    "schema": "root-exact-profile-metadata-six-values-and-three-pins-v1",
+    "base": "5781d0ae82b8953e473072330048c8483c32de0f",
+    "status": "PASS_WHOLE_FORWARD_AND_INVERSE",
+    "files": [
+      {
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_attachment_components/profile-dependency.json",
+        "before": {
+          "bytes": 2362,
+          "sha256": "ed12ab3f36baa1070a41560667c70af4e64bc544d7f732917be4a98250d8a493",
+          "gitBlob": "9b71eabe74b5996616e86a795c00136399f23796"
+        },
+        "after": {
+          "bytes": 2362,
+          "sha256": "3f497a6b8cf337a90e64d58a05c63db68a70a8d7542cfd096a9011b7b61446ee",
+          "gitBlob": "450f175711fb7654df20e1dd71387c2236af88f8"
+        },
+        "operations": [
+          {
+            "before": "730e43cc4c1edcec1fe699fd3eb7162772229d05",
+            "after": "f936dccf27fe94be469b7a1e86861665dcf86ce7"
+          },
+          {
+            "before": "42d0845cf8c014ad95e342582e38f8ee5a8d8f86",
+            "after": "16c70b8452b460949d8fb6c8ea725bdbcd9b3ae8"
+          }
+        ]
+      },
+      {
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_attachment_components/profile_binding.py",
+        "before": {
+          "bytes": 13687,
+          "sha256": "09f19757fa47bb2ed8af40b4c9744f1a5088ae56addabc71b0b7333a13c3a851",
+          "gitBlob": "5099e4a3d0487a0c7b0203689be5087a8da11ffd"
+        },
+        "after": {
+          "bytes": 13687,
+          "sha256": "fd0c90601866988e6f5444d763188f23b629e958577511101731ff9e074842f0",
+          "gitBlob": "7940e1c39ccca5a21ec454f71414d1d6a4f4d580"
+        },
+        "operations": [
+          {
+            "before": "DEPENDENCY_SHA256 = \"ed12ab3f36baa1070a41560667c70af4e64bc544d7f732917be4a98250d8a493\"",
+            "after": "DEPENDENCY_SHA256 = \"3f497a6b8cf337a90e64d58a05c63db68a70a8d7542cfd096a9011b7b61446ee\""
+          }
+        ]
+      },
+      {
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_hanlin_uikit23/profile-dependency.json",
+        "before": {
+          "bytes": 2121,
+          "sha256": "eea5d136719a8e73c1942cdd8216f1b8c540536d692558aa46147de8f7a54c95",
+          "gitBlob": "8527fbe3c896abc2089020ed1915cfa8c580d8c4"
+        },
+        "after": {
+          "bytes": 2121,
+          "sha256": "b5d38630bb3cf83c895b38b421f1b05124cc26a2366f981e3a0b8053ce91b659",
+          "gitBlob": "74a837204085293e64b6157fc2cb674cd1ea94c9"
+        },
+        "operations": [
+          {
+            "before": "6b0e270bb608603f0a6c854b6c3eb54f7c2d744a",
+            "after": "68b4d6d238b6dd9e308e141a707ee0090bd817d1"
+          },
+          {
+            "before": "eb93090e528ce99a2dcfa563cdee2baf9d87727f",
+            "after": "d1a0c0d99adf53259ce7e53cb9467da3e748242b"
+          }
+        ]
+      },
+      {
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_hanlin_uikit23/profile_binding.py",
+        "before": {
+          "bytes": 13605,
+          "sha256": "2b9ea9e125e6691c1187aaa9972d935d85b1a3367fd354962289f4c8cb79fef3",
+          "gitBlob": "b600b693bfa69a47b2a21f6f41d385ae9b490f45"
+        },
+        "after": {
+          "bytes": 13605,
+          "sha256": "2f3eaa1c89f8ac3e98658671dbba175df33e2693cfc2613d5eca3d06a5e8d27d",
+          "gitBlob": "f8d32a3a9b206ae09a506728ee1fa966decad870"
+        },
+        "operations": [
+          {
+            "before": "DEPENDENCY_SHA256 = \"eea5d136719a8e73c1942cdd8216f1b8c540536d692558aa46147de8f7a54c95\"",
+            "after": "DEPENDENCY_SHA256 = \"b5d38630bb3cf83c895b38b421f1b05124cc26a2366f981e3a0b8053ce91b659\""
+          }
+        ]
+      },
+      {
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_inspector14/profile-dependency.json",
+        "before": {
+          "bytes": 1779,
+          "sha256": "feadf226f718744e20021fb2bafa8bca0ce194aafc55b9ba24c776e836704220",
+          "gitBlob": "0dd9e8f34bf89fd78dbb92091b4f9f18a008767c"
+        },
+        "after": {
+          "bytes": 1779,
+          "sha256": "ab3f0ed1c4563a2a791a5c4e622205bfc61432cdb2b7333ea2cc22076b58bc94",
+          "gitBlob": "300331ebb317e31bd01511f1fb653e49b878ce06"
+        },
+        "operations": [
+          {
+            "before": "64253cf6e2090b53969e7d0d8f90343b90e9b773",
+            "after": "64488288a0b35556592c24e56c8c2aebc7d87dd3"
+          },
+          {
+            "before": "fc6289219eda1fc633ef633fbf261649f5860db3",
+            "after": "c9db5b32ecc275ef14812ce0e83582ff17d4bcb8"
+          }
+        ]
+      },
+      {
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_inspector14/profile_binding.py",
+        "before": {
+          "bytes": 13506,
+          "sha256": "bcee4d93d62bf9f35351edc1799a09cac8f15ef9e1065f61a1eda67409215a93",
+          "gitBlob": "6396f0afab4e055891cf697c4fa43093f7064b2c"
+        },
+        "after": {
+          "bytes": 13506,
+          "sha256": "a26df012ad60e1a7ef3eb0565695de50407643ba757632d119e0c6b242ef0306",
+          "gitBlob": "b20b462e6ff41bab3fc0115022ae379e80086ffe"
+        },
+        "operations": [
+          {
+            "before": "DEPENDENCY_SHA256 = \"feadf226f718744e20021fb2bafa8bca0ce194aafc55b9ba24c776e836704220\"",
+            "after": "DEPENDENCY_SHA256 = \"ab3f0ed1c4563a2a791a5c4e622205bfc61432cdb2b7333ea2cc22076b58bc94\""
+          }
+        ]
+      }
+    ],
+    "runtimeAcceptance": false
+  },
+  "testsExecutedNow": 0,
+  "scope": "Metadata repair only; no product/runtime acceptance"
+}

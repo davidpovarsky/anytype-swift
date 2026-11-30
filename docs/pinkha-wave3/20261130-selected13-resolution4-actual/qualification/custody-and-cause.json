@@ -1,0 +1,317 @@
+{
+  "schema": "selected13-fourth-original-complete-custody-qualification-v1",
+  "status": "PASS_CUSTODY_AND_CAUSAL_QUALIFICATION_OF_LITERAL_FAILED_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "run": {
+    "id": 46420429490,
+    "attempt": 1,
+    "workflowID": 435545487,
+    "jobID": 141853875897,
+    "source": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+    "sdk": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "originalStatus": "FAIL",
+    "evidenceUpload": "SUCCESS",
+    "materializationUpload": "SKIPPED"
+  },
+  "archive": {
+    "artifactID": 15378689067,
+    "name": "pinkha-application-resolution-evidence-46420429490-1",
+    "bytes": 453070775,
+    "mode": 384,
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-4/resolution.evidence.original.zip",
+    "sha256": "f331b4af934f0f8242432f3b73839cdd2ed9cf7f1b690e4458b7beb946c88db0",
+    "connectorFileID": "file_00000000c5e481f497f6d0b314a38b39",
+    "singleUpstreamDownload": true,
+    "singleConnectorRead": true,
+    "wholeMemberCount": 548,
+    "expandedBytes": 531325666,
+    "allMembersWholeRead": true,
+    "library": {
+      "local_path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-4/resolution.evidence.original.zip",
+      "purpose": "create_library_file",
+      "status": "succeeded",
+      "file_id": "file_0000000015d881f58a0f4d0381450ea8",
+      "library_file_id": "libfile_fde3_f-fee4f560b0688191b522dc371ac05afb_d52b211aea588191a4774fdc87e8f421",
+      "file_name": "resolution.evidence.original(3).zip",
+      "local_metadata_applied": true,
+      "path": "/resolution.evidence.original(3).zip",
+      "current_version_number": 0,
+      "origin": "Complete returned prepared-helper result observed in this session"
+    },
+    "metadataEvent": "The prepared Library save added its identity metadata to the same local ZIP after the original intake. Content, size and pathname remained the retained original. No duplicate artifact retrieval or archive expansion."
+  },
+  "actualProgress": {
+    "commands": {
+      "all": 87,
+      "direct": 83,
+      "observedOwners": 4,
+      "allRecordedPass": true,
+      "allRecordedDirectGroupsClosed": true,
+      "signals": 0
+    },
+    "originalInstall": "PASS_COMMAND",
+    "genuineResolution": "PASS_COMMAND",
+    "originalBeforeAndAfterChecks": "PASS_COMMAND",
+    "postResolutionCheckoutQualifier": "FAIL",
+    "actual78RemotePinsExactlyMatchAuthoredCandidate": true,
+    "authoredCandidateDifferences": [],
+    "actualLocalPackages": {
+      "hanlin": "Dependencies/Hanlin"
+    },
+    "testsExecuted": 0,
+    "AppCompilerExecuted": false,
+    "UICompilerExecuted": false,
+    "fullProductQualified": false,
+    "physicalMaterializationArchiveProduced": false,
+    "physicalReuseClaimed": false
+  },
+  "cause": {
+    "literalError": "Duplicate or relocated actual remote checkout",
+    "originalFailure": {
+      "path": "failure.json",
+      "bytes": 133407,
+      "sha256": "78550cd55aa61dda13d24dfd5c0b7f554352d014e7c3d7fb444382c8a2f41942",
+      "gitBlob": "a8f47d12a4d3ec01c834685c61ec507f22e3f6a3",
+      "mode": 33152,
+      "inode": "266768",
+      "mtimeNs": "1796043799742400862",
+      "ctimeNs": "1796043799742400862"
+    },
+    "helper": {
+      "bytes": 60624,
+      "sha256": "13e871cf3b26a3aa6ce46d9f7fdc8a4703426f7eea802454069ec61022172e80",
+      "gitBlob": "9e05827639be01cc15c8199ebb3ecac31112fb5d"
+    },
+    "line": 677,
+    "locationConstructionLine": 675,
+    "workspaceIndex": 33,
+    "originalWorkspaceRow": {
+      "basedOn": null,
+      "packageRef": {
+        "identity": "llm.swift",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/eastriverlee/LLM.swift/",
+        "name": "LLM"
+      },
+      "state": {
+        "checkoutState": {
+          "revision": "4b2517839f24498bea0695bae8967b359b9a35c4"
+        },
+        "name": "sourceControlCheckout"
+      },
+      "subpath": "LLM.swift"
+    },
+    "originalResolvedPin": {
+      "identity": "llm.swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/eastriverlee/LLM.swift/",
+      "state": {
+        "revision": "4b2517839f24498bea0695bae8967b359b9a35c4"
+      }
+    },
+    "exactExpectedAndActualLocationEqual": true,
+    "sourceExplanation": "The executed helper rstrips the slash from the expected literal before constructing its allowed set. That set omits the exact original https://github.com/eastriverlee/LLM.swift/ value present in both the approved lock and actual workspace. This source-predicate refusal is not an observed duplicate or relocated repository.",
+    "noGateWaiver": true,
+    "remainingLiveCheckoutChecks": "Actual live HEAD and clean checks at workspace indices 0-32 completed for 32 remotes; indices 33-78 were NOT_RUN after the literal URL refusal. The local Hanlin row is index23. No remaining checks are inferred from lock equality."
+  },
+  "sourceAndOwnership": {
+    "proof": {
+      "bytes": 7161,
+      "sha256": "5081c28593816b6c151decc6be640da9ee72caceb0283fd5cf42194762b14977",
+      "gitBlob": "60447e93cc1ed56be3b630089730e4be03309a48"
+    },
+    "originalOwnerResults": [
+      {
+        "name": "original-application-install",
+        "argv": [
+          "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+          "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py",
+          "--mode",
+          "application-v1",
+          "--source",
+          "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/canonical-hanlin.git",
+          "--application-contract",
+          "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application-source.json",
+          "--application-cache",
+          "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/application-native-cache"
+        ],
+        "status": "PASS_COMMAND",
+        "exitCode": 0,
+        "rootPID": 4178,
+        "rootPGID": 4178,
+        "originalDirectGroup": "ABSENT_ESRCH",
+        "observedProcessRecords": 296,
+        "provisionalRecords": 1,
+        "observedGroups": 132,
+        "closed": true,
+        "signals": 0,
+        "failures": [],
+        "result": {
+          "bytes": 624354,
+          "path": "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/evidence/application-owned/original-application-install/result.json",
+          "sha256": "3f7b0c14ff53198882b63716046284bfb8a1e322c25b1948d837b2288b8706fa"
+        }
+      },
+      {
+        "name": "original-application-check-before",
+        "argv": [
+          "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+          "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py",
+          "--mode",
+          "application-v1",
+          "--check",
+          "--application-contract",
+          "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application-source.json"
+        ],
+        "status": "PASS_COMMAND",
+        "exitCode": 0,
+        "rootPID": 8761,
+        "rootPGID": 8761,
+        "originalDirectGroup": "ABSENT_ESRCH",
+        "observedProcessRecords": 15,
+        "provisionalRecords": 0,
+        "observedGroups": 1,
+        "closed": true,
+        "signals": 0,
+        "failures": [],
+        "result": {
+          "bytes": 32878,
+          "path": "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/evidence/application-owned/original-application-check-before/result.json",
+          "sha256": "bb0f12e3b0d122cebfa209d757539cabda34f2de42f8ce7a3702d0e30acdd717"
+        }
+      },
+      {
+        "name": "resolve-original-application-graph",
+        "argv": [
+          "xcodebuild",
+          "-resolvePackageDependencies",
+          "-project",
+          "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj",
+          "-scheme",
+          "Anytype",
+          "-clonedSourcePackagesDirPath",
+          "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/app-derived/SourcePackages"
+        ],
+        "status": "PASS_COMMAND",
+        "exitCode": 0,
+        "rootPID": 9964,
+        "rootPGID": 9964,
+        "originalDirectGroup": "ABSENT_ESRCH",
+        "observedProcessRecords": 1612,
+        "provisionalRecords": 38,
+        "observedGroups": 1112,
+        "closed": true,
+        "signals": 0,
+        "failures": [],
+        "result": {
+          "bytes": 3482698,
+          "path": "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/evidence/application-owned/resolve-original-application-graph/result.json",
+          "sha256": "e209c1803b2464cedc6f82fc154b3893a902a16488c87c9b3828a6c3f6b2b86a"
+        }
+      },
+      {
+        "name": "original-application-check-after-resolve",
+        "argv": [
+          "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+          "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/prepare_sdk.py",
+          "--mode",
+          "application-v1",
+          "--check",
+          "--application-contract",
+          "/Users/runner/work/anytype-swift/anytype-swift/Tools/Hanlin/application-source.json"
+        ],
+        "status": "PASS_COMMAND",
+        "exitCode": 0,
+        "rootPID": 30328,
+        "rootPGID": 30328,
+        "originalDirectGroup": "ABSENT_ESRCH",
+        "observedProcessRecords": 14,
+        "provisionalRecords": 0,
+        "observedGroups": 1,
+        "closed": true,
+        "signals": 0,
+        "failures": [],
+        "result": {
+          "bytes": 30777,
+          "path": "/Users/runner/work/_temp/pinkha-application-resolution-46420429490-1/evidence/application-owned/original-application-check-after-resolve/result.json",
+          "sha256": "b0d76ba6c7c7dfec2c277fc04c0053dc19787652ee32951f2b15a4eed70f13eb"
+        }
+      }
+    ],
+    "limitsUnchanged": {
+      "cumulativeRetained": 2048,
+      "unclosed": 512,
+      "closedRecordEviction": false
+    },
+    "physicalSourceComparisons": {
+      "beforeAfterInventoryWholeEqual": true,
+      "installedBeforeInventoryWholeEqual": true,
+      "beforeAfterTrackedSourceJoinWholeEqual": true,
+      "installedBeforeTrackedSourceJoinWholeEqual": true,
+      "inventoryRows": 27194,
+      "trackedSourceRows": 3127,
+      "originalReferenceKeys": [
+        "installation",
+        "marker",
+        "metadata",
+        "nativeInstallation",
+        "package"
+      ]
+    },
+    "largeSourceOriginalsRetainedInWholeArchive": [
+      {
+        "CRC": 3832323364,
+        "bytes": 8877664,
+        "mode": 33188,
+        "path": "application-source-after-resolve.json",
+        "sha256": "830eaceb856ce256d7713b627bd90657d6a71a9744f02367d81cc01e17703c79"
+      },
+      {
+        "CRC": 2359294414,
+        "bytes": 8877622,
+        "mode": 33188,
+        "path": "application-source-before.json",
+        "sha256": "09c6939cc788cfd567a2e415af9828ad2d5f5efd96d9c270b0129f1ac27d3945"
+      },
+      {
+        "CRC": 3178731113,
+        "bytes": 8877640,
+        "mode": 33188,
+        "path": "application-source-installed.json",
+        "sha256": "0d6545d4c9de570fc24f49c1595537e13649ebc037eb9ea3641a0515a5ae1c75"
+      },
+      {
+        "CRC": 2283343284,
+        "bytes": 1141912,
+        "mode": 33188,
+        "path": "source-after-resolve.json",
+        "sha256": "e80cfc3f19603243867f9146348963a359a44ff52b14078b9dfd2d30dd0530e6"
+      },
+      {
+        "CRC": 3893756485,
+        "bytes": 1141832,
+        "mode": 33188,
+        "path": "source-before.json",
+        "sha256": "93294057e1ce643d9866f339ddfa4817cf8c3fcf50799f1d7ea6ea3d70d04767"
+      }
+    ],
+    "originalNumericMetadataPolicy": "Large original JSON bodies are retained byte-for-byte; their nanosecond/inode values are not reconstructed through JavaScript numeric serialization."
+  },
+  "normalTreeSelection": {
+    "completeArchiveAuthority": "Whole 548-member ZIP, its SHA256/CRC member index and durable Library identity are retained. This Git packet intentionally contains a finite selection of whole raw evidence members plus custody/source proofs; it is not a renamed full archive.",
+    "selectedLocalEvidenceCount": 484,
+    "selectedLocalBytes": 56067056,
+    "normalRawOriginalCount": 65,
+    "allFourObservedOwnerLedgersAndTraces": true,
+    "allOriginalFailureCommands": true,
+    "sourceBeforeAfterLargeBodies": "Remain byte-identical in the complete durable ZIP and existing local selected-originals; member pins included."
+  },
+  "scope": {
+    "noGenerationReplay": true,
+    "noResolverReplay": true,
+    "noNativeReplay": true,
+    "noTestsRunByCustodian": true,
+    "noRuntimeSourceEdit": true,
+    "noRefMutation": true
+  }
+}

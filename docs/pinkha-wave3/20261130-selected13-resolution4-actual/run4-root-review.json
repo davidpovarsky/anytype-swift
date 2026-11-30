@@ -1,0 +1,58 @@
+{
+  "schema": "root-resolution-run4-complete-custody-adoption-v1",
+  "status": "PRESERVED_COMPLETE_ORIGINALS_AGGREGATE_FAILURE",
+  "sourceCommit": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+  "runID": "46420429490",
+  "jobID": "141853875897",
+  "rootCriticalWholeReads": [
+    "originals/failure.json",
+    "originals/application-originals/resolver-terminal-lock.original.json",
+    "originals/application-originals/resolver-terminal-workspace-state.original.json",
+    "originals/resolution-terminal-originals.json",
+    "originals/application-resolution-before-qualification.json"
+  ],
+  "completePacket": {
+    "handoff": "0bf6adde621d2e3993f096b7437366e288ec241f",
+    "index": "407cc245341545f67ecf23833842adc0bfc257a9",
+    "payloadFiles": 81,
+    "payloadBytes": 13291412,
+    "wholePrimaryPayloadReadbackOwner": "apple_release",
+    "rootRedownloads": 0,
+    "rootDuplicateRuntimeInvocations": 0
+  },
+  "actual": {
+    "originalInstallation": "PASS_COMMAND",
+    "originalXcodeResolve": "PASS_COMMAND",
+    "beforeAfterChecks": "PASS_COMMAND",
+    "remotePins": 78,
+    "localPackages": 1,
+    "remoteCheckoutsFullyVerified": 32,
+    "refusedIndex": 33,
+    "cause": "Exact original LLM.swift/ location excluded by old trailing-slash normalization",
+    "aggregate": "FAIL"
+  },
+  "scope": "Original command success and actual pin graph only. No full checkout qualification, materialization archive, product build or runtime acceptance.",
+  "wholeZIP": {
+    "artifact": 15378689067,
+    "bytes": 453070775,
+    "sha256": "f331b4af934f0f8242432f3b73839cdd2ed9cf7f1b690e4458b7beb946c88db0",
+    "local": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-4/resolution.evidence.original.zip",
+    "connectorFile": "file_00000000c5e481f497f6d0b314a38b39",
+    "library": {
+      "local_path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-4/resolution.evidence.original.zip",
+      "purpose": "create_library_file",
+      "status": "succeeded",
+      "file_id": "file_0000000015d881f58a0f4d0381450ea8",
+      "library_file_id": "libfile_fde3_f-fee4f560b0688191b522dc371ac05afb_d52b211aea588191a4774fdc87e8f421",
+      "file_name": "resolution.evidence.original(3).zip",
+      "local_metadata_applied": true,
+      "path": "/resolution.evidence.original(3).zip",
+      "current_version_number": 0,
+      "origin": "Complete returned prepared-helper result observed in this session"
+    },
+    "wholeMembers": 548,
+    "expandedBytes": 531325666,
+    "upstreamDownloads": 1,
+    "connectorReads": 1
+  }
+}

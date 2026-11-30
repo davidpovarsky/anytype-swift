@@ -22,7 +22,7 @@ import uuid
 from types import SimpleNamespace
 from hosted_editor_context import (
     require, decode, sha, physical, stable, write, put, environment, request_input,
-    safe_environment, mac_memory, PREFIX, FLOOR, RESERVE, MIB, GIB, PROTECTED)
+    safe_environment, mac_memory, PREFIX, FLOOR, RESERVE, MIB, GIB, PROTECTED, application_control_rows)
 import hosted_editor_inputs as inputs
 from hosted_editor_originals import Originals
 from hosted_editor_profile import RuntimeBindings
@@ -72,6 +72,16 @@ def retained_controls(request, controls, pulse):
         path = controls / name
         stable(path, row, pulse, 2 * MIB, keep=False)
         m = path.lstat()
+        result[name] = {"reference": {"path": str(path), **row},
+                       "metadata": {k: str(getattr(m, k)) for k in admission.STAT_FIELDS}}
+    repository_root = physical(controls.parent.parent, True)
+    require(controls == repository_root / PREFIX, "Exact editor namespace root required")
+    for name, row in application_control_rows(request).items():
+        path = repository_root / name
+        data = stable(path, row, pulse, 2 * MIB)
+        require(admission.git_blob(data) == row["gitBlob"], "Shared Application admission source changed")
+        m = path.lstat()
+        require(name not in result, "Repeated executing control identity")
         result[name] = {"reference": {"path": str(path), **row},
                        "metadata": {k: str(getattr(m, k)) for k in admission.STAT_FIELDS}}
     return result

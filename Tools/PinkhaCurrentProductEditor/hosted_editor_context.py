@@ -24,6 +24,7 @@ PREFIX = "Tools/PinkhaCurrentProductEditor"
 DEVELOPER = "/Applications/Xcode_27.app/Contents/Developer"
 STAT = ("st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_nlink", "st_size", "st_mtime_ns", "st_ctime_ns")
 PROTECTED = "2F225B23-3149-4384-906F-8865483CBE41"
+APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 51493, 'sha256': '54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2', 'gitBlob': 'cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': '07e1d1075c9d1bf3ae1d8af4b3ab3a7322820f3d7f4239930aeeaf9a78cef53e', 'gitBlob': '29455de5e20aadd8b488e62f0115d93d7191d815'}}
 
 def require(value, message):
     if not value:
@@ -164,6 +165,25 @@ def environment():
             "architecture": platform.machine(), "platform": platform.system(),
             "pythonExecutable": str(Path(sys.executable).resolve()), "pythonVersion": sys.version}
 
+def application_control_rows(request):
+    mode = request["productContract"]["app"].get("sourceMode", "packages-v1")
+    require(mode in ("packages-v1", "application-v1"), "Explicit editor product source mode required")
+    expected = APPLICATION_CONTROLS if mode == "application-v1" else {}
+    rows = request.get("applicationControlFiles", {})
+    require(rows == expected, "Exact separate Application admission source closure required")
+    admissions = request["productContract"]["controls"].get("sourceAdmissions", {})
+    keys = {"application", "applicationStageCustody"} if mode == "application-v1" else set()
+    require(set(admissions) == keys, "Only the source-mode-specific editor admission controls are permitted")
+    role_paths = {"application": "Tools/PinkhaHostedMiniApps/application_product_admission.py",
+                  "applicationStageCustody": "Tools/PinkhaHostedMiniApps/application_stage_custody.py"}
+    for key, row in admissions.items():
+        path = role_paths[key]
+        require(row["path"] is None and row["repository"] == REPOSITORY
+                and row["repositoryPath"] == path
+                and {k: row[k] for k in ("bytes", "sha256", "gitBlob")} == expected[path],
+                "Application control identity or unbound physical path differs")
+    return rows
+
 def request_input(path, controls_root, require_ready=True):
     controls_root = physical(controls_root, True)
     path = physical(path)
@@ -209,6 +229,11 @@ def request_input(path, controls_root, require_ready=True):
         data = stable(candidate, row, maximum=2 * MIB)
         require(git_blob(data) == row["gitBlob"], "Primary executing source Git identity differs")
         observed[relative_name] = dict(row)
+    for repository_path, row in application_control_rows(value).items():
+        candidate = controls_root / relative(repository_path)
+        data = stable(candidate, row, maximum=2 * MIB)
+        require(git_blob(data) == row["gitBlob"], "Whole shared Application admission Git identity differs")
+        observed[repository_path] = dict(row)
     return value, body, observed
 
 def safe_environment():
