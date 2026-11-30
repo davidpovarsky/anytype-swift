@@ -10,12 +10,9 @@ import argparse
 import hashlib
 import importlib
 import json
-import os
 import plistlib
 import re
 import shutil
-import signal
-import stat
 import subprocess
 import sys
 import tarfile
@@ -23,11 +20,11 @@ import threading
 import time
 import traceback
 import uuid
-import zipfile
 
 SOURCE = "65bc46aa427e2b82852205678425ee80911728ec"
 METADATA = "9c85221f57fd35b34ed1480d8e2a49475ef7f63ecba621eede8e89ce1d9731a7"
 ARCHIVE = "66ff27b964d14ff03c95e2f1da269a330536d68f39a133233ef0965a8f15c5ab"
+WRAPPER = "5eaedcf89ea30e1b1413fd22fbaf48023add6519dd56021c172b880e5075e412"
 BUNDLE = "org.otzaria.acceptance.original-editor"
 APP = "OriginalEditorConsumer.app"
 
@@ -79,7 +76,8 @@ def original_tools(root):
     acceptance = importlib.import_module("run_hosted_framework_acceptance")
     products = importlib.import_module("framework_products")
     install = importlib.import_module("hosted_consumer_install")
-    return acceptance.command, products.inventory, products.verify_observation, install
+    restore = importlib.import_module("run_signed_consumer_continuation").restore_consumer
+    return acceptance.command, products.inventory, products.verify_observation, install, restore
 
 
 def metadata_inputs(root):
@@ -92,7 +90,7 @@ def metadata_inputs(root):
             and proof["restore_as_original_sdk_allowed"] is False,
             "Retained consumer producer or scope differs")
     require(proof["archive_sha256"] == ARCHIVE
-            and sha(root / "inputs/consumer-app.zip") == ARCHIVE,
+            and sha(root / "inputs/exact-signed-consumer-wrapper.zip") == WRAPPER,
             "Exact signed consumer transport differs")
     inventory_path = inputs / "consumer-app-inventory.json"
     require(sha(inventory_path) == proof["consumer_inventory_sha256"],
@@ -109,7 +107,7 @@ def capacity(root, phase, incremental, os_margin=1024**3):
 
 
 def prepare(root):
-    command, inventory, _, _ = original_tools(root)
+    command, inventory, _, _, restore = original_tools(root)
     proof, expected = metadata_inputs(root)
     out = root / "prepare"
     out.mkdir(exist_ok=False)
@@ -119,29 +117,12 @@ def prepare(root):
     try:
         report["capacity"] = capacity(root, "UNPACK_AND_VERIFY",
                                       proof["consumer_bytes"] + 64 * 1024**2)
-        work = out / "product"
-        work.mkdir()
-        with zipfile.ZipFile(root / "inputs/consumer-app.zip") as archive:
-            names = set()
-            for item in archive.infolist():
-                require(item.filename.casefold() not in names, "Case-colliding app path")
-                names.add(item.filename.casefold())
-                part = PurePosixPath(item.filename)
-                require(part.parts and part.parts[0] == APP, "Unexpected consumer archive root")
-                kind = stat.S_IFMT(item.external_attr >> 16)
-                require(kind in (0, stat.S_IFREG, stat.S_IFDIR), "Aliased consumer member")
-                target = owned_member(work, item.filename)
-                if item.is_dir():
-                    target.mkdir(parents=True, exist_ok=True)
-                else:
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    with archive.open(item) as source, target.open("xb") as output:
-                        shutil.copyfileobj(source, output)
-        app = work / APP
-        for relative, mode in proof["directories"].items():
-            os.chmod(app / relative, mode)
-        for relative, mode in proof["file_modes"].items():
-            os.chmod(app / relative, mode)
+        execution = json.loads((root / "payload/inputs/original-execution.json").read_bytes())
+        require(execution["retained_signed_consumer"] == proof,
+                "Original execution does not retain this exact signed consumer")
+        app, restored = restore(root / "inputs/exact-signed-consumer-wrapper.zip",
+                                out / "product", execution)
+        require(restored == expected, "Original restorer returned another inventory")
         require(inventory(app) == expected, "Actual restored app differs from original inventory")
         info = plistlib.loads((app / "Info.plist").read_bytes())
         require(info["CFBundleIdentifier"] == BUNDLE, "Original consumer bundle differs")
@@ -178,7 +159,7 @@ def observe_paths(output, streams, stop, events):
 
 
 def run(root, runtime, device_type):
-    command, inventory, verify_observation, install = original_tools(root)
+    command, inventory, verify_observation, install, _ = original_tools(root)
     proof, expected = metadata_inputs(root)
     prepared = json.loads((root / "prepare/RESULT.json").read_bytes())
     app = root / "prepare/product" / APP
