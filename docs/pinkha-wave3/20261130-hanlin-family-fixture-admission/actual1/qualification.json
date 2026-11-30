@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_ONE_NEW_SOURCE_ADMISSION_METHOD_AND_THREE_AST_NOT_PRODUCT_ACCEPTANCE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceHandoff": {
+    "bytes": 8856,
+    "sha256": "5e64113b10d80302b778e9e2ec890bfa276e81652e1027cf9be0de164e7e91a8",
+    "gitBlob": "e3f817200b97a77eff078a695f2b833a50cab318"
+  },
+  "wrapperHandoff": {
+    "bytes": 4464,
+    "sha256": "f52ee95d2f2aa0bfa184e57aa6855a5d801f44cd4531c0d905234cc8483a5159",
+    "gitBlob": "eb1c49065aaec6e962756b112bf6036be71b17d5"
+  },
+  "actualExecution": {
+    "rootReportedProviderJob": "job_c808a428abf5",
+    "rootReportedDurationSeconds": 1.22,
+    "executedControl": {
+      "bytes": 1969441,
+      "sha256": "bfc8d44c8f7f717752918a4d945aa01a1a88025f0a97a0e5fd656738d067bc8c",
+      "gitBlob": "8882112eaec1da0145f8c9cb610c7a76a3b5d6c8"
+    },
+    "receipt": {
+      "path": "receipt.original.json",
+      "bytes": 4099,
+      "sha256": "3ab9f80295db6e1fde4152dffc2595743047ef9e11fb8436e38a03864c3ee913",
+      "gitBlob": "b8a72ca5c3c723a175733594c5d8259a3fd99b62"
+    },
+    "startedAt": 1796013936.151587,
+    "finishedAt": 1796013937.238184
+  },
+  "verified": {
+    "methodsExecuted": 1,
+    "method": "test_family_fixture_admission.FamilyFixtureAdmissionTests.test_exact_family_successor_admission_and_refusals",
+    "originalUnittestSeconds": 0.049,
+    "commandSeconds": 1.0080468654632568,
+    "exactArgv": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_family_fixture_admission.FamilyFixtureAdmissionTests.test_exact_family_successor_admission_and_refusals"
+    ],
+    "cwd": "/Users/m1/builds/pinkha-hanlin-family-admission-aa992-20261130-1/source/tests",
+    "exitCode": 0,
+    "pgid": 40363,
+    "processExitStatusRetained": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION",
+    "groupStatus": "ABSENT_ESRCH",
+    "signals": [],
+    "cleanupErrors": [],
+    "all8WholeInputIdentitiesExact": true,
+    "inputBytes": 1814018,
+    "sourceSnapshotsWholeByteEqual": true,
+    "PythonAST": [
+      {
+        "bytes": 148062,
+        "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+        "result": "PASS_REAL_AST_PARSE",
+        "sha256": "29f5ba695d55594f8af8e36c4b67ae309af3d7f2168e2bfc6ec6ab32ab3b760c"
+      },
+      {
+        "bytes": 73198,
+        "path": "Scripts/Runtime/current_preparation_reuse.py",
+        "result": "PASS_REAL_AST_PARSE",
+        "sha256": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386"
+      },
+      {
+        "bytes": 10866,
+        "path": "tests/test_family_fixture_admission.py",
+        "result": "PASS_REAL_AST_PARSE",
+        "sha256": "22d856fd08b90f5e8f1462f74fba2629c2c95d80ee200f2f73adac8320587b1e"
+      }
+    ],
+    "locks": [
+      {
+        "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+        "status": "RELEASED_UNCHANGED",
+        "completeNineFieldMetadataExact": true
+      },
+      {
+        "path": "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+        "status": "RELEASED_UNCHANGED",
+        "completeNineFieldMetadataExact": true
+      }
+    ],
+    "limits": {
+      "childMaximumSeconds": 60,
+      "concurrentReserveBytes": 134217728,
+      "freshAdmissionBytes": 2298478592,
+      "liveFloorBytes": 2147483648,
+      "maximumBoundSentinelContentBytes": 2097152,
+      "originalOwnerFloorChanged": false,
+      "ownedAllocationCapBytes": 16777216,
+      "phaseMaximumSeconds": 120,
+      "providerControlAllowanceBytes": 4194304,
+      "stagingMaximumSeconds": 45
+    },
+    "actualFreeBytesBefore": 2795884544,
+    "actualFreeBytesAfter": 2791976960,
+    "actualMinimumCommandFreeBytes": 2792038400,
+    "ownedAllocatedBytes": 3837952,
+    "totalOwnedChargedBytes": 8032256
+  },
+  "reader": {
+    "control": {
+      "bytes": 5047,
+      "sha256": "a2f70b2c58a030eb80a94e6bc1f0125465ffdb40394e00c5d0741cecc6c55984",
+      "gitBlob": "9fb02f8812df885cae9d8d282108b6aa86ee4bfc"
+    },
+    "wholeInverse": {
+      "bytes": 2463,
+      "sha256": "847d0d7fb29b89f621165463a90747689048e0a2af3ba227552434b1922427df",
+      "gitBlob": "7319f5de140168544b60ba034469cf347aeb6885"
+    },
+    "actualDurationSeconds": 0.12,
+    "readDurationSeconds": 0.0029042919632047415,
+    "exitCode": 0,
+    "files": 7,
+    "logicalBytes": 14800,
+    "freeBytesBefore": 2779623424,
+    "freeBytesAfter": 2779623424,
+    "programWrites": 0,
+    "children": 0,
+    "networkRequests": 0,
+    "testsReplayed": 0
+  },
+  "firstAttempt": {
+    "status": "BEFORE_MKDIR_NONBLOCKING_SECOND_LOCK_REFUSAL",
+    "rootReportedProviderGitBlob": "d5a1863aace61d0bdf61e8cfe23d2d7de00bee3a",
+    "rootReportedAST": 0,
+    "rootReportedTests": 0,
+    "rootReportedChildren": 0,
+    "retainedSeparately": true,
+    "notConvertedToPass": true
+  },
+  "scope": {
+    "productionSDKTest": false,
+    "SwiftFiveAcceptance": false,
+    "HanlinHost191Replayed": false,
+    "foreground53Replayed": false,
+    "previousFourTestsReplayed": false,
+    "nativeOrAppCompilation": false,
+    "companionProduct": false,
+    "workflowOrReferenceMutationByAuthor": false
+  },
+  "integerCustody": "All original file bytes are retained unchanged. Metadata nanosecond integers were compared via lossless decimal-string parsing, not IEEE754 rounding."
+}

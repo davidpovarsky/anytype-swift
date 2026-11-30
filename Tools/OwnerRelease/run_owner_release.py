@@ -33,7 +33,8 @@ OWNER_SHA="73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
 OWNER_SIGNING_SHA="9676deff98252a367a15c0bbcb27e335889d8834ca75b657ba391df9824a5b40"
 ADMISSION_SHA="5aef29032549fb414997dc450c650887ffdbc0c807492afa72576f7754fd4486"
 APP_HELPER_SHA="b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c"
-CONTRACTS_SHA="790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734"
+CONTRACTS_SHA="73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59"
+POST_UPLOAD_SHA="589b53bbecdd75466f7ea33afffe6b7802976d832622133d9c05601cadd1902c"
 XCODE="Xcode 27.0\nBuild version 27A266a\n"
 LOCKS=("/Users/m1/caches/hanlin-two-wave-native-app.lock","/Users/m1/caches/.scaleway-cache-maintenance.lock")
 MIB=1024**2
@@ -374,7 +375,7 @@ def verify_bundle(execution,request,app,phase):
     pulse=execution.budget.pulse;root=execution.root
     identities=K.bundle_identity(app,request,pulse)
     inventory=K.code_inventory(app,request["limits"],pulse)
-    minimum=K.os_version(identities["Anytype"]["info"]["MinimumOSVersion"])
+    minimum_proof=K.binary_minimum_os_check(app,identities,inventory,pulse)
     primary={str(Path(row["executable"]).relative_to(app)):str(Path(row["path"]).relative_to(app)) for row in identities.values()}
     for rel in inventory["codeBundles"]:
         p=Path(app)/rel
@@ -389,7 +390,6 @@ def verify_bundle(execution,request,app,phase):
             primary[str(actual.relative_to(app))]=rel
     objects={}
     for rel,arches in inventory["binaries"].items():
-        require(all(a["minimumOS"]<=minimum for a in arches),"Embedded native binary requires a newer OS than the app declares")
         obj=primary.get(rel,rel)
         require(obj not in objects,"Ambiguous binary ownership")
         objects[obj]={"binary":rel,"architectures":arches}
@@ -429,7 +429,8 @@ def verify_bundle(execution,request,app,phase):
            "mainBundle":request["ownerDecision"]["bundleIDs"]["Anytype"],
            "version":request["version"],"build":request["build"],
            "targets":{t:{"bundleID":x["info"]["CFBundleIdentifier"],"executable":x["executable"]} for t,x in identities.items()},
-           "codeObjects":reports,"completeInventory":inventory,"allEmbeddedCodeVerified":True}
+           "codeObjects":reports,"completeInventory":inventory,"allEmbeddedCodeVerified":True,
+           "perTargetMinimumOS":minimum_proof}
     return write(root/(phase+"-bundle-verification.json"),proof),proof
 
 def binding(request):
@@ -440,7 +441,9 @@ def binding(request):
 
 def qualify_prior(execution,request):
     prior=K.json_ref(request["priorPhase"],execution.budget.pulse,64*MIB)
-    required="PASS_OWNER_RELEASE_LOCAL_ARCHIVE_AND_IPA" if request["phase"]=="asc-validation" else "PASS_OWNER_RELEASE_ASC_VALIDATION"
+    required=("PASS_OWNER_RELEASE_LOCAL_ARCHIVE_AND_IPA" if request["phase"]=="asc-validation" else
+              "UPLOAD_AND_STATUS_COMMANDS_EXIT0_ROOT_PROCESSING_QUALIFICATION_PENDING" if request["phase"]=="asc-internal-delivery"
+              else "PASS_OWNER_RELEASE_ASC_VALIDATION")
     require(prior["status"]==required and prior["bindingSHA256"]==binding(request)
             and prior["cleanup"]["status"]=="PASS" and prior["sourceUnchanged"] is True,
             "Original successful previous phase and identical Release binding required")
@@ -464,6 +467,61 @@ def asc_command(request,argv):
     # Only identifiers enter this fixed argv. The existing environment points the
     # original tool to its protected private key; its contents are never read.
     return ["/bin/bash","-c",'set +x; source "$HOME/.config/apple-signing/env.sh"; exec '+shlex.join(fixed)]
+
+
+def complete_internal_delivery(execution,request,receipt,prior):
+    original=Path(__file__).with_name("asc_internal_delivery.py")
+    post=module(original,POST_UPLOAD_SHA,"owner_exact_internal_delivery")
+    require(request["postUpload"]["releaseBindingSHA256"]==binding(request),"Post-upload Release binding differs")
+    # Verify the new semantic/identity gates before sourcing the existing private environment.
+    old=K.json_ref(prior["request"],execution.budget.pulse)
+    p=request["postUpload"]
+    absence=K.json_ref(old["asc"]["duplicateBuildQualification"],execution.budget.pulse)
+    legal=K.json_ref(p["exportCompliance"]["qualification"],execution.budget.pulse)
+    group=K.json_ref(p["existingInternalGroup"]["qualification"],execution.budget.pulse)
+    post.upload_facts(request,prior,old,absence,K.json_ref(p["rootQualification"],execution.budget.pulse),legal,group)
+    for row in (absence["originalAppleResponse"],legal["decisionEvidence"],group["originalAppleResponse"],
+                request["controls"]["originalASCAuth"]):
+        K.exact_ref(row,execution.budget.pulse,32*MIB)
+    raw=K.read(original,2*MIB,execution.budget.pulse)
+    require(hashlib.sha256(raw).hexdigest()==POST_UPLOAD_SHA,"Internal-delivery control changed")
+    control=write(execution.root/"asc_internal_delivery.original.py",raw)
+    receipt["internalDeliveryControl"]=control
+    target=execution.root/"asc-internal-delivery"
+    parent=write(execution.root/"post-upload.parent-admission.json",{
+      "schema":"pinkha-owner-post-upload-parent-admission-v1","status":"PASS_CURRENT_RELEASE_SOURCE_PROFILE_IPA_ADMISSION",
+      "request":receipt["request"],"priorUpload":request["priorPhase"],"ipa":prior["ipa"],"releaseBindingSHA256":binding(request),
+      "runner":receipt["controller"],"sourceAdmission":receipt["admission"],"profilePreflight":receipt["profilePreflight"],
+      "ipaVerification":receipt["ipaVerification"],"ipaExtraction":receipt["ipaExtraction"],"internalDeliveryControl":control})
+    post.parent_admission(K.json_ref(parent,execution.budget.pulse),request,receipt["request"],request["priorPhase"])
+    receipt["postUploadParentAdmission"]=parent
+    command=["/opt/homebrew/opt/python@3.12/bin/python3.12","-B",control["path"],
+             "--request",receipt["request"]["path"],"--request-sha256",receipt["request"]["sha256"],"--output",str(target),
+             "--parent-admission",parent["path"],"--parent-admission-sha256",parent["sha256"]]
+    # Same existing owner environment and auth key. No credential is printed, relocated or passed in argv.
+    argv=["/bin/bash","-c",'set +x; source "$HOME/.config/apple-signing/env.sh"; exec '+shlex.join(command)]
+    log,result=execution.run(argv,"asc-internal-delivery",request["limits"]["processingSeconds"],checked=False)
+    receipt["internalDelivery"]=K.file_ref(target/"receipt.json",64*MIB,execution.budget.pulse)
+    actual=K.json_ref(receipt["internalDelivery"],execution.budget.pulse,64*MIB)
+    require(actual["schema"]=="pinkha-owner-asc-internal-delivery-receipt-v1"
+            and actual["request"]["sha256"]==receipt["request"]["sha256"],
+            "Original internal-delivery receipt identity differs")
+    receipt["testFlightProcessingAccepted"]=actual["testFlightProcessingAccepted"]
+    receipt["internalGroupAvailabilityVerified"]=actual["internalGroupAvailabilityVerified"]
+    receipt["publicAppStoreSubmission"]=False
+    if actual["status"] in (post.SUCCESS,post.PENDING):
+        require(actual["binding"]["releaseBindingSHA256"]==binding(request),"Internal-delivery binding differs")
+    if actual["status"]==post.SUCCESS:
+        require(result["exitCode"]==0 and result["status"]=="PASS_COMMAND"
+                and actual["internalGroupAvailabilityVerified"] is True
+                and actual["publicOrExternalDeliveryPerformed"] is False,"Genuine internal delivery did not close successfully")
+        receipt["status"]=post.SUCCESS
+    elif actual["status"]==post.PENDING:
+        require(result["exitCode"]==2 and actual["internalGroupAvailabilityVerified"] is False,
+                "Pending Apple state must retain its literal non-successful outcome")
+        receipt["status"]=post.PENDING
+    else:
+        raise ValueError("Original internal-delivery phase failed; whole receipt/commands retained")
 
 def run_phase(execution,request,receipt):
     admission_ref,before=admission(execution,request);receipt["admission"]=admission_ref
@@ -514,6 +572,8 @@ def run_phase(execution,request,receipt):
     elif request["phase"]=="asc-validation":
         execution.run(asc_command(request,["--validate-app",ipa]),"asc-validate",request["limits"]["validationSeconds"])
         receipt["status"]="PASS_OWNER_RELEASE_ASC_VALIDATION"
+    elif request["phase"]=="asc-internal-delivery":
+        complete_internal_delivery(execution,request,receipt,prior)
     else:
         absent=K.json_ref(request["asc"]["duplicateBuildQualification"],execution.budget.pulse,8*MIB)
         require(absent["schema"]=="pinkha-owner-asc-build-absence-v1" and absent["status"]=="VERIFIED_ABSENT"
@@ -546,6 +606,10 @@ def main():
     require(hashlib.sha256(original).hexdigest()==args.request_sha256,"Pinned activation request differs")
     request=K.ready_request(json.loads(original))  # Refuses the shipped inactive request before output/locks/children.
     bound_native_environment(request)  # Refuse absent/different selectors before output/locks/children.
+    if request["phase"]=="asc-internal-delivery":
+        post=module(Path(__file__).with_name("asc_internal_delivery.py"),POST_UPLOAD_SHA,"owner_internal_delivery_admission")
+        post.selection(request)
+        require(request["postUpload"]["releaseBindingSHA256"]==binding(request),"Exact prior upload/source binding required")
     source=K.physical(request["source"]["root"],directory=True)
     root=Path(request["outputRoot"]);require(root.is_absolute() and not root.exists(),"Fresh exact output namespace required")
     require(root.parent.resolve(strict=True)==root.parent and root.name.startswith("pinkha-owner-release-"),"Owned output prefix required")
@@ -613,7 +677,7 @@ def main():
         original_ref=write(root/"receipt.json",receipt)
         print(json.dumps({"status":receipt["status"],"receipt":original_ref,"knownGroupsClosed":receipt["knownGroupsClosed"]}),flush=True)
     return 0 if receipt["status"] in ("PASS_OWNER_RELEASE_LOCAL_ARCHIVE_AND_IPA","PASS_OWNER_RELEASE_ASC_VALIDATION",
-        "UPLOAD_AND_STATUS_COMMANDS_EXIT0_ROOT_PROCESSING_QUALIFICATION_PENDING") else 1
+        "UPLOAD_AND_STATUS_COMMANDS_EXIT0_ROOT_PROCESSING_QUALIFICATION_PENDING","PASS_OWNER_RELEASE_INTERNAL_TESTFLIGHT") else 1
 
 if __name__=="__main__":
     raise SystemExit(main())

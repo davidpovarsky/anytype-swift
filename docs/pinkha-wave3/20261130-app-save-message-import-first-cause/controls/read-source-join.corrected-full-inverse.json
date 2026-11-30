@@ -1,0 +1,19 @@
+{
+  "schema": "whole-source-literal-inverse-v1",
+  "operations": [
+    {
+      "before": "names=(\"Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift\",\"Anytype.xcodeproj/project.pbxproj\",\"Tools/Hanlin/source.json\")",
+      "after": "names=(\"Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift\",\"Anytype.xcodeproj/project.pbxproj\")",
+      "count": 1
+    },
+    {
+      "before": "selected={name:value[\"files\"][name] for name in names}",
+      "after": "selected={name:value[\"files\"][name] for name in names}\n   require(\"Tools/Hanlin/source.json\" not in value[\"files\"],\"literal first-read absent Tools pin observation changed\")",
+      "count": 1
+    }
+  ],
+  "beforeSHA256": "5e2035005a09ce35a55e9a2b14d6afc5f1ca7397bab2bc97ed2adc4f7f216d77",
+  "afterSHA256": "74a9149251db9d0e8533cad4b47bd717b8f72f6439611ce8f585b3ff56b80d61",
+  "bothDirectionsExact": true,
+  "reason": "First actual original product snapshot did not contain Tools/Hanlin/source.json; retain that refusal and assert its observed absence separately. Both actual production file/PBX joins remain mandatory. SDK pin is separately preserved by original source contract and current SDK materialization."
+}

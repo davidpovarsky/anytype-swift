@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "WHOLE_SOURCE_AND_INVERSE_VERIFIED_RUNTIME_NOT_RUN",
+  "base": {
+    "commit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+    "tree": "de81f1ca3f00653607129fdce34175b1f85f4275"
+  },
+  "expectedDelta": "5M",
+  "fullInverse": {
+    "bytes": 58491,
+    "sha256": "42462d9dd891c3e56a65cddaa3accbbdc1c87f79eb014859dc4459266038330f",
+    "gitBlob": "422c8e8a5445fd754d08bf83d09f134735223a24"
+  },
+  "changedFunctions": {
+    "controller": {
+      "changed": [
+        "load_inputs",
+        "head_scope",
+        "restore_preparation",
+        "lifetime"
+      ],
+      "unchanged": [
+        "require",
+        "original_route",
+        "metadata",
+        "file_identity",
+        "fixed_sources",
+        "current_inputs",
+        "runtime_input_binding",
+        "prepare_current_runtime",
+        "donor_assets",
+        "preserve_generated_support",
+        "scoped_original",
+        "copy_original_file",
+        "prepare_donor_assets",
+        "fresh_current_host",
+        "reuse_packaging_regressions",
+        "reuse_host_guard_regressions",
+        "copy_sdk_comparison_originals",
+        "reuse_current_host",
+        "foreground",
+        "publish_current_native",
+        "generate_current_fixtures",
+        "prepare",
+        "lifetime_results",
+        "resolve_dependencies",
+        "paired",
+        "main"
+      ],
+      "added": []
+    },
+    "helper": {
+      "changed": [
+        "compare_census",
+        "fixture_source_selection",
+        "verify",
+        "paired_export_origin"
+      ],
+      "unchanged": [
+        "require",
+        "live",
+        "physical",
+        "stable",
+        "whole",
+        "system_compiler_metadata",
+        "require_system_compiler_metadata",
+        "system_compiler_identity",
+        "exact_merged_swift_version",
+        "checked",
+        "ref",
+        "create",
+        "dump",
+        "configuration",
+        "origin_root",
+        "original_path",
+        "original_json",
+        "extract",
+        "closed",
+        "join_prepared_source",
+        "join_current_preparation_source",
+        "join_fixture_preparation_source",
+        "four_regression_admission",
+        "retained_original",
+        "lineage_regression_admission",
+        "verify_originals",
+        "foreground_admission",
+        "load_module",
+        "host_admission",
+        "main"
+      ],
+      "added": [
+        "join_family_preparation_source"
+      ]
+    }
+  },
+  "fullSourceForwardAndReverse": {
+    "files": 5,
+    "sourceSplices": 28,
+    "typedJSONSplices": 23,
+    "status": "PASS"
+  },
+  "fixture": {
+    "before": {
+      "bytes": 21658,
+      "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+      "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+    },
+    "after": {
+      "bytes": 21870,
+      "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+      "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"
+    },
+    "wholeFiveMethodSuffix": {
+      "bytes": 9819,
+      "sha256": "7ca1dd09c56fefc45b6170974f42d9aeede2d373934a1dece3724fc6baaca84a",
+      "gitBlob": "b58101947ca02a84725ef0035a439a75e7a6a276",
+      "equal": true
+    },
+    "sourceEdits": 3,
+    "productionEdits": 0,
+    "deadlinesHandlersCleanupAssertionsUnchanged": true
+  },
+  "sourceTable": {
+    "sharedRows": 1025,
+    "unchangedSharedRows": 1024,
+    "changedSharedRows": 1,
+    "changedPath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift",
+    "outsideRows": 842,
+    "outsideRowsByteEquivalent": true,
+    "currentFull1025EqualityClaimed": false,
+    "selectedSourceBytes": 59965859
+  },
+  "ancestry": {
+    "operands": 30,
+    "exactOperands": [
+      "HEAD",
+      "HEAD^{tree}",
+      "HEAD^1",
+      "HEAD^1^{tree}",
+      "HEAD^1^1",
+      "HEAD^1^1^{tree}",
+      "HEAD^1^1^1",
+      "HEAD^1^1^1^{tree}",
+      "HEAD^1^1^1^1",
+      "HEAD^1^1^1^1^{tree}",
+      "HEAD^1^1^1^1^1",
+      "HEAD^1^1^1^1^1^{tree}",
+      "HEAD^1^1^1^1^1^1",
+      "HEAD^1^1^1^1^1^1^{tree}",
+      "HEAD^1^1^1^1^1^1^1",
+      "HEAD^1^1^1^1^1^1^1^{tree}",
+      "HEAD^1^1^1^1^1^1^1^1",
+      "HEAD^1^1^1^1^1^1^1^1^{tree}",
+      "HEAD^1^1^1^1^1^1^1^1^1",
+      "HEAD^1^1^1^1^1^1^1^1^1^{tree}",
+      "HEAD^1^1^1^1^1^1^1^1^1^1",
+      "HEAD^1^1^1^1^1^1^1^1^1^1^{tree}",
+      "HEAD^1^1^1^1^1^1^1^1^1^1^1",
+      "HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+      "HEAD^1^1^1^1^1^1^1^1^1^1^2",
+      "HEAD^1^1^1^1^1^1^1^1^1^1^2^{tree}",
+      "HEAD^1^1^1^1^1^1^1^1^1^1^1^1",
+      "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}",
+      "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1",
+      "HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2"
+    ],
+    "existingImmediateDiffRetargetedTo": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+    "headScopeOwnedCalls": 6,
+    "oldHeadScopeOwnedCalls": 6,
+    "genericAncestryBypass": false,
+    "maximumParentDepth": 13,
+    "selectedCheckoutDepth": 14,
+    "otherCheckoutDepth": 5,
+    "checkoutCorrection": {
+      "beforeWorkflow": {
+        "bytes": 83416,
+        "sha256": "f8679d398226c2d9d69a853aaa0ef2bc1a019059195135a7cdfaaece176a636c",
+        "gitBlob": "88be9760d24c722cc5acc3e70dd514f948da0e19"
+      },
+      "afterWorkflow": {
+        "bytes": 83416,
+        "sha256": "b18409a84de47df13a56598e6a440c9066ebb36b24cb594e5730baf1ba36103d",
+        "gitBlob": "0d6e029505e4ae046e330ecb40512cc9f1719555"
+      },
+      "change": "Only sdk-mini-composition fetch-depth changes 13 to 14; all other selected workflow bytes and the unrelated depth 5 remain exact.",
+      "reason": "The exact 30 ancestry operands reach parent depth 13; depth 14 retains HEAD plus all 13 required predecessor levels."
+    }
+  },
+  "preservation": {
+    "phaseCaps": {
+      "restore": 59,
+      "lifetime": 4,
+      "paired": 5
+    },
+    "expectedRestoreSameTenSignedRoots": 54,
+    "perOwnerCap": 80,
+    "originalNativeInputsAndDonorsUnchanged": true,
+    "hostInputTableAndReuseUnchanged": true,
+    "originalFourTestDefinitionsExact": [
+      "require",
+      "stable",
+      "live",
+      "system_compiler_metadata",
+      "require_system_compiler_metadata",
+      "system_compiler_identity",
+      "exact_merged_swift_version",
+      "join_prepared_source",
+      "join_current_preparation_source"
+    ],
+    "oldCompilerAndFixtureProvenanceUnchanged": true,
+    "packageManifestAndSixPinsUnchanged": true,
+    "fiveFiltersUnchanged": true,
+    "specOriginalBytes": 1453135,
+    "specNewBytes": 1473281,
+    "unchangedSpecCap": 4194304,
+    "newBudgetRequired": false
+  },
+  "actualPreviousFailure": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "runID": "46347532831",
+    "runAttempt": "1",
+    "jobID": 141613252644,
+    "sourceCommit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+    "sourceTree": "de81f1ca3f00653607129fdce34175b1f85f4275",
+    "immediateParent": "63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5",
+    "overall": "FAIL",
+    "restore": "PASS_CURRENT_PREPARATION_REUSE",
+    "lifetime": "FAIL",
+    "paired": "NOT_RUN",
+    "outcomes": {
+      "restoreCommands": 54,
+      "restoreAllKnownGroupsClosed": true,
+      "lifetimeCommands": 3,
+      "lifetimeAllKnownGroupsClosed": true,
+      "resolveExitCode": 0,
+      "swiftTestExitCode": 1,
+      "buildSeconds": 217.67,
+      "methodsStarted": 5,
+      "methodsPassed": 1,
+      "methodsFailed": 4,
+      "issues": 7,
+      "passedMethod": "scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects",
+      "failedMethods": [
+        "scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds",
+        "scriptWidgetCallerDeadlineCancelsRealTransport",
+        "scriptWidgetTaskCancellationStopsTransportWithoutCommittingStorage",
+        "scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop"
+      ],
+      "terminalSummary": "✘ Test run with 5 tests in 1 suite failed after 14.447 seconds with 7 issues.",
+      "fixtureTCPStartupPassed": true,
+      "companionBuilt": false,
+      "queuedPassReusedForSuccessor": false,
+      "necessaryCurrentMethods": 5,
+      "currentFiveRuntimeAcceptance": "NOT_RUN",
+      "acceptedEarlier17Plus1Replayed": false,
+      "acceptedHost191Replayed": false,
+      "acceptedForeground53Replayed": false
+    },
+    "originals": {
+      "restoreReceipt": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "bytes": 274010,
+        "sha256": "6346e15e67778059ca8080ac616f5556fa70e9dc26cf91f67b0ecf4f756f5cbd",
+        "gitBlob": "9f23b7ba5ab03cda270fb60e1a1bbea8ead00866",
+        "member": "app-split-evidence/composition-restore.receipt.json"
+      },
+      "lifetimeReceipt": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "bytes": 67740,
+        "sha256": "e14eb7b46a767e4fa764b6e21b8eb230cd426dba5c4cd6f758ad05b9cf958c4a",
+        "gitBlob": "9592f28e70a7005bac781c53f4bd4804194aa4dc",
+        "member": "app-split-evidence/composition-lifetime.receipt.json"
+      },
+      "lifetimeLog": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "bytes": 38461,
+        "sha256": "3b86419d0d30ae0ddd5fa834a224d8bc15f2af84c6b3899307dbee9f45d01c85",
+        "gitBlob": "8bc7c775a1b997f9edc09648a8d245179a577f14",
+        "member": "app-split-evidence/composition-lifetime-original-current-lifetime-five.log"
+      },
+      "resolveLog": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "bytes": 5078,
+        "sha256": "d95861f77514b5ad97e999e3427257c96ab996ec256bd857ecd8406349782065",
+        "gitBlob": "984fe607720e77527bf09d8334db664eae379281",
+        "member": "app-split-evidence/composition-lifetime-original-current-lifetime-package-resolution.log"
+      }
+    }
+  },
+  "diagnosis": {
+    "classification": "SOURCE_INFERRED_FIXTURE_FAMILY_ADMISSION_MISMATCH",
+    "actualUnderlyingFailurePayloadPrinted": false,
+    "compiledProgramFamilies": [
+      "systemLarge"
+    ],
+    "originalSnapshotDefaultFamily": "systemMedium",
+    "originalPrepareFamily": "systemMedium",
+    "boundary": "loadProgram rejects a snapshot family absent from program.families before JavaScript execution; prepare returns its failure result.",
+    "unchangedOriginalDefinitions": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+        "mode": "100644",
+        "bytes": 32842,
+        "gitBlob": "148e1e5f3572f8e3aa48815dc090a0c5a6666846"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+        "mode": "100644",
+        "bytes": 31677,
+        "gitBlob": "56a1e10a0fcad9a6f35b16736946e1f0db36dc76"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+        "mode": "100644",
+        "bytes": 12895,
+        "gitBlob": "db6def1d46b215977cfa0b7a6582b0beeaf371e5"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+        "mode": "100644",
+        "bytes": 27185,
+        "gitBlob": "58817a0f20c9ddf023309ca9c3e77c102f0aa63e"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js",
+        "mode": "100644",
+        "bytes": 11782,
+        "gitBlob": "75d2d98dc381d07a37a6a83e13c3214b64813c9e"
+      }
+    ],
+    "correction": "Set systemLarge explicitly in both snapshot and prepare; require the snapshot family in the actual compiled program before publication.",
+    "productionChanged": false,
+    "methodBodiesChanged": false,
+    "handlersChanged": false,
+    "deadlinesChanged": false,
+    "cleanupChanged": false
+  },
+  "currentVerification": {
+    "V8WholeInverse": "PASS",
+    "PythonAST": "NOT_RUN",
+    "newOfflinePredicate": "NOT_RUN",
+    "SwiftFive": "NOT_RUN",
+    "pairedThree": "NOT_RUN",
+    "companionProduct": "NOT_BUILT"
+  },
+  "constraints": {
+    "referenceMutation": false,
+    "workflowDispatch": false,
+    "additionalArtifactDownloads": 0,
+    "productionSourceChanges": 0,
+    "originalAa992QueuedPassReused": false
+  },
+  "newPredicate": {
+    "harness": {
+      "bytes": 10866,
+      "sha256": "22d856fd08b90f5e8f1462f74fba2629c2c95d80ee200f2f73adac8320587b1e",
+      "gitBlob": "25ca0f83104f224fc113f3f9b51464c6ec17e466"
+    },
+    "inputManifest": {
+      "bytes": 1739,
+      "sha256": "76b88f2f4dc9e84fb48e6b99b37b77d46f0ddaf5f02f7f02079296eeb377137a",
+      "gitBlob": "f0f225568f125823e97b6c907ebef7efbd4ec8d0"
+    },
+    "plan": {
+      "bytes": 7248,
+      "sha256": "0eb00dd3f9df6c189d1719d7a84806ee5e43faf0eb4222cd7ddb442faded7dc6",
+      "gitBlob": "f90ca1c440ffafab78942ca81c802a7a554483fc"
+    },
+    "wrapperHandoff": {
+      "bytes": 4464,
+      "sha256": "f52ee95d2f2aa0bfa184e57aa6855a5d801f44cd4531c0d905234cc8483a5159",
+      "gitBlob": "eb1c49065aaec6e962756b112bf6036be71b17d5"
+    },
+    "methodCount": 1,
+    "status": "NOT_RUN"
+  },
+  "supersededSourceOnlyMetadata": {
+    "qualification": {
+      "bytes": 11233,
+      "sha256": "38229df2f656fd7df59e4010dc629a8f613eab602c83fdec224aa2a58b6df63f",
+      "gitBlob": "e1fe5906a8e7ab0db7d57a4d4ecb45954e996192"
+    },
+    "index": {
+      "bytes": 7267,
+      "sha256": "758010fc463eab8be43f483c45b4b7f2e68eed000f800f35ca3811241d36e8a6",
+      "gitBlob": "50fac7e745f9c40f78c9ae75e596c60e226c85ad"
+    },
+    "handoff": {
+      "bytes": 8307,
+      "sha256": "c4a2403213a4ca70509f966b22a606a908364a1f7359c416ce4b96b5d8172e24",
+      "gitBlob": "fd70b4e5cf2777831c87c239f3f14f66861e1416"
+    },
+    "reason": "The root review found that checkout depth 13 could not reach the deepest declared ancestor. Earlier source packets remain immutable diagnostics."
+  }
+}

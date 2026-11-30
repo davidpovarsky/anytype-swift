@@ -205,7 +205,8 @@ class ReleaseBoundaryTests(unittest.TestCase):
             settings={"CONFIGURATION":"Release-MiniAppsOwner","PRODUCT_BUNDLE_IDENTIFIER":q["ownerDecision"]["bundleIDs"][target],
              "DEVELOPMENT_TEAM":K.TEAM,"CODE_SIGN_STYLE":"Manual","MARKETING_VERSION":q["version"],"CURRENT_PROJECT_VERSION":q["build"],
              "PROVISIONING_PROFILE_SPECIFIER":q["profiles"][target]["uuid"],"CODE_SIGN_IDENTITY":K.CERTIFICATE,
-             "SDK_NAME":"iphoneos27.0","CODE_SIGN_ENTITLEMENTS":K.SOURCE_ENTITLEMENTS.get(target,""),
+             "SDK_NAME":"iphoneos27.0","IPHONEOS_DEPLOYMENT_TARGET":K.DEPLOYMENT_TARGETS[target],
+             "CODE_SIGN_ENTITLEMENTS":K.SOURCE_ENTITLEMENTS.get(target,""),
              "SWIFT_ACTIVE_COMPILATION_CONDITIONS":"RELEASE_ANYTYPE "+" ".join(K.PINKHA_FLAGS),"TARGETED_DEVICE_FAMILY":"1,2"}
             rows.append({"target":target,"buildSettings":settings})
         log=b"Read-only Xcode settings fixture\n"+json.dumps(rows).encode()+b"\n"
@@ -214,6 +215,9 @@ class ReleaseBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"omitted original"): K.build_settings_check(bad,q)
         bad=copy.deepcopy(rows);bad[-1]["buildSettings"]["PROVISIONING_PROFILE_SPECIFIER"]=""
         with self.assertRaisesRegex(ValueError,"explicit UUID"): K.build_settings_check(bad,q)
+        for target_index in range(len(rows)):
+            bad=copy.deepcopy(rows);bad[target_index]["buildSettings"]["IPHONEOS_DEPLOYMENT_TARGET"]="99.0"
+            with self.assertRaisesRegex(ValueError,"target settings differ"): K.build_settings_check(bad,q)
 
     def test_release_entitlement_copy_changes_only_aps(self):
         q=fixture_request();owner=q["ownerDecision"]

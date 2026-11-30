@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_WHOLE_FORWARD_INVERSE_PASS",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "aa992d9685af97c45ab15891eed3f6ea3d17293a",
+  "baseTree": "de81f1ca3f00653607129fdce34175b1f85f4275",
+  "expectedDelta": "5M; exact paths below; no addition or deletion",
+  "sourceSplices": 28,
+  "typedJSONSplices": 23,
+  "files": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "role": "controller",
+      "mode": "100644",
+      "before": {
+        "bytes": 146797,
+        "sha256": "42f1ebe478f48618c794deadf77ff32f5936d56a41a086745bbea5fd89ed7856",
+        "gitBlob": "40075c5f34dd1b5a08d35883eff8d9c528667758"
+      },
+      "after": {
+        "bytes": 148062,
+        "sha256": "29f5ba695d55594f8af8e36c4b67ae309af3d7f2168e2bfc6ec6ab32ab3b760c",
+        "gitBlob": "345c88dbbe52d5655d9f165c34b5ab458b956b4d"
+      },
+      "operationFormat": "sequential-utf8-byte-splices",
+      "operations": [
+        {
+          "label": "named-aa992-predecessor",
+          "byteOffset": 1875,
+          "before": "FAILED_FIXTURE_STARTUP_TREE = \"b75653d21286bcaa4c854927894b1fc69945f0c7\"\n",
+          "after": "FAILED_FIXTURE_STARTUP_TREE = \"b75653d21286bcaa4c854927894b1fc69945f0c7\"\nFAILED_FIXTURE_FAMILY = \"aa992d9685af97c45ab15891eed3f6ea3d17293a\"\nFAILED_FIXTURE_FAMILY_TREE = \"de81f1ca3f00653607129fdce34175b1f85f4275\"\n"
+        },
+        {
+          "label": "load-exact-family-source",
+          "byteOffset": 11705,
+          "before": "            and value[\"failedFixtureStartupCommit\"] == FAILED_FIXTURE_STARTUP\n",
+          "after": "            and value[\"failedFixtureFamilyCommit\"] == FAILED_FIXTURE_FAMILY\n            and value[\"failedFixtureFamilyTree\"] == FAILED_FIXTURE_FAMILY_TREE\n            and value[\"preparationEvidenceReuse\"][\"fixtureFamilyCorrection\"][\"source\"][\"commit\"] == FAILED_FIXTURE_FAMILY\n            and value[\"preparationEvidenceReuse\"][\"fixtureFamilyCorrection\"][\"source\"][\"tree\"] == FAILED_FIXTURE_FAMILY_TREE\n            and value[\"failedFixtureStartupCommit\"] == FAILED_FIXTURE_STARTUP\n"
+        },
+        {
+          "label": "same-rev-parse-current-and-fourteen-exact-ancestor-operands",
+          "byteOffset": 19971,
+          "before": "    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\",\n                            \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\",\n                            \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^2\", \"HEAD^1^1^1^1^1^1^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^2\"],\n",
+          "after": "    identities = owner.run([\"git\", \"rev-parse\", \"HEAD\", \"HEAD^{tree}\",\n                            \"HEAD^1\", \"HEAD^1^{tree}\",\n                            \"HEAD^1^1\", \"HEAD^1^1^{tree}\",\n                            \"HEAD^1^1^1\", \"HEAD^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1\", \"HEAD^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1\", \"HEAD^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^2\", \"HEAD^1^1^1^1^1^1^1^1^1^1^2^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^{tree}\",\n                            \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^1\", \"HEAD^1^1^1^1^1^1^1^1^1^1^1^1^2\"],\n"
+        },
+        {
+          "label": "separate-aa992-parent-from-retained-ancestors",
+          "byteOffset": 21247,
+          "before": "    require(len(identities) == 28, \"The current child and all thirteen original ancestor operands are required\")\n    current_head, identities = identities[:2], identities[2:]\n",
+          "after": "    require(len(identities) == 30, \"The current child and all fourteen exact ancestor operands are required\")\n    current_head, family_parent, identities = identities[:2], identities[2:4], identities[4:]\n"
+        },
+        {
+          "label": "exact-aa992-head-parent",
+          "byteOffset": 21451,
+          "before": "    require(current_head[0] == os.environ[\"GITHUB_SHA\"]\n            and identities[:2] == [FAILED_FIXTURE_STARTUP, FAILED_FIXTURE_STARTUP_TREE]\n",
+          "after": "    require(current_head[0] == os.environ[\"GITHUB_SHA\"]\n            and family_parent == [FAILED_FIXTURE_FAMILY, FAILED_FIXTURE_FAMILY_TREE]\n            and identities[:2] == [FAILED_FIXTURE_STARTUP, FAILED_FIXTURE_STARTUP_TREE]\n"
+        },
+        {
+          "label": "explicit-ancestor-refusal",
+          "byteOffset": 22608,
+          "before": "            \"Exact b77/5fa/e77/956/2ae and every original route/source generation required\")",
+          "after": "            \"Exact aa992/63bc/b77/5fa/e77/956/2ae and every original route/source generation required\")"
+        },
+        {
+          "label": "reuse-existing-direct-child-diff-command",
+          "byteOffset": 25148,
+          "before": "                               FAILED_FIXTURE_STARTUP, current_head[0]],\n                              \"composition-exact-no-dns-fixture-child\", 30)",
+          "after": "                               FAILED_FIXTURE_FAMILY, current_head[0]],\n                              \"composition-exact-family-fixture-child\", 30)"
+        },
+        {
+          "label": "exact-five-path-family-child-refusal",
+          "byteOffset": 25701,
+          "before": "            \"The direct 63bc child may contain only the exact five reviewed fixture/control modifications\")",
+          "after": "            \"The direct aa992 child may contain only the exact five reviewed fixture/control modifications\")"
+        },
+        {
+          "label": "preserve-aa992-and-all-earlier-source-records",
+          "byteOffset": 27242,
+          "before": "    return {**fixture_previous, \"commit\": current_head[0], \"tree\": current_head[1],\n            \"parent\": identities[0], \"fixturePredecessor\": fixture_previous}\n",
+          "after": "    family_previous = {**fixture_previous, \"commit\": family_parent[0], \"tree\": family_parent[1],\n                       \"parent\": identities[0], \"fixturePredecessor\": fixture_previous}\n    return {**family_previous, \"commit\": current_head[0], \"tree\": current_head[1],\n            \"parent\": family_parent[0], \"familyPredecessor\": family_previous}\n"
+        },
+        {
+          "label": "restore-new-strict-family-join",
+          "byteOffset": 114276,
+          "before": "helper.join_fixture_preparation_source(identity, prior[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])",
+          "after": "helper.join_family_preparation_source(identity, prior[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])"
+        },
+        {
+          "label": "lifetime-current-aa992-child-and-original-lineage",
+          "byteOffset": 130280,
+          "before": "            and prepared[\"source\"][\"parent\"] == value[\"failedFixtureStartupCommit\"]\n",
+          "after": "            and prepared[\"source\"][\"parent\"] == value[\"failedFixtureFamilyCommit\"]\n            and prepared[\"source\"][\"familyPredecessor\"][\"commit\"] == value[\"failedFixtureFamilyCommit\"]\n            and prepared[\"source\"][\"familyPredecessor\"][\"tree\"] == value[\"failedFixtureFamilyTree\"]\n            and prepared[\"source\"][\"familyPredecessor\"][\"parent\"] == value[\"failedFixtureStartupCommit\"]\n"
+        }
+      ],
+      "wholeForwardAndInverse": "PASS"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "role": "helper",
+      "mode": "100644",
+      "before": {
+        "bytes": 71114,
+        "sha256": "2cc42080f091c2948786ee3b393a4982b9567f03840be158183e65e26843e482",
+        "gitBlob": "38bccc16929a77be918edf8853807f34e0d3a530"
+      },
+      "after": {
+        "bytes": 73198,
+        "sha256": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386",
+        "gitBlob": "b2dae74212c8e0e6d5970afee166dcf1b920edcb"
+      },
+      "operationFormat": "sequential-utf8-byte-splices",
+      "operations": [
+        {
+          "label": "compare-exact-original-to-selected-family-fixture",
+          "byteOffset": 17757,
+          "before": "    fixture = cfg[\"fixtureStartupCorrection\"][\"fixture\"]\n    require(fixture[\"path\"] not in allowed",
+          "after": "    fixture = {**cfg[\"fixtureStartupCorrection\"][\"fixture\"],\n               \"after\": cfg[\"fixtureFamilyCorrection\"][\"fixture\"][\"after\"]}\n    require(fixture[\"path\"] not in allowed"
+        },
+        {
+          "label": "explicit-census-refusal",
+          "byteOffset": 18426,
+          "before": "            \"Only the exact whole no-DNS fixture replacement is permitted\")",
+          "after": "            \"Only the exact whole family-corrected fixture replacement is permitted\")"
+        },
+        {
+          "label": "admit-exact-no-dns-to-family-fixture-chain",
+          "byteOffset": 21626,
+          "before": "    rows = value[\"sharedSourceRows\"]\n    names = [row[\"path\"] for row in rows]\n",
+          "after": "    family = value[\"preparationEvidenceReuse\"][\"fixtureFamilyCorrection\"][\"fixture\"]\n    require(family == {\"path\": fixture[\"path\"], \"mode\": fixture[\"mode\"],\n                \"before\": fixture[\"after\"],\n                \"after\": {\"bytes\": 21870,\n                    \"sha256\": \"8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c\",\n                    \"gitBlob\": \"7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06\"},\n                \"compiledFamily\": \"systemLarge\"},\n            \"Only the exact compiled-family fixture successor is allowed\")\n    rows = value[\"sharedSourceRows\"]\n    names = [row[\"path\"] for row in rows]\n"
+        },
+        {
+          "label": "selected-shared-row-family-afterimage",
+          "byteOffset": 22670,
+          "before": "            and rows[index] == {**before, **fixture[\"after\"]},",
+          "after": "            and rows[index] == {**before, **family[\"after\"]},"
+        },
+        {
+          "label": "explicit-shared-row-two-generation-result",
+          "byteOffset": 23613,
+          "before": "        \"after\": {**fixture[\"after\"], \"mode\": fixture[\"mode\"]},\n        \"originalSharedRows\": pin,",
+          "after": "        \"after\": {**family[\"after\"], \"mode\": fixture[\"mode\"]},\n        \"previousSelected\": {**fixture[\"after\"], \"mode\": fixture[\"mode\"]},\n        \"compiledFamily\": family[\"compiledFamily\"],\n        \"originalSharedRows\": pin,"
+        },
+        {
+          "label": "strict-family-child-layer-preserving-old-join",
+          "byteOffset": 25186,
+          "before": "def four_regression_admission(value, *, write):",
+          "after": "def join_family_preparation_source(current, historical, value, head):\n    \"\"\"Keep aa992's one-pass/four-fail fixture run separate from its current child.\"\"\"\n    cfg = value[\"preparationEvidenceReuse\"][\"fixtureFamilyCorrection\"]\n    previous = current[\"familyPredecessor\"]\n    require(previous == cfg[\"source\"]\n            and previous[\"commit\"] == value[\"failedFixtureFamilyCommit\"] ==\n                \"aa992d9685af97c45ab15891eed3f6ea3d17293a\"\n            and previous[\"tree\"] == value[\"failedFixtureFamilyTree\"] ==\n                \"de81f1ca3f00653607129fdce34175b1f85f4275\",\n            \"The exact failed aa992 family-fixture predecessor is required\")\n    join_fixture_preparation_source(previous, historical, value, previous[\"commit\"])\n    require(set(current) == set(previous) | {\"familyPredecessor\"}\n            and current[\"commit\"] == head and current[\"commit\"] != previous[\"commit\"]\n            and re.fullmatch(r\"[0-9a-f]{40}\", current[\"tree\"])\n            and current[\"parent\"] == previous[\"commit\"],\n            \"Current preparation must be the explicit direct child of aa992\")\n    for key in set(previous) - {\"commit\", \"tree\", \"parent\"}:\n        require(current[key] == previous[key], \"A family continuation baseline changed: \" + key)\n\n\ndef four_regression_admission(value, *, write):"
+        },
+        {
+          "label": "verify-current-family-lineage",
+          "byteOffset": 56471,
+          "before": "    join_fixture_preparation_source(context[\"source\"], prepared[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])",
+          "after": "    join_family_preparation_source(context[\"source\"], prepared[\"prepared\"][\"source\"], value, os.environ[\"GITHUB_SHA\"])"
+        },
+        {
+          "label": "paired-exact-aa992-parent",
+          "byteOffset": 60025,
+          "before": "            and source[\"parent\"] == value[\"failedFixtureStartupCommit\"]",
+          "after": "            and source[\"parent\"] == value[\"failedFixtureFamilyCommit\"]"
+        },
+        {
+          "label": "paired-current-family-lineage",
+          "byteOffset": 60376,
+          "before": "    join_fixture_preparation_source(source, cfg[\"source\"], value, os.environ[\"GITHUB_SHA\"])",
+          "after": "    join_family_preparation_source(source, cfg[\"source\"], value, os.environ[\"GITHUB_SHA\"])"
+        },
+        {
+          "label": "paired-original-1024-plus-selected-family-fixture",
+          "byteOffset": 63082,
+          "before": "    fixture = cfg[\"fixtureStartupCorrection\"][\"fixture\"]\n    require(imported[\"fileSHA256\"][fixture[\"path\"]] == fixture[\"before\"][\"sha256\"],",
+          "after": "    fixture = {**cfg[\"fixtureStartupCorrection\"][\"fixture\"],\n               \"after\": cfg[\"fixtureFamilyCorrection\"][\"fixture\"][\"after\"]}\n    require(imported[\"fileSHA256\"][fixture[\"path\"]] == fixture[\"before\"][\"sha256\"],"
+        }
+      ],
+      "wholeForwardAndInverse": "PASS"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "role": "workflow",
+      "mode": "100644",
+      "before": {
+        "bytes": 83285,
+        "sha256": "45339e8d1595d6aa0236cf17d1aa72358dd19c30e7c8acc3bbaa1204a078910e",
+        "gitBlob": "6af22d4065028ac22ec780167b558a481ca6dca0"
+      },
+      "after": {
+        "bytes": 83416,
+        "sha256": "b18409a84de47df13a56598e6a440c9066ebb36b24cb594e5730baf1ba36103d",
+        "gitBlob": "0d6e029505e4ae046e330ecb40512cc9f1719555"
+      },
+      "operationFormat": "sequential-utf8-byte-splices",
+      "operations": [
+        {
+          "label": "honest-current-five-stage",
+          "byteOffset": 71065,
+          "before": "Resolve the exact focused package and retest five methods with the corrected local fixture",
+          "after": "Resolve the exact focused package and retest five methods with the compiled family fixture"
+        },
+        {
+          "label": "truthful-history-and-necessary-five-retest",
+          "byteOffset": 79625,
+          "before": "Read composition-lifetime.receipt.json and its complete original Swift log. Original63bc five fixture-startup failures remain literal; all five methods must execute with the one exact no-DNS fixture change. Accepted earlier17+1 is not replayed.",
+          "after": "Read composition-lifetime.receipt.json and its complete original Swift log. Original63bc five startup failures and aa992 one pass/four failures/seven issues remain literal. All five methods must execute with the exact systemLarge fixture; the old queued-cancellation pass is not current credit. Accepted earlier17+1 is not replayed."
+        },
+        {
+          "label": "explicit-companion-sdk-comparison",
+          "byteOffset": 81078,
+          "before": "original source/archive/signature validators, full1025 SDK source join and fresh runtime admission.",
+          "after": "original source/archive/signature validators, exact1024 unchanged SDK rows plus one family-corrected test fixture and fresh runtime admission."
+        },
+        {
+          "label": "exact-current-ancestry-requires-checkout-depth-fourteen",
+          "byteOffset": 65706,
+          "before": "        run: echo \"COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)\" >> \"$GITHUB_ENV\"\n      - uses: actions/checkout@v7.0.1\n        with:\n          fetch-depth: 13",
+          "after": "        run: echo \"COMPOSITION_ROUTE_STARTED_UNIX=$(date +%s)\" >> \"$GITHUB_ENV\"\n      - uses: actions/checkout@v7.0.1\n        with:\n          fetch-depth: 14"
+        }
+      ],
+      "wholeForwardAndInverse": "PASS"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift",
+      "role": "fixture",
+      "mode": "100644",
+      "before": {
+        "bytes": 21658,
+        "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+        "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+      },
+      "after": {
+        "bytes": 21870,
+        "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+        "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"
+      },
+      "operationFormat": "sequential-utf8-byte-splices",
+      "operations": [
+        {
+          "label": "explicit snapshot family matching genuine compiler",
+          "byteOffset": 10781,
+          "before": "let widget = HanlinScriptWidgetSnapshot(identity: identity, displayName: \"Cancellation\",",
+          "after": "let widget = HanlinScriptWidgetSnapshot(identity: identity, displayName: \"Cancellation\", family: \"systemLarge\","
+        },
+        {
+          "label": "real compiled-program/snapshot family admission before publication",
+          "byteOffset": 11105,
+          "before": "        try store.publishWidgetTemplates([widget], intentEntities: [], translationApps: [], installedPackageIDs: [identity.installedPackageID])",
+          "after": "        guard program.families.contains(widget.family) else {\n            throw HanlinScriptWidgetError(\"The lifetime fixture snapshot family does not match its compiled program\")\n        }\n        try store.publishWidgetTemplates([widget], intentEntities: [], translationApps: [], installedPackageIDs: [identity.installedPackageID])"
+        },
+        {
+          "label": "explicit original prepare family",
+          "byteOffset": 11810,
+          "before": "                family: \"systemMedium\", executionControl: control)",
+          "after": "                family: \"systemLarge\", executionControl: control)"
+        }
+      ],
+      "wholeForwardAndInverse": "PASS"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "role": "spec",
+      "mode": "100644",
+      "before": {
+        "bytes": 1453135,
+        "sha256": "b715298d312bf439ace26b93cf6e8f0f620b9301ace255e1f2dd314fa993f36b",
+        "gitBlob": "20725a0fc4b02a1e8978ce3f8499cda2a47e0a08"
+      },
+      "after": {
+        "bytes": 1473281,
+        "sha256": "b1dc5236ad9c81bb522ab889a462c58beb2fac57487b97cf7c342a1dbbc8c6e9",
+        "gitBlob": "b6d1d210b265cd4e300e2898a0958928b5a97346"
+      },
+      "operationFormat": "sequential-utf8-byte-splices-with-typed-json-paths",
+      "operations": [
+        {
+          "label": "inactive-until-root-review",
+          "path": [
+            "ready"
+          ],
+          "kind": "replace",
+          "byteOffset": 35,
+          "before": "true",
+          "after": "false"
+        },
+        {
+          "label": "current-scope-and-truthful-retest",
+          "path": [
+            "readinessMeaning"
+          ],
+          "kind": "replace",
+          "byteOffset": 64,
+          "before": "\"Root-reviewable exact 63bc child: one no-DNS loopback test-fixture replacement plus four route controls. Original54 restoration and four method passes retain their literal origins; genuine current physical prerequisites and five-method retest/paired3/companion remain required. Exactly1024 shared rows remain unchanged; the fixture difference and genuine focused lock are explicit.\"",
+          "after": "\"Root-reviewable exact aa992 child: only the lifetime fixture selects its genuine compiled systemLarge family; four route controls bind that one test-only change. Original aa992 restoration54 and one-pass/four-fail/seven-issue lifetime result remain literal. All five methods must execute again, followed by the genuine producer/paired3/companion phases. Exactly1024 shared rows stay unchanged; the one fixture and genuine focused lock remain explicit.\""
+        },
+        {
+          "label": "selected-only-family-fixture-row",
+          "path": [
+            "sharedSourceRows",
+            545
+          ],
+          "kind": "replace",
+          "byteOffset": 127688,
+          "before": "{\n      \"path\": \"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift\",\n      \"bytes\": 21658,\n      \"gitBlob\": \"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\",\n      \"mode\": \"100644\",\n      \"sourceDecision\": \"PR23_ROOT_SELECTED:KEEP_CURRENT_WHOLE\",\n      \"sha256\": \"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\"\n    }",
+          "after": "{\n      \"path\": \"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift\",\n      \"bytes\": 21870,\n      \"gitBlob\": \"7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06\",\n      \"mode\": \"100644\",\n      \"sourceDecision\": \"PR23_ROOT_SELECTED:KEEP_CURRENT_WHOLE\",\n      \"sha256\": \"8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c\"\n    }"
+        },
+        {
+          "label": "selected-source-byte-total",
+          "path": [
+            "wholeSourceBytes"
+          ],
+          "kind": "replace",
+          "byteOffset": 476604,
+          "before": "59965647",
+          "after": "59965859"
+        },
+        {
+          "label": "current-whole-helper-fingerprint",
+          "path": [
+            "fixedSources",
+            "Scripts/Runtime/current_preparation_reuse.py"
+          ],
+          "kind": "replace",
+          "byteOffset": 482061,
+          "before": "{\n      \"bytes\": 71114,\n      \"sha256\": \"2cc42080f091c2948786ee3b393a4982b9567f03840be158183e65e26843e482\"\n    }",
+          "after": "{\n      \"bytes\": 73198,\n      \"sha256\": \"b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386\"\n    }"
+        },
+        {
+          "label": "current-five-source-afterimage",
+          "path": [
+            "lifetimePackage",
+            "testSource",
+            "after"
+          ],
+          "kind": "replace",
+          "byteOffset": 559980,
+          "before": "{\n        \"bytes\": 21658,\n        \"sha256\": \"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\n        \"gitBlob\": \"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"\n      }",
+          "after": "{\n        \"bytes\": 21870,\n        \"sha256\": \"8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c\",\n        \"gitBlob\": \"7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06\"\n      }"
+        },
+        {
+          "label": "literal-aa992-fixture-beforeimage",
+          "path": [
+            "lifetimePackage",
+            "testSource",
+            "previousSelected"
+          ],
+          "kind": "replace",
+          "byteOffset": 560189,
+          "before": "{\n        \"bytes\": 21405,\n        \"sha256\": \"a0ca823c19d3a748e7b49b6ab4970f3a00857e061897aba4d0a2332c5d58096b\",\n        \"gitBlob\": \"452f09f4218ca93ac9ae171ff63a94fb7506f56b\"\n      }",
+          "after": "{\n        \"bytes\": 21658,\n        \"sha256\": \"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\n        \"gitBlob\": \"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"\n      }"
+        },
+        {
+          "label": "honest-current-lifetime-source-state",
+          "path": [
+            "lifetimePackage",
+            "sourceStatus"
+          ],
+          "kind": "replace",
+          "byteOffset": 562340,
+          "before": "\"EXACT_NO_DNS_FIXTURE_SOURCE_CORRECTION_ACTUAL_FIVE_RETEST_PENDING\"",
+          "after": "\"EXACT_COMPILED_FAMILY_FIXTURE_CORRECTION_ACTUAL_FIVE_RETEST_PENDING\""
+        },
+        {
+          "label": "lifetime-family-correction-reference",
+          "path": [
+            "lifetimePackage",
+            "fixtureFamilyCorrection"
+          ],
+          "kind": "add",
+          "byteOffset": 566936,
+          "before": "",
+          "after": ",\n    \"fixtureFamilyCorrection\": {\n      \"configurationPath\": [\n        \"preparationEvidenceReuse\",\n        \"fixtureFamilyCorrection\"\n      ],\n      \"previousSourceCommit\": \"aa992d9685af97c45ab15891eed3f6ea3d17293a\",\n      \"selectedFamily\": \"systemLarge\",\n      \"methodsAndAssertionsUnchanged\": true,\n      \"allFiveRetestRequired\": true,\n      \"priorQueuedPassIsCurrentCredit\": false\n    }"
+        },
+        {
+          "label": "no-inferred-current-runtime",
+          "path": [
+            "currentAcceptance",
+            "focusedLifetime",
+            "status"
+          ],
+          "kind": "replace",
+          "byteOffset": 538714,
+          "before": "\"CORRECTED_FIXTURE_FIVE_RETEST_NOT_RUN\"",
+          "after": "\"COMPILED_FAMILY_FIXTURE_FIVE_RETEST_NOT_RUN\""
+        },
+        {
+          "label": "retain-63bc-and-5fa-actual-failures",
+          "path": [
+            "currentAcceptance",
+            "focusedLifetime",
+            "earlierAttempts"
+          ],
+          "kind": "replace",
+          "byteOffset": 540146,
+          "before": "[\n        {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"runID\": \"46312010544\",\n          \"runAttempt\": \"1\",\n          \"jobID\": 141500298979,\n          \"sourceCommit\": \"5fa883b7437fb05fbea843b26322c1a37872fa89\",\n          \"sourceTree\": \"5a61e90a0f796bdf689f38d9bc2aaa117ab899fd\",\n          \"immediateParent\": \"e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815\",\n          \"overall\": \"FAIL\",\n          \"lifetime\": \"NOT_RUN\",\n          \"status\": \"FAIL_BEFORE_RESOLUTION_OR_TEST_COMMAND\",\n          \"directOwnerCalls\": 0,\n          \"literalFailure\": \"The focused phase must inherit the exact closed current preparation\",\n          \"originalReceipt\": {\n            \"bytes\": 712,\n            \"sha256\": \"b670ab5f66c5643ebb0ed6a7d3410ae06f40a32e15df924c295a73b969815163\"\n          }\n        }\n      ]",
+          "after": "[\n        {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"runID\": \"46334890203\",\n          \"runAttempt\": \"1\",\n          \"jobID\": 141572830875,\n          \"sourceCommit\": \"63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5\",\n          \"sourceTree\": \"b75653d21286bcaa4c854927894b1fc69945f0c7\",\n          \"immediateParent\": \"b77a1aad9e32be4449095cd1cdda1be586db2792\",\n          \"overall\": \"FAIL\",\n          \"restore\": \"PASS_CURRENT_PREPARATION_REUSE\",\n          \"lifetime\": \"FAIL\",\n          \"paired\": \"NOT_RUN\",\n          \"status\": \"FIVE_STARTED_FIVE_FIXTURE_STARTUP_FAILURES_ZERO_PASSES\",\n          \"directOwnerCalls\": 3,\n          \"closedCommands\": 3,\n          \"resolveExitCode\": 0,\n          \"swiftTestExitCode\": 1,\n          \"methodsStarted\": 5,\n          \"methodsPassed\": 0,\n          \"methodsFailed\": 5,\n          \"behavioralAssertionsReached\": false,\n          \"originalReceipt\": {\n            \"bytes\": 67744,\n            \"sha256\": \"d5a311c9f8c1771b55ba5787f344a1d28a6171941a01b734faf7af983d49a982\",\n            \"gitBlob\": \"630ec81271fe0828a14beaac7f70c953446ef465\"\n          },\n          \"originalLog\": {\n            \"bytes\": 46933,\n            \"sha256\": \"8faa06d2dfc9cb5cd2f4eca2b59fdabcbd190f2bcbc47ecb0248912d5e010e42\",\n            \"gitBlob\": \"238c384e194ad0881f519e4d678888be3749801e\"\n          }\n        },\n        {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"runID\": \"46312010544\",\n          \"runAttempt\": \"1\",\n          \"jobID\": 141500298979,\n          \"sourceCommit\": \"5fa883b7437fb05fbea843b26322c1a37872fa89\",\n          \"sourceTree\": \"5a61e90a0f796bdf689f38d9bc2aaa117ab899fd\",\n          \"immediateParent\": \"e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815\",\n          \"overall\": \"FAIL\",\n          \"lifetime\": \"NOT_RUN\",\n          \"status\": \"FAIL_BEFORE_RESOLUTION_OR_TEST_COMMAND\",\n          \"directOwnerCalls\": 0,\n          \"literalFailure\": \"The focused phase must inherit the exact closed current preparation\",\n          \"originalReceipt\": {\n            \"bytes\": 712,\n            \"sha256\": \"b670ab5f66c5643ebb0ed6a7d3410ae06f40a32e15df924c295a73b969815163\"\n          }\n        }\n      ]"
+        },
+        {
+          "label": "literal-aa992-lifetime-outcomes",
+          "path": [
+            "currentAcceptance",
+            "focusedLifetime",
+            "lastAttempt"
+          ],
+          "kind": "replace",
+          "byteOffset": 538869,
+          "before": "{\n        \"repository\": \"davidpovarsky/hanlin-ai\",\n        \"runID\": \"46334890203\",\n        \"runAttempt\": \"1\",\n        \"jobID\": 141572830875,\n        \"sourceCommit\": \"63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5\",\n        \"sourceTree\": \"b75653d21286bcaa4c854927894b1fc69945f0c7\",\n        \"immediateParent\": \"b77a1aad9e32be4449095cd1cdda1be586db2792\",\n        \"overall\": \"FAIL\",\n        \"restore\": \"PASS_CURRENT_PREPARATION_REUSE\",\n        \"lifetime\": \"FAIL\",\n        \"paired\": \"NOT_RUN\",\n        \"status\": \"FIVE_STARTED_FIVE_FIXTURE_STARTUP_FAILURES_ZERO_PASSES\",\n        \"directOwnerCalls\": 3,\n        \"closedCommands\": 3,\n        \"resolveExitCode\": 0,\n        \"swiftTestExitCode\": 1,\n        \"methodsStarted\": 5,\n        \"methodsPassed\": 0,\n        \"methodsFailed\": 5,\n        \"behavioralAssertionsReached\": false,\n        \"originalReceipt\": {\n          \"bytes\": 67744,\n          \"sha256\": \"d5a311c9f8c1771b55ba5787f344a1d28a6171941a01b734faf7af983d49a982\",\n          \"gitBlob\": \"630ec81271fe0828a14beaac7f70c953446ef465\"\n        },\n        \"originalLog\": {\n          \"bytes\": 46933,\n          \"sha256\": \"8faa06d2dfc9cb5cd2f4eca2b59fdabcbd190f2bcbc47ecb0248912d5e010e42\",\n          \"gitBlob\": \"238c384e194ad0881f519e4d678888be3749801e\"\n        }\n      }",
+          "after": "{\n        \"repository\": \"davidpovarsky/hanlin-ai\",\n        \"runID\": \"46347532831\",\n        \"runAttempt\": \"1\",\n        \"jobID\": 141613252644,\n        \"sourceCommit\": \"aa992d9685af97c45ab15891eed3f6ea3d17293a\",\n        \"sourceTree\": \"de81f1ca3f00653607129fdce34175b1f85f4275\",\n        \"immediateParent\": \"63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5\",\n        \"overall\": \"FAIL\",\n        \"restore\": \"PASS_CURRENT_PREPARATION_REUSE\",\n        \"lifetime\": \"FAIL\",\n        \"paired\": \"NOT_RUN\",\n        \"status\": \"FIVE_STARTED_ONE_PASS_FOUR_FAILURES_SEVEN_ISSUES\",\n        \"directOwnerCalls\": 3,\n        \"closedCommands\": 3,\n        \"resolveExitCode\": 0,\n        \"swiftTestExitCode\": 1,\n        \"methodsStarted\": 5,\n        \"methodsPassed\": 1,\n        \"methodsFailed\": 4,\n        \"issues\": 7,\n        \"fixtureTCPStartupPassed\": true,\n        \"originalFailurePayloadPrinted\": false,\n        \"passedMethod\": \"scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects\",\n        \"queuedPassEligibleForSuccessor\": false,\n        \"originalReceipt\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"bytes\": 67740,\n          \"sha256\": \"e14eb7b46a767e4fa764b6e21b8eb230cd426dba5c4cd6f758ad05b9cf958c4a\",\n          \"gitBlob\": \"9592f28e70a7005bac781c53f4bd4804194aa4dc\",\n          \"member\": \"app-split-evidence/composition-lifetime.receipt.json\"\n        },\n        \"originalLog\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"bytes\": 38461,\n          \"sha256\": \"3b86419d0d30ae0ddd5fa834a224d8bc15f2af84c6b3899307dbee9f45d01c85\",\n          \"gitBlob\": \"8bc7c775a1b997f9edc09648a8d245179a577f14\",\n          \"member\": \"app-split-evidence/composition-lifetime-original-current-lifetime-five.log\"\n        }\n      }"
+        },
+        {
+          "label": "compiled-companion-one-fixture-successor",
+          "path": [
+            "companionExport",
+            "repositorySDKComparison",
+            "after"
+          ],
+          "kind": "replace",
+          "byteOffset": 1454363,
+          "before": "{\n        \"bytes\": 21658,\n        \"sha256\": \"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\n        \"gitBlob\": \"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"\n      }",
+          "after": "{\n        \"bytes\": 21870,\n        \"sha256\": \"8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c\",\n        \"gitBlob\": \"7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06\"\n      }"
+        },
+        {
+          "label": "companion-explicit-aa992-beforeimage",
+          "path": [
+            "companionExport",
+            "repositorySDKComparison",
+            "previousSelected"
+          ],
+          "kind": "add",
+          "byteOffset": 1455084,
+          "before": "",
+          "after": ",\n      \"previousSelected\": {\n        \"bytes\": 21658,\n        \"sha256\": \"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\n        \"gitBlob\": \"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"\n      }"
+        },
+        {
+          "label": "companion-family-identity",
+          "path": [
+            "companionExport",
+            "repositorySDKComparison",
+            "compiledFamily"
+          ],
+          "kind": "add",
+          "byteOffset": 1455293,
+          "before": "",
+          "after": ",\n      \"compiledFamily\": \"systemLarge\""
+        },
+        {
+          "label": "preserve-physical-prerequisites-and-reuse-scope",
+          "path": [
+            "preparationEvidenceReuse",
+            "executionPlan",
+            "restore"
+          ],
+          "kind": "replace",
+          "byteOffset": 647814,
+          "before": "\"Early unchanged fixed system-tool and exact stream checks; exact direct63bc lineage; reuse original lineage1 and four actual63bc methods only after whole tested-source/runtime joins; perform genuine fresh download/materialization/install/source/signature prerequisites; unchanged Host191/foreground53 validators. No inherited physical installation.\"",
+          "after": "\"Early unchanged fixed system-tool and exact stream checks; exact direct-aa992 lineage with every original ancestor retained. Reuse only original lineage1 and four actual63bc methods after whole tested-source/runtime joins. Perform genuine fresh download/materialization/install/source/signature prerequisites; unchanged Host191/foreground53 validators. No inherited physical installation or reuse of aa992 lifetime outcomes.\""
+        },
+        {
+          "label": "exact-aa992-family-generation",
+          "path": [
+            "preparationEvidenceReuse",
+            "fixtureFamilyCorrection"
+          ],
+          "kind": "add",
+          "byteOffset": 1265569,
+          "before": "",
+          "after": ",\n    \"fixtureFamilyCorrection\": {\n      \"schemaVersion\": 1,\n      \"status\": \"EXACT_AA992_ONE_PASS_FOUR_FAIL_BOUND_CURRENT_FIVE_PENDING\",\n      \"origin\": {\n        \"repository\": \"davidpovarsky/hanlin-ai\",\n        \"runID\": \"46347532831\",\n        \"runAttempt\": \"1\",\n        \"jobID\": 141613252644,\n        \"sourceCommit\": \"aa992d9685af97c45ab15891eed3f6ea3d17293a\",\n        \"sourceTree\": \"de81f1ca3f00653607129fdce34175b1f85f4275\",\n        \"immediateParent\": \"63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5\",\n        \"overall\": \"FAIL\",\n        \"restore\": \"PASS_CURRENT_PREPARATION_REUSE\",\n        \"lifetime\": \"FAIL\",\n        \"paired\": \"NOT_RUN\"\n      },\n      \"source\": {\n        \"commit\": \"aa992d9685af97c45ab15891eed3f6ea3d17293a\",\n        \"currentLifetimeCommit\": \"025bb01c6fc83bb62616999e59525dc0285600ab\",\n        \"currentLifetimeTree\": \"ddc740836d521f146904c625d6fb13c484cacbe6\",\n        \"failedLifetimeTree\": \"5a61e90a0f796bdf689f38d9bc2aaa117ab899fd\",\n        \"failedPreparationCommit\": \"2aeabcff4035ae1c2b2171a884e977faea7005c5\",\n        \"failedPreparationTree\": \"a9a6dcd11a25e09175d1b3592abbf0b46eee50d0\",\n        \"failedRegressionCommit\": \"956f499481e97c292242e9ecd103ef8d239985ed\",\n        \"failedRegressionTree\": \"e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69\",\n        \"failedSDKAdmissionCommit\": \"e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815\",\n        \"failedSDKAdmissionTree\": \"48cfcd2cdde3ffae06b6197e08e22c85b626c589\",\n        \"fixturePredecessor\": {\n          \"commit\": \"63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5\",\n          \"currentLifetimeCommit\": \"025bb01c6fc83bb62616999e59525dc0285600ab\",\n          \"currentLifetimeTree\": \"ddc740836d521f146904c625d6fb13c484cacbe6\",\n          \"failedLifetimeTree\": \"5a61e90a0f796bdf689f38d9bc2aaa117ab899fd\",\n          \"failedPreparationCommit\": \"2aeabcff4035ae1c2b2171a884e977faea7005c5\",\n          \"failedPreparationTree\": \"a9a6dcd11a25e09175d1b3592abbf0b46eee50d0\",\n          \"failedRegressionCommit\": \"956f499481e97c292242e9ecd103ef8d239985ed\",\n          \"failedRegressionTree\": \"e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69\",\n          \"failedSDKAdmissionCommit\": \"e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815\",\n          \"failedSDKAdmissionTree\": \"48cfcd2cdde3ffae06b6197e08e22c85b626c589\",\n          \"parent\": \"b77a1aad9e32be4449095cd1cdda1be586db2792\",\n          \"pr23Commit\": \"c1f3941f96b20a465b43a5e24b9ac75be2506e6e\",\n          \"pr23Tree\": \"52fe4d00ff7dec5fe538d79630a72828eaf97053\",\n          \"preparationPredecessor\": {\n            \"commit\": \"b77a1aad9e32be4449095cd1cdda1be586db2792\",\n            \"currentLifetimeCommit\": \"025bb01c6fc83bb62616999e59525dc0285600ab\",\n            \"currentLifetimeTree\": \"ddc740836d521f146904c625d6fb13c484cacbe6\",\n            \"failedLifetimeTree\": \"5a61e90a0f796bdf689f38d9bc2aaa117ab899fd\",\n            \"failedPreparationCommit\": \"2aeabcff4035ae1c2b2171a884e977faea7005c5\",\n            \"failedPreparationTree\": \"a9a6dcd11a25e09175d1b3592abbf0b46eee50d0\",\n            \"failedRegressionCommit\": \"956f499481e97c292242e9ecd103ef8d239985ed\",\n            \"failedRegressionTree\": \"e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69\",\n            \"failedSDKAdmissionCommit\": \"e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815\",\n            \"failedSDKAdmissionTree\": \"48cfcd2cdde3ffae06b6197e08e22c85b626c589\",\n            \"parent\": \"5fa883b7437fb05fbea843b26322c1a37872fa89\",\n            \"pr23Commit\": \"c1f3941f96b20a465b43a5e24b9ac75be2506e6e\",\n            \"pr23Tree\": \"52fe4d00ff7dec5fe538d79630a72828eaf97053\",\n            \"previousRouteCommit\": \"012f11647d6a3d67cbeefdfc0f40a2d9357a0407\",\n            \"previousRouteTree\": \"412c4f2f17f23b0d1a2e943d916f83c622129311\",\n            \"schemaRouteCommit\": \"927d3f77c7844a2d0ab822ca9607d927c59bda23\",\n            \"schemaRouteTree\": \"83cae3d07bcabbeccd8849fa560fde8a4223e95b\",\n            \"shippingCommit\": \"0bc7c8add68c3ba2781672f881ddea74f3738416\",\n            \"shippingParents\": [\n              \"1cc4ec3d8035798de15473251f1b867430864efe\",\n              \"b9992972a5d384db299da53a20eb2d52c0608b16\"\n            ],\n            \"shippingTree\": \"f079283567bae65834a9dd4a23c0dab99b7511bb\",\n            \"sourceBaseCommit\": \"e1d649ead2b081b8051b547822c79fa0d7acc770\",\n            \"sourceBaseParents\": [\n              \"025bb01c6fc83bb62616999e59525dc0285600ab\",\n              \"c1f3941f96b20a465b43a5e24b9ac75be2506e6e\"\n            ],\n            \"sourceBaseTree\": \"746ec347c93030f95ed43920cb274d03f1343e28\",\n            \"tree\": \"4f32a07302df67c486b2316678a04569c8da615a\"\n          },\n          \"previousRouteCommit\": \"012f11647d6a3d67cbeefdfc0f40a2d9357a0407\",\n          \"previousRouteTree\": \"412c4f2f17f23b0d1a2e943d916f83c622129311\",\n          \"schemaRouteCommit\": \"927d3f77c7844a2d0ab822ca9607d927c59bda23\",\n          \"schemaRouteTree\": \"83cae3d07bcabbeccd8849fa560fde8a4223e95b\",\n          \"shippingCommit\": \"0bc7c8add68c3ba2781672f881ddea74f3738416\",\n          \"shippingParents\": [\n            \"1cc4ec3d8035798de15473251f1b867430864efe\",\n            \"b9992972a5d384db299da53a20eb2d52c0608b16\"\n          ],\n          \"shippingTree\": \"f079283567bae65834a9dd4a23c0dab99b7511bb\",\n          \"sourceBaseCommit\": \"e1d649ead2b081b8051b547822c79fa0d7acc770\",\n          \"sourceBaseParents\": [\n            \"025bb01c6fc83bb62616999e59525dc0285600ab\",\n            \"c1f3941f96b20a465b43a5e24b9ac75be2506e6e\"\n          ],\n          \"sourceBaseTree\": \"746ec347c93030f95ed43920cb274d03f1343e28\",\n          \"tree\": \"b75653d21286bcaa4c854927894b1fc69945f0c7\"\n        },\n        \"parent\": \"63bc8aa918cae7bf3ec0b6d2e6a868564afe39e5\",\n        \"pr23Commit\": \"c1f3941f96b20a465b43a5e24b9ac75be2506e6e\",\n        \"pr23Tree\": \"52fe4d00ff7dec5fe538d79630a72828eaf97053\",\n        \"preparationPredecessor\": {\n          \"commit\": \"b77a1aad9e32be4449095cd1cdda1be586db2792\",\n          \"currentLifetimeCommit\": \"025bb01c6fc83bb62616999e59525dc0285600ab\",\n          \"currentLifetimeTree\": \"ddc740836d521f146904c625d6fb13c484cacbe6\",\n          \"failedLifetimeTree\": \"5a61e90a0f796bdf689f38d9bc2aaa117ab899fd\",\n          \"failedPreparationCommit\": \"2aeabcff4035ae1c2b2171a884e977faea7005c5\",\n          \"failedPreparationTree\": \"a9a6dcd11a25e09175d1b3592abbf0b46eee50d0\",\n          \"failedRegressionCommit\": \"956f499481e97c292242e9ecd103ef8d239985ed\",\n          \"failedRegressionTree\": \"e8a1fa7d9125f5c1366c49c82bbc8835c7b53c69\",\n          \"failedSDKAdmissionCommit\": \"e77ccaa7b534d87d6ea77d9ea4fc9072bc79b815\",\n          \"failedSDKAdmissionTree\": \"48cfcd2cdde3ffae06b6197e08e22c85b626c589\",\n          \"parent\": \"5fa883b7437fb05fbea843b26322c1a37872fa89\",\n          \"pr23Commit\": \"c1f3941f96b20a465b43a5e24b9ac75be2506e6e\",\n          \"pr23Tree\": \"52fe4d00ff7dec5fe538d79630a72828eaf97053\",\n          \"previousRouteCommit\": \"012f11647d6a3d67cbeefdfc0f40a2d9357a0407\",\n          \"previousRouteTree\": \"412c4f2f17f23b0d1a2e943d916f83c622129311\",\n          \"schemaRouteCommit\": \"927d3f77c7844a2d0ab822ca9607d927c59bda23\",\n          \"schemaRouteTree\": \"83cae3d07bcabbeccd8849fa560fde8a4223e95b\",\n          \"shippingCommit\": \"0bc7c8add68c3ba2781672f881ddea74f3738416\",\n          \"shippingParents\": [\n            \"1cc4ec3d8035798de15473251f1b867430864efe\",\n            \"b9992972a5d384db299da53a20eb2d52c0608b16\"\n          ],\n          \"shippingTree\": \"f079283567bae65834a9dd4a23c0dab99b7511bb\",\n          \"sourceBaseCommit\": \"e1d649ead2b081b8051b547822c79fa0d7acc770\",\n          \"sourceBaseParents\": [\n            \"025bb01c6fc83bb62616999e59525dc0285600ab\",\n            \"c1f3941f96b20a465b43a5e24b9ac75be2506e6e\"\n          ],\n          \"sourceBaseTree\": \"746ec347c93030f95ed43920cb274d03f1343e28\",\n          \"tree\": \"4f32a07302df67c486b2316678a04569c8da615a\"\n        },\n        \"previousRouteCommit\": \"012f11647d6a3d67cbeefdfc0f40a2d9357a0407\",\n        \"previousRouteTree\": \"412c4f2f17f23b0d1a2e943d916f83c622129311\",\n        \"schemaRouteCommit\": \"927d3f77c7844a2d0ab822ca9607d927c59bda23\",\n        \"schemaRouteTree\": \"83cae3d07bcabbeccd8849fa560fde8a4223e95b\",\n        \"shippingCommit\": \"0bc7c8add68c3ba2781672f881ddea74f3738416\",\n        \"shippingParents\": [\n          \"1cc4ec3d8035798de15473251f1b867430864efe\",\n          \"b9992972a5d384db299da53a20eb2d52c0608b16\"\n        ],\n        \"shippingTree\": \"f079283567bae65834a9dd4a23c0dab99b7511bb\",\n        \"sourceBaseCommit\": \"e1d649ead2b081b8051b547822c79fa0d7acc770\",\n        \"sourceBaseParents\": [\n          \"025bb01c6fc83bb62616999e59525dc0285600ab\",\n          \"c1f3941f96b20a465b43a5e24b9ac75be2506e6e\"\n        ],\n        \"sourceBaseTree\": \"746ec347c93030f95ed43920cb274d03f1343e28\",\n        \"tree\": \"de81f1ca3f00653607129fdce34175b1f85f4275\"\n      },\n      \"artifact\": {\n        \"id\": 15344234471,\n        \"name\": \"app-split-46347532831\",\n        \"size_in_bytes\": 235250128,\n        \"sha256\": \"32a67182c914414b83279b91b4b10c74a81543c2d71c067836e64ea3917bec23\",\n        \"usage\": \"Historical custody only; no additional artifact download is introduced.\"\n      },\n      \"originals\": {\n        \"restoreReceipt\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"bytes\": 274010,\n          \"sha256\": \"6346e15e67778059ca8080ac616f5556fa70e9dc26cf91f67b0ecf4f756f5cbd\",\n          \"gitBlob\": \"9f23b7ba5ab03cda270fb60e1a1bbea8ead00866\",\n          \"member\": \"app-split-evidence/composition-restore.receipt.json\"\n        },\n        \"lifetimeReceipt\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"bytes\": 67740,\n          \"sha256\": \"e14eb7b46a767e4fa764b6e21b8eb230cd426dba5c4cd6f758ad05b9cf958c4a\",\n          \"gitBlob\": \"9592f28e70a7005bac781c53f4bd4804194aa4dc\",\n          \"member\": \"app-split-evidence/composition-lifetime.receipt.json\"\n        },\n        \"lifetimeLog\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"bytes\": 38461,\n          \"sha256\": \"3b86419d0d30ae0ddd5fa834a224d8bc15f2af84c6b3899307dbee9f45d01c85\",\n          \"gitBlob\": \"8bc7c775a1b997f9edc09648a8d245179a577f14\",\n          \"member\": \"app-split-evidence/composition-lifetime-original-current-lifetime-five.log\"\n        },\n        \"resolveLog\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"bytes\": 5078,\n          \"sha256\": \"d95861f77514b5ad97e999e3427257c96ab996ec256bd857ecd8406349782065\",\n          \"gitBlob\": \"984fe607720e77527bf09d8334db664eae379281\",\n          \"member\": \"app-split-evidence/composition-lifetime-original-current-lifetime-package-resolution.log\"\n        }\n      },\n      \"physicalSourceAndLocks\": {\n        \"sourceAfter\": {\n          \"bytes\": 1063626,\n          \"path\": \"/Users/runner/work/hanlin-ai/hanlin-ai/build/app-split-evidence/composition-reuse-after-whole-source.json\",\n          \"sha256\": \"9a3c2089fe49c813869244d542666456adb0c5b0a6c8f9be5db556fa59603e99\",\n          \"retainedPath\": \"/Users/m1/builds/pinkha-hanlin-aa992-receipts-intake-20261130-1/composition-reuse-after-whole-source.original.json\"\n        },\n        \"lockBefore\": {\n          \"path\": \"Packages/HanlinPlatform/Package.resolved\",\n          \"bytes\": 1771,\n          \"sha256\": \"453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d\",\n          \"gitBlob\": \"09c0181f5a6df0c2d1b21237c717bfae8f60cca5\",\n          \"retainedPath\": \"/Users/m1/builds/pinkha-hanlin-aa992-receipts-intake-20261130-1/lifetime-package-lock.before.original.json\"\n        },\n        \"lockAfter\": {\n          \"path\": \"Packages/HanlinPlatform/Package.resolved\",\n          \"bytes\": 1771,\n          \"sha256\": \"453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d\",\n          \"gitBlob\": \"09c0181f5a6df0c2d1b21237c717bfae8f60cca5\",\n          \"retainedPath\": \"/Users/m1/builds/pinkha-hanlin-aa992-receipts-intake-20261130-1/lifetime-package-lock.after.original.json\"\n        },\n        \"archiveIndex\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"gitBlob\": \"88d8a7f46ce38d4355a53cbb3d143a05124a98e1\",\n          \"bytes\": 150115,\n          \"sha256\": \"b8b11c2d54bbaa90e520fff408bfb6066ee314853b8fcb5bcde0aaf9f08a13ef\"\n        },\n        \"rangeProvider\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"bytes\": 8038,\n          \"sha256\": \"4e0c5ce51279bed9adb14d7ba9b316df20c570551f7df5ca523d054e9bdd4058\",\n          \"gitBlob\": \"e9442b153773ebcf3d001cb5816d38eb6b727be7\"\n        },\n        \"observedRows\": 1879,\n        \"observedFixture\": {\n          \"bytes\": 21658,\n          \"sha256\": \"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\n          \"gitBlob\": \"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"\n        },\n        \"locksByteIdentical\": true,\n        \"currentPhysicalPresenceClaimed\": false\n      },\n      \"fixture\": {\n        \"path\": \"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift\",\n        \"mode\": \"100644\",\n        \"before\": {\n          \"bytes\": 21658,\n          \"sha256\": \"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\n          \"gitBlob\": \"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"\n        },\n        \"after\": {\n          \"bytes\": 21870,\n          \"sha256\": \"8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c\",\n          \"gitBlob\": \"7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06\"\n        },\n        \"compiledFamily\": \"systemLarge\"\n      },\n      \"fixtureInverse\": {\n        \"repository\": \"davidpovarsky/hanlin-ai\",\n        \"bytes\": 2420,\n        \"sha256\": \"83b685bc20819f5b30be3780926d1c312c1f3f65e63beb1087d6f2ce1f927e0c\",\n        \"gitBlob\": \"ed2c1ab9816605a57ec1ac717708633ce81dbe21\"\n      },\n      \"sourceDiagnosis\": {\n        \"classification\": \"SOURCE_INFERRED_FIXTURE_FAMILY_ADMISSION_MISMATCH\",\n        \"actualUnderlyingFailurePayloadPrinted\": false,\n        \"compiledProgramFamilies\": [\n          \"systemLarge\"\n        ],\n        \"originalSnapshotDefaultFamily\": \"systemMedium\",\n        \"originalPrepareFamily\": \"systemMedium\",\n        \"boundary\": \"loadProgram rejects a snapshot family absent from program.families before JavaScript execution; prepare returns its failure result.\",\n        \"unchangedOriginalDefinitions\": [\n          {\n            \"path\": \"Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift\",\n            \"mode\": \"100644\",\n            \"bytes\": 32842,\n            \"gitBlob\": \"148e1e5f3572f8e3aa48815dc090a0c5a6666846\"\n          },\n          {\n            \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift\",\n            \"mode\": \"100644\",\n            \"bytes\": 31677,\n            \"gitBlob\": \"56a1e10a0fcad9a6f35b16736946e1f0db36dc76\"\n          },\n          {\n            \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift\",\n            \"mode\": \"100644\",\n            \"bytes\": 12895,\n            \"gitBlob\": \"db6def1d46b215977cfa0b7a6582b0beeaf371e5\"\n          },\n          {\n            \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift\",\n            \"mode\": \"100644\",\n            \"bytes\": 27185,\n            \"gitBlob\": \"58817a0f20c9ddf023309ca9c3e77c102f0aa63e\"\n          },\n          {\n            \"path\": \"Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js\",\n            \"mode\": \"100644\",\n            \"bytes\": 11782,\n            \"gitBlob\": \"75d2d98dc381d07a37a6a83e13c3214b64813c9e\"\n          }\n        ],\n        \"correction\": \"Set systemLarge explicitly in both snapshot and prepare; require the snapshot family in the actual compiled program before publication.\",\n        \"productionChanged\": false,\n        \"methodBodiesChanged\": false,\n        \"handlersChanged\": false,\n        \"deadlinesChanged\": false,\n        \"cleanupChanged\": false\n      },\n      \"actualOutcomes\": {\n        \"restoreCommands\": 54,\n        \"restoreAllKnownGroupsClosed\": true,\n        \"lifetimeCommands\": 3,\n        \"lifetimeAllKnownGroupsClosed\": true,\n        \"resolveExitCode\": 0,\n        \"swiftTestExitCode\": 1,\n        \"buildSeconds\": 217.67,\n        \"methodsStarted\": 5,\n        \"methodsPassed\": 1,\n        \"methodsFailed\": 4,\n        \"issues\": 7,\n        \"passedMethod\": \"scriptWidgetCancellationRejectsQueuedPreparationBeforeSideEffects\",\n        \"failedMethods\": [\n          \"scriptWidgetDefaultLifetimeAllowsHTTPBeyondFiveSeconds\",\n          \"scriptWidgetCallerDeadlineCancelsRealTransport\",\n          \"scriptWidgetTaskCancellationStopsTransportWithoutCommittingStorage\",\n          \"scriptWidgetDeadlineInterruptsCompilerGuardedSynchronousLoop\"\n        ],\n        \"terminalSummary\": \"✘ Test run with 5 tests in 1 suite failed after 14.447 seconds with 7 issues.\",\n        \"fixtureTCPStartupPassed\": true,\n        \"companionBuilt\": false,\n        \"queuedPassReusedForSuccessor\": false,\n        \"necessaryCurrentMethods\": 5,\n        \"currentFiveRuntimeAcceptance\": \"NOT_RUN\",\n        \"acceptedEarlier17Plus1Replayed\": false,\n        \"acceptedHost191Replayed\": false,\n        \"acceptedForeground53Replayed\": false\n      },\n      \"evidencePolicy\": \"Whole named originals remain immutable references and historical outcomes, not current-successor acceptance. The changed shared fixture requires all five methods to execute.\"\n    }"
+        },
+        {
+          "label": "unchanged-resource-and-owned-call-bounds",
+          "path": [
+            "limits",
+            "physicalRestorationAccounting",
+            "familyContinuation"
+          ],
+          "kind": "add",
+          "byteOffset": 555285,
+          "before": "",
+          "after": ",\n      \"familyContinuation\": {\n        \"originalAa992ActualCommands\": 54,\n        \"addedOwnedCalls\": 0,\n        \"existingImmediateChildDiffRetargetedTo\": \"aa992d9685af97c45ab15891eed3f6ea3d17293a\",\n        \"exactAncestryOperands\": 30,\n        \"expectedCallsIfSameTenSignedRoots\": 54,\n        \"maximumCalls\": 59,\n        \"lifetimeCommands\": 4,\n        \"allFiveRetestRequired\": true\n      }"
+        },
+        {
+          "label": "exact-aa992-commit",
+          "path": [
+            "failedFixtureFamilyCommit"
+          ],
+          "kind": "add",
+          "byteOffset": 1473117,
+          "before": "",
+          "after": ",\n  \"failedFixtureFamilyCommit\": \"aa992d9685af97c45ab15891eed3f6ea3d17293a\""
+        },
+        {
+          "label": "exact-aa992-tree",
+          "path": [
+            "failedFixtureFamilyTree"
+          ],
+          "kind": "add",
+          "byteOffset": 1473192,
+          "before": "",
+          "after": ",\n  \"failedFixtureFamilyTree\": \"de81f1ca3f00653607129fdce34175b1f85f4275\""
+        },
+        {
+          "label": "selected-obligation-map-fixture",
+          "path": [
+            "openTestDisposition",
+            "selected"
+          ],
+          "kind": "replace",
+          "byteOffset": 556168,
+          "before": "{\n      \"bytes\": 21658,\n      \"sha256\": \"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\n      \"gitBlob\": \"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"\n    }",
+          "after": "{\n      \"bytes\": 21870,\n      \"sha256\": \"8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c\",\n      \"gitBlob\": \"7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06\"\n    }"
+        },
+        {
+          "label": "obligation-map-aa992-beforeimage",
+          "path": [
+            "openTestDisposition",
+            "previousSelected"
+          ],
+          "kind": "replace",
+          "byteOffset": 557604,
+          "before": "{\n      \"bytes\": 21405,\n      \"sha256\": \"a0ca823c19d3a748e7b49b6ab4970f3a00857e061897aba4d0a2332c5d58096b\",\n      \"gitBlob\": \"452f09f4218ca93ac9ae171ff63a94fb7506f56b\"\n    }",
+          "after": "{\n      \"bytes\": 21658,\n      \"sha256\": \"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\n      \"gitBlob\": \"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"\n    }"
+        },
+        {
+          "label": "explicit-current-companion-fixture-boundary",
+          "path": [
+            "currentAcceptance",
+            "companion",
+            "inputRequirement"
+          ],
+          "kind": "replace",
+          "byteOffset": 548626,
+          "before": "\"Complete actual1025 physical source/resource rows before and after compile. Repository selection is exactly1024 unchanged rows plus pinned no-DNS test fixture; only the separately recorded genuine focused Platform lock may additionally differ from imported2ae. No full1025 equality claim.\"",
+          "after": "\"Complete actual1025 physical source/resource rows before and after compile. Repository selection is exactly1024 unchanged rows plus the pinned compiled-family test fixture; only the separately recorded genuine focused Platform lock may additionally differ from imported2ae. No full1025 equality claim.\""
+        }
+      ],
+      "wholeForwardAndInverse": "PASS"
+    }
+  ],
+  "execution": "NOT_RUN",
+  "refMutation": false
+}

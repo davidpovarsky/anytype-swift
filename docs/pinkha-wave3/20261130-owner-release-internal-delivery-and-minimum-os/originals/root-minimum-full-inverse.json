@@ -1,0 +1,174 @@
+{
+  "schema": "pinkha-release-per-target-minimum-full-inverse-v1",
+  "baseSource": "947f95730a7e45a1a3fc39cba369004fcfcd45d7",
+  "files": [
+    {
+      "role": "contracts",
+      "before": {
+        "gitBlob": "ecc00eb7048a367682e5adf2fb934499e6e5cb4a",
+        "bytes": 32840,
+        "sha256": "790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734"
+      },
+      "after": {
+        "role": "contracts",
+        "path": "Tools/OwnerRelease/release_contracts.py",
+        "gitBlob": "511417aff1bb5985973e538e87c964c925aa2bfd",
+        "bytes": 40862,
+        "sha256": "fac80d942e1413f600449ac6ceafbf99909e351fdcd53d90e289d01d94d13ca2"
+      },
+      "operations": [
+        {
+          "label": "pure-posix-normalization-import",
+          "before": "import os\n",
+          "after": "import os\nimport posixpath\n",
+          "count": 1,
+          "byteOffset": 436
+        },
+        {
+          "label": "bind-original-four-deployment-settings",
+          "before": "TARGETS=(\"Anytype\",\"AnytypeShareExtension\",\"AnytypeNotificationServiceExtension\",\"AnytypeWidgetExtension\")\n",
+          "after": "TARGETS=(\"Anytype\",\"AnytypeShareExtension\",\"AnytypeNotificationServiceExtension\",\"AnytypeWidgetExtension\")\n# Exact current Release-MiniAppsOwner declarations; no deployment target is raised.\nDEPLOYMENT_TARGETS={\"Anytype\":\"27.0\",\"AnytypeShareExtension\":\"17.0\",\n                    \"AnytypeNotificationServiceExtension\":\"17.0\",\"AnytypeWidgetExtension\":\"17.0\"}\n",
+          "count": 1,
+          "byteOffset": 709
+        },
+        {
+          "label": "retain-actual-dynamic-load-metadata",
+          "before": "commands=get(off+32,command_bytes);pos=0;platforms=[];uuids=[];signature=False",
+          "after": "commands=get(off+32,command_bytes);pos=0;platforms=[];uuids=[];signature=False;dependencies=[];rpaths=[]",
+          "count": 1,
+          "byteOffset": 16995
+        },
+        {
+          "label": "parse-bounded-load-names",
+          "before": "                if cmd==0x1b:\n",
+          "after": "                if cmd in (0xc,0x80000018,0x8000001f,0x20,0x80000023,0x8000001c):\n                    header=12 if cmd==0x8000001c else 24\n                    require(length>=header,\"Dynamic load command header truncated\")\n                    string_offset=struct.unpack(endian+\"I\",body[8:12])[0]\n                    require(header<=string_offset<length,\"Dynamic load string offset outside command\")\n                    terminator=body.find(b\"\\0\",string_offset)\n                    require(string_offset<terminator and terminator-string_offset<=4096,\n                            \"Bounded terminated dynamic load name required\")\n                    name=body[string_offset:terminator].decode(\"utf-8\")\n                    require(all(ord(x)>=32 for x in name),\"Control characters in dynamic load name\")\n                    if cmd==0x8000001c: rpaths.append(name)\n                    else: dependencies.append({\"path\":name,\"command\":cmd,\"weak\":cmd==0x80000018})\n                    require(len(rpaths)<=64 and len(dependencies)<=512,\"Dynamic dependency count bound\")\n                if cmd==0x1b:\n",
+          "count": 1,
+          "byteOffset": 17767
+        },
+        {
+          "label": "include-parsed-dependency-evidence",
+          "before": "rows.append({\"cpu\":cpu,\"subtype\":sub,\"fileType\":kind,\"uuid\":uuids[0],**platforms[0]})",
+          "after": "rows.append({\"cpu\":cpu,\"subtype\":sub,\"fileType\":kind,\"uuid\":uuids[0],**platforms[0],\n                         \"dependencies\":dependencies,\"rpaths\":rpaths})",
+          "count": 1,
+          "byteOffset": 19583
+        },
+        {
+          "label": "check-each-original-bundle-declaration",
+          "before": "        require(info.get(\"CFBundleSupportedPlatforms\")==[\"iPhoneOS\"],\"Device iPhoneOS product required\")\n",
+          "after": "        require(info.get(\"CFBundleSupportedPlatforms\")==[\"iPhoneOS\"],\"Device iPhoneOS product required\")\n        require(os_version(info.get(\"MinimumOSVersion\"))==os_version(DEPLOYMENT_TARGETS[target]),\n                \"Bundle minimum OS differs from the exact original target declaration: \"+target)\n",
+          "count": 1,
+          "byteOffset": 20625
+        },
+        {
+          "label": "new-actual-consumer-minimum-verifier",
+          "before": "def safe_ipa_extract(ipa,destination,limits,pulse=lambda:None):",
+          "after": "def binary_minimum_os_check(app,identities,inventory,pulse=lambda:None):\n    \"\"\"Check actual embedded dependency consumers; never infer shared ownership by folder.\"\"\"\n    app=physical(app,directory=True);binaries=inventory[\"binaries\"]\n    require(set(identities)==set(TARGETS) and binaries,\"Complete original target/binary set required\")\n    require(len(binaries)<=DEFAULT_LIMITS[\"maxCodeObjects\"],\"Embedded binary count bound\")\n    for rel,rows in binaries.items():\n        relative(rel)\n        require(len(rows)==1 and rows[0][\"platform\"]==2,\"One original device slice per binary required\")\n        require(isinstance(rows[0].get(\"dependencies\"),list) and isinstance(rows[0].get(\"rpaths\"),list),\n                \"Actual dynamic load metadata required; no inferred dependency graph\")\n    def system_path(value):\n        normalized=posixpath.normpath(value)\n        return value.startswith(\"/\") and normalized.startswith((\"/usr/lib/\",\"/System/Library/\"))\n    def local(base,suffix):\n        require(not suffix.startswith(\"/\") and \"\\0\" not in suffix,\"Relative embedded dependency suffix required\")\n        normalized=posixpath.normpath(posixpath.join(base,suffix))\n        require(normalized!=\"..\" and not normalized.startswith(\"../\") and not normalized.startswith(\"/\"),\n                \"Dynamic dependency escapes the application\")\n        resolved=(app/normalized).resolve(strict=False)\n        require(resolved.is_relative_to(app),\"Dynamic dependency symlink escapes the application\")\n        return resolved.relative_to(app).as_posix()\n    def expand(value,loader,executable):\n        for token,base in ((\"@loader_path\",posixpath.dirname(loader)),\n                           (\"@executable_path\",posixpath.dirname(executable))):\n            if value==token or value.startswith(token+\"/\"):\n                return (\"local\",local(base,value[len(token):].lstrip(\"/\")))\n        require(system_path(value),\"Unsupported or non-device dynamic search path\")\n        return (\"system\",posixpath.normpath(value))\n    proofs={};all_reached=set();visits=0\n    for target in TARGETS:\n        identity=identities[target];declared=identity[\"info\"].get(\"MinimumOSVersion\")\n        minimum=os_version(declared)\n        require(minimum==os_version(DEPLOYMENT_TARGETS[target]),\"Target declaration changed: \"+target)\n        executable=Path(identity[\"executable\"]).relative_to(app).as_posix()\n        require(executable in binaries and binaries[executable][0][\"fileType\"]==2,\n                \"Each target executable must be an actual device executable\")\n        pending=[(executable,())];seen=set();reached=set();edges=[]\n        while pending:\n            pulse();rel,inherited=pending.pop();row=binaries[rel][0]\n            search=[]\n            for value in row[\"rpaths\"]:\n                entry=expand(value,rel,executable)\n                if entry not in search: search.append(entry)\n            for entry in inherited:\n                if entry not in search: search.append(entry)\n            require(len(search)<=128,\"Inherited dynamic search path bound\")\n            key=(rel,tuple(search))\n            if key in seen: continue\n            seen.add(key);visits+=1\n            require(visits<=4096,\"Embedded consumer graph traversal bound\")\n            require(row[\"minimumOS\"]<=minimum,\n                    \"Embedded binary requires a newer OS than its actual consumer: \"+target+\" -> \"+rel)\n            reached.add(rel);all_reached.add(rel)\n            for dependency in row[\"dependencies\"]:\n                name=dependency[\"path\"];selected=None;external=False\n                if name.startswith(\"@rpath/\"):\n                    suffix=name[len(\"@rpath/\"):]\n                    require(suffix and not suffix.startswith(\"/\") and \"@\" not in suffix,\n                            \"Exact run-path dependency name required\")\n                    matches=[];system_candidates=[]\n                    for kind,base in search:\n                        if kind==\"local\":\n                            candidate=local(base,suffix)\n                            if candidate in binaries and candidate not in matches: matches.append(candidate)\n                        else:\n                            candidate=posixpath.normpath(posixpath.join(base,suffix))\n                            # Swift system dylibs may be supplied by the device shared cache.\n                            if base==\"/usr/lib/swift\" and re.fullmatch(r\"libswift[A-Za-z0-9_]+\\.dylib\",suffix):\n                                system_candidates.append(candidate)\n                    # dyld selects the first existing embedded path in load-command order.\n                    if matches: selected=matches[0]\n                    else:\n                        require(system_candidates,\"Missing embedded dependency, including weak links: \"+name)\n                        external=True\n                elif name.startswith((\"@loader_path/\",\"@executable_path/\")):\n                    kind,selected=expand(name,rel,executable)\n                    require(kind==\"local\" and selected in binaries,\"Missing explicit embedded dependency: \"+name)\n                else:\n                    require(system_path(name),\"Unqualified dynamic dependency: \"+name)\n                    external=True\n                edges.append({\"loader\":rel,\"loadCommand\":dependency[\"command\"],\"installName\":name,\n                              \"binary\":selected,\"systemDependency\":external,\"weak\":dependency[\"weak\"]})\n                if selected is not None:\n                    require(binaries[selected][0][\"fileType\"]==6,\"Linked embedded dependency must be a dylib\")\n                    pending.append((selected,tuple(search)))\n        proofs[target]={\"minimumOSVersion\":declared,\"encodedMinimumOS\":minimum,\"executable\":executable,\n                        \"binaries\":sorted(reached),\"dependencies\":edges}\n    require(all_reached==set(binaries),\n            \"Embedded code has no proven executable consumer; explicit runtime-loading evidence is required\")\n    return {\"schema\":\"pinkha-owner-release-per-target-minimum-os-v1\",\"targets\":proofs,\n            \"allEmbeddedBinariesAccounted\":True,\"binaryCount\":len(binaries),\"graphStates\":visits,\n            \"sourceDeploymentTargetsChanged\":False,\"systemLibraryAvailabilityTested\":False,\n            \"staticArchiveMemberCompatibilityClaimed\":False,\"runtimeAcceptanceClaimed\":False}\n\ndef safe_ipa_extract(ipa,destination,limits,pulse=lambda:None):",
+          "count": 1,
+          "byteOffset": 23393
+        },
+        {
+          "label": "bind-per-target-effective-xcode-deployment",
+          "before": "               \"CURRENT_PROJECT_VERSION\":request[\"build\"]}\n",
+          "after": "               \"CURRENT_PROJECT_VERSION\":request[\"build\"],\n               \"IPHONEOS_DEPLOYMENT_TARGET\":DEPLOYMENT_TARGETS[target]}\n",
+          "count": 1,
+          "byteOffset": 39213
+        }
+      ]
+    },
+    {
+      "role": "runner",
+      "before": {
+        "gitBlob": "2f23b1d0b9c01a8ca9cfc7ef06c2e491ac40c388",
+        "bytes": 41657,
+        "sha256": "9c29c611ed5861f856d80d0f5b9b7837b85324e1b447f7c86082f531a9f4a7c8"
+      },
+      "after": {
+        "role": "runner",
+        "path": "Tools/OwnerRelease/run_owner_release.py",
+        "gitBlob": "31d7e7c8dd18ba59bf476036739b1343ceb701be",
+        "bytes": 41575,
+        "sha256": "d1bc6da012aa0457ed114d7cb3747e73cbc66de33a850cfca51990b7e701722e"
+      },
+      "operations": [
+        {
+          "label": "bind-exact-minimum-contract",
+          "before": "CONTRACTS_SHA=\"790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734\"",
+          "after": "CONTRACTS_SHA=\"fac80d942e1413f600449ac6ceafbf99909e351fdcd53d90e289d01d94d13ca2\"",
+          "count": 1,
+          "byteOffset": 1107
+        },
+        {
+          "label": "qualify-each-actual-executable-consumer",
+          "before": "    minimum=K.os_version(identities[\"Anytype\"][\"info\"][\"MinimumOSVersion\"])\n",
+          "after": "    minimum_proof=K.binary_minimum_os_check(app,identities,inventory,pulse)\n",
+          "count": 1,
+          "byteOffset": 23431
+        },
+        {
+          "label": "remove-superseded-single-main-comparison",
+          "before": "        require(all(a[\"minimumOS\"]<=minimum for a in arches),\"Embedded native binary requires a newer OS than the app declares\")\n",
+          "after": "",
+          "count": 1,
+          "byteOffset": 24311
+        },
+        {
+          "label": "retain-complete-per-target-proof",
+          "before": "\"codeObjects\":reports,\"completeInventory\":inventory,\"allEmbeddedCodeVerified\":True}",
+          "after": "\"codeObjects\":reports,\"completeInventory\":inventory,\"allEmbeddedCodeVerified\":True,\n           \"perTargetMinimumOS\":minimum_proof}",
+          "count": 1,
+          "byteOffset": 27344
+        }
+      ]
+    },
+    {
+      "role": "originalTestFollower",
+      "before": {
+        "gitBlob": "a2e141f61f2faf97dffaa7ecbb0fc92cf67c7b3a",
+        "bytes": 15632,
+        "sha256": "e83ee5647ca371c8cca1cf9561e824cc3b1cd2e3192a7e218981486f9896d97a"
+      },
+      "after": {
+        "role": "originalTestFollower",
+        "path": "Tools/OwnerRelease/test_owner_release_boundaries.py",
+        "gitBlob": "4b87d88734842201328e586685733e5b62c9d628",
+        "bytes": 15966,
+        "sha256": "8077cdfe7464a0251932e61b791d67f369c9a0e1f3762e540024833d2f67abdb"
+      },
+      "operations": [
+        {
+          "label": "original-build-settings-fixture-binds-current-deployment",
+          "before": "\"SDK_NAME\":\"iphoneos27.0\",\"CODE_SIGN_ENTITLEMENTS\":K.SOURCE_ENTITLEMENTS.get(target,\"\"),",
+          "after": "\"SDK_NAME\":\"iphoneos27.0\",\"IPHONEOS_DEPLOYMENT_TARGET\":K.DEPLOYMENT_TARGETS[target],\n             \"CODE_SIGN_ENTITLEMENTS\":K.SOURCE_ENTITLEMENTS.get(target,\"\"),",
+          "count": 1,
+          "byteOffset": 13130
+        },
+        {
+          "label": "all-four-effective-deployment-refusals",
+          "before": "        bad=copy.deepcopy(rows);bad[-1][\"buildSettings\"][\"PROVISIONING_PROFILE_SPECIFIER\"]=\"\"\n        with self.assertRaisesRegex(ValueError,\"explicit UUID\"): K.build_settings_check(bad,q)",
+          "after": "        bad=copy.deepcopy(rows);bad[-1][\"buildSettings\"][\"PROVISIONING_PROFILE_SPECIFIER\"]=\"\"\n        with self.assertRaisesRegex(ValueError,\"explicit UUID\"): K.build_settings_check(bad,q)\n        for target_index in range(len(rows)):\n            bad=copy.deepcopy(rows);bad[target_index][\"buildSettings\"][\"IPHONEOS_DEPLOYMENT_TARGET\"]=\"99.0\"\n            with self.assertRaisesRegex(ValueError,\"target settings differ\"): K.build_settings_check(bad,q)",
+          "count": 1,
+          "byteOffset": 13882
+        }
+      ]
+    }
+  ],
+  "newFile": {
+    "role": "newTests",
+    "path": "Tools/OwnerRelease/test_owner_release_minimum_os.py",
+    "gitBlob": "82341b3908d83bd67d80ff984cba1853d2b51634",
+    "bytes": 7078,
+    "sha256": "300a07bf4865475d0410498e604db96fc45f06980455e60f26ff3a6c642ef889"
+  },
+  "format": "sequential UTF-8 byte splices; reverse in reverse order including empty afterimage",
+  "sourceOnly": true,
+  "AST": "NOT_RUN",
+  "actualNewTests": "NOT_RUN",
+  "sourceDeploymentTargets": {
+    "Anytype": "27.0",
+    "AnytypeShareExtension": "17.0",
+    "AnytypeNotificationServiceExtension": "17.0",
+    "AnytypeWidgetExtension": "17.0"
+  },
+  "targetSettingsOrCapabilitiesChanged": false,
+  "unchangedOriginals": "All existing profile/signature/certificate/IPA/source/pin/lock/owner/disk/process controls; all11 other original test methods; ready_request remains original for separate post-upload integration."
+}

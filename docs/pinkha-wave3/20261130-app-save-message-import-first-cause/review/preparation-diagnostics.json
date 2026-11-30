@@ -1,0 +1,36 @@
+{
+  "schema": "pinkha-app4-source-evidence-preparation-diagnostics-v1",
+  "originalAppFailure": "UNCHANGED_FAIL",
+  "diagnostics": [
+    {
+      "kind": "provider-truncation",
+      "source": "controls/read-cause.first.py",
+      "returncode": 0,
+      "providerOriginalBytes": 191028,
+      "providerDeliveredBytes": 125747,
+      "correction": "reduce only warning output; preserve full warning set in original whole log and its canonical set hash",
+      "successor": "controls/read-cause.compact.py"
+    },
+    {
+      "kind": "source-reader-query-mismatch",
+      "source": "controls/read-source-join.first.py",
+      "returncode": 1,
+      "literal": "KeyError: 'Tools/Hanlin/source.json'",
+      "correction": "only actual product/PBX rows mandatory; observed Tools absence explicitly asserted; SDK origin separately retained through whole source-contract/materialization"
+    },
+    {
+      "kind": "derived-output-schema",
+      "field": "snapshots[].sourceCommit",
+      "value": null,
+      "reason": "original snapshot fields are commit/files/status/tree; this selector queried optional sourceCommit and does not manufacture it; exact command.sourceCommit and source-contract supply original job binding"
+    },
+    {
+      "kind": "report-partition",
+      "supersededGit": "09cf0b30487991bd45fb6d9701aa901f62a412b1",
+      "correction": "compare literal diagnostic text, not JS object reference identity; original failure/log unaffected"
+    }
+  ],
+  "artifactDownloads": 1,
+  "compilerInvocations": 0,
+  "sourceMutation": false
+}

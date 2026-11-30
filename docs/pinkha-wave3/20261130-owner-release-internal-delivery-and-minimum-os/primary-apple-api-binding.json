@@ -1,0 +1,178 @@
+{
+  "schema": "pinkha-owner-internal-testflight-primary-api-binding-v1",
+  "status": "SOURCE_RESEARCH_ONLY_NO_APPLE_ACCOUNT_CALL",
+  "readiness": {
+    "review": "518abbf38672821b07e1bad65bad5504ceaddab1",
+    "sanitizedOriginals": "254f2f09f7f76acc8128e10aab6c3485f53eb547",
+    "currentAppOrGroupOrDeclarationSelection": false
+  },
+  "operations": [
+    {
+      "operation": "app",
+      "method": "GET",
+      "path": "/v1/apps/{exactAppID}",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_",
+      "purpose": "Check final Bundle ID on the selected existing app."
+    },
+    {
+      "operation": "discover",
+      "method": "GET",
+      "path": "/v1/builds",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds",
+      "filters": [
+        "app",
+        "version",
+        "preReleaseVersion.version"
+      ],
+      "purpose": "Require complete collection and one exact IOS marketing-version/build number candidate; reject ambiguity."
+    },
+    {
+      "operation": "build",
+      "method": "GET",
+      "path": "/v1/builds/{qualifiedBuildID}",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_",
+      "joins": [
+        "app",
+        "preReleaseVersion",
+        "appEncryptionDeclaration"
+      ],
+      "purpose": "Check exact original upload interval, app, platform, version/build, expiry and processing."
+    },
+    {
+      "operation": "processing",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/build/attributes-data.dictionary",
+      "states": [
+        "PROCESSING",
+        "FAILED",
+        "INVALID",
+        "VALID"
+      ],
+      "success": "VALID",
+      "pending": "PROCESSING",
+      "terminalFailure": [
+        "FAILED",
+        "INVALID"
+      ]
+    },
+    {
+      "operation": "detail",
+      "method": "GET",
+      "path": "/v1/builds/{qualifiedBuildID}/buildBetaDetail",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_-buildbetadetail",
+      "joins": [
+        "build"
+      ],
+      "purpose": "Independently bind internal availability to the same build."
+    },
+    {
+      "operation": "internal-state",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/internalbetastate",
+      "states": [
+        "PROCESSING",
+        "PROCESSING_EXCEPTION",
+        "MISSING_EXPORT_COMPLIANCE",
+        "READY_FOR_BETA_TESTING",
+        "IN_BETA_TESTING",
+        "EXPIRED",
+        "IN_EXPORT_COMPLIANCE_REVIEW"
+      ],
+      "deliveryRequires": "IN_BETA_TESTING"
+    },
+    {
+      "operation": "group",
+      "method": "GET",
+      "path": "/v1/betaGroups/{exactExistingGroupID}",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betagroups-_id_",
+      "joins": [
+        "app"
+      ],
+      "requires": {
+        "isInternalGroup": true,
+        "publicLinkEnabled": false
+      },
+      "purpose": "Validate exact owner-selected app-specific group, retaining name and automatic-build setting."
+    },
+    {
+      "operation": "members",
+      "method": "GET",
+      "path": "/v1/betaGroups/{exactExistingGroupID}/relationships/builds",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betagroups-_id_-relationships-builds",
+      "maximum": 200,
+      "pagination": "Refuse any next page or inconsistent total; no partial collection claim."
+    },
+    {
+      "operation": "associate",
+      "method": "POST",
+      "path": "/v1/betaGroups/{exactExistingGroupID}/relationships/builds",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/post-v1-betagroups-_id_-relationships-builds",
+      "body": {
+        "data": [
+          {
+            "type": "builds",
+            "id": "exact qualified build ID"
+          }
+        ]
+      },
+      "expectedHTTP": 204,
+      "purpose": "Add only the one existing build; no replacement or deletion of previous members."
+    },
+    {
+      "operation": "declaration",
+      "method": "GET",
+      "path": "/v1/appEncryptionDeclarations/{exactExistingDeclarationID}",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appencryptiondeclarations-_id_",
+      "stateSource": "https://developer.apple.com/documentation/appstoreconnectapi/appencryptiondeclarationstate",
+      "requires": "Exact existing owner-qualified app/IOS attributes and APPROVED state; no legal classification derived."
+    },
+    {
+      "operation": "compliance",
+      "method": "PATCH",
+      "path": "/v1/builds/{qualifiedBuildID}",
+      "source": "https://developer.apple.com/documentation/appstoreconnectapi/patch-v1-builds-_id_",
+      "requestSchema": "https://developer.apple.com/documentation/appstoreconnectapi/buildupdaterequest/data-data.dictionary",
+      "relationshipSchema": "https://developer.apple.com/documentation/appstoreconnectapi/buildupdaterequest/data-data.dictionary/relationships-data.dictionary/appencryptiondeclaration-data.dictionary",
+      "purpose": "Only fill absent classification from the explicitly supplied legal decision and/or attach the exact approved declaration; refuse conflicting existing fields.",
+      "deprecatedAlternativeNotUsed": "PATCH /v1/builds/{id}/relationships/appEncryptionDeclaration"
+    }
+  ],
+  "identityLimit": "Apple build API does not establish an IPA SHA comparison in this implementation. The proof is local whole IPA, exact original successful altool upload argv/outcome/closure, original absent duplicate admission, and unique exact remote app/version/build/uploadedDate.",
+  "auth": {
+    "originalGit": "e15df46001d1696212419397b727285ccbb0ff79",
+    "wholeSHA256": "79770ca8f986ac8be3961f36c8a2c2612fd7811cf28c727e7c6713db562d053b",
+    "selectedWholeDefinitions": [
+      "auth_require",
+      "es256_der_to_jws",
+      "OriginalKeyES256"
+    ],
+    "newCredentials": false,
+    "newCryptoImplementation": false,
+    "existingEnvironment": "/Users/m1/.config/apple-signing/env.sh",
+    "noSecretsInEvidence": true
+  },
+  "limits": {
+    "HTTPRequests": 128,
+    "HTTPResponseBytes": 2097152,
+    "totalRetainedResponseBytes": 33554432,
+    "maxMutations": 2,
+    "pollSeconds": 15,
+    "maxPolls": 24,
+    "workerSeconds": 600,
+    "originalOwnerChildSeconds": 630,
+    "outerOriginalCleanup": true
+  },
+  "explicitlyAbsentActions": [
+    "app creation",
+    "group creation",
+    "tester invitation",
+    "profile or certificate edits",
+    "export declaration creation",
+    "external beta review",
+    "public links",
+    "App Store version selection",
+    "App Store release",
+    "second IPA upload",
+    "automatic retry of a mutation"
+  ],
+  "nativeMinimumOS": "Separate source/per-target/native dependency qualification remains a required Root gate; no supported-OS change or static archive compatibility acceptance.",
+  "validation": "12 new offline source boundaries and 4 AST parses prepared; NOT_RUN. Previously accepted12+5 are unchanged originals and are not replayed."
+}

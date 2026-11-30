@@ -1,0 +1,14 @@
+{
+  "schema": "whole-source-literal-inverse-v1",
+  "beforeSHA256": "7d899ab8f559466f15cd1a09674ca96e0fa35e9c926a719ecd61d5b3dbdc3506",
+  "afterSHA256": "2fe5bec80b78f136569ff9da195696a219d86cd8a0934d3e60705b9cc8da138f",
+  "operations": [
+    {
+      "before": "out[\"appLog\"][\"allDistinctErrorAndWarningLinesReturned\"]=True\n",
+      "after": "out[\"appLog\"][\"allDistinctErrorAndWarningLinesReturned\"]=False\nwarnings=out[\"appLog\"].pop(\"distinctWarnings\")\nwarning_bytes=json.dumps(warnings,sort_keys=True,separators=(\",\",\":\")).encode()\nout[\"appLog\"][\"completeWarningSet\"]={\"distinctCount\":len(warnings),\"canonicalBytes\":len(warning_bytes),\"sha256\":hashlib.sha256(warning_bytes).hexdigest(),\"retainedWholeInOriginalCompilerLog\":True}\nout[\"appLog\"][\"warningExamples\"]=warnings[:3]\ncandidates=out[\"appLog\"].pop(\"distinctErrors\")\nimport re\nout[\"appLog\"][\"candidateErrorLines\"]=candidates\nout[\"appLog\"][\"genuineCompilerDiagnostics\"]=[row for row in candidates if re.match(r\"^/.*:[0-9]+:[0-9]+: (?:fatal )?error:\",row[\"text\"])]\nout[\"appLog\"][\"diagnosticEchoes\"]=[row for row in candidates if re.match(r\"^\\s*\\|\\s*[`| -]*error:\",row[\"text\"])]\nout[\"appLog\"][\"allGenuineErrorLinesReturned\"]=True\nout[\"appLog\"][\"moduleProgress\"]=[{\"line\":i+1,\"text\":line} for i,line in enumerate(lines) if len(line)<4096 and (\n (\"PinkhaHanlinMessageView.swift\" in line and line.startswith(\"SwiftCompile \")) or\n (\"PinkhaAnyHanlin\" in line and (line.startswith(\"SwiftEmitModule \") or line.startswith(\"Touch \"))) or\n (\"ProtobufMessages.framework\" in line and (line.startswith(\"Touch \") or line.startswith(\"CodeSign \")))\n)]\n",
+      "count": 1
+    }
+  ],
+  "bothDirectionsExact": true,
+  "reason": "Preserve actual first provider truncation; reduce warning output only and explicitly classify genuine path/line compiler diagnostics separately from source excerpts; exact original inputs/resource guards retained"
+}

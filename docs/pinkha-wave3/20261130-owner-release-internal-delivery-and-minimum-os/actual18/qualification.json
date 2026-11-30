@@ -1,0 +1,513 @@
+{
+  "schema": "pinkha-owner-release-combined18-original-qualification-v1",
+  "status": "PASS_ACTUAL_EIGHTEEN_OFFLINE_BOUNDARIES_AND_SIX_AST_NOT_DELIVERY",
+  "originalJob": "job_1e415d7bd972",
+  "rootProviderGit": "823d0609c9bebe08874f223a992106dc389e2104",
+  "sourceHandoffGit": "364ca9cde0851c2a6b7aba3fb18812f89c652822",
+  "sourceIndexGit": "9f9b0d2cacfef7aeb23051fc8ca0cfb3fc205b41",
+  "controller": {
+    "bytes": 284716,
+    "sha256": "6c80e165feefa68ac2021a325faf2933c7f895268c101e62b09a377d031d83eb",
+    "gitBlob": "c4d4f3e77e71a6d3a7941f1849dc8e34e9cc4d2b"
+  },
+  "fixturePlanGit": "701798049b2c209adef76ac0df5dd1d7ffd76e42",
+  "exactSelectors": [
+    "test_owner_release_post_upload.PostUploadBoundaries.test_inactive_missing_legal_and_unconfirmed_owner_refuse",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_original_upload_exact_ipa_identity_and_closure_are_required",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_actual_parent_source_profile_and_runner_proof_are_mandatory",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_unique_build_checks_app_bundle_version_platform_and_upload_interval",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_processing_failure_and_pending_never_associate",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_explicit_classification_fills_only_missing_value_and_conflict_refuses",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_only_exact_existing_approved_app_declaration_can_be_associated",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_external_public_or_other_app_group_is_refused_before_mutation",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_internal_success_uses_one_existing_group_and_retains_older_build",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_missing_association_or_ready_only_readback_stays_pending_without_write_retry",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_lost_mutation_response_is_not_automatically_retried",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_closed_operation_set_rejects_public_or_unselected_payloads",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_actual_load_commands_are_parsed_and_malformed_name_is_refused",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_main_only_native_framework_does_not_raise_extension_support",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_shared_framework_checks_its_real_extension_consumer",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_unproven_code_missing_link_and_escape_refuse_before_acceptance",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_transitive_shared_dependency_uses_extension_minimum",
+    "test_owner_release_boundaries.ReleaseBoundaryTests.test_build_settings_require_all_four_profiles_and_release_flags"
+  ],
+  "actualMethods": 18,
+  "freshPostUpload": 12,
+  "freshMinimumOS": 5,
+  "modifiedOriginal": 1,
+  "actualAST": [
+    {
+      "bytes": 46621,
+      "gitBlob": "7040a81769e34becf082b124d0eaf8364196fb01",
+      "path": "run_owner_release.py",
+      "sha256": "cb3da8fd37e19bd5df15aaa315c3f6d884c9a4e139d1f4b2294a7be0bfc411f4",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 41331,
+      "gitBlob": "f3e51b6567a5624deb026deb5505937c5b89bb2b",
+      "path": "release_contracts.py",
+      "sha256": "73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 40564,
+      "gitBlob": "82f31c092487271f5aeb34279f7b08f788ec14fc",
+      "path": "asc_internal_delivery.py",
+      "sha256": "589b53bbecdd75466f7ea33afffe6b7802976d832622133d9c05601cadd1902c",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 20784,
+      "gitBlob": "2f5719ac44e42e7cf50b2e142496e0008be5d695",
+      "path": "test_owner_release_post_upload.py",
+      "sha256": "3fffbe838919b632e816d0e987cb86c9bd30392eafb4ec1964ee7eecc690d82a",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 7078,
+      "gitBlob": "82341b3908d83bd67d80ff984cba1853d2b51634",
+      "path": "test_owner_release_minimum_os.py",
+      "sha256": "300a07bf4865475d0410498e604db96fc45f06980455e60f26ff3a6c642ef889",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 15966,
+      "gitBlob": "4b87d88734842201328e586685733e5b62c9d628",
+      "path": "test_owner_release_boundaries.py",
+      "sha256": "8077cdfe7464a0251932e61b791d67f369c9a0e1f3762e540024833d2f67abdb",
+      "status": "PASS_AST_PARSE"
+    }
+  ],
+  "scope": "Offline synthetic/input-boundary checks only. No archive/signing/live API/upload/processing/internal group delivery or runtime minimum-OS acceptance.",
+  "originalRecords": [
+    {
+      "relativePath": "receipt.json",
+      "path": "/Users/m1/builds/pinkha-owner-release-post-upload-minimum-os-fixtures-20261130-1/receipt.json",
+      "bytes": 15354,
+      "sha256": "ec7033f5fa1c666bf97e54bbc8b431223d6a5859a1b8472340ff1e4d514c5701",
+      "gitBlob": "fd08956285a2d5558e676e8ab40efd4acef1ddc7",
+      "metadata": {
+        "st_ctime_ns": "1796014546133416402",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626267,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014546133416402",
+        "st_nlink": 1,
+        "st_size": 15354,
+        "st_uid": 501
+      }
+    },
+    {
+      "relativePath": "commands/release-post-upload-minimum-new18/original.log",
+      "path": "/Users/m1/builds/pinkha-owner-release-post-upload-minimum-os-fixtures-20261130-1/commands/release-post-upload-minimum-new18/original.log",
+      "bytes": 3542,
+      "sha256": "9ee086c213bd9a7123a2f8a9ef2600006335ed6106aff2aca45f300de564b359",
+      "gitBlob": "09beabf77ca3b556eb0fa5ec32828eb9016e5fff",
+      "metadata": {
+        "st_ctime_ns": "1796014545136076610",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626206,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014545136076610",
+        "st_nlink": 1,
+        "st_size": 3542,
+        "st_uid": 501
+      }
+    },
+    {
+      "relativePath": "commands/release-post-upload-minimum-new18/result.json",
+      "path": "/Users/m1/builds/pinkha-owner-release-post-upload-minimum-os-fixtures-20261130-1/commands/release-post-upload-minimum-new18/result.json",
+      "bytes": 3349,
+      "sha256": "002054abdce9c65854357b8b3e29c6a8c03c91b2da936f0f3ba9e884953729ea",
+      "gitBlob": "cca13deece0fcca603ac4a0e42d4576f1e0842ca",
+      "metadata": {
+        "st_ctime_ns": "1796014546128898497",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626265,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014546128726706",
+        "st_nlink": 1,
+        "st_size": 3349,
+        "st_uid": 501
+      }
+    },
+    {
+      "relativePath": "commands/release-post-upload-minimum-new18/process-exit.json",
+      "path": "/Users/m1/builds/pinkha-owner-release-post-upload-minimum-os-fixtures-20261130-1/commands/release-post-upload-minimum-new18/process-exit.json",
+      "bytes": 2891,
+      "sha256": "79776bf417a6ad558eed9e95bd6915480b5ad84857ab556008bc460a6a094394",
+      "gitBlob": "a67c8a0b5256ecb6ba635920d9141a7bd889d123",
+      "metadata": {
+        "st_ctime_ns": "1796014546127992333",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626264,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014546127666667",
+        "st_nlink": 1,
+        "st_size": 2891,
+        "st_uid": 501
+      }
+    },
+    {
+      "relativePath": "source-before.json",
+      "path": "/Users/m1/builds/pinkha-owner-release-post-upload-minimum-os-fixtures-20261130-1/source-before.json",
+      "bytes": 4491,
+      "sha256": "9dba1aeecbfe26225b5633873c12eb6573695d6e891385be6bbcffbe9bb1ee23",
+      "gitBlob": "51b5d2e121ac3d80b0fb06d9d44ede849b7dc400",
+      "metadata": {
+        "st_ctime_ns": "1796014544943495067",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626203,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544943495067",
+        "st_nlink": 1,
+        "st_size": 4491,
+        "st_uid": 501
+      }
+    },
+    {
+      "relativePath": "source-after.json",
+      "path": "/Users/m1/builds/pinkha-owner-release-post-upload-minimum-os-fixtures-20261130-1/source-after.json",
+      "bytes": 4491,
+      "sha256": "9dba1aeecbfe26225b5633873c12eb6573695d6e891385be6bbcffbe9bb1ee23",
+      "gitBlob": "51b5d2e121ac3d80b0fb06d9d44ede849b7dc400",
+      "metadata": {
+        "st_ctime_ns": "1796014546131343533",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626266,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014546131343533",
+        "st_nlink": 1,
+        "st_size": 4491,
+        "st_uid": 501
+      }
+    }
+  ],
+  "sourceInputCount": 9,
+  "sourceInputBytes": 258218,
+  "allWholeBytesAndNineStatFieldsUnchanged": true,
+  "originalInputIdentities": {
+    "asc_internal_delivery.py": {
+      "identity": {
+        "bytes": 40564,
+        "gitBlob": "82f31c092487271f5aeb34279f7b08f788ec14fc",
+        "sha256": "589b53bbecdd75466f7ea33afffe6b7802976d832622133d9c05601cadd1902c"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796014544942449903",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626196,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544942449903",
+        "st_nlink": 1,
+        "st_size": 40564,
+        "st_uid": 501
+      }
+    },
+    "original_owner_ES256.py": {
+      "identity": {
+        "bytes": 13863,
+        "gitBlob": "e15df46001d1696212419397b727285ccbb0ff79",
+        "sha256": "79770ca8f986ac8be3961f36c8a2c2612fd7811cf28c727e7c6713db562d053b"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796014544942845527",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626201,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544942845527",
+        "st_nlink": 1,
+        "st_size": 13863,
+        "st_uid": 501
+      }
+    },
+    "owned73bb.py": {
+      "identity": {
+        "bytes": 63344,
+        "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+        "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796014544942926319",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626202,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544942926319",
+        "st_nlink": 1,
+        "st_size": 63344,
+        "st_uid": 501
+      }
+    },
+    "release_contracts.py": {
+      "identity": {
+        "bytes": 41331,
+        "gitBlob": "f3e51b6567a5624deb026deb5505937c5b89bb2b",
+        "sha256": "73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796014544942356070",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626195,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544942356070",
+        "st_nlink": 1,
+        "st_size": 41331,
+        "st_uid": 501
+      }
+    },
+    "request.internal-delivery.inactive.json": {
+      "identity": {
+        "bytes": 8667,
+        "gitBlob": "9e41ac8a911af460ea59add9c7d5b877bd720a1e",
+        "sha256": "8bee42d6c31167566c81e9e7f7b4bce854bf7a0092138daf9d33bab9690ac8e8"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796014544942774903",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626200,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544942774903",
+        "st_nlink": 1,
+        "st_size": 8667,
+        "st_uid": 501
+      }
+    },
+    "run_owner_release.py": {
+      "identity": {
+        "bytes": 46621,
+        "gitBlob": "7040a81769e34becf082b124d0eaf8364196fb01",
+        "sha256": "cb3da8fd37e19bd5df15aaa315c3f6d884c9a4e139d1f4b2294a7be0bfc411f4"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796014544942267445",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626194,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544942267445",
+        "st_nlink": 1,
+        "st_size": 46621,
+        "st_uid": 501
+      }
+    },
+    "test_owner_release_boundaries.py": {
+      "identity": {
+        "bytes": 15966,
+        "gitBlob": "4b87d88734842201328e586685733e5b62c9d628",
+        "sha256": "8077cdfe7464a0251932e61b791d67f369c9a0e1f3762e540024833d2f67abdb"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796014544942686611",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626199,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544942686611",
+        "st_nlink": 1,
+        "st_size": 15966,
+        "st_uid": 501
+      }
+    },
+    "test_owner_release_minimum_os.py": {
+      "identity": {
+        "bytes": 7078,
+        "gitBlob": "82341b3908d83bd67d80ff984cba1853d2b51634",
+        "sha256": "300a07bf4865475d0410498e604db96fc45f06980455e60f26ff3a6c642ef889"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796014544942599861",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626198,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544942599861",
+        "st_nlink": 1,
+        "st_size": 7078,
+        "st_uid": 501
+      }
+    },
+    "test_owner_release_post_upload.py": {
+      "identity": {
+        "bytes": 20784,
+        "gitBlob": "2f5719ac44e42e7cf50b2e142496e0008be5d695",
+        "sha256": "3fffbe838919b632e816d0e987cb86c9bd30392eafb4ec1964ee7eecc690d82a"
+      },
+      "metadata": {
+        "st_ctime_ns": "1796014544942528611",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 90626197,
+        "st_mode": 33152,
+        "st_mtime_ns": "1796014544942528611",
+        "st_nlink": 1,
+        "st_size": 20784,
+        "st_uid": 501
+      }
+    }
+  },
+  "command": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_inactive_missing_legal_and_unconfirmed_owner_refuse",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_original_upload_exact_ipa_identity_and_closure_are_required",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_actual_parent_source_profile_and_runner_proof_are_mandatory",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_unique_build_checks_app_bundle_version_platform_and_upload_interval",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_processing_failure_and_pending_never_associate",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_explicit_classification_fills_only_missing_value_and_conflict_refuses",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_only_exact_existing_approved_app_declaration_can_be_associated",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_external_public_or_other_app_group_is_refused_before_mutation",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_internal_success_uses_one_existing_group_and_retains_older_build",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_missing_association_or_ready_only_readback_stays_pending_without_write_retry",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_lost_mutation_response_is_not_automatically_retried",
+      "test_owner_release_post_upload.PostUploadBoundaries.test_closed_operation_set_rejects_public_or_unselected_payloads",
+      "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_actual_load_commands_are_parsed_and_malformed_name_is_refused",
+      "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_main_only_native_framework_does_not_raise_extension_support",
+      "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_shared_framework_checks_its_real_extension_consumer",
+      "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_unproven_code_missing_link_and_escape_refuse_before_acceptance",
+      "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_transitive_shared_dependency_uses_extension_minimum",
+      "test_owner_release_boundaries.ReleaseBoundaryTests.test_build_settings_require_all_four_profiles_and_release_flags"
+    ],
+    "cwd": "/Users/m1/builds/pinkha-owner-release-post-upload-minimum-os-fixtures-20261130-1",
+    "exitCode": 0,
+    "startedAt": 1796014544.989273,
+    "finishedAt": 1796014546.125579,
+    "timeoutSeconds": 60,
+    "status": "PASS_COMMAND",
+    "pgid": 49112,
+    "positiveClosure": "ABSENT_ESRCH",
+    "observations": [
+      {
+        "at": 1796014546.128226,
+        "status": "ABSENT_ESRCH"
+      }
+    ],
+    "termination": [],
+    "cleanupErrors": []
+  },
+  "originalExitStatus": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION",
+  "originalResultSuppliesLaterPositiveClosure": true,
+  "originalLogWholeHash": "9ee086c213bd9a7123a2f8a9ef2600006335ed6106aff2aca45f300de564b359",
+  "actualUniqueTerminals": [
+    "test_owner_release_post_upload.PostUploadBoundaries.test_inactive_missing_legal_and_unconfirmed_owner_refuse",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_original_upload_exact_ipa_identity_and_closure_are_required",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_actual_parent_source_profile_and_runner_proof_are_mandatory",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_unique_build_checks_app_bundle_version_platform_and_upload_interval",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_processing_failure_and_pending_never_associate",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_explicit_classification_fills_only_missing_value_and_conflict_refuses",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_only_exact_existing_approved_app_declaration_can_be_associated",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_external_public_or_other_app_group_is_refused_before_mutation",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_internal_success_uses_one_existing_group_and_retains_older_build",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_missing_association_or_ready_only_readback_stays_pending_without_write_retry",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_lost_mutation_response_is_not_automatically_retried",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_closed_operation_set_rejects_public_or_unselected_payloads",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_actual_load_commands_are_parsed_and_malformed_name_is_refused",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_main_only_native_framework_does_not_raise_extension_support",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_shared_framework_checks_its_real_extension_consumer",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_unproven_code_missing_link_and_escape_refuse_before_acceptance",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_transitive_shared_dependency_uses_extension_minimum",
+    "test_owner_release_boundaries.ReleaseBoundaryTests.test_build_settings_require_all_four_profiles_and_release_flags"
+  ],
+  "unittestSeconds": 0.027,
+  "locks": [
+    {
+      "after": {
+        "st_ctime_ns": "1795635154463577992",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": "1795635154463577992",
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": "1795635154463577992",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": "1795635154463577992",
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "released": true,
+      "unchanged": true
+    },
+    {
+      "after": {
+        "st_ctime_ns": "1795710884745391182",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": "1795710884745391182",
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": "1795710884745391182",
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": "1795710884745391182",
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+      "released": true,
+      "unchanged": true
+    }
+  ],
+  "ownedAllocatedBeforeReceipt": 598016,
+  "freeAfter": 6121066496,
+  "resourceCauseAttribution": null,
+  "unaffectedOldTestsReplayed": false,
+  "custodyRead": {
+    "reader": {
+      "bytes": 2265,
+      "sha256": "b093b11a37e4baa6122d3bfb13566285de2b054c13d17ae20c2746d6fd63988c",
+      "gitBlob": "7a7086299c5f855557ca87bff6f2e914e8c26c44"
+    },
+    "readerInverse": {
+      "bytes": 7336,
+      "sha256": "0a7ba37c1f3897ab19c2a9508aa111889bf2f36e58fc7ef03223933d558e6934",
+      "gitBlob": "ed524b16023e2375cdf5ae805c33f883d0bba4c2"
+    },
+    "originalReaderGit": "0c05296611b2072259abb0267d8081a6a4d3a8c5",
+    "splices": 3,
+    "files": 6,
+    "bytes": 34118,
+    "seconds": 0.0016048749999999987,
+    "children": 0,
+    "fileWrites": 0,
+    "capBytes": 65536,
+    "wallSeconds": 20,
+    "onlyOperandAndDescriptiveLabelDelta": true
+  },
+  "precision": "Whole original JSON bytes preserved without normalization; validation parses16+digit integers as decimal strings to avoid stat timestamp rounding.",
+  "noAdditionalRuntime": true,
+  "sourceRefChanges": 0,
+  "rootStillOwnsActivation": true
+}

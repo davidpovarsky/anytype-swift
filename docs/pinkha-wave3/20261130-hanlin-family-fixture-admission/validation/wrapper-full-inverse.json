@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "status": "WHOLE_FORWARD_AND_REVERSE_SOURCE_ONLY",
+  "basis": {
+    "repository": "davidpovarsky/anytype-swift",
+    "normalTreePrefix": "docs/pinkha-wave3/20261130-hanlin-fixture-five",
+    "bound": {
+      "bytes": 1936503,
+      "sha256": "fb7bcf78af62bdbc4b2cc6a06e4a8bcc562e4aca879b698ec06d0eec0ffa2c27",
+      "gitBlob": "591e5a972b9db9e8e33641738b182c353dc1ff11"
+    },
+    "payload": {
+      "bytes": 1920322,
+      "sha256": "b26fc77758d310dfca048e596ef581b9c4e1a7f430571c218721d164e7447eda",
+      "gitBlob": "70259405f8a9c5919c9aacac89ac9c84d2b08746"
+    },
+    "template": {
+      "bytes": 16182,
+      "sha256": "041b66b0a7dd2506202067fb6407593eff39c5afa83e3f79d455dba768c776b9",
+      "gitBlob": "18e840d3c654cff7c2fe78267a07fb28cbafb0d6"
+    },
+    "historicalExecution": "The exact 591e wrapper ran five prior source-only tests; this successor claims none of those results for the new predicate."
+  },
+  "selected": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "bound": {
+      "bytes": 1969441,
+      "sha256": "bfc8d44c8f7f717752918a4d945aa01a1a88025f0a97a0e5fd656738d067bc8c",
+      "gitBlob": "8882112eaec1da0145f8c9cb610c7a76a3b5d6c8"
+    },
+    "payload": {
+      "bytes": 1953414,
+      "sha256": "d437f94919538d07fff1b3a2afec0a1fee66bf8b42183cc4702d3796a5dd1577",
+      "gitBlob": "e61d151b26cd3e85ca90a55bdd301ec1c6db2767"
+    },
+    "template": {
+      "bytes": 16028,
+      "sha256": "688a0da3fb0e6826a7f52045cc245971a269d7ba1a355450b6796d4c3915a2e5",
+      "gitBlob": "7bb84e7873c144da0bd31adfaba94d09e832486d"
+    }
+  },
+  "utf8SpliceSemantics": "Apply each complete before→after span at its byteOffset in sequence. Reverse in reverse order with after→before at the same byteOffset. Verify whole side identities before and after.",
+  "controls": [
+    {
+      "role": "template",
+      "beforeRepository": "davidpovarsky/anytype-swift",
+      "afterRepository": "davidpovarsky/hanlin-ai",
+      "before": {
+        "bytes": 16182,
+        "sha256": "041b66b0a7dd2506202067fb6407593eff39c5afa83e3f79d455dba768c776b9",
+        "gitBlob": "18e840d3c654cff7c2fe78267a07fb28cbafb0d6"
+      },
+      "after": {
+        "bytes": 16028,
+        "sha256": "688a0da3fb0e6826a7f52045cc245971a269d7ba1a355450b6796d4c3915a2e5",
+        "gitBlob": "7bb84e7873c144da0bd31adfaba94d09e832486d"
+      },
+      "operations": [
+        {
+          "label": "single-new-family-check",
+          "byteOffset": 23,
+          "before": "\"\"\"Run five new fixture-source admission checks with the unchanged original owner.\"\"\"",
+          "after": "\"\"\"Run one new family-fixture admission check with the unchanged original owner.\"\"\""
+        },
+        {
+          "label": "fresh-source-only-root",
+          "byteOffset": 497,
+          "before": "ROOT = Path(\"/Users/m1/builds/pinkha-hanlin-63bc-fixture-admission-qualification-20261130-1\")",
+          "after": "ROOT = Path(\"/Users/m1/builds/pinkha-hanlin-family-admission-aa992-20261130-1\")"
+        },
+        {
+          "label": "exact-eight-current-inputs",
+          "byteOffset": 4471,
+          "before": "            and plan[\"inputBytes\"] == 1782026 and plan[\"expectedCount\"] == 5,",
+          "after": "            and plan[\"inputBytes\"] == 1814018 and plan[\"expectedCount\"] == 1,"
+        },
+        {
+          "label": "literal-new-source-qualification-role",
+          "byteOffset": 5762,
+          "before": "receipt = {\"schema\": \"pinkha-no-dns-fixture-five-source-actual-v1\", \"status\": \"FAIL\",\n               \"inputCount\": 8, \"inputBytes\": 1782026, \"testsRequested\": 5,",
+          "after": "receipt = {\"schema\": \"pinkha-compiled-family-one-source-actual-v1\", \"status\": \"FAIL\",\n               \"inputCount\": 8, \"inputBytes\": 1814018, \"testsRequested\": 1,"
+        },
+        {
+          "label": "same-owner-private-current-input-roles",
+          "byteOffset": 9596,
+          "before": "        require(plan[\"command\"][\"cwd\"] == \"source/inputs\"\n                and plan[\"inputEnvironment\"] == {\n                    \"HANLIN_FIXTURE_VALIDATION_INPUT\": \"source/inputs\",\n                    \"HANLIN_FIXTURE_VALIDATION_OUTPUT\": \"output\"},\n                \"exact test module cwd and private input/output roles required\")\n        owner = core.Commands(ROOT / \"commands\", ROOT / \"source/inputs\")\n        owner.environment.update(TMPDIR=str(ROOT / \"fixtures\"), PYTHONDONTWRITEBYTECODE=\"1\",\n                                 PYTHONPATH=\"\",\n                                 HANLIN_FIXTURE_VALIDATION_INPUT=str(ROOT / \"source/inputs\"),\n                                 HANLIN_FIXTURE_VALIDATION_OUTPUT=str(ROOT / \"output\"))",
+          "after": "        require(plan[\"command\"][\"cwd\"] == \"source/tests\"\n                and plan[\"inputEnvironment\"] == {\n                    \"HANLIN_FAMILY_VALIDATION_INPUT\": \"source/inputs/family-validation.json\"},\n                \"exact test module cwd and private immutable input manifest required\")\n        owner = core.Commands(ROOT / \"commands\", ROOT / \"source/tests\")\n        owner.environment.update(TMPDIR=str(ROOT / \"fixtures\"), PYTHONDONTWRITEBYTECODE=\"1\",\n                                 PYTHONPATH=\"\",\n                                 HANLIN_FAMILY_VALIDATION_INPUT=str(ROOT / \"source/inputs/family-validation.json\"))"
+        },
+        {
+          "label": "new-single-method-module",
+          "byteOffset": 10423,
+          "before": "        prefix = \"test_fixture_continuation.FixtureContinuationAdmissionTests.\"",
+          "after": "        prefix = \"test_family_fixture_admission.FamilyFixtureAdmissionTests.\""
+        },
+        {
+          "label": "exact-one-selector",
+          "byteOffset": 10594,
+          "before": "        require(argv == plan[\"command\"][\"argv\"] and len(selected) == len(set(selected)) == 5,\n                \"only the five exact NEW source regressions may run\")",
+          "after": "        require(argv == plan[\"command\"][\"argv\"] and len(selected) == len(set(selected)) == 1,\n                \"only the one exact NEW family-source regression may run\")"
+        },
+        {
+          "label": "same-sixty-second-child",
+          "byteOffset": 11188,
+          "before": "        log, terminal = owner.run(argv, \"new-fixture-admission-five\", 60)",
+          "after": "        log, terminal = owner.run(argv, \"new-family-admission-one\", 60)"
+        },
+        {
+          "label": "single-original-result-count",
+          "byteOffset": 11835,
+          "before": "        require(counts == [\"5\"] and re.search(r\"^OK$\", text, re.M)",
+          "after": "        require(counts == [\"1\"] and re.search(r\"^OK$\", text, re.M)"
+        },
+        {
+          "label": "same-positive-closure-requirement",
+          "byteOffset": 12120,
+          "before": "                \"five exact new unittest passes and positive closure required\")",
+          "after": "                \"one exact new unittest pass and positive closure required\")"
+        },
+        {
+          "label": "truthful-one-case-status",
+          "byteOffset": 12197,
+          "before": "        receipt.update(status=\"PASS_FIVE_FIXTURE_ADMISSION_SOURCE_REGRESSIONS_NOT_PRODUCT_ACCEPTANCE\",",
+          "after": "        receipt.update(status=\"PASS_ONE_FAMILY_FIXTURE_ADMISSION_NOT_PRODUCT_ACCEPTANCE\","
+        },
+        {
+          "label": "new-owned-result-path",
+          "byteOffset": 12387,
+          "before": "str(ROOT / \"commands/new-fixture-admission-five/result.json\")",
+          "after": "str(ROOT / \"commands/new-family-admission-one/result.json\")"
+        },
+        {
+          "label": "same-result-whole-hash",
+          "byteOffset": 12497,
+          "before": "(ROOT / \"commands/new-fixture-admission-five/result.json\").read_bytes()",
+          "after": "(ROOT / \"commands/new-family-admission-one/result.json\").read_bytes()"
+        },
+        {
+          "label": "same-fail-closed-terminal",
+          "byteOffset": 15580,
+          "before": "receipt[\"status\"] != \"PASS_FIVE_FIXTURE_ADMISSION_SOURCE_REGRESSIONS_NOT_PRODUCT_ACCEPTANCE\"",
+          "after": "receipt[\"status\"] != \"PASS_ONE_FAMILY_FIXTURE_ADMISSION_NOT_PRODUCT_ACCEPTANCE\""
+        }
+      ]
+    },
+    {
+      "role": "launcher",
+      "beforeRepository": "davidpovarsky/anytype-swift",
+      "afterRepository": "davidpovarsky/hanlin-ai",
+      "before": {
+        "bytes": 6220,
+        "sha256": "9a91ea332bd4f51c44293c7a106e08d8930363119ba19fbea5f8d6f225b026c5",
+        "gitBlob": "158d6fd30da3275631fa53114dd324755bc7ff7c"
+      },
+      "after": {
+        "bytes": 6206,
+        "sha256": "740ba9510b6c78eea2ead20ef99c5a4ec0e45baae08d311a172f8e8ab15906d7",
+        "gitBlob": "8c5a75e452dc354687e8660f4e1de0e6ca77ca34"
+      },
+      "operations": [
+        {
+          "label": "fresh-current-family-root",
+          "byteOffset": 228,
+          "before": "ROOT = Path(\"/Users/m1/builds/pinkha-hanlin-63bc-fixture-admission-qualification-20261130-1\")",
+          "after": "ROOT = Path(\"/Users/m1/builds/pinkha-hanlin-family-admission-aa992-20261130-1\")"
+        },
+        {
+          "label": "exact-source-byte-count",
+          "byteOffset": 1374,
+          "before": "SOURCE_BYTES = 1936503",
+          "after": "SOURCE_BYTES = 1969441"
+        },
+        {
+          "label": "exact-source-sha256",
+          "byteOffset": 1397,
+          "before": "SOURCE_SHA256 = \"fb7bcf78af62bdbc4b2cc6a06e4a8bcc562e4aca879b698ec06d0eec0ffa2c27\"",
+          "after": "SOURCE_SHA256 = \"bfc8d44c8f7f717752918a4d945aa01a1a88025f0a97a0e5fd656738d067bc8c\""
+        },
+        {
+          "label": "exact-source-git-blob",
+          "byteOffset": 1480,
+          "before": "SOURCE_GIT_BLOB = \"591e5a972b9db9e8e33641738b182c353dc1ff11\"",
+          "after": "SOURCE_GIT_BLOB = \"8882112eaec1da0145f8c9cb610c7a76a3b5d6c8\""
+        }
+      ]
+    },
+    {
+      "role": "preflight",
+      "beforeRepository": "davidpovarsky/anytype-swift",
+      "afterRepository": "davidpovarsky/hanlin-ai",
+      "before": {
+        "bytes": 2313,
+        "sha256": "1c46ec7e9ea302496231352b490aee064138329a458a89ad3d554ff5f716a65c",
+        "gitBlob": "7f982bf1b7645c3e9bec2e859a4debd52e4267a5"
+      },
+      "after": {
+        "bytes": 2299,
+        "sha256": "8b68dfa204aeb6fc7da373539396fa662c1d2f2f8026e837cf689314bb50b0bf",
+        "gitBlob": "46cbec9599b1e6fccce2703b57af5957f0ab6259"
+      },
+      "operations": [
+        {
+          "label": "fresh-current-family-root",
+          "byteOffset": 219,
+          "before": "ROOT = Path(\"/Users/m1/builds/pinkha-hanlin-63bc-fixture-admission-qualification-20261130-1\")",
+          "after": "ROOT = Path(\"/Users/m1/builds/pinkha-hanlin-family-admission-aa992-20261130-1\")"
+        }
+      ]
+    }
+  ],
+  "payloadLosslessReconstruction": {
+    "semantics": "For either side, authenticate every named whole Git blob and read its exact UTF-8 body. Emit literal {\"plan\": + planJSON + ,\"authorization\": + authorizationJSON + ,\"bodies\":{ + ordered JSON.stringify(path):JSON.stringify(body) members joined by commas + }}. No reformatting, omissions or normalization. Authenticate the complete payload identity. This gives exact old and new payloads without recursively duplicating whole source/specification bodies.",
+    "before": {
+      "encoding": "UTF-8",
+      "topLevelKeyOrder": [
+        "plan",
+        "authorization",
+        "bodies"
+      ],
+      "planJSON": "{\"root\":\"/Users/m1/builds/pinkha-hanlin-63bc-fixture-admission-qualification-20261130-1\",\"inputCount\":8,\"inputBytes\":1782026,\"expectedCount\":5,\"inputs\":[{\"path\":\"inputs/current_preparation_reuse.py\",\"bytes\":71114,\"sha256\":\"2cc42080f091c2948786ee3b393a4982b9567f03840be158183e65e26843e482\",\"gitBlob\":\"38bccc16929a77be918edf8853807f34e0d3a530\"},{\"path\":\"inputs/sdk_mini_composition_inputs.json\",\"bytes\":1453136,\"sha256\":\"216cc449d6a96c562e942969447c5a256f6a66ce3b1a67694076efe4f8b81419\",\"gitBlob\":\"d9b0e2d24a65cede68e3ef766d2970ae45869cb8\"},{\"path\":\"inputs/sdk_mini_composition.py\",\"bytes\":146797,\"sha256\":\"42f1ebe478f48618c794deadf77ff32f5936d56a41a086745bbea5fd89ed7856\",\"gitBlob\":\"40075c5f34dd1b5a08d35883eff8d9c528667758\"},{\"path\":\"inputs/test_fixture_continuation.py\",\"bytes\":13869,\"sha256\":\"e3e15ffd96e29c77038d7c8d1158655d9550e9585564d548b978384fbc118867\",\"gitBlob\":\"7984f8a983de3fcb9b1f39e4137d5941aa0f0630\"},{\"path\":\"inputs/test_system_compiler_admission.py\",\"bytes\":7536,\"sha256\":\"7c372ebd48d3f175159493c62391f6790fc0b939bcdad5a1604b5295bb8ff48c\",\"gitBlob\":\"3a8714352ed9a1d62092b80f7af71aab90efe36d\"},{\"path\":\"inputs/test_current_preparation_reuse.py\",\"bytes\":4572,\"sha256\":\"aa6efc43562977d6d1702d293b0078a9f9e0f4e69f9e19e2f350de49b2cde3dc\",\"gitBlob\":\"12316c756107cdfe33d4f1afd5308cb2ec3bd0bd\"},{\"path\":\"inputs/HanlinScriptWidgetExecutionLifetimeTests.swift\",\"bytes\":21658,\"sha256\":\"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\"gitBlob\":\"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"},{\"path\":\"controls/owned73bb.py\",\"bytes\":63344,\"sha256\":\"73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a\",\"gitBlob\":\"84d83377bf23fa25e7b4cd598bcf3a6fd9159187\"}],\"resource\":{\"freshAdmissionBytes\":2298478592,\"liveFloorBytes\":2147483648,\"concurrentReserveBytes\":134217728,\"ownedAllocationCapBytes\":16777216,\"providerControlAllowanceBytes\":4194304,\"maximumBoundSentinelContentBytes\":2097152,\"stagingMaximumSeconds\":45,\"phaseMaximumSeconds\":120,\"childMaximumSeconds\":60,\"originalOwnerFloorChanged\":false},\"syntaxOnlySources\":[\"inputs/sdk_mini_composition.py\",\"inputs/current_preparation_reuse.py\",\"inputs/test_fixture_continuation.py\"],\"selectedTests\":[\"test_full_sdk_selection_requires_exact_one_fixture_and_preserves_other_1024\",\"test_direct_child_preserves_all_three_literal_generations_and_refuses_relabel\",\"test_physical_census_refuses_second_source_change_or_fixture_guard_bypass\",\"test_real_originals_reuse_only_four_passes_and_preserve_failed_five\",\"test_original_log_command_status_and_current_test_source_drift_are_refused\"],\"command\":{\"argv\":[\"/opt/homebrew/opt/python@3.12/bin/python3.12\",\"-B\",\"-m\",\"unittest\",\"-v\",\"test_fixture_continuation.FixtureContinuationAdmissionTests.test_full_sdk_selection_requires_exact_one_fixture_and_preserves_other_1024\",\"test_fixture_continuation.FixtureContinuationAdmissionTests.test_direct_child_preserves_all_three_literal_generations_and_refuses_relabel\",\"test_fixture_continuation.FixtureContinuationAdmissionTests.test_physical_census_refuses_second_source_change_or_fixture_guard_bypass\",\"test_fixture_continuation.FixtureContinuationAdmissionTests.test_real_originals_reuse_only_four_passes_and_preserve_failed_five\",\"test_fixture_continuation.FixtureContinuationAdmissionTests.test_original_log_command_status_and_current_test_source_drift_are_refused\"],\"cwd\":\"source/inputs\",\"timeoutSeconds\":60},\"inputEnvironment\":{\"HANLIN_FIXTURE_VALIDATION_INPUT\":\"source/inputs\",\"HANLIN_FIXTURE_VALIDATION_OUTPUT\":\"output\"},\"scope\":\"Five NEW Python source-admission tests and AST-only parse of the exact changed Python controls/harness. No accepted four-method replay, no Swift methods, compiler, installer, network, artifact download, system compiler metadata, product acceptance or ref mutation.\",\"outputScope\":\"Only new source-regression/AST acceptance; current Swift5/App/native/device remains NOT_RUN.\",\"wholeInputsImmutable\":true,\"automaticRetry\":false}",
+      "authorizationJSON": "{\"rootOwner\":\"/root\",\"date\":\"2026-11-30\",\"decision\":\"Root requested the exact bounded single-child qualification; Root will perform the sole invocation only after reviewing this whole source.\",\"scope\":\"Five NEW exact Python source-admission tests and three AST parses; no accepted four replay, compiler/system-tool observation, artifact download or product acceptance.\",\"resourceControl\":\"Both original nonblocking locks; unchanged2GiB floor plus128MiB reserve;16MiB owned total;45s staging/120s phase/60s child.\",\"providerAccounting\":\"4MiB charged within16MiB for up to two bounded2MiB provider transport/control copies. The retained executed control under the owned root is additionally counted by actual allocated blocks.\",\"reviewRequiredBeforeInvocation\":true,\"automaticRetry\":false,\"workflowOrProductActivationAuthorized\":false}",
+      "bodiesInOrder": [
+        {
+          "path": "inputs/current_preparation_reuse.py",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 71114,
+          "sha256": "2cc42080f091c2948786ee3b393a4982b9567f03840be158183e65e26843e482",
+          "gitBlob": "38bccc16929a77be918edf8853807f34e0d3a530"
+        },
+        {
+          "path": "inputs/sdk_mini_composition_inputs.json",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 1453136,
+          "sha256": "216cc449d6a96c562e942969447c5a256f6a66ce3b1a67694076efe4f8b81419",
+          "gitBlob": "d9b0e2d24a65cede68e3ef766d2970ae45869cb8"
+        },
+        {
+          "path": "inputs/sdk_mini_composition.py",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 146797,
+          "sha256": "42f1ebe478f48618c794deadf77ff32f5936d56a41a086745bbea5fd89ed7856",
+          "gitBlob": "40075c5f34dd1b5a08d35883eff8d9c528667758"
+        },
+        {
+          "path": "inputs/test_fixture_continuation.py",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 13869,
+          "sha256": "e3e15ffd96e29c77038d7c8d1158655d9550e9585564d548b978384fbc118867",
+          "gitBlob": "7984f8a983de3fcb9b1f39e4137d5941aa0f0630"
+        },
+        {
+          "path": "inputs/test_system_compiler_admission.py",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 7536,
+          "sha256": "7c372ebd48d3f175159493c62391f6790fc0b939bcdad5a1604b5295bb8ff48c",
+          "gitBlob": "3a8714352ed9a1d62092b80f7af71aab90efe36d"
+        },
+        {
+          "path": "inputs/test_current_preparation_reuse.py",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 4572,
+          "sha256": "aa6efc43562977d6d1702d293b0078a9f9e0f4e69f9e19e2f350de49b2cde3dc",
+          "gitBlob": "12316c756107cdfe33d4f1afd5308cb2ec3bd0bd"
+        },
+        {
+          "path": "inputs/HanlinScriptWidgetExecutionLifetimeTests.swift",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 21658,
+          "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+          "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+        },
+        {
+          "path": "controls/owned73bb.py",
+          "repository": "davidpovarsky/anytype-swift",
+          "bytes": 63344,
+          "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+          "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187"
+        }
+      ],
+      "expected": {
+        "bytes": 1920322,
+        "sha256": "b26fc77758d310dfca048e596ef581b9c4e1a7f430571c218721d164e7447eda",
+        "gitBlob": "70259405f8a9c5919c9aacac89ac9c84d2b08746"
+      }
+    },
+    "after": {
+      "encoding": "UTF-8",
+      "topLevelKeyOrder": [
+        "plan",
+        "authorization",
+        "bodies"
+      ],
+      "planJSON": "{\"root\":\"/Users/m1/builds/pinkha-hanlin-family-admission-aa992-20261130-1\",\"inputCount\":8,\"inputBytes\":1814018,\"expectedCount\":1,\"inputs\":[{\"path\":\"Scripts/ProductSplit/sdk_mini_composition.py\",\"bytes\":148062,\"sha256\":\"29f5ba695d55594f8af8e36c4b67ae309af3d7f2168e2bfc6ec6ab32ab3b760c\",\"gitBlob\":\"345c88dbbe52d5655d9f165c34b5ab458b956b4d\"},{\"path\":\"Scripts/Runtime/current_preparation_reuse.py\",\"bytes\":73198,\"sha256\":\"b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386\",\"gitBlob\":\"b2dae74212c8e0e6d5970afee166dcf1b920edcb\"},{\"path\":\"Scripts/ProductSplit/sdk_mini_composition_inputs.json\",\"bytes\":1473281,\"sha256\":\"b1dc5236ad9c81bb522ab889a462c58beb2fac57487b97cf7c342a1dbbc8c6e9\",\"gitBlob\":\"b6d1d210b265cd4e300e2898a0958928b5a97346\"},{\"path\":\"originals/lifetime-fixture-aa992.swift\",\"bytes\":21658,\"sha256\":\"3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954\",\"gitBlob\":\"e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff\"},{\"path\":\"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift\",\"bytes\":21870,\"sha256\":\"8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c\",\"gitBlob\":\"7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06\"},{\"path\":\"tests/test_family_fixture_admission.py\",\"bytes\":10866,\"sha256\":\"22d856fd08b90f5e8f1462f74fba2629c2c95d80ee200f2f73adac8320587b1e\",\"gitBlob\":\"25ca0f83104f224fc113f3f9b51464c6ec17e466\"},{\"path\":\"inputs/family-validation.json\",\"bytes\":1739,\"sha256\":\"76b88f2f4dc9e84fb48e6b99b37b77d46f0ddaf5f02f7f02079296eeb377137a\",\"gitBlob\":\"f0f225568f125823e97b6c907ebef7efbd4ec8d0\"},{\"path\":\"controls/owned73bb.py\",\"bytes\":63344,\"sha256\":\"73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a\",\"gitBlob\":\"84d83377bf23fa25e7b4cd598bcf3a6fd9159187\"}],\"resource\":{\"freshAdmissionBytes\":2298478592,\"liveFloorBytes\":2147483648,\"concurrentReserveBytes\":134217728,\"ownedAllocationCapBytes\":16777216,\"providerControlAllowanceBytes\":4194304,\"maximumBoundSentinelContentBytes\":2097152,\"stagingMaximumSeconds\":45,\"phaseMaximumSeconds\":120,\"childMaximumSeconds\":60,\"originalOwnerFloorChanged\":false},\"syntaxOnlySources\":[\"Scripts/ProductSplit/sdk_mini_composition.py\",\"Scripts/Runtime/current_preparation_reuse.py\",\"tests/test_family_fixture_admission.py\"],\"selectedTests\":[\"test_exact_family_successor_admission_and_refusals\"],\"command\":{\"argv\":[\"/opt/homebrew/opt/python@3.12/bin/python3.12\",\"-B\",\"-m\",\"unittest\",\"-v\",\"test_family_fixture_admission.FamilyFixtureAdmissionTests.test_exact_family_successor_admission_and_refusals\"],\"cwd\":\"source/tests\",\"timeoutSeconds\":60},\"inputEnvironment\":{\"HANLIN_FAMILY_VALIDATION_INPUT\":\"source/inputs/family-validation.json\"},\"scope\":\"One NEW source-admission regression exercises the actual head_scope, family lineage and complete1024+1 source predicates, exact refusal cases and unchanged five-method suffix. Three real Python AST parses. No older accepted test, Swift runtime, compiler, installer, network, artifact, system compiler metadata or product acceptance.\",\"outputScope\":\"Only the one new source regression and three AST results; the five genuine Swift lifetime methods and product acceptance remain NOT_RUN.\",\"wholeInputsImmutable\":true,\"automaticRetry\":false}",
+      "authorizationJSON": "{\"rootOwner\":\"/root\",\"date\":\"2026-11-30\",\"decision\":\"Root requested the exact bounded single-child qualification; Root will perform the sole invocation only after reviewing this whole source.\",\"scope\":\"One NEW source-admission regression exercises the actual head_scope, family lineage and complete1024+1 source predicates, exact refusal cases and unchanged five-method suffix. Three real Python AST parses. No older accepted test, Swift runtime, compiler, installer, network, artifact, system compiler metadata or product acceptance.\",\"resourceControl\":\"Both original nonblocking locks; unchanged2GiB floor plus128MiB reserve;16MiB owned total;45s staging/120s phase/60s child.\",\"providerAccounting\":\"Unchanged4MiB charged within16MiB for two bounded provider/control copies plus the original192KiB small-control/metadata allowance. Exact new allocated bytes must pass the unchanged launch guard. Retained executed control is additionally charged by actual blocks.\",\"reviewRequiredBeforeInvocation\":true,\"automaticRetry\":false,\"workflowOrProductActivationAuthorized\":false}",
+      "bodiesInOrder": [
+        {
+          "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 148062,
+          "sha256": "29f5ba695d55594f8af8e36c4b67ae309af3d7f2168e2bfc6ec6ab32ab3b760c",
+          "gitBlob": "345c88dbbe52d5655d9f165c34b5ab458b956b4d"
+        },
+        {
+          "path": "Scripts/Runtime/current_preparation_reuse.py",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 73198,
+          "sha256": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386",
+          "gitBlob": "b2dae74212c8e0e6d5970afee166dcf1b920edcb"
+        },
+        {
+          "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 1473281,
+          "sha256": "b1dc5236ad9c81bb522ab889a462c58beb2fac57487b97cf7c342a1dbbc8c6e9",
+          "gitBlob": "b6d1d210b265cd4e300e2898a0958928b5a97346"
+        },
+        {
+          "path": "originals/lifetime-fixture-aa992.swift",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 21658,
+          "sha256": "3b7ed67db03e0bb94feeacef0a2e0cee7f54916ea16f7236495ca14c8f279954",
+          "gitBlob": "e9f4db13c30d165bd6d7dfe37e7ff4594586d9ff"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetExecutionLifetimeTests.swift",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 21870,
+          "sha256": "8a88b472aabaf0b7f29a024733f632a0a58497d2c4c6f82c44bea6ef0eb5037c",
+          "gitBlob": "7f0dfe0752bd86acb5286c75bcfd3df2cb2e2b06"
+        },
+        {
+          "path": "tests/test_family_fixture_admission.py",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 10866,
+          "sha256": "22d856fd08b90f5e8f1462f74fba2629c2c95d80ee200f2f73adac8320587b1e",
+          "gitBlob": "25ca0f83104f224fc113f3f9b51464c6ec17e466"
+        },
+        {
+          "path": "inputs/family-validation.json",
+          "repository": "davidpovarsky/hanlin-ai",
+          "bytes": 1739,
+          "sha256": "76b88f2f4dc9e84fb48e6b99b37b77d46f0ddaf5f02f7f02079296eeb377137a",
+          "gitBlob": "f0f225568f125823e97b6c907ebef7efbd4ec8d0"
+        },
+        {
+          "path": "controls/owned73bb.py",
+          "repository": "davidpovarsky/anytype-swift",
+          "bytes": 63344,
+          "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+          "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187"
+        }
+      ],
+      "expected": {
+        "bytes": 1953414,
+        "sha256": "d437f94919538d07fff1b3a2afec0a1fee66bf8b42183cc4702d3796a5dd1577",
+        "gitBlob": "e61d151b26cd3e85ca90a55bdd301ec1c6db2767"
+      }
+    }
+  },
+  "boundReconstruction": {
+    "semantics": "In the authenticated template replace each unique token exactly once with payload whole UTF-8 text, its decimal byte length, and its full lowercase SHA256 respectively. Authenticate the complete bound source. Either side is reconstructed solely from its selected originals and full recipes.",
+    "tokens": [
+      "__HANLIN_PAYLOAD_UTF8__",
+      "__HANLIN_PAYLOAD_BYTES__",
+      "__HANLIN_PAYLOAD_SHA256__"
+    ],
+    "before": {
+      "repository": "davidpovarsky/anytype-swift",
+      "template": {
+        "bytes": 16182,
+        "sha256": "041b66b0a7dd2506202067fb6407593eff39c5afa83e3f79d455dba768c776b9",
+        "gitBlob": "18e840d3c654cff7c2fe78267a07fb28cbafb0d6"
+      },
+      "payload": {
+        "bytes": 1920322,
+        "sha256": "b26fc77758d310dfca048e596ef581b9c4e1a7f430571c218721d164e7447eda",
+        "gitBlob": "70259405f8a9c5919c9aacac89ac9c84d2b08746"
+      },
+      "bound": {
+        "bytes": 1936503,
+        "sha256": "fb7bcf78af62bdbc4b2cc6a06e4a8bcc562e4aca879b698ec06d0eec0ffa2c27",
+        "gitBlob": "591e5a972b9db9e8e33641738b182c353dc1ff11"
+      }
+    },
+    "after": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "template": {
+        "bytes": 16028,
+        "sha256": "688a0da3fb0e6826a7f52045cc245971a269d7ba1a355450b6796d4c3915a2e5",
+        "gitBlob": "7bb84e7873c144da0bd31adfaba94d09e832486d"
+      },
+      "payload": {
+        "bytes": 1953414,
+        "sha256": "d437f94919538d07fff1b3a2afec0a1fee66bf8b42183cc4702d3796a5dd1577",
+        "gitBlob": "e61d151b26cd3e85ca90a55bdd301ec1c6db2767"
+      },
+      "bound": {
+        "bytes": 1969441,
+        "sha256": "bfc8d44c8f7f717752918a4d945aa01a1a88025f0a97a0e5fd656738d067bc8c",
+        "gitBlob": "8882112eaec1da0145f8c9cb610c7a76a3b5d6c8"
+      }
+    }
+  },
+  "owner": {
+    "repository": "davidpovarsky/anytype-swift",
+    "bytes": 63344,
+    "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+    "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+    "unchanged": true
+  },
+  "verification": {
+    "utf8Splices": 19,
+    "oldPayloadExact": true,
+    "newPayloadExact": true,
+    "oldBoundExact": true,
+    "newBoundExact": true,
+    "wholeOwnerExact": true,
+    "inputs": 8,
+    "inputBytes": 1814018,
+    "PythonAST": "NOT_RUN",
+    "newPredicate": "NOT_RUN",
+    "hostInvocation": false,
+    "workflowOrReferenceMutation": false
+  }
+}

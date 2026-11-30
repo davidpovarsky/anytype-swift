@@ -1,0 +1,131 @@
+{
+  "schema": "pinkha-owner-combined18-source-fixture-plan-v1",
+  "ready": false,
+  "root": "/Users/m1/builds/pinkha-owner-release-post-upload-minimum-os-fixtures-20261130-1",
+  "inputs": {
+    "run_owner_release.py": {
+      "bytes": 46621,
+      "sha256": "cb3da8fd37e19bd5df15aaa315c3f6d884c9a4e139d1f4b2294a7be0bfc411f4",
+      "gitBlob": "7040a81769e34becf082b124d0eaf8364196fb01"
+    },
+    "release_contracts.py": {
+      "bytes": 41331,
+      "sha256": "73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59",
+      "gitBlob": "f3e51b6567a5624deb026deb5505937c5b89bb2b"
+    },
+    "asc_internal_delivery.py": {
+      "bytes": 40564,
+      "sha256": "589b53bbecdd75466f7ea33afffe6b7802976d832622133d9c05601cadd1902c",
+      "gitBlob": "82f31c092487271f5aeb34279f7b08f788ec14fc"
+    },
+    "test_owner_release_post_upload.py": {
+      "bytes": 20784,
+      "sha256": "3fffbe838919b632e816d0e987cb86c9bd30392eafb4ec1964ee7eecc690d82a",
+      "gitBlob": "2f5719ac44e42e7cf50b2e142496e0008be5d695"
+    },
+    "test_owner_release_minimum_os.py": {
+      "bytes": 7078,
+      "sha256": "300a07bf4865475d0410498e604db96fc45f06980455e60f26ff3a6c642ef889",
+      "gitBlob": "82341b3908d83bd67d80ff984cba1853d2b51634"
+    },
+    "test_owner_release_boundaries.py": {
+      "bytes": 15966,
+      "sha256": "8077cdfe7464a0251932e61b791d67f369c9a0e1f3762e540024833d2f67abdb",
+      "gitBlob": "4b87d88734842201328e586685733e5b62c9d628"
+    },
+    "request.internal-delivery.inactive.json": {
+      "bytes": 8667,
+      "sha256": "8bee42d6c31167566c81e9e7f7b4bce854bf7a0092138daf9d33bab9690ac8e8",
+      "gitBlob": "9e41ac8a911af460ea59add9c7d5b877bd720a1e"
+    },
+    "original_owner_ES256.py": {
+      "bytes": 13863,
+      "sha256": "79770ca8f986ac8be3961f36c8a2c2612fd7811cf28c727e7c6713db562d053b",
+      "gitBlob": "e15df46001d1696212419397b727285ccbb0ff79"
+    },
+    "owned73bb.py": {
+      "bytes": 63344,
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187"
+    }
+  },
+  "inputFiles": 9,
+  "inputBytes": 258218,
+  "wrapper": {
+    "bytes": 284716,
+    "sha256": "6c80e165feefa68ac2021a325faf2933c7f895268c101e62b09a377d031d83eb",
+    "gitBlob": "c4d4f3e77e71a6d3a7941f1849dc8e34e9cc4d2b"
+  },
+  "wrapperInverse": {
+    "bytes": 1023370,
+    "sha256": "e815adcbbf8318922e38a527eba236f9e56f5a2056085a3337e6814b8ce04fd9",
+    "gitBlob": "b024e30567626e0754d5cf22be55ac3bd95cb40e",
+    "splices": 13
+  },
+  "selectors": [
+    "test_owner_release_post_upload.PostUploadBoundaries.test_inactive_missing_legal_and_unconfirmed_owner_refuse",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_original_upload_exact_ipa_identity_and_closure_are_required",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_actual_parent_source_profile_and_runner_proof_are_mandatory",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_unique_build_checks_app_bundle_version_platform_and_upload_interval",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_processing_failure_and_pending_never_associate",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_explicit_classification_fills_only_missing_value_and_conflict_refuses",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_only_exact_existing_approved_app_declaration_can_be_associated",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_external_public_or_other_app_group_is_refused_before_mutation",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_internal_success_uses_one_existing_group_and_retains_older_build",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_missing_association_or_ready_only_readback_stays_pending_without_write_retry",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_lost_mutation_response_is_not_automatically_retried",
+    "test_owner_release_post_upload.PostUploadBoundaries.test_closed_operation_set_rejects_public_or_unselected_payloads",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_actual_load_commands_are_parsed_and_malformed_name_is_refused",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_main_only_native_framework_does_not_raise_extension_support",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_shared_framework_checks_its_real_extension_consumer",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_unproven_code_missing_link_and_escape_refuse_before_acceptance",
+    "test_owner_release_minimum_os.ReleaseMinimumOSTests.test_transitive_shared_dependency_uses_extension_minimum",
+    "test_owner_release_boundaries.ReleaseBoundaryTests.test_build_settings_require_all_four_profiles_and_release_flags"
+  ],
+  "expectedCount": 18,
+  "freshPostUpload": 12,
+  "freshMinimumOS": 5,
+  "modifiedOriginal": [
+    "test_build_settings_require_all_four_profiles_and_release_flags"
+  ],
+  "originalUnchangedMethodsReplayed": 0,
+  "previousEnvironmentFiveReplayed": 0,
+  "AST": 6,
+  "resource": {
+    "freshBytes": 2298478592,
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "ownedCapBytes": 16777216,
+    "conservativeOwnedBytes": 4194304,
+    "perFile": 2097152,
+    "childSeconds": 60,
+    "phaseSeconds": 120,
+    "providerSeconds": 180,
+    "processGroups": 1
+  },
+  "originalOwner": {
+    "bytes": 63344,
+    "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+    "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187"
+  },
+  "originalSuccessfulEnvironmentFive": {
+    "wrapper": "aaff9c9beb7243d3e1b972f7b593e4a7dd3f4f37",
+    "handoff": "aa2c2eb258a3626e665a5f45178e87f3960bf352",
+    "replayed": false
+  },
+  "rootMinimumSourceInverse": "dad060a479f46f1f3e73206aa49a8e11c617bbd2",
+  "sourceOnly": {
+    "AppleAPICalls": 0,
+    "credentialsRead": 0,
+    "signingOrArchive": 0,
+    "ProductBuilds": 0,
+    "networkChildren": 0
+  },
+  "locks": [
+    "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+    "/Users/m1/caches/.scaleway-cache-maintenance.lock"
+  ],
+  "wholeSourceMetadataBeforeAfter": "All nine exact whole input identities and original nine stat fields unchanged; original command/result/log/exit plus positive group absence retained.",
+  "execution": "NOT_RUN_ROOT_REVIEW_REQUIRED_BEFORE_ONE_INVOCATION",
+  "scopeLimit": "Only new offline source boundaries. No actual archive, IPA, OS/device compatibility, Apple export classification, processing or internal delivery acceptance."
+}

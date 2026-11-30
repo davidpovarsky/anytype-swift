@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "before": {
+    "repository": "davidpovarsky/anytype-swift",
+    "bytes": 5069,
+    "sha256": "7296113a22b3ad292259bd47ab46dedbc2349a1296ad604462b1c3fd35675095",
+    "gitBlob": "7ac8a1415fe479dd1932436e7a46b8682d0c6ffd"
+  },
+  "after": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "bytes": 5047,
+    "sha256": "a2f70b2c58a030eb80a94e6bc1f0125465ffdb40394e00c5d0741cecc6c55984",
+    "gitBlob": "9fb02f8812df885cae9d8d282108b6aa86ee4bfc"
+  },
+  "operations": [
+    {
+      "label": "current-closed-root",
+      "byteOffset": 279,
+      "before": "/Users/m1/builds/pinkha-hanlin-63bc-fixture-admission-qualification-20261130-1",
+      "after": "/Users/m1/builds/pinkha-hanlin-family-admission-aa992-20261130-1"
+    },
+    {
+      "label": "current-command-original.log",
+      "byteOffset": 390,
+      "before": "commands/new-fixture-admission-five/original.log",
+      "after": "commands/new-family-admission-one/original.log"
+    },
+    {
+      "label": "current-command-result.json",
+      "byteOffset": 444,
+      "before": "commands/new-fixture-admission-five/result.json",
+      "after": "commands/new-family-admission-one/result.json"
+    },
+    {
+      "label": "current-command-process-exit.json",
+      "byteOffset": 497,
+      "before": "commands/new-fixture-admission-five/process-exit.json",
+      "after": "commands/new-family-admission-one/process-exit.json"
+    },
+    {
+      "label": "exact-observed-receipt-size",
+      "byteOffset": 3489,
+      "before": "len(raw) == 4484",
+      "after": "len(raw) == 4099"
+    },
+    {
+      "label": "exact-observed-receipt-sha",
+      "byteOffset": 3538,
+      "before": "370aef693108e4c4cc894d63cd9418314901c1a08b8570a5cb081a72a5eb0ef6",
+      "after": "3ab9f80295db6e1fde4152dffc2595743047ef9e11fb8436e38a03864c3ee913"
+    },
+    {
+      "label": "source-role-only",
+      "byteOffset": 4289,
+      "before": "pinkha-fixture-five-seven-originals-read-v1",
+      "after": "pinkha-family-one-seven-originals-read-v1"
+    }
+  ],
+  "wholeForwardReverse": "PASS",
+  "unchangedBounds": {
+    "logicalBytes": 131072,
+    "outputBytes": 262144,
+    "seconds": 15,
+    "freshDiskBytes": 2298478592,
+    "liveDiskBytes": 2281701376,
+    "children": 0,
+    "programWrites": 0,
+    "importsOfCandidateCode": 0,
+    "testsReplayed": 0,
+    "networkRequests": 0
+  },
+  "invocation": "Root authorized one seven-leaf read of the closed new1 output; no retry.",
+  "runtime": "NOT_INVOKED"
+}

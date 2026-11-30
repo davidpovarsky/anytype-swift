@@ -1,0 +1,10 @@
+{
+  "schema": "root-explicit-readmission-after-transient-original-lock-refusal-v1",
+  "priorJob": "job_ee944d8e2ff5",
+  "priorTests": 0,
+  "priorAST": 0,
+  "priorRootCreated": false,
+  "priorProvider": "d5a1863aace61d0bdf61e8cfe23d2d7de00bee3a",
+  "interveningReadOnlyObservation": "Exact lsof on maintenance lock returned exit1/no records; this alone is not proof of lock ownership or process closure.",
+  "decision": "One explicit later launch using the same authenticated retained private source; original fresh namespace, disk, lock and process controls are unchanged and decide admission. No automatic loop, lock bypass, duplicate upload or accepted-test replay."
+}

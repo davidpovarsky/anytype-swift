@@ -10,6 +10,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import posixpath
 from pathlib import Path, PurePosixPath
 import plistlib
 import re
@@ -23,6 +24,9 @@ SCHEMA="pinkha-owner-release-request-v1"
 TEAM="NA6HPWARQ2"
 CERTIFICATE="644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
 TARGETS=("Anytype","AnytypeShareExtension","AnytypeNotificationServiceExtension","AnytypeWidgetExtension")
+# Exact current Release-MiniAppsOwner declarations; no deployment target is raised.
+DEPLOYMENT_TARGETS={"Anytype":"27.0","AnytypeShareExtension":"17.0",
+                    "AnytypeNotificationServiceExtension":"17.0","AnytypeWidgetExtension":"17.0"}
 BUNDLE_PATHS={"Anytype":".","AnytypeShareExtension":"PlugIns/AnytypeShareExtension.appex",
              "AnytypeNotificationServiceExtension":"PlugIns/AnytypeNotificationServiceExtension.appex",
              "AnytypeWidgetExtension":"PlugIns/AnytypeWidgetExtension.appex"}
@@ -101,11 +105,16 @@ def json_ref(row,pulse=lambda:None,maximum=32*MIB):
 def ready_request(request):
     require(request.get("schema")==SCHEMA and request.get("ready") is True,
             "Inactive Release proposal: Root-qualified activation request is required")
-    require(request.get("phase") in ("archive-export","asc-validation","asc-upload"),"Fixed Release phase required")
+    require(request.get("phase") in ("archive-export","asc-validation","asc-upload","asc-internal-delivery"),"Fixed Release phase required")
     auth=request.get("authorization",{})
     if request["phase"]=="archive-export":
         require(auth.get("archive") is True and auth.get("export") is True,"Separate archive/export authorization required")
     elif request["phase"]=="asc-validation": require(auth.get("ascValidation") is True,"ASC validation authorization required")
+    elif request["phase"]=="asc-internal-delivery":
+        require(auth.get("ascValidation") is True and auth.get("testFlightUpload") is False
+                and request.get("postUpload",{}).get("authorization",{}).get("observeProcessing") is True
+                and request["postUpload"]["authorization"].get("associateExistingInternalGroup") is True,
+                "Explicit internal completion authorization required; no second upload")
     else: require(auth.get("testFlightUpload") is True and auth.get("ascValidation") is True,"Explicit TestFlight upload authorization required")
     require(request.get("ownerDecision",{}).get("confirmed") is True,"Final owner Bundle decision is absent")
     decision=request["ownerDecision"]
@@ -263,7 +272,7 @@ def macho(path,pulse=lambda:None):
             cpu,sub,kind,count,command_bytes,flags,reserved=struct.unpack(endian+"7I",head[4:32])
             require(cpu==0x0100000c and 0<count<=4096 and 32+command_bytes<=size
                     and command_bytes<=16*MIB,"Device ARM64/load-command identity required")
-            commands=get(off+32,command_bytes);pos=0;platforms=[];uuids=[];signature=False
+            commands=get(off+32,command_bytes);pos=0;platforms=[];uuids=[];signature=False;dependencies=[];rpaths=[]
             for _ in range(count):
                 require(pos+8<=len(commands),"Truncated Mach-O command")
                 cmd,length=struct.unpack(endian+"II",commands[pos:pos+8])
@@ -274,6 +283,19 @@ def macho(path,pulse=lambda:None):
                     platform,minos,sdk,ntools=struct.unpack(endian+"4I",body[8:24])
                     require(length==24+ntools*8,"Build-version tools span")
                     platforms.append({"platform":platform,"minimumOS":minos,"sdk":sdk})
+                if cmd in (0xc,0x80000018,0x8000001f,0x20,0x80000023,0x8000001c):
+                    header=12 if cmd==0x8000001c else 24
+                    require(length>=header,"Dynamic load command header truncated")
+                    string_offset=struct.unpack(endian+"I",body[8:12])[0]
+                    require(header<=string_offset<length,"Dynamic load string offset outside command")
+                    terminator=body.find(b"\0",string_offset)
+                    require(string_offset<terminator and terminator-string_offset<=4096,
+                            "Bounded terminated dynamic load name required")
+                    name=body[string_offset:terminator].decode("utf-8")
+                    require(all(ord(x)>=32 for x in name),"Control characters in dynamic load name")
+                    if cmd==0x8000001c: rpaths.append(name)
+                    else: dependencies.append({"path":name,"command":cmd,"weak":cmd==0x80000018})
+                    require(len(rpaths)<=64 and len(dependencies)<=512,"Dynamic dependency count bound")
                 if cmd==0x1b:
                     require(length==24,"UUID command span");uuids.append(body[8:24].hex())
                 if cmd==0x1d:
@@ -284,7 +306,8 @@ def macho(path,pulse=lambda:None):
             require(pos==len(commands) and len(platforms)==1 and platforms[0]["platform"]==2,
                     "Actual iOS device platform required; simulator/Mac slices refused")
             require(kind in (2,6,8) and signature and len(uuids)==1,"Signed executable/dylib/bundle identity required")
-            rows.append({"cpu":cpu,"subtype":sub,"fileType":kind,"uuid":uuids[0],**platforms[0]})
+            rows.append({"cpu":cpu,"subtype":sub,"fileType":kind,"uuid":uuids[0],**platforms[0],
+                         "dependencies":dependencies,"rpaths":rpaths})
         require(len(rows)==1,"Current archive is a single ARM64 device architecture; extra architectures require review")
         after=os.fstat(fd)
         require(all(getattr(before,k)==getattr(after,k) for k in STAT_FIELDS),"Binary changed during parse")
@@ -301,6 +324,8 @@ def bundle_identity(app,request,pulse=lambda:None):
                 and info.get("CFBundleShortVersionString")==request["version"]
                 and info.get("CFBundleVersion")==request["build"],"Bundle/version/build differs for "+target)
         require(info.get("CFBundleSupportedPlatforms")==["iPhoneOS"],"Device iPhoneOS product required")
+        require(os_version(info.get("MinimumOSVersion"))==os_version(DEPLOYMENT_TARGETS[target]),
+                "Bundle minimum OS differs from the exact original target declaration: "+target)
         name=info.get("CFBundleExecutable")
         require(isinstance(name,str) and relative(name).as_posix()==name and "/" not in name,"Exact executable name")
         executable=physical(path/name)
@@ -338,6 +363,100 @@ def code_inventory(app,limits,pulse=lambda:None):
                 if rows: code[rel]=rows
     require(code and len(code)<=limits["maxCodeObjects"],"Bounded nonempty actual binary inventory required")
     return {"files":files,"binaries":code,"codeBundles":sorted(bundles),"entries":count}
+
+def binary_minimum_os_check(app,identities,inventory,pulse=lambda:None):
+    """Check actual embedded dependency consumers; never infer shared ownership by folder."""
+    app=physical(app,directory=True);binaries=inventory["binaries"]
+    require(set(identities)==set(TARGETS) and binaries,"Complete original target/binary set required")
+    require(len(binaries)<=DEFAULT_LIMITS["maxCodeObjects"],"Embedded binary count bound")
+    for rel,rows in binaries.items():
+        relative(rel)
+        require(len(rows)==1 and rows[0]["platform"]==2,"One original device slice per binary required")
+        require(isinstance(rows[0].get("dependencies"),list) and isinstance(rows[0].get("rpaths"),list),
+                "Actual dynamic load metadata required; no inferred dependency graph")
+    def system_path(value):
+        normalized=posixpath.normpath(value)
+        return value.startswith("/") and normalized.startswith(("/usr/lib/","/System/Library/"))
+    def local(base,suffix):
+        require(not suffix.startswith("/") and "\0" not in suffix,"Relative embedded dependency suffix required")
+        normalized=posixpath.normpath(posixpath.join(base,suffix))
+        require(normalized!=".." and not normalized.startswith("../") and not normalized.startswith("/"),
+                "Dynamic dependency escapes the application")
+        resolved=(app/normalized).resolve(strict=False)
+        require(resolved.is_relative_to(app),"Dynamic dependency symlink escapes the application")
+        return resolved.relative_to(app).as_posix()
+    def expand(value,loader,executable):
+        for token,base in (("@loader_path",posixpath.dirname(loader)),
+                           ("@executable_path",posixpath.dirname(executable))):
+            if value==token or value.startswith(token+"/"):
+                return ("local",local(base,value[len(token):].lstrip("/")))
+        require(system_path(value),"Unsupported or non-device dynamic search path")
+        return ("system",posixpath.normpath(value))
+    proofs={};all_reached=set();visits=0
+    for target in TARGETS:
+        identity=identities[target];declared=identity["info"].get("MinimumOSVersion")
+        minimum=os_version(declared)
+        require(minimum==os_version(DEPLOYMENT_TARGETS[target]),"Target declaration changed: "+target)
+        executable=Path(identity["executable"]).relative_to(app).as_posix()
+        require(executable in binaries and binaries[executable][0]["fileType"]==2,
+                "Each target executable must be an actual device executable")
+        pending=[(executable,())];seen=set();reached=set();edges=[]
+        while pending:
+            pulse();rel,inherited=pending.pop();row=binaries[rel][0]
+            search=[]
+            for value in row["rpaths"]:
+                entry=expand(value,rel,executable)
+                if entry not in search: search.append(entry)
+            for entry in inherited:
+                if entry not in search: search.append(entry)
+            require(len(search)<=128,"Inherited dynamic search path bound")
+            key=(rel,tuple(search))
+            if key in seen: continue
+            seen.add(key);visits+=1
+            require(visits<=4096,"Embedded consumer graph traversal bound")
+            require(row["minimumOS"]<=minimum,
+                    "Embedded binary requires a newer OS than its actual consumer: "+target+" -> "+rel)
+            reached.add(rel);all_reached.add(rel)
+            for dependency in row["dependencies"]:
+                name=dependency["path"];selected=None;external=False
+                if name.startswith("@rpath/"):
+                    suffix=name[len("@rpath/"):]
+                    require(suffix and not suffix.startswith("/") and "@" not in suffix,
+                            "Exact run-path dependency name required")
+                    matches=[];system_candidates=[]
+                    for kind,base in search:
+                        if kind=="local":
+                            candidate=local(base,suffix)
+                            if candidate in binaries and candidate not in matches: matches.append(candidate)
+                        else:
+                            candidate=posixpath.normpath(posixpath.join(base,suffix))
+                            # Swift system dylibs may be supplied by the device shared cache.
+                            if base=="/usr/lib/swift" and re.fullmatch(r"libswift[A-Za-z0-9_]+\.dylib",suffix):
+                                system_candidates.append(candidate)
+                    # dyld selects the first existing embedded path in load-command order.
+                    if matches: selected=matches[0]
+                    else:
+                        require(system_candidates,"Missing embedded dependency, including weak links: "+name)
+                        external=True
+                elif name.startswith(("@loader_path/","@executable_path/")):
+                    kind,selected=expand(name,rel,executable)
+                    require(kind=="local" and selected in binaries,"Missing explicit embedded dependency: "+name)
+                else:
+                    require(system_path(name),"Unqualified dynamic dependency: "+name)
+                    external=True
+                edges.append({"loader":rel,"loadCommand":dependency["command"],"installName":name,
+                              "binary":selected,"systemDependency":external,"weak":dependency["weak"]})
+                if selected is not None:
+                    require(binaries[selected][0]["fileType"]==6,"Linked embedded dependency must be a dylib")
+                    pending.append((selected,tuple(search)))
+        proofs[target]={"minimumOSVersion":declared,"encodedMinimumOS":minimum,"executable":executable,
+                        "binaries":sorted(reached),"dependencies":edges}
+    require(all_reached==set(binaries),
+            "Embedded code has no proven executable consumer; explicit runtime-loading evidence is required")
+    return {"schema":"pinkha-owner-release-per-target-minimum-os-v1","targets":proofs,
+            "allEmbeddedBinariesAccounted":True,"binaryCount":len(binaries),"graphStates":visits,
+            "sourceDeploymentTargetsChanged":False,"systemLibraryAvailabilityTested":False,
+            "staticArchiveMemberCompatibilityClaimed":False,"runtimeAcceptanceClaimed":False}
 
 def safe_ipa_extract(ipa,destination,limits,pulse=lambda:None):
     ipa=physical(ipa);require(ipa.stat().st_size<=limits["maxArchiveBytes"],"IPA archive bound")
@@ -483,7 +602,8 @@ def build_settings_check(rows,request):
         settings=found[0]
         exact={"CONFIGURATION":"Release-MiniAppsOwner","PRODUCT_BUNDLE_IDENTIFIER":request["ownerDecision"]["bundleIDs"][target],
                "DEVELOPMENT_TEAM":TEAM,"CODE_SIGN_STYLE":"Manual","MARKETING_VERSION":request["version"],
-               "CURRENT_PROJECT_VERSION":request["build"]}
+               "CURRENT_PROJECT_VERSION":request["build"],
+               "IPHONEOS_DEPLOYMENT_TARGET":DEPLOYMENT_TARGETS[target]}
         require(all(settings.get(k)==v for k,v in exact.items()),"Effective owner Release target settings differ")
         require(settings.get("PROVISIONING_PROFILE_SPECIFIER","").lower()==request["profiles"][target]["uuid"].lower(),
                 "Effective per-target profile is not the explicit UUID")

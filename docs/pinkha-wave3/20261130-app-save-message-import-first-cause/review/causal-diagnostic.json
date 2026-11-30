@@ -1,0 +1,224 @@
+{
+  "schema": "pinkha-current-app4-whole-causal-diagnostic-v1",
+  "status": "ACTUAL_APP_COMPILE_FAIL_SOURCE_FIX_PREPARED",
+  "runID": "46349827990",
+  "attempt": 1,
+  "source": "4fd6067478d80e1cc60465357e4a3265c1d0a665",
+  "currentParent": "7e2ae31949e32d84dc4509d386c931b1c32e51b5",
+  "jobID": "141620552401",
+  "artifact": {
+    "archive": {
+      "bytes": 446027128,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-current-app-run-46349827990-20261130-1/app.evidence.original.zip",
+      "sha256": "a5a8ded33a7f16de3605a40c12abd55244533d728bfcc89aa4bf5c8b737089cf"
+    },
+    "expandedBytes": 481713707,
+    "memberCount": 758,
+    "memberIndex": {
+      "bytes": 174637,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-current-app-run-46349827990-20261130-1/app.zip-members.original.json",
+      "sha256": "400534f4abb906f1368acc65f395652ebe6299dac4a76e55e94f69f625d59090"
+    },
+    "role": "app"
+  },
+  "intakeReceipt": {
+    "gitBlob": "70c3ecbe2f49505345b642f24497488dd71c449c",
+    "bytes": 1783,
+    "sha256": "0bc1073b1bc7e3e790297241aef1234cbc0743e8543ae42b8ccbd01ef2f556a4"
+  },
+  "originalAppLog": {
+    "CRC": 1225401231,
+    "bytes": 11641702,
+    "mode": 33188,
+    "path": "commands/app/original.log",
+    "sha256": "a28238e9fecfa483d10e66fc90af82fdb9d80dc6f59de623af890cd65f6ac40a"
+  },
+  "lineCount": 47174,
+  "genuineCompilerDiagnostics": [
+    {
+      "lines": [
+        45198
+      ],
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift:64:23: error: cannot find type 'HanlinToolInvocationID' in scope"
+    },
+    {
+      "lines": [
+        45206
+      ],
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift:65:41: error: cannot find type 'HanlinToolInvocationID' in scope"
+    },
+    {
+      "lines": [
+        45214
+      ],
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift:68:26: error: cannot find type 'HanlinToolInvocationID' in scope"
+    }
+  ],
+  "distinctCausalMessages": 1,
+  "diagnosticEchoes": [
+    {
+      "lines": [
+        45202
+      ],
+      "text": "   |                       `- error: cannot find type 'HanlinToolInvocationID' in scope"
+    },
+    {
+      "lines": [
+        45210
+      ],
+      "text": "   |                                         `- error: cannot find type 'HanlinToolInvocationID' in scope"
+    },
+    {
+      "lines": [
+        45218
+      ],
+      "text": "   |                          `- error: cannot find type 'HanlinToolInvocationID' in scope"
+    }
+  ],
+  "nonDiagnosticSourceExcerpts": [
+    {
+      "lines": [
+        45103
+      ],
+      "text": "203 |     private func observeUI27Startup(_ phase: String, consumed: ApplicationState? = nil, error: Error? = nil) {"
+    },
+    {
+      "lines": [
+        45297
+      ],
+      "text": "108 |                             pending: PinkhaHeartSemanticAnchorPending, error: Error) {"
+    },
+    {
+      "lines": [
+        45305
+      ],
+      "text": "426 |     private func fail(_ error: Error) {"
+    },
+    {
+      "lines": [
+        45313
+      ],
+      "text": "165 |     private func observeSourceEntry(_ stage: String, error: Error? = nil) {"
+    },
+    {
+      "lines": [
+        45321
+      ],
+      "text": "19 |     static func message(for error: Error) -> String {"
+    },
+    {
+      "lines": [
+        45385
+      ],
+      "text": "444 |     private func show(error: Error, on editor: EditorPageController) {"
+    },
+    {
+      "lines": [
+        45409
+      ],
+      "text": "317 |         originalError: Error"
+    },
+    {
+      "lines": [
+        45417
+      ],
+      "text": " 8 |     static func classify(_ error: Error) -> TorahRelatedDocumentsAccessError? {"
+    }
+  ],
+  "warnings": {
+    "occurrences": 476,
+    "canonicalBytes": 131707,
+    "distinctCount": 442,
+    "retainedWholeInOriginalCompilerLog": true,
+    "sha256": "747763333c8c2d04e8758952993b9d010c8c1ff9067ff3ab9f85115d02adc2e1"
+  },
+  "commands": {
+    "count": 133,
+    "exitZero": 132,
+    "failed": [
+      {
+        "cleanupErrors": [],
+        "exitCode": 65,
+        "ownedGroupAbsent": true,
+        "path": "commands/app/result.json",
+        "pgid": 37648,
+        "status": "FAIL",
+        "stopReason": null,
+        "termination": []
+      }
+    ],
+    "allGroupsPositivelyAbsent": true,
+    "anySignals": false
+  },
+  "actualModuleProgress": [
+    {
+      "line": 27844,
+      "text": "Touch /Users/runner/work/_temp/pinkha-current-native-46349827990-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PinkhaAnyHanlin_PinkhaHanlinUI.bundle (in target 'PinkhaAnyHanlin_PinkhaHanlinUI' from project 'PinkhaAnyHanlin')"
+    },
+    {
+      "line": 29349,
+      "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46349827990-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/ProtobufMessages.framework (in target 'ProtobufMessages-product' from project 'ProtobufMessages')"
+    },
+    {
+      "line": 31571,
+      "text": "Touch /Users/runner/work/_temp/pinkha-current-native-46349827990-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/ProtobufMessages.framework (in target 'ProtobufMessages-product' from project 'ProtobufMessages')"
+    },
+    {
+      "line": 32231,
+      "text": "SwiftEmitModule normal arm64 Emitting\\ module\\ for\\ PinkhaHanlinCore (in target 'PinkhaHanlinCore' from project 'PinkhaAnyHanlin')"
+    },
+    {
+      "line": 34447,
+      "text": "SwiftEmitModule normal arm64 Emitting\\ module\\ for\\ PinkhaAnyHanlin (in target 'PinkhaAnyHanlin' from project 'PinkhaAnyHanlin')"
+    },
+    {
+      "line": 41452,
+      "text": "Touch /Users/runner/work/_temp/pinkha-current-native-46349827990-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/PinkhaHanlinCore.framework (in target 'PinkhaHanlinCore' from project 'PinkhaAnyHanlin')"
+    },
+    {
+      "line": 43157,
+      "text": "SwiftEmitModule normal arm64 Emitting\\ module\\ for\\ PinkhaHanlinUI (in target 'PinkhaHanlinUI' from project 'PinkhaAnyHanlin')"
+    },
+    {
+      "line": 43231,
+      "text": "SwiftCompile normal arm64 Compiling\\ PinkhaHanlinMessageSpeech.swift,\\ PinkhaHanlinMessageView.swift,\\ PinkhaHanlinOriginalMarkdownSavePlanner.swift,\\ PinkhaHanlinPresentationHost.swift,\\ PinkhaHanlinReceiptPresentationState.swift,\\ PinkhaHanlinSaveMessageAcceptanceDriver.swift,\\ PinkhaHanlinSaveMessageAcceptanceFixture.swift /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageSpeech.swift /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageView.swift /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinOriginalMarkdownSavePlanner.swift /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinPresentationHost.swift /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinReceiptPresentationState.swift /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptanceDriver.swift /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptanceFixture.swift (in target 'PinkhaHanlinUI' from project 'PinkhaAnyHanlin')"
+    },
+    {
+      "line": 43237,
+      "text": "SwiftCompile normal arm64 /Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageView.swift (in target 'PinkhaHanlinUI' from project 'PinkhaAnyHanlin')"
+    },
+    {
+      "line": 43904,
+      "text": "Touch /Users/runner/work/_temp/pinkha-current-native-46349827990-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/PinkhaAnyHanlin.framework (in target 'PinkhaAnyHanlin' from project 'PinkhaAnyHanlin')"
+    },
+    {
+      "line": 45049,
+      "text": "Touch /Users/runner/work/_temp/pinkha-current-native-46349827990-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/PinkhaHanlinUI_32DA143A82A91D61_PackageProduct.framework (in target 'PinkhaHanlinUIdynamic-product' from project 'PinkhaAnyHanlin')"
+    }
+  ],
+  "preservation": {
+    "archiveExpanded": false,
+    "compilerReplay": false,
+    "originalFailurePreserved": true,
+    "firstProviderTruncationPreserved": true,
+    "correctedOutputOnlyReadCompleted": true,
+    "originalMetadataUnchanged": true
+  },
+  "validationLimits": {
+    "app": "FAIL",
+    "completeUIBuild": "NOT_REACHED",
+    "runtime": "NOT_RUN",
+    "previousMessageViewFix": "ACTUAL_COMPILED_AND_LINKED_PINKHAHANLINUI_MODULE",
+    "nativeProductsRebuilt": false,
+    "sourceFixCompiled": false
+  },
+  "metadataCorrection": {
+    "supersededUnattachedReviewGit": "09cf0b30487991bd45fb6d9701aa901f62a412b1",
+    "reason": "Partition candidate error lines by their exact text rather than object-reference equality; no original compiler input/output changed",
+    "genuineCompilerDiagnosticCount": 3,
+    "echoCount": 3,
+    "sourceExcerptCount": 8
+  }
+}

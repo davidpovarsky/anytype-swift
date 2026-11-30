@@ -1,0 +1,137 @@
+{
+  "schema": "pinkha-app4-save-message-import-fix-handoff-v1",
+  "status": "WHOLE_ORIGINAL_APP4_FAIL_QUALIFIED_MINIMAL_FIX_PUBLISHED_BY_ROOT",
+  "repository": "davidpovarsky/anytype-swift",
+  "publicationPrefix": "docs/pinkha-wave3/20261130-app-save-message-import-first-cause",
+  "index": {
+    "path": "index.json",
+    "gitBlob": "bd18996847b68f6cecaae31d342125b457d36479",
+    "bytes": 20466,
+    "sha256": "458101db4b36e76e3a27091d32d5507ec22561ee65f2a2971981c034b54d8479",
+    "mode": "100644",
+    "origin": "complete57-file original custody and finite source fix"
+  },
+  "actualRun": {
+    "id": "46349827990",
+    "attempt": 1,
+    "job": "141620552401",
+    "source": "4fd6067478d80e1cc60465357e4a3265c1d0a665",
+    "conclusion": "failure",
+    "productsUpload": "skipped"
+  },
+  "sourceFix": {
+    "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift",
+    "before": "6eec820279ed6b64682159b9c1b6f5eb92c96508",
+    "after": "892c15ee199801c36d5967df1eb7d6606ccc1f01",
+    "inverse": {
+      "path": "source/whole-source-inverse.json",
+      "gitBlob": "6b3cac1a9202ffb98d0ae3b8cd58c18301bd0200",
+      "bytes": 991,
+      "sha256": "24b39c3517e64c9f5801b8a800bb3c809cdad9d4cb980e9e5e7ba8d3c839e9e1",
+      "mode": "100644",
+      "origin": "exact current7e/compiled4fd beforeimage"
+    },
+    "publishedCommit": "947f95730a7e45a1a3fc39cba369004fcfcd45d7",
+    "currentParent": "7e2ae31949e32d84dc4509d386c931b1c32e51b5",
+    "linesAdded": 1,
+    "nonImportBytesExact": true
+  },
+  "cause": {
+    "distinctMessage": "cannot find type 'HanlinToolInvocationID' in scope",
+    "locations": [
+      "64:23",
+      "65:41",
+      "68:26"
+    ],
+    "genuineDiagnostics": 3,
+    "declaringModule": "HanlinPlatformContracts",
+    "directTargetDependencyAlreadyPresent": true,
+    "otherFiveWriteSiblingsUnchanged": true,
+    "fullCompilerLog": {
+      "CRC": 1225401231,
+      "bytes": 11641702,
+      "mode": 33188,
+      "path": "commands/app/original.log",
+      "sha256": "a28238e9fecfa483d10e66fc90af82fdb9d80dc6f59de623af890cd65f6ac40a"
+    }
+  },
+  "originals": {
+    "archive": {
+      "bytes": 446027128,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-current-app-run-46349827990-20261130-1/app.evidence.original.zip",
+      "sha256": "a5a8ded33a7f16de3605a40c12abd55244533d728bfcc89aa4bf5c8b737089cf"
+    },
+    "index": {
+      "path": "originals/zip-members.original.json",
+      "gitBlob": "7f0b668f4c78f701cb1d10818ac47bb8766d4880",
+      "bytes": 174637,
+      "sha256": "400534f4abb906f1368acc65f395652ebe6299dac4a76e55e94f69f625d59090",
+      "mode": "100644",
+      "origin": "whole174637B original index joined/rehashed"
+    },
+    "receipt": {
+      "path": "originals/intake-receipt.original.json",
+      "gitBlob": "70c3ecbe2f49505345b642f24497488dd71c449c",
+      "bytes": 1783,
+      "sha256": "0bc1073b1bc7e3e790297241aef1234cbc0743e8543ae42b8ccbd01ef2f556a4",
+      "mode": "100644",
+      "origin": "actual one connector custody receipt"
+    },
+    "wholeCausalQualification": {
+      "path": "review/whole-causal-qualification.json",
+      "gitBlob": "9cca492dadb0c2074f35e66edfd966813e6dadda",
+      "bytes": 68397,
+      "sha256": "a84f87e65d3cb723d19e93987da5254170e81ebd35d5f6f693cb3c105d6195bb",
+      "mode": "100644",
+      "origin": "actual original zero-child whole log/closure qualification"
+    },
+    "sourceSnapshotQualification": {
+      "path": "review/source-snapshot-qualification.json",
+      "gitBlob": "0daa2398e6de18d12a1950dfcecdb27dcff7a89e",
+      "bytes": 28222,
+      "sha256": "b96874d12d7ae1d224d00d69a45471d20a262c8537179aec06f762b1b3f72bf6",
+      "mode": "100644",
+      "origin": "whole original two5183-file maps, actual production file and PBX identities"
+    },
+    "diagnostic": {
+      "path": "review/causal-diagnostic.json",
+      "gitBlob": "0bd5cc550ea6ad3a4f789096334a0e1acf4de656",
+      "bytes": 9335,
+      "sha256": "910595a20582dcb8a3b010a6015ad925ccd8ddafea936ab68a4e2783cb347cd4",
+      "mode": "100644",
+      "origin": "complete actual causal diagnostic, source excerpts separately classified"
+    },
+    "sourceProof": {
+      "path": "review/source-preservation.json",
+      "gitBlob": "6f8aaceaa56d273dda1bcdb52819344930e96a12",
+      "bytes": 5498,
+      "sha256": "13f8925db1eef558790e271421da2e94711f7c8729d2f8f55f60bae15e414cd1",
+      "mode": "100644",
+      "origin": "whole6 siblings +shipping2ae declaration+PBX direct dependency"
+    }
+  },
+  "scope": {
+    "commands": 133,
+    "exitZero": 132,
+    "appExitCode": 65,
+    "allGroupsPositivelyAbsent": true,
+    "signals": 0,
+    "previousHanlinViewActualCompiledModule": true,
+    "fullAppAccepted": false,
+    "completeUIProducts": false,
+    "runtime": false,
+    "physicalDevice": false,
+    "release": false
+  },
+  "preservedDiagnostics": [
+    "first provider output truncation",
+    "first source row reader missing Tools/Hanlin/source.json",
+    "initial unattached report partition corrected without changing original data"
+  ],
+  "next": {
+    "app5Run": "46353993787",
+    "owner": "Root sole watcher; Apple sole intake only on terminal",
+    "uninvokedUIConsumer": "inactive source work resumes"
+  }
+}

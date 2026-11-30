@@ -1,0 +1,315 @@
+{
+  "schema": "pinkha-owner-post-upload-minimum-source-proof-v1",
+  "status": "WHOLE_SOURCE_INVERSES_CLOSED_RUNTIME_AND_AST_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceOperations": {
+    "modified": 3,
+    "added": 4,
+    "forwardReverseSplices": 22,
+    "rootMinimumSplices": 14,
+    "postUploadSplices": 8,
+    "wholeBeforeAfterPairs": 3
+  },
+  "sourceEndpoints": [
+    {
+      "path": "Tools/OwnerRelease/release_contracts.py",
+      "before": {
+        "bytes": 32840,
+        "sha256": "790fe3e5e0dd695ee191c081679bdbd79bf4609514a245ef00b51b7f4383e734",
+        "gitBlob": "ecc00eb7048a367682e5adf2fb934499e6e5cb4a"
+      },
+      "after": {
+        "bytes": 41331,
+        "sha256": "73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59",
+        "gitBlob": "f3e51b6567a5624deb026deb5505937c5b89bb2b"
+      },
+      "splices": 10,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "Tools/OwnerRelease/run_owner_release.py",
+      "before": {
+        "bytes": 41657,
+        "sha256": "9c29c611ed5861f856d80d0f5b9b7837b85324e1b447f7c86082f531a9f4a7c8",
+        "gitBlob": "2f23b1d0b9c01a8ca9cfc7ef06c2e491ac40c388"
+      },
+      "after": {
+        "bytes": 46621,
+        "sha256": "cb3da8fd37e19bd5df15aaa315c3f6d884c9a4e139d1f4b2294a7be0bfc411f4",
+        "gitBlob": "7040a81769e34becf082b124d0eaf8364196fb01"
+      },
+      "splices": 10,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "Tools/OwnerRelease/test_owner_release_boundaries.py",
+      "before": {
+        "bytes": 15632,
+        "sha256": "e83ee5647ca371c8cca1cf9561e824cc3b1cd2e3192a7e218981486f9896d97a",
+        "gitBlob": "a2e141f61f2faf97dffaa7ecbb0fc92cf67c7b3a"
+      },
+      "after": {
+        "bytes": 15966,
+        "sha256": "8077cdfe7464a0251932e61b791d67f369c9a0e1f3762e540024833d2f67abdb",
+        "gitBlob": "4b87d88734842201328e586685733e5b62c9d628"
+      },
+      "splices": 2,
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "additions": [
+    {
+      "path": "Tools/OwnerRelease/asc_internal_delivery.py",
+      "before": null,
+      "after": {
+        "bytes": 40564,
+        "sha256": "589b53bbecdd75466f7ea33afffe6b7802976d832622133d9c05601cadd1902c",
+        "gitBlob": "82f31c092487271f5aeb34279f7b08f788ec14fc"
+      }
+    },
+    {
+      "path": "Tools/OwnerRelease/test_owner_release_post_upload.py",
+      "before": null,
+      "after": {
+        "bytes": 20784,
+        "sha256": "3fffbe838919b632e816d0e987cb86c9bd30392eafb4ec1964ee7eecc690d82a",
+        "gitBlob": "2f5719ac44e42e7cf50b2e142496e0008be5d695"
+      }
+    },
+    {
+      "path": "Tools/OwnerRelease/test_owner_release_minimum_os.py",
+      "before": null,
+      "after": {
+        "bytes": 7078,
+        "sha256": "300a07bf4865475d0410498e604db96fc45f06980455e60f26ff3a6c642ef889",
+        "gitBlob": "82341b3908d83bd67d80ff984cba1853d2b51634"
+      }
+    },
+    {
+      "path": "Tools/OwnerRelease/request.internal-delivery.inactive.json",
+      "before": null,
+      "after": {
+        "bytes": 8667,
+        "sha256": "8bee42d6c31167566c81e9e7f7b4bce854bf7a0092138daf9d33bab9690ac8e8",
+        "gitBlob": "9e41ac8a911af460ea59add9c7d5b877bd720a1e"
+      }
+    }
+  ],
+  "originalArchiveRequestKept": {
+    "path": "Tools/OwnerRelease/request.inactive.json",
+    "bytes": 5470,
+    "sha256": "c5e314dec8fe2b57e2137e67c49fea94cb5927428ce4f71397b86edfc2f55d9d",
+    "gitBlob": "65b23db3f9919e38ba575bc2649456922d3fe981"
+  },
+  "composition": {
+    "rootOriginalInverse": "dad060a479f46f1f3e73206aa49a8e11c617bbd2",
+    "rootMinimumSourceBodies": [
+      "511417aff1bb5985973e538e87c964c925aa2bfd",
+      "31d7e7c8dd18ba59bf476036739b1343ceb701be",
+      "82341b3908d83bd67d80ff984cba1853d2b51634",
+      "4b87d88734842201328e586685733e5b62c9d628"
+    ],
+    "independentWhole14Splices": true,
+    "semanticReview": "No concrete source blocker in bounded LC_LOAD/LC_RPATH parsing and explicit per-executable consumer traversal. Main27/extensions17 declarations stay unchanged. Orphans, escapes and unresolved dependencies refuse; static ar members/system OS availability and runtime behavior remain unaccepted.",
+    "nonoverlap": "Root changes verify_bundle and Mach-O/build-settings/target contracts; post-upload changes only ready_request and prior/new phase/main. CONTRACTS_SHA is the one explicit sequential literal follower."
+  },
+  "originalDeclarations": {
+    "method": "Exact lexical top-level declaration span comparison; actual Python AST remains NOT_RUN until authorized fixture invocation.",
+    "runnerUnchanged": [
+      "require",
+      "bound_native_environment",
+      "module",
+      "write",
+      "metadata",
+      "Budget",
+      "Execution",
+      "closure",
+      "source_snapshot",
+      "source_input_maps",
+      "admission",
+      "preflight",
+      "archive_command",
+      "build_settings",
+      "verify_bundle",
+      "binding",
+      "asc_command"
+    ],
+    "runnerChanged": [
+      "qualify_prior",
+      "run_phase",
+      "main"
+    ],
+    "runnerAdded": [
+      "complete_internal_delivery"
+    ],
+    "contractChanged": [
+      "ready_request"
+    ],
+    "contractUnchanged": [
+      "require",
+      "relative",
+      "physical",
+      "read",
+      "file_ref",
+      "exact_ref",
+      "json_ref",
+      "required_entitlements",
+      "permits",
+      "profile_check",
+      "entitlement_check",
+      "export_options_check",
+      "plist_from_display",
+      "macho",
+      "bundle_identity",
+      "code_inventory",
+      "safe_ipa_extract",
+      "validate_source_delta",
+      "verify_source_entitlements",
+      "os_version",
+      "inventory_tree",
+      "build_settings_from_log",
+      "build_settings_check"
+    ],
+    "note": "asc_command's whole executable definition is unchanged; one added blank separator before the new following function is not counted as a function-body edit."
+  },
+  "preservedOriginalControls": {
+    "owner": {
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+      "bytes": 63344,
+      "changed": false
+    },
+    "auth": {
+      "gitBlob": "e15df46001d1696212419397b727285ccbb0ff79",
+      "sha256": "79770ca8f986ac8be3961f36c8a2c2612fd7811cf28c727e7c6713db562d053b",
+      "bytes": 13863,
+      "changed": false,
+      "onlySelectedDefinitions": [
+        "auth_require",
+        "es256_der_to_jws",
+        "OriginalKeyES256"
+      ],
+      "noMainOrOtherAPIHelpersExecuted": true
+    }
+  },
+  "originalAuthSourceRead": {
+    "providerGit": "6760316c11714e7dd5d85ce292a7e9fda42bec4c",
+    "readerGit": "f86687d22e00afb916c565c1b90966768ef14011",
+    "status": "PASS_EXACT_NONSECRET_SOURCE_ONLY",
+    "rows": [
+      {
+        "path": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-source/audit_release_resources.py",
+        "bytes": 18219,
+        "sha256": "7e32c559616e9525ab630ce2fde5924037323a679ec3e2c893f0274b3e2480da",
+        "gitBlob": "33d708641872ef46b41612fdd299e682b4d14d01",
+        "metadata": {
+          "st_dev": "16777232",
+          "st_ino": "39140724",
+          "st_mode": "33188",
+          "st_uid": "501",
+          "st_gid": "20",
+          "st_nlink": "1",
+          "st_size": "18219",
+          "st_mtime_ns": "1795646117678746522",
+          "st_ctime_ns": "1795646117678746522"
+        }
+      },
+      {
+        "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-1/main/apple-readonly-controller79770.py",
+        "bytes": 13863,
+        "sha256": "79770ca8f986ac8be3961f36c8a2c2612fd7811cf28c727e7c6713db562d053b",
+        "gitBlob": "e15df46001d1696212419397b727285ccbb0ff79",
+        "metadata": {
+          "st_dev": "16777232",
+          "st_ino": "89673626",
+          "st_mode": "33152",
+          "st_uid": "501",
+          "st_gid": "20",
+          "st_nlink": "1",
+          "st_size": "13863",
+          "st_mtime_ns": "1796001083294955928",
+          "st_ctime_ns": "1796001083294955928"
+        }
+      }
+    ],
+    "wholeBytes": 32082,
+    "seconds": 0.003418166,
+    "children": 0,
+    "AppleCalls": 0,
+    "credentialReads": 0,
+    "sourceWrites": 0,
+    "wholeAllRowsJoined": true,
+    "metadata": "Original nine stat fields are decimal strings; stable before/open-after/named-after comparisons in original reader."
+  },
+  "postUpload": {
+    "ready": false,
+    "selection": "The exact existing app, final Bundle, marketing version, build number and original uploadedDate interval must join the successful original upload/IPA/absence/closed-owner evidence. Ambiguous matching or a changed source/IPA/auth identity refuses.",
+    "parentProof": "Current source, installed profile, whole IPA and embedded signature/entitlement verification must precede the single worker; child rehashes the exact parent/source-control references.",
+    "legal": "A whole owner-approved existing legal classification bound to this exact IPA/source is mandatory. No answer is inferred from missing Info.plist or missing Apple attributes. The only allowed PATCH fills absent fields or links the supplied existing APPROVED declaration; a conflicting existing value is refused.",
+    "internal": "An exact existing internal app-specific group, name and non-public state is checked before mutation and after it. A single POST adds only the selected build and preserves previous group memberships.",
+    "terminal": "Only processing VALID plus exact group membership and IN_BETA_TESTING yields internal-delivery PASS. Pending/readback exhaustion, terminal Apple failures and ambiguous requests remain non-successful. No re-upload or automatic write retry.",
+    "apiServerHashLimit": "This implements a bounded identity/provenance join; Apple-side IPA SHA attestation is not claimed.",
+    "secrets": "Only the existing configured ES256 key/environment is used in the future authorized worker; key/token/signature are never written to evidence. No key/profile/certificate creation, relocation or disclosure.",
+    "writes": "At most two exact bound Apple writes: existing export fields/relationship on one build, one existing internal-group/build relationship. No app/group/tester/declaration creation, invites, external review, public link, App Store selection/submission/release."
+  },
+  "fixture": {
+    "planGit": "701798049b2c209adef76ac0df5dd1d7ffd76e42",
+    "wrapperGit": "c4d4f3e77e71a6d3a7941f1849dc8e34e9cc4d2b",
+    "wholeWrapperInverseGit": "b024e30567626e0754d5cf22be55ac3bd95cb40e",
+    "wrapperSplices": 13,
+    "inputFiles": 9,
+    "inputBytes": 258218,
+    "methods": 18,
+    "newPostUpload": 12,
+    "newMinimumOS": 5,
+    "modifiedOriginal": 1,
+    "AST": 6,
+    "actualInvocations": 0,
+    "allInputWholeHashesJoined": true,
+    "unaffectedOld12Replayed": false,
+    "oldEnvironment5Replayed": false,
+    "owner": "Original whole73bb one group; original nonblocking lock pair, floor/cap/time/closure unchanged.",
+    "resource": {
+      "freshBytes": 2298478592,
+      "liveFloorBytes": 2147483648,
+      "concurrentReserveBytes": 134217728,
+      "ownedCapBytes": 16777216,
+      "conservativeOwnedBytes": 4194304,
+      "perFile": 2097152,
+      "childSeconds": 60,
+      "phaseSeconds": 120,
+      "providerSeconds": 180,
+      "processGroups": 1
+    }
+  },
+  "priorActualEvidence": {
+    "originalTwelveHandoff": "fe19cbf993525362b5b70b12f89dbc36b0ff5352",
+    "environmentFiveHandoff": "aa2c2eb258a3626e665a5f45178e87f3960bf352",
+    "environmentFiveReceipt": "8b42cc4c5850670c479b1cdafe8ad2c50656e0e4",
+    "sourceOnlyNotProductOrAppleAcceptance": true
+  },
+  "unmetActivationGates": [
+    "Root-qualified actual complete source/native/generatedSwift/SDK/App/companion acceptance and precise current admission follower",
+    "Final owner Bundle decision and exact app linkage",
+    "Multicast-qualified installed main distribution profile and all original profile/certificate/production APS checks",
+    "Per-target minimum OS actual final bundle/dependency qualification plus remaining native static-archive compatibility scope; no OS target change",
+    "Actual reviewed archive/export/upload/IPA and original duplicate-absence/closure evidence",
+    "Explicit owner-approved existing export-compliance decision; exact existing approved declaration if needed",
+    "Exact existing app-specific internal group qualification",
+    "Adequate observed capacity for a qualified phase profile; inherited48GiB owned figure is a workload estimate, not measured capacity"
+  ],
+  "noActions": {
+    "archive": false,
+    "sign": false,
+    "upload": false,
+    "AppleAPI": false,
+    "profileMutation": false,
+    "credentialRead": false,
+    "sourceRefChanges": false,
+    "nativeCompiler": false,
+    "tests": false
+  }
+}
