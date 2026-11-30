@@ -1,0 +1,149 @@
+{
+  "schema": "pinkha-current-fresh-file-isolation-two-job-workflow-v1",
+  "ready": false,
+  "owner": "Root",
+  "status": "INACTIVE_ORIGINAL_MAC_OWNER_ROUTE",
+  "source": {
+    "commit": "e156736406627502d513aade9c91d5fbbb5666ad",
+    "tree": "477e6de3edbcc69028a0359c9c64af00dcd97008"
+  },
+  "runner": {
+    "repositoryPath": "Tools/MiniApps/run_current_file_isolation_acceptance.py",
+    "bytes": 58014,
+    "sha256": "78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55",
+    "gitBlob": "dd3fdff091c712b6f9784272c5535cb93c04e370"
+  },
+  "admission": {
+    "repositoryPath": "Tools/MiniApps/current_file_isolation_admission.py",
+    "bytes": 71202,
+    "sha256": "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
+    "gitBlob": "fc31c4827c7775976ace48d28223f5bdef588a65"
+  },
+  "order": [
+    "heart-files-and-isolation",
+    "any-files-and-account-isolation"
+  ],
+  "runConcurrently": false,
+  "originalMini8": {
+    "runnerGitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9",
+    "sourceOrSelectorChanges": 0,
+    "aggregateAcceptanceClaimedHere": false,
+    "priorFixtureReuse": false,
+    "scheduling": "This is a separate missing-file/isolation workflow, not an extra tail of Mini8. Root binds one schedule and preserves actual prior scope; no automatic Mini8 invocation occurs."
+  },
+  "jobs": [
+    {
+      "profile": "heart-files-and-isolation",
+      "input": {
+        "repositoryPath": "Tools/MiniApps/current_heart_files_and_isolation.ready-false.json",
+        "bytes": 20253,
+        "sha256": "d8bf45714a0ec5213e0acd79275f47ccdc5e378d6cdaefcc870d5b47d8e9b8c1",
+        "gitBlob": "37383f25ce47c9f6f5a3d7389266850383b2db7a"
+      },
+      "ready": false,
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "<exact-reviewed-runner>",
+        "--contract",
+        "<exact-activated-heart-files-and-isolation-contract>",
+        "--contract-sha256",
+        "<whole-contract-sha256>",
+        "--admission",
+        "<exact-reviewed-admission>",
+        "--admission-sha256",
+        "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
+        "--root",
+        "<new-owned-root-for-heart-files-and-isolation>"
+      ],
+      "methodSelectors": [
+        "AnytypeTests/PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument()",
+        "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+        "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay",
+        "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+        "AnytypeTests/PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback()"
+      ],
+      "newAcceptanceMethods": 3,
+      "genuineFreshFixturePrerequisiteMethods": 2,
+      "maximumDirectOwnerCalls": 256,
+      "derivedWorstCaseDirectCalls": 215,
+      "sumDeclaredChildTimeoutSeconds": 25590,
+      "phaseSeconds": 30000,
+      "cleanupSeconds": 600,
+      "maximumOwnedBytes": null,
+      "sameQualifiedProductReferences": true,
+      "shutdownAndRetainOwnedDevice": true,
+      "reusePreviousJobDevice": false,
+      "activationOrDispatchPerformed": false
+    },
+    {
+      "profile": "any-files-and-account-isolation",
+      "input": {
+        "repositoryPath": "Tools/MiniApps/current_any_files_and_account_isolation.ready-false.json",
+        "bytes": 19748,
+        "sha256": "65fc04274c04a57f946aeb7fae020ea4a942808e90549cbf5debf3c8b3287bb3",
+        "gitBlob": "5caa1154c1abb3c75e5042bdabda132a62b97351"
+      },
+      "ready": false,
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "<exact-reviewed-runner>",
+        "--contract",
+        "<exact-activated-any-files-and-account-isolation-contract>",
+        "--contract-sha256",
+        "<whole-contract-sha256>",
+        "--admission",
+        "<exact-reviewed-admission>",
+        "--admission-sha256",
+        "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
+        "--root",
+        "<new-owned-root-for-any-files-and-account-isolation>"
+      ],
+      "methodSelectors": [
+        "AnytypeTests/PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument()",
+        "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles"
+      ],
+      "newAcceptanceMethods": 1,
+      "genuineFreshFixturePrerequisiteMethods": 1,
+      "maximumDirectOwnerCalls": 256,
+      "derivedWorstCaseDirectCalls": 200,
+      "sumDeclaredChildTimeoutSeconds": 21330,
+      "phaseSeconds": 30000,
+      "cleanupSeconds": 600,
+      "maximumOwnedBytes": null,
+      "sameQualifiedProductReferences": true,
+      "shutdownAndRetainOwnedDevice": true,
+      "reusePreviousJobDevice": false,
+      "activationOrDispatchPerformed": false
+    }
+  ],
+  "aggregate": {
+    "activeSecondsAtMost": 60000,
+    "cleanupSecondsAtMost": 1200,
+    "directOwnerCallsAtMost": 512,
+    "derivedDirectCalls": 415,
+    "sumDeclaredChildTimeoutSeconds": 46920,
+    "freshDeviceCount": 2,
+    "testInvocations": 7,
+    "uniqueMethodIdentities": 6,
+    "fixturePrerequisiteInvocations": 3,
+    "newAcceptanceInvocations": 4,
+    "oneOwner256CommandCapNotReinterpreted": true
+  },
+  "allocation": {
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "formula": "fresh free >=2GiB +128MiB + separately-qualified maximumOwnedBytes for that job; second job free-space admission includes the retained first job/device without credit for undeleted data",
+    "qualifiedMaximumOwnedBytes": null,
+    "capacityClaimed": false,
+    "includes": [
+      "both complete App/UI product clones",
+      "complete companion clone",
+      "new owned simulator",
+      "all xcresult/attachments/logs/temporary growth",
+      "private original state/receipt copies"
+    ]
+  },
+  "actualAppProducts": null,
+  "actualCompanionProducts": null,
+  "runtimeAcceptance": "NOT_RUN"
+}

@@ -1,0 +1,564 @@
+{
+  "schema": "pinkha-whole-original-derived-byte-inverses-v1",
+  "baseSource": {
+    "commit": "e156736406627502d513aade9c91d5fbbb5666ad",
+    "tree": "477e6de3edbcc69028a0359c9c64af00dcd97008"
+  },
+  "sourceOriginalsModified": false,
+  "pairs": [
+    {
+      "beforePath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+      "afterPath": "Tools/MiniApps/run_current_file_isolation_acceptance.py",
+      "before": {
+        "bytes": 56539,
+        "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6",
+        "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9"
+      },
+      "after": {
+        "bytes": 58014,
+        "sha256": "78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55",
+        "gitBlob": "dd3fdff091c712b6f9784272c5535cb93c04e370"
+      },
+      "operations": [
+        {
+          "beforeOffset": 23,
+          "afterOffset": 23,
+          "before": "\"\"\"Run the exact current mounted MiniApps eight on admitted original products.\n",
+          "after": "\"\"\"Run one exact fresh file/isolation profile on admitted original products.\n"
+        },
+        {
+          "beforeOffset": 103,
+          "afterOffset": 101,
+          "before": "No compilation, package resolution, native generation or artifact download is\nperformed. The first five are the original Heart methods; two Any methods use\nexplicit producer-boundary fixtures with the real mounted editor/CAS/ACK path;\nthe final method uses the actual companion and OS warm/cold callback, followed\nby real saved-account and Space reopening. This is not the full F/C-F/T2-T6,\ndevice, language, appearance, storage or sync acceptance matrix.\n",
+          "after": "This is separate from the unchanged mounted-eight route. Each profile owns a\ngenuinely new simulator and installs the same qualified App/UI and companion\nproducts. Only the original Heart preparation creates native fixture state.\nNo compilation, package resolution, native generation, device reset, registry\nmutation, synthetic return or artifact download is performed.\n"
+        },
+        {
+          "beforeOffset": 1733,
+          "afterOffset": 1645,
+          "before": "    \"selection\": \"97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951\",\n",
+          "after": "    \"selection\": \"b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08\",\n"
+        },
+        {
+          "beforeOffset": 2108,
+          "afterOffset": 2020,
+          "before": "",
+          "after": "    \"isolation_acceptance\": \"72def94c96f36902439ccde96335a6bc4fa2bddb44615bf5ac84249cb2676015\",\n    \"current_file_isolation_results\": \"f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470\",\n"
+        },
+        {
+          "beforeOffset": 26529,
+          "afterOffset": 26643,
+          "before": "    gate = load(args.admission, \"current_mounted_admission\", args.admission_sha256)\n",
+          "after": "    gate = load(args.admission, \"current_file_isolation_admission\", args.admission_sha256)\n    profile = contract.get(\"profile\")\n    require(profile in gate.PROFILE_METHODS, \"Only the reviewed fresh file/isolation profiles may run\")\n    methods = gate.PROFILE_METHODS[profile]\n"
+        },
+        {
+          "beforeOffset": 26844,
+          "afterOffset": 27151,
+          "before": "    outcome = {\"schema\": \"pinkha-current-mounted-miniapps-eight-execution-v1\", \"status\": \"FAIL\",\n",
+          "after": "    outcome = {\"schema\": \"pinkha-current-fresh-file-isolation-execution-v1\", \"profile\": profile, \"status\": \"FAIL\",\n"
+        },
+        {
+          "beforeOffset": 27711,
+          "afterOffset": 28036,
+          "before": "        print(json.dumps({\"phase\": \"CURRENT_MOUNTED_ADMISSION\", \"freshFreeBytes\": budget.minimum,\n",
+          "after": "        print(json.dumps({\"phase\": \"CURRENT_FRESH_FILE_ISOLATION_ADMISSION\", \"freshFreeBytes\": budget.minimum,\n"
+        },
+        {
+          "beforeOffset": 29988,
+          "afterOffset": 30326,
+          "before": "                    \"consumer_runtime_boundary\", \"file_acceptance\"):\n",
+          "after": "                    \"consumer_runtime_boundary\", \"file_acceptance\",\n                    \"isolation_acceptance\", \"current_file_isolation_results\"):\n"
+        },
+        {
+          "beforeOffset": 30409,
+          "afterOffset": 30825,
+          "before": "            \"Current exact eight-method source selector changed\")\n",
+          "after": "            \"The exact separate file/isolation selector union changed\")\n"
+        },
+        {
+          "beforeOffset": 38190,
+          "afterOffset": 38612,
+          "before": "        name = \"PinkhaCurrentMounted-\" + str(uuid.uuid4())\n",
+          "after": "        name = \"PinkhaFreshFiles-\" + profile + \"-\" + str(uuid.uuid4())\n"
+        },
+        {
+          "beforeOffset": 40331,
+          "afterOffset": 40765,
+          "before": "            label, target, method, timeout = gate.METHODS[index]\n",
+          "after": "            label, target, method, timeout = methods[index]\n"
+        },
+        {
+          "beforeOffset": 40699,
+          "afterOffset": 41128,
+          "before": "            descriptor_path = item[\"products\"] / (\"CurrentMounted-\" + label + \".xctestrun\")\n",
+          "after": "            descriptor_path = item[\"products\"] / (\"FreshFiles-\" + label + \".xctestrun\")\n"
+        },
+        {
+          "beforeOffset": 46478,
+          "afterOffset": 46903,
+          "before": "        execute_method(1, ui_environment)\n        journals = [json.loads(raw(path)) for path in (support / \"MiniAppsReceipts\").glob(\"*/*.json\")]\n        completed = [row for row in journals if row.get(\"completed\")]\n        require(len(completed) == 2, \"Two actual Heart warm/cold completed receipts required\")\n        ordered = []\n        for key in (\"returnedText\", \"coldReturnedText\"):\n            matches = [row for row in completed if [item.get(\"text\") for item in row.get(\"additions\", [])] == [fixture[key]]]\n            require(len(matches) == 1 and len(matches[0][\"insertedBlocks\"]) == 1,\n                    \"Original Heart native insertion receipt is incomplete\")\n            ordered.append(matches[0])\n        request_ids = [str(uuid.UUID(row[\"requestID\"])) for row in ordered]\n        require(len(set(request_ids)) == 2, \"Distinct original Heart callback identities required\")\n        write(evidence / \"private-heart-completed-receipts.json\", ordered)\n        callbacks = {\"PINKHA_MINIAPPS_REQUEST_ID\": request_ids[0], \"PINKHA_MINIAPPS_COLD_REQUEST_ID\": request_ids[1]}\n        execute_method(2, dict(ui_environment, **callbacks))\n        execute_method(3, callbacks)\n        readback, _ = retain_report(support / \"miniapps-native-readback.json\",\n            evidence / \"private-heart-native-readback.original.json\", \"NATIVE_HEART_READBACK_PASS\",\n            receipt[\"sourceCommit\"], run_id)\n        require(readback[\"requestIDs\"] == request_ids, \"Actual native Heart cold readback differs\")\n        execute_method(4)\n        adapter, _ = retain_report(support / \"miniapps-native-adapter-readback.json\",\n            evidence / \"private-heart-native-adapter.original.json\", \"NATIVE_MINIAPPS_ADAPTER_PASS\",\n            receipt[\"sourceCommit\"], run_id)\n        require(adapter[\"producerRoundTrips\"] == 0 and adapter[\"preservedOutputCount\"] == 1\n                and adapter[\"nativeAttachmentCount\"] == 1, \"Original native adapter result scope differs\")\n        for key in (\"replacementPreservedBlockID\", \"replacementPreservedTree\", \"nativeMarksPreserved\",\n                    \"replayPreservedNewerText\", \"conflictPreservedNewerText\", \"nativeAttachmentUploaded\",\n                    \"nativeAttachmentByteReadback\", \"nestedTableSelectionCaptured\",\n                    \"nestedTableReplacementPersisted\", \"expiredSelectionDidNotFallback\"):\n            require(adapter[key] is True, \"Original native adapter assertion missing: \" + key)\n        mounted = []\n        for index, report in ((5, \"miniapps-mounted-latest-callback.json\"), (6, \"miniapps-mounted-single-consume.json\")):\n            execute_method(index)\n            mounted.append(qualify_mounted_report(support / report, evidence / (\"private-\" + report),\n                receipt[\"sourceCommit\"], run_id, native_archive))\n",
+          "after": "        # Every profile starts on the new device through the unchanged real\n        # Heart account/Space/document preparation. Never import an old fixture\n        # report or assume Mini8's final installed-companion state is fresh.\n        outcome[\"originalFixturePreparation\"] = {\n            \"method\": methods[0][2], \"sameRun\": True, \"fixture\": fixture,\n            \"newDevice\": udid, \"syntheticReturnedBlocks\": 0,\n            \"preparationRepeatedForDistinctDeviceIsNotAcceptanceReuse\": True}\n        if profile == \"heart-files-and-isolation\":\n            execute_method(1, ui_environment)\n            # These are the genuine two companion returns required by the\n            # unchanged file UI and native isolation readback. They cannot be\n            # replaced with strings written by preparation or a prior receipt.\n            journals = [json.loads(raw(path)) for path in (support / \"MiniAppsReceipts\").glob(\"*/*.json\")]\n            completed = [row for row in journals if row.get(\"completed\")]\n            require(len(completed) == 2, \"Two actual same-device Heart warm/cold receipts required\")\n            ordered = []\n            for key in (\"returnedText\", \"coldReturnedText\"):\n                matches = [row for row in completed\n                           if [item.get(\"text\") for item in row.get(\"additions\", [])] == [fixture[key]]]\n                require(len(matches) == 1 and len(matches[0][\"insertedBlocks\"]) == 1,\n                        \"Genuine Heart prerequisite insertion is incomplete\")\n                ordered.append(matches[0])\n            request_ids = [str(uuid.UUID(row[\"requestID\"])) for row in ordered]\n            require(len(set(request_ids)) == 2, \"Distinct original Heart callback identities required\")\n            write(evidence / \"private-heart-prerequisite-receipts.json\", ordered)\n            for request_id in request_ids:\n                paths = list((support / \"MiniAppsReceipts\").glob(\"*/\" + request_id + \".json\"))\n                require(len(paths) == 1, \"Original Heart prerequisite receipt path is ambiguous\")\n                write_bytes(evidence / (\"private-heart-prerequisite-\" + request_id + \".json\"), raw(paths[0]))\n"
+        },
+        {
+          "beforeOffset": 49633,
+          "afterOffset": 49443,
+          "before": "        any_environment = dict(ui_environment, PINKHA_MINIAPPS_SHARED_BRIDGE=str(bridge),\n",
+          "after": "        file_environment = dict(ui_environment, PINKHA_MINIAPPS_SHARED_BRIDGE=str(bridge),\n"
+        },
+        {
+          "beforeOffset": 49971,
+          "afterOffset": 49782,
+          "before": "        execute_method(7, any_environment)\n        any_result = qualify_any_report(bridge / \"miniapps-any-warm-cold-report.json\",\n            evidence / \"private-any-warm-cold-report.original.json\", receipt[\"sourceCommit\"], run_id)\n        require(outcome[\"testCommandsInvoked\"] == outcome[\"testMethodsExecuted\"] == 8\n                and len(outcome[\"methods\"]) == 8\n",
+          "after": "        outcome[\"freshInstallation\"] = {\n            \"originalPackageSHA256\": staged[\"archive_sha256\"],\n            \"actualInstallRequiredBySelectedUI\": True,\n            \"alreadyInstalledPackageMayBeReused\": False,\n            \"registryOrBridgeMutatedByController\": False}\n        if profile == \"heart-files-and-isolation\":\n            execute_method(2, file_environment)\n            file_proof = helpers[\"file_acceptance\"].verify(staged, source_data, fixture, BUNDLE, evidence)\n            write_bytes(evidence / \"private-heart-file-ui.original.json\", raw(bridge / staged[\"report_name\"]))\n            isolation_name = \"original-engine-account-ui-\" + run_id.removeprefix(\"local-\") + \".json\"\n            isolation_environment = dict(file_environment, PINKHA_MINIAPPS_ISOLATION_REPORT_NAME=isolation_name)\n            execute_method(3, isolation_environment)\n            execute_method(4, isolation_environment)\n            isolation_proof = helpers[\"isolation_acceptance\"].verify(\n                source_data, bridge, fixture, BUNDLE, evidence, isolation_name)\n            write_bytes(evidence / \"private-isolation-ui.original.json\", raw(bridge / isolation_name))\n            write_bytes(evidence / \"private-isolation-native.original.json\",\n                        raw(support / \"miniapps-engine-account-native-readback.json\"))\n            outcome.update(genuineHeartWarmColdPrerequisites=2,\n                actualCompanionInvocations=10, fileRoundTripStatus=file_proof[\"status\"],\n                engineAccountIsolationStatus=isolation_proof[\"status\"],\n                newAcceptanceMethods=3, originalFixturePrerequisiteMethods=2)\n        else:\n            execute_method(1, file_environment)\n            any_file_proof = helpers[\"current_file_isolation_results\"].verify_any_files(\n                staged, source_data, fixture, BUNDLE, evidence, raw, write_bytes, write)\n            outcome.update(actualAnyFileResult=any_file_proof,\n                actualCompanionInvocations=8, newAcceptanceMethods=1,\n                originalFixturePrerequisiteMethods=1)\n        require(outcome[\"testCommandsInvoked\"] == outcome[\"testMethodsExecuted\"] == len(methods)\n                and len(outcome[\"methods\"]) == len(methods)\n"
+        },
+        {
+          "beforeOffset": 50441,
+          "afterOffset": 52100,
+          "before": "                \"The exact original eight-method runtime cohort did not finish\")\n        outcome.update(status=\"PASS_CURRENT_MOUNTED_EIGHT_SCOPED_METHODS\",\n            originalHeartFivePassed=True, actualMountedAnyFixtureResults=mounted,\n            actualAnyWarmCold=any_result, actualTextStudioInvocations=4,\n            genuineFileWorkshopContextReadAndCancel=1, producerBoundaryFixtureRecords=4,\n",
+          "after": "                \"The exact fresh file/isolation method cohort did not finish\")\n        outcome.update(status=gate.PROFILE_STATUS[profile],\n            originalMountedEightAcceptanceClaimed=False, priorRuntimePassReused=False,\n"
+        },
+        {
+          "beforeOffset": 56303,
+          "afterOffset": 57788,
+          "before": "    require(primary is None and outcome[\"status\"] == \"PASS_CURRENT_MOUNTED_EIGHT_SCOPED_METHODS\",\n            \"Current mounted execution failed; original failure and partial results are retained\")\n",
+          "after": "    require(primary is None and outcome[\"status\"] == gate.PROFILE_STATUS[profile],\n            \"Fresh file/isolation execution failed; original failure and partial results are retained\")\n"
+        }
+      ],
+      "wholeForwardPASS": true,
+      "wholeInversePASS": true
+    },
+    {
+      "beforePath": "Tools/MiniApps/current_mounted_admission.py",
+      "afterPath": "Tools/MiniApps/current_file_isolation_admission.py",
+      "before": {
+        "bytes": 70508,
+        "sha256": "1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd",
+        "gitBlob": "bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6"
+      },
+      "after": {
+        "bytes": 71202,
+        "sha256": "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
+        "gitBlob": "fc31c4827c7775976ace48d28223f5bdef588a65"
+      },
+      "operations": [
+        {
+          "beforeOffset": 619,
+          "afterOffset": 619,
+          "before": "SCHEMA = \"pinkha-current-mounted-product-input-v1\"\n",
+          "after": "SCHEMA = \"pinkha-current-files-isolation-product-input-v1\"\n"
+        },
+        {
+          "beforeOffset": 2270,
+          "afterOffset": 2278,
+          "before": "    (\"heart-prepare\", \"AnytypeTests\", \"PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument\", 600),\n    (\"heart-return-ui\", \"PinkhaStage1AcceptanceUITests\", \"MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen\", 600),\n    (\"heart-replay-ui\", \"PinkhaStage1AcceptanceUITests\", \"MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain\", 600),\n    (\"heart-native-readback\", \"AnytypeTests\", \"PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument\", 600),\n    (\"heart-native-adapter\", \"AnytypeTests\", \"PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent\", 600),\n    (\"any-mounted-r2\", \"AnytypeTests\", \"NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement\", 300),\n    (\"any-mounted-pending\", \"AnytypeTests\", \"NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults\", 300),\n    (\"any-real-warm-cold\", \"PinkhaStage1AcceptanceUITests\", \"MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen\", 1200),\n",
+          "after": "    ('heart-prepare', 'AnytypeTests', 'PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument', 600),\n    ('heart-return-ui', 'PinkhaStage1AcceptanceUITests', 'MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen', 600),\n    ('heart-file-ui', 'PinkhaStage1AcceptanceUITests', 'MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay', 720),\n    ('isolation-ui', 'PinkhaStage1AcceptanceUITests', 'MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen', 1620),\n    ('isolation-native', 'AnytypeTests', 'PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback', 600),\n    ('any-file-ui', 'PinkhaStage1AcceptanceUITests', 'MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles', 1620),\n"
+        },
+        {
+          "beforeOffset": 3405,
+          "afterOffset": 3137,
+          "before": "",
+          "after": "PROFILE_METHODS = {\n    \"heart-files-and-isolation\": METHODS[:5],\n    \"any-files-and-account-isolation\": (METHODS[0], METHODS[5]),\n}\nPROFILE_STATUS = {\n    \"heart-files-and-isolation\": \"PASS_CURRENT_FRESH_HEART_FILES_AND_ISOLATION_FIVE\",\n    \"any-files-and-account-isolation\": \"PASS_CURRENT_FRESH_ANY_FILES_AND_ISOLATION_TWO\",\n}\n"
+        },
+        {
+          "beforeOffset": 3434,
+          "afterOffset": 3495,
+          "before": "",
+          "after": "    \"AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift\":\n        \"fbf92e77900cd402e070d53cb280e681967193a56461288d27d23ba9f61bb6eb\",\n    \"Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift\":\n        \"d0404dace85948e5f51f82a415b699ed544a35f7b47367cc4dc5e5bb06561775\",\n"
+        },
+        {
+          "beforeOffset": 63460,
+          "afterOffset": 63811,
+          "before": "            and contract[\"methods\"] == [list(row) for row in METHODS],\n            \"Exact reviewed ready eight-method contract is required\")\n",
+          "after": "            and contract.get(\"profile\") in PROFILE_METHODS\n            and contract[\"methods\"] == [list(row) for row in PROFILE_METHODS[contract[\"profile\"]]]\n            and contract[\"execution\"][\"freshDeviceAndCompanionRequired\"] is True\n            and contract[\"execution\"][\"resumeExistingSimulator\"] is False\n            and contract[\"execution\"][\"priorRuntimePassClaimed\"] is False,\n            \"Exact reviewed fresh-state profile and original method sequence required\")\n"
+        },
+        {
+          "beforeOffset": 69594,
+          "afterOffset": 70280,
+          "before": "    proof = {\"schema\": \"pinkha-current-mounted-product-admission-v1\",\n",
+          "after": "    proof = {\"schema\": \"pinkha-current-files-isolation-product-admission-v1\",\n"
+        }
+      ],
+      "wholeForwardPASS": true,
+      "wholeInversePASS": true
+    },
+    {
+      "beforePath": "Tools/MiniApps/selection.py",
+      "afterPath": "Tools/MiniApps/current_file_isolation_selection.py",
+      "before": {
+        "bytes": 4172,
+        "sha256": "97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951",
+        "gitBlob": "ba7b5b59a145d5e6b5b6b2fc31732900cfea5f2b"
+      },
+      "after": {
+        "bytes": 4270,
+        "sha256": "b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08",
+        "gitBlob": "82d80e533408a65140eb247c65387ed92e8fc2ca"
+      },
+      "operations": [
+        {
+          "beforeOffset": 155,
+          "afterOffset": 155,
+          "before": "Semantic method identities remain those in the original five-method profile.\n",
+          "after": "This separate source selects only the two fresh file/isolation profiles.\nThe original mounted-eight selector remains unchanged.\n"
+        },
+        {
+          "beforeOffset": 531,
+          "afterOffset": 582,
+          "before": "MOUNTED_NATIVE_METHODS = (\n    \"NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement\",\n    \"NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults\",\n)\nANY_WARM_COLD = \"MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen\"\nSWIFT_TESTING_METHODS = (PREPARE, VERIFY, ADAPTER)\n",
+          "after": "ISOLATION_NATIVE = \"PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback\"\nHEART_FILES = \"MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay\"\nISOLATION_UI = \"MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen\"\nANY_FILES = \"MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles\"\nSWIFT_TESTING_METHODS = (PREPARE, ISOLATION_NATIVE)\n"
+        },
+        {
+          "beforeOffset": 969,
+          "afterOffset": 1079,
+          "before": "    \"AnytypeTests\": (PREPARE, VERIFY, ADAPTER) + MOUNTED_NATIVE_METHODS,\n    \"PinkhaStage1AcceptanceUITests\": (UI_RETURN, UI_REPLAY, ANY_WARM_COLD),\n",
+          "after": "    \"AnytypeTests\": (PREPARE, ISOLATION_NATIVE),\n    \"PinkhaStage1AcceptanceUITests\": (UI_RETURN, HEART_FILES, ISOLATION_UI, ANY_FILES),\n"
+        }
+      ],
+      "wholeForwardPASS": true,
+      "wholeInversePASS": true
+    },
+    {
+      "beforePath": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+      "afterPath": "Tools/MiniApps/current_heart_files_and_isolation.ready-false.json",
+      "before": {
+        "bytes": 20227,
+        "sha256": "0ef7d7e07f1baceb11085e461256e6e4b47bf09572645f17e5a8737661f4c3c3",
+        "gitBlob": "267b03a1d0f3b69ef8c527107c908693cc89b025"
+      },
+      "after": {
+        "bytes": 20253,
+        "sha256": "d8bf45714a0ec5213e0acd79275f47ccdc5e378d6cdaefcc870d5b47d8e9b8c1",
+        "gitBlob": "37383f25ce47c9f6f5a3d7389266850383b2db7a"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2,
+          "afterOffset": 2,
+          "before": "  \"schema\": \"pinkha-current-mounted-product-input-v1\",\n",
+          "after": "  \"schema\": \"pinkha-current-files-isolation-product-input-v1\",\n"
+        },
+        {
+          "beforeOffset": 75,
+          "afterOffset": 83,
+          "before": "  \"status\": \"INACTIVE_ORIGINAL_MINI8_APP7_CURRENT_FAMILY_SOURCE_ADMISSION_PRODUCTS_UNQUALIFIED\",\n",
+          "after": "  \"status\": \"INACTIVE_CURRENT_APP8_FRESH_PROFILE_PRODUCTS_AND_RESOURCE_WINDOW_UNBOUND\",\n"
+        },
+        {
+          "beforeOffset": 511,
+          "afterOffset": 510,
+          "before": "      \"heart-replay-ui\",\n",
+          "after": "      \"heart-file-ui\",\n"
+        },
+        {
+          "beforeOffset": 575,
+          "afterOffset": 572,
+          "before": "      \"MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain\",\n      600\n",
+          "after": "      \"MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay\",\n      720\n"
+        },
+        {
+          "beforeOffset": 679,
+          "afterOffset": 686,
+          "before": "      \"heart-native-readback\",\n      \"AnytypeTests\",\n      \"PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument\",\n      600\n",
+          "after": "      \"isolation-ui\",\n      \"PinkhaStage1AcceptanceUITests\",\n      \"MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen\",\n      1620\n"
+        },
+        {
+          "beforeOffset": 830,
+          "afterOffset": 870,
+          "before": "      \"heart-native-adapter\",\n",
+          "after": "      \"isolation-native\",\n"
+        },
+        {
+          "beforeOffset": 882,
+          "afterOffset": 918,
+          "before": "      \"PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent\",\n",
+          "after": "      \"PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback\",\n"
+        },
+        {
+          "beforeOffset": 985,
+          "afterOffset": 1022,
+          "before": "    ],\n    [\n      \"any-mounted-r2\",\n      \"AnytypeTests\",\n      \"NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement\",\n      300\n    ],\n    [\n      \"any-mounted-pending\",\n      \"AnytypeTests\",\n      \"NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults\",\n      300\n    ],\n    [\n      \"any-real-warm-cold\",\n      \"PinkhaStage1AcceptanceUITests\",\n      \"MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen\",\n      1200\n",
+          "after": ""
+        },
+        {
+          "beforeOffset": 1793,
+          "afterOffset": 1262,
+          "before": "    \"otherOwnerW1W2CohortsReplay\": false\n",
+          "after": "    \"otherOwnerW1W2CohortsReplay\": false,\n    \"freshDeviceAndCompanionRequired\": true,\n    \"resumeExistingSimulator\": false,\n    \"priorRuntimePassClaimed\": false,\n    \"originalMountedEightAcceptanceClaimed\": false\n"
+        },
+        {
+          "beforeOffset": 1942,
+          "afterOffset": 1584,
+          "before": "      \"repositoryPath\": \"Tools/MiniApps/run_current_mounted_acceptance.py\",\n      \"gitBlob\": \"ce0971472c24c526eb2bc3a0920c5045c09827b9\",\n      \"bytes\": 56539,\n      \"sha256\": \"adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6\"\n",
+          "after": "      \"repositoryPath\": \"Tools/MiniApps/run_current_file_isolation_acceptance.py\",\n      \"bytes\": 58014,\n      \"sha256\": \"78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55\",\n      \"gitBlob\": \"dd3fdff091c712b6f9784272c5535cb93c04e370\"\n"
+        },
+        {
+          "beforeOffset": 2281,
+          "afterOffset": 1930,
+          "before": "      \"repositoryPath\": \"Tools/MiniApps/current_mounted_admission.py\",\n      \"gitBlob\": \"8f18b037d1c7899fd56c9b18eae3b6b836b29380\",\n      \"bytes\": 70508,\n      \"sha256\": \"6f9a49f3c6a6201f466db9569c398688487e531ac28728cbdbb3acf66a10396a\"\n",
+          "after": "      \"repositoryPath\": \"Tools/MiniApps/current_file_isolation_admission.py\",\n      \"bytes\": 71202,\n      \"sha256\": \"5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6\",\n      \"gitBlob\": \"fc31c4827c7775976ace48d28223f5bdef588a65\"\n"
+        },
+        {
+          "beforeOffset": 4786,
+          "afterOffset": 4442,
+          "before": "        \"repositoryPath\": \"Tools/MiniApps/selection.py\",\n        \"gitBlob\": \"ba7b5b59a145d5e6b5b6b2fc31732900cfea5f2b\",\n        \"bytes\": 4172,\n        \"sha256\": \"97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951\"\n",
+          "after": "        \"repositoryPath\": \"Tools/MiniApps/current_file_isolation_selection.py\",\n        \"bytes\": 4270,\n        \"sha256\": \"b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08\",\n        \"gitBlob\": \"82d80e533408a65140eb247c65387ed92e8fc2ca\"\n"
+        },
+        {
+          "beforeOffset": 6083,
+          "afterOffset": 5762,
+          "before": "",
+          "after": "      },\n      \"current_file_isolation_results\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/MiniApps/current_file_isolation_results.py\",\n        \"bytes\": 11398,\n        \"sha256\": \"f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470\",\n        \"gitBlob\": \"659d35a7685f4abed32b4bed4f11247fc3f70360\"\n      },\n      \"isolation_acceptance\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/MiniApps/isolation_acceptance.py\",\n        \"bytes\": 9681,\n        \"sha256\": \"72def94c96f36902439ccde96335a6bc4fa2bddb44615bf5ac84249cb2676015\",\n        \"gitBlob\": \"d2839f25c80118eb470c2c5e3858d6daa159fed0\"\n"
+        },
+        {
+          "beforeOffset": 6313,
+          "afterOffset": 6723,
+          "before": "    \"derivedWorstCaseDirectCalls\": 230,\n    \"sumOfDeclaredChildTimeoutSeconds\": 28590,\n",
+          "after": "    \"derivedWorstCaseDirectCalls\": 215,\n    \"sumOfDeclaredChildTimeoutSeconds\": 25590,\n"
+        },
+        {
+          "beforeOffset": 6801,
+          "afterOffset": 7211,
+          "before": "    \"requiredCommit\": \"415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7\",\n",
+          "after": "    \"requiredCommit\": \"e156736406627502d513aade9c91d5fbbb5666ad\",\n"
+        },
+        {
+          "beforeOffset": 7265,
+          "afterOffset": 7675,
+          "before": "      \"commit\": \"415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7\",\n      \"tree\": \"bcce0cdb5fb483518e2c9a4152a5131a0c530450\"\n",
+          "after": "      \"commit\": \"e156736406627502d513aade9c91d5fbbb5666ad\",\n      \"tree\": \"477e6de3edbcc69028a0359c9c64af00dcd97008\"\n"
+        },
+        {
+          "beforeOffset": 7389,
+          "afterOffset": 7799,
+          "before": "    \"sourceObservation\": \"Exact App7 source selection only. Run46368741556 has no qualified successful App/UI receipt or Products in this packet. All actual product, artifact, workflow and custody references remain null. Root must bind this source to the same genuine qualified App/UI products used by the separate hosted editor job; no earlier build or source-only result is substituted.\",\n",
+          "after": "    \"sourceObservation\": \"Exact App8 source selection only, including the callback drain fix and original64/10 compiler membership. No App8 successful product/receipt is claimed. All actual artifact/product/custody references remain null; Root must bind independently qualified same-product App/UI and genuine companion originals before activation.\",\n"
+        },
+        {
+          "beforeOffset": 7996,
+          "afterOffset": 8366,
+          "before": "      \"gitBlob\": \"3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd\",\n      \"bytes\": 82768,\n      \"sha256\": \"b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c\"\n",
+          "after": "      \"gitBlob\": \"a3f081ecfee793922804b7720e3787164f53a37b\",\n      \"bytes\": 82873,\n      \"sha256\": \"37e13ad4e1913d8ee9fa139243a21865eb414cd7ad7cc8d747bc1579ccd8675a\",\n      \"mode\": \"100755\"\n"
+        },
+        {
+          "beforeOffset": 16595,
+          "afterOffset": 16989,
+          "before": "    \"Retain the genuine completed current App/UI receipt, complete two Products inventories and original archive; bind exact source, module trees, one genuine Main56 output, macro approval and all original command closures.\",\n    \"Retain the genuine paired companion manifest/archive and literal paired receipt/build command/log/terminal even if later paired UI failed; bind all1025 actual before/after SDK rows, exact family fixture7f0 and genuine focused six-pin Platform lock with five actual current passes. Preserve63bc fiveFAIL and aa992 onePASS/fourFAIL without current credit.\",\n    \"Bind the exact approved b6d1 and executed c12d one-Boolean spec successor, whole b2dae helper, and actual compiled control rows at the qualified companion commit. Current4f has no product; do not activate from the failed lifetime command.\",\n    \"Populate every execution path/reference only from qualified original bytes and a complete independently reviewed custody map. Original JSON paths and hashes must remain unchanged.\",\n    \"Reuse the same qualified App/UI receipt/archive/inventory references selected for the hosted editor job. Materialize complete unchanged products with the explicit original-absolute-path custody map. The Mini8 runner remains artifact-download-free; its separate transport/preparation allowance cannot consume the230-command/30000-second runtime window.\",\n    \"Measure the full product clones, simulator and evidence allowance under the unchanged2GiB live floor plus128MiB concurrent reserve. Root grants one bounded runtime window; no allocation or window is inferred by this inactive source.\",\n    \"Bind actual original descriptor paths and complete copied Products. Relocate copies, preserving every original target/skip/option; add only the actual admitted App binding to the original unbound UI descriptor.\",\n    \"Record a separate clean fixture checkout at the actual compiled App commit. The original compiler checkout's genuine workspace lock delta remains explicit and is not called clean.\",\n    \"Root alone reviews and publishes ready=true input and its independent SHA before any execution.\"\n",
+          "after": "    \"Root reviewed exact controls and this complete ready input contract; all current App8/companion/product/physical custody references qualified\",\n    \"Current original App/UI source snapshots,64/10 compiler FileLists, all29 modules, full56 dependencies/native/generated/SDK original checks remain strict\",\n    \"Genuine current companion lifetime five PASS and complete1024+1/explicit Platform-lock physical source joins; current references are null\",\n    \"Fresh actual original Mac toolchain/runtime and both original locks; protected2F225 device never selected or changed\",\n    \"Measured full product clones + fresh simulator + test results/logs/temporary growth allowance fits2GiB live +128MiB concurrent reserve; maximumOwnedBytes remains null until qualified\",\n    \"One Root-owned sequential invocation for this profile. The original selected UI itself must observe FileWorkshop absent before actual install\",\n    \"Do not append to Mini8's installed state, copy a native store, manufacture Heart returns, or replay previously accepted unchanged methods as acceptance\"\n"
+        },
+        {
+          "beforeOffset": 18749,
+          "afterOffset": 18092,
+          "before": "    \"full C–F/T2–T6 acceptance\",\n    \"iPhone and physical-device matrix\",\n    \"Hebrew and appearance matrix\",\n    \"full FileWorkshop roundtrip\",\n    \"pending engine/account return isolation method\",\n    \"two-client sync/offline/convergence\",\n    \"Otzaria embedded editor/current5000/CloudKit acceptance\",\n    \"W1/W2 native117/Swift23/Native11 replay\"\n",
+          "after": "    \"Original Mini8 aggregate, mounted R1/R2 fixture tests and native adapter/replay cohorts are not executed by this route\",\n    \"External Otzaria/SDK65bc/5000-record migration and W1/W2 owned cohorts are not executed or credited\",\n    \"iPhone/iPad matrix, HE locale, light/dark matrix, physical device, sync/performance and fullC-F/T2-T6 are not implied\",\n    \"The original Heart preparation is required separately on each new device; no historical execution result substitutes for fresh native state\"\n"
+        },
+        {
+          "beforeOffset": 20169,
+          "afterOffset": 19661,
+          "before": "    \"editorRuntimeAcceptanceClaimedForMini8\": false\n  }\n",
+          "after": "    \"editorRuntimeAcceptanceClaimedForMini8\": false,\n    \"relationship\": \"same qualified App8 App/UI and genuine current companion as the separate original Mini8 route\",\n    \"originalMini8SelectorsOrSourceChanged\": false,\n    \"productRefs\": null,\n    \"priorRuntimePassUsedAsFreshFixture\": false,\n    \"ownedState\": \"one new simulator per profile; no simulator erase, uninstall, registry rewrite or copied native store\",\n    \"sourceCommit\": \"e156736406627502d513aade9c91d5fbbb5666ad\",\n    \"sourceTree\": \"477e6de3edbcc69028a0359c9c64af00dcd97008\"\n  },\n  \"profile\": \"heart-files-and-isolation\"\n"
+        }
+      ],
+      "wholeForwardPASS": true,
+      "wholeInversePASS": true
+    },
+    {
+      "beforePath": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+      "afterPath": "Tools/MiniApps/current_any_files_and_account_isolation.ready-false.json",
+      "before": {
+        "bytes": 20227,
+        "sha256": "0ef7d7e07f1baceb11085e461256e6e4b47bf09572645f17e5a8737661f4c3c3",
+        "gitBlob": "267b03a1d0f3b69ef8c527107c908693cc89b025"
+      },
+      "after": {
+        "bytes": 19748,
+        "sha256": "65fc04274c04a57f946aeb7fae020ea4a942808e90549cbf5debf3c8b3287bb3",
+        "gitBlob": "5caa1154c1abb3c75e5042bdabda132a62b97351"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2,
+          "afterOffset": 2,
+          "before": "  \"schema\": \"pinkha-current-mounted-product-input-v1\",\n",
+          "after": "  \"schema\": \"pinkha-current-files-isolation-product-input-v1\",\n"
+        },
+        {
+          "beforeOffset": 75,
+          "afterOffset": 83,
+          "before": "  \"status\": \"INACTIVE_ORIGINAL_MINI8_APP7_CURRENT_FAMILY_SOURCE_ADMISSION_PRODUCTS_UNQUALIFIED\",\n",
+          "after": "  \"status\": \"INACTIVE_CURRENT_APP8_FRESH_PROFILE_PRODUCTS_AND_RESOURCE_WINDOW_UNBOUND\",\n"
+        },
+        {
+          "beforeOffset": 331,
+          "afterOffset": 330,
+          "before": "      \"heart-return-ui\",\n",
+          "after": "      \"any-file-ui\",\n"
+        },
+        {
+          "beforeOffset": 395,
+          "afterOffset": 390,
+          "before": "      \"MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen\",\n      600\n    ],\n    [\n      \"heart-replay-ui\",\n      \"PinkhaStage1AcceptanceUITests\",\n      \"MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain\",\n      600\n    ],\n    [\n      \"heart-native-readback\",\n      \"AnytypeTests\",\n      \"PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument\",\n      600\n    ],\n    [\n      \"heart-native-adapter\",\n      \"AnytypeTests\",\n      \"PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent\",\n      600\n    ],\n    [\n      \"any-mounted-r2\",\n      \"AnytypeTests\",\n      \"NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement\",\n      300\n    ],\n    [\n      \"any-mounted-pending\",\n      \"AnytypeTests\",\n      \"NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults\",\n      300\n    ],\n    [\n      \"any-real-warm-cold\",\n      \"PinkhaStage1AcceptanceUITests\",\n      \"MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen\",\n      1200\n",
+          "after": "      \"MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles\",\n      1620\n"
+        },
+        {
+          "beforeOffset": 1793,
+          "afterOffset": 751,
+          "before": "    \"otherOwnerW1W2CohortsReplay\": false\n",
+          "after": "    \"otherOwnerW1W2CohortsReplay\": false,\n    \"freshDeviceAndCompanionRequired\": true,\n    \"resumeExistingSimulator\": false,\n    \"priorRuntimePassClaimed\": false,\n    \"originalMountedEightAcceptanceClaimed\": false\n"
+        },
+        {
+          "beforeOffset": 1942,
+          "afterOffset": 1073,
+          "before": "      \"repositoryPath\": \"Tools/MiniApps/run_current_mounted_acceptance.py\",\n      \"gitBlob\": \"ce0971472c24c526eb2bc3a0920c5045c09827b9\",\n      \"bytes\": 56539,\n      \"sha256\": \"adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6\"\n",
+          "after": "      \"repositoryPath\": \"Tools/MiniApps/run_current_file_isolation_acceptance.py\",\n      \"bytes\": 58014,\n      \"sha256\": \"78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55\",\n      \"gitBlob\": \"dd3fdff091c712b6f9784272c5535cb93c04e370\"\n"
+        },
+        {
+          "beforeOffset": 2281,
+          "afterOffset": 1419,
+          "before": "      \"repositoryPath\": \"Tools/MiniApps/current_mounted_admission.py\",\n      \"gitBlob\": \"8f18b037d1c7899fd56c9b18eae3b6b836b29380\",\n      \"bytes\": 70508,\n      \"sha256\": \"6f9a49f3c6a6201f466db9569c398688487e531ac28728cbdbb3acf66a10396a\"\n",
+          "after": "      \"repositoryPath\": \"Tools/MiniApps/current_file_isolation_admission.py\",\n      \"bytes\": 71202,\n      \"sha256\": \"5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6\",\n      \"gitBlob\": \"fc31c4827c7775976ace48d28223f5bdef588a65\"\n"
+        },
+        {
+          "beforeOffset": 4786,
+          "afterOffset": 3931,
+          "before": "        \"repositoryPath\": \"Tools/MiniApps/selection.py\",\n        \"gitBlob\": \"ba7b5b59a145d5e6b5b6b2fc31732900cfea5f2b\",\n        \"bytes\": 4172,\n        \"sha256\": \"97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951\"\n",
+          "after": "        \"repositoryPath\": \"Tools/MiniApps/current_file_isolation_selection.py\",\n        \"bytes\": 4270,\n        \"sha256\": \"b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08\",\n        \"gitBlob\": \"82d80e533408a65140eb247c65387ed92e8fc2ca\"\n"
+        },
+        {
+          "beforeOffset": 6083,
+          "afterOffset": 5251,
+          "before": "",
+          "after": "      },\n      \"current_file_isolation_results\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/MiniApps/current_file_isolation_results.py\",\n        \"bytes\": 11398,\n        \"sha256\": \"f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470\",\n        \"gitBlob\": \"659d35a7685f4abed32b4bed4f11247fc3f70360\"\n      },\n      \"isolation_acceptance\": {\n        \"path\": null,\n        \"repository\": \"davidpovarsky/anytype-swift\",\n        \"repositoryPath\": \"Tools/MiniApps/isolation_acceptance.py\",\n        \"bytes\": 9681,\n        \"sha256\": \"72def94c96f36902439ccde96335a6bc4fa2bddb44615bf5ac84249cb2676015\",\n        \"gitBlob\": \"d2839f25c80118eb470c2c5e3858d6daa159fed0\"\n"
+        },
+        {
+          "beforeOffset": 6313,
+          "afterOffset": 6212,
+          "before": "    \"derivedWorstCaseDirectCalls\": 230,\n    \"sumOfDeclaredChildTimeoutSeconds\": 28590,\n",
+          "after": "    \"derivedWorstCaseDirectCalls\": 200,\n    \"sumOfDeclaredChildTimeoutSeconds\": 21330,\n"
+        },
+        {
+          "beforeOffset": 6801,
+          "afterOffset": 6700,
+          "before": "    \"requiredCommit\": \"415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7\",\n",
+          "after": "    \"requiredCommit\": \"e156736406627502d513aade9c91d5fbbb5666ad\",\n"
+        },
+        {
+          "beforeOffset": 7265,
+          "afterOffset": 7164,
+          "before": "      \"commit\": \"415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7\",\n      \"tree\": \"bcce0cdb5fb483518e2c9a4152a5131a0c530450\"\n",
+          "after": "      \"commit\": \"e156736406627502d513aade9c91d5fbbb5666ad\",\n      \"tree\": \"477e6de3edbcc69028a0359c9c64af00dcd97008\"\n"
+        },
+        {
+          "beforeOffset": 7389,
+          "afterOffset": 7288,
+          "before": "    \"sourceObservation\": \"Exact App7 source selection only. Run46368741556 has no qualified successful App/UI receipt or Products in this packet. All actual product, artifact, workflow and custody references remain null. Root must bind this source to the same genuine qualified App/UI products used by the separate hosted editor job; no earlier build or source-only result is substituted.\",\n",
+          "after": "    \"sourceObservation\": \"Exact App8 source selection only, including the callback drain fix and original64/10 compiler membership. No App8 successful product/receipt is claimed. All actual artifact/product/custody references remain null; Root must bind independently qualified same-product App/UI and genuine companion originals before activation.\",\n"
+        },
+        {
+          "beforeOffset": 7996,
+          "afterOffset": 7855,
+          "before": "      \"gitBlob\": \"3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd\",\n      \"bytes\": 82768,\n      \"sha256\": \"b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c\"\n",
+          "after": "      \"gitBlob\": \"a3f081ecfee793922804b7720e3787164f53a37b\",\n      \"bytes\": 82873,\n      \"sha256\": \"37e13ad4e1913d8ee9fa139243a21865eb414cd7ad7cc8d747bc1579ccd8675a\",\n      \"mode\": \"100755\"\n"
+        },
+        {
+          "beforeOffset": 16595,
+          "afterOffset": 16478,
+          "before": "    \"Retain the genuine completed current App/UI receipt, complete two Products inventories and original archive; bind exact source, module trees, one genuine Main56 output, macro approval and all original command closures.\",\n    \"Retain the genuine paired companion manifest/archive and literal paired receipt/build command/log/terminal even if later paired UI failed; bind all1025 actual before/after SDK rows, exact family fixture7f0 and genuine focused six-pin Platform lock with five actual current passes. Preserve63bc fiveFAIL and aa992 onePASS/fourFAIL without current credit.\",\n    \"Bind the exact approved b6d1 and executed c12d one-Boolean spec successor, whole b2dae helper, and actual compiled control rows at the qualified companion commit. Current4f has no product; do not activate from the failed lifetime command.\",\n    \"Populate every execution path/reference only from qualified original bytes and a complete independently reviewed custody map. Original JSON paths and hashes must remain unchanged.\",\n    \"Reuse the same qualified App/UI receipt/archive/inventory references selected for the hosted editor job. Materialize complete unchanged products with the explicit original-absolute-path custody map. The Mini8 runner remains artifact-download-free; its separate transport/preparation allowance cannot consume the230-command/30000-second runtime window.\",\n    \"Measure the full product clones, simulator and evidence allowance under the unchanged2GiB live floor plus128MiB concurrent reserve. Root grants one bounded runtime window; no allocation or window is inferred by this inactive source.\",\n    \"Bind actual original descriptor paths and complete copied Products. Relocate copies, preserving every original target/skip/option; add only the actual admitted App binding to the original unbound UI descriptor.\",\n    \"Record a separate clean fixture checkout at the actual compiled App commit. The original compiler checkout's genuine workspace lock delta remains explicit and is not called clean.\",\n    \"Root alone reviews and publishes ready=true input and its independent SHA before any execution.\"\n",
+          "after": "    \"Root reviewed exact controls and this complete ready input contract; all current App8/companion/product/physical custody references qualified\",\n    \"Current original App/UI source snapshots,64/10 compiler FileLists, all29 modules, full56 dependencies/native/generated/SDK original checks remain strict\",\n    \"Genuine current companion lifetime five PASS and complete1024+1/explicit Platform-lock physical source joins; current references are null\",\n    \"Fresh actual original Mac toolchain/runtime and both original locks; protected2F225 device never selected or changed\",\n    \"Measured full product clones + fresh simulator + test results/logs/temporary growth allowance fits2GiB live +128MiB concurrent reserve; maximumOwnedBytes remains null until qualified\",\n    \"One Root-owned sequential invocation for this profile. The original selected UI itself must observe FileWorkshop absent before actual install\",\n    \"Do not append to Mini8's installed state, copy a native store, manufacture Heart returns, or replay previously accepted unchanged methods as acceptance\"\n"
+        },
+        {
+          "beforeOffset": 18749,
+          "afterOffset": 17581,
+          "before": "    \"full C–F/T2–T6 acceptance\",\n    \"iPhone and physical-device matrix\",\n    \"Hebrew and appearance matrix\",\n    \"full FileWorkshop roundtrip\",\n    \"pending engine/account return isolation method\",\n    \"two-client sync/offline/convergence\",\n    \"Otzaria embedded editor/current5000/CloudKit acceptance\",\n    \"W1/W2 native117/Swift23/Native11 replay\"\n",
+          "after": "    \"Original Mini8 aggregate, mounted R1/R2 fixture tests and native adapter/replay cohorts are not executed by this route\",\n    \"External Otzaria/SDK65bc/5000-record migration and W1/W2 owned cohorts are not executed or credited\",\n    \"iPhone/iPad matrix, HE locale, light/dark matrix, physical device, sync/performance and fullC-F/T2-T6 are not implied\",\n    \"The original Heart preparation is required separately on each new device; no historical execution result substitutes for fresh native state\"\n"
+        },
+        {
+          "beforeOffset": 20169,
+          "afterOffset": 19150,
+          "before": "    \"editorRuntimeAcceptanceClaimedForMini8\": false\n  }\n",
+          "after": "    \"editorRuntimeAcceptanceClaimedForMini8\": false,\n    \"relationship\": \"same qualified App8 App/UI and genuine current companion as the separate original Mini8 route\",\n    \"originalMini8SelectorsOrSourceChanged\": false,\n    \"productRefs\": null,\n    \"priorRuntimePassUsedAsFreshFixture\": false,\n    \"ownedState\": \"one new simulator per profile; no simulator erase, uninstall, registry rewrite or copied native store\",\n    \"sourceCommit\": \"e156736406627502d513aade9c91d5fbbb5666ad\",\n    \"sourceTree\": \"477e6de3edbcc69028a0359c9c64af00dcd97008\"\n  },\n  \"profile\": \"any-files-and-account-isolation\"\n"
+        }
+      ],
+      "wholeForwardPASS": true,
+      "wholeInversePASS": true
+    }
+  ],
+  "selectedTreeElements": [
+    {
+      "path": "Tools/MiniApps/run_current_file_isolation_acceptance.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 58014,
+      "sha256": "78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55",
+      "gitBlob": "dd3fdff091c712b6f9784272c5535cb93c04e370",
+      "change": "add"
+    },
+    {
+      "path": "Tools/MiniApps/current_file_isolation_admission.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 71202,
+      "sha256": "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
+      "gitBlob": "fc31c4827c7775976ace48d28223f5bdef588a65",
+      "change": "add"
+    },
+    {
+      "path": "Tools/MiniApps/current_file_isolation_selection.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 4270,
+      "sha256": "b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08",
+      "gitBlob": "82d80e533408a65140eb247c65387ed92e8fc2ca",
+      "change": "add"
+    },
+    {
+      "path": "Tools/MiniApps/current_file_isolation_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 11398,
+      "sha256": "f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470",
+      "gitBlob": "659d35a7685f4abed32b4bed4f11247fc3f70360",
+      "change": "add"
+    },
+    {
+      "path": "Tools/MiniApps/test_current_file_isolation_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 8260,
+      "sha256": "15534b65b1b9612d4115e3d6bb857e7ee5741bd0c413488854568e1e9352cebf",
+      "gitBlob": "f74ca7cfe4744e10d68c4c6ca784007c37ec07a0",
+      "change": "add"
+    },
+    {
+      "path": "Tools/MiniApps/current_heart_files_and_isolation.ready-false.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 20253,
+      "sha256": "d8bf45714a0ec5213e0acd79275f47ccdc5e378d6cdaefcc870d5b47d8e9b8c1",
+      "gitBlob": "37383f25ce47c9f6f5a3d7389266850383b2db7a",
+      "change": "add"
+    },
+    {
+      "path": "Tools/MiniApps/current_any_files_and_account_isolation.ready-false.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 19748,
+      "sha256": "65fc04274c04a57f946aeb7fae020ea4a942808e90549cbf5debf3c8b3287bb3",
+      "gitBlob": "5caa1154c1abb3c75e5042bdabda132a62b97351",
+      "change": "add"
+    },
+    {
+      "path": "Tools/MiniApps/current_fresh_files_isolation_workflow.ready-false.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 6074,
+      "sha256": "f33878aad436af9a8bfb1f22b634cd3625fff74805ea61a32d1c28183abf1a0a",
+      "gitBlob": "db2a70c5e2dab533b6ce896abb8f3e4154d015a6",
+      "change": "add"
+    }
+  ],
+  "treeInverse": {
+    "operation": "remove only these eight new paths; all existing paths unchanged",
+    "baseTree": "477e6de3edbcc69028a0359c9c64af00dcd97008",
+    "existingTreeModesChanged": false,
+    "baseBeforeimagesAbsentProof": "pending primary Tools/MiniApps subtree membership check"
+  }
+}

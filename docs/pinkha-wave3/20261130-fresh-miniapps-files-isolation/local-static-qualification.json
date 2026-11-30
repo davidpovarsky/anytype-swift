@@ -1,0 +1,175 @@
+{
+  "schema": "pinkha-file-isolation-static-source-qualification-v1",
+  "status": "PASS_SOURCE_COMPOSITION_AND_AST_RUNTIME_NOT_RUN",
+  "ast": [
+    {
+      "path": "Tools/MiniApps/run_current_file_isolation_acceptance.py",
+      "bytes": 58014,
+      "sha256": "78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55",
+      "gitBlob": "dd3fdff091c712b6f9784272c5535cb93c04e370",
+      "actualASTParse": "PASS",
+      "sourceImported": false
+    },
+    {
+      "path": "Tools/MiniApps/current_file_isolation_admission.py",
+      "bytes": 71202,
+      "sha256": "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
+      "gitBlob": "fc31c4827c7775976ace48d28223f5bdef588a65",
+      "actualASTParse": "PASS",
+      "sourceImported": false
+    },
+    {
+      "path": "Tools/MiniApps/current_file_isolation_selection.py",
+      "bytes": 4270,
+      "sha256": "b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08",
+      "gitBlob": "82d80e533408a65140eb247c65387ed92e8fc2ca",
+      "actualASTParse": "PASS",
+      "sourceImported": false
+    },
+    {
+      "path": "Tools/MiniApps/current_file_isolation_results.py",
+      "bytes": 11398,
+      "sha256": "f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470",
+      "gitBlob": "659d35a7685f4abed32b4bed4f11247fc3f70360",
+      "actualASTParse": "PASS",
+      "sourceImported": false
+    },
+    {
+      "path": "Tools/MiniApps/test_current_file_isolation_results.py",
+      "bytes": 8260,
+      "sha256": "15534b65b1b9612d4115e3d6bb857e7ee5741bd0c413488854568e1e9352cebf",
+      "gitBlob": "f74ca7cfe4744e10d68c4c6ca784007c37ec07a0",
+      "actualASTParse": "PASS",
+      "sourceImported": false
+    }
+  ],
+  "wholeInversePairs": 5,
+  "wholeInverseOperations": 64,
+  "originalOwnerChanged": false,
+  "originalMini8Changed": false,
+  "productOrUITestsExecuted": 0,
+  "profiles": {
+    "heart-files-and-isolation": [
+      [
+        "heart-prepare",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+        600
+      ],
+      [
+        "heart-return-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+        600
+      ],
+      [
+        "heart-file-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay",
+        720
+      ],
+      [
+        "isolation-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+        1620
+      ],
+      [
+        "isolation-native",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback",
+        600
+      ]
+    ],
+    "any-files-and-account-isolation": [
+      [
+        "heart-prepare",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+        600
+      ],
+      [
+        "any-file-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles",
+        1620
+      ]
+    ]
+  },
+  "newSelectedPaths": 8,
+  "declarations": [
+    {
+      "beforePath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+      "afterPath": "Tools/MiniApps/run_current_file_isolation_acceptance.py",
+      "unchanged": [
+        "require",
+        "raw",
+        "sha",
+        "write_bytes",
+        "write",
+        "load",
+        "lock_pair",
+        "unlock_pair",
+        "Budget",
+        "DiskGuard",
+        "Calls",
+        "OriginalHelperCommands",
+        "target_entry",
+        "set_at",
+        "bind_descriptor",
+        "owned_container",
+        "retain_report",
+        "qualify_mounted_report",
+        "qualify_any_report"
+      ],
+      "changed": [
+        "main"
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "beforePath": "Tools/MiniApps/current_mounted_admission.py",
+      "afterPath": "Tools/MiniApps/current_file_isolation_admission.py",
+      "unchanged": [
+        "require",
+        "digest",
+        "git_blob",
+        "relative",
+        "original_path",
+        "physical",
+        "pin",
+        "stable_read",
+        "Originals",
+        "load_control",
+        "command",
+        "artifact_origin",
+        "full56",
+        "source_and_resolution",
+        "compiler_inputs",
+        "native_and_generated",
+        "sdk_materialization",
+        "companion_repository_selection",
+        "companion"
+      ],
+      "changed": [
+        "admit"
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "beforePath": "Tools/MiniApps/selection.py",
+      "afterPath": "Tools/MiniApps/current_file_isolation_selection.py",
+      "unchanged": [
+        "require",
+        "selector",
+        "configure_tests",
+        "validate_enumeration"
+      ],
+      "changed": [],
+      "added": [],
+      "removed": []
+    }
+  ]
+}

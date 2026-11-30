@@ -1,0 +1,41 @@
+{
+  "schema": "pinkha-fresh-file-isolation-new-source-validation-plan-v1",
+  "ready": false,
+  "status": "SOURCE_AND_AST_QUALIFIED_NEW_UNIT_AND_RUNTIME_TESTS_NOT_RUN",
+  "owner": "Root",
+  "actualLocalSourceChecks": {"candidateImports": 0, "PythonASTParses": 5, "wholeForwardReversePairs": 5, "wholeByteSplices": 64, "completeVirtualTreeInverse": true, "nativeCompilerOrUITestInvocations": 0},
+  "newOfflineBoundaryTests": {
+    "source": "Tools/MiniApps/test_current_file_isolation_results.py",
+    "methods": [
+      "CurrentFileIsolationResultBoundaries.testWholeOriginalsAreRetainedWithoutNativeOperations",
+      "CurrentFileIsolationResultBoundaries.testForeignAccountAcknowledgementIsRefused",
+      "CurrentFileIsolationResultBoundaries.testChangedNativeReceiptBytesAreRefused",
+      "CurrentFileIsolationResultBoundaries.testCancelledReadCannotCreateANativeMutationJournal",
+      "CurrentFileIsolationResultBoundaries.testChangedForeignNativeVersionIsRefused"
+    ],
+    "expectedUniqueCount": 5,
+    "result": "NOT_RUN",
+    "syntheticRecordsAreOnlyUnitInputs": true,
+    "runtimeAcceptanceClaimed": false,
+    "environment": {"PINKHA_FILE_ISOLATION_TEST_ROOT": "<fresh explicitly-owned absolute temporary directory>"},
+    "entryPoint": ["python3", "-m", "unittest", "-v", "test_current_file_isolation_results.CurrentFileIsolationResultBoundaries"],
+    "sourceInputs": ["Tools/MiniApps/current_file_isolation_results.py", "Tools/MiniApps/test_current_file_isolation_results.py"],
+    "proposedBounds": {"childSeconds": 60, "phaseSeconds": 120, "maximumOwnedBytes": 16777216, "productOrCompilerInvocations": 0, "networkChildren": 0},
+    "executionRequires": "One separately reviewed bounded Root-owned source fixture run; no old boundary-suite replay. This plan is not an execution grant."
+  },
+  "runtime": {
+    "contract": "Tools/MiniApps/current_fresh_files_isolation_workflow.ready-false.json",
+    "profiles": ["heart-files-and-isolation", "any-files-and-account-isolation"],
+    "methodInvocations": 7,
+    "uniqueMethods": 6,
+    "genuineFreshFixturePrerequisites": 3,
+    "newAcceptanceMethods": 4,
+    "actualRuntimeResult": "NOT_RUN",
+    "actualProducts": null,
+    "exactCompiledEnumerationRequired": true,
+    "originalMethodExitAndXcresultRequired": true,
+    "sourceReceiptAndFileByteJoinsRequired": true,
+    "allOriginalClosureAndResourceGuardsRequired": true,
+    "noMini8AggregateOrExternalOwnerAcceptanceInferred": true
+  }
+}

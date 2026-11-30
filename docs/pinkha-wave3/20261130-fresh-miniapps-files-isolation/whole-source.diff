@@ -1,0 +1,834 @@
+--- Tools/MiniApps/run_current_mounted_acceptance.py
++++ Tools/MiniApps/run_current_file_isolation_acceptance.py
+@@ -1,12 +1,11 @@
+ #!/usr/bin/env python3
+-"""Run the exact current mounted MiniApps eight on admitted original products.
+-
+-No compilation, package resolution, native generation or artifact download is
+-performed. The first five are the original Heart methods; two Any methods use
+-explicit producer-boundary fixtures with the real mounted editor/CAS/ACK path;
+-the final method uses the actual companion and OS warm/cold callback, followed
+-by real saved-account and Space reopening. This is not the full F/C-F/T2-T6,
+-device, language, appearance, storage or sync acceptance matrix.
++"""Run one exact fresh file/isolation profile on admitted original products.
++
++This is separate from the unchanged mounted-eight route. Each profile owns a
++genuinely new simulator and installs the same qualified App/UI and companion
++products. Only the original Heart preparation creates native fixture state.
++No compilation, package resolution, native generation, device reset, registry
++mutation, synthetic return or artifact download is performed.
+ """
+ from __future__ import annotations
+ import argparse
+@@ -44,10 +43,12 @@
+     "original_results": "2ac119a3504fd27a8c628c37eb5e29f4fb66c2dcaa4b2021c39ec9eb1bc00251",
+     "acceptance_profile": "a59b175d5e8fcd000224bc2399207557f60b64e5955e76f57ebe4a1e14264de6",
+     "native_ui_transition_contract": "42d56e2193643fde5ae6f329b63a123fee89a2ef22d858e3bea8aeb94cd0d3d5",
+-    "selection": "97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951",
++    "selection": "b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08",
+     "simulator_entitlements": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8",
+     "consumer_runtime_boundary": "dded54e5c5dda69a68215d1872ce8c6ad01873e11b49a806b4d78a2acc57d807",
+     "file_acceptance": "56d5a19adb4ce7c2b945e8becab5808357dff9c12933f518e6a9c5e31af5e5e9",
++    "isolation_acceptance": "72def94c96f36902439ccde96335a6bc4fa2bddb44615bf5ac84249cb2676015",
++    "current_file_isolation_results": "f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470",
+ }
+ gate = None
+ 
+@@ -493,7 +494,10 @@
+             and contract["controls"]["runner"]["sha256"] == sha(raw(Path(__file__).resolve()))
+             and Path(contract["controls"]["runner"]["path"]) == Path(__file__).resolve(),
+             "Exact executing runner/admission source binding required")
+-    gate = load(args.admission, "current_mounted_admission", args.admission_sha256)
++    gate = load(args.admission, "current_file_isolation_admission", args.admission_sha256)
++    profile = contract.get("profile")
++    require(profile in gate.PROFILE_METHODS, "Only the reviewed fresh file/isolation profiles may run")
++    methods = gate.PROFILE_METHODS[profile]
+     locks = lock_pair()
+     budget = None
+     root, evidence = args.root, args.root / "evidence"
+@@ -502,7 +506,7 @@
+     built, producer, udid = None, None, None
+     name = None
+     primary = None
+-    outcome = {"schema": "pinkha-current-mounted-miniapps-eight-execution-v1", "status": "FAIL",
++    outcome = {"schema": "pinkha-current-fresh-file-isolation-execution-v1", "profile": profile, "status": "FAIL",
+         "executionOrigin": "local-mac", "githubRunID": None, "builds": 0,
+         "testCommandsInvoked": 0, "testMethodsExecuted": 0, "methods": [], "errors": [],
+         "startedAt": time.time(), "contractSHA256": args.contract_sha256,
+@@ -515,7 +519,7 @@
+         signal.signal(number, interrupted)
+     try:
+         budget = Budget(root, contract["resources"])
+-        print(json.dumps({"phase": "CURRENT_MOUNTED_ADMISSION", "freshFreeBytes": budget.minimum,
++        print(json.dumps({"phase": "CURRENT_FRESH_FILE_ISOLATION_ADMISSION", "freshFreeBytes": budget.minimum,
+             "requiredAdmissionBytes": FLOOR + RESERVE + contract["resources"]["maximumOwnedBytes"],
+             "builds": 0}), flush=True)
+         root.mkdir(mode=0o700)
+@@ -548,12 +552,13 @@
+         helpers = {}
+         for key in ("receipt_admission", "native_ui_transition_contract", "acceptance_profile",
+                     "selection", "original_results", "simulator_entitlements",
+-                    "consumer_runtime_boundary", "file_acceptance"):
++                    "consumer_runtime_boundary", "file_acceptance",
++                    "isolation_acceptance", "current_file_isolation_results"):
+             helpers[key] = load(Path(controls[key]["path"]), key, PINNED_HELPERS[key])
+         require(helpers["selection"].TARGET_METHODS == {
+             "AnytypeTests": tuple(row[2] for row in gate.METHODS if row[1] == "AnytypeTests"),
+             "PinkhaStage1AcceptanceUITests": tuple(row[2] for row in gate.METHODS if row[1] != "AnytypeTests")},
+-            "Current exact eight-method source selector changed")
++            "The exact separate file/isolation selector union changed")
+         outcome.update(sourceCommit=receipt["sourceCommit"], sourceTree=receipt["sourceTree"],
+                        originalBuildStatus=receipt["status"], originalCompanion=admitted["companion"]["proof"])
+         write(evidence / "current-product-admission.json", admitted["proof"])
+@@ -650,7 +655,7 @@
+         require(len(matches) == 1, "Exact original available simulator runtime required")
+         devices_log, _ = calls.run(["xcrun", "simctl", "list", "devices", "--json"], "devices-before", 120)
+         prior_devices = {row["udid"].upper() for rows in json.loads(raw(devices_log))["devices"].values() for row in rows}
+-        name = "PinkhaCurrentMounted-" + str(uuid.uuid4())
++        name = "PinkhaFreshFiles-" + profile + "-" + str(uuid.uuid4())
+         create_log, _ = calls.run(["xcrun", "simctl", "create", name, runtime["deviceType"], runtime["identifier"]],
+                                    "create-device", 120)
+         observed_udid = str(uuid.UUID(raw(create_log, 4096).decode().strip())).upper()
+@@ -678,13 +683,13 @@
+             originalRuntime=runtime, originalUIForcedLanguage="en", originalUILocale="en_US",
+             appearanceOverrideApplied=False, appearanceMatrixAcceptanceClaimed=False)
+         def execute_method(index, additions=None):
+-            label, target, method, timeout = gate.METHODS[index]
++            label, target, method, timeout = methods[index]
+             item = built["app-derived" if target == "AnytypeTests" else "ui-derived"]
+             directory = evidence / label
+             directory.mkdir(mode=0o700)
+             stage = {"status": "FAIL", "target": target, "method": method, "testInvoked": False, "errors": []}
+             first = None
+-            descriptor_path = item["products"] / ("CurrentMounted-" + label + ".xctestrun")
++            descriptor_path = item["products"] / ("FreshFiles-" + label + ".xctestrun")
+             try:
+                 owner.product_integrity(item)
+                 selected = helpers["selection"].selector(target, method)
+@@ -765,61 +770,78 @@
+         write_bytes(evidence / "private-native-fixture.original.json", raw(support / "miniapps-native-fixture.json"))
+         ui_environment = {"PINKHA_MINIAPPS_FIXTURE_JSON": json.dumps(fixture, ensure_ascii=False),
+                           "PINKHA_MINIAPPS_SOURCE_SCHEME": "anytype"}
+-        execute_method(1, ui_environment)
+-        journals = [json.loads(raw(path)) for path in (support / "MiniAppsReceipts").glob("*/*.json")]
+-        completed = [row for row in journals if row.get("completed")]
+-        require(len(completed) == 2, "Two actual Heart warm/cold completed receipts required")
+-        ordered = []
+-        for key in ("returnedText", "coldReturnedText"):
+-            matches = [row for row in completed if [item.get("text") for item in row.get("additions", [])] == [fixture[key]]]
+-            require(len(matches) == 1 and len(matches[0]["insertedBlocks"]) == 1,
+-                    "Original Heart native insertion receipt is incomplete")
+-            ordered.append(matches[0])
+-        request_ids = [str(uuid.UUID(row["requestID"])) for row in ordered]
+-        require(len(set(request_ids)) == 2, "Distinct original Heart callback identities required")
+-        write(evidence / "private-heart-completed-receipts.json", ordered)
+-        callbacks = {"PINKHA_MINIAPPS_REQUEST_ID": request_ids[0], "PINKHA_MINIAPPS_COLD_REQUEST_ID": request_ids[1]}
+-        execute_method(2, dict(ui_environment, **callbacks))
+-        execute_method(3, callbacks)
+-        readback, _ = retain_report(support / "miniapps-native-readback.json",
+-            evidence / "private-heart-native-readback.original.json", "NATIVE_HEART_READBACK_PASS",
+-            receipt["sourceCommit"], run_id)
+-        require(readback["requestIDs"] == request_ids, "Actual native Heart cold readback differs")
+-        execute_method(4)
+-        adapter, _ = retain_report(support / "miniapps-native-adapter-readback.json",
+-            evidence / "private-heart-native-adapter.original.json", "NATIVE_MINIAPPS_ADAPTER_PASS",
+-            receipt["sourceCommit"], run_id)
+-        require(adapter["producerRoundTrips"] == 0 and adapter["preservedOutputCount"] == 1
+-                and adapter["nativeAttachmentCount"] == 1, "Original native adapter result scope differs")
+-        for key in ("replacementPreservedBlockID", "replacementPreservedTree", "nativeMarksPreserved",
+-                    "replayPreservedNewerText", "conflictPreservedNewerText", "nativeAttachmentUploaded",
+-                    "nativeAttachmentByteReadback", "nestedTableSelectionCaptured",
+-                    "nestedTableReplacementPersisted", "expiredSelectionDidNotFallback"):
+-            require(adapter[key] is True, "Original native adapter assertion missing: " + key)
+-        mounted = []
+-        for index, report in ((5, "miniapps-mounted-latest-callback.json"), (6, "miniapps-mounted-single-consume.json")):
+-            execute_method(index)
+-            mounted.append(qualify_mounted_report(support / report, evidence / ("private-" + report),
+-                receipt["sourceCommit"], run_id, native_archive))
++        # Every profile starts on the new device through the unchanged real
++        # Heart account/Space/document preparation. Never import an old fixture
++        # report or assume Mini8's final installed-companion state is fresh.
++        outcome["originalFixturePreparation"] = {
++            "method": methods[0][2], "sameRun": True, "fixture": fixture,
++            "newDevice": udid, "syntheticReturnedBlocks": 0,
++            "preparationRepeatedForDistinctDeviceIsNotAcceptanceReuse": True}
++        if profile == "heart-files-and-isolation":
++            execute_method(1, ui_environment)
++            # These are the genuine two companion returns required by the
++            # unchanged file UI and native isolation readback. They cannot be
++            # replaced with strings written by preparation or a prior receipt.
++            journals = [json.loads(raw(path)) for path in (support / "MiniAppsReceipts").glob("*/*.json")]
++            completed = [row for row in journals if row.get("completed")]
++            require(len(completed) == 2, "Two actual same-device Heart warm/cold receipts required")
++            ordered = []
++            for key in ("returnedText", "coldReturnedText"):
++                matches = [row for row in completed
++                           if [item.get("text") for item in row.get("additions", [])] == [fixture[key]]]
++                require(len(matches) == 1 and len(matches[0]["insertedBlocks"]) == 1,
++                        "Genuine Heart prerequisite insertion is incomplete")
++                ordered.append(matches[0])
++            request_ids = [str(uuid.UUID(row["requestID"])) for row in ordered]
++            require(len(set(request_ids)) == 2, "Distinct original Heart callback identities required")
++            write(evidence / "private-heart-prerequisite-receipts.json", ordered)
++            for request_id in request_ids:
++                paths = list((support / "MiniAppsReceipts").glob("*/" + request_id + ".json"))
++                require(len(paths) == 1, "Original Heart prerequisite receipt path is ambiguous")
++                write_bytes(evidence / ("private-heart-prerequisite-" + request_id + ".json"), raw(paths[0]))
+         helpers["file_acceptance"].subprocess = OriginalHelperCommands(calls, "file", fixture_source, udid)
+         staged = helpers["file_acceptance"].stage(fixture_source, udid, BUNDLE, evidence, run_id)
+         bridge = gate.physical(staged["bridge"], directory=True)
+         require(device_root in bridge.parents, "Original shared Bridge escaped the owned simulator")
+-        any_environment = dict(ui_environment, PINKHA_MINIAPPS_SHARED_BRIDGE=str(bridge),
++        file_environment = dict(ui_environment, PINKHA_MINIAPPS_SHARED_BRIDGE=str(bridge),
+             PINKHA_MINIAPPS_SOURCE_DATA=str(source_data), PINKHA_MINIAPPS_FILE_ARCHIVE=staged["archive"],
+             PINKHA_MINIAPPS_FILE_ARCHIVE_SHA256=staged["archive_sha256"],
+             PINKHA_MINIAPPS_FILE_REPORT_NAME=staged["report_name"])
+-        execute_method(7, any_environment)
+-        any_result = qualify_any_report(bridge / "miniapps-any-warm-cold-report.json",
+-            evidence / "private-any-warm-cold-report.original.json", receipt["sourceCommit"], run_id)
+-        require(outcome["testCommandsInvoked"] == outcome["testMethodsExecuted"] == 8
+-                and len(outcome["methods"]) == 8
++        outcome["freshInstallation"] = {
++            "originalPackageSHA256": staged["archive_sha256"],
++            "actualInstallRequiredBySelectedUI": True,
++            "alreadyInstalledPackageMayBeReused": False,
++            "registryOrBridgeMutatedByController": False}
++        if profile == "heart-files-and-isolation":
++            execute_method(2, file_environment)
++            file_proof = helpers["file_acceptance"].verify(staged, source_data, fixture, BUNDLE, evidence)
++            write_bytes(evidence / "private-heart-file-ui.original.json", raw(bridge / staged["report_name"]))
++            isolation_name = "original-engine-account-ui-" + run_id.removeprefix("local-") + ".json"
++            isolation_environment = dict(file_environment, PINKHA_MINIAPPS_ISOLATION_REPORT_NAME=isolation_name)
++            execute_method(3, isolation_environment)
++            execute_method(4, isolation_environment)
++            isolation_proof = helpers["isolation_acceptance"].verify(
++                source_data, bridge, fixture, BUNDLE, evidence, isolation_name)
++            write_bytes(evidence / "private-isolation-ui.original.json", raw(bridge / isolation_name))
++            write_bytes(evidence / "private-isolation-native.original.json",
++                        raw(support / "miniapps-engine-account-native-readback.json"))
++            outcome.update(genuineHeartWarmColdPrerequisites=2,
++                actualCompanionInvocations=10, fileRoundTripStatus=file_proof["status"],
++                engineAccountIsolationStatus=isolation_proof["status"],
++                newAcceptanceMethods=3, originalFixturePrerequisiteMethods=2)
++        else:
++            execute_method(1, file_environment)
++            any_file_proof = helpers["current_file_isolation_results"].verify_any_files(
++                staged, source_data, fixture, BUNDLE, evidence, raw, write_bytes, write)
++            outcome.update(actualAnyFileResult=any_file_proof,
++                actualCompanionInvocations=8, newAcceptanceMethods=1,
++                originalFixturePrerequisiteMethods=1)
++        require(outcome["testCommandsInvoked"] == outcome["testMethodsExecuted"] == len(methods)
++                and len(outcome["methods"]) == len(methods)
+                 and all(row["status"] == "PASS_ACTUAL_ORIGINAL_METHOD" for row in outcome["methods"]),
+-                "The exact original eight-method runtime cohort did not finish")
+-        outcome.update(status="PASS_CURRENT_MOUNTED_EIGHT_SCOPED_METHODS",
+-            originalHeartFivePassed=True, actualMountedAnyFixtureResults=mounted,
+-            actualAnyWarmCold=any_result, actualTextStudioInvocations=4,
+-            genuineFileWorkshopContextReadAndCancel=1, producerBoundaryFixtureRecords=4,
++                "The exact fresh file/isolation method cohort did not finish")
++        outcome.update(status=gate.PROFILE_STATUS[profile],
++            originalMountedEightAcceptanceClaimed=False, priorRuntimePassReused=False,
+             coldAnyRequiredUserInteraction=["open original saved account", "open original Space"],
+             callbackDrivenAccountSelectionClaimed=False, nativeMutationAndBridgeACKAtomicClaimed=False)
+     except BaseException as error:
+@@ -902,8 +924,8 @@
+                 "allKnownGroupsClosed": not outcome.get("ownedGroupsRemaining", [])}), flush=True)
+         else:
+             print(json.dumps(outcome), flush=True)
+-    require(primary is None and outcome["status"] == "PASS_CURRENT_MOUNTED_EIGHT_SCOPED_METHODS",
+-            "Current mounted execution failed; original failure and partial results are retained")
++    require(primary is None and outcome["status"] == gate.PROFILE_STATUS[profile],
++            "Fresh file/isolation execution failed; original failure and partial results are retained")
+ 
+ if __name__ == "__main__":
+     main()
+--- Tools/MiniApps/current_mounted_admission.py
++++ Tools/MiniApps/current_file_isolation_admission.py
+@@ -20,7 +20,7 @@
+ 
+ GIB = 1024 ** 3
+ MIB = 1024 ** 2
+-SCHEMA = "pinkha-current-mounted-product-input-v1"
++SCHEMA = "pinkha-current-files-isolation-product-input-v1"
+ APP_STATUS = "PASS_HOSTED_CURRENT_MAIN_AND_COMPLETE_UI_BUILD_NOT_ACCEPTANCE"
+ APP_CALLER_SHA = "37e13ad4e1913d8ee9fa139243a21865eb414cd7ad7cc8d747bc1579ccd8675a"
+ APP_READER_SHA = "db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d"
+@@ -42,16 +42,26 @@
+ STAT_FIELDS = ("st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_nlink",
+                "st_size", "st_mtime_ns", "st_ctime_ns")
+ METHODS = (
+-    ("heart-prepare", "AnytypeTests", "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument", 600),
+-    ("heart-return-ui", "PinkhaStage1AcceptanceUITests", "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen", 600),
+-    ("heart-replay-ui", "PinkhaStage1AcceptanceUITests", "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain", 600),
+-    ("heart-native-readback", "AnytypeTests", "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument", 600),
+-    ("heart-native-adapter", "AnytypeTests", "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent", 600),
+-    ("any-mounted-r2", "AnytypeTests", "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement", 300),
+-    ("any-mounted-pending", "AnytypeTests", "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults", 300),
+-    ("any-real-warm-cold", "PinkhaStage1AcceptanceUITests", "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen", 1200),
++    ('heart-prepare', 'AnytypeTests', 'PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument', 600),
++    ('heart-return-ui', 'PinkhaStage1AcceptanceUITests', 'MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen', 600),
++    ('heart-file-ui', 'PinkhaStage1AcceptanceUITests', 'MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay', 720),
++    ('isolation-ui', 'PinkhaStage1AcceptanceUITests', 'MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen', 1620),
++    ('isolation-native', 'AnytypeTests', 'PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback', 600),
++    ('any-file-ui', 'PinkhaStage1AcceptanceUITests', 'MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles', 1620),
+ )
++PROFILE_METHODS = {
++    "heart-files-and-isolation": METHODS[:5],
++    "any-files-and-account-isolation": (METHODS[0], METHODS[5]),
++}
++PROFILE_STATUS = {
++    "heart-files-and-isolation": "PASS_CURRENT_FRESH_HEART_FILES_AND_ISOLATION_FIVE",
++    "any-files-and-account-isolation": "PASS_CURRENT_FRESH_ANY_FILES_AND_ISOLATION_TWO",
++}
+ REQUIRED_MOUNTED_SOURCES = {
++    "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift":
++        "fbf92e77900cd402e070d53cb280e681967193a56461288d27d23ba9f61bb6eb",
++    "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift":
++        "d0404dace85948e5f51f82a415b699ed544a35f7b47367cc4dc5e5bb06561775",
+     "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift":
+         "3cbc365d3d156da89978e05b806ec659176344a387b2bc937918e70367484ebb",
+     "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift":
+@@ -928,8 +938,12 @@
+     raw = stable_read(path, {"bytes": path.stat().st_size, "sha256": expected_sha}, pulse, 32 * MIB)
+     contract = json.loads(raw)
+     require(contract["schema"] == SCHEMA and contract["ready"] is True
+-            and contract["methods"] == [list(row) for row in METHODS],
+-            "Exact reviewed ready eight-method contract is required")
++            and contract.get("profile") in PROFILE_METHODS
++            and contract["methods"] == [list(row) for row in PROFILE_METHODS[contract["profile"]]]
++            and contract["execution"]["freshDeviceAndCompanionRequired"] is True
++            and contract["execution"]["resumeExistingSimulator"] is False
++            and contract["execution"]["priorRuntimePassClaimed"] is False,
++            "Exact reviewed fresh-state profile and original method sequence required")
+     require(contract["execution"]["builds"] == 0
+             and contract["execution"]["sourceMutation"] is False
+             and contract["execution"]["callbackDrivenAccountSelection"] is False,
+@@ -1012,7 +1026,7 @@
+     require(info["CFBundleIdentifier"] == "io.anytype.app"
+             and "iPhoneSimulator" in info["CFBundleSupportedPlatforms"], "Actual original App platform differs")
+     producer = companion(custody, contract, imported, owner)
+-    proof = {"schema": "pinkha-current-mounted-product-admission-v1",
++    proof = {"schema": "pinkha-current-files-isolation-product-admission-v1",
+         "status": "ADMITTED_CURRENT_ORIGINAL_PRODUCTS_NO_RUNTIME_ACCEPTANCE",
+         "contractSHA256": expected_sha, "appOrigin": app_origin,
+         "sourceCommit": receipt["sourceCommit"], "sourceTree": receipt["sourceTree"],
+--- Tools/MiniApps/selection.py
++++ Tools/MiniApps/current_file_isolation_selection.py
+@@ -1,7 +1,8 @@
+ """Select exact compiled MiniApps methods without weakening result verification.
+ 
+ Swift Testing methods require their argument list in Xcode 27 selectors.
+-Semantic method identities remain those in the original five-method profile.
++This separate source selects only the two fresh file/isolation profiles.
++The original mounted-eight selector remains unchanged.
+ """
+ from pathlib import Path
+ import plistlib
+@@ -13,15 +14,14 @@
+ sys.path.insert(0, str(ROOT / "Tools/AnyEnginePort"))
+ from native_ui_transition_contract import enumerated_identifiers
+ 
+-MOUNTED_NATIVE_METHODS = (
+-    "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+-    "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+-)
+-ANY_WARM_COLD = "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen"
+-SWIFT_TESTING_METHODS = (PREPARE, VERIFY, ADAPTER)
++ISOLATION_NATIVE = "PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback"
++HEART_FILES = "MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay"
++ISOLATION_UI = "MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen"
++ANY_FILES = "MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles"
++SWIFT_TESTING_METHODS = (PREPARE, ISOLATION_NATIVE)
+ TARGET_METHODS = {
+-    "AnytypeTests": (PREPARE, VERIFY, ADAPTER) + MOUNTED_NATIVE_METHODS,
+-    "PinkhaStage1AcceptanceUITests": (UI_RETURN, UI_REPLAY, ANY_WARM_COLD),
++    "AnytypeTests": (PREPARE, ISOLATION_NATIVE),
++    "PinkhaStage1AcceptanceUITests": (UI_RETURN, HEART_FILES, ISOLATION_UI, ANY_FILES),
+ }
+ 
+ 
+--- Tools/MiniApps/current_mounted_inputs.ready-false.json
++++ Tools/MiniApps/current_heart_files_and_isolation.ready-false.json
+@@ -1,7 +1,7 @@
+ {
+-  "schema": "pinkha-current-mounted-product-input-v1",
++  "schema": "pinkha-current-files-isolation-product-input-v1",
+   "ready": false,
+-  "status": "INACTIVE_ORIGINAL_MINI8_APP7_CURRENT_FAMILY_SOURCE_ADMISSION_PRODUCTS_UNQUALIFIED",
++  "status": "INACTIVE_CURRENT_APP8_FRESH_PROFILE_PRODUCTS_AND_RESOURCE_WINDOW_UNBOUND",
+   "methods": [
+     [
+       "heart-prepare",
+@@ -16,40 +16,22 @@
+       600
+     ],
+     [
+-      "heart-replay-ui",
++      "heart-file-ui",
+       "PinkhaStage1AcceptanceUITests",
+-      "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
++      "MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay",
++      720
++    ],
++    [
++      "isolation-ui",
++      "PinkhaStage1AcceptanceUITests",
++      "MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
++      1620
++    ],
++    [
++      "isolation-native",
++      "AnytypeTests",
++      "PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback",
+       600
+-    ],
+-    [
+-      "heart-native-readback",
+-      "AnytypeTests",
+-      "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument",
+-      600
+-    ],
+-    [
+-      "heart-native-adapter",
+-      "AnytypeTests",
+-      "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent",
+-      600
+-    ],
+-    [
+-      "any-mounted-r2",
+-      "AnytypeTests",
+-      "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+-      300
+-    ],
+-    [
+-      "any-mounted-pending",
+-      "AnytypeTests",
+-      "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+-      300
+-    ],
+-    [
+-      "any-real-warm-cold",
+-      "PinkhaStage1AcceptanceUITests",
+-      "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+-      1200
+     ]
+   ],
+   "execution": {
+@@ -60,24 +42,28 @@
+     "packageResolution": 0,
+     "nativeGeneration": 0,
+     "acceptedPackage22Replay": false,
+-    "otherOwnerW1W2CohortsReplay": false
++    "otherOwnerW1W2CohortsReplay": false,
++    "freshDeviceAndCompanionRequired": true,
++    "resumeExistingSimulator": false,
++    "priorRuntimePassClaimed": false,
++    "originalMountedEightAcceptanceClaimed": false
+   },
+   "controls": {
+     "runner": {
+       "path": null,
+       "repository": "davidpovarsky/anytype-swift",
+-      "repositoryPath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+-      "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9",
+-      "bytes": 56539,
+-      "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6"
++      "repositoryPath": "Tools/MiniApps/run_current_file_isolation_acceptance.py",
++      "bytes": 58014,
++      "sha256": "78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55",
++      "gitBlob": "dd3fdff091c712b6f9784272c5535cb93c04e370"
+     },
+     "admission": {
+       "path": null,
+       "repository": "davidpovarsky/anytype-swift",
+-      "repositoryPath": "Tools/MiniApps/current_mounted_admission.py",
+-      "gitBlob": "8f18b037d1c7899fd56c9b18eae3b6b836b29380",
+-      "bytes": 70508,
+-      "sha256": "6f9a49f3c6a6201f466db9569c398688487e531ac28728cbdbb3acf66a10396a"
++      "repositoryPath": "Tools/MiniApps/current_file_isolation_admission.py",
++      "bytes": 71202,
++      "sha256": "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
++      "gitBlob": "fc31c4827c7775976ace48d28223f5bdef588a65"
+     },
+     "owner": {
+       "path": null,
+@@ -131,10 +117,10 @@
+       "selection": {
+         "path": null,
+         "repository": "davidpovarsky/anytype-swift",
+-        "repositoryPath": "Tools/MiniApps/selection.py",
+-        "gitBlob": "ba7b5b59a145d5e6b5b6b2fc31732900cfea5f2b",
+-        "bytes": 4172,
+-        "sha256": "97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951"
++        "repositoryPath": "Tools/MiniApps/current_file_isolation_selection.py",
++        "bytes": 4270,
++        "sha256": "b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08",
++        "gitBlob": "82d80e533408a65140eb247c65387ed92e8fc2ca"
+       },
+       "simulator_entitlements": {
+         "path": null,
+@@ -159,6 +145,22 @@
+         "gitBlob": "cd73c24ce0424b93f604629fb86fb161a46fa3bf",
+         "bytes": 9344,
+         "sha256": "56d5a19adb4ce7c2b945e8becab5808357dff9c12933f518e6a9c5e31af5e5e9"
++      },
++      "current_file_isolation_results": {
++        "path": null,
++        "repository": "davidpovarsky/anytype-swift",
++        "repositoryPath": "Tools/MiniApps/current_file_isolation_results.py",
++        "bytes": 11398,
++        "sha256": "f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470",
++        "gitBlob": "659d35a7685f4abed32b4bed4f11247fc3f70360"
++      },
++      "isolation_acceptance": {
++        "path": null,
++        "repository": "davidpovarsky/anytype-swift",
++        "repositoryPath": "Tools/MiniApps/isolation_acceptance.py",
++        "bytes": 9681,
++        "sha256": "72def94c96f36902439ccde96335a6bc4fa2bddb44615bf5ac84249cb2676015",
++        "gitBlob": "d2839f25c80118eb470c2c5e3858d6daa159fed0"
+       }
+     }
+   },
+@@ -169,8 +171,8 @@
+     "phaseSeconds": 30000,
+     "cleanupSeconds": 600,
+     "maximumDirectCommands": 256,
+-    "derivedWorstCaseDirectCalls": 230,
+-    "sumOfDeclaredChildTimeoutSeconds": 28590,
++    "derivedWorstCaseDirectCalls": 215,
++    "sumOfDeclaredChildTimeoutSeconds": 25590,
+     "actualProductAndSimulatorAllocationBound": null,
+     "executionWindowGranted": false
+   },
+@@ -184,7 +186,7 @@
+   },
+   "fixtureCheckout": {
+     "root": null,
+-    "requiredCommit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
++    "requiredCommit": "e156736406627502d513aade9c91d5fbbb5666ad",
+     "mustBeSeparateCleanCheckout": true,
+     "sourceWrites": false
+   },
+@@ -198,19 +200,20 @@
+   },
+   "app": {
+     "source": {
+-      "commit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
+-      "tree": "bcce0cdb5fb483518e2c9a4152a5131a0c530450"
+-    },
+-    "sourceObservation": "Exact App7 source selection only. Run46368741556 has no qualified successful App/UI receipt or Products in this packet. All actual product, artifact, workflow and custody references remain null. Root must bind this source to the same genuine qualified App/UI products used by the separate hosted editor job; no earlier build or source-only result is substituted.",
++      "commit": "e156736406627502d513aade9c91d5fbbb5666ad",
++      "tree": "477e6de3edbcc69028a0359c9c64af00dcd97008"
++    },
++    "sourceObservation": "Exact App8 source selection only, including the callback drain fix and original64/10 compiler membership. No App8 successful product/receipt is claimed. All actual artifact/product/custody references remain null; Root must bind independently qualified same-product App/UI and genuine companion originals before activation.",
+     "artifactOrigin": null,
+     "receipt": null,
+     "builderSource": {
+       "path": null,
+       "repository": "davidpovarsky/anytype-swift",
+       "repositoryPath": "Tools/PinkhaHostedAcceptance/build_current.py",
+-      "gitBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+-      "bytes": 82768,
+-      "sha256": "b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c"
++      "gitBlob": "a3f081ecfee793922804b7720e3787164f53a37b",
++      "bytes": 82873,
++      "sha256": "37e13ad4e1913d8ee9fa139243a21865eb414cd7ad7cc8d747bc1579ccd8675a",
++      "mode": "100755"
+     },
+     "inputReaderSource": {
+       "path": null,
+@@ -396,25 +399,19 @@
+     }
+   },
+   "activationRequirements": [
+-    "Retain the genuine completed current App/UI receipt, complete two Products inventories and original archive; bind exact source, module trees, one genuine Main56 output, macro approval and all original command closures.",
+-    "Retain the genuine paired companion manifest/archive and literal paired receipt/build command/log/terminal even if later paired UI failed; bind all1025 actual before/after SDK rows, exact family fixture7f0 and genuine focused six-pin Platform lock with five actual current passes. Preserve63bc fiveFAIL and aa992 onePASS/fourFAIL without current credit.",
+-    "Bind the exact approved b6d1 and executed c12d one-Boolean spec successor, whole b2dae helper, and actual compiled control rows at the qualified companion commit. Current4f has no product; do not activate from the failed lifetime command.",
+-    "Populate every execution path/reference only from qualified original bytes and a complete independently reviewed custody map. Original JSON paths and hashes must remain unchanged.",
+-    "Reuse the same qualified App/UI receipt/archive/inventory references selected for the hosted editor job. Materialize complete unchanged products with the explicit original-absolute-path custody map. The Mini8 runner remains artifact-download-free; its separate transport/preparation allowance cannot consume the230-command/30000-second runtime window.",
+-    "Measure the full product clones, simulator and evidence allowance under the unchanged2GiB live floor plus128MiB concurrent reserve. Root grants one bounded runtime window; no allocation or window is inferred by this inactive source.",
+-    "Bind actual original descriptor paths and complete copied Products. Relocate copies, preserving every original target/skip/option; add only the actual admitted App binding to the original unbound UI descriptor.",
+-    "Record a separate clean fixture checkout at the actual compiled App commit. The original compiler checkout's genuine workspace lock delta remains explicit and is not called clean.",
+-    "Root alone reviews and publishes ready=true input and its independent SHA before any execution."
++    "Root reviewed exact controls and this complete ready input contract; all current App8/companion/product/physical custody references qualified",
++    "Current original App/UI source snapshots,64/10 compiler FileLists, all29 modules, full56 dependencies/native/generated/SDK original checks remain strict",
++    "Genuine current companion lifetime five PASS and complete1024+1/explicit Platform-lock physical source joins; current references are null",
++    "Fresh actual original Mac toolchain/runtime and both original locks; protected2F225 device never selected or changed",
++    "Measured full product clones + fresh simulator + test results/logs/temporary growth allowance fits2GiB live +128MiB concurrent reserve; maximumOwnedBytes remains null until qualified",
++    "One Root-owned sequential invocation for this profile. The original selected UI itself must observe FileWorkshop absent before actual install",
++    "Do not append to Mini8's installed state, copy a native store, manufacture Heart returns, or replay previously accepted unchanged methods as acceptance"
+   ],
+   "scopeExclusions": [
+-    "full C–F/T2–T6 acceptance",
+-    "iPhone and physical-device matrix",
+-    "Hebrew and appearance matrix",
+-    "full FileWorkshop roundtrip",
+-    "pending engine/account return isolation method",
+-    "two-client sync/offline/convergence",
+-    "Otzaria embedded editor/current5000/CloudKit acceptance",
+-    "W1/W2 native117/Swift23/Native11 replay"
++    "Original Mini8 aggregate, mounted R1/R2 fixture tests and native adapter/replay cohorts are not executed by this route",
++    "External Otzaria/SDK65bc/5000-record migration and W1/W2 owned cohorts are not executed or credited",
++    "iPhone/iPad matrix, HE locale, light/dark matrix, physical device, sync/performance and fullC-F/T2-T6 are not implied",
++    "The original Heart preparation is required separately on each new device; no historical execution result substitutes for fresh native state"
+   ],
+   "sharedBuiltProductSelection": {
+     "ready": false,
+@@ -443,6 +440,14 @@
+     ],
+     "independentReceiptChecks": "Both original admissions verify the actual full App/UI source, genuine Main56 output, native49d, generated Swift, importedSDK2ae and complete Products inventories. Cross-contract equality is a Root activation input review; it does not require editor4 runtime to pass first.",
+     "compilerInvocations": 0,
+-    "editorRuntimeAcceptanceClaimedForMini8": false
+-  }
++    "editorRuntimeAcceptanceClaimedForMini8": false,
++    "relationship": "same qualified App8 App/UI and genuine current companion as the separate original Mini8 route",
++    "originalMini8SelectorsOrSourceChanged": false,
++    "productRefs": null,
++    "priorRuntimePassUsedAsFreshFixture": false,
++    "ownedState": "one new simulator per profile; no simulator erase, uninstall, registry rewrite or copied native store",
++    "sourceCommit": "e156736406627502d513aade9c91d5fbbb5666ad",
++    "sourceTree": "477e6de3edbcc69028a0359c9c64af00dcd97008"
++  },
++  "profile": "heart-files-and-isolation"
+ }
+--- Tools/MiniApps/current_mounted_inputs.ready-false.json
++++ Tools/MiniApps/current_any_files_and_account_isolation.ready-false.json
+@@ -1,7 +1,7 @@
+ {
+-  "schema": "pinkha-current-mounted-product-input-v1",
++  "schema": "pinkha-current-files-isolation-product-input-v1",
+   "ready": false,
+-  "status": "INACTIVE_ORIGINAL_MINI8_APP7_CURRENT_FAMILY_SOURCE_ADMISSION_PRODUCTS_UNQUALIFIED",
++  "status": "INACTIVE_CURRENT_APP8_FRESH_PROFILE_PRODUCTS_AND_RESOURCE_WINDOW_UNBOUND",
+   "methods": [
+     [
+       "heart-prepare",
+@@ -10,46 +10,10 @@
+       600
+     ],
+     [
+-      "heart-return-ui",
++      "any-file-ui",
+       "PinkhaStage1AcceptanceUITests",
+-      "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+-      600
+-    ],
+-    [
+-      "heart-replay-ui",
+-      "PinkhaStage1AcceptanceUITests",
+-      "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
+-      600
+-    ],
+-    [
+-      "heart-native-readback",
+-      "AnytypeTests",
+-      "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument",
+-      600
+-    ],
+-    [
+-      "heart-native-adapter",
+-      "AnytypeTests",
+-      "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent",
+-      600
+-    ],
+-    [
+-      "any-mounted-r2",
+-      "AnytypeTests",
+-      "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+-      300
+-    ],
+-    [
+-      "any-mounted-pending",
+-      "AnytypeTests",
+-      "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+-      300
+-    ],
+-    [
+-      "any-real-warm-cold",
+-      "PinkhaStage1AcceptanceUITests",
+-      "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+-      1200
++      "MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles",
++      1620
+     ]
+   ],
+   "execution": {
+@@ -60,24 +24,28 @@
+     "packageResolution": 0,
+     "nativeGeneration": 0,
+     "acceptedPackage22Replay": false,
+-    "otherOwnerW1W2CohortsReplay": false
++    "otherOwnerW1W2CohortsReplay": false,
++    "freshDeviceAndCompanionRequired": true,
++    "resumeExistingSimulator": false,
++    "priorRuntimePassClaimed": false,
++    "originalMountedEightAcceptanceClaimed": false
+   },
+   "controls": {
+     "runner": {
+       "path": null,
+       "repository": "davidpovarsky/anytype-swift",
+-      "repositoryPath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+-      "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9",
+-      "bytes": 56539,
+-      "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6"
++      "repositoryPath": "Tools/MiniApps/run_current_file_isolation_acceptance.py",
++      "bytes": 58014,
++      "sha256": "78a7d55f87031ae8fae3ae00a660bd83076ba640e804c340cd9a0099a85aaf55",
++      "gitBlob": "dd3fdff091c712b6f9784272c5535cb93c04e370"
+     },
+     "admission": {
+       "path": null,
+       "repository": "davidpovarsky/anytype-swift",
+-      "repositoryPath": "Tools/MiniApps/current_mounted_admission.py",
+-      "gitBlob": "8f18b037d1c7899fd56c9b18eae3b6b836b29380",
+-      "bytes": 70508,
+-      "sha256": "6f9a49f3c6a6201f466db9569c398688487e531ac28728cbdbb3acf66a10396a"
++      "repositoryPath": "Tools/MiniApps/current_file_isolation_admission.py",
++      "bytes": 71202,
++      "sha256": "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
++      "gitBlob": "fc31c4827c7775976ace48d28223f5bdef588a65"
+     },
+     "owner": {
+       "path": null,
+@@ -131,10 +99,10 @@
+       "selection": {
+         "path": null,
+         "repository": "davidpovarsky/anytype-swift",
+-        "repositoryPath": "Tools/MiniApps/selection.py",
+-        "gitBlob": "ba7b5b59a145d5e6b5b6b2fc31732900cfea5f2b",
+-        "bytes": 4172,
+-        "sha256": "97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951"
++        "repositoryPath": "Tools/MiniApps/current_file_isolation_selection.py",
++        "bytes": 4270,
++        "sha256": "b4a6477977e7aca2896accd5d794f7c7760c55ee8458c76f4a0b759376486d08",
++        "gitBlob": "82d80e533408a65140eb247c65387ed92e8fc2ca"
+       },
+       "simulator_entitlements": {
+         "path": null,
+@@ -159,6 +127,22 @@
+         "gitBlob": "cd73c24ce0424b93f604629fb86fb161a46fa3bf",
+         "bytes": 9344,
+         "sha256": "56d5a19adb4ce7c2b945e8becab5808357dff9c12933f518e6a9c5e31af5e5e9"
++      },
++      "current_file_isolation_results": {
++        "path": null,
++        "repository": "davidpovarsky/anytype-swift",
++        "repositoryPath": "Tools/MiniApps/current_file_isolation_results.py",
++        "bytes": 11398,
++        "sha256": "f94525689fe5dcd8955b68a8167012f07724ecbabb3344263907fe3895368470",
++        "gitBlob": "659d35a7685f4abed32b4bed4f11247fc3f70360"
++      },
++      "isolation_acceptance": {
++        "path": null,
++        "repository": "davidpovarsky/anytype-swift",
++        "repositoryPath": "Tools/MiniApps/isolation_acceptance.py",
++        "bytes": 9681,
++        "sha256": "72def94c96f36902439ccde96335a6bc4fa2bddb44615bf5ac84249cb2676015",
++        "gitBlob": "d2839f25c80118eb470c2c5e3858d6daa159fed0"
+       }
+     }
+   },
+@@ -169,8 +153,8 @@
+     "phaseSeconds": 30000,
+     "cleanupSeconds": 600,
+     "maximumDirectCommands": 256,
+-    "derivedWorstCaseDirectCalls": 230,
+-    "sumOfDeclaredChildTimeoutSeconds": 28590,
++    "derivedWorstCaseDirectCalls": 200,
++    "sumOfDeclaredChildTimeoutSeconds": 21330,
+     "actualProductAndSimulatorAllocationBound": null,
+     "executionWindowGranted": false
+   },
+@@ -184,7 +168,7 @@
+   },
+   "fixtureCheckout": {
+     "root": null,
+-    "requiredCommit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
++    "requiredCommit": "e156736406627502d513aade9c91d5fbbb5666ad",
+     "mustBeSeparateCleanCheckout": true,
+     "sourceWrites": false
+   },
+@@ -198,19 +182,20 @@
+   },
+   "app": {
+     "source": {
+-      "commit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
+-      "tree": "bcce0cdb5fb483518e2c9a4152a5131a0c530450"
+-    },
+-    "sourceObservation": "Exact App7 source selection only. Run46368741556 has no qualified successful App/UI receipt or Products in this packet. All actual product, artifact, workflow and custody references remain null. Root must bind this source to the same genuine qualified App/UI products used by the separate hosted editor job; no earlier build or source-only result is substituted.",
++      "commit": "e156736406627502d513aade9c91d5fbbb5666ad",
++      "tree": "477e6de3edbcc69028a0359c9c64af00dcd97008"
++    },
++    "sourceObservation": "Exact App8 source selection only, including the callback drain fix and original64/10 compiler membership. No App8 successful product/receipt is claimed. All actual artifact/product/custody references remain null; Root must bind independently qualified same-product App/UI and genuine companion originals before activation.",
+     "artifactOrigin": null,
+     "receipt": null,
+     "builderSource": {
+       "path": null,
+       "repository": "davidpovarsky/anytype-swift",
+       "repositoryPath": "Tools/PinkhaHostedAcceptance/build_current.py",
+-      "gitBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+-      "bytes": 82768,
+-      "sha256": "b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c"
++      "gitBlob": "a3f081ecfee793922804b7720e3787164f53a37b",
++      "bytes": 82873,
++      "sha256": "37e13ad4e1913d8ee9fa139243a21865eb414cd7ad7cc8d747bc1579ccd8675a",
++      "mode": "100755"
+     },
+     "inputReaderSource": {
+       "path": null,
+@@ -396,25 +381,19 @@
+     }
+   },
+   "activationRequirements": [
+-    "Retain the genuine completed current App/UI receipt, complete two Products inventories and original archive; bind exact source, module trees, one genuine Main56 output, macro approval and all original command closures.",
+-    "Retain the genuine paired companion manifest/archive and literal paired receipt/build command/log/terminal even if later paired UI failed; bind all1025 actual before/after SDK rows, exact family fixture7f0 and genuine focused six-pin Platform lock with five actual current passes. Preserve63bc fiveFAIL and aa992 onePASS/fourFAIL without current credit.",
+-    "Bind the exact approved b6d1 and executed c12d one-Boolean spec successor, whole b2dae helper, and actual compiled control rows at the qualified companion commit. Current4f has no product; do not activate from the failed lifetime command.",
+-    "Populate every execution path/reference only from qualified original bytes and a complete independently reviewed custody map. Original JSON paths and hashes must remain unchanged.",
+-    "Reuse the same qualified App/UI receipt/archive/inventory references selected for the hosted editor job. Materialize complete unchanged products with the explicit original-absolute-path custody map. The Mini8 runner remains artifact-download-free; its separate transport/preparation allowance cannot consume the230-command/30000-second runtime window.",
+-    "Measure the full product clones, simulator and evidence allowance under the unchanged2GiB live floor plus128MiB concurrent reserve. Root grants one bounded runtime window; no allocation or window is inferred by this inactive source.",
+-    "Bind actual original descriptor paths and complete copied Products. Relocate copies, preserving every original target/skip/option; add only the actual admitted App binding to the original unbound UI descriptor.",
+-    "Record a separate clean fixture checkout at the actual compiled App commit. The original compiler checkout's genuine workspace lock delta remains explicit and is not called clean.",
+-    "Root alone reviews and publishes ready=true input and its independent SHA before any execution."
++    "Root reviewed exact controls and this complete ready input contract; all current App8/companion/product/physical custody references qualified",
++    "Current original App/UI source snapshots,64/10 compiler FileLists, all29 modules, full56 dependencies/native/generated/SDK original checks remain strict",
++    "Genuine current companion lifetime five PASS and complete1024+1/explicit Platform-lock physical source joins; current references are null",
++    "Fresh actual original Mac toolchain/runtime and both original locks; protected2F225 device never selected or changed",
++    "Measured full product clones + fresh simulator + test results/logs/temporary growth allowance fits2GiB live +128MiB concurrent reserve; maximumOwnedBytes remains null until qualified",
++    "One Root-owned sequential invocation for this profile. The original selected UI itself must observe FileWorkshop absent before actual install",
++    "Do not append to Mini8's installed state, copy a native store, manufacture Heart returns, or replay previously accepted unchanged methods as acceptance"
+   ],
+   "scopeExclusions": [
+-    "full C–F/T2–T6 acceptance",
+-    "iPhone and physical-device matrix",
+-    "Hebrew and appearance matrix",
+-    "full FileWorkshop roundtrip",
+-    "pending engine/account return isolation method",
+-    "two-client sync/offline/convergence",
+-    "Otzaria embedded editor/current5000/CloudKit acceptance",
+-    "W1/W2 native117/Swift23/Native11 replay"
++    "Original Mini8 aggregate, mounted R1/R2 fixture tests and native adapter/replay cohorts are not executed by this route",
++    "External Otzaria/SDK65bc/5000-record migration and W1/W2 owned cohorts are not executed or credited",
++    "iPhone/iPad matrix, HE locale, light/dark matrix, physical device, sync/performance and fullC-F/T2-T6 are not implied",
++    "The original Heart preparation is required separately on each new device; no historical execution result substitutes for fresh native state"
+   ],
+   "sharedBuiltProductSelection": {
+     "ready": false,
+@@ -443,6 +422,14 @@
+     ],
+     "independentReceiptChecks": "Both original admissions verify the actual full App/UI source, genuine Main56 output, native49d, generated Swift, importedSDK2ae and complete Products inventories. Cross-contract equality is a Root activation input review; it does not require editor4 runtime to pass first.",
+     "compilerInvocations": 0,
+-    "editorRuntimeAcceptanceClaimedForMini8": false
+-  }
++    "editorRuntimeAcceptanceClaimedForMini8": false,
++    "relationship": "same qualified App8 App/UI and genuine current companion as the separate original Mini8 route",
++    "originalMini8SelectorsOrSourceChanged": false,
++    "productRefs": null,
++    "priorRuntimePassUsedAsFreshFixture": false,
++    "ownedState": "one new simulator per profile; no simulator erase, uninstall, registry rewrite or copied native store",
++    "sourceCommit": "e156736406627502d513aade9c91d5fbbb5666ad",
++    "sourceTree": "477e6de3edbcc69028a0359c9c64af00dcd97008"
++  },
++  "profile": "any-files-and-account-isolation"
+ }

@@ -1,0 +1,99 @@
+{
+  "schema": "pinkha-fresh-file-isolation-offline-five-actual-v1",
+  "status": "PASS_FIVE_NEW_PURE_RECEIPT_BOUNDARIES_ONLY",
+  "startedAt": 1796028189.478212,
+  "pid": 2,
+  "ppid": 1,
+  "policy": {
+    "wallSeconds": 60,
+    "cpuSeconds": 15,
+    "addressSpaceBytes": 268435456,
+    "fileBytes": 16777216,
+    "ownedBytes": 16777216,
+    "maximumOwnedEntries": 512,
+    "freshFreeBytes": 1224736768,
+    "liveFreeBytes": 1207959552,
+    "expectedMethods": 5,
+    "candidateChildren": 0,
+    "networkOperations": 0
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "selectedMethods": [
+    "testWholeOriginalsAreRetainedWithoutNativeOperations",
+    "testForeignAccountAcknowledgementIsRefused",
+    "testChangedNativeReceiptBytesAreRefused",
+    "testCancelledReadCannotCreateANativeMutationJournal",
+    "testChangedForeignNativeVersionIsRefused"
+  ],
+  "productAcceptance": false,
+  "swiftTests": 0,
+  "simulatorTests": 0,
+  "remoteCalls": 0,
+  "fixtureScope": "New synthetic receipt-boundary fixtures only; no native/product credit.",
+  "controllerOriginal": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/fresh-files-isolation/offline5-control1/run_pure_boundaries.py",
+    "bytes": 15381,
+    "sha256": "5557e6bc91d09fcc5b0f3c5bc0c6e567321b681900c87dbe94fed70db6e77b6a",
+    "gitBlob": "bb233cea08afd1580e83cba60d2f12094a2409dd",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 136191,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 15381,
+      "st_mtime_ns": 1796028183245489628,
+      "st_ctime_ns": 1796028183245489628
+    }
+  },
+  "freeBefore": 12095320064,
+  "childrenBefore": [],
+  "result": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/fresh-files-isolation/offline5-actual1/result.json",
+    "bytes": 2193,
+    "sha256": "68452d050d8bc9a6889599438f5203e13540f8db9e6d0eb5051be7eff39e295e",
+    "gitBlob": "3336396fa9f8f99b21a7e23b93071a2ee3f01d39"
+  },
+  "sourceUnchanged": true,
+  "childrenAfter": [],
+  "owned": {
+    "allocatedBytes": 69632,
+    "entries": 10
+  },
+  "fixtureDirectoriesRemaining": [],
+  "audit": {
+    "denied": [],
+    "writeChecks": 477,
+    "processAttempts": 0,
+    "networkAttempts": 0
+  },
+  "childObservations": [
+    {
+      "pid": 2,
+      "at": 1796028189.478593,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    },
+    {
+      "pid": 2,
+      "at": 1796028189.5793746,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    }
+  ],
+  "durationSeconds": 0.10262561500712764,
+  "freeAfter": 12095246336,
+  "rusage": {
+    "userCPUSeconds": 0.112106,
+    "systemCPUSeconds": 0.057661,
+    "maximumRSSKiB": 15400
+  },
+  "exitCode": 0,
+  "finishedAt": 1796028189.5810194
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "pure-owner-observer-correction-whole-inverse-v1",
+  "before": {
+    "bytes": 14680,
+    "sha256": "232ca62687130aea8f933ee0c0c0ea7f803c34564993ad659f348b656b0d07a1",
+    "gitBlob": "87b221a115cca78a4b65a8ab4455cee2b8a3cf6b"
+  },
+  "after": {
+    "bytes": 15381,
+    "sha256": "5557e6bc91d09fcc5b0f3c5bc0c6e567321b681900c87dbe94fed70db6e77b6a",
+    "gitBlob": "bb233cea08afd1580e83cba60d2f12094a2409dd"
+  },
+  "operations": [
+    {
+      "beforeStart": 4,
+      "beforeEnd": 4,
+      "afterStart": 4,
+      "afterEnd": 5,
+      "before": "",
+      "after": "import errno\n"
+    },
+    {
+      "beforeStart": 46,
+      "beforeEnd": 46,
+      "afterStart": 47,
+      "afterEnd": 48,
+      "before": "",
+      "after": "CHILD_OBSERVATIONS = []\n"
+    },
+    {
+      "beforeStart": 174,
+      "beforeEnd": 176,
+      "afterStart": 176,
+      "afterEnd": 188,
+      "before": "    path=Path('/proc/self/task')/str(os.getpid())/'children'\n    return path.read_text().strip().split()\n",
+      "after": "    row={'pid':os.getpid(),'at':time.time(),'interface':'waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)',\n         'reapingRequested':False}\n    try:\n        value=os.waitid(os.P_ALL,0,os.WEXITED|os.WSTOPPED|os.WCONTINUED|os.WNOHANG|os.WNOWAIT)\n    except ChildProcessError as exc:\n        require(exc.errno==errno.ECHILD,'Child observation error is unresolved')\n        row.update(status='NO_CHILDREN_ECHILD',errno=exc.errno)\n        CHILD_OBSERVATIONS.append(row)\n        return []\n    row.update(status='CHILD_STATE_PRESENT_OR_UNRESOLVED',value=None if value is None else tuple(value))\n    CHILD_OBSERVATIONS.append(row)\n    raise RuntimeError('No positive current-child absence observation')\n"
+    },
+    {
+      "beforeStart": 260,
+      "beforeEnd": 260,
+      "afterStart": 272,
+      "afterEnd": 273,
+      "before": "",
+      "after": "            receipt['childObservations']=CHILD_OBSERVATIONS\n"
+    }
+  ],
+  "wholeForward": true,
+  "wholeReverse": true,
+  "scope": "Only errno/child-observation state, the optional-procfs replacement with actual non-reaping waitid, and its receipt. No candidate source, test, resource bound or audit refusal change."
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "fresh-file-isolation-offline-five-qualification-v1",
+  "status": "PASS_FIVE_NEW_PURE_BOUNDARIES_ONLY",
+  "preparedSourceHandoff": "7582b3617e095585bdd08d4d86c9a1d564e4bf00",
+  "preparedSourceIndex": "b0432e51dc580ac798922d969b055b4e2c690b46",
+  "actualInvocations": 1,
+  "actualMethods": 5,
+  "receipt": {
+    "bytes": 3087,
+    "sha256": "6ce187192d12473543aecac924492cb4fa6de4cb29689debdc6c1ccfb09001f5",
+    "gitBlob": "65b9a4f0f21add008fa46d75074145666199e62f"
+  },
+  "log": {
+    "bytes": 966,
+    "sha256": "21ae7059491b374c41c470d0bd7fbeedadf062faea5fbcda5dde92041d9d010b",
+    "gitBlob": "133de481bdcd55965bfe78696014e310cc8c2c27"
+  },
+  "result": {
+    "bytes": 2193,
+    "sha256": "68452d050d8bc9a6889599438f5203e13540f8db9e6d0eb5051be7eff39e295e",
+    "gitBlob": "3336396fa9f8f99b21a7e23b93071a2ee3f01d39"
+  },
+  "sourceBefore": {
+    "bytes": 2677,
+    "sha256": "6487a4ba00c95d703ee4ef082970a18c3fc2b227a42ccae49e1e8624b38a77af",
+    "gitBlob": "bf035be1d3ec3cada19f4e1bf41e685ac60c876e"
+  },
+  "sourceAfter": {
+    "bytes": 2677,
+    "sha256": "6487a4ba00c95d703ee4ef082970a18c3fc2b227a42ccae49e1e8624b38a77af",
+    "gitBlob": "bf035be1d3ec3cada19f4e1bf41e685ac60c876e"
+  },
+  "provider": {
+    "bytes": 783,
+    "sha256": "393aa969e42b90a2b028fbd2cb6c4cc626476664fd093a76d6e22f76ca6a094e",
+    "gitBlob": "bc3189aeb91bca34c619a5cce8cab87caeb93ace"
+  },
+  "owner": {
+    "bytes": 15381,
+    "sha256": "5557e6bc91d09fcc5b0f3c5bc0c6e567321b681900c87dbe94fed70db6e77b6a",
+    "gitBlob": "bb233cea08afd1580e83cba60d2f12094a2409dd"
+  },
+  "ownerInverse": {
+    "bytes": 2203,
+    "sha256": "517b426d604b5bdc58512bea382530b40ea6881217e87cc77ab261679ca6afe7",
+    "gitBlob": "ff25f0ee855db25c230b25bf62d6ac815fb263de"
+  },
+  "originalPreAdmissionRefusal": {
+    "bytes": 3131,
+    "sha256": "d1d0771f6bee4d0cb2cf7ec804cd6f759473694cc4cf7874786730367dcbba0e",
+    "gitBlob": "b66bc35ef1e21b482c92101a7cd76041bf8ef147"
+  },
+  "initialRefusalScope": "Literal process exit1 before mkdir, candidate import or method invocation. Optional procfs children file unavailable; it was not an actual test failure.",
+  "observerCorrection": "Retains actual procfs inspection. Actual non-reaping waitid interface was observed, then used before/after; ECHILD errno10 recorded twice. No process was signaled or reaped.",
+  "policyUnchanged": true,
+  "sourceAndSelectedMetadataWholeUnchanged": true,
+  "pureAudit": {
+    "denied": [],
+    "writeChecks": 477,
+    "processAttempts": 0,
+    "networkAttempts": 0
+  },
+  "childObservations": [
+    {
+      "pid": 2,
+      "at": 1796028189.478593,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    },
+    {
+      "pid": 2,
+      "at": 1796028189.5793746,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    }
+  ],
+  "unittestSeconds": 0.068,
+  "ownerSeconds": 0.10262561500712764,
+  "maximumRSSKiB": 15400,
+  "ownedBeforeReceipt": {
+    "allocatedBytes": 69632,
+    "entries": 10
+  },
+  "freeBefore": 12095320064,
+  "freeAfter": 12095246336,
+  "priorPreparedNOTRUNPreserved": true,
+  "previousMacOrMini8TestsReplayed": false,
+  "runtimeAcceptance": false,
+  "productRefsRemainNull": true,
+  "limits": [
+    "Synthetic receipt-boundary fixtures only; no genuine Bridge, native HTTP, App, simulator, Swift or companion operation.",
+    "No unobserved process-tree claim. Python audit refusal and the two actual non-reaping ECHILD observations are the explicit process evidence.",
+    "The original fixture tearDown removed only its owned synthetic cases. Inline exact fixture source remains preserved; no real user data was involved."
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "status": "SOURCE_DERIVED_NOT_CAPACITY_OR_RUNTIME_ACCEPTANCE",
+  "jobs": [
+    {
+      "profile": "heart-files-and-isolation",
+      "fixed": [
+        {
+          "role": "toolchain",
+          "calls": 2,
+          "seconds": 120
+        },
+        {
+          "role": "fixture Git head/status",
+          "calls": 2,
+          "seconds": 120
+        },
+        {
+          "role": "complete App/UI/companion clones",
+          "calls": 3,
+          "seconds": 540
+        },
+        {
+          "role": "actual bundle signatures",
+          "calls": 5,
+          "seconds": 600
+        },
+        {
+          "role": "runtime/devices/create/boot/bootstatus/installs",
+          "calls": 7,
+          "seconds": 900
+        },
+        {
+          "role": "original source data container",
+          "calls": 1,
+          "seconds": 30
+        },
+        {
+          "role": "original FileWorkshop five git reads + three container reads",
+          "calls": 8,
+          "seconds": 690
+        },
+        {
+          "role": "owned shutdown + positive shutdown readback",
+          "calls": 2,
+          "seconds": 150
+        }
+      ],
+      "maximumActualAppBinaryCount": 80,
+      "perBinaryOriginalCommands": {
+        "otool-L": 60,
+        "nm-gU": 120
+      },
+      "perMethod": {
+        "enumerate": 360,
+        "summary": 120,
+        "testsTree": 120,
+        "attachments": 180
+      },
+      "testCommands": [
+        [
+          "heart-prepare",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+          600
+        ],
+        [
+          "heart-return-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+          600
+        ],
+        [
+          "heart-file-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay",
+          720
+        ],
+        [
+          "isolation-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+          1620
+        ],
+        [
+          "isolation-native",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback",
+          600
+        ]
+      ],
+      "derivedDirectCalls": 215,
+      "sumDeclaredChildTimeoutSeconds": 25590,
+      "phaseSeconds": 30000,
+      "cleanupSeconds": 600,
+      "actualCallsRemainBoundByOriginalOwnerAndDeadline": true
+    },
+    {
+      "profile": "any-files-and-account-isolation",
+      "fixed": [
+        {
+          "role": "toolchain",
+          "calls": 2,
+          "seconds": 120
+        },
+        {
+          "role": "fixture Git head/status",
+          "calls": 2,
+          "seconds": 120
+        },
+        {
+          "role": "complete App/UI/companion clones",
+          "calls": 3,
+          "seconds": 540
+        },
+        {
+          "role": "actual bundle signatures",
+          "calls": 5,
+          "seconds": 600
+        },
+        {
+          "role": "runtime/devices/create/boot/bootstatus/installs",
+          "calls": 7,
+          "seconds": 900
+        },
+        {
+          "role": "original source data container",
+          "calls": 1,
+          "seconds": 30
+        },
+        {
+          "role": "original FileWorkshop five git reads + three container reads",
+          "calls": 8,
+          "seconds": 690
+        },
+        {
+          "role": "owned shutdown + positive shutdown readback",
+          "calls": 2,
+          "seconds": 150
+        }
+      ],
+      "maximumActualAppBinaryCount": 80,
+      "perBinaryOriginalCommands": {
+        "otool-L": 60,
+        "nm-gU": 120
+      },
+      "perMethod": {
+        "enumerate": 360,
+        "summary": 120,
+        "testsTree": 120,
+        "attachments": 180
+      },
+      "testCommands": [
+        [
+          "heart-prepare",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+          600
+        ],
+        [
+          "any-file-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles",
+          1620
+        ]
+      ],
+      "derivedDirectCalls": 200,
+      "sumDeclaredChildTimeoutSeconds": 21330,
+      "phaseSeconds": 30000,
+      "cleanupSeconds": 600,
+      "actualCallsRemainBoundByOriginalOwnerAndDeadline": true
+    }
+  ],
+  "aggregateSequentialCalls": 415,
+  "aggregateChildTimeoutSeconds": 46920,
+  "allocationBound": null,
+  "capacityObserved": false
+}
