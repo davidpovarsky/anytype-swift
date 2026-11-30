@@ -3,6 +3,51 @@
 
 import Foundation
 
+extension Anytype_PinkhaTorahAuthorizedOperationRead.Response.Error: LocalizedError {
+    public var errorDescription: String? {
+        let localizeError = localizeError()
+        if !localizeError.isEmpty {
+            return localizeError
+        }
+        return "Error: \(description_p) (\(code))"
+    }
+
+    private func localizeError() -> String {
+        switch code {
+            case .null:
+                return ""
+            case .unknownError:
+                return ""
+            case .badInput:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.badInput")
+            case .unsupportedVersion:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.unsupportedVersion")
+            case .permissionDenied:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.permissionDenied")
+            case .notLoggedIn:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.notLoggedIn")
+            case .accountChanged:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.accountChanged")
+            case .targetStateUnavailable:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.targetStateUnavailable")
+            case .historyUnavailable:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.historyUnavailable")
+            case .snapshotChanged:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.snapshotChanged")
+            case .projectionBehind:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.projectionBehind")
+            case .readLimit:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.readLimit")
+            case .cancelled:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.cancelled")
+            case .deadlineExceeded:
+                return LocHelper.tr(table: "LocalizableError", key: "Anytype_PinkhaTorahAuthorizedOperationRead.deadlineExceeded")
+            case .UNRECOGNIZED:
+                return ""
+        }
+    }
+}
+
 extension Anytype_Rpc.AI.Autofill.Response.Error: LocalizedError {
     public var errorDescription: String? {
         let localizeError = localizeError()
@@ -788,6 +833,8 @@ extension Anytype_Rpc.Account.Select.Response.Error: LocalizedError {
                 return LocHelper.tr(table: "LocalizableError", key: "Account.Select.accountLoadIsCanceled")
             case .accountStoreNotMigrated:
                 return LocHelper.tr(table: "LocalizableError", key: "Account.Select.accountStoreNotMigrated")
+            case .notEnoughFreeSpace:
+                return LocHelper.tr(table: "LocalizableError", key: "Account.Select.notEnoughFreeSpace")
             case .configFileNotFound:
                 return LocHelper.tr(table: "LocalizableError", key: "Account.Select.configFileNotFound")
             case .configFileInvalid:
@@ -823,6 +870,97 @@ extension Anytype_Rpc.Account.Stop.Response.Error: LocalizedError {
                 return LocHelper.tr(table: "LocalizableError", key: "Account.Stop.failedToStopNode")
             case .failedToRemoveAccountData:
                 return LocHelper.tr(table: "LocalizableError", key: "Account.Stop.failedToRemoveAccountData")
+            case .UNRECOGNIZED:
+                return ""
+        }
+    }
+}
+
+extension Anytype_Rpc.Annotation.Import.Cancel.Response.Error: LocalizedError {
+    public var errorDescription: String? {
+        let localizeError = localizeError()
+        if !localizeError.isEmpty {
+            return localizeError
+        }
+        return "Error: \(description_p) (\(code))"
+    }
+
+    private func localizeError() -> String {
+        switch code {
+            case .null:
+                return ""
+            case .badInput:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Import.Cancel.badInput")
+            case .runtimeUnavailable:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Import.Cancel.runtimeUnavailable")
+            case .unknownError:
+                return ""
+            case .UNRECOGNIZED:
+                return ""
+        }
+    }
+}
+
+extension Anytype_Rpc.Annotation.Import.Response.Error: LocalizedError {
+    public var errorDescription: String? {
+        let localizeError = localizeError()
+        if !localizeError.isEmpty {
+            return localizeError
+        }
+        return "Error: \(description_p) (\(code))"
+    }
+
+    private func localizeError() -> String {
+        switch code {
+            case .null:
+                return ""
+            case .unknownError:
+                return ""
+            case .badInput:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Import.badInput")
+            case .runtimeUnavailable:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Import.runtimeUnavailable")
+            case .canceled:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Import.canceled")
+            case .permissionDenied:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Import.permissionDenied")
+            case .attemptConflict:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Import.attemptConflict")
+            case .copyRefused:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Import.copyRefused")
+            case .UNRECOGNIZED:
+                return ""
+        }
+    }
+}
+
+extension Anytype_Rpc.Annotation.Schema.Register.Response.Error: LocalizedError {
+    public var errorDescription: String? {
+        let localizeError = localizeError()
+        if !localizeError.isEmpty {
+            return localizeError
+        }
+        return "Error: \(description_p) (\(code))"
+    }
+
+    private func localizeError() -> String {
+        switch code {
+            case .null:
+                return ""
+            case .unknownError:
+                return ""
+            case .badInput:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Schema.Register.badInput")
+            case .unresolved:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Schema.Register.unresolved")
+            case .conflict:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Schema.Register.conflict")
+            case .canceled:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Schema.Register.canceled")
+            case .runtimeUnavailable:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Schema.Register.runtimeUnavailable")
+            case .permissionDenied:
+                return LocHelper.tr(table: "LocalizableError", key: "Annotation.Schema.Register.permissionDenied")
             case .UNRECOGNIZED:
                 return ""
         }
@@ -7235,6 +7373,96 @@ extension Anytype_Rpc.ObjectType.SetOrder.Response.Error: LocalizedError {
                 return ""
             case .badInput:
                 return LocHelper.tr(table: "LocalizableError", key: "ObjectType.SetOrder.badInput")
+            case .UNRECOGNIZED:
+                return ""
+        }
+    }
+}
+
+extension Anytype_Rpc.Pinkha.TorahOperations.Append.Response.Error: LocalizedError {
+    public var errorDescription: String? {
+        let localizeError = localizeError()
+        if !localizeError.isEmpty {
+            return localizeError
+        }
+        return "Error: \(description_p) (\(code))"
+    }
+
+    private func localizeError() -> String {
+        switch code {
+            case .null:
+                return ""
+            case .unknownError:
+                return ""
+            case .badInput:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.badInput")
+            case .unsupportedVersion:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.unsupportedVersion")
+            case .permissionDenied:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.permissionDenied")
+            case .notLoggedIn:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.notLoggedIn")
+            case .accountChanged:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.accountChanged")
+            case .targetUnavailable:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.targetUnavailable")
+            case .historyUnavailable:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.historyUnavailable")
+            case .projectionBehind:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.projectionBehind")
+            case .readLimit:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.readLimit")
+            case .cancelled:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.cancelled")
+            case .deadlineExceeded:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.deadlineExceeded")
+            case .collision:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.Append.collision")
+            case .UNRECOGNIZED:
+                return ""
+        }
+    }
+}
+
+extension Anytype_Rpc.Pinkha.TorahOperations.ReadTarget.Response.Error: LocalizedError {
+    public var errorDescription: String? {
+        let localizeError = localizeError()
+        if !localizeError.isEmpty {
+            return localizeError
+        }
+        return "Error: \(description_p) (\(code))"
+    }
+
+    private func localizeError() -> String {
+        switch code {
+            case .null:
+                return ""
+            case .unknownError:
+                return ""
+            case .badInput:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.badInput")
+            case .unsupportedVersion:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.unsupportedVersion")
+            case .permissionDenied:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.permissionDenied")
+            case .notLoggedIn:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.notLoggedIn")
+            case .accountChanged:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.accountChanged")
+            case .targetUnavailable:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.targetUnavailable")
+            case .historyUnavailable:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.historyUnavailable")
+            case .projectionBehind:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.projectionBehind")
+            case .readLimit:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.readLimit")
+            case .cancelled:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.cancelled")
+            case .deadlineExceeded:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.deadlineExceeded")
+            case .collision:
+                return LocHelper.tr(table: "LocalizableError", key: "Pinkha.TorahOperations.ReadTarget.collision")
             case .UNRECOGNIZED:
                 return ""
         }

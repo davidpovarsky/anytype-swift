@@ -941,17 +941,86 @@ def verify_swift_predecessor(archive, plan, receipt, mapping, inputs_raw, before
         require(raw == archive.original(current["retained"], 2 * MIB)
                 and row["gitBlob"] == current["gitBlob"],
                 "Generation reuse changed an immutable current beforeimage")
-    old_heart = decoded(old.original(prior["selectedHeartInputsBefore"]))
-    current_heart = decoded(archive.original(receipt["selectedHeartInputsBefore"]))
+    old_heart_raw = old.original(prior["selectedHeartInputsBefore"])
+    current_heart_raw = archive.original(receipt["selectedHeartInputsBefore"])
+    old_heart, current_heart = decoded(old_heart_raw), decoded(current_heart_raw)
+    old_map_raw, current_map_raw = old.original(prior["sourceMap"]), archive.original(receipt["sourceMap"])
+    source_maps = {}
+    for reader, raw in ((old, old_map_raw), (archive, current_map_raw)):
+        mapping_original = decoded(raw)
+        table = {row["path"]: row for row in mapping_original["files"]}
+        require(mapping_original["schema"] == "pinkha-hosted-Heart-original-schema-selection-v1"
+                and mapping_original["fullNativeManifestSHA256"] == MANIFEST_SHA
+                and mapping_original["virtualTreeAfterGeneration"] == HEART_TREE
+                and len(mapping_original["files"]) == len(table) == 2809,
+                "Complete original 2809 Heart source map required")
+        source_maps[reader.origin["runId"]] = table
+    literal_inputs = decoded(inputs_raw)
+    literal_heart = {}
+    for row in literal_inputs["rawProtos"] + literal_inputs["flatProtos"] + literal_inputs["bundleJSON"]:
+        name = relative(row["path"])
+        if name in literal_heart:
+            require(row == literal_heart[name], "Consistent literal Heart input required")
+        literal_heart[name] = row
     heart_by_path = {row["relativePath"]: row for row in current_heart}
-    require(len(old_heart) == len(current_heart) == len(heart_by_path) == 15,
+    require(len(old_heart) == len(current_heart) == len(heart_by_path) == len(literal_heart) == 15
+            and {row["relativePath"] for row in old_heart} == set(heart_by_path) == set(literal_heart),
             "Complete original Heart generator input set required")
+    heart_copy_rows = []
+    def original_candidate_heart_copy(reader, row):
+        name = relative(row["relativePath"])
+        original_ref = simple(row["reference"])
+        expected_source = str(reader.root / "source/heart" / name)
+        source_row = source_maps[reader.origin["runId"]][name]
+        literal = literal_heart[name]
+        require(original_ref["path"] == expected_source
+                and source_row == row["sourceMapRow"] and source_row["path"] == name
+                and source_row["wholeBodyPath"] == expected_source
+                and all(source_row[key] == literal[key] for key in ("bytes", "sha256", "mode", "gitBlob"))
+                and original_ref["bytes"] == source_row["bytes"]
+                and original_ref["sha256"] == source_row["sha256"],
+                "Exact original source reference, full-map row and literal Heart input required")
+        member = "phases/swift-generation/candidate-heart/" + name
+        raw = body_matches(reader.read(member, 2 * MIB), original_ref)
+        mode = stat.S_IMODE(reader.member(member).external_attr >> 16)
+        require(mode == git_mode(source_row["mode"])
+                and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+                    == source_row["gitBlob"],
+                "Whole original candidate Heart copy bytes, Git blob and mode required")
+        return raw, {
+            "runID": reader.origin["runId"], "originalSourceReference": original_ref,
+            "originalSourceMapRow": source_row, "originalSelectedInputMetadata": row["metadata"],
+            "archivedCopyMember": reader.prefix + member, "archivedCopyMode": mode,
+            "archivedCopyReference": {"path": str(reader.root / member), "bytes": len(raw), "sha256": digest(raw)},
+            "originalSourcePathRewritten": False, "sourcePathClaimedPresentInZIP": False,
+        }
     for row in old_heart:
         fresh = heart_by_path[row["relativePath"]]
-        require(old.original(row["reference"]) == archive.original(fresh["reference"])
+        old_raw, old_copy = original_candidate_heart_copy(old, row)
+        fresh_raw, fresh_copy = original_candidate_heart_copy(archive, fresh)
+        require(old_raw == fresh_raw
                 and all(row["sourceMapRow"][key] == fresh["sourceMapRow"][key]
                         for key in ("bytes", "sha256", "mode", "gitBlob")),
                 "Actual Heart generator source changed")
+        heart_copy_rows.append({"relativePath": row["relativePath"], "generation": old_copy, "typecheck": fresh_copy})
+    heart_copy_proof = {
+        "schema": "pinkha-original-Heart-input-authenticated-candidate-copy-join-v1",
+        "rows": heart_copy_rows, "count": 15,
+        "originalGenerationCaller": spec["originalCaller"],
+        "currentContinuationCallerSHA256": SWIFT_CALLER_SHA,
+        "producerCopyContract": "for every selected_before row, exact_copy(reference, candidate-heart/relativePath, sourceMapRow.mode)",
+        "originalSourceRefsPreserved": True, "missingSourcePathsRelabelled": False,
+        "wholeSourceMaps": {
+            "generation": retain("swift/generation-heart-source-map.original.json", old_map_raw),
+            "typecheck": retain("swift/typecheck-heart-source-map.original.json", current_map_raw),
+        },
+        "wholeSelectedInputRecords": {
+            "generation": retain("swift/generation-heart-inputs.original.json", old_heart_raw),
+            "typecheck": retain("swift/typecheck-heart-inputs.original.json", current_heart_raw),
+        },
+    }
+    heart_copy_ref = retain("swift/heart-input-copy-join.json",
+                            (json.dumps(heart_copy_proof, sort_keys=True, indent=2) + "\n").encode())
     old_staged = decoded(old.original(prior["stagedGeneratorInputsBefore"]))
     joins = proof["stagedInputJoins"]
     require(len(old_staged) == len(joins) == 23
@@ -1041,6 +1110,7 @@ def verify_swift_predecessor(archive, plan, receipt, mapping, inputs_raw, before
         "originalPhaseFailure": retain("swift/generation-phase.FAIL.original.json", old_receipt_raw),
         "originalJobFailure": retain("swift/generation-job.FAIL.original.json", old_failure_raw),
         "originalGenerationCommands": 10, "currentGeneratorInvocations": 0,
+        "originalHeartInputCopyJoin": heart_copy_ref,
         "priorFailureRelabelled": False, "sameRunGenerationClaimed": False,
     }
 

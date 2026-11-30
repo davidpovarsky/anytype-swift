@@ -3464,4 +3464,114 @@ public struct ClientCommands {
         }
     }
 
+    public static func pinkhaTorahOperationsAppend(
+        _ request: Anytype_Rpc.Pinkha.TorahOperations.Append.Request = .init()
+    ) -> Invocation<Anytype_Rpc.Pinkha.TorahOperations.Append.Request, Anytype_Rpc.Pinkha.TorahOperations.Append.Response> {
+        return Invocation(messageName: "PinkhaTorahOperationsAppend", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServicePinkhaTorahOperationsAppend(requestData) ?? Data()
+            return try Anytype_Rpc.Pinkha.TorahOperations.Append.Response(serializedBytes: responseData)
+        }
+    }
+
+    public static func pinkhaTorahOperationsReadTarget(
+        _ request: Anytype_Rpc.Pinkha.TorahOperations.ReadTarget.Request = .init()
+    ) -> Invocation<Anytype_Rpc.Pinkha.TorahOperations.ReadTarget.Request, Anytype_Rpc.Pinkha.TorahOperations.ReadTarget.Response> {
+        return Invocation(messageName: "PinkhaTorahOperationsReadTarget", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServicePinkhaTorahOperationsReadTarget(requestData) ?? Data()
+            return try Anytype_Rpc.Pinkha.TorahOperations.ReadTarget.Response(serializedBytes: responseData)
+        }
+    }
+
+    public static func pinkhaTorahAuthorizedOperationRead(
+        _ request: Anytype_PinkhaTorahAuthorizedOperationRead.Request = .init()
+    ) -> Invocation<Anytype_PinkhaTorahAuthorizedOperationRead.Request, Anytype_PinkhaTorahAuthorizedOperationRead.Response> {
+        return Invocation(messageName: "PinkhaTorahAuthorizedOperationRead", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServicePinkhaTorahAuthorizedOperationRead(requestData) ?? Data()
+            return try Anytype_PinkhaTorahAuthorizedOperationRead.Response(serializedBytes: responseData)
+        }
+    }
+
+    public static func pinkhaTorahCutoverSourceRead(
+        _ request: Anytype_PinkhaTorahCutover.Scope = .init()
+    ) -> Invocation<Anytype_PinkhaTorahCutover.Scope, Anytype_PinkhaTorahCutover.SourceReadResponse> {
+        return Invocation(messageName: "PinkhaTorahCutoverSourceRead", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServicePinkhaTorahCutoverSourceRead(requestData) ?? Data()
+            return try Anytype_PinkhaTorahCutover.SourceReadResponse(serializedBytes: responseData)
+        }
+    }
+
+    public static func pinkhaTorahCutoverRead(
+        _ request: Anytype_PinkhaTorahCutover.Scope = .init()
+    ) -> Invocation<Anytype_PinkhaTorahCutover.Scope, Anytype_PinkhaTorahCutover.ReadResponse> {
+        return Invocation(messageName: "PinkhaTorahCutoverRead", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServicePinkhaTorahCutoverRead(requestData) ?? Data()
+            return try Anytype_PinkhaTorahCutover.ReadResponse(serializedBytes: responseData)
+        }
+    }
+
+    public static func pinkhaTorahCutoverAppend(
+        _ request: Anytype_PinkhaTorahCutover.RecordRequest = .init()
+    ) -> Invocation<Anytype_PinkhaTorahCutover.RecordRequest, Anytype_PinkhaTorahCutover.AppendResponse> {
+        return Invocation(messageName: "PinkhaTorahCutoverAppend", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServicePinkhaTorahCutoverAppend(requestData) ?? Data()
+            return try Anytype_PinkhaTorahCutover.AppendResponse(serializedBytes: responseData)
+        }
+    }
+
+    public static func pinkhaTorahCutoverImport(
+        _ request: Anytype_PinkhaTorahCutover.OperationRequest = .init()
+    ) -> Invocation<Anytype_PinkhaTorahCutover.OperationRequest, Anytype_PinkhaTorahCutover.OperationResponse> {
+        return Invocation(messageName: "PinkhaTorahCutoverImport", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServicePinkhaTorahCutoverImport(requestData) ?? Data()
+            return try Anytype_PinkhaTorahCutover.OperationResponse(serializedBytes: responseData)
+        }
+    }
+
+    public static func pinkhaTorahCutoverAssociationAppend(
+        _ request: Anytype_PinkhaTorahCutover.OperationRequest = .init()
+    ) -> Invocation<Anytype_PinkhaTorahCutover.OperationRequest, Anytype_PinkhaTorahCutover.OperationResponse> {
+        return Invocation(messageName: "PinkhaTorahCutoverAssociationAppend", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServicePinkhaTorahCutoverAssociationAppend(requestData) ?? Data()
+            return try Anytype_PinkhaTorahCutover.OperationResponse(serializedBytes: responseData)
+        }
+    }
+
+    public static func annotationSchemaRegister(
+        _ request: Anytype_Rpc.Annotation.Schema.Register.Request = .init()
+    ) -> Invocation<Anytype_Rpc.Annotation.Schema.Register.Request, Anytype_Rpc.Annotation.Schema.Register.Response> {
+        return Invocation(messageName: "AnnotationSchemaRegister", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServiceAnnotationSchemaRegister(requestData) ?? Data()
+            return try Anytype_Rpc.Annotation.Schema.Register.Response(serializedBytes: responseData)
+        }
+    }
+
+    public static func annotationImport(
+        _ request: Anytype_Rpc.Annotation.Import.Request = .init()
+    ) -> Invocation<Anytype_Rpc.Annotation.Import.Request, Anytype_Rpc.Annotation.Import.Response> {
+        return Invocation(messageName: "AnnotationImport", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServiceAnnotationImport(requestData) ?? Data()
+            return try Anytype_Rpc.Annotation.Import.Response(serializedBytes: responseData)
+        }
+    }
+
+    public static func annotationImportCancel(
+        _ request: Anytype_Rpc.Annotation.Import.Cancel.Request = .init()
+    ) -> Invocation<Anytype_Rpc.Annotation.Import.Cancel.Request, Anytype_Rpc.Annotation.Import.Cancel.Response> {
+        return Invocation(messageName: "AnnotationImportCancel", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServiceAnnotationImportCancel(requestData) ?? Data()
+            return try Anytype_Rpc.Annotation.Import.Cancel.Response(serializedBytes: responseData)
+        }
+    }
+
 }

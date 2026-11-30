@@ -5,7 +5,7 @@ import Lib
 /// One source-qualified library owns both engines and the shared Go runtime.
 /// Native account/Space authorization remains in each engine's existing API.
 public enum PinkhaUnifiedRuntimeProfile {
-    public static let sourceManifestSHA256 = "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07"
+    public static let sourceManifestSHA256 = "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
     public static let heartVersion = "pinkha-dual-runtime-v1-" + sourceManifestSHA256
     public static let anyVersion = "v0.5.0-pinkha.dual.1-" + sourceManifestSHA256
     public static let anyCommit = "8fbd1e819fb132ac0e0a848d2ddf5c5714189b81"

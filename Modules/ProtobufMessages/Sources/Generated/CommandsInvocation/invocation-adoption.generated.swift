@@ -1,6 +1,11 @@
 // Generated using Sourcery 2.2.6 — https://github.com/krzysztofzablocki/Sourcery
 // DO NOT EDIT
 
+extension Anytype_PinkhaTorahAuthorizedOperationRead.Response: ResultWithError {}
+extension Anytype_PinkhaTorahAuthorizedOperationRead.Response.Error: ResponseError {
+    public var isNull: Bool { code == .null && description_p.isEmpty }
+}
+
 extension Anytype_Rpc.AI.Autofill.Response: ResultWithError {}
 extension Anytype_Rpc.AI.Autofill.Response.Error: ResponseError {
     public var isNull: Bool { code == .null && description_p.isEmpty }
@@ -138,6 +143,21 @@ extension Anytype_Rpc.Account.Select.Response.Error: ResponseError {
 
 extension Anytype_Rpc.Account.Stop.Response: ResultWithError {}
 extension Anytype_Rpc.Account.Stop.Response.Error: ResponseError {
+    public var isNull: Bool { code == .null && description_p.isEmpty }
+}
+
+extension Anytype_Rpc.Annotation.Import.Cancel.Response: ResultWithError {}
+extension Anytype_Rpc.Annotation.Import.Cancel.Response.Error: ResponseError {
+    public var isNull: Bool { code == .null && description_p.isEmpty }
+}
+
+extension Anytype_Rpc.Annotation.Import.Response: ResultWithError {}
+extension Anytype_Rpc.Annotation.Import.Response.Error: ResponseError {
+    public var isNull: Bool { code == .null && description_p.isEmpty }
+}
+
+extension Anytype_Rpc.Annotation.Schema.Register.Response: ResultWithError {}
+extension Anytype_Rpc.Annotation.Schema.Register.Response.Error: ResponseError {
     public var isNull: Bool { code == .null && description_p.isEmpty }
 }
 
@@ -1457,6 +1477,16 @@ extension Anytype_Rpc.ObjectType.ResolveLayoutConflicts.Response.Error: Response
 
 extension Anytype_Rpc.ObjectType.SetOrder.Response: ResultWithError {}
 extension Anytype_Rpc.ObjectType.SetOrder.Response.Error: ResponseError {
+    public var isNull: Bool { code == .null && description_p.isEmpty }
+}
+
+extension Anytype_Rpc.Pinkha.TorahOperations.Append.Response: ResultWithError {}
+extension Anytype_Rpc.Pinkha.TorahOperations.Append.Response.Error: ResponseError {
+    public var isNull: Bool { code == .null && description_p.isEmpty }
+}
+
+extension Anytype_Rpc.Pinkha.TorahOperations.ReadTarget.Response: ResultWithError {}
+extension Anytype_Rpc.Pinkha.TorahOperations.ReadTarget.Response.Error: ResponseError {
     public var isNull: Bool { code == .null && description_p.isEmpty }
 }
 
