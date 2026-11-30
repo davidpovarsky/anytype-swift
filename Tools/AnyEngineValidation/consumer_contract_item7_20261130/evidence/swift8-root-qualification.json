@@ -1,0 +1,302 @@
+{
+  "schema": "pinkha-root-swift-production-cancellation-eight-actual-qualification-v1",
+  "status": "PASS_EXACT_PRODUCTION_HELPER_EIGHT_CONTROLS",
+  "sourceCommit": "03a7e1b5d4183221b4ba55e17856097b4e7c1da8",
+  "sourceProduction": {
+    "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+    "bytes": 3606,
+    "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+  },
+  "sourceFixture": {
+    "gitBlob": "5728a42e18e80d418443f2a04acca8ee7327e3c2",
+    "bytes": 19730,
+    "sha256": "020ec8dd6a0afd485197232980a1d6688e73adc27c7d386788e8d90f3bbe224c"
+  },
+  "controller": {
+    "name": "source",
+    "gitBlob": "11d76e8e77fdf9975e3ce57222d19eaa483b0f73",
+    "bytes": 70775,
+    "sha256": "bad843fdf87714011820f0fc043f7e3813f0456d2fa75f5c361ac17aa01c46a0"
+  },
+  "bindingPeer": {
+    "gitBlob": "0b7fc0c096506e43d670c1d1a64b94303807243d",
+    "bytes": 5444,
+    "sha256": "b511756c09fb5d197e0c4e853dd225aab22cff07006a847d498e2f77e532783a"
+  },
+  "fixturePeer": {
+    "gitBlob": "3488d72c881ebbcea9bea91d725523c6da2a9a49",
+    "bytes": 9762,
+    "sha256": "f28e18b33f934b29c8282589f533dad6a036ce1cb5aa7673e268555f1dc5d26e"
+  },
+  "parser": {
+    "actual": true,
+    "seconds": 0.06,
+    "exitCode": 0,
+    "executedController": false,
+    "pins": [
+      {
+        "name": "parser_source",
+        "gitBlob": "21aa91ef83acccde84d959d699ec92b31a233cd6",
+        "bytes": 95351,
+        "sha256": "6270e009d6ef2a8902026e9f5b86b88612a91f57f2539d0a2ea01454279d3767"
+      },
+      {
+        "name": "parser_original",
+        "gitBlob": "b1a1ee217438a4202b8592f2bec7420fce1684e2",
+        "bytes": 762,
+        "sha256": "2d9419125fd2c42d7c054237def63c3db26658f8d807b0ee875090c965571dfb"
+      },
+      {
+        "name": "parser_stdout",
+        "gitBlob": "4cce13e6d8778075c3c8c33f2cc26e7601560f0f",
+        "bytes": 346,
+        "sha256": "2890798b982bd1daf19b073afc7713484de7816d2740c890f96f49c18eae267d"
+      }
+    ]
+  },
+  "originalJob": {
+    "id": "job_277169a14465",
+    "status": "succeeded",
+    "exitCode": 0,
+    "seconds": 6.91,
+    "start": "2026-11-29T13:57:55.851333+00:00",
+    "end": "2026-11-29T13:58:02.763698+00:00",
+    "error": null,
+    "truncated": false,
+    "outerSeconds": 240
+  },
+  "originals": [
+    {
+      "name": "dispatch",
+      "gitBlob": "9109ab15d93f6fc0898c49f32eeb26e8627e8635",
+      "bytes": 751,
+      "sha256": "0586a0f84759dbc74e3487e300cafcbc5466f06ab17897e1cc02f87d45eb612c"
+    },
+    {
+      "name": "original_notification",
+      "gitBlob": "578c7862d463d00f506e04d7f9d16c56344ab199",
+      "bytes": 17025,
+      "sha256": "de41ce51b53cc87f0b3b46ab1776aea9b65634739ffa7ac33508ab82a10fe928"
+    },
+    {
+      "name": "final_stdout",
+      "gitBlob": "3837962b9caf1d0748cf40d41b89d3d32fbffe8a",
+      "bytes": 15332,
+      "sha256": "31e69c76cdd1c32aaf12d04dde47bcf8bfb9d63625725c5078c498a4675cab23"
+    },
+    {
+      "name": "result_readback_source",
+      "gitBlob": "7e4aa1ebc12890d80984bb623ce5ef238b0d1234",
+      "bytes": 3724,
+      "sha256": "55ad766bdfc5aeb4d9a9a7cdf685ddcaf7e36bb012cfd8696698d08006343695"
+    },
+    {
+      "name": "result_readback_original",
+      "gitBlob": "f2fa608af5ef0c16f2f424ae61ab626aee43a523",
+      "bytes": 27302,
+      "sha256": "839773c280c7c0416c8d14c068e9409da5385854324fcac5fe6541c551a7ded9"
+    },
+    {
+      "name": "result_readback_stdout",
+      "gitBlob": "8eaf99da98ba43a5ce1f8124777cbe5cd92dbb1c",
+      "bytes": 23604,
+      "sha256": "92e7e09fb473bdb140bb13b99095d1e5d3e4f622fe56baf26ba131184710e339"
+    },
+    {
+      "name": "original_runlog",
+      "gitBlob": "5b7366d7b413a9f8eeed23fa8f23f8092f12512d",
+      "bytes": 831,
+      "sha256": "29c283c3d732f4cf3ae2be54ce2c2d7a49e4883f6d66c1aca6fc2a31f5f6f9f8"
+    },
+    {
+      "name": "original_primary",
+      "gitBlob": "cf7769283e02d8847f34130708cf11c6e88c0c40",
+      "bytes": 18892,
+      "sha256": "89d37bc666ff9dc823d76040cdaf5fdcc2fbf1eafceebaebb07c07da4a341499"
+    }
+  ],
+  "sourceWholeBeforeAfter": [
+    {
+      "bytes": 3606,
+      "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+      "name": "WithUncancellableHandler.swift",
+      "ordinaryCompilerReadAtimeAllowed": true,
+      "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+    },
+    {
+      "bytes": 19730,
+      "gitBlob": "5728a42e18e80d418443f2a04acca8ee7327e3c2",
+      "name": "WithUncancellableHandlerCancellationTests.swift",
+      "ordinaryCompilerReadAtimeAllowed": true,
+      "sha256": "020ec8dd6a0afd485197232980a1d6688e73adc27c7d386788e8d90f3bbe224c"
+    }
+  ],
+  "sourceMetadataOnlyActualReadAtimeChanged": true,
+  "binaryWholeBeforeAfter": {
+    "bytes": 255640,
+    "gitBlob": "ea4eed348710342ab4b2efd3c9c82ec740bdda14",
+    "sha256": "440d1990388217bc70b03c94381ff78a68ac35d086ff8d3ce7e67f9b3a7982a2"
+  },
+  "threeToolsFull11BeforeAfterExact": true,
+  "toolchainDependencyClosureQualified": false,
+  "commandClosure": [
+    {
+      "absenceObservedAtSeconds": 1.4690317632630467,
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "forcedCleanup": false,
+      "logSHA256": "59360730c588801a672c1118d5d1debc93581f6b74e6a82d5d8cbda1b4a729ce",
+      "pgid": 447123,
+      "pid": 447123,
+      "processGroupAbsent": true,
+      "seconds": 1.4690336026251316,
+      "signals": [],
+      "stopReason": null,
+      "unreapedLeaderDuringGroupCleanup": true
+    },
+    {
+      "absenceObservedAtSeconds": 4.126583110541105,
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "forcedCleanup": false,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pgid": 447197,
+      "pid": 447197,
+      "processGroupAbsent": true,
+      "seconds": 4.1265850299969316,
+      "signals": [],
+      "stopReason": null,
+      "unreapedLeaderDuringGroupCleanup": true
+    },
+    {
+      "absenceObservedAtSeconds": 1.1678323028609157,
+      "cleanupErrors": [],
+      "exitCode": 0,
+      "forcedCleanup": false,
+      "logSHA256": "29c283c3d732f4cf3ae2be54ce2c2d7a49e4883f6d66c1aca6fc2a31f5f6f9f8",
+      "pgid": 447385,
+      "pid": 447385,
+      "processGroupAbsent": true,
+      "seconds": 1.167833342216909,
+      "signals": [],
+      "stopReason": null,
+      "unreapedLeaderDuringGroupCleanup": true
+    }
+  ],
+  "allOwnedFDsClosed": true,
+  "exactEight": {
+    "accountReadsOrWrites": 0,
+    "concurrentIterations": 8,
+    "controlCount": 8,
+    "controls": [
+      {
+        "name": "alreadyCancelledCallerDoesNotStartOperation",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBeforeContinuationInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "name": "admittedOperationIsCancelledCooperatively",
+        "status": "PASS"
+      },
+      {
+        "name": "successBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "failureBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrentCompletionAndCancellationResumeExactlyOnce",
+        "status": "PASS"
+      },
+      {
+        "name": "publicSuccessAndOriginalErrorArePreserved",
+        "status": "PASS"
+      }
+    ],
+    "failureCount": 0,
+    "fullApplicationAcceptance": false,
+    "nativeRPCs": 0,
+    "schema": "pinkha-invocation-cancellation-regression-v1",
+    "status": "PASS_EXACT_HELPER_EIGHT_CONTROLS"
+  },
+  "resourceScope": {
+    "sampledOwnedGroupRSSBytes": 79597568,
+    "observedOwnedAllocationBytes": 18145280,
+    "finalResources": {
+      "availableMemoryBytes": 3554926592,
+      "minimumFreeBytes": {
+        "development": 660631552,
+        "root": 1327489024
+      },
+      "observedOwnedBytes": 18145280,
+      "sampledOwnedGroupRSSBytes": 0
+    },
+    "unchangedSmallComponentCaps": true,
+    "nativePoliciesNotModified": true
+  },
+  "independentOriginalReadback": {
+    "exitCode": 0,
+    "seconds": 0.06,
+    "files": 2,
+    "bytes": 19723,
+    "originalLogExactlyEqualsActualTestResult": true,
+    "primaryWholeMatchesControllerPin": true,
+    "eachFileFull11BeforeOpenAfterNamedExact": true,
+    "onlyCurrentOwnedOutput": true,
+    "children": 0,
+    "testEvents": 0,
+    "allOwnedFDsClosed": true,
+    "sourceChangesFromPriorReader": [
+      [
+        "attempt2",
+        "attempt3"
+      ],
+      [
+        "expected=[\"2064\",\"1485200\",\"16832\",\"0\",\"0\"]",
+        "expected=[\"2064\",\"1485416\",\"16832\",\"0\",\"0\"]"
+      ],
+      [
+        "pinkha-swift8-failed-owned-two-file-readback-v1",
+        "pinkha-swift8-owned-two-file-readback-v1"
+      ],
+      [
+        "READ_BACK_FAILURE_ONLY",
+        "READ_BACK_CURRENT_RESULT_ONLY"
+      ]
+    ]
+  },
+  "preservedFailures": [
+    {
+      "job": "job_dcba15b3fbfb",
+      "seconds": 0.08,
+      "exitCode": 1,
+      "commands": 0,
+      "status": "FAIL",
+      "reason": "new output inherited group1002/setgid; fixed only new-owned-root initialization"
+    },
+    {
+      "job": "job_3ab10c9666cf",
+      "seconds": 14.67,
+      "exitCode": 1,
+      "status": "FAIL",
+      "compile": "PASS",
+      "testRows": {
+        "passed": 7,
+        "failed": 1
+      },
+      "originalLog": "205830065f6ffe28140b40164ba1eba933b3888e",
+      "reason": "cooperative test admission assertion failed; only async barrier fixture corrected with unchanged production/assertions/deadlines"
+    }
+  ],
+  "meaning": "Actual existing Oracle Swift6.4.3 compile and finite original production helper tests, including cancelled registration, admission, cooperative worker cancellation, preserved success/errors, and eight concurrent terminal races. No T2L causal claim, nativeRPC/account access, Apple/device/fullapp/Swift23/Native56/117 acceptance. The previous failed originals remain failed.",
+  "next": "Ordinary additive original-evidence publication, W3 exact helper/test integration; no additional helper test replay required for unchanged source."
+}
