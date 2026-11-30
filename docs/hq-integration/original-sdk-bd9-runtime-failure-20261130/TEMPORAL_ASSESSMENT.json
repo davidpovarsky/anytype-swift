@@ -1,0 +1,226 @@
+{
+  "schema": "otzaria.bd9-runtime-temporal-assessment/1",
+  "status": "EXACT_LAUNCH_TIMEOUT_AND_LATER_STDOUT_OBSERVED_NO_RUNTIME_ACCEPTANCE",
+  "source_sha": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+  "run_id": "46335203733",
+  "run_attempt": 1,
+  "job_id": 141573865743,
+  "exact_failure": {
+    "type": "TimeoutExpired",
+    "phase": "ACTUAL_EXTERNAL_RESOURCE_RUNTIME",
+    "started_at": "2026-11-30T02:08:04.189114+00:00",
+    "finished_at": "2026-11-30T02:08:34.346375+00:00",
+    "timeout_seconds": 30,
+    "returncode": -15,
+    "command_sha256": "f3ac0ca1f2eadfd736942365648cead80d0cf8a4d4aac731a7b2524a42ffd4c2"
+  },
+  "snapshot": {
+    "observation_sha256": "73b554ebdf7b04afc06164998d9eae31c967e548e1f7bbea1991b6def867c906",
+    "window_ended_unix": 1796004514.702898,
+    "all_four_streams_empty": true,
+    "captured_report_count": 0,
+    "bounded_entries_examined": 4,
+    "crash_delivery": "NO_ATTRIBUTABLE_REPORT_OBSERVED_IN_THIS_SNAPSHOT"
+  },
+  "stream_comparison": [
+    {
+      "name": "application_stderr",
+      "snapshot": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "OBSERVED_STABLE_AT_READ"
+      },
+      "archive": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "equal": true
+    },
+    {
+      "name": "application_stdout",
+      "snapshot": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "OBSERVED_STABLE_AT_READ"
+      },
+      "archive": {
+        "bytes": 92,
+        "sha256": "100b05365eeb06b91d38896a41634adba252ff72445bf9ab2b68ce7b6bd82e05"
+      },
+      "equal": false
+    },
+    {
+      "name": "simctl_stderr",
+      "snapshot": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "OBSERVED_STABLE_AT_READ"
+      },
+      "archive": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "equal": true
+    },
+    {
+      "name": "simctl_stdout",
+      "snapshot": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "OBSERVED_STABLE_AT_READ"
+      },
+      "archive": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "equal": true
+    }
+  ],
+  "later_application_stdout": {
+    "bytes": 92,
+    "sha256": "100b05365eeb06b91d38896a41634adba252ff72445bf9ab2b68ce7b6bd82e05",
+    "text": "mw lib: build on 2026-11-29 11:58:17 +0000 UTC at #04e0ab2c916542597a40f3a84669cee7fc44d529\n",
+    "native_build_stamp_is_not_process_launch_timestamp": true,
+    "exact_output_arrival_time": "NOT_RETAINED",
+    "buffered_output_or_delayed_execution": "NOT_DISTINGUISHED"
+  },
+  "causal_limits": [
+    "No original simctl stderr or application stderr message was observed; both retained files are empty.",
+    "The bounded original capture found no attributable crash report; this does not establish that no crash occurred or arrived later.",
+    "A middleware build banner was appended after the snapshot stream read. The evidence does not identify the exact write time or prove when the process began executing.",
+    "No nonce-bound English or Hebrew success observation exists in the original execution receipt.",
+    "Identical product source does not prove identical binaries, runner conditions, startup timing, or the cause of the timeout."
+  ],
+  "archive_read": {
+    "reader_source_sha256": "25b7aa0337c676452cc4df2a61b0d6eee0b764af38c87075b63a1d12115ebce8",
+    "original_failure_receipt_preserved": true,
+    "verification_order": [
+      "Complete compressed count and SHA256 asserted",
+      "Trusted original index digest and source/run/scope asserted",
+      "All 6,979 member rows and 2,175,759,075 uncompressed bytes asserted equal to index",
+      "All required causal members found",
+      "Original launch command matched independent public observation",
+      "Snapshot-to-archive equality then refused the 92-byte later application stdout"
+    ],
+    "reader_job_id": "job_ed91644d1daf",
+    "reader_exit_code": 1,
+    "reader_error": "Original captured stream digest differs",
+    "whole_compressed_read_completed": true,
+    "whole_archive_sha256": "2053facca788f94114375e94a2ea5c56982150e0be10eb97b562b65f78a393b6",
+    "whole_index_sha256": "573d9acea4e13295838eda8c951ac9f02ed5bbb1cf86d3325f7b82bb19c73346",
+    "new_network_bytes": 878951787,
+    "reused_prefix_bytes": 2097152,
+    "archive_rereads_after_this_extraction": 0,
+    "native_payload_retained": false,
+    "independent_retained_member_verification": {
+      "files": 13,
+      "bytes": 8828,
+      "all_exact_against_trusted_index": true
+    }
+  },
+  "before_launch_source_comparison": {
+    "before": "a0e6cdf60d56a71c0fad67bf53b5c1d0ce595803",
+    "after": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+    "changed_paths": [
+      "M\t.github/workflows/otzaria-current-original-sdk.yml",
+      "M\tTools/OriginalEditor/HostedRelease/release_ownership.py",
+      "M\tTools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json",
+      "A\tTools/OriginalEditor/HostedSDK/test_current_logging_ownership.py",
+      "A\tTools/OriginalEditor/HostedSDK/test_private_asset_names.py",
+      "M\tTools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py",
+      "A\tTools/OriginalEditor/hosted_logging_ownership.py",
+      "M\tTools/OriginalEditor/hosted_private_transport.py",
+      "M\tTools/OriginalEditor/hosted_release_job.py",
+      "M\tTools/OriginalEditor/hosted_sdk_job.py"
+    ],
+    "product_trees_equal": [
+      {
+        "path": "Anytype",
+        "tree_or_blob": "3a71469d8d73ab79b5da841fd7cbeb433dbe16f1"
+      },
+      {
+        "path": "Modules",
+        "tree_or_blob": "87d2b635914a7389dd7efc104df06be85eb5ee2e"
+      },
+      {
+        "path": "Dependencies",
+        "tree_or_blob": "cda831b06b074c918a134debc3f93998c9499b12"
+      },
+      {
+        "path": "OriginalEditorFramework",
+        "tree_or_blob": "b06d88ecd6486e852d8fd4b2938d5858b767521a"
+      },
+      {
+        "path": "Tools/OriginalEditor/Consumer",
+        "tree_or_blob": "6636e6195ae2ccba7e3543e00003af366ddf3e12"
+      },
+      {
+        "path": "Tools/OriginalEditor/public_host_contract.json",
+        "tree_or_blob": "58f6c40f6f0ca709f30f83e7f8b03b08586b40cc"
+      },
+      {
+        "path": "Tools/Hanlin",
+        "tree_or_blob": "62bd3a63c15a5fd7aecbcf6d91c4bd06d5ee043f"
+      },
+      {
+        "path": "Anytype.xcodeproj",
+        "tree_or_blob": "53b0301eeb0548126c5c5872a3c6dec9c76dac91"
+      }
+    ],
+    "runtime_driver_equal": "fc187e843410f4aa0a5c9aa9f58348c0c1bd6ab7ef023efbcf41637fecfd94fc",
+    "boot_install_equal": "58fd9366b4c47bca78f63ed188d77a161479f4c3efab88c40a0c83c7dc48ef2e",
+    "failure_capture_equal": "25e789e19f15b62bc2fa48d3ea94d8fff4ea2b64d04c3483f47fbec8d4a48568",
+    "changed_prelaunch_execution": "The workflow added focused ownership/transport controls, which actually passed before the SDK driver. Updated control-adaptation metadata was also part of source admission. This assessment does not claim all prelaunch code was unchanged.",
+    "transport_restore_functions_unchanged": [
+      {
+        "name": "api",
+        "equal": true,
+        "a0e_sha256": "56d15959f7a31a30e5a1f4f9c83def5048d68ce8052617d4b5001cc014378783",
+        "bd9_sha256": "56d15959f7a31a30e5a1f4f9c83def5048d68ce8052617d4b5001cc014378783"
+      },
+      {
+        "name": "private_release",
+        "equal": true,
+        "a0e_sha256": "7a5b27b1c5f86249a21d5d2269bc9b0d8ceb6e1a8dbeb8c5c3321de1d90061cc",
+        "bd9_sha256": "7a5b27b1c5f86249a21d5d2269bc9b0d8ceb6e1a8dbeb8c5c3321de1d90061cc"
+      },
+      {
+        "name": "asset_present",
+        "equal": true,
+        "a0e_sha256": "1d3a2041df1ad66664fa5094b0371fc2d233c300ea10b1d5d47afa1a8aa13ba7",
+        "bd9_sha256": "1d3a2041df1ad66664fa5094b0371fc2d233c300ea10b1d5d47afa1a8aa13ba7"
+      },
+      {
+        "name": "download",
+        "equal": true,
+        "a0e_sha256": "9509105d47981ac7b0f3a0b34dcadce816a09a9acfe687c77f957df5b9fc2c31",
+        "bd9_sha256": "9509105d47981ac7b0f3a0b34dcadce816a09a9acfe687c77f957df5b9fc2c31"
+      },
+      {
+        "name": "restore_native",
+        "equal": true,
+        "a0e_sha256": "c3ca0a2d79f3e02b878b9c420c85b869605754d94f93f2955d87af9b150d9156",
+        "bd9_sha256": "c3ca0a2d79f3e02b878b9c420c85b869605754d94f93f2955d87af9b150d9156"
+      }
+    ],
+    "ownership_execution": "The changed actual product ownership verifier is invoked only after original-framework-acceptance succeeds; it was not reached.",
+    "upload_changes": "Casefold naming/error handling and terminal names apply to artifact retention after the driver returns; the native download/restore function bodies are unchanged."
+  },
+  "acceptance": {
+    "framework_compiled": true,
+    "external_consumer_compiled": true,
+    "english_runtime_pass": false,
+    "hebrew_runtime_pass": false,
+    "ownership_qualified": false,
+    "release_variants": "SKIPPED",
+    "full_sdk_accepted": false,
+    "device_fixtures_scope_changed": false
+  },
+  "task_actions": {
+    "native_commands": 0,
+    "producer_source_edits": 0,
+    "workflow_dispatches": 0,
+    "workflow_cancellations": 0,
+    "unchanged_launch_retries": 0
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "created_at": 1796006337.6901193,
+  "duration_s": 26.76,
+  "error": null,
+  "exit_code": 1,
+  "finished_at": "2026-11-30T02:39:24.520791+00:00",
+  "host": "host_7ec8382e82747448",
+  "id": "job_ed91644d1daf",
+  "notified": {
+    "resend": null,
+    "telegram": null
+  },
+  "notify_spec": {},
+  "output": "{\"status\": \"STREAMING_UNQUALIFIED_UNTIL_FINAL_DIGEST_AND_INDEX\", \"members_read\": 1, \"uncompressed_bytes_hashed\": 7007, \"compressed_bytes_read\": 10240, \"retained_text_bytes\": 0, \"last_member\": \"files/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-controller/CAPACITY.jsonl\"}\r\n{\"status\": \"STREAMING_UNQUALIFIED_UNTIL_FINAL_DIGEST_AND_INDEX\", \"members_read\": 6979, \"uncompressed_bytes_hashed\": 2175759075, \"compressed_bytes_read\": 880617472, \"retained_text_bytes\": 8828, \"last_member\": \"files/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-work/retained-consumer/consumer-app.zip\"}\r\n{\"status\": \"READ_FAILED_PARTIAL_EVIDENCE_UNQUALIFIED\", \"error_type\": \"RuntimeError\", \"error\": \"Original captured stream digest differs\", \"members_observed\": 6979, \"retained_text_bytes\": 8828, \"source_asset_id\": 810744273, \"run_id\": \"46335203733\", \"no_automatic_retry\": true, \"original_failure_preserved\": true}\nTraceback (most recent call last):\r\n  File \"C:\\Users\\DAVID\\Code\\otzaria-sdk-ownership-recovery-20261130-wave1\\build\\bd9-failure-readonly-20261130\\read_full_causal_archive_v1.py\", line 152, in <module>\r\n    require(row['bytes']==meta['bytes'] and row['sha256']==meta['sha256'],'Original captured stream digest differs')\r\n  File \"C:\\Users\\DAVID\\Code\\otzaria-sdk-ownership-recovery-20261130-wave1\\build\\bd9-failure-readonly-20261130\\read_full_causal_archive_v1.py\", line 22, in require\r\n    if not ok: raise RuntimeError(why)\r\n               ^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: Original captured stream digest differs",
+  "output_truncated": false,
+  "read": false,
+  "severity": "warning",
+  "source": "script_run@host_7ec8382e82747448",
+  "started_at": "2026-11-30T02:38:57.759415+00:00",
+  "status": "failed",
+  "timeout_s": 1200,
+  "tool": "script_run",
+  "type": "job_result"
+}

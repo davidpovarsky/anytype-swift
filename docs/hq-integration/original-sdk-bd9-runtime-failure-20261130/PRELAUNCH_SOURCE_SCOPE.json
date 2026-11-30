@@ -1,0 +1,69 @@
+{
+  "record": {
+    "before": "a0e6cdf60d56a71c0fad67bf53b5c1d0ce595803",
+    "after": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+    "path": "Tools/OriginalEditor/hosted_private_transport.py",
+    "unchanged_prelaunch_transport_functions": [
+      {
+        "name": "api",
+        "equal": true,
+        "a0e_sha256": "56d15959f7a31a30e5a1f4f9c83def5048d68ce8052617d4b5001cc014378783",
+        "bd9_sha256": "56d15959f7a31a30e5a1f4f9c83def5048d68ce8052617d4b5001cc014378783"
+      },
+      {
+        "name": "private_release",
+        "equal": true,
+        "a0e_sha256": "7a5b27b1c5f86249a21d5d2269bc9b0d8ceb6e1a8dbeb8c5c3321de1d90061cc",
+        "bd9_sha256": "7a5b27b1c5f86249a21d5d2269bc9b0d8ceb6e1a8dbeb8c5c3321de1d90061cc"
+      },
+      {
+        "name": "asset_present",
+        "equal": true,
+        "a0e_sha256": "1d3a2041df1ad66664fa5094b0371fc2d233c300ea10b1d5d47afa1a8aa13ba7",
+        "bd9_sha256": "1d3a2041df1ad66664fa5094b0371fc2d233c300ea10b1d5d47afa1a8aa13ba7"
+      },
+      {
+        "name": "download",
+        "equal": true,
+        "a0e_sha256": "9509105d47981ac7b0f3a0b34dcadce816a09a9acfe687c77f957df5b9fc2c31",
+        "bd9_sha256": "9509105d47981ac7b0f3a0b34dcadce816a09a9acfe687c77f957df5b9fc2c31"
+      },
+      {
+        "name": "restore_native",
+        "equal": true,
+        "a0e_sha256": "c3ca0a2d79f3e02b878b9c420c85b869605754d94f93f2955d87af9b150d9156",
+        "bd9_sha256": "c3ca0a2d79f3e02b878b9c420c85b869605754d94f93f2955d87af9b150d9156"
+      }
+    ],
+    "actual_controller_order": [
+      "282:         write(control / 'RESULT.json', result)",
+      "283:         print('Exact native donor and SDK414 source admitted; starting original full framework acceptance.', flush=True)",
+      "284:         run(common + ['--import-abi-receipt', str(native), '--import-abi-sha256', sha(native)],",
+      "285:             root, control, 'original-framework-acceptance', 7800, watch_space=True)",
+      "286:         run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py'),",
+      "287:              '--root', str(root), '--evidence', str(evidence), '--work', str(work)],",
+      "288:             root, control, 'original-shared-runtime-ownership', 600, watch_space=True)",
+      "289:         qualification = json.loads((work / 'distribution/QUALIFICATION.json').read_bytes())",
+      "283:         print('Exact native donor and SDK414 source admitted; starting original full framework acceptance.', flush=True)",
+      "284:         run(common + ['--import-abi-receipt', str(native), '--import-abi-sha256', sha(native)],",
+      "285:             root, control, 'original-framework-acceptance', 7800, watch_space=True)",
+      "286:         run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py'),",
+      "287:              '--root', str(root), '--evidence', str(evidence), '--work', str(work)],",
+      "288:             root, control, 'original-shared-runtime-ownership', 600, watch_space=True)",
+      "289:         qualification = json.loads((work / 'distribution/QUALIFICATION.json').read_bytes())",
+      "290:         require(qualification['status'] == 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'",
+      "285:             root, control, 'original-framework-acceptance', 7800, watch_space=True)",
+      "286:         run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py'),",
+      "287:              '--root', str(root), '--evidence', str(evidence), '--work', str(work)],",
+      "288:             root, control, 'original-shared-runtime-ownership', 600, watch_space=True)",
+      "289:         qualification = json.loads((work / 'distribution/QUALIFICATION.json').read_bytes())",
+      "290:         require(qualification['status'] == 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'",
+      "291:                 and qualification['phase'] == 'COMPLETE' and qualification['source_sha'] == os.environ['GITHUB_SHA']",
+      "292:                 and qualification['shared_runtime_ownership']['status'] == 'PASS_OBSERVED_SINGLE_SHARED_IMPLEMENTATIONS'"
+    ],
+    "all_product_changes": "None in the exact ten-path diff; product tree objects separately retained in A0E_BD9_SOURCE_COMPARISON.json",
+    "inference_limit": "Source equality does not establish the cause of a launch timeout or binary/timing equality."
+  },
+  "bytes": 4368,
+  "sha256": "5edc0c962a2ca99fea29966853d0f9ac779b42add4096936b98f0b0a992e90d7"
+}

@@ -1,0 +1,177 @@
+import datetime,hashlib,io,json,os,shutil,subprocess,tarfile,threading,time
+from pathlib import Path,PurePosixPath
+
+BASE=Path(r'C:\Users\DAVID\Code\otzaria-sdk-ownership-recovery-20261130-wave1')
+OUT=BASE/'build'/'bd9-failure-readonly-20261130'
+ROOT=OUT/'full-causal-read-1'
+ASSET=810744273
+REPO='davidpovarsky/anytype-swift'
+TOTAL=881048939
+PREFIX_BYTES=2097152
+DIGEST='2053facca788f94114375e94a2ea5c56982150e0be10eb97b562b65f78a393b6'
+INDEX_DIGEST='573d9acea4e13295838eda8c951ac9f02ed5bbb1cf86d3325f7b82bb19c73346'
+SOURCE='bd9f405238e466d3a988f104fc18d2098cc29bf2'
+RUN='46335203733'
+ANCHOR='files/Users/runner/work/anytype-swift/anytype-swift/candidate/'
+CAPTURE='build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/'
+BUDGET=64*1024*1024
+RETAIN_LIMIT=32*1024*1024
+
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+def require(ok,why):
+ if not ok: raise RuntimeError(why)
+def write_new(path,value):
+ with path.open('x',encoding='utf-8') as f:
+  json.dump(value,f,indent=2,sort_keys=True);f.write('\n')
+def api(endpoint):
+ p=subprocess.run(['gh','api',endpoint],cwd=BASE,capture_output=True,timeout=30)
+ require(p.returncode==0,'Authenticated metadata request failed')
+ return json.loads(p.stdout)
+
+require(not ROOT.exists() and not ROOT.is_symlink(),'A prior complete or partial read exists; inspect it, do not repeat')
+free=shutil.disk_usage(OUT).free
+require(free>=2*1024**3+BUDGET,'Fresh disk reserve cannot cover bounded text retention')
+prefix=OUT/'raw-part-810744273.bytes-0-2097151.bin'
+require(prefix.is_file() and not prefix.is_symlink() and prefix.stat().st_size==PREFIX_BYTES,'Original prefix absent or changed')
+require(sha(prefix.read_bytes())=='03ae7e2c5dc1dc67ca93e12fa57b289393ee824455d130acad60bb08571faa0e','Original prefix digest differs')
+release=api('repos/'+REPO+'/releases/462283820')
+require(release['id']==462283820 and release['draft'] is True and release['tag_name']=='otzaria-hosted-abi-inputs-20261129-70cc7fe2' and release['target_commitish']=='52a62b04817d279ed560396fa5f57a1662372ace','Exact private draft changed')
+asset=api('repos/'+REPO+'/releases/assets/'+str(ASSET))
+require(asset['id']==ASSET and asset['size']==TOTAL and asset['digest']=='sha256:'+DIGEST and asset['state']=='uploaded' and asset['name']=='original-sdk-debug-46335203733-bd9f405238e4.tar.gz.part0001','Original raw asset changed')
+require(any(a['id']==ASSET and a['size']==TOTAL and a['digest']=='sha256:'+DIGEST for a in release['assets']),'Original asset is absent from exact private draft')
+ROOT.mkdir()
+write_new(ROOT/'ADMISSION.json',{'source_sha':SOURCE,'run_id':RUN,'original_asset':{k:asset[k]for k in ['id','name','size','digest','state','created_at']},'draft_release_id':release['id'],'draft':release['draft'],'free_bytes':free,'max_retained_text_bytes':BUDGET,'reused_prefix_bytes':PREFIX_BYTES,'new_range':f'bytes={PREFIX_BYTES}-{TOTAL-1}','native_payload_extraction':False,'workflow_dispatches':0,'source_edits':0})
+selected_names={
+ 'build/hosted-sdk-evidence/consumer-en-launch.command.json',
+ 'build/hosted-sdk-evidence/consumer-en-launch.stdout.log',
+ 'build/hosted-sdk-evidence/consumer-en-launch.stderr.log',
+ 'build/hosted-sdk-evidence/consumer-en-failure-capture.command.json',
+ 'build/hosted-sdk-evidence/consumer-en-failure-capture.stdout.log',
+ 'build/hosted-sdk-evidence/consumer-en-failure-capture.stderr.log',
+ 'build/hosted-sdk-evidence/install-external-consumer.command.json',
+ 'build/hosted-sdk-evidence/boot-status.command.json',
+ 'build/hosted-sdk-evidence/boot-owned-simulator.command.json'}
+required=selected_names|{
+ CAPTURE+'REQUEST.json',CAPTURE+'OBSERVATION.json',
+ CAPTURE+'application.stdout.log',CAPTURE+'application.stderr.log'}
+rows=[];selected={};index=None;index_raw=None;retained=0;uncompressed=0;started=time.time();p=None;timer=None;last_progress=0
+class HashedReader:
+ def __init__(self,first,tail):
+  self.first=first;self.tail=tail;self.count=0;self.digest=hashlib.sha256()
+ def read(self,n):
+  require(isinstance(n,int) and 0<n<=1024*1024,'Unbounded compressed stream read refused')
+  data=self.first.read(n)
+  if not data:data=self.tail.read(n)
+  if data:
+   self.count+=len(data);require(self.count<=TOTAL,'Compressed stream exceeded original asset bound');self.digest.update(data)
+  return data
+
+try:
+ stderr=(ROOT/'gh-range.stderr.log').open('xb')
+ p=subprocess.Popen(['gh','api','repos/'+REPO+'/releases/assets/'+str(ASSET),'-H','Accept: application/octet-stream','-H',f'Range: bytes={PREFIX_BYTES}-{TOTAL-1}','--include'],cwd=BASE,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=stderr)
+ timer=threading.Timer(900,p.kill);timer.start()
+ header=b''
+ while True:
+  line=p.stdout.readline(16385);header+=line
+  require(len(header)<=65536 and bool(line),'Response headers absent or unbounded')
+  if line in (b'\r\n',b'\n'):break
+ (ROOT/'range-response-headers.private.txt').write_bytes(header)
+ lines=header.decode('iso-8859-1').splitlines();code=int(lines[0].split()[1]);headers={}
+ for line in lines[1:]:
+  if ':'in line:
+   k,v=line.split(':',1);headers[k.lower()]=v.strip()
+ require(code==206 and headers.get('content-range')==f'bytes {PREFIX_BYTES}-{TOTAL-1}/{TOTAL}' and int(headers.get('content-length','-1'))==TOTAL-PREFIX_BYTES,'Server did not honor the exact remaining range')
+ response={k:headers.get(k)for k in ['content-range','content-length','content-type','accept-ranges']}
+ with prefix.open('rb')as first:
+  reader=HashedReader(first,p.stdout)
+  with tarfile.open(fileobj=reader,mode='r|gz')as archive:
+   for member in archive:
+    require(member.isfile(),'Raw archive contains unexpected nonregular member')
+    require(index is None,'Raw index must be the terminal member')
+    require(0<=member.size<=2175759075,'Member size exceeds actual raw closure')
+    if member.name=='FILE_INDEX.json':
+     require(member.size<=16*1024*1024,'Original index exceeds bounded retention')
+     index_raw=archive.extractfile(member).read()
+     require(len(index_raw)==member.size and sha(index_raw)==INDEX_DIGEST,'Original index digest differs')
+     index=json.loads(index_raw)
+     with (ROOT/'FILE_INDEX.json').open('xb')as f:f.write(index_raw)
+     continue
+    pure=PurePosixPath(member.name)
+    require(pure.parts[0]=='files' and '..' not in pure.parts and '\\' not in member.name and str(pure)==member.name,'Unsafe raw member path')
+    require(len(rows)<6979,'Extra raw member')
+    original='/'+str(pure.relative_to('files'))
+    require(not rows or PurePosixPath(rows[-1]['original_path'])<PurePosixPath(original),'Raw members duplicate or unordered')
+    relative=member.name[len(ANCHOR):]if member.name.startswith(ANCHOR)else None
+    keep=relative in selected_names or (relative is not None and relative.startswith(CAPTURE))
+    if keep:
+     require(member.size<=8*1024*1024 and retained+member.size<=RETAIN_LIMIT,'Selected causal text exceeds scoped bound')
+     suffix=Path(relative).suffix.lower()
+     require(suffix in {'.json','.log','.ips','.crash'},'Nontext causal payload refused')
+     destination=ROOT/'members'/relative;destination.parent.mkdir(parents=True,exist_ok=True)
+     output=destination.open('xb')
+    else:output=None
+    digest=hashlib.sha256();count=0
+    source=archive.extractfile(member)
+    try:
+     while True:
+      chunk=source.read(512*1024)
+      if not chunk:break
+      count+=len(chunk);digest.update(chunk)
+      if output:output.write(chunk)
+    finally:
+     source.close()
+     if output:output.close()
+    require(count==member.size,'Incomplete original member')
+    row={'original_path':original,'member':member.name,'bytes':count,'sha256':digest.hexdigest()}
+    rows.append(row);uncompressed+=count
+    require(uncompressed<=2175759075,'Uncompressed closure exceeds original bound')
+    if keep:
+     selected[relative]=row;retained+=count
+    if time.time()-last_progress>=20:
+     progress={'status':'STREAMING_UNQUALIFIED_UNTIL_FINAL_DIGEST_AND_INDEX','members_read':len(rows),'uncompressed_bytes_hashed':uncompressed,'compressed_bytes_read':reader.count,'retained_text_bytes':retained,'last_member':member.name}
+     (ROOT/'PROGRESS.json').write_text(json.dumps(progress,indent=2)+'\n',encoding='utf-8')
+     print(json.dumps(progress),flush=True);last_progress=time.time()
+  while reader.read(512*1024):pass
+  compressed_count=reader.count;compressed_digest=reader.digest.hexdigest()
+ returncode=p.wait(timeout=30);stderr.close()
+ require(returncode==0 and compressed_count==TOTAL and compressed_digest==DIGEST,'Complete original compressed asset did not verify')
+ require(index is not None and index['schema']=='otzaria.private-original-sdk-file-closure/1' and index['source_sha']==SOURCE and index['run_id']==RUN and index['scope']=='ACTUAL_ORIGINAL_DEBUG_SDK_OUTPUTS_WITH_SEPARATE_QUALIFICATION','Index identity or scope differs')
+ require(index['files']==rows and len(rows)==6979 and uncompressed==2175759075,'Complete original file closure differs')
+ require(required<=selected.keys(),'Requested causal members are missing')
+ launch_path=ROOT/'members'/'build/hosted-sdk-evidence/consumer-en-launch.command.json'
+ launch_raw=launch_path.read_bytes()
+ require(sha(launch_raw)=='f3ac0ca1f2eadfd736942365648cead80d0cf8a4d4aac731a7b2524a42ffd4c2','Launch command differs from independent public observation')
+ launch=json.loads(launch_raw)
+ request=json.loads((ROOT/'members'/CAPTURE/'REQUEST.json').read_bytes())
+ observation=json.loads((ROOT/'members'/CAPTURE/'OBSERVATION.json').read_bytes())
+ require(request['producer']==observation['producer']=={'source_sha':SOURCE,'run_id':RUN,'run_attempt':'1'},'Causal producer identity differs')
+ require(request['launch_argv']==launch['command'] and observation['actual_launch_command']=={'bytes':len(launch_raw),'sha256':sha(launch_raw)},'Launch command linkage differs')
+ for name,meta in observation['streams'].items():
+  if meta['status']=='OBSERVED_STABLE_AT_READ':
+   rel='build/hosted-sdk-evidence/'+meta['path'];row=selected[rel]
+   require(row['bytes']==meta['bytes'] and row['sha256']==meta['sha256'],'Original captured stream digest differs')
+ for stream in ['stdout','stderr']:
+  rel='build/hosted-sdk-evidence/consumer-en-launch.'+stream+'.log'
+  require(selected[rel]['sha256']==launch[stream+'_sha256'],'Independent original launch output digest differs')
+ result={'schema':'otzaria.complete-read-original-causal-evidence/1','status':'COMPLETE_ORIGINAL_ARCHIVE_AND_INDEX_VERIFIED_CAUSAL_TEXT_RETAINED',
+  'source_sha':SOURCE,'run_id':RUN,'source_asset_id':ASSET,'source_asset_name':asset['name'],
+  'compressed_bytes':compressed_count,'compressed_sha256':compressed_digest,'index_sha256':INDEX_DIGEST,
+  'member_count':len(rows),'uncompressed_bytes_hashed':uncompressed,'retained_causal_text_bytes':retained,'retained_members':selected,
+  'range_response':response,'headers_sha256':sha(header),'reused_prefix_bytes':PREFIX_BYTES,'new_network_bytes':TOTAL-PREFIX_BYTES,
+  'whole_archive_verified':True,'whole_index_verified':True,'native_payload_retained':False,'original_failure_preserved':True,
+  'launch':launch,'failure_capture':observation,
+  'sdk_acceptance':False,'native_executions':0,'workflow_dispatches':0,'producer_source_edits':0,
+  'disk_free_before':free,'disk_free_after':shutil.disk_usage(OUT).free,'started_unix':started,'finished_unix':time.time()}
+ write_new(ROOT/'RESULT.json',result)
+ print(json.dumps({'status':result['status'],'result_path':str(ROOT/'RESULT.json'),'result_sha256':sha((ROOT/'RESULT.json').read_bytes()),'retained_text_bytes':retained,'members':len(selected),'launch':launch,'failure_capture':observation}),flush=True)
+except BaseException as error:
+ if p is not None and p.poll() is None:p.kill()
+ if p is not None:
+  try:p.wait(timeout=10)
+  except subprocess.TimeoutExpired:pass
+ failure={'status':'READ_FAILED_PARTIAL_EVIDENCE_UNQUALIFIED','error_type':type(error).__name__,'error':str(error),'members_observed':len(rows),'retained_text_bytes':retained,'source_asset_id':ASSET,'run_id':RUN,'no_automatic_retry':True,'original_failure_preserved':True}
+ write_new(ROOT/'READ_FAILURE.json',failure);print(json.dumps(failure),flush=True)
+ raise
+finally:
+ if timer is not None:timer.cancel()
+ if p is not None and p.stdout is not None:p.stdout.close()

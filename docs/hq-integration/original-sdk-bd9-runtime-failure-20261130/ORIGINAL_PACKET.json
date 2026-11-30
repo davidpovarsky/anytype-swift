@@ -1,0 +1,208 @@
+{
+  "archive_format": "zip",
+  "archive_root": ".",
+  "artifact_kind": "private-release-asset",
+  "configuration": "Debug-Anytype",
+  "draft": true,
+  "editor_ui_accepted": false,
+  "full_sdk_accepted": false,
+  "head_branch": "codex/otzaria-wave1-sdk-shared-deps-20261129",
+  "inputs": {
+    "framework_archive": {
+      "digest": "sha256:c3178c3ad3bfb53dc6518679abcd8f97d4d85671216402fa2eb471465c015df6",
+      "id": 810740534,
+      "name": "original-sdk-debug-46335203733-bd9f405238e4-framework.zip",
+      "size": 492413461,
+      "state": "uploaded"
+    },
+    "framework_distribution": {
+      "digest": "sha256:c278c7dddf5a627d2b1e828d683f3cead493eae9baba768749027b4d263dece8",
+      "id": 810741226,
+      "name": "original-sdk-debug-46335203733-bd9f405238e4-framework_distribution.json",
+      "size": 1595863,
+      "state": "uploaded"
+    },
+    "hanlin_source": {
+      "digest": "sha256:1f997b1fe7fae6715e80f752656d63f314cd2c9f3c3abfa67cdc85af07ecdc5c",
+      "id": 810741323,
+      "name": "original-sdk-debug-46335203733-bd9f405238e4-hanlin_source.json",
+      "size": 843237,
+      "state": "uploaded"
+    },
+    "original_source": {
+      "digest": "sha256:a8ce188fa95d036bc0543b93b065eb64158f49601be63c90091a5df2df6a5292",
+      "id": 810741275,
+      "name": "original-sdk-debug-46335203733-bd9f405238e4-original_source.json",
+      "size": 16036,
+      "state": "uploaded"
+    },
+    "public_host_contract": {
+      "digest": "sha256:e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+      "id": 810741583,
+      "name": "original-sdk-debug-46335203733-bd9f405238e4-public_host_contract.json",
+      "size": 36363,
+      "state": "uploaded"
+    },
+    "source_after": {
+      "digest": "sha256:905af24b143580b51295f0d9573947b77c62f89f2e20602ac3a35d80a2cc063b",
+      "id": 810741495,
+      "name": "original-sdk-debug-46335203733-bd9f405238e4-source_after.json",
+      "size": 367570,
+      "state": "uploaded"
+    },
+    "source_before": {
+      "digest": "sha256:905af24b143580b51295f0d9573947b77c62f89f2e20602ac3a35d80a2cc063b",
+      "id": 810741404,
+      "name": "original-sdk-debug-46335203733-bd9f405238e4-source_before.json",
+      "size": 367570,
+      "state": "uploaded"
+    }
+  },
+  "job": {
+    "check_run_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/check-runs/141573865743",
+    "completed_at": null,
+    "conclusion": null,
+    "created_at": "2026-11-30T01:29:40Z",
+    "head_branch": "codex/otzaria-wave1-sdk-shared-deps-20261129",
+    "head_sha": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+    "html_url": "https://github.com/davidpovarsky/anytype-swift/actions/runs/46335203733/job/141573865743",
+    "id": 141573865743,
+    "labels": [
+      "xcode-27"
+    ],
+    "name": "original-editor-framework",
+    "node_id": "CR_kwDOTOG_cc8AAAAg9nXBDw",
+    "run_attempt": 1,
+    "run_id": 46335203733,
+    "run_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/runs/46335203733",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000027730,
+    "runner_name": "GitHub Actions 1000027730",
+    "started_at": "2026-11-30T01:35:04Z",
+    "status": "in_progress",
+    "steps": [
+      {
+        "completed_at": "2026-11-30T01:35:08Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-11-30T01:35:05Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T01:35:53Z",
+        "conclusion": "success",
+        "name": "Checkout exact SDK source beside the original native owner",
+        "number": 2,
+        "started_at": "2026-11-30T01:35:08Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T01:36:07Z",
+        "conclusion": "success",
+        "name": "Verify actual original Apple toolchain",
+        "number": 3,
+        "started_at": "2026-11-30T01:35:53Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T01:36:33Z",
+        "conclusion": "success",
+        "name": "Install the native producer's exact Go release",
+        "number": 4,
+        "started_at": "2026-11-30T01:36:07Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T01:36:34Z",
+        "conclusion": "success",
+        "name": "Use the native producer's supported Python",
+        "number": 5,
+        "started_at": "2026-11-30T01:36:33Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T01:36:36Z",
+        "conclusion": "success",
+        "name": "Verify current and historical ownership controls",
+        "number": 6,
+        "started_at": "2026-11-30T01:36:34Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": null,
+        "conclusion": null,
+        "name": "Restore qualified native input and execute the full original SDK",
+        "number": 7,
+        "started_at": "2026-11-30T01:36:36Z",
+        "status": "in_progress"
+      },
+      {
+        "completed_at": null,
+        "conclusion": null,
+        "name": "Capture bounded original Debug diagnostics after completion or cancellation",
+        "number": 8,
+        "started_at": null,
+        "status": "pending"
+      },
+      {
+        "completed_at": null,
+        "conclusion": null,
+        "name": "Retain original Debug diagnostic observations",
+        "number": 9,
+        "started_at": null,
+        "status": "pending"
+      },
+      {
+        "completed_at": null,
+        "conclusion": null,
+        "name": "Post Use the native producer's supported Python",
+        "number": 16,
+        "started_at": null,
+        "status": "pending"
+      },
+      {
+        "completed_at": null,
+        "conclusion": null,
+        "name": "Post Install the native producer's exact Go release",
+        "number": 17,
+        "started_at": null,
+        "status": "pending"
+      },
+      {
+        "completed_at": null,
+        "conclusion": null,
+        "name": "Post Checkout exact SDK source beside the original native owner",
+        "number": 18,
+        "started_at": null,
+        "status": "pending"
+      }
+    ],
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/jobs/141573865743",
+    "workflow_name": "Otzaria current original SDK"
+  },
+  "job_name": "original-editor-framework",
+  "native_run_id": "46259857756",
+  "native_source_sha": "04e0ab2c916542597a40f3a84669cee7fc44d529",
+  "platform": "iphonesimulator",
+  "producer_kind": "github-actions",
+  "raw_output_retention": {
+    "digest": "sha256:d405fa555f061b33b69597c666203b2bd12803ddb2bf4dace3cd072b6aeb22ff",
+    "id": 810746021,
+    "name": "original-sdk-debug-46335203733-bd9f405238e4-RETENTION.json",
+    "size": 747,
+    "state": "uploaded"
+  },
+  "release_device_accepted": false,
+  "release_id": 462283820,
+  "repository": "davidpovarsky/anytype-swift",
+  "run_attempt": 1,
+  "run_id": 46335203733,
+  "schema": "otzaria.private-qualified-original-sdk/1",
+  "scope": "DEBUG_SIMULATOR_ORIGINAL_FRAMEWORK_PREREQUISITES_ONLY",
+  "source_sha": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+  "source_tree": "e4fbbb1136db3ad0576088124f67cf619bc7ff20",
+  "status": "FAIL",
+  "workflow_path": ".github/workflows/otzaria-current-original-sdk.yml"
+}

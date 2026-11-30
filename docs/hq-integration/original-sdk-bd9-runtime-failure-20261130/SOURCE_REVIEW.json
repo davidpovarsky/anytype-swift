@@ -1,0 +1,163 @@
+{
+  "acceptance": {
+    "original_sdk_failure_preserved": true,
+    "ownership_qualified": false,
+    "reader_failure_preserved": true,
+    "release_accepted": false,
+    "runtime_pass": false,
+    "sdk_accepted": false
+  },
+  "actions": {
+    "archive_reads": 0,
+    "native_commands": 0,
+    "network_calls": 0,
+    "producer_source_changes": 0,
+    "reader_invocations": 0,
+    "retained_small_text_hashing": true,
+    "tests": 0,
+    "workflow_dispatches": 0
+  },
+  "control_flow_assessment": {
+    "assertions_before_recorded_failure": [
+      "HTTP exact remaining range and original private asset binding",
+      "Complete compressed count881048939 and SHA2562053facca788f94114375e94a2ea5c56982150e0be10eb97b562b65f78a393b6",
+      "Terminal original FILE_INDEX digest573d9acea4e13295838eda8c951ac9f02ed5bbb1cf86d3325f7b82bb19c73346 and exact source/run/scope",
+      "Exact index.files == actual6979 ordered member rows and2175759075 uncompressed bytes",
+      "All required causal member paths present",
+      "Actual launch command digest and producer/request/observation linkage"
+    ],
+    "later_failure": "OBSERVED_STABLE_AT_READ snapshot metadata was compared to later archived file bytes; application stdout differs0 to92B",
+    "method": "Read unchanged Python source and authenticated retained traceback; no reader invocation or archive read",
+    "reader_completion_status_promoted": false,
+    "remainder_after_line152_not_claimed_executed": true
+  },
+  "independently_hashed_retained_text": {
+    "bytes": 8828,
+    "files": 13,
+    "members": [
+      {
+        "bytes": 519,
+        "path": "build/hosted-sdk-evidence/boot-owned-simulator.command.json",
+        "sha256": "184908ab4a3049430497e09d380ab8348f1cb30a6942da06962b2c096ecebe52"
+      },
+      {
+        "bytes": 536,
+        "path": "build/hosted-sdk-evidence/boot-status.command.json",
+        "sha256": "d1af0f8d3946f00a68f350ea510d6a6590a57114211c39d9beb59d98e2299b8b"
+      },
+      {
+        "bytes": 784,
+        "path": "build/hosted-sdk-evidence/consumer-en-failure-capture.command.json",
+        "sha256": "ed3530327c5b4e496d907170ca1f8e649e9f6a614fa21b7d7297b3dd02eff81f"
+      },
+      {
+        "bytes": 0,
+        "path": "build/hosted-sdk-evidence/consumer-en-failure-capture.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 108,
+        "path": "build/hosted-sdk-evidence/consumer-en-failure-capture.stdout.log",
+        "sha256": "d93d516cda7147c469b554b3e34d99f6bc739cbf51fbce655600356035ae109c"
+      },
+      {
+        "bytes": 1064,
+        "path": "build/hosted-sdk-evidence/consumer-en-launch.command.json",
+        "sha256": "f3ac0ca1f2eadfd736942365648cead80d0cf8a4d4aac731a7b2524a42ffd4c2"
+      },
+      {
+        "bytes": 0,
+        "path": "build/hosted-sdk-evidence/consumer-en-launch.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "build/hosted-sdk-evidence/consumer-en-launch.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/application.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 92,
+        "path": "build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/application.stdout.log",
+        "sha256": "100b05365eeb06b91d38896a41634adba252ff72445bf9ab2b68ce7b6bd82e05"
+      },
+      {
+        "bytes": 2400,
+        "path": "build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/OBSERVATION.json",
+        "sha256": "73b554ebdf7b04afc06164998d9eae31c967e548e1f7bbea1991b6def867c906"
+      },
+      {
+        "bytes": 2635,
+        "path": "build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/REQUEST.json",
+        "sha256": "7d7fa4a531fafcb5429475a6ed303cc33895dd3fd672d577d2d7dc0ea4f28dd5"
+      },
+      {
+        "bytes": 690,
+        "path": "build/hosted-sdk-evidence/install-external-consumer.command.json",
+        "sha256": "2fc961904e424fa8d308de358bdf93d7050c1225fc880f7993e70c16eccbafd2"
+      }
+    ]
+  },
+  "inference_limits": [
+    "The banner is a native library build stamp, not a process-launch timestamp.",
+    "Snapshot0B versus archived92B proves different observed file contents at those two observations; it supplies no exact write time or distinction between buffering and delayed execution.",
+    "No nonce-bound English/Hebrew runtime success is established.",
+    "Zero reports in one bounded capture is not proof of no crash or no delayed report.",
+    "The source comparison includes10 changed CI/control paths and a new pre-SDK focused-control step; not all prelaunch execution was unchanged.",
+    "Equal product/source objects do not prove equal binaries, host conditions, launch timing or the timeout cause.",
+    "This is a review of the retained authenticated source-comparison packet, not a fresh GitHub/Git-object read."
+  ],
+  "observations": {
+    "archive_application_stdout_bytes": 92,
+    "archive_application_stdout_sha256": "100b05365eeb06b91d38896a41634adba252ff72445bf9ab2b68ce7b6bd82e05",
+    "archive_other_three_streams_empty": true,
+    "launch_finished_at": "2026-11-30T02:08:34.346375+00:00",
+    "launch_returncode": -15,
+    "launch_started_at": "2026-11-30T02:08:04.189114+00:00",
+    "launch_timed_out": true,
+    "launch_timeout_seconds": 30,
+    "native_build_banner_revision": "04e0ab2c916542597a40f3a84669cee7fc44d529",
+    "snapshot_all_four_streams_empty": true,
+    "snapshot_attributable_crash_reports": 0,
+    "snapshot_window_ended_unix": 1796004514.702898
+  },
+  "reader": {
+    "actual_exit_code": 1,
+    "actual_job_id": "job_ed91644d1daf",
+    "bytes": 12207,
+    "failure_line": 152,
+    "original_error": "Original captured stream digest differs",
+    "original_failure_rewritten": false,
+    "original_status": "READ_FAILED_PARTIAL_EVIDENCE_UNQUALIFIED",
+    "path": "read_full_causal_archive_v1.py",
+    "sha256": "25b7aa0337c676452cc4df2a61b0d6eee0b764af38c87075b63a1d12115ebce8"
+  },
+  "reviewed_at": "2026-11-30T02:50:46.228069+00:00",
+  "reviewed_packets": {
+    "A0E_BD9_SOURCE_COMPARISON.json": {
+      "bytes": 17611,
+      "sha256": "1ce7af4c0e3173f4981f5351b19f457327106da6c99ba97fcdf069336a46dadb"
+    },
+    "PRELAUNCH_SOURCE_SCOPE.json": {
+      "bytes": 4544,
+      "sha256": "1556b824bace53bdb253e620eeb85eb81f98e7bdd90ad2985f0af03bde3622ca"
+    },
+    "TEMPORAL_ASSESSMENT.json": {
+      "bytes": 9455,
+      "sha256": "5293702101c2494e3c9b439822aad45080f0cf91d763c51d9a83cdf499827db8"
+    },
+    "causal-evidence/ORIGINAL_READBACK.json": {
+      "bytes": 6254,
+      "sha256": "b05786d05880b7f8ca1790c22789895c17d0e0f53427227661a7bd36ce137972"
+    }
+  },
+  "reviewer": "root/wave3_ui",
+  "run_id": "46335203733",
+  "schema": "otzaria.independent-retained-causal-review/1",
+  "source_sha": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+  "status": "CLEAR_NARROW_TEMPORAL_ASSESSMENT_ORIGINAL_FAILURES_PRESERVED"
+}
