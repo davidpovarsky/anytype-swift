@@ -1,0 +1,123 @@
+{
+  "schema": "pinkha-n-journal838-installer-bytecode-prefix-peer-v1",
+  "status": "SOURCE_CLEAR_EXACT_PREFIX_TEMPLATE_PIN_AND_COMPOSITION_DELTA",
+  "reviewer": "N /root/network_files",
+  "scope": "Only Root's new import-bytecode boundary and its exact dependent source pins/maps; reuse the complete54913 inventory/original-binding/final-qualifier peer without repeating its review or any suite.",
+  "priorPeer": {
+    "gitBlob": "54913cb3b6db3b440c9297696dd75c41527a0b84",
+    "bytes": 32451,
+    "sha256": "cb31bfec7a27e09f335f2f0fb27e32c9ad3bea266d8e9dedbb6b04bf4e4fab87"
+  },
+  "preserved": {
+    "installer": {
+      "gitBlob": "7197b8849014daf564a0825c64a7c84f356e606a",
+      "bytes": 34392,
+      "sha256": "608697c63acc53e6b163b9a20de38200d09b234c4336a2c36f98727bfc9569fa"
+    },
+    "continuation": {
+      "gitBlob": "86fbdd6decd5ad4092bf3f487cc7c06f86ab5d09",
+      "bytes": 70697,
+      "sha256": "09245f6ef764f894b74a5af6fd35a4bbb7ae54fd3c31c145e27b6469cfff2d2b"
+    },
+    "composition": {
+      "gitBlob": "d4b902f30c668c27550629590e4df73ec2ba2baf",
+      "bytes": 37896,
+      "sha256": "20502d2275c0ef79a59f372336283aa51b538e3b0d0557faaa9a4387bdb4a344"
+    },
+    "contract": {
+      "gitBlob": "b0777c3bb019dd396474af7101d87aa45024bb57",
+      "bytes": 25526,
+      "sha256": "5710634d96b9ba24570f39b110a0793d12015d163ac488b9bc8700f3af9cbaf7"
+    }
+  },
+  "current": {
+    "installer": {
+      "gitBlob": "11960a770833d0eeb201c23129acfc4a1e5c43fd",
+      "bytes": 34423,
+      "sha256": "d9588ecb513ffda2d66285cef17b2835b61c8dcfac5d4983d625de06bc9ae4f2"
+    },
+    "continuation": {
+      "gitBlob": "f03f71217662e70b0f75c2670b3b4194d73f1bb1",
+      "bytes": 70697,
+      "sha256": "838f66c3128846f8e82b1da55cf681194bc3689d26bd8ec696bbd94b561d5987"
+    },
+    "inverse": {
+      "gitBlob": "d2f7cbaedd3e6861704b1f2081f860acd3378ea0",
+      "bytes": 3714,
+      "sha256": "792df3fe4ee7b51e199a9e62ad5d513ce1bce91486112e046d9792ac737e4f92"
+    },
+    "composition": {
+      "gitBlob": "ea96899c998db8f5ac9fc61718178992871ab86c",
+      "bytes": 39513,
+      "sha256": "1b52f7542ffb9627ed4d40184a1a94b0b97391c3eda0e5a9bb85f82fc51a6686"
+    },
+    "contract": {
+      "gitBlob": "5b85ee517591d48bc4acca9ad8092d24afc7684d",
+      "bytes": 27539,
+      "sha256": "fed6128a0a9419b7667edfd51f3bd882a2d016e684eb8e03c5c87804c43fa0d9"
+    }
+  },
+  "verification": {
+    "checks": [
+      {
+        "subject": "installer",
+        "wholeForwardAndInverseExact": true,
+        "wholeAllDefinitionsAndTailExact": true,
+        "definitionCount": 32
+      },
+      {
+        "subject": "continuation",
+        "wholeForwardAndInverseExact": true,
+        "wholeAllDefinitionsAndTailExact": true,
+        "definitionCount": 30
+      }
+    ],
+    "bound": {
+      "gitBlob": "e0129abd12cce4ebd62b6c46ba7484b33b22c548",
+      "bytes": 809140,
+      "sha256": "d5390cda2252e17561bbee98e79dedd0165f52b33cfdcd9dd6c765576baffb7a"
+    },
+    "remaining": 239436,
+    "completeUpdatedCoverage": true,
+    "staticStreamsAndAccountingUnchanged": true
+  },
+  "manualBoundary": {
+    "firstImport": "sys",
+    "immediatelyFollowingStatement": "sys.dont_write_bytecode = True",
+    "allRemainingOldImportOrderExact": true,
+    "all32InstallerDefinitionAndFollowingBytesExact": true,
+    "all30ContinuationDefinitionAndFollowingBytesExact": true,
+    "onlyContinuationChange": "INSTALLER_TEMPLATE_PIN",
+    "allStaticPayloadAnd17MembersAndNumericPoliciesExact": true,
+    "rootFindingPreserved": {
+      "gitBlob": "1fc60a819726f490cd67162d8707565647e69c1f",
+      "bytes": 4231,
+      "sha256": "6a9caaa2ac659941965d18325f339560f68b21efcc0b7cee567819c9b15850af"
+    },
+    "observedPycWrite": false,
+    "providerStartupOutsideThisSource": true,
+    "noSourceImportedOrExecuted": true
+  },
+  "documentationJoin": {
+    "completeCurrentCoverageHashesVerified": true,
+    "changedContractFields": "Only current source/composition pins, preserved predecessor/finding/peer references, static-bound source projection+remaining allowance, the first-import policy, step3 template locator and pending review labels.",
+    "currentStaticBoundSourceBytes": 809140,
+    "currentRemainingLiteralIncrementBytes": 239436,
+    "currentSourceCeilingBytes": 1048576,
+    "noFutureDynamicFitInvented": true,
+    "noActualSourceOrPrepInodeInvented": true
+  },
+  "findings": {
+    "newFinding": [],
+    "rootFindingResolvedAtDeclaredSourceBoundary": true,
+    "oldSGIDFindingAndBothPredecessorsRemainPreserved": true
+  },
+  "limits": {
+    "noHostActions": true,
+    "noPythonASTOrExecution": true,
+    "noNewOrOldSuiteReplay": true,
+    "noActualInstallation": true,
+    "noRuntimeAdmission": true,
+    "RootWholeLifecycleAndPhysicalAdmissionRemainSeparate": true
+  }
+}
