@@ -275,12 +275,12 @@ def main():
         prepare_hanlin(root, control)
         from hosted_device_export_preflight import run_preflight as device_export_preflight
         result['device_export_preflight'] = device_export_preflight(root, control, run,
-            fixture_sha256='e59360fbfc7aec680c2457f832e6d669e8db624c4e21d2a4f978fad6b5c86610')
+            fixture_sha256='99f625fb398b0dd046fbafa6d9e74f89081a92fdbc81ecd3b4078da0e40fd791')
         result['phase'] = 'ACTUAL_PINNED_PYTHON_DEVICE_EXPORT_PREFLIGHT'
         write(control / 'RESULT.json', result)
         from hosted_python_device_preflight import run_preflight as python_device_export_preflight
         result['python_device_export_preflight'] = python_device_export_preflight(root, control, run,
-            fixture_sha256='a7eeb5f29e88b638530f24ded1681fe5f8a7e21a8861f0a20ad4c79335fcd62b')
+            fixture_sha256='1d157fb343835623bb84a381aa946389cc7b0ca1014923bdd5973d7fc4190585')
         result['phase'] = 'EXACT_NATIVE_DONOR_RESTORE'
         write(control / 'RESULT.json', result)
         native = prepare_native(root, control)

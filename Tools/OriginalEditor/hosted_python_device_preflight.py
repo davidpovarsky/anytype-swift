@@ -9,10 +9,10 @@ from hosted_private_transport import require, sha, write
 
 FIXTURE = 'Tools/OriginalEditor/HostedSDK/apple_python_device_export_fixture.py'
 HELPER = 'Tools/OriginalEditor/hosted_python_device_export.py'
-HELPER_SHA256 = '1f0e55089463dec423c15c0aab88675c66bf1058ea83bfeac8a73e9eeb7c292a'
+HELPER_SHA256 = '2ee65d10bde6a9e30c2dcc60a99605ac4360d583a9e82b9d0f2f3f5429c2b630'
 PROFILE = 'Tools/OriginalEditor/HostedSDK/native-python-device-export.json'
-PROFILE_SHA256 = '523ec47b92cd650d99e589d0c044122c89f418119cb2d56dd6907b7b859a806d'
-PREVIOUS_FIXTURE_SHA256 = 'e59360fbfc7aec680c2457f832e6d669e8db624c4e21d2a4f978fad6b5c86610'
+PROFILE_SHA256 = '9f7147cbb5f6f37581f0ec6b085bb7797319b0688a73ca29f98cb9bb45f900f4'
+PREVIOUS_FIXTURE_SHA256 = '99f625fb398b0dd046fbafa6d9e74f89081a92fdbc81ecd3b4078da0e40fd791'
 
 
 def run_preflight(root, control, execute, *, fixture_sha256):
@@ -34,8 +34,8 @@ def run_preflight(root, control, execute, *, fixture_sha256):
             and prior['run_id'] == os.environ.get('GITHUB_RUN_ID')
             and prior['run_attempt'] == os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
             and prior['fixture_sha256'] == PREVIOUS_FIXTURE_SHA256
-            and prior['helper_sha256'] == '92528e00a439bffaafd1cf0cb3b363100ff849a7cc1401f09750299836e43935'
-            and prior['profile_sha256'] == '79dc18267c91baf59dca76eeec87f2542d96ecb573486dc96e180bf1c911683b'
+            and prior['helper_sha256'] == '34a4c553191c0c0302aa431bb1b30c6503ec6656a5a9f8a399345761a0a8a9a1'
+            and prior['profile_sha256'] == '192fdd22d2027a86860f024fef212a1c952bc49146aeb2b2c532670b4b1213b9'
             and prior['positive_count'] == 2 and prior['expected_refusal_count'] == 15
             and prior['sdk_accepted'] is False,
             'Python preflight requires this same source and run\'s actual two-device fixtures')

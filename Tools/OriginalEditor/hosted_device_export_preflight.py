@@ -20,9 +20,9 @@ from hosted_private_transport import require, sha, write
 
 FIXTURE = 'Tools/OriginalEditor/HostedSDK/apple_device_export_fixture.py'
 HELPER = 'Tools/OriginalEditor/hosted_native_device_export.py'
-HELPER_SHA256 = '92528e00a439bffaafd1cf0cb3b363100ff849a7cc1401f09750299836e43935'
+HELPER_SHA256 = '34a4c553191c0c0302aa431bb1b30c6503ec6656a5a9f8a399345761a0a8a9a1'
 PROFILE = 'Tools/OriginalEditor/HostedSDK/native-device-exports.json'
-PROFILE_SHA256 = '79dc18267c91baf59dca76eeec87f2542d96ecb573486dc96e180bf1c911683b'
+PROFILE_SHA256 = '192fdd22d2027a86860f024fef212a1c952bc49146aeb2b2c532670b4b1213b9'
 RESERVE = 2 * 1024**3
 BUDGET = 128 * 1024**2
 

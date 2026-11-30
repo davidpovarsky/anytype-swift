@@ -18,7 +18,7 @@ from pbx_source import require
 
 HERE = Path(__file__).resolve().parent
 PROFILE = HERE / 'HostedSDK/native-device-exports.json'
-PROFILE_SHA256 = '79dc18267c91baf59dca76eeec87f2542d96ecb573486dc96e180bf1c911683b'
+PROFILE_SHA256 = '192fdd22d2027a86860f024fef212a1c952bc49146aeb2b2c532670b4b1213b9'
 REVISION = '9bcdecfc829d446a773a78b249e894e204b1bcaa'
 NAMES = {'libssh2.framework', 'openssl.framework'}
 SEAL = '_CodeSignature/CodeResources'

@@ -26,11 +26,11 @@ BUDGET = 128 * 1024**2
 NAME = 'Python.framework'
 PASS = 'PASS_ONE_ACTUAL_PYTHON_DEVICE_EXPORT'
 PINS = {
-    'hosted_python_device_export.py': '1f0e55089463dec423c15c0aab88675c66bf1058ea83bfeac8a73e9eeb7c292a',
-    'HostedSDK/native-python-device-export.json': '523ec47b92cd650d99e589d0c044122c89f418119cb2d56dd6907b7b859a806d',
-    'hosted_native_device_export.py': '92528e00a439bffaafd1cf0cb3b363100ff849a7cc1401f09750299836e43935',
+    'hosted_python_device_export.py': '2ee65d10bde6a9e30c2dcc60a99605ac4360d583a9e82b9d0f2f3f5429c2b630',
+    'HostedSDK/native-python-device-export.json': '9f7147cbb5f6f37581f0ec6b085bb7797319b0688a73ca29f98cb9bb45f900f4',
+    'hosted_native_device_export.py': '34a4c553191c0c0302aa431bb1b30c6503ec6656a5a9f8a399345761a0a8a9a1',
     'hosted_native_simulator_signing.py': '64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2',
-    'HostedRelease/release_signing.py': '8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1',
+    'HostedRelease/release_signing.py': 'da2933575783c6e5c620b24aaf0629be5e03e96a9235d77fdc69f559109f55ec',
     'HostedRelease/release_process.py': '26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503',
 }
 

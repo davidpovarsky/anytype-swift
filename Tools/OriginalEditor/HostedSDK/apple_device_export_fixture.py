@@ -36,11 +36,11 @@ OWNED_PATHS = [WORK, OUT] + [Path(value).absolute() for value in args.owned_path
 RESERVE = 2 * 1024**3
 BUDGET = 128 * 1024**2
 PINS = {
-    'hosted_native_device_export.py': '92528e00a439bffaafd1cf0cb3b363100ff849a7cc1401f09750299836e43935',
-    'HostedSDK/native-device-exports.json': '79dc18267c91baf59dca76eeec87f2542d96ecb573486dc96e180bf1c911683b',
+    'hosted_native_device_export.py': '34a4c553191c0c0302aa431bb1b30c6503ec6656a5a9f8a399345761a0a8a9a1',
+    'HostedSDK/native-device-exports.json': '192fdd22d2027a86860f024fef212a1c952bc49146aeb2b2c532670b4b1213b9',
     'hosted_libssh2_bitcode.py': '27048f09af1cb590d808d5afbb8b00219a3f5cf3cab0429f7d2e1233e219fcd0',
     'hosted_native_simulator_signing.py': '64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2',
-    'HostedRelease/release_signing.py': '8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1',
+    'HostedRelease/release_signing.py': 'da2933575783c6e5c620b24aaf0629be5e03e96a9235d77fdc69f559109f55ec',
     'HostedRelease/release_process.py': '26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503',
 }
 
