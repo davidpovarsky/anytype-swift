@@ -1,0 +1,176 @@
+{
+  "schema": "hanlin-original-host-sdk-refresh-handoff-v1",
+  "status": "FROZEN_SOURCE_ONLY_INACTIVE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceBase": {
+    "commit": "48a0f040c6fa9c63c6c81946dee8586da55b3339",
+    "tree": "61b2df3697b4445570d6b6a6b5222be0d71e257f",
+    "soleParent": "19a2914573ae281f2cb41510abd78e4543d63734"
+  },
+  "intendedSourceChange": "Exact direct48 child with four control modifications; no production, fixture, manifest, dependency, owner, monitor, paired-test or exporter source change.",
+  "candidateEntries": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "6e51ef13ae2f6222976fab2fee08fed3b4841f66",
+        "bytes": 154869,
+        "sha256": "8c7087269db64afe129e023f25b1b1d341fc93416a6261b1687ddb1d178c027d"
+      },
+      "after": {
+        "gitBlob": "64b05137e904c70b52528a0e3ab6f165e3b3b3cd",
+        "bytes": 174416,
+        "sha256": "e06d888c578d25ee38bfaf8ced65f0abb3470d924657838ecddfdba91c874eac"
+      }
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "7c7bda8567839277fc553d1101dd69a0470cb6c3",
+        "bytes": 82262,
+        "sha256": "df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4"
+      },
+      "after": {
+        "gitBlob": "39cf3ccc921d6061b9d4308d371eaa02f717c122",
+        "bytes": 96691,
+        "sha256": "e327d9bd63bc8cc95105b7598a2be00892996f331e7679a14c72b117a92b1caa"
+      }
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "11b86828256baec856d35ddaf2c436bdc890980c",
+        "bytes": 83420,
+        "sha256": "01d33b1d396ab2e493636ca3e5af71aa697d9fd66f609b0c9f99e9fdfab70135"
+      },
+      "after": {
+        "gitBlob": "17eda469bab85075d3376c47156c3046e7e1efd8",
+        "bytes": 83512,
+        "sha256": "da973fc36c3a89a9651f1e17e869bf5c5dd30c729a7415157db64ffa473cc30d"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "f3cd30e1b824f2e66e5a8b4dfab4d1b27f5bf30c",
+        "bytes": 1513831,
+        "sha256": "e7801b1eb1494ded3350e3f8c6bce899eccf2479efb17a0d067eed0ae663dc67"
+      },
+      "after": {
+        "gitBlob": "e8131b597481f56dc455e1a089b1d746c3586243",
+        "bytes": 1528805,
+        "sha256": "2c34d37ffa40d164e47fa1f355d7fad42ce77d28fd4f2a7a1b232e70abf70a20"
+      }
+    }
+  ],
+  "index": {
+    "gitBlob": "c78efa30e04f6139bf8ad3bb18059350946c5878",
+    "bytes": 8834,
+    "sha256": "da5abddec59ef120373407fcf3a25096fadbbdf7cfcf8affbd31bd6d2713ae65"
+  },
+  "inverse": {
+    "gitBlob": "cf85406717f54df45a94ee5bb99daf8137563186",
+    "bytes": 174377,
+    "sha256": "16f1d399e2d9d907b7052c37fd3a5e24e0f3f974d85184eb730a06f035686c0c"
+  },
+  "qualification": {
+    "gitBlob": "f457db12e0a30f9cc5377a0f67d1024f1ac1c703",
+    "bytes": 8087,
+    "sha256": "890b98840a8a162f6212146877f4565cef89d86df1cd2a28a0704c2b04d3f779"
+  },
+  "declarations": {
+    "gitBlob": "39ccbdd67707d6e710af9dbf3eebd1e931aa3e48",
+    "bytes": 20182,
+    "sha256": "40a57c78f2593b38f64eea1de91d0e77dea11718b43f459a9f3d9a222e1c5411"
+  },
+  "budget": {
+    "gitBlob": "1cd1b6ca48c0507aa8671c747640bcabb6e2c5d7",
+    "bytes": 1482,
+    "sha256": "2823173722424dcd83c6b41e1f03149aae7f12be9a1edb22d6fdb9094dbafbec"
+  },
+  "processScope": {
+    "gitBlob": "eeb435cb7d3c23d7f087d958e5c45cef63fce9f7",
+    "bytes": 5672,
+    "sha256": "196ff561449c725b87a26bf0418e54205cc66ae1178bfc105859d38d051287a2"
+  },
+  "receiverShape": {
+    "gitBlob": "008a970481bc13af41bcb755244ea8672ba13e36",
+    "bytes": 1999,
+    "sha256": "f74fa4e8cf40a5fa0d701ace1b65de2e99fc25ca3b1812cbfb9998c630c291ab"
+  },
+  "wholeProof": {
+    "payloads": 27,
+    "bytes": 4225850,
+    "sourceSplices": 42,
+    "typedJSONOperations": 23,
+    "forward": "PASS",
+    "reverse": "PASS",
+    "AST": "LOCAL_TWO_PYTHON_FILES_PARSE_ONLY",
+    "newTests": "NOT_RUN"
+  },
+  "originalFailure": {
+    "runID": "46432367634",
+    "runAttempt": 2,
+    "jobID": 141926850489,
+    "status": "FAIL",
+    "directCommands": 40,
+    "first39ExitCode": 0,
+    "failedCommand": "Original current native install rejected stale MiniApp SDK404 source fingerprint.",
+    "currentTests": 0,
+    "product": null,
+    "custodyHandoff": "1ec51d4842ef286995df31ddaebd889f76cdc741",
+    "custodyIndex": "e2bd835171a8325cd820df00133c31a1005074b9",
+    "whole72BodyBundle": "e05e1fcc595d73fcdf22083553171259be271855"
+  },
+  "executionProposal": {
+    "sequence": [
+      "Original fixed compiler/runtime and exact full source lineage/census admission.",
+      "Original19 unchanged native/support inputs through two selective original installer commands; all15 native frameworks physically present.",
+      "Retain exact original ExpoUI and ExpoAsset producer receipts from installed files joined to whole immutable archives, unique ZIP members/CRC/mode; no extra downloads or owner calls.",
+      "Execute unchanged original stage-sdk + lifecycle7 + relocatedCLI1 + Host191 + packed Jitless through one 3600-second owned Host command.",
+      "Original complete20 export/verify/publish; require every nineteen non-NodeHost archive whole byte/record unchanged; full original installation/source/signature guards.",
+      "Admit genuine fresh Host404 SDK/current151-source provenance; preserve original four generated documentation before/after/packed bytes.",
+      "Reauthenticate unchanged original foreground53, unmodified-five384 sources/six pins/runtime, lineage1 and four admission results; no behavioral replay.",
+      "Run the unchanged original full Xcode resolver, paired3 and genuine companion export if real Mini build succeeds; preserve later aggregate failure."
+    ],
+    "restoreCallEquation": "55 + 1 - 2 + 2 + 1 + 3 = 60",
+    "limits": {
+      "restoreCalls": 60,
+      "totalCalls": 72,
+      "originalPerOwnerCalls": 80,
+      "hostSeconds": 3600,
+      "activeSeconds": 12480,
+      "jobMinutes": 210,
+      "cumulativePerObservedCommand": 2048,
+      "liveOrUnresolvedPerObservedCommand": 512
+    },
+    "newReceiptBytes": 2686,
+    "ABICompatibility": "NOT_RUN",
+    "currentHost": "NOT_RUN",
+    "currentCompanion": "NOT_RUN"
+  },
+  "processRisk": "Each Host/resolver/whole-paired owned command has its existing independent monitor lifetime, with no reset within a command. Original19a paired retained1917 of2048 before failure, leaving131 before later AI/UI; fresh Host has no historical descendant census. Neither success nor adequacy is inferred.",
+  "sourceAndAcceptanceBoundaries": [
+    "All prior failed aggregates and whole original Host/archive metadata stay literal.",
+    "The two Swift validator relocations invalidate the old404 SDK fingerprint, so original Host199 must genuinely execute; no generic equality exception.",
+    "Nineteen unchanged native archives do not establish Swift consumer ABI. Producer Xcode remains UNKNOWN until the two original receipts are read.",
+    "The companion-specific refreshed Node Host/catalog cannot be adopted as Application9e without its own exact source validation.",
+    "Receiver profiles remain inactive and require explicit successor pins and actual product receipts."
+  ],
+  "activation": {
+    "ready": false,
+    "allowedRootFinalDataChange": "Only ready:false to true after independent review; Root owns source commit/ref/one dispatch.",
+    "sourceOrRuntimeActivatedHere": false
+  },
+  "externalPeer": {
+    "agent": "apple_release",
+    "scope": "Two-receipt retention function only",
+    "status": "PASS_SOURCE_ONLY",
+    "functionBytes": 4236,
+    "functionSHA256": "0255cd512f19fe66c663553447da96e9896715c6f013578be751533aaa15be68"
+  },
+  "localRoot": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host_refresh1"
+}

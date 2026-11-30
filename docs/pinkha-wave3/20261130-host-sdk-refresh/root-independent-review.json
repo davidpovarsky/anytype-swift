@@ -1,0 +1,183 @@
+{
+  "status": "PASS_ROOT_INDEPENDENT_SOURCE_ONLY",
+  "base": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "48a0f040c6fa9c63c6c81946dee8586da55b3339",
+    "tree": "61b2df3697b4445570d6b6a6b5222be0d71e257f"
+  },
+  "exactSourcePairs": [
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "mode": "100644",
+      "localName": "controller.py",
+      "before": {
+        "bytes": 154869,
+        "sha256": "8c7087269db64afe129e023f25b1b1d341fc93416a6261b1687ddb1d178c027d",
+        "gitBlob": "6e51ef13ae2f6222976fab2fee08fed3b4841f66"
+      },
+      "after": {
+        "bytes": 174416,
+        "sha256": "e06d888c578d25ee38bfaf8ced65f0abb3470d924657838ecddfdba91c874eac",
+        "gitBlob": "64b05137e904c70b52528a0e3ab6f165e3b3b3cd"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "mode": "100644",
+      "localName": "helper.py",
+      "before": {
+        "bytes": 82262,
+        "sha256": "df2ae62b71e62c0f9258ec8af664f75a247eae89cb5432d921199ae58bee16b4",
+        "gitBlob": "7c7bda8567839277fc553d1101dd69a0470cb6c3"
+      },
+      "after": {
+        "bytes": 96691,
+        "sha256": "e327d9bd63bc8cc95105b7598a2be00892996f331e7679a14c72b117a92b1caa",
+        "gitBlob": "39cf3ccc921d6061b9d4308d371eaa02f717c122"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "localName": "workflow.yml",
+      "before": {
+        "bytes": 83420,
+        "sha256": "01d33b1d396ab2e493636ca3e5af71aa697d9fd66f609b0c9f99e9fdfab70135",
+        "gitBlob": "11b86828256baec856d35ddaf2c436bdc890980c"
+      },
+      "after": {
+        "bytes": 83512,
+        "sha256": "da973fc36c3a89a9651f1e17e869bf5c5dd30c729a7415157db64ffa473cc30d",
+        "gitBlob": "17eda469bab85075d3376c47156c3046e7e1efd8"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition_inputs.json",
+      "mode": "100644",
+      "localName": "spec.json",
+      "before": {
+        "bytes": 1513831,
+        "sha256": "e7801b1eb1494ded3350e3f8c6bce899eccf2479efb17a0d067eed0ae663dc67",
+        "gitBlob": "f3cd30e1b824f2e66e5a8b4dfab4d1b27f5bf30c"
+      },
+      "after": {
+        "bytes": 1528805,
+        "sha256": "2c34d37ffa40d164e47fa1f355d7fad42ce77d28fd4f2a7a1b232e70abf70a20",
+        "gitBlob": "e8131b597481f56dc455e1a089b1d746c3586243"
+      },
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    }
+  ],
+  "sourceOperations": 42,
+  "typedJSONOperations": 23,
+  "wholeForwardAndInverse": "PASS",
+  "declarations": {
+    "controller.py": {
+      "old": 34,
+      "unchanged": [
+        "require",
+        "original_route",
+        "metadata",
+        "file_identity",
+        "fixed_sources",
+        "current_inputs",
+        "runtime_input_binding",
+        "prepare_current_runtime",
+        "donor_assets",
+        "preserve_generated_support",
+        "scoped_original",
+        "ProducerOwner",
+        "copy_original_file",
+        "prepare_donor_assets",
+        "fresh_current_host",
+        "reuse_packaging_regressions",
+        "reuse_host_guard_regressions",
+        "copy_sdk_comparison_originals",
+        "reuse_current_host",
+        "foreground",
+        "publish_current_native",
+        "generate_current_fixtures",
+        "prepare",
+        "lifetime_results",
+        "lifetime",
+        "observed_owner",
+        "run_observed",
+        "reuse_lifetime",
+        "resolve_dependencies"
+      ],
+      "changed": [
+        "load_inputs",
+        "head_scope",
+        "restore_preparation",
+        "paired",
+        "main"
+      ],
+      "added": [
+        "refresh_host_support",
+        "retain_native_compiler_receipts"
+      ]
+    },
+    "helper.py": {
+      "old": 39,
+      "unchanged": [
+        "require",
+        "live",
+        "physical",
+        "stable",
+        "whole",
+        "system_compiler_metadata",
+        "require_system_compiler_metadata",
+        "system_compiler_identity",
+        "exact_merged_swift_version",
+        "checked",
+        "ref",
+        "create",
+        "dump",
+        "origin_root",
+        "original_path",
+        "original_json",
+        "extract",
+        "closed",
+        "join_prepared_source",
+        "shared_assistant_correction",
+        "shared_assistant_source_selection",
+        "join_shared_assistant_preparation_source",
+        "join_current_preparation_source",
+        "fixture_source_selection",
+        "join_fixture_preparation_source",
+        "join_family_preparation_source",
+        "four_regression_admission",
+        "retained_original",
+        "lineage_regression_admission",
+        "verify_originals",
+        "foreground_admission",
+        "load_module",
+        "host_admission",
+        "main"
+      ],
+      "changed": [
+        "configuration",
+        "compare_census",
+        "join_companion_preparation_source",
+        "verify",
+        "paired_export_origin"
+      ],
+      "added": [
+        "fresh_host_admission",
+        "host_refresh_policy",
+        "join_host_refresh_preparation_source"
+      ]
+    }
+  },
+  "workflowOtherJobs": "WHOLE_PREFIX_IDENTICAL",
+  "runtime": "NOT_RUN",
+  "candidateImportedOrExecuted": false
+}
+

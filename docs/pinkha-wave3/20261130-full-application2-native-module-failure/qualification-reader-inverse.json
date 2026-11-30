@@ -1,0 +1,14 @@
+{
+  "beforeSHA256": "2fcce680104b202598a0fa0900f97e3bba8e3272b1f0373538a248365e25d2ea",
+  "afterSHA256": "0e6bda319aceaee248a9349fa91945c12eaf0cc6a1430c42b56046d040413985",
+  "operations": [
+    {
+      "before": "    for index, (identity, row) in enumerate(sorted(checkout['checkouts'].items())):\n        assert raw(f'commands/application-after-resolve-{index}-head/original.log').decode().strip() == row['revision']\n        assert raw(f'commands/application-after-resolve-{index}-status/original.log') == b''\n",
+      "after": "    head_commands = [row for row in failure['commands'] if re.fullmatch(r'application-after-resolve-\\d+-head', row['name'])]\n    assert len(head_commands) == 78\n    actual_paths = set()\n    for head_command in head_commands:\n        argv = head_command['argv']\n        assert argv[:7] == ['git', '-c', 'core.fsmonitor=false', '-c', 'core.trustctime=true', '--no-replace-objects', '-C']\n        assert argv[8:] == ['rev-parse', 'HEAD'] and len(argv) == 10\n        path = argv[7]\n        assert path not in actual_paths\n        actual_paths.add(path)\n        matches = [(identity, row) for identity, row in checkout['checkouts'].items() if row['path'] == path]\n        assert len(matches) == 1\n        identity, row = matches[0]\n        name = head_command['name']\n        assert raw('commands/' + name + '/original.log').decode().strip() == row['revision']\n        status_name = name[:-4] + 'status'\n        status = data('commands/' + status_name + '/result.json')\n        assert status['argv'] == argv[:8] + ['status', '--porcelain=v1', '--untracked-files=all']\n        assert raw('commands/' + status_name + '/original.log') == b''\n    assert actual_paths == {row['path'] for row in checkout['checkouts'].values()}\n"
+    }
+  ],
+  "forwardAndInverseWhole": true,
+  "reason": "Use exact actual git -C source operand and original command name; workspace enumeration indexes include the local package and are not a dense remote-only range.",
+  "originalRefusalPreserved": true,
+  "compilerDownloadProductActions": 0
+}
