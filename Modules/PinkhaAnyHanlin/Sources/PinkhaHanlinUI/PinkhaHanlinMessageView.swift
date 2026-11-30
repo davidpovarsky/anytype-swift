@@ -45,7 +45,12 @@ struct PinkhaHanlinMessageView: View {
     }
 
     private var actions: HanlinMessageActions {
-        let copyAction: (() -> Void)? = message.content.isEmpty ? nil : copy
+        let copyAction: (() -> Void)?
+        if message.content.isEmpty {
+            copyAction = nil
+        } else {
+            copyAction = { copy() }
+        }
         let selectAction: (() -> Void)? = message.content.isEmpty ? nil : {
             guard presentation.canAccessMessage(message.id) else { return }
             selectedText = nil

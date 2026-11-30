@@ -1,0 +1,290 @@
+{
+  "schema": "pinkha-current-app-hanlin-copy-first-cause-v1",
+  "status": "SOURCE_DIAGNOSIS_AND_MINIMAL_FIX_READY_NO_BUILD_REPLAY",
+  "originalRun": {
+    "runID": 46346122871,
+    "attempt": 1,
+    "source": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+    "tree": "c3db57eaa47625e9c243806b387f6e2d6e6f1313",
+    "jobID": 141608699867,
+    "conclusion": "failure",
+    "artifactID": 15344658787
+  },
+  "custody": {
+    "archive": {
+      "bytes": 445810384,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-current-app-run-46346122871-20261130-1/app.evidence.original.zip",
+      "sha256": "1f0144f25f9467d4d45d3997bb89e492e48853f60244d786a362faa99a075314"
+    },
+    "expandedBytes": 480545654,
+    "memberCount": 758,
+    "memberIndex": {
+      "bytes": 174646,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-current-app-run-46346122871-20261130-1/app.zip-members.original.json",
+      "sha256": "e2c3e61f36757861a4038bcacc17a70c87a61779b33ac78f8ae45efe2198c561"
+    },
+    "role": "app",
+    "summaries": []
+  },
+  "originalFailure": {
+    "keys": [
+      "commands",
+      "error",
+      "freeBytes",
+      "sourceCommit",
+      "status",
+      "testsExecuted",
+      "time",
+      "traceback",
+      "type"
+    ],
+    "ref": {
+      "CRC": 3304054901,
+      "bytes": 209338,
+      "mode": 33188,
+      "path": "failure.json",
+      "sha256": "7ab0076a598c8c21250d46b2e0bbca82542ee4e4c4c28053caf0a0257b7a6949"
+    },
+    "summary": {
+      "allGroupsClosed": null,
+      "allKnownGroupsClosed": null,
+      "error": "app failed; original evidence retained",
+      "failure": null,
+      "finishedAt": null,
+      "startedAt": null,
+      "status": "FAIL",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py\", line 1428, in <module>\n    main()\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py\", line 1287, in main\n    run(\"app\", app, 7200, 20 * GIB)\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py\", line 281, in run\n    require(result[\"status\"] == \"PASS_EXIT_0\", name + \" failed; original evidence retained\")\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py\", line 79, in require\n    raise RuntimeError(reason)\nRuntimeError: app failed; original evidence retained\n"
+    }
+  },
+  "compiler": {
+    "log": {
+      "CRC": 245555929,
+      "bytes": 10642276,
+      "mode": 33188,
+      "path": "commands/app/original.log",
+      "sha256": "becea201ef4dca24f2fd356b0b602fa2f0f31d18a6f671d945a83f88e43a20fd"
+    },
+    "wholeRead": true,
+    "lineCount": 43687,
+    "uniqueCausalDiagnosticCount": 1,
+    "originalRenderings": [
+      {
+        "lines": [
+          43539
+        ],
+        "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageView.swift:48:65: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)"
+      },
+      {
+        "lines": [
+          43543
+        ],
+        "text": "    |                                                                 `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)"
+      }
+    ],
+    "warningOccurrences": 227,
+    "distinctWarningLineCount": 213,
+    "warningsRetainedSeparately": true,
+    "app": {
+      "admissionFreeBytes": 39508328448,
+      "argv": [
+        "xcodebuild",
+        "build-for-testing",
+        "-project",
+        "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-configuration",
+        "Debug-Anytype",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-derivedDataPath",
+        "/Users/runner/work/_temp/pinkha-current-native-46346122871-1/app-derived",
+        "-clonedSourcePackagesDirPath",
+        "/Users/runner/work/_temp/pinkha-current-native-46346122871-1/app-derived/SourcePackages",
+        "-resultBundlePath",
+        "/Users/runner/work/_temp/pinkha-current-native-46346122871-1/evidence/App.xcresult",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-jobs",
+        "2",
+        "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+        "ENABLE_TESTABILITY=YES",
+        "ONLY_ACTIVE_ARCH=YES",
+        "ARCHS=arm64",
+        "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGNING_REQUIRED=YES",
+        "PROVISIONING_PROFILE_SPECIFIER="
+      ],
+      "cleanupErrors": [],
+      "controllerError": null,
+      "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+      "elapsedSeconds": 559.111869708,
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode_27.app/Contents/Developer",
+        "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+        "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+      },
+      "exitCode": 65,
+      "finishedAt": 1796009735.649119,
+      "freeBytesAfter": 35607171072,
+      "logBytes": 10642276,
+      "logSHA256": "becea201ef4dca24f2fd356b0b602fa2f0f31d18a6f671d945a83f88e43a20fd",
+      "minimumFreeBytes": 35604025344,
+      "name": "app",
+      "overallRemainingSecondsAtAdmission": 19888.337002417,
+      "ownedGroupAbsent": true,
+      "pgid": 21451,
+      "phaseAllowanceBytes": 21474836480,
+      "pid": 21451,
+      "processExitReceiptSHA256": "d8592ae2f7a21e352ccdec805a1da7552b7865a727de778d8f257995f8ad7494",
+      "sourceCommit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+      "startedAt": 1796009176.537249,
+      "status": "FAIL",
+      "stopReason": null,
+      "termination": [],
+      "timeoutSeconds": 7200
+    }
+  },
+  "closure": {
+    "count": 133,
+    "allOwnedGroupsAbsent": true,
+    "passExit0": 132,
+    "failed": [
+      {
+        "cleanupErrors": [],
+        "exitCode": 65,
+        "ownedGroupAbsent": true,
+        "path": "commands/app/result.json",
+        "pgid": 21451,
+        "status": "FAIL",
+        "stopReason": null,
+        "termination": []
+      }
+    ],
+    "allCleanupErrorsEmpty": true,
+    "allTerminationEmpty": true
+  },
+  "priorConformanceIntegration": {
+    "scope": "The original failed full-App log records compilation of PinkhaHeartCutoverResponseConformance.swift, ProtobufMessages module emission, object and framework linking and signing. This is limited compile/link progress; the App failed and no complete App/UI product or runtime acceptance is claimed.",
+    "originalProgress": [
+      {
+        "characters": 131,
+        "line": 18599,
+        "oversizedOriginalLineRetained": false,
+        "sha256": "a43824304e7e8128be2e6b2c9d5d0bb98f6b0ba70f2b6e3494eff859c320eb41",
+        "text": "SwiftEmitModule normal arm64 Emitting\\ module\\ for\\ ProtobufMessages (in target 'ProtobufMessages' from project 'ProtobufMessages')"
+      },
+      {
+        "characters": 212,
+        "line": 20351,
+        "oversizedOriginalLineRetained": false,
+        "sha256": "44d14d04b73f7fb6144c5f68e456dfa73b3441ac4e0d3e0850c968431a574c41",
+        "text": "SwiftCompile normal arm64 /Users/runner/work/anytype-swift/anytype-swift/Modules/ProtobufMessages/Sources/PinkhaHeartCutoverResponseConformance.swift (in target 'ProtobufMessages' from project 'ProtobufMessages')"
+      },
+      {
+        "characters": 247,
+        "line": 23623,
+        "oversizedOriginalLineRetained": false,
+        "sha256": "5317ca35225e93c41ced56d03d8edc89f1e45508e2f6e5cc507fefb9c3b6c292",
+        "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46346122871-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/ProtobufMessages_ProtobufMessages.bundle (in target 'ProtobufMessages_ProtobufMessages' from project 'ProtobufMessages')"
+      },
+      {
+        "characters": 244,
+        "line": 27544,
+        "oversizedOriginalLineRetained": false,
+        "sha256": "04d07afb25fcde1b840baa492267dbd2213e04e8d383b3e100d3506fe7d3fed7",
+        "text": "Touch /Users/runner/work/_temp/pinkha-current-native-46346122871-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/ProtobufMessages_ProtobufMessages.bundle (in target 'ProtobufMessages_ProtobufMessages' from project 'ProtobufMessages')"
+      },
+      {
+        "characters": 209,
+        "line": 27873,
+        "oversizedOriginalLineRetained": false,
+        "sha256": "7af43bc19ee4fa990733aa406bd317af51c78f95876764bbd02f19b21ed5c0e3",
+        "text": "Ld /Users/runner/work/_temp/pinkha-current-native-46346122871-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/ProtobufMessages.o normal (in target 'ProtobufMessages' from project 'ProtobufMessages')"
+      },
+      {
+        "characters": 208,
+        "line": 32389,
+        "oversizedOriginalLineRetained": false,
+        "sha256": "90560b7afaf3e8e9a02b313cc7d2d94c2b4b1ee75d6461002970178b8c5f8430",
+        "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46346122871-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/ProtobufMessages.o (in target 'ProtobufMessages' from project 'ProtobufMessages')"
+      },
+      {
+        "characters": 260,
+        "line": 33300,
+        "oversizedOriginalLineRetained": false,
+        "sha256": "e67af691c05dea3e2e905097d87cf490ac926844dd999de7ba2bc6062ee66775",
+        "text": "Ld /Users/runner/work/_temp/pinkha-current-native-46346122871-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/ProtobufMessages.framework/ProtobufMessages normal (in target 'ProtobufMessages-product' from project 'ProtobufMessages')"
+      },
+      {
+        "characters": 242,
+        "line": 34165,
+        "oversizedOriginalLineRetained": false,
+        "sha256": "55d8b426770a51bded4e9ba4054aa49552d8eed6f751801f367e908a741d4558",
+        "text": "CodeSign /Users/runner/work/_temp/pinkha-current-native-46346122871-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/ProtobufMessages.framework (in target 'ProtobufMessages-product' from project 'ProtobufMessages')"
+      },
+      {
+        "characters": 239,
+        "line": 34300,
+        "oversizedOriginalLineRetained": false,
+        "sha256": "1179049cf8e092a93f02eb78c2da2dbdc6a34c5a362dd4a0b4e3e4c2cbfc2f01",
+        "text": "Touch /Users/runner/work/_temp/pinkha-current-native-46346122871-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/ProtobufMessages.framework (in target 'ProtobufMessages-product' from project 'ProtobufMessages')"
+      }
+    ]
+  },
+  "fix": {
+    "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageView.swift",
+    "before": {
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageView.swift",
+      "gitBlob": "1e2b27d95162a8146e47842e6f3835e2bc4759bf",
+      "bytes": 7481,
+      "sha256": "0e8392cbf74e684f394d2015c6a11ee8f04412a286b8b1798085c1e8b9b5ca03",
+      "sourceCommit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/contents/Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageView.swift?ref=9defae612c368a89aa33aaf91739942ac1ac2f84"
+    },
+    "after": {
+      "gitBlob": "6f8c45538d008f427a2d09974864009825d533c3",
+      "bytes": 7571,
+      "sha256": "ecec1b57f0c0909d445223bb9597f5f1f3279c47484f4597dbfca9b83c4ba40a"
+    },
+    "fullInverse": {
+      "gitBlob": "2617ecdc5edcdc0c8b84ef3264beb8e76f0f0bb9",
+      "bytes": 1000,
+      "sha256": "f46eea10a4bce288bab08e1d0b9e232c393e6e7acbcc6e1f8b22402281857c63"
+    },
+    "change": "Replace only the optional nil/function-reference ternary with explicit nil or a closure calling the unchanged copy() method.",
+    "preserved": "All other whole-file bytes, message/tool/streaming/citation/accessibility logic, SDK pin and native/schema/source inputs remain exact.",
+    "sdkAPI": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMessageActions.swift",
+      "gitBlob": "8ae5d41d7e2fcc406946d4d9d5970b7cc57aa40b",
+      "bytes": 5256,
+      "sha256": "40561523428c78730dc052ed23349669860a3891638981c96a34dc2d68ef8d39",
+      "contract": "@MainActor HanlinMessageActions.copy and initializer take (() -> Void)?; no async/throws/Sendable requirement."
+    }
+  },
+  "verification": {
+    "sourceOnly": true,
+    "sourceInverseWhole": true,
+    "compilerInvocations": 0,
+    "artifactRedownloads": 0,
+    "nativeInvocations": 0,
+    "testsExecuted": 0,
+    "fullAppAcceptance": false,
+    "UIProductAcceptance": false,
+    "refChanged": false,
+    "rootOwnsPublicationAndNextRequest": true
+  },
+  "retainedReaderDiagnostics": {
+    "initialIndexContentTruncation": true,
+    "initialCompleteDiagnosticOutputRefusal": true,
+    "initialModuleContextOutputRefusal": true,
+    "allZeroChildBeforeAnySourceMutation": true,
+    "correctedOnlyOutputSelection": true
+  }
+}

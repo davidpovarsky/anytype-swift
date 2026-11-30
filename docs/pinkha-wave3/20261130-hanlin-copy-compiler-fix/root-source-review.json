@@ -1,0 +1,38 @@
+{
+  "schema": "pinkha-root-copy-action-source-review-v1",
+  "status": "REVIEWED_SOURCE_FIX_ACTUAL_FULL_APP_BUILD_PENDING",
+  "baseCommit": "53752b5b0ae29d00e0f79605e636fe775975aabe",
+  "failedOriginalRun": 46346122871,
+  "failedSource": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+  "compilerLog": {
+    "bytes": 10642276,
+    "sha256": "becea201ef4dca24f2fd356b0b602fa2f0f31d18a6f671d945a83f88e43a20fd"
+  },
+  "primaryCausalReview": "6ca1298706d072ff0600ab8d27b31ef834b6e1a6",
+  "originalFailurePreserved": true,
+  "originalCommandClosure": {
+    "commands": 133,
+    "exit0": 132,
+    "appExit": 65,
+    "allKnownGroupsClosed": true,
+    "signals": []
+  },
+  "wholeViewForwardReverse": true,
+  "copyType": "@MainActor ordinary optional synchronous (() -> Void)?",
+  "copySemantics": "Both branches evaluate content.isEmpty once; empty content has no copy action; nonempty content invokes the original copy() method with all original authorization and feedback behavior.",
+  "allOtherViewBytesUnchanged": true,
+  "oldModuleTree": "153e28a427008b4e54327200f53e3b912ecd663a",
+  "newModuleTree": "65b501f17ab53bda0e89fbe6430fe31588611557",
+  "wholeModuleTreeInverse": true,
+  "requestChanges": [
+    "rootWindow",
+    "moduleTrees.Modules/PinkhaAnyHanlin"
+  ],
+  "other28ModulesUnchanged": true,
+  "SDK": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+  "Kit": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de",
+  "nativeManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+  "sourceRetention": "No protected baseline/generated input or original153 mapping was changed; original prior retention result is retained at its exact scope. The new full App compile is the meaningful check for this actual compiler failure.",
+  "actualNewCompilerPass": false,
+  "ReleaseOrTestFlightAcceptance": false
+}

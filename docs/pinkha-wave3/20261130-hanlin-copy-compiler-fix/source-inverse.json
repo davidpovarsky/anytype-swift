@@ -1,0 +1,24 @@
+{
+  "schema": "pinkha-hanlin-copy-action-whole-source-inverse-v1",
+  "sourceCommit": "9defae612c368a89aa33aaf91739942ac1ac2f84",
+  "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinMessageView.swift",
+  "before": {
+    "gitBlob": "1e2b27d95162a8146e47842e6f3835e2bc4759bf",
+    "bytes": 7481,
+    "sha256": "0e8392cbf74e684f394d2015c6a11ee8f04412a286b8b1798085c1e8b9b5ca03"
+  },
+  "after": {
+    "gitBlob": "6f8c45538d008f427a2d09974864009825d533c3",
+    "bytes": 7571,
+    "sha256": "ecec1b57f0c0909d445223bb9597f5f1f3279c47484f4597dbfca9b83c4ba40a"
+  },
+  "operations": [
+    {
+      "before": "        let copyAction: (() -> Void)? = message.content.isEmpty ? nil : copy\n",
+      "after": "        let copyAction: (() -> Void)?\n        if message.content.isEmpty {\n            copyAction = nil\n        } else {\n            copyAction = { copy() }\n        }\n"
+    }
+  ],
+  "wholeForwardAndReverseExact": true,
+  "allOtherBytesUnchanged": true,
+  "compilerInvocations": 0
+}
