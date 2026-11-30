@@ -1,19 +1,117 @@
 {
-  "appBuildAccepted": false,
+  "schema": "pinkha-hosted-current-native-build-request-v2",
+  "readyForBuild": true,
+  "rootWindow": "root-current-full-app-ui-49d16088-20261130-1; sole Root activation after f71afa47 actual original source-retention PASS40a5063a; preserve 2 jobs, 30GiB cold allowance, 2GiB live floor, 512MiB reserve and 20400-second bound; native run46315551122 plus actual Swift run46325261019; full App/UI compilation only, no Release or TestFlight credit",
+  "nativeManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+  "frameworkExpandedBytes": 724047113,
   "artifacts": {
-    "framework": {
-      "bytes": 197429624,
-      "sha256": "f6fdb97cd2a8860e4a4222cc10ffe6a40f001a392fa8877e4aab7ef0bf0c5ddf",
-      "url": "https://github.com/davidpovarsky/anytype-swift/releases/download/pinkha-native-e30582913f15-20261129/Lib.xcframework.zip"
+    "nativeEvidence": {
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331504467/zip",
+      "bytes": 29417359,
+      "sha256": "0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645"
     },
-    "provenance": {
-      "bytes": 1320904,
-      "sha256": "cec286aa6ba0b026c508f04e0cba1b2c0230e7e2d526b0dd5592a52612568256",
-      "url": "https://github.com/davidpovarsky/anytype-swift/releases/download/pinkha-native-e30582913f15-20261129/native-provenance.json"
+    "nativeProducts": {
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332655389/zip",
+      "bytes": 202712561,
+      "sha256": "5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5"
+    },
+    "swiftEvidence": {
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15335634645/zip",
+      "bytes": 12200346,
+      "sha256": "1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019"
+    },
+    "swiftOwner": {
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15336263097/zip",
+      "bytes": 1798097,
+      "sha256": "73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814"
     }
   },
-  "nativeManifestSHA256": "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07",
-  "readyForBuild": true,
+  "nativeOrigin": {
+    "repository": "davidpovarsky/anytype-swift",
+    "runId": "46315551122",
+    "runAttempt": "1",
+    "workflowSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+    "job": "current-native",
+    "memberPrefix": "pinkha-current-native-49d16088d173-46315551122-1/",
+    "originalRunRoot": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1",
+    "artifactId": 15331504467,
+    "artifactName": "pinkha-current-heart-native-evidence-46315551122-1",
+    "artifactBytes": 29417359,
+    "artifactSHA256": "0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645"
+  },
+  "swiftOrigin": {
+    "repository": "davidpovarsky/anytype-swift",
+    "runId": "46325261019",
+    "runAttempt": "1",
+    "workflowSourceCommit": "93ecff675de88b28cc06636feb55746252d7804e",
+    "job": "current-swift",
+    "artifactId": 15335634645,
+    "artifactName": "pinkha-current-original-swift-46325261019-1",
+    "artifactBytes": 12200346,
+    "artifactSHA256": "1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019",
+    "memberPrefix": "pinkha-current-native-49d16088d173-46325261019-1/",
+    "originalRunRoot": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1"
+  },
+  "swiftOwnerOrigin": {
+    "repository": "davidpovarsky/anytype-swift",
+    "runId": "46325261019",
+    "runAttempt": "1",
+    "workflowSourceCommit": "93ecff675de88b28cc06636feb55746252d7804e",
+    "job": "current-swift",
+    "artifactId": 15336263097,
+    "artifactName": "pinkha-current-original-swift-owner-46325261019-1",
+    "artifactBytes": 1798097,
+    "artifactSHA256": "73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814",
+    "memberPrefix": "pinkha-current-native-49d16088d173-46325261019-1/",
+    "originalRunRoot": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1"
+  },
+  "moduleTrees": {
+    "Modules/AnytypeCore": "eaec0569367cada62e370d9365c1e18402028ce7",
+    "Modules/AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+    "Modules/Assets": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
+    "Modules/AsyncTools": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
+    "Modules/DeepLinks": "2adbab31ee6d1f070b30c92f3325661d82638045",
+    "Modules/DesignKit": "904fd687ea517912f47fda535c7de25414a5f09d",
+    "Modules/LayoutKit": "95415f847cc6f4381e91b22730611fee018ee968",
+    "Modules/Loc": "e9adc2f46434a2510295125f5d034dc7cec3edd8",
+    "Modules/Logger": "34a010bc4bf3c1775fe8f94f782355d794c0e1c0",
+    "Modules/NotificationsCore": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
+    "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
+    "Modules/PinkhaAnyHanlin": "153e28a427008b4e54327200f53e3b912ecd663a",
+    "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
+    "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+    "Modules/PinkhaAnyNative": "a29b97205a21d6c148d7def13e37ec2a49a5d856",
+    "Modules/PinkhaAnyRuntime": "e3677c026b2ecd0f6b962fec7261d116af76c010",
+    "Modules/PinkhaAnyUI": "206ce01db3923e92a1bad7c4a32d8e5b3d7d15ce",
+    "Modules/PinkhaEngineHost": "8b9261bad98656e635b2f5e87e30321bde596742",
+    "Modules/PinkhaHeart": "59c0e8876344fbb1de5279825eac4e3f299b38d9",
+    "Modules/PinkhaHeartEngine": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
+    "Modules/PinkhaHeartNative": "896795558a4d2b67d5238117521a688247638e51",
+    "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
+    "Modules/PinkhaSharing": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
+    "Modules/PinkhaTorahPresentation": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
+    "Modules/ProtobufMessages": "541c256b4d5b349b524dc4846a9e2ba01fc5d962",
+    "Modules/SecureService": "435acce4a3773f747e9e3f856dc67974229d8484",
+    "Modules/Services": "a83266a989497cee2fad5121fefa2c0a000693f2",
+    "Modules/SharedContentManager": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
+    "Modules/StoredHashMacro": "0b53de52de3772fc70276cd451ab11414dcd72f1"
+  },
+  "sdkRevision": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+  "sdkMarkerSHA256": "e37fdae17371773f0238f4e4bcd6975ad49b9e8410c5c265a07674cd2dc9bb90",
+  "appBuildAccepted": false,
   "releaseAccepted": false,
-  "schema": "pinkha-hosted-current-native-build-request-v1"
+  "frameworkArchiveBytes": 202350173,
+  "nativeProductsOrigin": {
+    "repository": "davidpovarsky/anytype-swift",
+    "runId": "46315551122",
+    "runAttempt": "1",
+    "workflowSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+    "job": "current-native",
+    "memberPrefix": "pinkha-current-native-49d16088d173-46315551122-1/",
+    "originalRunRoot": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1",
+    "artifactId": 15332655389,
+    "artifactName": "pinkha-current-heart-native-products-46315551122-1",
+    "artifactBytes": 202712561,
+    "artifactSHA256": "5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5"
+  }
 }
