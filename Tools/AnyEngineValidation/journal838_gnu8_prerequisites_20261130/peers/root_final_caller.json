@@ -1,0 +1,686 @@
+{
+  "schema": "pinkha-root-journal838-gnu8-final-caller-source-peer-v1",
+  "qualifiedAt": "2026-11-30 03:33:20 UTC",
+  "status": "SOURCE_PEER_CLOSED_AFTER_EXACT_CONSTRUCTOR_HANDOFF_CORRECTION",
+  "current": {
+    "parent": {
+      "gitBlob": "c44d2b1da373720daa6bbb7836fc7227f3d7159a",
+      "bytes": 83393,
+      "sha256": "1e85399c3a568a4f74751f878bb08d94d0dfc8ebb8e9fff3a51aa4de53cc4a08"
+    },
+    "entry": {
+      "gitBlob": "107fbfc2b73c7d8512d5c5a4cfb5c1282412345c",
+      "bytes": 6849,
+      "sha256": "13eaf0b144eb70ad5061c4cd8e99a68925ec593d7c057a1b8d9369ee9cc491df"
+    },
+    "adapter": {
+      "gitBlob": "652116b7cbc9e8fda72ee962e879a2de4b4a279b",
+      "bytes": 68920,
+      "sha256": "9cc2530133850e7ef04e1101cae01892d9adf214a9895a7d2765ee27d4088bcc",
+      "contract": {
+        "gitBlob": "6277b432f032b8844ac345924ac673fc2e30acf3",
+        "bytes": 38460,
+        "sha256": "b57a7524b2b6bc273c5933cabb14513a80cfafd7e5f540a5170004f423da7b83"
+      },
+      "sharedAPIPeer": "354f46dd3493cbf3a538acbbf072942a98338acc",
+      "scannerPairPeer": "19989eb108c4108ebc0c0770fb3d115ca2896c87",
+      "captureDataPeer": "PENDING_ROOT_AT_FREEZE"
+    },
+    "shim": {
+      "gitBlob": "c53d5e35df710d6c87a28ec18635431977d41caf",
+      "bytes": 22177,
+      "sha256": "f2f8d5d627e36855bce2c35885063ec633c9d46b2d9218aab29bf2a1b442d5ad",
+      "inverse": {
+        "gitBlob": "29cf6787517f25fe5ccc5ccfd6eb2ed60405568f",
+        "bytes": 10026,
+        "sha256": "5b3acaa06c99a1f343c2c2065b3cfe5effa9787caee722c9863391a729ddd773"
+      },
+      "contract": {
+        "gitBlob": "e8a3c688d8a3d2ed5cdf9c1417fe6816bd195b57",
+        "bytes": 9432,
+        "sha256": "3e9476591ab99c5dd3047a1122f3726f2ce51f2782da63bed4b52d1ba54858f8"
+      },
+      "finding": {
+        "gitBlob": "dda01262ce4ea73ed3c04e798ed593d5ef24da06",
+        "bytes": 6981,
+        "sha256": "57e7e1073c12a1a2f3f03d60c9c529e83034dcf24af14aa42a5ce06ab68e8873"
+      },
+      "independentPeer": "PENDING_N_AT_FREEZE"
+    },
+    "addendum": {
+      "gitBlob": "3d417a007faacb09c342d53f205f64aba6b869eb",
+      "bytes": 3932,
+      "sha256": "d1dbcb178c2e3dfa88a1528a0db2dee4db558bcf238af4a6f9648138ab83b932"
+    }
+  },
+  "preserved": {
+    "originalCallerContract": {
+      "gitBlob": "cdff26168dbf60624f31981cc602a3c191d01d3c",
+      "bytes": 27209,
+      "sha256": "04281399c07282f3ee138ecceecde82a9f4893d90b9b8ec6fb1182448ccec526"
+    },
+    "originalCallerInverse": {
+      "gitBlob": "5bca3b41d6a449fbc3b29c827a22a46ab275644c",
+      "bytes": 38717,
+      "sha256": "6d113fac93a6036d0c37fa6e08e0f9f796fa905255fde9996536d284cdfc144a"
+    },
+    "finding": {
+      "gitBlob": "f8f946c16ad78760b3bd0374c87455d36af88ccd",
+      "bytes": 6874,
+      "sha256": "a97602a9eb12b32476c613a593ac727aa686c79bfec38297f720d6ac99eee202"
+    },
+    "firstParent": {
+      "gitBlob": "c6569b30d96a80a8f28995efc7d6b0564183ec90",
+      "bytes": 83141,
+      "sha256": "5674fc72a36db19b19dd89452a5c200aaf42cd9ec50b909e394c09c6d5c20128"
+    },
+    "firstEntry": {
+      "gitBlob": "58dc53bf7c88c31b587261471e59b078c8a86e02",
+      "bytes": 6849,
+      "sha256": "46469b1d7354b97a1454e3ba93c1ed2061de576ec4053ce18634d684353ce8f0"
+    }
+  },
+  "mechanics": {
+    "initial": {
+      "rows": [
+        {
+          "role": "parent",
+          "before": {
+            "gitBlob": "2a479eae48d48d1ac881722f7777b075c9a3ed6e",
+            "bytes": 81049,
+            "sha256": "0a12eb787c4950051cdb49622f3c0b4409f1198dd4a6bfe250ed7b311f65ba90"
+          },
+          "after": {
+            "gitBlob": "c6569b30d96a80a8f28995efc7d6b0564183ec90",
+            "bytes": 83141,
+            "sha256": "5674fc72a36db19b19dd89452a5c200aaf42cd9ec50b909e394c09c6d5c20128"
+          },
+          "rules": [
+            {
+              "role": "exact three current prerequisite control replacements; local ELF parser stays exact",
+              "occurrences": 1,
+              "beforeBytes": 2203,
+              "afterBytes": 2203
+            },
+            {
+              "role": "explicit retained prerequisite close report",
+              "occurrences": 1,
+              "beforeBytes": 46,
+              "afterBytes": 60
+            },
+            {
+              "role": "explicit shared-owner close helper, no data or runtime effects",
+              "occurrences": 1,
+              "beforeBytes": 20,
+              "afterBytes": 1412
+            },
+            {
+              "role": "close only after all final receipt/input/control audits",
+              "occurrences": 1,
+              "beforeBytes": 3950,
+              "afterBytes": 4064
+            },
+            {
+              "role": "failure retention requires bounded combined cleanup after required pair attempt",
+              "occurrences": 1,
+              "beforeBytes": 2565,
+              "afterBytes": 2900
+            },
+            {
+              "role": "current producer comment only",
+              "occurrences": 1,
+              "beforeBytes": 79,
+              "afterBytes": 90
+            },
+            {
+              "role": "bounded exceptional fallback before alarm disarm; sticky delegated failure",
+              "occurrences": 1,
+              "beforeBytes": 1630,
+              "afterBytes": 1856
+            },
+            {
+              "role": "final source-clear-candidate generated-test shim pin",
+              "occurrences": 1,
+              "beforeBytes": 2203,
+              "afterBytes": 2203
+            }
+          ],
+          "wholeForward": true,
+          "wholeInverse": true
+        },
+        {
+          "role": "entry",
+          "before": {
+            "gitBlob": "d5662cf8d2fa50e6b29179ebdfb32cb4634b88e9",
+            "bytes": 6849,
+            "sha256": "c036170e645e780f7a201e2426434c8fb2eda29089117469742d04021685aab6"
+          },
+          "after": {
+            "gitBlob": "58dc53bf7c88c31b587261471e59b078c8a86e02",
+            "bytes": 6849,
+            "sha256": "46469b1d7354b97a1454e3ba93c1ed2061de576ec4053ce18634d684353ce8f0"
+          },
+          "rules": [
+            {
+              "role": "fixed parent pin",
+              "occurrences": 1,
+              "beforeBytes": 11,
+              "afterBytes": 11
+            },
+            {
+              "role": "fixed parent pin",
+              "occurrences": 1,
+              "beforeBytes": 73,
+              "afterBytes": 73
+            },
+            {
+              "role": "fixed parent pin",
+              "occurrences": 1,
+              "beforeBytes": 51,
+              "afterBytes": 51
+            }
+          ],
+          "wholeForward": true,
+          "wholeInverse": true
+        }
+      ],
+      "unchangedFunctions": [
+        {
+          "name": "need",
+          "bytes": 80,
+          "sha256": "ae151b9b3d1df6ca8a5b3e41cd28a3b36c826318e998307be07e9c4c0ff2edd2",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "now",
+          "bytes": 127,
+          "sha256": "92100260b357d97996ab4cce9cf2c7e626b02a0f715daa4f2f60a449f0313c7c",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "interrupted",
+          "bytes": 108,
+          "sha256": "eae5fb95bbfb9d0121511f35686ec91ed54a5c9d23001bab6a45d758339adeda",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "identity",
+          "bytes": 176,
+          "sha256": "3cdd388cb3ac1807e89898d4118f1e833ccc4851786bf9d6672925de2a4845f9",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "canonical",
+          "bytes": 103,
+          "sha256": "9dc36dee929f1dd70ee5e52db3fc93392a966e58ad44823b3acca6a4ff58ef4f",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "unique",
+          "bytes": 146,
+          "sha256": "f37ec9d637e8379f16cf7deaeeaeb4979ae9367bd5e0913c505968c7e1a4ae48",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "parse",
+          "bytes": 181,
+          "sha256": "a3aa4fa77fb80e9d6d41b622c03e498a7895041e88c6168eb4e156948d8a22b8",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "owned_open",
+          "bytes": 1145,
+          "sha256": "f865e1680794a576ae05aa79278d36ee7b7e6be5f57f7fa82c573dc5ffbbf4a7",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "owned_close",
+          "bytes": 1090,
+          "sha256": "ab2d135253e6e2ff9388b89bc70aef7c2541ae1c35e2f1b0f654d49793180b7c",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "owned_cleanup",
+          "bytes": 729,
+          "sha256": "9854ee9a416dffe6d8f7c91991911eba59ab0fa0fde02442fdd0d15515918b1a",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "physical",
+          "bytes": 1323,
+          "sha256": "8753f7638e6b2507d12b49d4653ea2a6448d6eedacb60df7fc075e2664e8d710",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "metadata",
+          "bytes": 136,
+          "sha256": "8defee1d2a8fdcc08962a8aa703d7007e27be9b2609bfbe3037b7f256942639a",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "absent",
+          "bytes": 117,
+          "sha256": "8ede5f381f41c2c94c02dc589b474df80bd33dcfdd6d2f087c2858cf29292512",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "read_whole",
+          "bytes": 1324,
+          "sha256": "5937bee383c9644109216880278b39ffc3069e78a82d898d30871e6a4ec79375",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "control",
+          "bytes": 207,
+          "sha256": "376337176f54a699fb650cd894db05c1cf03ed3ffac7d93a588a6310b1e33dba",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "pin3",
+          "bytes": 78,
+          "sha256": "f71a2d9021ae93be79bb61f9c7db26bdb19f93401c06b2d631af0fe07a6d42a4",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "owner5",
+          "bytes": 48,
+          "sha256": "c2dd728ef094589400016636a80f41e1e8ccea65a790fac617688aee8d9e98ab",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "current_parent",
+          "bytes": 65,
+          "sha256": "b258636fab6b771e070e9f9362faa2dbca01bff5a5ffb3672720d6348d604cdd",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "memory_available",
+          "bytes": 340,
+          "sha256": "86d70c9515ce10dedab1295ddc12e26575263cfa0072f946daad894c2f8c68bb",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "rss",
+          "bytes": 183,
+          "sha256": "d37e574d17635b95afc4a245f65a1196418c51018b3a4ac3eaece14d23104622",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "group_rss",
+          "bytes": 1472,
+          "sha256": "631299be1e1ec89675f24c1e7f4fd7fe7071aae738c04d49f124ae193c690012",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "census",
+          "bytes": 3191,
+          "sha256": "446f6c398e48378d2d2d69a0ffe1b12c0154ba751823eebec0143b7280670925",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "physical_charge",
+          "bytes": 482,
+          "sha256": "51aae4fe582c02bbd69564cab1d46cacb1fc389c8119f2e9452323522d6ec316",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "resources",
+          "bytes": 3026,
+          "sha256": "17f03804a2a102f6edb9ee4c41846b2a9e8123884a8616bebceff2a6cda827a3",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "checkpoint",
+          "bytes": 253,
+          "sha256": "93a7ed69e21898706fe7712068df718d1158cf2e6210c4ceb485350e7cd28e4e",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "observe",
+          "bytes": 158,
+          "sha256": "b8b38bcbe5a25a30bd0615fddce101d282da4327204007d0ef54443f61a3dd0d",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "mkdir_owned",
+          "bytes": 1639,
+          "sha256": "d868fdc55c9ba6a9f085459211642c193d20eb98fef680dac7c5faa488f7238b",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "write_new",
+          "bytes": 2663,
+          "sha256": "fd1f17ce178a96aed2e9a0814c5639a84099c6375a2b96ee1855b165de77acd5",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "save",
+          "bytes": 74,
+          "sha256": "8479352c841b5c0299773d86108558c955be1354d6108478a9fa2bb09a80daed",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "digest",
+          "bytes": 67,
+          "sha256": "ac3deeb2b55d629d0c6f9f1a5998a407669125b3d433e9ef76789daff7e43c9e",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "load_control",
+          "bytes": 222,
+          "sha256": "98744f46d3aa3e0c4dc811ca4b8e8a7cdce21af72b618c78bb2a6cca57879ea1",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "audit_controls",
+          "bytes": 948,
+          "sha256": "0c94a233300ccaba18084e0147a181b7e453a6f739508d2737a68eae48c72578",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "model_admission",
+          "bytes": 4124,
+          "sha256": "25d970b1a3aa929dcf47b46fab8047461fbfdfd1d816abb9bccad50bcfcceef0",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "source_roots",
+          "bytes": 1073,
+          "sha256": "acae13fbc5de5fbb45f49ae9a7d76cf68fe0d7af1bb8dd8c23653c53657102e2",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "exact_prep_members",
+          "bytes": 1133,
+          "sha256": "a9ea7e8fbb1e77d67c10cf812ac2431b82448707ef561ee20c72ce58db6afffc",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "overlay_xattrs",
+          "bytes": 841,
+          "sha256": "2b960e6a3ce5ccd781f2d4ed7f022c5db75ba4bf798cab84691804b947078cc3",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "artifact_member",
+          "bytes": 1402,
+          "sha256": "1ead2c3ac3a4cc709c764fa266461eba1127589b73423ed5fcfd9e261f31bf5e",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "cache_artifact",
+          "bytes": 3010,
+          "sha256": "20809df615e503c687b8f318f18f9ca05d457a5b867e40e1aeb9c95cdc2cb2ca",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "observed_artifact",
+          "bytes": 1300,
+          "sha256": "e631485fa0a3654ed6b4edd90b9dd3503b3b79500dca478da63f03d41fbd0f4c",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "generated_read",
+          "bytes": 411,
+          "sha256": "7b2905b9c2f6c165ba581e9e558dff23d3738e7778df801a06d2c15772fbe3f7",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "keep_generated",
+          "bytes": 410,
+          "sha256": "0846343101fdab46698fb49db1207120071b91070ed25b740838f9b33aec4a43",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "final_artifact_audit",
+          "bytes": 490,
+          "sha256": "1a1726d82af646ba421da97e6492ce8c36034c72b329b71a0794ac44fc2faa50",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "parent_mount_check",
+          "bytes": 494,
+          "sha256": "97200d46bd683842240c10c42ceec915d716a63e9968562f518960e28d9764e4",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "boundary_qualification",
+          "bytes": 10034,
+          "sha256": "544cf39d4c5b5d02a80a7cdd4ef7d7361840ee4b9c7fee86de45ced143fe6b7d",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "test_entry_qualification",
+          "bytes": 4229,
+          "sha256": "016389a84a06974fcc70a0754226d6b537939c7b8832c5520fafeb3f5641a653",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "executed_control_audit",
+          "bytes": 421,
+          "sha256": "532ff4a95781605ba81ecdb48e3fe2019f951cb74c9eafd26730efb8e2089539",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "retained_audit",
+          "bytes": 483,
+          "sha256": "ebc7c7db6fe8ecfe8f20398cf6ba601d84c41c9e58d8177f0ff4fe12f5155e5f",
+          "wholeUnchanged": true
+        },
+        {
+          "name": "paired_after",
+          "bytes": 540,
+          "sha256": "66f2609a9453ffb20238a48fa1827aa0b58b029306e57474104431942ae25fba",
+          "wholeUnchanged": true
+        }
+      ]
+    },
+    "correction": [
+      {
+        "role": "parent",
+        "before": {
+          "gitBlob": "c6569b30d96a80a8f28995efc7d6b0564183ec90",
+          "bytes": 83141,
+          "sha256": "5674fc72a36db19b19dd89452a5c200aaf42cd9ec50b909e394c09c6d5c20128"
+        },
+        "after": {
+          "gitBlob": "c44d2b1da373720daa6bbb7836fc7227f3d7159a",
+          "bytes": 83393,
+          "sha256": "1e85399c3a568a4f74751f878bb08d94d0dfc8ebb8e9fff3a51aa4de53cc4a08"
+        },
+        "rules": 3,
+        "wholeForward": true,
+        "wholeInverse": true
+      },
+      {
+        "role": "entry",
+        "before": {
+          "gitBlob": "58dc53bf7c88c31b587261471e59b078c8a86e02",
+          "bytes": 6849,
+          "sha256": "46469b1d7354b97a1454e3ba93c1ed2061de576ec4053ce18634d684353ce8f0"
+        },
+        "after": {
+          "gitBlob": "107fbfc2b73c7d8512d5c5a4cfb5c1282412345c",
+          "bytes": 6849,
+          "sha256": "13eaf0b144eb70ad5061c4cd8e99a68925ec593d7c057a1b8d9369ee9cc491df"
+        },
+        "rules": 3,
+        "wholeForward": true,
+        "wholeInverse": true
+      }
+    ],
+    "correctionInverse": {
+      "gitBlob": "306ed6eb026c4ea38bf5be25f18e53e887d43dbf",
+      "bytes": 3831,
+      "sha256": "faa8ff46db905169af5ef2f0b8c0c9a085d0c9d431e606470f988d1a5d6fd85d"
+    },
+    "onlyAdditionalParentDefinitionChanged": "failure_retention",
+    "allOtherCurrentParentBytesExact": true,
+    "currentParentGrowthBytes": 252,
+    "entryChangesOnlyThreeExactParentPinLiterals": true,
+    "allFullByteCountSHA256GitHashesVerified": true
+  },
+  "controls": {
+    "oldAndCurrentFixedControls": 12,
+    "installedTotal": 17,
+    "exactChanges": [
+      "journal_prerequisites.py binds652116",
+      "gnu5_qualified_observation.py renamed to exactgnu8_qualified_observation.py5dd",
+      "capture-packet.json binds6665",
+      "journal_test_exec.py bindsc53d"
+    ],
+    "allOtherControlNamesAndPinsUnchanged": true,
+    "sourceLogicalBudget": {
+      "staticTwelveControls": 2729153,
+      "parent": 83393,
+      "maximumFourDynamicFiles": 262144,
+      "maximumTotal": 3074690,
+      "originalSourceAllocationCap": 33554432,
+      "allocationReservationStillRequiresActualInstallerAndOwner": true
+    },
+    "localELFOnly": {
+      "admission": "Adapter's exact six-role union binds full current GNU8 core2e6fd638bada995921c0080c341b0800863cfb99 at original preparation8 and requires genuine successful original8.",
+      "localGeneratedELFParser": {
+        "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+        "bytes": 90030,
+        "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+      },
+      "localParserMaximumBytes": 131072,
+      "reason": "Only CORE.elf_metadata is used by the generated-test shim. The complete six-function dependency closure and constants are byte-identical between local4af4 and current2e6fd. Keeping the smaller already-pinned local source preserves the original128KiB cap; no old observation/retained qualifier/resolver is executed.",
+      "completeExactClosure": {
+        "gitBlob": "7c3bae73b6344978b8a0d3bb74aa18a49193b2c4",
+        "bytes": 11772,
+        "sha256": "784f34be67466a517b649300eb00a0c59855cb658466381b38446fbf732b6338"
+      }
+    },
+    "shimIndependentCustodyPeer": "a44a989082cf524c2e15b9aed75907f18956524b",
+    "noNativeConsumerRequiresJournalFrame": "Named E aggregate/release/os-user/Cgo scope only; no repository-wide compatibility claim."
+  },
+  "positiveLifetime": {
+    "order": [
+      "All immutable primary and terminal-candidate writes",
+      "paired_after() once",
+      "final_artifact_audit()",
+      "audit_controls('after final receipts and prerequisite pair')",
+      "close_prerequisites(require_complete=True)",
+      "positive prerequisite summary and no caught caller failure",
+      "exact preparation/retained/resources/parent mount/kernel FD and sticky parent-custody gates",
+      "bounded canonical qualified stdout and positive original exit"
+    ],
+    "closeResultRetainedBeforeChecks": true,
+    "successfulRequiredFields": "close_prerequisites(require_complete=False) always requires schema/closed/allClosed/no closeErrors; a failed report latches CALLER_FAILED. The positive form additionally requires one completed pair/no outstanding after, cachePairComplete, positive closed Reader with no failed custody, and closed SDK iterator.",
+    "noPostCloseReaderAudit": true,
+    "postCloseChecks": "Only original parent-owned preparation/retained artifacts/resources/mount/self-FD/custody checks plus in-memory summary follow. Complete PR access sites were traced; no new Reader audit follows explicit close.",
+    "result": "Same qualified-controller stdout-v2 plus exact prerequisiteClose. The separate original primary/terminal remain provisional until final paired audits, positive close and original provider exit."
+  },
+  "failureLifetime": {
+    "originalErrorPreserved": true,
+    "requiredAfterAttempt": "Before error cleanup, one still-required after-pass is attempted only under original deadline and only if not already attempted. No retry of completed/failed pair grants success.",
+    "close": "The same bounded combined close is attempted and its full report/error is retained in saved and returned failure records. Failure remains sticky.",
+    "constructorFindingClosed": "The exact attached journal_prerequisite_custody is deep-copied before failure processing into prerequisiteExceptionCustody. The same value is included in retained and returned failures while PR/PR_CLOSE may remain None. It does not create an owner or prove any physical close.",
+    "finally": "A still-unclosed/no-report PR receives bounded cleanup before alarm disarm. Independent boundary sockets/FDs and parent cleanup still run. Any cleanup error, CALLER_FAILED, sticky parent custody or remaining parent descriptor forces exit1.",
+    "unchangedFailureCaps": {
+      "savedBytes": 262144,
+      "returnedBytes": 262144
+    },
+    "pendingActualContext": "Exactly the constructor handoff belongs in the consolidated new scanner/pair/shim/caller witness; no existing Capture10/GNU16/Journal7 rerun."
+  },
+  "policies": {
+    "resources": {
+      "ROOT_LIVE": 1073741824,
+      "DEV_LIVE": 536870912,
+      "DEV_INITIAL": 654311424,
+      "SOURCE_CAP": 33554432,
+      "FIXTURE_CAP": 67108864,
+      "EVIDENCE_CAP": 16777216,
+      "SHM_CAP": 268435456,
+      "SHM_INITIAL": 402653184,
+      "SHM_LIVE": 134217728,
+      "MEM_INITIAL": 1409286144,
+      "MEM_LIVE": 402653184,
+      "GROUP_RSS_CAP": 536870912,
+      "PARENT_RSS_CAP": 134217728,
+      "COMBINED_CAP": 1006632960,
+      "ACCOUNTING_ALLOWANCE": 67108864,
+      "PARENT_AS": 268435456,
+      "CHILD_AS": 4294967296,
+      "FINAL_RESERVE": 1048576,
+      "LOG_CAP": 8388608,
+      "ENTRY_CAP_counts_not_bytes": 20000,
+      "ONE_FILE_CAP": 67108864,
+      "workSeconds": 600,
+      "absoluteSeconds": 660,
+      "finalSeconds": 60,
+      "originalF9WallSeconds": 480,
+      "outerProviderSeconds": 720,
+      "policyChanged": false
+    },
+    "selection": {
+      "package": "github.com/anyproto/any-sync-sdk/internal/migrationintent",
+      "parents": 8,
+      "children": 60,
+      "totalEvents": 68,
+      "oldMethodEvents": 0,
+      "defaultVet": true,
+      "CGO_ENABLED": "1",
+      "normalCacheHitsAllowed": true,
+      "currentSourceRows": 838,
+      "directFiles": 2057,
+      "packages": 363,
+      "modules": 36,
+      "metadataQueryReplayed": false
+    },
+    "unchangedBoundary": {
+      "gitBlob": "3a646825a6687a17b7f7af60dcfbedfbebd03633",
+      "bytes": 60715,
+      "sha256": "809d2ee4eb12c051fe0bc28ed3b6f722aeb2728e4197ef21f7403b55465694dd"
+    },
+    "unchangedAuditor": {
+      "gitBlob": "7f5dbed0d25329c0c429eadce1a91c2ff396c230",
+      "bytes": 54459,
+      "sha256": "2e196d8f64b1864e20f1c1edbabecf4e063321a920eeadbbee15b1bd7b250854"
+    },
+    "unchangedModel": {
+      "gitBlob": "53f2ffd182c30743121f781ba2b52464a81cfe63",
+      "bytes": 1394120,
+      "sha256": "a25f97a992bed7ff9e4923eeff2ff28e1c914bbfba99a8cc0f8c32c35f15ecf7"
+    },
+    "unchangedF9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "bootstrapWholeExact": true
+  },
+  "futureQualifier": {
+    "heldBoundary": "No separately adopted downstream Journal-original-result qualifier is positively held in this closed Journal tuple. Root owns the future one-off original-result qualification; no repository-wide absence or unchanged exact-key consumer compatibility is asserted.",
+    "knownNativeScope": "E confirms none of its current frozen aggregate/release/os-user/Cgo consumers parses the Journal stdout-v2 schema. The named Native56 aggregate accepts its separate closed invocation schema and shared GNU8 contract only.",
+    "futureRequiredJoins": [
+      "Bind the exact current parent/entry/shim/adapter sources and original returned stdout without representation normalization.",
+      "Require the genuine original successful final job and old groups/events/resource/input/artifact gates.",
+      "Bind prerequisiteClose to prerequisiteSummary.closeReport exactly, require closed/allClosed true, failed false, no errors, one completed pair, no after pending and cachePairComplete true.",
+      "Require matching Reader/SDK current custody across close and summary, with no uncertain or held descriptor/iterator and positive Reader closed state.",
+      "Treat prerequisiteExceptionCustody in a failure as historical uncertainty evidence only, even when PR and PR_CLOSE are None; never reinterpret it as a positive close."
+    ],
+    "notYetImplementedOrInvoked": true
+  },
+  "scope": {
+    "hostActions": 0,
+    "PythonParsingOrExecution": false,
+    "physicalCapture": false,
+    "GNUActions": 0,
+    "compilerActions": 0,
+    "JournalEvents": 0,
+    "NativeEvents": 0,
+    "sourceOnly": true,
+    "installation": false,
+    "resourceAdmission": false,
+    "successfulOriginalInvented": false
+  },
+  "remaining": [
+    "Normal publication with preserved finding and both exact caller generations.",
+    "One finite received-only worker covering only genuinely new adapter/scanner/shim/caller contexts, then original result qualification.",
+    "Concrete exact preparation installation and four actual original input bindings after genuine GNU8/capture success.",
+    "Original fresh source/resource/cache/namespace gates and one complete original68-event run."
+  ]
+}

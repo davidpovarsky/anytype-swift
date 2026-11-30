@@ -1,0 +1,72 @@
+{
+  "schema": "pinkha-journal838-test-shim-custody-source-finding-v1",
+  "status": "SOURCE_FINDING_NO_ACTUAL_FAILURE_OR_NEW_EXECUTION",
+  "source": {
+    "gitBlob": "d4a8082bda77327c6f6f4ca5f46ccc46eda4fde8",
+    "bytes": 19197,
+    "sha256": "33e937796586fcb4215280ae1896f37c101ec5fe3c8800d06ccb748695c9b170"
+  },
+  "scope": "Existing generated-test entry descriptor acquisition/ownership/cleanup only; unrelated build, ELF, input, namespace, f9, selection and caps remain unchanged.",
+  "findings": [
+    {
+      "id": "JSHIM1",
+      "boundary": "acquired(operation): successful operation() -> FDS.append(fd)",
+      "mechanism": "The descriptor is returned before list registration. A registration exception loses the only local handle when the call unwinds. Signals are masked but allocation/append failure remains possible."
+    },
+    {
+      "id": "JSHIM2",
+      "boundary": "close(fd): os.close inside try followed by unconditional FDS.remove in finally",
+      "mechanism": "A close exception removes its owned record even when closure is uncertain. This can erase evidence of uncertainty; a caller catching the exception can later encounter an empty ownership list. No actual successful bypass is claimed."
+    },
+    {
+      "id": "JSHIM3",
+      "boundary": "physical(path,flags): result return precedes ancestor close in finally",
+      "mechanism": "The result is registered in global FDS, so it is not immediately lost; however an ancestor-close exception cancels the return. Whole terminal cleanup must attempt all independently certain records and retain sticky uncertainty rather than erase it or stop on the first exception."
+    },
+    {
+      "id": "JSHIM4",
+      "boundary": "main pre-exec and terminal finally loops",
+      "mechanism": "Each loop directly calls close; one exception stops later independent records. The terminal finally also calls B.close_fds before its own loop, so a boundary cleanup exception can skip own cleanup. Positive exec gate has no sticky own-custody state beyond current FD census."
+    }
+  ],
+  "actualScope": {
+    "hostReads": 0,
+    "PythonParseOrExecution": false,
+    "GNUActions": 0,
+    "testEvents": 0
+  },
+  "wholeSelectedDefinitions": {
+    "acquired": {
+      "start": 3304,
+      "bytes": 270,
+      "sha256": "477d7677469346410fb266bf7ef5168929085d0b7de9108b4a5ef9c912d8db5d",
+      "body": "def acquired(operation):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n    try:\n        fd=operation()\n        FDS.append(fd)\n        os.set_inheritable(fd,False)\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n"
+    },
+    "close": {
+      "start": 3575,
+      "bytes": 279,
+      "sha256": "dccb3db8483e54efe4eecc7f5f8272f701871da64d2ed76f6fec6b3278d43721",
+      "body": "def close(fd):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n    try:\n        if fd in FDS:\n            try:\n                os.close(fd)\n            finally:\n                FDS.remove(fd)\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n"
+    },
+    "physical": {
+      "start": 3855,
+      "bytes": 599,
+      "sha256": "69e2d8a77078a0ee8a4677ff7fb27980a5bb615d77389946921efdf8cb95fb46",
+      "body": "def physical(path,flags):\n    path=Path(path)\n    need(path.is_absolute() and '..' not in path.parts and '\\\\' not in str(path),\n         'physical absolute fixed path')\n    fd=acquired(lambda:os.open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC))\n    try:\n        for part in path.parts[1:-1]:\n            tick()\n            child=acquired(lambda:os.open(part,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd))\n            close(fd);fd=child\n        result=acquired(lambda:os.open(path.name,flags|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd))\n        return result\n    finally:\n        close(fd)\n"
+    },
+    "binary_open": {
+      "start": 6368,
+      "bytes": 1438,
+      "sha256": "7a3ffb00d969a6974fe0f979355e19172473d4ea7748aba505b0ad4bf0c5bd19",
+      "body": "def binary_open(path):\n    global READ_BINARY_BYTES\n    need(re.fullmatch(re.escape(str(BUILD/'temporary'))+\n         r'/go-build[0-9]+/b[0-9]{3}/migrationintent\\.test',path),\n         'one original Go-generated journal binary under owned RAM work')\n    fd=physical(path,os.O_RDONLY|os.O_NOATIME)\n    before=ident(os.fstat(fd))\n    need(before[0]==31 and stat.S_ISREG(before[2]) and before[3:6]==[0,0,1]\n         and before[2]&0o100 and not(before[2]&0o7022) and 0<before[6]<=67108864,\n         'bounded owned ordinary executable, no setid/write alias')\n    whole=hashlib.sha256();count=0;magic=b''\n    while count<=before[6]:\n        tick()\n        requested=min(65536,before[6]-count+1)\n        need(READ_BINARY_BYTES+requested<=67108865,'prospective sole binary plus EOF allowance')\n        data=os.read(fd,requested)\n        if not data:break\n        if not magic:magic=data[:16]\n        count+=len(data);READ_BINARY_BYTES+=len(data)\n        need(count<=before[6],'exact current test binary ceiling')\n        whole.update(data)\n    need(count==before[6] and magic.startswith(b'\\x7fELF')\n         and ident(os.fstat(fd))==before==metadata(path),'whole current binary and full11 stable')\n    elf=CORE.elf_metadata(fd,count,tick,charge_elf,reserve_elf)\n    need(ident(os.fstat(fd))==before==metadata(path),'same binary after bounded ELF ranges')\n    return fd,{'path':path,'bytes':count,'sha256':whole.hexdigest(),'metadata':before},elf\n"
+    }
+  },
+  "terminalTail": "if __name__=='__main__':\n    try:\n        main()\n    except BaseException as error:\n        try:\n            os.write(2,('JOURNAL68_TEST_ENTRY_REFUSED '+type(error).__name__+': '+str(error))[:2048].encode()+b'\\n')\n        finally:\n            raise SystemExit(79)\n    finally:\n        signal.setitimer(signal.ITIMER_REAL,0)\n        if B is not None:\n            B.close_fds()\n        for fd in list(FDS):\n            close(fd)\n",
+  "preExecTail": "    for fd in list(FDS):\n        if fd!=binary_fd:close(fd)\n    B.close_fds()\n    need(B.self_fds()==sorted([0,1,2,binary_fd]) and not os.get_inheritable(binary_fd),\n         'only one owned CLOEXEC executable descriptor survives')\n    live_floors()\n    tick()\n    signal.setitimer(signal.ITIMER_REAL,0)\n    for s,handler in previous.items():signal.signal(s,handler)\n    os.execve(binary_fd,sys.argv[3:],after_env)\n\n",
+  "separateParserCapProof": {
+    "gitBlob": "7c3bae73b6344978b8a0d3bb74aa18a49193b2c4",
+    "bytes": 11772,
+    "sha256": "784f34be67466a517b649300eb00a0c59855cb658466381b38446fbf732b6338"
+  },
+  "recommendation": "Minimal explicit preallocated/masked/sticky-uncertain ownership and independent cleanup from the already reviewed pattern, with a positive transfer/exec gate. Preserve all current paths, limits, selection and independent boundary scope. Do not replay old accepted suites; only genuinely distinct shim contexts if required."
+}
