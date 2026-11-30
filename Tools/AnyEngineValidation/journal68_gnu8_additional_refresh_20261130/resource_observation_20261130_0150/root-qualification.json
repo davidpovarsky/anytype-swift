@@ -1,0 +1,156 @@
+{
+  "schema": "pinkha-root-gnu8-current-resource-observation-qualification-v1",
+  "status": "ORIGINAL_OBSERVATION_COMPLETE_GNU_AND_JOURNAL_DEV_FLOOR_BLOCKED",
+  "source": {
+    "gitBlob": "d50ca9973e647a94f96920e16ed3a9bc5e5870a4",
+    "bytes": 2158,
+    "sha256": "90bed00feb970dbcd1fc205da43b9827d3b419f750d3c066de266d825e71d23b"
+  },
+  "originalProvider": {
+    "gitBlob": "548dd7d368c6427273c59f214aa7d9f8dacd53c9",
+    "bytes": 1586,
+    "sha256": "44f52cdda124e0b9c0ea2675c569462768b7b929bfd65c4d2eeb487a232de0a2"
+  },
+  "completeReturnedOutput": {
+    "gitBlob": "2fa39fe6bbdbd13b47a52e380245af09b7bdac1e",
+    "bytes": 1047,
+    "sha256": "e22e549074b3067c4eed5079dafe5bad275a4a3c586bc39b5bd5504528ba9053"
+  },
+  "actual": {
+    "observedUTC": "2026-11-30T01:50:37.335895+00:00",
+    "providerDurationSeconds": 0.05,
+    "returncode": 0,
+    "internalSeconds": 0.0001647602766752243,
+    "filesystemRows": [
+      {
+        "availableBytes": 1328312320,
+        "blockBytes": 4096,
+        "freeInodes": 5228226,
+        "path": "/",
+        "totalBytes": 50884108288
+      },
+      {
+        "availableBytes": 485548032,
+        "blockBytes": 4096,
+        "freeInodes": 5354461,
+        "path": "/mnt/development",
+        "totalBytes": 108259958784
+      },
+      {
+        "availableBytes": 1046790144,
+        "blockBytes": 4096,
+        "freeInodes": 1284701,
+        "path": "/dev/shm",
+        "totalBytes": 6253342720
+      }
+    ],
+    "MemAvailableBytes": 3391078400,
+    "memoryRecordBytes": 1532,
+    "appliedLimits": [
+      {
+        "applied": [
+          "67108864",
+          "67108864"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "name": "AS"
+      },
+      {
+        "applied": [
+          "2",
+          "2"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "name": "CPU"
+      },
+      {
+        "applied": [
+          "32",
+          "32"
+        ],
+        "before": [
+          "1024",
+          "524288"
+        ],
+        "name": "NOFILE"
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "name": "FSIZE"
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "0",
+          "-1"
+        ],
+        "name": "CORE"
+      }
+    ]
+  },
+  "comparison": {
+    "unchangedFloors": {
+      "GNU": {
+        "rootInitial": 1090519040,
+        "rootLive": 1073741824,
+        "developmentLive": 536870912,
+        "memoryInitial": 1073741824
+      },
+      "Journal": {
+        "rootMinimum": 1073741824,
+        "developmentInitial": 654311424,
+        "developmentLive": 536870912,
+        "memoryInitial": 1409286144
+      },
+      "Native56": {
+        "rootInitial": 2181038080,
+        "developmentInitial": 1744830464,
+        "memoryInitial": 3221225472
+      }
+    },
+    "GNU": {
+      "rootInitialPass": true,
+      "developmentPass": false,
+      "developmentShortfall": 51322880,
+      "memoryPass": true
+    },
+    "Journal": {
+      "developmentInitialShortfall": 168763392,
+      "developmentLiveShortfall": 51322880
+    },
+    "Native56": {
+      "rootInitialShortfall": 852725760,
+      "developmentInitialShortfall": 1259282432,
+      "memoryPass": true
+    }
+  },
+  "scope": {
+    "oneObservation": true,
+    "noCapacityRecoveryOrCauseClaim": true,
+    "noEarlierResultsChanged": true,
+    "noDeletion": true,
+    "noDirectoryEnumeration": true,
+    "noUserPayloadReads": true,
+    "noCompilerOrSubprocess": true,
+    "noRuntimeOrInstallationGrant": true,
+    "providerOptionalFlags": "Synchronous structured envelope does not expose explicit truncation/error/timeout flags; their absence is preserved.",
+    "returnedOutputFraming": "Exact connector-returned output retained without appended LF; no claim that it is raw pipe framing."
+  },
+  "next": "Do not install or launch while current DEV is below unchanged512MiB floor. Coordinate capacity with W3. No unchanged automatic retry."
+}
