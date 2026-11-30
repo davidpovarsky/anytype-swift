@@ -1,0 +1,58 @@
+{
+  "schema": "pinkha-application-stage-original-custody-contract-v1",
+  "status": "SOURCE_ONLY_PENDING_ACTUAL_FULL_APPLICATION_PRODUCT",
+  "helper": {
+    "gitBlob": "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+    "bytes": 51709,
+    "sha256": "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74"
+  },
+  "caller": {
+    "gitBlob": "710611daae87411f3d4aab5d18a156c169f6132c",
+    "bytes": 72218,
+    "sha256": "720eb8d5c4f8534c5f81ddf4530a2a5ab511818572dab3fba51b1c80941d6d79"
+  },
+  "proofs": "resolution.checkoutProofs",
+  "stages": [
+    "after-resolve",
+    "after-app",
+    "after-ui"
+  ],
+  "addedStageField": "stage",
+  "fields": [
+    {
+      "originField": "workspaceState",
+      "copiedField": "workspaceStateOriginal",
+      "memberPattern": "evidence/application-originals/<stage>.workspace-state.original.json"
+    },
+    {
+      "originField": "actualResolvedLock",
+      "copiedField": "actualResolvedLockOriginal",
+      "memberPattern": "evidence/application-originals/<stage>.resolved-lock.original.json"
+    }
+  ],
+  "referenceSchema": [
+    "path",
+    "bytes",
+    "sha256"
+  ],
+  "perStageConditions": [
+    "proof.stage equals the checkoutProofs stage key",
+    "Copied originals are created O_EXCL|O_NOFOLLOW with whole fsync/readback through the original retain method",
+    "Copied bytes/SHA256 exactly equal that stage's literal live-origin reference",
+    "Copied original basename is the fixed stage plus declared suffix",
+    "Every retained lock equals the genuine whole resolved lock",
+    "Complete original approved remote identities, revisions and local package table remain exact"
+  ],
+  "receiverRule": "Admit only six distinct copied-original references in artifact custody. Preserve live-origin references in each stage proof; do not use one global live-path alias, because workspace-state bytes may differ across stages.",
+  "unchanged": [
+    "Original installer and both genuine profile generation stages",
+    "Original resolver and full graph_rows predicate",
+    "Actual selected13/native/Swift/source module checks",
+    "Original four full-build SDK checks",
+    "Original App/UI compile argv and compiler membership",
+    "Original process/descendant/resource/deadline checks",
+    "Selected13 observation controller/helper/workflow"
+  ],
+  "runtimeInvocations": 0,
+  "testsExecuted": 0
+}

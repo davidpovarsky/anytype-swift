@@ -1,0 +1,36 @@
+def environment(developer_directory):
+    require(platform.system() == "Darwin" and platform.machine() == "arm64"
+            and sys.version_info[:2] == (3, 12), "Actual hosted Darwin arm64 Python3.12 required")
+    require(os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_OS") == "macOS"
+            and os.environ.get("RUNNER_ARCH") == "ARM64"
+            and os.environ.get("GITHUB_REPOSITORY") == REPOSITORY
+            and os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == BRANCH,
+            "Only the exact repository-owned hosted request push is admitted")
+    require(os.environ.get("GITHUB_WORKFLOW_REF") == REPOSITORY + "/" + WORKFLOW + "@" + BRANCH,
+            "Exact new hosted MiniApps workflow identity required")
+    for name in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
+        require(re.fullmatch(r"[1-9][0-9]*", os.environ.get(name, "")), "Actual hosted run identity required")
+    require(re.fullmatch(r"[0-9a-f]{40}", os.environ.get("GITHUB_SHA", "")), "Actual workflow source SHA required")
+    require(os.environ.get("GITHUB_JOB") == "miniapps", "One selected complete journey per hosted job")
+    uid, gid = os.getuid(), os.getgid()
+    require(uid == os.geteuid() and gid == os.getegid() and uid > 0, "Actual non-root hosted account required")
+    home = physical(Path(pwd.getpwuid(uid).pw_dir), True)
+    require(home == physical(Path.home(), True) and home.stat().st_uid == uid, "Actual hosted home differs")
+    workspace = physical(Path(os.environ["GITHUB_WORKSPACE"]), True)
+    temporary = physical(Path(os.environ["RUNNER_TEMP"]), True)
+    require(workspace.stat().st_uid == temporary.stat().st_uid == uid, "Current hosted roots have another owner")
+    require(isinstance(developer_directory, str) and developer_directory.startswith("/Applications/Xcode")
+            and developer_directory.endswith(".app/Contents/Developer"), "Qualified exact installed Xcode path is unbound")
+    developer = physical(Path(developer_directory), True)
+    require(os.environ.get("DEVELOPER_DIR") == str(developer), "The exact admitted developer path must be selected")
+    return {"schema": "pinkha-hosted-miniapps-context-v1",
+            "executionEnvironment": "GitHub-Actions-owned-current-miniapps",
+            "repository": REPOSITORY, "workflowPath": WORKFLOW,
+            "workflowSourceCommit": os.environ["GITHUB_SHA"],
+            "runID": os.environ["GITHUB_RUN_ID"], "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+            "job": "miniapps", "runnerName": os.environ.get("RUNNER_NAME"),
+            "runnerUID": uid, "runnerGID": gid, "home": str(home), "workspace": str(workspace),
+            "runnerTemp": str(temporary), "developerDir": str(developer),
+            "architecture": platform.machine(), "platform": platform.system(),
+            "pythonExecutable": str(Path(sys.executable).resolve()), "pythonVersion": sys.version,
+            "scalewayIdentityOrLocksClaimed": False}

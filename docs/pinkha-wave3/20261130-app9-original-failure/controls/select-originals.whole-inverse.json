@@ -1,0 +1,54 @@
+{
+  "before": {
+    "bytes": 4878,
+    "sha256": "5f494189b6238ae8739e5db31f8339e75acc8e39e75278461768d245ddcf9b8c",
+    "gitBlob": "3bc21a4dce7c465ee165fcb931e137dfed89c3a8"
+  },
+  "after": {
+    "bytes": 5009,
+    "sha256": "8f29e970134189d34a985e59024a0ecc9c1c8a2e5210fd9cf1913ca171d7cd7a",
+    "gitBlob": "f4da4e4ff6af815b6a331161ec5ed6ad2cca010d"
+  },
+  "operations": [
+    {
+      "beforeOffset": 89,
+      "afterOffset": 89,
+      "before": "ROOT=pathlib.Path(\"/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody\")\n",
+      "after": "ROOT=pathlib.Path(\"/workspace/scratch/ae335eba85e3/miniapps_otzaria/app9/original-custody\")\n"
+    },
+    {
+      "beforeOffset": 218,
+      "afterOffset": 221,
+      "before": "NAMES=[\"failure.json\",\"admission.json\",\"current-generated-swift-admission.json\",\"current-native-input-admission.json\",\"current-module-trees.json\",\"main56-seed-staging.json\",\"main56-checkouts-after-resolve.json\",\"source-contract.json\",\"dependencies-after-resolve.json\",\"commands/swift-version/original.log\",\"commands/xcode-version/original.log\",\"commands/resolve-current-main56/command.json\",\"commands/resolve-current-main56/process-exit.json\",\"commands/resolve-current-main56/result.json\",\"commands/app/command.json\",\"commands/app/process-exit.json\",\"commands/app/result.json\",\"current-sdk-materialization.json\",\"equatable-macro-approval-before-app.json\",\"main56-resolution-before-compiler.json\",\"native-original-identity.json\"]\n",
+      "after": "NAMES=[\"failure.json\", \"admission.json\", \"current-generated-swift-admission.json\", \"current-native-input-admission.json\", \"current-module-trees.json\", \"main56-seed-staging.json\", \"main56-checkouts-after-resolve.json\", \"source-contract.json\", \"dependencies-after-resolve.json\", \"commands/swift-version/original.log\", \"commands/xcode-version/original.log\", \"commands/resolve-current-main56/command.json\", \"commands/resolve-current-main56/process-exit.json\", \"commands/resolve-current-main56/result.json\", \"commands/app/command.json\", \"commands/app/process-exit.json\", \"commands/app/result.json\", \"current-sdk-materialization.json\", \"equatable-macro-approval-before-app.json\", \"main56-resolution-before-compiler.json\", \"native-original-identity.json\", \"commands/app/original.log\", \"source-before.json\", \"source-after-resolve.json\", \"dependencies-before.json\"]\n"
+    },
+    {
+      "beforeOffset": 2288,
+      "afterOffset": 2419,
+      "before": "require(hashlib.sha256(raw).hexdigest()==\"c4e5052001d6a6e1cee18b77b5f0eef8b2ab7eed9e1bbec4e660cc6df8d77002\",\"whole original index\")\n",
+      "after": "require(hashlib.sha256(raw).hexdigest()==\"69d847ea535c6b7a525d8a4b635855bdfac0bf6ec131af213724f145595fad79\",\"whole original index\")\n"
+    },
+    {
+      "beforeOffset": 2690,
+      "afterOffset": 2821,
+      "before": "require(hashlib.sha256(raw).hexdigest()==\"c992b892f1a235e9ef9967321d6e58d014be3937935bb25e5e22697287fb7f65\",\"whole causal original\")\n",
+      "after": "require(hashlib.sha256(raw).hexdigest()==\"d9e2db034ab55082bda62224991cbfdc3cefad2d3280c81f4673afa0ad2a859e\",\"whole causal original\")\n"
+    },
+    {
+      "beforeOffset": 3152,
+      "afterOffset": 3283,
+      "before": "  require(len(z.infolist())==757 and set(z.namelist())==set(mapping),\"whole original member closure\")\n",
+      "after": "  require(len(z.infolist())==758 and set(z.namelist())==set(mapping),\"whole original member closure\")\n"
+    },
+    {
+      "beforeOffset": 4159,
+      "afterOffset": 4290,
+      "before": "result={\"schema\":\"app8-selected-whole-originals-v1\",\"status\":\"PASS\",\"admission\":admission,\"archiveMetadataBefore\":before,\"archiveMetadataAfter\":before,\"rows\":rows,\"childrenStarted\":0,\"artifactDownloads\":0,\"allOriginalsUnchanged\":True,\"elapsedSeconds\":time.monotonic()-START}\n",
+      "after": "result={\"schema\":\"app9-selected-whole-originals-v1\",\"status\":\"PASS\",\"admission\":admission,\"archiveMetadataBefore\":before,\"archiveMetadataAfter\":before,\"rows\":rows,\"childrenStarted\":0,\"artifactDownloads\":0,\"allOriginalsUnchanged\":True,\"elapsedSeconds\":time.monotonic()-START}\n"
+    }
+  ],
+  "forwardExact": true,
+  "reverseExact": true,
+  "sourceMutation": false,
+  "newSelection": "Add full original App log, source snapshots before/after genuine resolve, and dependencies-before; remain inside original64MiB selected budget."
+}

@@ -610,8 +610,17 @@ class ApplicationInputs:
             found[name] = {"path": str(location), "revision": head, "packageRef": package}
         require(set(found) == set(expected) and local == self.spec["expectedLocalPackages"],
                 "Complete remote/local Application graph differs")
-        result = {"workspaceState": self.h["file_ref"](state_path), "checkouts": found, "localPackages": local,
-                  "actualResolvedLock": self.h["file_ref"](lock_path), "historicalMain56Claimed": False}
+        require(stage in ("after-resolve", "after-app", "after-ui"),
+                "Fixed original compiler checkout stage required")
+        workspace_origin, lock_origin = self.h["file_ref"](state_path), self.h["file_ref"](lock_path)
+        require(workspace_origin["bytes"] == len(state_raw) and workspace_origin["sha256"] == digest(state_raw)
+                and lock_origin["bytes"] == len(raw) and lock_origin["sha256"] == digest(raw),
+                "Actual original workspace/lock changed before stage custody")
+        workspace_original = self.retain(stage + ".workspace-state.original.json", state_raw)
+        lock_original = self.retain(stage + ".resolved-lock.original.json", raw)
+        result = {"stage": stage, "workspaceState": workspace_origin, "checkouts": found, "localPackages": local,
+                  "actualResolvedLock": lock_origin, "historicalMain56Claimed": False,
+                  "workspaceStateOriginal": workspace_original, "actualResolvedLockOriginal": lock_original}
         self.h["write"](self.evidence / ("application-checkouts-" + stage + ".json"), result)
         return result
 
@@ -726,12 +735,23 @@ def admit_application_product_inputs(receipt, read_original, specification_raw, 
     require(resolver["logSHA256"] == digest(body(resolution["resolverLog"])), "Actual resolver log differs")
     require(set(resolution["checkoutProofs"]) == {"after-resolve", "after-app", "after-ui"},
             "Complete original checkout stages required")
-    for reference in resolution["checkoutProofs"].values():
+    for stage, reference in resolution["checkoutProofs"].items():
         proof = decode(body(reference))
-        require(body(proof["actualResolvedLock"]) == genuine_lock
+        require(proof.get("stage") == stage, "Actual checkout evidence stage differs")
+        originals = {}
+        for key, copied_key, suffix in (("workspaceState", "workspaceStateOriginal", ".workspace-state.original.json"),
+                                        ("actualResolvedLock", "actualResolvedLockOriginal", ".resolved-lock.original.json")):
+            origin, copied = proof[key], proof[copied_key]
+            raw = body(copied)
+            require(isinstance(origin, dict) and set(origin) == {"path", "bytes", "sha256"}
+                    and isinstance(origin["path"], str) and Path(origin["path"]).is_absolute()
+                    and origin["path"] != copied["path"] and Path(copied["path"]).name == stage + suffix
+                    and origin["bytes"] == len(raw) and origin["sha256"] == digest(raw),
+                    "Copied stage original differs from its literal live-origin reference")
+            originals[key] = raw
+        require(originals["actualResolvedLock"] == genuine_lock
                 and set(proof["checkouts"]) == set(expected) and proof["localPackages"] == spec["expectedLocalPackages"],
                 "Actual complete compiler checkout identity set differs")
-        body(proof["workspaceState"])
         for name, checkout in proof["checkouts"].items():
             require(checkout["revision"] == expected[name]["state"]["revision"]
                     and checkout["packageRef"]["identity"] == name

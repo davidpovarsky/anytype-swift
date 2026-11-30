@@ -1,0 +1,29 @@
+{
+  "before": {
+    "bytes": 9911,
+    "sha256": "78fc00415061bb426ad3314b7196f27ffd1689ab0e2da9e2bd08768001907592",
+    "gitBlob": "bc49a6919d10ce89b00a7b4aa0d825135b1124a3"
+  },
+  "after": {
+    "bytes": 9917,
+    "sha256": "77cb2872986154c6d295885d8e17ab44fa2ebd5a84fecec23d96b530bc668cc3",
+    "gitBlob": "1bb60c39e0a1e579f9b240cab76eb2f3380e6f45"
+  },
+  "operations": [
+    {
+      "beforeOffset": 115,
+      "afterOffset": 115,
+      "before": "S=json.loads(\"{\\\"root\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody\\\",\\\"archive\\\":{\\\"bytes\\\":446574741,\\\"mode\\\":384,\\\"path\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody/app.evidence.original.zip\\\",\\\"sha256\\\":\\\"fcb52efba4ba489d780e5f11e2d30bbff7f4e01d8eb00f3318488e1d6f1cea31\\\"},\\\"index\\\":{\\\"name\\\":\\\"app.zip-members.original.json\\\",\\\"bytes\\\":174446,\\\"sha256\\\":\\\"c4e5052001d6a6e1cee18b77b5f0eef8b2ab7eed9e1bbec4e660cc6df8d77002\\\"},\\\"rows\\\":[\\\"commands/app/command.json\\\",\\\"commands/app/process-exit.json\\\",\\\"commands/app/result.json\\\",\\\"current-sdk-materialization.json\\\",\\\"equatable-macro-approval-before-app.json\\\",\\\"main56-resolution-before-compiler.json\\\",\\\"native-original-identity.json\\\"],\\\"log\\\":\\\"commands/app/original.log\\\",\\\"failure\\\":\\\"failure.json\\\",\\\"admissionBytes\\\":2315255808,\\\"liveBytes\\\":2281701376,\\\"memoryBytes\\\":1073741824,\\\"maxSelectedBytes\\\":65536,\\\"maxLogBytes\\\":33554432,\\\"deadline\\\":40}\")\n",
+      "after": "S=json.loads(\"{\\\"root\\\":\\\"/workspace/scratch/ae335eba85e3/miniapps_otzaria/app9/original-custody\\\",\\\"archive\\\":{\\\"bytes\\\":446657608,\\\"mode\\\":384,\\\"path\\\":\\\"/workspace/scratch/ae335eba85e3/miniapps_otzaria/app9/original-custody/app.evidence.original.zip\\\",\\\"sha256\\\":\\\"64fe9ba3856c474ac2a7da04c5d108999f82bd09e5fd811b74f4759360390cb8\\\"},\\\"index\\\":{\\\"name\\\":\\\"app.zip-members.original.json\\\",\\\"bytes\\\":174637,\\\"sha256\\\":\\\"69d847ea535c6b7a525d8a4b635855bdfac0bf6ec131af213724f145595fad79\\\"},\\\"rows\\\":[\\\"commands/app/command.json\\\",\\\"commands/app/process-exit.json\\\",\\\"commands/app/result.json\\\",\\\"current-sdk-materialization.json\\\",\\\"equatable-macro-approval-before-app.json\\\",\\\"main56-resolution-before-compiler.json\\\",\\\"native-original-identity.json\\\"],\\\"log\\\":\\\"commands/app/original.log\\\",\\\"failure\\\":\\\"failure.json\\\",\\\"admissionBytes\\\":2315255808,\\\"liveBytes\\\":2281701376,\\\"memoryBytes\\\":1073741824,\\\"maxSelectedBytes\\\":65536,\\\"maxLogBytes\\\":33554432,\\\"deadline\\\":40}\")\n"
+    },
+    {
+      "beforeOffset": 4303,
+      "afterOffset": 4309,
+      "before": "  require(set(z.namelist())==set(mapping) and len(z.namelist())==757,\"original exact complete member names\")\n",
+      "after": "  require(set(z.namelist())==set(mapping) and len(z.namelist())==758,\"original exact complete member names\")\n"
+    }
+  ],
+  "forwardExact": true,
+  "reverseExact": true,
+  "scope": "Exact App9 original archive/index and observed complete member count; every helper/cap/causal predicate unchanged."
+}

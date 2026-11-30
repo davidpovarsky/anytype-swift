@@ -1,0 +1,94 @@
+{
+  "schema": "pinkha-hosted-miniapps-twelve-actual-handoff-v1",
+  "status": "PASS_TWELVE_NEW_PURE_BOUNDARIES_ONLY",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceHandoff": "38ef5a1ae96a30adb1ec08e513266f3512eca923",
+  "frozenPlan": "57caff4c1872be191aed007b07a65f3d81619b09",
+  "index": {
+    "path": "source-index.json",
+    "repositoryPath": "docs/pinkha-wave3/20261130-hosted-miniapps-offline-twelve/source-index.json",
+    "mode": "100644",
+    "bytes": 8350,
+    "sha256": "2f0c3762927f08e7b2e50d797bfdd104b29cc4ba173ea3d96e0c65ecfc78bf40",
+    "gitBlob": "c205593d8c5d9a52a3e186f84b8bf3a4a0b0436b"
+  },
+  "custody": {
+    "path": "primary-custody.json",
+    "repositoryPath": "docs/pinkha-wave3/20261130-hosted-miniapps-offline-twelve/primary-custody.json",
+    "mode": "100644",
+    "bytes": 5169,
+    "sha256": "e637e9768fe2622c45dc6e4a46d0a33b697d517c12eec92b69d797a5401d3bc3",
+    "gitBlob": "a5a13a8cc867a69a5cb4a253a1d8a956b98b20f0"
+  },
+  "qualification": {
+    "path": "offline12-control1/qualification.json",
+    "mode": "100644",
+    "bytes": 8666,
+    "sha256": "6efbdc4c7e5f8a1f7463f3690a15cd64da0a7e825fd7e527e7c31a8e8cf1afb3",
+    "gitBlob": "8227fdc0c50d63128899249f42f5161649c7066d",
+    "repositoryPath": "docs/pinkha-wave3/20261130-hosted-miniapps-offline-twelve/offline12-control1/qualification.json"
+  },
+  "receipt": {
+    "path": "offline12-actual1/receipt.json",
+    "mode": "100644",
+    "bytes": 4460,
+    "sha256": "44f42767b35d9eb85dbe84ec2174b6308f12da458ba2399858dd2f82909bcc33",
+    "gitBlob": "4ff93374cde2596bf6fff92d064ea5ddaa396d01",
+    "repositoryPath": "docs/pinkha-wave3/20261130-hosted-miniapps-offline-twelve/offline12-actual1/receipt.json"
+  },
+  "actual": {
+    "newMethods": 12,
+    "failed": 0,
+    "skipped": 0,
+    "unittestSeconds": 0.021,
+    "ownerSeconds": 0.11220896999293473,
+    "providerExitCode": 0,
+    "peakRSSKiB": 23688,
+    "audit": {
+      "denied": [],
+      "writeChecks": 16,
+      "processAttempts": 0,
+      "networkAttempts": 0
+    },
+    "childObservations": [
+      {
+        "pid": 2,
+        "at": 1796032538.2909696,
+        "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+        "reapingRequested": false,
+        "status": "NO_CHILDREN_ECHILD",
+        "errno": 10
+      },
+      {
+        "pid": 2,
+        "at": 1796032538.4019804,
+        "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+        "reapingRequested": false,
+        "status": "NO_CHILDREN_ECHILD",
+        "errno": 10
+      }
+    ],
+    "wholeFrozenAndStagedSourceUnchanged": true,
+    "fixtureDirectoriesRemaining": [],
+    "ownerPolicy": {
+      "wallSeconds": 60,
+      "cpuSeconds": 15,
+      "addressSpaceBytes": 268435456,
+      "fileBytes": 16777216,
+      "ownedBytes": 16777216,
+      "maximumOwnedEntries": 512,
+      "freshFreeBytes": 1224736768,
+      "liveFreeBytes": 1207959552,
+      "expectedMethods": 12,
+      "candidateChildren": 0,
+      "networkOperations": 0
+    }
+  },
+  "execution": "One local same-process unittest invocation; no Darwin, Swift, native, App, simulator, product, network or child-process execution.",
+  "priorTests": "No prior five, eleven, twelve, eighteen, package22 or original Mini8/fresh-file journey replay.",
+  "failurePreservation": "A later read-only full-stat custody observer refusal is retained; corrected O_NOATIME nine-field reads passed without rerunning tests.",
+  "frozenSourceAltered": false,
+  "originalPlanRetainedWithNotRunStatus": true,
+  "productReferencesRemainNull": true,
+  "refsChanged": false
+}

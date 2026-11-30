@@ -1,0 +1,94 @@
+{
+  "schema": "pinkha-root-reviewed-receiver-and-app9-evidence-v1",
+  "reviewedAtUTC": "2026-11-30T11:03:25Z",
+  "sourceBase": "1b99d7261cb7e4b0da5335d33ba3c0beb8aae497",
+  "sourceBaseTree": "e6a3593198f8fef335c891e51a13e34ac6f3c072",
+  "scope": "Evidence-only publication. No operational source, workflow, activation, ref ownership or product/runtime gate is changed.",
+  "packets": [
+    {
+      "name": "App9",
+      "prefix": "docs/pinkha-wave3/20261130-app9-original-failure",
+      "handoff": "2e7b10c307a6aa48297a80a47a0831a8a8b09e2e",
+      "index": "fa43f01d215277ccd95bdcfee9da0e2b8f0c5bf3",
+      "payloadPaths": 52
+    },
+    {
+      "name": "MiniPure",
+      "prefix": "docs/pinkha-wave3/20261130-hosted-miniapps-offline-twelve",
+      "handoff": "23c488eb98412da9cf6ee61b98fe086b44109ae9",
+      "index": "c205593d8c5d9a52a3e186f84b8bf3a4a0b0436b",
+      "payloadPaths": 21
+    },
+    {
+      "name": "Hosted",
+      "prefix": "docs/pinkha-wave3/20261130-hosted-miniapps-prepared-source",
+      "handoff": "38ef5a1ae96a30adb1ec08e513266f3512eca923",
+      "index": "66525b0c9e49d3df1a28b63d2b3e3ac69e757633",
+      "payloadPaths": 65
+    },
+    {
+      "name": "fullCustody",
+      "prefix": "docs/pinkha-wave3/20261130-application-stage-originals",
+      "handoff": "4ace1d4b5bf5866df7a13cd53692a0b4c8983fec",
+      "index": "18550e4bc408cd85f75cbddf9f2b74a955305301",
+      "payloadPaths": 8
+    },
+    {
+      "name": "receiver",
+      "prefix": "docs/pinkha-wave3/20261130-application-copied-original-receiver",
+      "handoff": "9d02bc88f94e0a5c26a142173da97279fa729952",
+      "index": "e5b78a2b6a6eb3cd816b660aaf53c8f4433cd020",
+      "payloadPaths": 5
+    },
+    {
+      "name": "miniAudit",
+      "prefix": "docs/pinkha-wave3/20261130-hosted-miniapps-semantic-review",
+      "handoff": "956bace728602f28d0b34a247407dfbe0c3721f1",
+      "index": "54428ca649f3181efec8af56a03e97a86c820544",
+      "payloadPaths": 2
+    }
+  ],
+  "rootReview": {
+    "wholePrimaryBodiesRead": true,
+    "hostedOriginalInverse": "8 pairs / 74 operations whole forward and reverse PASS",
+    "hostedSemanticReview": "Entry, materializer, original process/simulator ownership and new runtime/context source reviewed; no new scoped blocker.",
+    "applicationStageOriginalsInverse": [
+      {
+        "beforePath": "before/application_inputs.py",
+        "afterPath": "after/application_inputs.py",
+        "ops": 2,
+        "wholeForward": true,
+        "wholeReverse": true
+      },
+      {
+        "beforePath": "before/build_application.py",
+        "afterPath": "after/build_application.py",
+        "ops": 1,
+        "wholeForward": true,
+        "wholeReverse": true
+      }
+    ],
+    "applicationStageOriginals": "Six distinct retained original workspace/lock copies; literal live-origin fields remain metadata. Original full graph/local-source/lock gates retained.",
+    "receiver": "Pure six-copy verifier is inactive and does not yet constitute complete Application admission. Full integrated receiver implementation remains in progress.",
+    "app9": "Actual original build failure preserved, no tests/products. Missing PinkhaHanlinUI import already fixed in41b. Separate GitHub ibtoold termination remains disclosed.",
+    "offlinePure": "12 actual pure boundary methods passed once; no replay and no product acceptance credit.",
+    "accountACKReview": "Source authorizers, durable intent/readback-before-ACK, cold saved-account/Space and R1/R2 drain reviewed by Mini. Pending-HTTP account transition and crash/powerloss boundaries remain separately unaccepted."
+  },
+  "actualSelected13": {
+    "runID": "46403694451",
+    "sourceCommit": "1b99d7261cb7e4b0da5335d33ba3c0beb8aae497",
+    "status": "FAIL_BEFORE_INSTALLER_DEVELOPER_DIR",
+    "installerInvocations": 0,
+    "resolverInvocations": 0,
+    "compilerInvocations": 0,
+    "repairPending": true
+  },
+  "runtimeProducts": {
+    "app": null,
+    "ui": null,
+    "companion": null
+  },
+  "releaseArchive": null,
+  "ipa": null,
+  "testflight": null
+}

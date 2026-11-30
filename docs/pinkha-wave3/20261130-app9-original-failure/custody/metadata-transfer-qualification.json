@@ -1,0 +1,20 @@
+{
+  "exactOriginalPrimaryDecodedBodies": {
+    "app9-run.original.json": {
+      "bytes": 13646,
+      "sha256": "0d2642e438e3f54c228def327a091ba627ab423e72c1d960db372420e76aa744"
+    },
+    "app9-job.original.log": {
+      "bytes": 31294,
+      "sha256": "06e4f3aff9de60c831c001452b5c33271864767c746127ce047f407f9296cb26"
+    }
+  },
+  "stagingCorrections": [
+    {
+      "path": "app9-run.original.json",
+      "beforeBytes": 13647,
+      "beforeSHA256": "bfe79cd52a31d75118348752b04025ab96e0205c5292697525ff88a59e921d11",
+      "correction": "Remove the one local staging final newline to retain the exact decoded primary response bytes."
+    }
+  ]
+}

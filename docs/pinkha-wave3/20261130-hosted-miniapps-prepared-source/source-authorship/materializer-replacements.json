@@ -1,0 +1,102 @@
+[
+  [
+    "from hosted_editor_context import require, relative, stable, sha, git_blob, decode, put, write as context_write",
+    "from hosted_context import require, relative, stable, sha, git_blob, decode, put, write as context_write, safe_environment"
+  ],
+  [
+    "ROLE_CAPS = {\"appEvidence\": 512 * MIB, \"appProducts\": 2 * GIB + 32 * MIB, \"previousWindow\": 2 * MIB}",
+    "ROLE_CAPS = {\"appEvidence\": 512 * MIB, \"appProducts\": 2 * GIB + 32 * MIB, \"companionEvidence\": 2 * GIB + 32 * MIB, \"previousWindow\": 2 * MIB}"
+  ],
+  [
+    "    require(role in (\"appEvidence\", \"appProducts\", \"previousWindow\"),",
+    "    require(role in (\"appEvidence\", \"appProducts\", \"companionEvidence\", \"previousWindow\"),"
+  ],
+  [
+    "    require(isinstance(origin, dict) and origin.get(\"repository\") == \"davidpovarsky/anytype-swift\"",
+    "    repository = \"davidpovarsky/hanlin-ai\" if role == \"companionEvidence\" else \"davidpovarsky/anytype-swift\"\n    require(isinstance(origin, dict) and origin.get(\"repository\") == repository"
+  ],
+  [
+    "    expected_url = (\"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/\"",
+    "    expected_url = (\"https://api.github.com/repos/\" + repository + \"/actions/artifacts/\""
+  ],
+  [
+    "    require(row[\"url\"] == expected_url, \"Only the exact same-repository original artifact is permitted\")\n    token = os.environ.get(\"GH_TOKEN\") or os.environ.get(\"GITHUB_TOKEN\")",
+    "    require(row[\"url\"] == expected_url, \"Only the exact repository-specific original artifact is permitted\")\n    if role == \"companionEvidence\":\n        require(origin.get(\"credentialAuthority\") == \"ROOT_QUALIFIED_EXISTING_HANLIN_READ_ROUTE\"\n                and isinstance(origin.get(\"credentialSourceReference\"), dict),\n                \"Companion transport is inactive until an existing read authority is explicitly qualified\")\n        token = os.environ.get(\"PINKHA_COMPANION_ACTIONS_READ_TOKEN\")\n    else:\n        token = os.environ.get(\"GH_TOKEN\") or os.environ.get(\"GITHUB_TOKEN\")"
+  ],
+  [
+    "        \"User-Agent\": \"Pinkha-Current-Product-Editor\",",
+    "        \"User-Agent\": \"Pinkha-Hosted-Original-MiniApps\","
+  ],
+  [
+    "def origin_checked(record, repository_source):",
+    "def origin_checked(record, repository_source, role):"
+  ],
+  [
+    "    require(original[\"repository\"] == \"davidpovarsky/anytype-swift\"\n",
+    "    repository = \"davidpovarsky/hanlin-ai\" if role == \"companionEvidence\" else \"davidpovarsky/anytype-swift\"\n    require(original[\"repository\"] == repository\n"
+  ],
+  [
+    "            and run[\"status\"] == \"completed\" and run[\"conclusion\"] == \"success\"",
+    "            and run[\"status\"] == \"completed\" and (role == \"companionEvidence\" or run[\"conclusion\"] == \"success\")"
+  ],
+  [
+    "def materialize(request, controls, fixture, root, owner):",
+    "def materialize(request, controls, fixture, root, owner, command_factory):"
+  ],
+  [
+    "    require(set(spec[\"artifacts\"]) == {\"appEvidence\", \"appProducts\"}, \"Exactly two original current App artifacts required\")",
+    "    require(set(spec[\"artifacts\"]) == {\"appEvidence\", \"appProducts\", \"companionEvidence\"},\n            \"Exactly two actual App artifacts and the separate original companion envelope required\")"
+  ],
+  [
+    "    identities = [(str(row[\"origin\"][\"runID\"]), row[\"origin\"][\"attempt\"]) for row in spec[\"artifacts\"].values()]",
+    "    identities = [(str(spec[\"artifacts\"][name][\"origin\"][\"runID\"]), spec[\"artifacts\"][name][\"origin\"][\"attempt\"])\n                  for name in (\"appEvidence\", \"appProducts\")]"
+  ],
+  [
+    "    for role in (\"appEvidence\", \"appProducts\"):\n        row = spec[\"artifacts\"][role]\n        origin = origin_checked(row, request[\"appSource\"][\"commit\"])",
+    "    for role in (\"appEvidence\", \"appProducts\", \"companionEvidence\"):\n        row = spec[\"artifacts\"][role]\n        source = (request[\"productContract\"][\"companion\"][\"source\"][\"commit\"] if role == \"companionEvidence\"\n                  else request[\"appSource\"][\"commit\"])\n        origin = origin_checked(row, source, role)"
+  ],
+  [
+    "        require(row[\"name\"] == expected_name, \"Current App artifact name differs\")",
+    "        if role == \"companionEvidence\":\n            expected_name = \"app-split-\" + str(origin[\"runID\"])\n        require(row[\"name\"] == expected_name, \"Exact source-declared original artifact name differs\")"
+  ],
+  [
+    "                   \"artifactBytes\": row[\"download\"][\"bytes\"], \"artifactSHA256\": row[\"download\"][\"sha256\"]}\n        path = download_artifact",
+    "                   \"artifactBytes\": row[\"download\"][\"bytes\"], \"artifactSHA256\": row[\"download\"][\"sha256\"]}\n        if role == \"companionEvidence\":\n            binding.update(request[\"companionTransport\"])\n        path = download_artifact"
+  ],
+  [
+    "            and contract[\"schema\"] == \"pinkha-current-editor-matrix-product-input-v1\",\n            \"Only the reviewed current editor contract may be materially bound\")",
+    "            and contract[\"schema\"] in (\"pinkha-current-mounted-product-input-v1\", \"pinkha-current-files-isolation-product-input-v1\"),\n            \"Only a reviewed whole original MiniApps product contract may be materially bound\")"
+  ],
+  [
+    "    for key in (\"owner\", \"runtime\"):\n        row = contract[\"controls\"][key]\n        require(row[\"path\"] is None, \"Only an unbound control physical path may be bound\")\n        path = controls / relative(row[\"repositoryPath\"])\n        stable(path, row, PULSE, 2 * MIB)\n        contract[\"controls\"][key] = dict(row, path=str(path))",
+    "    control_rows = [(contract[\"controls\"], key) for key in (\"runner\", \"admission\", \"owner\", \"runtime\")]\n    control_rows += [(contract[\"controls\"][\"helpers\"], key) for key in contract[\"controls\"][\"helpers\"]]\n    for table, key in control_rows:\n        row = table[key]\n        require(row[\"path\"] is None, \"Only an unbound control physical path may be bound\")\n        location = relative(row[\"repositoryPath\"])\n        require(location in request[\"controlFiles\"] and all(row[k] == request[\"controlFiles\"][location][k]\n                for k in (\"bytes\", \"sha256\", \"gitBlob\")), \"Control is outside the full reviewed closure\")\n        path = controls / location\n        stable(path, row, PULSE, 2 * MIB)\n        table[key] = dict(row, path=str(path))"
+  ],
+  [
+    "    contract_ref = write(root / \"inputs/product-contract.bound.json\", contract)",
+    "    cfg = contract[\"companion\"]\n    companion_ref, manifest_ref = cfg[\"archive\"], cfg[\"manifest\"]\n    require(companion_ref[\"path\"] in custody and manifest_ref[\"path\"] in custody and cfg[\"appRoot\"] is None,\n            \"Whole literal companion original custody and fresh app destination required\")\n    manifest = decode(stable(custody[manifest_ref[\"path\"]][\"local\"][\"path\"], manifest_ref, PULSE, 32*MIB))\n    companion_zip = Path(custody[companion_ref[\"path\"]][\"local\"][\"path\"])\n    stable(companion_zip, companion_ref, PULSE, ROLE_CAPS[\"companionEvidence\"], keep=False)\n    removed = safe_environment()\n    calls = command_factory(owner)\n    app = companion_products(companion_zip, spec[\"companionZip\"], root/\"inputs/companion\", manifest, owner, calls)\n    stable(companion_zip, companion_ref, PULSE, ROLE_CAPS[\"companionEvidence\"], keep=False)\n    cfg[\"appRoot\"] = str(app)\n    contract_ref = write(root / \"inputs/product-contract.bound.json\", contract)"
+  ],
+  [
+    "\"schema\": \"pinkha-current-product-editor-original-materialization-v1\",",
+    "\"schema\": \"pinkha-hosted-miniapps-original-materialization-v1\","
+  ],
+  [
+    "        \"actualAppSource\": request[\"appSource\"], \"artifactOrigins\": providers,",
+    "        \"actualAppSource\": request[\"appSource\"], \"actualCompanionSource\":cfg[\"source\"], \"artifactOrigins\": providers,\n        \"credentialEnvironmentRemovedBeforeAnyChild\":removed, \"sameRunAcrossRepositoriesClaimed\":False,"
+  ],
+  [
+    "    return contract_ref, proof",
+    "    return contract_ref, proof, calls"
+  ],
+  [
+    "def materialize(request, controls, fixture, root, owner, command_factory):",
+    "def companion_products(archive, specification, destination, manifest, owner, calls):\n    \"\"\"Preflight the whole actual original ditto ZIP, then use its original extractor.\"\"\"\n    require(specification[\"rootName\"] == manifest[\"app_relative_path\"] == \"HanlinMiniApps.app\",\n            \"One exact original companion app root is required\")\n    expected = {row[\"path\"]: row for row in specification[\"members\"]}\n    require(len(expected) == len(specification[\"members\"]) and 0 < len(expected) <= 100000,\n            \"Complete bounded companion ZIP membership is required\")\n    folded, paths, symlinks, total = set(), set(), set(), 0\n    for name, row in expected.items():\n        literal = relative(name.rstrip(\"/\"))\n        require(literal not in paths and literal.casefold() not in folded, \"Companion ZIP alias refused\")\n        paths.add(literal); folded.add(literal.casefold())\n        mode = row[\"mode\"]\n        require(type(mode) is int and not mode & 0o7000\n                and stat.S_IFMT(mode) in (stat.S_IFREG, stat.S_IFDIR, stat.S_IFLNK),\n                \"Exact ordinary file/directory/link metadata required\")\n        if stat.S_ISLNK(mode):\n            symlinks.add(literal)\n        total += row[\"bytes\"]\n    require(total <= 4*GIB, \"Complete companion expanded-byte cap exceeded\")\n    for name in paths:\n        require(not any(str(p) in symlinks for p in PurePosixPath(name).parents),\n                \"Archive cannot write through a preceding or following symbolic link\")\n    known = manifest[\"app_files\"]\n    require(0 < len(known) <= 100000, \"Whole original exporter inventory is required\")\n    found = set()\n    with zipfile.ZipFile(archive) as bundle:\n        infos = bundle.infolist()\n        require(len(infos) == len(expected), \"Complete companion ZIP count differs\")\n        seen = set()\n        for item in infos:\n            remaining(\"companion-zip-header\")\n            require(item.filename in expected and item.filename not in seen and not item.flag_bits & 1,\n                    \"Unknown, repeated or encrypted companion member\")\n            seen.add(item.filename)\n            row = expected[item.filename]\n            mode = item.external_attr >> 16\n            require(mode == row[\"mode\"] and item.file_size == row[\"bytes\"] and item.CRC == row[\"CRC\"],\n                    \"Whole companion header/CRC/mode differs\")\n            name = item.filename.rstrip(\"/\")\n            metadata_only = name == \"__MACOSX\" or name.startswith(\"__MACOSX/\")\n            if name == \"HanlinMiniApps.app\":\n                require(item.is_dir() and stat.S_IMODE(mode) == specification[\"rootMode\"],\n                        \"Whole original app root mode differs\")\n                matched = {\"kind\":\"directory\", \"mode\":stat.S_IMODE(mode)}\n            elif name.startswith(\"HanlinMiniApps.app/\"):\n                key = name[len(\"HanlinMiniApps.app/\"):]\n                require(key in known and key not in found, \"ZIP differs from full original built app\")\n                found.add(key); matched = known[key]\n            else:\n                require(metadata_only, \"Unrelated companion output member refused\")\n                matched = None\n            h, count, small = hashlib.sha256(), 0, bytearray()\n            with bundle.open(item) as stream:\n                while True:\n                    remaining(\"companion-zip-whole-member\")\n                    block = stream.read(MIB)\n                    if not block:\n                        break\n                    count += len(block)\n                    require(count <= row[\"bytes\"], \"Companion member expanded beyond exact whole bound\")\n                    h.update(block)\n                    if stat.S_ISLNK(mode):\n                        require(count <= 4096, \"Bounded original relative link required\")\n                        small.extend(block)\n            require(count == row[\"bytes\"] and h.hexdigest() == row[\"sha256\"],\n                    \"Whole actual companion member differs\")\n            if matched is not None:\n                if stat.S_ISDIR(mode):\n                    require(item.is_dir() and count == 0 and matched == {\"kind\":\"directory\",\"mode\":stat.S_IMODE(mode)},\n                            \"Whole original directory differs\")\n                elif stat.S_ISREG(mode):\n                    require(matched == {\"kind\":\"file\",\"bytes\":count,\"sha256\":h.hexdigest(),\"mode\":stat.S_IMODE(mode)},\n                            \"Whole original regular companion file differs\")\n                else:\n                    target = small.decode(\"utf-8\")\n                    require(matched == {\"kind\":\"symlink\",\"target\":target} and target and not target.startswith(\"/\")\n                            and \"\\0\" not in target and \"\\\\\" not in target, \"Whole original internal link differs\")\n                    lexical = os.path.normpath(str(PurePosixPath(name).parent / target))\n                    require(lexical == \"HanlinMiniApps.app\" or lexical.startswith(\"HanlinMiniApps.app/\"),\n                            \"Companion link escapes the original app\")\n            else:\n                require(not stat.S_ISLNK(mode) and (item.is_dir() or PurePosixPath(name).name.startswith(\"._\")),\n                        \"Only literal original ditto metadata members may accompany the app\")\n    require(found == set(known), \"Companion archive omits built app inventory members\")\n    require(not os.path.lexists(destination) and destination.parent.is_dir(), \"Fresh owned ditto destination required\")\n    # Exact original download_producer.py extraction argv; it is now owned and\n    # bounded, after full ZIP preflight and after transport tokens are removed.\n    calls.run([\"ditto\", \"-x\", \"-k\", str(archive), str(destination)], \"companion-extract\", 180)\n    app = physical(destination / \"HanlinMiniApps.app\", True)\n    require(set(p.name for p in destination.iterdir()) == {\"HanlinMiniApps.app\"}, \"Unexpected extracted companion root\")\n    actual = owner.inventory(app)\n    projected = {name:{k:v for k,v in row.items() if not (row[\"kind\"] == \"symlink\" and k == \"mode\")}\n                 for name,row in actual.items()}\n    require(projected == known and stat.S_IMODE(app.stat().st_mode) == specification[\"rootMode\"],\n            \"Original ditto materialization changed built app bytes or metadata\")\n    return app\n\n\ndef materialize(request, controls, fixture, root, owner, command_factory):"
+  ],
+  [
+    "\"\"\"Finite original App evidence/products materialization for the hosted editor.\n\nOnly reviewed exact members of the two genuine App artifacts are retained.\nOriginal absolute paths are provenance keys; they are never rewritten in JSON.\nNo code, package, native or generator command is invoked by this receiver.\n\"\"\"",
+    "\"\"\"Whole original App/UI and companion artifacts for a hosted MiniApps journey.\n\nAll reviewed members of the two genuine App artifacts and separate Hanlin\nenvelope are retained. Original absolute paths remain unchanged provenance\nkeys. The original ditto extractor is one bounded owned child; there is no\ncompilation, package resolution, generator, callback or native-store writer.\n\"\"\""
+  ],
+  [
+    "            while True:\n                require(time.monotonic() < deadline, \"Artifact download deadline\")",
+    "            while True:\n                PULSE(\"artifact-download-chunk:\" + role)\n                require(time.monotonic() < deadline, \"Artifact download deadline\")"
+  ]
+]

@@ -1,0 +1,73 @@
+{
+  "schema": "pinkha-hosted-miniapps-new-source-boundary-validation-v1",
+  "ready": false,
+  "status": "NOT_RUN",
+  "newMethods": [
+    "test_complete_journey_keeps_original_timeouts_and_accounts_for_owner_closure",
+    "test_unbound_inventory_cannot_activate_or_assume_small_product",
+    "test_capacity_counts_whole_originals_and_both_product_clones",
+    "test_original_child_owner_changes_only_bound_developer_and_owned_tmp",
+    "test_transport_credential_is_refused_before_child_owner_use",
+    "test_full_timeout_refuses_instead_of_silently_shortening_command",
+    "test_unresolved_original_group_blocks_every_later_child_without_reprobe",
+    "test_companion_cannot_fall_back_to_anytype_workflow_token",
+    "test_whole_companion_zip_reaches_only_exact_original_extractor_after_preflight",
+    "test_companion_content_mode_case_alias_and_link_parent_drift_stop_before_extraction",
+    "test_protected_or_preexisting_uuid_never_becomes_cleanup_owned",
+    "test_later_companion_aggregate_failure_is_retained_without_app_success_relabel"
+  ],
+  "newMethodCount": 12,
+  "sourceTest": {
+    "path": "Tools/PinkhaHostedMiniApps/tests/test_hosted_miniapps_boundaries.py",
+    "bytes": 13021,
+    "sha256": "fad3e41ad1d85d6ae030f0fcde877fade2b5ae33915210d5c7fe3dd59d0644cd",
+    "gitBlob": "a753ca87417ab522b3bfb0748cb805051c66edb2"
+  },
+  "requiredTestInputBodies": [
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_context.py",
+      "bytes": 14237,
+      "sha256": "84604dc2eca27b960e5d0100191a878315131c876e3d998d8010f4fe0abf763b",
+      "gitBlob": "75495d1593c12d1713978ff3aa3e0b5a681d6625"
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+      "bytes": 36629,
+      "sha256": "e23295d860f2697eb82f2b414bc05630050d87e01a6c067289d40f122682879a",
+      "gitBlob": "29e79746d7655b1bff743ddc91f4ae59f48e8b64"
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_runtime.py",
+      "bytes": 16416,
+      "sha256": "e0e84846b47836548f3a6d1dbd5899876a5361c14259618e2a4337b6f17d9af2",
+      "gitBlob": "4c100193423ff7de24c08c4aa75db15a44b1ba89"
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/tests/test_hosted_miniapps_boundaries.py",
+      "bytes": 13021,
+      "sha256": "fad3e41ad1d85d6ae030f0fcde877fade2b5ae33915210d5c7fe3dd59d0644cd",
+      "gitBlob": "a753ca87417ab522b3bfb0748cb805051c66edb2"
+    }
+  ],
+  "ordinaryEntryPoint": "python3 -m unittest discover -s Tools/PinkhaHostedMiniApps/tests -p test_hosted_miniapps_boundaries.py -v",
+  "explicitOwnedRootEnvironment": "PINKHA_HOSTED_MINIAPPS_TEST_ROOT",
+  "proposalOnly": {
+    "wallSeconds": 60,
+    "cpuSeconds": 15,
+    "addressSpaceBytes": 268435456,
+    "ownedBytes": 16777216,
+    "fileBytes": 16777216,
+    "network": false,
+    "children": false,
+    "candidateImports": "Only the three pure boundary modules; no entry/main, original owner or App control is run."
+  },
+  "priorTestsNotReplayed": [
+    "original Mini8",
+    "fresh-file verifier five",
+    "hosted editor eleven",
+    "Release twelve/environment five/postupload eighteen",
+    "current package22",
+    "other W1/W2 cohorts"
+  ],
+  "productOrRuntimeAcceptanceClaimed": false
+}

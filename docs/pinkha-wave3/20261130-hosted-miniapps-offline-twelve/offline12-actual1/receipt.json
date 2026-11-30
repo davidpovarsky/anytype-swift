@@ -1,0 +1,124 @@
+{
+  "schema": "pinkha-hosted-miniapps-offline-twelve-actual-v1",
+  "status": "PASS_TWELVE_NEW_PURE_HOSTED_BOUNDARIES_ONLY",
+  "startedAt": 1796032538.2904932,
+  "pid": 2,
+  "ppid": 1,
+  "policy": {
+    "wallSeconds": 60,
+    "cpuSeconds": 15,
+    "addressSpaceBytes": 268435456,
+    "fileBytes": 16777216,
+    "ownedBytes": 16777216,
+    "maximumOwnedEntries": 512,
+    "freshFreeBytes": 1224736768,
+    "liveFreeBytes": 1207959552,
+    "expectedMethods": 12,
+    "candidateChildren": 0,
+    "networkOperations": 0
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "selectedMethods": [
+    "test_complete_journey_keeps_original_timeouts_and_accounts_for_owner_closure",
+    "test_unbound_inventory_cannot_activate_or_assume_small_product",
+    "test_capacity_counts_whole_originals_and_both_product_clones",
+    "test_original_child_owner_changes_only_bound_developer_and_owned_tmp",
+    "test_transport_credential_is_refused_before_child_owner_use",
+    "test_full_timeout_refuses_instead_of_silently_shortening_command",
+    "test_unresolved_original_group_blocks_every_later_child_without_reprobe",
+    "test_companion_cannot_fall_back_to_anytype_workflow_token",
+    "test_whole_companion_zip_reaches_only_exact_original_extractor_after_preflight",
+    "test_companion_content_mode_case_alias_and_link_parent_drift_stop_before_extraction",
+    "test_protected_or_preexisting_uuid_never_becomes_cleanup_owned",
+    "test_later_companion_aggregate_failure_is_retained_without_app_success_relabel"
+  ],
+  "productAcceptance": false,
+  "swiftTests": 0,
+  "simulatorTests": 0,
+  "remoteCalls": 0,
+  "fixtureScope": "Twelve new pure hosted-boundary fixtures only; no Darwin, original journeys, network, product or native acceptance.",
+  "controllerOriginal": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/hosted-mini8/offline12-control1/run_pure_boundaries.py",
+    "bytes": 17311,
+    "sha256": "ca7aff701c32accdd178e717430b856ad4e3b2b02edf801b8a24e04596d98610",
+    "gitBlob": "14db1c6e5b352852a5716b3a36dd71ed7f0f8c7b",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 138119,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 17311,
+      "st_mtime_ns": 1796032524666462307,
+      "st_ctime_ns": 1796032524666462307
+    }
+  },
+  "validationPlan": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/hosted-mini8/prepared1/validation-plan.ready-false.json",
+    "bytes": 3161,
+    "sha256": "28845a9986ae4968e10ca9cd07873b5e36af3e289a3a66f43bd2db5648e4f000",
+    "gitBlob": "57caff4c1872be191aed007b07a65f3d81619b09",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 137378,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 3161,
+      "st_mtime_ns": 1796031732549501529,
+      "st_ctime_ns": 1796031732549501529
+    }
+  },
+  "freeBefore": 11487301632,
+  "childrenBefore": [],
+  "result": {
+    "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/hosted-mini8/offline12-actual1/result.json",
+    "bytes": 5096,
+    "sha256": "ca50a1eb2e8e0676c96fa86a39095dfa77cab05fbf77b9f2ab840af474f4c302",
+    "gitBlob": "ed069065e5f2a20475e0e8ee0d2cc901cc51e956"
+  },
+  "sourceUnchanged": true,
+  "childrenAfter": [],
+  "owned": {
+    "allocatedBytes": 159744,
+    "entries": 14
+  },
+  "closedEmptySetupScaffold": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/hosted-mini8/offline12-actual1/tmp/tmp",
+  "fixtureDirectoriesRemaining": [],
+  "audit": {
+    "denied": [],
+    "writeChecks": 16,
+    "processAttempts": 0,
+    "networkAttempts": 0
+  },
+  "childObservations": [
+    {
+      "pid": 2,
+      "at": 1796032538.2909696,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    },
+    {
+      "pid": 2,
+      "at": 1796032538.4019804,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    }
+  ],
+  "durationSeconds": 0.11220896999293473,
+  "freeAfter": 11487141888,
+  "rusage": {
+    "userCPUSeconds": 0.140206,
+    "systemCPUSeconds": 0.043684,
+    "maximumRSSKiB": 23688
+  },
+  "exitCode": 0,
+  "finishedAt": 1796032538.4027243
+}

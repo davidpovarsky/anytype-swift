@@ -1,0 +1,71 @@
+def request_input(path, controls_root, require_ready=True):
+    controls_root = physical(controls_root, True)
+    path = physical(path)
+    require(path == controls_root / PREFIX / "requests/current-miniapps.json", "Exact isolated request path required")
+    body = path.read_bytes()
+    require(len(body) <= 32 * MIB, "Finite complete three-artifact request required")
+    value = decode(body)
+    require(value["schema"] == "pinkha-hosted-miniapps-request-v1", "Unknown hosted MiniApps request")
+    if require_ready:
+        require(value["ready"] is True and isinstance(value["rootWindow"], str)
+                and re.fullmatch(r"[A-Za-z0-9-]{12,160}", value["rootWindow"]), "Root-reviewed active window required")
+    require(value["profile"] in ("mounted-eight", "heart-files-and-isolation", "any-files-and-account-isolation")
+            and value["builds"] == value["packageResolution"] == value["nativeGeneration"] == 0,
+            "Only one exact original prebuilt journey is admitted")
+    policy = value["resources"]
+    require(policy["liveFloorBytes"] == FLOOR and policy["concurrentReserveBytes"] == RESERVE
+            and policy["phaseSeconds"] == 19800 and policy["cleanupSeconds"] == 600
+            and policy["maximumDirectCommands"] == 256
+            and policy["memoryAdmissionBytes"] == 512 * MIB and policy["memoryLiveBytes"] == 256 * MIB
+            and policy["inputSeconds"] == 1800 and policy["controllerReserveSeconds"] == 300,
+            "Explicit hosted window preserves original floors, child timeouts and command ceiling")
+    require(policy["executionWindowGranted"] is True
+            and isinstance(policy["actualProductAndSimulatorAllocationBound"],dict),
+            "Root-qualified actual whole-product and runtime allocation evidence is unbound")
+    require(value["productContract"]["resources"] == policy and value["productContract"]["ready"] is True,
+            "One original owner budget and ready current product contract required")
+    source = value["appSource"]
+    require(re.fullmatch(r"[0-9a-f]{40}", source["commit"] or "")
+            and re.fullmatch(r"[0-9a-f]{40}", source["tree"] or "")
+            and source == value["productContract"]["app"]["source"], "Actual successful App source is unbound")
+    require(value["nativeManifestSHA256"] == "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+            "Current native source identity differs")
+    require(value["productContract"]["fixtureCheckout"]["requiredCommit"] == source["commit"],
+            "Fixture checkout must be the exact compiled App source")
+    require(value["runtime"] == value["productContract"]["runtime"]
+            and value["runtime"]["identifier"] == "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+            and value["runtime"]["version"] == "27.0" and value["runtime"]["architecture"] == "arm64"
+            and value["runtime"]["family"] == "ipad"
+            and value["runtime"]["deviceType"] == "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB"
+            and re.fullmatch(r"[A-Za-z0-9]+", value["runtime"]["build"] or ""),
+            "Actual current original iPad runtime/build identity is unbound")
+    require(value["toolchain"]["runnerLabel"] == "xcode-27"
+            and re.fullmatch(r"Xcode 27\.[0-9]+\nBuild version [A-Za-z0-9]+", value["toolchain"]["xcode"] or "")
+            and isinstance(value["toolchain"]["swift"], str) and "Swift version 6.4" in value["toolchain"]["swift"],
+            "Whole actual current App toolchain strings are required")
+    rows = value["controlFiles"]
+    required_controls = {
+        PREFIX + "/run_hosted_miniapps.py", PREFIX + "/hosted_context.py",
+        PREFIX + "/hosted_inputs.py", PREFIX + "/hosted_runtime.py",
+        PREFIX + "/run_hosted_mounted.py", PREFIX + "/run_hosted_files.py",
+        PREFIX + "/current_mounted_admission.py", PREFIX + "/current_file_isolation_admission.py",
+        PREFIX + "/current_file_isolation_selection.py", PREFIX + "/current_file_isolation_results.py",
+        PREFIX + "/data/sdk-physical-map.original.json",
+        "Tools/CurrentAnySwiftAcceptance/owned73bb.py",
+        "Tools/AnyEngineValidation/w3_native_apple_device_continuation_20261129/mac/runtime_identity.py",
+        "Tools/MiniApps/receipt_admission.py", "Tools/MiniApps/run_receipt_acceptance.py",
+        "Tools/MiniApps/acceptance_profile.py", "Tools/AnyEnginePort/native_ui_transition_contract.py",
+        "Tools/MiniApps/selection.py", "Tools/MiniApps/simulator_entitlements.py",
+        "Tools/MiniApps/consumer_runtime_boundary.py", "Tools/MiniApps/file_acceptance.py",
+        "Tools/MiniApps/isolation_acceptance.py",
+    }
+    require(isinstance(rows, dict) and set(rows) == required_controls,
+            "Every exact hosted control and original transitive source is required")
+    observed = {}
+    for relative_name, row in rows.items():
+        relative(relative_name)
+        candidate = controls_root / relative_name
+        data = stable(candidate, row, maximum=2 * MIB)
+        require(git_blob(data) == row["gitBlob"], "Primary executing source Git identity differs")
+        observed[relative_name] = dict(row)
+    return value, body, observed
