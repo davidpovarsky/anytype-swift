@@ -82,6 +82,7 @@ def verify_original_helpers(root, control_root):
 
 
 def validate_execution(value, root, control, platform_name):
+    from HostedSDK.runner_route import observe_runner, validate_environment, validate_recorded_route
     require(platform_name in {'iphoneos', 'iphonesimulator'}
             and value.get('schema') == SCHEMA and value.get('repository') == REPOSITORY
             and value.get('source_sha') == git(root, 'rev-parse', 'HEAD') == os.environ.get('GITHUB_SHA')
@@ -100,8 +101,8 @@ def validate_execution(value, root, control, platform_name):
             and os.environ.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + WORKFLOW + '@refs/heads/' + BRANCH
             and os.environ.get('GITHUB_JOB') == 'original-editor-release'
             and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
-            and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
             and not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Release must have its own actual hosted job context')
+    reference = validate_environment(root)
     context_path = Path(os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT'])
     require(context_path.is_relative_to(root / 'build') and digest(context_path) == os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT_SHA256'],
             'Release job context changed after authenticated API observation')
@@ -110,9 +111,13 @@ def validate_execution(value, root, control, platform_name):
     require(context['source_sha'] == value['source_sha'] and context['run_id'] == int(value['execution_id'])
             and context['platform'] == platform_name and context['workflow_path'] == WORKFLOW
             and job['id'] == value['github_job_id'] and job['run_id'] == int(value['execution_id'])
-            and job['name'] == value['github_job_name'] == 'original-editor-release-' + platform_name
-            and job['runner_id'] > 0 and job['runner_group_name'] == 'GitHub Actions' and 'xcode-27' in job['labels'],
+            and job['name'] == value['github_job_name'] == 'original-editor-release-' + platform_name,
             'Actual Release job/platform identity differs')
+    runner_route = observe_runner(root, job, job_name=job['name'],
+        repository_id=reference['value']['repository_id'] if reference is not None else None)
+    for record in (context, value):
+        require(validate_recorded_route(root, record, job, job_name=job['name']) == runner_route,
+                'Release context and execution disagree on the actual runner route')
 
 
 def identity(value, path):
@@ -127,6 +132,7 @@ def admit_original_owner(root, abi_execution, abi_execution_sha256, abi_source_b
                          simulator_qualification_sha256, source_sha):
     from hosted_framework_profile import source_observation
     from hosted_native_sdk_input import verify
+    from HostedSDK.runner_route import validate_recorded_route
     paths = list(map(Path, [abi_execution, abi_source_before, abi_receipt, simulator_qualification]))
     require(all(p.is_absolute() and p.is_relative_to(root / 'build') and not p.is_symlink() for p in paths),
             'Actual Debug/native receipts must stay in this owned original SDK checkout')
@@ -144,6 +150,8 @@ def admit_original_owner(root, abi_execution, abi_execution_sha256, abi_source_b
             'Release requires the actual completed Debug job of this same immutable SDK workflow')
     require(not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Hosted Release cannot borrow a local execution')
     before = json.loads(Path(abi_source_before).read_bytes())
+    validate_recorded_route(root, original, original['job'], job_name='original-editor-framework',
+        source_inputs=before.get('source_inputs', {}))
     # The actual workflow source/run are shared; the compiler/job descriptors are separate.
     require(before == source_observation(root), 'Current source differs from the actual qualified Debug SDK source')
     admitted = verify(root, Path(abi_receipt), abi_sha256, before)
@@ -173,6 +181,7 @@ def current_build_context(before, execution, descriptor):
 
 
 def create_execution(root, control, evidence, work, platform_name, argv, source_sha):
+    from HostedSDK.runner_route import route_fields
     require(platform.system() == 'Darwin' and platform.machine() == 'arm64' and sys.version_info >= (3, 12),
             'Actual Apple silicon/Python 3.12+ required')
     require(not evidence.exists() and not work.exists()
@@ -188,7 +197,8 @@ def create_execution(root, control, evidence, work, platform_name, argv, source_
              'architectures': ['arm64'], 'host': {'system': platform.system(), 'architecture': platform.machine(),
                                                 'hostname': platform.node()},
              'evidence_root': str(evidence), 'work_root': str(work), 'controller_argv': argv,
-             'started_at': timestamp(), 'owner': 'ChatGPT/builtin-wave1', 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'}
+             'started_at': timestamp(), 'owner': 'ChatGPT/builtin-wave1', 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE',
+             **route_fields(context.get('runner_route'))}
     validate_execution(value, root, control, platform_name)
     evidence.mkdir(parents=True)
     path = evidence / 'release-execution.json'

@@ -381,6 +381,7 @@ def production_configuration_facts(root, exported, receipt):
 
 def package(args, receipt, descriptor):
     from product_inventory import inventory
+    from HostedSDK.runner_route import route_fields
     root, evidence, exported = args.root, args.evidence, Path(receipt['distribution'])
     manifest = evidence / 'framework-distribution.json'
     expected = json.loads(manifest.read_text())['files']
@@ -421,6 +422,7 @@ def package(args, receipt, descriptor):
         'hosted_receipts': {k: {'path': p.relative_to(root).as_posix(), 'bytes': p.stat().st_size,
                                'sha256': digest(p)} for k, p in roles.items()}}
     config.update(production_configuration_facts(root, exported, receipt))
+    config.update(route_fields(json.loads(descriptor.read_bytes()).get('runner_route')))
     if args.platform == 'iphoneos':
         require(re.fullmatch(r'[A-Z0-9]{10}', args.signing_team_id or ''), 'Missing reviewed public Host signing team')
         config['signing_team_id'] = args.signing_team_id

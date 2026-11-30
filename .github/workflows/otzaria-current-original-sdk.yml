@@ -15,12 +15,13 @@ concurrency:
 
 jobs:
   original-editor-framework:
-    runs-on: xcode-27
+    runs-on: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && fromJSON('["self-hosted","macOS","ARM64","otzaria-original-sdk-20261130","otzaria-original-sdk-debug-20261130"]') || 'xcode-27' }}
     timeout-minutes: 240
     outputs:
       packet_asset_id: ${{ steps.sdk.outputs.packet_asset_id }}
       packet_sha256: ${{ steps.sdk.outputs.packet_sha256 }}
     env:
+      OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE || '' }}
       DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
       PYTHONDONTWRITEBYTECODE: '1'
       GOTOOLCHAIN: local
@@ -97,13 +98,14 @@ jobs:
   original-editor-release:
     name: original-editor-release-${{ matrix.platform }}
     needs: original-editor-framework
-    runs-on: xcode-27
+    runs-on: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && fromJSON(format('["self-hosted","macOS","ARM64","otzaria-original-sdk-20261130","otzaria-original-sdk-{0}-20261130"]', matrix.platform)) || 'xcode-27' }}
     timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
         platform: [iphoneos, iphonesimulator]
     env:
+      OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE || '' }}
       DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
       PYTHONDONTWRITEBYTECODE: '1'
       GOTOOLCHAIN: local

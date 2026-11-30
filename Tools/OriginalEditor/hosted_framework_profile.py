@@ -9,6 +9,7 @@ import subprocess
 from pbx_source import loads, object_text, require
 from generated_import_source import verify_generated_source
 from local_execution import current_identity
+from HostedSDK.runner_route import validate_environment
 
 BRANCH = 'codex/otzaria-original-editor-complete-framework-20261123'
 HOSTED_BRANCH = 'codex/otzaria-wave1-sdk-shared-deps-20261129'
@@ -268,12 +269,12 @@ def source_observation(root, environment=None):
             and environment.get('GITHUB_EVENT_NAME') == 'push'
             and environment.get('GITHUB_REF') == 'refs/heads/' + HOSTED_BRANCH
             and environment.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + HOSTED_WORKFLOW + '@refs/heads/' + HOSTED_BRANCH
-            and environment.get('RUNNER_ENVIRONMENT') == 'github-hosted'
             and environment.get('GITHUB_SHA') == head
             and re.fullmatch(r'[0-9a-f]{40}', head)
             and re.fullmatch(r'[1-9][0-9]*', environment.get('GITHUB_RUN_ID', ''))
             and re.fullmatch(r'[1-9][0-9]*', environment.get('GITHUB_RUN_ATTEMPT', '')),
                 'Framework qualification requires the exact reviewed owned push/ref/run/head')
+        validate_environment(root, environment)
         require(git(root, 'branch', '--show-current') == HOSTED_BRANCH, 'Wrong actual hosted framework checkout branch')
     require(not git(root, 'diff', '--name-only', 'HEAD'), 'Tracked framework source changed')
     require(not git(root, 'status', '--porcelain', '--untracked-files=all', '--',

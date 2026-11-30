@@ -18,6 +18,7 @@ from hosted_private_transport import (REPOSITORY, api, archive_current,
 from hosted_framework_profile import HOSTED_BRANCH, HOSTED_WORKFLOW, git
 from hosted_native_sdk_input import NATIVE_SOURCE, NATIVE_RUN
 from hosted_sdk_job import admit, prepare_native, prepare_hanlin, retained_files, run
+from HostedSDK.runner_route import route_fields, validate_recorded_route
 
 DEBUG_PASS = 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'
 DEVICE_PASS = 'ACTUAL_ORIGINAL_RELEASE_DEVICE_BUILD_LINK_API_PLATFORM_PASS'
@@ -51,10 +52,9 @@ def debug_producer(root, control, packet_id, packet_sha256):
     matches = [row for row in jobs if row['name'] == packet['job_name']]
     require(len(matches) == 1 and matches[0]['id'] == packet['job']['id']
             and matches[0]['run_id'] == packet['run_id'] and matches[0]['status'] == 'completed'
-            and matches[0]['conclusion'] == 'success' and matches[0]['completed_at']
-            and matches[0]['runner_id'] > 0 and matches[0]['runner_group_name'] == 'GitHub Actions'
-            and 'xcode-27' in matches[0]['labels'],
+            and matches[0]['conclusion'] == 'success' and matches[0]['completed_at'],
             'Release may start only after the real Debug SDK job completed successfully')
+    runner_route = validate_recorded_route(root, packet, matches[0], job_name=packet['job_name'])
     write(control / 'DEBUG_COMPLETED_JOB.json', matches[0])
     # Verify private retention exists independently of qualification parsing.
     raw_path = download(packet['raw_output_retention'], control / 'DEBUG_RAW_RETENTION.json')
@@ -74,12 +74,15 @@ def debug_producer(root, control, packet_id, packet_sha256):
         paths[role] = download(packet['inputs'][role], control / ('debug-' + role + '.json'))
     require(paths['source_before'].read_bytes() == paths['source_after'].read_bytes(),
             'Actual qualified Debug source changed during acceptance')
+    validate_recorded_route(root, packet, matches[0], job_name=packet['job_name'],
+        source_inputs=json.loads(paths['source_before'].read_bytes()).get('source_inputs', {}))
     context = {'schema': 'otzaria.actual-hosted-debug-sdk-producer/1',
         'source_sha': packet['source_sha'], 'run_id': packet['run_id'], 'run_attempt': 1,
         'job': matches[0], 'packet_status': packet['status'], 'packet_asset': expected,
         'source_before_sha256': sha(paths['source_before']),
         'qualification_sha256': sha(paths['qualification']),
-        'raw_retention_sha256': sha(raw_path), 'native_tests_replayed': 0}
+        'raw_retention_sha256': sha(raw_path), 'native_tests_replayed': 0,
+        **route_fields(runner_route)}
     path = control / 'DEBUG_PRODUCER_CONTEXT.json'
     write(path, context)
     return path, paths
@@ -136,11 +139,12 @@ def main():
         'release_simulator_accepted': False, 'editor_ui_accepted': False}
     macro = control / 'macro-trust'
     try:
-        job = admit(root, control, job_id='original-editor-release', job_name=job_name)
+        job, runner_route = admit(root, control, job_id='original-editor-release', job_name=job_name)
+        result.update(route_fields(runner_route))
         context = control / 'ACTUAL_RELEASE_JOB_CONTEXT.json'
         write(context, {'source_sha': os.environ['GITHUB_SHA'],
             'run_id': int(os.environ['GITHUB_RUN_ID']), 'platform': platform_name,
-            'workflow_path': HOSTED_WORKFLOW, 'job': job})
+            'workflow_path': HOSTED_WORKFLOW, 'job': job, **route_fields(runner_route)})
         os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT'] = str(context)
         os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT_SHA256'] = sha(context)
         debug, paths = debug_producer(root, control, os.environ.get('OTZARIA_DEBUG_PACKET_ASSET_ID'),
@@ -243,7 +247,8 @@ def main():
                 'native_source_sha': NATIVE_SOURCE, 'native_run_id': NATIVE_RUN,
                 'full_sdk_accepted': result['full_sdk_accepted'],
                 'release_device_accepted': result['release_device_accepted'],
-                'release_simulator_accepted': result['release_simulator_accepted'], 'editor_ui_accepted': False}
+                'release_simulator_accepted': result['release_simulator_accepted'], 'editor_ui_accepted': False,
+                **route_fields(result.get('runner_route'))}
             write(control / 'PACKET.json', packet)
             result['private_packet_asset'] = upload(control / 'PACKET.json', prefix + '-PACKET.json')
         except BaseException as error:

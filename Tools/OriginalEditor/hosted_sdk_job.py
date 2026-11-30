@@ -17,6 +17,7 @@ from hosted_private_transport import (REPOSITORY, api, archive_current, asset_pr
     download, private_release, require, restore_native, sha, upload, write)
 from hosted_framework_profile import HOSTED_BRANCH, HOSTED_WORKFLOW, git
 from hosted_native_sdk_input import NATIVE_SOURCE, NATIVE_TREE, NATIVE_RUN
+from HostedSDK.runner_route import observe_runner, route_fields, validate_environment
 
 BASE = 'c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a'
 HEART = 'b18e6733605deb4086ee95aa4cf755404746cf51'
@@ -101,11 +102,11 @@ def admit(root, control, *, job_id='original-editor-framework', job_name='origin
             and os.environ.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + HOSTED_WORKFLOW + '@refs/heads/' + HOSTED_BRANCH
             and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
             and os.environ.get('GITHUB_JOB') == job_id
-            and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
             and os.environ.get('GITHUB_SHA') == git(root, 'rev-parse', 'HEAD')
             and git(root, 'branch', '--show-current') == HOSTED_BRANCH
             and platform.system() == 'Darwin' and platform.machine() == 'arm64'
             and not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Actual isolated hosted SDK execution required')
+    validate_environment(root)
     value = api('repos/' + REPOSITORY + '/actions/runs/' + os.environ['GITHUB_RUN_ID'])
     require(value['head_sha'] == os.environ['GITHUB_SHA'] and value['head_branch'] == HOSTED_BRANCH
             and value['path'] == HOSTED_WORKFLOW and value['event'] == 'push' and value['run_attempt'] == 1,
@@ -113,9 +114,10 @@ def admit(root, control, *, job_id='original-editor-framework', job_name='origin
     jobs = api('repos/' + REPOSITORY + '/actions/runs/' + os.environ['GITHUB_RUN_ID'] + '/jobs')['jobs']
     selected = [job for job in jobs if job['name'] == job_name]
     require(len(selected) == 1 and selected[0]['run_id'] == int(os.environ['GITHUB_RUN_ID'])
-            and selected[0]['status'] == 'in_progress' and selected[0]['runner_id'] > 0
-            and selected[0]['runner_group_name'] == 'GitHub Actions' and 'xcode-27' in selected[0]['labels'],
+            and selected[0]['status'] == 'in_progress',
             'Current SDK job must use the actual existing hosted Apple runner')
+    runner_route = observe_runner(root, selected[0], job_name=job_name,
+        repository_id=value.get('repository', {}).get('id'))
     write(control / 'GITHUB_RUN.json', value)
     write(control / 'GITHUB_JOB.json', selected[0])
     free = shutil.disk_usage(root).free
@@ -132,7 +134,7 @@ def admit(root, control, *, job_id='original-editor-framework', job_name='origin
     run(['git', '-C', str(root), 'worktree', 'add', '--detach', str(baseline), BASE],
         root, control, 'original-source-baseline', 180)
     os.environ['OTZARIA_REVIEWED_SDK_BASELINE'] = str(baseline)
-    return selected[0]
+    return selected[0], runner_route
 
 
 def prepare_native(root, control):
@@ -255,7 +257,8 @@ def main():
         'full_sdk_accepted': False, 'release_device_accepted': False, 'editor_ui_accepted': False}
     macro = evidence / 'macro-trust'
     try:
-        admit(root, control)
+        job, runner_route = admit(root, control)
+        result.update(route_fields(runner_route))
         run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/test_private_transport.py'),
              '--evidence', str(control / 'PRIVATE_TRANSPORT_GUARD_FIXTURES.json')],
             root, control, 'private-transport-guard-fixtures', 120)
@@ -364,7 +367,8 @@ def main():
                 'raw_output_retention': result.get('private_retention_asset'),
                 'native_source_sha': NATIVE_SOURCE, 'native_run_id': NATIVE_RUN,
                 'full_sdk_accepted': result['full_sdk_accepted'],
-                'release_device_accepted': False, 'editor_ui_accepted': False}
+                'release_device_accepted': False, 'editor_ui_accepted': False,
+                **route_fields(result.get('runner_route'))}
             write(control / 'PACKET.json', packet)
             result['private_packet_asset'] = upload(control / 'PACKET.json', prefix + '-PACKET.json')
         except BaseException as error:
