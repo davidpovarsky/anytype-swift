@@ -1,0 +1,15 @@
+{
+  "before": {
+    "chunk_id": "90940b",
+    "wall_time_seconds": 0.000068898,
+    "exit_code": 1,
+    "original_token_count": 77,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/ae335eba85e3/apple_release/selected13-2-qualify-originals.py\", line 28, in <module>\n    assert result[\"processExitReceipt\"][\"sha256\"]==hashlib.sha256(exit_raw).hexdigest()\n           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'processExitReceipt'\n"
+  },
+  "change": {
+    "before": "result[\"processExitReceipt\"][\"sha256\"]==hashlib.sha256(exit_raw).hexdigest()",
+    "after": "result[\"processExitReceiptSHA256\"]==hashlib.sha256(exit_raw).hexdigest()"
+  },
+  "reason": "Original outer setup command schema uses processExitReceiptSHA256; original nested owner uses processExitReceipt. Verifier-only field correction after first read; all originals unchanged.",
+  "wholeReverse": true
+}

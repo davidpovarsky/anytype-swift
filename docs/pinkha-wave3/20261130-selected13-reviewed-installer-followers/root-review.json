@@ -1,0 +1,264 @@
+{
+  "schema": "pinkha-root-original-installer-consumer-source-and-custody-review-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "parent": "d717abdddce3f5e05b04d305d57a1934d99eb2a4",
+  "parentTree": "e0eea3e7e2ef1a8d44b33ef19fab03a8e19ace46",
+  "SDK": {
+    "source": "31e2b2e15ed7498cf9555235290abed8d5cb616f",
+    "tree": "8676e2e6629a29be658ae6a2667eb297e41f8ffc",
+    "oneModifiedPath": "Scripts/SDK/install.py",
+    "preservedMode": "100755",
+    "before": "fc238f8e2f161d3ec75a31012f6de837785edf42",
+    "after": "d5997a4d4476c1374471df4c7659db61db1c95e0",
+    "normalEvidence": "davidpovarsky/hanlin-ai@156f7c862bf45db858ee5196e661a36ef784966b",
+    "wholeSourceInverseAndPrimaryOneLineCompareAndRefReadback": true
+  },
+  "consumer": {
+    "sourcePairs": [
+      {
+        "path": "Tools/Hanlin/application-source.json",
+        "mode": "100644",
+        "before": {
+          "gitBlob": "19a194518407ed8146c8d0aea1788e951434bf99",
+          "bytes": 4691,
+          "sha256": "1f6db850dfed9495ac861c9ca95b3f196b0a474476bf8d17a452c37488732453"
+        },
+        "after": {
+          "gitBlob": "07312c55dfa03879d4bba69fc15db77998954e14",
+          "bytes": 4691,
+          "sha256": "e914b6c077ef31b3d5656714135d7283d402e4c99fc834b8a540b7c2b2feaf09"
+        },
+        "byteOperations": 4
+      },
+      {
+        "path": "Tools/PinkhaHostedAcceptance/application-resolution-inputs.json",
+        "mode": "100644",
+        "before": {
+          "gitBlob": "b6734ef5d4f42b64883d511a75c6d4daa9b7de6a",
+          "bytes": 84761,
+          "sha256": "5cfe0828f21eb5da55932c9b53d09f6fba3d6bcb09f19691bc876fd4ae786670"
+        },
+        "after": {
+          "gitBlob": "cdf5ea64cda39e9a921a7023ca801426752d6f3c",
+          "bytes": 84761,
+          "sha256": "891ee791d58aed058d84e2ed7f9f3d0b2153b8ead7b23b9f1cb65de78798639a"
+        },
+        "byteOperations": 4
+      },
+      {
+        "path": "Tools/PinkhaHostedAcceptance/application-resolution-request.json",
+        "mode": "100644",
+        "before": {
+          "gitBlob": "e17804b169bf9544113853290e1c1f2114e80852",
+          "bytes": 6236,
+          "sha256": "432684cd0ba99d4f40d16d8968fb478c16dc21bec92266452d7d8564e3f86e5a"
+        },
+        "after": {
+          "gitBlob": "3b9a4fef96e7a90db6be6d55d0b650b89497094e",
+          "bytes": 6236,
+          "sha256": "c6e0067f2005f540a1d821e848ce29c01efb2ba593dc65d2eef832b564d95833"
+        },
+        "byteOperations": 2
+      }
+    ],
+    "rootWholeInverse": [
+      {
+        "path": "Tools/Hanlin/application-source.json",
+        "byteOperations": 4,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "typedWhole": true
+      },
+      {
+        "path": "Tools/PinkhaHostedAcceptance/application-resolution-inputs.json",
+        "byteOperations": 4,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "typedWhole": true
+      },
+      {
+        "path": "Tools/PinkhaHostedAcceptance/application-resolution-request.json",
+        "byteOperations": 2,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "typedWhole": true
+      }
+    ],
+    "primaryPayloads": 9,
+    "primaryBytes": 217948,
+    "sourceReview": "00257965828b7c3c90de2523a70cc83cfda49a52",
+    "wholeInverse": "751e7e182f24eec7200e8fc7c9e0320d81e61ef3",
+    "finalRequestRootWindow": {
+      "path": "Tools/PinkhaHostedAcceptance/application-resolution-request.json",
+      "beforeBlob": "3b9a4fef96e7a90db6be6d55d0b650b89497094e",
+      "after": {
+        "gitBlob": "b8225e95e5486442eb9473c2eceb2939fb345359",
+        "bytes": 6239,
+        "sha256": "d5340733af3c394a92af41089e5660f758e6978bcda88fe0938e1ba85ab7b94e"
+      },
+      "rootWindow": {
+        "before": "w3-original-application-resolution-20261130-1047",
+        "after": "w3-original-application-resolution-20261130-sdk31e2"
+      },
+      "wholeForward": true,
+      "wholeReverse": true,
+      "onlyTypedChange": "rootWindow",
+      "executionAuthority": "Root one invocation; one new head-SHA dispatch after original manual-run list is empty",
+      "notAnActualRunReceipt": true
+    },
+    "totalFinalTypedChanges": 11,
+    "executableChanges": 0,
+    "sourceInputRequestHashesJoined": true,
+    "originalGeneratorReceiptSource2819AndFull52OutputsUnchanged": true,
+    "selected13OutputsNotAuthored": true,
+    "actualGraphAndLocalMapNotAccepted": true,
+    "fullApplicationInactive": true
+  },
+  "custody": {
+    "status": "PASS_CUSTODY_BOTH_ACTUAL_RUNS_FAIL",
+    "primaryPayloads": 46,
+    "primaryBytes": 983958,
+    "qualification": "cc99b9962218e1f0080567ff62a0d2915128ffef",
+    "runs": [
+      {
+        "namespace": "run1",
+        "runID": 46403694451,
+        "source": "1b99d7261cb7e4b0da5335d33ba3c0beb8aae497",
+        "status": "ACTUAL_FAILURE_PRESERVED",
+        "archive": {
+          "bytes": 443557272,
+          "mode": 384,
+          "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody/resolution.evidence.original.zip",
+          "sha256": "3abec8fa2c5bddc327a4295ce3807d92cc80087e1f73f2370903d031b281c600",
+          "libraryIdentity": {
+            "current_version_number": 0,
+            "file_id": "file_00000000798081f7af525fbcebffd4e5",
+            "file_name": "resolution.evidence.original.zip",
+            "library_file_id": "libfile_fde3_f-467cfb3d97ec8191bd94fc84a382461a_d52b211aea588191a4774fdc87e8f421",
+            "local_metadata_applied": true,
+            "local_path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody/resolution.evidence.original.zip",
+            "path": "/resolution.evidence.original.zip",
+            "purpose": "create_library_file",
+            "status": "succeeded"
+          }
+        },
+        "intakeReceipt": {
+          "gitBlob": "ba6534fb843735b2249a4883e6c0778c099f5fee",
+          "bytes": 1749,
+          "sha256": "e3d32e59103be010ea5293d048114f2753b54a663ab5f380dc67038ee36dad11"
+        },
+        "memberIndex": {
+          "gitBlob": "707ad5c211cc0f1fdc0bdf7d69d36e6cf79ce3e7",
+          "bytes": 35413,
+          "sha256": "defe70bf286cd9391024243a7fcad095122642ab303960faaa05351b8929abe8"
+        },
+        "allArchiveMembersWholeReadAndCRC": true,
+        "memberCount": 153,
+        "expandedBytes": 465963905,
+        "selectedLocalMembers": 148,
+        "selectedLocalBytes": 17485369,
+        "compactOriginalBundle": {
+          "gitBlob": "e478a85807d73b97839b183d6440e3ea7d500d0b",
+          "bytes": 201291,
+          "sha256": "71cd62c6380b3534297d9787c556d3461a6541ed6dafd94c4b6872ea6f8dd290",
+          "members": 75
+        },
+        "qualification": {
+          "gitBlob": "c9dd5871c4e35472c559a17126ea57085b359459",
+          "bytes": 16551,
+          "sha256": "8c9ec92f7dc8692b6e2cec0c29bb68225be785b437ba73c8c1b08ad2e9b8367c"
+        },
+        "originalStatusRetained": true,
+        "GitHubArtifactDownloads": 1,
+        "connectorFileReads": 1,
+        "childrenInCustody": 0,
+        "postSaveArchiveHashExact": true,
+        "libraryMetadataEvent": [
+          "st_ctime_ns"
+        ],
+        "remainingOriginals": "All original members, including five authenticated prerequisite archives and larger source/input maps, remain in the whole durable original ZIP; compact Git bundles retain the complete finite command records except logs over100000bytes, which remain exactly indexed in the ZIP."
+      },
+      {
+        "namespace": "run2",
+        "runID": 46406240729,
+        "source": "fdead73619633d1837f7c69bbc0f0130fd5650e0",
+        "status": "ACTUAL_FAILURE_PRESERVED",
+        "archive": {
+          "bytes": 443567040,
+          "mode": 384,
+          "path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-2/resolution.evidence.original.zip",
+          "sha256": "b36fe0cbc3ff6923b7a74a13f8fbf6c613624ccb48a6f71527cb233ab2b680dd",
+          "libraryIdentity": {
+            "current_version_number": 0,
+            "file_id": "file_000000009dd881f68eef731dfc95dc58",
+            "file_name": "resolution.evidence.original(1).zip",
+            "library_file_id": "libfile_fde3_f-aa5ae6c2dd68819188288c3844c7cc12_d52b211aea588191a4774fdc87e8f421",
+            "local_metadata_applied": true,
+            "local_path": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody-2/resolution.evidence.original.zip",
+            "path": "/resolution.evidence.original(1).zip",
+            "purpose": "create_library_file",
+            "status": "succeeded"
+          }
+        },
+        "intakeReceipt": {
+          "gitBlob": "c901b5f07b999c0b1cad62f47978a627d0377197",
+          "bytes": 1754,
+          "sha256": "a77aa15dcfc30b090150745a962b118fc8972765fa29ef84a29a86c75990716a"
+        },
+        "memberIndex": {
+          "gitBlob": "4ed90c266c1a0d2d241ea0393967d8e2df0ef9cd",
+          "bytes": 36688,
+          "sha256": "eb596e1772f11143e16c1281210c383ceedc4be38c6fa30760c1e4764a9b060e"
+        },
+        "allArchiveMembersWholeReadAndCRC": true,
+        "memberCount": 158,
+        "expandedBytes": 466065804,
+        "selectedLocalMembers": 153,
+        "selectedLocalBytes": 17587268,
+        "compactOriginalBundle": {
+          "gitBlob": "003a6db48f43306c0fb12ccbad914c7502240496",
+          "bytes": 301772,
+          "sha256": "699c8e97345a392fe1c2db663dad942f10715f29b8efadb76093bed174f562d3",
+          "members": 80
+        },
+        "qualification": {
+          "gitBlob": "de663032d8e43348eb091290c61918a9925734e1",
+          "bytes": 40285,
+          "sha256": "ddf5f3de9f260bac6eb08e19bb7c724a7f8a260f9318cef01339cea47853c999"
+        },
+        "originalStatusRetained": true,
+        "GitHubArtifactDownloads": 1,
+        "connectorFileReads": 1,
+        "childrenInCustody": 0,
+        "postSaveArchiveHashExact": true,
+        "libraryMetadataEvent": [
+          "st_ctime_ns"
+        ],
+        "remainingOriginals": "All original members, including five authenticated prerequisite archives and larger source/input maps, remain in the whole durable original ZIP; compact Git bundles retain the complete finite command records except logs over100000bytes, which remain exactly indexed in the ZIP."
+      }
+    ],
+    "firstFailure": "Run46403694451: parent DEVELOPER_DIR KeyError before installer. Fifteen setup commands closed PASS.",
+    "secondFailure": "Run46406240729: original installer exit1 on missing existing extension_inventory import; fifteen setup commands closed PASS and all18 installer-owned/provisional process records positively closed without signals.",
+    "genuineResolutionCount": 0,
+    "compilerCount": 0,
+    "runtimeTests": 0,
+    "original155CommandMemberBodiesRetainedInCompactBundles": true,
+    "archivesNotReplacedByCompactGitEvidence": true,
+    "originalRunOwnersSoleCustodian": true
+  },
+  "preserved": {
+    "resolutionCaller": "990d043b259cc9bfa268a2f74523d3df428ab9b0",
+    "resolutionHelper": "9e05827639be01cc15c8199ebb3ecac31112fb5d",
+    "resolutionOwner": "2256337e4a307cb5569d53b5e3900905a0ba9ba5",
+    "resolutionWorkflow": "09c8b58322e37fd9c4653b09c63d08230a08e231",
+    "fullHelper": "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+    "fullCaller": "710611daae87411f3d4aab5d18a156c169f6132c",
+    "nativeCatalog": "4e35a7eed958b03bbd817208263dbc9f1161eb2d",
+    "sourceModuleTreesAndNativePins": true,
+    "resourceFloorsCommandCapsAndDeadlines": true,
+    "originalTwoStageGenerator": true
+  },
+  "dispatch": "Not performed by this review; Root must read actual new branch head and zero manual runs then use one original bounded dispatcher.",
+  "runtimeAcceptance": false,
+  "releaseAcceptance": false
+}
