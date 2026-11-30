@@ -1,0 +1,204 @@
+{
+  "schema": "pinkha-current-app-resolver-source-fix-qualification-v1",
+  "status": "PASS_SOURCE_ONLY_MINIMAL_KIT_REQUIREMENT_FOLLOWER_WITH_ORIGINAL_APP_FAILURE",
+  "repository": "davidpovarsky/anytype-swift",
+  "failedRun": {
+    "runID": 46332579136,
+    "attempt": 1,
+    "source": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+    "jobID": 141565554572,
+    "workflowID": 434412588,
+    "status": "FAILURE",
+    "failure": "resolve-current-main56 failed; original evidence retained",
+    "testsExecuted": 0,
+    "firstFailedCommand": "resolve-current-main56",
+    "exitCode": 74,
+    "elapsedSeconds": 46.792058708,
+    "originalLog": {
+      "gitBlob": "d79e32eee67dd9cc65000d3b87f3c6e2c2c2b01d",
+      "bytes": 2085,
+      "sha256": "0db757603a54e230b3632932b414d9b18f3afbc25db1b973061c612abcbf6a93"
+    },
+    "originalFailure": {
+      "gitBlob": "e3e211ef91bbd2f555c102425c53ab41834b40ba",
+      "bytes": 23303,
+      "sha256": "99953204a4634ada2d78fcec3cf72c8bfc5d09c07478feddf1be7a2afa8f91a0"
+    }
+  },
+  "intake": {
+    "artifactID": 15339595115,
+    "artifactBytes": 443462255,
+    "artifactSHA256": "1e8ffcee3988ac24bb0594f78191443588d5e13b41963bd6407950131ba89ae8",
+    "archivePath": "/Users/m1/builds/pinkha-current-app-run-46332579136-20261130-1/app.evidence.original.zip",
+    "memberCount": 155,
+    "expandedBytes": 464465906,
+    "originalDownloadCount": 1,
+    "archiveCopies": 1,
+    "allMemberHashesCRCClosed": true,
+    "originalReceipt": {
+      "gitBlob": "65c89b24e7f25ae7906da13a5996bf90e3c51e1b",
+      "bytes": 1786,
+      "sha256": "f22eeb5d9907d0c3ac75a08486bf3f5b13d94b499d68384764bff6e024ddf1f6"
+    },
+    "originalMemberIndex": {
+      "gitBlob": "99495f5b22a6f345b771e2f59ced8f6573997106",
+      "bytes": 35518,
+      "sha256": "92429a88cbd8ac6d8e28ba5d4e66f12dcd20be48cc10b2d56a19df5086b0fdfa"
+    },
+    "originalRequiredFreeBytes": 2825826927,
+    "actualAdmittedFreeBytes": 6113701888,
+    "originalRequiredMemoryBytes": 1610612736,
+    "actualMemoryBytes": 2155462656,
+    "newArtifactDownloadsDuringDiagnosis": 0
+  },
+  "commandClosure": {
+    "commands": 15,
+    "passed": 14,
+    "failed": 1,
+    "startExitResultFieldsExact": true,
+    "allGroupsPositivelyAbsent": true,
+    "signals": 0,
+    "cleanupErrors": 0,
+    "controllerErrors": 0,
+    "compilerReached": false,
+    "proofGit": "19a419b084aa434214d9f9c7fea8ae8aa140e195"
+  },
+  "confirmedResolverConflict": {
+    "packageIdentity": "torahinspectorkit",
+    "selectedRevision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de",
+    "conflictingProductionRequirement": "414e0d3e95d53509381d233a23fcdd28ef24167a",
+    "path": "Modules/PinkhaAnyNative/Package.swift",
+    "sourceManifestBefore": {
+      "gitBlob": "904b9b0de990d5bfb05f1e5c026c7642b9916512",
+      "bytes": 2344,
+      "sha256": "246476b92bcde9fbd6725c87d40a896933211be9f4e88c02d8bd84ce30cc4659"
+    },
+    "sourceManifestAfter": {
+      "gitBlob": "3e986ee4a55d889992eb94dc087fdb26d1537787",
+      "bytes": 2344,
+      "sha256": "4092b25e24c927b26f0b364bb36e61b2e3cd137f73f9bb25f4e16c0aeacd38f6"
+    },
+    "onlyOperation": {
+      "before": "revision: \"414e0d3e95d53509381d233a23fcdd28ef24167a\"",
+      "after": "revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\"",
+      "occurrences": 1
+    },
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "inverseGit": "12dce9a133d7f1e1e56a3d006d19e0efb65ed035",
+    "selectedSDKUnchanged": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "selectedKitUnchanged": true,
+    "requiredRequestFollower": {
+      "path": "Tools/PinkhaHostedAcceptance/request.json",
+      "field": "moduleTrees.Modules/PinkhaAnyNative",
+      "before": "a29b97205a21d6c148d7def13e37ec2a49a5d856",
+      "after": "97dcd405b44646b4d4294f4167435d117dbbb657",
+      "activationOwner": "Root; this packet does not renew or publish a runtime request"
+    },
+    "originalMain56SeedAndResolverSemanticsUnchanged": true,
+    "remote56Census": {
+      "gitBlob": "c2af59bccc93d0c386c6736d83b91d034341e4c8",
+      "bytes": 109704,
+      "sha256": "86529f2174b75d11ffd1f3cfc9fcd0d5b96a409b6eea9aa4b877671a72ecb597",
+      "identities": 56,
+      "manifests": 70,
+      "wholeManifestBytes": 238868,
+      "oldRevisionOccurrences": 0
+    },
+    "localManifestCensus": {
+      "gitBlob": "c3389d7a98080d5df026af6ab813e9086cfb4c3e",
+      "bytes": 33490,
+      "sha256": "b91ee37e5015f803789580dbefb59160ef4af0f4ab5f0af2714c2841f7746aae",
+      "currentModuleManifests": 28,
+      "currentSDKManifests": 20,
+      "wholeManifestBytes": 92188,
+      "oldRequirementOwners": 1,
+      "otherSelectedKitRequirementOwners": 3,
+      "SDKKitRequirementOccurrences": 0,
+      "independentReader": "miniapps_otzaria",
+      "parentWholeReadback": true
+    },
+    "allRequirementOwners": {
+      "old414e": [
+        "Modules/PinkhaAnyNative/Package.swift"
+      ],
+      "selected6da": [
+        "Modules/PinkhaAnyUI/Package.swift",
+        "Modules/PinkhaKit/Package.swift",
+        "Modules/PinkhaTorahPresentation/Package.swift"
+      ],
+      "selectedCurrentProjectRequirement": "Anytype.xcodeproj/project.pbxproj also selects6da (original source diagnosis before V8 reset; it is unchanged by this one-line candidate)."
+    }
+  },
+  "baselineRetention": {
+    "baseline": "586c98bcc17dee425664224e508fc0e8df277678",
+    "path": "Modules/PinkhaAnyNative/Package.swift",
+    "present": false,
+    "baselineRootTree": "f520ec6e6e6cf57b4a9caaac811074ae8b64ed67",
+    "baselineModulesTree": "451237527b79d64036ded4237bd4b3e77d3ca982",
+    "completeChildren": 17,
+    "noNewReplacementMappingRequired": true,
+    "proofGit": "93f687f1e02e9211348d39aa3f9b5adb7c4d9741"
+  },
+  "libDiagnostic": {
+    "literal": "binary target 'Lib' could not be mapped to an artifact with expected name 'Lib'",
+    "confirmedIndependentCause": null,
+    "installOrder": "Current builder admits native and Swift originals, installs Dependencies/Middleware/Lib.xcframework, materializes SDK, whole-verifies all19 native files, stages Main56 seed, then invokes the resolver.",
+    "manifest": {
+      "path": "Modules/ProtobufMessages/Package.swift",
+      "gitBlob": "b688ee88408f58af27ca2183646ebd160384fe46",
+      "target": "Lib",
+      "relativePath": "../../Dependencies/Middleware/Lib.xcframework"
+    },
+    "originalNativeInputGatePassed": true,
+    "originalInventoryFiles": 19,
+    "nativeContentOrNameChangeProposed": false,
+    "actualBindIosversion": "18.4",
+    "encodedFirstGoObject": {
+      "device": {
+        "platform": 2,
+        "minos": "18.4.0",
+        "sdk": "27.0.0"
+      },
+      "simulator": {
+        "platform": 7,
+        "minos": "18.4.0",
+        "sdk": "27.0.0"
+      }
+    },
+    "actualPrefixProofGit": "4be7660a8f354f73c69575d72eb2a81323689334",
+    "frameworkPlistMinimumOSVersion": "100.0",
+    "plistValueExplanation": {
+      "source": "Root primary gomobile source review",
+      "url": "https://go.googlesource.com/mobile/+/268e6c3a80d13e6acfd3b93ef02c3e2605e1ef46/cmd/gomobile/bind_iosapp.go",
+      "scope": "Intentional SwiftPM workaround in original gomobile; not a reason to rewrite accepted native artifacts. Actual pinned gomobile implementation was not independently re-fetched in this narrow App diagnosis."
+    },
+    "secondaryDiagnosticHypothesis": {
+      "status": "SOURCE_SUPPORTED_POSSIBILITY_NOT_PROVEN_ACTUAL_CAUSALITY",
+      "source": "Mini independent SwiftPM primary-source read, upstream main60ee711f97839792b7d3d695e32e09af24b23699",
+      "dependenciesBlob": "cdbb405d2f5c303f1c85ce2ebc508bdbf36bbeb3",
+      "workspaceBlob": "36333546d81bdb810efec6ea5d1d72a1004411f9",
+      "finding": "Resolver diagnostic can return before updateBinaryArtifacts while ModulesGraph.load later reads state.artifacts, permitting a secondary absent-artifact diagnostic.",
+      "limit": "Not tied to the installed Xcode27A266a SwiftPM source or actual workspace-state body."
+    }
+  },
+  "preservation": {
+    "currentNative49dWholeArtifactsPreserved": true,
+    "currentSDK2aeAndKit6daCapabilitiesPreserved": true,
+    "currentGeneratedSwiftPreserved": true,
+    "originalFailureUnchanged": true,
+    "noRuntimeOrPhysicalDeviceAcceptance": true,
+    "compilerInvocations": 0,
+    "resolverInvocations": 0,
+    "sourceActivation": false,
+    "refMutation": false,
+    "dispatchOwner": "Root"
+  },
+  "sourceDataLimitations": {
+    "transientRuntimeReplacement": true,
+    "all56RemoteAnd48LocalManifestCensusesReconstitutedFromExactImmutablePrimarySources": true,
+    "originalArtifactNotDownloadedAgain": true,
+    "firstNativePrefix": "2MiB stopped within the original ~3.5MiB __.SYMDEF symbol table; preserved literally. Exact4MiB continuation found the first go.o deployment load commands without asserting a census of every object.",
+    "noUnknownOriginalsInvented": true
+  }
+}

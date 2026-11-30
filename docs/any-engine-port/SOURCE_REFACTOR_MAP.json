@@ -2620,6 +2620,22 @@
         "Root independently verified every complete before/after byte and the five literal forward/inverse operations in4d7d5fa03e7a5f8e4d3737ed2e009b52aa7c9d4d. Original contract9c87586663465e01893bb34c62a9dec3c95f729d and upstream provenance d40d0a1d8214d54963db035b857e87e8be08f065 remain under Tools/AnyEngineValidation/invocation_cancellation_20261129/.",
         "This correction reconciles the unchanged source-retention gate's original4ca failure48dd6b3179683b51eaee91371986d05dcbc69d3f9e366cc4fc6e654159f1b884. It does not execute or relabel the eight regressions, prove native work stopped, or confer App/runtime/Release acceptance."
       ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Modules/ProtobufMessages/Sources/Loc/Resources/LocalizableError.xcstrings",
+      "to": "Modules/ProtobufMessages/Sources/Loc/Resources/LocalizableError.xcstrings",
+      "baselineBlob": "d4f933aa9b31819a4859413b71868d66722e3c99",
+      "replacementBlob": "236ab8a1c1740ffc37583ea0c84d6d768c7626f1",
+      "reason": "Add only the 51 English/Hebrew resource entries used by the already-adopted genuine generated error cases. Preserve all original 106 entries, their localization values, order and formatting. Error codes, generated Swift, format arguments, locale selection and fallback behavior remain unchanged.",
+      "sharedSources": [],
+      "validation": [
+        "Whole primary baseline 586c98bcc17dee425664224e508fc0e8df277678 and current aa1d3d6352d8f9edfbdc062b3410bd29f3910968 both select the exact 522,639-byte d4f933aa9b31819a4859413b71868d66722e3c99 body (SHA256 561721d8ff3814d5bbf112d4abb89b34fa144ea93263cf4385d76f00ce3b352d).",
+        "One 23,569-byte insertion produces the whole 546,208-byte 236ab8a1c1740ffc37583ea0c84d6d768c7626f1 body (SHA256 ff61a77dcb0bcb04503a2f87d342e302139ff46ad96b7b6761abaf6638db0f9e). Complete forward and reverse UTF-8 byte comparisons pass.",
+        "The new set is exactly the 51-key difference between original 0587a58f017550096dfeabded3075d8328ed7d44 and genuine 177ba2bd54c69a8b56043a2ab033386127c6f496. Every new entry has EN/HE manual/translated values; no old entry or locale changes.",
+        "Generated cancellation/import/write comments informed neutral outcome wording. No no-write, rollback, retry, eventual-save or synchronization promise is added.",
+        "Source-only catalog validation. Root review, actual EN/HE display and App acceptance remain separate. The active 152-row retention map was not modified by this proposal."
+      ]
     }
   ],
   "integration": {

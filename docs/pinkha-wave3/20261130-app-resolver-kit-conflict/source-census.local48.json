@@ -1,0 +1,718 @@
+{
+  "schema": "pinkha-app-local-root-manifest-census-v1",
+  "status": "SOURCE_READ_ONLY_COMPLETE",
+  "dateUTC": "2026-11-30",
+  "scope": {
+    "anytypeCommit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+    "hanlinCommit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "anytypePrefix": "Modules",
+    "hanlinPrefix": "Packages",
+    "rootManifestName": "Package.swift",
+    "remotePackageManifests": "OUT_OF_SCOPE_APPLE_OWNER",
+    "pbxproj": "OUT_OF_SCOPE",
+    "hostReads": 0,
+    "artifactReads": 0,
+    "resolverInvocations": 0,
+    "compilerInvocations": 0,
+    "tests": 0
+  },
+  "importerSourcePin": {
+    "repository": "davidpovarsky/anytype-swift",
+    "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+    "path": "Tools/Hanlin/source.json",
+    "bytes": 376,
+    "gitBlob": "f04f6b2840c3c8ad14a12f64daa62f6539dc3c05",
+    "sha256": "f15ee2c5f36f23ebf310261e7df8a6f45ba8ef4cbd689ee0b131d696ae34a9b0",
+    "whole": {
+      "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
+      "revision": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "packages": [
+        "Packages/HanlinAgentSDK",
+        "Packages/HanlinPlatform",
+        "Packages/HanlinPresentationSDK",
+        "Packages/HanlinMiniAppsBridge"
+      ],
+      "swiftAISDKRevision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "minimumIOS": "27.0"
+    }
+  },
+  "totals": {
+    "anytypeChildDirectories": 29,
+    "anytypeRootManifests": 28,
+    "hanlinChildDirectories": 22,
+    "hanlinRootManifests": 20,
+    "wholePrimaryManifestReads": 48,
+    "wholeManifestBytes": 92188,
+    "kitRequirementCount": 4,
+    "old414RequirementCount": 1,
+    "current6daRequirementCount": 3,
+    "matchingManifestCount": 4,
+    "matchingSourceLines": 15
+  },
+  "noRootManifest": {
+    "anytype": [
+      "Modules/PinkhaHeart"
+    ],
+    "hanlin": [
+      "Packages/HanlinExpoNativeAPIJS",
+      "Packages/HanlinExpoUI"
+    ]
+  },
+  "method": {
+    "directoryEnumeration": "Complete primary GitHub contents responses at exact commits, followed by all 51 exact child tree GETs. Each child response required truncated=false and SHA equal to its immutable directory row.",
+    "wholeRead": "Every selected Package.swift was fetched by its exact Git blob, checked byte length and independently recomputed Git SHA-1, then SHA-256. No runtime evaluation.",
+    "matchPattern": "case-insensitive TorahInspectorKit OR exact historical/current 40-character revision anywhere in each whole body; all matching lines with two surrounding lines retained below",
+    "limits": "This local root-manifest census proves source requirements only. It does not independently attribute the separate binary-target diagnostic or prove installed Xcode resolver behavior."
+  },
+  "directoryResponseSHA256": {
+    "anytype": "1ff24aed3f334ed2943ebf19cfda695423fadf4413dc62fbd793099410f5c0ed",
+    "hanlin": "2516ba884af569bf45ca4777e3eaa4d5e9e0677f4998819a7a3df41fc1e94b73"
+  },
+  "requirements": [
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyNative/Package.swift",
+      "gitBlob": "904b9b0de990d5bfb05f1e5c026c7642b9916512",
+      "requirement": ".package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n                 revision: \"414e0d3e95d53509381d233a23fcdd28ef24167a\")",
+      "revision": "414e0d3e95d53509381d233a23fcdd28ef24167a"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyUI/Package.swift",
+      "gitBlob": "cd0a5db5212bf907b65723a3e28c89eef822fb81",
+      "requirement": ".package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n                 revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\")",
+      "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaKit/Package.swift",
+      "gitBlob": "da8f7c453df4dbca5691589d53b8fa3a820a6038",
+      "requirement": ".package(\n            url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n            revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\"\n        )",
+      "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaTorahPresentation/Package.swift",
+      "gitBlob": "5499ff552aa7ad00cd57c42b2ff8914a7aa93e8b",
+      "requirement": ".package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n                 revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\")",
+      "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+    }
+  ],
+  "conclusion": {
+    "soleHistoricalRequirement": "Modules/PinkhaAnyNative/Package.swift",
+    "historicalRequirementGitBlob": "904b9b0de990d5bfb05f1e5c026c7642b9916512",
+    "historicalRequirementRevision": "414e0d3e95d53509381d233a23fcdd28ef24167a",
+    "otherLocalRequirements": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de",
+    "hanlinLocalKitMatches": 0,
+    "sourceFixAuthored": false
+  },
+  "rows": [
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/AnytypeCore/Package.swift",
+      "parentTree": "eaec0569367cada62e370d9365c1e18402028ce7",
+      "mode": "100644",
+      "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+      "bytes": 982,
+      "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/AppTarget/Package.swift",
+      "parentTree": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+      "mode": "100644",
+      "gitBlob": "eceb868fd9cef56a613b97b829f7d9e3a1006e55",
+      "bytes": 545,
+      "sha256": "db2098d5ec84d7bbf19871929b0b86706bb06a956aa77b097ab9c72796d19cf1",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/Assets/Package.swift",
+      "parentTree": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
+      "mode": "100644",
+      "gitBlob": "678b1506c27bff066dc542de81b0e6eac0f2de0e",
+      "bytes": 963,
+      "sha256": "e586457e420050ecc931cf090767fd295a87d6aabdf9086c2b7d78a0cf246926",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/AsyncTools/Package.swift",
+      "parentTree": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
+      "mode": "100644",
+      "gitBlob": "3167c53fef26408ecc55991fd2e78777ed418840",
+      "bytes": 994,
+      "sha256": "d28ae15ce917f24bc4cfd8452e582dfcc904f7d03184229dfc46da6d9abcd3bd",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/DeepLinks/Package.swift",
+      "parentTree": "2adbab31ee6d1f070b30c92f3325661d82638045",
+      "mode": "100644",
+      "gitBlob": "a2ba677169f534428b41601c44c49c90699add60",
+      "bytes": 730,
+      "sha256": "b31ae9aade5ec2293c3b766251cc5a82da10623c06de899a2916642b902c8906",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/DesignKit/Package.swift",
+      "parentTree": "904fd687ea517912f47fda535c7de25414a5f09d",
+      "mode": "100644",
+      "gitBlob": "9665bb9200e11fc6b66acdd1724f3ff5acd8e74b",
+      "bytes": 1265,
+      "sha256": "bea8e98b1f3020316c8d8e296812ff333f19a4a0aa6ce3063790e94ac0cbbb1c",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/LayoutKit/Package.swift",
+      "parentTree": "95415f847cc6f4381e91b22730611fee018ee968",
+      "mode": "100644",
+      "gitBlob": "04e5331746d3ee686bc78f2eebf3d53c21cf170a",
+      "bytes": 766,
+      "sha256": "13a6f123b3afe74db70925db9625d5fba1dc844f9a01959c20042ae2a7af593d",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/Loc/Package.swift",
+      "parentTree": "e9adc2f46434a2510295125f5d034dc7cec3edd8",
+      "mode": "100644",
+      "gitBlob": "d8d5b0394426f93196f1e87615fe1270b519b925",
+      "bytes": 569,
+      "sha256": "26fde2fce32fb87a6534fa4ef5e62d8643d36684adc18f05d983ed99441fee42",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/Logger/Package.swift",
+      "parentTree": "34a010bc4bf3c1775fe8f94f782355d794c0e1c0",
+      "mode": "100644",
+      "gitBlob": "92f99a1707b27a5e3b344a9d64cb9c62526f80bd",
+      "bytes": 1368,
+      "sha256": "933fe9c1cc8c4734fca27f4f3888c79178c4fefeb60ba225675f4909221db262",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/NotificationsCore/Package.swift",
+      "parentTree": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
+      "mode": "100644",
+      "gitBlob": "4b74395bb96040c28a29c505e719f61682223d91",
+      "bytes": 1165,
+      "sha256": "dafbea232d1892c19113b748fc76d14ef1d5cd7bd021df586817354ff3f9fb22",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaAnyEngine/Package.swift",
+      "parentTree": "7d957187c2164e751f6a7340db7f0caaa9999093",
+      "mode": "100644",
+      "gitBlob": "4b5f21e56f8110acfcada98a740cc08eed2cbcdc",
+      "bytes": 773,
+      "sha256": "2bfbf014cbfb6ce37764a2900743783fe3af2535ad4809aa4fc9ea67d16d2e5f",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaAnyHanlin/Package.swift",
+      "parentTree": "153e28a427008b4e54327200f53e3b912ecd663a",
+      "mode": "100644",
+      "gitBlob": "820a95f9a40734f6f9bf3f8c10fe67b4dd14d56b",
+      "bytes": 4635,
+      "sha256": "f51304a92ce788e90587ebaa6e6ec5750aa5a78b48c84bbd43c9e744e888dd0b",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaAnyHost/Package.swift",
+      "parentTree": "66036b3664eb5585b04efc871bdcac9e473511f9",
+      "mode": "100644",
+      "gitBlob": "eb84d17902d027f3c3791dd9e341facc5b919ef8",
+      "bytes": 954,
+      "sha256": "facde1a3bc37f9423d6df572e9a52ed8176ddd779a7472604d2b12cc78380991",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaAnyIntegration/Package.swift",
+      "parentTree": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+      "mode": "100644",
+      "gitBlob": "7f59f980b1ad76e9ac957d4aecbe48f5a92adc8d",
+      "bytes": 779,
+      "sha256": "be8e1cc5638cbd9becc1cc4792bb39d35325439a524f595317089722d19bdab4",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaAnyNative/Package.swift",
+      "parentTree": "a29b97205a21d6c148d7def13e37ec2a49a5d856",
+      "mode": "100644",
+      "gitBlob": "904b9b0de990d5bfb05f1e5c026c7642b9916512",
+      "bytes": 2344,
+      "sha256": "246476b92bcde9fbd6725c87d40a896933211be9f4e88c02d8bd84ce30cc4659",
+      "matches": [
+        {
+          "line": 21,
+          "text": "        .package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",",
+          "context": "        .package(path: \"../PinkhaKit\"),\n        .package(path: \"../PinkhaTorahPresentation\"),\n        .package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n                 revision: \"414e0d3e95d53509381d233a23fcdd28ef24167a\"),\n        .package(path: \"../PinkhaAnyHanlin\"),"
+        },
+        {
+          "line": 22,
+          "text": "                 revision: \"414e0d3e95d53509381d233a23fcdd28ef24167a\"),",
+          "context": "        .package(path: \"../PinkhaTorahPresentation\"),\n        .package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n                 revision: \"414e0d3e95d53509381d233a23fcdd28ef24167a\"),\n        .package(path: \"../PinkhaAnyHanlin\"),\n        .package(path: \"../../Dependencies/Hanlin/Packages/HanlinAgentSDK\"),"
+        },
+        {
+          "line": 34,
+          "text": "            .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\"),",
+          "context": "            \"PinkhaAnyHost\", \"PinkhaAnyIntegration\", \"PinkhaAnyUI\",\n            \"PinkhaKit\", \"PinkhaTorahPresentation\",\n            .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\"),\n            .product(name: \"PinkhaAnyHanlin\", package: \"PinkhaAnyHanlin\"),\n            .product(name: \"PinkhaHanlinCore\", package: \"PinkhaAnyHanlin\"),"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaAnyRuntime/Package.swift",
+      "parentTree": "e3677c026b2ecd0f6b962fec7261d116af76c010",
+      "mode": "100644",
+      "gitBlob": "123ab4e2f156cec417c47d0948d9a2d17fa7c98b",
+      "bytes": 5415,
+      "sha256": "e382900163fdd960f1e9c59df0ae5f4f336e5b049e0f608c540b741e57bc2bd5",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaAnyUI/Package.swift",
+      "parentTree": "206ce01db3923e92a1bad7c4a32d8e5b3d7d15ce",
+      "mode": "100644",
+      "gitBlob": "cd0a5db5212bf907b65723a3e28c89eef822fb81",
+      "bytes": 2441,
+      "sha256": "2615c502ab6331cefd92f7d368b7e3a93c7a7176ad3ea6efb323f36d2ec89287",
+      "matches": [
+        {
+          "line": 20,
+          "text": "        .package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",",
+          "context": "        .package(path: \"../AnytypeCore\"),\n        .package(path: \"../Assets\"),\n        .package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n                 revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\")\n    ],"
+        },
+        {
+          "line": 21,
+          "text": "                 revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\")",
+          "context": "        .package(path: \"../Assets\"),\n        .package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n                 revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\")\n    ],\n    targets: ["
+        },
+        {
+          "line": 35,
+          "text": "            .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\"),",
+          "context": "            .product(name: \"AnytypeCore\", package: \"AnytypeCore\", condition: .when(platforms: [.iOS])),\n            .product(name: \"Assets\", package: \"Assets\", condition: .when(platforms: [.iOS])),\n            .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\"),\n            .product(name: \"TorahInspectorUI\", package: \"TorahInspectorKit\",\n                     condition: .when(platforms: [.iOS, .macOS]))"
+        },
+        {
+          "line": 36,
+          "text": "            .product(name: \"TorahInspectorUI\", package: \"TorahInspectorKit\",",
+          "context": "            .product(name: \"Assets\", package: \"Assets\", condition: .when(platforms: [.iOS])),\n            .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\"),\n            .product(name: \"TorahInspectorUI\", package: \"TorahInspectorKit\",\n                     condition: .when(platforms: [.iOS, .macOS]))\n        ]),"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaEngineHost/Package.swift",
+      "parentTree": "8b9261bad98656e635b2f5e87e30321bde596742",
+      "mode": "100644",
+      "gitBlob": "3abede4c18c7e608fd630ef30c9bb0e57af2fa9b",
+      "bytes": 1249,
+      "sha256": "c2f33b0401d4f73f1e274ee74ef4b7a4bf806c4b8e1585d403ff5bfb6e09a477",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaHeartEngine/Package.swift",
+      "parentTree": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
+      "mode": "100644",
+      "gitBlob": "06fc02b023699328adc1b6bf5a980bf12f331425",
+      "bytes": 868,
+      "sha256": "bd4096e6d3599473d79e1da2960178359b84c5adb9cf2efac73c638b02e4e3f9",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaHeartNative/Package.swift",
+      "parentTree": "896795558a4d2b67d5238117521a688247638e51",
+      "mode": "100644",
+      "gitBlob": "da555b0162586b7b49a649bcedeaa213e6efb76f",
+      "bytes": 821,
+      "sha256": "6c068637cc942690e2e1998eda8c3a77cef0297f953239afa4ccebd46b5a8054",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaKit/Package.swift",
+      "parentTree": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
+      "mode": "100644",
+      "gitBlob": "da8f7c453df4dbca5691589d53b8fa3a820a6038",
+      "bytes": 1326,
+      "sha256": "ae573c48f9614937c320b4221e749ce48956d329f63ba04cd9491fc6cdcf95d3",
+      "matches": [
+        {
+          "line": 19,
+          "text": "            url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",",
+          "context": "    dependencies: [\n        .package(\n            url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n            revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\"\n        )"
+        },
+        {
+          "line": 20,
+          "text": "            revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\"",
+          "context": "        .package(\n            url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n            revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\"\n        )\n    ],"
+        },
+        {
+          "line": 27,
+          "text": "                .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\")",
+          "context": "            name: \"PinkhaKit\",\n            dependencies: [\n                .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\")\n            ],\n            path: \"Sources/PinkhaKit\","
+        },
+        {
+          "line": 39,
+          "text": "                .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\")",
+          "context": "            dependencies: [\n                \"PinkhaKit\",\n                .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\")\n            ],\n            path: \"Tests/PinkhaKitTests\","
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaSharing/Package.swift",
+      "parentTree": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
+      "mode": "100644",
+      "gitBlob": "af812f2a91778878ef17676faeb89a98e722863a",
+      "bytes": 436,
+      "sha256": "7ba971ad0048edf17e458aa9b7a32b904f9729fed36a58e745f329840f5c26aa",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/PinkhaTorahPresentation/Package.swift",
+      "parentTree": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
+      "mode": "100644",
+      "gitBlob": "5499ff552aa7ad00cd57c42b2ff8914a7aa93e8b",
+      "bytes": 1106,
+      "sha256": "be4ffbc308a35c0028d18a716d7f9cddf6d89077b0987a7ab49cff90249424e2",
+      "matches": [
+        {
+          "line": 10,
+          "text": "        .package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",",
+          "context": "        .package(path: \"../PinkhaKit\"),\n        .package(path: \"../Loc\"),\n        .package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n                 revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\")\n    ],"
+        },
+        {
+          "line": 11,
+          "text": "                 revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\")",
+          "context": "        .package(path: \"../Loc\"),\n        .package(url: \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n                 revision: \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\")\n    ],\n    targets: ["
+        },
+        {
+          "line": 17,
+          "text": "            .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\"),",
+          "context": "            \"PinkhaKit\",\n            .product(name: \"Loc\", package: \"Loc\", condition: .when(platforms: [.iOS, .macOS])),\n            .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\"),\n            .product(name: \"TorahInspectorUI\", package: \"TorahInspectorKit\",\n                     condition: .when(platforms: [.iOS, .macOS]))"
+        },
+        {
+          "line": 18,
+          "text": "            .product(name: \"TorahInspectorUI\", package: \"TorahInspectorKit\",",
+          "context": "            .product(name: \"Loc\", package: \"Loc\", condition: .when(platforms: [.iOS, .macOS])),\n            .product(name: \"TorahInspectorCore\", package: \"TorahInspectorKit\"),\n            .product(name: \"TorahInspectorUI\", package: \"TorahInspectorKit\",\n                     condition: .when(platforms: [.iOS, .macOS]))\n        ]),"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/ProtobufMessages/Package.swift",
+      "parentTree": "541c256b4d5b349b524dc4846a9e2ba01fc5d962",
+      "mode": "100644",
+      "gitBlob": "b688ee88408f58af27ca2183646ebd160384fe46",
+      "bytes": 2513,
+      "sha256": "1cc18e497d8385c9f6a34c039aac3678b72963507f095567660a1fa51db64220",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/SecureService/Package.swift",
+      "parentTree": "435acce4a3773f747e9e3f856dc67974229d8484",
+      "mode": "100644",
+      "gitBlob": "0f0400635984a4406b7b388d3bb48c534135d2a2",
+      "bytes": 496,
+      "sha256": "bbd52baf4b445791c886a72a855114c35748f50160b8e34020aa2f4ed4b88a00",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/Services/Package.swift",
+      "parentTree": "a83266a989497cee2fad5121fefa2c0a000693f2",
+      "mode": "100644",
+      "gitBlob": "ec7c6de978c9e3c052bb5dc32206717aa9316050",
+      "bytes": 1126,
+      "sha256": "c03e6eed0ecf33fe29d7edb71b9af51b0a2b7c9059a51d6763de87d3035f7021",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/SharedContentManager/Package.swift",
+      "parentTree": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
+      "mode": "100644",
+      "gitBlob": "457c832897af49aaef6c7d834e9127458232920e",
+      "bytes": 629,
+      "sha256": "4416fa8d5d7ee2ac243821e281beee608ed1b07098dbfd471244a298bb8d48fb",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "path": "Modules/StoredHashMacro/Package.swift",
+      "parentTree": "0b53de52de3772fc70276cd451ab11414dcd72f1",
+      "mode": "100644",
+      "gitBlob": "3e53d7b873663590037e7f887c0d8e588a68d741",
+      "bytes": 2055,
+      "sha256": "c155c6ab8b1031a0ea327e2d14f702cdfa9cb182064f36d695658fba2cdcd30e",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "parentTree": "e71656a0b61291429a2a806168e8fb4da23cca57",
+      "mode": "100644",
+      "gitBlob": "fcf99a97a6fab9fa5885c44521e950da37467405",
+      "bytes": 3056,
+      "sha256": "16becff5f9e626f171d21f0277684c249c773f3169334fc9a63a37876c44a36e",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "parentTree": "bb5607b7b6ebccbb3ef4e88708d5982f56bd3373",
+      "mode": "100644",
+      "gitBlob": "ff5b710bca4d92dc87ac623abeff0a7847e7d4b5",
+      "bytes": 3120,
+      "sha256": "55a32b484dfecced9c96546063ce5f207c186add846fbc47711b2fb93d77cd86",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+      "parentTree": "1d5c566f226d4514f079da90c39020a59d1adec3",
+      "mode": "100644",
+      "gitBlob": "11b9706348662cef5cb091a1545a6dbb466b54f3",
+      "bytes": 7065,
+      "sha256": "c5fd18fa28a1842be0351053d978cc55b752546dc798c663f0dedabfdbefc28c",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinExpoRuntime/Package.swift",
+      "parentTree": "35c362d35d7cbcd38f0c2ca0d251aaaf9d3adb91",
+      "mode": "100644",
+      "gitBlob": "1c9df26718e8430f70f337569f381da515032f49",
+      "bytes": 10403,
+      "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinExpoWidgetSubset/Package.swift",
+      "parentTree": "26c128442aa76fd8155388f098290bdb5007d88e",
+      "mode": "100644",
+      "gitBlob": "05204c9073a8055af74e591fc1ecfa59f3e822af",
+      "bytes": 381,
+      "sha256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "parentTree": "98ef5d2b47c03f4ea98319a851abae183f500a40",
+      "mode": "100644",
+      "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "parentTree": "14373dc81171600079e458087872d4e8ea7bbc1c",
+      "mode": "100644",
+      "gitBlob": "8c8005bb9c821c4f99e9739755225c8717890629",
+      "bytes": 1695,
+      "sha256": "88a4926e884e6804246a7d077efed3837271886a9825585b1e561b4ce1576120",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinParityMiniApp/Package.swift",
+      "parentTree": "fa31005a3cab1ef6963639a7a216313e3526e3e0",
+      "mode": "100644",
+      "gitBlob": "f386bbb65ce30d87148590515b3f089b9b72480c",
+      "bytes": 865,
+      "sha256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "parentTree": "8dc3eb686caa63985ab7eb1d14a19ce68a814b29",
+      "mode": "100644",
+      "gitBlob": "2d4e529c825939fbc302539852da52cdf7cbbaf9",
+      "bytes": 10823,
+      "sha256": "78d7081d0e197c3e99746e5b3e476b41280fc5b32110035fab31a3e949cb4dab",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "parentTree": "bd8ea4bb6ccbb2a30ec01b16318178afe49b7f9e",
+      "mode": "100644",
+      "gitBlob": "4883f05a289198c48cb5b14df426c15f2ce1a897",
+      "bytes": 4224,
+      "sha256": "6d469f9bd391aab3fcf67089d827cec55fdc78713f104bbf8a42038d2d26f0a2",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinProductSplit/Package.swift",
+      "parentTree": "15ecf2e0f28cc75232d21cc347a2096311b8bf93",
+      "mode": "100644",
+      "gitBlob": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+      "bytes": 1161,
+      "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinQuickJS/Package.swift",
+      "parentTree": "59e8e7f0864411289fdd11686f952adc5fdf3da9",
+      "mode": "100644",
+      "gitBlob": "6a990d95667d48623345b71c2d264ce134cb565f",
+      "bytes": 624,
+      "sha256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinSefariaMiniApp/Package.swift",
+      "parentTree": "ff003deca57aa695e1fa7bc002943b75989fb29f",
+      "mode": "100644",
+      "gitBlob": "a5f480efe99f6391169adc2143d37d15d02ae3ee",
+      "bytes": 794,
+      "sha256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinSkillFormat/Package.swift",
+      "parentTree": "cfbfb968f758b407e8a8a86dfaa552c8b51e28f8",
+      "mode": "100644",
+      "gitBlob": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7",
+      "bytes": 662,
+      "sha256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinSwiftUIBridgeGenerator/Package.swift",
+      "parentTree": "addd6727cb61ffc3be84c704e3c4e2c70188ab09",
+      "mode": "100644",
+      "gitBlob": "88665373c85b2642c42f5218608ede9b37084c16",
+      "bytes": 1163,
+      "sha256": "e11b7f704d956a7ef293b8ed309c3f715b2797daada2a14d4a0cdadf4dcbc378",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "parentTree": "aaf138cf9ccf07586295777eac9797ddb891c47e",
+      "mode": "100644",
+      "gitBlob": "daea340da811a55e1562077f0da7be130a09b231",
+      "bytes": 812,
+      "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinWidgetSDK/Package.swift",
+      "parentTree": "41d5f727d92232ec36f624c1d19aac4f54d7c8e0",
+      "mode": "100644",
+      "gitBlob": "c262121dacf608f03b3d5ba9d7fa88536ecfbacc",
+      "bytes": 1506,
+      "sha256": "ea0aeb0cadad902be8499b6626e29c72d8928069a70fc16ac260f1b02d16a564",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/HanlinWikipediaMiniApp/Package.swift",
+      "parentTree": "f7d7cee7185d2edea5512c40bd81b024a841f65a",
+      "mode": "100644",
+      "gitBlob": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1",
+      "bytes": 806,
+      "sha256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/IOSSystemLite/Package.swift",
+      "parentTree": "9e092669b300a5ec88a22ce01012f4f0dbc3462c",
+      "mode": "100644",
+      "gitBlob": "892476c3903394cc69a26d7c2e088cd5757a8125",
+      "bytes": 2350,
+      "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+      "matches": []
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "path": "Packages/TorahLibraryKit/Package.swift",
+      "parentTree": "b7cabf882c99f8a89bdac658e5063bb4e06847f8",
+      "mode": "100644",
+      "gitBlob": "87c22b244c378b1ad2583875f1e86a9ba7ad2412",
+      "bytes": 654,
+      "sha256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+      "matches": []
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "schema": "pinkha-current-mounted-controls-independent-source-review-v1",
+  "reviewer": "/root/sdk_hanlin",
+  "originalAuthor": "/root/miniapps_otzaria",
+  "repository": "davidpovarsky/anytype-swift",
+  "dateUTC": "2026-11-30",
+  "status": "SOURCE_REVIEW_PASS_WITH_SEPARATE_OWNERSHIP_CORRECTION_RUNTIME_NOT_RUN",
+  "originalPacketDisposition": "BLOCKED_BY_CONFIRMED_SIMULATOR_CLEANUP_OWNERSHIP_BUG; retained unchanged.",
+  "correctedPacketDisposition": "Source-only approval of ce097 runner with 2a8e inactive contract and unchanged a3a9 admission, subject to Root's whole review. No product/activation/runtime approval.",
+  "reviewedPrimaryBodies": [
+    {
+      "role": "admission",
+      "key": "admission",
+      "gitBlob": "a3a9aabee316e9960b5fa45e1e75ddc623404b6a",
+      "bytes": 61307,
+      "sha256": "5aef29032549fb414997dc450c650887ffdbc0c807492afa72576f7754fd4486"
+    },
+    {
+      "role": "runner",
+      "key": "runner",
+      "gitBlob": "aec22e462b01cf81507dd2d04d51f52f68c2484a",
+      "bytes": 56467,
+      "sha256": "65ebc3856d57adb401a51b357c8ae55dc3eb01b1aed2269e3007144d6c0e2df5"
+    },
+    {
+      "role": "contract",
+      "key": "contract",
+      "gitBlob": "323611af107e9031870e07dc8a7c92282fe95b0d",
+      "bytes": 14176,
+      "sha256": "963a5f27a1f199db275c64a7c1581b2e7f8ad4dffc9c8417f96be578fd64edd7"
+    },
+    {
+      "role": "provenance",
+      "key": "provenance",
+      "gitBlob": "2827dbe46e971b0dc95ad480cd7b7f4ca553f866",
+      "bytes": 252976,
+      "sha256": "5b1a4dacc361bc2306c288750d5dd1247b988a8db4afa28ab2b1f358fde83bc5"
+    },
+    {
+      "role": "proof",
+      "key": "proof",
+      "gitBlob": "fff65d4e69d6b7f92ec7d205e129b0e2fc2d683d",
+      "bytes": 10900,
+      "sha256": "5b5f34690493299b8af0bbc544a01853198a97b57dfdd513d30acdda12f37fa4"
+    },
+    {
+      "role": "index",
+      "key": "index",
+      "gitBlob": "d6019c6c9870bcae7b83e67a165ec197711d65b3",
+      "bytes": 5246,
+      "sha256": "6e7e621d3e5c309eb182cb81de1f62320db52d4afe1278a1610181826b0f10cd"
+    },
+    {
+      "role": "handoff",
+      "key": "handoff",
+      "gitBlob": "155b1445a9dbe0fcd6bd295a017562a2764e480f",
+      "bytes": 8595,
+      "sha256": "fbff0564d6d58e222ee23f0cfadae198f9afd2bcda558a61fd1c914ae0c7e31c"
+    },
+    {
+      "role": "coverage",
+      "gitBlob": "f0a5f70228235cc6883770a9f886db4039fd2a28",
+      "bytes": 46813,
+      "sha256": "db630aa0495b94f62ca44e3324fed4f4a6401b041b7697be6b5cbe08fdc6e1fc"
+    }
+  ],
+  "finding": {
+    "id": "MOUNTED-CLEANUP-OWNERSHIP-1",
+    "severity": "BLOCKER",
+    "path": "Tools/MiniApps/run_current_mounted_acceptance.py",
+    "beforeGit": "aec22e462b01cf81507dd2d04d51f52f68c2484a",
+    "originalLines": {
+      "assignment": 656,
+      "ownershipGuard": 657,
+      "finallyGate": 829,
+      "shutdown": 831
+    },
+    "actualSourceProblem": "The parsed create output was assigned to the same udid consumed by finally before the freshness/protected-device assertion. A valid existing or protected UUID caused that assertion to fail but still made finally eligible to shut down an unowned device.",
+    "smallestCorrection": "Parse observed_udid, retain the exact freshness and protected-device predicate, and assign the cleanup-owned udid only after that predicate returns successfully.",
+    "evidencePreserved": "Calls.run(create-device), its complete original result/log, the literal observed stdout, the failure traceback, all command closure records and execution receipt remain unchanged.",
+    "changedSource": {
+      "repository": "davidpovarsky/anytype-swift",
+      "repositoryPath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+      "gitMode": "100644",
+      "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9",
+      "bytes": 56539,
+      "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6"
+    },
+    "changedContract": {
+      "repository": "davidpovarsky/anytype-swift",
+      "repositoryPath": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+      "gitMode": "100644",
+      "gitBlob": "2a8e7b83ac60dcc5ba5862be0bfd3fa2888cba41",
+      "bytes": 14176,
+      "sha256": "5d4ff64211b16952b2f727458121966df4a3fbf94393becb73c6ad0388e8614a"
+    },
+    "otherSourceEdits": 0,
+    "testsAdded": 0
+  },
+  "dispositions": [
+    {
+      "area": "Real App/source/module admission",
+      "result": "PASS_SOURCE",
+      "detail": "Exact reviewed builder and input-reader identities; actual successful App provider/run/source/tree; all29 module roots; complete original source snapshots; only the explicitly genuine Xcode lock delta between clean sourceBefore and byte-identical effective after-resolve/app/UI snapshots. No component-package result is accepted as full App compilation."
+    },
+    {
+      "area": "Full Main56 and macro approval",
+      "result": "PASS_SOURCE",
+      "detail": "Authentic01be whole original seed, separately authored Kit/ASN1 two-pin seed with unchanged originHash and other54 rows, one genuine full Xcode resolve, all56 output states/locations, and after-resolve/app/UI workspace/checkouts/HEAD/clean-status proofs. Current resolved-lock and exact Equatable macro evidence remain required."
+    },
+    {
+      "area": "Current native and generated Swift origins",
+      "result": "PASS_SOURCE",
+      "detail": "Exact current49d/5133 two-ARM product receipt, complete inventory and runtime780 bridge identity. Split Swift keeps original ten-command generation aggregate FAIL distinct from current Protocol typecheck, authentic716 selected/19 protected/712 beforeimages and explicit separate bridge-profile follower. It gives no x86_64, Invocation, current nativeHTTP, App or physical-device acceptance by itself."
+    },
+    {
+      "area": "SDK and companion",
+      "result": "PASS_SOURCE",
+      "detail": "Original2ae importer/materialization/check evidence plus independently preserved whole1025 physical input map. Genuine paired Mini build command/result/log/owner/source identity, complete pre/post SDK rows and only the real six-pin Platform lock exception are required. Original aggregate/paired UI failure remains literal; no standalone receipt is synthesized. The current App reader has no fabricated new physical1025 snapshot."
+    },
+    {
+      "area": "Whole products and descriptor ownership",
+      "result": "PASS_SOURCE",
+      "detail": "Complete App/UI/companion archives/inventories with regular, directory and symlink metadata; strict signatures, entitlements and single combined-runtime consumer boundary. COW clones are compared whole. Only new copied xctestrun descriptors receive literal root relocation and the admitted App binding at the original unbound UI seam. Full descriptor inverse and every original skip/unrelated field are retained."
+    },
+    {
+      "area": "Process, failure and resource lifetime",
+      "result": "PASS_SOURCE_AFTER_OWNERSHIP_FIX",
+      "detail": "Original whole73bb child owner, two original lock files/order, bounded commands/deadlines, positive absent-group closure, original failure and partial test outcomes are preserved. No old PGID is re-probed or signalled. Shutdown is restricted to the guard-admitted new UUID by the separate successor; devices are retained, not deleted. The live2GiB floor,128MiB reserve, finite cleanup600s and maximum256 calls remain unchanged."
+    },
+    {
+      "area": "Exact eight actual methods",
+      "result": "PASS_SOURCE",
+      "detail": "Five original Heart methods, two actual UIKit-mounted Any coordinator methods, and one real Any warm/cold companion UI method. Each uses exact original enumeration and one-method xcresult checks, zero skipped/extra/failing methods, actual runtime/build/architecture and complete source-bound reports. No test was executed by this review."
+    },
+    {
+      "area": "Account, Space, cold return and cancellation",
+      "result": "PASS_SOURCE_WITH_DECLARED_LIMITS",
+      "detail": "The Any UI method uses genuine UI-created account/Space/document, compares native request engine/account/Space/document across warm, cold and final native-read requests, requires real saved-account and Space reopening after cold callback, preserves pending unacknowledged result/no journal before authentication, and checks real native receipts/CAS/ACK. Duplicate callbacks and a second actual process restart preserve exact rows. FileWorkshop captures the real native context, cancels through UI, requires cancelled ACK and unchanged rows. It does not claim the separate full cross-account isolation method or automatic account login."
+    },
+    {
+      "area": "Mounted fixture truthfulness",
+      "result": "PASS_SOURCE",
+      "detail": "Each new Any native method creates exactly two disclosed producer-boundary fixture records and uses the actual mounted UIKit controller/native applier/CAS/journal/SDK ACK; it does not claim those records are companion UI round trips. The original Heart adapter's own fixture requests remain explicit. Real external TextStudio journeys are supplied by the selected UI methods."
+    },
+    {
+      "area": "Fail-closed inactive inputs",
+      "result": "PASS_SOURCE",
+      "detail": "Ready remains false. App/companion products, custody mapping, actual allocation ceiling and execution window are unbound. Admission refuses those absences. Neither historical product receipts nor this source review can substitute for actual current products or an execution grant."
+    }
+  ],
+  "reviewedOriginalTestSources": [
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift",
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+      "gitBlob": "6daa1935c3d8ad332c157c7a99edbf334e94c381",
+      "bytes": 58367,
+      "sha256": "fbf92e77900cd402e070d53cb280e681967193a56461288d27d23ba9f61bb6eb"
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+      "gitBlob": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+      "bytes": 69388,
+      "sha256": "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b"
+    },
+    {
+      "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+      "gitBlob": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+      "bytes": 60112,
+      "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308"
+    }
+  ],
+  "selectedMethods": [
+    [
+      "heart-prepare",
+      "AnytypeTests",
+      "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+      600
+    ],
+    [
+      "heart-return-ui",
+      "PinkhaStage1AcceptanceUITests",
+      "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+      600
+    ],
+    [
+      "heart-replay-ui",
+      "PinkhaStage1AcceptanceUITests",
+      "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
+      600
+    ],
+    [
+      "heart-native-readback",
+      "AnytypeTests",
+      "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument",
+      600
+    ],
+    [
+      "heart-native-adapter",
+      "AnytypeTests",
+      "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent",
+      600
+    ],
+    [
+      "any-mounted-r2",
+      "AnytypeTests",
+      "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+      300
+    ],
+    [
+      "any-mounted-pending",
+      "AnytypeTests",
+      "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+      300
+    ],
+    [
+      "any-real-warm-cold",
+      "PinkhaStage1AcceptanceUITests",
+      "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+      1200
+    ]
+  ],
+  "resources": {
+    "derivedWorstCaseDirectCalls": 230,
+    "maximumDirectCalls": 256,
+    "sumDeclaredChildTimeoutSeconds": 28590,
+    "phaseSeconds": 30000,
+    "cleanupSeconds": 600,
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "maximumOwnedBytes": null,
+    "executionWindowGranted": false,
+    "meaning": "Direct owner calls include the reviewed finite maximum80 consumer binaries and cleanup. This is not a count of Xcode/CoreSimulator descendants or evidence of measured product/simulator allocation."
+  },
+  "scopeExclusions": [
+    "full C–F/T2–T6 acceptance",
+    "iPhone and physical-device matrix",
+    "Hebrew and appearance matrix",
+    "full FileWorkshop roundtrip",
+    "pending engine/account return isolation method",
+    "two-client sync/offline/convergence",
+    "Otzaria embedded editor/current5000/CloudKit acceptance",
+    "W1/W2 native117/Swift23/Native11 replay"
+  ],
+  "immutableHistoricalEvidence": {
+    "originalPacketIndex": "d6019c6c9870bcae7b83e67a165ec197711d65b3",
+    "originalASTProvider": "fc50ab1fc07cbe916f598eea6cda821b5061a3e0",
+    "originalASTControl": "2873da87055285844348c7e820f38c6ebb4aebc9",
+    "successorASTCredit": false
+  },
+  "verification": {
+    "primaryWholeSourceReadback": true,
+    "originalTwoAddBodiesAndEightDraftSplices": "PASS",
+    "successorTwoWholeFileInverses": "PASS",
+    "unchangedOtherTopLevelDeclarations": 19,
+    "contractOnlyThreeRunnerIdentityValues": true,
+    "candidatePythonAST": "NOT_RUN_ROOT_OWNS_LATER_PARSE",
+    "candidateImports": 0,
+    "testsRun": 0,
+    "hostCalls": 0,
+    "artifactDownloads": 0,
+    "runtimeInvocations": 0,
+    "treeCommitRefWrites": 0
+  },
+  "finalDisposition": "No further concrete source blocker found in the requested scope. Root may integrate the exact separate correction after its review; controls must remain inactive until actual product/custody/resource binding and Root execution authorization."
+}

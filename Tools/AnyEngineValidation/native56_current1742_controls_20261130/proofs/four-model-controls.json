@@ -1,0 +1,1306 @@
+{
+  "schema": "pinkha-native56-current1742-sequence-main-cgo-auditor-model-binding-proof-v1",
+  "status": "SOURCE_ONLY_NO_PYTHON_PARSE_IMPORT_HOST_QUERY_OR_TEST",
+  "sources": [
+    {
+      "name": "sequence",
+      "predecessor": {
+        "gitBlob": "e3d18056e942b026ea8d8d7375a488617f980bc7",
+        "bytes": 33490,
+        "sha256": "b13f8fa4114ad79075a001d0ee2b92b82628f647597dfecb9d4c3fe5b5d29a6d"
+      },
+      "current": {
+        "gitBlob": "583a7f6e7b7ba036e3c7d6292e2921f950d536c5",
+        "bytes": 33490,
+        "sha256": "e6fdddc11174238d0e54424699301615a2ec14df85000a806c78f50d65ca1065"
+      },
+      "rules": [
+        {
+          "label": "Current metadata controller/packet and exact current model reader",
+          "before": "CONTROL_PINS = json.loads(\"{\\\"f9\\\":{\\\"gitBlob\\\":\\\"e2155f395e5839ba0f8ed41e1057b9a228415f2c\\\",\\\"bytes\\\":9527,\\\"sha256\\\":\\\"f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56\\\"},\\\"ledger\\\":{\\\"gitBlob\\\":\\\"5898454b195e54d1a73135677de641c4704c1a61\\\",\\\"bytes\\\":33604,\\\"sha256\\\":\\\"9ad5add0c8db650dcd1a592740f154b45bc5c00a086577f17f29d14f31756edb\\\"},\\\"loopback\\\":{\\\"gitBlob\\\":\\\"f85bdf2f1166488a48a21e61bf50193a51ee87fe\\\",\\\"bytes\\\":36759,\\\"sha256\\\":\\\"771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a\\\"},\\\"release\\\":{\\\"gitBlob\\\":\\\"0bf7b2b14ee4a2816a08d79848511602793a328f\\\",\\\"bytes\\\":29068,\\\"sha256\\\":\\\"c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855\\\"},\\\"metadataController\\\":{\\\"gitBlob\\\":\\\"dbd35b6e0a2153685d52e40fa037d18ed68b4393\\\",\\\"bytes\\\":61900,\\\"sha256\\\":\\\"cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4\\\"},\\\"metadataPacket\\\":{\\\"gitBlob\\\":\\\"43e3dcf3f58c33d2b329087d581c166bed9ec6ab\\\",\\\"bytes\\\":2091019,\\\"sha256\\\":\\\"12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df\\\"},\\\"modelBinding\\\":{\\\"gitBlob\\\":\\\"b17d07b9ac1a1c0099c5b1cc7cdd54988b65ba9e\\\",\\\"bytes\\\":54651,\\\"sha256\\\":\\\"a683c98d0197a71904b05f5ae093c9ccc6a17174a8d2d6aae003a4657a20838a\\\"}}\")",
+          "after": "CONTROL_PINS = json.loads(\"{\\\"f9\\\":{\\\"gitBlob\\\":\\\"e2155f395e5839ba0f8ed41e1057b9a228415f2c\\\",\\\"bytes\\\":9527,\\\"sha256\\\":\\\"f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56\\\"},\\\"ledger\\\":{\\\"gitBlob\\\":\\\"5898454b195e54d1a73135677de641c4704c1a61\\\",\\\"bytes\\\":33604,\\\"sha256\\\":\\\"9ad5add0c8db650dcd1a592740f154b45bc5c00a086577f17f29d14f31756edb\\\"},\\\"loopback\\\":{\\\"gitBlob\\\":\\\"f85bdf2f1166488a48a21e61bf50193a51ee87fe\\\",\\\"bytes\\\":36759,\\\"sha256\\\":\\\"771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a\\\"},\\\"release\\\":{\\\"gitBlob\\\":\\\"0bf7b2b14ee4a2816a08d79848511602793a328f\\\",\\\"bytes\\\":29068,\\\"sha256\\\":\\\"c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855\\\"},\\\"metadataController\\\":{\\\"gitBlob\\\":\\\"414321c9d11dbbdc47edf64b8d0edfdb32eeae88\\\",\\\"bytes\\\":56178,\\\"sha256\\\":\\\"2841aad13d6aa736a38c5e7d3b98a0284de020ca39de1fd2535acdbd588dc015\\\"},\\\"metadataPacket\\\":{\\\"gitBlob\\\":\\\"bfe9b60edd9a0e97d907f3ec721b248318488b07\\\",\\\"bytes\\\":2090781,\\\"sha256\\\":\\\"06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a\\\"},\\\"modelBinding\\\":{\\\"gitBlob\\\":\\\"bbfd6168f044d865e7150718ee08b86d91f118f2\\\",\\\"bytes\\\":58639,\\\"sha256\\\":\\\"272a5a237ca99a22d3812f46b5dfdb51c7a00f02b5098d94934b776e1d458ca3\\\"}}\")",
+          "count": 1,
+          "priorSHA256": "b13f8fa4114ad79075a001d0ee2b92b82628f647597dfecb9d4c3fe5b5d29a6d",
+          "nextSHA256": "e370c70c0e6e65216eb33ab5a38045c7069ccacddcba6a6f9e10c6ef781fcc62"
+        },
+        {
+          "label": "Current selected combined1742 and SDK838; original1638 remains exact",
+          "before": "SOURCE_MAPS = json.loads(\"{\\\"combined\\\":{\\\"gitBlob\\\":\\\"b7fd27ae1e4dc17371d609f35ab0e26a17aa4492\\\",\\\"bytes\\\":393850,\\\"sha256\\\":\\\"7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2\\\"},\\\"SDK\\\":{\\\"gitBlob\\\":\\\"99c640567edea4134e0bea3eae2460353eb1e9b1\\\",\\\"bytes\\\":164235,\\\"sha256\\\":\\\"beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425\\\"},\\\"original\\\":{\\\"gitBlob\\\":\\\"1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3\\\",\\\"bytes\\\":369957,\\\"sha256\\\":\\\"3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4\\\"}}\")",
+          "after": "SOURCE_MAPS = json.loads(\"{\\\"combined\\\":{\\\"gitBlob\\\":\\\"6a105138f1d6167b06f8bc6fc726205a059dbd98\\\",\\\"bytes\\\":398558,\\\"sha256\\\":\\\"42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16\\\"},\\\"SDK\\\":{\\\"gitBlob\\\":\\\"c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95\\\",\\\"bytes\\\":166640,\\\"sha256\\\":\\\"9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f\\\"},\\\"original\\\":{\\\"gitBlob\\\":\\\"1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3\\\",\\\"bytes\\\":369957,\\\"sha256\\\":\\\"3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4\\\"}}\")",
+          "count": 1,
+          "priorSHA256": "e370c70c0e6e65216eb33ab5a38045c7069ccacddcba6a6f9e10c6ef781fcc62",
+          "nextSHA256": "015888e1f620b44edbd55f2cd28a3beed40c262723e740705f4c0e3de5518b12"
+        },
+        {
+          "label": "Both whole current model identities",
+          "before": "MODEL_PINS = json.loads(\"{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"d8a7ef37e08b446ede5ba8fca8869176a39ab022\\\",\\\"bytes\\\":4305992,\\\"sha256\\\":\\\"308579d30c5a58265af8430e0bef4fa7b115c8efac91ea799b4c765620d5876e\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"52e907037d00b86916b339eaee6929fd47d6cf5e\\\",\\\"bytes\\\":6385075,\\\"sha256\\\":\\\"c67c40297a046638989c04e637cb5b2f4c92b3f664a3dce4a09a522391aacab3\\\"}}\")",
+          "after": "MODEL_PINS = json.loads(\"{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"9d39182c66687a629baf228cfde286bf0add8127\\\",\\\"bytes\\\":4295395,\\\"sha256\\\":\\\"f58ec8f60581811a13b3be3d85e6040bfad5bdfb8628dfa1f6373d9810085d9a\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"48e106c99ed2c9d13a6ee8e4d04142e2277aa026\\\",\\\"bytes\\\":6478977,\\\"sha256\\\":\\\"07f6137630a4e2f0187a7226c3dcecd5573ad63904fb5055398d1bd6d494117e\\\"}}\")",
+          "count": 1,
+          "priorSHA256": "015888e1f620b44edbd55f2cd28a3beed40c262723e740705f4c0e3de5518b12",
+          "nextSHA256": "f61a9c01f4bba34504926bf602be763e33636f97a0cc2f252c51eef97f00d32f"
+        },
+        {
+          "label": "Acyclic current metadata description composition",
+          "before": "MODEL_METADATA_QUALIFICATION = json.loads(\"{\\\"gitBlob\\\":\\\"d2dd2848d5fdbb835bac7bfca182eb35f7fdcd7d\\\",\\\"bytes\\\":340750,\\\"sha256\\\":\\\"f33cb4a65f69a7c69dde615df5c11c75c092cd3c25d146c29df4b62a2c5da81b\\\"}\")",
+          "after": "MODEL_METADATA_QUALIFICATION = json.loads(\"{\\\"gitBlob\\\":\\\"6ea1e2cf905b74d073972fe012d430d451fa95c1\\\",\\\"bytes\\\":148221,\\\"sha256\\\":\\\"a38f7afe701dd477f71da9f1a4f2a4f469bbac6e9a025c2ab4a838c57355de76\\\"}\")",
+          "count": 1,
+          "priorSHA256": "f61a9c01f4bba34504926bf602be763e33636f97a0cc2f252c51eef97f00d32f",
+          "nextSHA256": "e6fdddc11174238d0e54424699301615a2ec14df85000a806c78f50d65ca1065"
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true,
+      "oldDefinitions": [
+        {
+          "line": 36,
+          "text": "def need(value, message):"
+        },
+        {
+          "line": 41,
+          "text": "def _pin(value):"
+        },
+        {
+          "line": 54,
+          "text": "def _path_pin(value, basename):"
+        },
+        {
+          "line": 66,
+          "text": "def _bound_inputs(binding):"
+        },
+        {
+          "line": 114,
+          "text": "def _logical_argv(binding, spec):"
+        },
+        {
+          "line": 120,
+          "text": "def _owned_argv(binding, command_id, logical):"
+        },
+        {
+          "line": 129,
+          "text": "def _environment(owner_environment):"
+        },
+        {
+          "line": 152,
+          "text": "def _normal(row):"
+        },
+        {
+          "line": 160,
+          "text": "def run_bound_commands(owner, f9, event_ledger, binding):"
+        },
+        {
+          "line": 193,
+          "text": "    def deadline():"
+        },
+        {
+          "line": 209,
+          "text": "    def observe():"
+        },
+        {
+          "line": 252,
+          "text": "        def persist(path, value):"
+        },
+        {
+          "line": 258,
+          "text": "        def digest(path):"
+        }
+      ],
+      "currentDefinitions": [
+        {
+          "line": 36,
+          "text": "def need(value, message):"
+        },
+        {
+          "line": 41,
+          "text": "def _pin(value):"
+        },
+        {
+          "line": 54,
+          "text": "def _path_pin(value, basename):"
+        },
+        {
+          "line": 66,
+          "text": "def _bound_inputs(binding):"
+        },
+        {
+          "line": 114,
+          "text": "def _logical_argv(binding, spec):"
+        },
+        {
+          "line": 120,
+          "text": "def _owned_argv(binding, command_id, logical):"
+        },
+        {
+          "line": 129,
+          "text": "def _environment(owner_environment):"
+        },
+        {
+          "line": 152,
+          "text": "def _normal(row):"
+        },
+        {
+          "line": 160,
+          "text": "def run_bound_commands(owner, f9, event_ledger, binding):"
+        },
+        {
+          "line": 193,
+          "text": "    def deadline():"
+        },
+        {
+          "line": 209,
+          "text": "    def observe():"
+        },
+        {
+          "line": 252,
+          "text": "        def persist(path, value):"
+        },
+        {
+          "line": 258,
+          "text": "        def digest(path):"
+        }
+      ],
+      "wholeDefinitionTail": {
+        "predecessorSHA256": "b90e45fe946998acd43cd4d47e8bce79bcfa4110b4a6ee0b43348168ab302a8d",
+        "currentSHA256": "b90e45fe946998acd43cd4d47e8bce79bcfa4110b4a6ee0b43348168ab302a8d",
+        "exactAfterOnlyDiagnosticReverse": true,
+        "diagnosticOnly": false
+      }
+    },
+    {
+      "name": "mainHelper",
+      "predecessor": {
+        "gitBlob": "00211a6a967891e82cd5a00c4c1aa671695f0b96",
+        "bytes": 25482,
+        "sha256": "44cd58bb937d2c8eeb1d76cab863c4fba55adfaa8c37edc264321f7bef90e33c"
+      },
+      "current": {
+        "gitBlob": "576cc4f51f599af56c7450a877fc40454aca6272",
+        "bytes": 25558,
+        "sha256": "090db43cc43c136ba9b31b1011ecebdae6cffc9253e526ada6448467fd383251"
+      },
+      "rules": [
+        {
+          "label": "Current model pins only",
+          "before": "MODEL_PINS = json.loads(\"{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"d8a7ef37e08b446ede5ba8fca8869176a39ab022\\\",\\\"bytes\\\":4305992,\\\"sha256\\\":\\\"308579d30c5a58265af8430e0bef4fa7b115c8efac91ea799b4c765620d5876e\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"52e907037d00b86916b339eaee6929fd47d6cf5e\\\",\\\"bytes\\\":6385075,\\\"sha256\\\":\\\"c67c40297a046638989c04e637cb5b2f4c92b3f664a3dce4a09a522391aacab3\\\"}}\")",
+          "after": "MODEL_PINS = json.loads(\"{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"9d39182c66687a629baf228cfde286bf0add8127\\\",\\\"bytes\\\":4295395,\\\"sha256\\\":\\\"f58ec8f60581811a13b3be3d85e6040bfad5bdfb8628dfa1f6373d9810085d9a\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"48e106c99ed2c9d13a6ee8e4d04142e2277aa026\\\",\\\"bytes\\\":6478977,\\\"sha256\\\":\\\"07f6137630a4e2f0187a7226c3dcecd5573ad63904fb5055398d1bd6d494117e\\\"}}\")",
+          "count": 1,
+          "priorSHA256": "44cd58bb937d2c8eeb1d76cab863c4fba55adfaa8c37edc264321f7bef90e33c",
+          "nextSHA256": "16580f3c867458cde147b37d66ab5add70e4f2efa5f0f57d89c51a1cf0188960"
+        },
+        {
+          "label": "Current metadata full test-file lists, preserving all original selected methods",
+          "before": "COMMANDS = json.loads(\"{\\\"sdk-object34\\\":{\\\"moduleContext\\\":\\\"SDK\\\",\\\"target\\\":\\\"github.com/anyproto/any-sync-sdk/internal/object\\\",\\\"packageName\\\":\\\"object\\\",\\\"modulePath\\\":\\\"github.com/anyproto/any-sync-sdk\\\",\\\"parents\\\":[\\\"TestStructuralEditorEpochSignedReservationAndCurrentProjection\\\",\\\"TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope\\\",\\\"TestStructuralEditorEpochColdReaderUsesHistoricalAuthority\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch\\\",\\\"TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse\\\",\\\"TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree\\\",\\\"TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec\\\",\\\"TestStructuralEditorNativePermanentDeleteStillWins\\\",\\\"TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused\\\",\\\"TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused\\\",\\\"TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects\\\"],\\\"children\\\":[\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-before-prepare\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-after-prepare\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/old-operation-id\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/root-is-not-seed\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/epoch-control\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/versioned-group\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/author\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/seed-checkpoint\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/foreign-data-type\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/competing-epoch\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/legacy-header\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/foreign-header\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-grammar\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-epoch\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/missing-receipt\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/epoch-is-not-group\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/wrong-kind\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/redo-of-structural\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/cancelled\\\"],\\\"testFiles\\\":[\\\"conditional_noop_test.go\\\",\\\"create_current_writer_test.go\\\",\\\"current_writer_test.go\\\",\\\"lexid_test.go\\\",\\\"localguard_test.go\\\",\\\"object_applygap_test.go\\\",\\\"object_close_test.go\\\",\\\"object_deleted_test.go\\\",\\\"object_localwrite_test.go\\\",\\\"object_localwriteif_test.go\\\",\\\"object_meta_test.go\\\",\\\"object_plaintext_test.go\\\",\\\"object_replay_test.go\\\",\\\"object_row_cas_test.go\\\",\\\"structural_activation_native_test.go\\\",\\\"structural_activation_prefix_test.go\\\",\\\"structural_activation_replay_test.go\\\",\\\"structural_editor_checked_test.go\\\",\\\"structural_editor_epoch_test.go\\\",\\\"structural_editor_group_prepared_test.go\\\",\\\"structural_editor_group_replay_test.go\\\",\\\"structural_editor_group_source_test.go\\\",\\\"structural_editor_inverse_test.go\\\",\\\"structural_editor_lifecycle_test.go\\\",\\\"structural_editor_materialize_test.go\\\",\\\"structural_editor_seed_test.go\\\",\\\"structural_editor_snapshot_test.go\\\",\\\"structural_legacy_snapshot_test.go\\\",\\\"structural_payload_bound_test.go\\\",\\\"structural_projection_seed_cells_test.go\\\",\\\"wire_test.go\\\"],\\\"externalTestFiles\\\":[]},\\\"sdk-crdt13\\\":{\\\"moduleContext\\\":\\\"SDK\\\",\\\"target\\\":\\\"github.com/anyproto/any-sync-sdk/internal/crdt\\\",\\\"packageName\\\":\\\"crdt\\\",\\\"modulePath\\\":\\\"github.com/anyproto/any-sync-sdk\\\",\\\"parents\\\":[\\\"TestEditorReplayProjectionCannotAdoptReadAheadCachePosition\\\",\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger\\\",\\\"TestEditorReplayProjectionExactFloat64MetadataBoundary\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain\\\"],\\\"children\\\":[\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/metadata-after-write\\\",\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/position-moved-after-cells\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/stale-position\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/unknown-trigger\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/bad-parent\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/ambient-write\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/add-seq\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/apply-seq\\\"],\\\"testFiles\\\":[\\\"addseq_stamp_test.go\\\",\\\"apply_test.go\\\",\\\"applyhook_test.go\\\",\\\"applyseq_test.go\\\",\\\"batch_test.go\\\",\\\"conflict_test.go\\\",\\\"controller_close_test.go\\\",\\\"convergence_regression_test.go\\\",\\\"getter_test.go\\\",\\\"guard_lookup_test.go\\\",\\\"history_filtered_fuzz_test.go\\\",\\\"history_replay_bench_test.go\\\",\\\"idderive_test.go\\\",\\\"indexed_handler_test.go\\\",\\\"indexes_test.go\\\",\\\"keyed_test.go\\\",\\\"local_test.go\\\",\\\"meta_deletion_test.go\\\",\\\"meta_purge_test.go\\\",\\\"meta_query_test.go\\\",\\\"meta_test.go\\\",\\\"objectstamp_test.go\\\",\\\"peek_collection_test.go\\\",\\\"precondition_test.go\\\",\\\"records_test.go\\\",\\\"reindex_test.go\\\",\\\"schemahandler_deletebynone_test.go\\\",\\\"schemahandler_test.go\\\",\\\"structural_activation_replay_test.go\\\",\\\"structural_editor_projection_replay_test.go\\\",\\\"structural_legacy_replay_test.go\\\",\\\"structural_legacy_snapshot_test.go\\\",\\\"structural_projection_test.go\\\",\\\"traces_test.go\\\",\\\"validate_test.go\\\",\\\"versions_bench_test.go\\\",\\\"versions_test.go\\\"],\\\"externalTestFiles\\\":[]},\\\"any-editor6\\\":{\\\"moduleContext\\\":\\\"ANY\\\",\\\"target\\\":\\\"github.com/anyproto/any/internal/editor\\\",\\\"packageName\\\":\\\"editor\\\",\\\"modulePath\\\":\\\"github.com/anyproto/any\\\",\\\"parents\\\":[\\\"TestStructuralLegacyReplayUsesActualStatelessEditor\\\"],\\\"children\\\":[\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone\\\"],\\\"testFiles\\\":[\\\"chunker_test.go\\\",\\\"handler_test.go\\\",\\\"links_test.go\\\",\\\"structural_legacy_replay_test.go\\\"],\\\"externalTestFiles\\\":[]},\\\"any-migrationnative3\\\":{\\\"moduleContext\\\":\\\"ANY\\\",\\\"target\\\":\\\"github.com/anyproto/any/internal/pinkha/migrationnative\\\",\\\"packageName\\\":\\\"migrationnative\\\",\\\"modulePath\\\":\\\"github.com/anyproto/any\\\",\\\"parents\\\":[\\\"TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore\\\",\\\"TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField\\\",\\\"TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget\\\"],\\\"children\\\":[],\\\"testFiles\\\":[\\\"definition_crash_test.go\\\",\\\"definition_test.go\\\",\\\"file_test.go\\\",\\\"immutable_record_test.go\\\",\\\"inline_file_test.go\\\",\\\"native_test.go\\\",\\\"part_crash_test.go\\\",\\\"part_test.go\\\",\\\"peer_test.go\\\",\\\"property_update_crash_test.go\\\",\\\"property_update_test.go\\\",\\\"structural_editor_inverse_test.go\\\",\\\"structural_editor_store_test.go\\\"],\\\"externalTestFiles\\\":[]}}\")",
+          "after": "COMMANDS = json.loads(\"{\\\"sdk-object34\\\":{\\\"moduleContext\\\":\\\"SDK\\\",\\\"target\\\":\\\"github.com/anyproto/any-sync-sdk/internal/object\\\",\\\"packageName\\\":\\\"object\\\",\\\"modulePath\\\":\\\"github.com/anyproto/any-sync-sdk\\\",\\\"parents\\\":[\\\"TestStructuralEditorEpochSignedReservationAndCurrentProjection\\\",\\\"TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope\\\",\\\"TestStructuralEditorEpochColdReaderUsesHistoricalAuthority\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch\\\",\\\"TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse\\\",\\\"TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree\\\",\\\"TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec\\\",\\\"TestStructuralEditorNativePermanentDeleteStillWins\\\",\\\"TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused\\\",\\\"TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused\\\",\\\"TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects\\\"],\\\"children\\\":[\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-before-prepare\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-after-prepare\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/old-operation-id\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/root-is-not-seed\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/epoch-control\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/versioned-group\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/author\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/seed-checkpoint\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/foreign-data-type\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/competing-epoch\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/legacy-header\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/foreign-header\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-grammar\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-epoch\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/missing-receipt\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/epoch-is-not-group\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/wrong-kind\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/redo-of-structural\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/cancelled\\\"],\\\"testFiles\\\":[\\\"conditional_noop_test.go\\\",\\\"create_current_writer_test.go\\\",\\\"current_writer_test.go\\\",\\\"lexid_test.go\\\",\\\"localguard_test.go\\\",\\\"object_applygap_test.go\\\",\\\"object_close_test.go\\\",\\\"object_deleted_test.go\\\",\\\"object_localwrite_test.go\\\",\\\"object_localwriteif_test.go\\\",\\\"object_meta_test.go\\\",\\\"object_plaintext_test.go\\\",\\\"object_replay_test.go\\\",\\\"object_row_cas_test.go\\\",\\\"structural_activation_native_test.go\\\",\\\"structural_activation_prefix_test.go\\\",\\\"structural_activation_replay_test.go\\\",\\\"structural_editor_checked_test.go\\\",\\\"structural_editor_discovery_test.go\\\",\\\"structural_editor_epoch_test.go\\\",\\\"structural_editor_group_prepared_test.go\\\",\\\"structural_editor_group_replay_test.go\\\",\\\"structural_editor_group_source_test.go\\\",\\\"structural_editor_inverse_test.go\\\",\\\"structural_editor_lifecycle_test.go\\\",\\\"structural_editor_materialize_test.go\\\",\\\"structural_editor_seed_test.go\\\",\\\"structural_editor_snapshot_test.go\\\",\\\"structural_legacy_snapshot_test.go\\\",\\\"structural_payload_bound_test.go\\\",\\\"structural_projection_seed_cells_test.go\\\",\\\"wire_test.go\\\"],\\\"externalTestFiles\\\":[]},\\\"sdk-crdt13\\\":{\\\"moduleContext\\\":\\\"SDK\\\",\\\"target\\\":\\\"github.com/anyproto/any-sync-sdk/internal/crdt\\\",\\\"packageName\\\":\\\"crdt\\\",\\\"modulePath\\\":\\\"github.com/anyproto/any-sync-sdk\\\",\\\"parents\\\":[\\\"TestEditorReplayProjectionCannotAdoptReadAheadCachePosition\\\",\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger\\\",\\\"TestEditorReplayProjectionExactFloat64MetadataBoundary\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain\\\"],\\\"children\\\":[\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/metadata-after-write\\\",\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/position-moved-after-cells\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/stale-position\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/unknown-trigger\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/bad-parent\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/ambient-write\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/add-seq\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/apply-seq\\\"],\\\"testFiles\\\":[\\\"addseq_stamp_test.go\\\",\\\"apply_test.go\\\",\\\"applyhook_test.go\\\",\\\"applyseq_test.go\\\",\\\"batch_test.go\\\",\\\"conflict_test.go\\\",\\\"controller_close_test.go\\\",\\\"convergence_regression_test.go\\\",\\\"getter_test.go\\\",\\\"guard_lookup_test.go\\\",\\\"history_filtered_fuzz_test.go\\\",\\\"history_replay_bench_test.go\\\",\\\"idderive_test.go\\\",\\\"indexed_handler_test.go\\\",\\\"indexes_test.go\\\",\\\"keyed_test.go\\\",\\\"local_test.go\\\",\\\"meta_deletion_test.go\\\",\\\"meta_purge_test.go\\\",\\\"meta_query_test.go\\\",\\\"meta_test.go\\\",\\\"objectstamp_test.go\\\",\\\"peek_collection_test.go\\\",\\\"precondition_test.go\\\",\\\"records_test.go\\\",\\\"reindex_test.go\\\",\\\"schemahandler_deletebynone_test.go\\\",\\\"schemahandler_test.go\\\",\\\"structural_activation_replay_test.go\\\",\\\"structural_editor_projection_replay_test.go\\\",\\\"structural_legacy_replay_test.go\\\",\\\"structural_legacy_snapshot_test.go\\\",\\\"structural_projection_test.go\\\",\\\"traces_test.go\\\",\\\"validate_test.go\\\",\\\"versions_bench_test.go\\\",\\\"versions_test.go\\\"],\\\"externalTestFiles\\\":[]},\\\"any-editor6\\\":{\\\"moduleContext\\\":\\\"ANY\\\",\\\"target\\\":\\\"github.com/anyproto/any/internal/editor\\\",\\\"packageName\\\":\\\"editor\\\",\\\"modulePath\\\":\\\"github.com/anyproto/any\\\",\\\"parents\\\":[\\\"TestStructuralLegacyReplayUsesActualStatelessEditor\\\"],\\\"children\\\":[\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone\\\"],\\\"testFiles\\\":[\\\"chunker_test.go\\\",\\\"handler_test.go\\\",\\\"links_test.go\\\",\\\"structural_legacy_replay_test.go\\\"],\\\"externalTestFiles\\\":[]},\\\"any-migrationnative3\\\":{\\\"moduleContext\\\":\\\"ANY\\\",\\\"target\\\":\\\"github.com/anyproto/any/internal/pinkha/migrationnative\\\",\\\"packageName\\\":\\\"migrationnative\\\",\\\"modulePath\\\":\\\"github.com/anyproto/any\\\",\\\"parents\\\":[\\\"TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore\\\",\\\"TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField\\\",\\\"TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget\\\"],\\\"children\\\":[],\\\"testFiles\\\":[\\\"definition_crash_test.go\\\",\\\"definition_test.go\\\",\\\"file_test.go\\\",\\\"immutable_record_test.go\\\",\\\"inline_file_test.go\\\",\\\"native_test.go\\\",\\\"part_crash_test.go\\\",\\\"part_test.go\\\",\\\"peer_test.go\\\",\\\"property_update_crash_test.go\\\",\\\"property_update_test.go\\\",\\\"structural_editor_inverse_test.go\\\",\\\"structural_editor_store_test.go\\\",\\\"structural_keyboard_store_test.go\\\"],\\\"externalTestFiles\\\":[]}}\")",
+          "count": 1,
+          "priorSHA256": "16580f3c867458cde147b37d66ab5add70e4f2efa5f0f57d89c51a1cf0188960",
+          "nextSHA256": "3d71e00390c1eb15ad7e495d4e12bc7107a353557c9f45f2886d38f7b1498e84"
+        },
+        {
+          "label": "Current declaration diagnostic",
+          "before": "'unchanged exact original test-file declaration order; no inferred external package'",
+          "after": "'exact current metadata test-file declaration order; no inferred external package'",
+          "count": 1,
+          "priorSHA256": "3d71e00390c1eb15ad7e495d4e12bc7107a353557c9f45f2886d38f7b1498e84",
+          "nextSHA256": "090db43cc43c136ba9b31b1011ecebdae6cffc9253e526ada6448467fd383251"
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true,
+      "oldDefinitions": [
+        {
+          "line": 31,
+          "text": "def need(value, message):"
+        },
+        {
+          "line": 36,
+          "text": "def _identifier_start(character):"
+        },
+        {
+          "line": 40,
+          "text": "def _identifier_rest(character):"
+        },
+        {
+          "line": 44,
+          "text": "def tokens(raw, checkpoint, maximum=FILE_TOKEN_CAP):"
+        },
+        {
+          "line": 102,
+          "text": "def looks_like_test(name, prefix):"
+        },
+        {
+          "line": 107,
+          "text": "def parameter_kind(values):"
+        },
+        {
+          "line": 126,
+          "text": "def declarations(raw, package_name, checkpoint):"
+        },
+        {
+          "line": 179,
+          "text": "def _render(spec, tables, test_main):"
+        },
+        {
+          "line": 204,
+          "text": "def owned_physical_source_record(path, raw, physical):"
+        },
+        {
+          "line": 232,
+          "text": "def prepare_expected_main(model_set, command_id, model_pin, read_source, checkpoint):"
+        },
+        {
+          "line": 309,
+          "text": "def qualify_generated_main(expectation, path, work, raw, checkpoint):"
+        }
+      ],
+      "currentDefinitions": [
+        {
+          "line": 31,
+          "text": "def need(value, message):"
+        },
+        {
+          "line": 36,
+          "text": "def _identifier_start(character):"
+        },
+        {
+          "line": 40,
+          "text": "def _identifier_rest(character):"
+        },
+        {
+          "line": 44,
+          "text": "def tokens(raw, checkpoint, maximum=FILE_TOKEN_CAP):"
+        },
+        {
+          "line": 102,
+          "text": "def looks_like_test(name, prefix):"
+        },
+        {
+          "line": 107,
+          "text": "def parameter_kind(values):"
+        },
+        {
+          "line": 126,
+          "text": "def declarations(raw, package_name, checkpoint):"
+        },
+        {
+          "line": 179,
+          "text": "def _render(spec, tables, test_main):"
+        },
+        {
+          "line": 204,
+          "text": "def owned_physical_source_record(path, raw, physical):"
+        },
+        {
+          "line": 232,
+          "text": "def prepare_expected_main(model_set, command_id, model_pin, read_source, checkpoint):"
+        },
+        {
+          "line": 309,
+          "text": "def qualify_generated_main(expectation, path, work, raw, checkpoint):"
+        }
+      ],
+      "wholeDefinitionTail": {
+        "predecessorSHA256": "ee1b83ba77c09a22756726a805139a1ade9628df216472215b790e1009479a23",
+        "currentSHA256": "7fb803b7c79f91f2368c30d6cb696710d0871ba9e098e0d113f447d22c7ae65c",
+        "exactAfterOnlyDiagnosticReverse": true,
+        "diagnosticOnly": true
+      }
+    },
+    {
+      "name": "cgoModelBinding",
+      "predecessor": {
+        "gitBlob": "61e47f2bfb9f16ad8df087ab777711ec25be8eed",
+        "bytes": 62102,
+        "sha256": "3b1b81bded5766e08e72754955940067bea5244fbfd29ceb4c9b4d525ccb9593"
+      },
+      "current": {
+        "gitBlob": "9a5a3e7a25f9d8cd3325410208a3435c7e7518a1",
+        "bytes": 62102,
+        "sha256": "71e1506fefa74c2ec61c07accb3963d233e3b7425b8667eb4be421042a6374b5"
+      },
+      "rules": [
+        {
+          "label": "Current model/public reader pins and both current model pins; GNU dependency is historical and pending an explicit successor",
+          "before": "DECLARATIONS = json.loads(\"{\\\"schema\\\":\\\"pinkha-native56-current-cgo-declarations-v1\\\",\\\"sourcePins\\\":{\\\"modelReader\\\":{\\\"gitBlob\\\":\\\"d0e1ae02c939ad5862be093ac6427f2f8cbd45aa\\\",\\\"bytes\\\":57871,\\\"sha256\\\":\\\"1752307a84de8b21832da0bb1fe1b21c04a2bc60af1f36c81e463d925da0163f\\\"},\\\"ownedFiles\\\":{\\\"gitBlob\\\":\\\"d181c0d15b1514f1bb84629ac520f0793bfd3f3b\\\",\\\"bytes\\\":28317,\\\"sha256\\\":\\\"b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c\\\"},\\\"GNU5Consumer\\\":{\\\"gitBlob\\\":\\\"668dd3c9423042b995710378c418afc0d50c9395\\\",\\\"bytes\\\":54139,\\\"sha256\\\":\\\"4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee\\\"},\\\"osUserAdapter\\\":{\\\"gitBlob\\\":\\\"ada5f981222c5da5ff46ab5aaf6ebb512ea306c8\\\",\\\"bytes\\\":26531,\\\"sha256\\\":\\\"01db6b5869ec2a066d10e208390a60920ff6d7341d92f4d4536ecf645194784d\\\"},\\\"osUserInputs\\\":{\\\"gitBlob\\\":\\\"ad5c57069b06b7a4ebf419b11a3af1aba040011a\\\",\\\"bytes\\\":40147,\\\"sha256\\\":\\\"e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b\\\"},\\\"ledger\\\":{\\\"gitBlob\\\":\\\"5898454b195e54d1a73135677de641c4704c1a61\\\",\\\"bytes\\\":33604,\\\"sha256\\\":\\\"9ad5add0c8db650dcd1a592740f154b45bc5c00a086577f17f29d14f31756edb\\\"},\\\"sharedPacket\\\":{\\\"gitBlob\\\":\\\"3ae427536cdb2de7d72bde27047cfb2973c958e3\\\",\\\"bytes\\\":152926,\\\"sha256\\\":\\\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\\\"},\\\"osUserPacket\\\":{\\\"gitBlob\\\":\\\"ef82f7002839ca84a3e958e465fb3037b477e702\\\",\\\"bytes\\\":37630,\\\"sha256\\\":\\\"78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5\\\"},\\\"publicInputs\\\":{\\\"gitBlob\\\":\\\"4b7902261d7b703eaeb5698975e13f4abc6685c7\\\",\\\"bytes\\\":60504,\\\"sha256\\\":\\\"93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338\\\"}},\\\"definingGo\\\":{\\\"exec\\\":{\\\"gitBlob\\\":\\\"a1647e56a4a681919fa8acf37dea1bce56371c6b\\\",\\\"bytes\\\":116116,\\\"sha256\\\":\\\"2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534\\\"},\\\"action\\\":{\\\"gitBlob\\\":\\\"8b3897e215ed57ab303b040a786bc3945c80b505\\\",\\\"bytes\\\":42515,\\\"sha256\\\":\\\"7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec\\\"},\\\"gcc\\\":{\\\"gitBlob\\\":\\\"b8b8d6baec65543f239ccacf88d4ec8919a80ebb\\\",\\\"bytes\\\":100926,\\\"sha256\\\":\\\"ddb5b7cd1679b327e45968fe163315811fefddd3e5f748b980f1e874e876bb24\\\"},\\\"out\\\":{\\\"gitBlob\\\":\\\"17900c7159bc962328b9162df44a95d148b3af6a\\\",\\\"bytes\\\":64142,\\\"sha256\\\":\\\"28d13fe56f2bf5449d51b59f276f4458d83b8abe33df64ce0cbf3b4669c51eb4\\\"},\\\"shell\\\":{\\\"gitBlob\\\":\\\"ffb8f27271d4633d5bcca76923fd0da904cd6ff8\\\",\\\"bytes\\\":20256,\\\"sha256\\\":\\\"ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f\\\"}},\\\"modelPins\\\":{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"d8a7ef37e08b446ede5ba8fca8869176a39ab022\\\",\\\"bytes\\\":4305992,\\\"sha256\\\":\\\"308579d30c5a58265af8430e0bef4fa7b115c8efac91ea799b4c765620d5876e\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"52e907037d00b86916b339eaee6929fd47d6cf5e\\\",\\\"bytes\\\":6385075,\\\"sha256\\\":\\\"c67c40297a046638989c04e637cb5b2f4c92b3f664a3dce4a09a522391aacab3\\\"}},\\\"commandOrder\\\":[\\\"sdk-object34\\\",\\\"sdk-crdt13\\\",\\\"any-editor6\\\",\\\"any-migrationnative3\\\"],\\\"expectedCgo\\\":{\\\"net\\\":{\\\"id\\\":\\\"net\\\",\\\"name\\\":\\\"net\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/net\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_linux.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_resnew.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_socknew.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo_res.go\\\"],\\\"CFiles\\\":[],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[],\\\"FFiles\\\":[],\\\"SFiles\\\":[],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-fno-stack-protector\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[\\\"-lresolv\\\"],\\\"CgoPkgConfig\\\":[]}},\\\"os/user\\\":{\\\"id\\\":\\\"os/user\\\",\\\"name\\\":\\\"user\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go\\\"],\\\"CFiles\\\":[],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[],\\\"FFiles\\\":[],\\\"SFiles\\\":[],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-fno-stack-protector\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[],\\\"CgoPkgConfig\\\":[]}},\\\"runtime/cgo\\\":{\\\"id\\\":\\\"runtime/cgo\\\",\\\"name\\\":\\\"cgo\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/cgo.go\\\"],\\\"CFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_clearenv.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_context.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_fatalf.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_libinit_unix.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_mmap.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_setenv.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_sigaction.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_traceback.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_unix.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_util.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/linux_syscall.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/pthread_unix.c\\\"],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_arm64.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_ppc64x.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo_unix.h\\\"],\\\"FFiles\\\":[],\\\"SFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/asm_arm64.s\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_arm64.S\\\"],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-Wall\\\",\\\"-Werror\\\",\\\"-fno-stack-protector\\\",\\\"-Wdeclaration-after-statement\\\",\\\"-std=gnu90\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[\\\"-lpthread\\\"],\\\"CgoPkgConfig\\\":[]}}},\\\"environment\\\":{\\\"PATH\\\":\\\"/mnt/development/toolchains/go1.27.4/go/bin:/usr/bin:/bin\\\",\\\"HOME\\\":\\\"/root\\\",\\\"GOPATH\\\":\\\"/root/go\\\",\\\"LANG\\\":\\\"C.UTF-8\\\",\\\"LC_ALL\\\":\\\"C.UTF-8\\\",\\\"TZ\\\":\\\"UTC\\\",\\\"GOROOT\\\":\\\"/mnt/development/toolchains/go1.27.4/go\\\",\\\"GOOS\\\":\\\"linux\\\",\\\"GOARCH\\\":\\\"arm64\\\",\\\"GOENV\\\":\\\"off\\\",\\\"GOTOOLCHAIN\\\":\\\"local\\\",\\\"GOPROXY\\\":\\\"off\\\",\\\"GOSUMDB\\\":\\\"off\\\",\\\"GOWORK\\\":\\\"off\\\",\\\"GOFLAGS\\\":\\\"-mod=readonly\\\",\\\"GOCACHE\\\":\\\"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\\\",\\\"GOMODCACHE\\\":\\\"/root/go/pkg/mod\\\",\\\"TMPDIR\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/fixtures\\\",\\\"GOTMPDIR\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/temporary\\\",\\\"CGO_ENABLED\\\":\\\"1\\\",\\\"GOMAXPROCS\\\":\\\"2\\\",\\\"GOMEMLIMIT\\\":\\\"1GiB\\\",\\\"CC\\\":\\\"/usr/bin/aarch64-linux-gnu-gcc-13\\\",\\\"CXX\\\":\\\"/usr/bin/aarch64-linux-gnu-g++-13\\\",\\\"PINKHA_FRESH_FILES_FIXTURE_ROOT\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/fixtures\\\"}}\")",
+          "after": "DECLARATIONS = json.loads(\"{\\\"schema\\\":\\\"pinkha-native56-current-cgo-declarations-v1\\\",\\\"sourcePins\\\":{\\\"modelReader\\\":{\\\"gitBlob\\\":\\\"bbfd6168f044d865e7150718ee08b86d91f118f2\\\",\\\"bytes\\\":58639,\\\"sha256\\\":\\\"272a5a237ca99a22d3812f46b5dfdb51c7a00f02b5098d94934b776e1d458ca3\\\"},\\\"ownedFiles\\\":{\\\"gitBlob\\\":\\\"d181c0d15b1514f1bb84629ac520f0793bfd3f3b\\\",\\\"bytes\\\":28317,\\\"sha256\\\":\\\"b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c\\\"},\\\"GNU5Consumer\\\":{\\\"gitBlob\\\":\\\"668dd3c9423042b995710378c418afc0d50c9395\\\",\\\"bytes\\\":54139,\\\"sha256\\\":\\\"4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee\\\"},\\\"osUserAdapter\\\":{\\\"gitBlob\\\":\\\"ada5f981222c5da5ff46ab5aaf6ebb512ea306c8\\\",\\\"bytes\\\":26531,\\\"sha256\\\":\\\"01db6b5869ec2a066d10e208390a60920ff6d7341d92f4d4536ecf645194784d\\\"},\\\"osUserInputs\\\":{\\\"gitBlob\\\":\\\"ad5c57069b06b7a4ebf419b11a3af1aba040011a\\\",\\\"bytes\\\":40147,\\\"sha256\\\":\\\"e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b\\\"},\\\"ledger\\\":{\\\"gitBlob\\\":\\\"5898454b195e54d1a73135677de641c4704c1a61\\\",\\\"bytes\\\":33604,\\\"sha256\\\":\\\"9ad5add0c8db650dcd1a592740f154b45bc5c00a086577f17f29d14f31756edb\\\"},\\\"sharedPacket\\\":{\\\"gitBlob\\\":\\\"3ae427536cdb2de7d72bde27047cfb2973c958e3\\\",\\\"bytes\\\":152926,\\\"sha256\\\":\\\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\\\"},\\\"osUserPacket\\\":{\\\"gitBlob\\\":\\\"ef82f7002839ca84a3e958e465fb3037b477e702\\\",\\\"bytes\\\":37630,\\\"sha256\\\":\\\"78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5\\\"},\\\"publicInputs\\\":{\\\"gitBlob\\\":\\\"68958fc92225f3a15a65c68042abbff8ae6c601e\\\",\\\"bytes\\\":60503,\\\"sha256\\\":\\\"ceeadaccff68bcde7d6ceeab1808a21046ffb9f0c45948de2e2f211e19e54567\\\"}},\\\"definingGo\\\":{\\\"exec\\\":{\\\"gitBlob\\\":\\\"a1647e56a4a681919fa8acf37dea1bce56371c6b\\\",\\\"bytes\\\":116116,\\\"sha256\\\":\\\"2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534\\\"},\\\"action\\\":{\\\"gitBlob\\\":\\\"8b3897e215ed57ab303b040a786bc3945c80b505\\\",\\\"bytes\\\":42515,\\\"sha256\\\":\\\"7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec\\\"},\\\"gcc\\\":{\\\"gitBlob\\\":\\\"b8b8d6baec65543f239ccacf88d4ec8919a80ebb\\\",\\\"bytes\\\":100926,\\\"sha256\\\":\\\"ddb5b7cd1679b327e45968fe163315811fefddd3e5f748b980f1e874e876bb24\\\"},\\\"out\\\":{\\\"gitBlob\\\":\\\"17900c7159bc962328b9162df44a95d148b3af6a\\\",\\\"bytes\\\":64142,\\\"sha256\\\":\\\"28d13fe56f2bf5449d51b59f276f4458d83b8abe33df64ce0cbf3b4669c51eb4\\\"},\\\"shell\\\":{\\\"gitBlob\\\":\\\"ffb8f27271d4633d5bcca76923fd0da904cd6ff8\\\",\\\"bytes\\\":20256,\\\"sha256\\\":\\\"ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f\\\"}},\\\"modelPins\\\":{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"9d39182c66687a629baf228cfde286bf0add8127\\\",\\\"bytes\\\":4295395,\\\"sha256\\\":\\\"f58ec8f60581811a13b3be3d85e6040bfad5bdfb8628dfa1f6373d9810085d9a\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"48e106c99ed2c9d13a6ee8e4d04142e2277aa026\\\",\\\"bytes\\\":6478977,\\\"sha256\\\":\\\"07f6137630a4e2f0187a7226c3dcecd5573ad63904fb5055398d1bd6d494117e\\\"}},\\\"commandOrder\\\":[\\\"sdk-object34\\\",\\\"sdk-crdt13\\\",\\\"any-editor6\\\",\\\"any-migrationnative3\\\"],\\\"expectedCgo\\\":{\\\"net\\\":{\\\"id\\\":\\\"net\\\",\\\"name\\\":\\\"net\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/net\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_linux.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_resnew.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_socknew.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo_res.go\\\"],\\\"CFiles\\\":[],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[],\\\"FFiles\\\":[],\\\"SFiles\\\":[],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-fno-stack-protector\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[\\\"-lresolv\\\"],\\\"CgoPkgConfig\\\":[]}},\\\"os/user\\\":{\\\"id\\\":\\\"os/user\\\",\\\"name\\\":\\\"user\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go\\\"],\\\"CFiles\\\":[],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[],\\\"FFiles\\\":[],\\\"SFiles\\\":[],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-fno-stack-protector\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[],\\\"CgoPkgConfig\\\":[]}},\\\"runtime/cgo\\\":{\\\"id\\\":\\\"runtime/cgo\\\",\\\"name\\\":\\\"cgo\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/cgo.go\\\"],\\\"CFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_clearenv.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_context.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_fatalf.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_libinit_unix.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_mmap.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_setenv.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_sigaction.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_traceback.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_unix.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_util.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/linux_syscall.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/pthread_unix.c\\\"],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_arm64.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_ppc64x.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo_unix.h\\\"],\\\"FFiles\\\":[],\\\"SFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/asm_arm64.s\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_arm64.S\\\"],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-Wall\\\",\\\"-Werror\\\",\\\"-fno-stack-protector\\\",\\\"-Wdeclaration-after-statement\\\",\\\"-std=gnu90\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[\\\"-lpthread\\\"],\\\"CgoPkgConfig\\\":[]}}},\\\"environment\\\":{\\\"PATH\\\":\\\"/mnt/development/toolchains/go1.27.4/go/bin:/usr/bin:/bin\\\",\\\"HOME\\\":\\\"/root\\\",\\\"GOPATH\\\":\\\"/root/go\\\",\\\"LANG\\\":\\\"C.UTF-8\\\",\\\"LC_ALL\\\":\\\"C.UTF-8\\\",\\\"TZ\\\":\\\"UTC\\\",\\\"GOROOT\\\":\\\"/mnt/development/toolchains/go1.27.4/go\\\",\\\"GOOS\\\":\\\"linux\\\",\\\"GOARCH\\\":\\\"arm64\\\",\\\"GOENV\\\":\\\"off\\\",\\\"GOTOOLCHAIN\\\":\\\"local\\\",\\\"GOPROXY\\\":\\\"off\\\",\\\"GOSUMDB\\\":\\\"off\\\",\\\"GOWORK\\\":\\\"off\\\",\\\"GOFLAGS\\\":\\\"-mod=readonly\\\",\\\"GOCACHE\\\":\\\"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\\\",\\\"GOMODCACHE\\\":\\\"/root/go/pkg/mod\\\",\\\"TMPDIR\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/fixtures\\\",\\\"GOTMPDIR\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/temporary\\\",\\\"CGO_ENABLED\\\":\\\"1\\\",\\\"GOMAXPROCS\\\":\\\"2\\\",\\\"GOMEMLIMIT\\\":\\\"1GiB\\\",\\\"CC\\\":\\\"/usr/bin/aarch64-linux-gnu-gcc-13\\\",\\\"CXX\\\":\\\"/usr/bin/aarch64-linux-gnu-g++-13\\\",\\\"PINKHA_FRESH_FILES_FIXTURE_ROOT\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/fixtures\\\"}}\")",
+          "count": 1,
+          "priorSHA256": "3b1b81bded5766e08e72754955940067bea5244fbfd29ceb4c9b4d525ccb9593",
+          "nextSHA256": "71e1506fefa74c2ec61c07accb3963d233e3b7425b8667eb4be421042a6374b5"
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true,
+      "oldDefinitions": [
+        {
+          "line": 39,
+          "text": "def need(value, message):"
+        },
+        {
+          "line": 44,
+          "text": "def whole_pin(raw):"
+        },
+        {
+          "line": 51,
+          "text": "def plain(value, depth=0):"
+        },
+        {
+          "line": 70,
+          "text": "def canonical_hash(value):"
+        },
+        {
+          "line": 75,
+          "text": "def unique(pairs):"
+        },
+        {
+          "line": 83,
+          "text": "def packet(raw, expected):"
+        },
+        {
+          "line": 91,
+          "text": "def absolute(path):"
+        },
+        {
+          "line": 100,
+          "text": "def generated(path, work):"
+        },
+        {
+          "line": 107,
+          "text": "def source_path(value, cwd):"
+        },
+        {
+          "line": 119,
+          "text": "def one_option(args, flag):"
+        },
+        {
+          "line": 125,
+          "text": "def literal_includes(text):"
+        },
+        {
+          "line": 145,
+          "text": "    def __init__(self, model_set, public_inputs, owned_files, gnu, osuser, ledger,"
+        },
+        {
+          "line": 183,
+          "text": "    def tick(self):"
+        },
+        {
+          "line": 188,
+          "text": "    def gnu_state(self, final=False):"
+        },
+        {
+          "line": 213,
+          "text": "    def osuser_state(self, final=False):"
+        },
+        {
+          "line": 242,
+          "text": "    def package_views(self, command):"
+        },
+        {
+          "line": 265,
+          "text": "    def prepare(self):"
+        },
+        {
+          "line": 330,
+          "text": "    def recheck_sources(self):"
+        },
+        {
+          "line": 340,
+          "text": "    def current_gnu(self, final=False):"
+        },
+        {
+          "line": 352,
+          "text": "    def generated_body(self, path, work, proofs):"
+        },
+        {
+          "line": 382,
+          "text": "    def bind_family(self, families, objdir, package, work):"
+        },
+        {
+          "line": 397,
+          "text": "    def model_context(self, model):"
+        },
+        {
+          "line": 427,
+          "text": "    def command_rows(self, observation, cgo_rows, gnu_rows):"
+        },
+        {
+          "line": 466,
+          "text": "    def parse_cgo(self, row, model, families, work, module_cwd):"
+        },
+        {
+          "line": 513,
+          "text": "    def object_inputs(self, package, objdir):"
+        },
+        {
+          "line": 527,
+          "text": "    def compiler_prefix(self, args, stop, cwd, command, names, work):"
+        },
+        {
+          "line": 544,
+          "text": "    def parse_gnu(self, row, command, names, families, work, module_cwd, commands, diagnostics):"
+        },
+        {
+          "line": 612,
+          "text": "    def validate_generated(self, path, package, work, proofs):"
+        },
+        {
+          "line": 737,
+          "text": "    def qualify_family(self, package, objdir, family, work, proofs):"
+        },
+        {
+          "line": 810,
+          "text": "    def __call__(self, model, work, cgo_rows, gnu_rows, gnu_files, proofs, observation):"
+        },
+        {
+          "line": 894,
+          "text": "    def audit_retained(self):"
+        },
+        {
+          "line": 914,
+          "text": "    def summary(self):"
+        }
+      ],
+      "currentDefinitions": [
+        {
+          "line": 39,
+          "text": "def need(value, message):"
+        },
+        {
+          "line": 44,
+          "text": "def whole_pin(raw):"
+        },
+        {
+          "line": 51,
+          "text": "def plain(value, depth=0):"
+        },
+        {
+          "line": 70,
+          "text": "def canonical_hash(value):"
+        },
+        {
+          "line": 75,
+          "text": "def unique(pairs):"
+        },
+        {
+          "line": 83,
+          "text": "def packet(raw, expected):"
+        },
+        {
+          "line": 91,
+          "text": "def absolute(path):"
+        },
+        {
+          "line": 100,
+          "text": "def generated(path, work):"
+        },
+        {
+          "line": 107,
+          "text": "def source_path(value, cwd):"
+        },
+        {
+          "line": 119,
+          "text": "def one_option(args, flag):"
+        },
+        {
+          "line": 125,
+          "text": "def literal_includes(text):"
+        },
+        {
+          "line": 145,
+          "text": "    def __init__(self, model_set, public_inputs, owned_files, gnu, osuser, ledger,"
+        },
+        {
+          "line": 183,
+          "text": "    def tick(self):"
+        },
+        {
+          "line": 188,
+          "text": "    def gnu_state(self, final=False):"
+        },
+        {
+          "line": 213,
+          "text": "    def osuser_state(self, final=False):"
+        },
+        {
+          "line": 242,
+          "text": "    def package_views(self, command):"
+        },
+        {
+          "line": 265,
+          "text": "    def prepare(self):"
+        },
+        {
+          "line": 330,
+          "text": "    def recheck_sources(self):"
+        },
+        {
+          "line": 340,
+          "text": "    def current_gnu(self, final=False):"
+        },
+        {
+          "line": 352,
+          "text": "    def generated_body(self, path, work, proofs):"
+        },
+        {
+          "line": 382,
+          "text": "    def bind_family(self, families, objdir, package, work):"
+        },
+        {
+          "line": 397,
+          "text": "    def model_context(self, model):"
+        },
+        {
+          "line": 427,
+          "text": "    def command_rows(self, observation, cgo_rows, gnu_rows):"
+        },
+        {
+          "line": 466,
+          "text": "    def parse_cgo(self, row, model, families, work, module_cwd):"
+        },
+        {
+          "line": 513,
+          "text": "    def object_inputs(self, package, objdir):"
+        },
+        {
+          "line": 527,
+          "text": "    def compiler_prefix(self, args, stop, cwd, command, names, work):"
+        },
+        {
+          "line": 544,
+          "text": "    def parse_gnu(self, row, command, names, families, work, module_cwd, commands, diagnostics):"
+        },
+        {
+          "line": 612,
+          "text": "    def validate_generated(self, path, package, work, proofs):"
+        },
+        {
+          "line": 737,
+          "text": "    def qualify_family(self, package, objdir, family, work, proofs):"
+        },
+        {
+          "line": 810,
+          "text": "    def __call__(self, model, work, cgo_rows, gnu_rows, gnu_files, proofs, observation):"
+        },
+        {
+          "line": 894,
+          "text": "    def audit_retained(self):"
+        },
+        {
+          "line": 914,
+          "text": "    def summary(self):"
+        }
+      ],
+      "wholeDefinitionTail": {
+        "predecessorSHA256": "d52893f2bd1b40243e504cc8b86f7b593d699cbbb353940275618594d7319bdb",
+        "currentSHA256": "d52893f2bd1b40243e504cc8b86f7b593d699cbbb353940275618594d7319bdb",
+        "exactAfterOnlyDiagnosticReverse": true,
+        "diagnosticOnly": false
+      }
+    },
+    {
+      "name": "auditor",
+      "predecessor": {
+        "gitBlob": "f1a5984506978ce2d66e570c77a733d066df027b",
+        "bytes": 69803,
+        "sha256": "4dfadf31a86f4ad8d203beb867b89abe7c5c1a2bc6f122c519accfc2954e0759"
+      },
+      "current": {
+        "gitBlob": "5ca53715507868540f9f4f97d9388c500e3b2f21",
+        "bytes": 69815,
+        "sha256": "a47258c21eb4f5cbcb7f17357dc731dfe82287de0016eb7a689c8ff80a6c71c5"
+      },
+      "rules": [
+        {
+          "label": "Whole current context model pins",
+          "before": "MODEL_PINS = json.loads(\"{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"d8a7ef37e08b446ede5ba8fca8869176a39ab022\\\",\\\"bytes\\\":4305992,\\\"sha256\\\":\\\"308579d30c5a58265af8430e0bef4fa7b115c8efac91ea799b4c765620d5876e\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"52e907037d00b86916b339eaee6929fd47d6cf5e\\\",\\\"bytes\\\":6385075,\\\"sha256\\\":\\\"c67c40297a046638989c04e637cb5b2f4c92b3f664a3dce4a09a522391aacab3\\\"}}\")",
+          "after": "MODEL_PINS = json.loads(\"{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"9d39182c66687a629baf228cfde286bf0add8127\\\",\\\"bytes\\\":4295395,\\\"sha256\\\":\\\"f58ec8f60581811a13b3be3d85e6040bfad5bdfb8628dfa1f6373d9810085d9a\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"48e106c99ed2c9d13a6ee8e4d04142e2277aa026\\\",\\\"bytes\\\":6478977,\\\"sha256\\\":\\\"07f6137630a4e2f0187a7226c3dcecd5573ad63904fb5055398d1bd6d494117e\\\"}}\")",
+          "count": 1,
+          "priorSHA256": "4dfadf31a86f4ad8d203beb867b89abe7c5c1a2bc6f122c519accfc2954e0759",
+          "nextSHA256": "981954443355ee14738994800dc2378d8f1bd28bcbc838aaeb70949a48877c21"
+        },
+        {
+          "label": "Three current ForTest canonical metadata hashes; all selectors/package/module/repeat policies remain exact",
+          "before": "COMMANDS = json.loads(\"{\\\"sdk-object34\\\":{\\\"moduleContext\\\":\\\"SDK\\\",\\\"target\\\":\\\"github.com/anyproto/any-sync-sdk/internal/object\\\",\\\"relativePackage\\\":\\\"./internal/object\\\",\\\"packageCount\\\":590,\\\"modules\\\":70,\\\"parents\\\":[\\\"TestStructuralEditorEpochSignedReservationAndCurrentProjection\\\",\\\"TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope\\\",\\\"TestStructuralEditorEpochColdReaderUsesHistoricalAuthority\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch\\\",\\\"TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse\\\",\\\"TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree\\\",\\\"TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec\\\",\\\"TestStructuralEditorNativePermanentDeleteStillWins\\\",\\\"TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused\\\",\\\"TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused\\\",\\\"TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects\\\"],\\\"children\\\":[\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-before-prepare\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-after-prepare\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/old-operation-id\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/root-is-not-seed\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/epoch-control\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/versioned-group\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/author\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/seed-checkpoint\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/foreign-data-type\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/competing-epoch\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/legacy-header\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/foreign-header\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-grammar\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-epoch\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/missing-receipt\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/epoch-is-not-group\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/wrong-kind\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/redo-of-structural\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/cancelled\\\"],\\\"runRegexp\\\":\\\"^(TestStructuralEditorEpochSignedReservationAndCurrentProjection|TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope|TestStructuralEditorEpochColdReaderUsesHistoricalAuthority|TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar|TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes|TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch|TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse|TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup|TestStructuralEditorNativeHeaderBodyAndEpochMustAgree|TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec|TestStructuralEditorNativePermanentDeleteStillWins|TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused|TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused|TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter|TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects)$\\\",\\\"cgo\\\":[\\\"net\\\",\\\"os/user\\\",\\\"runtime/cgo\\\"],\\\"repeatedImports\\\":{\\\"bytes\\\":1,\\\"context\\\":1,\\\"encoding/base64\\\":1,\\\"encoding/binary\\\":1,\\\"encoding/json\\\":1,\\\"errors\\\":1,\\\"fmt\\\":1,\\\"github.com/anyproto/any-store/v2/anyenc\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/commitguard\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/crdt\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/migrationintent\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/structural\\\":1,\\\"github.com/anyproto/any-sync-sdk/space\\\":1,\\\"github.com/anyproto/any-sync/commonspace/object/acl/list\\\":1,\\\"github.com/anyproto/any-sync/commonspace/object/tree/objecttree\\\":1,\\\"github.com/anyproto/any-sync/commonspace/object/tree/synctree/updatelistener\\\":1,\\\"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto\\\":1,\\\"github.com/anyproto/any-sync/util/crypto\\\":1,\\\"github.com/klauspost/compress/s2\\\":1,\\\"sort\\\":1,\\\"strings\\\":1,\\\"sync\\\":1,\\\"time\\\":1},\\\"forTestMetadataSHA256\\\":\\\"7bbb4fdd9e1eaaa555ab9af3f4fa56ce6e3e9e5fe070d3a8637959d6a9878435\\\"},\\\"sdk-crdt13\\\":{\\\"moduleContext\\\":\\\"SDK\\\",\\\"target\\\":\\\"github.com/anyproto/any-sync-sdk/internal/crdt\\\",\\\"relativePackage\\\":\\\"./internal/crdt\\\",\\\"packageCount\\\":275,\\\"modules\\\":15,\\\"parents\\\":[\\\"TestEditorReplayProjectionCannotAdoptReadAheadCachePosition\\\",\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger\\\",\\\"TestEditorReplayProjectionExactFloat64MetadataBoundary\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain\\\"],\\\"children\\\":[\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/metadata-after-write\\\",\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/position-moved-after-cells\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/stale-position\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/unknown-trigger\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/bad-parent\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/ambient-write\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/add-seq\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/apply-seq\\\"],\\\"runRegexp\\\":\\\"^(TestEditorReplayProjectionCannotAdoptReadAheadCachePosition|TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata|TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger|TestEditorReplayProjectionExactFloat64MetadataBoundary|TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain)$\\\",\\\"cgo\\\":[\\\"net\\\",\\\"runtime/cgo\\\"],\\\"repeatedImports\\\":{\\\"bytes\\\":1,\\\"context\\\":1,\\\"encoding/hex\\\":1,\\\"encoding/json\\\":1,\\\"errors\\\":1,\\\"fmt\\\":1,\\\"github.com/anyproto/any-store/v2\\\":1,\\\"github.com/anyproto/any-store/v2/anyenc\\\":1,\\\"github.com/anyproto/any-store/v2/query\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/schema\\\":1,\\\"github.com/anyproto/lexid\\\":1,\\\"slices\\\":1,\\\"sort\\\":1,\\\"strconv\\\":1,\\\"strings\\\":1,\\\"time\\\":1},\\\"forTestMetadataSHA256\\\":\\\"e32609e97385e5805e3a4914373541836b504c1251c1e107d92c2ee51220c65e\\\"},\\\"any-editor6\\\":{\\\"moduleContext\\\":\\\"ANY\\\",\\\"target\\\":\\\"github.com/anyproto/any/internal/editor\\\",\\\"relativePackage\\\":\\\"./internal/editor\\\",\\\"packageCount\\\":444,\\\"modules\\\":53,\\\"parents\\\":[\\\"TestStructuralLegacyReplayUsesActualStatelessEditor\\\"],\\\"children\\\":[\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone\\\"],\\\"runRegexp\\\":\\\"^(TestStructuralLegacyReplayUsesActualStatelessEditor)$\\\",\\\"cgo\\\":[\\\"net\\\",\\\"runtime/cgo\\\"],\\\"repeatedImports\\\":{\\\"context\\\":1,\\\"errors\\\":1,\\\"github.com/anyproto/any-store/v2/anyenc\\\":1,\\\"github.com/anyproto/any-sync-sdk/handler\\\":1,\\\"github.com/anyproto/any/internal/index\\\":1,\\\"strings\\\":1},\\\"forTestMetadataSHA256\\\":\\\"df6f90a39e28941c7b508a1ed3a5d4d1c8b3eaa4ad1d5852ad3649c9fbc3e9cb\\\"},\\\"any-migrationnative3\\\":{\\\"moduleContext\\\":\\\"ANY\\\",\\\"target\\\":\\\"github.com/anyproto/any/internal/pinkha/migrationnative\\\",\\\"relativePackage\\\":\\\"./internal/pinkha/migrationnative\\\",\\\"packageCount\\\":934,\\\"modules\\\":123,\\\"parents\\\":[\\\"TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore\\\",\\\"TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField\\\",\\\"TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget\\\"],\\\"children\\\":[],\\\"runRegexp\\\":\\\"^(TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore|TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField|TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget)$\\\",\\\"cgo\\\":[\\\"net\\\",\\\"os/user\\\",\\\"runtime/cgo\\\"],\\\"repeatedImports\\\":{},\\\"forTestMetadataSHA256\\\":\\\"a5f81d9c7f3796405e4486a7805c12200e5c47baa59a3192a792dcd79b3ececc\\\"}}\")",
+          "after": "COMMANDS = json.loads(\"{\\\"sdk-object34\\\":{\\\"moduleContext\\\":\\\"SDK\\\",\\\"target\\\":\\\"github.com/anyproto/any-sync-sdk/internal/object\\\",\\\"relativePackage\\\":\\\"./internal/object\\\",\\\"packageCount\\\":590,\\\"modules\\\":70,\\\"parents\\\":[\\\"TestStructuralEditorEpochSignedReservationAndCurrentProjection\\\",\\\"TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope\\\",\\\"TestStructuralEditorEpochColdReaderUsesHistoricalAuthority\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch\\\",\\\"TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse\\\",\\\"TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree\\\",\\\"TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec\\\",\\\"TestStructuralEditorNativePermanentDeleteStillWins\\\",\\\"TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused\\\",\\\"TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused\\\",\\\"TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects\\\"],\\\"children\\\":[\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-before-prepare\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-after-prepare\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/old-operation-id\\\",\\\"TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/root-is-not-seed\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/epoch-control\\\",\\\"TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/versioned-group\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/author\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/seed-checkpoint\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/foreign-data-type\\\",\\\"TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/competing-epoch\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/legacy-header\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/foreign-header\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-grammar\\\",\\\"TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-epoch\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/missing-receipt\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/epoch-is-not-group\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/wrong-kind\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/redo-of-structural\\\",\\\"TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/cancelled\\\"],\\\"runRegexp\\\":\\\"^(TestStructuralEditorEpochSignedReservationAndCurrentProjection|TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope|TestStructuralEditorEpochColdReaderUsesHistoricalAuthority|TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar|TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes|TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch|TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse|TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup|TestStructuralEditorNativeHeaderBodyAndEpochMustAgree|TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec|TestStructuralEditorNativePermanentDeleteStillWins|TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused|TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused|TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter|TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects)$\\\",\\\"cgo\\\":[\\\"net\\\",\\\"os/user\\\",\\\"runtime/cgo\\\"],\\\"repeatedImports\\\":{\\\"bytes\\\":1,\\\"context\\\":1,\\\"encoding/base64\\\":1,\\\"encoding/binary\\\":1,\\\"encoding/json\\\":1,\\\"errors\\\":1,\\\"fmt\\\":1,\\\"github.com/anyproto/any-store/v2/anyenc\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/commitguard\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/crdt\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/migrationintent\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/structural\\\":1,\\\"github.com/anyproto/any-sync-sdk/space\\\":1,\\\"github.com/anyproto/any-sync/commonspace/object/acl/list\\\":1,\\\"github.com/anyproto/any-sync/commonspace/object/tree/objecttree\\\":1,\\\"github.com/anyproto/any-sync/commonspace/object/tree/synctree/updatelistener\\\":1,\\\"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto\\\":1,\\\"github.com/anyproto/any-sync/util/crypto\\\":1,\\\"github.com/klauspost/compress/s2\\\":1,\\\"sort\\\":1,\\\"strings\\\":1,\\\"sync\\\":1,\\\"time\\\":1},\\\"forTestMetadataSHA256\\\":\\\"bafcb1f54737dd96524e6149e5f11f6fe9163013b8605a1d1c4f2c7c43a54243\\\"},\\\"sdk-crdt13\\\":{\\\"moduleContext\\\":\\\"SDK\\\",\\\"target\\\":\\\"github.com/anyproto/any-sync-sdk/internal/crdt\\\",\\\"relativePackage\\\":\\\"./internal/crdt\\\",\\\"packageCount\\\":275,\\\"modules\\\":15,\\\"parents\\\":[\\\"TestEditorReplayProjectionCannotAdoptReadAheadCachePosition\\\",\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger\\\",\\\"TestEditorReplayProjectionExactFloat64MetadataBoundary\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain\\\"],\\\"children\\\":[\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/metadata-after-write\\\",\\\"TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/position-moved-after-cells\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/stale-position\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/unknown-trigger\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/bad-parent\\\",\\\"TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/ambient-write\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/add-seq\\\",\\\"TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/apply-seq\\\"],\\\"runRegexp\\\":\\\"^(TestEditorReplayProjectionCannotAdoptReadAheadCachePosition|TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata|TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger|TestEditorReplayProjectionExactFloat64MetadataBoundary|TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain)$\\\",\\\"cgo\\\":[\\\"net\\\",\\\"runtime/cgo\\\"],\\\"repeatedImports\\\":{\\\"bytes\\\":1,\\\"context\\\":1,\\\"encoding/hex\\\":1,\\\"encoding/json\\\":1,\\\"errors\\\":1,\\\"fmt\\\":1,\\\"github.com/anyproto/any-store/v2\\\":1,\\\"github.com/anyproto/any-store/v2/anyenc\\\":1,\\\"github.com/anyproto/any-store/v2/query\\\":1,\\\"github.com/anyproto/any-sync-sdk/internal/schema\\\":1,\\\"github.com/anyproto/lexid\\\":1,\\\"slices\\\":1,\\\"sort\\\":1,\\\"strconv\\\":1,\\\"strings\\\":1,\\\"time\\\":1},\\\"forTestMetadataSHA256\\\":\\\"e32609e97385e5805e3a4914373541836b504c1251c1e107d92c2ee51220c65e\\\"},\\\"any-editor6\\\":{\\\"moduleContext\\\":\\\"ANY\\\",\\\"target\\\":\\\"github.com/anyproto/any/internal/editor\\\",\\\"relativePackage\\\":\\\"./internal/editor\\\",\\\"packageCount\\\":444,\\\"modules\\\":53,\\\"parents\\\":[\\\"TestStructuralLegacyReplayUsesActualStatelessEditor\\\"],\\\"children\\\":[\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata\\\",\\\"TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone\\\"],\\\"runRegexp\\\":\\\"^(TestStructuralLegacyReplayUsesActualStatelessEditor)$\\\",\\\"cgo\\\":[\\\"net\\\",\\\"runtime/cgo\\\"],\\\"repeatedImports\\\":{\\\"context\\\":1,\\\"errors\\\":1,\\\"github.com/anyproto/any-store/v2/anyenc\\\":1,\\\"github.com/anyproto/any-sync-sdk/handler\\\":1,\\\"github.com/anyproto/any/internal/index\\\":1,\\\"strings\\\":1},\\\"forTestMetadataSHA256\\\":\\\"4ddd6665158823a8a7e607b3bbff21d55c217807d616a49ccfc991dc81e7709c\\\"},\\\"any-migrationnative3\\\":{\\\"moduleContext\\\":\\\"ANY\\\",\\\"target\\\":\\\"github.com/anyproto/any/internal/pinkha/migrationnative\\\",\\\"relativePackage\\\":\\\"./internal/pinkha/migrationnative\\\",\\\"packageCount\\\":934,\\\"modules\\\":123,\\\"parents\\\":[\\\"TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore\\\",\\\"TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField\\\",\\\"TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget\\\"],\\\"children\\\":[],\\\"runRegexp\\\":\\\"^(TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore|TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField|TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget)$\\\",\\\"cgo\\\":[\\\"net\\\",\\\"os/user\\\",\\\"runtime/cgo\\\"],\\\"repeatedImports\\\":{},\\\"forTestMetadataSHA256\\\":\\\"8643d05eb0adc3d0fb287e7f5714e5d999f6314add2183a52e6c77c8bc992592\\\"}}\")",
+          "count": 1,
+          "priorSHA256": "981954443355ee14738994800dc2378d8f1bd28bcbc838aaeb70949a48877c21",
+          "nextSHA256": "62a73fd924d348ec4e997464a8e8f55c3b3ee5c79f8e727fcd5752a4cf3d74a1"
+        },
+        {
+          "label": "Current qualified original canonical source roots",
+          "before": "CANONICAL_ROOTS = {\n    'SDK': '/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate',\n    'ANY': '/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate'}",
+          "after": "CANONICAL_ROOTS = {\n    'SDK': '/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate',\n    'ANY': '/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate'}",
+          "count": 1,
+          "priorSHA256": "62a73fd924d348ec4e997464a8e8f55c3b3ee5c79f8e727fcd5752a4cf3d74a1",
+          "nextSHA256": "a47258c21eb4f5cbcb7f17357dc731dfe82287de0016eb7a689c8ff80a6c71c5"
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true,
+      "oldDefinitions": [
+        {
+          "line": 44,
+          "text": "def need(value, message):"
+        },
+        {
+          "line": 49,
+          "text": "def now():"
+        },
+        {
+          "line": 53,
+          "text": "def runtime_path(value):"
+        },
+        {
+          "line": 64,
+          "text": "def owned_json(value, depth=0):"
+        },
+        {
+          "line": 77,
+          "text": "def runtime_module(value):"
+        },
+        {
+          "line": 92,
+          "text": "def bind_model(model_set, command_id, model_pin):"
+        },
+        {
+          "line": 158,
+          "text": "def parse(raw):"
+        },
+        {
+          "line": 159,
+          "text": "    def unique(pairs):"
+        },
+        {
+          "line": 168,
+          "text": "def base_package(value):"
+        },
+        {
+          "line": 172,
+          "text": "def generated_path(value, work, allow_cache=True):"
+        },
+        {
+          "line": 186,
+          "text": "def artifact(value, work):"
+        },
+        {
+          "line": 202,
+          "text": "def keep_generated(path, work, proofs):"
+        },
+        {
+          "line": 221,
+          "text": "def admit_global_build_prelude(event, record_number, completed, work, work_parent):"
+        },
+        {
+          "line": 253,
+          "text": "def displayed_source_path(value, cwd):"
+        },
+        {
+          "line": 272,
+          "text": "def option(args,name,required=False):"
+        },
+        {
+          "line": 281,
+          "text": "def parse_events_and_trace(raw, ledger, deadline):"
+        },
+        {
+          "line": 299,
+          "text": "def trace_commands(lines, background):"
+        },
+        {
+          "line": 426,
+          "text": "def source_variant(package,files,work):"
+        },
+        {
+          "line": 451,
+          "text": "def embed_config(path, variant, output, work, proofs):"
+        },
+        {
+          "line": 483,
+          "text": "def original_importcfg_emissions(log_raw,work,expected_paths):"
+        },
+        {
+          "line": 532,
+          "text": "def module_info(quoted):"
+        },
+        {
+          "line": 604,
+          "text": "def import_config(path, work, proofs, linked=False):"
+        },
+        {
+          "line": 680,
+          "text": "def testmain_proof(path, work, proofs, expectation, main_helper):"
+        },
+        {
+          "line": 696,
+          "text": "def analysis_module(actual, expected):"
+        },
+        {
+          "line": 716,
+          "text": "def vet_config(path, args, work, proofs):"
+        },
+        {
+          "line": 771,
+          "text": "def audit(model_set, command_id, model_pin, environment, log_raw, supplied_trace,"
+        }
+      ],
+      "currentDefinitions": [
+        {
+          "line": 44,
+          "text": "def need(value, message):"
+        },
+        {
+          "line": 49,
+          "text": "def now():"
+        },
+        {
+          "line": 53,
+          "text": "def runtime_path(value):"
+        },
+        {
+          "line": 64,
+          "text": "def owned_json(value, depth=0):"
+        },
+        {
+          "line": 77,
+          "text": "def runtime_module(value):"
+        },
+        {
+          "line": 92,
+          "text": "def bind_model(model_set, command_id, model_pin):"
+        },
+        {
+          "line": 158,
+          "text": "def parse(raw):"
+        },
+        {
+          "line": 159,
+          "text": "    def unique(pairs):"
+        },
+        {
+          "line": 168,
+          "text": "def base_package(value):"
+        },
+        {
+          "line": 172,
+          "text": "def generated_path(value, work, allow_cache=True):"
+        },
+        {
+          "line": 186,
+          "text": "def artifact(value, work):"
+        },
+        {
+          "line": 202,
+          "text": "def keep_generated(path, work, proofs):"
+        },
+        {
+          "line": 221,
+          "text": "def admit_global_build_prelude(event, record_number, completed, work, work_parent):"
+        },
+        {
+          "line": 253,
+          "text": "def displayed_source_path(value, cwd):"
+        },
+        {
+          "line": 272,
+          "text": "def option(args,name,required=False):"
+        },
+        {
+          "line": 281,
+          "text": "def parse_events_and_trace(raw, ledger, deadline):"
+        },
+        {
+          "line": 299,
+          "text": "def trace_commands(lines, background):"
+        },
+        {
+          "line": 426,
+          "text": "def source_variant(package,files,work):"
+        },
+        {
+          "line": 451,
+          "text": "def embed_config(path, variant, output, work, proofs):"
+        },
+        {
+          "line": 483,
+          "text": "def original_importcfg_emissions(log_raw,work,expected_paths):"
+        },
+        {
+          "line": 532,
+          "text": "def module_info(quoted):"
+        },
+        {
+          "line": 604,
+          "text": "def import_config(path, work, proofs, linked=False):"
+        },
+        {
+          "line": 680,
+          "text": "def testmain_proof(path, work, proofs, expectation, main_helper):"
+        },
+        {
+          "line": 696,
+          "text": "def analysis_module(actual, expected):"
+        },
+        {
+          "line": 716,
+          "text": "def vet_config(path, args, work, proofs):"
+        },
+        {
+          "line": 771,
+          "text": "def audit(model_set, command_id, model_pin, environment, log_raw, supplied_trace,"
+        }
+      ],
+      "wholeDefinitionTail": {
+        "predecessorSHA256": "2b3a165624317a36e62da7a28c2828286ed3600c595950e3c5bc1ed7bacd2137",
+        "currentSHA256": "2b3a165624317a36e62da7a28c2828286ed3600c595950e3c5bc1ed7bacd2137",
+        "exactAfterOnlyDiagnosticReverse": true,
+        "diagnosticOnly": false
+      }
+    }
+  ],
+  "literalRules": 11,
+  "modelManifest": {
+    "gitBlob": "212e0110490687a47401c2b389b49827e166eb3c",
+    "bytes": 43988,
+    "sha256": "f1a6f35179920c876c9112b8e14ab1ca6099beedeb72d9c041959411623cfca8"
+  },
+  "metadataAuthority": {
+    "gitBlob": "6ea1e2cf905b74d073972fe012d430d451fa95c1",
+    "bytes": 148221,
+    "sha256": "a38f7afe701dd477f71da9f1a4f2a4f469bbac6e9a025c2ab4a838c57355de76"
+  },
+  "dependencies": {
+    "readerProof": {
+      "gitBlob": "6316ee1a4b80c05045e07a618662287966406dc4",
+      "bytes": 107999,
+      "sha256": "47cd6869d555030b5a859d204b23a38e54bdf67296fe192676211531fbe3062c"
+    },
+    "readerContract": {
+      "gitBlob": "0c473ac9783fff6e7dd4b224c0c62d02cb12fccc",
+      "bytes": 19803,
+      "sha256": "fb4e06a7ac5c9cf97d6691592f24f4cd0baf575e351908ad7d29452b3c18a95a"
+    }
+  },
+  "unchanged": {
+    "sequenceCommandSelectors": true,
+    "sequenceResourcePolicy": true,
+    "commandPackageIdentityHashes": true,
+    "CgoDeclaredFilesAndFlags": true,
+    "auditorFunctionBodies": true,
+    "importMultiplicityCounts": true,
+    "mainLexerAndGeneratorTemplate": true,
+    "originalMainCaps": {
+      "perFile": 2097152,
+      "sourceTotal": 18515062,
+      "fileTokens": 262144,
+      "sourceTokens": 1048576
+    }
+  },
+  "testFileDeclarations": [
+    {
+      "command": "sdk-object34",
+      "oldFiles": 31,
+      "currentFiles": 32,
+      "added": [
+        "structural_editor_discovery_test.go"
+      ],
+      "removed": [],
+      "sameOrder": true,
+      "external": [],
+      "sourceBytes": 328108,
+      "maxFileBytes": 28252,
+      "currentDeclaredTestFiles": [
+        "conditional_noop_test.go",
+        "create_current_writer_test.go",
+        "current_writer_test.go",
+        "lexid_test.go",
+        "localguard_test.go",
+        "object_applygap_test.go",
+        "object_close_test.go",
+        "object_deleted_test.go",
+        "object_localwrite_test.go",
+        "object_localwriteif_test.go",
+        "object_meta_test.go",
+        "object_plaintext_test.go",
+        "object_replay_test.go",
+        "object_row_cas_test.go",
+        "structural_activation_native_test.go",
+        "structural_activation_prefix_test.go",
+        "structural_activation_replay_test.go",
+        "structural_editor_checked_test.go",
+        "structural_editor_discovery_test.go",
+        "structural_editor_epoch_test.go",
+        "structural_editor_group_prepared_test.go",
+        "structural_editor_group_replay_test.go",
+        "structural_editor_group_source_test.go",
+        "structural_editor_inverse_test.go",
+        "structural_editor_lifecycle_test.go",
+        "structural_editor_materialize_test.go",
+        "structural_editor_seed_test.go",
+        "structural_editor_snapshot_test.go",
+        "structural_legacy_snapshot_test.go",
+        "structural_payload_bound_test.go",
+        "structural_projection_seed_cells_test.go",
+        "wire_test.go"
+      ],
+      "addedSourceRows": [
+        {
+          "role": "sdk",
+          "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/object/structural_editor_discovery_test.go",
+          "relativePath": "internal/object/structural_editor_discovery_test.go",
+          "expectedSource": {
+            "bytes": 3261,
+            "sha256": "0e244e26c8c11b38053de2453b32d1017365f7aada98a44883fbbe467964ef68",
+            "provenanceMode": 420,
+            "actualPrivateStageMode": 384,
+            "mapGitBlob": "c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95",
+            "authority": "EXPECTED_MAP_PIN_REQUIRES_CURRENT_BYTE_WITNESS"
+          },
+          "metadataFields": [
+            "GoFiles"
+          ],
+          "packages": [
+            "github.com/anyproto/any-sync-sdk/internal/object [github.com/anyproto/any-sync-sdk/internal/object.test]"
+          ],
+          "observedPaths": [
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/object/structural_editor_discovery_test.go"
+          ],
+          "byteAdmission": "PENDING_CURRENT_CAPTURE_OR_QUALIFIED_REUSE",
+          "historicalSourceWitness": {
+            "auditGitBlob": "694321dadb644154d3998573b4cbdb1bf6de71d5",
+            "rowGroup": "staged",
+            "rowIndex": 830,
+            "identityFieldCount": 10,
+            "exactRawIdentityRetainedByReference": true,
+            "currentByteOrQualifiedMetadataRevalidationRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "command": "sdk-crdt13",
+      "oldFiles": 37,
+      "currentFiles": 37,
+      "added": [],
+      "removed": [],
+      "sameOrder": true,
+      "external": [],
+      "sourceBytes": 360931,
+      "maxFileBytes": 60361,
+      "currentDeclaredTestFiles": [
+        "addseq_stamp_test.go",
+        "apply_test.go",
+        "applyhook_test.go",
+        "applyseq_test.go",
+        "batch_test.go",
+        "conflict_test.go",
+        "controller_close_test.go",
+        "convergence_regression_test.go",
+        "getter_test.go",
+        "guard_lookup_test.go",
+        "history_filtered_fuzz_test.go",
+        "history_replay_bench_test.go",
+        "idderive_test.go",
+        "indexed_handler_test.go",
+        "indexes_test.go",
+        "keyed_test.go",
+        "local_test.go",
+        "meta_deletion_test.go",
+        "meta_purge_test.go",
+        "meta_query_test.go",
+        "meta_test.go",
+        "objectstamp_test.go",
+        "peek_collection_test.go",
+        "precondition_test.go",
+        "records_test.go",
+        "reindex_test.go",
+        "schemahandler_deletebynone_test.go",
+        "schemahandler_test.go",
+        "structural_activation_replay_test.go",
+        "structural_editor_projection_replay_test.go",
+        "structural_legacy_replay_test.go",
+        "structural_legacy_snapshot_test.go",
+        "structural_projection_test.go",
+        "traces_test.go",
+        "validate_test.go",
+        "versions_bench_test.go",
+        "versions_test.go"
+      ],
+      "addedSourceRows": []
+    },
+    {
+      "command": "any-editor6",
+      "oldFiles": 4,
+      "currentFiles": 4,
+      "added": [],
+      "removed": [],
+      "sameOrder": true,
+      "external": [],
+      "sourceBytes": 18220,
+      "maxFileBytes": 6822,
+      "currentDeclaredTestFiles": [
+        "chunker_test.go",
+        "handler_test.go",
+        "links_test.go",
+        "structural_legacy_replay_test.go"
+      ],
+      "addedSourceRows": []
+    },
+    {
+      "command": "any-migrationnative3",
+      "oldFiles": 13,
+      "currentFiles": 14,
+      "added": [
+        "structural_keyboard_store_test.go"
+      ],
+      "removed": [],
+      "sameOrder": true,
+      "external": [],
+      "sourceBytes": 160210,
+      "maxFileBytes": 27993,
+      "currentDeclaredTestFiles": [
+        "definition_crash_test.go",
+        "definition_test.go",
+        "file_test.go",
+        "immutable_record_test.go",
+        "inline_file_test.go",
+        "native_test.go",
+        "part_crash_test.go",
+        "part_test.go",
+        "peer_test.go",
+        "property_update_crash_test.go",
+        "property_update_test.go",
+        "structural_editor_inverse_test.go",
+        "structural_editor_store_test.go",
+        "structural_keyboard_store_test.go"
+      ],
+      "addedSourceRows": [
+        {
+          "role": "any",
+          "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate/internal/pinkha/migrationnative/structural_keyboard_store_test.go",
+          "relativePath": "internal/pinkha/migrationnative/structural_keyboard_store_test.go",
+          "expectedSource": {
+            "bytes": 12641,
+            "sha256": "3e8842c8f7516b6063b656e30a9fde253d737da56ae815b7a8d1a0b8b44b2d37",
+            "provenanceMode": 420,
+            "actualPrivateStageMode": 384,
+            "mapGitBlob": "6a105138f1d6167b06f8bc6fc726205a059dbd98",
+            "authority": "EXPECTED_MAP_PIN_REQUIRES_CURRENT_BYTE_WITNESS"
+          },
+          "metadataFields": [
+            "GoFiles"
+          ],
+          "packages": [
+            "github.com/anyproto/any/internal/pinkha/migrationnative [github.com/anyproto/any/internal/pinkha/migrationnative.test]"
+          ],
+          "observedPaths": [
+            "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate/internal/pinkha/migrationnative/structural_keyboard_store_test.go"
+          ],
+          "byteAdmission": "PENDING_CURRENT_CAPTURE_OR_QUALIFIED_REUSE",
+          "historicalSourceWitness": {
+            "auditGitBlob": "ee982cc561bb9b2c9032e717521c29970563a602",
+            "rowGroup": "stagedOuterANY",
+            "rowIndex": 889,
+            "identityFieldCount": 10,
+            "exactRawIdentityRetainedByReference": true,
+            "currentByteOrQualifiedMetadataRevalidationRequired": true
+          }
+        }
+      ]
+    }
+  ],
+  "actualGeneratedMainStatus": "No current test-source lexing or driver generation is performed by this proof. The runtime helper must still read all 87 exact current test files and compare the complete generated main. All 24 parent/32 child selectors remain unchanged.",
+  "cgoDeclarations": {
+    "contexts": [
+      "SDK",
+      "ANY"
+    ],
+    "ids": [
+      "net",
+      "os/user",
+      "runtime/cgo"
+    ],
+    "allWholeDeclaredFieldsEqual": true,
+    "modelPins": {
+      "SDK": {
+        "bytes": 4295395,
+        "sha256": "f58ec8f60581811a13b3be3d85e6040bfad5bdfb8628dfa1f6373d9810085d9a",
+        "computedGitBlob": "9d39182c66687a629baf228cfde286bf0add8127"
+      },
+      "ANY": {
+        "bytes": 6478977,
+        "sha256": "07f6137630a4e2f0187a7226c3dcecd5573ad63904fb5055398d1bd6d494117e",
+        "computedGitBlob": "48e106c99ed2c9d13a6ee8e4d04142e2277aa026"
+      }
+    }
+  },
+  "forTestMetadataBindings": [
+    {
+      "command": "sdk-object34",
+      "before": {
+        "bytes": 1,
+        "context": 1,
+        "encoding/base64": 1,
+        "encoding/binary": 1,
+        "encoding/json": 1,
+        "errors": 1,
+        "fmt": 1,
+        "github.com/anyproto/any-store/v2/anyenc": 1,
+        "github.com/anyproto/any-sync-sdk/internal/commitguard": 1,
+        "github.com/anyproto/any-sync-sdk/internal/crdt": 1,
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent": 1,
+        "github.com/anyproto/any-sync-sdk/internal/structural": 1,
+        "github.com/anyproto/any-sync-sdk/space": 1,
+        "github.com/anyproto/any-sync/commonspace/object/acl/list": 1,
+        "github.com/anyproto/any-sync/commonspace/object/tree/objecttree": 1,
+        "github.com/anyproto/any-sync/commonspace/object/tree/synctree/updatelistener": 1,
+        "github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto": 1,
+        "github.com/anyproto/any-sync/util/crypto": 1,
+        "github.com/klauspost/compress/s2": 1,
+        "sort": 1,
+        "strings": 1,
+        "sync": 1,
+        "time": 1
+      },
+      "after": {
+        "bytes": 1,
+        "context": 1,
+        "encoding/base64": 1,
+        "encoding/binary": 1,
+        "encoding/json": 1,
+        "errors": 1,
+        "fmt": 1,
+        "github.com/anyproto/any-store/v2/anyenc": 1,
+        "github.com/anyproto/any-sync-sdk/internal/commitguard": 1,
+        "github.com/anyproto/any-sync-sdk/internal/crdt": 1,
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent": 1,
+        "github.com/anyproto/any-sync-sdk/internal/structural": 1,
+        "github.com/anyproto/any-sync-sdk/space": 1,
+        "github.com/anyproto/any-sync/commonspace/object/acl/list": 1,
+        "github.com/anyproto/any-sync/commonspace/object/tree/objecttree": 1,
+        "github.com/anyproto/any-sync/commonspace/object/tree/synctree/updatelistener": 1,
+        "github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto": 1,
+        "github.com/anyproto/any-sync/util/crypto": 1,
+        "github.com/klauspost/compress/s2": 1,
+        "sort": 1,
+        "strings": 1,
+        "sync": 1,
+        "time": 1
+      },
+      "metadataSHA": "bafcb1f54737dd96524e6149e5f11f6fe9163013b8605a1d1c4f2c7c43a54243",
+      "unchanged": true,
+      "origin": {
+        "origin": "currentLog",
+        "originalLog": {
+          "gitBlob": "7560da4c2d25d5b8bbe1e00c66bfed1ecf4fce1e",
+          "bytes": 2228032,
+          "sha256": "14922c260a1271a15b8331e9b6bc3d5a0d040b04d00179b7dffeb4174bc8f89e"
+        },
+        "recordIndex": 588,
+        "canonicalDescriptionSHA256": "bafcb1f54737dd96524e6149e5f11f6fe9163013b8605a1d1c4f2c7c43a54243",
+        "originalRecordSHA256": "0259fa4f3f56cfcae0a76e23b670f40fbd3fbd3488d0d48ae8dd3f91a13a8d2a"
+      }
+    },
+    {
+      "command": "sdk-crdt13",
+      "before": {
+        "bytes": 1,
+        "context": 1,
+        "encoding/hex": 1,
+        "encoding/json": 1,
+        "errors": 1,
+        "fmt": 1,
+        "github.com/anyproto/any-store/v2": 1,
+        "github.com/anyproto/any-store/v2/anyenc": 1,
+        "github.com/anyproto/any-store/v2/query": 1,
+        "github.com/anyproto/any-sync-sdk/internal/schema": 1,
+        "github.com/anyproto/lexid": 1,
+        "slices": 1,
+        "sort": 1,
+        "strconv": 1,
+        "strings": 1,
+        "time": 1
+      },
+      "after": {
+        "bytes": 1,
+        "context": 1,
+        "encoding/hex": 1,
+        "encoding/json": 1,
+        "errors": 1,
+        "fmt": 1,
+        "github.com/anyproto/any-store/v2": 1,
+        "github.com/anyproto/any-store/v2/anyenc": 1,
+        "github.com/anyproto/any-store/v2/query": 1,
+        "github.com/anyproto/any-sync-sdk/internal/schema": 1,
+        "github.com/anyproto/lexid": 1,
+        "slices": 1,
+        "sort": 1,
+        "strconv": 1,
+        "strings": 1,
+        "time": 1
+      },
+      "metadataSHA": "e32609e97385e5805e3a4914373541836b504c1251c1e107d92c2ee51220c65e",
+      "unchanged": true,
+      "origin": {
+        "origin": "retainedLog",
+        "originalLog": {
+          "gitBlob": "95334335d34d33dfc136b9119e542b15f2ca90e4",
+          "bytes": 110238,
+          "sha256": "ddef21ec43d541f7c922bfc807e307ce29add40252a79d02a976ec1c6b9954cd"
+        },
+        "recordIndex": 5,
+        "canonicalDescriptionSHA256": "e32609e97385e5805e3a4914373541836b504c1251c1e107d92c2ee51220c65e",
+        "originalRecordSHA256": "557cc5fee9f0a4b0cd463acbdd38e96c7cc12e891b49d478a525652029f4dd3e"
+      }
+    },
+    {
+      "command": "any-editor6",
+      "before": {
+        "context": 1,
+        "errors": 1,
+        "github.com/anyproto/any-store/v2/anyenc": 1,
+        "github.com/anyproto/any-sync-sdk/handler": 1,
+        "github.com/anyproto/any/internal/index": 1,
+        "strings": 1
+      },
+      "after": {
+        "context": 1,
+        "errors": 1,
+        "github.com/anyproto/any-store/v2/anyenc": 1,
+        "github.com/anyproto/any-sync-sdk/handler": 1,
+        "github.com/anyproto/any/internal/index": 1,
+        "strings": 1
+      },
+      "metadataSHA": "4ddd6665158823a8a7e607b3bbff21d55c217807d616a49ccfc991dc81e7709c",
+      "unchanged": true,
+      "origin": {
+        "origin": "anyLog",
+        "originalLog": {
+          "gitBlob": "af484fb1777e5a55bcb4ec1a8666e5f94f3c39a7",
+          "bytes": 4976395,
+          "sha256": "c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7"
+        },
+        "recordIndex": 443,
+        "canonicalDescriptionSHA256": "4ddd6665158823a8a7e607b3bbff21d55c217807d616a49ccfc991dc81e7709c",
+        "originalRecordSHA256": "bf83c3ecbe48400c49f48cb2c36b00b44611809b51f2af89f897b9e82bfb9950"
+      }
+    },
+    {
+      "command": "any-migrationnative3",
+      "before": {},
+      "after": {},
+      "metadataSHA": "8643d05eb0adc3d0fb287e7f5714e5d999f6314add2183a52e6c77c8bc992592",
+      "unchanged": true,
+      "origin": {
+        "origin": "anyLog",
+        "originalLog": {
+          "gitBlob": "af484fb1777e5a55bcb4ec1a8666e5f94f3c39a7",
+          "bytes": 4976395,
+          "sha256": "c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7"
+        },
+        "recordIndex": 934,
+        "canonicalDescriptionSHA256": "8643d05eb0adc3d0fb287e7f5714e5d999f6314add2183a52e6c77c8bc992592",
+        "originalRecordSHA256": "dc8c5bc9bdafb38187f8593e8cac3f36660702329c9775f90e0f27ba1333e70f"
+      }
+    }
+  ],
+  "deliberateHistoricalGNU": "The Cgo model-only successor still binds historical GNU5 consumer 668dd and the existing os/user helpers. It is not suitable for current GNU runtime; an explicit shared GNU successor and dependent binding will follow, requiring genuine successful originals.",
+  "noResourceAllowanceIncrease": true
+}

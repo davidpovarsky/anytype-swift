@@ -1,0 +1,18 @@
+--- a/Tools/MiniApps/run_current_mounted_acceptance.py
++++ b/Tools/MiniApps/run_current_mounted_acceptance.py
+@@ -656,2 +656,4 @@
+-        udid = str(uuid.UUID(raw(create_log, 4096).decode().strip())).upper()
+-        require(udid not in prior_devices and udid != PROTECTED_DEVICE, "Only a genuinely new owned simulator may run")
++        observed_udid = str(uuid.UUID(raw(create_log, 4096).decode().strip())).upper()
++        require(observed_udid not in prior_devices and observed_udid != PROTECTED_DEVICE,
++                "Only a genuinely new owned simulator may run")
++        udid = observed_udid
+--- a/Tools/MiniApps/current_mounted_inputs.ready-false.json
++++ b/Tools/MiniApps/current_mounted_inputs.ready-false.json
+@@ -70,3 +70,3 @@
+-      "gitBlob": "aec22e462b01cf81507dd2d04d51f52f68c2484a",
+-      "bytes": 56467,
+-      "sha256": "65ebc3856d57adb401a51b357c8ae55dc3eb01b1aed2269e3007144d6c0e2df5"
++      "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9",
++      "bytes": 56539,
++      "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6"

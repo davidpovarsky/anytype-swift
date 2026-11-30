@@ -19,7 +19,7 @@ let package = Package(
         .package(path: "../PinkhaKit"),
         .package(path: "../PinkhaTorahPresentation"),
         .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-                 revision: "414e0d3e95d53509381d233a23fcdd28ef24167a"),
+                 revision: "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"),
         .package(path: "../PinkhaAnyHanlin"),
         .package(path: "../../Dependencies/Hanlin/Packages/HanlinAgentSDK"),
         .package(path: "../../Dependencies/Hanlin/Packages/HanlinPlatform")

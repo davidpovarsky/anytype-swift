@@ -1,0 +1,140 @@
+{
+  "schema": "pinkha-mounted-simulator-cleanup-ownership-inverse-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "scope": "Separate additive successor to the frozen mounted packet; no tree, commit, ref, activation or host execution.",
+  "originalPacket": {
+    "handoffGit": "155b1445a9dbe0fcd6bd295a017562a2764e480f",
+    "indexGit": "d6019c6c9870bcae7b83e67a165ec197711d65b3",
+    "provenanceGit": "2827dbe46e971b0dc95ad480cd7b7f4ca553f866",
+    "proofGit": "fff65d4e69d6b7f92ec7d205e129b0e2fc2d683d"
+  },
+  "files": [
+    {
+      "path": "Tools/MiniApps/run_current_mounted_acceptance.py",
+      "before": {
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+        "gitMode": "100644",
+        "gitBlob": "aec22e462b01cf81507dd2d04d51f52f68c2484a",
+        "bytes": 56467,
+        "sha256": "65ebc3856d57adb401a51b357c8ae55dc3eb01b1aed2269e3007144d6c0e2df5"
+      },
+      "after": {
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+        "gitMode": "100644",
+        "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9",
+        "bytes": 56539,
+        "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6"
+      },
+      "operations": [
+        {
+          "operation": 1,
+          "byteOffset": 38423,
+          "before": "        udid = str(uuid.UUID(raw(create_log, 4096).decode().strip())).upper()\n        require(udid not in prior_devices and udid != PROTECTED_DEVICE, \"Only a genuinely new owned simulator may run\")\n",
+          "after": "        observed_udid = str(uuid.UUID(raw(create_log, 4096).decode().strip())).upper()\n        require(observed_udid not in prior_devices and observed_udid != PROTECTED_DEVICE,\n                \"Only a genuinely new owned simulator may run\")\n        udid = observed_udid\n",
+          "beforeBytes": 198,
+          "afterBytes": 270,
+          "beforeSHA256": "71fa08434462f60f4e1e0a0de5eeea15bdf26900ab7e7c9cda297e1bbbdac05b",
+          "afterSHA256": "1b2ac160d24c3a880d80dc9acfde2da9e6d3fdd975e22186c4843e70a7927e94",
+          "kind": "REPLACE_EXACT_UTF8_BYTE_SPAN"
+        }
+      ],
+      "forwardWholeBytesAndHashVerified": true,
+      "reverseWholeBytesAndHashVerified": true,
+      "unmodifiedPrefix": {
+        "bytes": 38423,
+        "sha256": "71d5de2680e05405783405aaed9ad4fd969a5b1cf9ed92de0cc62c842e40fb8f"
+      },
+      "unmodifiedSuffix": {
+        "bytes": 17846,
+        "sha256": "a989f4f8ec6f1123a548959d013fa5c7bf6025986a0d9391fc0318b58660eb15"
+      }
+    },
+    {
+      "path": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+      "before": {
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+        "gitMode": "100644",
+        "gitBlob": "323611af107e9031870e07dc8a7c92282fe95b0d",
+        "bytes": 14176,
+        "sha256": "963a5f27a1f199db275c64a7c1581b2e7f8ad4dffc9c8417f96be578fd64edd7"
+      },
+      "after": {
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+        "gitMode": "100644",
+        "gitBlob": "2a8e7b83ac60dcc5ba5862be0bfd3fa2888cba41",
+        "bytes": 14176,
+        "sha256": "5d4ff64211b16952b2f727458121966df4a3fbf94393becb73c6ad0388e8614a"
+      },
+      "operations": [
+        {
+          "operation": 1,
+          "byteOffset": 2006,
+          "before": "      \"gitBlob\": \"aec22e462b01cf81507dd2d04d51f52f68c2484a\",\n      \"bytes\": 56467,\n      \"sha256\": \"65ebc3856d57adb401a51b357c8ae55dc3eb01b1aed2269e3007144d6c0e2df5\"\n",
+          "after": "      \"gitBlob\": \"ce0971472c24c526eb2bc3a0920c5045c09827b9\",\n      \"bytes\": 56539,\n      \"sha256\": \"adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6\"\n",
+          "beforeBytes": 166,
+          "afterBytes": 166,
+          "beforeSHA256": "9929bbf583551f1bc209b33dc8b759b70e79bc7fe504b1e7c732d8b61a721006",
+          "afterSHA256": "3a082a87d597986433caa16b19ca161c665531f44303862d55fdbc7193e7cd1e",
+          "kind": "REPLACE_EXACT_UTF8_BYTE_SPAN"
+        }
+      ],
+      "forwardWholeBytesAndHashVerified": true,
+      "reverseWholeBytesAndHashVerified": true,
+      "unmodifiedPrefix": {
+        "bytes": 2006,
+        "sha256": "2e43e579f89ca8510696a49da3ef9fa02a3eba3fc7a2f668413ac85113f21bbf"
+      },
+      "unmodifiedSuffix": {
+        "bytes": 12004,
+        "sha256": "2ec3d20b8342dafe9ab09c94e81ba0aca03989c8a1cce9ffade1b4f310a8d035"
+      }
+    }
+  ],
+  "totalFiles": 2,
+  "totalLiteralOperations": 2,
+  "typedContractDifferences": [
+    {
+      "path": [
+        "controls",
+        "runner",
+        "gitBlob"
+      ],
+      "before": "aec22e462b01cf81507dd2d04d51f52f68c2484a",
+      "after": "ce0971472c24c526eb2bc3a0920c5045c09827b9"
+    },
+    {
+      "path": [
+        "controls",
+        "runner",
+        "bytes"
+      ],
+      "before": 56467,
+      "after": 56539
+    },
+    {
+      "path": [
+        "controls",
+        "runner",
+        "sha256"
+      ],
+      "before": "65ebc3856d57adb401a51b357c8ae55dc3eb01b1aed2269e3007144d6c0e2df5",
+      "after": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6"
+    }
+  ],
+  "unchanged": {
+    "ready": false,
+    "admissionGit": "a3a9aabee316e9960b5fa45e1e75ddc623404b6a",
+    "resourcePolicy": true,
+    "methodSelectors": true,
+    "productBindings": true,
+    "allOtherContractValuesAndFormatting": true
+  },
+  "candidatePythonAST": "NOT_RUN",
+  "candidateImports": 0,
+  "testsRun": 0,
+  "runtimeInvocations": 0
+}

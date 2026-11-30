@@ -1,0 +1,416 @@
+{
+  "schema": "pinkha-mounted-ownership-successor-source-proof-v1",
+  "status": "WHOLE_SOURCE_AND_INVERSES_PASS_NO_EXECUTION",
+  "repository": "davidpovarsky/anytype-swift",
+  "originalPacketMechanics": [
+    {
+      "path": "Tools/MiniApps/current_mounted_admission.py",
+      "operation": "ADD",
+      "wholePrimaryMatch": true,
+      "before": null,
+      "afterGitBlob": "a3a9aabee316e9960b5fa45e1e75ddc623404b6a",
+      "inverse": "REMOVE_THIS_ADDITION_ONLY"
+    },
+    {
+      "path": "Tools/MiniApps/run_current_mounted_acceptance.py",
+      "operation": "ADD",
+      "wholePrimaryMatch": true,
+      "before": null,
+      "afterGitBlob": "aec22e462b01cf81507dd2d04d51f52f68c2484a",
+      "inverse": "REMOVE_THIS_ADDITION_ONLY"
+    },
+    {
+      "path": "Tools/MiniApps/current_mounted_admission.py",
+      "draftSplices": 4,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "Tools/MiniApps/run_current_mounted_acceptance.py",
+      "draftSplices": 4,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "successorInverse": {
+    "repository": "davidpovarsky/anytype-swift",
+    "repositoryPath": "docs/pinkha-wave3/20261130-current-mounted-ownership-successor/full-source-inverse.json",
+    "gitMode": "100644",
+    "gitBlob": "606336eb809efbf8c5b61b5a4186070f5ce369af",
+    "bytes": 5688,
+    "sha256": "20a7ff2adc53bf64e014917d093598ff5a3ca5cba4343abbaa3dda8b565d2a68"
+  },
+  "wholePrimarySources": [
+    {
+      "before": {
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+        "gitMode": "100644",
+        "gitBlob": "aec22e462b01cf81507dd2d04d51f52f68c2484a",
+        "bytes": 56467,
+        "sha256": "65ebc3856d57adb401a51b357c8ae55dc3eb01b1aed2269e3007144d6c0e2df5"
+      },
+      "after": {
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+        "gitMode": "100644",
+        "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9",
+        "bytes": 56539,
+        "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6",
+        "wholePrimaryReadback": true
+      }
+    },
+    {
+      "before": {
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+        "gitMode": "100644",
+        "gitBlob": "323611af107e9031870e07dc8a7c92282fe95b0d",
+        "bytes": 14176,
+        "sha256": "963a5f27a1f199db275c64a7c1581b2e7f8ad4dffc9c8417f96be578fd64edd7"
+      },
+      "after": {
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+        "gitMode": "100644",
+        "gitBlob": "2a8e7b83ac60dcc5ba5862be0bfd3fa2888cba41",
+        "bytes": 14176,
+        "sha256": "5d4ff64211b16952b2f727458121966df4a3fbf94393becb73c6ad0388e8614a",
+        "wholePrimaryReadback": true
+      }
+    }
+  ],
+  "changedTopLevelDeclarations": [
+    "main"
+  ],
+  "unchangedTopLevelDeclarations": [
+    "require",
+    "raw",
+    "sha",
+    "write_bytes",
+    "write",
+    "load",
+    "lock_pair",
+    "unlock_pair",
+    "Budget",
+    "DiskGuard",
+    "Calls",
+    "OriginalHelperCommands",
+    "target_entry",
+    "set_at",
+    "bind_descriptor",
+    "owned_container",
+    "retain_report",
+    "qualify_mounted_report",
+    "qualify_any_report"
+  ],
+  "completeDeclarationJoins": [
+    {
+      "kind": "def",
+      "name": "require",
+      "unchanged": true,
+      "beforeBytes": 74,
+      "afterBytes": 74,
+      "beforeSHA256": "2a48c44827ccb1bd775819b44e122ab375d6cd66bce6e8a279000e906ac0792c",
+      "afterSHA256": "2a48c44827ccb1bd775819b44e122ab375d6cd66bce6e8a279000e906ac0792c"
+    },
+    {
+      "kind": "def",
+      "name": "raw",
+      "unchanged": true,
+      "beforeBytes": 962,
+      "afterBytes": 962,
+      "beforeSHA256": "16ad28d1dd6a4a7b4d20b72f11d157a4700abadfb890977392f4d0abc5342c21",
+      "afterSHA256": "16ad28d1dd6a4a7b4d20b72f11d157a4700abadfb890977392f4d0abc5342c21"
+    },
+    {
+      "kind": "def",
+      "name": "sha",
+      "unchanged": true,
+      "beforeBytes": 60,
+      "afterBytes": 60,
+      "beforeSHA256": "62ec5d555c55f75044d8903e6cbafe3f181a87304d3b26eb63e8abe9318134ab",
+      "afterSHA256": "62ec5d555c55f75044d8903e6cbafe3f181a87304d3b26eb63e8abe9318134ab"
+    },
+    {
+      "kind": "def",
+      "name": "write_bytes",
+      "unchanged": true,
+      "beforeBytes": 333,
+      "afterBytes": 333,
+      "beforeSHA256": "3cd9855bc067aca47102f39b16c00efacb43f396df2234f573abfc4bb0a90269",
+      "afterSHA256": "3cd9855bc067aca47102f39b16c00efacb43f396df2234f573abfc4bb0a90269"
+    },
+    {
+      "kind": "def",
+      "name": "write",
+      "unchanged": true,
+      "beforeBytes": 117,
+      "afterBytes": 117,
+      "beforeSHA256": "5d8bf99be15d69a5e35eada3a8cea3f4e7d00a2dde57a7682d7093c5ea11ca9a",
+      "afterSHA256": "5d8bf99be15d69a5e35eada3a8cea3f4e7d00a2dde57a7682d7093c5ea11ca9a"
+    },
+    {
+      "kind": "def",
+      "name": "load",
+      "unchanged": true,
+      "beforeBytes": 602,
+      "afterBytes": 602,
+      "beforeSHA256": "c4f183198f09c37c794a23a8b8a77516f85b4df8441996ff8618275982b034e0",
+      "afterSHA256": "c4f183198f09c37c794a23a8b8a77516f85b4df8441996ff8618275982b034e0"
+    },
+    {
+      "kind": "def",
+      "name": "lock_pair",
+      "unchanged": true,
+      "beforeBytes": 828,
+      "afterBytes": 828,
+      "beforeSHA256": "59f2ebd902bd5a95d395df75dd94054e125a8f624b17dbd3e631021aa1d3f26c",
+      "afterSHA256": "59f2ebd902bd5a95d395df75dd94054e125a8f624b17dbd3e631021aa1d3f26c"
+    },
+    {
+      "kind": "def",
+      "name": "unlock_pair",
+      "unchanged": true,
+      "beforeBytes": 1116,
+      "afterBytes": 1116,
+      "beforeSHA256": "c965e18cbca467a4041c3a64b1bc51579899a01df1976fe6cf62c4ee83e59ae1",
+      "afterSHA256": "c965e18cbca467a4041c3a64b1bc51579899a01df1976fe6cf62c4ee83e59ae1"
+    },
+    {
+      "kind": "class",
+      "name": "Budget",
+      "unchanged": true,
+      "beforeBytes": 2648,
+      "afterBytes": 2648,
+      "beforeSHA256": "e507d8387709c874c499401fb16de6d588009367818890f3b229832c2fa657a3",
+      "afterSHA256": "e507d8387709c874c499401fb16de6d588009367818890f3b229832c2fa657a3"
+    },
+    {
+      "kind": "class",
+      "name": "DiskGuard",
+      "unchanged": true,
+      "beforeBytes": 393,
+      "afterBytes": 393,
+      "beforeSHA256": "af7906f23c155c94eec663910d8a0da4f3075955f69fd7674366560fc20accaa",
+      "afterSHA256": "af7906f23c155c94eec663910d8a0da4f3075955f69fd7674366560fc20accaa"
+    },
+    {
+      "kind": "class",
+      "name": "Calls",
+      "unchanged": true,
+      "beforeBytes": 1115,
+      "afterBytes": 1115,
+      "beforeSHA256": "b08ac85698d68ab5b3f76be08e05cc08c6c6442a4438063b18fff55db49d0f80",
+      "afterSHA256": "b08ac85698d68ab5b3f76be08e05cc08c6c6442a4438063b18fff55db49d0f80"
+    },
+    {
+      "kind": "class",
+      "name": "OriginalHelperCommands",
+      "unchanged": true,
+      "beforeBytes": 1902,
+      "afterBytes": 1902,
+      "beforeSHA256": "166c711cd958f84d95d08e134e257741b00b56cfa91cff2bb8f29a2e47dad928",
+      "afterSHA256": "166c711cd958f84d95d08e134e257741b00b56cfa91cff2bb8f29a2e47dad928"
+    },
+    {
+      "kind": "def",
+      "name": "target_entry",
+      "unchanged": true,
+      "beforeBytes": 1322,
+      "afterBytes": 1322,
+      "beforeSHA256": "621f37ffdd59a1f61d0d666426c5ff735c41990cb7b41dc78fc21dd3f1bbc320",
+      "afterSHA256": "621f37ffdd59a1f61d0d666426c5ff735c41990cb7b41dc78fc21dd3f1bbc320"
+    },
+    {
+      "kind": "def",
+      "name": "set_at",
+      "unchanged": true,
+      "beforeBytes": 240,
+      "afterBytes": 240,
+      "beforeSHA256": "db9fc4c555f265883037b94a7240660cc4b56ade708e37854aac10aa0c87f3ed",
+      "afterSHA256": "db9fc4c555f265883037b94a7240660cc4b56ade708e37854aac10aa0c87f3ed"
+    },
+    {
+      "kind": "def",
+      "name": "bind_descriptor",
+      "unchanged": true,
+      "beforeBytes": 5377,
+      "afterBytes": 5377,
+      "beforeSHA256": "3437742a9418a05f8615d87536524867fe2a260ee6d767669debbd25ecc010c3",
+      "afterSHA256": "3437742a9418a05f8615d87536524867fe2a260ee6d767669debbd25ecc010c3"
+    },
+    {
+      "kind": "def",
+      "name": "owned_container",
+      "unchanged": true,
+      "beforeBytes": 438,
+      "afterBytes": 438,
+      "beforeSHA256": "3a71d88c7c9e0cd320fe9a356e87ad60f2a5e6fdf3d3ebed12d9cc89fc5841f9",
+      "afterSHA256": "3a71d88c7c9e0cd320fe9a356e87ad60f2a5e6fdf3d3ebed12d9cc89fc5841f9"
+    },
+    {
+      "kind": "def",
+      "name": "retain_report",
+      "unchanged": true,
+      "beforeBytes": 392,
+      "afterBytes": 392,
+      "beforeSHA256": "5bf333a718e70ec55b24007071ca7ad8df256e831ef568471136b08a51a2793d",
+      "afterSHA256": "5bf333a718e70ec55b24007071ca7ad8df256e831ef568471136b08a51a2793d"
+    },
+    {
+      "kind": "def",
+      "name": "qualify_mounted_report",
+      "unchanged": true,
+      "beforeBytes": 1829,
+      "afterBytes": 1829,
+      "beforeSHA256": "44e5d74c58fea734bc52809909ee3baefa92f7861337d18db5e640de5e6e356d",
+      "afterSHA256": "44e5d74c58fea734bc52809909ee3baefa92f7861337d18db5e640de5e6e356d"
+    },
+    {
+      "kind": "def",
+      "name": "qualify_any_report",
+      "unchanged": true,
+      "beforeBytes": 3008,
+      "afterBytes": 3008,
+      "beforeSHA256": "49a4d46cbef0e75389e6f596c87b7b1133e1fa8ee52e9e79039dc83bec6a5f49",
+      "afterSHA256": "49a4d46cbef0e75389e6f596c87b7b1133e1fa8ee52e9e79039dc83bec6a5f49"
+    },
+    {
+      "kind": "def",
+      "name": "main",
+      "unchanged": false,
+      "beforeBytes": 31588,
+      "afterBytes": 31660,
+      "beforeSHA256": "64a839d6a97ee131d94d26d3c2f8f33550eb9fd970cb1eabb34bb361a60bd29a",
+      "afterSHA256": "f7a79909145e92cc90a4332247379612851fc1e78fd23a765bdc6bd5871efe92"
+    }
+  ],
+  "caseAnalysis": {
+    "kind": "STATIC_CONTROL_FLOW_REASONING_NOT_EXECUTED_TESTS",
+    "cases": [
+      {
+        "case": "simctl create fails or the log cannot be read",
+        "newOwnedUUID": "None",
+        "cleanupShutdownEligible": false,
+        "reason": "The existing default None remains; no ownership assignment is reached."
+      },
+      {
+        "case": "Creation log is not a valid UUID",
+        "newOwnedUUID": "None",
+        "cleanupShutdownEligible": false,
+        "reason": "UUID parsing fails before the freshness guard and before ownership assignment."
+      },
+      {
+        "case": "Valid UUID already present in complete devices-before output",
+        "newOwnedUUID": "None",
+        "cleanupShutdownEligible": false,
+        "reason": "The unchanged freshness predicate raises before udid is assigned."
+      },
+      {
+        "case": "Valid UUID equals the protected device",
+        "newOwnedUUID": "None",
+        "cleanupShutdownEligible": false,
+        "reason": "The unchanged protected-device predicate raises before udid is assigned, even if absent from the prior list."
+      },
+      {
+        "case": "Valid UUID is fresh and not protected",
+        "newOwnedUUID": "observed_udid",
+        "cleanupShutdownEligible": true,
+        "reason": "Only the successful conjunction permits the owned udid assignment; unchanged boot/install/test and final shutdown use that owned variable."
+      }
+    ]
+  },
+  "creationEvidence": "The original Calls.run create-device command, original log/result, create_log read, exception capture, and final execution receipt remain byte-for-byte unchanged. Observation is separate from cleanup ownership.",
+  "cleanup": "The original finally condition remains calls is not None and udid is not None. The original shutdown, positive named Shutdown observation, retention-not-deletion and primary-failure handling remain exact.",
+  "contract": {
+    "ready": false,
+    "changedJSONPaths": [
+      "controls.runner.gitBlob",
+      "controls.runner.bytes",
+      "controls.runner.sha256"
+    ],
+    "allOtherValuesAndOriginalFormattingExact": true,
+    "maximumOwnedBytes": null,
+    "executionWindowGranted": false,
+    "appArtifactOrigin": null,
+    "companionArtifactOrigin": null
+  },
+  "resources": {
+    "groups": [
+      {
+        "scope": "toolchain",
+        "calls": 2,
+        "seconds": 120
+      },
+      {
+        "scope": "fixtureCheckout",
+        "calls": 2,
+        "seconds": 120
+      },
+      {
+        "scope": "clones",
+        "calls": 3,
+        "seconds": 540
+      },
+      {
+        "scope": "signatures",
+        "calls": 5,
+        "seconds": 600
+      },
+      {
+        "scope": "boundary80Binaries",
+        "calls": 160,
+        "seconds": 14400
+      },
+      {
+        "scope": "runtimeDevicesCreationBootInstall",
+        "calls": 7,
+        "seconds": 900
+      },
+      {
+        "scope": "sourceContainer",
+        "calls": 1,
+        "seconds": 30
+      },
+      {
+        "scope": "FileWorkshopStage",
+        "calls": 8,
+        "seconds": 690
+      },
+      {
+        "scope": "eightEnumerateTestsSummaryTreeAttachments",
+        "calls": 40,
+        "seconds": 11040
+      },
+      {
+        "scope": "shutdownAndObservation",
+        "calls": 2,
+        "seconds": 150
+      }
+    ],
+    "derivedWorstCaseDirectCalls": 230,
+    "sumDeclaredTimeoutSeconds": 28590,
+    "directCommandCeiling": 256,
+    "phaseSeconds": 30000,
+    "cleanupSeconds": 600,
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "actualOwnedAllocationBound": null,
+    "actualExecutionGrant": false
+  },
+  "oldAST": {
+    "status": "PRESERVED_AS_ORIGINAL_AEC22_SOURCE_ONLY",
+    "providerGit": "fc50ab1fc07cbe916f598eea6cda821b5061a3e0",
+    "controlGit": "2873da87055285844348c7e820f38c6ebb4aebc9",
+    "currentSuccessorCredit": false
+  },
+  "newAST": "NOT_RUN_ROOT_OWNS_ANY_LATER_PARSE",
+  "candidateImports": 0,
+  "testsRun": 0,
+  "hostCalls": 0,
+  "productDownloads": 0,
+  "runtimeInvocations": 0,
+  "treeCommitRefWrites": 0,
+  "productAcceptance": false
+}

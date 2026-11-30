@@ -1,0 +1,529 @@
+{
+  "schema": "pinkha-native56-current1742-three-reader-effective-contract-v1",
+  "status": "SOURCE_ONLY_REBIND_PENDING_INDEPENDENT_PEER_AND_ACTUAL_OWNER",
+  "current": {
+    "publicReader": {
+      "gitBlob": "68958fc92225f3a15a65c68042abbff8ae6c601e",
+      "bytes": 60503,
+      "sha256": "ceeadaccff68bcde7d6ceeab1808a21046ffb9f0c45948de2e2f211e19e54567"
+    },
+    "sourceCustody": {
+      "gitBlob": "7a0a3c5ca706cf485c16715a4169426786ece5fc",
+      "bytes": 31262,
+      "sha256": "360e9c014b237495f363851008a1b2ab14cd08ca6302280e2642b735d57f14a8"
+    },
+    "modelReader": {
+      "gitBlob": "bbfd6168f044d865e7150718ee08b86d91f118f2",
+      "bytes": 58639,
+      "sha256": "272a5a237ca99a22d3812f46b5dfdb51c7a00f02b5098d94934b776e1d458ca3"
+    },
+    "publicManifest": {
+      "gitBlob": "b55215fc297241f59584bda79b8faa07367fcaa8",
+      "bytes": 2232148,
+      "sha256": "88ebd14d75d25e17884f9a3c7ead3f05f2fcb73cf572b0e04e367f23591731b5"
+    }
+  },
+  "predecessors": {
+    "publicReader": {
+      "gitBlob": "4b7902261d7b703eaeb5698975e13f4abc6685c7",
+      "bytes": 60504,
+      "sha256": "93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338"
+    },
+    "sourceCustody": {
+      "gitBlob": "6ca04734d780958d64f83b3d2dcb0427a839405f",
+      "bytes": 31250,
+      "sha256": "7874bba253c50e6c9a11c38b880f42efa3c5f0e60b0ca36009cdc3d6a71a61af"
+    },
+    "modelReader": {
+      "gitBlob": "d0e1ae02c939ad5862be093ac6427f2f8cbd45aa",
+      "bytes": 57871,
+      "sha256": "1752307a84de8b21832da0bb1fe1b21c04a2bc60af1f36c81e463d925da0163f"
+    },
+    "resources": {
+      "gitBlob": "448c8e9c85a91b7527c7cfa01dd07ac5831524d1",
+      "bytes": 64566,
+      "sha256": "c5f4356d2427b662464f88d1cf97404dae451d09ec6ee040b25b07f314146edb"
+    },
+    "sequence": {
+      "gitBlob": "e3d18056e942b026ea8d8d7375a488617f980bc7",
+      "bytes": 33490,
+      "sha256": "b13f8fa4114ad79075a001d0ee2b92b82628f647597dfecb9d4c3fe5b5d29a6d"
+    },
+    "mountView": {
+      "gitBlob": "3fc57379e74400127a243f55227a1e3d042be5c5",
+      "bytes": 55860,
+      "sha256": "2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc"
+    },
+    "release": {
+      "gitBlob": "0bf7b2b14ee4a2816a08d79848511602793a328f",
+      "bytes": 29068,
+      "sha256": "c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855"
+    }
+  },
+  "proof": {
+    "gitBlob": "6316ee1a4b80c05045e07a618662287966406dc4",
+    "bytes": 107999,
+    "sha256": "47cd6869d555030b5a859d204b23a38e54bdf67296fe192676211531fbe3062c"
+  },
+  "scope": "Three narrowly derived source components plus a provenance-only public manifest. All functions remain exact in the public reader. Source custody changes one map-admission function's fixed count/diagnostic; model reader changes only the explicit context-specific model/audit checks, source-map diagnostic and aggregate model byte count.",
+  "originalContracts": "The original API contracts and all unchanged custody/cap rules remain authoritative. This contract overrides only their historical SDK827/ANY897/model-manifest provenance fields with the exact current fields below; CONTRACT_PIN in publicReader still identifies its original API assignment.",
+  "models": {
+    "manifest": {
+      "gitBlob": "212e0110490687a47401c2b389b49827e166eb3c",
+      "bytes": 43988,
+      "sha256": "f1a6f35179920c876c9112b8e14ab1ca6099beedeb72d9c041959411623cfca8"
+    },
+    "carrier": {
+      "gitBlob": "26f13e9f768921d273a53225ed134a8bf1b765fc",
+      "bytes": 3838,
+      "sha256": "9897945c19da4eef628b852a2cc4b9c3eb2afda4433f7270b0fb79f4f80ae138"
+    },
+    "partCount": 42,
+    "partsPerContext": {
+      "SDK": 17,
+      "ANY": 25
+    },
+    "modelBytes": 10774372,
+    "wholeModels": {
+      "SDK": {
+        "bytes": 4295395,
+        "sha256": "f58ec8f60581811a13b3be3d85e6040bfad5bdfb8628dfa1f6373d9810085d9a",
+        "computedGitBlob": "9d39182c66687a629baf228cfde286bf0add8127"
+      },
+      "ANY": {
+        "bytes": 6478977,
+        "sha256": "07f6137630a4e2f0187a7226c3dcecd5573ad63904fb5055398d1bd6d494117e",
+        "computedGitBlob": "48e106c99ed2c9d13a6ee8e4d04142e2277aa026"
+      }
+    },
+    "wholeRemoteModelBlobsCreated": false
+  },
+  "source": {
+    "map": {
+      "gitBlob": "6a105138f1d6167b06f8bc6fc726205a059dbd98",
+      "bytes": 398558,
+      "sha256": "42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16"
+    },
+    "sdkMap": {
+      "gitBlob": "c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95",
+      "bytes": 166640,
+      "sha256": "9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f"
+    },
+    "files": 1742,
+    "bytes": 18652385,
+    "roots": {
+      "ANY": {
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate",
+        "owner": [
+          "2049",
+          "2911388",
+          "16832",
+          "0",
+          "0"
+        ],
+        "files": 904,
+        "bytes": 10844293,
+        "emptySDKMountpointOwner": [
+          "2049",
+          "2913925",
+          "16832",
+          "0",
+          "0"
+        ]
+      },
+      "SDK": {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate",
+        "owner": [
+          "2049",
+          "2911391",
+          "16832",
+          "0",
+          "0"
+        ],
+        "files": 838,
+        "bytes": 7808092
+      }
+    },
+    "privateStageAndRuntimeRootsUnchanged": true,
+    "originalMapModesRetained": true,
+    "physicalStageModes": {
+      "file": 384,
+      "directory": 448
+    },
+    "historicalMetadataFieldCount": 10,
+    "noHistoricalFull11Claim": true
+  },
+  "metadataAuthorities": {
+    "derivedComposition": {
+      "gitBlob": "6ea1e2cf905b74d073972fe012d430d451fa95c1",
+      "bytes": 148221,
+      "sha256": "a38f7afe701dd477f71da9f1a4f2a4f469bbac6e9a025c2ab4a838c57355de76"
+    },
+    "derivedCompositionMeaning": "An acyclic composition of original metadata descriptions, not a process receipt or current byte/GNU/runtime admission.",
+    "originalSDK": {
+      "gitBlob": "8b8b590421f7d7d4b91985e595aee6eb53152fb7",
+      "bytes": 15376,
+      "sha256": "a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b"
+    },
+    "originalANY": {
+      "gitBlob": "63263773c726e86b39597475334423edd329a04a",
+      "bytes": 21600,
+      "sha256": "6d83a5daec427f5e6f851b0a46b7a07f8dd691fbf5853a0d8264f52545397ca3"
+    },
+    "originalSourceAudits": {
+      "SDK": {
+        "gitBlob": "694321dadb644154d3998573b4cbdb1bf6de71d5",
+        "bytes": 739697,
+        "sha256": "b5e951e341fd6891988492d05ad831294c39420522100345500fb9e76b7123d8"
+      },
+      "ANY": {
+        "gitBlob": "ee982cc561bb9b2c9032e717521c29970563a602",
+        "bytes": 1618725,
+        "sha256": "9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e"
+      }
+    },
+    "jobs": {
+      "SDK": "job_c51bc4e2238a",
+      "ANY": "job_14231d286207"
+    },
+    "modelConstructionQualificationField": {
+      "pin": {
+        "gitBlob": "ebd87242d9bc0a6dc5b5bef309ef12e48409a16d",
+        "bytes": 21733,
+        "sha256": "4256e7cdf59729fbb03913f0360f72908897bba1c21569d7d146190f2a850e20"
+      },
+      "meaning": "Whole model creation/recovery/readback/publication receipt from E, with the separate independent Root source/data peers retained. It is not relabeled as an original job or a new Root runtime qualification."
+    },
+    "rootSourceDataPeers": {
+      "sdkComposition": {
+        "gitBlob": "0c8de81e46cf4f845a6d1a98bf9d8861c6d031a7",
+        "bytes": 4309,
+        "sha256": "cd140b458ca608d9e97c72a9c7470ca431c95bc4216a39589056b710bd0f08e7"
+      },
+      "base": {
+        "gitBlob": "29c75361d6f000bd8c80bd0f77e77be01532bd9f",
+        "bytes": 6597,
+        "sha256": "c265ddd542de4777a12936c25fbd3342739d28ddc870392843c6cda3856ec96c"
+      },
+      "finalizer": {
+        "gitBlob": "96a100456ea03d32c649eed73cfb81a80f03fabc",
+        "bytes": 4540,
+        "sha256": "4fbb375576aa65aa2669636bf81dea2fbb798690629e2086d684e3dd2f26cce8"
+      }
+    },
+    "unsafeOriginalNanoseconds": "Original primary/audit raw bodies remain exact. Only safe first-five owner fields are extracted for binding; no parse/stringify rewrite or invented source st_blocks field is made."
+  },
+  "publicInputs": {
+    "fixedFiles": 4691,
+    "directExternalPaths": 4554,
+    "effectiveGoModPaths": 124,
+    "knownAncestorOwners": 276,
+    "oldAndCurrentRowBodiesExact": true,
+    "completeDirectUnion": 5130,
+    "projectDirectPathsExcluded": 576,
+    "roots": [
+      "/",
+      "/mnt/development/toolchains/go1.27.4/go",
+      "/root/go/pkg/mod"
+    ],
+    "cumulativePayloadBytes": 536870912,
+    "maxGuards": 2000000,
+    "maxOwnedDescriptors": 8,
+    "perOrdinaryFileBytes": 8388608,
+    "perToolBytes": 134217728,
+    "readChunk": 131072,
+    "eofRule": "The separately charged one-byte EOF probe is unchanged; accepted payload is limited by the declared file size and original class cap.",
+    "threeRequiredMetadataPassForecast": 1835982,
+    "forecastLimit": "This unchanged metadata-only forecast excludes constructor/payload/caller work. No fourth implicit full traversal, new per-action budget or runtime-fit conclusion is granted.",
+    "initialProofRowsOwned": true,
+    "oldPublicRuntimeQualificationsRemainHistorical": true
+  },
+  "modelsAPI": {
+    "unchanged": [
+      "load_native56_models(preparation_fd, actual_preparation_identity, deadline, resource_guard)",
+      "Native56ModelSet.qualified_model_packages",
+      "Native56ModelSet.qualified_command_packages",
+      "Native56ModelSet.command_view",
+      "Native56ModelSet.metadata_model",
+      "Native56ModelSet.runtime_source_path",
+      "Native56ModelSet.physical_read_receipt",
+      "Native56ModelSet.check_binding"
+    ],
+    "currentContextJobsAuditsAndRootQualificationsMandatory": true,
+    "oneManifestPlus42WholeParts": true,
+    "immutableMetadataDescriptionsOnly": true
+  },
+  "selection": {
+    "parents": 24,
+    "children": 32,
+    "events": 56,
+    "commandViews": {
+      "sdk-object34": {
+        "moduleContext": "SDK",
+        "target": "github.com/anyproto/any-sync-sdk/internal/object",
+        "packages": 590,
+        "directFiles": 3203,
+        "ignoredFiles": 2512,
+        "selectedParents": 15,
+        "selectedChildren": 19,
+        "selectedEvents": 34,
+        "metadataDependencyEdges": 55721,
+        "packageIdentitySHA256": "acda2f3045c5ec22ce808b96b9c320a02d07f513cd90a277e58d1f0676512d8d"
+      },
+      "sdk-crdt13": {
+        "moduleContext": "SDK",
+        "target": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "packages": 275,
+        "directFiles": 1772,
+        "ignoredFiles": 1803,
+        "selectedParents": 5,
+        "selectedChildren": 8,
+        "selectedEvents": 13,
+        "metadataDependencyEdges": 17624,
+        "packageIdentitySHA256": "dc3d13264f2440782230b5aed31acf6ae3e7d06e1086d51d145b0f6c8af84db6"
+      },
+      "any-editor6": {
+        "moduleContext": "ANY",
+        "target": "github.com/anyproto/any/internal/editor",
+        "packages": 444,
+        "directFiles": 2483,
+        "ignoredFiles": 2381,
+        "selectedParents": 1,
+        "selectedChildren": 5,
+        "selectedEvents": 6,
+        "metadataDependencyEdges": 35919,
+        "packageIdentitySHA256": "360effb2d4747747788de3275a4da0ef4e22170b52c7e29e171a914bb69cc6af"
+      },
+      "any-migrationnative3": {
+        "moduleContext": "ANY",
+        "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+        "packages": 934,
+        "directFiles": 5014,
+        "ignoredFiles": 2817,
+        "selectedParents": 3,
+        "selectedChildren": 0,
+        "selectedEvents": 3,
+        "metadataDependencyEdges": 125943,
+        "packageIdentitySHA256": "72bce329130e6efd01a4b53647d1843183b0009731797b96001b8d4e740474d9"
+      }
+    },
+    "wholeSelectorsUnchanged": true,
+    "currentNativeEventsRun": 0
+  },
+  "unchangedMount": {
+    "source": {
+      "gitBlob": "3fc57379e74400127a243f55227a1e3d042be5c5",
+      "bytes": 55860,
+      "sha256": "2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc"
+    },
+    "reason": "All actual path constants are runtime/preparation/output/cache/GOROOT/module roots, unchanged by the selected current source counts. No source literal, mount policy, syscall or topology delta is introduced."
+  },
+  "resources": {
+    "native56": {
+      "policySources": {
+        "resource": {
+          "gitBlob": "448c8e9c85a91b7527c7cfa01dd07ac5831524d1",
+          "bytes": 64566,
+          "sha256": "c5f4356d2427b662464f88d1cf97404dae451d09ec6ee040b25b07f314146edb"
+        },
+        "sequence": {
+          "gitBlob": "e3d18056e942b026ea8d8d7375a488617f980bc7",
+          "bytes": 33490,
+          "sha256": "b13f8fa4114ad79075a001d0ee2b92b82628f647597dfecb9d4c3fe5b5d29a6d"
+        }
+      },
+      "root": {
+        "live": 2147483648,
+        "admissionReserve": 33554432,
+        "initial": 2181038080,
+        "comparison": ">="
+      },
+      "development": {
+        "live": 536870912,
+        "initialOutputReservation": 671088640,
+        "initialCacheGrowthReservation": 536870912,
+        "initial": 1744830464,
+        "comparison": ">="
+      },
+      "memory": {
+        "initialAvailable": 3221225472,
+        "comparison": ">=",
+        "goMemoryLimit": "1GiB",
+        "goWorkers": 2
+      },
+      "incrementalCaps": {
+        "ownedOutputAllocated": 671088640,
+        "observedSharedCacheGrowth": 536870912,
+        "originalLogs": 16777216,
+        "receipts": 8388608
+      },
+      "lifetime": {
+        "mainSeconds": 900,
+        "finalSeconds": 90,
+        "outerSeconds": 1050,
+        "oneCommandSeconds": 450
+      },
+      "sourceStage": {
+        "files": 1742,
+        "logicalBytes": 18652385,
+        "directoriesIncludingRoot": 132,
+        "maximumOneFileBytes": 697272,
+        "sourceBytesAndDirectoryAllocationChargedInsideOutput": true,
+        "noNewCap": true
+      },
+      "osuserLane": {
+        "actions": 7,
+        "ownerWrites": 28,
+        "combinedLogOneActionBytes": 131072,
+        "smallReceiptBytes": 32768,
+        "qualificationBytes": 1048576,
+        "allAllocationChargedToSameOutputCap": true
+      },
+      "gates": "Full current inputs/GNU success/native117+Swift23/cache Root release/private noatime namespace/source stage/final process and descriptor closure remain mandatory. No child launches during STAGING."
+    },
+    "journal68": {
+      "policySources": {
+        "parent": {
+          "gitBlob": "02bf599b07f548571622efa370f820f4f3d155ed",
+          "bytes": 75033,
+          "sha256": "13f892796ae9f385405d933e7d61b275c094ce3070015a40024ce66f2a5f6bf2"
+        },
+        "contract": {
+          "gitBlob": "a1e4abe82d9e7a2ca7305606969d28cece82afbb",
+          "bytes": 33334,
+          "sha256": "38fac3174a00a742f0298234d03e2807a7084f5b7bf5c0ee5081ec8e4551c822"
+        }
+      },
+      "attribution": "Exact original policy body whole fetched and constants/admission/effect conditions inspected here; C reports current custody/838 successors preserve these numbers. Journal implementation, model and runtime ownership remain C's.",
+      "root": {
+        "initialAndLive": 1073741824,
+        "comparison": ">="
+      },
+      "development": {
+        "initial": 654311424,
+        "live": 536870912,
+        "comparison": ">="
+      },
+      "tmpfs": {
+        "initialAvailable": 402653184,
+        "liveAvailable": 134217728,
+        "allocatedCap": 268435456,
+        "initialFreeInodes": 24096,
+        "liveFreeInodes": 4096
+      },
+      "memory": {
+        "initialAvailable": 1409286144,
+        "liveAvailable": 402653184,
+        "groupRSSCap": 536870912,
+        "parentRSSCap": 134217728,
+        "combinedCap": 1006632960,
+        "accountingAllowance": 67108864,
+        "parentAddressSpaceCap": 268435456,
+        "childAddressSpaceCap": 4294967296
+      },
+      "incrementalCaps": {
+        "sourceAllocated": 33554432,
+        "physicalFixtureAllocated": 67108864,
+        "evidenceAllocated": 16777216,
+        "finalReserve": 1048576,
+        "originalLog": 8388608
+      },
+      "eachEvidenceEffect": "Prospective 4KiB-rounded allocation plus 65,536-byte namespace allowance and applicable 1MiB final reserve must fit the same evidence cap and DEV live floor; ROOT live remains checked.",
+      "lifetime": {
+        "workSeconds": 600,
+        "finalSeconds": 60,
+        "absoluteSeconds": 660,
+        "oneF9WallSeconds": 480,
+        "outerSeconds": 720
+      },
+      "noNative56CapTransfer": true
+    },
+    "native117": {
+      "policySource": {
+        "gitBlob": "e08629dae72da48b189d1572708ee03227af1587",
+        "bytes": 199348,
+        "sha256": "4744b8f607794b414a10b6f77475fc8ac7b9dddd07ba197a5cc8cf9689c5bad2"
+      },
+      "root": {
+        "initial": 2281701376,
+        "comparison": ">",
+        "live": 2147483648
+      },
+      "development": {
+        "initial": 1577058304,
+        "comparison": ">",
+        "live": 536870912
+      },
+      "memoryInitial": 3221225472,
+      "incrementalCaps": {
+        "build": 838860800,
+        "evidence": 134217728,
+        "cacheGrowth": 67108864,
+        "measuredComparison": "strictly below caps; existing >= refusal unchanged"
+      },
+      "mainSeconds": 2400,
+      "finalSeconds": 90,
+      "separateAcceptedEventAndReleaseRequirement": true
+    },
+    "swift23": {
+      "policySource": {
+        "gitBlob": "253bbb53b3f9207097919d8d15dc326f906a44f0",
+        "bytes": 133081,
+        "sha256": "a1391ece2d1dbecbdc09f98a9dd4517a15edb074a3150aff6f1cfce5f12644d9"
+      },
+      "root": {
+        "initial": 2281701376,
+        "comparison": ">",
+        "live": 2147483648
+      },
+      "development": {
+        "initial": 1006632960,
+        "comparison": ">",
+        "live": 536870912
+      },
+      "incrementalCaps": {
+        "build": 402653184,
+        "evidence": 67108864
+      },
+      "commandSeconds": 900,
+      "mainSeconds": 1200,
+      "finalSeconds": 90,
+      "independentInitialMemoryNumberEstablishedByThisRead": false,
+      "separateAcceptedEventAndReleaseRequirement": true
+    },
+    "lastRootReportedObservation": {
+      "rootBytes": 1631174656,
+      "developmentBytes": 656195584,
+      "MemAvailableBytes": 3325394944,
+      "source": "Root's last GNU-install observation supplied in coordination, not a new E measurement.",
+      "currentAdmissionGranted": false,
+      "arithmeticOnly": {
+        "native56RootShortfall": 549863424,
+        "native56DevelopmentShortfall": 1088634880,
+        "native56MemoryHeadroom": 104169472,
+        "journalDevelopmentInitialHeadroom": 1884160,
+        "journalTmpfsStatus": "UNOBSERVED; no Journal admission or fit conclusion"
+      }
+    },
+    "noFloorsCapsComparatorsOrLifetimesChanged": true
+  },
+  "pending": [
+    "Independent review of this exact data/predicate delta.",
+    "Current sequence, Cgo dependency and aggregate control/data pin propagation.",
+    "Current reviewed GNU portable consumer and a genuine successful original current GNU result; the latest GNU7 runtime failed before all actions.",
+    "Actual exclusive preparation and entry/self/config binding, current binaries and all public/project input admission.",
+    "One exact private namespace instance and single mounted-root adoption, all descriptor owners closed.",
+    "Source stage, genuine os/user observations and current generated C/header/build audit.",
+    "Original Native117 and Swift23 accepted evidence plus explicit Root cache release; original capacity floors remain unchanged.",
+    "All 56 native runtime events and independent final original-job/evidence qualification."
+  ],
+  "noEffects": {
+    "host": false,
+    "pythonParse": false,
+    "pythonImport": false,
+    "pythonExecution": false,
+    "metadataReplay": false,
+    "testReplay": false,
+    "newGNUPair": false
+  }
+}

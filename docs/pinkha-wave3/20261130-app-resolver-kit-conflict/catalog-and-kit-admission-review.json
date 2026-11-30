@@ -1,0 +1,198 @@
+{
+  "schema": "pinkha-app-catalog-and-kit-source-admission-review-v1",
+  "status": "PASS_SOURCE_ONLY_NO_ADMISSION_CODE_CHANGE_REQUIRED",
+  "inputSources": [
+    {
+      "role": "currentAppReader",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "1cbb77ab87205d02aec4886d48cd1722c520e444",
+      "bytes": 81389,
+      "sha256": "db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d"
+    },
+    {
+      "role": "currentAppCaller",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+      "bytes": 82768,
+      "sha256": "b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c"
+    },
+    {
+      "role": "actualOriginalSwiftQualification",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "cb298aa4207ce8870184bc8b5ca7a7330c9c5abc",
+      "bytes": 1050054,
+      "sha256": "a37343e62b578cba1cdfc7278bc5980bf833de234e97235fc469f8b0a89dd410"
+    }
+  ],
+  "originalSwiftScope": {
+    "selectedSource": 716,
+    "selectionCounts": {
+      "GENUINE_ORIGINAL_GENERATOR": 697,
+      "PRESERVE_CURRENT_WHOLE_BYTES": 19
+    },
+    "protectedSource": 19,
+    "protectedPaths": [
+      "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaAuthorizedReadByteBridge.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaAuthorizedReadFixtureByteBridge.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverClient.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverIdentity.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverNative.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorApplyObservation.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorClient.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorDocument.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorJSON.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorNative.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorProtobuf.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorPublication.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorWire.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaLoadedAccountSourceNative.swift",
+      "Modules/ProtobufMessages/Sources/PinkhaNativeReadLifetime.swift",
+      "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.TorahOperations.swift",
+      "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.swift",
+      "Modules/ProtobufMessages/Sources/Protocol/pinkha_torah_cutover.pb.swift"
+    ],
+    "actualTypecheckRun": "46325261019",
+    "originalGenerationRun": "46315551150",
+    "originalQualificationStatus": "PASS_GENUINE_SPLIT_ORIGIN_TYPECHECK_COMPLETE_SELECTED_SOURCE_NOT_ADOPTED",
+    "allOriginalRowsRemainExact": true
+  },
+  "proposedSources": [
+    {
+      "path": "Modules/ProtobufMessages/Sources/Loc/Resources/LocalizableError.xcstrings",
+      "inSelected": false,
+      "inProtected": false,
+      "inGeneratedScope": false,
+      "suffixCapturedByCurrentSourceSnapshot": false,
+      "before": {
+        "gitBlob": "d4f933aa9b31819a4859413b71868d66722e3c99",
+        "bytes": 522639,
+        "origin": "Primary exact aa1d Resources directory entry"
+      },
+      "after": {
+        "gitBlob": "236ab8a1c1740ffc37583ea0c84d6d768c7626f1",
+        "bytes": 546208,
+        "sha256": "ff61a77dcb0bcb04503a2f87d342e302139ff46ad96b7b6761abaf6638db0f9e"
+      },
+      "requiredModuleTreeFollower": "Modules/ProtobufMessages",
+      "gateResult": "Not a generated/protected selection path. The complete new committed module tree must be bound in the request. Original source_state clean status still rejects tracked resource mutation during this build."
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Package.swift",
+      "inSelected": false,
+      "inProtected": false,
+      "inGeneratedScope": false,
+      "suffixCapturedByCurrentSourceSnapshot": true,
+      "before": {
+        "gitBlob": "904b9b0de990d5bfb05f1e5c026c7642b9916512",
+        "bytes": 2344,
+        "sha256": "246476b92bcde9fbd6725c87d40a896933211be9f4e88c02d8bd84ce30cc4659"
+      },
+      "after": {
+        "gitBlob": "3e986ee4a55d889992eb94dc087fdb26d1537787",
+        "bytes": 2344,
+        "sha256": "4092b25e24c927b26f0b364bb36e61b2e3cd137f73f9bb25f4e16c0aeacd38f6"
+      },
+      "requiredModuleTreeFollower": {
+        "path": "Modules/PinkhaAnyNative",
+        "before": "a29b97205a21d6c148d7def13e37ec2a49a5d856",
+        "after": "97dcd405b44646b4d4294f4167435d117dbbb657"
+      },
+      "gateResult": "Not a generated/protected selection path or literal source-contract hash. It is captured by the fresh current source snapshot and must remain exact after resolution/App/UI. Request binds its new module tree."
+    }
+  ],
+  "unchangedGeneratedLocalization": {
+    "before": {
+      "bytes": 297755,
+      "gitBlob": "0587a58f017550096dfeabded3075d8328ed7d44",
+      "mode": 420,
+      "originalMember": "pinkha-current-native-49d16088d173-46325261019-1/phases/swift-generation/before-current/Modules/ProtobufMessages/Sources/Loc/Generated/Error+Localization.swift",
+      "sha256": "61b4a212b98dfa8ab24707586ffa759d950539ddb07aa3ca486dd1bd7896e0cb"
+    },
+    "bytes": 308781,
+    "generationSelection": "GENUINE_ORIGINAL_GENERATOR",
+    "gitBlob": "177ba2bd54c69a8b56043a2ab033386127c6f496",
+    "mode": 420,
+    "originalMember": "pinkha-current-native-49d16088d173-46325261019-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Loc/Generated/Error+Localization.swift",
+    "originalProducerReference": {
+      "bytes": 308781,
+      "path": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Loc/Generated/Error+Localization.swift",
+      "sha256": "4b05408b59c054e24207e286b33acfd091d4c92ab41620d1fb292dec4822e459"
+    },
+    "sha256": "4b05408b59c054e24207e286b33acfd091d4c92ab41620d1fb292dec4822e459"
+  },
+  "predicateTrace": [
+    {
+      "function": "current_inputs.verify_generated_checkout",
+      "lines": [
+        717,
+        818
+      ],
+      "finding": "Reads and compares only the original716 selected paths and19 protected paths against the current checkout; preserves whole712 historical beforeimages, original generator outputs/inverse and exact bridge follower. Neither changed path belongs to this set."
+    },
+    {
+      "function": "current_inputs.adopted_source_bytes",
+      "lines": [
+        693,
+        702
+      ],
+      "finding": "Only the exact separately approved bridge profile is followed. No catalog/Package admission exception is needed or added."
+    },
+    {
+      "function": "current_inputs.verify_swift_predecessor / admit_generated_swift",
+      "lines": [
+        821,
+        1301
+      ],
+      "finding": "Historical generation/typecheck input/source custody is read from the immutable original archives. The current live-checkout source comparisons occur through verify_generated_checkout and original native control/bridge identity; those bytes are unchanged by the two proposed changes."
+    },
+    {
+      "function": "build_current.verify_source_contract",
+      "lines": [
+        328,
+        362
+      ],
+      "finding": "Neither changed path has a hardcoded expected old SHA. Native manifest/modes, membership, original Main56 spec, helper, SDK source/importer, runtime helper/bridge, original App/UI callers, original seed and required tests remain exact."
+    },
+    {
+      "function": "build_current.verify_current_module_trees",
+      "lines": [
+        449,
+        469
+      ],
+      "finding": "Authenticates complete29 current module roots against the checked-in request. Root must bind the new ProtobufMessages tree and AnyNative97dcd405 tree."
+    },
+    {
+      "function": "build_current.source_state / finish_main56_resolution",
+      "lines": [
+        301,
+        325
+      ],
+      "finding": "Snapshot is taken from the actual newly dispatched clean commit, not from the old generation commit. Package.swift participates in the source-file digest map; xcstrings is outside that suffix map, but is bound in the full module Git tree and clean-status checks before/after. The sole allowed working-tree change remains the actual generated Package.resolved."
+    }
+  ],
+  "resultingDecision": {
+    "readerChangeRequired": false,
+    "callerHashFollowerRequired": false,
+    "resourceWaiverRequired": false,
+    "sourceGateRelaxed": false,
+    "originalArtifactsRewritten": false,
+    "originalQualificationRelabelled": false,
+    "requiredInputs": "Commit both reviewed afterimages, bind the two complete module trees in the actual request, and use the dispatched commit/GITHUB_SHA as usual.",
+    "sourceReviewOnly": true,
+    "resolverSuccessNotAsserted": true,
+    "fullAppBuildStillRequired": true
+  },
+  "execution": {
+    "hostCalls": 0,
+    "artifactDownloads": 0,
+    "compilerInvocations": 0,
+    "testsInvoked": 0,
+    "sourceMutations": 0,
+    "refMutations": 0
+  },
+  "limitations": [
+    "This review establishes that the exact proposed changes do not conflict with the current App source-admission predicates; it does not assert future resolver, App compilation, localization rendering or runtime acceptance.",
+    "Root's full51-key catalog inverse/content review is reused; this review did not duplicate that content audit."
+  ]
+}

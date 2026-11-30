@@ -1,0 +1,55 @@
+Command line invocation:
+    /Applications/Xcode_27.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project /Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj -scheme Anytype -clonedSourcePackagesDirPath /Users/runner/work/_temp/pinkha-current-native-46332579136-1/app-derived/SourcePackages
+
+Resolve Package Graph
+
+Fetching from https://github.com/davidpovarsky/TorahInspectorKit.git
+
+Fetching from https://github.com/kean/Pulse
+
+Fetching from https://github.com/apple/swift-log
+
+Fetching from https://github.com/apple/swift-async-algorithms
+
+Fetching from https://github.com/swiftlang/swift-markdown.git
+
+Fetching from https://github.com/davidpovarsky/hanlin-streaming-markdown
+
+Fetching from https://github.com/apple/swift-protobuf
+
+binary target 'Lib' could not be mapped to an artifact with expected name 'Lib'
+Resolved source packages:
+  Loc: (null)
+  PinkhaAnyIntegration: (null)
+  DeepLinks: (null)
+  AsyncTools: (null)
+  Services: (null)
+  StoredHashMacro: (null)
+  Assets: (null)
+  PinkhaSharing: (null)
+  LayoutKit: (null)
+  PinkhaTorahPresentation: (null)
+  PinkhaAnyHanlin: (null)
+  AnytypeCore: (null)
+  PinkhaAnyEngine: (null)
+  Logger: (null)
+  PinkhaHeartEngine: (null)
+  ProtobufMessages: (null)
+  NotificationsCore: (null)
+  PinkhaAnyUI: (null)
+  PinkhaAnyRuntime: (null)
+  SharedContentManager: (null)
+  PinkhaKit: (null)
+  PinkhaAnyHost: (null)
+  SecureService: (null)
+  AppTarget: (null)
+  PinkhaHeartNative: (null)
+  PinkhaAnyNative: (null)
+  PinkhaEngineHost: (null)
+  DesignKit: (null)
+
+2026-11-30 01:15:21.173 xcodebuild[7704:26096] Writing error result bundle to /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/ResultBundle_2026-30-11_01-15-0021.xcresult
+xcodebuild: error: Could not resolve package dependencies:
+  Failed to resolve dependencies torahinspectorkit is required using two different revision-based requirements (6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de and 414e0d3e95d53509381d233a23fcdd28ef24167a), which is not supported
+  binary target 'Lib' could not be mapped to an artifact with expected name 'Lib'
+

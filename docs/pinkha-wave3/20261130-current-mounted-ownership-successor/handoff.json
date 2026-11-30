@@ -1,0 +1,100 @@
+{
+  "schema": "pinkha-mounted-ownership-successor-handoff-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "status": "SOURCE_REVIEW_PASS_WITH_MINIMAL_OWNERSHIP_FIX_NO_ACTIVATION",
+  "authorAndReviewer": "/root/sdk_hanlin",
+  "originalMountedAuthor": "/root/miniapps_otzaria",
+  "originalFrozenPacket": {
+    "handoffGit": "155b1445a9dbe0fcd6bd295a017562a2764e480f",
+    "indexGit": "d6019c6c9870bcae7b83e67a165ec197711d65b3",
+    "originalRunner": "aec22e462b01cf81507dd2d04d51f52f68c2484a",
+    "originalContract": "323611af107e9031870e07dc8a7c92282fe95b0d",
+    "allOriginalBodiesAndASTEvidenceRetained": true
+  },
+  "index": {
+    "repository": "davidpovarsky/anytype-swift",
+    "repositoryPath": "docs/pinkha-wave3/20261130-current-mounted-ownership-successor/source-index.json",
+    "gitMode": "100644",
+    "gitBlob": "0f1594c37450a96128eb88daef758cac116589c8",
+    "bytes": 3161,
+    "sha256": "a695c03c5e091cb7a536f1903503d1bf4c95d805d2857b81d6fc45ed7b64d550",
+    "wholePrimaryReadback": true
+  },
+  "source": [
+    {
+      "role": "runner",
+      "repository": "davidpovarsky/anytype-swift",
+      "repositoryPath": "Tools/MiniApps/run_current_mounted_acceptance.py",
+      "gitMode": "100644",
+      "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9",
+      "bytes": 56539,
+      "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6",
+      "wholePrimaryReadback": true
+    },
+    {
+      "role": "contract",
+      "repository": "davidpovarsky/anytype-swift",
+      "repositoryPath": "Tools/MiniApps/current_mounted_inputs.ready-false.json",
+      "gitMode": "100644",
+      "gitBlob": "2a8e7b83ac60dcc5ba5862be0bfd3fa2888cba41",
+      "bytes": 14176,
+      "sha256": "5d4ff64211b16952b2f727458121966df4a3fbf94393becb73c6ad0388e8614a",
+      "wholePrimaryReadback": true
+    }
+  ],
+  "review": {
+    "role": "review",
+    "repository": "davidpovarsky/anytype-swift",
+    "repositoryPath": "docs/pinkha-wave3/20261130-current-mounted-ownership-successor/independent-review.json",
+    "gitMode": "100644",
+    "gitBlob": "010e193c92cf0401a3608be74e2f2b9bf3b7fe72",
+    "bytes": 13732,
+    "sha256": "4e219d6f01724ed2da427ebb5238c5131e3f077d5a573c859b13e1a2ed301851",
+    "wholePrimaryReadback": true
+  },
+  "fullSourceInverse": {
+    "role": "inverse",
+    "repository": "davidpovarsky/anytype-swift",
+    "repositoryPath": "docs/pinkha-wave3/20261130-current-mounted-ownership-successor/full-source-inverse.json",
+    "gitMode": "100644",
+    "gitBlob": "606336eb809efbf8c5b61b5a4186070f5ce369af",
+    "bytes": 5688,
+    "sha256": "20a7ff2adc53bf64e014917d093598ff5a3ca5cba4343abbaa3dda8b565d2a68",
+    "wholePrimaryReadback": true
+  },
+  "proof": {
+    "role": "proof",
+    "repository": "davidpovarsky/anytype-swift",
+    "repositoryPath": "docs/pinkha-wave3/20261130-current-mounted-ownership-successor/source-proof.json",
+    "gitMode": "100644",
+    "gitBlob": "2c7a5764f9fe02c27032fa63c08453c3d09fcf4a",
+    "bytes": 13894,
+    "sha256": "c9ffdf362b2b406b3f8edb6ad6f8e8e47097eee48e8a204d264da99f8cb9180a",
+    "wholePrimaryReadback": true
+  },
+  "focusedDiff": {
+    "role": "diff",
+    "repository": "davidpovarsky/anytype-swift",
+    "repositoryPath": "docs/pinkha-wave3/20261130-current-mounted-ownership-successor/candidate.diff",
+    "gitMode": "100644",
+    "gitBlob": "38eee1f27c170e547c6716c6c84e9508bd24b11b",
+    "bytes": 1082,
+    "sha256": "4843fc8af6a52f68528a8fe19ebb437d72465da5eeac2240d29fe28c7aeabfcb",
+    "wholePrimaryReadback": true
+  },
+  "correctedProblem": "A parsed create UUID could reach finally shutdown before proving it was new/non-protected. The successor keeps observed_udid separate and assigns the cleanup-owned udid only after that exact assertion succeeds.",
+  "preservation": "One runner block and only three contract runner identity operands. All other19 top-level declarations, original child owner, locks, command/resource/cleanup semantics, actual create log/result, method selectors, all other contract bytes and ready=false remain unchanged.",
+  "independentReview": "No further concrete blocker found in the requested current product/source/owner/eight-method/account-Space/cold-warm-cancel scope. Full current product, capacity and runtime acceptance remain required.",
+  "verification": {
+    "wholePrimaryReadbacks": "PASS",
+    "fullForwardAndReverse": "PASS_TWO_FILES_TWO_LITERAL_OPERATIONS",
+    "resourceMaximum": "230_DIRECT_CALLS_28590_DECLARED_SECONDS_WITHIN_UNCHANGED_256_AND_30000",
+    "newPythonAST": "NOT_RUN_ROOT_OWNS_ANY_LATER_PARSE",
+    "candidateImports": 0,
+    "testsRun": 0,
+    "hostCalls": 0,
+    "artifactDownloads": 0,
+    "runtimeInvocations": 0
+  },
+  "publication": "Immutable blobs only. Root owns full review, any tree/commit/ref, later syntax parse and product-bound activation. No active request or execution window exists in this packet."
+}

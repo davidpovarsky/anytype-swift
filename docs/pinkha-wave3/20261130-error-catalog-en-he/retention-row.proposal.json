@@ -1,0 +1,30 @@
+{
+  "schema": "pinkha-source-retention-row-proposal-v1",
+  "active": false,
+  "baselineCommit": "586c98bcc17dee425664224e508fc0e8df277678",
+  "originalActiveMap": {
+    "gitBlob": "9235b02aa7b77b49b4a7f8942b23f5931a050370",
+    "bytes": 265167,
+    "sha256": "0cc36a51499e08ba5172be9e8bed7c8f261fac53ce0e466ce4e607e009afd368",
+    "rows": 152,
+    "selectedPathMatches": 0,
+    "modified": false
+  },
+  "proposedSingleRow": {
+    "kind": "refactor",
+    "from": "Modules/ProtobufMessages/Sources/Loc/Resources/LocalizableError.xcstrings",
+    "to": "Modules/ProtobufMessages/Sources/Loc/Resources/LocalizableError.xcstrings",
+    "baselineBlob": "d4f933aa9b31819a4859413b71868d66722e3c99",
+    "replacementBlob": "236ab8a1c1740ffc37583ea0c84d6d768c7626f1",
+    "reason": "Add only the 51 English/Hebrew resource entries used by the already-adopted genuine generated error cases. Preserve all original 106 entries, their localization values, order and formatting. Error codes, generated Swift, format arguments, locale selection and fallback behavior remain unchanged.",
+    "sharedSources": [],
+    "validation": [
+      "Whole primary baseline 586c98bcc17dee425664224e508fc0e8df277678 and current aa1d3d6352d8f9edfbdc062b3410bd29f3910968 both select the exact 522,639-byte d4f933aa9b31819a4859413b71868d66722e3c99 body (SHA256 561721d8ff3814d5bbf112d4abb89b34fa144ea93263cf4385d76f00ce3b352d).",
+      "One 23,569-byte insertion produces the whole 546,208-byte 236ab8a1c1740ffc37583ea0c84d6d768c7626f1 body (SHA256 ff61a77dcb0bcb04503a2f87d342e302139ff46ad96b7b6761abaf6638db0f9e). Complete forward and reverse UTF-8 byte comparisons pass.",
+      "The new set is exactly the 51-key difference between original 0587a58f017550096dfeabded3075d8328ed7d44 and genuine 177ba2bd54c69a8b56043a2ab033386127c6f496. Every new entry has EN/HE manual/translated values; no old entry or locale changes.",
+      "Generated cancellation/import/write comments informed neutral outcome wording. No no-write, rollback, retry, eventual-save or synchronization promise is added.",
+      "Source-only catalog validation. Root review, actual EN/HE display and App acceptance remain separate. The active 152-row retention map was not modified by this proposal."
+    ]
+  },
+  "priorGeneratedRowRemainsHistorical": "The existing Error+Localization.swift row recorded the 51 absent keys at adoption. This new separate row would document the subsequent resource-only correction; it does not rewrite that original record."
+}

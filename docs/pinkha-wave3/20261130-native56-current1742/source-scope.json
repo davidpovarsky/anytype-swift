@@ -1,0 +1,514 @@
+{
+  "schema": "pinkha-w1-native56-current1742-independent-intake-scope-v1",
+  "status": "SOURCE_DATA_INTAKE_CLEAR_RUNTIME_NOT_RUN",
+  "ownerHandoff": {
+    "gitBlob": "47fe55de388bc3d1e282ce1e8d3fc8d3c34985f5",
+    "bytes": 4853,
+    "sha256": "ad493c340f1ce41f396ee9a6b74f55d725f7be01c16edaf7cc8c2211c70b9469"
+  },
+  "exactCurrentControls": [
+    {
+      "role": "source",
+      "name": "native56_source.py",
+      "pin": {
+        "gitBlob": "7a0a3c5ca706cf485c16715a4169426786ece5fc",
+        "bytes": 31262,
+        "sha256": "360e9c014b237495f363851008a1b2ab14cd08ca6302280e2642b735d57f14a8"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/source/source_custody.py"
+    },
+    {
+      "role": "public",
+      "name": "native56_public_inputs.py",
+      "pin": {
+        "gitBlob": "68958fc92225f3a15a65c68042abbff8ae6c601e",
+        "bytes": 60503,
+        "sha256": "ceeadaccff68bcde7d6ceeab1808a21046ffb9f0c45948de2e2f211e19e54567"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/source/public_inputs.py"
+    },
+    {
+      "role": "models",
+      "name": "native56_models.py",
+      "pin": {
+        "gitBlob": "bbfd6168f044d865e7150718ee08b86d91f118f2",
+        "bytes": 58639,
+        "sha256": "272a5a237ca99a22d3812f46b5dfdb51c7a00f02b5098d94934b776e1d458ca3"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/source/model_reader.py"
+    },
+    {
+      "role": "owned",
+      "name": "native56_owned_files.py",
+      "pin": {
+        "gitBlob": "730cd446001354d6d202081e190e79c2aef2961d",
+        "bytes": 28409,
+        "sha256": "802e9ade666ff8e4659dae83d023ab09f7b28b72c81833ae227b519bb7fb0789"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/source/owned_files.py"
+    },
+    {
+      "role": "cgo",
+      "name": "native56_current_cgo.py",
+      "pin": {
+        "gitBlob": "bcbcabd515578eacf2cc569fbb55fcbb2f4ca5db",
+        "bytes": 62102,
+        "sha256": "b078178cbf64ac394846aec95151d57b83cc20f62eb12b38cdb7fc22272ee8d9"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/source/cgo_callback.py"
+    },
+    {
+      "role": "auditor",
+      "name": "native56_build_audit.py",
+      "pin": {
+        "gitBlob": "5ca53715507868540f9f4f97d9388c500e3b2f21",
+        "bytes": 69815,
+        "sha256": "a47258c21eb4f5cbcb7f17357dc731dfe82287de0016eb7a689c8ff80a6c71c5"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/source/build_auditor.py"
+    },
+    {
+      "role": "mainHelper",
+      "name": "native56_generated_main.py",
+      "pin": {
+        "gitBlob": "576cc4f51f599af56c7450a877fc40454aca6272",
+        "bytes": 25558,
+        "sha256": "090db43cc43c136ba9b31b1011ecebdae6cffc9253e526ada6448467fd383251"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/source/generated_main.py"
+    },
+    {
+      "role": "sequence",
+      "name": "native56_sequence.py",
+      "pin": {
+        "gitBlob": "583a7f6e7b7ba036e3c7d6292e2921f950d536c5",
+        "bytes": 33490,
+        "sha256": "e6fdddc11174238d0e54424699301615a2ec14df85000a806c78f50d65ca1065"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/source/sequence.py"
+    }
+  ],
+  "exactSixDataPins": [
+    {
+      "role": "combined",
+      "name": "source-map.json",
+      "pin": {
+        "gitBlob": "6a105138f1d6167b06f8bc6fc726205a059dbd98",
+        "bytes": 398558,
+        "sha256": "42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/data/current1742-source-map.json",
+      "qualifiedInReusedPeer": "10773b0ad008e1756383feefb985fa1e5cd516b3"
+    },
+    {
+      "role": "SDK",
+      "name": "sdk-source-map.json",
+      "pin": {
+        "gitBlob": "c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95",
+        "bytes": 166640,
+        "sha256": "9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/data/sdk838-source-map.json",
+      "qualifiedInReusedPeer": "10773b0ad008e1756383feefb985fa1e5cd516b3"
+    },
+    {
+      "role": "publicManifest",
+      "name": "public-inputs.json",
+      "pin": {
+        "gitBlob": "b55215fc297241f59584bda79b8faa07367fcaa8",
+        "bytes": 2232148,
+        "sha256": "88ebd14d75d25e17884f9a3c7ead3f05f2fcb73cf572b0e04e367f23591731b5"
+      },
+      "carrierPath": "Tools/AnyEngineValidation/native56_current1742_controls_20261130/data/public-input-manifest.json",
+      "qualifiedInReusedPeer": "10773b0ad008e1756383feefb985fa1e5cd516b3"
+    },
+    {
+      "role": "metadataQualification",
+      "name": "metadata-qualification.json",
+      "pin": {
+        "gitBlob": "6ea1e2cf905b74d073972fe012d430d451fa95c1",
+        "bytes": 148221,
+        "sha256": "a38f7afe701dd477f71da9f1a4f2a4f469bbac6e9a025c2ab4a838c57355de76"
+      },
+      "carrierPath": null,
+      "qualifiedInReusedPeer": "10773b0ad008e1756383feefb985fa1e5cd516b3"
+    },
+    {
+      "role": "metadataController",
+      "name": "metadata-controller.py",
+      "pin": {
+        "gitBlob": "414321c9d11dbbdc47edf64b8d0edfdb32eeae88",
+        "bytes": 56178,
+        "sha256": "2841aad13d6aa736a38c5e7d3b98a0284de020ca39de1fd2535acdbd588dc015"
+      },
+      "carrierPath": null,
+      "qualifiedInReusedPeer": "10773b0ad008e1756383feefb985fa1e5cd516b3"
+    },
+    {
+      "role": "metadataPacket",
+      "name": "metadata-packet.json",
+      "pin": {
+        "gitBlob": "bfe9b60edd9a0e97d907f3ec721b248318488b07",
+        "bytes": 2090781,
+        "sha256": "06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a"
+      },
+      "carrierPath": null,
+      "qualifiedInReusedPeer": "10773b0ad008e1756383feefb985fa1e5cd516b3"
+    }
+  ],
+  "sourceAndModel": {
+    "files": 1742,
+    "logicalBytes": 18652385,
+    "SDK": {
+      "files": 838,
+      "bytes": 7808092
+    },
+    "ANY": {
+      "files": 904,
+      "bytes": 10844293
+    },
+    "directories": 132,
+    "directInputs": {
+      "project": 576,
+      "external": 4554,
+      "total": 5130
+    },
+    "publicFixedRows": 4691,
+    "publicRowsChanged": false,
+    "original56SelectorsChanged": false,
+    "selectors": {
+      "parents": 24,
+      "children": 32,
+      "events": 56,
+      "commandViews": {
+        "sdk-object34": {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "packages": 590,
+          "directFiles": 3203,
+          "ignoredFiles": 2512,
+          "selectedParents": 15,
+          "selectedChildren": 19,
+          "selectedEvents": 34,
+          "metadataDependencyEdges": 55721,
+          "packageIdentitySHA256": "acda2f3045c5ec22ce808b96b9c320a02d07f513cd90a277e58d1f0676512d8d"
+        },
+        "sdk-crdt13": {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/crdt",
+          "packages": 275,
+          "directFiles": 1772,
+          "ignoredFiles": 1803,
+          "selectedParents": 5,
+          "selectedChildren": 8,
+          "selectedEvents": 13,
+          "metadataDependencyEdges": 17624,
+          "packageIdentitySHA256": "dc3d13264f2440782230b5aed31acf6ae3e7d06e1086d51d145b0f6c8af84db6"
+        },
+        "any-editor6": {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/editor",
+          "packages": 444,
+          "directFiles": 2483,
+          "ignoredFiles": 2381,
+          "selectedParents": 1,
+          "selectedChildren": 5,
+          "selectedEvents": 6,
+          "metadataDependencyEdges": 35919,
+          "packageIdentitySHA256": "360effb2d4747747788de3275a4da0ef4e22170b52c7e29e171a914bb69cc6af"
+        },
+        "any-migrationnative3": {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "packages": 934,
+          "directFiles": 5014,
+          "ignoredFiles": 2817,
+          "selectedParents": 3,
+          "selectedChildren": 0,
+          "selectedEvents": 3,
+          "metadataDependencyEdges": 125943,
+          "packageIdentitySHA256": "72bce329130e6efd01a4b53647d1843183b0009731797b96001b8d4e740474d9"
+        }
+      },
+      "wholeSelectorsUnchanged": true,
+      "currentNativeEventsRun": 0
+    },
+    "wholeModels": {
+      "SDK": {
+        "bytes": 4295395,
+        "sha256": "f58ec8f60581811a13b3be3d85e6040bfad5bdfb8628dfa1f6373d9810085d9a",
+        "computedGitBlob": "9d39182c66687a629baf228cfde286bf0add8127"
+      },
+      "ANY": {
+        "bytes": 6478977,
+        "sha256": "07f6137630a4e2f0187a7226c3dcecd5573ad63904fb5055398d1bd6d494117e",
+        "computedGitBlob": "48e106c99ed2c9d13a6ee8e4d04142e2277aa026"
+      }
+    },
+    "modelParts": 42,
+    "modelBytes": 10774372,
+    "modelRecompositionRepeated": false,
+    "inheritedModelSubtree": {
+      "path": "Tools/AnyEngineValidation/native56_current1742_models_20261129",
+      "gitTree": "6c1551737bce2f1e9b466f095309b91c7af4f145",
+      "wholeBaseEntryPreserved": true
+    },
+    "modelAuthority": {
+      "derivedComposition": {
+        "gitBlob": "6ea1e2cf905b74d073972fe012d430d451fa95c1",
+        "bytes": 148221,
+        "sha256": "a38f7afe701dd477f71da9f1a4f2a4f469bbac6e9a025c2ab4a838c57355de76"
+      },
+      "derivedCompositionMeaning": "An acyclic composition of original metadata descriptions, not a process receipt or current byte/GNU/runtime admission.",
+      "originalSDK": {
+        "gitBlob": "8b8b590421f7d7d4b91985e595aee6eb53152fb7",
+        "bytes": 15376,
+        "sha256": "a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b"
+      },
+      "originalANY": {
+        "gitBlob": "63263773c726e86b39597475334423edd329a04a",
+        "bytes": 21600,
+        "sha256": "6d83a5daec427f5e6f851b0a46b7a07f8dd691fbf5853a0d8264f52545397ca3"
+      },
+      "originalSourceAudits": {
+        "SDK": {
+          "gitBlob": "694321dadb644154d3998573b4cbdb1bf6de71d5",
+          "bytes": 739697,
+          "sha256": "b5e951e341fd6891988492d05ad831294c39420522100345500fb9e76b7123d8"
+        },
+        "ANY": {
+          "gitBlob": "ee982cc561bb9b2c9032e717521c29970563a602",
+          "bytes": 1618725,
+          "sha256": "9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e"
+        }
+      },
+      "jobs": {
+        "SDK": "job_c51bc4e2238a",
+        "ANY": "job_14231d286207"
+      },
+      "modelConstructionQualificationField": {
+        "pin": {
+          "gitBlob": "ebd87242d9bc0a6dc5b5bef309ef12e48409a16d",
+          "bytes": 21733,
+          "sha256": "4256e7cdf59729fbb03913f0360f72908897bba1c21569d7d146190f2a850e20"
+        },
+        "meaning": "Whole model creation/recovery/readback/publication receipt from E, with the separate independent Root source/data peers retained. It is not relabeled as an original job or a new Root runtime qualification."
+      },
+      "rootSourceDataPeers": {
+        "sdkComposition": {
+          "gitBlob": "0c8de81e46cf4f845a6d1a98bf9d8861c6d031a7",
+          "bytes": 4309,
+          "sha256": "cd140b458ca608d9e97c72a9c7470ca431c95bc4216a39589056b710bd0f08e7"
+        },
+        "base": {
+          "gitBlob": "29c75361d6f000bd8c80bd0f77e77be01532bd9f",
+          "bytes": 6597,
+          "sha256": "c265ddd542de4777a12936c25fbd3342739d28ddc870392843c6cda3856ec96c"
+        },
+        "finalizer": {
+          "gitBlob": "96a100456ea03d32c649eed73cfb81a80f03fabc",
+          "bytes": 4540,
+          "sha256": "4fbb375576aa65aa2669636bf81dea2fbb798690629e2086d684e3dd2f26cce8"
+        }
+      },
+      "unsafeOriginalNanoseconds": "Original primary/audit raw bodies remain exact. Only safe first-five owner fields are extracted for binding; no parse/stringify rewrite or invented source st_blocks field is made."
+    }
+  },
+  "reusedIndependentPeers": [
+    {
+      "role": "Three current readers/public manifest",
+      "gitBlob": "9291c51f6c7f5fcb7a54b3d26511ad0560a76e0a",
+      "bytes": 11189,
+      "sha256": "4eac0f1f9dc5b4e5b118474ee3ffb4cc32ad5c7cbd596c1fee6bcc52af973575",
+      "rules": 12,
+      "subjects": {
+        "publicReader": {
+          "gitBlob": "68958fc92225f3a15a65c68042abbff8ae6c601e",
+          "bytes": 60503,
+          "sha256": "ceeadaccff68bcde7d6ceeab1808a21046ffb9f0c45948de2e2f211e19e54567"
+        },
+        "sourceCustody": {
+          "gitBlob": "7a0a3c5ca706cf485c16715a4169426786ece5fc",
+          "bytes": 31262,
+          "sha256": "360e9c014b237495f363851008a1b2ab14cd08ca6302280e2642b735d57f14a8"
+        },
+        "modelReader": {
+          "gitBlob": "bbfd6168f044d865e7150718ee08b86d91f118f2",
+          "bytes": 58639,
+          "sha256": "272a5a237ca99a22d3812f46b5dfdb51c7a00f02b5098d94934b776e1d458ca3"
+        },
+        "publicManifest": {
+          "gitBlob": "b55215fc297241f59584bda79b8faa07367fcaa8",
+          "bytes": 2232148,
+          "sha256": "88ebd14d75d25e17884f9a3c7ead3f05f2fcb73cf572b0e04e367f23591731b5"
+        }
+      },
+      "findings": [],
+      "scope": "SOURCE_DATA_DELTA_CLEAR_CURRENT_RUNTIME_GATES_REMAIN_OPEN"
+    },
+    {
+      "role": "Four model-only controls",
+      "gitBlob": "dd1953845ce57fe03bd9888e84e5febda1e245f9",
+      "bytes": 11388,
+      "sha256": "7d91cd9d57d8629b4dcec43e0a15c38e9be805528c7c94e711c5e28ff6f0406d",
+      "rules": 11,
+      "subjects": {
+        "sequence": {
+          "gitBlob": "583a7f6e7b7ba036e3c7d6292e2921f950d536c5",
+          "bytes": 33490,
+          "sha256": "e6fdddc11174238d0e54424699301615a2ec14df85000a806c78f50d65ca1065"
+        },
+        "mainHelper": {
+          "gitBlob": "576cc4f51f599af56c7450a877fc40454aca6272",
+          "bytes": 25558,
+          "sha256": "090db43cc43c136ba9b31b1011ecebdae6cffc9253e526ada6448467fd383251"
+        },
+        "cgoModelBinding": {
+          "gitBlob": "9a5a3e7a25f9d8cd3325410208a3435c7e7518a1",
+          "bytes": 62102,
+          "sha256": "71e1506fefa74c2ec61c07accb3963d233e3b7425b8667eb4be421042a6374b5"
+        },
+        "auditor": {
+          "gitBlob": "5ca53715507868540f9f4f97d9388c500e3b2f21",
+          "bytes": 69815,
+          "sha256": "a47258c21eb4f5cbcb7f17357dc731dfe82287de0016eb7a689c8ff80a6c71c5"
+        }
+      },
+      "findings": [],
+      "scope": "SOURCE_DATA_DELTA_VERIFIED_EXACT_MODEL_CHECKPOINT_NOT_RUNTIME_AUTHORITY"
+    },
+    {
+      "role": "Owned files/Cgo final pin/aggregate",
+      "gitBlob": "10773b0ad008e1756383feefb985fa1e5cd516b3",
+      "bytes": 11143,
+      "sha256": "e1435d4f1c9cf0d808ba2c2abd45a76e345cd8c8c665872ee15ba283720ddc30",
+      "rules": 14,
+      "subjects": {
+        "ownedFiles": {
+          "gitBlob": "730cd446001354d6d202081e190e79c2aef2961d",
+          "bytes": 28409,
+          "sha256": "802e9ade666ff8e4659dae83d023ab09f7b28b72c81833ae227b519bb7fb0789"
+        },
+        "cgoOwnedDependency": {
+          "gitBlob": "bcbcabd515578eacf2cc569fbb55fcbb2f4ca5db",
+          "bytes": 62102,
+          "sha256": "b078178cbf64ac394846aec95151d57b83cc20f62eb12b38cdb7fc22272ee8d9"
+        },
+        "aggregateModelData": {
+          "gitBlob": "0390f100d98ac6462d439ffd888622490853f463",
+          "bytes": 108021,
+          "sha256": "ebf53bb0c0aaa5fd666e70831ec9e2cf9b5226d34299bcdc9929b4b8dd2564a6"
+        }
+      },
+      "findings": [],
+      "scope": "SOURCE_DATA_ONLY_EXACT_CURRENT1742_PROPAGATION_VERIFIED"
+    }
+  ],
+  "coverage": {
+    "sourceRules": 37,
+    "peerRules": [
+      12,
+      11,
+      14
+    ],
+    "allPeerSubjectPinsJoinPacket": true,
+    "intermediateCgoRetained": true,
+    "intermediateCgoThenOwnedPinSuccessorJoined": true,
+    "constructorOrTestReplay": false
+  },
+  "resourceAndOwner": {
+    "formula": "4 * (OUTPUT_CAP + CACHE_GROWTH_CAP + cache_allocated_before + SOURCE_READ_ALLOWANCE)",
+    "sourceReadAllowance": 18515062,
+    "outputCap": 671088640,
+    "cacheGrowthCap": 536870912,
+    "numericDifferenceForAnySameActualCacheAllocation": 0,
+    "perFileSourceReadCap": 2097152,
+    "ownedDescriptors": 8,
+    "observations": 32768,
+    "distinctPaths": 8192,
+    "retainedProofs": 4096,
+    "aggregateExplicitFDs": 24,
+    "aggregateOwnerOperations": 262144,
+    "aggregateControlReadCap": 134217728,
+    "aggregateOrdinaryControlCap": 8388608,
+    "aggregateGoDriverFileCap": 33554432,
+    "sourceStageReservationEntryCap": 2048,
+    "actualNewSourceAndDirectoryEntries": 1873,
+    "noCurrentTimingOrMemoryFitClaim": true,
+    "initialROOT": 2181038080,
+    "liveROOT": 2147483648,
+    "initialDEV": 1744830464,
+    "liveDEV": 536870912,
+    "initialMemAvailable": 3221225472,
+    "workSeconds": 900,
+    "finalSeconds": 90,
+    "outerSeconds": 1050,
+    "perCommandSeconds": 450
+  },
+  "historicalGNUSeam": {
+    "control": {
+      "name": "native56_gnu5_observation.py",
+      "pin": {
+        "gitBlob": "668dd3c9423042b995710378c418afc0d50c9395",
+        "bytes": 54139,
+        "sha256": "4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee"
+      }
+    },
+    "data": {
+      "name": "shared-gnu-packet.json",
+      "pin": {
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+      }
+    },
+    "currentSuccessBound": false,
+    "executionAdmitted": false,
+    "requiredSuccessor": "The aggregate and Cgo bodies intentionally retain their historical GNU dependency/configuration labels in this intermediate binding. The fresh attempt8 producer and its explicit portable consumer successor are not bound here. A genuine successful original GNU result remains absent."
+  },
+  "stillOpen": {
+    "GNU": "The aggregate and Cgo bodies intentionally retain their historical GNU dependency/configuration labels in this intermediate binding. The fresh attempt8 producer and its explicit portable consumer successor are not bound here. A genuine successful original GNU result remains absent.",
+    "physicalOwner": "No entry or host installation is authorized by these source peers. Exact self/source/configuration identities, staged current bytes/full11, single private mount instance, borrowed root adoption and all final closure obligations remain mandatory.",
+    "Cgo": "Shared GNU current input and seven os/user dependency observations, generated-input and complete command build/trace qualification remain required.",
+    "earlierGates": "The original Native117, Swift23 and exact Root cache-release qualifications remain prerequisites; no credit is borrowed from metadata or synthetic custody units.",
+    "capacity": "All original floors and allocation caps remain. The last supplied resource observation is planning-only and does not admit execution.",
+    "finalBinding": "The final current GNU controls, dependent source pins, current originals and aggregate final/failure closure still require their own explicit source successor and review.",
+    "all56NativeEvents": "NOT_RUN",
+    "currentMetadataOrModelConstructionReplayed": false
+  },
+  "chronology": {
+    "originalContractPendingAtFreezeTextPreserved": true,
+    "laterThreeIndependentSourcePeersReused": true,
+    "originalPublicationReceiptFinalRefPendingTextPreserved": true,
+    "currentPrimaryHeadReadback": "bb2795fb1a608a4d99e0ab3619e02d94d67d1e5e",
+    "lastRecordedResourceObservation": {
+      "reportedBy": "Root",
+      "HQStory": "1221005232426921",
+      "observationUTC": "2026-11-30 00:22",
+      "ROOT": 670343168,
+      "DEV": 1444532224,
+      "scope": "planning only; no current admission or cause attributed",
+      "native56RootShortfall": 1510694912,
+      "native56DevelopmentShortfall": 300298240,
+      "journalRootShortfall": 403398656,
+      "newMemoryOrTmpfsObservation": false
+    },
+    "resourceObservationIsNotFreshAdmission": true
+  },
+  "actions": {
+    "host": 0,
+    "PythonParse": 0,
+    "PythonImport": 0,
+    "metadataCommands": 0,
+    "modelConstruction": 0,
+    "GoNativeTests": 0,
+    "refMutations": 0,
+    "activeRequestMutations": 0
+  },
+  "limitations": [
+    "This intake authenticates complete Git tree structure and scoped whole source/evidence witnesses.",
+    "SHA256 values for unread payloads are exact owner declarations joined to primary Git leaf identities; Root's requested independent whole36 body fetch/hash remains separate.",
+    "No GNU success, physical source/full11/resource admission, namespace ownership, current generated C/build trace, Native56 or Journal68 runtime result is inferred.",
+    "Original Native117/Swift23 and explicit Root cache-release prerequisites remain independently mandatory."
+  ]
+}

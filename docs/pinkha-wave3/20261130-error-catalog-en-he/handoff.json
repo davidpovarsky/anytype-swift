@@ -1,0 +1,112 @@
+{
+  "schema": "pinkha-error-catalog51-source-handoff-v1",
+  "status": "READY_FOR_ROOT_SOURCE_REVIEW",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+  "exactSourceChange": {
+    "path": "Modules/ProtobufMessages/Sources/Loc/Resources/LocalizableError.xcstrings",
+    "before": "d4f933aa9b31819a4859413b71868d66722e3c99",
+    "after": "236ab8a1c1740ffc37583ea0c84d6d768c7626f1",
+    "mode": "100644",
+    "applyOnlyToExactBeforeBlob": true
+  },
+  "sourceIndex": {
+    "path": "docs/pinkha-wave3/20261130-error-catalog-en-he/source-index.json",
+    "gitBlob": "fc738c6e4c4ece9e85348595656bf640a4cbe3cb",
+    "bytes": 6948,
+    "sha256": "1ffec71f863d1c5dd4cbe5f9af59f1e869499b7007829a70963d53f02647d9ef"
+  },
+  "completeInverse": {
+    "role": "full-inverse",
+    "gitBlob": "e3d7728c17777b84761f201533e60f27837fcf90",
+    "bytes": 27333,
+    "sha256": "cd35643ab653a3e8d090ba4b1fd1137b7aa980b684c064f8f1f0088e9b63c9c7",
+    "wholePrimaryReadback": true,
+    "path": "docs/pinkha-wave3/20261130-error-catalog-en-he/full-source-inverse.json",
+    "mode": "100644"
+  },
+  "humanWordingReview": {
+    "role": "review-md",
+    "gitBlob": "82ae1dceef73cbf1e9dadacc9ddc1487d327ed01",
+    "bytes": 10546,
+    "sha256": "8ac47d5931bfce14904afe408288cd4c106e68670e6d2f46f6f6b9e20dd14739",
+    "wholePrimaryReadback": true,
+    "path": "docs/pinkha-wave3/20261130-error-catalog-en-he/review.md",
+    "mode": "100644"
+  },
+  "exact51ValuesAndMeaningWitnesses": {
+    "role": "meaning-review",
+    "gitBlob": "e0a1a983b2c4c942b5eb870aa94c6ca79eb4bcad",
+    "bytes": 22989,
+    "sha256": "0c463c65def565b418e9294249b45961e5c73742a4fd4c37d55b26949a422f3f",
+    "wholePrimaryReadback": true,
+    "path": "docs/pinkha-wave3/20261130-error-catalog-en-he/meaning-review.json",
+    "mode": "100644"
+  },
+  "validation": {
+    "role": "source-proof",
+    "gitBlob": "6e5502b1688a75332ebc02a8c5b59d6f9f271f85",
+    "bytes": 3195,
+    "sha256": "edc1689948f13e5d4fa80f0526072c1e0021db1f03c0964362a479ff0aa7a234",
+    "wholePrimaryReadback": true,
+    "path": "docs/pinkha-wave3/20261130-error-catalog-en-he/source-proof.json",
+    "mode": "100644"
+  },
+  "retentionRowProposal": {
+    "role": "retention-proposal",
+    "gitBlob": "77a6397d369fcbc0b8ff8001eb0d9028e78998a5",
+    "bytes": 2498,
+    "sha256": "30c356c43772ed18da64d4655bf0901894fa289001eb40a2cac76c0d85fb7854",
+    "wholePrimaryReadback": true,
+    "path": "docs/pinkha-wave3/20261130-error-catalog-en-he/retention-row.proposal.json",
+    "mode": "100644"
+  },
+  "facts": {
+    "exactNewKeys": 51,
+    "newValues": {
+      "en": 51,
+      "he": 51
+    },
+    "catalogEntriesBefore": 106,
+    "catalogEntriesAfter": 157,
+    "originalLocalizedValuesRetained": 2492,
+    "wholeInverse": "PASS: one 23,569-byte insertion at UTF-8 byte522612 restores exact original522639 bytes.",
+    "generatedSwiftEdited": false,
+    "errorCodesEdited": false,
+    "formatArgumentsEdited": false,
+    "localeMechanismEdited": false,
+    "activeRetentionMapEdited": false,
+    "baselineCatalogSameAsCurrent": true,
+    "existingSourceSchema": "manual / translated; en and he",
+    "sourceBehavior": "These 51 lookups obtain resource strings through the existing localized-value branch. The generated fallback algorithm and numeric error definitions remain unchanged.",
+    "existingOtherMissingLookupKeys": "Not changed or claimed covered by this proposal."
+  },
+  "reviewPoints": [
+    "COPY_REFUSED: 'The full import result is unavailable.' Finite facts may still be returned and import writes may already have occurred.",
+    "Cancellation/time limit messages refer to the request and make no rollback/no-write/safe-retry promise.",
+    "Schema unresolved/conflict use note-settings wording because no narrower user-facing cause is documented in the enum.",
+    "snapshotChanged describes changed information used for the request, without asserting a content edit.",
+    "projectionBehind avoids implementation jargon; readLimit claims no numeric maximum.",
+    "Account.Select.notEnoughFreeSpace does not add an unsupported requiredSpace placeholder."
+  ],
+  "explicitNonAcceptance": {
+    "runtimeLocalization": "NOT_RUN",
+    "visualRTL": "NOT_RUN",
+    "App": "NOT_RUN",
+    "translationOwnerReview": "PENDING_ROOT_REVIEW",
+    "compilerInvocations": 0,
+    "productInvocations": 0,
+    "existingTestSuiteReplays": 0
+  },
+  "integration": {
+    "finalRefChanged": false,
+    "treeOrCommitCreated": false,
+    "rootOwnsIntegration": true,
+    "activeMapAction": "A single inactive row is supplied; Root may integrate it separately after review without rewriting existing152 rows."
+  },
+  "custody": {
+    "newPayloadsPrimaryWholeReadback": 8,
+    "sourceIndexPrimaryReadback": "REQUIRED_FINAL_READBACK",
+    "wholeBeforeReachableAtBothBaselines": true
+  }
+}

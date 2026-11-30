@@ -1,0 +1,1728 @@
+{
+  "schema": "pinkha-native56-current1742-owned-and-aggregate-data-binding-proof-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_RUN",
+  "stages": [
+    {
+      "name": "owned",
+      "current": {
+        "gitBlob": "730cd446001354d6d202081e190e79c2aef2961d",
+        "bytes": 28409,
+        "sha256": "802e9ade666ff8e4659dae83d023ab09f7b28b72c81833ae227b519bb7fb0789"
+      },
+      "predecessor": {
+        "gitBlob": "d181c0d15b1514f1bb84629ac520f0793bfd3f3b",
+        "bytes": 28317,
+        "sha256": "b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c"
+      },
+      "literalRules": [
+        {
+          "label": "Exact selected1742 graph identity, with original separate source read allowance",
+          "before": "SOURCE_BYTES = 18515062\nSOURCE_FILES = 1724\n",
+          "after": "SOURCE_BYTES = 18652385\nSOURCE_FILES = 1742\nSOURCE_READ_ALLOWANCE = 18515062  # Original cumulative-read formula is unchanged.\n",
+          "count": 1,
+          "priorSHA256": "b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c",
+          "nextSHA256": "57729de41286ac6b3394a247da21ab54fa45fd5ea5dcc774267ce72f266ece10"
+        },
+        {
+          "label": "Current whole source-byte equality diagnostic only",
+          "before": "\"complete exact 18,515,062-byte source graph\"",
+          "after": "\"complete exact 18,652,385-byte source graph\"",
+          "count": 1,
+          "priorSHA256": "57729de41286ac6b3394a247da21ab54fa45fd5ea5dcc774267ce72f266ece10",
+          "nextSHA256": "a50b56f6f0d6176025dc0f83bab383d991af28be8d629549f9cb4a1a4b669950"
+        },
+        {
+          "label": "Retain original numeric read budget despite larger exact source datum",
+          "before": "self.read_budget = 4 * (OUTPUT_CAP + CACHE_GROWTH_CAP + cache_allocated_before + SOURCE_BYTES)",
+          "after": "self.read_budget = 4 * (OUTPUT_CAP + CACHE_GROWTH_CAP + cache_allocated_before + SOURCE_READ_ALLOWANCE)",
+          "count": 1,
+          "priorSHA256": "a50b56f6f0d6176025dc0f83bab383d991af28be8d629549f9cb4a1a4b669950",
+          "nextSHA256": "802e9ade666ff8e4659dae83d023ab09f7b28b72c81833ae227b519bb7fb0789"
+        }
+      ],
+      "rules": 3,
+      "occurrences": 3,
+      "wholeForward": true,
+      "wholeInverse": true,
+      "allIntermediateSHA256": true,
+      "wholeReadBack": true,
+      "functionMap": [
+        {
+          "name": "need",
+          "ordinal": 0,
+          "indent": 0,
+          "startLine": 43,
+          "endLine": 47,
+          "bytes": 111,
+          "sha256": "f9c093a2b7e4f72f90a7011b61d701c55143f2031adced9dc16e82095df20f45",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "metadata",
+          "ordinal": 1,
+          "indent": 0,
+          "startLine": 48,
+          "endLine": 53,
+          "bytes": 253,
+          "sha256": "77eb886a24fcbb5b9723935c78a0c58677aae85d43be7ca1483352d9f2d12b58",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "owner5",
+          "ordinal": 2,
+          "indent": 0,
+          "startLine": 54,
+          "endLine": 57,
+          "bytes": 45,
+          "sha256": "fcf290adf9cf19d8b0ef24d3620898e68a0163f29f37cb056e59706d89ab0f19",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "canonical_identity",
+          "ordinal": 3,
+          "indent": 0,
+          "startLine": 58,
+          "endLine": 65,
+          "bytes": 303,
+          "sha256": "1c29927022a8cc0fe1ff43b6f03f6aea1c28f36984b3666603d350d5f8a3843b",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "whole_pin",
+          "ordinal": 4,
+          "indent": 0,
+          "startLine": 66,
+          "endLine": 72,
+          "bytes": 287,
+          "sha256": "ce6ebbf8f637a676410d7e3607acfb2f11941287071d07bab7f63223a0989188",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "closed_relative",
+          "ordinal": 5,
+          "indent": 0,
+          "startLine": 73,
+          "endLine": 83,
+          "bytes": 513,
+          "sha256": "99e556d7fdf09bf4766ff53310af93d15705d712340b64788f093975245e8f23",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "closed_absolute",
+          "ordinal": 6,
+          "indent": 0,
+          "startLine": 84,
+          "endLine": 90,
+          "bytes": 242,
+          "sha256": "09f1747abaad15f98e47ab17dd0501b9b1af047addfd3bc2a1c0e6381fa47b21",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "ordinary_directory",
+          "ordinal": 7,
+          "indent": 0,
+          "startLine": 91,
+          "endLine": 98,
+          "bytes": 338,
+          "sha256": "988f6cdec55f1dc4735a7e381a131dce06337c5c158a0e7df7aaebb222644093",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "ordinary_file",
+          "ordinal": 8,
+          "indent": 0,
+          "startLine": 99,
+          "endLine": 105,
+          "bytes": 293,
+          "sha256": "6e1438877675b4977d3ce3328b10334206c3cd5f39566f2070260ed61de1ecf8",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "normal",
+          "ordinal": 9,
+          "indent": 0,
+          "startLine": 106,
+          "endLine": 113,
+          "bytes": 371,
+          "sha256": "2e564dab3b6f935ef672e7cd50f51a8a4983e3e2679d41b4196dafdd888efaa7",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "__init__",
+          "ordinal": 10,
+          "indent": 4,
+          "startLine": 122,
+          "endLine": 173,
+          "bytes": 3127,
+          "sha256": "4644aa67e5ec0186109b17d6d161e634b5e0135afd489fd609b5de6adeb0cd69",
+          "wholePredecessorExact": false
+        },
+        {
+          "name": "tick",
+          "ordinal": 11,
+          "indent": 4,
+          "startLine": 174,
+          "endLine": 187,
+          "bytes": 757,
+          "sha256": "6763ca8b376b11644cd4e3f29467fa1f3d13f28a12072a6c5a38a48edb6f1412",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "acquire",
+          "ordinal": 12,
+          "indent": 4,
+          "startLine": 188,
+          "endLine": 220,
+          "bytes": 1533,
+          "sha256": "0384af736c99c931708a7e2c3ac51c4055d8755c3e7fcf07320f424b656242a5",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "close_fd",
+          "ordinal": 13,
+          "indent": 4,
+          "startLine": 221,
+          "endLine": 246,
+          "bytes": 1212,
+          "sha256": "2f2e2b6afc9635e427012fc378f5efd2556556327040468db6f35058dcb856f0",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "parent",
+          "ordinal": 14,
+          "indent": 4,
+          "startLine": 247,
+          "endLine": 274,
+          "bytes": 1280,
+          "sha256": "3a781a65a9b43f2205b7478b3c48b61bf664e7fa62469920cdafd6a40b5771aa",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "reserve_read",
+          "ordinal": 15,
+          "indent": 4,
+          "startLine": 275,
+          "endLine": 283,
+          "bytes": 347,
+          "sha256": "ac81b082e599d234abc4ef7a56c479c6ee61956a8c17acfa953544557e1262f5",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "verify_work",
+          "ordinal": 16,
+          "indent": 4,
+          "startLine": 284,
+          "endLine": 300,
+          "bytes": 752,
+          "sha256": "3a0edd88a8d981c476f42332e289ac4bcba5f42da03f6b6f7bfb5e132bbdc4eb",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "require_work_lineage",
+          "ordinal": 17,
+          "indent": 4,
+          "startLine": 301,
+          "endLine": 308,
+          "bytes": 467,
+          "sha256": "5011fe6d3869b8fdf15f6e65ed416f2deb3ff0f2f79c1020f04cabe4b0bcf187",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "locate",
+          "ordinal": 18,
+          "indent": 4,
+          "startLine": 309,
+          "endLine": 337,
+          "bytes": 1548,
+          "sha256": "7fb5ce1ea05c86c9f87796258a9493963be4870dc818021ac00e44bab70b8798",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "observe_file",
+          "ordinal": 19,
+          "indent": 4,
+          "startLine": 338,
+          "endLine": 426,
+          "bytes": 4695,
+          "sha256": "3b30466d105a2dc8cc2d503c734d9a0f9e87628f7aa361e7548dfa1fc349605b",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "bind_command",
+          "ordinal": 20,
+          "indent": 4,
+          "startLine": 427,
+          "endLine": 448,
+          "bytes": 1230,
+          "sha256": "e7c6826949535038684feb2f0be6e693af9347414a33fe4e55db74f480c1aba4",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "read_source",
+          "ordinal": 21,
+          "indent": 4,
+          "startLine": 449,
+          "endLine": 459,
+          "bytes": 740,
+          "sha256": "fd6004b96dce6ffbf60d50ec27009b52f31400adb87124938319c9a3fa3fe447",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "read_generated",
+          "ordinal": 22,
+          "indent": 4,
+          "startLine": 460,
+          "endLine": 474,
+          "bytes": 931,
+          "sha256": "b04a6e25ecea243944b52159710654312e774567e643826a3de73ad059927ea2",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "keep_generated",
+          "ordinal": 23,
+          "indent": 4,
+          "startLine": 475,
+          "endLine": 486,
+          "bytes": 636,
+          "sha256": "ca3b67297d767d4cfd29179361469eb31da93572c82d416979b20e51d0f5a1f8",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "artifact",
+          "ordinal": 24,
+          "indent": 4,
+          "startLine": 487,
+          "endLine": 502,
+          "bytes": 891,
+          "sha256": "e5667f853168c51b74a9aed1108e77c1bdbee1322474c192481ebd25b3372553",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "read_policy_receipt",
+          "ordinal": 25,
+          "indent": 4,
+          "startLine": 503,
+          "endLine": 510,
+          "bytes": 540,
+          "sha256": "a5bbe33fb891945ec77e54b9ed4a773693ede59b9aeca73a1b857ab36b675e1f",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "audit_retained",
+          "ordinal": 26,
+          "indent": 4,
+          "startLine": 511,
+          "endLine": 543,
+          "bytes": 1954,
+          "sha256": "29ecc46b0efde07362224e7374764907a8081587c523beb3ea69e06f3b22714f",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "close",
+          "ordinal": 27,
+          "indent": 4,
+          "startLine": 544,
+          "endLine": 565,
+          "bytes": 1097,
+          "sha256": "44d4241cc162708377cca7aecd6410e9b825d68984d2371dec2cf521472c3cab",
+          "wholePredecessorExact": true
+        }
+      ]
+    },
+    {
+      "name": "cgoOwnedBinding",
+      "current": {
+        "gitBlob": "bcbcabd515578eacf2cc569fbb55fcbb2f4ca5db",
+        "bytes": 62102,
+        "sha256": "b078178cbf64ac394846aec95151d57b83cc20f62eb12b38cdb7fc22272ee8d9"
+      },
+      "predecessor": {
+        "gitBlob": "9a5a3e7a25f9d8cd3325410208a3435c7e7518a1",
+        "bytes": 62102,
+        "sha256": "71e1506fefa74c2ec61c07accb3963d233e3b7425b8667eb4be421042a6374b5"
+      },
+      "literalRules": [
+        {
+          "label": "Bind only exact current1742 owned-file data successor",
+          "before": "DECLARATIONS = json.loads(\"{\\\"schema\\\":\\\"pinkha-native56-current-cgo-declarations-v1\\\",\\\"sourcePins\\\":{\\\"modelReader\\\":{\\\"gitBlob\\\":\\\"bbfd6168f044d865e7150718ee08b86d91f118f2\\\",\\\"bytes\\\":58639,\\\"sha256\\\":\\\"272a5a237ca99a22d3812f46b5dfdb51c7a00f02b5098d94934b776e1d458ca3\\\"},\\\"ownedFiles\\\":{\\\"gitBlob\\\":\\\"d181c0d15b1514f1bb84629ac520f0793bfd3f3b\\\",\\\"bytes\\\":28317,\\\"sha256\\\":\\\"b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c\\\"},\\\"GNU5Consumer\\\":{\\\"gitBlob\\\":\\\"668dd3c9423042b995710378c418afc0d50c9395\\\",\\\"bytes\\\":54139,\\\"sha256\\\":\\\"4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee\\\"},\\\"osUserAdapter\\\":{\\\"gitBlob\\\":\\\"ada5f981222c5da5ff46ab5aaf6ebb512ea306c8\\\",\\\"bytes\\\":26531,\\\"sha256\\\":\\\"01db6b5869ec2a066d10e208390a60920ff6d7341d92f4d4536ecf645194784d\\\"},\\\"osUserInputs\\\":{\\\"gitBlob\\\":\\\"ad5c57069b06b7a4ebf419b11a3af1aba040011a\\\",\\\"bytes\\\":40147,\\\"sha256\\\":\\\"e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b\\\"},\\\"ledger\\\":{\\\"gitBlob\\\":\\\"5898454b195e54d1a73135677de641c4704c1a61\\\",\\\"bytes\\\":33604,\\\"sha256\\\":\\\"9ad5add0c8db650dcd1a592740f154b45bc5c00a086577f17f29d14f31756edb\\\"},\\\"sharedPacket\\\":{\\\"gitBlob\\\":\\\"3ae427536cdb2de7d72bde27047cfb2973c958e3\\\",\\\"bytes\\\":152926,\\\"sha256\\\":\\\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\\\"},\\\"osUserPacket\\\":{\\\"gitBlob\\\":\\\"ef82f7002839ca84a3e958e465fb3037b477e702\\\",\\\"bytes\\\":37630,\\\"sha256\\\":\\\"78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5\\\"},\\\"publicInputs\\\":{\\\"gitBlob\\\":\\\"68958fc92225f3a15a65c68042abbff8ae6c601e\\\",\\\"bytes\\\":60503,\\\"sha256\\\":\\\"ceeadaccff68bcde7d6ceeab1808a21046ffb9f0c45948de2e2f211e19e54567\\\"}},\\\"definingGo\\\":{\\\"exec\\\":{\\\"gitBlob\\\":\\\"a1647e56a4a681919fa8acf37dea1bce56371c6b\\\",\\\"bytes\\\":116116,\\\"sha256\\\":\\\"2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534\\\"},\\\"action\\\":{\\\"gitBlob\\\":\\\"8b3897e215ed57ab303b040a786bc3945c80b505\\\",\\\"bytes\\\":42515,\\\"sha256\\\":\\\"7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec\\\"},\\\"gcc\\\":{\\\"gitBlob\\\":\\\"b8b8d6baec65543f239ccacf88d4ec8919a80ebb\\\",\\\"bytes\\\":100926,\\\"sha256\\\":\\\"ddb5b7cd1679b327e45968fe163315811fefddd3e5f748b980f1e874e876bb24\\\"},\\\"out\\\":{\\\"gitBlob\\\":\\\"17900c7159bc962328b9162df44a95d148b3af6a\\\",\\\"bytes\\\":64142,\\\"sha256\\\":\\\"28d13fe56f2bf5449d51b59f276f4458d83b8abe33df64ce0cbf3b4669c51eb4\\\"},\\\"shell\\\":{\\\"gitBlob\\\":\\\"ffb8f27271d4633d5bcca76923fd0da904cd6ff8\\\",\\\"bytes\\\":20256,\\\"sha256\\\":\\\"ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f\\\"}},\\\"modelPins\\\":{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"9d39182c66687a629baf228cfde286bf0add8127\\\",\\\"bytes\\\":4295395,\\\"sha256\\\":\\\"f58ec8f60581811a13b3be3d85e6040bfad5bdfb8628dfa1f6373d9810085d9a\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"48e106c99ed2c9d13a6ee8e4d04142e2277aa026\\\",\\\"bytes\\\":6478977,\\\"sha256\\\":\\\"07f6137630a4e2f0187a7226c3dcecd5573ad63904fb5055398d1bd6d494117e\\\"}},\\\"commandOrder\\\":[\\\"sdk-object34\\\",\\\"sdk-crdt13\\\",\\\"any-editor6\\\",\\\"any-migrationnative3\\\"],\\\"expectedCgo\\\":{\\\"net\\\":{\\\"id\\\":\\\"net\\\",\\\"name\\\":\\\"net\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/net\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_linux.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_resnew.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_socknew.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo_res.go\\\"],\\\"CFiles\\\":[],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[],\\\"FFiles\\\":[],\\\"SFiles\\\":[],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-fno-stack-protector\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[\\\"-lresolv\\\"],\\\"CgoPkgConfig\\\":[]}},\\\"os/user\\\":{\\\"id\\\":\\\"os/user\\\",\\\"name\\\":\\\"user\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go\\\"],\\\"CFiles\\\":[],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[],\\\"FFiles\\\":[],\\\"SFiles\\\":[],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-fno-stack-protector\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[],\\\"CgoPkgConfig\\\":[]}},\\\"runtime/cgo\\\":{\\\"id\\\":\\\"runtime/cgo\\\",\\\"name\\\":\\\"cgo\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/cgo.go\\\"],\\\"CFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_clearenv.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_context.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_fatalf.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_libinit_unix.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_mmap.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_setenv.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_sigaction.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_traceback.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_unix.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_util.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/linux_syscall.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/pthread_unix.c\\\"],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_arm64.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_ppc64x.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo_unix.h\\\"],\\\"FFiles\\\":[],\\\"SFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/asm_arm64.s\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_arm64.S\\\"],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-Wall\\\",\\\"-Werror\\\",\\\"-fno-stack-protector\\\",\\\"-Wdeclaration-after-statement\\\",\\\"-std=gnu90\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[\\\"-lpthread\\\"],\\\"CgoPkgConfig\\\":[]}}},\\\"environment\\\":{\\\"PATH\\\":\\\"/mnt/development/toolchains/go1.27.4/go/bin:/usr/bin:/bin\\\",\\\"HOME\\\":\\\"/root\\\",\\\"GOPATH\\\":\\\"/root/go\\\",\\\"LANG\\\":\\\"C.UTF-8\\\",\\\"LC_ALL\\\":\\\"C.UTF-8\\\",\\\"TZ\\\":\\\"UTC\\\",\\\"GOROOT\\\":\\\"/mnt/development/toolchains/go1.27.4/go\\\",\\\"GOOS\\\":\\\"linux\\\",\\\"GOARCH\\\":\\\"arm64\\\",\\\"GOENV\\\":\\\"off\\\",\\\"GOTOOLCHAIN\\\":\\\"local\\\",\\\"GOPROXY\\\":\\\"off\\\",\\\"GOSUMDB\\\":\\\"off\\\",\\\"GOWORK\\\":\\\"off\\\",\\\"GOFLAGS\\\":\\\"-mod=readonly\\\",\\\"GOCACHE\\\":\\\"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\\\",\\\"GOMODCACHE\\\":\\\"/root/go/pkg/mod\\\",\\\"TMPDIR\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/fixtures\\\",\\\"GOTMPDIR\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/temporary\\\",\\\"CGO_ENABLED\\\":\\\"1\\\",\\\"GOMAXPROCS\\\":\\\"2\\\",\\\"GOMEMLIMIT\\\":\\\"1GiB\\\",\\\"CC\\\":\\\"/usr/bin/aarch64-linux-gnu-gcc-13\\\",\\\"CXX\\\":\\\"/usr/bin/aarch64-linux-gnu-g++-13\\\",\\\"PINKHA_FRESH_FILES_FIXTURE_ROOT\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/fixtures\\\"}}\")",
+          "after": "DECLARATIONS = json.loads(\"{\\\"schema\\\":\\\"pinkha-native56-current-cgo-declarations-v1\\\",\\\"sourcePins\\\":{\\\"modelReader\\\":{\\\"gitBlob\\\":\\\"bbfd6168f044d865e7150718ee08b86d91f118f2\\\",\\\"bytes\\\":58639,\\\"sha256\\\":\\\"272a5a237ca99a22d3812f46b5dfdb51c7a00f02b5098d94934b776e1d458ca3\\\"},\\\"ownedFiles\\\":{\\\"gitBlob\\\":\\\"730cd446001354d6d202081e190e79c2aef2961d\\\",\\\"bytes\\\":28409,\\\"sha256\\\":\\\"802e9ade666ff8e4659dae83d023ab09f7b28b72c81833ae227b519bb7fb0789\\\"},\\\"GNU5Consumer\\\":{\\\"gitBlob\\\":\\\"668dd3c9423042b995710378c418afc0d50c9395\\\",\\\"bytes\\\":54139,\\\"sha256\\\":\\\"4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee\\\"},\\\"osUserAdapter\\\":{\\\"gitBlob\\\":\\\"ada5f981222c5da5ff46ab5aaf6ebb512ea306c8\\\",\\\"bytes\\\":26531,\\\"sha256\\\":\\\"01db6b5869ec2a066d10e208390a60920ff6d7341d92f4d4536ecf645194784d\\\"},\\\"osUserInputs\\\":{\\\"gitBlob\\\":\\\"ad5c57069b06b7a4ebf419b11a3af1aba040011a\\\",\\\"bytes\\\":40147,\\\"sha256\\\":\\\"e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b\\\"},\\\"ledger\\\":{\\\"gitBlob\\\":\\\"5898454b195e54d1a73135677de641c4704c1a61\\\",\\\"bytes\\\":33604,\\\"sha256\\\":\\\"9ad5add0c8db650dcd1a592740f154b45bc5c00a086577f17f29d14f31756edb\\\"},\\\"sharedPacket\\\":{\\\"gitBlob\\\":\\\"3ae427536cdb2de7d72bde27047cfb2973c958e3\\\",\\\"bytes\\\":152926,\\\"sha256\\\":\\\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\\\"},\\\"osUserPacket\\\":{\\\"gitBlob\\\":\\\"ef82f7002839ca84a3e958e465fb3037b477e702\\\",\\\"bytes\\\":37630,\\\"sha256\\\":\\\"78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5\\\"},\\\"publicInputs\\\":{\\\"gitBlob\\\":\\\"68958fc92225f3a15a65c68042abbff8ae6c601e\\\",\\\"bytes\\\":60503,\\\"sha256\\\":\\\"ceeadaccff68bcde7d6ceeab1808a21046ffb9f0c45948de2e2f211e19e54567\\\"}},\\\"definingGo\\\":{\\\"exec\\\":{\\\"gitBlob\\\":\\\"a1647e56a4a681919fa8acf37dea1bce56371c6b\\\",\\\"bytes\\\":116116,\\\"sha256\\\":\\\"2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534\\\"},\\\"action\\\":{\\\"gitBlob\\\":\\\"8b3897e215ed57ab303b040a786bc3945c80b505\\\",\\\"bytes\\\":42515,\\\"sha256\\\":\\\"7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec\\\"},\\\"gcc\\\":{\\\"gitBlob\\\":\\\"b8b8d6baec65543f239ccacf88d4ec8919a80ebb\\\",\\\"bytes\\\":100926,\\\"sha256\\\":\\\"ddb5b7cd1679b327e45968fe163315811fefddd3e5f748b980f1e874e876bb24\\\"},\\\"out\\\":{\\\"gitBlob\\\":\\\"17900c7159bc962328b9162df44a95d148b3af6a\\\",\\\"bytes\\\":64142,\\\"sha256\\\":\\\"28d13fe56f2bf5449d51b59f276f4458d83b8abe33df64ce0cbf3b4669c51eb4\\\"},\\\"shell\\\":{\\\"gitBlob\\\":\\\"ffb8f27271d4633d5bcca76923fd0da904cd6ff8\\\",\\\"bytes\\\":20256,\\\"sha256\\\":\\\"ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f\\\"}},\\\"modelPins\\\":{\\\"SDK\\\":{\\\"gitBlob\\\":\\\"9d39182c66687a629baf228cfde286bf0add8127\\\",\\\"bytes\\\":4295395,\\\"sha256\\\":\\\"f58ec8f60581811a13b3be3d85e6040bfad5bdfb8628dfa1f6373d9810085d9a\\\"},\\\"ANY\\\":{\\\"gitBlob\\\":\\\"48e106c99ed2c9d13a6ee8e4d04142e2277aa026\\\",\\\"bytes\\\":6478977,\\\"sha256\\\":\\\"07f6137630a4e2f0187a7226c3dcecd5573ad63904fb5055398d1bd6d494117e\\\"}},\\\"commandOrder\\\":[\\\"sdk-object34\\\",\\\"sdk-crdt13\\\",\\\"any-editor6\\\",\\\"any-migrationnative3\\\"],\\\"expectedCgo\\\":{\\\"net\\\":{\\\"id\\\":\\\"net\\\",\\\"name\\\":\\\"net\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/net\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_linux.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_resnew.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_socknew.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo_res.go\\\"],\\\"CFiles\\\":[],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[],\\\"FFiles\\\":[],\\\"SFiles\\\":[],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-fno-stack-protector\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[\\\"-lresolv\\\"],\\\"CgoPkgConfig\\\":[]}},\\\"os/user\\\":{\\\"id\\\":\\\"os/user\\\",\\\"name\\\":\\\"user\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go\\\"],\\\"CFiles\\\":[],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[],\\\"FFiles\\\":[],\\\"SFiles\\\":[],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-fno-stack-protector\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[],\\\"CgoPkgConfig\\\":[]}},\\\"runtime/cgo\\\":{\\\"id\\\":\\\"runtime/cgo\\\",\\\"name\\\":\\\"cgo\\\",\\\"dir\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo\\\",\\\"files\\\":{\\\"CgoFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/cgo.go\\\"],\\\"CFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_clearenv.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_context.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_fatalf.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_libinit_unix.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_mmap.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_setenv.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_sigaction.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_traceback.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_unix.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_util.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/linux_syscall.c\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/pthread_unix.c\\\"],\\\"CXXFiles\\\":[],\\\"MFiles\\\":[],\\\"HFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_arm64.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_ppc64x.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo.h\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo_unix.h\\\"],\\\"FFiles\\\":[],\\\"SFiles\\\":[\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/asm_arm64.s\\\",\\\"/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_arm64.S\\\"],\\\"SwigFiles\\\":[],\\\"SwigCXXFiles\\\":[],\\\"SysoFiles\\\":[],\\\"EmbedFiles\\\":[]},\\\"cgoFlags\\\":{\\\"CgoCFLAGS\\\":[\\\"-Wall\\\",\\\"-Werror\\\",\\\"-fno-stack-protector\\\",\\\"-Wdeclaration-after-statement\\\",\\\"-std=gnu90\\\"],\\\"CgoCPPFLAGS\\\":[],\\\"CgoCXXFLAGS\\\":[],\\\"CgoFFLAGS\\\":[],\\\"CgoLDFLAGS\\\":[\\\"-lpthread\\\"],\\\"CgoPkgConfig\\\":[]}}},\\\"environment\\\":{\\\"PATH\\\":\\\"/mnt/development/toolchains/go1.27.4/go/bin:/usr/bin:/bin\\\",\\\"HOME\\\":\\\"/root\\\",\\\"GOPATH\\\":\\\"/root/go\\\",\\\"LANG\\\":\\\"C.UTF-8\\\",\\\"LC_ALL\\\":\\\"C.UTF-8\\\",\\\"TZ\\\":\\\"UTC\\\",\\\"GOROOT\\\":\\\"/mnt/development/toolchains/go1.27.4/go\\\",\\\"GOOS\\\":\\\"linux\\\",\\\"GOARCH\\\":\\\"arm64\\\",\\\"GOENV\\\":\\\"off\\\",\\\"GOTOOLCHAIN\\\":\\\"local\\\",\\\"GOPROXY\\\":\\\"off\\\",\\\"GOSUMDB\\\":\\\"off\\\",\\\"GOWORK\\\":\\\"off\\\",\\\"GOFLAGS\\\":\\\"-mod=readonly\\\",\\\"GOCACHE\\\":\\\"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\\\",\\\"GOMODCACHE\\\":\\\"/root/go/pkg/mod\\\",\\\"TMPDIR\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/fixtures\\\",\\\"GOTMPDIR\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/temporary\\\",\\\"CGO_ENABLED\\\":\\\"1\\\",\\\"GOMAXPROCS\\\":\\\"2\\\",\\\"GOMEMLIMIT\\\":\\\"1GiB\\\",\\\"CC\\\":\\\"/usr/bin/aarch64-linux-gnu-gcc-13\\\",\\\"CXX\\\":\\\"/usr/bin/aarch64-linux-gnu-g++-13\\\",\\\"PINKHA_FRESH_FILES_FIXTURE_ROOT\\\":\\\"/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/fixtures\\\"}}\")",
+          "count": 1,
+          "priorSHA256": "71e1506fefa74c2ec61c07accb3963d233e3b7425b8667eb4be421042a6374b5",
+          "nextSHA256": "b078178cbf64ac394846aec95151d57b83cc20f62eb12b38cdb7fc22272ee8d9"
+        }
+      ],
+      "rules": 1,
+      "occurrences": 1,
+      "wholeForward": true,
+      "wholeInverse": true,
+      "allIntermediateSHA256": true,
+      "wholeReadBack": true,
+      "functionMap": [
+        {
+          "name": "need",
+          "ordinal": 0,
+          "indent": 0,
+          "startLine": 39,
+          "endLine": 43,
+          "bytes": 115,
+          "sha256": "6cf66118385b42adbf587d42a5a09f4a2568e71ae4d210559de2052f7efab002",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "whole_pin",
+          "ordinal": 1,
+          "indent": 0,
+          "startLine": 44,
+          "endLine": 50,
+          "bytes": 300,
+          "sha256": "cef3d85f174f1eb36e4f0c6affa80468f6a0a4555754caf185c344d73af8d575",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "plain",
+          "ordinal": 2,
+          "indent": 0,
+          "startLine": 51,
+          "endLine": 69,
+          "bytes": 810,
+          "sha256": "8c723645ed71f0992cacb77d6587c9cc5db589216f9d4e7124a3dea5ea58290f",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "canonical_hash",
+          "ordinal": 3,
+          "indent": 0,
+          "startLine": 70,
+          "endLine": 74,
+          "bytes": 174,
+          "sha256": "bc5e75641ccf9caad22d542c67e3428d2cd59ee9e6bf64472aa76f3fb282dd97",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "unique",
+          "ordinal": 4,
+          "indent": 0,
+          "startLine": 75,
+          "endLine": 82,
+          "bytes": 171,
+          "sha256": "508901f04f074c62ada8cec30a56d93786caa18613a2ec5fbd5550a2c0e2b8da",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "packet",
+          "ordinal": 5,
+          "indent": 0,
+          "startLine": 83,
+          "endLine": 90,
+          "bytes": 344,
+          "sha256": "cf553d7c7e71a7de19e9b45c671409be301a96208f52b3f8f979fcd1ddd0b892",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "absolute",
+          "ordinal": 6,
+          "indent": 0,
+          "startLine": 91,
+          "endLine": 99,
+          "bytes": 365,
+          "sha256": "3b87fe59a81b3cdf0c00c29522f93562ee9dc26162b8b5b398b65b6b4e5a9812",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "generated",
+          "ordinal": 7,
+          "indent": 0,
+          "startLine": 100,
+          "endLine": 106,
+          "bytes": 193,
+          "sha256": "5c8617229d2f4f9ead2fed9fe5070e8b8b76f030520bdaaec135af8787088f5e",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "source_path",
+          "ordinal": 8,
+          "indent": 0,
+          "startLine": 107,
+          "endLine": 118,
+          "bytes": 499,
+          "sha256": "9588373514f4a76e989284ade59d00ced5d2df2b138e42805d7513b6846d09b8",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "one_option",
+          "ordinal": 9,
+          "indent": 0,
+          "startLine": 119,
+          "endLine": 124,
+          "bytes": 181,
+          "sha256": "a738abc96af59d555e11f24188d46c3bbf9b176c340dc85ee8ad087aa5bbe41d",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "literal_includes",
+          "ordinal": 10,
+          "indent": 0,
+          "startLine": 125,
+          "endLine": 136,
+          "bytes": 494,
+          "sha256": "d38be34d538d1b54787fd39804f66480b889bd12a820e8e376be5c59004c6903",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "__init__",
+          "ordinal": 11,
+          "indent": 4,
+          "startLine": 145,
+          "endLine": 182,
+          "bytes": 2484,
+          "sha256": "74102b96402de08c6e765fc1c4e4c839c671facee5bb82d306f4d0a86ab37e70",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "tick",
+          "ordinal": 12,
+          "indent": 4,
+          "startLine": 183,
+          "endLine": 187,
+          "bytes": 228,
+          "sha256": "ff0b291fefe0c9eb523216b5e45a80312804c40eaf9e52193347f6eb9b3d1c5a",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "gnu_state",
+          "ordinal": 13,
+          "indent": 4,
+          "startLine": 188,
+          "endLine": 212,
+          "bytes": 1546,
+          "sha256": "9ea10e4832359b5db18727a089452992075669f102ff222bfb6d9fdbe8912266",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "osuser_state",
+          "ordinal": 14,
+          "indent": 4,
+          "startLine": 213,
+          "endLine": 241,
+          "bytes": 1764,
+          "sha256": "1f1af90a11982f39061a23572a777a6bbd4c0a27d0d7e8abadde01d647441de4",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "package_views",
+          "ordinal": 15,
+          "indent": 4,
+          "startLine": 242,
+          "endLine": 264,
+          "bytes": 1384,
+          "sha256": "c85db8ca030a68ba19a1180744b3bb25f93abbad311c026e8dfafd177851ea92",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "prepare",
+          "ordinal": 16,
+          "indent": 4,
+          "startLine": 265,
+          "endLine": 329,
+          "bytes": 3978,
+          "sha256": "7c86270a881e911a0af7f58b6eb9f501df8f668740ababfd1f8b7edf91882d61",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "recheck_sources",
+          "ordinal": 17,
+          "indent": 4,
+          "startLine": 330,
+          "endLine": 339,
+          "bytes": 376,
+          "sha256": "8ef1e9830bd8aa5d211122039e8c503724fb3c6fa9ebf0a33537bfa5ef6e808f",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "current_gnu",
+          "ordinal": 18,
+          "indent": 4,
+          "startLine": 340,
+          "endLine": 351,
+          "bytes": 715,
+          "sha256": "82a44198f991c85a57fab9be880412bae9aa806c3353c44d8664fa9a5b2b6a5b",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "generated_body",
+          "ordinal": 19,
+          "indent": 4,
+          "startLine": 352,
+          "endLine": 381,
+          "bytes": 1791,
+          "sha256": "d1b2227738cd5882405b43a1b218c20d53d68f570292214b9661756fa4fc015f",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "bind_family",
+          "ordinal": 20,
+          "indent": 4,
+          "startLine": 382,
+          "endLine": 396,
+          "bytes": 840,
+          "sha256": "7316a51b6263eea8144d95b427133b43ea0d18d3ab0d7b3a885ae38b969faeba",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "model_context",
+          "ordinal": 21,
+          "indent": 4,
+          "startLine": 397,
+          "endLine": 426,
+          "bytes": 1940,
+          "sha256": "d1b4847b48f6f7e7361a59e19536d72791a3ca4c5d385fd78bcec617c126a32b",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "command_rows",
+          "ordinal": 22,
+          "indent": 4,
+          "startLine": 427,
+          "endLine": 465,
+          "bytes": 2512,
+          "sha256": "61a91acd08dc69987536545e4b445074ad5b4e6baa3575424520c3e03e7f2f88",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "parse_cgo",
+          "ordinal": 23,
+          "indent": 4,
+          "startLine": 466,
+          "endLine": 512,
+          "bytes": 2904,
+          "sha256": "d95abaff90bf7b09bb2a1e30d9aaedf382937d746efd053ccb23450d541388d1",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "object_inputs",
+          "ordinal": 24,
+          "indent": 4,
+          "startLine": 513,
+          "endLine": 526,
+          "bytes": 755,
+          "sha256": "371692c33480feed02e1ce1ff846bf0d9da2a290c7c076a7d257a281d42ea810",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "compiler_prefix",
+          "ordinal": 25,
+          "indent": 4,
+          "startLine": 527,
+          "endLine": 543,
+          "bytes": 981,
+          "sha256": "679abfbac126d1f22db338de6dceebcd6aafa6e0c71a6ba61a166a371aec67bf",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "parse_gnu",
+          "ordinal": 26,
+          "indent": 4,
+          "startLine": 544,
+          "endLine": 611,
+          "bytes": 4601,
+          "sha256": "605a55dfd0d9ce27cc8642948790cba767cbbd04a6911583276430a893e24743",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "validate_generated",
+          "ordinal": 27,
+          "indent": 4,
+          "startLine": 612,
+          "endLine": 736,
+          "bytes": 8852,
+          "sha256": "5f325491434c1d6260efc75334e7b36f6ea2c6411b676df28970311978985e56",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "qualify_family",
+          "ordinal": 28,
+          "indent": 4,
+          "startLine": 737,
+          "endLine": 809,
+          "bytes": 4571,
+          "sha256": "294ddf252b959c724f634d0987415dac440a9774f97736e84ce663bb26299a0e",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "__call__",
+          "ordinal": 29,
+          "indent": 4,
+          "startLine": 810,
+          "endLine": 893,
+          "bytes": 5382,
+          "sha256": "47f3343d854391bad45436d11261fb34a55e309b6942ae62230956b5f0ff474f",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "audit_retained",
+          "ordinal": 30,
+          "indent": 4,
+          "startLine": 894,
+          "endLine": 913,
+          "bytes": 988,
+          "sha256": "b12c312ab1b8cef0c79c5e796d14d65124ba3781cc9bb59dcf799716996c7af0",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "summary",
+          "ordinal": 31,
+          "indent": 4,
+          "startLine": 914,
+          "endLine": 925,
+          "bytes": 788,
+          "sha256": "1b601b822ccc6eb6b75958c2c1e7ad836e7139193c529ca4e721406c84a8bc55",
+          "wholePredecessorExact": true
+        }
+      ]
+    },
+    {
+      "name": "aggregateModelBinding",
+      "current": {
+        "gitBlob": "0390f100d98ac6462d439ffd888622490853f463",
+        "bytes": 108021,
+        "sha256": "ebf53bb0c0aaa5fd666e70831ec9e2cf9b5226d34299bcdc9929b4b8dd2564a6"
+      },
+      "predecessor": {
+        "gitBlob": "e2a45737c1834a6494a696b9d05e0de794c6937b",
+        "bytes": 108006,
+        "sha256": "5935acf71783c69332800230b6cfd289e80bd1ae4aa87f190aca671095ec705d"
+      },
+      "literalRules": [
+        {
+          "label": "Whole current1742 source/model/owned/auditor dependency pins only",
+          "before": "CONTROLS = json.loads(\"{\\\"resources\\\":{\\\"name\\\":\\\"native56_resources.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"448c8e9c85a91b7527c7cfa01dd07ac5831524d1\\\",\\\"bytes\\\":64566,\\\"sha256\\\":\\\"c5f4356d2427b662464f88d1cf97404dae451d09ec6ee040b25b07f314146edb\\\"}},\\\"source\\\":{\\\"name\\\":\\\"native56_source.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"6ca04734d780958d64f83b3d2dcb0427a839405f\\\",\\\"bytes\\\":31250,\\\"sha256\\\":\\\"7874bba253c50e6c9a11c38b880f42efa3c5f0e60b0ca36009cdc3d6a71a61af\\\"}},\\\"public\\\":{\\\"name\\\":\\\"native56_public_inputs.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"4b7902261d7b703eaeb5698975e13f4abc6685c7\\\",\\\"bytes\\\":60504,\\\"sha256\\\":\\\"93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338\\\"}},\\\"models\\\":{\\\"name\\\":\\\"native56_models.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"d0e1ae02c939ad5862be093ac6427f2f8cbd45aa\\\",\\\"bytes\\\":57871,\\\"sha256\\\":\\\"1752307a84de8b21832da0bb1fe1b21c04a2bc60af1f36c81e463d925da0163f\\\"}},\\\"owned\\\":{\\\"name\\\":\\\"native56_owned_files.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"d181c0d15b1514f1bb84629ac520f0793bfd3f3b\\\",\\\"bytes\\\":28317,\\\"sha256\\\":\\\"b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c\\\"}},\\\"cgo\\\":{\\\"name\\\":\\\"native56_current_cgo.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"61e47f2bfb9f16ad8df087ab777711ec25be8eed\\\",\\\"bytes\\\":62102,\\\"sha256\\\":\\\"3b1b81bded5766e08e72754955940067bea5244fbfd29ceb4c9b4d525ccb9593\\\"}},\\\"auditor\\\":{\\\"name\\\":\\\"native56_build_audit.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"f1a5984506978ce2d66e570c77a733d066df027b\\\",\\\"bytes\\\":69803,\\\"sha256\\\":\\\"4dfadf31a86f4ad8d203beb867b89abe7c5c1a2bc6f122c519accfc2954e0759\\\"}},\\\"mainHelper\\\":{\\\"name\\\":\\\"native56_generated_main.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"00211a6a967891e82cd5a00c4c1aa671695f0b96\\\",\\\"bytes\\\":25482,\\\"sha256\\\":\\\"44cd58bb937d2c8eeb1d76cab863c4fba55adfaa8c37edc264321f7bef90e33c\\\"}},\\\"GNU\\\":{\\\"name\\\":\\\"native56_gnu5_observation.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"668dd3c9423042b995710378c418afc0d50c9395\\\",\\\"bytes\\\":54139,\\\"sha256\\\":\\\"4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee\\\"}},\\\"osuserInputs\\\":{\\\"name\\\":\\\"native56_osuser_inputs.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"ad5c57069b06b7a4ebf419b11a3af1aba040011a\\\",\\\"bytes\\\":40147,\\\"sha256\\\":\\\"e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b\\\"}},\\\"osuserAdapter\\\":{\\\"name\\\":\\\"native56_osuser_adapter.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"ada5f981222c5da5ff46ab5aaf6ebb512ea306c8\\\",\\\"bytes\\\":26531,\\\"sha256\\\":\\\"01db6b5869ec2a066d10e208390a60920ff6d7341d92f4d4536ecf645194784d\\\"}},\\\"osuserCollector\\\":{\\\"name\\\":\\\"native56_osuser_collector.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"6e56d8a4824b84cb8947411c0e11b9009b629ee2\\\",\\\"bytes\\\":10378,\\\"sha256\\\":\\\"6d36bc2e8b917adcfbc3dde8e6f33767b2eec3670fd14206e3d66969000a8cfe\\\"}},\\\"f9\\\":{\\\"name\\\":\\\"native56_f9.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"e2155f395e5839ba0f8ed41e1057b9a228415f2c\\\",\\\"bytes\\\":9527,\\\"sha256\\\":\\\"f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56\\\"}},\\\"loopback\\\":{\\\"name\\\":\\\"native56_loopback_only.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"f85bdf2f1166488a48a21e61bf50193a51ee87fe\\\",\\\"bytes\\\":36759,\\\"sha256\\\":\\\"771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a\\\"}},\\\"release\\\":{\\\"name\\\":\\\"native56_release.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"0bf7b2b14ee4a2816a08d79848511602793a328f\\\",\\\"bytes\\\":29068,\\\"sha256\\\":\\\"c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855\\\"}},\\\"mounts\\\":{\\\"name\\\":\\\"native56_mount_view.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"3fc57379e74400127a243f55227a1e3d042be5c5\\\",\\\"bytes\\\":55860,\\\"sha256\\\":\\\"2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc\\\"}},\\\"sequence\\\":{\\\"name\\\":\\\"native56_sequence.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"e3d18056e942b026ea8d8d7375a488617f980bc7\\\",\\\"bytes\\\":33490,\\\"sha256\\\":\\\"b13f8fa4114ad79075a001d0ee2b92b82628f647597dfecb9d4c3fe5b5d29a6d\\\"}},\\\"ledger\\\":{\\\"name\\\":\\\"native56_event_ledger.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"5898454b195e54d1a73135677de641c4704c1a61\\\",\\\"bytes\\\":33604,\\\"sha256\\\":\\\"9ad5add0c8db650dcd1a592740f154b45bc5c00a086577f17f29d14f31756edb\\\"}},\\\"osuserQualifier\\\":{\\\"name\\\":\\\"native56_osuser_original_qualifier.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"a62b8e6d726ff193f3126d0ed428e5043ddf6044\\\",\\\"bytes\\\":50550,\\\"sha256\\\":\\\"f49d95e580464caa580e5046af8b2f307ffa124c42036b8992bfc25dda029f1f\\\"}},\\\"osuserFeeder\\\":{\\\"name\\\":\\\"native56_osuser_feeder.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"71326fa243acd53e4dd8da0581ccc97291874156\\\",\\\"bytes\\\":120867,\\\"sha256\\\":\\\"d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00\\\"}},\\\"loopbackQualifier\\\":{\\\"name\\\":\\\"native56_loopback_qualifier.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"ad37c552bd711fbfc875c3ba21a2aabbfe6c5f04\\\",\\\"bytes\\\":37568,\\\"sha256\\\":\\\"d12dd6be1f0f62d975d42f91747599c7a91054ea311070d368b35285761052d6\\\"}}}\")",
+          "after": "CONTROLS = json.loads(\"{\\\"resources\\\":{\\\"name\\\":\\\"native56_resources.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"448c8e9c85a91b7527c7cfa01dd07ac5831524d1\\\",\\\"bytes\\\":64566,\\\"sha256\\\":\\\"c5f4356d2427b662464f88d1cf97404dae451d09ec6ee040b25b07f314146edb\\\"}},\\\"source\\\":{\\\"name\\\":\\\"native56_source.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"7a0a3c5ca706cf485c16715a4169426786ece5fc\\\",\\\"bytes\\\":31262,\\\"sha256\\\":\\\"360e9c014b237495f363851008a1b2ab14cd08ca6302280e2642b735d57f14a8\\\"}},\\\"public\\\":{\\\"name\\\":\\\"native56_public_inputs.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"68958fc92225f3a15a65c68042abbff8ae6c601e\\\",\\\"bytes\\\":60503,\\\"sha256\\\":\\\"ceeadaccff68bcde7d6ceeab1808a21046ffb9f0c45948de2e2f211e19e54567\\\"}},\\\"models\\\":{\\\"name\\\":\\\"native56_models.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"bbfd6168f044d865e7150718ee08b86d91f118f2\\\",\\\"bytes\\\":58639,\\\"sha256\\\":\\\"272a5a237ca99a22d3812f46b5dfdb51c7a00f02b5098d94934b776e1d458ca3\\\"}},\\\"owned\\\":{\\\"name\\\":\\\"native56_owned_files.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"730cd446001354d6d202081e190e79c2aef2961d\\\",\\\"bytes\\\":28409,\\\"sha256\\\":\\\"802e9ade666ff8e4659dae83d023ab09f7b28b72c81833ae227b519bb7fb0789\\\"}},\\\"cgo\\\":{\\\"name\\\":\\\"native56_current_cgo.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"bcbcabd515578eacf2cc569fbb55fcbb2f4ca5db\\\",\\\"bytes\\\":62102,\\\"sha256\\\":\\\"b078178cbf64ac394846aec95151d57b83cc20f62eb12b38cdb7fc22272ee8d9\\\"}},\\\"auditor\\\":{\\\"name\\\":\\\"native56_build_audit.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"5ca53715507868540f9f4f97d9388c500e3b2f21\\\",\\\"bytes\\\":69815,\\\"sha256\\\":\\\"a47258c21eb4f5cbcb7f17357dc731dfe82287de0016eb7a689c8ff80a6c71c5\\\"}},\\\"mainHelper\\\":{\\\"name\\\":\\\"native56_generated_main.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"576cc4f51f599af56c7450a877fc40454aca6272\\\",\\\"bytes\\\":25558,\\\"sha256\\\":\\\"090db43cc43c136ba9b31b1011ecebdae6cffc9253e526ada6448467fd383251\\\"}},\\\"GNU\\\":{\\\"name\\\":\\\"native56_gnu5_observation.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"668dd3c9423042b995710378c418afc0d50c9395\\\",\\\"bytes\\\":54139,\\\"sha256\\\":\\\"4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee\\\"}},\\\"osuserInputs\\\":{\\\"name\\\":\\\"native56_osuser_inputs.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"ad5c57069b06b7a4ebf419b11a3af1aba040011a\\\",\\\"bytes\\\":40147,\\\"sha256\\\":\\\"e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b\\\"}},\\\"osuserAdapter\\\":{\\\"name\\\":\\\"native56_osuser_adapter.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"ada5f981222c5da5ff46ab5aaf6ebb512ea306c8\\\",\\\"bytes\\\":26531,\\\"sha256\\\":\\\"01db6b5869ec2a066d10e208390a60920ff6d7341d92f4d4536ecf645194784d\\\"}},\\\"osuserCollector\\\":{\\\"name\\\":\\\"native56_osuser_collector.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"6e56d8a4824b84cb8947411c0e11b9009b629ee2\\\",\\\"bytes\\\":10378,\\\"sha256\\\":\\\"6d36bc2e8b917adcfbc3dde8e6f33767b2eec3670fd14206e3d66969000a8cfe\\\"}},\\\"f9\\\":{\\\"name\\\":\\\"native56_f9.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"e2155f395e5839ba0f8ed41e1057b9a228415f2c\\\",\\\"bytes\\\":9527,\\\"sha256\\\":\\\"f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56\\\"}},\\\"loopback\\\":{\\\"name\\\":\\\"native56_loopback_only.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"f85bdf2f1166488a48a21e61bf50193a51ee87fe\\\",\\\"bytes\\\":36759,\\\"sha256\\\":\\\"771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a\\\"}},\\\"release\\\":{\\\"name\\\":\\\"native56_release.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"0bf7b2b14ee4a2816a08d79848511602793a328f\\\",\\\"bytes\\\":29068,\\\"sha256\\\":\\\"c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855\\\"}},\\\"mounts\\\":{\\\"name\\\":\\\"native56_mount_view.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"3fc57379e74400127a243f55227a1e3d042be5c5\\\",\\\"bytes\\\":55860,\\\"sha256\\\":\\\"2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc\\\"}},\\\"sequence\\\":{\\\"name\\\":\\\"native56_sequence.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"583a7f6e7b7ba036e3c7d6292e2921f950d536c5\\\",\\\"bytes\\\":33490,\\\"sha256\\\":\\\"e6fdddc11174238d0e54424699301615a2ec14df85000a806c78f50d65ca1065\\\"}},\\\"ledger\\\":{\\\"name\\\":\\\"native56_event_ledger.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"5898454b195e54d1a73135677de641c4704c1a61\\\",\\\"bytes\\\":33604,\\\"sha256\\\":\\\"9ad5add0c8db650dcd1a592740f154b45bc5c00a086577f17f29d14f31756edb\\\"}},\\\"osuserQualifier\\\":{\\\"name\\\":\\\"native56_osuser_original_qualifier.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"a62b8e6d726ff193f3126d0ed428e5043ddf6044\\\",\\\"bytes\\\":50550,\\\"sha256\\\":\\\"f49d95e580464caa580e5046af8b2f307ffa124c42036b8992bfc25dda029f1f\\\"}},\\\"osuserFeeder\\\":{\\\"name\\\":\\\"native56_osuser_feeder.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"71326fa243acd53e4dd8da0581ccc97291874156\\\",\\\"bytes\\\":120867,\\\"sha256\\\":\\\"d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00\\\"}},\\\"loopbackQualifier\\\":{\\\"name\\\":\\\"native56_loopback_qualifier.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"ad37c552bd711fbfc875c3ba21a2aabbfe6c5f04\\\",\\\"bytes\\\":37568,\\\"sha256\\\":\\\"d12dd6be1f0f62d975d42f91747599c7a91054ea311070d368b35285761052d6\\\"}}}\")",
+          "count": 1,
+          "priorSHA256": "5935acf71783c69332800230b6cfd289e80bd1ae4aa87f190aca671095ec705d",
+          "nextSHA256": "404e47db26a8445b238b1fe146347c370d796c859588c70ec97f95334c776848"
+        },
+        {
+          "label": "Whole actual current1742 data/model authority pins only",
+          "before": "DATA = json.loads(\"{\\\"combined\\\":{\\\"name\\\":\\\"source-map.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"b7fd27ae1e4dc17371d609f35ab0e26a17aa4492\\\",\\\"bytes\\\":393850,\\\"sha256\\\":\\\"7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2\\\"}},\\\"SDK\\\":{\\\"name\\\":\\\"sdk-source-map.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"99c640567edea4134e0bea3eae2460353eb1e9b1\\\",\\\"bytes\\\":164235,\\\"sha256\\\":\\\"beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425\\\"}},\\\"publicManifest\\\":{\\\"name\\\":\\\"public-inputs.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"eeb50818e9e1365062e141a595630370cc54dd75\\\",\\\"bytes\\\":2232149,\\\"sha256\\\":\\\"c7ea36b944c7d61480941d43682f86febff07334e3ce4313ecd8b9d6c4abc5a2\\\"}},\\\"retainedPublic\\\":{\\\"name\\\":\\\"retained-public-inputs.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"c73e6df109016feb36308aba87b7f3a06f7ccb5a\\\",\\\"bytes\\\":1531070,\\\"sha256\\\":\\\"cddcffcdb4186a791a54a2f69a2c64affc6a888aa67a59c90591e071d787f004\\\"}},\\\"sharedGNU\\\":{\\\"name\\\":\\\"shared-gnu-packet.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"3ae427536cdb2de7d72bde27047cfb2973c958e3\\\",\\\"bytes\\\":152926,\\\"sha256\\\":\\\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\\\"}},\\\"osuser\\\":{\\\"name\\\":\\\"osuser-packet.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"ef82f7002839ca84a3e958e465fb3037b477e702\\\",\\\"bytes\\\":37630,\\\"sha256\\\":\\\"78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5\\\"}},\\\"original\\\":{\\\"name\\\":\\\"original-source-map.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3\\\",\\\"bytes\\\":369957,\\\"sha256\\\":\\\"3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4\\\"}},\\\"metadataQualification\\\":{\\\"name\\\":\\\"metadata-qualification.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"d2dd2848d5fdbb835bac7bfca182eb35f7fdcd7d\\\",\\\"bytes\\\":340750,\\\"sha256\\\":\\\"f33cb4a65f69a7c69dde615df5c11c75c092cd3c25d146c29df4b62a2c5da81b\\\"}},\\\"metadataController\\\":{\\\"name\\\":\\\"metadata-controller.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"dbd35b6e0a2153685d52e40fa037d18ed68b4393\\\",\\\"bytes\\\":61900,\\\"sha256\\\":\\\"cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4\\\"}},\\\"metadataPacket\\\":{\\\"name\\\":\\\"metadata-packet.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"43e3dcf3f58c33d2b329087d581c166bed9ec6ab\\\",\\\"bytes\\\":2091019,\\\"sha256\\\":\\\"12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df\\\"}}}\")",
+          "after": "DATA = json.loads(\"{\\\"combined\\\":{\\\"name\\\":\\\"source-map.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"6a105138f1d6167b06f8bc6fc726205a059dbd98\\\",\\\"bytes\\\":398558,\\\"sha256\\\":\\\"42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16\\\"}},\\\"SDK\\\":{\\\"name\\\":\\\"sdk-source-map.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95\\\",\\\"bytes\\\":166640,\\\"sha256\\\":\\\"9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f\\\"}},\\\"publicManifest\\\":{\\\"name\\\":\\\"public-inputs.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"b55215fc297241f59584bda79b8faa07367fcaa8\\\",\\\"bytes\\\":2232148,\\\"sha256\\\":\\\"88ebd14d75d25e17884f9a3c7ead3f05f2fcb73cf572b0e04e367f23591731b5\\\"}},\\\"retainedPublic\\\":{\\\"name\\\":\\\"retained-public-inputs.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"c73e6df109016feb36308aba87b7f3a06f7ccb5a\\\",\\\"bytes\\\":1531070,\\\"sha256\\\":\\\"cddcffcdb4186a791a54a2f69a2c64affc6a888aa67a59c90591e071d787f004\\\"}},\\\"sharedGNU\\\":{\\\"name\\\":\\\"shared-gnu-packet.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"3ae427536cdb2de7d72bde27047cfb2973c958e3\\\",\\\"bytes\\\":152926,\\\"sha256\\\":\\\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\\\"}},\\\"osuser\\\":{\\\"name\\\":\\\"osuser-packet.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"ef82f7002839ca84a3e958e465fb3037b477e702\\\",\\\"bytes\\\":37630,\\\"sha256\\\":\\\"78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5\\\"}},\\\"original\\\":{\\\"name\\\":\\\"original-source-map.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3\\\",\\\"bytes\\\":369957,\\\"sha256\\\":\\\"3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4\\\"}},\\\"metadataQualification\\\":{\\\"name\\\":\\\"metadata-qualification.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"6ea1e2cf905b74d073972fe012d430d451fa95c1\\\",\\\"bytes\\\":148221,\\\"sha256\\\":\\\"a38f7afe701dd477f71da9f1a4f2a4f469bbac6e9a025c2ab4a838c57355de76\\\"}},\\\"metadataController\\\":{\\\"name\\\":\\\"metadata-controller.py\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"414321c9d11dbbdc47edf64b8d0edfdb32eeae88\\\",\\\"bytes\\\":56178,\\\"sha256\\\":\\\"2841aad13d6aa736a38c5e7d3b98a0284de020ca39de1fd2535acdbd588dc015\\\"}},\\\"metadataPacket\\\":{\\\"name\\\":\\\"metadata-packet.json\\\",\\\"pin\\\":{\\\"gitBlob\\\":\\\"bfe9b60edd9a0e97d907f3ec721b248318488b07\\\",\\\"bytes\\\":2090781,\\\"sha256\\\":\\\"06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a\\\"}}}\")",
+          "count": 1,
+          "priorSHA256": "404e47db26a8445b238b1fe146347c370d796c859588c70ec97f95334c776848",
+          "nextSHA256": "feca1716e36425729d7820723e99e130143239624378ab90be82564c2495e9c9"
+        },
+        {
+          "label": "Exact current staged endpoint cardinality and whole byte total",
+          "before": "need(len(self.combined[\"files\"]) == 1724 and\n             sum(row[\"bytes\"] for row in self.combined[\"files\"].values()) == 18515062,",
+          "after": "need(len(self.combined[\"files\"]) == 1742 and\n             sum(row[\"bytes\"] for row in self.combined[\"files\"].values()) == 18652385,",
+          "count": 1,
+          "priorSHA256": "feca1716e36425729d7820723e99e130143239624378ab90be82564c2495e9c9",
+          "nextSHA256": "bf3bef968ef48834fcfbdeb9cd19a0b881602179d9fad08c98de875eade830da"
+        },
+        {
+          "label": "Genuine current ANY904 candidate physical owner",
+          "before": "\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate\",\n            [2049, 2902253, 16832, 0, 0], private=True)",
+          "after": "\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate\",\n            [2049, 2911388, 16832, 0, 0], private=True)",
+          "count": 1,
+          "priorSHA256": "bf3bef968ef48834fcfbdeb9cd19a0b881602179d9fad08c98de875eade830da",
+          "nextSHA256": "e6fd12140a0cb1b0424e4d7116856511f1f7d089ea543c3b809e76d90459f199"
+        },
+        {
+          "label": "Genuine current SDK838 candidate physical owner",
+          "before": "\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate\",\n            [2049, 2898352, 16832, 0, 0], private=True)",
+          "after": "\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate\",\n            [2049, 2911391, 16832, 0, 0], private=True)",
+          "count": 1,
+          "priorSHA256": "e6fd12140a0cb1b0424e4d7116856511f1f7d089ea543c3b809e76d90459f199",
+          "nextSHA256": "fe9d266a88c337f1d6c14648a2f725ebdb883e311f3bc88b1b78ad6c0050a96a"
+        },
+        {
+          "label": "Exact current compiled project direct source union",
+          "before": "need(len(external) == 4554 and len(projects) == 562,",
+          "after": "need(len(external) == 4554 and len(projects) == 576,",
+          "count": 1,
+          "priorSHA256": "fe9d266a88c337f1d6c14648a2f725ebdb883e311f3bc88b1b78ad6c0050a96a",
+          "nextSHA256": "5c5b2db716847c64d5ff6cdc756173bbdb90fbeb610e507fd1840735998eddef"
+        },
+        {
+          "label": "Exact current compiled whole direct union receipt",
+          "before": "\"totalDirectPaths\": 5116, \"sourceMaps\":",
+          "after": "\"totalDirectPaths\": 5130, \"sourceMaps\":",
+          "count": 1,
+          "priorSHA256": "5c5b2db716847c64d5ff6cdc756173bbdb90fbeb610e507fd1840735998eddef",
+          "nextSHA256": "9ad6251ce3ef450fc101840ea1d35f8363d962e8acbaf02b5b9b8fbf1430135d"
+        },
+        {
+          "label": "Current compact staged-source identity",
+          "before": "return {\"files\": 1724, \"bytes\": 18515062,",
+          "after": "return {\"files\": 1742, \"bytes\": 18652385,",
+          "count": 1,
+          "priorSHA256": "9ad6251ce3ef450fc101840ea1d35f8363d962e8acbaf02b5b9b8fbf1430135d",
+          "nextSHA256": "25581c5e3d211c1242059ff8c87ae3d16c34d63951850b2d56507466733ae433"
+        },
+        {
+          "label": "Whole actual trace joins the current complete compiled source union",
+          "before": "self.reports[\"compiledSourceUnion\"][\"totalDirectPaths\"] == 5116,",
+          "after": "self.reports[\"compiledSourceUnion\"][\"totalDirectPaths\"] == 5130,",
+          "count": 1,
+          "priorSHA256": "25581c5e3d211c1242059ff8c87ae3d16c34d63951850b2d56507466733ae433",
+          "nextSHA256": "40fb1cf4bd177919aa04f929dbbb2492b40cf36f98ef3632e05692b2734a0049"
+        },
+        {
+          "label": "Provisional result explicitly reports the selected current SDK838/ANY904 scope",
+          "before": "\"sourceScope\": \"frozen SDK827 plus ANY897; prospective W3 changes are separate\",",
+          "after": "\"sourceScope\": \"frozen current SDK838 plus ANY904; exact selected1742 source maps\",",
+          "count": 1,
+          "priorSHA256": "40fb1cf4bd177919aa04f929dbbb2492b40cf36f98ef3632e05692b2734a0049",
+          "nextSHA256": "ebf53bb0c0aaa5fd666e70831ec9e2cf9b5226d34299bcdc9929b4b8dd2564a6"
+        }
+      ],
+      "rules": 10,
+      "occurrences": 10,
+      "wholeForward": true,
+      "wholeInverse": true,
+      "allIntermediateSHA256": true,
+      "wholeReadBack": true,
+      "functionMap": [
+        {
+          "name": "need",
+          "ordinal": 0,
+          "indent": 0,
+          "startLine": 52,
+          "endLine": 55,
+          "bytes": 101,
+          "sha256": "a51c0d0add9fb6e44639508fc39d1e17e0812ac702396dd03f15f22936029618",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "metadata",
+          "ordinal": 1,
+          "indent": 0,
+          "startLine": 56,
+          "endLine": 60,
+          "bytes": 252,
+          "sha256": "6d5db2ff302d831509b2d57a797ca04cd3f620d37daf5a79f35c0cc78e2ce3ed",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "owner5",
+          "ordinal": 2,
+          "indent": 0,
+          "startLine": 61,
+          "endLine": 63,
+          "bytes": 44,
+          "sha256": "437fa37e8dccddc238ce45c2e37220ce58a91bdd5ea1b799d51822872c9f903c",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "identity",
+          "ordinal": 3,
+          "indent": 0,
+          "startLine": 64,
+          "endLine": 70,
+          "bytes": 308,
+          "sha256": "73bc345c44db53654e6af2baf6f714cded2a964d9b78c97fdd7edfb4e0762369",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "whole_pin",
+          "ordinal": 4,
+          "indent": 0,
+          "startLine": 71,
+          "endLine": 76,
+          "bytes": 287,
+          "sha256": "8ae37c0576fab917449e06bd88d2242d0bbdf11db2d4ea5fb608696c9150f8a7",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "checked_pin",
+          "ordinal": 5,
+          "indent": 0,
+          "startLine": 77,
+          "endLine": 84,
+          "bytes": 431,
+          "sha256": "59dd49765803fa05b4e5687bc2a7f06c83cffd7d33b3b86b59136e3ea2da7eeb",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "plain",
+          "ordinal": 6,
+          "indent": 0,
+          "startLine": 85,
+          "endLine": 98,
+          "bytes": 629,
+          "sha256": "91f9e848d5c3cff3d3d500d8a0e7753f43b6a13bfe3916c0e66f9c2f11a4c063",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "canonical",
+          "ordinal": 7,
+          "indent": 0,
+          "startLine": 99,
+          "endLine": 102,
+          "bytes": 171,
+          "sha256": "7429793e91b48c03631db8e7bfa8c4044315b713105fe3ff1b922b000abf1503",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "unique",
+          "ordinal": 8,
+          "indent": 0,
+          "startLine": 103,
+          "endLine": 109,
+          "bytes": 167,
+          "sha256": "3d2c5fb883a011ec1237a816e232c7d1db533cbad3b55d63d501b0955eac323c",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "parse",
+          "ordinal": 9,
+          "indent": 0,
+          "startLine": 110,
+          "endLine": 115,
+          "bytes": 303,
+          "sha256": "333c2585cdf6ad5ad69359d71892c25cc5569c23ecf13f0eccc941bb086ba372",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "absolute",
+          "ordinal": 10,
+          "indent": 0,
+          "startLine": 116,
+          "endLine": 122,
+          "bytes": 343,
+          "sha256": "e4eb7c900aeda202736e2e9db6505d9719b454c984b7f5ec435924e387d557d4",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "normal",
+          "ordinal": 11,
+          "indent": 0,
+          "startLine": 123,
+          "endLine": 129,
+          "bytes": 359,
+          "sha256": "97c0aabb59ee6193d2ae48b0dbedb89f5b64e6ef92feda2df881ab26a0010a62",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "__init__",
+          "ordinal": 12,
+          "indent": 4,
+          "startLine": 138,
+          "endLine": 149,
+          "bytes": 476,
+          "sha256": "37e7b7cfde568d35624e526b8508693ec94e29684ce34ace6f29748cdc910ddc",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "tick",
+          "ordinal": 13,
+          "indent": 4,
+          "startLine": 150,
+          "endLine": 155,
+          "bytes": 301,
+          "sha256": "b71afbf404be36418f0e24ceb58e1541dc7f4707e2577d8494638371c9b0b7d2",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "acquire",
+          "ordinal": 14,
+          "indent": 4,
+          "startLine": 156,
+          "endLine": 192,
+          "bytes": 1833,
+          "sha256": "e694e47452f1f03ca87201c7990c2763c8db47700f5b9e7f2de7c50a30fc90df",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "close_fd",
+          "ordinal": 15,
+          "indent": 4,
+          "startLine": 193,
+          "endLine": 216,
+          "bytes": 1194,
+          "sha256": "c2256144f67cc3d8219831fa85e39ecb3c9d148c7673d654a6dbbc1b1ed341ad",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "directory",
+          "ordinal": 16,
+          "indent": 4,
+          "startLine": 217,
+          "endLine": 260,
+          "bytes": 2214,
+          "sha256": "d1f3665bfb544642a4b8245e9b78956e1f1885658ae4334c2d3d386c80957f7e",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "read",
+          "ordinal": 17,
+          "indent": 4,
+          "startLine": 261,
+          "endLine": 342,
+          "bytes": 4338,
+          "sha256": "92f2fd723f0485ccf69bd7c07ba145009ceada49275dcffa932325371c98ba5b",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "pin_callback",
+          "ordinal": 18,
+          "indent": 4,
+          "startLine": 343,
+          "endLine": 348,
+          "bytes": 288,
+          "sha256": "5e2c7a81ae5edc60ed1aa2cb865da08f1ddf0eddce0e568e16db695e56975fc8",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "current_lineage",
+          "ordinal": 19,
+          "indent": 4,
+          "startLine": 349,
+          "endLine": 357,
+          "bytes": 377,
+          "sha256": "c98bb9fd2c3eeec45a64f02561a83cac901fbcc8d87ac6a20e8b3e7b2906c29f",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "record_output_creation",
+          "ordinal": 20,
+          "indent": 4,
+          "startLine": 358,
+          "endLine": 374,
+          "bytes": 1094,
+          "sha256": "7fbfe80cafcc2db86f6f28efd8a95e05b14b02f7e2b2eff494ad75b530e5531b",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "metadata_row",
+          "ordinal": 21,
+          "indent": 4,
+          "startLine": 375,
+          "endLine": 399,
+          "bytes": 1150,
+          "sha256": "ba66f4a6532676faf9543f78867cb2608077e49471292c80667f3eb80795cc1a",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "audit",
+          "ordinal": 22,
+          "indent": 4,
+          "startLine": 400,
+          "endLine": 417,
+          "bytes": 1016,
+          "sha256": "e0b1ef10babbfce69b7ce58777e403544a39f6d573db28b28837472eef2c3174",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "proc_status",
+          "ordinal": 23,
+          "indent": 4,
+          "startLine": 418,
+          "endLine": 442,
+          "bytes": 1165,
+          "sha256": "2b3d3f41d120553dd937b7849f7e8aa5162606605ea4887e08528d210fd8d592",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "namespaces",
+          "ordinal": 24,
+          "indent": 4,
+          "startLine": 443,
+          "endLine": 450,
+          "bytes": 285,
+          "sha256": "9bcb490ae26efda05b7c620f76b1cb61890a16824875a776618e6e1047a5ef9b",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "close",
+          "ordinal": 25,
+          "indent": 4,
+          "startLine": 451,
+          "endLine": 467,
+          "bytes": 798,
+          "sha256": "2587200d5d9da91de0d2f551642c055b9363bdf314528c5b9c38bbb8a89d45ff",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "loaded_module",
+          "ordinal": 26,
+          "indent": 0,
+          "startLine": 468,
+          "endLine": 478,
+          "bytes": 488,
+          "sha256": "be818dee092fd150d984608891a1c1af6638ea678e91f47355752053dda1ca0a",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "limit_pair",
+          "ordinal": 27,
+          "indent": 0,
+          "startLine": 479,
+          "endLine": 485,
+          "bytes": 251,
+          "sha256": "656f392bf7b31712e5ff18b98fbd47522dd73229aba302521da0a3be262f246f",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "thaw",
+          "ordinal": 28,
+          "indent": 0,
+          "startLine": 486,
+          "endLine": 497,
+          "bytes": 354,
+          "sha256": "5628f0baae4c59210c4ef4f304648a8052e0b22742ccab72aeafdf52097e48b5",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "__init__",
+          "ordinal": 29,
+          "indent": 4,
+          "startLine": 506,
+          "endLine": 559,
+          "bytes": 3434,
+          "sha256": "7d9bde578a5d84c42b8978b3ec136be9e2dcf9cca7932defd1e62a632693ca73",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "load_entry",
+          "ordinal": 30,
+          "indent": 4,
+          "startLine": 560,
+          "endLine": 622,
+          "bytes": 4153,
+          "sha256": "ed542314e9119ac82f249fe61e4074af6871f11c0e286acfd03e26ffd330c2b0",
+          "wholePredecessorExact": false
+        },
+        {
+          "name": "_deadline",
+          "ordinal": 31,
+          "indent": 4,
+          "startLine": 623,
+          "endLine": 627,
+          "bytes": 179,
+          "sha256": "5585a68f328df3be6477be1db9c416937192ef5c42b193d98faf63fe69710c8c",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "_checkpoint",
+          "ordinal": 32,
+          "indent": 4,
+          "startLine": 628,
+          "endLine": 650,
+          "bytes": 1158,
+          "sha256": "cca838b400f7a016b906f0b3f267c63e0964b3c182ec8e815f7e004688509d19",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "actual_dependency_pins",
+          "ordinal": 33,
+          "indent": 4,
+          "startLine": 651,
+          "endLine": 658,
+          "bytes": 434,
+          "sha256": "af95a8d6c1b43c6f231e384ff055b9d8032dddc04cd737451f1cf614ef81f079",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "fresh_module",
+          "ordinal": 34,
+          "indent": 4,
+          "startLine": 659,
+          "endLine": 664,
+          "bytes": 276,
+          "sha256": "dba3991117c97fd0d6c3616b565503e5b4822713b8d1fde1ec40f556d939289f",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "anchor",
+          "ordinal": 35,
+          "indent": 4,
+          "startLine": 665,
+          "endLine": 670,
+          "bytes": 305,
+          "sha256": "64dccd38e4075dc514916533f18b326861a12a574e3a7db5c1011b9cd4b48eac",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "no_effect_metadata",
+          "ordinal": 36,
+          "indent": 4,
+          "startLine": 671,
+          "endLine": 698,
+          "bytes": 1497,
+          "sha256": "35938fd65746bb3dc89af2216a06261805c9f72157d4a425edbb62fac03ac60b",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "qualify_release",
+          "ordinal": 37,
+          "indent": 4,
+          "startLine": 699,
+          "endLine": 737,
+          "bytes": 2590,
+          "sha256": "4ee9c800bb863222234178691dce3ecc815b13ae01de6c5d5245c0f261651618",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "admit_and_stage",
+          "ordinal": 38,
+          "indent": 4,
+          "startLine": 738,
+          "endLine": 784,
+          "bytes": 2706,
+          "sha256": "8ff8c233b0855cd71b75916dee024755c1ab7afd571bf14f896d7d391de478f1",
+          "wholePredecessorExact": false
+        },
+        {
+          "name": "install_private_view",
+          "ordinal": 39,
+          "indent": 4,
+          "startLine": 785,
+          "endLine": 821,
+          "bytes": 2296,
+          "sha256": "377f49b87bbbe7105fcc4641b94c0e944f7cd4195f617a79850a6c319cb66c97",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "model_bindings",
+          "ordinal": 40,
+          "indent": 4,
+          "startLine": 822,
+          "endLine": 829,
+          "bytes": 328,
+          "sha256": "15d55953609018448aa5e9325f8c9a802d7d5cee2b017be84378d640490c9a51",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "qualify_model_source_rows",
+          "ordinal": 41,
+          "indent": 4,
+          "startLine": 830,
+          "endLine": 856,
+          "bytes": 1801,
+          "sha256": "46bd12ba4ca53bea1c2156ad72be9b94bb214ad06e60ab2bdbf02a9f635f78b2",
+          "wholePredecessorExact": false
+        },
+        {
+          "name": "prepare_inputs",
+          "ordinal": 42,
+          "indent": 4,
+          "startLine": 857,
+          "endLine": 927,
+          "bytes": 4763,
+          "sha256": "d2d7ec7e5ac25eb1eb58e9c63a2506b547a0e0c902b2762f895783e6c1c868bb",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "check_model_files",
+          "ordinal": 43,
+          "indent": 4,
+          "startLine": 928,
+          "endLine": 941,
+          "bytes": 842,
+          "sha256": "7d39077fc9a66b2f868f7e783e80dfa10ef6f214490735d9cabdaf86b01bb881",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "current_parent_context",
+          "ordinal": 44,
+          "indent": 4,
+          "startLine": 942,
+          "endLine": 950,
+          "bytes": 466,
+          "sha256": "cf5b1a072caea59607edda843b44b99369a99d3509f38e45a4156e2888bc4a83",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "python_alias",
+          "ordinal": 45,
+          "indent": 4,
+          "startLine": 951,
+          "endLine": 1001,
+          "bytes": 2924,
+          "sha256": "131bb77fd4af5e099338496103c947b0de603a6e90e0bc0ffad6286549ea71b4",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "qualify_invocation_binaries",
+          "ordinal": 46,
+          "indent": 4,
+          "startLine": 1002,
+          "endLine": 1040,
+          "bytes": 2538,
+          "sha256": "963e69ee976139482270ce0ea1298c2ad00839b50c439bfb12032823f449c805",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "recheck_binaries",
+          "ordinal": 47,
+          "indent": 4,
+          "startLine": 1041,
+          "endLine": 1057,
+          "bytes": 1040,
+          "sha256": "a1bb6fbd12310316ed8083d5acfdddb27380063dc5c2b6d71ffd45652ddda591",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "qualify_assembly_inputs",
+          "ordinal": 48,
+          "indent": 4,
+          "startLine": 1058,
+          "endLine": 1115,
+          "bytes": 3651,
+          "sha256": "d2c3090968daac4eeb489f48b9325b43c90fe6b111584bb5b7cb7ffc7d7c507c",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "compact_source_summary",
+          "ordinal": 49,
+          "indent": 4,
+          "startLine": 1116,
+          "endLine": 1123,
+          "bytes": 428,
+          "sha256": "60536e8d400397b45a77b821e539dffcb3822f4bc5d2bceec358f4fd23d7d1f1",
+          "wholePredecessorExact": false
+        },
+        {
+          "name": "finish_input_binding",
+          "ordinal": 50,
+          "indent": 4,
+          "startLine": 1124,
+          "endLine": 1176,
+          "bytes": 3630,
+          "sha256": "2385d4747838cb6773ae704b5bcb088fcee7441e306436b489e074507a17a958",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "assert_invocation_binding",
+          "ordinal": 51,
+          "indent": 4,
+          "startLine": 1177,
+          "endLine": 1197,
+          "bytes": 1308,
+          "sha256": "4c0384104515a7db072b2ae42f63ab1e4b32dbf989956754bb159c29260a86ec",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "guard",
+          "ordinal": 52,
+          "indent": 4,
+          "startLine": 1198,
+          "endLine": 1222,
+          "bytes": 1287,
+          "sha256": "f63e3408a9285c4a470d73d895af8e65f51eaf83c251e5f1db3863319efa54a5",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "verify_launch_anchors",
+          "ordinal": 53,
+          "indent": 4,
+          "startLine": 1223,
+          "endLine": 1247,
+          "bytes": 1437,
+          "sha256": "32a0d96e911c24ee49f8896b0273a64a8668023983e04cb6fb1213fb1da80a75",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "qualified_model_packages",
+          "ordinal": 54,
+          "indent": 4,
+          "startLine": 1248,
+          "endLine": 1250,
+          "bytes": 120,
+          "sha256": "aaad719c16ccba3ff7af43c24acda50baafb19226281940d5bd79ae94ca71cf1",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "qualified_command_packages",
+          "ordinal": 55,
+          "indent": 4,
+          "startLine": 1251,
+          "endLine": 1253,
+          "bytes": 124,
+          "sha256": "89897b66364c0edb755be4fd3f589970b8108eceaada1a81c562203ddda2243c",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "recheck_command_inputs",
+          "ordinal": 56,
+          "indent": 4,
+          "startLine": 1254,
+          "endLine": 1279,
+          "bytes": 1342,
+          "sha256": "a29b5f3757a1a26988b398b83d88616ee38d53e426f5b01402ab6f7792ccf28a",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "persist_command",
+          "ordinal": 57,
+          "indent": 4,
+          "startLine": 1280,
+          "endLine": 1285,
+          "bytes": 277,
+          "sha256": "67e6b05122eb8a76cf3f2b5f06165c2cd8127a428a103d9c35710bfe23ee9ae0",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "read_original_log",
+          "ordinal": 58,
+          "indent": 4,
+          "startLine": 1286,
+          "endLine": 1288,
+          "bytes": 111,
+          "sha256": "90b4ca64e91789281972786386ab9f77be63ecf1237c6f2033ec0b1874de0ace",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "bind_closed_work",
+          "ordinal": 59,
+          "indent": 4,
+          "startLine": 1289,
+          "endLine": 1307,
+          "bytes": 996,
+          "sha256": "32ea32fd781c855d793eef37815fe944e7ec7dc9574f58550b6dcfc6442ca1e2",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "qualify_loopback_receipt",
+          "ordinal": 60,
+          "indent": 4,
+          "startLine": 1308,
+          "endLine": 1338,
+          "bytes": 2116,
+          "sha256": "2b0a58dfff2373bcbb272af4a36941797e54acdf99c89b64d25510c8fa56d238",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "verify_mount",
+          "ordinal": 61,
+          "indent": 4,
+          "startLine": 1339,
+          "endLine": 1350,
+          "bytes": 537,
+          "sha256": "9ab20203ef1de39e9f6de6a02f64ea2c8b02f1a8c9117d3dc2f94cebe306cd12",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "public_evidence",
+          "ordinal": 62,
+          "indent": 4,
+          "startLine": 1351,
+          "endLine": 1385,
+          "bytes": 2048,
+          "sha256": "6c683d95357e5a0752d4414db13e75ff750c1046445c670065cc0a652006daf7",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "tool_observation",
+          "ordinal": 63,
+          "indent": 4,
+          "startLine": 1386,
+          "endLine": 1412,
+          "bytes": 1534,
+          "sha256": "a8f5ae31232a40929dbc047ac757cd7c4e294678c4b7acc14a3385b53af692c3",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "qualify_complete_build_trace",
+          "ordinal": 64,
+          "indent": 4,
+          "startLine": 1413,
+          "endLine": 1462,
+          "bytes": 3280,
+          "sha256": "2bd18684965e576355eab74174f475a697467aec457af14225921520e86353a7",
+          "wholePredecessorExact": false
+        },
+        {
+          "name": "retain_command_evidence",
+          "ordinal": 65,
+          "indent": 4,
+          "startLine": 1463,
+          "endLine": 1484,
+          "bytes": 1486,
+          "sha256": "974ae18a887dbf4f2c0a1dc9fb8bd3219814c71e8fea19196ecbd44bcfcf73ea",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "recheck_all_inputs_and_source",
+          "ordinal": 66,
+          "indent": 4,
+          "startLine": 1485,
+          "endLine": 1514,
+          "bytes": 1866,
+          "sha256": "f63ecbee53885e556546d2b90a67caee8cf0313a53185e196ba9f07f187a351b",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "final_input_check",
+          "ordinal": 67,
+          "indent": 4,
+          "startLine": 1515,
+          "endLine": 1536,
+          "bytes": 1193,
+          "sha256": "5873ba1e7cd4b6339aa2bb1a8038738d9b731cd19e1d492bdb25f08fc9611489",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "final_summary",
+          "ordinal": 68,
+          "indent": 4,
+          "startLine": 1537,
+          "endLine": 1583,
+          "bytes": 3056,
+          "sha256": "376e5899cb0c57ab167ba41e53033a198917dfee4ac8df397387687444fad0e8",
+          "wholePredecessorExact": false
+        },
+        {
+          "name": "perform",
+          "ordinal": 69,
+          "indent": 4,
+          "startLine": 1584,
+          "endLine": 1593,
+          "bytes": 484,
+          "sha256": "7015572d14334ca1b0e0abeb2799f16a376955c1dec4c12d5846c6714762a7ba",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "failure_evidence",
+          "ordinal": 70,
+          "indent": 4,
+          "startLine": 1594,
+          "endLine": 1618,
+          "bytes": 1452,
+          "sha256": "d8abfc502aac3b033aa506de9c58ccf8eda594b381171a3f95a753391655e5a3",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "close",
+          "ordinal": 71,
+          "indent": 4,
+          "startLine": 1619,
+          "endLine": 1659,
+          "bytes": 2397,
+          "sha256": "dca93d3d1b5269203f6da7ee25c2d34202d0f195c227b70d6208b811b66a9395",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "only_standard_descriptors",
+          "ordinal": 72,
+          "indent": 0,
+          "startLine": 1660,
+          "endLine": 1699,
+          "bytes": 1765,
+          "sha256": "36ed6394ac3ef7c764cafdf9eabc2a878b4d3e0ab9de1fef94b0eac7cfe479b1",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "run_installed_owner",
+          "ordinal": 73,
+          "indent": 0,
+          "startLine": 1700,
+          "endLine": 1775,
+          "bytes": 4175,
+          "sha256": "65a064961243e54a7c52533e2cd9c809c7f0cf64f98398b8ab0999670d120849",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "final_deadline",
+          "ordinal": 74,
+          "indent": 4,
+          "startLine": 1707,
+          "endLine": 1775,
+          "bytes": 3848,
+          "sha256": "295260dd8b3f57b3652af62469292cb49b7b8e964a0a66980d7b2f9b2b3a09c1",
+          "wholePredecessorExact": true
+        },
+        {
+          "name": "main",
+          "ordinal": 75,
+          "indent": 0,
+          "startLine": 1776,
+          "endLine": 1793,
+          "bytes": 678,
+          "sha256": "73827a09b3304770583b79e270d4f6b048c88ee1342e3ee55ea06f38d54d8964",
+          "wholePredecessorExact": true
+        }
+      ]
+    }
+  ],
+  "totalRules": 14,
+  "totalOccurrences": 14,
+  "previousReaderProof": {
+    "gitBlob": "6316ee1a4b80c05045e07a618662287966406dc4",
+    "bytes": 107999,
+    "sha256": "47cd6869d555030b5a859d204b23a38e54bdf67296fe192676211531fbe3062c"
+  },
+  "readerPeer": {
+    "gitBlob": "9291c51f6c7f5fcb7a54b3d26511ad0560a76e0a",
+    "bytes": 11189,
+    "sha256": "4eac0f1f9dc5b4e5b118474ee3ffb4cc32ad5c7cbd596c1fee6bcc52af973575"
+  },
+  "previousFourComponentProof": {
+    "gitBlob": "e5dc2e66163af58ff2ce2f6d5f9a7abf54a9acec",
+    "bytes": 101836,
+    "sha256": "5049e783c580907a58301147d4fcb3287c246c2117e1eb85c5a352e5d60ca1a0"
+  },
+  "sourceData": {
+    "combined": {
+      "gitBlob": "6a105138f1d6167b06f8bc6fc726205a059dbd98",
+      "bytes": 398558,
+      "sha256": "42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16"
+    },
+    "SDK": {
+      "gitBlob": "c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95",
+      "bytes": 166640,
+      "sha256": "9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f"
+    },
+    "metadataAuthority": {
+      "gitBlob": "6ea1e2cf905b74d073972fe012d430d451fa95c1",
+      "bytes": 148221,
+      "sha256": "a38f7afe701dd477f71da9f1a4f2a4f469bbac6e9a025c2ab4a838c57355de76"
+    },
+    "modelManifest": {
+      "gitBlob": "212e0110490687a47401c2b389b49827e166eb3c",
+      "bytes": 43988,
+      "sha256": "f1a6f35179920c876c9112b8e14ab1ca6099beedeb72d9c041959411623cfca8"
+    },
+    "sourceSpecification": {
+      "schema": "pinkha-native56-fixed-source-stage-spec-v1",
+      "roots": {
+        "ANY": {
+          "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate",
+          "owner": [
+            "2049",
+            "2911388",
+            "16832",
+            "0",
+            "0"
+          ],
+          "files": 904,
+          "bytes": 10844293,
+          "emptySDKMountpointOwner": [
+            "2049",
+            "2913925",
+            "16832",
+            "0",
+            "0"
+          ]
+        },
+        "SDK": {
+          "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate",
+          "owner": [
+            "2049",
+            "2911391",
+            "16832",
+            "0",
+            "0"
+          ],
+          "files": 838,
+          "bytes": 7808092
+        }
+      },
+      "output": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1",
+      "sdkPrefix": ".runtime-artifacts/sdk-source",
+      "mapPins": {
+        "combined": {
+          "gitBlob": "6a105138f1d6167b06f8bc6fc726205a059dbd98",
+          "bytes": 398558,
+          "sha256": "42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16"
+        },
+        "SDK": {
+          "gitBlob": "c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95",
+          "bytes": 166640,
+          "sha256": "9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f"
+        }
+      },
+      "metadataQualification": {
+        "gitBlob": "6ea1e2cf905b74d073972fe012d430d451fa95c1",
+        "bytes": 148221,
+        "sha256": "a38f7afe701dd477f71da9f1a4f2a4f469bbac6e9a025c2ab4a838c57355de76"
+      },
+      "sourceAudit": {
+        "gitBlob": "ee982cc561bb9b2c9032e717521c29970563a602",
+        "bytes": 1618725,
+        "sha256": "9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e"
+      },
+      "files": 1742,
+      "logicalBytes": 18652385,
+      "directoriesIncludingRoot": 132,
+      "maximumFileBytes": 697272,
+      "physicalFileMode": 384,
+      "physicalDirectoryMode": 448,
+      "originalMapModesRemainProvenance": true,
+      "sourceAuditHistoricalFieldCount": 10,
+      "runtimeReadAtimeMayChange": true,
+      "externalInputsOrRuntimeQualified": false
+    }
+  },
+  "expectedDataDelta": {
+    "oldFiles": 1724,
+    "newFiles": 1742,
+    "oldSourceBytes": 18515062,
+    "newSourceBytes": 18652385,
+    "additionalExpectedSourceBytes": 137323,
+    "externalDirectPaths": 4554,
+    "oldProjectDirectPaths": 562,
+    "newProjectDirectPaths": 576,
+    "oldDirectUnion": 5116,
+    "newDirectUnion": 5130
+  },
+  "readBudgetEquality": {
+    "old": "4 * (OUTPUT_CAP + CACHE_GROWTH_CAP + cache_allocated_before + SOURCE_BYTES)",
+    "oldSourceBytes": 18515062,
+    "current": "4 * (OUTPUT_CAP + CACHE_GROWTH_CAP + cache_allocated_before + SOURCE_READ_ALLOWANCE)",
+    "currentSourceReadAllowance": 18515062,
+    "differenceForEveryPermittedCacheAllocation": 0,
+    "sourceDatumIsNotBudgetAllowance": true,
+    "allOtherCapsUnchanged": true
+  },
+  "literalOnlyCgoBinding": {
+    "field": "DECLARATIONS.sourcePins.ownedFiles",
+    "all32FunctionDefinitionsExact": true
+  },
+  "aggregate": {
+    "controlChanges": [
+      "source",
+      "public",
+      "models",
+      "owned",
+      "cgo",
+      "auditor",
+      "mainHelper",
+      "sequence"
+    ],
+    "dataChanges": [
+      "combined",
+      "SDK",
+      "publicManifest",
+      "metadataQualification",
+      "metadataController",
+      "metadataPacket"
+    ],
+    "sourceOnlyDataChanges": true,
+    "originalFDSignalLifecycleSourceUnchanged": true,
+    "originalActualUmask077RequirementUnchanged": true,
+    "oneNamespaceAndMountedRootAdoptionUnchanged": true,
+    "originalNative117Swift23CacheReleaseAndResourceGatesUnchanged": true
+  },
+  "remainingGNUSeam": {
+    "aggregateStillHasHistoricalGNU5PinAndClass": true,
+    "explicitSuccessorRequired": true,
+    "currentPortablePredecessor": {
+      "gitBlob": "da2305753077523789a5fd2299a1265f3f792ec8",
+      "bytes": 80099,
+      "sha256": "028580e7fe660eab9fc1811ef666d991d08d9e3374e18d0ce5d054e1793f955b"
+    },
+    "NAdditionalRefreshCapsulePending": true,
+    "noActualCurrentGNUSuccess": true,
+    "noRuntimeGrant": true
+  },
+  "verification": {
+    "PythonParse": false,
+    "PythonImport": false,
+    "hostOperations": false,
+    "GoOrTests": false,
+    "metadataReplay": false,
+    "sourceMapRecomposition": false,
+    "fullLiteralForwardInverse": true
+  },
+  "functionMapMethod": "Lexical complete spans paired by declaration order/name/indent; duplicate method names remain separate by ordinal. No Python parse or import."
+}

@@ -1,0 +1,152 @@
+{
+  "status": "PASS_PRIMARY_GIT_TREE_AND_COMPLETE_ADDITIVE_INVERSE",
+  "primaryTrees": [
+    {
+      "role": "base-root",
+      "sha": "6d0eeb170feedc95e80ad1f4134391dffcd24d37",
+      "entryCount": 41,
+      "wholeRehash": true
+    },
+    {
+      "role": "base-Tools",
+      "sha": "60513f6a2a85bbecd2651586c6b8f8911c60cc37",
+      "entryCount": 20,
+      "wholeRehash": true
+    },
+    {
+      "role": "base-Validation",
+      "sha": "d9cec4b528aa5f8c511e3cacd7fddf473466cb86",
+      "entryCount": 77,
+      "wholeRehash": true
+    },
+    {
+      "role": "source-root",
+      "sha": "5c666c3730af649ee580be958bdf05c251a8e11f",
+      "entryCount": 41,
+      "wholeRehash": true
+    },
+    {
+      "role": "source-Tools",
+      "sha": "9e0fc5ec66350b18b53c19e9d73890cd8504ee5c",
+      "entryCount": 20,
+      "wholeRehash": true
+    },
+    {
+      "role": "source-Validation",
+      "sha": "cbc0e354233f8a32820f67150abfa1fa2f705bcb",
+      "entryCount": 78,
+      "wholeRehash": true
+    },
+    {
+      "role": "evidence-root",
+      "sha": "1577d3f54e7f3830b8f9f61e2236868f892fbe43",
+      "entryCount": 41,
+      "wholeRehash": true
+    },
+    {
+      "role": "evidence-Tools",
+      "sha": "2be76415299e61bb90cab125cf2af2837fa9df8e",
+      "entryCount": 20,
+      "wholeRehash": true
+    },
+    {
+      "role": "evidence-Validation",
+      "sha": "3c6d9123ffa1c9ef429abd047acdcbdd33f5477c",
+      "entryCount": 78,
+      "wholeRehash": true
+    },
+    {
+      "role": "prefix/",
+      "sha": "db4ba5d99825a66b45bbb054338191ef8865ab4f",
+      "entryCount": 10,
+      "wholeRehash": true
+    },
+    {
+      "role": "prefix/contracts",
+      "sha": "774ea5ad9fecac41e795ceaadbe68bc6f4362275",
+      "entryCount": 3,
+      "wholeRehash": true
+    },
+    {
+      "role": "prefix/data",
+      "sha": "72d57b4ab55ec501a32cea7d6d0b08561a161c3d",
+      "entryCount": 3,
+      "wholeRehash": true
+    },
+    {
+      "role": "prefix/history",
+      "sha": "3817262662f65c6b426e33467b3b689f6ca8432d",
+      "entryCount": 3,
+      "wholeRehash": true
+    },
+    {
+      "role": "prefix/history/predecessors",
+      "sha": "ea919a9673e23d115a29afa53ec4d58e82871062",
+      "entryCount": 9,
+      "wholeRehash": true
+    },
+    {
+      "role": "prefix/peers",
+      "sha": "b61f249bdd4e02618fee498b85f3445667b882f7",
+      "entryCount": 3,
+      "wholeRehash": true
+    },
+    {
+      "role": "prefix/proofs",
+      "sha": "4e986c6d9eee16542d61b7ac5a50d374e79a862f",
+      "entryCount": 3,
+      "wholeRehash": true
+    },
+    {
+      "role": "prefix/source",
+      "sha": "30092468108fe52eb8fac12bc02f13a61cf9af05",
+      "entryCount": 9,
+      "wholeRehash": true
+    }
+  ],
+  "treeCount": 17,
+  "baseRoot": "6d0eeb170feedc95e80ad1f4134391dffcd24d37",
+  "sourceRoot": "5c666c3730af649ee580be958bdf05c251a8e11f",
+  "evidenceRoot": "1577d3f54e7f3830b8f9f61e2236868f892fbe43",
+  "evidencePrefix": "db4ba5d99825a66b45bbb054338191ef8865ab4f",
+  "sourcePrefix": "3035e0c2c160802bfa0f572aaf12844028d80a57",
+  "leaves": 36,
+  "leafBytes": 6449560,
+  "changedAncestorEntries": {
+    "root": [
+      "Tools"
+    ],
+    "Tools": [
+      "AnyEngineValidation"
+    ],
+    "Validation": [
+      "native56_current1742_controls_20261130"
+    ]
+  },
+  "inverseSteps": [
+    {
+      "action": "Remove the one newly added controls subtree from evidence AnyEngineValidation",
+      "restored": "d9cec4b528aa5f8c511e3cacd7fddf473466cb86",
+      "expected": "d9cec4b528aa5f8c511e3cacd7fddf473466cb86"
+    },
+    {
+      "action": "Replace only restored AnyEngineValidation tree in evidence Tools",
+      "restored": "60513f6a2a85bbecd2651586c6b8f8911c60cc37",
+      "expected": "60513f6a2a85bbecd2651586c6b8f8911c60cc37"
+    },
+    {
+      "action": "Replace only restored Tools tree in evidence repository root",
+      "restored": "6d0eeb170feedc95e80ad1f4134391dffcd24d37",
+      "expected": "6d0eeb170feedc95e80ad1f4134391dffcd24d37"
+    },
+    {
+      "action": "Remove only publication-receipt.json from evidence prefix",
+      "restored": "3035e0c2c160802bfa0f572aaf12844028d80a57",
+      "expected": "3035e0c2c160802bfa0f572aaf12844028d80a57"
+    }
+  ],
+  "basePrefixAbsent": true,
+  "noOtherBasePathChange": true,
+  "sourceToEvidenceAddedLeaf": "publication-receipt.json",
+  "blobBodySHA256Scope": "Exact primary Git leaves and owner SHA256 declarations joined; this lane reads only scope witnesses. Root retains independent whole36 body hash verification."
+}

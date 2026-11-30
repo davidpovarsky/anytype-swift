@@ -1,0 +1,367 @@
+﻿2026-11-30T01:12:58.9875470Z Current runner version: '2.338.2'
+2026-11-30T01:12:58.9888890Z ##[group]Runner Image Provisioner
+2026-11-30T01:12:58.9889390Z Hosted Compute Agent
+2026-11-30T01:12:58.9889750Z Version: 20261111.635
+2026-11-30T01:12:58.9890130Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T01:12:58.9890580Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T01:12:58.9890990Z Worker ID: {5c8d985e-5857-4a70-aef2-fcc783a5489b}
+2026-11-30T01:12:58.9891420Z Region: westus
+2026-11-30T01:12:58.9891740Z Cloud: MacCloud
+2026-11-30T01:12:58.9892070Z ##[endgroup]
+2026-11-30T01:12:58.9892840Z ##[group]Operating System
+2026-11-30T01:12:58.9893200Z macOS
+2026-11-30T01:12:58.9893510Z 27.0.1
+2026-11-30T01:12:58.9893800Z 26A434
+2026-11-30T01:12:58.9894110Z ##[endgroup]
+2026-11-30T01:12:58.9894430Z ##[group]Runner Image
+2026-11-30T01:12:58.9894780Z Image: xcode-27-arm64
+2026-11-30T01:12:58.9895130Z Version: 20261123.0387.2
+2026-11-30T01:12:58.9895890Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-11-30T01:12:58.9896860Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-11-30T01:12:58.9897470Z ##[endgroup]
+2026-11-30T01:12:58.9898210Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T01:12:58.9899090Z Actions: read
+2026-11-30T01:12:58.9899490Z Contents: read
+2026-11-30T01:12:58.9899830Z Metadata: read
+2026-11-30T01:12:58.9900170Z ##[endgroup]
+2026-11-30T01:12:58.9901380Z Secret source: Actions
+2026-11-30T01:12:58.9901890Z Cache mode: write
+2026-11-30T01:12:58.9902290Z Prepare workflow directory
+2026-11-30T01:12:59.0110040Z Prepare all required actions
+2026-11-30T01:12:59.0144320Z Getting action download info
+2026-11-30T01:12:59.4458710Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T01:12:59.6724500Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-11-30T01:12:59.8364240Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-11-30T01:12:59.9845060Z Complete job name: current-app
+2026-11-30T01:13:00.0359930Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T01:13:00.0361820Z with:
+2026-11-30T01:13:00.0385320Z   persist-credentials: false
+2026-11-30T01:13:00.0385760Z   fetch-depth: 1
+2026-11-30T01:13:00.0386080Z   repository: davidpovarsky/anytype-swift
+2026-11-30T01:13:00.0388820Z   token: ***
+2026-11-30T01:13:00.0389120Z   ssh-strict: true
+2026-11-30T01:13:00.0389400Z   ssh-user: git
+2026-11-30T01:13:00.0389690Z   clean: true
+2026-11-30T01:13:00.0389980Z   sparse-checkout-cone-mode: true
+2026-11-30T01:13:00.0390330Z   fetch-tags: false
+2026-11-30T01:13:00.0390630Z   show-progress: true
+2026-11-30T01:13:00.0390930Z   lfs: false
+2026-11-30T01:13:00.0391210Z   submodules: false
+2026-11-30T01:13:00.0391590Z   set-safe-directory: true
+2026-11-30T01:13:00.0391930Z   allow-unsafe-pr-checkout: false
+2026-11-30T01:13:00.0393140Z ##[endgroup]
+2026-11-30T01:13:00.4065420Z Syncing repository: davidpovarsky/anytype-swift
+2026-11-30T01:13:00.4067640Z ##[group]Getting Git version info
+2026-11-30T01:13:00.4068380Z Working directory is '/Users/runner/work/anytype-swift/anytype-swift'
+2026-11-30T01:13:00.4069450Z [command]/opt/homebrew/bin/git version
+2026-11-30T01:13:00.4323970Z git version 2.56.1
+2026-11-30T01:13:00.4335260Z ##[endgroup]
+2026-11-30T01:13:00.4340700Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/2ae6e3f1-c4bb-44c0-a13a-d2116694ebaf/.gitconfig'
+2026-11-30T01:13:00.4345050Z Temporarily overriding HOME='/Users/runner/work/_temp/2ae6e3f1-c4bb-44c0-a13a-d2116694ebaf' before making global git config changes
+2026-11-30T01:13:00.4346360Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T01:13:00.4348710Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/anytype-swift/anytype-swift
+2026-11-30T01:13:00.4487830Z Deleting the contents of '/Users/runner/work/anytype-swift/anytype-swift'
+2026-11-30T01:13:00.4491320Z ##[group]Determining repository object format
+2026-11-30T01:13:00.4492520Z ##[endgroup]
+2026-11-30T01:13:00.4493420Z ##[group]Initializing the repository
+2026-11-30T01:13:00.4494450Z [command]/opt/homebrew/bin/git init /Users/runner/work/anytype-swift/anytype-swift
+2026-11-30T01:13:00.4665160Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T01:13:00.4666240Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T01:13:00.4667100Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T01:13:00.4668010Z hint: call:
+2026-11-30T01:13:00.4668470Z hint:
+2026-11-30T01:13:00.4668960Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T01:13:00.4669500Z hint:
+2026-11-30T01:13:00.4670240Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T01:13:00.4671130Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T01:13:00.4671750Z hint:
+2026-11-30T01:13:00.4672230Z hint: 	git branch -m <name>
+2026-11-30T01:13:00.4672660Z hint:
+2026-11-30T01:13:00.4673240Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T01:13:00.4674190Z Initialized empty Git repository in /Users/runner/work/anytype-swift/anytype-swift/.git/
+2026-11-30T01:13:00.4679130Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/anytype-swift
+2026-11-30T01:13:00.4753630Z ##[endgroup]
+2026-11-30T01:13:00.4754460Z ##[group]Disabling automatic garbage collection
+2026-11-30T01:13:00.4755210Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-11-30T01:13:00.4812690Z ##[endgroup]
+2026-11-30T01:13:00.4813450Z ##[group]Setting up auth
+2026-11-30T01:13:00.4813920Z Removing SSH command configuration
+2026-11-30T01:13:00.4816730Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T01:13:00.4876300Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T01:13:00.5737580Z Removing HTTP extra header
+2026-11-30T01:13:00.5740540Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T01:13:00.5798830Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T01:13:00.6530190Z Removing includeIf entries pointing to credentials config files
+2026-11-30T01:13:00.6538190Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T01:13:00.6601290Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T01:13:00.7914740Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T01:13:00.7939500Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/anytype-swift/anytype-swift/.git.path /Users/runner/work/_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config
+2026-11-30T01:13:00.7974300Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/anytype-swift/anytype-swift/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config
+2026-11-30T01:13:00.8091690Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config
+2026-11-30T01:13:00.8225830Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config
+2026-11-30T01:13:00.8228870Z ##[endgroup]
+2026-11-30T01:13:00.8237040Z ##[group]Fetching the repository
+2026-11-30T01:13:00.8241630Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aa1d3d6352d8f9edfbdc062b3410bd29f3910968:refs/remotes/origin/codex/chatgpt-wave15-final-20261125
+2026-11-30T01:13:13.3806890Z From https://github.com/davidpovarsky/anytype-swift
+2026-11-30T01:13:13.3809340Z  * [new ref]           aa1d3d6352d8f9edfbdc062b3410bd29f3910968 -> origin/codex/chatgpt-wave15-final-20261125
+2026-11-30T01:13:13.3818390Z [command]/opt/homebrew/bin/git branch --list --remote origin/codex/chatgpt-wave15-final-20261125
+2026-11-30T01:13:13.3897660Z   origin/codex/chatgpt-wave15-final-20261125
+2026-11-30T01:13:13.3903970Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/codex/chatgpt-wave15-final-20261125
+2026-11-30T01:13:13.3960870Z aa1d3d6352d8f9edfbdc062b3410bd29f3910968
+2026-11-30T01:13:13.3962910Z ##[endgroup]
+2026-11-30T01:13:13.3963530Z ##[group]Determining the checkout info
+2026-11-30T01:13:13.3964310Z ##[endgroup]
+2026-11-30T01:13:13.3969330Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-11-30T01:13:13.4056080Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T01:13:13.4121800Z ##[group]Checking out the ref
+2026-11-30T01:13:13.4124720Z [command]/opt/homebrew/bin/git checkout --progress --force -B codex/chatgpt-wave15-final-20261125 refs/remotes/origin/codex/chatgpt-wave15-final-20261125
+2026-11-30T01:13:14.5339290Z Updating files:  25% (6955/27084)
+2026-11-30T01:13:14.6503930Z Updating files:  26% (7042/27084)
+2026-11-30T01:13:14.6953480Z Updating files:  27% (7313/27084)
+2026-11-30T01:13:14.7466410Z Updating files:  28% (7584/27084)
+2026-11-30T01:13:14.7930160Z Updating files:  29% (7855/27084)
+2026-11-30T01:13:14.8521110Z Updating files:  30% (8126/27084)
+2026-11-30T01:13:14.9350090Z Updating files:  31% (8397/27084)
+2026-11-30T01:13:14.9828350Z Updating files:  32% (8667/27084)
+2026-11-30T01:13:15.0314140Z Updating files:  33% (8938/27084)
+2026-11-30T01:13:15.0874580Z Updating files:  34% (9209/27084)
+2026-11-30T01:13:15.1640940Z Updating files:  35% (9480/27084)
+2026-11-30T01:13:15.2110950Z Updating files:  36% (9751/27084)
+2026-11-30T01:13:15.3198870Z Updating files:  37% (10022/27084)
+2026-11-30T01:13:15.3802600Z Updating files:  38% (10292/27084)
+2026-11-30T01:13:15.4830820Z Updating files:  39% (10563/27084)
+2026-11-30T01:13:15.5186890Z Updating files:  39% (10733/27084)
+2026-11-30T01:13:15.5834670Z Updating files:  40% (10834/27084)
+2026-11-30T01:13:15.6241740Z Updating files:  41% (11105/27084)
+2026-11-30T01:13:15.6675230Z Updating files:  42% (11376/27084)
+2026-11-30T01:13:15.7041050Z Updating files:  43% (11647/27084)
+2026-11-30T01:13:15.7505240Z Updating files:  44% (11917/27084)
+2026-11-30T01:13:15.8067190Z Updating files:  45% (12188/27084)
+2026-11-30T01:13:15.9045980Z Updating files:  46% (12459/27084)
+2026-11-30T01:13:15.9724690Z Updating files:  47% (12730/27084)
+2026-11-30T01:13:16.0126230Z Updating files:  48% (13001/27084)
+2026-11-30T01:13:16.0669510Z Updating files:  49% (13272/27084)
+2026-11-30T01:13:16.1089170Z Updating files:  50% (13542/27084)
+2026-11-30T01:13:16.1595860Z Updating files:  51% (13813/27084)
+2026-11-30T01:13:16.2220040Z Updating files:  52% (14084/27084)
+2026-11-30T01:13:16.2938870Z Updating files:  53% (14355/27084)
+2026-11-30T01:13:16.3329570Z Updating files:  54% (14626/27084)
+2026-11-30T01:13:16.3704470Z Updating files:  55% (14897/27084)
+2026-11-30T01:13:16.4156310Z Updating files:  56% (15168/27084)
+2026-11-30T01:13:16.4530200Z Updating files:  57% (15438/27084)
+2026-11-30T01:13:16.4925390Z Updating files:  57% (15487/27084)
+2026-11-30T01:13:16.5415500Z Updating files:  58% (15709/27084)
+2026-11-30T01:13:16.5770900Z Updating files:  59% (15980/27084)
+2026-11-30T01:13:16.7344140Z Updating files:  60% (16251/27084)
+2026-11-30T01:13:16.8067420Z Updating files:  61% (16522/27084)
+2026-11-30T01:13:16.8496360Z Updating files:  62% (16793/27084)
+2026-11-30T01:13:16.8840330Z Updating files:  63% (17063/27084)
+2026-11-30T01:13:16.9267150Z Updating files:  64% (17334/27084)
+2026-11-30T01:13:16.9708020Z Updating files:  65% (17605/27084)
+2026-11-30T01:13:17.0163850Z Updating files:  66% (17876/27084)
+2026-11-30T01:13:17.0617210Z Updating files:  67% (18147/27084)
+2026-11-30T01:13:17.1030070Z Updating files:  68% (18418/27084)
+2026-11-30T01:13:17.1380170Z Updating files:  69% (18688/27084)
+2026-11-30T01:13:17.1725810Z Updating files:  70% (18959/27084)
+2026-11-30T01:13:17.2197560Z Updating files:  71% (19230/27084)
+2026-11-30T01:13:17.2884240Z Updating files:  72% (19501/27084)
+2026-11-30T01:13:17.3320130Z Updating files:  73% (19772/27084)
+2026-11-30T01:13:17.3911790Z Updating files:  74% (20043/27084)
+2026-11-30T01:13:17.4309790Z Updating files:  75% (20313/27084)
+2026-11-30T01:13:17.4544710Z Updating files:  76% (20584/27084)
+2026-11-30T01:13:17.4936370Z Updating files:  76% (20755/27084)
+2026-11-30T01:13:17.5593320Z Updating files:  77% (20855/27084)
+2026-11-30T01:13:17.5953400Z Updating files:  78% (21126/27084)
+2026-11-30T01:13:17.6318040Z Updating files:  79% (21397/27084)
+2026-11-30T01:13:17.6728580Z Updating files:  80% (21668/27084)
+2026-11-30T01:13:17.7376770Z Updating files:  81% (21939/27084)
+2026-11-30T01:13:17.7849110Z Updating files:  82% (22209/27084)
+2026-11-30T01:13:17.8209590Z Updating files:  83% (22480/27084)
+2026-11-30T01:13:17.8660730Z Updating files:  84% (22751/27084)
+2026-11-30T01:13:17.9158240Z Updating files:  85% (23022/27084)
+2026-11-30T01:13:17.9560470Z Updating files:  86% (23293/27084)
+2026-11-30T01:13:17.9995180Z Updating files:  87% (23564/27084)
+2026-11-30T01:13:18.0419980Z Updating files:  88% (23834/27084)
+2026-11-30T01:13:18.0804270Z Updating files:  89% (24105/27084)
+2026-11-30T01:13:18.1189720Z Updating files:  90% (24376/27084)
+2026-11-30T01:13:18.1505030Z Updating files:  91% (24647/27084)
+2026-11-30T01:13:18.1921410Z Updating files:  92% (24918/27084)
+2026-11-30T01:13:18.2310010Z Updating files:  93% (25189/27084)
+2026-11-30T01:13:18.2694860Z Updating files:  94% (25459/27084)
+2026-11-30T01:13:18.3126050Z Updating files:  95% (25730/27084)
+2026-11-30T01:13:18.3587340Z Updating files:  96% (26001/27084)
+2026-11-30T01:13:18.3995170Z Updating files:  97% (26272/27084)
+2026-11-30T01:13:18.4391410Z Updating files:  98% (26543/27084)
+2026-11-30T01:13:18.4550990Z Updating files:  99% (26814/27084)
+2026-11-30T01:13:18.4959110Z Updating files:  99% (26875/27084)
+2026-11-30T01:13:18.4959920Z Updating files: 100% (27084/27084)
+2026-11-30T01:13:18.4960510Z Updating files: 100% (27084/27084), done.
+2026-11-30T01:13:18.5496950Z Switched to a new branch 'codex/chatgpt-wave15-final-20261125'
+2026-11-30T01:13:18.5530260Z branch 'codex/chatgpt-wave15-final-20261125' set up to track 'origin/codex/chatgpt-wave15-final-20261125'.
+2026-11-30T01:13:18.5582020Z ##[endgroup]
+2026-11-30T01:13:18.5803960Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-11-30T01:13:18.5900540Z aa1d3d6352d8f9edfbdc062b3410bd29f3910968
+2026-11-30T01:13:18.5916620Z ##[group]Removing auth
+2026-11-30T01:13:18.5917020Z Removing SSH command configuration
+2026-11-30T01:13:18.5920340Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T01:13:18.5995970Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T01:13:18.7076060Z Removing HTTP extra header
+2026-11-30T01:13:18.7078920Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T01:13:18.7141880Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T01:13:18.8054890Z Removing includeIf entries pointing to credentials config files
+2026-11-30T01:13:18.8073140Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T01:13:18.8124850Z includeif.gitdir:/Users/runner/work/anytype-swift/anytype-swift/.git.path
+2026-11-30T01:13:18.8128340Z includeif.gitdir:/Users/runner/work/anytype-swift/anytype-swift/.git/worktrees/*.path
+2026-11-30T01:13:18.8134020Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T01:13:18.8134550Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T01:13:18.8155220Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/anytype-swift/anytype-swift/.git.path
+2026-11-30T01:13:18.8222100Z /Users/runner/work/_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config
+2026-11-30T01:13:18.8233500Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/anytype-swift/anytype-swift/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-5cfb01b2\-8523\-4a68\-ba8b\-02680a0f4a67\.config
+2026-11-30T01:13:18.8304110Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/anytype-swift/anytype-swift/.git/worktrees/*.path
+2026-11-30T01:13:18.8362780Z /Users/runner/work/_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config
+2026-11-30T01:13:18.8375740Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/anytype-swift/anytype-swift/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-5cfb01b2\-8523\-4a68\-ba8b\-02680a0f4a67\.config
+2026-11-30T01:13:18.8444340Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T01:13:18.8503130Z /github/runner_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config
+2026-11-30T01:13:18.8507360Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5cfb01b2\-8523\-4a68\-ba8b\-02680a0f4a67\.config
+2026-11-30T01:13:18.8573790Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T01:13:18.8630860Z /github/runner_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config
+2026-11-30T01:13:18.8636150Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5cfb01b2\-8523\-4a68\-ba8b\-02680a0f4a67\.config
+2026-11-30T01:13:18.8702990Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T01:13:18.9504540Z Removing credentials config '/Users/runner/work/_temp/git-credentials-5cfb01b2-8523-4a68-ba8b-02680a0f4a67.config'
+2026-11-30T01:13:18.9517090Z ##[endgroup]
+2026-11-30T01:13:18.9866830Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-11-30T01:13:18.9867270Z with:
+2026-11-30T01:13:18.9867480Z   python-version: 3.12
+2026-11-30T01:13:18.9867840Z   check-latest: false
+2026-11-30T01:13:18.9869910Z   token: ***
+2026-11-30T01:13:18.9870150Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-11-30T01:13:18.9870510Z   update-environment: true
+2026-11-30T01:13:18.9870800Z   allow-prereleases: false
+2026-11-30T01:13:18.9871080Z   freethreaded: false
+2026-11-30T01:13:18.9871300Z ##[endgroup]
+2026-11-30T01:13:19.1160320Z ##[group]Installed versions
+2026-11-30T01:13:19.1206360Z Successfully set up CPython (3.12.10)
+2026-11-30T01:13:19.1206940Z ##[endgroup]
+2026-11-30T01:13:19.1292720Z ##[group]Run python3 Tools/PinkhaHostedAcceptance/build_current.py --source "$PINKHA_CI_SOURCE" --work "$PINKHA_CI_WORK" --request Tools/PinkhaHostedAcceptance/request.json --expected-source "$PINKHA_CI_EXPECTED"
+2026-11-30T01:13:19.1294830Z [36;1mpython3 Tools/PinkhaHostedAcceptance/build_current.py --source "$PINKHA_CI_SOURCE" --work "$PINKHA_CI_WORK" --request Tools/PinkhaHostedAcceptance/request.json --expected-source "$PINKHA_CI_EXPECTED"[0m
+2026-11-30T01:13:19.1358300Z shell: /bin/bash -e {0}
+2026-11-30T01:13:19.1358510Z env:
+2026-11-30T01:13:19.1358750Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T01:13:19.1359160Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-30T01:13:19.1359560Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T01:13:19.1359910Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T01:13:19.1360300Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T01:13:19.1360670Z   PINKHA_CI_SOURCE: /Users/runner/work/anytype-swift/anytype-swift
+2026-11-30T01:13:19.1361030Z   PINKHA_CI_WORK: /Users/runner/work/_temp/pinkha-current-native-46332579136-1
+2026-11-30T01:13:19.1361400Z   PINKHA_CI_EXPECTED: aa1d3d6352d8f9edfbdc062b3410bd29f3910968
+2026-11-30T01:13:19.1363560Z   GH_TOKEN: ***
+2026-11-30T01:13:19.1363750Z ##[endgroup]
+2026-11-30T01:15:21.7791650Z Traceback (most recent call last):
+2026-11-30T01:15:21.7839860Z   File "/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py", line 1428, in <module>
+2026-11-30T01:15:21.7863020Z     main()
+2026-11-30T01:15:21.7867540Z   File "/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py", line 1271, in main
+2026-11-30T01:15:21.7869300Z     run("resolve-current-main56", ["xcodebuild", "-resolvePackageDependencies", "-project",
+2026-11-30T01:15:21.7893460Z   File "/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py", line 281, in run
+2026-11-30T01:15:21.7899580Z     require(result["status"] == "PASS_EXIT_0", name + " failed; original evidence retained")
+2026-11-30T01:15:21.7909190Z   File "/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py", line 79, in require
+2026-11-30T01:15:21.7911120Z     raise RuntimeError(reason)
+2026-11-30T01:15:21.7911830Z RuntimeError: resolve-current-main56 failed; original evidence retained
+2026-11-30T01:15:21.8461520Z ##[error]Process completed with exit code 1.
+2026-11-30T01:15:21.8943870Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-11-30T01:15:21.8944280Z with:
+2026-11-30T01:15:21.8944600Z   name: pinkha-current-native-evidence-46332579136-1
+2026-11-30T01:15:21.8945020Z   path: /Users/runner/work/_temp/pinkha-current-native-46332579136-1/evidence
+2026-11-30T01:15:21.9239460Z   if-no-files-found: error
+2026-11-30T01:15:21.9239710Z   retention-days: 14
+2026-11-30T01:15:21.9239870Z   compression-level: 6
+2026-11-30T01:15:21.9240050Z   overwrite: false
+2026-11-30T01:15:21.9240250Z   include-hidden-files: false
+2026-11-30T01:15:21.9240450Z   archive: true
+2026-11-30T01:15:21.9240610Z env:
+2026-11-30T01:15:21.9240840Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T01:15:21.9241240Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-30T01:15:21.9241700Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T01:15:21.9242110Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T01:15:21.9242460Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-30T01:15:21.9242830Z ##[endgroup]
+2026-11-30T01:15:22.6882670Z With the provided path, there will be 155 files uploaded
+2026-11-30T01:15:22.6883300Z Artifact name is valid!
+2026-11-30T01:15:22.6883650Z Root directory input is valid!
+2026-11-30T01:15:23.0968590Z Uploading artifact: pinkha-current-native-evidence-46332579136-1.zip
+2026-11-30T01:15:23.0996200Z Beginning upload of artifact content to blob storage
+2026-11-30T01:15:24.5049400Z Uploaded bytes 8388608
+2026-11-30T01:15:24.7037350Z Uploaded bytes 16777216
+2026-11-30T01:15:24.8374750Z Uploaded bytes 25165824
+2026-11-30T01:15:25.0429170Z Uploaded bytes 33554432
+2026-11-30T01:15:25.3147250Z Uploaded bytes 41943040
+2026-11-30T01:15:25.4957490Z Uploaded bytes 50331648
+2026-11-30T01:15:25.5265580Z Uploaded bytes 58720256
+2026-11-30T01:15:25.9840950Z Uploaded bytes 67108864
+2026-11-30T01:15:26.0157330Z Uploaded bytes 75497472
+2026-11-30T01:15:26.3104180Z Uploaded bytes 83886080
+2026-11-30T01:15:26.8498110Z Uploaded bytes 92274688
+2026-11-30T01:15:26.9310150Z Uploaded bytes 100663296
+2026-11-30T01:15:27.2171300Z Uploaded bytes 109051904
+2026-11-30T01:15:27.2473410Z Uploaded bytes 117440512
+2026-11-30T01:15:27.5738920Z Uploaded bytes 125829120
+2026-11-30T01:15:27.7544750Z Uploaded bytes 134217728
+2026-11-30T01:15:28.0973170Z Uploaded bytes 142606336
+2026-11-30T01:15:28.2068910Z Uploaded bytes 150994944
+2026-11-30T01:15:28.6367970Z Uploaded bytes 159383552
+2026-11-30T01:15:28.6527150Z Uploaded bytes 167772160
+2026-11-30T01:15:28.9498480Z Uploaded bytes 176160768
+2026-11-30T01:15:29.4063700Z Uploaded bytes 184549376
+2026-11-30T01:15:29.6292670Z Uploaded bytes 192937984
+2026-11-30T01:15:29.8824860Z Uploaded bytes 201326592
+2026-11-30T01:15:30.0991490Z Uploaded bytes 209715200
+2026-11-30T01:15:30.3643240Z Uploaded bytes 218103808
+2026-11-30T01:15:30.7564680Z Uploaded bytes 226492416
+2026-11-30T01:15:30.8268530Z Uploaded bytes 234881024
+2026-11-30T01:15:31.2391630Z Uploaded bytes 243269632
+2026-11-30T01:15:31.2829670Z Uploaded bytes 251658240
+2026-11-30T01:15:31.6851420Z Uploaded bytes 260046848
+2026-11-30T01:15:31.9384600Z Uploaded bytes 268435456
+2026-11-30T01:15:32.2405850Z Uploaded bytes 276824064
+2026-11-30T01:15:32.2985170Z Uploaded bytes 285212672
+2026-11-30T01:15:32.5924530Z Uploaded bytes 293601280
+2026-11-30T01:15:32.7063430Z Uploaded bytes 301989888
+2026-11-30T01:15:33.0600790Z Uploaded bytes 310378496
+2026-11-30T01:15:33.4602140Z Uploaded bytes 318767104
+2026-11-30T01:15:33.6664860Z Uploaded bytes 327155712
+2026-11-30T01:15:33.6863730Z Uploaded bytes 335544320
+2026-11-30T01:15:33.7906840Z Uploaded bytes 343932928
+2026-11-30T01:15:33.9597480Z Uploaded bytes 352321536
+2026-11-30T01:15:34.3536840Z Uploaded bytes 360710144
+2026-11-30T01:15:34.3755430Z Uploaded bytes 369098752
+2026-11-30T01:15:34.7818610Z Uploaded bytes 377487360
+2026-11-30T01:15:34.7919560Z Uploaded bytes 385875968
+2026-11-30T01:15:35.2023550Z Uploaded bytes 394264576
+2026-11-30T01:15:35.2496810Z Uploaded bytes 402653184
+2026-11-30T01:15:35.6157560Z Uploaded bytes 411041792
+2026-11-30T01:15:35.8866200Z Uploaded bytes 419430400
+2026-11-30T01:15:35.9081740Z Uploaded bytes 427819008
+2026-11-30T01:15:36.3359010Z Uploaded bytes 436207616
+2026-11-30T01:15:36.6810380Z Uploaded bytes 443462255
+2026-11-30T01:15:36.7505260Z Finished uploading artifact content to blob storage!
+2026-11-30T01:15:36.7507030Z SHA256 digest of uploaded artifact is 1e8ffcee3988ac24bb0594f78191443588d5e13b41963bd6407950131ba89ae8
+2026-11-30T01:15:36.7508620Z Finalizing artifact upload
+2026-11-30T01:15:37.2712770Z Artifact pinkha-current-native-evidence-46332579136-1 successfully finalized. Artifact ID 15339595115
+2026-11-30T01:15:37.2713880Z Artifact pinkha-current-native-evidence-46332579136-1 has been successfully uploaded! Final size is 443462255 bytes. Artifact ID is 15339595115
+2026-11-30T01:15:37.2720770Z Artifact download URL: https://github.com/davidpovarsky/anytype-swift/actions/runs/46332579136/artifacts/15339595115
+2026-11-30T01:15:37.2982730Z Post job cleanup.
+2026-11-30T01:15:37.4531940Z [command]/opt/homebrew/bin/git version
+2026-11-30T01:15:37.4744260Z git version 2.56.1
+2026-11-30T01:15:37.4762230Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/4abffb3c-bf62-4eb7-9483-102c35073566/.gitconfig'
+2026-11-30T01:15:37.4769530Z Temporarily overriding HOME='/Users/runner/work/_temp/4abffb3c-bf62-4eb7-9483-102c35073566' before making global git config changes
+2026-11-30T01:15:37.4770440Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T01:15:37.4773220Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/anytype-swift/anytype-swift
+2026-11-30T01:15:37.4881330Z Removing SSH command configuration
+2026-11-30T01:15:37.4885720Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T01:15:37.4953050Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T01:15:37.6082000Z Removing HTTP extra header
+2026-11-30T01:15:37.6086240Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T01:15:37.6159480Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T01:15:37.6960490Z Removing includeIf entries pointing to credentials config files
+2026-11-30T01:15:37.6964690Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T01:15:37.7025390Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T01:15:37.7934200Z Cleaning up orphan processes
