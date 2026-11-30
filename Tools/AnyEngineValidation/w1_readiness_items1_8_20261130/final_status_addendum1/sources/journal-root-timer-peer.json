@@ -1,0 +1,147 @@
+{
+  "schema": "pinkha-root-journal838-timer-delta-peer-v1",
+  "status": "SOURCE_CLEAR_EXACT_TIMER_ORDER_AND_DEPENDENT_PINS",
+  "scope": "Reuse full original Rootbc84 lifecycle and N54913/187d interface reviews through this finite exact source inverse. No wider source or suite replay.",
+  "priorRootPeer": {
+    "gitBlob": "bc84a34c59b6d25555b4069c9405c71bd9f0ab2d",
+    "bytes": 12861,
+    "sha256": "02f444dc8bf460cd4ccbb612057c3a110032d6bfd46319043b9b79ea9a785c05"
+  },
+  "finding": {
+    "gitBlob": "c98ac186fbd95ffedacab38c6fd92d9b187ecff9",
+    "bytes": 4103,
+    "sha256": "ad590123259092d0a7312db97cb245558372484fa7861bcd25fdc1a513766fdd"
+  },
+  "analogousRootCorrection": {
+    "gitBlob": "2b14813a31b1bc69055907c6d82c981359830430",
+    "bytes": 2240,
+    "sha256": "261d6d431fede2307de505eba101cf3b5c8101ccc026ac96ef325b2a14b78f59"
+  },
+  "current": {
+    "installer": {
+      "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+      "bytes": 34423,
+      "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+    },
+    "continuation": {
+      "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+      "bytes": 70697,
+      "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
+    },
+    "inverse": {
+      "gitBlob": "1f5ea040dd54682027904263d3c1c0b69ee56147",
+      "bytes": 4865,
+      "sha256": "2fdddca84fce1de111578672b4c1dd762d270ee906b5f0babf9e4ac560da77c7"
+    },
+    "composition": {
+      "gitBlob": "6dad02da4538a95bc45769ebe7b0dadfcaf080cb",
+      "bytes": 41934,
+      "sha256": "c1592b3bbbd1dd966272d50f9c8a1c26f6cb26cc17ad24cc2640715ca0fb7566"
+    },
+    "contract": {
+      "gitBlob": "41ba86bbbd0734c2b8c090576d3912ebb6c67ac2",
+      "bytes": 30678,
+      "sha256": "14e4b16d83100a45f36faf7081b2e169d7b26610f74d7d22d678fa4d895eb357"
+    }
+  },
+  "verification": {
+    "checks": [
+      {
+        "subject": "installer",
+        "old": {
+          "gitBlob": "11960a770833d0eeb201c23129acfc4a1e5c43fd",
+          "bytes": 34423,
+          "sha256": "d9588ecb513ffda2d66285cef17b2835b61c8dcfac5d4983d625de06bc9ae4f2"
+        },
+        "current": {
+          "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+          "bytes": 34423,
+          "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+        },
+        "rules": 1,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "subject": "continuation",
+        "old": {
+          "gitBlob": "f03f71217662e70b0f75c2670b3b4194d73f1bb1",
+          "bytes": 70697,
+          "sha256": "838f66c3128846f8e82b1da55cf681194bc3689d26bd8ec696bbd94b561d5987"
+        },
+        "current": {
+          "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+          "bytes": 70697,
+          "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
+        },
+        "rules": 2,
+        "wholeForwardAndInverse": true
+      }
+    ],
+    "coverage": [
+      {
+        "subject": "installer",
+        "spans": 34,
+        "bytes": 34423,
+        "whole": true
+      },
+      {
+        "subject": "continuation",
+        "spans": 31,
+        "bytes": 70697,
+        "whole": true
+      }
+    ],
+    "onlyChangedSpans": [
+      {
+        "subject": "installer",
+        "kind": "definition",
+        "name": "main"
+      },
+      {
+        "subject": "continuation",
+        "kind": "module-prefix",
+        "name": null
+      }
+    ],
+    "installerOther31DefinitionsExact": true,
+    "continuationAll30DefinitionsExact": true,
+    "allStaticControlsAnd17NamesAndCapsExact": true,
+    "currentStaticBound": {
+      "gitBlob": "230e9570327be2b2076cec5789cb7b1058962ae4",
+      "bytes": 809140,
+      "sha256": "64f2ea06f3a50da65bf805b49aa971b6cd8a847d9f8eddc2a0154b1141a96b7f"
+    },
+    "dynamicIncrementRemaining": 239436,
+    "contractChangedPaths": [
+      "contract.frozen.installerTemplate.gitBlob",
+      "contract.frozen.installerTemplate.sha256",
+      "contract.frozen.pureContinuation.gitBlob",
+      "contract.frozen.pureContinuation.sha256",
+      "contract.frozen.completeComposition.gitBlob",
+      "contract.frozen.completeComposition.bytes",
+      "contract.frozen.completeComposition.sha256",
+      "contract.frozen.timerOwnershipCorrection",
+      "contract.frozen.preservedTimerPredecessors",
+      "contract.frozen.relatedTimerFindings",
+      "contract.newInstallerBoundary.staticBinding.staticBoundTemplate.gitBlob",
+      "contract.newInstallerBoundary.staticBinding.staticBoundTemplate.sha256",
+      "contract.newInstallerBoundary.timerOwnership",
+      "contract.reviewStatusAtFreeze.preservedImportDeltaPeer",
+      "contract.reviewStatusAtFreeze.preservedInstallerLifecyclePeer",
+      "contract.reviewStatusAtFreeze.timerOwnershipDeltaPeer"
+    ]
+  },
+  "reason": "After the admitted empty timer and installed handlers, provisional ownership is recorded before setitimer. Both an attempted-arm failure and interruption after arming now reach the same existing finally disarm. This does not alter alarm deadlines, work/finalization allowance, cleanup/exit gates or acceptance.",
+  "evidenceLimits": {
+    "noObservedTimerEscape": true,
+    "noObservedPositiveBypass": true,
+    "dedicatedRunpyProvider": true,
+    "providerStartupOutsideSource": true,
+    "hostActions": 0,
+    "sourcePythonParseOrExecution": 0,
+    "oldSuitesReplayed": 0,
+    "dynamicActualInputsStillAbsent": true,
+    "physicalAdmission": false
+  },
+  "unresolvedWithinDelta": []
+}

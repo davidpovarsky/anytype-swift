@@ -1,0 +1,570 @@
+{
+  "schema": "pinkha-w1-new-preparation-python-and-javascript-original-syntax-qualification-v1",
+  "status": "QUALIFIED_SIX_NEW_PYTHON_AND_TWO_JAVASCRIPT_SOURCE_SYNTAX_ONLY",
+  "qualifier": "W1 Root",
+  "sourcePublication": {
+    "source": "2c67ed21871ea4f5572ebdaa7ed5e771bb08cefe",
+    "final": "4314e0dfd60ba8bfed8fbb2f764394679be45fe7",
+    "wholeHandoff": {
+      "gitBlob": "d53fcb0fe911f890d8ae983522c74fe48f59c4b0",
+      "bytes": 3823,
+      "sha256": "cd90cd58fed851279982b798bfe231faf2e7c9c4a52fc45e3fb490e71d588a6c"
+    },
+    "GitCommitFetchedBeforeDispatch": true
+  },
+  "Python": {
+    "dispatch": {
+      "gitBlob": "1edcf7ac86ccfc9a15712f2c7d9abaf38032377f",
+      "bytes": 472730,
+      "sha256": "45e004032989d7ea64727c95508403377eaa1a56c8aeab41bbbe826d5489c73e"
+    },
+    "dispatchTime": {
+      "current_time": "2026-11-30 06:41:32 UTC"
+    },
+    "worker": {
+      "gitBlob": "3cf03825ebd0bff8e0f2b9e3fcbb81ecfaf3884d",
+      "bytes": 471784,
+      "sha256": "577950b8332f1e76948bf28efdc48e94492c697601c5ed3d0bb19ac7c815c46e"
+    },
+    "packet": {
+      "gitBlob": "059d1068034746add53feca23f5bceeed4c15ca4",
+      "bytes": 463624,
+      "sha256": "b5e1de844664ff34f8ff1e9a2b4ba3b92620218cffc36af09945502b1c5960c7"
+    },
+    "binding": {
+      "gitBlob": "fc8195a1f5ce3227c04df6ec3a21569c8b2c03ed",
+      "bytes": 4372,
+      "sha256": "cedd5c3eea4c95e7be6990469972a7a16f2092d792c0acce2ee29542ef3d8c3e"
+    },
+    "templatePeer": "393e71c0dd6d6b3a9839a2394d2214754d0ab938",
+    "packetPeer": {
+      "gitBlob": "3f402902c5c35c495e95c19820fb6ab113ada785",
+      "bytes": 8699,
+      "sha256": "51acf9b18247ba30ede98ac03937bf8ff605af9f55b498c94fe8f27cc2ffffd3"
+    },
+    "originalProvider": {
+      "gitBlob": "dbbae633fcdd7c5501de80811620f5a3e2627cc5",
+      "bytes": 6794,
+      "sha256": "3e64c9b4ae50db9aee52f7de2e5febb1a480cdf206bc24bf992994a6f7a93220"
+    },
+    "exactReturnedOutput": {
+      "gitBlob": "95ad65cc952aa989d488d225825a8675daed3e40",
+      "bytes": 5647,
+      "sha256": "14e3f29914f292eb332b2a3d2291e1f3f26f30f32356d7c60364521dd0337b6d"
+    },
+    "oneDispatch": true,
+    "providerDurationSeconds": 0.24,
+    "providerReturncode": 0,
+    "providerCommand": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6e999828cd244087baf0ec1d6ecb3cda/w1-new-preparation-source-syntax-20261130.py"
+    ],
+    "wholeOriginalStructuredCorrespondence": true,
+    "wholeOutputCanonicalJSON": true,
+    "returnedFinalLF": false,
+    "noLFAppended": true,
+    "providerOptionalFields": {
+      "job_id": "absent; none invented",
+      "output_truncated": "absent; none invented",
+      "error": "absent; none invented"
+    },
+    "completeness": "Whole original text provider and exact5647-byte returned output retained. Complete canonical JSON and all six ordered source/byte/SHA/Git results join the dispatched fixed worker; no copied inner status is accepted independently of original exit0.",
+    "sourceSeconds": 0.1794827412813902,
+    "processLifetimeMaxRSSBytes": 62054400,
+    "RSSMeaning": "The process lifetime high-water value, not a fresh per-worker or native-run allocation peak.",
+    "interpreter": {
+      "dontWriteBytecode": true,
+      "implementation": "cpython",
+      "isolated": 0,
+      "noSite": 0,
+      "optimize": 0,
+      "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    "resourceLimits": [
+      {
+        "applied": [
+          "268435456",
+          "268435456"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "name": "AS",
+        "requested": [
+          "268435456",
+          "268435456"
+        ]
+      },
+      {
+        "applied": [
+          "10",
+          "12"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "name": "CPU",
+        "requested": [
+          "10",
+          "12"
+        ]
+      },
+      {
+        "applied": [
+          "32",
+          "32"
+        ],
+        "before": [
+          "1024",
+          "524288"
+        ],
+        "name": "NOFILE",
+        "requested": [
+          "32",
+          "32"
+        ]
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "name": "FSIZE",
+        "requested": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "0",
+          "-1"
+        ],
+        "name": "CORE",
+        "requested": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "results": [
+      {
+        "ASTNodes": 6535,
+        "case": "journal838_installer",
+        "moduleBytecodeBytes": 874,
+        "source": {
+          "bytes": 34423,
+          "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+          "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+        },
+        "syntaxCompiled": true,
+        "targetCodeExecuted": false,
+        "topLevelDefinitions": [
+          "demand",
+          "identity",
+          "custody_error",
+          "custody",
+          "open_owned",
+          "close_owned",
+          "close_scanner",
+          "cleanup_owned",
+          "scan_names",
+          "check",
+          "canonical",
+          "unique",
+          "parse",
+          "git_blob",
+          "raw_pin",
+          "exact",
+          "preserve_inherited_limits",
+          "physical",
+          "metadata",
+          "absent",
+          "request_read",
+          "whole",
+          "memory_available",
+          "charged",
+          "resources",
+          "inflate_row",
+          "decoded_controls",
+          "rounded",
+          "perform",
+          "emit",
+          "interrupted",
+          "main"
+        ]
+      },
+      {
+        "ASTNodes": 11162,
+        "case": "journal838_continuation",
+        "moduleBytecodeBytes": 498,
+        "source": {
+          "bytes": 70697,
+          "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+          "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
+        },
+        "syntaxCompiled": true,
+        "targetCodeExecuted": false,
+        "topLevelDefinitions": [
+          "require",
+          "canonical",
+          "unique",
+          "parse",
+          "raw_pin",
+          "exact",
+          "path_pin",
+          "original_envelope",
+          "record",
+          "pin3",
+          "only_pin",
+          "background",
+          "capture_job",
+          "capture_closed_custody",
+          "capture_limit_proof",
+          "gzip_row",
+          "bind_originals",
+          "assemble_installer",
+          "terminal_record",
+          "full11",
+          "limit_rows",
+          "foreground",
+          "binding_bodies",
+          "qualify_installation",
+          "journal_job",
+          "positive_prerequisite_close",
+          "resource_sample",
+          "observed_events",
+          "qualify_original_result",
+          "inspect_original_failure"
+        ]
+      },
+      {
+        "ASTNodes": 6053,
+        "case": "native56_entry",
+        "moduleBytecodeBytes": 920,
+        "source": {
+          "bytes": 47065,
+          "gitBlob": "dbdcd538a06729dafd6ca74d645f73b1dad2cffd",
+          "sha256": "16e010af5d414322a53bcbc60cd0cbbb33b3be5bc0ff8c63f739b8b19fb54a47"
+        },
+        "syntaxCompiled": true,
+        "targetCodeExecuted": false,
+        "topLevelDefinitions": [
+          "need",
+          "check_time",
+          "alarm",
+          "whole_pin",
+          "plain",
+          "canonical",
+          "unique",
+          "metadata_identity",
+          "pin",
+          "parse_argument",
+          "limit_pair",
+          "apply_temporary_limits",
+          "restore_handoff_limits",
+          "full",
+          "acquire",
+          "release",
+          "close_scanner",
+          "exact_names",
+          "open_directory",
+          "locate",
+          "file_metadata",
+          "whole_file",
+          "expected_members",
+          "current_installation",
+          "cleanup_entry",
+          "custody",
+          "setup",
+          "finish_setup",
+          "failure_output",
+          "main"
+        ]
+      },
+      {
+        "ASTNodes": 8566,
+        "case": "native56_installer",
+        "moduleBytecodeBytes": 1598,
+        "source": {
+          "bytes": 58473,
+          "gitBlob": "b42d15de2eeaf40f467180be24d9d8877551e4c9",
+          "sha256": "0f4e4fbd627e83e5918011408cc1a49ee97291514dd82863a87cf4c5e0d50d3e"
+        },
+        "syntaxCompiled": true,
+        "targetCodeExecuted": false,
+        "topLevelDefinitions": [
+          "need",
+          "check_time",
+          "alarm",
+          "whole_pin",
+          "canonical",
+          "unique",
+          "parse_json",
+          "metadata",
+          "pin",
+          "parse_argument",
+          "apply_limits",
+          "full",
+          "acquire",
+          "release",
+          "close_scanner",
+          "exact_names",
+          "expected_members",
+          "custody",
+          "seen",
+          "named",
+          "read_bytes",
+          "open_bound_directory",
+          "input_metadata",
+          "open_input",
+          "read_whole_input",
+          "memory_available",
+          "capacity",
+          "reserve_effect",
+          "hashers",
+          "hashed_pin",
+          "stream_read",
+          "stream_exact",
+          "read_header",
+          "payload",
+          "finish_stream",
+          "new_stream",
+          "prerequisite_shape",
+          "require_absent",
+          "directory_parent",
+          "normalize_new_directory",
+          "make_directory",
+          "new_file",
+          "installed_parent",
+          "file_owner",
+          "write_file",
+          "verify_ancestors",
+          "verify_destination",
+          "perform",
+          "cleanup",
+          "main"
+        ]
+      },
+      {
+        "ASTNodes": 2911,
+        "case": "native56_upload_metadata",
+        "moduleBytecodeBytes": 856,
+        "source": {
+          "bytes": 14160,
+          "gitBlob": "dfaf7d268c042199aa1c665d01a8b51f2cfb6472",
+          "sha256": "be48d0490bdd388c409430e217a1725325db0096a481e481edc4a411fc0fef13"
+        },
+        "syntaxCompiled": true,
+        "targetCodeExecuted": false,
+        "topLevelDefinitions": [
+          "need",
+          "check_time",
+          "alarm",
+          "canonical",
+          "unique",
+          "checked_pin",
+          "request",
+          "limits",
+          "full",
+          "acquire",
+          "release",
+          "custody",
+          "whole_pin",
+          "actual_stat",
+          "actual_fd",
+          "location",
+          "observe_directory",
+          "observe_file",
+          "observe",
+          "cleanup",
+          "main"
+        ]
+      },
+      {
+        "ASTNodes": 12826,
+        "case": "native56_original_qualifier",
+        "moduleBytecodeBytes": 1274,
+        "source": {
+          "bytes": 121996,
+          "gitBlob": "84c885cfd2236e027bdfba958cb6a7c4bff5df34",
+          "sha256": "1043d0d06431aa8e61e9165da3e191c321b4d9f8728c919c1c87ce1237347b2e"
+        },
+        "syntaxCompiled": true,
+        "targetCodeExecuted": false,
+        "topLevelDefinitions": [
+          "need",
+          "_pin",
+          "_path_pin",
+          "_bound_inputs",
+          "_logical_argv",
+          "_owned_argv",
+          "_environment",
+          "_normal",
+          "canonical",
+          "unique",
+          "original_envelope",
+          "git_hash",
+          "_checkpoint",
+          "_keys",
+          "_integer",
+          "_number",
+          "_tree",
+          "_raw_pin",
+          "_pin_bound",
+          "_same_pin",
+          "_received",
+          "_decoded",
+          "_json",
+          "_b64",
+          "_metadata",
+          "_private_file",
+          "_physical",
+          "_capture",
+          "_expected_job",
+          "_original",
+          "_installation",
+          "_limits",
+          "_entry",
+          "_exact",
+          "_reader_custody",
+          "_mount_table",
+          "_namespace",
+          "_closure",
+          "_owner",
+          "_f9",
+          "_events",
+          "_commands",
+          "_source",
+          "_public",
+          "_gnu",
+          "_cgo",
+          "_osuser",
+          "_resources",
+          "_primary_terminal",
+          "qualify_native56_original"
+        ]
+      }
+    ],
+    "sourceBytes": 346814,
+    "ASTNodes": 48053,
+    "topLevelDefinitions": 213,
+    "pythonCompileCalls": 6,
+    "allTargetActionsZero": true,
+    "originalProviderExitQualifiesFinalWorkerCleanup": true
+  },
+  "JavaScript": {
+    "gate": {
+      "gitBlob": "83afa941e4fad51ccffeb085c97c41815c6e2437",
+      "bytes": 1914,
+      "sha256": "ee8cdc4be9a08de49a6649b0520daa4d6ba2c579fbf5fd8413cbaa503c016f4f"
+    },
+    "dispatch": {
+      "gitBlob": "24c21c128f80d34db4ca7c4d02e1efcf08994efd",
+      "bytes": 48445,
+      "sha256": "b804f6dfe9ff7981705bcbbf9023b816ddd07a764c99f671f9416205a5fdafd0"
+    },
+    "originalObservedGateResult": {
+      "gitBlob": "07f2f0e439f391cd39efcab628cedc9933ccda37",
+      "bytes": 1309,
+      "sha256": "bf9a69452c592783f6160d2cbb63dc72bd97268eb33a5918e5fbd3df5a7493f7"
+    },
+    "result": {
+      "schema": "pinkha-w1-received-javascript-factory-syntax-v1",
+      "status": "PASS_RECEIVED_FACTORY_SYNTAX_ONLY",
+      "runtime": "functions.exec V8 isolate",
+      "method": "Function constructor parses the complete exact factory expression inside an uncalled wrapper; neither wrapper nor factory is invoked.",
+      "results": [
+        {
+          "case": "native56_bundle_assembler",
+          "source": {
+            "gitBlob": "9cfd534a80ea4b138b0c837fe6e4f60101d96199",
+            "bytes": 31363,
+            "sha256": "86503d523223a6b12af15dae13139f3ed784e92225d1a639dda0a18948f2dd7e"
+          },
+          "wrapper": {
+            "gitBlob": "fbd197e115aa5b9537e3708661285fe3edcc0da6",
+            "bytes": 31390,
+            "sha256": "7b35302e60da42f519c78cc770d0b5e9c1def3e3c697ed99c8f99a179678d49c"
+          },
+          "syntaxAccepted": true,
+          "targetFactoryInvoked": false
+        },
+        {
+          "case": "native56_metadata_composer",
+          "source": {
+            "gitBlob": "e38282ce3578cd1dac5ef3e417b1bb6f9fd1266e",
+            "bytes": 13998,
+            "sha256": "171792b8ea5726c54b17ec8359972cc8dc4b5e05c1ba5ecb37da1ad31983a150"
+          },
+          "wrapper": {
+            "gitBlob": "ff1a5fe8a9e3d14c5e5e690edbfa60c9c7ff4e57",
+            "bytes": 14025,
+            "sha256": "a91fd5e07f5e47b04f26348feddfeeee7c73154abff0c9a3b4e3fc1a1b8bc726"
+          },
+          "syntaxAccepted": true,
+          "targetFactoryInvoked": false
+        }
+      ],
+      "sourceBytes": 45361,
+      "elapsedMilliseconds": 154,
+      "targetFactoryInvocations": 0,
+      "wrapperInvocations": 0,
+      "targetHostCalls": 0,
+      "filesystemOperations": 0,
+      "bundleAssemblies": 0,
+      "bindingCompositions": 0,
+      "nativeAcceptance": false
+    },
+    "once": true,
+    "authority": "Observed in the functions.exec V8 isolate, not Oracle and not a Sentinel provider. Function construction parsed complete factory expressions without invoking either wrapper or factory."
+  },
+  "mechanicalChecks": {
+    "completeCurrentInputPins": true,
+    "allSixSourceRowsInExactOrder": true,
+    "sourceAndASTSumsExact": true,
+    "allBeforeRequestedAppliedLimitPairsRecomputed": true,
+    "actualPythonInterpreterFlagsRetained": true,
+    "wholeOutputWithin16384": true,
+    "allPreviousAcceptedSuitesExcluded": true,
+    "noSourceChangesAfterReview": true
+  },
+  "scope": {
+    "sourceSyntaxOnly": true,
+    "OracleProviderTemporarySourceStagingAndCleanup": "Provider's ordinary script_run mechanism; complete temporary input survives in Git and exact original request. The worker does not access target source paths.",
+    "targetCodeExecutions": 0,
+    "targetModuleImports": 0,
+    "targetFilesystemReads": 0,
+    "targetFilesystemWrites": 0,
+    "childProcesses": 0,
+    "nativeCompilerInvocations": 0,
+    "nativeTestEvents": 0,
+    "JavaScriptFactoryInvocations": 0,
+    "bundleAssemblies": 0,
+    "bindingCompositions": 0,
+    "Native56PhysicalInstallations": 0,
+    "actualPrerequisiteAdmission": 0
+  },
+  "unchangedOpenGates": [
+    "Original migration key/full156 functional semantics",
+    "Fresh FilesV2 cloud entitlement and independent large-object proof",
+    "Genuine GNU8 success and final current capture",
+    "Native117/Swift23/root ownership and all physical capacity/input prerequisites",
+    "Actual Journal68/Native56/Heart17 and native T2-L forced-relaunch acceptance",
+    "W3 mounted/product/Apple release acceptance"
+  ],
+  "noStandaloneRuntimeAcceptance": true,
+  "oldSuiteReplay": false
+}
