@@ -1,0 +1,543 @@
+{
+  "schema": "root-owner-release-application-normal-publication-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-final-20261125",
+  "subsequentClockObservation": "2026-11-30 19:12:24 UTC",
+  "timestampQualification": "This explicit clock was sampled after publication. Original Git/API author and provider clocks remain authoritative.",
+  "commit": {
+    "sha": "394504f34860ea3949bb32d8f7a3e41b5db29fa1",
+    "node_id": "C_kwDOTOG_cdoAKDM5NDUwNGYzNDg2MGVhMzk0OWJiMzJkOGY3YTNlNDFiNWRiMjlmYTE",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/394504f34860ea3949bb32d8f7a3e41b5db29fa1",
+    "html_url": "https://github.com/davidpovarsky/anytype-swift/commit/394504f34860ea3949bb32d8f7a3e41b5db29fa1",
+    "author": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T19:11:51Z"
+    },
+    "committer": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-11-30T19:11:51Z"
+    },
+    "tree": {
+      "sha": "df8c7dba05a82068686ff4bf014e0a2e0f1a1ce5",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/df8c7dba05a82068686ff4bf014e0a2e0f1a1ce5"
+    },
+    "message": "Adapt owner Release pipeline to current Application inputs\n\nAdd explicit current Application admission, checkout and physical toolchain gates to the existing owner Release route. Keep the original archive, signing, IPA and ASC/internal-group operations, and bind all Application fields consistently across phases.\n\nRetain six inactive operational afterimages, 36 original payloads, independent review, full inverses, and the actual missing Mac 27.2 toolchain observation. No Release or TestFlight execution is claimed.",
+    "parents": [
+      {
+        "sha": "9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+        "html_url": "https://github.com/davidpovarsky/anytype-swift/commit/9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "compare": {
+    "repository_full_name": "davidpovarsky/anytype-swift",
+    "base": "9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+    "head": "394504f34860ea3949bb32d8f7a3e41b5db29fa1",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/commits/9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+      "html_url": "https://github.com/davidpovarsky/anytype-swift/commit/9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd"
+    },
+    "merge_base_commit": {
+      "sha": "9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/commits/9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+      "html_url": "https://github.com/davidpovarsky/anytype-swift/commit/9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd"
+    },
+    "files": [
+      {
+        "filename": "Tools/OwnerRelease/application-product-input.inactive.json",
+        "status": "added",
+        "additions": 261,
+        "deletions": 0,
+        "changes": 261,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/OwnerRelease/asc_internal_delivery.py",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 0,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/OwnerRelease/release_application_inputs.py",
+        "status": "added",
+        "additions": 324,
+        "deletions": 0,
+        "changes": 324,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/OwnerRelease/request.application.inactive.json",
+        "status": "added",
+        "additions": 223,
+        "deletions": 0,
+        "changes": 223,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/OwnerRelease/request.application.internal-delivery.inactive.json",
+        "status": "added",
+        "additions": 263,
+        "deletions": 0,
+        "changes": 263,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/OwnerRelease/run_owner_release.py",
+        "status": "modified",
+        "additions": 90,
+        "deletions": 31,
+        "changes": 121,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-current-owner-coordination/version-policy-owner-delta.json",
+        "status": "added",
+        "additions": 182,
+        "deletions": 0,
+        "changes": 182,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-current-owner-coordination/version-policy-owner-originals.json",
+        "status": "added",
+        "additions": 1156,
+        "deletions": 0,
+        "changes": 1156,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-current-owner-coordination/wave1-wave2-otzaria-delta.json",
+        "status": "added",
+        "additions": 302,
+        "deletions": 0,
+        "changes": 302,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-current-owner-coordination/wave1-wave2-otzaria-originals.json",
+        "status": "added",
+        "additions": 1478,
+        "deletions": 0,
+        "changes": 1478,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/HANDOFF.json",
+        "status": "added",
+        "additions": 260,
+        "deletions": 0,
+        "changes": 260,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/INDEX.json",
+        "status": "added",
+        "additions": 420,
+        "deletions": 0,
+        "changes": 420,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/REVIEW.md",
+        "status": "added",
+        "additions": 113,
+        "deletions": 0,
+        "changes": 113,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/ROOT-REVIEW.md",
+        "status": "added",
+        "additions": 29,
+        "deletions": 0,
+        "changes": 29,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/after/Tools/OwnerRelease/application-product-input.inactive.json",
+        "status": "added",
+        "additions": 261,
+        "deletions": 0,
+        "changes": 261,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/after/Tools/OwnerRelease/asc_internal_delivery.py",
+        "status": "added",
+        "additions": 613,
+        "deletions": 0,
+        "changes": 613,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/after/Tools/OwnerRelease/release_application_inputs.py",
+        "status": "added",
+        "additions": 324,
+        "deletions": 0,
+        "changes": 324,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/after/Tools/OwnerRelease/request.application.inactive.json",
+        "status": "added",
+        "additions": 223,
+        "deletions": 0,
+        "changes": 223,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/after/Tools/OwnerRelease/request.application.internal-delivery.inactive.json",
+        "status": "added",
+        "additions": 263,
+        "deletions": 0,
+        "changes": 263,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/after/Tools/OwnerRelease/run_owner_release.py",
+        "status": "added",
+        "additions": 742,
+        "deletions": 0,
+        "changes": 742,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/derive_follower.py",
+        "status": "added",
+        "additions": 207,
+        "deletions": 0,
+        "changes": 207,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/derive_templates.py",
+        "status": "added",
+        "additions": 163,
+        "deletions": 0,
+        "changes": 163,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/existing-release-settings.json",
+        "status": "added",
+        "additions": 143,
+        "deletions": 0,
+        "changes": 143,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/full-source-inverse.json",
+        "status": "added",
+        "additions": 171,
+        "deletions": 0,
+        "changes": 171,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/inactive-data-derivations.json",
+        "status": "added",
+        "additions": 556,
+        "deletions": 0,
+        "changes": 556,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/ExportOptions.upstream.original.plist",
+        "status": "added",
+        "additions": 10,
+        "deletions": 0,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/MiniAppsOwner.xcconfig",
+        "status": "added",
+        "additions": 8,
+        "deletions": 0,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/asc_internal_delivery.py",
+        "status": "added",
+        "additions": 611,
+        "deletions": 0,
+        "changes": 611,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/candidate-profile-mapping.original.json",
+        "status": "added",
+        "additions": 282,
+        "deletions": 0,
+        "changes": 282,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/native-ui-compiler-application-input.original.json",
+        "status": "added",
+        "additions": 299,
+        "deletions": 0,
+        "changes": 299,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/owner-signing.current.json",
+        "status": "added",
+        "additions": 18,
+        "deletions": 0,
+        "changes": 18,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/owner_signing.original.py",
+        "status": "added",
+        "additions": 55,
+        "deletions": 0,
+        "changes": 55,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/project.pbxproj.current",
+        "status": "added",
+        "additions": 3405,
+        "deletions": 0,
+        "changes": 3405,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/release_contracts.py",
+        "status": "added",
+        "additions": 624,
+        "deletions": 0,
+        "changes": 624,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/request.inactive.json",
+        "status": "added",
+        "additions": 178,
+        "deletions": 0,
+        "changes": 178,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/request.internal-delivery.inactive.json",
+        "status": "added",
+        "additions": 236,
+        "deletions": 0,
+        "changes": 236,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/originals/run_owner_release.py",
+        "status": "added",
+        "additions": 683,
+        "deletions": 0,
+        "changes": 683,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/peer-declaration-proof.original.json",
+        "status": "added",
+        "additions": 171,
+        "deletions": 0,
+        "changes": 171,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/peer-handoff.original.json",
+        "status": "added",
+        "additions": 80,
+        "deletions": 0,
+        "changes": 80,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/peer-review.original.json",
+        "status": "added",
+        "additions": 167,
+        "deletions": 0,
+        "changes": 167,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/peer-template-source-join.original.json",
+        "status": "added",
+        "additions": 189,
+        "deletions": 0,
+        "changes": 189,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/qualify_source.py",
+        "status": "added",
+        "additions": 206,
+        "deletions": 0,
+        "changes": 206,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/release_application_inputs.py",
+        "status": "added",
+        "additions": 324,
+        "deletions": 0,
+        "changes": 324,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/root-mac-installed-toolchain.original.json",
+        "status": "added",
+        "additions": 27,
+        "deletions": 0,
+        "changes": 27,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/root-primary-basis.json",
+        "status": "added",
+        "additions": 194,
+        "deletions": 0,
+        "changes": 194,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/root-source-review.json",
+        "status": "added",
+        "additions": 416,
+        "deletions": 0,
+        "changes": 416,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/root-source-verifier.py",
+        "status": "added",
+        "additions": 137,
+        "deletions": 0,
+        "changes": 137,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/source-map.json",
+        "status": "added",
+        "additions": 90,
+        "deletions": 0,
+        "changes": 90,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/source-qualification.json",
+        "status": "added",
+        "additions": 1547,
+        "deletions": 0,
+        "changes": 1547,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/superseded/application-binding-refusal1/finding.json",
+        "status": "added",
+        "additions": 7,
+        "deletions": 0,
+        "changes": 7,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/superseded/application-binding-refusal1/full-source-inverse.json",
+        "status": "added",
+        "additions": 118,
+        "deletions": 0,
+        "changes": 118,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/superseded/application-binding-refusal1/release_application_inputs.py",
+        "status": "added",
+        "additions": 324,
+        "deletions": 0,
+        "changes": 324,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/pinkha-wave3/20261130-owner-release-current-application272/superseded/application-binding-refusal1/run_owner_release.py",
+        "status": "added",
+        "additions": 742,
+        "deletions": 0,
+        "changes": 742,
+        "previous_filename": null
+      }
+    ]
+  },
+  "parent": "9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+  "baseTree": "a5998e6b3f9e05973287788dec2b99ea27030361",
+  "tree": "df8c7dba05a82068686ff4bf014e0a2e0f1a1ce5",
+  "fullInverseTree": "a5998e6b3f9e05973287788dec2b99ea27030361",
+  "expectedLease": "9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+  "force": false,
+  "refUpdate": {
+    "success": true
+  },
+  "primaryRefReadback": {
+    "ref": "refs/heads/codex/chatgpt-wave15-final-20261125",
+    "node_id": "REF_kwDOTOG_cdoALnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtZmluYWwtMjAyNjExMjU",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-final-20261125",
+    "object": {
+      "sha": "394504f34860ea3949bb32d8f7a3e41b5db29fa1",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/394504f34860ea3949bb32d8f7a3e41b5db29fa1"
+    }
+  },
+  "newBlobs": [
+    {
+      "path": "docs/pinkha-wave3/20261130-owner-release-current-application272/root-source-review.json",
+      "sha": "9ee240fa2996024c99787f998400878ca908b6e6",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-owner-release-current-application272/root-source-verifier.py",
+      "sha": "559b49ef0ba5dcf4874e0d78ddc00accf4b85edf",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-owner-release-current-application272/root-primary-basis.json",
+      "sha": "0783bbff86aec31456db9459e667d9625d46d011",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-owner-release-current-application272/root-mac-installed-toolchain.original.json",
+      "sha": "4fba48c07b55c4be1c46a1c46ee9d8682fc2358d",
+      "wholePrimaryReadback": true
+    },
+    {
+      "path": "docs/pinkha-wave3/20261130-owner-release-current-application272/ROOT-REVIEW.md",
+      "sha": "677ced1f97507ceefdab9ca9586b0b070e757d7f",
+      "wholePrimaryReadback": true
+    }
+  ],
+  "operationalFiles": 6,
+  "modified": 2,
+  "added": 51,
+  "totalChangedPaths": 53,
+  "execution": "SOURCE_ONLY_REQUESTS_INACTIVE",
+  "productVersion": null,
+  "productBuild": null,
+  "testFlight": null
+}
+

@@ -1,0 +1,258 @@
+{
+  "schema": "pinkha-final-delivery-independent-source-acceptance-qa-v1",
+  "status": "PASS_RETAINED_SOURCE_AND_ARCHIVE_STATEMENTS_ACCEPTANCE_OPEN",
+  "publicationOwner": "/root",
+  "reviewer": "/root/miniapps_otzaria",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/ae335eba85e3/root_final_delivery1/source-preservation.json",
+      "bytes": 50846,
+      "sha256": "1bca25515dbc8bd5ed6e7cddc9e67c1370ef42d7f4f2acfd7ef1f152e31d8a22",
+      "gitBlob": "ee0c8970c172cb8638178cce7e3087a72391e725"
+    },
+    {
+      "path": "/workspace/scratch/ae335eba85e3/root_final_delivery1/initial-ancestry.original.json",
+      "bytes": 53310,
+      "sha256": "459baba55295bd348d3bab5de4132bdd76c73c40912f21e83df6d1fa97920eb5",
+      "gitBlob": "dc268526e3278a192bbb3f57d1d854938ea4c2f0"
+    },
+    {
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/root-host441-archive-evidence-peer1/qualification.json",
+      "bytes": 9233,
+      "sha256": "11a40045004ecb9dd213a420e3c663b28de0b24d3aa4b76314cffe29cf4264bd",
+      "gitBlob": "80eee6d46fd9364b835f5c24e8c64e2c75ed9457"
+    },
+    {
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/root-host441-archive-evidence-peer1/source-index.json",
+      "bytes": 9114,
+      "sha256": "cd3a4313bc943c728e935fae529cc3bef925195e6e312ea367588b355ba2e99f",
+      "gitBlob": "aabd4f5da62d4f7a81138643918dc8396ba5464c"
+    },
+    {
+      "path": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/root-host441-archive-evidence-peer1/HANDOFF.json",
+      "bytes": 1457,
+      "sha256": "181653c191f93959f7c6d898522f2bbd25f494ba5e0a5b78531f28f652099315",
+      "gitBlob": "1c56011f4bdda6848a8a634060b6d8dda4bafa27"
+    },
+    {
+      "path": "/workspace/scratch/ae335eba85e3/root_final_delivery1/external-runner-index-envelope.json",
+      "bytes": 2290,
+      "sha256": "e38085a74fe29e4ea790cde6933c3c973e8515823600cd45153c6618a7a553d1",
+      "gitBlob": "0c8cf05c32d40fab1a1121f7a7e1b65c9856490d"
+    }
+  ],
+  "sourcePreservation": {
+    "releaseSourceCommit": "394504f34860ea3949bb32d8f7a3e41b5db29fa1",
+    "releaseSourceTree": "df8c7dba05a82068686ff4bf014e0a2e0f1a1ce5",
+    "originalRemoteBase": "c59ceff08040e1de39d773a894488b495b057f0a",
+    "chronologicalInitialFourCommitChain": [
+      "c59ceff08040e1de39d773a894488b495b057f0a",
+      "2fbc3e1a4a0e4dfa2f20e49f5c649900632bf764",
+      "dd25107377bae3146600e29c19cbaba458b14e7b",
+      "64eff414e1a8efbf459dd2ce290bb05a68851ece",
+      "a089ff29a5c0a7e415aac800844505f099a5561d"
+    ],
+    "initialAhead": 4,
+    "initialBehind": 0,
+    "explicitCurrentComparison": {
+      "base": "a089ff29a5c0a7e415aac800844505f099a5561d",
+      "head": "394504f34860ea3949bb32d8f7a3e41b5db29fa1",
+      "mergeBase": "a089ff29a5c0a7e415aac800844505f099a5561d",
+      "ahead": 659,
+      "behind": 0
+    },
+    "currentVsSelectedF396BasisOnlyTopLevelDifferences": [
+      {
+        "path": "Tools",
+        "before": "5e79e7387e4ef64b5c6e7b4d397460b6639ed551",
+        "after": "cfc63b510acb225278fc52dfc74247f082bc2147"
+      },
+      {
+        "path": "docs",
+        "before": "f9aa074208d4791f5ef86da60509a338fdf34738",
+        "after": "ddfb51593414c3889932bd778bbb1e1451284d74"
+      }
+    ],
+    "unchangedTopLevelCount": 40,
+    "topLevelCount": 42,
+    "selectedF396BasisTree": "55f07bd9226f65741bc23b3be3d0215447776c1e",
+    "preservedKeyTrees": {
+      "Anytype": "27c3b800a47343baefc22670b57b0a9772e4dd23",
+      "NativeApp": "4ee29d1fbd3515fbcfb13fb1d50d4f4f14481244",
+      "Modules": "816ec7bca22f4e5adec8e44bba7a17797bde98c6",
+      "AnyTypeTests": "7d856d9ec8e5fabdb59342e35de2c4d3d890b8a3",
+      "AnytypeTests": "3b183d108541cae5c7b58d0a0408147dc5a6d8fa",
+      "Anytype.xcodeproj": "e587bda500a84a0592723476e1a91c0d5c305807",
+      "Config": "50a4f284983cc07188af4edc3bd0392d8887c01a",
+      "Distribution": "f5c1c8cf91690251977a9e027c5f61d268549d97",
+      "Scripts": "37fde5ac7e90e5bb82b247bf835911b85477830b",
+      ".github": "ed950682d63ded1022af97b3d637bf423cac27ac",
+      "fastlane": "de0c2c64325c0f72afa4deb85c0c13b90fda9b63"
+    },
+    "applicationSDK": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "applicationRuntimeAcceptance": false,
+    "legacySDK": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "TorahInspectorKit": {
+      "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de",
+      "authority": "Anytype.xcodeproj/project.pbxproj",
+      "gitBlob": "a680f42634ae298369a63733bccbba94b0a55292"
+    },
+    "hanlinSourceTree": "89a010c217069548698f158b79c3b12e1d5f1638",
+    "OracleWorktree": {
+      "path": "/mnt/development/projects/worktrees/anytype-final-integration-20261125",
+      "currentHEAD": "NOT_REOBSERVED_USER_DISABLED_HOST",
+      "lastAttempt": "exit128 dubious ownership before host was disabled; no safe.directory/checkout/reset/fetch/update was attempted after refusal",
+      "remoteEvidenceDoesNotClaimCurrentLocalWorktree": true
+    }
+  },
+  "archiveQualification": {
+    "identity": {
+      "bytes": 234618057,
+      "sha256": "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d"
+    },
+    "singleAttachmentTransfer": "job_df94b330661f",
+    "transferStatus": "succeeded",
+    "initialStatus": "READY",
+    "putJob": "job_78ad34d1de2a",
+    "putStatus": "failed",
+    "putExitCode": 2,
+    "cause": "Google Drive destination initialization403/RATE_LIMIT_EXCEEDED",
+    "afterFailureSourceStable": true,
+    "verifiedOffload": false,
+    "verifiedReadback": false,
+    "verifiedRestore": false,
+    "retirementCredit": false,
+    "archiveOwner": "/root",
+    "providerAndHostAndRootTimesKeptDistinct": true,
+    "artifactStorageFailureIsNotXcodeReleaseArchiveResult": true,
+    "packetTotals": {
+      "originals": 13,
+      "originalBytes": 296655,
+      "payloads": 14,
+      "payloadBytes": 305888,
+      "zipIncluded": false
+    }
+  },
+  "blockerMatrix": [
+    {
+      "scope": "MiniApps current mounted/file/isolation",
+      "sourceState": "Original mounted8 plus separate Heart-files/isolation5 and Any-files/account-isolation2 routes are prepared; warm/cold retention, manual Any authentication, account/engine lease, native CAS/ACK and fresh fixture ordering are preserved.",
+      "qualifiedScope": "Existing pure-controller results and earlier exact-source component receipts remain separate. No new current mounted journey result is supplied by this review.",
+      "acceptanceBlockers": [
+        "Genuine successful current full Application App/UI products and exact source/native/SDK/graph/compiler custody",
+        "Genuine companion build/export plus exact current-source compatibility and authorized artifact transport",
+        "Separate fresh owned fixtures for mounted8, Heart files/isolation and Any files/isolation; Mini8 installation state cannot satisfy fresh FileWorkshop prerequisites",
+        "Actual runtime, full native readback, cancel/replay/reopen and foreign-account preservation in the original selectors"
+      ],
+      "references": [
+        "cf6e335958bdc0bc14e2677ad286e81f266939dd",
+        "d1e22876a8ed103d49202030661a8cfbe5ad4461",
+        "05c6677858938806ec30dc8fbcdd5bc981166472"
+      ]
+    },
+    {
+      "scope": "External Otzaria/Maktabah",
+      "sourceState": "Positive external adapter/source mapping and owner R1–R6 sources are retained. The separate dedicated-runner proposal remains a review branch with no immediate Anytype product integration requirement.",
+      "qualifiedScope": "Historical5000-record/store and source proofs retain only their original source, fixture and runtime scope. Cross-app protocol compatibility does not establish external current runtime adoption.",
+      "acceptanceBlockers": [
+        "Owner-qualified exact SDK and external app/extension products",
+        "Original current menu/editor/system/cross-app and migration acceptance without duplicating protected5000 fixture work",
+        "External profile/device/TestFlight gates and an explicitly available runner/capacity window"
+      ],
+      "references": [
+        "060a6c6f289d2f9ce1464a3bd6ec391c4d873bec",
+        "e499cc18d5b1f901b95b0d1b3ede69802a4286c9",
+        "52dcc88a9054ba8433f2de409d088c8031377200"
+      ]
+    },
+    {
+      "scope": "Hanlin Application SDK and companion",
+      "sourceState": "Application source is9e355458; legacy packages-v1 source2ae remains explicitly separate. Thirteen selected Application products and the exact original installer/native validators are bound as source.",
+      "qualifiedScope": "Original Host199 and unmodified lifetime5 retain their recorded narrow source/runtime scope. Actual78-remote/one-local resolution is dependency evidence. None is a full App/companion or model/provider journey acceptance.",
+      "acceptanceBlockers": [
+        "Successful full Application compiler/product receipt on the selected current toolchain",
+        "Successful genuine current companion product/export and exact retained physical-source compatibility",
+        "Original full AI_Hanlin old-schema writer, candidate migration and fresh reopen with genuine two-product custody and separate processes",
+        "Current provider/model/credential/consent/revocation and NativeScript state journeys"
+      ],
+      "references": [
+        "b36916fe01c82557ecc58aa928cd587d4164c93c",
+        "d26fa123e5c37061f8dba4a4e08a34ea20afef81",
+        "cfbcd86b17968078541d5902ab8f717f3b60f9db"
+      ]
+    },
+    {
+      "scope": "Original external SDK producer, separate from Application SDK",
+      "sourceState": "Current Anytype TorahInspectorKit pin remains6da2de8f. External canonical producer36841043 and dedicated-runner proposal6819405f are distinct from the integrated Application9e source.",
+      "qualifiedScope": "Prior Debug/Simulator/component/source passes are preserved literally; the dedicated-runner source review does not create a runner or full SDK success.",
+      "acceptanceBlockers": [
+        "All required original current SDK producer variants and external consumer/signature/ABI acceptance",
+        "Exact product admission/mirror/source binding after the complete successful producer result",
+        "Available registered runner plus resource admission, without lowering original floors or timeouts"
+      ],
+      "references": [
+        "52dcc88a9054ba8433f2de409d088c8031377200",
+        "6819405fba4f184fd8f42637901b5eace34aa549",
+        "3684104376b2e7fdba559705afbede558f5059ed"
+      ]
+    },
+    {
+      "scope": "U12/U13 combined physical/store acceptance",
+      "sourceState": "Keep the original combined remaining physical/store gates; this review has no canonical evidence assigning a narrower distinct meaning to either label.",
+      "qualifiedScope": "Simulator/source/ABI proofs remain separate from physical-device and store delivery.",
+      "acceptanceBlockers": [
+        "Actual available iPhone/iPad and original current physical sessions",
+        "Genuine accepted full App/NativeUI/companion for each required device/language/appearance journey",
+        "Final owner Bundle, explicit version/build, per-target current installed profiles and main Multicast",
+        "Actual Release Archive/IPA verification, ASC validation/upload/processing, explicit existing export declaration when needed and exact existing internal-group readback",
+        "Qualified physical27.2 toolchain and adequate fresh host capacity/lease; no substitution of observed27.0 or historical free bytes"
+      ],
+      "references": [
+        "30725cecd8d235c882750428a3fd6a96ecf256f4",
+        "7ca5a32fded18a031515e0c70f2dd5c74bded348"
+      ]
+    }
+  ],
+  "contradictions": [],
+  "wordingQualifications": [
+    {
+      "issue": "Initial ancestor comparison omitted its target head in the summary.",
+      "resolution": "CLOSED: exact retained initial-ancestry.original.json now explicitly binds a089 to394504 with ahead659/behind0 and merge-basea089; no repeat remote request."
+    },
+    {
+      "issue": "compiledSourceBasisTopLevelTree could imply actual compilation.",
+      "resolution": "Use selected f396 source basis. Tree equality establishes current source preservation, not new successful compilation."
+    },
+    {
+      "issue": "Initial four commits in ancestry could be overstated as every current file byte-identical to initiala089.",
+      "resolution": "Claim preserved ancestry, and current product-tree equality only against selectedf396. Later reviewed production evolution remains explicit."
+    },
+    {
+      "issue": "Application source ready:true could be mistaken for runtime acceptance or legacy2ae replacement.",
+      "resolution": "Source selection is explicit; runtimeAcceptance:false and legacy packages-v1 remain separate."
+    },
+    {
+      "issue": "Archive READY or successful attachment transfer could be mistaken for encrypted archive/restore success.",
+      "resolution": "Keep the genuine transfer separate from the failed put. No readback/restore/retirement claim."
+    }
+  ],
+  "scopeLimits": [
+    "Retained local source/evidence inspection only; no fresh branch/host/workflow/API observation.",
+    "Historical coverage-map method counts are retained only as source selection; later Account4/T5/Native23 Application adapters are integrated source and remain inactive pending genuine products.",
+    "No separate U12/U13 definition is inferred.",
+    "Root alone owns final publication and runtime/product decisions."
+  ],
+  "actions": {
+    "candidateImports": 0,
+    "tests": 0,
+    "builds": 0,
+    "hostCalls": 0,
+    "APICalls": 0,
+    "networkCalls": 0,
+    "artifactDownloads": 0,
+    "archiveActions": 0,
+    "cleanupActions": 0,
+    "GitBlobUploads": 0,
+    "refMutations": 0
+  }
+}

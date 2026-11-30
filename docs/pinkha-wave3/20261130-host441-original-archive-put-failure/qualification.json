@@ -1,0 +1,209 @@
+{
+  "schema": "pinkha-root-host441-archive-local-evidence-qualification-v1",
+  "status": "PASS_LOCAL_EVIDENCE_JOIN_ARCHIVE_PUT_FAILED",
+  "scope": "Independent review of thirteen existing small local originals only; not execution, artifact re-intake or build acceptance",
+  "reviewer": "/root/miniapps_otzaria",
+  "archiveOwner": "/root",
+  "originalRun": {
+    "runID": 46464161362,
+    "runAttempt": 2,
+    "jobID": 142022329360,
+    "artifactID": 15402863731,
+    "sourceCommit": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "literalIntakeStatus": "PASS_COMPLETE_ORIGINAL_CUSTODY",
+    "literalQualification": "Archive/source custody only; original workflow failure and original attempt1 queue cancellation stay unchanged."
+  },
+  "archiveIdentity": {
+    "bytes": 234618057,
+    "sha256": "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d",
+    "originalLocalPath": "/workspace/scratch/ae335eba85e3/sdk_hanlin/companion_host441_run46464161362/attempt2/hanlin-host441-46464161362-attempt2-original.zip",
+    "stagedMacPath": "/Users/m1/builds/_archive-staging/pinkha-wave3-host441-20261130/hanlin-host441-46464161362-attempt2-original.zip"
+  },
+  "originalCustody": {
+    "sdkReceipt": "originals/sdk/intake.receipt.json",
+    "githubDownloadsRecorded": 1,
+    "networkReadsByReader": 0,
+    "zipMembersRecorded": 449,
+    "retainedSmallMembersRecorded": 81,
+    "expandedBytesRecorded": 272477227,
+    "retainedBytesRecorded": 2550107,
+    "libraryReceipt": "originals/sdk/library-custody.json",
+    "libraryStatus": "succeeded",
+    "libraryFileID": "libfile_fde3_f-f0b10abb36ec819197dfbd8a7b8f1f2c_d52b211aea588191a4774fdc87e8f421",
+    "fileID": "file_00000000e9bc822f87ce9966ed6c4cb6",
+    "libraryReceiptContainsContentHash": false,
+    "libraryCreationIsNotEncryptedArchiveReadback": true,
+    "secondGitHubIntakeInReviewedRootRecords": false
+  },
+  "singleAttachmentTransfer": {
+    "jobID": "job_df94b330661f",
+    "tool": "sentinel_file_upload_attachment",
+    "status": "succeeded",
+    "exitCode": 0,
+    "targetPath": "/Users/m1/builds/_archive-staging/pinkha-wave3-host441-20261130/hanlin-host441-46464161362-attempt2-original.zip",
+    "bytes": 234618057,
+    "sha256": "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d",
+    "initialResponse": "in_progress",
+    "terminalResponse": "succeeded",
+    "observedDistinctTransferJobs": 1,
+    "providerCreatedAtUnix": 1796065250.2973602,
+    "providerStartedAt": null,
+    "providerFinishedAt": "2026-11-30T19:01:40.560436+00:00",
+    "providerDurationSeconds": 50.3,
+    "providerTimeoutSeconds": 900,
+    "startedAtNotInferred": true
+  },
+  "initialStatus": {
+    "hostEmittedAt": "2026-11-30T18:52:51.685899+00:00",
+    "literalStatus": "READY",
+    "remote": "dev_archive_crypt:",
+    "categories": [
+      "IPA/",
+      "archives/",
+      "backups/",
+      "builds/",
+      "evidence/"
+    ],
+    "meaning": "Existing helper status lists/validates the five encrypted-remote category directories. It does not establish successful upload, readback, restore or later quota availability."
+  },
+  "resourceObservations": {
+    "stageAndRestorePreflight": {
+      "at": "2026-11-30T18:59:51.860888+00:00",
+      "freeBytes": 3688222720,
+      "incrementalStageAndRestoreBytes": 469236114,
+      "osAndConcurrentGrowthReserveBytes": 2684354560,
+      "requiredBytes": 3153590674,
+      "admittedForThisFileOnly": true,
+      "paths": [
+        {
+          "path": "/Users/m1/builds/_archive-staging/pinkha-wave3-host441-20261130/hanlin-host441-46464161362-attempt2-original.zip",
+          "exists": false,
+          "symlink": false,
+          "bytes": null
+        },
+        {
+          "path": "/Users/m1/builds/_archive-staging/pinkha-wave3-host441-20261130/restored/hanlin-host441-46464161362-attempt2-original.zip",
+          "exists": false,
+          "symlink": false,
+          "bytes": null
+        },
+        {
+          "path": "/Users/m1/builds/_archive-staging/pinkha-wave3-host441-20261130/archive-put.receipt.json",
+          "exists": false,
+          "symlink": false,
+          "bytes": null
+        },
+        {
+          "path": "/Users/m1/builds/_archive-staging/pinkha-wave3-host441-20261130/archive-get.receipt.json",
+          "exists": false,
+          "symlink": false,
+          "bytes": null
+        }
+      ]
+    },
+    "beforePut": {
+      "at": "2026-11-30T19:02:54.040381+00:00",
+      "source": "/Users/m1/builds/_archive-staging/pinkha-wave3-host441-20261130/hanlin-host441-46464161362-attempt2-original.zip",
+      "bytes": 234618057,
+      "sha256": "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d",
+      "sourceStable": true,
+      "freeBytes": 3550744576,
+      "futureRestoreBytes": 234618057,
+      "reserveBytes": 2684354560,
+      "putStreamReadbackAddsNoFullLocalCopy": true,
+      "admittedForPut": true,
+      "admittedForRestore": true
+    },
+    "scope": "Historical file-only host-script observations, not current free space or build/Release allocation"
+  },
+  "putFailure": {
+    "jobID": "job_78ad34d1de2a",
+    "status": "failed",
+    "exitCode": 2,
+    "providerCreatedAtUnix": 1796065385.069998,
+    "providerStartedAt": "2026-11-30T19:03:05.131830+00:00",
+    "providerFinishedAt": "2026-11-30T19:03:09.279081+00:00",
+    "providerDurationSeconds": 4.15,
+    "providerTimeoutSeconds": 600,
+    "outputTruncated": false,
+    "source": "originals/root/rootArchiveHost441PutObserved1.json",
+    "exactStage": "rclone copyto destination/remote initialization",
+    "httpStatus": 403,
+    "reason": "RATE_LIMIT_EXCEEDED",
+    "service": "drive.googleapis.com",
+    "quotaMetric": "Queries / drive.googleapis.com/default",
+    "quotaLimit": "Previous quota: Requests per minute / defaultPerMinutePerProject",
+    "helperResult": "CalledProcessError from copyto; archive-object exits2",
+    "oneRootPutInvocationObserved": true,
+    "helperConfiguredRetryFlags": [
+      "--retries",
+      "2",
+      "--low-level-retries",
+      "3"
+    ],
+    "internalRetryCountNotInferred": true
+  },
+  "controlFlow": {
+    "helperPath": "/Users/m1/.local/bin/archive-object.py",
+    "helperBytes": 5010,
+    "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+    "helperGitBlob": "ef5d8e904fa7bd0ec3b45df4a4b707530beddce9",
+    "originalHelperReadTruncated": false,
+    "copytoCheckTrueBeforeReadhash": true,
+    "readhashNotReachedAfterObservedCopyFailure": true,
+    "verifiedOffloadEmitted": false,
+    "restoreGetInvocationInReviewedRecords": false,
+    "verifiedRestoreEmitted": false,
+    "retirementAuthorizedByTheseRecords": false
+  },
+  "afterFailure": {
+    "at": "2026-11-30T19:04:31.229827+00:00",
+    "source": "/Users/m1/builds/_archive-staging/pinkha-wave3-host441-20261130/hanlin-host441-46464161362-attempt2-original.zip",
+    "bytes": 234618057,
+    "sha256": "c3d74f42f5cd110ffb083b73b5656a8b47c36b6997c869c9eab398a784f6ce8d",
+    "sourcePreservedStable": true,
+    "freeBytes": 3554525184,
+    "restoredPathExists": false,
+    "rootSelectedRetry": false,
+    "rootSelectedCleanup": false,
+    "proofSource": "originals/root/rootArchiveHost441AfterFailure.json",
+    "interpretation": "Exact staged source bytes/SHA remain stable. No restored path; Root explicitly selected no retry and no cleanup."
+  },
+  "ownerAndTimes": {
+    "rootClaimStoryID": "1221032352296109",
+    "rootClaimCreatedAt": "2026-11-30T19:01:33.182Z",
+    "rootClaimSource": "originals/root/rootArchiveAsanaClaim.json",
+    "rootClaimConfirmsSingleOwnerAndNoSecondGitHubDownload": true,
+    "providerTimestampsAreLiteral": true,
+    "hostScriptAtFieldsAreLiteral": true,
+    "rootObservationTimeOfNotificationReads": "NOT_RETAINED_IN_PROVIDER_BODY",
+    "metadataCleanupTrue": "Sentinel temporary-script cleanup metadata; not archive/source retirement",
+    "fileMetadataTimesNotUsedAsEventTimes": true,
+    "sdkIntakeElapsedSeconds": 1.060105383003247,
+    "localRootPreflightWallSeconds": 0.380121378,
+    "noSyntheticWallStartOrCompletionAssigned": true
+  },
+  "qualificationLimits": [
+    "Whole ZIP was not opened, copied, extracted or hashed again by this reviewer. Identity joins use the already-retained source/transfer/before/after observations.",
+    "One SDK GitHub download and one distinct Root attachment-transfer job are recorded; no global external-activity census is claimed.",
+    "Provider terminal exit is preserved; no additional positive descendant-process closure is invented.",
+    "Initial READY is a successful prior status observation; the later put remains failed. No encrypted offload/readback/restore/retirement or product acceptance is credited.",
+    "Root alone may publish these new evidence blobs or decide any future transport/archival operation. No retry, quota change, credential access or cleanup recommendation is executed."
+  ],
+  "actionsHere": {
+    "localSmallOriginalFilesRead": 13,
+    "productArchiveBytesRead": 0,
+    "productArchiveCopies": 0,
+    "hostCalls": 0,
+    "APIOrNetworkCalls": 0,
+    "GitHubDownloads": 0,
+    "archiveActions": 0,
+    "restoreActions": 0,
+    "cleanupActions": 0,
+    "tests": 0,
+    "candidateImports": 0,
+    "builds": 0,
+    "refMutations": 0,
+    "GitBlobUploads": 0
+  }
+}
