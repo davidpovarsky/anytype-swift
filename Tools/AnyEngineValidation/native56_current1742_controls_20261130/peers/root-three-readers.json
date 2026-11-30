@@ -1,0 +1,265 @@
+{
+  "schema": "pinkha-native56-current1742-three-readers-root-source-data-peer-v1",
+  "status": "SOURCE_DATA_DELTA_CLEAR_CURRENT_RUNTIME_GATES_REMAIN_OPEN",
+  "reviewer": "Root",
+  "subjects": {
+    "publicReader": {
+      "gitBlob": "68958fc92225f3a15a65c68042abbff8ae6c601e",
+      "bytes": 60503,
+      "sha256": "ceeadaccff68bcde7d6ceeab1808a21046ffb9f0c45948de2e2f211e19e54567"
+    },
+    "sourceCustody": {
+      "gitBlob": "7a0a3c5ca706cf485c16715a4169426786ece5fc",
+      "bytes": 31262,
+      "sha256": "360e9c014b237495f363851008a1b2ab14cd08ca6302280e2642b735d57f14a8"
+    },
+    "modelReader": {
+      "gitBlob": "bbfd6168f044d865e7150718ee08b86d91f118f2",
+      "bytes": 58639,
+      "sha256": "272a5a237ca99a22d3812f46b5dfdb51c7a00f02b5098d94934b776e1d458ca3"
+    },
+    "publicManifest": {
+      "gitBlob": "b55215fc297241f59584bda79b8faa07367fcaa8",
+      "bytes": 2232148,
+      "sha256": "88ebd14d75d25e17884f9a3c7ead3f05f2fcb73cf572b0e04e367f23591731b5"
+    }
+  },
+  "contract": {
+    "gitBlob": "0c473ac9783fff6e7dd4b224c0c62d02cb12fccc",
+    "bytes": 19803,
+    "sha256": "fb4e06a7ac5c9cf97d6691592f24f4cd0baf575e351908ad7d29452b3c18a95a"
+  },
+  "fullInverse": {
+    "gitBlob": "6316ee1a4b80c05045e07a618662287966406dc4",
+    "bytes": 107999,
+    "sha256": "47cd6869d555030b5a859d204b23a38e54bdf67296fe192676211531fbe3062c"
+  },
+  "originalModelCarrier": {
+    "gitBlob": "26f13e9f768921d273a53225ed134a8bf1b765fc",
+    "bytes": 3838,
+    "sha256": "9897945c19da4eef628b852a2cc4b9c3eb2afda4433f7270b0fb79f4f80ae138"
+  },
+  "currentModelManifest": {
+    "gitBlob": "212e0110490687a47401c2b389b49827e166eb3c",
+    "bytes": 43988,
+    "sha256": "f1a6f35179920c876c9112b8e14ab1ca6099beedeb72d9c041959411623cfca8"
+  },
+  "independentWholeLiteralChecks": [
+    {
+      "name": "publicReader",
+      "rules": [
+        {
+          "label": "Exact current public manifest pin",
+          "count": 1
+        },
+        {
+          "label": "Only current model/metadata/project partition declarations; all 4691 rows unchanged",
+          "count": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "name": "sourceCustody",
+      "rules": [
+        {
+          "label": "Genuine current1742 candidate owners/maps and two-job metadata composition",
+          "count": 1
+        },
+        {
+          "label": "Exact selected combined membership",
+          "count": 1
+        },
+        {
+          "label": "Current source map diagnostic",
+          "count": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "name": "modelReader",
+      "rules": [
+        {
+          "label": "Exact two-context current model and original metadata authority",
+          "count": 1
+        },
+        {
+          "label": "Current model schema",
+          "count": 1
+        },
+        {
+          "label": "Original metadata job remains context-specific",
+          "count": 1
+        },
+        {
+          "label": "Original audit and original Root qualification remain context-specific",
+          "count": 1
+        },
+        {
+          "label": "Historical source witness joins only its own context audit",
+          "count": 1
+        },
+        {
+          "label": "Current source binding diagnostic",
+          "count": 1
+        },
+        {
+          "label": "Exact current complete model byte total",
+          "count": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "independentCompleteFunctionSpans": [
+    {
+      "name": "publicReader",
+      "functionCount": 47,
+      "unchanged": 47,
+      "changed": []
+    },
+    {
+      "name": "sourceCustody",
+      "functionCount": 30,
+      "unchanged": 29,
+      "changed": [
+        "validate_maps"
+      ]
+    },
+    {
+      "name": "modelReader",
+      "functionCount": 35,
+      "unchanged": 32,
+      "changed": [
+        "_validate_model",
+        "check_binding",
+        "load_native56_models"
+      ]
+    }
+  ],
+  "independentManifestChecks": {
+    "wholeSixFieldsForwardReverse": true,
+    "whole4691RowsUnchanged": 4691,
+    "wholeKnownAncestorOwnersUnchanged": 276
+  },
+  "independentDataChecks": {
+    "allPublicFixedFieldsMatch": true,
+    "sourceMapsJoinThreeComponentsAndAuthority": true,
+    "contextOriginalJobsAuditsAndRootQualificationsExact": true,
+    "derivedAuthorityNotRuntime": true,
+    "modelParts": [
+      {
+        "context": "SDK",
+        "parts": 17,
+        "modelBytes": 4295395,
+        "packages": 592,
+        "modules": 70
+      },
+      {
+        "context": "ANY",
+        "parts": 25,
+        "modelBytes": 6478977,
+        "packages": 936,
+        "modules": 123
+      }
+    ],
+    "totalParts": 42,
+    "modelBytes": 10774372,
+    "sourceMap": {
+      "files": 1742,
+      "bytes": 18652385,
+      "directories": 132,
+      "maximumFileBytes": 697272,
+      "SDKfiles": 838,
+      "SDKbytes": 7808092,
+      "ANYfiles": 904,
+      "ANYbytes": 10844293
+    },
+    "all838SDKRowsAndModesExact": true,
+    "selectors": {
+      "parents": 24,
+      "children": 32,
+      "events": 56,
+      "wholeCommandsEqual": true
+    },
+    "priorFullModelRecompositionReused": "e878890b17a7d0872892b0680943a71f85a41f97"
+  },
+  "genuineOriginalMetadataJoins": [
+    {
+      "context": "SDK",
+      "qualification": {
+        "gitBlob": "8b8b590421f7d7d4b91985e595aee6eb53152fb7",
+        "bytes": 15376,
+        "sha256": "a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b"
+      },
+      "job": "job_c51bc4e2238a",
+      "originalAudit": {
+        "gitBlob": "694321dadb644154d3998573b4cbdb1bf6de71d5",
+        "bytes": 739697,
+        "sha256": "b5e951e341fd6891988492d05ad831294c39420522100345500fb9e76b7123d8"
+      },
+      "auditPinPaths": [
+        "root.artifacts.3",
+        "root.sourceReuseContract.historicalStagedAudit"
+      ],
+      "originalArtifactGitField": "gitBlob",
+      "candidateOwnerFirstFiveExact": true
+    },
+    {
+      "context": "ANY",
+      "qualification": {
+        "gitBlob": "63263773c726e86b39597475334423edd329a04a",
+        "bytes": 21600,
+        "sha256": "6d83a5daec427f5e6f851b0a46b7a07f8dd691fbf5853a0d8264f52545397ca3"
+      },
+      "job": "job_14231d286207",
+      "originalAudit": {
+        "gitBlob": "ee982cc561bb9b2c9032e717521c29970563a602",
+        "bytes": 1618725,
+        "sha256": "9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e"
+      },
+      "auditPinPaths": [
+        "root.artifacts.3"
+      ],
+      "originalArtifactGitField": "git",
+      "candidateOwnerFirstFiveExact": true
+    }
+  ],
+  "reviewFindings": [],
+  "reviewConclusions": [
+    "All three current and predecessor source bodies, complete12-rule inverse, effective contract and both complete public manifests were fetched and checked by UTF8 length, SHA256 and Git blob. All12 forward/reverse literal substitutions and every recorded intermediate source SHA256 match exactly.",
+    "All112 declared function spans were independently joined by their complete bodies/hashes:47 of47 public functions,29 of30 source functions and32 of35 model functions are unchanged. The only four changed spans contain the declared map count/diagnostics, context-specific model schema/jobs/audits/original Root qualifications and aggregate model size predicates.",
+    "The complete public manifest changes exactly its six declared provenance/partition fields in both directions. All4691 input rows and276 ancestor-owner records remain byte-for-byte equal in the unchanged canonical representation. All public fixed constants match the current manifest.",
+    "The current combined source map independently contains1742 files/18652385 bytes/132 directories, maximum one file697272 bytes. Its838 SDK records and original mode entries exactly equal the whole pinned SDK map; remaining904 outer records total10844293 bytes. Source physical600/700 policy remains distinct from original mode provenance.",
+    "The model loader's42 exact part descriptors and both whole-model computed identities match the already normally published current manifest:17 SDK parts4295395 bytes and25 ANY parts6478977 bytes. Part order, offsets, maximum262144 size, whole totals and current592/936 package and70/123 module declarations are exact. The earlier complete E part readback/recomposition is reused; this source peer does not claim a second whole-model reconstruction.",
+    "Both context-specific genuine original job IDs, original audit pins, original Root qualification pins and first-five actual candidate-owner fields join their original qualifications. The148221-byte acyclic description composition is explicitly derived metadata authority, never a process receipt or current input-byte/GNU/runtime success.",
+    "The schema predicate remains exact. The audit predicate is context-specific and adds an explicit originalRootQualification equality; no acceptance comparison is weakened. Historical source witnesses retain exact raw10-field provenance references and mandatory current-byte/revalidation flags; no historical st_blocks/full11 value is invented.",
+    "The complete command selector constant is byte/data-equivalent to its predecessor:24 parents+32 children=56 events across four commands. No old accepted suite was rerun and no current native event is credited.",
+    "All custody, signal, full11, path restrictions, cumulative payload/operation budgets, private roots, caps, floor comparators and deadlines remain byte-identical outside the stated data bindings. The unchanged mount component3fc573 requires no edit."
+  ],
+  "localAnalysisCorrection": {
+    "stage": "prepublication literal metadata-pin locator",
+    "refusal": "The first local checker expected every ANY artifact pin under gitBlob; original ANY qualification uses a different original retained field name. No source, contract, assertion, host action or test was changed. Inspecting the exact original schema before correcting this received-data lookup.",
+    "createdPeer": false,
+    "resolution": "Original SDK artifact pins use gitBlob; original ANY artifact pins use git. The checker now selects the exact context-specific original field and still requires the identical full Git/length/SHA triplet. No artifact existed before the local check completed, and no source/test or acceptance condition was changed."
+  },
+  "currentState": {
+    "pythonParse": false,
+    "pythonImport": false,
+    "hostIO": false,
+    "metadataQuery": false,
+    "testReplay": false,
+    "newGNUVerificationPair": false,
+    "nativeEventsExecuted": 0
+  },
+  "limits": [
+    "This peer covers the exact source/data delta. It does not replace inherited API/custody evidence or qualify new runtime behavior.",
+    "Current sequence/Cgo/aggregate propagation remains separately pending.",
+    "The shared current GNU portable consumer, genuine successful original current GNU result, explicit closure and current physical source/public/tool admission remain mandatory.",
+    "Actual private namespace, generated C/header/build and os/user evidence, original Native117/Swift23 results, explicit cache release, original capacity floors and all56 runtime events remain open."
+  ]
+}

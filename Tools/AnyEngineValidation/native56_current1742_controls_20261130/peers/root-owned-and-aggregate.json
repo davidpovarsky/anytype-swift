@@ -1,0 +1,325 @@
+{
+  "schema": "pinkha-root-current1742-owned-cgo-aggregate-data-peer-v1",
+  "status": "SOURCE_DATA_ONLY_EXACT_CURRENT1742_PROPAGATION_VERIFIED",
+  "reviewer": "Root",
+  "reviewUTC": "2026-11-30 01:21:30 UTC",
+  "contract": {
+    "gitBlob": "5becb86aeae56793842fb1b740870b29d37efb00",
+    "bytes": 8098,
+    "sha256": "43a8b4ccc1c3921a534035d66c4c19d1042343c8c322523781b71fd5196a7c90"
+  },
+  "sources": {
+    "ownedFiles": {
+      "gitBlob": "730cd446001354d6d202081e190e79c2aef2961d",
+      "bytes": 28409,
+      "sha256": "802e9ade666ff8e4659dae83d023ab09f7b28b72c81833ae227b519bb7fb0789"
+    },
+    "cgoOwnedDependency": {
+      "gitBlob": "bcbcabd515578eacf2cc569fbb55fcbb2f4ca5db",
+      "bytes": 62102,
+      "sha256": "b078178cbf64ac394846aec95151d57b83cc20f62eb12b38cdb7fc22272ee8d9"
+    },
+    "aggregateModelData": {
+      "gitBlob": "0390f100d98ac6462d439ffd888622490853f463",
+      "bytes": 108021,
+      "sha256": "ebf53bb0c0aaa5fd666e70831ec9e2cf9b5226d34299bcdc9929b4b8dd2564a6"
+    }
+  },
+  "sourceBasis": {
+    "ownedFiles": {
+      "gitBlob": "d181c0d15b1514f1bb84629ac520f0793bfd3f3b",
+      "bytes": 28317,
+      "sha256": "b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c"
+    },
+    "cgoCurrentModelOnly": {
+      "gitBlob": "9a5a3e7a25f9d8cd3325410208a3435c7e7518a1",
+      "bytes": 62102,
+      "sha256": "71e1506fefa74c2ec61c07accb3963d233e3b7425b8667eb4be421042a6374b5"
+    },
+    "aggregate": {
+      "gitBlob": "e2a45737c1834a6494a696b9d05e0de794c6937b",
+      "bytes": 108006,
+      "sha256": "5935acf71783c69332800230b6cfd289e80bd1ae4aa87f190aca671095ec705d"
+    }
+  },
+  "completeInverse": {
+    "gitBlob": "1a32edf3a632db9178e8eba90a753c877036f57b",
+    "bytes": 89734,
+    "sha256": "3b769561429a4552a624a71ed56465e344db38b51c4fe70055598031e4634f2f"
+  },
+  "followingControlsPeer": {
+    "gitBlob": "dd1953845ce57fe03bd9888e84e5febda1e245f9",
+    "bytes": 11388,
+    "sha256": "7d91cd9d57d8629b4dcec43e0a15c38e9be805528c7c94e711c5e28ff6f0406d"
+  },
+  "threeReaderPeer": {
+    "gitBlob": "9291c51f6c7f5fcb7a54b3d26511ad0560a76e0a",
+    "bytes": 11189,
+    "sha256": "4eac0f1f9dc5b4e5b118474ee3ffb4cc32ad5c7cbd596c1fee6bcc52af973575"
+  },
+  "wholeLiteralChecks": [
+    {
+      "name": "owned",
+      "rules": [
+        {
+          "label": "Exact selected1742 graph identity, with original separate source read allowance",
+          "count": 1,
+          "priorSHA256": "b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c",
+          "nextSHA256": "57729de41286ac6b3394a247da21ab54fa45fd5ea5dcc774267ce72f266ece10"
+        },
+        {
+          "label": "Current whole source-byte equality diagnostic only",
+          "count": 1,
+          "priorSHA256": "57729de41286ac6b3394a247da21ab54fa45fd5ea5dcc774267ce72f266ece10",
+          "nextSHA256": "a50b56f6f0d6176025dc0f83bab383d991af28be8d629549f9cb4a1a4b669950"
+        },
+        {
+          "label": "Retain original numeric read budget despite larger exact source datum",
+          "count": 1,
+          "priorSHA256": "a50b56f6f0d6176025dc0f83bab383d991af28be8d629549f9cb4a1a4b669950",
+          "nextSHA256": "802e9ade666ff8e4659dae83d023ab09f7b28b72c81833ae227b519bb7fb0789"
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "name": "cgoOwnedBinding",
+      "rules": [
+        {
+          "label": "Bind only exact current1742 owned-file data successor",
+          "count": 1,
+          "priorSHA256": "71e1506fefa74c2ec61c07accb3963d233e3b7425b8667eb4be421042a6374b5",
+          "nextSHA256": "b078178cbf64ac394846aec95151d57b83cc20f62eb12b38cdb7fc22272ee8d9"
+        }
+      ],
+      "wholeForwardReverse": true
+    },
+    {
+      "name": "aggregateModelBinding",
+      "rules": [
+        {
+          "label": "Whole current1742 source/model/owned/auditor dependency pins only",
+          "count": 1,
+          "priorSHA256": "5935acf71783c69332800230b6cfd289e80bd1ae4aa87f190aca671095ec705d",
+          "nextSHA256": "404e47db26a8445b238b1fe146347c370d796c859588c70ec97f95334c776848"
+        },
+        {
+          "label": "Whole actual current1742 data/model authority pins only",
+          "count": 1,
+          "priorSHA256": "404e47db26a8445b238b1fe146347c370d796c859588c70ec97f95334c776848",
+          "nextSHA256": "feca1716e36425729d7820723e99e130143239624378ab90be82564c2495e9c9"
+        },
+        {
+          "label": "Exact current staged endpoint cardinality and whole byte total",
+          "count": 1,
+          "priorSHA256": "feca1716e36425729d7820723e99e130143239624378ab90be82564c2495e9c9",
+          "nextSHA256": "bf3bef968ef48834fcfbdeb9cd19a0b881602179d9fad08c98de875eade830da"
+        },
+        {
+          "label": "Genuine current ANY904 candidate physical owner",
+          "count": 1,
+          "priorSHA256": "bf3bef968ef48834fcfbdeb9cd19a0b881602179d9fad08c98de875eade830da",
+          "nextSHA256": "e6fd12140a0cb1b0424e4d7116856511f1f7d089ea543c3b809e76d90459f199"
+        },
+        {
+          "label": "Genuine current SDK838 candidate physical owner",
+          "count": 1,
+          "priorSHA256": "e6fd12140a0cb1b0424e4d7116856511f1f7d089ea543c3b809e76d90459f199",
+          "nextSHA256": "fe9d266a88c337f1d6c14648a2f725ebdb883e311f3bc88b1b78ad6c0050a96a"
+        },
+        {
+          "label": "Exact current compiled project direct source union",
+          "count": 1,
+          "priorSHA256": "fe9d266a88c337f1d6c14648a2f725ebdb883e311f3bc88b1b78ad6c0050a96a",
+          "nextSHA256": "5c5b2db716847c64d5ff6cdc756173bbdb90fbeb610e507fd1840735998eddef"
+        },
+        {
+          "label": "Exact current compiled whole direct union receipt",
+          "count": 1,
+          "priorSHA256": "5c5b2db716847c64d5ff6cdc756173bbdb90fbeb610e507fd1840735998eddef",
+          "nextSHA256": "9ad6251ce3ef450fc101840ea1d35f8363d962e8acbaf02b5b9b8fbf1430135d"
+        },
+        {
+          "label": "Current compact staged-source identity",
+          "count": 1,
+          "priorSHA256": "9ad6251ce3ef450fc101840ea1d35f8363d962e8acbaf02b5b9b8fbf1430135d",
+          "nextSHA256": "25581c5e3d211c1242059ff8c87ae3d16c34d63951850b2d56507466733ae433"
+        },
+        {
+          "label": "Whole actual trace joins the current complete compiled source union",
+          "count": 1,
+          "priorSHA256": "25581c5e3d211c1242059ff8c87ae3d16c34d63951850b2d56507466733ae433",
+          "nextSHA256": "40fb1cf4bd177919aa04f929dbbb2492b40cf36f98ef3632e05692b2734a0049"
+        },
+        {
+          "label": "Provisional result explicitly reports the selected current SDK838/ANY904 scope",
+          "count": 1,
+          "priorSHA256": "40fb1cf4bd177919aa04f929dbbb2492b40cf36f98ef3632e05692b2734a0049",
+          "nextSHA256": "ebf53bb0c0aaa5fd666e70831ec9e2cf9b5226d34299bcdc9929b4b8dd2564a6"
+        }
+      ],
+      "wholeForwardReverse": true
+    }
+  ],
+  "wholeFunctionChecks": [
+    {
+      "role": "owned",
+      "wholeSpans": 28,
+      "changed": [
+        {
+          "ordinal": 10,
+          "name": "__init__"
+        }
+      ],
+      "unchanged": 27
+    },
+    {
+      "role": "cgoOwnedBinding",
+      "wholeSpans": 32,
+      "changed": [],
+      "unchanged": 32
+    },
+    {
+      "role": "aggregateModelBinding",
+      "wholeSpans": 76,
+      "changed": [
+        {
+          "ordinal": 30,
+          "name": "load_entry"
+        },
+        {
+          "ordinal": 38,
+          "name": "admit_and_stage"
+        },
+        {
+          "ordinal": 41,
+          "name": "qualify_model_source_rows"
+        },
+        {
+          "ordinal": 49,
+          "name": "compact_source_summary"
+        },
+        {
+          "ordinal": 64,
+          "name": "qualify_complete_build_trace"
+        },
+        {
+          "ordinal": 68,
+          "name": "final_summary"
+        }
+      ],
+      "unchanged": 70
+    }
+  ],
+  "dataDelta": {
+    "CONTROLS": [
+      "source",
+      "public",
+      "models",
+      "owned",
+      "cgo",
+      "auditor",
+      "mainHelper",
+      "sequence"
+    ],
+    "DATA": [
+      "combined",
+      "SDK",
+      "publicManifest",
+      "metadataQualification",
+      "metadataController",
+      "metadataPacket"
+    ]
+  },
+  "independentDataChecks": {
+    "controlPins": [
+      "source",
+      "public",
+      "models",
+      "owned",
+      "cgo",
+      "auditor",
+      "mainHelper",
+      "sequence"
+    ],
+    "directDataPins": 4,
+    "sourceFiles": 1742,
+    "sourceBytes": 18652385,
+    "directories": 132,
+    "maximumFileBytes": 697272,
+    "entriesExcludingRoot": 1873,
+    "sourceSpecificationMatchesQualifiedReader": true,
+    "allSixChangedDataPinsJoined": true,
+    "CgoOnlyOwnedPin": true,
+    "compiledUnionFromPreviouslyQualifiedModelSummary": {
+      "total": 5130,
+      "summaryPin": {
+        "gitBlob": "cc63202ba036d21c93e52a5c8420cacb9cf40460",
+        "bytes": 28953,
+        "sha256": "6955d209a94c1fe99259205f7185aec88b6e0c0e0c83c9a4b22aa55a37ae2bbc"
+      },
+      "external4554RetainedByModelDataDelta": true,
+      "projectExpected576": true,
+      "noModelRecompositionReplay": true
+    },
+    "sourceOwnerPairsFromQualifiedReader": {
+      "ANY": {
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate",
+        "owner": [
+          "2049",
+          "2911388",
+          "16832",
+          "0",
+          "0"
+        ],
+        "files": 904,
+        "bytes": 10844293,
+        "emptySDKMountpointOwner": [
+          "2049",
+          "2913925",
+          "16832",
+          "0",
+          "0"
+        ]
+      },
+      "SDK": {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate",
+        "owner": [
+          "2049",
+          "2911391",
+          "16832",
+          "0",
+          "0"
+        ],
+        "files": 838,
+        "bytes": 7808092
+      }
+    },
+    "sourceEntryReservation": {
+      "actual1873": 1873,
+      "cap2048": 2048,
+      "passes": true
+    },
+    "readBudget": {
+      "oldAllowance": 18515062,
+      "newSeparateAllowance": 18515062,
+      "multiplier": 4,
+      "numericDifferenceForAnyIdenticalCacheAllocation": 0,
+      "unchangedOtherCaps": true
+    },
+    "localVerificationNote": "Function-map endLine includes the terminating empty line in split/join representation; an initial local checker added an extra LF and failed before publication. Whole spans were then checked using their recorded exact bytes. No source or acceptance condition changed."
+  },
+  "findings": [],
+  "limitations": {
+    "historicalGNUSeam": "Remains explicitly unadmitted in this exact checkpoint. Replacement with current shared portable consumer and a successful original GNU prerequisite remains necessary.",
+    "sourceAdmission": "Static expected-source data and qualified original metadata describe the selected graph. All current physical byte/identity/output/private-namespace admission gates remain mandatory.",
+    "resourceFloors": "No current admission. Latest W3 report below native56 and GNU/Journal ROOT floors.",
+    "fullNative56": false,
+    "Journal68": false,
+    "PythonParse": false,
+    "PythonImport": false,
+    "hostIO": false,
+    "metadataReplay": false,
+    "testReplay": false
+  }
+}
