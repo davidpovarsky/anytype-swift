@@ -8,16 +8,12 @@ from release_contract import require
 from product_inventory import inventory
 
 
-def thin_layout(raw, executable, platform_name, *, amplitude_device=False):
-    require(not amplitude_device or (executable == 'AmplitudeCore' and platform_name == 'iphoneos'),
-            'Legacy platform admission is limited to the pinned AmplitudeCore device input')
+def thin_layout(raw, executable, platform_name):
     require(len(raw) >= 32, 'Truncated Release image')
     header = struct.unpack_from('<8I', raw)
     magic, cpu, subtype, kind, count, size, flags, reserved = header
-    # Every load command occupies at least eight bytes. The exact command walk
-    # below binds count to sizeofcmds; the original editor legitimately has 141.
     require((magic, cpu, subtype, kind) == (0xfeedfacf, 0x0100000c, 0, 6)
-            and 0 < count <= size // 8 and 32 + size <= len(raw),
+            and 0 < count <= 128 and 32 + size <= len(raw),
             'Expected a generated thin arm64 Release dynamic framework')
     cursor, signature, linkedit, platforms, names, commands = 32, None, None, [], [], []
     file_backed_sections = []
@@ -58,14 +54,8 @@ def thin_layout(raw, executable, platform_name, *, amplitude_device=False):
             offset, allocated = struct.unpack_from('<II', raw, cursor + 8)
             signature = {'command': cursor, 'offset': offset, 'allocated': allocated}
         elif code in {0x24, 0x25, 0x2f, 0x30, 0x32}:
-            if amplitude_device:
-                require(code == 0x25 and length == 16
-                        and raw[cursor:cursor + length] == struct.pack('<4I', 0x25, 16, 11 << 16, (18 << 16) | (1 << 8)),
-                        'Pinned original AmplitudeCore device platform command differs')
-                platforms.append(2)
-            else:
-                require(code == 0x32 and length >= 24, 'Unreviewed Release build platform command')
-                platforms.append(struct.unpack_from('<I', raw, cursor + 8)[0])
+            require(code == 0x32 and length >= 24, 'Unreviewed Release build platform command')
+            platforms.append(struct.unpack_from('<I', raw, cursor + 8)[0])
         elif code == 0xd:
             start = struct.unpack_from('<I', raw, cursor + 8)[0]
             require(length >= 24 and 24 <= start < length, 'Invalid Release install name')
@@ -87,9 +77,8 @@ def thin_layout(raw, executable, platform_name, *, amplitude_device=False):
             'first_file_backed_section': min(v['offset'] for v in file_backed_sections)}
 
 
-def preserve_thin(before, after, executable, platform_name, *, amplitude_device=False):
-    old = thin_layout(before, executable, platform_name, amplitude_device=amplitude_device)
-    new = thin_layout(after, executable, platform_name, amplitude_device=amplitude_device)
+def preserve_thin(before, after, executable, platform_name):
+    old, new = thin_layout(before, executable, platform_name), thin_layout(after, executable, platform_name)
     require(new['signature'] is not None, 'Owned Release export is still unsigned')
     old_commands = [v for v in old['commands'] if v[0] != 0x1d]
     new_commands = [v for v in new['commands'] if v[0] != 0x1d]
@@ -148,10 +137,6 @@ def seal_framework(root, exported, name, platform_name, evidence, command):
     before = inventory(framework)
     before_metadata = framework_closure(framework)
     before_bytes = {p: (framework / p).read_bytes() for p in before}
-    original_amplitude_device = None
-    if name == 'AmplitudeCore.framework' and platform_name == 'iphoneos':
-        from amplitude_device_signing import admit_original_device
-        original_amplitude_device = admit_original_device(before_bytes, before_metadata)
     label = 'release-seal-' + name.removesuffix('.framework')
     command(['codesign', '--force', '--sign', '-', '--timestamp=none', str(framework)],
             root, evidence, label, 60)
@@ -181,10 +166,7 @@ def seal_framework(root, exported, name, platform_name, evidence, command):
         from amplitude_simulator_signing import executable_preservation
         preservation = executable_preservation(before_bytes, {p: (framework / p).read_bytes() for p in after})
     else:
-        preservation = preserve_thin(before_bytes[executable], raw_after, executable, platform_name,
-                                     amplitude_device=original_amplitude_device is not None)
-        if original_amplitude_device is not None:
-            preservation['pinned_original_device_input'] = original_amplitude_device
+        preservation = preserve_thin(before_bytes[executable], raw_after, executable, platform_name)
     return {'status': 'OWNED_RELEASE_ADHOC_SEAL_VERIFIED_NO_DEVICE_ACCEPTANCE',
             'framework': name, 'platform': platform_name,
             'before': before, 'after': after, 'original_filesystem_metadata_preserved': True,

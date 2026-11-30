@@ -11,7 +11,7 @@ Neither failed Release job is admitted. These controls grant no full SDK, app UI
 
 ## Narrow implementation
 
-Both existing Release parser copies remain identical. The command-count bound now follows the minimum eight-byte load-command size: count is positive and no greater than sizeofcmds divided by eight. The exact command walk, per-command bounds, arm64/MH_DYLIB identity, platform, install name, file-backed sections, LINKEDIT, signature allocation and all non-signature bytes remain verified.
+The immutable DeviceRelease parser remains byte-for-byte equal to the original BASE c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a (SHA256 8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1). Only the explicit HostedRelease adapter carries the repair (SHA256 da2933575783c6e5c620b24aaf0629be5e03e96a9235d77fdc69f559109f55ec). The existing CONTROL_ADAPTATION manifest records five unique reversible edit blocks; the unchanged full inverse guard must reconstruct every original validation file exactly. The command-count bound now follows the minimum eight-byte load-command size: count is positive and no greater than sizeofcmds divided by eight. The exact command walk, per-command bounds, arm64/MH_DYLIB identity, platform, install name, file-backed sections, LINKEDIT, signature allocation and all non-signature bytes remain verified.
 
 The generic parser still rejects legacy platform commands. A separate AmplitudeCore-device path first admits the exact eight original archive members, every byte/size/mode and original iPhoneOS Info.plist identity. Only then can Apple add the ad-hoc signature to an owned export. That path accepts exactly the original legacy command and still applies the same signature-only preservation checks. The original Simulator AmplitudeCore helper is unchanged.
 
@@ -20,6 +20,14 @@ The profile comes from the existing package revision 13fd0eb0aa080816ffa40966975
 The retained actual device export independently matches all seven original nonexecutables and all eight modes. Its complete unsigned executable preimage matches the original after masking only the existing documented signature-allocation fields and added command. This is a post-seal comparison, not a fabricated pre-seal execution receipt. The exact receipt is actual-export-upstream-closure.json in windows-origin-evidence.tar.gz; the manifest binds its original raw bytes.
 
 The source change is confined to downstream-owned verification and a focused regression step. Original Anytype/UI/Heart/protobuf/engine code, package pins, compiler flags, existing workflow steps, original source/owner/SDK/native gates, deadlines and original native test selectors are unchanged.
+
+## Original adapter admission correction
+
+Run [46398918526](https://github.com/davidpovarsky/anytype-swift/actions/runs/46398918526), source 63ae984817c183f74d6ea550930d0b9d22f09a63, passed the original ownership controls and all nine new signing regressions. It failed closed during ADMISSION in 1.35 seconds, before native restoration or compilation: the preceding repair had also changed the immutable DeviceRelease original and omitted the explicit HostedRelease inverse declaration. The error was "An original framework validation changed outside the explicit new adapter".
+
+This correction restores the original DeviceRelease bytes and adds only the exact five reviewed HostedRelease edit blocks to the existing adaptation manifest. The original verify_adapters implementation, its schema, original BASE/hash/byte checks, unique inverse checks, all other 18 adapter records and all runtime/source predicates are unchanged. The repaired HostedRelease parser and its pinned Amplitude helper/profile retain their already tested bytes; the earlier actual Apple controls are reused only for those exact bytes. Historical evidence still records the scope actually tested at 63ae; it is not rewritten as if the corrected admission had already run.
+
+The authentic failed FINAL asset 812182523 is 1,733 bytes / SHA256 33c21a12a3c136e86bb3d8aa4b75bbac61d215bd2b1fac1c97daa86d1b7032d1. Its raw four-file packet asset 812182125 is 4,121 bytes / SHA256 48a90daa3647357b030ee2e187f2540405e1c942d8e3c9d73dcecb45e7034c9b. No SDK qualification is granted by this admission-only attempt.
 
 ## Actual verification
 
