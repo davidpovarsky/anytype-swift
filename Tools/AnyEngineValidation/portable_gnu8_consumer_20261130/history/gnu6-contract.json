@@ -1,0 +1,425 @@
+{
+  "schema": "pinkha-gnu6-reader-custody-repair-contract-v1",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_PEER_NOT_PARSED_NOT_RUN",
+  "source": {
+    "gitBlob": "1e78b09c26b603e9977af186c4a88f09c05e4546",
+    "bytes": 62783,
+    "sha256": "4099c043c93961c3d58f847a6c1a3f5034e015dbbf939384951c2def028c1674"
+  },
+  "predecessor": {
+    "gitBlob": "9e58efd4165df5879815affef56d6b193f1c4859",
+    "bytes": 54139,
+    "sha256": "dc304968fe35094cc1876d3d02fc6872a9b20d5441239c70112d02526c07fec5"
+  },
+  "completeLiteralInverse": {
+    "gitBlob": "6c19e9f4d8ff62f000ec5a0e20a70b18949f6e36",
+    "bytes": 40681,
+    "sha256": "72d63a69e7d5bb46fcbe847c11cf5438a40c84bfda96a7febe4dffddf1c02968"
+  },
+  "reusedCustodyPattern": {
+    "gitBlob": "ac29e7d490a3c6748c543f669c36ac2c943e21bb",
+    "bytes": 988699,
+    "sha256": "d52f32f37347c053a3ce130d671233054c0c5d9464810c11579d1a2e687f59cf"
+  },
+  "why": [
+    "The prior Reader.opened opens nxt and calls os.close(old) before assigning fd=nxt. A close exception can leave nxt without any registry while finally retries the uncertain old numeric descriptor.",
+    "The prior meta/read and audit_gnu symlink-parent callers used raw os.close on Reader-created handles; a repair only inside opened would not retain the complete same-owner lifetime.",
+    "The former GNU6Observation constructor and method failures had no explicit persistent Reader cleanup API. A successfully opened but not returned handle must remain reachable even if a pending signal interrupts acquisition/registration handoff."
+  ],
+  "preciseScope": [
+    "One source successor to exact 9e58; GNU_LOADER remains an identical raw literal and all six GNU6 control paths/bytes/SHA/Git pins remain identical.",
+    "Nine literal replacement rules reproduce the entire successor forward and entire predecessor in reverse, with no changed original result/provider/f9/input qualification algorithm.",
+    "Reader.created descriptor ownership only. Two unchanged raw closes of core.Inputs.resolve_open return handles in audit_gnu and the loaded core's own restore/audit/_recorded_directory paths remain a separate inherited custody boundary. No universal consumer FD-closure claim or host-use clearance is granted by this slice."
+  ],
+  "readerOwnership": {
+    "owner": "single serial Reader instance",
+    "maximumOwnedDescriptors": 8,
+    "normalMaximumForExistingInternalCallers": 3,
+    "maximumRetainedCloseErrors": 32,
+    "eachErrorMessageCharacters": 256,
+    "signalMask": [
+      "SIGALRM",
+      "SIGTERM",
+      "SIGINT"
+    ],
+    "acquisition": "Allocate and install the emergency row before os.open while owned signals are blocked. Record the returned descriptor before inserting it into the owned registry. Registration failure attempts exactly one close; successful close clears emergency custody, uncertain close retains it. Mask restoration failures latch failure.",
+    "handoff": "opened returns a borrowed integer while Reader remains the close owner. Both old and nxt are in the registry before the old parent close. No close failure can make nxt untracked. All internal opened callsites establish a containing scope before calling opened, so a raised mask-restoration/pending-signal exception before local assignment still leaves cleanup authority.",
+    "release": "Only an exact currently registered integer may be closed. Mark uncertainty before os.close; remove the record only after success. A prior uncertain record and a foreign numeric descriptor are refused without a close syscall. Close failure is sticky, remains in the registry/error report and is never blindly retried.",
+    "cleanup": "At most the bounded registry snapshot is visited under the owned signal mask. It does not invoke a checkpoint, open/read/stat/mount or any new observation. Each still-certain owned descriptor may be closed once; uncertain descriptors and emergency uncertainty stay retained. A scope compares record object identity with its initial mark, not descriptor numbers that could be reused.",
+    "normalGuard": "tick rejects an already failed or closed Reader, requires the supplied checkpoint to return None and checks that the checkpoint left the Reader live. Prospective existing read-byte accounting remains unchanged. Close and mask bookkeeping do not independently invoke the resource checkpoint.",
+    "pendingSignals": "Acquisition/registration and close/removal are masked. Restoring the previous mask may deliver a pending exception; the registry/scope still retains the descriptor and the failure is latched. Cleanup catches and records restoration failure rather than claiming allClosed.",
+    "scopeReturn": "A successful return is cancelled if scope cleanup or signal restoration fails. Containing Reader.meta/read or explicit symlink-parent scopes release their own new records while preserving any outer Reader-created handles."
+  },
+  "currentOpenedCallers": [
+    {
+      "caller": "Reader.meta",
+      "change": "Take a mark before opened, then finalise that scope for both success and failure; no raw close remains."
+    },
+    {
+      "caller": "Reader.read",
+      "change": "Take a mark before opened and finalise it after unchanged complete read/hash/full11 checks; its nested meta scope preserves the outer file handle."
+    },
+    {
+      "caller": "audit_gnu explicit symlink parent",
+      "change": "Take a Reader mark before opened and finalise it after the unchanged readlink/full11 checks, including failures before local pfd assignment."
+    }
+  ],
+  "newAPIs": {
+    "Reader.release(fd)": "Internal close-owner operation. Borrowed opened integers must never be closed through os.close by a caller.",
+    "Reader.custody()": "Pure report of owned/pending/uncertain records, retained close errors, sticky failed/closed state and allClosed, scoped solely to Reader-created descriptors.",
+    "Reader.close()": "Permanently stop Reader work and make a bounded cleanup pass without re-entering a failed checkpoint. It returns custody; uncertainty is preserved and never retried. Repeated calls do not retry uncertain/successfully closed descriptor numbers.",
+    "GNU6Observation.close()": "New explicit final/failure cleanup method. Returns schema pinkha-gnu6-observation-reader-close-v1 with closed, descriptorCustody, completedPairs, awaitingAfter, failed, runtimeOrTestAcceptance=false and the explicit Reader-only scope. It does not substitute for verify_after; incomplete or active pairs become failed.",
+    "GNU6Observation.summary()": "Existing qualification data/fields remain. Adds closed and readerDescriptorCustody. A Reader failure or unresolved Reader custody prevents paired qualification status; no test/runtime acceptance is introduced."
+  },
+  "constructorAndFailure": {
+    "constructor": "After Reader creation, all qualification/copy steps are inside a failure boundary. Any exception closes Reader-owned handles. If that cleanup cannot prove allClosed, a chained RuntimeError carries the bounded custody JSON and gnu_reader_custody attribute; the original cause is preserved.",
+    "verifyBefore": "Requires a live observation and the existing single-pair policy. A caught failure latches the observation, closes Reader-owned handles and rethrows the original error unless unresolved custody requires a chained custody error.",
+    "verifyAfter": "Preserves attempts at both required audits and original first-error selection; any error invokes bounded failure cleanup and cannot complete the pair.",
+    "auditControls": "Preserves cumulative read accounting and latches/cleans on any exception. It never resets the pair or byte allowance.",
+    "finalCallerObligation": "The aggregate must call close() in finalization for every successfully constructed GNU6Observation, retain that result and require its Reader descriptorCustody.allClosed plus the existing completed pair. It must treat every constructor/audit/close uncertainty as fatal. Consumers may copy already qualified data after close, but no further physical read is admitted.",
+    "separateCoreObligation": "This finalization requirement is necessary but not sufficient for universal descriptor closure: the inherited loaded core's independent descriptor operations still need their own explicit custody repair/qualification before consumer host use."
+  },
+  "unchangedAcceptance": {
+    "READ_LIMIT": 67108864,
+    "pair": "exactly one verify_before/verify_after pair",
+    "sourceControls": 6,
+    "originalRetainedSuccessfulActions": 19,
+    "originalNewSuccessfulActions": 34,
+    "oldProcessesReplayed": 0,
+    "originalJob": "genuinely successful zero-exit nontruncated original GNU job",
+    "inputMetadata": "all original/current full11 and byte/source/alias/ELF/preload checks unchanged",
+    "GNU_LOADER": "whole literal exact; not rewritten or reinterpreted",
+    "privateControls": "same fixed root-owned regular 0600/nlink1 plus whole SHA/Git and before/open/after/name checks",
+    "outputWrites": 0,
+    "children": 0,
+    "CgoGoTests": 0,
+    "runtimeOrBehaviorAcceptance": false
+  },
+  "mechanicalMap": {
+    "topLevelUnchangedCount": 21,
+    "topLevelChanged": [
+      "audit_gnu, only explicit symlink-parent custody scope"
+    ],
+    "Reader": {
+      "unchanged": [
+        "fixed"
+      ],
+      "changed": [
+        "__init__",
+        "tick",
+        "opened",
+        "meta",
+        "read",
+        "audit"
+      ],
+      "added": [
+        "_error",
+        "_restore_mask",
+        "_acquire",
+        "release",
+        "_mark",
+        "_cleanup_since",
+        "_finish_scope",
+        "custody",
+        "close"
+      ],
+      "current": [
+        {
+          "name": "__init__",
+          "pin": {
+            "gitBlob": "be2d083ec77bc3d247664130e4092f0c92dcc463",
+            "bytes": 386,
+            "sha256": "bdd815d6031554cc7805139a0e6250af4d904bbe9ea8fa73ff9198cc0b0cd8f7"
+          }
+        },
+        {
+          "name": "tick",
+          "pin": {
+            "gitBlob": "50de883b585ebd4a97a9f6c814cf2e0f162585aa",
+            "bytes": 420,
+            "sha256": "64b9d7fd54859641e481dfa66ecad8b3317e971a147e1c689cd586d490c9d8e8"
+          }
+        },
+        {
+          "name": "_error",
+          "pin": {
+            "gitBlob": "a4c44a008d690a1fbe8860bdfdcbdfeabe78596f",
+            "bytes": 331,
+            "sha256": "46f443887a5a95757f1c53d2f9b90def24aee8f74e52127c1949b763d8f7bc23"
+          }
+        },
+        {
+          "name": "_restore_mask",
+          "pin": {
+            "gitBlob": "c22bfbc9d66f85e308b8ede0d0661085aa29530c",
+            "bytes": 229,
+            "sha256": "f55841799eaa7659e9ecff4516754ce6b2f07e1daa2bb3a9cd919dc9d0002436"
+          }
+        },
+        {
+          "name": "_acquire",
+          "pin": {
+            "gitBlob": "9f5daf90c1eba16d09d75febfa443be5c04daee9",
+            "bytes": 1134,
+            "sha256": "20c329f8292fa7891cd59e631958053f22f30bf4735af87d880f9cb44aed52fa"
+          }
+        },
+        {
+          "name": "release",
+          "pin": {
+            "gitBlob": "f388babca25145b77a6c68f98f61e3eaccfaed1d",
+            "bytes": 881,
+            "sha256": "0bced0e7214c4e59315c182a5d2a4327e86c226df4106ff503d5443e8ca6e62d"
+          }
+        },
+        {
+          "name": "_mark",
+          "pin": {
+            "gitBlob": "e867a2abb3630fdf643b6aa1b16bbb365c6909dd",
+            "bytes": 64,
+            "sha256": "55e60c67d7be403a8dd94211a77931b13e7d9ecf61a75082cc342720b77b87ca"
+          }
+        },
+        {
+          "name": "_cleanup_since",
+          "pin": {
+            "gitBlob": "ec8103c6c91b983f8d40d353e3e21f70aa5368d3",
+            "bytes": 1114,
+            "sha256": "db3a9455f060481736276615cd06dd4af2cdb14d08089391526308fca23fffbf"
+          }
+        },
+        {
+          "name": "_finish_scope",
+          "pin": {
+            "gitBlob": "ebb3865769d7476cc938cfee077271cf79ef0c62",
+            "bytes": 368,
+            "sha256": "15bf3af80c474eab3724b76b409b6e3e8a71c514df373b0da481879a24f91c4b"
+          }
+        },
+        {
+          "name": "custody",
+          "pin": {
+            "gitBlob": "0cf5342eec6516c19c3e192872f92a95a76db09e",
+            "bytes": 803,
+            "sha256": "21fba2c3b5cd9619eb6b77e5b7b4c1d872c7e09dbaa1bbc3c79332b8774086cf"
+          }
+        },
+        {
+          "name": "close",
+          "pin": {
+            "gitBlob": "f890fdb41a2144a8478556e8d348576b07ef67f1",
+            "bytes": 194,
+            "sha256": "074b06b7a65f1c4046237e0fd99bf961989a05479286d3d86b239993a31e0c27"
+          }
+        },
+        {
+          "name": "opened",
+          "pin": {
+            "gitBlob": "beaabfd6a86d64ad486390592f6f3d340296b97e",
+            "bytes": 1199,
+            "sha256": "9a0dccd035732e3853d72278e428d71cb42de75dcd40cdbcbf0ccb2df32717d3"
+          }
+        },
+        {
+          "name": "meta",
+          "pin": {
+            "gitBlob": "4d25ca7231009da557dd384f5b38b31e4c0bcce5",
+            "bytes": 454,
+            "sha256": "d125f85be8be078e629dc2ec6f9dc6a828b834fee323515d0cca75e7b817d026"
+          }
+        },
+        {
+          "name": "read",
+          "pin": {
+            "gitBlob": "008bd0a64959b53df0e298e0fb7d60212263be62",
+            "bytes": 2031,
+            "sha256": "ed60e39ff496f9be0d6ecaf3bda5da4314d0d3a2694c241b31e7efea611098f1"
+          }
+        },
+        {
+          "name": "fixed",
+          "pin": {
+            "gitBlob": "aace1942ed6926c51fc2e2addf67e759e8f813fb",
+            "bytes": 266,
+            "sha256": "3ce4b95558fa4f593dd0859a17c57835af545c15edc632bb043b1ef1ae3c1ec4"
+          }
+        },
+        {
+          "name": "audit",
+          "pin": {
+            "gitBlob": "060ad49faceef0545343985d2bea5ff01d5022b0",
+            "bytes": 555,
+            "sha256": "66311f0b0cf2e9745250f3df72bc426cb487cedd85dc1e58dd11a95d0c116d82"
+          }
+        }
+      ]
+    },
+    "GNU6Observation": {
+      "unchanged": [
+        "_audit_inputs",
+        "input_pins",
+        "observation",
+        "packet",
+        "files",
+        "input_ledger",
+        "current_transition",
+        "qualified_original",
+        "needs_after"
+      ],
+      "changed": [
+        "__init__",
+        "verify_before",
+        "verify_after",
+        "audit_controls",
+        "summary"
+      ],
+      "added": [
+        "_failure_cleanup",
+        "close"
+      ],
+      "current": [
+        {
+          "name": "__init__",
+          "pin": {
+            "gitBlob": "60c750732b2e25070778b04a503a1a3ecbedf582",
+            "bytes": 706,
+            "sha256": "3057bf7d57234cadaadc527a8c3bad60ad6561a1428621af66a06effd1e0fc1d"
+          }
+        },
+        {
+          "name": "_failure_cleanup",
+          "pin": {
+            "gitBlob": "1904739279cddbf3d176d90374423f03914591dc",
+            "bytes": 403,
+            "sha256": "55172e16f7fc9ac6b003dce3b409fab924d4ce9b0dd0d771a29878de84243b78"
+          }
+        },
+        {
+          "name": "_audit_inputs",
+          "pin": {
+            "gitBlob": "81c57096915959a85522142cdeffadc7f7211915",
+            "bytes": 431,
+            "sha256": "ea05fc9d216e6436c01b165d7496d76c28c7569eb28455712933a9897c843842"
+          }
+        },
+        {
+          "name": "input_pins",
+          "pin": {
+            "gitBlob": "d6f70ffb88fd95520284ee3960a04124dfd7b365",
+            "bytes": 73,
+            "sha256": "bea3f3d7d00ee6cca17f458c3e05f66d97e89892d35b9662e36d5df6d790aef1"
+          }
+        },
+        {
+          "name": "observation",
+          "pin": {
+            "gitBlob": "ec3151bc55384f123b50be7f55655b23af27c831",
+            "bytes": 69,
+            "sha256": "0f39eba17b9d7beed24538df61784ecd373f9eb9e72011d4148e1e547c0bc3a5"
+          }
+        },
+        {
+          "name": "packet",
+          "pin": {
+            "gitBlob": "f19ebf0769e5b8d593fc7462808cafc221e703e2",
+            "bytes": 65,
+            "sha256": "66cbd55501ea92fb72a28be0d4c012bf88cb86bf5f36e1c9e6f0c01c2a2dc4e9"
+          }
+        },
+        {
+          "name": "files",
+          "pin": {
+            "gitBlob": "b4f91f3cb3fa97c157d28f00e60ee1fdc2ea8fb2",
+            "bytes": 110,
+            "sha256": "2713fe01b5581d2ae97bf0aff95848b088e2263140cb8feb8307d4e4b976ea9c"
+          }
+        },
+        {
+          "name": "input_ledger",
+          "pin": {
+            "gitBlob": "583fa8526e09097789283ac61083d27d2307f303",
+            "bytes": 85,
+            "sha256": "329ff3037d21cf7b38e952e7303f3b7601607a10c3aa18ce72c81394743e707d"
+          }
+        },
+        {
+          "name": "current_transition",
+          "pin": {
+            "gitBlob": "438a98155ba267f0ebd2f7aff896edab23bb8a36",
+            "bytes": 100,
+            "sha256": "9c8f843527d0222626e77100beafde8c93557a84434389292862c8716fa134aa"
+          }
+        },
+        {
+          "name": "qualified_original",
+          "pin": {
+            "gitBlob": "8b79bf7968ad13af7295440847f97eaf68f69054",
+            "bytes": 80,
+            "sha256": "6877e66b1f532af954179ef6f8e0fda607577f719d15240c7738096ad6d538d6"
+          }
+        },
+        {
+          "name": "needs_after",
+          "pin": {
+            "gitBlob": "0ca6e25951c68c05d78337c9512661ab438d5dcc",
+            "bytes": 55,
+            "sha256": "534471fbe3e50767dbd3c4d71c2fe053b353701d2fdd7e20845384380f719908"
+          }
+        },
+        {
+          "name": "verify_before",
+          "pin": {
+            "gitBlob": "d0bd3ba7adc46c1837daa2989bf9753076a35f1b",
+            "bytes": 551,
+            "sha256": "4b43df2f04a74f9e62c5e7c3ecc64f8c30baea0c93d234079fb7eca0024035ab"
+          }
+        },
+        {
+          "name": "verify_after",
+          "pin": {
+            "gitBlob": "25864a20d37b3191940c91b61ea5b09d3ccf7607",
+            "bytes": 735,
+            "sha256": "f6e761899114622438204946e41542713e1b45653c39fbfee2021c7887dcf4fb"
+          }
+        },
+        {
+          "name": "audit_controls",
+          "pin": {
+            "gitBlob": "0b75745d16862bdb3b58707db221b604a2d6722f",
+            "bytes": 180,
+            "sha256": "01794715d1626ba5e2eead24d594b1ae5e0e2987252a5bf4504818d64bf3381c"
+          }
+        },
+        {
+          "name": "close",
+          "pin": {
+            "gitBlob": "dd8e584c8a2497663f9d11a751fb6e943f0aa7ee",
+            "bytes": 646,
+            "sha256": "ed2da86e765c6f199fe5699df7b194dcdb3a8a70f0039409ff35420144f6ea68"
+          }
+        },
+        {
+          "name": "summary",
+          "pin": {
+            "gitBlob": "e078166fcfe1af2600d3b7091d4c06d5e78ec9a5",
+            "bytes": 1084,
+            "sha256": "571a926f0e5c8ce0872b01297fd9d7269e635eeab3f8525b4704226c8e3837a9"
+          }
+        }
+      ]
+    },
+    "precision": "Per-method body pins begin at def and retain one terminal LF. Existing @property decorator prefixes are not included in those body pins; all decorators and every intervening byte are nevertheless preserved by the complete literal forward/inverse. No partial body is represented as a full decorated definition."
+  },
+  "verification": {
+    "wholeGitReadbackRequired": true,
+    "literalForwardInverse": true,
+    "sourceReadOnly": true,
+    "pythonParsed": false,
+    "moduleImported": false,
+    "fakeFdTestRun": false,
+    "physicalInputRead": false,
+    "GNUActionsRun": false,
+    "sameHelpersReplayed": false,
+    "pending": "Independent Root source peer. Existing donor synthetic evidence does not execute this new class/context adaptation."
+  }
+}

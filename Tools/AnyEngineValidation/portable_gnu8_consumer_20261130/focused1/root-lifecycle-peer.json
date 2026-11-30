@@ -1,0 +1,203 @@
+{
+  "schema": "pinkha-root-gnu8-focused-witness-lifecycle-peer-v1",
+  "status": "LIFECYCLE_AND_WHOLE_ASSEMBLY_SOURCE_CLEAR_INDEPENDENT_CASE_PEER_AND_ONE_ACTUAL_PENDING",
+  "reviewer": "W1 Root",
+  "source": {
+    "worker": {
+      "gitBlob": "4ab33722b78a9a08f10e2461ef9b8c79aee43593",
+      "bytes": 943664,
+      "sha256": "a9ba223f6fabfcfaa5d642a15a32c188a2b1590fa33af2abc217bf14ff24e9ee"
+    },
+    "template": {
+      "gitBlob": "768f8c146a1c2a4c581549cf0a27d8e5bd8e5a13",
+      "bytes": 49534,
+      "sha256": "204d4605a8b35013abf7211017de6c2be16790afe642719e10e348a29642d44d"
+    },
+    "configuration": {
+      "gitBlob": "972ce408f998d4aef6ddb54f7fa3166211f3fb29",
+      "bytes": 20570,
+      "sha256": "7de1c12f905cff7b91a449798046c03290bc8c420ec7f47c875f9e363cd5553e"
+    },
+    "sourceBundle": {
+      "gitBlob": "80668fd422b3df2ac17740bd3f82b4387cf5242d",
+      "bytes": 192324,
+      "sha256": "f48a2140793b4f1379f7d7f5044745ac93c7df0ffb207328dca7d4867183f602"
+    },
+    "genuineDataBundle": {
+      "gitBlob": "b832221360198d685c0e890ecb7089837e9a9f83",
+      "bytes": 681154,
+      "sha256": "985966dc5d90d7e6c689e8ab7d731e5a52426308097889a5cfa2a5c2ad74466f"
+    },
+    "compositionProof": {
+      "gitBlob": "e1bd5c48c2c90b14937b67828a6c721a7e4d919c",
+      "bytes": 138337,
+      "sha256": "d131bdcda764230d8f910a1ff8444b65645ab2b3bc3056909302a3878d456dbc"
+    },
+    "consumer": {
+      "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+      "bytes": 82285,
+      "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+    },
+    "core": {
+      "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+      "bytes": 148730,
+      "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+    },
+    "sourceExcerpts": {
+      "core": {
+        "gitBlob": "126c33d79c5cc9bba6e6d93c27b41c1c4f425bd5",
+        "bytes": 118594,
+        "sha256": "e875dac4e27e40038b6334120700387d12d9f124ea3a645f84bb5afd26fb98d8"
+      },
+      "consumer": {
+        "gitBlob": "147884bbe423e2b725bdb3131daea1da4f32164b",
+        "bytes": 25323,
+        "sha256": "afea9a914153b31034144cc4266a9b4c3eac5524eb11efe5d69f66cf331db016"
+      }
+    }
+  },
+  "completeReceivedAssembly": {
+    "templateRules": 9,
+    "templateOccurrences": 9,
+    "templateWholeForwardReverse": true,
+    "workerWholeForwardReverse": true,
+    "workerSubstitutions": [
+      {
+        "placeholder": "__CONFIG_PIN_TEXT__",
+        "bytes": 144
+      },
+      {
+        "placeholder": "__CONFIG_TEXT__",
+        "bytes": 20570
+      },
+      {
+        "placeholder": "__BUNDLE_TEXT__",
+        "bytes": 192324
+      },
+      {
+        "placeholder": "__DATA_TEXT__",
+        "bytes": 681154
+      }
+    ],
+    "sourceRows": 2,
+    "dataRows": 3,
+    "sourceBytes": 143917,
+    "dataBytes": 510397,
+    "composition": [
+      {
+        "role": "core",
+        "pieces": 24,
+        "bytes": 118594,
+        "wholeOriginalSlices": true
+      },
+      {
+        "role": "consumer",
+        "pieces": 22,
+        "bytes": 25323,
+        "wholeOriginalSlices": true
+      }
+    ],
+    "inheritedSourceCapsUnchanged": true,
+    "newDataLaneExplicit": true,
+    "wholeOriginalPins": true,
+    "localCheckerNotes": [
+      "Initial local donor lookup used old30; exact declared26da41 donor was fetched and verified.",
+      "Rule before/after SHA256 fields bind whole intermediate templates, not replacement fragments. Correct interpretation closes every intermediate digest."
+    ],
+    "hostCalls": 0,
+    "pythonParses": 0
+  },
+  "templateIntermediateDigests": [
+    {
+      "label": "bounded witness header",
+      "occurrences": 1,
+      "afterSHA256": "85d72d9a2f14a1c4437b20d50ccbf1cba291ce66d4a6891313b7845d9c5d2276"
+    },
+    {
+      "label": "pure decode modules",
+      "occurrences": 1,
+      "afterSHA256": "bedf3c90570b8e8cdd88ebe93be757828946dd4a41336a290e083fbba48d0dbe"
+    },
+    {
+      "label": "separate received data placeholder",
+      "occurrences": 1,
+      "afterSHA256": "6374c66efecc6bf5725b5e6b576e57296eb849e4bf879f4fb170cbc70183d47f"
+    },
+    {
+      "label": "exact selected consumer/core loader and separate lane",
+      "occurrences": 1,
+      "afterSHA256": "194c66187043340b9007a90d98803e0b5590191143876a068a038d0193d93aa1"
+    },
+    {
+      "label": "fixed synthetic outer restoration controls",
+      "occurrences": 1,
+      "afterSHA256": "2b9b827177544bee33d5aa8bb388a6a7c44f47d636e2c5e0233a6c0947942373"
+    },
+    {
+      "label": "fault only after complete outer registration",
+      "occurrences": 1,
+      "afterSHA256": "3998e43c845bba126bda910c80cb1255039ad4990a515dd1c976c78f903d7a60"
+    },
+    {
+      "label": "new focused cases only",
+      "occurrences": 1,
+      "afterSHA256": "aa05de5b58ed8f955af7c0cd88565245a4bfdd387a4ce53190c237700c0a4fac"
+    },
+    {
+      "label": "closed new witness entry",
+      "occurrences": 1,
+      "afterSHA256": "c27ed0c8e6fc1cdf42f0cd94bbe6052163e316f5aa6ef8b49febfcd0f6d30af3"
+    },
+    {
+      "label": "same final hard gates with current labels",
+      "occurrences": 1,
+      "afterSHA256": "204d4605a8b35013abf7211017de6c2be16790afe642719e10e348a29642d44d"
+    }
+  ],
+  "lifecycleReview": [
+    "The whole943664-byte worker exactly reconstructs from its49534-byte template and four fixed insertions. The template exactly reconstructs and reverses through nine declared whole-block replacements from the pinned42490-byte26da41 donor; every intermediate full-template SHA256 matches.",
+    "Both selected-source excerpts are built only from exact already-reviewed2e6fd core and5dd consumer whole-source slices plus LF separators. Their complete143917 bytes remain below unchanged196608 aggregate and131072 per-source caps. Source bundle192324 and config20570 remain below327680/32768.",
+    "The new data bundle has exactly three originals, fixed order retained/packet/additional, whole bytes/SHA256/Git and canonical base64. Each prospective decode checks205280 per original and cumulative524288; actual total510397. Armour681154 remains below704512. This is an explicit separate received-data lane and does not raise the inherited source or target-input budgets.",
+    "The harness AST parses source excerpts, verifies whole selected function and constant spans, excludes module imports/main/assignment execution, compiles only definitions and supplies synthetic os/signal plus PurePosixPath and the finite safe module set. Source code receives no open/import/exec/compile builtins. The exact owned_input_type defines its real subclass using these fixed dependencies.",
+    "Only the current15 transfer/registration/retirement scenarios and one genuine additional-refresh positive are selected. No Inputs.restore, source payload/admission API, GNU8Observation construction, target filesystem operation, child, GNU action, Go metadata or native test is invoked. N owns the independent case reachability/expectation review.",
+    "The genuine case invokes exact qualify_retained_prefix then qualify_additional_refresh on received originals, verifies prior/current ledger hashes, original failed aggregate and retained19, new9files/4links and all106553615 charged bytes. It demands zero fake target calls and unchanged original pins; it cannot grant physical or GNU acceptance.",
+    "CPU10/12,AS268435456,FSIZE0,CORE0,NOFILE32 apply exact minima against inherited limits, with actual before/applied pairs retained. No cumulative counter is reset. The reported RSS is explicitly process-lifetime high water, not a fresh-worker peak.",
+    "The15-second deadline begins at the initialized harness START; the independent25-second provider timeout bounds whole invocation/startup. An existing nonzero alarm is refused. The exact previous handler is retained, alarm cancellation/handler restoration errors force FAIL, and post-flush checkpoint failure makes the original process nonzero even if an earlier provisional frame says PASS.",
+    "Cumulative AST visits are capped100000 and fake operations4096; all case names/order and16 completions are exact. The complete canonical stdout is bounded16384 bytes; overflow replaces the full result with explicit FAIL, never partial PASS. Provider exit0 and complete returned output are independently required.",
+    "The standalone worker creates no target evidence file and performs no physical source reads. Provider script staging/cleanup are transport operations and are not represented as target test coverage."
+  ],
+  "dispatchContract": {
+    "owner": "W1 Root",
+    "host": "host_299cf75f6b338ecd",
+    "hostname": "torah-social",
+    "link": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "interpreter": "python3",
+    "cwd": "/mnt/development/projects",
+    "filename": "gnu8_portable_received_witness.py",
+    "args": [],
+    "timeoutSeconds": 25,
+    "background": false,
+    "cleanup": true,
+    "notifications": false,
+    "precondition": "Independent N case/source peer clear on these exact pins. One original run, no unchanged old-suite replay."
+  },
+  "originalQualificationRequired": [
+    "Original provider ok=true and returncode=0, exact invocation host/link/source/args/cwd binding.",
+    "Actual complete returned stdout independently hashed without adding an omitted LF; absent optional provider flags stay absent.",
+    "Exact16 names/statuses,15 synthetic custody rows including positive retained uncertainty where expected,1 genuine data positive, whole source/data pins and unchanged caps.",
+    "Actual applied limit readbacks, empty alarm restoration errors, elapsed<15s and whole output<=16384.",
+    "No global allFDsClosed claim: four adverse cases intentionally retain active synthetic handles; uncertainty may remain despite fake OS release.",
+    "No actual GNU, capture, native, full migration or release acceptance is inferred."
+  ],
+  "independentCasePeer": "PENDING_N_OWNED_DISJOINT_REVIEW",
+  "evidence": {
+    "hostCalls": 0,
+    "pythonParses": 0,
+    "pythonExecutions": 0,
+    "actualTargetIO": 0,
+    "compilerInvocations": 0,
+    "nativeTestEvents": 0,
+    "priorSuitesReplayed": false,
+    "actualRun": null
+  }
+}

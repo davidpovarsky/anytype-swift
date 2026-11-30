@@ -1,0 +1,179 @@
+{
+  "schema": "pinkha-gnu7-portable-checker-lifetime-correction-v1",
+  "status": "SOURCE_ONLY_NO_PARSE_OR_EXECUTION",
+  "current": {
+    "gitBlob": "da2305753077523789a5fd2299a1265f3f792ec8",
+    "bytes": 80099,
+    "sha256": "028580e7fe660eab9fc1811ef666d991d08d9e3374e18d0ce5d054e1793f955b"
+  },
+  "predecessor": {
+    "gitBlob": "24acd1dffbaf1c8018d20549ee236d2aaaee6714",
+    "bytes": 79080,
+    "sha256": "f840ae39845bb71be2ba65d612e05c71733cf4168fee64a0d3673ee6193850a5"
+  },
+  "priorCompleteDerivation": {
+    "gitBlob": "6462a85f829f2977069c68a6c96485da1caeee9f",
+    "bytes": 117502,
+    "sha256": "daa371d9203727bb6fcbf92da389d73287cc4204937a3f478a4a111f7d5f66ca"
+  },
+  "priorContract": {
+    "gitBlob": "e4f8c4f4236576108539334560811480809e6a65",
+    "bytes": 17593,
+    "sha256": "4a6486fcbd26411567c8ec7b789b36a3db20b2912ab942d81e697ca81910961a"
+  },
+  "reason": "The initial seven-slot design incorrectly counted only construction/before/after and retained completed checker instances. The concrete native owner requires per-command, Cgo and post-receipt audits as well. A temporary nine-slot draft still failed to represent those calls. The corrected source retains seven fixed live slots and explicitly retires only a complete successful temporary checker after positive Reader/core closure; all original observations remain.",
+  "preservedIntermediateDraft": {
+    "source": {
+      "gitBlob": "35380f70649124a82ab7b9a1ce8aa1b008cb281e",
+      "bytes": 79110,
+      "sha256": "16cf69f02f245d9ce882cb7bc0be70e17a9170f8cf326e2f979deebdbd1e9b5f"
+    },
+    "rules": [
+      {
+        "label": "Include the existing mandatory final-postreceipt metadata checkers in the new fixed owner registry",
+        "before": "self._core_owners=[None]*7",
+        "after": "self._core_owners=[None]*9",
+        "count": 1,
+        "priorSHA256": "f840ae39845bb71be2ba65d612e05c71733cf4168fee64a0d3673ee6193850a5",
+        "nextSHA256": "97845ebc3d3449341a7ce6c9d5b4dd7cf5ad51a2a8b33b38839a48678711e6f3"
+      },
+      {
+        "label": "Source-grounded four-phase registry accounting diagnostic",
+        "before": "'one restored owner plus six fixed metadata checkers'",
+        "after": "'one restored owner plus eight fixed metadata checkers across four required phases'",
+        "count": 1,
+        "priorSHA256": "97845ebc3d3449341a7ce6c9d5b4dd7cf5ad51a2a8b33b38839a48678711e6f3",
+        "nextSHA256": "806710841758e539d7602f9906caf5a3097b2c4a1d3395b9f4dc8f363988b7a6"
+      },
+      {
+        "label": "Exact local registered-owner report matches the fixed registry",
+        "before": "'maximumOwners':7",
+        "after": "'maximumOwners':9",
+        "count": 1,
+        "priorSHA256": "806710841758e539d7602f9906caf5a3097b2c4a1d3395b9f4dc8f363988b7a6",
+        "nextSHA256": "16cf69f02f245d9ce882cb7bc0be70e17a9170f8cf326e2f979deebdbd1e9b5f"
+      }
+    ],
+    "wholeReadBack": true,
+    "parsed": false,
+    "executed": false,
+    "neverAccepted": true
+  },
+  "literalRules": [
+    {
+      "label": "Correct fixed registry interpretation to retained live owners, without any capacity change",
+      "before": "'one restored owner plus six fixed metadata checkers'",
+      "after": "'at most seven live retained GNU metadata owners'",
+      "count": 1,
+      "priorSHA256": "f840ae39845bb71be2ba65d612e05c71733cf4168fee64a0d3673ee6193850a5",
+      "nextSHA256": "247b457c7b1035ec74006bce9d40ca522146587871289da2ff183b393c61a70f"
+    },
+    {
+      "label": "Positive exact checker retirement after complete Reader and core closure",
+      "before": "    def acquire_core_result(",
+      "after": "    def release_core(self,instance):\n        \"\"\"Retire only a successful temporary checker after both owners closed.\"\"\"\n        self.tick()\n        previous=signal.pthread_sigmask(signal.SIG_BLOCK,self._signals)\n        try:\n            matches=[i for i,row in enumerate(self._core_owners)\n                     if row is not None and row[0] is instance]\n            require(len(matches)==1 and matches[0]>0 and self._core_owners[0] is not None,\n                    'retain the original restored owner; retire only its exact temporary checker')\n            core=self._core_custody()\n            require(not self._owned and self._pending is None and\n                    not core['failed'] and core['allClosed'],\n                    'positive whole Reader/core closure before temporary owner retirement')\n            self._core_owners[matches[0]]=None\n        except BaseException:\n            self._failed=True\n            raise\n        finally:\n            self._restore_mask(previous)\n\n    def acquire_core_result(",
+      "count": 1,
+      "priorSHA256": "247b457c7b1035ec74006bce9d40ca522146587871289da2ff183b393c61a70f",
+      "nextSHA256": "baae1a13623ca6de7f88fe95417e1736032fa7775f0a4d9aaa654b2673587d6e"
+    },
+    {
+      "label": "Reuse the bounded checker slot only after its complete successful metadata pass",
+      "before": "        preload_recheck = _input_ledger.audit_preload_control()\n    return {'currentTransitionCapsule':core.CURRENT_TRANSITION_CAPSULE_PIN,",
+      "after": "        preload_recheck = _input_ledger.audit_preload_control()\n        reader.release_core(checker)\n    return {'currentTransitionCapsule':core.CURRENT_TRANSITION_CAPSULE_PIN,",
+      "count": 1,
+      "priorSHA256": "baae1a13623ca6de7f88fe95417e1736032fa7775f0a4d9aaa654b2673587d6e",
+      "nextSHA256": "028580e7fe660eab9fc1811ef666d991d08d9e3374e18d0ce5d054e1793f955b"
+    }
+  ],
+  "wholeForward": true,
+  "wholeInverse": true,
+  "allIntermediateSHA256": true,
+  "exactUnchangedLimits": {
+    "readerDescriptors": 8,
+    "coreResolverRecordsPerOwner": 33,
+    "coreOwnerRegistrySlots": 7,
+    "controlReadLifetime": 67108864,
+    "coreTotalInputBytes": 234881024,
+    "pairCount": 1,
+    "producerActions": 0,
+    "publicPayloadReplay": 0
+  },
+  "currentCallerTrace": {
+    "aggregate": {
+      "gitBlob": "e2a45737c1834a6494a696b9d05e0de794c6937b",
+      "bytes": 108006,
+      "sha256": "5935acf71783c69332800230b6cfd289e80bd1ae4aa87f190aca671095ec705d"
+    },
+    "cgo": {
+      "gitBlob": "9a5a3e7a25f9d8cd3325410208a3435c7e7518a1",
+      "bytes": 62102,
+      "sha256": "71e1506fefa74c2ec61c07accb3963d233e3b7425b8667eb4be421042a6374b5"
+    },
+    "osuserInputs": {
+      "gitBlob": "ad5c57069b06b7a4ebf419b11a3af1aba040011a",
+      "bytes": 40147,
+      "sha256": "e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b"
+    },
+    "osuserAdapter": {
+      "gitBlob": "ada5f981222c5da5ff46ab5aaf6ebb512ea306c8",
+      "bytes": 26531,
+      "sha256": "01db6b5869ec2a066d10e208390a60920ff6d7341d92f4d4536ecf645194784d"
+    },
+    "successfulPath": [
+      {
+        "scope": "Received original construction",
+        "inputAuditCalls": 1,
+        "checkersPerCall": 2
+      },
+      {
+        "scope": "One verify_before",
+        "inputAuditCalls": 1,
+        "checkersPerCall": 2
+      },
+      {
+        "scope": "One verify_after",
+        "inputAuditCalls": 1,
+        "checkersPerCall": 2
+      },
+      {
+        "scope": "Four native commands, before and after each",
+        "inputAuditCalls": 8,
+        "checkersPerCall": 2
+      },
+      {
+        "scope": "Aggregate after both immutable final receipts",
+        "inputAuditCalls": 1,
+        "checkersPerCall": 2
+      },
+      {
+        "scope": "Current Cgo callback before and after each of four commands",
+        "inputAuditCalls": 8,
+        "checkersPerCall": 2
+      },
+      {
+        "scope": "Two complete retained Cgo audits",
+        "inputAuditCalls": 2,
+        "checkersPerCall": 2
+      }
+    ],
+    "totalAuditCalls": 22,
+    "temporaryCheckerLifecycles": 44,
+    "persistentRestoredInstances": 1,
+    "maximumSerialRegisteredOccupancy": 2,
+    "notRuntimeTimingOrResourceFitClaim": true
+  },
+  "newMethod": {
+    "name": "Reader.release_core",
+    "exactInstanceLookup": true,
+    "permanentOriginalSlotZeroRetained": true,
+    "requiresNoReaderOwnedOrPendingDescriptor": true,
+    "requiresNoCoreFailureOrUntransferredDescriptor": true,
+    "threeSignalMaskThroughSlotClear": true,
+    "anyFailureSticky": true,
+    "failedCheckersNeverRetired": true,
+    "normalCallsite": "Only at the end of each whole successful audit_gnu pass, after final namespaces and original-ledger preload check.",
+    "boundedCleanup": "Existing close() still retains and cleans any failed checker/core records; it never relies on clearing a failed registration."
+  },
+  "independentReview": "C has the disjoint transfer/cleanup scope; Root has producer/schema scope. Neither is represented as complete at this freeze.",
+  "oldActualGNU7": "Still strict failed; no success original can be manufactured from this source."
+}

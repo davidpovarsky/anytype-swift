@@ -1,0 +1,356 @@
+{
+  "schema": "pinkha-portable-gnu8-additional-refresh-consumer-contract-v1",
+  "status": "SOURCE_ONLY_EXPLICIT_ATTEMPT8_BINDING_PENDING_INDEPENDENT_PEER_AND_SUCCESSFUL_ORIGINAL",
+  "source": {
+    "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+    "bytes": 82285,
+    "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+  },
+  "completeInverse": {
+    "gitBlob": "4f970e6f411c9954b88f11e649d8b8080db93d50",
+    "bytes": 95094,
+    "sha256": "7ff4a90927087cd7eecb907cb0d17c89f2176a57a96a3fe543cb862bd47c1a62"
+  },
+  "predecessor": {
+    "gitBlob": "da2305753077523789a5fd2299a1265f3f792ec8",
+    "bytes": 80099,
+    "sha256": "028580e7fe660eab9fc1811ef666d991d08d9e3374e18d0ce5d054e1793f955b"
+  },
+  "predecessorContract": {
+    "gitBlob": "3b9f7ee3a04fd3b5c1529f647a9c57297117e8eb",
+    "bytes": 21942,
+    "sha256": "bf99c9206c04f0f1f64a56402ee570a49893e6e032527f02df18da0bc8d9fa8a"
+  },
+  "predecessorCustodyPeer": {
+    "gitBlob": "0fab5719fa43d728edd4a1144969c00065276837",
+    "bytes": 17829,
+    "sha256": "85e3744fe62947ea4ab73260c35e369e7dd9edbe05f316789db198fd4f15a13d"
+  },
+  "originalReaderOnlyPredecessor": {
+    "gitBlob": "1e78b09c26b603e9977af186c4a88f09c05e4546",
+    "bytes": 62783,
+    "sha256": "4099c043c93961c3d58f847a6c1a3f5034e015dbbf939384951c2def028c1674"
+  },
+  "definingProducer": {
+    "core": {
+      "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+      "bytes": 148730,
+      "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+    },
+    "parent": {
+      "gitBlob": "60fb8364cd344a81c3c0236f8abaa759190e7a11",
+      "bytes": 70815,
+      "sha256": "af518cbba525646dd42995624aa5e7854002ce62ebad6b4bfb30f13b97a41482"
+    },
+    "supervisor": {
+      "gitBlob": "4fb576b932c0153a056e9f9968739a598287f7a8",
+      "bytes": 91083,
+      "sha256": "3a953e3794b149ad56b39cc25b96757090f7d582aa5ee55e4572965e7438e30f"
+    },
+    "capsule": {
+      "gitBlob": "4d10ca447cd11da9a78801a406de9db1c8621ac8",
+      "bytes": 152191,
+      "sha256": "059d91ff44566a29512915bb4305905475a544d4bbda8a033424b8626bad062e"
+    },
+    "entry": {
+      "gitBlob": "9a83895c9f3e1bf55933e49f3a6c1ec3be62b030",
+      "bytes": 6844,
+      "sha256": "fddaaaa8c9ecda8a2dd5d2be3711b4e46071735579073c1e917a8e97d3108f28"
+    },
+    "coreContract": {
+      "gitBlob": "c2a776e2cf4a23b56747e0cf97d83cb37a79b201",
+      "bytes": 22570,
+      "sha256": "ec8ee9becf26c8925859a4972021dca02ed8853dd153e50c9720bce72a1369e1"
+    },
+    "coreInverse": {
+      "gitBlob": "c87849dd98232dc4a4e06f0ed0f26ef7fdedf91f",
+      "bytes": 83433,
+      "sha256": "1d78cb747051492a6f75f0c957573c19a12870ec401d2396ec885f9ff68bd84c"
+    },
+    "coreRootPeer": {
+      "gitBlob": "ceda16c75cb83fa2012dbd40eacf01003831a993",
+      "bytes": 13047,
+      "sha256": "7d6393c9d01ddff47be4e5fa81665d6bb1043b7b4b0d0ac818782fdc0880f099"
+    },
+    "finalProducerPropagationPeer": "PENDING_AT_FREEZE"
+  },
+  "publicAPI": {
+    "constructor": "GNU8Observation(inputs, checkpoint)",
+    "inputs": {
+      "exactKeys": [
+        "originalJob",
+        "expectedJob",
+        "terminalCandidate",
+        "observation"
+      ],
+      "expectedJob": {
+        "exactKeys": [
+          "id",
+          "timeoutSeconds"
+        ],
+        "timeoutSeconds": 90
+      },
+      "physicalPin": {
+        "exactKeys": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "callerOriginalJobFile": "Independent exact private original successful provider job envelope, not a fabricated future result."
+      }
+    },
+    "checkpoint": "Existing finite owner resource/deadline callback. No second process, timer or allowance is created.",
+    "properties": [
+      "input_pins",
+      "observation",
+      "packet",
+      "files",
+      "input_ledger",
+      "current_transition",
+      "current_refresh",
+      "additional_refresh",
+      "qualified_original",
+      "needs_after"
+    ],
+    "propertyOwnership": "Every list/dictionary property is a fresh owned deep copy. The two historical properties keep their original meanings; additional_refresh exposes only the distinct additional qualification.",
+    "methods": {
+      "verify_before": "Exactly one successful before-pass before caller work.",
+      "verify_after": "Exactly one required after-pass after caller work, including bounded failure handling when the owner guard permits.",
+      "audit_controls": "Whole immutable original controls and registered private artifacts rechecked under the same Reader and cumulative budget.",
+      "_audit_inputs": "Existing finite current full11/name/symlink metadata audit for the concrete source-bound caller; every exception must be fatal to that caller.",
+      "close": "Mandatory explicit positive Reader/core custody closure after the pair and also on failure. It does not substitute for the pair.",
+      "summary": "Owned qualification/history/pair/custody summary. No native/build acceptance."
+    },
+    "closeResult": {
+      "schema": "pinkha-gnu8-observation-reader-close-v1",
+      "requiredForSuccess": {
+        "closed": true,
+        "completedPairs": 1,
+        "awaitingAfter": false,
+        "failed": false,
+        "descriptorCustody.allClosed": true,
+        "descriptorCustody.failed": false
+      },
+      "allFieldsRetained": true
+    }
+  },
+  "internalJournalAPI": {
+    "qualifier": "_qualify_gnu8(reader, inputs)",
+    "returnTuple": [
+      "qualification",
+      "value",
+      "core",
+      "packet",
+      "retained",
+      "input_ledger",
+      "supervisor"
+    ],
+    "inputType": "owned_input_type(reader, core)",
+    "inputAudit": "audit_gnu(reader, ledger, core, packet, retained, input_ledger)",
+    "sharedReader": "The journal may explicitly context-adapt the complete pinned Reader and functions into its own source. PINS may be its closed Journal+GNU union; the qualifier reads only the six SOURCE_ROLE_KEYS. This creates no second Reader, budget, GNU observation, or runtime claim.",
+    "custody": "The first core registration is the restored ledger in permanent slot 0. Only successful temporary checkers in nonzero slots can retire after complete Reader and core closure. Every final/failure path must retain Reader.close custody and reject failed/uncertain state.",
+    "failureSemantics": "Direct _audit_inputs callers must treat every exception as fatal; this contract does not assert that every pure metadata predicate independently latches the Reader."
+  },
+  "fixedLayout": {
+    "preparation": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation8",
+    "output": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt8",
+    "controls": {
+      "GNU_PARENT": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation8/gnu_seam.py",
+        "bytes": 70815,
+        "sha256": "af518cbba525646dd42995624aa5e7854002ce62ebad6b4bfb30f13b97a41482",
+        "gitBlob": "60fb8364cd344a81c3c0236f8abaa759190e7a11"
+      },
+      "GNU_SUPERVISOR": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation8/gnu_boundary_probe.py",
+        "bytes": 91083,
+        "sha256": "3a953e3794b149ad56b39cc25b96757090f7d582aa5ee55e4572965e7438e30f",
+        "gitBlob": "4fb576b932c0153a056e9f9968739a598287f7a8"
+      },
+      "GNU_CORE": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation8/gnu_inputs.py",
+        "bytes": 148730,
+        "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45",
+        "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99"
+      },
+      "GNU_PACKET": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation8/gnu-packet.json",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1",
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3"
+      },
+      "GNU_RETAINED": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation8/gnu-retained-attempt3.json",
+        "bytes": 205280,
+        "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263",
+        "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696"
+      },
+      "GNU_TRANSITION": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation8/gnu-current-transition.json",
+        "bytes": 152191,
+        "sha256": "059d91ff44566a29512915bb4305905475a544d4bbda8a033424b8626bad062e",
+        "gitBlob": "4d10ca447cd11da9a78801a406de9db1c8621ac8"
+      }
+    },
+    "roleNames": [
+      "core",
+      "currentTransition",
+      "packet",
+      "parent",
+      "retained",
+      "supervisor"
+    ],
+    "controlCount": 6
+  },
+  "originalResult": {
+    "originalJob": "Must actually have succeeded with exit 0, exact expected ID/timeout, complete nontruncated terminal stream and no provider error.",
+    "originalF9": "Whole started/result/log plus original request, boundary-ready, gzip observation and candidate must join actual original stream, loader argv, normal leader/group closure and immutable six source controls.",
+    "candidate": "Remains provisional by itself. The consumer independently reproduces the exact current parent qualifier with only the three retained explicit context adaptations and rejects any mismatch.",
+    "retrospectivePolicy": "No old PID lookup; original independent leader/startTicks/parent/group-absence witnesses remain exact. No fabricated current ns or original child receipt.",
+    "retainedActions": 19,
+    "freshActionsInSuccessfulOriginal": 34,
+    "consumerActions": 0,
+    "failedAttempt7": "Historical strict zero-action failure remains FAIL and cannot meet this API."
+  },
+  "additionalRefresh": {
+    "priorTransition": {
+      "gitBlob": "c34d8aab3ec458de3afcfb86c93d55fba1221d57",
+      "bytes": 125470,
+      "sha256": "51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328"
+    },
+    "priorRefresh": {
+      "gitBlob": "ff0d597ce5009d4f0b20c46ba5b856295301dbcd",
+      "bytes": 187990,
+      "sha256": "b2ae60578f635ed087333ea5c3ee68daf511d8796054e4c36b9b9c758b47a263"
+    },
+    "additional": {
+      "gitBlob": "4d10ca447cd11da9a78801a406de9db1c8621ac8",
+      "bytes": 152191,
+      "sha256": "059d91ff44566a29512915bb4305905475a544d4bbda8a033424b8626bad062e"
+    },
+    "exactOriginalOldGzipMemberBytes": 62706,
+    "exactOldRefreshRawBytes": 187990,
+    "currentProjectionSHA256": "d347ce6e7d5642fda418acaeb1fa59afaa8288b9fd55bb797d9e22cb553928f2",
+    "previousRefreshedProjectionSHA256": "1c53c44ac9d0fce241c3dec49e44244bef4e8a312fb59d8ee33375171a17744a",
+    "additionalPayloadBytes": 39813936,
+    "additionalTargetBytes": 50,
+    "additionalInputBytes": 39813986,
+    "beforeFreshCumulativeBytes": 106553615,
+    "meanings": "CurrentTransition and currentRefresh remain historical qualified summaries. AdditionalRefresh and priorRefreshedLedger are explicit. CurrentLedger is only the new exact projection; no old byte or failure is relabeled.",
+    "producerLedgerSchema": "pinkha-journal68-gnu-finite-public-inputs-v6",
+    "checks": "Both initial and final ledger counters preserve all four prior charge categories separately before fresh bytes; request, candidate, supervisor terminal and independent qualifier bind the same additional capsule/qualification."
+  },
+  "sourceChanges": {
+    "rules": 27,
+    "occurrences": 47,
+    "completeFunctionSpans": 68,
+    "wholeExact": 56,
+    "declaredChanged": 11,
+    "addedProperty": 1,
+    "Reader": "Exactly one custody schema label changes from gnu7 to gnu8; all ownership operations and the entire owned_input_type body remain byte-identical.",
+    "parentQualifier": "Complete new parent body with exactly the same three explicit context adaptations; no hand-transcribed subset."
+  },
+  "custody": {
+    "readerOwnedFDLimit": 8,
+    "eachCoreRecordLimit": 33,
+    "retainedCoreOwnerSlots": 7,
+    "firstOriginalSlotPermanent": true,
+    "normalSerialPeakRegisteredCoreOwners": 2,
+    "normalCompleteNativeAuditInvocations": 22,
+    "temporaryCheckerLifecycles": 44,
+    "positiveRetirementOnlyAfterWholeAuditAndClosure": true,
+    "uncertainCloseNeverRetried": true,
+    "unreturnedCoreHandlesRetained": true,
+    "transferredLeafRegistrationSignals": [
+      "SIGALRM",
+      "SIGTERM",
+      "SIGINT"
+    ],
+    "callersSerialNonReentrant": true
+  },
+  "preservedBounds": {
+    "cumulativeReaderBytes": 67108864,
+    "fixedControlMaximumBytes": 8388608,
+    "originalJobMaximumBytes": 65536,
+    "originalTerminalStreamMaximumBytes": 32768,
+    "compressedObservationMaximumBytes": 4194304,
+    "JSONMaximumBytes": 8388608,
+    "registeredPins": 256,
+    "pathBytes": 4096,
+    "pathComponents": 64,
+    "producerCumulativeInputBytes": 234881024,
+    "producerToolBytes": 67108864,
+    "noBudgetReset": true,
+    "noAllowanceIncrease": true
+  },
+  "ownerRuntimePrerequisites": {
+    "genuineCurrentSuccessfulGNUOriginal": false,
+    "currentNamespaceAndInputAdmission": false,
+    "oneOriginalPair": true,
+    "closedExplicitEnvironment": true,
+    "exactCurrentSelfAndBinaryPins": true,
+    "osUserSevenDependencyAndGeneratedInputSeparate": true,
+    "originalNative117Swift23CacheReleasePreserved": true,
+    "finalCurrentAuditAndPositiveAllOwnerClosure": true
+  },
+  "resourcePlanning": {
+    "native56": {
+      "ROOTInitial": 2181038080,
+      "ROOTLive": 2147483648,
+      "DEVInitial": 1744830464,
+      "DEVLive": 536870912,
+      "MemAvailableInitial": 3221225472,
+      "outputCap": 671088640,
+      "cacheGrowthCap": 536870912,
+      "workSeconds": 900,
+      "finalSeconds": 90,
+      "outerSeconds": 1050
+    },
+    "journal": {
+      "ROOTLive": 1073741824,
+      "DEVInitial": 654311424,
+      "DEVLive": 536870912,
+      "tmpfsInitial": 402653184,
+      "tmpfsLive": 134217728,
+      "tmpfsCap": 268435456,
+      "MemAvailableInitial": 1409286144,
+      "MemAvailableLive": 402653184,
+      "sourceCap": 33554432,
+      "fixturesCap": 67108864,
+      "evidenceCap": 16777216,
+      "finalReserve": 1048576,
+      "originalLogCap": 8388608,
+      "workSeconds": 600,
+      "finalSeconds": 60,
+      "outerSeconds": 720
+    },
+    "latestSuppliedObservation": {
+      "reportedBy": "Root",
+      "HQStory": "1221005232426921",
+      "observationUTC": "2026-11-30 00:22",
+      "ROOT": 670343168,
+      "DEV": 1444532224,
+      "scope": "planning only; no current admission or cause attributed",
+      "native56RootShortfall": 1510694912,
+      "native56DevelopmentShortfall": 300298240,
+      "journalRootShortfall": 403398656,
+      "newMemoryOrTmpfsObservation": false
+    },
+    "scope": "Existing policy numbers and previously supplied observations only. No new measurement or admission; Native117/Swift23 keep their separate original gates."
+  },
+  "requiredNextWitness": {
+    "newCustodyOnly": "Received actual methods with synthetic FD/signal failures for transfer, registration, uncertainty and positive checker retirement; no old64/26/30 rerun.",
+    "newPurePositive": "Exact qualify_retained_prefix(retained_raw, packet_raw), then qualify_additional_refresh(additional_raw, retained), with the genuine pinned originals and exact prior compressed member; never Inputs.restore because it performs physical audit.",
+    "status": "NOT_RUN"
+  },
+  "effects": {
+    "sourceWholeReadback": true,
+    "PythonParse": false,
+    "PythonImport": false,
+    "hostIO": false,
+    "producerExecution": false,
+    "oldSuiteReplay": false,
+    "newUnitExecution": false,
+    "nativeEvents": 0
+  }
+}
