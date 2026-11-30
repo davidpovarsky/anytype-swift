@@ -1,0 +1,949 @@
+diff --git a/.github/workflows/otzaria-current-original-sdk.yml b/.github/workflows/otzaria-current-original-sdk.yml
+index dd0bfba0b7d615ae3a9821fe8e9393af37d3097c..f6af8e7dfe73f33bccf27643d57fd15de09bfebb 100644
+--- a/.github/workflows/otzaria-current-original-sdk.yml
++++ b/.github/workflows/otzaria-current-original-sdk.yml
+@@ -15,12 +15,13 @@ concurrency:
+ 
+ jobs:
+   original-editor-framework:
+-    runs-on: xcode-27
++    runs-on: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && fromJSON('["self-hosted","macOS","ARM64","otzaria-original-sdk-20261130","otzaria-original-sdk-debug-20261130"]') || 'xcode-27' }}
+     timeout-minutes: 240
+     outputs:
+       packet_asset_id: ${{ steps.sdk.outputs.packet_asset_id }}
+       packet_sha256: ${{ steps.sdk.outputs.packet_sha256 }}
+     env:
++      OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE || '' }}
+       DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+       PYTHONDONTWRITEBYTECODE: '1'
+       GOTOOLCHAIN: local
+@@ -97,13 +98,14 @@ jobs:
+   original-editor-release:
+     name: original-editor-release-${{ matrix.platform }}
+     needs: original-editor-framework
+-    runs-on: xcode-27
++    runs-on: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && fromJSON(format('["self-hosted","macOS","ARM64","otzaria-original-sdk-20261130","otzaria-original-sdk-{0}-20261130"]', matrix.platform)) || 'xcode-27' }}
+     timeout-minutes: 240
+     strategy:
+       fail-fast: false
+       matrix:
+         platform: [iphoneos, iphonesimulator]
+     env:
++      OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE || '' }}
+       DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+       PYTHONDONTWRITEBYTECODE: '1'
+       GOTOOLCHAIN: local
+diff --git a/Tools/OriginalEditor/HostedRelease/release_contract.py b/Tools/OriginalEditor/HostedRelease/release_contract.py
+index 4ad015c5d711c42cd9fc909eeb91eeb64ad44808..eacf99bd8013697d9c031338be44657a70a6c386 100644
+--- a/Tools/OriginalEditor/HostedRelease/release_contract.py
++++ b/Tools/OriginalEditor/HostedRelease/release_contract.py
+@@ -82,6 +82,7 @@ def verify_original_helpers(root, control_root):
+ 
+ 
+ def validate_execution(value, root, control, platform_name):
++    from HostedSDK.runner_route import observe_runner, validate_environment, validate_recorded_route
+     require(platform_name in {'iphoneos', 'iphonesimulator'}
+             and value.get('schema') == SCHEMA and value.get('repository') == REPOSITORY
+             and value.get('source_sha') == git(root, 'rev-parse', 'HEAD') == os.environ.get('GITHUB_SHA')
+@@ -100,8 +101,8 @@ def validate_execution(value, root, control, platform_name):
+             and os.environ.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + WORKFLOW + '@refs/heads/' + BRANCH
+             and os.environ.get('GITHUB_JOB') == 'original-editor-release'
+             and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
+-            and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+             and not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Release must have its own actual hosted job context')
++    reference = validate_environment(root)
+     context_path = Path(os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT'])
+     require(context_path.is_relative_to(root / 'build') and digest(context_path) == os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT_SHA256'],
+             'Release job context changed after authenticated API observation')
+@@ -110,9 +111,13 @@ def validate_execution(value, root, control, platform_name):
+     require(context['source_sha'] == value['source_sha'] and context['run_id'] == int(value['execution_id'])
+             and context['platform'] == platform_name and context['workflow_path'] == WORKFLOW
+             and job['id'] == value['github_job_id'] and job['run_id'] == int(value['execution_id'])
+-            and job['name'] == value['github_job_name'] == 'original-editor-release-' + platform_name
+-            and job['runner_id'] > 0 and job['runner_group_name'] == 'GitHub Actions' and 'xcode-27' in job['labels'],
++            and job['name'] == value['github_job_name'] == 'original-editor-release-' + platform_name,
+             'Actual Release job/platform identity differs')
++    runner_route = observe_runner(root, job, job_name=job['name'],
++        repository_id=reference['value']['repository_id'] if reference is not None else None)
++    for record in (context, value):
++        require(validate_recorded_route(root, record, job, job_name=job['name']) == runner_route,
++                'Release context and execution disagree on the actual runner route')
+ 
+ 
+ def identity(value, path):
+@@ -127,6 +132,7 @@ def admit_original_owner(root, abi_execution, abi_execution_sha256, abi_source_b
+                          simulator_qualification_sha256, source_sha):
+     from hosted_framework_profile import source_observation
+     from hosted_native_sdk_input import verify
++    from HostedSDK.runner_route import validate_recorded_route
+     paths = list(map(Path, [abi_execution, abi_source_before, abi_receipt, simulator_qualification]))
+     require(all(p.is_absolute() and p.is_relative_to(root / 'build') and not p.is_symlink() for p in paths),
+             'Actual Debug/native receipts must stay in this owned original SDK checkout')
+@@ -144,6 +150,8 @@ def admit_original_owner(root, abi_execution, abi_execution_sha256, abi_source_b
+             'Release requires the actual completed Debug job of this same immutable SDK workflow')
+     require(not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Hosted Release cannot borrow a local execution')
+     before = json.loads(Path(abi_source_before).read_bytes())
++    validate_recorded_route(root, original, original['job'], job_name='original-editor-framework',
++        source_inputs=before.get('source_inputs', {}))
+     # The actual workflow source/run are shared; the compiler/job descriptors are separate.
+     require(before == source_observation(root), 'Current source differs from the actual qualified Debug SDK source')
+     admitted = verify(root, Path(abi_receipt), abi_sha256, before)
+@@ -173,6 +181,7 @@ def current_build_context(before, execution, descriptor):
+ 
+ 
+ def create_execution(root, control, evidence, work, platform_name, argv, source_sha):
++    from HostedSDK.runner_route import route_fields
+     require(platform.system() == 'Darwin' and platform.machine() == 'arm64' and sys.version_info >= (3, 12),
+             'Actual Apple silicon/Python 3.12+ required')
+     require(not evidence.exists() and not work.exists()
+@@ -188,7 +197,8 @@ def create_execution(root, control, evidence, work, platform_name, argv, source_
+              'architectures': ['arm64'], 'host': {'system': platform.system(), 'architecture': platform.machine(),
+                                                 'hostname': platform.node()},
+              'evidence_root': str(evidence), 'work_root': str(work), 'controller_argv': argv,
+-             'started_at': timestamp(), 'owner': 'ChatGPT/builtin-wave1', 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'}
++             'started_at': timestamp(), 'owner': 'ChatGPT/builtin-wave1', 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE',
++             **route_fields(context.get('runner_route'))}
+     validate_execution(value, root, control, platform_name)
+     evidence.mkdir(parents=True)
+     path = evidence / 'release-execution.json'
+diff --git a/Tools/OriginalEditor/HostedRelease/run_release.py b/Tools/OriginalEditor/HostedRelease/run_release.py
+index 34bc79a23fb02921ed3efc6592e5470c11b32436..edbe9076b10f0438092fb3045fba0fc00287ae69 100644
+--- a/Tools/OriginalEditor/HostedRelease/run_release.py
++++ b/Tools/OriginalEditor/HostedRelease/run_release.py
+@@ -381,6 +381,7 @@ def production_configuration_facts(root, exported, receipt):
+ 
+ def package(args, receipt, descriptor):
+     from product_inventory import inventory
++    from HostedSDK.runner_route import route_fields
+     root, evidence, exported = args.root, args.evidence, Path(receipt['distribution'])
+     manifest = evidence / 'framework-distribution.json'
+     expected = json.loads(manifest.read_text())['files']
+@@ -421,6 +422,7 @@ def package(args, receipt, descriptor):
+         'hosted_receipts': {k: {'path': p.relative_to(root).as_posix(), 'bytes': p.stat().st_size,
+                                'sha256': digest(p)} for k, p in roles.items()}}
+     config.update(production_configuration_facts(root, exported, receipt))
++    config.update(route_fields(json.loads(descriptor.read_bytes()).get('runner_route')))
+     if args.platform == 'iphoneos':
+         require(re.fullmatch(r'[A-Z0-9]{10}', args.signing_team_id or ''), 'Missing reviewed public Host signing team')
+         config['signing_team_id'] = args.signing_team_id
+diff --git a/Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json b/Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json
+index 64c74dfa46eb9ac6908e4f39607edd070827ab97..dc0c57fb94169b699f5ea0aeef6c03984aa3e584 100644
+--- a/Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json
++++ b/Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json
+@@ -8,7 +8,7 @@
+     "Tools/OriginalEditor/hosted_framework_profile.py": {
+       "original_path": "Tools/OriginalEditor/framework_profile.py",
+       "original_sha256": "6e95cefb4f88e4e2ca7df1dd0201cad46b7e83069b5966aa535145761e128aff",
+-      "adapted_sha256": "efd13658da77b049c55fc990c97150f8239629fa5f4480d09cb6544ce4e7cdf2",
++      "adapted_sha256": "ff6f2a11a1466092cf68d859b96d61f7bcc1b6bb98f7f8b2259e4635bd130a18",
+       "edits": [
+         {
+           "before": "BRANCH = 'codex/otzaria-original-editor-complete-framework-20261123'",
+@@ -33,6 +33,18 @@
+         {
+           "before": "                         '.github/workflows/pinkha-original-editor-framework.yml'])]",
+           "after": "                         '.github/workflows/pinkha-original-editor-framework.yml', HOSTED_WORKFLOW])]"
++        },
++        {
++          "before": "from local_execution import current_identity\n",
++          "after": "from local_execution import current_identity\nfrom HostedSDK.runner_route import validate_environment\n"
++        },
++        {
++          "before": "            and environment.get('RUNNER_ENVIRONMENT') == 'github-hosted'\n            and environment.get('GITHUB_SHA') == head\n",
++          "after": "            and environment.get('GITHUB_SHA') == head\n"
++        },
++        {
++          "before": "                'Framework qualification requires the exact reviewed owned push/ref/run/head')\n        require(git(root, 'branch', '--show-current') == HOSTED_BRANCH",
++          "after": "                'Framework qualification requires the exact reviewed owned push/ref/run/head')\n        validate_environment(root, environment)\n        require(git(root, 'branch', '--show-current') == HOSTED_BRANCH"
+         }
+       ]
+     },
+@@ -156,7 +168,7 @@
+       ]
+     },
+     "Tools/OriginalEditor/HostedRelease/run_release.py": {
+-      "adapted_sha256": "3be3b26b2cc4ec1f18b3aae07ef6f5a5679f8bdb0ce8bd9ba4b579e3af5396e2",
++      "adapted_sha256": "6f249fe474f832c19b2ef81c31fd46ca93ea96e1a3526d37c2cb33c5c5c60888",
+       "edits": [
+         {
+           "after": "    from hosted_framework_profile import TARGET",
+@@ -257,6 +269,14 @@
+         {
+           "before": "    receipt['actual_consumer_install_names'] = verify_consumer_install_name(app)",
+           "after": "    receipt['actual_consumer_install_names'] = verify_consumer_install_name(app, platform_name=args.platform)"
++        },
++        {
++          "before": "def package(args, receipt, descriptor):\n    from product_inventory import inventory\n",
++          "after": "def package(args, receipt, descriptor):\n    from product_inventory import inventory\n    from HostedSDK.runner_route import route_fields\n"
++        },
++        {
++          "before": "    config.update(production_configuration_facts(root, exported, receipt))\n",
++          "after": "    config.update(production_configuration_facts(root, exported, receipt))\n    config.update(route_fields(json.loads(descriptor.read_bytes()).get('runner_route')))\n"
+         }
+       ],
+       "original_path": "Tools/OriginalEditor/DeviceRelease/run_release.py",
+@@ -419,11 +439,11 @@
+     "Tools/OriginalEditor/HostedRelease/release_contract.py": {
+       "original_path": "Tools/OriginalEditor/DeviceRelease/release_contract.py",
+       "original_sha256": "0c951e1725525d347dd7398b7e8f9714c95d16000c762c14bb5f1a030314b884",
+-      "adapted_sha256": "5433584caef568f4d4206cb572fa64aa44923e646fc28eaa708a45c87978e1cc",
++      "adapted_sha256": "da1c18cf1162023c902d6fce2ccd8b8a2e08cf292d8fde26a1c09b048653f78c",
+       "edits": [
+         {
+           "before": "\"\"\"Separate provenance for Release builds of an already qualified SDK source.\n\nThe old source/ABI owner is retained verbatim. A new Release identity describes\nonly this external controller and the actual new compiler invocation.\n\"\"\"\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport re\nimport subprocess\nimport sys\nimport uuid\n\nSOURCE = '34b8a7c5ddb34e9287acdb5c189849eeac8cff86'\nREPOSITORY = 'davidpovarsky/anytype-swift'\nSCHEMA = 'otzaria.original-editor.release-execution/1'\nCONFIGURATION = 'Release-Anytype'\nSIMULATOR_PASS = 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'\nDEVICE_PASS = 'ACTUAL_ORIGINAL_RELEASE_DEVICE_BUILD_LINK_API_PLATFORM_PASS'\nCONTROL_PREFIX = 'Tools/OriginalEditor/DeviceRelease/'\n\n\ndef require(value, message):\n    if not value:\n        raise RuntimeError(message)\n\n\ndef digest(path):\n    path = Path(path)\n    require(path.is_file() and not path.is_symlink(), 'Missing or aliased receipt/control file')\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\ndef timestamp():\n    return datetime.now(timezone.utc).isoformat()\n\n\ndef git(root, *args):\n    return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()\n\n\ndef write(path, value):\n    path = Path(path)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    with path.open('w') as stream:\n        json.dump(value, stream, indent=2, sort_keys=True)\n        stream.write('\\n')\n\n\ndef controller_observation(root):\n    root = Path(root).resolve(strict=True)\n    require(not git(root, 'diff', '--name-only', 'HEAD'), 'Controller has uncommitted changes')\n    changed = git(root, 'diff', '--name-only', SOURCE, 'HEAD').splitlines()\n    require(changed and all(p.startswith(CONTROL_PREFIX) for p in changed),\n            'External controller must change only its isolated DeviceRelease files')\n    files = git(root, 'ls-files', '--', CONTROL_PREFIX).splitlines()\n    require(files and not git(root, 'ls-files', '--others', '--', CONTROL_PREFIX),\n            'Untracked external controller inputs')\n    observed = {}\n    for name in files:\n        path = root / name\n        raw = path.read_bytes()\n        require(path.is_file() and not path.is_symlink()\n                and git(root, 'hash-object', '--', name) == git(root, 'rev-parse', 'HEAD:' + name),\n                'External controller differs from its committed source')\n        observed[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}\n    return {'sha': git(root, 'rev-parse', 'HEAD'), 'tree': git(root, 'rev-parse', 'HEAD^{tree}'),\n            'root': str(root), 'files': observed}\n\n\ndef verify_original_helpers(root, control_root):\n    records = json.loads((control_root / CONTROL_PREFIX / 'REUSED_ORIGINAL_CONTROLS.json').read_text())\n    for item in records.values():\n        require(digest(root / item['original_path']) == item['original_sha256'],\n                'A reused original helper changed after the reviewed Release adaptation: ' + item['original_path'])\n    return records\n\n\ndef validate_execution(value, root, control, platform_name):\n    require(platform_name in {'iphoneos', 'iphonesimulator'}\n            and value.get('schema') == SCHEMA and value.get('repository') == REPOSITORY\n            and re.fullmatch(r'[a-f0-9]{40}', value.get('source_sha', ''))\n            and value.get('source_sha') == git(root, 'rev-parse', 'HEAD') and value.get('root') == str(root)\n            and value.get('source_tree') == git(root, 'rev-parse', 'HEAD^{tree}')\n            and value.get('control_sha') == control['sha']\n            and value.get('control_tree') == control['tree']\n            and value.get('control_root') == control['root']\n            and value.get('control_files') == control['files']\n            and value.get('platform') == platform_name\n            and value.get('configuration') == CONFIGURATION\n            and value.get('host', {}).get('system') == 'Darwin'\n            and value.get('host', {}).get('architecture') == 'arm64'\n            and value['host'].get('hostname')\n            and value.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE',\n            'Actual Release source/control/platform provenance differs')\n    run = value.get('execution_id', '')\n    require(run.startswith('local-') and str(uuid.UUID(run[6:])) == run[6:],\n            'Release identity must be a genuine local execution UUID')\n\n\ndef identity(value, path):\n    return {'producer_kind': 'local-mac', 'source_sha': value['source_sha'],\n            'run_id': value['execution_id'], 'run_attempt': '1',\n            'local_execution_sha256': digest(path), 'local_execution': value}\n\n\ndef admit_original_owner(root, abi_execution, abi_execution_sha256, abi_source_before,\n                         abi_receipt, abi_sha256, simulator_qualification,\n                         simulator_qualification_sha256, source_sha):\n    from framework_profile import source_observation\n    from import_abi_input import verify\n    paths = list(map(Path, [abi_execution, abi_source_before, abi_receipt, simulator_qualification]))\n    require(all(p.is_absolute() and p.is_relative_to(root / 'build') and not p.is_symlink()\n                for p in paths), 'ABI/SDK receipts must stay in their actual original build owner')\n    require(digest(abi_execution) == abi_execution_sha256,\n            'Original ABI execution bytes differ')\n    original = json.loads(Path(abi_execution).read_text())\n    require(original.get('schema') == 'otzaria.original-editor.local-execution/1'\n            and original.get('source_sha') == source_sha and original.get('root') == str(root)\n            and git(root, 'rev-parse', 'HEAD') == source_sha,\n            'Release must compile the same actual SDK root and commit as the ABI producer')\n    environment = dict(os.environ)\n    require(not any(environment.get(k) for k in ['GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT']),\n            'A local Release execution cannot borrow GitHub identities')\n    environment.update(OTZARIA_LOCAL_EXECUTION=str(abi_execution),\n                       OTZARIA_LOCAL_EXECUTION_SHA256=abi_execution_sha256)\n    # Existing observation deliberately keeps the old owner. Do not substitute\n    # the Release UUID into these bytes or the original ABI receipt.\n    before = json.loads(Path(abi_source_before).read_text())\n    require(before == source_observation(root, environment),\n            'Current source closure differs from the qualified ABI owner')\n    admitted = verify(root, Path(abi_receipt), abi_sha256, before)\n    require(digest(simulator_qualification) == simulator_qualification_sha256,\n            'Retained Debug Simulator qualification bytes differ')\n    q = json.loads(Path(simulator_qualification).read_text())\n    require(q.get('status') == SIMULATOR_PASS and q.get('phase') == 'COMPLETE'\n            and q.get('source_sha') == source_sha\n            and q.get('execution_identity') == before['execution_identity']\n            and q.get('heart') == admitted\n            and q.get('shared_runtime_ownership', {}).get('status') == 'PASS_OBSERVED_SINGLE_SHARED_IMPLEMENTATIONS'\n            and len(q.get('verified_runtime_observations', [])) == 2\n            and {v.get('language') for v in q['verified_runtime_observations']} == {'en', 'he'},\n            'Release requires the actual complete original Debug SDK qualification')\n    return before, admitted, environment\n\n\ndef current_build_context(before, execution, descriptor):\n    require(before['head_sha'] == execution['source_sha'], 'Release/source closure mismatch')\n    # This is explicitly a new compiler context, never a replacement source\n    # observation or a claim that the old ABI belonged to this execution.\n    context = dict(before)\n    context.update(status='RELEASE_COMPILER_CONTEXT_SOURCE_FACTS_UNCHANGED',\n                   run_id=execution['execution_id'], run_attempt='1',\n                   execution_identity=identity(execution, descriptor),\n                   original_source_observation_sha256=hashlib.sha256(\n                       (json.dumps(before, indent=2, sort_keys=True) + '\\n').encode()).hexdigest())\n    return context\n\n\ndef create_execution(root, control, evidence, work, platform_name, argv, source_sha):\n    require(platform.system() == 'Darwin' and platform.machine() == 'arm64'\n            and sys.version_info >= (3, 12), 'Actual Apple silicon/Python 3.12+ required')\n    require(not evidence.exists() and not work.exists()\n            and evidence.is_relative_to(root / 'build') and work.is_relative_to(root / 'build')\n            and not evidence.is_relative_to(work) and not work.is_relative_to(evidence),\n            'Release evidence and work must be fresh, disjoint owned build directories')\n    value = {'schema': SCHEMA, 'repository': REPOSITORY,\n             'execution_id': 'local-' + str(uuid.uuid4()), 'source_sha': source_sha,\n             'source_tree': git(root, 'rev-parse', 'HEAD^{tree}'), 'root': str(root),\n             'control_sha': control['sha'], 'control_tree': control['tree'],\n             'control_root': control['root'], 'control_files': control['files'],\n             'configuration': CONFIGURATION, 'platform': platform_name,\n             'architectures': ['arm64'], 'host': {'system': platform.system(),\n                 'architecture': platform.machine(), 'hostname': platform.node()},\n             'evidence_root': str(evidence), 'work_root': str(work),\n             'controller_argv': argv, 'started_at': timestamp(),\n             'owner': 'ChatGPT/native_import', 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'}\n    validate_execution(value, root, control, platform_name)\n    evidence.mkdir(parents=True)\n    path = evidence / 'release-execution.json'\n    write(path, value)\n    return value, path\n",
+-          "after": "\"\"\"Actual hosted Release job provenance after this run's qualified Debug SDK.\n\nAll three jobs compile one immutable SDK checkout. The Debug source observation\nkeeps its original bytes; each Release compiler has a separate job/platform\ndescriptor. No local UUID, machine identity or historical run is impersonated.\n\"\"\"\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport re\nimport subprocess\nimport sys\n\nSOURCE = 'c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a'\nREPOSITORY = 'davidpovarsky/anytype-swift'\nSCHEMA = 'otzaria.original-editor.hosted-release-execution/1'\nCONFIGURATION = 'Release-Anytype'\nSIMULATOR_PASS = 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'\nDEVICE_PASS = 'ACTUAL_ORIGINAL_RELEASE_DEVICE_BUILD_LINK_API_PLATFORM_PASS'\nCONTROL_PREFIX = 'Tools/OriginalEditor/HostedRelease/'\nBRANCH = 'codex/otzaria-wave1-sdk-shared-deps-20261129'\nWORKFLOW = '.github/workflows/otzaria-current-original-sdk.yml'\n\n\ndef require(value, message):\n    if not value:\n        raise RuntimeError(message)\n\n\ndef digest(path):\n    path = Path(path)\n    require(path.is_file() and not path.is_symlink(), 'Missing or aliased receipt/control file')\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\ndef timestamp():\n    return datetime.now(timezone.utc).isoformat()\n\n\ndef git(root, *args):\n    return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()\n\n\ndef write(path, value):\n    path = Path(path)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\\n')\n\n\ndef controller_observation(root):\n    root = Path(root).resolve(strict=True)\n    require(not git(root, 'diff', '--name-only', 'HEAD')\n            and git(root, 'rev-parse', 'HEAD') == os.environ.get('GITHUB_SHA')\n            and os.environ.get('GITHUB_REF') == 'refs/heads/' + BRANCH,\n            'Hosted Release controller must be its actual clean immutable SDK source')\n    files = git(root, 'ls-files', '--', CONTROL_PREFIX).splitlines()\n    require(files and not git(root, 'ls-files', '--others', '--', CONTROL_PREFIX),\n            'Untracked hosted Release controller inputs')\n    observed = {}\n    for name in files:\n        path = root / name\n        require(path.is_file() and not path.is_symlink()\n                and git(root, 'hash-object', '--', name) == git(root, 'rev-parse', 'HEAD:' + name),\n                'Hosted Release controller differs from committed source')\n        raw = path.read_bytes()\n        observed[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}\n    return {'sha': git(root, 'rev-parse', 'HEAD'), 'tree': git(root, 'rev-parse', 'HEAD^{tree}'),\n            'root': str(root), 'files': observed}\n\n\ndef verify_original_helpers(root, control_root):\n    records = json.loads((control_root / CONTROL_PREFIX / 'REUSED_ORIGINAL_CONTROLS.json').read_text())\n    for item in records.values():\n        require(digest(root / item['original_path']) == item['original_sha256']\n                and (root / item['original_path']).read_bytes() == subprocess.check_output(\n                    ['git', '-C', str(root), 'show', SOURCE + ':' + item['original_path']]),\n                'A current reused original helper differs from its exact reviewed source: ' + item['original_path'])\n    return records\n\n\ndef validate_execution(value, root, control, platform_name):\n    require(platform_name in {'iphoneos', 'iphonesimulator'}\n            and value.get('schema') == SCHEMA and value.get('repository') == REPOSITORY\n            and value.get('source_sha') == git(root, 'rev-parse', 'HEAD') == os.environ.get('GITHUB_SHA')\n            and value.get('root') == str(root) and value.get('source_tree') == git(root, 'rev-parse', 'HEAD^{tree}')\n            and value.get('control_sha') == control['sha'] and value.get('control_tree') == control['tree']\n            and value.get('control_root') == control['root'] and value.get('control_files') == control['files']\n            and value.get('platform') == platform_name and value.get('configuration') == CONFIGURATION\n            and value.get('host') == {'system': platform.system(), 'architecture': platform.machine(), 'hostname': platform.node()}\n            and value['host']['system'] == 'Darwin' and value['host']['architecture'] == 'arm64'\n            and value.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE',\n            'Actual hosted Release source/control/platform/machine provenance differs')\n    require(re.fullmatch(r'[1-9][0-9]*', value.get('execution_id', ''))\n            and value['execution_id'] == os.environ.get('GITHUB_RUN_ID')\n            and os.environ.get('GITHUB_REPOSITORY') == REPOSITORY\n            and os.environ.get('GITHUB_REF') == 'refs/heads/' + BRANCH\n            and os.environ.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + WORKFLOW + '@refs/heads/' + BRANCH\n            and os.environ.get('GITHUB_JOB') == 'original-editor-release'\n            and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'\n            and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'\n            and not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Release must have its own actual hosted job context')\n    context_path = Path(os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT'])\n    require(context_path.is_relative_to(root / 'build') and digest(context_path) == os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT_SHA256'],\n            'Release job context changed after authenticated API observation')\n    context = json.loads(context_path.read_bytes())\n    job = context['job']\n    require(context['source_sha'] == value['source_sha'] and context['run_id'] == int(value['execution_id'])\n            and context['platform'] == platform_name and context['workflow_path'] == WORKFLOW\n            and job['id'] == value['github_job_id'] and job['run_id'] == int(value['execution_id'])\n            and job['name'] == value['github_job_name'] == 'original-editor-release-' + platform_name\n            and job['runner_id'] > 0 and job['runner_group_name'] == 'GitHub Actions' and 'xcode-27' in job['labels'],\n            'Actual Release job/platform identity differs')\n\n\ndef identity(value, path):\n    return {'producer_kind': 'github-actions', 'source_sha': value['source_sha'],\n            'run_id': value['execution_id'], 'run_attempt': '1',\n            'github_job_id': value['github_job_id'], 'github_job_name': value['github_job_name'],\n            'hosted_execution_sha256': digest(path), 'hosted_execution': value}\n\n\ndef admit_original_owner(root, abi_execution, abi_execution_sha256, abi_source_before,\n                         abi_receipt, abi_sha256, simulator_qualification,\n                         simulator_qualification_sha256, source_sha):\n    from hosted_framework_profile import source_observation\n    from hosted_native_sdk_input import verify\n    paths = list(map(Path, [abi_execution, abi_source_before, abi_receipt, simulator_qualification]))\n    require(all(p.is_absolute() and p.is_relative_to(root / 'build') and not p.is_symlink() for p in paths),\n            'Actual Debug/native receipts must stay in this owned original SDK checkout')\n    require(digest(abi_execution) == abi_execution_sha256, 'Authenticated Debug SDK job context differs')\n    original = json.loads(Path(abi_execution).read_bytes())\n    require(original['schema'] == 'otzaria.actual-hosted-debug-sdk-producer/1'\n            and original['source_sha'] == source_sha == git(root, 'rev-parse', 'HEAD') == os.environ['GITHUB_SHA']\n            and original['run_id'] == int(os.environ['GITHUB_RUN_ID']) and original['run_attempt'] == 1\n            and original['job']['name'] == 'original-editor-framework'\n            and original['job']['run_id'] == original['run_id']\n            and original['job']['status'] == 'completed' and original['job']['conclusion'] == 'success'\n            and original['packet_status'] == 'PASS_ORIGINAL_DEBUG_SDK'\n            and original['source_before_sha256'] == digest(abi_source_before)\n            and original['qualification_sha256'] == simulator_qualification_sha256,\n            'Release requires the actual completed Debug job of this same immutable SDK workflow')\n    require(not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Hosted Release cannot borrow a local execution')\n    before = json.loads(Path(abi_source_before).read_bytes())\n    # The actual workflow source/run are shared; the compiler/job descriptors are separate.\n    require(before == source_observation(root), 'Current source differs from the actual qualified Debug SDK source')\n    admitted = verify(root, Path(abi_receipt), abi_sha256, before)\n    require(digest(simulator_qualification) == simulator_qualification_sha256,\n            'Retained actual Debug qualification bytes differ')\n    qualification = json.loads(Path(simulator_qualification).read_bytes())\n    require(qualification.get('status') == SIMULATOR_PASS and qualification.get('phase') == 'COMPLETE'\n            and qualification.get('source_sha') == source_sha\n            and qualification.get('execution_identity') == before['execution_identity']\n            and qualification.get('heart') == admitted\n            and qualification.get('shared_runtime_ownership', {}).get('status') == 'PASS_OBSERVED_SINGLE_SHARED_IMPLEMENTATIONS'\n            and len(qualification.get('verified_runtime_observations', [])) == 2\n            and {v.get('language') for v in qualification['verified_runtime_observations']} == {'en', 'he'},\n            'Actual full original Debug SDK prerequisite is incomplete')\n    return before, admitted, dict(os.environ)\n\n\ndef current_build_context(before, execution, descriptor):\n    require(before['head_sha'] == execution['source_sha'], 'Release/source closure mismatch')\n    context = dict(before)\n    context.update(status='RELEASE_COMPILER_CONTEXT_SOURCE_FACTS_UNCHANGED',\n                   run_id=execution['execution_id'], run_attempt='1',\n                   execution_identity=identity(execution, descriptor),\n                   original_source_observation_sha256=hashlib.sha256(\n                       (json.dumps(before, indent=2, sort_keys=True) + '\\n').encode()).hexdigest())\n    return context\n\n\ndef create_execution(root, control, evidence, work, platform_name, argv, source_sha):\n    require(platform.system() == 'Darwin' and platform.machine() == 'arm64' and sys.version_info >= (3, 12),\n            'Actual Apple silicon/Python 3.12+ required')\n    require(not evidence.exists() and not work.exists()\n            and evidence.is_relative_to(root / 'build') and work.is_relative_to(root / 'build')\n            and not evidence.is_relative_to(work) and not work.is_relative_to(evidence),\n            'Release evidence and work must be fresh disjoint owned directories')\n    context = json.loads(Path(os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT']).read_bytes())\n    value = {'schema': SCHEMA, 'repository': REPOSITORY, 'execution_id': os.environ['GITHUB_RUN_ID'],\n             'source_sha': source_sha, 'source_tree': git(root, 'rev-parse', 'HEAD^{tree}'), 'root': str(root),\n             'control_sha': control['sha'], 'control_tree': control['tree'], 'control_root': control['root'],\n             'control_files': control['files'], 'configuration': CONFIGURATION, 'platform': platform_name,\n             'github_job_id': context['job']['id'], 'github_job_name': context['job']['name'],\n             'architectures': ['arm64'], 'host': {'system': platform.system(), 'architecture': platform.machine(),\n                                                'hostname': platform.node()},\n             'evidence_root': str(evidence), 'work_root': str(work), 'controller_argv': argv,\n             'started_at': timestamp(), 'owner': 'ChatGPT/builtin-wave1', 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'}\n    validate_execution(value, root, control, platform_name)\n    evidence.mkdir(parents=True)\n    path = evidence / 'release-execution.json'\n    write(path, value)\n    return value, path\n"
++          "after": "\"\"\"Actual hosted Release job provenance after this run's qualified Debug SDK.\n\nAll three jobs compile one immutable SDK checkout. The Debug source observation\nkeeps its original bytes; each Release compiler has a separate job/platform\ndescriptor. No local UUID, machine identity or historical run is impersonated.\n\"\"\"\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport re\nimport subprocess\nimport sys\n\nSOURCE = 'c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a'\nREPOSITORY = 'davidpovarsky/anytype-swift'\nSCHEMA = 'otzaria.original-editor.hosted-release-execution/1'\nCONFIGURATION = 'Release-Anytype'\nSIMULATOR_PASS = 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'\nDEVICE_PASS = 'ACTUAL_ORIGINAL_RELEASE_DEVICE_BUILD_LINK_API_PLATFORM_PASS'\nCONTROL_PREFIX = 'Tools/OriginalEditor/HostedRelease/'\nBRANCH = 'codex/otzaria-wave1-sdk-shared-deps-20261129'\nWORKFLOW = '.github/workflows/otzaria-current-original-sdk.yml'\n\n\ndef require(value, message):\n    if not value:\n        raise RuntimeError(message)\n\n\ndef digest(path):\n    path = Path(path)\n    require(path.is_file() and not path.is_symlink(), 'Missing or aliased receipt/control file')\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\ndef timestamp():\n    return datetime.now(timezone.utc).isoformat()\n\n\ndef git(root, *args):\n    return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()\n\n\ndef write(path, value):\n    path = Path(path)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\\n')\n\n\ndef controller_observation(root):\n    root = Path(root).resolve(strict=True)\n    require(not git(root, 'diff', '--name-only', 'HEAD')\n            and git(root, 'rev-parse', 'HEAD') == os.environ.get('GITHUB_SHA')\n            and os.environ.get('GITHUB_REF') == 'refs/heads/' + BRANCH,\n            'Hosted Release controller must be its actual clean immutable SDK source')\n    files = git(root, 'ls-files', '--', CONTROL_PREFIX).splitlines()\n    require(files and not git(root, 'ls-files', '--others', '--', CONTROL_PREFIX),\n            'Untracked hosted Release controller inputs')\n    observed = {}\n    for name in files:\n        path = root / name\n        require(path.is_file() and not path.is_symlink()\n                and git(root, 'hash-object', '--', name) == git(root, 'rev-parse', 'HEAD:' + name),\n                'Hosted Release controller differs from committed source')\n        raw = path.read_bytes()\n        observed[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}\n    return {'sha': git(root, 'rev-parse', 'HEAD'), 'tree': git(root, 'rev-parse', 'HEAD^{tree}'),\n            'root': str(root), 'files': observed}\n\n\ndef verify_original_helpers(root, control_root):\n    records = json.loads((control_root / CONTROL_PREFIX / 'REUSED_ORIGINAL_CONTROLS.json').read_text())\n    for item in records.values():\n        require(digest(root / item['original_path']) == item['original_sha256']\n                and (root / item['original_path']).read_bytes() == subprocess.check_output(\n                    ['git', '-C', str(root), 'show', SOURCE + ':' + item['original_path']]),\n                'A current reused original helper differs from its exact reviewed source: ' + item['original_path'])\n    return records\n\n\ndef validate_execution(value, root, control, platform_name):\n    from HostedSDK.runner_route import observe_runner, validate_environment, validate_recorded_route\n    require(platform_name in {'iphoneos', 'iphonesimulator'}\n            and value.get('schema') == SCHEMA and value.get('repository') == REPOSITORY\n            and value.get('source_sha') == git(root, 'rev-parse', 'HEAD') == os.environ.get('GITHUB_SHA')\n            and value.get('root') == str(root) and value.get('source_tree') == git(root, 'rev-parse', 'HEAD^{tree}')\n            and value.get('control_sha') == control['sha'] and value.get('control_tree') == control['tree']\n            and value.get('control_root') == control['root'] and value.get('control_files') == control['files']\n            and value.get('platform') == platform_name and value.get('configuration') == CONFIGURATION\n            and value.get('host') == {'system': platform.system(), 'architecture': platform.machine(), 'hostname': platform.node()}\n            and value['host']['system'] == 'Darwin' and value['host']['architecture'] == 'arm64'\n            and value.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE',\n            'Actual hosted Release source/control/platform/machine provenance differs')\n    require(re.fullmatch(r'[1-9][0-9]*', value.get('execution_id', ''))\n            and value['execution_id'] == os.environ.get('GITHUB_RUN_ID')\n            and os.environ.get('GITHUB_REPOSITORY') == REPOSITORY\n            and os.environ.get('GITHUB_REF') == 'refs/heads/' + BRANCH\n            and os.environ.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + WORKFLOW + '@refs/heads/' + BRANCH\n            and os.environ.get('GITHUB_JOB') == 'original-editor-release'\n            and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'\n            and not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Release must have its own actual hosted job context')\n    reference = validate_environment(root)\n    context_path = Path(os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT'])\n    require(context_path.is_relative_to(root / 'build') and digest(context_path) == os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT_SHA256'],\n            'Release job context changed after authenticated API observation')\n    context = json.loads(context_path.read_bytes())\n    job = context['job']\n    require(context['source_sha'] == value['source_sha'] and context['run_id'] == int(value['execution_id'])\n            and context['platform'] == platform_name and context['workflow_path'] == WORKFLOW\n            and job['id'] == value['github_job_id'] and job['run_id'] == int(value['execution_id'])\n            and job['name'] == value['github_job_name'] == 'original-editor-release-' + platform_name,\n            'Actual Release job/platform identity differs')\n    runner_route = observe_runner(root, job, job_name=job['name'],\n        repository_id=reference['value']['repository_id'] if reference is not None else None)\n    for record in (context, value):\n        require(validate_recorded_route(root, record, job, job_name=job['name']) == runner_route,\n                'Release context and execution disagree on the actual runner route')\n\n\ndef identity(value, path):\n    return {'producer_kind': 'github-actions', 'source_sha': value['source_sha'],\n            'run_id': value['execution_id'], 'run_attempt': '1',\n            'github_job_id': value['github_job_id'], 'github_job_name': value['github_job_name'],\n            'hosted_execution_sha256': digest(path), 'hosted_execution': value}\n\n\ndef admit_original_owner(root, abi_execution, abi_execution_sha256, abi_source_before,\n                         abi_receipt, abi_sha256, simulator_qualification,\n                         simulator_qualification_sha256, source_sha):\n    from hosted_framework_profile import source_observation\n    from hosted_native_sdk_input import verify\n    from HostedSDK.runner_route import validate_recorded_route\n    paths = list(map(Path, [abi_execution, abi_source_before, abi_receipt, simulator_qualification]))\n    require(all(p.is_absolute() and p.is_relative_to(root / 'build') and not p.is_symlink() for p in paths),\n            'Actual Debug/native receipts must stay in this owned original SDK checkout')\n    require(digest(abi_execution) == abi_execution_sha256, 'Authenticated Debug SDK job context differs')\n    original = json.loads(Path(abi_execution).read_bytes())\n    require(original['schema'] == 'otzaria.actual-hosted-debug-sdk-producer/1'\n            and original['source_sha'] == source_sha == git(root, 'rev-parse', 'HEAD') == os.environ['GITHUB_SHA']\n            and original['run_id'] == int(os.environ['GITHUB_RUN_ID']) and original['run_attempt'] == 1\n            and original['job']['name'] == 'original-editor-framework'\n            and original['job']['run_id'] == original['run_id']\n            and original['job']['status'] == 'completed' and original['job']['conclusion'] == 'success'\n            and original['packet_status'] == 'PASS_ORIGINAL_DEBUG_SDK'\n            and original['source_before_sha256'] == digest(abi_source_before)\n            and original['qualification_sha256'] == simulator_qualification_sha256,\n            'Release requires the actual completed Debug job of this same immutable SDK workflow')\n    require(not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Hosted Release cannot borrow a local execution')\n    before = json.loads(Path(abi_source_before).read_bytes())\n    validate_recorded_route(root, original, original['job'], job_name='original-editor-framework',\n        source_inputs=before.get('source_inputs', {}))\n    # The actual workflow source/run are shared; the compiler/job descriptors are separate.\n    require(before == source_observation(root), 'Current source differs from the actual qualified Debug SDK source')\n    admitted = verify(root, Path(abi_receipt), abi_sha256, before)\n    require(digest(simulator_qualification) == simulator_qualification_sha256,\n            'Retained actual Debug qualification bytes differ')\n    qualification = json.loads(Path(simulator_qualification).read_bytes())\n    require(qualification.get('status') == SIMULATOR_PASS and qualification.get('phase') == 'COMPLETE'\n            and qualification.get('source_sha') == source_sha\n            and qualification.get('execution_identity') == before['execution_identity']\n            and qualification.get('heart') == admitted\n            and qualification.get('shared_runtime_ownership', {}).get('status') == 'PASS_OBSERVED_SINGLE_SHARED_IMPLEMENTATIONS'\n            and len(qualification.get('verified_runtime_observations', [])) == 2\n            and {v.get('language') for v in qualification['verified_runtime_observations']} == {'en', 'he'},\n            'Actual full original Debug SDK prerequisite is incomplete')\n    return before, admitted, dict(os.environ)\n\n\ndef current_build_context(before, execution, descriptor):\n    require(before['head_sha'] == execution['source_sha'], 'Release/source closure mismatch')\n    context = dict(before)\n    context.update(status='RELEASE_COMPILER_CONTEXT_SOURCE_FACTS_UNCHANGED',\n                   run_id=execution['execution_id'], run_attempt='1',\n                   execution_identity=identity(execution, descriptor),\n                   original_source_observation_sha256=hashlib.sha256(\n                       (json.dumps(before, indent=2, sort_keys=True) + '\\n').encode()).hexdigest())\n    return context\n\n\ndef create_execution(root, control, evidence, work, platform_name, argv, source_sha):\n    from HostedSDK.runner_route import route_fields\n    require(platform.system() == 'Darwin' and platform.machine() == 'arm64' and sys.version_info >= (3, 12),\n            'Actual Apple silicon/Python 3.12+ required')\n    require(not evidence.exists() and not work.exists()\n            and evidence.is_relative_to(root / 'build') and work.is_relative_to(root / 'build')\n            and not evidence.is_relative_to(work) and not work.is_relative_to(evidence),\n            'Release evidence and work must be fresh disjoint owned directories')\n    context = json.loads(Path(os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT']).read_bytes())\n    value = {'schema': SCHEMA, 'repository': REPOSITORY, 'execution_id': os.environ['GITHUB_RUN_ID'],\n             'source_sha': source_sha, 'source_tree': git(root, 'rev-parse', 'HEAD^{tree}'), 'root': str(root),\n             'control_sha': control['sha'], 'control_tree': control['tree'], 'control_root': control['root'],\n             'control_files': control['files'], 'configuration': CONFIGURATION, 'platform': platform_name,\n             'github_job_id': context['job']['id'], 'github_job_name': context['job']['name'],\n             'architectures': ['arm64'], 'host': {'system': platform.system(), 'architecture': platform.machine(),\n                                                'hostname': platform.node()},\n             'evidence_root': str(evidence), 'work_root': str(work), 'controller_argv': argv,\n             'started_at': timestamp(), 'owner': 'ChatGPT/builtin-wave1', 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE',\n             **route_fields(context.get('runner_route'))}\n    validate_execution(value, root, control, platform_name)\n    evidence.mkdir(parents=True)\n    path = evidence / 'release-execution.json'\n    write(path, value)\n    return value, path\n"
+         }
+       ]
+     },
+diff --git a/Tools/OriginalEditor/HostedSDK/runner_route.py b/Tools/OriginalEditor/HostedSDK/runner_route.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..899f68b80801e9b8235ce6e6aa2a9b9c89cdf37c
+--- /dev/null
++++ b/Tools/OriginalEditor/HostedSDK/runner_route.py
+@@ -0,0 +1,249 @@
++"""Admit one reviewed SDK runner without changing native or binary acceptance.
++
++The pure descriptor/identity contract is shared with the downstream admission.
++Producer helpers read exact committed policy and actual GitHub environment/job
++facts. They never register a runner or fabricate hosted execution variables.
++"""
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++
++
++DESCRIPTOR_PATH = 'Tools/OriginalEditor/HostedSDK/dedicated-runner-route.json'
++DESCRIPTOR_SCHEMA = 'otzaria.original-sdk-dedicated-runner/1'
++ROUTE_SCHEMA = 'otzaria.original-sdk-runner-route/1'
++ROUTE = 'scaleway-mac-sdk-20261130'
++REPOSITORY = 'davidpovarsky/anytype-swift'
++WORKFLOW = '.github/workflows/otzaria-current-original-sdk.yml'
++BRANCH = 'codex/otzaria-wave1-sdk-shared-deps-20261129'
++ROLE_LABELS = {
++    'original-editor-framework': 'otzaria-original-sdk-debug-20261130',
++    'original-editor-release-iphoneos': 'otzaria-original-sdk-iphoneos-20261130',
++    'original-editor-release-iphonesimulator': 'otzaria-original-sdk-iphonesimulator-20261130',
++}
++COMMON_LABELS = {'self-hosted', 'macOS', 'ARM64', 'otzaria-original-sdk-20261130'}
++DESCRIPTOR_KEYS = {
++    'schema', 'route', 'repository', 'repository_id', 'workflow_path',
++    'head_branch', 'event', 'run_attempt', 'runner_environment', 'runner_os',
++    'runner_arch', 'developer_dir', 'xcode', 'sdk_version', 'group_policy',
++    'registrations',
++}
++ROUTE_KEYS = {
++    'schema', 'route', 'runner_environment', 'descriptor', 'job_name',
++    'runner_id', 'runner_name', 'runner_group_id', 'runner_group_name',
++    'labels', 'runner_os', 'runner_arch',
++}
++
++
++def require(value, message):
++    if not value:
++        raise RuntimeError(message)
++
++
++def positive(value):
++    return type(value) is int and value > 0
++
++
++def labels(value):
++    require(isinstance(value, list) and all(isinstance(label, str) for label in value)
++            and len(value) == len(set(value)), 'Missing or duplicated dedicated runner labels')
++    return set(value)
++
++
++def validate_runner_descriptor(reference, *, repository_id, source_inputs=None):
++    """Check the reviewed canonical descriptor and, when supplied, source binding."""
++    require(isinstance(reference, dict)
++            and set(reference) == {'path', 'bytes', 'sha256', 'value'}
++            and reference['path'] == DESCRIPTOR_PATH
++            and positive(reference['bytes']) and reference['bytes'] <= 64 * 1024
++            and isinstance(reference['sha256'], str)
++            and re.fullmatch(r'[a-f0-9]{64}', reference['sha256']),
++            'Malformed reviewed dedicated runner descriptor reference')
++    value = reference['value']
++    require(isinstance(value, dict) and set(value) == DESCRIPTOR_KEYS,
++            'Dedicated runner descriptor has missing or unknown fields')
++    require(positive(repository_id) and type(value['repository_id']) is int
++            and value['repository_id'] == repository_id
++            and value['schema'] == DESCRIPTOR_SCHEMA and value['route'] == ROUTE
++            and value['repository'] == REPOSITORY and value['workflow_path'] == WORKFLOW
++            and value['head_branch'] == BRANCH and value['event'] == 'push'
++            and type(value['run_attempt']) is int and value['run_attempt'] == 1
++            and value['runner_environment'] == 'self-hosted'
++            and value['runner_os'] == 'macOS' and value['runner_arch'] == 'ARM64'
++            and value['developer_dir'] == '/Applications/Xcode_27.app/Contents/Developer'
++            and value['xcode'] == 'Xcode 27.0\nBuild version 27A266a'
++            and value['sdk_version'] == '27.0'
++            and value['group_policy'] == 'observe_authenticated_job',
++            'Dedicated runner descriptor changes the reviewed repository, route or toolchain')
++    registrations = value['registrations']
++    require(isinstance(registrations, dict) and set(registrations) == set(ROLE_LABELS),
++            'Dedicated runner descriptor omits an original SDK job role')
++    ids, names = set(), set()
++    for role, registration in registrations.items():
++        require(isinstance(registration, dict)
++                and set(registration) == {'runner_id', 'runner_name', 'labels', 'ephemeral'}
++                and positive(registration['runner_id'])
++                and isinstance(registration['runner_name'], str)
++                and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}', registration['runner_name'])
++                and registration['ephemeral'] is True,
++                'Unfinalized dedicated runner registration: ' + role)
++        require(labels(registration['labels']) == COMMON_LABELS | {ROLE_LABELS[role]},
++                'Dedicated runner registration changes its exact role labels: ' + role)
++        ids.add(registration['runner_id'])
++        names.add(registration['runner_name'])
++    require(len(ids) == len(names) == len(ROLE_LABELS),
++            'Dedicated SDK roles reuse a runner registration')
++    encoded = (json.dumps(value, indent=2, sort_keys=True) + '\n').encode('utf-8')
++    require(len(encoded) == reference['bytes']
++            and hashlib.sha256(encoded).hexdigest() == reference['sha256'],
++            'Dedicated runner descriptor differs from its canonical reviewed bytes')
++    if source_inputs is not None:
++        require(isinstance(source_inputs, dict), 'Missing compiled source descriptor binding')
++        observed = source_inputs.get(DESCRIPTOR_PATH)
++        require(isinstance(observed, dict) and type(observed.get('bytes')) is int
++                and observed['bytes'] == reference['bytes']
++                and observed.get('sha256') == reference['sha256'],
++                'Compiled SDK source does not bind the reviewed runner descriptor')
++    return value
++
++
++def validate_runner_identity(route, job, *, job_name, repository_id,
++                             reviewed_descriptor=None, source_inputs=None):
++    """Return the exact validated route; absent route retains the old predicate.
++
++    The caller retains all existing source/run/attempt/job completion, step,
++    binary, native-donor and consumer checks. This function replaces only the
++    runner subpredicate. Group observations must be explicit authenticated job
++    fields; missing registration metadata never becomes an inferred null group.
++    """
++    require(isinstance(job, dict), 'Missing authenticated original SDK job')
++    if route is None:
++        require(reviewed_descriptor is None, 'Hosted route cannot borrow a dedicated descriptor')
++        require(positive(job.get('runner_id'))
++                and job.get('runner_group_name') == 'GitHub Actions'
++                and 'xcode-27' in job.get('labels', []),
++                'Original SDK job is not its completed hosted Apple execution')
++        return None
++    require(isinstance(route, dict) and set(route) == ROUTE_KEYS
++            and route['schema'] == ROUTE_SCHEMA and route['route'] == ROUTE
++            and route['runner_environment'] == 'self-hosted'
++            and route['runner_os'] == 'macOS' and route['runner_arch'] == 'ARM64'
++            and job_name in ROLE_LABELS and route['job_name'] == job_name
++            and job.get('name') == job_name,
++            'Unreviewed dedicated SDK runner route or role')
++    require(reviewed_descriptor is not None and route['descriptor'] == reviewed_descriptor,
++            'Producer runner policy differs from the independently committed descriptor')
++    descriptor = validate_runner_descriptor(reviewed_descriptor,
++        repository_id=repository_id, source_inputs=source_inputs)
++    registration = descriptor['registrations'][job_name]
++    require(positive(route['runner_id']) and positive(job.get('runner_id'))
++            and route['runner_id'] == job['runner_id'] == registration['runner_id']
++            and route['runner_name'] == job.get('runner_name') == registration['runner_name']
++            and labels(route['labels']) == labels(job.get('labels')) == labels(registration['labels']),
++            'Authenticated SDK job used a different dedicated runner registration')
++    require('runner_group_id' in job and 'runner_group_name' in job,
++            'Authenticated SDK job omits its actual runner group observations')
++    group_id, group_name = job['runner_group_id'], job['runner_group_name']
++    require((group_id is None or (type(group_id) is int and group_id >= 0))
++            and (group_name is None or (isinstance(group_name, str) and group_name
++                and len(group_name) <= 256 and not any(ord(char) < 32 for char in group_name)))
++            and type(route['runner_group_id']) is type(group_id)
++            and route['runner_group_id'] == group_id
++            and route['runner_group_name'] == group_name,
++            'Dedicated SDK route changed the authenticated runner group observation')
++    return route
++
++
++SELECTION_VARIABLE = 'OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE'
++
++
++def selected_route(environment=None):
++    environment = os.environ if environment is None else environment
++    selected = environment.get(SELECTION_VARIABLE, '')
++    require(selected in ('', ROUTE), 'Unknown original SDK runner route selection')
++    return selected or None
++
++
++def committed_descriptor(root, *, repository_id):
++    """Read only the reviewed descriptor at this actual checkout's HEAD."""
++    root = Path(root).resolve(strict=True)
++    path = root / DESCRIPTOR_PATH
++    require(path.is_file() and not path.is_symlink()
++            and not any(parent.is_symlink() for parent in path.parents if parent != root and root in parent.parents)
++            and 0 < path.stat().st_size <= 64 * 1024,
++            'Missing or aliased committed dedicated runner descriptor')
++    raw = path.read_bytes()
++    committed = subprocess.check_output(['git', '-C', str(root), 'show', 'HEAD:' + DESCRIPTOR_PATH])
++    require(raw == committed, 'Dedicated runner descriptor differs from committed source')
++    reference = {'path': DESCRIPTOR_PATH, 'bytes': len(raw),
++                 'sha256': hashlib.sha256(raw).hexdigest(), 'value': json.loads(raw)}
++    validate_runner_descriptor(reference, repository_id=repository_id)
++    return reference
++
++
++def validate_environment(root, environment=None, *, repository_id=None):
++    """Validate real runner variables; return no new fields for the old route."""
++    environment = os.environ if environment is None else environment
++    selected = selected_route(environment)
++    if selected is None:
++        require(environment.get('RUNNER_ENVIRONMENT') == 'github-hosted',
++                'Original SDK requires its actual hosted runner when no route is selected')
++        return None
++    require(environment.get('RUNNER_ENVIRONMENT') == 'self-hosted'
++            and environment.get('RUNNER_OS') == 'macOS'
++            and environment.get('RUNNER_ARCH') == 'ARM64'
++            and environment.get('GITHUB_ACTIONS') == 'true'
++            and environment.get('GITHUB_REPOSITORY') == REPOSITORY
++            and environment.get('DEVELOPER_DIR') == '/Applications/Xcode_27.app/Contents/Developer',
++            'Dedicated SDK route differs from the actual Apple runner environment')
++    raw_repository_id = environment.get('GITHUB_REPOSITORY_ID', '')
++    require(isinstance(raw_repository_id, str) and re.fullmatch(r'[1-9][0-9]*', raw_repository_id),
++            'Dedicated SDK route lacks the real GitHub repository ID')
++    actual_repository_id = int(raw_repository_id)
++    if repository_id is not None:
++        require(positive(repository_id) and actual_repository_id == repository_id,
++                'Dedicated SDK environment differs from the authenticated repository')
++    reference = committed_descriptor(root, repository_id=actual_repository_id)
++    names = {entry['runner_name'] for entry in reference['value']['registrations'].values()}
++    require(environment.get('RUNNER_NAME') in names,
++            'Actual dedicated runner name is not in the reviewed registrations')
++    return reference
++
++
++def observe_runner(root, job, *, job_name, repository_id, environment=None):
++    """Bind the current authenticated job to its real runner and committed role."""
++    environment = os.environ if environment is None else environment
++    reference = validate_environment(root, environment, repository_id=repository_id)
++    route = None
++    if reference is not None:
++        require(positive(repository_id) and isinstance(job, dict)
++                and all(key in job for key in ('runner_id', 'runner_name', 'runner_group_id',
++                                               'runner_group_name', 'labels'))
++                and job['runner_name'] == environment.get('RUNNER_NAME'),
++                'Authenticated SDK job does not describe this actual dedicated runner')
++        route = {'schema': ROUTE_SCHEMA, 'route': ROUTE, 'runner_environment': 'self-hosted',
++                 'descriptor': reference, 'job_name': job_name,
++                 **{key: job[key] for key in ('runner_id', 'runner_name', 'runner_group_id',
++                                             'runner_group_name', 'labels')},
++                 'runner_os': environment['RUNNER_OS'], 'runner_arch': environment['RUNNER_ARCH']}
++    return validate_runner_identity(route, job, job_name=job_name,
++        repository_id=repository_id, reviewed_descriptor=reference)
++
++
++def validate_recorded_route(root, record, job, *, job_name, source_inputs=None, environment=None):
++    """Verify current or completed-job evidence against the same committed route."""
++    environment = os.environ if environment is None else environment
++    reference = validate_environment(root, environment)
++    require(isinstance(record, dict) and (('runner_route' not in record) if reference is None
++            else isinstance(record.get('runner_route'), dict)),
++            'SDK evidence and the selected runner route differ')
++    return validate_runner_identity(record.get('runner_route'), job, job_name=job_name,
++        repository_id=reference['value']['repository_id'] if reference is not None else None,
++        reviewed_descriptor=reference, source_inputs=source_inputs)
++
++
++def route_fields(route):
++    return {'runner_route': route} if route is not None else {}
+diff --git a/Tools/OriginalEditor/HostedSDK/test_runner_route.py b/Tools/OriginalEditor/HostedSDK/test_runner_route.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d077b2e337faded47e3d8526cb8801d65feb55dc
+--- /dev/null
++++ b/Tools/OriginalEditor/HostedSDK/test_runner_route.py
+@@ -0,0 +1,330 @@
++#!/usr/bin/env python3
++"""Component controls for runner admission; no GitHub/native acceptance credit."""
++import copy
++import hashlib
++import importlib.util
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest import mock
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++import runner_route as route
++
++
++def encoded(value):
++    return (json.dumps(value, indent=2, sort_keys=True) + '\n').encode()
++
++
++def descriptor():
++    # Synthetic registrations exist only inside these temporary component cases.
++    return {
++        'schema': route.DESCRIPTOR_SCHEMA, 'route': route.ROUTE,
++        'repository': route.REPOSITORY, 'repository_id': 1289863025,
++        'workflow_path': route.WORKFLOW, 'head_branch': route.BRANCH,
++        'event': 'push', 'run_attempt': 1, 'runner_environment': 'self-hosted',
++        'runner_os': 'macOS', 'runner_arch': 'ARM64',
++        'developer_dir': '/Applications/Xcode_27.app/Contents/Developer',
++        'xcode': 'Xcode 27.0\nBuild version 27A266a', 'sdk_version': '27.0',
++        'group_policy': 'observe_authenticated_job',
++        'registrations': {role: {'runner_id': 1001 + number,
++            'runner_name': 'component-only-' + str(number),
++            'labels': sorted(route.COMMON_LABELS | {label}), 'ephemeral': True}
++            for number, (role, label) in enumerate(route.ROLE_LABELS.items())},
++    }
++
++
++class RunnerRouteControls(unittest.TestCase):
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory(prefix='sdk-route-component-')
++        self.addCleanup(self.temporary.cleanup)
++        self.root = Path(self.temporary.name).resolve()
++        self.value = descriptor()
++        self.path = self.root / route.DESCRIPTOR_PATH
++        self.path.parent.mkdir(parents=True)
++        self.path.write_bytes(encoded(self.value))
++        self.git('init', '-q')
++        self.git('config', 'user.name', 'SDK route component control')
++        self.git('config', 'user.email', 'component.invalid@example.invalid')
++        self.git('config', 'commit.gpgsign', 'false')
++        self.git('add', route.DESCRIPTOR_PATH)
++        self.git('commit', '-qm', 'Synthetic committed descriptor for isolated controls')
++        self.reference = route.committed_descriptor(self.root, repository_id=self.value['repository_id'])
++
++    def git(self, *args):
++        return subprocess.check_output(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf',
++            '-c', 'core.hooksPath=/dev/null', '-C', str(self.root), *args], stderr=subprocess.STDOUT)
++
++    def environment(self, role='original-editor-framework'):
++        return {route.SELECTION_VARIABLE: route.ROUTE,
++            'GITHUB_ACTIONS': 'true', 'GITHUB_REPOSITORY': route.REPOSITORY,
++            'GITHUB_REPOSITORY_ID': str(self.value['repository_id']),
++            'RUNNER_ENVIRONMENT': 'self-hosted', 'RUNNER_OS': 'macOS', 'RUNNER_ARCH': 'ARM64',
++            'RUNNER_NAME': self.value['registrations'][role]['runner_name'],
++            'DEVELOPER_DIR': self.value['developer_dir']}
++
++    def job(self, role='original-editor-framework'):
++        registration = self.value['registrations'][role]
++        return {'id': 2001, 'run_id': 3001, 'name': role, 'status': 'in_progress',
++            'runner_id': registration['runner_id'], 'runner_name': registration['runner_name'],
++            'labels': registration['labels'], 'runner_group_id': 0, 'runner_group_name': None}
++
++    def observe(self, *, role='original-editor-framework', job=None, environment=None, repository_id=1289863025):
++        return route.observe_runner(self.root, self.job(role) if job is None else job,
++            job_name=role, repository_id=repository_id,
++            environment=self.environment(role) if environment is None else environment)
++
++    def test_unset_and_empty_keep_original_hosted_predicate_and_shape(self):
++        original = {'runner_id': 4242, 'runner_group_name': 'GitHub Actions', 'labels': ['xcode-27']}
++        for environment in ({'RUNNER_ENVIRONMENT': 'github-hosted'},
++                            {'RUNNER_ENVIRONMENT': 'github-hosted', route.SELECTION_VARIABLE: ''}):
++            with self.subTest(environment=environment):
++                self.assertIsNone(route.observe_runner(self.root, original,
++                    job_name='original-editor-framework', repository_id=None, environment=environment))
++                self.assertEqual(route.route_fields(None), {})
++                self.assertIsNone(route.validate_recorded_route(self.root, {}, original,
++                    job_name='original-editor-framework', environment=environment))
++
++    def test_absent_route_rejects_self_hosted_and_arbitrary_hosted_identity(self):
++        with self.assertRaisesRegex(RuntimeError, 'actual hosted runner'):
++            route.validate_environment(self.root, {'RUNNER_ENVIRONMENT': 'self-hosted'})
++        original = {'runner_id': 4242, 'runner_group_name': 'GitHub Actions', 'labels': ['xcode-27']}
++        for key, value in [('runner_id', 0), ('runner_id', True),
++                           ('runner_group_name', 'Default'), ('labels', ['self-hosted', 'xcode-27-xlarge'])]:
++            changed = {**original, key: value}
++            with self.subTest(key=key, value=value), self.assertRaisesRegex(RuntimeError, 'hosted Apple execution'):
++                route.validate_runner_identity(None, changed, job_name='original-editor-framework', repository_id=None)
++
++    def test_unknown_selection_fails_closed(self):
++        for value in ('xcode-27', 'self-hosted', route.ROUTE + ' ', None, True):
++            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, 'Unknown original SDK'):
++                route.selected_route({route.SELECTION_VARIABLE: value})
++
++    def test_all_three_roles_bind_exact_committed_policy_and_real_job_fields(self):
++        for role in route.ROLE_LABELS:
++            with self.subTest(role=role):
++                observed = self.observe(role=role)
++                self.assertEqual(observed['descriptor'], self.reference)
++                self.assertEqual(observed['job_name'], role)
++                self.assertEqual(observed['runner_id'], self.job(role)['runner_id'])
++                self.assertEqual(observed['runner_group_id'], 0)
++                self.assertIsNone(observed['runner_group_name'])
++                self.assertEqual(route.route_fields(observed), {'runner_route': observed})
++
++    def test_selected_route_requires_actual_runner_environment(self):
++        for key, value in [('RUNNER_ENVIRONMENT', 'github-hosted'), ('RUNNER_OS', 'Linux'),
++                           ('RUNNER_ARCH', 'X64'), ('GITHUB_ACTIONS', 'false'),
++                           ('GITHUB_REPOSITORY', 'other/repository'),
++                           ('DEVELOPER_DIR', '/Applications/Xcode.app/Contents/Developer')]:
++            environment = {**self.environment(), key: value}
++            with self.subTest(key=key), self.assertRaisesRegex(RuntimeError, 'actual Apple runner environment'):
++                self.observe(environment=environment)
++
++    def test_actual_repository_id_must_match_authenticated_run_and_descriptor(self):
++        with self.assertRaisesRegex(RuntimeError, 'authenticated repository'):
++            self.observe(repository_id=123)
++        for value in ('0', '-1', '1289863025 ', '', 'True'):
++            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, 'real GitHub repository ID'):
++                self.observe(environment={**self.environment(), 'GITHUB_REPOSITORY_ID': value})
++        with self.assertRaisesRegex(RuntimeError, 'authenticated repository'):
++            self.observe(repository_id=True)
++        with self.assertRaisesRegex(RuntimeError, 'does not describe this actual'):
++            self.observe(repository_id=None)
++
++    def test_actual_runner_name_and_role_cannot_be_borrowed(self):
++        with self.assertRaisesRegex(RuntimeError, 'reviewed registrations'):
++            self.observe(environment={**self.environment(), 'RUNNER_NAME': 'unregistered'})
++        other = 'original-editor-release-iphoneos'
++        with self.assertRaisesRegex(RuntimeError, 'does not describe this actual'):
++            self.observe(environment=self.environment(other))
++        with self.assertRaisesRegex(RuntimeError, 'registration'):
++            self.observe(job={**self.job(), 'runner_id': self.job(other)['runner_id']})
++        with self.assertRaisesRegex(RuntimeError, 'route or role'):
++            self.observe(job={**self.job(), 'name': other})
++
++    def test_labels_must_be_exact_not_a_broad_self_hosted_match(self):
++        for labels in ([*self.job()['labels'], 'legacy-queue-label'], self.job()['labels'][:-1],
++                       [*self.job()['labels'], self.job()['labels'][0]]):
++            with self.subTest(labels=labels), self.assertRaises(RuntimeError):
++                self.observe(job={**self.job(), 'labels': labels})
++
++    def test_group_omission_is_not_an_authenticated_null(self):
++        for key in ('runner_group_id', 'runner_group_name'):
++            job = self.job()
++            del job[key]
++            with self.subTest(key=key), self.assertRaisesRegex(RuntimeError, 'does not describe this actual'):
++                self.observe(job=job)
++        for key, value in [('runner_group_id', True), ('runner_group_id', -1),
++                           ('runner_group_name', ''), ('runner_group_name', 'name\n')]:
++            with self.subTest(key=key, value=value), self.assertRaisesRegex(RuntimeError, 'group observation'):
++                self.observe(job={**self.job(), key: value})
++        observed = self.observe(job={**self.job(), 'runner_group_id': None, 'runner_group_name': None})
++        self.assertIsNone(observed['runner_group_id'])
++
++    def test_uncommitted_even_canonical_registration_edit_is_refused(self):
++        changed = copy.deepcopy(self.value)
++        changed['registrations']['original-editor-framework']['runner_id'] += 100
++        self.path.write_bytes(encoded(changed))
++        with self.assertRaisesRegex(RuntimeError, 'differs from committed source'):
++            self.observe()
++
++    def test_missing_descriptor_is_not_a_placeholder_registration(self):
++        self.path.unlink()
++        with self.assertRaisesRegex(RuntimeError, 'Missing or aliased committed'):
++            self.observe()
++
++    def test_committed_noncanonical_json_is_refused(self):
++        self.path.write_bytes(json.dumps(self.value).encode())
++        self.git('add', route.DESCRIPTOR_PATH)
++        self.git('commit', '-qm', 'Noncanonical negative control')
++        with self.assertRaisesRegex(RuntimeError, 'canonical reviewed bytes'):
++            self.observe()
++
++    def test_registered_roles_must_be_unique_and_ephemeral(self):
++        for mutation in ('duplicate_id', 'duplicate_name', 'not_ephemeral', 'role_missing'):
++            changed = copy.deepcopy(self.value)
++            first, second = list(changed['registrations'])[:2]
++            if mutation.startswith('duplicate'):
++                field = 'runner_id' if mutation == 'duplicate_id' else 'runner_name'
++                changed['registrations'][second][field] = changed['registrations'][first][field]
++            elif mutation == 'not_ephemeral':
++                changed['registrations'][first]['ephemeral'] = False
++            else:
++                del changed['registrations'][first]
++            raw = encoded(changed)
++            reference = {'path': route.DESCRIPTOR_PATH, 'bytes': len(raw),
++                         'sha256': hashlib.sha256(raw).hexdigest(), 'value': changed}
++            with self.subTest(mutation=mutation), self.assertRaises(RuntimeError):
++                route.validate_runner_descriptor(reference, repository_id=self.value['repository_id'])
++
++    def test_release_reuses_same_descriptor_with_distinct_completed_debug_role(self):
++        debug = self.observe()
++        completed = {**self.job(), 'status': 'completed', 'conclusion': 'success'}
++        record = {'runner_route': debug}
++        source = {route.DESCRIPTOR_PATH: {key: self.reference[key] for key in ('bytes', 'sha256')}}
++        for release_role in ('original-editor-release-iphoneos', 'original-editor-release-iphonesimulator'):
++            with self.subTest(role=release_role):
++                self.assertEqual(route.validate_recorded_route(self.root, record, completed,
++                    job_name='original-editor-framework', source_inputs=source,
++                    environment=self.environment(release_role)), debug)
++
++    def test_cross_route_and_null_route_records_cannot_be_promoted(self):
++        debug = self.observe()
++        for record in ({}, {'runner_route': None}):
++            with self.subTest(record=record), self.assertRaisesRegex(RuntimeError, 'selected runner route differ'):
++                route.validate_recorded_route(self.root, record, self.job(),
++                    job_name='original-editor-framework', environment=self.environment())
++        with self.assertRaisesRegex(RuntimeError, 'selected runner route differ'):
++            route.validate_recorded_route(self.root, {'runner_route': debug}, self.job(),
++                job_name='original-editor-framework', environment={'RUNNER_ENVIRONMENT': 'github-hosted'})
++
++    def test_record_cannot_change_descriptor_or_group_after_authenticated_observation(self):
++        original = self.observe()
++        for mutation in ('descriptor', 'group'):
++            changed = copy.deepcopy(original)
++            if mutation == 'descriptor':
++                changed['descriptor']['value']['registrations']['original-editor-framework']['runner_id'] = 9999
++            else:
++                changed['runner_group_id'] = None
++            with self.subTest(mutation=mutation), self.assertRaises(RuntimeError):
++                route.validate_recorded_route(self.root, {'runner_route': changed}, self.job(),
++                    job_name='original-editor-framework', environment=self.environment())
++
++    def test_compiled_source_must_bind_exact_descriptor_bytes(self):
++        observed = self.observe()
++        correct = {key: self.reference[key] for key in ('bytes', 'sha256')}
++        for source in ({}, {route.DESCRIPTOR_PATH: {**correct, 'bytes': correct['bytes'] + 1}},
++                       {route.DESCRIPTOR_PATH: {**correct, 'sha256': '0' * 64}}):
++            with self.subTest(source=source), self.assertRaisesRegex(RuntimeError, 'Compiled SDK source'):
++                route.validate_recorded_route(self.root, {'runner_route': observed}, self.job(),
++                    job_name='original-editor-framework', source_inputs=source, environment=self.environment())
++
++    def release_contract(self):
++        path = Path(__file__).resolve().parents[1] / 'HostedRelease/release_contract.py'
++        spec = importlib.util.spec_from_file_location('sdk_route_component_release_contract', path)
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++        return module
++
++    def release_context(self, platform_name, *, hosted=False):
++        role = 'original-editor-release-' + platform_name
++        job = self.job(role)
++        environment = self.environment(role)
++        if hosted:
++            job.update(runner_id=4242, runner_name='component-hosted', runner_group_id=2,
++                       runner_group_name='GitHub Actions', labels=['xcode-27'])
++            environment = {'RUNNER_ENVIRONMENT': 'github-hosted'}
++        observed = route.observe_runner(self.root, job, job_name=role,
++            repository_id=self.value['repository_id'], environment=environment)
++        source = self.git('rev-parse', 'HEAD').decode().strip()
++        tree = self.git('rev-parse', 'HEAD^{tree}').decode().strip()
++        control = {'sha': source, 'tree': tree, 'root': str(self.root), 'files': {}}
++        context = {'source_sha': source, 'run_id': job['run_id'], 'platform': platform_name,
++                   'workflow_path': route.WORKFLOW, 'job': job, **route.route_fields(observed)}
++        path = self.root / 'build/component-controller' / (platform_name + '-job.json')
++        path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_bytes(encoded(context))
++        environment.update(GITHUB_SHA=source, GITHUB_RUN_ID=str(job['run_id']), GITHUB_RUN_ATTEMPT='1',
++            GITHUB_REPOSITORY=route.REPOSITORY, GITHUB_REF='refs/heads/' + route.BRANCH,
++            GITHUB_WORKFLOW_REF=route.REPOSITORY + '/' + route.WORKFLOW + '@refs/heads/' + route.BRANCH,
++            GITHUB_JOB='original-editor-release', OTZARIA_HOSTED_RELEASE_JOB_CONTEXT=str(path),
++            OTZARIA_HOSTED_RELEASE_JOB_CONTEXT_SHA256=hashlib.sha256(path.read_bytes()).hexdigest())
++        for name in ('PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'PATHEXT', 'TEMP', 'TMP'):
++            if name in os.environ:
++                environment[name] = os.environ[name]
++        return control, context, environment
++
++    def test_actual_release_descriptor_code_exports_each_validated_role(self):
++        contract = self.release_contract()
++        for platform_name in ('iphoneos', 'iphonesimulator'):
++            control, context, environment = self.release_context(platform_name)
++            with self.subTest(platform=platform_name), mock.patch.dict(os.environ, environment, clear=True), \
++                    mock.patch.object(contract.platform, 'system', return_value='Darwin'), \
++                    mock.patch.object(contract.platform, 'machine', return_value='arm64'), \
++                    mock.patch.object(contract.sys, 'version_info', (3, 12, 0)):
++                value, path = contract.create_execution(self.root, control,
++                    self.root / ('build/' + platform_name + '-evidence'),
++                    self.root / ('build/' + platform_name + '-work'), platform_name,
++                    ['component-only-not-a-native-invocation'], control['sha'])
++                self.assertEqual(value['runner_route'], context['runner_route'])
++                self.assertEqual(json.loads(path.read_bytes()), value)
++                contract.validate_execution(value, self.root, control, platform_name)
++                self.assertEqual(contract.identity(value, path)['hosted_execution']['runner_route'],
++                                 context['runner_route'])
++
++    def test_release_descriptor_code_refuses_dropped_or_foreign_runner_route(self):
++        contract = self.release_contract()
++        control, context, environment = self.release_context('iphoneos')
++        with mock.patch.dict(os.environ, environment, clear=True), \
++                mock.patch.object(contract.platform, 'system', return_value='Darwin'), \
++                mock.patch.object(contract.platform, 'machine', return_value='arm64'), \
++                mock.patch.object(contract.sys, 'version_info', (3, 12, 0)):
++            value, _ = contract.create_execution(self.root, control, self.root / 'build/evidence',
++                self.root / 'build/work', 'iphoneos', ['component-only'], control['sha'])
++            missing = {key: item for key, item in value.items() if key != 'runner_route'}
++            with self.assertRaisesRegex(RuntimeError, 'selected runner route differ'):
++                contract.validate_execution(missing, self.root, control, 'iphoneos')
++            foreign = copy.deepcopy(value)
++            foreign['runner_route']['job_name'] = 'original-editor-framework'
++            with self.assertRaisesRegex(RuntimeError, 'route or role'):
++                contract.validate_execution(foreign, self.root, control, 'iphoneos')
++
++    def test_original_hosted_release_descriptor_keeps_absent_route(self):
++        contract = self.release_contract()
++        control, _, environment = self.release_context('iphoneos', hosted=True)
++        with mock.patch.dict(os.environ, environment, clear=True), \
++                mock.patch.object(contract.platform, 'system', return_value='Darwin'), \
++                mock.patch.object(contract.platform, 'machine', return_value='arm64'), \
++                mock.patch.object(contract.sys, 'version_info', (3, 12, 0)):
++            value, path = contract.create_execution(self.root, control, self.root / 'build/evidence',
++                self.root / 'build/work', 'iphoneos', ['component-only'], control['sha'])
++            self.assertNotIn('runner_route', value)
++            self.assertNotIn('runner_route', json.loads(path.read_bytes()))
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)
+diff --git a/Tools/OriginalEditor/hosted_framework_profile.py b/Tools/OriginalEditor/hosted_framework_profile.py
+index d79c2399af3f1fc6d7c776c35ffd90880d2e3f8f..bd015b9ddb428635b68ff77808f0bd6cba145fee 100644
+--- a/Tools/OriginalEditor/hosted_framework_profile.py
++++ b/Tools/OriginalEditor/hosted_framework_profile.py
+@@ -9,6 +9,7 @@ import subprocess
+ from pbx_source import loads, object_text, require
+ from generated_import_source import verify_generated_source
+ from local_execution import current_identity
++from HostedSDK.runner_route import validate_environment
+ 
+ BRANCH = 'codex/otzaria-original-editor-complete-framework-20261123'
+ HOSTED_BRANCH = 'codex/otzaria-wave1-sdk-shared-deps-20261129'
+@@ -268,12 +269,12 @@ def source_observation(root, environment=None):
+             and environment.get('GITHUB_EVENT_NAME') == 'push'
+             and environment.get('GITHUB_REF') == 'refs/heads/' + HOSTED_BRANCH
+             and environment.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + HOSTED_WORKFLOW + '@refs/heads/' + HOSTED_BRANCH
+-            and environment.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+             and environment.get('GITHUB_SHA') == head
+             and re.fullmatch(r'[0-9a-f]{40}', head)
+             and re.fullmatch(r'[1-9][0-9]*', environment.get('GITHUB_RUN_ID', ''))
+             and re.fullmatch(r'[1-9][0-9]*', environment.get('GITHUB_RUN_ATTEMPT', '')),
+                 'Framework qualification requires the exact reviewed owned push/ref/run/head')
++        validate_environment(root, environment)
+         require(git(root, 'branch', '--show-current') == HOSTED_BRANCH, 'Wrong actual hosted framework checkout branch')
+     require(not git(root, 'diff', '--name-only', 'HEAD'), 'Tracked framework source changed')
+     require(not git(root, 'status', '--porcelain', '--untracked-files=all', '--',
+diff --git a/Tools/OriginalEditor/hosted_release_job.py b/Tools/OriginalEditor/hosted_release_job.py
+index e475f57b1b0e49f1c577895d398b9afa8e5e8730..2a70707556ba95385c6ff2d81a20934d5407fc60 100644
+--- a/Tools/OriginalEditor/hosted_release_job.py
++++ b/Tools/OriginalEditor/hosted_release_job.py
+@@ -18,6 +18,7 @@ from hosted_private_transport import (REPOSITORY, api, archive_current,
+ from hosted_framework_profile import HOSTED_BRANCH, HOSTED_WORKFLOW, git
+ from hosted_native_sdk_input import NATIVE_SOURCE, NATIVE_RUN
+ from hosted_sdk_job import admit, prepare_native, prepare_hanlin, retained_files, run
++from HostedSDK.runner_route import route_fields, validate_recorded_route
+ 
+ DEBUG_PASS = 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'
+ DEVICE_PASS = 'ACTUAL_ORIGINAL_RELEASE_DEVICE_BUILD_LINK_API_PLATFORM_PASS'
+@@ -51,10 +52,9 @@ def debug_producer(root, control, packet_id, packet_sha256):
+     matches = [row for row in jobs if row['name'] == packet['job_name']]
+     require(len(matches) == 1 and matches[0]['id'] == packet['job']['id']
+             and matches[0]['run_id'] == packet['run_id'] and matches[0]['status'] == 'completed'
+-            and matches[0]['conclusion'] == 'success' and matches[0]['completed_at']
+-            and matches[0]['runner_id'] > 0 and matches[0]['runner_group_name'] == 'GitHub Actions'
+-            and 'xcode-27' in matches[0]['labels'],
++            and matches[0]['conclusion'] == 'success' and matches[0]['completed_at'],
+             'Release may start only after the real Debug SDK job completed successfully')
++    runner_route = validate_recorded_route(root, packet, matches[0], job_name=packet['job_name'])
+     write(control / 'DEBUG_COMPLETED_JOB.json', matches[0])
+     # Verify private retention exists independently of qualification parsing.
+     raw_path = download(packet['raw_output_retention'], control / 'DEBUG_RAW_RETENTION.json')
+@@ -74,12 +74,15 @@ def debug_producer(root, control, packet_id, packet_sha256):
+         paths[role] = download(packet['inputs'][role], control / ('debug-' + role + '.json'))
+     require(paths['source_before'].read_bytes() == paths['source_after'].read_bytes(),
+             'Actual qualified Debug source changed during acceptance')
++    validate_recorded_route(root, packet, matches[0], job_name=packet['job_name'],
++        source_inputs=json.loads(paths['source_before'].read_bytes()).get('source_inputs', {}))
+     context = {'schema': 'otzaria.actual-hosted-debug-sdk-producer/1',
+         'source_sha': packet['source_sha'], 'run_id': packet['run_id'], 'run_attempt': 1,
+         'job': matches[0], 'packet_status': packet['status'], 'packet_asset': expected,
+         'source_before_sha256': sha(paths['source_before']),
+         'qualification_sha256': sha(paths['qualification']),
+-        'raw_retention_sha256': sha(raw_path), 'native_tests_replayed': 0}
++        'raw_retention_sha256': sha(raw_path), 'native_tests_replayed': 0,
++        **route_fields(runner_route)}
+     path = control / 'DEBUG_PRODUCER_CONTEXT.json'
+     write(path, context)
+     return path, paths
+@@ -136,11 +139,12 @@ def main():
+         'release_simulator_accepted': False, 'editor_ui_accepted': False}
+     macro = control / 'macro-trust'
+     try:
+-        job = admit(root, control, job_id='original-editor-release', job_name=job_name)
++        job, runner_route = admit(root, control, job_id='original-editor-release', job_name=job_name)
++        result.update(route_fields(runner_route))
+         context = control / 'ACTUAL_RELEASE_JOB_CONTEXT.json'
+         write(context, {'source_sha': os.environ['GITHUB_SHA'],
+             'run_id': int(os.environ['GITHUB_RUN_ID']), 'platform': platform_name,
+-            'workflow_path': HOSTED_WORKFLOW, 'job': job})
++            'workflow_path': HOSTED_WORKFLOW, 'job': job, **route_fields(runner_route)})
+         os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT'] = str(context)
+         os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT_SHA256'] = sha(context)
+         debug, paths = debug_producer(root, control, os.environ.get('OTZARIA_DEBUG_PACKET_ASSET_ID'),
+@@ -243,7 +247,8 @@ def main():
+                 'native_source_sha': NATIVE_SOURCE, 'native_run_id': NATIVE_RUN,
+                 'full_sdk_accepted': result['full_sdk_accepted'],
+                 'release_device_accepted': result['release_device_accepted'],
+-                'release_simulator_accepted': result['release_simulator_accepted'], 'editor_ui_accepted': False}
++                'release_simulator_accepted': result['release_simulator_accepted'], 'editor_ui_accepted': False,
++                **route_fields(result.get('runner_route'))}
+             write(control / 'PACKET.json', packet)
+             result['private_packet_asset'] = upload(control / 'PACKET.json', prefix + '-PACKET.json')
+         except BaseException as error:
+diff --git a/Tools/OriginalEditor/hosted_sdk_job.py b/Tools/OriginalEditor/hosted_sdk_job.py
+index 2d71d47c895c01023a69c0c00fd86779de4b5db6..d29b923e4867265fa1b7cb0a25e601f26cc98d52 100644
+--- a/Tools/OriginalEditor/hosted_sdk_job.py
++++ b/Tools/OriginalEditor/hosted_sdk_job.py
+@@ -17,6 +17,7 @@ from hosted_private_transport import (REPOSITORY, api, archive_current, asset_pr
+     download, private_release, require, restore_native, sha, upload, write)
+ from hosted_framework_profile import HOSTED_BRANCH, HOSTED_WORKFLOW, git
+ from hosted_native_sdk_input import NATIVE_SOURCE, NATIVE_TREE, NATIVE_RUN
++from HostedSDK.runner_route import observe_runner, route_fields, validate_environment
+ 
+ BASE = 'c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a'
+ HEART = 'b18e6733605deb4086ee95aa4cf755404746cf51'
+@@ -101,11 +102,11 @@ def admit(root, control, *, job_id='original-editor-framework', job_name='origin
+             and os.environ.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + HOSTED_WORKFLOW + '@refs/heads/' + HOSTED_BRANCH
+             and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
+             and os.environ.get('GITHUB_JOB') == job_id
+-            and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+             and os.environ.get('GITHUB_SHA') == git(root, 'rev-parse', 'HEAD')
+             and git(root, 'branch', '--show-current') == HOSTED_BRANCH
+             and platform.system() == 'Darwin' and platform.machine() == 'arm64'
+             and not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Actual isolated hosted SDK execution required')
++    validate_environment(root)
+     value = api('repos/' + REPOSITORY + '/actions/runs/' + os.environ['GITHUB_RUN_ID'])
+     require(value['head_sha'] == os.environ['GITHUB_SHA'] and value['head_branch'] == HOSTED_BRANCH
+             and value['path'] == HOSTED_WORKFLOW and value['event'] == 'push' and value['run_attempt'] == 1,
+@@ -113,9 +114,10 @@ def admit(root, control, *, job_id='original-editor-framework', job_name='origin
+     jobs = api('repos/' + REPOSITORY + '/actions/runs/' + os.environ['GITHUB_RUN_ID'] + '/jobs')['jobs']
+     selected = [job for job in jobs if job['name'] == job_name]
+     require(len(selected) == 1 and selected[0]['run_id'] == int(os.environ['GITHUB_RUN_ID'])
+-            and selected[0]['status'] == 'in_progress' and selected[0]['runner_id'] > 0
+-            and selected[0]['runner_group_name'] == 'GitHub Actions' and 'xcode-27' in selected[0]['labels'],
++            and selected[0]['status'] == 'in_progress',
+             'Current SDK job must use the actual existing hosted Apple runner')
++    runner_route = observe_runner(root, selected[0], job_name=job_name,
++        repository_id=value.get('repository', {}).get('id'))
+     write(control / 'GITHUB_RUN.json', value)
+     write(control / 'GITHUB_JOB.json', selected[0])
+     free = shutil.disk_usage(root).free
+@@ -132,7 +134,7 @@ def admit(root, control, *, job_id='original-editor-framework', job_name='origin
+     run(['git', '-C', str(root), 'worktree', 'add', '--detach', str(baseline), BASE],
+         root, control, 'original-source-baseline', 180)
+     os.environ['OTZARIA_REVIEWED_SDK_BASELINE'] = str(baseline)
+-    return selected[0]
++    return selected[0], runner_route
+ 
+ 
+ def prepare_native(root, control):
+@@ -255,7 +257,8 @@ def main():
+         'full_sdk_accepted': False, 'release_device_accepted': False, 'editor_ui_accepted': False}
+     macro = evidence / 'macro-trust'
+     try:
+-        admit(root, control)
++        job, runner_route = admit(root, control)
++        result.update(route_fields(runner_route))
+         run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/test_private_transport.py'),
+              '--evidence', str(control / 'PRIVATE_TRANSPORT_GUARD_FIXTURES.json')],
+             root, control, 'private-transport-guard-fixtures', 120)
+@@ -364,7 +367,8 @@ def main():
+                 'raw_output_retention': result.get('private_retention_asset'),
+                 'native_source_sha': NATIVE_SOURCE, 'native_run_id': NATIVE_RUN,
+                 'full_sdk_accepted': result['full_sdk_accepted'],
+-                'release_device_accepted': False, 'editor_ui_accepted': False}
++                'release_device_accepted': False, 'editor_ui_accepted': False,
++                **route_fields(result.get('runner_route'))}
+             write(control / 'PACKET.json', packet)
+             result['private_packet_asset'] = upload(control / 'PACKET.json', prefix + '-PACKET.json')
+         except BaseException as error:

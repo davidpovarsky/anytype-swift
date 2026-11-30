@@ -1,0 +1,92 @@
+{
+  "source": "6819405fba4f184fd8f42637901b5eace34aa549",
+  "rows": {
+    "debug_admission": {
+      "path": "Tools/OriginalEditor/hosted_sdk_job.py",
+      "source_sha256": "5262b23060a24884dfaf95baf6c6c6d6290d7002017ea7b6d483a50806b97ce3",
+      "function": "admit",
+      "actual_call": "observe_runner",
+      "lines": [
+        119
+      ],
+      "scope": "SOURCE_CALLSITE_OBSERVATION_NOT_GITHUB_EXECUTION"
+    },
+    "debug_result_packet_final": {
+      "path": "Tools/OriginalEditor/hosted_sdk_job.py",
+      "source_sha256": "5262b23060a24884dfaf95baf6c6c6d6290d7002017ea7b6d483a50806b97ce3",
+      "function": "main",
+      "actual_call": "route_fields",
+      "lines": [
+        261,
+        371
+      ],
+      "scope": "SOURCE_CALLSITE_OBSERVATION_NOT_GITHUB_EXECUTION"
+    },
+    "completed_debug_context": {
+      "path": "Tools/OriginalEditor/hosted_release_job.py",
+      "source_sha256": "ab33dde671d68dfca0a96746b1df8e2080debdd0577114ff38ce137d22752ab7",
+      "function": "debug_producer",
+      "actual_call": "validate_recorded_route",
+      "lines": [
+        57,
+        77
+      ],
+      "scope": "SOURCE_CALLSITE_OBSERVATION_NOT_GITHUB_EXECUTION"
+    },
+    "release_context_packet_final": {
+      "path": "Tools/OriginalEditor/hosted_release_job.py",
+      "source_sha256": "ab33dde671d68dfca0a96746b1df8e2080debdd0577114ff38ce137d22752ab7",
+      "function": "main",
+      "actual_call": "route_fields",
+      "lines": [
+        143,
+        147,
+        251
+      ],
+      "scope": "SOURCE_CALLSITE_OBSERVATION_NOT_GITHUB_EXECUTION"
+    },
+    "release_execution_validation": {
+      "path": "Tools/OriginalEditor/HostedRelease/release_contract.py",
+      "source_sha256": "da1c18cf1162023c902d6fce2ccd8b8a2e08cf292d8fde26a1c09b048653f78c",
+      "function": "validate_execution",
+      "actual_call": "validate_recorded_route",
+      "lines": [
+        119
+      ],
+      "scope": "SOURCE_CALLSITE_OBSERVATION_NOT_GITHUB_EXECUTION"
+    },
+    "release_execution_export": {
+      "path": "Tools/OriginalEditor/HostedRelease/release_contract.py",
+      "source_sha256": "da1c18cf1162023c902d6fce2ccd8b8a2e08cf292d8fde26a1c09b048653f78c",
+      "function": "create_execution",
+      "actual_call": "route_fields",
+      "lines": [
+        201
+      ],
+      "scope": "SOURCE_CALLSITE_OBSERVATION_NOT_GITHUB_EXECUTION"
+    },
+    "debug_source_binding": {
+      "path": "Tools/OriginalEditor/HostedRelease/release_contract.py",
+      "source_sha256": "da1c18cf1162023c902d6fce2ccd8b8a2e08cf292d8fde26a1c09b048653f78c",
+      "function": "admit_original_owner",
+      "actual_call": "validate_recorded_route",
+      "lines": [
+        153
+      ],
+      "scope": "SOURCE_CALLSITE_OBSERVATION_NOT_GITHUB_EXECUTION"
+    },
+    "production_input_export": {
+      "path": "Tools/OriginalEditor/HostedRelease/run_release.py",
+      "source_sha256": "6f249fe474f832c19b2ef81c31fd46ca93ea96e1a3526d37c2cb33c5c5c60888",
+      "function": "package",
+      "actual_call": "route_fields",
+      "lines": [
+        425
+      ],
+      "scope": "SOURCE_CALLSITE_OBSERVATION_NOT_GITHUB_EXECUTION"
+    }
+  },
+  "actual_release_execution_functions_component_tested": true,
+  "actual_github_execution": false,
+  "native_acceptance": false
+}

@@ -1,0 +1,90 @@
+{
+  "actual_route_expressions": {
+    "original-editor-framework": {
+      "route_environment": "${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE || '' }}",
+      "runs_on": "${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && fromJSON('[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-original-sdk-20261130\",\"otzaria-original-sdk-debug-20261130\"]') || 'xcode-27' }}"
+    },
+    "original-editor-release": {
+      "route_environment": "${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE || '' }}",
+      "runs_on": "${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && fromJSON(format('[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-original-sdk-20261130\",\"otzaria-original-sdk-{0}-20261130\"]', matrix.platform)) || 'xcode-27' }}"
+    }
+  },
+  "adapter_count": 20,
+  "app_pure_function_ast_identical": [
+    "require",
+    "positive",
+    "labels",
+    "validate_runner_descriptor",
+    "validate_runner_identity"
+  ],
+  "base": "3684104376b2e7fdba559705afbede558f5059ed",
+  "changed_adapter_entries": [
+    "Tools/OriginalEditor/hosted_framework_profile.py",
+    "Tools/OriginalEditor/HostedRelease/run_release.py",
+    "Tools/OriginalEditor/HostedRelease/release_contract.py"
+  ],
+  "code_hashes": {
+    ".github/workflows/otzaria-current-original-sdk.yml": "22ac848a656bdaf76f7216324bce727c5827cfcc0ae608342fa6249de2d69890",
+    "Tools/OriginalEditor/HostedRelease/release_contract.py": "da1c18cf1162023c902d6fce2ccd8b8a2e08cf292d8fde26a1c09b048653f78c",
+    "Tools/OriginalEditor/HostedRelease/run_release.py": "6f249fe474f832c19b2ef81c31fd46ca93ea96e1a3526d37c2cb33c5c5c60888",
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json": "ffba40e85efc6b60c44271511896658c6039dfb7f3beb05a91461d3bcf09dbd4",
+    "Tools/OriginalEditor/HostedSDK/runner_route.py": "7c73af38e3f343e0853b22b8f70e3e5420fc2ead04998eb019a71796f051736c",
+    "Tools/OriginalEditor/HostedSDK/test_runner_route.py": "b25e6bccbc64d196cbadd4e74067a5247cbb050c9bec0909eabed3c08e0e2353",
+    "Tools/OriginalEditor/hosted_framework_profile.py": "ff6f2a11a1466092cf68d859b96d61f7bcc1b6bb98f7f8b2259e4635bd130a18",
+    "Tools/OriginalEditor/hosted_release_job.py": "ab33dde671d68dfca0a96746b1df8e2080debdd0577114ff38ce137d22752ab7",
+    "Tools/OriginalEditor/hosted_sdk_job.py": "5262b23060a24884dfaf95baf6c6c6d6290d7002017ea7b6d483a50806b97ce3"
+  },
+  "control_exit": 0,
+  "descriptor_created": false,
+  "github_execution": false,
+  "native_acceptance": false,
+  "sdk_acceptance": false,
+  "source_observation_return_ast_identical": true,
+  "status": "PASS_SOURCE_REVIEW_AND_COMPONENT_CONTROLS_ONLY",
+  "tests": 20,
+  "unchanged_function_ast": {
+    "Tools/OriginalEditor/HostedRelease/release_contract.py": [
+      "controller_observation",
+      "current_build_context",
+      "digest",
+      "git",
+      "identity",
+      "require",
+      "timestamp",
+      "verify_original_helpers",
+      "write"
+    ],
+    "Tools/OriginalEditor/HostedRelease/run_release.py": [
+      "actual_resource_runs",
+      "cleanup_owned_simulator",
+      "execute",
+      "main",
+      "original_notices",
+      "preflight",
+      "production_configuration_facts",
+      "verify_frameworks"
+    ],
+    "Tools/OriginalEditor/hosted_framework_profile.py": [
+      "blob",
+      "git",
+      "read_manifest",
+      "sha256",
+      "verify_assistant_capability_route",
+      "verify_complete_source",
+      "verify_project"
+    ],
+    "Tools/OriginalEditor/hosted_release_job.py": [
+      "retain_packet_inputs"
+    ],
+    "Tools/OriginalEditor/hosted_sdk_job.py": [
+      "prepare_hanlin",
+      "prepare_native",
+      "retain_distribution_packet",
+      "retained_files",
+      "run",
+      "verify_adapters"
+    ]
+  },
+  "workflow_after_removing_only_route_fields_identical": true,
+  "workflow_yaml_unique_keys": true
+}
