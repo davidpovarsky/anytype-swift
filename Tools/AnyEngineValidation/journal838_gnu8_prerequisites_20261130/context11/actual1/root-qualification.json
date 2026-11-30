@@ -1,0 +1,447 @@
+{
+  "schema": "pinkha-journal838-context11-root-original-qualification-v1",
+  "decision": "QUALIFIED_NEW_RECEIVED_CONTEXTS_ONLY_NOT_RUNTIME_ACCEPTANCE",
+  "singleActual": true,
+  "dispatch": {
+    "tool": "sentinel_script_run",
+    "source": {
+      "gitBlob": "fc6d75b6a350b7513b10eb36f094d088e2289c66",
+      "bytes": 213467,
+      "sha256": "2c933c74c323622d2c2ad60037fb14db2c4e4322474eeb06ff7a51690e80dba6"
+    },
+    "sourceCheckpoint": "dd0f4fbb4d033d6bbeb9f65ff6b3dea2b3f06018",
+    "rootPeer": {
+      "gitBlob": "ea815cb31fdfda8e58b129be7189a370fd6263a3",
+      "bytes": 15906,
+      "sha256": "d5628ba2b5e6ee7a15290ca2e54acb5f335245fdf51e732dcb072f838e720f14"
+    },
+    "casePeer": {
+      "gitBlob": "a0fb31a11b2c636014edbc2ba4826c0412a53380",
+      "bytes": 34566,
+      "sha256": "5bf28ceca73ac3538695afa9c112bddf7c52c87ced13b1483156d018355bfa70"
+    },
+    "plannedInvocations": 1,
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_299cf75f6b338ecd",
+    "filename": "journal838_prerequisite_context11_faults.py",
+    "args": [],
+    "timeout": 25,
+    "background": false,
+    "cleanup": true,
+    "notify_resend": false,
+    "notify_telegram": false
+  },
+  "sourceAndPeerCarrier": {
+    "source": "dd0f4fbb4d033d6bbeb9f65ff6b3dea2b3f06018",
+    "peers": "1bc78b425b94c9cfbd09171008ddc6a0beb34b4d",
+    "base": "b97657df601e92c40388b04b90b96d1a7c13d1b2",
+    "owner": "C",
+    "normalSourceAndPeerBodiesUnchanged": true,
+    "sourceAtDispatch": "dd0f4fbb4d033d6bbeb9f65ff6b3dea2b3f06018"
+  },
+  "originalProvider": {
+    "gitBlob": "20c9dee73b6baf5ca5c18166c4b7febf7dc76aab",
+    "bytes": 13959,
+    "sha256": "329ed44c3f77ac91052f8ca30d676d7b6263bec1731b20932186a0b145fcb721"
+  },
+  "originalReturnedOutput": {
+    "gitBlob": "016a226d15193a5db8a2efcab6568b412507bb55",
+    "bytes": 12549,
+    "sha256": "debeff1d372a18c07d9f8f08496cd02bce330a8518da17bc4a44bca753fcb249"
+  },
+  "wholeOriginalReadback": true,
+  "originalProviderRepresentation": {
+    "providerContentTextPreservedExactly": true,
+    "providerStructuredOutputAgrees": true,
+    "returnedStdoutBytes": 12549,
+    "terminalLFReturned": false,
+    "noLFManufactured": true,
+    "missingTruncationOrJobFieldsNotInvented": true,
+    "sourcePostFlushCheckpointRequiresOriginalExit0": true
+  },
+  "independentQualification": {
+    "originalProviderFields": [
+      "ok",
+      "interpreter",
+      "sudo",
+      "cwd",
+      "cleanup",
+      "command",
+      "output",
+      "duration",
+      "returncode"
+    ],
+    "structuredProviderFields": [
+      "ok",
+      "interpreter",
+      "sudo",
+      "cwd",
+      "cleanup",
+      "command",
+      "output",
+      "duration",
+      "returncode"
+    ],
+    "sourceWireLFObserved": false,
+    "groups": [
+      {
+        "name": "sdk-normal-and-bound",
+        "fixtures": [
+          "normal-borrowed-scan",
+          "one-extra-name-refused",
+          "second-reader-handle-refused"
+        ]
+      },
+      {
+        "name": "sdk-returned-iterator-restoration",
+        "fixtures": [
+          "iterator-not-returned",
+          "registered-iterator-mask-restore-failure"
+        ]
+      },
+      {
+        "name": "sdk-close-and-iteration-failure",
+        "fixtures": [
+          "iteration-error",
+          "iterator-close-before-release",
+          "iterator-close-after-release"
+        ]
+      },
+      {
+        "name": "sdk-elf-caller-release",
+        "fixtures": [
+          "sdk-post-open-body-failure",
+          "elf-post-open-body-failure",
+          "elf-release-failure"
+        ]
+      },
+      {
+        "name": "constructor-failed-admission",
+        "fixtures": [
+          "constructor-combined-cleanup-and-parent-report"
+        ]
+      },
+      {
+        "name": "journal-pair-phase-order",
+        "fixtures": [
+          "positive-pair-and-parent-close",
+          "before-first-error",
+          "after-all-three-errors"
+        ]
+      },
+      {
+        "name": "final-control-and-close-gates",
+        "fixtures": [
+          "control-audit-error",
+          "early-close-no-after-credit",
+          "post-close-audit-refusal"
+        ]
+      },
+      {
+        "name": "shim-four-record-context",
+        "fixtures": [
+          "four-record-peak-and-fifth-refusal",
+          "returned-set-inheritable-error",
+          "returned-mask-error"
+        ]
+      },
+      {
+        "name": "shim-borrowed-leaf-cancellation",
+        "fixtures": [
+          "borrowed-binary-ancestor-close-before",
+          "borrowed-binary-ancestor-close-after"
+        ]
+      },
+      {
+        "name": "shim-independent-finally-context",
+        "fixtures": [
+          "writer-paired-finally",
+          "terminal-independent-cleanup"
+        ]
+      },
+      {
+        "name": "shim-positive-exec-gate",
+        "fixtures": [
+          "one-certain-binary",
+          "extra-descriptor",
+          "uncertain-binary",
+          "sticky-failed-binary"
+        ]
+      }
+    ],
+    "caseCount": 11,
+    "fixtureCount": 29,
+    "simulatedOperations": 511,
+    "astNodeVisits": 17693,
+    "scope": {
+      "actualParentExceptionReportRetainedInBothFailureOutputs": true,
+      "actualSelectedDefinitionsExecuted": true,
+      "callerMetadataCacheAndIOCallbacksAreSynthetic": true,
+      "currentHostInputQualification": false,
+      "failedCleanupDoesNotClaimPositiveClosure": true,
+      "freshStatePerFixture": true,
+      "guardOnlyUncertaintyIsExplicitFixtureState": true,
+      "kernelBehaviorProven": false,
+      "noNumericUncertainCloseRetry": true,
+      "oldSuitesOrAcceptedGNUActionsReplayed": false,
+      "originalAdmissionOrMainExecuted": false,
+      "originalModuleTopLevelExecuted": false,
+      "parentOnlyExactFourFunctionCollectionReceived": true,
+      "parentWholeSourceQualifiedBySeparateSourcePeer": true,
+      "partialClassWrappersContainOnlyCompleteOriginalMethods": true,
+      "uncertainScannerNeverRetried": true,
+      "wholeAdapterAndShimReceived": true
+    },
+    "activity": {
+      "GNU": 0,
+      "Go": 0,
+      "children": 0,
+      "installation": false,
+      "nativeEvents": 0,
+      "network": 0,
+      "realDescriptorOperations": 0,
+      "runtimeAcceptance": false,
+      "targetReads": 0,
+      "targetWrites": 0
+    },
+    "limits": [
+      {
+        "applied": [
+          10,
+          12
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "CPU"
+      },
+      {
+        "applied": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "AS"
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "FSIZE"
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ],
+        "name": "CORE"
+      },
+      {
+        "applied": [
+          32,
+          32
+        ],
+        "before": [
+          1024,
+          524288
+        ],
+        "name": "NOFILE"
+      }
+    ],
+    "elapsedSeconds": 0.17056703381240368,
+    "pythonFlags": {
+      "dontWriteBytecode": true,
+      "isolated": 0,
+      "noSite": 0,
+      "optimize": 0
+    },
+    "alarmRestorationErrors": [],
+    "receivedSources": {
+      "adapter": {
+        "bytes": 68920,
+        "gitBlob": "652116b7cbc9e8fda72ee962e879a2de4b4a279b",
+        "sha256": "9cc2530133850e7ef04e1101cae01892d9adf214a9895a7d2765ee27d4088bcc"
+      },
+      "parent": {
+        "bytes": 4729,
+        "gitBlob": "a036b48a51cda791674586924af89a9423a969b9",
+        "sha256": "28b2adb0b2693a2208a4354aedd93b51815267569b17b7fc4d13aa28b98b1c78"
+      },
+      "shim": {
+        "bytes": 22177,
+        "gitBlob": "c53d5e35df710d6c87a28ec18635431977d41caf",
+        "sha256": "f2f8d5d627e36855bce2c35885063ec633c9d46b2d9218aab29bf2a1b442d5ad"
+      }
+    },
+    "originalExitCode": 0,
+    "originalDuration": 0.25,
+    "lifetimeRSSBefore": 61128,
+    "lifetimeRSSAfter": 61128,
+    "rssCounterScope": "Inherited process-lifetime high-water mark; not a fresh-worker peak and never reset."
+  },
+  "deliberatelyUncertainSyntheticFixtures": [
+    {
+      "group": "sdk-close-and-iteration-failure",
+      "activeSimulatedDescriptors": 0,
+      "activeSimulatedScanners": 1,
+      "attemptedDescriptorCloses": 1,
+      "attemptedScannerCloses": 1,
+      "name": "iterator-close-before-release",
+      "peakSimulatedDescriptors": 1,
+      "retainedDescriptorRecords": 0,
+      "retainedScannerRecords": 1,
+      "stickyFailed": true,
+      "uncertainDescriptorRecords": 0,
+      "uncertainScannerRecords": 1
+    },
+    {
+      "group": "sdk-close-and-iteration-failure",
+      "activeSimulatedDescriptors": 0,
+      "activeSimulatedScanners": 0,
+      "attemptedDescriptorCloses": 1,
+      "attemptedScannerCloses": 1,
+      "name": "iterator-close-after-release",
+      "peakSimulatedDescriptors": 1,
+      "retainedDescriptorRecords": 0,
+      "retainedScannerRecords": 1,
+      "stickyFailed": true,
+      "uncertainDescriptorRecords": 0,
+      "uncertainScannerRecords": 1
+    },
+    {
+      "group": "sdk-elf-caller-release",
+      "activeSimulatedDescriptors": 1,
+      "activeSimulatedScanners": 0,
+      "attemptedDescriptorCloses": 1,
+      "attemptedScannerCloses": 0,
+      "name": "elf-release-failure",
+      "peakSimulatedDescriptors": 1,
+      "retainedDescriptorRecords": 1,
+      "stickyFailed": true,
+      "uncertainDescriptorRecords": 1
+    },
+    {
+      "group": "constructor-failed-admission",
+      "activeSimulatedDescriptors": 0,
+      "activeSimulatedScanners": 1,
+      "attemptedDescriptorCloses": 1,
+      "attemptedScannerCloses": 1,
+      "name": "constructor-combined-cleanup-and-parent-report",
+      "peakSimulatedDescriptors": 1,
+      "retainedDescriptorRecords": 0,
+      "retainedScannerRecords": 1,
+      "stickyFailed": true,
+      "uncertainDescriptorRecords": 0,
+      "uncertainScannerRecords": 1
+    },
+    {
+      "group": "shim-borrowed-leaf-cancellation",
+      "activeSimulatedDescriptors": 1,
+      "activeSimulatedScanners": 0,
+      "attemptedDescriptorCloses": 4,
+      "attemptedScannerCloses": 0,
+      "name": "borrowed-binary-ancestor-close-before",
+      "peakSimulatedDescriptors": 3,
+      "retainedDescriptorRecords": 1,
+      "stickyFailed": true,
+      "uncertainDescriptorRecords": 1
+    },
+    {
+      "group": "shim-borrowed-leaf-cancellation",
+      "activeSimulatedDescriptors": 0,
+      "activeSimulatedScanners": 0,
+      "attemptedDescriptorCloses": 4,
+      "attemptedScannerCloses": 0,
+      "name": "borrowed-binary-ancestor-close-after",
+      "peakSimulatedDescriptors": 3,
+      "retainedDescriptorRecords": 1,
+      "stickyFailed": true,
+      "uncertainDescriptorRecords": 1
+    },
+    {
+      "group": "shim-independent-finally-context",
+      "activeSimulatedDescriptors": 1,
+      "activeSimulatedScanners": 0,
+      "attemptedDescriptorCloses": 2,
+      "attemptedScannerCloses": 0,
+      "name": "writer-paired-finally",
+      "peakSimulatedDescriptors": 2,
+      "retainedDescriptorRecords": 1,
+      "stickyFailed": true,
+      "uncertainDescriptorRecords": 1
+    },
+    {
+      "group": "shim-independent-finally-context",
+      "activeSimulatedDescriptors": 1,
+      "activeSimulatedScanners": 0,
+      "attemptedDescriptorCloses": 3,
+      "attemptedScannerCloses": 0,
+      "name": "terminal-independent-cleanup",
+      "peakSimulatedDescriptors": 3,
+      "retainedDescriptorRecords": 1,
+      "stickyFailed": true,
+      "uncertainDescriptorRecords": 1
+    },
+    {
+      "group": "shim-positive-exec-gate",
+      "activeSimulatedDescriptors": 1,
+      "activeSimulatedScanners": 0,
+      "attemptedDescriptorCloses": 0,
+      "attemptedScannerCloses": 0,
+      "name": "uncertain-binary",
+      "peakSimulatedDescriptors": 1,
+      "retainedDescriptorRecords": 1,
+      "stickyFailed": true,
+      "uncertainDescriptorRecords": 1
+    }
+  ],
+  "notAllSyntheticResourcesClosed": true,
+  "sourceBoundary": {
+    "sourceRecords": 3,
+    "sourceBytes": 95826,
+    "sourceCap": 98304,
+    "wholeAdapterBytes": 68920,
+    "wholeShimBytes": 22177,
+    "parentFourFunctionCollectionBytes": 4729,
+    "sourceRoots": 42,
+    "inertDeclarations": 5,
+    "originalCallerFragments": 3,
+    "originalWholeParentReference": {
+      "gitBlob": "c44d2b1da373720daa6bbb7836fc7227f3d7159a",
+      "bytes": 83393,
+      "sha256": "1e85399c3a568a4f74751f878bb08d94d0dfc8ebb8e9fff3a51aa4de53cc4a08"
+    },
+    "parentWholeSourceNotCountedAsReceivedInput": true
+  },
+  "conclusions": [
+    "Exactly ONE current fc6d source run returned original provider ok=true, returncode=0, duration0.25seconds. Complete returned canonical JSON12,549bytes reports PASS_RECEIVED_PREREQUISITE_CONTEXTS_NOT_RUNTIME_ACCEPTANCE, with11 exact ordered group rows,29 exact ordered fixtures,511 cumulative simulated callbacks and17,693 AST nodes.",
+    "Root preserved the provider content text and returned output as separate exact whole blobs and fetched both back. No LF, job identity, start/end timestamp or truncation flag was manufactured. Provider response and structured result agree on original returncode, ok and returned output. The actual inner elapsed time is0.17056703381240368seconds.",
+    "All source/config/bundle/extraction/parent-reference pins and numerical source/definition/fragment counts were joined independently. Real applied resource pairs were recomputed from inherited minima. Actual flags isolated0/noSite0/dontWriteBytecode=true/optimize0 are recorded honestly for the existing source-runner wrapper; no isolated-process claim is made.",
+    "All11 groups and29 fixtures follow the independently reviewed C contract/Ncasepeer/Rootlifecyclepeer. The constructor failure fixture reaches the actual current parent failure_retention with PR and PR_CLOSE stillNone, and the actual source assertions verify complete attached custody in both captured failure outputs. The saved failure is synthetic and in memory; this is not a real Journal failure receipt.",
+    "The close-before and close-after adverse fixtures deliberately retain failed or uncertain descriptor/iterator ownership. Some simulated active resources remain. A zero simulated active count in another fixture is not physical closure. This qualification does not assert that every simulated handle or scanner closed, and does not reinterpret failed custody as success.",
+    "Every target activity field is zero: target reads/writes, real descriptor operations, children, network, GNU, Go and native events. Installation/runtime acceptance are false. Only exact received selected functions and caller fragments execute with declared fake capabilities.",
+    "The actual wrapper restored its owned alarm without reported errors and exited0 after the final real post-flush checkpoint. Lifetime RSS counters are provider-process high-water values only; no reset, process freshness or per-worker peak is inferred.",
+    "Prior accepted migration/network/ACL/P2P, capture10 and portable16/26/30/64 suites were not replayed. This is only the11 newly changed adapter/scanner/pair/caller/shim contexts. Original capture2931, GNU8 physical execution and Journal68 remain separate mandatory prerequisites."
+  ],
+  "remainingGates": {
+    "physicalCapture": "NOT_RUN; separate original current capture with genuine ROOT admission and GNU8 root creation before final capture remains mandatory.",
+    "sharedGNU8": "No genuine successful original is supplied or fabricated here.",
+    "journal68": "All selected8+60 behavioral events remain NOT_RUN.",
+    "migration156": "Known semantic-key prerequisite remains independent and unresolved by these source/synthetic contexts; no archive/key lookup or prerequisite substitution.",
+    "resourceAdmission": "No current capacity or runtime admission is inferred from a source artifact or fake worker.",
+    "publication": "Append source, original findings, peers and later actual originals additively; preserve every earlier status."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "pinkha-root-journal838-prerequisite-constructor-custody-retention-finding-v1",
+  "foundAt": "2026-11-30 03:30:00 UTC",
+  "status": "SOURCE_FINDING_UNCORRECTED_IN_FROZEN_C656_NOT_HOST_FAILURE",
+  "parent": {
+    "gitBlob": "c6569b30d96a80a8f28995efc7d6b0564183ec90",
+    "bytes": 83141,
+    "sha256": "5674fc72a36db19b19dd89452a5c200aaf42cd9ec50b909e394c09c6d5c20128"
+  },
+  "adapter": {
+    "path": "journal_prerequisites.py",
+    "gitBlob": "652116b7cbc9e8fda72ee962e879a2de4b4a279b",
+    "bytes": 68920,
+    "sha256": "9cc2530133850e7ef04e1101cae01892d9adf214a9895a7d2765ee27d4088bcc"
+  },
+  "exactOriginalContexts": {
+    "parentInitializationAndAssignment": [
+      "PR_CLOSE=None",
+      "    PR=PR_MODULE.JournalPrerequisites(input_pin,checkpoint)"
+    ],
+    "adapterConstructor": "def __init__(self,input_pin,checkpoint):\n        self.reader=Reader(checkpoint)\n        self.scanner=SDKDirectoryNames(self.reader)\n        self.failed=False\n        self.closed=False\n        self.active=False\n        self.completed=0\n        self.before=None\n        self.after=None\n        self.cache=None\n        self.close_report=None\n        self.input_manifest=None\n        self.capture_original_pin=None\n        self.capture_qualification_pin=None\n        self.capture_primary=None\n        self.capture_directory_metadata=None\n        self.gnu_summary=None\n        self.gnu_consumer_pin=None\n        self.elf_reuse=None\n        try:\n            self._admit(input_pin)\n        except BaseException as error:\n            self._failure_cleanup(error)\n            raise\n",
+    "adapterFailureCleanup": "def _failure_cleanup(self,error):\n        self.failed=True\n        report=self.close()\n        if not report['allClosed']:\n            failure=RuntimeError('journal prerequisites: unresolved combined custody: '+\n                                 canonical(report).decode('ascii'))\n            failure.journal_prerequisite_custody=report\n            raise failure from error\n",
+    "parentFailureRetention": "def failure_retention(error):\n    global PHASE,DEADLINE,CALLER_FAILED,PAIR_FINAL_ATTEMPTED\n    CALLER_FAILED=True\n    failed_phase=PHASE\n    PHASE='failure retention'\n    DEADLINE=min(time.monotonic()+60,ABSOLUTE)\n    if B is not None:B.DEADLINE=DEADLINE\n    pair_error=None\n    if PR is not None and BEFORE_PAIR and PR.needs_after and not PAIR_FINAL_ATTEMPTED:\n        PAIR_FINAL_ATTEMPTED=True\n        try:\n            PR.verify_after()\n        except BaseException as exc:\n            pair_error=(type(exc).__name__+': '+str(exc))[:1024]\n    close_error=None\n    try:\n        close_prerequisites()\n    except BaseException as exc:\n        close_error=(type(exc).__name__+': '+str(exc))[:1024]\n    commands=[{k:r.get(k) for k in ('pid','pgid','exitCode','stopReason','processGroupAbsent',\n        'forcedCleanup','signals','cleanupErrors','seconds')} for r in LEDGER[:1]]\n    observed={'schema':'pinkha-journal68-terminal-failure-v2','status':'FAIL_UNQUALIFIED',\n        'failure':(type(error).__name__+': '+str(error))[:2048],\n        'phase':failed_phase[:256],'commands':commands,\n        'resourcePeaksObserved':dict(PEAKS),'lastResourceSample':LAST_SAMPLE,\n        'completedInputAudits':copy.deepcopy(INPUT_AUDITS),\n        'observedUnqualifiedTestCounts':dict(AUDIT.OBSERVED_TEST_COUNTS) if AUDIT else {},\n        'primary':PRIMARY,'terminalCandidate':TERMINAL,\n        'requiredPairAttempted':PAIR_FINAL_ATTEMPTED,'requiredPairError':pair_error,\n        'prerequisites':PR.summary() if PR is not None else None,\n        'prerequisiteClose':copy.deepcopy(PR_CLOSE),'prerequisiteCloseError':close_error,\n        'allLaunchedGroupsPositivelyAbsent':all(r.get('processGroupAbsent') is True for r in LEDGER),\n        'createdPaths':CREATED[:2048],'allObservedTestsUnqualified':True,\n        'scope':'Failure evidence only; no method/package/native acceptance.',\n        'seconds':time.monotonic()-START}\n    saved=None;retention_error=None\n    if OUTPUT_CREATED:\n        try:\n            raw=canonical(observed)\n            need(len(raw)<=262144,'bounded complete failure-only diagnostics')\n            saved=write_new(OUTPUT/'terminal-failure.json',raw,262144,failure=True)\n        except BaseException as exc:\n            retention_error=(type(exc).__name__+': '+str(exc))[:1024]\n    return {'schema':'pinkha-journal68-qualified-controller-stdout-v2',\n        'status':'FAIL_UNQUALIFIED','phase':failed_phase,\n        'failure':observed['failure'],'terminalFailure':saved,'retentionError':retention_error,\n        'requiredPairAttempted':PAIR_FINAL_ATTEMPTED,'requiredPairError':pair_error,\n        'allLaunchedGroupsPositivelyAbsent':observed['allLaunchedGroupsPositivelyAbsent'],\n        'launchedGroups':len(LEDGER),'primary':PRIMARY,'terminalCandidate':TERMINAL,\n        'prerequisiteClose':copy.deepcopy(PR_CLOSE),'prerequisiteCloseError':close_error,\n        'futureNativeGrant':False}\n"
+  },
+  "trace": [
+    "The exact JournalPrerequisites constructor catches admission failure and invokes _failure_cleanup.",
+    "If combined cleanup reports not allClosed, that helper raises a new chained error carrying the complete journal_prerequisite_custody report.",
+    "The constructor has not returned, so the parent's PR assignment has not taken effect. Parent PR and PR_CLOSE remain None.",
+    "Parent failure_retention can only call close_prerequisites on PR, which is None; it does not read the attached journal_prerequisite_custody field.",
+    "Its retained error text is truncated to2048 characters. Both retained failure and returned stdout set prerequisiteClose from None; the complete attached report is omitted.",
+    "This does not falsely create success, but it can lose the exact uncertain descriptor/scanner/core custody evidence for a genuine constructor failure."
+  ],
+  "scope": {
+    "actualExecution": false,
+    "actualFaultInjected": false,
+    "productOrNativeResult": false,
+    "sourcePredicateChecked": true
+  },
+  "requiredNarrowCorrection": "Retain a deep copy of the exact attached journal_prerequisite_custody when present in failure evidence and returned frame. Keep original errors, failed status, resource/262144-byte frame caps and cleanup semantics. It is evidence only, never a close-success or admission assertion.",
+  "requiredFocusedVerification": "Consolidate one actual received-method constructor-failure handoff case into the pending new adapter/caller/shim worker. Do not replay accepted Capture10/GNU16/Journal7.",
+  "closedSurroundingReview": {
+    "parentInverseRules": 8,
+    "entryPinRules": 3,
+    "unchangedParentDefinitions": 48,
+    "positiveLastAuditThenCloseOrder": true,
+    "same17Members": true,
+    "sameOriginalPolicies": true,
+    "independentShimPeer": "a44a989082cf524c2e15b9aed75907f18956524b"
+  }
+}

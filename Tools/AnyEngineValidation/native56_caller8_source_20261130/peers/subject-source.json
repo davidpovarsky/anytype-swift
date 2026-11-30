@@ -1,0 +1,515 @@
+{
+  "schema": "pinkha-root-native56-current1742-gnu8-delta-peer-v1",
+  "qualifiedAt": "2026-11-30 03:21:31 UTC",
+  "verdict": "SOURCE_DELTA_REVIEW_CLOSED_NO_FINDING",
+  "scope": "Complete eighteen-rule successor and all six complete source pairs, including GNU8 wire/pin joins and three changed aggregate failure/finalization methods. Source review only; no physical command, child or method acceptance.",
+  "source": {
+    "inputReader": {
+      "gitBlob": "d0e742898fc575de135ae0edd3b05938f90b3ee7",
+      "bytes": 40147,
+      "sha256": "5f8c3b0cf000e8598977dd3b4350540d83162f3d2b89e038585ed4186fa1769e"
+    },
+    "originalQualifier": {
+      "gitBlob": "a387c98b75c732a0f119aaf37544a4664f0b0964",
+      "bytes": 50550,
+      "sha256": "973fb0deec6b09cf8826a2fc7cff9d22c4d5f0655da20fcdeac519457eff01e9"
+    },
+    "osuserAdapter": {
+      "gitBlob": "cdd1e50ab95cf149c22fba26b8d8e9be105aae68",
+      "bytes": 26531,
+      "sha256": "ff76f97d68f531237fa985af6cb53f27444a3349ffefe3a68e08dbd1ce0b2adf"
+    },
+    "currentCgo": {
+      "gitBlob": "f73de7ad29756611947ce63a0df9276279c3a302",
+      "bytes": 62102,
+      "sha256": "1c81f572a0489707b90449020030221c6232d945b31466f0d2e081f6f2d01a2c"
+    },
+    "aggregatePinPrecursor": {
+      "gitBlob": "f7a3b87e69419c3aa3e78374c5b48fb954adee93",
+      "bytes": 108021,
+      "sha256": "015b5dfcb664275babf949a8e183522d980853101e9f8fb0ec58890391cda819"
+    },
+    "aggregate": {
+      "gitBlob": "13f37cf2e2ac07836f83b76b5a063e5c6a342b7d",
+      "bytes": 110213,
+      "sha256": "3695f97694a697a62f33db1cd5a47778e06f29310e7304eb7c41aa0a9b89df96"
+    }
+  },
+  "contract": {
+    "gitBlob": "42650c87afb2350982f80f3bca4abf01bc2810f3",
+    "bytes": 8408,
+    "sha256": "577483e9ea944788f0737d4dbd84f5b42ca07f36145e3d571e99d7ea2b979e15"
+  },
+  "inverse": {
+    "gitBlob": "71e1804b1ac8f69f698f378ae8845d5f70c2c417",
+    "bytes": 146390,
+    "sha256": "1393e7fe4da753b0fbcb6d1cf6aa2eaec5eefb6d6c088a845fe84dd38e1361fb"
+  },
+  "wholeReadback": {
+    "distinctBodies": 11,
+    "bytes": 684915,
+    "allByteCountsSHA256AndGitBlobHashes": true,
+    "eachIntermediateSHA256": true,
+    "all18ForwardRules": true,
+    "occurrences": 58,
+    "all18ReverseRules": true,
+    "byteExactPredecessorsRecovered": true
+  },
+  "rules": [
+    {
+      "key": "osuserInputsDraft",
+      "source": {
+        "gitBlob": "d0e742898fc575de135ae0edd3b05938f90b3ee7",
+        "bytes": 40147,
+        "sha256": "5f8c3b0cf000e8598977dd3b4350540d83162f3d2b89e038585ed4186fa1769e"
+      },
+      "predecessor": {
+        "gitBlob": "ad5c57069b06b7a4ebf419b11a3af1aba040011a",
+        "bytes": 40147,
+        "sha256": "e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b"
+      },
+      "rules": [
+        {
+          "label": "explicit GNU8 receipt and diagnostic labels",
+          "occurrences": 15
+        },
+        {
+          "label": "current GNU8 pair summary schema",
+          "occurrences": 1
+        },
+        {
+          "label": "same one current consumer source pin",
+          "occurrences": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "key": "osuserQualifierDraft",
+      "source": {
+        "gitBlob": "a387c98b75c732a0f119aaf37544a4664f0b0964",
+        "bytes": 50550,
+        "sha256": "973fb0deec6b09cf8826a2fc7cff9d22c4d5f0655da20fcdeac519457eff01e9"
+      },
+      "predecessor": {
+        "gitBlob": "a62b8e6d726ff193f3126d0ed428e5043ddf6044",
+        "bytes": 50550,
+        "sha256": "f49d95e580464caa580e5046af8b2f307ffa124c42036b8992bfc25dda029f1f"
+      },
+      "rules": [
+        {
+          "label": "matching GNU8 wire names and byte authority labels",
+          "occurrences": 10
+        },
+        {
+          "label": "exact current reader and consumer pins",
+          "occurrences": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "key": "osuserAdapterDraft",
+      "source": {
+        "gitBlob": "cdd1e50ab95cf149c22fba26b8d8e9be105aae68",
+        "bytes": 26531,
+        "sha256": "ff76f97d68f531237fa985af6cb53f27444a3349ffefe3a68e08dbd1ce0b2adf"
+      },
+      "predecessor": {
+        "gitBlob": "ada5f981222c5da5ff46ab5aaf6ebb512ea306c8",
+        "bytes": 26531,
+        "sha256": "01db6b5869ec2a066d10e208390a60920ff6d7341d92f4d4536ecf645194784d"
+      },
+      "rules": [
+        {
+          "label": "explicit same shared GNU8 counts and pair names",
+          "occurrences": 5
+        },
+        {
+          "label": "exact current input reader pin",
+          "occurrences": 1
+        },
+        {
+          "label": "exact current received-original qualifier pin",
+          "occurrences": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "key": "cgoDraft",
+      "source": {
+        "gitBlob": "f73de7ad29756611947ce63a0df9276279c3a302",
+        "bytes": 62102,
+        "sha256": "1c81f572a0489707b90449020030221c6232d945b31466f0d2e081f6f2d01a2c"
+      },
+      "predecessor": {
+        "gitBlob": "bcbcabd515578eacf2cc569fbb55fcbb2f4ca5db",
+        "bytes": 62102,
+        "sha256": "b078178cbf64ac394846aec95151d57b83cc20f62eb12b38cdb7fc22272ee8d9"
+      },
+      "rules": [
+        {
+          "label": "explicit GNU8 borrowed-consumer context and counts",
+          "occurrences": 10
+        },
+        {
+          "label": "exact three current dependency source pins",
+          "occurrences": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "key": "aggregatePinDraft",
+      "source": {
+        "gitBlob": "f7a3b87e69419c3aa3e78374c5b48fb954adee93",
+        "bytes": 108021,
+        "sha256": "015b5dfcb664275babf949a8e183522d980853101e9f8fb0ec58890391cda819"
+      },
+      "predecessor": {
+        "gitBlob": "0390f100d98ac6462d439ffd888622490853f463",
+        "bytes": 108021,
+        "sha256": "ebf53bb0c0aaa5fd666e70831ec9e2cf9b5226d34299bcdc9929b4b8dd2564a6"
+      },
+      "rules": [
+        {
+          "label": "current GNU8 constructor/config and original-authority labels",
+          "occurrences": 5
+        },
+        {
+          "label": "current GNU8 installed control basename",
+          "occurrences": 1
+        },
+        {
+          "label": "whole current borrowed dependency map",
+          "occurrences": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "key": "aggregateCloseDraft",
+      "source": {
+        "gitBlob": "13f37cf2e2ac07836f83b76b5a063e5c6a342b7d",
+        "bytes": 110213,
+        "sha256": "3695f97694a697a62f33db1cd5a47778e06f29310e7304eb7c41aa0a9b89df96"
+      },
+      "predecessor": {
+        "gitBlob": "f7a3b87e69419c3aa3e78374c5b48fb954adee93",
+        "bytes": 108021,
+        "sha256": "015b5dfcb664275babf949a8e183522d980853101e9f8fb0ec58890391cda819"
+      },
+      "rules": [
+        {
+          "label": "close the one GNU reader before its borrowed resource/namespace owners",
+          "occurrences": 1
+        },
+        {
+          "label": "retain every GNU result before testing its positive closure",
+          "occurrences": 1
+        },
+        {
+          "label": "capture failed-constructor custody without turning it into admission",
+          "occurrences": 1
+        },
+        {
+          "label": "same bounded closure frame also preserves failed cleanup originals",
+          "occurrences": 1
+        },
+        {
+          "label": "same success-only final census and retained earlier failure",
+          "occurrences": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "completeDefinitionMaps": [
+    {
+      "key": "osuserInputsDraft",
+      "wholeMapsValidated": true,
+      "definitions": 30,
+      "unchanged": 24,
+      "changed": [
+        "__init__",
+        "open_path",
+        "gnu_frame",
+        "admit_header",
+        "header_frame",
+        "summary"
+      ],
+      "issue": null
+    },
+    {
+      "key": "osuserQualifierDraft",
+      "wholeMapsValidated": true,
+      "definitions": 30,
+      "unchanged": 26,
+      "changed": [
+        "gnu_frame",
+        "controls",
+        "header_frame",
+        "qualify_owned_original"
+      ],
+      "issue": null
+    },
+    {
+      "key": "osuserAdapterDraft",
+      "wholeMapsValidated": true,
+      "definitions": 22,
+      "unchanged": 20,
+      "changed": [
+        "collect",
+        "summary"
+      ],
+      "issue": null
+    },
+    {
+      "key": "cgoDraft",
+      "wholeMapsValidated": true,
+      "definitions": 32,
+      "unchanged": 29,
+      "changed": [
+        "gnu_state",
+        "osuser_state",
+        "summary"
+      ],
+      "issue": null
+    },
+    {
+      "key": "aggregatePinDraft",
+      "wholeMapsValidated": true,
+      "definitions": 76,
+      "unchanged": 72,
+      "changed": [
+        "load_entry",
+        "prepare_inputs",
+        "finish_input_binding",
+        "tool_observation"
+      ],
+      "issue": null
+    },
+    {
+      "key": "aggregateCloseDraft",
+      "wholeMapsValidated": true,
+      "definitions": 76,
+      "unchanged": 73,
+      "changed": [
+        "failure_evidence",
+        "close",
+        "run_installed_owner"
+      ],
+      "issue": null
+    }
+  ],
+  "mapScope": "266 mapped complete definition spans across six transformations; 244 whole exact and 22 declared changed spans. These counts include repeated aggregate stages, not 266 unique functions.",
+  "currentControlMap": {
+    "controlCount": 21,
+    "changed": [
+      {
+        "role": "GNU",
+        "old": {
+          "name": "native56_gnu5_observation.py",
+          "pin": {
+            "gitBlob": "668dd3c9423042b995710378c418afc0d50c9395",
+            "bytes": 54139,
+            "sha256": "4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee"
+          }
+        },
+        "current": {
+          "name": "native56_gnu8_observation.py",
+          "pin": {
+            "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+            "bytes": 82285,
+            "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+          }
+        },
+        "wholeCurrentBodyVerified": true
+      },
+      {
+        "role": "cgo",
+        "old": {
+          "name": "native56_current_cgo.py",
+          "pin": {
+            "gitBlob": "bcbcabd515578eacf2cc569fbb55fcbb2f4ca5db",
+            "bytes": 62102,
+            "sha256": "b078178cbf64ac394846aec95151d57b83cc20f62eb12b38cdb7fc22272ee8d9"
+          }
+        },
+        "current": {
+          "name": "native56_current_cgo.py",
+          "pin": {
+            "gitBlob": "f73de7ad29756611947ce63a0df9276279c3a302",
+            "bytes": 62102,
+            "sha256": "1c81f572a0489707b90449020030221c6232d945b31466f0d2e081f6f2d01a2c"
+          }
+        },
+        "wholeCurrentBodyVerified": true
+      },
+      {
+        "role": "osuserAdapter",
+        "old": {
+          "name": "native56_osuser_adapter.py",
+          "pin": {
+            "gitBlob": "ada5f981222c5da5ff46ab5aaf6ebb512ea306c8",
+            "bytes": 26531,
+            "sha256": "01db6b5869ec2a066d10e208390a60920ff6d7341d92f4d4536ecf645194784d"
+          }
+        },
+        "current": {
+          "name": "native56_osuser_adapter.py",
+          "pin": {
+            "gitBlob": "cdd1e50ab95cf149c22fba26b8d8e9be105aae68",
+            "bytes": 26531,
+            "sha256": "ff76f97d68f531237fa985af6cb53f27444a3349ffefe3a68e08dbd1ce0b2adf"
+          }
+        },
+        "wholeCurrentBodyVerified": true
+      },
+      {
+        "role": "osuserInputs",
+        "old": {
+          "name": "native56_osuser_inputs.py",
+          "pin": {
+            "gitBlob": "ad5c57069b06b7a4ebf419b11a3af1aba040011a",
+            "bytes": 40147,
+            "sha256": "e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b"
+          }
+        },
+        "current": {
+          "name": "native56_osuser_inputs.py",
+          "pin": {
+            "gitBlob": "d0e742898fc575de135ae0edd3b05938f90b3ee7",
+            "bytes": 40147,
+            "sha256": "5f8c3b0cf000e8598977dd3b4350540d83162f3d2b89e038585ed4186fa1769e"
+          }
+        },
+        "wholeCurrentBodyVerified": true
+      },
+      {
+        "role": "osuserQualifier",
+        "old": {
+          "name": "native56_osuser_original_qualifier.py",
+          "pin": {
+            "gitBlob": "a62b8e6d726ff193f3126d0ed428e5043ddf6044",
+            "bytes": 50550,
+            "sha256": "f49d95e580464caa580e5046af8b2f307ffa124c42036b8992bfc25dda029f1f"
+          }
+        },
+        "current": {
+          "name": "native56_osuser_original_qualifier.py",
+          "pin": {
+            "gitBlob": "a387c98b75c732a0f119aaf37544a4664f0b0964",
+            "bytes": 50550,
+            "sha256": "973fb0deec6b09cf8826a2fc7cff9d22c4d5f0655da20fcdeac519457eff01e9"
+          }
+        },
+        "wholeCurrentBodyVerified": true
+      }
+    ],
+    "unchanged": [
+      "resources",
+      "source",
+      "public",
+      "models",
+      "owned",
+      "auditor",
+      "mainHelper",
+      "osuserCollector",
+      "f9",
+      "loopback",
+      "release",
+      "mounts",
+      "sequence",
+      "ledger",
+      "osuserFeeder",
+      "loopbackQualifier"
+    ]
+  },
+  "semanticReview": {
+    "wire": "Closed invocation remains pinkha-native56-runtime-prerequisites-v1 with exactly schema,GNU8,nativeSwiftInputs,rootOwnershipRelease. Concrete constructor GNU8Observation and current5dd whole pin are consistent through the five dependency replacements; no historical GNU5/GNU7 frame becomes current success.",
+    "singleConsumer": "One constructor before children; verify_before, same borrowed object for os/user and Cgo, one after-pass, and close. No new Reader, read allowance or pair is created by this successor.",
+    "cleanupOrder": [
+      "osuser_inputs",
+      "gnu",
+      "public",
+      "owned",
+      "source",
+      "resources",
+      "view",
+      "owner-files"
+    ],
+    "positiveCleanup": "Exact GNU8 close schema, closed true, Reader custody schema/closed/allClosed, zero owned descriptors, no pending registration, no uncertain descriptors or close errors, and retained-core allClosed/untransferred=[] are mandatory. Success also requires every logical failed flag false, completedPairs=1 and awaitingAfter=false.",
+    "earlierFailure": "Failure evidence retains any attached GNU constructor custody. Existing error remains failed even if physical cleanup completes. Component cleanup continues independently after exceptions; reports are appended before positive-result assertions. No uncertain close is retried by the new block.",
+    "closureFrame": "The original 2MiB raw/48KiB gzip/96KiB stdout caps now also retain failure cleanup reports. Earlier failures are nested if frame encoding or final deadline fails. Final self-FD census stays success-only and does not close unknown descriptors.",
+    "borrowedLifetime": "GNU closes after osuser_inputs and before public/owned/source/resources/view. Summary after close uses in-memory custody and completed pair; no after-close target IO was added.",
+    "currentModel": "Current1742/SDK838/ANY904 models and original56 selectors remain whole unchanged from the separately closed current1742 source review. Sixteen of21 complete control rows remain exact; only GNU,cgo,osuserAdapter,osuserInputs,osuserQualifier change.",
+    "strictRowBound": "The native consumer's <=256 GNU fileRows limit remains before children. The shared consumer's broader capacity does not override this callback bound; unknown future header union may refuse. No guarantee is made that the eventual originalGNU8 fits."
+  },
+  "resources": {
+    "native56": {
+      "ROOTinitial": 2181038080,
+      "ROOTlive": 2147483648,
+      "DEVinitial": 1744830464,
+      "DEVlive": 536870912,
+      "MEMinitial": 3221225472,
+      "outputBytes": 671088640,
+      "cacheGrowthBytes": 536870912,
+      "logBytes": 16777216,
+      "receiptBytes": 8388608,
+      "mainSeconds": 900,
+      "finalSeconds": 90,
+      "outerSeconds": 1050,
+      "commandSeconds": 450
+    },
+    "sharedGNUControlReadBytes": 67108864,
+    "currentPhysicalInputsStillMandatory": true,
+    "actualCapacityAdmission": false
+  },
+  "acceptedEvidenceReused": {
+    "gnu8Focused16": {
+      "normal": "fa224ee43c6829994bcd84d467405563c8b9bdb3",
+      "rootQualification": "568212b1b57e16f253fc6195b8ff4acf8ab5c54d",
+      "replayed": false,
+      "scope": "15 new simulated custody cases plus one received genuine qualifier; not actual GNU execution."
+    },
+    "priorCurrent1742Controls": {
+      "source": "451b218ce434c44ec1dde89c6ff8b5f81d37f5f8",
+      "evidence": "bb2795fb1a608a4d99e0ab3619e02d94d67d1e5e"
+    },
+    "sharedConsumerRoot": {
+      "gitBlob": "ae4ebdf853bb82cd7aeae59df719d5b49bface6b",
+      "bytes": 17220,
+      "sha256": "1b5e16ea9b34a7355d53adec382c51ed61b3486b0231a3a4bc7553d0aa6e3405"
+    },
+    "sharedConsumerCustody": {
+      "gitBlob": "0fab5719fa43d728edd4a1144969c00065276837",
+      "bytes": 17829,
+      "sha256": "85e3744fe62947ea4ab73260c35e369e7dd9edbe05f316789db198fd4f15a13d"
+    }
+  },
+  "excluded": {
+    "PythonCompilation": false,
+    "OracleAction": false,
+    "nativeEvents": 0,
+    "GNUActions": 0,
+    "oldSuitesReplayed": false,
+    "installation": false,
+    "currentInputAdmission": false,
+    "resourceAdmission": false,
+    "release": false
+  },
+  "remaining": [
+    "Normal additive publication with exact source/proof/peer.",
+    "Any strictly new uncovered aggregate-cleanup context can be verified once using complete received methods; do not replay shared16 or earlier suites.",
+    "Successful actual original GNU8, original Native117/Swift23/release prerequisites and all current physical input/resource/namespace gates remain mandatory.",
+    "Bound exact installation/entry and original final provider/artifacts before crediting any Native56 acceptance."
+  ]
+}

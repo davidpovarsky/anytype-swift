@@ -1,0 +1,87 @@
+{
+  "schema": "pinkha-journal838-generated-test-shim-custody-inverse-v1",
+  "status": "SOURCE_ONLY_UNREVIEWED",
+  "before": {
+    "gitBlob": "d4a8082bda77327c6f6f4ca5f46ccc46eda4fde8",
+    "bytes": 19197,
+    "sha256": "33e937796586fcb4215280ae1896f37c101ec5fe3c8800d06ccb748695c9b170"
+  },
+  "after": {
+    "gitBlob": "c53d5e35df710d6c87a28ec18635431977d41caf",
+    "bytes": 22177,
+    "sha256": "f2f8d5d627e36855bce2c35885063ec633c9d46b2d9218aab29bf2a1b442d5ad"
+  },
+  "finding": {
+    "gitBlob": "dda01262ce4ea73ed3c04e798ed593d5ef24da06",
+    "bytes": 6981,
+    "sha256": "57e7e1073c12a1a2f3f03d60c9c529e83034dcf24af14aa42a5ce06ab68e8873"
+  },
+  "ruleCount": 7,
+  "rules": [
+    {
+      "role": "preallocated finite four-descriptor shim custody",
+      "before": "FDS=[]",
+      "after": "SHIM_CUSTODY={'failed':False,'records':[[None,False,None] for _ in range(4)]}",
+      "occurrences": 1
+    },
+    {
+      "role": "atomic acquisition, sticky uncertain closure, independent cleanup and return-after-ancestor closure",
+      "before": "def acquired(operation):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n    try:\n        fd=operation()\n        FDS.append(fd)\n        os.set_inheritable(fd,False)\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef close(fd):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n    try:\n        if fd in FDS:\n            try:\n                os.close(fd)\n            finally:\n                FDS.remove(fd)\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef physical(path,flags):\n    path=Path(path)\n    need(path.is_absolute() and '..' not in path.parts and '\\\\' not in str(path),\n         'physical absolute fixed path')\n    fd=acquired(lambda:os.open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC))\n    try:\n        for part in path.parts[1:-1]:\n            tick()\n            child=acquired(lambda:os.open(part,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd))\n            close(fd);fd=child\n        result=acquired(lambda:os.open(path.name,flags|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd))\n        return result\n    finally:\n        close(fd)\n\n",
+      "after": "def acquired(operation):\n    need(not SHIM_CUSTODY['failed'],'no acquisition after shim custody failure')\n    record=next((row for row in SHIM_CUSTODY['records'] if row[0] is None),None)\n    try:\n        need(record is not None,'bounded four-descriptor generated-test shim')\n        record[1]=False\n        record[2]=None\n        previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n        try:\n            record[0]=operation()\n            os.set_inheritable(record[0],False)\n            return record[0]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    except BaseException:\n        SHIM_CUSTODY['failed']=True\n        raise\n\ndef close(fd):\n    record=None\n    try:\n        record=next((row for row in SHIM_CUSTODY['records']\n                     if row[0] is not None and row[0]==fd),None)\n        need(record is not None,'only this shim-owned descriptor may be closed')\n        need(not record[1],'uncertain shim descriptor is not retried')\n        previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n        try:\n            record[1]=True\n            os.close(fd)\n            record[0]=None\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    except BaseException as error:\n        SHIM_CUSTODY['failed']=True\n        if record is not None and record[2] is None:\n            record[2]=error\n        failure=RuntimeError('journal68 generated-test descriptor cleanup failed; '\n                             'descriptor/uncertain/error records '+repr(SHIM_CUSTODY['records']))\n        failure.journal_shim_custody=SHIM_CUSTODY\n        raise failure from error\n\ndef cleanup(fds=None):\n    first_error=None\n    for record in reversed(SHIM_CUSTODY['records']):\n        fd=record[0]\n        if fd is None or (fds is not None and fd not in fds):\n            continue\n        if record[1]:\n            if first_error is None:\n                first_error=record[2] or RuntimeError('uncertain shim descriptor is not retried')\n            continue\n        try:\n            close(fd)\n        except BaseException as error:\n            if first_error is None:\n                first_error=error\n    if first_error is not None:\n        SHIM_CUSTODY['failed']=True\n        failure=RuntimeError('journal68 independent generated-test cleanup failed; '\n                             'descriptor/uncertain/error records '+repr(SHIM_CUSTODY['records']))\n        failure.journal_shim_custody=SHIM_CUSTODY\n        raise failure from first_error\n\ndef owned_fds():\n    return [record[0] for record in SHIM_CUSTODY['records'] if record[0] is not None]\n\ndef physical(path,flags):\n    path=Path(path)\n    need(path.is_absolute() and '..' not in path.parts and '\\\\' not in str(path),\n         'physical absolute fixed path')\n    borrowed=tuple(owned_fds())\n    try:\n        fd=acquired(lambda:os.open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC))\n        for part in path.parts[1:-1]:\n            tick()\n            child=acquired(lambda:os.open(part,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd))\n            close(fd);fd=child\n        result=acquired(lambda:os.open(path.name,flags|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd))\n        cleanup(tuple(n for n in owned_fds() if n not in borrowed and n!=result))\n        need(not SHIM_CUSTODY['failed'],'no leaf handoff after ancestor cleanup failure')\n        return result\n    except BaseException:\n        cleanup(tuple(n for n in owned_fds() if n not in borrowed))\n        raise\n\n",
+      "occurrences": 1
+    },
+    {
+      "role": "independent writer and output-parent cleanup",
+      "before": "    finally:\n        if fd is not None:close(fd)\n        close(parent)\n",
+      "after": "    finally:\n        cleanup((fd,parent))\n",
+      "occurrences": 1
+    },
+    {
+      "role": "no inherited descriptor or sticky own-custody failure",
+      "before": "    need(B.self_fds()==sorted([0,1,2,*FDS,*B.FDS]),'no unexpected inherited file descriptors')",
+      "after": "    need(not SHIM_CUSTODY['failed'] and\n         B.self_fds()==sorted([0,1,2,*owned_fds(),*B.FDS]),\n         'no unexpected inherited file descriptors or shim custody failure')",
+      "occurrences": 1
+    },
+    {
+      "role": "independent two-borrowed-root cleanup",
+      "before": "    finally:\n        close(fixtures);close(output)\n",
+      "after": "    finally:\n        cleanup((fixtures,output))\n",
+      "occurrences": 1
+    },
+    {
+      "role": "positive exact remaining executable ownership before same-PID exec",
+      "before": "    for fd in list(FDS):\n        if fd!=binary_fd:close(fd)\n    B.close_fds()\n    need(B.self_fds()==sorted([0,1,2,binary_fd]) and not os.get_inheritable(binary_fd),\n         'only one owned CLOEXEC executable descriptor survives')\n",
+      "after": "    cleanup(tuple(fd for fd in owned_fds() if fd!=binary_fd))\n    B.close_fds()\n    need(not SHIM_CUSTODY['failed'] and owned_fds()==[binary_fd] and\n         all(not row[1] for row in SHIM_CUSTODY['records'] if row[0] is not None) and\n         B.self_fds()==sorted([0,1,2,binary_fd]) and not os.get_inheritable(binary_fd),\n         'only one positively owned CLOEXEC executable descriptor survives')\n",
+      "occurrences": 1
+    },
+    {
+      "role": "all independent terminal cleanup attempted; uncertainty is always fatal",
+      "before": "if __name__=='__main__':\n    try:\n        main()\n    except BaseException as error:\n        try:\n            os.write(2,('JOURNAL68_TEST_ENTRY_REFUSED '+type(error).__name__+': '+str(error))[:2048].encode()+b'\\n')\n        finally:\n            raise SystemExit(79)\n    finally:\n        signal.setitimer(signal.ITIMER_REAL,0)\n        if B is not None:\n            B.close_fds()\n        for fd in list(FDS):\n            close(fd)\n",
+      "after": "if __name__=='__main__':\n    try:\n        main()\n    except BaseException as error:\n        try:\n            os.write(2,('JOURNAL68_TEST_ENTRY_REFUSED '+type(error).__name__+': '+str(error))[:2048].encode()+b'\\n')\n        finally:\n            raise SystemExit(79)\n    finally:\n        cleanup_failed=False\n        try:\n            signal.setitimer(signal.ITIMER_REAL,0)\n        except BaseException:\n            cleanup_failed=True\n        if B is not None:\n            try:\n                B.close_fds()\n            except BaseException:\n                cleanup_failed=True\n        try:\n            cleanup()\n        except BaseException:\n            cleanup_failed=True\n        if cleanup_failed or SHIM_CUSTODY['failed'] or owned_fds():\n            raise SystemExit(79)\n",
+      "occurrences": 1
+    }
+  ],
+  "completeForward": true,
+  "completeInverse": true,
+  "heldParserClosure": {
+    "gitBlob": "7c3bae73b6344978b8a0d3bb74aa18a49193b2c4",
+    "bytes": 11772,
+    "sha256": "784f34be67466a517b649300eb00a0c59855cb658466381b38446fbf732b6338"
+  },
+  "limits": "All prior actual source/ELF/binary/deadline/resource/selection/namespace caps unchanged. New preallocated own-record bound4 equals the statically derived normal peak and cannot increase any inherited process resource limit.",
+  "normalPeak": [
+    {
+      "context": "ordinary read_control outer + metadata traversal old/next",
+      "maximum": 3
+    },
+    {
+      "context": "binary owner + write_receipt readback outer + metadata traversal old/next",
+      "maximum": 4
+    },
+    {
+      "context": "two physical fixture/output roots and one traversal",
+      "maximum": 3
+    }
+  ],
+  "scope": "Only descriptor acquisition/registration/transfer/cleanup and positive sticky-own-state gates. No GNU action, module admission, ELF algorithm, test flag or namespace policy changed."
+}

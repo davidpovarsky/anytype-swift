@@ -1,0 +1,117 @@
+{
+  "schema": "pinkha-journal838-generated-elf-parser-exact-current-closure-v1",
+  "status": "SOURCE_ONLY_COMPATIBILITY_NOT_RUNTIME_ADMISSION",
+  "oldSource": {
+    "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+    "bytes": 90030,
+    "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+  },
+  "currentGNU8Source": {
+    "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+    "bytes": 148730,
+    "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+  },
+  "existingShim": {
+    "gitBlob": "d4a8082bda77327c6f6f4ca5f46ccc46eda4fde8",
+    "bytes": 19197,
+    "sha256": "33e937796586fcb4215280ae1896f37c101ec5fe3c8800d06ccb748695c9b170"
+  },
+  "cap": {
+    "existingMaximumSourceBytes": 131072,
+    "oldSourceBytes": 90030,
+    "currentFullGNU8CoreBytes": 148730,
+    "capChanged": false
+  },
+  "soleCoreCall": "CORE.elf_metadata(fd,count,tick,charge_elf,reserve_elf) inside binary_open; no Inputs constructor, resolver, retained/current qualifier, GNU action or producer main is called by this shim.",
+  "sourceCallSites": [
+    {
+      "line": 177,
+      "text": "    elf=CORE.elf_metadata(fd,count,tick,charge_elf,reserve_elf)"
+    }
+  ],
+  "sixCompleteDefinitionClosure": [
+    {
+      "name": "require",
+      "bytes": 107,
+      "sha256": "29bff3b66091a12cfe6af2d66eded044e4a6a8e3f397370ef2bab21357dacce1",
+      "oldOffset": 2086,
+      "currentOffset": 2100,
+      "wholeBody": "def require(value, message):\n    if not value:\n        raise RuntimeError(\"GNU finite inputs: \" + message)\n"
+    },
+    {
+      "name": "normalized",
+      "bytes": 562,
+      "sha256": "62470448096628c3a745b3f615d0f01d9493659538c9733da39c67235401caaf",
+      "oldOffset": 3093,
+      "currentOffset": 3107,
+      "wholeBody": "def normalized(path):\n    require(type(path) is str and path.startswith(\"/\") and not path.startswith(\"//\")\n            and \"\\x00\" not in path and \"\\\\\" not in path\n            and all(ord(c) >= 32 and ord(c) != 127 for c in path)\n            and len(os.fsencode(path)) <= LIMITS[\"pathBytes\"], \"closed absolute public path\")\n    value = posixpath.normpath(path)\n    require(value.startswith(\"/\") and not value.startswith(\"//\"), \"one absolute lexical root\")\n    require(len(value.split(\"/\")) - 1 <= LIMITS[\"components\"], \"bounded path components\")\n    return value\n"
+    },
+    {
+      "name": "beneath",
+      "bytes": 80,
+      "sha256": "862b8caf7cb6f865415d3bd196068dd9118d9358db93842f1a24564106509e61",
+      "oldOffset": 3656,
+      "currentOffset": 3670,
+      "wholeBody": "def beneath(path, root):\n    return path == root or path.startswith(root + \"/\")\n"
+    },
+    {
+      "name": "system_path",
+      "bytes": 239,
+      "sha256": "4546a73803bd6f6a8e97e1a731e4faa073d4ca706930db4a9f74792a6d46fba7",
+      "oldOffset": 3737,
+      "currentOffset": 3751,
+      "wholeBody": "def system_path(path):\n    return (path in SYSTEM_FILES or any(beneath(path, root) for root in SYSTEM_ROOTS)\n            or path == GCC_PROGRAM_ROOT or path in GCC_PROGRAM_PATHS.values()\n            or path in GCC_METADATA_PATHS.values())\n"
+    },
+    {
+      "name": "pread_exact",
+      "bytes": 606,
+      "sha256": "be20a82fafe800559dc2fd207972abe3e9423adc564e8c45f0c31f93298d43e3",
+      "oldOffset": 47331,
+      "currentOffset": 101646,
+      "wholeBody": "def pread_exact(fd, count, offset, size, tick, charge, reserve):\n    require(type(count) is int and type(offset) is int and 0 <= count <= 1048576\n            and 0 <= offset <= size and count <= size - offset, \"finite ELF byte range\")\n    result = bytearray()\n    while len(result) < count:\n        tick()\n        requested = min(65536, count - len(result))\n        reserve(requested)\n        data = os.pread(fd, requested, offset + len(result))\n        require(data and len(data) <= count - len(result), \"complete ELF range\")\n        charge(len(data))\n        result.extend(data)\n    return bytes(result)\n"
+    },
+    {
+      "name": "elf_metadata",
+      "bytes": 4792,
+      "sha256": "f080991afdd994810aafbbf5335dbec980dd6e7dfcbfc99bb8f4669fb84fad35",
+      "oldOffset": 47938,
+      "currentOffset": 102253,
+      "wholeBody": "def elf_metadata(fd, size, tick, charge, reserve):\n    head = pread_exact(fd, 64, 0, size, tick, charge, reserve)\n    h = struct.unpack(\"<16sHHIQQQIHHHHHH\", head)\n    require(h[0][:7] == b\"\\x7fELF\\x02\\x01\\x01\" and h[1] in (2, 3)\n            and h[2] == 183 and h[3] == 1 and h[8] == 64 and h[9] == 56\n            and 0 < h[10] <= LIMITS[\"elfProgramHeaders\"], \"bounded ELF64 little-endian AArch64\")\n    table = pread_exact(fd, h[10] * 56, h[5], size, tick, charge, reserve)\n    segments = [struct.unpack(\"<IIQQQQQQ\", table[i:i + 56]) for i in range(0, len(table), 56)]\n    for row in segments:\n        require(row[2] <= size and row[5] <= size - row[2], \"program header within ELF bytes\")\n    interpreter = None\n    loads, dynamics = [], []\n    for row in segments:\n        if row[0] == 1:\n            loads.append(row)\n        elif row[0] == 2:\n            dynamics.append(row)\n        elif row[0] == 3:\n            require(interpreter is None and 1 < row[5] <= LIMITS[\"elfInterpreterBytes\"],\n                    \"one finite PT_INTERP\")\n            raw = pread_exact(fd, row[5], row[2], size, tick, charge, reserve)\n            require(raw.endswith(b\"\\x00\") and b\"\\x00\" not in raw[:-1], \"complete interpreter string\")\n            interpreter = normalized(raw[:-1].decode(\"utf-8\", \"strict\"))\n            require(system_path(interpreter), \"PT_INTERP stays in closed public system namespaces\")\n    require(len(dynamics) <= 1, \"one finite PT_DYNAMIC\")\n    needed, strings, string_table = [], {}, None\n    if dynamics:\n        dynamic = dynamics[0]\n        require(dynamic[5] % 16 == 0 and dynamic[5] // 16 <= LIMITS[\"elfDynamicTags\"],\n                \"bounded dynamic tag table\")\n        raw = pread_exact(fd, dynamic[5], dynamic[2], size, tick, charge, reserve)\n        tags, ended = {}, False\n        for i in range(0, len(raw), 16):\n            tag, val = struct.unpack(\"<qQ\", raw[i:i + 16])\n            if tag == 0:\n                ended = True\n                break\n            if tag == 1:\n                needed.append(val)\n                require(len(needed) <= LIMITS[\"elfNeededNames\"], \"bounded DT_NEEDED names\")\n            elif tag in (5, 10, 14, 15, 29):\n                require(tag not in tags, \"unique dynamic string selector\")\n                tags[tag] = val\n        require(ended, \"complete dynamic terminator\")\n        if needed or any(tag in tags for tag in (14, 15, 29)):\n            require(5 in tags and 10 in tags and 0 < tags[10] <= size,\n                    \"complete positive dynamic string selectors within the whole ELF\")\n            candidates = [row[2] + tags[5] - row[3] for row in loads\n                          if row[3] <= tags[5] and tags[5] - row[3] <= row[5]\n                          and tags[10] <= row[5] - (tags[5] - row[3])]\n            require(len(candidates) == 1, \"unambiguous complete file-backed string table\")\n            string_table = {\"fileOffset\": candidates[0], \"declaredBytes\": tags[10],\n                            \"addressedRangeBytes\": 0, \"addressedRanges\": 0}\n            # The full declared extent is validated above. Only explicitly\n            # referenced strings are read; unreferenced symbol names are opaque.\n            # The original 1 MiB allowance limits all actual string range reads,\n            # not the size of a wholly file-backed table that is never copied.\n            def string_at(offset):\n                require(type(offset) is int and 0 <= offset < tags[10],\n                        \"dynamic string offset within the complete declared table\")\n                count = min(4097, tags[10] - offset)\n                require(string_table[\"addressedRangeBytes\"] + count <= LIMITS[\"elfStringTableBytes\"],\n                        \"aggregate addressed dynamic-string allowance before any read\")\n                raw_string = pread_exact(fd, count, candidates[0] + offset, size,\n                                         tick, charge, reserve)\n                string_table[\"addressedRangeBytes\"] += len(raw_string)\n                string_table[\"addressedRanges\"] += 1\n                end = raw_string.find(b\"\\x00\")\n                require(end >= 0, \"terminated dynamic string within4097 original bytes\")\n                return raw_string[:end].decode(\"utf-8\", \"strict\")\n            needed = [string_at(offset) for offset in needed]\n            for tag, label in ((14, \"soname\"), (15, \"rpath\"), (29, \"runpath\")):\n                if tag in tags:\n                    strings[label] = string_at(tags[tag])\n    return {\"class\": 64, \"endianness\": \"little\", \"machine\": 183, \"type\": h[1],\n            \"programHeaders\": h[10], \"interpreter\": interpreter,\n            \"neededNames\": needed, \"declaredDynamicStrings\": strings,\n            \"dynamicStringTable\": string_table,\n            \"dynamicStringsAreNotFilesystemDiscovery\": True}\n"
+    }
+  ],
+  "exactConstantBlocks": [
+    {
+      "body": "SYSTEM_ROOTS = (\"/usr/bin\", \"/bin\", \"/usr/lib\", \"/lib\", \"/lib64\", \"/usr/include\")\nSYSTEM_FILES = (\"/etc/ld.so.cache\",)\nGCC_PROGRAM_ROOT = \"/usr/libexec/gcc/aarch64-linux-gnu/13\"\nGCC_PROGRAM_PATHS = {role: GCC_PROGRAM_ROOT + \"/\" + role\n                     for role in (\"cc1\", \"as\", \"collect2\", \"ld\")}\nGCC_METADATA_PATHS = {\n    \"gcc-lto-wrapper-metadata\": GCC_PROGRAM_ROOT + \"/lto-wrapper\",\n    \"gcc-link-plugin-metadata\": GCC_PROGRAM_ROOT + \"/liblto_plugin.so\"\n}\n",
+      "bytes": 464,
+      "sha256": "fff3c41e35ef9fe94225a89f7547d230744911d4520bec74b23138b852c4a8cf",
+      "oldOffset": 425,
+      "currentOffset": 439
+    },
+    {
+      "body": "LIMITS = {\n    \"symlinkHops\": 8, \"components\": 32, \"pathBytes\": 4096,\n    \"namespaces\": 1024, \"logicalPaths\": 4096, \"tools\": 64, \"toolBytes\": 67108864,\n    \"allToolBytes\": 201326592, \"headers\": 1024, \"headerBytes\": 1048576,\n    \"allHeaderBytes\": 16777216, \"linkMetadataFiles\": 64,\n    \"allLinkMetadataBytes\": 16777216, \"allReadBytes\": 234881024,\n    \"elfProgramHeaders\": 128, \"elfDynamicTags\": 4096,\n    \"elfStringTableBytes\": 1048576, \"elfNeededNames\": 128,\n    \"elfInterpreterBytes\": 4096, \"commandOutputBytes\": 131072\n}",
+      "bytes": 522,
+      "sha256": "834cd1a7d80ee06cefa39b7444382d68023f030ae6914ea1038b8a02298c5420",
+      "oldOffset": 1033,
+      "currentOffset": 1047
+    }
+  ],
+  "requiredImportedNamespaces": [
+    "os.pread",
+    "os.fsencode",
+    "posixpath.normpath",
+    "struct.unpack"
+  ],
+  "boundCallerCallbacks": [
+    "tick",
+    "charge",
+    "reserve"
+  ],
+  "scope": "Retain the already-pinned local 90030-byte module solely as the complete current-byte-identical generated-ELF parser closure under the unchanged 128KiB read ceiling. The adapter separately requires full current GNU8 module2e6fd at preparation8; no old GNU5 observation or resolver authority substitutes. Whole module load remains from existing pinned source; no new arbitrary parser/allowance is introduced.",
+  "actualStatus": "NOT_RUN; source comparison only",
+  "preservedDocumentaryDraft": {
+    "gitBlob": "e291d6e801128107152506919300820b98dceaa2",
+    "bytes": 11569,
+    "sha256": "d041f650d2cfeefec7788328508b2bfab6763bde0f3160f1346a10bf624615b4",
+    "correction": "Use the exact source call spelling/count/charge_elf/reserve_elf, and omit an unnecessary prose builtin inventory. Both compared sources and all six function/constant spans are unchanged."
+  }
+}

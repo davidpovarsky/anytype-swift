@@ -1,0 +1,335 @@
+{
+  "schema": "pinkha-gnu8-portable-received-witness-contract-v1",
+  "status": "SOURCE_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_ONE_ROOT_ACTUAL",
+  "sources": {
+    "worker": {
+      "gitBlob": "4ab33722b78a9a08f10e2461ef9b8c79aee43593",
+      "bytes": 943664,
+      "sha256": "a9ba223f6fabfcfaa5d642a15a32c188a2b1590fa33af2abc217bf14ff24e9ee"
+    },
+    "template": {
+      "gitBlob": "768f8c146a1c2a4c581549cf0a27d8e5bd8e5a13",
+      "bytes": 49534,
+      "sha256": "204d4605a8b35013abf7211017de6c2be16790afe642719e10e348a29642d44d"
+    },
+    "configuration": {
+      "gitBlob": "972ce408f998d4aef6ddb54f7fa3166211f3fb29",
+      "bytes": 20570,
+      "sha256": "7de1c12f905cff7b91a449798046c03290bc8c420ec7f47c875f9e363cd5553e"
+    },
+    "sourceBundle": {
+      "gitBlob": "80668fd422b3df2ac17740bd3f82b4387cf5242d",
+      "bytes": 192324,
+      "sha256": "f48a2140793b4f1379f7d7f5044745ac93c7df0ffb207328dca7d4867183f602"
+    },
+    "genuineDataBundle": {
+      "gitBlob": "b832221360198d685c0e890ecb7089837e9a9f83",
+      "bytes": 681154,
+      "sha256": "985966dc5d90d7e6c689e8ab7d731e5a52426308097889a5cfa2a5c2ad74466f"
+    },
+    "compositionProof": {
+      "gitBlob": "e1bd5c48c2c90b14937b67828a6c721a7e4d919c",
+      "bytes": 138337,
+      "sha256": "d131bdcda764230d8f910a1ff8444b65645ab2b3bc3056909302a3878d456dbc"
+    },
+    "consumer": {
+      "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+      "bytes": 82285,
+      "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+    },
+    "core": {
+      "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+      "bytes": 148730,
+      "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+    },
+    "sourceExcerpts": {
+      "core": {
+        "gitBlob": "126c33d79c5cc9bba6e6d93c27b41c1c4f425bd5",
+        "bytes": 118594,
+        "sha256": "e875dac4e27e40038b6334120700387d12d9f124ea3a645f84bb5afd26fb98d8"
+      },
+      "consumer": {
+        "gitBlob": "147884bbe423e2b725bdb3131daea1da4f32164b",
+        "bytes": 25323,
+        "sha256": "afea9a914153b31034144cc4266a9b4c3eac5524eb11efe5d69f66cf331db016"
+      }
+    }
+  },
+  "authority": {
+    "rootOwnsReviewAndSingleDispatch": true,
+    "EHasNotParsedOrExecutedPython": true,
+    "oneActualOnlyAfterReview": true,
+    "priorAcceptedSuitesReplayed": false,
+    "old64Faults": "Already accepted; not repeated.",
+    "old26ResolverFaults": "Already accepted; not repeated.",
+    "old30EntryActionLoaderFaults": "Already accepted; not repeated.",
+    "currentPhysicalOrGNUAcceptance": false,
+    "nativeEventsAccepted": 0
+  },
+  "sourceIsolation": {
+    "selectedDefinitionRoots": 63,
+    "selectedModuleFunctions": 31,
+    "selectedClassMethods": 32,
+    "constantDeclarations": 45,
+    "constantNames": 46,
+    "constructors": "Two complete exact pure constructors: core Inputs and consumer Reader. Core uses the already-received genuine selected23 rows, without restoration or physical admission.",
+    "classCount": 2,
+    "dynamicAdapter": "Exact owned_input_type defines the actual OwnedInputs subclass on invocation.",
+    "definitionLoading": "AST pins each selected whole function/constant span, then compiles definitions only in a closed namespace. All original imports, assignment execution, main, CATEGORIES.update and other module calls are excluded.",
+    "constantEvaluation": "Inert literals/tuples/lists/sets/dicts, prior fixed names, simulated flags, Add/BitOr and exact four-role dict-comprehension only. Actual two-name tuple declaration is explicitly destructured.",
+    "sourcesDeliveredAsExcerpts": true,
+    "originBinding": "The complete original 2e6fd/5dd382 bodies were already received and source-reviewed. This proof reconstructs every excerpt byte from exact origin slices plus only LF separators; actual worker verifies each excerpt and each selected whole span.",
+    "unselectedOrUnusedAPIs": "The worker does not claim the closed definition namespace supports arbitrary module use. Read/payload/general admission and GNU8Observation construction are not invoked.",
+    "noRealTargetOS": "The selected source os/signal globals are fixed synthetic objects; no open/import/exec/compile builtin is supplied to selected code. Real AST compile/definition exec occurs only in the finite harness.",
+    "selectedSafeModules": [
+      "stat",
+      "base64",
+      "posixpath",
+      "PurePosixPath",
+      "hashlib",
+      "json",
+      "re",
+      "struct",
+      "zlib"
+    ],
+    "noInputsRestore": true
+  },
+  "resourcePolicy": {
+    "inheritedSourceLimits": {
+      "perSourceBytes": 131072,
+      "aggregateSourceBytes": 196608,
+      "sourceBundleBytes": 327680,
+      "configurationBytes": 32768
+    },
+    "actualSourceBytes": {
+      "core": 118594,
+      "consumer": 25323,
+      "total": 143917
+    },
+    "newReceivedDataLane": {
+      "decodedBytes": 510397,
+      "decodedCap": 524288,
+      "armourBytes": 681154,
+      "armourCap": 704512,
+      "perOriginalMaximum": 205280,
+      "threeExactRows": true,
+      "prospectiveBeforeEachDecode": true,
+      "inheritedSourceAllowanceChanged": false
+    },
+    "CPU": {
+      "softCeiling": 10,
+      "hardCeiling": 12
+    },
+    "addressSpaceBytes": 268435456,
+    "fileSizeBytes": 0,
+    "coreDumpBytes": 0,
+    "descriptorCeiling": 32,
+    "wallSeconds": 15,
+    "outerSeconds": 25,
+    "maximumStdoutBytes": 16384,
+    "ASTNodeVisits": 100000,
+    "simulatedOperationCap": 4096,
+    "sourceOrDataFilesystemReads": 0,
+    "childProcesses": 0,
+    "limits": "Each applied soft/hard pair is the minimum of inherited limits and unchanged ceilings; actual before/applied pairs retained. No counter reset, fresh-worker RSS/CPU or new target-input allowance.",
+    "alarm": "Original inherited timer must be zero; fixed absolute timer spans work and remains subject to post-flush checkpoint. Prior handler is restored; restoration failures force FAIL."
+  },
+  "syntheticCases": [
+    {
+      "name": "custody/returned-file-transfer",
+      "assertion": "Exact base resolve return enters Reader; one release and current copied metadata audit close all returned descriptors.",
+      "expectedStickyFailed": false,
+      "expectedPositiveAllClosed": true,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/recorded-directory-transfer",
+      "assertion": "Exact recorded-directory return enters the same Reader and releases once.",
+      "expectedStickyFailed": false,
+      "expectedPositiveAllClosed": true,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/registration-before-insert",
+      "assertion": "Real returned-descriptor registry assignment fails before insertion; preallocated pending entry owns the one cleanup close.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": true,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/registration-after-insert",
+      "assertion": "Partial dict insertion raises; its retained uncertain row is never closed twice.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": false,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/registration-cleanup-close-before-effect",
+      "assertion": "Assignment fails and cleanup close raises before effect; pending uncertainty retains the still-active leaf.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": false,
+      "expectedResidualSyntheticActiveFDs": 1
+    },
+    {
+      "name": "custody/registration-cleanup-close-after-effect",
+      "assertion": "Assignment fails and cleanup close raises after effect; unresolved pending custody is not guessed closed.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": false,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/outer-mask-restore-after-registration",
+      "assertion": "Synthetic outer signal restoration fails only after real Reader registration; no return escapes and one later close remains owned.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": false,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/unreturned-core-ancestor-close",
+      "assertion": "Exact core ancestor close fails before transfer; core retains that uncertainty and closes the unreturned leaf once.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": false,
+      "expectedResidualSyntheticActiveFDs": 1
+    },
+    {
+      "name": "custody/uncertain-return-plus-independent-return",
+      "assertion": "One returned leaf has uncertain close while another stays certain; final cleanup closes only the independent certain leaf.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": false,
+      "expectedResidualSyntheticActiveFDs": 1
+    },
+    {
+      "name": "custody/post-close-bookkeeping-failure",
+      "assertion": "Exact Reader release closes then registry deletion fails; the premarked row prevents a second close.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": false,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/original-owner-cannot-retire",
+      "assertion": "Exact release_core refuses permanent slot zero.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": true,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/temporary-owner-with-return-cannot-retire",
+      "assertion": "Exact release_core refuses while its returned Reader handle remains live; cleanup retains both obligations.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": true,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/uncertain-core-owner-cannot-retire",
+      "assertion": "Actual core acquire/cleanup creates uncertain ownership independently of Reader failure; retirement checks core custody and refuses.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": false,
+      "expectedResidualSyntheticActiveFDs": 1
+    },
+    {
+      "name": "custody/failed-empty-core-owner-cannot-retire",
+      "assertion": "Core close succeeds but mask restoration fails; no FD remains, yet exact core failed state prevents retirement.",
+      "expectedStickyFailed": true,
+      "expectedPositiveAllClosed": true,
+      "expectedResidualSyntheticActiveFDs": 0
+    },
+    {
+      "name": "custody/forty-four-positive-temporary-retirements",
+      "assertion": "Four eleven-checker phases use actual constructors, resolver, release and release_core; only slot one recycles, slot zero remains, peak owners two.",
+      "expectedStickyFailed": false,
+      "expectedPositiveAllClosed": true,
+      "expectedResidualSyntheticActiveFDs": 0
+    }
+  ],
+  "genuinePositive": {
+    "name": "genuine/genuine-additional-refresh-originals",
+    "pins": {
+      "retained": {
+        "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+        "bytes": 205280,
+        "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+      },
+      "packet": {
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+      },
+      "additional": {
+        "gitBlob": "4d10ca447cd11da9a78801a406de9db1c8621ac8",
+        "bytes": 152191,
+        "sha256": "059d91ff44566a29512915bb4305905475a544d4bbda8a033424b8626bad062e"
+      }
+    },
+    "sequence": [
+      "core.qualify_retained_prefix(retained_raw,packet_raw)",
+      "core.qualify_additional_refresh(additional_raw,retained)"
+    ],
+    "selectedInputsRestoreCalled": false,
+    "oldGzipMember": "The exact original 62,706-byte gzip member for the whole ff0d capsule is decoded by the new defining helper, not recompressed by this witness.",
+    "expectedCurrentLedgerSHA256": "d347ce6e7d5642fda418acaeb1fa59afaa8288b9fd55bb797d9e22cb553928f2",
+    "expectedPriorLedgerSHA256": "1c53c44ac9d0fce241c3dec49e44244bef4e8a312fb59d8ee33375171a17744a",
+    "expectedCounts": {
+      "files": 50,
+      "namespaces": 23,
+      "symlinks": 16,
+      "logicalAliases": 77,
+      "newFiles": 9,
+      "newLinks": 4,
+      "newNamespaces": 0
+    },
+    "additionalChargedBytes": 39813986,
+    "chargedBeforeFreshReads": 106553615,
+    "originalRetainedActions": 19,
+    "originalFailedAggregateStillFalse": true,
+    "pureQualificationOnly": true,
+    "simulatedAndActualTargetOperations": 0
+  },
+  "caseBoundary": {
+    "total": 16,
+    "synthetic": 15,
+    "genuineReceivedPositive": 1,
+    "repeatedCleanup": "Every case repeats bounded close only to assert no second numeric close. It does not retry unknown closure.",
+    "temporaryOwnerIterations": 44,
+    "maximumLiveCoreOwnersInSerialCase": 2,
+    "unchangedMaximumOwnerSlots": 7,
+    "unchangedReaderFDCap": 8,
+    "unchangedCoreRecordsPerOwner": 33,
+    "borrowedDescriptor900Untouched": true,
+    "unknownSyntheticPathsFail": true,
+    "postFailureNewWorkRefusesBeforeOpen": true
+  },
+  "originalOutput": {
+    "schema": "pinkha-gnu8-portable-received-witness-result-v1",
+    "successStatus": "PASS_RECEIVED_GNU8_PORTABLE_WITNESS_NOT_RUNTIME_ACCEPTANCE",
+    "failureStatus": "FAIL_RECEIVED_GNU8_PORTABLE_WITNESS",
+    "completeCasesRequired": 16,
+    "originalProviderAndWholeStdoutRequired": true,
+    "providerExit0Required": true,
+    "noTruncationRequired": true,
+    "RootIndependentQualificationRequired": true,
+    "scope": "Only the exact received-code/received-data witness; no host files, GNU actions, Go metadata, native tests or current physical admission are qualified."
+  },
+  "dependencies": {
+    "consumerSourcePeer": {
+      "gitBlob": "ae4ebdf853bb82cd7aeae59df719d5b49bface6b",
+      "bytes": 17220,
+      "sha256": "1b5e16ea9b34a7355d53adec382c51ed61b3486b0231a3a4bc7553d0aa6e3405"
+    },
+    "custodyScopePeer": {
+      "gitBlob": "0fab5719fa43d728edd4a1144969c00065276837",
+      "bytes": 17829,
+      "sha256": "85e3744fe62947ea4ab73260c35e369e7dd9edbe05f316789db198fd4f15a13d"
+    },
+    "coreSourcePeer": {
+      "gitBlob": "ceda16c75cb83fa2012dbd40eacf01003831a993",
+      "bytes": 13047,
+      "sha256": "7d6393c9d01ddff47be4e5fa81665d6bb1043b7b4b0d0ac818782fdc0880f099"
+    },
+    "finalProducerPeer": {
+      "gitBlob": "341fd1415590a6d8b6a19290ad85f7b2b4a25ea2",
+      "bytes": 25941,
+      "sha256": "0581308e7e5f51ff713fb329b52f148328f6bba2b2a07b907925ad403d6a76dd"
+    }
+  },
+  "remaining": "One Root-owned actual witness after independent source review. A genuine successful GNU8 original plus current resource/input/source/cache/release gates remain mandatory for any consumer/runtime use."
+}

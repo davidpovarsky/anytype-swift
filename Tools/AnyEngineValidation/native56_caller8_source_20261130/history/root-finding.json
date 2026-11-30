@@ -1,0 +1,91 @@
+{
+  "schema": "pinkha-native56-caller8-root-source-finding-v1",
+  "status": "SOURCE_REVIEW_BLOCK_BEFORE_ANY_EXECUTION",
+  "sourceTuple": [
+    {
+      "role": "worker",
+      "pin": {
+        "gitBlob": "36763baa329c200251cd92a3ff4b6715c3e714ca",
+        "bytes": 193438,
+        "sha256": "5fb33148abb1901a1f38b8832ab105010a441ed0feb84ae10ff3df083d5e361c"
+      }
+    },
+    {
+      "role": "template",
+      "pin": {
+        "gitBlob": "da8a281a22f227c4e222f05dfea3948ff6450c78",
+        "bytes": 43351,
+        "sha256": "fbe0c889f753f912823986c4cad5b4f11f72589a601296a3c2ef2f08d4468e86"
+      }
+    },
+    {
+      "role": "config",
+      "pin": {
+        "gitBlob": "5878ea294ea8e444e28bf434ee8cdadf9702a494",
+        "bytes": 2783,
+        "sha256": "aa85d8c567c52bd4699eb7161fc7bb7eae40ca1cd3a50daa4ac04feeb1fc1372"
+      }
+    },
+    {
+      "role": "bundle",
+      "pin": {
+        "gitBlob": "10960bf24eaa7e0274d19481a5e140dea8400d82",
+        "bytes": 147210,
+        "sha256": "82dea08dacadc46b01ba874e6a0b257fb42f321ee86542ed316928d6fe4f69d8"
+      }
+    },
+    {
+      "role": "proof",
+      "pin": {
+        "gitBlob": "9451eac929705f8244ddcc6734b44063e3da0470",
+        "bytes": 90907,
+        "sha256": "a8e05c52f5c18942236a2112fdcac0e648049762e16503e3b89c1eb75a1cab8d"
+      }
+    },
+    {
+      "role": "contract",
+      "pin": {
+        "gitBlob": "e06b18fa17aea7ce717ea7b23be82462c67e0e2f",
+        "bytes": 11239,
+        "sha256": "a1b41d188645062b7e73ec10cafb0960dfa20dc319dda8ab969be5f20221d4b2"
+      }
+    }
+  ],
+  "subjectSourceUnchanged": true,
+  "subjectSource": {
+    "gitBlob": "13f37cf2e2ac07836f83b76b5a063e5c6a342b7d",
+    "bytes": 110213,
+    "sha256": "3695f97694a697a62f33db1cd5a47778e06f29310e7304eb7c41aa0a9b89df96"
+  },
+  "findings": [
+    {
+      "code": "UNANCHORED_MODULE_FUNCTION_REPLACEMENT_MATCHED_CLASS_METHOD",
+      "ruleIndex": 9,
+      "label": "closed new caller configuration and exact eight-case result",
+      "completeBefore": "def perform(self):\n        self.record(\"perform\")\n        self.perform_calls += 1\n        self.owner.phase = \"SIMULATED_PERFORM\"\n        if self.name in (\"failed_gnu_constructor_custody_retained\",\"failed_after_pass_retained\",\n                         \"earlier_failure_survives_final_deadline\"):\n            raise self.failure\n        return {\"primary\":{\"synthetic\":True,\"name\":\"primary\"},\n                \"terminal\":{\"synthetic\":True,\"name\":\"terminal\"}}\n",
+      "completeAfterPin": {
+        "bytes": 4294,
+        "sha256": "202239be7b7b53bb242bd7ad9dd8a2dd30597d284b579fa8a05af9fd6e61a412"
+      },
+      "sourceOffset": 23470,
+      "completeSourceSpan": "    def perform():\n    global ACTIVE\n    need(sys.platform == \"linux\", \"resource-counter units are Linux KiB\")\n    apply_limits()\n",
+      "explanation": "The eleven-rule proof records this rule's before body as the new Fixture.perform(self) method (454 bytes), not the module-level perform. The replacement leaves the class indentation prefix before def but places the replacement body at the same four-space indentation as that def. Its first statement cannot be a body of that function."
+    },
+    {
+      "code": "PRIOR_SIXTEEN_MAIN_LEFT_UNCHANGED",
+      "moduleFunctionOffset": 35405,
+      "sourceSpan": "\ndef perform():\n    global ACTIVE\n    need(sys.platform == \"linux\", \"resource-counter units are Linux KiB\")\n    apply_limits()\n    install_deadline()\n    config_raw = CONFIG_TEXT.encode(\"ascii\")\n    need(len(config_raw) <= 32768, \"inherited closed configuration byte ceiling\")\n    exact(config_raw, harness_json(CONFIG_PIN_TEXT), \"configuration\")\n    config = harness_json(config_raw)\n    need(set(config) == {\n        \"schema\", \"bundle\", \"dataBundle\", \"sourceOrder\", \"subjects\", \"dataPins\",\n        \"custodyCaseNames\", \"genuineCaseName\", \"expectedCaseNames\",\n        \"receivedSourceRecords\", \"receivedSourceBytes\", \"receivedDataRecords\",\n        \"receivedDataBytes\", \"selectedDefinitionRoots\", \"constantDeclarations\",\n        \"constantNames\", \"maxBundleBytes\", \"maxConfigBytes\", \"maxSourceBytes\",\n        \"maxAggregateSourceBytes\", \"maxDataArmourBytes\", \"maxDataBytes\",\n        \"maxASTNodes\", \"maxFakeCalls\", \"wallSeconds\", \"outerSeconds\", \"maxOutputBytes\",\n        \"expectedCurrentLedgerSHA256\", \"expectedPriorLedgerSHA256\"\n    }, \"closed received-only configuration\")\n    need(config[\"schema\"] == \"pinkha-gnu8-portable-received-witness-config-v1\"\n         and config[\"sourceOrder\"] == [\"core\", \"consumer\"]\n         and set(config[\"subjects\"]) == {\"core\", \"consumer\"}\n         and set(config[\"dataPins\"]) == {\"retained\", \"packet\", \"additional\"}\n         and (config[\"maxBundleBytes\"], config[\"maxConfigBytes\"], config[\"maxSourceBytes\"],\n              config[\"maxAggregateSourceBytes\"], config[\"maxASTNodes\"], config[\"maxFakeCalls\"],\n              config[\"wallSeconds\"], config[\"outerSeconds\"], config[\"maxOutputBytes\"]) ==\n             (327680, 32768, 131072, 196608, 100000, 4096, 15, 25, 16384)\n         and (config[\"maxDataArmourBytes\"], config[\"maxDataBytes\"]) == (704512, 524288),\n         \"inherited source/resource caps and separate newly bounded data lane\")\n    for role in (\"core\", \"consumer\"):\n        spec = config[\"subjects\"][role]\n        need(set(spec) == {\"source\", \"origin\", \"defini",
+      "explanation": "The later module-level perform still parses the old GNU8 source/data configuration, uses CUSTODY_CASES/GENUINE_CASE/load_data_bundle, and attempts old fifteen-plus-one execution. In the assembled new witness these declarations/loaders were removed. It contradicts the new closed eight-case contract even separately from the preceding indentation error."
+    }
+  ],
+  "noActualOrPythonParsePerformed": true,
+  "noTargetFilesystemAction": true,
+  "noProductRuntimeFinding": true,
+  "noOriginalAcceptedSuiteReplayed": true,
+  "requiredCorrection": [
+    "Preserve the entire immutable original tuple and this source finding as UNRUN.",
+    "Restore the exact intended Fixture.perform(self) definition.",
+    "Replace only the complete anchored module-level perform definition; use explicit line boundary/context, uniqueness and full inverse checks.",
+    "Regenerate exact worker/template/proof/contract pins; independently review complete corrected composition and eight-case isolation before the ONE actual. Original source methods and acceptance assertions must remain unchanged."
+  ]
+}
