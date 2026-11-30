@@ -1,0 +1,356 @@
+{
+  "schema": "pinkha-application-input-boundaries-actual-v1",
+  "status": "PASS",
+  "selectors": [
+    "test_authored_seed_preserves_whole_original_nonpin_metadata",
+    "test_complete_graph_rejects_extra_missing_duplicate_and_changed_remote",
+    "test_whole_inventory_rejects_resource_mode_link_and_membership_drift",
+    "test_inactive_inputs_stop_before_owner_import_or_filesystem_creation",
+    "test_legacy_product_and_packages_marker_are_not_application_acceptance"
+  ],
+  "testsExecuted": 5,
+  "errors": 0,
+  "failures": 0,
+  "elapsedSeconds": 0.0940083500026958,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "limits": {
+    "wallSeconds": 15,
+    "cpuSeconds": 10,
+    "addressSpaceBytes": 268435456
+  },
+  "AST": [
+    {
+      "name": "application_inputs.py",
+      "nodes": 8700
+    },
+    {
+      "name": "build_application.py",
+      "nodes": 11639
+    },
+    {
+      "name": "application_installer_owner.py",
+      "nodes": 11107
+    },
+    {
+      "name": "application_descendants.py",
+      "nodes": 4735
+    }
+  ],
+  "inputsBefore": [
+    {
+      "path": "after/application_inputs.py",
+      "bytes": 49954,
+      "sha256": "6449ccc96637a7e1473b8ac9be8d80e0f450fd8374f69e9de9d760401e714600",
+      "gitBlob": "96253c468737cdca4e4115fb46ad97a7af1d9dcb",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136286,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 49954,
+        "st_mtime_ns": 1796029139836625500,
+        "st_ctime_ns": 1796029139836625500
+      }
+    },
+    {
+      "path": "after/build_application.py",
+      "bytes": 72218,
+      "sha256": "4a2ea791b8c25b6f4755ba85a03f66b753550e08a2d9b5e23108de48289ae6b0",
+      "gitBlob": "00d10db3dcdcd0032a7069eaf42759b64e1e8937",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136318,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 72218,
+        "st_mtime_ns": 1796029192542639200,
+        "st_ctime_ns": 1796029192542639200
+      }
+    },
+    {
+      "path": "after/application_installer_owner.py",
+      "bytes": 65775,
+      "sha256": "f09004eb5e06fa6ea3672df73abf743d0fbfd406efffefc2bfef35161a27e8a1",
+      "gitBlob": "9304b4047b93cbe1333b0ca68d6d5f29ff4d3d04",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136319,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 65775,
+        "st_mtime_ns": 1796029192551822353,
+        "st_ctime_ns": 1796029192551822353
+      }
+    },
+    {
+      "path": "after/application_descendants.py",
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136320,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 31012,
+        "st_mtime_ns": 1796029192551949174,
+        "st_ctime_ns": 1796029192551949174
+      }
+    },
+    {
+      "path": "after/application-inputs.json",
+      "bytes": 4744,
+      "sha256": "2c7aa88d08dbc8c2f67349c271fc76a596b4c2d3b7f019add8320d415d4d7248",
+      "gitBlob": "6266ffd9cbce6199f4a809e6ed2f44f362eea56a",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136372,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 4744,
+        "st_mtime_ns": 1796029192588264327,
+        "st_ctime_ns": 1796029192588264327
+      }
+    },
+    {
+      "path": "before/current-main56-inputs.json",
+      "bytes": 23313,
+      "sha256": "f40a85ca81aff02fb0f1dc14a1d1e1ab07c6e30a1e42c2f8d507c15c255d316a",
+      "gitBlob": "a6e30f428982a444ae24aee979334bbf02f394f8",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136185,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 23313,
+        "st_mtime_ns": 1796027958254254456,
+        "st_ctime_ns": 1796027958254254456
+      }
+    },
+    {
+      "path": "before/main56-original-seed.json",
+      "bytes": 15183,
+      "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+      "gitBlob": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136435,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 15183,
+        "st_mtime_ns": 1796029138980008755,
+        "st_ctime_ns": 1796029138980008755
+      }
+    },
+    {
+      "path": "before/application-source.json",
+      "bytes": 4653,
+      "sha256": "1d2d728ce3acaf590b74292df212f267267dd9630e6b154f26fd0506036df864",
+      "gitBlob": "ddbfdd068fe03774b743b907a467c1ae9f32271e",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136188,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 4653,
+        "st_mtime_ns": 1796027959332764386,
+        "st_ctime_ns": 1796027959332764386
+      }
+    },
+    {
+      "path": "test_application_inputs.py",
+      "bytes": 6970,
+      "sha256": "56f3596311f9d448e59e88697f2d12223c020d5d308cf819eecba6081b0a6d47",
+      "gitBlob": "559f0d3fc0d8bab0da6f849a83f69860482f2a61",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136452,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 6970,
+        "st_mtime_ns": 1796029191725872081,
+        "st_ctime_ns": 1796029191725872081
+      }
+    },
+    {
+      "path": "run_new_boundaries.py",
+      "bytes": 4046,
+      "sha256": "6269dff77dc89e729dc5de35ee119c127315048aa26a0697975254347ef7af11",
+      "gitBlob": "c89aaf6099a2154809e7aa0e86e5ad5d5176c528",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136458,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 4046,
+        "st_mtime_ns": 1796029251551293294,
+        "st_ctime_ns": 1796029251551293294
+      }
+    }
+  ],
+  "inputsAfter": [
+    {
+      "path": "after/application_inputs.py",
+      "bytes": 49954,
+      "sha256": "6449ccc96637a7e1473b8ac9be8d80e0f450fd8374f69e9de9d760401e714600",
+      "gitBlob": "96253c468737cdca4e4115fb46ad97a7af1d9dcb",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136286,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 49954,
+        "st_mtime_ns": 1796029139836625500,
+        "st_ctime_ns": 1796029139836625500
+      }
+    },
+    {
+      "path": "after/build_application.py",
+      "bytes": 72218,
+      "sha256": "4a2ea791b8c25b6f4755ba85a03f66b753550e08a2d9b5e23108de48289ae6b0",
+      "gitBlob": "00d10db3dcdcd0032a7069eaf42759b64e1e8937",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136318,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 72218,
+        "st_mtime_ns": 1796029192542639200,
+        "st_ctime_ns": 1796029192542639200
+      }
+    },
+    {
+      "path": "after/application_installer_owner.py",
+      "bytes": 65775,
+      "sha256": "f09004eb5e06fa6ea3672df73abf743d0fbfd406efffefc2bfef35161a27e8a1",
+      "gitBlob": "9304b4047b93cbe1333b0ca68d6d5f29ff4d3d04",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136319,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 65775,
+        "st_mtime_ns": 1796029192551822353,
+        "st_ctime_ns": 1796029192551822353
+      }
+    },
+    {
+      "path": "after/application_descendants.py",
+      "bytes": 31012,
+      "sha256": "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
+      "gitBlob": "28abb17f585261d6f3a46c894ed588755e4d0d8f",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136320,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 31012,
+        "st_mtime_ns": 1796029192551949174,
+        "st_ctime_ns": 1796029192551949174
+      }
+    },
+    {
+      "path": "after/application-inputs.json",
+      "bytes": 4744,
+      "sha256": "2c7aa88d08dbc8c2f67349c271fc76a596b4c2d3b7f019add8320d415d4d7248",
+      "gitBlob": "6266ffd9cbce6199f4a809e6ed2f44f362eea56a",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136372,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 4744,
+        "st_mtime_ns": 1796029192588264327,
+        "st_ctime_ns": 1796029192588264327
+      }
+    },
+    {
+      "path": "before/current-main56-inputs.json",
+      "bytes": 23313,
+      "sha256": "f40a85ca81aff02fb0f1dc14a1d1e1ab07c6e30a1e42c2f8d507c15c255d316a",
+      "gitBlob": "a6e30f428982a444ae24aee979334bbf02f394f8",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136185,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 23313,
+        "st_mtime_ns": 1796027958254254456,
+        "st_ctime_ns": 1796027958254254456
+      }
+    },
+    {
+      "path": "before/main56-original-seed.json",
+      "bytes": 15183,
+      "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+      "gitBlob": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136435,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 15183,
+        "st_mtime_ns": 1796029138980008755,
+        "st_ctime_ns": 1796029138980008755
+      }
+    },
+    {
+      "path": "before/application-source.json",
+      "bytes": 4653,
+      "sha256": "1d2d728ce3acaf590b74292df212f267267dd9630e6b154f26fd0506036df864",
+      "gitBlob": "ddbfdd068fe03774b743b907a467c1ae9f32271e",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136188,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 4653,
+        "st_mtime_ns": 1796027959332764386,
+        "st_ctime_ns": 1796027959332764386
+      }
+    },
+    {
+      "path": "test_application_inputs.py",
+      "bytes": 6970,
+      "sha256": "56f3596311f9d448e59e88697f2d12223c020d5d308cf819eecba6081b0a6d47",
+      "gitBlob": "559f0d3fc0d8bab0da6f849a83f69860482f2a61",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136452,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 6970,
+        "st_mtime_ns": 1796029191725872081,
+        "st_ctime_ns": 1796029191725872081
+      }
+    },
+    {
+      "path": "run_new_boundaries.py",
+      "bytes": 4046,
+      "sha256": "6269dff77dc89e729dc5de35ee119c127315048aa26a0697975254347ef7af11",
+      "gitBlob": "c89aaf6099a2154809e7aa0e86e5ad5d5176c528",
+      "metadata": {
+        "st_dev": 65040,
+        "st_ino": 136458,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_size": 4046,
+        "st_mtime_ns": 1796029251551293294,
+        "st_ctime_ns": 1796029251551293294
+      }
+    }
+  ],
+  "originalLog": {
+    "path": "original.log",
+    "bytes": 1093,
+    "sha256": "01828ec9325d0f5abf989e82d34157244edea286093da43631d82144ff7b9d82"
+  },
+  "scope": "Five new pure source-admission predicates on local Linux; original Main56 is only an immutable test vector. No current Application dependency table is qualified.",
+  "installerInvocations": 0,
+  "resolverInvocations": 0,
+  "DarwinAPIInvocations": 0,
+  "nativeOrAppBuilds": 0,
+  "runtimeAcceptance": false,
+  "existingTestsReplayed": 0
+}
