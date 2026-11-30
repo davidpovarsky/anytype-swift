@@ -1,0 +1,462 @@
+{
+  "schema": "pinkha-master-current-source-review-v1",
+  "status": "SOURCE_REVIEW_COMPLETE_WITH_ONE_PREPARED_CATALOG_PATCH",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceCommit": "a0f052d0c744b40276c248799e61bd9c057b1ac1",
+  "sourceTree": "a7da35cf2409bbdd8f40dffdb64ca0ac5deff0aa",
+  "evidenceOnlySuccessor": {
+    "commit": "e8d6a83ef292b31a9f3c5de7efff3bbb87860393",
+    "tree": "e10113a704e0a42f33b4698f9fd29dd41c8a6437",
+    "authority": "Root reports 254 additions and no modifications; the audited locale/product bodies are unchanged. The primary membership proof remains a0."
+  },
+  "master": {
+    "gid": "1221014094580415",
+    "modifiedAt": "2026-11-30T13:20:44.435Z",
+    "url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1221014094580415",
+    "sourceObservation": "Original Asana field projection already preserved in f1098b141c73aba04f238f6ecc367587dbeb55e4."
+  },
+  "finiteReadScope": {
+    "files": 38,
+    "bytes": 5672022,
+    "wholePrimaryHashVerified": true,
+    "historical8f2ExactFiles": 9,
+    "localD565ExactFiles": 5,
+    "fullScreenCensus": false
+  },
+  "findings": [
+    {
+      "id": "UI-07",
+      "disposition": "CONFIRMED_CURRENT_SOURCE_GAP; HE18_PATCH_PREPARED",
+      "finding": "Workspace has 616 keys, 598 with Hebrew and exactly 18 missing Hebrew entries, all Chat.Activity. They contain 23 English text leaves over 13 simple and five one/other plural entries. UI has 741/741 Hebrew entries. This audit did not recheck Auth or every product/extension catalog.",
+      "evidence": [
+        {
+          "path": "Modules/Loc/Sources/Loc/Resources/Workspace.xcstrings",
+          "gitBlob": "8e8054aa2ff6e0e034b09c213a0623e877ea2038",
+          "bytes": 2199016,
+          "sha256": "131b268c26bc4b1244e1dff111542c2e84a6c9ea7b0301db746e89e2697a1ce4",
+          "lines": [
+            2097,
+            2354
+          ],
+          "meaning": "All 18 English-only source entries."
+        },
+        {
+          "path": "Modules/Loc/Sources/Loc/Generated/Strings.swift",
+          "gitBlob": "59734004d96d3f55be78513515413aaa108bb608",
+          "bytes": 194141,
+          "sha256": "1e9179ceea5079369a96ae29c59b73d990b6a7e102cfc8d37ab61426b79eb5aa",
+          "lines": [
+            1553,
+            1596,
+            2827,
+            2840
+          ],
+          "meaning": "Generated lookup APIs and Bundle localizedString fallback remain unchanged."
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/ChatActivityText.swift",
+          "gitBlob": "80a5052bc210f4279b5d0dce95f96c91251b344e",
+          "bytes": 4823,
+          "sha256": "fd678f2df948cefc462abfda67dbe90b5cfb25b74c3fd6ccdb70b878245e4620",
+          "lines": [
+            34,
+            39,
+            53,
+            62,
+            71,
+            76,
+            97,
+            111,
+            144
+          ],
+          "meaning": "Original call-site semantics and comments."
+        }
+      ],
+      "action": "Adopt only the prepared 18 he localization insertions after wording review. Existing keys, English, all 13,670 preexisting locale objects and generated Swift stay exact.",
+      "runtime": "Catalog/compiled fallback/VoiceOver/bidi runtime NOT_RUN."
+    },
+    {
+      "id": "UI-02",
+      "disposition": "CONFIRMED_EXPLICIT_CURRENT_POLICY; POLICY_CHANGE_REQUIRES_W2_COORDINATION",
+      "finding": "Both engines use shared content-derived base direction with automatic left/right alignment derived from interface language. Explicit alignment and existing center/justified formatting are retained. The relevant original tests expressly expect this behavior; English in Hebrew UI aligning right is consistent with source policy.",
+      "evidence": [
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift",
+          "gitBlob": "a2cbf6045e2276f96ddb18de3743d32ca4482b8e",
+          "bytes": 3312,
+          "sha256": "e9df376edef7276bf45706d140617901602fb2b8b94670daf87762680ccab67a",
+          "lines": [
+            57,
+            90
+          ],
+          "meaning": "Shared automatic alignment intentionally follows UI."
+        },
+        {
+          "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+          "gitBlob": "4556a53309c4d4cd8dc38c5c19a12d9aa274ef60",
+          "bytes": 17965,
+          "sha256": "d54027f7afa1e5dde24f65d1f9ee4116753402467b6c1ce199dad1b3c0afcb10",
+          "lines": [
+            34,
+            113,
+            133,
+            159,
+            172,
+            185,
+            195,
+            223,
+            314,
+            342
+          ],
+          "meaning": "Whole-document context, UI semantics, IME and display-only handling."
+        },
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeWritingPolicy.swift",
+          "gitBlob": "096cfb6ffef2bf3b3d2996056d71f97c9f2ced68",
+          "bytes": 1529,
+          "sha256": "dbe723700b6d30960249f053ae8dbb5a2ea63d4cd8c7b2c29dea76877eb2e545",
+          "lines": [
+            20,
+            31
+          ],
+          "meaning": "Native engine delegates to the same shared policy."
+        },
+        {
+          "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift",
+          "gitBlob": "a121f49c730378ec9347e379dc30de6f67c1de24",
+          "bytes": 5677,
+          "sha256": "6f5f6f7bc20a898359bef3d4bb491f079f72d5dca4305af62f1624dc40d49852",
+          "lines": [
+            23,
+            86
+          ],
+          "meaning": "Original contentDirectionDoesNotOwnDefaultAlignment and explicit/legacy tests."
+        },
+        {
+          "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeWritingPolicyTests.swift",
+          "gitBlob": "4090c7e93c7b94a2de12c49d8f9ff75ab1f0a9ca",
+          "bytes": 3528,
+          "sha256": "55ac2115107643e45c49788a5630239081b76820265cba2f205e20ba9c7aa870",
+          "lines": [
+            42,
+            63
+          ],
+          "meaning": "Original English-text/RTL-UI expectation and preservation of native JSON."
+        }
+      ],
+      "action": "If Root confirms the requested new policy, coordinate one shared W2 change: nonempty detected content may own automatic alignment, empty/unknown text uses explicit agreed fallback; explicit/center/justified formatting and no implicit data writes remain. Do not silently change this tested policy in the localization patch.",
+      "runtime": "No current editor behavior measured; no original tests run or altered."
+    },
+    {
+      "id": "UI-01",
+      "disposition": "CURRENT_COMPONENTS_PRESERVED; SCREENSHOT_CAUSE_UNRESOLVED",
+      "finding": "The four named property presentation bodies are byte-identical at a0, 8f2 and d565. UIKit keeps 40% name width and 12 spacing; its value host requests leading alignment. The separate SwiftUI name/value view keeps a centered value wrapper. Source sameness does not prove rendered geometry under a changed global environment.",
+      "evidence": [
+        {
+          "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Property/PropertyBlockView.swift",
+          "gitBlob": "9d7ecfe9d35aefc2da79251283daf6e002c59ad3",
+          "bytes": 3443,
+          "sha256": "f0b0026b65259ddc2c02f79c1bd029e7fec01ed5731a811d4907357265c6a49c",
+          "lines": [
+            49,
+            93,
+            113
+          ],
+          "meaning": "Original name/value stack and width constraint."
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Properties/PropertyViewProvider/PropertyValueViewUIKit.swift",
+          "gitBlob": "70820ed2f29197d81a0423fd97d0afa8e5154197",
+          "bytes": 876,
+          "sha256": "36eda1f3a73380225166eeab33d55fde71380efcc49431a559fac936758465dd",
+          "lines": [
+            18,
+            27
+          ],
+          "meaning": "Original value model leftAlign and pinned host."
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Properties/PropertyViewProvider/PropertyValueView/PropertyValueView.swift",
+          "gitBlob": "89d9d4cb742424340d40b237f7fb241ae378e59f",
+          "bytes": 3103,
+          "sha256": "bca98dc0e2020cf469a60198a1d2d9f06c6be4183b1ae9bb87d76b7410cb4484",
+          "lines": [
+            54,
+            85
+          ],
+          "meaning": "Original format renderer and optional leading frame."
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Properties/PropertyViewProvider/PropertyNameValueView.swift",
+          "gitBlob": "499938a2b5f7edab456a3ac275b360f2f1796755",
+          "bytes": 1867,
+          "sha256": "661520448e14416852a179e8a9e74d96d88dba5ad17b5d1b05d3d0d15260f36d",
+          "lines": [
+            24,
+            45
+          ],
+          "meaning": "Original HStack, name 40%, centered value wrapper."
+        }
+      ],
+      "action": "Use the same property object, fixture, viewport and engine to inspect host width, inherited semantic direction and actual name/value frames. No justified source replacement or center-to-leading edit is established.",
+      "runtime": "Property layout reproduction NOT_RUN."
+    },
+    {
+      "id": "UI-03",
+      "disposition": "PHYSICAL_ANCHOR_HYPOTHESIS_REFUTED_FOR_PIN_HELPER; QUOTE_VISIBILITY_UNRESOLVED",
+      "finding": "Heart still constructs the original accent100 quote line at 2pt width, leading+11 and top/bottom within a 24pt marker. LayoutProxy's .left/.right pin exclusions operate on leadingAnchor/trailingAnchor, not physical leftAnchor/rightAnchor. The ordinary AnyNative text-block marker deliberately uses the quote glyph U+275D, a separate source presentation difference; this does not identify the engine in the user's screenshot.",
+      "evidence": [
+        {
+          "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Views/TextBlockIconVIew.swift",
+          "gitBlob": "12334d6de523490f494dc030e5153807a34128fe",
+          "bytes": 7423,
+          "sha256": "bb8e20e1c0882f13d4a87dbe81f1ba18f2393da46eae23a4f81e6820a2a9430d",
+          "lines": [
+            75,
+            77,
+            177,
+            190
+          ],
+          "meaning": "Original complete quote-line implementation matches d565."
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Stylers/TextBlockLeadingView.swift",
+          "gitBlob": "86231d2298b2fa611318bc97184f3acf6c59fcd2",
+          "bytes": 3530,
+          "sha256": "2f2bf0a7bd83c6deccf0f9efc531950dca3fb739eea012a949d559e98c0468cd",
+          "lines": [
+            17,
+            29,
+            57,
+            65,
+            103,
+            105
+          ],
+          "meaning": "Quote branch and layout/window callbacks remain."
+        },
+        {
+          "path": "Modules/LayoutKit/Sources/LayoutKit/ConstraintLayout/LayoutProxy.swift",
+          "gitBlob": "9a00812854f7271871fabf3c635401d634280474",
+          "bytes": 5913,
+          "sha256": "46930fe2f27aa817b5d9c7a727d630ff7eb727ced619df0e94c4b58cfceeb322",
+          "lines": [
+            8,
+            9,
+            55,
+            62,
+            75,
+            80
+          ],
+          "meaning": "Directional anchors used by the pin helper."
+        },
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeBlockMarkerPolicy.swift",
+          "gitBlob": "e6d5a165175d55aca9195800d50613d7943d1048",
+          "bytes": 1032,
+          "sha256": "b207cd9b81e68bf9fe689d7126798c70069ed773dce63f56af8141e40e6042ba",
+          "lines": [
+            10,
+            20
+          ],
+          "meaning": "Ordinary native marker policy uses quote glyph, check/bullet/number markers."
+        }
+      ],
+      "action": "Correct the source-level physical-anchor allegation. With an actual same-fixture Heart product, inspect frame/clipping/accent color/reuse before a visibility fix. Any Native visual parity change needs an explicit separate design decision.",
+      "runtime": "No screenshot attribution or reproduced root cause claimed."
+    },
+    {
+      "id": "UI-04",
+      "disposition": "CONFIRMED_INTERFACE_DIRECTED_MARKER_POLICY; NO_CURRENT_POSITION_MEASUREMENT",
+      "finding": "Heart's numbered marker adapter consults app direction, handles >=20 digits with natural/left alignment, and centers smaller values. Its layout/window reapplication remains intact. The ordinary Native row similarly uses UI semantic direction with a marker stack. Neither source makes marker position follow detected paragraph content.",
+      "evidence": [
+        {
+          "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
+          "gitBlob": "0931b7c4c65e521378387ac2f9a4f41fa8ef2605",
+          "bytes": 1568,
+          "sha256": "45c659a2923733421c9760d95dbe5b1560d1aa7b3123813ab93f86c2d313d38c",
+          "lines": [
+            11,
+            32
+          ],
+          "meaning": "Exact app-direction numeric adapter, unchanged from 8f2."
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Stylers/TextBlockLeadingView.swift",
+          "gitBlob": "86231d2298b2fa611318bc97184f3acf6c59fcd2",
+          "bytes": 3530,
+          "sha256": "2f2bf0a7bd83c6deccf0f9efc531950dca3fb739eea012a949d559e98c0468cd",
+          "lines": [
+            17,
+            29
+          ],
+          "meaning": "Preserved attachment/reuse callback."
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+          "gitBlob": "69fba4c0e3c08a5a5648daeda094ddbd53f41de3",
+          "bytes": 24130,
+          "sha256": "1c5794560e4323e2bb9424018bd485432e75530239a9304f714bfcc2fa67a31c",
+          "lines": [
+            149,
+            161,
+            362,
+            374,
+            418,
+            449,
+            458,
+            463
+          ],
+          "meaning": "Original marker/text layout and local edit/IME/caret safeguards."
+        },
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeEditor.swift",
+          "gitBlob": "ff8664ca4aa0ec47372ad7b0421b81e92befbfa3",
+          "bytes": 63610,
+          "sha256": "1bbdfcc1aec4a25c91b90d1bbb19a000e7f6415d50532cf0ebe9dad35b718ed4",
+          "lines": [
+            90,
+            157,
+            317,
+            422,
+            430,
+            1166,
+            1174
+          ],
+          "meaning": "Ordinary native UI direction, shared paragraph policy and marker stack."
+        }
+      ],
+      "action": "If content-based list position is requested, coordinate it with the shared paragraph policy and the entire block marker/text layout. Changing only numeric label alignment cannot establish list placement. Keep 1–100, nesting, checklist and mixed-content cases in the existing owner acceptance.",
+      "runtime": "No list geometry/caret/runtime acceptance."
+    },
+    {
+      "id": "UI-05",
+      "disposition": "UI_TAG_TRANSLATION_PRESENT; PROPERTY_NAME_IS_STORED_METADATA",
+      "finding": "UI.xcstrings already translates Tag to תגית and %lld תגיות. The property chain uses details.name -> relationDetails.name -> Property.Tag.name -> PropertyItemModel.name -> displayed name. Thus an English stored/system/custom property name is not evidence that the UI Tag catalog lookup failed. Native property UI also displays row.definition.name.",
+      "evidence": [
+        {
+          "path": "Modules/Loc/Sources/Loc/Resources/UI.xcstrings",
+          "gitBlob": "e439720df26033c7dd4a0ba18d09ebfb3ceb81d2",
+          "bytes": 2976480,
+          "sha256": "19e56f13999f15da39968d0b0c4f6ce944213e2f06cdbce6f274f425c03e7ded",
+          "lines": [
+            101073,
+            101574,
+            101580,
+            101586
+          ],
+          "meaning": "Existing Hebrew Tag entries are translated."
+        },
+        {
+          "path": "Modules/Services/Sources/Models/Properties/Models/PropertyDetails.swift",
+          "gitBlob": "b1b1d1b17e9f6a9cf0bf8185fc7b55855b5c89e4",
+          "bytes": 3280,
+          "sha256": "c17a2acece619c180a284c717bd7b272ecc3b5a27a65ba9e9ba8d53ed5e05fb4",
+          "lines": [
+            8,
+            50,
+            60,
+            88,
+            90
+          ],
+          "meaning": "Property name is copied from original object metadata."
+        },
+        {
+          "path": "Anytype/Sources/Models/Properties/SinglePropertyBuilder.swift",
+          "gitBlob": "8c469b76258b19058c5aa01ee09c8675af1580a2",
+          "bytes": 18356,
+          "sha256": "8c4bb332f993bd6539b410b218fec8f6396ea590ea9ecf33859116b3cbd71640",
+          "lines": [
+            343,
+            372
+          ],
+          "meaning": "Tag property construction uses relationDetails.name."
+        },
+        {
+          "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Properties/PropertyViewProvider/PropertyItemModel.swift",
+          "gitBlob": "0d770be045fde817d900e76c29eaf95bb12e094e",
+          "bytes": 5372,
+          "sha256": "b6ed38ecee60fae5b62f7bf9a685355067b4d579990906e855addb2ac601cba8",
+          "lines": [
+            86,
+            100
+          ],
+          "meaning": "No localization substitution in name forwarding."
+        },
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativePropertiesView.swift",
+          "gitBlob": "333cf9157b49853526fc1e5edee963b272423e60",
+          "bytes": 25348,
+          "sha256": "47e04a0dedaebe5a0d6dc35e4b8d30b58a5f0c8eda0cb44fea6283ecf801465d",
+          "lines": [
+            209,
+            226,
+            257,
+            375,
+            420
+          ],
+          "meaning": "Native property name path is also raw definition name."
+        },
+        {
+          "path": "Anytype/Sources/Pinkha/Torah/UI/PinkhaTorahPropertyLocalization.swift",
+          "gitBlob": "6a1c41c3190aa7598558b6afef4b86bbce37dd93",
+          "bytes": 1183,
+          "sha256": "a7405dc5d8c55f65a9b8c99f85cf0d4095563bba8d0ca85dcd8255784ce49109",
+          "lines": [
+            6,
+            10
+          ],
+          "meaning": "Existing Torah-owned kind labels have their own explicit localization boundary."
+        }
+      ],
+      "action": "Trace the reported property's immutable key/sourceObject and rename state before mapping a canonical system label. Preserve all user-created/renamed names and option values. No general English-string substitution is justified.",
+      "runtime": "No matched object/sourceObject fixture available in this source-only audit."
+    },
+    {
+      "id": "UI-06",
+      "disposition": "UNRESOLVED_RUNTIME_COMPARISON",
+      "finding": "Spacing, property/title/quote height, discussion count and a shared black corner marker require equal data and geometry. This finite source review does not establish a current quantitative regression or a new source fix.",
+      "evidence": [],
+      "action": "Keep the original matched-product fixture comparison pending; do not infer acceptance from source identity.",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "preservedW2": {
+    "path": "Modules/PinkhaAnyNative/Sources/PinkhaAnyNative/AnyNativeRootView.swift",
+    "currentGitBlob": "d44d4f9759ba4312d5c974c40ebc9abd22a168a9",
+    "donors": [
+      "770bc4e4a38ec299a8f0ebcc3cc5e8f0c170dabc",
+      "8785a01f0b1d2cf4463cdb5c0f2757893a904055"
+    ],
+    "exactDonorCallsRetained": 34,
+    "uniqueDonorCalls": 33,
+    "missing": 0,
+    "examples": "Six errors plus opening/restart/account creation/recovery phrase/backup/Spaces/unnamed Space/create/join/refresh/sign-out labels.",
+    "scope": "Only exact retained call subset, not whole-file equality."
+  },
+  "sourceProposal": {
+    "path": "Modules/Loc/Sources/Loc/Resources/Workspace.xcstrings",
+    "before": {
+      "gitBlob": "8e8054aa2ff6e0e034b09c213a0623e877ea2038",
+      "bytes": 2199016,
+      "sha256": "131b268c26bc4b1244e1dff111542c2e84a6c9ea7b0301db746e89e2697a1ce4"
+    },
+    "after": {
+      "gitBlob": "88765ebbd7b5f66cbfa3746235c5d7922c73fb36",
+      "bytes": 2203334,
+      "sha256": "3e7aa6c585b1269268a40acd77cfbe1ed58975e2ec0b77fa89e0fcb7753c6f96"
+    },
+    "mode": "100644",
+    "ready": false,
+    "changes": "Only 18 absent Hebrew localizations; no source selection/ref mutation."
+  },
+  "exclusions": {
+    "productionMethodsChanged": 0,
+    "existingTestsChanged": 0,
+    "builds": 0,
+    "hostObservations": 0,
+    "artifactObservations": 0,
+    "testsReplayed": 0,
+    "asanaWrites": 0,
+    "refsMutated": 0
+  }
+}
