@@ -1,0 +1,79 @@
+{
+  "schema": "app8-library-durable-original-custody-addendum-v1",
+  "status": "PASS_OFFICIAL_LIBRARY_SAVE_AND_WHOLE_POST_METADATA_HASH",
+  "sourcePacketHandoff": "b2d393ed603886c3bfcbfd37f0588d970261479d",
+  "archive": {
+    "artifactID": 15359637448,
+    "fileIDOriginal": "file_0000000054fc81f48ff90c88bc17c6bf",
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody/app.evidence.original.zip",
+    "bytes": 446574741,
+    "sha256": "fcb52efba4ba489d780e5f11e2d30bbff7f4e01d8eb00f3318488e1d6f1cea31"
+  },
+  "officialHelperResult": {
+    "results": [
+      {
+        "local_path": "/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody/app.evidence.original.zip",
+        "purpose": "create_library_file",
+        "status": "succeeded",
+        "file_id": "file_0000000046c881f59007dfa1c4d27f15",
+        "library_file_id": "libfile_fde3_f-f510ce9a45e881918d68f65eef2d5685_d52b211aea588191a4774fdc87e8f421",
+        "file_name": "app.evidence.original(1).zip",
+        "local_metadata_applied": true,
+        "path": "/app.evidence.original(1).zip",
+        "current_version_number": 0
+      }
+    ]
+  },
+  "metadataBefore": {
+    "st_dev": "65040",
+    "st_ino": "136273",
+    "st_mode": "33152",
+    "st_nlink": "1",
+    "st_uid": "1000",
+    "st_gid": "1000",
+    "st_size": "446574741",
+    "st_atime_ns": "1796028400418716607",
+    "st_mtime_ns": "1796028398962975758",
+    "st_ctime_ns": "1796028398962975758",
+    "st_blocks": "872224"
+  },
+  "metadataAfter": {
+    "st_dev": "65040",
+    "st_ino": "136273",
+    "st_mode": "33152",
+    "st_nlink": "1",
+    "st_uid": "1000",
+    "st_gid": "1000",
+    "st_size": "446574741",
+    "st_atime_ns": "1796028400418716607",
+    "st_mtime_ns": "1796028398962975758",
+    "st_ctime_ns": "1796029419775353579",
+    "st_blocks": "872232"
+  },
+  "changedStatFields": [
+    "st_ctime_ns",
+    "st_blocks"
+  ],
+  "allocatedBytesDelta": 4096,
+  "localXattrNamesAfter": [
+    "user.library-file-version",
+    "user.library-file-id"
+  ],
+  "metadataEvent": "Official Library helper applied identity xattrs. ctime and allocated blocks changed by the exact recorded operands; every other stat field remains exact. The whole original hash was rechecked to resolve this concrete post-save allocation observation. Original pre-save custody remains literal.",
+  "postSaveReadAdmission": {
+    "freeBytes": 11627204608,
+    "requiredFreeBytes": 2315255808,
+    "memoryBytes": 8620576768,
+    "requiredMemoryBytes": 1073741824
+  },
+  "postSaveReadSeconds": 0.48849156600772403,
+  "firstFormatterRefusalPreserved": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/app8-library-qualification-refusal.original.json",
+    "sha256": "a5a9c67cc6c165fd93ee66b8c2f97ef14875a838377f374d5932e6238ca350ae"
+  },
+  "upstreamArtifactDownloads": 1,
+  "additionalGitHubDownloadsForLibrary": 0,
+  "originalZIPRepackedOrDuplicated": false,
+  "savedAtUnix": 1796029524.8555593,
+  "helperRuntimeSource": "Current library skill scripts/library_upload.py + unchanged companions, freshly fetched before this operation."
+}

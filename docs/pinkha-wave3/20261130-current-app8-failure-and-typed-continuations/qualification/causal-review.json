@@ -1,0 +1,297 @@
+{
+  "schema": "pinkha-app8-original-compiler-causal-review-v1",
+  "status": "QUALIFIED_ORIGINAL_FAILURE_TWO_CONTINUATION_EXPRESSIONS",
+  "run": 46377738218,
+  "attempt": 1,
+  "job": 141709153807,
+  "sourceCommit": "e156736406627502d513aade9c91d5fbbb5666ad",
+  "artifact": {
+    "id": 15359637448,
+    "name": "pinkha-current-native-evidence-46377738218-1",
+    "bytes": 446574741,
+    "sha256": "fcb52efba4ba489d780e5f11e2d30bbff7f4e01d8eb00f3318488e1d6f1cea31",
+    "connectorFileID": "file_0000000054fc81f48ff90c88bc17c6bf",
+    "localPath": "/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody/app.evidence.original.zip",
+    "upstreamDownloads": 1,
+    "members": 757,
+    "allMembersWholeCRCAndSHA256": true
+  },
+  "actualCommand": {
+    "member": "commands/app/result.json",
+    "bytes": 2269,
+    "sha256": "907d67e286a1de9101237d2076938efe701731350ec5569a54c4248d4fedde3b",
+    "git": "16bed5c498e1243974369b331aea2fc97f53ac39",
+    "argv": [
+      "xcodebuild",
+      "build-for-testing",
+      "-project",
+      "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj",
+      "-scheme",
+      "Anytype",
+      "-configuration",
+      "Debug-Anytype",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-derivedDataPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46377738218-1/app-derived",
+      "-clonedSourcePackagesDirPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46377738218-1/app-derived/SourcePackages",
+      "-resultBundlePath",
+      "/Users/runner/work/_temp/pinkha-current-native-46377738218-1/evidence/App.xcresult",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-disableAutomaticPackageResolution",
+      "-jobs",
+      "2",
+      "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+      "ENABLE_TESTABILITY=YES",
+      "ONLY_ACTIVE_ARCH=YES",
+      "ARCHS=arm64",
+      "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGNING_REQUIRED=YES",
+      "PROVISIONING_PROFILE_SPECIFIER="
+    ],
+    "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+    "environment": {
+      "DEVELOPER_DIR": "/Applications/Xcode_27.app/Contents/Developer",
+      "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+      "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+    },
+    "status": "FAIL",
+    "exitCode": 65,
+    "elapsedSeconds": 1584.611641042,
+    "timeoutSeconds": 7200,
+    "ownedGroupAbsent": true,
+    "pgid": 23636,
+    "stopReason": null,
+    "termination": [],
+    "cleanupErrors": [],
+    "admissionFreeBytes": 39029071872,
+    "minimumFreeBytes": 30763905024,
+    "freeBytesAfter": 30767046656
+  },
+  "allCommands": {
+    "count": 133,
+    "allFinalGroupsAbsent": true,
+    "onlyNonzeroExit": "commands/app/result.json",
+    "originalFailureStatus": "FAIL",
+    "testsExecuted": 0
+  },
+  "compilerLog": {
+    "CRC": 1105123179,
+    "bytes": 13841476,
+    "mode": 33188,
+    "path": "commands/app/original.log",
+    "sha256": "97d69beb0d3c9933fbf4b485fbd1022ca6fb1e32581ad2f65c64931e6f7d57d6",
+    "lines": 66001,
+    "wholeLogRead": true,
+    "wholeLogLocalPath": "/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody/app.compiler.original.log",
+    "genuineCompilerDiagnostics": [
+      {
+        "lines": [
+          65241
+        ],
+        "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift:474:13: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)"
+      },
+      {
+        "lines": [
+          65249
+        ],
+        "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift:986:13: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)"
+      }
+    ],
+    "allCandidateErrorLines": [
+      {
+        "lines": [
+          46702,
+          55498
+        ],
+        "text": "203 |     private func observeUI27Startup(_ phase: String, consumed: ApplicationState? = nil, error: Error? = nil) {"
+      },
+      {
+        "lines": [
+          46855,
+          54614
+        ],
+        "text": "108 |                             pending: PinkhaHeartSemanticAnchorPending, error: Error) {"
+      },
+      {
+        "lines": [
+          46863,
+          54622
+        ],
+        "text": "426 |     private func fail(_ error: Error) {"
+      },
+      {
+        "lines": [
+          46871,
+          54638
+        ],
+        "text": "165 |     private func observeSourceEntry(_ stage: String, error: Error? = nil) {"
+      },
+      {
+        "lines": [
+          46879,
+          54646
+        ],
+        "text": "19 |     static func message(for error: Error) -> String {"
+      },
+      {
+        "lines": [
+          46943,
+          54710
+        ],
+        "text": "444 |     private func show(error: Error, on editor: EditorPageController) {"
+      },
+      {
+        "lines": [
+          46967,
+          48210
+        ],
+        "text": "317 |         originalError: Error"
+      },
+      {
+        "lines": [
+          46975,
+          48226
+        ],
+        "text": " 8 |     static func classify(_ error: Error) -> TorahRelatedDocumentsAccessError? {"
+      },
+      {
+        "lines": [
+          64365
+        ],
+        "text": " 17 |     var subscribeLastMessagesError: Error?"
+      },
+      {
+        "lines": [
+          65241
+        ],
+        "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift:474:13: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)"
+      },
+      {
+        "lines": [
+          65245,
+          65253
+        ],
+        "text": "     |             `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)"
+      },
+      {
+        "lines": [
+          65249
+        ],
+        "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift:986:13: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)"
+      }
+    ],
+    "warnings": {
+      "occurrences": 1725,
+      "canonicalBytes": 337946,
+      "distinctCount": 1232,
+      "retainedWholeInOriginalCompilerLog": true,
+      "sha256": "d7cdb252c5f2394d523e043a69a542b0ded5680efc08f4d975a7c4abb194a9d3"
+    },
+    "terminal": {
+      "line": 65994,
+      "text": "** TEST BUILD FAILED **"
+    },
+    "firstCausalTarget": "AnytypeTests",
+    "contextOriginal": {
+      "bytes": 60419,
+      "sha256": "6b4bde8937ee6721f2395c59ebf6221f50dbb2f9ae4f9321fd4c6bfa4d2eab91",
+      "git": "2ccf06f13071da454b385ef50a181ac411fd674c"
+    }
+  },
+  "source": {
+    "repository": "davidpovarsky/anytype-swift",
+    "commit": "e156736406627502d513aade9c91d5fbbb5666ad",
+    "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift",
+    "bytes": 77600,
+    "sha256": "259e5fe8a96d397aec345ca60af304e2371259aa80ad73e39a71d1164e6428e6",
+    "git": "96ef43c61390b71bffeb048ecf2182e9398f57e2",
+    "wholeCommitPathAndBlobReadbacksEqual": true
+  },
+  "wholeCausalMethods": [
+    {
+      "owner": "MountedRefreshHTTPFixture",
+      "method": "stop() async throws",
+      "startLine": 473,
+      "endLine": 490,
+      "body": "    func stop() async throws {\n        try await withCheckedThrowingContinuation { continuation in\n            queue.async {\n                guard self.stopWaiter == nil, !self.stopping else {\n                    continuation.resume(throwing: MountedRefreshFixtureFailure.invalid(\"duplicate stop\")); return\n                }\n                self.draining = true; self.stopping = true; self.stopWaiter = continuation\n                self.cancelOwnedConnections()\n                self.finishStopIfClosed()\n                self.queue.asyncAfter(deadline: .now() + 5) { [weak self] in\n                    guard let self, let waiter = self.stopWaiter else { return }\n                    self.stopWaiter = nil\n                    self.fail(\"owned listener/connection drain deadline\")\n                    waiter.resume(throwing: MountedRefreshFixtureFailure.invalid(\"owned listener/connection drain deadline\"))\n                }\n            }\n        }\n    }\n",
+      "declaredStorage": {
+        "line": 367,
+        "text": "    private var stopWaiter: CheckedContinuation<Void, any Error>?"
+      },
+      "completionBody": "    private func finishStopIfClosed() {\n        guard stopping, listenerClosed, connections.isEmpty, let waiter = stopWaiter else { return }\n        stopWaiter = nil\n        if failures.isEmpty { waiter.resume() }\n        else { waiter.resume(throwing: MountedRefreshFixtureFailure.invalid(failures.joined(separator: \"; \"))) }\n    }\n\n    private func cancelOwnedConnections() {\n        listener.cancel()\n        for connection in connections.values { connection.cancel() }\n    }\n"
+    },
+    {
+      "owner": "MountedNavigationGate",
+      "method": "pass(after:) async throws",
+      "startLine": 985,
+      "endLine": 999,
+      "body": "    func pass(after event: Int) async throws {\n        try await withCheckedThrowingContinuation { continuation in\n            lock.lock()\n            if reject {\n                lock.unlock()\n                continuation.resume(throwing: MountedRefreshFixtureFailure.invalid(\"controlled post-ACK lease read failure\"))\n            } else if target == event {\n                target = nil; held = true; waiter = continuation\n                lock.unlock()\n            } else {\n                lock.unlock()\n                continuation.resume()\n            }\n        }\n    }\n",
+      "declaredStorage": {
+        "line": 970,
+        "text": "    private var waiter: CheckedContinuation<Void, any Error>?"
+      },
+      "releaseBody": "    func release(rejectFurtherReads: Bool = false) {\n        lock.lock()\n        let pending = waiter\n        let observation = entryObservation\n        waiter = nil; held = false; target = nil; reject = rejectFurtherReads\n        observedOwner = nil; entryObservation = nil\n        lock.unlock()\n        observation?.finish()\n        if rejectFurtherReads {\n            pending?.resume(throwing: MountedRefreshFixtureFailure.invalid(\"controlled post-ACK lease read failure\"))\n        } else {\n            pending?.resume()\n        }\n    }\n"
+    }
+  ],
+  "minimalSupportedSourceProposal": {
+    "kind": "two explicit closure parameter annotations only",
+    "before": "withCheckedThrowingContinuation { continuation in",
+    "after": "withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in",
+    "scope": "The two compiler-reported expressions only. Whole original source is retained. No runtime source or API/schema change, assertion deletion, scheduling/lock/await/order/timeout change, native rebuild, or replay is implied. Root owns selected source and activation.",
+    "sourceAuthoredHere": false
+  },
+  "boundedAcceptance": {
+    "mainAppLinkProgress": [
+      {
+        "line": 45260,
+        "text": "Ld /Users/runner/work/_temp/pinkha-current-native-46377738218-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/__preview.dylib normal (in target 'Anytype' from project 'Anytype')"
+      },
+      {
+        "line": 62453,
+        "text": "Ld /Users/runner/work/_temp/pinkha-current-native-46377738218-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Anytype.debug.dylib normal (in target 'Anytype' from project 'Anytype')"
+      },
+      {
+        "line": 62462,
+        "text": "Ld /Users/runner/work/_temp/pinkha-current-native-46377738218-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/Anytype.app/Anytype normal (in target 'Anytype' from project 'Anytype')"
+      }
+    ],
+    "mainAppWholeAccepted": false,
+    "uiBuildAccepted": false,
+    "productsUploadSkipped": true,
+    "nativeAndSwiftArtifactsReused": true,
+    "previousApp7FixCompilerCredit": false,
+    "previousApp7FixBoundary": "The complete App8 compiler log contains zero AnyNativeAttachmentMountedRecoveryTests literal occurrences. No compile acceptance for that source is inferred. New PinkhaEngineCallbackSelectionTests also has zero literal log occurrences; membership authentication is distinct from completing the later compiler phase.",
+    "freshNativeTestsExecuted": 0,
+    "simulatorOrDeviceTestsExecuted": 0
+  },
+  "custody": {
+    "originalReceipt": {
+      "bytes": 1705,
+      "sha256": "d817afccde5f0c18c3293b0390b91b0f44db6ca77aa57a95e2d6c57ca570ea36",
+      "git": "f956d62f0357ecab27d5ec38cb3bf4b7f44fc2b4"
+    },
+    "wholeMemberIndex": {
+      "bytes": 174446,
+      "sha256": "c4e5052001d6a6e1cee18b77b5f0eef8b2ab7eed9e1bbec4e660cc6df8d77002",
+      "git": "bde4b0be8e762b3faac5ef0e5422f8eef8e6effa"
+    },
+    "causalQualification": {
+      "bytes": 59583,
+      "sha256": "c992b892f1a235e9ef9967321d6e58d014be3937935bb25e5e22697287fb7f65",
+      "git": "19cdadf50bbcc022d20e0e7ab7a145468eda3804"
+    },
+    "selectedOriginals": {
+      "bytes": 16000,
+      "sha256": "1f7770cddb244d05058be20e8cb8880651e4d96db9a441141ec9bb370105cb90",
+      "git": "8160f6339b2f4d70d83673ffb65252b261e8efdb"
+    },
+    "readersCreatedNoChildren": true,
+    "noMacOrOracleStaging": true,
+    "noGenerationOrCompilerReplay": true,
+    "originalUnsupportedMetadataEndpointRefusalPreserved": true
+  }
+}

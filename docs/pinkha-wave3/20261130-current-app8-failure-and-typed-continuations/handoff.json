@@ -1,0 +1,108 @@
+{
+  "schema": "pinkha-app8-original-failure-and-two-annotation-handoff-v1",
+  "status": "SEALED_ORIGINAL_FAILURE_AND_INACTIVE_SOURCE_FIX",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceIndex": {
+    "bytes": 19302,
+    "sha256": "34a2a3231953d14ebb87621a4af0df3cc5df468cd789368df95627c7343f66c9",
+    "git": "d0dd2257cb13e6600ff990dfe3cce4d8e96c3577"
+  },
+  "publicationPrefix": "docs/pinkha-wave3/20261130-current-app8-failure-and-typed-continuations",
+  "payloadFiles": 51,
+  "payloadBytes": 1167749,
+  "allPayloadWholePrimaryReadbacks": true,
+  "sourceBase": "8f2df4b80e637d1edc6657fbcd38cbad59b2ecd7",
+  "failedRun": {
+    "id": 46377738218,
+    "attempt": 1,
+    "jobID": 141709153807,
+    "source": "e156736406627502d513aade9c91d5fbbb5666ad",
+    "originalStatus": "FAIL",
+    "step": "app",
+    "argv": "Original xcodebuild build-for-testing Anytype Debug-Anytype generic iOS Simulator, arm64, jobs2, exact SDK/native/pin controls",
+    "exitCode": 65,
+    "durationSeconds": 1584.611641042,
+    "pgid": 23636,
+    "allKnownFinalGroupsAbsent": 133,
+    "signals": [],
+    "cleanupErrors": []
+  },
+  "cause": {
+    "file": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift",
+    "firstTarget": "AnytypeTests",
+    "errors": [
+      {
+        "line": 474,
+        "column": 13,
+        "owner": "MountedRefreshHTTPFixture",
+        "method": "stop() async throws"
+      },
+      {
+        "line": 986,
+        "column": 13,
+        "owner": "MountedNavigationGate",
+        "method": "pass(after:) async throws"
+      }
+    ],
+    "message": "failed to produce diagnostic for expression",
+    "distinctGenuineCompilerDiagnostics": 2,
+    "otherCandidateLines": "Only original source context and diagnostic echoes; all candidates reviewed",
+    "originalLog": {
+      "member": "commands/app/original.log",
+      "localPath": "/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody/app.compiler.original.log",
+      "bytes": 13841476,
+      "sha256": "97d69beb0d3c9933fbf4b485fbd1022ca6fb1e32581ad2f65c64931e6f7d57d6",
+      "lines": 66001,
+      "wholeOriginalRetainedInsideZIP": true
+    },
+    "causalReviewGit": "0ba99fe9f2e100a8b84ca1a7e16d6bdfb874c209",
+    "actualCommandResultGit": "16bed5c498e1243974369b331aea2fc97f53ac39"
+  },
+  "fix": {
+    "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift",
+    "beforeGit": "96ef43c61390b71bffeb048ecf2182e9398f57e2",
+    "afterGit": "3164d75258f27e59f618209a98baaf66ee9c06a5",
+    "inverseGit": "2c486497b9118f0a5bcec0429df3952eed69c167",
+    "sourceBaseWholeRead": true,
+    "splices": 2,
+    "allOtherBytesExact": true
+  },
+  "preservation": "Exactly two explicit CheckedContinuation<Void, any Error> closure-parameter annotations, matching original stored continuation declarations. Every other source byte and all existing assertions, queue/lock/await order, drain/cancellation/error branches, timers and fixture scopes remain exact.",
+  "wholeArchive": {
+    "artifactID": 15359637448,
+    "fileID": "file_0000000054fc81f48ff90c88bc17c6bf",
+    "localPath": "/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody/app.evidence.original.zip",
+    "bytes": 446574741,
+    "sha256": "fcb52efba4ba489d780e5f11e2d30bbff7f4e01d8eb00f3318488e1d6f1cea31",
+    "memberCount": 757,
+    "allWholeCRCAndSHA": true,
+    "librarySave": "pending separate exact original save after source packet seal"
+  },
+  "custodyReceipt": {
+    "git": "f956d62f0357ecab27d5ec38cb3bf4b7f44fc2b4",
+    "bytes": 1705,
+    "sha256": "d817afccde5f0c18c3293b0390b91b0f44db6ca77aa57a95e2d6c57ca570ea36"
+  },
+  "reviewedIntake": {
+    "freshFreeBytes": 12094722048,
+    "requiredFreeBytes": 2828939413,
+    "freeAfter": 11647819776,
+    "memoryAvailableBytes": 8987172864,
+    "requiredMemoryBytes": 1610612736,
+    "peakRSSBytes": 911081472,
+    "elapsedSeconds": 25.44646522999392,
+    "oneUpstreamDownload": true,
+    "oneConnectorRead": true,
+    "expandedOnDisk": false,
+    "ownChildren": 0
+  },
+  "boundaries": [
+    "App8 remains a failed build; no App/UI product acceptance or runtime tests.",
+    "Main App linker progress is observed, not a complete qualified product.",
+    "No filename occurrence for App7's AnyNativeAttachmentMountedRecoveryTests or new PinkhaEngineCallbackSelectionTests in this failed log, so no compile credit inferred for those files.",
+    "Current 64-native/10-UI membership authentication is separate from completing the original later compiler-input qualification.",
+    "Original native49d, Swift split-generation/typecheck and SDK2ae/Kit6da inputs stay unchanged.",
+    "No App/native/generator replay, host cleanup, mutation of final refs or activation by this lane."
+  ],
+  "remaining": "Root source review/publication/request follower and one selected next genuine full build; separate durable save of this already-custodied ZIP follows."
+}

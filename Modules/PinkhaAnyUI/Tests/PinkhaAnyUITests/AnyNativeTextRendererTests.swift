@@ -471,7 +471,7 @@ private final class MountedRefreshHTTPFixture: @unchecked Sendable {
     }
 
     func stop() async throws {
-        try await withCheckedThrowingContinuation { continuation in
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
             queue.async {
                 guard self.stopWaiter == nil, !self.stopping else {
                     continuation.resume(throwing: MountedRefreshFixtureFailure.invalid("duplicate stop")); return
@@ -983,7 +983,7 @@ private final class MountedNavigationGate: @unchecked Sendable {
     }
 
     func pass(after event: Int) async throws {
-        try await withCheckedThrowingContinuation { continuation in
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
             lock.lock()
             if reject {
                 lock.unlock()

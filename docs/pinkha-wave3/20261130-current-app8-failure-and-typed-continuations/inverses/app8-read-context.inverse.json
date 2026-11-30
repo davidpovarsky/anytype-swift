@@ -1,0 +1,65 @@
+{
+  "schema": "app8-original-context-read-followers-v1",
+  "before": {
+    "bytes": 4572,
+    "sha256": "a548bfd9b00f6fbd0e648bd4d3b35fcc2d98d73f9b1be5a5e34298afb044d094"
+  },
+  "after": {
+    "bytes": 4796,
+    "sha256": "54de0af24a1ccf17922a4cb7064f944c787ec08574255cc4f9c8ff64b79d834f"
+  },
+  "operations": [
+    {
+      "before": "app7-original-custody",
+      "after": "app8-original-custody"
+    },
+    {
+      "before": "58987,\"8e293b1c21970fb65c830be68ab585499a28356cfb651b0c75d4f22753096a25\"",
+      "after": "59583,\"c992b892f1a235e9ef9967321d6e58d014be3937935bb25e5e22697287fb7f65\""
+    },
+    {
+      "before": "446517188",
+      "after": "446574741"
+    },
+    {
+      "before": "13734296",
+      "after": "13841476"
+    },
+    {
+      "before": "ad779e7808ef3477b9ae0b2579dae7770e3aa319261720cfac30249b2f4c8a21",
+      "after": "97d69beb0d3c9933fbf4b485fbd1022ca6fb1e32581ad2f65c64931e6f7d57d6"
+    },
+    {
+      "before": "App7 compiler member",
+      "after": "App8 compiler member"
+    },
+    {
+      "before": "pinkha-app7-complete-causal-blocks-v1",
+      "after": "pinkha-app8-complete-causal-blocks-v1"
+    },
+    {
+      "before": "46368741556",
+      "after": "46377738218"
+    },
+    {
+      "before": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
+      "after": "e156736406627502d513aade9c91d5fbbb5666ad"
+    },
+    {
+      "before": "2b6bab6806d411a58086056477a09a52f082ef0dc1cc72122c0524af2974ac5f",
+      "after": "fcb52efba4ba489d780e5f11e2d30bbff7f4e01d8eb00f3318488e1d6f1cea31"
+    },
+    {
+      "before": "print(json.dumps({\"files\":written,\"contexts\":contexts,\"moduleProgress\":progress,\"compilerSections\":target_sections,\"elapsedSeconds\":out[\"elapsedSeconds\"]},sort_keys=True))",
+      "after": "print(json.dumps({\"files\":written,\"contexts\":[{\"diagnosticLine\":c[\"diagnosticLine\"],\"startLine\":c[\"startLine\"],\"endLine\":c[\"endLine\"]} for c in contexts],\"moduleProgress\":progress,\"compilerSections\":[{\"diagnosticLine\":s[\"diagnosticLine\"],\"compilerStepLine\":s[\"compilerStepLine\"],\"compilerStep\":s[\"compilerStep\"]} for s in target_sections],\"elapsedSeconds\":out[\"elapsedSeconds\"]},sort_keys=True))"
+    }
+  ],
+  "wholeForwardReverse": true,
+  "unchangedDefinitions": [
+    "require",
+    "meta",
+    "pulse",
+    "read_ref"
+  ],
+  "stdoutChange": "Complete contexts and full actual compiler command sections remain retained in exact local output; stdout returns only their labels and line locations."
+}

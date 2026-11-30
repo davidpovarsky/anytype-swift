@@ -1,0 +1,60 @@
+{
+  "schema": "pinkha-app8-two-explicit-void-continuation-annotations-v1",
+  "status": "SOURCE_ONLY_RUNTIME_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceBase": "8f2df4b80e637d1edc6657fbcd38cbad59b2ecd7",
+  "failedSource": "e156736406627502d513aade9c91d5fbbb5666ad",
+  "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeTextRendererTests.swift",
+  "before": {
+    "bytes": 77600,
+    "sha256": "259e5fe8a96d397aec345ca60af304e2371259aa80ad73e39a71d1164e6428e6",
+    "git": "96ef43c61390b71bffeb048ecf2182e9398f57e2"
+  },
+  "after": {
+    "bytes": 77680,
+    "sha256": "f16cf8dbc9f4b9b86a1385ac13e48ba817e1bcb6e250923666fa762993b861f6",
+    "git": "3164d75258f27e59f618209a98baaf66ee9c06a5"
+  },
+  "wholeCommitPathBeforeimagesEqual": true,
+  "operations": [
+    {
+      "before": "    func stop() async throws {\n        try await withCheckedThrowingContinuation { continuation in\n",
+      "after": "    func stop() async throws {\n        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in\n"
+    },
+    {
+      "before": "    func pass(after event: Int) async throws {\n        try await withCheckedThrowingContinuation { continuation in\n",
+      "after": "    func pass(after event: Int) async throws {\n        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in\n"
+    }
+  ],
+  "operationCount": 2,
+  "wholeForwardReverse": true,
+  "onlyClosureParameterAnnotationsChanged": true,
+  "allOtherBytesExact": true,
+  "declaredStorage": [
+    "private var stopWaiter: CheckedContinuation<Void, any Error>?",
+    "private var waiter: CheckedContinuation<Void, any Error>?"
+  ],
+  "preserved": [
+    "all existing assertions and test methods",
+    "queue and lock evaluation order",
+    "await and throwing behavior",
+    "all resume and failure branches",
+    "connection ownership and drain",
+    "5-second drain and original fixture deadlines",
+    "generation/native/SDK/API/schema/product pins"
+  ],
+  "actualFailingRun": 46377738218,
+  "actualCompilerErrors": [
+    {
+      "line": 474,
+      "column": 13,
+      "method": "MountedRefreshHTTPFixture.stop() async throws"
+    },
+    {
+      "line": 986,
+      "column": 13,
+      "method": "MountedNavigationGate.pass(after:) async throws"
+    }
+  ],
+  "validation": "Whole-source forward/reverse equality and current8f2/e156 beforeimage primary reads only; no compiler, generator or test invocation. Original App8 remains FAIL and all133 known final command groups closed."
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "app8-existing-original-read-mechanical-followers-v1",
+  "before": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/app7-read-cause.py",
+    "bytes": 9911,
+    "sha256": "4d77ebf5030226447bb1d2a739770d6da75a5929f8e8d4a66e4771751c37d526"
+  },
+  "after": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/app8-read-cause.py",
+    "bytes": 9911,
+    "sha256": "78fc00415061bb426ad3314b7196f27ffd1689ab0e2da9e2bd08768001907592"
+  },
+  "operations": [
+    {
+      "before": "S=json.loads(\"{\\\"root\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/app7-original-custody\\\",\\\"archive\\\":{\\\"bytes\\\":446517188,\\\"mode\\\":384,\\\"path\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/app7-original-custody/app.evidence.original.zip\\\",\\\"sha256\\\":\\\"2b6bab6806d411a58086056477a09a52f082ef0dc1cc72122c0524af2974ac5f\\\"},\\\"index\\\":{\\\"name\\\":\\\"app.zip-members.original.json\\\",\\\"bytes\\\":174633,\\\"sha256\\\":\\\"e18b2fc178452139cddd1d5fbef1a4730f4e1f9a12e5c0fd946381b41b1624a0\\\"},\\\"rows\\\":[\\\"commands/app/command.json\\\",\\\"commands/app/process-exit.json\\\",\\\"commands/app/result.json\\\",\\\"current-sdk-materialization.json\\\",\\\"equatable-macro-approval-before-app.json\\\",\\\"main56-resolution-before-compiler.json\\\",\\\"native-original-identity.json\\\"],\\\"log\\\":\\\"commands/app/original.log\\\",\\\"failure\\\":\\\"failure.json\\\",\\\"admissionBytes\\\":2315255808,\\\"liveBytes\\\":2281701376,\\\"memoryBytes\\\":1073741824,\\\"maxSelectedBytes\\\":65536,\\\"maxLogBytes\\\":33554432,\\\"deadline\\\":40}\")\n",
+      "after": "S=json.loads(\"{\\\"root\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody\\\",\\\"archive\\\":{\\\"bytes\\\":446574741,\\\"mode\\\":384,\\\"path\\\":\\\"/workspace/scratch/ae335eba85e3/apple_release/app8-original-custody/app.evidence.original.zip\\\",\\\"sha256\\\":\\\"fcb52efba4ba489d780e5f11e2d30bbff7f4e01d8eb00f3318488e1d6f1cea31\\\"},\\\"index\\\":{\\\"name\\\":\\\"app.zip-members.original.json\\\",\\\"bytes\\\":174446,\\\"sha256\\\":\\\"c4e5052001d6a6e1cee18b77b5f0eef8b2ab7eed9e1bbec4e660cc6df8d77002\\\"},\\\"rows\\\":[\\\"commands/app/command.json\\\",\\\"commands/app/process-exit.json\\\",\\\"commands/app/result.json\\\",\\\"current-sdk-materialization.json\\\",\\\"equatable-macro-approval-before-app.json\\\",\\\"main56-resolution-before-compiler.json\\\",\\\"native-original-identity.json\\\"],\\\"log\\\":\\\"commands/app/original.log\\\",\\\"failure\\\":\\\"failure.json\\\",\\\"admissionBytes\\\":2315255808,\\\"liveBytes\\\":2281701376,\\\"memoryBytes\\\":1073741824,\\\"maxSelectedBytes\\\":65536,\\\"maxLogBytes\\\":33554432,\\\"deadline\\\":40}\")\n"
+    },
+    {
+      "before": "len(z.namelist())==758",
+      "after": "len(z.namelist())==757"
+    }
+  ],
+  "wholeForwardReverse": true,
+  "unchangedDefinitions": [
+    "require",
+    "local_memory",
+    "live",
+    "meta",
+    "opened",
+    "check_before_after"
+  ],
+  "reason": "Exact new App8 original ZIP/index and actual 757-member census; all read/admission/lifecycle logic retained."
+}
