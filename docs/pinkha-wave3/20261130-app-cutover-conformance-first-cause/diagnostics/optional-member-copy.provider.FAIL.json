@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_66905ef3bc13485eb0394f7dad68831f/app_current_original_selected_custody.py\"],\"output\":\"{\\\"admission\\\": {\\\"at\\\": 1796007978.625108, \\\"freeBytes\\\": 7214383104, \\\"memoryBytes\\\": 4224679936, \\\"requiredFreeBytes\\\": 2315255808, \\\"requiredMemoryBytes\\\": 1073741824}}\\nTraceback (most recent call last):\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_66905ef3bc13485eb0394f7dad68831f/app_current_original_selected_custody.py\\\", line 63, in <module>\\n    with rf:require(rf.read()==d,\\\"whole retained original readback\\\");check_before_after(rf,p,rb)\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_66905ef3bc13485eb0394f7dad68831f/app_current_original_selected_custody.py\\\", line 33, in check_before_after\\n    require(meta(os.fstat(f.fileno()))==b and meta(p.lstat())==b,\\\"whole original metadata unchanged\\\")\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_66905ef3bc13485eb0394f7dad68831f/app_current_original_selected_custody.py\\\", line 6, in require\\n    if not v:raise ValueError(m)\\nValueError: whole original metadata unchanged\",\"duration\":0.6,\"returncode\":1,\"hub_request_id\":\"hreq_b55c379c6d8e43a9\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_66905ef3bc13485eb0394f7dad68831f/app_current_original_selected_custody.py"
+    ],
+    "output": "{\"admission\": {\"at\": 1796007978.625108, \"freeBytes\": 7214383104, \"memoryBytes\": 4224679936, \"requiredFreeBytes\": 2315255808, \"requiredMemoryBytes\": 1073741824}}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_66905ef3bc13485eb0394f7dad68831f/app_current_original_selected_custody.py\", line 63, in <module>\n    with rf:require(rf.read()==d,\"whole retained original readback\");check_before_after(rf,p,rb)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_66905ef3bc13485eb0394f7dad68831f/app_current_original_selected_custody.py\", line 33, in check_before_after\n    require(meta(os.fstat(f.fileno()))==b and meta(p.lstat())==b,\"whole original metadata unchanged\")\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_66905ef3bc13485eb0394f7dad68831f/app_current_original_selected_custody.py\", line 6, in require\n    if not v:raise ValueError(m)\nValueError: whole original metadata unchanged",
+    "duration": 0.6,
+    "returncode": 1,
+    "hub_request_id": "hreq_b55c379c6d8e43a9"
+  },
+  "isError": false
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "pinkha-app-cutover-failure-fix-handoff-v1",
+  "status": "ACTUAL_APP_FAILURE_QUALIFIED_SOURCE_FIX_ONLY",
+  "sourceRun": 46341280621,
+  "sourceCommit": "94e45d879d3dcfd896798cfe7b3e3bff55b228b4",
+  "artifact": {
+    "id": 15343111508,
+    "bytes": 444983445,
+    "sha256": "7ddf2dd2ffcb8e5907f7ef03a008e91d0090932b5bf230d47be33de907083abe",
+    "path": "/Users/m1/builds/pinkha-current-app-run-46341280621-20261130-1/app.evidence.original.zip"
+  },
+  "index": {
+    "path": "source-index.json",
+    "bytes": 15445,
+    "sha256": "4d262875a8c618b4a627d9a694e0213c4ed110e1ca5fbb7dfc47814429221c90",
+    "gitBlob": "bf1165a9cb3aeeb8180b3ff567081abf27be211e",
+    "mode": "100644",
+    "origin": "complete frozen46-file publication index"
+  },
+  "review": {
+    "path": "review.json",
+    "bytes": 7150,
+    "sha256": "9491827e3ddefd9c3b1585583ddc464e268f609df445e334bf9ac8eb0e54c26e",
+    "gitBlob": "8dc480c887317b35966ca88b82508d5d5063cfb6",
+    "mode": "100644",
+    "origin": "final first-cause/source review"
+  },
+  "productionAddition": {
+    "repositoryPath": "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverResponseConformance.swift",
+    "mode": "100644",
+    "gitBlob": "19a86b4f07a12ead02fbc56d537d41620d8a4d11",
+    "bytes": 695,
+    "sha256": "7c7f894671ff80f53e90cfe186cacf2861838a3219467bd1f3383c0f612f63d4"
+  },
+  "inverse": {
+    "path": "source/whole-source-inverse.json",
+    "bytes": 1617,
+    "sha256": "37bacc4203161e9c8c8bd7dc7b9e878bb5e0effd0cd36df545c8bbc1932d3ada",
+    "gitBlob": "116943701e9ee9c47497bafb6736841a1ef0fa0d",
+    "mode": "100644",
+    "origin": "source-only full inverse"
+  },
+  "sourceQualification": {
+    "path": "source/qualification.json",
+    "bytes": 6613,
+    "sha256": "7f3ee4395436b07e9ef8a013937f3d48858694a70bf235ef2ce350c58a8566eb",
+    "gitBlob": "8e100cafd3be857f7466a2a59922aceaea597b6b",
+    "mode": "100644",
+    "origin": "source-only review"
+  },
+  "originalIntakeReceipt": {
+    "path": "custody/intake-receipt.original.json",
+    "bytes": 1786,
+    "sha256": "e0a312b64201efc312574a2f15cb52a2ae0ec0c16f39132759f2c0f56de120c8",
+    "gitBlob": "710dcfb0a3af231e70e3bed56cbc38e03526f31f",
+    "mode": "100644",
+    "origin": "whole exact original receipt"
+  },
+  "originalMemberIndex": {
+    "path": "custody/zip-members.original.json",
+    "bytes": 174625,
+    "sha256": "7d217ff488e5112aeee15698b01423f60c55804066284e06734feb3a465a63be",
+    "gitBlob": "5667390aba1762a5424a56cbc1a3eb8a256119f7",
+    "mode": "100644",
+    "origin": "whole exact758-member index"
+  },
+  "all133OriginalCommandGroupsAbsent": true,
+  "onlyFailedCommand": "app",
+  "appExitCode": 65,
+  "sourceFixCompiled": false,
+  "next": "Root review and exact ProtobufMessages module-tree follower; one future full App build owns new conformance validation. No generator/native replay."
+}

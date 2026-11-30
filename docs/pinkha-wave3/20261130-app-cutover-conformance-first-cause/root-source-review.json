@@ -1,0 +1,94 @@
+{
+  "schema": "pinkha-root-app3-source-repair-review-v1",
+  "status": "PASS_SOURCE_REVIEW_NOT_COMPILED",
+  "createdAt": "2026-11-30 03:15:41 UTC",
+  "parentCommit": "80bf7d3b71970f4d7061e9e1c8683e268b4dfdd1",
+  "parentTree": "7392f6a9fcbaa8d61b2e99d0f7bd1c1433098e46",
+  "sourceOnlyTree": "2da70e2a527dfe2a1327a379e651d0a778c4ec14",
+  "wholeSourceTreeInverse": "7392f6a9fcbaa8d61b2e99d0f7bd1c1433098e46",
+  "appFailure": {
+    "run": 46341280621,
+    "source": "94e45d879d3dcfd896798cfe7b3e3bff55b228b4",
+    "status": "FAIL",
+    "firstCause": "Four Anytype_PinkhaTorahCutover responses lack ResultWithError in SwiftEmitModule ProtobufMessages; five generic invocation methods fail",
+    "exitCode": 65,
+    "sourceFix": "19a86b4f07a12ead02fbc56d537d41620d8a4d11",
+    "newTypeOrBehaviorCredit": false
+  },
+  "rootIndependentChecks": {
+    "conformance": {
+      "protocol": "8b257bab7e899a06df8b5297fe1afc6be92afc2a",
+      "generatedWire": "b95d02174c14bbd99685b8a69ec2080de99d2f3b",
+      "generatedAdoption": "b97f2a3c7fcb81ce50442acbc1cfeeae5fdcdbb5",
+      "originalClient": "b9e805706d86d939e9fb07ef4143423e33358b70",
+      "originalPackage": "b688ee88408f58af27ca2183646ebd160384fe46",
+      "verified": "Whole original bodies read; four response error property witnesses exist; Error.Code.RawValue == Int; same module local conformance, no duplicate generated adoption; isNull requires null code and empty description/issues. Package target compiles Sources automatically.",
+      "allOriginalClientNativeSchemaBodiesPreserved": true
+    },
+    "release": {
+      "wholeForwardInverse": true,
+      "configurations": 36,
+      "changed": [
+        "FAB500022F112300006805CC"
+      ],
+      "unchanged": 35,
+      "entitlementOnlyDelta": "aps-environment development to production",
+      "noProfilesChanged": true,
+      "sourceOnly": true
+    },
+    "membership": {
+      "protobufBefore": "cc0afd6f029b56263bbe14e5c4f886dc7cdba706",
+      "protobufAfter": "18537310722a3e7335ff82e4be4c0a44ad1cdf3d",
+      "oneNewPath": "Sources/PinkhaHeartCutoverResponseConformance.swift",
+      "otherModulesUnchanged": 28
+    },
+    "retention": {
+      "originalGate": "5b579e9bbb5a82981b5aef7d649f2caf88e998b6",
+      "priorActualScope": "ff1f16d0 original gate PASS,53,949-byte receipt d6336add0aa6c42b818aecaddcf13469bc66b42627fabf90558263f3457f650a",
+      "original153MappingsPreserved": true,
+      "noChangedBaselineProtectedSource": true,
+      "newFileAbsentFromPriorTree": true,
+      "projectAndConfigOutsideGateProtectedPaths": true,
+      "gateReexecuted": false,
+      "reason": "The exact three-file whole source tree inverse preserves every existing gate-protected baseline/source/mapping operand. Review does not relabel the old run as execution on this new commit."
+    }
+  },
+  "appAdmission": {
+    "originalGeneratedProtocol716Unchanged": true,
+    "originalGeneratedMapUnchanged": true,
+    "newHandwrittenFileOutsideOriginal692Protocol": true,
+    "newModuleTreeMustBeBound": true,
+    "projectProtected19": {
+      "originalProjectSHA256": "25b450e6ad52bd5c32b1a6c592ca2fa14bd7024ec7e98fcddcc077657e073943",
+      "currentProjectSHA256": "7583d982d7f0fb141d354f4802b030339c13911fba628207984cf8a7347e9a33",
+      "claimCorrected": "The frozen mini source proofeeae99e8 asserted that PBX was inside protected19. Direct inspection of the real helper/caller shows no PBX literal or hash guard; protected19 is a separate Protobuf source selection. The App source-state census records current PBX against the current committed tree.",
+      "followerOrWaiverRequired": false,
+      "originalGeneratedMapUnmodified": true,
+      "caller": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+      "helper": "1cbb77ab87205d02aec4886d48cd1722c520e444"
+    }
+  },
+  "dependencies": {
+    "sdk": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "torahInspectorKit": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de",
+    "nativeManifest": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "allUnchanged": true
+  },
+  "notPerformed": {
+    "newAppCompilation": true,
+    "releaseArchive": true,
+    "signing": true,
+    "profileGrant": true,
+    "bundleChoice": true,
+    "upload": true
+  },
+  "next": "Publish current request with exact new ProtobufMessages entry in29module binding and new Root window, then one full App/UI workflow. Original caller/helper, generated protected selection and all other source pins remain literal; no accepted generator/native work replay.",
+  "failureCustody": {
+    "index": "bf1165a9cb3aeeb8180b3ff567081abf27be211e",
+    "filesWholeReadAndVerified": 46,
+    "bytes": 1447205,
+    "archiveRetainedOnce": true,
+    "largeCompilerLogRemainsInQualifiedArchive": true,
+    "originalFailureAndOptionalRetentionRefusalPreserved": true
+  }
+}

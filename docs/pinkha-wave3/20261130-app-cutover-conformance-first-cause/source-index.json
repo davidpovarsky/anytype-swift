@@ -1,0 +1,391 @@
+{
+  "schema": "pinkha-app-cutover-failure-fix-publication-index-v1",
+  "sourceRun": 46341280621,
+  "sourceCommit": "94e45d879d3dcfd896798cfe7b3e3bff55b228b4",
+  "suggestedEvidencePrefix": "docs/pinkha-wave3/20261130-app-cutover-conformance-first-cause",
+  "files": [
+    {
+      "path": "after/Modules/ProtobufMessages/Sources/PinkhaHeartCutoverResponseConformance.swift",
+      "bytes": 695,
+      "sha256": "7c7f894671ff80f53e90cfe186cacf2861838a3219467bd1f3383c0f612f63d4",
+      "gitBlob": "19a86b4f07a12ead02fbc56d537d41620d8a4d11",
+      "mode": "100644",
+      "origin": "new handwritten source; not generated"
+    },
+    {
+      "path": "source/whole-source-inverse.json",
+      "bytes": 1617,
+      "sha256": "37bacc4203161e9c8c8bd7dc7b9e878bb5e0effd0cd36df545c8bbc1932d3ada",
+      "gitBlob": "116943701e9ee9c47497bafb6736841a1ef0fa0d",
+      "mode": "100644",
+      "origin": "source-only full inverse"
+    },
+    {
+      "path": "source/qualification.json",
+      "bytes": 6613,
+      "sha256": "7f3ee4395436b07e9ef8a013937f3d48858694a70bf235ef2ce350c58a8566eb",
+      "gitBlob": "8e100cafd3be857f7466a2a59922aceaea597b6b",
+      "mode": "100644",
+      "origin": "source-only review"
+    },
+    {
+      "path": "github/run.original.json",
+      "bytes": 13347,
+      "sha256": "0f8032a03cb918ce48094f9c74e3e5d15f98e8e30e5484f0fa6aabfe82d09d17",
+      "gitBlob": "2dd98c1f110288092ed75a83986f0a898e4a6fce",
+      "mode": "100644",
+      "origin": "single original GitHub terminal metadata intake"
+    },
+    {
+      "path": "github/jobs.original.json",
+      "bytes": 2500,
+      "sha256": "079c03d2e79bc37e6c2a8d12490e698da7ae189bc3c025d8df4734c151c018b1",
+      "gitBlob": "55b595bfdd2590e71b698d063cab593607f65b80",
+      "mode": "100644",
+      "origin": "single original GitHub terminal metadata intake"
+    },
+    {
+      "path": "github/artifacts.original.json",
+      "bytes": 792,
+      "sha256": "fa3a110654f22f97e1baaf5b40ac1bb870b7f756deb8cee96ad6e1bcb6093fd4",
+      "gitBlob": "d7fe338273c4018a3f363fc61131044bceaf6e65",
+      "mode": "100644",
+      "origin": "single original GitHub terminal metadata intake"
+    },
+    {
+      "path": "github/job.original.log",
+      "bytes": 30849,
+      "sha256": "b9f5b4bc464d41e9a7cd314e440226e7493cb07489e7e7d88ca0dbceb94b3cfa",
+      "gitBlob": "a826542505838e22474a189db2c94e8bf188b760",
+      "mode": "100644",
+      "origin": "single original decoded GitHub job log"
+    },
+    {
+      "path": "custody/intake-before.original.py",
+      "bytes": 12529,
+      "sha256": "ff1bbe9481ed392f3251d9141fa816baaa92c65083f9f3f7768bd0eefba647f3",
+      "gitBlob": "edc442eada31906b78f66737790af5e84e3488eb",
+      "mode": "100644",
+      "origin": "edc442eada31906b78f66737790af5e84e3488eb"
+    },
+    {
+      "path": "custody/intake-reader.py",
+      "bytes": 12608,
+      "sha256": "c573cedec34e19079eb61714adc7a44747ea29249413d597783d1412dac27b91",
+      "gitBlob": "11f4af48b120ce8412f4ac55cd074f3027f4c938",
+      "mode": "100644",
+      "origin": "executed redacted control; private URL omitted"
+    },
+    {
+      "path": "custody/intake-inverse.json",
+      "bytes": 10590,
+      "sha256": "1aaf9b8bfd546ee00404c56b9ff83010973a3fbafa5eee2a91272d637589394f",
+      "gitBlob": "cf3d9657fb486cf0f4cf1b97227c73556d0e894a",
+      "mode": "100644",
+      "origin": "one whole S binding operation"
+    },
+    {
+      "path": "custody/admission.py",
+      "bytes": 2376,
+      "sha256": "4c715ab2b9b4b7670b198c6f5e29a3e95ed6b43698eca03e16aa2ffac81c6d22",
+      "gitBlob": "0490eaefb5156fd70b243f8234637da0789984eb",
+      "mode": "100644",
+      "origin": "executed zero-child numeric read"
+    },
+    {
+      "path": "custody/admission.provider.original.json",
+      "bytes": 2739,
+      "sha256": "9bac278272116bc0cc92d868a309cca644659f47a3ab778e428073adceefcbb0",
+      "gitBlob": "3b3720a45ecb242874130657de93ba55799891e3",
+      "mode": "100644",
+      "origin": "actual original provider"
+    },
+    {
+      "path": "custody/intake.provider.original.json",
+      "bytes": 4467,
+      "sha256": "f0666777879f7e35e34a74c3de1938a78a3e72b2ec20c3062a8a20e5ba6168c7",
+      "gitBlob": "d15a451ea365239a1ff0ccab79c08442155d5f7c",
+      "mode": "100644",
+      "origin": "actual original terminal provider"
+    },
+    {
+      "path": "custody/intake-receipt.original.json",
+      "bytes": 1786,
+      "sha256": "e0a312b64201efc312574a2f15cb52a2ae0ec0c16f39132759f2c0f56de120c8",
+      "gitBlob": "710dcfb0a3af231e70e3bed56cbc38e03526f31f",
+      "mode": "100644",
+      "origin": "whole exact original receipt"
+    },
+    {
+      "path": "custody/zip-members.original.json",
+      "bytes": 174625,
+      "sha256": "7d217ff488e5112aeee15698b01423f60c55804066284e06734feb3a465a63be",
+      "gitBlob": "5667390aba1762a5424a56cbc1a3eb8a256119f7",
+      "mode": "100644",
+      "origin": "whole exact758-member index"
+    },
+    {
+      "path": "read/first-cause.py",
+      "bytes": 8127,
+      "sha256": "18f9b8f5d26a66a96df001ad60f4f16a4e1cf512e5a720fcad556f1d3ec73074",
+      "gitBlob": "66a671d724f976e993637eb5e9f34b1d060b6294",
+      "mode": "100644",
+      "origin": "executed bounded original archive reader"
+    },
+    {
+      "path": "read/first-cause-inverse.json",
+      "bytes": 10661,
+      "sha256": "962a36f5773cac405a2facd2004f7dc8bf165f3405a432eef55f1c2f17561295",
+      "gitBlob": "bac0b314daeaf43ed50c0463fd57d90dd55f0f99",
+      "mode": "100644",
+      "origin": "whole retained source inverse"
+    },
+    {
+      "path": "read/first-cause.provider.truncated.original.json",
+      "bytes": 269291,
+      "sha256": "4c42cd84a3f611090948c330dadfa9feca3d6004da3b45caf81496c8c26cce5b",
+      "gitBlob": "a44ac94210efcb6bf1e79acfbf4bba825e4bced2",
+      "mode": "100644",
+      "origin": "literal middle-truncated provider; not a product failure"
+    },
+    {
+      "path": "read/compact-originals.py",
+      "bytes": 7811,
+      "sha256": "6b14f6d5849ed66da3376ed85f9c711ae4b10c22d34c8de0b234ed98c4f09302",
+      "gitBlob": "3f114b05f80c98afd71963b53f0a4df054d2f9d5",
+      "mode": "100644",
+      "origin": "executed bounded evidence-output continuation"
+    },
+    {
+      "path": "read/compact-originals-inverse.json",
+      "bytes": 1893,
+      "sha256": "5fbc753a64270a6ae3792cc11d4306898aeab5baa447c709521a69f8caa75059",
+      "gitBlob": "36d2f58274afbaa33a8988a1ea6e38150c316139",
+      "mode": "100644",
+      "origin": "whole exact output-splice inverse"
+    },
+    {
+      "path": "read/compact-originals.provider.truncated.original.json",
+      "bytes": 275473,
+      "sha256": "de8ec2a0c6a74bb6bebd550cacd47af73cae76be177c4534a553bc4d963033e1",
+      "gitBlob": "f5bcd24b579f73cff3c6fbd41ee4980e36b45848",
+      "mode": "100644",
+      "origin": "literal provider output truncation"
+    },
+    {
+      "path": "read/complete-closures.py",
+      "bytes": 7533,
+      "sha256": "a63e1b91c2a0bdf39b34c17563f6131709207605ad58aa6cf62ed01ceef6ac5e",
+      "gitBlob": "375285c7961311da9bd1ce4bd99c86781d92b12d",
+      "mode": "100644",
+      "origin": "executed finite133 group closure reader"
+    },
+    {
+      "path": "read/complete-closures.provider.original.json",
+      "bytes": 68310,
+      "sha256": "ed145073556d7b8abbde5c466d6dea32340fbaa380e268d5cecacb8556c848b7",
+      "gitBlob": "9d67cf0b31d54576f8750c48bb2ebaced8d365d3",
+      "mode": "100644",
+      "origin": "untruncated provider"
+    },
+    {
+      "path": "read/complete-closures.json",
+      "bytes": 38049,
+      "sha256": "05588ca143551ade2643ade6f2e2dda25a6cc60c8936bf0d096709e559147587",
+      "gitBlob": "ae5130bf936c1315950abc1faa3cd66aba84b877",
+      "mode": "100644",
+      "origin": "complete parsed output,133 groups"
+    },
+    {
+      "path": "read/first-cause-excerpt.json",
+      "bytes": 18213,
+      "sha256": "f04490d5c91baa0f031ac0d3b826f8459e289cbf342bc8d32c47dbef2b48c296",
+      "gitBlob": "53cd7ffc9522022ca5bf90a390f9baeaecccdd3f",
+      "mode": "100644",
+      "origin": "explicit extracted original log context, whole log retained in ZIP"
+    },
+    {
+      "path": "diagnostics/optional-member-copy.py",
+      "bytes": 6979,
+      "sha256": "a68c2247059827e52f1b924b4e224be52900313e2797f9add9d7d46369f74972",
+      "gitBlob": "ef82ff2445a430e323d40a8eca3af5f815843e8e",
+      "mode": "100644",
+      "origin": "optional standalone copy control, literal FAIL"
+    },
+    {
+      "path": "diagnostics/optional-member-copy.provider.FAIL.json",
+      "bytes": 2911,
+      "sha256": "17cf9a77f063143b43c4fa0d9edc69f82785dee882edb405553898208b7cab8c",
+      "gitBlob": "4be78d4db9611a494dc966b5c95c462df2c88cbb",
+      "mode": "100644",
+      "origin": "literal metadata refusal, no completed copy credit"
+    },
+    {
+      "path": "originals/commands/app/command.json",
+      "bytes": 1766,
+      "sha256": "e41a8a289613b85de1aa629ccd600f501aaffc539d60a4bab35d49bc10e1be20",
+      "gitBlob": "14c9dfbd545fa95e3781e2817b716992f17d9e62",
+      "mode": "100644",
+      "origin": "whole original member of7ddf artifact"
+    },
+    {
+      "path": "originals/commands/app/process-exit.json",
+      "bytes": 2068,
+      "sha256": "ee5406a5166f77286aa44db066b5d4202c13e7ab2f18ef9569e2978d122ba2b2",
+      "gitBlob": "fd6cd88a8f6bbb8f2261a522f02b34f2146cb930",
+      "mode": "100644",
+      "origin": "whole original member of7ddf artifact"
+    },
+    {
+      "path": "originals/commands/app/result.json",
+      "bytes": 2272,
+      "sha256": "b9ad1f2aaab8f00aed05f36abece1aab762c7cd7a5f34f7651040345e16ec9cb",
+      "gitBlob": "0ba67faae16fc26aca98b01cb80e7e8698ad59db",
+      "mode": "100644",
+      "origin": "whole original member of7ddf artifact"
+    },
+    {
+      "path": "originals/main56-resolution-before-compiler.json",
+      "bytes": 3205,
+      "sha256": "e4e12598a74522b3ad2db01ce0b375ff4f39f51104ebeb8a57bde76e689a79aa",
+      "gitBlob": "3c0db9a6586adb28e4d19782a79a8b6a42575638",
+      "mode": "100644",
+      "origin": "whole original member of7ddf artifact"
+    },
+    {
+      "path": "originals/equatable-macro-approval-before-app.json",
+      "bytes": 2785,
+      "sha256": "804ddb6b5e2f5495d14fd743d512bddff97417d23bc417c2c9b6edf21dc48ef5",
+      "gitBlob": "6c7eab569bf23abcb11e55b682558127a27bc9a2",
+      "mode": "100644",
+      "origin": "whole original member of7ddf artifact"
+    },
+    {
+      "path": "originals/current-sdk-materialization.json",
+      "bytes": 1429,
+      "sha256": "06e4a40c6c7b7cb49939c50b058724a34f754dfc759511a5c24b4311d9ae3906",
+      "gitBlob": "160ed9502e0134ae54806fdb56490f992f364514",
+      "mode": "100644",
+      "origin": "whole original member of7ddf artifact"
+    },
+    {
+      "path": "originals/native-original-identity.json",
+      "bytes": 4559,
+      "sha256": "89c3fb5bf1c622d107e279df35310ff1d4f09a369c31dedee1ab9125840bbfac",
+      "gitBlob": "d94cb9182cd034b74dc3af24a0d413664b339d9d",
+      "mode": "100644",
+      "origin": "whole original member of7ddf artifact"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Sources/ResponceProtocols.swift",
+      "bytes": 599,
+      "sha256": "989e8432cc78163831582a70c847a7c81ab996abb13b5b56d81620fe3aff8bf1",
+      "gitBlob": "8b257bab7e899a06df8b5297fe1afc6be92afc2a",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Sources/Invocation.swift",
+      "bytes": 6233,
+      "sha256": "bff284fa8a6c02ad95f39aea0da28660567f47625ec351dcec1d0dce8255836e",
+      "gitBlob": "edc1e5ea79a2153068d80f8b7df1d7b906621e64",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Sources/PinkhaHeartCutoverClient.swift",
+      "bytes": 25382,
+      "sha256": "8e1ada6f785e5a3286c46f2ab88329052c7354e6ba57483ed18f17c4f13739a8",
+      "gitBlob": "b9e805706d86d939e9fb07ef4143423e33358b70",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Sources/PinkhaHeartCutoverNative.swift",
+      "bytes": 2059,
+      "sha256": "3d4beab93fa232a223985f22005adc28240995cf8a67ba360b06e5f7503e1057",
+      "gitBlob": "5fc1adc627ffb92242ed53a46d2a3a0afe27dfce",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Sources/Protocol/pinkha_torah_cutover.pb.swift",
+      "bytes": 103467,
+      "sha256": "c24f3aa88fda64b04c9f041e9147a78b6845c2e56d5440dd77e2754ac811b2d8",
+      "gitBlob": "b95d02174c14bbd99685b8a69ec2080de99d2f3b",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Sources/Generated/service+invocation.swift",
+      "bytes": 206339,
+      "sha256": "20489bf8c83d27b43e9220098cfc12ec402b88c53907f033ffb86dd0d09f3b89",
+      "gitBlob": "1ced2cb9879b869571937f24e10ba3658e718c72",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Sources/Generated/CommandsInvocation/invocation-adoption.generated.swift",
+      "bytes": 80699,
+      "sha256": "970dbba09b9846f7d7d731007281f2bb07a37cd0203940667fe915ef149c20f6",
+      "gitBlob": "b97f2a3c7fcb81ce50442acbc1cfeeae5fdcdbb5",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Templates/invocation-adoption.stencil",
+      "bytes": 302,
+      "sha256": "b0b8f2db843a97e80efd0ef90bf3a3beaca1842dbf57c70b7ddfd4f855923c45",
+      "gitBlob": "cdd36fb97ce2666c10eb54eb667e5cc20eedb011",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Templates/service.stencil",
+      "bytes": 816,
+      "sha256": "c3c85d0725674ddbc939a5aeb1c88e8079ea1694b7a06fa7a72f60a0a8da7f37",
+      "gitBlob": "597e7816f1c17292bbc3aed04ecef7115ce6a05e",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/sourcery.yml",
+      "bytes": 178,
+      "sha256": "27c0202ae96a046b536773335ec398eebddde1b8109c54782d6da719ec837031",
+      "gitBlob": "278beadaf8fe1f5388f37be370bc70e73c3b0ab8",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "primary/Modules/ProtobufMessages/Package.swift",
+      "bytes": 2513,
+      "sha256": "1cc18e497d8385c9f6a34c039aac3678b72963507f095567660a1fa51db64220",
+      "gitBlob": "b688ee88408f58af27ca2183646ebd160384fe46",
+      "mode": "100644",
+      "origin": "whole exact94e45 source"
+    },
+    {
+      "path": "review.json",
+      "bytes": 7150,
+      "sha256": "9491827e3ddefd9c3b1585583ddc464e268f609df445e334bf9ac8eb0e54c26e",
+      "gitBlob": "8dc480c887317b35966ca88b82508d5d5063cfb6",
+      "mode": "100644",
+      "origin": "final first-cause/source review"
+    }
+  ],
+  "totalFiles": 46,
+  "totalBytes": 1447205,
+  "originalArchiveCopiedIntoGit": false,
+  "originalArchiveRetainedAt": "/Users/m1/builds/pinkha-current-app-run-46341280621-20261130-1/app.evidence.original.zip",
+  "productionAdditions": [
+    {
+      "repositoryPath": "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverResponseConformance.swift",
+      "mode": "100644",
+      "gitBlob": "19a86b4f07a12ead02fbc56d537d41620d8a4d11",
+      "bytes": 695,
+      "sha256": "7c7f894671ff80f53e90cfe186cacf2861838a3219467bd1f3383c0f612f63d4"
+    }
+  ],
+  "sourceOnlyFix": true,
+  "runtimeOrCompilerCreditForFix": false
+}

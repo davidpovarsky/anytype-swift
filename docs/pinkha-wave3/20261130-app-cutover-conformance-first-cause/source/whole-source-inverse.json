@@ -1,0 +1,25 @@
+{
+  "schema": "pinkha-cutover-response-conformance-whole-source-inverse-v1",
+  "sourceBase": "94e45d879d3dcfd896798cfe7b3e3bff55b228b4",
+  "operations": [
+    {
+      "path": "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverResponseConformance.swift",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "repositoryPath": "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverResponseConformance.swift",
+        "mode": "100644",
+        "gitBlob": "19a86b4f07a12ead02fbc56d537d41620d8a4d11",
+        "bytes": 695,
+        "sha256": "7c7f894671ff80f53e90cfe186cacf2861838a3219467bd1f3383c0f612f63d4",
+        "utf8": "// The custom cutover schema is outside Protocol/Commands, and its response\n// names are not the \"Response\" nodes selected by invocation-adoption.stencil.\n// Keep these module conformances separate from the generated wire and RPC files.\n\nextension Anytype_PinkhaTorahCutover.SourceReadResponse: ResultWithError {}\nextension Anytype_PinkhaTorahCutover.ReadResponse: ResultWithError {}\nextension Anytype_PinkhaTorahCutover.AppendResponse: ResultWithError {}\nextension Anytype_PinkhaTorahCutover.OperationResponse: ResultWithError {}\n\nextension Anytype_PinkhaTorahCutover.Error: ResponseError {\n    public var isNull: Bool {\n        code == .null && description_p.isEmpty && issues.isEmpty\n    }\n}\n"
+      },
+      "inverse": "delete only the exact whole afterimage at this new path"
+    }
+  ],
+  "generatedSourcesChanged": false,
+  "nativeAPISchemaChanged": false,
+  "originalProfileChanged": false,
+  "wholeExistingSourcePreserved": true,
+  "sourceOnly": true
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "pinkha-cutover-response-conformance-source-qualification-v1",
+  "status": "PASS_SOURCE_ONLY_NOT_COMPILED",
+  "failedRun": 46341280621,
+  "failedSource": "94e45d879d3dcfd896798cfe7b3e3bff55b228b4",
+  "firstCompilerError": {
+    "archive": {
+      "role": "app",
+      "artifactID": 15343111508,
+      "fileID": "file_000000008acc81f4b101b649b60e4a30",
+      "connectorHost": "sdmntprnortheu.oaiusercontent.com",
+      "connectorPath": "/files/00000000-8acc-81f4-b101-b649b60e4a30/raw",
+      "bytes": 444983445,
+      "sha256": "7ddf2dd2ffcb8e5907f7ef03a008e91d0090932b5bf230d47be33de907083abe"
+    },
+    "member": {
+      "CRC": 2642529084,
+      "bytes": 4554909,
+      "mode": 33188,
+      "path": "commands/app/original.log",
+      "sha256": "20f1794ad9b397ddf286ff77910a8a8e69e70ddbc9e316f2453038dffb37bd1b"
+    },
+    "line": 19503,
+    "exitCode": 65,
+    "elapsedSeconds": 350.47069995800007,
+    "ownedGroupAbsent": true
+  },
+  "source": {
+    "repositoryPath": "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverResponseConformance.swift",
+    "mode": "100644",
+    "gitBlob": "19a86b4f07a12ead02fbc56d537d41620d8a4d11",
+    "bytes": 695,
+    "sha256": "7c7f894671ff80f53e90cfe186cacf2861838a3219467bd1f3383c0f612f63d4"
+  },
+  "causalJoins": [
+    {
+      "path": "Modules/ProtobufMessages/sourcery.yml",
+      "gitBlob": "278beadaf8fe1f5388f37be370bc70e73c3b0ab8",
+      "fact": "Only Sources/Protocol/Commands is a Sourcery input."
+    },
+    {
+      "path": "Modules/ProtobufMessages/Templates/invocation-adoption.stencil",
+      "gitBlob": "cdd36fb97ce2666c10eb54eb667e5cc20eedb011",
+      "fact": "Only exact localName Response receives ResultWithError; Error receives ResponseError with code/description isNull."
+    },
+    {
+      "path": "Modules/ProtobufMessages/Sources/Generated/CommandsInvocation/invocation-adoption.generated.swift",
+      "gitBlob": "b97f2a3c7fcb81ce50442acbc1cfeeae5fdcdbb5",
+      "bytes": 80699,
+      "sha256": "970dbba09b9846f7d7d731007281f2bb07a37cd0203940667fe915ef149c20f6",
+      "fact": "Whole current body has no PinkhaTorahCutover type."
+    },
+    {
+      "path": "Modules/ProtobufMessages/Sources/Protocol/pinkha_torah_cutover.pb.swift",
+      "gitBlob": "b95d02174c14bbd99685b8a69ec2080de99d2f3b",
+      "bytes": 103467,
+      "sha256": "c24f3aa88fda64b04c9f041e9147a78b6845c2e56d5440dd77e2754ac811b2d8",
+      "fact": "Four distinct response types already expose the same cutover Error; Error.Code is Int-backed and includes null. Error has description_p and issues."
+    },
+    {
+      "path": "Modules/ProtobufMessages/Sources/ResponceProtocols.swift",
+      "gitBlob": "8b257bab7e899a06df8b5297fe1afc6be92afc2a",
+      "fact": "ResultWithError requires Error:ResponseError; existing default event/hasEvent remain unchanged."
+    },
+    {
+      "path": "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverClient.swift",
+      "gitBlob": "b9e805706d86d939e9fb07ef4143423e33358b70",
+      "fact": "Original validateEnvelope rejects nonzero codes and nonempty issues; all protocol-version, hasError, durable-receipt, account/Space and cancellation/lifetime checks are unchanged."
+    },
+    {
+      "path": "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverNative.swift",
+      "gitBlob": "5fc1adc627ffb92242ed53a46d2a3a0afe27dfce",
+      "fact": "Existing typed native route and its private-frame handling are unchanged."
+    },
+    {
+      "path": "Modules/ProtobufMessages/Package.swift",
+      "gitBlob": "b688ee88408f58af27ca2183646ebd160384fe46",
+      "fact": "The original target uses path Sources without a fixed source list; the new file will be compiled by the next genuine complete module build."
+    }
+  ],
+  "sameOriginalMethodBodies": [
+    "pinkhaTorahCutoverSourceRead",
+    "pinkhaTorahCutoverRead",
+    "pinkhaTorahCutoverAppend",
+    "pinkhaTorahCutoverImport",
+    "pinkhaTorahCutoverAssociationAppend"
+  ],
+  "errorPredicate": {
+    "nullCode": true,
+    "emptyDescription": true,
+    "emptyIssues": true,
+    "sourceBasis": "Original ResponseError template plus the existing cutover client's explicit issues refusal",
+    "issuesOrUnknownCodesCannotPass": true
+  },
+  "originalTypecheck": {
+    "selectionCount": 716,
+    "protocolCount": 692,
+    "protectedCount": 19,
+    "originalProtocolRef": {
+      "bytes": 141383,
+      "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification3/current-input-originals/swift/protocolResponseFile.original",
+      "sha256": "66673577946687ea422a6222058ab63ce9c8b0e81b30e5d545999b77ace730b1"
+    },
+    "genSourceMap": {
+      "bytes": 1124321,
+      "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification3/current-input-originals/swift/generated-source-map.original.json",
+      "sha256": "4f2bb63ae17be9e3a197e7c5f8ade1c99f48bf3a0a8eb179b3de3f0c81751572"
+    },
+    "receipt": {
+      "bytes": 43125,
+      "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification3/current-input-originals/swift/receipt.original.json",
+      "sha256": "0d025b4373b176c27847199734f5bc2ccaef25b0cbd120472ebdcddbc9e98653"
+    },
+    "phase": {
+      "bytes": 2139,
+      "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification3/current-input-originals/swift/phase-closure.original.json",
+      "sha256": "031f259368aa9a30720ac5665807afd93f496ebf3d925e0ec12647aa4248564b"
+    },
+    "actualTypecheckRunID": "46325261019",
+    "generationOrigin": {
+      "jobID": "141511502809",
+      "priorFailureRelabelled": false,
+      "priorPhaseStatus": "FAIL",
+      "runAttempt": "1",
+      "runID": "46315551150",
+      "sameRunGenerationClaimed": false,
+      "workflowSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a"
+    },
+    "newFileInsideOriginal692": false,
+    "originalQualificationGit": "cb298aa4207ce8870184bc8b5ca7a7330c9c5abc",
+    "claimedNewFileAcceptance": false
+  },
+  "currentAppAdmission": {
+    "readerGit": "1cbb77ab87205d02aec4886d48cd1722c520e444",
+    "callerGit": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+    "newFileOutsideGeneratedScopes": true,
+    "newFileOutsideProtected19": true,
+    "original716SelectedAnd19ProtectedUnchanged": true,
+    "requiredRequestFollower": "Exact new Modules/ProtobufMessages tree in the complete29 moduleTrees request",
+    "readerOrCallerChangesRequired": false
+  },
+  "compilerInvocations": 0,
+  "generatorInvocations": 0,
+  "nativeInvocations": 0,
+  "testsExecuted": 0,
+  "nextValidation": "Root-owned genuine full App module compilation; no prior Protocol-only typecheck credit for this addition."
+}

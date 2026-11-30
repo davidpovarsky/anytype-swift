@@ -1,0 +1,153 @@
+{
+  "schema": "pinkha-current-app-cutover-first-cause-v1",
+  "status": "ACTUAL_APP_COMPILE_FAIL_WITH_SOURCE_ONLY_FIX",
+  "run": 46341280621,
+  "job": 141593300766,
+  "source": "94e45d879d3dcfd896798cfe7b3e3bff55b228b4",
+  "artifact": {
+    "id": 15343111508,
+    "path": "/Users/m1/builds/pinkha-current-app-run-46341280621-20261130-1/app.evidence.original.zip",
+    "bytes": 444983445,
+    "sha256": "7ddf2dd2ffcb8e5907f7ef03a008e91d0090932b5bf230d47be33de907083abe",
+    "wholeMembers": 758,
+    "memberIndexSHA256": "7d217ff488e5112aeee15698b01423f60c55804066284e06734feb3a465a63be"
+  },
+  "originalAppCommand": {
+    "admissionFreeBytes": 38437011456,
+    "argv": [
+      "xcodebuild",
+      "build-for-testing",
+      "-project",
+      "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj",
+      "-scheme",
+      "Anytype",
+      "-configuration",
+      "Debug-Anytype",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-derivedDataPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46341280621-1/app-derived",
+      "-clonedSourcePackagesDirPath",
+      "/Users/runner/work/_temp/pinkha-current-native-46341280621-1/app-derived/SourcePackages",
+      "-resultBundlePath",
+      "/Users/runner/work/_temp/pinkha-current-native-46341280621-1/evidence/App.xcresult",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-disableAutomaticPackageResolution",
+      "-jobs",
+      "2",
+      "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+      "ENABLE_TESTABILITY=YES",
+      "ONLY_ACTIVE_ARCH=YES",
+      "ARCHS=arm64",
+      "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGNING_REQUIRED=YES",
+      "PROVISIONING_PROFILE_SPECIFIER="
+    ],
+    "cleanupErrors": [],
+    "controllerError": null,
+    "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+    "elapsedSeconds": 350.47069995800007,
+    "environment": {
+      "DEVELOPER_DIR": "/Applications/Xcode_27.app/Contents/Developer",
+      "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+      "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+    },
+    "exitCode": 65,
+    "finishedAt": 1796006875.578822,
+    "freeBytesAfter": 38260498432,
+    "logBytes": 4554909,
+    "logSHA256": "20f1794ad9b397ddf286ff77910a8a8e69e70ddbc9e316f2453038dffb37bd1b",
+    "minimumFreeBytes": 38250811392,
+    "name": "app",
+    "overallRemainingSecondsAtAdmission": 19723.085714667,
+    "ownedGroupAbsent": true,
+    "pgid": 28048,
+    "phaseAllowanceBytes": 21474836480,
+    "pid": 28048,
+    "processExitReceiptSHA256": "ee5406a5166f77286aa44db066b5d4202c13e7ab2f18ef9569e2978d122ba2b2",
+    "sourceCommit": "94e45d879d3dcfd896798cfe7b3e3bff55b228b4",
+    "startedAt": 1796006525.108122,
+    "status": "FAIL",
+    "stopReason": null,
+    "termination": [],
+    "timeoutSeconds": 7200
+  },
+  "firstCause": [
+    {
+      "line": 19503,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/ProtobufMessages/Sources/Generated/service+invocation.swift:3499:10: error: type 'Anytype_PinkhaTorahCutover.SourceReadResponse' does not conform to protocol 'ResultWithError'"
+    },
+    {
+      "line": 19507,
+      "text": "     |          `- error: type 'Anytype_PinkhaTorahCutover.SourceReadResponse' does not conform to protocol 'ResultWithError'"
+    },
+    {
+      "line": 19511,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/ProtobufMessages/Sources/Generated/service+invocation.swift:3509:10: error: type 'Anytype_PinkhaTorahCutover.ReadResponse' does not conform to protocol 'ResultWithError'"
+    },
+    {
+      "line": 19515,
+      "text": "     |          `- error: type 'Anytype_PinkhaTorahCutover.ReadResponse' does not conform to protocol 'ResultWithError'"
+    },
+    {
+      "line": 19519,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/ProtobufMessages/Sources/Generated/service+invocation.swift:3519:10: error: type 'Anytype_PinkhaTorahCutover.AppendResponse' does not conform to protocol 'ResultWithError'"
+    },
+    {
+      "line": 19523,
+      "text": "     |          `- error: type 'Anytype_PinkhaTorahCutover.AppendResponse' does not conform to protocol 'ResultWithError'"
+    },
+    {
+      "line": 19527,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/ProtobufMessages/Sources/Generated/service+invocation.swift:3529:10: error: type 'Anytype_PinkhaTorahCutover.OperationResponse' does not conform to protocol 'ResultWithError'"
+    },
+    {
+      "line": 19531,
+      "text": "     |          `- error: type 'Anytype_PinkhaTorahCutover.OperationResponse' does not conform to protocol 'ResultWithError'"
+    },
+    {
+      "line": 19535,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/ProtobufMessages/Sources/Generated/service+invocation.swift:3539:10: error: type 'Anytype_PinkhaTorahCutover.OperationResponse' does not conform to protocol 'ResultWithError'"
+    },
+    {
+      "line": 19539,
+      "text": "     |          `- error: type 'Anytype_PinkhaTorahCutover.OperationResponse' does not conform to protocol 'ResultWithError'"
+    }
+  ],
+  "all133GroupsClosed": true,
+  "exitZeroCount": 132,
+  "onlyNonzeroCommand": "app",
+  "signalsSent": 0,
+  "completeAppProducts": null,
+  "completeUIProducts": null,
+  "unchangedReuse": {
+    "nativeArtifacts": "Actual49d two-ARM output remains exact; no native rebuild required by source conformance.",
+    "swiftGeneration": "Original generation46315551150 and Protocol-only typecheck46325261019 remain literal, no status promotion or replay.",
+    "main56": "This run's genuine resolver and physical checkout/approval originals passed; this is not a complete future App product.",
+    "protected19": "All nineteen originals remain unchanged by this new-source addition.",
+    "newIntegrationValidation": "Full App module compilation required; new695-byte adapter is outside original692 Protocol typecheck."
+  },
+  "sourceFix": {
+    "repositoryPath": "Modules/ProtobufMessages/Sources/PinkhaHeartCutoverResponseConformance.swift",
+    "mode": "100644",
+    "gitBlob": "19a86b4f07a12ead02fbc56d537d41620d8a4d11",
+    "bytes": 695,
+    "sha256": "7c7f894671ff80f53e90cfe186cacf2861838a3219467bd1f3383c0f612f63d4"
+  },
+  "currentAppHelperChangeRequired": false,
+  "requestChange": "Exact new ProtobufMessages tree plus separately reviewed Release project follower if selected",
+  "retentionDiagnostics": {
+    "originalArchiveAndIndexQualified": true,
+    "twoProviderOutputsMiddleTruncated": true,
+    "completeOriginalRowsRecoveredWithoutReplay": true,
+    "completeClosureReadUntruncated": true,
+    "optionalStandaloneCopy": "Literal first-copy metadata refusal; partial first-cause-originals1 retained, no retry or completed copy credit. Full originals remain in original ZIP."
+  },
+  "compilerInvocationsByCustodian": 0,
+  "generatorInvocationsByCustodian": 0,
+  "nativeInvocationsByCustodian": 0,
+  "sourceActivated": false,
+  "refsWritten": false
+}
