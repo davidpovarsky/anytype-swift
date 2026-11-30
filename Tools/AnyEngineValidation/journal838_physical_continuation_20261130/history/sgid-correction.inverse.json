@@ -1,0 +1,71 @@
+{
+  "schema": "pinkha-journal838-physical-installer-sgid-correction-v1",
+  "scope": "One exact pre-normalization group predicate plus its pure assembly template pin; source-only.",
+  "predecessors": {
+    "installer": {
+      "gitBlob": "ce1da8a5d701a0ba6506bf6d181ad975d83997f2",
+      "bytes": 34380,
+      "sha256": "c3d1738bd4fc08e2fdb7fde622c5a4f72201a91769b4a4d73be61ff2659f2bdd"
+    },
+    "continuation": {
+      "gitBlob": "df0ee2be7a88f8adb46a5dfa28d432ae79cc1cb0",
+      "bytes": 70697,
+      "sha256": "865def2944a9da0e8dac025bbaac88923c8f0586f319a2cabdab734ff88ffa7f"
+    }
+  },
+  "current": {
+    "installer": {
+      "gitBlob": "7197b8849014daf564a0825c64a7c84f356e606a",
+      "bytes": 34392,
+      "sha256": "608697c63acc53e6b163b9a20de38200d09b234c4336a2c36f98727bfc9569fa"
+    },
+    "continuation": {
+      "gitBlob": "86fbdd6decd5ad4092bf3f487cc7c06f86ab5d09",
+      "bytes": 70697,
+      "sha256": "09245f6ef764f894b74a5af6fd35a4bbb7ae54fd3c31c145e27b6469cfff2d2b"
+    }
+  },
+  "rules": [
+    {
+      "subject": "installer",
+      "before": "named[3:5]==[\"0\",\"0\"]",
+      "after": "named[3:5]==[\"0\",PARENT_OWNER[4]]",
+      "occurrences": 1
+    },
+    {
+      "subject": "continuation",
+      "before": "INSTALLER_TEMPLATE_PIN = json.loads(r'''{\"gitBlob\":\"ce1da8a5d701a0ba6506bf6d181ad975d83997f2\",\"bytes\":34380,\"sha256\":\"c3d1738bd4fc08e2fdb7fde622c5a4f72201a91769b4a4d73be61ff2659f2bdd\"}''')",
+      "after": "INSTALLER_TEMPLATE_PIN = json.loads(r'''{\"gitBlob\":\"7197b8849014daf564a0825c64a7c84f356e606a\",\"bytes\":34392,\"sha256\":\"608697c63acc53e6b163b9a20de38200d09b234c4336a2c36f98727bfc9569fa\"}''')",
+      "occurrences": 1
+    }
+  ],
+  "authority": {
+    "parentPath": "/mnt/development/projects/evidence",
+    "parentOwner5": [
+      "2064",
+      "28196",
+      "17917",
+      "1001",
+      "1002"
+    ],
+    "parentModeOctal": "42775",
+    "sgid": true,
+    "beforeNormalization": "New directory uid0 and exact inherited gid1002; ordinary directory/device2064. Full named/opened equality remains before mutation.",
+    "afterNormalization": "Same device/inode/name, mode0700 uid0/gid0 remains mandatory after descriptor-bound fchown/fchmod."
+  },
+  "unchanged": {
+    "staticPayload": {
+      "gitBlob": "d60a55cf2b0c12e4d5b35ca1627f0a874778ea37",
+      "bytes": 774718,
+      "sha256": "daa2dc60d3eebb4f2dab7aace87df53c0ecff819386d849c8f13b4f7464f39b2"
+    },
+    "allOtherInstallerBytes": true,
+    "allOtherContinuationBytes": true,
+    "pathsCapsPoliciesAnd17Bodies": true
+  },
+  "verification": {
+    "wholeForwardAndInverseExact": true,
+    "sourceParseOrExecution": false,
+    "hostIO": false
+  }
+}
