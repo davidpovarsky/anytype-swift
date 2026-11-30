@@ -63,6 +63,12 @@ jobs:
           HostedSDK.test_current_logging_ownership
           HostedSDK.test_private_asset_names
           SharedRuntime.test_shared_runtime_ownership -v
+      - name: Verify exact Release signing preservation
+        working-directory: candidate
+        timeout-minutes: 2
+        env:
+          PYTHONPATH: Tools/OriginalEditor
+        run: python3 -B Tools/OriginalEditor/HostedRelease/test_release_signing.py
       - name: Restore qualified native input and execute the full original SDK
         id: sdk
         shell: bash

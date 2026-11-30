@@ -1,0 +1,31 @@
+{
+  ".github/workflows/otzaria-current-original-sdk.yml": [
+    [
+      62,
+      "          PYTHONPATH: Tools/OriginalEditor\n        run: >-\n          python3 -B -m unittest\n          HostedSDK.test_current_logging_ownership\n          HostedSDK.test_private_asset_names\n          SharedRuntime.test_shared_runtime_ownership -v\n      - name: Restore qualified native input and execute the full original SDK"
+    ]
+  ],
+  "Tools/OriginalEditor/HostedRelease/run_release.py": [
+    [
+      178,
+      "    from run_framework_acceptance import source_file_proof, dependency_proof\n    from collect_release_graphs import collect\n    from release_surface import verify_public_surface\n    from release_clang import export_clang_declarations\n    from hosted_hanlin_clang import retain_actual_clang_inputs\n    from release_consumer_project import consumer_project\n    from release_ownership import verify_ownership"
+    ],
+    [
+      244,
+      "    graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]\n    contract = json.loads((root / 'Tools/OriginalEditor/public_host_contract.json').read_text())\n    receipt['actual_public_surface'] = verify_public_surface(graphs, root, contract)\n    write(evidence / 'actual-public-surface.json', receipt['actual_public_surface'])\n    clang = export_clang_declarations(derived, exported, collection, context,\n                                      root / profile['package_resolved_path'], args.platform)\n    write(evidence / 'clang-declaration-export.json', clang)"
+    ],
+    [
+      245,
+      "    contract = json.loads((root / 'Tools/OriginalEditor/public_host_contract.json').read_text())\n    receipt['actual_public_surface'] = verify_public_surface(graphs, root, contract)\n    write(evidence / 'actual-public-surface.json', receipt['actual_public_surface'])\n    clang = export_clang_declarations(derived, exported, collection, context,\n                                      root / profile['package_resolved_path'], args.platform)\n    write(evidence / 'clang-declaration-export.json', clang)\n    receipt['original_clang_declarations'] = {'module_map_count': len(clang['module_maps']),"
+    ]
+  ],
+  "Tools/OriginalEditor/hosted_release_job.py": [
+    [
+      157,
+      "        result['phase'] = 'ORIGINAL_RELEASE_FRAMEWORK_AND_EXTERNAL_CONSUMER'\n        write(control / 'RESULT.json', result)\n        argv = [sys.executable, str(root / 'Tools/OriginalEditor/HostedRelease/run_release.py'),\n            '--root', str(root), '--control-root', str(root), '--evidence', str(evidence), '--work', str(work),\n            '--abi-execution', str(debug), '--abi-execution-sha256', sha(debug),\n            '--abi-source-before', str(paths['source_before']), '--abi-receipt', str(native),\n            '--abi-sha256', sha(native), '--simulator-qualification', str(paths['qualification']),"
+    ]
+  ],
+  "global_references": "HEAD:.github/workflows/pinkha-original-editor.yml:64:          python3 -m unittest discover -s Tools/Hanlin -p 'test_run_host*.py' -v\nHEAD:.github/workflows/pinkha-sdk06-tests.yml:75:          python3 -m unittest discover -s Tools/Hanlin -p 'test_run_host*.py' -v\nHEAD:.github/workflows/pinkha-t5-apple-pair.yml:61:          python3 -B -m unittest discover -s Tools/PinkhaSimulatorGate -p 'test_t5_apple_pair*.py' -v > build/t5-apple-pair-proof/controller-controls.log 2>&1\nHEAD:.github/workflows/pinkha-t5-apple-pair.yml:62:          python3 -B -m unittest discover -s Tools/PinkhaSimulatorGate -p 'test_t5_native_ui*.py' -v >> build/t5-apple-pair-proof/controller-controls.log 2>&1\nHEAD:.github/workflows/pinkha-t5-native-pagination.yml:53:          python3 -B -m unittest discover -s Tools/PinkhaSimulatorGate -p 'test_t5_native_pagination*.py' -v > build/t5-native-pagination-proof/controller-controls.log 2>&1\nHEAD:.github/workflows/pinkha-t5-native-pagination.yml:54:          python3 -B -m unittest discover -s Tools/PinkhaSimulatorGate -p 'test_t5_native_account_retry*.py' -v >> build/t5-native-pagination-proof/controller-controls.log 2>&1\nHEAD:Tools/OriginalEditor/DeviceRelease/README.md:71:`test_release_controls.py` contains synthetic refusal controls. Its results are\nHEAD:Tools/OriginalEditor/hosted_sdk_job.py:262:        run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/test_current_release_surface.py'),\nHEAD:Tools/OriginalEditor/run_source_controls.py:1:\"\"\"Run the unchanged unittest discovery with an exact reviewed identity/result gate.\"\"\"\nHEAD:Tools/OriginalEditor/run_source_controls.py:265:        raise RuntimeError('Unexpected unittest discovery object')\nHEAD:Tools/OriginalEditor/run_source_controls.py:293:        suite = unittest.defaultTestLoader.discover(\nHEAD:Tools/OriginalEditor/run_source_controls.py:299:            raise RuntimeError(f'Actual unittest discovery differs from the exact reviewed {EXPECTED_COUNT} cases')\n",
+  "original_fixture_diff": "",
+  "restored_status": " M Tools/OriginalEditor/DeviceRelease/release_signing.py\n M Tools/OriginalEditor/HostedRelease/release_signing.py\n?? Tools/OriginalEditor/HostedRelease/test_release_signing.py\n?? Tools/OriginalEditor/amplitude_device_signing.json\n?? Tools/OriginalEditor/amplitude_device_signing.py\n"
+}
