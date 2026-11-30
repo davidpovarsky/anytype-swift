@@ -24,7 +24,7 @@ PREFIX = "Tools/PinkhaCurrentProductEditor"
 DEVELOPER = "/Applications/Xcode_27.app/Contents/Developer"
 STAT = ("st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_nlink", "st_size", "st_mtime_ns", "st_ctime_ns")
 PROTECTED = "2F225B23-3149-4384-906F-8865483CBE41"
-APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 51493, 'sha256': '54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2', 'gitBlob': 'cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': '07e1d1075c9d1bf3ae1d8af4b3ab3a7322820f3d7f4239930aeeaf9a78cef53e', 'gitBlob': '29455de5e20aadd8b488e62f0115d93d7191d815'}}
+APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 51493, 'sha256': '65ef57a32d07444c341679ff64cd0b0c99c843206d9a9b2b4bf9f46875caa023', 'gitBlob': 'a95894cc29bf412bdf550217cfc7e29d2d0e8534'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': '0172b78e14ddddfa28935656426e6ed4fbe9d3791c05866881a34165399abc97', 'gitBlob': '5a19ca213aec7787f2d187027bfbd5257d2df87d'}}
 
 def require(value, message):
     if not value:
