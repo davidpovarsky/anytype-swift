@@ -1,0 +1,72 @@
+{
+  "cell": [
+    {
+      "stage": "complete product clones",
+      "commands": 2,
+      "seconds": 360
+    },
+    {
+      "stage": "original create, preboot proof, language/install/appearance",
+      "commands": 17,
+      "seconds": 1740
+    },
+    {
+      "stage": "original booted owner readback",
+      "commands": 1,
+      "seconds": 60
+    },
+    {
+      "stage": "startup original source before",
+      "commands": 2,
+      "seconds": 120
+    },
+    {
+      "stage": "native preparation enumeration/test/results/attachments/install",
+      "commands": 6,
+      "seconds": 1230
+    },
+    {
+      "stage": "original private fixture container",
+      "commands": 1,
+      "seconds": 30
+    },
+    {
+      "stage": "four UI enumeration/test/results/attachments/install",
+      "commands": 6,
+      "seconds": 2130
+    },
+    {
+      "stage": "startup original source after",
+      "commands": 2,
+      "seconds": 120
+    },
+    {
+      "stage": "private retention/shutdown/positive state readback",
+      "commands": 3,
+      "seconds": 150
+    }
+  ],
+  "cellCommands": 40,
+  "cellSeconds": 5940,
+  "jobShared": [
+    {
+      "stage": "three initial source reads plus actual four tool/runtime reads",
+      "commands": 7,
+      "seconds": 480
+    },
+    {
+      "stage": "three final source reads",
+      "commands": 3,
+      "seconds": 180
+    }
+  ],
+  "jobDirectSuccessCommands": 90,
+  "jobOriginalCommandTimeoutSumSeconds": 12540,
+  "materializationMaximumSeconds": 1800,
+  "originalCommandPlusMaterializationSeconds": 14340,
+  "activeSeconds": 14400,
+  "cleanupSeconds": 600,
+  "allocationEstimateNotMeasurement": true,
+  "validation": "SOURCE_DERIVED_NOT_EXECUTED",
+  "limit": "CPU/file hashing overhead still obeys the same phase deadline; no child timeout is shortened to fit. A real slow host may refuse."
+}

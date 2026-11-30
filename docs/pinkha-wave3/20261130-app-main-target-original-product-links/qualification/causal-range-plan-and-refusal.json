@@ -1,0 +1,171 @@
+{
+  "schema": "pinkha-app5-distinct-causal-range-source-review-plan-v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "source": {
+    "bytes": 22967,
+    "sha256": "1ab976b32bdbc2e8ac422b154fa3bab04502764adde5cfaf0324522c6019ae19",
+    "gitBlob": "eab43c356d4a98c72bd026bd0599d9dea7716865"
+  },
+  "input": {
+    "schema": "pinkha-current-app-existing-connector-causal-range-v1",
+    "root": "/Users/m1/builds/pinkha-current-app-run-46353993787-causal-range-20261130-1",
+    "runID": 46353993787,
+    "jobID": 141633707030,
+    "source": "947f95730a7e45a1a3fc39cba369004fcfcd45d7",
+    "artifact": {
+      "role": "app",
+      "artifactID": 15347809228,
+      "fileID": "file_0000000004b882109c5fd55b2c537336",
+      "connectorHost": "sdmntprdenmarkeast.oaiusercontent.com",
+      "connectorPath": "/files/00000000-04b8-8210-9c5f-d55b2c537336/raw",
+      "bytes": 446403381,
+      "sha256": "7c620b39381363d1ce1c02adf70181499ac836e1cd3413e868144adcd287ccf3"
+    },
+    "artifactMetadata": [
+      {
+        "id": 15347809228,
+        "name": "pinkha-current-native-evidence-46353993787-1",
+        "size_in_bytes": 446403381,
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15347809228",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15347809228/zip",
+        "expired": false,
+        "created_at": "2026-11-30T05:01:53Z",
+        "expires_at": "2026-12-14T05:01:39Z",
+        "updated_at": "2026-11-30T05:01:53Z",
+        "digest": "sha256:7c620b39381363d1ce1c02adf70181499ac836e1cd3413e868144adcd287ccf3",
+        "workflow_run": {
+          "id": 46353993787,
+          "repository_id": 1289863025,
+          "head_repository_id": 1289863025,
+          "head_branch": "codex/chatgpt-wave15-final-20261125",
+          "head_sha": "947f95730a7e45a1a3fc39cba369004fcfcd45d7"
+        }
+      }
+    ],
+    "expectedMemberCount": 758,
+    "priorFullCustodyRefusal": {
+      "jobID": "job_885142ed9eec",
+      "freeBytes": 2766004224,
+      "requiredFreeBytes": 2828768053,
+      "shortfallBytes": 62763829,
+      "occurredBeforeMkdirAndRead": true,
+      "originalFullIntakeFloorUnchanged": true
+    },
+    "profile": {
+      "admissionBytes": 2415919104,
+      "liveBytes": 2281701376,
+      "memoryAdmissionBytes": 1073741824,
+      "memoryLiveBytes": 536870912,
+      "retainedCap": 134217728,
+      "selectedExpandedCap": 100663296,
+      "compilerLogCap": 67108864,
+      "networkBytesCap": 67108864,
+      "centralDirectoryCap": 1048576,
+      "maxMemberCount": 1000,
+      "maxSelectedMembers": 480,
+      "maxRequests": 384,
+      "rangeGroupCap": 16777216,
+      "coalesceGapCap": 4096,
+      "deadlineSeconds": 270,
+      "providerSeconds": 300,
+      "providerOutputCap": 196608,
+      "workSeconds": 240,
+      "cleanupSeconds": 30
+    },
+    "selection": {
+      "exact": [
+        "failure.json",
+        "commands/app/command.json",
+        "commands/app/process-exit.json",
+        "commands/app/result.json",
+        "commands/app/original.log",
+        "current-sdk-materialization.json",
+        "equatable-macro-approval-before-app.json",
+        "main56-resolution-before-compiler.json",
+        "native-original-identity.json"
+      ],
+      "commandOriginalLeaves": [
+        "command.json",
+        "process-exit.json",
+        "result.json"
+      ],
+      "optionalTopLevel": [
+        "receipt.json",
+        "phase-closure.json",
+        "job-failure.json",
+        "job-receipt.json"
+      ]
+    },
+    "custodyClaim": {
+      "wholeZIPLocallyRetained": false,
+      "wholeZIPHashVerifiedByThisReader": false,
+      "upstreamArtifactDownloads": 1,
+      "newGitHubDownloads": 0,
+      "selectedMembersCRCAndSHA256": true,
+      "allDistinctCompilerErrors": true,
+      "allOriginalCommandLedgers": true
+    }
+  },
+  "unchangedOriginals": {
+    "fullCustodyRefusal": {
+      "id": "job_885142ed9eec",
+      "type": "job_result",
+      "source": "script_run@host_4b47bdb65d00e49d",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_4b47bdb65d00e49d",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1796015560.318648,
+      "started_at": "2026-11-30T05:12:40.369416+00:00",
+      "finished_at": "2026-11-30T05:12:40.477461+00:00",
+      "duration_s": 0.11,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 300,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"numericAdmission\": {\"MemAvailableBytes\": 4527702016, \"freeBytes\": 2766004224, \"memoryOriginal\": {\"availableBytes\": 4527702016, \"counterCount\": 15, \"flavor\": 2, \"freeBytes\": 265846784, \"inactiveBytes\": 4261855232, \"method\": \"Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count\", \"pageBytes\": 16384}, \"requiredFreeBytes\": 2828768053, \"requiredMemoryBytes\": 1610612736, \"unix\": 1796015560.472289}}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ac74de5a388e4a048c77068e09212d49/receive_app_46353993787_original.py\", line 44, in <module>\n    require(admission[\"freeBytes\"]>=P[\"admissionBytes\"] and available>=P[\"memoryAdmissionBytes\"],\"connector custody source evidence admission\")\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ac74de5a388e4a048c77068e09212d49/receive_app_46353993787_original.py\", line 7, in require\n    if not value:raise ValueError(message)\nValueError: connector custody source evidence admission"
+    },
+    "fullIntakeSourceSHA256": "8231530baefc7595f54182e5f20538619e301d34540b0eab427c5330ade42538",
+    "fullIntakeFloorBytes": 2828768053,
+    "fullArtifactDigest": "7c620b39381363d1ce1c02adf70181499ac836e1cd3413e868144adcd287ccf3",
+    "sourceHelpers": [
+      "require",
+      "digest",
+      "NoRedirect",
+      "mac_memory"
+    ],
+    "helpersCopiedWhole": true
+  },
+  "scope": {
+    "newGitHubDownloads": 0,
+    "newCompilerOrProcessGroups": 0,
+    "archiveLocalCustody": false,
+    "sourceReads": "one already-fetched connector file; exact pinned host/path; Range206; strong ETag fixed from first response and If-Match thereafter; exact Content-Range total446403381",
+    "directory": "one65557-byte tail plus <=1MiB complete central directory; exactly758 named rows",
+    "selected": "complete App log + all command/start/exit/result triplets + literal failure + six provenance originals",
+    "localMemberValidation": "exact directory/local-header joins; bounded deflate/store; full size/CRC; fresh computed SHA; full selected body create-only retention",
+    "wholeSHAClaim": false,
+    "noCapabilityPersisted": true
+  },
+  "bounds": {
+    "diskArithmetic": "2GiB original live +128MiB concurrent reserve +128MiB distinct causal custody =2415919104; full446MB ZIP is excluded and remains pending",
+    "memory": "1GiB fresh,512MiB live; selected original bodies<=96MiB, compilerlog<=64MiB, onecompressedrange<=16MiB; actual peak measured",
+    "network": "<=64MiB total / <=384 exact range requests; no200 response accepted; complete range plan admitted before selected reads",
+    "time": "240s work+30s receipt/cleanup; provider300s; no child process",
+    "retention": "<=128MiB owned, create-only fresh distinct root; no source/cache/accepted artifact mutation",
+    "output": "<=192KiB diagnostic, all genuine compiler diagnostics; full logs/ledgers retained in new distinct root"
+  },
+  "identityLimit": "Selected member CRC/SHA are verified from authenticated existing connector bytes. This does not re-compute the whole446403381-byte ZIP SHA or establish full local ZIP custody.",
+  "authoringDiagnostics": [
+    {
+      "kind": "sourceSyntaxCorrectionBeforeExecution",
+      "details": "Corrected a Python keyword-argument punctuation typo while freezing source; no invocation occurred."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "pinkha-app5-evidence-read-diagnostics-v1",
+  "firstFullCustodyRefusal": {
+    "job": "job_885142ed9eec",
+    "beforeWritesOrReads": true,
+    "free": 2766004224,
+    "required": 2828768053,
+    "shortfall": 62763829
+  },
+  "firstOversizedObservation": {
+    "reason": "provider truncated original successful zero-child read response before V8 JSON parse",
+    "providerTruncation": {
+      "response_truncated": true,
+      "original_bytes": 204624,
+      "delivered_bytes": 125950,
+      "continuation_available": false,
+      "execution_status": "completed"
+    },
+    "bytecodeOrSourceMutation": false
+  },
+  "indexTransferInternalErrors": {
+    "method": "Sentinel direct text read",
+    "failedChunks": [
+      "full4",
+      "full5",
+      "range1",
+      "range2",
+      "range4",
+      "range5"
+    ],
+    "error": "Mcp error -32603 Internal error",
+    "sourceMutation": false,
+    "correction": "Sequential bounded reads of same exact named text ranges; complete reassembled174641/170173 bodies matched already qualified SHA256s.",
+    "allAcceptedWholeBytes": true
+  },
+  "sourceAuthoringURLDiagnostic": {
+    "status": "SOURCE_PREPARATION_ONLY",
+    "error": "ReferenceError: URL is not defined",
+    "receiverInvocations": 0,
+    "artifactRedownloads": 0,
+    "correction": "Use literal regular-expression capture for the already-returned connector HTTPS URL; no URL normalization."
+  }
+}

@@ -1,0 +1,150 @@
+name: Pinkha Current Product Editor
+
+on:
+  push:
+    branches: [codex/chatgpt-wave15-final-20261125]
+    paths: [Tools/PinkhaCurrentProductEditor/requests/current-editor.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinkha-current-product-editor-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  editor_en:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: xcode-27
+    timeout-minutes: 360
+    outputs:
+      app-source: ${{ steps.request.outputs.app-source }}
+      family: ${{ steps.request.outputs.family }}
+      artifact-id: ${{ steps.continuation.outputs.artifact-id }}
+      artifact-digest: ${{ steps.continuation.outputs.artifact-digest }}
+    steps:
+      - name: Checkout exact reviewed controls
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          ref: ${{ github.sha }}
+          path: controls-source
+      - name: Select original Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Authenticate the inactive request after Root binding
+        id: request
+        run: >-
+          python3 controls-source/Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py
+          --request "${{ github.workspace }}/controls-source/Tools/PinkhaCurrentProductEditor/requests/current-editor.json"
+          --inspect-request
+      - name: Checkout the exact successful App fixture source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          ref: ${{ steps.request.outputs.app-source }}
+          path: app-source
+      - name: Run two original prebuilt editor cells
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 controls-source/Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py
+          --request "${{ github.workspace }}/controls-source/Tools/PinkhaCurrentProductEditor/requests/current-editor.json"
+          --language en
+      - name: Preserve original bounded current-product evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.request.outputs.family }}-en
+          path: |
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_en/owner.json
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_en/evidence
+            !${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_en/evidence/input-artifacts
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_en/inputs/product-contract.bound.json
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_en/commands
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_en/final-check/commands
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_en/cells/*/evidence
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_en/cells/*/commands
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve exact continuation receipt
+        if: success()
+        id: continuation
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-editor-continuation-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.request.outputs.family }}-en
+          path: ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_en/continuation/continuation.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+
+  editor_he:
+    needs: editor_en
+    permissions:
+      contents: read
+      actions: read
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - name: Checkout exact reviewed controls
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          ref: ${{ github.sha }}
+          path: controls-source
+      - name: Select original Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Checkout the exact successful App fixture source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          ref: ${{ needs.editor_en.outputs.app-source }}
+          path: app-source
+      - name: Run two original prebuilt editor cells
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PINKHA_PRIOR_ARTIFACT_ID: ${{ needs.editor_en.outputs.artifact-id }}
+          PINKHA_PRIOR_ARTIFACT_SHA256: ${{ needs.editor_en.outputs.artifact-digest }}
+        run: >-
+          python3 controls-source/Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py
+          --request "${{ github.workspace }}/controls-source/Tools/PinkhaCurrentProductEditor/requests/current-editor.json"
+          --language he
+      - name: Preserve original bounded current-product evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-${{ needs.editor_en.outputs.family }}-he
+          path: |
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_he/owner.json
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_he/evidence
+            !${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_he/evidence/input-artifacts
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_he/inputs/product-contract.bound.json
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_he/commands
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_he/final-check/commands
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_he/cells/*/evidence
+            ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_he/cells/*/commands
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve exact continuation receipt
+        if: success()
+        id: continuation
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-editor-continuation-${{ github.run_id }}-${{ github.run_attempt }}-${{ needs.editor_en.outputs.family }}-he
+          path: ${{ runner.temp }}/pinkha-current-editor-${{ github.run_id }}-${{ github.run_attempt }}-editor_he/continuation/continuation.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

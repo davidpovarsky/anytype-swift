@@ -1,0 +1,142 @@
+{
+  "schema": "pinkha-app5-three-original-product-bindings-handoff-v1",
+  "status": "READY_FOR_ROOT_SOURCE_REVIEW_AND_ADOPTION_ONLY",
+  "sourceBase": "0eef35a4dea6dd3bc2f437da5d1b7c533f9d17f3",
+  "producer": {
+    "runID": 46353993787,
+    "jobID": 141633707030,
+    "source": "947f95730a7e45a1a3fc39cba369004fcfcd45d7",
+    "status": "FAIL",
+    "error": "32 undefined arm64 symbols; Anytype main link omits3 original products",
+    "modules": {
+      "PinkhaAnyEngine": 2,
+      "PinkhaAnyIntegration": 3,
+      "LayoutKit": 27
+    },
+    "finalCommandClosures": {
+      "total": 133,
+      "exit0": 132,
+      "appExit": 65,
+      "allOwnedGroupsAbsent": true,
+      "terminationSignals": 0,
+      "cleanupErrors": 0
+    },
+    "testsExecuted": 0,
+    "previousImportFix": "Actual SaveMessage SwiftCompile atline61004; App reached Ld, with zero genuine Swift source-coordinate errors. This is compile-stage evidence, not a successful App or UI acceptance."
+  },
+  "fix": {
+    "path": "Anytype.xcodeproj/project.pbxproj",
+    "before": {
+      "gitBlob": "ae11231a013b9769b0da697502342a6faac9eb4b",
+      "bytes": 164629,
+      "sha256": "7583d982d7f0fb141d354f4802b030339c13911fba628207984cf8a7347e9a33",
+      "mode": "100644"
+    },
+    "after": {
+      "gitBlob": "1f991446c6022b203a2f498c814b1dd24a70ca8b",
+      "bytes": 165429,
+      "sha256": "658a2a88329640716c3daa859d3f50a896878334ada60781ced43daa79610733",
+      "mode": "100644"
+    },
+    "wholeInverse": {
+      "name": "whole-source-inverse.json",
+      "gitBlob": "367361362fbe3776b2abc86498628def4ea416f6",
+      "bytes": 18689,
+      "sha256": "2e458976bf844cc91bddda27b409fdaabec992176fd70812e0b97cd54d671553"
+    },
+    "sourceReview": {
+      "name": "source-review.json",
+      "gitBlob": "d617247a2e669df967f15a4398d20d1bf86ed565",
+      "bytes": 23282,
+      "sha256": "79496ca40f23e0fbb3056ef28d76c2a05bf50ad27a6c4f2bb0eff889fd4e4d93"
+    },
+    "changedLines": "9 additive lines:3 main-target build entries,3 Frameworks members,3 original product references",
+    "changedExistingObjects": 2,
+    "addedObjects": 3,
+    "unchangedExistingObjects": 393,
+    "testsAndExtensionObjectsPreserved": true,
+    "pinsAPIsSchemaAndSourceBodiesUnchanged": true
+  },
+  "activation": {
+    "RootOnly": true,
+    "readyToExecute": false,
+    "requiredRequestChanges": [
+      "rootWindow only"
+    ],
+    "all29ModuleTreesUnchanged": true,
+    "retentionMap153Unchanged": true,
+    "noPBXMappingRequired": true,
+    "retentionScope": {
+      "name": "qualification/retention-scope.json",
+      "gitBlob": "42939845f6dc90057952df4bde2c9bee71592acb",
+      "bytes": 1151,
+      "sha256": "ace3f5b18869b998be8ca3a7c93f6b216afbdf07e164ebc36f7138ee70e40eb4",
+      "mode": "100644"
+    }
+  },
+  "index": {
+    "gitBlob": "0b8661f30c74c20a12654e2f19305c67c1762128",
+    "bytes": 11388,
+    "sha256": "cb044f176511c77c64d54242a71b6590cc287a521f663dd2aa9e7a8d71247c3c"
+  },
+  "custody": {
+    "fullReceipt": {
+      "name": "originals/full-custody.receipt.json",
+      "gitBlob": "34251320c76f249c40bdf4019a148c9cfed7563b",
+      "bytes": 1786,
+      "sha256": "d812adb764f336634bb2feba0a7b550eaa7acba8477793d378de9360d7f1705b",
+      "mode": "100644"
+    },
+    "wholeZIP": {
+      "bytes": 446403381,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-current-app-run-46353993787-20261130-1/app.evidence.original.zip",
+      "sha256": "7c620b39381363d1ce1c02adf70181499ac836e1cd3413e868144adcd287ccf3"
+    },
+    "fullIndex": {
+      "name": "originals/full-zip-members.original.json",
+      "gitBlob": "582e4097615519521b77dd632c29ad4a3211b1a1",
+      "bytes": 174641,
+      "sha256": "50ab4c6420154a19cac20c7f388045af9d808245f147745cbece8fcdd258795d",
+      "mode": "100644"
+    },
+    "selectedIndex": {
+      "name": "originals/selected-members.original.json",
+      "gitBlob": "da97a5011f18a528c725e00d72cad5913a005f2c",
+      "bytes": 170173,
+      "sha256": "14c4dc644758e8cec44b2d32697621fe1adc4c89ccf00910200804e860a908f3",
+      "mode": "100644"
+    },
+    "rangeReceipt": {
+      "name": "originals/causal-range.receipt.json",
+      "gitBlob": "9b46eb26944d4311a0d05f30ce0421749a0a0e34",
+      "bytes": 4603,
+      "sha256": "0b716641583fcc7e14d9af8a110756b84490b33905f748207dffac802fc6dc50",
+      "mode": "100644"
+    },
+    "rangeToWhole": {
+      "name": "qualification/partial-whole-custody-join.json",
+      "gitBlob": "a835ec101fdf6d1872424aad2a08356ec6dee0be",
+      "bytes": 13200,
+      "sha256": "192f5c285dde26140319fe5f722d859750cd26da3a77501191c9adf71596a3cd",
+      "mode": "100644"
+    },
+    "originalRefusal": {
+      "name": "originals/full-custody-refusal.provider.json",
+      "gitBlob": "a20161bd0ec8fe965e0759a4452e5fa79fe81ace",
+      "bytes": 1704,
+      "sha256": "ced05776c7872d01123ce595cd9917f53b6539e1b36710fad0508bd46bce282b",
+      "mode": "100644"
+    },
+    "actualRangeJob": "job_1fad0f8c4e24",
+    "actualFullJob": "job_d8c267dcfb86",
+    "noSecondGitHubDownload": true
+  },
+  "scopeLimits": [
+    "Proposed PBX fix is not yet compiled.",
+    "App build remains failed; no Products/UI/runtime credit.",
+    "Original full-custody refusal and provider-truncation/internal-read diagnostics are preserved.",
+    "No signing/profile/bundle/capability mutation.",
+    "Hosted UI WIP remains separately owned by miniapps."
+  ]
+}

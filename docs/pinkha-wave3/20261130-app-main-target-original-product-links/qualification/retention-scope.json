@@ -1,0 +1,31 @@
+{
+  "schema": "pinkha-app5-pbx-retention-scope-clarification-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "source": "0eef35a4dea6dd3bc2f437da5d1b7c533f9d17f3",
+  "verifier": {
+    "path": "Tools/AnyEnginePort/verify_source_retention.py",
+    "gitBlob": "5b579e9bbb5a82981b5aef7d649f2caf88e998b6",
+    "bytes": 7239,
+    "sha256": "f69d6a465db0517c5b41143c9b54aa275ecc6cbc63de6e9d20bc074d98feabf0"
+  },
+  "map": {
+    "path": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+    "gitBlob": "84f5a5735516dfc573ff5c6a617ed75eaba1b3fc",
+    "bytes": 267028,
+    "sha256": "e69c8ee02d10cd63de9ab3c4dd9a8e262827878f725329420c78e400274c4fc8",
+    "rows": 153
+  },
+  "protectedRoots": [
+    "Anytype/Sources",
+    "AnyTypeTests",
+    "Modules",
+    "Tools/TorahNativeOperations",
+    "Tools/PinkhaNativeDerived",
+    "Tools/Hanlin/source.json"
+  ],
+  "PBXMappingRows": 0,
+  "PBXSharedSourceReferences": 0,
+  "requiredMapChanges": 0,
+  "explanation": "The verifier's actual protected scope excludes project.pbxproj. Preserve all153 mappings whole. This resolves the earlier conditional map-follower note; it does not bypass a gate.",
+  "actualGateReplayed": false
+}

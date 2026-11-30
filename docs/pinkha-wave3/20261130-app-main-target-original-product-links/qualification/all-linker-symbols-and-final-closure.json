@@ -1,0 +1,368 @@
+{
+  "admission": {
+    "at": 1796016368.956175,
+    "availableMemoryBytes": 4705189888,
+    "freeBytes": 5844885504,
+    "requiredFreeBytes": 2315255808,
+    "requiredMemoryBytes": 1073741824
+  },
+  "allMetadataUnchanged": true,
+  "childrenStarted": 0,
+  "downloads": 0,
+  "elapsedSeconds": 0.10357458300000001,
+  "failureNonCommands": {
+    "error": "app failed; original evidence retained",
+    "freeBytes": 33066455040,
+    "sourceCommit": "947f95730a7e45a1a3fc39cba369004fcfcd45d7",
+    "status": "FAIL",
+    "testsExecuted": 0,
+    "time": 1796014897.77742,
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py\", line 1428, in <module>\n    main()\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py\", line 1287, in main\n    run(\"app\", app, 7200, 20 * GIB)\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py\", line 281, in run\n    require(result[\"status\"] == \"PASS_EXIT_0\", name + \" failed; original evidence retained\")\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/build_current.py\", line 79, in require\n    raise RuntimeError(reason)\nRuntimeError: app failed; original evidence retained\n",
+    "type": "RuntimeError"
+  },
+  "finalResultClosure": {
+    "allCleanupErrorsEmpty": true,
+    "allOwnedGroupsAbsent": true,
+    "allTerminationsEmpty": true,
+    "exceptions": [
+      {
+        "cleanupErrors": [],
+        "controllerError": null,
+        "exitCode": 65,
+        "name": "commands/app/result.json",
+        "ownedGroupAbsent": true,
+        "status": "FAIL",
+        "termination": []
+      }
+    ],
+    "passExit0": 132,
+    "total": 133
+  },
+  "freeAfter": 5844885504,
+  "linkerBlocks": [
+    {
+      "endLine": 61853,
+      "fullBlockBytes": 34578,
+      "fullBlockSHA256": "772fd12a9dcacef47cd44718e36265f6dd769dd2822196a10a567e92e34f9ff6",
+      "header": "Undefined symbols for architecture arm64:",
+      "startLine": 61647,
+      "symbols": [
+        {
+          "firstReference": {
+            "line": 61649,
+            "text": "      _symbolic __________________________pIeghHngnrzo_AdE_pIeghHgrzo_ 15PinkhaAnyEngine0B10HTTPClientV 0aB4Host0B18ApplicationSessionC AD0bE5LeaseV AD0B30HeartNativeMigrationCompletionV s5ErrorP in PinkhaHeartSourceCaptureController.o"
+          },
+          "line": 61648,
+          "referenceCount": 3,
+          "symbol": "  \"nominal type descriptor for PinkhaAnyEngine.AnyHTTPClient\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61653,
+            "text": "      static Anytype.PinkhaMigrationSelectionStore.(key in _FA2D0E57B1189B3C214F26499FA1FF4D)([Swift.String]) throws -> Swift.String in PinkhaMigrationSelectionStore.o"
+          },
+          "line": 61652,
+          "referenceCount": 10,
+          "symbol": "  \"static PinkhaAnyEngine.AnyContentDigest.sha256(Foundation.Data) -> Swift.String\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61664,
+            "text": "      (2) suspend resume partial function for closure #1 @Swift.MainActor @Sendable (Foundation.UUID) async -> () in Anytype.PinkhaImportedDocumentsPresentation.(startSavedRead in _49B767184106A93D0C0BF031628346EB)() -> Swift.Task<(), Swift.Never>? in PinkhaImportedDocumentsPresentation.o"
+          },
+          "line": 61663,
+          "referenceCount": 2,
+          "symbol": "  \"PinkhaAnyIntegration.AnyTorahWorkspace.init(accountID: Swift.String, spaceID: Swift.String) throws -> PinkhaAnyIntegration.AnyTorahWorkspace\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61667,
+            "text": "      static Anytype.PinkhaMigrationSelectionStore.(decodeIntent in _FA2D0E57B1189B3C214F26499FA1FF4D)(Foundation.Data) throws -> Anytype.PinkhaMigrationSelectionStore.(Intent in _FA2D0E57B1189B3C214F26499FA1FF4D) in PinkhaMigrationSelectionStore.o"
+          },
+          "line": 61666,
+          "referenceCount": 2,
+          "symbol": "  \"static PinkhaAnyIntegration.AnyTorahSourceJSONGuard.validateRoundTrip(original: Foundation.Data, encoded: Foundation.Data) throws -> ()\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61670,
+            "text": "      _symbolic _____ 20PinkhaAnyIntegration0B22HeartNativeSpaceBundleV in PinkhaMigrationSelectionStore.o"
+          },
+          "line": 61669,
+          "referenceCount": 1,
+          "symbol": "  \"nominal type descriptor for PinkhaAnyIntegration.AnyHeartNativeSpaceBundle\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61672,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in Anytype.GlassContainerViewIOS26.(setupGlassContainer in _BD34603A482C102F4EC8396D3F877A5E)(spacing: CoreGraphics.CGFloat) -> () in UIView+iOS26Glass.o"
+          },
+          "line": 61671,
+          "referenceCount": 8,
+          "symbol": "  \"LayoutKit.LayoutProxy.pinToSuperview(excluding: [__C.UIRectEdge], insets: __C.UIEdgeInsets) -> [__C.NSLayoutConstraint]\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61681,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in Anytype.ChangeTypeAccessoryView.(setupViews in _24D5078B895BF8CCA54E4DE5547CF711)() -> () in ChangeTypeAccessoryView.o"
+          },
+          "line": 61680,
+          "referenceCount": 1,
+          "symbol": "  \"LayoutKit.LayoutProxy.pinToSuperviewPreservingReadability(excluding: [__C.UIRectEdge], insets: __C.UIEdgeInsets) -> [__C.NSLayoutConstraint]\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61683,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in (extension in Anytype):__C.UIView.embedInContainer(withInsets: __C.UIEdgeInsets) -> __C.UIView in UIViewExtensions.o"
+          },
+          "line": 61682,
+          "referenceCount": 2,
+          "symbol": "  \"LayoutKit.LayoutProxy.pin(to: __C.UILayoutGuide, excluding: [__C.UIRectEdge], insets: __C.UIEdgeInsets) -> [__C.NSLayoutConstraint]\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61686,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in Anytype.TemplateEditingViewController.(setupLayout in _E389344A882821F61BF355B10FF3C7C5)() -> () in TemplateEditingViewController.o"
+          },
+          "line": 61685,
+          "referenceCount": 2,
+          "symbol": "  \"LayoutKit.LayoutProxy.pin(to: __C.UIView, excluding: [__C.UIRectEdge], insets: __C.UIEdgeInsets) -> [__C.NSLayoutConstraint]\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61689,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in closure #3 ((extension in LayoutKit):__C.UIView.Stack) -> __C.UIStackView in Anytype.StyleView.(setupOtherStyleStackView in _B42392A68218F50FCFD26F88552DFF5A)() -> () in StyleView.o"
+          },
+          "line": 61688,
+          "referenceCount": 8,
+          "symbol": "  \"LayoutKit.LayoutProxy.size(__C.CGSize) -> [__C.NSLayoutConstraint]\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61698,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in closure #2 (__C.UIStackView) -> () in Anytype.StyleView.(setupOtherStyleStackView in _B42392A68218F50FCFD26F88552DFF5A)() -> () in StyleView.o"
+          },
+          "line": 61697,
+          "referenceCount": 8,
+          "symbol": "  \"LayoutKit.LayoutProxy.center(in: __C.UIView) -> [__C.NSLayoutConstraint]\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61707,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in Anytype.EditorContentView.(setupSubviews in _A5432875B34E27B9013D664D8D7F2A12)() -> () in EditorContentView.o"
+          },
+          "line": 61706,
+          "referenceCount": 6,
+          "symbol": "  \"(extension in LayoutKit):LayoutKit.LayoutProperty< where A: LayoutKit.LayoutAnchor>.greaterThanOrEqual(to: A, constant: CoreGraphics.CGFloat, priority: __C.UILayoutPriority?, activate: Swift.Bool) -> __C.NSLayoutConstraint\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61714,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in Anytype.AnytypeLabel.(setupView in _1F4B34F225745DFF62F6604B1127D7ED)() -> () in AnytypeLabel.o"
+          },
+          "line": 61713,
+          "referenceCount": 10,
+          "symbol": "  \"(extension in LayoutKit):LayoutKit.LayoutProperty< where A: LayoutKit.LayoutAnchor>.equal(to: A, constant: CoreGraphics.CGFloat, priority: __C.UILayoutPriority?, activate: Swift.Bool) -> __C.NSLayoutConstraint\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61725,
+            "text": "      closure #2 (LayoutKit.LayoutProxy) -> () in Anytype.ChangeTypeAccessoryView.(setupViews in _24D5078B895BF8CCA54E4DE5547CF711)() -> () in ChangeTypeAccessoryView.o"
+          },
+          "line": 61724,
+          "referenceCount": 1,
+          "symbol": "  \"(extension in LayoutKit):LayoutKit.LayoutProperty< where A: LayoutKit.LayoutDimension>.lessThanOrEqual(to: CoreGraphics.CGFloat, priority: __C.UILayoutPriority?, activate: Swift.Bool) -> __C.NSLayoutConstraint\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61727,
+            "text": "      closure #2 (LayoutKit.LayoutProxy) -> () in Anytype.TextBlockIconView.(createNumberedView in _66D0B71EFF9CF13F896E86FE9693ABB2)() -> __C.UILabel in TextBlockIconVIew.o"
+          },
+          "line": 61726,
+          "referenceCount": 1,
+          "symbol": "  \"(extension in LayoutKit):LayoutKit.LayoutProperty< where A: LayoutKit.LayoutDimension>.greaterThanOrEqual(to: CoreGraphics.CGFloat, priority: __C.UILayoutPriority?, activate: Swift.Bool) -> __C.NSLayoutConstraint\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61729,
+            "text": "      closure #6 (LayoutKit.LayoutProxy) -> () in Anytype.PropertyBlockView.(setupLayout in _33F65FB08777806BE345A3017FB5377A)() -> () in PropertyBlockView.o"
+          },
+          "line": 61728,
+          "referenceCount": 1,
+          "symbol": "  \"(extension in LayoutKit):LayoutKit.LayoutProperty< where A: LayoutKit.LayoutDimension>.equal(to: A, priority: __C.UILayoutPriority?, multiplier: CoreGraphics.CGFloat, activate: Swift.Bool) -> __C.NSLayoutConstraint\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61731,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in Anytype.StyleView.(setupViews in _B42392A68218F50FCFD26F88552DFF5A)() -> () in StyleView.o"
+          },
+          "line": 61730,
+          "referenceCount": 8,
+          "symbol": "  \"(extension in LayoutKit):LayoutKit.LayoutProperty< where A: LayoutKit.LayoutDimension>.equal(to: CoreGraphics.CGFloat, priority: __C.UILayoutPriority?, activate: Swift.Bool) -> __C.NSLayoutConstraint\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61740,
+            "text": "      _symbolic _____ySo19NSLayoutXAxisAnchorCG 9LayoutKit0A8PropertyV in AnytypeLabel.o"
+          },
+          "line": 61739,
+          "referenceCount": 3,
+          "symbol": "  \"nominal type descriptor for LayoutKit.LayoutProperty\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61744,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in Anytype.AnytypeLabel.(setupView in _1F4B34F225745DFF62F6604B1127D7ED)() -> () in AnytypeLabel.o"
+          },
+          "line": 61743,
+          "referenceCount": 8,
+          "symbol": "  \"protocol witness table for __C.NSLayoutAnchor<A> : LayoutKit.LayoutAnchor in LayoutKit\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61753,
+            "text": "      closure #1 (LayoutKit.LayoutProxy) -> () in Anytype.StyleView.(setupViews in _B42392A68218F50FCFD26F88552DFF5A)() -> () in StyleView.o"
+          },
+          "line": 61752,
+          "referenceCount": 8,
+          "symbol": "  \"protocol witness table for __C.NSLayoutDimension : LayoutKit.LayoutDimension in LayoutKit\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61762,
+            "text": "      Anytype.StyleView.(setupOtherStyleStackView in _B42392A68218F50FCFD26F88552DFF5A)() -> () in StyleView.o"
+          },
+          "line": 61761,
+          "referenceCount": 8,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.LayoutStrategy.stack(layout: ((__C.UIStackView) -> ())?, builder: ((extension in LayoutKit):__C.UIView.Stack) -> __C.UIStackView) -> __C.UIStackView\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61771,
+            "text": "      Anytype.UIPhraseTextView.(setup in _86E9FB3077E4FCA1651C5380D6522DF7)() -> () in UIPhraseTextView.o"
+          },
+          "line": 61770,
+          "referenceCount": 8,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.LayoutStrategy.anchors(using: (LayoutKit.LayoutProxy) -> ()) -> ()\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61780,
+            "text": "      Anytype.AnytypeLabel.(setupView in _1F4B34F225745DFF62F6604B1127D7ED)() -> () in AnytypeLabel.o"
+          },
+          "line": 61779,
+          "referenceCount": 8,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.addSubview(_: __C.UIView, layout: (LayoutKit.LayoutProxy) -> ()) -> ()\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61789,
+            "text": "      Anytype.UIPhraseTextView.(setup in _86E9FB3077E4FCA1651C5380D6522DF7)() -> () in UIPhraseTextView.o"
+          },
+          "line": 61788,
+          "referenceCount": 9,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.layoutUsing.getter : (extension in LayoutKit):__C.UIView.LayoutStrategy\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61799,
+            "text": "      Anytype.ColorView.(setupLayout in _DDD0D22EAEBB57118A7D2C7E8162571D)() -> () in ColorView.o"
+          },
+          "line": 61798,
+          "referenceCount": 8,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.pinAllEdges(to: __C.UIView) -> ()\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61808,
+            "text": "      closure #3 ((extension in LayoutKit):__C.UIView.Stack) -> __C.UIStackView in Anytype.StyleView.(setupOtherStyleStackView in _B42392A68218F50FCFD26F88552DFF5A)() -> () in StyleView.o"
+          },
+          "line": 61807,
+          "referenceCount": 8,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.Stack.hStack(spacing: CoreGraphics.CGFloat, alignedTo: __C.UIStackViewAlignment, distributedTo: __C.UIStackViewDistribution, _: __C.UIView...) -> __C.UIStackView\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61817,
+            "text": "      closure #2 ((extension in LayoutKit):__C.UIView.Stack) -> __C.UIStackView in Anytype.EditorSearchCell.(setup in _C40DAFD6C09A9B8E4B030E15CC79A668)() -> () in EditorSearchCell.o"
+          },
+          "line": 61816,
+          "referenceCount": 8,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.Stack.vStack(spacing: CoreGraphics.CGFloat, alignedTo: __C.UIStackViewAlignment, distributedTo: __C.UIStackViewDistribution, _: __C.UIView...) -> __C.UIStackView\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61826,
+            "text": "      closure #2 ((extension in LayoutKit):__C.UIView.Stack) -> __C.UIStackView in Anytype.NonExistentBlockView.(setup in _1D300AE419CFFB5E5F06FBA3D6E4CCA5)() -> () in NonExistentBlockView.o"
+          },
+          "line": 61825,
+          "referenceCount": 1,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.Stack.hGap(min: CoreGraphics.CGFloat) -> __C.UIView\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61828,
+            "text": "      closure #3 ((extension in LayoutKit):__C.UIView.Stack) -> __C.UIStackView in Anytype.StyleView.(setupOtherStyleStackView in _B42392A68218F50FCFD26F88552DFF5A)() -> () in StyleView.o"
+          },
+          "line": 61827,
+          "referenceCount": 8,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.Stack.hGap(fixed: CoreGraphics.CGFloat, view: ((LayoutKit.FixedGapViewConstraintProtocol) -> ())?) -> some\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61837,
+            "text": "      closure #2 ((extension in LayoutKit):__C.UIView.Stack) -> __C.UIStackView in Anytype.EditorSearchCell.(setup in _C40DAFD6C09A9B8E4B030E15CC79A668)() -> () in EditorSearchCell.o"
+          },
+          "line": 61836,
+          "referenceCount": 3,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.Stack.hGap(fixed: CoreGraphics.CGFloat?, color: __C.UIColor, relatedTo: __C.UIView?, reversely: Swift.Bool, view: ((LayoutKit.FixedGapViewConstraintProtocol) -> ())?) -> some\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61841,
+            "text": "      closure #2 ((extension in LayoutKit):__C.UIView.Stack) -> __C.UIStackView in Anytype.BlockBookmarkInfoView.update(payload: Anytype.BlockBookmarkPayload) -> () in BlockBookmarkInfoView.o"
+          },
+          "line": 61840,
+          "referenceCount": 9,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.Stack.vGap(fixed: CoreGraphics.CGFloat, view: ((LayoutKit.FixedGapViewConstraintProtocol) -> ())?) -> some\", referenced from:"
+        },
+        {
+          "firstReference": {
+            "line": 61851,
+            "text": "      closure #2 ((extension in LayoutKit):__C.UIView.Stack) -> __C.UIStackView in Anytype.BlockBookmarkView.(layoutWithImage in _302BF8BC4AD84BD663C1517AF8ACE45A)(payload: Anytype.BlockBookmarkPayload) -> () in BlockBookmarkView.o"
+          },
+          "line": 61850,
+          "referenceCount": 2,
+          "symbol": "  \"(extension in LayoutKit):__C.UIView.Stack.vGap(fixed: CoreGraphics.CGFloat?, color: __C.UIColor, relatedTo: __C.UIView?, reversely: Swift.Bool, view: ((LayoutKit.FixedGapViewConstraintProtocol) -> ())?) -> some\", referenced from:"
+        }
+      ]
+    }
+  ],
+  "linkerDiagnostics": [
+    {
+      "line": 61647,
+      "text": "Undefined symbols for architecture arm64:"
+    },
+    {
+      "line": 61853,
+      "text": "ld: symbol(s) not found for architecture arm64"
+    },
+    {
+      "line": 61854,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj: Anytype: clang: error: linker command failed with exit code 1 (use -v to see invocation)"
+    }
+  ],
+  "schema": "pinkha-app5-retained-linker-compact-census-v1",
+  "status": "PASS_READ_ONLY",
+  "targetFilesCreated": 0,
+  "wholeLog": {
+    "CRC": 3466473781,
+    "archiveMember": "commands/app/original.log",
+    "bytes": 13196533,
+    "compressedBytes": 657746,
+    "mode": 384,
+    "path": "/Users/m1/builds/pinkha-current-app-run-46353993787-causal-range-20261130-1/member-0014.original",
+    "sha256": "317bc5959647be6c2922d4dbdfde40af01dbb1a6419dc93207f7e9033df187a9",
+    "wholeMemberCRCVerified": true
+  }
+}

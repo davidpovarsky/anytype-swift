@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_885142ed9eec",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796015560.318648,
+    "started_at": "2026-11-30T05:12:40.369416+00:00",
+    "finished_at": "2026-11-30T05:12:40.477461+00:00",
+    "duration_s": 0.11,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 300,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"numericAdmission\": {\"MemAvailableBytes\": 4527702016, \"freeBytes\": 2766004224, \"memoryOriginal\": {\"availableBytes\": 4527702016, \"counterCount\": 15, \"flavor\": 2, \"freeBytes\": 265846784, \"inactiveBytes\": 4261855232, \"method\": \"Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count\", \"pageBytes\": 16384}, \"requiredFreeBytes\": 2828768053, \"requiredMemoryBytes\": 1610612736, \"unix\": 1796015560.472289}}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ac74de5a388e4a048c77068e09212d49/receive_app_46353993787_original.py\", line 44, in <module>\n    require(admission[\"freeBytes\"]>=P[\"admissionBytes\"] and available>=P[\"memoryAdmissionBytes\"],\"connector custody source evidence admission\")\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ac74de5a388e4a048c77068e09212d49/receive_app_46353993787_original.py\", line 7, in require\n    if not value:raise ValueError(message)\nValueError: connector custody source evidence admission"
+  }
+}

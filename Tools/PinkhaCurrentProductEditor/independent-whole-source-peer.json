@@ -1,0 +1,288 @@
+{
+  "schema": "pinkha-hosted-editor-whole-primary-peer-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "status": "PASS_SCOPED_SOURCE_REVIEW_RUNTIME_PENDING",
+  "reviewScope": "Whole-primary byte/inverse requalification and source semantics of the finite hosted editor-only materializer, current-product admission and owner adapter.",
+  "inputs": {
+    "index": {
+      "gitBlob": "dc54f9dcd26e18af0d8631299efd8e44910509c5",
+      "bytes": 14472,
+      "sha256": "3399c5d1881a8d35811e7788ee92ca15070c526e8eef77d1c50dbd3f37e6b39d"
+    },
+    "inverse": {
+      "gitBlob": "52a51ed845412cde7552978a351375129e94bd95",
+      "bytes": 204578,
+      "sha256": "7348b26fc556a10787afcd4584637291b2d97a83ec58ca70346802995ce20d91"
+    },
+    "wholeWip": {
+      "gitBlob": "77785ae4e4ea45572d55386bdd2be0a08bfa5579",
+      "bytes": 694577,
+      "sha256": "0425447d727cf3ed383add9ab7261fb0e4e6a67097d0ffcb36ac5aba4125a11c"
+    }
+  },
+  "mechanical": {
+    "schema": "pinkha-independent-hosted-editor-inverse-recheck-v1",
+    "checker": "Fresh primary source inputs; independent line-offset reverse/forward for derived originals; independent reverse then forward literal replay for WIP corrections",
+    "primaryFilesVerified": 36,
+    "primaryBytes": 2273558,
+    "derivedOriginalPairs": [
+      {
+        "path": "current_editor_admission.py",
+        "before": {
+          "bytes": 61307,
+          "sha256": "5aef29032549fb414997dc450c650887ffdbc0c807492afa72576f7754fd4486",
+          "gitBlob": "a3a9aabee316e9960b5fa45e1e75ddc623404b6a"
+        },
+        "after": {
+          "bytes": 61458,
+          "sha256": "04e00401d0767825e5da83e64882aad76b58596ec0667203782509d2cd1e9b1d",
+          "gitBlob": "0807995c8165843f4b8a6abae8e0043f9e2609f8"
+        },
+        "operations": 12,
+        "forward": "EXACT_PRIMARY_AFTER",
+        "reverse": "EXACT_PRIMARY_BEFORE"
+      },
+      {
+        "path": "hosted_editor_startup.py",
+        "before": {
+          "bytes": 19744,
+          "sha256": "6960a4f74aa6b582e783addf358cc1806728dffd520483336c877e473b63aeb9",
+          "gitBlob": "fdc7a8b39bc657e9948e96ee6bd0634373b2d5e1"
+        },
+        "after": {
+          "bytes": 21065,
+          "sha256": "65d0f8d37dbbb9f173dbb84f9718704125c18985001f242da2d9f3eb65c32fbe",
+          "gitBlob": "7fa7fd3248c4185faf4ac79eff7628fb4d60b61c"
+        },
+        "operations": 2,
+        "forward": "EXACT_PRIMARY_AFTER",
+        "reverse": "EXACT_PRIMARY_BEFORE"
+      }
+    ],
+    "derivedOperations": 14,
+    "wipLayers": 4,
+    "wipOperations": 7,
+    "wipLiteralLocations": 9,
+    "wipOperationsProof": [
+      {
+        "layer": 0,
+        "operation": 0,
+        "path": "hosted_editor_startup.py",
+        "occurrences": 1,
+        "before": {
+          "bytes": 20928,
+          "sha256": "40e3e9aff8d27aa6d3a1d3ce8606dd0c3522e17171427b445bb0338fed77561e",
+          "gitBlob": "cddf2007b8a07f2c84a238cd99e521a9d3314ec5"
+        },
+        "after": {
+          "bytes": 21065,
+          "sha256": "65d0f8d37dbbb9f173dbb84f9718704125c18985001f242da2d9f3eb65c32fbe",
+          "gitBlob": "7fa7fd3248c4185faf4ac79eff7628fb4d60b61c"
+        },
+        "forwardAndReverse": "EXACT",
+        "authority": "whole primary WIP literals and final primary file"
+      },
+      {
+        "layer": 0,
+        "operation": 1,
+        "path": "external_sources.json",
+        "occurrences": 1,
+        "before": {
+          "bytes": 1145,
+          "sha256": "6539d2d1ddd3b87172aee9b1c159fba94cc3849062a6f4b2f07c60c729819fa7",
+          "gitBlob": "b8bac4862e5349363c21fa37e5606ec309aa68d7"
+        },
+        "after": {
+          "bytes": 1145,
+          "sha256": "e9ac649711c3abb8961038d52a7a45e069bfaa712aee6131c7ae3dd99eb9e81f",
+          "gitBlob": "ff8e4ce95b0e891852171e7aac5d79c95d43e338"
+        },
+        "forwardAndReverse": "EXACT",
+        "authority": "whole primary WIP literals and final primary file"
+      },
+      {
+        "layer": 0,
+        "operation": 2,
+        "path": "hosted_editor_profile.py",
+        "occurrences": 1,
+        "before": {
+          "bytes": 7139,
+          "sha256": "8c4a7525b1f6118e733bfce551b7ac87e8341972804084ae733a85e524e4fe99",
+          "gitBlob": "0a2709d59687013c198ab575e94f1acb8d47d771"
+        },
+        "after": {
+          "bytes": 7139,
+          "sha256": "840ddfe8dd0c0a33a33b432b72b8aa7a623fc00ac1674a3c794512aae8c32fac",
+          "gitBlob": "6905323f55cd1faff32381a68b33ce0912534707"
+        },
+        "forwardAndReverse": "EXACT",
+        "authority": "whole primary WIP literals and final primary file"
+      },
+      {
+        "layer": 0,
+        "operation": 3,
+        "path": "hosted_editor_originals.py",
+        "occurrences": 1,
+        "before": {
+          "bytes": 19910,
+          "sha256": "3b23cc6eac4e775798a6cd45c34bcc3e409e70d30b083f30cee02648b4735bab",
+          "gitBlob": "946e57ae1e444bc0528791e636d29dc8bc31e55c"
+        },
+        "after": {
+          "bytes": 19910,
+          "sha256": "df0f41167085fc71438d0979a03ad38557750e0c39cfbf078ef7fcaabf171040",
+          "gitBlob": "2c09a78b65e1e03cecc032079e26fbbe02121f07"
+        },
+        "forwardAndReverse": "EXACT",
+        "authority": "whole primary WIP literals and final primary file"
+      },
+      {
+        "layer": 1,
+        "operation": 0,
+        "path": "hosted_editor_inputs.py",
+        "occurrences": 1,
+        "before": {
+          "bytes": 27311,
+          "sha256": "861c582420ff3e5f24328771882890bf539f11be5cae880626b00be4a12f2bdc",
+          "gitBlob": "0d2d662c3c79d63067289227cfda6062330d60a3"
+        },
+        "after": {
+          "bytes": 27513,
+          "sha256": "b02dd9051f3462432dc1c9a3f0a9f17543a4d3677190362cfdf3321f6871fdf2",
+          "gitBlob": "e358eb7a944ba47eeda3daa041bb6e8f22af1d12"
+        },
+        "forwardAndReverse": "EXACT",
+        "authority": "whole primary WIP literals and final primary file"
+      },
+      {
+        "layer": 2,
+        "operation": 0,
+        "path": "hosted_editor_context.py",
+        "occurrences": 1,
+        "before": {
+          "bytes": 11209,
+          "sha256": "46baa113833ebe8dc0dff4b1b0ea6c76e59d64c0b0735f15c7794138ca3e5c81",
+          "gitBlob": "71379acba785f61ae4edb7c7d7576cd332f3321a"
+        },
+        "after": {
+          "bytes": 11836,
+          "sha256": "92cb8f7a81ffed1bf6cf2708ebabe42beee14f8d3fe75994c03732ced19f6757",
+          "gitBlob": "c600b7b6da80ce20f06a2b648acba4473ff02395"
+        },
+        "forwardAndReverse": "EXACT",
+        "authority": "whole primary WIP literals and final primary file"
+      },
+      {
+        "layer": 3,
+        "operation": 0,
+        "path": "registration/pinkha-current-product-editor.yml.inactive",
+        "occurrences": 3,
+        "before": {
+          "bytes": 7545,
+          "sha256": "3ef198f72a2f0e340933176ec86833f39aaee5023dea7d1ae44dfb6caba741e8",
+          "gitBlob": "3c6d348dacdef73c7f6e1ef034352de8077b2bc1"
+        },
+        "after": {
+          "bytes": 7623,
+          "sha256": "ee3160159e5238dad485dd82cd9e4fd06681393143f8bef3d631931b6aaca933",
+          "gitBlob": "a8406be38d2d9512faed8c56dc8cd21e8dba6cfc"
+        },
+        "forwardAndReverse": "EXACT",
+        "authority": "whole primary WIP literals and final primary file"
+      }
+    ],
+    "wholeWip22EqualsFinalPrimary": true,
+    "intermediateWipBodies": "Reconstructed draft endpoints bound by primary WIP operation literals and hashes; no separate Git publication of each draft assumed.",
+    "runtimeInvocations": 0,
+    "sourceImports": 0
+  },
+  "sourceFindings": [
+    {
+      "scope": "Fixed artifact origin and bounded download",
+      "result": "PASS_SOURCE",
+      "paths": [
+        "hosted_editor_inputs.py",
+        "hosted_editor_context.py"
+      ],
+      "detail": "Two exact same-run/attempt App artifacts require actual source, completed-success metadata, names, IDs, byte lengths and SHA256. Fixed API origin, whitelisted HTTPS redirects and initial-request-only token; bounded memory blocks, 900-second per artifact and 1800-second total input deadlines, exclusive regular destinations and live disk floors. No artifact was downloaded during this review."
+    },
+    {
+      "scope": "Whole original archive materialization",
+      "result": "PASS_SOURCE",
+      "paths": [
+        "hosted_editor_inputs.py"
+      ],
+      "detail": "Complete finite ZIP/tar indexes validate canonical paths, exact/case aliases, kinds, ordinary mode bits, whole body identity, symlink target scope, same-family earlier hardlink identity and physical parent ownership. Complete expected inventories are preserved; directory modes are restored after contents. Receipts are copied unchanged, with an explicit original absolute-path custody map and a separate relocated contract. Materialization ends ADMISSION_PENDING until original current-product checks close."
+    },
+    {
+      "scope": "Actual hosted owner and exact control closure",
+      "result": "PASS_SOURCE",
+      "paths": [
+        "hosted_editor_context.py",
+        "hosted_editor_originals.py",
+        "hosted_editor_startup.py",
+        "registration/pinkha-current-product-editor.yml.inactive"
+      ],
+      "detail": "Actual Darwin/ARM64, Python3.12, GHA macOS/ARM64, fixed repository/event/ref/workflow, run/attempt, non-root actual UID/GID/home, workspace and developer path are required. Exact 16 controls are bound before children. The Mac UID is not synthesized. Whole original controls and selected original declarations retain their source witnesses; the startup follower authenticates the complete actual hostedOwner object."
+    },
+    {
+      "scope": "Original process and simulator ownership",
+      "result": "PASS_SOURCE",
+      "paths": [
+        "hosted_editor_runtime.py",
+        "basis/owned73bb.original.py",
+        "basis/warm_run.original.py"
+      ],
+      "detail": "Every process remains under the original Commands/Calls lifecycle. Full original timeout plus cleanup margin must fit; 128 commands per job and unresolved-group latch block further work. New UUID must differ from initial/protected devices and is recorded unqualified until an actual preboot inventory verifies name/type/runtime/shutdown/availability and physical owner. Mutating simctl requires this qualification. The original lane finally retains private evidence, shuts down only admitted owned devices and preserves failures; no foreign cleanup or historical-group signaling is added."
+    },
+    {
+      "scope": "Whole products and original fixture source",
+      "result": "PASS_SOURCE",
+      "paths": [
+        "hosted_editor_runtime.py",
+        "run_hosted_current_editor.py",
+        "current_editor_admission.py"
+      ],
+      "detail": "The source-only editor admission preserves current full App/native/generated Swift/Main56/SDK/product checks while omitting the unrelated companion gate only for the editor profile. Actual complete products and descriptor originals are checked, cloned using exact cp pairs, then fully rehashed. The original fixture checkout is joined to source-before and effective compiler records; only the explicitly admitted resolved lock delta is distinct. Final checks rejoin fixture source, product inventories, custody and all executing controls."
+    },
+    {
+      "scope": "Language and original method selection",
+      "result": "PASS_SOURCE",
+      "paths": [
+        "hosted_editor_profile.py",
+        "run_hosted_current_editor.py"
+      ],
+      "detail": "The opposite device-language seed is intentional original Consumer.create behavior: app English uses device Hebrew, and app Hebrew uses device English. Original device preference readback and app-local language selection are preserved. Each of two cells invokes the original one preparation plus original editor three and engine-switch method with unchanged 300-second UI method budgets. This is Heart editor and Any startup/switch scope, not Any CRUD, mounted MiniApps or a visual-review PASS."
+    },
+    {
+      "scope": "Continuation and terminal integrity",
+      "result": "PASS_SOURCE",
+      "paths": [
+        "hosted_editor_inputs.py",
+        "run_hosted_current_editor.py"
+      ],
+      "detail": "HE accepts only exact same-run/attempt/source/root-window/family successful EN continuation. Each job is bounded at 14400 active plus 600 cleanup seconds and 128 commands; family combined remains 30000 seconds/256 commands. Later evidence, owner or product failure preserves the first error and makes aggregate FAIL. Continuation is written only after actual two-cell success and positive group/source/product closure. Visual review and full matrix acceptance remain pending."
+    }
+  ],
+  "limitations": [
+    "Root reports job_04c442759f7b passed the new 11 source-boundary methods and nine AST parses; this review neither replayed those methods nor independently fetched their runtime originals.",
+    "No App/UI product or companion artifact is currently accepted by this source review; all inactive request product bindings remain null.",
+    "Capacity allowances are admission bounds and workload estimates, not evidence that a current runner has sufficient disk/memory.",
+    "Original editor four does not cover the separate MiniApps eight, pending account/engine callback isolation, full FileWorkshop roundtrip, actual Any CRUD, physical device, visual review or complete C–F/T2–T6 acceptance.",
+    "Intermediate WIP drafts are reconstructed and authenticated against the whole primary WIP; no separate primary Git publication of those intermediate drafts is claimed."
+  ],
+  "actions": {
+    "primarySourceReads": 38,
+    "wholeIndexedBodies": 36,
+    "indexedBytes": 2273558,
+    "pythonImports": 0,
+    "astInvocations": 0,
+    "testInvocations": 0,
+    "hostCalls": 0,
+    "artifactDownloads": 0,
+    "sourceWorktreeWrites": 0,
+    "refChanges": 0,
+    "workflowDispatches": 0
+  },
+  "blockingFindings": []
+}

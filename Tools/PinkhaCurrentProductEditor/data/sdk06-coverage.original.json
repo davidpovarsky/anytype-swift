@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_COVERAGE_CATALOG_NOT_NEW_RUNTIME_ACCEPTANCE",
+  "purpose": "Finite Hanlin/SDK06 coverage handoff for the existing editor4/current-product acceptance planner; no duplicate tests or owner work scheduled.",
+  "currentShippingSDK": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+  "activeFixtureOnlySource": "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+  "sourceScope": "Four-package importer excludes AI_HLY and AI_HLYTests/UITests; their selectors remain standalone Hanlin app tests. A source declaration is not evidence that the current Anytype App exercises it.",
+  "rows": [
+    {
+      "requirement": "Streaming deltas and exact tool continuation",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "gitBlob": "c3ed43461b02260523e7c6811f0cde0995a4aec0",
+        "bytes": 112570,
+        "sha256": "2531d30583101ee9e3a86642eaf8b6ec1a0c3f9ad2090727578ca0fc2ad95a15"
+      },
+      "selectors": [
+        "AgentSessionTests.nativeSnapshotsEmitOnlyNewSuffixAndRejectRevision",
+        "AgentSessionTests.existingEngineRunsHostToolOnceAndPersistsCorrelation",
+        "AgentSessionTests.structuredChannelPreservesInterleavingAndDeduplicatesExactReplay"
+      ],
+      "scope": "Existing public SDK with scripted provider/host fixtures; exact event/session/tool-result identity and persistence. Not a real remote-provider or mounted App test.",
+      "currentRuntime": "Not qualified by this source audit"
+    },
+    {
+      "requirement": "Original app continuation and recovery",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "AI_HLYTests/AgentRuntimeConversationAcceptanceTests.swift",
+        "gitBlob": "83e48e5a37cd53b2c05ccb57ad77cc53452cc6d8",
+        "bytes": 52257,
+        "sha256": "d26270284346c31b011b45aac482ac190fd43a54ec4ffa3ec6a437c7c9404c06"
+      },
+      "selectors": [
+        "AgentRuntimeConversationAcceptanceTests.successfulRuntimeChain",
+        "AgentRuntimeConversationAcceptanceTests.productionCodeSkillLocalPythonCompletesSameUserTurn",
+        "AgentRuntimeConversationAcceptanceTests.diagnosticsCaptureActualContinuationRequest",
+        "AgentRuntimeConversationAcceptanceTests.unexpectedSDKStreamEndIsFailureNotCompleted"
+      ],
+      "scope": "Original APIManager with URLProtocol provider responses and actual native tool execution where called; checks six request rounds and real continuation payload. AI_Hanlin target, outside the four imported roots.",
+      "currentRuntime": "Current-product execution evidence not supplied by this audit"
+    },
+    {
+      "requirement": "Cancellation, account context and late native work",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+        "gitBlob": "c3ed43461b02260523e7c6811f0cde0995a4aec0",
+        "bytes": 112570,
+        "sha256": "2531d30583101ee9e3a86642eaf8b6ec1a0c3f9ad2090727578ca0fc2ad95a15"
+      },
+      "selectors": [
+        "AgentSessionTests.stopPreservesPartialTranscriptAndNewRunWhileOldConsumerTerminates",
+        "AgentSessionTests.stopWaitsForOriginalNativeWorkerAndKeepsAccountFence",
+        "AgentSessionTests.stopDoesNotConvertUncertainReceiptIntoPermissionToRetry",
+        "AgentSessionTests.invalidationDrainJoinsTheActualProducerAndFinalCanonicalWrite"
+      ],
+      "scope": "SDK host/session fixture verifies actual producer drain and account generation, uncertain outcomes and canonical storage; not UI stop-button acceptance.",
+      "currentRuntime": "No transfer of an old suite result to a different product/input identity"
+    },
+    {
+      "requirement": "Permissions and runtime refusal",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "AI_HLYTests/HanlinUnifiedHostServicesAgentAcceptanceTests.swift",
+        "gitBlob": "032e17b3ef84cd187efff88890839934e522dd77",
+        "bytes": 22456,
+        "sha256": "d4517561e390d4563f15caab1164ce61ce8fb948ca127030acef0698227b2f67"
+      },
+      "selectors": [
+        "HanlinUnifiedHostServicesAgentAcceptanceTests.agentToolRespectsDisabledRuntimeToggle",
+        "HanlinUnifiedHostServicesAgentAcceptanceTests.shellRejectionMatrix",
+        "HanlinUnifiedHostServicesAgentAcceptanceTests.legacyRuntimeGrantChangesDoNotDisableTheSameSession"
+      ],
+      "scope": "Actual original app host-service runtime contract; assistant and legacy grant authorities remain distinct. Standalone target.",
+      "currentRuntime": "Owner historical component scope is not current full App permission acceptance"
+    },
+    {
+      "requirement": "MCP exact wire and bounded cancellation",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/HostMCPWireComparisonTests.swift",
+        "gitBlob": "5d5965f3e718499215b7333444d47c8ba6d44d4c",
+        "bytes": 9813,
+        "sha256": "bbcae5565bdcbc7eba72c7d5c272eac5227af9106f00c50589901013f22830c7"
+      },
+      "selectors": [
+        "HostMCPWireComparisonTests.largeOriginalUTF8SurvivesOrderAndEscapeProjection",
+        "HostMCPWireComparisonTests.largeOriginalUTF8RejectsAMutationAtTheTextTail",
+        "HostMCPWireComparisonTests.exactDecimalsAndJSONKindsSurviveWithoutBinary64Rounding",
+        "HostMCPWireComparisonTests.cancellationProducesNoComparisonVerdict"
+      ],
+      "scope": "Native exact JSON comparison, including >8MiB wire fixture, numeric and scalar identity; not MCP server installation or two-turn UI reuse.",
+      "currentRuntime": "Original finite limits must remain; no new execution requested"
+    },
+    {
+      "requirement": "Mounted MCP, streaming/stop, consent and cold reopen",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "AI_HLYUITests/AgentRuntimeConversationUITests.swift",
+        "gitBlob": "4ab48f84c3254c5da2998f90e5caacc809808835",
+        "bytes": 153584,
+        "sha256": "292f128977eab0810790afe0b27b05dffd1c8dfb2515ee91db2bf6d5865a5435"
+      },
+      "selectors": [
+        "AgentRuntimeConversationUITests.testUI08ConversationalMCPLifecycleAndSecondTurnReuse",
+        "AgentRuntimeConversationUITests.testStopThenNewMessageHasNoGhostOldRun",
+        "AgentRuntimeConversationUITests.testUI07StopAndRetryRecoveryWithoutDuplicateBubbles",
+        "AgentRuntimeConversationUITests.testLiveGeminiPythonConsentAndColdReopen"
+      ],
+      "scope": "UI08 uses isolated store, real MCP worker replies for two turns; live Gemini case requires its explicitly staged owner-authorized account and is skipped otherwise. Original app UI, not Anytype editor4.",
+      "currentRuntime": "Live provider, installed current-product UI and cold ownership remain separate gates"
+    },
+    {
+      "requirement": "Composer UTF16/RTL/draft ownership",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinComposerCapabilityTests.swift",
+        "gitBlob": "d0ec85f9a7ac3a1d2b26334622b46c5c7f96ad2a",
+        "bytes": 6451,
+        "sha256": "c18dd51a3931a751b93fb11c2ea285fd2e8020e2e03176d7e01448b15371757f"
+      },
+      "selectors": [
+        "HanlinComposerCapabilityQueryTests.replacesOnlyTheWholeTokenAtTheCaretInRTLText",
+        "HanlinComposerCapabilityQueryTests.rejectsStaleChoicesAndComposition",
+        "HanlinComposerCapabilityQueryTests.ignoresEmailsURLsAndInvalidUTF16Caret",
+        "HanlinComposerCapabilityDraftTests.submittedSnapshotAndOtherDraftRemainUnchanged"
+      ],
+      "scope": "Pure shared composer contracts; preserves IME/caret and independent drafts. Not mounted keyboard/camera/file-picker acceptance.",
+      "currentRuntime": "No new result claimed"
+    },
+    {
+      "requirement": "Mounted Composer attachment/configuration",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "AI_HLYUITests/HanlinComposerCapabilitiesUITests.swift",
+        "gitBlob": "3564f900682b42109b68c3508f06b9c527259709",
+        "bytes": 13271,
+        "sha256": "8ddf41f1b39533c8643b176ce3c73de63af6a70cf4072ba2e2601bb24e160883"
+      },
+      "selectors": [
+        "HanlinComposerCapabilitiesUITests.testMiniAppSelectionAttachesWithoutLaunchingAndEnablesAttachmentOnlySend",
+        "HanlinComposerCapabilitiesUITests.testMentionAndSlashPreserveHebrewTextAtTheRealCaretAndInsertTheSameIdentity",
+        "HanlinComposerCapabilitiesUITests.testManifestCatalogAndMapPanelsKeepUserConfigurationAcrossEditing"
+      ],
+      "scope": "Original phone/tablet composer and metadata panels. Test source explicitly does not claim remote tool execution from metadata.",
+      "currentRuntime": "Current product/phone/tablet applicability still requires exact source/product proof"
+    },
+    {
+      "requirement": "Prepared dedicated JS state and handler refusal",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "AI_HLYTests/PreparedAssistantToolRuntimeTests.swift",
+        "gitBlob": "f228885009304afdcf0e3c71676907de6fb65e04",
+        "bytes": 17146,
+        "sha256": "dc0cafdd36930262a31da964209512af6b95b12b3183a35117ee9d3ca828fbb9"
+      },
+      "selectors": [
+        "HanlinUnifiedHostServicesE2ETests.installedExpoAssistantToolReturnsTheActualHermesHandlerResult",
+        "HanlinUnifiedHostServicesE2ETests.installedNativeScriptAssistantToolReturnsTheActualJavaScriptHandlerResult"
+      ],
+      "scope": "Actual authoring/import/original engine; two action IDs share exported advance function, counters41/42, explicit throw marker, actual entered handler cancellation, then counter43; no foreground app source or inter-app.share grant. Distinct from request-owned Composer lifetime.",
+      "currentRuntime": "These merged-source new runtime obligations remain unqualified here; Host191 or editor4 cannot substitute"
+    },
+    {
+      "requirement": "Request-owned Composer assistant isolation",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "AI_HLYTests/HanlinMiniAppAssistantToolAcceptanceTests.swift",
+        "gitBlob": "af4840bb864fb1ba05d5a59a2b0e0352256b2b98",
+        "bytes": 18246,
+        "sha256": "84e416212b82504492092a5aadc3fe51c7b28b18d2108e350da2c5dbb51a9e46"
+      },
+      "selectors": [
+        "HanlinUnifiedHostServicesE2ETests.actualNativeScriptAssistantUsesDedicatedSourceAndImmutableConfiguration",
+        "HanlinUnifiedHostServicesE2ETests.actualExpoAssistantUsesDedicatedSourceAndImmutableConfiguration"
+      ],
+      "scope": "Original dedicated assistant producer ABI and immutable user configuration on its original per-call route. Retained whole alongside the separate stateful prepared route.",
+      "currentRuntime": "No blanket prepared-state approval transferred from prior dedicated scope"
+    },
+    {
+      "requirement": "Original ScriptWidget caller/HTTP/loop lifetime",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinScriptWidgetCallerLifetimeTests.swift",
+        "gitBlob": "c0b3712d637c42b3f978da2c5fb20a11c09a8cdd",
+        "bytes": 19992,
+        "sha256": "8465025b7e8b91bb27912bb1679bebfb817f8ce9a6626352a715f93509d62f25"
+      },
+      "selectors": [
+        "HanlinScriptWidgetCallerLifetimeTests.callerLifetimeAllowsRenderingAfterTheHistoricalFiveSeconds",
+        "HanlinScriptWidgetCallerLifetimeTests.callerDeadlineInterruptsTheCompilerGuardedSynchronousLoop",
+        "HanlinScriptWidgetCallerLifetimeTests.callerTaskCancellationInterruptsTheActiveJavaScriptLane",
+        "HanlinScriptWidgetCallerLifetimeTests.cancellationRejectsQueuedPreparationBeforeNativeOrStateWrites",
+        "HanlinScriptWidgetCallerLifetimeTests.callerDeadlineCancelsTheOriginalRealHTTPTransport"
+      ],
+      "scope": "Original macOS compiled JS/real transport suite is unchanged. The separate current five-method fixture successor fixes no-DNS setup and systemLarge family; all five require fresh exact execution because their shared fixture changed.",
+      "currentRuntime": "aa992 original1PASS/4FAIL/7issues retained; 4f actual outcome exclusively Root-owned and not observed here"
+    }
+  ],
+  "acceptedOriginalScopes": [
+    {
+      "scope": "Host191 + lifecycle7 + relocatedCLI1",
+      "origin": "run46291525373 at2ae; retained before the later strict archive mismatch",
+      "limitation": "Same exact151 inputs/toolchain/artifact joins only; later current reuse remains explicitly REUSED_VERIFIED_PASS"
+    },
+    {
+      "scope": "foreground53",
+      "origin": "run46312010544 at5fa, raw portable contracts/disk/process fixture results qualified",
+      "limitation": "Not mounted App/device/remote-provider acceptance; original aggregate later failed before lifetime"
+    },
+    {
+      "scope": "new family admission predicate1 +AST3",
+      "origin": "job_c808a428abf5; qualification291debfa2dad464a4b602096f4e652d8b0e7f8b1",
+      "limitation": "No Swift/runtime/product credit"
+    }
+  ],
+  "ownerReportedScopes": [
+    {
+      "task": "1220968704307165",
+      "observedModifiedAt": "2026-11-29T21:18:04.286Z",
+      "scope": "H6 source3a746; historical G21 phone25/core150/Composer4 and renderer3233 twelve renderer+three Kit cases",
+      "limitation": "Exact historical owner scope only. Narrow iPad13PASS/3FAIL and A2UI startup failures remain; G22/visual/Release/physical-device/TestFlight not complete."
+    },
+    {
+      "task": "1220941959967667",
+      "observedModifiedAt": "2026-11-30T04:31:31.131Z",
+      "source": "65bc46aa427e2b82852205678425ee80911728ec",
+      "run": 46344236369,
+      "scope": "Owner reports genuine framework and external-consumer compile, strict signatures; EN launch exceeded30s with zero qualified EN/HE observations.",
+      "limitation": "SDK06 not qualified; ownership after launch and Release variants remain pending. Secondary source_after ls-tree timeout remains separate. Owner chat-b503 controls diagnosis, no duplicate run/intake."
+    }
+  ],
+  "concreteGapsVsEditor4": [
+    "editor4 exercises the existing editor product, not the complete Hanlin streaming/tool/permission/MCP/Composer routes listed above.",
+    "Current Anytype consumer imports four packages and has its own Hanlin adapter; 22 H6 AI_HLY improvements do not reach it automatically.",
+    "SDK Collections/shared dependency ownership and original all-architecture ABI/external consumer remain SDK06-owned requirements; current two-ARM native product does not establish x86_64 or Invocation link acceptance.",
+    "No current companion product is available from failed prior lifetime runs; the active4f run is not inspected by this audit.",
+    "No direct migration of live credentials, provider pass, hardware-device claim, archive/IPA or TestFlight acceptance follows from source controls or component tests."
+  ],
+  "H6Proposal": "Separate preserving source proposal in progress; no production source/ref/pin changed by this audit."
+}

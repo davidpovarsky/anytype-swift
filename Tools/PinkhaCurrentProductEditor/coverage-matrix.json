@@ -1,0 +1,191 @@
+{
+  "schema": "pinkha-current-product-editor-and-original-miniapps-coverage-v1",
+  "status": "SOURCE_MAPPING_ONLY_ALL_CURRENT_PRODUCT_METHODS_NOT_RUN",
+  "editor": {
+    "selectors": [
+      "AnytypeTests/PinkhaStage1AcceptancePreparationTests/prepareRealApplicationState()",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testAppWideDirectionPersistenceAndInteractiveBack",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testMultiBlockEnterCreationAndTypingLifecycle",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testDocumentSourcesEntryOpensExistingSearch",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen"
+    ],
+    "sourceRows": [
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaStage1AcceptancePreparationTests.swift",
+        "bytes": 27599,
+        "gitBlob": "84717e6220135a30aa7bbce65e10b3e2ec94b9d5",
+        "sha256": "ad708e3d7b3609e7e5a88b60457d0c890a6e9127388c61169c31a42c1be8a696"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+        "bytes": 103720,
+        "gitBlob": "9e1766d81529f1716f13ffb8a5f146dc4ade8e43",
+        "sha256": "c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/AnytypeComprehensiveAcceptanceUITests.swift",
+        "bytes": 78853,
+        "gitBlob": "a11cbeb6e19d1ba3ab02478575e4f3881665b1c5",
+        "sha256": "d7e512cb695695ea88e14bf8527d0051aeb9b315e40a7a52289a8f0b0323d6f3"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaTorahQuoteAcceptanceUITests.swift",
+        "bytes": 18333,
+        "gitBlob": "1d4abf8ff2ae2afbb9369f2f9b72173fe19c9a70",
+        "sha256": "66c18c084ed66baf9b58d45b094e985127e77f8b627fc924f67be7201125f219"
+      }
+    ],
+    "perCell": {
+      "preparation": 1,
+      "uiMethods": 4
+    },
+    "families": [
+      "iphone",
+      "ipad"
+    ],
+    "languages": [
+      "en",
+      "he"
+    ],
+    "appearances": [
+      "light",
+      "dark"
+    ],
+    "cellsPerFamily": 4,
+    "totalCellsAcrossTwoSeparatelyActivatedFamilies": 8,
+    "totalPreparationsAcrossEightCells": 8,
+    "totalUIMethodInvocationsAcrossEightCells": 32,
+    "distinctUIMethods": 4,
+    "semantics": [
+      {
+        "selector": "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testAppWideDirectionPersistenceAndInteractiveBack",
+        "scope": "Original application direction persistence and interactive back; app EN/HE with opposite device language."
+      },
+      {
+        "selector": "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testMultiBlockEnterCreationAndTypingLifecycle",
+        "scope": "Original multi-block Enter, typing and editing lifecycle on Heart."
+      },
+      {
+        "selector": "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testDocumentSourcesEntryOpensExistingSearch",
+        "scope": "Original document source entry/search presentation."
+      },
+      {
+        "selector": "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen",
+        "scope": "Heart document plus genuine Any native startup/engine switch and cold reopen. The original method waits for the Any account-create button and switches back without creating an Any account."
+      }
+    ],
+    "visualReview": "PENDING even after successful automated methods; original screenshots/AX/xcresults retained.",
+    "performanceBenchmark": false
+  },
+  "mini8": {
+    "distinctMethods": 8,
+    "job": "miniapps-eight.separate-job.ready-false.json",
+    "methods": [
+      [
+        "heart-prepare",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+        600
+      ],
+      [
+        "heart-return-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+        600
+      ],
+      [
+        "heart-replay-ui",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
+        600
+      ],
+      [
+        "heart-native-readback",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument",
+        600
+      ],
+      [
+        "heart-native-adapter",
+        "AnytypeTests",
+        "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent",
+        600
+      ],
+      [
+        "any-mounted-r2",
+        "AnytypeTests",
+        "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+        300
+      ],
+      [
+        "any-mounted-pending",
+        "AnytypeTests",
+        "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+        300
+      ],
+      [
+        "any-real-warm-cold",
+        "PinkhaStage1AcceptanceUITests",
+        "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+        1200
+      ]
+    ],
+    "coverage": [
+      "Heart actual TextStudio launch/return/cold reopen/replay plus native readback",
+      "Original Heart selected-text/newer-native-content adapter behavior",
+      "Two mounted native R1/R2 progress/drain cases use explicitly scoped producer boundary fixtures",
+      "Actual Any warm and OS-cold callback remains pending until real UI account/Space reopen, then original document/CAS/ACK readback"
+    ],
+    "excludedFromEditor": true,
+    "structuralMutations": "Ordinary MiniApp mutation remains pending while structural canMutate is false; no legacy PATCH or ACK bypass.",
+    "newAppCompilation": 0
+  },
+  "remaining": [
+    {
+      "area": "FileWorkshop rich/file result, cancellation, cold reopen and replay",
+      "selectors": [
+        "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay"
+      ],
+      "verifier": {
+        "path": "Tools/MiniApps/file_acceptance.py",
+        "gitBlob": "cd73c24ce0424b93f604629fb86fb161a46fa3bf"
+      }
+    },
+    {
+      "area": "Pending engine/account isolation",
+      "selectors": [
+        "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+        "AnytypeTests/PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback()"
+      ],
+      "verifier": {
+        "path": "Tools/MiniApps/isolation_acceptance.py",
+        "gitBlob": "d2839f25c80118eb470c2c5e3858d6daa159fed0"
+      }
+    },
+    {
+      "area": "Otzaria embedded editor/current5000/CloudKit",
+      "sourceAudit": {
+        "gitBlob": "060a6c6f289d2f9ce1464a3bd6ec391c4d873bec",
+        "source": "Maktabah16ecd00cebed29727cf86368da66668434f14839"
+      },
+      "scope": "Separate owner/current source/runtime applicability; no migration replay or protocol-only adoption claim."
+    },
+    {
+      "area": "SDK06/Hanlin app-level assertions",
+      "sourceCatalog": {
+        "gitBlob": "9a119bbe89a2ecf8828bfc495799ea5bca35d1fb"
+      },
+      "scope": "Original owner app/SDK selectors and actual current receipt joins remain separate; no four-package import inference for excluded HanlinApplication UI."
+    },
+    {
+      "area": "C/E storage/schema/sync/offline/recovery and full C–F/T2–T6",
+      "scope": "Neither editor4 nor Mini8 closes the owner's complete native117/Swift23/Native11, multi-client/current-ledger or remaining original acceptance cohorts."
+    },
+    {
+      "area": "Physical device, performance, complete HE/EN visual matrix",
+      "scope": "No device run or timing benchmark; editor automated matrix only, screenshot inspection remains separately pending. Mini8 remains its original separate runtime scope."
+    }
+  ],
+  "noAcceptedCaseReplay": true,
+  "noSourceRuntimeConflation": true
+}

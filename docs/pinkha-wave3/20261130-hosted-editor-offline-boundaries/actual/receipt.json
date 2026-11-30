@@ -1,0 +1,266 @@
+{
+  "admission": {
+    "childPythonExecutable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "free": 2949206016,
+    "memoryLiveFloorBytes": 268435456,
+    "memoryOriginal": {
+      "availableBytes": 4340940800,
+      "counterCount": 15,
+      "flavor": 2,
+      "freeBytes": 75366400,
+      "inactiveBytes": 4265574400,
+      "method": "Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count",
+      "pageBytes": 16384
+    },
+    "ownedCap": 16777216,
+    "phase": "before-admission",
+    "pythonExecutable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "pythonVersion": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "required": 2298478592,
+    "requiredMemoryBytes": 536870912
+  },
+  "apiActions": 0,
+  "ast": [
+    {
+      "bytes": 24484,
+      "gitBlob": "fe8ffc66942fc07435a62a295cf0ca5eb156d53e",
+      "path": "run_hosted_current_editor.py",
+      "sha256": "724df9ba7fce90ad3ddbe4bb07ff97f93698bd1ef45f044786c853a5c202a389",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 11836,
+      "gitBlob": "c600b7b6da80ce20f06a2b648acba4473ff02395",
+      "path": "hosted_editor_context.py",
+      "sha256": "92cb8f7a81ffed1bf6cf2708ebabe42beee14f8d3fe75994c03732ced19f6757",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 27513,
+      "gitBlob": "e358eb7a944ba47eeda3daa041bb6e8f22af1d12",
+      "path": "hosted_editor_inputs.py",
+      "sha256": "b02dd9051f3462432dc1c9a3f0a9f17543a4d3677190362cfdf3321f6871fdf2",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 19668,
+      "gitBlob": "0e5b71120adc7cca3194c1d88859d033dd8d0cf8",
+      "path": "hosted_editor_runtime.py",
+      "sha256": "1581e622780f3ee378a12de31ee63e22788b71b3b95639246f77a44bd0d203d6",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 19910,
+      "gitBlob": "2c09a78b65e1e03cecc032079e26fbbe02121f07",
+      "path": "hosted_editor_originals.py",
+      "sha256": "df0f41167085fc71438d0979a03ad38557750e0c39cfbf078ef7fcaabf171040",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 7139,
+      "gitBlob": "6905323f55cd1faff32381a68b33ce0912534707",
+      "path": "hosted_editor_profile.py",
+      "sha256": "840ddfe8dd0c0a33a33b432b72b8aa7a623fc00ac1674a3c794512aae8c32fac",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 21065,
+      "gitBlob": "7fa7fd3248c4185faf4ac79eff7628fb4d60b61c",
+      "path": "hosted_editor_startup.py",
+      "sha256": "65d0f8d37dbbb9f173dbb84f9718704125c18985001f242da2d9f3eb65c32fbe",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 61458,
+      "gitBlob": "0807995c8165843f4b8a6abae8e0043f9e2609f8",
+      "path": "current_editor_admission.py",
+      "sha256": "04e00401d0767825e5da83e64882aad76b58596ec0667203782509d2cd1e9b1d",
+      "status": "PASS_AST_PARSE"
+    },
+    {
+      "bytes": 14996,
+      "gitBlob": "eaca57ee092e8e65378739c469082593428d6942",
+      "path": "tests/test_hosted_editor_boundaries.py",
+      "sha256": "4c738e060ac3fd5a0aa39002cd5d63be161c5ce0bc82462fa28b3c249ad8b565",
+      "status": "PASS_AST_PARSE"
+    }
+  ],
+  "command": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/m1/builds/pinkha-hosted-editor-offline-boundaries-20261130-1/tests",
+      "-p",
+      "test_hosted_editor_boundaries.py",
+      "-v"
+    ],
+    "cleanupErrors": [],
+    "commandStatus": "PASS_COMMAND",
+    "cwd": "/Users/m1/builds/pinkha-hosted-editor-offline-boundaries-20261130-1",
+    "exitCode": 0,
+    "finishedAt": 1796017962.328119,
+    "freeBytesBefore": 2946818048,
+    "logBytes": 2135,
+    "logSHA256": "5ce5a4787b148bc3c63fe1dea36e366fdf475a363aad6f02e8aac9b98297a616",
+    "minimumFreeBytes": 2946813952,
+    "ownedGroupObservationStatus": "ABSENT_ESRCH",
+    "ownedGroupObservations": [
+      {
+        "at": 1796017962.329331,
+        "status": "ABSENT_ESRCH"
+      }
+    ],
+    "ownedGroupPresentAfterExit": false,
+    "pgid": 82891,
+    "pid": 82891,
+    "processExitReceipt": {
+      "bytes": 800,
+      "path": "/Users/m1/builds/pinkha-hosted-editor-offline-boundaries-20261130-1/commands/hosted-editor-new-eleven-boundaries/process-exit.json",
+      "sha256": "2ee806ad8a0f7624434e32b6f70402d8269368517fc75ae28fc097389993936e"
+    },
+    "startedAt": 1796017961.23187,
+    "status": "PASS_COMMAND",
+    "termination": [],
+    "timeoutSeconds": 60
+  },
+  "controller": {
+    "bytes": 1195991,
+    "path": "/Users/m1/builds/pinkha-hosted-editor-offline-boundaries-20261130-1/controller.executed.py",
+    "sha256": "d71a08a757e25f67f78a963eb61ed48cfdc1e3331c4740ef53d65c5339379661"
+  },
+  "durationSeconds": 1.154542208998464,
+  "freeAfter": 2945527808,
+  "groups": [
+    {
+      "absentAtOriginalExit": true,
+      "historicalGroupReprobed": false,
+      "pgid": 82891
+    }
+  ],
+  "locks": [
+    {
+      "after": {
+        "st_ctime_ns": 1795635154463577992,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795635154463577992,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": 1795635154463577992,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 36187052,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795635154463577992,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "released": true,
+      "unchanged": true
+    },
+    {
+      "after": {
+        "st_ctime_ns": 1795710884745391182,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795710884745391182,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "before": {
+        "st_ctime_ns": 1795710884745391182,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 61201116,
+        "st_mode": 33188,
+        "st_mtime_ns": 1795710884745391182,
+        "st_nlink": 1,
+        "st_size": 0,
+        "st_uid": 501
+      },
+      "path": "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+      "released": true,
+      "unchanged": true
+    }
+  ],
+  "log": {
+    "bytes": 2135,
+    "path": "/Users/m1/builds/pinkha-hosted-editor-offline-boundaries-20261130-1/commands/hosted-editor-new-eleven-boundaries/original.log",
+    "sha256": "5ce5a4787b148bc3c63fe1dea36e366fdf475a363aad6f02e8aac9b98297a616"
+  },
+  "logText": "test_complete_tar_preserves_whole_files_modes_and_original_inventory (test_hosted_editor_boundaries.HostedEditorBoundaries.test_complete_tar_preserves_whole_files_modes_and_original_inventory) ... ok\ntest_new_budget_preserves_full_timeout_and_128_command_ceiling (test_hosted_editor_boundaries.HostedEditorBoundaries.test_new_budget_preserves_full_timeout_and_128_command_ceiling) ... ok\ntest_new_command_adapter_refuses_compiler_and_foreign_device (test_hosted_editor_boundaries.HostedEditorBoundaries.test_new_command_adapter_refuses_compiler_and_foreign_device) ... ok\ntest_original_loader_retains_consumer_declarations_without_starting_children (test_hosted_editor_boundaries.HostedEditorBoundaries.test_original_loader_retains_consumer_declarations_without_starting_children) ... ok\ntest_previous_window_accepts_exact_closure_and_refuses_other_source (test_hosted_editor_boundaries.HostedEditorBoundaries.test_previous_window_accepts_exact_closure_and_refuses_other_source) ... ok\ntest_request_rejects_missing_control_before_loading_any_control (test_hosted_editor_boundaries.HostedEditorBoundaries.test_request_rejects_missing_control_before_loading_any_control) ... ok\ntest_startup_owner_requires_whole_hash_and_same_run (test_hosted_editor_boundaries.HostedEditorBoundaries.test_startup_owner_requires_whole_hash_and_same_run) ... ok\ntest_tar_case_alias_refuses_before_destination_creation (test_hosted_editor_boundaries.HostedEditorBoundaries.test_tar_case_alias_refuses_before_destination_creation) ... ok\ntest_tar_changed_payload_cannot_reach_product_admission (test_hosted_editor_boundaries.HostedEditorBoundaries.test_tar_changed_payload_cannot_reach_product_admission) ... ok\ntest_tar_escaping_symlink_never_creates_external_target (test_hosted_editor_boundaries.HostedEditorBoundaries.test_tar_escaping_symlink_never_creates_external_target) ... ok\ntest_zip_complete_index_refuses_omission_and_wrong_crc (test_hosted_editor_boundaries.HostedEditorBoundaries.test_zip_complete_index_refuses_omission_and_wrong_crc) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.152s\n\nOK\n",
+  "memoryAfter": {
+    "availableBytes": 4300275712,
+    "counterCount": 15,
+    "flavor": 2,
+    "freeBytes": 122486784,
+    "inactiveBytes": 4177788928,
+    "method": "Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count",
+    "pageBytes": 16384
+  },
+  "methods": [
+    "test_complete_tar_preserves_whole_files_modes_and_original_inventory",
+    "test_tar_case_alias_refuses_before_destination_creation",
+    "test_tar_changed_payload_cannot_reach_product_admission",
+    "test_tar_escaping_symlink_never_creates_external_target",
+    "test_zip_complete_index_refuses_omission_and_wrong_crc",
+    "test_startup_owner_requires_whole_hash_and_same_run",
+    "test_new_command_adapter_refuses_compiler_and_foreign_device",
+    "test_new_budget_preserves_full_timeout_and_128_command_ceiling",
+    "test_request_rejects_missing_control_before_loading_any_control",
+    "test_previous_window_accepts_exact_closure_and_refuses_other_source",
+    "test_original_loader_retains_consumer_declarations_without_starting_children"
+  ],
+  "minimumMemoryAvailableBytes": 4300275712,
+  "nativeOrProductCompilerActions": 0,
+  "originalAcceptanceReplayed": false,
+  "originalEnvironmentFiveReplayed": false,
+  "originalReleaseEighteenReplayed": false,
+  "originalTwelveReplayed": false,
+  "ownedAllocatedBeforeReceipt": 2387968,
+  "productArchiveActions": 0,
+  "schema": "pinkha-hosted-editor-eleven-offline-boundaries-v1",
+  "selectors": [
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_complete_tar_preserves_whole_files_modes_and_original_inventory",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_tar_case_alias_refuses_before_destination_creation",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_tar_changed_payload_cannot_reach_product_admission",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_tar_escaping_symlink_never_creates_external_target",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_zip_complete_index_refuses_omission_and_wrong_crc",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_startup_owner_requires_whole_hash_and_same_run",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_new_command_adapter_refuses_compiler_and_foreign_device",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_new_budget_preserves_full_timeout_and_128_command_ceiling",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_request_rejects_missing_control_before_loading_any_control",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_previous_window_accepts_exact_closure_and_refuses_other_source",
+    "test_hosted_editor_boundaries.HostedEditorBoundaries.test_original_loader_retains_consumer_declarations_without_starting_children"
+  ],
+  "simulatorActions": 0,
+  "sourceAfter": {
+    "bytes": 9519,
+    "path": "/Users/m1/builds/pinkha-hosted-editor-offline-boundaries-20261130-1/source-after.json",
+    "sha256": "7f83da2774597b3fa796a1ef7a3d7650fe03ac059f772d9cfb6e4513ff3b8ba9"
+  },
+  "sourceBefore": {
+    "bytes": 9519,
+    "path": "/Users/m1/builds/pinkha-hosted-editor-offline-boundaries-20261130-1/source-before.json",
+    "sha256": "7f83da2774597b3fa796a1ef7a3d7650fe03ac059f772d9cfb6e4513ff3b8ba9"
+  },
+  "sourceOnly": true,
+  "status": "PASS_ELEVEN_HOSTED_BOUNDARIES_AND_NINE_AST_SOURCE_ONLY",
+  "syntheticArchiveFixtures": true,
+  "testsExpected": 11,
+  "testsPassed": 11
+}
