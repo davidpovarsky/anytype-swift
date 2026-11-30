@@ -1,0 +1,696 @@
+{
+  "schema": "pinkha-journal-caller-custody-only-whole-forward-inverse-v1",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_CONTEXT_PEER",
+  "roles": [
+    {
+      "name": "parent",
+      "before": {
+        "gitBlob": "02bf599b07f548571622efa370f820f4f3d155ed",
+        "bytes": 75033,
+        "sha256": "13f892796ae9f385405d933e7d61b275c094ce3070015a40024ce66f2a5f6bf2"
+      },
+      "after": {
+        "gitBlob": "bac0be638a7dff0ff3f4de16953db1d3e7421651",
+        "bytes": 80892,
+        "sha256": "4dec9131dcb23271dc509ddce50eeba2a0a0aee165a875f3e66ed4bed4c91e2e"
+      },
+      "rules": [
+        {
+          "label": "preallocated parent registry under unchanged64 descriptor soft ceiling",
+          "before": "PARENT_FDS=[]\n",
+          "after": "PARENT_CUSTODY={'failed':False,'records':[[None,False,None] for _ in range(64)]}\n",
+          "count": 1
+        },
+        {
+          "label": "masked parent ownership and cancelled-return cleanup",
+          "before": "def owned_open(*args,**kwargs):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,PARENT_SIGNALS)\n    fd=None\n    try:\n        fd=os.open(*args,**kwargs)\n        PARENT_FDS.append(fd)\n        os.set_inheritable(fd,False)\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef owned_close(fd):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,PARENT_SIGNALS)\n    try:\n        need(fd in PARENT_FDS,'only this parent-owned descriptor may be closed')\n        try:os.close(fd)\n        finally:PARENT_FDS.remove(fd)\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef physical(path, flags, mode=0o600):\n    path = Path(path)\n    need(path.is_absolute() and str(PurePosixPath(str(path))) == str(path) and\n         '..' not in path.parts and '\\\\' not in str(path),'canonical physical path')\n    if path == Path('/'):\n        return owned_open('/',flags|os.O_CLOEXEC|os.O_NOFOLLOW,mode)\n    fd = owned_open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\n    try:\n        for part in path.parts[1:-1]:\n            nxt = owned_open(part,os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW,dir_fd=fd)\n            owned_close(fd)\n            fd=nxt\n        return owned_open(path.name,flags|os.O_CLOEXEC|os.O_NOFOLLOW,mode,dir_fd=fd)\n    finally:\n        owned_close(fd)\n\n",
+          "after": "def owned_open(*args,**kwargs):\n    need(not PARENT_CUSTODY['failed'],'no acquisition after parent custody failure')\n    record=None\n    missing=None\n    for candidate in PARENT_CUSTODY['records']:\n        if candidate[0] is None:\n            record=candidate\n            break\n    try:\n        need(record is not None,'bounded existing parent descriptor allowance')\n        record[1]=False\n        record[2]=None\n        previous=signal.pthread_sigmask(signal.SIG_BLOCK,PARENT_SIGNALS)\n        try:\n            try:\n                record[0]=os.open(*args,**kwargs)\n            except FileNotFoundError as error:\n                missing=error\n                raise\n            os.set_inheritable(record[0],False)\n            return record[0]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    except BaseException as error:\n        # Only the same unambiguous open-ENOENT may serve absent(). A returned\n        # descriptor or a different mask/registration error remains fatal.\n        if error is not missing or record is None or record[0] is not None:\n            PARENT_CUSTODY['failed']=True\n        raise\n\ndef owned_close(fd):\n    record=None\n    try:\n        for candidate in PARENT_CUSTODY['records']:\n            if candidate[0] is not None and candidate[0]==fd:\n                record=candidate\n                break\n        need(record is not None,'only this parent-owned descriptor may be closed')\n        if record[1]:\n            raise RuntimeError('uncertain parent descriptor is not retried')\n        previous=signal.pthread_sigmask(signal.SIG_BLOCK,PARENT_SIGNALS)\n        try:\n            record[1]=True\n            os.close(fd)\n            record[0]=None\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    except BaseException as error:\n        PARENT_CUSTODY['failed']=True\n        if record is not None and record[2] is None:\n            record[2]=error\n        failure=RuntimeError('journal68 parent descriptor cleanup failed; '\n                             'descriptor/uncertain/error records '+\n                             repr(PARENT_CUSTODY['records']))\n        failure.journal_parent_custody=PARENT_CUSTODY\n        raise failure from error\n\ndef owned_cleanup(fds=None):\n    first_error=None\n    for record in reversed(PARENT_CUSTODY['records']):\n        fd=record[0]\n        if fd is None or (fds is not None and fd not in fds):\n            continue\n        try:\n            owned_close(fd)\n        except BaseException as error:\n            if first_error is None:\n                first_error=error\n    if first_error is not None:\n        PARENT_CUSTODY['failed']=True\n        failure=RuntimeError('journal68 independent parent cleanup failed; '\n                             'descriptor/uncertain/error records '+\n                             repr(PARENT_CUSTODY['records']))\n        failure.journal_parent_custody=PARENT_CUSTODY\n        raise failure from first_error\n\ndef physical(path, flags, mode=0o600):\n    path = Path(path)\n    need(path.is_absolute() and str(PurePosixPath(str(path))) == str(path) and\n         '..' not in path.parts and '\\\\' not in str(path),'canonical physical path')\n    # Only records free on entry can belong to this serial walk. Existing caller\n    # handles remain borrowed here, including the parent of an evidence writer.\n    scope=[record for record in PARENT_CUSTODY['records'] if record[0] is None]\n    try:\n        if path == Path('/'):\n            return owned_open('/',flags|os.O_CLOEXEC|os.O_NOFOLLOW,mode)\n        fd = owned_open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\n        for part in path.parts[1:-1]:\n            nxt = owned_open(part,os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW,dir_fd=fd)\n            owned_close(fd)\n            fd=nxt\n        result=owned_open(path.name,flags|os.O_CLOEXEC|os.O_NOFOLLOW,mode,dir_fd=fd)\n        # The result stays registered until this ancestor close has succeeded.\n        owned_close(fd)\n        return result\n    except BaseException:\n        # A failed open/restore or cancelled return still owns every new record.\n        # Independent certain handles are attempted; uncertain numbers are not.\n        owned_cleanup(tuple(record[0] for record in scope if record[0] is not None))\n        raise\n\n",
+          "count": 1
+        },
+        {
+          "label": "independent evidence leaf and parent cleanup",
+          "before": "    finally:\n        if fd is not None:owned_close(fd)\n        owned_close(parent)\n    actual,pin=read_whole(path,maximum)\n",
+          "after": "    finally:\n        owned_cleanup((fd,parent))\n    actual,pin=read_whole(path,maximum)\n",
+          "count": 1
+        },
+        {
+          "label": "positive initial descriptor custody gate",
+          "before": "    need(B.self_fds()==[0,1,2] and not PARENT_FDS,\n         'no unknown inherited descriptor before prerequisite/runtime work')\n",
+          "after": "    need(B.self_fds()==[0,1,2] and not PARENT_CUSTODY['failed'] and\n         all(record[0] is None for record in PARENT_CUSTODY['records']),\n         'no unknown or uncertain inherited descriptor before prerequisite/runtime work')\n",
+          "count": 1
+        },
+        {
+          "label": "positive terminal custody independent of actual FD census",
+          "before": "    need(B.self_fds()==[0,1,2],'all owned caller descriptors closed before terminal stdout')\n",
+          "after": "    need(B.self_fds()==[0,1,2] and not PARENT_CUSTODY['failed'] and\n         all(record[0] is None for record in PARENT_CUSTODY['records']),\n         'all owned caller descriptors positively closed without custody failure before terminal stdout')\n",
+          "count": 1
+        },
+        {
+          "label": "bounded final independent cleanup and sticky failed exit",
+          "before": "    finally:\n        signal.setitimer(signal.ITIMER_REAL,0)\n        cleanup_errors=[]\n        if B is not None:\n            for close_method in (B.close_sockets,B.close_fds):\n                try:close_method()\n                except BaseException as exc:cleanup_errors.append(type(exc).__name__)\n        for fd in list(reversed(PARENT_FDS)):\n            try:owned_close(fd)\n            except BaseException as exc:cleanup_errors.append(type(exc).__name__)\n        if cleanup_errors:exit_code=1\n",
+          "after": "    finally:\n        cleanup_errors=[]\n        try:signal.setitimer(signal.ITIMER_REAL,0)\n        except BaseException as exc:cleanup_errors.append(type(exc).__name__)\n        if B is not None:\n            for close_method in (B.close_sockets,B.close_fds):\n                try:close_method()\n                except BaseException as exc:cleanup_errors.append(type(exc).__name__)\n        try:owned_cleanup()\n        except BaseException as exc:cleanup_errors.append(type(exc).__name__)\n        if (cleanup_errors or PARENT_CUSTODY['failed'] or\n            any(record[0] is not None for record in PARENT_CUSTODY['records'])):exit_code=1\n",
+          "count": 1
+        },
+        {
+          "label": "complete decoded bootstrap custody and exact literal embedding",
+          "before": "BOOTSTRAP = \"import os,sys,stat,hashlib\\np=sys.argv[1];n=int(sys.argv[2]);h=sys.argv[3]\\nassert sys.flags.isolated==1 and sys.dont_write_bytecode and 0<n<=131072\\nassert p=='/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/journal_boundary.py'\\ndef ident(s):\\n return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_blocks,s.st_atime_ns,s.st_mtime_ns,s.st_ctime_ns]\\nd=os.open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\ntry:\\n for part in p.split('/')[1:-1]:\\n  q=os.open(part,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d);os.close(d);d=q\\n f=os.open(p.rsplit('/',1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\\n try:\\n  m=ident(os.fstat(f));assert m[2:7]==[33152,0,0,1,n]\\n  a=[];total=0\\n  while True:\\n   b=os.read(f,min(65536,n+1-total))\\n   if not b: break\\n   total+=len(b);assert total<=n;a.append(b)\\n  raw=b''.join(a)\\n  assert len(raw)==n and hashlib.sha256(raw).hexdigest()==h and ident(os.fstat(f))==m\\n  assert ident(os.stat(p.rsplit('/',1)[1],dir_fd=d,follow_symlinks=False))==m\\n finally: os.close(f)\\nfinally: os.close(d)\\nsys.argv=[p,*sys.argv[4:]]\\nexec(compile(raw,p,'exec'),{'__name__':'__main__','__file__':p})\\n\"",
+          "after": "BOOTSTRAP = \"import os,sys,stat,hashlib,signal\\np=sys.argv[1];n=int(sys.argv[2]);h=sys.argv[3]\\nassert sys.flags.isolated==1 and sys.dont_write_bytecode and 0<n<=131072\\nassert p=='/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/journal_boundary.py'\\ndef ident(s):\\n return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_blocks,s.st_atime_ns,s.st_mtime_ns,s.st_ctime_ns]\\ndef require(value,message):\\n    if not value:\\n        raise RuntimeError('journal68 boundary bootstrap: '+message)\\n\\nLOADER_SIGNALS = (signal.SIGALRM,signal.SIGTERM,signal.SIGINT)\\nLOADER_CUSTODY = {'failed':False,'records':[[None,False,None],[None,False,None]]}\\n\\ndef loader_acquire(name,flags,parent=None):\\n    require(not LOADER_CUSTODY['failed'],'no acquisition after loader custody failure')\\n    records = LOADER_CUSTODY['records']\\n    record = records[0] if records[0][0] is None else records[1]\\n    require(record[0] is None,'bounded two-descriptor supervisor loader')\\n    record[1] = False\\n    record[2] = None\\n    try:\\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK,LOADER_SIGNALS)\\n        try:\\n            record[0] = os.open(name,flags,dir_fd=parent)\\n            return record[0]\\n        finally:\\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\\n    except BaseException:\\n        LOADER_CUSTODY['failed'] = True\\n        raise\\n\\ndef loader_cleanup(keep=None):\\n    first_error = None\\n    for record in reversed(LOADER_CUSTODY['records']):\\n        fd = record[0]\\n        if fd is None or (keep is not None and fd == keep):\\n            continue\\n        if record[1]:\\n            if first_error is None:\\n                first_error = record[2] or RuntimeError('uncertain loader descriptor is not retried')\\n            continue\\n        try:\\n            previous = signal.pthread_sigmask(signal.SIG_BLOCK,LOADER_SIGNALS)\\n            try:\\n                record[1] = True\\n                os.close(fd)\\n                record[0] = None\\n            finally:\\n                signal.pthread_sigmask(signal.SIG_SETMASK,previous)\\n        except BaseException as error:\\n            LOADER_CUSTODY['failed'] = True\\n            if record[2] is None:\\n                record[2] = error\\n            if first_error is None:\\n                first_error = error\\n    if first_error is not None:\\n        LOADER_CUSTODY['failed'] = True\\n        failure = RuntimeError('journal68 boundary bootstrap: descriptor cleanup failed; '\\n                               'descriptor/uncertain/error records ' +\\n                               repr(LOADER_CUSTODY['records']))\\n        failure.gnu_loader_custody = LOADER_CUSTODY\\n        raise failure from first_error\\n\\ntry:\\n d=loader_acquire('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\n for part in p.split('/')[1:-1]:\\n  q=loader_acquire(part,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,parent=d);loader_cleanup(keep=q);d=q\\n f=loader_acquire(p.rsplit('/',1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,parent=d)\\n try:\\n  m=ident(os.fstat(f));assert m[2:7]==[33152,0,0,1,n]\\n  a=[];total=0\\n  while True:\\n   b=os.read(f,min(65536,n+1-total))\\n   if not b: break\\n   total+=len(b);assert total<=n;a.append(b)\\n  raw=b''.join(a)\\n  assert len(raw)==n and hashlib.sha256(raw).hexdigest()==h and ident(os.fstat(f))==m\\n  assert ident(os.stat(p.rsplit('/',1)[1],dir_fd=d,follow_symlinks=False))==m\\n finally: loader_cleanup(keep=d)\\nfinally: loader_cleanup()\\nassert not LOADER_CUSTODY['failed'] and all(r[0] is None for r in LOADER_CUSTODY['records'])\\nsys.argv=[p,*sys.argv[4:]]\\nexec(compile(raw,p,'exec'),{'__name__':'__main__','__file__':p})\\n\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "entry",
+      "before": {
+        "gitBlob": "e0b4d8360b9587049942ecc90f0daa699c965320",
+        "bytes": 5097,
+        "sha256": "fbdba6f8bbe6e8ffaa1495faee94a55c6de1427284839281b5b8553f501a4e62"
+      },
+      "after": {
+        "gitBlob": "208fb80e281968de679ff302a9fc000704af577d",
+        "bytes": 6849,
+        "sha256": "c146ba5406f767bab77326001f1eb0ff827bcc37c1388533908cac528623dffe"
+      },
+      "rules": [
+        {
+          "label": "bounded two-slot entry custody with original set_inheritable call",
+          "before": "FDS=[]\nSIGNALS={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}\ndef opened(*args,**kwargs):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n    try:\n        fd=os.open(*args,**kwargs)\n        FDS.append(fd)\n        os.set_inheritable(fd,False)\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef close(fd):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n    try:\n        require(fd in FDS,'owned entry descriptor')\n        try:os.close(fd)\n        finally:FDS.remove(fd)\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\n",
+          "after": "ENTRY_SIGNALS = (signal.SIGALRM,signal.SIGTERM,signal.SIGINT)\nENTRY_CUSTODY = {'failed':False,'records':[[None,False,None],[None,False,None]]}\n\ndef entry_acquire(name,flags,parent=None):\n    require(not ENTRY_CUSTODY['failed'],'no acquisition after entry custody failure')\n    records = ENTRY_CUSTODY['records']\n    record = records[0] if records[0][0] is None else records[1]\n    require(record[0] is None,'bounded two-descriptor source entry')\n    record[1] = False\n    record[2] = None\n    try:\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK,ENTRY_SIGNALS)\n        try:\n            record[0] = os.open(name,flags,dir_fd=parent)\n            os.set_inheritable(record[0],False)\n            return record[0]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    except BaseException:\n        ENTRY_CUSTODY['failed'] = True\n        raise\n\ndef entry_cleanup(keep=None):\n    first_error = None\n    for record in reversed(ENTRY_CUSTODY['records']):\n        fd = record[0]\n        if fd is None or (keep is not None and fd == keep):\n            continue\n        if record[1]:\n            if first_error is None:\n                first_error = record[2] or RuntimeError('uncertain entry descriptor is not retried')\n            continue\n        try:\n            previous = signal.pthread_sigmask(signal.SIG_BLOCK,ENTRY_SIGNALS)\n            try:\n                record[1] = True\n                os.close(fd)\n                record[0] = None\n            finally:\n                signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n        except BaseException as error:\n            ENTRY_CUSTODY['failed'] = True\n            if record[2] is None:\n                record[2] = error\n            if first_error is None:\n                first_error = error\n    if first_error is not None:\n        ENTRY_CUSTODY['failed'] = True\n        failure = RuntimeError('journal68 source entry: descriptor cleanup failed; '\n                               'descriptor/uncertain/error records ' +\n                               repr(ENTRY_CUSTODY['records']))\n        failure.gnu_entry_custody = ENTRY_CUSTODY\n        raise failure from first_error\n\n",
+          "count": 1
+        },
+        {
+          "label": "root acquisition through owned two-slot helper",
+          "before": "    fd=opened('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\n",
+          "after": "    fd=entry_acquire('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\n",
+          "count": 1
+        },
+        {
+          "label": "next descriptor transfer after positive predecessor cleanup",
+          "before": "        new=opened(name,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)\n        close(fd);fd=new\n",
+          "after": "        new=entry_acquire(name,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,parent=fd)\n        entry_cleanup(keep=new);fd=new\n",
+          "count": 1
+        },
+        {
+          "label": "source descriptor same flags registered before handoff",
+          "before": "    source=opened('qualify_journal68.py',\n        os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=fd)\n",
+          "after": "    source=entry_acquire('qualify_journal68.py',\n        os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,parent=fd)\n",
+          "count": 1
+        },
+        {
+          "label": "complete independent cleanup and positive original-source execution gate",
+          "before": "finally:\n    for fd in list(reversed(FDS)):close(fd)\nsys.argv=[PATH,*args]\n",
+          "after": "finally:\n    entry_cleanup()\nrequire(not ENTRY_CUSTODY['failed'] and\n        all(record[0] is None for record in ENTRY_CUSTODY['records']),\n        'positive complete source-descriptor closure before parent execution')\nsys.argv=[PATH,*args]\n",
+          "count": 1
+        },
+        {
+          "label": "bind exact custody-corrected parent byte count",
+          "before": "BYTES=75033\n",
+          "after": "BYTES=80892\n",
+          "count": 1
+        },
+        {
+          "label": "bind exact custody-corrected parent SHA256",
+          "before": "SHA256='13f892796ae9f385405d933e7d61b275c094ce3070015a40024ce66f2a5f6bf2'\n",
+          "after": "SHA256='4dec9131dcb23271dc509ddce50eeba2a0a0aee165a875f3e66ed4bed4c91e2e'\n",
+          "count": 1
+        },
+        {
+          "label": "bind exact custody-corrected parent Git identity",
+          "before": "GIT_BLOB='02bf599b07f548571622efa370f820f4f3d155ed'\n",
+          "after": "GIT_BLOB='bac0be638a7dff0ff3f4de16953db1d3e7421651'\n",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "decodedBootstrap",
+      "before": {
+        "gitBlob": "3213eda433f63e18a9dab68b48af767eae83b79e",
+        "bytes": 1206,
+        "sha256": "ac7034132913a06458638f90021a57677e4b4def4127b34a83ae5eae77d03cc8"
+      },
+      "after": {
+        "gitBlob": "5b0add1404ee801fd22df3a580ec68ea6587cbe3",
+        "bytes": 3617,
+        "sha256": "e038b95aadeae91f3501d398d21e915bed2bf552eceb6698573eb7ab4361e666"
+      },
+      "rules": [
+        {
+          "label": "masked custody helpers without source-main evaluation",
+          "before": "import os,sys,stat,hashlib\n",
+          "after": "import os,sys,stat,hashlib,signal\n",
+          "count": 1
+        },
+        {
+          "label": "insert reviewed two-slot loader ownership before any acquisition",
+          "before": "d=os.open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\ntry:\n",
+          "after": "def require(value,message):\n    if not value:\n        raise RuntimeError('journal68 boundary bootstrap: '+message)\n\nLOADER_SIGNALS = (signal.SIGALRM,signal.SIGTERM,signal.SIGINT)\nLOADER_CUSTODY = {'failed':False,'records':[[None,False,None],[None,False,None]]}\n\ndef loader_acquire(name,flags,parent=None):\n    require(not LOADER_CUSTODY['failed'],'no acquisition after loader custody failure')\n    records = LOADER_CUSTODY['records']\n    record = records[0] if records[0][0] is None else records[1]\n    require(record[0] is None,'bounded two-descriptor supervisor loader')\n    record[1] = False\n    record[2] = None\n    try:\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK,LOADER_SIGNALS)\n        try:\n            record[0] = os.open(name,flags,dir_fd=parent)\n            return record[0]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    except BaseException:\n        LOADER_CUSTODY['failed'] = True\n        raise\n\ndef loader_cleanup(keep=None):\n    first_error = None\n    for record in reversed(LOADER_CUSTODY['records']):\n        fd = record[0]\n        if fd is None or (keep is not None and fd == keep):\n            continue\n        if record[1]:\n            if first_error is None:\n                first_error = record[2] or RuntimeError('uncertain loader descriptor is not retried')\n            continue\n        try:\n            previous = signal.pthread_sigmask(signal.SIG_BLOCK,LOADER_SIGNALS)\n            try:\n                record[1] = True\n                os.close(fd)\n                record[0] = None\n            finally:\n                signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n        except BaseException as error:\n            LOADER_CUSTODY['failed'] = True\n            if record[2] is None:\n                record[2] = error\n            if first_error is None:\n                first_error = error\n    if first_error is not None:\n        LOADER_CUSTODY['failed'] = True\n        failure = RuntimeError('journal68 boundary bootstrap: descriptor cleanup failed; '\n                               'descriptor/uncertain/error records ' +\n                               repr(LOADER_CUSTODY['records']))\n        failure.gnu_loader_custody = LOADER_CUSTODY\n        raise failure from first_error\n\ntry:\n d=loader_acquire('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\n",
+          "count": 1
+        },
+        {
+          "label": "incremental next descriptor transfer after closed predecessor",
+          "before": "  q=os.open(part,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d);os.close(d);d=q\n",
+          "after": "  q=loader_acquire(part,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,parent=d);loader_cleanup(keep=q);d=q\n",
+          "count": 1
+        },
+        {
+          "label": "bounded source acquisition same flags",
+          "before": " f=os.open(p.rsplit('/',1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\n",
+          "after": " f=loader_acquire(p.rsplit('/',1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,parent=d)\n",
+          "count": 1
+        },
+        {
+          "label": "independent source and ancestor cleanup plus positive exec custody",
+          "before": " finally: os.close(f)\nfinally: os.close(d)\nsys.argv=[p,*sys.argv[4:]]\n",
+          "after": " finally: loader_cleanup(keep=d)\nfinally: loader_cleanup()\nassert not LOADER_CUSTODY['failed'] and all(r[0] is None for r in LOADER_CUSTODY['records'])\nsys.argv=[p,*sys.argv[4:]]\n",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "wholeControlRules": 15,
+  "innerBootstrapRules": 5,
+  "wholeForwardAndReverseExact": true,
+  "donorAdaptations": {
+    "entry": {
+      "source": {
+        "gitBlob": "20d30e5befa8b2b6626cca5a548d62681721d76d",
+        "bytes": 6844,
+        "sha256": "7c01c45dae854ead0aebc9738e0399a8fd8539772c30985cc5a47858312c373d"
+      },
+      "donorBlock": {
+        "gitBlob": "224df48389d840b0bc47694010880321396653f5",
+        "bytes": 2112,
+        "sha256": "779ec10a84455f164548c66aebbf542d4231d174f701a43a334df3c89d8a39d1"
+      },
+      "currentBlock": {
+        "gitBlob": "c8ed89fe5d06a9b6b3e327617af463a43ac5c816",
+        "bytes": 2166,
+        "sha256": "dcf8d20a87fb9786f300792571f6bb322fde62786268e2789d2510df0d5979e0"
+      },
+      "rules": [
+        {
+          "label": "retain original journal explicit noninheritability setter after registration",
+          "before": "            record[0] = os.open(name,flags,dir_fd=parent)\n            return record[0]\n",
+          "after": "            record[0] = os.open(name,flags,dir_fd=parent)\n            os.set_inheritable(record[0],False)\n            return record[0]\n",
+          "count": 1
+        },
+        {
+          "label": "journal diagnostic context only",
+          "before": "GNU source entry: descriptor cleanup failed; ",
+          "after": "journal68 source entry: descriptor cleanup failed; ",
+          "count": 1
+        }
+      ],
+      "wholeForwardAndReverseExact": true
+    },
+    "bootstrap": {
+      "source": {
+        "gitBlob": "fb9e701ee532a7397390c93a3c3c3b7543b04324",
+        "bytes": 3707,
+        "sha256": "4f33f304fc184f616a871c70d1a7c979b22a014e2fe47589ca9e805188fd9e95"
+      },
+      "donorBlock": {
+        "gitBlob": "1f9c3633cdece95fe6fbcbabb046ab70b4f36bfc",
+        "bytes": 2248,
+        "sha256": "929e47506d3dd2cf6f5c40ac9d0db26a8c2a330bec7668adfcc96b4aa1fbe6c0"
+      },
+      "currentBlock": {
+        "gitBlob": "ff3294d16614e2a07f8182b5d32960b5e005146c",
+        "bytes": 2262,
+        "sha256": "ffe830259e4cacff3564cd51011d1bb43a2223f573c8b66f21c37985fc9b874d"
+      },
+      "rules": [
+        {
+          "label": "journal boundary-bootstrap diagnostic context only",
+          "before": "GNU supervisor loader: ",
+          "after": "journal68 boundary bootstrap: ",
+          "count": 2
+        }
+      ],
+      "wholeForwardAndReverseExact": true
+    },
+    "parentPattern": {
+      "source": {
+        "gitBlob": "654f096aa6bff2e0f2b4ab3fb9ba4fe5b3e8d89c",
+        "bytes": 3692,
+        "sha256": "7a44ced5a4296d6800e06f7f26079635e89949657a8d7824a8d5f47f32c4cf4a"
+      },
+      "claim": "Behavior/context donor only, not byte identity. The parent keeps its general open signature and global owner, existing set_inheritable, recoverable original absent() observation, and finite64-record registry."
+    }
+  },
+  "parentDefinitions": {
+    "oldCount": 50,
+    "currentCount": 51,
+    "unchanged": [
+      {
+        "name": "need",
+        "gitBlob": "ab4c883ab101c65be7a3c5b73b5c0643db868f57",
+        "bytes": 80,
+        "sha256": "ae151b9b3d1df6ca8a5b3e41cd28a3b36c826318e998307be07e9c4c0ff2edd2",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "now",
+        "gitBlob": "9a212fd78d0170158cc451fcc20f5d34f4351bfb",
+        "bytes": 127,
+        "sha256": "92100260b357d97996ab4cce9cf2c7e626b02a0f715daa4f2f60a449f0313c7c",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "interrupted",
+        "gitBlob": "b03932c205c8242be276c88246f5cac56a03788c",
+        "bytes": 108,
+        "sha256": "eae5fb95bbfb9d0121511f35686ec91ed54a5c9d23001bab6a45d758339adeda",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "identity",
+        "gitBlob": "1d181b9168e6b6da6f5b025a00857b3de8e3c4f3",
+        "bytes": 176,
+        "sha256": "3cdd388cb3ac1807e89898d4118f1e833ccc4851786bf9d6672925de2a4845f9",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "canonical",
+        "gitBlob": "c2331e4d55948907cebaad662c1229817e0b3608",
+        "bytes": 103,
+        "sha256": "9dc36dee929f1dd70ee5e52db3fc93392a966e58ad44823b3acca6a4ff58ef4f",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "unique",
+        "gitBlob": "5c3bd15519fbc0474ba78ed1005a2899fa53c021",
+        "bytes": 146,
+        "sha256": "f37ec9d637e8379f16cf7deaeeaeb4979ae9367bd5e0913c505968c7e1a4ae48",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "parse",
+        "gitBlob": "271fa22194827ac39654907cbb9de393c1978ec6",
+        "bytes": 181,
+        "sha256": "a3aa4fa77fb80e9d6d41b622c03e498a7895041e88c6168eb4e156948d8a22b8",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "metadata",
+        "gitBlob": "2eb9958961eec8e4885847d4d51af4a9239aba35",
+        "bytes": 136,
+        "sha256": "8defee1d2a8fdcc08962a8aa703d7007e27be9b2609bfbe3037b7f256942639a",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "absent",
+        "gitBlob": "eb3d377de39d34b437d5f06fbced61170b104dd4",
+        "bytes": 117,
+        "sha256": "8ede5f381f41c2c94c02dc589b474df80bd33dcfdd6d2f087c2858cf29292512",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "read_whole",
+        "gitBlob": "5669c5e862fe09e8c6d89d86c5f512aca5ab511a",
+        "bytes": 1324,
+        "sha256": "5937bee383c9644109216880278b39ffc3069e78a82d898d30871e6a4ec79375",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "control",
+        "gitBlob": "9f27be4f4f5ceac9a69aa0ae45f449813966abfe",
+        "bytes": 207,
+        "sha256": "376337176f54a699fb650cd894db05c1cf03ed3ffac7d93a588a6310b1e33dba",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "pin3",
+        "gitBlob": "54cd07f3d5a2a303c7132199e5a8922627cfa78f",
+        "bytes": 78,
+        "sha256": "f71a2d9021ae93be79bb61f9c7db26bdb19f93401c06b2d631af0fe07a6d42a4",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "owner5",
+        "gitBlob": "1dafd736823eae792b5bd8c4b89793c08cfe0e93",
+        "bytes": 48,
+        "sha256": "c2dd728ef094589400016636a80f41e1e8ccea65a790fac617688aee8d9e98ab",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "current_parent",
+        "gitBlob": "c6b4c8f0bb968815410ac3d9e99e7d6b6da0be62",
+        "bytes": 65,
+        "sha256": "b258636fab6b771e070e9f9362faa2dbca01bff5a5ffb3672720d6348d604cdd",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "memory_available",
+        "gitBlob": "500d3e51c570149af66e6197442c71e8307a16e5",
+        "bytes": 340,
+        "sha256": "86d70c9515ce10dedab1295ddc12e26575263cfa0072f946daad894c2f8c68bb",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "rss",
+        "gitBlob": "f619acc3e4eac0ee42339afb4174ba05d8191cbb",
+        "bytes": 183,
+        "sha256": "d37e574d17635b95afc4a245f65a1196418c51018b3a4ac3eaece14d23104622",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "group_rss",
+        "gitBlob": "c55c8dee84b3fc5f3ce86d38b9bd6e991e2789c7",
+        "bytes": 1472,
+        "sha256": "631299be1e1ec89675f24c1e7f4fd7fe7071aae738c04d49f124ae193c690012",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "census",
+        "gitBlob": "a13c0ca6414055e7944a37c30ef89cde3b33d5ec",
+        "bytes": 3191,
+        "sha256": "446f6c398e48378d2d2d69a0ffe1b12c0154ba751823eebec0143b7280670925",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "physical_charge",
+        "gitBlob": "8b0d16862e0d546ab75252336304c4094174fac2",
+        "bytes": 482,
+        "sha256": "51aae4fe582c02bbd69564cab1d46cacb1fc389c8119f2e9452323522d6ec316",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "resources",
+        "gitBlob": "fbf6d9e70d5defe1c5d181c1403719f7cd30180c",
+        "bytes": 3026,
+        "sha256": "17f03804a2a102f6edb9ee4c41846b2a9e8123884a8616bebceff2a6cda827a3",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "checkpoint",
+        "gitBlob": "a1464844961f6def40a2fcd2044282b15c7f337c",
+        "bytes": 253,
+        "sha256": "93a7ed69e21898706fe7712068df718d1158cf2e6210c4ceb485350e7cd28e4e",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "observe",
+        "gitBlob": "504c9b08e90e27c313d92cf6ee287a0b31922cab",
+        "bytes": 158,
+        "sha256": "b8b38bcbe5a25a30bd0615fddce101d282da4327204007d0ef54443f61a3dd0d",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "mkdir_owned",
+        "gitBlob": "eb6124b222d4905716034bdeb4d45dd9162dbc22",
+        "bytes": 1639,
+        "sha256": "d868fdc55c9ba6a9f085459211642c193d20eb98fef680dac7c5faa488f7238b",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "save",
+        "gitBlob": "f939fdbfe4bbde4aba578e4075c32689461a0cd9",
+        "bytes": 74,
+        "sha256": "8479352c841b5c0299773d86108558c955be1354d6108478a9fa2bb09a80daed",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "digest",
+        "gitBlob": "fad92dd01d15cf3bcff09ba9da5ecf8463f1567d",
+        "bytes": 67,
+        "sha256": "ac3deeb2b55d629d0c6f9f1a5998a407669125b3d433e9ef76789daff7e43c9e",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "load_control",
+        "gitBlob": "8f5c4a3de7e7a639d5dc533509769dae3bf58560",
+        "bytes": 222,
+        "sha256": "98744f46d3aa3e0c4dc811ca4b8e8a7cdce21af72b618c78bb2a6cca57879ea1",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "audit_controls",
+        "gitBlob": "81c8aaf1e0c8bb7f91475421c88c1564e5ea4fd8",
+        "bytes": 948,
+        "sha256": "0c94a233300ccaba18084e0147a181b7e453a6f739508d2737a68eae48c72578",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "model_admission",
+        "gitBlob": "7dee5a31e723459a207cc8f747f369f0f308af38",
+        "bytes": 4124,
+        "sha256": "4aff585d276a0c1f9e208cc0222200cacefc193002c82e7efc02c637b0ddd902",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "source_roots",
+        "gitBlob": "fd2e0f188a1f2f63f643d9c33adee08c6e5e695f",
+        "bytes": 951,
+        "sha256": "1a7553ac621417d01bdd021b01184a6d586032b916158ef221397d19dba085b0",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "exact_prep_members",
+        "gitBlob": "8f16c523507d376d65bc54277917968e701cec75",
+        "bytes": 1133,
+        "sha256": "a9ea7e8fbb1e77d67c10cf812ac2431b82448707ef561ee20c72ce58db6afffc",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "overlay_xattrs",
+        "gitBlob": "bee625441f7f2c7a30fe4638e48bcf48c20b5f3d",
+        "bytes": 841,
+        "sha256": "2b960e6a3ce5ccd781f2d4ed7f022c5db75ba4bf798cab84691804b947078cc3",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "artifact_member",
+        "gitBlob": "1ed5b5043c42c854cacb21e13226e778c1b2756e",
+        "bytes": 1402,
+        "sha256": "1ead2c3ac3a4cc709c764fa266461eba1127589b73423ed5fcfd9e261f31bf5e",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "cache_artifact",
+        "gitBlob": "c252eb3ec9e13412b71c09df3955baab50c8de5c",
+        "bytes": 3010,
+        "sha256": "20809df615e503c687b8f318f18f9ca05d457a5b867e40e1aeb9c95cdc2cb2ca",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "observed_artifact",
+        "gitBlob": "b020b118784437d84433b304c97b3fb0c52d4434",
+        "bytes": 1300,
+        "sha256": "e631485fa0a3654ed6b4edd90b9dd3503b3b79500dca478da63f03d41fbd0f4c",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "generated_read",
+        "gitBlob": "2b1af85be1f2d5f73b66056d886f8e7e91e253c8",
+        "bytes": 411,
+        "sha256": "7b2905b9c2f6c165ba581e9e558dff23d3738e7778df801a06d2c15772fbe3f7",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "keep_generated",
+        "gitBlob": "6154ed035baf15ec754a1bf44558eed18b363b27",
+        "bytes": 410,
+        "sha256": "0846343101fdab46698fb49db1207120071b91070ed25b740838f9b33aec4a43",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "final_artifact_audit",
+        "gitBlob": "cb712b1d255b1250542d7d065938741ce95f09b9",
+        "bytes": 490,
+        "sha256": "1a1726d82af646ba421da97e6492ce8c36034c72b329b71a0794ac44fc2faa50",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "parent_mount_check",
+        "gitBlob": "b3bff703b5807ea4aca50c2f2d4bb1c71cfcf448",
+        "bytes": 494,
+        "sha256": "97200d46bd683842240c10c42ceec915d716a63e9968562f518960e28d9764e4",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "boundary_qualification",
+        "gitBlob": "ee2b8c6ff32b900cf35267e264db5e76b1b9772d",
+        "bytes": 10034,
+        "sha256": "544cf39d4c5b5d02a80a7cdd4ef7d7361840ee4b9c7fee86de45ced143fe6b7d",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "test_entry_qualification",
+        "gitBlob": "69d38872b75e6a5339ce917a64d4f00e200998f7",
+        "bytes": 4229,
+        "sha256": "016389a84a06974fcc70a0754226d6b537939c7b8832c5520fafeb3f5641a653",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "executed_control_audit",
+        "gitBlob": "a694960157f715a35b3f99b3427815331e58b6a0",
+        "bytes": 421,
+        "sha256": "532ff4a95781605ba81ecdb48e3fe2019f951cb74c9eafd26730efb8e2089539",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "retained_audit",
+        "gitBlob": "9d960c33908ac207f2afd7fd1380a0235f544857",
+        "bytes": 483,
+        "sha256": "ebc7c7db6fe8ecfe8f20398cf6ba601d84c41c9e58d8177f0ff4fe12f5155e5f",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "paired_after",
+        "gitBlob": "c4b0aac5cdbfae79cda6ec0552459f755457f631",
+        "bytes": 540,
+        "sha256": "66f2609a9453ffb20238a48fa1827aa0b58b029306e57474104431942ae25fba",
+        "wholeBeforeAfterExact": true
+      },
+      {
+        "name": "failure_retention",
+        "gitBlob": "6b76e14170d1fa6ab5e441fedffb73521be7835e",
+        "bytes": 2564,
+        "sha256": "a21a9223218e1afa5582a3f3be97b3fef6c342237da052cf20f413024411dfd5",
+        "wholeBeforeAfterExact": true
+      }
+    ],
+    "changed": [
+      {
+        "name": "owned_open",
+        "before": {
+          "gitBlob": "7a8b6868e06c3d9e80af67fded387f838a7477a8",
+          "bytes": 315,
+          "sha256": "f85da4b0752c8065c4088ab3b1d6b6639a49d5371bab95056a65ab9eeef19130"
+        },
+        "after": {
+          "gitBlob": "0dcac2f084efa41670c1a5e630a888a8b30c4918",
+          "bytes": 1145,
+          "sha256": "f865e1680794a576ae05aa79278d36ee7b7e6be5f57f7fa82c573dc5ffbbf4a7"
+        }
+      },
+      {
+        "name": "owned_close",
+        "before": {
+          "gitBlob": "6920194fe9c6106ed52ca794f1a4b2c218fda546",
+          "bytes": 316,
+          "sha256": "cf67e84ea09f0a93f2dbf1e573665e2b8bd005761d942a4e8c46a5e953ee585a"
+        },
+        "after": {
+          "gitBlob": "7d731a8542f3486c0095c3efe496d67bca9ef50f",
+          "bytes": 1090,
+          "sha256": "ab2d135253e6e2ff9388b89bc70aef7c2541ae1c35e2f1b0f654d49793180b7c"
+        }
+      },
+      {
+        "name": "physical",
+        "before": {
+          "gitBlob": "955ab9d2b889c1635df999a5661f6fc4c815c762",
+          "bytes": 696,
+          "sha256": "3eebfb670f97cfae1c096885123017bd87590e97be4fdd0eaa38390cc7d303fa"
+        },
+        "after": {
+          "gitBlob": "3ff313589c01bcde87d5c5a41301b1ec71a6304e",
+          "bytes": 1323,
+          "sha256": "8753f7638e6b2507d12b49d4653ea2a6448d6eedacb60df7fc075e2664e8d710"
+        }
+      },
+      {
+        "name": "write_new",
+        "before": {
+          "gitBlob": "62dc2fffb05421befb679c3a24159d7513f0fa6b",
+          "bytes": 2698,
+          "sha256": "e4178462c30c65ddd214c2e8c3d03d828999e1a5ccb6fa14b1dea58dd9514d4b"
+        },
+        "after": {
+          "gitBlob": "ed2ccdfa4d24050dbc0b1ec95fe222267752696a",
+          "bytes": 2663,
+          "sha256": "fd1f17ce178a96aed2e9a0814c5639a84099c6375a2b96ee1855b165de77acd5"
+        }
+      },
+      {
+        "name": "final_retention",
+        "before": {
+          "gitBlob": "adaa64815c5398a56e61d600e3854539503388fe",
+          "bytes": 3795,
+          "sha256": "97918f92095546e868004c0685936f435aa5582dbc51e73e453c27928a95eeea"
+        },
+        "after": {
+          "gitBlob": "1c0585ffbccc92d3f3dff8052f02cf84980ee7ec",
+          "bytes": 3949,
+          "sha256": "8cfc51fe509ddc8285101f570267cb7d7cf3ce063cab878eb681ac2d7b55cc27"
+        }
+      },
+      {
+        "name": "main",
+        "before": {
+          "gitBlob": "a4fb8a0f56c7102a6addde4726a746a3489471ad",
+          "bytes": 10128,
+          "sha256": "e4c346c7be57106970e42344a3a11625692100b70a5356b93ecb2fe7e5cb101b"
+        },
+        "after": {
+          "gitBlob": "61c1540f7140f50547f3cee42fd73409293e27d1",
+          "bytes": 10231,
+          "sha256": "a7ef5191afb1e546b192d775229586bd490961b896c8669cf1f69fc26681593d"
+        }
+      }
+    ],
+    "added": [
+      {
+        "name": "owned_cleanup",
+        "gitBlob": "67acd6cd34134951e19cf525bcdbb408ea4cab5c",
+        "bytes": 729,
+        "sha256": "9854ee9a416dffe6d8f7c91991911eba59ab0fa0fde02442fdd0d15515918b1a"
+      }
+    ]
+  },
+  "entryUnchangedDefinitions": [
+    {
+      "name": "require",
+      "gitBlob": "e0716b924b22b441f31c1b376fc5e92a4ff8676d",
+      "bytes": 100,
+      "sha256": "582f138eee62eee73ef947f9a38265675da6fc2b6d56d70c8afa6c99332a94f1",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "tick",
+      "gitBlob": "b0c40b5f34a397b02ff5b1401ba8364ddb8b26ab",
+      "bytes": 95,
+      "sha256": "69acc80aaadf82e1ee6273a16412aa6947a08366f45567355a317a481e60e90e",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "expired",
+      "gitBlob": "30b525a8cca9ae1adba5842d7bcd01aa17897823",
+      "bytes": 97,
+      "sha256": "20f8bf7eb31c634db83fcb61ae68396d2ea8f76921b31bb59b60c2b5fc2f1f01",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "full11",
+      "gitBlob": "daae9b4480a8f680e895f77f913e5aef3a5e2063",
+      "bytes": 162,
+      "sha256": "0fa37945ac55a9c4a284a75aac6b7193e7a782b6835656b6f0b26577d25069ce",
+      "wholeBeforeAfterExact": true
+    }
+  ],
+  "bootstrapUnchangedIdent": {
+    "name": "ident",
+    "gitBlob": "ceb78c83c85b8ac1e67777b60c0450d9caf9646b",
+    "bytes": 145,
+    "sha256": "00b849ac5eec3e214fc24f6d6cbfcaba18470a80d23b49c049a8d953ce4536e6",
+    "wholeBeforeAfterExact": true
+  },
+  "unchangedData": {
+    "SDK827PathsAndSchema": true,
+    "model2056And363And36": true,
+    "oldGNU5PrerequisitePins": true,
+    "selected8Parents60Children": true,
+    "allResourceNumbersAndOriginalDeadlines": true,
+    "sourcePathAndFlagGuards": true
+  },
+  "activity": {
+    "sourceOnly": true,
+    "hostCalls": 0,
+    "PythonParse": 0,
+    "tests": 0,
+    "GNURuns": 0
+  }
+}
