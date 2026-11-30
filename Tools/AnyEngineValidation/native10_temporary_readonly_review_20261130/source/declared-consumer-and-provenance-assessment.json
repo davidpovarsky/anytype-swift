@@ -1,0 +1,436 @@
+{
+  "schema": "pinkha-native10-temporary-declared-consumer-and-provenance-assessment-v1",
+  "status": "SOURCE_SCOPED_NO_DISPOSAL_OR_CURRENT_BORROWER_GRANT",
+  "target": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/temporary",
+  "preserveRootAndBothCaches": true,
+  "checkedBodies": [
+    {
+      "role": "originalController",
+      "gitBlob": "1db9ee187432d8be3a52b0abe3736dd864af44c1",
+      "bytes": 192570,
+      "sha256": "a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 1
+    },
+    {
+      "role": "native11Copy",
+      "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+      "bytes": 80106,
+      "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 1
+    },
+    {
+      "role": "native11Source",
+      "gitBlob": "e08629dae72da48b189d1572708ee03227af1587",
+      "bytes": 199348,
+      "sha256": "4744b8f607794b414a10b6f77475fc8ac7b9dddd07ba197a5cc8cf9689c5bad2",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 1
+    },
+    {
+      "role": "native11Parent",
+      "gitBlob": "c0f95fb6197171b99693328ba8b4b1f9569b6fcc",
+      "bytes": 57213,
+      "sha256": "f326f50f4b561b863d3345d2e1f7b23e47bdd6011278ef7671d38c518c2e86fe",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 0
+    },
+    {
+      "role": "native11Wrapper",
+      "gitBlob": "1678416fd77a0747f53eb1b6062658e46b9057c8",
+      "bytes": 55853,
+      "sha256": "aa6f6ba7990aa09f72db0f26ac8cb623db49bcd7114ab5b39dc1434b517e9309",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 0
+    },
+    {
+      "role": "native11Unit",
+      "gitBlob": "0be8eba7f79e4334e553612183284cc624ae164c",
+      "bytes": 25077,
+      "sha256": "a76c626feb344f762c69f869125974839a08412b3c9283e82c2d6e57e62e3293",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 0
+    },
+    {
+      "role": "native11Qualifier",
+      "gitBlob": "ee544dd90d23d1c40f4d38ca4ecd55d7fa0004f8",
+      "bytes": 127122,
+      "sha256": "644624d301cb6ccc1eebf96b402d563ffdfe9298b7e2ad5dad26b1c207574d08",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 1
+    },
+    {
+      "role": "swift23Source",
+      "gitBlob": "253bbb53b3f9207097919d8d15dc326f906a44f0",
+      "bytes": 133081,
+      "sha256": "a1391ece2d1dbecbdc09f98a9dd4517a15edb074a3150aff6f1cfce5f12644d9",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 1
+    },
+    {
+      "role": "swift23Qualifier",
+      "gitBlob": "3205f6b7122156cb81b280ecac18104e1c4e9629",
+      "bytes": 22655,
+      "sha256": "d14c89a0ab4a5822b2718787a184947244a117fa26d9af901a3e354ff7e8d660",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 0
+    },
+    {
+      "role": "currentRelease",
+      "gitBlob": "0bf7b2b14ee4a2816a08d79848511602793a328f",
+      "bytes": 29068,
+      "sha256": "c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 1
+    },
+    {
+      "role": "currentAggregate",
+      "gitBlob": "13f37cf2e2ac07836f83b76b5a063e5c6a342b7d",
+      "bytes": 110213,
+      "sha256": "3695f97694a697a62f33db1cd5a47778e06f29310e7304eb7c41aa0a9b89df96",
+      "completeBytesWholeGitJoined": true,
+      "fullTemporaryLiteralCount": 0,
+      "oldBuildLiteralCount": 0
+    }
+  ],
+  "exactBindings": [
+    {
+      "role": "originalController",
+      "literals": [
+        "root.mkdir(mode=0o700, exist_ok=False)",
+        "build.mkdir(mode=0o700, exist_ok=False)",
+        "for folder in [build/'binaries', build/'temporary', root/'private', root/'private/namespaces']:",
+        "GOTMPDIR=str(build/'temporary'), TMPDIR=str(build/'temporary')"
+      ],
+      "meaning": "Original exclusive Native10 BUILD and fresh temporary; TMPDIR/GOTMPDIR routed there. Historical compiler control only; no new execution or disposal authorization.",
+      "joins": [
+        {
+          "literal": "root.mkdir(mode=0o700, exist_ok=False)",
+          "count": 1,
+          "firstOffset": 56282
+        },
+        {
+          "literal": "build.mkdir(mode=0o700, exist_ok=False)",
+          "count": 1,
+          "firstOffset": 56821
+        },
+        {
+          "literal": "for folder in [build/'binaries', build/'temporary', root/'private', root/'private/namespaces']:",
+          "count": 1,
+          "firstOffset": 56951
+        },
+        {
+          "literal": "GOTMPDIR=str(build/'temporary'), TMPDIR=str(build/'temporary')",
+          "count": 2,
+          "firstOffset": 117121
+        }
+      ]
+    },
+    {
+      "role": "native11Copy",
+      "literals": [
+        "SOURCE = BUILD/'cache-upper'",
+        "EXPECTED_ENTRIES, EXPECTED_FILES, EXPECTED_DIRECTORIES = 4749, 4492, 257",
+        "root = SOURCE if source_tree else COPY",
+        "owner(os.fstat(fd)) == wanted == owner(current)",
+        "require(digest(raw) == SOURCE_CENSUS"
+      ],
+      "meaning": "Only cache-upper is the old build-tree source. Its root/member full11/names/xattrs remain pinned; ancestor anchoring compares first5. No temporary path supplied to source/copy walkers.",
+      "joins": [
+        {
+          "literal": "SOURCE = BUILD/'cache-upper'",
+          "count": 1,
+          "firstOffset": 1197
+        },
+        {
+          "literal": "EXPECTED_ENTRIES, EXPECTED_FILES, EXPECTED_DIRECTORIES = 4749, 4492, 257",
+          "count": 1,
+          "firstOffset": 2067
+        },
+        {
+          "literal": "root = SOURCE if source_tree else COPY",
+          "count": 1,
+          "firstOffset": 20333
+        },
+        {
+          "literal": "owner(os.fstat(fd)) == wanted == owner(current)",
+          "count": 1,
+          "firstOffset": 10312
+        },
+        {
+          "literal": "require(digest(raw) == SOURCE_CENSUS",
+          "count": 1,
+          "firstOffset": 19981
+        }
+      ]
+    },
+    {
+      "role": "native11Source",
+      "literals": [
+        "require(args.root == PARENT/'runtime-attempt11'",
+        "build = Path('/mnt/development/projects/caches')/('pinkha-e-final-engine-'+root.name+'-20261127')",
+        "GOTMPDIR=str(build/'temporary'), TMPDIR=str(build/'temporary')",
+        "copy_summary['sourceRoot'] == '/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper'"
+      ],
+      "meaning": "New Native11 build/temporary; explicitly old cache-upper and preserved original failed receipts only.",
+      "joins": [
+        {
+          "literal": "require(args.root == PARENT/'runtime-attempt11'",
+          "count": 1,
+          "firstOffset": 40202
+        },
+        {
+          "literal": "build = Path('/mnt/development/projects/caches')/('pinkha-e-final-engine-'+root.name+'-20261127')",
+          "count": 1,
+          "firstOffset": 41802
+        },
+        {
+          "literal": "GOTMPDIR=str(build/'temporary'), TMPDIR=str(build/'temporary')",
+          "count": 2,
+          "firstOffset": 121086
+        },
+        {
+          "literal": "copy_summary['sourceRoot'] == '/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper'",
+          "count": 1,
+          "firstOffset": 157935
+        }
+      ]
+    },
+    {
+      "role": "native11Parent",
+      "literals": [
+        "BUILD = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')",
+        "BUILD/'temporary', BUILD/'binaries'"
+      ],
+      "meaning": "Parent uses current attempt11 fixed owned roots; complete source has no old temporary literal.",
+      "joins": [
+        {
+          "literal": "BUILD = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')",
+          "count": 1,
+          "firstOffset": 618
+        },
+        {
+          "literal": "BUILD/'temporary', BUILD/'binaries'",
+          "count": 1,
+          "firstOffset": 34408
+        }
+      ]
+    },
+    {
+      "role": "native11Wrapper",
+      "literals": [
+        "BUILD = \"/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127\"",
+        "TEMP = BUILD + \"/temporary\"",
+        "\"GOTMPDIR\": TEMP, \"TMPDIR\": TEMP"
+      ],
+      "meaning": "Wrapper environment and owned root set bind new attempt11. Historical top docstring still says attempt10; body uses exact attempt11 and is not relabeled.",
+      "joins": [
+        {
+          "literal": "BUILD = \"/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127\"",
+          "count": 1,
+          "firstOffset": 628
+        },
+        {
+          "literal": "TEMP = BUILD + \"/temporary\"",
+          "count": 1,
+          "firstOffset": 1611
+        },
+        {
+          "literal": "\"GOTMPDIR\": TEMP, \"TMPDIR\": TEMP",
+          "count": 1,
+          "firstOffset": 25658
+        }
+      ]
+    },
+    {
+      "role": "native11Unit",
+      "literals": [
+        "CACHE_BUILD = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')",
+        "require(build == CACHE_BUILD and receipt_root == CACHE_ROOT/'private/unit-executions'"
+      ],
+      "meaning": "Environment-derived build is joined to fixed current CACHE_BUILD before any temporary executable admission.",
+      "joins": [
+        {
+          "literal": "CACHE_BUILD = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')",
+          "count": 1,
+          "firstOffset": 2118
+        },
+        {
+          "literal": "require(build == CACHE_BUILD and receipt_root == CACHE_ROOT/'private/unit-executions'",
+          "count": 1,
+          "firstOffset": 21047
+        }
+      ]
+    },
+    {
+      "role": "native11Qualifier",
+      "literals": [
+        "BUILD = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')",
+        "_FAILED_SOURCE = _FAILED_BUILD/'cache-upper'",
+        "'original bounded Go-owned temporary executable proof; no file reread'"
+      ],
+      "meaning": "Old Native10 scope is protected cache-upper/census and failure controls. Recorded temporary executable proof is current attempt11 and not reread as an old file.",
+      "joins": [
+        {
+          "literal": "BUILD = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')",
+          "count": 1,
+          "firstOffset": 904
+        },
+        {
+          "literal": "_FAILED_SOURCE = _FAILED_BUILD/'cache-upper'",
+          "count": 1,
+          "firstOffset": 53643
+        },
+        {
+          "literal": "'original bounded Go-owned temporary executable proof; no file reread'",
+          "count": 1,
+          "firstOffset": 105354
+        }
+      ]
+    },
+    {
+      "role": "swift23Source",
+      "literals": [
+        "require(args.root == PARENT/'swift-attempt4'",
+        "build = Path('/mnt/development/projects/caches')/('pinkha-e-final-engine-'+root.name+'-20261127')",
+        "TMPDIR=str(build/'temporary')",
+        "native_build = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')"
+      ],
+      "meaning": "Swift creates its new swift-attempt4 temporary and validates current Native11 evidence; no old temporary route.",
+      "joins": [
+        {
+          "literal": "require(args.root == PARENT/'swift-attempt4'",
+          "count": 1,
+          "firstOffset": 15909
+        },
+        {
+          "literal": "build = Path('/mnt/development/projects/caches')/('pinkha-e-final-engine-'+root.name+'-20261127')",
+          "count": 1,
+          "firstOffset": 17213
+        },
+        {
+          "literal": "TMPDIR=str(build/'temporary')",
+          "count": 1,
+          "firstOffset": 125172
+        },
+        {
+          "literal": "native_build = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')",
+          "count": 1,
+          "firstOffset": 97151
+        }
+      ]
+    }
+  ],
+  "sourceScopeLimits": [
+    "This is a bounded declaration/callsite examination of the named whole pinned sources, not a global repository dependency scan.",
+    "Literal absence alone is not the argument for Native11/Swift roots; the exact root and helper-binding callsites above were read.",
+    "Original Native10 source and its original records can contain temporary paths as history; preserving those raw controls is required and does not mean an old temporary payload is read.",
+    "Current physical process/mount/FD references remain unobserved until Root executes and qualifies the independent observer.",
+    "No complete historical temporary member table or duplicate-content proof was found in the retained largest12 inventory. No historic size pair is content equality."
+  ],
+  "native11AncestorImpact": {
+    "cacheSourceRoot": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper",
+    "originalCacheCensusEntries": 4749,
+    "originalCacheCensusBytes": 1425074,
+    "originalCacheCensusSHA256": "cca349f6349dafa6be46b23eb0d66262976ece94177ae0aeb3ae9119954c6e2a",
+    "ancestorBinding": "First5 physical owner identity from b3d.directory/anchors; all cache root/member full11/names/xattrs unchanged.",
+    "proposal": "If Root later releases only descendants of the preserved temporary root, BUILD direct child membership remains unchanged. Cache-upper/shared cache never become mutation targets. Exact before/after current metadata remains necessary; no timestamp restore/waiver is proposed.",
+    "temporaryRootMetadataWouldChange": true,
+    "originalEvidenceMustNotBeRewritten": true
+  },
+  "journalAttributedHeldSourceAssessment": {
+    "reviewer": "C /root/migration",
+    "EWholeFetchClaim": false,
+    "parent": "2a479eae48d48d1ac881722f7777b075c9a3ed6e",
+    "boundary": "3a646825a6687a17b7f7af60dcfbedfbebd03633",
+    "capturePacket": "6665c7fce614671d727cdb73f9b5372387a89740",
+    "incompleteAdapter": "d9144c2e5c4861a410e3c6b497a4ccbd34efca8f",
+    "result": "C whole-held source has no Native10 temporary dependency. Exact three existing generated-ram plain-copy lowers; new Journal temp is under its owned /dev/shm root.",
+    "noActualBorrowerOrRetirementClaim": true
+  },
+  "historicalFallbackCandidatesOnly": {
+    "authority": {
+      "gitBlob": "0972d49fbcd863040866bc52fddb80ca937ef594",
+      "bytes": 11443,
+      "sha256": "eebbac79c0e80e7ad933eeebaf93827da1bb08e127c9e62c7b5ca7e8084b3012"
+    },
+    "pairs": [
+      {
+        "temporary": "temporary/go-build3853087846/b624/_pkg_.a",
+        "cache": "cache-upper/48/48a2b84301ba793c797d00b3a4cb37152b586ae668012d6d41a6995d28776e41-d",
+        "historicalLogicalBytes": 118868820,
+        "historicalChargedBytes": 118874112,
+        "historicalLinks": 1,
+        "currentSizeOrIdentityClaim": false,
+        "byteEqualityProven": false
+      },
+      {
+        "temporary": "temporary/go-build3853087846/b360/_pkg_.a",
+        "cache": "cache-upper/f7/f7236fc54f4e53791fa4eab5aef63f784d5348155435ce19247a03b4c057e629-d",
+        "historicalLogicalBytes": 18730958,
+        "historicalChargedBytes": 18735104,
+        "historicalLinks": 1,
+        "currentSizeOrIdentityClaim": false,
+        "byteEqualityProven": false
+      },
+      {
+        "temporary": "temporary/go-build3853087846/b625/_pkg_.a",
+        "cache": "cache-upper/65/65afbb078840e4da6af457612269855d23256ffb6f4736c5ac390068f47ca67e-d",
+        "historicalLogicalBytes": 13070896,
+        "historicalChargedBytes": 13078528,
+        "historicalLinks": 1,
+        "currentSizeOrIdentityClaim": false,
+        "byteEqualityProven": false
+      },
+      {
+        "temporary": "temporary/go-build3853087846/b348/_pkg_.a",
+        "cache": "cache-upper/b1/b1462723813f7d6341a8172ca73970b5048d5473446cd5d7f82e954d3f62aef3-d",
+        "historicalLogicalBytes": 12309054,
+        "historicalChargedBytes": 12316672,
+        "historicalLinks": 1,
+        "currentSizeOrIdentityClaim": false,
+        "byteEqualityProven": false
+      },
+      {
+        "temporary": "temporary/go-build3853087846/b388/_pkg_.a",
+        "cache": "cache-upper/dc/dcb2b8b3ab3412b8ecc96c8de2490d8654c23684c5fd70dd900d467c62beb197-d",
+        "historicalLogicalBytes": 8533174,
+        "historicalChargedBytes": 8540160,
+        "historicalLinks": 1,
+        "currentSizeOrIdentityClaim": false,
+        "byteEqualityProven": false
+      }
+    ],
+    "logicalTotal": 171512902,
+    "chargedTotal": 171544576,
+    "possibleNextStep": "Only after current metadata and Root review: either establish bounded whole byte equality for a fixed selected pair set while preserving the protected lower, or preserve verified durable recovery before exact owned retirement. This note authorizes neither payload reads nor removal.",
+    "proofNeededForAllOtherMembers": "Current classification/recovery remains unresolved."
+  },
+  "readonlyObserver": {
+    "current": {
+      "gitBlob": "e446752427ef2a7502bf438520c5ce57446aa378",
+      "bytes": 35005,
+      "sha256": "86f920b482cb715a2f0207d6724fdb53b1010dea1f560af8a3b3c6c6ad296585"
+    },
+    "contract": {
+      "gitBlob": "8dade3380503a1a399819ace26254d9648f1d985",
+      "bytes": 1350,
+      "sha256": "522e38acaf6fe879a9ff4d5c535bf0c373087526a8ae4f278995c8d7dd2fd603"
+    },
+    "notYetRun": true
+  },
+  "hostActions": 0,
+  "filesDeleted": 0,
+  "testsReplayed": 0
+}

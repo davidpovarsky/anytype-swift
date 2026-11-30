@@ -1,0 +1,201 @@
+{
+  "schema": "pinkha-native10-temporary-readonly-review-contract-v1",
+  "status": "SOURCE_ONLY_REQUIRES_ROOT_PEER_AND_ONE_ORIGINAL_OBSERVATION",
+  "source": {
+    "gitBlob": "3a3ce29e7c7f1696a97e4759b593948b3dfefaeb",
+    "bytes": 34832,
+    "sha256": "d7178999387618dd9d471f029398794d2fb47a7b735c475a5a20d094dbebf59a"
+  },
+  "scope": {
+    "target": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/temporary",
+    "preserveTargetRoot": true,
+    "protected": [
+      "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper",
+      "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127"
+    ],
+    "noDeletionOrArchiveOrCopy": true,
+    "noTargetPayloadRead": true,
+    "noChildCompilerGoOrTests": true
+  },
+  "invocation": {
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-c",
+      "<exact whole frozen source>"
+    ],
+    "singleArgumentVector": true,
+    "outerTimeoutSeconds": 40,
+    "innerAbsoluteSeconds": 30,
+    "expectedHost": "torah-social",
+    "expectedArchitecture": "aarch64",
+    "expectedUidGid": [
+      0,
+      0
+    ],
+    "callerAuthority": "Root only. The source itself requires isolated/unoptimized/no-bytecode. No self-transfer or parent bootstrap is added."
+  },
+  "newBoundedReadOnlyPolicy": {
+    "existingRuntimeFloorsChanged": false,
+    "CPU": [
+      20,
+      25
+    ],
+    "addressSpaceBytes": 268435456,
+    "fileSizeBytes": 0,
+    "coreBytes": 0,
+    "fileDescriptors": 32,
+    "allLimitsMinInherited": true,
+    "descriptorSlots": 32,
+    "scannerSlots": 1,
+    "temporaryEntries": 2048,
+    "depth": 16,
+    "perFileMetadataSizeMax": 268435456,
+    "temporaryChargedMetadataMax": 838860800,
+    "guardInvocations": 2000000,
+    "procRequestedBytes": 33554432,
+    "procReadCalls": 32768,
+    "perMapsBytes": 2097152,
+    "perMountInfoBytes": 1048576,
+    "perStatBytes": 8192,
+    "processes": 4096,
+    "threads": 8192,
+    "totalFDReferenceVisits": 131072,
+    "uniqueMountNamespaces": 256,
+    "borrowerMatches": 1024,
+    "processChurnRows": 1024,
+    "processErrors": 64,
+    "completeRawBytes": 2097152,
+    "gzipBytes": 131072,
+    "stdoutBytes": 196608
+  },
+  "metadata": {
+    "layout": [
+      "device",
+      "inode",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "blocks",
+      "atimeNS",
+      "mtimeNS",
+      "ctimeNS"
+    ],
+    "representation": "All11 values canonical decimal strings; original nanoseconds are never converted through V8 Number.",
+    "walks": "Two complete no-follow temporary-only trees, all per-entry before/open/named-after and final full11, complete per-directory names before/after. Regular leaf O_PATH opens, directory O_RDONLY|NOATIME, no target file payload.",
+    "expectedRootFirst5": {
+      "build": [
+        "2064",
+        "185098",
+        "17856",
+        "0",
+        "1002"
+      ],
+      "temporary": [
+        "2064",
+        "185100",
+        "17856",
+        "0",
+        "1002"
+      ],
+      "cacheUpper": [
+        "2064",
+        "185102",
+        "16832",
+        "0",
+        "0"
+      ],
+      "sharedT2": [
+        "2064",
+        "168240",
+        "16832",
+        "0",
+        "0"
+      ]
+    },
+    "owners": "Root uid; legitimate gid0 or1002 inside the private temporary tree. Existing modes/owners never changed. No symbolic or special nodes; no repeated inode/hardlink; single-link regular leaves.",
+    "ancestors": "Each path-open joins full11 before/open/name; later ancestor checks keep actual first5 and descriptor/name full11 equality. No unrelated ancestor time is promoted to an invariant. Exact protected root full11 checked before/after; no protected children or payload read."
+  },
+  "processObservation": {
+    "timing": "One bounded process-reference census between complete temporary walks; each thread fd directory is scanned twice while its iterator remains alive.",
+    "reads": "Only /proc stat/maps/mountinfo; no command lines, environments, memory, arbitrary fd payload, or process signals.",
+    "coverage": "All numeric processes and threads under the fixed bounded /proc enumeration. cwd/root/exe and fd references matched by current member device/inode and exact temporary path; mapped-file IDs checked; unique current mount namespaces checked for mounts rooted in the temporary filesystem subtree.",
+    "errors": "Unreadable or disappeared process rows and changed process/thread/fd membership prevent noBorrowersObserved; nothing is waived. Unknown errors fail the observation. Matched borrowers are retained as data.",
+    "temporalLimit": "This is a non-atomic observed census. No future borrower absence, scheduler lock, hidden namespace completeness, or retirement grant follows. Root requires a fresh bounded activity check and exact owner release for any later mutation.",
+    "historicalPID": "Original PGID2328932 is retained only as a numeric historical identifier; a present equal number is not claimed to be the old process."
+  },
+  "custody": {
+    "donor": {
+      "gitBlob": "3bd8d7b2b063df84b047571698546561a52f6496",
+      "bytes": 10861,
+      "sha256": "00b8a72f8727faf75d22adfad8649d112118aea52b79d4246de0b9c411cebb3a"
+    },
+    "exactDefinitions": [
+      "meta",
+      "acquire",
+      "release"
+    ],
+    "open": "Preallocate fixed slot before os.open under ALRM/TERM/INT mask; retain actual FD before restoring mask.",
+    "close": "Mark uncertainty before os.close, remove only after successful close/bookkeeping. Never retry an uncertain FD. Iterator has one analogous preallocated close-once slot.",
+    "cleanup": "Cleanup of at most32 FDs plus1 iterator runs under a finite brief signal mask without invoking an already-failed work guard. Absolute timer remains installed through body, cleanup, gzip output, flush and post-flush check; inherited hard caps and outer timeout remain.",
+    "failure": "All uncertainty/errors make the original exit nonzero; complete available failure metadata retained in bounded frame, never reported as reclaimed space."
+  },
+  "output": {
+    "schema": "pinkha-native10-temporary-readonly-review-frame-v1",
+    "body": "Deterministic gzip/base64 of whole original JSON with CRC/ISIZE supplied by standard gzip envelope. Original raw/gzip byte/SHA hashes retained.",
+    "status": "OBSERVED_COMPLETE_REVIEW_ONLY means the read-only observer completed. It is not disposal or native/GNU acceptance.",
+    "originalPayloadSchema": "pinkha-native10-temporary-readonly-review-v1",
+    "completeMembership": "First full map plus exact second map pin/totals and equality; complete process observations and protected roots. Partial failures remain explicit.",
+    "targetWrites": 0,
+    "targetPayloadBytes": 0
+  },
+  "recoveryDecision": {
+    "historicalBytes": 386769768,
+    "historicalOnly": true,
+    "originalFailureProtected": true,
+    "originalSourceAndCacheProvenanceProtected": true,
+    "nonuniqueOrDurableRecoveryNotProven": true,
+    "requiredAfterObservation": [
+      "Whole current member/type/owner snapshot qualification.",
+      "Explicit classification of disposable derived files or verified durable recovery of any unique retained bytes.",
+      "Source-scoped no-direct-use joins plus fresh bounded process/borrower/activity check under Root's held resource window.",
+      "Root exact-subtree owner release that preserves the temporary root, cache-upper, shared cache and all failure/provenance evidence.",
+      "If later removal is authorized, freeze a distinct exact-member mutation source with before/after evidence and a postcondition; this read-only source cannot remove anything."
+    ]
+  },
+  "scopeOfNative11Join": {
+    "source": {
+      "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+      "bytes": 80106,
+      "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461"
+    },
+    "exactTextJoins": [
+      "SOURCE = BUILD/'cache-upper'",
+      "wanted_owner = SOURCE_OWNER if source_tree else _copy_owner(root_owner)",
+      "root = SOURCE if source_tree else COPY",
+      "owner(os.fstat(fd)) == wanted == owner(current)",
+      "require(digest(raw) == SOURCE_CENSUS",
+      "EXPECTED_ENTRIES, EXPECTED_FILES, EXPECTED_DIRECTORIES = 4749, 4492, 257"
+    ],
+    "temporaryTokenOccurrences": 1,
+    "sourceCensus": {
+      "entries": 4749,
+      "files": 4492,
+      "directories": 257,
+      "rawBytes": 1425074,
+      "sha256": "cca349f6349dafa6be46b23eb0d66262976ece94177ae0aeb3ae9119954c6e2a"
+    },
+    "ancestorEquality": "directory/anchors use first5; source cache members/root retain full11/names/xattrs. Temporary root is outside the source census.",
+    "proposedScope": "Preserve temporary root itself; a later exact descendants-only disposal changes temporary full11 but not BUILD direct membership or either protected cache. No disposal is implemented by this source."
+  },
+  "sourceOnlyChecks": {
+    "pureV8Composition": true,
+    "pythonParse": false,
+    "pythonRun": false,
+    "hostCalls": 0,
+    "tests": 0
+  }
+}

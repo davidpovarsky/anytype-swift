@@ -1,0 +1,167 @@
+{
+  "schema": "pinkha-native10-temporary-readonly-observer-source-proof-v1",
+  "source": {
+    "gitBlob": "3a3ce29e7c7f1696a97e4759b593948b3dfefaeb",
+    "bytes": 34832,
+    "sha256": "d7178999387618dd9d471f029398794d2fb47a7b735c475a5a20d094dbebf59a"
+  },
+  "subjectState": "SOURCE_ONLY_UNPARSED_UNRUN",
+  "derivation": "New fixed read-only observer; no false whole-donor inverse claim.",
+  "donor": {
+    "gitBlob": "3bd8d7b2b063df84b047571698546561a52f6496",
+    "bytes": 10861,
+    "sha256": "00b8a72f8727faf75d22adfad8649d112118aea52b79d4246de0b9c411cebb3a",
+    "closedPeerGitBlob": "14ba645c22a06e0658e209798a965bdc51f0bd66"
+  },
+  "unchangedDefinitions": [
+    {
+      "name": "meta",
+      "bytes": 162,
+      "sha256": "47dd4d362e76431c1e1d140261ff6cfbeea1921efe3ee1d35e9b260bc419e7f3",
+      "donorOffset": 1334,
+      "sourceOffset": 2846,
+      "donorOccurrences": 1,
+      "sourceOccurrences": 1
+    },
+    {
+      "name": "acquire",
+      "bytes": 660,
+      "sha256": "0962f5250ffeee3c96870be25583af7c081d4d663ebb8e305da075cdf155a432",
+      "donorOffset": 1567,
+      "sourceOffset": 3009,
+      "donorOccurrences": 1,
+      "sourceOccurrences": 1
+    },
+    {
+      "name": "release",
+      "bytes": 784,
+      "sha256": "776c79e31ed445b4f81b055306a7804ce2decdaf23acc3d791bc202548e21e40",
+      "donorOffset": 2227,
+      "sourceOffset": 3670,
+      "donorOccurrences": 1,
+      "sourceOccurrences": 1
+    }
+  ],
+  "completeNewSourceParts": [
+    {
+      "name": "observerHeader",
+      "bytes": 2845,
+      "sha256": "deca8775d2b4de61cd81a914ff106e86610b446737a33d90834fd66cb59e6e84"
+    },
+    {
+      "name": "observerFilesystem",
+      "bytes": 8411,
+      "sha256": "efcc2611cb84fb58f6bec0efc3393b328e7d47387a547243182d13cf57ba62f8"
+    },
+    {
+      "name": "observerProcesses",
+      "bytes": 14944,
+      "sha256": "1eb346fea07eb9fc91c294b55ad43db393a1703ae731e65bfa32c295ba0910cf"
+    },
+    {
+      "name": "observerMain",
+      "bytes": 7020,
+      "sha256": "cbf52bcf0ba45bc009aee89fe225e240eb0bbab466ce207f250935b953acea00"
+    }
+  ],
+  "originalAuthorities": [
+    {
+      "name": "manifest",
+      "gitBlob": "53670c12000bd06fb1b2002287ae3d682356700f",
+      "bytes": 6678,
+      "sha256": "ad8f3e1c470e82382272760deab2ee8f96b04a462b59e4787d1e1fa3814d104d"
+    },
+    {
+      "name": "rootQualification",
+      "gitBlob": "0972d49fbcd863040866bc52fddb80ca937ef594",
+      "bytes": 11443,
+      "sha256": "eebbac79c0e80e7ad933eeebaf93827da1bb08e127c9e62c7b5ca7e8084b3012"
+    },
+    {
+      "name": "result",
+      "gitBlob": "e672848d46d3b5740ed5ee097ef27f2db5925090",
+      "bytes": 1138,
+      "sha256": "9ca9b54b517c7f9a69ee68747ad8c9de83fa201eece4af93ba6ea24dbae3e7eb"
+    },
+    {
+      "name": "originalJob",
+      "gitBlob": "8aab1ef21d360d9264c0fa6aa3d4545ee7325fdc",
+      "bytes": 10934,
+      "sha256": "5f4b5afd3d85adf85098ceba06e8624a80613f4681a3ee6353255d4dd9c8ff48"
+    },
+    {
+      "name": "originalController",
+      "gitBlob": "1db9ee187432d8be3a52b0abe3736dd864af44c1",
+      "bytes": 192570,
+      "sha256": "a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88"
+    },
+    {
+      "name": "native11Copy",
+      "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+      "bytes": 80106,
+      "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461"
+    }
+  ],
+  "originalMetadataAuthorities": [
+    {
+      "gitBlob": "c91d295124e128bc7304c5fddac173ba10f56944",
+      "bytes": 11676,
+      "sha256": "2eeb7305c364f47713260e668ad2a91b2662c60e44a7db8b962fa22e59fb2ac9"
+    },
+    {
+      "gitBlob": "5022f5b185892a266c6bb8c9fd634af9045dd000",
+      "bytes": 22895,
+      "sha256": "10a6c5e3b14b466a5b182292a85e5b9936c917cb5a143a0d7d1557e668c5a345"
+    }
+  ],
+  "native11Scope": {
+    "source": {
+      "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+      "bytes": 80106,
+      "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461"
+    },
+    "exactTextJoins": [
+      "SOURCE = BUILD/'cache-upper'",
+      "wanted_owner = SOURCE_OWNER if source_tree else _copy_owner(root_owner)",
+      "root = SOURCE if source_tree else COPY",
+      "owner(os.fstat(fd)) == wanted == owner(current)",
+      "require(digest(raw) == SOURCE_CENSUS",
+      "EXPECTED_ENTRIES, EXPECTED_FILES, EXPECTED_DIRECTORIES = 4749, 4492, 257"
+    ],
+    "temporaryTokenOccurrences": 1,
+    "sourceCensus": {
+      "entries": 4749,
+      "files": 4492,
+      "directories": 257,
+      "rawBytes": 1425074,
+      "sha256": "cca349f6349dafa6be46b23eb0d66262976ece94177ae0aeb3ae9119954c6e2a"
+    },
+    "ancestorEquality": "directory/anchors use first5; source cache members/root retain full11/names/xattrs. Temporary root is outside the source census.",
+    "proposedScope": "Preserve temporary root itself; a later exact descendants-only disposal changes temporary full11 but not BUILD direct membership or either protected cache. No disposal is implemented by this source."
+  },
+  "originalTemporaryAuthority": {
+    "createdBy": {
+      "gitBlob": "1db9ee187432d8be3a52b0abe3736dd864af44c1",
+      "bytes": 192570,
+      "sha256": "a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88"
+    },
+    "exclusiveBuildAndFreshTemporary": true,
+    "environment": "Original controller explicitly routes GOTMPDIR and TMPDIR to this temporary subtree; runtime private fixture path is elsewhere.",
+    "failure": "Original job and first owned group failed the unchanged800MiB compile allocation gate. Positive group closure is historical, not a present borrower grant.",
+    "noNativeTestCredit": true
+  },
+  "evidenceLimits": {
+    "historicalInventoryIsCountsAndLargest12Only": true,
+    "noWholeHistoricalTemporaryMembershipClaim": true,
+    "sizeEqualPairIsNotContentEquality": true,
+    "recoveryOrNonuniqueDerivedProofNotYetEstablished": true
+  },
+  "validation": {
+    "pureV8WholePinAndLiteralComposition": true,
+    "pythonParse": false,
+    "pythonImport": false,
+    "sourceExecution": false,
+    "hostCalls": 0,
+    "testsReplayed": 0
+  }
+}

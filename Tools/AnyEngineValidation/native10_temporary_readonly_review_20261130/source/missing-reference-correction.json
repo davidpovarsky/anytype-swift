@@ -1,0 +1,69 @@
+{
+  "schema": "pinkha-native10-temporary-readonly-observer-missing-reference-correction-v1",
+  "original": {
+    "gitBlob": "3a3ce29e7c7f1696a97e4759b593948b3dfefaeb",
+    "bytes": 34832,
+    "sha256": "d7178999387618dd9d471f029398794d2fb47a7b735c475a5a20d094dbebf59a"
+  },
+  "current": {
+    "gitBlob": "e446752427ef2a7502bf438520c5ce57446aa378",
+    "bytes": 35005,
+    "sha256": "86f920b482cb715a2f0207d6724fdb53b1010dea1f560af8a3b3c6c6ad296585"
+  },
+  "sourceOnly": true,
+  "finding": {
+    "reviewer": "N /root/network_files",
+    "predicate": "proc_reference returns False on FileNotFoundError; the original cwd/root/exe loop discarded that result, unlike the existing fd loop.",
+    "risk": "The observation could set noBorrowersObserved despite one of these unobserved references. This did not itself authorize deletion."
+  },
+  "rules": [
+    {
+      "before": "                        for name in (\"cwd\",\"root\",\"exe\"):\n                            proc_reference(thread,name,pid,tid,name,target_inodes,matches)\n",
+      "after": "                        for name in (\"cwd\",\"root\",\"exe\"):\n                            if not proc_reference(thread,name,pid,tid,name,target_inodes,matches):\n                                changed_row({\"pid\":pid,\"tid\":tid,\"kind\":\"missing-process-reference\",\n                                             \"reference\":name})\n",
+      "count": 1
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "unchangedDonorFunctions": [
+    {
+      "name": "meta",
+      "bytes": 162,
+      "sha256": "47dd4d362e76431c1e1d140261ff6cfbeea1921efe3ee1d35e9b260bc419e7f3",
+      "donorOffset": 1334,
+      "sourceOffset": 2846,
+      "donorOccurrences": 1,
+      "sourceOccurrences": 1
+    },
+    {
+      "name": "acquire",
+      "bytes": 660,
+      "sha256": "0962f5250ffeee3c96870be25583af7c081d4d663ebb8e305da075cdf155a432",
+      "donorOffset": 1567,
+      "sourceOffset": 3009,
+      "donorOccurrences": 1,
+      "sourceOccurrences": 1
+    },
+    {
+      "name": "release",
+      "bytes": 784,
+      "sha256": "776c79e31ed445b4f81b055306a7804ce2decdaf23acc3d791bc202548e21e40",
+      "donorOffset": 2227,
+      "sourceOffset": 3670,
+      "donorOccurrences": 1,
+      "sourceOccurrences": 1
+    }
+  ],
+  "unchangedPolicy": "All limits, complete two-pass target manifests, protected caches, /proc-only reads, syscall custody, non-atomic observation and no-disposal grant remain exact.",
+  "actual": {
+    "originalNotRun": true,
+    "currentNotRun": true,
+    "hostCalls": 0,
+    "deletions": 0
+  },
+  "supersedesOnlySourcePinInContract": {
+    "gitBlob": "afd3d2a0006ab8badac38e843ce463ad64b14971",
+    "bytes": 9030,
+    "sha256": "5d7ced3a7d8d80b042bf3851706d16a309d6c1ce1a74e4dc45e99517c0f47317"
+  }
+}

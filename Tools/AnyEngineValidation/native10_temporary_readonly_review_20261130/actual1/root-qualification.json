@@ -1,0 +1,533 @@
+{
+  "schema": "pinkha-w1-root-native10-first-manifest-failure-qualification-v1",
+  "qualifiedAt": "2026-11-30 03:17:30 UTC",
+  "verdict": "QUALIFIED_ORIGINAL_FAILURE_WITH_COMPLETE_EMPTY_FIRST_MANIFEST",
+  "actualRunCount": 1,
+  "source": {
+    "gitBlob": "e446752427ef2a7502bf438520c5ce57446aa378",
+    "bytes": 35005,
+    "sha256": "86f920b482cb715a2f0207d6724fdb53b1010dea1f560af8a3b3c6c6ad296585"
+  },
+  "dispatch": {
+    "tool": "sentinel_exec",
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_299cf75f6b338ecd",
+    "source": {
+      "gitBlob": "e446752427ef2a7502bf438520c5ce57446aa378",
+      "bytes": 35005,
+      "sha256": "86f920b482cb715a2f0207d6724fdb53b1010dea1f560af8a3b3c6c6ad296585"
+    },
+    "commandPin": {
+      "bytes": 35033,
+      "sha256": "aefca56f3d08238870c70f0a12ce08e130490d8ee4841b2fda60ee8a5fb4e3c5",
+      "gitBlob": "e9c0f96c816f8d907879fbede8c664241dce3da6"
+    },
+    "sourceLiteralRoundtrip": true,
+    "timeout": 40,
+    "background": false,
+    "notify_resend": false,
+    "notify_telegram": false
+  },
+  "sourcePeers": {
+    "root": "e41236a9873234839e4ffb6b743382ef87feb5b7",
+    "network": "467787ec41f62ac4613b0c42ad84b5f08e4bdb44"
+  },
+  "originals": [
+    {
+      "gitBlob": "c17f1ea0e25817b7ae12296f48ca78f07f41e8cc",
+      "bytes": 3283,
+      "sha256": "e0d0e8f6bd1bcba87e195c92352bf4777f5f46dfb3f780d01886937ee1f4ab41",
+      "wholeReadback": true
+    },
+    {
+      "gitBlob": "a05793103193344ae25253ca2e3e5227bbeb4bdc",
+      "bytes": 3199,
+      "sha256": "772ca588b0d306c73bac23de900e2be1b205be03b89b5a9edee20086f8d67a3f",
+      "wholeReadback": true
+    },
+    {
+      "gitBlob": "12e3dacdae5b3e9dff972edafdf1024d6fb50a2e",
+      "bytes": 12312,
+      "sha256": "22b9a8d25ef11fb7dc4a151d503224a624ded5ee18646853f664a1b506eba8be",
+      "wholeReadback": true
+    }
+  ],
+  "transport": {
+    "returnedFields": [
+      "ok",
+      "output",
+      "duration",
+      "returncode"
+    ],
+    "ok": true,
+    "returncode": 1,
+    "duration": 0.07,
+    "jobIdPresent": false,
+    "startEndTimestampsPresent": false,
+    "commandEchoPresent": false,
+    "optionalTruncationOrTransportFlagsPresent": false,
+    "outputIsExactReturnedField": true,
+    "outputFinalLF": false,
+    "optionalFieldsNotInvented": true
+  },
+  "frame": {
+    "schema": "pinkha-native10-temporary-readonly-review-frame-v1",
+    "status": "FAIL_REVIEW_RETAINED",
+    "exitCode": 1,
+    "seconds": 0.004895669408142567,
+    "rawBytes": 12312,
+    "rawSHA256": "22b9a8d25ef11fb7dc4a151d503224a624ded5ee18646853f664a1b506eba8be",
+    "gzipBytes": 2107,
+    "gzipSHA256": "4037738be34409a454ace101a6ddbd30f93207583accaaf0ca861b6afc4bbc28",
+    "wholeGzipEOFCRCISizeChecked": true,
+    "allOwnedDescriptorsAndIteratorsClosed": true
+  },
+  "observed": {
+    "status": "FAIL_REVIEW_RETAINED",
+    "error": {
+      "message": "Native10 temporary observation: absolute synthetic mount path",
+      "type": "RuntimeError"
+    },
+    "seconds": 0.004420226439833641,
+    "guards": 210,
+    "procMetadataBytesRead": 36957,
+    "procReadCalls": 11,
+    "procRequestedBytes": 720896,
+    "limits": [
+      {
+        "applied": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "AS"
+      },
+      {
+        "applied": [
+          20,
+          25
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "CPU"
+      },
+      {
+        "applied": [
+          32,
+          32
+        ],
+        "before": [
+          1024,
+          524288
+        ],
+        "name": "NOFILE"
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "FSIZE"
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ],
+        "name": "CORE"
+      }
+    ],
+    "manifest": {
+      "lineage": [
+        {
+          "after": [
+            "2049",
+            "2",
+            "16877",
+            "0",
+            "0",
+            "24",
+            "4096",
+            "8",
+            "1795946849021999087",
+            "1795858723017323876",
+            "1795858723017323876"
+          ],
+          "before": [
+            "2049",
+            "2",
+            "16877",
+            "0",
+            "0",
+            "24",
+            "4096",
+            "8",
+            "1795946849021999087",
+            "1795858723017323876",
+            "1795858723017323876"
+          ],
+          "full11Unchanged": true,
+          "path": "/"
+        },
+        {
+          "after": [
+            "2049",
+            "1668",
+            "16877",
+            "0",
+            "0",
+            "3",
+            "4096",
+            "8",
+            "1795958765418413264",
+            "1795381952609938289",
+            "1795381952609938289"
+          ],
+          "before": [
+            "2049",
+            "1668",
+            "16877",
+            "0",
+            "0",
+            "3",
+            "4096",
+            "8",
+            "1795958765418413264",
+            "1795381952609938289",
+            "1795381952609938289"
+          ],
+          "full11Unchanged": true,
+          "path": "/mnt"
+        },
+        {
+          "after": [
+            "2064",
+            "2",
+            "17917",
+            "1001",
+            "1002",
+            "21",
+            "4096",
+            "8",
+            "1795971443566254763",
+            "1796005990954056802",
+            "1796005990954056802"
+          ],
+          "before": [
+            "2064",
+            "2",
+            "17917",
+            "1001",
+            "1002",
+            "21",
+            "4096",
+            "8",
+            "1795971443566254763",
+            "1796005990954056802",
+            "1796005990954056802"
+          ],
+          "full11Unchanged": true,
+          "path": "/mnt/development"
+        },
+        {
+          "after": [
+            "2064",
+            "5767169",
+            "17917",
+            "1001",
+            "1002",
+            "143",
+            "20480",
+            "40",
+            "1796004771630935863",
+            "1796004746054825587",
+            "1796004746054825587"
+          ],
+          "before": [
+            "2064",
+            "5767169",
+            "17917",
+            "1001",
+            "1002",
+            "143",
+            "20480",
+            "40",
+            "1796004771630935863",
+            "1796004746054825587",
+            "1796004746054825587"
+          ],
+          "full11Unchanged": true,
+          "path": "/mnt/development/projects"
+        },
+        {
+          "after": [
+            "2064",
+            "168239",
+            "17901",
+            "0",
+            "1002",
+            "33",
+            "4096",
+            "8",
+            "1796005111947923574",
+            "1796005059751619242",
+            "1796005059751619242"
+          ],
+          "before": [
+            "2064",
+            "168239",
+            "17901",
+            "0",
+            "1002",
+            "33",
+            "4096",
+            "8",
+            "1796005111947923574",
+            "1796005059751619242",
+            "1796005059751619242"
+          ],
+          "full11Unchanged": true,
+          "path": "/mnt/development/projects/caches"
+        },
+        {
+          "after": [
+            "2064",
+            "185098",
+            "17856",
+            "0",
+            "1002",
+            "7",
+            "4096",
+            "8",
+            "1795997354241512379",
+            "1795908465821109164",
+            "1795908465821109164"
+          ],
+          "before": [
+            "2064",
+            "185098",
+            "17856",
+            "0",
+            "1002",
+            "7",
+            "4096",
+            "8",
+            "1795997354241512379",
+            "1795908465821109164",
+            "1795908465821109164"
+          ],
+          "full11Unchanged": true,
+          "path": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127"
+        },
+        {
+          "after": [
+            "2064",
+            "185100",
+            "17856",
+            "0",
+            "1002",
+            "2",
+            "4096",
+            "8",
+            "1795980873253749788",
+            "1795971681437657522",
+            "1795971681437657522"
+          ],
+          "before": [
+            "2064",
+            "185100",
+            "17856",
+            "0",
+            "1002",
+            "2",
+            "4096",
+            "8",
+            "1795980873253749788",
+            "1795971681437657522",
+            "1795971681437657522"
+          ],
+          "full11Unchanged": true,
+          "path": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/temporary"
+        }
+      ],
+      "manifestPin": {
+        "bytes": 185,
+        "gitBlob": "167a24061d782d8322a5ca1cc25e524476abeb79",
+        "sha256": "4ac74ca060b1db7d4e8bf8e6e1f2330e53b34cb52bc94c161b2c45caeac61b5c"
+      },
+      "payloadBytesRead": 0,
+      "root": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/temporary",
+      "rootOwner": [
+        "2064",
+        "185100",
+        "17856",
+        "0",
+        "1002"
+      ],
+      "rows": {
+        "": {
+          "kind": "directory",
+          "metadata11": [
+            "2064",
+            "185100",
+            "17856",
+            "0",
+            "1002",
+            "2",
+            "4096",
+            "8",
+            "1795980873253749788",
+            "1795971681437657522",
+            "1795971681437657522"
+          ],
+          "names": [],
+          "relativePath": ""
+        }
+      },
+      "symlinksFollowed": 0,
+      "totals": {
+        "allocatedBytes": 4096,
+        "chargedBytes": 4096,
+        "directories": 1,
+        "entries": 1,
+        "files": 0,
+        "logicalBytes": 4096
+      }
+    },
+    "capacityBefore": {
+      "/": {
+        "availableBytes": 720244736,
+        "fragmentBytes": 4096
+      },
+      "/mnt/development": {
+        "availableBytes": 2175369216,
+        "fragmentBytes": 4096
+      }
+    },
+    "protectedBefore": [
+      {
+        "path": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127",
+        "metadata11": [
+          "2064",
+          "185098",
+          "17856",
+          "0",
+          "1002",
+          "7",
+          "4096",
+          "8",
+          "1795997354241512379",
+          "1795908465821109164",
+          "1795908465821109164"
+        ],
+        "payloadBytesRead": 0,
+        "childrenEnumerated": 0,
+        "lineageFull11Stable": true
+      },
+      {
+        "path": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper",
+        "metadata11": [
+          "2064",
+          "185102",
+          "16832",
+          "0",
+          "0",
+          "258",
+          "4096",
+          "8",
+          "1795997354245512402",
+          "1795908469325129522",
+          "1795908477873179185"
+        ],
+        "payloadBytesRead": 0,
+        "childrenEnumerated": 0,
+        "lineageFull11Stable": true
+      },
+      {
+        "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "metadata11": [
+          "2064",
+          "168240",
+          "16832",
+          "0",
+          "0",
+          "258",
+          "4096",
+          "8",
+          "1795966419668468288",
+          "1795736179677171638",
+          "1795742664737542215"
+        ],
+        "payloadBytesRead": 0,
+        "childrenEnumerated": 0,
+        "lineageFull11Stable": true
+      }
+    ],
+    "allOwnedDescriptorsAndIteratorsClosed": true,
+    "cleanupErrors": [],
+    "uncertainOwnedDescriptors": [],
+    "uncertainIterator": null,
+    "descriptorFailure": false
+  },
+  "sourceTrace": {
+    "failureSite": "mount_text rejects a decoded root or mountpoint that is not absolute or contains NUL; mount_rows calls it for every row, before any own covering-mount selection or numeric process census.",
+    "observedFailingRowRetained": false,
+    "fsTypeOrOpaqueRootCauseEstablished": false,
+    "processCensusCompleted": false,
+    "secondCompleteManifest": false,
+    "protectedAfterObservation": false,
+    "capacityAfterObservation": false
+  },
+  "capacityPlanningOnly": {
+    "rootInitialGNU": 1090519040,
+    "rootGNUShortfall": 370274304,
+    "rootLive1GiB": 1073741824,
+    "rootLiveShortfall": 353497088,
+    "rootCaptureInitial": 1082130432,
+    "rootCaptureShortfall": 361885696,
+    "rootNative56Initial": 2181038080,
+    "rootNative56Shortfall": 1460793344,
+    "devAtObservation": 2175369216,
+    "causeAttributed": false,
+    "reclaimedBytesAttributed": 0,
+    "noLiveGateReplaced": true
+  },
+  "decision": {
+    "temporaryCandidateClosed": "The completed first manifest contains no descendant to recover or retire. Keep the exact existing temporary root and both protected caches. No further process census or unchanged full observer rerun is needed for this empty reclamation candidate.",
+    "historicalChargedBytes": 386769768,
+    "historicalResidualNotCurrentSubtreeSize": true,
+    "disposalAuthorized": false,
+    "disposalPerformed": false,
+    "currentOrFutureBorrowerAbsenceClaim": false,
+    "cacheProvenanceOrPayloadRequalification": false,
+    "productTestOrNativeAcceptance": false,
+    "remainingResourceAction": "Coordinate exact ROOT capacity with W3; do not infer resource ownership from statvfs changes."
+  },
+  "zeroEffects": {
+    "GoQueries": 0,
+    "children": 0,
+    "compilers": 0,
+    "directoriesDeleted": 0,
+    "filesDeleted": 0,
+    "filesystemWrites": 0,
+    "protectedCacheChildrenEnumerated": 0,
+    "protectedCachePayloadBytesRead": 0,
+    "signalsSentToOtherProcesses": 0,
+    "sourceOrEvidencePayloadsRead": 0,
+    "temporaryPayloadBytesRead": 0,
+    "testEvents": 0
+  }
+}
