@@ -1,0 +1,90 @@
+{
+  "schema": "pinkha-independent-app-main56-source-proof-v1",
+  "scope": "SOURCE_ONLY_NO_RESOLVER_COMPILER_OR_ARTIFACT_INTAKE",
+  "caller": {
+    "before": {
+      "gitBlob": "e9fa60c363668d9e41869f98f4cb219f6f66f3d9",
+      "bytes": 63679,
+      "sha256": "ffbf2865466f8399cbafc66f880a89af0679e3a122f076edaf47c820e64f15d8"
+    },
+    "after": {
+      "gitBlob": "0e79db3e3d3bd5b0e53fd4653dbb49411a36aedc",
+      "bytes": 82768,
+      "sha256": "43ebcbcb19dac31690874f80753a30367bd291e181c6959751e0b1b88672e2ff"
+    },
+    "modeBefore": "100755",
+    "modeAfter": "100755",
+    "operations": 43,
+    "wholeForward": true,
+    "wholeInverse": true
+  },
+  "macroCorrection": {
+    "originalCaller": "3a4deca752d655f122a562f22510bcec634bc6ae",
+    "correctedCaller": "0e79db3e3d3bd5b0e53fd4653dbb49411a36aedc",
+    "wholeForwardInverse": true,
+    "operations": 1,
+    "byteDelta": 55,
+    "before": "    require(hashlib.sha256(lock_raw).hexdigest() == LOCK_SHA\n            and package_rows(lock_raw)[\"equatable\"] == expected_pin,",
+    "after": "    require(RESOLVED_LOCK_SHA is not None\n            and hashlib.sha256(lock_raw).hexdigest() == RESOLVED_LOCK_SHA\n            and package_rows(lock_raw)[\"equatable\"] == expected_pin,",
+    "allOtherBytesUnchanged": true
+  },
+  "seed": {
+    "original": {
+      "bytes": 15183,
+      "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+      "gitBlob": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee"
+    },
+    "authored": {
+      "bytes": 15183,
+      "sha256": "8ffff8df9fc6a4a501b931812477268bf97491b44e934f8131e3757a09150eaa",
+      "gitBlob": "9766a4add350a617011bedd72d1ab3a9256d170f"
+    },
+    "completeForwardInverse": true,
+    "identities": 56,
+    "changed": [
+      {
+        "identity": "swift-asn1",
+        "before": {
+          "revision": "a54383ada6cecde007d374f58f864e29370ba5c3",
+          "version": "1.3.2"
+        },
+        "after": {
+          "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+          "version": "1.7.4"
+        }
+      },
+      {
+        "identity": "torahinspectorkit",
+        "before": {
+          "revision": "414e0d3e95d53509381d233a23fcdd28ef24167a"
+        },
+        "after": {
+          "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+        }
+      }
+    ],
+    "other54WholeRowsExact": true,
+    "originHashUnchanged": "53f821c1d981dd770367845c431dbb8a1ae3a277a16bdb82e429c09ee20e2397",
+    "fullApprovedTableExact": true
+  },
+  "reviewedReader": {
+    "bytes": 76756,
+    "sha256": "10c31e9594042659ebc41db9741abb1a98f3a10e6239b582966f61ff5ea16970",
+    "gitBlob": "2fd26781e03fd3b7ba818258db99bd11be6644d8"
+  },
+  "specification": {
+    "bytes": 23313,
+    "sha256": "f40a85ca81aff02fb0f1dc14a1d1e1ab07c6e30a1e42c2f8d507c15c255d316a",
+    "gitBlob": "a6e30f428982a444ae24aee979334bbf02f394f8"
+  },
+  "fullInverse": {
+    "bytes": 182885,
+    "sha256": "5945d4aca8a54b3477a6e7330949e7eeb084f94ed52cf3755ef40c6b5df13e12",
+    "gitBlob": "f68bb1e91a6212cd5184d92d09cf3e672394ed71"
+  },
+  "sourceBaseCommit": "cb9430da8b84e4e0c3c54ab3d3aa63de57cfed5d",
+  "sourceBaseTree": "98d75401b99dab36e9032557d038b70543d7d9f8",
+  "independentSourceMutations": 0,
+  "executedTests": 0,
+  "artifactsDownloaded": 0
+}

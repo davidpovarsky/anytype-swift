@@ -39,12 +39,25 @@ COLD_ALLOWANCE = 30 * GIB
 JOBS = 2
 OVERALL_SECONDS = 20400
 TERMINAL_EVIDENCE_SECONDS = 300
-MANIFEST_SHA = "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07"
+MANIFEST_SHA = "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
+CURRENT_MANIFEST_PATH = "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-manifest.json"
+CURRENT_MODES_PATH = "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-modes.json"
+CURRENT_MODES_SHA = "3fd4ab804dbeaf0538deaa23a3bbe97b773edbca7d872461626628ea5e135239"
+CURRENT_INPUT_HELPER_SHA = "10c31e9594042659ebc41db9741abb1a98f3a10e6239b582966f61ff5ea16970"
+CURRENT_MEMBERSHIP_PATH = "Tools/PinkhaHostedAcceptance/current-source-membership.json"
+CURRENT_MEMBERSHIP_SHA = "7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb"
+SDK_IMPORTER_SHA = "234f597c629da30045392f74e2b6d204f2bbc6349b70bdccd5562dc0db491fe2"
+SDK_SOURCE_SHA = "f15ee2c5f36f23ebf310261e7df8a6f45ba8ef4cbd689ee0b131d696ae34a9b0"
 RUNTIME_HELPER_SHA = "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
-BRIDGE_SHA = "061d3c976311b80560490a0bcee97cba56200adcd97a09987e60c05017559785"
-SDK_PIN = "894b2e24183c50a544473c0fd48f8a9535b868d3"
-SDK_MARKER_SHA = "3aec52dfc2b5e430b40c0a97fd7184a3fb213f7a63e08fad8a4ccbe56023f81b"
+BRIDGE_SHA = "a10c42ed1ad21521b47ef45a4d1773fb1f62e0e1863918b2b92a616eae94d90e"
+SDK_PIN = "2aeabcff4035ae1c2b2171a884e977faea7005c5"
+SDK_MARKER_SHA = "e37fdae17371773f0238f4e4bcd6975ad49b9e8410c5c265a07674cd2dc9bb90"
 LOCK_SHA = "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f"
+MAIN56_LOCK_PATH = "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+MAIN56_INPUT_PATH = "Tools/PinkhaHostedAcceptance/current-main56-inputs.json"
+MAIN56_INPUT_SHA = "f40a85ca81aff02fb0f1dc14a1d1e1ab07c6e30a1e42c2f8d507c15c255d316a"
+MAIN56_INPUTS = None
+RESOLVED_LOCK_SHA = None
 UI_GENERATOR_SHA = "7bf69636b42875aa7dd0fa39c11393e02e6760ef502cf68ef47b740f3bd066c0"
 ORIGINAL_APP_CALLER_SHA = "617b163951a9692909bef38a4991ded8c53e8c21ad9278a9564222fce1a57a68"
 FLAGS = "$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1"
@@ -285,11 +298,17 @@ def git(stage, *arguments):
     ])
 
 
-def source_state(stage):
+def source_state(stage, *, resolved_lock=None):
     head = git(stage + "-head", "rev-parse", "HEAD").strip()
     tree = git(stage + "-tree", "rev-parse", "HEAD^{tree}").strip()
     status = git(stage + "-status", "status", "--porcelain")
-    require(head == EXPECTED and status == "", "Checkout identity or tracked/untracked source changed")
+    expected_status = "" if resolved_lock is None else " M " + MAIN56_LOCK_PATH + "\n"
+    require(head == EXPECTED and status == expected_status,
+            "Checkout identity or tracked/untracked source differs outside the explicit resolved lock")
+    if resolved_lock is not None:
+        require(re.fullmatch(r"[0-9a-f]{64}", resolved_lock)
+                and sha(SOURCE / MAIN56_LOCK_PATH) == resolved_lock,
+                "Actual generated lock changed after its genuine resolver closure")
     names = git(stage + "-files", "ls-files", "-z").split("\0")
     suffixes = {".swift", ".m", ".mm", ".h", ".c", ".cpp", ".pbxproj",
                 ".xcconfig", ".xcscheme", ".xctestplan", ".plist", ".entitlements"}
@@ -308,7 +327,13 @@ def source_state(stage):
 
 def verify_source_contract():
     checks = {
-        "Tools/PinkhaDualEngineRuntime/source-permission-manifest.json": MANIFEST_SHA,
+        CURRENT_MANIFEST_PATH: MANIFEST_SHA,
+        CURRENT_MODES_PATH: CURRENT_MODES_SHA,
+        CURRENT_MEMBERSHIP_PATH: CURRENT_MEMBERSHIP_SHA,
+        MAIN56_INPUT_PATH: MAIN56_INPUT_SHA,
+        "Tools/PinkhaHostedAcceptance/current_inputs.py": CURRENT_INPUT_HELPER_SHA,
+        "Tools/Hanlin/prepare_sdk.py": SDK_IMPORTER_SHA,
+        "Tools/Hanlin/source.json": SDK_SOURCE_SHA,
         "Tools/PinkhaDualEngineRuntime/runtime_identity.py": RUNTIME_HELPER_SHA,
         "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift": BRIDGE_SHA,
         "Tools/PinkhaDualEngineRuntime/build_main_permission.py": ORIGINAL_APP_CALLER_SHA,
@@ -318,8 +343,10 @@ def verify_source_contract():
     }
     for relative, expected in checks.items():
         require(sha(SOURCE / relative) == expected, "Frozen source differs: " + relative)
-    manifest = json.loads((SOURCE / "Tools/PinkhaDualEngineRuntime/source-permission-manifest.json").read_bytes())
-    require(len(manifest["files"]) == 4930, "Unexpected native source profile")
+    manifest = json.loads((SOURCE / CURRENT_MANIFEST_PATH).read_bytes())
+    modes = json.loads((SOURCE / CURRENT_MODES_PATH).read_bytes())
+    require(len(manifest["files"]) == 5133 and set(modes) == set(manifest["files"]),
+            "Complete current native source and mode profile required")
     sdk = json.loads((SOURCE / "Tools/Hanlin/source.json").read_bytes())
     require(sdk["repository"] == "https://github.com/davidpovarsky/hanlin-ai.git"
             and sdk["revision"] == SDK_PIN
@@ -329,46 +356,76 @@ def verify_source_contract():
     lock = json.loads((SOURCE / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved").read_bytes())
     require(len(lock["pins"]) == 56, "Main56 dependency count differs")
     write(EVIDENCE / "source-contract.json", {
-        "checks": checks, "nativeSourceFiles": 4930, "sdk": sdk,
+        "checks": checks, "nativeSourceFiles": 5133, "currentManifestPath": CURRENT_MANIFEST_PATH, "sdk": sdk,
         "pins": lock["pins"], "testsExecuted": 0,
     })
     return sdk
 
 
-def download_artifact(role, row):
+def download_artifact(role, row, origin):
     require(set(row) == {"url", "bytes", "sha256"}, "Closed artifact binding required")
     require(type(row["bytes"]) is int and 0 < row["bytes"] <= 512 * 1024 ** 2, "Artifact length bound")
     require(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) is not None, "Artifact digest required")
-    parsed = urllib.parse.urlparse(row["url"])
-    require(parsed.scheme == "https" and parsed.netloc == "github.com"
-            and parsed.path.startswith("/davidpovarsky/anytype-swift/releases/download/pinkha-native-e30582913f15-")
-            and not parsed.query and not parsed.fragment, "Unexpected artifact source")
-    target = ROOT / (role + ".download")
+    require(role in ("nativeProducts", "nativeEvidence", "swiftEvidence", "swiftOwner"),
+            "Fixed current input artifact role required")
+    require(isinstance(origin, dict) and origin.get("repository") == "davidpovarsky/anytype-swift"
+            and type(origin.get("artifactId")) is int and origin["artifactId"] > 0
+            and row["bytes"] == origin["artifactBytes"] and row["sha256"] == origin["artifactSHA256"],
+            "Whole actual original artifact metadata must bind the request")
+    expected_url = ("https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/"
+                    + str(origin["artifactId"]) + "/zip")
+    require(row["url"] == expected_url, "Only the exact same-repository original artifact is permitted")
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    require(isinstance(token, str) and token and "\n" not in token and "\r" not in token,
+            "Existing Actions read credential required for actual original artifacts")
+    def safe_redirect(url):
+        value = urllib.parse.urlparse(url)
+        host = value.hostname or ""
+        return (value.scheme == "https" and not value.username and not value.password
+                and value.port in (None, 443) and not value.fragment
+                and (host == "github.com" or host.endswith(".githubusercontent.com")
+                     or host.endswith(".blob.core.windows.net") or host.endswith(".actions.githubusercontent.com")))
+    class ArtifactRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, request, response, code, message, headers, newurl):
+            require(safe_redirect(newurl), "Unexpected original artifact redirect")
+            redirected = super().redirect_request(request, response, code, message, headers, newurl)
+            require(redirected is not None, "Artifact redirect was not a read request")
+            redirected.remove_header("Authorization")
+            return redirected
+    target = EVIDENCE / "input-artifacts" / (role + ".download")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    physical(target)
     deadline = min(time.monotonic() + 900, DEADLINE)
     remaining("artifact-download:" + role, limit=deadline)
     count = 0
     digest = hashlib.sha256()
-    request = urllib.request.Request(row["url"], headers={"User-Agent": "Pinkha-Current-Native-CI"})
-    with urllib.request.urlopen(request, timeout=min(30, remaining("artifact-open:" + role, limit=deadline))) as response, target.open("xb") as f:
-        final = urllib.parse.urlparse(response.geturl())
-        require(final.scheme == "https" and (
-            final.netloc == "github.com" or final.netloc.endswith(".githubusercontent.com")
-            or final.netloc.endswith(".github.com")), "Unexpected artifact redirect")
-        while True:
-            require(time.monotonic() < deadline, "Artifact download deadline")
-            require(shutil.disk_usage(ROOT).free >= FLOOR, "Artifact download emergency floor")
-            block = response.read(1024 * 1024)
-            if not block:
-                break
-            count += len(block)
-            require(count <= row["bytes"], "Artifact exceeds frozen length")
-            digest.update(block)
-            f.write(block)
-        f.flush()
-        os.fsync(f.fileno())
+    request = urllib.request.Request(row["url"], headers={
+        "User-Agent": "Pinkha-Current-Native-CI",
+        "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"})
+    opener = urllib.request.build_opener(ArtifactRedirect())
+    with opener.open(request, timeout=min(30, remaining("artifact-open:" + role, limit=deadline))) as response:
+        require(response.status == 200 and (response.geturl() == expected_url or safe_redirect(response.geturl())),
+                "Unexpected final original artifact response")
+        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "wb") as stream:
+            while True:
+                require(time.monotonic() < deadline, "Artifact download deadline")
+                require(shutil.disk_usage(ROOT).free >= FLOOR, "Artifact download emergency floor")
+                block = response.read(1024 * 1024)
+                if not block:
+                    break
+                count += len(block)
+                require(count <= row["bytes"], "Artifact exceeds frozen length")
+                digest.update(block)
+                require(stream.write(block) == len(block), "Complete artifact original write required")
+            stream.flush()
+            os.fsync(stream.fileno())
     require(count == row["bytes"] and digest.hexdigest() == row["sha256"], "Downloaded artifact identity differs")
-    write(EVIDENCE / (role + "-download.json"), dict(row, localPath=str(target), wholeBytesVerified=True))
+    write(EVIDENCE / (role + "-download.json"), dict(row, localPath=str(target),
+          origin=origin, wholeBytesVerified=True, credentialRetained=False))
     return target
+
 
 
 def original_bytes(row):
@@ -380,63 +437,48 @@ def original_bytes(row):
     return data
 
 
-def load_native_provenance(path, archive):
-    remaining("native-provenance")
-    require(path.stat().st_size <= 16 * 1024 ** 2, "Provenance size limit")
-    data = json.loads(path.read_bytes())
-    require(set(data) == {"schema", "sourceManifestSHA256", "runtimeHelperSHA256",
-                          "buildDate", "assembly", "slices"}, "Closed native provenance envelope")
-    require(data["schema"] == "pinkha-hosted-native-provenance-v1"
-            and data["sourceManifestSHA256"] == MANIFEST_SHA
-            and data["runtimeHelperSHA256"] == RUNTIME_HELPER_SHA
-            and data["buildDate"] == "2026-11-28", "Native provenance profile differs")
-    require(set(data["assembly"]) == {"receipt", "inventory"}, "Exact assembly originals required")
-    assembly_bytes = original_bytes(data["assembly"]["receipt"])
-    inventory_bytes = original_bytes(data["assembly"]["inventory"])
-    assembly = json.loads(assembly_bytes)
-    expected_inventory = json.loads(inventory_bytes)
-    require(assembly["status"] == "PASS_ASSEMBLED_TWO_QUALIFIED_SLICES_NOT_APP_ACCEPTANCE",
-            "Actual two-slice assembly required")
-    require(assembly["archiveSHA256"] == sha(archive)
-            and assembly["archiveBytes"] == archive.stat().st_size
-            and assembly["frameworkInventorySHA256"] == hashlib.sha256(inventory_bytes).hexdigest(),
-            "Assembly archive or whole inventory identity differs")
-    require(set(data["slices"]) == {"simulator", "device"}, "Both actual original native slices required")
-    inputs = {}
-    for kind, originals in data["slices"].items():
-        require(set(originals) == {"receipt", "command", "log"}, "Three original slice bodies required")
-        values = {name: original_bytes(row) for name, row in originals.items()}
-        receipt = json.loads(values["receipt"])
-        command = json.loads(values["command"])
-        require([row for row in receipt["commands"] if row["name"] == "combined-gomobile-bind"] == [command],
-                "Bind command is not the original member of the actual producer receipt")
-        inputs[kind] = dict(values, expectedReceiptSHA256=originals["receipt"]["sha256"],
-                            expectedCommandSHA256=originals["command"]["sha256"])
-        for name, body in values.items():
-            destination = EVIDENCE / "native-originals" / kind / name
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            with destination.open("xb") as f:
-                f.write(body)
-    for name, body in (("assembly-receipt.json", assembly_bytes), ("framework-files.json", inventory_bytes)):
-        with (EVIDENCE / name).open("xb") as f:
-            f.write(body)
+def load_current_input_reader():
+    helper = SOURCE / "Tools/PinkhaHostedAcceptance/current_inputs.py"
+    require(sha(helper) == CURRENT_INPUT_HELPER_SHA, "Exact current original-input reader required")
+    spec = importlib.util.spec_from_file_location("hosted_current_original_inputs", helper)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def verify_current_module_trees(expected, module_roots):
+    require(isinstance(expected, dict) and set(expected) == set(module_roots)
+            and len(expected) == 29 and all(isinstance(value, str)
+                and re.fullmatch(r"[0-9a-f]{40}", value) is not None for value in expected.values()),
+            "Complete reviewed current 29-module tree binding required")
+    raw = git("current-module-trees", "ls-tree", "-r", "-d", "-z", EXPECTED, "--", *sorted(expected))
+    actual = {}
+    for record in raw.split("\0"):
+        if not record:
+            continue
+        header, path = record.split("\t", 1)
+        mode, kind, tree = header.split()
+        if path in expected:
+            require(path not in actual and mode == "040000" and kind == "tree",
+                    "One original current module tree required")
+            actual[path] = tree
+    require(actual == expected, "Whole current module trees differ from the reviewed source binding")
+    return write(EVIDENCE / "current-module-trees.json", {
+        "schema": "pinkha-current-hosted-app-module-inputs-v1", "sourceCommit": EXPECTED,
+        "moduleTrees": actual, "expectedModuleTrees": expected, "moduleCount": 29,
+        "testsExecuted": 0, "runtimeAcceptance": False})
+
+
+def load_native_provenance(path, products, origin, products_origin, reader):
     helper = SOURCE / "Tools/PinkhaDualEngineRuntime/runtime_identity.py"
+    require(sha(helper) == RUNTIME_HELPER_SHA, "Original full runtime identity helper required")
     spec = importlib.util.spec_from_file_location("hosted_exact_runtime_identity", helper)
     runtime = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(runtime)
-    result = runtime.qualify_application(
-        (SOURCE / "Tools/PinkhaDualEngineRuntime/source-permission-manifest.json").read_bytes(),
-        data["buildDate"],
-        (SOURCE / "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift").read_bytes(),
-        inputs,
-    )
-    require(result["identity"] == assembly["runtimeIdentity"], "Assembly full native identity differs")
-    for kind in ("simulator", "device"):
-        for key in ("binaryBytes", "binarySHA256"):
-            require(result["slices"][kind][key] == assembly["inputs"][kind][key],
-                    "Assembly original slice provenance differs")
-    write(EVIDENCE / "native-original-identity.json", result)
-    return expected_inventory, result
+    framework, expected, identity, product_ref, admission = reader.admit_native(
+        path, products, origin, products_origin, read_regular(SOURCE / CURRENT_MANIFEST_PATH), runtime)
+    write(EVIDENCE / "native-original-identity.json", identity)
+    return framework, expected, identity, product_ref, admission, runtime
 
 
 def unpack_native(archive, expected):
@@ -540,23 +582,177 @@ def package_rows(raw):
     return rows
 
 
+def retained_resolution_body(name, raw):
+    require(re.fullmatch(r"[a-z0-9.-]+", name) is not None and isinstance(raw, bytes)
+            and len(raw) <= 1024 ** 2, "Bounded whole resolver input/output required")
+    target = EVIDENCE / "main56-originals" / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    physical(target)
+    fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "wb") as stream:
+        require(stream.write(raw) == len(raw), "Complete resolver original write required")
+        stream.flush()
+        os.fsync(stream.fileno())
+    require(read_regular(target) == raw, "Whole resolver original readback differs")
+    return file_ref(target)
+
+
+def validate_main56(raw, *, approved):
+    value = json.loads(raw)
+    require(type(value.get("version")) is int and value["version"] == 3
+            and isinstance(value.get("originHash"), str)
+            and re.fullmatch(r"[0-9a-f]{64}", value["originHash"]),
+            "Genuine Main56 lock schema and explicit originHash required")
+    pins = value.get("pins")
+    require(isinstance(pins, list) and len(pins) == 56
+            and all(isinstance(row, dict) and isinstance(row.get("identity"), str) for row in pins)
+            and len({row["identity"] for row in pins}) == 56,
+            "Exactly 56 unique full resolver pin records are required")
+    rows = package_rows(raw)
+    expected = MAIN56_INPUTS["approvedPins"]
+    require(set(rows) == set(expected) and len(rows) == 56,
+            "The complete approved Main56 identity set must be unchanged")
+    for name, row in rows.items():
+        require(row["kind"] == "remoteSourceControl"
+                and row["location"] in expected[name]["locations"],
+                "Main56 package kind/location differs: " + name)
+        if approved:
+            require(row["state"] == expected[name]["state"],
+                    "Main56 package state differs: " + name)
+    return value, rows
+
+
+def stage_main56_seed():
+    global MAIN56_INPUTS
+    specification_path = SOURCE / MAIN56_INPUT_PATH
+    specification_raw = read_regular(specification_path)
+    require(hashlib.sha256(specification_raw).hexdigest() == MAIN56_INPUT_SHA,
+            "Exact independently reviewed complete56 input specification required")
+    MAIN56_INPUTS = json.loads(specification_raw)
+    require(MAIN56_INPUTS["schema"] == "pinkha-current-app-main56-resolver-input-v1"
+            and MAIN56_INPUTS["changedPinIdentities"] == ["swift-asn1", "torahinspectorkit"]
+            and MAIN56_INPUTS["resolverInvocations"] == 1
+            and MAIN56_INPUTS["expectedRemoteIdentities"] == 56
+            and MAIN56_INPUTS["acceptanceClaimed"] is False,
+            "Two reviewed input-state changes and one genuine resolver required")
+    lock = SOURCE / MAIN56_LOCK_PATH
+    original = read_regular(lock)
+    pin = MAIN56_INPUTS["originalSeed"]
+    require(pin["repositoryPath"] == MAIN56_LOCK_PATH and len(original) == pin["bytes"]
+            and hashlib.sha256(original).hexdigest() == pin["sha256"] == LOCK_SHA,
+            "Authentic whole original Main56 seed required")
+    original_value, original_pins = validate_main56(original, approved=False)
+    authored = original
+    require(len(MAIN56_INPUTS["operations"]) == 2
+            and [row["identity"] for row in MAIN56_INPUTS["operations"]]
+                == MAIN56_INPUTS["changedPinIdentities"],
+            "Exactly two source-visible authored input operations required")
+    for operation in MAIN56_INPUTS["operations"]:
+        before, after = operation["before"].encode(), operation["after"].encode()
+        require(authored.count(before) == 1, "Exact original input pin preimage required")
+        authored = authored.replace(before, after, 1)
+    authored_value, authored_pins = validate_main56(authored, approved=True)
+    expected = MAIN56_INPUTS["authoredInputSeed"]
+    require(len(authored) == expected["bytes"] and hashlib.sha256(authored).hexdigest() == expected["sha256"]
+            and authored_value["originHash"] == original_value["originHash"] == expected["originalOriginHash"]
+            and expected["originHashRecomputed"] is False and expected["genuineResolverOutput"] is False
+            and {key: value for key, value in authored_value.items() if key != "pins"}
+                == {key: value for key, value in original_value.items() if key != "pins"},
+            "Authored resolver input must preserve original originHash and all other metadata")
+    changes = []
+    for name in sorted(original_pins):
+        old, new = original_pins[name], authored_pins[name]
+        require({key: value for key, value in old.items() if key != "state"}
+                == {key: value for key, value in new.items() if key != "state"},
+                "Authored seed may change only package states")
+        if old["state"] != new["state"]:
+            changes.append({"identity": name, "before": old["state"], "after": new["state"]})
+    require([row["identity"] for row in changes] == MAIN56_INPUTS["changedPinIdentities"],
+            "Authored resolver input changes exceeded the reviewed two pins")
+    retained = {
+        "originalSeed": retained_resolution_body("original-seed.json", original),
+        "authoredInputSeed": retained_resolution_body("authored-input-seed.json", authored),
+        "approvedInputSpecification": retained_resolution_body("approved-input-specification.json", specification_raw),
+        "changedPinIdentities": [row["identity"] for row in changes], "changedPins": changes,
+        "authoredSeedIsResolverOutput": False, "authoredOriginHashRecomputed": False,
+    }
+    metadata = lock.lstat()
+    require(stat.S_ISREG(metadata.st_mode) and stat.S_IMODE(metadata.st_mode) == 0o644,
+            "Original physical Git lock mode required")
+    require(read_regular(lock) == original, "Original lock changed before the explicit resolver input")
+    fd = os.open(lock, os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW)
+    with os.fdopen(fd, "wb") as stream:
+        require(stream.write(authored) == len(authored), "Complete authored resolver input write required")
+        stream.flush()
+        os.fsync(stream.fileno())
+    require(read_regular(lock) == authored
+            and stat.S_IMODE(lock.lstat().st_mode) == stat.S_IMODE(metadata.st_mode),
+            "Explicit resolver seed changed bytes or mode")
+    write(EVIDENCE / "main56-seed-staging.json", retained)
+    return retained
+
+
+def finish_main56_resolution(seed, original_source):
+    global RESOLVED_LOCK_SHA
+    lock = SOURCE / MAIN56_LOCK_PATH
+    generated = read_regular(lock)
+    value, rows = validate_main56(generated, approved=True)
+    RESOLVED_LOCK_SHA = hashlib.sha256(generated).hexdigest()
+    generated_ref = retained_resolution_body("genuine-resolved-lock.json", generated)
+    effective = source_state("after-resolve", resolved_lock=RESOLVED_LOCK_SHA)
+    require(original_source["commit"] == effective["commit"] and original_source["tree"] == effective["tree"]
+            and original_source["status"] == ""
+            and effective["status"] == " M " + MAIN56_LOCK_PATH + "\n"
+            and set(original_source["files"]) == set(effective["files"]),
+            "Only the real generated full lock may differ from the clean source checkout")
+    differences = sorted(name for name in original_source["files"]
+                         if original_source["files"][name] != effective["files"][name])
+    require(differences == [MAIN56_LOCK_PATH]
+            and effective["files"][MAIN56_LOCK_PATH] == {
+                "bytes": len(generated), "sha256": RESOLVED_LOCK_SHA},
+            "Resolver changed source outside its exact reviewed lock output")
+    command = next(row for row in COMMANDS if row["name"] == "resolve-current-main56")
+    require(command["status"] == "PASS_EXIT_0" and command["ownedGroupAbsent"] is True
+            and command["exitCode"] == 0,
+            "An actual closed full App resolver invocation is required")
+    result = dict(seed, schema="pinkha-hosted-genuine-current-main56-resolution-v1",
+        status="PASS_GENUINE_FULL_RESOLUTION_PENDING_COMPILER",
+        generatedLock=generated_ref, actualGeneratedOriginHash=value["originHash"],
+        resolverCommand=file_ref(EVIDENCE / "commands/resolve-current-main56/result.json"),
+        resolverLog=file_ref(EVIDENCE / "commands/resolve-current-main56/original.log"),
+        sourceBefore=file_ref(EVIDENCE / "source-before.json"),
+        sourceAfterResolve=file_ref(EVIDENCE / "source-after-resolve.json"),
+        changedSourcePaths=differences, genuineResolverInvocations=1,
+        compiledWithAuthoredSeedClaimed=False, sourceFilesOtherThanLockUnchanged=True,
+        checkoutProofs={})
+    write(EVIDENCE / "main56-resolution-before-compiler.json", result)
+    return effective, result
+
+
 def checkout_proof(stage):
     remaining("checkout-proof:" + stage)
     lock_path = SOURCE / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
     lock = read_regular(lock_path)
-    require(hashlib.sha256(lock).hexdigest() == LOCK_SHA, "Main56 whole lock differs")
+    require(RESOLVED_LOCK_SHA is not None and hashlib.sha256(lock).hexdigest() == RESOLVED_LOCK_SHA,
+            "Actual genuine full Main56 output lock differs")
     state_path = APP_DERIVED / "SourcePackages/workspace-state.json"
     raw = read_regular(state_path, 4 * 1024 ** 2)
     state = json.loads(raw)
     dependencies = state.get("object", {}).get("dependencies")
     require(isinstance(dependencies, list), "Actual Xcode SwiftPM checkout state absent")
-    expected = package_rows(lock)
+    _, expected = validate_main56(lock, approved=True)
     found = {}
     for index, dep in enumerate(dependencies):
         remaining("checkout:" + stage + ":" + str(index))
         package = dep.get("packageRef", {})
         name = package.get("identity")
         if name not in expected:
+            value = package.get("location")
+            require(isinstance(value, str) and Path(value).is_absolute()
+                    and Path(value).is_relative_to(SOURCE) and Path(value) != SOURCE
+                    and package.get("kind") in ("fileSystem", "localSourceControl"),
+                    "Unexpected extra remote dependency outside the complete56 graph")
+            physical(Path(value), directory=True)
             continue
         require(name not in found, "Repeated actual checkout identity")
         subpath = dep.get("subpath")
@@ -596,15 +792,16 @@ def verify_dependencies(stage, expected_native, identity):
                 and binary.stat().st_size == identity["slices"][kind]["binaryBytes"],
                 "Installed native slice differs")
     marker = SOURCE / "Dependencies/Hanlin/.pinkha-source.json"
-    require(sha(marker) == SDK_MARKER_SHA, "Canonical SDK894 marker differs")
+    require(sha(marker) == SDK_MARKER_SHA, "Canonical current SDK marker differs")
     run("sdk-check-" + stage, [sys.executable, str(SOURCE / "Tools/Hanlin/prepare_sdk.py"), "--check"], 90)
-    require(sha(SOURCE / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved") == LOCK_SHA,
-            "Main56 resolution changed")
+    expected_lock = LOCK_SHA if stage == "before" else RESOLVED_LOCK_SHA
+    require(expected_lock is not None and sha(SOURCE / MAIN56_LOCK_PATH) == expected_lock,
+            "Original seed or genuine full Main56 resolution changed")
     dependency_proof = None if stage == "before" else checkout_proof(stage)
     write(EVIDENCE / ("dependencies-" + stage + ".json"), {
         "main56CheckoutProof": dependency_proof,
         "nativeFiles": len(actual), "sdkMarkerSHA256": SDK_MARKER_SHA,
-        "lockSHA256": LOCK_SHA, "nativeIdentity": identity["identity"], "testsExecuted": 0,
+        "lockSHA256": expected_lock, "nativeIdentity": identity["identity"], "testsExecuted": 0,
     })
 
 
@@ -845,7 +1042,8 @@ def equatable_macro_approval(stage, original=None):
                     "state": {"revision": expected["fingerprint"], "version": "1.4.1"}}
     lock_path = SOURCE / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
     lock_raw = read_regular(lock_path)
-    require(hashlib.sha256(lock_raw).hexdigest() == LOCK_SHA
+    require(RESOLVED_LOCK_SHA is not None
+            and hashlib.sha256(lock_raw).hexdigest() == RESOLVED_LOCK_SHA
             and package_rows(lock_raw)["equatable"] == expected_pin,
             "Only the exact original Equatable1.4.1 Main56 pin may be approved")
     checkout_stage = "after-resolve" if stage == "before-app" else stage
@@ -969,17 +1167,38 @@ def main():
     require(request_path.is_relative_to(SOURCE) and not request_path.is_symlink()
             and request_path.stat().st_size <= 65536, "Bounded checked-in request required")
     request = json.loads(request_path.read_bytes())
-    require(set(request) == {"schema", "readyForBuild", "nativeManifestSHA256", "artifacts",
-                             "appBuildAccepted", "releaseAccepted"}, "Closed build request required")
-    require(request["schema"] == "pinkha-hosted-current-native-build-request-v1"
-            and request["readyForBuild"] is True
+    require(set(request) == {"schema", "readyForBuild", "rootWindow", "nativeManifestSHA256",
+                             "frameworkExpandedBytes", "frameworkArchiveBytes", "artifacts",
+                             "nativeOrigin", "nativeProductsOrigin", "swiftOrigin",
+                             "swiftOwnerOrigin", "moduleTrees", "sdkRevision", "sdkMarkerSHA256",
+                             "appBuildAccepted", "releaseAccepted"}, "Closed current build request required")
+    require(request["schema"] == "pinkha-hosted-current-native-build-request-v2"
+            and request["readyForBuild"] is True and isinstance(request["rootWindow"], str)
+            and 0 < len(request["rootWindow"]) <= 4096
             and request["nativeManifestSHA256"] == MANIFEST_SHA
+            and request["sdkRevision"] == SDK_PIN and request["sdkMarkerSHA256"] == SDK_MARKER_SHA
             and request["appBuildAccepted"] is False and request["releaseAccepted"] is False,
-            "Explicit fresh build request required")
-    require(set(request["artifacts"]) == {"framework", "provenance"}, "Two frozen artifact bindings required")
+            "Explicit fresh current source/product build request required")
+    require(set(request["artifacts"]) == {"nativeProducts", "nativeEvidence", "swiftEvidence", "swiftOwner"}
+            and all(isinstance(row, dict) and set(row) == {"url", "bytes", "sha256"}
+                    and type(row["bytes"]) is int and 0 < row["bytes"] <= 512 * 1024 ** 2
+                    for row in request["artifacts"].values()), "Four frozen actual input artifacts required")
+    require(type(request["frameworkExpandedBytes"]) is int and request["frameworkExpandedBytes"] > 0
+            and type(request["frameworkArchiveBytes"]) is int
+            and 0 < request["frameworkArchiveBytes"] <= 512 * 1024 ** 2
+            and sum(row["bytes"] for row in request["artifacts"].values())
+                + request["frameworkArchiveBytes"] + request["frameworkExpandedBytes"]
+                + 96 * 1024 ** 2 <= 2 * GIB,
+            "Current input archives, installed framework and bounded original retention must fit the original 2 GiB input estimate")
+    require(os.environ.get("GITHUB_REPOSITORY") == "davidpovarsky/anytype-swift"
+            and os.environ.get("GITHUB_JOB") == "current-app"
+            and all(re.fullmatch(r"[1-9][0-9]*", os.environ.get(key, "")) is not None
+                    for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")),
+            "Actual original hosted App workflow identity required")
     ENV = dict(os.environ, DEVELOPER_DIR="/Applications/Xcode_27.app/Contents/Developer",
                PINKHA_ANY_NATIVE_ARTIFACT="verified-unified-v1", PINKHA_NATIVE_T2_AUTHORIZED_READ_V1="1")
-    # Credentials are neither required by these public inputs nor included in receipts.
+    # The existing Actions credential is used only by the bounded artifact reader;
+    # no compiler, resolver, git child or receipt receives it.
     ENV.pop("GH_TOKEN", None)
     ENV.pop("GITHUB_TOKEN", None)
     INITIAL_FREE = shutil.disk_usage(ROOT).free
@@ -1001,14 +1220,29 @@ def main():
     version = text_command("xcode-version", ["xcodebuild", "-version"]).strip()
     require(version == "Xcode 27.0\nBuild version 27A266a", "Exact Xcode27A266a required")
     text_command("xcode-sdks", ["xcodebuild", "-showsdks"])
-    text_command("swift-version", ["swift", "--version"])
+    actual_swift_version = text_command("swift-version", ["swift", "--version"])
     text_command("host-cpus", ["sysctl", "-n", "hw.ncpu"])
     text_command("host-memory", ["sysctl", "-n", "hw.memsize"])
     before = source_state("before")
     sdk = verify_source_contract()
-    framework = download_artifact("framework", request["artifacts"]["framework"])
-    provenance = download_artifact("provenance", request["artifacts"]["provenance"])
-    expected_native, identity = load_native_provenance(provenance, framework)
+    current_reader = load_current_input_reader()
+    module_inputs = verify_current_module_trees(request["moduleTrees"], current_reader.MODULE_ROOTS)
+    products = download_artifact("nativeProducts", request["artifacts"]["nativeProducts"], request["nativeProductsOrigin"])
+    provenance = download_artifact("nativeEvidence", request["artifacts"]["nativeEvidence"], request["nativeOrigin"])
+    swift_evidence = download_artifact("swiftEvidence", request["artifacts"]["swiftEvidence"], request["swiftOrigin"])
+    swift_owner = download_artifact("swiftOwner", request["artifacts"]["swiftOwner"], request["swiftOwnerOrigin"])
+    for credential in ("GH_TOKEN", "GITHUB_TOKEN"):
+        os.environ.pop(credential, None)
+    current_reader.configure(globals())
+    framework, expected_native, identity, current_native_product, native_input_admission, runtime = load_native_provenance(
+        provenance, products, request["nativeOrigin"], request["nativeProductsOrigin"], current_reader)
+    require(framework.stat().st_size == request["frameworkArchiveBytes"],
+            "Actual retained inner native archive exceeds or differs from its admitted allocation")
+    require(sum(row["bytes"] for row in expected_native.values()) == request["frameworkExpandedBytes"],
+            "Actual native inventory must equal the admitted input allocation")
+    current_generated_swift = current_reader.admit_generated_swift(
+        swift_evidence, swift_owner, request["swiftOrigin"], request["swiftOwnerOrigin"],
+        read_regular(SOURCE / CURRENT_MANIFEST_PATH), runtime, before, actual_swift_version)
     unpack_native(framework, expected_native)
     bare = ROOT / "canonical-hanlin.git"
     run("sdk-source-init", ["git", "init", "--bare", str(bare)])
@@ -1016,13 +1250,30 @@ def main():
                              "--depth=1", sdk["repository"], SDK_PIN], 600, GIB)
     run("sdk-materialize", [sys.executable, str(SOURCE / "Tools/Hanlin/prepare_sdk.py"),
                             "--source", str(bare)], 180, 128 * 1024 ** 2)
+    sdk_marker_path = SOURCE / "Dependencies/Hanlin/.pinkha-source.json"
+    sdk_marker = read_regular(sdk_marker_path)
+    sdk_record = json.loads(sdk_marker)
+    require(hashlib.sha256(sdk_marker).hexdigest() == SDK_MARKER_SHA
+            and sdk_record["revision"] == SDK_PIN and len(sdk_record["files"]) == 1025,
+            "Genuine complete current canonical import differs")
+    sdk_materialization = write(EVIDENCE / "current-sdk-materialization.json", {
+        "schema": "pinkha-current-hosted-canonical-sdk-import-v1",
+        "status": "PASS_ORIGINAL_IMPORTER_CURRENT_SOURCE_NOT_PRODUCT_ACCEPTANCE",
+        "revision": SDK_PIN, "sourceFiles": 1025,
+        "sourcePin": file_ref(SOURCE / "Tools/Hanlin/source.json"),
+        "originalImporter": file_ref(SOURCE / "Tools/Hanlin/prepare_sdk.py"),
+        "marker": file_ref(sdk_marker_path),
+        "originalCommand": file_ref(EVIDENCE / "commands/sdk-materialize/result.json"),
+        "originalLog": file_ref(EVIDENCE / "commands/sdk-materialize/original.log"),
+        "sdkProductAcceptanceClaimed": False, "testsExecuted": 0})
     verify_dependencies("before", expected_native, identity)
-    run("resolve-frozen-packages", ["xcodebuild", "-resolvePackageDependencies", "-project",
-                                    str(SOURCE / "Anytype.xcodeproj"), "-scheme", "Anytype",
-                                    "-clonedSourcePackagesDirPath", str(APP_DERIVED / "SourcePackages"),
-                                    "-onlyUsePackageVersionsFromResolvedFile"], 1800, 5 * GIB)
+    resolver_seed = stage_main56_seed()
+    run("resolve-current-main56", ["xcodebuild", "-resolvePackageDependencies", "-project",
+                                  str(SOURCE / "Anytype.xcodeproj"), "-scheme", "Anytype",
+                                  "-clonedSourcePackagesDirPath", str(APP_DERIVED / "SourcePackages")],
+        1800, 5 * GIB)
+    effective, main56_resolution = finish_main56_resolution(resolver_seed, before)
     verify_dependencies("after-resolve", expected_native, identity)
-    require(before == source_state("after-resolve"), "Source changed during frozen dependency resolution")
     macro_approval = equatable_macro_approval("before-app")
     settings = ["OTHER_SWIFT_FLAGS=" + FLAGS, "ENABLE_TESTABILITY=YES", "ONLY_ACTIVE_ARCH=YES",
                 "ARCHS=arm64", "SWIFT_OPTIMIZATION_LEVEL=-Onone", "CODE_SIGN_IDENTITY=-",
@@ -1039,23 +1290,33 @@ def main():
         ORIGINAL_APP_CALLER_SHA, {"SOURCE": SOURCE, "APP_DERIVED": APP_DERIVED,
                                   "EVIDENCE": EVIDENCE, "sha": sha, "write": write})
     compiler_check()
-    membership_path = SOURCE / "Tools/PinkhaDualEngineRuntime/warm_focus_editor/source-membership.json"
-    membership_raw = read_regular(membership_path)
-    require(hashlib.sha256(membership_raw).hexdigest()
+    original_membership_path = SOURCE / "Tools/PinkhaDualEngineRuntime/warm_focus_editor/source-membership.json"
+    original_membership_raw = read_regular(original_membership_path)
+    require(hashlib.sha256(original_membership_raw).hexdigest()
             == "cf0ef3114f0abc5ecdbd27fbf3f6e322ad8987a04d40b1d50b5ea8b647aa256d",
-            "Exact original runtime compiler membership differs")
+            "Exact complete original runtime membership remains required")
+    original_membership = json.loads(original_membership_raw)
+    membership_path = SOURCE / CURRENT_MEMBERSHIP_PATH
+    membership_raw = read_regular(membership_path)
+    require(hashlib.sha256(membership_raw).hexdigest() == CURRENT_MEMBERSHIP_SHA,
+            "Frozen current complete compiler membership differs")
     membership = json.loads(membership_raw)
-    require(membership["schema"] == "pinkha-priority-warm-source-membership-v1"
-            and len(membership["native"]) == 62 and len(membership["ui"]) == 10,
-            "Original complete App62 and Stage1UI10 membership required")
+    extra_source = "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift"
+    require(membership["schema"] == "pinkha-hosted-current-source-membership-v1"
+            and membership["native"] == sorted(original_membership["native"] + [extra_source])
+            and membership["ui"] == original_membership["ui"]
+            and membership["addedNativePaths"] == [extra_source]
+            and len(membership["native"]) == 63 and len(membership["ui"]) == 10,
+            "All original App62 and Stage1UI10 inputs plus the current structural UIKit source required")
     membership_record, _ = retain_compiler_file(membership_path,
         EVIDENCE / "compiler-originals/runtime-source-membership.json", SOURCE,
         {"deadline": min(DEADLINE, time.monotonic() + 120), "files": 0, "bytes": 0})
     native_compiler_originals = retain_actual_compiler_inputs(
-        "app", APP_DERIVED, SOURCE, membership["native"], before)
+        "app", APP_DERIVED, SOURCE, membership["native"], effective)
     verify_dependencies("after-app", expected_native, identity)
     macro_after_app = equatable_macro_approval("after-app", macro_approval)
-    require(before == source_state("after-app"), "Source changed during App compilation")
+    require(effective == source_state("after-app", resolved_lock=RESOLVED_LOCK_SHA),
+            "Effective compiler source changed during App compilation")
     ui_source = ROOT / "ui-source"
     ui_source.mkdir()
     selected = [n for n in git("ui-source-files", "ls-files", "-z", "PinkhaStage1Acceptance").split("\0") if n]
@@ -1085,7 +1346,7 @@ def main():
     required_ui = sorted(name for name in selected if name.endswith(".swift"))
     require(required_ui == sorted(membership["ui"]), "Complete original UI source membership differs")
     ui_compiler_originals = retain_actual_compiler_inputs(
-        "ui", ROOT / "ui-derived", ui_source, required_ui, before)
+        "ui", ROOT / "ui-derived", ui_source, required_ui, effective)
     generated_before_identity = {
         row["path"]: (row["bytes"], row["sha256"], row["originalMode"])
         for row in generated_before["files"]}
@@ -1105,7 +1366,14 @@ def main():
         "testsExecuted": 0, "legacyWarmProducerSchemaClaimed": False})
     verify_dependencies("after-ui", expected_native, identity)
     macro_after_ui = equatable_macro_approval("after-ui", macro_approval)
-    require(before == source_state("after-ui"), "Source changed during UI compilation")
+    require(effective == source_state("after-ui", resolved_lock=RESOLVED_LOCK_SHA),
+            "Effective compiler source changed during UI compilation")
+    main56_resolution["checkoutProofs"] = {
+        stage: file_ref(EVIDENCE / ("main56-checkouts-" + stage + ".json"))
+        for stage in ("after-resolve", "after-app", "after-ui")}
+    main56_resolution["sourceAfter"] = file_ref(EVIDENCE / "source-after-ui.json")
+    main56_resolution["status"] = "PASS_GENUINE_FULL_RESOLUTION_AND_UNCHANGED_COMPILER_INPUTS"
+    main56_resolution_ref = write(EVIDENCE / "main56-resolution.json", main56_resolution)
     inventories = {}
     for name in ("app-derived", "ui-derived"):
         base = ROOT / name / "Build/Products"
@@ -1117,10 +1385,27 @@ def main():
                              "app-derived/Build/Products", "ui-derived/Build/Products"], 1200, 2 * GIB)
     receipt = {
         "status": "PASS_HOSTED_CURRENT_MAIN_AND_COMPLETE_UI_BUILD_NOT_ACCEPTANCE",
-        "sourceCommit": EXPECTED, "sourceTree": before["tree"], "sourceUnchanged": True,
+        "sourceCommit": EXPECTED, "sourceTree": before["tree"], "sourceUnchanged": False,
+        "sourceFilesOtherThanResolvedLockUnchanged": True, "effectiveCompilerInputsUnchanged": True,
+        "workflowRun": os.environ["GITHUB_RUN_ID"], "workflowAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+        "workflowJob": os.environ["GITHUB_JOB"], "workflowSourceCommit": EXPECTED,
+        "workflowFile": file_ref(SOURCE / ".github/workflows/pinkha-current-native-build.yml"),
+        "sourceBefore": file_ref(EVIDENCE / "source-before.json"),
+        "sourceAfter": file_ref(EVIDENCE / "source-after-ui.json"),
+        "sourceAfterResolve": file_ref(EVIDENCE / "source-after-resolve.json"),
+        "main56Resolution": main56_resolution_ref,
+        "intermediateSourceSnapshots": {
+            "afterResolve": file_ref(EVIDENCE / "source-after-resolve.json"),
+            "afterApp": file_ref(EVIDENCE / "source-after-app.json")},
+        "currentModuleInputs": module_inputs, "currentNativeProduct": current_native_product,
+        "currentNativeInputAdmission": native_input_admission,
+        "currentGeneratedSwift": current_generated_swift,
+        "currentSDKMaterialization": sdk_materialization,
         "nativeSourceManifestSHA256": MANIFEST_SHA, "sdkRevision": SDK_PIN,
-        "sdkMarkerSHA256": SDK_MARKER_SHA, "lockSHA256": LOCK_SHA,
+        "sdkMarkerSHA256": SDK_MARKER_SHA, "lockSHA256": RESOLVED_LOCK_SHA,
+        "originalLockSeedSHA256": LOCK_SHA,
         "nativeIdentity": identity, "controllerSHA256": sha(Path(__file__)),
+        "toolchain": {"xcode": version, "swift": actual_swift_version},
         "commands": COMMANDS, "productsInventory": inventory_ref,
         "equatableMacroApproval": {"beforeApp": macro_approval["evidence"],
                                    "afterApp": macro_after_app["evidence"],

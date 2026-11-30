@@ -1,0 +1,145 @@
+{
+  "schema": "pinkha-independent-current-app-main56-source-review-v1",
+  "status": "PASS_SCOPED_SOURCE_REVIEW_RUNTIME_PENDING",
+  "reviewer": "miniapps_otzaria",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceBaseCommit": "cb9430da8b84e4e0c3c54ab3d3aa63de57cfed5d",
+  "selected": {
+    "caller": {
+      "path": "Tools/PinkhaHostedAcceptance/build_current.py",
+      "gitBlob": "0e79db3e3d3bd5b0e53fd4653dbb49411a36aedc",
+      "bytes": 82768,
+      "sha256": "43ebcbcb19dac31690874f80753a30367bd291e181c6959751e0b1b88672e2ff"
+    },
+    "reader": {
+      "path": "Tools/PinkhaHostedAcceptance/current_inputs.py",
+      "gitBlob": "2fd26781e03fd3b7ba818258db99bd11be6644d8",
+      "bytes": 76756,
+      "sha256": "10c31e9594042659ebc41db9741abb1a98f3a10e6239b582966f61ff5ea16970"
+    },
+    "specification": {
+      "path": "Tools/PinkhaHostedAcceptance/current-main56-inputs.json",
+      "gitBlob": "a6e30f428982a444ae24aee979334bbf02f394f8",
+      "bytes": 23313,
+      "sha256": "f40a85ca81aff02fb0f1dc14a1d1e1ab07c6e30a1e42c2f8d507c15c255d316a"
+    },
+    "fullInverse": {
+      "gitBlob": "f68bb1e91a6212cd5184d92d09cf3e672394ed71",
+      "bytes": 182885,
+      "sha256": "5945d4aca8a54b3477a6e7330949e7eeb084f94ed52cf3755ef40c6b5df13e12"
+    }
+  },
+  "scope": [
+    "Original full App Main56 seed and the explicit two-pin authored resolver input.",
+    "One genuine full Xcode resolver, exact generated56 lock, actual checkouts at three stages, and source-only-lock difference.",
+    "Complete module/manifest preservation, current source identity versus separately retained native and generated-Swift origins.",
+    "Correction of the one historical macro-lock equality that would otherwise refuse before App compilation."
+  ],
+  "originalInput": {
+    "gitBlob": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee",
+    "bytes": 15183,
+    "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+    "approvedTableGit": "4b27884c734515c336d25fb6da4f50b63ea99864",
+    "authoredInputGit": "9766a4add350a617011bedd72d1ab3a9256d170f",
+    "authoredInputSHA256": "8ffff8df9fc6a4a501b931812477268bf97491b44e934f8131e3757a09150eaa",
+    "unchangedOriginHash": "53f821c1d981dd770367845c431dbb8a1ae3a277a16bdb82e429c09ee20e2397",
+    "pinIdentities": 56,
+    "otherWholePinRowsUnchanged": 54,
+    "changedPinIdentities": [
+      "swift-asn1",
+      "torahinspectorkit"
+    ],
+    "explicitChanges": [
+      {
+        "identity": "swift-asn1",
+        "before": {
+          "revision": "a54383ada6cecde007d374f58f864e29370ba5c3",
+          "version": "1.3.2"
+        },
+        "after": {
+          "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+          "version": "1.7.4"
+        }
+      },
+      {
+        "identity": "torahinspectorkit",
+        "before": {
+          "revision": "414e0d3e95d53509381d233a23fcdd28ef24167a"
+        },
+        "after": {
+          "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+        }
+      }
+    ],
+    "authoredInputIsGenuineResolverOutput": false
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "result": "PASS",
+      "finding": "Two unique literal operations independently reproduce the 15,183-byte authored seed and reverse to the exact original01be. Ordered pin identities, other54 whole rows, all non-pin metadata and original originHash remain unchanged; the complete approved states match the independently retained4b278 table."
+    },
+    {
+      "id": "F2",
+      "result": "PASS",
+      "finding": "stage_main56_seed retains the whole original seed, separately labels the authored input, and allows exactly two state changes. It pins the specification hash, checks the original regular lock/mode and performs whole readback. No production Package.swift or module-source addition is used to force resolution."
+    },
+    {
+      "id": "F3",
+      "result": "PASS_SOURCE_ONLY",
+      "finding": "The original xcodebuild -resolvePackageDependencies -project Anytype.xcodeproj -scheme Anytype -clonedSourcePackagesDirPath command runs once. finish_main56_resolution requires that owned command to exit0 and close, validates all56 unique remote identities/kinds/locations/full states, retains the actual lock and binds RESOLVED_LOCK_SHA to those actual bytes. This review does not claim a successful future resolution."
+    },
+    {
+      "id": "F4",
+      "result": "PASS",
+      "finding": "The clean sourceBefore and effective sourceAfterResolve must have identical HEAD/tree/file membership and exactly one changed path: the genuine workspace Package.resolved. App/UI compilation uses onlyUsePackageVersionsFromResolvedFile and disableAutomaticPackageResolution. after-app and after-ui snapshots must remain exactly the effective compiler inputs."
+    },
+    {
+      "id": "F5",
+      "result": "PASS",
+      "finding": "Three actual Xcode workspace-state/checkout proofs require the complete56 identity set, actual clean Git checkouts and the exact approved revision for every dependency. Extra remote identities are refused. The whole original state and checkout records remain retained at after-resolve, after-app and after-ui."
+    },
+    {
+      "id": "F6",
+      "result": "BLOCKER_CORRECTED",
+      "finding": "The frozen3a4 caller used historical LOCK_SHA01be in equatable_macro_approval after the genuine current lock had necessarily changed. Selected0e79 replaces only that predicate with non-null RESOLVED_LOCK_SHA and exact actual whole-lock equality. All original Equatable1.4.1 revision, package/location, manifest,147-byte0600 record, exact reuse and read-only later approval checks remain byte-exact."
+    },
+    {
+      "id": "F7",
+      "result": "PASS_SCOPED",
+      "finding": "Current source/module guards and original target membership remain distinct from the22 package cohort. The source-visible bridge profile follower is separate from the original generated map. The generated-Swift reader checks that actual generated selectedSource/protected bytes are committed into the current clean checkout before App compilation. Native and Swift producer origins remain explicit originals rather than being relabeled as the App workflow source."
+    },
+    {
+      "id": "F8",
+      "result": "PASS",
+      "finding": "Final receipt explicitly distinguishes sourceBefore, sourceAfterResolve and sourceAfter; sourceUnchanged=false; sourceFilesOtherThanResolvedLockUnchanged=true; effectiveCompilerInputsUnchanged=true. main56Resolution is a retained JSON file_ref with originalSeed/authoredInputSeed/generatedLock/approvedInputSpecification/resolverCommand/resolverLog and the three checkoutProofs."
+    }
+  ],
+  "independentMechanicalProof": {
+    "callerOriginalGit": "e9fa60c363668d9e41869f98f4cb219f6f66f3d9",
+    "callerOperations": 43,
+    "callerWholeForwardAndInverse": true,
+    "diagnosticToSelectedMacroOperations": 1,
+    "macroDeltaBytes": 55,
+    "allOtherDiagnosticCallerBytesExact": true,
+    "seedOperations": 2,
+    "seedWholeForwardAndInverse": true,
+    "specAndReaderLiteralBindings": true
+  },
+  "boundedReview": {
+    "primaryBlobsReusedInMemory": true,
+    "sourceEdits": 0,
+    "refsChanged": 0,
+    "workflowDispatches": 0,
+    "childProcesses": 0,
+    "testsExecuted": 0,
+    "artifactReintakes": 0,
+    "fullLifecycleReviewOwner": "root",
+    "nativeAndSwiftReaderReviewOwner": "apple_release"
+  },
+  "limitations": [
+    "No current full App resolver/compiler/test or product result is inferred from this source review or from package-cohort acceptance.",
+    "Actual generated-Swift typecheck and its committed source/profile admission remain runtime inputs, not synthesized references.",
+    "Root owns publication and the single admitted future App execution. This peer does not introduce another runtime gate or replay."
+  ]
+}

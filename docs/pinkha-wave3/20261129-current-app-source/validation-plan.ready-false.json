@@ -1,0 +1,134 @@
+{
+  "schema": "pinkha-current-app-source-validation-plan-v1",
+  "ready": false,
+  "executionOwner": "root",
+  "candidateSourcePin": null,
+  "sourceRegression": {
+    "status": "NOT_RUN",
+    "methods": [
+      "test_original_identity_profile_follower_preserves_every_other_bridge_byte",
+      "test_original_member_mapping_refuses_aliases_and_escape",
+      "test_whole_original_binding_accepts_real_empty_log_shape_and_refuses_drift",
+      "test_authored_main56_input_keeps_original_origin_and_rejects_unreviewed_graph",
+      "test_nested_original_zip_preserves_bytes_and_refuses_symlink_or_case_alias"
+    ],
+    "expectedTests": 5,
+    "command": [
+      "python3",
+      "Tools/PinkhaHostedAcceptance/Tests/test_current_inputs.py",
+      "-v"
+    ],
+    "environment": {
+      "PINKHA_APP_INPUT_TEST_ROOT": "<fresh-owned-existing-fixture-directory>"
+    },
+    "maximumSeconds": 120,
+    "maximumNewOwnedBytes": 16777216,
+    "originalArchiveReaderLiveFloorBytes": 2147483648,
+    "networkRequests": 0,
+    "childCompilers": 0,
+    "fixtures": "Only exact original manifest/profile inputs, approved56 lock data and a small owned ZIP fixture; no native product execution.",
+    "failurePolicy": "All five unique methods must report ok and terminal Ran5/OK; preserve original output on any refusal. No retries or prior cohort replay."
+  },
+  "syntax": {
+    "status": "NOT_RUN",
+    "files": [
+      "Tools/PinkhaHostedAcceptance/build_current.py",
+      "Tools/PinkhaHostedAcceptance/current_inputs.py",
+      "Tools/PinkhaHostedAcceptance/Tests/test_current_inputs.py"
+    ],
+    "permittedCheck": "Actual Python AST-only parse without imports/children/writes on the exact whole frozen bodies; not inferred from V8 string inspection."
+  },
+  "main56": {
+    "completeIdentities": 56,
+    "unchangedStates": 54,
+    "changedPinIdentities": [
+      "swift-asn1",
+      "torahinspectorkit"
+    ],
+    "onlyStateFieldsChanged": true,
+    "originalOriginHash": "53f821c1d981dd770367845c431dbb8a1ae3a277a16bdb82e429c09ee20e2397",
+    "originHashUnchanged": true,
+    "authoredInputIsResolverOutput": false,
+    "wholeInverse": true,
+    "authoredInputSHA256": "8ffff8df9fc6a4a501b931812477268bf97491b44e934f8131e3757a09150eaa",
+    "sourceOfApprovedTable": {
+      "gitBlob": "4b27884c734515c336d25fb6da4f50b63ea99864",
+      "bytes": 295712,
+      "sha256": "5b5a25347c3d94557f2a40f66072f1f40e1601241e532cf1c9c5fc7d92343c48"
+    },
+    "resolverInvocations": 1,
+    "originalSeedGit": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee",
+    "authoredInputGit": "9766a4add350a617011bedd72d1ab3a9256d170f",
+    "originalOriginHashKept": true,
+    "actualResolverOutput": null,
+    "actualCheckoutProofs": null,
+    "acceptanceClaimed": false
+  },
+  "fullApp": {
+    "status": "NOT_RUN",
+    "originalWorkflow": ".github/workflows/pinkha-current-native-build.yml",
+    "job": "current-app",
+    "runnerLabel": "xcode-27",
+    "exactDeveloperDirectory": "/Applications/Xcode_27.app/Contents/Developer",
+    "exactXcode": "Xcode 27.0 / 27A266a",
+    "nativeSourceMembership": 63,
+    "uiSourceMembership": 10,
+    "allOriginal62NativeAnd10UIRetained": true,
+    "additionalNativeSource": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift",
+    "buildModes": [
+      "original complete App build-for-testing",
+      "original complete UI build-for-testing"
+    ],
+    "testsExecutedByBuilder": 0,
+    "descriptors": "Original builder descriptors remain untouched; prebuilt receiver owns explicit UITargetAppPath binding in a separately retained relocated descriptor."
+  },
+  "mountedAcceptance": {
+    "status": "NOT_RUN",
+    "methods": [
+      {
+        "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+        "git": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+        "method": "testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+        "selector": "AnytypeTests/NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+        "kind": "native",
+        "bytes": 69388,
+        "sha256": "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b"
+      },
+      {
+        "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+        "git": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+        "method": "testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+        "selector": "AnytypeTests/NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+        "kind": "native",
+        "bytes": 69388,
+        "sha256": "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+        "git": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+        "method": "testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+        "selector": "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+        "kind": "ui",
+        "bytes": 60112,
+        "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308"
+      }
+    ],
+    "componentUI22SubstitutionAllowed": false,
+    "nativeARMBuildSubstitutionAllowed": false,
+    "standaloneOriginalHeartSelectors": [
+      "AnytypeTests/PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument()",
+      "PinkhaStage1AcceptanceUITests/MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+      "AnytypeTests/PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument()"
+    ],
+    "executionOwner": "miniapps_otzaria via Root integration/grant"
+  },
+  "bindingPrerequisites": [
+    "Root-qualify the real split-generation successor and observed two original artifact identities/prefixes.",
+    "Root publish the exact genuine selectedSource afterimages; retain the authentic map and all19 protected records unchanged.",
+    "Apply the separate one-operand runtime profile follower; verify it against unchanged780 helper and source49d.",
+    "Bind actual29 module trees, including generated ProtobufMessages/Services, and exact final source/workflow commit.",
+    "Root review/activate the closed request and allocate the single full App build lane.",
+    "Genuine full Xcode resolve must produce all56 approved remote identities and complete actual checkouts; preserve original/authored/generated locks.",
+    "Actual App/UI Products and same-source companion must pass the separate prebuilt mounted receiver before runtime acceptance."
+  ]
+}

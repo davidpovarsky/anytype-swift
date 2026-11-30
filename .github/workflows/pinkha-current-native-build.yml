@@ -15,6 +15,9 @@ concurrency:
 
 jobs:
   current-app:
+    permissions:
+      contents: read
+      actions: read
     runs-on: xcode-27
     timeout-minutes: 360
     steps:
@@ -32,6 +35,7 @@ jobs:
           PINKHA_CI_SOURCE: ${{ github.workspace }}
           PINKHA_CI_WORK: ${{ runner.temp }}/pinkha-current-native-${{ github.run_id }}-${{ github.run_attempt }}
           PINKHA_CI_EXPECTED: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: >-
           python3 Tools/PinkhaHostedAcceptance/build_current.py
           --source "$PINKHA_CI_SOURCE"

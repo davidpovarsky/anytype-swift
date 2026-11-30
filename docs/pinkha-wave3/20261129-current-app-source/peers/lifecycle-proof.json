@@ -1,0 +1,354 @@
+{
+  "all55ForwardReverseOperationsExact": true,
+  "execution": {
+    "artifactDownloads": 0,
+    "candidateImports": 0,
+    "compilerInvocations": 0,
+    "hostCalls": 0,
+    "runObservations": 0,
+    "sourceRefMutations": 0,
+    "testsRun": 0
+  },
+  "files": [
+    {
+      "after": {
+        "bytes": 82768,
+        "gitBlob": "0e79db3e3d3bd5b0e53fd4653dbb49411a36aedc",
+        "sha256": "43ebcbcb19dac31690874f80753a30367bd291e181c6959751e0b1b88672e2ff"
+      },
+      "before": {
+        "bytes": 63679,
+        "gitBlob": "e9fa60c363668d9e41869f98f4cb219f6f66f3d9",
+        "sha256": "ffbf2865466f8399cbafc66f880a89af0679e3a122f076edaf47c820e64f15d8"
+      },
+      "key": "caller",
+      "operations": 43,
+      "path": "Tools/PinkhaHostedAcceptance/build_current.py",
+      "primaryAfterMatched": true,
+      "wholeForwardReverse": true
+    },
+    {
+      "after": {
+        "bytes": 76756,
+        "gitBlob": "2fd26781e03fd3b7ba818258db99bd11be6644d8",
+        "sha256": "10c31e9594042659ebc41db9741abb1a98f3a10e6239b582966f61ff5ea16970"
+      },
+      "before": null,
+      "key": "helper",
+      "operations": 1,
+      "path": "Tools/PinkhaHostedAcceptance/current_inputs.py",
+      "primaryAfterMatched": true,
+      "wholeForwardReverse": true
+    },
+    {
+      "after": {
+        "bytes": 12632,
+        "gitBlob": "10cc27ada912bda91ae259835660fd0ec4a52f6a",
+        "sha256": "15f19f024749ef4379961beee987a315daaf216e57fedaeea0a90545dcb45f21"
+      },
+      "before": null,
+      "key": "tests",
+      "operations": 1,
+      "path": "Tools/PinkhaHostedAcceptance/Tests/test_current_inputs.py",
+      "primaryAfterMatched": true,
+      "wholeForwardReverse": true
+    },
+    {
+      "after": {
+        "bytes": 23313,
+        "gitBlob": "a6e30f428982a444ae24aee979334bbf02f394f8",
+        "sha256": "f40a85ca81aff02fb0f1dc14a1d1e1ab07c6e30a1e42c2f8d507c15c255d316a"
+      },
+      "before": null,
+      "key": "main56",
+      "operations": 1,
+      "path": "Tools/PinkhaHostedAcceptance/current-main56-inputs.json",
+      "primaryAfterMatched": true,
+      "wholeForwardReverse": true
+    },
+    {
+      "after": {
+        "bytes": 6892,
+        "gitBlob": "204d69d453621d123e13617c3b48f0537e856e26",
+        "sha256": "7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb"
+      },
+      "before": null,
+      "key": "membership",
+      "operations": 1,
+      "path": "Tools/PinkhaHostedAcceptance/current-source-membership.json",
+      "primaryAfterMatched": true,
+      "wholeForwardReverse": true
+    },
+    {
+      "after": {
+        "bytes": 2304,
+        "gitBlob": "248e5238f8f706ad8bcf639f82675c545fac846c",
+        "sha256": "fdb33eaf719fe7219390bc9abbb89e337bb18e48146b6b8f10e008370cf32417"
+      },
+      "before": {
+        "bytes": 2206,
+        "gitBlob": "499421f5373ed6eaf63a324b64ddce0a4a133ff1",
+        "sha256": "14d9c7174eba3c586c3ab4ff2e8c7eab73b3d025f89779f4959c8a4520e4ce18"
+      },
+      "key": "workflow",
+      "operations": 2,
+      "path": ".github/workflows/pinkha-current-native-build.yml",
+      "primaryAfterMatched": true,
+      "wholeForwardReverse": true
+    },
+    {
+      "after": {
+        "bytes": 4422,
+        "gitBlob": "02c0e863716652ac5239dfd757068699a8852b30",
+        "sha256": "164d8485e1bfecf68cb156afa106b0fb8cc2a8e9b01312932204eb1e162db479"
+      },
+      "before": {
+        "bytes": 807,
+        "gitBlob": "ccab74aa00c216d30583da7057eabcaf6a06c90d",
+        "sha256": "2040193e905f178529eded2c1fd4b81b41610e407ce118c9093c493b977fb408"
+      },
+      "key": "request",
+      "operations": 5,
+      "path": "Tools/PinkhaHostedAcceptance/request.json",
+      "primaryAfterMatched": true,
+      "wholeForwardReverse": true
+    },
+    {
+      "after": {
+        "bytes": 2843,
+        "gitBlob": "dac076c6daa331e196cbdedd0c911f7bbb1d5b72",
+        "sha256": "a10c42ed1ad21521b47ef45a4d1773fb1f62e0e1863918b2b92a616eae94d90e"
+      },
+      "before": {
+        "bytes": 2843,
+        "gitBlob": "97f6ad09e374e6cc62b83d801d671f6b9b74c7ca",
+        "sha256": "061d3c976311b80560490a0bcee97cba56200adcd97a09987e60c05017559785"
+      },
+      "key": "bridge",
+      "operations": 1,
+      "path": "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
+      "primaryAfterMatched": true,
+      "wholeForwardReverse": true
+    }
+  ],
+  "inverseAlgorithm": "UTF8 whole-line LCS splices, byte offsets sequential in the forward candidate, reverse in reverse order",
+  "macroConsumer": {
+    "after": "require(RESOLVED_LOCK_SHA is not None\n            and hashlib.sha256(lock_raw).hexdigest() == RESOLVED_LOCK_SHA\n",
+    "before": "require(hashlib.sha256(lock_raw).hexdigest() == LOCK_SHA\n",
+    "otherMacroApprovalPredicatesWholeExact": true,
+    "reviewerDiagnostic": "The first comparison expected only a constant substitution and returned false; complete source inspection showed the additional explicit non-null generated-lock guard. Updated exact comparison restores the whole original function.",
+    "wholeOneLiteralConsumerChange": true
+  },
+  "membership": {
+    "allOriginalPathsPreserved": true,
+    "before": {
+      "bytes": 6200,
+      "git": "87ca2475ce417e6d185158c21b23b4bdbb27c069",
+      "sha256": "cf0ef3114f0abc5ecdbd27fbf3f6e322ad8987a04d40b1d50b5ea8b647aa256d"
+    },
+    "currentNative": 63,
+    "exactOriginalUI": 10,
+    "onlyAddedNative": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift",
+    "originalNative": 62,
+    "uniqueNative": 63,
+    "uniqueUI": 10
+  },
+  "originalCaller": {
+    "bytes": 63679,
+    "git": "e9fa60c363668d9e41869f98f4cb219f6f66f3d9",
+    "sha256": "ffbf2865466f8399cbafc66f880a89af0679e3a122f076edaf47c820e64f15d8"
+  },
+  "originalTerminalFailureTailWholeExact": true,
+  "primaryReadScope": "Whole primary Git caller, reader, inverse, request, membership, Main56 spec, original caller/membership and Swift caller/completed helper/hosted helper/completed input spec plus job46ab. Added test body was authenticated from the whole primary inverse, not run; workflow and bridge afterimages were fetched directly.",
+  "schema": "pinkha-independent-current-app-lifecycle-reader-byte-proof-v1",
+  "sourceRefs": [
+    {
+      "bytes": 82768,
+      "git": "0e79db3e3d3bd5b0e53fd4653dbb49411a36aedc",
+      "role": "caller",
+      "sha256": "43ebcbcb19dac31690874f80753a30367bd291e181c6959751e0b1b88672e2ff"
+    },
+    {
+      "bytes": 76756,
+      "git": "2fd26781e03fd3b7ba818258db99bd11be6644d8",
+      "role": "reader",
+      "sha256": "10c31e9594042659ebc41db9741abb1a98f3a10e6239b582966f61ff5ea16970"
+    },
+    {
+      "bytes": 182885,
+      "git": "f68bb1e91a6212cd5184d92d09cf3e672394ed71",
+      "role": "inverse",
+      "sha256": "5945d4aca8a54b3477a6e7330949e7eeb084f94ed52cf3755ef40c6b5df13e12"
+    },
+    {
+      "bytes": 4422,
+      "git": "02c0e863716652ac5239dfd757068699a8852b30",
+      "role": "request",
+      "sha256": "164d8485e1bfecf68cb156afa106b0fb8cc2a8e9b01312932204eb1e162db479"
+    },
+    {
+      "bytes": 6892,
+      "git": "204d69d453621d123e13617c3b48f0537e856e26",
+      "role": "membership",
+      "sha256": "7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb"
+    },
+    {
+      "bytes": 23313,
+      "git": "a6e30f428982a444ae24aee979334bbf02f394f8",
+      "role": "spec",
+      "sha256": "f40a85ca81aff02fb0f1dc14a1d1e1ab07c6e30a1e42c2f8d507c15c255d316a"
+    },
+    {
+      "bytes": 57846,
+      "git": "32eb3c5daf9ec2d056cd860559cf113f07e55d92",
+      "role": "swiftCaller",
+      "sha256": "1aa54035f9bf1117a0e8479935d9f7a6d41183a4f20659a5fc22216d51ff6f3d"
+    },
+    {
+      "bytes": 18361,
+      "git": "427732b0606dd66a7621edb246b508238d32104e",
+      "role": "completedHelper",
+      "sha256": "6f800c93a99abaf697dd493c5e6574d309ad34bc0fd92d7945f7292f34b145b1"
+    },
+    {
+      "bytes": 34467,
+      "git": "2032da51fb83f95e7263e1708223fdecbe133f40",
+      "role": "hostedHelper",
+      "sha256": "60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124"
+    },
+    {
+      "bytes": 4233,
+      "git": "cc7694a90756a549d13ab27c1c7f7f164e65272d",
+      "role": "completedSpec",
+      "sha256": "5883ec4ecf61492ee95c369b80bc73d0a7a80031e33a7cf232fc3bf0864fb25f"
+    },
+    {
+      "bytes": 47715,
+      "git": "46ab11e1f61c0cb0c4a0eb625651bfccff6647ba",
+      "role": "swiftJob",
+      "sha256": "2ef16a919d72cd0c02251fa38f48c9fafbae6137276788864c59de73f09dd9fa"
+    }
+  ],
+  "unchangedDeclarations": [
+    {
+      "bytes": 91,
+      "name": "require",
+      "sha256": "dc9761afda67c6b06e584de0ed094c0579d5ee7db4970fec566c656a0339bff9",
+      "wholeExact": true
+    },
+    {
+      "bytes": 304,
+      "name": "remaining",
+      "sha256": "f0259be3f5741bba4be1fc6cc5311f73f41212d3cab9f1f9bd66a3810877f5d0",
+      "wholeExact": true
+    },
+    {
+      "bytes": 438,
+      "name": "sha",
+      "sha256": "68bbe15f0606052ee18fcab087d58526eed9f8da6cb865d98b46515c2aa80c50",
+      "wholeExact": true
+    },
+    {
+      "bytes": 367,
+      "name": "write",
+      "sha256": "bf53e933587069595374eb02423a6af99c43df1bec37e4b88919139c3e058864",
+      "wholeExact": true
+    },
+    {
+      "bytes": 134,
+      "name": "group_absent",
+      "sha256": "a7b70dc1dbb56485dc5b3ef31f0ae565321dfa83fb648c6c31737d84a472436f",
+      "wholeExact": true
+    },
+    {
+      "bytes": 705,
+      "name": "terminate_owned",
+      "sha256": "078d3c78e2e1ede26cf9f11a0d538f6b7b192bfdb683421cbf623df34c66bc73",
+      "wholeExact": true
+    },
+    {
+      "bytes": 6572,
+      "name": "run",
+      "sha256": "a7045f6dcdf31de0ff041d98ed84afd5114c0c704fc43eadfc0f9063534f63fe",
+      "wholeExact": true
+    },
+    {
+      "bytes": 299,
+      "name": "text_command",
+      "sha256": "89bbe35832ce985cf1952ad426eba1787e99671f03601a642892057d48604c79",
+      "wholeExact": true
+    },
+    {
+      "bytes": 208,
+      "name": "git",
+      "sha256": "c7a97196d0ccccfb2fc97490ed74bc12a679a80e548c2aac0bf3c6fd88f707e6",
+      "wholeExact": true
+    },
+    {
+      "bytes": 436,
+      "name": "original_bytes",
+      "sha256": "e49ded4abce8af6bf3636954c011a2c96d30ea95be928ebc84ced9ad80cded52",
+      "wholeExact": true
+    },
+    {
+      "bytes": 3283,
+      "name": "unpack_native",
+      "sha256": "cf6bf5062253cf8534b86066cb07a1c21899361216c8174222a3e9c8e8955ff3",
+      "wholeExact": true
+    },
+    {
+      "bytes": 448,
+      "name": "physical",
+      "sha256": "961b81627fbe856718c60d36bca8778585c1857d01301a2c038143b1b06d22ca",
+      "wholeExact": true
+    },
+    {
+      "bytes": 911,
+      "name": "read_regular",
+      "sha256": "485b3d36329907e4470692d53481d81887a2b4ea54541a1ab4001f6cf5d19cd3",
+      "wholeExact": true
+    },
+    {
+      "bytes": 147,
+      "name": "file_ref",
+      "sha256": "3749cde09f18a91482cc8daac8fb94078e6e3b9201c6fa7ccf85a1d6a006e9a8",
+      "wholeExact": true
+    },
+    {
+      "bytes": 220,
+      "name": "package_rows",
+      "sha256": "5547adeee2d8f831ffac18f6cc747ee207f0fee3dac3123f53d5e37b36ac6acf",
+      "wholeExact": true
+    },
+    {
+      "bytes": 501,
+      "name": "exact_function",
+      "sha256": "dd0451f8d90d299661514890b3debaa4f9a17faea558d0cc75fb1efbce994b6c",
+      "wholeExact": true
+    },
+    {
+      "bytes": 1014,
+      "name": "product_inventory",
+      "sha256": "21e7f9801ac0447bead43c1f1e1a92a33691f44ee4d3430f4f27380c08776ae8",
+      "wholeExact": true
+    },
+    {
+      "bytes": 1988,
+      "name": "retain_compiler_file",
+      "sha256": "85cc7dc9cde382a1ee5e31ba51840a09d934a6965656febfc546759e2429907f",
+      "wholeExact": true
+    },
+    {
+      "bytes": 2620,
+      "name": "retain_generated_ui_project",
+      "sha256": "d8cd9a241b0dea184eede183375d95e04f796ded3edd84e55789acf21e2e141f",
+      "wholeExact": true
+    },
+    {
+      "bytes": 6965,
+      "name": "retain_actual_compiler_inputs",
+      "sha256": "ae3f2c4bcce6b724fbc649de1eeddf2ba87374f6a28d8d24bdb83859a709f463",
+      "wholeExact": true
+    }
+  ]
+}
