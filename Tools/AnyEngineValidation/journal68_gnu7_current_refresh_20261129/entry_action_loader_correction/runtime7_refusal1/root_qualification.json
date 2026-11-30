@@ -1,0 +1,102 @@
+{
+  "schema": "pinkha-root-gnu7-first-runtime-failure-preserved-v1",
+  "status": "FAILED_STRICT_CURRENT_LEAF_IDENTITY_BEFORE_ANY_GNU_ACTION_NO_RETRY",
+  "dispatch": {
+    "gitBlob": "ccb5a0f04b5d9a57ce85ebe894cffb982d526f64",
+    "bytes": 751,
+    "sha256": "0d2d99d2656c9df995489441e9bcdf9aaf72cfa2cddb5666783a76350ff2454e"
+  },
+  "originals": {
+    "notification": {
+      "gitBlob": "48ae8a03ef5c2a2e5c808afad5eb84ab28b35a60",
+      "bytes": 975,
+      "sha256": "26aabbfeb57c44dc0599a84122b6bb2ea64305adb4ababd742d38b63c61fcdcb"
+    },
+    "stdout": {
+      "gitBlob": "d98b50ad248ba797f78ab4c556d53ee331cec547",
+      "bytes": 441,
+      "sha256": "91054887c40b1c9bf6440cefb7225c71f6db94cb2c20a8e3227b7667d0408278"
+    }
+  },
+  "installation": {
+    "gitBlob": "590ea7966fbea123ff96b8563a0bbcf802ea3a32",
+    "bytes": 9669,
+    "sha256": "d667abfea3560c8c6071e524417d817de7165348627e7924287edaa432a6eb9b"
+  },
+  "focused30": {
+    "gitBlob": "f942a462fbbe7dbc869c6cb9fd3be6f0e174bd0c",
+    "bytes": 9647,
+    "sha256": "5a6b9b5d9fb0f46c746735f2ca739bb0e11c4e1b3fa10f40a38995cf72840f5d"
+  },
+  "exactSource": {
+    "core": {
+      "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+      "bytes": 120332,
+      "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+    },
+    "supervisor": {
+      "gitBlob": "f2c2a0878a4750890b97ce2ec60492b110e7a4b5",
+      "bytes": 90555,
+      "sha256": "0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e"
+    },
+    "parent": {
+      "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e",
+      "bytes": 69621,
+      "sha256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a"
+    },
+    "entry": {
+      "gitBlob": "20d30e5befa8b2b6626cca5a548d62681721d76d",
+      "bytes": 6844,
+      "sha256": "7c01c45dae854ead0aebc9738e0399a8fd8539772c30985cc5a47858312c373d"
+    },
+    "installer": {
+      "gitBlob": "6096d6f2d8e6efd01b5f9d2700c80e092e5d3cde",
+      "bytes": 959933,
+      "sha256": "0c01b37c197733f8035602f14f4e606ad8cb37a96b8f1c4639074d94410fda0b"
+    }
+  },
+  "originalJob": {
+    "id": "job_1f843ba3dd88",
+    "source": "script_run@host_299cf75f6b338ecd",
+    "host": "host_299cf75f6b338ecd",
+    "status": "failed",
+    "exitCode": 1,
+    "start": "2026-11-30T00:06:36.370004+00:00",
+    "end": "2026-11-30T00:06:36.578642+00:00",
+    "durationSeconds": 0.21,
+    "error": null,
+    "outputTruncated": false,
+    "timeoutSeconds": 90
+  },
+  "exactReturnedOwnerOutput": {
+    "actualKnownGroupIDs": [],
+    "actualOwnedCommandRows": 0,
+    "createdArtifacts": [],
+    "declaredOwnedCommands": 1,
+    "elapsedSeconds": 0.10081489849835634,
+    "error": {
+      "message": "GNU finite inputs: already admitted leaf still has the complete recorded identity",
+      "type": "RuntimeError"
+    },
+    "observation": null,
+    "originalF9Rows": [],
+    "originalJobQualification": false,
+    "schema": "pinkha-journal68-gnu-owner-failure-v1",
+    "status": "FAIL",
+    "terminalCandidate": null,
+    "testEvents": 0
+  },
+  "interpretation": {
+    "GNUActions": 0,
+    "processGroupsCreated": 0,
+    "artifactsCreated": 0,
+    "nativeEvents": 0,
+    "newRuntimeAcceptance": false,
+    "unknownSpecificPath": true,
+    "unknownChangedFields": true,
+    "retained19Unchanged": true,
+    "installationAndFocused30RemainSeparatelyValid": true
+  },
+  "next": "One separately reviewed finite metadata comparison against the existing50-file current ledger; no generic identity/timestamp normalization, no whole-input content replay, no automatic runtime retry.",
+  "allPriorAttemptsPreserved": true
+}
