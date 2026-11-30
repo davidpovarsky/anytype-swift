@@ -1,0 +1,142 @@
+{
+  "schema": "pinkha-current-app4-save-message-import-source-proof-v1",
+  "status": "SOURCE_ONLY_ONE_EXPLICIT_IMPORT_REVIEWED",
+  "compiledSource": "4fd6067478d80e1cc60465357e4a3265c1d0a665",
+  "currentParent": "7e2ae31949e32d84dc4509d386c931b1c32e51b5",
+  "fix": {
+    "schema": "pinkha-current-app4-save-message-direct-import-full-inverse-v1",
+    "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift",
+    "compiledSource": "4fd6067478d80e1cc60465357e4a3265c1d0a665",
+    "currentParent": "7e2ae31949e32d84dc4509d386c931b1c32e51b5",
+    "before": {
+      "gitBlob": "6eec820279ed6b64682159b9c1b6f5eb92c96508",
+      "bytes": 3785,
+      "sha256": "63ce14ee38aa5dd00890412af6c422c92c50ccd1ba3bc98d4f3e64cb90e16126",
+      "gitMode": "100644"
+    },
+    "after": {
+      "gitBlob": "892c15ee199801c36d5967df1eb7d6606ccc1f01",
+      "bytes": 3816,
+      "sha256": "8975975e0501758ff59eda4386e7ee0183c70002a8c2fd22701b5765fb3b83fe",
+      "gitMode": "100644"
+    },
+    "operations": [
+      {
+        "before": "import HanlinHostContracts\n",
+        "after": "import HanlinHostContracts\nimport HanlinPlatformContracts\n",
+        "count": 1
+      }
+    ],
+    "wholeForwardAndInverse": true,
+    "allNonImportBytesExact": true,
+    "sourceOnly": true,
+    "compilerInvocations": 0
+  },
+  "scope": {
+    "filesChanged": 1,
+    "functionsChanged": 0,
+    "nonImportBytesExact": true,
+    "pbxChanged": false,
+    "sdkRevisionChanged": false,
+    "packageRequirementChanged": false,
+    "compilerInvocations": 0
+  },
+  "api": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+    "gitBlob": "21850d5a3d5282e54debdc11cf008dc5b6dd4f5d",
+    "bytes": 16108,
+    "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+    "declarationLine": 349,
+    "module": "HanlinPlatformContracts",
+    "kind": "public struct HanlinToolInvocationID"
+  },
+  "dependency": {
+    "projectGit": "ae11231a013b9769b0da697502342a6faac9eb4b",
+    "target": "0303ECFA22D8EDAA005C552B",
+    "targetName": "Anytype",
+    "frameworkPhase": "0303ECF822D8EDAA005C552B",
+    "buildFile": "FA6300022F111800006805CC",
+    "product": "FA6200022F111800006805CC",
+    "package": "FA6100022F111800006805CC",
+    "packagePath": "Dependencies/Hanlin/Packages/HanlinPlatform",
+    "productName": "HanlinPlatformContracts",
+    "alreadyDirectlyLinked": true
+  },
+  "siblingScope": {
+    "directory": "Anytype/Sources/Pinkha/AI/Write",
+    "exactCount": 6,
+    "rows": [
+      {
+        "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+        "gitBlob": "23499875b95265a216ec2c38223a49cbc6894668",
+        "bytes": 13336,
+        "sha256": "0655c458db5a55ce7b02352a4782842deaac491237b83889d272ef6f148bbdd5",
+        "mentionsInvocationID": true,
+        "importsDeclaringModule": true,
+        "changed": false
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageRunner.swift",
+        "gitBlob": "e94124b26ab84596536b85f320d31c8658448e1c",
+        "bytes": 2867,
+        "sha256": "513dd3ca87c076b56c32825c3e6d0b2717f9357a89345d7906ca42dc39d70783",
+        "mentionsInvocationID": true,
+        "importsDeclaringModule": true,
+        "changed": false
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinHeartSaveBody.swift",
+        "gitBlob": "1abb97064ce5c85f451b0cdc02c68bfcb546ecf3",
+        "bytes": 19130,
+        "sha256": "dbfc51d0f120977b0dd59a160fb038ccf91479569837b77b5fc1a990977a47fe",
+        "mentionsInvocationID": false,
+        "importsDeclaringModule": false,
+        "changed": false
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinHeartSaveMessageOperation.swift",
+        "gitBlob": "c96adf5be92b592bff51ed2c914d044355a05679",
+        "bytes": 7685,
+        "sha256": "825f23cf66d10992d9885f0f800066fd626baacf6734a0bc81d8f247079afebf",
+        "mentionsInvocationID": false,
+        "importsDeclaringModule": false,
+        "changed": false
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+        "gitBlob": "cb77c90a4aeee72a8927cfe8d8d6e117734628a9",
+        "bytes": 14960,
+        "sha256": "3a9354144bf006724e9c0b5e79631cf2c8894d7c4be3985494a9c42e3b4c7774",
+        "mentionsInvocationID": true,
+        "importsDeclaringModule": true,
+        "changed": false
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift",
+        "gitBlob": "6eec820279ed6b64682159b9c1b6f5eb92c96508",
+        "bytes": 3785,
+        "sha256": "63ce14ee38aa5dd00890412af6c422c92c50ccd1ba3bc98d4f3e64cb90e16126",
+        "mentionsInvocationID": true,
+        "importsDeclaringModule": false,
+        "changed": true
+      }
+    ],
+    "otherUnimportedInvocationIDUses": 0
+  },
+  "retentionBaseline": {
+    "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+    "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinSaveMessageRunner.swift",
+    "primaryContentsStatus": 404,
+    "pathAbsent": true,
+    "newBaselineReviewRowRequired": false
+  },
+  "nextAdmission": {
+    "currentAppFullCompileRequired": true,
+    "all29ModuleTreesUnchanged": true,
+    "fullAppSourceCommitChanges": true,
+    "onlyRequestWindowFollowerRequiredUnlessRootAddsOtherSource": true,
+    "noPriorFullAppOrUIAcceptanceClaimed": true
+  }
+}
