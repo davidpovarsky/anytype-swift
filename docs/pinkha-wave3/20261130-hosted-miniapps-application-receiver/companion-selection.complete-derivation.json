@@ -1,0 +1,99 @@
+{
+  "schema": "pinkha-companion-selector-complete-derivation-v1",
+  "status": "PASS_SOURCE_DATA_FORWARD_REVERSE_ONLY",
+  "originalFile": {
+    "bytes": 70508,
+    "sha256": "1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd",
+    "gitBlob": "bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6"
+  },
+  "selectedFile": {
+    "bytes": 19368,
+    "sha256": "7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035",
+    "gitBlob": "4f5c3112640c32cd0cbb0406436b249a71872d9d"
+  },
+  "originalDefinition": {
+    "bytes": 6867,
+    "sha256": "d066d7a7de58e23be49f5c019a16a4282c059e7ff3359278a946285976f2b2e6",
+    "gitBlob": "6b54b1fe59be706c3590945307f2eac9299d6396"
+  },
+  "firstDerivedDefinition": {
+    "bytes": 6860,
+    "sha256": "59df189aa90260dcec2cc1608f296d332a8609c1a40a299671e1ea3922b69453",
+    "gitBlob": "cc10d56a92fea1063ddb36df6f60a73e8ee9055b"
+  },
+  "selectedDefinition": {
+    "bytes": 7429,
+    "sha256": "935ce50a43530089865424b06801b31d377d8e61471505d39e8a00af3efde8af",
+    "gitBlob": "9bd0144555e1cb2c20d4b2a16f76846219b56a13"
+  },
+  "originalSequentialOperations": [
+    {
+      "offset": 0,
+      "before": "def companion_repository_selection(custody, cfg, binding):",
+      "after": "def repository_selection(custody, cfg, binding):"
+    },
+    {
+      "offset": 243,
+      "before": "len(approved_raw) == 1473281",
+      "after": "len(approved_raw) == 1506899"
+    },
+    {
+      "offset": 313,
+      "before": "b1dc5236ad9c81bb522ab889a462c58beb2fac57487b97cf7c342a1dbbc8c6e9",
+      "after": "3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78"
+    },
+    {
+      "offset": 422,
+      "before": "b6d1d210b265cd4e300e2898a0958928b5a97346",
+      "after": "031b435cd6c09070aab8a2d86bc8768795bc4733"
+    },
+    {
+      "offset": 784,
+      "before": "len(executed_raw) == 1473280",
+      "after": "len(executed_raw) == 1506898"
+    },
+    {
+      "offset": 854,
+      "before": "15b65b5a2394a6f871121c3e5d87b278bc5369e83793eb65fb404e3c2ee71719",
+      "after": "544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1"
+    },
+    {
+      "offset": 963,
+      "before": "c12d720103449bb5335e746a6f1a2f8029bd8c03",
+      "after": "bd26fdc9c3988201287f84cfe6629c3b7e626e49"
+    },
+    {
+      "offset": 1574,
+      "before": "len(helper_raw) == 73198",
+      "after": "len(helper_raw) == 75092"
+    },
+    {
+      "offset": 1638,
+      "before": "b03c6279122efe2ea31968dbee4e84f446a0b3c967b10a99f201b3e0f79f2386",
+      "after": "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758"
+    },
+    {
+      "offset": 1745,
+      "before": "b2dae74212c8e0e6d5970afee166dcf1b920edcb",
+      "after": "73a5c66576aa0e9b51a69e708b8c00c830464522"
+    },
+    {
+      "offset": 2273,
+      "before": "module.join_family_preparation_source(binding[\"source\"],",
+      "after": "module.join_companion_preparation_source(binding[\"source\"],"
+    }
+  ],
+  "preservingSourceHistoryAddition": {
+    "beforeOffset": 6794,
+    "afterOffset": 6794,
+    "before": "",
+    "after": "continuation = approved[\"companionContinuation\"]\n    require(continuation[\"original4fResult\"][\"status\"] == \"FAIL\"\n            and continuation[\"original4fResult\"][\"currentCredit\"] is False\n            and continuation[\"source\"] == binding[\"source\"][\"companionPredecessor\"],\n            \"Failed4f and the later unmodified-five execution must retain separate origins\")\n    history[\"companionPredecessor\"] = {\"source\": continuation[\"source\"],\n        \"originalOutcome\": continuation[\"original4fResult\"],\n        \"currentAcceptanceDerivedFromHistoricalFailure\": False}\n    "
+  },
+  "wholeForwardReverse": true,
+  "original63bcAndAa992HistoricalAssertionsPreserved": true,
+  "newCompanion4fOriginRemainsSeparate": true,
+  "remainderOfNewModule": "NEW_SOURCE_NOT_CLAIMED_AS_UNCHANGED_ORIGINAL",
+  "candidateImports": 0,
+  "functionalTests": 0,
+  "runtimeOrArtifactInvocations": 0
+}

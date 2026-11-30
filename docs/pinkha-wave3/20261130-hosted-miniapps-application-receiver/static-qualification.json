@@ -1,0 +1,319 @@
+{
+  "schema": "pinkha-receiver-application-static-qualification-v1",
+  "status": "PASS_STATIC_WHOLE_SOURCE_INVERSE_AND_AST_RUNTIME_NOT_RUN",
+  "baselineIndexGit": "66525b0c9e49d3df1a28b63d2b3e3ac69e757633",
+  "wholeModifiedPairs": 9,
+  "newFiles": 6,
+  "inverseOperations": 57,
+  "actualAST": [
+    {
+      "path": "Tools/PinkhaHostedMiniApps/application_product_admission.py",
+      "bytes": 39921,
+      "sha256": "cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762",
+      "gitBlob": "3328637a628cc93d35c57357c7e683cd5f6c558d",
+      "status": "AST_PARSE_PASS",
+      "imported": false
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/application_stage_custody.py",
+      "bytes": 7366,
+      "sha256": "07e1d1075c9d1bf3ae1d8af4b3ab3a7322820f3d7f4239930aeeaf9a78cef53e",
+      "gitBlob": "29455de5e20aadd8b488e62f0115d93d7191d815",
+      "status": "AST_PARSE_PASS",
+      "imported": false
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/companion_reuse_admission.py",
+      "bytes": 19368,
+      "sha256": "7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035",
+      "gitBlob": "4f5c3112640c32cd0cbb0406436b249a71872d9d",
+      "status": "AST_PARSE_PASS",
+      "imported": false
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py",
+      "bytes": 75321,
+      "sha256": "2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c",
+      "gitBlob": "a6474280f8b7bfd22743686145823f3cae9d8fb0",
+      "status": "AST_PARSE_PASS",
+      "imported": false
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/current_mounted_admission.py",
+      "bytes": 74627,
+      "sha256": "89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8",
+      "gitBlob": "fdf1afe644d1f08adcaaa64675131a339cbaf25e",
+      "status": "AST_PARSE_PASS",
+      "imported": false
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_context.py",
+      "bytes": 16632,
+      "sha256": "93068fb2e2fac5cc4556908c5e96e8210278c5c1113c85c814b791d74dfcaa98",
+      "gitBlob": "8ab7123ccfa98f54357dfbe012b9bc427d8ac2bc",
+      "status": "AST_PARSE_PASS",
+      "imported": false
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+      "bytes": 37149,
+      "sha256": "a24f602c93132dcd6def798ea9b3d77b677a1c787cc858be00b8bbf6ecd5360e",
+      "gitBlob": "5501fe1093696ee1a6b4f08d383c823dddc8a1a1",
+      "status": "AST_PARSE_PASS",
+      "imported": false
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/run_hosted_files.py",
+      "bytes": 57581,
+      "sha256": "ae2c7919c87ae11b49ee6c24c915f45ba3864ce11a90c5b9be79f2e9527beda7",
+      "gitBlob": "013f4e111b05a8202a6dc679ac69dc5c66535c22",
+      "status": "AST_PARSE_PASS",
+      "imported": false
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/run_hosted_mounted.py",
+      "bytes": 56118,
+      "sha256": "214dee4aaae18b8a313a6a7354040d2a08e84f907fa534984a9b8c61e86fe0d7",
+      "gitBlob": "68f090207b7e340cc1e594c924f95267d43172e8",
+      "status": "AST_PARSE_PASS",
+      "imported": false
+    }
+  ],
+  "astParsesOfFinalPythonBodies": 9,
+  "profiles": [
+    {
+      "profile": "any-files-and-account-isolation",
+      "legacyChangedPointers": [
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_file_isolation_admission.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_file_isolation_admission.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_file_isolation_admission.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_mounted_admission.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_mounted_admission.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_mounted_admission.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_context.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_context.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_context.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_inputs.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_inputs.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_inputs.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_files.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_files.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_files.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_mounted.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_mounted.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_mounted.py/sha256",
+        "/productContract/controls/admission/bytes",
+        "/productContract/controls/admission/gitBlob",
+        "/productContract/controls/admission/sha256",
+        "/productContract/controls/runner/bytes",
+        "/productContract/controls/runner/gitBlob",
+        "/productContract/controls/runner/sha256"
+      ],
+      "unchangedMethods": [
+        [
+          "heart-prepare",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+          600
+        ],
+        [
+          "any-file-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles",
+          1620
+        ]
+      ],
+      "legacyControls": 22,
+      "applicationControls": 25,
+      "originalResourcesInputsTransportAndNativeSwiftExact": true,
+      "actualGraphModuleRootsProductRefsAndAllocationUnbound": true
+    },
+    {
+      "profile": "heart-files-and-isolation",
+      "legacyChangedPointers": [
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_file_isolation_admission.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_file_isolation_admission.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_file_isolation_admission.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_mounted_admission.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_mounted_admission.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_mounted_admission.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_context.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_context.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_context.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_inputs.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_inputs.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_inputs.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_files.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_files.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_files.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_mounted.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_mounted.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_mounted.py/sha256",
+        "/productContract/controls/admission/bytes",
+        "/productContract/controls/admission/gitBlob",
+        "/productContract/controls/admission/sha256",
+        "/productContract/controls/runner/bytes",
+        "/productContract/controls/runner/gitBlob",
+        "/productContract/controls/runner/sha256"
+      ],
+      "unchangedMethods": [
+        [
+          "heart-prepare",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+          600
+        ],
+        [
+          "heart-return-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+          600
+        ],
+        [
+          "heart-file-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay",
+          720
+        ],
+        [
+          "isolation-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+          1620
+        ],
+        [
+          "isolation-native",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback",
+          600
+        ]
+      ],
+      "legacyControls": 22,
+      "applicationControls": 25,
+      "originalResourcesInputsTransportAndNativeSwiftExact": true,
+      "actualGraphModuleRootsProductRefsAndAllocationUnbound": true
+    },
+    {
+      "profile": "mounted-eight",
+      "legacyChangedPointers": [
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_file_isolation_admission.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_file_isolation_admission.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_file_isolation_admission.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_mounted_admission.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_mounted_admission.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1current_mounted_admission.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_context.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_context.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_context.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_inputs.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_inputs.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1hosted_inputs.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_files.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_files.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_files.py/sha256",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_mounted.py/bytes",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_mounted.py/gitBlob",
+        "/controlFiles/Tools~1PinkhaHostedMiniApps~1run_hosted_mounted.py/sha256",
+        "/productContract/controls/admission/bytes",
+        "/productContract/controls/admission/gitBlob",
+        "/productContract/controls/admission/sha256",
+        "/productContract/controls/runner/bytes",
+        "/productContract/controls/runner/gitBlob",
+        "/productContract/controls/runner/sha256"
+      ],
+      "unchangedMethods": [
+        [
+          "heart-prepare",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+          600
+        ],
+        [
+          "heart-return-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+          600
+        ],
+        [
+          "heart-replay-ui",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
+          600
+        ],
+        [
+          "heart-native-readback",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument",
+          600
+        ],
+        [
+          "heart-native-adapter",
+          "AnytypeTests",
+          "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent",
+          600
+        ],
+        [
+          "any-mounted-r2",
+          "AnytypeTests",
+          "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+          300
+        ],
+        [
+          "any-mounted-pending",
+          "AnytypeTests",
+          "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+          300
+        ],
+        [
+          "any-real-warm-cold",
+          "PinkhaStage1AcceptanceUITests",
+          "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+          1200
+        ]
+      ],
+      "legacyControls": 22,
+      "applicationControls": 25,
+      "originalResourcesInputsTransportAndNativeSwiftExact": true,
+      "actualGraphModuleRootsProductRefsAndAllocationUnbound": true
+    }
+  ],
+  "currentJourneyPrimaryRows": [
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift",
+      "bytes": 58367,
+      "sha256": "fbf92e77900cd402e070d53cb280e681967193a56461288d27d23ba9f61bb6eb",
+      "gitBlob": "6daa1935c3d8ad332c157c7a99edbf334e94c381",
+      "sourceCommit": "d717abdddce3f5e05b04d305d57a1934d99eb2a4"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift",
+      "bytes": 40808,
+      "sha256": "d0404dace85948e5f51f82a415b699ed544a35f7b47367cc4dc5e5bb06561775",
+      "gitBlob": "31be704106c46c74dce3f50eb532ceb4739c9235",
+      "sourceCommit": "d717abdddce3f5e05b04d305d57a1934d99eb2a4"
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+      "bytes": 73876,
+      "sha256": "3cbc365d3d156da89978e05b806ec659176344a387b2bc937918e70367484ebb",
+      "gitBlob": "fba042527f5146d00bf0c659aae4fd0e583fed08",
+      "sourceCommit": "d717abdddce3f5e05b04d305d57a1934d99eb2a4"
+    },
+    {
+      "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+      "bytes": 76600,
+      "sha256": "634e077779b5222069388be45f40a81adfffeb1e9e4c06fbdc0a31c7b728b5b7",
+      "gitBlob": "206c8472bdebbe996acf75db1c3a7f6c03d0bfbb",
+      "sourceCommit": "d717abdddce3f5e05b04d305d57a1934d99eb2a4"
+    }
+  ],
+  "original29455SixCopyVerifierUnchanged": true,
+  "candidateImports": 0,
+  "functionalTests": 0,
+  "sourceOrNativeBuilds": 0,
+  "artifactReadsOrDownloads": 0,
+  "hostOrSimulatorCalls": 0,
+  "refsChanged": 0,
+  "actualProductsBound": false,
+  "elapsedSeconds": 0.23691126301127952
+}

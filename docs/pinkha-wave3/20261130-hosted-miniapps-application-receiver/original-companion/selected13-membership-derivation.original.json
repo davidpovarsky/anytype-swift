@@ -1,0 +1,70 @@
+"""Read exact declared source only; never evaluate or install a Swift package."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+
+B = Path(__file__).resolve().parent
+def ref(path):
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+            "gitBlob": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()}
+
+scope = {}
+tree = ast.parse((B / "inspect_closure.py").read_bytes())
+definitions = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom, ast.FunctionDef))]
+exec(compile(ast.Module(body=definitions, type_ignores=[]), "authenticated-static-parser", "exec"), scope)
+manifest_path = B / "source/root-current.swift"
+contract_path = B.parent / "local_agent_adapters1/contract-follower1/application-source.after.json"
+assert ref(manifest_path)["gitBlob"] == "52d5d0de543b0f8dac916587d98e8f2f8ee5f819"
+assert ref(contract_path)["gitBlob"] == "5f3cbbc05652c761cc0fbda01b2b8e189aa21c59"
+manifest = scope["manifest"](manifest_path)
+contract = json.loads(contract_path.read_bytes())
+products = contract["products"]
+assert len(products) == len(set(products)) == 13
+pending = [t for p in products for t in manifest["products"][p]]
+seen = set()
+while pending:
+    name = pending.pop()
+    if name in seen:
+        continue
+    seen.add(name)
+    for item in scope["array"](manifest["targets"][name].get("dependencies", "[]")):
+        if item.startswith('"'):
+            pending.append(scope["literal"](item))
+        else:
+            dependency = scope["call"](item)
+            if dependency["kind"] == "target":
+                pending.append(scope["literal"](dependency["name"]))
+paths = []
+for name in sorted(seen):
+    target = manifest["targets"][name]
+    if target["kind"] == "binaryTarget":
+        continue
+    path = scope["literal"](target["path"]) if "path" in target else "Sources/" + name
+    paths.append({"target": name, "path": path})
+proof_path = B / "packet/compatibility.json"
+proof = json.loads(proof_path.read_bytes())
+rows = {}
+for path in proof["receiverJoin"]["rows"]:
+    matches = [p for p in paths if path == p["path"] or path.startswith(p["path"] + "/")]
+    assert len(matches) == 1, (path, matches)
+    rows[path] = {"declaredTarget": matches[0]["target"], "declaredSourcePath": matches[0]["path"],
+                  "requiredActualEvidence": "SELECTED_INSTALLER_SOURCE_PATH_AND_TRACKED_SOURCE_JOIN_AND_PHYSICAL_INVENTORY",
+                  "actualInstalled": None}
+result = {
+    "schema": "hanlin-selected13-declared-compatibility-membership-v1",
+    "status": "PASS_STATIC_DECLARED_MEMBERSHIP_ONLY",
+    "compatibility": ref(proof_path),
+    "sdkCommit": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+    "fullGeneratedManifest": ref(manifest_path), "applicationSourceContract": ref(contract_path),
+    "products": products, "declaredTargetCount": len(seen),
+    "conditionPolicy": "Conservative declared dependency closure; no Swift manifest evaluation or platform-condition claim.",
+    "rows": rows,
+    "actualInstallation": None, "actualCompilation": None,
+    "noPhysicalMembershipInference": True,
+    "scope": "All 18 named Application rows belong to explicitly selected target source paths. Actual installer membership and whole physical rows remain mandatory. Companion source-only roles are unchanged."
+}
+target = B / "packet/selected13-declared-membership.json"
+target.write_text(json.dumps(result, indent=2) + "\n")
+print(json.dumps({"output": str(target), **ref(target), "rows": len(rows), "targets": len(seen)}))

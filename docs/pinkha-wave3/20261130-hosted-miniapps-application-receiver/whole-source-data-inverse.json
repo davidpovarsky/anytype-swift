@@ -1,0 +1,619 @@
+{
+  "schema": "pinkha-receiver-whole-prepared-source-inverse-v1",
+  "baselineIndexGit": "66525b0c9e49d3df1a28b63d2b3e3ac69e757633",
+  "pairs": [
+    {
+      "path": "Tools/PinkhaHostedMiniApps/application_product_admission.py",
+      "modeBefore": null,
+      "modeAfter": "100644",
+      "before": null,
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/application_product_admission.py",
+        "bytes": 39921,
+        "sha256": "cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762",
+        "gitBlob": "3328637a628cc93d35c57357c7e683cd5f6c558d"
+      },
+      "inverse": "Remove only this exact new path/body/mode from the prepared successor."
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/application_stage_custody.py",
+      "modeBefore": null,
+      "modeAfter": "100644",
+      "before": null,
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/application_stage_custody.py",
+        "bytes": 7366,
+        "sha256": "07e1d1075c9d1bf3ae1d8af4b3ab3a7322820f3d7f4239930aeeaf9a78cef53e",
+        "gitBlob": "29455de5e20aadd8b488e62f0115d93d7191d815"
+      },
+      "inverse": "Remove only this exact new path/body/mode from the prepared successor."
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/companion_reuse_admission.py",
+      "modeBefore": null,
+      "modeAfter": "100644",
+      "before": null,
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/companion_reuse_admission.py",
+        "bytes": 19368,
+        "sha256": "7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035",
+        "gitBlob": "4f5c3112640c32cd0cbb0406436b249a71872d9d"
+      },
+      "inverse": "Remove only this exact new path/body/mode from the prepared successor."
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py",
+        "bytes": 71202,
+        "sha256": "5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6",
+        "gitBlob": "fc31c4827c7775976ace48d28223f5bdef588a65"
+      },
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py",
+        "bytes": 75321,
+        "sha256": "2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c",
+        "gitBlob": "a6474280f8b7bfd22743686145823f3cae9d8fb0"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2132,
+          "afterOffset": 2132,
+          "before": "",
+          "after": "APPLICATION_ADMISSION_SHA = \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\"\nCOMPANION_REUSE_SHA = \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\"\n"
+        },
+        {
+          "beforeOffset": 57085,
+          "afterOffset": 57269,
+          "before": "    approved, repository_join, fixture, history, executed_spec = companion_repository_selection(custody, cfg, binding)\n",
+          "after": "    reuse = None\n    if cfg.get(\"lifetimeAcceptanceMode\", \"current-five-v1\") == \"reused-unmodified-five-v1\":\n        reuse = load_control(contract[\"controls\"][\"sourceAdmissions\"][\"reusedFive\"],\n            COMPANION_REUSE_SHA, \"current_original_five_reuse_admission\", custody.pulse)\n        approved, repository_join, fixture, history, executed_spec = reuse.repository_selection(custody, cfg, binding)\n    else:\n        approved, repository_join, fixture, history, executed_spec = companion_repository_selection(custody, cfg, binding)\n"
+        },
+        {
+          "beforeOffset": 57464,
+          "afterOffset": 58064,
+          "before": "            \"Actual paired control input is not the activatedc12d family specification\")\n",
+          "after": "            \"Actual paired control input is not its exact approved ready-only specification successor\")\n"
+        },
+        {
+          "beforeOffset": 60046,
+          "afterOffset": 60661,
+          "before": "    require(focused[\"status\"] == \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n            and focused[\"allKnownGroupsClosed\"] is True\n            and focused[\"lifetime\"][\"source\"] == binding[\"source\"]\n            and focused[\"lifetime\"][\"packageLockAfter\"] == sdk[\"genuineFocusedLock\"],\n            \"Current fixture/lock differences lack their actual focused resolver and five passes\")\n",
+          "after": "    focused_proof = None\n    if reuse is not None:\n        focused_proof = reuse.focused_acceptance(custody, cfg, binding, sdk, approved, before, after, focused)\n    else:\n        require(focused[\"status\"] == \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n                and focused[\"allKnownGroupsClosed\"] is True\n                and focused[\"lifetime\"][\"source\"] == binding[\"source\"]\n                and focused[\"lifetime\"][\"packageLockAfter\"] == sdk[\"genuineFocusedLock\"],\n                \"Current fixture/lock differences lack their actual focused resolver and five passes\")\n"
+        },
+        {
+          "beforeOffset": 62226,
+          "afterOffset": 63033,
+          "before": "",
+          "after": "        \"sourceBefore\": before, \"sourceAfter\": after, \"binding\": binding,\n"
+        },
+        {
+          "beforeOffset": 63427,
+          "afterOffset": 64308,
+          "before": "",
+          "after": "            \"focusedAcceptance\": focused_proof,\n"
+        },
+        {
+          "beforeOffset": 63525,
+          "afterOffset": 64454,
+          "before": "",
+          "after": "\ndef verify_fixture_source(admitted, source_root):\n    \"\"\"Bind the original runtime fixtures to their exact admitted SDK source mode.\"\"\"\n    contract, custody = admitted[\"contract\"], admitted[\"custody\"]\n    source_root = physical(source_root, directory=True)\n    historical = source_root / \"Tools/Hanlin/source.json\"\n    require(digest(stable_read(historical, {\"bytes\": historical.stat().st_size, \"sha256\": SDK_SOURCE_SHA},\n                               custody.pulse, MIB)) == SDK_SOURCE_SHA,\n            \"Original packages source declaration changed\")\n    if contract[\"app\"].get(\"sourceMode\", \"packages-v1\") == \"application-v1\":\n        reference = contract[\"app\"][\"application\"][\"sourceContract\"]\n        expected = custody.read(reference, 4 * MIB)\n        candidate = source_root / \"Tools/Hanlin/application-source.json\"\n        require(stable_read(candidate, {\"bytes\": len(expected), \"sha256\": digest(expected)},\n                            custody.pulse, 4 * MIB) == expected,\n                \"Runtime fixture checkout does not carry the actual compiled Application contract\")\n\n"
+        },
+        {
+          "beforeOffset": 64864,
+          "afterOffset": 66878,
+          "before": "    require(receipt[\"status\"] == APP_STATUS and receipt[\"controllerSHA256\"] == APP_CALLER_SHA\n            and receipt[\"testsExecuted\"] == 0 and receipt[\"runtimeAcceptance\"] is False\n            and receipt[\"physicalDeviceAcceptance\"] is False\n            and receipt[\"sourceUnchanged\"] is False\n            and receipt[\"sourceFilesOtherThanResolvedLockUnchanged\"] is True\n            and receipt[\"effectiveCompilerInputsUnchanged\"] is True,\n            \"Current original App/UI build receipt is required, without runtime credit\")\n    require(contract[\"app\"][\"builderSource\"][\"sha256\"] == APP_CALLER_SHA\n            and digest(custody.read(contract[\"app\"][\"builderSource\"])) == APP_CALLER_SHA\n            and contract[\"app\"][\"inputReaderSource\"][\"sha256\"] == APP_READER_SHA\n            and digest(custody.read(contract[\"app\"][\"inputReaderSource\"])) == APP_READER_SHA,\n            \"The actual current builder/reader source differs\")\n",
+          "after": "    source_mode = contract[\"app\"].get(\"sourceMode\", \"packages-v1\")\n    require(source_mode in (\"packages-v1\", \"application-v1\"), \"Explicit admitted SDK source mode required\")\n    reuse_mode = contract[\"companion\"].get(\"lifetimeAcceptanceMode\", \"current-five-v1\")\n    require(reuse_mode in (\"current-five-v1\", \"reused-unmodified-five-v1\"), \"Explicit focused acceptance origin required\")\n    extra = set()\n    if source_mode == \"application-v1\":\n        extra.update((\"application\", \"applicationStageCustody\"))\n    if reuse_mode == \"reused-unmodified-five-v1\":\n        extra.add(\"reusedFive\")\n    require(set(contract[\"controls\"].get(\"sourceAdmissions\", {})) == extra,\n            \"Exact transitive source-admission controls required\")\n    application = application_state = None\n    if source_mode == \"application-v1\":\n        application = load_control(contract[\"controls\"][\"sourceAdmissions\"][\"application\"],\n            APPLICATION_ADMISSION_SHA, \"current_original_application_admission\", pulse)\n        application_state = application.begin(custody, contract, receipt, pulse, globals())\n    else:\n        require(receipt[\"status\"] == APP_STATUS and receipt[\"controllerSHA256\"] == APP_CALLER_SHA\n                and receipt[\"testsExecuted\"] == 0 and receipt[\"runtimeAcceptance\"] is False\n                and receipt[\"physicalDeviceAcceptance\"] is False\n                and receipt[\"sourceUnchanged\"] is False\n                and receipt[\"sourceFilesOtherThanResolvedLockUnchanged\"] is True\n                and receipt[\"effectiveCompilerInputsUnchanged\"] is True,\n                \"Current original App/UI build receipt is required, without runtime credit\")\n        require(contract[\"app\"][\"builderSource\"][\"sha256\"] == APP_CALLER_SHA\n                and digest(custody.read(contract[\"app\"][\"builderSource\"])) == APP_CALLER_SHA\n                and contract[\"app\"][\"inputReaderSource\"][\"sha256\"] == APP_READER_SHA\n                and digest(custody.read(contract[\"app\"][\"inputReaderSource\"])) == APP_READER_SHA,\n                \"The actual current builder/reader source differs\")\n"
+        },
+        {
+          "beforeOffset": 66598,
+          "afterOffset": 69759,
+          "before": "    labels = [row[\"name\"] for row in receipt[\"commands\"]]\n    require(len(labels) == len(set(labels)) and 0 < len(labels) <= 1024,\n            \"Complete bounded unique original App command set required\")\n    for label in labels:\n        row = command(custody, receipt, label, command_root)\n        require(row[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n                and row[\"cwd\"] == contract[\"app\"][\"originalSourceRoot\"], \"Original command source identity differs\")\n    before, effective, resolution = source_and_resolution(custody, contract, receipt, command_root)\n",
+          "after": "    if source_mode == \"application-v1\":\n        application.original_commands(custody, receipt, contract[\"app\"], application_state, globals())\n        before, effective, resolution = application.sources_and_graph(custody, contract, receipt,\n                                                                       application_state, globals())\n    else:\n        labels = [row[\"name\"] for row in receipt[\"commands\"]]\n        require(len(labels) == len(set(labels)) and 0 < len(labels) <= 1024,\n                \"Complete bounded unique original App command set required\")\n        for label in labels:\n            row = command(custody, receipt, label, command_root)\n            require(row[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n                    and row[\"cwd\"] == contract[\"app\"][\"originalSourceRoot\"], \"Original command source identity differs\")\n        before, effective, resolution = source_and_resolution(custody, contract, receipt, command_root)\n"
+        },
+        {
+          "beforeOffset": 67866,
+          "afterOffset": 71411,
+          "before": "    imported, sdk = sdk_materialization(custody, receipt, contract, command_root)\n",
+          "after": "    if source_mode == \"application-v1\":\n        imported, sdk = application.sdk_inputs(custody, contract, receipt, application_state, globals())\n    else:\n        imported, sdk = sdk_materialization(custody, receipt, contract, command_root)\n"
+        },
+        {
+          "beforeOffset": 70280,
+          "afterOffset": 73984,
+          "before": "",
+          "after": "    compatibility = None\n    if source_mode == \"application-v1\":\n        compatibility = application.source_compatibility(custody, contract, receipt, application_state,\n                                                         producer, globals())\n"
+        },
+        {
+          "beforeOffset": 70587,
+          "afterOffset": 74538,
+          "before": "        \"moduleTrees\": modules[\"moduleTrees\"], \"main56\": resolution,\n",
+          "after": "        \"moduleTrees\": modules[\"moduleTrees\"], \"sourceMode\": source_mode,\n        **({\"applicationResolution\": resolution, \"sourceCompatibility\": compatibility}\n           if source_mode == \"application-v1\" else {\"main56\": resolution}),\n"
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/current_mounted_admission.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/current_mounted_admission.py",
+        "bytes": 70508,
+        "sha256": "1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd",
+        "gitBlob": "bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6"
+      },
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/current_mounted_admission.py",
+        "bytes": 74627,
+        "sha256": "89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8",
+        "gitBlob": "fdf1afe644d1f08adcaaa64675131a339cbaf25e"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2124,
+          "afterOffset": 2124,
+          "before": "",
+          "after": "APPLICATION_ADMISSION_SHA = \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\"\nCOMPANION_REUSE_SHA = \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\"\n"
+        },
+        {
+          "beforeOffset": 56734,
+          "afterOffset": 56918,
+          "before": "    approved, repository_join, fixture, history, executed_spec = companion_repository_selection(custody, cfg, binding)\n",
+          "after": "    reuse = None\n    if cfg.get(\"lifetimeAcceptanceMode\", \"current-five-v1\") == \"reused-unmodified-five-v1\":\n        reuse = load_control(contract[\"controls\"][\"sourceAdmissions\"][\"reusedFive\"],\n            COMPANION_REUSE_SHA, \"current_original_five_reuse_admission\", custody.pulse)\n        approved, repository_join, fixture, history, executed_spec = reuse.repository_selection(custody, cfg, binding)\n    else:\n        approved, repository_join, fixture, history, executed_spec = companion_repository_selection(custody, cfg, binding)\n"
+        },
+        {
+          "beforeOffset": 57113,
+          "afterOffset": 57713,
+          "before": "            \"Actual paired control input is not the activatedc12d family specification\")\n",
+          "after": "            \"Actual paired control input is not its exact approved ready-only specification successor\")\n"
+        },
+        {
+          "beforeOffset": 59695,
+          "afterOffset": 60310,
+          "before": "    require(focused[\"status\"] == \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n            and focused[\"allKnownGroupsClosed\"] is True\n            and focused[\"lifetime\"][\"source\"] == binding[\"source\"]\n            and focused[\"lifetime\"][\"packageLockAfter\"] == sdk[\"genuineFocusedLock\"],\n            \"Current fixture/lock differences lack their actual focused resolver and five passes\")\n",
+          "after": "    focused_proof = None\n    if reuse is not None:\n        focused_proof = reuse.focused_acceptance(custody, cfg, binding, sdk, approved, before, after, focused)\n    else:\n        require(focused[\"status\"] == \"PASS_CURRENT_FIVE_LIFETIME_METHODS\"\n                and focused[\"allKnownGroupsClosed\"] is True\n                and focused[\"lifetime\"][\"source\"] == binding[\"source\"]\n                and focused[\"lifetime\"][\"packageLockAfter\"] == sdk[\"genuineFocusedLock\"],\n                \"Current fixture/lock differences lack their actual focused resolver and five passes\")\n"
+        },
+        {
+          "beforeOffset": 61875,
+          "afterOffset": 62682,
+          "before": "",
+          "after": "        \"sourceBefore\": before, \"sourceAfter\": after, \"binding\": binding,\n"
+        },
+        {
+          "beforeOffset": 63076,
+          "afterOffset": 63957,
+          "before": "",
+          "after": "            \"focusedAcceptance\": focused_proof,\n"
+        },
+        {
+          "beforeOffset": 63174,
+          "afterOffset": 64103,
+          "before": "",
+          "after": "\ndef verify_fixture_source(admitted, source_root):\n    \"\"\"Bind the original runtime fixtures to their exact admitted SDK source mode.\"\"\"\n    contract, custody = admitted[\"contract\"], admitted[\"custody\"]\n    source_root = physical(source_root, directory=True)\n    historical = source_root / \"Tools/Hanlin/source.json\"\n    require(digest(stable_read(historical, {\"bytes\": historical.stat().st_size, \"sha256\": SDK_SOURCE_SHA},\n                               custody.pulse, MIB)) == SDK_SOURCE_SHA,\n            \"Original packages source declaration changed\")\n    if contract[\"app\"].get(\"sourceMode\", \"packages-v1\") == \"application-v1\":\n        reference = contract[\"app\"][\"application\"][\"sourceContract\"]\n        expected = custody.read(reference, 4 * MIB)\n        candidate = source_root / \"Tools/Hanlin/application-source.json\"\n        require(stable_read(candidate, {\"bytes\": len(expected), \"sha256\": digest(expected)},\n                            custody.pulse, 4 * MIB) == expected,\n                \"Runtime fixture checkout does not carry the actual compiled Application contract\")\n\n"
+        },
+        {
+          "beforeOffset": 64178,
+          "afterOffset": 66192,
+          "before": "    require(receipt[\"status\"] == APP_STATUS and receipt[\"controllerSHA256\"] == APP_CALLER_SHA\n            and receipt[\"testsExecuted\"] == 0 and receipt[\"runtimeAcceptance\"] is False\n            and receipt[\"physicalDeviceAcceptance\"] is False\n            and receipt[\"sourceUnchanged\"] is False\n            and receipt[\"sourceFilesOtherThanResolvedLockUnchanged\"] is True\n            and receipt[\"effectiveCompilerInputsUnchanged\"] is True,\n            \"Current original App/UI build receipt is required, without runtime credit\")\n    require(contract[\"app\"][\"builderSource\"][\"sha256\"] == APP_CALLER_SHA\n            and digest(custody.read(contract[\"app\"][\"builderSource\"])) == APP_CALLER_SHA\n            and contract[\"app\"][\"inputReaderSource\"][\"sha256\"] == APP_READER_SHA\n            and digest(custody.read(contract[\"app\"][\"inputReaderSource\"])) == APP_READER_SHA,\n            \"The actual current builder/reader source differs\")\n",
+          "after": "    source_mode = contract[\"app\"].get(\"sourceMode\", \"packages-v1\")\n    require(source_mode in (\"packages-v1\", \"application-v1\"), \"Explicit admitted SDK source mode required\")\n    reuse_mode = contract[\"companion\"].get(\"lifetimeAcceptanceMode\", \"current-five-v1\")\n    require(reuse_mode in (\"current-five-v1\", \"reused-unmodified-five-v1\"), \"Explicit focused acceptance origin required\")\n    extra = set()\n    if source_mode == \"application-v1\":\n        extra.update((\"application\", \"applicationStageCustody\"))\n    if reuse_mode == \"reused-unmodified-five-v1\":\n        extra.add(\"reusedFive\")\n    require(set(contract[\"controls\"].get(\"sourceAdmissions\", {})) == extra,\n            \"Exact transitive source-admission controls required\")\n    application = application_state = None\n    if source_mode == \"application-v1\":\n        application = load_control(contract[\"controls\"][\"sourceAdmissions\"][\"application\"],\n            APPLICATION_ADMISSION_SHA, \"current_original_application_admission\", pulse)\n        application_state = application.begin(custody, contract, receipt, pulse, globals())\n    else:\n        require(receipt[\"status\"] == APP_STATUS and receipt[\"controllerSHA256\"] == APP_CALLER_SHA\n                and receipt[\"testsExecuted\"] == 0 and receipt[\"runtimeAcceptance\"] is False\n                and receipt[\"physicalDeviceAcceptance\"] is False\n                and receipt[\"sourceUnchanged\"] is False\n                and receipt[\"sourceFilesOtherThanResolvedLockUnchanged\"] is True\n                and receipt[\"effectiveCompilerInputsUnchanged\"] is True,\n                \"Current original App/UI build receipt is required, without runtime credit\")\n        require(contract[\"app\"][\"builderSource\"][\"sha256\"] == APP_CALLER_SHA\n                and digest(custody.read(contract[\"app\"][\"builderSource\"])) == APP_CALLER_SHA\n                and contract[\"app\"][\"inputReaderSource\"][\"sha256\"] == APP_READER_SHA\n                and digest(custody.read(contract[\"app\"][\"inputReaderSource\"])) == APP_READER_SHA,\n                \"The actual current builder/reader source differs\")\n"
+        },
+        {
+          "beforeOffset": 65912,
+          "afterOffset": 69073,
+          "before": "    labels = [row[\"name\"] for row in receipt[\"commands\"]]\n    require(len(labels) == len(set(labels)) and 0 < len(labels) <= 1024,\n            \"Complete bounded unique original App command set required\")\n    for label in labels:\n        row = command(custody, receipt, label, command_root)\n        require(row[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n                and row[\"cwd\"] == contract[\"app\"][\"originalSourceRoot\"], \"Original command source identity differs\")\n    before, effective, resolution = source_and_resolution(custody, contract, receipt, command_root)\n",
+          "after": "    if source_mode == \"application-v1\":\n        application.original_commands(custody, receipt, contract[\"app\"], application_state, globals())\n        before, effective, resolution = application.sources_and_graph(custody, contract, receipt,\n                                                                       application_state, globals())\n    else:\n        labels = [row[\"name\"] for row in receipt[\"commands\"]]\n        require(len(labels) == len(set(labels)) and 0 < len(labels) <= 1024,\n                \"Complete bounded unique original App command set required\")\n        for label in labels:\n            row = command(custody, receipt, label, command_root)\n            require(row[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n                    and row[\"cwd\"] == contract[\"app\"][\"originalSourceRoot\"], \"Original command source identity differs\")\n        before, effective, resolution = source_and_resolution(custody, contract, receipt, command_root)\n"
+        },
+        {
+          "beforeOffset": 67180,
+          "afterOffset": 70725,
+          "before": "    imported, sdk = sdk_materialization(custody, receipt, contract, command_root)\n",
+          "after": "    if source_mode == \"application-v1\":\n        imported, sdk = application.sdk_inputs(custody, contract, receipt, application_state, globals())\n    else:\n        imported, sdk = sdk_materialization(custody, receipt, contract, command_root)\n"
+        },
+        {
+          "beforeOffset": 69594,
+          "afterOffset": 73298,
+          "before": "",
+          "after": "    compatibility = None\n    if source_mode == \"application-v1\":\n        compatibility = application.source_compatibility(custody, contract, receipt, application_state,\n                                                         producer, globals())\n"
+        },
+        {
+          "beforeOffset": 69893,
+          "afterOffset": 73844,
+          "before": "        \"moduleTrees\": modules[\"moduleTrees\"], \"main56\": resolution,\n",
+          "after": "        \"moduleTrees\": modules[\"moduleTrees\"], \"sourceMode\": source_mode,\n        **({\"applicationResolution\": resolution, \"sourceCompatibility\": compatibility}\n           if source_mode == \"application-v1\" else {\"main56\": resolution}),\n"
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_context.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/hosted_context.py",
+        "bytes": 14237,
+        "sha256": "84604dc2eca27b960e5d0100191a878315131c876e3d998d8010f4fe0abf763b",
+        "gitBlob": "75495d1593c12d1713978ff3aa3e0b5a681d6625"
+      },
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/hosted_context.py",
+        "bytes": 16632,
+        "sha256": "93068fb2e2fac5cc4556908c5e96e8210278c5c1113c85c814b791d74dfcaa98",
+        "gitBlob": "8ab7123ccfa98f54357dfbe012b9bc427d8ac2bc"
+      },
+      "operations": [
+        {
+          "beforeOffset": 12226,
+          "afterOffset": 12226,
+          "before": "",
+          "after": "    source_mode = value[\"productContract\"][\"app\"].get(\"sourceMode\", \"packages-v1\")\n    reuse_mode = value[\"productContract\"][\"companion\"].get(\"lifetimeAcceptanceMode\", \"current-five-v1\")\n    require(source_mode in (\"packages-v1\", \"application-v1\")\n            and value.get(\"sourceMode\", \"packages-v1\") == source_mode\n            and reuse_mode in (\"current-five-v1\", \"reused-unmodified-five-v1\"),\n            \"Explicit original Application/packages and focused receipt modes required\")\n    if source_mode == \"application-v1\":\n        app = value[\"productContract\"][\"app\"]\n        require(reuse_mode == \"reused-unmodified-five-v1\"\n                and isinstance(app.get(\"application\"), dict)\n                and isinstance(app[\"application\"].get(\"inputSpecification\"), dict)\n                and isinstance(app[\"application\"].get(\"sourceContract\"), dict)\n                and isinstance(app[\"application\"].get(\"sourceWitnesses\"), dict)\n                and isinstance(value[\"productContract\"].get(\"sourceCompatibilityProof\"), dict)\n                and isinstance(value[\"productContract\"].get(\"compatibilityPrimarySources\"), dict)\n                and len(value[\"productContract\"][\"compatibilityPrimarySources\"]) == 2\n                and all(isinstance(row, dict) for row in value[\"productContract\"][\"compatibilityPrimarySources\"].values())\n                and (value[\"productContract\"][\"sdk\"][\"applicationRevision\"] !=\n                     \"31e2b2e15ed7498cf9555235290abed8d5cb616f\" or\n                     isinstance(value[\"productContract\"].get(\"sourceCompatibilityInstallerFollower\"), dict)),\n                \"Full actual Application graph/source and explicit companion compatibility are unbound\")\n"
+        },
+        {
+          "beforeOffset": 13353,
+          "afterOffset": 15050,
+          "before": "",
+          "after": "    extra = {}\n    if source_mode == \"application-v1\":\n        extra.update(application=PREFIX + \"/application_product_admission.py\",\n                     applicationStageCustody=PREFIX + \"/application_stage_custody.py\")\n    if reuse_mode == \"reused-unmodified-five-v1\":\n        extra[\"reusedFive\"] = PREFIX + \"/companion_reuse_admission.py\"\n    source_admissions = value[\"productContract\"][\"controls\"].get(\"sourceAdmissions\", {})\n    require(set(source_admissions) == set(extra)\n            and all(source_admissions[key][\"repositoryPath\"] == path for key, path in extra.items()),\n            \"Exact new transitive admission sources must be explicit\")\n    required_controls.update(extra.values())\n"
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+        "bytes": 36629,
+        "sha256": "e23295d860f2697eb82f2b414bc05630050d87e01a6c067289d40f122682879a",
+        "gitBlob": "29e79746d7655b1bff743ddc91f4ae59f48e8b64"
+      },
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+        "bytes": 37149,
+        "sha256": "a24f602c93132dcd6def798ea9b3d77b677a1c787cc858be00b8bbf6ecd5360e",
+        "gitBlob": "5501fe1093696ee1a6b4f08d383c823dddc8a1a1"
+      },
+      "operations": [
+        {
+          "beforeOffset": 23595,
+          "afterOffset": 23595,
+          "before": "",
+          "after": "    source_mode = request[\"productContract\"][\"app\"].get(\"sourceMode\", \"packages-v1\")\n    require(source_mode in (\"packages-v1\", \"application-v1\"), \"Explicit original product source mode required\")\n"
+        },
+        {
+          "beforeOffset": 24265,
+          "afterOffset": 24462,
+          "before": "        expected_name = (\"pinkha-current-native-evidence-\" if role == \"appEvidence\"\n                         else \"pinkha-current-native-products-\") + str(origin[\"runID\"]) + \"-\" + str(origin[\"attempt\"])\n",
+          "after": "        if source_mode == \"application-v1\":\n            prefix = \"pinkha-application-evidence-\" if role == \"appEvidence\" else \"pinkha-application-products-\"\n        else:\n            prefix = \"pinkha-current-native-evidence-\" if role == \"appEvidence\" else \"pinkha-current-native-products-\"\n        expected_name = prefix + str(origin[\"runID\"]) + \"-\" + str(origin[\"attempt\"])\n"
+        },
+        {
+          "beforeOffset": 28822,
+          "afterOffset": 29191,
+          "before": "",
+          "after": "    control_rows += [(contract[\"controls\"][\"sourceAdmissions\"], key)\n                     for key in contract[\"controls\"].get(\"sourceAdmissions\", {})]\n"
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.ready-false.json",
+      "modeBefore": null,
+      "modeAfter": "100644",
+      "before": null,
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.ready-false.json",
+        "bytes": 40543,
+        "sha256": "e2ee62b31107b570e1910035dd51c999b5622cfee60ce5a2ec8621fc59d946e9",
+        "gitBlob": "fa057139f65ba84f91a27f1aa0992c27cf6109d6"
+      },
+      "inverse": "Remove only this exact new path/body/mode from the prepared successor."
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.ready-false.json",
+        "bytes": 33560,
+        "sha256": "69dfa76cca532f78e7035a6bf1308d939dea112c08d95a17fc4c252cd45f6ffa",
+        "gitBlob": "58e600c07865fa2cc199137527e48dc49373d40b"
+      },
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.ready-false.json",
+        "bytes": 33560,
+        "sha256": "c5bd640a3bc9541c24ca404c38a6ef5efd30a14d658b9b08b693ad505bfac465",
+        "gitBlob": "7de565e233f67a088ee0cbd1ed2ccba4f35a4728"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2228,
+          "afterOffset": 2228,
+          "before": "      \"bytes\": 71202,\n      \"sha256\": \"5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6\",\n      \"gitBlob\": \"fc31c4827c7775976ace48d28223f5bdef588a65\"\n",
+          "after": "      \"bytes\": 75321,\n      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n"
+        },
+        {
+          "beforeOffset": 2953,
+          "afterOffset": 2953,
+          "before": "      \"bytes\": 70508,\n      \"sha256\": \"1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd\",\n      \"gitBlob\": \"bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6\"\n",
+          "after": "      \"bytes\": 74627,\n      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n"
+        },
+        {
+          "beforeOffset": 3180,
+          "afterOffset": 3180,
+          "before": "      \"bytes\": 14237,\n      \"sha256\": \"84604dc2eca27b960e5d0100191a878315131c876e3d998d8010f4fe0abf763b\",\n      \"gitBlob\": \"75495d1593c12d1713978ff3aa3e0b5a681d6625\"\n",
+          "after": "      \"bytes\": 16632,\n      \"sha256\": \"93068fb2e2fac5cc4556908c5e96e8210278c5c1113c85c814b791d74dfcaa98\",\n      \"gitBlob\": \"8ab7123ccfa98f54357dfbe012b9bc427d8ac2bc\"\n"
+        },
+        {
+          "beforeOffset": 3406,
+          "afterOffset": 3406,
+          "before": "      \"bytes\": 36629,\n      \"sha256\": \"e23295d860f2697eb82f2b414bc05630050d87e01a6c067289d40f122682879a\",\n      \"gitBlob\": \"29e79746d7655b1bff743ddc91f4ae59f48e8b64\"\n",
+          "after": "      \"bytes\": 37149,\n      \"sha256\": \"a24f602c93132dcd6def798ea9b3d77b677a1c787cc858be00b8bbf6ecd5360e\",\n      \"gitBlob\": \"5501fe1093696ee1a6b4f08d383c823dddc8a1a1\"\n"
+        },
+        {
+          "beforeOffset": 3862,
+          "afterOffset": 3862,
+          "before": "      \"bytes\": 57529,\n      \"sha256\": \"2599e9308583bcbe3595ce45ad5bcc5f4b96911e06064a44a880fd3933d9745e\",\n      \"gitBlob\": \"14dce2dbd1fd052cad62f1388eea4f3967195472\"\n",
+          "after": "      \"bytes\": 57581,\n      \"sha256\": \"ae2c7919c87ae11b49ee6c24c915f45ba3864ce11a90c5b9be79f2e9527beda7\",\n      \"gitBlob\": \"013f4e111b05a8202a6dc679ac69dc5c66535c22\"\n"
+        },
+        {
+          "beforeOffset": 4325,
+          "afterOffset": 4325,
+          "before": "      \"bytes\": 56066,\n      \"sha256\": \"0e6ecc7cc06a496a4fc90794054c247d1581bf24e1e6a72b4f1d0078013ce6dc\",\n      \"gitBlob\": \"2dbcde9db438a67ab7817a079c82ff386cf34f22\"\n",
+          "after": "      \"bytes\": 56118,\n      \"sha256\": \"214dee4aaae18b8a313a6a7354040d2a08e84f907fa534984a9b8c61e86fe0d7\",\n      \"gitBlob\": \"68f090207b7e340cc1e594c924f95267d43172e8\"\n"
+        },
+        {
+          "beforeOffset": 9955,
+          "afterOffset": 9955,
+          "before": "        \"bytes\": 57529,\n        \"sha256\": \"2599e9308583bcbe3595ce45ad5bcc5f4b96911e06064a44a880fd3933d9745e\",\n        \"gitBlob\": \"14dce2dbd1fd052cad62f1388eea4f3967195472\"\n",
+          "after": "        \"bytes\": 57581,\n        \"sha256\": \"ae2c7919c87ae11b49ee6c24c915f45ba3864ce11a90c5b9be79f2e9527beda7\",\n        \"gitBlob\": \"013f4e111b05a8202a6dc679ac69dc5c66535c22\"\n"
+        },
+        {
+          "beforeOffset": 10324,
+          "afterOffset": 10324,
+          "before": "        \"bytes\": 71202,\n        \"sha256\": \"5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6\",\n        \"gitBlob\": \"fc31c4827c7775976ace48d28223f5bdef588a65\"\n",
+          "after": "        \"bytes\": 75321,\n        \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n        \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n"
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.ready-false.json",
+      "modeBefore": null,
+      "modeAfter": "100644",
+      "before": null,
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.ready-false.json",
+        "bytes": 41078,
+        "sha256": "66e05909ac3b3be675075dd3bf6dde4183d846ddeeecd932f4bafce28cb67c21",
+        "gitBlob": "d96d2c8f43ba11d61eaf7b27e692e559957b7b06"
+      },
+      "inverse": "Remove only this exact new path/body/mode from the prepared successor."
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.ready-false.json",
+        "bytes": 34095,
+        "sha256": "6ecc84cd6b41e507622d4a0be8a918b1967d4f9c11e6c1b25e1a297fd4e200d7",
+        "gitBlob": "68f7515d3a1275033b8ceb90eb9b40115ab0dc46"
+      },
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.ready-false.json",
+        "bytes": 34095,
+        "sha256": "f9e6ef983446b96914c418b4fbb5c6fb7ddbc8f6017987699789a81c150da5f0",
+        "gitBlob": "584b184dbdb66587fdad7489e98b12e15e593179"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2222,
+          "afterOffset": 2222,
+          "before": "      \"bytes\": 71202,\n      \"sha256\": \"5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6\",\n      \"gitBlob\": \"fc31c4827c7775976ace48d28223f5bdef588a65\"\n",
+          "after": "      \"bytes\": 75321,\n      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n"
+        },
+        {
+          "beforeOffset": 2947,
+          "afterOffset": 2947,
+          "before": "      \"bytes\": 70508,\n      \"sha256\": \"1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd\",\n      \"gitBlob\": \"bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6\"\n",
+          "after": "      \"bytes\": 74627,\n      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n"
+        },
+        {
+          "beforeOffset": 3174,
+          "afterOffset": 3174,
+          "before": "      \"bytes\": 14237,\n      \"sha256\": \"84604dc2eca27b960e5d0100191a878315131c876e3d998d8010f4fe0abf763b\",\n      \"gitBlob\": \"75495d1593c12d1713978ff3aa3e0b5a681d6625\"\n",
+          "after": "      \"bytes\": 16632,\n      \"sha256\": \"93068fb2e2fac5cc4556908c5e96e8210278c5c1113c85c814b791d74dfcaa98\",\n      \"gitBlob\": \"8ab7123ccfa98f54357dfbe012b9bc427d8ac2bc\"\n"
+        },
+        {
+          "beforeOffset": 3400,
+          "afterOffset": 3400,
+          "before": "      \"bytes\": 36629,\n      \"sha256\": \"e23295d860f2697eb82f2b414bc05630050d87e01a6c067289d40f122682879a\",\n      \"gitBlob\": \"29e79746d7655b1bff743ddc91f4ae59f48e8b64\"\n",
+          "after": "      \"bytes\": 37149,\n      \"sha256\": \"a24f602c93132dcd6def798ea9b3d77b677a1c787cc858be00b8bbf6ecd5360e\",\n      \"gitBlob\": \"5501fe1093696ee1a6b4f08d383c823dddc8a1a1\"\n"
+        },
+        {
+          "beforeOffset": 3856,
+          "afterOffset": 3856,
+          "before": "      \"bytes\": 57529,\n      \"sha256\": \"2599e9308583bcbe3595ce45ad5bcc5f4b96911e06064a44a880fd3933d9745e\",\n      \"gitBlob\": \"14dce2dbd1fd052cad62f1388eea4f3967195472\"\n",
+          "after": "      \"bytes\": 57581,\n      \"sha256\": \"ae2c7919c87ae11b49ee6c24c915f45ba3864ce11a90c5b9be79f2e9527beda7\",\n      \"gitBlob\": \"013f4e111b05a8202a6dc679ac69dc5c66535c22\"\n"
+        },
+        {
+          "beforeOffset": 4319,
+          "afterOffset": 4319,
+          "before": "      \"bytes\": 56066,\n      \"sha256\": \"0e6ecc7cc06a496a4fc90794054c247d1581bf24e1e6a72b4f1d0078013ce6dc\",\n      \"gitBlob\": \"2dbcde9db438a67ab7817a079c82ff386cf34f22\"\n",
+          "after": "      \"bytes\": 56118,\n      \"sha256\": \"214dee4aaae18b8a313a6a7354040d2a08e84f907fa534984a9b8c61e86fe0d7\",\n      \"gitBlob\": \"68f090207b7e340cc1e594c924f95267d43172e8\"\n"
+        },
+        {
+          "beforeOffset": 10496,
+          "afterOffset": 10496,
+          "before": "        \"bytes\": 57529,\n        \"sha256\": \"2599e9308583bcbe3595ce45ad5bcc5f4b96911e06064a44a880fd3933d9745e\",\n        \"gitBlob\": \"14dce2dbd1fd052cad62f1388eea4f3967195472\"\n",
+          "after": "        \"bytes\": 57581,\n        \"sha256\": \"ae2c7919c87ae11b49ee6c24c915f45ba3864ce11a90c5b9be79f2e9527beda7\",\n        \"gitBlob\": \"013f4e111b05a8202a6dc679ac69dc5c66535c22\"\n"
+        },
+        {
+          "beforeOffset": 10865,
+          "afterOffset": 10865,
+          "before": "        \"bytes\": 71202,\n        \"sha256\": \"5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6\",\n        \"gitBlob\": \"fc31c4827c7775976ace48d28223f5bdef588a65\"\n",
+          "after": "        \"bytes\": 75321,\n        \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n        \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n"
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.ready-false.json",
+      "modeBefore": null,
+      "modeAfter": "100644",
+      "before": null,
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.ready-false.json",
+        "bytes": 40148,
+        "sha256": "56d6f89c33d0f325482ec04b838dc30e46e0fd12fcc7e208c145f51d25e05050",
+        "gitBlob": "8e9af3bea3c9c4db5fb00a8da21bf1f0bb88a5ce"
+      },
+      "inverse": "Remove only this exact new path/body/mode from the prepared successor."
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/mounted-eight.ready-false.json",
+        "bytes": 33165,
+        "sha256": "c73ad0327a5bdf85343dcd068e16574449754dbfbb32ec24141f923cba4cfbd9",
+        "gitBlob": "9d7c36bb51679f447d0f93dd181be90eafe1deab"
+      },
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/mounted-eight.ready-false.json",
+        "bytes": 33165,
+        "sha256": "45e89de6adf00cd827e68c8ad83dbd212a82c4800bb2ef8a9eb1c4565833bd22",
+        "gitBlob": "d4f928fa117cb4daf5e304ba3d319d450a693c7d"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2210,
+          "afterOffset": 2210,
+          "before": "      \"bytes\": 71202,\n      \"sha256\": \"5af0b5fb9b2132fd7cd59e80d3d2c84fbc733cc74968fe6e8153cd41db01a4e6\",\n      \"gitBlob\": \"fc31c4827c7775976ace48d28223f5bdef588a65\"\n",
+          "after": "      \"bytes\": 75321,\n      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n"
+        },
+        {
+          "beforeOffset": 2935,
+          "afterOffset": 2935,
+          "before": "      \"bytes\": 70508,\n      \"sha256\": \"1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd\",\n      \"gitBlob\": \"bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6\"\n",
+          "after": "      \"bytes\": 74627,\n      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n"
+        },
+        {
+          "beforeOffset": 3162,
+          "afterOffset": 3162,
+          "before": "      \"bytes\": 14237,\n      \"sha256\": \"84604dc2eca27b960e5d0100191a878315131c876e3d998d8010f4fe0abf763b\",\n      \"gitBlob\": \"75495d1593c12d1713978ff3aa3e0b5a681d6625\"\n",
+          "after": "      \"bytes\": 16632,\n      \"sha256\": \"93068fb2e2fac5cc4556908c5e96e8210278c5c1113c85c814b791d74dfcaa98\",\n      \"gitBlob\": \"8ab7123ccfa98f54357dfbe012b9bc427d8ac2bc\"\n"
+        },
+        {
+          "beforeOffset": 3388,
+          "afterOffset": 3388,
+          "before": "      \"bytes\": 36629,\n      \"sha256\": \"e23295d860f2697eb82f2b414bc05630050d87e01a6c067289d40f122682879a\",\n      \"gitBlob\": \"29e79746d7655b1bff743ddc91f4ae59f48e8b64\"\n",
+          "after": "      \"bytes\": 37149,\n      \"sha256\": \"a24f602c93132dcd6def798ea9b3d77b677a1c787cc858be00b8bbf6ecd5360e\",\n      \"gitBlob\": \"5501fe1093696ee1a6b4f08d383c823dddc8a1a1\"\n"
+        },
+        {
+          "beforeOffset": 3844,
+          "afterOffset": 3844,
+          "before": "      \"bytes\": 57529,\n      \"sha256\": \"2599e9308583bcbe3595ce45ad5bcc5f4b96911e06064a44a880fd3933d9745e\",\n      \"gitBlob\": \"14dce2dbd1fd052cad62f1388eea4f3967195472\"\n",
+          "after": "      \"bytes\": 57581,\n      \"sha256\": \"ae2c7919c87ae11b49ee6c24c915f45ba3864ce11a90c5b9be79f2e9527beda7\",\n      \"gitBlob\": \"013f4e111b05a8202a6dc679ac69dc5c66535c22\"\n"
+        },
+        {
+          "beforeOffset": 4307,
+          "afterOffset": 4307,
+          "before": "      \"bytes\": 56066,\n      \"sha256\": \"0e6ecc7cc06a496a4fc90794054c247d1581bf24e1e6a72b4f1d0078013ce6dc\",\n      \"gitBlob\": \"2dbcde9db438a67ab7817a079c82ff386cf34f22\"\n",
+          "after": "      \"bytes\": 56118,\n      \"sha256\": \"214dee4aaae18b8a313a6a7354040d2a08e84f907fa534984a9b8c61e86fe0d7\",\n      \"gitBlob\": \"68f090207b7e340cc1e594c924f95267d43172e8\"\n"
+        },
+        {
+          "beforeOffset": 10863,
+          "afterOffset": 10863,
+          "before": "        \"bytes\": 56066,\n        \"sha256\": \"0e6ecc7cc06a496a4fc90794054c247d1581bf24e1e6a72b4f1d0078013ce6dc\",\n        \"gitBlob\": \"2dbcde9db438a67ab7817a079c82ff386cf34f22\"\n",
+          "after": "        \"bytes\": 56118,\n        \"sha256\": \"214dee4aaae18b8a313a6a7354040d2a08e84f907fa534984a9b8c61e86fe0d7\",\n        \"gitBlob\": \"68f090207b7e340cc1e594c924f95267d43172e8\"\n"
+        },
+        {
+          "beforeOffset": 11225,
+          "afterOffset": 11225,
+          "before": "        \"bytes\": 70508,\n        \"sha256\": \"1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd\",\n        \"gitBlob\": \"bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6\"\n",
+          "after": "        \"bytes\": 74627,\n        \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n        \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n"
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/run_hosted_files.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/run_hosted_files.py",
+        "bytes": 57529,
+        "sha256": "2599e9308583bcbe3595ce45ad5bcc5f4b96911e06064a44a880fd3933d9745e",
+        "gitBlob": "14dce2dbd1fd052cad62f1388eea4f3967195472"
+      },
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/run_hosted_files.py",
+        "bytes": 57581,
+        "sha256": "ae2c7919c87ae11b49ee6c24c915f45ba3864ce11a90c5b9be79f2e9527beda7",
+        "gitBlob": "013f4e111b05a8202a6dc679ac69dc5c66535c22"
+      },
+      "operations": [
+        {
+          "beforeOffset": 28220,
+          "afterOffset": 28220,
+          "before": "",
+          "after": "        source_controls.update({\"source-admission:\" + name: row\n                                for name, row in contract[\"controls\"].get(\"sourceAdmissions\", {}).items()})\n"
+        },
+        {
+          "beforeOffset": 31640,
+          "afterOffset": 31812,
+          "before": "        require(sha(raw(fixture_source / \"Tools/Hanlin/source.json\")) == gate.SDK_SOURCE_SHA,\n                \"Runtime-boundary source pin differs from the actual compiled import\")\n",
+          "after": "        gate.verify_fixture_source(admitted, fixture_source)\n"
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/run_hosted_mounted.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/run_hosted_mounted.py",
+        "bytes": 56066,
+        "sha256": "0e6ecc7cc06a496a4fc90794054c247d1581bf24e1e6a72b4f1d0078013ce6dc",
+        "gitBlob": "2dbcde9db438a67ab7817a079c82ff386cf34f22"
+      },
+      "after": {
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/run_hosted_mounted.py",
+        "bytes": 56118,
+        "sha256": "214dee4aaae18b8a313a6a7354040d2a08e84f907fa534984a9b8c61e86fe0d7",
+        "gitBlob": "68f090207b7e340cc1e594c924f95267d43172e8"
+      },
+      "operations": [
+        {
+          "beforeOffset": 27882,
+          "afterOffset": 27882,
+          "before": "",
+          "after": "        source_controls.update({\"source-admission:\" + name: row\n                                for name, row in contract[\"controls\"].get(\"sourceAdmissions\", {}).items()})\n"
+        },
+        {
+          "beforeOffset": 31218,
+          "afterOffset": 31390,
+          "before": "        require(sha(raw(fixture_source / \"Tools/Hanlin/source.json\")) == gate.SDK_SOURCE_SHA,\n                \"Runtime-boundary source pin differs from the actual compiled import\")\n",
+          "after": "        gate.verify_fixture_source(admitted, fixture_source)\n"
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    }
+  ],
+  "scope": "Prepared hosted65 successor only. No final repository tree or reference was changed.",
+  "wholePairs": 9,
+  "exactAdditions": 6,
+  "allForwardReverse": true
+}
