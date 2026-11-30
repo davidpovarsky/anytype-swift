@@ -1,0 +1,121 @@
+{
+  "actual_apple_commands": 0,
+  "actual_component_cases": 53,
+  "base_source": "6f5bf8e2fa70d3d0508bacda43d0c86cffa1e885",
+  "default_route": "original-hosted-unchanged",
+  "descriptor_created": false,
+  "linux_result_sha256": "daa219b65eca8f6f3a43b85868840afd61dd05e7cae235b6bf6f076767e3a498",
+  "native_builds": 0,
+  "new_source": [
+    {
+      "bytes": 10531,
+      "path": "Tools/OriginalEditor/HostedSDK/xcode_toolchain_mapping.py",
+      "sha256": "16ea9d186a9d6938345e301c11d961f6757c6dff07ee73ee8e404e5e578fdbd1"
+    },
+    {
+      "bytes": 11940,
+      "path": "Tools/OriginalEditor/HostedSDK/test_xcode_toolchain_mapping.py",
+      "sha256": "9c6cadba46121756780727d7032bcbdc37cb0b16b9c89143705b52c9feb6a162"
+    },
+    {
+      "bytes": 7196,
+      "path": "Tools/OriginalEditor/HostedSDK/test_xcode_native_restore.py",
+      "sha256": "163715aaa3642031af3ef5762f24f9d3d724431a156ac37f5b7757f414b1fcef"
+    }
+  ],
+  "preserved_failure": "Windows initial control failure and the separate GC service-account directory admission refusal remain actual failures, not retroactive passes.",
+  "review": {
+    "agent": "apple_surface_research",
+    "module_sha256": "16ea9d186a9d6938345e301c11d961f6757c6dff07ee73ee8e404e5e578fdbd1",
+    "scope": "read-only exact two-file boundary, caller, final inline requirement correction",
+    "source_level_clear": true
+  },
+  "route_activated": false,
+  "runner_registered": false,
+  "schema": "otzaria.dedicated-sdk-two-file-review/1",
+  "source_guard": "NOT_YET_RUN_ON_FROZEN_COMMIT",
+  "source_test_manifest_sha256": "546a0a7d5fbafacff7390d225fe7b95da8825a60df3e8652ad17d5e8d6177e97",
+  "status": "SOURCE_REVIEW_COMPONENT_CONTROLS_PASS_NATIVE_NOT_RUN",
+  "tracked_changes": [
+    {
+      "after_sha256": "d5c2b34ae388ad0aa902f3068d9b6a3726eba08f4a71995c447a108c7988ffd6",
+      "before_sha256": "a9ca608e0dd6d8a7b09bd731d11096996286dd13c14cbc72724c1e528341421d",
+      "edits": [
+        [
+          "def restore_native(retention, native_root, sdk_root, evidence):",
+          "def restore_native(retention, native_root, sdk_root, evidence, *, physical_reads=None):"
+        ],
+        [
+          "            exists = path.exists()\n            if exists:\n                require(path.is_file() and not path.is_symlink(), 'Native restore target is not a regular existing file')",
+          "            read_path = physical_reads.read_path(path, member.size) if physical_reads is not None else path\n            exists = read_path.exists()\n            if exists:\n                require(read_path.is_file() and not read_path.is_symlink(), 'Native restore target is not a regular existing file')"
+        ],
+        [
+          "            with (path.open('rb') if exists else path.open('xb')) as target:",
+          "            with (read_path.open('rb') if exists else path.open('xb')) as target:"
+        ],
+        [
+          "                if exists:\n                    require(target.read(1) == b'', 'Existing source/toolchain has additional bytes')",
+          "                if exists:\n                    require(target.read(1) == b'', 'Existing source/toolchain has additional bytes')\n                if physical_reads is not None:\n                    physical_reads.observe_stream(path, target, count, digest.hexdigest())"
+        ],
+        [
+          "    return {'status': 'EXACT_PRIVATE_NATIVE_CLOSURE_RESTORED', 'files': len(observed),\n            'bytes': retention['uncompressed_bytes'], 'parts': stream.completed,\n            'installed_toolchains_verified_without_overwriting': True, 'private_release_still_draft': private_release()['draft']}",
+          "    result = {'status': 'EXACT_PRIVATE_NATIVE_CLOSURE_RESTORED', 'files': len(observed),\n            'bytes': retention['uncompressed_bytes'], 'parts': stream.completed,\n            'installed_toolchains_verified_without_overwriting': True, 'private_release_still_draft': private_release()['draft']}\n    if physical_reads is not None:\n        result['installed_toolchain_physical_reads'] = physical_reads.finish(retention, observed)\n    return result"
+        ]
+      ],
+      "path": "Tools/OriginalEditor/hosted_private_transport.py"
+    },
+    {
+      "after_sha256": "3cb648fac861afe6ba8651ec371108838cafd2dee6873dce688cbd848fdc472f",
+      "before_sha256": "7c73af38e3f343e0853b22b8f70e3e5420fc2ead04998eb019a71796f051736c",
+      "edits": [
+        [
+          "/Applications/Xcode_27.app/Contents/Developer",
+          "/Applications/Xcode.app/Contents/Developer",
+          2
+        ]
+      ],
+      "path": "Tools/OriginalEditor/HostedSDK/runner_route.py"
+    },
+    {
+      "after_sha256": "bea3883c15c4db9b4ce281ffbf5fc82558a794e8effc360d8d5363a9311f0cda",
+      "before_sha256": "b25e6bccbc64d196cbadd4e74067a5247cbb050c9bec0909eabed3c08e0e2353",
+      "edits": [
+        [
+          "'developer_dir': '/Applications/Xcode_27.app/Contents/Developer',",
+          "'developer_dir': '/Applications/Xcode.app/Contents/Developer',",
+          1
+        ],
+        [
+          "('DEVELOPER_DIR', '/Applications/Xcode.app/Contents/Developer')",
+          "('DEVELOPER_DIR', '/Applications/Xcode_27.app/Contents/Developer')",
+          1
+        ]
+      ],
+      "path": "Tools/OriginalEditor/HostedSDK/test_runner_route.py"
+    },
+    {
+      "after_sha256": "360b2acfb37823fb0ff28f15d4f25297f6572da02ee678162eb524538e812a8b",
+      "before_sha256": "22ac848a656bdaf76f7216324bce727c5827cfcc0ae608342fa6249de2d69890",
+      "edits": [
+        [
+          "      DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer",
+          "      DEVELOPER_DIR: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && '/Applications/Xcode.app/Contents/Developer' || '/Applications/Xcode_27.app/Contents/Developer' }}",
+          2
+        ]
+      ],
+      "path": ".github/workflows/otzaria-current-original-sdk.yml"
+    },
+    {
+      "after_sha256": "4cf027dd5c09aed8411bd61e408b42848751bfed6398e2f1cda7415aa9c7b3bd",
+      "before_sha256": "5262b23060a24884dfaf95baf6c6c6d6290d7002017ea7b6d483a50806b97ce3",
+      "edits": [
+        [
+          "    restored = restore_native(retention, native, root, control)",
+          "    from HostedSDK.xcode_toolchain_mapping import for_current_route\n    physical_reads = for_current_route(root, retention, control)\n    restored = restore_native(retention, native, root, control, physical_reads=physical_reads)",
+          1
+        ]
+      ],
+      "path": "Tools/OriginalEditor/hosted_sdk_job.py"
+    }
+  ]
+}

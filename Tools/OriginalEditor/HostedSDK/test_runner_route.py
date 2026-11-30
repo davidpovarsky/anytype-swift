@@ -28,7 +28,7 @@ def descriptor():
         'workflow_path': route.WORKFLOW, 'head_branch': route.BRANCH,
         'event': 'push', 'run_attempt': 1, 'runner_environment': 'self-hosted',
         'runner_os': 'macOS', 'runner_arch': 'ARM64',
-        'developer_dir': '/Applications/Xcode_27.app/Contents/Developer',
+        'developer_dir': '/Applications/Xcode.app/Contents/Developer',
         'xcode': 'Xcode 27.0\nBuild version 27A266a', 'sdk_version': '27.0',
         'group_policy': 'observe_authenticated_job',
         'registrations': {role: {'runner_id': 1001 + number,
@@ -119,7 +119,7 @@ class RunnerRouteControls(unittest.TestCase):
         for key, value in [('RUNNER_ENVIRONMENT', 'github-hosted'), ('RUNNER_OS', 'Linux'),
                            ('RUNNER_ARCH', 'X64'), ('GITHUB_ACTIONS', 'false'),
                            ('GITHUB_REPOSITORY', 'other/repository'),
-                           ('DEVELOPER_DIR', '/Applications/Xcode.app/Contents/Developer')]:
+                           ('DEVELOPER_DIR', '/Applications/Xcode_27.app/Contents/Developer')]:
             environment = {**self.environment(), key: value}
             with self.subTest(key=key), self.assertRaisesRegex(RuntimeError, 'actual Apple runner environment'):
                 self.observe(environment=environment)

@@ -218,7 +218,7 @@ class InputParts(io.RawIOBase):
             pass
 
 
-def restore_native(retention, native_root, sdk_root, evidence):
+def restore_native(retention, native_root, sdk_root, evidence, *, physical_reads=None):
     require(retention['scope'] == 'ACTUAL_ORIGINAL_NATIVE_COMPLETE_CLOSURE'
             and retention['qualification_status'] == 'PASS', 'Only the complete qualified native closure may be restored')
     stream = InputParts(retention['parts'])
@@ -249,15 +249,16 @@ def restore_native(retention, native_root, sdk_root, evidence):
             require(local or path in external_files or any(path.is_relative_to(p) for p in external),
                     'Native transport references an unreviewed external path')
             require(not member.mode & ~0o777, 'Native transport contains privileged filesystem mode bits')
-            exists = path.exists()
+            read_path = physical_reads.read_path(path, member.size) if physical_reads is not None else path
+            exists = read_path.exists()
             if exists:
-                require(path.is_file() and not path.is_symlink(), 'Native restore target is not a regular existing file')
+                require(read_path.is_file() and not read_path.is_symlink(), 'Native restore target is not a regular existing file')
             else:
                 require(local, 'A pinned installed toolchain file is absent; it cannot be synthesized from retention')
                 path.parent.mkdir(parents=True, exist_ok=True)
             digest, count = hashlib.sha256(), 0
             source = archive.extractfile(member)
-            with (path.open('rb') if exists else path.open('xb')) as target:
+            with (read_path.open('rb') if exists else path.open('xb')) as target:
                 while data := source.read(1024 * 1024):
                     count += len(data)
                     digest.update(data)
@@ -267,6 +268,8 @@ def restore_native(retention, native_root, sdk_root, evidence):
                         target.write(data)
                 if exists:
                     require(target.read(1) == b'', 'Existing source/toolchain has additional bytes')
+                if physical_reads is not None:
+                    physical_reads.observe_stream(path, target, count, digest.hexdigest())
             require(count == member.size, 'Native archive member stream was truncated')
             if not exists:
                 path.chmod(member.mode)
@@ -279,6 +282,9 @@ def restore_native(retention, native_root, sdk_root, evidence):
             and len(observed) == retention['file_count']
             and sum(row['bytes'] for row in observed.values()) == retention['uncompressed_bytes'],
             'Native restored member closure differs from the actual immutable transport index')
-    return {'status': 'EXACT_PRIVATE_NATIVE_CLOSURE_RESTORED', 'files': len(observed),
+    result = {'status': 'EXACT_PRIVATE_NATIVE_CLOSURE_RESTORED', 'files': len(observed),
             'bytes': retention['uncompressed_bytes'], 'parts': stream.completed,
             'installed_toolchains_verified_without_overwriting': True, 'private_release_still_draft': private_release()['draft']}
+    if physical_reads is not None:
+        result['installed_toolchain_physical_reads'] = physical_reads.finish(retention, observed)
+    return result

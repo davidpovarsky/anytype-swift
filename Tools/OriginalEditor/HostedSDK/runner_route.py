@@ -73,7 +73,7 @@ def validate_runner_descriptor(reference, *, repository_id, source_inputs=None):
             and type(value['run_attempt']) is int and value['run_attempt'] == 1
             and value['runner_environment'] == 'self-hosted'
             and value['runner_os'] == 'macOS' and value['runner_arch'] == 'ARM64'
-            and value['developer_dir'] == '/Applications/Xcode_27.app/Contents/Developer'
+            and value['developer_dir'] == '/Applications/Xcode.app/Contents/Developer'
             and value['xcode'] == 'Xcode 27.0\nBuild version 27A266a'
             and value['sdk_version'] == '27.0'
             and value['group_policy'] == 'observe_authenticated_job',
@@ -197,7 +197,7 @@ def validate_environment(root, environment=None, *, repository_id=None):
             and environment.get('RUNNER_ARCH') == 'ARM64'
             and environment.get('GITHUB_ACTIONS') == 'true'
             and environment.get('GITHUB_REPOSITORY') == REPOSITORY
-            and environment.get('DEVELOPER_DIR') == '/Applications/Xcode_27.app/Contents/Developer',
+            and environment.get('DEVELOPER_DIR') == '/Applications/Xcode.app/Contents/Developer',
             'Dedicated SDK route differs from the actual Apple runner environment')
     raw_repository_id = environment.get('GITHUB_REPOSITORY_ID', '')
     require(isinstance(raw_repository_id, str) and re.fullmatch(r'[1-9][0-9]*', raw_repository_id),

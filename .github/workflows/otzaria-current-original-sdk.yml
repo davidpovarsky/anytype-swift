@@ -22,7 +22,7 @@ jobs:
       packet_sha256: ${{ steps.sdk.outputs.packet_sha256 }}
     env:
       OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE || '' }}
-      DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+      DEVELOPER_DIR: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && '/Applications/Xcode.app/Contents/Developer' || '/Applications/Xcode_27.app/Contents/Developer' }}
       PYTHONDONTWRITEBYTECODE: '1'
       GOTOOLCHAIN: local
     steps:
@@ -106,7 +106,7 @@ jobs:
         platform: [iphoneos, iphonesimulator]
     env:
       OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE || '' }}
-      DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+      DEVELOPER_DIR: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && '/Applications/Xcode.app/Contents/Developer' || '/Applications/Xcode_27.app/Contents/Developer' }}
       PYTHONDONTWRITEBYTECODE: '1'
       GOTOOLCHAIN: local
       OTZARIA_DEBUG_PACKET_ASSET_ID: ${{ needs.original-editor-framework.outputs.packet_asset_id }}

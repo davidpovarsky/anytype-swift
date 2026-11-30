@@ -172,7 +172,9 @@ def prepare_native(root, control):
             and terminal['private_retention_asset'] == manifest['retention']
             and retention['parts'] == manifest['parts'] and retention['index_sha256'] == manifest['index_sha256'],
             'Pinned private native final/retention/parts binding differs')
-    restored = restore_native(retention, native, root, control)
+    from HostedSDK.xcode_toolchain_mapping import for_current_route
+    physical_reads = for_current_route(root, retention, control)
+    restored = restore_native(retention, native, root, control, physical_reads=physical_reads)
     write(control / 'NATIVE_RESTORE.json', restored)
     heart = native / 'build/hosted-heart'
     require(not (heart / '.git').exists(), 'Private native source must not import Git configuration')

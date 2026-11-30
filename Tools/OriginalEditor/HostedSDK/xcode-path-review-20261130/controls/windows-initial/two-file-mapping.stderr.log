@@ -1,0 +1,151 @@
+test_changed_file_after_stream_is_rejected_at_finish (__main__.XcodeMappingControls.test_changed_file_after_stream_is_rejected_at_finish) ... ok
+test_changed_stream_digest_and_duplicate_observation_are_rejected (__main__.XcodeMappingControls.test_changed_stream_digest_and_duplicate_observation_are_rejected) ... ERROR
+test_default_route_is_noop_without_files_commands_or_descriptor (__main__.XcodeMappingControls.test_default_route_is_noop_without_files_commands_or_descriptor) ... ok
+test_failed_actual_signature_command_cannot_create_read_mapping (__main__.XcodeMappingControls.test_failed_actual_signature_command_cannot_create_read_mapping) ... ok
+test_foreign_descriptor_with_exact_bytes_is_rejected (__main__.XcodeMappingControls.test_foreign_descriptor_with_exact_bytes_is_rejected) ... ok
+test_leaf_alias_is_rejected (__main__.XcodeMappingControls.test_leaf_alias_is_rejected) ... ok
+test_missing_file_and_directory_cannot_supply_settings (__main__.XcodeMappingControls.test_missing_file_and_directory_cannot_supply_settings) ... ok
+test_missing_second_read_cannot_finish (__main__.XcodeMappingControls.test_missing_second_read_cannot_finish) ... ok
+test_original_path_or_hash_cannot_be_relabelled (__main__.XcodeMappingControls.test_original_path_or_hash_cannot_be_relabelled) ... ERROR
+test_other_donor_source_and_index_are_rejected (__main__.XcodeMappingControls.test_other_donor_source_and_index_are_rejected) ... ERROR
+test_other_toolchains_and_native_paths_are_literal (__main__.XcodeMappingControls.test_other_toolchains_and_native_paths_are_literal) ... ok
+test_parent_alias_is_rejected (__main__.XcodeMappingControls.test_parent_alias_is_rejected) ... ERROR
+test_real_bytes_keep_original_index_and_separate_physical_provenance (__main__.XcodeMappingControls.test_real_bytes_keep_original_index_and_separate_physical_provenance) ... ok
+test_retained_size_cannot_change (__main__.XcodeMappingControls.test_retained_size_cannot_change) ... ok
+test_same_bytes_replaced_file_identity_is_rejected (__main__.XcodeMappingControls.test_same_bytes_replaced_file_identity_is_rejected) ... ERROR
+test_same_size_wrong_content_is_rejected (__main__.XcodeMappingControls.test_same_size_wrong_content_is_rejected) ... ERROR
+test_third_xcode_path_is_not_a_general_prefix_relocation (__main__.XcodeMappingControls.test_third_xcode_path_is_not_a_general_prefix_relocation) ... ERROR
+test_unknown_or_unadmitted_route_cannot_map (__main__.XcodeMappingControls.test_unknown_or_unadmitted_route_cannot_map) ... ERROR
+
+======================================================================
+ERROR: test_changed_stream_digest_and_duplicate_observation_are_rejected (__main__.XcodeMappingControls.test_changed_stream_digest_and_duplicate_observation_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\test_xcode_toolchain_mapping.py", line 49, in setUp
+    self.reads = mapping.PhysicalReads({'component_only': True},
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 78, in __init__
+    self.files = {str(LOGICAL_XCODE / relative): pinned_file(PHYSICAL_XCODE / relative, pin)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 55, in pinned_file
+    require(file_identity(os.fstat(stream.fileno())) == identity,
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\runner_route.py", line 43, in require
+    raise RuntimeError(message)
+RuntimeError: Mapped Xcode descriptor differs from its named file
+
+======================================================================
+ERROR: test_original_path_or_hash_cannot_be_relabelled (__main__.XcodeMappingControls.test_original_path_or_hash_cannot_be_relabelled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\test_xcode_toolchain_mapping.py", line 49, in setUp
+    self.reads = mapping.PhysicalReads({'component_only': True},
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 78, in __init__
+    self.files = {str(LOGICAL_XCODE / relative): pinned_file(PHYSICAL_XCODE / relative, pin)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 55, in pinned_file
+    require(file_identity(os.fstat(stream.fileno())) == identity,
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\runner_route.py", line 43, in require
+    raise RuntimeError(message)
+RuntimeError: Mapped Xcode descriptor differs from its named file
+
+======================================================================
+ERROR: test_other_donor_source_and_index_are_rejected (__main__.XcodeMappingControls.test_other_donor_source_and_index_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\test_xcode_toolchain_mapping.py", line 49, in setUp
+    self.reads = mapping.PhysicalReads({'component_only': True},
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 78, in __init__
+    self.files = {str(LOGICAL_XCODE / relative): pinned_file(PHYSICAL_XCODE / relative, pin)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 55, in pinned_file
+    require(file_identity(os.fstat(stream.fileno())) == identity,
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\runner_route.py", line 43, in require
+    raise RuntimeError(message)
+RuntimeError: Mapped Xcode descriptor differs from its named file
+
+======================================================================
+ERROR: test_parent_alias_is_rejected (__main__.XcodeMappingControls.test_parent_alias_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\test_xcode_toolchain_mapping.py", line 49, in setUp
+    self.reads = mapping.PhysicalReads({'component_only': True},
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 78, in __init__
+    self.files = {str(LOGICAL_XCODE / relative): pinned_file(PHYSICAL_XCODE / relative, pin)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 55, in pinned_file
+    require(file_identity(os.fstat(stream.fileno())) == identity,
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\runner_route.py", line 43, in require
+    raise RuntimeError(message)
+RuntimeError: Mapped Xcode descriptor differs from its named file
+
+======================================================================
+ERROR: test_same_bytes_replaced_file_identity_is_rejected (__main__.XcodeMappingControls.test_same_bytes_replaced_file_identity_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\test_xcode_toolchain_mapping.py", line 49, in setUp
+    self.reads = mapping.PhysicalReads({'component_only': True},
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 78, in __init__
+    self.files = {str(LOGICAL_XCODE / relative): pinned_file(PHYSICAL_XCODE / relative, pin)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 55, in pinned_file
+    require(file_identity(os.fstat(stream.fileno())) == identity,
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\runner_route.py", line 43, in require
+    raise RuntimeError(message)
+RuntimeError: Mapped Xcode descriptor differs from its named file
+
+======================================================================
+ERROR: test_same_size_wrong_content_is_rejected (__main__.XcodeMappingControls.test_same_size_wrong_content_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\test_xcode_toolchain_mapping.py", line 49, in setUp
+    self.reads = mapping.PhysicalReads({'component_only': True},
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 78, in __init__
+    self.files = {str(LOGICAL_XCODE / relative): pinned_file(PHYSICAL_XCODE / relative, pin)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 55, in pinned_file
+    require(file_identity(os.fstat(stream.fileno())) == identity,
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\runner_route.py", line 43, in require
+    raise RuntimeError(message)
+RuntimeError: Mapped Xcode descriptor differs from its named file
+
+======================================================================
+ERROR: test_third_xcode_path_is_not_a_general_prefix_relocation (__main__.XcodeMappingControls.test_third_xcode_path_is_not_a_general_prefix_relocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\test_xcode_toolchain_mapping.py", line 49, in setUp
+    self.reads = mapping.PhysicalReads({'component_only': True},
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 78, in __init__
+    self.files = {str(LOGICAL_XCODE / relative): pinned_file(PHYSICAL_XCODE / relative, pin)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 55, in pinned_file
+    require(file_identity(os.fstat(stream.fileno())) == identity,
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\runner_route.py", line 43, in require
+    raise RuntimeError(message)
+RuntimeError: Mapped Xcode descriptor differs from its named file
+
+======================================================================
+ERROR: test_unknown_or_unadmitted_route_cannot_map (__main__.XcodeMappingControls.test_unknown_or_unadmitted_route_cannot_map)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\test_xcode_toolchain_mapping.py", line 49, in setUp
+    self.reads = mapping.PhysicalReads({'component_only': True},
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 78, in __init__
+    self.files = {str(LOGICAL_XCODE / relative): pinned_file(PHYSICAL_XCODE / relative, pin)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\xcode_toolchain_mapping.py", line 55, in pinned_file
+    require(file_identity(os.fstat(stream.fileno())) == identity,
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\runner_route.py", line 43, in require
+    raise RuntimeError(message)
+RuntimeError: Mapped Xcode descriptor differs from its named file
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.395s
+
+FAILED (errors=8)

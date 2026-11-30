@@ -1,0 +1,44 @@
+{
+  "actual_controls_executed": 0,
+  "created_at": "2026-11-30T22:31:03.617706+00:00",
+  "external_toolchain_writes": 0,
+  "files": [
+    {
+      "after": "16ea9d186a9d6938345e301c11d961f6757c6dff07ee73ee8e404e5e578fdbd1",
+      "before": "f117c879b0eb71691a061ea0bdb9c7613763199758e2e14ff5add71f042ab9ed",
+      "bytes": 10531,
+      "path": "Tools/OriginalEditor/HostedSDK/xcode_toolchain_mapping.py"
+    },
+    {
+      "after": "9c6cadba46121756780727d7032bcbdc37cb0b16b9c89143705b52c9feb6a162",
+      "before": "9b36df14cb77ca317763ab57c47b72e72ab2a28a2bcbb58b54b4c04f9ba75802",
+      "bytes": 11940,
+      "path": "Tools/OriginalEditor/HostedSDK/test_xcode_toolchain_mapping.py"
+    },
+    {
+      "after": "bea3883c15c4db9b4ce281ffbf5fc82558a794e8effc360d8d5363a9311f0cda",
+      "before": "c6c71f23d3e9137d1f3f5782e434ae239f0ba445f1a96c7807352001349ddbbf",
+      "bytes": 20291,
+      "path": "Tools/OriginalEditor/HostedSDK/test_runner_route.py"
+    },
+    {
+      "after": "163715aaa3642031af3ef5762f24f9d3d724431a156ac37f5b7757f414b1fcef",
+      "before": null,
+      "bytes": 7196,
+      "path": "Tools/OriginalEditor/HostedSDK/test_xcode_native_restore.py"
+    }
+  ],
+  "git_status": " M .github/workflows/otzaria-current-original-sdk.yml\n M Tools/OriginalEditor/HostedSDK/runner_route.py\n M Tools/OriginalEditor/HostedSDK/test_runner_route.py\n M Tools/OriginalEditor/hosted_private_transport.py\n M Tools/OriginalEditor/hosted_sdk_job.py\n?? Tools/OriginalEditor/HostedSDK/test_xcode_native_restore.py\n?? Tools/OriginalEditor/HostedSDK/test_xcode_toolchain_mapping.py\n?? Tools/OriginalEditor/HostedSDK/xcode-path-review-20261130/\n?? Tools/OriginalEditor/HostedSDK/xcode_toolchain_mapping.py\n",
+  "native_acceptance": false,
+  "reason": {
+    "codesign": "Requirement argument must use documented leading equals for an inline requirement; no actual tool invocation.",
+    "posix_controls": "Keep strict production inode/ctime/open-descriptor checks; actual Windows stat limitation retained separately. New integration controls run on real POSIX.",
+    "route_fixture": "Old negative path became the intentional dedicated physical path; replace only that negative value with the now-unaccepted alternate."
+  },
+  "source_base": "6f5bf8e2fa70d3d0508bacda43d0c86cffa1e885",
+  "status": "EXACT_SOURCE_CORRECTIONS_STAGED",
+  "unknown_previous_stage_outputs": {
+    "fixture_correction": false,
+    "stage_script": false
+  }
+}

@@ -1,0 +1,34 @@
+test_absent_route_rejects_self_hosted_and_arbitrary_hosted_identity (__main__.RunnerRouteControls.test_absent_route_rejects_self_hosted_and_arbitrary_hosted_identity) ... ok
+test_actual_release_descriptor_code_exports_each_validated_role (__main__.RunnerRouteControls.test_actual_release_descriptor_code_exports_each_validated_role) ... ok
+test_actual_repository_id_must_match_authenticated_run_and_descriptor (__main__.RunnerRouteControls.test_actual_repository_id_must_match_authenticated_run_and_descriptor) ... ok
+test_actual_runner_name_and_role_cannot_be_borrowed (__main__.RunnerRouteControls.test_actual_runner_name_and_role_cannot_be_borrowed) ... ok
+test_all_three_roles_bind_exact_committed_policy_and_real_job_fields (__main__.RunnerRouteControls.test_all_three_roles_bind_exact_committed_policy_and_real_job_fields) ... ok
+test_committed_noncanonical_json_is_refused (__main__.RunnerRouteControls.test_committed_noncanonical_json_is_refused) ... ok
+test_compiled_source_must_bind_exact_descriptor_bytes (__main__.RunnerRouteControls.test_compiled_source_must_bind_exact_descriptor_bytes) ... ok
+test_cross_route_and_null_route_records_cannot_be_promoted (__main__.RunnerRouteControls.test_cross_route_and_null_route_records_cannot_be_promoted) ... ok
+test_group_omission_is_not_an_authenticated_null (__main__.RunnerRouteControls.test_group_omission_is_not_an_authenticated_null) ... ok
+test_labels_must_be_exact_not_a_broad_self_hosted_match (__main__.RunnerRouteControls.test_labels_must_be_exact_not_a_broad_self_hosted_match) ... ok
+test_missing_descriptor_is_not_a_placeholder_registration (__main__.RunnerRouteControls.test_missing_descriptor_is_not_a_placeholder_registration) ... ok
+test_original_hosted_release_descriptor_keeps_absent_route (__main__.RunnerRouteControls.test_original_hosted_release_descriptor_keeps_absent_route) ... ok
+test_record_cannot_change_descriptor_or_group_after_authenticated_observation (__main__.RunnerRouteControls.test_record_cannot_change_descriptor_or_group_after_authenticated_observation) ... ok
+test_registered_roles_must_be_unique_and_ephemeral (__main__.RunnerRouteControls.test_registered_roles_must_be_unique_and_ephemeral) ... ok
+test_release_descriptor_code_refuses_dropped_or_foreign_runner_route (__main__.RunnerRouteControls.test_release_descriptor_code_refuses_dropped_or_foreign_runner_route) ... ok
+test_release_reuses_same_descriptor_with_distinct_completed_debug_role (__main__.RunnerRouteControls.test_release_reuses_same_descriptor_with_distinct_completed_debug_role) ... ok
+test_selected_route_requires_actual_runner_environment (__main__.RunnerRouteControls.test_selected_route_requires_actual_runner_environment) ... 
+  test_selected_route_requires_actual_runner_environment (__main__.RunnerRouteControls.test_selected_route_requires_actual_runner_environment) (key='DEVELOPER_DIR') ... FAIL
+test_uncommitted_even_canonical_registration_edit_is_refused (__main__.RunnerRouteControls.test_uncommitted_even_canonical_registration_edit_is_refused) ... ok
+test_unknown_selection_fails_closed (__main__.RunnerRouteControls.test_unknown_selection_fails_closed) ... ok
+test_unset_and_empty_keep_original_hosted_predicate_and_shape (__main__.RunnerRouteControls.test_unset_and_empty_keep_original_hosted_predicate_and_shape) ... ok
+
+======================================================================
+FAIL: test_selected_route_requires_actual_runner_environment (__main__.RunnerRouteControls.test_selected_route_requires_actual_runner_environment) (key='DEVELOPER_DIR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\anytype-system-sdk-xcode-path-review-20261130\Tools\OriginalEditor\HostedSDK\test_runner_route.py", line 124, in test_selected_route_requires_actual_runner_environment
+    with self.subTest(key=key), self.assertRaisesRegex(RuntimeError, 'actual Apple runner environment'):
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 20 tests in 21.197s
+
+FAILED (failures=1)

@@ -1,0 +1,54 @@
+{
+  "schema": "otzaria.private-sdk-transport-controls/1",
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "exact",
+      "status": "PASS_EXACT_BYTES_AND_MODE"
+    },
+    {
+      "case": "existing_mismatch",
+      "status": "PASS_REJECTED",
+      "reason": "Existing source/toolchain bytes differ from the real producer: /mnt/development/projects/anytype-sdk-xcode-path-controls-20261130/tmp/otzaria-private-transport-w_v_h1zz/native/existing.txt"
+    },
+    {
+      "case": "current_sdk",
+      "status": "PASS_REJECTED",
+      "reason": "Native transport cannot alter source-control/credential/current SDK paths"
+    },
+    {
+      "case": "git_configuration",
+      "status": "PASS_REJECTED",
+      "reason": "Native transport cannot alter source-control/credential/current SDK paths"
+    },
+    {
+      "case": "noncanonical_parent",
+      "status": "PASS_REJECTED",
+      "reason": "Native transport cannot alter source-control/credential/current SDK paths"
+    },
+    {
+      "case": "traversal",
+      "status": "PASS_REJECTED",
+      "reason": "Unsafe native transport member path"
+    },
+    {
+      "case": "symlink",
+      "status": "PASS_REJECTED",
+      "reason": "Private native transport contains nonregular or duplicate members"
+    },
+    {
+      "case": "duplicate",
+      "status": "PASS_REJECTED",
+      "reason": "Private native transport contains nonregular or duplicate members"
+    },
+    {
+      "case": "index_digest",
+      "status": "PASS_REJECTED",
+      "reason": "Native transport index digest differs"
+    }
+  ],
+  "remote_downloads": 0,
+  "native_tests": 0,
+  "sdk_acceptance": false,
+  "source_sha256": "d5c2b34ae388ad0aa902f3068d9b6a3726eba08f4a71995c447a108c7988ffd6"
+}
