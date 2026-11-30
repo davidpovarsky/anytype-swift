@@ -156,7 +156,7 @@
       ]
     },
     "Tools/OriginalEditor/HostedRelease/run_release.py": {
-      "adapted_sha256": "561f4c984f9c848ad60139ce1b78c3eaafffd8f78f7ebd1628a5ad914a7db567",
+      "adapted_sha256": "3be3b26b2cc4ec1f18b3aae07ef6f5a5679f8bdb0ce8bd9ba4b579e3af5396e2",
       "edits": [
         {
           "after": "    from hosted_framework_profile import TARGET",
@@ -241,6 +241,22 @@
         {
           "after": "            elif platform_name == 'iphoneos' and name in DEVICE_NAMES:\n                seals.append(prepare_native_device_export(root, products, exported, evidence, name, command))\n            elif platform_name == 'iphoneos' and name == 'Python.framework':\n                seals.append(prepare_python_device_export(root, products, exported, evidence, command))\n            else:\n                seals.append(seal_framework(root, exported, name, platform_name, evidence, command))\n",
           "before": "            else:\n                seals.append(seal_framework(root, exported, name, platform_name, evidence, command))\n"
+        },
+        {
+          "before": "    from framework_install_names import verify_framework_install_name",
+          "after": "    from release_install_names import verify_framework_install_name"
+        },
+        {
+          "before": "    install = verify_framework_install_name(binary)",
+          "after": "    install = verify_framework_install_name(binary, platform_name=platform_name)"
+        },
+        {
+          "before": "    from framework_install_names import verify_consumer_install_name",
+          "after": "    from release_install_names import verify_consumer_install_name"
+        },
+        {
+          "before": "    receipt['actual_consumer_install_names'] = verify_consumer_install_name(app)",
+          "after": "    receipt['actual_consumer_install_names'] = verify_consumer_install_name(app, platform_name=args.platform)"
         }
       ],
       "original_path": "Tools/OriginalEditor/DeviceRelease/run_release.py",
@@ -475,6 +491,57 @@
         }
       ],
       "adapted_sha256": "7721c199299885f4fa82a7afe84e00d11c521308eac57b8a7abf8e10f207e75d"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_install_names.py": {
+      "original_path": "Tools/OriginalEditor/framework_install_names.py",
+      "original_sha256": "a5555c17dd7609558577a622e4df25424e9dea16d01e7f354600e62a21b483f9",
+      "adapted_sha256": "4da4f90d452e924bdc9acf847dc3fed97c777d21242383ae8bd3de1755d0a6a9",
+      "edits": [
+        {
+          "before": "\"\"\"Read the actual owned arm64 Mach-O load commands before consumer runtime.",
+          "after": "\"\"\"Read actual arm64 install names for the explicitly selected Release platform."
+        },
+        {
+          "before": "def parse_load_commands(prefix, file_bytes):",
+          "after": "def parse_load_commands(prefix, file_bytes, *, platform_name):"
+        },
+        {
+          "before": "    require(isinstance(prefix, bytes) and len(prefix) >= 32, 'Truncated Mach-O header')",
+          "after": "    require(platform_name in {'iphoneos', 'iphonesimulator'}, 'An explicit original Release platform is required')\n    require(isinstance(prefix, bytes) and len(prefix) >= 32, 'Truncated Mach-O header')"
+        },
+        {
+          "before": "    require(len(result['build_versions']) == 1 and result['build_versions'][0]['platform'] == 7,\n            'Actual load-command image is not uniquely an iOS Simulator binary')",
+          "after": "    expected_platform = {'iphoneos': 2, 'iphonesimulator': 7}[platform_name]\n    require(len(result['build_versions']) == 1 and result['build_versions'][0]['platform'] == expected_platform,\n            'Actual load-command image is not uniquely the selected iOS Release platform')"
+        },
+        {
+          "before": "def read_image(path):",
+          "after": "def read_image(path, *, platform_name):"
+        },
+        {
+          "before": "        parsed = parse_load_commands(prefix, opened.st_size)",
+          "after": "        parsed = parse_load_commands(prefix, opened.st_size, platform_name=platform_name)"
+        },
+        {
+          "before": "def verify_framework_install_name(binary):\n    image = read_image(binary)",
+          "after": "def verify_framework_install_name(binary, *, platform_name):\n    image = read_image(binary, platform_name=platform_name)"
+        },
+        {
+          "before": "def verify_consumer_install_name(app):",
+          "after": "def verify_consumer_install_name(app, *, platform_name):"
+        },
+        {
+          "before": "    main = read_image(app / CONSUMER)",
+          "after": "    main = read_image(app / CONSUMER, platform_name=platform_name)"
+        },
+        {
+          "before": "        debug = read_image(app / (CONSUMER + '.debug.dylib'))",
+          "after": "        debug = read_image(app / (CONSUMER + '.debug.dylib'), platform_name=platform_name)"
+        },
+        {
+          "before": "    framework = verify_framework_install_name(app / 'Frameworks' / (TARGET + '.framework') / TARGET)",
+          "after": "    framework = verify_framework_install_name(app / 'Frameworks' / (TARGET + '.framework') / TARGET,\n                                              platform_name=platform_name)"
+        }
+      ]
     }
   },
   "current_release_control_adoption": {

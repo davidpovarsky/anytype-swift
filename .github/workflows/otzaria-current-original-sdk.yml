@@ -69,6 +69,10 @@ jobs:
         env:
           PYTHONPATH: Tools/OriginalEditor
         run: python3 -B Tools/OriginalEditor/HostedRelease/test_release_signing.py
+      - name: Verify explicit Release install-name platforms
+        working-directory: candidate
+        timeout-minutes: 2
+        run: python3 -B Tools/OriginalEditor/HostedRelease/test_release_install_names.py
       - name: Restore qualified native input and execute the full original SDK
         id: sdk
         shell: bash
