@@ -162,13 +162,14 @@ type DeriveOpts struct {
 type Store struct {
 	// Serializes the multi-stage prepared migration route in this loaded Space.
 	// The durable ledger additionally enforces unique plan/intent keys.
-	migrationMu sync.Mutex
-	app         *anysyncx.App
-	db          anystore.DB
-	signKey     crypto.PrivKey
-	alloc       *object.VersionAllocator
-	spaceId     string
-	reg         *types.LiveRegistry
+	migrationMu       sync.Mutex
+	managedCreationMu sync.Mutex
+	app               *anysyncx.App
+	db                anystore.DB
+	signKey           crypto.PrivKey
+	alloc             *object.VersionAllocator
+	spaceId           string
+	reg               *types.LiveRegistry
 
 	// spaceIndexObjId is the space's derived spaceIndex object, the one
 	// row the objects handler admits with `spaceIndex` as its type.

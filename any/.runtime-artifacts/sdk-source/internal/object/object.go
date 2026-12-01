@@ -156,10 +156,10 @@ type Object struct {
 	// Don't add a separate Object-level mutex — sync.Mutex is non-
 	// reentrant, so any path that's already under tree.Lock (the
 	// synchandler-driven Update) must NOT try to re-lock.
-	tree   objecttree.ObjectTree
+	tree objecttree.ObjectTree
 	// buildingTree admits only the synchronous TreeFunc replay before binding.
 	buildingTree bool
-	closed bool
+	closed       bool
 	// deleted is set by MarkDeleted under tree.Lock before the store
 	// purges the object's projection. Every write entry point checks
 	// it, so no apply can land between the purge and the eviction.
@@ -419,7 +419,9 @@ func (o *Object) ApplyDecoded(ctx context.Context, ch crdt.Change) error {
 // docs). Caller must hold tree.Lock — that's the single mutex
 // guarding every write into the Controller.
 func (o *Object) applyDecodedLocked(ctx context.Context, ch crdt.Change) (crdt.ApplyResult, error) {
-	if err:=structuralEditorRejectGeneric(ch);err!=nil { return crdt.ApplyResult{},err }
+	if err := structuralEditorRejectGeneric(ch); err != nil {
+		return crdt.ApplyResult{}, err
+	}
 	if ch.VersionId == "" {
 		return crdt.ApplyResult{}, errors.New("object: applyDecodedLocked requires pre-stamped VersionId (any-sync OrderId)")
 	}
@@ -649,7 +651,9 @@ func (o *Object) LocalWriteIfCurrentWriter(ctx context.Context, ch crdt.Change, 
 }
 
 func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSince, ifObjectUnchangedSince *uint64, requireCurrentWriter bool, localChecks ...LocalReadCheck) (WriteResult, error) {
-	if err:=structuralEditorRejectGeneric(ch);err!=nil { return WriteResult{},err }
+	if err := structuralEditorRejectGeneric(ch); err != nil {
+		return WriteResult{}, err
+	}
 	if ch.NativeDefinitionPolicy != "" {
 		op := migrationOperation(ctx)
 		if ch.NativeObjectPolicy || op == nil || !op.definition || op.entry == nil || op.entry.Kind != ch.NativeDefinitionPolicy {
@@ -768,6 +772,16 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 			return result, err
 		}
 		if err := o.preparedFenceLocked(ctx, view, operation); err != nil {
+			return WriteResult{}, err
+		}
+	}
+
+	if operation := managedCreationOperationFrom(ctx); operation != nil {
+		result, found, err := o.reconcileManagedCreationLocked(ctx, operation)
+		if found || err != nil {
+			return result, err
+		}
+		if err := o.managedCreationFenceLocked(ctx, view, operation.entry); err != nil {
 			return WriteResult{}, err
 		}
 	}
@@ -909,14 +923,30 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 			return WriteResult{}, err
 		}
 	}
-	res, err := o.tree.AddContent(appendCtx, objecttree.SignableChangeContent{
+	var managedValidator objecttree.ChangeValidator
+	if operation := managedCreationOperationFrom(ctx); operation != nil {
+		managedValidator, err = o.managedCreationValidatorLocked(ctx, ch, payload, view, operation)
+		if err != nil {
+			return WriteResult{}, err
+		}
+	}
+	content := objecttree.SignableChangeContent{
 		Data:              payload,
 		Key:               o.signKey,
 		ShouldBeEncrypted: spec == nil,
 		DataType:          ch.Dataset,
 		Timestamp:         ch.Timestamp,
-	})
+	}
+	var res objecttree.AddResult
+	if managedValidator != nil {
+		res, err = o.tree.AddContentWithValidator(appendCtx, content, managedValidator)
+	} else {
+		res, err = o.tree.AddContent(appendCtx, content)
+	}
 	if err != nil {
+		if managedCreationOperationFrom(ctx) != nil {
+			o.setApplyGap(true)
+		}
 		if headsMoved(headsBefore, o.tree.Heads()) {
 			o.setApplyGap(true)
 		}
@@ -978,6 +1008,9 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 			zap.Error(applyErr))
 		return WriteResult{}, fmt.Errorf("object: apply local: %w", applyErr)
 	}
+	if operation := managedCreationOperationFrom(ctx); operation != nil {
+		operation.outcome = "committed"
+	}
 	return WriteResult{
 		VersionId:  ch.VersionId,
 		ChangeId:   ch.ChangeId,
@@ -1004,7 +1037,9 @@ func (o *Object) LocalSet(ctx context.Context, ch crdt.Change) (WriteResult, err
 }
 
 func (o *Object) localSet(ctx context.Context, ch crdt.Change, check LocalReadCheck) (WriteResult, error) {
-	if err:=structuralEditorRejectGeneric(ch);err!=nil { return WriteResult{},err }
+	if err := structuralEditorRejectGeneric(ch); err != nil {
+		return WriteResult{}, err
+	}
 	if o.tree == nil {
 		return WriteResult{}, ErrTreeNotSet
 	}
@@ -1064,7 +1099,9 @@ func (o *Object) localSet(ctx context.Context, ch crdt.Change, check LocalReadCh
 // ids, $set/$unset ops). ChangeId/AddSeq stay zero — the change never
 // gets a DAG identity here; its provenance is the carrier change.
 func (o *Object) InjectedSet(ctx context.Context, ch crdt.Change) (WriteResult, error) {
-	if err:=structuralEditorRejectGeneric(ch);err!=nil { return WriteResult{},err }
+	if err := structuralEditorRejectGeneric(ch); err != nil {
+		return WriteResult{}, err
+	}
 	if o.tree == nil {
 		return WriteResult{}, ErrTreeNotSet
 	}
@@ -1179,23 +1216,33 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 
 	convert := func(ch *objecttree.Change, decrypted []byte) (any, error) {
 		// root has no CRDT payload by construction.
-		if ch.Id == rootId { return nil, nil }
+		if ch.Id == rootId {
+			return nil, nil
+		}
 		if ch.DataType == migrationintent.StructuralActivationDataset || ch.DataType == StructuralEditorEpochDataset || ch.DataType == structural.EditorLifecycleNativeDataType {
-			limit:=migrationintent.StructuralActivationPayloadBytes
-			if ch.DataType==StructuralEditorEpochDataset { limit=structuralEditorEpochPayloadBytes }
-			if ch.DataType==structural.EditorLifecycleNativeDataType { limit=1<<20 }
+			limit := migrationintent.StructuralActivationPayloadBytes
+			if ch.DataType == StructuralEditorEpochDataset {
+				limit = structuralEditorEpochPayloadBytes
+			}
+			if ch.DataType == structural.EditorLifecycleNativeDataType {
+				limit = 1 << 20
+			}
 			if len(decrypted) == 0 || len(decrypted) > limit {
 				fatalErr = ErrStructuralHistoryBound
 				return nil, fatalErr
 			}
-			decodedLimit:=1<<20
-			if ch.DataType==StructuralEditorEpochDataset { decodedLimit=structuralEditorEpochPayloadBytes }
+			decodedLimit := 1 << 20
+			if ch.DataType == StructuralEditorEpochDataset {
+				decodedLimit = structuralEditorEpochPayloadBytes
+			}
 			if _, err := structuralHistoryPayloadCharge(decrypted, decodedLimit); err != nil {
 				fatalErr = err
 				return nil, err
 			}
 		}
-		if len(decrypted) == 0 { return nil, nil }
+		if len(decrypted) == 0 {
+			return nil, nil
+		}
 		// any-sync reuses `decrypted` across iterations.
 		return &replayItem{raw: append([]byte(nil), decrypted...)}, nil
 	}
@@ -1221,12 +1268,16 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 
 	// apply sets fatalErr when the replay must halt.
 	apply := func(item *replayItem) {
-		if handled,err:=o.replayStructuralEditorLocked(ctx,tree,item,nil);handled {
-			if err!=nil { fatalErr=structuralEditorReplayError(item.changeId,err) }
+		if handled, err := o.replayStructuralEditorLocked(ctx, tree, item, nil); handled {
+			if err != nil {
+				fatalErr = structuralEditorReplayError(item.changeId, err)
+			}
 			return
 		}
 		if handled, err := o.replayStructuralActivationRecordLocked(ctx, tree, item); handled {
-			if err != nil { fatalErr = structuralActivationReplayError(item.changeId, err) }
+			if err != nil {
+				fatalErr = structuralActivationReplayError(item.changeId, err)
+			}
 			// A control observation is not an editor apply/subscriber event.
 			return
 		}
@@ -1239,12 +1290,14 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 			// poison the rest.
 			return
 		}
-		if handled,err:=o.replayStructuralEditorLocked(ctx,tree,item,&decoded);handled {
-			if err!=nil { fatalErr=structuralEditorReplayError(item.changeId,err) }
+		if handled, err := o.replayStructuralEditorLocked(ctx, tree, item, &decoded); handled {
+			if err != nil {
+				fatalErr = structuralEditorReplayError(item.changeId, err)
+			}
 			return
 		}
-		if decoded.Dataset==StructuralEditorEpochDataset || decoded.DataVersion==StructuralEditorEpochContract {
-			fatalErr=structuralEditorReplayError(item.changeId,ErrStructuralEditorReplay)
+		if decoded.Dataset == StructuralEditorEpochDataset || decoded.DataVersion == StructuralEditorEpochContract {
+			fatalErr = structuralEditorReplayError(item.changeId, ErrStructuralEditorReplay)
 			return
 		}
 		if decoded.Dataset == migrationintent.StructuralActivationDataset {
