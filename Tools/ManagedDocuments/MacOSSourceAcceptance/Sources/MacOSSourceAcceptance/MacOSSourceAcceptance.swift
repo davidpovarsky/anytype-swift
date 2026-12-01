@@ -28,6 +28,7 @@ struct MacOSSourceAcceptance {
         let session: AnyApplicationSession
         let journal: AnyProtectedCreationJournal
         let service: AnyManagedWorkspaceService
+        let client: AnyHTTPClient
         let sdk: ManagedDocumentsAdapter
     }
 
@@ -92,6 +93,7 @@ struct MacOSSourceAcceptance {
         var mounted: Mounted?
         var accountID: String?
         var checks: [String] = []
+        var phase = "native-start"
         var proof: [String: AnyJSON] = [
             "schema": .string("pinkha-managed-source-macos-native-acceptance-v1"),
             "status": .string("FAIL"), "independentGoRuntimes": .integer(1),
@@ -113,8 +115,11 @@ struct MacOSSourceAcceptance {
             let first = try await runtime.start(dataDirectory: directory,
                 network: .custom(nodeconfYAML: offlineNetwork), build: .linked)
             proof["runtimeVersion"] = .string(first.engineVersion)
+            phase = "native-authenticate"
             let auth = try await authenticate(runtime, boot: first)
             accountID = auth.id
+            proof["accountID"] = .string(auth.id)
+            phase = "native-space-and-owner"
             let http = try first.dataClient(expectedAccountID: auth.id)
             let value = try await http.requestJSON(method: "POST", path: ["v1", "spaces"],
                 body: .object(["name": .string("Disposable source-v1 macOS acceptance")]))
@@ -126,11 +131,30 @@ struct MacOSSourceAcceptance {
                 sourceID: "note/בְּרֵאשִׁית-e\u{301}/" + UUID().uuidString.lowercased())
             let owner = try await mount(first, workspace: workspace, workspaceID: key.workspaceID)
             mounted = owner
+            phase = "source-capability-routes"
+            try await owner.service.validate()
+            let globalCapabilities = try await owner.session.perform { lease in
+                try await owner.client.requestJSON(method: "GET", path: ["v1", "pinkha", "capabilities"],
+                    maximumResponseBytes: 65_536, authorize: { try await lease.validate() })
+            }
+            let boundCapabilities = try await owner.service.unifiedManagedCapabilities()
+            var asserted: [String: AnyJSON] = [:]
+            for field in ["managedSourceBinding", "managedSourceIdentityAdmission",
+                          "managedSourceAssets", "managedSourceOverflowReads"] {
+                try require(globalCapabilities[field]?.integer == 1 && boundCapabilities[field]?.integer == 1,
+                    "Original global/bound source capability mismatch: " + field)
+                asserted[field] = .integer(1)
+            }
+            proof["sourceCapabilityAssertions"] = .object(asserted)
+            proof["hostCapabilityRoute"] = .string("/v1/pinkha/capabilities")
+            proof["boundCapabilityRouteAlsoVerified"] = .bool(true)
+            phase = "source-signed-create-and-replay"
             let firstText = "בְּרֵאשִׁית — e\u{301} / é — מקור מקורי"
             let createInput = try input(key: key, operationID: "synthetic/create/" + UUID().uuidString.lowercased(),
                 title: "מסמך מקור מקורי", paragraph: firstText)
             let create = try owner.service.prepareManagedSource(createInput, serverReadableConsent: true)
             try await checkpoint.retain(create, named: "create-operation.json")
+            proof["originalOperationFingerprint"] = .string(create.fingerprint)
             let created = try await owner.service.commitManagedSource(create, serverReadableConsent: true) {
                 try await checkpoint.retain($0, named: "create-outcome.json")
             }
@@ -147,6 +171,8 @@ struct MacOSSourceAcceptance {
             try require(replay.replayed && replay.changeID == created.changeID &&
                 replay.reference == created.reference && replay.fingerprint == create.fingerprint,
                 "Exact source retry changed its original identity or signed receipt.")
+            proof["nativeObjectID"] = .string(created.reference.objectID)
+            proof["logicalID"] = .string(created.reference.logicalID.uuidString.lowercased())
             let reference = try await owner.sdk.resolve(nativeObjectID: created.reference.objectID)
             let original = try await owner.sdk.read(reference)
             try require(reference.logicalID == created.reference.logicalID &&
@@ -161,6 +187,7 @@ struct MacOSSourceAcceptance {
                 "Inspection was upgraded to an operation acknowledgement.")
             checks.append("source-signed-create-exact-replay-common-sdk-identity-hebrew")
 
+            phase = "source-local-adoption"
             let adoptionInput = try input(key: key,
                 operationID: "synthetic/adopt/" + UUID().uuidString.lowercased(),
                 title: createInput.title, paragraph: firstText)
@@ -175,6 +202,7 @@ struct MacOSSourceAcceptance {
                 "Local source adoption minted a signed change or another document.")
             checks.append("source-local-adoption-is-distinct-from-signed-commit")
 
+            phase = "source-update"
             let resolved = try await owner.service.resolveManagedSource(key)
             guard let previous = resolved.currentReference else { throw Failure("Current source import reference missing.") }
             let nextText = firstText + " — עדכון מקור"
@@ -183,6 +211,7 @@ struct MacOSSourceAcceptance {
                 title: "מסמך מקור מעודכן", paragraph: nextText, previous: previous)
             let update = try owner.service.prepareManagedSource(updateInput, serverReadableConsent: true)
             try await checkpoint.retain(update, named: "update-operation.json")
+            proof["originalOperationFingerprint"] = .string(update.fingerprint)
             let updateBytes = try update.serialized()
             let updated = try await owner.service.commitManagedSource(update, serverReadableConsent: true) {
                 try await checkpoint.retain($0, named: "update-outcome.json")
@@ -192,6 +221,7 @@ struct MacOSSourceAcceptance {
                 updated.reference.objectID == reference.nativeObjectID &&
                 updated.reference.projectionID == created.reference.projectionID,
                 "Source update changed its deterministic document or omitted the signed receipt.")
+            phase = "later-native-edit-and-historical-source-recovery"
             let beforeLaterEdit = try await owner.sdk.read(reference)
             let laterText = nextText + " — עריכה מאוחרת במנוע המקורי"
             let laterEdit = try owner.sdk.prepareTextEdit(in: beforeLaterEdit,
@@ -207,6 +237,7 @@ struct MacOSSourceAcceptance {
             try require(hasText(afterHistorical, blockID: created.reference.projectionID, equalTo: laterText), "Historical source recovery replayed old text.")
             checks.append("source-historical-operation-and-cas-survive-later-native-edit")
 
+            phase = "source-native-asset"
             let assetBytes = Data((0..<65_537).map { UInt8(truncatingIfNeeded: ($0 &* 73) ^ ($0 >> 3)) })
             let file = directory.appendingPathComponent("source-native.bin")
             try writeFlushed(assetBytes, to: file)
@@ -227,6 +258,7 @@ struct MacOSSourceAcceptance {
                 "Source-specific native asset proof/replay differs.")
             checks.append("source-native-asset-exact-readback-and-same-upload-replay")
 
+            phase = "native-owner-stop-and-reopen"
             await owner.session.revokeAndDrain()
             await owner.journal.close()
             mounted = nil
@@ -238,6 +270,7 @@ struct MacOSSourceAcceptance {
                 "Original runtime reopen did not preserve account or replace generation.")
             let reopened = try await mount(second, workspace: workspace, workspaceID: key.workspaceID)
             mounted = reopened
+            phase = "cold-native-source-journal-recovery"
             let restored = try await checkpoint.restore(named: "update-operation.json")
             try require(try restored.serialized() == updateBytes &&
                 restored.input.previous == previous && restored.engineStartedAt == update.engineStartedAt &&
@@ -280,6 +313,7 @@ struct MacOSSourceAcceptance {
             proof["currentRevisionAfterReopen"] = .string(finalIdentity.reference.revision)
             proof["assetSHA256"] = .string(asset.sha256)
             proof["sourceOperationArchiveSHA256"] = .string(AnyContentDigest.sha256(updateBytes))
+            phase = "synthetic-success-cleanup"
             await reopened.session.revokeAndDrain()
             await reopened.journal.close()
             mounted = nil
@@ -297,8 +331,18 @@ struct MacOSSourceAcceptance {
                 await mounted.journal.close()
             }
             await runtime.stop()
-            if let accountID { try? await AnyProtectedCreationJournal.removeAccountData(accountID: accountID) }
-            try? FileManager.default.removeItem(at: directory)
+            // Retain failed synthetic native state for the sole runner's diagnosis.
+            // No recovery phrase, auth token or Keychain secret is written to evidence.
+            proof["failurePhase"] = .string(phase)
+            proof["syntheticNativeDirectory"] = .string(directory.path)
+            proof["syntheticNativeDataRetained"] = .bool(FileManager.default.fileExists(atPath: directory.path))
+            proof["consumerCheckpointDirectory"] = .string(checkpointsURL.path)
+            if let accountID { proof["syntheticJournalAccountID"] = .string(accountID) }
+            proof["failureCleanupPolicy"] = .string("No additional deletion on failure; sole runner cleans exact synthetic state after diagnosis.")
+            if let engine = error as? AnyEngineError, case .http(let status, let code) = engine {
+                proof["httpStatus"] = .integer(Int64(status))
+                proof["httpCode"] = .string(String(code.prefix(256)))
+            }
             proof["checks"] = .array(checks.map(AnyJSON.string))
             proof["failureType"] = .string(String(reflecting: type(of: error)))
             try writeFlushed(encode(.object(proof)), to: evidence)
@@ -403,7 +447,7 @@ struct MacOSSourceAcceptance {
             let service = try await AnyManagedWorkspaceService.attach(client: client, session: session,
                 journal: opened, objects: objects, blocks: blocks, expectedNetworkID: boot.expectedNetworkID)
             let sdk = try ManagedDocumentsAdapter(service: service, workspaceID: workspaceID)
-            return .init(session: session, journal: opened, service: service, sdk: sdk)
+            return .init(session: session, journal: opened, service: service, client: client, sdk: sdk)
         } catch {
             await session.revokeAndDrain()
             await journal?.close()
