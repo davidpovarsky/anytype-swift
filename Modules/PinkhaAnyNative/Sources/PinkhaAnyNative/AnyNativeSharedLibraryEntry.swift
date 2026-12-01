@@ -38,6 +38,7 @@ private struct SharedDocuments: View {
     @State private var cursor: String?
     @State private var title = ""
     @State private var paragraph = ""
+    @State private var confirmsStorage = false
     @State private var pending: Creation?
     @State private var editor: AnyDocumentPresentation?
     @State private var showingEditor = false
@@ -65,10 +66,13 @@ private struct SharedDocuments: View {
                         .disabled(pending != nil).accessibilityIdentifier("any-managed-title")
                     TextField(AnyUIErrorText.text("פסקה ראשונה", "First paragraph"), text: $paragraph, axis: .vertical)
                         .disabled(pending != nil).accessibilityIdentifier("any-managed-paragraph")
+                    Toggle(AnyUIErrorText.text("אני מסכים לכך שהשרת יוכל לקרוא את תוכן המסמך",
+                                               "I agree that the server can read this document"), isOn: $confirmsStorage)
+                        .accessibilityIdentifier("any-managed-plaintext-consent")
                     Button(pending == nil ? AnyUIErrorText.text("יצירה", "Create") : AnyUIErrorText.text("ניסיון חוזר", "Retry")) {
                         Task { await create() }
                     }
-                    .disabled(title.isEmpty || title.utf8.count > 512 || paragraph.utf8.count > 65_536)
+                    .disabled(!confirmsStorage || title.isEmpty || title.utf8.count > 512 || paragraph.utf8.count > 65_536)
                     .accessibilityIdentifier("any-managed-create")
                 }
                 if let failure { Text(failure).accessibilityIdentifier("any-managed-error") }
@@ -118,7 +122,7 @@ private struct SharedDocuments: View {
     }
 
     func create() async {
-        guard !busy else { return }
+        guard !busy, confirmsStorage else { return }
         busy = true
         let intent = pending ?? Creation(title: title, paragraph: paragraph)
         pending = intent
@@ -126,6 +130,7 @@ private struct SharedDocuments: View {
         do {
             let result = try await workspace.create(creationID: intent.id, title: intent.title, initialParagraph: intent.paragraph)
             pending = nil
+            confirmsStorage = false
             title = ""
             paragraph = ""
             let page = try await workspace.list()
