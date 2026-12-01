@@ -22,7 +22,7 @@ func sourceProjectionEditable(snapshot ManagedSourceSnapshot) bool {
 		block.Get("nav", "pos") == nil || block.Get("nav", "pos").Type() != anyenc.TypeString {
 		return false
 	}
-	allowed := map[string]bool{"type": true, "text": true, "nav": true, crdt.IdField: true, crdt.VersionsKey: true,
+	allowed := map[string]bool{"type": true, "text": true, "nav": true, crdt.IdField: true, crdt.VersionsKey: true, crdt.TracesKey: true,
 		crdt.AddSeqField: true, crdt.ApplySeqField: true, crdt.ObjectIdField: true}
 	valid := true
 	block.GetObject().Visit(func(key []byte, _ *anyenc.Value) {
