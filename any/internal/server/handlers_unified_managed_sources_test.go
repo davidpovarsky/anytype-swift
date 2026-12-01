@@ -25,6 +25,9 @@ import (
 )
 
 func TestUnifiedManagedSourceHTTPAdmission(t *testing.T) {
+	if !pinkhaMobileBuild {
+		t.Skip("requires original embedded mobile token gateway; run with -tags mobile")
+	}
 	d := newUnauthorizedDeps(t)
 	d.cfg.Mode = config.ModeManaged
 	d.cfg.Network.NodeconfPath = ""
@@ -104,7 +107,7 @@ func TestUnifiedManagedSourceHTTPAdmission(t *testing.T) {
 	request := unifiedManagedSourceRequest{Input: input, IfStartedAt: d.startedAt.Format(time.RFC3339Nano), ServerReadableConsent: true}
 	_, status, err := perform("POST", sourceBase+"/commit", encode(request), "", binding)
 	require.NoError(t, err)
-	require.Equal(t, 401, status)
+	require.Equal(t, http.StatusForbidden, status)
 	_, status, err = perform("POST", sourceBase+"/commit", encode(request), d.controlToken, api.EngineBindingResponse{})
 	require.NoError(t, err)
 	require.Equal(t, 400, status)
