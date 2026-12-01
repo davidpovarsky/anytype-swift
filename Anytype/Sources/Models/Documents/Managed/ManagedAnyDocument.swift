@@ -219,6 +219,7 @@ final class ManagedAnyDocument: BaseDocumentProtocol,
         let admission = try admit()
         defer { admission.cancel() }
         let completion = try withState { state -> (Bool, UnifiedDocumentSnapshot?) in
+            guard !state.retired else { throw ManagedAnyEditorError.retired }
             if let pending = state.pending { throw ManagedAnyEditorError.pendingWrite(pending.operationID) }
             guard state.opened, !state.refreshFailed, !state.dispatchInFlight,
                   !state.reconciliationInFlight, let snapshot = state.snapshot else {
