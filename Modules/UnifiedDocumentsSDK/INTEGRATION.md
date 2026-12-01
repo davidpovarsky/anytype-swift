@@ -123,3 +123,18 @@ writer is visible in that snapshot. PRO-01's proposed acceptance policy (exact
 operation/reference, current source/title and usable changed native revision) is
 consistent with this contract. Public constructors support external consumer
 fixtures; production adapter identity/owner/CAS checks are still required.
+
+
+## 0.1.2 exact native route admission
+
+The first genuine 0.1.1 hosted run (R11) compiled and discovered the SDK method
+but returned unresolvedWrite. Inspection found that the original Swift bound
+route predicate omitted the new POST object/mutations and POST
+object/history/query|view endpoints. Global capability reads were admitted,
+while the first mutation could be refused before native dispatch.
+
+0.1.2 adds only those exact routes/methods to the same captured-account/run
+predicate. It preserves every component, scope, authorization and header check.
+No generic modify/unbound route, fallback write, CAS refresh or unresolved-write
+suppression is added. The standalone route tests exercise both acceptance and
+rejection. Genuine hosted acceptance remains separately owned and recorded.

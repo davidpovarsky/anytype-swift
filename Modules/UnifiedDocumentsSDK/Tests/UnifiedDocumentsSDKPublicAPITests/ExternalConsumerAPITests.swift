@@ -50,7 +50,7 @@ final class ExternalConsumerAPITests: XCTestCase {
         let injected = UnifiedEditResult(acknowledgement: acknowledgement, currentSnapshot: nil)
         let seam = ConsumerSaveSeam(save: { _ in injected })
         let result = try await seam.save(edit)
-        XCTAssertEqual(capabilities.contractVersion, "0.1.1")
+        XCTAssertEqual(capabilities.contractVersion, "0.1.2")
         XCTAssertTrue(capabilities.supports(.editText))
         XCTAssertEqual(creation.snapshot.reference, document)
         XCTAssertEqual(projection.opaqueState, opaque)

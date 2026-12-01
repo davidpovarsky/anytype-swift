@@ -149,10 +149,15 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
                 return method == "GET" && canonicalManagedCreationUUID(path[7])
             }
             return (method == "GET" && ["object", "identity"].contains(path[7])) ||
-                (method == "POST" && path[7] == "query")
+                (method == "POST" && ["query", "mutations"].contains(path[7]))
         }
         if path.count == 9, path[6] == "creations", path[8] == "resume" {
             return method == "POST" && canonicalManagedCreationUUID(path[7])
+        }
+        // Additive native v1 routes retain the same captured account/run
+        // binding. No generic modify or unbound history route is admitted.
+        if path.count == 9, path[6] != "creations", path[7] == "history" {
+            return method == "POST" && ["query", "view"].contains(path[8])
         }
         guard path.count >= 10, path[7] == "editor", path[8] == "editor_blocks" else { return false }
         if path.count == 10 {
