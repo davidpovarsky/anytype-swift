@@ -1,6 +1,6 @@
 # Managed workspace product facade — source contract
 
-This opt-in product branch is separate from the frozen standalone Apple acceptance candidate at native 3a4260d / Pinkha c1ddf2f9. The source contract below is authored; its new unified product profile, Apple compilation and two-app acceptance are still pending.
+This opt-in product branch is separate from the frozen standalone Apple acceptance candidate at native 3a4260d / Pinkha c1ddf2f9. The source contract and explicit verified-unified-managed-v1 profile are authored. Exact combined source reconstruction and authenticated native HTTP qualification have passed; Apple compilation and two-app acceptance are still pending. See ../ProductNative/BUILD.md for the frozen source and controlled build sequence.
 
 ## Application composition
 
@@ -23,7 +23,7 @@ DEBUG acceptance must use the established `--native-ui-tests --native-ui-test-sc
 | `request(method:path:body:) async throws -> Data` | Existing bounded Notebook paragraph protocol; no new routes admitted through this method. |
 | `list(after:) async throws -> Page` | Managed document rows and an optional scope/generation-bound continuation. |
 | `create(creationID:title:initialParagraph:) async throws -> CreationReceipt` | Journaled native page plus separately journaled initial paragraph, using stable caller/child intent IDs. |
-| `reconcile(creationID:title:initialParagraph:) async throws -> CreationReceipt?` | Native reads and journal refinement only. Nil means unresolved, never permission to redispatch. |
+| `reconcile(creationID:title:initialParagraph:) async throws -> CreationReceipt?` | Native reads and journal refinement only. Nil includes absent workflow and unresolved missing native IDs; it is never permission to redispatch. |
 | `pendingCreations() async throws -> [PendingCreation]` | Original creation UUID, fingerprint and known native object ID, without title/body. |
 | `requestClose() async` | Enters the existing root close/drain after the consumer resolves ordinary navigation. |
 
