@@ -73,7 +73,7 @@ focused native component results, not full application or Apple acceptance.
 | --- | --- | --- |
 | R1 foundation | Four NEW managed structural guard methods, plus seven directly affected encrypted/current managed controls | 11 top-level methods passed; exit 0; 28.028 seconds |
 | R2 native mode | Two NEW complete-stream/mode/final-parent tests, plus five directly affected generic/creation controls | Seven top-level methods passed; exit 0; 31.335 seconds |
-| Creation-v2 actual ANY Store lifecycle and large-asset mode | New public-service cases being added | NOT RUN at this checkpoint |
+| Creation-v2 actual ANY Store lifecycle and large-asset mode | Two NEW public-service methods plus one directly affected original encrypted Store reopen regression | Three top-level methods passed; exit 0; 46.904 seconds including compile |
 | Mode service/HTTP/Unified routing | Separate root-owned successor | Pending |
 | Genuine renderer/keyboard activation | Separate original renderer owner | No acceptance claimed here |
 
@@ -81,6 +81,15 @@ R1 log SHA256:
 `2964d7607a04f070039def1d8e3cc25641e4e898133aa7dadb660332bd0fcabe`.
 R2 log SHA256:
 `27a45bafa416b0b0f8158f3d420db0a9ba08847c47bf2c7a64262211a0048b7a`.
+Store R1 executed clean source 5a2ab146d7eab2bb4888fa721a3bb629561701f6; log SHA256
+7249b9e46c51a001bce62282f9b9378f059aedc1ac5f07e8d15e73c8bb09b128.
+The new managed method exercised real seed/epoch, Return, original receipt-derived
+Undo/Redo, join, stable logical/native IDs, unknown-style retention, unchanged
+legacy version fields, cold exact-journal recovery and seed-time generic/no-op/
+new-asset refusal. Exact prior asset recovery and byte readback survived activation.
+A second new method proved ordinary writes continue with two real 4 MiB assets
+while the unchanged full structural capture correctly refuses that larger graph.
+
 The input manifests preserve distinct pre-mode and mode-fence bytes. R1 is not
 misrepresented as a run of the later R2 input.
 
