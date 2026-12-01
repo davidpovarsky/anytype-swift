@@ -130,3 +130,9 @@ source handoff separately listed native/Swift/two-sided bridge qualification as
 NOT_RUN. Later managed creation-v2, assets, network, d527 HTTP and source-v1
 cohorts are distinct evidence groups. Unchanged accepted inputs were not rerun
 as a substitute for the new managed structural gates.
+
+## Source generic no-op fence qualification
+
+Source `c17d7ebd950060d452e03a6d056a5303b985465d` passed the new exact `TestManagedSourceStructuralGenericNoopRefusesLegacyProjection` method (0.09 s; Object package 0.160 s; job `job_553cdee688ae`, exit 0). The original source fixture proves a legacy no-op before controls succeeds without a new native change; after a signed seed, both an empty operation and the same visible text return `ErrStructuralEditorPreparedRoute` before a stale-row success. Native heads, original source envelope bytes and the untouched legacy row remain unchanged.
+
+The earlier source proof cohort at `2e37af6a7ea2117505225b6a74bc5baaec332a4d` is reused. This new method does not claim a prepared source structural activation or full editor acceptance. Exact historical source and immutable asset reconciliation retain their separate earlier routes. Input, result and complete bounded log are in `source-generic-fence-r1/`.
