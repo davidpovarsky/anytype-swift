@@ -971,6 +971,12 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 			return WriteResult{}, err
 		}
 	}
+	if spec != nil && o.tree.ChangeInfo().ChangeType == managedsource.ChangeType {
+		managedValidator, err = o.managedSourceCapacityValidatorLocked(ctx, ch, payload, managedValidator)
+		if err != nil {
+			return WriteResult{}, err
+		}
+	}
 	content := objecttree.SignableChangeContent{
 		Data:              payload,
 		Key:               o.signKey,

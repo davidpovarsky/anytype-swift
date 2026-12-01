@@ -36,6 +36,7 @@ type managedSourceService interface {
 
 var ErrManagedSourceUnavailable = errors.New("space: native managed source binding unavailable")
 var (
+	ErrManagedSourceCapacity    = managedsource.ErrCapacity
 	ErrManagedSourceNotDocument = managedsource.ErrNotDocument
 	ErrManagedSourceInvalid     = managedsource.ErrInvalid
 	ErrManagedSourceScope       = managedsource.ErrScope

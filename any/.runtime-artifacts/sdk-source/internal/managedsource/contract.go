@@ -20,6 +20,7 @@ const MaxRootBytes = 65536
 const MaxEntryBytes = 2 << 20
 
 var (
+	ErrCapacity    = errors.New("managed source: bounded native evidence capacity exceeded")
 	ErrNotDocument = errors.New("managed source: native object has a different class")
 	ErrInvalid     = errors.New("managed source: invalid bounded input")
 	ErrScope       = errors.New("managed source: native authority differs")

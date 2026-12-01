@@ -14,6 +14,8 @@ import (
 	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
 )
 
+const managedSourceProofLimit = 32 << 20
+
 type ManagedSourceCommit struct {
 	OperationDigest, Fingerprint, ContentFingerprint, SourceHash, PayloadHash, Previous string
 	Title, Text, ChangeID, Stage                                                        string
@@ -32,6 +34,7 @@ type ManagedSourceSnapshot struct {
 	ObjectRow, Projection *anyenc.Value
 	Commits               []ManagedSourceCommit
 	HasBootstrap          bool
+	ProofBytes            int
 	PendingOperations     map[string]bool
 	AssetProofs           map[string]string
 	seen                  map[string]bool
@@ -214,7 +217,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 			return result, managedsource.ErrUnknown
 		}
 		total += len(stored.RawChange)
-		if total > 32<<20 {
+		if total > managedSourceProofLimit {
 			return result, managedsource.ErrUnknown
 		}
 		_, full, readErr := managedsource.VerifyEnvelope(o.tree.Header(), stored.RawTreeChangeWithId())
@@ -230,7 +233,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 			return result, chargeErr
 		}
 		total += charge
-		if total > 32<<20 {
+		if total > managedSourceProofLimit {
 			return result, managedsource.ErrUnknown
 		}
 		decoded, _, readErr := decodeManagedSourcePayload(bytes.Clone(full.Data), full.DataType)
@@ -359,6 +362,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 			result.Projection = anyencx.Clone(block)
 		}
 	}
+	result.ProofBytes = total
 	return result, nil
 }
 func (snapshot ManagedSourceSnapshot) FindOperation(binding managedsource.Binding) (ManagedSourceCommit, bool, error) {
