@@ -29,18 +29,25 @@ struct ManagedAnyEditorOperations: Sendable {
 
     let ownerGeneration: UUID
     let engineStartedAt: String
+    /// Renderer admission, not a native capability or a write grant. The real
+    /// factory may opt in only when its original code row captures literal text
+    /// before scheduling work, without converting syntax-highlight attributes
+    /// into semantic marks. Other factories keep the existing read-only path.
+    let permitsLiteralCodeText: Bool
     private let readBody: Read
     private let saveBody: Save
     private let reconcileBody: Save?
     private let validateBody: @Sendable () async throws -> Void
 
     init(ownerGeneration: UUID, engineStartedAt: String,
+         permitsLiteralCodeText: Bool = false,
          read: @escaping Read, save: @escaping Save,
          reconcile: Save? = nil,
          validate: @escaping @Sendable () async throws -> Void) throws {
         guard !engineStartedAt.isEmpty else { throw ManagedAnyEditorError.wrongDocument }
         self.ownerGeneration = ownerGeneration
         self.engineStartedAt = engineStartedAt
+        self.permitsLiteralCodeText = permitsLiteralCodeText
         readBody = read
         saveBody = save
         reconcileBody = reconcile

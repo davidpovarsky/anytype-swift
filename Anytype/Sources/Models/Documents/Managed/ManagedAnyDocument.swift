@@ -496,13 +496,18 @@ final class ManagedAnyDocument: BaseDocumentProtocol,
         switch block.type {
         case "paragraph": kind = .text
         case "quote": kind = .quote
-        case "heading", "code":
-            // The original UIKit converter derives bold/keyboard marks from
-            // these block fonts. A raw MiddlewareString roundtrip is therefore
-            // insufficient to prove the native inline source is unchanged.
-            // Keep the original unsupported cell until an intrinsic-font-aware
-            // adapter and the separate code-row input path are qualified.
+        case "heading":
+            // A heading font's intrinsic bold cannot be distinguished from
+            // explicit inline bold by the ordinary UIKit converter. Keep this
+            // read-only until that separate semantic extraction is qualified.
             throw ManagedAnyEditorError.unsupportedOperation("intrinsicBlockFontRoundtrip")
+        case "code":
+            guard operations.permitsLiteralCodeText else {
+                throw ManagedAnyEditorError.unsupportedOperation("literalCodeInputRoute")
+            }
+            kind = .code
+            allowed.insert("lang")
+            fields = try ManagedAnyCodeTextProjection.fields(for: block)
         case "check_list_item":
             kind = .checkbox
             allowed.insert("checked")
