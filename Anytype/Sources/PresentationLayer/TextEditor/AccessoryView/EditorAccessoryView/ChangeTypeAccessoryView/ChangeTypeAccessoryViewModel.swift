@@ -19,7 +19,7 @@ final class ChangeTypeAccessoryViewModel {
     private let document: any BaseDocumentProtocol
 
     private let typesService: any TypesServiceProtocol
-    private let suggestionService: any QuickCaptureTypeSuggestionServiceProtocol
+    private let suggestionService: (any QuickCaptureTypeSuggestionServiceProtocol)?
 
     private var cancellables = [AnyCancellable]()
     private var lastFetchedTypes = [ObjectDetails]()
@@ -35,7 +35,11 @@ final class ChangeTypeAccessoryViewModel {
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
         self.typesService = serviceDependencies?.typesService ?? Container.shared.typesService()
-        self.suggestionService = serviceDependencies?.quickCaptureTypeSuggestionService ?? Container.shared.quickCaptureTypeSuggestionService()
+        if let serviceDependencies {
+            self.suggestionService = serviceDependencies.quickCaptureTypeSuggestionService
+        } else {
+            self.suggestionService = Container.shared.quickCaptureTypeSuggestionService()
+        }
         self.router = router
         self.handler = handler
         self.document = document
@@ -123,7 +127,7 @@ final class ChangeTypeAccessoryViewModel {
     // MARK: - Quick capture type suggestions (on-device AFM)
 
     private func subscribeOnContentForSuggestions() {
-        guard suggestionService.isAvailable else { return }
+        guard let suggestionService, suggestionService.isAvailable else { return }
         document.syncPublisher
             .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
             .sink { [weak self] _ in
@@ -140,7 +144,7 @@ final class ChangeTypeAccessoryViewModel {
         guard text != lastClassifiedText else { return }
         suggestionTask?.cancel()
         suggestionTask = Task { [weak self] in
-            guard let self else { return }
+            guard let self, let suggestionService else { return }
             let typeNames = lastFetchedTypes.map(\.name)
             // Types have not arrived yet - leave the text unclassified so it is retried
             guard typeNames.isNotEmpty else { return }

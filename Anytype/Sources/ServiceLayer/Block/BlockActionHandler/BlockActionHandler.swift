@@ -27,13 +27,14 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     private let blockTableService: any BlockTableServiceProtocol
     private let fileService: any FileActionsServiceProtocol
     private let objectService: any ObjectActionsServiceProtocol
-    private let pasteboardBlockService: any PasteboardBlockServiceProtocol
+    private let pasteboardBlockService: (any PasteboardBlockServiceProtocol)?
     private let bookmarkService: any BookmarkServiceProtocol
-    private let objectTypeProvider: any ObjectTypeProviderProtocol
+    private let objectTypeProvider: (any ObjectTypeProviderProtocol)?
     
     private let localEvents: any EditorLocalEventPublishing
     private let localTextDrafts: (any EditorLocalTextDraftReceiving)?
     private let permitsEmptyBlockIdentityFork: Bool
+    private let onUnsupportedAction: ((String) -> Void)?
 
     init(
         document: some BaseDocumentProtocol,
@@ -45,10 +46,19 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
         self.blockTableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
         self.fileService = serviceDependencies?.fileActionsService ?? Container.shared.fileActionsService()
         self.objectService = serviceDependencies?.objectActionsService ?? Container.shared.objectActionsService()
-        self.pasteboardBlockService = serviceDependencies?.pasteboardBlockService ?? Container.shared.pasteboardBlockService()
+        if let serviceDependencies {
+            self.pasteboardBlockService = serviceDependencies.pasteboardBlockService
+        } else {
+            self.pasteboardBlockService = Container.shared.pasteboardBlockService()
+        }
         self.bookmarkService = serviceDependencies?.bookmarkService ?? Container.shared.bookmarkService()
-        self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
+        if let serviceDependencies {
+            self.objectTypeProvider = serviceDependencies.objectTypeProvider
+        } else {
+            self.objectTypeProvider = Container.shared.objectTypeProvider()
+        }
         self.localEvents = serviceDependencies?.localEvents ?? OriginalEditorLocalEventPublisher()
+        self.onUnsupportedAction = serviceDependencies?.presentation.onUnsupportedAction
         self.localTextDrafts = serviceDependencies?.localTextDrafts
         self.permitsEmptyBlockIdentityFork = serviceDependencies?.permitsEmptyBlockIdentityFork ?? true
         self.document = document
@@ -88,6 +98,9 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     
     @discardableResult
     func turnIntoBookmark(url: AnytypeURL) async throws -> ObjectType {
+        guard let objectTypeProvider else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         let type = try objectTypeProvider.objectType(uniqueKey: .bookmark, spaceId: document.spaceId)
         try await setObjectType(type: type)
         try await bookmarkService.fetchBookmarkContent(bookmarkId: document.objectId, url: url)
@@ -446,6 +459,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     }
     
     func pasteContent() {
+        guard let pasteboardBlockService else {
+            onUnsupportedAction?("richPasteboard")
+            return
+        }
         Task {
             let blockId = try await blockService.addFirstBlock(contextId: document.objectId, info: .emptyText)
             pasteboardBlockService.pasteInsideBlock(

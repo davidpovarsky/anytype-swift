@@ -13,7 +13,7 @@ final class SlashMenuActionHandler {
     
     private weak var textView: UITextView?
     
-    private let pasteboardService: any PasteboardBlockDocumentServiceProtocol
+    private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
     private let objectDateByTimestampService: any ObjectDateByTimestampServiceProtocol
     
     init(
@@ -24,7 +24,11 @@ final class SlashMenuActionHandler {
         mediaBlockActionsProvider: some MediaBlockActionsProviderProtocol,
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
-        self.pasteboardService = serviceDependencies?.pasteboardBlockDocumentService ?? Container.shared.pasteboardBlockDocumentService()
+        if let serviceDependencies {
+            self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
+        } else {
+            self.pasteboardService = Container.shared.pasteboardBlockDocumentService()
+        }
         self.objectDateByTimestampService = serviceDependencies?.objectDateByTimestampService ?? Container.shared.objectDateByTimestampService()
         self.document = document
         self.actionHandler = actionHandler
@@ -252,6 +256,7 @@ final class SlashMenuActionHandler {
                 }
             }
         case .copy:
+            guard let pasteboardService else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
             try await pasteboardService.copy(document: document, blocksIds: [blockId], selectedTextRange: NSRange())
         case .paste:
             textView?.paste(self)

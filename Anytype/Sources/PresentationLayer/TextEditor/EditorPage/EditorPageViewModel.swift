@@ -29,13 +29,13 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     weak var torahSession: TorahEditorSession?
     
     var objectActionsService: any ObjectActionsServiceProtocol
-    var objectTypeProvider: any ObjectTypeProviderProtocol
+    var objectTypeProvider: (any ObjectTypeProviderProtocol)?
     private let searchService: any SearchServiceProtocol
-    private let templatesSubscriptionService: any TemplatesSubscriptionServiceProtocol
+    private let templatesSubscriptionService: (any TemplatesSubscriptionServiceProtocol)?
     private let networkID: @MainActor () -> String
     private let publishingService: any PublishingServiceProtocol
-    private let participantStorage: any ParticipantsStorageProtocol
-    private let publishedUrlBuilder: any PublishedUrlBuilderProtocol
+    private let participantStorage: (any ParticipantsStorageProtocol)?
+    private let publishedUrlBuilder: (any PublishedUrlBuilderProtocol)?
     private let keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
     private let blockService: any BlockServiceProtocol
 
@@ -82,9 +82,17 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
         self.objectActionsService = serviceDependencies?.objectActionsService ?? Container.shared.objectActionsService()
-        self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
+        if let serviceDependencies {
+            self.objectTypeProvider = serviceDependencies.objectTypeProvider
+        } else {
+            self.objectTypeProvider = Container.shared.objectTypeProvider()
+        }
         self.searchService = serviceDependencies?.searchService ?? Container.shared.searchService()
-        self.templatesSubscriptionService = serviceDependencies?.templatesSubscription ?? Container.shared.templatesSubscription()
+        if let serviceDependencies {
+            self.templatesSubscriptionService = serviceDependencies.templatesSubscription
+        } else {
+            self.templatesSubscriptionService = Container.shared.templatesSubscription()
+        }
         self.permitsBlockCreation = serviceDependencies?.permitsBlockCreation ?? true
         if let serviceDependencies {
             self.networkID = serviceDependencies.networkID
@@ -93,8 +101,16 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
             self.networkID = { accountManager.account.info.networkId }
         }
         self.publishingService = serviceDependencies?.publishingService ?? Container.shared.publishingService()
-        self.participantStorage = serviceDependencies?.participantsStorage ?? Container.shared.participantsStorage()
-        self.publishedUrlBuilder = serviceDependencies?.publishedUrlBuilder ?? Container.shared.publishedUrlBuilder()
+        if let serviceDependencies {
+            self.participantStorage = serviceDependencies.participantsStorage
+        } else {
+            self.participantStorage = Container.shared.participantsStorage()
+        }
+        if let serviceDependencies {
+            self.publishedUrlBuilder = serviceDependencies.publishedUrlBuilder
+        } else {
+            self.publishedUrlBuilder = Container.shared.publishedUrlBuilder()
+        }
         self.keyboardInsertedBlocksStorage = serviceDependencies?.keyboardInsertedBlocksStorage ?? Container.shared.keyboardInsertedBlocksStorage()
         self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.viewInput = viewInput
@@ -392,11 +408,12 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     private func handleTemplatesIfNeeded() {
         Task { @MainActor in
             guard document.permissions.canApplyTemplates, let details = document.details, details.isSelectTemplate else {
-                await templatesSubscriptionService.stopSubscription()
+                await templatesSubscriptionService?.stopSubscription()
                 viewInput?.update(details: document.details, templatesCount: 0)
                 return
             }
             
+            guard let templatesSubscriptionService else { return }
             _ = await templatesSubscriptionService.startSubscription(
                 objectType: details.type,
                 spaceId: document.spaceId
@@ -613,12 +630,12 @@ extension EditorPageViewModel {
             return
         }
         
-        guard let domain = participantStorage.participants.first?.publishingDomain else {
+        guard let domain = participantStorage?.participants.first?.publishingDomain else {
             anytypeAssertionFailure("No participants found for account")
             return
         }
         
-        guard let url = publishedUrlBuilder.buildPublishedUrl(domain: domain, customPath: publishState.uri) else { return }
+        guard let url = publishedUrlBuilder?.buildPublishedUrl(domain: domain, customPath: publishState.uri) else { return }
         
         output?.openUrl(url)
     }

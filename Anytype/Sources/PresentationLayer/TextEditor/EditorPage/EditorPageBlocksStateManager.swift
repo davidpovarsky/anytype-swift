@@ -71,7 +71,8 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     private var movingBlocksWithChildsIndexPaths = [[IndexPath]]()
     
     private let blockService: any BlockServiceProtocol
-    private let pasteboardService: any PasteboardBlockDocumentServiceProtocol
+    private let onUnsupportedAction: ((String) -> Void)?
+    private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
     private let destinationDocument: @MainActor (String, String) throws -> any BaseDocumentProtocol
     private let objectActionsService: any ObjectActionsServiceProtocol
 
@@ -102,7 +103,12 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
         self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
-        self.pasteboardService = serviceDependencies?.pasteboardBlockDocumentService ?? Container.shared.pasteboardBlockDocumentService()
+        self.onUnsupportedAction = serviceDependencies?.presentation.onUnsupportedAction
+        if let serviceDependencies {
+            self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
+        } else {
+            self.pasteboardService = Container.shared.pasteboardBlockDocumentService()
+        }
         if let serviceDependencies {
             self.destinationDocument = serviceDependencies.destinationDocument
         } else {
@@ -542,6 +548,10 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
         case .paste:
             let blockIds = elements.map(\.blockId)
 
+            guard let pasteboardService else {
+                onUnsupportedAction?("richPasteboard")
+                return
+            }
             pasteboardService.pasteInSelectedBlocks(objectId: document.objectId, spaceId: document.spaceId, selectedBlockIds: blockIds) { [weak self] in
                 self?.router.showWaitingView(text: Loc.pasteProcessing)
             } completion: { [weak self] _ in
@@ -560,6 +570,10 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
                 }
             }
 
+            guard let pasteboardService else {
+                onUnsupportedAction?("richPasteboard")
+                return
+            }
             AnytypeAnalytics.instance().logCopyBlock(countBlocks: blocksIds.count)
             Task { @MainActor [blocksIds] in
                 try await pasteboardService.copy(document: document, blocksIds: blocksIds, selectedTextRange: NSRange())

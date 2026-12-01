@@ -24,21 +24,21 @@ struct EditorPageServiceDependencies {
     let legacyToastPresenter: any ToastPresenterProtocol
     let objectActionsService: any ObjectActionsServiceProtocol
     let objectDateByTimestampService: any ObjectDateByTimestampServiceProtocol
-    let objectHeaderUploadingService: any ObjectHeaderUploadingServiceProtocol
-    let objectTypeProvider: any ObjectTypeProviderProtocol
-    let participantsStorage: any ParticipantsStorageProtocol
-    let pasteboardBlockDocumentService: any PasteboardBlockDocumentServiceProtocol
-    let pasteboardBlockService: any PasteboardBlockServiceProtocol
-    let publishedUrlBuilder: any PublishedUrlBuilderProtocol
+    let objectHeaderUploadingService: (any ObjectHeaderUploadingServiceProtocol)?
+    let objectTypeProvider: (any ObjectTypeProviderProtocol)?
+    let participantsStorage: (any ParticipantsStorageProtocol)?
+    let pasteboardBlockDocumentService: (any PasteboardBlockDocumentServiceProtocol)?
+    let pasteboardBlockService: (any PasteboardBlockServiceProtocol)?
+    let publishedUrlBuilder: (any PublishedUrlBuilderProtocol)?
     let publishingService: any PublishingServiceProtocol
     let searchService: any SearchServiceProtocol
     let templatesService: any TemplatesServiceProtocol
-    let templatesSubscription: any TemplatesSubscriptionServiceProtocol
+    let templatesSubscription: (any TemplatesSubscriptionServiceProtocol)?
     let textServiceHandler: any TextServiceProtocol
     let typesService: any TypesServiceProtocol
-    let quickCaptureTypeSuggestionService: any QuickCaptureTypeSuggestionServiceProtocol
+    let quickCaptureTypeSuggestionService: (any QuickCaptureTypeSuggestionServiceProtocol)?
     let mentionObjectsService: any MentionObjectsServiceProtocol
-    let spaceViewsStorage: any SpaceViewsStorageProtocol
+    let spaceViewsStorage: (any SpaceViewsStorageProtocol)?
     let presentation: EditorPreparedPresentation
     let localEvents: any EditorLocalEventPublishing
     let localTextDrafts: (any EditorLocalTextDraftReceiving)?

@@ -15,7 +15,7 @@ final class BlockActionService: BlockActionServiceProtocol {
     private let blockService: any BlockServiceProtocol
     private let bookmarkService: any BookmarkServiceProtocol
     private let fileService: any FileActionsServiceProtocol
-    private let objectTypeProvider: any ObjectTypeProviderProtocol
+    private let objectTypeProvider: (any ObjectTypeProviderProtocol)?
     private let keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
 
     private weak var modelsHolder: EditorMainItemModelsHolder?
@@ -33,7 +33,11 @@ final class BlockActionService: BlockActionServiceProtocol {
         self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.bookmarkService = serviceDependencies?.bookmarkService ?? Container.shared.bookmarkService()
         self.fileService = serviceDependencies?.fileActionsService ?? Container.shared.fileActionsService()
-        self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
+        if let serviceDependencies {
+            self.objectTypeProvider = serviceDependencies.objectTypeProvider
+        } else {
+            self.objectTypeProvider = Container.shared.objectTypeProvider()
+        }
         self.keyboardInsertedBlocksStorage = serviceDependencies?.keyboardInsertedBlocksStorage ?? Container.shared.keyboardInsertedBlocksStorage()
         self.localEvents = serviceDependencies?.localEvents ?? OriginalEditorLocalEventPublisher()
         self.documentId = documentId
@@ -128,6 +132,9 @@ final class BlockActionService: BlockActionServiceProtocol {
     }
     
     func turnIntoObject(blockId: String, spaceId: String) async throws -> String? {
+        guard let objectTypeProvider else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         let defaultObjectType = try objectTypeProvider.defaultObjectType(spaceId: spaceId)
         AnytypeAnalytics.instance().logCreateObject(objectType: defaultObjectType.analyticsType, spaceId: spaceId, route: .turnInto)
 

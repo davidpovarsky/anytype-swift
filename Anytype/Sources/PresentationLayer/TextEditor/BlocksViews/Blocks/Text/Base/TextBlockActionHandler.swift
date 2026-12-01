@@ -109,7 +109,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         hideWaitingView: @escaping () -> Void,
         showURLBookmarkPopup: @escaping (TextBlockURLInputParameters) -> Void,
         actionHandler: some BlockActionHandlerProtocol,
-        pasteboardService: some PasteboardBlockDocumentServiceProtocol,
+        pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?,
         markdownListener: some MarkdownListener,
         collectionController: some EditorCollectionReloadable,
         cursorManager: EditorCursorManager,
@@ -678,16 +678,24 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
 
     private func copy(range: NSRange) {
         guard !isVirtualUnmaterialized else { return }
+        guard let pasteboardService else {
+            onUnsupportedAction?("richPasteboard")
+            return
+        }
         AnytypeAnalytics.instance().logCopyBlock(countBlocks: 1)
         Task {
-            try await pasteboardService?.copy(document: document, blocksIds: [info.id], selectedTextRange: range)
+            try await pasteboardService.copy(document: document, blocksIds: [info.id], selectedTextRange: range)
         }
     }
 
     private func cut(range: NSRange) {
         guard !isVirtualUnmaterialized else { return }
+        guard let pasteboardService else {
+            onUnsupportedAction?("richPasteboard")
+            return
+        }
         Task {
-            try await pasteboardService?.cut(document: document, blocksIds: [info.id], selectedTextRange: range)
+            try await pasteboardService.cut(document: document, blocksIds: [info.id], selectedTextRange: range)
         }
     }
 

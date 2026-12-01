@@ -18,7 +18,7 @@ final class MentionsViewModel {
     private let mentionService: any MentionObjectsServiceProtocol
     private let defaultObjectService: any DefaultObjectCreationServiceProtocol
     private let objectDateByTimestampService: any ObjectDateByTimestampServiceProtocol
-    private let spaceViewsStorage: any SpaceViewsStorageProtocol
+    private let spaceViewsStorage: (any SpaceViewsStorageProtocol)?
 
     private var searchTask: Task<(), any Error>?
     
@@ -29,7 +29,11 @@ final class MentionsViewModel {
         self.mentionService = serviceDependencies?.mentionObjectsService ?? Container.shared.mentionObjectsService()
         self.defaultObjectService = serviceDependencies?.defaultObjectCreationService ?? Container.shared.defaultObjectCreationService()
         self.objectDateByTimestampService = serviceDependencies?.objectDateByTimestampService ?? Container.shared.objectDateByTimestampService()
-        self.spaceViewsStorage = serviceDependencies?.spaceViewsStorage ?? Container.shared.spaceViewsStorage()
+        if let serviceDependencies {
+            self.spaceViewsStorage = serviceDependencies.spaceViewsStorage
+        } else {
+            self.spaceViewsStorage = Container.shared.spaceViewsStorage()
+        }
         self.document = document
         self.router = router
     }
@@ -40,6 +44,9 @@ final class MentionsViewModel {
         searchTask = Task { @MainActor [weak self] in
             guard let self else { return }
             
+            guard let spaceViewsStorage else {
+                throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+            }
             var updatedMentions: [MentionDisplayData] = []
 
             let dateMentions = try await mentionService.searchMentions(

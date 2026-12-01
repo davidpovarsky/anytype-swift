@@ -34,8 +34,8 @@ final class BlockViewModelBuilder {
     private let tableService: any BlockTableServiceProtocol
     private let detailsService: any DetailsServiceProtocol
     private let audioSessionService: any AudioSessionServiceProtocol
-    private let objectTypeProvider: any ObjectTypeProviderProtocol
-    private let pasteboardService: any PasteboardBlockDocumentServiceProtocol
+    private let objectTypeProvider: (any ObjectTypeProviderProtocol)?
+    private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
     private let blockService: any BlockServiceProtocol
     private let serviceDependencies: EditorPageServiceDependencies?
     
@@ -66,8 +66,16 @@ final class BlockViewModelBuilder {
         self.tableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
         self.detailsService = serviceDependencies?.detailsService ?? Container.shared.detailsService()
         self.audioSessionService = serviceDependencies?.audioSessionService ?? Container.shared.audioSessionService()
-        self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
-        self.pasteboardService = serviceDependencies?.pasteboardBlockDocumentService ?? Container.shared.pasteboardBlockDocumentService()
+        if let serviceDependencies {
+            self.objectTypeProvider = serviceDependencies.objectTypeProvider
+        } else {
+            self.objectTypeProvider = Container.shared.objectTypeProvider()
+        }
+        if let serviceDependencies {
+            self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
+        } else {
+            self.pasteboardService = Container.shared.pasteboardBlockDocumentService()
+        }
         self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.document = document
         self.handler = handler

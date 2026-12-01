@@ -21,7 +21,7 @@ final class SimpleTableDependenciesBuilder {
     private weak var moduleOutput: (any EditorPageModuleOutput)?
     
     private let tableService: any BlockTableServiceProtocol
-    private let pasteboardService: any PasteboardBlockDocumentServiceProtocol
+    private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
     private let defaultObjectService: any DefaultObjectCreationServiceProtocol
     private let typesService: any TypesServiceProtocol
     
@@ -40,7 +40,11 @@ final class SimpleTableDependenciesBuilder {
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
         self.tableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
-        self.pasteboardService = serviceDependencies?.pasteboardBlockDocumentService ?? Container.shared.pasteboardBlockDocumentService()
+        if let serviceDependencies {
+            self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
+        } else {
+            self.pasteboardService = Container.shared.pasteboardBlockDocumentService()
+        }
         self.defaultObjectService = serviceDependencies?.defaultObjectCreationService ?? Container.shared.defaultObjectCreationService()
         self.typesService = serviceDependencies?.typesService ?? Container.shared.typesService()
         self.document = document
