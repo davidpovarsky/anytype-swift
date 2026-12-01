@@ -13,7 +13,9 @@ and Space bootstrap, with one native engine in the process.
 
 The driver verifies five source-v1 behaviors:
 
-1. Original signed source creation and exact original-operation retry, followed
+1. All four source-v1 capability versions on the original global route consumed
+   by Host and on the bound unified route; original signed source creation and
+   exact original-operation retry, followed
    by generic Unified Documents identity/read admission with byte-exact Hebrew,
    decomposed Unicode source identifiers and a workspace distinct from Space ID.
 2. Local adoption has a durable local readback receipt and no newly signed
@@ -51,9 +53,11 @@ or its existing build products/locks.
 
 The sole Apple runner must install the freshly frozen source-v1 original macOS
 Lib.xcframework, verify its source/build receipt and actual library SHA-256, and
-build this target with that exact artifact. The initial source-v1 native freeze
-is bf7729c1bf10a39371f8faad84ff11604eb216f5. Any approved successor must be recorded
-explicitly; old d527 artifacts cannot pass the source capability gate.
+build this target with that exact artifact. The native source must match the current versioned qualified-native freeze
+manifest. The earlier bf7729 snapshot is retained as superseded evidence because
+its capability advertisement omitted the global route consumed by Host. The
+corrected approved successor must be recorded explicitly; old d527 artifacts
+cannot pass the source capability gate.
 
 Use PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-v1. This selects the
 original runtime artifact family; it does not by itself prove the binary hash.
