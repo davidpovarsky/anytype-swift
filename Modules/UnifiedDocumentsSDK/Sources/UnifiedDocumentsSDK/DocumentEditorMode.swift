@@ -21,6 +21,23 @@ public struct UnifiedDocumentEditorModeObservation: Equatable, Sendable {
     public let nativeFrontier: [String]
     public let engineStartedAt: String
     public let ownerGeneration: UUID
+
+    /// Creates observation DATA for optional provider implementations.
+    /// Construction does not validate a native owner, authorize a write,
+    /// establish an editor projection, or acknowledge a saved operation.
+    public init(
+        document: UnifiedDocumentReference,
+        mode: UnifiedDocumentEditorMode,
+        nativeFrontier: [String],
+        engineStartedAt: String,
+        ownerGeneration: UUID
+    ) {
+        self.document = document
+        self.mode = mode
+        self.nativeFrontier = nativeFrontier
+        self.engineStartedAt = engineStartedAt
+        self.ownerGeneration = ownerGeneration
+    }
 }
 
 extension ManagedDocumentsAdapter: UnifiedDocumentEditorModeProviding {
