@@ -122,6 +122,12 @@ func (o *objectService) InspectManagedSource(ctx context.Context, objectID strin
 	if err != nil {
 		return space.ManagedSourceResult{}, err
 	}
+	if obj.Tree() == nil || obj.Tree().ChangeInfo() == nil {
+		return space.ManagedSourceResult{}, managedsource.ErrUnknown
+	}
+	if obj.Tree().ChangeInfo().ChangeType != managedsource.ChangeType {
+		return space.ManagedSourceResult{}, managedsource.ErrNotDocument
+	}
 	identity, err := managedsource.VerifyRoot(obj.Tree().Header())
 	if err != nil {
 		return space.ManagedSourceResult{}, err

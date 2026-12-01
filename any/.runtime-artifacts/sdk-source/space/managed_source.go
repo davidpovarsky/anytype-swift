@@ -36,13 +36,14 @@ type managedSourceService interface {
 
 var ErrManagedSourceUnavailable = errors.New("space: native managed source binding unavailable")
 var (
-	ErrManagedSourceInvalid   = managedsource.ErrInvalid
-	ErrManagedSourceScope     = managedsource.ErrScope
-	ErrManagedSourceCollision = managedsource.ErrCollision
-	ErrManagedSourceConflict  = managedsource.ErrConflict
-	ErrManagedSourceUnknown   = managedsource.ErrUnknown
-	ErrManagedSourceCorrupt   = managedsource.ErrCorrupt
-	ErrManagedSourceObsolete  = managedsource.ErrObsolete
+	ErrManagedSourceNotDocument = managedsource.ErrNotDocument
+	ErrManagedSourceInvalid     = managedsource.ErrInvalid
+	ErrManagedSourceScope       = managedsource.ErrScope
+	ErrManagedSourceCollision   = managedsource.ErrCollision
+	ErrManagedSourceConflict    = managedsource.ErrConflict
+	ErrManagedSourceUnknown     = managedsource.ErrUnknown
+	ErrManagedSourceCorrupt     = managedsource.ErrCorrupt
+	ErrManagedSourceObsolete    = managedsource.ErrObsolete
 )
 
 // CommitManagedSource requires explicit consent to server-readable content at the host.

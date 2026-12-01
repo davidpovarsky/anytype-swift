@@ -20,14 +20,15 @@ const MaxRootBytes = 65536
 const MaxEntryBytes = 2 << 20
 
 var (
-	ErrInvalid   = errors.New("managed source: invalid bounded input")
-	ErrScope     = errors.New("managed source: native authority differs")
-	ErrCollision = errors.New("managed source: operation binds different input")
-	ErrConflict  = errors.New("managed source: source or projection conflict")
-	ErrUnknown   = errors.New("managed source: native outcome unresolved")
-	ErrCorrupt   = errors.New("managed source: invalid native evidence")
-	ErrNotFound  = errors.New("managed source: operation absent in this native database")
-	ErrObsolete  = errors.New("managed source: original prepared envelope is obsolete")
+	ErrNotDocument = errors.New("managed source: native object has a different class")
+	ErrInvalid     = errors.New("managed source: invalid bounded input")
+	ErrScope       = errors.New("managed source: native authority differs")
+	ErrCollision   = errors.New("managed source: operation binds different input")
+	ErrConflict    = errors.New("managed source: source or projection conflict")
+	ErrUnknown     = errors.New("managed source: native outcome unresolved")
+	ErrCorrupt     = errors.New("managed source: invalid native evidence")
+	ErrNotFound    = errors.New("managed source: operation absent in this native database")
+	ErrObsolete    = errors.New("managed source: original prepared envelope is obsolete")
 )
 
 type Key struct {
