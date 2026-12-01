@@ -18,7 +18,7 @@ import (
 // old activation RECORD remains a verified seed only; it cannot silently opt
 // into this version. No handler/Space/HTTP capability registration is added.
 const StructuralEditorEpochContract = "pinkha-structural-editor-epoch-v2"
-const StructuralEditorEpochDataset = "pinkha_structural_editor_epoch"
+const StructuralEditorEpochDataset = structural.EditorEpochNativeDataType
 const structuralEditorEpochPayloadBytes = 64 << 10
 
 var (
