@@ -351,9 +351,11 @@ struct DebugMenuView: View {
     }
 }
 
+#if !PINKHA_PREPARED_EDITOR_SDK
 extension URL: @retroactive Identifiable {
     public var id: String { absoluteString }
 }
+#endif
 
 #Preview {
     DebugMenuView()
