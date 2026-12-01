@@ -110,8 +110,14 @@ When advertised by the native runtime, the adapter supports:
 
 There is no generic rich-object rewrite, hidden format flattening, full-text
 body index, public unauthenticated asset URL, or remote-peer ACK synthesized by
-this package. The original native editor handles structural rich editing.
-Hanlin and Annotation Exchange payloads remain under their original contracts.
+this package. The tested current Any-native UI uses its own bounded renderer.
+The original Anytype EditorPage renderer is retained in the application source,
+but it is not yet connected to the shared managed owner. SDK native acceptance
+does not establish that original-editor integration or full structural editing.
+Unsupported blocks and fields remain preserved/read-only. Hanlin and Annotation
+Exchange payloads remain under their original contracts. See
+[ORIGINAL_EDITOR_ADAPTER_PLAN.md](ORIGINAL_EDITOR_ADAPTER_PLAN.md) for the checked
+source boundaries and proposed integration path.
 
 ## Verification
 

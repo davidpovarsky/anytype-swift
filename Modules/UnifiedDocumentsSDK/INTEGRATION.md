@@ -79,13 +79,24 @@ UUID↔native object/block association.
 proven mapping; there is no guessed legacy-line/Sefaria conversion. Document
 classification and annotation classification remain separate.
 
-## Hanlin MiniApps and original native editor
+## Hanlin MiniApps and editor integration
 
 Carry the original Hanlin contract identifier, schema version and opaque bytes.
 Do not reduce MiniApps to previews. The core package does not depend on a full
-Hanlin UI or full Pinkha application. The host chooses its existing native
-editor integration for block structure, toolbar, selection, tables, relations
-and unsupported components, using the same runtime/session.
+Hanlin UI or full Pinkha application.
+
+The tested current PinkhaAnyUI mount uses AnyNativeEditor, a separate renderer
+with bounded editing capabilities. The original Anytype EditorPage controller,
+rich text and table cells remain in the current application source, but their
+managed provider and same-owner mount are not yet integrated. Neither SDK R12
+native acceptance nor the current Any-native mount qualifies original toolbar,
+selection, tables, files, relations or complete MiniApp editing. Discover each
+actual editor capability and retain unsupported content read-only.
+
+The proposed original-renderer path borrows the same Any owner and injects
+backend-specific original service adapters; it does not start a Heart account
+or a second content store. The exact checked source closure and remaining
+adapters are recorded in [ORIGINAL_EDITOR_ADAPTER_PLAN.md](ORIGINAL_EDITOR_ADAPTER_PLAN.md).
 
 An editor that cannot edit a block preserves it and displays a read-only
 projection or an editor-capability prompt. A projection ID is never a new
