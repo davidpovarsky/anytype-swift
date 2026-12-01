@@ -20,6 +20,95 @@ final class NativeLaunchTests: XCTestCase {
         XCTAssertFalse(app.buttons["any-native-account-restore"].isEnabled)
     }
 
+    func testManagedIdentityConsentSharedEditorSaveAndColdReopen() {
+        let scope = UUID()
+        let suffix = String(scope.uuidString.prefix(8))
+        let app = makeApplication(scope: scope)
+        app.launchArguments.append("--native-managed-shared-store")
+        let spaceName = "Managed UI Space " + suffix
+        let documentName = "מסמך משותף " + suffix
+        let originalText = "בְּרֵאשִׁית — מסמך משותף"
+        let editedText = originalText + " — נשמר בעורך המקורי"
+        app.launch()
+        defer { app.terminate() }
+
+        func enableConsent(_ identifier: String) {
+            let row = app.switches[identifier]
+            waitUntilEnabled(row, timeout: 60)
+            let control = row.descendants(matching: .switch).firstMatch
+            waitFor(NSPredicate(format: "exists == true AND enabled == true AND hittable == true AND value == %@", "0"),
+                    object: control, timeout: 20)
+            control.tap()
+            waitFor(NSPredicate(format: "value == %@", "1"), object: row, timeout: 20)
+        }
+
+        let createAccount = app.buttons["any-managed-account-create"]
+        XCTAssertTrue(createAccount.waitForExistence(timeout: 60))
+        XCTAssertFalse(createAccount.isEnabled)
+        enableConsent("any-managed-content-consent")
+        XCTAssertFalse(createAccount.isEnabled, "Both independent managed consents are required.")
+        enableConsent("any-managed-identity-consent")
+        tapWhenEnabled(createAccount)
+        let spaceNameField = app.textFields["any-native-space-name"]
+        waitUntilEnabled(spaceNameField, timeout: 90)
+        XCTAssertFalse(app.switches["any-native-backup-acknowledged"].exists)
+        XCTAssertFalse(app.buttons["any-native-backup-show-phrase"].exists)
+        spaceNameField.tap()
+        spaceNameField.typeText(spaceName)
+        tapWhenEnabled(app.buttons["any-native-space-create"])
+        tapWhenEnabled(app.buttons["any-native-workspace-setup"], timeout: 90)
+        tapWhenEnabled(app.buttons["any-managed-library"], timeout: 60)
+        let title = app.textFields["any-managed-title"]
+        waitUntilEnabled(title)
+        title.tap()
+        title.typeText(documentName)
+        let paragraph = app.descendants(matching: .any).matching(identifier: "any-managed-paragraph").firstMatch
+        waitUntilEnabled(paragraph)
+        paragraph.tap()
+        paragraph.typeText(originalText)
+        XCTAssertFalse(app.buttons["any-managed-create"].isEnabled)
+        enableConsent("any-managed-plaintext-consent")
+        tapWhenEnabled(app.buttons["any-managed-create"])
+
+        let editors = app.textViews.matching(
+            NSPredicate(format: "identifier BEGINSWITH %@", "any-native-block-"))
+        let editor = editors.firstMatch
+        waitFor(NSPredicate(format: "exists == true AND value == %@", originalText),
+                object: editor, timeout: 60)
+        waitForNativeEditorInput(app, editor)
+        editor.tap()
+        editor.typeKey("a", modifierFlags: .command)
+        editor.typeText(editedText)
+        tapWhenEnabled(app.buttons["any-native-editor-done"])
+        let status = app.descendants(matching: .any).matching(identifier: "any-native-save-status").firstMatch
+        waitFor(NSPredicate(format: "exists == true AND value == %@", "saved"),
+                object: status, timeout: 45)
+        XCTAssertEqual(editor.value as? String, editedText)
+        XCTAssertEqual(editors.count, 1)
+
+        app.terminate()
+        app.launch()
+        let savedAccounts = app.buttons.matching(identifier: "any-native-saved-account")
+        tapWhenEnabled(savedAccounts.firstMatch, timeout: 60)
+        XCTAssertFalse(app.switches["any-native-backup-acknowledged"].exists)
+        tapWhenEnabled(app.buttons[spaceName].firstMatch, timeout: 60)
+        tapWhenEnabled(app.buttons["any-managed-library"], timeout: 60)
+        let rows = app.buttons.matching(identifier: "any-managed-document-row")
+        waitUntilEnabled(rows.firstMatch, timeout: 60)
+        XCTAssertEqual(rows.count, 1, "Cold reopen must discover one shared document.")
+        XCTAssertEqual(rows.firstMatch.label, documentName)
+        rows.firstMatch.tap()
+        waitFor(NSPredicate(format: "exists == true AND value == %@", editedText),
+                object: editors.firstMatch, timeout: 60)
+        XCTAssertEqual(editors.count, 1)
+        XCTAssertTrue(app.buttons["any-native-document-properties"].exists)
+        XCTAssertTrue(app.buttons["any-native-hanlin"].exists)
+        let screen = XCTAttachment(screenshot: app.screenshot())
+        screen.name = "managed-original-editor-hebrew-cold-reopen"
+        screen.lifetime = .keepAlways
+        add(screen)
+    }
+
     func testBackgroundAndForegroundReopenTheOwnedRuntime() {
         let app = makeApplication()
         app.launch()
