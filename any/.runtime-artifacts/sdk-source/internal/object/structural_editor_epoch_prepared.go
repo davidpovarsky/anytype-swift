@@ -94,7 +94,7 @@ func (o *Object) structuralEditorEpochVerifyPreparedLocked(ctx context.Context,
 	if err!=nil { return empty,err }
 	if change.Id!=entry.ChangeID || change.Identity==nil ||
 		!change.Identity.Equals(o.signKey.GetPublic()) || change.IsSnapshot || change.IsDerived ||
-		!o.structuralEnvelopeEncodingMatches(o.tree,change) || change.SnapshotId!=o.tree.Header().Id ||
+		!o.structuralEnvelopeEncodingMatches(ctx, o.tree,change) || change.SnapshotId!=o.tree.Header().Id ||
 		change.DataType!=StructuralEditorEpochDataset || change.Timestamp!=entry.Timestamp ||
 		!structuralHistorySameSet(change.PreviousIds,entry.NativeParents) {
 		return empty,ErrStructuralEditorEpoch
@@ -171,7 +171,7 @@ func (o *Object) PrepareStructuralEditorEpoch(ctx context.Context,journal *migra
 	payload,err:=structuralEditorEpochEncode(manifest)
 	if err!=nil { return nil,err }
 	timestamp:=ts(0)
-	encrypted,err:=o.structuralNativeEncrypted(tree)
+	encrypted,err:=o.structuralNativeEncrypted(ctx, tree)
 	if err!=nil { return nil,err }
 	raw,err:=tree.PrepareChange(objecttree.SignableChangeContent{
 		Data:payload,Key:o.signKey,ShouldBeEncrypted:encrypted,DataType:StructuralEditorEpochDataset,Timestamp:timestamp,

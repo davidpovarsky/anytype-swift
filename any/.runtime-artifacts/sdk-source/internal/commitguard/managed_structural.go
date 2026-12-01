@@ -5,6 +5,7 @@ import (
 	"context"
 
 	"github.com/anyproto/any-sync-sdk/internal/managedintent"
+	"github.com/anyproto/any-sync-sdk/internal/managedsource"
 	"github.com/anyproto/any-sync-sdk/internal/migrationintent"
 	"github.com/anyproto/any-sync-sdk/internal/structural"
 	"github.com/anyproto/any-sync/commonspace/object/acl/list"
@@ -14,10 +15,11 @@ import (
 )
 
 // A separate mode admits only an original structural envelope on a verified
-// creation-v2 tree. Neither the ordinary encrypted prepared mode nor either
+// creation-v2 tree or a separately bound original source bootstrap. Neither the ordinary encrypted prepared mode nor either
 // generic managed writer gains permission to append this grammar.
 type managedStructuralPrepared struct {
 	identity  managedintent.Binding
+	source    *managedSourceStructuralPrepared
 	dataset   string
 	timestamp int64
 	payload   []byte
@@ -76,9 +78,17 @@ func managedStructuralEnvelope(header *treechangeproto.RawTreeChangeWithId, auth
 		len(expected.payload) == 0 || len(expected.payload) > limit || expected.timestamp <= 0 {
 		return nil, ErrNativeCommitGuard
 	}
-	identity, err := InspectManagedStructuralCreationRoot(header)
-	if err != nil || identity != expected.identity {
-		return nil, ErrNativeCommitGuard
+	if expected.source != nil {
+		identity, err := managedsource.VerifyRoot(header)
+		if err != nil || identity != expected.source.identity ||
+			expected.identity != (managedintent.Binding{}) || author.Account() != identity.Scope.AccountID {
+			return nil, ErrNativeCommitGuard
+		}
+	} else {
+		identity, err := InspectManagedStructuralCreationRoot(header)
+		if err != nil || identity != expected.identity {
+			return nil, ErrNativeCommitGuard
+		}
 	}
 	change, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), header).Unmarshall(raw, true)
 	if err != nil {

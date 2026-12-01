@@ -31,6 +31,8 @@ type nativeCommitStorage struct {
 	objecttree.Storage
 	acl    list.AclList
 	header *treechangeproto.RawTreeChangeWithId
+	// Set only by the actual source Store's separately bound builder.
+	managedSourceScope *managedSourceNativeScope
 }
 
 type nativeCommitContextKey struct{}
@@ -58,7 +60,8 @@ type Guard struct {
 	rendition       *RenditionEnvelope
 	managedDocument bool
 	managedSource   bool
-	// Exact original structural grammar on a verified managed creation-v2 root.
+	// Exact original structural grammar with verified creation-v2 identity or
+	// the separately bound, complete original signed source bootstrap.
 	// This mode remains distinct from generic managed and encrypted prepared writes.
 	managedStructural *managedStructuralPrepared
 	// Produced only by the original native mode scan under this tree's lock.
@@ -210,6 +213,11 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 			guard.inlineFile != nil || guard.file != nil || guard.rendition != nil {
 			return ErrNativeCommitGuard
 		}
+		if guard.managedStructural.source != nil {
+			if err = s.recheckManagedSourceStructural(ctx, guard.author, change, guard.managedStructural.source); err != nil {
+				return err
+			}
+		}
 		if _, err = managedStructuralEnvelope(s.header, guard.author, actual.RawTreeChangeWithId(), *guard.managedStructural); err != nil {
 			return err
 		}
@@ -218,7 +226,10 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 			return ErrNativeCommitGuard
 		}
 		identity, _, sourceErr := managedsource.VerifyEnvelope(s.header, actual.RawTreeChangeWithId())
-		if sourceErr != nil || identity.Scope.AccountID != guard.author.Account() {
+		// Read/remote envelope recognition includes typed structural controls.
+		// This generic outgoing mode retains ONLY the original CRDT datasets.
+		if sourceErr != nil || identity.Scope.AccountID != guard.author.Account() ||
+			!managedsource.AllowedDataset(change.DataType) {
 			return ErrNativeCommitGuard
 		}
 	} else if guard.managedDocument {
@@ -274,6 +285,11 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 	head := s.acl.Head()
 	if head == nil || change.AclHeadId != head.Id {
 		return errors.Join(ErrNativeACLChanged, list.ErrInsufficientPermissions)
+	}
+	if guard.managedStructural != nil && guard.managedStructural.source != nil {
+		if err = guard.managedStructural.source.checkHistoricalACLLocked(s.acl, guard.author); err != nil {
+			return err
+		}
 	}
 	readKeyID := change.ReadKeyId
 	if guard.inlineFile != nil {

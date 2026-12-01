@@ -121,7 +121,7 @@ func (o *Object) structuralEditorGroupOwnerLocked(ctx context.Context, tree obje
 		tree.Header() == nil || tree.Header().Id != tree.Id() {
 		return ErrStructuralEditorGroupRecord
 	}
-	if _, err := o.structuralNativeEncrypted(tree); err != nil { return err }
+	if _, err := o.structuralNativeEncrypted(ctx, tree); err != nil { return err }
 	if err := ctx.Err(); err != nil { return err }
 	if o.closed { return ErrClosed }
 	if o.deleted { return ErrDeleted }
@@ -214,7 +214,7 @@ func (o *Object) structuralEditorGroupVerifyPreparedLocked(ctx context.Context,
 	if err!=nil { return nil,err }
 	if change.Id!=entry.ChangeID || change.Identity==nil ||
 		!change.Identity.Equals(o.signKey.GetPublic()) || change.IsSnapshot || change.IsDerived ||
-		!o.structuralEnvelopeEncodingMatches(o.tree,change) || change.SnapshotId!=o.tree.Header().Id ||
+		!o.structuralEnvelopeEncodingMatches(ctx, o.tree,change) || change.SnapshotId!=o.tree.Header().Id ||
 		change.DataType!=structural.EditorLifecycleNativeDataType || change.Timestamp!=entry.Timestamp ||
 		!structuralHistorySameSet(change.PreviousIds,entry.NativeParents) {
 		return nil,ErrStructuralEditorGroupRecord
@@ -435,7 +435,7 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 		return nil,err
 	}
 	timestamp:=ts(0)
-	encrypted,err:=o.structuralNativeEncrypted(tree)
+	encrypted,err:=o.structuralNativeEncrypted(ctx, tree)
 	if err!=nil { return nil,err }
 	raw,err:=tree.PrepareChange(objecttree.SignableChangeContent{
 		Data:payload,Key:o.signKey,ShouldBeEncrypted:encrypted,

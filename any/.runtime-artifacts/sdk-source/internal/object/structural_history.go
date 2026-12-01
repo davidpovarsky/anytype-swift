@@ -16,6 +16,7 @@ import (
 	"github.com/anyproto/any-sync/util/crypto"
 
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
+	"github.com/anyproto/any-sync-sdk/internal/managedsource"
 	"github.com/anyproto/any-sync-sdk/internal/structural"
 )
 
@@ -101,9 +102,9 @@ func (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree object
 		!structuralHistoryID(activation) || !limits.valid() {
 		return StructuralHistorySnapshot{}, ErrStructuralHistory
 	}
-	// The existing encrypted mode stays unchanged. A plaintext mode is admitted
-	// only from the actual verified managed creation-v2 root; no handler is added.
-	encrypted, err := o.structuralNativeEncrypted(tree)
+	// The encrypted mode stays unchanged. Managed creation and source classes
+	// have separate verified native identity authorities; no handler is added.
+	encrypted, err := o.structuralNativeEncrypted(ctx, tree)
 	if err != nil { return StructuralHistorySnapshot{}, err }
 	if !o.ctrl.HasDataset("editor_blocks") ||
 		o.ctrl.IsShared("editor_blocks") || o.ctrl.IsKeyed("editor_blocks") {
@@ -253,9 +254,15 @@ func (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree object
 		codec := NewCodec()
 		decoded, decodeErr := codec.Decode(plain)
 		if !encrypted {
-			if err := structuralManagedHistoryPayload(o.spaceId, tree.Id(), ch, decoded, decodeErr); err != nil {
-				return StructuralHistorySnapshot{}, err
+			var payloadErr error
+			if rootPayload.ChangeType == managedsource.ChangeType {
+				// Pure original source payload/asset grammar. Complete source
+				// authority was captured before this historical ACL read lock.
+				payloadErr = ValidateManagedSourceNativePayload(o.spaceId, tree.Id(), ch)
+			} else {
+				payloadErr = structuralManagedHistoryPayload(o.spaceId, tree.Id(), ch, decoded, decodeErr)
 			}
+			if payloadErr != nil { return StructuralHistorySnapshot{}, payloadErr }
 		}
 		if ch.DataType == "editor_blocks" || ch.DataType == structural.EditorLifecycleNativeDataType {
 			if decodeErr != nil || decoded.Dataset != "editor_blocks" || decoded.Local || decoded.Injected ||

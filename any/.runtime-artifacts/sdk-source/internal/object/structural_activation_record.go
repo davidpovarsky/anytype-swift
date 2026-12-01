@@ -110,7 +110,7 @@ func (o *Object) structuralActivationOwnerLocked(ctx context.Context, tree objec
 		tree.Header() == nil || tree.Header().Id != tree.Id() {
 		return ErrStructuralActivationRecord
 	}
-	if _, err := o.structuralNativeEncrypted(tree); err != nil { return err }
+	if _, err := o.structuralNativeEncrypted(ctx, tree); err != nil { return err }
 	if err := ctx.Err(); err != nil { return err }
 	if o.closed { return ErrClosed }
 	if o.deleted { return ErrDeleted }
@@ -330,7 +330,7 @@ func (o *Object) structuralActivationVerifyEnvelopeLocked(ctx context.Context,
 	if err != nil { return err }
 	if change.Id != entry.ChangeID || change.Identity == nil ||
 		!change.Identity.Equals(o.signKey.GetPublic()) || change.IsSnapshot || change.IsDerived ||
-		!o.structuralEnvelopeEncodingMatches(o.tree, change) || change.SnapshotId != o.tree.Header().Id ||
+		!o.structuralEnvelopeEncodingMatches(ctx, o.tree, change) || change.SnapshotId != o.tree.Header().Id ||
 		change.DataType != migrationintent.StructuralActivationDataset ||
 		change.Timestamp != entry.Timestamp ||
 		!structuralHistorySameSet(change.PreviousIds, entry.NativeParents) {
@@ -410,7 +410,7 @@ func (o *Object) PrepareStructuralActivationRecord(ctx context.Context, journal 
 	payload, err := structuralActivationEncode(manifest)
 	if err != nil { return nil, err }
 	timestamp := ts(0)
-	encrypted, err := o.structuralNativeEncrypted(tree)
+	encrypted, err := o.structuralNativeEncrypted(ctx, tree)
 	if err != nil { return nil, err }
 	raw, err := tree.PrepareChange(objecttree.SignableChangeContent{
 		Data: payload, Key: o.signKey, ShouldBeEncrypted: encrypted,

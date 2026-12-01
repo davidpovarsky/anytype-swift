@@ -13,15 +13,15 @@ import (
 	"github.com/anyproto/any-sync/util/crypto"
 )
 
-// This foundation admits creation-v2 only. A source-derived or legacy managed
-// root is an explicit unavailable result, never an encrypted/plaintext fallback.
-// Source-v1 requires its complete signed bootstrap and typed history extension.
+// Creation-v2 and source-v1 have separate native identity authorities. Legacy
+// managed roots remain unavailable for structural writes; source-v1 additionally
+// requires its complete original signed bootstrap and actual Store binding.
 var ErrManagedStructuralUnavailable = errors.New("object: verified managed structural identity unavailable")
 
 // structuralNativeEncrypted derives the mode solely from the actual immutable
 // root and original canonical identity parser. No caller-supplied boolean or
 // DTO grants authority. The old encrypted branch remains unchanged.
-func (o *Object) structuralNativeEncrypted(tree objecttree.ObjectTree) (bool, error) {
+func (o *Object) structuralNativeEncrypted(ctx context.Context, tree objecttree.ObjectTree) (bool, error) {
 	if o == nil || tree == nil || tree.Header() == nil || tree.Header().Id != tree.Id() {
 		return false, ErrManagedStructuralUnavailable
 	}
@@ -29,6 +29,16 @@ func (o *Object) structuralNativeEncrypted(tree objecttree.ObjectTree) (bool, er
 		return true, nil
 	}
 	info := tree.ChangeInfo()
+	if info != nil && info.ChangeType == commitguard.ManagedSourceDocumentChangeType {
+		witness, err := o.structuralManagedSourceWitness(ctx, tree)
+		if err != nil {
+			return false, err
+		}
+		if err = commitguard.CheckManagedSourceStructuralWitness(ctx, tree, o.signKey.GetPublic(), witness); err != nil {
+			return false, errors.Join(ErrManagedStructuralUnavailable, err)
+		}
+		return false, nil
+	}
 	if info == nil || info.ChangeType != commitguard.ManagedDocumentChangeType {
 		return false, ErrManagedStructuralUnavailable
 	}
@@ -39,21 +49,30 @@ func (o *Object) structuralNativeEncrypted(tree objecttree.ObjectTree) (bool, er
 	return false, nil
 }
 
-func (o *Object) structuralEnvelopeEncodingMatches(tree objecttree.ObjectTree, change *objecttree.Change) bool {
-	encrypted, err := o.structuralNativeEncrypted(tree)
+func (o *Object) structuralEnvelopeEncodingMatches(ctx context.Context, tree objecttree.ObjectTree, change *objecttree.Change) bool {
+	encrypted, err := o.structuralNativeEncrypted(ctx, tree)
 	return err == nil && change != nil && ((encrypted && change.ReadKeyId != "") || (!encrypted && change.ReadKeyId == ""))
 }
 
 func (o *Object) structuralCheckPreparedPayload(ctx context.Context, tree objecttree.ObjectTree,
 	author crypto.PubKey, raw *treechangeproto.RawTreeChangeWithId, payload []byte, dataset string, timestamp int64) error {
-	encrypted, err := o.structuralNativeEncrypted(tree)
+	encrypted, err := o.structuralNativeEncrypted(ctx, tree)
 	if err != nil {
 		return err
 	}
 	if encrypted {
 		return commitguard.CheckPreparedPayload(ctx, tree, author, raw, payload, dataset, timestamp)
 	}
-	if err = commitguard.CheckManagedStructuralPayload(ctx, tree, author, raw, payload, dataset, timestamp); err != nil {
+	if tree.ChangeInfo().ChangeType == commitguard.ManagedSourceDocumentChangeType {
+		witness, witnessErr := o.structuralManagedSourceWitness(ctx, tree)
+		if witnessErr != nil {
+			return witnessErr
+		}
+		err = commitguard.CheckManagedSourceStructuralPayload(ctx, tree, author, witness, raw, payload, dataset, timestamp)
+	} else {
+		err = commitguard.CheckManagedStructuralPayload(ctx, tree, author, raw, payload, dataset, timestamp)
+	}
+	if err != nil {
 		return err
 	}
 	change, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), tree.Header()).Unmarshall(raw, true)
@@ -69,7 +88,7 @@ func (o *Object) structuralCheckPreparedPayload(ctx context.Context, tree object
 // grammar admission before constructing the exact one-use storage guard.
 func (o *Object) structuralPreparedContext(ctx context.Context, tree objecttree.ObjectTree,
 	author crypto.PubKey, raw *treechangeproto.RawTreeChangeWithId) (context.Context, *commitguard.Guard, error) {
-	encrypted, err := o.structuralNativeEncrypted(tree)
+	encrypted, err := o.structuralNativeEncrypted(ctx, tree)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -82,6 +101,14 @@ func (o *Object) structuralPreparedContext(ctx context.Context, tree objecttree.
 	}
 	if _, err = InspectManagedStructuralPayload(o.spaceId, tree.Id(), change); err != nil {
 		return nil, nil, err
+	}
+	if tree.ChangeInfo().ChangeType == commitguard.ManagedSourceDocumentChangeType {
+		witness, witnessErr := o.structuralManagedSourceWitness(ctx, tree)
+		if witnessErr != nil {
+			return nil, nil, witnessErr
+		}
+		return commitguard.ManagedSourceStructuralPreparedContext(ctx, tree, author, witness, raw,
+			change.Data, change.DataType, change.Timestamp)
 	}
 	return commitguard.ManagedStructuralPreparedContext(ctx, tree, author, raw,
 		change.Data, change.DataType, change.Timestamp)

@@ -38,7 +38,8 @@ func (s *Store) sourceAwareTreeBuilder(guards map[string]crdt.GuardedHandler) ob
 		if err != nil {
 			return nil, err
 		}
-		if identity.Scope.SpaceID != s.spaceId || s.app == nil || identity.Scope.NetworkID != s.app.NetworkId() {
+		if identity.Scope.SpaceID != s.spaceId || s.app == nil || s.signKey == nil ||
+			identity.Scope.NetworkID != s.app.NetworkId() || identity.Scope.AccountID != s.signKey.GetPublic().Account() {
 			return nil, managedsource.ErrScope
 		}
 		validate := func(change *objecttree.Change, _ list.AclList) error {
@@ -52,6 +53,7 @@ func (s *Store) sourceAwareTreeBuilder(guards map[string]crdt.GuardedHandler) ob
 			}
 			return object.ValidateManagedSourceNativePayload(identity.Scope.SpaceID, header.Id, change)
 		}
-		return commitguard.Builder(validate)(storage, acl)
+		return commitguard.ManagedSourceBoundBuilder(validate,
+			s.signKey.GetPublic().Account(), s.app.NetworkId(), s.spaceId)(storage, acl)
 	}
 }
