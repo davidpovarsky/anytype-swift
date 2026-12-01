@@ -29,6 +29,18 @@ creation, so discovery cannot activate a second editable authority. Recheck
 the same reservation/owner on retries. The package provides no default
 permissive authority implementation and never writes Annotation Exchange.
 
+**Production activation is blocked until shared authority enforcement exists.**
+The current original managed query/list surfaces and Pinkha mount/write paths
+do not automatically read an Otzaria-only staging ledger. Merely recording a
+row in that ledger cannot satisfy this protocol. PRO03 must coordinate a real
+shared authority read/filter and current write gate across Notebook, Otzaria
+and Pinkha (including the PRO02 query/mount seams) before a production provider
+may authorize preparation. A pending target must remain excluded from normal
+active-document discovery and editing in every host, including after restart.
+No production provider is included in this package. The native test's provider
+is confined to its disposable isolated fixture; it is not an application
+configuration or an authority-acceptance result.
+
 1. Collect explicit consent to server-readable content, server-readable source
    preservation metadata and source retention for the exact document.
 2. Call `capturePlan`. It performs bounded original-owner reads and refuses

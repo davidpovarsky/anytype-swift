@@ -8,6 +8,9 @@ import UnifiedDocumentsSDK
 /// store. Before returning, retain a stable migration/logical ID, preserve the
 /// current source authority and ensure all consumers treat its target as staging.
 /// Recheck consent, the same reservation and current owner on every invocation.
+/// A row in one host's ledger is insufficient: current native managed listings
+/// do not automatically consult it. All hosts need shared query, mount and write
+/// enforcement before a production implementation may return successfully.
 /// This protocol deliberately provides no activate or rollback implementation.
 public protocol UnifiedManagedMigrationAuthority: Sendable {
     func requireSourceAuthorityAndStagingHold(for plan: UnifiedManagedMigrationPlan) async throws
