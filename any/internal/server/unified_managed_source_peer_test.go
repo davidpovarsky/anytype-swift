@@ -217,6 +217,30 @@ func TestUnifiedManagedSourceDeterministicPeers(t *testing.T) {
 	require.Equal(t, createdB.Fingerprint, recoveredB.Fingerprint)
 	require.Equal(t, createdB.ChangeID, recoveredB.ChangeID)
 
+	// A new operation that adopts already matching content creates only a
+	// protected LOCAL observation receipt. It must not invent a signed or
+	// cross-peer commit, and it must leave the native content frontier intact.
+	adoption := sameA
+	adoption.OperationID = uuid.NewString()
+	adoptionBefore, err := space.ResolveManagedSource(ctx, spA, sameA.Source)
+	require.NoError(t, err)
+	adopted, err := space.CommitManagedSource(ctx, spA, adoption)
+	require.NoError(t, err)
+	require.Equal(t, "unchanged", adopted.State)
+	require.Equal(t, "durableLocalReadback", adopted.Acknowledgement)
+	require.Empty(t, adopted.ChangeID)
+	require.NotEmpty(t, adopted.EvidenceChangeID)
+	adoptionAfter, err := space.ResolveManagedSource(ctx, spA, sameA.Source)
+	require.NoError(t, err)
+	require.Equal(t, adoptionBefore.Reference, adoptionAfter.Reference)
+	localAdoption, err := space.RecoverManagedSource(ctx, spA, adoption)
+	require.NoError(t, err)
+	require.True(t, localAdoption.Replayed)
+	require.Equal(t, adopted.Reference, localAdoption.Reference)
+	require.Equal(t, adopted.Fingerprint, localAdoption.Fingerprint)
+	_, err = space.RecoverManagedSource(ctx, spB, adoption)
+	require.ErrorIs(t, err, space.ErrManagedSourceUnknown, "a local-only adoption receipt must not become a peer ACK")
+
 	// Unknown recovery is read-only and cannot convert content coincidence
 	// into acknowledgement of a never-dispatched operation.
 	before, err := space.ResolveManagedSource(ctx, spA, sameA.Source)
@@ -276,6 +300,15 @@ func TestUnifiedManagedSourceDeterministicPeers(t *testing.T) {
 	require.NoError(t, err)
 	require.Contains(t, doc.Content, next.Paragraph)
 	require.NotContains(t, doc.Content, stale.Paragraph)
+
+	oldAdoption, err := space.RecoverManagedSource(ctx, spA, adoption)
+	require.NoError(t, err)
+	require.Equal(t, "durableLocalReadback", oldAdoption.Acknowledgement)
+	require.Empty(t, oldAdoption.ChangeID)
+	require.Equal(t, adopted.Reference, oldAdoption.Reference)
+	require.Equal(t, adopted.Fingerprint, oldAdoption.Fingerprint)
+	require.NotNil(t, oldAdoption.CurrentReference)
+	require.Equal(t, updated.Reference, *oldAdoption.CurrentReference)
 
 	closeOwner(1)
 	open(1)
