@@ -33,6 +33,7 @@ final class ManagedAnyDocument: BaseDocumentProtocol,
         var reconciliationInFlight = false
         var observed: [String: ManagedAnyUndispatchedTextDraft] = [:]
         var undispatched: [String: ManagedAnyUndispatchedTextDraft] = [:]
+        var nativePublicationDeferred = false
         var refreshFailed = false
         var acknowledgement: UnifiedAcknowledgement?
     }
@@ -206,6 +207,54 @@ final class ManagedAnyDocument: BaseDocumentProtocol,
         }
     }
 
+    /// Completes an already-captured UI no-op against the retained authenticated
+    /// native snapshot. It never clears a pending operation or turns matching
+    /// display text into an ACK. A later differing draft remains untouched.
+    @MainActor
+    func textDidCompleteWithoutDispatch(contextID: String, blockID: String,
+                                        value: MiddlewareString) throws {
+        guard contextID.utf8.elementsEqual(objectId.utf8), mode == .handling else {
+            throw ManagedAnyEditorError.wrongDocument
+        }
+        let admission = try admit()
+        defer { admission.cancel() }
+        let completion = try withState { state -> (Bool, UnifiedDocumentSnapshot?) in
+            if let pending = state.pending { throw ManagedAnyEditorError.pendingWrite(pending.operationID) }
+            guard state.opened, !state.refreshFailed, !state.dispatchInFlight,
+                  !state.reconciliationInFlight, let snapshot = state.snapshot else {
+                throw ManagedAnyEditorError.refreshUnavailable
+            }
+            let currentEditableIDs = try makeProjection(snapshot).editableIDs
+            guard currentEditableIDs.contains(blockID), !Self.isArchived(snapshot),
+                  let block = snapshot.blocks.first(where: { $0.id.utf8.elementsEqual(blockID.utf8) }) else {
+                throw UnifiedDocumentFailure.readOnlyBlock(blockID)
+            }
+            let source = try ManagedAnyInlineCodec.replacing(source: block.text,
+                literal: block.type == "code", with: value, spaceID: spaceId, objectID: objectId)
+            guard source.utf8.elementsEqual(block.text.utf8) else {
+                throw ManagedAnyEditorError.undispatchedDraft
+            }
+            var changed = false
+            if let draft = state.observed[blockID], Self.sameText(draft.value, value) {
+                state.observed.removeValue(forKey: blockID); changed = true
+            }
+            if let draft = state.undispatched[blockID], Self.sameText(draft.value, value) {
+                state.undispatched.removeValue(forKey: blockID); changed = true
+            }
+            let publish = changed && state.nativePublicationDeferred &&
+                state.observed.isEmpty && state.undispatched.isEmpty
+            return (changed, publish ? snapshot : nil)
+        }
+        if let snapshot = completion.1 {
+            // A preceding ACK may have retained this snapshot while a duplicate
+            // UI draft prevented publication. Publish only after all drafts have
+            // completed; no new read, operation identity or CAS is introduced.
+            try install(snapshot)
+        } else if completion.0 {
+            updates.send([.permissions])
+        }
+    }
+
     @MainActor
     func setText(contextID: String, blockID: String, value: MiddlewareString) async throws {
         guard contextID.utf8.elementsEqual(objectId.utf8) else {
@@ -357,6 +406,7 @@ final class ManagedAnyDocument: BaseDocumentProtocol,
                 state.observed.removeAll()
                 state.snapshot = snapshot
                 state.pending = nil
+                state.nativePublicationDeferred = true
                 publish = false
                 return
             }
@@ -372,6 +422,7 @@ final class ManagedAnyDocument: BaseDocumentProtocol,
             state.opened = true
             state.pending = nil
             state.refreshFailed = false
+            state.nativePublicationDeferred = false
         }
         if publish { updates.send([.general]) }
     }

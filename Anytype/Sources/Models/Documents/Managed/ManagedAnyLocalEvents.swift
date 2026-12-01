@@ -20,5 +20,11 @@ struct ManagedAnyLocalEvents: EditorLocalEventPublishing, EditorLocalTextDraftRe
     func textWillEnqueue(contextId: String, blockId: String, text: MiddlewareString) throws {
         try document.textWillEnqueue(contextID: contextId, blockID: blockId, value: text)
     }
+
+    @MainActor
+    func textDidCompleteWithoutDispatch(contextId: String, blockId: String,
+                                        text: MiddlewareString) throws {
+        try document.textDidCompleteWithoutDispatch(contextID: contextId, blockID: blockId, value: text)
+    }
 }
 #endif

@@ -113,6 +113,65 @@ final class ManagedAnyProjectionTests: XCTestCase {
         }
     }
 
+    func testCapturedNoOpClearsOnlyProvenMatchingDraftAndPreservesPendingIntent() async throws {
+        let fixture = try ManagedProjectionFixture()
+        let probe = ManagedProjectionProbe(fixture: fixture)
+        let document = try fixture.document(probe: probe)
+        let events = ManagedAnyLocalEvents(document: document)
+        try await document.open()
+        try events.textWillEnqueue(contextId: "object", blockId: "p", text: .init(text: "old"))
+        try events.textDidCompleteWithoutDispatch(contextId: "object", blockId: "p", text: .init(text: "old"))
+        XCTAssertTrue(document.undispatchedTextDrafts.isEmpty)
+        XCTAssertNil(document.lastAcknowledgement)
+
+        try events.textWillEnqueue(contextId: "object", blockId: "p", text: .init(text: "newer"))
+        try events.textDidCompleteWithoutDispatch(contextId: "object", blockId: "p", text: .init(text: "old"))
+        XCTAssertEqual(document.undispatchedTextDrafts.first?.value.text, "newer")
+        XCTAssertEqual(document.undispatchedTextDrafts.first?.base.responses.blockQuery, fixture.initial.responses.blockQuery)
+        XCTAssertThrowsError(try events.textDidCompleteWithoutDispatch(
+            contextId: "object", blockId: "p", text: .init(text: "newer"))) {
+            XCTAssertEqual($0 as? ManagedAnyEditorError, .undispatchedDraft)
+        }
+        // An explicit later UI reversion is a new capture; an older completion
+        // above was not allowed to remove the newer intention on its behalf.
+        try events.textWillEnqueue(contextId: "object", blockId: "p", text: .init(text: "old"))
+        try events.textDidCompleteWithoutDispatch(contextId: "object", blockId: "p", text: .init(text: "old"))
+        try await document.close()
+        let noOpStats = await probe.stats()
+        XCTAssertEqual(noOpStats.saves, 0)
+        XCTAssertEqual(noOpStats.reads, 1)
+
+        let pendingProbe = ManagedProjectionProbe(fixture: fixture, holdSave: true)
+        let pendingDocument = try fixture.document(probe: pendingProbe)
+        let pendingEvents = ManagedAnyLocalEvents(document: pendingDocument)
+        try await pendingDocument.open()
+        try pendingEvents.textWillEnqueue(contextId: "object", blockId: "p", text: .init(text: "first"))
+        let write = Task { @MainActor in
+            try await pendingDocument.setText(contextID: "object", blockID: "p", value: .init(text: "first"))
+        }
+        await pendingProbe.waitUntilSaveEntered()
+        let operationID = try XCTUnwrap(pendingDocument.pendingTextEdit?.operationID)
+        try pendingEvents.textWillEnqueue(contextId: "object", blockId: "p", text: .init(text: "first"))
+        XCTAssertThrowsError(try pendingEvents.textDidCompleteWithoutDispatch(
+            contextId: "object", blockId: "p", text: .init(text: "old"))) {
+            XCTAssertEqual($0 as? ManagedAnyEditorError, .pendingWrite(operationID))
+        }
+        XCTAssertEqual(pendingDocument.pendingTextEdit?.operationID, operationID)
+        XCTAssertEqual(pendingDocument.undispatchedTextDrafts.first?.value.text, "first")
+        await pendingProbe.releaseSave()
+        try await write.value
+        XCTAssertNil(pendingDocument.pendingTextEdit)
+        XCTAssertEqual(pendingDocument.infoContainer.get(id: "p")?.textContent?.text, "old")
+        try pendingEvents.textDidCompleteWithoutDispatch(contextId: "object", blockId: "p", text: .init(text: "first"))
+        XCTAssertTrue(pendingDocument.undispatchedTextDrafts.isEmpty)
+        XCTAssertEqual(pendingDocument.infoContainer.get(id: "p")?.textContent?.text, "first")
+        XCTAssertEqual(pendingDocument.lastAcknowledgement?.operationID, operationID)
+        XCTAssertTrue(pendingDocument.permissions.canEditBlocks)
+        let pendingStats = await pendingProbe.stats()
+        XCTAssertEqual(pendingStats.saves, 1)
+        try await pendingDocument.close()
+    }
+
     func testOptimisticEventsNeverRefreshAndEarlyDraftSurvivesPredecessorACK() async throws {
         let fixture = try ManagedProjectionFixture()
         let probe = ManagedProjectionProbe(fixture: fixture, holdSave: true)
