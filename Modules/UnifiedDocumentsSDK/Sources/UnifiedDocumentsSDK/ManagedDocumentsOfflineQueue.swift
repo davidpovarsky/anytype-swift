@@ -127,11 +127,30 @@ public actor ManagedDocumentsOfflineQueue {
     }
 
     public func drain(using adapter: ManagedDocumentsAdapter) async throws -> [UnifiedQueueDrainOutcome] {
+        try await drain(selectedOperationID: nil, using: adapter)
+    }
+
+    /// Drains only this exact original journal intention. A mounted editor must
+    /// use this overload so saving its document cannot dispatch other documents'
+    /// queued writes. Terminal entries produce no outcome; an absent UUID throws
+    /// without selecting another entry. Attempted writes use the same read-only
+    /// native reconciliation as the broad drain and are never replayed.
+    public func drain(operationID: UUID, using adapter: ManagedDocumentsAdapter) async throws -> [UnifiedQueueDrainOutcome] {
+        try await drain(selectedOperationID: operationID, using: adapter)
+    }
+
+    private func drain(selectedOperationID: UUID?, using adapter: ManagedDocumentsAdapter) async throws -> [UnifiedQueueDrainOutcome] {
         guard adapter.scope == scope else { throw UnifiedDocumentFailure.wrongOwner }
         guard !draining else { throw UnifiedDocumentFailure.queueAlreadyDraining }
         draining = true; defer { draining = false }
         var outcomes: [UnifiedQueueDrainOutcome] = []
-        for entry in try outbox.entries() {
+        let entries: [AnyManagedDocumentOutboxEntry]
+        if let selectedOperationID {
+            entries = [try outbox.entry(selectedOperationID)]
+        } else {
+            entries = try outbox.entries()
+        }
+        for entry in entries {
             let archived = try archive(entry)
             guard archived.reference.scope == scope else { throw UnifiedDocumentFailure.wrongOwner }
             switch entry.state {
