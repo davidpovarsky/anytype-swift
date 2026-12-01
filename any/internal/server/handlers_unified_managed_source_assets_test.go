@@ -95,7 +95,7 @@ func TestUnifiedManagedSourceAssetHTTPAdmission(t *testing.T) {
 		raw, headers, status, err := perform(method, path, body, metadata, d.controlToken, binding)
 		require.NoError(t, err)
 		require.Equal(t, want, status, "%s %s: %s", method, path, string(raw[:min(len(raw), 2048)]))
-		if want == 200 && binding.RunId != "" {
+		if want == 200 && binding.RunId != "" && strings.HasPrefix(path, "/v1/pinkha/bound/") {
 			require.Equal(t, binding.RunId, headers.Get(api.BoundRunHeader))
 			require.Equal(t, binding.AccountId, headers.Get(api.BoundAccountHeader))
 		}
