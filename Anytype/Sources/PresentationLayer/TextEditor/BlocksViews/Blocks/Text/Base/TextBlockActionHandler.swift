@@ -771,6 +771,19 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         }
     }
 
+    private func dispatchCapturedText(_ text: SafeNSAttributedString,
+                                      capture: Result<String?, any Error>) async throws {
+        if let blockID = try capture.get() {
+            try validateCapturedTextDraft(capture)
+            guard let capturedHandler = actionHandler as? any EditorCapturedTextActionHandling else {
+                throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+            }
+            try await capturedHandler.changeCapturedText(text, blockId: blockID)
+        } else {
+            try await actionHandler.changeText(text, blockId: info.id)
+        }
+    }
+
     /// Capture UIKit's accepted edit synchronously. Re-reading a reused text view
     /// after suspension can read another row; dispatching one Task per key can
     /// also resume old snapshots out of order after the same native fork.
@@ -799,7 +812,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             let carried = try await forkEmptyBlockIfNeeded(carrying: text.value, focusAt: .at(caret))
             guard generation == forkGeneration else { throw CancellationError() }
             if carried { return true }
-            try await actionHandler.changeText(text, blockId: info.id)
+            try await dispatchCapturedText(text, capture: draft)
             return true
         }
     }
@@ -947,7 +960,7 @@ extension TextBlockActionHandler: AccessoryViewOutput {
             guard let self else { return false }
             try validateCapturedTextDraft(draft)
             if try await carryOrSync(attributedString.value, focusAt: endOfTextFocus(attributedString.value)) { return true }
-            try await actionHandler.changeText(attributedString, blockId: info.id)
+            try await dispatchCapturedText(attributedString, capture: draft)
             return true
         }
         resetSubject.send(attributedString.value)
@@ -967,7 +980,7 @@ extension TextBlockActionHandler: AccessoryViewOutput {
             guard let self else { return false }
             try validateCapturedTextDraft(draft)
             if try await carryOrSync(attributedString.value, focusAt: nil) { return true }
-            try await actionHandler.changeText(attributedString, blockId: info.id)
+            try await dispatchCapturedText(attributedString, capture: draft)
             return true
         }
     }

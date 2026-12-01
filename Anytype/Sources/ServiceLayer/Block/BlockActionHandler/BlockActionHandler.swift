@@ -4,8 +4,16 @@ import Combine
 import AnytypeCore
 import ProtobufMessages
 
+/// A row that already captured its visible draft before its outer queue uses
+/// this internal route. Re-observing that older value could replace a newer
+/// queued draft. Programmatic callers keep the ordinary pre-await capture.
 @MainActor
-final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
+protocol EditorCapturedTextActionHandling: AnyObject {
+    func changeCapturedText(_ text: SafeNSAttributedString, blockId: String) async throws
+}
+
+@MainActor
+final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextActionHandling, Sendable {
     private let document: any BaseDocumentProtocol
     
     private let service: any BlockActionServiceProtocol
@@ -284,6 +292,18 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     }
 
     func changeText(_ text: SafeNSAttributedString, blockId: String) async throws {
+        try await changeText(text, blockId: blockId, observeDraft: true)
+    }
+
+    func changeCapturedText(_ text: SafeNSAttributedString, blockId: String) async throws {
+        guard localTextDrafts != nil else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
+        try await changeText(text, blockId: blockId, observeDraft: false)
+    }
+
+    private func changeText(_ text: SafeNSAttributedString, blockId: String,
+                            observeDraft: Bool) async throws {
         let value = AttributedTextConverter.asMiddleware(attributedText: text.value)
         let currentContent = document.infoContainer.get(id: blockId)?.textContent
         let modelMatches = currentContent.map {
@@ -310,8 +330,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
         // Managed prepared documents retain a later display intention now,
         // before the predecessor await can publish an older native readback.
         // The ordinary Heart route has no receiver and keeps its event order.
-        try localTextDrafts?.textWillEnqueue(
-            contextId: document.objectId, blockId: blockId, text: value)
+        if observeDraft {
+            try localTextDrafts?.textWillEnqueue(
+                contextId: document.objectId, blockId: blockId, text: value)
+        }
 
         let writeID = UUID()
         let predecessor = pending?.task
