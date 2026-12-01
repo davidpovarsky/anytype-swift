@@ -1,6 +1,7 @@
 # Managed native editor mode v1
 
-Status: source integration in an isolated successor of native source
+Status: original native service and bound HTTP component gate PASS on
+75e3e9ccb6c477f3dbabe5a30fc169bf52e05f2e, an isolated successor of native source
 `061dde6aa875bd275e1f45ce0763bee6de0d59b1`. This is not an Apple runtime
 qualification, structural editor activation, or three-application acceptance.
 
