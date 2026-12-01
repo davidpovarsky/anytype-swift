@@ -21,4 +21,5 @@ struct OriginalEditorLocalEventPublisher: EditorLocalEventPublishing {
 @MainActor
 protocol EditorLocalTextDraftReceiving: Sendable {
     func textWillEnqueue(contextId: String, blockId: String, text: MiddlewareString) throws
+    func textDidCompleteWithoutDispatch(contextId: String, blockId: String, text: MiddlewareString) throws
 }

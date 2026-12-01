@@ -53,6 +53,18 @@ final class ManagedAnyEditorOperationProvider {
         if let pending { throw ManagedAnyEditorError.pendingWrite(pending.operationID) }
     }
 
+    /// The SDK loop is awaited in this registered callback. Cancellation cannot
+    /// release the borrowed service while a read or publication is still active.
+    func observe(onChange: @escaping @Sendable (UnifiedDocumentChange) async throws -> Void) async throws {
+        try requireCurrent()
+        let reference = reference
+        try await workspace.performEditorOperation { service, _ in
+            let adapter = try ManagedDocumentsAdapter(service: service,
+                workspaceID: reference.scope.workspaceID)
+            try await adapter.observe(documents: [reference], onChange: onChange)
+        }
+    }
+
     private func read(_ requested: UnifiedDocumentReference) async throws -> UnifiedDocumentSnapshot {
         try requireCurrent()
         guard requested == reference else { throw UnifiedDocumentFailure.invalidReference }

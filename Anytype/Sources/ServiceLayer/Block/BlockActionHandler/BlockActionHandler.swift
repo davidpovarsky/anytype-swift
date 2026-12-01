@@ -316,6 +316,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
         // in-flight write can fail.
         if modelMatches, let pending, Self.sameNativeText(pending.value, value) {
             try await pending.task.value
+            if !observeDraft {
+                try localTextDrafts?.textDidCompleteWithoutDispatch(
+                    contextId: document.objectId, blockId: blockId, text: value)
+            }
             return
         }
 
@@ -325,7 +329,13 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
         // Keep this decision before the first suspension: a no-op focus callback
         // must not become a whole-value LWW write after a peer changes the model.
         // Swift String equality is canonical; text persistence needs exact UTF-8.
-        if pending == nil, modelMatches, !needsRetry { return }
+        if pending == nil, modelMatches, !needsRetry {
+            if !observeDraft {
+                try localTextDrafts?.textDidCompleteWithoutDispatch(
+                    contextId: document.objectId, blockId: blockId, text: value)
+            }
+            return
+        }
 
         // Managed prepared documents retain a later display intention now,
         // before the predecessor await can publish an older native readback.

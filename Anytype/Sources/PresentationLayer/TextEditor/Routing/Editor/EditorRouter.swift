@@ -8,7 +8,8 @@ import AnytypeCore
 final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordinatorOutput {
     private weak var viewController: UIViewController?
     private let navigationContext: any NavigationContextProtocol
-    private let fileCoordinator: FileDownloadingCoordinator
+    private let fileCoordinator: FileDownloadingCoordinator?
+    private let preparedPresentation: EditorPreparedPresentation?
     private let document: any BaseDocumentProtocol
     private let templatesCoordinator: any TemplatesCoordinatorProtocol
     private let setObjectCreationSettingsCoordinator: any SetObjectCreationSettingsCoordinatorProtocol
@@ -32,13 +33,19 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
         self.templateService = serviceDependencies?.templatesService ?? Container.shared.templatesService()
         self.viewController = viewController
         self.document = document
-        self.fileCoordinator = FileDownloadingCoordinator(viewController: viewController)
+        self.preparedPresentation = serviceDependencies?.presentation
+        if serviceDependencies == nil {
+            self.fileCoordinator = FileDownloadingCoordinator(viewController: viewController)
+        } else {
+            self.fileCoordinator = nil
+        }
         self.output = output
         
         super.init()
     }
 
     func showObject(objectId: String, forceOpenObject: Bool) {
+        if rejectPrepared("showObject") { return }
         guard let details = document.detailsStorage.get(id: objectId) else {
             anytypeAssertionFailure("Details not found")
             return
@@ -49,16 +56,19 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
     
     func showObject(objectId: String) {
+        if rejectPrepared("showObject") { return }
         showObject(objectId: objectId, forceOpenObject: false)
     }
     
     func showEditorScreen(data: ScreenData) {
+        if rejectPrepared("showEditorScreen") { return }
         Task { @MainActor in
             output?.showEditorScreen(data: data)
         }
     }
 
     func replaceCurrentPage(with data: EditorScreenData) {
+        if rejectPrepared("replaceCurrentPage") { return }
         Task { @MainActor in
             output?.replaceEditorScreen(data: data)
         }
@@ -96,6 +106,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
     
     func showBookmarkBar(completion: @escaping (AnytypeURL) -> ()) {
+        if rejectPrepared("showBookmarkBar") { return }
         showURLInputViewController { url in
             guard let url = url else { return }
             completion(url)
@@ -107,11 +118,13 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
     
     func showFilePicker(model: AnytypePicker.ViewModel) {
+        if rejectPrepared("showFilePicker") { return }
         let vc = AnytypePicker(model)
         navigationContext.present(vc)
     }
     
     func showImagePicker(contentType: MediaPickerContentType, onSelect: @escaping (NSItemProvider?) -> Void) {
+        if rejectPrepared("showImagePicker") { return }
         let vc = UIHostingController(
             rootView: MediaPickerView(
                 contentType: contentType,
@@ -125,16 +138,19 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
     
     func showCamera(onMediaTaken: @escaping (ImagePickerMediaType) -> Void) {
+        if rejectPrepared("showCamera") { return }
         output?.showCamera(SimpleCameraData(onMediaTaken: onMediaTaken))
     }
     
     func showDocumentScanner(completion: @escaping (Result<[UIImage], any Error>) -> Void) {
+        if rejectPrepared("showDocumentScanner") { return }
         let vc = DocumentScannerView(completion: completion).ignoresSafeArea()
         navigationContext.present(vc, modalPresentationStyle: .overFullScreen)
     }
     
     func saveFile(fileURL: URL, type: FileContentType) {
-        fileCoordinator.downloadFileAt(fileURL, withType: type, spaceId: document.spaceId)
+        if rejectPrepared("saveFile") { return }
+        fileCoordinator?.downloadFileAt(fileURL, withType: type, spaceId: document.spaceId)
     }
         
     @MainActor
@@ -144,6 +160,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
         didShow: @escaping (UIView) -> Void,
         onDismiss: @escaping () -> Void
     ) {
+        if rejectPrepared("showStyleMenu") { return }
         let infos = informations.compactMap { document.infoContainer.get(id: $0.id) }
         guard
             let controller = viewController,
@@ -188,6 +205,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
     
     func showMoveTo(onSelect: @escaping (ObjectDetails) -> ()) {
+        if rejectPrepared("showMoveTo") { return }
         let excludedLayouts = DetailsLayout.fileAndMediaLayouts + DetailsLayout.listLayouts + [.participant, .objectType]
         let data = BlockObjectSearchData(
             title: Loc.moveTo,
@@ -200,6 +218,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
 
     func showLinkTo(onSelect: @escaping (ObjectDetails) -> ()) {
+        if rejectPrepared("showLinkTo") { return }
         let data = BlockObjectSearchData(
             title: Loc.linkTo,
             spaceId: document.spaceId,
@@ -211,11 +230,13 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
 
     func showTextIconPicker(contextId: String, objectId: String) {
+        if rejectPrepared("showTextIconPicker") { return }
         // In feature space id should be read from blockInfo, when we will create "link to" between sapces
         output?.showTextIconPicker(data: TextIconPickerData(contextId: contextId, objectId: objectId, spaceId: document.spaceId))
     }
     
     func showTypes(selectedObjectId: String?, onSelect: @escaping (ObjectType) -> ()) {
+        if rejectPrepared("showTypes") { return }
         let view = ObjectTypeSearchView(
             title: Loc.changeType,
             spaceId: document.spaceId,
@@ -233,6 +254,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
         settings: ObjectTypeSearchViewSettings,
         onSelect: @escaping (TypeSelectionResult) -> ()
     ) {
+        if rejectPrepared("showTypeSearchForObjectCreation") { return }
         let view = ObjectTypeSearchView(
             title: Loc.changeType,
             spaceId: document.spaceId,
@@ -259,12 +281,14 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
     
     func closeEditor() {
+        if let preparedPresentation { preparedPresentation.onBack(); return }
         Task { @MainActor in
             output?.closeEditor()
         }
     }
     
     func presentSheet(_ vc: UIViewController) {
+        if rejectPrepared("presentSheet") { return }
         if let sheet = vc.sheetPresentationController {
             sheet.detents = [.medium(), .large()]
             sheet.selectedDetentIdentifier = .medium
@@ -273,6 +297,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
     
     func presentFullscreen(_ vc: UIViewController) {
+        if rejectPrepared("presentFullscreen") { return }
         navigationContext.present(vc)
     }
     
@@ -281,6 +306,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
         blockLinkState: BlockLinkState,
         onSelect: @escaping (BlockLink.Appearance) -> Void
     ) {
+        if rejectPrepared("showObjectPreview") { return }
         let router = ObjectPreviewRouter(viewController: viewController)
         let viewModel = ObjectPreviewViewModel(
             blockLinkState: blockLinkState,
@@ -297,6 +323,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
 
     // MARK: - Settings
     func showIconPicker(document: some BaseDocumentProtocol) {
+        if rejectPrepared("showIconPicker") { return }
         output?.showIconPicker(document: document)
     }
 
@@ -305,6 +332,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
         selectedColor: UIColor?,
         selectedBackgroundColor: UIColor?
     ) {
+        if rejectPrepared("showColorPicker") { return }
         guard let viewController = viewController else { return }
 
         let styleColorViewController = StyleColorViewController(
@@ -331,6 +359,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
         selectedBlockIds: [String],
         viewDidClose: @escaping () -> Void
     ) {
+        if rejectPrepared("showMarkupBottomSheet") { return }
         guard let controller = viewController else { return }
         guard let controller = controller as? EditorPageController else {
             anytypeAssertionFailure("Not supported type of controller", info: ["controller": "\(controller)"])
@@ -365,6 +394,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     
     @MainActor
     func showTemplatesPicker() {
+        if rejectPrepared("showTemplatesPicker") { return }
         templatesCoordinator.showTemplatesPicker(
             document: document,
             onSetAsDefaultTemplate: { [weak self] templateId in
@@ -374,14 +404,17 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
     
     func didUndoRedo() {
+        if rejectPrepared("didUndoRedo") { return }
         output?.didUndoRedo()
     }
     
     func versionRestored(_ text: String) {
+        if rejectPrepared("versionRestored") { return }
         output?.versionRestored(text)
     }
     
     func showDatePicker(onDateSelection: @escaping (Date) -> Void) {
+        if rejectPrepared("showDatePicker") { return }
         let view = CalendarConfirmationDateView(
             date: Date(),
             onApply: { newDate in
@@ -392,6 +425,14 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
     }
 
     // MARK: - Private
+
+    /// Reject unsupported managed routes before constructing their original
+    /// feature controllers, which may otherwise resolve Heart providers.
+    private func rejectPrepared(_ route: String) -> Bool {
+        guard let preparedPresentation else { return false }
+        preparedPresentation.onUnsupportedAction(route)
+        return true
+    }
     
     private func showURLInputViewController(
         url: AnytypeURL? = nil,
@@ -407,6 +448,7 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
 extension EditorRouter {
     @MainActor
     func showRelationValueEditingView(key: String) {
+        if rejectPrepared("showRelationValueEditingView") { return }
         let relation = document.parsedProperties.installed.first { $0.key == key }
         guard let relation = relation else { return }
         
@@ -415,12 +457,14 @@ extension EditorRouter {
 
     @MainActor
     func showAddPropertyInfoView(document: some BaseDocumentProtocol, onSelect: @escaping (PropertyDetails, _ isNew: Bool) -> Void) {
+        if rejectPrepared("showAddPropertyInfoView") { return }
         output?.showAddPropertyInfoView(document: document, onSelect: onSelect)
     }
 }
 
 extension EditorRouter: PropertyValueCoordinatorOutput {
     func openObject(screenData: ScreenData) {
+        if rejectPrepared("openObject") { return }
         navigationContext.dismissAllPresented()
         showEditorScreen(data: screenData)
     }
@@ -428,6 +472,7 @@ extension EditorRouter: PropertyValueCoordinatorOutput {
 
 extension EditorRouter {
     func didCreateLinkToItself(selfName: String, data: ScreenData) {
+        if rejectPrepared("didCreateLinkToItself") { return }
         guard let objectId = data.objectId else { return }
         UIApplication.shared.hideKeyboard()
         toastPresenter.showObjectName(selfName, middleAction: Loc.Editor.Toast.linkedTo, secondObjectId: objectId, spaceId: data.spaceId) { [weak self] in
@@ -437,6 +482,7 @@ extension EditorRouter {
     
     @MainActor
     func didCreateTemplate(templateId: String) {
+        if rejectPrepared("didCreateTemplate") { return }
         guard let objectType = document.details?.objectType else { return }
         let setting = ObjectCreationSetting(objectTypeId: objectType.id, spaceId: document.spaceId, templateId: templateId)
         setObjectCreationSettingsCoordinator.showTemplateEditing(
@@ -457,6 +503,7 @@ extension EditorRouter {
     }
     
     func didTapUseTemplateAsDefault(templateId: String) {
+        if rejectPrepared("didTapUseTemplateAsDefault") { return }
         guard let details = document.details else { return }
        
         Task { @MainActor in
