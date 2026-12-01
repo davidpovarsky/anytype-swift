@@ -65,9 +65,11 @@ waiters from its synchronous defer.
 
 An already received native response is still retained synchronously in the
 same original journal before later awaited lease checks. Draining neither
-erases an uncertain input nor discards a received acknowledgment. A retired
-store cannot initiate another request. Retained journal inspection remains
-available through its existing read methods.
+erases an uncertain input nor discards a received acknowledgment. No new public
+operation is admitted after retirement starts. A send that already entered may
+finish its binding and authorization checks and dispatch while retirement waits;
+that admitted operation is drained and its received acknowledgment is retained.
+Retained journal inspection remains available through its existing read methods.
 
 The scope drains on successful completion, thrown error, and cancellation
 propagated through the original application session. It checks current
