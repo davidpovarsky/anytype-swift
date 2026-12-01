@@ -23,7 +23,7 @@ final class ManagedAssetsBindingTests: XCTestCase {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
         defer { try? FileManager.default.removeItem(at: directory) }
         let source = directory.appendingPathComponent("תמונה.png")
-        let png = try XCTUnwrap(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jREMtAAAAAElFTkSuQmCC"))
+        let png = try XCTUnwrap(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgKD/zHwAEAQJDQpWkbwAAAABJRU5ErkJggg=="))
         try png.write(to: source)
         let selection = try await AnyManagedAssetSource.read(fileURL: source)
         XCTAssertEqual(selection.size, Int64(png.count))
