@@ -130,7 +130,7 @@ struct AnyNativeSharedAssets: View {
         try Task.checkCancellation()
         guard workspace.isCurrent else { return }
         assets = (after == nil ? [] : assets) + page.assets
-        cursor = page.nextCursor
+        cursor = page.nextAfterID
     }
 
     private func perform(_ operation: @escaping @MainActor () async throws -> Void) {
