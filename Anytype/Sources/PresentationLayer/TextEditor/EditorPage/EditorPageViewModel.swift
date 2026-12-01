@@ -28,26 +28,16 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     let blockActionService: any BlockActionServiceProtocol
     weak var torahSession: TorahEditorSession?
     
-    @Injected(\.objectActionsService)
     var objectActionsService: any ObjectActionsServiceProtocol
-    @Injected(\.objectTypeProvider)
     var objectTypeProvider: any ObjectTypeProviderProtocol
-    @Injected(\.searchService)
-    private var searchService: any SearchServiceProtocol
-    @Injected(\.templatesSubscription)
-    private var templatesSubscriptionService: any TemplatesSubscriptionServiceProtocol
-    @Injected(\.accountManager)
-    private var accountManager: any AccountManagerProtocol
-    @Injected(\.publishingService)
-    private var publishingService: any PublishingServiceProtocol
-    @Injected(\.participantsStorage)
-    private var participantStorage: any ParticipantsStorageProtocol
-    @Injected(\.publishedUrlBuilder)
-    private var publishedUrlBuilder: any PublishedUrlBuilderProtocol
-    @Injected(\.keyboardInsertedBlocksStorage)
-    private var keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
+    private let searchService: any SearchServiceProtocol
+    private let templatesSubscriptionService: any TemplatesSubscriptionServiceProtocol
+    private let networkID: @MainActor () -> String
+    private let publishingService: any PublishingServiceProtocol
+    private let participantStorage: any ParticipantsStorageProtocol
+    private let publishedUrlBuilder: any PublishedUrlBuilderProtocol
+    private let keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
+    private let blockService: any BlockServiceProtocol
 
 
     private let cursorManager: EditorCursorManager
@@ -87,8 +77,24 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
         configuration: EditorPageViewModelConfiguration,
         blockActionService: some BlockActionServiceProtocol,
         torahSession: TorahEditorSession?,
-        output: (any EditorPageModuleOutput)?
+        output: (any EditorPageModuleOutput)?,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.objectActionsService = serviceDependencies?.objectActionsService ?? Container.shared.objectActionsService()
+        self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
+        self.searchService = serviceDependencies?.searchService ?? Container.shared.searchService()
+        self.templatesSubscriptionService = serviceDependencies?.templatesSubscription ?? Container.shared.templatesSubscription()
+        if let serviceDependencies {
+            self.networkID = serviceDependencies.networkID
+        } else {
+            let accountManager = Container.shared.accountManager()
+            self.networkID = { accountManager.account.info.networkId }
+        }
+        self.publishingService = serviceDependencies?.publishingService ?? Container.shared.publishingService()
+        self.participantStorage = serviceDependencies?.participantsStorage ?? Container.shared.participantsStorage()
+        self.publishedUrlBuilder = serviceDependencies?.publishedUrlBuilder ?? Container.shared.publishedUrlBuilder()
+        self.keyboardInsertedBlocksStorage = serviceDependencies?.keyboardInsertedBlocksStorage ?? Container.shared.keyboardInsertedBlocksStorage()
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.viewInput = viewInput
         self.document = document
         self.router = router
@@ -401,7 +407,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     private func handleSyncStatus(data: DocumentSyncStatusData) {
         let data = SyncStatusData(
             status: data.syncStatus,
-            networkId: accountManager.account.info.networkId,
+            networkId: networkID(),
             isHidden: data.layout == .participant
         )
         viewInput?.update(syncStatusData: data)

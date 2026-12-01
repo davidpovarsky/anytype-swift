@@ -23,26 +23,32 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     private var unacknowledgedNativeText: [String: MiddlewareString] = [:]
     
     
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
-    @Injected(\.blockTableService)
-    private var blockTableService: any BlockTableServiceProtocol
-    @Injected(\.fileActionsService)
-    private var fileService: any FileActionsServiceProtocol
-    @Injected(\.objectActionsService)
-    private var objectService: any ObjectActionsServiceProtocol
-    @Injected(\.pasteboardBlockService)
-    private var pasteboardBlockService: any PasteboardBlockServiceProtocol
-    @Injected(\.bookmarkService)
-    private var bookmarkService: any BookmarkServiceProtocol
-    @Injected(\.objectTypeProvider)
-    private var objectTypeProvider: any ObjectTypeProviderProtocol
+    private let blockService: any BlockServiceProtocol
+    private let blockTableService: any BlockTableServiceProtocol
+    private let fileService: any FileActionsServiceProtocol
+    private let objectService: any ObjectActionsServiceProtocol
+    private let pasteboardBlockService: any PasteboardBlockServiceProtocol
+    private let bookmarkService: any BookmarkServiceProtocol
+    private let objectTypeProvider: any ObjectTypeProviderProtocol
     
+    private let localEvents: any EditorLocalEventPublishing
+    private let localTextDrafts: (any EditorLocalTextDraftReceiving)?
+
     init(
         document: some BaseDocumentProtocol,
         markupChanger: some BlockMarkupChangerProtocol,
-        service: some BlockActionServiceProtocol
+        service: some BlockActionServiceProtocol,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
+        self.blockTableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
+        self.fileService = serviceDependencies?.fileActionsService ?? Container.shared.fileActionsService()
+        self.objectService = serviceDependencies?.objectActionsService ?? Container.shared.objectActionsService()
+        self.pasteboardBlockService = serviceDependencies?.pasteboardBlockService ?? Container.shared.pasteboardBlockService()
+        self.bookmarkService = serviceDependencies?.bookmarkService ?? Container.shared.bookmarkService()
+        self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
+        self.localEvents = serviceDependencies?.localEvents ?? OriginalEditorLocalEventPublisher()
+        self.localTextDrafts = serviceDependencies?.localTextDrafts
         self.document = document
         self.markupChanger = markupChanger
         self.service = service
@@ -125,8 +131,7 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     
     func toggle(blockId: String) {
         Task {
-            await EventsBunch(contextId: document.objectId, localEvents: [.setToggled(blockId: blockId)])
-                .send()
+            await localEvents.send(contextId: document.objectId, localEvents: [.setToggled(blockId: blockId)])
         }
     }
     
@@ -286,6 +291,12 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
         // Swift String equality is canonical; text persistence needs exact UTF-8.
         if pending == nil, modelMatches, !needsRetry { return }
 
+        // Managed prepared documents retain a later display intention now,
+        // before the predecessor await can publish an older native readback.
+        // The ordinary Heart route has no receiver and keeps its event order.
+        try localTextDrafts?.textWillEnqueue(
+            contextId: document.objectId, blockId: blockId, text: value)
+
         let writeID = UUID()
         let predecessor = pending?.task
         let task = Task<Void, any Error> { @MainActor [self] in
@@ -297,10 +308,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
                 }
             }
             unacknowledgedNativeText[blockId] = value
-            await EventsBunch(
+            await localEvents.send(
                 contextId: document.objectId,
                 localEvents: [.setText(blockId: blockId, text: value)]
-            ).send()
+            )
             try await service.setText(
                 contextId: document.objectId, blockId: blockId, middlewareString: value
             )
@@ -320,10 +331,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     func uploadMediaFile(uploadingSource: FileUploadingSource, type: MediaPickerContentType, blockId: String, route: UploadMediaRoute) {
         
         Task {
-            await EventsBunch(
+            await localEvents.send(
                 contextId: document.objectId,
                 localEvents: [.setLoadingState(blockId: blockId)]
-            ).send()
+            )
             
             try await fileService.uploadDataAt(source: uploadingSource, contextID: document.objectId, blockID: blockId)
         }
@@ -337,10 +348,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
                 return
             }
             
-            await EventsBunch(
+            await localEvents.send(
                 contextId: document.objectId,
                 localEvents: [.setLoadingState(blockId: blockId)]
-            ).send()
+            )
             
             try await fileService.uploadDataAt(data: fileData, contextID: document.objectId, blockID: blockId)
         }
@@ -352,10 +363,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
         AnytypeAnalytics.instance().logUploadMedia(type: .file, route: route)
         
         Task {
-            await EventsBunch(
+            await localEvents.send(
                 contextId: document.objectId,
                 localEvents: [.setLoadingState(blockId: blockId)]
-            ).send()
+            )
             
             try await upload(blockId: blockId, filePath: localPath)
         }

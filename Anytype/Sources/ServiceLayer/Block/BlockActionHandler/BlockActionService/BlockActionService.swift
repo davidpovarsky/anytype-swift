@@ -10,28 +10,32 @@ final class BlockActionService: BlockActionServiceProtocol {
     private let documentId: String
     private let cursorManager: EditorCursorManager
 
-    @Injected(\.objectActionsService)
-    private var objectActionService: any ObjectActionsServiceProtocol
-    @Injected(\.textServiceHandler)
-    private var textServiceHandler: any TextServiceProtocol
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
-    @Injected(\.bookmarkService)
-    private var bookmarkService: any BookmarkServiceProtocol
-    @Injected(\.fileActionsService)
-    private var fileService: any FileActionsServiceProtocol
-    @Injected(\.objectTypeProvider)
-    private var objectTypeProvider: any ObjectTypeProviderProtocol
-    @Injected(\.keyboardInsertedBlocksStorage)
-    private var keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
+    private let objectActionService: any ObjectActionsServiceProtocol
+    private let textServiceHandler: any TextServiceProtocol
+    private let blockService: any BlockServiceProtocol
+    private let bookmarkService: any BookmarkServiceProtocol
+    private let fileService: any FileActionsServiceProtocol
+    private let objectTypeProvider: any ObjectTypeProviderProtocol
+    private let keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
 
     private weak var modelsHolder: EditorMainItemModelsHolder?
+
+    private let localEvents: any EditorLocalEventPublishing
 
     init(
         documentId: String,
         modelsHolder: EditorMainItemModelsHolder,
-        cursorManager: EditorCursorManager
+        cursorManager: EditorCursorManager,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.objectActionService = serviceDependencies?.objectActionsService ?? Container.shared.objectActionsService()
+        self.textServiceHandler = serviceDependencies?.textServiceHandler ?? Container.shared.textServiceHandler()
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
+        self.bookmarkService = serviceDependencies?.bookmarkService ?? Container.shared.bookmarkService()
+        self.fileService = serviceDependencies?.fileActionsService ?? Container.shared.fileActionsService()
+        self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
+        self.keyboardInsertedBlocksStorage = serviceDependencies?.keyboardInsertedBlocksStorage ?? Container.shared.keyboardInsertedBlocksStorage()
+        self.localEvents = serviceDependencies?.localEvents ?? OriginalEditorLocalEventPublisher()
         self.documentId = documentId
         self.modelsHolder = modelsHolder
         self.cursorManager = cursorManager
@@ -90,10 +94,10 @@ final class BlockActionService: BlockActionServiceProtocol {
         cursorManager.blockFocus = BlockFocus(id: blockId, position: .beginning)
         cursorManager.applyCurrentFocus(shouldInvalidateFocus: false)
 
-        await EventsBunch(
+        await localEvents.send(
             contextId: documentId,
             localEvents: [.general]
-        ).send()
+        )
     }
 
     func duplicate(blockId: String) {

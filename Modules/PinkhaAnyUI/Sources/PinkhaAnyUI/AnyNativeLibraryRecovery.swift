@@ -209,6 +209,26 @@ public final class AnyNativeLibraryRecovery {
         }
     }
 
+    /// Borrows this recovery owner's existing exclusive journal for awaited
+    /// work. This is local intent storage, never native account authority.
+    /// Do not retain/return the journal or launch detached work from the block.
+    /// Native operations must independently enter their current native owner.
+    public func withStructuralIntentJournal<Value: Sendable>(
+        workspace expected: AnyTorahWorkspace, networkID: String,
+        _ operation: @escaping @Sendable (AnyStructuralIntentJournal) async throws -> Value
+    ) async throws -> Value {
+        try requireWorkspace(expected)
+        try Task.checkCancellation()
+        let journal = try await structuralIntentJournal(networkID: networkID)
+        try Task.checkCancellation()
+        try requireWorkspace(expected)
+        guard journal.workspace == expected,
+              Data(journal.networkID.utf8) == Data(networkID.utf8) else {
+            throw AnyNativeRecoveryError.wrongWorkspace
+        }
+        return try await operation(journal)
+    }
+
     func structuralDraft(_ objectID: String) -> AnyJSON? { structuralDrafts[objectID] }
 
     func validateStructuralDraft(_ value: AnyJSON, objectID: String) throws {

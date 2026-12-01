@@ -70,19 +70,14 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     // We need to store interspace between root and all childs to disable cursor moving between those indexPaths
     private var movingBlocksWithChildsIndexPaths = [[IndexPath]]()
     
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
-    @Injected(\.pasteboardBlockDocumentService)
-    private var pasteboardService: any PasteboardBlockDocumentServiceProtocol
-    @Injected(\.documentsProvider)
-    private var documentsProvider: any DocumentsProviderProtocol
-    @Injected(\.objectActionsService)
-    private var objectActionsService: any ObjectActionsServiceProtocol
+    private let blockService: any BlockServiceProtocol
+    private let pasteboardService: any PasteboardBlockDocumentServiceProtocol
+    private let destinationDocument: @MainActor (String, String) throws -> any BaseDocumentProtocol
+    private let objectActionsService: any ObjectActionsServiceProtocol
 
     private let document: any BaseDocumentProtocol
     private let modelsHolder: EditorMainItemModelsHolder
-    @Injected(\.legacyToastPresenter)
-    private var toastPresenter: any ToastPresenterProtocol
+    private let toastPresenter: any ToastPresenterProtocol
     private let actionHandler: any BlockActionHandlerProtocol
     private let router: any EditorRouterProtocol
     private let bottomNavigationManager: any EditorBottomNavigationManagerProtocol
@@ -103,8 +98,21 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
         initialEditingState: EditorEditingState,
         viewInput: some EditorPageViewInput,
         bottomNavigationManager: some EditorBottomNavigationManagerProtocol,
-        torahSession: TorahEditorSession?
+        torahSession: TorahEditorSession?,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
+        self.pasteboardService = serviceDependencies?.pasteboardBlockDocumentService ?? Container.shared.pasteboardBlockDocumentService()
+        if let serviceDependencies {
+            self.destinationDocument = serviceDependencies.destinationDocument
+        } else {
+            let documentsProvider = Container.shared.documentsProvider()
+            self.destinationDocument = { objectID, spaceID in
+                documentsProvider.document(objectId: objectID, spaceId: spaceID)
+            }
+        }
+        self.objectActionsService = serviceDependencies?.objectActionsService ?? Container.shared.objectActionsService()
+        self.toastPresenter = serviceDependencies?.legacyToastPresenter ?? Container.shared.legacyToastPresenter()
         self.document = document
         self.modelsHolder = modelsHolder
         self.blocksSelectionOverlayViewModel = blocksSelectionOverlayViewModel
@@ -296,7 +304,9 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
             if let info = document.infoContainer.get(id: blockId),
                case let .link(content) = info.content {
                 
-                let targetDocument = documentsProvider.document(objectId: content.targetBlockID, spaceId: document.spaceId)
+                guard let targetDocument = try? destinationDocument(
+                    content.targetBlockID, document.spaceId
+                ) else { return }
                 let filteredBlocksIds = filteredMovingBlocksWith(excludedObjectId: targetDocument.objectId)
             
                 Task { @MainActor [weak self] in

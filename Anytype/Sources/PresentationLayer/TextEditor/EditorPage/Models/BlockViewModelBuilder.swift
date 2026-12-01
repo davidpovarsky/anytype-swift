@@ -31,18 +31,12 @@ final class BlockViewModelBuilder {
     private weak var torahSession: TorahEditorSession?
     private var documentMetadataRow: PinkhaDocumentMetadataRowModel?
     
-    @Injected(\.blockTableService)
-    private var tableService: any BlockTableServiceProtocol
-    @Injected(\.detailsService)
-    private var detailsService: any DetailsServiceProtocol
-    @Injected(\.audioSessionService)
-    private var audioSessionService: any AudioSessionServiceProtocol
-    @Injected(\.objectTypeProvider)
-    private var objectTypeProvider: any ObjectTypeProviderProtocol
-    @Injected(\.pasteboardBlockDocumentService)
-    private var pasteboardService: any PasteboardBlockDocumentServiceProtocol
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
+    private let tableService: any BlockTableServiceProtocol
+    private let detailsService: any DetailsServiceProtocol
+    private let audioSessionService: any AudioSessionServiceProtocol
+    private let objectTypeProvider: any ObjectTypeProviderProtocol
+    private let pasteboardService: any PasteboardBlockDocumentServiceProtocol
+    private let blockService: any BlockServiceProtocol
     
     init(
         document: some BaseDocumentProtocol,
@@ -64,8 +58,15 @@ final class BlockViewModelBuilder {
         mediaBlockActionsProvider: some MediaBlockActionsProviderProtocol,
         editorPageBlocksStateManager: EditorPageBlocksStateManager,
         torahSession: TorahEditorSession? = nil,
-        output: (any EditorPageModuleOutput)?
+        output: (any EditorPageModuleOutput)?,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.tableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
+        self.detailsService = serviceDependencies?.detailsService ?? Container.shared.detailsService()
+        self.audioSessionService = serviceDependencies?.audioSessionService ?? Container.shared.audioSessionService()
+        self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
+        self.pasteboardService = serviceDependencies?.pasteboardBlockDocumentService ?? Container.shared.pasteboardBlockDocumentService()
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.document = document
         self.handler = handler
         self.router = router

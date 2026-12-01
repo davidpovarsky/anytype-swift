@@ -13,18 +13,19 @@ final class SlashMenuActionHandler {
     
     private weak var textView: UITextView?
     
-    @Injected(\.pasteboardBlockDocumentService)
-    private var pasteboardService: any PasteboardBlockDocumentServiceProtocol
-    @Injected(\.objectDateByTimestampService)
-    private var objectDateByTimestampService: any ObjectDateByTimestampServiceProtocol
+    private let pasteboardService: any PasteboardBlockDocumentServiceProtocol
+    private let objectDateByTimestampService: any ObjectDateByTimestampServiceProtocol
     
     init(
         document: some BaseDocumentProtocol,
         actionHandler: some BlockActionHandlerProtocol,
         router: some EditorRouterProtocol,
         cursorManager: EditorCursorManager,
-        mediaBlockActionsProvider: some MediaBlockActionsProviderProtocol
+        mediaBlockActionsProvider: some MediaBlockActionsProviderProtocol,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.pasteboardService = serviceDependencies?.pasteboardBlockDocumentService ?? Container.shared.pasteboardBlockDocumentService()
+        self.objectDateByTimestampService = serviceDependencies?.objectDateByTimestampService ?? Container.shared.objectDateByTimestampService()
         self.document = document
         self.actionHandler = actionHandler
         self.router = router

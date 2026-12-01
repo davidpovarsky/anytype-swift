@@ -149,6 +149,17 @@ public final class AnyNativePresentationSession {
             operation)
     }
 
+    /// Returns the already attached owner for original-renderer embedding.
+    /// It does not construct or require the custom Pinkha library/editor view.
+    /// Headless hosts may instead use AnyNativeManagedWorkspace.attach with
+    /// their actual native workspace owner and its one recovery/lifetime.
+    public func managedEditorWorkspace(
+        expectedAccountID: String, expectedSpaceID: String
+    ) async throws -> AnyNativeManagedWorkspace {
+        try await model.managedEditorWorkspace(
+            expectedAccountID: expectedAccountID, expectedSpaceID: expectedSpaceID)
+    }
+
     public func suspendAndWait() async {
         model.suspend()
         await model.waitForSuspension()
@@ -1000,6 +1011,21 @@ fileprivate final class AnyNativeRootModel {
         return value
     }
 
+    func managedEditorWorkspace(
+        expectedAccountID: String, expectedSpaceID: String
+    ) async throws -> AnyNativeManagedWorkspace {
+        guard let captured = managedWorkspace else { throw AnyHostError.sessionClosed }
+        try await performManagedWorkspaceOperation(
+            expectedAccountID: expectedAccountID, expectedSpaceID: expectedSpaceID
+        ) { _ in () }
+        // The original scoped operation validated epoch, native run and actual
+        // account/Space. No suspension occurs before returning that same handle.
+        guard managedWorkspace === captured, captured.isCurrent else {
+            throw AnyHostError.sessionClosed
+        }
+        return captured
+    }
+
     private func requireDestinationOwner(
         _ owner: AnyNativeWorkspaceOwner, lifetime: AnyUIPresentationLifetime,
         ticket: UUID, expectedAccountID: String, expectedSpaceID: String
@@ -1081,7 +1107,8 @@ fileprivate final class AnyNativeRootModel {
                 try Task.checkCancellation()
                 let name = spaces.first { $0.id.utf8.elementsEqual(id.utf8) }?.name ?? ""
                 managed = try AnyNativeManagedWorkspace(service: service, displayName: name,
-                    lifetime: lifetime, closeWorkspace: { [weak self] in
+                    lifetime: lifetime, recovery: recovery, expectedNetworkID: networkID,
+                    closeWorkspace: { [weak self] in
                         await self?.closeWorkspace(expectedSession: owner.session)
                     })
             } else { managed = nil }

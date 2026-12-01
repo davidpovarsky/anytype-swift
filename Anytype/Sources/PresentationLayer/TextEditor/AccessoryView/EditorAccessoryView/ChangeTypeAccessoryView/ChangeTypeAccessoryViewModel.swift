@@ -18,10 +18,8 @@ final class ChangeTypeAccessoryViewModel {
     private let handler: any BlockActionHandlerProtocol
     private let document: any BaseDocumentProtocol
 
-    @Injected(\.typesService)
-    private var typesService: any TypesServiceProtocol
-    @Injected(\.quickCaptureTypeSuggestionService)
-    private var suggestionService: any QuickCaptureTypeSuggestionServiceProtocol
+    private let typesService: any TypesServiceProtocol
+    private let suggestionService: any QuickCaptureTypeSuggestionServiceProtocol
 
     private var cancellables = [AnyCancellable]()
     private var lastFetchedTypes = [ObjectDetails]()
@@ -33,8 +31,11 @@ final class ChangeTypeAccessoryViewModel {
         router: some EditorRouterProtocol,
         handler: some BlockActionHandlerProtocol,
         document: some BaseDocumentProtocol,
-        quickCapture: Bool = false
+        quickCapture: Bool = false,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.typesService = serviceDependencies?.typesService ?? Container.shared.typesService()
+        self.suggestionService = serviceDependencies?.quickCaptureTypeSuggestionService ?? Container.shared.quickCaptureTypeSuggestionService()
         self.router = router
         self.handler = handler
         self.document = document
