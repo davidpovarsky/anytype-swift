@@ -95,7 +95,11 @@ extension; global creation-v2 asset capability is not an Apple Notes batch ACK.
 The exact candidate packet is
 [SourceV1Candidate](../../Tools/ManagedDocuments/UnifiedSourceBinding/SourceV1Candidate/README.md).
 Its manifest keeps source commits, raw logs, result hashes and the boundary of
-each execution cohort. The earlier preview is preserved beside it.
+each execution cohort. The earlier preview is preserved beside it. The selected
+native successor is061dde6aa875bd275e1f45ce0763bee6de0d59b1; apply the
+[Host discovery correction](../../Tools/ManagedDocuments/UnifiedSourceBinding/HostDiscoveryCorrection/README.md)
+when consuming the earlier packet. Actual HTTP discovery now covers both the
+public Host global route and the bound workspace, with original authentication.
 
 | Gate | Result and exact scope |
 | --- | --- |

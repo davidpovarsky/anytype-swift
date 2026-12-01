@@ -51,3 +51,10 @@ Original renderer compilation/mount, actual source-v1 Apple native invocation,
 signed three-bundle account sharing, physical device behavior, reversible
 consumer migration and PRO-03 three-application acceptance are separate gates.
 This packet activates no release branch or real-user migration.
+
+## Selected native successor
+
+This pre-production bf candidate was superseded before an Apple native build.
+Use [HostDiscoveryCorrection](../HostDiscoveryCorrection/README.md), source061,
+which also advertises source support on the exact global route consumed by the
+public Host. All original packet and evidence hashes above remain their own inputs.
