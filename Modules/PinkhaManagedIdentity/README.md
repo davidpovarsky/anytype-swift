@@ -43,7 +43,16 @@ The protected record is immutable. Exact retries are accepted, replacement
 secrets are rejected, and revocation stores a secret-free tombstone. A late
 enrollment retry cannot silently recreate a revoked record. Revoking recovery
 does not revoke an already-held native signing key or Space membership; those
-remain native account/device and ACL operations.
+remain native account/device and ACL operations. Encoded credentials are limited
+to 12 KiB and complete protected records to 16 KiB, including JSON escaping.
+Validation rejects oversized frames before a provider can persist them.
+
+Managed and pending-managed credentials cannot use the generic phrase display,
+manual phrase acknowledgement or saved-account removal APIs. The explicit
+forgetManagedAccount operation removes only an inactive device cache after a
+fresh exact protected-provider readback; it preserves the provider and native
+store. Missing, revoked or mismatched recovery blocks removal. This is local
+cache management, not proof of a remote backup or a content deletion operation.
 
 Every receipt explicitly means protectedProviderReadback.
 provesCrossDeviceReplication is always false: SecItemAdd/readback does not prove
@@ -67,7 +76,10 @@ protection keychain.
 
 The package tests cover explicit consent, exact bytes including Unicode
 normalization differences, independent readback, provider/account/scope
-mismatch, immutable replay, retained revocation and unknown versions.
+mismatch, immutable replay, retained revocation and unknown versions. Eight
+original cases passed in package-tests-r1; the added escaped-byte limit case
+passed separately in package-bounds-r2. The original cases' below-limit inputs
+and accepted behavior are unchanged, so their receipts are reused.
 AnyManagedIdentityNativeTests exercises actual protected provider recovery after
 removing only a synthetic device-only cache, then reopens the original native
 account/Space/document and checks the ordinary phrase guard. Its execution

@@ -60,7 +60,11 @@ absent from legacy records.
 A native identity created for managed onboarding is marked pending before the
 first device-only credential save, so cancellation or provider failure retains
 the SAME identity and its provider/network scope. The account stays blocked.
-A later retry never creates another native account.
+A later retry never creates another native account. The create entry is disabled
+while a matching pending account exists, and the native actor independently
+rejects another create for that pending scope/provider. If a verified managed
+account is rechecked and its provider is unavailable or revoked, the existing
+verified local credential is retained; no phrase-backed mode is substituted.
 
 When metadata has pendingManagedRecovery:
 
@@ -74,21 +78,55 @@ When metadata has pendingManagedRecovery:
    same-account retry.
 
 For a normal account without this marker, retain the original backup UI and
-manual acknowledgement unchanged. A deliberate manual backup acknowledgement
-clears a pending managed intent and does not fabricate a managed-recovery receipt.
+manual acknowledgement unchanged. The generic recoveryPhrase and manual backup
+acknowledgement APIs reject managed and pending-managed records. Revocation or an
+error cannot silently downgrade them into a phrase-backed account. Returning to a
+different identity/recovery mode requires a separate explicit migration flow.
 
 The root model's resume, didAuthenticate and execute error path all need the same
 pending-marker branch. In particular, the generic secureStorageUnavailable
 message for managed enrollment should advise a same-account retry; it should not
 tell the user to copy words that this flow has never displayed.
 
+## Device cache retirement
+
+After signing out, call forgetManagedAccount(id:consent:recovery:) to deliberately
+remove a managed account's device-only credential cache. The operation independently
+reads the protected provider, requires the same binding and secret bytes, rechecks
+the local record under the original native owner, removes that exact account cache,
+and verifies its absence. A missing, revoked or mismatched provider fails closed;
+the cache is retained. No document, Space, provider record or ACL is deleted.
+Generic removeSavedAccount rejects managed and pending-managed identities.
+
+This proves recoverability from the protected provider available to this process
+at that time. It does not prove that the record is present on another device or
+will remain available after loss of the current device. Hosts must preserve that
+distinction in their UI and must not relabel the receipt as a cloud-backup ACK.
+
+## Backup and migration boundaries
+
+| Operation | Current capability and limit |
+| --- | --- |
+| Retry interrupted enrollment | Durable scope/provider intent retains the same native identity; document access stays closed until protected readback succeeds. |
+| Restore a cleared local credential cache | Original native authentication recreates the same account; the existing runtime subsequently verifies Space access. The original document store is retained. |
+| Enroll an existing saved identity | completeManagedRecovery permits explicit consent for the same native identity. Entry views do not automatically enroll existing accounts or copy real user credentials. |
+| Protect recovery material | Independent OS-protected provider with immutable versioned records and retained revocation. Its content is not written to application logs, receipts or document storage. |
+| Second-device or disaster recovery | Not established by local Keychain readback. Requires the intended signing/access-group entitlements, Apple account, a second physical device and actual provider replication evidence. |
+| Document/assets backup | Owned by the original managed native engine and storage contract, not this identity package. Identity recovery alone does not restore missing document bytes. |
+| Reversible content migration | This package neither converts nor deletes content. A host migration must preserve original content, IDs, assets and authorization, verify the target, and expose explicit rollback before source retirement. |
+| Change managed recovery back to manual phrase mode | No automatic downgrade. A separate explicit migration flow is required; generic phrase acknowledgement does not perform it. |
+
 ## Evidence boundaries
 
 The package's eight focused tests passed on Mac/Swift6.4 with exact input hashes
-under Tools/ManagedDocuments/ManagedIdentity/evidence. Original native-owner,
-real Keychain, same-account document reopen, legacy decoding and retained managed
-intent are covered by AnyManagedIdentityNativeTests in the single owned hosted
-test lane; report its actual result separately.
+under Tools/ManagedDocuments/ManagedIdentity/evidence. One added JSON-escape bound
+case passed in package-bounds-r2, before provider dispatch; original eight receipts
+are reused because their accepted below-limit inputs are unchanged. Original
+native-owner, real Keychain, same-account document reopen, safe cache retirement,
+legacy decoding and retained managed intent are covered by
+AnyManagedIdentityNativeTests in the single owned hosted test lane; report its
+actual result separately. These native methods have not yet executed at this
+source handoff, due to the original hosted dependency compile gate.
 
 Every recovery receipt is protectedProviderReadback. No receipt proves an iCloud
 remote copy or physical-device recovery. Acceptance on a second real signed

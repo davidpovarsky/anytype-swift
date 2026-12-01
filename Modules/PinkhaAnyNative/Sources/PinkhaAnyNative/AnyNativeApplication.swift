@@ -13,6 +13,7 @@ public enum AnyNativeApplicationError: Error, Equatable, Sendable {
     case closed
     case signedOut
     case recoveryBackupRequired
+    case managedRecoveryRequired
     case malformedResponse
     case wrongAccount
     case invalidConfiguration
@@ -259,8 +260,16 @@ public actor AnyNativeApplication {
     /// Call only from the explicit recovery/backup UI. No receipt includes it.
     public func recoveryPhrase(accountID: String) throws -> String {
         guard !closing else { throw AnyNativeApplicationError.closed }
-        if pendingCredential?.accountID == accountID { return pendingCredential!.mnemonic }
-        return try vault.read(accountID: accountID).mnemonic
+        let credential: AnyNativeCredential
+        if let pendingCredential, pendingCredential.accountID == accountID {
+            credential = pendingCredential
+        } else {
+            credential = try vault.read(accountID: accountID)
+        }
+        guard credential.managedRecovery == nil, credential.pendingManagedRecovery == nil else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
+        return credential.mnemonic
     }
 
     public func acknowledgeRecoveryBackup(accountID: String) async throws {
@@ -279,6 +288,9 @@ public actor AnyNativeApplication {
         if let pendingCredential, recovering { old = pendingCredential }
         else { old = try vault.read(accountID: accountID) }
         guard old.accountID == accountID else { throw AnyNativeApplicationError.wrongAccount }
+        guard old.managedRecovery == nil, old.pendingManagedRecovery == nil else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
         let updated = AnyNativeCredential(version: old.version, accountID: old.accountID,
             derivationIndex: old.derivationIndex, mnemonic: old.mnemonic, needsRecoveryBackup: false,
             managedRecovery: old.managedRecovery)
@@ -316,6 +328,14 @@ public actor AnyNativeApplication {
                                             recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyNativeManagedAccount {
         let run = try requireManagedScope(scope)
         try consent.validate(scope: scope, providerID: recovery.identifier)
+        let saved = try vault.allMetadata()
+        let matchingPending = saved.contains { metadata in
+            metadata.pendingManagedRecovery?.scope == scope
+                && metadata.pendingManagedRecovery?.providerID == recovery.identifier
+        }
+        guard !matchingPending, pendingCredential?.pendingManagedRecovery == nil else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
         let created = try await authenticate(mnemonic: nil, index: 1, generated: true,
             pendingManagedScope: scope, pendingManagedProviderID: recovery.identifier)
         do {
@@ -378,12 +398,15 @@ public actor AnyNativeApplication {
         // Durable intent is separate from a verified recovery binding. Restart
         // retains the same managed retry without displaying a phrase or opening
         // documents before protected recovery succeeds.
-        let staged = AnyNativeCredential(version: original.version, accountID: original.accountID,
+        let pendingEnrollment = AnyNativeCredential(version: original.version, accountID: original.accountID,
             derivationIndex: original.derivationIndex, mnemonic: original.mnemonic,
             needsRecoveryBackup: true, pendingManagedRecovery: binding)
+        // A failed recheck must not downgrade an already verified local identity
+        // into a new enrollment or silently discard its existing recovery mode.
+        let staged = original.managedRecovery == nil ? pendingEnrollment : original
         do { try vault.save(staged) }
         catch {
-            pendingCredential = staged
+            pendingCredential = pendingEnrollment
             throw AnyNativeApplicationError.secureStorageUnavailable
         }
         if account?.id == accountID { account = staged.metadata }
@@ -398,7 +421,7 @@ public actor AnyNativeApplication {
             needsRecoveryBackup: false, managedRecovery: receipt.binding)
         do { try vault.save(updated) }
         catch {
-            pendingCredential = staged
+            pendingCredential = pendingEnrollment
             throw AnyNativeApplicationError.secureStorageUnavailable
         }
         pendingCredential = nil
@@ -559,9 +582,59 @@ public actor AnyNativeApplication {
         _ = try await client.requestJSON(method: "DELETE", path: ["v1", "spaces", id])
     }
 
+    /// Forget only the device cache, after a fresh exact protected-provider
+    /// readback. This does not delete native documents or revoke recovery.
+    public func forgetManagedAccount(id: String, consent: AnyManagedIdentityConsent,
+                                     recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyManagedIdentityReceipt {
+        try await transition {
+            try await self.forgetManagedAccountOwned(id: id, consent: consent, recovery: recovery)
+        }
+    }
+
+    private func forgetManagedAccountOwned(id: String, consent: AnyManagedIdentityConsent,
+                                           recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyManagedIdentityReceipt {
+        guard !closing, account?.id != id, pendingCredential?.accountID != id else {
+            throw AnyNativeApplicationError.busy
+        }
+        let local = try vault.read(accountID: id)
+        guard !local.needsRecoveryBackup, local.pendingManagedRecovery == nil,
+              let binding = local.managedRecovery else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
+        let run = try requireManagedScope(binding.scope)
+        let restored = try await AnyManagedIdentityRecovery.restore(scope: binding.scope,
+            accountID: id, consent: consent, provider: recovery)
+        guard restored.credential.binding == binding,
+              Data(restored.credential.recoveryMaterial.utf8) == Data(local.mnemonic.utf8) else {
+            throw AnyManagedIdentityError.verificationFailed
+        }
+        try Task.checkCancellation()
+        guard !closing, account?.id != id, pendingCredential?.accountID != id else {
+            throw AnyNativeApplicationError.busy
+        }
+        guard embedded?.generation == run else { throw AnyNativeApplicationError.closed }
+        // Recheck under the existing exclusive native runtime owner after
+        // provider I/O. Unrelated keychain metadata never authorizes retirement.
+        let current = try vault.read(accountID: id)
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        guard try encoder.encode(current) == encoder.encode(local) else {
+            throw AnyManagedIdentityError.conflictingRecord
+        }
+        try vault.remove(accountID: id)
+        do {
+            _ = try vault.read(accountID: id)
+            throw AnyNativeApplicationError.secureStorageUnavailable
+        } catch AnyNativeVaultError.missingCredential {
+            return restored.receipt
+        }
+    }
+
     public func removeSavedAccount(id: String) throws {
         guard !closing, calls.isEmpty, account?.id != id else { throw AnyNativeApplicationError.busy }
         let credential = try vault.read(accountID: id)
+        guard credential.managedRecovery == nil, credential.pendingManagedRecovery == nil else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
         guard !credential.needsRecoveryBackup else { throw AnyNativeApplicationError.recoveryBackupRequired }
         try vault.remove(accountID: id)
     }

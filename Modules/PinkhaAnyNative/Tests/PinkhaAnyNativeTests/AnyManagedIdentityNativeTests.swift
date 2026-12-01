@@ -81,7 +81,27 @@ final class AnyManagedIdentityNativeTests: XCTestCase {
                 XCTFail("Recovery cannot enter a different native network.")
             } catch let error as AnyManagedIdentityError { XCTAssertEqual(error, .wrongNetwork) }
 
+            let forgotten = try await replacement.forgetManagedAccount(id: created.account.id,
+                consent: consent, recovery: provider)
+            XCTAssertFalse(forgotten.provesCrossDeviceReplication)
+            XCTAssertTrue(try AnyNativeCredentialVault(service: replacementService).allMetadata().isEmpty)
+            _ = try await replacement.restoreManagedAccount(accountID: created.account.id,
+                scope: scope, consent: consent, recovery: provider)
+            try await replacement.signOut()
             try await provider.revoke(created.recovery.binding)
+            do {
+                _ = try await replacement.forgetManagedAccount(id: created.account.id,
+                    consent: consent, recovery: provider)
+                XCTFail("A revoked provider cannot authorize retirement of the local cache.")
+            } catch let error as AnyManagedIdentityError { XCTAssertEqual(error, .revoked) }
+            do {
+                try await replacement.removeSavedAccount(id: created.account.id)
+                XCTFail("Generic phrase-backed retirement cannot delete a managed cache.")
+            } catch let error as AnyNativeApplicationError { XCTAssertEqual(error, .managedRecoveryRequired) }
+            do {
+                try await replacement.acknowledgeRecoveryBackup(accountID: created.account.id)
+                XCTFail("Managed recovery cannot silently downgrade to a phrase acknowledgement.")
+            } catch let error as AnyNativeApplicationError { XCTAssertEqual(error, .managedRecoveryRequired) }
             do {
                 _ = try await replacement.restoreManagedAccount(accountID: created.account.id,
                     scope: scope, consent: consent, recovery: provider)
@@ -92,6 +112,14 @@ final class AnyManagedIdentityNativeTests: XCTestCase {
                     scope: scope, consent: consent, recovery: provider)
                 XCTFail("A cached credential retry must not recreate a revoked recovery record.")
             } catch let error as AnyManagedIdentityError { XCTAssertEqual(error, .revoked) }
+            let retained = try AnyNativeCredentialVault(service: replacementService).read(accountID: created.account.id)
+            XCTAssertEqual(retained.managedRecovery, created.recovery.binding)
+            XCTAssertNil(retained.pendingManagedRecovery)
+            XCTAssertFalse(retained.needsRecoveryBackup)
+            do {
+                _ = try await replacement.recoveryPhrase(accountID: created.account.id)
+                XCTFail("Revocation cannot expose managed recovery through the generic phrase API.")
+            } catch let error as AnyNativeApplicationError { XCTAssertEqual(error, .managedRecoveryRequired) }
 
             // Existing non-managed onboarding keeps its explicit backup guard.
             let ordinary = try await replacement.createAccount()
@@ -154,6 +182,16 @@ final class AnyManagedIdentityNativeTests: XCTestCase {
             XCTAssertEqual(saved.pendingManagedRecovery?.scope, scope)
             XCTAssertEqual(saved.pendingManagedRecovery?.providerID, provider.identifier)
             XCTAssertNil(saved.managedRecovery)
+            do {
+                _ = try await first.recoveryPhrase(accountID: saved.id)
+                XCTFail("Interrupted managed enrollment cannot silently fall back to a phrase.")
+            } catch let error as AnyNativeApplicationError { XCTAssertEqual(error, .managedRecoveryRequired) }
+            do {
+                _ = try await first.createManagedAccount(scope: scope, consent: consent, recovery: provider)
+                XCTFail("Repeated create while enrollment is pending cannot allocate a second identity.")
+            } catch let error as AnyNativeApplicationError { XCTAssertEqual(error, .managedRecoveryRequired) }
+            let unchanged = try await first.savedAccounts()
+            XCTAssertEqual(unchanged.map(\.id), [saved.id])
             let active = await first.currentAccount()
             XCTAssertNil(active)
             await first.stop()
