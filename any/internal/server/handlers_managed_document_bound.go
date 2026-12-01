@@ -16,7 +16,7 @@ const managedBoundBase = "/v1/pinkha/bound/spaces/:spaceId/managed-documents"
 
 func managedDocumentBindingRoute(path string) bool {
 	switch path {
-	case managedBoundBase, managedBoundBase + "/:objectId",
+	case managedBoundBase, managedBoundBase + "/query", managedBoundBase + "/:objectId",
 		managedBoundBase + "/:objectId/object", managedBoundBase + "/:objectId/query",
 		managedBoundBase + "/:objectId/editor/:collection/markdown",
 		managedBoundBase + "/:objectId/editor/:collection/blocks",
@@ -29,6 +29,7 @@ func managedDocumentBindingRoute(path string) bool {
 func registerManagedDocumentBoundRoutes(v1 *echo.Group, d *deps) {
 	const base = "/pinkha/bound/spaces/:spaceId/managed-documents"
 	v1.POST(base, d.boundManagedDocumentCreate)
+	v1.POST(base+"/query", d.boundManagedWorkspaceQuery)
 	v1.GET(base+"/:objectId", func(c echo.Context) error { return d.managedBoundRead(c, false, d.pinkhaManagedDocument) })
 	v1.GET(base+"/:objectId/object", func(c echo.Context) error { return d.managedBoundRead(c, true, d.objectGet) })
 	v1.GET(base+"/:objectId/editor/:collection/markdown", func(c echo.Context) error { return d.managedBoundRead(c, true, d.markdownGet) })

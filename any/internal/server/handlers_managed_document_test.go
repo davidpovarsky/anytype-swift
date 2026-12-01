@@ -103,7 +103,7 @@ func managedDocumentHTTPRoundtrip(t *testing.T, bound bool) {
 	managedBase := "/v1/pinkha/bound/spaces/" + sp.Id + "/managed-documents"
 	nativeSpace, err := d.sdk.Spaces().Get(context.Background(), sp.Id)
 	require.NoError(t, err)
-	_, err = space.CreateCurrentWriter(context.Background(), nativeSpace, space.CreateObjectOpts{Type: "page", ManagedPlaintext: true})
+	bootstrap, err := space.CreateCurrentWriter(context.Background(), nativeSpace, space.CreateObjectOpts{Type: "page", ManagedPlaintext: true})
 	require.NoError(t, err, "native managed bootstrap")
 	create := func(managed bool) string {
 		var created api.ObjectsCreateResponse
@@ -118,6 +118,12 @@ func managedDocumentHTTPRoundtrip(t *testing.T, bound bool) {
 		return created.ObjectId
 	}
 	objectID, ordinaryID := create(true), create(false)
+	if bound {
+		require.Equal(t, float64(1), capabilities["managedDocumentWorkspace"])
+		t.Run("managed-only-keyset-discovery", func(t *testing.T) {
+			checkManagedWorkspaceDiscovery(t, call, managedBase+"/query", bootstrap.ObjectID, objectID, ordinaryID)
+		})
+	}
 	checkClass := func(id string, expected bool) {
 		classPath := base + "/pinkha/managed-documents/" + id
 		if bound {
@@ -232,6 +238,7 @@ func managedDocumentHTTPRoundtrip(t *testing.T, bound bool) {
 	call(http.MethodPost, "/v1/auth", map[string]any{"mnemonic": account.Mnemonic}, http.StatusOK)
 	if bound {
 		call(http.MethodGet, markdownPath, nil, http.StatusConflict)
+		call(http.MethodPost, managedBase+"/query", map[string]any{"limit": 100}, http.StatusConflict)
 		previous := binding.RunId
 		require.NoError(t, json.Unmarshal(call(http.MethodGet, "/v1/auth/engine-binding", nil, http.StatusOK), &binding))
 		require.NotEqual(t, previous, binding.RunId)
@@ -241,4 +248,48 @@ func managedDocumentHTTPRoundtrip(t *testing.T, bound bool) {
 	var reopened api.MarkdownDocument
 	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &reopened))
 	require.Equal(t, after, reopened, "native engine reopen preserves document identity and editor version")
+}
+
+func checkManagedWorkspaceDiscovery(t *testing.T, call func(string, string, any, int) []byte,
+	path string, bootstrapID, objectID, ordinaryID string) {
+	t.Helper()
+	for _, body := range []map[string]any{
+		{"limit": 0}, {"limit": 101}, {"limit": 1, "afterId": "../spaces"},
+		{"limit": 1, "afterId": "x/y"}, {"limit": 1, "afterId": "x%2fy"},
+		{"limit": 1, "afterId": "x?y"}, {"limit": 1, "afterId": "x#y"},
+		{"limit": 1, "filter": map[string]any{}},
+	} {
+		call(http.MethodPost, path, body, http.StatusBadRequest)
+	}
+	found := map[string]bool{}
+	after, emptyPages, pages := "", 0, 0
+	for {
+		pages++
+		require.LessOrEqual(t, pages, 16, "the cursor must make bounded forward progress")
+		var page managedWorkspacePage
+		require.NoError(t, json.Unmarshal(call(http.MethodPost, path,
+			map[string]any{"limit": 1, "afterId": after}, http.StatusOK), &page))
+		require.LessOrEqual(t, len(page.Documents), 1)
+		if len(page.Documents) == 0 {
+			emptyPages++
+		}
+		for _, doc := range page.Documents {
+			require.NotEqual(t, ordinaryID, doc.ObjectID, "ordinary root metadata must never appear")
+			require.Greater(t, doc.ObjectID, after)
+			require.False(t, found[doc.ObjectID], "duplicate page row")
+			found[doc.ObjectID] = true
+		}
+		if page.NextAfterID == nil {
+			break
+		}
+		require.Greater(t, *page.NextAfterID, after)
+		after = *page.NextAfterID
+	}
+	require.Equal(t, map[string]bool{bootstrapID: true, objectID: true}, found)
+	require.Positive(t, emptyPages, "the ordinary object is traversed without disclosure")
+	var all managedWorkspacePage
+	require.NoError(t, json.Unmarshal(call(http.MethodPost, path,
+		map[string]any{"limit": 100}, http.StatusOK), &all))
+	require.Len(t, all.Documents, 2)
+	require.Nil(t, all.NextAfterID)
 }

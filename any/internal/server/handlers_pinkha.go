@@ -64,6 +64,7 @@ func (d *deps) pinkhaCapabilities(c echo.Context) error {
 		"currentWriterObjectCreate":          1,
 		"managedPlaintextDocuments":          1,
 		"managedDocumentBoundHTTP":           1,
+		"managedDocumentWorkspace":           1,
 		"nativeBookmarkObjectCreate":         1,
 		"currentWriterBlockCreate":           1,
 		"mobileManagedTokenGateway":          d.pinkhaMobileManagedGatewayVersion(),
