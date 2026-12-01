@@ -32,6 +32,27 @@
     "package-r2-Package.resolved.json": {
       "sha256": "ea6fa76fa07ddc3a40bbeadf6066464cda5a8c8ae70a020f12c2713d413aa008",
       "bytes": 915
+    },
+    "package-r3-input.json": {
+      "sha256": "b2d5e2ce9eac3f9f9ec099cb315dee85e2476c8f2677ffef278c511caf3758e8",
+      "bytes": 1412
+    },
+    "package-r3-result.json": {
+      "sha256": "ddc4b80ac86c0e5a8c1902e35ca868432ff35eaf87bb096c19ca97a343c204a3",
+      "bytes": 1544
+    },
+    "package-r3-swift-test.log": {
+      "sha256": "2b0ee62453cb51fecd4f649ed9b710c0d98a3b53cd265382357c1947a2ccd431",
+      "bytes": 2346
     }
+  },
+  "supplementalDynamicAdmission": {
+    "sourceSHA": "382c46deea46e576176ad10a54bb6c8c61277b14",
+    "tests": 1,
+    "failures": 0,
+    "test": "ManagedMigrationTests.testOriginalDynamicEditorSchemaPreservesClosedParagraphAdmission",
+    "reusesUnchangedPackageR2": 8,
+    "logSHA256": "2b0ee62453cb51fecd4f649ed9b710c0d98a3b53cd265382357c1947a2ccd431",
+    "sourceReason": "Original editor datasetSchema Dynamic:true is preserved through compiledToDatasetDef and datasetDefToAPI; actual object/block graph admission remains closed."
   }
 }
