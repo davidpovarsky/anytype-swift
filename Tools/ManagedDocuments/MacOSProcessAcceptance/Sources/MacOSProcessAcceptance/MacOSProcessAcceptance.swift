@@ -91,6 +91,8 @@ struct MacOSProcessAcceptance {
                     isHex(runner.nativeLibrarySHA256, bytes: 64) &&
                     !runner.toolchain.isEmpty && !runner.swiftVersion.isEmpty,
                     "Exact source, artifact and toolchain provenance is required.")
+        try require(runner.nativeSourceCommit == "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+                    "This driver requires the exact qualified source-v1 native successor.")
         let fm = FileManager.default
         if phase == "create" {
             try require(!fm.fileExists(atPath: root.path), "The first process never reuses a run directory.")
@@ -126,12 +128,14 @@ struct MacOSProcessAcceptance {
             "observedOS": .string(ProcessInfo.processInfo.operatingSystemVersionString),
             "reopenBoundary": .string("separate-operating-system-processes"),
             "originalGoOwnersInThisProcess": .integer(1),
+            "requiredNativeProfile": .string("pinkhaUnifiedManagedSourceV1"),
+            "requiredArtifactSelector": .string("verified-unified-managed-source-v1"),
             "identityProvider": .string(provider.identifier),
             "identitySharingScope": .string("same signed host only; no cross-app or remote-replication claim"),
             "realUserData": .bool(false)
         ]
         do {
-            try require(AnyEmbeddedBuild.linked == .pinkhaUnifiedV1, "Verified original native artifact selection required.")
+            try require(AnyEmbeddedBuild.linked == .pinkhaUnifiedManagedSourceV1, "Verified original native artifact selection required.")
             if phase == "reopen" {
                 var originalDirectory = ObjCBool(false)
                 try require(fm.fileExists(atPath: nativeDirectory.path, isDirectory: &originalDirectory) &&
