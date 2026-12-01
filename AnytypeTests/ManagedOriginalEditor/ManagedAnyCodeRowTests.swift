@@ -62,12 +62,23 @@ final class ManagedAnyCodeRowTests: XCTestCase {
             validateUserInput: { _ = try ManagedAnyCodeTextProjection.capture(literalText: $0) },
             acceptInput: { _, _ in accepted += 1 },
             hasPendingInput: { false }, reportError: { errors.append($0) })
-        let original = "שלום\nlet exact = true"
+        let original = "שלום 😀\nlet exact = true"
         view.update(with: configuration(original, policy: policy))
         let textView = try XCTUnwrap(findTextView(in: view))
         textView.selectedRange = NSRange(location: 2, length: 0)
         view.textViewDidChangeSelection(textView)
         let whole = NSRange(location: 0, length: original.utf16.count)
+        // A numeric UTF-16 range can still split the emoji surrogate pair.
+        // Reject it before NSString can repair malformed text with U+FFFD.
+        let emoji = (original as NSString).range(of: "😀")
+        XCTAssertFalse(view.textView(textView,
+            shouldChangeTextIn: NSRange(location: emoji.location + 1, length: 0),
+            replacementText: "x"))
+        XCTAssertFalse(view.textView(textView,
+            shouldChangeTextIn: NSRange(location: emoji.location, length: 1),
+            replacementText: "x"))
+        XCTAssertEqual(Data(textView.text.utf8), Data(original.utf8))
+        XCTAssertEqual(textView.selectedRange, NSRange(location: 2, length: 0))
         XCTAssertFalse(view.textView(textView, shouldChangeTextIn: whole,
             replacementText: String(repeating: "א", count: 32_769)))
         XCTAssertFalse(view.textView(textView, shouldChangeTextIn: whole,

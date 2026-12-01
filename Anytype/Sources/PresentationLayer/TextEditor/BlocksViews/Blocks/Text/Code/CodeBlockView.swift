@@ -198,7 +198,8 @@ extension CodeBlockView: UITextViewDelegate {
         let current = textView.text ?? ""
         guard !configurationRejected, range.location != NSNotFound,
               range.location <= current.utf16.count,
-              range.length <= current.utf16.count - range.location else { return false }
+              range.length <= current.utf16.count - range.location,
+              Range(range, in: current) != nil else { return false }
         do {
             // A replacement larger than the whole admitted body can be
             // rejected before allocating a second combined copy.

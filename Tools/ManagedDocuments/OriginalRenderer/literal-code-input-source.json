@@ -20,7 +20,7 @@
     {
       "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Code/CodeBlockView.swift",
       "beforeSHA256": "cfe7619392807980e945e4b4502288c7380b9430022ffb036fddb407e330d53f",
-      "sha256": "43d532f25f445fafd8c4ac08aae26a86056cc4f191f57fa79e94c9b4688e70a9"
+      "sha256": "d88953f4f63d00a14a8e14f833c51dcbe0a6593648e41ed0c44a725735b184aa"
     },
     {
       "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Code/CodeBlockViewModel.swift",
@@ -55,7 +55,7 @@
     {
       "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCodeRowTests.swift",
       "beforeSHA256": null,
-      "sha256": "be93f6459b460c0e70e54303e4554ce9fe7fcedb52f2659ab09fcdd560dd5d8a"
+      "sha256": "62ac66605199ad28cd94be54b33e8fc67a4eb88fbe47a16675865102a4ca85e6"
     }
   ],
   "nativeBinaryChanged": false,
@@ -63,5 +63,6 @@
   "tests": [
     "ManagedAnyCodeRowTests/testPreparedCodeRowCapturesLiteralInputAndPreservesPendingTextAndSelection",
     "ManagedAnyCodeRowTests/testCodeInputRejectsBoundsBeforeAssignmentAndKeepsPriorDraftOnInvalidReplacement"
-  ]
+  ],
+  "reviewFollowup": "Reject non-round-trippable UTF-16 ranges before native code-row replacement; fixtures remain NOT_RUN."
 }
