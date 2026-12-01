@@ -43,17 +43,24 @@ private struct ArchivedManagedTextEdit: Codable, Sendable {
         blocks = edit.original.responses.blockQuery; markdown = edit.original.responses.markdown
     }
 
-    func snapshot(generation: UUID) throws -> UnifiedDocumentSnapshot {
+    func documentIdentity(networkID: String) throws -> AnyManagedDocumentIdentity {
+        let decoded = try AnyManagedDocumentIdentity.decode(
+            JSONDecoder().decode(AnyJSON.self, from: identity),
+            expectedObjectID: reference.nativeObjectID, accountID: reference.scope.accountID,
+            networkID: networkID, spaceID: reference.scope.spaceID, workspaceID: reference.scope.workspaceID)
+        guard decoded.logicalID == reference.logicalID else { throw UnifiedDocumentFailure.invalidReference }
+        return decoded
+    }
+
+    func snapshot(generation: UUID, networkID: String) throws -> UnifiedDocumentSnapshot {
         guard schemaVersion == 1, !nativeVersion.isEmpty, !originalRunTimestamp.isEmpty,
               UnifiedDocumentScope.validComponent(blockID), text.utf8.count <= 65_536,
               !text.utf8.contains(0) else { throw UnifiedDocumentFailure.invalidInput("queued text intention") }
         let decoder = JSONDecoder()
-        let identityValue = try decoder.decode(AnyJSON.self, from: identity)
+        _ = try documentIdentity(networkID: networkID)
         let objectValue = try decoder.decode(AnyJSON.self, from: object)
         let markdownValue = try decoder.decode(AnyJSON.self, from: markdown)
-        guard identityValue["logicalId"]?.string == reference.logicalID.uuidString.lowercased(),
-              identityValue["objectId"]?.string == reference.nativeObjectID,
-              objectValue["objectId"]?.string == reference.nativeObjectID,
+        guard objectValue["objectId"]?.string == reference.nativeObjectID,
               let record = objectValue["record"],
               record["id"]?.string == reference.nativeObjectID,
               record["spaceId"]?.string == reference.scope.spaceID,
@@ -78,10 +85,14 @@ private struct ArchivedManagedTextEdit: Codable, Sendable {
 public actor ManagedDocumentsOfflineQueue {
     public let scope: UnifiedDocumentScope
     private let outbox: AnyManagedDocumentOutbox
+    // The original journal supplies native network authority; no second scope,
+    // caller display ID or duplicated persistence field is introduced.
+    private let networkID: String
     private var draining = false
 
     public init(scope: UnifiedDocumentScope, journal: AnyStructuralIntentJournal) throws {
         self.scope = scope
+        self.networkID = journal.networkID
         outbox = try .init(journal: journal, accountID: scope.accountID, spaceID: scope.spaceID)
     }
 
@@ -108,7 +119,7 @@ public actor ManagedDocumentsOfflineQueue {
             throw UnifiedDocumentFailure.readOnlyBlock(edit.blockID)
         }
         let archived = ArchivedManagedTextEdit(edit)
-        _ = try archived.snapshot(generation: edit.original.ownerGeneration)
+        _ = try archived.snapshot(generation: edit.original.ownerGeneration, networkID: networkID)
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
         let entry = try outbox.capture(operationID: edit.operationID,
             objectID: edit.original.reference.nativeObjectID, payload: encoder.encode(archived))
@@ -153,6 +164,14 @@ public actor ManagedDocumentsOfflineQueue {
         for entry in entries {
             let archived = try archive(entry)
             guard archived.reference.scope == scope else { throw UnifiedDocumentFailure.wrongOwner }
+            let requiredNetwork: String?
+            switch try archived.documentIdentity(networkID: networkID).kind {
+            case .creationV2: requiredNetwork = nil // Existing v2 archives/test seams remain compatible.
+            case .sourceV1: requiredNetwork = networkID
+            }
+            // This runs before either a read-only status request or a first
+            // dispatch. A source archive never borrows another network's owner.
+            try Self.requireNativeNetwork(requiredNetwork, backend: adapter.backend)
             switch entry.state {
             case .attempted:
                 if let originalRequest = entry.attemptedNativeRequest,
@@ -177,7 +196,8 @@ public actor ManagedDocumentsOfflineQueue {
             do {
                 try Task.checkCancellation()
                 let current = try await adapter.read(archived.reference)
-                let original = try archived.snapshot(generation: current.ownerGeneration)
+                try Self.requireNativeNetwork(requiredNetwork, backend: adapter.backend)
+                let original = try archived.snapshot(generation: current.ownerGeneration, networkID: networkID)
                 guard current.nativeVersion == archived.nativeVersion,
                       adapter.sameContent(current, original) else {
                     try outbox.recordConflict(entry.operationID, evidence: Data("original native precondition changed".utf8))
@@ -188,6 +208,7 @@ public actor ManagedDocumentsOfflineQueue {
                     text: archived.text, operationID: entry.operationID)
                 let originalOutbox = outbox
                 let result = try await adapter.apply(edit, beforeDispatch: { body in
+                    try Self.requireNativeNetwork(requiredNetwork, backend: adapter.backend)
                     try originalOutbox.beginAttempt(entry.operationID, nativeRequest: body)
                 })
                 // Retain the exact authenticated native receipt even if later
@@ -208,6 +229,13 @@ public actor ManagedDocumentsOfflineQueue {
             }
         }
         return outcomes
+    }
+
+    private static func requireNativeNetwork(_ expected: String?, backend: any ManagedDocumentsBackend) throws {
+        guard let expected else { return }
+        guard let actual = backend.nativeNetworkID, Data(actual.utf8) == Data(expected.utf8) else {
+            throw UnifiedDocumentFailure.wrongOwner
+        }
     }
 
     private func archive(_ entry: AnyManagedDocumentOutboxEntry) throws -> ArchivedManagedTextEdit {
