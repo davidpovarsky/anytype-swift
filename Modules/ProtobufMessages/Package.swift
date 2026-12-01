@@ -2,7 +2,8 @@
 import Foundation
 import PackageDescription
 
-let managedUnifiedRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-v1"
+let managedSourceRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-source-v1"
+let managedUnifiedRuntime = managedSourceRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-v1"
 let combinedRuntime = managedUnifiedRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-v1"
 let authorizedReadCandidate = combinedRuntime || ProcessInfo.processInfo.environment["PINKHA_NATIVE_T2_AUTHORIZED_READ_V1"] == "1"
 // The enabled source directly references the new generated Lib symbol and
@@ -46,7 +47,8 @@ let package = Package(
               + (authorizedReadFixture ? [.define("PINKHA_NATIVE_T2_AUTHORIZED_READ_FIXTURE")] : [])
               + (semanticAnchorPage154 ? [.define("PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1")] : [])
               + (combinedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])
-              + (managedUnifiedRuntime ? [.define("PINKHA_MANAGED_UNIFIED_RUNTIME")] : []),
+              + (managedUnifiedRuntime ? [.define("PINKHA_MANAGED_UNIFIED_RUNTIME")] : [])
+              + (managedSourceRuntime ? [.define("PINKHA_MANAGED_SOURCE_RUNTIME")] : []),
             linkerSettings: [
                 .linkedLibrary("c++"),
                 .linkedLibrary("resolv")
@@ -57,8 +59,9 @@ let package = Package(
             dependencies: ["ProtobufMessages"],
             resources: [.copy("Fixtures/NativePage")]
         ),
-        .binaryTarget(name: "Lib", path: managedUnifiedRuntime
-            ? "../../Dependencies/ManagedMiddleware/Lib.xcframework"
+        .binaryTarget(name: "Lib", path: managedSourceRuntime
+            ? "../../Dependencies/ManagedSourceMiddleware/Lib.xcframework"
+            : managedUnifiedRuntime ? "../../Dependencies/ManagedMiddleware/Lib.xcframework"
             : "../../Dependencies/Middleware/Lib.xcframework")
     ]
 )
