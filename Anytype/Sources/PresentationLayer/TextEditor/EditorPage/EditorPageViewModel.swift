@@ -54,6 +54,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     private var didScrollToInitialBlock = false
     private var publishState: PublishState?
     private var trailingBlockPlaceholder: (session: VirtualTrailingBlockSession, item: EditorItem)?
+    private let permitsBlockCreation: Bool
 
     @Published var bottomPanelHidden: Bool = false
     @Published var bottomPanelHiddenAnimated: Bool = true
@@ -84,6 +85,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
         self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
         self.searchService = serviceDependencies?.searchService ?? Container.shared.searchService()
         self.templatesSubscriptionService = serviceDependencies?.templatesSubscription ?? Container.shared.templatesSubscription()
+        self.permitsBlockCreation = serviceDependencies?.permitsBlockCreation ?? true
         if let serviceDependencies {
             self.networkID = serviceDependencies.networkID
         } else {
@@ -414,6 +416,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     }
     
     func tapOnEmptyPlace(isBelowContent: Bool) {
+        guard permitsBlockCreation else { return }
         guard FeatureFlags.virtualTrailingBlock else {
             actionHandler.createEmptyBlock(parentId: document.objectId)
             return
@@ -447,6 +450,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     }
 
     private func activateTrailingBlockPlaceholder() {
+        guard permitsBlockCreation else { return }
         // The placeholder is born with the block's final id: materialization sends this id
         // in the BlockCreate request, so becoming real never changes the row's identity —
         // the focused cell and its keyboard input session continue untouched.

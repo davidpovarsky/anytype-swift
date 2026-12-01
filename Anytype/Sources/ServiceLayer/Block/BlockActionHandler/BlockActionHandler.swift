@@ -33,6 +33,7 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     
     private let localEvents: any EditorLocalEventPublishing
     private let localTextDrafts: (any EditorLocalTextDraftReceiving)?
+    private let permitsEmptyBlockIdentityFork: Bool
 
     init(
         document: some BaseDocumentProtocol,
@@ -49,6 +50,7 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
         self.objectTypeProvider = serviceDependencies?.objectTypeProvider ?? Container.shared.objectTypeProvider()
         self.localEvents = serviceDependencies?.localEvents ?? OriginalEditorLocalEventPublisher()
         self.localTextDrafts = serviceDependencies?.localTextDrafts
+        self.permitsEmptyBlockIdentityFork = serviceDependencies?.permitsEmptyBlockIdentityFork ?? true
         self.document = document
         self.markupChanger = markupChanger
         self.service = service
@@ -235,6 +237,7 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     // align) is carried over. `fields` is set on the model but BlockInformationConverter
     // currently drops it from the wire request.
     func makeEmptyBlockReplacement(info: BlockInformation, middlewareString: MiddlewareString) -> BlockInformation? {
+        guard permitsEmptyBlockIdentityFork else { return nil }
         guard var content = info.textContent else {
             anytypeAssertionFailure("Replace of a non-text block")
             return nil

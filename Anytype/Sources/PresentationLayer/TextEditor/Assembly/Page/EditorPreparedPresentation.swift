@@ -8,6 +8,7 @@ import UIKit
 @MainActor
 struct EditorPreparedPresentation {
     let settingsMenu: AnyView
+    let onUnsupportedAction: (String) -> Void
     let onBack: () -> Void
     let onBackToRoot: () -> Void
     let onTitle: () -> Void

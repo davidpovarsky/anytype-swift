@@ -1,4 +1,5 @@
 import Services
+import DeepLinks
 
 /// Complete explicit service set for the CURRENT original EditorPage renderer.
 /// The regular Heart assembly keeps its existing Container providers. An
@@ -41,4 +42,18 @@ struct EditorPageServiceDependencies {
     let presentation: EditorPreparedPresentation
     let localEvents: any EditorLocalEventPublishing
     let localTextDrafts: (any EditorLocalTextDraftReceiving)?
+    let blockPublicationLifetime: EditorDocumentWriteLifetime
+    let permitsEmptyBlockIdentityFork: Bool
+    let permitsBlockCreation: Bool
+    let textRowObjectLinks: EditorTextRowObjectLinkServices?
+}
+
+/// Qualified original object-link routing is separate from ordinary web links.
+/// A managed projection supplies nil until those native identities and routes
+/// have their own accepted adapter.
+@MainActor
+struct EditorTextRowObjectLinkServices {
+    let helper: any LinkToSearchHelperProtocol
+    let deepLinkParser: any DeepLinkParserProtocol
+    let universalLinkParser: any UniversalLinkParserProtocol
 }

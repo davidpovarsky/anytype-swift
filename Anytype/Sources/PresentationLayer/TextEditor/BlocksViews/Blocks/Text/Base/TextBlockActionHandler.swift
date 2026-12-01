@@ -67,17 +67,13 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     // this re-syncs its text view before the next keystroke can read stale text back.
     private let reconfigureLiveBlock: @MainActor (String) -> Void
 
-    @Injected(\.linkToSearchHelper)
-    private var linkToSearchHelper: any LinkToSearchHelperProtocol
-
-    @Injected(\.deepLinkParser)
-    private var deepLinkParser: any DeepLinkParserProtocol
-
-    @Injected(\.universalLinkParser)
-    private var universalLinkParser: any UniversalLinkParserProtocol
-
-    @Injected(\.searchService)
-    private var searchService: any SearchServiceProtocol
+    private let linkToSearchHelper: (any LinkToSearchHelperProtocol)?
+    private let deepLinkParser: (any DeepLinkParserProtocol)?
+    private let universalLinkParser: (any UniversalLinkParserProtocol)?
+    private let searchService: any SearchServiceProtocol
+    private let localTextDrafts: (any EditorLocalTextDraftReceiving)?
+    private let permitsEmptyBlockIdentityFork: Bool
+    private let onUnsupportedAction: ((String) -> Void)?
     
     weak var viewModel: TextBlockViewModel?
     
@@ -127,8 +123,24 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         // the row — the delete+insert keyboard dip this wiring exists to prevent.
         rebindForkedBlock: @MainActor @escaping (_ oldInfo: BlockInformation, _ replacement: BlockInformation) -> Bool,
         rollbackForkedBlockRebind: @MainActor @escaping (_ replacementId: String, _ oldId: String) -> Void,
-        reconfigureLiveBlock: @MainActor @escaping (String) -> Void = { _ in }
+        reconfigureLiveBlock: @MainActor @escaping (String) -> Void = { _ in },
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        if let serviceDependencies {
+            linkToSearchHelper = serviceDependencies.textRowObjectLinks?.helper
+            deepLinkParser = serviceDependencies.textRowObjectLinks?.deepLinkParser
+            universalLinkParser = serviceDependencies.textRowObjectLinks?.universalLinkParser
+            searchService = serviceDependencies.searchService
+            onUnsupportedAction = serviceDependencies.presentation.onUnsupportedAction
+        } else {
+            linkToSearchHelper = Container.shared.linkToSearchHelper()
+            deepLinkParser = Container.shared.deepLinkParser()
+            universalLinkParser = Container.shared.universalLinkParser()
+            searchService = Container.shared.searchService()
+            onUnsupportedAction = nil
+        }
+        localTextDrafts = serviceDependencies?.localTextDrafts
+        permitsEmptyBlockIdentityFork = serviceDependencies?.permitsEmptyBlockIdentityFork ?? true
         self.document = document
         self.info = info
         self.focusSubject = focusSubject
@@ -211,7 +223,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     // MARK: - Empty block identity fork
 
     private func canForkEmptyBlockOnFill(_ newText: NSAttributedString) -> Bool {
-        guard FeatureFlags.forkEmptyBlockOnFill else { return false }
+        guard permitsEmptyBlockIdentityFork, FeatureFlags.forkEmptyBlockOnFill else { return false }
         // The virtual trailing block creates its real block with content directly.
         guard virtualBlockSession == nil else { return false }
         guard newText.length > 0 else { return false }
@@ -729,6 +741,28 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         enqueueTextChange(textView: textView, allowDeferral: true)
     }
 
+    /// Capture the real native base before either of the original serial queues
+    /// can suspend. Legacy Heart rows retain their existing identity-fork flow.
+    /// A failed admission remains a dirty queued error; it never dispatches.
+    private func captureTextDraft(_ text: SafeNSAttributedString) -> Result<String?, any Error> {
+        guard let localTextDrafts else { return .success(nil) }
+        return Result {
+            let blockID = info.id
+            try localTextDrafts.textWillEnqueue(contextId: document.objectId,
+                blockId: blockID,
+                text: AttributedTextConverter.asMiddleware(attributedText: text.value))
+            return blockID
+        }
+    }
+
+    private func validateCapturedTextDraft(_ capture: Result<String?, any Error>) throws {
+        if let blockID = try capture.get() {
+            guard info.id.utf8.elementsEqual(blockID.utf8) else {
+                throw EditorDocumentWriteError.rejected(.documentChanged)
+            }
+        }
+    }
+
     /// Capture UIKit's accepted edit synchronously. Re-reading a reused text view
     /// after suspension can read another row; dispatching one Task per key can
     /// also resume old snapshots out of order after the same native fork.
@@ -736,8 +770,11 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         let text = textView.attributedText.sendable()
         let caret = textView.selectedRange
         let hasMarkedText = textView.markedTextRange != nil
+        let draft = captureTextDraft(text)
         textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
+            try validateCapturedTextDraft(draft)
+            if localTextDrafts != nil, allowDeferral, hasMarkedText { return false }
             let generation = forkGeneration
             if isVirtualUnmaterialized {
                 // Search sessions may open just after the delegate returns.
@@ -811,6 +848,9 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func objectDetails(forObjectId objectId: String) async throws -> ObjectDetails {
+        guard linkToSearchHelper != nil, deepLinkParser != nil, universalLinkParser != nil else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         if let cached = document.detailsStorage.get(id: objectId) {
             return cached
         }
@@ -822,6 +862,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func parsedLocalObjectId(from url: URL) -> String? {
+        guard let deepLinkParser, let universalLinkParser else { return nil }
         // Web link form (https://object.any.coop/...) is what desktop and iOS share/copy generate,
         // so it covers nearly every real paste. Fall back to anytype:// deep link form only if the
         // web parser didn't recognize the URL at all (rare edge case — internal scheme rarely ends
@@ -852,6 +893,10 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     @MainActor
     func showLinkToSearch(range: NSRange, text: NSAttributedString) {
         guard !isVirtualUnmaterialized else { return }
+        guard let linkToSearchHelper else {
+            onUnsupportedAction?("objectLinks")
+            return
+        }
         linkToSearchHelper.showLinkToSearch(
             range: range,
             text: text,
@@ -889,8 +934,10 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     /// Accept an explicit replacement before notifying synchronous subscribers.
     /// Link callbacks use this same entry point before their first Task suspension.
     private func enqueueNewText(attributedString: SafeNSAttributedString) -> Task<Void, any Error> {
+        let draft = captureTextDraft(attributedString)
         let task = textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
+            try validateCapturedTextDraft(draft)
             if try await carryOrSync(attributedString.value, focusAt: endOfTextFocus(attributedString.value)) { return true }
             try await actionHandler.changeText(attributedString, blockId: info.id)
             return true
@@ -907,8 +954,10 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func changeText(attributedString: SafeNSAttributedString) {
+        let draft = captureTextDraft(attributedString)
         textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
+            try validateCapturedTextDraft(draft)
             if try await carryOrSync(attributedString.value, focusAt: nil) { return true }
             try await actionHandler.changeText(attributedString, blockId: info.id)
             return true

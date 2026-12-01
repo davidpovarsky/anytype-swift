@@ -37,6 +37,7 @@ final class BlockViewModelBuilder {
     private let objectTypeProvider: any ObjectTypeProviderProtocol
     private let pasteboardService: any PasteboardBlockDocumentServiceProtocol
     private let blockService: any BlockServiceProtocol
+    private let serviceDependencies: EditorPageServiceDependencies?
     
     init(
         document: some BaseDocumentProtocol,
@@ -61,6 +62,7 @@ final class BlockViewModelBuilder {
         output: (any EditorPageModuleOutput)?,
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.serviceDependencies = serviceDependencies
         self.tableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
         self.detailsService = serviceDependencies?.detailsService ?? Container.shared.detailsService()
         self.audioSessionService = serviceDependencies?.audioSessionService ?? Container.shared.audioSessionService()
@@ -175,8 +177,10 @@ final class BlockViewModelBuilder {
     }
 
     func buildVirtualTrailingItem(blockId: String, session: some VirtualTrailingBlockSessionProtocol) -> EditorItem? {
+        guard serviceDependencies?.permitsBlockCreation ?? true else { return nil }
         guard let info = infoContainer.get(id: blockId) else { return nil }
-        let blockInformationProvider = BlockModelInfomationProvider(document: document, info: info)
+        let blockInformationProvider = BlockModelInfomationProvider(document: document, info: info,
+            publicationLifetime: serviceDependencies?.blockPublicationLifetime)
         let viewModel = makeTextBlockViewModel(
             info: info,
             blockInformationProvider: blockInformationProvider,
@@ -261,7 +265,8 @@ final class BlockViewModelBuilder {
             reconfigureLiveBlock: { [weak modelsHolder, weak blockCollectionController] blockId in
                 guard let model = modelsHolder?.blocksMapping[blockId] else { return }
                 blockCollectionController?.reconfigure(items: [.block(model)])
-            }
+            },
+            serviceDependencies: serviceDependencies
         )
         let viewModel = TextBlockViewModel(
             document: document,
@@ -299,7 +304,8 @@ final class BlockViewModelBuilder {
         
         let documentId = document.objectId
         let spaceId = document.spaceId
-        let blockInformationProvider = BlockModelInfomationProvider(document: document, info: info)
+        let blockInformationProvider = BlockModelInfomationProvider(document: document, info: info,
+            publicationLifetime: serviceDependencies?.blockPublicationLifetime)
         
         switch info.content {
         case let .text(content):
@@ -450,7 +456,8 @@ final class BlockViewModelBuilder {
             return DataViewBlockViewModel(
                 blockInformationProvider: BlockModelInfomationProvider(
                     document: document,
-                    info: info
+                    info: info,
+                    publicationLifetime: serviceDependencies?.blockPublicationLifetime
                 ),
                 document: document,
                 reloadable: blockCollectionController,

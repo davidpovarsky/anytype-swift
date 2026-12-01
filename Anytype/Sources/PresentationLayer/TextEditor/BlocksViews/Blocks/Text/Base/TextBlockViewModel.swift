@@ -8,18 +8,40 @@ final class BlockModelInfomationProvider: @unchecked Sendable {
     
     private let document: any BaseDocumentProtocol
     private var subscription: AnyCancellable?
+    private let publicationLifetime: EditorDocumentWriteLifetime?
     
     init(
         document: some BaseDocumentProtocol,
-        info: BlockInformation
+        info: BlockInformation,
+        publicationLifetime: EditorDocumentWriteLifetime? = nil
     ) {
         self.document = document
         self.info = info
+        self.publicationLifetime = publicationLifetime
         
         setupPublisher()
     }
     
     private func setupPublisher() {
+        // An Any projection has its own original document lifetime. It must not
+        // consult a thread-local Heart semantic publication fence.
+        if let publicationLifetime {
+            guard let token = publicationLifetime.token() else {
+                subscription = nil
+                return
+            }
+            let blockID = info.id
+            subscription = document.subscribeForBlockInfo(blockId: blockID)
+                .sinkOnMain { [weak self] updated in
+                    guard let self,
+                          publicationLifetime.isCurrent(token),
+                          self.document.isOpened,
+                          self.info.id.utf8.elementsEqual(blockID.utf8),
+                          updated.id.utf8.elementsEqual(blockID.utf8) else { return }
+                    self.info = updated
+                }
+            return
+        }
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
         let blockID = info.id
         subscription = document.subscribeForBlockInfo(blockId: blockID)

@@ -532,6 +532,9 @@ extension EditorPageController: EditorPageViewInput {
     }
 
     private func bindSemanticAnchorInput(_ textView: TextViewWithPlaceholder) {
+        // This coordinator captures a Heart native read authority. A prepared
+        // Any mount must not instantiate or bind it; existing markup stays raw.
+        guard preparedPresentation == nil else { return }
         if pinkhaSemanticSelection == nil {
             pinkhaSemanticSelection = PinkhaSemanticAnchorSelectionCoordinator(editor: self)
         }
