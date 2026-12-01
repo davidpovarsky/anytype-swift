@@ -1,6 +1,10 @@
 # Native source binding — contract preview 2
 
-Status: source written, not yet Swift-compiled or enabled for consumers. The provider is
+Status: typed Swift source and new owner/route/queue cases are qualified. Native
+source-v1 peers, authenticated HTTP and assets are qualified on the original
+Google runtime. The new Apple source-v1 artifact/runtime gate and consuming
+applications remain pending; the earlier d527 Apple artifact has no source-v1
+capabilities. The provider is
 `pinkha-managed-source-document-v1`; serialized caller operations use
 `pinkha-managed-source-operation/v1`. Existing UnifiedDocumentsSDK 0.1.2 acceptance
 remains scoped to its published code and receipts.
@@ -88,13 +92,35 @@ extension; global creation-v2 asset capability is not an Apple Notes batch ACK.
 
 ## Evidence and remaining gates
 
-Native source peer R2: PASS at b0a31e1d7fe4f6fd9b40e770aaf96e97e48a9261.
-Authenticated original mobile HTTP/common admission R2: PASS at
-a21ad090193aa32c6ecfab18adc533a721575073 with `-tags=mobile`.
-Raw failures and exact source/log hashes are retained in the shared Google evidence.
+The exact candidate packet is
+[SourceV1Candidate](../../Tools/ManagedDocuments/UnifiedSourceBinding/SourceV1Candidate/README.md).
+Its manifest keeps source commits, raw logs, result hashes and the boundary of
+each execution cohort. The earlier preview is preserved beside it.
 
-Pending: Swift original-Go wire vectors and owner/route checks; source-aware
-durable queue restoration; source asset prospective history-budget/peer gate;
-coherent original-renderer mount; immutable Apple native source build and real
-SDK runtime round trip; PRO-01/PRO-03 consumer integration and three-app acceptance.
-No release merge or real-user migration is authorized by this preview.
+| Gate | Result and exact scope |
+| --- | --- |
+| Deterministic source peers | PASS: two original databases, offline identical/divergent identity, signed historical recovery, original CAS and local adoption. |
+| Authenticated source HTTP/common admission | PASS: original embedded mobile gateway, source identity in common read/list/text/history routes, no auth policy changes. |
+| Native assets and HTTP assets | PASS: original 4MiB attach/read, replay, no duplicate, explicit consent, foreign-account rejection and prospective capacity refusal. |
+| Oversized offline asset union | PASS: original P2P reconnect and cold receiver reopen, complete verified identity/asset reads, full-proof writes fail closed. |
+| Swift original-Go wire/route/owner/queue | PASS: eight new cases on the original source with the actual manifest-resolved lock. |
+| Exact opaque workspace identity | PASS: one new external-import case; UTF-8 identity bytes are not normalized. |
+| Awaited observation ownership | PASS: one new drain/cancellation case and its sole affected prior watch case; no unrelated replay. |
+
+The shared SDK observer now offers an awaited operation whose reads and change
+callbacks stay within the borrowed owner lifetime. The existing stream interface
+remains available. Renderer lifetime owners must cancel and drain observation
+before releasing the borrowed session.
+
+The native candidate advertises managedSourceBinding, managedSourceIdentityAdmission,
+managedSourceAssets and managedSourceOverflowReads at version 1. Discovery is on
+the actual bound native session, never inferred from a Swift package version.
+Overflow support means complete bounded signed streaming identity/asset proof
+after a typed history-capacity refusal; it supplies no current editing projection
+or synthetic ACK and does not permit writes beyond the full-proof budget.
+
+Remaining: coherent current-original-renderer compile/mount and rich operation
+providers; immutable Apple source-v1 native build and real SDK runtime round trip;
+original consumer journal integration; signed account sharing and physical device
+gates; PRO-01/PRO-03 consumer integration and three-application acceptance.
+The source preview performs no release merge or real-user migration.

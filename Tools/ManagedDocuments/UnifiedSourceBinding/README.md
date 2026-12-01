@@ -71,3 +71,9 @@ preserved; they cannot be flattened or silently omitted.
 
 Full three-application acceptance and distribution remain owned by PRO-03.
 No release merge or real-user migration is performed by this packet.
+
+## Successor source-v1 candidate
+
+See [SourceV1Candidate](SourceV1Candidate/README.md) for the subsequent frozen
+native source, additive capability fields and new source/asset/Swift evidence.
+This earlier preview and its original hashes remain unchanged in this directory.
