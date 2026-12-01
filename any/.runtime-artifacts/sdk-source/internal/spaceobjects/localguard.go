@@ -25,6 +25,9 @@ type lockedReadView struct {
 }
 
 func (v lockedReadView) Lookup(objectId, dataset, id string) (*anyenc.Value, error) {
+	if dataset == commitguard.ManagedAssetDataset {
+		return nil, crdt.ErrNativeReadRequired
+	}
 	o := v.objects[objectId]
 	if o == nil {
 		return nil, errors.New("native guard: undeclared object dependency")
@@ -47,6 +50,9 @@ func (v lockedReadView) PreparedHeads() map[string][]string {
 }
 
 func (v lockedReadView) Query(objectId, dataset string, filter any, limit int) ([]*anyenc.Value, error) {
+	if dataset == commitguard.ManagedAssetDataset {
+		return nil, crdt.ErrNativeReadRequired
+	}
 	o := v.objects[objectId]
 	if o == nil {
 		return nil, errors.New("native guard: undeclared object dependency")
@@ -321,6 +327,9 @@ func (v snapshotReadView) ReadStamp() crdt.NativeReadStamp { return v.stamp }
 // Generic queries, subscriptions and history cannot preserve current authority
 // after returning an unrestricted collection, iterator or historical view.
 func (s *Store) RequiresNativeDatasetRead(dataset string) bool {
+	if dataset == commitguard.ManagedAssetDataset {
+		return true
+	}
 	if s == nil {
 		return false
 	}

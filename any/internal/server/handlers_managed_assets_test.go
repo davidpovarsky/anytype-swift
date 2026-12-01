@@ -2,12 +2,16 @@ package server
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
+	"image"
 	"image/png"
 	"io"
+	"math/rand"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -50,7 +54,7 @@ func TestManagedAssetAuthenticatedHTTP(t *testing.T) {
 		resp, err := client.Do(req)
 		require.NoError(t, err)
 		defer resp.Body.Close()
-		data, err := io.ReadAll(io.LimitReader(resp.Body, 128<<10))
+		data, err := io.ReadAll(io.LimitReader(resp.Body, space.ManagedAssetMaximumBytes+(64<<10)))
 		require.NoError(t, err)
 		var failure api.ErrorEnvelope
 		if resp.StatusCode != want {
@@ -183,6 +187,10 @@ func TestManagedAssetAuthenticatedHTTP(t *testing.T) {
 	require.Equal(t, input.Mime, response.Get("Content-Type"))
 	require.Equal(t, input.SHA256, response.Get(managedAssetDigestHeader))
 	require.Equal(t, "no-store", response.Get("Cache-Control"))
+	ctx := context.Background()
+	sdkSpace, err := d.sdk.Spaces().Get(ctx, spaceID)
+	require.NoError(t, err)
+	checkManagedAssetAlternateReads(t, ctx, sdkSpace, root, ref.FileID)
 	request("GET", managedBase+"/"+otherRoot+"/assets/"+ref.FileID+"/content", nil, 404)
 	request("GET", assets+"?limit=1&limit=2", nil, 400)
 	request("GET", content+"?variant=other", nil, 400)
@@ -203,7 +211,10 @@ func TestManagedAssetAuthenticatedHTTP(t *testing.T) {
 
 	next := input
 	next.MutationID, next.IfVersion, next.ReconcileOnly = uuid.NewString(), version(), false
-	edge := bytes.Repeat([]byte{'A'}, space.ManagedAssetMaximumBytes)
+	rng := rand.New(rand.NewSource(459))
+	edge := make([]byte, space.ManagedAssetMaximumBytes)
+	_, err = rng.Read(edge)
+	require.NoError(t, err)
 	edgeSize, edgeDigest := int64(len(edge)), sha256.Sum256(edge)
 	next.Name, next.Mime, next.Size, next.SHA256 = "edge.bin", "application/octet-stream", &edgeSize, hex.EncodeToString(edgeDigest[:])
 	var edgeRef space.ManagedAssetReference
@@ -225,6 +236,40 @@ func TestManagedAssetAuthenticatedHTTP(t *testing.T) {
 	require.Nil(t, page.NextAfterID)
 	require.Greater(t, page.Assets[0].FileID, first)
 
+	// Decode a representative uncompressed PNG before sending it. The PDF
+	// has a real xref and a grayscale image stream instead of padded text.
+	imageData := image.NewNRGBA(image.Rect(0, 0, 768, 512))
+	_, err = rng.Read(imageData.Pix)
+	require.NoError(t, err)
+	var imageBody bytes.Buffer
+	require.NoError(t, (&png.Encoder{CompressionLevel: png.NoCompression}).Encode(&imageBody, imageData))
+	_, err = png.Decode(bytes.NewReader(imageBody.Bytes()))
+	require.NoError(t, err)
+	pdfBody := managedAssetSyntheticPDF(edge[:1_200_000])
+	for _, large := range []struct {
+		name, mime string
+		body       []byte
+	}{
+		{"תמונה גדולה.png", "image/png", imageBody.Bytes()},
+		{"מסמך גדול.pdf", "application/pdf", pdfBody},
+	} {
+		require.Greater(t, len(large.body), 1<<20)
+		size, digest := int64(len(large.body)), sha256.Sum256(large.body)
+		metadata := managedAssetMetadata{MutationID: uuid.NewString(), Name: large.name, Mime: large.mime,
+			Size: &size, SHA256: hex.EncodeToString(digest[:]), IfVersion: version(),
+			IfStartedAt: input.IfStartedAt, Consent: true}
+		var asset space.ManagedAssetReference
+		encoded, _ := call("POST", assets, large.body, header(metadata), binding, 200)
+		require.NoError(t, json.Unmarshal(encoded, &asset))
+		require.Equal(t, metadata.Name, asset.Name)
+		require.Equal(t, metadata.SHA256, asset.SHA256)
+		actual, headers := call("GET", assets+"/"+asset.FileID+"/content", nil, "", binding, 200)
+		require.Equal(t, metadata.Mime, headers.Get("Content-Type"))
+		require.Equal(t, large.body, actual)
+		t.Logf("verified %s native HTTP asset: %d bytes SHA256=%s", large.mime, len(actual), asset.SHA256)
+	}
+	t.Logf("verified binary native HTTP asset at exact cap: %d bytes SHA256=%s", len(edgeActual), edgeRef.SHA256)
+
 	oldBinding := binding
 	request("DELETE", "/v1/auth", nil, 204)
 	binding = api.EngineBindingResponse{}
@@ -237,4 +282,80 @@ func TestManagedAssetAuthenticatedHTTP(t *testing.T) {
 	input.IfStartedAt = d.startedAt.Format(time.RFC3339Nano)
 	duplicate, _ = call("POST", assets, data, header(input), binding, 200)
 	require.JSONEq(t, string(payload), string(duplicate))
+}
+
+// Minimal deterministic PDF with a 1200 by 1000 grayscale image.
+func managedAssetSyntheticPDF(gray []byte) []byte {
+	var buffer bytes.Buffer
+	buffer.WriteString("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n")
+	offsets := make([]int, 0, 5)
+	object := func(dict string, stream []byte) {
+		offsets = append(offsets, buffer.Len())
+		fmt.Fprintf(&buffer, "%d 0 obj\n%s", len(offsets), dict)
+		if stream != nil {
+			buffer.WriteString("\nstream\n")
+			buffer.Write(stream)
+			buffer.WriteString("\nendstream")
+		}
+		buffer.WriteString("\nendobj\n")
+	}
+	object("<< /Type /Catalog /Pages 2 0 R >>", nil)
+	object("<< /Type /Pages /Kids [3 0 R] /Count 1 >>", nil)
+	object("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 500] /Resources << /XObject << /Image 4 0 R >> >> /Contents 5 0 R >>", nil)
+	object(fmt.Sprintf("<< /Type /XObject /Subtype /Image /Width 1200 /Height 1000 /ColorSpace /DeviceGray /BitsPerComponent 8 /Length %d >>", len(gray)), gray)
+	command := []byte("q 600 0 0 500 0 0 cm /Image Do Q")
+	object(fmt.Sprintf("<< /Length %d >>", len(command)), command)
+	xref := buffer.Len()
+	buffer.WriteString("xref\n0 6\n0000000000 65535 f \n")
+	for _, offset := range offsets {
+		fmt.Fprintf(&buffer, "%010d 00000 n \n", offset)
+	}
+	fmt.Fprintf(&buffer, "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", xref)
+	return buffer.Bytes()
+}
+
+func checkManagedAssetAlternateReads(t *testing.T, ctx context.Context, sdkSpace space.Space, root, assetID string) {
+	t.Helper()
+	const dataset = "managed_document_assets"
+	const nativeOnly = "requires its current-authority snapshot API"
+	for _, query := range []space.Query{sdkSpace.Query(root, dataset), sdkSpace.QueryDataset(dataset)} {
+		value, err := query.All(ctx)
+		require.ErrorContains(t, err, nativeOnly)
+		require.Nil(t, value)
+		summary, err := query.Snapshot(ctx, space.QueryOpts{})
+		require.ErrorContains(t, err, nativeOnly)
+		require.Nil(t, summary)
+		subscription, err := query.Subscribe(ctx, space.QueryOpts{})
+		require.ErrorContains(t, err, nativeOnly)
+		require.Nil(t, subscription)
+	}
+	for _, agg := range []space.Agg{sdkSpace.Aggregate(root, dataset, nil), sdkSpace.AggregateDataset(dataset, nil)} {
+		records, err := agg.All(ctx)
+		require.ErrorContains(t, err, nativeOnly)
+		require.Nil(t, records)
+	}
+	debug, err := sdkSpace.Debug().Object(ctx, root)
+	require.NoError(t, err)
+	require.Len(t, debug.Heads, 1)
+	version := debug.Heads[0]
+	raw, err := sdkSpace.History().RecordAt(ctx, root, dataset, assetID, version)
+	require.ErrorContains(t, err, nativeOnly)
+	require.Nil(t, raw)
+	_, err = sdkSpace.History().ListChanges(ctx, root, space.HistoryFilter{Dataset: dataset}, 10, "")
+	require.ErrorContains(t, err, nativeOnly)
+	_, err = sdkSpace.History().Diff(ctx, root, "", version, space.DiffFilter{Dataset: dataset})
+	require.ErrorContains(t, err, nativeOnly)
+	view, err := sdkSpace.History().ViewAt(ctx, root, version)
+	require.NoError(t, err)
+	defer view.Close()
+	require.NotContains(t, view.Datasets(), dataset)
+	require.Contains(t, view.Datasets(), "editor_blocks")
+	row, err := view.Record(ctx, dataset, assetID)
+	require.NoError(t, err)
+	require.Nil(t, row)
+	diff, err := sdkSpace.History().Diff(ctx, root, "", version, space.DiffFilter{})
+	require.NoError(t, err)
+	for _, item := range diff.Datasets {
+		require.NotEqual(t, dataset, item.Dataset)
+	}
 }

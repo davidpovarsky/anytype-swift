@@ -3332,7 +3332,15 @@ func (s *Store) buildRegs() ([]crdt.HandlerReg, []string, error) {
 // Fresh per call: handlers like properties.New hold registry pointers
 // and must not be shared with live controllers' mutable state.
 func (s *Store) HistoryReplayRegs() ([]crdt.HandlerReg, []string, error) {
-	return s.buildRegs()
+	regs, shared, err := s.buildRegs()
+	// Historical views and unfiltered diffs cannot expose raw asset records.
+	for i, reg := range regs {
+		if reg.Name == commitguard.ManagedAssetDataset {
+			regs = append(regs[:i], regs[i+1:]...)
+			break
+		}
+	}
+	return regs, shared, err
 }
 
 // ErrHistoryUnavailable — this store has no history index

@@ -18,9 +18,12 @@ import (
 )
 
 const (
-	managedAssetField       = "asset"
-	managedAssetVersion     = "managed-asset-v1"
-	managedAssetRecordLimit = 100 << 10
+	managedAssetField        = "asset"
+	managedAssetContentField = "content"
+	managedAssetVersionV1    = "managed-asset-v1"
+	managedAssetVersion      = "managed-asset-v2"
+	managedAssetLegacyLimit  = 64 << 10
+	managedAssetRecordLimit  = 100 << 10
 )
 
 type managedAssetMutationKey struct{}
@@ -33,7 +36,7 @@ type managedAssetRecord struct {
 	AccountID     string
 	SpaceID       string
 	EditorVersion string
-	Data          []byte
+	Data          []byte `json:"Data,omitempty"`
 }
 
 func managedAssetID(account, spaceID, root, mutation string) string {
@@ -42,10 +45,16 @@ func managedAssetID(account, spaceID, root, mutation string) string {
 	return hex.EncodeToString(digest[:])
 }
 
-func parseManagedAsset(data []byte, id, spaceID, root, author string) (managedAssetRecord, error) {
+// The v1 form encoded up to 64 KiB inside its metadata. The v2 form
+// carries native binary alongside metadata in the same signed record.
+func parseManagedAsset(metadata []byte, content *anyenc.Value, id, spaceID, root, author string, verify bool) (managedAssetRecord, error) {
 	var record managedAssetRecord
-	if len(data) == 0 || len(data) > managedAssetRecordLimit ||
-		json.Unmarshal(data, &record) != nil || !space.ValidManagedAssetID(id) ||
+	limit := 4 << 10
+	if content == nil {
+		limit = managedAssetRecordLimit
+	}
+	if len(metadata) == 0 || len(metadata) > limit ||
+		json.Unmarshal(metadata, &record) != nil || !space.ValidManagedAssetID(id) ||
 		record.Ref.FileID != id || record.Ref.ObjectID != root ||
 		record.SpaceID != spaceID || record.AccountID == "" ||
 		(author != "" && record.AccountID != author) ||
@@ -54,7 +63,16 @@ func parseManagedAsset(data []byte, id, spaceID, root, author string) (managedAs
 	}
 	upload := space.ManagedAssetUpload{MutationID: record.MutationID, Name: record.Ref.Name,
 		Mime: record.Ref.Mime, Size: record.Ref.Size, SHA256: record.Ref.SHA256, IfVersion: record.EditorVersion, Consent: true}
-	if upload.Validate() != nil || upload.ValidateContent(record.Data) != nil {
+	if content != nil {
+		if content.Type() != anyenc.TypeBinary || len(record.Data) != 0 {
+			return managedAssetRecord{}, space.ErrManagedAssetInvalid
+		}
+		record.Data = content.GetBytes()
+	} else if upload.Size > managedAssetLegacyLimit {
+		return managedAssetRecord{}, space.ErrManagedAssetInvalid
+	}
+	if upload.Validate() != nil || int64(len(record.Data)) != upload.Size ||
+		((verify || content == nil) && upload.ValidateContent(record.Data) != nil) {
 		return managedAssetRecord{}, space.ErrManagedAssetInvalid
 	}
 	return record, nil
@@ -68,15 +86,34 @@ func ManagedAssetRegistration() crdt.HandlerReg {
 }
 
 func (managedAssetHandler) BeforeCreate(ctx *crdt.ChangeCtx, record *crdt.RecordChange, _ *crdt.Sink) error {
-	if ctx.Change == nil || ctx.Change.Creator == "" || ctx.Change.DataVersion != managedAssetVersion ||
-		len(ctx.Change.Records) != 1 || !record.Upsert || len(record.Ops) != 1 {
+	change := ctx.Change
+	if change == nil || change.Creator == "" ||
+		len(change.Records) != 1 || !record.Upsert || len(record.Ops) != 1 {
 		return crdt.ErrValidation
 	}
 	op := record.Ops[0]
-	if op.Type != crdt.OpSet || len(op.Path) != 1 || op.Path[0] != managedAssetField || op.Payload == nil {
+	if op.Type != crdt.OpSet || op.Payload == nil {
 		return crdt.ErrValidation
 	}
-	_, err := parseManagedAsset(op.Payload.GetStringBytes(), record.Id, ctx.Change.SpaceId, ctx.Change.ObjectId, ctx.Change.Creator)
+	var metadata []byte
+	var content *anyenc.Value
+	switch change.DataVersion {
+	case managedAssetVersionV1:
+		if len(op.Path) != 1 || op.Path[0] != managedAssetField {
+			return crdt.ErrValidation
+		}
+		metadata = op.Payload.GetStringBytes()
+	case managedAssetVersion:
+		fields := op.Payload.GetObject()
+		if len(op.Path) != 0 || fields == nil || fields.Len() != 2 ||
+			op.Payload.Get(managedAssetContentField) == nil {
+			return crdt.ErrValidation
+		}
+		metadata, content = op.Payload.GetStringBytes(managedAssetField), op.Payload.Get(managedAssetContentField)
+	default:
+		return crdt.ErrValidation
+	}
+	_, err := parseManagedAsset(metadata, content, record.Id, change.SpaceId, change.ObjectId, change.Creator, true)
 	return err
 }
 
@@ -103,7 +140,7 @@ func (o *Object) AttachManagedAsset(ctx context.Context, upload space.ManagedAss
 	record := managedAssetRecord{Ref: space.ManagedAssetReference{FileID: id, ObjectID: treeID,
 		Name: upload.Name, Mime: upload.Mime, Size: upload.Size, SHA256: upload.SHA256},
 		MutationID: upload.MutationID, AccountID: account, SpaceID: o.spaceId,
-		EditorVersion: upload.IfVersion, Data: data}
+		EditorVersion: upload.IfVersion}
 	encoded, err := json.Marshal(record)
 	if err != nil {
 		return space.ManagedAssetReference{}, err
@@ -112,9 +149,12 @@ func (o *Object) AttachManagedAsset(ctx context.Context, upload space.ManagedAss
 	// The signed record itself is the durable native intent. The check and
 	// append share the same tree lock and final current-writer storage fence.
 	arena := &anyenc.Arena{}
+	payload := arena.NewObject()
+	payload.Set(managedAssetField, arena.NewStringBytes(encoded))
+	payload.Set(managedAssetContentField, arena.NewBinary(data))
 	ch := crdt.Change{Dataset: commitguard.ManagedAssetDataset, DataVersion: managedAssetVersion,
 		Records: []crdt.RecordChange{{Id: id, Upsert: true, Ops: []crdt.Op{
-			{Type: crdt.OpSet, Path: []string{managedAssetField}, Payload: arena.NewStringBytes(encoded)},
+			{Type: crdt.OpSet, Payload: payload},
 		}}}}
 	private := context.WithValue(ctx, managedAssetMutationKey{}, true)
 	_, err = o.localWriteIf(private, ch, nil, nil, true, func(ctx context.Context, ctrl *crdt.Controller) error {
@@ -123,7 +163,7 @@ func (o *Object) AttachManagedAsset(ctx context.Context, upload space.ManagedAss
 			return err
 		}
 		if old != nil {
-			existing, err := parseManagedAsset(old.GetStringBytes(managedAssetField), id, o.spaceId, treeID, account)
+			existing, err := parseManagedAsset(old.GetStringBytes(managedAssetField), old.Get(managedAssetContentField), id, o.spaceId, treeID, account, true)
 			if err != nil || existing.Ref != record.Ref || existing.EditorVersion != upload.IfVersion ||
 				!bytes.Equal(existing.Data, data) {
 				return space.ErrManagedAssetConflict
@@ -174,7 +214,7 @@ func (o *Object) ReadManagedAsset(ctx context.Context, id string) (space.Managed
 	if row == nil {
 		return space.ManagedAssetReference{}, nil, space.ErrNotFound
 	}
-	record, err := parseManagedAsset(row.GetStringBytes(managedAssetField), id, o.spaceId, o.tree.Id(), "")
+	record, err := parseManagedAsset(row.GetStringBytes(managedAssetField), row.Get(managedAssetContentField), id, o.spaceId, o.tree.Id(), "", true)
 	return record.Ref, record.Data, err
 }
 
@@ -214,8 +254,8 @@ func (o *Object) ListManagedAssets(ctx context.Context, after string, limit int)
 			return space.ManagedAssetPage{}, err
 		}
 		value := row.Value()
-		record, err := parseManagedAsset(value.GetStringBytes(managedAssetField),
-			value.GetString(crdt.IdField), o.spaceId, o.tree.Id(), "")
+		record, err := parseManagedAsset(value.GetStringBytes(managedAssetField), value.Get(managedAssetContentField),
+			value.GetString(crdt.IdField), o.spaceId, o.tree.Id(), "", false)
 		if err != nil {
 			return space.ManagedAssetPage{}, err
 		}

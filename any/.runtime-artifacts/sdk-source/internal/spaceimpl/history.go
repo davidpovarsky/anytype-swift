@@ -8,6 +8,7 @@ import (
 	"github.com/anyproto/any-store/v2/anyenc"
 	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
 
+	"github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
 	"github.com/anyproto/any-sync-sdk/internal/history"
 	"github.com/anyproto/any-sync-sdk/internal/object"
@@ -118,6 +119,9 @@ func (h *historyAPI) ensureFresh(ctx context.Context, ix *history.Index, obj *ob
 }
 
 func (h *historyAPI) ListChanges(ctx context.Context, objectId string, f space.HistoryFilter, limit int, cursor string) (space.ChangeList, error) {
+	if f.Dataset == commitguard.ManagedAssetDataset {
+		return space.ChangeList{}, crdt.ErrNativeReadRequired
+	}
 	if objectId == "" {
 		return space.ChangeList{}, errors.New("history: objectId required")
 	}
@@ -261,6 +265,9 @@ func (h *historyAPI) RecordAt(ctx context.Context, objectId, dataset, recordId s
 }
 
 func (h *historyAPI) Diff(ctx context.Context, objectId string, base, version space.Version, f space.DiffFilter) (space.DiffResult, error) {
+	if f.Dataset == commitguard.ManagedAssetDataset {
+		return space.DiffResult{}, crdt.ErrNativeReadRequired
+	}
 	if version == "" {
 		return space.DiffResult{}, errors.New("history: version required")
 	}

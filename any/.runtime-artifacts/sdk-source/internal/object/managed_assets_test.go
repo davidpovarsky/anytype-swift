@@ -4,8 +4,10 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"testing"
 
+	"github.com/anyproto/any-store/v2/anyenc"
 	"github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
 	"github.com/anyproto/any-sync-sdk/space"
@@ -51,8 +53,9 @@ func TestManagedAssetWireAndImmutableIntent(t *testing.T) {
 	change, err := NewCodec().Decode(decoded.Data)
 	require.NoError(t, err)
 	require.Len(t, change.Records, 1)
-	row, err := parseManagedAsset(change.Records[0].Ops[0].Payload.GetStringBytes(),
-		change.Records[0].Id, o.spaceId, o.Id(), o.signKey.GetPublic().Account())
+	payload := change.Records[0].Ops[0].Payload
+	row, err := parseManagedAsset(payload.GetStringBytes(managedAssetField), payload.Get(managedAssetContentField),
+		change.Records[0].Id, o.spaceId, o.Id(), o.signKey.GetPublic().Account(), true)
 	require.NoError(t, err)
 	require.Equal(t, ref, row.Ref)
 	require.Equal(t, data, row.Data)
@@ -107,4 +110,34 @@ func TestManagedAssetStaleCASAndRevokedACLLeaveNoRecord(t *testing.T) {
 	page, err := o.ListManagedAssets(ctx, "", 1)
 	require.NoError(t, err)
 	require.Empty(t, page.Assets)
+}
+
+func TestManagedAssetV1RecordReconcilesOnV2(t *testing.T) {
+	ctx := context.Background()
+	o := managedAssetFixture(t)
+	data := []byte("legacy signed managed content")
+	input := assetUpload(data)
+	account := o.signKey.GetPublic().Account()
+	id := managedAssetID(account, o.spaceId, o.Id(), input.MutationID)
+	expected := space.ManagedAssetReference{FileID: id, ObjectID: o.Id(), Name: input.Name,
+		Mime: input.Mime, Size: input.Size, SHA256: input.SHA256}
+	encoded, err := json.Marshal(managedAssetRecord{Ref: expected, MutationID: input.MutationID,
+		AccountID: account, SpaceID: o.spaceId, EditorVersion: input.IfVersion, Data: data})
+	require.NoError(t, err)
+	arena := &anyenc.Arena{}
+	legacy := crdt.Change{Dataset: commitguard.ManagedAssetDataset, DataVersion: managedAssetVersionV1,
+		Records: []crdt.RecordChange{{Id: id, Upsert: true, Ops: []crdt.Op{
+			{Type: crdt.OpSet, Path: []string{managedAssetField}, Payload: arena.NewStringBytes(encoded)},
+		}}}}
+	_, err = o.LocalWriteCurrentWriter(context.WithValue(ctx, managedAssetMutationKey{}, true), legacy)
+	require.NoError(t, err)
+	confirmed, content, err := o.ReadManagedAsset(ctx, id)
+	require.NoError(t, err)
+	require.Equal(t, expected, confirmed)
+	require.Equal(t, data, content)
+	before := append([]string(nil), o.tree.Heads()...)
+	confirmed, err = o.AttachManagedAsset(ctx, input, data, nil)
+	require.NoError(t, err)
+	require.Equal(t, expected, confirmed)
+	require.Equal(t, before, o.tree.Heads())
 }

@@ -15,7 +15,7 @@ import (
 
 // ManagedAssetMaximumBytes is the bounded signed-tree attachment tier. The
 // independent FilesV2 format and its encrypted storage tiers are unchanged.
-const ManagedAssetMaximumBytes = 64 << 10
+const ManagedAssetMaximumBytes = 4 << 20
 const ManagedAssetMaximumPage = 40
 
 var (
