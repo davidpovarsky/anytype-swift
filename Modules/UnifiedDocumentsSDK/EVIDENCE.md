@@ -157,3 +157,51 @@ or credential/configuration change was attempted.
 - Native rich editor UI, Annotation Exchange consumer changes, managed identity,
   real device/network/three-app acceptance and release integration remain with
   their designated PRO-02 parent / PRO-01 / PRO-03 owners.
+
+
+## 0.1.1 public consumer and typed reconciliation delta
+
+Qualified source: `7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d`.
+On the same Scaleway Mac toolchain and isolated package workspace, compilation
+and **7 focused tests passed**: 5 new distinct tests and 2 affected existing
+uncertain-write queue tests. The remaining accepted 0.1.0 cohorts were reused.
+
+The new `UnifiedDocumentsSDKPublicAPITests` is a separate SwiftPM test module
+with ordinary `import UnifiedDocumentsSDK` only. Its construction/injection
+test exercises the seven public value initializers, rather than relying on
+`@testable` visibility. New production-boundary cases verify:
+
+- Typed reconciliation after lost ACK/restart retains the exact original
+  operation ID, engine timestamp, native CAS and requested text.
+- Missing signed evidence remains unresolved even when another operation has
+  produced equal current text; reconciliation dispatches no write.
+- A legacy runtime returns the typed unsupported capability without a mutation.
+- A public raw edit initializer cannot bypass production text bounds.
+
+The two affected queue cases requalify legacy unknown-write non-replay and
+signed original-CAS reconciliation. Current content after reconciliation is
+separate from the historical receipt and may include a later writer. These
+cases use the adapter transport fixture and original protected journal; they
+are not a substitute for the genuine hosted native test, whose revised source
+uses `reconcileTextEdit` and belongs to the single Apple runtime owner.
+
+The exact dependency lockfile and all dependency SHAs remained unchanged under
+`--force-resolved-versions`. The 0.1.1 iOS/native hosted compile and execution
+are recorded separately by the Apple owner; this section claims the macOS
+package compile and focused tests only.
+
+Exact five-module source archive:
+`apple-sdk-7a678a10ca6a.tar.gz`, 1,093,617 bytes,
+SHA-256 `06bd7f01f749c3356793ceb0a72a5e0d1c6fd9c591fa0eb49784125f290161ef`.
+The original log, command/result JSON and source receipt are retained on Google
+and Mac, alongside the archive.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| sdk-public-api-011-tests.log | 19f35266230f435ec6771e060d19c29071376cbabedf3c3045ace4d54b561b7d |
+| sdk-public-api-011-tests-result.json | 75953099e91a02e7a6e72a2ba1c66732f3d5756222775ec6b527959ef0645fab |
+| source-public-api-receipt.json | 261172f0b56e13033ac22165ab15c2985599f4477b20abb06d22e2825c7665fb |
+
+The encrypted archive service remains blocked by the already recorded shared
+Drive quota; the new evidence is retained locally on both authorized hosts.
+No further upload loop, cleanup or remote-restore claim was made.
