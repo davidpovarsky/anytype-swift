@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 
 SELECTOR = "verified-unified-managed-v1"
@@ -131,8 +132,37 @@ def main():
         raise SystemExit("choose a distinct generated project basename")
     if os.environ.get("PINKHA_ANY_NATIVE_ARTIFACT") != SELECTOR:
         raise SystemExit("the verified unified native artifact selector is required")
+    def git(*arguments):
+        result = subprocess.run(["git", "-C", str(repo), *arguments],
+                                capture_output=True)
+        if result.returncode:
+            raise SystemExit("source verification failed: git " +
+                             " ".join(arguments[:2]) + ": " +
+                             result.stderr.decode("utf-8", errors="replace")[-800:])
+        return result.stdout
+    if Path(git("rev-parse", "--show-toplevel").decode().strip()).resolve() != repo:
+        raise SystemExit("generate from the actual isolated repository root")
+    actual_head = git("rev-parse", "HEAD").decode().strip()
+    if actual_head != args.source_commit:
+        raise SystemExit("source commit differs from the actual checkout HEAD")
+    git("diff", "--quiet", "HEAD", "--")
+    # New untracked renderer source would otherwise enter a synchronized group.
+    unexpected_sources = git("ls-files", "--others", "--exclude-standard", "--",
+                             "Anytype/Sources",
+                             "Tools/ManagedDocuments/OriginalRenderer/ProbeHost")
+    if unexpected_sources.strip():
+        raise SystemExit("commit the original-renderer/probe source before generation")
+    verified_inputs = []
+    def tracked_bytes(path):
+        relative = path.relative_to(repo).as_posix()
+        data = path.read_bytes()
+        if git("show", "HEAD:" + relative) != data:
+            raise SystemExit("declared source differs from HEAD: " + relative)
+        verified_inputs.append({"path": relative, "bytes": len(data),
+                                "sha256": sha(data)})
+        return data
     original = repo / "Anytype.xcodeproj/project.pbxproj"
-    raw = original.read_bytes()
+    raw = tracked_bytes(original)
     project = OpenStep(raw.decode("utf-8")).parse()
     unchanged_original = copy.deepcopy(project)
     objects = project["objects"]
@@ -206,7 +236,7 @@ def main():
     excluded_entry = "ApplicationLayer/AppScene.swift"
     if not (repo / "Anytype/Sources" / excluded_entry).is_file():
         raise SystemExit("original sole @main source is unavailable")
-    entry = (repo / "Anytype/Sources" / excluded_entry).read_text()
+    entry = tracked_bytes(repo / "Anytype/Sources" / excluded_entry).decode("utf-8")
     if "@main" not in entry or "@UIApplicationDelegateAdaptor(AppDelegate.self)" not in entry:
         raise SystemExit("original application entry changed; review extraction")
     exception = add("framework-no-app-entry", {
@@ -233,7 +263,7 @@ def main():
                 "PRODUCT_BUNDLE_IDENTIFIER": "org.notebook.pro02." + (MODULE if kind == "framework" else HOST if kind == "host" else TESTS),
                 "CODE_SIGNING_ALLOWED": "NO", "CODE_SIGNING_REQUIRED": "NO",
                 "GENERATE_INFOPLIST_FILE": "YES", "SKIP_INSTALL": "YES",
-                "SWIFT_ACTIVE_COMPILATION_CONDITIONS": ("DEBUG " if debug else "") + "PINKHA_PREPARED_EDITOR_SDK",
+                "SWIFT_ACTIVE_COMPILATION_CONDITIONS": ("DEBUG " if debug else "") + "PINKHA_PREPARED_EDITOR_SDK PINKHA_MANAGED_ORIGINAL_EDITOR",
                 "ENABLE_TESTABILITY": "YES" if debug else "NO",
                 "ENABLE_PREVIEWS": "NO",
                 "FRAMEWORK_SEARCH_PATHS": ["$(inherited)", "$(BUILT_PRODUCTS_DIR)"],
@@ -265,7 +295,7 @@ def main():
     if add("framework-target", new_framework) != framework_id:
         raise AssertionError("framework target identity")
     probe_path = "Tools/ManagedDocuments/OriginalRenderer/ProbeHost/ProbeAppDelegate.swift"
-    probe_bytes = (repo / probe_path).read_bytes()
+    probe_bytes = tracked_bytes(repo / probe_path)
     if b"AppConfigurator" in probe_bytes or b"import Services" in probe_bytes:
         raise ValueError("probe must stay independent of original application bootstrap")
 
@@ -308,7 +338,7 @@ def main():
     for path in args.test_source:
         source = (repo / path).resolve()
         source.relative_to(repo)
-        data = source.read_bytes()
+        data = tracked_bytes(source)
         if b"import Anytype\n" in data or b"import PinkhaAnyOriginalEditor" not in data:
             raise ValueError("tests must explicitly import the new original renderer module: " + path)
         ref = file_ref("test-source-" + path, path)
@@ -363,8 +393,9 @@ def main():
     if resolved.is_file():
         target = workspace / "xcshareddata/swiftpm/Package.resolved"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(resolved.read_bytes())
-        resolved_record = {"original": str(resolved.relative_to(repo)), "sha256": sha(resolved.read_bytes())}
+        resolved_bytes = tracked_bytes(resolved)
+        target.write_bytes(resolved_bytes)
+        resolved_record = {"original": str(resolved.relative_to(repo)), "sha256": sha(resolved_bytes)}
     schemes = output / "xcshareddata/xcschemes"
     schemes.mkdir(parents=True, exist_ok=True)
     scheme = ET.Element("Scheme", LastUpgradeVersion="2700", version="1.7")
@@ -395,7 +426,9 @@ def main():
     scheme_bytes = ET.tostring(scheme, encoding="utf-8", xml_declaration=True) + b"\n"
     (schemes / (MODULE + ".xcscheme")).write_bytes(scheme_bytes)
     manifest = {
-        "schema": "pro02.current-original-framework-project/1", "sourceCommit": args.source_commit,
+        "schema": "pro02.current-original-framework-project/1", "sourceCommit": actual_head,
+        "sourceCommitVerifiedAgainstGitHEAD": True, "trackedWorktreeClean": True,
+        "declaredInputFiles": verified_inputs, "completeExportClosureVerified": False,
         "sourceProject": str(original.relative_to(repo)), "sourceProjectSHA256": sha(raw),
         "generatedProject": output.name, "generatedProjectSHA256": sha(generated),
         "generatorSHA256": sha(Path(__file__).read_bytes()),
@@ -408,7 +441,10 @@ def main():
         "probeSource": {"path": probe_path, "sha256": sha(probe_bytes)},
         "sourceMembership": "original current filesystem-synchronized Sources minus sole application entry",
         "packageProducts": sorted({objects[key]["productName"] for key in products}),
-        "originalApplicationBootstrapIncluded": False, "newNativeBinaryCreated": False,
+        "originalApplicationEntryIncluded": False,
+        "originalApplicationBootstrapSourceCompiled": True,
+        "probeInvokesOriginalApplicationBootstrap": False,
+        "newNativeBinaryCreated": False,
         "sourceBuildAccepted": False, "originalRendererUIAccepted": False,
         "distributionABIQualified": False,
     }
