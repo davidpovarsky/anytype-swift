@@ -12,6 +12,8 @@ import (
 func managedCreationError(c echo.Context, err error, result space.ManagedDocumentCreation) error {
 	details := map[string]any{"creation": result}
 	switch {
+	case errors.Is(err, space.ErrManagedCreationIntentAbsent):
+		return writeError(c, http.StatusConflict, "managed_creation.intent_absent", "no original native creation preparation exists in this store", details)
 	case errors.Is(err, space.ErrManagedLogicalIdentityAbsent):
 		return writeError(c, http.StatusNotFound, "managed_creation.identity_absent", "this legacy managed root has no logical creation identity", nil)
 	case errors.Is(err, space.ErrManagedCreationInvalid):
@@ -27,6 +29,12 @@ func managedCreationError(c echo.Context, err error, result space.ManagedDocumen
 	}
 }
 func (d *deps) boundManagedCreation(c echo.Context) error {
+	return d.managedCreationMutation(c, false)
+}
+func (d *deps) boundManagedCreationResume(c echo.Context) error {
+	return d.managedCreationMutation(c, true)
+}
+func (d *deps) managedCreationMutation(c echo.Context, existingOnly bool) error {
 	if response, done := d.prepareManagedDocument(c, false); done {
 		return response
 	}
@@ -37,11 +45,18 @@ func (d *deps) boundManagedCreation(c echo.Context) error {
 	if !req.ManagedPlaintext {
 		return writeError(c, http.StatusBadRequest, "managed_document.explicit_opt_in", "managedPlaintext must be explicitly true", nil)
 	}
+	if existingOnly && req.LogicalID != c.Param("logicalId") {
+		return writeError(c, http.StatusBadRequest, "managed_creation.identity_mismatch", "resume must name the same original logical UUID", nil)
+	}
 	sp, response, done := d.resolveSpace(c)
 	if done {
 		return response
 	}
-	result, err := space.CreateManagedDocument(c.Request().Context(), sp, space.ManagedDocumentCreateInput{
+	create := space.CreateManagedDocument
+	if existingOnly {
+		create = space.ResumeManagedDocument
+	}
+	result, err := create(c.Request().Context(), sp, space.ManagedDocumentCreateInput{
 		LogicalID: req.LogicalID, Title: req.Title, InitialParagraph: req.InitialParagraph})
 	if err != nil {
 		return managedCreationError(c, err, result)

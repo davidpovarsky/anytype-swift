@@ -93,6 +93,7 @@ func TestManagedCreationLogicalHTTPRecovery(t *testing.T) {
 	var caps map[string]any
 	require.NoError(t, json.Unmarshal(call("GET", "/v1/pinkha/capabilities", nil, 200), &caps))
 	require.Equal(t, float64(2), caps["managedDocumentCreation"])
+	require.Equal(t, float64(1), caps["managedDocumentCreationResume"])
 	var sp api.SpaceInfo
 	require.NoError(t, json.Unmarshal(call("POST", "/v1/spaces", map[string]any{"name": "Disposable logical creation acceptance"}, 201), &sp))
 	base := "/v1/pinkha/bound/spaces/" + sp.Id + "/managed-documents"
@@ -107,6 +108,8 @@ func TestManagedCreationLogicalHTTPRecovery(t *testing.T) {
 	}
 	firstID := "78b321d1-95f0-43ae-86e1-4ebd9d01df06"
 	input := map[string]any{"managedPlaintext": true, "logicalId": firstID, "title": "מסמך יציב", "initialParagraph": "תוכן מקורי"}
+	require.Equal(t, "absent", read(firstID).State)
+	call("POST", base+"/creations/"+firstID+"/resume", input, 409)
 	require.Equal(t, "absent", read(firstID).State)
 	for _, invalid := range []map[string]any{
 		{"managedPlaintext": false, "logicalId": firstID, "title": "title"},
@@ -141,9 +144,12 @@ func TestManagedCreationLogicalHTTPRecovery(t *testing.T) {
 	require.Contains(t, before.Content, "תוכן מקורי")
 	repeated := decode(call("POST", base+"/creations", input, 201))
 	require.Equal(t, recovered, repeated)
+	resumedKnown := decode(call("POST", base+"/creations/"+firstID+"/resume", input, 201))
+	require.Equal(t, recovered, resumedKnown)
 	require.Equal(t, before, markdown(recovered.ObjectID), "known success must not append")
 	conflicting := map[string]any{"managedPlaintext": true, "logicalId": firstID, "title": "changed", "initialParagraph": "must not append"}
 	call("POST", base+"/creations", conflicting, 409)
+	call("POST", base+"/creations/"+firstID+"/resume", conflicting, 409)
 	require.Equal(t, before, markdown(recovered.ObjectID))
 	// Six concurrent requests allocate exactly one native root and paragraph.
 	concurrentID := "78b321d1-95f0-43ae-86e1-4ebd9d01df07"
@@ -208,6 +214,7 @@ func TestManagedCreationLogicalHTTPRecovery(t *testing.T) {
 	require.Equal(t, "complete-deleted", read(firstID).State)
 	deletedParagraph := markdown(recovered.ObjectID)
 	call("POST", base+"/creations", input, 409)
+	call("POST", base+"/creations/"+firstID+"/resume", input, 409)
 	require.Equal(t, deletedParagraph, markdown(recovered.ObjectID), "original first paragraph must never be resurrected")
 	require.NoError(t, native.Objects().Delete(context.Background(), winner.ObjectID))
 	require.Equal(t, "deleted", read(concurrentID).State)

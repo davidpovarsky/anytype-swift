@@ -16,17 +16,31 @@ func creationReceipt(root *managedintent.Prepared, state string) space.ManagedDo
 		Fingerprint: root.Binding.Fingerprint, ObjectID: root.ObjectID, State: state}
 }
 func (o *objectService) CreateManagedDocument(ctx context.Context, input space.ManagedDocumentCreateInput) (space.ManagedDocumentCreation, error) {
+	return o.createManagedDocument(ctx, input, false)
+}
+func (o *objectService) ResumeManagedDocument(ctx context.Context, input space.ManagedDocumentCreateInput) (space.ManagedDocumentCreation, error) {
+	return o.createManagedDocument(ctx, input, true)
+}
+func (o *objectService) createManagedDocument(ctx context.Context, input space.ManagedDocumentCreateInput, existingOnly bool) (space.ManagedDocumentCreation, error) {
 	unlock := o.parent.store.LockManagedCreation()
 	defer unlock()
 	binding, err := o.parent.store.ManagedCreationBinding(managedintent.Input{LogicalID: input.LogicalID, Title: input.Title, InitialParagraph: input.InitialParagraph})
 	if err != nil {
 		return space.ManagedDocumentCreation{}, err
 	}
-	journal, err := o.parent.store.ManagedCreationJournal(ctx, true)
+	journal, err := o.parent.store.ManagedCreationJournal(ctx, !existingOnly)
 	if err != nil {
 		return space.ManagedDocumentCreation{}, err
 	}
-	root, err := o.parent.store.PrepareManagedCreationRoot(ctx, journal, binding)
+	var root *managedintent.Prepared
+	if existingOnly {
+		root, err = journal.Load(ctx, binding.LogicalID, "root")
+		if err == nil && root.Binding != binding {
+			err = managedintent.ErrCollision
+		}
+	} else {
+		root, err = o.parent.store.PrepareManagedCreationRoot(ctx, journal, binding)
+	}
 	if err != nil {
 		return space.ManagedDocumentCreation{}, err
 	}

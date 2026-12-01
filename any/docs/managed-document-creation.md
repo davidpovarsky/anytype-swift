@@ -32,12 +32,15 @@ identity. Reusing a UUID with different exact bounded input fails before append.
 All paths are below /v1/pinkha/bound/spaces/:spaceId/managed-documents and require
 the existing captured account/run binding and authenticated transport. The
 capabilities response advertises managedDocumentCreation = 2 and
-managedDocumentLogicalIdentity = 1.
+managedDocumentLogicalIdentity = 1. Explicit existing-intent resume additionally
+requires managedDocumentCreationResume = 1; an earlier v2 snapshot does not grant
+that capability.
 
 | Method and suffix | Operation |
 | --- | --- |
 | POST /creations | Explicit create or same-input recovery of the original native intent |
 | GET /creations/:logicalId | Read-only native-history status in this database |
+| POST /creations/:logicalId/resume | Explicitly resume an existing native reservation; absence cannot allocate a root |
 | GET /:objectId/identity | Read the signed immutable logical identity of an existing v2 root |
 
 The creation body has exactly managedPlaintext, logicalId, title and
@@ -118,3 +121,10 @@ object/type policy, response loss, simultaneous same-ID requests, database
 reopen and later-edit preservation. These are distinct from Apple application,
 two-device sync, managed identity/recovery backend and complete rich-document
 product acceptance.
+
+The explicit resume route checks an existing root reservation under the same
+native creation lock before preparing or committing any stage. It opens only an
+existing ledger and requires exact UUID/body/fingerprint agreement. Missing local
+intent returns 409 intent_absent. A stale prior GET therefore cannot turn resume
+into a fresh creation. A racing completed original intent yields its historical
+receipt without another append; deleted and obsolete outcomes still refuse.

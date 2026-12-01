@@ -29,6 +29,7 @@ type ManagedDocumentIdentity struct {
 }
 type managedDocumentCreationService interface {
 	CreateManagedDocument(context.Context, ManagedDocumentCreateInput) (ManagedDocumentCreation, error)
+	ResumeManagedDocument(context.Context, ManagedDocumentCreateInput) (ManagedDocumentCreation, error)
 	ManagedDocumentCreationStatus(context.Context, string) (ManagedDocumentCreation, error)
 	ManagedDocumentIdentity(context.Context, string) (ManagedDocumentIdentity, error)
 }
@@ -78,3 +79,19 @@ var (
 )
 
 var ErrManagedLogicalIdentityAbsent = managedintent.ErrNoIdentity
+
+// ResumeManagedDocument requires an existing native reservation under the same
+// creation lock. Absence can never allocate another root, even after a preceding
+// status GET; all input and exact-envelope fences remain authoritative.
+func ResumeManagedDocument(ctx context.Context, sp Space, input ManagedDocumentCreateInput) (ManagedDocumentCreation, error) {
+	if sp == nil {
+		return ManagedDocumentCreation{}, ErrManagedCreationUnavailable
+	}
+	service, ok := sp.Objects().(managedDocumentCreationService)
+	if !ok {
+		return ManagedDocumentCreation{}, ErrManagedCreationUnavailable
+	}
+	return service.ResumeManagedDocument(ctx, input)
+}
+
+var ErrManagedCreationIntentAbsent = managedintent.ErrNotFound

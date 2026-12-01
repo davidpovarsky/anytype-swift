@@ -66,6 +66,7 @@ func (d *deps) pinkhaCapabilities(c echo.Context) error {
 		"managedDocumentBoundHTTP":           1,
 		"managedDocumentWorkspace":           1,
 		"managedDocumentCreation":            2,
+		"managedDocumentCreationResume":      1,
 		"managedDocumentLogicalIdentity":     1,
 		"nativeBookmarkObjectCreate":         1,
 		"currentWriterBlockCreate":           1,
