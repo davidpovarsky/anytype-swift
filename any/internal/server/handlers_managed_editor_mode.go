@@ -29,7 +29,8 @@ func managedEditorModeError(c echo.Context, err error) error {
 // This is an observation only. Account/run binding, native class/source
 // admission and the final original current-reader fence all remain mandatory.
 func (d *deps) boundManagedEditorMode(c echo.Context) error {
-	if hasBody(c.Request()) || len(c.QueryParams()) != 0 {
+	// Inspect the original URL. Parsed QueryParams silently drops malformed pairs.
+	if hasBody(c.Request()) || c.Request().URL.ForceQuery || c.Request().URL.RawQuery != "" {
 		return writeError(c, http.StatusBadRequest, "request.invalid_field",
 			"editor mode observation takes no body or query parameters", nil)
 	}
