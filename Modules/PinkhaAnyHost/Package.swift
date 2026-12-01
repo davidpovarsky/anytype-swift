@@ -17,7 +17,8 @@ let package = Package(
             "PinkhaAnyEngine", "PinkhaAnyIntegration", "PinkhaKit",
             .product(name: "Crypto", package: "swift-crypto")
         ]),
-        .testTarget(name: "PinkhaAnyHostTests", dependencies: ["PinkhaAnyHost"]),
+        .testTarget(name: "PinkhaAnyHostTests", dependencies: ["PinkhaAnyHost"],
+                    resources: [.copy("Fixtures/native-editor-mode-wire.json")]),
         .executableTarget(name: "PinkhaAnyHostProbe", dependencies: ["PinkhaAnyHost"])
     ]
 )
