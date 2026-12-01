@@ -156,6 +156,12 @@ func NewBinding(identity Identity, input Input) (Binding, error) {
 			return Binding{}, ErrScope
 		}
 	}
+	if input.Previous != nil {
+		root, err := NativeRoot(identity)
+		if err != nil || input.Previous.ObjectID != root.Id {
+			return Binding{}, ErrScope
+		}
+	}
 	canonical, err := json.Marshal(input)
 	if err != nil || len(canonical) > MaxEntryBytes/2 {
 		return Binding{}, ErrInvalid

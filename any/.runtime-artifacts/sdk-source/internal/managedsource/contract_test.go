@@ -98,7 +98,19 @@ func TestSourceRootIsCanonicalAndDoesNotProveSignedBootstrap(t *testing.T) {
 	_, err = ParseRootPayload(append(raw, ' '))
 	require.Error(t, err)
 	key := id.Scope.Key
-	key.SourceID = strings.Repeat("\n", 8192)
-	_, err = NewIdentity(strings.Repeat("\n", 8192), id.Scope.NetworkID, id.Scope.SpaceID, key)
+	key.SourceID = strings.Repeat("\x01", 8192)
+	_, err = NewIdentity(strings.Repeat("\x01", 8192), id.Scope.NetworkID, id.Scope.SpaceID, key)
 	require.Error(t, err)
+}
+
+func TestSourceForeignPreviousRootRejectedBeforeReservation(t *testing.T) {
+	id := testIdentity(t)
+	root, err := NativeRoot(id)
+	require.NoError(t, err)
+	revision, err := Revision(id, root.Id, []string{root.Id})
+	require.NoError(t, err)
+	input := testInput(id)
+	input.Previous = &Reference{id.LogicalID, "another-valid-looking-native-root", id.ProjectionID, revision}
+	_, err = NewBinding(id, input)
+	require.ErrorIs(t, err, ErrScope)
 }
