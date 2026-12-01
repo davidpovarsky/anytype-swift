@@ -134,7 +134,9 @@ public struct AnyManagedDocumentOutbox: Sendable {
         default: throw AnyManagedDocumentOutboxError.invalidTransition
         }
         let attempted = value.inputs["managed-native-request"]?.string.flatMap { Data(base64Encoded: $0) }
-        let receipt = value.observations.last?.body.string.flatMap { Data(base64Encoded: $0) }
+        // Conflict diagnostics are not native acknowledgements.
+        let receipt = value.observations.last(where: { $0.role == "managed-ack" })?.body.string
+            .flatMap { Data(base64Encoded: $0) }
         guard (state == .captured || state == .conflict || state == .cancelledBeforeAttempt || attempted != nil),
               state != .nativeAccepted || receipt != nil else {
             throw AnyManagedDocumentOutboxError.invalidIntent
