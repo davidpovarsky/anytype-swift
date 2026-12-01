@@ -131,7 +131,8 @@ private actor CarrierBackendFixture: AnnotationCarrierBackend {
         let reference = try UnifiedDocumentReference(scope: nativeScope, logicalID: UUID(), nativeObjectID: "object")
         let query: AnyJSON = .object(["records": .array([.object([
             "id": .string("p"), "type": .string("paragraph"), "text": .string("body"),
-            "nav": .object(["parentId": .string(""), "pos": .string("a")])
+            "nav": .object(["parentId": .string(""), "pos": .string("a")]),
+            "_ver": .object(["*": .string("original-native-block")])
         ])]), "total": .integer(1), "hasNext": .bool(false)])
         let row: AnyJSON = .object(["id": .string("object"), "spaceId": .string("space"),
                                    "any": .object(["type": .string("page"), "name": .string("Title")])])
