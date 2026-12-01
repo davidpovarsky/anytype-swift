@@ -6,10 +6,13 @@
 selected real Go fixture producer are supplied. No Apple or native test process
 was dispatched while authoring this packet.
 
-- Host parent: `8b1f9e68c911bfefac38cafb729dee2066f33b43`. Its public borrowed
+- Host implementation base: `8b1f9e68c911bfefac38cafb729dee2066f33b43`. Its public borrowed
   scope and drain implementation are reused unchanged.
+- The first unexecuted Host test candidate `a46ab089b5816ad7a177c34b98800beb23621b2b`
+  is preserved. This successor strengthens the entry observation after review;
+  it does not claim a result for that earlier candidate.
 - Host test: `Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeStructuralDrainHTTPTests.swift`.
-- Host test SHA-256: `4f6586d514c600e19217861bc17050f98806a91ecd57031e67d8a73dc84c438c`.
+- Host test SHA-256: `5bf8ee7803afb0e6ffcf151d96be08f442e3704278f14a72a2221c4d90341668`.
 - Native fixture parent: `088f1f67c064cd0218b6490150ad098628f802ce`, preserved as
   the qualified production source. The new fixture is not part of that frozen
   source or its qualification manifest.
@@ -38,8 +41,11 @@ handler and Store.
 3. The fixture retains that original request and response, including status and
    headers, in a private no-overwrite `*.native-ack.json` artifact. It holds the
    actual response delivery; it does not alter the native commit or mint an ACK.
-4. Swift retires the document Store, verifies that a new operation is refused,
-   starts `revokeAndDrain()` and observes that neither drain nor the accepted
+4. Swift starts `revokeAndDrain()` without a separate `revoke()` call. It
+   boundedly observes `open()` refuse with `sessionClosed`; an earlier
+   `unresolvedOperation` only means the original operation remains busy before
+   retirement enters the actor. This public refusal proves the new method's
+   own retirement mark. Swift then observes that neither drain nor the accepted
    operation has completed during a bounded interval. The producer separately
    confirms that its real response is still waiting and unreleased.
 5. Only then does Swift release the response through the nonce-bound fixture

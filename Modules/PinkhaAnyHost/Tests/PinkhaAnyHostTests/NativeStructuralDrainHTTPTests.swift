@@ -167,24 +167,33 @@ final class NativeStructuralDrainHTTPTests: XCTestCase, @unchecked Sendable {
             let receipt = try XCTUnwrap(acknowledgement["result"])
             let changeID = try receipt.requireString("ChangeID")
             let responseSHA256 = try AnyStructuralContract.digest(held.requireString("responseSHA256"))
-            // Revocation is synchronous on the actor before the observed drain.
-            await store.revoke()
-            var refused = false
-            do { _ = try await store.open() }
-            catch AnyStructuralEditorError.sessionClosed { refused = true }
-            try require(refused, "retired store must refuse a new operation")
             let draining = Task {
-                await progress.drainStarted()
                 await store.revokeAndDrain()
                 await progress.drainFinished()
             }
             retirement = draining
-            await progress.waitForDrainStart()
+            // Only revokeAndDrain can retire this Store. Before it enters the
+            // actor, open may refuse the still-busy operation; sessionClosed
+            // proves that the method itself has marked the owner inactive.
+            var refused = false
+            let retirementDeadline = Date().addingTimeInterval(5)
+            while Date() < retirementDeadline {
+                do {
+                    _ = try await store.open()
+                    throw Failure("busy or retired Store unexpectedly admitted another operation")
+                } catch AnyStructuralEditorError.sessionClosed {
+                    refused = true
+                    break
+                } catch AnyStructuralEditorError.unresolvedOperation {
+                    try await Task.sleep(nanoseconds: 25_000_000)
+                }
+            }
+            try require(refused, "revokeAndDrain did not mark the Store inactive before waiting")
             // A bounded observation while the server independently confirms
             // its accepted response is still withheld. No synthetic ACK exists.
             try await Task.sleep(nanoseconds: 200_000_000)
             let waiting = await progress.snapshot()
-            try require(waiting.started && !waiting.drained && !waiting.operationDone,
+            try require(!waiting.drained && !waiting.operationDone,
                         "retirement returned before its admitted native operation ended")
             let stillHeld = try await control.status()
             try require(stillHeld["phase"]?.string == "waiting" && stillHeld["released"]?.bool == false,
@@ -236,21 +245,11 @@ final class NativeStructuralDrainHTTPTests: XCTestCase, @unchecked Sendable {
         let responseSHA256: String
     }
     private actor Progress {
-        private var started = false
         private var drained = false
         private var operationDone = false
-        private var waiters: [CheckedContinuation<Void, Never>] = []
-        func drainStarted() {
-            started = true
-            let pending = waiters; waiters.removeAll()
-            for waiter in pending { waiter.resume() }
-        }
-        func waitForDrainStart() async {
-            if !started { await withCheckedContinuation { waiters.append($0) } }
-        }
         func drainFinished() { drained = true }
         func operationFinished() { operationDone = true }
-        func snapshot() -> (started: Bool, drained: Bool, operationDone: Bool) { (started, drained, operationDone) }
+        func snapshot() -> (drained: Bool, operationDone: Bool) { (drained, operationDone) }
     }
     private struct Control: Sendable {
         let baseURL: URL

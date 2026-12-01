@@ -2,12 +2,16 @@
   "schema": "pro02-structural-drain-acceptance-source-v1",
   "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
   "executionOwner": "PRO-02/native_editor",
-  "hostParent": "8b1f9e68c911bfefac38cafb729dee2066f33b43",
+  "hostParent": "a46ab089b5816ad7a177c34b98800beb23621b2b",
   "hostTest": {
     "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeStructuralDrainHTTPTests.swift",
-    "sha256": "4f6586d514c600e19217861bc17050f98806a91ecd57031e67d8a73dc84c438c",
+    "sha256": "5bf8ee7803afb0e6ffcf151d96be08f442e3704278f14a72a2221c4d90341668",
     "selector": "NativeStructuralDrainHTTPTests/testActualNativeLateACKRetainedWhileStoreDrains",
-    "conditions": ["DEBUG", "PINKHA_STRUCTURAL_HTTP_ACCEPTANCE", "canImport(Darwin)"]
+    "conditions": [
+      "DEBUG",
+      "PINKHA_STRUCTURAL_HTTP_ACCEPTANCE",
+      "canImport(Darwin)"
+    ]
   },
   "nativeFixture": {
     "parent": "088f1f67c064cd0218b6490150ad098628f802ce",
@@ -19,14 +23,29 @@
     "mobileBuild": false,
     "productionSourceChanged": false
   },
-  "environment": ["PINKHA_STRUCTURAL_DRAIN_HANDSHAKE", "PINKHA_STRUCTURAL_DRAIN_RESULT"],
+  "environment": [
+    "PINKHA_STRUCTURAL_DRAIN_HANDSHAKE",
+    "PINKHA_STRUCTURAL_DRAIN_RESULT"
+  ],
   "protocol": "pinkha-native-structural-drain-http-v1",
   "expectedNativeGroupCommits": 1,
   "responseBarrierDeadlineSeconds": 45,
   "producerResultDeadlineSeconds": 300,
   "productionCapabilitiesChanged": false,
   "scope": "Original Store drain, late native ACK retention, same protected journal reopen and same original application owner",
-  "notClaimed": ["Managed wrapper runtime acceptance", "Production structural activation", "UI acceptance", "OS process restart", "Remote replication", "Three-app acceptance"],
-  "sourceValidation": ["Native gofmt parser only", "Scoped Git diff check"],
-  "executedTests": []
+  "notClaimed": [
+    "Managed wrapper runtime acceptance",
+    "Production structural activation",
+    "UI acceptance",
+    "OS process restart",
+    "Remote replication",
+    "Three-app acceptance"
+  ],
+  "sourceValidation": [
+    "Native gofmt parser only",
+    "Scoped Git diff check"
+  ],
+  "executedTests": [],
+  "hostImplementationBase": "8b1f9e68c911bfefac38cafb729dee2066f33b43",
+  "unexecutedCandidatePreserved": "a46ab089b5816ad7a177c34b98800beb23621b2b"
 }
