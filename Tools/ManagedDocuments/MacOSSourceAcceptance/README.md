@@ -59,8 +59,13 @@ its capability advertisement omitted the global route consumed by Host. The
 corrected approved successor must be recorded explicitly; old d527 artifacts
 cannot pass the source capability gate.
 
-Use PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-v1. This selects the
-original runtime artifact family; it does not by itself prove the binary hash.
+Use PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-source-v1. This selects
+Dependencies/ManagedSourceMiddleware/Lib.xcframework and the separate public
+AnyEmbeddedBuild.pinkhaUnifiedManagedSourceV1 profile. The probe refuses the old
+d527 profile and requires nativeSourceCommit
+061dde6aa875bd275e1f45ce0763bee6de0d59b1. The qualified source manifest is
+bb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a.
+The selector and recorded commit alone do not prove which binary was linked.
 The Host client requires both managedSourceBinding=1 and
 managedSourceIdentityAdmission=1 from the actual native runtime. The asset gate
 also exercises the independently qualified source asset path. No fixture,

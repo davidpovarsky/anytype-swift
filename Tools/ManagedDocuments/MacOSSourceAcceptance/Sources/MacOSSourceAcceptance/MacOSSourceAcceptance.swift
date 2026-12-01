@@ -111,7 +111,10 @@ struct MacOSSourceAcceptance {
             "realUserData": .bool(false)
         ]
         do {
-            try require(AnyEmbeddedBuild.linked == .pinkhaUnifiedV1, "Original unified binary selection required.")
+            try require(AnyEmbeddedBuild.linked == .pinkhaUnifiedManagedSourceV1,
+                "The separately qualified source-v1 original native artifact is required.")
+            try require(runner.nativeSourceCommit == "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+                "Runner provenance must identify the exact qualified source-v1 native freeze.")
             let first = try await runtime.start(dataDirectory: directory,
                 network: .custom(nodeconfYAML: offlineNetwork), build: .linked)
             proof["runtimeVersion"] = .string(first.engineVersion)
