@@ -89,7 +89,7 @@ public final class AnyNativeManagedWorkspace {
     /// putting a close inside its own drain would create a dependency cycle.
     public func requestClose() async { await closeWorkspace() }
 
-    private func perform<Value: Sendable>(
+    func perform<Value: Sendable>(
         _ operation: @escaping @Sendable (AnyManagedWorkspaceService) async throws -> Value
     ) async throws -> Value {
         try requireCurrent()
