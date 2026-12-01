@@ -166,8 +166,8 @@ struct AnyManagedDocumentWorkflow: Sendable {
 /// dependency. This service creates no runtime, session, journal or credential.
 public struct AnyManagedWorkspaceService: Sendable {
     public var scope: AnyManagedDocumentTransport.Scope { documents.scope }
-    private let documents: AnyManagedDocumentTransport
-    private let journal: AnyProtectedCreationJournal
+    let documents: AnyManagedDocumentTransport
+    let journal: AnyProtectedCreationJournal
     private let workflow: AnyManagedDocumentWorkflow
     private let nativeWorkflow: AnyManagedNativeCreationWorkflow
 

@@ -59,7 +59,7 @@ public final class PinkhaEmbeddedManagedWorkspace {
     public let scope: Scope
     public var displayName: String { workspace.displayName }
     public var isCurrent: Bool { workspace.isCurrent }
-    private let workspace: AnyNativeManagedWorkspace
+    let workspace: AnyNativeManagedWorkspace
 
     init(_ workspace: AnyNativeManagedWorkspace) {
         self.workspace = workspace

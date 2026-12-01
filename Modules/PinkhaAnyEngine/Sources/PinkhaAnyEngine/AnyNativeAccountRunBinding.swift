@@ -139,6 +139,11 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
         if path.count == 7 {
             return method == "GET" || (method == "POST" && ["query", "creations"].contains(path[6]))
         }
+        if path[7] == "assets" && path[6] != "creations" {
+            if path.count == 8 { return method == "GET" || method == "POST" }
+            return method == "GET" && path.count == 10 && path[9] == "content" &&
+                AnyManagedAssetReference.isDigest(path[8])
+        }
         if path.count == 8 {
             if path[6] == "creations" {
                 return method == "GET" && canonicalManagedCreationUUID(path[7])
