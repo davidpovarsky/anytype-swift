@@ -70,7 +70,7 @@ let acceptanceTargets: [Target] = isManagedAcceptance ? [.target(
 
 let package = Package(
     name: "PinkhaAnyRuntime",
-    platforms: [.iOS("18.4")],
+    platforms: [.iOS("18.4"), .macOS(.v14)],
     products: [.library(name: "PinkhaAnyRuntime", targets: ["PinkhaAnyRuntime"])],
     dependencies: packageDependencies,
     targets: binaries + acceptanceTargets + [
