@@ -18,6 +18,17 @@ final class ManagedAssetsBindingTests: XCTestCase {
         XCTAssertFalse(AnyNativeAccountRunBinding.isManagedDocumentRoute(method: "GET", path: ["v1", "spaces", "native-space", "files", id, "content"]))
     }
 
+    func testManagedAssetReferencePublicInitializationChecksPathAndDigest() throws {
+        let digest = String(repeating: "a", count: 64)
+        let ref = try AnyManagedAssetReference(fileID: digest, objectID: "native-root", name: "בדיקה.pdf",
+            mime: "application/pdf", size: 4 * 1024 * 1024, sha256: digest)
+        XCTAssertEqual(ref.fileID, digest)
+        XCTAssertThrowsError(try AnyManagedAssetReference(fileID: digest, objectID: "foreign/root",
+            name: ref.name, mime: ref.mime, size: ref.size, sha256: digest))
+        XCTAssertThrowsError(try AnyManagedAssetReference(fileID: digest, objectID: "native-root",
+            name: ref.name, mime: ref.mime, size: ref.size, sha256: digest.uppercased()))
+    }
+
     func testManagedAssetHebrewFilenameAndBoundedFingerprint() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)

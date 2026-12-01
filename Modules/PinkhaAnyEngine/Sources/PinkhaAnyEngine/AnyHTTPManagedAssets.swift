@@ -21,8 +21,22 @@ public struct AnyManagedAssetReference: Sendable, Codable, Equatable {
         case name, mime, size, sha256
     }
 
+    public init(fileID: String, objectID: String, name: String, mime: String,
+                size: Int64, sha256: String) throws {
+        self.fileID = fileID
+        self.objectID = objectID
+        self.name = name
+        self.mime = mime
+        self.size = size
+        self.sha256 = sha256
+        try validate(objectID: objectID)
+    }
+
     func validate(objectID expectedID: String) throws {
-        guard Self.isDigest(fileID), Self.isDigest(sha256), objectID.utf8.elementsEqual(expectedID.utf8),
+        let path = ["v1", "pinkha", "bound", "spaces", "scope", "managed-documents",
+                    objectID, "assets", fileID, "content"]
+        guard AnyNativeAccountRunBinding.isManagedDocumentRoute(method: "GET", path: path),
+              Self.isDigest(sha256), objectID.utf8.elementsEqual(expectedID.utf8),
               (0...Int64(AnyManagedAssetSource.maximumBytes)).contains(size),
               Self.validName(name), Self.validMIME(mime) else {
             throw AnyEngineError.malformedResponse("managed asset identity")
