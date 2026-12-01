@@ -10,6 +10,7 @@ import ProtobufMessages
 @MainActor
 protocol EditorCapturedTextActionHandling: AnyObject {
     func changeCapturedText(_ text: SafeNSAttributedString, blockId: String) async throws
+    func changeCapturedLiteralCodeText(_ value: MiddlewareString, blockId: String) async throws
 }
 
 @MainActor
@@ -305,6 +306,23 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     private func changeText(_ text: SafeNSAttributedString, blockId: String,
                             observeDraft: Bool) async throws {
         let value = AttributedTextConverter.asMiddleware(attributedText: text.value)
+        try await changeText(value, blockId: blockId, observeDraft: observeDraft)
+    }
+
+    /// The explicitly prepared code row captures literal text before its UI
+    /// queue. Syntax-highlighting fonts/colors are presentation, not marks.
+    /// Generic attributed callers retain the original conversion and admission.
+    func changeCapturedLiteralCodeText(_ value: MiddlewareString, blockId: String) async throws {
+        guard localTextDrafts != nil,
+              document.infoContainer.get(id: blockId)?.textContent?.contentType == .code,
+              value.marks == MiddlewareString(text: value.text).marks else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
+        try await changeText(value, blockId: blockId, observeDraft: false)
+    }
+
+    private func changeText(_ value: MiddlewareString, blockId: String,
+                            observeDraft: Bool) async throws {
         let currentContent = document.infoContainer.get(id: blockId)?.textContent
         let modelMatches = currentContent.map {
             $0.text.utf8.elementsEqual(value.text.utf8) && $0.marks == value.marks

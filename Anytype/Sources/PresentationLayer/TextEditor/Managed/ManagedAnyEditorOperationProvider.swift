@@ -29,6 +29,7 @@ final class ManagedAnyEditorOperationProvider {
         try requireCurrent()
         return try ManagedAnyEditorOperations(
             ownerGeneration: ownerGeneration, engineStartedAt: engineStartedAt,
+            permitsLiteralCodeText: true,
             read: { [self] in try await read($0) },
             save: { [self] in try await save($0, blockID: $1, source: $2, operationID: $3) },
             reconcile: { [self] in

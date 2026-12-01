@@ -5,6 +5,11 @@ import Services
 
 final class CodeBlockView: UIView, BlockContentView {
     private var actionHandler: CodeBlockContentConfiguration.Actions?
+    private var preparedLiteralText: CodeBlockContentConfiguration.PreparedLiteralText?
+    private var lastAcceptedLiteral = ""
+    private var lastAcceptedSelection = NSRange(location: 0, length: 0)
+    private var applyingConfiguration = false
+    private var configurationRejected = false
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -25,14 +30,35 @@ final class CodeBlockView: UIView, BlockContentView {
     }
 
     func update(with configuration: CodeBlockContentConfiguration) {
+        if let prepared = configuration.preparedLiteralText {
+            do { try prepared.validateLiteral(configuration.anytypeText.attrString.string) }
+            catch {
+                // Programmatic replacement obeys the same bound before any
+                // assignment. Preserve the existing visible draft and caret.
+                configurationRejected = true
+                textView.isUserInteractionEnabled = false
+                codeSelectButton.isUserInteractionEnabled = false
+                prepared.reportError(error)
+                return
+            }
+        }
+        let samePreparedBlock = preparedLiteralText?.blockID.utf8.elementsEqual(
+            configuration.preparedLiteralText?.blockID.utf8 ?? "".utf8) == true
+        let preserveDraft = samePreparedBlock && configuration.preparedLiteralText.map {
+            $0.hasPendingInput() || textView.markedTextRange != nil
+        } == true
+        preparedLiteralText = configuration.preparedLiteralText
+        configurationRejected = false
         actionHandler = configuration.actions
-        applyNewConfiguration(configuration: configuration)
+        applyNewConfiguration(configuration: configuration, preserveDraft: preserveDraft,
+                              preserveSelection: samePreparedBlock)
     }
 
     func update(with state: UICellConfigurationState) {
         textView.isOpenedForPreview = state.isLocked
-        codeSelectButton.isUserInteractionEnabled = !state.isLocked
-        textView.isUserInteractionEnabled = state.isEditing
+        codeSelectButton.isUserInteractionEnabled = !state.isLocked &&
+            preparedLiteralText == nil && !configurationRejected
+        textView.isUserInteractionEnabled = state.isEditing && !configurationRejected
     }
 
     // MARK: - Setup view
@@ -57,13 +83,35 @@ final class CodeBlockView: UIView, BlockContentView {
         }
     }
 
-    private func applyNewConfiguration(configuration: CodeBlockContentConfiguration) {
+    private func applyNewConfiguration(configuration: CodeBlockContentConfiguration,
+                                       preserveDraft: Bool, preserveSelection: Bool) {
         codeSelectButton.setText(configuration.codeLanguage.title)
+        codeSelectButton.isUserInteractionEnabled = preparedLiteralText == nil
         textStorage.language = configuration.codeLanguage.higlighterCode
         textStorage.highlightr.setTheme(to: traitCollection.userInterfaceStyle.themeName)
-    
-        textStorage.highlightr.highlight(configuration.anytypeText.attrString.string, as: configuration.codeLanguage.higlighterCode).flatMap {
-            textStorage.setAttributedString($0)
+
+        if preparedLiteralText != nil {
+            if !preserveDraft {
+                let literal = configuration.anytypeText.attrString.string
+                if !(textView.text ?? "").utf8.elementsEqual(literal.utf8) {
+                    let selection = textView.selectedRange
+                    applyingConfiguration = true
+                    let highlighted = textStorage.highlightr.highlight(literal,
+                        as: configuration.codeLanguage.higlighterCode)
+                    textStorage.setAttributedString(highlighted ??
+                        NSAttributedString(string: literal, attributes: [.font: UIFont.code]))
+                    if preserveSelection { restoreSelection(selection) }
+                    applyingConfiguration = false
+                }
+                lastAcceptedLiteral = literal
+                lastAcceptedSelection = textView.selectedRange
+            }
+        } else {
+            // Keep the ordinary original editor's highlighting route unchanged.
+            textStorage.highlightr.highlight(configuration.anytypeText.attrString.string,
+                as: configuration.codeLanguage.higlighterCode).flatMap {
+                textStorage.setAttributedString($0)
+            }
         }
         
         let backgroundColor = configuration.backgroundColor.map {
@@ -71,6 +119,21 @@ final class CodeBlockView: UIView, BlockContentView {
         } ?? UIColor.VeryLight.grey
         contentView.backgroundColor = backgroundColor
         textView.backgroundColor = backgroundColor
+    }
+
+    private func restoreSelection(_ selection: NSRange) {
+        let length = (textView.text ?? "").utf16.count
+        let location = min(selection.location, length)
+        textView.selectedRange = NSRange(location: location,
+            length: min(selection.length, length - location))
+    }
+
+    private func restoreLastAcceptedLiteral() {
+        applyingConfiguration = true
+        textStorage.setAttributedString(NSAttributedString(string: lastAcceptedLiteral,
+            attributes: [.font: UIFont.code]))
+        restoreSelection(lastAcceptedSelection)
+        applyingConfiguration = false
     }
     
     // MARK: - Views
@@ -129,17 +192,66 @@ private class LockableTextView: UITextView {
 }
 
 extension CodeBlockView: UITextViewDelegate {
+    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange,
+                  replacementText text: String) -> Bool {
+        guard let prepared = preparedLiteralText else { return true }
+        let current = textView.text ?? ""
+        guard !configurationRejected, range.location != NSNotFound,
+              range.location <= current.utf16.count,
+              range.length <= current.utf16.count - range.location else { return false }
+        do {
+            // A replacement larger than the whole admitted body can be
+            // rejected before allocating a second combined copy.
+            try prepared.validateLiteral(text)
+            let candidate = (current as NSString).replacingCharacters(in: range, with: text)
+            try prepared.validateUserInput(candidate)
+            return true
+        } catch {
+            prepared.reportError(error)
+            return false
+        }
+    }
+
     func textViewShouldBeginEditing(_ textView: UITextView) -> Bool {
         actionHandler?.becomeFirstResponder()
         return true
     }
 
     func textViewDidChange(_ textView: UITextView) {
-        actionHandler?.textDidChange(textView)
+        guard !applyingConfiguration else { return }
+        if let prepared = preparedLiteralText {
+            let literal = textView.text ?? ""
+            do {
+                try prepared.validateLiteral(literal)
+                try prepared.acceptInput(literal, textView.markedTextRange != nil)
+                lastAcceptedLiteral = literal
+                lastAcceptedSelection = textView.selectedRange
+            } catch {
+                // Defensive handling for an external/programmatic delegate
+                // call that did not pass shouldChange. No invalid value is
+                // submitted or substituted for the retained valid draft.
+                restoreLastAcceptedLiteral()
+                prepared.reportError(error)
+            }
+        } else {
+            actionHandler?.textDidChange(textView)
+        }
  
         if textView.isLayoutNeeded {
             actionHandler?.textBlockSetNeedsLayout()
         }
+    }
+
+    func textViewDidChangeSelection(_ textView: UITextView) {
+        guard preparedLiteralText != nil, !applyingConfiguration,
+              (textView.text ?? "").utf8.elementsEqual(lastAcceptedLiteral.utf8) else { return }
+        lastAcceptedSelection = textView.selectedRange
+    }
+
+    func textViewDidEndEditing(_ textView: UITextView) {
+        guard let prepared = preparedLiteralText, prepared.hasPendingInput(),
+              textView.markedTextRange == nil else { return }
+        textViewDidChange(textView)
     }
 }
 

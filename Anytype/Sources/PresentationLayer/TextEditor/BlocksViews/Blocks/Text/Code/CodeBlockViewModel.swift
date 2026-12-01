@@ -13,6 +13,7 @@ struct CodeBlockViewModel: BlockViewModelProtocol {
     let handler: any BlockActionHandlerProtocol
     let editorCollectionController: EditorBlockCollectionController
     let showCodeSelection: @MainActor (BlockInformation) -> ()
+    let literalTextInput: (any EditorLiteralCodeTextInput)?
 
     func makeContentConfiguration(maxWidth width: CGFloat) -> any UIContentConfiguration {
         guard case let .text(content) = info.content else {
@@ -36,7 +37,8 @@ struct CodeBlockViewModel: BlockViewModelProtocol {
                 },
                 showCodeSelection: { showCodeSelection(info) }, 
                 textBlockSetNeedsLayout: { editorCollectionController.itemDidChangeFrame(item: .block(self)) }
-            )
+            ),
+            preparedLiteralText: literalTextInput?.configuration(blockID: info.id, handler: handler)
         ).cellBlockConfiguration(
             dragConfiguration: .init(id: info.id),
             styleConfiguration: CellStyleConfiguration(backgroundColor: info.backgroundColor?.backgroundColor.color)

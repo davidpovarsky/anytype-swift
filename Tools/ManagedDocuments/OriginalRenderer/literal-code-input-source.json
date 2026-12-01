@@ -1,0 +1,67 @@
+{
+  "schema": "pinkha-original-literal-code-input/1",
+  "baseCommit": "6ac6961fc3f3e338b58718cfc31ce396cfed5d77",
+  "projectionSource": "dffbe480b19f61f4ec99be6695a763cacff3b55b",
+  "owner": "PRO-02 native_editor",
+  "module": "PinkhaAnyOriginalEditor",
+  "compileCondition": "PINKHA_MANAGED_ORIGINAL_EDITOR",
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "files": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorPageServiceDependencies.swift",
+      "beforeSHA256": "2e7f614e4ef9a3e72f6d2cb6d7084705da28177a21de773f964b9c84a12fb3f2",
+      "sha256": "ea42a6bb3c0137cf2b784824d751ab1df9c1e1cf5258dd4ba2adc0d5bd21f057"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Code/CodeBlockContentConfiguration.swift",
+      "beforeSHA256": "e81abdba64ea8e1c02663a91826b1fb190a3af7be7b364fd4b8d77ab928c17b4",
+      "sha256": "9664af65fd56808c2de8fd5008a84e41482074b203cb21e5eaba522e688fb920"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Code/CodeBlockView.swift",
+      "beforeSHA256": "cfe7619392807980e945e4b4502288c7380b9430022ffb036fddb407e330d53f",
+      "sha256": "43d532f25f445fafd8c4ac08aae26a86056cc4f191f57fa79e94c9b4688e70a9"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Code/CodeBlockViewModel.swift",
+      "beforeSHA256": "bb1bd4b35c77ac4cbfbc151b6b0233a2697b12359777daa62fe8cdb004d3eb5e",
+      "sha256": "5b4b0d47d27f0234bf771c1e287cd392666f55efb35081360256e4073a061064"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Models/BlockViewModelBuilder.swift",
+      "beforeSHA256": "e5d3c182edc3b27c0ee68a3553eab4a10d881a289666e7657c803f0d1d4cce8c",
+      "sha256": "a78d4e7883f22b775b598b5322e156f5ff30b08fdd7399c92432497be42aeff9"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedOriginalEditorMount.swift",
+      "beforeSHA256": "53cbb801ea211e67a62eef425b849e85c251eb2d88a91165c622a73c5760a18e",
+      "sha256": "8eddc455d6f151fa8f6043ec48d30335ee1825c2e917aaa5f131e3417d441878"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCodeRowInput.swift",
+      "beforeSHA256": null,
+      "sha256": "e00a39d6dc45832359bcbfc5c1e268b9bc675f7103afbf62d90553b4040c8ef6"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyEditorOperationProvider.swift",
+      "beforeSHA256": "2341f61c33037842c16244bad641d97294463ef4f1aa4c6e21fc976d4353c877",
+      "sha256": "a21119ea4664236621f66d3694e1213fb258e4a0508d598b52ab5d0fc706f9c1"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+      "beforeSHA256": "46740707a58f226a036eefb45ae5e643871d5a011408eef1ab5ac2b551ff3d45",
+      "sha256": "75836691ddb2fdce3707f3813bfbf82566404b16ef916d88c4dfd82835e0b1c6"
+    },
+    {
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCodeRowTests.swift",
+      "beforeSHA256": null,
+      "sha256": "be93f6459b460c0e70e54303e4554ce9fe7fcedb52f2659ab09fcdd560dd5d8a"
+    }
+  ],
+  "nativeBinaryChanged": false,
+  "secondEngineOrStore": false,
+  "tests": [
+    "ManagedAnyCodeRowTests/testPreparedCodeRowCapturesLiteralInputAndPreservesPendingTextAndSelection",
+    "ManagedAnyCodeRowTests/testCodeInputRejectsBoundsBeforeAssignmentAndKeepsPriorDraftOnInvalidReplacement"
+  ]
+}

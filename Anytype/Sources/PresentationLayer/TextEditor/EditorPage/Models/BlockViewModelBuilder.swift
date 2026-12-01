@@ -327,7 +327,8 @@ final class BlockViewModelBuilder {
                     editorCollectionController: blockCollectionController,
                     showCodeSelection: { [weak self] info in
                         self?.output?.onSelectCodeLanguage(objectId: documentId, spaceId: spaceId, blockId: blockId)
-                    }
+                    },
+                    literalTextInput: serviceDependencies?.literalCodeTextInput
                 )
             default:
                 return makeTextBlockViewModel(

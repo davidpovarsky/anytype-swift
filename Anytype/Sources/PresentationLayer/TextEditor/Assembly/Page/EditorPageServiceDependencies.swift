@@ -46,6 +46,15 @@ struct EditorPageServiceDependencies {
     let permitsEmptyBlockIdentityFork: Bool
     let permitsBlockCreation: Bool
     let textRowObjectLinks: EditorTextRowObjectLinkServices?
+    var literalCodeTextInput: (any EditorLiteralCodeTextInput)? = nil
+}
+
+/// An explicit prepared code-input route. The ordinary original editor leaves
+/// it absent and keeps its existing attributed-text behavior.
+@MainActor
+protocol EditorLiteralCodeTextInput: AnyObject {
+    func configuration(blockID: String, handler: any BlockActionHandlerProtocol)
+        -> CodeBlockContentConfiguration.PreparedLiteralText
 }
 
 /// Qualified original object-link routing is separate from ordinary web links.

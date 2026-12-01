@@ -59,6 +59,7 @@ private final class ManagedAnyOriginalLifetime {
     weak var viewController: UIViewController?
     private(set) var retired = false
     var observationTask: Task<Void, Never>?
+    var codeTextInput: ManagedAnyCodeRowInput?
 
     init(document: ManagedAnyDocument, owner: EditorDocumentWriteOwner,
          drained: ManagedAnyOriginalDrain) {
@@ -71,12 +72,14 @@ private final class ManagedAnyOriginalLifetime {
         guard !retired else { return }
         retired = true
         observationTask?.cancel()
+        codeTextInput?.retire()
         viewController?.viewIfLoaded?.isUserInteractionEnabled = false
         owner.retire()
         document.retire()
     }
 
     func drain() async {
+        await codeTextInput?.drain()
         await document.drain()
         await drained.wait(for: owner)
         // This task never closes/drains its own workspace. Revocation cancelled
@@ -94,7 +97,8 @@ private final class ManagedAnyOriginalLifetime {
 /// Keep the mount until close succeeds. A pending native intention or a newer
 /// undispatched UIKit draft prevents ordinary close. Forced account revocation
 /// still retires/drains the original owners and retains the original intention.
-/// Headings, code, tables, attachments and other unqualified rich blocks remain
+/// Literal code bodies use a distinct bounded input route; language changes,
+/// headings, tables, attachments and other unqualified rich blocks remain
 /// preserved/read-only in the first adapter; their original renderer types do
 /// not by themselves qualify a managed write capability.
 @MainActor
@@ -178,6 +182,9 @@ public final class AnyManagedOriginalEditorMount {
             let ui = ManagedAnyHostUI(host: host)
             let unavailable = ManagedAnyUnavailableServices()
             let localEvents = ManagedAnyLocalEvents(document: document)
+            let codeTextInput = ManagedAnyCodeRowInput(document: document, owner: owner,
+                localEvents: localEvents, onError: { ui.report($0) })
+            lifetime.codeTextInput = codeTextInput
             let text = ManagedAnyOwnedTextService(owner: owner,
                                                   service: ManagedAnyTextService(document: document))
             let presentation = EditorPreparedPresentation(
@@ -229,7 +236,8 @@ public final class AnyManagedOriginalEditorMount {
                 blockPublicationLifetime: document.editorWriteLifetime,
                 permitsEmptyBlockIdentityFork: false,
                 permitsBlockCreation: false,
-                textRowObjectLinks: nil)
+                textRowObjectLinks: nil,
+                literalCodeTextInput: codeTextInput)
             let state = try EditorPageModuleAssembly().buildStateModel(
                 data: data, preparedDocument: document, owner: owner,
                 serviceDependencies: services, output: ui,
