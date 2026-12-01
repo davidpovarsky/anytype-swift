@@ -26,6 +26,11 @@ func (o *Object) managedSourceCapacityValidatorLocked(ctx context.Context, ch cr
 	if err != nil {
 		return nil, err
 	}
+	return managedSourceAppendCapacity(ctx, snapshot, charge, previous), nil
+}
+
+func managedSourceAppendCapacity(ctx context.Context, snapshot ManagedSourceSnapshot, charge int,
+	previous objecttree.ChangeValidator) objecttree.ChangeValidator {
 	return func(candidate objecttree.StorageChange) error {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -33,12 +38,13 @@ func (o *Object) managedSourceCapacityValidatorLocked(ctx context.Context, ch cr
 		if !structuralHistorySameSet(candidate.PrevIds, snapshot.Heads) {
 			return managedsource.ErrObsolete
 		}
-		if snapshot.ProofBytes+len(candidate.RawChange)+charge > managedSourceProofLimit {
+		if len(snapshot.seen) >= managedSourceProofNodes ||
+			snapshot.ProofBytes+len(candidate.RawChange)+charge > managedSourceProofLimit {
 			return managedsource.ErrCapacity
 		}
 		if previous != nil {
 			return previous(candidate)
 		}
 		return nil
-	}, nil
+	}
 }

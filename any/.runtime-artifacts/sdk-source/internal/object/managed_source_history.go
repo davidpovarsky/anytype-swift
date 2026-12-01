@@ -14,7 +14,10 @@ import (
 	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
 )
 
-const managedSourceProofLimit = 32 << 20
+const (
+	managedSourceProofLimit = 32 << 20
+	managedSourceProofNodes = 2048
+)
 
 type ManagedSourceCommit struct {
 	OperationDigest, Fingerprint, ContentFingerprint, SourceHash, PayloadHash, Previous string
@@ -205,7 +208,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 		if seen[id] {
 			continue
 		}
-		if len(seen) >= 2048 {
+		if len(seen) >= managedSourceProofNodes {
 			return result, managedsource.ErrUnknown
 		}
 		attached, readErr := o.tree.GetChange(id)
