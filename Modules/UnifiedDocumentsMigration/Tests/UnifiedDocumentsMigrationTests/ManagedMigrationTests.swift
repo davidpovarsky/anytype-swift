@@ -77,7 +77,7 @@ final class ManagedMigrationTests: XCTestCase {
         XCTAssertEqual(rollback.preparation.target, receipt.target)
         XCTAssertEqual(try view.entry(plan.migrationID).state, .prepared)
         let replay = try await coordinator.prepare(plan)
-        XCTAssertEqual(try MigrationCodec.encode(replay), MigrationCodec.encode(receipt))
+        XCTAssertEqual(try MigrationCodec.encode(replay), try MigrationCodec.encode(receipt))
         let counts = await backend.counts()
         XCTAssertEqual(counts.created, 1)
         XCTAssertEqual(counts.attached, 1)
