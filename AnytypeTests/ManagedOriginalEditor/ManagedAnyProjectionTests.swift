@@ -6,7 +6,7 @@ import PinkhaKit
 import ProtobufMessages
 import Services
 import XCTest
-@testable import Anytype
+@testable import PinkhaAnyOriginalEditor
 import UnifiedDocumentsSDK
 
 /// Component fixtures for the NEW projection boundary. These do not qualify
