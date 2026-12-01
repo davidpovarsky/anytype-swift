@@ -1,0 +1,327 @@
+#if PINKHA_MANAGED_ORIGINAL_EDITOR
+import Foundation
+import PinkhaAnyEngine
+import PinkhaAnyHost
+import PinkhaKit
+import ProtobufMessages
+import Services
+import XCTest
+@testable import Anytype
+import UnifiedDocumentsSDK
+
+/// Component fixtures for the NEW projection boundary. These do not qualify
+/// the native engine, the full renderer mount, or an authenticated native ACK.
+/// The experimental real Anytype target must explicitly define the flag above.
+@MainActor
+final class ManagedAnyProjectionTests: XCTestCase {
+    func testExactSourceNoOpPreservesOriginalDelimitersUnicodeAndScopedAnchor() throws {
+        let anchor = try PinkhaSemanticTextAnchor(spaceID: "space", objectID: "object",
+            id: UUID(uuidString: "604e67b2-b093-498f-b456-a4fc3f9c5792")!)
+        let source = "**שָׁלוֹם 😀** [e\u{0301}](https://example.org/a) [מקור](" + anchor.markerString + ")"
+        let model = try ManagedAnyInlineCodec.read(source: source, literal: false,
+                                                   spaceID: "space", objectID: "object")
+        let roundtrip = try ManagedAnyInlineCodec.replacing(source: source, literal: false,
+            with: model, spaceID: "space", objectID: "object")
+        XCTAssertEqual(Data(roundtrip.utf8), Data(source.utf8))
+        XCTAssertEqual(try AnyInlineMarkdown(roundtrip).semanticText().marks.first?.anchor, anchor)
+        XCTAssertThrowsError(try ManagedAnyInlineCodec.read(source: source, literal: false,
+            spaceID: "foreign", objectID: "object"))
+    }
+
+    func testSupportedMarkUsesWholeUTF16ScalarAndUnknownMarksFailClosed() throws {
+        var marks = Anytype_Model_Block.Content.Text.Marks()
+        marks.marks = [Self.mark(.bold, from: 1, to: 3)]
+        let value = MiddlewareString(text: "א😀ב", marks: marks)
+        let source = try ManagedAnyInlineCodec.replacing(source: "א😀ב", literal: false,
+            with: value, spaceID: "space", objectID: "object")
+        let parsed = try ManagedAnyInlineCodec.read(source: source, literal: false,
+            spaceID: "space", objectID: "object")
+        XCTAssertEqual(Data(parsed.text.utf8), Data(value.text.utf8))
+        XCTAssertEqual(parsed.marks, marks)
+
+        marks.marks = [Self.mark(.bold, from: 1, to: 2)]
+        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: "א😀ב", literal: false,
+            with: .init(text: "א😀ב", marks: marks), spaceID: "space", objectID: "object")) { error in
+            XCTAssertEqual(error as? ManagedAnyEditorError, .invalidMarks)
+        }
+        marks.marks = [Self.mark(.underscored, from: 0, to: 1)]
+        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: "א😀ב", literal: false,
+            with: .init(text: "א😀ב", marks: marks), spaceID: "space", objectID: "object")) { error in
+            XCTAssertEqual(error as? ManagedAnyEditorError, .unsupportedInline)
+        }
+        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: "א😀ב", literal: true,
+            with: value, spaceID: "space", objectID: "object"))
+    }
+
+    func testProjectionRetainsNativeIdentityOpaqueFieldsAndUnknownAncestor() async throws {
+        let fixture = try ManagedProjectionFixture()
+        let probe = ManagedProjectionProbe(fixture: fixture)
+        let document = try fixture.document(probe: probe)
+        try await document.open()
+        XCTAssertEqual(document.objectId, fixture.reference.nativeObjectID)
+        XCTAssertEqual(document.reference.logicalID, fixture.reference.logicalID)
+        XCTAssertEqual(document.editableBlockIDs, ["p"])
+        XCTAssertEqual(document.children.map(\.id), ["p", "future", "inside"])
+        XCTAssertEqual(document.infoContainer.get(id: "future")?.content, .unsupported)
+        XCTAssertEqual(document.infoContainer.get(id: "inside")?.content, .unsupported)
+        let retained = try XCTUnwrap(document.retainedSnapshot)
+        XCTAssertEqual(retained.responses.blockQuery, fixture.initial.responses.blockQuery)
+        XCTAssertEqual(retained.responses.object, fixture.initial.responses.object)
+        XCTAssertEqual(retained.nativeObject["unrecognized"], fixture.initial.nativeObject["unrecognized"])
+        XCTAssertTrue(document.permissions.canEditBlocks)
+        try await document.setText(contextID: "object", blockID: "p", value: .init(text: "old"))
+        let stats = await probe.stats()
+        XCTAssertEqual(stats.saves, 0, "An exact source no-op must not dispatch")
+        try await document.close()
+    }
+
+    func testWrongOwnerSnapshotCannotOpenAndDoesNotDispatch() async throws {
+        let fixture = try ManagedProjectionFixture()
+        let probe = ManagedProjectionProbe(fixture: fixture)
+        let wrong = try ManagedAnyEditorOperations(ownerGeneration: UUID(), engineStartedAt: fixture.run,
+            read: { _ in await probe.read() },
+            save: { base, block, source, operation in
+                try await probe.save(base: base, blockID: block, source: source, operationID: operation)
+            }, validate: {})
+        let document = try ManagedAnyDocument(reference: fixture.reference, operations: wrong)
+        do { try await document.open(); XCTFail("Foreign owner snapshot was accepted") }
+        catch { XCTAssertEqual(error as? ManagedAnyEditorError, .wrongDocument) }
+        XCTAssertFalse(document.isOpened)
+        XCTAssertFalse(document.permissions.canEditBlocks)
+        let stats = await probe.stats()
+        XCTAssertEqual(stats.saves, 0)
+    }
+
+    func testOptimisticEventsNeverRefreshAndEarlyDraftSurvivesPredecessorACK() async throws {
+        let fixture = try ManagedProjectionFixture()
+        let probe = ManagedProjectionProbe(fixture: fixture, holdSave: true)
+        let document = try fixture.document(probe: probe)
+        let events = ManagedAnyLocalEvents(document: document)
+        try await document.open()
+        try events.textWillEnqueue(contextId: "object", blockId: "p", text: .init(text: "first"))
+        let write = Task { @MainActor in
+            try await document.setText(contextID: "object", blockID: "p", value: .init(text: "first"))
+        }
+        await probe.waitUntilSaveEntered()
+        // Exact original handler ordering: the second display edit is captured
+        // BEFORE its task awaits the first operation. It has not called save.
+        try events.textWillEnqueue(contextId: "object", blockId: "p", text: .init(text: "later visible draft"))
+        await events.send(contextId: "object", localEvents: [.setText(blockId: "p", text: .init(text: "first"))])
+        let beforeACK = await probe.stats()
+        XCTAssertEqual(beforeACK.reads, 1)
+        XCTAssertEqual(document.pendingTextEdit?.inlineSource, "first")
+        XCTAssertEqual(document.undispatchedTextDrafts.first?.value.text, "later visible draft")
+        await probe.releaseSave()
+        try await write.value
+        XCTAssertNil(document.pendingTextEdit)
+        XCTAssertEqual(document.retainedSnapshot?.blocks.first?.text, "first")
+        XCTAssertEqual(document.infoContainer.get(id: "p")?.textContent?.text, "old",
+                       "ACK must not publish a model replacement over the later display draft")
+        XCTAssertEqual(document.undispatchedTextDrafts.first?.base.nativeVersion, fixture.initial.nativeVersion)
+        XCTAssertFalse(document.permissions.canEditBlocks)
+        do { try await document.close(); XCTFail("Close silently discarded the later draft") }
+        catch { XCTAssertEqual(error as? ManagedAnyEditorError, .undispatchedDraft) }
+    }
+
+    func testUncertainWriteRetainsExactIntentAndOnlyExplicitHistoricalReconciliationClearsIt() async throws {
+        let fixture = try ManagedProjectionFixture()
+        let probe = ManagedProjectionProbe(fixture: fixture, loseAcknowledgement: true)
+        let document = try fixture.document(probe: probe)
+        try await document.open()
+        do {
+            try await document.setText(contextID: "object", blockID: "p", value: .init(text: "committed but lost"))
+            XCTFail("Uncertain save was reported as success")
+        } catch { XCTAssertNotNil(error as? UnifiedDocumentFailure) }
+        let original = try XCTUnwrap(document.pendingTextEdit)
+        do {
+            try await document.setText(contextID: "object", blockID: "p", value: .init(text: "newer unsent"))
+            XCTFail("Pending native intention was silently replaced")
+        } catch { XCTAssertEqual(error as? ManagedAnyEditorError, .pendingWrite(original.operationID)) }
+        XCTAssertEqual(document.pendingTextEdit?.operationID, original.operationID)
+        XCTAssertEqual(document.pendingTextEdit?.base.responses.blockQuery, original.base.responses.blockQuery)
+        try await document.reconcilePendingTextEdit(operationID: original.operationID)
+        let stats = await probe.stats()
+        XCTAssertEqual(stats.saves, 1)
+        XCTAssertEqual(stats.reconciliations.count, 1)
+        XCTAssertEqual(stats.reconciliations.first?.operationID, original.operationID)
+        XCTAssertEqual(stats.reconciliations.first?.base.nativeVersion, original.base.nativeVersion)
+        XCTAssertEqual(stats.reconciliations.first?.base.engineStartedAt, original.base.engineStartedAt)
+        XCTAssertEqual(stats.reconciliations.first?.inlineSource, original.inlineSource)
+        XCTAssertNil(document.pendingTextEdit)
+        XCTAssertEqual(document.lastAcknowledgement?.strength, .historicalMutation)
+        XCTAssertNil(document.lastAcknowledgement?.observedEditorVersion)
+        XCTAssertEqual(document.retainedSnapshot?.blocks.first?.text, "committed but lost")
+        XCTAssertEqual(document.undispatchedTextDrafts.first?.value.text, "newer unsent")
+    }
+
+    func testMissingHistoricalProofDoesNotRetryOrClearPendingFromMatchingText() async throws {
+        let fixture = try ManagedProjectionFixture()
+        let probe = ManagedProjectionProbe(fixture: fixture, loseAcknowledgement: true, proofAvailable: false)
+        let document = try fixture.document(probe: probe)
+        try await document.open()
+        do { try await document.setText(contextID: "object", blockID: "p", value: .init(text: "same current text")) }
+        catch { /* Intended uncertain fixture. */ }
+        let original = try XCTUnwrap(document.pendingTextEdit)
+        do { try await document.reconcilePendingTextEdit(operationID: original.operationID); XCTFail("Absent proof cleared pending") }
+        catch { XCTAssertEqual(error as? UnifiedDocumentFailure, .unresolvedWrite(original.operationID)) }
+        XCTAssertEqual(document.pendingTextEdit?.operationID, original.operationID)
+        XCTAssertNil(document.lastAcknowledgement)
+        let stats = await probe.stats()
+        XCTAssertEqual(stats.saves, 1)
+        XCTAssertEqual(stats.reads, 1, "Matching current text is not consulted as a write receipt")
+    }
+
+    func testRetirementStopsNewAdmissionsAndDrainKeepsAdmittedWrite() async throws {
+        let fixture = try ManagedProjectionFixture()
+        let probe = ManagedProjectionProbe(fixture: fixture, holdSave: true)
+        let document = try fixture.document(probe: probe)
+        try await document.open()
+        let write = Task { @MainActor in
+            try await document.setText(contextID: "object", blockID: "p", value: .init(text: "admitted"))
+        }
+        await probe.waitUntilSaveEntered()
+        document.retire()
+        let draining = Task { await document.drain(); return await probe.completedSave() }
+        do { try await document.setText(contextID: "object", blockID: "p", value: .init(text: "late")); XCTFail("Retired model admitted a write") }
+        catch { XCTAssertEqual(error as? ManagedAnyEditorError, .retired) }
+        await Task.yield()
+        await probe.releaseSave()
+        do { try await write.value; XCTFail("Retired document published new state") }
+        catch { XCTAssertEqual(error as? ManagedAnyEditorError, .retired) }
+        let completedBeforeDrain = await draining.value
+        XCTAssertTrue(completedBeforeDrain)
+        XCTAssertNotNil(document.lastAcknowledgement, "A known receipt survives failed current-owner delivery")
+        XCTAssertNotNil(document.pendingTextEdit, "Retirement cannot silently delete the original intention")
+        XCTAssertFalse(document.isOpened)
+        let stats = await probe.stats()
+        XCTAssertEqual(stats.saves, 1)
+    }
+
+    private static func mark(_ type: Anytype_Model_Block.Content.Text.Mark.TypeEnum,
+                             from: Int32, to: Int32) -> Anytype_Model_Block.Content.Text.Mark {
+        var value = Anytype_Model_Block.Content.Text.Mark()
+        value.type = type; value.range.from = from; value.range.to = to
+        return value
+    }
+}
+
+private struct ManagedProjectionFixture: Sendable {
+    let generation: UUID
+    let run: String
+    let reference: UnifiedDocumentReference
+    let initial: UnifiedDocumentSnapshot
+
+    init() throws {
+        let generation = UUID(), run = "fixture-native-run"
+        self.generation = generation; self.run = run
+        let scope = try UnifiedDocumentScope(accountID: "account", workspaceID: "workspace", spaceID: "space")
+        let reference = try UnifiedDocumentReference(scope: scope, logicalID: UUID(), nativeObjectID: "object")
+        self.reference = reference
+        initial = try Self.snapshot(reference: reference, generation: generation, run: run, text: "old", version: "v1")
+    }
+
+    @MainActor
+    func document(probe: ManagedProjectionProbe) throws -> ManagedAnyDocument {
+        let operations = try ManagedAnyEditorOperations(ownerGeneration: generation, engineStartedAt: run,
+            read: { _ in await probe.read() },
+            save: { base, block, source, operation in
+                try await probe.save(base: base, blockID: block, source: source, operationID: operation)
+            },
+            reconcile: { base, block, source, operation in
+                try await probe.reconcile(base: base, blockID: block, source: source, operationID: operation)
+            }, validate: {})
+        return try ManagedAnyDocument(reference: reference, operations: operations)
+    }
+
+    func current(text: String) throws -> UnifiedDocumentSnapshot {
+        try Self.snapshot(reference: reference, generation: generation, run: run, text: text, version: "v2")
+    }
+
+    func receipt(operationID: UUID, current: UnifiedDocumentSnapshot?) -> UnifiedEditResult {
+        .init(acknowledgement: .init(operationID: operationID, document: reference,
+            strength: .historicalMutation, nativeVersionID: "fixture-history-proof", observedEditorVersion: nil,
+            nativeResponse: Data("component fixture only".utf8)), currentSnapshot: current)
+    }
+
+    private static func snapshot(reference: UnifiedDocumentReference, generation: UUID, run: String,
+                                 text: String, version: String) throws -> UnifiedDocumentSnapshot {
+        func block(_ id: String, _ type: String, _ text: String, _ parent: String, _ position: String) -> AnyJSON {
+            .object(["id": .string(id), "type": .string(type), "text": .string(text),
+                     "nav": .object(["parentId": .string(parent), "pos": .string(position)]),
+                     "_ver": .object(["*": .string(version)]), "style": .object([:]),
+                     "opaque": .object(["integer": .integer(9_007_199_254_740_993), "text": .string("e\u{0301}")])])
+        }
+        let rows: AnyJSON = .object(["records": .array([
+            block("p", "paragraph", text, "", "a"),
+            block("future", "future-native-widget", "", "", "b"),
+            block("inside", "paragraph", "preserve", "future", "a")
+        ]), "total": .integer(3), "hasNext": .bool(false)])
+        let object: AnyJSON = .object(["id": .string(reference.nativeObjectID), "spaceId": .string(reference.scope.spaceID),
+            "any": .object(["name": .string("עברית"), "type": .string("page")]),
+            "_ver": .object(["*": .string(version)]), "_applySeq": .integer(1),
+            "unrecognized": .object(["hanlin": .string("retain exact original native object"),
+                                       "n": .integer(9_007_199_254_740_993)])])
+        let native = try AnyEditorSnapshot(spaceID: reference.scope.spaceID, objectID: reference.nativeObjectID,
+                                          title: "עברית", response: rows)
+        let encode = JSONEncoder()
+        let responses = try UnifiedNativeResponses(
+            identity: encode.encode(AnyJSON.object(["logicalId": .string(reference.logicalID.uuidString.lowercased()),
+                                                   "objectId": .string(reference.nativeObjectID)])),
+            object: encode.encode(AnyJSON.object(["objectId": .string(reference.nativeObjectID), "record": object])),
+            blockQuery: encode.encode(rows),
+            markdown: encode.encode(AnyJSON.object(["version": .string(version), "content": .string(text)])))
+        return .init(reference: reference, nativeVersion: version, engineStartedAt: run, ownerGeneration: generation,
+                     native: native, nativeObject: object, markdown: text, responses: responses)
+    }
+}
+
+private actor ManagedProjectionProbe {
+    let fixture: ManagedProjectionFixture
+    var snapshot: UnifiedDocumentSnapshot
+    var readCount = 0
+    var saveCalls: [ManagedAnyPendingTextEdit] = []
+    var reconciliationCalls: [ManagedAnyPendingTextEdit] = []
+    var holdSave: Bool
+    var loseAcknowledgement: Bool
+    let proofAvailable: Bool
+    var saveFinished = false
+    var release: CheckedContinuation<Void, Never>?
+    var entered: [CheckedContinuation<Void, Never>] = []
+
+    init(fixture: ManagedProjectionFixture, holdSave: Bool = false,
+         loseAcknowledgement: Bool = false, proofAvailable: Bool = true) {
+        self.fixture = fixture; snapshot = fixture.initial; self.holdSave = holdSave
+        self.loseAcknowledgement = loseAcknowledgement; self.proofAvailable = proofAvailable
+    }
+
+    func read() -> UnifiedDocumentSnapshot { readCount += 1; return snapshot }
+
+    func save(base: UnifiedDocumentSnapshot, blockID: String, source: String,
+              operationID: UUID) async throws -> UnifiedEditResult {
+        saveCalls.append(.init(operationID: operationID, base: base, blockID: blockID, inlineSource: source))
+        let waiters = entered; entered.removeAll(); waiters.forEach { $0.resume() }
+        if holdSave { await withCheckedContinuation { release = $0 } }
+        snapshot = try fixture.current(text: source)
+        saveFinished = true
+        if loseAcknowledgement { loseAcknowledgement = false; throw UnifiedDocumentFailure.unresolvedWrite(operationID) }
+        return fixture.receipt(operationID: operationID, current: snapshot)
+    }
+
+    func reconcile(base: UnifiedDocumentSnapshot, blockID: String, source: String,
+                   operationID: UUID) throws -> UnifiedEditResult {
+        reconciliationCalls.append(.init(operationID: operationID, base: base, blockID: blockID, inlineSource: source))
+        guard proofAvailable else { throw UnifiedDocumentFailure.unresolvedWrite(operationID) }
+        return fixture.receipt(operationID: operationID, current: nil)
+    }
+
+    func waitUntilSaveEntered() async {
+        if !saveCalls.isEmpty { return }
+        await withCheckedContinuation { entered.append($0) }
+    }
+    func releaseSave() { holdSave = false; release?.resume(); release = nil }
+    func completedSave() -> Bool { saveFinished }
+    func stats() -> (reads: Int, saves: Int, reconciliations: [ManagedAnyPendingTextEdit]) {
+        (readCount, saveCalls.count, reconciliationCalls)
+    }
+}
+#endif
