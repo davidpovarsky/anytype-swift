@@ -1,0 +1,35 @@
+{
+  "source": "4b2ca0797d093ea88e681384fd8e13be8a5d737a",
+  "nativeSource": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeBinarySHA256": "e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756",
+  "result": "PARTIAL_FAILURE",
+  "returncode": 65,
+  "renderer": "current Pinkha Any-native UI, not historical Anytype EditorPage",
+  "passed": 1,
+  "failed": 2,
+  "testCases": [
+    {
+      "method": "NativeLaunchTests/testCreateEditHanlinConsentBackgroundAndColdReopen",
+      "outcome": "failed",
+      "seconds": 48.235,
+      "stage": "ordinary recovery backup acknowledgement toggle remained unchecked; editor stage not reached"
+    },
+    {
+      "method": "NativeLaunchTests/testFreshNativeExecutableShowsAccountAndRecoveryEntryPoints",
+      "outcome": "passed",
+      "seconds": 49.489
+    },
+    {
+      "method": "NativeLaunchTests/testManagedIdentityConsentSharedEditorSaveAndColdReopen",
+      "outcome": "failed",
+      "seconds": 73.583,
+      "stage": "first managed content consent passed; second identity recovery consent remained unchecked; account creation not reached"
+    }
+  ],
+  "conclusion": "No encrypted-engine regression or complete managed UI acceptance is established. Preserve actual failures; retry only affected cases after actionability diagnosis and resource recovery.",
+  "ownedSimulator": "EFD8C62B-96B0-4B47-906D-0B319A0B467B",
+  "ownedSimulatorReadback": "Shutdown at 2026-12-01T17:05:03Z; no other simulator modified",
+  "rawEvidenceArchive": "macos-native-build-r1-ui-r13-receipts.zip",
+  "logSHA256": "fade7677dba130c463069d400ed5c2013d8c329ba0002620b3f061ca18e499fc",
+  "actualResultBundle": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/PinkhaOriginalUI-r13.xcresult"
+}
