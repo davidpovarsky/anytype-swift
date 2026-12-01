@@ -49,6 +49,55 @@ final class ManagedMigrationTests: XCTestCase {
         }
     }
 
+    func testOriginalDynamicEditorSchemaPreservesClosedParagraphAdmission() async throws {
+        let fixture = try SourceFixture()
+        let parent = try temporaryParent()
+        defer { try? FileManager.default.removeItem(at: parent) }
+        let journal = try protectedJournal(fixture, parent: parent)
+        let view = try AnyManagedMigrationJournal(journal: journal,
+            accountID: fixture.scope.accountID, spaceID: fixture.scope.spaceID)
+        let canonical: AnyJSON = .object(["datasets": .array([
+            .object(["collection": .string("editor_blocks"), "module": .string("editor"),
+                     "dynamic": .bool(true)])])])
+        let backend = TestMigrationBackend(source: fixture.archive(typeDatasets: canonical))
+        let coordinator = try UnifiedManagedMigrationCoordinator(backend: backend, journal: view,
+                                                                 authority: TestAuthority())
+        let plan = try await coordinator.capturePlan(source: fixture.reference, migrationID: UUID(),
+                                                     consent: fixture.consent())
+        let receipt = try await coordinator.prepare(plan)
+        XCTAssertEqual(receipt.sourceArchiveSHA256, AnyContentDigest.sha256(plan.archive))
+        XCTAssertEqual(try plan.validatedArchive().typeDatasets, canonical)
+        let counts = await backend.counts()
+        XCTAssertEqual(counts.created, 1)
+        XCTAssertEqual(counts.attached, 1)
+
+        // The native schema permits future keys. Their presence in this source
+        // remains a rejection before reservation or any managed content write.
+        var extendedBlock = fixture.block.object!
+        extendedBlock["futureNativeComponent"] = .object(["keep": .string("opaque")])
+        let foreign: AnyJSON = .object(["datasets": .array([
+            .object(["collection": .string("editor_blocks"), "module": .string("editor"),
+                     "dynamic": .bool(true)]),
+            .object(["collection": .string("custom_rows"), "module": .string("records"),
+                     "dynamic": .bool(true)])])])
+        for source in [
+            fixture.archive(block: .object(extendedBlock), typeDatasets: canonical),
+            fixture.archive(typeDatasets: foreign)
+        ] {
+            let refusedBackend = TestMigrationBackend(source: source)
+            let refused = try UnifiedManagedMigrationCoordinator(backend: refusedBackend, journal: view,
+                                                                 authority: TestAuthority())
+            do {
+                _ = try await refused.capturePlan(source: fixture.reference, migrationID: UUID(),
+                                                  consent: fixture.consent())
+                XCTFail("Dynamic schema admitted unsupported source content.")
+            } catch is UnifiedManagedMigrationFailure {}
+            let rejectedCounts = await refusedBackend.counts()
+            XCTAssertEqual(rejectedCounts.created, 0)
+            XCTAssertEqual(rejectedCounts.attached, 0)
+        }
+    }
+
     func testPreparationAndRollbackAssessmentRetainSourceAndLogicalIdentity() async throws {
         let fixture = try SourceFixture()
         let parent = try temporaryParent()
@@ -276,13 +325,14 @@ private struct SourceFixture: Sendable {
         .object(["version": .string("source-history"), "dataset": .string("editor_blocks"), "groupSize": .integer(1)])
     ])]) }
     func archive(object: AnyJSON? = nil, block: AnyJSON? = nil,
-                 history: AnyJSON? = nil, files: AnyJSON? = nil) -> MigrationSourceArchive {
+                 history: AnyJSON? = nil, files: AnyJSON? = nil,
+                 typeDatasets: AnyJSON? = nil) -> MigrationSourceArchive {
         .init(contract: "original-native-page-source/v1", source: reference, networkID: "test-network",
             nativeVersion: "source-v1", object: object ?? self.object,
             blockQuery: .object(["records": .array([block ?? self.block]), "total": .integer(1), "hasNext": .bool(false)]),
             markdown: (block ?? self.block)["text"]?.string ?? text,
             typeInfo: .object(["id": .string("page"), "builtIn": .bool(true)]),
-            typeDatasets: .object(["datasets": .array([
+            typeDatasets: typeDatasets ?? .object(["datasets": .array([
                 .object(["collection": .string("editor_blocks"), "module": .string("editor")])])]),
             history: history ?? self.history, files: files ?? .object(["files": .array([])]))
     }
