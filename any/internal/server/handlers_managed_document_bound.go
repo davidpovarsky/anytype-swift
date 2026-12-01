@@ -17,6 +17,8 @@ const managedBoundBase = "/v1/pinkha/bound/spaces/:spaceId/managed-documents"
 func managedDocumentBindingRoute(path string) bool {
 	switch path {
 	case managedBoundBase, managedBoundBase + "/query", managedBoundBase + "/:objectId",
+		managedBoundBase + "/capabilities", managedBoundBase + "/:objectId/mutations",
+		managedBoundBase + "/:objectId/history/query", managedBoundBase + "/:objectId/history/view",
 		managedBoundBase + "/creations", managedBoundBase + "/creations/:logicalId", managedBoundBase + "/:objectId/identity",
 		managedBoundBase + "/creations/:logicalId/resume",
 		managedBoundBase + managedAssetsSuffix, managedBoundBase + managedAssetContentSuffix,
@@ -31,6 +33,10 @@ func managedDocumentBindingRoute(path string) bool {
 
 func registerManagedDocumentBoundRoutes(v1 *echo.Group, d *deps) {
 	const base = "/pinkha/bound/spaces/:spaceId/managed-documents"
+	v1.GET(base+"/capabilities", d.unifiedManagedCapabilities)
+	v1.POST(base+"/:objectId/mutations", d.unifiedManagedMutate)
+	v1.POST(base+"/:objectId/history/query", d.unifiedManagedHistory)
+	v1.POST(base+"/:objectId/history/view", d.unifiedManagedHistoryView)
 	v1.GET(base+managedAssetsSuffix, d.managedAssetList)
 	v1.POST(base+managedAssetsSuffix, d.managedAssetAttach)
 	v1.GET(base+managedAssetContentSuffix, d.managedAssetContent)

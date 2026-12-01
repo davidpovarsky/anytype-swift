@@ -56,6 +56,8 @@ type PatchInput struct {
 	Set              map[string]json.RawMessage
 	Unset            []string
 	IfUnchangedSince *uint64
+	// TraceIds preserve managed operation identity in the original signed DAG.
+	TraceIds []string
 }
 
 // List returns every block on the object's editor_blocks dataset in
@@ -265,6 +267,7 @@ func Patch(ctx context.Context, sp space.Space, objectId, collection, blockId st
 		Dataset:                   collection,
 		IfUnchangedSince:          in.IfUnchangedSince,
 		RequireCurrentWriterFence: in.IfUnchangedSince != nil,
+		TraceIds:                  in.TraceIds,
 		Records: []space.RecordModify{{
 			Id:  blockId,
 			Ops: ops,
