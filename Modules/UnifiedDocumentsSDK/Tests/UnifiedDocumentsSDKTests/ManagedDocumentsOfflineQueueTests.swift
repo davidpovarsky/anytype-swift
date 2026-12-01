@@ -164,6 +164,74 @@ final class ManagedDocumentsOfflineQueueTests: XCTestCase {
         XCTAssertEqual(count, 0)
     }
 
+    func testTargetedDrainAndReconciliationNeverDispatchAnotherDocumentsCapturedIntent() async throws {
+        let parent = try location(); defer { try? FileManager.default.removeItem(at: parent) }
+        let (adapter, backend, queue) = try fixture(at: parent)
+        await backend.state.configure(unified: true)
+        let selected = try await edit(adapter)
+        let original = selected.original
+        let otherReference = try UnifiedDocumentReference(scope: adapter.scope, logicalID: UUID(),
+                                                           nativeObjectID: "another-object")
+        let decoder = JSONDecoder(), encoder = JSONEncoder()
+        var identity = try XCTUnwrap(decoder.decode(AnyJSON.self, from: original.responses.identity).object)
+        identity["logicalId"] = .string(otherReference.logicalID.uuidString.lowercased())
+        identity["objectId"] = .string(otherReference.nativeObjectID)
+        var record = try XCTUnwrap(original.nativeObject.object)
+        record["id"] = .string(otherReference.nativeObjectID)
+        let otherRecord: AnyJSON = .object(record)
+        let native = try AnyEditorSnapshot(spaceID: adapter.scope.spaceID, objectID: otherReference.nativeObjectID,
+            title: original.title, response: decoder.decode(AnyJSON.self, from: original.responses.blockQuery))
+        let otherSnapshot = UnifiedDocumentSnapshot(reference: otherReference,
+            nativeVersion: original.nativeVersion, engineStartedAt: original.engineStartedAt,
+            ownerGeneration: original.ownerGeneration, native: native, nativeObject: otherRecord,
+            markdown: original.markdown, responses: .init(identity: try encoder.encode(AnyJSON.object(identity)),
+                object: try encoder.encode(AnyJSON.object(["objectId": .string(otherReference.nativeObjectID), "record": otherRecord])),
+                blockQuery: original.responses.blockQuery, markdown: original.responses.markdown))
+        let unrelated = UnifiedTextEdit(operationID: UUID(), original: otherSnapshot,
+                                       blockID: "p", text: "must remain queued")
+        _ = try await queue.enqueue(unrelated)
+        _ = try await queue.enqueue(selected)
+
+        await backend.state.configure(loseNext: true)
+        let attempted = try await queue.drain(operationID: selected.operationID, using: adapter)
+        XCTAssertEqual(attempted.count, 1)
+        guard case .unresolved(let attemptedID) = attempted.first else { return XCTFail("lost ACK not retained") }
+        XCTAssertEqual(attemptedID, selected.operationID)
+        let waiting = try await queue.pendingEdits()
+        let unchanged = try XCTUnwrap(waiting.first(where: { $0.operationID == unrelated.operationID }))
+        XCTAssertEqual(unchanged.state, .captured)
+        XCTAssertNil(unchanged.attemptedNativeRequest)
+        XCTAssertEqual(unchanged.originalResponses.object, otherSnapshot.responses.object)
+
+        await backend.state.remoteText("independent later current text")
+        let restarted = try ManagedDocumentsAdapter(
+            backend: SDKFixtureBackend(state: backend.state, run: "run-2"), workspaceID: "workspace")
+        let recovered = try await queue.drain(operationID: selected.operationID, using: restarted)
+        XCTAssertEqual(recovered.count, 1)
+        guard case .acknowledged(let recoveredID, let ack) = recovered.first else {
+            return XCTFail("original signed operation was not recovered")
+        }
+        XCTAssertEqual(recoveredID, selected.operationID)
+        XCTAssertEqual(ack.strength, .historicalMutation)
+        let remaining = try await queue.pendingEdits()
+        XCTAssertEqual(remaining.map(\.operationID), [unrelated.operationID])
+        XCTAssertEqual(remaining.first?.state, .captured)
+        XCTAssertNil(remaining.first?.attemptedNativeRequest)
+        let terminal = try await queue.drain(operationID: selected.operationID, using: restarted)
+        XCTAssertTrue(terminal.isEmpty)
+        do {
+            _ = try await queue.drain(operationID: UUID(), using: restarted)
+            XCTFail("An absent exact UUID must not select another queued intention")
+        } catch { /* Original outbox lookup failure; no fallback dispatch. */ }
+        let stats = await backend.state.stats()
+        XCTAssertEqual(stats.writes, 1)
+        XCTAssertEqual(stats.sent.last?["reconcileOnly"], .bool(true))
+        XCTAssertEqual(stats.sent.last?["ifStartedAt"], .string("run-1"))
+        let final = try await queue.pendingEdits()
+        XCTAssertEqual(final.first?.operationID, unrelated.operationID)
+        XCTAssertEqual(final.first?.state, .captured)
+    }
+
     func testCapturedManagedStateCannotBeRestoredAfterAttempt() throws {
         let parent = try location(); defer { try? FileManager.default.removeItem(at: parent) }
         let journal = try journal(at: parent)
