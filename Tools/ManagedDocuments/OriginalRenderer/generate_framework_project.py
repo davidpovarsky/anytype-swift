@@ -15,7 +15,22 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 
-SELECTOR = "verified-unified-managed-v1"
+NATIVE_PROFILES = {
+    "verified-unified-managed-v1": {
+        "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedRuntimeProfile.swift",
+        "profileType": "PinkhaUnifiedManagedRuntimeProfile",
+        "compilationCondition": "PINKHA_MANAGED_UNIFIED_RUNTIME",
+        "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+        "nativeSourceManifestSHA256": "33cf4cfc3822cd314033e01c3e20a50e830b4bd4f3f90e051e487cbec6127601",
+    },
+    "verified-unified-managed-source-v1": {
+        "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedSourceRuntimeProfile.swift",
+        "profileType": "PinkhaUnifiedManagedSourceRuntimeProfile",
+        "compilationCondition": "PINKHA_MANAGED_SOURCE_RUNTIME",
+        "nativeSourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+        "nativeSourceManifestSHA256": "bb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a",
+    },
+}
 MODULE = "PinkhaAnyOriginalEditor"
 HOST = MODULE + "Probe"
 TESTS = MODULE + "Tests"
@@ -130,8 +145,10 @@ def main():
         raise SystemExit("an exact immutable source commit is required")
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.project_name) or args.project_name == "Anytype":
         raise SystemExit("choose a distinct generated project basename")
-    if os.environ.get("PINKHA_ANY_NATIVE_ARTIFACT") != SELECTOR:
-        raise SystemExit("the verified unified native artifact selector is required")
+    selector = os.environ.get("PINKHA_ANY_NATIVE_ARTIFACT")
+    if selector not in NATIVE_PROFILES:
+        raise SystemExit("an explicit qualified managed artifact selector is required")
+    native_profile = dict(NATIVE_PROFILES[selector])
     def git(*arguments):
         result = subprocess.run(["git", "-C", str(repo), *arguments],
                                 capture_output=True)
@@ -161,6 +178,22 @@ def main():
         verified_inputs.append({"path": relative, "bytes": len(data),
                                 "sha256": sha(data)})
         return data
+    # A source-v1 artifact is a separate profile, never an alias for the retained
+    # creation-v2 binary. This checks source declarations only; the Apple owner
+    # must still verify the exact native artifact and linked runtime separately.
+    profile_bytes = tracked_bytes(repo / native_profile["profilePath"])
+    profile_text = profile_bytes.decode("utf-8")
+    expected_declarations = (
+        "#if " + native_profile["compilationCondition"],
+        "public enum " + native_profile["profileType"] + " {",
+        'public static let anyCommit = "' + native_profile["nativeSourceCommit"] + '"',
+        'public static let sourceManifestSHA256 = "' +
+            native_profile["nativeSourceManifestSHA256"] + '"',
+    )
+    if any(declaration not in profile_text for declaration in expected_declarations):
+        raise SystemExit("selected native profile source differs from the frozen contract")
+    native_profile["profileSHA256"] = sha(profile_bytes)
+    native_profile["artifactAndRuntimeAcceptance"] = "NOT_VERIFIED_BY_GENERATOR"
     original = repo / "Anytype.xcodeproj/project.pbxproj"
     raw = tracked_bytes(original)
     project = OpenStep(raw.decode("utf-8")).parse()
@@ -435,7 +468,8 @@ def main():
         "module": MODULE, "frameworkTarget": framework_id, "probeTarget": host_id,
         "testTarget": tests_id if test_files else None, "testSources": test_sources,
         "schemeSHA256": sha(scheme_bytes), "resolvedInput": resolved_record,
-        "requiredEnvironment": {"PINKHA_ANY_NATIVE_ARTIFACT": SELECTOR},
+        "requiredEnvironment": {"PINKHA_ANY_NATIVE_ARTIFACT": selector},
+        "selectedNativeProfile": native_profile,
         "excludedOriginalEntry": "Anytype/Sources/" + excluded_entry,
         "excludedApplicationResources": excluded_app_resources,
         "probeSource": {"path": probe_path, "sha256": sha(probe_bytes)},
