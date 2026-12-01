@@ -158,6 +158,7 @@ func (d *deps) unifiedManagedCapabilities(c echo.Context) error {
 			"searchScope": "title-description", "maximumAssetBytes": space.ManagedAssetMaximumBytes,
 			"managedSourceBinding": 1, "managedSourceIdentityAdmission": 1,
 			"managedSourceAssets": 1, "managedSourceOverflowReads": 1,
+			"managedDocumentEditorMode": 1,
 		})
 	})
 }
@@ -194,6 +195,9 @@ func (d *deps) unifiedManagedMutate(c echo.Context) error {
 	}
 	if req.ReconcileOnly {
 		return writeError(c, 409, "unified_document.unresolved", "no matching signed operation is observable in this native history; do not resend an uncertain intent", nil)
+	}
+	if response, done := requireLegacyManagedEditor(c); done {
+		return response
 	}
 	if req.IfStartedAt != d.startedAt.Format(time.RFC3339Nano) {
 		return writeError(c, 409, "unified_document.engine_restarted", "re-read and explicitly rebase before a new write", nil)
