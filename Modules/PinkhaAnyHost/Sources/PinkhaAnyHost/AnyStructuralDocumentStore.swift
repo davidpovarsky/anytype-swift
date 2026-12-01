@@ -23,6 +23,7 @@ public actor AnyStructuralDocumentStore {
     private let journal: AnyStructuralIntentJournal
     private let authorize: @Sendable () async throws -> Void
     private var busy = false
+    private var drainWaiters: [CheckedContinuation<Void, Never>] = []
     private var storeID: String?
     private var current: AnyStructuralRead?
     private var active = true
@@ -80,6 +81,26 @@ public actor AnyStructuralDocumentStore {
     }
 
     public func revoke() { active = false }
+
+    /// Refuses new operations before suspending, then awaits the operation
+    /// already admitted by this document owner. Its original journal stays open;
+    /// an in-flight native response can still retain its ACK before returning.
+    /// This does not revoke the borrowed application session.
+    public func revokeAndDrain() async {
+        active = false
+        if busy {
+            await withCheckedContinuation { continuation in
+                drainWaiters.append(continuation)
+            }
+        }
+    }
+
+    private func finishOperation() {
+        busy = false
+        let waiting = drainWaiters
+        drainWaiters.removeAll()
+        for continuation in waiting { continuation.resume() }
+    }
 
     public func retainedPendingOperation() throws -> String? {
         try journal.unresolved(objectID: objectID)?.operationID
@@ -153,7 +174,7 @@ public actor AnyStructuralDocumentStore {
     }
 
     public func open() async throws -> AnyStructuralOperationState {
-        try begin(); defer { busy = false }
+        try begin(); defer { finishOperation() }
         let read = try await discovery()
         if let entry = try journal.unresolved(objectID: objectID) {
             return .pending(operationID: entry.operationID, phase: entry.kind, read: read)
@@ -164,7 +185,7 @@ public actor AnyStructuralDocumentStore {
     /// Explicit initial activation. A prior ambiguous attempt is never replaced.
     /// Both operation IDs are durable before the first capture/prepare call.
     public func activate() async throws -> AnyStructuralOperationState {
-        try begin(); defer { busy = false }
+        try begin(); defer { finishOperation() }
         if let old = try journal.unresolved(objectID: objectID) {
             return .pending(operationID: old.operationID, phase: old.kind, read: current)
         }
@@ -181,7 +202,7 @@ public actor AnyStructuralDocumentStore {
     /// User-requested continuation always uses the already retained inputs.
     /// Cold open itself performs no prepare/commit or automatic retry.
     public func resumePending() async throws -> AnyStructuralOperationState {
-        try begin(); defer { busy = false }
+        try begin(); defer { finishOperation() }
         guard let entry = try journal.unresolved(objectID: objectID) else {
             return try await discovery().map(AnyStructuralOperationState.current) ?? .absent
         }
@@ -191,7 +212,7 @@ public actor AnyStructuralDocumentStore {
     }
 
     public func reconcile() async throws -> AnyStructuralOperationState {
-        try begin(); defer { busy = false }
+        try begin(); defer { finishOperation() }
         guard let entry = try journal.unresolved(objectID: objectID) else {
             return try await discovery().map(AnyStructuralOperationState.current) ?? .absent
         }
@@ -311,7 +332,7 @@ public actor AnyStructuralDocumentStore {
     }
 
     public func apply(_ input: AnyStructuralKeyboardInput) async throws -> AnyStructuralOperationState {
-        try begin(); defer { busy = false }
+        try begin(); defer { finishOperation() }
         guard let read = current, read.projectionSHA256 == input.request["ExpectedProjectionSHA256"]?.string,
               input.request["ObjectID"]?.string == objectID else { throw AnyStructuralEditorError.staleInput }
         try journal.reserve(objectID: objectID, operationID: input.operationID, kind: "keyboard", request: input.request)
@@ -319,7 +340,7 @@ public actor AnyStructuralDocumentStore {
     }
 
     public func inverse(changeID: String, redo: Bool) async throws -> AnyStructuralOperationState {
-        try begin(); defer { busy = false }
+        try begin(); defer { finishOperation() }
         guard let read = current else { throw AnyStructuralEditorError.unavailable }
         let operation = AnyStructuralContract.newOperation()
         let request: AnyJSON = .object(["Contract": .string(AnyStructuralContract.service),
