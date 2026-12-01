@@ -153,16 +153,10 @@ func (f *sourceReadFixture) read(ctx context.Context, wanted map[string]bool) (M
 	return f.object.streamManagedSourceReadLocked(ctx, f.identity, wanted)
 }
 
-type sourceReadTreeOverride struct {
-	objecttree.ObjectTree
-	storage objecttree.Storage
-}
-
-func (t *sourceReadTreeOverride) Storage() objecttree.Storage { return t.storage }
-
 type sourceReadStorageOverride struct {
 	objecttree.Storage
 	truncate, corrupt, repeat bool
+	visited                   int
 	after                     func()
 }
 
@@ -170,6 +164,7 @@ func (s *sourceReadStorageOverride) GetAfterOrder(ctx context.Context, order str
 	count := 0
 	err := s.Storage.GetAfterOrder(ctx, order, func(ctx context.Context, change objecttree.StorageChange) (bool, error) {
 		count++
+		s.visited++
 		if s.truncate && count == 2 {
 			return false, nil
 		}
@@ -198,7 +193,13 @@ func TestManagedSourceReadStreamNativeSignatureScopeAndCompletion(t *testing.T) 
 			ctx, cancel := context.WithCancel(context.Background())
 			defer cancel()
 			storage := &sourceReadStorageOverride{Storage: original.Storage()}
-			f.object.tree = &sourceReadTreeOverride{ObjectTree: original, storage: storage}
+			// Install the observer BELOW a fresh original guarded tree, not
+			// above its authority-bearing Storage. No guard is replaced.
+			observed, buildErr := commitguard.Builder(nil)(storage, original.AclList())
+			require.NoError(t, buildErr)
+			t.Cleanup(func() { require.NoError(t, observed.Close()) })
+			f.object.tree = observed
+			storage.visited = 0
 			switch mode {
 			case "truncated":
 				storage.truncate = true
@@ -232,6 +233,18 @@ func TestManagedSourceReadStreamNativeSignatureScopeAndCompletion(t *testing.T) 
 				require.Error(t, err)
 				require.False(t, proof.HasBootstrap, "partial validation must not be delivered as an identity proof")
 				require.False(t, errors.Is(err, managedsource.ErrHistoryCapacity), "corruption, truncation and revocation are not capacity")
+				require.False(t, errors.Is(err, commitguard.ErrNativeCommitGuard), "the observer must retain the actual native authority-bearing storage")
+				switch mode {
+				case "cancelled":
+					require.ErrorIs(t, err, context.Canceled)
+				case "ACL advanced":
+					require.ErrorIs(t, err, commitguard.ErrNativeACLChanged)
+				case "revoked", "foreign account":
+					require.ErrorIs(t, err, managedsource.ErrScope)
+				}
+			}
+			if mode != "foreign account" {
+				require.Positive(t, storage.visited, "the selected failure must be reached inside the actual native stream")
 			}
 			require.Equal(t, before, original.Heads(), "read proof must not alter native content")
 		})
