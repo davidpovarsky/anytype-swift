@@ -14,6 +14,7 @@ let package = Package(
         .target(name: "UnifiedDocumentsSDK", dependencies: [
             "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration"
         ]),
-        .testTarget(name: "UnifiedDocumentsSDKTests", dependencies: ["UnifiedDocumentsSDK"])
+        .testTarget(name: "UnifiedDocumentsSDKTests", dependencies: ["UnifiedDocumentsSDK"]),
+        .testTarget(name: "UnifiedDocumentsSDKPublicAPITests", dependencies: ["UnifiedDocumentsSDK"])
     ]
 )

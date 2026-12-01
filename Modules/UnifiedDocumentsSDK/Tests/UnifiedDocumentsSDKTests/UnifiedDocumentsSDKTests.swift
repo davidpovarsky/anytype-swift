@@ -205,4 +205,61 @@ final class UnifiedDocumentsSDKTests: XCTestCase {
         catch AnyEngineError.http(let status, _) { XCTAssertEqual(status, 403) }
     }
 
+
+    func testTypedTextReconciliationKeepsOriginalRequestAfterLostACKAndRestart() async throws {
+        let (adapter, backend) = try fixture()
+        await backend.state.configure(unified: true)
+        let original = try await read(adapter)
+        let edit = try adapter.prepareTextEdit(in: original, blockID: "p", text: "authored change", operationID: UUID())
+        await backend.state.configure(loseNext: true)
+        do { _ = try await adapter.apply(edit); XCTFail("lost ACK was not uncertain") }
+        catch { XCTAssertEqual(error as? UnifiedDocumentFailure, .unresolvedWrite(edit.operationID)) }
+        await backend.state.remoteText("later independent edit")
+        let restarted = try ManagedDocumentsAdapter(backend: SDKFixtureBackend(state: backend.state, run: "run-2"),
+                                                     workspaceID: "workspace")
+        let result = try await restarted.reconcileTextEdit(edit)
+        XCTAssertEqual(result.acknowledgement.operationID, edit.operationID)
+        XCTAssertEqual(result.acknowledgement.strength, .historicalMutation)
+        XCTAssertEqual(result.currentSnapshot?.blocks[0].text, "later independent edit")
+        XCTAssertNil(result.acknowledgement.observedEditorVersion)
+        let stats = await backend.state.stats()
+        XCTAssertEqual(stats.writes, 1)
+        XCTAssertEqual(stats.sent.last?["ifStartedAt"], .string("run-1"))
+        XCTAssertEqual(stats.sent.last?["ifVersion"], .string(original.nativeVersion))
+        XCTAssertEqual(stats.sent.last?["reconcileOnly"], .bool(true))
+    }
+
+    func testTypedTextReconciliationNeverAppliesMissingOperationEvenWhenCurrentTextMatches() async throws {
+        let (adapter, backend) = try fixture()
+        await backend.state.configure(unified: true)
+        let edit = try adapter.prepareTextEdit(in: await read(adapter), blockID: "p", text: "same visible text", operationID: UUID())
+        await backend.state.remoteText(edit.text)
+        do { _ = try await adapter.reconcileTextEdit(edit); XCTFail("matching text manufactured authored proof") }
+        catch { XCTAssertEqual(error as? UnifiedDocumentFailure, .unresolvedWrite(edit.operationID)) }
+        let stats = await backend.state.stats()
+        XCTAssertEqual(stats.writes, 0)
+        XCTAssertEqual(stats.sent.count, 1)
+        XCTAssertEqual(stats.sent[0]["reconcileOnly"], .bool(true))
+    }
+
+    func testTypedTextReconciliationRefusesUnsupportedRuntimeBeforeAnyMutation() async throws {
+        let (adapter, backend) = try fixture()
+        let edit = try adapter.prepareTextEdit(in: await read(adapter), blockID: "p", text: "unsupported", operationID: UUID())
+        do { _ = try await adapter.reconcileTextEdit(edit); XCTFail("legacy runtime advertised operation status") }
+        catch { XCTAssertEqual(error as? UnifiedDocumentFailure, .unsupported(.uncertainWriteReconciliation)) }
+        let stats = await backend.state.stats()
+        XCTAssertEqual(stats.writes, 0)
+        XCTAssertTrue(stats.sent.isEmpty)
+    }
+
+    func testPublicTextEditConstructorCannotBypassProductionInputValidation() async throws {
+        let (adapter, backend) = try fixture()
+        let edit = UnifiedTextEdit(operationID: UUID(), original: try await read(adapter), blockID: "p",
+                                   text: String(repeating: "x", count: 65_537))
+        do { _ = try await adapter.apply(edit); XCTFail("public construction bypassed native input bound") }
+        catch { XCTAssertEqual(error as? UnifiedDocumentFailure, .invalidInput("text edit")) }
+        let stats = await backend.state.stats()
+        XCTAssertEqual(stats.writes, 0)
+    }
+
 }

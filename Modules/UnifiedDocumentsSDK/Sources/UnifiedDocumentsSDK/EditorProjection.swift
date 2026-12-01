@@ -13,6 +13,11 @@ public struct UnifiedEditorProjection: Sendable {
     public let syntax: String
     /// Original full read plus owner and CAS captures. Treat these bytes as opaque.
     public let opaqueState: Data
+    public init(document: UnifiedDocumentReference, projectionID: String, revision: String,
+                title: String, source: String, syntax: String, opaqueState: Data) {
+        self.document = document; self.projectionID = projectionID; self.revision = revision
+        self.title = title; self.source = source; self.syntax = syntax; self.opaqueState = opaqueState
+    }
 }
 
 private struct EditorProjectionArchive: Codable {

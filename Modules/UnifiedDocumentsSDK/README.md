@@ -1,4 +1,4 @@
-# UnifiedDocumentsSDK 0.1.0
+# UnifiedDocumentsSDK 0.1.1
 
 A Swift package over the existing Any/Anytype native engine, consumed by Notebook,
 Pinkha and Otzaria. It creates no document database, account, runtime or UI.
@@ -11,7 +11,7 @@ Pinkha and Otzaria. It creates no document database, account, runtime or UI.
   when attaching the offline queue.
 - Treat managed content and assets as server readable. Account, TLS, signatures,
   ACL, current native run admission and existing OS protection stay active.
-- Package version is `UnifiedDocumentsContract.version == "0.1.0"`. Pin the
+- Package version is `UnifiedDocumentsContract.version == "0.1.1"`. Pin the
   delivered experimental Git commit; release merging belongs to PRO-03.
 
 See [CONTRACT.md](CONTRACT.md) for guarantees and [INTEGRATION.md](INTEGRATION.md)

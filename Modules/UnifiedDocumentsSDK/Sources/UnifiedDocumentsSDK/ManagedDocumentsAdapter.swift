@@ -167,21 +167,14 @@ public struct ManagedDocumentsAdapter: UnifiedDocumentsStore {
 
     func apply(_ edit: UnifiedTextEdit,
                beforeDispatch: @Sendable (Data) throws -> Void) async throws -> UnifiedEditResult {
-        try requireCurrentOwner(edit.original)
-        guard edit.original.editableTextBlocks.contains(where: { $0.id == edit.blockID }) else {
-            throw UnifiedDocumentFailure.readOnlyBlock(edit.blockID)
-        }
+        // Public value constructors do not bypass owner/input validation.
+        _ = try prepareTextEdit(in: edit.original, blockID: edit.blockID,
+                                text: edit.text, operationID: edit.operationID)
         let current = try await read(edit.original.reference)
         guard current.nativeVersion == edit.original.nativeVersion,
               sameContent(current, edit.original) else { throw UnifiedDocumentFailure.conflict }
         let useUnified = try await supportsUnifiedMutations()
-        let request: AnyJSON = useUnified ? .object([
-            "operationId": .string(edit.operationID.uuidString.lowercased()),
-            "logicalId": .string(edit.original.reference.logicalID.uuidString.lowercased()),
-            "action": .string("text"), "blockId": .string(edit.blockID), "text": .string(edit.text),
-            "ifVersion": .string(edit.original.nativeVersion),
-            "ifStartedAt": .string(edit.original.engineStartedAt)
-        ]) : .object([
+        let request: AnyJSON = useUnified ? try originalTextMutationRequest(edit) : .object([
             "set": .object(["text": .string(edit.text)]), "unset": .array([]),
             "ifVersion": .string(edit.original.nativeVersion),
             "ifStartedAt": .string(edit.original.engineStartedAt)
