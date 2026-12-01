@@ -45,5 +45,5 @@ func ManagedDocumentContext(ctx context.Context, tree objecttree.ObjectTree, aut
 
 func managedDocumentChange(change *objecttree.Change) bool {
 	return change.ReadKeyId == "" &&
-		(change.DataType == "objects" || change.DataType == "editor_blocks")
+		(change.DataType == "objects" || change.DataType == "editor_blocks" || change.DataType == ManagedAssetDataset)
 }

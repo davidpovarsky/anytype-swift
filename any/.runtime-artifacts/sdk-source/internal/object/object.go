@@ -539,6 +539,9 @@ func (o *Object) plaintextSpecFor(tree objecttree.ObjectTree) *PlaintextSpec {
 // for regular encrypted objects, spec == nil).
 func checkPlaintextDataset(spec *PlaintextSpec, dataset string) error {
 	if spec == nil {
+		if dataset == commitguard.ManagedAssetDataset {
+			return crdt.ErrValidation
+		}
 		return nil
 	}
 	if _, ok := spec.Datasets[dataset]; ok {
@@ -651,6 +654,9 @@ func (o *Object) LocalWriteIfCurrentWriter(ctx context.Context, ch crdt.Change, 
 }
 
 func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSince, ifObjectUnchangedSince *uint64, requireCurrentWriter bool, localChecks ...LocalReadCheck) (WriteResult, error) {
+	if ch.Dataset == commitguard.ManagedAssetDataset && ctx.Value(managedAssetMutationKey{}) != true {
+		return WriteResult{}, crdt.ErrValidation
+	}
 	if err := structuralEditorRejectGeneric(ch); err != nil {
 		return WriteResult{}, err
 	}

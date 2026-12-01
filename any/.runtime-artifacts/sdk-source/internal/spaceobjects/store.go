@@ -94,7 +94,7 @@ var builtinDataVersions = map[string]string{
 const ManagedDocumentChangeType = commitguard.ManagedDocumentChangeType
 
 var plaintextSpecs = map[string]object.PlaintextSpec{
-	ManagedDocumentChangeType: {Datasets: map[string]struct{}{properties.Dataset: {}, "editor_blocks": {}}},
+	ManagedDocumentChangeType: {Datasets: map[string]struct{}{properties.Dataset: {}, "editor_blocks": {}, commitguard.ManagedAssetDataset: {}}},
 	payloads.ChangeType:       {Datasets: map[string]struct{}{payloads.Dataset: {}}},
 }
 
@@ -3272,6 +3272,7 @@ func (s *Store) buildRegs() ([]crdt.HandlerReg, []string, error) {
 		// only from the identity it is keyed by.
 		{Name: spaceindex.IdentityKeysDataset, Handler: spaceindex.IdentityKeysHandler{}, Schema: spaceindex.IdentityKeysSchema()},
 	}
+	regs = append(regs, object.ManagedAssetRegistration())
 	// Per-store system datasets: same footing as payloads/bundles.
 	regs = append(regs, s.systemRegs...)
 	for _, t := range s.extTypes {

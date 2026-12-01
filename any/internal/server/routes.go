@@ -32,6 +32,8 @@ var recoverLog = logger.NewNamed("recover")
 // attach, the account avatar and the local store import.
 func isRawBodyRoute(path string) bool {
 	switch path {
+	case managedBoundBase + managedAssetsSuffix:
+		return true
 	case "/v1/spaces/:spaceId/objects/:objectId/files", "/v1/account/icon", "/v1/local/import", "/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/file/prepare", "/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition/prepare":
 		return true
 	}

@@ -1,13 +1,16 @@
 package spaceobjects
 
-import "testing"
+import (
+	"github.com/anyproto/any-sync-sdk/internal/commitguard"
+	"testing"
+)
 
 func TestManagedDocumentPlaintextRegistration(t *testing.T) {
 	spec, ok := plaintextSpecs[ManagedDocumentChangeType]
-	if !ok || len(spec.Datasets) != 2 {
-		t.Fatal("managed class must have exactly two permitted datasets")
+	if !ok || len(spec.Datasets) != 3 {
+		t.Fatal("managed class must have exactly three permitted datasets")
 	}
-	for _, dataset := range []string{"objects", "editor_blocks"} {
+	for _, dataset := range []string{"objects", "editor_blocks", commitguard.ManagedAssetDataset} {
 		if _, ok := spec.Datasets[dataset]; !ok {
 			t.Fatalf("missing dataset %s", dataset)
 		}

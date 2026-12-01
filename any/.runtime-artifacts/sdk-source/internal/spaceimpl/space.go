@@ -16,6 +16,7 @@ import (
 	"github.com/valyala/fastjson"
 
 	"github.com/anyproto/any-sync-sdk/internal/anysyncx"
+	"github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
 	"github.com/anyproto/any-sync-sdk/internal/object"
 	"github.com/anyproto/any-sync-sdk/internal/payloads"
@@ -290,7 +291,7 @@ func checkPublicDataset(dataset string) error {
 	// identityKeys: the 1-1 key exchange is written by the SDK from the
 	// account's own key; a raw Delete would likewise be signed into the
 	// DAG before the apply-time rejection.
-	if dataset == payloads.Dataset || dataset == spaceindex.BundlesDataset || dataset == spaceindex.IdentityKeysDataset {
+	if dataset == payloads.Dataset || dataset == spaceindex.BundlesDataset || dataset == spaceindex.IdentityKeysDataset || dataset == commitguard.ManagedAssetDataset {
 		return fmt.Errorf("spaceimpl: dataset %q is SDK-internal", dataset)
 	}
 	return nil
