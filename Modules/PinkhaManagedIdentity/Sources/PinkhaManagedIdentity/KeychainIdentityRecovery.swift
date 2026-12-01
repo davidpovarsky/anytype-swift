@@ -136,7 +136,7 @@ public struct AnyManagedKeychainIdentityRecovery: AnyManagedIdentityRecoveryProv
                 guard let credential, credential.binding == binding else {
                     throw AnyManagedIdentityError.malformedRecord
                 }
-                try credential.validate()
+                _ = try credential.protectedStorageBytes()
             case .revoked:
                 guard credential == nil else { throw AnyManagedIdentityError.malformedRecord }
             }
@@ -145,7 +145,9 @@ public struct AnyManagedKeychainIdentityRecovery: AnyManagedIdentityRecoveryProv
         func bytes() throws -> Data {
             try validate()
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-            return try encoder.encode(self)
+            let bytes = try encoder.encode(self)
+            guard bytes.count <= 16_384 else { throw AnyManagedIdentityError.malformedRecord }
+            return bytes
         }
 
         static func decode(_ bytes: Data) throws -> Self {

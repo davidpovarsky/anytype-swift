@@ -87,7 +87,7 @@ public struct AnyManagedIdentityEntryView: View {
                     if let consent { onCreate(consent) }
                 }
                 .accessibilityIdentifier("any-managed-account-create")
-                .disabled(!canAct)
+                .disabled(!canAct || !pendingAccounts.isEmpty)
             } header: {
                 Text(text("מסמכים משותפים", "Shared documents"))
             } footer: {

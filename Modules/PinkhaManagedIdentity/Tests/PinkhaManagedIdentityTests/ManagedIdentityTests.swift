@@ -101,6 +101,17 @@ final class ManagedIdentityTests: XCTestCase {
         }
     }
 
+    func testJSONEscapeExpansionIsRejectedBeforeProviderDispatch() async throws {
+        let scope = try scope(), provider = Provider()
+        let expanded = try credential(scope, material: String(repeating: "\u{0001}", count: 4096))
+        await expect(.malformedRecord) {
+            _ = try await AnyManagedIdentityRecovery.enroll(expanded,
+                consent: self.consent(scope), provider: provider)
+        }
+        let count = await provider.count
+        XCTAssertEqual(count, 0, "An unreadable oversized frame must never poison protected recovery.")
+    }
+
     func testUnknownSchemaAndForgedBindingDoNotValidate() throws {
         let record = try credential(scope())
         var object = try XCTUnwrap(JSONSerialization.jsonObject(with: record.protectedStorageBytes()) as? [String: Any])

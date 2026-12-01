@@ -122,7 +122,9 @@ public struct AnyManagedIdentityCredential: Codable, Sendable,
     public func protectedStorageBytes() throws -> Data {
         try validate()
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        return try encoder.encode(self)
+        let bytes = try encoder.encode(self)
+        guard bytes.count <= 12_288 else { throw AnyManagedIdentityError.malformedRecord }
+        return bytes
     }
 
     public func isByteIdentical(to other: Self) throws -> Bool {
@@ -166,7 +168,7 @@ public enum AnyManagedIdentityRecovery {
     public static func enroll(_ credential: AnyManagedIdentityCredential,
                               consent: AnyManagedIdentityConsent,
                               provider: any AnyManagedIdentityRecoveryProvider) async throws -> AnyManagedIdentityReceipt {
-        try credential.validate()
+        _ = try credential.protectedStorageBytes()
         try consent.validate(scope: credential.binding.scope, providerID: provider.identifier)
         guard credential.binding.providerID == provider.identifier else {
             throw AnyManagedIdentityError.wrongProvider
@@ -189,7 +191,7 @@ public enum AnyManagedIdentityRecovery {
         try consent.validate(scope: scope, providerID: provider.identifier)
         try Task.checkCancellation()
         let credential = try await provider.recover(scope: scope, accountID: accountID)
-        try credential.validate()
+        _ = try credential.protectedStorageBytes()
         guard credential.binding.providerID == provider.identifier else {
             throw AnyManagedIdentityError.wrongProvider
         }
