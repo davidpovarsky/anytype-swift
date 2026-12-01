@@ -131,8 +131,9 @@ remote-peer ACK or sync completion. Observation revision is only a refresh token
 `capabilities()` exposes implemented/observed native operations and limits.
 Existing engine versions retain text PATCH/creation behavior. Native extensions
 are selected only when advertised and confirmed by the bound capability endpoint.
-Assets require the actual `managedDocumentAssets: 1` bit; older unadvertised
-binaries are not inferred to support it. The attached queue's own
+Asset capability reporting requires the actual `managedDocumentAssets: 1` bit;
+older unadvertised binaries are not inferred to support it. Asset calls retain
+the existing original service's admission checks. The attached queue's own
 `capabilities(using:)` adds `durableOfflineQueue`.
 
 Unsupported structural object rewrites remain explicit. There is no full-text
