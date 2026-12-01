@@ -72,6 +72,7 @@ func (d *deps) pinkhaCapabilities(c echo.Context) error {
 		"managedDocumentAssets": 1, "managedDocumentAssetMaximumBytes": 4194304,
 		"managedSourceBinding": 1, "managedSourceIdentityAdmission": 1,
 		"managedSourceAssets": 1, "managedSourceOverflowReads": 1,
+		"managedDocumentEditorMode":          1,
 		"nativeBookmarkObjectCreate":         1,
 		"currentWriterBlockCreate":           1,
 		"mobileManagedTokenGateway":          d.pinkhaMobileManagedGatewayVersion(),

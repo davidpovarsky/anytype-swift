@@ -23,7 +23,7 @@ func managedDocumentBindingRoute(path string) bool {
 		managedBoundBase + "/capabilities", managedBoundBase + "/:objectId/mutations",
 		managedBoundBase + "/:objectId/history/query", managedBoundBase + "/:objectId/history/view",
 		managedBoundBase + "/creations", managedBoundBase + "/creations/:logicalId", managedBoundBase + "/:objectId/identity",
-		managedBoundBase + "/creations/:logicalId/resume",
+		managedBoundBase + "/creations/:logicalId/resume", managedBoundBase + "/:objectId/editor-mode",
 		managedBoundBase + managedAssetsSuffix, managedBoundBase + managedAssetContentSuffix,
 		managedBoundBase + "/:objectId/object", managedBoundBase + "/:objectId/query",
 		managedBoundBase + "/:objectId/editor/:collection/markdown",
@@ -49,6 +49,7 @@ func registerManagedDocumentBoundRoutes(v1 *echo.Group, d *deps) {
 	v1.GET(base+"/creations/:logicalId", d.boundManagedCreationStatus)
 	v1.POST(base+"/creations/:logicalId/resume", d.boundManagedCreationResume)
 	v1.GET(base+"/:objectId/identity", d.boundManagedLogicalIdentity)
+	v1.GET(base+"/:objectId/editor-mode", d.boundManagedEditorMode)
 	v1.POST(base+"/query", d.boundManagedWorkspaceQuery)
 	v1.GET(base+"/:objectId", func(c echo.Context) error { return d.managedBoundRead(c, false, d.pinkhaManagedDocument) })
 	v1.GET(base+"/:objectId/object", func(c echo.Context) error { return d.managedBoundRead(c, true, d.objectGet) })
@@ -58,10 +59,16 @@ func registerManagedDocumentBoundRoutes(v1 *echo.Group, d *deps) {
 		if response, done := d.prepareManagedDocument(c, true); done {
 			return response
 		}
+		if response, done := requireLegacyManagedEditor(c); done {
+			return response
+		}
 		return d.pinkhaBlocksCreate(c)
 	})
 	v1.PATCH(base+"/:objectId/editor/:collection/blocks/:blockId", func(c echo.Context) error {
 		if response, done := d.prepareManagedDocument(c, true); done {
+			return response
+		}
+		if response, done := requireLegacyManagedEditor(c); done {
 			return response
 		}
 		req, ok := bindBodyStrict[api.BlockPatchRequest](c, "")
@@ -190,6 +197,12 @@ func (d *deps) managedBoundRead(c echo.Context, requireManaged bool, handler ech
 	if response, done := d.prepareManagedDocument(c, requireManaged); done {
 		return response
 	}
+	legacyProjection := managedLegacyProjectionRoute(c.Path())
+	if legacyProjection {
+		if response, done := requireLegacyManagedEditor(c); done {
+			return response
+		}
+	}
 	original := c.Response()
 	buffer := &managedReadBuffer{header: make(http.Header)}
 	c.SetResponse(echo.NewResponse(buffer, c.Echo()))
@@ -207,6 +220,11 @@ func (d *deps) managedBoundRead(c echo.Context, requireManaged bool, handler ech
 	}
 	if err := current.CheckCurrentReader(c.Request().Context()); err != nil {
 		return sdkOpError(c, err, nil)
+	}
+	if legacyProjection {
+		if response, done := requireLegacyManagedEditor(c); done {
+			return response
+		}
 	}
 	for name, values := range buffer.header {
 		original.Header()[name] = append([]string(nil), values...)
