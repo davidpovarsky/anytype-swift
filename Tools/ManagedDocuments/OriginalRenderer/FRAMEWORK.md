@@ -1,0 +1,57 @@
+# Current original renderer framework
+
+The generated module is `PinkhaAnyOriginalEditor`. It compiles the current
+original Anytype `EditorPageController`, text and table renderer and their
+existing source graph. It is distinct from the historical75a
+`AnytypeOriginalEditor` distribution. Source compilation, actual native mount,
+legacy coexistence and distribution acceptance each require their own receipts.
+
+Run `generate_framework_project.py` in an isolated, materialized source checkout.
+It derives a separate project beside `Anytype.xcodeproj`; the original project
+and application source remain unchanged. The only production source membership
+exception is the original `ApplicationLayer/AppScene.swift` application entry.
+The derived target has no application delegate startup, global app configurator,
+Git hook, Google configuration script or embedded app extensions.
+
+The separate `PinkhaAnyOriginalEditorProbe` UIKit host creates only a window.
+The actual native owner is explicitly prepared by selected tests or by a
+consuming application and borrowed by the renderer. There is no automatic engine
+boot or second storage service in the host. Original tests can be included with
+repeated `--test-source` arguments; they must explicitly import
+`PinkhaAnyOriginalEditor`. The generator never rewrites production or test Swift.
+
+The environment must contain
+`PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-v1` throughout both package
+resolution and build. In this original supported mode, PinkhaAnyRuntime reuses
+ProtobufMessages and declares no standalone AnyLib binary. ProtobufMessages
+selects the single verified `Dependencies/ManagedMiddleware/Lib.xcframework`.
+The generator does not download, create, replace or qualify that native artifact.
+The Apple build owner must verify the exact Lib/ABI/source inputs before dispatch.
+
+The framework directly links the existing original app's package products,
+plus the current PinkhaAnyNative and UnifiedDocumentsSDK products. Original
+resource bundles and dynamic dependencies must travel with the consumer graph;
+see `RESOURCE-CLOSURE.md` and its source/hash manifest. Fonts are registered
+through the original DesignKit resource APIs, with no original AppDelegate.
+The probe embeds the same original dynamic framework products and the new
+renderer framework, without adding another Lib or a historical framework.
+
+The derived Debug framework is initially a coherent source/compile target, not
+a stable binary ABI promise. Its input manifest records all source project
+derivation, selected test source hashes, actual original lock input and required
+environment. The Apple owner records actual resolver outputs, generated package
+resources, Mach-O dependencies, compile result and selected test receipts.
+Publishing the source does not enable an unqualified renderer or source capability.
+
+Example preparation (the immutable source commit and test paths must come from
+the actual selected source):
+
+```sh
+PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-v1 \
+python3 Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py \
+  --repo /absolute/path/to/isolated/source \
+  --source-commit FULL_ACTUAL_SOURCE_COMMIT
+```
+
+No Apple job is launched by preparation. Only the existing PRO-02 Apple build
+owner dispatches builds/tests, and only new or concretely affected gates run.
