@@ -93,6 +93,27 @@ func (o *objectService) ResolveManagedSource(ctx context.Context, key space.Mana
 	}
 	return sourceResolved(snapshot)
 }
+
+// Identity inspection survives genuine structural edits. The source importer
+// may no longer own an editable projection, while this remains the same document.
+func sourceInspected(snapshot object.ManagedSourceSnapshot) (space.ManagedSourceResult, error) {
+	result := space.ManagedSourceResult{Contract: managedsource.Contract, Identity: snapshot.Identity, State: "inspected"}
+	sourceCurrent(&result, snapshot)
+	if !snapshot.HasBootstrap || len(snapshot.PendingOperations) > 0 {
+		return result, managedsource.ErrUnknown
+	}
+	for _, commit := range snapshot.Commits {
+		if commit.Stage == "projection" && (result.EvidenceChangeID == "" || commit.ChangeID < result.EvidenceChangeID) {
+			result.EvidenceChangeID = commit.ChangeID
+		}
+	}
+	if result.EvidenceChangeID == "" {
+		return result, managedsource.ErrUnknown
+	}
+	result.Reference = sourceReference(snapshot.Identity, snapshot.ObjectID, snapshot.Revision)
+	// This is identity/read evidence, not an operation acknowledgement.
+	return result, nil
+}
 func (o *objectService) InspectManagedSource(ctx context.Context, objectID string) (space.ManagedSourceResult, error) {
 	if objectID == "" {
 		return space.ManagedSourceResult{}, managedsource.ErrInvalid
@@ -112,7 +133,7 @@ func (o *objectService) InspectManagedSource(ctx context.Context, objectID strin
 	if err != nil {
 		return space.ManagedSourceResult{}, err
 	}
-	return sourceResolved(snapshot)
+	return sourceInspected(snapshot)
 }
 
 // existingOnly is genuine read-only operation recovery. It does not reserve,
@@ -318,7 +339,7 @@ func (o *objectService) appendManagedSourceUpdate(ctx context.Context, obj *obje
 		return err
 	}
 	batch = space.ModifyBatch{ObjectId: obj.Id(), Dataset: "editor_blocks", Records: []space.RecordModify{
-		{Id: binding.Identity.ProjectionID, Ops: []space.Op{{Type: space.OpSet, Path: []string{"text"}, Value: binding.Input.Paragraph}}}}}
+		{Id: binding.Identity.ProjectionID, Ops: []space.Op{{Type: space.OpSet, Path: "text", Value: binding.Input.Paragraph}}}}}
 	change, err = buildChange(batch, version)
 	if err != nil {
 		return err
