@@ -1,0 +1,90 @@
+{
+  "contract": "pro02-native-peer-acceptance-v1",
+  "qualifiedNativeProductSource": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "testOnlyCommit": "83c26dd38283fcde12a0d257970b2eaf1551a039",
+  "originalDiscoveryHarness": "ec3aba187f608173c201fe7fc2bbbad41541a2c6",
+  "selectedTest": "TestUnifiedSignedReceiptsAndLargeAssetsAcrossPeers",
+  "result": "PASS",
+  "count": 1,
+  "nativeRunSeconds": 4.2,
+  "wrapperExitCode": 0,
+  "testExitCode": 0,
+  "artifactChanged": false,
+  "nativeRuntimeRebuild": false,
+  "assertions": [
+    "Actual SDK signed P2P, same synthetic account and distinct device keys",
+    "Same change CID and immutable intent fingerprint recovered on another peer",
+    "All historical user fields, native versions and traces match; original local _addSeq excluded only across replicas",
+    "Later peer text edit is not replaced by historical ACK recovery",
+    "Receiver SDK fully stopped, its same DB reopened and reconnected",
+    "Exact 4194304-byte incompressible asset content and SHA256 delivered through native peers",
+    "Same original asset upload on receiver reconciles without duplicate asset",
+    "Absent operation remains unresolved409"
+  ],
+  "limits": [
+    "Loopback discovery only is injected; real handshake, signatures, ACL, tree transfer and original native handlers are used",
+    "HTTP admission independently qualified by existing d527 real HTTP lifecycle; this successor invokes original bound handler with actual SDK account scope",
+    "No installed three-app UI, remote cloud service or global exactly-once/remote ACK claim",
+    "No unchanged original peer matrix repeated"
+  ],
+  "retainedAttempts": [
+    {
+      "attempt": "R1",
+      "status": "wrapper-timeout-during-compile",
+      "testsExecuted": 0,
+      "wrapperSeconds": 360
+    },
+    {
+      "attempt": "R2",
+      "status": "test-fixture-failure",
+      "reason": "Full historical JSON equality compared original per-host _addSeq; same signedCID/fingerprint already matched"
+    },
+    {
+      "attempt": "R3",
+      "status": "PASS",
+      "correction": "Only native local materialization _addSeq excluded from replica equality; signed versions/traces and all content still exact"
+    }
+  ],
+  "files": [
+    {
+      "name": "peer-r1-wrapper-timeout.json",
+      "bytes": 667,
+      "sha256": "b985ee2a1f725fd38dc6bfa5b436a00d88e39739147c6ff5b297776db3b2a259"
+    },
+    {
+      "name": "peer-r1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "peer-r2.exit.json",
+      "bytes": 830,
+      "sha256": "48dfdfeb4744d8abfa5871b7fd3160c50047e56a3804a5f293a811b054020a93"
+    },
+    {
+      "name": "peer-r2.log",
+      "bytes": 146698,
+      "sha256": "9667584c63158641dc63292a8b20e1255b00eafe221639d1eb26414fb9d9c5dd"
+    },
+    {
+      "name": "peer-r2-test-source.go",
+      "bytes": 10693,
+      "sha256": "74f11eec56ab8f287f0cf420ca4cb097246f620cf56d38b5a066eda6ebf3587c"
+    },
+    {
+      "name": "peer-r3.exit.json",
+      "bytes": 995,
+      "sha256": "690d34089bcbe0681e2d58cec562a72c122f55a0e1fdd8e69ed315608e6558ef"
+    },
+    {
+      "name": "peer-r3.log",
+      "bytes": 228225,
+      "sha256": "304c23ce3a01da951ce6e5dad1f884308682905b1cdc3062afbd7e8f4ae192e3"
+    }
+  ],
+  "closedEvidenceZip": {
+    "file": "network-evidence.zip",
+    "bytes": 29713,
+    "sha256": "fb27baa4e390e4c30ea55567c771123b19a6b87daf19dbae5ae5a4058f2d2764"
+  }
+}
