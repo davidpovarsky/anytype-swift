@@ -1,0 +1,216 @@
+{
+  "sourceCommit": "75e3e9ccb6c477f3dbabe5a30fc169bf52e05f2e",
+  "base": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+  "productionDependencies": [
+    "24d3e0d39204577812f40377274780d88b071074",
+    "f35e4e4ce39288e8b2a97c747ff243421bc0c77c"
+  ],
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "-tags",
+    "mobile",
+    "-p",
+    "2",
+    "-count=1",
+    "-timeout",
+    "4m",
+    "-run",
+    "^(TestManagedEditorModeBoundNativeTransition|TestManagedDocumentBoundHTTPRoundtrip|TestUnifiedManagedNativeLifecycle)$",
+    "-v",
+    "./internal/server"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-editor-mode-20261201/any",
+  "selectedNewMethods": 1,
+  "selectedAffectedExistingMethods": 2,
+  "files": [
+    {
+      "path": "Tools/ManagedDocuments/EDITOR_MODE-v1.md",
+      "sha256": "6fd4b45ed02a532e5189649ca9646f91b23cd97f20d3a9d92008dfbf8479e574"
+    },
+    {
+      "path": "Tools/ManagedDocuments/Native/ManagedStructural/README.md",
+      "sha256": "79c18ee333a1aba2abe8346b79097160767d297c452bc705e35e38e39635d7c0"
+    },
+    {
+      "path": "Tools/ManagedDocuments/Native/ManagedStructural/component-r1-go-test.log",
+      "sha256": "2964d7607a04f070039def1d8e3cc25641e4e898133aa7dadb660332bd0fcabe"
+    },
+    {
+      "path": "Tools/ManagedDocuments/Native/ManagedStructural/component-r1-input.json",
+      "sha256": "6d98be5112ad751c0935180ea352493f82e3f550f631edfa93e721cfdd822023"
+    },
+    {
+      "path": "Tools/ManagedDocuments/Native/ManagedStructural/component-r1-result.json",
+      "sha256": "45f784685baa9f83dc6814da0411ee31ec7db00d7ce481dce45c7a0f74da1b3f"
+    },
+    {
+      "path": "Tools/ManagedDocuments/Native/ManagedStructural/component-r2-go-test.log",
+      "sha256": "27a45bafa416b0b0f8158f3d420db0a9ba08847c47bf2c7a64262211a0048b7a"
+    },
+    {
+      "path": "Tools/ManagedDocuments/Native/ManagedStructural/component-r2-input.json",
+      "sha256": "1b7b3f9a67f84536edb18a88d474971fa8af8748e79f13f7ab68bec43db9d77b"
+    },
+    {
+      "path": "Tools/ManagedDocuments/Native/ManagedStructural/component-r2-result.json",
+      "sha256": "aa5cec9ba98493a17f814569e285c3319d961345de1e1f3eeee273d80e786fac"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/guard.go",
+      "sha256": "9846da3f13f8c3ff6097694b09376bc5f06d9dce70660dafbeb74620b3805152"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_document.go",
+      "sha256": "b151332094a30b5d0c7ae09f0221e0deac280e6b10ce21f40de0016a9f95bcbe"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_editor_mode.go",
+      "sha256": "d2a6120fab042e58425900e20c7ce9b32cc94087a5c38765eedbeca9f793d761"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_editor_mode_test.go",
+      "sha256": "bcdf16f2c23b70ea260fc9c713331745bae0c5d18c009662703c9f698ddaff1d"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural.go",
+      "sha256": "eb16b5a5a349e76ecd9113329743e32985c7e3fd32f1bbc9cc624bdc074adb77"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural_test.go",
+      "sha256": "578d97e66c9289ab779fe67bbded6f1fdd8ff172e393e60b3b98a916eb15d8f9"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedintent/class.go",
+      "sha256": "0fa58609ef7a389617ff2ae969311b11e676984ba99aa34731118c4c6a08753a"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedintent/root.go",
+      "sha256": "3c59dd93e89066fe3c37f33673823e2bffd80f5f9b2cc4d1696e4e9769601701"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/root.go",
+      "sha256": "114572fc2957ba5ff65eb62bd0197173668bab696b4d5b670644949b58dd7ae6"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/structural_transport.go",
+      "sha256": "b071168da19237d434f9e3c2c555220f014b441dc42eec03ef6391b6f910caeb"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_editor_mode.go",
+      "sha256": "f89ec582ada44ce7f430a66b1b56762076169f5c5a693ec9cabb301e339c3f27"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_adoption.go",
+      "sha256": "5714bfd0b33c87591f8a473721a717efc6c538a13e082c04f3d7624a9b93f61a"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_capacity.go",
+      "sha256": "2b3217c8bb30e0c92b6142d550105eb38859015117d9a60e3c6f2e11c7d1b9d3"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_editor_mode.go",
+      "sha256": "96eb73d4237d218baf4292a3e0ab14ee1df1a3354aa3f1c6abba996e6de56e53"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_history.go",
+      "sha256": "f8126899ef3ab3b25f5e04b06d244eb87c5306808f2e7fe74919a5e2f5855070"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_payload.go",
+      "sha256": "8b7d9952a639004333987d81d2961478ef4f1e7245bda4beeaca68411a79e7e2"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_read.go",
+      "sha256": "5fa6e76b030bb9598ea1942ca3557254c809aeef7b4282a71cdff5031ee5280d"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_structural.go",
+      "sha256": "e108fdf2ade8c4ca7eaf528bd207df69075de6b404310c5977e9c63c04c9d6db"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/object.go",
+      "sha256": "8d36be905446f8c4df50b71f03ca4d5569abb35acfbc4813b4252f1d97b73e15"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_record.go",
+      "sha256": "3744da6ebdec28e5c567506c07fde61842885d35607b7796b2862f7f13a48258"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_epoch.go",
+      "sha256": "1d236c7e05e4d795a1e94b65947909e017709c8e7499f80ea9786c28a2777b25"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_epoch_prepared.go",
+      "sha256": "890ce7bbfbfdab1d73b23cabbc16ebd5d0fb77b51a3ceeb5a3bba05b430a9873"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared.go",
+      "sha256": "3d52d80cf493666e4f9e3a50c34db6cb0ca9e2b6bd7f0fa594cc065a6513046a"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_history.go",
+      "sha256": "35024e28bd611261638f0d1d306e0266655b2e96de01123393236ebc2e9e0890"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_managed.go",
+      "sha256": "6b862f72e9e1c054420666658f87e13c20db00f7c7365bb7d39be57199e51751"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_managed_payload.go",
+      "sha256": "dbcb48b92a2739871f6c44fd5d38eeb6b99f5f13e6ff266c9fa6639387f7ca48"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_editor_mode.go",
+      "sha256": "7e177dec55bd22569eaf8e0e9a2e56c4ad894af27c34e828a9e7c248e0266dab"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_source.go",
+      "sha256": "6bc10e4538a2dc8f89bc8eeb3fb9c1a23327613f534ac88eb41976361d4a9f42"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_editor_mode.go",
+      "sha256": "fc467c269e022afd4fb05b4a777a4765e75c895ef6946a171c90f17bb116055c"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_source_builder.go",
+      "sha256": "0d45251239585a1f932ca8c15ca7b456d635a24564d9ee784f32fd5353c73f64"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_source_editor_mode.go",
+      "sha256": "904bbfd5f36f7e1ee6bbb63c2aef85a14c8aca735083aba55092f14bb8f890d7"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/structural/managed_transport.go",
+      "sha256": "3ea42993b277eab73da28f189c7490d2c84de7e753575f150d938014c622d2f8"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/space/managed_editor_mode.go",
+      "sha256": "63b94b889ac348166a0c92be690751786fc4c45a0e57433ea19cd89afda6b0a4"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/space/managed_editor_mode_service.go",
+      "sha256": "8fceddb9a1e9100e0223b34df6dd0dd7675e597ea7a3f2f31b33e169a8daf153"
+    },
+    {
+      "path": "any/internal/server/handlers_managed_document_bound.go",
+      "sha256": "926c9ecfea59e5737a50907a027d65bc14646794128bfb735591fc02b2ca4e86"
+    },
+    {
+      "path": "any/internal/server/handlers_managed_editor_mode.go",
+      "sha256": "af6c3cab8528817cf173cbb741cb51757bba4aaa71320bdc812b86b8b8ca86a9"
+    },
+    {
+      "path": "any/internal/server/handlers_managed_editor_mode_test.go",
+      "sha256": "787dae062c2affe6ec23daeb92ef377794ccb0196de5f7ef646fdb3b682fd96f"
+    },
+    {
+      "path": "any/internal/server/handlers_pinkha.go",
+      "sha256": "922f88a1a2fabcf77113c98045434ffcacd8f101ac1aab68ecd2aa8e402123f4"
+    },
+    {
+      "path": "any/internal/server/handlers_unified_documents.go",
+      "sha256": "a8b0e699d24ba2ad0adcc2d463ba2508c2e65c11885a659a2a760d51f8f1bae7"
+    }
+  ]
+}
