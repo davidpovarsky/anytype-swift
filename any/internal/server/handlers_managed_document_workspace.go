@@ -104,7 +104,7 @@ func (d *deps) boundManagedWorkspaceQuery(c echo.Context) error {
 				return writeError(c, http.StatusInternalServerError, "managed_document.invalid_record", "native document ordering is invalid", nil)
 			}
 			previous = id
-			managed, err := space.IsManagedPlaintextDocument(c.Request().Context(), sp, id)
+			managed, _, err := verifiedBoundManagedDocument(c, sp, id)
 			if err != nil {
 				// A live page may lose a row while immutable classification loads
 				// its tree. Advancing over a deleted row cannot expose its content.

@@ -94,9 +94,9 @@ func (d *deps) prepareManagedDocument(c echo.Context, requireManaged bool) (erro
 		if done {
 			return response, true
 		}
-		managed, err := space.IsManagedPlaintextDocument(c.Request().Context(), sp, id)
+		managed, _, err := verifiedBoundManagedDocument(c, sp, id)
 		if err != nil {
-			return sdkOpError(c, err, nil), true
+			return boundManagedIdentityError(c, err), true
 		}
 		if !managed {
 			return writeError(c, http.StatusConflict, "managed_document.required", "the object is not an explicit managed document", nil), true

@@ -82,9 +82,9 @@ func (d *deps) boundManagedLogicalIdentity(c echo.Context) error {
 		if done {
 			return response
 		}
-		result, err := space.ReadManagedDocumentIdentity(c.Request().Context(), sp, id)
+		_, result, err := readBoundManagedIdentity(c, sp, id)
 		if err != nil {
-			return managedCreationError(c, err, space.ManagedDocumentCreation{})
+			return boundManagedIdentityError(c, err)
 		}
 		return c.JSON(http.StatusOK, result)
 	})

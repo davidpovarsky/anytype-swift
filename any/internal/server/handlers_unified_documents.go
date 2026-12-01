@@ -174,11 +174,11 @@ func (d *deps) unifiedManagedMutate(c echo.Context) error {
 	sp := boundRequestSpace(c)
 	eng := boundRequestEngine(c)
 	id := c.Param("objectId")
-	identity, err := space.ReadManagedDocumentIdentity(c.Request().Context(), sp, id)
+	logicalID, _, err := readBoundManagedIdentity(c, sp, id)
 	if err != nil {
-		return managedCreationError(c, err, space.ManagedDocumentCreation{})
+		return boundManagedIdentityError(c, err)
 	}
-	if identity.LogicalID != req.LogicalID || identity.ObjectID != id {
+	if logicalID != req.LogicalID {
 		return writeError(c, 409, "unified_document.identity_mismatch", "logical identity does not match the signed native root", nil)
 	}
 	fingerprint, err := unifiedMutationFingerprint(eng.account, sp.Id(), id, req)

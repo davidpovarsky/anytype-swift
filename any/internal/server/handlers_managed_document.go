@@ -12,7 +12,14 @@ func (d *deps) pinkhaManagedDocument(c echo.Context) error {
 	if done {
 		return errResp
 	}
-	managed, err := space.IsManagedPlaintextDocument(c.Request().Context(), sp, objectID)
+	var managed bool
+	var err error
+	if boundRequestEngine(c) != nil {
+		managed, _, err = verifiedBoundManagedDocument(c, sp, objectID)
+	} else {
+		// The older unbound endpoint retains its original class admission.
+		managed, err = space.IsManagedPlaintextDocument(c.Request().Context(), sp, objectID)
+	}
 	if err != nil {
 		return sdkOpError(c, err, map[string]any{"spaceId": sp.Id(), "objectId": objectID})
 	}
