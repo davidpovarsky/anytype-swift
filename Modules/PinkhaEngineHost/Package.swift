@@ -18,6 +18,7 @@ let package = Package(
                                      .product(name: "PinkhaAnyUI", package: "PinkhaAnyUI"),
                                      .product(name: "PinkhaAnyHost", package: "PinkhaAnyHost"),
                                      .product(name: "PinkhaAnyEngine", package: "PinkhaAnyEngine")] : [],
-            swiftSettings: unified ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])
+            swiftSettings: unified ? [.define("PINKHA_DUAL_ENGINE_RUNTIME"),
+                                      .interoperabilityMode(.Cxx)] : [])
     ]
 )
