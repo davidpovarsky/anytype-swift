@@ -52,13 +52,17 @@ the observed outcome.
 ## Exact build inputs
 
 Use the qualified original source-v1 native successor061dde6aa875bd275e1f45ce0763bee6de0d59b1
-or an explicitly qualified later pin, never the older d527 artifact. The source
+for this exact driver, never the older d527 artifact. A later native successor
+requires an explicit driver/provenance update. The source
 Host first discovers source capability at /v1/pinkha/capabilities, so bound-only
 advertisement from the pre-production bf7729 candidate is insufficient.
 
 Build the executable product unified-documents-macos-process from this package
-with PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-v1. Keep the one shared
-original Lib/ProtobufMessages closure. The tool imports Foundation/Security
+with PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-source-v1. The public runtime case must be
+AnyEmbeddedBuild.pinkhaUnifiedManagedSourceV1, selected by the new profile tied to
+manifestbb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a.
+Use the separate Dependencies/ManagedSourceMiddleware/Lib.xcframework and keep
+the one shared original Lib/ProtobufMessages closure; old d527 inputs are unchanged. The tool imports Foundation/Security
 products only, and has no Pinkha UI, AppDelegate or second engine bootstrap.
 The package floor is macOS14, matching the existing headless source probe;
 record the actual compiler, SDK and observed OS.
