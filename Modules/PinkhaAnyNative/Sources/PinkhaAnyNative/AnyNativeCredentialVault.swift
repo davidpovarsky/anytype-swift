@@ -8,11 +8,14 @@ public struct AnyNativeAccount: Codable, Sendable, Equatable, Identifiable {
     public let derivationIndex: UInt32
     public let needsRecoveryBackup: Bool
     public let managedRecovery: AnyManagedIdentityBinding?
+    public let pendingManagedRecovery: AnyManagedIdentityBinding?
 
     public init(id: String, derivationIndex: UInt32, needsRecoveryBackup: Bool,
-                managedRecovery: AnyManagedIdentityBinding? = nil) {
+                managedRecovery: AnyManagedIdentityBinding? = nil,
+                pendingManagedRecovery: AnyManagedIdentityBinding? = nil) {
         self.id = id; self.derivationIndex = derivationIndex
         self.needsRecoveryBackup = needsRecoveryBackup; self.managedRecovery = managedRecovery
+        self.pendingManagedRecovery = pendingManagedRecovery
     }
 }
 
@@ -24,17 +27,20 @@ struct AnyNativeCredential: Codable, Sendable, CustomStringConvertible, CustomDe
     let mnemonic: String
     let needsRecoveryBackup: Bool
     let managedRecovery: AnyManagedIdentityBinding?
+    let pendingManagedRecovery: AnyManagedIdentityBinding?
     init(version: Int, accountID: String, derivationIndex: UInt32, mnemonic: String,
-         needsRecoveryBackup: Bool, managedRecovery: AnyManagedIdentityBinding? = nil) {
+         needsRecoveryBackup: Bool, managedRecovery: AnyManagedIdentityBinding? = nil,
+         pendingManagedRecovery: AnyManagedIdentityBinding? = nil) {
         self.version = version; self.accountID = accountID; self.derivationIndex = derivationIndex
         self.mnemonic = mnemonic; self.needsRecoveryBackup = needsRecoveryBackup
         self.managedRecovery = managedRecovery
+        self.pendingManagedRecovery = pendingManagedRecovery
     }
     var description: String { "AnyNativeCredential(redacted)" }
     var debugDescription: String { description }
     var metadata: AnyNativeAccount {
         .init(id: accountID, derivationIndex: derivationIndex, needsRecoveryBackup: needsRecoveryBackup,
-              managedRecovery: managedRecovery)
+              managedRecovery: managedRecovery, pendingManagedRecovery: pendingManagedRecovery)
     }
 }
 
@@ -153,7 +159,11 @@ struct AnyNativeCredentialVault: AnyNativeCredentialStoring {
               value.mnemonic.utf8.count <= 4096 else {
             throw AnyNativeVaultError.malformedCredential
         }
-        if let binding = value.managedRecovery {
+        guard value.managedRecovery == nil || value.pendingManagedRecovery == nil,
+              value.pendingManagedRecovery == nil || value.needsRecoveryBackup else {
+            throw AnyNativeVaultError.malformedCredential
+        }
+        for binding in [value.managedRecovery, value.pendingManagedRecovery].compactMap({ $0 }) {
             try binding.validate()
             guard binding.accountID == value.accountID, binding.derivationIndex == value.derivationIndex else {
                 throw AnyNativeVaultError.malformedCredential

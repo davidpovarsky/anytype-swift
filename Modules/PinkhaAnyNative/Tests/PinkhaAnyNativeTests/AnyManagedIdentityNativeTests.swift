@@ -123,6 +123,83 @@ final class AnyManagedIdentityNativeTests: XCTestCase {
         try FileManager.default.removeItem(at: directory)
     }
 
+    func testInterruptedManagedEnrollmentRetainsSameIntentAndRetriesWithoutNewIdentity() async throws {
+        let run = UUID().uuidString.lowercased()
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("managed-identity-retry-" + run, isDirectory: true)
+        let service = "io.pinkha.managed.identity.local." + run
+        let recoveryService = "io.pinkha.managed.identity.tests." + run
+        let provider = try AnyManagedKeychainIdentityRecovery(service: recoveryService)
+        let failingProvider = FailFirstPersistence(underlying: provider)
+        let scope = try AnyManagedIdentityScope(namespace: "io.pinkha.managed.tests." + run,
+                                               networkID: Self.networkID)
+        let consent = try AnyManagedIdentityConsent(scope: scope, providerID: provider.identifier,
+            serverReadableContentAcknowledged: true, protectedIdentityRecoveryAcknowledged: true)
+        let first = try AnyNativeApplication(dataDirectory: directory, credentialService: service)
+        let reopened = try AnyNativeApplication(dataDirectory: directory, credentialService: service)
+        var accountID: String?
+        do {
+            try await first.start(network: .custom(nodeconfYAML: Self.offlineNetwork))
+            do {
+                _ = try await first.createManagedAccount(scope: scope, consent: consent, recovery: failingProvider)
+                XCTFail("Provider failure cannot admit document access.")
+            } catch let error as AnyManagedIdentityError {
+                XCTAssertEqual(error, .unavailable(errSecNotAvailable))
+            }
+            let accounts = try await first.savedAccounts()
+            XCTAssertEqual(accounts.count, 1)
+            let saved = try XCTUnwrap(accounts.first)
+            accountID = saved.id
+            XCTAssertTrue(saved.needsRecoveryBackup)
+            XCTAssertEqual(saved.pendingManagedRecovery?.scope, scope)
+            XCTAssertEqual(saved.pendingManagedRecovery?.providerID, provider.identifier)
+            XCTAssertNil(saved.managedRecovery)
+            let active = await first.currentAccount()
+            XCTAssertNil(active)
+            await first.stop()
+
+            try await reopened.start(network: .custom(nodeconfYAML: Self.offlineNetwork))
+            let retry = try await reopened.completeManagedRecovery(accountID: saved.id,
+                scope: scope, consent: consent, recovery: provider)
+            XCTAssertEqual(retry.account.id, saved.id)
+            XCTAssertNil(retry.account.pendingManagedRecovery)
+            XCTAssertNotNil(retry.account.managedRecovery)
+            XCTAssertFalse(retry.account.needsRecoveryBackup)
+            let after = try await reopened.savedAccounts()
+            XCTAssertEqual(after.map(\.id), [saved.id])
+            await reopened.stop()
+        } catch {
+            await first.stop(); await reopened.stop()
+            if let accountID { try? AnyNativeCredentialVault(service: service).remove(accountID: accountID) }
+            Self.removeSyntheticProvider(service: recoveryService)
+            try? FileManager.default.removeItem(at: directory)
+            throw error
+        }
+        if let accountID { try AnyNativeCredentialVault(service: service).remove(accountID: accountID) }
+        Self.removeSyntheticProvider(service: recoveryService)
+        try FileManager.default.removeItem(at: directory)
+    }
+
+    private actor FailFirstPersistence: AnyManagedIdentityRecoveryProvider {
+        nonisolated let identifier: String
+        let underlying: AnyManagedKeychainIdentityRecovery
+        var first = true
+        init(underlying: AnyManagedKeychainIdentityRecovery) {
+            self.underlying = underlying; identifier = underlying.identifier
+        }
+        func persistIfAbsent(_ credential: AnyManagedIdentityCredential) async throws {
+            if first { first = false; throw AnyManagedIdentityError.unavailable(errSecNotAvailable) }
+            try await underlying.persistIfAbsent(credential)
+        }
+        func recover(scope: AnyManagedIdentityScope, accountID: String) async throws -> AnyManagedIdentityCredential {
+            try await underlying.recover(scope: scope, accountID: accountID)
+        }
+        func availableAccounts(scope: AnyManagedIdentityScope) async throws -> [AnyManagedIdentityBinding] {
+            try await underlying.availableAccounts(scope: scope)
+        }
+        func revoke(_ binding: AnyManagedIdentityBinding) async throws { try await underlying.revoke(binding) }
+    }
+
     func testLegacyCredentialAndAccountMetadataStillDecodeWithoutManagedFields() throws {
         let bytes = Data("""
         {"version":1,"accountID":"Alegacy","derivationIndex":1,"mnemonic":"synthetic material","needsRecoveryBackup":true}
@@ -130,9 +207,11 @@ final class AnyManagedIdentityNativeTests: XCTestCase {
         let credential = try JSONDecoder().decode(AnyNativeCredential.self, from: bytes)
         XCTAssertTrue(credential.needsRecoveryBackup)
         XCTAssertNil(credential.managedRecovery)
+        XCTAssertNil(credential.pendingManagedRecovery)
         let metadata = try JSONDecoder().decode(AnyNativeAccount.self,
             from: Data(#"{"id":"Alegacy","derivationIndex":1,"needsRecoveryBackup":true}"#.utf8))
         XCTAssertNil(metadata.managedRecovery)
+        XCTAssertNil(metadata.pendingManagedRecovery)
     }
 
     private static func removeSyntheticProvider(service: String) {
