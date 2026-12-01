@@ -8,8 +8,30 @@ import UnifiedDocumentsSDK
 
 enum ManagedAnyAttachmentPresentationError: Error {
     case retired
+    case wrongSelection
     case unsupportedImage
     case invalidImageDimension
+}
+
+/// Selection from an authenticated listing in this exact provider lifetime.
+/// The ticket is local presentation state, never a native asset/document ID or
+/// a bearer capability. The subsequent read still uses native authorization.
+struct ManagedAnyAttachmentSelection: Sendable {
+    let document: UnifiedDocumentReference
+    let asset: AnyManagedAssetReference
+    fileprivate let providerGeneration: UUID
+
+    fileprivate init(document: UnifiedDocumentReference, asset: AnyManagedAssetReference,
+                     providerGeneration: UUID) {
+        self.document = document
+        self.asset = asset
+        self.providerGeneration = providerGeneration
+    }
+}
+
+struct ManagedAnyAttachmentPresentationPage: Sendable {
+    let items: [ManagedAnyAttachmentSelection]
+    let nextCursor: String?
 }
 
 /// The immutable bytes and metadata returned by the original authenticated
@@ -70,6 +92,7 @@ final class ManagedAnyAttachmentPresentationProvider {
     let reference: UnifiedDocumentReference
     private let workspace: AnyNativeManagedWorkspace
     private var retired = false
+    private let selectionGeneration = UUID()
 
     init(reference: UnifiedDocumentReference, workspace: AnyNativeManagedWorkspace) throws {
         guard workspace.isCurrent else { throw ManagedAnyAttachmentPresentationError.retired }
@@ -79,18 +102,30 @@ final class ManagedAnyAttachmentPresentationProvider {
 
     func retire() { retired = true }
 
-    func assets(after cursor: String? = nil) async throws -> UnifiedAssetPage {
+    func assets(after cursor: String? = nil) async throws -> ManagedAnyAttachmentPresentationPage {
         let reference = reference
-        return try await withAdapter { adapter in
+        let page = try await withAdapter { adapter in
             try await adapter.assets(in: reference, after: cursor)
         }
+        try requireCurrent()
+        return .init(items: page.assets.map {
+            .init(document: reference, asset: $0, providerGeneration: selectionGeneration)
+        }, nextCursor: page.nextCursor)
     }
 
-    func read(_ asset: AnyManagedAssetReference) async throws -> ManagedAnyVerifiedAttachment {
+    func read(_ selection: ManagedAnyAttachmentSelection) async throws -> ManagedAnyVerifiedAttachment {
+        try requireCurrent()
+        guard selection.providerGeneration == selectionGeneration,
+              selection.document == reference else {
+            throw ManagedAnyAttachmentPresentationError.wrongSelection
+        }
         let reference = reference
+        let asset = selection.asset
         let bytes = try await withAdapter { adapter in
-            // The original client verifies the current account/run, exact
-            // document identity, native asset metadata, size and SHA256.
+            // Filename metadata came from the authenticated immutable native
+            // asset listing, not a caller-constructed DTO. This content read
+            // independently checks current account/run/document authorization,
+            // MIME, size and SHA256; it does not itself return the filename.
             try await adapter.readAsset(asset, in: reference)
         }
         try requireCurrent()

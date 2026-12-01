@@ -10,14 +10,21 @@ ManagedAnyAttachmentPresentationProvider is a read-only helper over an existing
 AnyNativeManagedWorkspace and exact UnifiedDocumentReference. It awaits the
 existing performEditorOperation callback, constructs the existing SDK adapter
 inside that borrow, checks its exact scope and invokes its original assets/readAsset
-methods. The existing signed identity/account/run/Space/metadata/size/hash checks
-remain in the original native client. The helper creates no runtime, journal,
+methods. Metadata selections come only from the authenticated native asset listing
+in this exact provider lifetime. Their private ticket is presentation state, not a
+native identifier or bearer capability. The subsequent content read independently
+checks current identity/account/run/Space, MIME, size and SHA256. That content
+endpoint does not itself return the filename: display metadata remains the exact
+immutable native listing record. Caller-constructed asset DTOs and selections from
+a different provider lifetime cannot enter this helper's presentation read. The helper creates no runtime, journal,
 cache, local file, native row, attachment identity or document copy.
 
 The mount owns the helper and must retire it in its existing revoke path. All
 pending reads must be awaited/drained; use the existing mounted owner rather than
 starting a detached task. A later retired/cancelled owner refuses presentation.
-The returned immutable data is a native asset readback, not an edit, source-import
+The internal assets method returns a page of opaque selections and the original
+next cursor; read accepts one of those selections. The returned immutable data is
+a native asset readback, not an edit, source-import
 ACK, remote convergence proof or continuing authority to access the account.
 
 ## Original visual components
