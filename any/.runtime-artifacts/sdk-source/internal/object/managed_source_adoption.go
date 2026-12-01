@@ -13,6 +13,9 @@ import (
 // The source importer owns only this plain original editor record. Additional
 // document records and object properties remain untouched.
 func sourceProjectionEditable(snapshot ManagedSourceSnapshot) bool {
+	if snapshot.HasStructuralControls {
+		return false
+	}
 	row, block := snapshot.ObjectRow, snapshot.Projection
 	if row == nil || block == nil || row.Get(crdt.DeletedAtField) != nil || block.Get(crdt.DeletedAtField) != nil ||
 		row.GetString("any", "type") != "page" || block.GetString("type") != "paragraph" ||

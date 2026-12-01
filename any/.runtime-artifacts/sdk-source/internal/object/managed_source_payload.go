@@ -13,6 +13,9 @@ import (
 // This bound belongs only to the separately verified source class. The original
 // structural/encrypted history ceiling is unchanged.
 func managedSourcePayloadCharge(raw []byte, dataset string) (int, error) {
+	if managedsource.StructuralEnvelopeType(dataset) {
+		return managedSourceStructuralCharge(raw, dataset)
+	}
 	if !managedsource.AllowedDataset(dataset) {
 		return 0, managedsource.ErrCorrupt
 	}
@@ -36,6 +39,10 @@ func managedSourcePayloadCharge(raw []byte, dataset string) (int, error) {
 	return len(raw) + decoded, nil
 }
 func decodeManagedSourcePayload(raw []byte, dataset string) (crdt.Change, int, error) {
+	// Native controls must use their typed, scoped inspector instead.
+	if !managedsource.AllowedDataset(dataset) {
+		return crdt.Change{}, 0, managedsource.ErrCorrupt
+	}
 	charge, err := managedSourcePayloadCharge(raw, dataset)
 	if err != nil {
 		return crdt.Change{}, 0, err

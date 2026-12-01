@@ -28,6 +28,14 @@ type sourceReadSummary struct {
 	bootstrapClaim, title string
 }
 
+func (s *sourceReadSummary) reserve(charge int) error {
+	if charge < 0 || charge > managedSourceReadMetadataLimit-s.bytes {
+		return managedsource.ErrReadCapacity
+	}
+	s.bytes += charge
+	return nil
+}
+
 func (s *sourceReadSummary) remember(table map[string]string, key, value string, collision error) error {
 	if old, exists := table[key]; exists {
 		if old != value {
@@ -36,10 +44,9 @@ func (s *sourceReadSummary) remember(table map[string]string, key, value string,
 		return nil
 	}
 	charge := len(key) + len(value) + 256
-	if s.bytes > managedSourceReadMetadataLimit-charge {
-		return managedsource.ErrReadCapacity
+	if err := s.reserve(charge); err != nil {
+		return err
 	}
-	s.bytes += charge
 	table[key] = value
 	return nil
 }
@@ -118,6 +125,14 @@ func (o *Object) sourceReadEntryLocked(ctx context.Context, identity managedsour
 	// tier. Its decoded length is checked before any codec allocation.
 	if _, err = managedSourcePayloadCharge(full.Data, full.DataType); err != nil {
 		return nil, err
+	}
+	if managedsource.StructuralEnvelopeType(full.DataType) {
+		proof, proofErr := InspectManagedStructuralPayload(identity.Scope.SpaceID, o.tree.Id(), full)
+		if proofErr != nil {
+			return nil, errors.Join(managedsource.ErrCorrupt, proofErr)
+		}
+		proof.Group = nil
+		return &managedSourceHistoryEntry{full: full, version: crdt.VersionId(order), structural: &proof}, nil
 	}
 	decoded, _, err := decodeManagedSourcePayload(bytes.Clone(full.Data), full.DataType)
 	if err != nil {
@@ -254,6 +269,11 @@ func (o *Object) streamManagedSourceReadLocked(ctx context.Context, expected man
 	}
 	summary := sourceReadSummary{operations: map[string]string{}, bases: map[string]string{},
 		starts: map[string]string{}, matched: map[string]string{}}
+	links := sourceStructuralLinks{ctx: ctx, identity: identity, objectID: o.tree.Id(),
+		lookup: o.tree.GetChange, reserve: summary.reserve,
+		coveredBootstrap: func(covered map[string]bool) (bool, error) {
+			return o.sourceReadCoveredBootstrapLocked(ctx, identity, covered, acl)
+		}}
 	count, lastOrder := 0, ""
 	err = o.tree.Storage().GetAfterOrder(ctx, "", func(ctx context.Context, stored objecttree.StorageChange) (bool, error) {
 		if err := ctx.Err(); err != nil {
@@ -296,6 +316,9 @@ func (o *Object) streamManagedSourceReadLocked(ctx context.Context, expected man
 				}
 				result.AssetProofs[id] = fingerprint
 			}
+		}
+		if err := links.observe(entry.full, entry.structural, entry.trace["stage"]); err != nil {
+			return false, err
 		}
 		if entry.trace == nil {
 			return true, nil
@@ -378,6 +401,7 @@ func (o *Object) streamManagedSourceReadLocked(ctx context.Context, expected man
 		return result, commitguard.ErrNativeACLChanged
 	}
 	result.HasBootstrap = true
+	result.HasStructuralControls, result.StructuralEpochCID = links.hasControl, links.epochID
 	result.Commits = []ManagedSourceCommit{*summary.bootstrap}
 	// No ObjectRow/Projection is supplied: callers cannot confuse this
 	// immutable identity proof with a ready editable source projection.
