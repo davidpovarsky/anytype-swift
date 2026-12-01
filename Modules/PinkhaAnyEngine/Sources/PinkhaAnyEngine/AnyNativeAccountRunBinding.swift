@@ -83,7 +83,8 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
             && Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"]
             && path[5] == "properties" && path[7] == "set" && path[8] == "any"
         guard settings || localProperty || isRenditionRoute(method: method, path: path)
-            || isStructuralRoute(method: method, path: path) else {
+            || isStructuralRoute(method: method, path: path)
+            || isManagedDocumentRoute(method: method, path: path) else {
             throw AnyEngineError.invalidOperation("native bound mutation route")
         }
     }
@@ -123,6 +124,29 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
                 "epoch/prepare", "epoch/commit", "epoch/status",
                 "keyboard/capture", "group/prepare", "group/commit", "group/status",
                 "inverse/read", "inverse/capture"].contains(role)
+    }
+
+
+    static func isManagedDocumentRoute(method: String, path: [String]) -> Bool {
+        guard path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." &&
+            $0.utf8.count <= 1024 && $0.utf8.allSatisfy({ $0 >= 0x21 && $0 <= 0x7e }) &&
+            !$0.contains("/") && !$0.contains("\\") && !$0.contains("?") &&
+            !$0.contains("#") && !$0.contains("%") }),
+            (6...11).contains(path.count),
+            Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
+            path[5] == "managed-documents" else { return false }
+        if path.count == 6 { return method == "POST" }
+        if path.count == 7 { return method == "GET" }
+        if path.count == 8 {
+            return (method == "GET" && path[7] == "object") ||
+                (method == "POST" && path[7] == "query")
+        }
+        guard path.count >= 10, path[7] == "editor", path[8] == "editor_blocks" else { return false }
+        if path.count == 10 {
+            return (method == "GET" && path[9] == "markdown") ||
+                (method == "POST" && path[9] == "blocks")
+        }
+        return method == "PATCH" && path[9] == "blocks"
     }
 
     private static func validIdentity(_ value: String) -> Bool {

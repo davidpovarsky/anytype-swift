@@ -36,10 +36,13 @@ public enum AnyEmbeddedBuild: String, Sendable, Codable {
     case pinkhaPreparedFileMigrationCandidateV1
     case pinkhaPreparedComponentsCandidateV1
     case pinkhaPreparedComponentsCandidateV2
+    case pinkhaManagedDocumentCandidateV1
 
     public static var linked: Self {
         #if PINKHA_DUAL_ENGINE_RUNTIME
         return .pinkhaUnifiedV1
+        #elseif PINKHA_MANAGED_DOCUMENT_RUNTIME
+        return .pinkhaManagedDocumentCandidateV1
         #elseif PINKHA_PREPARED_COMPONENTS_V2_RUNTIME
         return .pinkhaPreparedComponentsCandidateV2
         #elseif PINKHA_PREPARED_COMPONENTS_RUNTIME
@@ -79,6 +82,7 @@ public enum AnyEmbeddedBuild: String, Sendable, Codable {
         case .pinkhaPreparedFileMigrationCandidateV1: return "any v0.5.0-pinkha.prepared.file.1 "
         case .pinkhaPreparedComponentsCandidateV1: return "any v0.5.0-pinkha.prepared.components.1 "
         case .pinkhaPreparedComponentsCandidateV2: return "any v0.5.0-pinkha.prepared.components.2 "
+        case .pinkhaManagedDocumentCandidateV1: return "any v0.5.0-pinkha.managed.1 "
         }
     }
 }
