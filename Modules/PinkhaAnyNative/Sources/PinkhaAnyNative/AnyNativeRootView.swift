@@ -120,6 +120,17 @@ public final class AnyNativePresentationSession {
             archiveSource: archiveSource, destinationObjectID: destinationObjectID)
     }
 
+    /// Opens the existing editor under this presentation's single native owner.
+    /// The native root must prove both the locator and stable logical identity.
+    public func mountManagedDocument(
+        expectedAccountID: String, expectedSpaceID: String,
+        objectID: String, expectedLogicalID: UUID
+    ) async throws -> AnyNativeManagedDocumentMount {
+        try await model.mountManagedDocument(expectedAccountID: expectedAccountID,
+            expectedSpaceID: expectedSpaceID, objectID: objectID,
+            expectedLogicalID: expectedLogicalID)
+    }
+
     public func suspendAndWait() async {
         model.suspend()
         await model.waitForSuspension()
@@ -364,6 +375,11 @@ fileprivate final class AnyNativeDestinationOperationCompletion {
 @MainActor
 fileprivate final class AnyNativeImportedMountDelivery {
     var mount: AnyNativeImportedDocumentMount?
+}
+
+@MainActor
+fileprivate final class AnyNativeManagedMountDelivery {
+    var mount: AnyNativeManagedDocumentMount?
 }
 
 @Observable
@@ -755,6 +771,53 @@ fileprivate final class AnyNativeRootModel {
                 expectedAccountID: expectedAccountID, expectedSpaceID: expectedSpaceID)
             guard libraryPresentation === library, delivery.mount === mount,
                   !mount.isClosed else { throw AnyHostError.sessionClosed }
+            delivery.mount = nil
+            return mount
+        } catch {
+            if let mount = delivery.mount {
+                await mount.closeAndDrain()
+                delivery.mount = nil
+            }
+            throw error
+        }
+    }
+
+    func mountManagedDocument(
+        expectedAccountID: String, expectedSpaceID: String,
+        objectID: String, expectedLogicalID: UUID
+    ) async throws -> AnyNativeManagedDocumentMount {
+        try Task.checkCancellation()
+        guard let owner = workspace, let lifetime = presentationLifetime,
+              let library = libraryPresentation, let managed = managedWorkspace else {
+            throw AnyHostError.sessionClosed
+        }
+        let ticket = epoch
+        try requireDestinationOwner(owner, lifetime: lifetime, ticket: ticket,
+            expectedAccountID: expectedAccountID, expectedSpaceID: expectedSpaceID)
+        guard library.session === owner.session, library.lifetime === lifetime else {
+            throw AnyHostError.wrongWorkspace
+        }
+        let expectedSession = owner.session
+        let delivery = AnyNativeManagedMountDelivery()
+        do {
+            let mount = try await performDestinationOperation(expectedAccountID: expectedAccountID,
+                expectedSpaceID: expectedSpaceID) { _, session, lease in
+                    guard session === expectedSession else { throw AnyHostError.sessionClosed }
+                    if await !library.isReady { await library.open() }
+                    let mount = try await AnyNativeManagedDocumentMount.open(
+                        workspace: managed, library: library, objectID: objectID,
+                        expectedLogicalID: expectedLogicalID)
+                    await MainActor.run { delivery.mount = mount }
+                    try await lease.validate()
+                    return mount
+                }
+            try Task.checkCancellation()
+            try requireDestinationOwner(owner, lifetime: lifetime, ticket: ticket,
+                expectedAccountID: expectedAccountID, expectedSpaceID: expectedSpaceID)
+            guard libraryPresentation === library, managedWorkspace === managed,
+                  delivery.mount === mount, !mount.isClosed else {
+                throw AnyHostError.sessionClosed
+            }
             delivery.mount = nil
             return mount
         } catch {

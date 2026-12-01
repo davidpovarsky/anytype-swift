@@ -232,3 +232,54 @@ runtime replacement. Every recovered draft obtains a fresh native snapshot;
 a late matching native confirmation is reconciled without another write, and
 remaining changes require review. This is not process-persistent unsaved-draft
 storage.
+
+## Embedding the existing managed document editor (PRO-02)
+
+The iOS SDK exposes AnyNativePresentationSession.mountManagedDocument with
+expected account, Space, native object ID and logical UUID arguments.
+It borrows the already mounted account, Space, original session and native
+runtime. The host retains one presentation session for the process. The signed
+native root must prove that the physical object locator matches the stable
+logical UUID; a copied title, a UUID from another document or a stale owner cannot
+establish admission.
+
+The returned AnyNativeManagedDocumentMount owns only one editor presentation.
+Display AnyNativeManagedDocumentView inside the host's navigation container.
+It is the same AnyNativeDocumentView/AnyNativeEditor used by Pinkha, including its
+original toolbar, text selection, block UI, properties, history, MiniApps and
+managed attachments. The mount does not convert, flatten, clone or recreate
+the document.
+
+The existing native library schema must be available. Opening a mount may read
+that schema through AnyLibraryPresentation.open; it does not silently install
+or modify a missing schema. If the original library reports setup is required,
+use its existing explicit setup action before embedding. Native editor feature
+availability still follows the runtime's capability contracts.
+
+The onEvent callback provides opened identity, selection changes, original
+editor write-state observations and closure. A saved write state and its native
+version retain the original local readback meaning; they do not acknowledge
+remote delivery. The onOpenDocument callback lets the host route links without
+allowing the editor to launch another engine. Hosts must await closeAndDrain
+before replacing an editor. Parent workspace revocation synchronously retires
+children and drains them before native shutdown.
+
+The ordinary Pinkha shared-document route consumes this same mount. Returning
+to a document creates a fresh presentation under the original native session,
+rather than returning a drained presentation from the library cache.
+
+Focused acceptance: AnyManagedEditorMountTests.
+testOriginalEditorMountVerifiesIdentityAndClosesOnlyItsChild creates a disposable
+native account/Space, verifies UUID admission, renders the actual editor through
+a UIHostingController, observes selection, drains/reopens the child and checks
+synchronous parent revocation. It does not assert three installed-app acceptance
+or remote device synchronization.
+
+### Source-bound Hanlin build correction
+
+Tools/Hanlin/apply_managed_host_actor_overlay.py applies one exact-hash-guarded
+MainActor initializer annotation to the pinned Hanlin source. It preserves the
+supplier file and writes a separate before/after receipt. This is an explicit
+consumer-source correction, not unchanged Hanlin-source certification. The
+Hanlin producer must absorb the correction before a clean distribution claim;
+the original source lock and source-integrity metadata are not rewritten.

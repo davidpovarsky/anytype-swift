@@ -287,6 +287,13 @@ public final class AnyLibraryPresentation {
     /// An imported mount owns this editor's drain. Do not put it in the
     /// ordinary document cache, which may survive a context replacement.
     func makeImportedDocument(_ id: String) throws -> AnyDocumentPresentation {
+        try makeHostedDocument(id)
+    }
+
+    /// A host-owned presentation of the original editor. The caller drains this
+    /// child on replacement; its native session and workspace remain borrowed.
+    /// No entry is inserted into the ordinary library's editor cache.
+    public func makeHostedDocument(_ id: String) throws -> AnyDocumentPresentation {
         try lifetime.requireActive()
         guard let marker, let operations else { throw AnyHostError.incompleteDocument }
         return try AnyDocumentPresentation(client: client, session: session,

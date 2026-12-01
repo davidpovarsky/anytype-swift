@@ -11,6 +11,7 @@ struct AnyNativeSharedLibraryEntry: View {
     let workspace: AnyNativeManagedWorkspace
     let library: AnyLibraryPresentation
     @State private var visible = false
+    @State private var editorMount: AnyNativeManagedDocumentMount?
 
     var body: some View {
         Button {
@@ -20,7 +21,12 @@ struct AnyNativeSharedLibraryEntry: View {
         }
         .disabled(!library.isReady)
         .accessibilityIdentifier("any-managed-library")
-        .sheet(isPresented: $visible) { SharedDocuments(workspace: workspace, library: library) }
+        .sheet(isPresented: $visible, onDismiss: {
+            editorMount?.requestClose()
+            editorMount = nil
+        }) {
+            SharedDocuments(workspace: workspace, library: library, editorMount: $editorMount)
+        }
     }
 }
 
@@ -40,9 +46,8 @@ private struct SharedDocuments: View {
     @State private var paragraph = ""
     @State private var confirmsStorage = false
     @State private var pending: Creation?
-    @State private var editor: AnyDocumentPresentation?
+    @Binding var editorMount: AnyNativeManagedDocumentMount?
     @State private var showingEditor = false
-    @State private var showingAssets = false
     @State private var busy = false
     @State private var failure: String?
 
@@ -91,22 +96,17 @@ private struct SharedDocuments: View {
                 }
             }
             .navigationDestination(isPresented: $showingEditor) {
-                if let editor, workspace.isCurrent {
-                    AnyNativeDocumentView(presentation: editor)
-                        .toolbar {
-                            if let read = editor.read {
-                                Button(AnyUIErrorText.text("קבצים מצורפים משותפים", "Shared attachments"),
-                                       systemImage: "paperclip") { showingAssets = true }
-                                    .accessibilityIdentifier("any-managed-attachments")
-                                    .sheet(isPresented: $showingAssets) {
-                                        AnyNativeSharedAssets(workspace: workspace, objectID: editor.objectID,
-                                                              version: read.nativeVersion)
-                                    }
-                            }
-                        }
+                if let editorMount, workspace.isCurrent {
+                    AnyNativeManagedDocumentView(mount: editorMount)
                 }
             }
             .task { await load(next: false) }
+            .onChange(of: showingEditor) { _, presented in
+                if !presented {
+                    editorMount?.requestClose()
+                    editorMount = nil
+                }
+            }
         }
         .interactiveDismissDisabled(busy)
     }
@@ -129,7 +129,9 @@ private struct SharedDocuments: View {
         defer { busy = false }
         do {
             try await workspace.validate()
-            editor = try library.document(id)
+            await editorMount?.closeAndDrain()
+            editorMount = try await AnyNativeManagedDocumentMount.open(
+                workspace: workspace, library: library, objectID: id)
             showingEditor = true
             failure = nil
         } catch { failure = AnyUIErrorText.describe(error) }
@@ -150,7 +152,10 @@ private struct SharedDocuments: View {
             let page = try await workspace.list()
             documents = page.documents
             cursor = page.nextCursor
-            editor = try library.document(result.objectID)
+            await editorMount?.closeAndDrain()
+            editorMount = try await AnyNativeManagedDocumentMount.open(
+                workspace: workspace, library: library, objectID: result.objectID,
+                expectedLogicalID: result.creationID)
             showingEditor = true
             failure = nil
         } catch { failure = AnyUIErrorText.describe(error) }

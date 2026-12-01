@@ -110,6 +110,8 @@
   B10000000000000000000014 = {isa = PBXBuildFile; productRef = B8000000000000000000000B; };
   B10000000000000000000015 = {isa = PBXBuildFile; productRef = B8000000000000000000000C; };
   B10000000000000000000016 = {isa = PBXBuildFile; productRef = B8000000000000000000000D; };
+  D10000000000000000000001 = {isa = PBXBuildFile; fileRef = D20000000000000000000001; };
+  D20000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/AnyManagedEditorMountTests.swift; sourceTree = "<group>"; };
   B20000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnyNativeTestHostApp.swift; sourceTree = "<group>"; };
   B20000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NativeTestHost.entitlements; sourceTree = "<group>"; };
   B20000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PinkhaAnyNativeTestHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -121,11 +123,11 @@
   B2000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/AnyManagedWorkspaceNativeTests.swift; sourceTree = "<group>"; };
   B20000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativePropertyWorkflowTests.swift; sourceTree = "<group>"; };
   B30000000000000000000001 = {isa = PBXGroup; children = (B20000000000000000000001, B20000000000000000000002); path = TestHost; sourceTree = "<group>"; };
-  B30000000000000000000002 = {isa = PBXGroup; children = (B20000000000000000000005, B20000000000000000000006, B20000000000000000000007, B20000000000000000000008, B20000000000000000000009, B2000000000000000000000A); name = HostedNativeTests; sourceTree = "<group>"; };
+  B30000000000000000000002 = {isa = PBXGroup; children = (B20000000000000000000005, B20000000000000000000006, B20000000000000000000007, B20000000000000000000008, B20000000000000000000009, B2000000000000000000000A, D20000000000000000000001); name = HostedNativeTests; sourceTree = "<group>"; };
   B40000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000001); runOnlyForDeploymentPostprocessing = 0; };
   B40000000000000000000002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
   B40000000000000000000003 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-  B40000000000000000000004 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000002, B10000000000000000000003, B10000000000000000000004, B10000000000000000000005, B10000000000000000000006, B10000000000000000000007); runOnlyForDeploymentPostprocessing = 0; };
+  B40000000000000000000004 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000002, B10000000000000000000003, B10000000000000000000004, B10000000000000000000005, B10000000000000000000006, B10000000000000000000007, D10000000000000000000001); runOnlyForDeploymentPostprocessing = 0; };
   B40000000000000000000005 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B1000000000000000000000A, B1000000000000000000000B, B1000000000000000000000C, B1000000000000000000000D, B1000000000000000000000E, B1000000000000000000000F, B10000000000000000000010, B10000000000000000000011, B10000000000000000000012, B10000000000000000000013, B10000000000000000000014, B10000000000000000000015, B10000000000000000000016); runOnlyForDeploymentPostprocessing = 0; };
   B40000000000000000000006 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
   B50000000000000000000001 = {
