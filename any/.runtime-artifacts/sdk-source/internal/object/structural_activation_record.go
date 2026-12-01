@@ -520,7 +520,7 @@ func (o *Object) StructuralActivationRecordStatus(ctx context.Context, journal *
 		return o.structuralActivationFinalReceiptLocked(ctx, tree, journal, entry, "obsolete", false)
 	}
 	if _, _, err = o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(),
-		&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}, request.HistoryLimits); err != nil {
+		&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}, DefaultStructuralHistoryLimits()); err != nil {
 		return nil, err
 	}
 	// Status does not assert durability, recapture the seed, or append.
