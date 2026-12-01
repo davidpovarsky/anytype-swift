@@ -12,6 +12,7 @@ let package = Package(
     products: [.library(name: "PinkhaAnyNative", targets: ["PinkhaAnyNative"])],
     dependencies: [
         .package(path: "../PinkhaSharing"),
+        .package(path: "../PinkhaManagedIdentity"),
         .package(name: "HanlinSDK", path: "../../Dependencies/Hanlin"),
         .package(path: "../PinkhaAnyRuntime"),
         .package(path: "../PinkhaAnyUI"),
@@ -25,10 +26,10 @@ let package = Package(
         .package(path: "../PinkhaAnyHanlin"),
     ],
     targets: [
-        .target(name: "PinkhaAnyNative", dependencies: ["PinkhaSharing", "PinkhaAnyRuntime", "PinkhaAnyUI",
+        .target(name: "PinkhaAnyNative", dependencies: ["PinkhaManagedIdentity", "PinkhaSharing", "PinkhaAnyRuntime", "PinkhaAnyUI",
             "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
             .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin")]),
-        .testTarget(name: "PinkhaAnyNativeTests", dependencies: ["PinkhaAnyNative", "PinkhaAnyRuntime", "PinkhaAnyEngine",
+        .testTarget(name: "PinkhaAnyNativeTests", dependencies: ["PinkhaManagedIdentity", "PinkhaAnyNative", "PinkhaAnyRuntime", "PinkhaAnyEngine",
             "PinkhaAnyHost", "PinkhaAnyIntegration", "PinkhaAnyUI",
             "PinkhaKit", "PinkhaTorahPresentation",
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
