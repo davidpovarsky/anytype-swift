@@ -168,7 +168,7 @@
       ]
     },
     "Tools/OriginalEditor/HostedRelease/run_release.py": {
-      "adapted_sha256": "6f249fe474f832c19b2ef81c31fd46ca93ea96e1a3526d37c2cb33c5c5c60888",
+      "adapted_sha256": "6f51168b5ba06b4f5ddcbabe4b22fbc0689ab2c1a5b785a827e02d2ab58eabd6",
       "edits": [
         {
           "after": "    from hosted_framework_profile import TARGET",
@@ -277,6 +277,10 @@
         {
           "before": "    config.update(production_configuration_facts(root, exported, receipt))\n",
           "after": "    config.update(production_configuration_facts(root, exported, receipt))\n    config.update(route_fields(json.loads(descriptor.read_bytes()).get('runner_route')))\n"
+        },
+        {
+          "after": "    from HostedSDK.package_resolution_transport import resolve_packages\n    resolve_packages(['xcodebuild', '-resolvePackageDependencies', '-project', str(project), '-scheme', 'AnytypeOriginalEditor',\n             '-configuration', CONFIGURATION, '-destination', destination, '-derivedDataPath', str(derived),\n             '-onlyUsePackageVersionsFromResolvedFile'], root, evidence, command,\n             lambda: source_observation(root) == before)",
+          "before": "    command(['xcodebuild', '-resolvePackageDependencies', '-project', str(project), '-scheme', 'AnytypeOriginalEditor',\n             '-configuration', CONFIGURATION, '-destination', destination, '-derivedDataPath', str(derived),\n             '-onlyUsePackageVersionsFromResolvedFile'], root, evidence, 'exact-package-resolution', 900)"
         }
       ],
       "original_path": "Tools/OriginalEditor/DeviceRelease/run_release.py",

@@ -215,9 +215,11 @@ def execute(args, receipt, execution, descriptor, control):
     project = root / 'Anytype.xcodeproj'
     receipt['phase'] = 'STRICT_SHARED_PACKAGE_RESOLUTION'
     write(evidence / 'execution.json', receipt)
-    command(['xcodebuild', '-resolvePackageDependencies', '-project', str(project), '-scheme', 'AnytypeOriginalEditor',
+    from HostedSDK.package_resolution_transport import resolve_packages
+    resolve_packages(['xcodebuild', '-resolvePackageDependencies', '-project', str(project), '-scheme', 'AnytypeOriginalEditor',
              '-configuration', CONFIGURATION, '-destination', destination, '-derivedDataPath', str(derived),
-             '-onlyUsePackageVersionsFromResolvedFile'], root, evidence, 'exact-package-resolution', 900)
+             '-onlyUsePackageVersionsFromResolvedFile'], root, evidence, command,
+             lambda: source_observation(root) == before)
     require(source_observation(root) == before, 'Release resolver changed original source/lock')
     receipt['strict_dependency_resolution'] = 'PASS_EXACT_COMMITTED_LOCK_UNCHANGED'
     receipt['phase'] = 'ORIGINAL_RELEASE_FRAMEWORK_BUILD'
