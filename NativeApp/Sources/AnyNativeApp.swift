@@ -9,6 +9,7 @@ import PinkhaAnyNative
 struct AnyNativeApp: App {
     private let application: AnyNativeApplication?
     private let launchConfiguration: AnyNativeLaunchConfiguration?
+    private let managedIdentityConfiguration: AnyNativeManagedIdentityConfiguration?
     #if DEBUG
     private let customTypeFixture: NativeCustomTypeFixture?
     private let bookmarkFixture: NativeBookmarkFixture?
@@ -19,6 +20,9 @@ struct AnyNativeApp: App {
             let configuration = try AnyNativeLaunchConfiguration.current()
             let directory = configuration.dataDirectory
             let service = configuration.credentialService
+            let managedIdentity = configuration.usesSharedStore
+                ? try AnyNativeManagedIdentityConfiguration.managedInterop(launch: configuration)
+                : nil
             let prepared = try AnyNativeApplication(dataDirectory: directory, credentialService: service)
             #if DEBUG
             let fixture = try NativeCustomTypeFixture.configured(arguments: ProcessInfo.processInfo.arguments,
@@ -29,9 +33,11 @@ struct AnyNativeApp: App {
             bookmarkFixture = bookmark
             #endif
             launchConfiguration = configuration
+            managedIdentityConfiguration = managedIdentity
             application = prepared
         } catch {
             launchConfiguration = nil
+            managedIdentityConfiguration = nil
             application = nil
             #if DEBUG
             customTypeFixture = nil
@@ -46,7 +52,8 @@ struct AnyNativeApp: App {
                 #if DEBUG
                 AnyNativeRootView(application: application,
                     network: AnyNativeLaunchConfiguration.network(for: launchConfiguration.credentialService),
-                    managedWorkspace: launchConfiguration.usesSharedStore)
+                    managedWorkspace: launchConfiguration.usesSharedStore,
+                    managedIdentity: managedIdentityConfiguration)
                     .overlay(alignment: .bottom) {
                         if let customTypeFixture {
                             Text("Native custom Type fixture").font(.caption2)
@@ -75,7 +82,10 @@ struct AnyNativeApp: App {
                     }
                     .task { await bookmarkFixture?.run(application: application) }
                 #else
-                AnyNativeRootView(application: application)
+                AnyNativeRootView(application: application,
+                    network: AnyNativeLaunchConfiguration.network(for: launchConfiguration.credentialService),
+                    managedWorkspace: launchConfiguration.usesSharedStore,
+                    managedIdentity: managedIdentityConfiguration)
                 #endif
             } else {
                 ContentUnavailableView("לא ניתן לפתוח את האפליקציה",

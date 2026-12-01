@@ -6,6 +6,7 @@ import PinkhaAnyUI
 import PinkhaAnyHost
 import PinkhaAnyEngine
 import PinkhaSharing
+import PinkhaManagedIdentity
 
 /// An observation of the currently selected destination, never a native lease.
 /// Account and Space IDs stay explicit even when cached display metadata is absent.
@@ -33,9 +34,10 @@ public final class AnyNativePresentationSession {
     fileprivate let model: AnyNativeRootModel
 
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
-                managedWorkspace: Bool = false) {
+                managedWorkspace: Bool = false,
+                managedIdentity: AnyNativeManagedIdentityConfiguration? = nil) {
         model = AnyNativeRootModel(application: application, network: network,
-                                   managedWorkspace: managedWorkspace)
+                                   managedWorkspace: managedWorkspace, managedIdentity: managedIdentity)
     }
 
     public func resume() { model.resume() }
@@ -145,9 +147,11 @@ public struct AnyNativeRootView: View {
     private let workspaceContent: (@MainActor (AnyNativeManagedWorkspace) -> AnyView)?
 
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
-                managedWorkspace: Bool = false) {
+                managedWorkspace: Bool = false,
+                managedIdentity: AnyNativeManagedIdentityConfiguration? = nil) {
         _model = State(initialValue: AnyNativeRootModel(application: application, network: network,
-                                                       managedWorkspace: managedWorkspace))
+                                                       managedWorkspace: managedWorkspace,
+                                                       managedIdentity: managedIdentity))
         isActive = true
         workspaceContent = nil
     }
@@ -241,9 +245,28 @@ public struct AnyNativeRootView: View {
                         Button(AnyUIErrorText.text("הפעל מחדש את המנוע", "Restart the engine"), systemImage: "arrow.clockwise") { model.resume() }
                     }
                 }
-                if !model.savedAccounts.isEmpty {
+                if let configuration = model.managedIdentityConfiguration,
+                   let scope = model.managedIdentityScope {
+                    AnyManagedIdentityEntryView(configuration: configuration, scope: scope,
+                        recoverableAccounts: model.managedRecoveryAccounts,
+                        pendingAccounts: model.matchingPendingManagedAccounts,
+                        available: model.runtimeReady, busy: model.busy,
+                        onCreate: model.createManagedAccount,
+                        onRestore: model.restoreManagedAccount,
+                        onRetry: model.retryManagedRecovery,
+                        onRefresh: model.refreshManagedAccounts)
+                }
+                if model.hasUnavailableManagedRecovery {
+                    Section {
+                        Text(AnyUIErrorText.text(
+                            "החשבון ממתין לשחזור מנוהל. יש לפתוח אותו במארח שהוגדר לאותו ספק שחזור ולרשת המתאימה.",
+                            "This account is waiting for managed recovery. Open it in a host configured for the same recovery provider and network."))
+                            .accessibilityIdentifier("any-managed-provider-unavailable")
+                    }
+                }
+                if !model.openableSavedAccounts.isEmpty {
                     Section(AnyUIErrorText.text("החשבונות במכשיר", "Accounts on this device")) {
-                        ForEach(model.savedAccounts) { account in
+                        ForEach(model.openableSavedAccounts) { account in
                             Button {
                                 model.open(account)
                             } label: {
@@ -389,6 +412,9 @@ fileprivate final class AnyNativeRootModel {
     let application: AnyNativeApplication
     let network: AnyEmbeddedNetwork
     let usesManagedWorkspace: Bool
+    let managedIdentityConfiguration: AnyNativeManagedIdentityConfiguration?
+    var managedIdentityScope: AnyManagedIdentityScope?
+    var managedRecoveryAccounts: [AnyManagedIdentityBinding] = []
     var managedWorkspace: AnyNativeManagedWorkspace?
     var page = Page.starting
     var busy = false
@@ -426,9 +452,37 @@ fileprivate final class AnyNativeRootModel {
     private var epoch = UUID()
 
     init(application: AnyNativeApplication, network: AnyEmbeddedNetwork,
-         managedWorkspace: Bool = false) {
+         managedWorkspace: Bool = false,
+         managedIdentity: AnyNativeManagedIdentityConfiguration? = nil) {
         self.application = application; self.network = network
         self.usesManagedWorkspace = managedWorkspace
+        self.managedIdentityConfiguration = managedWorkspace ? managedIdentity : nil
+    }
+
+    var openableSavedAccounts: [AnyNativeAccount] {
+        savedAccounts.filter { $0.pendingManagedRecovery == nil }
+    }
+
+    private var pendingManagedAccounts: [AnyNativeAccount] {
+        var pending = savedAccounts.filter { $0.pendingManagedRecovery != nil }
+        if let account, account.pendingManagedRecovery != nil,
+           !pending.contains(where: { $0.id == account.id }) {
+            pending.append(account)
+        }
+        return pending
+    }
+
+    var matchingPendingManagedAccounts: [AnyNativeAccount] {
+        guard let configuration = managedIdentityConfiguration,
+              let scope = managedIdentityScope else { return [] }
+        return pendingManagedAccounts.filter {
+            $0.pendingManagedRecovery?.scope == scope &&
+            $0.pendingManagedRecovery?.providerID == configuration.recovery.identifier
+        }
+    }
+
+    var hasUnavailableManagedRecovery: Bool {
+        pendingManagedAccounts.count != matchingPendingManagedAccounts.count
     }
 
     func resume() {
@@ -441,15 +495,20 @@ fileprivate final class AnyNativeRootModel {
             try Task.checkCancellation()
             self.started = true
             self.emergency = await self.application.emergencyStop()
+            if let configuration = self.managedIdentityConfiguration {
+                self.managedIdentityScope = try await self.application.managedIdentityScope(
+                    namespace: configuration.namespace)
+            }
+            self.savedAccounts = try await self.application.savedAccounts()
             if let pending = await self.application.pendingRecoveryAccount() {
                 try Task.checkCancellation()
                 self.account = pending
                 self.lastAccountID = pending.id
+                self.recoveryText = ""
                 self.backupAcknowledged = false
-                self.page = .backup
+                self.page = pending.pendingManagedRecovery == nil ? .backup : .accounts
                 return
             }
-            self.savedAccounts = try await self.application.savedAccounts()
             try Task.checkCancellation()
             if let id = self.lastAccountID, self.savedAccounts.contains(where: { $0.id == id }) {
                 let account = try await self.application.openSavedAccount(id: id)
@@ -461,6 +520,53 @@ fileprivate final class AnyNativeRootModel {
             } else {
                 self.page = .accounts
             }
+        }
+    }
+
+    func createManagedAccount(consent: AnyManagedIdentityConsent) {
+        guard let configuration = managedIdentityConfiguration,
+              let scope = managedIdentityScope else { return }
+        execute {
+            let receipt = try await self.application.createManagedAccount(
+                scope: scope, consent: consent, recovery: configuration.recovery)
+            try Task.checkCancellation()
+            self.savedAccounts = try await self.application.savedAccounts()
+            try await self.didAuthenticate(receipt.account)
+        }
+    }
+
+    func restoreManagedAccount(accountID: String, consent: AnyManagedIdentityConsent) {
+        guard let configuration = managedIdentityConfiguration,
+              let scope = managedIdentityScope else { return }
+        execute {
+            let receipt = try await self.application.restoreManagedAccount(accountID: accountID,
+                scope: scope, consent: consent, recovery: configuration.recovery)
+            try Task.checkCancellation()
+            self.savedAccounts = try await self.application.savedAccounts()
+            try await self.didAuthenticate(receipt.account)
+        }
+    }
+
+    func retryManagedRecovery(accountID: String, consent: AnyManagedIdentityConsent) {
+        guard let configuration = managedIdentityConfiguration,
+              let scope = managedIdentityScope else { return }
+        execute {
+            let receipt = try await self.application.completeManagedRecovery(accountID: accountID,
+                scope: scope, consent: consent, recovery: configuration.recovery)
+            try Task.checkCancellation()
+            self.savedAccounts = try await self.application.savedAccounts()
+            try await self.didAuthenticate(receipt.account)
+        }
+    }
+
+    func refreshManagedAccounts(consent: AnyManagedIdentityConsent) {
+        guard let configuration = managedIdentityConfiguration,
+              let scope = managedIdentityScope else { return }
+        execute {
+            let accounts = try await self.application.managedRecoveryAccounts(
+                scope: scope, consent: consent, recovery: configuration.recovery)
+            try Task.checkCancellation()
+            self.managedRecoveryAccounts = accounts
         }
     }
 
@@ -494,7 +600,10 @@ fileprivate final class AnyNativeRootModel {
         self.account = account
         lastAccountID = account.id
         backupAcknowledged = false
-        if account.needsRecoveryBackup {
+        if account.pendingManagedRecovery != nil {
+            recoveryText = ""
+            page = .accounts
+        } else if account.needsRecoveryBackup {
             let phrase = try await application.recoveryPhrase(accountID: account.id)
             try Task.checkCancellation()
             recoveryText = phrase
@@ -1002,6 +1111,8 @@ fileprivate final class AnyNativeRootModel {
             presentationLifetime = nil
             libraryPresentation = nil
             managedWorkspace = nil
+            managedIdentityScope = nil
+            managedRecoveryAccounts = []
             emergency = nil
             account = nil
             started = false
@@ -1035,16 +1146,18 @@ fileprivate final class AnyNativeRootModel {
             catch {
                 let running = await application.isRunning()
                 let pending = await application.pendingRecoveryAccount()
+                let saved = try? await application.savedAccounts()
                 let stopSignal = await application.emergencyStop()
                 guard ticket == epoch, !Task.isCancelled else { return }
                 started = running
                 emergency = stopSignal
+                if let saved { savedAccounts = saved }
                 if let pending {
                     account = pending
                     lastAccountID = pending.id
                     recoveryText = ""
                     backupAcknowledged = false
-                    page = .backup
+                    page = pending.pendingManagedRecovery == nil ? .backup : .accounts
                 } else if page == .starting || !running {
                     page = .accounts
                 }
@@ -1058,6 +1171,16 @@ fileprivate final class AnyNativeRootModel {
     private func report(_ error: any Error) {
         // Recovery phrases, control tokens, raw responses and private push keys
         // never enter user diagnostics or logs.
+        if account?.pendingManagedRecovery != nil {
+            errorMessage = hasUnavailableManagedRecovery
+                ? AnyUIErrorText.text(
+                    "ספק השחזור של החשבון אינו זמין במארח הזה. יש להשתמש באותו ספק ובאותה רשת.",
+                    "This account's recovery provider is unavailable in this host. Use the same provider and network.")
+                : AnyUIErrorText.text(
+                    "השחזור המוגן עדיין לא אושר. החשבון נשמר להמשך; נסה להשלים את השחזור עבור אותו חשבון.",
+                    "Protected recovery is not confirmed yet. This account is retained for retry; finish recovery for the same account.")
+            return
+        }
         switch error {
         case AnyNativeApplicationError.recoveryBackupRequired:
             errorMessage = AnyUIErrorText.text("יש לשמור את ביטוי השחזור לפני פתיחת המרחב.",

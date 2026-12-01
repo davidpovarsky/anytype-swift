@@ -283,3 +283,36 @@ supplier file and writes a separate before/after receipt. This is an explicit
 consumer-source correction, not unchanged Hanlin-source certification. The
 Hanlin producer must absorb the correction before a clean distribution claim;
 the original source lock and source-integrity metadata are not rewritten.
+
+Tools/Hanlin/apply_managed_script_schema_import_overlay.py separately guards the
+original canonical script adapter and schema validator hashes, adds its missing
+HanlinAgentCore import, and records another original/consumer receipt. AI_Hanlin
+already declares that target dependency. Input and output validation still call
+the original HanlinHostSchemaValidation implementation.
+
+### Explicit managed account entry
+
+A host can pass managedIdentity: AnyNativeManagedIdentityConfiguration when
+creating its existing AnyNativePresentationSession or AnyNativeRootView with
+managedWorkspace: true. The configuration is ignored outside managed mode.
+Use the same authorized namespace/provider across hosts and let the application
+read the active runtime's network binding. Namespace strings do not grant account
+authority.
+
+The original shared-store executable derives this configuration from its scoped
+launch configuration. The account Form shows separate, initially unchecked
+consents for server-readable content and protected identity recovery. Creation,
+provider discovery, restore and interrupted-enrollment retry enter the original
+root operation/cancellation owner. Successful provider readback continues into
+the original account and Space route. It does not attest a remote iCloud copy.
+
+A durable pending managed enrollment stays on that account entry and offers
+same-account retry. It never automatically opens the phrase backup screen.
+A host with a different or missing provider keeps that account closed and
+explains the configuration mismatch. The ordinary encrypted account flow keeps
+its existing phrase acknowledgement and original runtime.
+
+The concrete provider and account lifecycle are documented in
+Modules/PinkhaManagedIdentity/HOST-INTEGRATION.md. Real second-device provider
+replication, distribution signing and the three independently installed apps
+remain separate acceptance gates.
