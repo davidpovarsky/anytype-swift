@@ -85,3 +85,45 @@ removing only a synthetic device-only cache, then reopens the original native
 account/Space/document and checks the ordinary phrase guard. Its execution
 receipt is owned by the original hosted native test lane. Package-only tests do
 not satisfy that native gate or a physical second-device gate.
+
+## Three-host recovery configuration and acceptance gate
+
+`AnyManagedKeychainIdentityRecovery(service:accessGroup:)` is public. Production
+Notebook, Pinkha and Otzaria must pass the same explicit access-group string,
+service, managed namespace and actual native network ID. Each signed bundle
+must be authorized for that group by the same approved Apple development team.
+A synchronizable item alone does not grant another bundle access. Omitting
+`accessGroup` uses the process's default group for a new item; this is suitable
+for an isolated same-app test, and is not evidence of cross-app recovery.
+The provider identifier includes the selected service and group, so changing
+one cannot silently recover or overwrite the other provider's binding.
+
+| Configuration | Required agreement | Evidence required before acceptance |
+| --- | --- | --- |
+| Recovery provider | Same service and explicit accessGroup in all three bundles | Independently signed hosts read the same synthetic record and compare the exact binding/credential without logging secrets |
+| Managed scope | Same namespace and actual native network ID | Wrong namespace/network/provider fails; native authentication derives the expected account |
+| Native account and Space | Same recovered native account; each original owner separately authorizes the selected Space | Current native ACL accepts the intended host and rejects a foreign account/revoked membership |
+| Shared launch experiment | Same existing interop UUID; `managedInterop(launch:)` derives the same service/namespace and explicitly selects `group.io.pinkha.notebook.managed-experiment` | All actual signed applications must carry a valid authorization for that registered group |
+| Additional device | Same intended protected provider available on that device | Fresh second-device recovery after actual synchronization; local SecItemAdd/readback is insufficient |
+
+Apple permits an approved registered App Group to act as a keychain access
+group. The helper therefore supplies the existing App Group explicitly; it
+does not infer access from a filesystem directory. An alternative shared
+Keychain Access Group must use its actual expanded signed identifier, including
+the approved prefix where required. All hosts must agree on the choice. See
+Apple's [sharing-access contract](https://developer.apple.com/documentation/security/sharing-access-to-keychain-items-among-a-collection-of-apps)
+and [App Groups entitlement contract](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups).
+
+Every add, read and revocation query retains the explicit group. A failed add,
+including missing entitlement, throws `unavailable(OSStatus)`; an inaccessible
+read may return `missingRecord`. Neither path retries with a weaker/default
+group, another service, a file, or an unprotected secret. An empty listing is
+not proof that the application has the intended group entitlement.
+
+The source `NativeApp/ManagedInterop.entitlements` names the experiment App
+Group; `NativeApp/TestHost/NativeTestHost.entitlements` names the test bundle's
+private keychain group. Those source declarations and same-process package or
+native tests do not prove installed provisioning, cross-bundle visibility or
+iCloud replication. PRO03 owns the actual signed-entitlement inspection and
+three-app/second-device acceptance. This change neither edits provisioning nor
+transfers an existing real user's credentials.
