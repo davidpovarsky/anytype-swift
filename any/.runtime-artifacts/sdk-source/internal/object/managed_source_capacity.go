@@ -22,6 +22,12 @@ func (o *Object) managedSourceCapacityValidatorLocked(ctx context.Context, ch cr
 	if err != nil {
 		return nil, err
 	}
+	// Every ordinary source LocalWrite reaches this locked pre-append fence.
+	// A stale legacy row cannot be edited after native structural authority
+	// entered history. Historical reconciliation/readback returns earlier.
+	if snapshot.HasStructuralControls {
+		return nil, ErrStructuralEditorPreparedRoute
+	}
 	charge, err := managedSourcePayloadCharge(payload, ch.Dataset)
 	if err != nil {
 		return nil, err

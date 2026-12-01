@@ -3,6 +3,7 @@ package object
 import (
 	"bytes"
 	"context"
+	"errors"
 	"slices"
 	"strings"
 
@@ -25,10 +26,11 @@ type ManagedSourceCommit struct {
 	Version                                                                             crdt.VersionId
 }
 type managedSourceHistoryEntry struct {
-	trace   map[string]string
-	full    *objecttree.Change
-	change  crdt.Change
-	version crdt.VersionId
+	trace      map[string]string
+	full       *objecttree.Change
+	change     crdt.Change
+	version    crdt.VersionId
+	structural *ManagedStructuralPayloadProof
 }
 type ManagedSourceSnapshot struct {
 	Identity              managedsource.Identity
@@ -38,6 +40,9 @@ type ManagedSourceSnapshot struct {
 	Commits               []ManagedSourceCommit
 	HasBootstrap          bool
 	IdentityOnly          bool
+	// Typed native control observations, never editor projection authority.
+	HasStructuralControls bool
+	StructuralEpochCID    string
 	ProofBytes            int
 	PendingOperations     map[string]bool
 	AssetProofs           map[string]string
@@ -200,6 +205,8 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 	queue := append([]string(nil), result.Heads...)
 	total := len(o.tree.Header().RawChange)
 	operationInputs := map[string]string{}
+	var structuralOrder []sourceStructuralOrder
+	structuralProofs := map[string]ManagedStructuralPayloadProof{}
 	for len(queue) > 0 {
 		if err = ctx.Err(); err != nil {
 			return result, err
@@ -239,6 +246,19 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 		total += charge
 		if total > managedSourceProofLimit {
 			return result, managedsource.ErrHistoryCapacity
+		}
+		structuralOrder = append(structuralOrder, sourceStructuralOrder{id: id, order: strings.Clone(stored.OrderId)})
+		if managedsource.StructuralEnvelopeType(full.DataType) {
+			proof, proofErr := InspectManagedStructuralPayload(identity.Scope.SpaceID, o.tree.Id(), full)
+			if proofErr != nil {
+				return result, errors.Join(managedsource.ErrCorrupt, proofErr)
+			}
+			// Group semantics remain in the original editor; retain only linkage.
+			proof.Group = nil
+			structuralProofs[id] = proof
+			seen[id] = true
+			queue = append(queue, full.PreviousIds...)
+			continue
 		}
 		decoded, _, readErr := decodeManagedSourcePayload(bytes.Clone(full.Data), full.DataType)
 		if readErr != nil {
@@ -349,6 +369,9 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 			return result, managedsource.ErrConflict
 		}
 		bases[commit.Previous] = commit.ContentFingerprint
+	}
+	if err = o.verifySourceStructuralLinksLocked(ctx, &result, structuralOrder, structuralProofs); err != nil {
+		return result, err
 	}
 	row, err := o.ctrl.GuardLookup(ctx, "objects", o.tree.Id())
 	if err != nil {

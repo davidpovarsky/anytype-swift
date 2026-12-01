@@ -47,10 +47,10 @@ func (s *Store) sourceAwareTreeBuilder(guards map[string]crdt.GuardedHandler) ob
 			}
 			if change.Identity == nil || change.Identity.Account() != identity.Scope.AccountID || change.IsDerived ||
 				change.IsSnapshot || change.ReadKeyId != "" || change.SnapshotId != header.Id ||
-				len(change.PreviousIds) == 0 || len(change.PreviousIds) > 32 || !managedsource.AllowedDataset(change.DataType) {
+				len(change.PreviousIds) == 0 || len(change.PreviousIds) > 32 || !managedsource.AllowedEnvelopeType(change.DataType) {
 				return managedsource.ErrCorrupt
 			}
-			return object.ValidateManagedSourcePayload(change.Data, change.DataType)
+			return object.ValidateManagedSourceNativePayload(identity.Scope.SpaceID, header.Id, change)
 		}
 		return commitguard.Builder(validate)(storage, acl)
 	}

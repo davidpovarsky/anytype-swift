@@ -32,7 +32,7 @@ func sourceCurrent(result *space.ManagedSourceResult, snapshot object.ManagedSou
 		result.CurrentState = "partial"
 		return
 	}
-	if !snapshot.HasBootstrap || snapshot.ObjectRow == nil || snapshot.Projection == nil ||
+	if snapshot.HasStructuralControls || !snapshot.HasBootstrap || snapshot.ObjectRow == nil || snapshot.Projection == nil ||
 		snapshot.ObjectRow.Get(crdt.DeletedAtField) != nil || snapshot.Projection.Get(crdt.DeletedAtField) != nil {
 		return
 	}

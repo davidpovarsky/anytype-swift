@@ -56,7 +56,7 @@ func VerifyEnvelope(header, raw *treechangeproto.RawTreeChangeWithId) (Identity,
 	}
 	if full.Identity == nil || full.Identity.Account() != id.Scope.AccountID || full.IsDerived || full.IsSnapshot ||
 		full.ReadKeyId != "" || full.SnapshotId != header.Id || len(full.PreviousIds) == 0 || len(full.PreviousIds) > 32 ||
-		!AllowedDataset(full.DataType) {
+		!AllowedEnvelopeType(full.DataType) {
 		return Identity{}, nil, ErrCorrupt
 	}
 	return id, full, nil
