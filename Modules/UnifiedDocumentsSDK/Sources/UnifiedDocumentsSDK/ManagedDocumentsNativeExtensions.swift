@@ -111,6 +111,53 @@ extension ManagedDocumentsAdapter {
         return acknowledgement
     }
 
+    /// Resolves an uncertain original text operation using authenticated native
+    /// signed history. It never applies an absent operation, refreshes its CAS,
+    /// or infers success from matching current text. The old owner generation
+    /// may differ after reconnect; account/workspace/Space and original request
+    /// fields remain unchanged.
+    public func reconcileTextEdit(_ edit: UnifiedTextEdit) async throws -> UnifiedEditResult {
+        let request = try originalTextMutationRequest(edit)
+        let acknowledgement: UnifiedAcknowledgement
+        do {
+            acknowledgement = try await reconcileNativeMutation(in: edit.original.reference,
+                operationID: edit.operationID, originalNativeRequest: encode(request))
+        } catch AnyEngineError.http(_, let code) where [
+            "unified_document.unresolved", "unified_document.write_uncertain",
+            "unified_document.ambiguous_operation", "unified_document.operation_collision",
+            "unified_document.invalid_receipt"
+        ].contains(code) {
+            throw UnifiedDocumentFailure.unresolvedWrite(edit.operationID)
+        } catch AnyEngineError.writeUncertain {
+            throw UnifiedDocumentFailure.unresolvedWrite(edit.operationID)
+        }
+        // Historical proof is separate from current content. A later writer is
+        // returned honestly; a failed read leaves no usable current snapshot.
+        let current = try? await read(edit.original.reference)
+        return .init(acknowledgement: acknowledgement, currentSnapshot: current)
+    }
+
+    /// The single exact builder is shared by first dispatch and reconciliation.
+    /// It intentionally retains the original version/run instead of current ones.
+    func originalTextMutationRequest(_ edit: UnifiedTextEdit) throws -> AnyJSON {
+        try requireScope(edit.original.reference)
+        guard edit.operationID != UUID(uuid: (0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)),
+              UnifiedDocumentScope.validComponent(edit.blockID),
+              !edit.original.nativeVersion.isEmpty, edit.original.nativeVersion.utf8.count <= 1024,
+              !edit.original.engineStartedAt.isEmpty, edit.original.engineStartedAt.utf8.count <= 128,
+              edit.text.utf8.count <= 65_536, !edit.text.utf8.contains(0),
+              edit.original.editableTextBlocks.contains(where: { $0.id == edit.blockID }) else {
+            throw UnifiedDocumentFailure.invalidInput("original text mutation")
+        }
+        return .object([
+            "operationId": .string(edit.operationID.uuidString.lowercased()),
+            "logicalId": .string(edit.original.reference.logicalID.uuidString.lowercased()),
+            "action": .string("text"), "blockId": .string(edit.blockID), "text": .string(edit.text),
+            "ifVersion": .string(edit.original.nativeVersion),
+            "ifStartedAt": .string(edit.original.engineStartedAt)
+        ])
+    }
+
     /// Reconciliation sends only the original request plus reconcileOnly. It
     /// cannot apply a missing operation, even when invoked after a new session.
     public func reconcileNativeMutation(in document: UnifiedDocumentReference,

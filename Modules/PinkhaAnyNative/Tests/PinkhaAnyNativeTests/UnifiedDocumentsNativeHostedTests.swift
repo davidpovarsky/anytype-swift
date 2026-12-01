@@ -87,8 +87,9 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
                                                 text: "must not overwrite", operationID: UUID())
             let editedText = originalText + " — נשמר דרך UnifiedDocumentsSDK 🌱"
             let textOperationID = UUID()
-            let edited = try await sdk.apply(sdk.prepareTextEdit(from: roundTrip, source: editedText,
-                                                                operationID: textOperationID))
+            let originalTextEdit = try sdk.prepareTextEdit(from: roundTrip, source: editedText,
+                                                          operationID: textOperationID)
+            let edited = try await sdk.apply(originalTextEdit)
             XCTAssertEqual(edited.acknowledgement.operationID, textOperationID)
             XCTAssertEqual(edited.acknowledgement.strength, .historicalMutation)
             let textChangeID = try XCTUnwrap(edited.acknowledgement.nativeVersionID)
@@ -193,11 +194,13 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
 
             // The old timestamp/CAS stay unchanged. This is historical signed
             // reconciliation through the new owner, never a second write.
-            let historicalACK = try await reopenedSDK.reconcileNativeMutation(in: reference,
-                operationID: metadataOperationID, originalNativeRequest: metadata.originalNativeRequest)
+            let reconciledText = try await reopenedSDK.reconcileTextEdit(originalTextEdit)
+            let historicalACK = reconciledText.acknowledgement
             XCTAssertEqual(historicalACK.strength, .historicalMutation)
-            XCTAssertEqual(historicalACK.nativeVersionID, metadataACK.nativeVersionID)
+            XCTAssertEqual(historicalACK.operationID, textOperationID)
+            XCTAssertEqual(historicalACK.nativeVersionID, edited.acknowledgement.nativeVersionID)
             XCTAssertNil(historicalACK.observedEditorVersion)
+            XCTAssertEqual(reconciledText.currentSnapshot?.reference, reference)
             let receiptJSON = try JSONDecoder().decode(AnyJSON.self, from: historicalACK.nativeResponse)
             XCTAssertEqual(receiptJSON["replayed"], .bool(true))
             let currentOwner = await application.currentWorkspace()

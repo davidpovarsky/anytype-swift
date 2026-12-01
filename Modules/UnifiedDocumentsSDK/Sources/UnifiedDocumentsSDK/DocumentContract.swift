@@ -138,6 +138,16 @@ public struct UnifiedDocumentCapabilities: Sendable, Equatable {
     public let preservedFormats: Set<String>
     public let limitations: [String]
 
+    public init(contractVersion: String = UnifiedDocumentsContract.version,
+                operations: Set<UnifiedDocumentOperation>, editableTextBlockKinds: Set<String>,
+                maximumAssetBytes: Int, contentIsServerReadable: Bool,
+                preservedFormats: Set<String>, limitations: [String] = []) {
+        self.contractVersion = contractVersion; self.operations = operations
+        self.editableTextBlockKinds = editableTextBlockKinds; self.maximumAssetBytes = maximumAssetBytes
+        self.contentIsServerReadable = contentIsServerReadable
+        self.preservedFormats = preservedFormats; self.limitations = limitations
+    }
+
     public func supports(_ operation: UnifiedDocumentOperation) -> Bool { operations.contains(operation) }
 }
 
@@ -186,6 +196,9 @@ public struct UnifiedNativeResponses: Codable, Sendable {
     public let object: Data
     public let blockQuery: Data
     public let markdown: Data
+    public init(identity: Data, object: Data, blockQuery: Data, markdown: Data) {
+        self.identity = identity; self.object = object; self.blockQuery = blockQuery; self.markdown = markdown
+    }
 }
 
 /// Read-only projection over the one native source of truth.
@@ -198,6 +211,17 @@ public struct UnifiedDocumentSnapshot: Sendable {
     public let nativeObject: AnyJSON
     public let markdown: String
     public let responses: UnifiedNativeResponses
+
+    /// Public data construction supports external consumer tests and transports.
+    /// A constructed value is not authority: the production adapter revalidates
+    /// signed identity, original native owner and CAS before any side effect.
+    public init(reference: UnifiedDocumentReference, nativeVersion: String, engineStartedAt: String,
+                ownerGeneration: UUID, native: AnyEditorSnapshot, nativeObject: AnyJSON,
+                markdown: String, responses: UnifiedNativeResponses) {
+        self.reference = reference; self.nativeVersion = nativeVersion
+        self.engineStartedAt = engineStartedAt; self.ownerGeneration = ownerGeneration
+        self.native = native; self.nativeObject = nativeObject; self.markdown = markdown; self.responses = responses
+    }
 
     public var title: String { native.title }
     public var blocks: [AnyEditorBlock] { native.blocks }
@@ -265,6 +289,9 @@ public struct UnifiedDocumentCreationIntent: Codable, Sendable {
 public struct UnifiedCreationResult: Sendable {
     public let acknowledgement: UnifiedAcknowledgement
     public let snapshot: UnifiedDocumentSnapshot
+    public init(acknowledgement: UnifiedAcknowledgement, snapshot: UnifiedDocumentSnapshot) {
+        self.acknowledgement = acknowledgement; self.snapshot = snapshot
+    }
 }
 
 public struct UnifiedCreationStatus: Sendable {
@@ -280,11 +307,17 @@ public struct UnifiedTextEdit: Sendable {
     public let original: UnifiedDocumentSnapshot
     public let blockID: String
     public let text: String
+    public init(operationID: UUID, original: UnifiedDocumentSnapshot, blockID: String, text: String) {
+        self.operationID = operationID; self.original = original; self.blockID = blockID; self.text = text
+    }
 }
 
 public struct UnifiedEditResult: Sendable {
     public let acknowledgement: UnifiedAcknowledgement
     public let currentSnapshot: UnifiedDocumentSnapshot?
+    public init(acknowledgement: UnifiedAcknowledgement, currentSnapshot: UnifiedDocumentSnapshot?) {
+        self.acknowledgement = acknowledgement; self.currentSnapshot = currentSnapshot
+    }
 }
 
 public struct UnifiedAssetPage: Sendable {
