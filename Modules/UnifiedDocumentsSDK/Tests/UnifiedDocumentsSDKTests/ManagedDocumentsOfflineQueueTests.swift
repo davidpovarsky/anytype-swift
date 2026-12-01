@@ -157,6 +157,7 @@ final class ManagedDocumentsOfflineQueueTests: XCTestCase {
         XCTAssertEqual(operation, intention.operationID)
         let stored = try await queue.pendingEdits(includeTerminal: true)
         XCTAssertEqual(stored.first?.state, .conflict)
+        XCTAssertNil(stored.first?.nativeReceipt, "local conflict evidence must not look like a native ACK")
         XCTAssertEqual(stored.first?.originalResponses.blockQuery, intention.original.responses.blockQuery)
         XCTAssertEqual(stored.first?.text, intention.text)
         let count = await backend.state.stats().writes
