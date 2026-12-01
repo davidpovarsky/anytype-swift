@@ -90,3 +90,9 @@ three-application acceptance is owned by PRO-03. Consumer file changes stay
 with PRO-01/PRO-03. The new observation and native fences require focused
 component/HTTP qualification on their exact combined source; previous
 unchanged cohorts are reused with their original source scope.
+
+## Exact request-shape follow-up
+
+The no-query rule applies to the original URL, including an explicit empty query delimiter and malformed/empty pairs that Go's parsed query map omits. Source b9371eaca81e5027418c7a21ebf7af1d24c740e0 refuses these before entering the native read. One new method with seven syntax cases passed; exact input/result/log are in Native/ManagedEditorMode/query-r2. No earlier native HTTP cohort was repeated.
+
+The HTTP mode boundary checkpoint is not the complete source-v1 prepared profile. Final assembly must include the qualified c17 source early no-op fence and the coherent source prepared/capacity guard successor. Native061 and d527 remain unchanged and do not advertise this newer mode capability.
