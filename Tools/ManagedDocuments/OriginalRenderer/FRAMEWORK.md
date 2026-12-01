@@ -10,8 +10,9 @@ Run `generate_framework_project.py` in an isolated, materialized source checkout
 It derives a separate project beside `Anytype.xcodeproj`; the original project
 and application source remain unchanged. The only production source membership
 exception is the original `ApplicationLayer/AppScene.swift` application entry.
-The derived target has no application delegate startup, global app configurator,
-Git hook, Google configuration script or embedded app extensions.
+The derived target compiles existing AppDelegate/AppConfigurator source but does
+not invoke their startup path. The sole original application entry is excluded.
+App Git hooks, Google configuration scripts and embedded app extensions are omitted.
 
 The separate `PinkhaAnyOriginalEditorProbe` UIKit host creates only a window.
 The actual native owner is explicitly prepared by selected tests or by a
@@ -37,9 +38,16 @@ The probe embeds the same original dynamic framework products and the new
 renderer framework, without adding another Lib or a historical framework.
 
 The derived Debug framework is initially a coherent source/compile target, not
-a stable binary ABI promise. Its input manifest records all source project
-derivation, selected test source hashes, actual original lock input and required
-environment. The Apple owner records actual resolver outputs, generated package
+a stable binary ABI promise. The generator requires an exact matching Git HEAD and clean tracked inputs,
+verifies each declared project/probe/test/lock file against that HEAD, and records
+those hashes. Framework and test configurations explicitly enable
+PINKHA_MANAGED_ORIGINAL_EDITOR as well as PINKHA_PREPARED_EDITOR_SDK, so the
+managed source and its tests cannot be silently omitted. Its input manifest records
+the derivation and required environment, but does not qualify the full exported
+source/native/resource closure. Generate on Google after committing the selected source, then transfer the
+derived project in the same separately verified exact source export. Do not
+substitute an asserted commit in a Git-free directory. The Apple owner records
+actual resolver outputs, generated package
 resources, Mach-O dependencies, compile result and selected test receipts.
 Publishing the source does not enable an unqualified renderer or source capability.
 
