@@ -1,0 +1,148 @@
+{
+  "schema": "pro02-native061-source5-product-index/1",
+  "createdUTC": "2026-12-01T22:07:23Z",
+  "artifactSelector": "verified-unified-managed-source-v1",
+  "publicBuildCase": "AnyEmbeddedBuild.pinkhaUnifiedManagedSourceV1",
+  "nativeSourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+  "nativeSourceManifestSHA256": "bb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a",
+  "qualificationSHA256": "490b60039e0068ede98f83481ef08aa52de0c0a8a04a9951db754e590dd4d918",
+  "products": {
+    "ios-arm64-simulator": {
+      "archive": {
+        "path": "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201/slices/simulator/Lib.xcframework.zip",
+        "bytes": 101451237,
+        "sha256": "22b06c9a380902fc587dc31f440b7f4a8351bc24bc4e66b3ecdfd9b5b671d1ca"
+      },
+      "library": {
+        "path": "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201/slices/simulator/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib",
+        "bytes": 360826384,
+        "sha256": "c6e0074584ce4af223c787beb7deaa1bf908f218817386160c2c03d205392ce2"
+      },
+      "nativeBuildReceipt": {
+        "path": "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201/slices/simulator/evidence/receipt.json",
+        "sha256": "d0fc9a958d27d6cf18216bf5f30ac9fa0121d6905408d028c1ff16709fb30f9b"
+      },
+      "wrapperReceipt": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/source-binding-native-simulator-r1/result.json",
+        "sha256": "07b5b7f25ff393c88390545c805b3b193fc0bf9839dd879b1a787bb4027d69af"
+      },
+      "sourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+      "sourceManifestSHA256": "bb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a",
+      "independentGoRuntimeCount": 1,
+      "sourceUnchanged": true,
+      "runtimeAcceptance": "source5 below only on macos; simulator NOT_RUN",
+      "noOtherEngineBinary": true
+    },
+    "macos-arm64": {
+      "archive": {
+        "path": "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201-macos/slices/macos/Lib.xcframework.zip",
+        "bytes": 104349284,
+        "sha256": "daf8b143fc8596b65eb9ed65827341b14c2bf1aa1f3695bf314091875f490946"
+      },
+      "library": {
+        "path": "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201-macos/slices/macos/Lib.xcframework/macos-arm64/Lib.framework/Versions/A/Lib",
+        "bytes": 370996632,
+        "sha256": "52af1597a757926eb4916c64a4d30b196f866ddc53d38ade539c0c35d9a80ef6"
+      },
+      "nativeBuildReceipt": {
+        "path": "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201-macos/slices/macos/evidence/receipt.json",
+        "sha256": "29b4c6e579d9969f7678ac47af206ece3effb7e715c64830348f5e8c280fadfa"
+      },
+      "wrapperReceipt": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/source-binding-native-macos-r1/result.json",
+        "sha256": "d2f88f93aa288a45182ff42b7058fc2d240e7105cbaa64e44385bc71f341d393"
+      },
+      "sourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+      "sourceManifestSHA256": "bb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a",
+      "independentGoRuntimeCount": 1,
+      "sourceUnchanged": true,
+      "runtimeAcceptance": "source5 below only on macos; simulator NOT_RUN",
+      "noOtherEngineBinary": true
+    }
+  },
+  "source5": {
+    "status": "PASS",
+    "sourceCommit": "3254551d600d767570d9710750da13fc45a3ce51",
+    "sourceTree": "f6bbecd47af8f9cdf7fe57d0f3e73cc9138901dd",
+    "compileSeconds": 330.8177356249653,
+    "nativeSeconds": 11.803959332988597,
+    "checks": [
+      "source-signed-create-exact-replay-common-sdk-identity-hebrew",
+      "source-local-adoption-is-distinct-from-signed-commit",
+      "source-historical-operation-and-cas-survive-later-native-edit",
+      "source-native-asset-exact-readback-and-same-upload-replay",
+      "cold-original-owner-native-journal-recovery-keeps-latest-content"
+    ],
+    "executable": {
+      "path": "/Users/m1/builds/pro02-macos-source-3254551-20261201/Tools/ManagedDocuments/MacOSSourceAcceptance/.build-source-native/out/Products/Debug/unified-documents-macos-source",
+      "sha256": "7bb96d67b28ba0d62246ca602d954042fd1c70f214b7fd3e049e9cc6c4139d4c"
+    },
+    "receipts": {
+      "result.json": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/macos-source-native-r1/result.json",
+        "sha256": "99a48f5183878feb2a256235384d8533708e985bdd1cd85ecb2f57c57a16ef14",
+        "bytes": 8607
+      },
+      "input.json": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/macos-source-native-r1/input.json",
+        "sha256": "2caaf1fb0e462069c484abe4c424f5c7f9607ef7b3fe14bb5622622a21f6acb8",
+        "bytes": 3471
+      },
+      "runner-input.json": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/macos-source-native-r1/runner-input.json",
+        "sha256": "4f2ffcd97fc8bc74e6a1a7f175a31b2faad47979d9263f2b2bc5d784d4feb03e",
+        "bytes": 442
+      },
+      "acceptance.json": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/macos-source-native-r1/acceptance.json",
+        "sha256": "70c5de35d9586f5b6cfc9441d2c32bbe919b178f2d6ca4a369541833df1e6649",
+        "bytes": 3068
+      },
+      "Package.resolved": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/macos-source-native-r1/Package.resolved",
+        "sha256": "caeaaab728209abc4bf832bf7f926b98079f90014394f9fab6f54b0c34097918",
+        "bytes": 1184
+      },
+      "compile.log": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/macos-source-native-r1/compile.log",
+        "sha256": "9b99be2cc98d41870ff23eaa298293190e0f4ee91dcbf939737d7dc082b1c01b",
+        "bytes": 735586
+      },
+      "compile-resources.jsonl": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/macos-source-native-r1/compile-resources.jsonl",
+        "sha256": "1710b05f153ac8ad303d0df6ea95f39735a7638220889e98845301768fc39236",
+        "bytes": 9922
+      },
+      "native-resources.jsonl": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/macos-source-native-r1/native-resources.jsonl",
+        "sha256": "6435578a3177c0afdfbac95c291231f9b96ca030524af10263272eebeb6169bc",
+        "bytes": 586
+      },
+      "native.log": {
+        "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/macos-source-native-r1/native.log",
+        "sha256": "e7b31758c55ca20b83c4e7f4577868e1d0c1a51b5b0295dcb7b98d34814e6c22",
+        "bytes": 555280,
+        "retainedOriginalOnMac": true,
+        "includedInPublicPacket": false
+      }
+    },
+    "toolchain": "/Applications/Xcode.app/Contents/Developer",
+    "swiftVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+    "runnerSHA256": "a650fe96c4dfa8d4fa0597979519ec30e7155fde54f2cc789d203ef58d90e53b",
+    "sameProcessRestartOnly": true,
+    "separateProcessAcceptance": "NOT_RUN",
+    "previousSixChecksReexecuted": false
+  },
+  "archive": {
+    "status": "LOCAL_PRESERVED_ENCRYPTED_ARCHIVE_PENDING_PRIOR_QUOTA403",
+    "deletedLocalFiles": false
+  },
+  "productAcceptance": {
+    "genuineRendererCompile": "R3_FAILED_CXX_CONSUMER_FIXED_SOURCE_ONLY",
+    "threeApps": "NOT_RUN",
+    "signedThreeBundleKeychain": "NOT_RUN",
+    "physicalDevices": "NOT_RUN"
+  }
+}
