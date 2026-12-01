@@ -88,7 +88,10 @@ No token, recovery phrase or key is serialized by this package.
 
 ## Verification boundary
 
-Focused component tests use a transport/authority fixture for exact bytes,
+All 6 focused component tests passed at source
+94483ba958aab003724a68d997f48e89f4dd3759; iOS18 arm64-simulator library compilation
+also passed with unchanged forced dependency pins. See EVIDENCE.md.
+The tests use a transport/authority fixture for exact bytes,
 mismatched parser witnesses, scope/capability/consent refusal, old-CAS lost-ACK
 reconciliation, post-readback source revocation and changed readback. They do
 not claim that PRO03's real parser/ledger callback is wired.

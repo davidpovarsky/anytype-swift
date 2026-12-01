@@ -1,8 +1,12 @@
-# PRO-02 provenance carrier handoff — proposed additive 0.1.0
+# PRO-02 provenance carrier handoff — additive 0.1.0
 
-Status: additive package implemented against the original managed asset API. SDK 0.1.2 actual hosted R12 passed. Carrier-specific focused qualification is recorded separately. This is not a claim of semantic navigation, current-source authority, live Annotation Exchange wiring or three-app acceptance.
+Status: source94483ba958aab003724a68d997f48e89f4dd3759 passed all 6 new focused
+component tests and iOS18 arm64-simulator library compilation. SDK0.1.2 genuine
+hosted R12 passed on native d527. This does not claim semantic navigation,
+current-source authority, live Annotation Exchange wiring or three-app acceptance.
+See EVIDENCE.md for immutable source, logs and the retained first fixture failure.
 
-## Package and exact intended API
+## Package and exact public API
 
 New optional path/product/module: Modules/UnifiedDocumentsProvenance.
 Dependencies: existing UnifiedDocumentsSDK, PinkhaAnyHost, PinkhaAnyEngine.

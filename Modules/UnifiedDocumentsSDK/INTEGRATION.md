@@ -1,4 +1,4 @@
-# Consumer integration — 0.1.1
+# Consumer integration — 0.1.2
 
 Owner: PRO-02. Notebook consumer: PRO-01. Otzaria/editor routing and final product
 acceptance: PRO-03. No consumer-owned files are modified by this package.
@@ -63,10 +63,11 @@ that reality; do not assume it still equals the historical mutation's input.
 
 ## Otzaria and Annotation Exchange
 
-Keep Otzaria's stable `ckRecordId` / annotation UUID. Do not use its SQLite
-`Annotation.id` as cross-device identity. Pass the existing namespace,
-TorahAnnotationEnvelope and source-locator bytes through
-`UnifiedTorahSourceAnchor` / `UnifiedOpaquePayload`.
+Resolve identity through original AnnotationExchangeIdentity, including explicitly
+registered legacy aliases. Preserve its annotation UUID and namespace, never
+SQLite Annotation.id. Retain original TorahAnnotationEnvelope/locator bytes through
+UnifiedTorahSourceAnchor / UnifiedOpaquePayload. These preserved values alone
+do not establish a local source witness or mutate source authority.
 
 The source envelope retains bkId/contentId, original range/rangeDiacritics,
 context, page, part, tags, backendLocator and TextLocator. The original
@@ -138,3 +139,29 @@ predicate. It preserves every component, scope, authorization and header check.
 No generic modify/unbound route, fallback write, CAS refresh or unresolved-write
 suppression is added. The standalone route tests exercise both acceptance and
 rejection. Genuine hosted acceptance remains separately owned and recorded.
+
+## Reader roles and cross-peer tokens
+
+Feature discovery is not a membership grant. Qualified d527 ManagedDocumentIdentity
+requires CheckManagedCreationWriter. Unified resolve/read/list and reference-bound
+assets require that signed proof; reader-only Space members are not qualified even
+where an older native body route permits reading. Do not bypass identity or relax
+the writer guard.
+
+The same signed historical change can have different native _addSeq values on
+different peers. Commit identity uses native change CID plus original intention
+fingerprint, not full response JSON equality. Owner-returned JSON/opaque snapshots
+are not globally canonical hashes. Do not transfer local editor/property CAS or
+_addSeq as a current write token to another peer. Obtain its current precondition
+there; preserve old intention CAS only for authenticated historical status.
+
+## Optional original Annotation Exchange carrier
+
+Modules/UnifiedDocumentsProvenance stores immutable exact envelope bytes through
+the original managed asset API. It requires a real original parser/ledger callback
+and retains namespace, annotation UUID, original CAS and operation ID. Every result
+is unselectedImmutableCarrier. Its six component tests and iOS library compile
+passed at 94483ba958aab003724a68d997f48e89f4dd3759. PRO-03 must still wire and qualify
+the original source authority. No canonicalRef synthesis, source activation,
+navigation or complete three-editor source roundtrip is advertised. See that
+package's INTEGRATION.md and EVIDENCE.md.

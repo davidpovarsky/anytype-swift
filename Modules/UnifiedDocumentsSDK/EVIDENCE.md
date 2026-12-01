@@ -1,6 +1,16 @@
-# SDK verification and handoff — 2026-12-01
+# SDK verification timeline and handoff — 2026-12-01
 
-## Source and ownership
+## Current accepted pins
+
+- SDK 0.1.2: c526fd1154cda126d0022ce0da8706716d43b16e.
+- Genuine hosted R12 source: 4b2ca0797d093ea88e681384fd8e13be8a5d737a.
+- Original native runtime: d5279d963e2ae43d554956981fd7e484e19bdfe4.
+- Optional provenance 0.1.0: 94483ba958aab003724a68d997f48e89f4dd3759.
+
+Baseline and additive qualification follow chronologically. Accepted unchanged
+tests were reused.
+
+## 0.1.0 source and ownership
 
 - Contract: `itorah-unified-documents`, version `0.1.0`.
 - Experimental branch: `experiment/pro02-unified-documents-sdk-20261201`.
@@ -205,3 +215,60 @@ and Mac, alongside the archive.
 The encrypted archive service remains blocked by the already recorded shared
 Drive quota; the new evidence is retained locally on both authorized hosts.
 No further upload loop, cleanup or remote-restore claim was made.
+
+## 0.1.2 exact route admission and actual native acceptance
+
+Genuine SDK 0.1.1 hosted R11 compiled and ran, then failed unresolvedWrite after
+15.915 seconds. The Swift bound route predicate omitted new POST object/mutations
+and object/history/query|view routes. c526 adds only those exact methods/routes,
+preserving original scope/auth/header checks. It does not suppress uncertainty,
+refresh CAS or replay a missing write.
+
+Three affected package tests passed: two new allow/deny route tests and the
+ordinary-import public consumer test. Then genuine hosted R12 passed:
+**1 test, 0 failures, 18.976 seconds, outer exit0**, same d527 native binary.
+The sole Apple runtime owner executed both runs. No duplicate engine build,
+original hosted cohort or Notebook49 rerun was requested.
+
+R12 exercises actual borrowed owner create/read/stable identity, Hebrew, native
+style/opaque preservation, text CAS and signed ACK, metadata/tags, a valid PDF
+with exact bytes, history, bin/query/restore, reopen and typed original-intention
+reconciliation. This is SDK-to-original-native acceptance on iOS Simulator;
+mounted three-app/physical-device/distribution acceptance remains separate.
+
+R11 failure log and xcresult are retained. That fixture's pre-diagnostic cleanup
+removed its journal; it cannot be reconstructed. The c526 fixture retains private
+synthetic original-request/read-only-status evidence and journal on future
+failures, never retries, and logs no control tokens/phrases/keys.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| sdk-native-routes-012-tests.log | 229cb233cdf555e2c55292314aea7034a27b2627895d7a446d801b3ab731baf1 |
+| sdk-native-routes-012-tests-result.json | a82c8bb7ae5fc54869c7241570dbb30c7a0b090eef69822aab952acd3e40af9a |
+| source-native-routes-receipt.json | 07f4bafdddba078505b8b1be26881616fc5715a37d5ec804759575203755219e |
+| hosted-sdk011-r11.log | 960dcb85cbecbc37d46f5db06d65c8af692bac696bc4cd80898ded880c374596 |
+| hosted-sdk012-r12.log | fda107bdd0ed565374fbe21dbf66fb61055970c6fd145d58f5e2386b8f0f127b |
+
+Both full hosted logs were independently read and hash-verified Mac→Google.
+Original result bundles remain under
+/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/
+(PinkhaManagedSDK011-r11.xcresult and PinkhaManagedSDK012-r12.xcresult).
+
+Exact c526 source archive apple-sdk-c526fd1154cd.tar.gz: 1,095,779 bytes,
+SHA-256 0c316fd0f72a6403bdc57b46e4500184edc4ecad8fd10f564fb32201bdf532f6.
+
+## Final additive evidence custody
+
+sdk012-provenance010-evidence-94483ba9-20261201.tar.gz has 20 members,
+**3,710,681 bytes**, SHA-256
+9ef093932536ae8e185c829d2689bd234f98ac3d4c756be69978a60445fb0f39.
+It contains exact c526/provenance sources, component/iOS command/results/logs,
+initial provenance fixture failure, genuine R11/R12 logs and a member manifest.
+Identical complete copies were verified on Google and Mac. No new encrypted
+archive upload or restore success is claimed after the recorded shared Drive
+quota failures. No retained evidence/source was cleaned.
+
+Provenance's EVIDENCE.md distinguishes component fixtures from PRO-03's pending
+original parser/ledger wiring. INTEGRATION.md records d527 writer-only signed
+identity admission and peer-local _addSeq/CAS; native opaque responses are not
+global canonical cross-peer hashes.
