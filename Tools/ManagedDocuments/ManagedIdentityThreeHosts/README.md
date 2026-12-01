@@ -3,8 +3,9 @@
 This is a narrow **acceptance packet**, not a second identity service, a replacement
 native owner, a build/signing controller, or a completed three-app result.
 
-Current status: the source audit is complete; Python syntax and the fixture-only
-preflight boundary test can be checked on Google. The Swift host helper has not
+Current status: the source audit is complete; Python syntax and the single fixture-only
+preflight boundary test passed on Google at source
+47b7c78490604658d79aa4adb7e4efec528dfc8a; the exact log/receipt are in Evidence/. The Swift host helper has not
 been compiled or run. Actual signed-bundle inventory, common-group selection,
 three-host recovery and cross-device iCloud replication remain separate open
 gates. The sole Apple runner owns any future compilation and execution.
