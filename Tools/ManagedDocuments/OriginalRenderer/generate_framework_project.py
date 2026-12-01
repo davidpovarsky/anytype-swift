@@ -299,6 +299,9 @@ def main():
                 "SWIFT_ACTIVE_COMPILATION_CONDITIONS": ("DEBUG " if debug else "") + "PINKHA_PREPARED_EDITOR_SDK PINKHA_MANAGED_ORIGINAL_EDITOR",
                 "ENABLE_TESTABILITY": "YES" if debug else "NO",
                 "ENABLE_PREVIEWS": "NO",
+                # The original native module is built with Swift C++ interoperability.
+                # Its derived framework and importing probe/tests must match that mode.
+                "SWIFT_OBJC_INTEROP_MODE": "objcxx",
                 "FRAMEWORK_SEARCH_PATHS": ["$(inherited)", "$(BUILT_PRODUCTS_DIR)"],
                 "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks"],
             })
@@ -467,6 +470,8 @@ def main():
         "generatorSHA256": sha(Path(__file__).read_bytes()),
         "module": MODULE, "frameworkTarget": framework_id, "probeTarget": host_id,
         "testTarget": tests_id if test_files else None, "testSources": test_sources,
+        "derivedSwiftInteroperability": {"mode": "objcxx",
+            "targets": [MODULE, HOST] + ([TESTS] if test_files else [])},
         "schemeSHA256": sha(scheme_bytes), "resolvedInput": resolved_record,
         "requiredEnvironment": {"PINKHA_ANY_NATIVE_ARTIFACT": selector},
         "selectedNativeProfile": native_profile,

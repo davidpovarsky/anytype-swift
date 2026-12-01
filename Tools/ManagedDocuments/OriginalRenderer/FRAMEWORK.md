@@ -86,3 +86,24 @@ session, or accept the renderer UI. The Apple owner must retain the selected
 environment through package resolution and compilation, verify artifact provenance
 and runtime version, and report those results separately. The retained first
 renderer gate on source55f42/d527 keeps its original inputs and receipts.
+
+## Swift C++ interoperability
+
+The current native Swift module uses C++ interoperability. Each generated
+framework, probe and XCTest target explicitly sets
+`SWIFT_OBJC_INTEROP_MODE = objcxx` in every inherited configuration so that its
+imports use the same mode. This is target-local: the original app and its
+original configuration objects are preserved by the generator's existing
+structural equality check. The receipt lists the generated targets and mode.
+
+The package dependency must also declare its own interoperability setting;
+EngineHost's separate source fix is 2d5a27a5a8e1317caa91801a02365d3ecf33f11a.
+The project setting does not rewrite Swift package manifests or qualify a build.
+The first affected compile receipt was original-framework R3 on source55f42,
+which failed while EngineHost imported PinkhaAnyNative without C++ mode. The
+subsequent source2d5 R4 remains a separate, unchanged gate.
+
+Apple documents this target setting in the [Xcode build settings reference](https://developer.apple.com/documentation/xcode/build-settings-reference).
+Its [SwiftUsd package instructions](https://github.com/apple/SwiftUsd) specify
+`objcxx` for C++ / Objective-C++ interoperability. Actual source compilation and
+renderer tests still require the Apple owner's receipts.
