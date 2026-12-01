@@ -92,6 +92,27 @@ final class ManagedAnyProjectionTests: XCTestCase {
         XCTAssertEqual(stats.saves, 0)
     }
 
+    func testUnqualifiedIntrinsicFontBlocksStayOpaqueWithoutTextMutation() async throws {
+        let fixture = try ManagedProjectionFixture()
+        for (kind, style) in [("heading", AnyJSON.object(["level": .integer(1)])),
+                              ("code", AnyJSON.object(["lang": .string("swift")]))] {
+            let snapshot = try fixture.withFirstBlock(type: kind, style: style)
+            let probe = ManagedProjectionProbe(fixture: fixture, initialSnapshot: snapshot)
+            let document = try fixture.document(probe: probe)
+            try await document.open()
+            XCTAssertEqual(document.infoContainer.get(id: "p")?.content, .unsupported)
+            XCTAssertFalse(document.editableBlockIDs.contains("p"))
+            XCTAssertEqual(document.retainedSnapshot?.responses.blockQuery, snapshot.responses.blockQuery)
+            do {
+                try await document.setText(contextID: "object", blockID: "p", value: .init(text: "changed"))
+                XCTFail("Unqualified intrinsic-font block was edited")
+            } catch { XCTAssertEqual(error as? UnifiedDocumentFailure, .readOnlyBlock("p")) }
+            let stats = await probe.stats()
+            XCTAssertEqual(stats.saves, 0)
+            try await document.close()
+        }
+    }
+
     func testOptimisticEventsNeverRefreshAndEarlyDraftSurvivesPredecessorACK() async throws {
         let fixture = try ManagedProjectionFixture()
         let probe = ManagedProjectionProbe(fixture: fixture, holdSave: true)
@@ -237,6 +258,22 @@ private struct ManagedProjectionFixture: Sendable {
         try Self.snapshot(reference: reference, generation: generation, run: run, text: text, version: "v2")
     }
 
+    func withFirstBlock(type: String, style: AnyJSON) throws -> UnifiedDocumentSnapshot {
+        let decoder = JSONDecoder(), encoder = JSONEncoder()
+        var response = try XCTUnwrap(decoder.decode(AnyJSON.self, from: initial.responses.blockQuery).object)
+        var rows = try XCTUnwrap(response["records"]?.array)
+        var first = try XCTUnwrap(rows.first?.object)
+        first["type"] = .string(type); first["style"] = style; rows[0] = .object(first)
+        response["records"] = .array(rows)
+        let native = try AnyEditorSnapshot(spaceID: reference.scope.spaceID, objectID: reference.nativeObjectID,
+            title: initial.title, response: .object(response))
+        return .init(reference: reference, nativeVersion: initial.nativeVersion,
+            engineStartedAt: run, ownerGeneration: generation, native: native,
+            nativeObject: initial.nativeObject, markdown: initial.markdown,
+            responses: .init(identity: initial.responses.identity, object: initial.responses.object,
+                blockQuery: try encoder.encode(AnyJSON.object(response)), markdown: initial.responses.markdown))
+    }
+
     func receipt(operationID: UUID, current: UnifiedDocumentSnapshot?) -> UnifiedEditResult {
         .init(acknowledgement: .init(operationID: operationID, document: reference,
             strength: .historicalMutation, nativeVersionID: "fixture-history-proof", observedEditorVersion: nil,
@@ -288,9 +325,9 @@ private actor ManagedProjectionProbe {
     var release: CheckedContinuation<Void, Never>?
     var entered: [CheckedContinuation<Void, Never>] = []
 
-    init(fixture: ManagedProjectionFixture, holdSave: Bool = false,
+    init(fixture: ManagedProjectionFixture, initialSnapshot: UnifiedDocumentSnapshot? = nil, holdSave: Bool = false,
          loseAcknowledgement: Bool = false, proofAvailable: Bool = true) {
-        self.fixture = fixture; snapshot = fixture.initial; self.holdSave = holdSave
+        self.fixture = fixture; snapshot = initialSnapshot ?? fixture.initial; self.holdSave = holdSave
         self.loseAcknowledgement = loseAcknowledgement; self.proofAvailable = proofAvailable
     }
 

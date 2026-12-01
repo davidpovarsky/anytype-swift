@@ -14,7 +14,7 @@ the additive current-source injection/local-event interfaces from
 belong to the original renderer owner. Historical `AnytypeOriginalEditor`
 framework/Lib binaries are not substituted for this source closure.
 
-All five new Swift sources and the eight focused component tests require the
+All five new Swift sources and the nine focused component tests require the
 explicit `PINKHA_MANAGED_ORIGINAL_EDITOR` build condition. The experimental
 target must import the real UnifiedDocumentsSDK, PinkhaAnyHost and PinkhaAnyEngine
 products. A default build with this condition absent does **not** compile or
@@ -101,7 +101,7 @@ not a replacement durable draft archive.
 | Identity | Same logical UUID, native object/block IDs, account/workspace/Space, native owner generation and run. No invented annotation UUID. |
 | Inline text | Native original parser; exact source no-op; scalar-safe UTF-16 ranges; bold, italic, strike, code and qualified links; bounded text-field patch only. |
 | Existing semantic anchors | Original Pinkha marker identity and range transformation, with exact Space/object scope. No invented Torah locator or Annotation Exchange authority. |
-| Text block display | Qualified paragraph, heading, quote, code, list and checkbox text; checkbox/style changes remain unavailable. |
+| Text block display | Paragraph, quote, list and checkbox text projection; checkbox/style changes remain unavailable. Heading/code remain original `.unsupported` cells because the original UIKit converter synthesizes intrinsic bold/keyboard font marks and their native-source roundtrip is not yet qualified. |
 | Unknown blocks/styles/ancestors | Original `.unsupported` cells; complete native snapshot and opaque responses retained. Children of an unknown ancestor are not edited. |
 | Tables, images, files, relations and native objects | Preserved in the native snapshot; this projection does not supply rich mutation or pretend that generic text is equivalent. Native asset/relations APIs remain separate SDK capabilities. |
 | Block structure, split/merge, checkbox, icon and style writes | Explicit unsupported errors, with no fallback to original Heart services. |
@@ -116,9 +116,9 @@ initialization or accessory construction.
 
 ## Verification status
 
-Eight new component tests cover exact inline source/semantic identity, surrogate
+Nine new component tests cover exact inline source/semantic identity, surrogate
 range rejection and unsupported marks, opaque/ancestor preservation, wrong owner
-rejection, early draft protection across ACK, immutable uncertain input and
+rejection, intrinsic-font block preservation/refusal, early draft protection across ACK, immutable uncertain input and
 read-only reconciliation, absent proof, and retire/drain behavior. Fixtures are
 explicitly component data and do not prove native signatures or renderer parity.
 

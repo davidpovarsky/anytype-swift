@@ -444,23 +444,13 @@ final class ManagedAnyDocument: BaseDocumentProtocol,
         switch block.type {
         case "paragraph": kind = .text
         case "quote": kind = .quote
-        case "heading":
-            allowed.insert("level")
-            switch style["level"]?.integer {
-            case 1: kind = .header
-            case 2: kind = .header2
-            case 3: kind = .header3
-            default: throw ManagedAnyEditorError.unsupportedInline
-            }
-        case "code":
-            kind = .code
-            allowed.insert("lang")
-            if let language = style["lang"] {
-                guard let value = language.string, value.utf8.count <= 256 else {
-                    throw ManagedAnyEditorError.unsupportedInline
-                }
-                fields["lang"] = Google_Protobuf_Value(stringValue: value)
-            }
+        case "heading", "code":
+            // The original UIKit converter derives bold/keyboard marks from
+            // these block fonts. A raw MiddlewareString roundtrip is therefore
+            // insufficient to prove the native inline source is unchanged.
+            // Keep the original unsupported cell until an intrinsic-font-aware
+            // adapter and the separate code-row input path are qualified.
+            throw ManagedAnyEditorError.unsupportedOperation("intrinsicBlockFontRoundtrip")
         case "check_list_item":
             kind = .checkbox
             allowed.insert("checked")
