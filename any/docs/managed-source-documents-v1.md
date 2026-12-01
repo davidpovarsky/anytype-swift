@@ -157,8 +157,11 @@ The same configured native account, network, Space and workspace must be used ac
 
 ## Additive capability advertisement
 
-The authenticated, session-bound native capabilities route retains the original
-`unified-documents-native-v1` contract and adds four integer-version fields:
+The original public Host first discovers these fields at
+`GET /v1/pinkha/capabilities` under its authenticated account/run checks.
+The session-bound native workspace capabilities route reports the same fields,
+retains the original `unified-documents-native-v1` contract, and continues to
+validate the current account/run binding. Both routes add four integer-version fields:
 
 | Field | Version | Scope |
 | --- | --- | --- |
@@ -182,3 +185,10 @@ Full commit/recover/resolve and new attachment writes remain fail closed beyond
 the full-proof budget. Asset support does not imply an atomic whole-import batch
 or remote acknowledgement; the original consumer ledger remains responsible for
 its complete batch and persisted outcome.
+
+The initial bf7729 advertisement was present only on the bound workspace route.
+It was held before native Apple production when the actual public Host discovery
+route was audited. The successor exposes the same versions on the exact existing
+global discovery route; it changes no token, account, run or Space permission.
+A focused real mobile-HTTP discovery case covers this cross-layer prerequisite
+without replaying the earlier source, asset or peer journeys.
