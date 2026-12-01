@@ -17,7 +17,7 @@ public struct OriginalNativeParagraphMigrationSource: Sendable {
                 store: AnyEditorDocumentStore, workspaceID: String, networkID: String) throws {
         guard session.workspace == store.workspace, store.dataset == "editor_blocks",
               client.expectedAccountID.utf8.elementsEqual(session.workspace.accountID.utf8),
-              client.hasManagedAuthorization, AnyManagedDocumentTransport.validComponent(networkID) else {
+              client.hasManagedAuthorization, MigrationCodec.validComponent(networkID) else {
             throw UnifiedManagedMigrationFailure.wrongScope
         }
         self.scope = try .init(accountID: session.workspace.accountID, workspaceID: workspaceID,

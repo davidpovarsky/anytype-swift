@@ -150,7 +150,7 @@ struct MigrationSourceArchive: Codable, Sendable {
 
     func validate() throws {
         guard contract == "original-native-page-source/v1",
-              AnyManagedDocumentTransport.validComponent(networkID),
+              MigrationCodec.validComponent(networkID),
               !nativeVersion.isEmpty, nativeVersion.utf8.count <= 1024,
               object["id"]?.string == source.nativeObjectID,
               object["spaceId"]?.string == source.scope.spaceID,
@@ -229,6 +229,11 @@ enum MigrationCodec {
     static func encode<T: Encodable>(_ value: T) throws -> Data {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         return try encoder.encode(value)
+    }
+    static func validComponent(_ value: String) -> Bool {
+        !value.isEmpty && value != "." && value != ".." && value.utf8.count <= 1024 &&
+        value.utf8.allSatisfy { (0x21...0x7e).contains($0) } &&
+        !value.contains(where: { "/\\\\?#%".contains($0) })
     }
     static func exact(_ lhs: String, _ rhs: String) -> Bool { lhs.utf8.elementsEqual(rhs.utf8) }
 }
