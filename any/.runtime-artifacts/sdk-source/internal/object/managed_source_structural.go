@@ -256,6 +256,12 @@ func (v *sourceStructuralLinks) observe(native *objecttree.Change,
 func (o *Object) verifySourceStructuralLinksLocked(ctx context.Context,
 	snapshot *ManagedSourceSnapshot, order []sourceStructuralOrder,
 	proofs map[string]ManagedStructuralPayloadProof) error {
+	return o.verifySourceStructuralLinksAtTreeLocked(ctx, o.tree, snapshot, order, proofs)
+}
+
+func (o *Object) verifySourceStructuralLinksAtTreeLocked(ctx context.Context, tree objecttree.ObjectTree,
+	snapshot *ManagedSourceSnapshot, order []sourceStructuralOrder,
+	proofs map[string]ManagedStructuralPayloadProof) error {
 	if len(proofs) == 0 {
 		return nil
 	}
@@ -265,7 +271,7 @@ func (o *Object) verifySourceStructuralLinksLocked(ctx context.Context,
 	sort.Slice(order, func(i, j int) bool { return order[i].order < order[j].order })
 	metadata := sourceReadSummary{}
 	links := sourceStructuralLinks{ctx: ctx, identity: snapshot.Identity, objectID: snapshot.ObjectID,
-		lookup: o.tree.GetChange, reserve: metadata.reserve,
+		lookup: tree.GetChange, reserve: metadata.reserve,
 		coveredBootstrap: func(covered map[string]bool) (bool, error) {
 			for _, commit := range snapshot.Commits {
 				if commit.Stage == "projection" && covered[commit.ChangeID] {
@@ -281,7 +287,7 @@ func (o *Object) verifySourceStructuralLinksLocked(ctx context.Context,
 			return managedsource.ErrCorrupt
 		}
 		lastOrder = item.order
-		native, err := o.tree.GetChange(item.id)
+		native, err := tree.GetChange(item.id)
 		if err != nil || native == nil || native.Id != item.id {
 			return managedsource.ErrUnknown
 		}

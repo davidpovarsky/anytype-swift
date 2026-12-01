@@ -51,104 +51,10 @@ type ManagedSourceSnapshot struct {
 }
 
 func sourceTraceFields(traces []string) (map[string]string, error) {
-	fields := map[string]string{}
-	for _, trace := range traces {
-		prefix := managedsource.Contract + "/"
-		if !strings.HasPrefix(trace, prefix) {
-			continue
-		}
-		key, value, ok := strings.Cut(strings.TrimPrefix(trace, prefix), "/")
-		if !ok || value == "" || fields[key] != "" {
-			return nil, managedsource.ErrCorrupt
-		}
-		fields[key] = value
-	}
-	if len(fields) == 0 {
-		return nil, nil
-	}
-	if len(fields) != 8 {
-		return nil, managedsource.ErrCorrupt
-	}
-	for _, key := range []string{"scope", "operation", "input", "content", "source", "payload"} {
-		if !managedsource.ValidHash(fields[key]) {
-			return nil, managedsource.ErrCorrupt
-		}
-	}
-	if fields["previous"] != "none" && !managedsource.ValidHash(fields["previous"]) {
-		return nil, managedsource.ErrCorrupt
-	}
-	switch fields["stage"] {
-	case "bootstrap", "projection", "title", "update":
-	default:
-		return nil, managedsource.ErrCorrupt
-	}
-	return fields, nil
-}
-func singleSourceProperty(op crdt.Op, key string) (string, bool) {
-	if op.Type != crdt.OpSet || len(op.Path) != 0 || op.Payload == nil || op.Payload.Type() != anyenc.TypeObject {
-		return "", false
-	}
-	fields := op.Payload.GetObject()
-	if fields == nil || fields.Len() != 1 || op.Payload.Get(key) == nil || op.Payload.Get(key).Type() != anyenc.TypeString {
-		return "", false
-	}
-	return op.Payload.GetString(key), true
+	return managedsource.TraceFields(traces)
 }
 func sourceEntryValue(entry *managedSourceHistoryEntry, objectID, projectionID string) (string, error) {
-	change := entry.change
-	if len(change.Records) != 1 {
-		return "", managedsource.ErrCorrupt
-	}
-	record := change.Records[0]
-	switch entry.trace["stage"] {
-	case "bootstrap":
-		if change.Dataset != "objects" || record.Id != objectID || !record.Upsert || len(record.Ops) != 2 {
-			return "", managedsource.ErrCorrupt
-		}
-		kind, ok := singleSourceProperty(record.Ops[0], "any.type")
-		if !ok || kind != "page" {
-			return "", managedsource.ErrCorrupt
-		}
-		title, ok := singleSourceProperty(record.Ops[1], "any.name")
-		if !ok {
-			return "", managedsource.ErrCorrupt
-		}
-		return title, nil
-	case "title":
-		if change.Dataset != "objects" || record.Id != objectID || record.Upsert || len(record.Ops) != 1 {
-			return "", managedsource.ErrCorrupt
-		}
-		title, ok := singleSourceProperty(record.Ops[0], "any.name")
-		if !ok {
-			return "", managedsource.ErrCorrupt
-		}
-		return title, nil
-	case "projection":
-		if change.Dataset != "editor_blocks" || record.Id != projectionID || !record.Upsert || len(record.Ops) != 1 {
-			return "", managedsource.ErrCorrupt
-		}
-		op := record.Ops[0]
-		if op.Type != crdt.OpSet || len(op.Path) != 0 || op.Payload == nil || op.Payload.GetObject() == nil ||
-			op.Payload.GetObject().Len() != 3 || op.Payload.GetString("type") != "paragraph" ||
-			op.Payload.Get("text") == nil || op.Payload.Get("text").Type() != anyenc.TypeString ||
-			op.Payload.Get("nav") == nil || op.Payload.Get("nav").GetObject() == nil ||
-			op.Payload.Get("nav").GetObject().Len() != 2 || op.Payload.Get("nav", "parentId") == nil ||
-			op.Payload.Get("nav", "parentId").Type() != anyenc.TypeString || op.Payload.GetString("nav", "parentId") != "" ||
-			op.Payload.GetString("nav", "pos") == "" {
-			return "", managedsource.ErrCorrupt
-		}
-		return op.Payload.GetString("text"), nil
-	case "update":
-		if change.Dataset != "editor_blocks" || record.Id != projectionID || record.Upsert || len(record.Ops) != 1 {
-			return "", managedsource.ErrCorrupt
-		}
-		op := record.Ops[0]
-		if op.Type != crdt.OpSet || !slices.Equal(op.Path, []string{"text"}) || op.Payload == nil || op.Payload.Type() != anyenc.TypeString {
-			return "", managedsource.ErrCorrupt
-		}
-		return op.Payload.GetString(), nil
-	}
-	return "", managedsource.ErrCorrupt
+	return managedsource.EntryValue(entry.change, entry.trace["stage"], objectID, projectionID)
 }
 
 func (o *Object) CaptureManagedSource(ctx context.Context, expected managedsource.Identity) (ManagedSourceSnapshot, error) {
@@ -163,7 +69,18 @@ func (o *Object) CaptureManagedSource(ctx context.Context, expected managedsourc
 	return o.captureManagedSourceLocked(ctx, expected)
 }
 func (o *Object) captureManagedSourceLocked(ctx context.Context, expected managedsource.Identity) (ManagedSourceSnapshot, error) {
+	return o.captureManagedSourceAtTreeLocked(ctx, o.tree, expected)
+}
+
+// The original constructor/replay may own the explicit tree before assigning
+// o.tree. The caller holds that original tree lock; this pure history capture
+// never repairs projection state or calls the structural editor fold.
+func (o *Object) captureManagedSourceAtTreeLocked(ctx context.Context, tree objecttree.ObjectTree,
+	expected managedsource.Identity) (ManagedSourceSnapshot, error) {
 	result := ManagedSourceSnapshot{entries: map[string]*managedSourceHistoryEntry{}, PendingOperations: map[string]bool{}, AssetProofs: map[string]string{}}
+	if !o.structuralReplayOwnsTreeLocked(tree) {
+		return result, managedsource.ErrScope
+	}
 	if err := ctx.Err(); err != nil {
 		return result, err
 	}
@@ -173,26 +90,26 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 	if o.deleted {
 		return result, ErrDeleted
 	}
-	identity, err := managedsource.VerifyRoot(o.tree.Header())
+	identity, err := managedsource.VerifyRoot(tree.Header())
 	if err != nil || identity != expected || identity.Scope.SpaceID != o.spaceId || o.signKey == nil ||
 		identity.Scope.AccountID != o.signKey.GetPublic().Account() {
 		return result, managedsource.ErrScope
 	}
-	if err = commitguard.CheckCurrentWrite(ctx, o.tree, o.signKey.GetPublic()); err != nil {
+	if err = commitguard.CheckCurrentWrite(ctx, tree, o.signKey.GetPublic()); err != nil {
 		return result, err
 	}
 	result.Identity = identity
-	result.ObjectID = o.tree.Id()
-	result.Heads = append([]string(nil), o.tree.Heads()...)
+	result.ObjectID = tree.Id()
+	result.Heads = append([]string(nil), tree.Heads()...)
 	result.Revision, err = managedsource.Revision(identity, result.ObjectID, result.Heads)
 	if err != nil {
 		return result, err
 	}
-	storedHeads, err := o.tree.Storage().Heads(ctx)
+	storedHeads, err := tree.Storage().Heads(ctx)
 	if err != nil || !structuralHistorySameSet(result.Heads, storedHeads) {
 		return result, managedsource.ErrUnknown
 	}
-	acl := o.tree.AclList()
+	acl := tree.AclList()
 	if acl == nil {
 		return result, managedsource.ErrCorrupt
 	}
@@ -201,9 +118,9 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 	if !acl.AclState().Permissions(o.signKey.GetPublic()).CanWrite() {
 		return result, managedsource.ErrScope
 	}
-	seen := map[string]bool{o.tree.Id(): true}
+	seen := map[string]bool{tree.Id(): true}
 	queue := append([]string(nil), result.Heads...)
-	total := len(o.tree.Header().RawChange)
+	total := len(tree.Header().RawChange)
 	operationInputs := map[string]string{}
 	var structuralOrder []sourceStructuralOrder
 	structuralProofs := map[string]ManagedStructuralPayloadProof{}
@@ -219,11 +136,11 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 		if len(seen) >= managedSourceProofNodes {
 			return result, managedsource.ErrHistoryCapacity
 		}
-		attached, readErr := o.tree.GetChange(id)
+		attached, readErr := tree.GetChange(id)
 		if readErr != nil || attached == nil {
 			return result, managedsource.ErrUnknown
 		}
-		stored, readErr := o.tree.Storage().Get(ctx, id)
+		stored, readErr := tree.Storage().Get(ctx, id)
 		if readErr != nil || stored.Id != id || stored.OrderId == "" {
 			return result, managedsource.ErrUnknown
 		}
@@ -231,7 +148,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 		if total > managedSourceProofLimit {
 			return result, managedsource.ErrHistoryCapacity
 		}
-		_, full, readErr := managedsource.VerifyEnvelope(o.tree.Header(), stored.RawTreeChangeWithId())
+		_, full, readErr := managedsource.VerifyEnvelope(tree.Header(), stored.RawTreeChangeWithId())
 		if readErr != nil || !sameStructuralEnvelope(full, attached) || !slices.Equal(full.PreviousIds, stored.PrevIds) {
 			return result, managedsource.ErrCorrupt
 		}
@@ -249,7 +166,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 		}
 		structuralOrder = append(structuralOrder, sourceStructuralOrder{id: id, order: strings.Clone(stored.OrderId)})
 		if managedsource.StructuralEnvelopeType(full.DataType) {
-			proof, proofErr := InspectManagedStructuralPayload(identity.Scope.SpaceID, o.tree.Id(), full)
+			proof, proofErr := InspectManagedStructuralPayload(identity.Scope.SpaceID, tree.Id(), full)
 			if proofErr != nil {
 				return result, errors.Join(managedsource.ErrCorrupt, proofErr)
 			}
@@ -265,7 +182,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 			return result, readErr
 		}
 		if full.DataType == commitguard.ManagedAssetDataset {
-			assetID, fingerprint, assetErr := managedSourceAssetChange(identity, o.tree.Id(), decoded)
+			assetID, fingerprint, assetErr := managedSourceAssetChange(identity, tree.Id(), decoded)
 			if assetErr != nil {
 				return result, assetErr
 			}
@@ -287,14 +204,14 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 			}
 			operationInputs[trace["operation"]] = trace["input"]
 			entry := &managedSourceHistoryEntry{trace: trace, full: full, change: decoded, version: crdt.VersionId(stored.OrderId)}
-			if _, readErr = sourceEntryValue(entry, o.tree.Id(), identity.ProjectionID); readErr != nil {
+			if _, readErr = sourceEntryValue(entry, tree.Id(), identity.ProjectionID); readErr != nil {
 				return result, readErr
 			}
-			if trace["stage"] == "bootstrap" && (trace["previous"] != "none" || !slices.Equal(full.PreviousIds, []string{o.tree.Id()})) {
+			if trace["stage"] == "bootstrap" && (trace["previous"] != "none" || !slices.Equal(full.PreviousIds, []string{tree.Id()})) {
 				return result, managedsource.ErrCorrupt
 			}
 			if trace["stage"] == "title" {
-				previous, previousErr := managedsource.Revision(identity, o.tree.Id(), full.PreviousIds)
+				previous, previousErr := managedsource.Revision(identity, tree.Id(), full.PreviousIds)
 				if previousErr != nil || previous != trace["previous"] {
 					return result, managedsource.ErrCorrupt
 				}
@@ -330,22 +247,22 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 			}
 		}
 		if stage == "projection" {
-			if entry.trace["previous"] != "none" || !slices.Equal(parent.full.PreviousIds, []string{o.tree.Id()}) {
+			if entry.trace["previous"] != "none" || !slices.Equal(parent.full.PreviousIds, []string{tree.Id()}) {
 				return result, managedsource.ErrCorrupt
 			}
 			result.HasBootstrap = true
 		} else {
-			prior, readErr := managedsource.Revision(identity, o.tree.Id(), parent.full.PreviousIds)
+			prior, readErr := managedsource.Revision(identity, tree.Id(), parent.full.PreviousIds)
 			if readErr != nil || prior != entry.trace["previous"] {
 				return result, managedsource.ErrCorrupt
 			}
 		}
 		matchedStarts[parent.full.Id] = true
-		title, readErr := sourceEntryValue(parent, o.tree.Id(), identity.ProjectionID)
+		title, readErr := sourceEntryValue(parent, tree.Id(), identity.ProjectionID)
 		if readErr != nil {
 			return result, readErr
 		}
-		text, readErr := sourceEntryValue(entry, o.tree.Id(), identity.ProjectionID)
+		text, readErr := sourceEntryValue(entry, tree.Id(), identity.ProjectionID)
 		if readErr != nil {
 			return result, readErr
 		}
@@ -370,10 +287,10 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 		}
 		bases[commit.Previous] = commit.ContentFingerprint
 	}
-	if err = o.verifySourceStructuralLinksLocked(ctx, &result, structuralOrder, structuralProofs); err != nil {
+	if err = o.verifySourceStructuralLinksAtTreeLocked(ctx, tree, &result, structuralOrder, structuralProofs); err != nil {
 		return result, err
 	}
-	row, err := o.ctrl.GuardLookup(ctx, "objects", o.tree.Id())
+	row, err := o.ctrl.GuardLookup(ctx, "objects", tree.Id())
 	if err != nil {
 		return result, err
 	}
