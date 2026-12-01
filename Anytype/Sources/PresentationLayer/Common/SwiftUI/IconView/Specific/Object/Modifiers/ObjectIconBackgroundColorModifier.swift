@@ -6,9 +6,9 @@ private struct ObjectIconBackgroundColorModifier: ViewModifier {
     func body(content: Content) -> some View {
         GeometryReader { reader in
             content
-                .if(reader.size.width > 32) {
+                .if(reader.size.width > 32, transform: {
                     $0.background(Color.Background.highlightedMedium)
-                }
+                })
         }
     }
 }

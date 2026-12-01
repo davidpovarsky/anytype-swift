@@ -55,18 +55,18 @@ struct LinkWidgetViewContainer<Header, Content, MenuContent>: View where Header:
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 24, style: .continuous))
             .contentShape(.dragPreview, RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .if(homeState.isReadWrite) {
+            .if(homeState.isReadWrite, transform: {
                 $0.ifLet(dragId) { view, dragId in
                     view.anytypeVerticalDrag(itemId: dragId)
                 }
-            }
+            })
         }
         .setZeroOpacity(isDragging())
-        .if(homeState.isReadWrite && allowContextMenuItems) {
+        .if(homeState.isReadWrite && allowContextMenuItems, transform: {
             $0.contextMenu {
                 contextMenuItems
             }
-        }
+        })
     }
     
     // MARK: - Private

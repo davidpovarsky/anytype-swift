@@ -11,9 +11,9 @@ struct PropertyValueCoordinatorView: View {
     
     var body: some View {
         content
-            .if(model.mediumDetent) {
+            .if(model.mediumDetent, transform: {
                 $0.mediumPresentationDetents()
-            }
+            })
             .snackbar(toastBarData: $model.toastBarData)
             .openUrl(url: $model.safariUrl)
     }

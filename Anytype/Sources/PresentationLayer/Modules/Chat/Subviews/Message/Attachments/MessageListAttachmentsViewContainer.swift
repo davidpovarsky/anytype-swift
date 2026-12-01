@@ -20,9 +20,9 @@ struct MessageListAttachmentsViewContainer: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(details.downloadingState)
-                .if(details.downloadingState) {
+                .if(details.downloadingState, transform: {
                     $0.redacted(reason: .placeholder)
-                }
+                })
             }
         }
     }

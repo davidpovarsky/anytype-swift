@@ -77,16 +77,16 @@ struct SpaceJoinView: View {
             Spacer.fixedHeight(8)
             AnytypeText(model.message, style: .bodyRegular, enableMarkdown: true)
                 .foregroundStyle(Color.Text.primary)
-                .if(placeholder) {
+                .if(placeholder, transform: {
                     $0.redacted(reason: .placeholder)
-                }
+                })
             Spacer.fixedHeight(19)
             StandardButton(model.button, style: .primaryLarge) {
                 model.onJoinTapped()
             }
-            .if(placeholder) {
+            .if(placeholder, transform: {
                 $0.redacted(reason: .placeholder)
-            }
+            })
             
             if !placeholder {
                 if withoutApprove {

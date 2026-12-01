@@ -47,7 +47,7 @@ struct TemplatePreview: View, ContextualMenuItemsProvider {
             }
         }
         .frame(width: 120, height: 224)
-        .if(viewModel.model.decoration == .defaultBadge) {
+        .if(viewModel.model.decoration == .defaultBadge, transform: {
             $0.overlay(alignment: .bottom) {
                 VStack(spacing: 0) {
                     AnytypeText("Default", style: .relation2Regular)
@@ -58,7 +58,7 @@ struct TemplatePreview: View, ContextualMenuItemsProvider {
                     Spacer.fixedHeight(8)
                 }
             }
-        }
+        })
     }
     
     @ViewBuilder

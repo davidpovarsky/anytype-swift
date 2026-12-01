@@ -32,9 +32,9 @@ struct PageNavigationBackButton: View {
                     else { pageNavigation.popToFirstInSpace() }
                 }
         )
-        .if(pageNavigationHiddenBackButton) {
+        .if(pageNavigationHiddenBackButton, transform: {
             $0.hidden()
-        }
+        })
         .accessibilityLabel(Loc.back)
     }
 }

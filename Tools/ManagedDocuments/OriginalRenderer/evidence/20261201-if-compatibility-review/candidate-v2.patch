@@ -1,0 +1,736 @@
+--- a/Anytype/Sources/PresentationLayer/Auth/Join/JoinView/JoinSelectionView/InfoSelectionView/InfoSelectionView.swift
++++ b/Anytype/Sources/PresentationLayer/Auth/Join/JoinView/JoinSelectionView/InfoSelectionView/InfoSelectionView.swift
+@@ -68,12 +68,12 @@
+             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+         }
+         .buttonStyle(.plain)
+-        .if(isSelected) {
++        .if(isSelected, transform: {
+             $0.overlay(alignment: .topTrailing) {
+                 AnytypeCircleCheckbox(checked: .constant(true))
+                     .padding([.top, .trailing], -8)
+             }
+-        }
++        })
+     }
+ }
+ 
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/BasicComponents/AnytypeToggle.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/BasicComponents/AnytypeToggle.swift
+@@ -27,9 +27,9 @@
+             AnytypeText(title, style: font)
+                 .foregroundStyle(Color.Text.primary)
+         }
+-        .if(title.isEmpty) {
++        .if(title.isEmpty, transform: {
+             $0.labelsHidden()
+-        }
++        })
+         .toggleStyle(SwitchToggleStyle(tint: .Control.accent50))
+         
+         .onChange(of: model.isOn) { onChange($1) }
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/IconView/Specific/Object/Modifiers/ObjectIconBackgroundColorModifier.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/IconView/Specific/Object/Modifiers/ObjectIconBackgroundColorModifier.swift
+@@ -6,9 +6,9 @@
+     func body(content: Content) -> some View {
+         GeometryReader { reader in
+             content
+-                .if(reader.size.width > 32) {
++                .if(reader.size.width > 32, transform: {
+                     $0.background(Color.Background.highlightedMedium)
+-                }
++                })
+         }
+     }
+ }
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/List/ListSectionHeaderView.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/List/ListSectionHeaderView.swift
+@@ -19,9 +19,9 @@
+     
+     var body: some View {
+         SectionHeaderView<Content>(title: title, titleColor: titleColor, increasedTopPadding: increasedTopPadding, bottomPadding: bottomPadding, rightContent: rightContent)
+-            .if(hasRightContent) {
++            .if(hasRightContent, transform: {
+                 $0.divider(spacing: 0, alignment: .leading)
+-            }
++            })
+     }
+ }
+ 
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/List/SectionHeaderView.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/List/SectionHeaderView.swift
+@@ -22,9 +22,9 @@
+         HStack(spacing: 0) {
+             AnytypeText(title, style: .uxTitle2Medium)
+                 .foregroundStyle(titleColor)
+-                .if(hasRightContent) {
++                .if(hasRightContent, transform: {
+                     $0.lineLimit(1)
+-                }
++                })
+             
+             if hasRightContent {
+                 Spacer.init(minLength: 16)
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/Navigation/PageNavigationBackButton.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/Navigation/PageNavigationBackButton.swift
+@@ -32,9 +32,9 @@
+                     else { pageNavigation.popToFirstInSpace() }
+                 }
+         )
+-        .if(pageNavigationHiddenBackButton) {
++        .if(pageNavigationHiddenBackButton, transform: {
+             $0.hidden()
+-        }
++        })
+         .accessibilityLabel(Loc.back)
+     }
+ }
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/Properties/PropertyViewProvider/ValueViews/Views/Tag/TagView.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/Properties/PropertyViewProvider/ValueViews/Views/Tag/TagView.swift
+@@ -10,12 +10,12 @@
+             .padding(.horizontal, config.guidlines.textPadding)
+             .background(config.backgroundColor)
+             .clipShape(.rect(cornerRadius: config.guidlines.cornerRadius))
+-            .if(config.backgroundColor == Color.Light.default) {
++            .if(config.backgroundColor == Color.Light.default, transform: {
+                 $0.overlay(
+                     RoundedRectangle(cornerRadius: config.guidlines.cornerRadius)
+                         .stroke(Color.Shape.primary, lineWidth: 1)
+                 )
+-            }
++            })
+             .frame(height: config.guidlines.tagHeight)
+     }
+ }
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Container/PropertyListContainerView.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Container/PropertyListContainerView.swift
+@@ -49,11 +49,11 @@
+             }
+             
+             list
+-                .if(isEmpty) {
++                .if(isEmpty, transform: {
+                     $0.overlay(alignment: .center) {
+                         emptyState
+                     }
+-                }
++                })
+         }
+         .background(Color.Background.secondary)
+     }
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/Common/SearchView/SearchBar.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/Common/SearchView/SearchBar.swift
+@@ -47,9 +47,9 @@
+         }
+         .padding(.horizontal, 16)
+         .padding(.vertical, 10)
+-        .if(shouldShowDivider) {
++        .if(shouldShowDivider, transform: {
+             $0.divider()
+-        }
++        })
+     }
+ 
+     @ViewBuilder
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/GlobalSearch/GlobalSearchView.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/GlobalSearch/GlobalSearchView.swift
+@@ -126,13 +126,13 @@
+                 .fixTappableArea()
+         }
+         .buttonStyle(.plain)
+-        .if(rowModel.canArchive) {
++        .if(rowModel.canArchive, transform: {
+             $0.swipeActions {
+                 Button(Loc.delete, role: .destructive) {
+                     model.onRemove(objectId: rowModel.id)
+                 }
+             }
+-        }
++        })
+     }
+     
+     private var emptyState: some View {
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/UnifiedSearch/UnifiedSearchView.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/UnifiedSearch/UnifiedSearchView.swift
+@@ -307,13 +307,13 @@
+                 .fixTappableArea()
+         }
+         .buttonStyle(.plain)
+-        .if(rowModel.canArchive) {
++        .if(rowModel.canArchive, transform: {
+             $0.swipeActions {
+                 Button(Loc.delete, role: .destructive) {
+                     model.onRemove(objectId: rowModel.id)
+                 }
+             }
+-        }
++        })
+     }
+ 
+     // One-time "Meet the new search" hint over the results area; any tap
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/Settings/SettingsSection.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/Settings/SettingsSection.swift
+@@ -35,7 +35,7 @@
+         content
+             .frame(height: 48)
+             .padding(.horizontal, 16)
+-            .if(showDivider) { $0.newDivider(leadingPadding: leadingPadding) }
++            .if(showDivider, transform: { $0.newDivider(leadingPadding: leadingPadding) })
+     }
+ }
+ 
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/TemplatePreview/TemplatePreview.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/TemplatePreview/TemplatePreview.swift
+@@ -47,7 +47,7 @@
+             }
+         }
+         .frame(width: 120, height: 224)
+-        .if(viewModel.model.decoration == .defaultBadge) {
++        .if(viewModel.model.decoration == .defaultBadge, transform: {
+             $0.overlay(alignment: .bottom) {
+                 VStack(spacing: 0) {
+                     AnytypeText("Default", style: .relation2Regular)
+@@ -58,7 +58,7 @@
+                     Spacer.fixedHeight(8)
+                 }
+             }
+-        }
++        })
+     }
+     
+     @ViewBuilder
+--- a/Anytype/Sources/PresentationLayer/Common/SwiftUI/Waiting Views/LoadingAnimationView.swift
++++ b/Anytype/Sources/PresentationLayer/Common/SwiftUI/Waiting Views/LoadingAnimationView.swift
+@@ -41,13 +41,13 @@
+             .fill(color)
+             .frame(width: circleSize, height: circleSize)
+             .scaleEffect(scale)
+-            .if(!showError) { circle in
++            .if(!showError, transform: { circle in
+                 circle.animation(
+                     Animation.easeInOut(duration: 0.5)
+                         .repeatForever().delay(animationDelay),
+                     value: shouldAnimate
+                 )
+-            }
++            })
+     }
+ }
+ 
+--- a/Anytype/Sources/PresentationLayer/FileDownloading flow/FileDownloading screen/FileDownloadingView.swift
++++ b/Anytype/Sources/PresentationLayer/FileDownloading flow/FileDownloading screen/FileDownloadingView.swift
+@@ -26,9 +26,9 @@
+     private var errorView: some View {
+         AnytypeText(viewModel.errorMessage, style: .bodyRegular)
+                 .foregroundStyle(Color.Text.primary)
+-            .if(size.isNotZero) {
++            .if(size.isNotZero, transform: {
+                 $0.frame(minHeight: size.height)
+-            }
++            })
+     }
+ 
+     private var loadingView: some View {
+--- a/Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/InputPanel/Attachments/ChatLocalBookmarkView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/InputPanel/Attachments/ChatLocalBookmarkView.swift
+@@ -41,9 +41,9 @@
+             )
+         }
+         .buttonStyle(.plain)
+-        .if(model.loading) {
++        .if(model.loading, transform: {
+             $0.redacted(reason: .placeholder)
+-        }
++        })
+         .messageLinkObjectStyle()
+         .messageLinkRemoveButton(onTapRemove: onTapRemove)
+     }
+--- a/Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/Message/Attachments/MessageListAttachmentsViewContainer.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/Message/Attachments/MessageListAttachmentsViewContainer.swift
+@@ -20,9 +20,9 @@
+                 }
+                 .buttonStyle(.plain)
+                 .disabled(details.downloadingState)
+-                .if(details.downloadingState) {
++                .if(details.downloadingState, transform: {
+                     $0.redacted(reason: .placeholder)
+-                }
++                })
+             }
+         }
+     }
+--- a/Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/Message/MessageView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/Message/MessageView.swift
+@@ -60,9 +60,9 @@
+             bubble
+             reactions
+         }
+-        .if(UIDevice.isPad) {
++        .if(UIDevice.isPad, transform: {
+             $0.frame(maxWidth: 350, alignment: data.position.isRight ? .trailing : .leading)
+-        }
++        })
+     }
+     
+     @ViewBuilder
+--- a/Anytype/Sources/PresentationLayer/Modules/Date/DateView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/Date/DateView.swift
+@@ -179,13 +179,13 @@
+                     .onAppear {
+                         model.onAppearLastRow(data.id)
+                     }
+-                    .if(data.canArchive) {
++                    .if(data.canArchive, transform: {
+                         $0.swipeActions {
+                             Button(Loc.delete, role: .destructive) {
+                                 model.onDelete(objectId: data.id)
+                             }
+                         }
+-                    }
++                    })
+             }
+             AnytypeNavigationSpacer(minHeight: 130)
+         }
+--- a/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/Common/LinkWidgetViewContainer.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/Common/LinkWidgetViewContainer.swift
+@@ -55,18 +55,18 @@
+             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+             .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 24, style: .continuous))
+             .contentShape(.dragPreview, RoundedRectangle(cornerRadius: 24, style: .continuous))
+-            .if(homeState.isReadWrite) {
++            .if(homeState.isReadWrite, transform: {
+                 $0.ifLet(dragId) { view, dragId in
+                     view.anytypeVerticalDrag(itemId: dragId)
+                 }
+-            }
++            })
+         }
+         .setZeroOpacity(isDragging())
+-        .if(homeState.isReadWrite && allowContextMenuItems) {
++        .if(homeState.isReadWrite && allowContextMenuItems, transform: {
+             $0.contextMenu {
+                 contextMenuItems
+             }
+-        }
++        })
+     }
+     
+     // MARK: - Private
+--- a/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/List/Common/Content/Subviews/ListWidgetCompactRow.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/List/Common/Content/Subviews/ListWidgetCompactRow.swift
+@@ -53,8 +53,8 @@
+             .fixTappableArea()
+         }
+         .buttonStyle(.plain)
+-        .if(showDivider) {
++        .if(showDivider, transform: {
+             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
+-        }
++        })
+     }
+ }
+--- a/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/List/Common/Content/Subviews/ListWidgetRow.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/List/Common/Content/Subviews/ListWidgetRow.swift
+@@ -34,9 +34,9 @@
+             .fixTappableArea()
+         }
+         .buttonStyle(.plain)
+-        .if(showDivider) {
++        .if(showDivider, transform: {
+             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
+-        }
++        })
+         .id(model.objectId)
+     }
+ 
+--- a/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/MyFavorites/MyFavoritesRowInternalView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/MyFavorites/MyFavoritesRowInternalView.swift
+@@ -55,9 +55,9 @@
+             .fixTappableArea()
+         }
+         .buttonStyle(.plain)
+-        .if(showDivider) {
++        .if(showDivider, transform: {
+             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
+-        }
++        })
+         .background(Color.Background.widget)
+         .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 24, style: .continuous))
+         .contextMenu {
+--- a/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/ObjectTypesUnified/ObjectTypesUnifiedRowView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/ObjectTypesUnified/ObjectTypesUnifiedRowView.swift
+@@ -35,8 +35,8 @@
+         .buttonStyle(.plain)
+         .padding(.horizontal, 16)
+         .padding(.vertical, 12)
+-        .if(showDivider) {
++        .if(showDivider, transform: {
+             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
+-        }
++        })
+     }
+ }
+--- a/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/RecentlyEdited/RecentlyEditedRowView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/RecentlyEdited/RecentlyEditedRowView.swift
+@@ -26,9 +26,9 @@
+             .fixTappableArea()
+         }
+         .buttonStyle(.plain)
+-        .if(showDivider) {
++        .if(showDivider, transform: {
+             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
+-        }
++        })
+         .background(Color.Background.widget)
+     }
+ }
+--- a/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/Tree/Common/Rows/TreeWidgetRowView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/Tree/Common/Rows/TreeWidgetRowView.swift
+@@ -53,9 +53,9 @@
+             .buttonStyle(.plain)
+         }
+         .frame(height: 40)
+-        .if(showDivider) {
++        .if(showDivider, transform: {
+             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
+-        }
++        })
+     }
+     
+     // MARK: - Private
+--- a/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/Unread/UnreadRowView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/Unread/UnreadRowView.swift
+@@ -28,9 +28,9 @@
+             .fixTappableArea()
+         }
+         .buttonStyle(.plain)
+-        .if(showDivider) {
++        .if(showDivider, transform: {
+             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
+-        }
++        })
+     }
+ 
+     private var titleColor: Color {
+--- a/Anytype/Sources/PresentationLayer/Modules/PublishToWeb/View/PublishingPreview.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/PublishToWeb/View/PublishingPreview.swift
+@@ -33,7 +33,7 @@
+             RoundedRectangle(cornerRadius: 8)
+                 .stroke(Color.Shape.secondary, lineWidth: 1)
+         )
+-        .if(isPublished) { view in
++        .if(isPublished, transform: { view in
+             Button {
+                 output?.onPreviewOpenWebPage()
+             } label: {
+@@ -43,7 +43,7 @@
+             .contextMenu {
+                 contextMenuContent
+             }
+-        }
++        })
+     }
+     
+     private var browserHeader: some View {
+--- a/Anytype/Sources/PresentationLayer/Modules/SpaceHub/SpaceHubView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/SpaceHub/SpaceHubView.swift
+@@ -53,10 +53,10 @@
+                 .navigationTitle(Loc.myChannels)
+                 .scrollEdgeEffectStyleIOS26(.soft, for: .top)
+                 .toolbar { toolbarItems }
+-                .if(!isEmptyState && !FeatureFlags.unifiedSearch) { view in
++                .if(!isEmptyState && !FeatureFlags.unifiedSearch, transform: { view in
+                     view.searchable(text: $model.searchText)
+-                }
+-                .if(!isEmptyState && FeatureFlags.unifiedSearch) { view in
++                })
++                .if(!isEmptyState && FeatureFlags.unifiedSearch, transform: { view in
+                     view.safeAreaBarIOS26(edge: .bottom, spacing: 0) {
+                         VaultSearchBottomBar(
+                             quickCaptureEnabled: FeatureFlags.quickCapture,
+@@ -75,7 +75,7 @@
+                     // presented sheet still insets this hierarchy - the bar would ride up
+                     // with it and drop back once the sheet is gone
+                     .ignoresSafeArea(.keyboard, edges: .bottom)
+-                }
++                })
+                 .onChange(of: model.searchText) {
+                     model.searchTextUpdated()
+                 }
+--- a/Anytype/Sources/PresentationLayer/Modules/SpaceJoin/SpaceJoinView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/SpaceJoin/SpaceJoinView.swift
+@@ -77,16 +77,16 @@
+             Spacer.fixedHeight(8)
+             AnytypeText(model.message, style: .bodyRegular, enableMarkdown: true)
+                 .foregroundStyle(Color.Text.primary)
+-                .if(placeholder) {
++                .if(placeholder, transform: {
+                     $0.redacted(reason: .placeholder)
+-                }
++                })
+             Spacer.fixedHeight(19)
+             StandardButton(model.button, style: .primaryLarge) {
+                 model.onJoinTapped()
+             }
+-            .if(placeholder) {
++            .if(placeholder, transform: {
+                 $0.redacted(reason: .placeholder)
+-            }
++            })
+             
+             if !placeholder {
+                 if withoutApprove {
+--- a/Anytype/Sources/PresentationLayer/Modules/SpaceNotificationsSettings/SpaceNotificationsSettingsView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/SpaceNotificationsSettings/SpaceNotificationsSettingsView.swift
+@@ -74,9 +74,9 @@
+             }
+         }
+         .frame(height: 72)
+-        .if(chat.id != model.chatsWithCustomNotifications.last?.id) {
++        .if(chat.id != model.chatsWithCustomNotifications.last?.id, transform: {
+             $0.newDivider()
+-        }
++        })
+     }
+ 
+     private func modeView(_ mode: SpacePushNotificationsMode) -> some View {
+@@ -94,9 +94,9 @@
+             }
+             .frame(height: 52)
+             .frame(maxWidth: .infinity)
+-            .if(!mode.isLast) {
++            .if(!mode.isLast, transform: {
+                 $0.newDivider()
+-            }
++            })
+         }
+         .disabled(model.disabledStatus())
+     }
+--- a/Anytype/Sources/PresentationLayer/Modules/SpaceShare/Views/InviteTypePicker.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/SpaceShare/Views/InviteTypePicker.swift
+@@ -21,9 +21,9 @@
+                                     .foregroundStyle(Color.Control.primary)
+                            }
+                     }
+-                    .if(index < SpaceRichIviteType.allCases.count - 1) {
++                    .if(index < SpaceRichIviteType.allCases.count - 1, transform: {
+                         $0.newDivider()
+-                    }
++                    })
+                 }
+                 .disabled(disabledTypes.contains(type))
+                 .opacity(disabledTypes.contains(type) ? 0.3 : 1)
+--- a/Anytype/Sources/PresentationLayer/Modules/WidgetObjectList/Common/WidgetObjectListView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/WidgetObjectList/Common/WidgetObjectListView.swift
+@@ -70,11 +70,11 @@
+                 ForEach(section.rows, id: \.id) { row in
+                     WidgetObjectListRowView(model: row)
+                 }
+-                .if(allowDnd) {
++                .if(allowDnd, transform: {
+                     $0.onMove { from, to in
+                         model.onMove(from: from, to: to)
+                     }
+-                }
++                })
+             }
+             AnytypeNavigationSpacer(minHeight: 130)
+         }
+--- a/Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Selection/EditableView.swift
++++ b/Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Selection/EditableView.swift
+@@ -25,9 +25,9 @@
+         .disabled(isEditing)
+         .padding(.trailing, 8)
+         .padding(.top, 8)
+-        .if(canBeEdited && isEditing) {
++        .if(canBeEdited && isEditing, transform: {
+             $0.overlay(dotImageButton, alignment: .topTrailing)
+-        }
++        })
+     }
+     
+     var dotImageButton: some View {
+--- a/Anytype/Sources/PresentationLayer/PropertyValueFlow/PropertyValueCoordinator/PropertyValueCoordinatorView.swift
++++ b/Anytype/Sources/PresentationLayer/PropertyValueFlow/PropertyValueCoordinator/PropertyValueCoordinatorView.swift
+@@ -11,9 +11,9 @@
+     
+     var body: some View {
+         content
+-            .if(model.mediumDetent) {
++            .if(model.mediumDetent, transform: {
+                 $0.mediumPresentationDetents()
+-            }
++            })
+             .snackbar(toastBarData: $model.toastBarData)
+             .openUrl(url: $model.safariUrl)
+     }
+--- a/Anytype/Sources/PresentationLayer/Settings/FileStorage/FileStorageView.swift
++++ b/Anytype/Sources/PresentationLayer/Settings/FileStorage/FileStorageView.swift
+@@ -16,10 +16,10 @@
+                 }
+                 .padding(.horizontal, 20)
+             }
+-            .if(!model.contentLoaded) {
++            .if(!model.contentLoaded, transform: {
+                 $0.redacted(reason: .placeholder)
+                   .allowsHitTesting(false)
+-            }
++            })
+         }
+         .onAppear {
+             model.onAppear()
+--- a/Anytype/Sources/PresentationLayer/Settings/Settings/Sections/SettingsSectionItemView.swift
++++ b/Anytype/Sources/PresentationLayer/Settings/Settings/Sections/SettingsSectionItemView.swift
+@@ -52,7 +52,7 @@
+                     decorationView
+                 }
+                 .frame(maxHeight: .infinity)
+-                .if(showDivider) { $0.newDivider() }
++                .if(showDivider, transform: { $0.newDivider() })
+             }
+         }
+         .frame(height: 52)
+--- a/Anytype/Sources/PresentationLayer/SpaceSettings/RemoteStorage/RemoteStorageView.swift
++++ b/Anytype/Sources/PresentationLayer/SpaceSettings/RemoteStorage/RemoteStorageView.swift
+@@ -47,10 +47,10 @@
+                 }
+                 .padding(.horizontal, 20)
+             }
+-            .if(!model.contentLoaded) {
++            .if(!model.contentLoaded, transform: {
+                 $0.redacted(reason: .placeholder)
+                   .allowsHitTesting(false)
+-            }
++            })
+         }
+     }
+ }
+--- a/Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Icon/Common/CustomIcons/CustomIconGridView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Icon/Common/CustomIcons/CustomIconGridView.swift
+@@ -99,7 +99,7 @@
+                         UISelectionFeedbackGenerator().selectionChanged()
+                         iconToPickColor = icon
+                     }
+-                    .if(iconToPickColor == icon) { view in
++                    .if(iconToPickColor == icon, transform: { view in
+                         view.overlay {
+                             GeometryReader { geometry in
+                                 CustomIconColorOverlay(icon: icon) { color in
+@@ -116,7 +116,7 @@
+                                 )
+                             }
+                         }.zIndex(1000)
+-                    }
++                    })
+             }
+         }
+     }
+--- a/Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/ObjectSettings/ObjectSettingRow.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/ObjectSettings/ObjectSettingRow.swift
+@@ -13,9 +13,9 @@
+         } label: {
+             settingButton
+         }
+-        .if(showDivider) {
++        .if(showDivider, transform: {
+             $0.divider()
+-        }
++        })
+     }
+ 
+     private var settingButton: some View {
+--- a/Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Properties/Views/TypePropertiesView/TypePropertiesView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Properties/Views/TypePropertiesView/TypePropertiesView.swift
+@@ -177,14 +177,14 @@
+             }
+         }
+         
+-        .if(model.canEditPropertiesList && data.canDrag) {
++        .if(model.canEditPropertiesList && data.canDrag, transform: {
+             $0.onDrag {
+                 draggedRow = .relation(data)
+                 return NSItemProvider()
+             } preview: {
+                 EmptyView()
+             }
+-        }
++        })
+     }
+     
+     // MARK: - Local fields
+--- a/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/Filters/Selection/List/SetFiltersSelectionView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/Filters/Selection/List/SetFiltersSelectionView.swift
+@@ -19,9 +19,9 @@
+                 button
+             }
+         }
+-        .if(viewModel.isCompactPresentationMode()) {
++        .if(viewModel.isCompactPresentationMode(), transform: {
+             $0.fitPresentationDetents()
+-        }
++        })
+         .background(Color.Background.secondary)
+     }
+     
+--- a/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/SetViewSettings/SetLayoutSettingsView/SetLayoutSettingsView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/SetViewSettings/SetLayoutSettingsView/SetLayoutSettingsView.swift
+@@ -80,9 +80,9 @@
+         VStack(spacing: 0) {
+             ForEach(model.settings) { setting in
+                 settingContent(setting)
+-                    .if(model.settings.last != setting) {
++                    .if(model.settings.last != setting, transform: {
+                         $0.divider()
+-                    }
++                    })
+             }
+         }
+     }
+--- a/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/SetViewSettings/SetViewSettingsList/SetViewSettingsList.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/SetViewSettings/SetViewSettingsList/SetViewSettingsList.swift
+@@ -82,9 +82,9 @@
+             }
+         }
+         .frame(height: 52, alignment: .leading)
+-        .if(!setting.isLast) {
++        .if(!setting.isLast, transform: {
+             $0.divider()
+-        }
++        })
+     }
+     
+     private func value(for setting: SetViewSettings) -> some View {
+--- a/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ViewPicker/SetViewPicker.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ViewPicker/SetViewPicker.swift
+@@ -40,9 +40,9 @@
+         List {
+             ForEach(viewModel.rows) {
+                 row(with: $0)
+-                    .if($0 != viewModel.rows.last) {
++                    .if($0 != viewModel.rows.last, transform: {
+                         $0.divider()
+-                    }
++                    })
+                     .listRowSeparator(.hidden)
+                     .listRowInsets(.init(top: 0, leading: 20, bottom: 0, trailing: 20))
+                     .deleteDisabled(viewModel.disableDeletion)
+--- a/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/SetDragAndDropView/SetDragAndDropView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/SetDragAndDropView/SetDragAndDropView.swift
+@@ -27,7 +27,7 @@
+     
+     var body: some View {
+         content()
+-            .if(FeatureFlags.dndOnCollectionsAndSets && dragAndDropDelegate.canDragCards) {
++            .if(FeatureFlags.dndOnCollectionsAndSets && dragAndDropDelegate.canDragCards, transform: {
+                 $0.ifLet(configuration) { view, configuration in
+                     view
+                         .onDrag {
+@@ -57,7 +57,7 @@
+                     of: SetItemProviderObject.writableTypeIdentifiersForItemProvider,
+                     delegate: buildDelegate(with: configuration, groupId: groupId)
+                 )
+-            }
++            })
+     }
+     
+     private func updateDropData(with configuration: SetContentViewItemConfiguration, groupId: String) {

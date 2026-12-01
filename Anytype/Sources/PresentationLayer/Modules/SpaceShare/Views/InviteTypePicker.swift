@@ -21,9 +21,9 @@ struct InviteTypePicker: View {
                                     .foregroundStyle(Color.Control.primary)
                            }
                     }
-                    .if(index < SpaceRichIviteType.allCases.count - 1) {
+                    .if(index < SpaceRichIviteType.allCases.count - 1, transform: {
                         $0.newDivider()
-                    }
+                    })
                 }
                 .disabled(disabledTypes.contains(type))
                 .opacity(disabledTypes.contains(type) ? 0.3 : 1)

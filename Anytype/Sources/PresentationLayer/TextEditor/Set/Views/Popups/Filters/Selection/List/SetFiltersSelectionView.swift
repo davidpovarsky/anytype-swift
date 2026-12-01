@@ -19,9 +19,9 @@ struct SetFiltersSelectionView: View {
                 button
             }
         }
-        .if(viewModel.isCompactPresentationMode()) {
+        .if(viewModel.isCompactPresentationMode(), transform: {
             $0.fitPresentationDetents()
-        }
+        })
         .background(Color.Background.secondary)
     }
     
