@@ -60,7 +60,7 @@ func (s *Store) EnsureDurable(ctx context.Context) error {
 }
 func journalKey(identity Identity, operation, stage string) (string, error) {
 	if identity.Validate() != nil || !validString(operation, 8192) ||
-		(stage != "input" && stage != "bootstrap" && stage != "projection" && stage != "update") {
+		(stage != "input" && stage != "bootstrap" && stage != "projection" && stage != "title" && stage != "update" && stage != "adoption") {
 		return "", ErrInvalid
 	}
 	return identity.Digest + "/" + Hash(operation) + "/" + stage, nil
@@ -117,6 +117,9 @@ func (s *Store) ReserveInput(ctx context.Context, binding Binding) error {
 		return err
 	}
 	defer tx.Rollback()
+	if err = s.reserveManifest(tx.Context(), binding); err != nil {
+		return err
+	}
 	if err = s.insert(tx.Context(), key, body); err != nil {
 		return err
 	}
@@ -173,14 +176,15 @@ func (e *Prepared) Validate() error {
 		len(e.Parents) == 0 || len(e.Parents) > 32 || !validString(e.RecordID, 1024) {
 		return ErrCorrupt
 	}
-	if e.Stage != "bootstrap" && e.Stage != "projection" && e.Stage != "update" {
+	if e.Stage != "bootstrap" && e.Stage != "projection" && e.Stage != "title" && e.Stage != "update" {
 		return ErrCorrupt
 	}
 	root, err := NativeRoot(e.Binding.Identity)
 	if err != nil || root.Id != e.ObjectID {
 		return ErrScope
 	}
-	if e.Stage == "bootstrap" && e.RecordID != e.ObjectID || e.Stage != "bootstrap" && e.RecordID != e.Binding.Identity.ProjectionID {
+	isTitle := e.Stage == "bootstrap" || e.Stage == "title"
+	if isTitle && e.RecordID != e.ObjectID || !isTitle && e.RecordID != e.Binding.Identity.ProjectionID {
 		return ErrCorrupt
 	}
 	return nil

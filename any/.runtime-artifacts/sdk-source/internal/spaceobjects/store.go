@@ -94,8 +94,9 @@ var builtinDataVersions = map[string]string{
 const ManagedDocumentChangeType = commitguard.ManagedDocumentChangeType
 
 var plaintextSpecs = map[string]object.PlaintextSpec{
-	ManagedDocumentChangeType: {Datasets: map[string]struct{}{properties.Dataset: {}, "editor_blocks": {}, commitguard.ManagedAssetDataset: {}}},
-	payloads.ChangeType:       {Datasets: map[string]struct{}{payloads.Dataset: {}}},
+	commitguard.ManagedSourceDocumentChangeType: {Datasets: map[string]struct{}{properties.Dataset: {}, "editor_blocks": {}, commitguard.ManagedAssetDataset: {}}},
+	ManagedDocumentChangeType:                   {Datasets: map[string]struct{}{properties.Dataset: {}, "editor_blocks": {}, commitguard.ManagedAssetDataset: {}}},
+	payloads.ChangeType:                         {Datasets: map[string]struct{}{payloads.Dataset: {}}},
 }
 
 // validateEncryptionClass pins the tree-encryption invariant: a tree
@@ -3046,14 +3047,15 @@ func (s *Store) releaseHistoryHandle(objectId string) {
 // of this flag.
 func (s *Store) openTree(ctx context.Context, handle anysyncx.SpaceHandle, objectId string, payload *treestorage.TreeStorageCreatePayload, listener updatelistener.UpdateListener, guardSets ...map[string]crdt.GuardedHandler) (objecttree.ObjectTree, error) {
 	tb := handle.Inner().TreeBuilder()
-	var guardedBuilder objecttree.BuildObjectTreeFunc
-	if len(guardSets) > 0 && len(guardSets[0]) > 0 {
-		guardedBuilder = s.guardedTreeBuilder(guardSets[0])
+	var guards map[string]crdt.GuardedHandler
+	if len(guardSets) > 0 {
+		guards = guardSets[0]
 	}
+	guardedBuilder := s.sourceAwareTreeBuilder(guards)
 	if payload != nil {
 		tree, err := tb.PutTree(ctx, *payload, listener)
 		if err == nil {
-			if guardedBuilder == nil {
+			if len(guards) == 0 && !sourceRootClass(payload.RootRawChange) {
 				deferIfSyncTree(tree)
 				return tree, nil
 			}

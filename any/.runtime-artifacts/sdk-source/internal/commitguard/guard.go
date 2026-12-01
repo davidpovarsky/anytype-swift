@@ -6,6 +6,7 @@ import (
 	"errors"
 	"slices"
 
+	"github.com/anyproto/any-sync-sdk/internal/managedsource"
 	"github.com/anyproto/any-sync/commonspace/object/acl/list"
 	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
 	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
@@ -56,6 +57,7 @@ type Guard struct {
 	// Renditions have a separate strict parser; original modes stay closed.
 	rendition       *RenditionEnvelope
 	managedDocument bool
+	managedSource   bool
 }
 
 func boundNativeCommitStorage(tree objecttree.ObjectTree) (*nativeCommitStorage, error) {
@@ -198,7 +200,15 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 		(guard.rendition != nil && (guard.inlineFile != nil || guard.file != nil)) {
 		return ErrNativeCommitGuard
 	}
-	if guard.managedDocument {
+	if guard.managedSource {
+		if guard.managedDocument || guard.preparedRaw != nil || guard.inlineFile != nil || guard.file != nil || guard.rendition != nil {
+			return ErrNativeCommitGuard
+		}
+		identity, _, sourceErr := managedsource.VerifyEnvelope(s.header, actual.RawTreeChangeWithId())
+		if sourceErr != nil || identity.Scope.AccountID != guard.author.Account() {
+			return ErrNativeCommitGuard
+		}
+	} else if guard.managedDocument {
 		if guard.preparedRaw != nil || guard.inlineFile != nil || guard.file != nil || guard.rendition != nil ||
 			!managedDocumentHeader(s.header) || !managedDocumentChange(change) {
 			return ErrNativeCommitGuard

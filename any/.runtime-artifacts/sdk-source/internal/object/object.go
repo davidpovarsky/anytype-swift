@@ -15,6 +15,7 @@ import (
 
 	"github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
+	"github.com/anyproto/any-sync-sdk/internal/managedsource"
 	"github.com/anyproto/any-sync-sdk/internal/migrationintent"
 	"github.com/anyproto/any-sync-sdk/internal/structural"
 	"github.com/anyproto/any-sync-sdk/space"
@@ -673,7 +674,8 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 	// Generic editor/SDK routes cannot opt out of tombstone, no-op or final
 	// durable-append checks by omitting an HTTP conditional-write flag.
 	if spec := o.plaintextSpecFor(o.tree); spec != nil &&
-		o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType {
+		(o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType ||
+			o.tree.ChangeInfo().ChangeType == commitguard.ManagedSourceDocumentChangeType) {
 		requireCurrentWriter = true
 	}
 	// The no-op marker is never a generic write bypass. Only one explicit
@@ -782,6 +784,31 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 		}
 	}
 
+	if spec != nil && o.tree.ChangeInfo().ChangeType == commitguard.ManagedSourceDocumentChangeType && managedSourceOperationFrom(ctx) == nil {
+		identity, identityErr := managedsource.VerifyRoot(o.tree.Header())
+		if identityErr != nil {
+			return WriteResult{}, identityErr
+		}
+		source, sourceErr := o.captureManagedSourceLocked(ctx, identity)
+		if sourceErr != nil {
+			return WriteResult{}, sourceErr
+		}
+		if !source.HasBootstrap || len(source.PendingOperations) > 0 {
+			return WriteResult{}, managedsource.ErrUnknown
+		}
+	}
+	if operation := managedSourceOperationFrom(ctx); operation != nil {
+		if managedCreationOperationFrom(ctx) != nil || migrationOperation(ctx) != nil {
+			return WriteResult{}, crdt.ErrValidation
+		}
+		result, found, err := o.reconcileManagedSourceLocked(ctx, operation)
+		if found || err != nil {
+			return result, err
+		}
+		if err = o.managedSourceFenceLocked(ctx, view, operation.entry); err != nil {
+			return WriteResult{}, err
+		}
+	}
 	if operation := managedCreationOperationFrom(ctx); operation != nil {
 		result, found, err := o.reconcileManagedCreationLocked(ctx, operation)
 		if found || err != nil {
@@ -920,7 +947,9 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 		if o.signKey == nil {
 			return WriteResult{}, errors.New("object: conditional writer identity unavailable")
 		}
-		if spec != nil && o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType {
+		if spec != nil && o.tree.ChangeInfo().ChangeType == commitguard.ManagedSourceDocumentChangeType {
+			appendCtx, _, err = commitguard.ManagedSourceDocumentContext(ctx, o.tree, o.signKey.GetPublic())
+		} else if spec != nil && o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType {
 			appendCtx, _, err = commitguard.ManagedDocumentContext(ctx, o.tree, o.signKey.GetPublic())
 		} else {
 			appendCtx, _, err = commitguard.Context(ctx, o.tree, o.signKey.GetPublic())
@@ -932,6 +961,12 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 	var managedValidator objecttree.ChangeValidator
 	if operation := managedCreationOperationFrom(ctx); operation != nil {
 		managedValidator, err = o.managedCreationValidatorLocked(ctx, ch, payload, view, operation)
+		if err != nil {
+			return WriteResult{}, err
+		}
+	}
+	if operation := managedSourceOperationFrom(ctx); operation != nil {
+		managedValidator, err = o.managedSourceValidatorLocked(ctx, ch, payload, view, operation)
 		if err != nil {
 			return WriteResult{}, err
 		}
@@ -950,7 +985,7 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 		res, err = o.tree.AddContent(appendCtx, content)
 	}
 	if err != nil {
-		if managedCreationOperationFrom(ctx) != nil {
+		if managedCreationOperationFrom(ctx) != nil || managedSourceOperationFrom(ctx) != nil {
 			o.setApplyGap(true)
 		}
 		if headsMoved(headsBefore, o.tree.Heads()) {
