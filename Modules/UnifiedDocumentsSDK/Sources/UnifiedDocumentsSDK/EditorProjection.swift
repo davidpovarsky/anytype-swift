@@ -87,11 +87,13 @@ extension ManagedDocumentsAdapter {
             throw UnifiedDocumentFailure.invalidInput("projection contract")
         }
         try requireScope(archive.document)
-        let identity = try decode(archive.responses.identity)
+        let identity = try AnyManagedDocumentIdentity.decode(decode(archive.responses.identity),
+            expectedObjectID: archive.document.nativeObjectID, accountID: scope.accountID,
+            networkID: backend.nativeNetworkID ?? "", spaceID: scope.spaceID, workspaceID: scope.workspaceID)
         let object = try decode(archive.responses.object)
         let rendered = try decode(archive.responses.markdown)
-        guard identity["objectId"]?.string == archive.document.nativeObjectID,
-              identity["logicalId"]?.string == archive.document.logicalID.uuidString.lowercased(),
+        guard identity.objectID.utf8.elementsEqual(archive.document.nativeObjectID.utf8),
+              identity.logicalID == archive.document.logicalID,
               object["objectId"]?.string == archive.document.nativeObjectID,
               let record = object["record"], record["id"]?.string == archive.document.nativeObjectID,
               record["spaceId"]?.string == scope.spaceID,

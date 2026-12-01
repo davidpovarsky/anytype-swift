@@ -349,15 +349,12 @@ public struct ManagedDocumentsAdapter: UnifiedDocumentsStore {
             throw UnifiedDocumentFailure.identityMigrationRequired
         }
         let value = try decode(bytes)
-        guard value["contract"]?.string == "pinkha-managed-document-creation-v2",
-              value["objectId"]?.string?.utf8.elementsEqual(nativeObjectID.utf8) == true,
-              let logical = value["logicalId"]?.string, let uuid = UUID(uuidString: logical),
-              uuid.uuidString.lowercased().utf8.elementsEqual(logical.utf8),
-              let fingerprint = value["fingerprint"]?.string, fingerprint.utf8.count == 64,
-              fingerprint.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {
-            throw UnifiedDocumentFailure.invalidReference
-        }
-        return (try .init(scope: scope, logicalID: uuid, nativeObjectID: nativeObjectID), bytes)
+        let identity: AnyManagedDocumentIdentity
+        do {
+            identity = try .decode(value, expectedObjectID: nativeObjectID, accountID: scope.accountID,
+                networkID: backend.nativeNetworkID ?? "", spaceID: scope.spaceID, workspaceID: scope.workspaceID)
+        } catch { throw UnifiedDocumentFailure.invalidReference }
+        return (try .init(scope: scope, logicalID: identity.logicalID, nativeObjectID: nativeObjectID), bytes)
     }
 
     private func requireManaged(_ objectID: String) async throws {
