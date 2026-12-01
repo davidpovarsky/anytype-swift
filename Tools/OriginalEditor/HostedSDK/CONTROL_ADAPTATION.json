@@ -51,7 +51,7 @@
     "Tools/OriginalEditor/run_hosted_framework_acceptance.py": {
       "original_path": "Tools/OriginalEditor/run_framework_acceptance.py",
       "original_sha256": "51944452de1d5fa6ca6d6fc9a9f89097ab7c15445763d2b2d7251a198d21b8b4",
-      "adapted_sha256": "fc187e843410f4aa0a5c9aa9f58348c0c1bd6ab7ef023efbcf41637fecfd94fc",
+      "adapted_sha256": "43a45e6e4f5bd6cb6c455aadd20338204553d4f30a2d07a611d57cf2803ce6ad",
       "edits": [
         {
           "before": "from framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation",
@@ -100,6 +100,10 @@
         {
           "before": "    command(['xcrun', 'simctl', 'boot', udid], root, evidence, 'boot-owned-simulator', 60)\n    command(['xcrun', 'simctl', 'bootstatus', udid, '-b'], root, evidence, 'boot-status', 180)\n    from hosted_consumer_install import install_signed_consumer\n",
           "after": "    from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer\n    boot_owned_consumer_simulator(root, evidence, udid, command,\n                                  status_label='boot-status')\n"
+        },
+        {
+          "before": "    installed = command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'app'], root, evidence, 'actual-consumer-app-container', 30).strip()\n    data = Path(command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'data'], root, evidence, 'actual-consumer-data-container', 30).strip())",
+          "after": "    container_kind = 'app'\n    try:\n        installed = command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'app'], root, evidence, 'actual-consumer-app-container', 30).strip()\n        container_kind = 'data'\n        data = Path(command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'data'], root, evidence, 'actual-consumer-data-container', 30).strip())\n    except InterruptedError:\n        raise\n    except Exception:\n        try:\n            from HostedSDK.consumer_container_diagnostics import capture_container_failure\n            capture_container_failure(root, evidence, preflight, udid, bundle_id,\n                                      container_kind, command)\n        except BaseException as diagnostic_error:\n            receipt['consumer_container_diagnostics_error'] = {\n                'type': type(diagnostic_error).__name__, 'message': str(diagnostic_error)}\n        raise"
         }
       ]
     },

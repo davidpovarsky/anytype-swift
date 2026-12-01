@@ -1,0 +1,130 @@
+{
+  "schema": "otzaria.sdk-debug-driver-source-parity/1",
+  "status": "EXACT_FOUR_SOURCE_FILES_IDENTICAL_CAUSE_UNESTABLISHED",
+  "before": "339c05660c4721bc1349ec1389c586e9593e09e9",
+  "after": "5db636b7df2d507ae3fd71ec131279e5654dc84e",
+  "sources": [
+    {
+      "path": "Tools/OriginalEditor/run_hosted_framework_acceptance.py",
+      "before": {
+        "bytes": 50294,
+        "sha256": "fc187e843410f4aa0a5c9aa9f58348c0c1bd6ab7ef023efbcf41637fecfd94fc",
+        "gitBlob": "4ca97c6904c4f5afbe1ba01daaac85e7ceb73e07"
+      },
+      "after": {
+        "bytes": 50294,
+        "sha256": "fc187e843410f4aa0a5c9aa9f58348c0c1bd6ab7ef023efbcf41637fecfd94fc",
+        "gitBlob": "4ca97c6904c4f5afbe1ba01daaac85e7ceb73e07"
+      },
+      "byteIdentical": true
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_sdk_job.py",
+      "before": {
+        "bytes": 26533,
+        "sha256": "4cf027dd5c09aed8411bd61e408b42848751bfed6398e2f1cda7415aa9c7b3bd",
+        "gitBlob": "fbf4f1ea1d1181ff203786e7562dc06922b51c1b"
+      },
+      "after": {
+        "bytes": 26533,
+        "sha256": "4cf027dd5c09aed8411bd61e408b42848751bfed6398e2f1cda7415aa9c7b3bd",
+        "gitBlob": "fbf4f1ea1d1181ff203786e7562dc06922b51c1b"
+      },
+      "byteIdentical": true
+    },
+    {
+      "path": "Tools/OriginalEditor/consumer_failure_capture.py",
+      "before": {
+        "bytes": 17136,
+        "sha256": "25e789e19f15b62bc2fa48d3ea94d8fff4ea2b64d04c3483f47fbec8d4a48568",
+        "gitBlob": "4d9ebefb1034c68db858aed5832aa6cafe59d9f9"
+      },
+      "after": {
+        "bytes": 17136,
+        "sha256": "25e789e19f15b62bc2fa48d3ea94d8fff4ea2b64d04c3483f47fbec8d4a48568",
+        "gitBlob": "4d9ebefb1034c68db858aed5832aa6cafe59d9f9"
+      },
+      "byteIdentical": true
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_consumer_install.py",
+      "before": {
+        "bytes": 7361,
+        "sha256": "1d492296b00819a8e5b839990897479450ad0c0f837d592116acffe7f07ca8dc",
+        "gitBlob": "5684f8e925e38ea61a5931fe9cdd724c544977b0"
+      },
+      "after": {
+        "bytes": 7361,
+        "sha256": "1d492296b00819a8e5b839990897479450ad0c0f837d592116acffe7f07ca8dc",
+        "gitBlob": "5684f8e925e38ea61a5931fe9cdd724c544977b0"
+      },
+      "byteIdentical": true
+    }
+  ],
+  "findings": [
+    {
+      "file": "run_hosted_framework_acceptance.py",
+      "lines": [
+        612,
+        618
+      ],
+      "fact": "Both original get_app_container queries have30s bounds and follow boot and successful return from install_signed_consumer."
+    },
+    {
+      "file": "run_hosted_framework_acceptance.py",
+      "lines": [
+        621,
+        658
+      ],
+      "fact": "The app-container query precedes launch-help, prepare_launch_capture and the per-language launch/observation try/except. Its failure does not enter that later launch-specific failure capture."
+    },
+    {
+      "file": "hosted_consumer_install.py",
+      "lines": [
+        48,
+        87
+      ],
+      "fact": "Install diagnostics cover the install command, not the caller's later container query."
+    },
+    {
+      "file": "run_hosted_framework_acceptance.py",
+      "lines": [
+        52,
+        83
+      ],
+      "fact": "Original command() records timeout/returncode and writes command.json with stdout/stderr hashes in finally; existing child process-group stop applies on failure."
+    },
+    {
+      "file": "run_hosted_framework_acceptance.py",
+      "lines": [
+        696,
+        736
+      ],
+      "fact": "The enclosing driver records FAIL, performs source-after and execution/QUALIFICATION retention, then attempts shutdown/delete only on exact source/run/attempt/name-bound owned simulators."
+    },
+    {
+      "file": "consumer_failure_capture.py",
+      "lines": [
+        103,
+        155
+      ],
+      "fact": "Capture preparation needs the actual installed app path and creates REQUEST.json only after earlier container queries succeed."
+    }
+  ],
+  "limitation": "Exact source sequencing only. Identical code does not establish why actual outcomes differed, whether cleanup completed, or runtime acceptance. Actual run/job/log evidence is owned by release_plan_audit.",
+  "actions": {
+    "MacCalls": 0,
+    "apiCalls": 0,
+    "tests": 0,
+    "sourceEdits": 0,
+    "gitMutations": 0
+  },
+  "priorLocatorOnly": {
+    "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\sdk-cancel-source-audit-6f5-20261130\\SOURCE_AUDIT.json",
+    "sha256": "ed197ff14d91a0922d37fed26f86b6ad51e8a3e8a4cc627ed29ac16236241844",
+    "notSubstitutedFor339Or5dbSource": true
+  },
+  "custodyAttempt": {
+    "firstExternalWrite": "Windows exec returned spawn_failed/WinError206; tool explicitly confirms nothing ran; no producer/source or Mac action"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "current": {
+    "archive_sha256": "211e67930cb5e8f13e8889c25b1b82096768aaaa2cd9168ec4a7951f9a6070a1",
+    "commands": {
+      "actual-consumer-app-container": {
+        "elapsed_seconds": 38.137726,
+        "executed": true,
+        "record": {
+          "command": [
+            "xcrun",
+            "simctl",
+            "get_app_container",
+            "C92F89DB-0438-4800-8DFE-99A994FF9104",
+            "org.otzaria.acceptance.original-editor",
+            "app"
+          ],
+          "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "finished_at": "2026-12-01T05:13:45.100279+00:00",
+          "returncode": -15,
+          "started_at": "2026-12-01T05:13:06.962553+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timed_out": true,
+          "timeout_seconds": 30
+        },
+        "sha256": "fa47c8023972d5816b2fcfcbdcd2d23534c9faa928d2038c2b927398d3e464da"
+      },
+      "actual-consumer-data-container": {
+        "executed": false
+      },
+      "boot-owned-simulator": {
+        "elapsed_seconds": 10.29207,
+        "executed": true,
+        "record": {
+          "command": [
+            "xcrun",
+            "simctl",
+            "boot",
+            "C92F89DB-0438-4800-8DFE-99A994FF9104"
+          ],
+          "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "finished_at": "2026-12-01T05:09:03.285593+00:00",
+          "returncode": 0,
+          "started_at": "2026-12-01T05:08:52.993523+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timed_out": false,
+          "timeout_seconds": 60
+        },
+        "sha256": "79c1ef476810e0d43012af43b9fafc2a09c1adb67ced814d5deb20a104acc090"
+      },
+      "boot-status": {
+        "elapsed_seconds": 131.888765,
+        "executed": true,
+        "record": {
+          "command": [
+            "xcrun",
+            "simctl",
+            "bootstatus",
+            "C92F89DB-0438-4800-8DFE-99A994FF9104",
+            "-b"
+          ],
+          "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "finished_at": "2026-12-01T05:11:15.458583+00:00",
+          "returncode": 0,
+          "started_at": "2026-12-01T05:09:03.569818+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "3c59b2a32158c39ecba83fe09a95c081ca49e2cedfe70b85a1949daa840bb52a",
+          "timed_out": false,
+          "timeout_seconds": 600
+        },
+        "sha256": "0438c4caca6f22c0e19075dd0ff37d46b57c452e34edf95324a94ff087a77570"
+      },
+      "install-external-consumer": {
+        "elapsed_seconds": 99.104862,
+        "executed": true,
+        "record": {
+          "command": [
+            "xcrun",
+            "simctl",
+            "install",
+            "C92F89DB-0438-4800-8DFE-99A994FF9104",
+            "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-work/consumer-derived/Build/Products/Debug-iphonesimulator/OriginalEditorConsumer.app"
+          ],
+          "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "finished_at": "2026-12-01T05:13:03.691790+00:00",
+          "returncode": 0,
+          "started_at": "2026-12-01T05:11:24.586928+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timed_out": false,
+          "timeout_seconds": 600
+        },
+        "sha256": "33ecfecbb94a7b826d546c16b2507017ddc4931d06b84b3d208b18141f235057"
+      }
+    },
+    "debug_status": "FAIL",
+    "index_sha256": "6ca828e352f60de54693bf7a4df284c3ca98e7b0795319e80ddcdb6133ecdac5",
+    "run": "46576404897",
+    "runtime": "NOT_RUN",
+    "source": "5db636b7df2d507ae3fd71ec131279e5654dc84e",
+    "whole_run_accepted": false
+  },
+  "finding": "Original driver/install/capture/job files are byte-identical. Both boot/install commands passed; the current app query timed out before launch capture exists. No preserved service log establishes a cause or remedy.",
+  "prior": {
+    "archive_sha256": "3685b075c12b8d31dbf10386706b4ca97b1a23e7d83fe92292ad930de6d628df",
+    "commands": {
+      "actual-consumer-app-container": {
+        "elapsed_seconds": 3.286965,
+        "executed": true,
+        "record": {
+          "command": [
+            "xcrun",
+            "simctl",
+            "get_app_container",
+            "190339EE-A7A9-4343-A4F8-39887FF39AA7",
+            "org.otzaria.acceptance.original-editor",
+            "app"
+          ],
+          "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "finished_at": "2026-12-01T02:32:20.558918+00:00",
+          "returncode": 0,
+          "started_at": "2026-12-01T02:32:17.271953+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a6c8519512671e41ae89c17c9cfb7963a3fef1afea6b6caed5fc09899dd5c710",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        "sha256": "aae42c3f438a723c3beb7b92fa0d2e53562d29b9898ca91359ee974cd99380f5"
+      },
+      "actual-consumer-data-container": {
+        "elapsed_seconds": 0.878896,
+        "executed": true,
+        "record": {
+          "command": [
+            "xcrun",
+            "simctl",
+            "get_app_container",
+            "190339EE-A7A9-4343-A4F8-39887FF39AA7",
+            "org.otzaria.acceptance.original-editor",
+            "data"
+          ],
+          "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "finished_at": "2026-12-01T02:32:21.440440+00:00",
+          "returncode": 0,
+          "started_at": "2026-12-01T02:32:20.561544+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a7cc62ee9d849cf6a59f84c9f92c7fd1dd47b200c97f2c8895d696c03eacfcd2",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        "sha256": "be0f111d50b922036e57e1006f0a9f85962b1f61217b007e1710df43e05f9587"
+      },
+      "boot-owned-simulator": {
+        "elapsed_seconds": 8.319604,
+        "executed": true,
+        "record": {
+          "command": [
+            "xcrun",
+            "simctl",
+            "boot",
+            "190339EE-A7A9-4343-A4F8-39887FF39AA7"
+          ],
+          "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "finished_at": "2026-12-01T02:25:17.633651+00:00",
+          "returncode": 0,
+          "started_at": "2026-12-01T02:25:09.314047+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timed_out": false,
+          "timeout_seconds": 60
+        },
+        "sha256": "08b26c780fa49d074d308e5c03d3d71f46306b54b77f3fc9a572239d2bbf632d"
+      },
+      "boot-status": {
+        "elapsed_seconds": 86.983241,
+        "executed": true,
+        "record": {
+          "command": [
+            "xcrun",
+            "simctl",
+            "bootstatus",
+            "190339EE-A7A9-4343-A4F8-39887FF39AA7",
+            "-b"
+          ],
+          "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "finished_at": "2026-12-01T02:26:44.864350+00:00",
+          "returncode": 0,
+          "started_at": "2026-12-01T02:25:17.881109+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "775690116b2b7201eec19efdf48b2d90dec50eea5f76314937cb5779b0671c6b",
+          "timed_out": false,
+          "timeout_seconds": 600
+        },
+        "sha256": "d6a33364aba4754ffb463c710aa4981516c24e4e8a26e5a34f7dafaa350adc33"
+      },
+      "install-external-consumer": {
+        "elapsed_seconds": 289.161887,
+        "executed": true,
+        "record": {
+          "command": [
+            "xcrun",
+            "simctl",
+            "install",
+            "190339EE-A7A9-4343-A4F8-39887FF39AA7",
+            "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-work/consumer-derived/Build/Products/Debug-iphonesimulator/OriginalEditorConsumer.app"
+          ],
+          "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "finished_at": "2026-12-01T02:32:15.966756+00:00",
+          "returncode": 0,
+          "started_at": "2026-12-01T02:27:26.804869+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timed_out": false,
+          "timeout_seconds": 600
+        },
+        "sha256": "220774180cef6cb922b28bf95582892ee7fb356f0d52928296fdb10f6342c3c1"
+      }
+    },
+    "debug_status": "PASS_ORIGINAL_DEBUG_SDK",
+    "index_sha256": "08ff550344313037b07e6814e58a9c29e03b7865fafd625fd298de26788207ed",
+    "run": "46556981965",
+    "source": "339c05660c4721bc1349ec1389c586e9593e09e9",
+    "whole_run_accepted": false
+  },
+  "proposal": "Add two bounded read-only queries for the exact failed container-command time window; keep the original timeout, primary exception, source/ownership/resource/language/oracle gates and cleanup.",
+  "runtime_remedy_claimed": false,
+  "same_toolchain": {
+    "architecture": "arm64",
+    "build": "27A266a",
+    "device_type": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB",
+    "runtime": "iOS 27.0",
+    "runtime_build": "24A434",
+    "xcode": "27.0"
+  },
+  "schema": 1,
+  "status": "AUTHENTIC_COMMAND_COMPARISON_CAUSE_UNESTABLISHED"
+}

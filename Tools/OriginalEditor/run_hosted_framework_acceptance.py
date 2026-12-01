@@ -614,8 +614,22 @@ def execute(args, receipt):
     boot_owned_consumer_simulator(root, evidence, udid, command,
                                   status_label='boot-status')
     install_signed_consumer(root, evidence, app, udid, command)
-    installed = command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'app'], root, evidence, 'actual-consumer-app-container', 30).strip()
-    data = Path(command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'data'], root, evidence, 'actual-consumer-data-container', 30).strip())
+    container_kind = 'app'
+    try:
+        installed = command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'app'], root, evidence, 'actual-consumer-app-container', 30).strip()
+        container_kind = 'data'
+        data = Path(command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'data'], root, evidence, 'actual-consumer-data-container', 30).strip())
+    except InterruptedError:
+        raise
+    except Exception:
+        try:
+            from HostedSDK.consumer_container_diagnostics import capture_container_failure
+            capture_container_failure(root, evidence, preflight, udid, bundle_id,
+                                      container_kind, command)
+        except BaseException as diagnostic_error:
+            receipt['consumer_container_diagnostics_error'] = {
+                'type': type(diagnostic_error).__name__, 'message': str(diagnostic_error)}
+        raise
     require(Path(installed).is_dir() and data.is_dir() and udid in Path(installed).parts and udid in data.parts,
             'Actual consumer containers are not in the owned simulator')
     launch_stdout = command(['xcrun', 'simctl', 'help', 'launch'], root, evidence, 'actual-simctl-launch-help', 15)
