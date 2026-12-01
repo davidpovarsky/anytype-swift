@@ -45,15 +45,28 @@ final class BlockImageContentView: UIView, BlockContentView {
     }
     
     private func handleFile(configuration: BlockImageConfiguration) {
+        if let prepared = configuration.preparedImage {
+            currentFile = nil
+            switch prepared {
+            case .unavailable: imageView.wrapper.setImage(nil)
+            case .image(let image): imageView.wrapper.setImage(image)
+            }
+            return
+        }
+        guard let fileData = configuration.fileData else {
+            currentFile = nil
+            imageView.wrapper.setImage(nil)
+            return
+        }
         anytypeAssert(
-            configuration.fileData.state == .done,
-            "Wrong state \(configuration.fileData.state) for block image"
+            fileData.state == .done,
+            "Wrong state \(fileData.state) for block image"
         )
         setupImage(with: configuration)
     }
     
     func setupImage(with configuration: BlockImageConfiguration) {
-        let file = configuration.fileData
+        guard let file = configuration.fileData else { return }
         let oldFile = currentFile
 
         guard !file.metadata.targetObjectId.isEmpty else { return }
