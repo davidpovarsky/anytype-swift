@@ -59,7 +59,7 @@ def load_manifest():
     valid_manifest(manifest, 5158)
     return manifest
 
-def verify_source(root, manifest, extras=None):
+def verify_source(root, manifest, extras=None, expected_sha=MANIFEST_SHA):
     extras = extras or {}
     expected = {**manifest["files"], **extras}
     actual = set()
@@ -68,7 +68,7 @@ def verify_source(root, manifest, extras=None):
         if path.is_file():
             actual.add(str(path.relative_to(root)))
     require(actual == set(expected) | {"source-manifest.json"}, "source_inventory_changed")
-    require(digest(root / "source-manifest.json") == MANIFEST_SHA, "source_manifest_changed")
+    require(digest(root / "source-manifest.json") == expected_sha, "source_manifest_changed")
     for name, row in expected.items():
         path = regular(root, name)
         require(path.stat().st_size == row["bytes"] and digest(path) == row["sha256"],

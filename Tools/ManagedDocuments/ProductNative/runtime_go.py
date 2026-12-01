@@ -9,7 +9,7 @@ import sys
 import uuid
 
 sys.dont_write_bytecode = True
-import materialize_source as source_packet
+import materialize_assets as source_packet
 import module_graph
 
 NATIVE_LIBRARIES = {

@@ -23,7 +23,7 @@ import time
 import zipfile
 
 sys.dont_write_bytecode = True
-import materialize_source as source_packet
+import materialize_assets as source_packet
 import module_graph
 from runtime_go import NATIVE_LIBRARIES
 
@@ -33,7 +33,7 @@ DEPENDENCY_ARCHIVE_SHA = "a20d84bcffa31bab35909ad0555142ec5b1f54f07c1482fb023675
 ADMISSION_MARGIN = 2 * 1024**3
 EMERGENCY_FREE = 2 * 1024**3
 ESTIMATED_PHASE_ADDITIONAL = 5 * 1024**3 // 2
-SOURCE_COMMIT = "8c5a92182101e265f0eac37c8737a4f0d92d3538"
+SOURCE_COMMIT = "fe2c7b8f8260df70af170dd1842938dda761e444"
 
 def require(ok, reason):
     source_packet.require(ok, reason)
@@ -295,7 +295,7 @@ def main():
         receipt["xcodeVersion"] = run(["xcodebuild", "-version"], "xcode-version", timeout=30).read_text().strip()
         require(receipt["xcodeVersion"].startswith("Xcode 27."), "xcode_27_required")
         tools, workspace = root / "tools", root / "workspace"
-        tool_files = ("materialize_source.py", "module_graph.py", "source-manifest.json",
+        tool_files = ("materialize_source.py", "materialize_assets.py", "assets-profile.json", "module_graph.py", "source-manifest.json",
                       "qualified-mvs.json", "qualified-workspace.sum")
         if prepared.exists():
             prior = json.loads(prepared.read_bytes())
