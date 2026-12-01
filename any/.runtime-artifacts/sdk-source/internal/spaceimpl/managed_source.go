@@ -114,7 +114,19 @@ func sourceInspected(snapshot object.ManagedSourceSnapshot) (space.ManagedSource
 	// This is identity/read evidence, not an operation acknowledgement.
 	return result, nil
 }
+
+// The original cache may evict a resident handle during cold catch-up or
+// schema refresh. Reacquire once for this read-only proof, just as the native
+// read materializer does; every attempt rechecks the actual owner and ACL.
 func (o *objectService) InspectManagedSource(ctx context.Context, objectID string) (space.ManagedSourceResult, error) {
+	result, err := o.inspectManagedSourceOnce(ctx, objectID)
+	if errors.Is(err, object.ErrClosed) {
+		return o.inspectManagedSourceOnce(ctx, objectID)
+	}
+	return result, err
+}
+
+func (o *objectService) inspectManagedSourceOnce(ctx context.Context, objectID string) (space.ManagedSourceResult, error) {
 	if objectID == "" {
 		return space.ManagedSourceResult{}, managedsource.ErrInvalid
 	}
