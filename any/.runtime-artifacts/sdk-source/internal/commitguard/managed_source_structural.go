@@ -74,6 +74,7 @@ type managedSourceStructuralPrepared struct {
 	bootstrap, projection       *treechangeproto.RawTreeChangeWithId
 	frontier                    []string
 	bootstrapACL, projectionACL string
+	nativeCount, rawBytes       int
 }
 
 func ownedManagedSourceRaw(raw *treechangeproto.RawTreeChangeWithId) *treechangeproto.RawTreeChangeWithId {
@@ -201,6 +202,7 @@ func checkManagedSourceStructuralWitness(ctx context.Context, tree objecttree.Ob
 		result.bootstrapACL == "" || result.projectionACL == "" {
 		return nil, ErrNativeCommitGuard
 	}
+	result.nativeCount, result.rawBytes = nativeCount, total
 	storedHeads, err = storage.Heads(ctx)
 	if err != nil || !sameHeads(frontier, storedHeads) || !sameHeads(frontier, tree.Heads()) {
 		return nil, errors.Join(ErrNativeCommitGuard, err)
@@ -256,6 +258,9 @@ func ManagedSourceStructuralPreparedContext(ctx context.Context, tree objecttree
 	if err != nil || !sameHeads(change.PreviousIds, source.frontier) {
 		return nil, nil, errors.Join(ErrNativeCommitGuard, err)
 	}
+	if err = source.checkAppendCapacity(len(raw.RawChange)); err != nil {
+		return nil, nil, err
+	}
 	appendCtx, guard, err := Context(ctx, tree, author)
 	if err != nil {
 		return nil, nil, err
@@ -279,12 +284,15 @@ func ManagedSourceStructuralPreparedContext(ctx context.Context, tree objecttree
 // tree mutex remains held; recheck immutable stored pair bytes and the exact
 // native frontier immediately before entering the original AddAll ACL fence.
 func (s *nativeCommitStorage) recheckManagedSourceStructural(ctx context.Context, author crypto.PubKey,
-	change *objecttree.Change, proof *managedSourceStructuralPrepared) error {
+	change *objecttree.Change, proof *managedSourceStructuralPrepared, candidateRawBytes int) error {
 	if proof == nil || change == nil || author == nil || !s.managedSourceScope.matches(proof.identity) ||
 		author.Account() != proof.identity.Scope.AccountID || !sameHeads(change.PreviousIds, proof.frontier) {
 		return ErrNativeCommitGuard
 	}
 	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if err := proof.checkAppendCapacity(candidateRawBytes); err != nil {
 		return err
 	}
 	identity, err := managedsource.VerifyRoot(s.header)
@@ -300,6 +308,19 @@ func (s *nativeCommitStorage) recheckManagedSourceStructural(ctx context.Context
 		if err != nil || stored.Id != raw.Id || !bytes.Equal(stored.RawChange, raw.RawChange) {
 			return errors.Join(ErrNativeCommitGuard, err)
 		}
+	}
+	return nil
+}
+
+// Read/status verification can inspect a graph exactly at its bound. A NEW
+// signed append must leave the next complete native proof within that same
+// bound; the original structural group node limit is larger than source-v1's.
+func (proof *managedSourceStructuralPrepared) checkAppendCapacity(candidateRawBytes int) error {
+	if proof == nil || proof.nativeCount < 3 || proof.nativeCount >= managedSourceStructuralMaximumNodes ||
+		proof.rawBytes <= 0 || proof.rawBytes > managedSourceStructuralMaximumTotalBytes ||
+		candidateRawBytes <= 0 || candidateRawBytes > managedSourceStructuralMaximumRawBytes ||
+		candidateRawBytes > managedSourceStructuralMaximumTotalBytes-proof.rawBytes {
+		return errors.Join(ErrNativeCommitGuard, managedsource.ErrHistoryCapacity)
 	}
 	return nil
 }

@@ -397,7 +397,7 @@ func (o *Object) PrepareStructuralActivationRecord(ctx context.Context, journal 
 			return o.structuralActivationFinalReceiptLocked(ctx, tree, journal, entry, "obsolete", false)
 		}
 		if _, _, err = o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(),
-			&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}); err != nil {
+			&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}, request.HistoryLimits); err != nil {
 			return nil, err
 		}
 		return o.structuralActivationFinalReceiptLocked(ctx, tree, journal, entry, "prepared", false)
@@ -421,6 +421,7 @@ func (o *Object) PrepareStructuralActivationRecord(ctx context.Context, journal 
 		len(raw.RawChange) > migrationintent.StructuralActivationRawBytes {
 		return nil, ErrStructuralHistoryBound
 	}
+	if err = o.structuralManagedControlFutureFits(ctx, tree, raw, request.HistoryLimits); err != nil { return nil, err }
 	entry = &migrationintent.PreparedStructuralActivation{
 		Contract: migrationintent.StructuralActivationJournalContract, Binding: request.Binding,
 		SeedSHA256: seed.StableSeedSHA256, NativeParents: append([]string(nil), seed.NativeFrontier...),
@@ -440,7 +441,7 @@ func (o *Object) PrepareStructuralActivationRecord(ctx context.Context, journal 
 	if err = o.structuralActivationVerifyEnvelopeLocked(ctx, entry); err != nil { return nil, err }
 	if !structuralHistorySameSet(entry.NativeParents, tree.Heads()) { return nil, ErrStructuralActivationSeedChanged }
 	if _, _, err = o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(),
-		&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}); err != nil { return nil, err }
+		&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}, request.HistoryLimits); err != nil { return nil, err }
 	return o.structuralActivationFinalReceiptLocked(ctx, tree, journal, entry, "prepared", false)
 }
 
@@ -478,7 +479,7 @@ func (o *Object) CommitStructuralActivationRecord(ctx context.Context, journal *
 	if err = journal.EnsureDurable(ctx); err != nil { return nil, err }
 	if err = o.structuralActivationOwnerLocked(ctx, tree, journal, request.Binding); err != nil { return nil, err }
 	raw := &treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: bytes.Clone(entry.Raw)}
-	appendCtx, _, err := o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(), raw)
+	appendCtx, _, err := o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(), raw, request.HistoryLimits)
 	if err != nil { return nil, err }
 	_, err = tree.AddRawChanges(appendCtx, objecttree.RawChangesPayload{
 		NewHeads: []string{raw.Id}, RawChanges: []*treechangeproto.RawTreeChangeWithId{raw},
@@ -519,7 +520,7 @@ func (o *Object) StructuralActivationRecordStatus(ctx context.Context, journal *
 		return o.structuralActivationFinalReceiptLocked(ctx, tree, journal, entry, "obsolete", false)
 	}
 	if _, _, err = o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(),
-		&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}); err != nil {
+		&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}, request.HistoryLimits); err != nil {
 		return nil, err
 	}
 	// Status does not assert durability, recapture the seed, or append.

@@ -162,7 +162,7 @@ func (o *Object) PrepareStructuralEditorEpoch(ctx context.Context,journal *migra
 			return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"obsolete",false)
 		}
 		if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
-			&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
+			&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request.HistoryLimits);err!=nil { return nil,err }
 		return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"prepared",false)
 	}
 	if !errors.Is(err,migrationintent.ErrNotFound) { return nil,err }
@@ -180,6 +180,7 @@ func (o *Object) PrepareStructuralEditorEpoch(ctx context.Context,journal *migra
 	if raw==nil || raw.Id=="" || len(raw.RawChange)==0 || len(raw.RawChange)>migrationintent.StructuralActivationRawBytes {
 		return nil,ErrStructuralHistoryBound
 	}
+	if err=o.structuralManagedControlFutureFits(ctx,tree,raw,request.HistoryLimits);err!=nil { return nil,err }
 	entry=&migrationintent.PreparedStructuralActivation{
 		Contract:migrationintent.StructuralActivationJournalContract,Binding:request.Binding,
 		SeedSHA256:manifest.SeedSHA256,NativeParents:append([]string(nil),manifest.NativeParents...),
@@ -196,7 +197,7 @@ func (o *Object) PrepareStructuralEditorEpoch(ctx context.Context,journal *migra
 	if err!=nil { return nil,err }
 	if !structuralHistorySameSet(entry.NativeParents,tree.Heads()) { return nil,ErrStructuralActivationSeedChanged }
 	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
-		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
+		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request.HistoryLimits);err!=nil { return nil,err }
 	return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"prepared",false)
 }
 
@@ -229,7 +230,7 @@ func (o *Object) CommitStructuralEditorEpoch(ctx context.Context,journal *migrat
 	if err=journal.EnsureDurable(ctx);err!=nil { return nil,err }
 	if err=o.structuralActivationOwnerLocked(ctx,tree,journal,request.Binding);err!=nil { return nil,err }
 	raw:=&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:bytes.Clone(entry.Raw)}
-	appendCtx,_,err:=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),raw)
+	appendCtx,_,err:=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),raw, request.HistoryLimits)
 	if err!=nil { return nil,err }
 	_,err=tree.AddRawChanges(appendCtx,objecttree.RawChangesPayload{
 		NewHeads:[]string{raw.Id},RawChanges:[]*treechangeproto.RawTreeChangeWithId{raw},
@@ -270,6 +271,6 @@ func (o *Object) StructuralEditorEpochStatus(ctx context.Context,journal *migrat
 		return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"obsolete",false)
 	}
 	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
-		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
+		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request.HistoryLimits);err!=nil { return nil,err }
 	return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"prepared",false)
 }

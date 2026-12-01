@@ -214,7 +214,7 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 			return ErrNativeCommitGuard
 		}
 		if guard.managedStructural.source != nil {
-			if err = s.recheckManagedSourceStructural(ctx, guard.author, change, guard.managedStructural.source); err != nil {
+			if err = s.recheckManagedSourceStructural(ctx, guard.author, change, guard.managedStructural.source, len(actual.RawChange)); err != nil {
 				return err
 			}
 		}

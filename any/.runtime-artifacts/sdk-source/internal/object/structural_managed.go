@@ -87,7 +87,7 @@ func (o *Object) structuralCheckPreparedPayload(ctx context.Context, tree object
 // entry to the intended payload. This private wrapper then repeats typed
 // grammar admission before constructing the exact one-use storage guard.
 func (o *Object) structuralPreparedContext(ctx context.Context, tree objecttree.ObjectTree,
-	author crypto.PubKey, raw *treechangeproto.RawTreeChangeWithId) (context.Context, *commitguard.Guard, error) {
+	author crypto.PubKey, raw *treechangeproto.RawTreeChangeWithId, historyLimits StructuralHistoryLimits) (context.Context, *commitguard.Guard, error) {
 	encrypted, err := o.structuralNativeEncrypted(ctx, tree)
 	if err != nil {
 		return nil, nil, err
@@ -100,6 +100,9 @@ func (o *Object) structuralPreparedContext(ctx context.Context, tree objecttree.
 		return nil, nil, err
 	}
 	if _, err = InspectManagedStructuralPayload(o.spaceId, tree.Id(), change); err != nil {
+		return nil, nil, err
+	}
+	if err = o.structuralManagedControlFutureFits(ctx, tree, raw, historyLimits); err != nil {
 		return nil, nil, err
 	}
 	if tree.ChangeInfo().ChangeType == commitguard.ManagedSourceDocumentChangeType {

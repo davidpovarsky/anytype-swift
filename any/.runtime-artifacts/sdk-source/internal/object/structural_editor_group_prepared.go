@@ -3,7 +3,6 @@ package object
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 
@@ -257,48 +256,11 @@ func structuralEditorGroupFutureHistoryFits(epoch *structuralVerifiedEditorEpoch
 	if !limits.valid() || epoch==nil || epoch.prefix==nil || epoch.seed==nil || epoch.seed.cells==nil ||
 		entry==nil || native==nil { return ErrStructuralHistoryBound }
 	history:=epoch.prefix.history
-	if len(history.Records)==0 || len(history.Records)>=limits.Nodes { return ErrStructuralHistoryBound }
-	total:=0
-	charge:=func(raw,plain []byte,node structural.NativeCausalNode,root bool) error {
-		if len(raw)==0 || len(raw)>limits.RawChangeBytes ||
-			len(node.Parents)>limits.Parents { return ErrStructuralHistoryBound }
-		used:=len(raw)
-		if !root {
-			codecBytes,err:=structuralHistoryPayloadCharge(plain,limits.RawChangeBytes)
-			if err!=nil { return err }
-			used+=len(plain)+codecBytes+len(node.ChangeID)+len(node.ACLHeadID)+len(node.DataType)+512
-			for _,parent:=range node.Parents { used+=len(parent)+32 }
-		}
-		if used>limits.TotalBytes-total { return ErrStructuralHistoryBound }
-		total+=used
-		return nil
-	}
-	for _,record:=range history.Records {
-		if record.Node.ChangeID==entry.ChangeID { return ErrStructuralEditorGroupRecord }
-		if err:=charge(record.Raw,record.Decrypted,record.Node,record.Root);err!=nil { return err }
-	}
-	if err:=charge(entry.Raw,entry.Payload,native.node,false);err!=nil { return err }
-	// Capture also charges its canonical causal digest. Both the seed-prefix
-	// and epoch capture run after append, with different covered ID vectors.
-	// The candidate follows every current head, hence is last in causal order.
-	nodes:=make([]structural.NativeCausalNode,0,len(history.Records)+1)
-	for _,record:=range history.Records {
-		node:=record.Node;node.Editor=nil;nodes=append(nodes,node)
-	}
-	node:=native.node;node.Editor=nil;nodes=append(nodes,node)
-	for _,covered:=range []struct{activation string;ancestors []string}{
-		{history.Activation,history.Ancestors},
-		{epoch.epochCID,epoch.seed.cells.checkpoint.Ancestors},
-	} {
-		input:=struct {
-			Scope structural.Scope; Activation string; Ancestors,Frontier []string
-			Nodes []structural.NativeCausalNode
-		}{history.Scope,covered.activation,covered.ancestors,[]string{entry.ChangeID},nodes}
-		body,err:=json.Marshal(input)
-		if err!=nil { return err }
-		if len(body)>limits.TotalBytes-total { return ErrStructuralHistoryBound }
-	}
-	return nil
+	return structuralPreparedHistoryFits(history,entry.Raw,entry.Payload,native.node,limits,
+		[]structuralHistoryCoverage{
+			{history.Activation,history.Ancestors},
+			{epoch.epochCID,epoch.seed.cells.checkpoint.Ancestors},
+		})
 }
 
 type structuralEditorGroupCurrent struct {
@@ -421,7 +383,7 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 		if err!=nil { return nil,err }
 		if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
 		if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
-			&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
+			&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request.HistoryLimits);err!=nil { return nil,err }
 		if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 			return nil,err
 		}
@@ -471,7 +433,7 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 	if err!=nil { return nil,err }
 	if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
 	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
-		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
+		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request.HistoryLimits);err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 		return nil,err
 	}
@@ -514,7 +476,7 @@ func (o *Object) CommitStructuralEditorGroup(ctx context.Context,journal *migrat
 		return nil,err
 	}
 	raw:=&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:bytes.Clone(entry.Raw)}
-	appendCtx,_,err:=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),raw)
+	appendCtx,_,err:=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),raw, request.HistoryLimits)
 	if err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 		return nil,err
@@ -575,7 +537,7 @@ func (o *Object) StructuralEditorGroupStatus(ctx context.Context,journal *migrat
 	if err!=nil { return nil,err }
 	if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
 	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
-		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
+		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request.HistoryLimits);err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 		return nil,err
 	}
