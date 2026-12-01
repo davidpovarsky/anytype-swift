@@ -1,0 +1,10 @@
+Tools/OriginalEditor\consumer_failure_capture.py:136:    destination = evidence / 'consumer-failure-capture' / ('consumer-' + language)
+Tools/OriginalEditor\consumer_failure_capture.py:193:            and destination == evidence / 'consumer-failure-capture' / ('consumer-' + request['language'])
+Tools/OriginalEditor\HostedRelease\release_consumer_failure_capture.py:136:    destination = evidence / 'consumer-failure-capture' / ('consumer-' + language)
+Tools/OriginalEditor\HostedRelease\release_consumer_failure_capture.py:193:            and destination == evidence / 'consumer-failure-capture' / ('consumer-' + request['language'])
+Tools/OriginalEditor\DeviceRelease\run_release.py:132:        streams = [evidence / ('consumer-' + language + '-application.' + stream + '.log') for stream in ['stdout', 'stderr']]
+Tools/OriginalEditor\HostedSDK\test_release_failure_capture.py:101:                self.assertFalse((self.evidence / 'consumer-failure-capture').exists())
+Tools/OriginalEditor\HostedSDK\test_release_failure_capture.py:111:                self.assertFalse((self.evidence / 'consumer-failure-capture').exists())
+Tools/OriginalEditor\HostedSDK\test_release_failure_capture.py:178:        observed = json.loads((self.evidence / 'consumer-failure-capture/consumer-en/OBSERVATION.json').read_text())
+Tools/OriginalEditor\HostedSDK\test_release_failure_capture.py:199:        observed = json.loads((self.evidence / 'consumer-failure-capture/consumer-en/OBSERVATION.json').read_text())
+Tools/OriginalEditor\run_signed_consumer_continuation.py:361:                code, _, _ = capture.run('original-consumer-failure-capture',

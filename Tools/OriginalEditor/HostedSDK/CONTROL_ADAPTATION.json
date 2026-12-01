@@ -168,7 +168,7 @@
       ]
     },
     "Tools/OriginalEditor/HostedRelease/run_release.py": {
-      "adapted_sha256": "6f51168b5ba06b4f5ddcbabe4b22fbc0689ab2c1a5b785a827e02d2ab58eabd6",
+      "adapted_sha256": "085a897eddbd11097951f005590512163ffd040635713ba966d76cf0dec72d61",
       "edits": [
         {
           "after": "    from hosted_framework_profile import TARGET",
@@ -281,6 +281,22 @@
         {
           "after": "    from HostedSDK.package_resolution_transport import resolve_packages\n    resolve_packages(['xcodebuild', '-resolvePackageDependencies', '-project', str(project), '-scheme', 'AnytypeOriginalEditor',\n             '-configuration', CONFIGURATION, '-destination', destination, '-derivedDataPath', str(derived),\n             '-onlyUsePackageVersionsFromResolvedFile'], root, evidence, command,\n             lambda: source_observation(root) == before)",
           "before": "    command(['xcodebuild', '-resolvePackageDependencies', '-project', str(project), '-scheme', 'AnytypeOriginalEditor',\n             '-configuration', CONFIGURATION, '-destination', destination, '-derivedDataPath', str(derived),\n             '-onlyUsePackageVersionsFromResolvedFile'], root, evidence, 'exact-package-resolution', 900)"
+        },
+        {
+          "before": "    from consumer_failure_capture import combine_launch_help\n",
+          "after": "    from release_consumer_failure_capture import combine_launch_help, prepare_launch_capture\n"
+        },
+        {
+          "before": "    combine_launch_help(help_stdout, (evidence / 'actual-simctl-launch-help.stderr.log').read_text(errors='replace'))\n",
+          "after": "    launch_help = combine_launch_help(help_stdout, (evidence / 'actual-simctl-launch-help.stderr.log').read_text(errors='replace'))\n"
+        },
+        {
+          "before": "        streams = [evidence / ('consumer-' + language + '-application.' + stream + '.log') for stream in ['stdout', 'stderr']]\n        for path in streams:\n            with path.open('xb'):\n                pass\n            path.chmod(0o600)\n        command(['xcrun', 'simctl', 'launch', '--stdout=' + str(streams[0]), '--stderr=' + str(streams[1]),\n                 '--terminate-running-process', udid, bundle_id,\n                 '--original-editor-nonce', nonce, '-AppleLanguages', '(' + language + ')',\n                 '-AppleLocale', 'he_IL' if language == 'he' else 'en_US'],\n                root, evidence, 'consumer-' + language + '-launch', 30)\n        limit = time.monotonic() + 20\n        while not output.exists() and time.monotonic() < limit:\n            time.sleep(0.1)\n        require(output.is_file() and not output.is_symlink() and 0 < output.stat().st_size <= 65_536,\n                'No bounded actual Release resource observation: ' + language)\n        raw = output.read_bytes()\n        (evidence / ('consumer-' + language + '-observation.json')).write_bytes(raw)\n        value = verify_observation(json.loads(raw), nonce, language, installed, oracle)\n        require(not derived.exists(), 'Producer absolute resource fallback was recreated')\n        receipt['verified_runtime_observations'].append(value)\n        write(evidence / 'execution.json', receipt)\n",
+          "after": "        original_launch = ['xcrun', 'simctl', 'launch', '--terminate-running-process', udid, bundle_id,\n                           '--original-editor-nonce', nonce, '-AppleLanguages', '(' + language + ')',\n                           '-AppleLocale', 'he_IL' if language == 'he' else 'en_US']\n        launch, capture_request = prepare_launch_capture(\n            evidence, preflight_value, installed, original_launch, language, launch_help)\n        try:\n            command(launch, root, evidence, 'consumer-' + language + '-launch', 30)\n            limit = time.monotonic() + 20\n            while not output.exists() and time.monotonic() < limit:\n                time.sleep(0.1)\n            require(output.is_file() and not output.is_symlink() and 0 < output.stat().st_size <= 65_536,\n                    'No bounded actual Release resource observation: ' + language)\n            raw = output.read_bytes()\n            (evidence / ('consumer-' + language + '-observation.json')).write_bytes(raw)\n            value = verify_observation(json.loads(raw), nonce, language, installed, oracle)\n            require(not derived.exists(), 'Producer absolute resource fallback was recreated')\n            receipt['verified_runtime_observations'].append(value)\n            write(evidence / 'execution.json', receipt)\n        except BaseException:\n            # Capture is evidence only inside the unchanged outer 9600-second\n            # controller bound. Never replace or accept the original failure.\n            try:\n                command([sys.executable, str(root / 'Tools/OriginalEditor/HostedRelease/release_consumer_failure_capture.py'),\n                         '--capture-failure', str(capture_request)],\n                        root, evidence, 'consumer-' + language + '-failure-capture', 30)\n            except BaseException as capture_error:\n                try:\n                    receipt.setdefault('consumer_failure_capture_errors', []).append(\n                        {'language': language, 'error_type': type(capture_error).__name__,\n                         'error': str(capture_error), 'runtime_authority': False})\n                except BaseException:\n                    pass\n            raise\n"
+        },
+        {
+          "before": "            raise\n        command(['xcrun', 'simctl', 'terminate', udid, bundle_id], root, evidence, 'consumer-' + language + '-terminate', 30)",
+          "after": "            try:\n                from release_launch_services import capture_launch_service_events\n                capture_launch_service_events(root, evidence, preflight_value, language, launch, command)\n            except BaseException as service_error:\n                try:\n                    receipt.setdefault('consumer_launch_service_capture_errors', []).append(\n                        {'language': language, 'error_type': type(service_error).__name__,\n                         'error': str(service_error), 'runtime_authority': False})\n                except BaseException:\n                    pass\n            raise\n        command(['xcrun', 'simctl', 'terminate', udid, bundle_id], root, evidence, 'consumer-' + language + '-terminate', 30)"
         }
       ],
       "original_path": "Tools/OriginalEditor/DeviceRelease/run_release.py",
@@ -564,6 +580,17 @@
         {
           "before": "    framework = verify_framework_install_name(app / 'Frameworks' / (TARGET + '.framework') / TARGET)",
           "after": "    framework = verify_framework_install_name(app / 'Frameworks' / (TARGET + '.framework') / TARGET,\n                                              platform_name=platform_name)"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/HostedRelease/release_consumer_failure_capture.py": {
+      "original_path": "Tools/OriginalEditor/consumer_failure_capture.py",
+      "original_sha256": "25e789e19f15b62bc2fa48d3ea94d8fff4ea2b64d04c3483f47fbec8d4a48568",
+      "adapted_sha256": "6f23b1f0771e5486289b8455a9783d522f7d428ea906277f4693a6d2405a7d01",
+      "edits": [
+        {
+          "before": "'Pinkha-UI27-' + preflight['run_id'] + '-ipad'",
+          "after": "'OriginalEditor-Release-' + preflight['run_id'] + '-ipad'"
         }
       ]
     }

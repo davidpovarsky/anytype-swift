@@ -1,0 +1,53 @@
+{
+  "actualFailedRun": 46556981965,
+  "actualFailedSource": "339c05660c4721bc1349ec1389c586e9593e09e9",
+  "actualLaunchWindowMaximumSeconds": 120,
+  "diagnosticFailureSubordinate": true,
+  "nativeSDKAcceptance": false,
+  "newLaunchesOrResets": false,
+  "originalHelperAndDeviceControlUnchanged": true,
+  "originalLaunchSeconds": 30,
+  "originalObservationWaitSeconds": 20,
+  "originalOuterControllerSeconds": 9600,
+  "originalQualifiersAndWorkloadUnchanged": true,
+  "originalSupportedSeam": {
+    "path": "Tools/OriginalEditor/hosted_consumer_install.py",
+    "sha256": "1d492296b00819a8e5b839990897479450ad0c0f837d592116acffe7f07ca8dc"
+  },
+  "ownedCommandRunner": "Unchanged HostedRelease/release_process.py command; raw stdout/stderr/terminal process-group receipts remain in original evidence retention.",
+  "primaryFailurePreserved": true,
+  "primaryTimestampSyntax": "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer",
+  "prior8Controls": "Historical file/caller scope only; new helper is not credited by those results.",
+  "priorCandidate": "9cfd26e98db076695d21f8101ab6da80ecfa8a08",
+  "purpose": "Capture launch-service events when the original simctl launch fails without application or crash output; no asserted cause repair.",
+  "queryCountMaximum": 2,
+  "queryTimeoutSeconds": 30,
+  "scopes": [
+    "Host CoreSimulator messages containing exactly the producer-owned UDID",
+    "Inside only that UDID: launch-service messages containing the original bundle or executable"
+  ],
+  "sourceFiles": {
+    "Tools/OriginalEditor/HostedRelease/release_launch_services.py": {
+      "bytes": 5643,
+      "sha256": "2f17b4d61996a195e706f5f3f85381fef40ddcd7052c56e0decb22ea4fc4ce8a"
+    },
+    "Tools/OriginalEditor/HostedRelease/run_release.py": {
+      "bytes": 37011,
+      "sha256": "085a897eddbd11097951f005590512163ffd040635713ba966d76cf0dec72d61"
+    },
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json": {
+      "bytes": 111294,
+      "sha256": "bded19f9069e7a1a395bf149fc74a1e4951aef51ce23145df9741e2b8144aa5a"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_release_failure_capture.py": {
+      "bytes": 12336,
+      "sha256": "6c485e698645e39a0e89f012c8737ee5340c5c5344e706afe30235de8cf86355"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_release_launch_services.py": {
+      "bytes": 7635,
+      "sha256": "7dd4044bc212de69bafd293dd7d7953a9fc5eadc5bf9cf148f3ea3913d50d699"
+    }
+  },
+  "status": "SOURCE_ONLY_DIAGNOSTIC_PREPARATION_NO_OS_RUN",
+  "window": "Actual drained terminal original launch start/end, rounded outward by less than one second; queries reject mismatched producer/UDID/bundle/argv or stale terminal evidence."
+}

@@ -1,0 +1,28 @@
+{
+  "priorJob": {
+    "created_at": 1796098434.4706612,
+    "duration_s": 3.78,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-01T04:13:58.301914+00:00",
+    "host": "host_7ec8382e82747448",
+    "id": "job_7982d848543e",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "#< CLIXML\r\nTraceback (most recent call last):\r\n  File \"C:\\ProgramData\\SentinelX\\uploads\\maktabah\\sdk-release-capture-seal-source-20261201.py\", line 49, in <module>\r\n    g('add','--',*names);g('diff','--cached','--check')\r\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\ProgramData\\SentinelX\\uploads\\maktabah\\sdk-release-capture-seal-source-20261201.py\", line 46, in g\r\n    def g(*a):return subprocess.check_output(['git','-C',str(r),*a],timeout=30)\r\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\DAVID\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\subprocess.py\", line 466, in check_output\r\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\DAVID\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\subprocess.py\", line 571, in run\r\n    raise CalledProcessError(retcode, process.args,\r\nsubprocess.CalledProcessError: Command '['git', '-C', 'C:\\\\Users\\\\DAVID\\\\Code\\\\anytype-system-sdk-resolver-transport-20261201', 'diff', '--cached', '--check']' returned non-zero exit status 2.\r\n<Objs Version=\"1.1.0.1\" xmlns=\"http://schemas.microsoft.com/powershell/2004/04\"><Obj S=\"progress\" RefId=\"0\"><TN RefId=\"0\"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N=\"SourceId\">1</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S=\"progress\" RefId=\"1\"><TNRef RefId=\"0\" /><MS><I64 N=\"SourceId\">2</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>",
+    "output_truncated": false,
+    "read": false,
+    "severity": "warning",
+    "source": "exec@host_7ec8382e82747448",
+    "started_at": "2026-12-01T04:13:54.524899+00:00",
+    "status": "failed",
+    "timeout_s": 120,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "resolution": "Use the existing per-file raw-evidence Git attribute pattern for the exact original bootstatus log. All raw bytes remain identical and production whitespace checks remain enabled.",
+  "scope": "Preserved source-custody preparation failure only; no SDK execution"
+}

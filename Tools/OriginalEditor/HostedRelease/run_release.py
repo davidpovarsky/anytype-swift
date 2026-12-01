@@ -125,7 +125,7 @@ def verify_frameworks(root, work, evidence, proof, platform_name):
 
 def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, receipt):
     from framework_products import verify_observation
-    from consumer_failure_capture import combine_launch_help
+    from release_consumer_failure_capture import combine_launch_help, prepare_launch_capture
     udid = preflight_value['selected']['ipad']['udid']
     bundle_id = 'org.otzaria.acceptance.original-editor'
     from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer
@@ -139,32 +139,54 @@ def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, 
     require(Path(installed).is_dir() and data.is_dir() and udid in Path(installed).parts and udid in data.parts,
             'Release consumer containers are outside the owned Simulator')
     help_stdout = command(['xcrun', 'simctl', 'help', 'launch'], root, evidence, 'actual-simctl-launch-help', 15)
-    combine_launch_help(help_stdout, (evidence / 'actual-simctl-launch-help.stderr.log').read_text(errors='replace'))
+    launch_help = combine_launch_help(help_stdout, (evidence / 'actual-simctl-launch-help.stderr.log').read_text(errors='replace'))
     for language in ['en', 'he']:
         nonce = str(uuid.uuid4()).upper()
         output = data / 'Documents' / ('original-editor-' + nonce + '.json')
         require(not output.exists(), 'Stale Release resource observation')
-        streams = [evidence / ('consumer-' + language + '-application.' + stream + '.log') for stream in ['stdout', 'stderr']]
-        for path in streams:
-            with path.open('xb'):
-                pass
-            path.chmod(0o600)
-        command(['xcrun', 'simctl', 'launch', '--stdout=' + str(streams[0]), '--stderr=' + str(streams[1]),
-                 '--terminate-running-process', udid, bundle_id,
-                 '--original-editor-nonce', nonce, '-AppleLanguages', '(' + language + ')',
-                 '-AppleLocale', 'he_IL' if language == 'he' else 'en_US'],
-                root, evidence, 'consumer-' + language + '-launch', 30)
-        limit = time.monotonic() + 20
-        while not output.exists() and time.monotonic() < limit:
-            time.sleep(0.1)
-        require(output.is_file() and not output.is_symlink() and 0 < output.stat().st_size <= 65_536,
-                'No bounded actual Release resource observation: ' + language)
-        raw = output.read_bytes()
-        (evidence / ('consumer-' + language + '-observation.json')).write_bytes(raw)
-        value = verify_observation(json.loads(raw), nonce, language, installed, oracle)
-        require(not derived.exists(), 'Producer absolute resource fallback was recreated')
-        receipt['verified_runtime_observations'].append(value)
-        write(evidence / 'execution.json', receipt)
+        original_launch = ['xcrun', 'simctl', 'launch', '--terminate-running-process', udid, bundle_id,
+                           '--original-editor-nonce', nonce, '-AppleLanguages', '(' + language + ')',
+                           '-AppleLocale', 'he_IL' if language == 'he' else 'en_US']
+        launch, capture_request = prepare_launch_capture(
+            evidence, preflight_value, installed, original_launch, language, launch_help)
+        try:
+            command(launch, root, evidence, 'consumer-' + language + '-launch', 30)
+            limit = time.monotonic() + 20
+            while not output.exists() and time.monotonic() < limit:
+                time.sleep(0.1)
+            require(output.is_file() and not output.is_symlink() and 0 < output.stat().st_size <= 65_536,
+                    'No bounded actual Release resource observation: ' + language)
+            raw = output.read_bytes()
+            (evidence / ('consumer-' + language + '-observation.json')).write_bytes(raw)
+            value = verify_observation(json.loads(raw), nonce, language, installed, oracle)
+            require(not derived.exists(), 'Producer absolute resource fallback was recreated')
+            receipt['verified_runtime_observations'].append(value)
+            write(evidence / 'execution.json', receipt)
+        except BaseException:
+            # Capture is evidence only inside the unchanged outer 9600-second
+            # controller bound. Never replace or accept the original failure.
+            try:
+                command([sys.executable, str(root / 'Tools/OriginalEditor/HostedRelease/release_consumer_failure_capture.py'),
+                         '--capture-failure', str(capture_request)],
+                        root, evidence, 'consumer-' + language + '-failure-capture', 30)
+            except BaseException as capture_error:
+                try:
+                    receipt.setdefault('consumer_failure_capture_errors', []).append(
+                        {'language': language, 'error_type': type(capture_error).__name__,
+                         'error': str(capture_error), 'runtime_authority': False})
+                except BaseException:
+                    pass
+            try:
+                from release_launch_services import capture_launch_service_events
+                capture_launch_service_events(root, evidence, preflight_value, language, launch, command)
+            except BaseException as service_error:
+                try:
+                    receipt.setdefault('consumer_launch_service_capture_errors', []).append(
+                        {'language': language, 'error_type': type(service_error).__name__,
+                         'error': str(service_error), 'runtime_authority': False})
+                except BaseException:
+                    pass
+            raise
         command(['xcrun', 'simctl', 'terminate', udid, bundle_id], root, evidence, 'consumer-' + language + '-terminate', 30)
 
 

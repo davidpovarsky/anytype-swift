@@ -1,0 +1,13 @@
+{
+  "afterAdaptedSHA256": "085a897eddbd11097951f005590512163ffd040635713ba966d76cf0dec72d61",
+  "afterSHA256": "bded19f9069e7a1a395bf149fc74a1e4951aef51ce23145df9741e2b8144aa5a",
+  "allOtherAdapterEntriesUnchanged": true,
+  "appendedEdit": {
+    "after": "            try:\n                from release_launch_services import capture_launch_service_events\n                capture_launch_service_events(root, evidence, preflight_value, language, launch, command)\n            except BaseException as service_error:\n                try:\n                    receipt.setdefault('consumer_launch_service_capture_errors', []).append(\n                        {'language': language, 'error_type': type(service_error).__name__,\n                         'error': str(service_error), 'runtime_authority': False})\n                except BaseException:\n                    pass\n            raise\n        command(['xcrun', 'simctl', 'terminate', udid, bundle_id], root, evidence, 'consumer-' + language + '-terminate', 30)",
+    "before": "            raise\n        command(['xcrun', 'simctl', 'terminate', udid, bundle_id], root, evidence, 'consumer-' + language + '-terminate', 30)"
+  },
+  "beforeAdaptedSHA256": "4cd8a9679c70f8c8e910769a1c04804a2e1878e3903169ae1b6aa3c66aef9736",
+  "beforeSHA256": "65e9943908904b4abe63eff3fd4e673ed046a3a3fdeffb76f938f04e512bb9dc",
+  "entry": "Tools/OriginalEditor/HostedRelease/run_release.py",
+  "path": "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json"
+}

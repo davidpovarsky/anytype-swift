@@ -1,0 +1,251 @@
+{
+  "consumerInfoCandidates": [
+    {
+      "bytes": 1107,
+      "member": "files/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-work/consumer-derived/Build/Products/Release-iphonesimulator/OriginalEditorConsumer.app/Info.plist",
+      "original_path": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-work/consumer-derived/Build/Products/Release-iphonesimulator/OriginalEditorConsumer.app/Info.plist",
+      "sha256": "484d825b027aaaa8fc2bc11c4500c6d507b1c5133905a1ebe9c54c2ed3a62ff7"
+    }
+  ],
+  "dataPath": "/Users/runner/Library/Developer/CoreSimulator/Devices/277944E0-D2F7-48D7-B71F-467D98AC0D13/data/Containers/Data/Application/DC49B133-2EC2-4E3F-9F79-81EFCB7FB985",
+  "downstreamSource": {
+    "Tools/OriginalEditor/HostedRelease/run_release.py": {
+      "bytes": 35531,
+      "defs": [
+        {
+          "line": 31,
+          "text": "def preflight(root, evidence, execution, platform_name):"
+        },
+        {
+          "line": 58,
+          "text": "def original_notices(root, derived, exported, profile, before, dependencies):"
+        },
+        {
+          "line": 79,
+          "text": "def verify_frameworks(root, work, evidence, proof, platform_name):"
+        },
+        {
+          "line": 126,
+          "text": "def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, receipt):"
+        },
+        {
+          "line": 171,
+          "text": "def execute(args, receipt, execution, descriptor, control):"
+        },
+        {
+          "line": 180,
+          "text": "    from hosted_hanlin_clang import retain_actual_clang_inputs"
+        },
+        {
+          "line": 242,
+          "text": "    retain_actual_clang_inputs(derived, collection, context,"
+        },
+        {
+          "line": 315,
+          "text": "def cleanup_owned_simulator(root, evidence, execution):"
+        },
+        {
+          "line": 339,
+          "text": "def production_configuration_facts(root, exported, receipt):"
+        },
+        {
+          "line": 384,
+          "text": "def package(args, receipt, descriptor):"
+        },
+        {
+          "line": 391,
+          "text": "    write(exported / 'QUALIFICATION.json', receipt)"
+        },
+        {
+          "line": 420,
+          "text": "        'distribution_root': exported.relative_to(root).as_posix(), 'qualification_sha256': digest(exported / 'QUALIFICATION.json'),"
+        },
+        {
+          "line": 437,
+          "text": "def main():"
+        },
+        {
+          "line": 499,
+          "text": "            write(Path(receipt['distribution']) / 'QUALIFICATION.json', receipt)"
+        }
+      ],
+      "sha256": "6f51168b5ba06b4f5ddcbabe4b22fbc0689ab2c1a5b785a827e02d2ab58eabd6"
+    },
+    "Tools/OriginalEditor/hosted_private_transport.py": {
+      "bytes": 14780,
+      "defs": [
+        {
+          "line": 18,
+          "text": "def require(value, reason):"
+        },
+        {
+          "line": 23,
+          "text": "def sha(path):"
+        },
+        {
+          "line": 28,
+          "text": "def write(path, value):"
+        },
+        {
+          "line": 33,
+          "text": "def api(endpoint):"
+        },
+        {
+          "line": 39,
+          "text": "def private_release():"
+        },
+        {
+          "line": 46,
+          "text": "def asset_present(expected):"
+        },
+        {
+          "line": 55,
+          "text": "def download(expected, path):"
+        },
+        {
+          "line": 67,
+          "text": "def upload_error_metadata(result):"
+        },
+        {
+          "line": 94,
+          "text": "def upload(path, name):"
+        },
+        {
+          "line": 151,
+          "text": "def archive_current(directory, files, prefix, scope):"
+        },
+        {
+          "line": 221,
+          "text": "def restore_native(retention, native_root, sdk_root, evidence, *, physical_reads=None):"
+        }
+      ],
+      "sha256": "d5c2b34ae388ad0aa902f3068d9b6a3726eba08f4a71995c447a108c7988ffd6"
+    },
+    "Tools/OriginalEditor/hosted_release_job.py": {
+      "bytes": 17897,
+      "defs": [
+        {
+          "line": 27,
+          "text": "def debug_producer(root, control, packet_id, packet_sha256):"
+        },
+        {
+          "line": 63,
+          "text": "            and raw['scope'] == 'ACTUAL_ORIGINAL_DEBUG_SDK_OUTPUTS_WITH_SEPARATE_QUALIFICATION'"
+        },
+        {
+          "line": 91,
+          "text": "def retain_packet_inputs(root, control, evidence, work, prefix):"
+        },
+        {
+          "line": 97,
+          "text": "        'qualification': distribution / 'QUALIFICATION.json',"
+        },
+        {
+          "line": 119,
+          "text": "def main():"
+        },
+        {
+          "line": 172,
+          "text": "        qualification = json.loads((work / 'distribution/QUALIFICATION.json').read_bytes())"
+        },
+        {
+          "line": 190,
+          "text": "            qualification_sha256=sha(work / 'distribution/QUALIFICATION.json'))"
+        },
+        {
+          "line": 208,
+          "text": "                           ('QUALIFICATION.json', work / 'distribution/QUALIFICATION.json')):"
+        },
+        {
+          "line": 215,
+          "text": "        packet_assets, errors, required = retain_packet_inputs(root, control, evidence, work, prefix)"
+        },
+        {
+          "line": 225,
+          "text": "                'ACTUAL_ORIGINAL_RELEASE_SDK_OUTPUTS_WITH_SEPARATE_QUALIFICATION')"
+        }
+      ],
+      "sha256": "ab33dde671d68dfca0a96746b1df8e2080debdd0577114ff38ce137d22752ab7"
+    }
+  },
+  "externalConsumerSources": [],
+  "installedPath": "/Users/runner/Library/Developer/CoreSimulator/Devices/277944E0-D2F7-48D7-B71F-467D98AC0D13/data/Containers/Bundle/Application/3F2162F6-12C0-4065-B31F-8522565351A9/OriginalEditorConsumer.app",
+  "liveInstalledIdentityReobserved": false,
+  "logNameSearch": {
+    "command": [
+      "C:\\Users\\DAVID\\AppData\\Local\\Microsoft\\WinGet\\Links\\rg.EXE",
+      "-n",
+      "--glob",
+      "*.py",
+      "-e",
+      "consumer-.*application",
+      "-e",
+      "consumer-failure-capture",
+      "-e",
+      "application\\.(stdout|stderr)",
+      "Tools/OriginalEditor"
+    ],
+    "matches": [
+      "Tools/OriginalEditor\\consumer_failure_capture.py:136:    destination = evidence / 'consumer-failure-capture' / ('consumer-' + language)",
+      "Tools/OriginalEditor\\consumer_failure_capture.py:193:            and destination == evidence / 'consumer-failure-capture' / ('consumer-' + request['language'])",
+      "Tools/OriginalEditor\\HostedRelease\\release_consumer_failure_capture.py:136:    destination = evidence / 'consumer-failure-capture' / ('consumer-' + language)",
+      "Tools/OriginalEditor\\HostedRelease\\release_consumer_failure_capture.py:193:            and destination == evidence / 'consumer-failure-capture' / ('consumer-' + request['language'])",
+      "Tools/OriginalEditor\\DeviceRelease\\run_release.py:132:        streams = [evidence / ('consumer-' + language + '-application.' + stream + '.log') for stream in ['stdout', 'stderr']]",
+      "Tools/OriginalEditor\\HostedSDK\\test_release_failure_capture.py:101:                self.assertFalse((self.evidence / 'consumer-failure-capture').exists())",
+      "Tools/OriginalEditor\\HostedSDK\\test_release_failure_capture.py:111:                self.assertFalse((self.evidence / 'consumer-failure-capture').exists())",
+      "Tools/OriginalEditor\\HostedSDK\\test_release_failure_capture.py:178:        observed = json.loads((self.evidence / 'consumer-failure-capture/consumer-en/OBSERVATION.json').read_text())",
+      "Tools/OriginalEditor\\HostedSDK\\test_release_failure_capture.py:199:        observed = json.loads((self.evidence / 'consumer-failure-capture/consumer-en/OBSERVATION.json').read_text())",
+      "Tools/OriginalEditor\\run_signed_consumer_continuation.py:361:                code, _, _ = capture.run('original-consumer-failure-capture',"
+    ],
+    "returncode": 0,
+    "sha256": "a842561d2dbea1415544e156e35428d0bc34d0284acfb7fe3ea11940d0fb8550"
+  },
+  "preflight": {
+    "platform": "iphonesimulator",
+    "run_attempt": "1",
+    "run_id": "46556981965",
+    "sdk": "27.0",
+    "source_sha": "339c05660c4721bc1349ec1389c586e9593e09e9",
+    "status": "PREFLIGHT_PASS_UI_NOT_RUN",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "preflightSHA256": "2d7ae13a95325280c572a7126564127f78a7ce17f1393129264fb37f30f179e2",
+  "selectedDevice": {
+    "name": "OriginalEditor-Release-46556981965-ipad",
+    "udid": "277944E0-D2F7-48D7-B71F-467D98AC0D13"
+  },
+  "trace": [
+    {
+      "finding": "Qualification, source, configuration, owned groups, ownership, archive and two language observations; no application log filename dependency",
+      "lines": [
+        172,
+        186
+      ],
+      "path": "Tools/OriginalEditor/hosted_release_job.py"
+    },
+    {
+      "finding": "Entire evidence directory passed to retained_files",
+      "lines": [
+        219,
+        225
+      ],
+      "path": "Tools/OriginalEditor/hosted_release_job.py"
+    },
+    {
+      "finding": "Recursive all regular non-symlink files, so nested consumer-failure-capture included",
+      "lines": [
+        215,
+        216
+      ],
+      "path": "Tools/OriginalEditor/hosted_sdk_job.py"
+    },
+    {
+      "finding": "Each actual regular file path, bytes and digest enters index and archive",
+      "lines": [
+        151,
+        170
+      ],
+      "path": "Tools/OriginalEditor/hosted_private_transport.py"
+    }
+  ]
+}
