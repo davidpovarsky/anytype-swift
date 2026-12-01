@@ -21,6 +21,10 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
         let credentialService = "io.pinkha.unified.sdk.tests." + UUID().uuidString
         let application = try AnyNativeApplication(dataDirectory: directory, credentialService: credentialService)
         var accountID: String?
+        var stage = "runtime-account-space"
+        var diagnosticService: AnyManagedWorkspaceService?
+        var diagnosticDocument: UnifiedDocumentReference?
+        var diagnosticRequest: AnyJSON?
         do {
             try await application.start(network: .custom(nodeconfYAML: Self.offlineNodeConfiguration))
             let account = try await application.createAccount()
@@ -35,6 +39,8 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
                 blocks: owner.blocks, expectedNetworkID: networkID)
             // The fixture's existing workspace is its native Space in this account.
             let sdk = try ManagedDocumentsAdapter(service: service, workspaceID: spaceID)
+            diagnosticService = service
+            stage = "capabilities"
             let capabilities = try await sdk.capabilities()
             let required: [UnifiedDocumentOperation] = [.create, .editText, .editMetadata, .history,
                 .search, .delete, .restore, .attachAsset, .readAsset, .uncertainWriteReconciliation]
@@ -49,8 +55,10 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
             let originalText = "**בְּרֵאשִׁית** — e\u{301} / é — מקור עברי"
             let creation = UnifiedDocumentCreationIntent(logicalID: logicalID, title: originalTitle,
                                                          initialParagraph: originalText)
+            stage = "managed-creation"
             let created = try await sdk.create(creation)
             let reference = created.snapshot.reference
+            diagnosticDocument = reference
             XCTAssertEqual(reference.logicalID, logicalID)
             XCTAssertEqual(reference.scope.accountID, account.id)
             XCTAssertEqual(reference.scope.workspaceID, spaceID)
@@ -63,6 +71,7 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
 
             // Preserve real native RTL/style fields through the SDK's narrower
             // text projection, using the original editor writer to set them.
+            stage = "original-native-rtl-style"
             let nativeDocuments = try AnyEditorDocumentStore(client: owner.client, workspace: owner.workspace,
                                                               allowedTypeIDs: ["page"])
             let nativeRead = try await owner.session.perform { lease in
@@ -73,6 +82,7 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
             _ = try await owner.session.perform { lease in
                 try await nativeDocuments.apply(nativeStyle, lease: lease)
             }
+            stage = "sdk-projection-read"
             let beforeEdit = try await sdk.read(reference)
             let styledBlock = try XCTUnwrap(beforeEdit.blocks.first { $0.id == paragraph.id })
             let retainedStyle = try XCTUnwrap(styledBlock.native["style"])
@@ -89,10 +99,13 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
             let textOperationID = UUID()
             let originalTextEdit = try sdk.prepareTextEdit(from: roundTrip, source: editedText,
                                                           operationID: textOperationID)
+            stage = "sdk-text-mutation"
+            diagnosticRequest = Self.originalRequest(originalTextEdit)
             let edited = try await sdk.apply(originalTextEdit)
             XCTAssertEqual(edited.acknowledgement.operationID, textOperationID)
             XCTAssertEqual(edited.acknowledgement.strength, .historicalMutation)
             let textChangeID = try XCTUnwrap(edited.acknowledgement.nativeVersionID)
+            stage = "sdk-text-readback-and-stale-cas"
             let afterEdit = try await sdk.read(reference)
             let editedBlock = try XCTUnwrap(afterEdit.blocks.first { $0.id == paragraph.id })
             XCTAssertEqual(Data(editedBlock.text.utf8), Data(editedText.utf8))
@@ -109,6 +122,8 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
             let metadata = try sdk.prepareMetadataEdit(in: afterEdit,
                 patch: .init(name: renamedTitle, tags: ["תורה", "unified-sdk"]),
                 operationID: metadataOperationID)
+            stage = "sdk-metadata-mutation"
+            diagnosticRequest = try JSONDecoder().decode(AnyJSON.self, from: metadata.originalNativeRequest)
             let metadataACK = try await sdk.apply(metadata)
             XCTAssertEqual(metadataACK.strength, .historicalMutation)
             let named = try await sdk.read(reference)
@@ -116,6 +131,7 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
             XCTAssertEqual(named.nativeObject["any"]?["tags"], .array([.string("תורה"), .string("unified-sdk")]))
 
             // A valid one-page PDF fixture, not arbitrary text with a PDF MIME.
+            stage = "sdk-pdf-asset"
             let pdfBytes = Self.tinyPDF()
             let pdfProvider = try XCTUnwrap(CGDataProvider(data: pdfBytes as CFData))
             let pdf = try XCTUnwrap(CGPDFDocument(pdfProvider))
@@ -136,6 +152,7 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
             XCTAssertEqual(assetPage.assets, [asset])
             XCTAssertNil(assetPage.nextCursor)
 
+            stage = "sdk-history"
             let history = try await sdk.historyPage(of: reference, dataset: "editor_blocks")
             XCTAssertTrue(history.entries.contains { $0.nativeRevisionID == textChangeID })
             let historical = try await sdk.historicalProjection(of: reference, revision: textChangeID,
@@ -146,18 +163,26 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
             XCTAssertEqual(try Self.exactJSON(historicalBlock["style"]), try Self.exactJSON(retainedStyle))
 
             let beforeTrash = try await sdk.read(reference)
-            _ = try await sdk.apply(sdk.prepareDeletion(in: beforeTrash, operationID: UUID()))
+            stage = "sdk-trash"
+            let deletion = try sdk.prepareDeletion(in: beforeTrash, operationID: UUID())
+            diagnosticRequest = try JSONDecoder().decode(AnyJSON.self, from: deletion.originalNativeRequest)
+            _ = try await sdk.apply(deletion)
             let inTrash = try await sdk.read(reference)
             XCTAssertEqual(inTrash.reference, reference)
             XCTAssertEqual(inTrash.title, renamedTitle)
+            stage = "sdk-trash-query"
             let active = try await sdk.list()
             XCTAssertFalse(active.documents.contains { $0.nativeObjectID == reference.nativeObjectID })
             let trash = try await sdk.list(.init(text: renamedTitle, tags: ["unified-sdk"], state: .trash))
             XCTAssertTrue(trash.documents.contains { $0.reference == reference })
-            _ = try await sdk.apply(sdk.prepareRestoration(in: inTrash, operationID: UUID()))
+            stage = "sdk-restore"
+            let restoration = try sdk.prepareRestoration(in: inTrash, operationID: UUID())
+            diagnosticRequest = try JSONDecoder().decode(AnyJSON.self, from: restoration.originalNativeRequest)
+            _ = try await sdk.apply(restoration)
             let restored = try await sdk.read(reference)
             XCTAssertEqual(restored.reference, reference)
             XCTAssertEqual(Data((restored.blocks.first { $0.id == paragraph.id }?.text ?? "").utf8), Data(editedText.utf8))
+            stage = "sdk-creation-replay"
             let replayedCreation = try await sdk.create(creation)
             XCTAssertEqual(replayedCreation.snapshot.reference, reference)
             XCTAssertEqual(replayedCreation.snapshot.title, renamedTitle, "Creation replay must not reapply an old title.")
@@ -173,6 +198,7 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
                 XCTAssertEqual(error, .sessionClosed)
             }
 
+            stage = "native-reopen"
             // Reuse this same application/runtime boundary after it is stopped.
             // The source logical ID, native object and asset remain unchanged.
             try await application.start(network: .custom(nodeconfYAML: Self.offlineNodeConfiguration))
@@ -184,6 +210,8 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
                 session: reopenedOwner.session, journal: reopenedOwner.journal, objects: reopenedOwner.objects,
                 blocks: reopenedOwner.blocks, expectedNetworkID: reopenedNetwork)
             let reopenedSDK = try ManagedDocumentsAdapter(service: reopenedService, workspaceID: spaceID)
+            diagnosticService = reopenedService
+            stage = "sdk-reopened-read"
             let reopened = try await reopenedSDK.read(reference)
             XCTAssertNotEqual(reopened.ownerGeneration, beforeEdit.ownerGeneration)
             XCTAssertEqual(reopened.reference, reference)
@@ -194,6 +222,8 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
 
             // The old timestamp/CAS stay unchanged. This is historical signed
             // reconciliation through the new owner, never a second write.
+            stage = "sdk-original-text-reconciliation"
+            diagnosticRequest = Self.originalRequest(originalTextEdit)
             let reconciledText = try await reopenedSDK.reconcileTextEdit(originalTextEdit)
             let historicalACK = reconciledText.acknowledgement
             XCTAssertEqual(historicalACK.strength, .historicalMutation)
@@ -212,15 +242,91 @@ final class UnifiedDocumentsNativeHostedTests: XCTestCase {
             try await AnyProtectedCreationJournal.removeAccountData(accountID: account.id)
             try FileManager.default.removeItem(at: directory)
         } catch {
+            await Self.retainFailure(stage: stage, error: error, directory: directory,
+                service: diagnosticService, document: diagnosticDocument, originalRequest: diagnosticRequest,
+                credentialService: credentialService, accountID: accountID)
             try? await application.closeSpace()
             await application.stop()
-            if let accountID {
-                try? AnyNativeCredentialVault(service: credentialService).remove(accountID: accountID)
-                try? await AnyProtectedCreationJournal.removeAccountData(accountID: accountID)
-            }
-            try? FileManager.default.removeItem(at: directory)
+            // Preserve ONLY this synthetic fixture and its original protected
+            // operation journal for diagnosis. Success still cleans both.
+            // The isolated credential service is not printed or exported.
             throw error
         }
+    }
+
+
+    /// Diagnostic representation of the ORIGINAL typed text intent only. Used
+    /// solely for read-only native status on a failed synthetic acceptance run.
+    private static func originalRequest(_ edit: UnifiedTextEdit) -> AnyJSON {
+        .object(["operationId": .string(edit.operationID.uuidString.lowercased()),
+                 "logicalId": .string(edit.original.reference.logicalID.uuidString.lowercased()),
+                 "action": .string("text"), "blockId": .string(edit.blockID), "text": .string(edit.text),
+                 "ifVersion": .string(edit.original.nativeVersion),
+                 "ifStartedAt": .string(edit.original.engineStartedAt)])
+    }
+
+    private static func retainFailure(stage: String, error: any Error, directory: URL,
+        service: AnyManagedWorkspaceService?, document: UnifiedDocumentReference?,
+        originalRequest: AnyJSON?, credentialService: String, accountID: String?) async {
+        var summary: [String: String] = ["stage": stage, "fixtureDirectory": directory.path,
+                                       "errorType": String(reflecting: type(of: error))]
+        if let value = error as? UnifiedDocumentFailure { summary["sdkFailure"] = String(describing: value) }
+        if let nativeError = error as? AnyEngineError, case .http(let status, let code) = nativeError {
+            summary["httpStatus"] = String(status); summary["nativeCode"] = code
+        }
+        let evidence = directory.appendingPathComponent("failure-evidence", isDirectory: true)
+        do {
+            try FileManager.default.createDirectory(at: evidence, withIntermediateDirectories: true,
+                                                    attributes: [.posixPermissions: 0o700])
+            let ownerDescriptor = ["credentialService": credentialService,
+                "accountID": accountID ?? "", "spaceID": document?.scope.spaceID ?? ""]
+            let ownerPath = evidence.appendingPathComponent("synthetic-owner.json")
+            try JSONSerialization.data(withJSONObject: ownerDescriptor, options: [.sortedKeys])
+                .write(to: ownerPath, options: .atomic)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: ownerPath.path)
+            if let originalRequest {
+                let requestBytes = try exactJSON(originalRequest)
+                try requestBytes.write(to: evidence.appendingPathComponent("original-request.json"), options: .atomic)
+                try FileManager.default.setAttributes([.posixPermissions: 0o600],
+                    ofItemAtPath: evidence.appendingPathComponent("original-request.json").path)
+                summary["requestSHA256"] = AnyContentDigest.sha256(requestBytes)
+                summary["operationID"] = originalRequest["operationId"]?.string
+                if let service, let document, var fields = originalRequest.object {
+                    // This native flag forbids a missing operation from being
+                    // applied. No new ID, current CAS or .apply call is used.
+                    fields["reconcileOnly"] = .bool(true)
+                    do {
+                        let response = try await service.unifiedManagedMutate(
+                            objectID: document.nativeObjectID, body: .object(fields))
+                        let bytes = try exactJSON(response)
+                        let path = evidence.appendingPathComponent("native-status-response.json")
+                        try bytes.write(to: path, options: .atomic)
+                        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: path.path)
+                        summary["statusResponseSHA256"] = AnyContentDigest.sha256(bytes)
+                        for key in ["contract", "operationId", "logicalId", "objectId", "fingerprint",
+                                    "changeId", "dataset", "recordId", "state"] {
+                            summary["native." + key] = response[key]?.string
+                        }
+                        summary["native.replayed"] = response["replayed"]?.bool.map(String.init)
+                    } catch AnyEngineError.http(let status, let code) {
+                        summary["statusHTTPStatus"] = String(status); summary["statusNativeCode"] = code
+                    } catch {
+                        summary["statusErrorType"] = String(reflecting: type(of: error))
+                    }
+                }
+            }
+            let bytes = try JSONSerialization.data(withJSONObject: summary, options: [.sortedKeys])
+            let path = evidence.appendingPathComponent("summary.json")
+            try bytes.write(to: path, options: .atomic)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: path.path)
+            let attachment = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+            attachment.name = "Unified SDK native failure stage"; attachment.lifetime = .keepAlways
+            XCTContext.runActivity(named: "Retained synthetic native failure evidence") { $0.add(attachment) }
+        } catch {
+            print("Unified SDK failure evidence could not be fully persisted: \(String(reflecting: type(of: error)))")
+        }
+        // Metadata only; never recovery phrases, HTTP/control tokens or keys.
+        print("Unified SDK failed at \(stage); retained synthetic fixture: \(directory.path)")
     }
 
     private static func exactJSON(_ value: AnyJSON?) throws -> Data {

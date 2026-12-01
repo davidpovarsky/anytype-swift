@@ -1,4 +1,4 @@
-# Unified Documents SDK — contract 0.1.1
+# Unified Documents SDK — contract 0.1.2
 
 Owner: PRO-02. Consumers: Notebook (PRO-01), Pinkha/Anytype and Otzaria (PRO-03).
 Base: anytype-swift c94c5db54b8582e91c681d555d23ba899fbb2921.
