@@ -17,6 +17,7 @@ final class AnyManagedDocumentTransportTests: XCTestCase {
         let bound = ["v1", "pinkha", "bound", "spaces", space, "managed-documents", document]
         let examples: [(String, [String], AnyJSON?, [String])] = [
             ("GET", prefix + ["pinkha", "managed-documents", document], nil, bound),
+            ("GET", prefix + ["pinkha", "managed-documents", document, "identity"], nil, bound + ["identity"]),
             ("GET", prefix + ["objects", document], nil, bound + ["object"]),
             ("POST", prefix + ["query"], query, bound + ["query"]),
             ("GET", prefix + ["objects", document, "editor", "editor_blocks", "markdown"], nil,

@@ -109,6 +109,10 @@ public struct AnyManagedDocumentTransport: Sendable {
            Array(path[3...4]) == ["pinkha","managed-documents"] {
             return base + [path[5]]
         }
+        if method == "GET", path.count == 7,
+           Array(path[3...4]) == ["pinkha", "managed-documents"], path[6] == "identity" {
+            return base + [path[5], "identity"]
+        }
         if method == "POST", path.count == 4, path[3] == "query",
            let objectID = body?["objectId"]?.string, validComponent(objectID),
            body?["dataset"]?.string == "editor_blocks" {
