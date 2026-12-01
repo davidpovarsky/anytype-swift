@@ -50,6 +50,9 @@ public struct AnyManagedDocumentTransport: Sendable {
         guard (body?.count ?? 0) <= 1 << 20 else { throw AnyEngineError.readLimit }
         let value = try body.map { try JSONDecoder().decode(AnyJSON.self, from: $0) }
         let mapped = try Self.boundPath(method: method, path: path, body: value, spaceID: scope.spaceID)
+        if method == "PATCH" {
+            try Self.requireParagraphEdit(value, engineStartedAt: scope.engineStartedAt)
+        }
         return try await owner.perform { lease in
             let result: AnyJSON
             if let mapped {
@@ -96,6 +99,23 @@ public struct AnyManagedDocumentTransport: Sendable {
             return base + [path[4],"editor","editor_blocks","blocks",path[8]]
         }
         throw AnyEngineError.invalidOperation("managed document route")
+    }
+
+    /// Only the exact existing-paragraph CAS body emitted by Notebook is admitted.
+    /// Native current-writer authority and the editor version are still checked
+    /// transactionally by the server; this boundary cannot grant that authority.
+    static func requireParagraphEdit(_ value: AnyJSON?, engineStartedAt: String) throws {
+        guard let fields = value?.object,
+              Set(fields.keys) == Set(["set", "unset", "ifVersion", "ifStartedAt"]),
+              let set = fields["set"]?.object, Set(set.keys) == Set(["text"]),
+              let text = set["text"]?.string, text.utf8.count <= 65_536,
+              let unset = fields["unset"]?.array, unset.isEmpty,
+              let version = fields["ifVersion"]?.string,
+              !version.isEmpty, version.utf8.count <= 1024,
+              fields["ifStartedAt"]?.string == engineStartedAt,
+              !engineStartedAt.isEmpty else {
+            throw AnyEngineError.invalidOperation("managed paragraph edit body")
+        }
     }
 
     private static func validComponent(_ value: String) -> Bool {

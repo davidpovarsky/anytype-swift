@@ -215,11 +215,130 @@ index 0000000..00bff09
 +		})
 +	}
 +}
+diff --git a/.runtime-artifacts/sdk-source/internal/object/managed_document_writer_test.go b/.runtime-artifacts/sdk-source/internal/object/managed_document_writer_test.go
+new file mode 100644
+index 0000000..6049bd4
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/object/managed_document_writer_test.go
+@@ -0,0 +1,99 @@
++package object
++
++import (
++	"context"
++	"testing"
++
++	"github.com/anyproto/any-sync-sdk/internal/commitguard"
++	"github.com/anyproto/any-sync/commonspace/object/acl/list"
++	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
++	"github.com/stretchr/testify/require"
++)
++
++func newManagedWriterFixture(t *testing.T) *Object {
++	t.Helper()
++	o := newObjectRowCASFixtureWithClass(t, commitguard.ManagedDocumentChangeType)
++	o.plaintextSpecs = map[string]PlaintextSpec{
++		commitguard.ManagedDocumentChangeType: {Datasets: map[string]struct{}{"objects": {}, "editor_blocks": {}}},
++	}
++	return o
++}
++
++// An ordinary SDK writer (no HTTP CAS/current-writer opt-in) must still use
++// the actual final native storage/ACL fence for this immutable root class.
++func TestManagedDocumentGenericWriteFinalWriterFence(t *testing.T) {
++	for _, mode := range []string{"revocation", "head advance", "cancellation"} {
++		t.Run(mode, func(t *testing.T) {
++			o := newManagedWriterFixture(t)
++			writer := blockAddWriter(t, o)
++			o.signKey = writer
++			_, err := o.LocalWrite(context.Background(), conditionalBlockChange(t, "before", true))
++			require.NoError(t, err)
++			before := append([]string(nil), o.tree.Heads()...)
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			prepared := ""
++			o.tree = &blockCommitInterceptor{ObjectTree: o.tree, prepared: func(change objecttree.StorageChange) error {
++				prepared = change.Id
++				switch mode {
++				case "revocation":
++					blockRemoveWriter(t, o, writer)
++				case "head advance":
++					_ = blockAddWriter(t, o)
++				case "cancellation":
++					cancel()
++				}
++				return nil
++			}}
++			_, err = o.LocalWrite(ctx, conditionalBlockChange(t, "must never commit", false))
++			switch mode {
++			case "revocation":
++				require.ErrorIs(t, err, list.ErrInsufficientPermissions)
++			case "head advance":
++				require.ErrorIs(t, err, commitguard.ErrNativeACLChanged)
++			case "cancellation":
++				require.ErrorIs(t, err, context.Canceled)
++			}
++			require.NotEmpty(t, prepared)
++			require.Equal(t, before, o.tree.Heads())
++			stored, readErr := o.tree.Storage().Has(context.Background(), prepared)
++			require.NoError(t, readErr)
++			require.False(t, stored)
++			require.Equal(t, "before", o.ctrl.Get(context.Background(), "editor_blocks", "stable-native-block").GetString("text"))
++		})
++	}
++}
++
++func TestManagedDocumentGenericNoopChecksCurrentWriter(t *testing.T) {
++	ctx := context.Background()
++	o := newManagedWriterFixture(t)
++	writer := blockAddWriter(t, o)
++	o.signKey = writer
++	_, err := o.LocalWrite(ctx, conditionalBlockChange(t, "before", true))
++	require.NoError(t, err)
++	empty := conditionalBlockChange(t, "", false)
++	empty.Records[0].Ops = nil
++	heads := append([]string(nil), o.tree.Heads()...)
++	result, err := o.LocalWrite(ctx, empty)
++	require.NoError(t, err)
++	require.Empty(t, result.ChangeId)
++	require.Equal(t, heads, o.tree.Heads())
++	blockRemoveWriter(t, o, writer)
++	_, err = o.LocalWrite(ctx, empty)
++	require.ErrorIs(t, err, list.ErrInsufficientPermissions)
++	require.Equal(t, heads, o.tree.Heads())
++}
++
++func TestManagedDocumentGenericWriteRefusesNativeTombstone(t *testing.T) {
++	ctx := context.Background()
++	o := newManagedWriterFixture(t)
++	_, err := o.LocalWrite(ctx, conditionalBlockChange(t, "before", true))
++	require.NoError(t, err)
++	o.tree.Lock()
++	err = o.tree.Delete()
++	o.tree.Unlock()
++	require.NoError(t, err)
++	require.False(t, o.deleted)
++	_, err = o.LocalWrite(ctx, conditionalBlockChange(t, "must never commit", false))
++	require.Error(t, err)
++}
 diff --git a/.runtime-artifacts/sdk-source/internal/object/object.go b/.runtime-artifacts/sdk-source/internal/object/object.go
-index c31aae6..a219127 100644
+index c31aae6..92b1f4a 100644
 --- a/.runtime-artifacts/sdk-source/internal/object/object.go
 +++ b/.runtime-artifacts/sdk-source/internal/object/object.go
-@@ -893,7 +893,11 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
+@@ -659,6 +659,13 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
+ 	if o.tree == nil {
+ 		return WriteResult{}, ErrTreeNotSet
+ 	}
++	// This immutable root class always requires current native authority.
++	// Generic editor/SDK routes cannot opt out of tombstone, no-op or final
++	// durable-append checks by omitting an HTTP conditional-write flag.
++	if spec := o.plaintextSpecFor(o.tree); spec != nil &&
++		o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType {
++		requireCurrentWriter = true
++	}
+ 	// The no-op marker is never a generic write bypass. Only one explicit
+ 	// existing object row with its captured sequence and native policy may use it.
+ 	if ch.NativeConditionalNoop && (ifObjectUnchangedSince == nil || !ch.NativeObjectPolicy ||
+@@ -893,7 +900,11 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
  		if o.signKey == nil {
  			return WriteResult{}, errors.New("object: conditional writer identity unavailable")
  		}
@@ -232,6 +351,31 @@ index c31aae6..a219127 100644
  		if err != nil {
  			return WriteResult{}, err
  		}
+diff --git a/.runtime-artifacts/sdk-source/internal/object/object_row_cas_test.go b/.runtime-artifacts/sdk-source/internal/object/object_row_cas_test.go
+index efd2497..cdb880f 100644
+--- a/.runtime-artifacts/sdk-source/internal/object/object_row_cas_test.go
++++ b/.runtime-artifacts/sdk-source/internal/object/object_row_cas_test.go
+@@ -26,6 +26,11 @@ import (
+ // This fixture uses actual signed/encrypted native history and both real
+ // stores. A fake AddContent cannot establish the conditional storage fence.
+ func newObjectRowCASFixture(t *testing.T) *Object {
++	t.Helper()
++	return newObjectRowCASFixtureWithClass(t, "object-row-cas")
++}
++
++func newObjectRowCASFixtureWithClass(t *testing.T, changeType string) *Object {
+ 	t.Helper()
+ 	ctx := context.Background()
+ 	keys, err := accountdata.NewRandom()
+@@ -45,7 +50,7 @@ func newObjectRowCASFixture(t *testing.T) *Object {
+ 	require.NoError(t, err)
+ 	acl, err := list.BuildAclListWithIdentity(keys, as, recordverifier.NewValidateFull())
+ 	require.NoError(t, err)
+-	_, root, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), nil).BuildRoot(objecttree.InitialContent{PrivKey: keys.SignKey, AclHeadId: payload.AclWithId.Id, SpaceId: sp.Id(), ChangeType: "object-row-cas", Seed: []byte("disposable ordinary page")})
++	_, root, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), nil).BuildRoot(objecttree.InitialContent{PrivKey: keys.SignKey, AclHeadId: payload.AclWithId.Id, SpaceId: sp.Id(), ChangeType: changeType, Seed: []byte("disposable ordinary page")})
+ 	require.NoError(t, err)
+ 	storage, err := sp.CreateTreeStorage(ctx, treestorage.TreeStorageCreatePayload{RootRawChange: root, Heads: []string{root.Id}})
+ 	require.NoError(t, err)
 diff --git a/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document.go b/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document.go
 new file mode 100644
 index 0000000..aa98c21
@@ -665,6 +809,27 @@ index 684299f..f9b853c 100644
  	// Type is the object's one type — what it IS: its parts, its layout
  	// and one column group. Required unless `from` is set (400
  	// request.missing_field); `page` is the plain document. Nothing is
+diff --git a/internal/editor/api.go b/internal/editor/api.go
+index 6a96b13..dadff7d 100644
+--- a/internal/editor/api.go
++++ b/internal/editor/api.go
+@@ -249,7 +249,15 @@ func Patch(ctx context.Context, sp space.Space, objectId, collection, blockId st
+ 		})
+ 	}
+ 	if len(ops) == 0 && in.IfUnchangedSince == nil {
+-		return space.ModifyResult{RecordIds: []string{blockId}}, nil
++		managed, err := space.IsManagedPlaintextDocument(ctx, sp, objectId)
++		if err != nil {
++			return space.ModifyResult{}, err
++		}
++		if !managed {
++			return space.ModifyResult{RecordIds: []string{blockId}}, nil
++		}
++		// A managed no-op still reaches its native current-writer/tombstone
++		// checks. Ordinary encrypted documents retain the legacy no-op.
+ 	}
+ 
+ 	res, err := sp.Modify(ctx, space.ModifyBatch{
 diff --git a/internal/server/engine_binding.go b/internal/server/engine_binding.go
 index adce5e4..b0c36a3 100644
 --- a/internal/server/engine_binding.go
@@ -711,10 +876,10 @@ index 0000000..7ca92b3
 +}
 diff --git a/internal/server/handlers_managed_document_bound.go b/internal/server/handlers_managed_document_bound.go
 new file mode 100644
-index 0000000..f1a14e7
+index 0000000..67434d4
 --- /dev/null
 +++ b/internal/server/handlers_managed_document_bound.go
-@@ -0,0 +1,183 @@
+@@ -0,0 +1,197 @@
 +package server
 +
 +import (
@@ -725,6 +890,7 @@ index 0000000..f1a14e7
 +	"net/http"
 +
 +	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/anyproto/any/internal/api"
 +	"github.com/labstack/echo/v4"
 +)
 +
@@ -759,6 +925,19 @@ index 0000000..f1a14e7
 +		if response, done := d.prepareManagedDocument(c, true); done {
 +			return response
 +		}
++		req, ok := bindBodyStrict[api.BlockPatchRequest](c, "")
++		if !ok {
++			return nil
++		}
++		if req.IfVersion == "" || req.IfStartedAt == "" {
++			return writeError(c, http.StatusBadRequest, "blocks.precondition_required",
++				"managed document edits require ifVersion and ifStartedAt", nil)
++		}
++		canonical, err := json.Marshal(req)
++		if err != nil {
++			return err
++		}
++		c.Request().Body = io.NopCloser(bytes.NewReader(canonical))
 +		return d.blocksPatch(c)
 +	})
 +}
@@ -900,10 +1079,10 @@ index 0000000..f1a14e7
 +}
 diff --git a/internal/server/handlers_managed_document_test.go b/internal/server/handlers_managed_document_test.go
 new file mode 100644
-index 0000000..ab655ac
+index 0000000..d1a26b1
 --- /dev/null
 +++ b/internal/server/handlers_managed_document_test.go
-@@ -0,0 +1,202 @@
+@@ -0,0 +1,244 @@
 +package server
 +
 +import (
@@ -1077,6 +1256,33 @@ index 0000000..ab655ac
 +	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &before))
 +	require.Contains(t, before.Content, "שלום Notebook ↔ Pinkha")
 +	require.NotEmpty(t, before.Version)
++	if bound {
++		for _, missing := range []map[string]any{
++			{"set": map[string]any{"text": "must not commit"}},
++			{"set": map[string]any{"text": "must not commit"}, "ifVersion": before.Version},
++			{"set": map[string]any{"text": "must not commit"}, "ifStartedAt": d.startedAt.Format(time.RFC3339Nano)},
++			{"set": map[string]any{"text": "must not commit"}, "ifVersion": "", "ifStartedAt": ""},
++			{"set": map[string]any{}, "ifVersion": "", "ifStartedAt": ""},
++		} {
++			call(http.MethodPatch, objectPath+"/editor/editor_blocks/blocks/"+added.RecordIds[0], missing, http.StatusBadRequest)
++			var unchanged api.MarkdownDocument
++			require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &unchanged))
++			require.Equal(t, before, unchanged, "missing CAS must leave content and native editor version unchanged")
++		}
++	}
++	// Alternate legacy routes remain available, but every local managed write
++	// now uses the immutable class's final native writer fence.
++	legacyBlock := base + "/objects/" + objectID + "/editor/editor_blocks/blocks/" + added.RecordIds[0]
++	call(http.MethodPatch, legacyBlock, map[string]any{"set": map[string]any{"text": "legacy route with native managed fence"}}, http.StatusOK)
++	var legacy api.MarkdownDocument
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &legacy))
++	require.NotEqual(t, before.Version, legacy.Version)
++	require.Contains(t, legacy.Content, "legacy route with native managed fence")
++	call(http.MethodPatch, legacyBlock, map[string]any{}, http.StatusOK)
++	var noop api.MarkdownDocument
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &noop))
++	require.Equal(t, legacy, noop, "managed empty patch checks authority without appending")
++	before = legacy
 +	patch := map[string]any{"set": map[string]any{"text": "שינוי מאומת"},
 +		"ifVersion": before.Version, "ifStartedAt": d.startedAt.Format(time.RFC3339Nano)}
 +	var changed api.BlockConditionalPatchResponse
@@ -1090,6 +1296,21 @@ index 0000000..ab655ac
 +	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &after))
 +	require.Contains(t, after.Content, "שינוי מאומת")
 +	require.Equal(t, changed.EditorVersion, after.Version)
++
++	// Ordinary encrypted roots keep their existing unconditional/no-op API.
++	ordinaryPath := base + "/objects/" + ordinaryID
++	var ordinaryBlock api.ModifyResult
++	require.NoError(t, json.Unmarshal(call(http.MethodPost, base+"/pinkha/objects/"+ordinaryID+"/editor/editor_blocks/blocks",
++		map[string]any{"type": "paragraph", "text": "ordinary encrypted before"}, http.StatusCreated), &ordinaryBlock))
++	require.Len(t, ordinaryBlock.RecordIds, 1)
++	ordinaryPatch := ordinaryPath + "/editor/editor_blocks/blocks/" + ordinaryBlock.RecordIds[0]
++	call(http.MethodPatch, ordinaryPatch, map[string]any{"set": map[string]any{"text": "ordinary encrypted after"}}, http.StatusOK)
++	var ordinaryBefore, ordinaryAfter api.MarkdownDocument
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, ordinaryPath+"/editor/editor_blocks/markdown", nil, http.StatusOK), &ordinaryBefore))
++	call(http.MethodPatch, ordinaryPatch, map[string]any{}, http.StatusOK)
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, ordinaryPath+"/editor/editor_blocks/markdown", nil, http.StatusOK), &ordinaryAfter))
++	require.Equal(t, ordinaryBefore, ordinaryAfter)
++	require.Contains(t, ordinaryAfter.Content, "ordinary encrypted after")
 +
 +	call(http.MethodDelete, "/v1/auth", nil, http.StatusNoContent)
 +	call(http.MethodGet, markdownPath, nil, http.StatusUnauthorized)

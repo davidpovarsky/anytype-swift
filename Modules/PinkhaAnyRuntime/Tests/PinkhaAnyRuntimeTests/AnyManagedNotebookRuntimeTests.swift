@@ -72,6 +72,25 @@ final class AnyManagedNotebookRuntimeTests: XCTestCase {
                 XCTAssertEqual(error, .wrongWorkspace)
             }
 
+            let invalidEdits: [[String: AnyJSON]] = [
+                ["set": .object(["text": .string("must not commit")])],
+                ["set": .object(["text": .string("must not commit"), "type": .string("code")]),
+                 "unset": .array([]), "ifVersion": .string(initial.nativeVersion),
+                 "ifStartedAt": .string(initial.scope.engineStartedAt)]
+            ]
+            for fields in invalidEdits {
+                do {
+                    _ = try await transport.request(method: "PATCH",
+                        path: ["v1", "spaces", spaceID, "objects", objectID, "editor", "editor_blocks", "blocks", blockID],
+                        body: JSONEncoder().encode(AnyJSON.object(fields)))
+                    XCTFail("A request outside the paragraph CAS contract was forwarded.")
+                } catch let error as AnyEngineError {
+                    XCTAssertEqual(error, .invalidOperation("managed paragraph edit body"))
+                }
+            }
+            let afterRefusals = try await client.read(objectID: objectID)
+            XCTAssertEqual(afterRefusals, initial)
+
             let ordinary = try await http.requestJSON(method: "POST",
                 path: ["v1", "spaces", spaceID, "pinkha", "objects"],
                 body: .object(["type": .string("page"), "managedPlaintext": .bool(false)]))

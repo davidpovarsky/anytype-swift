@@ -57,6 +57,30 @@ final class AnyManagedDocumentTransportTests: XCTestCase {
         }
     }
 
+    func testParagraphEditRequiresExactTextCASAndCapturedRun() throws {
+        let valid: [String: AnyJSON] = ["set": .object(["text": .string("שלום")]),
+            "unset": .array([]), "ifVersion": .string("version"), "ifStartedAt": .string("run")]
+        try AnyManagedDocumentTransport.requireParagraphEdit(.object(valid), engineStartedAt: "run")
+        var invalid: [[String: AnyJSON]] = []
+        for key in ["set", "unset", "ifVersion", "ifStartedAt"] {
+            var fields = valid; fields.removeValue(forKey: key); invalid.append(fields)
+        }
+        for (key, value) in [
+            ("ifVersion", AnyJSON.string("")), ("ifStartedAt", .string("another-run")),
+            ("set", .object(["text": .integer(1)])),
+            ("set", .object(["text": .string("ok"), "type": .string("code")])),
+            ("set", .object(["nav.parentId": .string("foreign")])),
+            ("set", .object(["text": .string(String(repeating: "x", count: 65_537))])),
+            ("unset", .array([.string("text")])), ("unknown", .bool(true))
+        ] {
+            var fields = valid; fields[key] = value; invalid.append(fields)
+        }
+        for fields in invalid {
+            XCTAssertThrowsError(try AnyManagedDocumentTransport.requireParagraphEdit(
+                .object(fields), engineStartedAt: "run"))
+        }
+    }
+
     func testForeignSpaceControlsAndUnsupportedMutationsCannotBeForwarded() throws {
         for (method, path, body) in [
             ("GET", ["v1", "spaces", "other", "objects", document], nil),
