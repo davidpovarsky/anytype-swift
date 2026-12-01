@@ -1,0 +1,32 @@
+{
+  "schema": "pro02-structural-drain-acceptance-source-v1",
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "executionOwner": "PRO-02/native_editor",
+  "hostParent": "8b1f9e68c911bfefac38cafb729dee2066f33b43",
+  "hostTest": {
+    "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeStructuralDrainHTTPTests.swift",
+    "sha256": "4f6586d514c600e19217861bc17050f98806a91ecd57031e67d8a73dc84c438c",
+    "selector": "NativeStructuralDrainHTTPTests/testActualNativeLateACKRetainedWhileStoreDrains",
+    "conditions": ["DEBUG", "PINKHA_STRUCTURAL_HTTP_ACCEPTANCE", "canImport(Darwin)"]
+  },
+  "nativeFixture": {
+    "parent": "088f1f67c064cd0218b6490150ad098628f802ce",
+    "commit": "3d8c57a0b38f0b0cf2589d0739e605acc6ae9011",
+    "path": "any/internal/server/handlers_pinkha_structural_drain_bridge_test.go",
+    "sha256": "cf784e74390482cdc2082b4f44d841a9db63f1fc4f09ddc2a76ca93f44065533",
+    "selector": "TestStructuralDrainRealSwiftHTTPBridge",
+    "buildTag": "pinkha_structural_http_bridge",
+    "mobileBuild": false,
+    "productionSourceChanged": false
+  },
+  "environment": ["PINKHA_STRUCTURAL_DRAIN_HANDSHAKE", "PINKHA_STRUCTURAL_DRAIN_RESULT"],
+  "protocol": "pinkha-native-structural-drain-http-v1",
+  "expectedNativeGroupCommits": 1,
+  "responseBarrierDeadlineSeconds": 45,
+  "producerResultDeadlineSeconds": 300,
+  "productionCapabilitiesChanged": false,
+  "scope": "Original Store drain, late native ACK retention, same protected journal reopen and same original application owner",
+  "notClaimed": ["Managed wrapper runtime acceptance", "Production structural activation", "UI acceptance", "OS process restart", "Remote replication", "Three-app acceptance"],
+  "sourceValidation": ["Native gofmt parser only", "Scoped Git diff check"],
+  "executedTests": []
+}
