@@ -62,6 +62,10 @@ public struct OriginalNativeParagraphMigrationSource: Sendable {
                 let filesAfter = try await client.requestJSON(method: "GET", path: path + ["files"],
                     query: ["objectId": source.nativeObjectID, "limit": "1"],
                     maximumResponseBytes: 16 * 1024, authorize: { try await lease.validate() })
+                let typeInfoAfter = try await client.requestJSON(method: "GET", path: path + ["types", "page"],
+                    maximumResponseBytes: 32 * 1024, authorize: { try await lease.validate() })
+                let datasetsAfter = try await client.requestJSON(method: "GET", path: path + ["types", "page", "datasets"],
+                    maximumResponseBytes: 64 * 1024, authorize: { try await lease.validate() })
                 guard first.nativeVersion == second.nativeVersion,
                       try MigrationCodec.encode(first.snapshot.blocks.map(\.native)) ==
                           MigrationCodec.encode(second.snapshot.blocks.map(\.native)),
@@ -69,7 +73,9 @@ public struct OriginalNativeParagraphMigrationSource: Sendable {
                       MigrationCodec.exact(first.markdown, second.markdown),
                       try MigrationCodec.encode(object) == MigrationCodec.encode(objectAfter),
                       try MigrationCodec.encode(history) == MigrationCodec.encode(historyAfter),
-                      try MigrationCodec.encode(files) == MigrationCodec.encode(filesAfter) else { continue }
+                      try MigrationCodec.encode(files) == MigrationCodec.encode(filesAfter),
+                      try MigrationCodec.encode(typeInfo) == MigrationCodec.encode(typeInfoAfter),
+                      try MigrationCodec.encode(datasets) == MigrationCodec.encode(datasetsAfter) else { continue }
                 guard object["objectId"]?.string == source.nativeObjectID,
                       let row = object["record"],
                       MigrationCodec.exact(second.snapshot.title, row["any"]?["name"]?.string ?? "") else {

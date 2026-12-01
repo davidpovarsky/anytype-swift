@@ -19,6 +19,9 @@ final class ManagedMigrationTests: XCTestCase {
         let view = try AnyManagedMigrationJournal(journal: journal,
             accountID: fixture.scope.accountID, spaceID: fixture.scope.spaceID)
         var cases: [MigrationSourceArchive] = []
+        var blank = fixture.object.object!
+        blank["any"] = .object(["type": .string("page"), "name": .string("  \\n ")])
+        cases.append(fixture.archive(object: .object(blank)))
         var styled = fixture.block.object!
         styled["style"] = .object(["pinkhaWritingDirection": .string("rightToLeft")])
         cases.append(fixture.archive(block: .object(styled)))
