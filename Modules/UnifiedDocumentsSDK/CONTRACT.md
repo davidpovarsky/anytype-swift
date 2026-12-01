@@ -48,7 +48,7 @@ intent. `apply(_:)` writes only the existing supported block's text with the cap
 native version/run. Native rejection is a conflict; there is no unconditional retry.
 Unknown blocks/subtrees are read/preserve only; there is no whole-document Markdown rewrite.
 
-Acknowledgements distinguish historical creation, native accepted (current state
+Acknowledgements distinguish historical creation, signed historical mutation, native accepted (current state
 unverified), native accepted plus exact current readback, and explicit remote-peer
 observation. A successful local call or matching text is never remote convergence.
 A lost reply is unresolved until the original operation has authoritative evidence.
@@ -85,32 +85,59 @@ PDF/image/file MIME is retained; no binary asset is converted into text.
 
 ## Offline and change events
 
-`UnifiedDocumentOfflineQueue` uses the existing protected
+`ManagedDocumentsOfflineQueue` uses the existing protected
 AnyStructuralIntentJournal through `AnyManagedDocumentOutbox`, retaining complete
 operation input and original snapshot before dispatch. It is an operation journal,
 not a second document store. One unresolved operation per document is enforced.
 Reconnect only dispatches never-attempted entries under a newly validated matching
 account/Space. Attempted/unknown entries are retained for authoritative reconciliation.
-No run token or authorization secret is serialized.
+No authorization token or credential is serialized. The original non-secret
+CAS run timestamp is retained inside the first native mutation request for exact
+reconciliation after restart. The encoded intention bound is 384 KiB; larger
+requests fail explicitly rather than dropping fields.
 
 Local SDK change notifications are scoped observations for active-editor refresh.
 They do not imply server-wide push or peer delivery. Optional event providers must
 declare origin, reference, revision and observed acknowledgement strength.
 Native live-event support is advertised only when a real provider is attached.
 
-## Capabilities and planned lifecycle
+## Native lifecycle, query, history and events
 
-`capabilities()` returns the exact implemented operation/format support and limits.
-The first adapter supports resolve/read/list/create/creation status+explicit resume,
-existing text-field CAS edits, opaque preservation and managed assets.
-Delete/restore/history/search/tag editing/structural rich editing and automatic
-uncertain-write reconciliation remain explicitly unsupported until their native
-providers are supplied. Unsupported calls throw typed errors before side effects.
-These are interim gaps, not completion of the three-application acceptance task.
+Native capability `unifiedManagedMutations: 1` enables versioned operation UUIDs,
+signed-history reconciliation, field-specific metadata/title/tags and native bin
+trash/restore. Metadata captures the full original property `_ver` and positive
+`_applySeq`; it never uses a newly read token to overwrite a stale intent.
+The current receipt contract is `unified-managed-mutation-v1`. Reconcile sends the
+original input with `reconcileOnly: true`; missing evidence stays unresolved.
 
-The core protocol includes separate lifecycle/query/history and event boundaries.
-PRO-02's native owner is adding the real managed lifecycle endpoints separately.
-PRO-01 and PRO-03 consume versioned SDK commits; no consumer files are modified here.
+Native workspace query covers title/description, exact tags and active/trash/all
+states. Continuations bind exact query bytes and current account/workspace/Space
+owner generation. Signed history and historical projections remain opaque native
+data, with their historical versions separate from live editor CAS.
+
+The native properties and text datasets are separate mutation operations. An
+atomic title+source save is not advertised. Consumers must expose partial outcomes
+or save explicit fields separately; see INTEGRATION.md.
+
+`localChanges()` publishes only adapter observations. `watch(references:)`
+(the Swift call is `watch(_:pollingInterval:)`) is bounded opt-in original-native
+polling: max eight references, 250 ms–60 s interval, cancellation and failure on
+old owner/ACL. It has its own `nativePollingEvents` capability. A real attached
+event provider alone enables `nativeChangeEvents`. Neither mechanism fabricates
+remote-peer ACK or sync completion. Observation revision is only a refresh token.
+
+## Capability discovery
+
+`capabilities()` exposes implemented/observed native operations and limits.
+Existing engine versions retain text PATCH/creation behavior. Native extensions
+are selected only when advertised and confirmed by the bound capability endpoint.
+Assets require the actual `managedDocumentAssets: 1` bit; older unadvertised
+binaries are not inferred to support it. The attached queue's own
+`capabilities(using:)` adds `durableOfflineQueue`.
+
+Unsupported structural object rewrites remain explicit. There is no full-text
+body search, full rich AsciiDoc conversion, or automatic legacy uncertain-PATCH
+replay. These limits do not claim full three-application acceptance.
 
 ## Required new acceptance
 
