@@ -137,11 +137,17 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
             path[5] == "managed-documents" else { return false }
         if path.count == 6 { return method == "POST" }
         if path.count == 7 {
-            return method == "GET" || (method == "POST" && path[6] == "query")
+            return method == "GET" || (method == "POST" && ["query", "creations"].contains(path[6]))
         }
         if path.count == 8 {
-            return (method == "GET" && path[7] == "object") ||
+            if path[6] == "creations" {
+                return method == "GET" && canonicalManagedCreationUUID(path[7])
+            }
+            return (method == "GET" && ["object", "identity"].contains(path[7])) ||
                 (method == "POST" && path[7] == "query")
+        }
+        if path.count == 9, path[6] == "creations", path[8] == "resume" {
+            return method == "POST" && canonicalManagedCreationUUID(path[7])
         }
         guard path.count >= 10, path[7] == "editor", path[8] == "editor_blocks" else { return false }
         if path.count == 10 {
@@ -149,6 +155,11 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
                 (method == "POST" && path[9] == "blocks")
         }
         return method == "PATCH" && path[9] == "blocks"
+    }
+
+    private static func canonicalManagedCreationUUID(_ value: String) -> Bool {
+        guard let id = UUID(uuidString: value), value != "00000000-0000-0000-0000-000000000000" else { return false }
+        return value.utf8.elementsEqual(id.uuidString.lowercased().utf8)
     }
 
     private static func validIdentity(_ value: String) -> Bool {

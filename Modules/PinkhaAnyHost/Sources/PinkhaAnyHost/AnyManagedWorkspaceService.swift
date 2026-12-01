@@ -18,6 +18,13 @@ public struct AnyManagedWorkspaceCreationReceipt: Sendable, Equatable {
     public let creationID: UUID
     public let objectID: String
     public let firstParagraphID: String
+    /// Original creation acknowledgment; modified content must be read afresh.
+    public let state: AnyManagedWorkspaceCreationRecoveryState
+    public init(creationID: UUID, objectID: String, firstParagraphID: String,
+                state: AnyManagedWorkspaceCreationRecoveryState = .complete) {
+        self.creationID = creationID; self.objectID = objectID
+        self.firstParagraphID = firstParagraphID; self.state = state
+    }
 }
 
 public struct AnyManagedWorkspacePendingCreation: Sendable, Equatable, Identifiable {
@@ -25,8 +32,15 @@ public struct AnyManagedWorkspacePendingCreation: Sendable, Equatable, Identifia
     public let creationID: UUID
     public let fingerprint: String
     public let objectID: String?
-    /// This metadata cannot reconstruct a title/body or authorize another create.
-    public var requiresOriginalInputForReconciliation: Bool { true }
+    public let contract: String
+    /// V2 status can recover native IDs from metadata alone; resuming a partial
+    /// creation still requires its original input and an explicit action.
+    public var requiresOriginalInputForReconciliation: Bool { contract != AnyManagedNativeCreationPlan.contract }
+    public init(creationID: UUID, fingerprint: String, objectID: String?,
+                contract: String = "pinkha-managed-document-workflow/v1") {
+        self.creationID = creationID; self.fingerprint = fingerprint
+        self.objectID = objectID; self.contract = contract
+    }
 }
 
 /// One immutable, bounded creation plan. The first paragraph has a deterministic
@@ -155,6 +169,7 @@ public struct AnyManagedWorkspaceService: Sendable {
     private let documents: AnyManagedDocumentTransport
     private let journal: AnyProtectedCreationJournal
     private let workflow: AnyManagedDocumentWorkflow
+    private let nativeWorkflow: AnyManagedNativeCreationWorkflow
 
     public static func attach(client: AnyHTTPClient, session: AnyApplicationSession,
                               journal: AnyProtectedCreationJournal,
@@ -168,6 +183,9 @@ public struct AnyManagedWorkspaceService: Sendable {
         try await session.perform { lease in
             let value = try await client.requestJSON(method: "GET", path: ["v1", "pinkha", "capabilities"])
             guard value["managedDocumentWorkspace"]?.integer == 1,
+                  value["managedDocumentCreation"]?.integer == 2,
+                  value["managedDocumentCreationResume"]?.integer == 1,
+                  value["managedDocumentLogicalIdentity"]?.integer == 1,
                   value["currentWriterObjectCreate"]?.integer == 1,
                   value["currentWriterBlockCreate"]?.integer == 1 else {
                 throw AnyEngineError.incompatibleSchema("managed workspace native contract")
@@ -184,7 +202,13 @@ public struct AnyManagedWorkspaceService: Sendable {
                 try await blocks.ensureManagedInitialParagraph(intent, transport: documents,
                     authorize: authorize, onNativeConfirmed: confirmed)
             })
-        return .init(documents: documents, journal: journal, workflow: workflow)
+        let nativeWorkflow = AnyManagedNativeCreationWorkflow(journal: journal,
+            request: { method, suffix, body, authorize in
+                try await documents.boundRequest(method: method, suffix: suffix,
+                                                  body: body, authorize: authorize)
+            })
+        return .init(documents: documents, journal: journal, workflow: workflow,
+                     nativeWorkflow: nativeWorkflow)
     }
 
     public func validate() async throws { try await documents.validate() }
@@ -253,32 +277,84 @@ public struct AnyManagedWorkspaceService: Sendable {
 
     public func create(creationID: UUID, title: String,
                        initialParagraph: String) async throws -> AnyManagedWorkspaceCreationReceipt {
-        let plan = try AnyManagedWorkspaceCreationPlan(workspace: documents.owner.workspace,
+        let legacy = try AnyManagedWorkspaceCreationPlan(workspace: documents.owner.workspace,
             creationID: creationID, title: title, initialParagraph: initialParagraph)
         return try await documents.owner.perform { lease in
-            try await workflow.create(plan, authorize: { try await lease.validate() })
+            if try await journal.lookup(legacy.identity) != nil {
+                guard let receipt = try await workflow.reconcile(legacy, authorize: { try await lease.validate() }) else {
+                    throw AnyNativeCreationError.writeUncertain
+                }
+                return receipt
+            }
+            let plan = try AnyManagedNativeCreationPlan(workspace: documents.owner.workspace,
+                creationID: creationID, title: title, initialParagraph: initialParagraph)
+            return try await nativeWorkflow.create(plan, authorize: { try await lease.validate() })
         }
     }
 
     public func reconcile(creationID: UUID, title: String,
                           initialParagraph: String) async throws -> AnyManagedWorkspaceCreationReceipt? {
-        let plan = try AnyManagedWorkspaceCreationPlan(workspace: documents.owner.workspace,
+        let legacy = try AnyManagedWorkspaceCreationPlan(workspace: documents.owner.workspace,
             creationID: creationID, title: title, initialParagraph: initialParagraph)
         return try await documents.owner.perform { lease in
-            try await workflow.reconcile(plan, authorize: { try await lease.validate() })
+            if try await journal.lookup(legacy.identity) != nil {
+                return try await workflow.reconcile(legacy, authorize: { try await lease.validate() })
+            }
+            let plan = try AnyManagedNativeCreationPlan(workspace: documents.owner.workspace,
+                creationID: creationID, title: title, initialParagraph: initialParagraph)
+            return try await nativeWorkflow.reconcile(plan, authorize: { try await lease.validate() })
+        }
+    }
+
+    /// Metadata-only native reads. This never resumes or allocates a creation.
+    public func creationRecovery(creationID: UUID) async throws -> AnyManagedWorkspaceCreationRecovery {
+        try await documents.owner.perform { lease in
+            let mutationID = creationID.uuidString.replacingOccurrences(of: "-", with: "").lowercased()
+            let legacy = try await journal.records(kind: "managedDocumentWorkflow")
+                .filter { $0.identity.mutationID == mutationID }
+            let native = try await journal.records(kind: AnyManagedNativeCreationPlan.journalKind)
+                .filter { $0.identity.mutationID == mutationID }
+            guard legacy.count + native.count == 1 else { throw AnyNativeCreationError.invalidIntent }
+            if let record = legacy.first {
+                try await lease.validate()
+                return .init(creationID: creationID, state: .legacyUnresolved,
+                             objectID: record.state.objectID, firstParagraphID: nil)
+            }
+            return try await nativeWorkflow.recover(native[0].identity, authorize: { try await lease.validate() })
+        }
+    }
+
+    /// Explicit user action, separate from reconciliation. The native resume
+    /// route atomically requires the same existing intent; absence cannot create.
+    public func resumeOriginalCreation(creationID: UUID, title: String,
+                                       initialParagraph: String) async throws -> AnyManagedWorkspaceCreationReceipt {
+        let legacy = try AnyManagedWorkspaceCreationPlan(workspace: documents.owner.workspace,
+            creationID: creationID, title: title, initialParagraph: initialParagraph)
+        let plan = try AnyManagedNativeCreationPlan(workspace: documents.owner.workspace,
+            creationID: creationID, title: title, initialParagraph: initialParagraph)
+        return try await documents.owner.perform { lease in
+            guard try await journal.lookup(legacy.identity) == nil else {
+                throw AnyEngineError.invalidOperation("legacy managed creation cannot use native v2 resume")
+            }
+            return try await nativeWorkflow.resumeOriginal(plan, authorize: { try await lease.validate() })
         }
     }
 
     public func pendingCreations() async throws -> [AnyManagedWorkspacePendingCreation] {
         try await documents.owner.perform { lease in
-            let records = try await journal.records(kind: "managedDocumentWorkflow")
-            let result = try records.compactMap { record -> AnyManagedWorkspacePendingCreation? in
+            let legacy = try await journal.records(kind: "managedDocumentWorkflow")
+            let native = try await journal.records(kind: AnyManagedNativeCreationPlan.journalKind)
+            var seen = Set<String>()
+            let result = try (legacy + native).compactMap { record -> AnyManagedWorkspacePendingCreation? in
+                guard seen.insert(record.identity.mutationID).inserted else { throw AnyNativeCreationError.corruptJournal }
                 if case .verified = record.state { return nil }
                 return .init(creationID: try AnyManagedWorkspaceCreationPlan.uuid(mutationID: record.identity.mutationID),
-                    fingerprint: record.identity.fingerprint, objectID: record.state.objectID)
+                    fingerprint: record.identity.fingerprint, objectID: record.state.objectID,
+                    contract: record.identity.kind == AnyManagedNativeCreationPlan.journalKind
+                        ? AnyManagedNativeCreationPlan.contract : "pinkha-managed-document-workflow/v1")
             }
             try await lease.validate()
-            return result
+            return result.sorted { $0.creationID.uuidString < $1.creationID.uuidString }
         }
     }
 }

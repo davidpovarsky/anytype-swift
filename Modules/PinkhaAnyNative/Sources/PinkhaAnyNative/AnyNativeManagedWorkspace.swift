@@ -67,6 +67,18 @@ public final class AnyNativeManagedWorkspace {
         }
     }
 
+    public func creationRecovery(creationID: UUID) async throws -> AnyManagedWorkspaceCreationRecovery {
+        try await perform { service in try await service.creationRecovery(creationID: creationID) }
+    }
+
+    public func resumeOriginalCreation(creationID: UUID, title: String,
+                                       initialParagraph: String) async throws -> AnyManagedWorkspaceCreationReceipt {
+        try await perform { service in
+            try await service.resumeOriginalCreation(creationID: creationID, title: title,
+                                                     initialParagraph: initialParagraph)
+        }
+    }
+
     public func pendingCreations() async throws -> [AnyManagedWorkspacePendingCreation] {
         try await perform { service in try await service.pendingCreations() }
     }

@@ -45,6 +45,13 @@ final class AnyManagedWorkspaceNativeTests: XCTestCase {
             XCTAssertEqual(receipt.creationID, creationID)
             XCTAssertFalse(receipt.objectID.isEmpty)
             XCTAssertFalse(receipt.firstParagraphID.isEmpty)
+            XCTAssertEqual(receipt.state, .complete)
+            let recoveredWithoutInput = try await first.creationRecovery(creationID: creationID)
+            XCTAssertEqual(recoveredWithoutInput.receipt, receipt)
+            XCTAssertFalse(recoveredWithoutInput.canResumeOriginal)
+            let historicalResume = try await first.resumeOriginalCreation(creationID: creationID,
+                title: title, initialParagraph: paragraph)
+            XCTAssertEqual(historicalResume, receipt)
             let repeated = try await first.create(creationID: creationID, title: title,
                                                    initialParagraph: paragraph)
             XCTAssertEqual(repeated, receipt)
@@ -98,6 +105,9 @@ final class AnyManagedWorkspaceNativeTests: XCTestCase {
             let restoredReceipt = try await reopened.reconcile(creationID: creationID, title: title,
                                                                initialParagraph: paragraph)
             XCTAssertEqual(restoredReceipt, receipt)
+            let restoredMetadata = try await reopened.creationRecovery(creationID: creationID)
+            XCTAssertEqual(restoredMetadata.receipt, receipt)
+            XCTAssertEqual(restoredMetadata.state, .complete)
             let restoredPage = try await reopened.list()
             XCTAssertEqual(restoredPage.documents.map(\.id), [receipt.objectID])
             XCTAssertEqual(restoredPage.documents.first?.title, title)

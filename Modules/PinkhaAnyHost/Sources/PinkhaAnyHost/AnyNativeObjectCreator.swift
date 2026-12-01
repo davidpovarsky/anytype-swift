@@ -26,7 +26,7 @@ public struct AnyNativeCreationIdentity: Codable, Equatable, Sendable {
     public init(workspace: AnyTorahWorkspace, mutationID: String,
                 kind: String, fingerprint: String) throws {
         guard Self.isHex(mutationID, count: 32), Self.isHex(fingerprint, count: 64),
-              ["object", "editorBlock", "fileAttachment", "managedDocumentWorkflow"].contains(kind) else { throw AnyNativeCreationError.invalidIntent }
+              ["object", "editorBlock", "fileAttachment", "managedDocumentWorkflow", "managedDocumentNativeV2"].contains(kind) else { throw AnyNativeCreationError.invalidIntent }
         self.workspace = workspace; self.mutationID = mutationID
         self.kind = kind; self.fingerprint = fingerprint
     }

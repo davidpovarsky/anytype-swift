@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-GRAPH_SHA = "a2535045da8b67311c864826490422351731fc65de89515adfef74723fdb425d"
+GRAPH_SHA = "a2c518a3053d2c27ba77d9bcd792d27dcc8eb7621dac20c1e2e260c9da630be9"
 WORKSPACE_SUM_SHA = "161b3540da802c569e9a71805c179abebe2e258c9e93f5ba46dadd643c666023"
 NATIVE_PREFIXES = {
     "github.com/anyproto/any": "any",

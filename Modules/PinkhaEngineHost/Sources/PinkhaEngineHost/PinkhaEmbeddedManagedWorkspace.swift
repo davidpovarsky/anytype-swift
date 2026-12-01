@@ -24,10 +24,27 @@ public final class PinkhaEmbeddedManagedWorkspace {
         public let nextCursor: String?
     }
 
+    public typealias CreationRecoveryState = AnyManagedWorkspaceCreationRecoveryState
+
     public struct CreationReceipt: Sendable, Equatable {
         public let creationID: UUID
         public let objectID: String
         public let firstParagraphID: String
+        public let state: CreationRecoveryState
+    }
+
+    public struct CreationRecovery: Sendable, Equatable {
+        public let creationID: UUID
+        public let state: CreationRecoveryState
+        public let objectID: String?
+        public let firstParagraphID: String?
+        public var canResumeOriginal: Bool { state.canResumeOriginal }
+        public var receipt: CreationReceipt? {
+            guard state == .complete || state == .completeModified,
+                  let objectID, let firstParagraphID else { return nil }
+            return .init(creationID: creationID, objectID: objectID,
+                         firstParagraphID: firstParagraphID, state: state)
+        }
     }
 
     public struct PendingCreation: Sendable, Equatable, Identifiable {
@@ -35,7 +52,8 @@ public final class PinkhaEmbeddedManagedWorkspace {
         public let creationID: UUID
         public let fingerprint: String
         public let objectID: String?
-        public var requiresOriginalInputForReconciliation: Bool { true }
+        public let contract: String
+        public var requiresOriginalInputForReconciliation: Bool { contract != "pinkha-managed-document-creation-v2" }
     }
 
     public let scope: Scope
@@ -81,7 +99,7 @@ public final class PinkhaEmbeddedManagedWorkspace {
         let receipt = try await workspace.create(creationID: creationID, title: title,
                                                  initialParagraph: initialParagraph)
         return .init(creationID: receipt.creationID, objectID: receipt.objectID,
-                     firstParagraphID: receipt.firstParagraphID)
+                     firstParagraphID: receipt.firstParagraphID, state: receipt.state)
     }
 
     /// Reuses the original journal identities. Nil means unresolved; it never
@@ -91,12 +109,31 @@ public final class PinkhaEmbeddedManagedWorkspace {
         guard let receipt = try await workspace.reconcile(creationID: creationID, title: title,
                                                           initialParagraph: initialParagraph) else { return nil }
         return .init(creationID: receipt.creationID, objectID: receipt.objectID,
-                     firstParagraphID: receipt.firstParagraphID)
+                     firstParagraphID: receipt.firstParagraphID, state: receipt.state)
+    }
+
+    /// Read-only recovery using retained metadata, even when title/body is no
+    /// longer in memory. Legacy v1 results remain explicitly unresolved.
+    public func creationRecovery(creationID: UUID) async throws -> CreationRecovery {
+        let result = try await workspace.creationRecovery(creationID: creationID)
+        return .init(creationID: result.creationID, state: result.state,
+                     objectID: result.objectID, firstParagraphID: result.firstParagraphID)
+    }
+
+    /// Separate explicit action. Requires matching original input and a fresh
+    /// partial native receipt. The server refuses absent/unknown intents under
+    /// its creation lock; this operation never falls back to a fresh create.
+    public func resumeOriginalCreation(creationID: UUID, title: String,
+                                       initialParagraph: String) async throws -> CreationReceipt {
+        let receipt = try await workspace.resumeOriginalCreation(creationID: creationID,
+            title: title, initialParagraph: initialParagraph)
+        return .init(creationID: receipt.creationID, objectID: receipt.objectID,
+                     firstParagraphID: receipt.firstParagraphID, state: receipt.state)
     }
 
     public func pendingCreations() async throws -> [PendingCreation] {
         try await workspace.pendingCreations().map {
-            .init(creationID: $0.creationID, fingerprint: $0.fingerprint, objectID: $0.objectID)
+            .init(creationID: $0.creationID, fingerprint: $0.fingerprint, objectID: $0.objectID, contract: $0.contract)
         }
     }
 

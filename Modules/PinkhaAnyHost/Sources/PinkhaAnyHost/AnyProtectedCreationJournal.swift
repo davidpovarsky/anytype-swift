@@ -132,7 +132,7 @@ public actor AnyProtectedCreationJournal: AnyNativeCreationJournaling {
     /// does not recover lost content or grant permission to redispatch a create.
     public func records(kind: String) throws -> [AnyNativeCreationJournalRecord] {
         guard !poisoned else { throw AnyNativeCreationError.journalUnavailable }
-        guard ["object", "editorBlock", "fileAttachment", "managedDocumentWorkflow"].contains(kind) else {
+        guard ["object", "editorBlock", "fileAttachment", "managedDocumentWorkflow", "managedDocumentNativeV2"].contains(kind) else {
             throw AnyNativeCreationError.invalidIntent
         }
         return entries.values.filter { $0.identity.kind == kind }
