@@ -57,7 +57,7 @@ public struct AnyManagedAssetPage: Sendable, Decodable {
 /// A complete, bounded file selection held in memory for this one dispatch.
 /// The filename and URL never enter the account journal or the request path.
 public struct AnyManagedAssetSource: Sendable {
-    public static let maximumBytes = 64 * 1024
+    public static let maximumBytes = 4 * 1024 * 1024
     public let size: Int64
     public let sha256: String
     let bytes: Data
@@ -201,7 +201,8 @@ extension AnyHTTPClient {
         try await requireNativeAccountRun(binding)
         try await authorize()
         try Task.checkCancellation()
-        let transport = ManagedAssetResponse()
+        let limit = path.last == "content" ? AnyManagedAssetSource.maximumBytes : 64 * 1024
+        let transport = ManagedAssetResponse(maximumBytes: limit)
         let bytes: Data
         let response: URLResponse
         do {
@@ -231,10 +232,15 @@ extension AnyHTTPClient {
 /// The delegate has a serial callback queue. The lock only coordinates the
 /// task's installation and cancellation with its async owner.
 private final class ManagedAssetResponse: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+    private let maximumBytes: Int
     private var bytes = Data()
     private let lock = NSLock()
     private var task: URLSessionDataTask?
     private var canceled = false
+
+    init(maximumBytes: Int) {
+        self.maximumBytes = maximumBytes
+    }
 
     func read(_ request: URLRequest) async throws -> (Data, URLResponse) {
         let config = URLSessionConfiguration.ephemeral
@@ -274,7 +280,7 @@ private final class ManagedAssetResponse: NSObject, URLSessionDataDelegate, @unc
     }
 
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
-        guard data.count <= AnyManagedAssetSource.maximumBytes - bytes.count else {
+        guard data.count <= maximumBytes - bytes.count else {
             exceeded = true
             dataTask.cancel()
             return
