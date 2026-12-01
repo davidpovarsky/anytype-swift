@@ -1,0 +1,62 @@
+{
+  "bootRetryAdded": false,
+  "files": {
+    ".github/workflows/otzaria-current-original-sdk.yml": {
+      "bytes": 7313,
+      "clauses": [
+        {
+          "firstLine": 1,
+          "lastLine": 25,
+          "text": "name: Otzaria current original SDK\n\non:\n  push:\n    branches:\n      - codex/otzaria-wave1-sdk-shared-deps-20261129\n\npermissions:\n  contents: write\n  actions: read\n\nconcurrency:\n  group: otzaria-current-original-sdk-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n  original-editor-framework:\n    runs-on: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && fromJSON('[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-original-sdk-20261130\",\"otzaria-original-sdk-debug-20261130\"]') || 'xcode-27' }}\n    timeout-minutes: 240\n    outputs:\n      packet_asset_id: ${{ steps.sdk.outputs.packet_asset_id }}\n      packet_sha256: ${{ steps.sdk.outputs.packet_sha256 }}\n    env:\n      OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE || '' }}\n      DEVELOPER_DIR: ${{ vars.OTZARIA_ORIGINAL_SDK_RUNNER_ROUTE == 'scaleway-mac-sdk-20261130' && '/Applications/Xcode.app/Contents/Developer' || '/Applications/Xcode_27.app/Contents/Developer' }}"
+        }
+      ],
+      "sha256": "360b2acfb37823fb0ff28f15d4f25297f6572da02ee678162eb524538e812a8b",
+      "source": "38d217775b3ef8ec82d76ac82699db339708c265"
+    },
+    "Tools/OriginalEditor/HostedRelease/run_release.py": {
+      "bytes": 37011,
+      "clauses": [
+        {
+          "firstLine": 31,
+          "lastLine": 55,
+          "text": "def preflight(root, evidence, execution, platform_name):\n    xcode = command(['xcodebuild', '-version'], root, evidence, 'actual-xcode', 30).strip()\n    require(xcode == 'Xcode 27.0\\nBuild version 27A266a', 'Unreviewed actual Xcode toolchain')\n    sdk = command(['xcrun', '--sdk', platform_name, '--show-sdk-version'], root, evidence, 'actual-sdk', 30).strip()\n    require(sdk.split('.')[0] == '27', 'Unreviewed actual Release SDK')\n    sdk_path = command(['xcrun', '--sdk', platform_name, '--show-sdk-path'], root, evidence, 'actual-sdk-path', 30).strip()\n    swift = command(['xcrun', 'swiftc', '--version'], root, evidence, 'actual-swift', 30).strip()\n    require(swift, 'Actual Release Swift toolchain observation is absent')\n    result = {'status': 'PREFLIGHT_PASS_UI_NOT_RUN', 'source_sha': execution['source_sha'],\n              'run_id': execution['execution_id'], 'run_attempt': '1', 'platform': platform_name,\n              'xcode': xcode, 'swift': swift, 'sdk': sdk, 'sdk_path': sdk_path, 'selected': {}}\n    write(evidence / 'preflight.json', result)\n    if platform_name == 'iphonesimulator':\n        sys.path.insert(0, str(root / 'Tools/PinkhaSimulatorGate'))\n        from preflight import select_pairs\n        observed = json.loads(command(['xcrun', 'simctl', 'list', '--json'], root, evidence, 'simulator-inventory', 30))\n        runtime, devices = select_pairs(observed)\n        device = devices['ipad']\n        name = 'OriginalEditor-Release-' + execution['execution_id'] + '-ipad'\n        udid = command(['xcrun', 'simctl', 'create', name, device['identifier'], runtime['identifier']],\n                       root, evidence, 'create-owned-simulator', 60).strip()\n        require(re.fullmatch(r'[A-Fa-f0-9-]{36}', udid), 'Malformed owned Release simulator UUID')\n        result['selected']['ipad'] = {'udid': udid, 'name': name, 'device': device, 'runtime': runtime}\n        write(evidence / 'preflight.json', result)\n    return result"
+        },
+        {
+          "firstLine": 126,
+          "lastLine": 143,
+          "text": "def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, receipt):\n    from framework_products import verify_observation\n    from release_consumer_failure_capture import combine_launch_help, prepare_launch_capture\n    udid = preflight_value['selected']['ipad']['udid']\n    bundle_id = 'org.otzaria.acceptance.original-editor'\n    from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer\n    boot_owned_consumer_simulator(root, evidence, udid, command,\n                                  status_label='owned-simulator-bootstatus')\n    install_signed_consumer(root, evidence, app, udid, command)\n    installed = command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'app'],\n                        root, evidence, 'consumer-app-container', 30).strip()\n    data = Path(command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'data'],\n                        root, evidence, 'consumer-data-container', 30).strip())\n    require(Path(installed).is_dir() and data.is_dir() and udid in Path(installed).parts and udid in data.parts,\n            'Release consumer containers are outside the owned Simulator')\n    help_stdout = command(['xcrun', 'simctl', 'help', 'launch'], root, evidence, 'actual-simctl-launch-help', 15)\n    launch_help = combine_launch_help(help_stdout, (evidence / 'actual-simctl-launch-help.stderr.log').read_text(errors='replace'))\n    for language in ['en', 'he']:"
+        }
+      ],
+      "sha256": "085a897eddbd11097951f005590512163ffd040635713ba966d76cf0dec72d61",
+      "source": "38d217775b3ef8ec82d76ac82699db339708c265"
+    },
+    "Tools/OriginalEditor/hosted_consumer_install.py": {
+      "bytes": 7361,
+      "clauses": [
+        {
+          "firstLine": 94,
+          "lastLine": 162,
+          "text": "def boot_owned_consumer_simulator(root, evidence, udid, command, *,\n                                  status_label=\"boot-status\"):\n    \"\"\"Observe one actual cold boot; command success is not SDK qualification.\"\"\"\n    root, evidence = Path(root), Path(evidence)\n    if not re.fullmatch(r\"[A-Fa-f0-9-]{36}\", udid):\n        raise RuntimeError(\"Malformed simulator identifier\")\n    if status_label not in {\"boot-status\", \"owned-simulator-bootstatus\"}:\n        raise RuntimeError(\"Unknown original boot-status evidence label\")\n    value = {\n        \"schema\": \"otzaria.hosted-consumer-boot/1\",\n        \"status\": \"STARTED\",\n        \"runtime_qualified\": False,\n        \"automatic_retry\": False,\n        \"attempts\": 1,\n        \"udid\": udid,\n        \"boot_timeout_seconds\": BOOT_TIMEOUT_SECONDS,\n        \"boot_status_timeout_seconds\": BOOT_STATUS_TIMEOUT_SECONDS,\n        \"started_unix\": time.time(),\n        \"free_bytes_before\": shutil.disk_usage(root).free,\n        \"failure_diagnostics\": [],\n        \"phase\": \"BOOT_COMMAND\",\n    }\n    receipt = evidence / \"consumer-boot.json\"\n    write(receipt, value)\n    try:\n        command([\"xcrun\", \"simctl\", \"boot\", udid],\n                root, evidence, \"boot-owned-simulator\", BOOT_TIMEOUT_SECONDS)\n        value.update(phase=\"BOOT_STATUS\", boot_command_finished_unix=time.time())\n        write(receipt, value)\n        command([\"xcrun\", \"simctl\", \"bootstatus\", udid, \"-b\"],\n                root, evidence, status_label, BOOT_STATUS_TIMEOUT_SECONDS)\n    except InterruptedError:\n        raise\n    except Exception as failure:\n        value.update(status=\"FAIL\", error_type=type(failure).__name__, error=str(failure))\n        # One finite diagnostic pass preserves the original failure. It never\n        # boots, erases, shuts down or otherwise modifies another simulator.\n        diagnostic_commands = [\n            (\"boot-failure-device-state\", [\"xcrun\", \"simctl\", \"list\", \"devices\", \"-j\"], 15),\n            (\"boot-failure-services\", [\"xcrun\", \"simctl\", \"spawn\", udid,\n                                       \"launchctl\", \"print\", \"system\"], 15),\n            (\"boot-failure-host-events\", [\"log\", \"show\", \"--style\", \"json\",\n                \"--last\", \"10m\", \"--predicate\",\n                '(subsystem BEGINSWITH \"com.apple.CoreSimulator\") AND '\n                'eventMessage CONTAINS \"' + udid + '\"'], 30),\n        ]\n        for label, argv, seconds in diagnostic_commands:\n            item = {\"label\": label, \"timeout_seconds\": seconds}\n            try:\n                command(argv, root, evidence, label, seconds)\n                item[\"status\"] = \"CAPTURED\"\n            except InterruptedError:\n                raise\n            except Exception as diagnostic_failure:\n                item.update(status=\"CAPTURE_FAILED\", error_type=type(diagnostic_failure).__name__,\n                            error=str(diagnostic_failure))\n            value[\"failure_diagnostics\"].append(item)\n        try:\n            value.update(finished_unix=time.time(), free_bytes_after=shutil.disk_usage(root).free)\n            write(receipt, value)\n        except InterruptedError:\n            raise\n        except BaseException:\n            pass\n        raise\n    value.update(status=\"BOOT_COMMAND_PASS_RUNTIME_NOT_QUALIFIED\", phase=\"BOOT_STATUS_COMPLETE\",\n                 finished_unix=time.time(), free_bytes_after=shutil.disk_usage(root).free)\n    write(receipt, value)\n    return value"
+        }
+      ],
+      "sha256": "1d492296b00819a8e5b839990897479450ad0c0f837d592116acffe7f07ca8dc",
+      "source": "38d217775b3ef8ec82d76ac82699db339708c265"
+    },
+    "Tools/OriginalEditor/hosted_sdk_job.py": {
+      "bytes": 26533,
+      "clauses": [
+        {
+          "firstLine": 98,
+          "lastLine": 118,
+          "text": "def admit(root, control, *, job_id='original-editor-framework', job_name='original-editor-framework'):\n    require(os.environ.get('GITHUB_ACTIONS') == 'true'\n            and os.environ.get('GITHUB_REPOSITORY') == REPOSITORY\n            and os.environ.get('GITHUB_REF') == 'refs/heads/' + HOSTED_BRANCH\n            and os.environ.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + HOSTED_WORKFLOW + '@refs/heads/' + HOSTED_BRANCH\n            and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'\n            and os.environ.get('GITHUB_JOB') == job_id\n            and os.environ.get('GITHUB_SHA') == git(root, 'rev-parse', 'HEAD')\n            and git(root, 'branch', '--show-current') == HOSTED_BRANCH\n            and platform.system() == 'Darwin' and platform.machine() == 'arm64'\n            and not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Actual isolated hosted SDK execution required')\n    validate_environment(root)\n    value = api('repos/' + REPOSITORY + '/actions/runs/' + os.environ['GITHUB_RUN_ID'])\n    require(value['head_sha'] == os.environ['GITHUB_SHA'] and value['head_branch'] == HOSTED_BRANCH\n            and value['path'] == HOSTED_WORKFLOW and value['event'] == 'push' and value['run_attempt'] == 1,\n            'Current hosted SDK GitHub run metadata differs')\n    jobs = api('repos/' + REPOSITORY + '/actions/runs/' + os.environ['GITHUB_RUN_ID'] + '/jobs')['jobs']\n    selected = [job for job in jobs if job['name'] == job_name]\n    require(len(selected) == 1 and selected[0]['run_id'] == int(os.environ['GITHUB_RUN_ID'])\n            and selected[0]['status'] == 'in_progress',\n            'Current SDK job must use the actual existing hosted Apple runner')"
+        }
+      ],
+      "sha256": "4cf027dd5c09aed8411bd61e408b42848751bfed6398e2f1cda7415aa9c7b3bd",
+      "source": "38d217775b3ef8ec82d76ac82699db339708c265"
+    }
+  },
+  "runAttemptRequirementChanged": false,
+  "schema": "otzaria.original-sdk-recovery-entry-contract/1",
+  "source": "38d217775b3ef8ec82d76ac82699db339708c265",
+  "workflowDispatchAdded": false
+}

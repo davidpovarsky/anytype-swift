@@ -1,0 +1,547 @@
+{
+  "attempt": 1,
+  "capacityEvidence": {
+    "first": {
+      "free_bytes": 38575865856,
+      "observed_unix": 1796108702.621141,
+      "phase": "original-release-acceptance"
+    },
+    "last": {
+      "free_bytes": 18612654080,
+      "observed_unix": 1796112749.603206,
+      "phase": "original-release-acceptance"
+    },
+    "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\000-CAPACITY.jsonl",
+    "records": 120,
+    "sha256": "11b4d46abf13b597a0e208f97bd7ad77b578ecd54e830ae43a51d0fdaf4f23f8"
+  },
+  "commands": [
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\003-original-release-acceptance.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-controller/original-release-acceptance.command.json",
+      "record": {
+        "argv": [
+          "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/Tools/OriginalEditor/HostedRelease/run_release.py",
+          "--root",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "--control-root",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+          "--evidence",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence",
+          "--work",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-work",
+          "--abi-execution",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-controller/DEBUG_PRODUCER_CONTEXT.json",
+          "--abi-execution-sha256",
+          "905616e32c61b9d2a84456aa7550a30bca4b9c9c439d552b34e91954d41dda59",
+          "--abi-source-before",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-controller/debug-source_before.json",
+          "--abi-receipt",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-controller/NATIVE_DONOR_INPUT.json",
+          "--abi-sha256",
+          "90536d97adf19d37b037b4ed3e7d6c37bab4c5a30a528bba4065a051dd4c1704",
+          "--simulator-qualification",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-controller/debug-qualification.json",
+          "--simulator-qualification-sha256",
+          "6c8b9857db363378237f1cec150ff3fe1fc90471f0077adce464c69d7d8236d1",
+          "--sdk-source",
+          "38d217775b3ef8ec82d76ac82699db339708c265",
+          "--platform",
+          "iphonesimulator"
+        ],
+        "capacity_refusal": false,
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_unix": 1796112763.806797,
+        "private_token_available": false,
+        "returncode": 1,
+        "started_unix": 1796108702.606355,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "0f989cacce0ec06105a82a0be2556bc5adb0c96b2834dcf95b85becee194ec99",
+        "timed_out": false,
+        "timeout_seconds": 9600
+      },
+      "sha256": "65340567192acc9dd72b4df4e832a481beee3eb315802b1d0f23fecb07a8e3ba"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\019-boot-failure-device-state.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/boot-failure-device-state.command.json",
+      "record": {
+        "command": [
+          "xcrun",
+          "simctl",
+          "list",
+          "devices",
+          "-j"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T08:09:49.742532+00:00",
+        "owned_group_drained": true,
+        "process_group": 17117,
+        "returncode": -15,
+        "started_at": "2026-12-01T08:09:24.784952+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": true,
+        "timeout_seconds": 15,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "2ba7b17a3f2561c5664bf164b04ecf638267337082bbaaf0316d904fd4186d37"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\022-boot-failure-host-events.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/boot-failure-host-events.command.json",
+      "record": {
+        "command": [
+          "log",
+          "show",
+          "--style",
+          "json",
+          "--last",
+          "10m",
+          "--predicate",
+          "(subsystem BEGINSWITH \"com.apple.CoreSimulator\") AND eventMessage CONTAINS \"412AF9C6-140F-434E-8C7E-77F931A1BB84\""
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T08:10:59.910406+00:00",
+        "owned_group_drained": true,
+        "process_group": 17312,
+        "returncode": -15,
+        "started_at": "2026-12-01T08:10:16.201192+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": true,
+        "timeout_seconds": 30,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "1e78829dafbf731d3fa21c2665fab1aa7f4477e711828a8f360c91abb484bc60"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\025-boot-failure-services.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/boot-failure-services.command.json",
+      "record": {
+        "command": [
+          "xcrun",
+          "simctl",
+          "spawn",
+          "412AF9C6-140F-434E-8C7E-77F931A1BB84",
+          "launchctl",
+          "print",
+          "system"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T08:10:14.614604+00:00",
+        "owned_group_drained": true,
+        "process_group": 17205,
+        "returncode": -15,
+        "started_at": "2026-12-01T08:09:50.920824+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": true,
+        "timeout_seconds": 15,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "f3d96f16689cad9d95e0743570d1e57d2d6852f26015147513dd488f556a8e2e"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\028-boot-owned-simulator.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/boot-owned-simulator.command.json",
+      "record": {
+        "command": [
+          "xcrun",
+          "simctl",
+          "boot",
+          "412AF9C6-140F-434E-8C7E-77F931A1BB84"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T07:56:51.098552+00:00",
+        "owned_group_drained": true,
+        "process_group": 16125,
+        "returncode": 0,
+        "started_at": "2026-12-01T07:56:42.591181+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false,
+        "timeout_seconds": 60,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "816d981ff0bec64ee40db18811762aad4eb272bdb3d9c9f8e3dd5f4a576d1203"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\031-cleanup-delete.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/cleanup-delete.command.json",
+      "record": {
+        "command": [
+          "xcrun",
+          "simctl",
+          "delete",
+          "412AF9C6-140F-434E-8C7E-77F931A1BB84"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T08:12:02.470705+00:00",
+        "owned_group_drained": true,
+        "process_group": 17855,
+        "returncode": 0,
+        "started_at": "2026-12-01T08:11:40.836794+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false,
+        "timeout_seconds": 60,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "42507f065c5d6d3c6d1856e81e79621f2d94a860e6fc62e3afda7bd173d539c2"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\034-cleanup-inventory-after.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/cleanup-inventory-after.command.json",
+      "record": {
+        "command": [
+          "xcrun",
+          "simctl",
+          "list",
+          "devices",
+          "--json"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T08:12:04.610738+00:00",
+        "owned_group_drained": true,
+        "process_group": 18265,
+        "returncode": 0,
+        "started_at": "2026-12-01T08:12:02.499658+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c5436ff46f04a2916529d7a0b62f652cf003fe6080c17f93108eaa9e758fd9c6",
+        "timed_out": false,
+        "timeout_seconds": 30,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "f4159719dab2c647307d5f80d5065c98d05df7fe88eb3f4349df0fc01f70dde4"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\037-cleanup-inventory-before.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/cleanup-inventory-before.command.json",
+      "record": {
+        "command": [
+          "xcrun",
+          "simctl",
+          "list",
+          "devices",
+          "--json"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T08:11:36.317475+00:00",
+        "owned_group_drained": true,
+        "process_group": 17814,
+        "returncode": 0,
+        "started_at": "2026-12-01T08:11:32.005127+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "6e03ef8839086bc4aeb4549dcf3a25346fb1e1048091dfb4e92a0bdcadab9dd1",
+        "timed_out": false,
+        "timeout_seconds": 30,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "3103be473ac31d0f664b7fcef0b29cc31448b22dfdfae4404f139b26f9197d10"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\040-cleanup-shutdown.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/cleanup-shutdown.command.json",
+      "record": {
+        "command": [
+          "xcrun",
+          "simctl",
+          "shutdown",
+          "412AF9C6-140F-434E-8C7E-77F931A1BB84"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T08:11:40.829710+00:00",
+        "owned_group_drained": true,
+        "process_group": 17828,
+        "returncode": 0,
+        "started_at": "2026-12-01T08:11:36.346360+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false,
+        "timeout_seconds": 60,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "b2ac25eb430df94eb03d6e8688891555cf2febe9c73058f280e97238ef0c7c7b"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\043-exact-package-resolution.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/exact-package-resolution.command.json",
+      "record": {
+        "command": [
+          "xcodebuild",
+          "-resolvePackageDependencies",
+          "-project",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/Anytype.xcodeproj",
+          "-scheme",
+          "AnytypeOriginalEditor",
+          "-configuration",
+          "Release-Anytype",
+          "-destination",
+          "platform=iOS Simulator,id=412AF9C6-140F-434E-8C7E-77F931A1BB84",
+          "-derivedDataPath",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-work/producer-derived",
+          "-onlyUsePackageVersionsFromResolvedFile"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T07:10:25.703582+00:00",
+        "owned_group_drained": true,
+        "process_group": 9952,
+        "returncode": 0,
+        "started_at": "2026-12-01T07:06:01.585283+00:00",
+        "stderr_sha256": "2bb360d35fc393cc34f7547a294e81c42de2a6d148736cbeab1912439174799e",
+        "stdout_sha256": "9ce824ba32359638332af38b4452286082aba204119d47d43d0b5c531cde5b82",
+        "timed_out": false,
+        "timeout_seconds": 900,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "7d708fa7361451fa3e2765ff412e8daf708f131c1d54af2f390cee66ed280ffa"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\044-external-consumer-build.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/external-consumer-build.command.json",
+      "record": {
+        "command": [
+          "xcodebuild",
+          "build",
+          "-project",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-work/external-consumer/OriginalEditorConsumer.xcodeproj",
+          "-scheme",
+          "OriginalEditorConsumer",
+          "-configuration",
+          "Release",
+          "-destination",
+          "platform=iOS Simulator,id=412AF9C6-140F-434E-8C7E-77F931A1BB84",
+          "-derivedDataPath",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-work/consumer-derived",
+          "-resultBundlePath",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/consumer-build.xcresult",
+          "ONLY_ACTIVE_ARCH=YES",
+          "ARCHS=arm64"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-work/external-consumer",
+        "finished_at": "2026-12-01T07:56:37.480963+00:00",
+        "owned_group_drained": true,
+        "process_group": 14329,
+        "returncode": 0,
+        "started_at": "2026-12-01T07:55:51.153151+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "6a6141d1364956da50f5fa1650241dce7842255fdd2f1227293c7529a543b619",
+        "timed_out": false,
+        "timeout_seconds": 1200,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "cff20a26de86f50d3a6db9abc0ba2dbad2b705d46bc73f2772463f5dff7710b7"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\048-framework-build.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/framework-build.command.json",
+      "record": {
+        "command": [
+          "xcodebuild",
+          "build",
+          "-project",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/Anytype.xcodeproj",
+          "-scheme",
+          "AnytypeOriginalEditor",
+          "-configuration",
+          "Release-Anytype",
+          "-destination",
+          "platform=iOS Simulator,id=412AF9C6-140F-434E-8C7E-77F931A1BB84",
+          "-derivedDataPath",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-work/producer-derived",
+          "-resultBundlePath",
+          "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/framework-build.xcresult",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "OTHER_SWIFT_FLAGS=$(inherited) -D PINKHA_NATIVE_DERIVED $(ORIGINAL_EDITOR_SYMBOL_GRAPH_FLAGS)",
+          "ORIGINAL_EDITOR_SYMBOL_GRAPH_FLAGS=-emit-symbol-graph -emit-symbol-graph-dir $(DERIVED_FILE_DIR)/OriginalEditorSymbolGraphs -symbol-graph-minimum-access-level public -include-spi-symbols",
+          "ONLY_ACTIVE_ARCH=YES",
+          "ARCHS=arm64",
+          "CODE_SIGNING_ALLOWED=NO",
+          "CODE_SIGNING_REQUIRED=NO",
+          "CODE_SIGN_IDENTITY=",
+          "PROVISIONING_PROFILE_SPECIFIER="
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T07:53:22.649863+00:00",
+        "owned_group_drained": true,
+        "process_group": 22968,
+        "returncode": 0,
+        "started_at": "2026-12-01T07:10:42.454344+00:00",
+        "stderr_sha256": "1c71e88110c591375cb88d43fd1c311ba99c64d9a1738727a7e6de380a92b953",
+        "stdout_sha256": "d96f257c43c24474fce0b31a50b8cc17f3b0dd3bfe3bde17ac00bcb8ecbb60ee",
+        "timed_out": false,
+        "timeout_seconds": 6000,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "5b5ec55f6f3812cb51a3540605666c94dfa82af360710228e4ed5c6b70c37ecf"
+    },
+    {
+      "localPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\049-owned-simulator-bootstatus.command.json",
+      "originalPath": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-release-iphonesimulator-evidence/owned-simulator-bootstatus.command.json",
+      "record": {
+        "command": [
+          "xcrun",
+          "simctl",
+          "bootstatus",
+          "412AF9C6-140F-434E-8C7E-77F931A1BB84",
+          "-b"
+        ],
+        "cwd": "/Users/runner/work/anytype-swift/anytype-swift/candidate",
+        "finished_at": "2026-12-01T08:09:11.084365+00:00",
+        "owned_group_drained": true,
+        "process_group": 16233,
+        "returncode": -15,
+        "started_at": "2026-12-01T07:56:51.403074+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": true,
+        "timeout_seconds": 600,
+        "unexpected_children_after_parent_exit": false
+      },
+      "sha256": "f9bfd59372b1ccaf273bd78e691c85cdfb29a6e7f5682a00a88fc9e1f2fd4f10"
+    }
+  ],
+  "conclusions": {
+    "failureBeforeInstallOrLaunch": true,
+    "recoveryStarted": false,
+    "runtimeAcceptance": false,
+    "sourceDefectEstablished": false,
+    "underlyingHostOrRuntimeCauseEstablished": false
+  },
+  "createdAt": "2026-12-01T08:29:33.553111+00:00",
+  "execution": {
+    "bytes": 577693,
+    "fields": {
+      "error": "Command '['xcrun', 'simctl', 'bootstatus', '412AF9C6-140F-434E-8C7E-77F931A1BB84', '-b']' timed out after 600 seconds",
+      "error_type": "TimeoutExpired",
+      "external_consumer_build": "PASS",
+      "finished_at": "2026-12-01T08:12:43.290691+00:00",
+      "original_framework_build": "PASS",
+      "owned_command_groups_drained": true,
+      "owned_simulator_cleanup": {
+        "name": "OriginalEditor-Release-46588607805-ipad",
+        "owned_simulator_removed": true,
+        "status": "PASS",
+        "udid": "412AF9C6-140F-434E-8C7E-77F931A1BB84"
+      },
+      "phase": "ACTUAL_RELEASE_EXTERNAL_RESOURCE_RUNTIME",
+      "run_attempt": "1",
+      "run_id": "46588607805",
+      "sdk": "27.0",
+      "source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+      "started_at": "2026-12-01T07:05:05.640391+00:00",
+      "status": "FAIL",
+      "strict_dependency_resolution": "PASS_EXACT_COMMITTED_LOCK_UNCHANGED",
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "verified_runtime_observations": [],
+      "xcode": "Xcode 27.0\nBuild version 27A266a"
+    },
+    "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-execution-0815\\execution.json",
+    "sha256": "dbf84d16eca0ae6f3da5d03ae798578083a186e85e3026c8bf151d03e792c12f"
+  },
+  "host": {
+    "architecture": "arm64",
+    "hostname": "sjc22-bt143-fc087130-e782-4e1b-b82b-909103263711-E6CE84AEDB91.local",
+    "system": "Darwin"
+  },
+  "job": 142461966702,
+  "ownedCleanupInventories": {
+    "after": {
+      "ownedMatches": [],
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\036-cleanup-inventory-after.stdout.log",
+      "sha256": "c5436ff46f04a2916529d7a0b62f652cf003fe6080c17f93108eaa9e758fd9c6"
+    },
+    "before": {
+      "ownedMatches": [
+        {
+          "dataPath": "/Users/runner/Library/Developer/CoreSimulator/Devices/412AF9C6-140F-434E-8C7E-77F931A1BB84/data",
+          "dataPathSize": 1599528960,
+          "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB",
+          "isAvailable": true,
+          "lastUsedAt": "2026-12-01T07:56:49Z",
+          "logPath": "/Users/runner/Library/Logs/CoreSimulator/412AF9C6-140F-434E-8C7E-77F931A1BB84",
+          "logPathSize": 180224,
+          "name": "OriginalEditor-Release-46588607805-ipad",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+          "state": "Booted",
+          "udid": "412AF9C6-140F-434E-8C7E-77F931A1BB84"
+        }
+      ],
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\039-cleanup-inventory-before.stdout.log",
+      "sha256": "6e03ef8839086bc4aeb4549dcf3a25346fb1e1048091dfb4e92a0bdcadab9dd1"
+    }
+  },
+  "ownedSimulator": {
+    "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB",
+    "name": "OriginalEditor-Release-46588607805-ipad",
+    "runtimeBuild": "24A434",
+    "runtimeIdentifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "udid": "412AF9C6-140F-434E-8C7E-77F931A1BB84"
+  },
+  "rawBootStreams": [
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\020-boot-failure-device-state.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\021-boot-failure-device-state.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\023-boot-failure-host-events.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\024-boot-failure-host-events.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\026-boot-failure-services.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\027-boot-failure-services.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\029-boot-owned-simulator.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\030-boot-owned-simulator.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\050-owned-simulator-bootstatus.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\051-owned-simulator-bootstatus.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "rawCustody": {
+    "archiveSHA256": "a8ea1bdd2af1efb8c5b1b501fbd95ab7b46dab78035b59c11e97e63e6c998612",
+    "indexMember": "FILE_INDEX.json",
+    "indexSHA256": "5329d607ab8c8249178d6fc287fb8f831f50752211ff73d32fcf0b4137fbd201",
+    "indexedFiles": 7347,
+    "selectedPath": "C:\\Users\\DAVID\\Code\\anytype-system-sdk-launch-20261130\\build\\system-sdk-46588607805\\terminal-simulator-retention-0815\\raw-failure\\raw-selected\\SELECTED.json",
+    "selectedSHA256": "8606a9d753e43bed083724c8179f403a9cfd57726231c8d041d60afcf2012e02"
+  },
+  "run": 46588607805,
+  "schema": "otzaria.sdk-original-boot-failure-projection/1",
+  "source": "38d217775b3ef8ec82d76ac82699db339708c265",
+  "status": "AUTHENTIC_FAILURE_NOT_SDK_ACCEPTANCE"
+}

@@ -1,0 +1,41 @@
+{
+  "attempts": 1,
+  "automatic_retry": false,
+  "boot_command_finished_unix": 1796111811.317667,
+  "boot_status_timeout_seconds": 600,
+  "boot_timeout_seconds": 60,
+  "error": "Command '['xcrun', 'simctl', 'bootstatus', '412AF9C6-140F-434E-8C7E-77F931A1BB84', '-b']' timed out after 600 seconds",
+  "error_type": "TimeoutExpired",
+  "failure_diagnostics": [
+    {
+      "error": "Command '['xcrun', 'simctl', 'list', 'devices', '-j']' timed out after 15 seconds",
+      "error_type": "TimeoutExpired",
+      "label": "boot-failure-device-state",
+      "status": "CAPTURE_FAILED",
+      "timeout_seconds": 15
+    },
+    {
+      "error": "Command '['xcrun', 'simctl', 'spawn', '412AF9C6-140F-434E-8C7E-77F931A1BB84', 'launchctl', 'print', 'system']' timed out after 15 seconds",
+      "error_type": "TimeoutExpired",
+      "label": "boot-failure-services",
+      "status": "CAPTURE_FAILED",
+      "timeout_seconds": 15
+    },
+    {
+      "error": "Command '['log', 'show', '--style', 'json', '--last', '10m', '--predicate', '(subsystem BEGINSWITH \"com.apple.CoreSimulator\") AND eventMessage CONTAINS \"412AF9C6-140F-434E-8C7E-77F931A1BB84\"']' timed out after 30 seconds",
+      "error_type": "TimeoutExpired",
+      "label": "boot-failure-host-events",
+      "status": "CAPTURE_FAILED",
+      "timeout_seconds": 30
+    }
+  ],
+  "finished_unix": 1796112661.917248,
+  "free_bytes_after": 19072393216,
+  "free_bytes_before": 21755019264,
+  "phase": "BOOT_STATUS",
+  "runtime_qualified": false,
+  "schema": "otzaria.hosted-consumer-boot/1",
+  "started_unix": 1796111802.5890958,
+  "status": "FAIL",
+  "udid": "412AF9C6-140F-434E-8C7E-77F931A1BB84"
+}
