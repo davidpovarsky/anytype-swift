@@ -1,0 +1,7 @@
+# Original native editor and SDK evidence
+
+The evidence index separates the five original hosted methods from the single public SDK 0.1.2 native acceptance method. All six have actual XCTest result-store summaries, exact source/native hashes and preserved runner receipts. The failed earlier SDK 0.1.1 attempt remains recorded: it was refused by the Swift pre-dispatch route guard, not by a native mutation. The retry extended only the exact allowed routes and reused the same d527 library.
+
+The simulator native library was built once from the full immutable 5,168-file source closure. Its original toolchain, MVS, source-integrity, arm64 deployment metadata, single Go runtime and Swift ABI receipts are included. The earlier fe2 library and original Expo/Hanlin inputs remain separately preserved; none was relabelled as this new source. The two reviewed Hanlin consumer compatibility overlays have their own retained supplier/provenance receipts on the Mac.
+
+See Modules/PinkhaAnyNative/EMBEDDABLE-MANAGED-EDITOR.md for the public host lifetime, mount and event contract. Native save/readback events are not remote-peer delivery ACKs. This checkpoint does not claim the pending actual app UI, native macOS, migration or three-application integration gates. Their later results must be appended with their own exact source pin; unchanged passing methods must not be repeated merely to increase a test count.
