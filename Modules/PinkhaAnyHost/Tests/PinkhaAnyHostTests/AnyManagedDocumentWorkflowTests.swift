@@ -268,13 +268,18 @@ final class AnyManagedDocumentWorkflowTests: XCTestCase {
         XCTAssertEqual(records.first?.identity, original.identity)
         XCTAssertEqual(records.first?.state, .created("managed-object"))
         await reopened.close()
-        if let files = FileManager.default.enumerator(at: parent, includingPropertiesForKeys: [.isRegularFileKey]) {
-            for case let url as URL in files where url.pathExtension == "json" {
-                let text = String(decoding: try Data(contentsOf: url), as: UTF8.self)
-                XCTAssertFalse(text.contains(original.initialParagraph))
-                XCTAssertFalse(text.contains("בדיקת Notebook"))
-            }
+        let files = try journalJSONFiles(in: parent)
+        XCTAssertFalse(files.isEmpty)
+        for url in files {
+            let text = String(decoding: try Data(contentsOf: url), as: UTF8.self)
+            XCTAssertFalse(text.contains(original.initialParagraph))
+            XCTAssertFalse(text.contains("בדיקת Notebook"))
         }
+    }
+
+    private func journalJSONFiles(in folder: URL) throws -> [URL] {
+        let entries = try XCTUnwrap(FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil))
+        return entries.compactMap { $0 as? URL }.filter { $0.pathExtension == "json" }
     }
     #endif
 }
