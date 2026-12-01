@@ -139,6 +139,48 @@ public actor AnyNativeBlockCreator {
         authorize: @escaping @Sendable () async throws -> Void,
         onNativeConfirmed: @escaping @Sendable (String) async throws -> Void = { _ in }
     ) async throws -> String {
+        try await ensureBlockUsing(intent, authorize: authorize, onNativeConfirmed: onNativeConfirmed,
+            dispatch: dispatch, inspect: inspect, validateCreation: validateCreation)
+    }
+
+    /// A managed workspace's first paragraph uses this original creator's
+    /// reserve/receipt machinery, with the parent's captured native binding.
+    func ensureManagedInitialParagraph(_ intent: AnyNativeBlockCreationIntent,
+        transport: AnyManagedDocumentTransport,
+        authorize: @escaping @Sendable () async throws -> Void,
+        onNativeConfirmed: @escaping @Sendable (String) async throws -> Void = { _ in }
+    ) async throws -> String {
+        try transport.requireWorkspace(workspace)
+        guard intent.dataset == "editor_blocks", intent.type == "paragraph",
+              intent.style == .object([:]), intent.parentID.isEmpty,
+              intent.position == "a0" else { throw AnyNativeCreationError.invalidIntent }
+        return try await ensureBlockUsing(intent, authorize: authorize, onNativeConfirmed: onNativeConfirmed,
+            dispatch: { intent, authorize in
+                let value = try await transport.boundRequest(method: "POST",
+                    suffix: [intent.objectID, "editor", "editor_blocks", "blocks"],
+                    body: intent.body, authorize: authorize)
+                guard let ids = value["recordIds"]?.array, ids.count == 1,
+                      let id = ids.first?.string, AnyManagedDocumentTransport.validComponent(id) else {
+                    throw AnyNativeCreationError.writeUncertain
+                }
+                return id
+            },
+            inspect: { intent, id in
+                try await transport.managedBlockRecord(objectID: intent.objectID, blockID: id, authorize: authorize)
+            },
+            validateCreation: { intent in
+                try await transport.requireManagedObject(id: intent.objectID, authorize: authorize)
+                _ = try await transport.managedObjectRecord(id: intent.objectID, authorize: authorize)
+            })
+    }
+
+    private func ensureBlockUsing(_ intent: AnyNativeBlockCreationIntent,
+        authorize: @escaping @Sendable () async throws -> Void,
+        onNativeConfirmed: @escaping @Sendable (String) async throws -> Void,
+        dispatch: @escaping @Sendable (AnyNativeBlockCreationIntent, @escaping @Sendable () async throws -> Void) async throws -> String,
+        inspect: @escaping @Sendable (AnyNativeBlockCreationIntent, String) async throws -> AnyJSON,
+        validateCreation: @escaping @Sendable (AnyNativeBlockCreationIntent) async throws -> Void
+    ) async throws -> String {
         guard intent.workspace == workspace else { throw AnyHostError.wrongWorkspace }
         try Task.checkCancellation(); try await authorize()
         // A known unsupported contract or denied target must not reserve an

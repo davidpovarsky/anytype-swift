@@ -136,7 +136,9 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
             Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
             path[5] == "managed-documents" else { return false }
         if path.count == 6 { return method == "POST" }
-        if path.count == 7 { return method == "GET" }
+        if path.count == 7 {
+            return method == "GET" || (method == "POST" && path[6] == "query")
+        }
         if path.count == 8 {
             return (method == "GET" && path[7] == "object") ||
                 (method == "POST" && path[7] == "query")

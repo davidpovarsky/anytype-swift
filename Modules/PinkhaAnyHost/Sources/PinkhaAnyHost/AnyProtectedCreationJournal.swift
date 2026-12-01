@@ -5,6 +5,13 @@ import PinkhaAnyIntegration
 import Darwin
 #endif
 
+/// A protected receipt projection; it contains no user title, body or token.
+/// The original creation identity remains the only key accepted for lookup.
+public struct AnyNativeCreationJournalRecord: Sendable, Equatable {
+    public let identity: AnyNativeCreationIdentity
+    public let state: AnyNativeCreationState
+}
+
 /// Independent of the SDK database: a rebuild cannot erase an unresolved
 /// create and turn it into a duplicate. Files contain only scoped metadata.
 public actor AnyProtectedCreationJournal: AnyNativeCreationJournaling {
@@ -119,6 +126,18 @@ public actor AnyProtectedCreationJournal: AnyNativeCreationJournaling {
         guard let existing = entries[identity.key] else { return nil }
         guard existing.identity == identity else { throw AnyNativeCreationError.contentConflict }
         return existing.state
+    }
+
+    /// Enumerates bounded metadata owned by this already-open journal. This
+    /// does not recover lost content or grant permission to redispatch a create.
+    public func records(kind: String) throws -> [AnyNativeCreationJournalRecord] {
+        guard !poisoned else { throw AnyNativeCreationError.journalUnavailable }
+        guard ["object", "editorBlock", "fileAttachment", "managedDocumentWorkflow"].contains(kind) else {
+            throw AnyNativeCreationError.invalidIntent
+        }
+        return entries.values.filter { $0.identity.kind == kind }
+            .sorted { $0.identity.mutationID < $1.identity.mutationID }
+            .map { .init(identity: $0.identity, state: $0.state) }
     }
 
     /// Call only after the session has drained. Ordinary logout preserves records.

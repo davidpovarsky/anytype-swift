@@ -2,7 +2,9 @@
 import PackageDescription
 import Foundation
 
-let unifiedRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-v1"
+let managedUnifiedRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-v1"
+let unifiedRuntime = ["verified-unified-v1", "verified-unified-managed-v1"].contains(
+    ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
 
 let package = Package(
     name: "PinkhaAnyNative",
@@ -36,7 +38,8 @@ let package = Package(
             .product(name: "HanlinMiniAppsBridge", package: "HanlinSDK"),
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK")],
-            swiftSettings: unifiedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])
+            swiftSettings: (unifiedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])
+                + (managedUnifiedRuntime ? [.define("PINKHA_MANAGED_UNIFIED_ACCEPTANCE")] : []))
     ]
 )
 

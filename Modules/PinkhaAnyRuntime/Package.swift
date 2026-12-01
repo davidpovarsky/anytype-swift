@@ -4,9 +4,11 @@ import Foundation
 
 let nativeMode = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"]
 precondition(nativeMode == nil || nativeMode == "verified-v1" || nativeMode == "verified-prepared-v1" ||
-             nativeMode == "verified-prepared-inline-v1" || nativeMode == "verified-prepared-file-v1" || nativeMode == "verified-prepared-components-v1" || nativeMode == "verified-prepared-components-v2" || nativeMode == "verified-unified-v1" || nativeMode == "verified-managed-v1", "Unknown native artifact selection")
+             nativeMode == "verified-prepared-inline-v1" || nativeMode == "verified-prepared-file-v1" || nativeMode == "verified-prepared-components-v1" || nativeMode == "verified-prepared-components-v2" || nativeMode == "verified-unified-v1" || nativeMode == "verified-managed-v1" || nativeMode == "verified-unified-managed-v1", "Unknown native artifact selection")
 let isManagedCandidate = nativeMode == "verified-managed-v1"
-let isUnified = nativeMode == "verified-unified-v1"
+let isUnifiedManaged = nativeMode == "verified-unified-managed-v1"
+let isUnified = nativeMode == "verified-unified-v1" || isUnifiedManaged
+let isManagedAcceptance = isManagedCandidate || isUnifiedManaged
 let isPreparedCandidate = nativeMode == "verified-prepared-v1"
 let isPreparedInlineCandidate = nativeMode == "verified-prepared-inline-v1"
 let isPreparedFileCandidate = nativeMode == "verified-prepared-file-v1"
@@ -19,7 +21,7 @@ precondition(readAcceptance == nil || readAcceptance == "candidate-v10", "Unknow
 let isReadCandidate = readAcceptance == "candidate-v10"
 precondition(!isReadCandidate || isNative, "Authorized read acceptance requires an explicitly installed candidate binary")
 precondition(!isReadCandidate || !(isManagedCandidate || isUnified || isPreparedCandidate || isPreparedInlineCandidate || isPreparedFileCandidate || isPreparedComponentsCandidate || isPreparedComponentsV2Candidate), "Acceptance candidates require separate explicit selections")
-let isHostAcceptance = isManagedCandidate || isReadCandidate || isPreparedCandidate || isPreparedInlineCandidate || isPreparedFileCandidate || isPreparedComponentsCandidate || isPreparedComponentsV2Candidate
+let isHostAcceptance = isManagedAcceptance || isReadCandidate || isPreparedCandidate || isPreparedInlineCandidate || isPreparedFileCandidate || isPreparedComponentsCandidate || isPreparedComponentsV2Candidate
 let binaries: [Target] = isUnified ? [] : [isNative
     ? .binaryTarget(name: "AnyLib", path: "Vendor/any.xcframework")
     : .binaryTarget(
@@ -55,14 +57,15 @@ if isPreparedInlineCandidate { acceptanceSettings.append(.define("PINKHA_PREPARE
 if isPreparedFileCandidate { acceptanceSettings.append(.define("PINKHA_PREPARED_FILE_MIGRATION_ACCEPTANCE")) }
 if isPreparedComponentsCandidate { acceptanceSettings.append(.define("PINKHA_PREPARED_COMPONENTS_ACCEPTANCE")) }
 if isPreparedComponentsV2Candidate { acceptanceSettings.append(.define("PINKHA_PREPARED_COMPONENTS_V2_ACCEPTANCE")) }
-if isManagedCandidate { acceptanceSettings.append(.define("PINKHA_MANAGED_DOCUMENT_ACCEPTANCE")) }
+if isManagedAcceptance { acceptanceSettings.append(.define("PINKHA_MANAGED_DOCUMENT_ACCEPTANCE")) }
+if isUnifiedManaged { acceptanceSettings.append(.define("PINKHA_MANAGED_UNIFIED_ACCEPTANCE")) }
 var testDependencies: [Target.Dependency] = ["PinkhaAnyRuntime"]
 if isHostAcceptance {
     testDependencies += ["PinkhaAnyEngine", "PinkhaAnyIntegration", "PinkhaAnyHost", "PinkhaKit"]
 }
 
-if isManagedCandidate { testDependencies.append("NotebookManagedClient") }
-let acceptanceTargets: [Target] = isManagedCandidate ? [.target(
+if isManagedAcceptance { testDependencies.append("NotebookManagedClient") }
+let acceptanceTargets: [Target] = isManagedAcceptance ? [.target(
     name: "NotebookManagedClient", path: "Acceptance/NotebookManagedClient")] : []
 
 let package = Package(

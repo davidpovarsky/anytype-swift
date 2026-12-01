@@ -2,7 +2,8 @@
 import PackageDescription
 import Foundation
 
-let combinedRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-v1"
+let combinedRuntime = ["verified-unified-v1", "verified-unified-managed-v1"].contains(
+    ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
 
 let package = Package(
     name: "PinkhaAnyHanlin",

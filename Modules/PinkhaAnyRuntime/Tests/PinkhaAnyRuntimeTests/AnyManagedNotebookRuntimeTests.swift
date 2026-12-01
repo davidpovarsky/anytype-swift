@@ -12,8 +12,13 @@ import NotebookManagedClient
 @MainActor
 final class AnyManagedNotebookRuntimeTests: XCTestCase {
     func testExactNotebookClientControllerAndNativeReopen() async throws {
+        #if PINKHA_MANAGED_UNIFIED_ACCEPTANCE
+        XCTAssertEqual(AnyEmbeddedBuild.linked, .pinkhaUnifiedV1)
+        XCTAssertTrue(AnyEmbeddedBuild.linked.supportsNativeApplication)
+        #else
         XCTAssertEqual(AnyEmbeddedBuild.linked, .pinkhaManagedDocumentCandidateV1)
         XCTAssertFalse(AnyEmbeddedBuild.linked.supportsNativeApplication)
+        #endif
         let runtime = AnyEmbeddedRuntime.shared
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("notebook-managed-acceptance-" + UUID().uuidString, isDirectory: true)
