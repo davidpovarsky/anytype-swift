@@ -53,6 +53,18 @@ def extra_libraries(source):
 def raw_macho_versions(path, variant):
     """Read every Mach-O member of the generated Go archive, without extraction."""
     data = path.read_bytes()
+    # Xcode 27 can wrap a single arm64 ar archive in a universal container.
+    # Inspect its one complete slice, then check every member as before.
+    if data[:4] in (bytes.fromhex("cafebabe"), bytes.fromhex("cafebabf")):
+        wide = data[:4] == bytes.fromhex("cafebabf")
+        fmt = ">IIQQII" if wide else ">IIIII"
+        require(len(data) >= 8 + struct.calcsize(fmt) and struct.unpack_from(">I", data, 4)[0] == 1,
+                "exactly_one_universal_slice_required")
+        cpu, subtype, start, size, alignment, *reserved = struct.unpack_from(fmt, data, 8)
+        require(cpu == 0x0100000c and subtype == 0 and alignment <= 30 and not any(reserved)
+                and start >= 8 + struct.calcsize(fmt) and start % (1 << alignment) == 0
+                and size > 0 and start + size == len(data), "invalid_universal_arm64_archive")
+        data = data[start:]
     require(data[:8] == b"!<arch>\n", "go_static_archive_required")
     offset, rows = 8, []
     while offset < len(data):
@@ -111,6 +123,8 @@ def main():
     parser.add_argument("--go-jobs", type=int, default=2)
     parser.add_argument("--go-cache", type=Path, default=Path("/Users/m1/caches/anytapy-go1.27.4-build"))
     parser.add_argument("--module-cache", type=Path, default=Path("/Users/m1/caches/anytapy-go-mod"))
+    parser.add_argument("--resume-built-slice", action="store_true",
+                        help="Finish checks on the identified retained universal-arm64 build.")
     args = parser.parse_args()
     require(platform.system() == "Darwin" and platform.machine() == "arm64", "actual_apple_silicon_required")
     root, controller = args.root, Path(__file__).resolve().parent
@@ -121,7 +135,8 @@ def main():
     for cache in (args.go_cache, args.module_cache):
         require(cache.is_absolute() and cache.resolve() == cache and cache.is_relative_to(Path("/Users/m1")),
                 "owned_existing_cache_path_required")
-    phase = root / "slices" / args.slice
+    original_phase = root / "slices" / args.slice
+    phase = original_phase.with_name(args.slice + "-verification") if args.resume_built_slice else original_phase
     require(not phase.exists(), "fresh_slice_required_preserve_previous_attempt")
     phase.mkdir(mode=0o700, parents=True)
     evidence = phase / "evidence"
@@ -166,11 +181,112 @@ def main():
         source_packet.write_json(evidence / (name + ".command.json"), item)
         require(item["status"] == "PASS_EXIT_0", "actual_command_failed:" + name)
         return log
+    def finish(output, env, bindings, heart_version, any_version):
+        info = plistlib.loads((output / "Info.plist").read_bytes())
+        libraries = info["AvailableLibraries"]
+        require(len(libraries) == 1, "one_requested_slice_required")
+        library = libraries[0]
+        require(library["SupportedArchitectures"] == ["arm64"] and library["SupportedPlatform"] == "ios"
+                and library.get("SupportedPlatformVariant", "device") == args.slice,
+                "requested_slice_metadata_changed")
+        framework = output / library["LibraryIdentifier"] / library["LibraryPath"]
+        binary = framework / "Lib"
+        receipt["rawGoArchiveSHA256"] = source_packet.digest(binary)
+        receipt["rawGoMachOMembers"] = raw_macho_versions(binary, args.slice)
+        tantivy = "ios-arm64-sim" if args.slice == "simulator" else "ios-arm64"
+        packed = phase / "Lib-with-tantivy.a"
+        run(["xcrun", "libtool", "-static", "-o", packed, binary,
+             source / "heart/deps/libs" / tantivy / "libtantivy_go.a"], "tantivy-repack", environment=env, timeout=180)
+        shutil.copyfile(packed, binary)
+        symbols_log = run(["xcrun", "nm", "--no-llvm-bc", "-gU", binary], "combined-symbols", environment=env, timeout=180)
+        symbols = symbols_log.read_text()
+        for required in ("ServicePinkhaCaptureLoadedAccountSource", "ServicePinkhaCancelLoadedAccountSourceCapture",
+                         "ServicePinkhaValidateLoadedAccountSourceCapture", "ServicePinkhaReleaseLoadedAccountSourceCapture",
+                         "ServicePinkhaTorahAuthorizedOperationRead", "ServicePinkhaSemanticAnchorCapture",
+                         "MobileStartBoundWithResult", "MobileStopNow", "MobileVersion"):
+            require("_" + required in symbols, "combined_export_missing:" + required)
+        for required in ("_crosscall2", "__cgo_wait_runtime_init_done"):
+            require(sum(bool(line.split()) and line.split()[-1] == required for line in symbols.splitlines()) == 1,
+                    "duplicate_or_missing_go_runtime:" + required)
+        probe = phase / "generated-entry.swift"
+        swift_probe(probe)
+        sdk_name = "iphonesimulator" if args.slice == "simulator" else "iphoneos"
+        sdk = run(["xcrun", "--sdk", sdk_name, "--show-sdk-path"], "sdk-path", timeout=30).read_text().strip()
+        run(["xcrun", "swiftc", "-typecheck", "-target", "arm64-apple-ios27.0" +
+             ("-simulator" if args.slice == "simulator" else ""), "-sdk", sdk,
+             "-F", output / library["LibraryIdentifier"], "-module-cache-path", phase / "swift-module-cache", probe],
+            "generated-swift-entry-typecheck", environment=env, timeout=180)
+        framework_files = inventory(output)
+        source_packet.write_json(phase / "framework-files.json", framework_files)
+        archive = phase / "Lib.xcframework.zip"
+        with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=5) as zipped:
+            for name in framework_files:
+                zipped.write(output / name, "Lib.xcframework/" + name)
+        receipt.update(status="EXACT_SOURCE_SINGLE_GO_RUNTIME_APPLE_SLICE_BUILT_NOT_APP_ACCEPTED",
+                       heartVersion=heart_version, anyVersion=any_version,
+                       anyRuntimeVersion="any " + any_version + " (commit " + SOURCE_COMMIT +
+                           ", built " + manifest["runtimeBuildDate"] + ")",
+                       independentGoRuntimeCount=1, nativeLibraryBuildInvocations=1,
+                       linkerBindings=bindings, binarySHA256=source_packet.digest(binary),
+                       binaryBytes=binary.stat().st_size,
+                       frameworkInventorySHA256=source_packet.digest(phase / "framework-files.json"),
+                       archiveSHA256=source_packet.digest(archive), archiveBytes=archive.stat().st_size)
     try:
         receipt["freeBytesBefore"] = shutil.disk_usage(root).free
         receipt["phaseBudget"] = {"estimatedAdditionalBytes": ESTIMATED_PHASE_ADDITIONAL, "admissionMarginBytes": ADMISSION_MARGIN, "emergencyFreeBytes": EMERGENCY_FREE}
         require(receipt["freeBytesBefore"] >= ESTIMATED_PHASE_ADDITIONAL + ADMISSION_MARGIN,
                 "combined_slice_disk_budget_unavailable")
+        heart_version = "pinkha-unified-managed-v1-" + source_packet.MANIFEST_SHA
+        any_version = "v0.5.0-pinkha.unified.managed.1-" + source_packet.MANIFEST_SHA
+        bindings = {
+            "github.com/anyproto/anytype-heart/util/vcs.GitSummary": heart_version,
+            "github.com/anyproto/anytype-heart/util/vcs.GitCommit": SOURCE_COMMIT,
+            "github.com/anyproto/any/internal/version.Version": any_version,
+            "github.com/anyproto/any/internal/version.Commit": SOURCE_COMMIT,
+            "github.com/anyproto/any/internal/version.BuildDate": manifest["runtimeBuildDate"],
+        }
+        flags = " ".join("-X " + k + "=" + v for k, v in bindings.items())
+        if args.resume_built_slice:
+            prior_path = original_phase / "evidence/receipt.json"
+            previous = json.loads(prior_path.read_bytes())
+            require(previous.get("status") == "FAIL" and previous.get("slice") == args.slice
+                    and previous.get("sourceUnchanged") is True
+                    and previous.get("nativeSourceCommit") == SOURCE_COMMIT
+                    and previous.get("sourceManifestSHA256") == source_packet.MANIFEST_SHA
+                    and previous.get("suppliedControllerCommit") == "a1076ca71809806d6f7982ae4ac8cc35ca221416"
+                    and previous.get("controllerSHA256") == "b429cf6a224bbd6a0d29e873e57a8f43b5542650eabd44e8cc7a77bf6c90d575"
+                    and previous.get("failure", {}).get("message") == "go_static_archive_required",
+                    "incompatible_prior_slice")
+            bind = next(item for item in previous["commands"] if item["name"] == "combined-gomobile-bind")
+            require(bind["exitCode"] == 0 and bind["status"] == "PASS_EXIT_0" and bind["stopReason"] is None
+                    and bind["logSHA256"] == source_packet.digest(original_phase / "evidence/combined-gomobile-bind.log"),
+                    "successful_original_bind_required")
+            extras = extra_libraries(source)
+            receipt["sourceBefore"] = source_packet.verify_source(source, manifest, extras)
+            require(receipt["sourceBefore"] == previous["sourceAfterBind"] and
+                    source_packet.digest(root / "native-dependencies.tar.gz") == DEPENDENCY_ARCHIVE_SHA,
+                    "original_source_or_pinned_native_dependencies_changed")
+            output = phase / "Lib.xcframework"
+            original = original_phase / "Lib.xcframework"
+            info = plistlib.loads((original / "Info.plist").read_bytes())
+            libs = info["AvailableLibraries"]
+            require(len(libs) == 1, "one_requested_slice_required")
+            lib = libs[0]
+            require(lib["LibraryIdentifier"] == ("ios-arm64-simulator" if args.slice == "simulator" else "ios-arm64")
+                    and lib["LibraryPath"] == "Lib.framework", "unexpected_framework_path")
+            require(source_packet.digest(original / lib["LibraryIdentifier"] / "Lib.framework/Lib")
+                    == previous["rawGoArchiveSHA256"], "retained_raw_binary_changed")
+            source_inventory = inventory(original)
+            shutil.copytree(original, output)
+            require(inventory(output) == source_inventory, "copied_framework_changed")
+            for name in ("goVersion", "xcodeVersion", "checksumPolicy", "moduleGraph", "actualModuleGraphSHA256"):
+                receipt[name] = previous[name]
+            receipt["reusedOriginalBuildReceiptSHA256"] = source_packet.digest(prior_path)
+            receipt["reusedOriginalBuildController"] = previous["suppliedControllerCommit"]
+            finish(output, {**os.environ, "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"},
+                   bindings, heart_version, any_version)
+            receipt["nativeLibraryBuildInvocations"] = 0
+            return
         prepared = root / "managed-preparation.json"
         extras = extra_libraries(source) if prepared.exists() else {}
         receipt["sourceBefore"] = source_packet.verify_source(source, manifest, extras)
@@ -248,71 +364,13 @@ def main():
             for name, sha in prior["bindingTools"].items():
                 require(source_packet.digest(tools / name) == sha, "binding_tool_changed:" + name)
         receipt["sourceBeforeBind"] = source_packet.verify_source(source, manifest, extra_libraries(source))
-        heart_version = "pinkha-unified-managed-v1-" + source_packet.MANIFEST_SHA
-        any_version = "v0.5.0-pinkha.unified.managed.1-" + source_packet.MANIFEST_SHA
-        bindings = {
-            "github.com/anyproto/anytype-heart/util/vcs.GitSummary": heart_version,
-            "github.com/anyproto/anytype-heart/util/vcs.GitCommit": SOURCE_COMMIT,
-            "github.com/anyproto/any/internal/version.Version": any_version,
-            "github.com/anyproto/any/internal/version.Commit": SOURCE_COMMIT,
-            "github.com/anyproto/any/internal/version.BuildDate": manifest["runtimeBuildDate"],
-        }
-        flags = " ".join("-X " + k + "=" + v for k, v in bindings.items())
         output = phase / "Lib.xcframework"
         target = "iossimulator/arm64" if args.slice == "simulator" else "ios/arm64"
         run([tools / "gomobile", "bind", "-tags", " ".join(manifest["tags"]), "-ldflags", flags,
              "-target=" + target, "-iosversion=" + manifest["deploymentTarget"], "-o", output,
              *manifest["packages"]], "combined-gomobile-bind", source, env, 3600)
         receipt["sourceAfterBind"] = source_packet.verify_source(source, manifest, extra_libraries(source))
-        info = plistlib.loads((output / "Info.plist").read_bytes())
-        libraries = info["AvailableLibraries"]
-        require(len(libraries) == 1, "one_requested_slice_required")
-        library = libraries[0]
-        require(library["SupportedArchitectures"] == ["arm64"] and library["SupportedPlatform"] == "ios"
-                and library.get("SupportedPlatformVariant", "device") == args.slice,
-                "requested_slice_metadata_changed")
-        framework = output / library["LibraryIdentifier"] / library["LibraryPath"]
-        binary = framework / "Lib"
-        receipt["rawGoArchiveSHA256"] = source_packet.digest(binary)
-        receipt["rawGoMachOMembers"] = raw_macho_versions(binary, args.slice)
-        tantivy = "ios-arm64-sim" if args.slice == "simulator" else "ios-arm64"
-        packed = phase / "Lib-with-tantivy.a"
-        run(["xcrun", "libtool", "-static", "-o", packed, binary,
-             source / "heart/deps/libs" / tantivy / "libtantivy_go.a"], "tantivy-repack", environment=env, timeout=180)
-        shutil.copyfile(packed, binary)
-        symbols_log = run(["xcrun", "nm", "--no-llvm-bc", "-gU", binary], "combined-symbols", environment=env, timeout=180)
-        symbols = symbols_log.read_text()
-        for required in ("ServicePinkhaCaptureLoadedAccountSource", "ServicePinkhaCancelLoadedAccountSourceCapture",
-                         "ServicePinkhaValidateLoadedAccountSourceCapture", "ServicePinkhaReleaseLoadedAccountSourceCapture",
-                         "ServicePinkhaTorahAuthorizedOperationRead", "ServicePinkhaSemanticAnchorCapture",
-                         "MobileStartBoundWithResult", "MobileStopNow", "MobileVersion"):
-            require("_" + required in symbols, "combined_export_missing:" + required)
-        for required in ("_crosscall2", "__cgo_wait_runtime_init_done"):
-            require(sum(bool(line.split()) and line.split()[-1] == required for line in symbols.splitlines()) == 1,
-                    "duplicate_or_missing_go_runtime:" + required)
-        probe = phase / "generated-entry.swift"
-        swift_probe(probe)
-        sdk_name = "iphonesimulator" if args.slice == "simulator" else "iphoneos"
-        sdk = run(["xcrun", "--sdk", sdk_name, "--show-sdk-path"], "sdk-path", timeout=30).read_text().strip()
-        run(["xcrun", "swiftc", "-typecheck", "-target", "arm64-apple-ios27.0" +
-             ("-simulator" if args.slice == "simulator" else ""), "-sdk", sdk,
-             "-F", output / library["LibraryIdentifier"], "-module-cache-path", phase / "swift-module-cache", probe],
-            "generated-swift-entry-typecheck", environment=env, timeout=180)
-        framework_files = inventory(output)
-        source_packet.write_json(phase / "framework-files.json", framework_files)
-        archive = phase / "Lib.xcframework.zip"
-        with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=5) as zipped:
-            for name in framework_files:
-                zipped.write(output / name, "Lib.xcframework/" + name)
-        receipt.update(status="EXACT_SOURCE_SINGLE_GO_RUNTIME_APPLE_SLICE_BUILT_NOT_APP_ACCEPTED",
-                       heartVersion=heart_version, anyVersion=any_version,
-                       anyRuntimeVersion="any " + any_version + " (commit " + SOURCE_COMMIT +
-                           ", built " + manifest["runtimeBuildDate"] + ")",
-                       independentGoRuntimeCount=1, nativeLibraryBuildInvocations=1,
-                       linkerBindings=bindings, binarySHA256=source_packet.digest(binary),
-                       binaryBytes=binary.stat().st_size,
-                       frameworkInventorySHA256=source_packet.digest(phase / "framework-files.json"),
-                       archiveSHA256=source_packet.digest(archive), archiveBytes=archive.stat().st_size)
+        finish(output, env, bindings, heart_version, any_version)
     except BaseException as error:
         receipt["failure"] = {"type": type(error).__name__, "message": str(error)}
         raise
