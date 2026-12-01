@@ -27,6 +27,12 @@ The observation carries that unchanged document reference, native frontier and
 original owner generation/run. Existing `UnifiedDocumentsStore` conformers
 receive no required method, and existing capability/format claims are unchanged.
 
+The observation has an explicit public initializer so an external host can
+implement this optional provider using an ordinary module import. The initializer
+constructs DATA only; it performs no native verification and grants no owner,
+write, projection or acknowledgement authority. The existing managed adapter
+still obtains and validates its observation through the authenticated service.
+
 Use the observation to select a compatible editor. A legacy mode does not
 authorize a later write; a structural-required mode does not grant a structural
 epoch, projection or keyboard qualification. The original final native guards
@@ -51,3 +57,13 @@ its independent outgoing-mode restrictions, actual source Store lifecycle, Apple
 native producer and original renderer gates are separate successors. All three
 consumer applications must use the same qualified native contract before
 activation; PRO-03 owns the final integration and product acceptance.
+
+## External provider compile fixture
+
+`UnifiedDocumentsSDKPublicAPITests/ExternalEditorModeProviderCompileFixture.swift`
+imports `UnifiedDocumentsSDK` without `@testable`, conforms an external provider,
+and constructs the public result. It is compiled with the existing public API
+test target and intentionally adds no runtime test. At this source checkpoint
+the fixture is NOT_COMPILED; the sole Apple build owner will record its exact
+compile input and outcome. This fixture does not qualify a native observation
+or replace the separate route and wire gates.
