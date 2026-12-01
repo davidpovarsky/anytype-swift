@@ -1,0 +1,1130 @@
+diff --git a/any/docs/unified-documents-managed-v1.md b/any/docs/unified-documents-managed-v1.md
+new file mode 100644
+index 0000000..8ae6af4
+--- /dev/null
++++ b/any/docs/unified-documents-managed-v1.md
+@@ -0,0 +1,158 @@
++# Unified Documents native adapter v1
++
++This is an additive boundary over the original Anytype native engine. It does
++not own a document database, replace CRDT storage, introduce a second runtime,
++or change the default encrypted document route. The experimental baseline is
++`fe2c7b8f8260df70af170dd1842938dda761e444`.
++
++## Security and identity
++
++All routes below require the existing control authentication, current engine
++binding, account and Space authority. Document routes additionally verify the
++native signed managed-plaintext root and its signed logical UUID. Merely
++supplying an object ID or setting a client-side flag cannot convert an encrypted
++object. Managed creation remains an explicit, consented operation: the server
++can read managed content. No real user migration is performed by this change.
++
++The host's workspace identifier is a routing namespace supplied by the host;
++it is not a second native authorization authority. The authoritative native
++scope is account + network + Space + object. A logical UUID does not grant
++access. The Swift SDK retains all these bindings and its owner generation.
++
++Every read rechecks current signed reader authority before releasing its
++buffered response. Every new mutation uses the original native CAS and current
++writer fence through the signed durable append. TLS, signatures, account
++isolation, ACL enforcement and OS protections remain in force.
++
++## Routes
++
++Base: `/v1/pinkha/bound/spaces/:spaceId/managed-documents`
++
++| Method and suffix | Result |
++| --- | --- |
++| `GET /capabilities` | Versioned native capability discovery, bound to the current Space |
++| `POST /:objectId/mutations` | One typed mutation, or reconciliation of the exact original intent |
++| `POST /query` | Native workspace query, optionally filtered by title/description, tags and bin state |
++| `POST /:objectId/history/query` | Original signed native change metadata and cursor |
++| `POST /:objectId/history/view` | Original historical records for `objects` or `editor_blocks` |
++
++Existing signed creation, logical identity, assets, object reads and editor
++block routes remain the providers of those capabilities.
++
++The global capability keys are `unifiedDocuments=1`,
++`unifiedManagedMutations=1`, `unifiedManagedHistory=1`,
++`managedDocumentAssets=1` and `managedDocumentAssetMaximumBytes=4194304`.
++Consumers must discover support, not infer it from their own SDK version.
++
++## Mutation contract
++
++The contract name in receipts is `unified-managed-mutation-v1`. A request has:
++
++- `operationId`: a new canonical lowercase nonzero UUID, retained for retries;
++- `logicalId`: the canonical UUID from the existing signed native root;
++- `action`: `text`, `properties`, `trash` or `restore`;
++- `ifStartedAt`: the original native process timestamp captured with the edit;
++- optional `reconcileOnly`, which changes delivery policy but not intent identity.
++
++A `text` mutation also contains `blockId`, `text`, and the original editor
++`ifVersion`. It changes only that block's text. It does not rewrite native
++styles, unsupported blocks, source anchors, relations or opaque application data.
++
++The other actions contain the original complete object `_ver` as
++`ifPropertiesVersion` and the original object `_applySeq` as `ifApplySeq`.
++`properties` takes a nonempty map of the supported builtin fields `name`,
++`description`, `icon` (strings) and `tags` (string array). Unknown fields are
++preserved, not accepted for arbitrary replacement. JSON null is not an empty
++string. Trash/restore update the original native bin membership and stamps;
++they never permanently delete or resurrect a native-deleted object.
++
++The original protected object writer uses flat property-path maps. The adapter
++uses that shape and keeps the strict row CAS. For bin membership, it derives a
++new list from the native row, retaining other memberships; an intervening row
++change makes the write fail. Native policy is not relaxed for convenience.
++
++The exact typed JSON parser rejects duplicate keys, case aliases, trailing
++objects, invalid UTF-8, unknown protocol fields and unbounded payloads. Unicode
++text is not normalized; Hebrew mark order and NFC/NFD distinctions remain data.
++
++## ACK, retries and conflicts
++
++Each committed mutation carries two trace tokens in the original signed native
++change: its operation UUID and a SHA-256 fingerprint of its canonical typed
++intent and native scope. The fingerprint includes the original CAS, not a
++refreshed precondition. Only `reconcileOnly` is excluded.
++
++Reconciliation queries the original native signed history, verifies the signer,
++scope, fingerprint and dataset, then reads the record at the identified change
++and verifies the requested result there. It never accepts equality with the
++current text as evidence that an earlier request committed.
++
++A successful response contains `contract`, `operationId`, `logicalId`,
++`objectId`, `fingerprint`, `changeId`, `dataset`, `recordId`, `state=committed`,
++`replayed` and the historical native `record`. That record is a receipt, not a
++fresh snapshot or a reusable current CAS. Later edits do not change an earlier
++operation's receipt, and replaying an earlier trash after restore does not
++trash the document again.
++
++After an uncertain response, a durable client reconciles the original request
++using `reconcileOnly=true`. Absence from observable signed history is unresolved,
++not permission to resend. A conflict is retained for explicit rebase. A fresh
++mutation with a stale process timestamp fails; a prior committed mutation may
++still be reconciled after reauthentication and rebinding.
++
++ACK means **historical native local commit**. It is not an acknowledgment from
++another device, proof of iCloud replication, or proof of server backup.
++Idempotency is scoped to the observable native history of account + Space +
++object. Multiple incompatible changes with one operation UUID fail closed.
++This does not promise global exactly-once execution across disconnected peers.
++
++Title and block text live in separate native datasets and therefore require
++separate CAS operations. Hosts must expose partial success or pending/conflict
++state when one succeeds and another does not. There is no invented transaction
++across them.
++
++## Query, history and preservation
++
++Query retains the original keyset pagination (`afterId`, `limit`) and adds
++`search` (literal case-insensitive title/description search), `tags` (all must
++match), and `state` (`active`, `trash`, `all`; default `active`). This does not
++advertise full-text content search. Results still include only signed managed
++documents visible under the current authority.
++
++History query takes `limit` in 1...100, optional native `cursor`, and optional
++`dataset` (`objects` or `editor_blocks`). Its `changes` preserve the original
++native `ChangeMeta` JSON field names: `Version`, `Author`, `Timestamp`, `Dataset`,
++`TraceIds`, `Touched`, `Truncated`, `GroupSize`. The wrapper uses lowercase
++`contract`, `changes`, `cursor`. Native author timestamps are for display, not
++conflict ordering.
++
++History view takes `version` and `dataset` and returns `version`, `dataset`,
++`records` under `unified-documents-history-v1`. Managed asset binary content is
++not exposed through this endpoint; authenticated bounded asset APIs remain the
++only asset provider. ViewAt is a read-only native projection, not another store.
++
++This adapter does not flatten Markdown/AsciiDoc, tables, attachments, MiniApps,
++Torah annotations, unknown fields or relations into a text approximation. The
++original editor remains the editor for those native structures. The Swift SDK
++exposes capability-negotiated projections and preserves owner-returned opaque
++state; unsupported editing must be refused or delegated to a compatible editor.
++
++## Bounds and compatibility
++
++- Request JSON: at most 1 MiB; text: 65,536 UTF-8 bytes.
++- Property strings: 16,384 bytes; at most 100 nonempty tags of 512 bytes each.
++- Query: search at most 4,096 bytes, original bounded page size and keyset rules.
++- History page: at most 100 changes; buffered native reads: at most 32 MiB.
++- Existing managed asset limit: 4 MiB, with original authenticated hash checks.
++
++The only change in the original editor implementation is an optional trace-ID
++field forwarded to its existing native `Modify` call. All existing callers
++retain their nil/default behavior. The legacy/encrypted write route is covered
++by the previously existing editor CAS tests on this changed input. The new
++HTTP lifecycle acceptance uses disposable native accounts and documents only.
++
++Backup of the original native store, managed identity recovery, content
++migration and integration acceptance are separate operations. A historical
++read or a provider readback is not mislabeled as a complete backup. PRO-03 owns
++three-application acceptance and any production merge/release; this source
++remains an isolated experiment.
+diff --git a/any/internal/editor/api.go b/any/internal/editor/api.go
+index dadff7d..831bc1c 100644
+--- a/any/internal/editor/api.go
++++ b/any/internal/editor/api.go
+@@ -56,6 +56,8 @@ type PatchInput struct {
+ 	Set              map[string]json.RawMessage
+ 	Unset            []string
+ 	IfUnchangedSince *uint64
++	// TraceIds preserve managed operation identity in the original signed DAG.
++	TraceIds []string
+ }
+ 
+ // List returns every block on the object's editor_blocks dataset in
+@@ -265,6 +267,7 @@ func Patch(ctx context.Context, sp space.Space, objectId, collection, blockId st
+ 		Dataset:                   collection,
+ 		IfUnchangedSince:          in.IfUnchangedSince,
+ 		RequireCurrentWriterFence: in.IfUnchangedSince != nil,
++		TraceIds:                  in.TraceIds,
+ 		Records: []space.RecordModify{{
+ 			Id:  blockId,
+ 			Ops: ops,
+diff --git a/any/internal/server/handlers_managed_document_bound.go b/any/internal/server/handlers_managed_document_bound.go
+index c1bf4f7..be27cf6 100644
+--- a/any/internal/server/handlers_managed_document_bound.go
++++ b/any/internal/server/handlers_managed_document_bound.go
+@@ -17,6 +17,8 @@ const managedBoundBase = "/v1/pinkha/bound/spaces/:spaceId/managed-documents"
+ func managedDocumentBindingRoute(path string) bool {
+ 	switch path {
+ 	case managedBoundBase, managedBoundBase + "/query", managedBoundBase + "/:objectId",
++		managedBoundBase + "/capabilities", managedBoundBase + "/:objectId/mutations",
++		managedBoundBase + "/:objectId/history/query", managedBoundBase + "/:objectId/history/view",
+ 		managedBoundBase + "/creations", managedBoundBase + "/creations/:logicalId", managedBoundBase + "/:objectId/identity",
+ 		managedBoundBase + "/creations/:logicalId/resume",
+ 		managedBoundBase + managedAssetsSuffix, managedBoundBase + managedAssetContentSuffix,
+@@ -31,6 +33,10 @@ func managedDocumentBindingRoute(path string) bool {
+ 
+ func registerManagedDocumentBoundRoutes(v1 *echo.Group, d *deps) {
+ 	const base = "/pinkha/bound/spaces/:spaceId/managed-documents"
++	v1.GET(base+"/capabilities", d.unifiedManagedCapabilities)
++	v1.POST(base+"/:objectId/mutations", d.unifiedManagedMutate)
++	v1.POST(base+"/:objectId/history/query", d.unifiedManagedHistory)
++	v1.POST(base+"/:objectId/history/view", d.unifiedManagedHistoryView)
+ 	v1.GET(base+managedAssetsSuffix, d.managedAssetList)
+ 	v1.POST(base+managedAssetsSuffix, d.managedAssetAttach)
+ 	v1.GET(base+managedAssetContentSuffix, d.managedAssetContent)
+diff --git a/any/internal/server/handlers_managed_document_workspace.go b/any/internal/server/handlers_managed_document_workspace.go
+index 8fc2c3a..0a428a5 100644
+--- a/any/internal/server/handlers_managed_document_workspace.go
++++ b/any/internal/server/handlers_managed_document_workspace.go
+@@ -3,15 +3,20 @@ package server
+ import (
+ 	"errors"
+ 	"net/http"
++	"regexp"
+ 	"strings"
++	"unicode/utf8"
+ 
+ 	"github.com/anyproto/any-sync-sdk/space"
+ 	"github.com/labstack/echo/v4"
+ )
+ 
+ type managedWorkspaceQueryRequest struct {
+-	AfterID string `json:"afterId,omitempty"`
+-	Limit   int    `json:"limit"`
++	AfterID string   `json:"afterId,omitempty"`
++	Limit   int      `json:"limit"`
++	Search  string   `json:"search,omitempty"`
++	Tags    []string `json:"tags,omitempty"`
++	State   string   `json:"state,omitempty"`
+ }
+ 
+ type managedWorkspaceDocument struct {
+@@ -49,14 +54,34 @@ func (d *deps) boundManagedWorkspaceQuery(c echo.Context) error {
+ 	if req.Limit < 1 || req.Limit > 100 || (req.AfterID != "" && !managedWorkspaceID(req.AfterID)) {
+ 		return writeError(c, http.StatusBadRequest, "managed_document.invalid_page", "a bounded managed document page is required", nil)
+ 	}
++	if len(req.Search) > 4096 || !utf8.ValidString(req.Search) || len(req.Tags) > 100 ||
++		(req.State != "" && req.State != "active" && req.State != "trash" && req.State != "all") {
++		return writeError(c, 400, "unified_document.invalid_query", "bounded search, exact tags and a valid document state are required", nil)
++	}
++	for _, tag := range req.Tags {
++		if !utf8.ValidString(tag) || len(tag) > 512 || strings.TrimSpace(tag) == "" {
++			return writeError(c, 400, "unified_document.invalid_query", "invalid exact tag", nil)
++		}
++	}
+ 	return d.managedBoundRead(c, false, func(c echo.Context) error {
+ 		sp, response, done := d.resolveSpace(c)
+ 		if done {
+ 			return response
+ 		}
+-		filter := map[string]any{
+-			"any.type":        "page",
+-			"any.collections": map[string]any{"$nin": []string{"bin", "template"}},
++		filter := map[string]any{"any.type": "page", "any.collections": map[string]any{"$nin": []string{"template"}}}
++		switch req.State {
++		case "trash":
++			filter["$and"] = []any{map[string]any{"any.collections": "bin"}}
++		case "all":
++		default:
++			filter["any.collections"] = map[string]any{"$nin": []string{"bin", "template"}}
++		}
++		if req.Search != "" {
++			term := map[string]any{"$regex": "(?i)" + regexp.QuoteMeta(req.Search)}
++			filter["$or"] = []any{map[string]any{"any.name": term}, map[string]any{"any.description": term}}
++		}
++		if len(req.Tags) != 0 {
++			filter["any.tags"] = map[string]any{"$all": req.Tags}
+ 		}
+ 		if req.AfterID != "" {
+ 			filter["id"] = map[string]any{"$gt": req.AfterID}
+diff --git a/any/internal/server/handlers_pinkha.go b/any/internal/server/handlers_pinkha.go
+index 5cf7978..7468b48 100644
+--- a/any/internal/server/handlers_pinkha.go
++++ b/any/internal/server/handlers_pinkha.go
+@@ -68,6 +68,8 @@ func (d *deps) pinkhaCapabilities(c echo.Context) error {
+ 		"managedDocumentCreation":            2,
+ 		"managedDocumentCreationResume":      1,
+ 		"managedDocumentLogicalIdentity":     1,
++		"unifiedDocuments":                   1, "unifiedManagedMutations": 1, "unifiedManagedHistory": 1,
++		"managedDocumentAssets": 1, "managedDocumentAssetMaximumBytes": 4194304,
+ 		"nativeBookmarkObjectCreate":         1,
+ 		"currentWriterBlockCreate":           1,
+ 		"mobileManagedTokenGateway":          d.pinkhaMobileManagedGatewayVersion(),
+diff --git a/any/internal/server/handlers_unified_documents.go b/any/internal/server/handlers_unified_documents.go
+new file mode 100644
+index 0000000..7f54309
+--- /dev/null
++++ b/any/internal/server/handlers_unified_documents.go
+@@ -0,0 +1,427 @@
++package server
++
++// Unified Documents is an additive authenticated adapter over the existing
++// native object, editor, bin and signed history APIs. It owns no document store.
++
++import (
++	"bytes"
++	"crypto/sha256"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++	"net/http"
++	"slices"
++	"strings"
++	"time"
++	"unicode/utf8"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/anyproto/any/internal/bin"
++	"github.com/anyproto/any/internal/editor"
++	"github.com/anyproto/any/internal/markdown"
++	"github.com/google/uuid"
++	"github.com/labstack/echo/v4"
++)
++
++const unifiedManagedContract = "unified-managed-mutation-v1"
++
++// Reuse the original native migration parser's exact field, duplicate-key,
++// numeric and UTF-8 preflight. A durable intent must have one unambiguous JSON
++// meaning before it can become a signed operation fingerprint.
++func bindUnifiedBody[T any](c echo.Context) (T, bool) {
++	var request T
++	raw, err := readBody(c)
++	if err != nil || len(raw) == 0 || len(raw) > 1<<20 || strictMigrationJSON(raw, &request) != nil {
++		_ = writeError(c, 400, "unified_document.invalid_json", "one bounded, exact typed JSON object is required", nil)
++		return request, false
++	}
++	return request, true
++}
++
++// Runtime-specific guards belong to the ORIGINAL captured intent. A retry
++// after restart may reconcile that intent, but cannot silently refresh its CAS.
++type unifiedManagedMutation struct {
++	OperationID         string                     `json:"operationId"`
++	LogicalID           string                     `json:"logicalId"`
++	Action              string                     `json:"action"`
++	IfStartedAt         string                     `json:"ifStartedAt"`
++	IfVersion           string                     `json:"ifVersion,omitempty"`
++	IfPropertiesVersion json.RawMessage            `json:"ifPropertiesVersion,omitempty"`
++	IfApplySeq          uint64                     `json:"ifApplySeq,omitempty"`
++	BlockID             string                     `json:"blockId,omitempty"`
++	Text                *string                    `json:"text,omitempty"`
++	Properties          map[string]json.RawMessage `json:"properties,omitempty"`
++	ReconcileOnly       bool                       `json:"reconcileOnly,omitempty"`
++}
++
++type unifiedManagedReceipt struct {
++	Contract    string          `json:"contract"`
++	OperationID string          `json:"operationId"`
++	LogicalID   string          `json:"logicalId"`
++	ObjectID    string          `json:"objectId"`
++	Fingerprint string          `json:"fingerprint"`
++	ChangeID    string          `json:"changeId"`
++	Dataset     string          `json:"dataset"`
++	RecordID    string          `json:"recordId"`
++	State       string          `json:"state"`
++	Replayed    bool            `json:"replayed"`
++	Record      json.RawMessage `json:"record"`
++}
++
++func canonicalManagedUUID(value string) bool {
++	parsed, err := uuid.Parse(value)
++	return err == nil && parsed.String() == value && parsed != uuid.Nil
++}
++
++func validateUnifiedMutation(req unifiedManagedMutation) bool {
++	if !canonicalManagedUUID(req.OperationID) || !canonicalManagedUUID(req.LogicalID) ||
++		req.IfStartedAt == "" || len(req.IfStartedAt) > 128 {
++		return false
++	}
++	if req.Action == "text" {
++		return managedWorkspaceID(req.BlockID) && req.Text != nil && utf8.ValidString(*req.Text) &&
++			len(*req.Text) <= 65536 && req.IfVersion != "" && len(req.IfVersion) <= 1024 &&
++			len(req.IfPropertiesVersion) == 0 && req.IfApplySeq == 0 && len(req.Properties) == 0
++	}
++	if req.Action != "properties" && req.Action != "trash" && req.Action != "restore" {
++		return false
++	}
++	if req.BlockID != "" || req.Text != nil || req.IfVersion != "" ||
++		req.IfApplySeq == 0 || len(req.IfPropertiesVersion) == 0 || len(req.IfPropertiesVersion) > 65536 {
++		return false
++	}
++	if req.Action != "properties" {
++		return len(req.Properties) == 0
++	}
++	if len(req.Properties) == 0 || len(req.Properties) > 4 {
++		return false
++	}
++	for field, raw := range req.Properties {
++		switch field {
++		case "name", "description", "icon":
++			var text string
++			if bytes.Equal(bytes.TrimSpace(raw), []byte("null")) || json.Unmarshal(raw, &text) != nil || !utf8.ValidString(text) || len(text) > 16384 {
++				return false
++			}
++		case "tags":
++			var tags []string
++			if string(raw) == "null" || json.Unmarshal(raw, &tags) != nil || len(tags) > 100 {
++				return false
++			}
++			for _, tag := range tags {
++				if !utf8.ValidString(tag) || len(tag) > 512 || strings.TrimSpace(tag) == "" {
++					return false
++				}
++			}
++		default:
++			return false
++		}
++	}
++	return true
++}
++
++func unifiedMutationFingerprint(account, spaceID, objectID string, req unifiedManagedMutation) (string, error) {
++	req.ReconcileOnly = false
++	raw, err := json.Marshal(struct {
++		Contract string                 `json:"contract"`
++		Account  string                 `json:"accountId"`
++		Space    string                 `json:"spaceId"`
++		Object   string                 `json:"objectId"`
++		Intent   unifiedManagedMutation `json:"intent"`
++	}{unifiedManagedContract, account, spaceID, objectID, req})
++	if err != nil {
++		return "", err
++	}
++	// Canonical object-key ordering without converting native sequence numbers
++	// to float64. Text and opaque values are never Unicode-normalized.
++	var canonical any
++	decoder := json.NewDecoder(bytes.NewReader(raw))
++	decoder.UseNumber()
++	if err := decoder.Decode(&canonical); err != nil {
++		return "", err
++	}
++	raw, err = json.Marshal(canonical)
++	if err != nil {
++		return "", err
++	}
++	digest := sha256.Sum256(raw)
++	return hex.EncodeToString(digest[:]), nil
++}
++
++func (d *deps) unifiedManagedCapabilities(c echo.Context) error {
++	return d.managedBoundRead(c, false, func(c echo.Context) error {
++		return c.JSON(http.StatusOK, map[string]any{
++			"contract": "unified-documents-native-v1", "mutations": 1,
++			"signedHistory": 1, "recoverableDeletion": 1, "workspaceQuery": 1,
++			"mutationStatus": "native-signed-history", "mutationScope": "account-space-object",
++			"acknowledgement": "historical-native-commit", "remoteAcknowledgement": false,
++			"searchScope": "title-description", "maximumAssetBytes": space.ManagedAssetMaximumBytes,
++		})
++	})
++}
++
++func (d *deps) unifiedManagedMutate(c echo.Context) error {
++	if response, done := d.prepareManagedDocument(c, true); done {
++		return response
++	}
++	req, ok := bindUnifiedBody[unifiedManagedMutation](c)
++	if !ok {
++		return nil
++	}
++	if !validateUnifiedMutation(req) {
++		return writeError(c, 400, "unified_document.invalid_intent", "a bounded typed mutation and its original CAS are required", nil)
++	}
++	sp := boundRequestSpace(c)
++	eng := boundRequestEngine(c)
++	id := c.Param("objectId")
++	identity, err := space.ReadManagedDocumentIdentity(c.Request().Context(), sp, id)
++	if err != nil {
++		return managedCreationError(c, err, space.ManagedDocumentCreation{})
++	}
++	if identity.LogicalID != req.LogicalID || identity.ObjectID != id {
++		return writeError(c, 409, "unified_document.identity_mismatch", "logical identity does not match the signed native root", nil)
++	}
++	fingerprint, err := unifiedMutationFingerprint(eng.account, sp.Id(), id, req)
++	if err != nil {
++		return err
++	}
++	trace := "unified-document-operation:" + req.OperationID
++	digestTrace := "unified-document-fingerprint:" + fingerprint
++	if response, found := d.unifiedManagedReconcile(c, sp, id, req, fingerprint, trace, digestTrace, true); found {
++		return response
++	}
++	if req.ReconcileOnly {
++		return writeError(c, 409, "unified_document.unresolved", "no matching signed operation is observable in this native history; do not resend an uncertain intent", nil)
++	}
++	if req.IfStartedAt != d.startedAt.Format(time.RFC3339Nano) {
++		return writeError(c, 409, "unified_document.engine_restarted", "re-read and explicitly rebase before a new write", nil)
++	}
++	var result space.ModifyResult
++	if req.Action == "text" {
++		current, sequence, readErr := markdown.GetWithSequence(c.Request().Context(), sp, id, "editor_blocks")
++		if readErr != nil {
++			return blockOpError(c, readErr, sp.Id(), id)
++		}
++		if current.Version != req.IfVersion {
++			return writeError(c, 409, "unified_document.conflict", "document changed", nil)
++		}
++		text, _ := json.Marshal(*req.Text)
++		result, err = editor.Patch(c.Request().Context(), sp, id, "editor_blocks", req.BlockID,
++			editor.PatchInput{Set: map[string]json.RawMessage{"text": text}, IfUnchangedSince: &sequence,
++				TraceIds: []string{trace, digestTrace}})
++	} else {
++		condition, _ := json.Marshal(map[string]any{"patch": map[string]any{},
++			"ifVersion": req.IfPropertiesVersion, "ifApplySeq": req.IfApplySeq, "ifStartedAt": req.IfStartedAt})
++		parser := getFastjsonParser()
++		defer putFastjsonParser(parser)
++		body, parseErr := parser.ParseBytes(condition)
++		if parseErr != nil {
++			return writeError(c, 400, "unified_document.invalid_intent", "invalid native properties capture", nil)
++		}
++		sequence, response, done := d.pinkhaPropertyPrecondition(c, sp, id, body)
++		if done {
++			return response
++		}
++		var ops []space.Op
++		if req.Action == "properties" {
++			// NativeObjectPolicy accepts the original property's flat path-map
++			// shape. Preserve every unmentioned namespace/field.
++			patch := make(map[string]any, len(req.Properties))
++			for key, raw := range req.Properties {
++				var value any
++				_ = json.Unmarshal(raw, &value)
++				patch["any."+key] = value
++			}
++			ops = []space.Op{{Type: space.OpSet, Value: patch}}
++		} else {
++			// Capture the original membership list. The native strict row CAS
++			// below rejects any intervening change; no stale array overwrite.
++			row, readErr := sp.Objects().Get(c.Request().Context(), id)
++			if readErr != nil {
++				return sdkOpError(c, readErr, nil)
++			}
++			collections := make([]string, 0)
++			for _, value := range row.GetArray("any", "collections") {
++				if value.GetString() != bin.Id {
++					collections = append(collections, value.GetString())
++				}
++			}
++			if req.Action == "trash" {
++				collections = append(collections, bin.Id)
++				ops = []space.Op{{Type: space.OpSet, Value: map[string]any{
++					"any.collections": collections, bin.Id + "." + bin.PropMovedAt: time.Now().UTC(),
++					bin.Id + "." + bin.PropMovedBy: eng.account}}}
++			} else {
++				ops = []space.Op{{Type: space.OpSet, Value: map[string]any{"any.collections": collections}},
++					{Type: space.OpUnset, Value: map[string]any{bin.Id: true}}}
++			}
++		}
++		result, err = sp.Modify(c.Request().Context(), space.ModifyBatch{ObjectId: id, Dataset: "objects",
++			IfObjectUnchangedSince: &sequence, TraceIds: []string{trace, digestTrace},
++			Records: []space.RecordModify{{Id: id, Ops: ops}}})
++	}
++	if err != nil || len(result.Rejections) != 0 {
++		// Another exact caller may have won the same CAS. Reconcile once;
++		// never weaken the precondition or manufacture an ACK from current text.
++		if response, found := d.unifiedManagedReconcile(c, sp, id, req, fingerprint, trace, digestTrace, true); found {
++			return response
++		}
++		if errors.Is(err, space.ErrPreconditionFailed) {
++			return writeError(c, 409, "unified_document.conflict", "native document changed", nil)
++		}
++		if err != nil {
++			return sdkOpError(c, err, nil)
++		}
++		return writeError(c, 409, "unified_document.rejected", "native schema refused the mutation", nil)
++	}
++	if response, found := d.unifiedManagedReconcile(c, sp, id, req, fingerprint, trace, digestTrace, false); found {
++		return response
++	}
++	return writeError(c, 503, "unified_document.write_uncertain", "native write was dispatched but its signed receipt is not yet observable", nil)
++}
++
++func (d *deps) unifiedManagedReconcile(c echo.Context, sp space.Space, id string, req unifiedManagedMutation,
++	fingerprint, trace, digestTrace string, replayed bool) (error, bool) {
++	ctx := c.Request().Context()
++	history, err := sp.History().ListChanges(ctx, id, space.HistoryFilter{TraceId: trace}, 2, "")
++	if err != nil {
++		return historyError(c, err), true
++	}
++	if len(history.Changes) == 0 {
++		return nil, false
++	}
++	if len(history.Changes) != 1 || history.Cursor != "" {
++		return writeError(c, 409, "unified_document.ambiguous_operation", "operation identity has multiple native changes", nil), true
++	}
++	change := history.Changes[0]
++	dataset, recordID := "objects", id
++	if req.Action == "text" {
++		dataset, recordID = "editor_blocks", req.BlockID
++	}
++	if change.Author != boundRequestEngine(c).account || !slices.Contains(change.TraceIds, digestTrace) || change.Dataset != dataset {
++		return writeError(c, 409, "unified_document.operation_collision", "operation identity is bound to different input or signer", nil), true
++	}
++	// A copied trace on another record is not proof of this intent. These
++	// original objects/editor_blocks datasets expose exact plain record IDs.
++	if change.GroupSize != 1 || change.Truncated || len(change.Touched) != 1 ||
++		change.Touched[0].Dataset != dataset || change.Touched[0].RecordId != recordID {
++		return writeError(c, 409, "unified_document.invalid_receipt", "signed operation does not uniquely touch the intended native record", nil), true
++	}
++	record, err := sp.History().RecordAt(ctx, id, dataset, recordID, change.Version)
++	if err != nil {
++		return historyError(c, err), true
++	}
++	if record == nil || record.Get("_deletedAt") != nil {
++		return writeError(c, 409, "unified_document.invalid_receipt", "signed operation has no valid historical record", nil), true
++	}
++	fa := getFastjsonArena()
++	defer putFastjsonArena(fa)
++	raw := record.FastJson(fa).MarshalTo(nil)
++	var decoded map[string]json.RawMessage
++	if json.Unmarshal(raw, &decoded) != nil {
++		return writeError(c, 500, "unified_document.invalid_receipt", "invalid native historical record", nil), true
++	}
++	valid := true
++	if req.Action == "text" {
++		valid = record.GetString("text") == *req.Text
++	} else {
++		var anyFields map[string]json.RawMessage
++		valid = json.Unmarshal(decoded["any"], &anyFields) == nil
++		var collections []string
++		if valid && len(anyFields["collections"]) > 0 {
++			valid = json.Unmarshal(anyFields["collections"], &collections) == nil
++		}
++		switch req.Action {
++		case "trash":
++			valid = valid && slices.Contains(collections, bin.Id) && record.GetString(bin.Id, bin.PropMovedBy) == boundRequestEngine(c).account
++		case "restore":
++			valid = valid && !slices.Contains(collections, bin.Id) && record.Get(bin.Id) == nil
++		case "properties":
++			for key, value := range req.Properties {
++				var expected, actual any
++				if json.Unmarshal(value, &expected) != nil || json.Unmarshal(anyFields[key], &actual) != nil {
++					valid = false
++					break
++				}
++				a, _ := json.Marshal(expected)
++				b, _ := json.Marshal(actual)
++				valid = valid && bytes.Equal(a, b)
++			}
++		}
++	}
++	if !valid {
++		return writeError(c, 409, "unified_document.invalid_receipt", "historical native payload does not match this intent", nil), true
++	}
++	reader, ok := sp.(space.CurrentReaderAuthority)
++	if !ok {
++		return writeError(c, 501, "auth.binding_unsupported", "current reader unavailable", nil), true
++	}
++	if err := reader.CheckCurrentReader(ctx); err != nil {
++		return sdkOpError(c, err, nil), true
++	}
++	return c.JSON(http.StatusOK, unifiedManagedReceipt{Contract: unifiedManagedContract, OperationID: req.OperationID,
++		LogicalID: req.LogicalID, ObjectID: id, Fingerprint: fingerprint, ChangeID: change.Version,
++		Dataset: dataset, RecordID: recordID, State: "committed", Replayed: replayed, Record: raw}), true
++}
++
++type unifiedHistoryRequest struct {
++	Limit   int    `json:"limit"`
++	Cursor  string `json:"cursor,omitempty"`
++	Dataset string `json:"dataset,omitempty"`
++}
++
++func (d *deps) unifiedManagedHistory(c echo.Context) error {
++	req, ok := bindUnifiedBody[unifiedHistoryRequest](c)
++	if !ok {
++		return nil
++	}
++	if req.Limit < 1 || req.Limit > 100 || len(req.Cursor) > 16384 ||
++		(req.Dataset != "" && req.Dataset != "objects" && req.Dataset != "editor_blocks") {
++		return writeError(c, 400, "unified_document.invalid_history_query", "bounded native document history is required", nil)
++	}
++	return d.managedBoundRead(c, true, func(c echo.Context) error {
++		result, err := boundRequestSpace(c).History().ListChanges(c.Request().Context(), c.Param("objectId"),
++			space.HistoryFilter{Dataset: req.Dataset}, req.Limit, req.Cursor)
++		if err != nil {
++			return historyError(c, err)
++		}
++		return c.JSON(200, map[string]any{"contract": "unified-documents-history-v1", "changes": result.Changes, "cursor": result.Cursor})
++	})
++}
++
++func (d *deps) unifiedManagedHistoryView(c echo.Context) error {
++	var req struct {
++		Version string `json:"version"`
++		Dataset string `json:"dataset"`
++	}
++	value, ok := bindUnifiedBody[struct {
++		Version string `json:"version"`
++		Dataset string `json:"dataset"`
++	}](c)
++	if !ok {
++		return nil
++	}
++	req = value
++	if !managedWorkspaceID(req.Version) || (req.Dataset != "objects" && req.Dataset != "editor_blocks") {
++		return writeError(c, 400, "unified_document.invalid_history_query", "native change version and a document dataset are required", nil)
++	}
++	return d.managedBoundRead(c, true, func(c echo.Context) error {
++		view, err := boundRequestSpace(c).History().ViewAt(c.Request().Context(), c.Param("objectId"), req.Version)
++		if err != nil {
++			return historyError(c, err)
++		}
++		defer view.Close()
++		records, err := view.Records(c.Request().Context(), req.Dataset)
++		if err != nil {
++			return historyError(c, err)
++		}
++		fa := getFastjsonArena()
++		defer putFastjsonArena(fa)
++		out := make([]json.RawMessage, 0, len(records))
++		for _, record := range records {
++			out = append(out, record.FastJson(fa).MarshalTo(nil))
++			fa.Reset()
++		}
++		return c.JSON(200, map[string]any{"contract": "unified-documents-history-v1", "version": req.Version, "dataset": req.Dataset, "records": out})
++	})
++}
+diff --git a/any/internal/server/handlers_unified_documents_test.go b/any/internal/server/handlers_unified_documents_test.go
+new file mode 100644
+index 0000000..3bda469
+--- /dev/null
++++ b/any/internal/server/handlers_unified_documents_test.go
+@@ -0,0 +1,343 @@
++package server
++
++import (
++	"bytes"
++	"context"
++	"encoding/json"
++	"fmt"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/anyproto/any/internal/api"
++	"github.com/anyproto/any/internal/config"
++	"github.com/anyproto/any/internal/editor"
++	"github.com/google/uuid"
++	"github.com/labstack/echo/v4"
++	"github.com/stretchr/testify/require"
++)
++
++func TestUnifiedManagedNativeLifecycle(t *testing.T) {
++	d := newUnauthorizedDeps(t)
++	d.cfg.Mode = config.ModeManaged
++	d.cfg.Network.NodeconfPath = ""
++	d.cfg.Network.Nodeconf = string(config.NodeconfPlaceholder())
++	d.controlToken = strings.Repeat("a", 64)
++	router := buildEcho(d)
++	var loseACK atomic.Bool
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/mutations") && loseACK.CompareAndSwap(true, false) {
++			recorder := httptest.NewRecorder()
++			router.ServeHTTP(recorder, r)
++			if recorder.Code != http.StatusOK {
++				t.Errorf("lost-ACK injection native status %d", recorder.Code)
++			}
++			connection, _, err := w.(http.Hijacker).Hijack()
++			if err == nil {
++				_ = connection.Close()
++			}
++			return
++		}
++		router.ServeHTTP(w, r)
++	}))
++	defer server.Close()
++	client := server.Client()
++	client.Timeout = 45 * time.Second
++	var binding api.EngineBindingResponse
++	perform := func(method, path string, payload any, bound api.EngineBindingResponse) ([]byte, int, error) {
++		var body []byte
++		if payload != nil {
++			var err error
++			body, err = json.Marshal(payload)
++			if err != nil {
++				return nil, 0, err
++			}
++		}
++		req, err := http.NewRequest(method, server.URL+path, bytes.NewReader(body))
++		if err != nil {
++			return nil, 0, err
++		}
++		req.Header.Set("Content-Type", "application/json")
++		req.Header.Set(api.ControlTokenHeader, d.controlToken)
++		if bound.RunId != "" {
++			req.Header.Set(api.ExpectedAccountHeader, bound.AccountId)
++			req.Header.Set(api.ExpectedRunHeader, bound.RunId)
++		}
++		resp, err := client.Do(req)
++		if err != nil {
++			return nil, 0, err
++		}
++		defer resp.Body.Close()
++		raw, err := io.ReadAll(io.LimitReader(resp.Body, 2<<20))
++		return raw, resp.StatusCode, err
++	}
++	call := func(method, path string, payload any, want int) []byte {
++		t.Helper()
++		raw, status, err := perform(method, path, payload, binding)
++		require.NoError(t, err)
++		if status != want {
++			var failure api.ErrorEnvelope
++			_ = json.Unmarshal(raw, &failure)
++			t.Fatalf("%s %s: status=%d want=%d code=%s reason=%s", method, path, status, want, failure.Error.Code, failure.Error.Message)
++		}
++		return raw
++	}
++	var auth api.AuthResponse
++	require.NoError(t, json.Unmarshal(call("POST", "/v1/auth", map[string]any{}, 200), &auth))
++	require.NoError(t, json.Unmarshal(call("GET", "/v1/auth/engine-binding", nil, 200), &binding))
++	var info api.SpaceInfo
++	require.NoError(t, json.Unmarshal(call("POST", "/v1/spaces", map[string]any{"name": "Synthetic Unified Documents acceptance"}, 201), &info))
++	base := "/v1/pinkha/bound/spaces/" + info.Id + "/managed-documents"
++	logicalID := uuid.NewString()
++	var created space.ManagedDocumentCreation
++	require.NoError(t, json.Unmarshal(call("POST", base+"/creations", map[string]any{
++		"managedPlaintext": true, "logicalId": logicalID, "title": "מסמך מקורי", "initialParagraph": "הַתְחָלָה"}, 201), &created))
++	object := base + "/" + created.ObjectID
++	mutationPath := object + "/mutations"
++	var capabilities map[string]any
++	require.NoError(t, json.Unmarshal(call("GET", base+"/capabilities", nil, 200), &capabilities))
++	require.Equal(t, "unified-documents-native-v1", capabilities["contract"])
++	require.Equal(t, false, capabilities["remoteAcknowledgement"])
++	markdown := func() api.MarkdownDocument {
++		t.Helper()
++		var doc api.MarkdownDocument
++		require.NoError(t, json.Unmarshal(call("GET", object+"/editor/editor_blocks/markdown", nil, 200), &doc))
++		return doc
++	}
++	readObject := func() map[string]json.RawMessage {
++		t.Helper()
++		var out struct {
++			Record map[string]json.RawMessage `json:"record"`
++		}
++		require.NoError(t, json.Unmarshal(call("GET", object+"/object", nil, 200), &out))
++		return out.Record
++	}
++	makeText := func(text string) unifiedManagedMutation {
++		return unifiedManagedMutation{OperationID: uuid.NewString(), LogicalID: logicalID, Action: "text", IfStartedAt: d.startedAt.Format(time.RFC3339Nano), IfVersion: markdown().Version, BlockID: created.FirstParagraphID, Text: &text}
++	}
++	receipt := func(req unifiedManagedMutation) unifiedManagedReceipt {
++		t.Helper()
++		var out unifiedManagedReceipt
++		require.NoError(t, json.Unmarshal(call("POST", mutationPath, req, 200), &out))
++		require.Equal(t, unifiedManagedContract, out.Contract)
++		require.Equal(t, req.OperationID, out.OperationID)
++		require.Equal(t, logicalID, out.LogicalID)
++		require.Equal(t, created.ObjectID, out.ObjectID)
++		require.Equal(t, "committed", out.State)
++		require.Len(t, out.Fingerprint, 64)
++		require.NotEmpty(t, out.ChangeID)
++		return out
++	}
++	objectMutation := func(action string, properties map[string]json.RawMessage) unifiedManagedMutation {
++		t.Helper()
++		row := readObject()
++		var seq uint64
++		require.NoError(t, json.Unmarshal(row["_applySeq"], &seq))
++		return unifiedManagedMutation{OperationID: uuid.NewString(), LogicalID: logicalID, Action: action, IfStartedAt: d.startedAt.Format(time.RFC3339Nano), IfPropertiesVersion: row["_ver"], IfApplySeq: seq, Properties: properties}
++	}
++
++	// Native unknown style data is seeded once, then every public text mutation
++	// must leave it intact. The API never rewrites a projected whole document.
++	native, err := d.sdk.Spaces().Get(context.Background(), info.Id)
++	require.NoError(t, err)
++	_, err = native.Modify(context.Background(), space.ModifyBatch{ObjectId: created.ObjectID, Dataset: "editor_blocks", Records: []space.RecordModify{{Id: created.FirstParagraphID, Ops: []space.Op{{Type: space.OpSet, Path: "style.unknown", Value: map[string]any{"kind": "future-table", "native": "נִקּוּד e\u0301"}}}}}})
++	require.NoError(t, err)
++	first := makeText("נִקּוּד e\u0301 — unchanged opaque blocks")
++	_, status, err := perform("POST", mutationPath, first, api.EngineBindingResponse{})
++	require.NoError(t, err)
++	require.Equal(t, 400, status)
++	wrong := binding
++	wrong.AccountId = "foreign-account"
++	_, status, err = perform("POST", mutationPath, first, wrong)
++	require.NoError(t, err)
++	require.Equal(t, 400, status, "a malformed account header is rejected before document access")
++	bad := first
++	bad.LogicalID = uuid.NewString()
++	call("POST", mutationPath, bad, 409)
++	bad = first
++	bad.OperationID = strings.ToUpper(first.OperationID)
++	call("POST", mutationPath, bad, 400)
++	loseACK.Store(true)
++	_, _, err = perform("POST", mutationPath, first, binding)
++	require.Error(t, err, "the whole committed response must be lost on the transport")
++	first.ReconcileOnly = true
++	firstReceipt := receipt(first)
++	require.True(t, firstReceipt.Replayed)
++	repeated := receipt(first)
++	require.Equal(t, firstReceipt.ChangeID, repeated.ChangeID)
++	require.True(t, repeated.Replayed)
++	var historical map[string]any
++	require.NoError(t, json.Unmarshal(firstReceipt.Record, &historical))
++	require.Equal(t, *first.Text, historical["text"])
++	require.Equal(t, map[string]any{"kind": "future-table", "native": "נִקּוּד e\u0301"}, historical["style"].(map[string]any)["unknown"])
++	bad = first
++	different := "different"
++	bad.Text = &different
++	call("POST", mutationPath, bad, 409)
++	stale := first
++	stale.OperationID = uuid.NewString()
++	stale.ReconcileOnly = false
++	call("POST", mutationPath, stale, 409)
++	second := makeText("עריכה מאוחרת")
++	_ = receipt(second)
++	first.ReconcileOnly = true
++	recovered := receipt(first)
++	require.Equal(t, firstReceipt.ChangeID, recovered.ChangeID)
++	require.Equal(t, firstReceipt.Record, recovered.Record)
++	require.Contains(t, markdown().Content, *second.Text)
++	unresolved := makeText("never sent")
++	unresolved.ReconcileOnly = true
++	call("POST", mutationPath, unresolved, 409)
++	var history struct {
++		Changes []space.ChangeMeta `json:"changes"`
++	}
++	require.NoError(t, json.Unmarshal(call("POST", object+"/history/query", map[string]any{"limit": 100}, 200), &history))
++	require.GreaterOrEqual(t, len(history.Changes), 4)
++	call("POST", object+"/history/view", map[string]any{"version": firstReceipt.ChangeID, "dataset": "managed_assets"}, 400)
++	view := call("POST", object+"/history/view", map[string]any{"version": firstReceipt.ChangeID, "dataset": "editor_blocks"}, 200)
++	require.Contains(t, string(view), "future-table")
++
++	// Two simultaneous deliveries of the SAME intent yield one signed change.
++	concurrent := makeText("אישור יחיד")
++	type answer struct {
++		body   []byte
++		status int
++		err    error
++	}
++	answers := make(chan answer, 2)
++	var wg sync.WaitGroup
++	for range 2 {
++		wg.Add(1)
++		go func() {
++			defer wg.Done()
++			raw, status, err := perform("POST", mutationPath, concurrent, binding)
++			answers <- answer{raw, status, err}
++		}()
++	}
++	wg.Wait()
++	close(answers)
++	var change string
++	for a := range answers {
++		require.NoError(t, a.err)
++		require.Equal(t, 200, a.status, string(a.body))
++		var got unifiedManagedReceipt
++		require.NoError(t, json.Unmarshal(a.body, &got))
++		if change == "" {
++			change = got.ChangeID
++		}
++		require.Equal(t, change, got.ChangeID)
++	}
++
++	// A same-account native change with copied operation traces on ANOTHER
++	// block cannot ACK a target whose desired text merely already exists.
++	other, err := editor.CreateCurrentWriter(context.Background(), native, created.ObjectID, "editor_blocks", editor.CreateInput{Type: "text", Text: "unrelated block"})
++	require.NoError(t, err)
++	require.Len(t, other.RecordIds, 1)
++	poisoned := makeText(*concurrent.Text)
++	poisonHash, err := unifiedMutationFingerprint(binding.AccountId, info.Id, created.ObjectID, poisoned)
++	require.NoError(t, err)
++	poisonResult, err := native.Modify(context.Background(), space.ModifyBatch{ObjectId: created.ObjectID, Dataset: "editor_blocks",
++		TraceIds: []string{"unified-document-operation:" + poisoned.OperationID, "unified-document-fingerprint:" + poisonHash},
++		Records:  []space.RecordModify{{Id: other.RecordIds[0], Ops: []space.Op{{Type: space.OpSet, Path: "text", Value: "unrelated native write"}}}}})
++	require.NoError(t, err)
++	require.Empty(t, poisonResult.Rejections)
++	poisoned.ReconcileOnly = true
++	var poisonError api.ErrorEnvelope
++	require.NoError(t, json.Unmarshal(call("POST", mutationPath, poisoned, 409), &poisonError))
++	require.Equal(t, "unified_document.invalid_receipt", poisonError.Error.Code)
++	require.Contains(t, markdown().Content, *concurrent.Text)
++
++	properties := objectMutation("properties", map[string]json.RawMessage{"name": json.RawMessage(`"כותרת לחיפוש"`), "description": json.RawMessage(`"תיאור משותף"`), "tags": json.RawMessage(`["תורה","משותף"]`)})
++	propertiesReceipt := receipt(properties)
++	require.Equal(t, "objects", propertiesReceipt.Dataset)
++	query := func(input map[string]any) managedWorkspacePage {
++		t.Helper()
++		var page managedWorkspacePage
++		require.NoError(t, json.Unmarshal(call("POST", base+"/query", input, 200), &page))
++		return page
++	}
++	require.Len(t, query(map[string]any{"limit": 100, "search": "לחיפוש", "tags": []string{"תורה"}}).Documents, 1)
++	require.Empty(t, query(map[string]any{"limit": 100, "search": "no-match"}).Documents)
++	trash := objectMutation("trash", nil)
++	trashReceipt := receipt(trash)
++	require.Empty(t, query(map[string]any{"limit": 100}).Documents)
++	require.Len(t, query(map[string]any{"limit": 100, "state": "trash"}).Documents, 1)
++	require.Len(t, query(map[string]any{"limit": 100, "state": "all"}).Documents, 1)
++	restore := objectMutation("restore", nil)
++	_ = receipt(restore)
++	require.Len(t, query(map[string]any{"limit": 100}).Documents, 1)
++	trash.ReconcileOnly = true
++	require.Equal(t, trashReceipt.ChangeID, receipt(trash).ChangeID)
++	require.Len(t, query(map[string]any{"limit": 100}).Documents, 1, "historical trash ACK must not delete restored object again")
++
++	// Reopen the same native database. Old capture is used only for status;
++	// header identity is rebound to the current engine. No second store exists.
++	oldRun := binding.RunId
++	call("DELETE", "/v1/auth", nil, 204)
++	call("POST", "/v1/auth", map[string]any{"mnemonic": auth.Mnemonic}, 200)
++	call("POST", mutationPath, first, 409)
++	require.NoError(t, json.Unmarshal(call("GET", "/v1/auth/engine-binding", nil, 200), &binding))
++	require.NotEqual(t, oldRun, binding.RunId)
++	require.Equal(t, firstReceipt.ChangeID, receipt(first).ChangeID)
++	require.Contains(t, markdown().Content, *concurrent.Text)
++	var identity space.ManagedDocumentIdentity
++	require.NoError(t, json.Unmarshal(call("GET", object+"/identity", nil, 200), &identity))
++	require.Equal(t, logicalID, identity.LogicalID)
++	// Real other account cannot read or mutate the former account's Space.
++	call("DELETE", "/v1/auth", nil, 204)
++	call("POST", "/v1/auth", map[string]any{}, 200)
++	require.NoError(t, json.Unmarshal(call("GET", "/v1/auth/engine-binding", nil, 200), &binding))
++	require.NotEqual(t, auth.AccountId, binding.AccountId)
++	_, status, err = perform("POST", mutationPath, first, binding)
++	require.NoError(t, err)
++	require.Contains(t, []int{403, 404}, status)
++	t.Log("PASS native HTTP: stable identity, Unicode/opaque preservation, CAS, exactly-once local retries, signed lost-ACK reconciliation, concurrent delivery, metadata/search/tags, recoverable bin, history, reopen and foreign-account denial")
++}
++
++func TestUnifiedIntentRejectsAmbiguousJSON(t *testing.T) {
++	for _, raw := range []string{
++		`{"operationId":"one","operationId":"two"}`,
++		`{"operationId":"one","OperationId":"two"}`,
++		`{"properties":{"name":"one","name":"two"}}`,
++		`{} {}`,
++		`null`,
++		"{\"text\":\"\xff\"}",
++	} {
++		req := httptest.NewRequest(http.MethodPost, "/", strings.NewReader(raw))
++		rec := httptest.NewRecorder()
++		_, ok := bindUnifiedBody[unifiedManagedMutation](echo.New().NewContext(req, rec))
++		require.False(t, ok)
++		require.Equal(t, http.StatusBadRequest, rec.Code)
++	}
++	valid := unifiedManagedMutation{OperationID: uuid.NewString(), LogicalID: uuid.NewString(), Action: "properties", IfStartedAt: "run", IfApplySeq: 1, IfPropertiesVersion: json.RawMessage(`{"any":{"name":"version"}}`), Properties: map[string]json.RawMessage{"name": json.RawMessage(`null`)}}
++	require.False(t, validateUnifiedMutation(valid), "JSON null must not silently become an empty title")
++	valid.Properties["name"] = json.RawMessage(`""`)
++	require.True(t, validateUnifiedMutation(valid))
++}
++
++func TestUnifiedMutationFingerprintPreservesExactText(t *testing.T) {
++	base := unifiedManagedMutation{OperationID: uuid.NewString(), LogicalID: uuid.NewString(), Action: "text", IfStartedAt: "run", IfVersion: "version", BlockID: "block"}
++	a, b := "é", "e\u0301"
++	base.Text = &a
++	one, err := unifiedMutationFingerprint("a", "s", "o", base)
++	require.NoError(t, err)
++	base.ReconcileOnly = true
++	retry, err := unifiedMutationFingerprint("a", "s", "o", base)
++	require.NoError(t, err)
++	require.Equal(t, one, retry)
++	base.Text = &b
++	two, err := unifiedMutationFingerprint("a", "s", "o", base)
++	require.NoError(t, err)
++	require.NotEqual(t, one, two)
++	for _, scope := range [][3]string{{"other", "s", "o"}, {"a", "other", "o"}, {"a", "s", "other"}} {
++		got, err := unifiedMutationFingerprint(scope[0], scope[1], scope[2], base)
++		require.NoError(t, err)
++		require.NotEqual(t, two, got, fmt.Sprint(scope))
++	}
++}
+diff --git a/go.work.sum b/go.work.sum
+index 529eb15..feaaddf 100644
+--- a/go.work.sum
++++ b/go.work.sum
+@@ -113,6 +113,7 @@ github.com/google/go-pkcs11 v0.3.0/go.mod h1:6eQoGcuNJpa7jnd5pMGdkSaQpNDYvPlXWMc
+ github.com/google/gofuzz v1.2.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
+ github.com/google/gopacket v1.1.19/go.mod h1:iJ8V8n6KS+z2U1A8pUwu8bW5SyEMkXJB8Yo/Vo+TKTo=
+ github.com/google/pprof v0.0.0-20250317173921-a4b03ec1a45e/go.mod h1:boTsfXsheKC2y+lKOCMpSfarhxDeIzfZG1jqGcPl3cA=
++github.com/google/pprof v0.0.0-20260802141513-ef3492d7dac3/go.mod h1:jl5iWTm0/hd5PjEYEOuwAJ57L/CibdZfrqZ5XA5GrCk=
+ github.com/google/s2a-go v0.1.9/go.mod h1:YA0Ei2ZQL3acow2O62kdp9UlnvMmU7kA6Eutn0dXayM=
+ github.com/googleapis/enterprise-certificate-proxy v0.3.11/go.mod h1:RFV7MUdlb7AgEq2v7FmMCfeSMCllAzWxFgRdusoGks8=
+ github.com/googleapis/enterprise-certificate-proxy v0.3.14/go.mod h1:vqVt9yG9480NtzREnTlmGSBmFrA+bzb0yl0TxoBQXOg=
+@@ -148,6 +149,7 @@ github.com/lucasjones/reggen v0.0.0-20200904144131-37ba4fa293bb/go.mod h1:5ELEyG
+ github.com/lyft/protoc-gen-star/v2 v2.0.4/go.mod h1:amey7yeodaJhXSbf/TlLvWiqQfLOSpEk//mLlc+axEk=
+ github.com/marcopolo/simnet v0.0.7/go.mod h1:tfQF1u2DmaB6WHODMtQaLtClEf3a296CKQLq5gAsIS0=
+ github.com/marten-seemann/tcp v0.0.0-20210406111302-dfbc87cc63fd/go.mod h1:QuCEs1Nt24+FYQEqAAncTDPJIuGs+LxK1MCiFL25pMU=
++github.com/mattn/go-isatty v0.0.20/go.mod h1:W+V8PltTTMOvKvAeJH7IuucS94S2C6jfK/D7dTCTo3Y=
+ github.com/mattn/go-runewidth v0.0.13/go.mod h1:Jdepj2loyihRzMpdS35Xk/zdY8IAYHsh153qUoGf23w=
+ github.com/matttproud/golang_protobuf_extensions v1.0.2-0.20181231171920-c182affec369/go.mod h1:BSXmuO+STAnVfrANrmjBb36TMTDstsz7MSK+HVaYKv4=
+ github.com/mikioh/tcpinfo v0.0.0-20190314235526-30a79bb1804b/go.mod h1:lxPUiZwKoFL8DUUmalo2yJJUCxbPKtm8OKfqr2/FTNU=
+@@ -195,6 +197,7 @@ github.com/spiffe/go-spiffe/v2 v2.7.0/go.mod h1:47Q0Q9/AqGha8QLHp+kxpH4Wca7X7EnO
+ github.com/status-im/keycard-go v0.2.0/go.mod h1:wlp8ZLbsmrF6g6WjugPAx+IzoLrkdf9+mHxBEeo3Hbg=
+ github.com/stretchr/testify v1.8.4/go.mod h1:sz/lmYIOXD/1dqDmKjjqLyZ2RngseejIcXlSw2iwfAo=
+ github.com/stretchr/testify v1.9.0/go.mod h1:r2ic/lqez/lEtzL7wO/rwa5dbSLXVDPFyf8C91i36aY=
++github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
+ github.com/supranational/blst v0.3.11/go.mod h1:jZJtfjgudtNl4en1tzwPIV3KjUnQUvG3/j+w+fVonLw=
+ github.com/tyler-smith/go-bip39 v1.1.0/go.mod h1:gUYDtqQw1JS3ZJ8UWVcGTGqqr6YIN3CWg+kkNaLt55U=
+ github.com/ucarion/urlpath v0.0.0-20200424170820-7ccc79b76bbb/go.mod h1:ikPs9bRWicNw3S7XpJ8sK/smGwU9WcSVU3dy9qahYBM=
+@@ -225,6 +228,8 @@ go.uber.org/dig v1.19.0/go.mod h1:Us0rSJiThwCv2GteUN0Q7OKvU7n5J4dxZ9JKUXozFdE=
+ go.uber.org/fx v1.24.0/go.mod h1:AmDeGyS+ZARGKM4tlH4FY2Jr63VjbEDJHtqXTGP5hbo=
+ golang.org/x/crypto v0.47.0/go.mod h1:ff3Y9VzzKbwSSEzWqJsJVBnWmRwRSHt/6Op5n9bQc4A=
+ golang.org/x/crypto v0.51.0/go.mod h1:8AdwkbraGNABw2kOX6YFPs3WM22XqI4EXEd8g+x7Oc8=
++golang.org/x/exp v0.0.0-20250620022241-b7579e27df2b/go.mod h1:3//PLf8L/X+8b4vuAfHzxeRUl04Adcb341+IGKfnqS8=
++golang.org/x/exp v0.0.0-20260709172345-9ea1abe57597/go.mod h1:EdfpwwqSu+0Li0mzskwHU6FWDV3t9Q+RZDo3QMUtL3Q=
+ golang.org/x/exp/shiny v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:75UwHX2ZPO3acaGFaP5bhU5yJd6CzUV5v4rX5CiE9ag=
+ golang.org/x/mod v0.21.0/go.mod h1:6SkKJ3Xj0I0BrPOZoBy3bdMptDDU9oJrpohJ3eWZ1fY=
+ golang.org/x/mod v0.36.0/go.mod h1:moc6ELqsWcOw5Ef3xVprK5ul/MvtVvkIXLziUOICjUQ=
+@@ -233,13 +238,15 @@ golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7
+ golang.org/x/sync v0.20.0/go.mod h1:9xrNwdLfx4jkKbNva9FpL6vEN7evnE43NNNJQ2LF3+0=
+ golang.org/x/sys v0.7.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.26.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
++golang.org/x/sys v0.31.0/go.mod h1:BJP2sWEmIv4KK5OTEluFJCKSidICx8ciO85XgH3Ak8k=
++golang.org/x/sys v0.34.0/go.mod h1:BJP2sWEmIv4KK5OTEluFJCKSidICx8ciO85XgH3Ak8k=
+ golang.org/x/sys v0.35.0/go.mod h1:BJP2sWEmIv4KK5OTEluFJCKSidICx8ciO85XgH3Ak8k=
+ golang.org/x/sys v0.40.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
+ golang.org/x/sys v0.44.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
+ golang.org/x/sys v0.45.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
+ golang.org/x/sys v0.47.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
+ golang.org/x/telemetry v0.0.0-20260924152758-ed294f943157/go.mod h1:i+ivNqjDnTF3WTElsdk5g9V5DTSBYgdNo7xTU9SDwYA=
+-golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
++golang.org/x/term v0.46.0/go.mod h1:+K02xbkittuwc0Am4abfA3Fc+XRGXkvBXNO88NCXPoc=
+ golang.org/x/text v0.37.0/go.mod h1:a5sjxXGs9hsn/AJVwuElvCAo9v8QYLzvavO5z2PiM38=
+ golang.org/x/tools v0.8.0/go.mod h1:JxBZ99ISMI5ViVkT1tr6tdNmXeTrcpVSD3vZ1RsRdN4=
+ golang.org/x/tools v0.26.0/go.mod h1:TPVVj70c7JJ3WCazhD8OdXcZg/og+b9+tH/KxylGwH0=
+@@ -263,5 +270,6 @@ google.golang.org/protobuf v1.31.0/go.mod h1:HV8QOd/L58Z+nl8r43ehVNZIU/HEI6OcFqw
+ google.golang.org/protobuf v1.33.0/go.mod h1:c6P6GXX6sHbq/GpV6MGZEdwhWPcYBgnhAHhKbcUYpos=
+ google.golang.org/protobuf v1.35.1/go.mod h1:9fA7Ob0pmnwhb644+1+CVWFRbNajQ6iRojtC/QF5bRE=
+ google.golang.org/protobuf v1.36.11/go.mod h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco=
++modernc.org/libc v1.66.3/go.mod h1:XD9zO8kt59cANKvHPXpx7yS2ELPheAey0vjIuZOhOU8=
+ rsc.io/script v0.0.2/go.mod h1:cKBjCtFBBeZ0cbYFRXkRoxP+xGqhArPa9t3VWhtXfzU=
+ rsc.io/tmplfunc v0.0.3/go.mod h1:AG3sTPzElb1Io3Yg4voV9AGZJuleGAwaVRxL9M49PhA=
