@@ -168,7 +168,10 @@ struct MigrationSourceArchive: Codable, Sendable {
               datasets[0]["collection"]?.string == "editor_blocks",
               datasets[0]["module"]?.string == "editor",
               datasets[0]["shared"] == nil || datasets[0]["shared"]?.bool == false,
-              datasets[0]["dynamic"] == nil || datasets[0]["dynamic"]?.bool == false,
+              // The original editor declares Dynamic:true for forward-compatible
+              // block keys. Admission is closed over the actual object and block
+              // records below; the schema flag is not evidence of custom content.
+              datasets[0]["dynamic"] == nil || datasets[0]["dynamic"]?.bool != nil,
               datasets[0]["invalid"] == nil || datasets[0]["invalid"]?.bool == false else {
             throw UnifiedManagedMigrationFailure.unsupportedSource("Only the original builtin page with its canonical dataset and no custom object metadata is supported.")
         }
