@@ -156,6 +156,8 @@ func (d *deps) unifiedManagedCapabilities(c echo.Context) error {
 			"mutationStatus": "native-signed-history", "mutationScope": "account-space-object",
 			"acknowledgement": "historical-native-commit", "remoteAcknowledgement": false,
 			"searchScope": "title-description", "maximumAssetBytes": space.ManagedAssetMaximumBytes,
+			"managedSourceBinding": 1, "managedSourceIdentityAdmission": 1,
+			"managedSourceAssets": 1, "managedSourceOverflowReads": 1,
 		})
 	})
 }

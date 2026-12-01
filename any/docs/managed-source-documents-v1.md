@@ -154,3 +154,31 @@ A scope, unresolved, corrupt or conflicting source object must never be silently
 Notebook and Otzaria consume the headless native owner through the Unified Documents SDK. Source identity is separate from existing Annotation Exchange source anchors and migration authority: original source identifiers and the existing ledger remain authoritative. This API does not activate a migration, switch the active authority, or grant another host permission to publish user data.
 
 The same configured native account, network, Space and workspace must be used across hosts. Managed identity recovery, cross-app credential access groups, consumer editor support, actual application acceptance and distribution remain their separate explicit integration gates.
+
+## Additive capability advertisement
+
+The authenticated, session-bound native capabilities route retains the original
+`unified-documents-native-v1` contract and adds four integer-version fields:
+
+| Field | Version | Scope |
+| --- | --- | --- |
+| `managedSourceBinding` | 1 | Native signed source commit, recover and resolve routes. |
+| `managedSourceIdentityAdmission` | 1 | Complete verified source identity admitted by common document, mutation, query and asset routes. |
+| `managedSourceAssets` | 1 | Exact bounded asset attach/list/read in the same original source object. |
+| `managedSourceOverflowReads` | 1 | Bounded, fully verified identity/asset streaming reads when full history exceeds its capture budget. |
+
+Consumers must discover these fields on the actual borrowed native session; a
+Swift source version alone does not enable them. The earlier frozen d527 native
+artifacts do not advertise source support and remain incompatible with the new
+source-only gates. New Apple native artifacts require their own build and runtime
+receipts before consumer activation.
+
+The overflow field does not promise unlimited history. Only the typed native
+`ErrHistoryCapacity` path can use the signed streaming verifier, whose own
+metadata/per-entry limits, complete traversal, original signature/ACL checks,
+exact current heads and final account permissions still apply. Overflow identity
+returns unavailable editing state with no current projection reference or ACK.
+Full commit/recover/resolve and new attachment writes remain fail closed beyond
+the full-proof budget. Asset support does not imply an atomic whole-import batch
+or remote acknowledgement; the original consumer ledger remains responsible for
+its complete batch and persisted outcome.
