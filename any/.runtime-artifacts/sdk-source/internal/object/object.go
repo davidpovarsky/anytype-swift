@@ -796,6 +796,11 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 		if !source.HasBootstrap || len(source.PendingOperations) > 0 {
 			return WriteResult{}, managedsource.ErrUnknown
 		}
+		// A successful no-op must not certify the stale legacy projection.
+		// Exact source/asset reconciliation uses its separate earlier route.
+		if source.HasStructuralControls {
+			return WriteResult{}, ErrStructuralEditorPreparedRoute
+		}
 	}
 	if operation := managedSourceOperationFrom(ctx); operation != nil {
 		if managedCreationOperationFrom(ctx) != nil || migrationOperation(ctx) != nil {
