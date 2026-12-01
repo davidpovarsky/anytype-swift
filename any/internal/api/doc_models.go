@@ -16,6 +16,9 @@ package api
 // unknown-field rejection from these json tags — this is the whole
 // create vocabulary.
 type ObjectCreateRequest struct {
+	// ManagedPlaintext explicitly opts a newly created plain page into
+	// server-readable content on the native Pinkha current-writer route only.
+	ManagedPlaintext bool `json:"managedPlaintext,omitempty"`
 	// Type is the object's one type — what it IS: its parts, its layout
 	// and one column group. Required unless `from` is set (400
 	// request.missing_field); `page` is the plain document. Nothing is

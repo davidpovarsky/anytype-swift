@@ -659,6 +659,13 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 	if o.tree == nil {
 		return WriteResult{}, ErrTreeNotSet
 	}
+	// This immutable root class always requires current native authority.
+	// Generic editor/SDK routes cannot opt out of tombstone, no-op or final
+	// durable-append checks by omitting an HTTP conditional-write flag.
+	if spec := o.plaintextSpecFor(o.tree); spec != nil &&
+		o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType {
+		requireCurrentWriter = true
+	}
 	// The no-op marker is never a generic write bypass. Only one explicit
 	// existing object row with its captured sequence and native policy may use it.
 	if ch.NativeConditionalNoop && (ifObjectUnchangedSince == nil || !ch.NativeObjectPolicy ||
@@ -893,7 +900,11 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 		if o.signKey == nil {
 			return WriteResult{}, errors.New("object: conditional writer identity unavailable")
 		}
-		appendCtx, _, err = commitguard.Context(ctx, o.tree, o.signKey.GetPublic())
+		if spec != nil && o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType {
+			appendCtx, _, err = commitguard.ManagedDocumentContext(ctx, o.tree, o.signKey.GetPublic())
+		} else {
+			appendCtx, _, err = commitguard.Context(ctx, o.tree, o.signKey.GetPublic())
+		}
 		if err != nil {
 			return WriteResult{}, err
 		}

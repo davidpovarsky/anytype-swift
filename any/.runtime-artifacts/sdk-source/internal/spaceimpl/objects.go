@@ -108,6 +108,9 @@ func newObjectService(parent *spaceImpl) *objectService { return &objectService{
 // bootstrap modify (membership + InitialProperties) in one extra
 // change, and returns the new objectId.
 func (o *objectService) Create(ctx context.Context, opts space.CreateObjectOpts) (string, error) {
+	if opts.ManagedPlaintext {
+		return "", fmt.Errorf("%w: managed plaintext requires the native current-writer route", crdt.ErrValidation)
+	}
 	var src *copySource
 	if opts.From != "" {
 		var err error

@@ -7,7 +7,6 @@ import (
 	"github.com/anyproto/any-sync-sdk/internal/bookmarkcreate"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
 	"github.com/anyproto/any-sync-sdk/internal/properties"
-	"github.com/anyproto/any-sync-sdk/internal/spaceobjects"
 	"github.com/anyproto/any-sync-sdk/space"
 )
 
@@ -31,7 +30,14 @@ func (o *objectService) createCurrentWriter(ctx context.Context, opts space.Crea
 			return result, err
 		}
 	}
-	_, state, err := o.parent.store.CreateCurrentWriter(ctx, spaceobjects.CreateOpts{ChangeType: objectChangeType})
+	if opts.ManagedPlaintext && bookmarkFrame != nil {
+		return result, fmt.Errorf("%w: managed plaintext cannot carry a Bookmark frame", crdt.ErrValidation)
+	}
+	treeOpts, err := managedDocumentCreateOpts(opts)
+	if err != nil {
+		return result, err
+	}
+	_, state, err := o.parent.store.CreateCurrentWriter(ctx, treeOpts)
 	result.ObjectID = state.ObjectID
 	if state.ObjectID != "" {
 		result.CreationStage = "root-prepared"

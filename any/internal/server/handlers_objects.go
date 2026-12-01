@@ -114,6 +114,12 @@ func (d *deps) objectCreateWithWriter(c echo.Context, currentWriter bool) error 
 			return writeError(c, http.StatusBadRequest, "request.schema",
 				"from must be the id of the object to copy", nil)
 		}
+		if v := root.Get("managedPlaintext"); v != nil {
+			if v.Type() != fastjson.TypeTrue && v.Type() != fastjson.TypeFalse {
+				return writeError(c, http.StatusBadRequest, "request.schema", "managedPlaintext must be a boolean", nil)
+			}
+			opts.ManagedPlaintext = v.Type() == fastjson.TypeTrue
+		}
 		opts.Type = string(root.GetStringBytes("type"))
 		opts.From = string(root.GetStringBytes("from"))
 		if colls := root.GetArray("collections"); len(colls) > 0 {
@@ -143,6 +149,10 @@ func (d *deps) objectCreateWithWriter(c echo.Context, currentWriter bool) error 
 					map[string]any{"typeKey": badGroup})
 			}
 		}
+	}
+
+	if opts.ManagedPlaintext && (!currentWriter || opts.Type != "page" || opts.From != "" || len(opts.Collections) != 0) {
+		return writeError(c, http.StatusBadRequest, "pinkha.managed_document_requires_new_page", "managed plaintext requires a new page on the current-writer route", nil)
 	}
 
 	// Membership is pre-flighted the way the …/type and …/collections

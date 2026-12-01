@@ -15,11 +15,13 @@ import (
 // Clients must explicitly migrate to this versioned bundle; a stock server's
 // generic schema never implies these native write and replay checks.
 func registerPinkhaRoutes(v1 *echo.Group, d *deps) {
+	registerManagedDocumentBoundRoutes(v1, d)
 	registerPinkhaMigrationRoutes(v1, d)
 	v1.GET("/pinkha/capabilities", d.pinkhaCapabilities)
 	v1.POST("/spaces/:spaceId/pinkha/install", d.pinkhaInstall)
 	v1.POST("/spaces/:spaceId/pinkha/bookmark-create-frame", d.pinkhaBookmarkCreateFrame)
 	v1.POST("/spaces/:spaceId/pinkha/objects", d.pinkhaObjectCreate)
+	v1.GET("/spaces/:spaceId/pinkha/managed-documents/:objectId", d.pinkhaManagedDocument)
 	v1.POST("/spaces/:spaceId/pinkha/objects/:objectId/editor/:collection/blocks", d.pinkhaBlocksCreate)
 	v1.GET("/spaces/:spaceId/pinkha/targets/:objectId", d.pinkhaTarget)
 	v1.GET("/spaces/:spaceId/pinkha/document-types/:typeId", d.pinkhaDocumentType)
@@ -60,6 +62,8 @@ func (d *deps) pinkhaCapabilities(c echo.Context) error {
 		"conditionalBlockPatch":              1,
 		"conditionalBlockCurrentWriterFence": 1,
 		"currentWriterObjectCreate":          1,
+		"managedPlaintextDocuments":          1,
+		"managedDocumentBoundHTTP":           1,
 		"nativeBookmarkObjectCreate":         1,
 		"currentWriterBlockCreate":           1,
 		"mobileManagedTokenGateway":          d.pinkhaMobileManagedGatewayVersion(),

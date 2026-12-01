@@ -27,6 +27,11 @@ import (
 // stores. A fake AddContent cannot establish the conditional storage fence.
 func newObjectRowCASFixture(t *testing.T) *Object {
 	t.Helper()
+	return newObjectRowCASFixtureWithClass(t, "object-row-cas")
+}
+
+func newObjectRowCASFixtureWithClass(t *testing.T, changeType string) *Object {
+	t.Helper()
 	ctx := context.Background()
 	keys, err := accountdata.NewRandom()
 	require.NoError(t, err)
@@ -45,7 +50,7 @@ func newObjectRowCASFixture(t *testing.T) *Object {
 	require.NoError(t, err)
 	acl, err := list.BuildAclListWithIdentity(keys, as, recordverifier.NewValidateFull())
 	require.NoError(t, err)
-	_, root, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), nil).BuildRoot(objecttree.InitialContent{PrivKey: keys.SignKey, AclHeadId: payload.AclWithId.Id, SpaceId: sp.Id(), ChangeType: "object-row-cas", Seed: []byte("disposable ordinary page")})
+	_, root, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), nil).BuildRoot(objecttree.InitialContent{PrivKey: keys.SignKey, AclHeadId: payload.AclWithId.Id, SpaceId: sp.Id(), ChangeType: changeType, Seed: []byte("disposable ordinary page")})
 	require.NoError(t, err)
 	storage, err := sp.CreateTreeStorage(ctx, treestorage.TreeStorageCreatePayload{RootRawChange: root, Heads: []string{root.Id}})
 	require.NoError(t, err)

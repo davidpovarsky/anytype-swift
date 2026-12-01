@@ -54,7 +54,8 @@ type Guard struct {
 	// of the original-inline-file parser or the ordinary encrypted mode.
 	file *FileEnvelope
 	// Renditions have a separate strict parser; original modes stay closed.
-	rendition *RenditionEnvelope
+	rendition       *RenditionEnvelope
+	managedDocument bool
 }
 
 func boundNativeCommitStorage(tree objecttree.ObjectTree) (*nativeCommitStorage, error) {
@@ -197,7 +198,12 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 		(guard.rendition != nil && (guard.inlineFile != nil || guard.file != nil)) {
 		return ErrNativeCommitGuard
 	}
-	if guard.inlineFile == nil && guard.file == nil && guard.rendition == nil {
+	if guard.managedDocument {
+		if guard.preparedRaw != nil || guard.inlineFile != nil || guard.file != nil || guard.rendition != nil ||
+			!managedDocumentHeader(s.header) || !managedDocumentChange(change) {
+			return ErrNativeCommitGuard
+		}
+	} else if guard.inlineFile == nil && guard.file == nil && guard.rendition == nil {
 		if change.ReadKeyId == "" {
 			return ErrNativeCommitGuard
 		}

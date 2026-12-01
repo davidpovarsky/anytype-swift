@@ -45,6 +45,7 @@ import (
 
 	"github.com/anyproto/any-sync-sdk/handler"
 	"github.com/anyproto/any-sync-sdk/internal/anysyncx"
+	"github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
 	"github.com/anyproto/any-sync-sdk/internal/fanout"
 	"github.com/anyproto/any-sync-sdk/internal/history"
@@ -88,8 +89,13 @@ var builtinDataVersions = map[string]string{
 // changes unencrypted and may carry ONLY the payloads dataset —
 // LocalWrite hard-errors on anything else and inbound replay skips it
 // (see object.PlaintextSpec).
+// ManagedDocumentChangeType is a separate, immutable tree class. Never use
+// the ordinary object root for unencrypted writes or reclassify existing trees.
+const ManagedDocumentChangeType = commitguard.ManagedDocumentChangeType
+
 var plaintextSpecs = map[string]object.PlaintextSpec{
-	payloads.ChangeType: {Datasets: map[string]struct{}{payloads.Dataset: {}}},
+	ManagedDocumentChangeType: {Datasets: map[string]struct{}{properties.Dataset: {}, "editor_blocks": {}}},
+	payloads.ChangeType:       {Datasets: map[string]struct{}{payloads.Dataset: {}}},
 }
 
 // validateEncryptionClass pins the tree-encryption invariant: a tree

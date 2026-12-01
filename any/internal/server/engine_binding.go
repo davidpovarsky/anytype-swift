@@ -52,7 +52,12 @@ func (g *engineGate) enterEngineBinding(account, run string, expected bool) (*ga
 }
 
 func engineBindingRoute(path string) bool {
-	if structuralHTTPRoute(path) { return true }
+	if managedDocumentBindingRoute(path) {
+		return true
+	}
+	if structuralHTTPRoute(path) {
+		return true
+	}
 	switch path {
 	case "/v1/auth/engine-binding",
 		"/v1/pinkha/bound/spaces/:spaceId/settings",

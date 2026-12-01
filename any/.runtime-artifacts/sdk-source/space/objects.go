@@ -71,6 +71,10 @@ type ObjectService interface {
 
 // CreateObjectOpts is the input to ObjectService.Create.
 type CreateObjectOpts struct {
+	// ManagedPlaintext explicitly creates a new node-readable page through the
+	// native current-writer route. It is never inferred from an existing page.
+	// The caller must obtain consent for server-readable document content.
+	ManagedPlaintext bool
 	// Type is the object's one type (`any.type`). Required: every
 	// object has exactly one type (ErrTypeRequired otherwise). A meta
 	// id is refused (ErrMetaType).

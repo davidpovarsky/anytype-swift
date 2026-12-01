@@ -249,7 +249,15 @@ func Patch(ctx context.Context, sp space.Space, objectId, collection, blockId st
 		})
 	}
 	if len(ops) == 0 && in.IfUnchangedSince == nil {
-		return space.ModifyResult{RecordIds: []string{blockId}}, nil
+		managed, err := space.IsManagedPlaintextDocument(ctx, sp, objectId)
+		if err != nil {
+			return space.ModifyResult{}, err
+		}
+		if !managed {
+			return space.ModifyResult{RecordIds: []string{blockId}}, nil
+		}
+		// A managed no-op still reaches its native current-writer/tombstone
+		// checks. Ordinary encrypted documents retain the legacy no-op.
 	}
 
 	res, err := sp.Modify(ctx, space.ModifyBatch{
