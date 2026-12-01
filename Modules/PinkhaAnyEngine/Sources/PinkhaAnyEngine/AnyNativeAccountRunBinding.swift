@@ -149,7 +149,7 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
             if path[6] == "creations" {
                 return method == "GET" && canonicalManagedCreationUUID(path[7])
             }
-            return (method == "GET" && ["object", "identity"].contains(path[7])) ||
+            return (method == "GET" && ["object", "identity", "editor-mode"].contains(path[7])) ||
                 (method == "POST" && ["query", "mutations"].contains(path[7]))
         }
         if path.count == 9, path[6] == "creations", path[8] == "resume" {

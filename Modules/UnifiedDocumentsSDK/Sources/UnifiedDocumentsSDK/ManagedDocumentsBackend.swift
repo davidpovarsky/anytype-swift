@@ -29,6 +29,7 @@ protocol ManagedDocumentsBackend: Sendable {
     func attachAsset(objectID: String, ifVersion: String, mutationID: UUID, fileURL: URL,
                      name: String, mime: String, consent: Bool) async throws -> AnyManagedAssetReference
     func readAsset(_ asset: AnyManagedAssetReference) async throws -> Data
+    func editorMode(objectID: String) async throws -> AnyManagedDocumentEditorModeObservation
     func unifiedCapabilities() async throws -> AnyJSON
     func unifiedMutate(objectID: String, body: AnyJSON) async throws -> AnyJSON
     func unifiedQuery(body: AnyJSON) async throws -> AnyJSON
@@ -85,6 +86,9 @@ struct OriginalManagedDocumentsBackend: ManagedDocumentsBackend {
 extension ManagedDocumentsBackend {
     // Old test seams have no native network authority and cannot admit source-v1.
     var nativeNetworkID: String? { nil }
+    func editorMode(objectID: String) async throws -> AnyManagedDocumentEditorModeObservation {
+        throw UnifiedDocumentFailure.unsupported(.read)
+    }
     func unifiedCapabilities() async throws -> AnyJSON { throw UnifiedDocumentFailure.unsupported(.uncertainWriteReconciliation) }
     func unifiedMutate(objectID: String, body: AnyJSON) async throws -> AnyJSON { throw UnifiedDocumentFailure.unsupported(.uncertainWriteReconciliation) }
     func unifiedQuery(body: AnyJSON) async throws -> AnyJSON { throw UnifiedDocumentFailure.unsupported(.search) }
@@ -93,6 +97,9 @@ extension ManagedDocumentsBackend {
 }
 
 extension OriginalManagedDocumentsBackend {
+    func editorMode(objectID: String) async throws -> AnyManagedDocumentEditorModeObservation {
+        try await service.observeManagedDocumentEditorMode(objectID: objectID)
+    }
     func unifiedCapabilities() async throws -> AnyJSON { try await service.unifiedManagedCapabilities() }
     func unifiedMutate(objectID: String, body: AnyJSON) async throws -> AnyJSON {
         try await service.unifiedManagedMutate(objectID: objectID, body: body)
