@@ -1,0 +1,4039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>any</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde@2.18.0/dist/easymde.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/easymde@2.18.0/dist/easymde.min.js"></script>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2129;
+    --border: #30363d;
+    --border-soft: #21262d;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --accent: #2f81f7;
+    --accent-fade: #1f4e8c;
+    --ok: #3fb950;
+    --warn: #d29922;
+    --err: #f85149;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--text); margin: 0; height: 100%; }
+  body { font: 14px/1.45 system-ui, -apple-system, sans-serif; display: flex; }
+
+  /* ---------- right sidebar: request/response log ---------- */
+  aside.netlog {
+    width: 360px; flex-shrink: 0; background: var(--panel);
+    border-left: 1px solid var(--border); display: flex; flex-direction: column;
+    height: 100vh; overflow: hidden; transition: width .15s ease;
+  }
+  aside.netlog.collapsed { width: 36px; }
+  aside.netlog .netlog-head {
+    padding: 12px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  aside.netlog.collapsed .netlog-head { padding: 12px 8px; flex-direction: column; }
+  aside.netlog .netlog-head h2 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); margin: 0;
+  }
+  aside.netlog.collapsed .netlog-head h2 { writing-mode: vertical-rl; transform: rotate(180deg); }
+  aside.netlog .netlog-head .actions { display: flex; gap: 6px; }
+  aside.netlog.collapsed .netlog-head .actions { flex-direction: column; }
+  aside.netlog.collapsed .netlog-list { display: none; }
+
+  .netlog-list { flex: 1; overflow-y: auto; }
+  .netlog-entry {
+    border-bottom: 1px solid var(--border-soft); padding: 6px 12px; cursor: pointer;
+    font: 12px var(--mono);
+  }
+  .netlog-entry:hover { background: var(--panel-2); }
+  .netlog-entry .head {
+    display: flex; align-items: center; gap: 6px; line-height: 1.5;
+  }
+  .netlog-entry .method {
+    color: var(--text); font-weight: 600; padding: 0 4px; border-radius: 3px;
+    background: var(--border-soft); flex-shrink: 0; font-size: 10px;
+  }
+  .netlog-entry .method.GET    { color: var(--accent); }
+  .netlog-entry .method.POST   { color: var(--ok); }
+  .netlog-entry .method.PUT,
+  .netlog-entry .method.PATCH  { color: var(--warn); }
+  .netlog-entry .method.DELETE { color: var(--err); }
+  .netlog-entry .path { flex: 1; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .netlog-entry .status {
+    font-weight: 600; flex-shrink: 0; padding: 0 4px; border-radius: 3px; background: var(--border-soft);
+    font-size: 10px;
+  }
+  .netlog-entry .status.ok  { color: var(--ok); }
+  .netlog-entry .status.err { color: var(--err); }
+  .netlog-entry .ts { color: var(--muted); font-size: 10px; flex-shrink: 0; }
+  .netlog-entry .body { display: none; margin-top: 6px; }
+  .netlog-entry.open  { background: var(--panel-2); }
+  .netlog-entry.open .body { display: block; }
+  .netlog-entry .body .label {
+    font-size: 10px; text-transform: uppercase; color: var(--muted);
+    letter-spacing: .04em; margin-top: 4px;
+  }
+  .netlog-entry .body pre {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 3px;
+    padding: 6px; margin: 2px 0 0; font: 11px var(--mono); white-space: pre-wrap;
+    word-break: break-all; max-height: 240px; overflow: auto;
+  }
+
+  /* ---------- sidebar ---------- */
+  aside.sidebar {
+    width: 260px; flex-shrink: 0; background: var(--panel);
+    border-right: 1px solid var(--border); display: flex; flex-direction: column;
+    height: 100vh; overflow: hidden;
+  }
+  aside .brand { padding: 16px; border-bottom: 1px solid var(--border); }
+  aside .brand h1 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+  aside .brand .acct-row { display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; }
+  aside .brand .acct-row .acct { flex: 1; font: 11px var(--mono); color: var(--muted); word-break: break-all; }
+  aside .brand .acct-row .icon { padding: 0 6px; line-height: 18px; font-size: 12px; }
+  aside .brand .health { margin-top: 6px; font: 11px var(--mono); color: var(--muted); }
+  aside .brand .health.ok { color: var(--ok); }
+  aside .brand .health.err { color: var(--err); }
+
+  aside .group { padding: 12px 12px 8px; }
+  aside .group h2 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* ---------- left tree ---------- */
+  aside.sidebar .tree-head {
+    padding: 12px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  aside.sidebar .tree-head h2 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); margin: 0;
+  }
+  aside.sidebar .tree-head .actions { display: flex; gap: 4px; }
+  aside.sidebar .tree {
+    flex: 1; overflow-y: auto; padding: 4px 0;
+  }
+  .tree-row {
+    display: flex; align-items: center; gap: 4px;
+    padding: 3px 8px 3px 4px; cursor: pointer;
+    color: var(--text); font-size: 13px; line-height: 1.35;
+    border-left: 2px solid transparent;
+    user-select: none;
+    position: relative;
+  }
+  .tree-row:hover { background: var(--panel-2); }
+  .tree-row.active { background: var(--accent-fade); border-left-color: var(--accent); }
+  .tree-row.dragging { opacity: 0.4; }
+  .tree-row.drop-into { background: var(--accent-fade); outline: 1px solid var(--accent); }
+  .tree-row.drop-before::before {
+    content: ''; position: absolute; left: 0; right: 0; top: -1px;
+    height: 2px; background: var(--accent);
+  }
+  .tree-row.drop-after::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 2px; background: var(--accent);
+  }
+  .tree-droproot {
+    min-height: 24px; padding: 4px 12px;
+    color: var(--muted); font: 11px var(--mono);
+  }
+  .tree-droproot.drop-active {
+    background: var(--accent-fade); outline: 1px dashed var(--accent);
+    color: var(--text);
+  }
+  .tree-empty.drop-active {
+    background: var(--accent-fade); outline: 1px dashed var(--accent);
+    color: var(--text);
+  }
+  .tree-row .chevron {
+    width: 14px; flex-shrink: 0; color: var(--muted);
+    text-align: center; font-size: 10px; cursor: pointer;
+  }
+  .tree-row .chevron.empty { visibility: hidden; }
+  .tree-row .icon-glyph {
+    width: 14px; flex-shrink: 0; text-align: center; color: var(--muted); font-size: 12px;
+  }
+  .tree-row .name {
+    flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tree-row .row-actions { display: none; gap: 2px; }
+  .tree-row:hover .row-actions { display: flex; }
+  .tree-row .row-actions button {
+    background: transparent; color: var(--muted); border: 0;
+    padding: 0; width: 18px; height: 18px; font-size: 11px;
+    cursor: pointer; line-height: 1;
+  }
+  .tree-row .row-actions button:hover { color: var(--text); }
+  .tree-empty {
+    padding: 8px 14px; color: var(--muted); font-size: 12px;
+  }
+  .tree-loading {
+    padding: 4px 14px; color: var(--muted); font: 11px var(--mono);
+  }
+
+  /* ---------- right-sidebar space picker ---------- */
+  aside.netlog .space-picker {
+    padding: 10px 12px; display: flex; gap: 6px; align-items: center;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  aside.netlog .space-picker select {
+    flex: 1; background: var(--bg); color: var(--text);
+    font: 12px var(--mono); border: 1px solid var(--border);
+    border-radius: 4px; padding: 4px 6px;
+  }
+  aside.netlog #form-new-space {
+    margin: 8px 12px;
+  }
+  aside.netlog.collapsed .space-picker { display: none; }
+  aside.netlog.collapsed #form-new-space { display: none; }
+
+  /* ---------- main ---------- */
+  main {
+    flex: 1; min-width: 0;
+    height: 100vh; overflow-y: auto; overflow-x: hidden;
+    padding: 16px 24px;
+  }
+  main > * + * { margin-top: 16px; }
+  main .empty {
+    margin: 25vh auto 0; text-align: center; color: var(--muted); font-size: 14px; max-width: 360px;
+  }
+  main .empty code { font: 12px var(--mono); background: var(--panel-2); padding: 2px 6px; border-radius: 3px; }
+  main a.link, main a.back { color: var(--accent); text-decoration: none; }
+  main a.link:hover, main a.back:hover { text-decoration: underline; }
+
+  .space-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .space-header h2 { margin: 0; font-size: 20px; }
+  .space-header .id { font: 11px var(--mono); color: var(--muted); margin-left: 6px; }
+  .space-header .meta { font: 12px var(--mono); color: var(--muted); }
+
+  /* ---------- top tabs (objects / types / query) ---------- */
+  .page-tabs {
+    display: flex; gap: 4px; margin-top: 12px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .page-tabs .tab {
+    color: var(--muted); text-decoration: none;
+    padding: 6px 14px; border-bottom: 2px solid transparent;
+    font-size: 13px; line-height: 1.4;
+  }
+  .page-tabs .tab:hover { color: var(--text); }
+  .page-tabs .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+
+  /* ---------- object-edit page header ---------- */
+  .page-head { margin-bottom: 16px; }
+  .page-head .back {
+    display: inline-block; color: var(--muted); text-decoration: none;
+    font-size: 12px;
+  }
+  .page-head .back:hover { color: var(--text); }
+  .page-head .page-title { font-size: 24px; margin: 10px 0 4px; line-height: 1.2; }
+  .page-head .page-sub {
+    font: 11px var(--mono); color: var(--muted);
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+  }
+
+  /* ---------- objects list rows ---------- */
+  .obj-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 4px;
+    color: inherit; text-decoration: none; margin-bottom: 6px;
+  }
+  .obj-row:hover { background: var(--panel-2); border-color: var(--border); }
+  .obj-row .name { font-weight: 500; }
+  .obj-row .row-meta {
+    display: flex; align-items: center; gap: 6px; font: 11px var(--mono); color: var(--muted);
+    white-space: nowrap;
+  }
+
+  section.card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+  }
+  section.card > header {
+    padding: 10px 12px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--panel-2);
+  }
+  section.card > header h3 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  section.card > .body { padding: 12px; }
+
+  /* ---------- type cards (collapsible <details>) ---------- */
+  details.type-card {
+    border: 1px solid var(--border-soft); border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  details.type-card[open] { border-color: var(--border); }
+  details.type-card > summary {
+    list-style: none; padding: 8px 10px; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+  }
+  details.type-card > summary::-webkit-details-marker { display: none; }
+  details.type-card > summary:hover { background: var(--panel-2); }
+  details.type-card > summary .name { font-weight: 500; }
+  details.type-card > summary .id { margin-left: auto; font: 11px var(--mono); color: var(--muted); }
+  details.type-card > .type-body {
+    padding: 10px; border-top: 1px solid var(--border-soft);
+  }
+
+  /* ---------- type sections inside object editor ---------- */
+  .type-section {
+    margin-bottom: 14px; padding: 10px;
+    border: 1px solid var(--border-soft); border-radius: 4px;
+  }
+  .type-section h4 {
+    margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ---------- bind-types panel ---------- */
+  details.bind-types { margin-top: 12px; }
+  details.bind-types > summary {
+    cursor: pointer; color: var(--muted); font-size: 12px; padding: 4px 0;
+  }
+  details.bind-types .bind-list {
+    margin-top: 6px; padding: 8px;
+    border: 1px dashed var(--border); border-radius: 4px;
+  }
+  details.bind-types .bind-item {
+    display: block; font: 12px var(--mono); text-transform: none; padding: 2px 0;
+  }
+
+  .prop-list { list-style: none; margin: 0; padding: 0; font: 12px var(--mono); }
+  .prop-list li { padding: 3px 0; display: flex; gap: 8px; align-items: center; }
+  .prop-list li .pname { color: var(--text); }
+  .prop-list li .pkind { color: var(--accent); }
+  .prop-list li .pid { color: var(--muted); margin-left: auto; }
+
+  /* forms */
+  .field { margin-bottom: 8px; }
+  .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .04em; }
+  input[type=text], input[type=number], textarea, select {
+    width: 100%; background: var(--bg); color: var(--text); font: 13px var(--mono);
+    border: 1px solid var(--border); border-radius: 4px; padding: 6px 8px;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+  input[type=checkbox] { accent-color: var(--accent); }
+  textarea { min-height: 56px; resize: vertical; }
+
+  button {
+    background: var(--accent); color: #fff; border: 0; padding: 5px 10px; border-radius: 4px;
+    font-size: 12px; cursor: pointer; line-height: 1; height: 24px;
+  }
+  button:hover { filter: brightness(1.1); }
+  button:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  button.ghost:hover { color: var(--text); border-color: var(--text); }
+  button.danger { background: #6e2424; }
+  button.icon { padding: 0; width: 22px; height: 22px; line-height: 1; font-size: 14px; }
+
+  .form-toggle {
+    background: var(--panel-2); border: 1px dashed var(--border); border-radius: 4px;
+    padding: 10px; margin-bottom: 8px;
+  }
+  .form-toggle.collapsed { display: none; }
+  .form-row { display: flex; gap: 8px; }
+  .form-row > * { flex: 1; }
+  .form-actions { display: flex; gap: 6px; margin-top: 6px; }
+
+  .obj-edit-row {
+    display: grid; grid-template-columns: 1fr 1.5fr 60px; gap: 8px; align-items: center; margin-bottom: 6px;
+    padding: 4px 0;
+  }
+  .obj-edit-row .pname { font-size: 12px; }
+  .obj-edit-row .pname .pkind { color: var(--accent); font: 11px var(--mono); margin-left: 4px; }
+  .obj-edit-row .pname .pid { display: block; font: 10px var(--mono); color: var(--muted); }
+
+  .toast {
+    position: fixed; bottom: 16px; right: 16px; z-index: 100;
+    background: var(--panel); border: 1px solid var(--border); padding: 10px 14px;
+    border-radius: 6px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    max-width: 360px; transform: translateY(40px); opacity: 0; transition: all .2s;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.err { border-color: var(--err); }
+  .toast.ok { border-color: var(--ok); }
+  .toast .body { font: 11px var(--mono); color: var(--muted); margin-top: 4px; word-break: break-word; max-height: 100px; overflow: auto; }
+
+  details.raw { margin-top: 12px; }
+  details.raw summary { font-size: 11px; color: var(--muted); cursor: pointer; }
+  details.raw pre { font: 11px var(--mono); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px; max-height: 240px; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+
+  .row { display: flex; gap: 8px; align-items: center; }
+  .spacer { flex: 1; }
+  .pill {
+    font: 10px var(--mono); background: var(--panel-2); color: var(--muted);
+    padding: 1px 6px; border-radius: 99px; border: 1px solid var(--border);
+  }
+
+  /* Debug / sync-status tab. Peer table is dense; kv table is the
+     per-object snapshot layout. debug-results lays the two object
+     panes side by side on wide screens, stacks on narrow. */
+  table.debug-peers {
+    width: 100%; border-collapse: collapse; font: 12px var(--mono);
+  }
+  table.debug-peers th, table.debug-peers td {
+    text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--border-soft);
+  }
+  table.debug-peers th {
+    color: var(--muted); font: 11px system-ui; font-weight: 600;
+  }
+  table.kv {
+    width: 100%; border-collapse: collapse;
+  }
+  table.kv td:first-child {
+    color: var(--muted); font: 12px system-ui; width: 32%; padding: 3px 8px 3px 0;
+    vertical-align: top;
+  }
+  table.kv td:last-child {
+    padding: 3px 0; font-size: 12px; vertical-align: top;
+  }
+  .debug-results {
+    display: grid; gap: 14px; grid-template-columns: 1fr 1fr;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-soft);
+  }
+  @media (max-width: 900px) {
+    .debug-results { grid-template-columns: 1fr; }
+  }
+  .debug-pane h4 {
+    margin: 0 0 6px; font: 12px system-ui; font-weight: 600;
+    color: var(--muted); display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Type tabs in the objects card. Horizontal scroll-snap when there
+     are too many to fit; subtle bottom border stitches them to the
+     list below. */
+  .obj-tabs {
+    display: flex; gap: 4px; margin-bottom: 10px;
+    overflow-x: auto; padding-bottom: 2px;
+    border-bottom: 1px solid var(--border-soft);
+    scrollbar-width: thin;
+  }
+  .obj-tab {
+    background: transparent; color: var(--muted); border: 0;
+    border-bottom: 2px solid transparent; padding: 4px 10px;
+    font: 12px system-ui; cursor: pointer; height: auto;
+    border-radius: 0; white-space: nowrap; flex-shrink: 0;
+    text-decoration: none;
+  }
+  .obj-tab:hover { color: var(--text); }
+  .obj-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .obj-tab-count {
+    margin-left: 4px; font: 10px var(--mono);
+    background: var(--panel-2); color: var(--muted);
+    padding: 0 5px; border-radius: 99px;
+    border: 1px solid var(--border);
+  }
+  .obj-tab.active .obj-tab-count { color: var(--text); }
+
+  /* ---------- EasyMDE dark overrides ----------
+     EasyMDE/CodeMirror ship with light defaults; restyle the surfaces
+     that contrast against our dark theme. The container itself and
+     the toolbar stay close to the panel colors so the editor feels
+     like a first-class part of the page. */
+  .EasyMDEContainer { background: var(--bg); }
+  .EasyMDEContainer .CodeMirror,
+  .EasyMDEContainer .editor-preview,
+  .EasyMDEContainer .editor-preview-side {
+    background: var(--bg); color: var(--text);
+    border-color: var(--border);
+  }
+  .EasyMDEContainer .CodeMirror-cursor { border-left-color: var(--text); }
+  .EasyMDEContainer .CodeMirror-selected { background: var(--accent-fade); }
+  .EasyMDEContainer .CodeMirror-line ::selection { background: var(--accent-fade); }
+  .EasyMDEContainer .editor-toolbar {
+    background: var(--panel-2); border-color: var(--border);
+    opacity: 1;
+  }
+  .EasyMDEContainer .editor-toolbar button {
+    color: var(--text); border-color: transparent;
+  }
+  .EasyMDEContainer .editor-toolbar button:hover,
+  .EasyMDEContainer .editor-toolbar button.active {
+    background: var(--panel); border-color: var(--border);
+  }
+  .EasyMDEContainer .editor-toolbar i.separator {
+    border-left: 1px solid var(--border); border-right-color: transparent;
+  }
+  .EasyMDEContainer .editor-statusbar { color: var(--muted); }
+  .EasyMDEContainer .editor-preview pre,
+  .EasyMDEContainer .editor-preview-side pre {
+    background: var(--panel-2); color: var(--text);
+  }
+  .EasyMDEContainer .editor-preview code,
+  .EasyMDEContainer .editor-preview-side code {
+    background: var(--panel-2); padding: 1px 4px; border-radius: 3px;
+  }
+  .EasyMDEContainer .editor-preview blockquote,
+  .EasyMDEContainer .editor-preview-side blockquote {
+    color: var(--muted); border-left-color: var(--border);
+  }
+  .md-card .body { padding: 0; }
+
+  /* ---------- bottom pane: md + chat side-by-side ----------
+     Layout depends on which built-ins are bound to the object:
+       - md only or chat only → single full-width column
+       - md + chat            → two columns, md left + chat right
+     The grid template ensures both panels share the same row height,
+     so the chat list grows with the editor instead of dictating its
+     own height. */
+  .obj-bottom-pane { margin-top: 16px; }
+  .obj-bottom-pane.md-and-chat {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    align-items: stretch;
+  }
+  .obj-bottom-pane.md-and-chat > .md-card,
+  .obj-bottom-pane.md-and-chat > .chat-card {
+    min-width: 0;   /* let the grid track shrink below content width */
+  }
+
+  /* ---------- chat card ---------- */
+  .chat-card { display: flex; flex-direction: column; min-height: 480px; }
+  .chat-card > .body {
+    flex: 1; padding: 0; display: flex; flex-direction: column; min-height: 0;
+  }
+  .chat-card .chat-messages {
+    flex: 1; overflow-y: auto; padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 10px;
+    min-height: 280px;
+  }
+  .chat-card .chat-empty {
+    color: var(--muted); font-size: 12px; padding: 12px; text-align: center;
+  }
+  .chat-card .chat-loading {
+    color: var(--muted); font: 11px var(--mono); padding: 8px 12px;
+  }
+
+  /* one message row */
+  .chat-msg { display: flex; flex-direction: column; gap: 4px; }
+  .chat-msg .meta {
+    display: flex; align-items: baseline; gap: 6px;
+    font: 11px var(--mono); color: var(--muted);
+  }
+  .chat-msg .meta .author { color: var(--text); font-weight: 500; }
+  .chat-msg.own .meta .author { color: var(--accent); }
+  .chat-msg .meta .edited { color: var(--warn); font-size: 10px; }
+  .chat-msg .meta .actions { margin-left: auto; display: none; gap: 4px; }
+  .chat-msg:hover .meta .actions { display: flex; }
+  .chat-msg .meta .actions button {
+    background: transparent; color: var(--muted); border: 0; padding: 0;
+    width: 20px; height: 20px; line-height: 1; font-size: 12px; cursor: pointer;
+  }
+  .chat-msg .meta .actions button:hover { color: var(--text); }
+  .chat-msg .text {
+    background: var(--panel-2); border: 1px solid var(--border-soft);
+    border-radius: 4px; padding: 6px 10px;
+    font-size: 13px; white-space: pre-wrap; word-break: break-word;
+  }
+  .chat-msg .reactions { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chat-msg .reaction-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 8px; border-radius: 99px; font-size: 12px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    color: var(--text); cursor: pointer; height: auto;
+  }
+  .chat-msg .reaction-chip:hover { border-color: var(--accent); }
+  .chat-msg .reaction-chip.mine { background: var(--accent-fade); border-color: var(--accent); }
+  .chat-msg .reaction-chip .count { color: var(--muted); font: 11px var(--mono); }
+  .chat-msg .reaction-chip.mine .count { color: var(--text); }
+  .chat-msg .quick-react {
+    display: none; gap: 2px;
+  }
+  .chat-msg:hover .quick-react { display: inline-flex; }
+  .chat-msg .quick-react button {
+    background: transparent; border: 1px dashed var(--border-soft);
+    color: var(--muted); padding: 0 5px; border-radius: 99px;
+    font-size: 12px; height: auto; line-height: 1.5;
+  }
+  .chat-msg .quick-react button:hover { color: var(--text); border-color: var(--border); }
+
+  /* compose */
+  .chat-card .chat-compose {
+    border-top: 1px solid var(--border); padding: 8px;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end;
+  }
+  .chat-card .chat-compose .compose-text { flex: 1 1 100%; display: flex; gap: 6px; align-items: flex-end; }
+  .chat-card .chat-compose textarea {
+    flex: 1; min-height: 36px; max-height: 160px; resize: none;
+    font: 13px system-ui, -apple-system, sans-serif;
+  }
+  .chat-card .chat-compose .compose-agent {
+    flex: 1 1 100%; display: flex; gap: 6px; align-items: center;
+    font: 11px var(--mono); color: var(--muted);
+  }
+  .chat-card .chat-compose .compose-agent input {
+    flex: 1; padding: 4px 6px; font: 11px var(--mono);
+    border: 1px solid var(--border); border-radius: 4px; background: var(--bg);
+  }
+  .chat-card .chat-compose .send-hint {
+    color: var(--muted); font: 10px var(--mono);
+  }
+
+  /* from-agent indicator */
+  .chat-msg.from-agent { background: rgba(120, 90, 200, 0.06); }
+  .chat-msg .attachments-dump {
+    margin: 4px 0 0; padding: 6px 8px; background: var(--panel-2);
+    border: 1px solid var(--border-soft); border-radius: 4px;
+    font: 11px var(--mono); color: var(--muted);
+    white-space: pre-wrap; word-break: break-all; max-height: 240px; overflow: auto;
+  }
+  .chat-msg .agent-tag {
+    font: 10px var(--mono); color: #8a6dbf;
+    padding: 1px 5px; border: 1px solid rgba(138, 109, 191, 0.4); border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <h1>any</h1>
+    <div class="acct-row">
+      <div class="acct" id="acct-id">—</div>
+      <button class="ghost icon" id="btn-acct-edit" title="edit profile (PUT /v1/account/metadata)">✎</button>
+    </div>
+    <div class="health" id="health">checking…</div>
+    <div class="form-toggle collapsed" id="form-acct-meta" style="margin-top:10px">
+      <div class="field"><label>name</label><input type="text" id="acct-name"></div>
+      <div class="field"><label>description</label><input type="text" id="acct-desc"></div>
+      <div class="form-actions">
+        <button id="btn-acct-save">save</button>
+        <button class="ghost" id="btn-acct-cancel">cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tree-head">
+    <h2>tree</h2>
+    <div class="actions">
+      <button class="ghost icon" data-act="tree-new-item" title="new item at root">+</button>
+      <button class="ghost icon" data-act="tree-new-folder" title="new folder at root">+▸</button>
+      <button class="ghost icon" data-act="tree-refresh" title="refresh">⟳</button>
+    </div>
+  </div>
+  <div class="tree" id="tree"></div>
+</aside>
+
+<main id="main">
+  <div class="empty" id="empty-state">
+    <p>pick a space on the right, or create one with <code>+</code>.</p>
+  </div>
+</main>
+
+<aside class="netlog" id="netlog">
+  <div class="space-picker">
+    <select id="space-select" title="active space"></select>
+    <button class="ghost icon" id="btn-new-space-toggle" title="new space">+</button>
+    <button class="ghost icon" id="btn-join-space-toggle" title="join via invite token">↧</button>
+  </div>
+  <div class="form-toggle collapsed" id="form-new-space">
+    <div class="field"><label>name</label><input type="text" id="new-space-name" value="Demo"></div>
+    <div class="field"><label>description (optional)</label><input type="text" id="new-space-description"></div>
+    <div class="form-actions">
+      <button id="btn-new-space-create">create</button>
+      <button class="ghost" id="btn-new-space-cancel">cancel</button>
+    </div>
+  </div>
+  <div class="form-toggle collapsed" id="form-join-space">
+    <div class="field"><label>invite token</label><textarea id="join-token" rows="3" placeholder="paste base58 token from `any invite create`"></textarea></div>
+    <div class="field"><label>your display name (optional)</label><input type="text" id="join-name"></div>
+    <div class="form-actions">
+      <button id="btn-join-space-go">join</button>
+      <button class="ghost" id="btn-join-space-cancel">cancel</button>
+    </div>
+  </div>
+
+  <div class="netlog-head">
+    <h2>network</h2>
+    <div class="actions">
+      <button class="ghost" id="btn-netlog-clear" title="clear log">clear</button>
+      <button class="ghost" id="btn-netlog-toggle" title="collapse / expand">⇔</button>
+    </div>
+  </div>
+  <div class="netlog-list" id="netlog-list"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ---------- constants ----------
+  // Module collections: an object holds the editor body / the chat
+  // when one of its types declares the module in a part. The declaring
+  // types are the collection's `owners` in GET /datasets (resolved per
+  // space in refreshTypes), never a literal type id.
+  const MD_DATASET = 'editor_blocks';
+  const CHAT_DATASET = 'chat_messages';
+  const CHAT_QUICK_REACTIONS = ['👍', '❤️', '😂', '🎉', '👀'];
+  // The tree is the catalog usecase `wiki`: setup returns the wiki
+  // type id and the property ids of parentId / pos / folder, which
+  // ensureWiki caches per space as sp.wiki = {typeId, parentId, pos,
+  // folder}. Objects are in the tree only when they carry that type.
+  const WIKI_USECASE = 'wiki';
+  const WIKI_ROOT_PARENT = '';
+  const ANY_AUTO_PROP_IDS = new Set(['id', 'author', 'spaceId', 'createdAt']);
+  const OBJECTS_QUERY_LIMIT = 500;
+  const TREE_PAGE_SIZE = 200;
+
+  // ---------- lexid (JS port of github.com/anyproto/lexid) ----------
+  // The wiki's pos values are lexids: CharsAllNoEscape + blockSize=4
+  // + stepSize=100, the same allocator the editor's blocks use. The
+  // client allocates every pos (create, drag/drop); a generic
+  // midstring algorithm would land outside the alphabet and corrupt
+  // the sort order, so the Go logic is mirrored byte-for-byte — keep
+  // in sync with github.com/anyproto/lexid.
+  const LEXID_CHARS = (() => {
+    // Visible ASCII (33–126) minus " (34) and \ (92).
+    const out = [];
+    for (let i = 33; i <= 126; i++) {
+      if (i === 34 || i === 92) continue;
+      out.push(i);
+    }
+    return out; // already sorted by byte
+  })();
+  const LEXID_BLOCK = 4;
+  const LEXID_STEP = 100;
+  const LEXID_LOWER = LEXID_CHARS[0];
+  const LEXID_UPPER = LEXID_CHARS[LEXID_CHARS.length - 1];
+  const LEXID_NEXT_CHAR = (() => {
+    const arr = new Uint8Array(256).fill(LEXID_LOWER);
+    for (let i = 0; i < LEXID_CHARS.length; i++) {
+      arr[LEXID_CHARS[i]] = LEXID_CHARS[(i + 1) % LEXID_CHARS.length];
+    }
+    return arr;
+  })();
+  const LEXID_INDEX = (() => {
+    const arr = new Int16Array(256).fill(-1);
+    for (let i = 0; i < LEXID_CHARS.length; i++) {
+      arr[LEXID_CHARS[i]] = i;
+    }
+    return arr;
+  })();
+  function lexidPadding(s, pad) {
+    const out = new Array(s.length + pad);
+    for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    for (let i = 0; i < pad; i++) {
+      out[s.length + i] = (i === pad - 1) ? LEXID_NEXT_CHAR[LEXID_LOWER] : LEXID_LOWER;
+    }
+    return String.fromCharCode.apply(null, out);
+  }
+  function lexidNextStep(prev, step) {
+    if (prev === '') {
+      const first = new Array(LEXID_BLOCK);
+      for (let i = 0; i < LEXID_BLOCK; i++) {
+        first[i] = (i === LEXID_BLOCK - 1) ? LEXID_NEXT_CHAR[LEXID_LOWER] : LEXID_LOWER;
+      }
+      prev = String.fromCharCode.apply(null, first);
+    }
+    const padNeeded = LEXID_BLOCK - (prev.length % LEXID_BLOCK);
+    if (padNeeded !== LEXID_BLOCK) return lexidPadding(prev, padNeeded);
+
+    let bytes = new Array(prev.length);
+    for (let i = 0; i < prev.length; i++) bytes[i] = prev.charCodeAt(i);
+
+    while (true) {
+      let carry = 1;
+      for (let s = 0; s < step; s++) {
+        carry = 1;
+        for (let i = bytes.length - 1; i >= 0; i--) {
+          if (carry === 0) break;
+          const nv = LEXID_NEXT_CHAR[bytes[i]];
+          if (nv === LEXID_LOWER) {
+            bytes[i] = (i === bytes.length - 1) ? LEXID_NEXT_CHAR[LEXID_LOWER] : nv;
+            carry = 1;
+          } else {
+            bytes[i] = nv;
+            carry = 0;
+          }
+        }
+        if (carry !== 0) break;
+      }
+      if (carry === 1) {
+        // pad and retry
+        prev = lexidPadding(String.fromCharCode.apply(null, bytes), LEXID_BLOCK);
+        bytes = new Array(prev.length);
+        for (let i = 0; i < prev.length; i++) bytes[i] = prev.charCodeAt(i);
+        continue;
+      }
+      break;
+    }
+    return String.fromCharCode.apply(null, bytes);
+  }
+  function lexidPrevStep(next, step) {
+    if (next === '') {
+      const last = new Array(LEXID_BLOCK).fill(LEXID_UPPER);
+      return String.fromCharCode.apply(null, last);
+    }
+    let bytes = new Array(next.length);
+    for (let i = 0; i < next.length; i++) {
+      const c = next.charCodeAt(i);
+      if (LEXID_INDEX[c] === -1) return '';
+      bytes[i] = c;
+    }
+    let remaining = step;
+    while (remaining > 0) {
+      let borrow = 1;
+      for (let i = bytes.length - 1; i >= 0; i--) {
+        if (borrow === 0) break;
+        const idx = LEXID_INDEX[bytes[i]];
+        let newIdx = idx - 1;
+        if (newIdx < 0) {
+          newIdx = LEXID_CHARS.length - 1;
+          borrow = 1;
+        } else {
+          borrow = 0;
+        }
+        bytes[i] = LEXID_CHARS[newIdx];
+      }
+      if (borrow !== 0) {
+        if (bytes.length <= LEXID_BLOCK) return '';
+        bytes = bytes.slice(0, bytes.length - LEXID_BLOCK);
+        if (remaining > 1 && bytes.length > 0) {
+          for (let j = 0; j < bytes.length; j++) bytes[j] = LEXID_UPPER;
+        }
+      }
+      remaining--;
+      // Trailing-zero padding check (matches Go).
+      if (bytes.length > 0 && bytes[bytes.length - 1] === LEXID_LOWER) {
+        let isMin = true;
+        for (let i = 0; i < bytes.length; i++) {
+          if (bytes[i] !== LEXID_LOWER) { isMin = false; break; }
+        }
+        if (isMin) {
+          for (let i = 0; i < LEXID_BLOCK; i++) bytes.push(LEXID_UPPER);
+        }
+      }
+    }
+    return String.fromCharCode.apply(null, bytes);
+  }
+  function lexidApproxDistance(id1, id2) {
+    const size = Math.min(id1.length, id2.length);
+    let distance = 0, mult = 1;
+    for (let i = size - 1; i >= 0; i--) {
+      const i1 = LEXID_INDEX[id1.charCodeAt(i)];
+      const i2 = LEXID_INDEX[id2.charCodeAt(i)];
+      distance += (i2 - i1) * mult;
+      mult *= LEXID_CHARS.length;
+    }
+    return distance;
+  }
+  function lexidAddTail(prev) {
+    const middle = LEXID_CHARS[(LEXID_CHARS.length / 2) | 0];
+    return lexidPadding(prev + String.fromCharCode(middle), LEXID_BLOCK - 1);
+  }
+  function lexidMiddle() {
+    const m = LEXID_CHARS[(LEXID_CHARS.length / 2) | 0];
+    return String.fromCharCode(m).repeat(LEXID_BLOCK);
+  }
+  function lexidNext(prev) { return lexidNextStep(prev, LEXID_STEP); }
+  function lexidPrev(next) { return lexidPrevStep(next, LEXID_STEP); }
+  function lexidNextBefore(prev, before) {
+    if (before <= prev) throw new Error('NextBefore: before <= prev (' + JSON.stringify({prev, before}) + ')');
+    let prevPad = prev, beforePad = before;
+    let p = LEXID_BLOCK - (prevPad.length % LEXID_BLOCK);
+    if (p !== LEXID_BLOCK) prevPad = lexidPadding(prevPad, p);
+    p = LEXID_BLOCK - (beforePad.length % LEXID_BLOCK);
+    if (p !== LEXID_BLOCK) beforePad = lexidPadding(beforePad, p);
+    if (prev === '' || before.startsWith(prev)) {
+      const beforeTail = before.slice(prev.length);
+      if (beforeTail === lexidPadding('', beforeTail.length)) {
+        const padTo = LEXID_BLOCK * ((beforePad.length / LEXID_BLOCK) | 0);
+        prevPad = lexidPadding(prevPad, padTo);
+        if (prevPad === beforePad) {
+          prevPad = lexidPadding('', padTo + LEXID_BLOCK);
+        }
+      }
+    }
+    const lDiff = prevPad.length - beforePad.length;
+    if (lDiff > 0) beforePad = lexidPadding(beforePad, lDiff);
+    else if (lDiff < 0) prevPad = lexidPadding(prevPad, -lDiff);
+
+    const dist = lexidApproxDistance(prevPad, beforePad);
+    if (dist > 0) {
+      let step = LEXID_STEP;
+      while (step / dist > 0.3) step = (step / 2) | 0;
+      if (step > 0) {
+        const next = lexidNextStep(prevPad, step);
+        if (next < before) return next;
+      }
+    }
+    const next = lexidAddTail(prevPad);
+    if (prev > next || next > before) {
+      throw new Error('lexid: cannot allocate between ' + JSON.stringify(prev) + ' and ' + JSON.stringify(before));
+    }
+    return next;
+  }
+  // posBetween allocates a pos between two siblings: empty bounds mean
+  // "outside everything", so prev='' allocates Prev(next), next=''
+  // allocates Next(prev), both empty allocates Middle().
+  function navPosBetween(prev, next) {
+    if (!prev && !next) return lexidMiddle();
+    if (!next) return lexidNext(prev);
+    if (!prev) return lexidPrev(next);
+    return lexidNextBefore(prev, next);
+  }
+
+  // ---------- network log ----------
+  // Capped FIFO of every API exchange so the right sidebar can render
+  // exactly what went over the wire. Newest first.
+  const NetLog = {
+    cap: 100,
+    entries: [],
+    push(entry) {
+      this.entries.unshift(entry);
+      if (this.entries.length > this.cap) this.entries.length = this.cap;
+      renderNetLog();
+    },
+    clear() { this.entries = []; renderNetLog(); },
+  };
+
+  // ---------- API ----------
+  const api = {
+    async call(method, path, body) {
+      const init = { method, headers: {} };
+      let reqBody = null;
+      if (body !== undefined && body !== null) {
+        init.body = typeof body === 'string' ? body : JSON.stringify(body);
+        init.headers['Content-Type'] = 'application/json';
+        reqBody = init.body;
+      }
+      const startedAt = performance.now();
+      const ts = new Date();
+      let resp, text = '', err = null;
+      try {
+        resp = await fetch(path, init);
+        text = await resp.text();
+      } catch (e) {
+        err = e;
+      }
+      const dur = Math.round(performance.now() - startedAt);
+      let json = null; try { json = text ? JSON.parse(text) : null; } catch (e) {}
+      NetLog.push({
+        ts, method, path,
+        status: err ? 0 : resp.status,
+        statusText: err ? (err.message || 'error') : resp.statusText,
+        ok: !err && resp.ok,
+        durationMs: dur,
+        reqBody, respBody: text,
+      });
+      if (err) throw err;
+      return { ok: resp.ok, status: resp.status, body: text, json };
+    },
+    get(p) { return this.call('GET', p); },
+    post(p, b) { return this.call('POST', p, b); },
+    put(p, b) { return this.call('PUT', p, b); },
+    patch(p, b) { return this.call('PATCH', p, b); },
+    del(p) { return this.call('DELETE', p); },
+  };
+
+  // ---------- state ----------
+  // The page is driven by location.hash. App.route is the parsed
+  // shape; renderMain dispatches on route.name. Spaces, types, and
+  // Synthetic types from GET /v1/spaces/:id/types that no object
+  // attaches: `any` is auto-attached to everything, `spaceIndex`
+  // belongs to the space's own derived object, and `type` is the
+  // meta-type (type rows carry the `__type__` marker instead, and are
+  // filtered out of the object lists). Never offer them as a filter or
+  // a bind target — a `type.xkey` write on an ordinary object is
+  // rejected by the SDK.
+  const SYNTHETIC_TYPE_IDS = new Set(['any', 'spaceIndex', 'type']);
+
+  // object metadata are cached in App.spaces (keyed by spaceId) and
+  // persisted to localStorage. Markdown content lives on
+  // App.spaces[id].objects[oid].markdownContent — cache-only, NOT
+  // persisted (would balloon the localStorage budget).
+  const App = {
+    accountId: null,
+    route: { name: 'home' },
+    spaces: {},
+    queryScope: 'space',
+    lastQuery: null, lastQueryParams: null, lastQueryScope: null,
+
+    storageKey() { return 'any-app:' + (this.accountId || 'unknown'); },
+
+    persist() {
+      try {
+        const snap = { spaces: {} };
+        for (const [id, s] of Object.entries(this.spaces)) {
+          const objs = {};
+          for (const [oid, o] of Object.entries(s.objects || {})) {
+            // Strip caches and live-runtime fields — persisted state
+            // is just identity + types + lastRecord. markdownContent /
+            // chatMessages get re-fetched on navigation;
+            // chatComposing / chatAgentName / chatLoading are session-local.
+            const { markdownContent, chatMessages, chatLoading,
+                    chatComposing, chatAgentName, ...rest } = o;
+            objs[oid] = rest;
+          }
+          snap.spaces[id] = {
+            types: s.types, objects: objs,
+            // Persist only the expanded-folder set across reloads;
+            // children are always re-fetched.
+            expanded: Array.from((s.tree && s.tree.expanded) || []),
+          };
+        }
+        localStorage.setItem(this.storageKey(), JSON.stringify(snap));
+      } catch (e) {}
+    },
+    rehydrate() {
+      try {
+        const raw = localStorage.getItem(this.storageKey());
+        if (!raw) return;
+        const snap = JSON.parse(raw);
+        for (const [id, s] of Object.entries(snap.spaces || {})) {
+          // De-duplicate type.props by propId. Older builds pushed on
+          // every AddProperty call without checking for an existing
+          // entry; that left repeated rows in localStorage that all
+          // bound to the same propId and rendered as identical inputs.
+          const types = s.types || {};
+          for (const t of Object.values(types)) {
+            if (!Array.isArray(t.props)) { t.props = []; continue; }
+            const seen = new Set();
+            t.props = t.props.filter(p => {
+              if (!p || !p.id || seen.has(p.id)) return false;
+              seen.add(p.id);
+              return true;
+            });
+          }
+          this.spaces[id] = {
+            info: null, types, objects: s.objects || {},
+            tree: {
+              children: {}, // not persisted — re-fetched on demand
+              expanded: new Set(s.expanded || []),
+              loading: new Set(),
+            },
+            sync: defaultSyncState(),
+          };
+        }
+      } catch (e) {}
+    },
+
+    activeSpace() { return this.route?.spaceId ? this.spaces[this.route.spaceId] : null; },
+  };
+
+  // ---------- helpers ----------
+  function escapeHTML(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+      ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+  function shortId(s) { return s ? (s.length > 12 ? s.slice(0, 8) + '…' + s.slice(-3) : s) : ''; }
+  function prettyJSON(v) { try { return JSON.stringify(v, null, 2); } catch (e) { return String(v); } }
+  function fmtTime(d) {
+    const pad = n => String(n).padStart(2, '0');
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function pretty(text) {
+    if (!text) return '';
+    try { return JSON.stringify(JSON.parse(text), null, 2); } catch (e) { return text; }
+  }
+  function cssEsc(s) { return String(s).replace(/[^a-zA-Z0-9_-]/g, m => '\\' + m); }
+  function val(sel, root) { const el = (root || document).querySelector(sel); return el ? el.value : ''; }
+  function toggle(sel) {
+    const el = document.querySelector(sel);
+    if (el) el.classList.toggle('collapsed');
+  }
+  function coerce(raw, kind) {
+    if (kind === 'string') return raw;
+    if (kind === 'number') {
+      if (raw === '' || raw == null) return null;
+      const n = Number(raw);
+      if (Number.isNaN(n)) throw new Error('not a number: ' + raw);
+      return n;
+    }
+    if (kind === 'boolean') return raw === 'true' || raw === true;
+    if (kind === 'null') return null;
+    if (kind === 'array' || kind === 'object') {
+      if (raw === '' || raw == null) return kind === 'array' ? [] : {};
+      return JSON.parse(raw);
+    }
+    return raw;
+  }
+  function stringify(v, kind) {
+    if (v == null) return '';
+    if (kind === 'array' || kind === 'object') return JSON.stringify(v);
+    return String(v);
+  }
+
+  // ---------- toast ----------
+  let toastTimer = null;
+  function toast(kind, msg, body) {
+    const el = document.getElementById('toast');
+    el.className = 'toast show ' + (kind || '');
+    el.innerHTML = '<div>' + escapeHTML(msg) + '</div>' +
+      (body ? '<div class="body">' + escapeHTML(body) + '</div>' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = 'toast'; }, kind === 'err' ? 6000 : 2500);
+  }
+
+  // ---------- API actions ----------
+  async function loadAccount() {
+    const r = await api.get('/v1/account');
+    if (!r.ok) throw new Error('GET /v1/account: ' + r.body);
+    App.accountId = r.json.id;
+    document.getElementById('acct-id').textContent = App.accountId;
+  }
+
+  // updateAccountMetadata wraps PUT /v1/account/metadata. The SDK
+  // rejects empty bodies; the caller must include at least one of
+  // name / description.
+  async function updateAccountMetadata(meta) {
+    const r = await api.put('/v1/account/metadata', meta);
+    if (!r.ok) {
+      const code = r.json?.error?.code || r.status;
+      throw new Error('PUT /v1/account/metadata (' + code + '): ' +
+        (r.json?.error?.message || r.body));
+    }
+  }
+  // defaultSyncState is the zero value for the Debug-tab cache. Lives
+  // here so ensureSpace, rehydrate, and any future migration path
+  // share the same shape — older snapshots that pre-date this field
+  // are backfilled lazily on every ensureSpace call.
+  function defaultSyncState() {
+    return {
+      space: null,           // SpaceSyncStatusResponse
+      debug: null,           // SpaceDebugResponse (peer counters)
+      object: null,          // last per-object sync-status lookup
+      debugObject: null,     // last per-object debug lookup
+      lastObjectId: '',      // sticky input value across renders
+      loading: false,
+      live: false,           // account-wide /sync-status/subscribe toggle
+      laggedTotal: 0,        // surfaced count of dropped status events
+    };
+  }
+
+  // holdsModule reports whether an object carrying `types` holds the
+  // module collection: one of its types is among the collection's
+  // declaring owners.
+  function holdsModule(sp, collection, types) {
+    const owners = (sp && sp.moduleOwners && sp.moduleOwners[collection]) || [];
+    return (types || []).some(t => owners.includes(t));
+  }
+  const holdsEditor = (sp, types) => holdsModule(sp, MD_DATASET, types);
+  const holdsChat = (sp, types) => holdsModule(sp, CHAT_DATASET, types);
+
+  function ensureSpace(id, info) {
+    if (!App.spaces[id]) {
+      App.spaces[id] = {
+        info: info || null,
+        types: {},
+        moduleOwners: {},
+        objects: {},
+        tree: { children: {}, expanded: new Set(), loading: new Set() },
+        sync: defaultSyncState(),
+      };
+    } else {
+      if (info) App.spaces[id].info = info;
+      // Backfill `sync` for spaces rehydrated from older localStorage
+      // snapshots (or any future field that hasn't been seeded). Tab
+      // renderers expect this to exist before the user lands on
+      // them, so a missing field is what was breaking the Debug tab.
+      if (!App.spaces[id].sync) App.spaces[id].sync = defaultSyncState();
+    }
+    return App.spaces[id];
+  }
+  async function refreshSpaces() {
+    const r = await api.get('/v1/spaces');
+    if (!r.ok) throw new Error('GET /v1/spaces: ' + r.body);
+    const list = (r.json && r.json.spaces) || [];
+    const seen = new Set();
+    for (const info of list) {
+      seen.add(info.id);
+      ensureSpace(info.id, info);
+    }
+    for (const id of Object.keys(App.spaces)) {
+      if (!seen.has(id)) delete App.spaces[id];
+    }
+  }
+  async function createSpace({ name, description }) {
+    const r = await api.post('/v1/spaces', { name, description });
+    if (!r.ok) { toast('err', 'create space failed', r.body); return null; }
+    ensureSpace(r.json.id, r.json);
+    toast('ok', 'space created');
+    return r.json;
+  }
+  async function deleteSpace(id) {
+    const r = await api.del('/v1/spaces/' + encodeURIComponent(id));
+    if (!r.ok) { toast('err', 'delete space failed', r.body); return false; }
+    if (App.spaces[id]) App.spaces[id].info.status = 'deleted';
+    toast('ok', 'space deleted (soft)');
+    return true;
+  }
+  // updateSpaceMetadata patches name / description / iconCid on the
+  // in-space spaceIndex object. Pointer-to-string semantics — `body`
+  // mirrors the wire shape: include only fields the caller wants to
+  // touch; an empty string clears the field. The server's mirror to
+  // the local tech-space row runs async, so we re-GET the row to
+  // refresh the cached App.spaces entry before re-rendering.
+  async function updateSpaceMetadata(spaceId, body) {
+    const r = await api.patch('/v1/spaces/' + encodeURIComponent(spaceId), body);
+    if (!r.ok) { toast('err', 'update space failed', r.body); return false; }
+    toast('ok', 'space updated');
+    // Brief settle window for the async mirror, then refetch.
+    await new Promise(r => setTimeout(r, 150));
+    const get = await api.get('/v1/spaces/' + encodeURIComponent(spaceId));
+    if (get.ok && get.json) ensureSpace(spaceId, get.json);
+    return true;
+  }
+  async function createType(spaceId, { name, description }) {
+    const r = await api.post('/v1/spaces/' + spaceId + '/types', { name, description });
+    if (!r.ok) { toast('err', 'create type failed', r.body); return null; }
+    const t = { id: r.json.typeId, name, description, props: [] };
+    App.spaces[spaceId].types[t.id] = t;
+    toast('ok', 'type created');
+    return t;
+  }
+  async function addProperty(spaceId, typeId, { name, xKey, kind }) {
+    const r = await api.post(
+      '/v1/spaces/' + spaceId + '/types/' + typeId + '/properties',
+      { name, xKey, kind });
+    if (!r.ok) { toast('err', 'add property failed', r.body); return null; }
+    const p = { id: r.json.propId, name, xKey, kind };
+    const existing = App.spaces[spaceId].types[typeId].props.find(x => x.id === p.id);
+    if (existing) Object.assign(existing, p);
+    else App.spaces[spaceId].types[typeId].props.push(p);
+    toast('ok', 'property added');
+    return p;
+  }
+  async function createObject(spaceId, { types, initialProperties }) {
+    const body = {};
+    if (types && types.length) body.types = types;
+    if (initialProperties && Object.keys(initialProperties).length) body.initialProperties = initialProperties;
+    const r = await api.post('/v1/spaces/' + spaceId + '/objects', body);
+    if (!r.ok) { toast('err', 'create object failed', r.body); return null; }
+    const o = { id: r.json.objectId, types: types || [], lastRecord: null };
+    App.spaces[spaceId].objects[o.id] = o;
+    toast('ok', 'object created');
+    return o;
+  }
+  // ensureWiki resolves the space's wiki type through the catalog:
+  // adopt-or-install, idempotent, so every device of every member
+  // lands on the same type id and property ids. Cached on sp.wiki;
+  // null when the space has no wiki and this member may not install
+  // one (a reader), in which case the tree stays empty.
+  async function ensureWiki(spaceId) {
+    const sp = App.spaces[spaceId];
+    if (!sp) return null;
+    if (sp.wiki) return sp.wiki;
+    const r = await api.post('/v1/catalog/' + WIKI_USECASE + '/setup', { spaceId });
+    if (!r.ok) {
+      sp.wiki = null;
+      sp.wikiError = (r.json && r.json.error && r.json.error.code) || ('http ' + r.status);
+      return null;
+    }
+    const b = ((r.json && r.json.bundles) || []).find(x => x.typeId) || null;
+    if (!b || !b.properties || !b.properties.parentId || !b.properties.pos) {
+      sp.wiki = null;
+      sp.wikiError = 'setup reply carries no wiki type';
+      return null;
+    }
+    sp.wiki = { typeId: b.typeId, parentId: b.properties.parentId, pos: b.properties.pos, folder: b.properties.folder || '' };
+    sp.wikiError = '';
+    return sp.wiki;
+  }
+  // wikiPath composes the dotted query path of a wiki column.
+  function wikiPath(wiki, col) { return wiki.typeId + '.' + wiki[col]; }
+  // loadTreeChildren queries POST /v1/spaces/:id/objects/query for
+  // direct children of `parentId` — objects carrying the wiki type
+  // whose parentId column matches — sorted by the pos column. Cached
+  // on App.spaces[id].tree.children[parentId]; rerunning replaces the
+  // cached list. Rows in the returned set seed App.spaces[id].objects
+  // so the editor / sibling code has a name to render before a full
+  // record load.
+  async function loadTreeChildren(spaceId, parentId) {
+    const sp = App.spaces[spaceId];
+    if (!sp) return [];
+    if (sp.tree.loading.has(parentId)) return sp.tree.children[parentId] || [];
+    sp.tree.loading.add(parentId);
+    try {
+      const wiki = await ensureWiki(spaceId);
+      if (!wiki) {
+        sp.tree.children[parentId] = [];
+        return [];
+      }
+      const filter = {}; filter[wikiPath(wiki, 'parentId')] = parentId;
+      const r = await api.post('/v1/spaces/' + spaceId + '/objects/query', {
+        filter,
+        sort: [wikiPath(wiki, 'pos')],
+        limit: TREE_PAGE_SIZE,
+      });
+      if (!r.ok) {
+        toast('err', 'tree load failed', r.body);
+        return sp.tree.children[parentId] || [];
+      }
+      const records = (r.json && r.json.records) || [];
+      const children = [];
+      for (const raw of records) {
+        let rec; try { rec = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { continue; }
+        if (!rec || !rec.id) continue;
+        // Skip type-meta rows — types are objects too in this collection.
+        const typesArr = (rec.any && Array.isArray(rec.any.types)) ? rec.any.types : [];
+        if (typesArr.includes('__type__')) continue;
+        const cols = rec[wiki.typeId] || {};
+        const child = {
+          id: rec.id,
+          name: (rec.any && rec.any.name) || '',
+          isFolder: !!(wiki.folder && cols[wiki.folder]),
+          parentId: cols[wiki.parentId] || '',
+          pos: cols[wiki.pos] || '',
+          types: typesArr.filter(t => t !== '__type__'),
+        };
+        children.push(child);
+        // Seed objects map so list rendering and editor pick up
+        // names / types without a separate load.
+        const existing = sp.objects[rec.id];
+        if (!existing) {
+          sp.objects[rec.id] = { id: rec.id, types: child.types, lastRecord: rec };
+        } else {
+          existing.types = child.types.length ? child.types : existing.types;
+          existing.lastRecord = rec;
+        }
+      }
+      sp.tree.children[parentId] = children;
+      return children;
+    } finally {
+      sp.tree.loading.delete(parentId);
+    }
+  }
+  async function loadObject(spaceId, objectId) {
+    const r = await api.get('/v1/spaces/' + spaceId + '/properties/' + objectId);
+    if (!r.ok) { toast('err', 'load properties failed', r.body); return null; }
+    const obj = App.spaces[spaceId].objects[objectId];
+    if (obj) obj.lastRecord = r.json.record;
+    return r.json.record;
+  }
+  async function setBase(spaceId, objectId, typeId, patch) {
+    const r = await api.post(
+      '/v1/spaces/' + spaceId + '/properties/' + objectId + '/base/' + typeId,
+      { patch });
+    if (!r.ok) { toast('err', 'save failed', r.body); return null; }
+    const rejections = (r.json && r.json.rejections) || [];
+    if (rejections.length > 0) {
+      const lines = rejections.map(rej => '· ' + rej.reason).join('\n');
+      toast('err', rejections.length + ' op(s) rejected', lines);
+    } else {
+      toast('ok', 'saved · v' + (r.json.versionId || ''));
+    }
+    await loadObject(spaceId, objectId);
+    return r.json;
+  }
+  async function deleteObject(spaceId, objectId) {
+    const r = await api.del('/v1/spaces/' + spaceId + '/objects/' + objectId);
+    if (!r.ok) { toast('err', 'delete object failed', r.body); return false; }
+    delete App.spaces[spaceId].objects[objectId];
+    toast('ok', 'object deleted');
+    return true;
+  }
+  async function querySpace(spaceId, body) {
+    const r = await api.post('/v1/spaces/' + spaceId + '/query', body);
+    if (!r.ok) { toast('err', 'query failed', r.body); return null; }
+    return r.json;
+  }
+  async function querySpaceObjects(spaceId, body) {
+    const r = await api.post('/v1/spaces/' + spaceId + '/objects/query', body);
+    if (!r.ok) { toast('err', 'objects query failed', r.body); return null; }
+    return r.json;
+  }
+  async function loadMarkdown(spaceId, objectId) {
+    const r = await api.get('/v1/spaces/' + spaceId + '/objects/' + encodeURIComponent(objectId) + '/editor/' + MD_DATASET + '/markdown');
+    if (!r.ok) { toast('err', 'load markdown failed', r.body); return null; }
+    const obj = App.spaces[spaceId]?.objects[objectId];
+    if (obj) obj.markdownContent = (r.json && typeof r.json.content === 'string') ? r.json.content : '';
+    return obj ? obj.markdownContent : '';
+  }
+  async function saveMarkdown(spaceId, objectId, content) {
+    const r = await api.put(
+      '/v1/spaces/' + spaceId + '/objects/' + encodeURIComponent(objectId) + '/editor/' + MD_DATASET + '/markdown',
+      { content });
+    if (!r.ok) { toast('err', 'save markdown failed', r.body); return null; }
+    const j = r.json || {};
+    const ins = (j.inserted || []).length;
+    const upd = (j.updated || []).length;
+    const del = (j.deleted || []).length;
+    const unc = j.unchanged || 0;
+    toast('ok', 'markdown saved',
+      ins + ' inserted · ' + upd + ' updated · ' + del + ' deleted · ' + unc + ' unchanged');
+    const obj = App.spaces[spaceId]?.objects[objectId];
+    if (obj) obj.markdownContent = content;
+    return j;
+  }
+  // ---------- chat helpers ----------
+  // Cache shape on App.spaces[s].objects[o]:
+  //   chatMessages   — last fetched page in ascending creation order, or
+  //                    undefined when not yet loaded
+  //   chatLoading    — bool, suppresses parallel re-fetch storms
+  //   chatComposing  — preserved textarea content across re-renders, so a
+  //                    live update doesn't blow away what the user typed
+  //   chatStream     — the EventSource handle so unmount can close it
+  const objectMessagesPath = (sp, oid) =>
+    '/v1/spaces/' + encodeURIComponent(sp) + '/objects/' + encodeURIComponent(oid) + '/chat/messages';
+
+  // Reads run through POST /query with dataset=chat_messages — the
+  // bespoke GET endpoint is gone (writes still hit /chat/messages).
+  async function loadChatMessages(spaceId, objectId) {
+    const obj = App.spaces[spaceId]?.objects[objectId];
+    if (!obj) return null;
+    if (obj.chatLoading) return obj.chatMessages || [];
+    obj.chatLoading = true;
+    try {
+      const r = await api.post('/v1/spaces/' + encodeURIComponent(spaceId) + '/query', {
+        objectId, dataset: 'chat_messages', sort: ['_ver.id'],
+      });
+      if (!r.ok) {
+        toast('err', 'load messages failed', r.body);
+        return obj.chatMessages || [];
+      }
+      const raw = (r.json && Array.isArray(r.json.records)) ? r.json.records : [];
+      obj.chatMessages = raw.map(normalizeChatRecord);
+      return obj.chatMessages;
+    } finally {
+      obj.chatLoading = false;
+    }
+  }
+  // normalizeChatRecord rewrites the raw query record into the shape
+  // the chat renderer expects. The dataset stores
+  // `reactions.<emoji>.<accountId> = <timestamp>`; the renderer wants
+  // the transposed `{emoji: [accountId, ...]}` (timestamp-ascending).
+  // The bespoke GET endpoint used to do this server-side; we mirror it
+  // client-side now that reads go through /query.
+  function normalizeChatRecord(rec) {
+    const out = Object.assign({}, rec);
+    const raw = rec && rec.reactions;
+    if (raw && typeof raw === 'object') {
+      const transposed = {};
+      for (const emoji of Object.keys(raw)) {
+        const byAccount = raw[emoji];
+        if (!byAccount || typeof byAccount !== 'object') continue;
+        const ids = Object.keys(byAccount);
+        ids.sort((a, b) => (byAccount[a] || 0) - (byAccount[b] || 0));
+        transposed[emoji] = ids;
+      }
+      out.reactions = transposed;
+    } else {
+      out.reactions = {};
+    }
+    return out;
+  }
+  async function sendChatMessage(spaceId, objectId, text, replyTo, agentName) {
+    const body = { text };
+    if (replyTo) body.replyToMessageId = replyTo;
+    if (agentName) body.agent = { name: agentName, done: true };
+    const r = await api.post(objectMessagesPath(spaceId, objectId), body);
+    if (!r.ok) { toast('err', 'send failed', r.body); return null; }
+    return r.json;
+  }
+  async function editChatMessage(spaceId, objectId, msgId, text) {
+    const r = await api.patch(
+      objectMessagesPath(spaceId, objectId) + '/' + encodeURIComponent(msgId),
+      { text });
+    if (!r.ok) { toast('err', 'edit failed', r.body); return null; }
+    return r.json;
+  }
+  async function deleteChatMessage(spaceId, objectId, msgId) {
+    const r = await api.del(
+      objectMessagesPath(spaceId, objectId) + '/' + encodeURIComponent(msgId));
+    if (!r.ok) { toast('err', 'delete failed', r.body); return false; }
+    return true;
+  }
+  async function toggleChatReaction(spaceId, objectId, msgId, emoji) {
+    const r = await api.post(
+      objectMessagesPath(spaceId, objectId) + '/' + encodeURIComponent(msgId) +
+      '/reactions/' + encodeURIComponent(emoji), null);
+    if (!r.ok) { toast('err', 'reaction failed', r.body); return null; }
+    return r.json;
+  }
+
+  // bindTypes attaches additional type ids to an existing object by
+  // setting any.types to the merged list. Reloads the record so the
+  // editor picks up the new type defs on the next render.
+  async function bindTypes(spaceId, objectId, addedTypeIds) {
+    const sp = App.spaces[spaceId];
+    if (!sp) return false;
+    const obj = sp.objects[objectId];
+    if (!obj) return false;
+    const existing = (obj.types || []).slice();
+    const merged = Array.from(new Set([...existing, ...addedTypeIds]));
+    if (merged.length === existing.length) {
+      toast('ok', 'no new types to bind');
+      return false;
+    }
+    const r = await setBase(spaceId, objectId, 'any', { types: merged });
+    if (!r) return false;
+    const rec = obj.lastRecord || {};
+    const recTypes = (rec.any && Array.isArray(rec.any.types))
+      ? rec.any.types.filter(t => t !== '__type__')
+      : merged;
+    obj.types = recTypes;
+    return true;
+  }
+  // refreshObjects pulls the live list from the per-space `objects`
+  // collection and reconciles into App.spaces[spaceId].objects.
+  async function refreshObjects(spaceId) {
+    const sp = App.spaces[spaceId];
+    if (!sp) return;
+    const r = await api.post('/v1/spaces/' + spaceId + '/objects/query', { limit: OBJECTS_QUERY_LIMIT });
+    if (!r.ok) { toast('err', 'list objects failed', r.body); return; }
+    const records = (r.json && r.json.records) || [];
+    const seen = new Set();
+    for (const raw of records) {
+      let rec; try { rec = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { continue; }
+      if (!rec || !rec.id) continue;
+      // Skip type-meta rows (the per-space `objects` collection holds
+      // both regular objects and types — types carry __type__ in
+      // any.types). The types page handles those separately.
+      const types = (rec.any && Array.isArray(rec.any.types)) ? rec.any.types : [];
+      if (types.includes('__type__')) continue;
+      seen.add(rec.id);
+      const existing = sp.objects[rec.id];
+      const userTypes = types.filter(t => t !== '__type__');
+      if (!existing) {
+        sp.objects[rec.id] = { id: rec.id, types: userTypes, lastRecord: rec };
+      } else {
+        existing.types = userTypes.length ? userTypes : existing.types;
+        existing.lastRecord = rec;
+      }
+    }
+    for (const id of Object.keys(sp.objects)) {
+      if (!seen.has(id)) delete sp.objects[id];
+    }
+    sp.objectsTruncated = records.length >= OBJECTS_QUERY_LIMIT;
+  }
+  async function refreshTypes(spaceId) {
+    const sp = App.spaces[spaceId];
+    if (!sp) return;
+    // Module owners ride the dataset discovery document: which types
+    // declare the editor body / the chat collection.
+    const dr = await api.get('/v1/spaces/' + spaceId + '/datasets');
+    if (dr.ok) {
+      const owners = {};
+      for (const ds of ((dr.json && dr.json.datasets) || [])) {
+        if (ds.module && ds.module !== 'records') owners[ds.name] = ds.owners || [];
+      }
+      sp.moduleOwners = owners;
+    }
+    const r = await api.get('/v1/spaces/' + spaceId + '/types?includeHidden=true');
+    if (!r.ok) { toast('err', 'list types failed', r.body); return; }
+    const list = (r.json && r.json.types) || [];
+    const seen = new Set();
+    for (const t of list) {
+      seen.add(t.id);
+      const existing = sp.types[t.id] || { id: t.id, props: [] };
+      sp.types[t.id] = {
+        id:          t.id,
+        name:        t.name || existing.name || '',
+        description: t.description || existing.description || '',
+        builtIn:     !!t.builtIn,
+        props:       existing.props || [],
+      };
+    }
+    for (const id of Object.keys(sp.types)) {
+      if (!seen.has(id)) delete sp.types[id];
+    }
+    await Promise.all(list.map(async (t) => {
+      const pr = await api.get('/v1/spaces/' + spaceId + '/types/' + t.id + '/properties');
+      if (!pr.ok) return;
+      const props = (pr.json && pr.json.properties) || [];
+      sp.types[t.id].props = props.map(p => ({
+        id: p.id, name: p.name, description: p.description,
+        xKey: p.xKey, kind: p.kind || 'string',
+      }));
+    }));
+  }
+
+  // ---------- tree actions ----------
+  // refreshTree drops every cached child list for the space and
+  // re-fetches the root level plus every currently-expanded folder.
+  // Call this after any operation that could rename or move objects
+  // — the tree's cached `name` / `pos` entries don't otherwise update.
+  async function refreshTree(spaceId) {
+    const sp = App.spaces[spaceId];
+    if (!sp) return;
+    sp.tree.children = {};
+    sp.wiki = null; // re-resolve: a reader's space may have gained a wiki since
+    const ids = [WIKI_ROOT_PARENT, ...Array.from(sp.tree.expanded || [])];
+    await Promise.all(ids.map(id => loadTreeChildren(spaceId, id)));
+    renderTree();
+  }
+
+  async function toggleFolder(spaceId, folderId) {
+    const sp = App.spaces[spaceId];
+    if (!sp) return;
+    if (sp.tree.expanded.has(folderId)) {
+      sp.tree.expanded.delete(folderId);
+    } else {
+      sp.tree.expanded.add(folderId);
+      if (!sp.tree.children[folderId]) {
+        renderTree(); // show loading
+        await loadTreeChildren(spaceId, folderId);
+      }
+    }
+    renderTree();
+    App.persist();
+  }
+
+  // createTreeChild creates a new page or folder under parentId. Empty
+  // parentId means "at root". The object carries the wiki type with
+  // its columns filled at birth (parent, a pos past the last sibling,
+  // the folder flag) and, for a page, the built-in `page` for a body.
+  // Reloads the tree so the new row appears, and navigates into the
+  // new object's editor on success.
+  async function createTreeChild(spaceId, parentId, folder) {
+    const sp = App.spaces[spaceId];
+    if (!sp) return;
+    const wiki = await ensureWiki(spaceId);
+    if (!wiki) { toast('err', 'wiki not set up in this space', sp.wikiError || ''); return; }
+    parentId = parentId || '';
+    if (!sp.tree.children[parentId]) await loadTreeChildren(spaceId, parentId);
+    const kids = sp.tree.children[parentId] || [];
+    const last = kids[kids.length - 1];
+    const cols = {};
+    cols[wiki.parentId] = parentId;
+    cols[wiki.pos] = last && last.pos ? lexidNext(last.pos) : lexidMiddle();
+    if (wiki.folder) cols[wiki.folder] = !!folder;
+    const initialProperties = {}; initialProperties[wiki.typeId] = cols;
+    const o = await createObject(spaceId, {
+      types: folder ? [wiki.typeId] : ['page', wiki.typeId],
+      initialProperties,
+    });
+    if (!o) return;
+    // For folders we expand them so the user sees they can drop
+    // children inside.
+    if (folder) sp.tree.expanded.add(o.id);
+    await refreshTree(spaceId);
+    App.persist();
+    navigate(spaceUrl(spaceId, 'objects', o.id));
+  }
+
+  // ---------- members + invites ----------
+  // Members panel data is cached on App.spaces[id].sharing — populated
+  // by refreshMembers which fans out the three concurrent reads.
+  // Cache shape: { members: [...], requests: [...], invites: [...] }.
+  const SHARE_PERMS = ['none', 'reader', 'guest', 'writer', 'admin'];
+  // ---------- sync-status + debug loaders ----------
+  async function refreshSyncStatusSpace(spaceId) {
+    const sp = App.spaces[spaceId]; if (!sp) return;
+    const r = await api.get('/v1/spaces/' + encodeURIComponent(spaceId) + '/sync-status');
+    if (!r.ok) { toast('err', 'sync-status (space) failed', r.body); return; }
+    sp.sync.space = r.json;
+  }
+  async function refreshSyncStatusObject(spaceId, objectId) {
+    const sp = App.spaces[spaceId]; if (!sp) return;
+    const r = await api.get('/v1/spaces/' + encodeURIComponent(spaceId) +
+      '/sync-status/objects/' + encodeURIComponent(objectId));
+    if (!r.ok) { toast('err', 'sync-status (object) failed', r.body); return; }
+    sp.sync.object = r.json;
+  }
+  async function refreshDebugSpace(spaceId) {
+    const sp = App.spaces[spaceId]; if (!sp) return;
+    const r = await api.get('/v1/spaces/' + encodeURIComponent(spaceId) + '/debug');
+    if (!r.ok) { toast('err', 'debug (space) failed', r.body); return; }
+    sp.sync.debug = r.json;
+  }
+  async function refreshDebugObject(spaceId, objectId) {
+    const sp = App.spaces[spaceId]; if (!sp) return;
+    const r = await api.get('/v1/spaces/' + encodeURIComponent(spaceId) +
+      '/debug/objects/' + encodeURIComponent(objectId));
+    if (!r.ok) { toast('err', 'debug (object) failed', r.body); return; }
+    sp.sync.debugObject = r.json;
+  }
+
+  // syncStatusStream is the active EventSource handle on the
+  // account-wide /v1/sync-status/subscribe stream. We use the
+  // account-wide variant (not per-space) because there is no
+  // per-space subscribe endpoint — the SDK call is account-scoped.
+  // We filter on event.spaceId === current to update only the open
+  // space's cached rollup.
+  let syncStatusStream = null;
+  function mountSyncStatusLive(spaceId) {
+    unmountSyncStatusLive();
+    const sp = App.spaces[spaceId]; if (!sp) return;
+    sp.sync.live = true;
+    const es = new EventSource('/v1/sync-status/subscribe');
+    es.addEventListener('status', (ev) => {
+      try {
+        const data = JSON.parse(ev.data);
+        // Account-wide stream: filter to the active space only.
+        if (!data || data.spaceId !== spaceId) return;
+        const cur = App.spaces[spaceId];
+        if (!cur) return;
+        cur.sync.space = data;
+        // Only re-render if we're still on the debug page for this
+        // space — keeps event flips invisible from other tabs.
+        if (App.route.name === 'space-debug' && App.route.spaceId === spaceId) {
+          renderDebugPanels();
+        }
+      } catch (e) { /* malformed frame — drop */ }
+    });
+    es.addEventListener('lagged', (ev) => {
+      try {
+        const data = JSON.parse(ev.data);
+        const cur = App.spaces[spaceId];
+        if (cur) cur.sync.laggedTotal = (data && data.total) || cur.sync.laggedTotal;
+      } catch (e) {}
+    });
+    es.addEventListener('closed', () => { unmountSyncStatusLive(); });
+    es.addEventListener('error', () => {
+      // EventSource auto-reconnects; nothing to do. A stuck stream
+      // shows up as a stale rollup, easy to spot in the UI.
+    });
+    syncStatusStream = { es, spaceId };
+  }
+  function unmountSyncStatusLive() {
+    if (syncStatusStream) {
+      try { syncStatusStream.es.close(); } catch (e) {}
+      const sp = App.spaces[syncStatusStream.spaceId];
+      if (sp) sp.sync.live = false;
+      syncStatusStream = null;
+    }
+  }
+
+  async function refreshMembers(spaceId) {
+    const sp = App.spaces[spaceId];
+    if (!sp) return;
+    sp.sharing = sp.sharing || {};
+    sp.sharing.loading = true;
+    render();
+    try {
+      const [m, req, inv] = await Promise.all([
+        api.get('/v1/spaces/' + encodeURIComponent(spaceId) + '/members'),
+        api.get('/v1/spaces/' + encodeURIComponent(spaceId) + '/members/requests'),
+        api.get('/v1/spaces/' + encodeURIComponent(spaceId) + '/invites'),
+      ]);
+      sp.sharing = {
+        members:  (m.ok && m.json && m.json.members) || [],
+        requests: (req.ok && req.json && req.json.requests) || [],
+        invites:  (inv.ok && inv.json && inv.json.invites) || [],
+      };
+      if (!m.ok)   toast('err', 'members list failed', m.body);
+      if (!req.ok) toast('err', 'requests list failed', req.body);
+      if (!inv.ok) toast('err', 'invites list failed', inv.body);
+    } catch (e) {
+      toast('err', 'sharing refresh failed', e.message || String(e));
+    } finally {
+      if (sp.sharing) sp.sharing.loading = false;
+      render();
+    }
+  }
+  async function createInvite(spaceId) {
+    const r = await api.post('/v1/spaces/' + encodeURIComponent(spaceId) + '/invites', null);
+    if (!r.ok) { toast('err', 'invite create failed', r.body); return null; }
+    toast('ok', 'invite created');
+    return r.json;
+  }
+  async function revokeInvite(spaceId, recordId) {
+    const r = await api.del('/v1/spaces/' + encodeURIComponent(spaceId) +
+      '/invites/' + encodeURIComponent(recordId));
+    if (!r.ok) { toast('err', 'revoke failed', r.body); return false; }
+    toast('ok', 'invite revoked'); return true;
+  }
+  async function revokeAllInvites(spaceId) {
+    const r = await api.del('/v1/spaces/' + encodeURIComponent(spaceId) + '/invites');
+    if (!r.ok) { toast('err', 'revoke-all failed', r.body); return false; }
+    toast('ok', 'all invites revoked'); return true;
+  }
+  async function aclAccept(spaceId, requestRecordId, permission) {
+    const r = await api.post('/v1/spaces/' + encodeURIComponent(spaceId) + '/acl/accept',
+      { requestRecordId, permission });
+    if (!r.ok) { toast('err', 'accept failed', r.body); return false; }
+    toast('ok', 'accepted'); return true;
+  }
+  async function aclDecline(spaceId, identity) {
+    const r = await api.post('/v1/spaces/' + encodeURIComponent(spaceId) + '/acl/decline',
+      { identity });
+    if (!r.ok) { toast('err', 'decline failed', r.body); return false; }
+    toast('ok', 'declined'); return true;
+  }
+  async function aclChangePermission(spaceId, identity, permission) {
+    const r = await api.post('/v1/spaces/' + encodeURIComponent(spaceId) + '/acl/permissions',
+      { changes: [{ identity, permission }] });
+    if (!r.ok) { toast('err', 'change permission failed', r.body); return false; }
+    toast('ok', 'permission updated'); return true;
+  }
+  async function aclRemove(spaceId, identity) {
+    const r = await api.post('/v1/spaces/' + encodeURIComponent(spaceId) + '/acl/remove',
+      { identities: [identity] });
+    if (!r.ok) { toast('err', 'remove failed', r.body); return false; }
+    toast('ok', 'member removed'); return true;
+  }
+  async function aclStopSharing(spaceId) {
+    const r = await api.post('/v1/spaces/' + encodeURIComponent(spaceId) + '/acl/stop-sharing', null);
+    if (!r.ok) { toast('err', 'stop-sharing failed', r.body); return false; }
+    toast('ok', 'sharing stopped'); return true;
+  }
+  async function joinSpace(token, name) {
+    const r = await api.post('/v1/spaces/join',
+      { inviteToken: token, metadata: name ? { name } : undefined });
+    if (!r.ok) { toast('err', 'join failed', r.body); return null; }
+    toast('ok', 'joined; pending owner approval'); return r.json;
+  }
+
+  // ---------- router ----------
+  // Hash routes parsed by parseHash:
+  //   #/spaces/:id                   → space-objects
+  //   #/spaces/:id/objects[?type=Y]  → space-objects (optionally filtered)
+  //   #/spaces/:id/objects/:oid      → object-edit
+  //   #/spaces/:id/types             → space-types
+  //   #/spaces/:id/query             → space-query
+  //   #/spaces/:id/members           → space-members
+  //   #/spaces/:id/settings          → space-settings
+  //   #/spaces/:id/debug             → space-debug (sync-status + debug)
+  function parseHash() {
+    const h = location.hash || '';
+    const m = h.match(/^#\/spaces\/([^\/?#]+)(?:\/(types|objects|query|members|settings|debug)(?:\/([^?#]+))?)?(?:\?(.*))?$/);
+    if (!m) return { name: 'home' };
+    const spaceId = decodeURIComponent(m[1]);
+    const section = m[2] || 'objects';
+    const param = m[3];
+    const qs = new URLSearchParams(m[4] || '');
+    if (section === 'objects' && param) {
+      return { name: 'object-edit', spaceId, objectId: decodeURIComponent(param) };
+    }
+    if (section === 'types') return { name: 'space-types', spaceId };
+    if (section === 'query') return { name: 'space-query', spaceId };
+    if (section === 'members') return { name: 'space-members', spaceId };
+    if (section === 'settings') return { name: 'space-settings', spaceId };
+    if (section === 'debug') return { name: 'space-debug', spaceId };
+    return { name: 'space-objects', spaceId, typeFilter: qs.get('type') || '' };
+  }
+  function spaceUrl(id, section, param) {
+    let u = '#/spaces/' + encodeURIComponent(id);
+    if (section) u += '/' + section;
+    if (param != null && param !== '') u += '/' + encodeURIComponent(param);
+    return u;
+  }
+  function navigate(hash) {
+    if (location.hash === hash) onHashChange();
+    else location.hash = hash;
+  }
+  async function onHashChange() {
+    unmountEditor();
+    unmountChat();
+    // Tear down the sync-status live stream whenever the route
+    // changes away from a debug page (or to a different space's
+    // debug page). The user can re-arm it with the live toggle.
+    if (syncStatusStream) {
+      const next = parseHash();
+      if (next.name !== 'space-debug' || next.spaceId !== syncStatusStream.spaceId) {
+        unmountSyncStatusLive();
+      }
+    }
+    App.route = parseHash();
+    render();
+    if (!App.route.spaceId) return;
+    try { await ensurePageData(App.route); } catch (e) {}
+    App.persist();
+    render();
+  }
+  // ensurePageData makes a best-effort fetch of whatever the new page
+  // needs to look right. Failures are surfaced by inner toasts; we
+  // never throw out so the page still shows what we have cached.
+  async function ensurePageData(route) {
+    const sp = App.spaces[route.spaceId];
+    if (!sp) return;
+    await Promise.all([
+      refreshTypes(route.spaceId),
+      refreshObjects(route.spaceId),
+      // Tree's root level is always loaded for the active space.
+      // Children of expanded folders re-fetched in parallel so a fresh
+      // page reload restores the previous view.
+      loadTreeChildren(route.spaceId, WIKI_ROOT_PARENT),
+      ...Array.from(sp.tree.expanded || []).map(id =>
+        loadTreeChildren(route.spaceId, id)
+      ),
+    ]);
+    if (route.name === 'space-members') {
+      await refreshMembers(route.spaceId).catch(() => {});
+      return;
+    }
+    if (route.name === 'space-debug') {
+      await Promise.all([
+        refreshSyncStatusSpace(route.spaceId).catch(() => {}),
+        refreshDebugSpace(route.spaceId).catch(() => {}),
+      ]);
+      return;
+    }
+    if (route.name === 'object-edit') {
+      await loadObject(route.spaceId, route.objectId);
+      const o = sp.objects[route.objectId];
+      if (o) {
+        const types = (o.lastRecord?.any?.types) || o.types || [];
+        const tasks = [];
+        if (holdsEditor(sp, types) && o.markdownContent === undefined) {
+          tasks.push(loadMarkdown(route.spaceId, route.objectId));
+        }
+        if (holdsChat(sp, types) && o.chatMessages === undefined) {
+          tasks.push(loadChatMessages(route.spaceId, route.objectId));
+        }
+        if (tasks.length) await Promise.all(tasks);
+      }
+    }
+  }
+
+  // ---------- markdown editor (EasyMDE) ----------
+  // EasyMDE wraps a textarea with its own DOM. innerHTML on `main`
+  // wipes that wrapper, so we must call toTextArea() *before* the
+  // overwrite (renderMain does that via unmountEditor). After the new
+  // markup is in the DOM, mountEditorForObject finds the new textarea
+  // and constructs a fresh instance bound to the cached content.
+  let activeEditor = null;
+  function mountEditorForObject(sp, oid) {
+    const o = sp.objects[oid];
+    if (!o) return;
+    const types = (o.lastRecord?.any?.types) || o.types || [];
+    if (!holdsEditor(sp, types)) return;
+    if (o.markdownContent === undefined) return;
+    if (typeof EasyMDE === 'undefined') {
+      // CDN script not yet loaded — retry shortly. mountEditor is
+      // idempotent (we destroy any previous instance first), and
+      // navigating away cancels the chain by virtue of renderMain
+      // calling unmountEditor + finding no textarea.
+      setTimeout(() => mountEditorForObject(sp, oid), 200);
+      return;
+    }
+    const ta = document.getElementById('md-editor');
+    if (!ta) return;
+    activeEditor = new EasyMDE({
+      element: ta,
+      initialValue: o.markdownContent,
+      spellChecker: false,
+      autofocus: false,
+      status: ['lines', 'words', 'cursor'],
+      minHeight: '480px',
+      sideBySideFullscreen: false,
+      toolbar: ['bold', 'italic', 'heading', '|',
+                'quote', 'unordered-list', 'ordered-list', '|',
+                'link', 'code', 'horizontal-rule', '|',
+                'preview', 'side-by-side', 'fullscreen', '|',
+                'guide'],
+    });
+  }
+  function unmountEditor() {
+    if (activeEditor) {
+      try { activeEditor.toTextArea(); } catch (e) {}
+      activeEditor = null;
+    }
+  }
+  function editorValue() { return activeEditor ? activeEditor.value() : ''; }
+  function editorSetValue(v) { if (activeEditor) activeEditor.value(v); }
+
+  // ---------- chat panel ----------
+  // mountChatForObject opens the SSE subscription scoped to the
+  // object's chat_messages dataset. Each `event: changes` frame fires
+  // a re-fetch of the message list (the SDK event carries only the
+  // routing tuple — see docs/04-events.md), then we replace the
+  // chat-messages innerHTML in place so the user's compose textarea
+  // and editor state survive the update.
+  let activeChat = null;
+  function mountChatForObject(sp, oid) {
+    const o = sp.objects[oid];
+    if (!o) return;
+    const types = (o.lastRecord?.any?.types) || o.types || [];
+    if (!holdsChat(sp, types)) return;
+
+    const list = document.getElementById('chat-messages-' + cssEsc(oid));
+    if (!list) return;
+    scrollChatToBottom(list);
+
+    // Restore any in-flight compose text the user typed before the
+    // last re-render, so live updates don't eat their draft.
+    const ta = document.getElementById('chat-input-' + cssEsc(oid));
+    if (ta && o.chatComposing) {
+      ta.value = o.chatComposing;
+      autosizeTextarea(ta);
+    }
+    if (ta) {
+      ta.addEventListener('input', () => {
+        o.chatComposing = ta.value;
+        autosizeTextarea(ta);
+      });
+      ta.addEventListener('keydown', (e) => {
+        // Enter sends, Shift+Enter inserts a newline. Mirrors every
+        // other chat client's compose behavior.
+        if (e.key === 'Enter' && !e.shiftKey && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault();
+          ta.dispatchEvent(new CustomEvent('chat-submit', { bubbles: true }));
+        }
+      });
+    }
+    const agentEl = document.getElementById('chat-agent-' + cssEsc(oid));
+    if (agentEl) {
+      if (o.chatAgentName) agentEl.value = o.chatAgentName;
+      agentEl.addEventListener('input', () => {
+        o.chatAgentName = agentEl.value;
+      });
+    }
+
+    // Live updates via POST /v1/spaces/:id/query/subscribe. Browser
+    // EventSource is GET-only, so we drive it with fetch + a manual
+    // SSE parser. On every `event: changes` frame we re-fetch the
+    // message list (refetch-on-event is conservative — same shape the
+    // previous web UI ran, scheduled to migrate to add/update/remove
+    // application but this keeps the change small).
+    const ctrl = new AbortController();
+    activeChat = { ctrl, spaceId: sp.info.id, objectId: oid };
+    startChatSubscribe(sp.info.id, oid, ctrl.signal);
+  }
+  async function startChatSubscribe(spaceId, objectId, signal) {
+    try {
+      const resp = await fetch(
+        '/v1/spaces/' + encodeURIComponent(spaceId) + '/query/subscribe',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'text/event-stream',
+          },
+          body: JSON.stringify({
+            objectId, dataset: 'chat_messages', sort: ['_ver.id'],
+          }),
+          signal,
+        });
+      if (!resp.ok || !resp.body) {
+        toast('err', 'chat subscribe failed', String(resp.status));
+        return;
+      }
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buf = '';
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        // SSE frames are separated by blank lines.
+        let idx;
+        while ((idx = buf.indexOf('\n\n')) !== -1) {
+          const raw = buf.slice(0, idx);
+          buf = buf.slice(idx + 2);
+          const frame = parseSSEFrame(raw);
+          if (!frame || activeChat?.spaceId !== spaceId || activeChat?.objectId !== objectId) continue;
+          if (frame.event === 'changes') {
+            refreshChatMessages(spaceId, objectId).catch(() => {});
+          } else if (frame.event === 'closed') {
+            return;
+          }
+        }
+      }
+    } catch (e) {
+      if (e?.name !== 'AbortError') {
+        toast('err', 'chat subscribe error', String(e?.message || e));
+      }
+    }
+  }
+  function parseSSEFrame(raw) {
+    let event = '';
+    let data = '';
+    for (const line of raw.split('\n')) {
+      if (line.startsWith(':')) continue;
+      const colon = line.indexOf(':');
+      const field = colon < 0 ? line : line.slice(0, colon);
+      let value = colon < 0 ? '' : line.slice(colon + 1);
+      if (value.startsWith(' ')) value = value.slice(1);
+      if (field === 'event') event = value;
+      else if (field === 'data') data += data ? '\n' + value : value;
+    }
+    return { event, data };
+  }
+  function unmountChat() {
+    if (activeChat) {
+      try { activeChat.ctrl?.abort(); } catch (e) {}
+      activeChat = null;
+    }
+  }
+
+  async function refreshChatMessages(spaceId, objectId) {
+    const sp = App.spaces[spaceId];
+    const o = sp?.objects[objectId];
+    if (!o) return;
+    await loadChatMessages(spaceId, objectId);
+    const list = document.getElementById('chat-messages-' + cssEsc(objectId));
+    if (!list) return;
+    list.innerHTML = renderChatMessagesList(o);
+    scrollChatToBottom(list);
+  }
+
+  function scrollChatToBottom(list) {
+    // Defer to the next frame so any newly-appended children have
+    // contributed their height to scrollHeight.
+    requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+  }
+
+  function autosizeTextarea(ta) {
+    ta.style.height = 'auto';
+    const h = Math.min(ta.scrollHeight, 160);
+    ta.style.height = h + 'px';
+  }
+
+  function renderChatSection(o) {
+    return '<section class="card chat-card">' +
+      '<header><h3>chat</h3>' +
+        '<div class="row" style="gap:6px">' +
+          '<button class="ghost" data-act="chat-reload" data-id="' + escapeHTML(o.id) + '">reload</button>' +
+        '</div>' +
+      '</header>' +
+      '<div class="body">' +
+        '<div class="chat-messages" id="chat-messages-' + escapeHTML(o.id) + '">' +
+          renderChatMessagesList(o) +
+        '</div>' +
+        '<div class="chat-compose">' +
+          '<div class="compose-text">' +
+            '<textarea id="chat-input-' + escapeHTML(o.id) + '" ' +
+              'placeholder="message (markdown · Enter to send · Shift+Enter newline)" ' +
+              'data-input="chat-text" data-id="' + escapeHTML(o.id) + '"></textarea>' +
+            '<button data-act="chat-send" data-id="' + escapeHTML(o.id) + '">send</button>' +
+          '</div>' +
+          '<div class="compose-agent">' +
+            '<label for="chat-agent-' + escapeHTML(o.id) + '">agent name</label>' +
+            '<input id="chat-agent-' + escapeHTML(o.id) + '" type="text" ' +
+              'placeholder="empty = send as human; set to mark as agent-authored" ' +
+              'data-input="chat-agent" data-id="' + escapeHTML(o.id) + '" ' +
+              'value="' + escapeHTML(o.chatAgentName || '') + '">' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderChatMessagesList(o) {
+    const messages = Array.isArray(o.chatMessages) ? o.chatMessages : null;
+    if (messages === null) {
+      return '<div class="chat-loading">loading…</div>';
+    }
+    if (messages.length === 0) {
+      return '<div class="chat-empty">no messages yet — type below to start.</div>';
+    }
+    return messages.map(m => renderChatMessage(o, m)).join('');
+  }
+
+  // Server-stamped times are extended-JSON instants: {"$date": "<RFC 3339>"}
+  // (or {"$date": <unix millis>} outside RFC 3339's year range). Returns
+  // millis, or 0 when absent.
+  function instantMillis(v) {
+    if (!v || typeof v !== 'object') return 0;
+    const d = v.$date;
+    if (typeof d === 'number') return d;
+    if (typeof d !== 'string') return 0;
+    const ms = Date.parse(d);
+    return Number.isNaN(ms) ? 0 : ms;
+  }
+
+  function renderChatMessage(o, m) {
+    const own = m.creator && App.accountId && m.creator === App.accountId;
+    const author = own ? 'you' : shortId(m.creator || '');
+    const created = instantMillis(m.createdAt);
+    const modified = instantMillis(m.modifiedAt);
+    const ts = created ? new Date(created) : null;
+    const tsLabel = ts ? ts.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+    const edited = modified && created && modified > created;
+    const agent = (m.agent && m.agent.name) ? m.agent : null;
+
+    const reactions = m.reactions || {};
+    const reactionEntries = Object.entries(reactions);
+    const reactionsHTML = reactionEntries.length === 0 ? '' :
+      '<div class="reactions">' +
+        reactionEntries.map(([emoji, ids]) => {
+          // Reactions ship emoji-first with the identity at the leaf:
+          // {emoji: {accountId: instant}}. Only the keys matter here.
+          const reactors = Array.isArray(ids) ? ids : Object.keys(ids || {});
+          const mine = reactors.includes(App.accountId);
+          return '<button class="reaction-chip' + (mine ? ' mine' : '') + '" ' +
+            'data-act="chat-react" data-id="' + escapeHTML(o.id) +
+            '" data-msg="' + escapeHTML(m.id) +
+            '" data-emoji="' + escapeHTML(emoji) + '" ' +
+            'title="' + escapeHTML(reactors.join(', ')) + '">' +
+            escapeHTML(emoji) +
+            '<span class="count">' + reactors.length + '</span>' +
+          '</button>';
+        }).join('') +
+      '</div>';
+
+    const quickReactionsHTML =
+      '<span class="quick-react">' +
+        CHAT_QUICK_REACTIONS.map(emoji =>
+          '<button data-act="chat-react" data-id="' + escapeHTML(o.id) +
+            '" data-msg="' + escapeHTML(m.id) +
+            '" data-emoji="' + escapeHTML(emoji) + '" title="react">' +
+            escapeHTML(emoji) +
+          '</button>'
+        ).join('') +
+      '</span>';
+
+    const ownActions = own ?
+      '<button data-act="chat-edit" data-id="' + escapeHTML(o.id) +
+        '" data-msg="' + escapeHTML(m.id) + '" title="edit">✎</button>' +
+      '<button data-act="chat-delete" data-id="' + escapeHTML(o.id) +
+        '" data-msg="' + escapeHTML(m.id) + '" title="delete">🗑</button>' : '';
+
+    // Attachments are rendered as a raw JSON dump — the "proper" UI
+    // lives in any-ui. Block only renders when present so undecorated
+    // messages stay clean.
+    const attachmentsHTML = (m.attachments && Object.keys(m.attachments).length > 0)
+      ? '<pre class="attachments-dump">' + escapeHTML(JSON.stringify(m.attachments, null, 2)) + '</pre>'
+      : '';
+
+    return '<div class="chat-msg' + (own ? ' own' : '') + (agent ? ' from-agent' : '') + '">' +
+      '<div class="meta">' +
+        '<span class="author">' + escapeHTML(author) + '</span>' +
+        (agent ? '<span class="agent-tag" title="' + escapeHTML('via agent: ' + agent.name + (agent.debugLink ? ' · ' + agent.debugLink : '')) + '">🤖 ' + escapeHTML(agent.name) + (agent.done === false ? ' ⏳' : '') + '</span>' : '') +
+        '<span class="ts" title="' + escapeHTML(ts ? ts.toISOString() : '') + '">' +
+          escapeHTML(tsLabel) +
+        '</span>' +
+        (edited ? '<span class="edited">edited</span>' : '') +
+        '<span class="actions">' + quickReactionsHTML + ownActions + '</span>' +
+      '</div>' +
+      '<div class="text">' + escapeHTML(m.text || '') + '</div>' +
+      attachmentsHTML +
+      reactionsHTML +
+    '</div>';
+  }
+
+  // ---------- render: dispatcher ----------
+  function render() {
+    renderSidebar();
+    renderMain();
+  }
+
+  function renderSidebar() {
+    renderSpaceSelector();
+    renderTree();
+  }
+
+  function renderSpaceSelector() {
+    const selEl = document.getElementById('space-select');
+    if (!selEl) return;
+    const all = Object.values(App.spaces);
+    all.sort((a, b) => {
+      const sa = a.info?.status === 'active' ? 0 : (a.info?.status === 'deleted' ? 2 : 1);
+      const sb = b.info?.status === 'active' ? 0 : (b.info?.status === 'deleted' ? 2 : 1);
+      if (sa !== sb) return sa - sb;
+      return (a.info?.name || '').localeCompare(b.info?.name || '');
+    });
+    const cur = App.route?.spaceId || '';
+    let html = '<option value="">— pick a space —</option>';
+    for (const s of all) {
+      const info = s.info || {};
+      const isSel = info.id === cur ? ' selected' : '';
+      const tag = info.status === 'deleted' ? ' (deleted)' : '';
+      html += '<option value="' + escapeHTML(info.id) + '"' + isSel + '>' +
+        escapeHTML((info.name || '(unnamed)') + tag) +
+      '</option>';
+    }
+    selEl.innerHTML = html;
+  }
+
+  // renderTree renders the active space's object tree into the left
+  // sidebar. Roots (parentId === "") are always rendered; folders are
+  // expanded only when their id is in tree.expanded. Lazy-load happens
+  // on click — see the 'tree-toggle' action in the click handler.
+  function renderTree() {
+    const root = document.getElementById('tree');
+    if (!root) return;
+    const sp = App.activeSpace();
+    if (!sp || !sp.info) {
+      root.innerHTML = '<div class="tree-empty">no space selected.</div>';
+      return;
+    }
+    const rootKids = sp.tree.children[WIKI_ROOT_PARENT];
+    if (rootKids === undefined) {
+      root.innerHTML = '<div class="tree-loading">loading…</div>';
+      return;
+    }
+    if (!sp.wiki) {
+      root.innerHTML = '<div class="tree-empty">no wiki in this space' +
+        (sp.wikiError ? ' (' + escapeHTML(sp.wikiError) + ')' : '') +
+        ' — a member with write access sets it up by creating a page.</div>';
+      return;
+    }
+    const empty = rootKids.length === 0
+      ? '<div class="tree-empty">empty — create a page or folder above.</div>'
+      : renderTreeChildren(sp, WIKI_ROOT_PARENT, 0);
+    // Drop-zone footer: lets the user drop items at the end of root
+    // even when the tree is empty or full.
+    root.innerHTML = empty +
+      '<div class="tree-droproot" data-tree-droproot="1">drop here for root</div>';
+  }
+
+  function renderTreeChildren(sp, parentId, depth) {
+    const kids = sp.tree.children[parentId] || [];
+    return kids.map(child => renderTreeRow(sp, child, depth)).join('');
+  }
+
+  function renderTreeRow(sp, child, depth) {
+    const isFolder = child.isFolder;
+    const expanded = isFolder && sp.tree.expanded.has(child.id);
+    const active = App.route?.objectId === child.id ? ' active' : '';
+    const indent = 'padding-left:' + (8 + depth * 14) + 'px;';
+    const chevron = isFolder
+      ? '<span class="chevron" data-tree-act="toggle" data-id="' + escapeHTML(child.id) + '">' +
+          (expanded ? '▼' : '▶') + '</span>'
+      : '<span class="chevron empty">·</span>';
+    const glyph = isFolder ? '📁' : '📄';
+    const name = child.name || '(unnamed)';
+    const actions = isFolder
+      ? '<div class="row-actions">' +
+          '<button title="new item in this folder" data-tree-act="new-item" data-id="' + escapeHTML(child.id) + '">+</button>' +
+          '<button title="new sub-folder" data-tree-act="new-folder" data-id="' + escapeHTML(child.id) + '">+▸</button>' +
+        '</div>'
+      : '';
+    let html = '<div class="tree-row' + active + '" style="' + indent + '"' +
+      ' draggable="true"' +
+      ' data-tree-act="open"' +
+      ' data-id="' + escapeHTML(child.id) + '"' +
+      ' data-parent="' + escapeHTML(child.parentId || '') + '"' +
+      ' data-pos="' + escapeHTML(child.pos || '') + '"' +
+      ' data-folder="' + (isFolder ? '1' : '0') + '">' +
+      chevron +
+      '<span class="icon-glyph">' + glyph + '</span>' +
+      '<span class="name" title="' + escapeHTML(child.id) + '">' + escapeHTML(name) + '</span>' +
+      actions +
+    '</div>';
+    if (expanded) {
+      const sub = sp.tree.children[child.id];
+      if (sub === undefined) {
+        html += '<div class="tree-loading" style="padding-left:' + (22 + depth * 14) + 'px">loading…</div>';
+      } else if (sub.length === 0) {
+        html += '<div class="tree-empty" data-tree-empty-folder="' + escapeHTML(child.id) + '" style="padding-left:' + (22 + depth * 14) + 'px">empty folder.</div>';
+      } else {
+        html += renderTreeChildren(sp, child.id, depth + 1);
+      }
+    }
+    return html;
+  }
+
+  function renderMain() {
+    unmountEditor();
+    const main = document.getElementById('main');
+    const r = App.route;
+    if (!r.spaceId) {
+      main.innerHTML =
+        '<div class="empty">' +
+          '<p>pick a space on the left, or create one with <code>+</code>.</p>' +
+        '</div>';
+      return;
+    }
+    const sp = App.spaces[r.spaceId];
+    if (!sp) {
+      main.innerHTML = '<div class="empty"><p>unknown space — maybe deleted?</p></div>';
+      return;
+    }
+    if (!sp.info) {
+      main.innerHTML = '<div class="empty"><p>loading…</p></div>';
+      return;
+    }
+    if (r.name === 'object-edit') {
+      main.innerHTML = renderObjectEditPage(sp, r.objectId);
+      mountEditorForObject(sp, r.objectId);
+      mountChatForObject(sp, r.objectId);
+      return;
+    }
+    let body, activeTab;
+    switch (r.name) {
+      case 'space-types':
+        body = renderTypesPage(sp); activeTab = 'types'; break;
+      case 'space-query':
+        body = renderQueryPage(sp); activeTab = 'query'; break;
+      case 'space-members':
+        body = renderMembersPage(sp); activeTab = 'members'; break;
+      case 'space-settings':
+        body = renderSettingsPage(sp); activeTab = 'settings'; break;
+      case 'space-debug':
+        body = renderDebugPage(sp); activeTab = 'debug'; break;
+      case 'space-objects':
+      default:
+        body = renderObjectsPage(sp, r.typeFilter || ''); activeTab = 'objects';
+    }
+    main.innerHTML = renderSpaceShell(sp, activeTab) + body;
+  }
+
+  function renderSpaceShell(sp, activeTab) {
+    const info = sp.info;
+    const isDeleted = info.status === 'deleted';
+    const tab = (key, label) => {
+      const cls = activeTab === key ? 'tab active' : 'tab';
+      return '<a class="' + cls + '" href="' + spaceUrl(info.id, key) + '">' +
+        escapeHTML(label) + '</a>';
+    };
+    return '<div class="space-header">' +
+      '<div>' +
+        '<h2>' + escapeHTML(info.name || '(unnamed)') +
+          '<span class="id">' + escapeHTML(shortId(info.id)) + '</span>' +
+        '</h2>' +
+        '<div class="meta">status: ' + escapeHTML(info.status) +
+          (info.ownRole ? ' · role: ' + escapeHTML(info.ownRole) : '') +
+          (info.spaceType ? ' · type: ' + escapeHTML(info.spaceType) : '') +
+          ' · created ' + escapeHTML(String(info.createdAt || '').slice(0, 19)) +
+        '</div>' +
+      '</div>' +
+      '<div class="row">' +
+        (isDeleted ? '<span class="pill">soft-deleted</span>' :
+          '<button class="danger" data-act="delete-space">delete space</button>') +
+      '</div>' +
+    '</div>' +
+    '<div class="page-tabs">' +
+      tab('objects', 'Objects') +
+      tab('types', 'Types') +
+      tab('query', 'Query') +
+      tab('members', 'Members') +
+      tab('settings', 'Settings') +
+      tab('debug', 'Debug') +
+    '</div>';
+  }
+
+  // ---------- page: objects ----------
+  function renderObjectsPage(sp, typeFilter) {
+    // Registered types (the hidden dataview / page / miniapp / bin)
+    // surface as builtIn=true but should still appear here — the
+    // exclusions are the synthetic types no object attaches
+    // (SYNTHETIC_TYPE_IDS).
+    const filterableTypes = Object.values(sp.types).filter(t => !SYNTHETIC_TYPE_IDS.has(t.id));
+    const allObjects = Object.values(sp.objects);
+    const filteredObjects = typeFilter
+      ? allObjects.filter(o => (o.types || []).includes(typeFilter))
+      : allObjects;
+    filteredObjects.sort((a, b) => {
+      const an = (a.lastRecord && a.lastRecord.any && a.lastRecord.any.name) || a.id;
+      const bn = (b.lastRecord && b.lastRecord.any && b.lastRecord.any.name) || b.id;
+      return String(an).localeCompare(String(bn));
+    });
+    const items = filteredObjects.length === 0
+      ? (allObjects.length === 0
+          ? '<p style="color:var(--muted);font-size:13px;margin:4px 0">no objects yet — create one with <code>+ new object</code>.</p>'
+          : '<p style="color:var(--muted);font-size:13px;margin:4px 0">no objects match the filter.</p>')
+      : filteredObjects.map(o => renderObjectRow(sp, o)).join('');
+    const truncatedNote = sp.objectsTruncated
+      ? '<p style="color:var(--warn);font-size:11px;margin:0 0 8px">truncated at server-side limit (' + OBJECTS_QUERY_LIMIT + ') — narrow with the query tab.</p>'
+      : '';
+    const tabBtn = (id, label, count, active) =>
+      '<a class="obj-tab' + (active ? ' active' : '') + '"' +
+        ' href="' + spaceUrl(sp.info.id, 'objects') + (id ? ('?type=' + encodeURIComponent(id)) : '') + '">' +
+        escapeHTML(label) +
+        ' <span class="obj-tab-count">' + count + '</span>' +
+      '</a>';
+    const tabs =
+      '<div class="obj-tabs">' +
+        tabBtn('', 'all', allObjects.length, !typeFilter) +
+        filterableTypes.map(t => {
+          const n = allObjects.filter(o => (o.types || []).includes(t.id)).length;
+          return tabBtn(t.id, t.name || t.id, n, typeFilter === t.id);
+        }).join('') +
+      '</div>';
+    const userTypes = filterableTypes;
+    const typeChooser = userTypes.length === 0
+      ? '<p style="color:var(--muted);font-size:12px">create a type first to bind objects to it.</p>'
+      : '<div class="field"><label>bind to types</label>' +
+          userTypes.map(t =>
+            '<label style="display:block;font:12px var(--mono);color:var(--text);text-transform:none">' +
+              '<input type="checkbox" data-input="new-obj-type" value="' + escapeHTML(t.id) + '"> ' +
+              escapeHTML(t.name || t.id) + ' <span class="pill">' + escapeHTML(shortId(t.id)) + '</span>' +
+            '</label>'
+          ).join('') +
+        '</div>';
+    const newForm =
+      '<div class="form-toggle collapsed" data-form="new-object">' +
+        typeChooser +
+        '<div class="form-actions">' +
+          '<button data-act="create-object">create</button>' +
+          '<button class="ghost" data-act="new-object-toggle">cancel</button>' +
+        '</div>' +
+      '</div>';
+    return '<section class="card">' +
+      '<header><h3>objects</h3>' +
+        '<div class="row" style="gap:6px">' +
+          '<button class="ghost" data-act="refresh-objects">refresh</button>' +
+          '<button class="ghost" data-act="new-object-toggle">+ new object</button>' +
+        '</div>' +
+      '</header>' +
+      '<div class="body">' +
+        truncatedNote +
+        tabs +
+        newForm +
+        items +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderObjectRow(sp, o) {
+    const anyName = o.lastRecord && o.lastRecord.any && o.lastRecord.any.name;
+    const display = anyName ? anyName : '(unnamed) ' + shortId(o.id);
+    const typeBadges = (o.types || []).map(tid => {
+      const t = sp.types[tid];
+      const label = t ? (t.name || t.id) : shortId(tid);
+      return '<span class="badge">' + escapeHTML(label) + '</span>';
+    }).join(' ');
+    const link = spaceUrl(sp.info.id, 'objects', o.id);
+    return '<a class="obj-row" href="' + link + '">' +
+      '<span class="name">' + escapeHTML(display) + '</span>' +
+      '<span class="row-meta">' + typeBadges +
+        ' <span class="id">' + escapeHTML(shortId(o.id)) + '</span></span>' +
+    '</a>';
+  }
+
+  // ---------- page: types ----------
+  function renderTypesPage(sp) {
+    const types = Object.values(sp.types).slice().sort((a, b) => {
+      if (!!a.builtIn !== !!b.builtIn) return a.builtIn ? -1 : 1;
+      return (a.name || '').localeCompare(b.name || '');
+    });
+    const items = types.length === 0
+      ? '<p style="color:var(--muted);font-size:13px;margin:4px 0">no types yet — create one to define properties.</p>'
+      : types.map(renderTypeItem).join('');
+    return '<section class="card">' +
+      '<header><h3>types</h3>' +
+        '<button class="ghost" data-act="new-type-toggle">+ new type</button>' +
+      '</header>' +
+      '<div class="body">' +
+        '<div class="form-toggle collapsed" data-form="new-type">' +
+          '<div class="form-row">' +
+            '<div class="field"><label>name</label><input type="text" data-input="type-name" value="Movie"></div>' +
+            '<div class="field"><label>description</label><input type="text" data-input="type-description"></div>' +
+          '</div>' +
+          '<div class="form-actions">' +
+            '<button data-act="create-type">create</button>' +
+            '<button class="ghost" data-act="new-type-toggle">cancel</button>' +
+          '</div>' +
+        '</div>' +
+        items +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderTypeItem(t) {
+    const nameCounts = {};
+    for (const p of t.props || []) nameCounts[p.name] = (nameCounts[p.name] || 0) + 1;
+    const nameOrdinals = {};
+    const dupNames = Object.keys(nameCounts).filter(n => nameCounts[n] > 1);
+    const dupBadge = dupNames.length
+      ? ' <span class="pill" style="border-color:var(--warn);color:var(--warn)" title="duplicate property names: ' +
+          escapeHTML(dupNames.join(', ')) + '">name collision</span>'
+      : '';
+    const propsHTML = (t.props || []).length === 0
+      ? '<p style="color:var(--muted);font-size:12px">no properties.</p>'
+      : '<ul class="prop-list">' + t.props.map(p => {
+          let label = escapeHTML(p.name);
+          if (nameCounts[p.name] > 1) {
+            nameOrdinals[p.name] = (nameOrdinals[p.name] || 0) + 1;
+            label += ' <span class="pill">#' + nameOrdinals[p.name] + '</span>';
+          }
+          return '<li>' +
+            '<span class="pname">' + label + '</span>' +
+            '<span class="pkind">' + escapeHTML(p.kind) + '</span>' +
+            (p.xKey ? '<span class="pill">xKey: ' + escapeHTML(p.xKey) + '</span>' : '') +
+            '<span class="pid" title="' + escapeHTML(p.id) + '">' + escapeHTML(p.id) + '</span>' +
+          '</li>';
+        }).join('') + '</ul>';
+    const addPropForm = t.builtIn ? '' :
+      '<div class="form-toggle collapsed" data-form="add-prop:' + escapeHTML(t.id) + '">' +
+        '<div class="form-row">' +
+          '<div class="field"><label>name</label><input type="text" data-input="prop-name:' + escapeHTML(t.id) + '" value="Title"></div>' +
+          '<div class="field"><label>xKey</label><input type="text" data-input="prop-xkey:' + escapeHTML(t.id) + '" value="title"></div>' +
+          '<div class="field"><label>kind</label>' +
+            '<select data-input="prop-kind:' + escapeHTML(t.id) + '">' +
+              ['string','number','boolean','null','array','object'].map(k =>
+                '<option>' + k + '</option>').join('') +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button data-act="add-prop" data-id="' + escapeHTML(t.id) + '">add property</button>' +
+          '<button class="ghost" data-act="add-prop-toggle" data-id="' + escapeHTML(t.id) + '">cancel</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="form-actions" style="margin-top:8px">' +
+        '<button class="ghost" data-act="add-prop-toggle" data-id="' + escapeHTML(t.id) + '">+ add property</button>' +
+      '</div>';
+    const builtBadge = t.builtIn ? ' <span class="pill">built-in</span>' : '';
+    return '<details class="type-card">' +
+      '<summary>' +
+        '<span class="name">' + escapeHTML(t.name || '(no name)') + '</span>' + builtBadge + dupBadge +
+        ' <span class="badge">' + (t.props || []).length + ' props</span>' +
+        '<span class="id" title="' + escapeHTML(t.id) + '">' + escapeHTML(shortId(t.id)) + '</span>' +
+      '</summary>' +
+      '<div class="type-body">' +
+        propsHTML +
+        addPropForm +
+      '</div>' +
+    '</details>';
+  }
+
+  // ---------- page: query ----------
+  function renderQueryPage(sp) {
+    const last = App.lastQuery;
+    const params = App.lastQueryParams || {};
+    const scope = App.queryScope || 'space';
+    const records = (last && last.records) || [];
+    const recordsHTML = !last
+      ? '<p style="color:var(--muted);font-size:12px;margin:8px 0 0">no query run yet.</p>'
+      : records.length === 0
+        ? '<p style="color:var(--muted);font-size:12px;margin:8px 0 0">no records.</p>'
+        : '<div style="margin-top:8px;font:11px var(--mono);color:var(--muted)">' +
+            records.length + ' record(s)' +
+          '</div>' +
+          records.map(r =>
+            '<details class="raw" open><summary>record</summary>' +
+              '<pre>' + escapeHTML(prettyJSON(r)) + '</pre>' +
+            '</details>'
+          ).join('');
+    const limitVal  = escapeHTML(String(params.limit || 10));
+    const filterVal = escapeHTML(params.filter ? JSON.stringify(params.filter, null, 2) : '');
+    const sortVal   = escapeHTML((params.sort || []).join(','));
+    const perObjectFields = scope === 'object'
+      ? '<div class="form-row">' +
+          '<div class="field"><label>objectId</label>' +
+            '<input type="text" id="query-objectid" value="' + escapeHTML(params.objectId || '') + '"></div>' +
+          '<div class="field"><label>dataset</label>' +
+            '<input type="text" id="query-dataset" value="' + escapeHTML(params.dataset || 'properties') + '"></div>' +
+        '</div>'
+      : '';
+    return '<section class="card">' +
+      '<header><h3>query</h3>' +
+        '<div class="row" style="font:11px var(--mono);gap:6px">' +
+          '<button class="' + (scope === 'space' ? '' : 'ghost') + '" data-act="query-scope-space">cross-object</button>' +
+          '<button class="' + (scope === 'object' ? '' : 'ghost') + '" data-act="query-scope-object">per-object</button>' +
+        '</div>' +
+      '</header>' +
+      '<div class="body">' +
+        '<p style="color:var(--muted);font-size:12px;margin:0 0 8px">' +
+          (scope === 'space'
+            ? 'cross-object: <code>POST /v1/spaces/:id/objects/query</code>'
+            : 'per-object: <code>POST /v1/spaces/:id/query</code>') +
+        '</p>' +
+        perObjectFields +
+        '<div class="form-row">' +
+          '<div class="field" style="max-width:140px"><label>limit</label>' +
+            '<input type="number" id="query-limit" value="' + limitVal + '"></div>' +
+          '<div class="field"><label>sort (comma-separated)</label>' +
+            '<input type="text" id="query-sort" value="' + sortVal + '"></div>' +
+        '</div>' +
+        '<div class="field"><label>filter (JSON, optional)</label>' +
+          '<textarea id="query-filter">' + filterVal + '</textarea>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button data-act="run-query">run query</button>' +
+          '<button class="ghost" data-act="query-clear">clear results</button>' +
+        '</div>' +
+        recordsHTML +
+      '</div>' +
+    '</section>';
+  }
+
+  // ---------- page: members ----------
+  // Single page showing: own role + invite share, pending join requests
+  // (with accept/decline), active members (with permission dropdown +
+  // remove), and a stop-sharing big-red-button. The data source is
+  // App.spaces[id].sharing, refreshed on entry by ensurePageData.
+  function renderMembersPage(sp) {
+    const data = sp.sharing;
+    if (!data || data.loading) {
+      return '<section class="card"><header><h3>members</h3>' +
+        '<button class="ghost" data-act="sharing-refresh">refresh</button>' +
+        '</header><div class="body"><p style="color:var(--muted);font-size:13px;margin:4px 0">loading…</p></div></section>';
+    }
+    const ownRole = (sp.info && sp.info.ownRole) || '';
+    const isOwner = ownRole === 'owner';
+    const isAdmin = ownRole === 'admin' || isOwner;
+
+    return renderInvitesCard(sp, data, isAdmin) +
+      renderJoinRequestsCard(sp, data, isAdmin) +
+      renderMembersCard(sp, data, isAdmin) +
+      (isOwner ? renderDangerZoneCard() : '');
+  }
+
+  function renderInvitesCard(sp, data, isAdmin) {
+    const invites = data.invites || [];
+    const inviteRows = invites.length === 0
+      ? '<p style="color:var(--muted);font-size:12px;margin:4px 0">no active invites.</p>'
+      : invites.map(inv =>
+          '<div class="obj-row" style="cursor:default">' +
+            '<span class="name" style="font:12px var(--mono)">' + escapeHTML(inv.recordId) + '</span>' +
+            '<span class="row-meta">' +
+              '<span class="pill">' + escapeHTML(inv.permission || 'none') + '</span>' +
+              (isAdmin
+                ? ' <button class="ghost" data-act="invite-revoke" data-id="' + escapeHTML(inv.recordId) + '">revoke</button>'
+                : '') +
+            '</span>' +
+          '</div>'
+        ).join('');
+    const tokenBox = data.lastInviteToken
+      ? '<div class="form-toggle" style="margin-top:8px">' +
+          '<div class="field"><label>share this token (one-time display)</label>' +
+            '<textarea readonly rows="3">' + escapeHTML(data.lastInviteToken) + '</textarea>' +
+          '</div>' +
+          '<div class="form-actions">' +
+            '<button class="ghost" data-act="invite-copy">copy to clipboard</button>' +
+            '<button class="ghost" data-act="invite-token-clear">close</button>' +
+          '</div>' +
+        '</div>'
+      : '';
+    return '<section class="card">' +
+      '<header><h3>invites</h3>' +
+        '<div class="row" style="gap:6px">' +
+          '<button class="ghost" data-act="sharing-refresh">refresh</button>' +
+          (isAdmin ? '<button data-act="invite-create">+ new invite</button>' : '') +
+          (isAdmin && invites.length > 0 ? '<button class="danger" data-act="invite-revoke-all">revoke all</button>' : '') +
+        '</div>' +
+      '</header>' +
+      '<div class="body">' +
+        inviteRows +
+        tokenBox +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderJoinRequestsCard(sp, data, isAdmin) {
+    const reqs = data.requests || [];
+    if (!isAdmin && reqs.length === 0) return '';
+    const rows = reqs.length === 0
+      ? '<p style="color:var(--muted);font-size:12px;margin:4px 0">no pending requests.</p>'
+      : reqs.map(r => {
+          const display = r.name ? r.name : '(no name)';
+          const permPicker = isAdmin
+            ? '<select data-input="accept-perm:' + escapeHTML(r.recordId) + '">' +
+                SHARE_PERMS.map(p =>
+                  '<option value="' + escapeHTML(p) + '"' +
+                    (p === 'writer' ? ' selected' : '') + '>' + escapeHTML(p) + '</option>'
+                ).join('') +
+              '</select>'
+            : '';
+          const actions = isAdmin
+            ? '<button data-act="acl-accept" data-id="' + escapeHTML(r.recordId) + '">accept</button>' +
+              ' <button class="ghost" data-act="acl-decline" data-id="' + escapeHTML(r.identity) + '">decline</button>'
+            : '';
+          return '<div class="obj-row" style="cursor:default">' +
+            '<div>' +
+              '<div class="name">' + escapeHTML(display) + '</div>' +
+              '<div class="row-meta" style="margin-top:2px">' + escapeHTML(r.identity) + '</div>' +
+            '</div>' +
+            '<span class="row-meta">' + permPicker + ' ' + actions + '</span>' +
+          '</div>';
+        }).join('');
+    return '<section class="card">' +
+      '<header><h3>join requests</h3>' +
+        '<span class="pill">' + reqs.length + '</span>' +
+      '</header>' +
+      '<div class="body">' + rows + '</div>' +
+    '</section>';
+  }
+
+  function renderMembersCard(sp, data, isAdmin) {
+    const members = (data.members || []).slice().sort((a, b) => {
+      // Owners first, then by name/identity.
+      if ((a.permission === 'owner') !== (b.permission === 'owner')) {
+        return a.permission === 'owner' ? -1 : 1;
+      }
+      const an = (a.name || a.identity || '').toLowerCase();
+      const bn = (b.name || b.identity || '').toLowerCase();
+      return an.localeCompare(bn);
+    });
+    const rows = members.length === 0
+      ? '<p style="color:var(--muted);font-size:12px;margin:4px 0">no members.</p>'
+      : members.map(m => {
+          const display = m.name ? m.name : shortId(m.identity);
+          const isMe = m.identity === App.accountId;
+          const isMemberOwner = m.permission === 'owner';
+          // The dropdown is hidden for the owner row (cannot demote)
+          // and for non-active rows. Read-only viewers also see no
+          // dropdown.
+          const canEdit = isAdmin && !isMemberOwner && m.status === 'active';
+          const permPicker = canEdit
+            ? '<select data-input="member-perm:' + escapeHTML(m.identity) + '">' +
+                SHARE_PERMS.map(p =>
+                  '<option value="' + escapeHTML(p) + '"' +
+                    (p === m.permission ? ' selected' : '') + '>' + escapeHTML(p) + '</option>'
+                ).join('') +
+              '</select>'
+            : '<span class="pill">' + escapeHTML(m.permission || 'none') + '</span>';
+          const removeBtn = canEdit
+            ? ' <button class="danger" data-act="acl-remove" data-id="' + escapeHTML(m.identity) + '">remove</button>'
+            : '';
+          const applyBtn = canEdit
+            ? ' <button class="ghost" data-act="acl-grant" data-id="' + escapeHTML(m.identity) + '">apply</button>'
+            : '';
+          return '<div class="obj-row" style="cursor:default">' +
+            '<div>' +
+              '<div class="name">' + escapeHTML(display) +
+                (isMe ? ' <span class="pill">you</span>' : '') +
+                ' <span class="pill">' + escapeHTML(m.status || 'unknown') + '</span>' +
+              '</div>' +
+              '<div class="row-meta" style="margin-top:2px">' + escapeHTML(m.identity) + '</div>' +
+            '</div>' +
+            '<span class="row-meta">' + permPicker + applyBtn + removeBtn + '</span>' +
+          '</div>';
+        }).join('');
+    return '<section class="card">' +
+      '<header><h3>members</h3>' +
+        '<span class="pill">' + members.length + '</span>' +
+      '</header>' +
+      '<div class="body">' + rows + '</div>' +
+    '</section>';
+  }
+
+  // renderSettingsPage shows the live name / description / icon
+  // fields backed by the in-space spaceIndex object. Non-owners /
+  // non-writers see read-only values (the SDK accepts the write but
+  // the peers reject it — easier to gate up-front).
+  function renderSettingsPage(sp) {
+    const info = sp.info || {};
+    const ownRole = info.ownRole || '';
+    const canEdit = ownRole === 'owner' || ownRole === 'admin' || ownRole === 'writer';
+    const idxObj = info.spaceIndexObjectId || '';
+    const idxRow = idxObj
+      ? '<div class="field"><label>spaceIndex object id</label>' +
+          '<input type="text" readonly value="' + escapeHTML(idxObj) + '" style="font:12px var(--mono)"></div>'
+      : '';
+    const fields = canEdit
+      ? '<div class="field"><label>name</label>' +
+          '<input type="text" id="settings-name" value="' + escapeHTML(info.name || '') + '"></div>' +
+        '<div class="field"><label>description</label>' +
+          '<input type="text" id="settings-description" value="' + escapeHTML(info.description || '') + '"></div>' +
+        '<div class="field"><label>icon CID</label>' +
+          '<input type="text" id="settings-icon-cid" value="' + escapeHTML(info.iconCid || '') + '" style="font:12px var(--mono)"></div>' +
+        '<div class="form-actions">' +
+          '<button data-act="space-save-metadata">save</button>' +
+          '<button class="ghost" data-act="space-reset-metadata">reset</button>' +
+        '</div>'
+      : '<div class="field"><label>name</label><input type="text" readonly value="' + escapeHTML(info.name || '') + '"></div>' +
+        '<div class="field"><label>description</label><input type="text" readonly value="' + escapeHTML(info.description || '') + '"></div>' +
+        '<div class="field"><label>icon CID</label><input type="text" readonly value="' + escapeHTML(info.iconCid || '') + '" style="font:12px var(--mono)"></div>' +
+        '<p style="color:var(--muted);font-size:12px;margin:8px 0 0">read-only: your role is <code>' +
+          escapeHTML(ownRole || 'none') + '</code>.</p>';
+    return '<section class="card">' +
+      '<header><h3>metadata</h3>' +
+        '<span class="pill">' + (canEdit ? 'editable' : 'read-only') + '</span>' +
+      '</header>' +
+      '<div class="body">' +
+        '<p style="color:var(--muted);font-size:12px;margin:0 0 8px">' +
+          'name / description / icon are CRDT-replicated to every member via the in-space <code>spaceIndex</code> object. ' +
+          'spaceType is pinned by create and not editable.' +
+        '</p>' +
+        fields +
+        idxRow +
+      '</div>' +
+    '</section>';
+  }
+
+  // ---------- page: debug (sync-status + diagnostic snapshots) ----------
+  // Two surfaces side-by-side: production /sync-status (stable, cheap)
+  // and /debug (diagnostic, not stable). Both are space-level on top;
+  // a single lookup field below covers per-object reads on either.
+  function renderDebugPage(sp) {
+    const obj = sp.sync.lastObjectId || '';
+    return renderSyncStatusSpaceCard(sp) +
+      renderSpaceDebugCard(sp) +
+      renderDebugObjectLookupCard(sp, obj);
+  }
+
+  function syncStatePill(state) {
+    const s = state || 'unknown';
+    const colorMap = {
+      synced:  ['#1f6f43', '#a4e9bf'],
+      syncing: ['#7a5a00', '#ffe39a'],
+      error:   ['#7a1f1f', '#ffb3b3'],
+      offline: ['#444',    '#dcdcdc'],
+      unknown: ['#555',    '#e8e8e8'],
+    };
+    const [bg, fg] = colorMap[s] || colorMap.unknown;
+    return '<span class="pill" style="background:' + fg + ';color:' + bg + ';border-color:' + bg + '">' +
+      escapeHTML(s) + '</span>';
+  }
+
+  function renderSyncStatusSpaceCard(sp) {
+    const live = sp.sync.live;
+    const liveBtn = '<button class="ghost" data-act="debug-toggle-live" id="debug-live-btn">' +
+      (live ? '● live' : '○ live') + '</button>';
+    return '<section class="card" id="debug-sync-card">' +
+      '<header><h3>sync status <span class="pill">production</span></h3>' +
+        '<div class="row" style="gap:6px">' +
+          liveBtn +
+          '<button class="ghost" data-act="debug-reload-sync">reload</button>' +
+        '</div>' +
+      '</header>' +
+      '<div class="body" id="debug-sync-body">' + renderSyncStatusSpaceBody(sp) + '</div>' +
+    '</section>';
+  }
+
+  // renderSyncStatusSpaceBody renders only the inner body — used by
+  // both the initial render and the SSE update path so we can swap
+  // innerHTML without clobbering surrounding inputs.
+  function renderSyncStatusSpaceBody(sp) {
+    const s = sp.sync.space;
+    const lagged = sp.sync.laggedTotal || 0;
+    if (!s) return '<p style="color:var(--muted);font-size:13px;margin:4px 0">not loaded — press reload.</p>';
+    const last = s.lastSyncedAt && !s.lastSyncedAt.startsWith('0001')
+      ? escapeHTML(s.lastSyncedAt) : '<span style="color:var(--muted)">never</span>';
+    return '<div class="row" style="gap:14px;flex-wrap:wrap;align-items:center">' +
+        '<div>state: ' + syncStatePill(s.state) + '</div>' +
+        '<div>objects: <strong>' + s.synced + '</strong>/' + s.total + ' synced</div>' +
+        '<div>peers: <strong>' + s.networkPeers + '</strong></div>' +
+        '<div>last synced: <span style="font:12px var(--mono)">' + last + '</span></div>' +
+      '</div>' +
+      (lagged > 0
+        ? '<p style="color:var(--err);font-size:12px;margin:8px 0 0">' +
+            'live stream dropped ' + lagged + ' event(s) — re-reload for current state.</p>'
+        : '');
+  }
+
+  function renderSpaceDebugCard(sp) {
+    const body = (() => {
+      const d = sp.sync.debug;
+      if (!d) return '<p style="color:var(--muted);font-size:13px;margin:4px 0">not loaded — press reload.</p>';
+      const peers = d.peers || [];
+      if (peers.length === 0) {
+        return '<p style="color:var(--muted);font-size:12px;margin:4px 0">' +
+          'no diff round has completed yet — peers reset on every server restart.</p>';
+      }
+      const rows = peers.map(p => {
+        const err = p.lastErr
+          ? '<span style="color:var(--err)">' + escapeHTML(p.lastErr) + '</span>'
+          : '<span style="color:var(--muted)">ok</span>';
+        return '<tr>' +
+          '<td style="font:12px var(--mono)" title="' + escapeHTML(p.peerId) + '">' + escapeHTML(shortId(p.peerId)) + '</td>' +
+          '<td>' + p.new + '</td>' +
+          '<td>' + p.changed + '</td>' +
+          '<td style="font:12px var(--mono)">' + escapeHTML((p.lastSyncAt || '').slice(0, 19)) + '</td>' +
+          '<td>' + err + '</td>' +
+        '</tr>';
+      }).join('');
+      return '<table class="debug-peers">' +
+        '<thead><tr><th>peer</th><th>new</th><th>changed</th><th>last sync</th><th>err</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table>';
+    })();
+    return '<section class="card">' +
+      '<header><h3>peer counters <span class="pill">debug</span></h3>' +
+        '<div class="row" style="gap:6px">' +
+          '<button class="ghost" data-act="debug-reload-debug">reload</button>' +
+        '</div>' +
+      '</header>' +
+      '<div class="body">' +
+        '<p style="color:var(--muted);font-size:12px;margin:0 0 8px">' +
+          'in-memory headsync counters since boot — resets on server restart. ' +
+          'New/Changed are post-deletionState (what TreeSyncer pulls or pushes).' +
+        '</p>' +
+        body +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderDebugObjectLookupCard(sp, objectId) {
+    const objs = Object.values(sp.objects || {})
+      .map(o => o.id).filter(Boolean).sort();
+    const datalistId = 'debug-objects-' + cssEsc(sp.info.id);
+    const datalist = '<datalist id="' + datalistId + '">' +
+      objs.map(id => '<option value="' + escapeHTML(id) + '"></option>').join('') +
+    '</datalist>';
+
+    const syncBody = (() => {
+      const s = sp.sync.object;
+      if (!s) return '';
+      const last = s.lastSyncAt && !s.lastSyncAt.startsWith('0001')
+        ? escapeHTML(s.lastSyncAt) : '<span style="color:var(--muted)">never</span>';
+      return '<div class="debug-pane">' +
+        '<h4>sync status <span class="pill">production</span></h4>' +
+        '<div class="row" style="gap:14px;flex-wrap:wrap">' +
+          '<div>state: ' + syncStatePill(s.state) + '</div>' +
+          '<div>last: <span style="font:12px var(--mono)">' + last + '</span></div>' +
+        '</div>' +
+        '<div style="font:11px var(--mono);color:var(--muted);margin-top:4px">' +
+          'objectId: ' + escapeHTML(s.objectId) +
+        '</div>' +
+      '</div>';
+    })();
+
+    const debugBody = (() => {
+      const d = sp.sync.debugObject;
+      if (!d) return '';
+      const heads = (d.heads || []).map(h =>
+        '<span class="pill" style="font:11px var(--mono)" title="' + escapeHTML(h) + '">' +
+          escapeHTML(shortId(h)) + '</span>'
+      ).join(' ');
+      const pending = (d.pending || []).map(h =>
+        '<span class="pill" style="font:11px var(--mono);color:var(--err)" title="' + escapeHTML(h) + '">' +
+          escapeHTML(shortId(h)) + '</span>'
+      ).join(' ');
+      const last = d.lastSyncAt && !d.lastSyncAt.startsWith('0001')
+        ? escapeHTML(d.lastSyncAt) : '<span style="color:var(--muted)">never</span>';
+      return '<div class="debug-pane">' +
+        '<h4>debug snapshot <span class="pill">debug</span></h4>' +
+        '<table class="kv">' +
+          '<tr><td>objectId</td><td style="font:11px var(--mono)">' + escapeHTML(d.objectId) + '</td></tr>' +
+          '<tr><td>sync state</td><td>' + syncStatePill(d.syncState) + '</td></tr>' +
+          '<tr><td>last sync</td><td>' + last + '</td></tr>' +
+          '<tr><td>heads (' + d.headsCount + ')</td><td>' + (heads || '<span style="color:var(--muted)">—</span>') + '</td></tr>' +
+          '<tr><td>pending</td><td>' + (pending || '<span style="color:var(--muted)">—</span>') + '</td></tr>' +
+          '<tr><td>branches</td><td>' + d.branchCount + '</td></tr>' +
+          '<tr><td>tree len</td><td>' + d.treeLen + '</td></tr>' +
+          '<tr><td>snapshots</td><td>' + d.snapshots + '</td></tr>' +
+          '<tr><td>latest versionId</td><td style="font:11px var(--mono)">' + escapeHTML(d.latestVersionId || '—') + '</td></tr>' +
+          '<tr><td>maxAddSeq</td><td>' + d.maxAddSeq + '</td></tr>' +
+        '</table>' +
+      '</div>';
+    })();
+
+    const results = (syncBody || debugBody)
+      ? '<div class="debug-results">' + syncBody + debugBody + '</div>'
+      : '';
+
+    return '<section class="card">' +
+      '<header><h3>per-object lookup</h3></header>' +
+      '<div class="body">' +
+        '<p style="color:var(--muted);font-size:12px;margin:0 0 8px">' +
+          'reads <code>/sync-status/objects/:id</code> and <code>/debug/objects/:id</code>. ' +
+          'unknown ids return <code>state: unknown</code>; debug walks the object tree (not for hot polling).' +
+        '</p>' +
+        '<div class="form-toggle" style="margin:0">' +
+          '<div class="field">' +
+            '<label>object id</label>' +
+            '<input type="text" id="debug-object-input" list="' + datalistId + '" ' +
+              'value="' + escapeHTML(objectId) + '" placeholder="paste an object id or pick from the list">' +
+            datalist +
+          '</div>' +
+          '<div class="form-actions">' +
+            '<button data-act="debug-fetch-object">fetch both</button>' +
+            '<button class="ghost" data-act="debug-fetch-object-sync">sync only</button>' +
+            '<button class="ghost" data-act="debug-fetch-object-debug">debug only</button>' +
+          '</div>' +
+        '</div>' +
+        results +
+      '</div>' +
+    '</section>';
+  }
+
+  // renderDebugPanels does a targeted DOM swap on the debug page so
+  // SSE-driven updates don't blow away the user's typing in the
+  // per-object lookup input. Only touches the sync-status body.
+  function renderDebugPanels() {
+    const sp = App.activeSpace();
+    if (!sp) return;
+    const body = document.getElementById('debug-sync-body');
+    if (!body) { render(); return; }
+    body.innerHTML = renderSyncStatusSpaceBody(sp);
+    const liveBtn = document.getElementById('debug-live-btn');
+    if (liveBtn) liveBtn.textContent = sp.sync.live ? '● live' : '○ live';
+  }
+
+  function renderDangerZoneCard() {
+    return '<section class="card" style="border-color:var(--err)">' +
+      '<header><h3 style="color:var(--err)">danger zone</h3></header>' +
+      '<div class="body">' +
+        '<p style="color:var(--muted);font-size:12px;margin:0 0 8px">' +
+          'stop-sharing drops every non-owner member, revokes every invite, and rotates the read key.' +
+        '</p>' +
+        '<button class="danger" data-act="acl-stop-sharing">stop sharing</button>' +
+      '</div>' +
+    '</section>';
+  }
+
+  // ---------- page: object-edit ----------
+  function renderObjectEditPage(sp, oid) {
+    const o = sp.objects[oid];
+    if (!o) {
+      return '<div class="page-head">' +
+        '<a class="back" href="' + spaceUrl(sp.info.id, 'objects') + '">← back to objects</a>' +
+      '</div>' +
+      '<div class="empty"><p>object not found.</p></div>';
+    }
+    const anyName = o.lastRecord && o.lastRecord.any && o.lastRecord.any.name;
+    const display = anyName ? anyName : '(unnamed) ' + shortId(o.id);
+    // Always include the `any` built-in alongside the explicitly-bound
+    // user types so name/description/icon are editable on every object.
+    const boundIds = new Set(o.types || []);
+    if (sp.types['any']) boundIds.add('any');
+    const boundTypes = Array.from(boundIds).map(tid => sp.types[tid]).filter(Boolean);
+    boundTypes.sort((a, b) => (b.id === 'any' ? 1 : 0) - (a.id === 'any' ? 1 : 0));
+    const rec = o.lastRecord || {};
+    const sections = boundTypes.map(t => renderObjectTypeSection(o, t, rec)).filter(Boolean).join('');
+
+    const userTypes = Object.values(sp.types).filter(t => !SYNTHETIC_TYPE_IDS.has(t.id));
+    const unbound = userTypes.filter(t => !boundIds.has(t.id));
+    const bindForm = unbound.length === 0 ? '' :
+      '<details class="bind-types">' +
+        '<summary>+ bind another type</summary>' +
+        '<div class="bind-list">' +
+          unbound.map(t =>
+            '<label class="bind-item">' +
+              '<input type="checkbox" data-input="bind-type" value="' + escapeHTML(t.id) + '"> ' +
+              escapeHTML(t.name || t.id) +
+              ' <span class="pill">' + escapeHTML(shortId(t.id)) + '</span>' +
+            '</label>'
+          ).join('') +
+          '<div class="form-actions"><button data-act="bind-types" data-id="' + escapeHTML(o.id) + '">bind</button></div>' +
+        '</div>' +
+      '</details>';
+
+    const hasMd = holdsEditor(sp, Array.from(boundIds));
+    const hasChat = holdsChat(sp, Array.from(boundIds));
+
+    let mdSection = '';
+    if (hasMd) {
+      if (o.markdownContent === undefined) {
+        mdSection =
+          '<section class="card md-card"><header><h3>markdown</h3></header><div class="body" style="padding:12px">' +
+            '<p style="color:var(--muted);font-size:12px;margin:0">loading…</p>' +
+          '</div></section>';
+      } else {
+        mdSection =
+          '<section class="card md-card">' +
+            '<header><h3>markdown</h3>' +
+              '<div class="row" style="gap:6px">' +
+                '<button class="ghost" data-act="reload-markdown" data-id="' + escapeHTML(o.id) + '">reload</button>' +
+                '<button data-act="save-markdown" data-id="' + escapeHTML(o.id) + '">save</button>' +
+              '</div>' +
+            '</header>' +
+            '<div class="body">' +
+              '<textarea id="md-editor">' + escapeHTML(o.markdownContent) + '</textarea>' +
+            '</div>' +
+          '</section>';
+      }
+    }
+
+    const chatSection = hasChat ? renderChatSection(o) : '';
+
+    let bottomPane = '';
+    if (hasMd && hasChat) {
+      bottomPane = '<div class="obj-bottom-pane md-and-chat">' + mdSection + chatSection + '</div>';
+    } else if (hasMd) {
+      bottomPane = '<div class="obj-bottom-pane md-only">' + mdSection + '</div>';
+    } else if (hasChat) {
+      bottomPane = '<div class="obj-bottom-pane chat-only">' + chatSection + '</div>';
+    }
+
+    const typeBadges = (o.types || []).map(tid => {
+      const t = sp.types[tid];
+      return '<span class="badge">' + escapeHTML(t ? (t.name || tid) : shortId(tid)) + '</span>';
+    }).join(' ');
+
+    return '<div class="page-head">' +
+      '<a class="back" href="' + spaceUrl(sp.info.id, 'objects') + '">← back to objects</a>' +
+      '<h1 class="page-title">' + escapeHTML(display) + '</h1>' +
+      '<div class="page-sub">' +
+        '<span class="id">' + escapeHTML(o.id) + '</span> ' + typeBadges +
+      '</div>' +
+      '<div class="row" style="margin-top:10px">' +
+        '<button class="ghost" data-act="reload-object" data-id="' + escapeHTML(o.id) + '">reload</button>' +
+        '<span class="spacer"></span>' +
+        '<button data-act="save-object" data-id="' + escapeHTML(o.id) + '">save changes</button>' +
+        '<button class="danger" data-act="delete-object" data-id="' + escapeHTML(o.id) + '">delete</button>' +
+      '</div>' +
+    '</div>' +
+    '<section class="card">' +
+      '<header><h3>properties</h3></header>' +
+      '<div class="body">' +
+        (sections || '<p style="color:var(--muted);font-size:12px">no editable properties — bound types have no property definitions.</p>') +
+        bindForm +
+      '</div>' +
+    '</section>' +
+    bottomPane +
+    '<details class="raw"><summary>raw record (anyenc)</summary>' +
+      '<pre>' + escapeHTML(prettyJSON(o.lastRecord)) + '</pre>' +
+    '</details>';
+  }
+
+  function renderObjectTypeSection(o, t, rec) {
+    const wsp = App.activeSpace();
+    if (wsp && wsp.wiki && t.id === wsp.wiki.typeId) return ''; // the tree manages the wiki columns
+    const tnode = rec[t.id] || {};
+    const seen = new Set();
+    const props = (t.props || []).filter(p => {
+      if (!p || !p.id || seen.has(p.id)) return false;
+      seen.add(p.id);
+      return true;
+    });
+    const builtBadge = t.id === 'any' ? ' <span class="pill">built-in</span>' : '';
+    if (props.length === 0) {
+      return '<div class="type-section"><h4>' + escapeHTML(t.name || t.id) + builtBadge + '</h4>' +
+        '<p style="color:var(--muted);font-size:12px;margin:0">no property definitions.</p>' +
+      '</div>';
+    }
+    const nameCounts = {};
+    for (const p of props) nameCounts[p.name] = (nameCounts[p.name] || 0) + 1;
+    const nameOrdinals = {};
+    const rows = props.map(p => {
+      const readOnly = t.id === 'any' && ANY_AUTO_PROP_IDS.has(p.id);
+      // any-scope auto props (id, author, spaceId, createdAt) live at
+      // the record root, alongside id — not under rec.any.
+      const cur = readOnly ? rec[p.id] : tnode[p.id];
+      let suffix = '';
+      if (nameCounts[p.name] > 1) {
+        nameOrdinals[p.name] = (nameOrdinals[p.name] || 0) + 1;
+        suffix = ' #' + nameOrdinals[p.name];
+      }
+      return renderEditRow(o.id, t, p, cur, readOnly, suffix);
+    }).join('');
+    return '<div class="type-section"><h4>' + escapeHTML(t.name || t.id) + builtBadge + '</h4>' +
+      rows +
+    '</div>';
+  }
+
+  function renderEditRow(objectId, t, p, cur, readOnly, suffix) {
+    const inputId = 'edit:' + objectId + ':' + t.id + ':' + p.id;
+    const dataAttr = readOnly ? '' : ' data-edit="' + escapeHTML(inputId) + '"';
+    suffix = suffix || '';
+    const ro = readOnly ? ' disabled' : '';
+    let control;
+    if (readOnly) {
+      const display = cur === undefined ? '(unset)' : stringify(cur, p.kind);
+      control = '<div style="font:12px var(--mono);color:var(--muted);padding:6px 0">' +
+        escapeHTML(display) + '</div>';
+    } else if (p.kind === 'boolean') {
+      control =
+        '<select' + dataAttr + ro + '>' +
+          '<option value=""' + (cur === undefined ? ' selected' : '') + '>(unset)</option>' +
+          '<option value="true"' + (cur === true ? ' selected' : '') + '>true</option>' +
+          '<option value="false"' + (cur === false ? ' selected' : '') + '>false</option>' +
+        '</select>';
+    } else if (p.kind === 'number') {
+      control = '<input type="number"' + dataAttr + ro + ' value="' + escapeHTML(stringify(cur, p.kind)) + '">';
+    } else if (p.kind === 'array' || p.kind === 'object') {
+      control = '<textarea' + dataAttr + ro + ' placeholder="JSON ' + p.kind + '">' + escapeHTML(stringify(cur, p.kind)) + '</textarea>';
+    } else {
+      control = '<input type="text"' + dataAttr + ro + ' value="' + escapeHTML(stringify(cur, p.kind)) + '">';
+    }
+    const tag = readOnly
+      ? '<span class="pill" title="auto-managed by SDK">auto</span>'
+      : (cur === undefined ? '<span class="pill">unset</span>' : '');
+    return '<div class="obj-edit-row">' +
+      '<div class="pname" title="' + escapeHTML(p.id) + '">' + escapeHTML(p.name) + escapeHTML(suffix) +
+        '<span class="pkind">' + escapeHTML(p.kind) + '</span>' +
+        '<span class="pid" title="' + escapeHTML(p.id) + '">' + escapeHTML(p.id) + '</span>' +
+      '</div>' +
+      '<div>' + control + '</div>' +
+      '<div style="font:11px var(--mono);color:var(--muted);text-align:right">' + tag + '</div>' +
+    '</div>';
+  }
+
+  // ---------- tree drag-and-drop ----------
+  // Drag state lives on App.drag. Set on dragstart from a tree row;
+  // cleared on dragend or after a successful drop.
+  App.drag = null;
+
+  function dragRowSelector(t) { return t.closest && t.closest('.tree-row[data-id]'); }
+  function dragRootSelector(t) { return t.closest && t.closest('[data-tree-droproot]'); }
+  function dragEmptyFolderSelector(t) { return t.closest && t.closest('[data-tree-empty-folder]'); }
+
+  // dropZoneOf classifies a dragover event relative to a tree-row:
+  // top quarter → 'before', middle half → 'into' (folders only,
+  // otherwise 'after'), bottom quarter → 'after'. Returns null on
+  // unrecognized targets.
+  function dropZoneOf(row, event) {
+    const rect = row.getBoundingClientRect();
+    const y = event.clientY - rect.top;
+    const isFolder = row.dataset.folder === '1';
+    if (y < rect.height * 0.25) return 'before';
+    if (y > rect.height * 0.75) return 'after';
+    return isFolder ? 'into' : 'after';
+  }
+
+  // clearDropMarkers removes any drop-target highlight classes. Called
+  // before painting the new target on dragover and on dragend/drop.
+  function clearDropMarkers() {
+    document.querySelectorAll('.tree-row.drop-into, .tree-row.drop-before, .tree-row.drop-after, .tree-droproot.drop-active, .tree-empty.drop-active')
+      .forEach(el => {
+        el.classList.remove('drop-into', 'drop-before', 'drop-after', 'drop-active');
+      });
+  }
+
+  // isDescendant returns true if `targetId` is a descendant (or self)
+  // of `ancestorId` in the cached tree. Used to forbid drops that
+  // would create a cycle (folder into itself or its subtree).
+  function isDescendant(sp, ancestorId, targetId) {
+    if (!ancestorId) return false; // root has no ancestor cycle
+    if (ancestorId === targetId) return true;
+    const visit = [ancestorId];
+    while (visit.length) {
+      const cur = visit.pop();
+      const kids = sp.tree.children[cur] || [];
+      for (const k of kids) {
+        if (k.id === targetId) return true;
+        if (k.isFolder) visit.push(k.id);
+      }
+    }
+    return false;
+  }
+
+  // resolveDrop computes (newParentId, newPos) from a drop event.
+  // Returns null when the drop is invalid (cycle, no-op move).
+  function resolveDrop(sp, draggedId, target, zone) {
+    let parentId, prevPos = '', nextPos = '';
+    if (target.kind === 'root') {
+      parentId = WIKI_ROOT_PARENT;
+      const kids = sp.tree.children[WIKI_ROOT_PARENT] || [];
+      // Drop at end of root.
+      const last = kids[kids.length - 1];
+      prevPos = last ? last.pos : '';
+    } else if (zone === 'into') {
+      parentId = target.id;
+      const kids = sp.tree.children[parentId] || [];
+      const last = kids[kids.length - 1];
+      prevPos = last ? last.pos : '';
+    } else {
+      // before/after: same parent as the target row, position relative
+      // to it. Reads parent siblings from cache so prev/next bound
+      // computations work even when the target is mid-list.
+      parentId = target.parentId;
+      const kids = sp.tree.children[parentId] || [];
+      const idx = kids.findIndex(k => k.id === target.id);
+      if (idx < 0) return null;
+      if (zone === 'before') {
+        prevPos = idx > 0 ? kids[idx - 1].pos : '';
+        nextPos = kids[idx].pos;
+      } else { // after
+        prevPos = kids[idx].pos;
+        nextPos = idx + 1 < kids.length ? kids[idx + 1].pos : '';
+      }
+    }
+    if (isDescendant(sp, draggedId, parentId)) return null;
+    // No-op detection: dragging a row into the slot it already occupies.
+    const dragged = findChild(sp, draggedId);
+    if (dragged && dragged.parentId === parentId &&
+        dragged.pos > prevPos && (!nextPos || dragged.pos < nextPos)) {
+      // The dragged row already sits in this gap — would just rewrite
+      // the same slot. Skip the network round-trip.
+      return null;
+    }
+    let pos;
+    try { pos = navPosBetween(prevPos, nextPos); }
+    catch (e) {
+      console.error('lexid alloc failed', e, { prevPos, nextPos });
+      toast('err', 'cannot place here', e.message || String(e));
+      return null;
+    }
+    return { parentId, pos };
+  }
+
+  // findChild walks the cached children sets to locate a row by id.
+  // Used by resolveDrop's no-op detection.
+  function findChild(sp, id) {
+    for (const k of Object.keys(sp.tree.children)) {
+      const list = sp.tree.children[k] || [];
+      for (const c of list) {
+        if (c.id === id) return c;
+      }
+    }
+    return null;
+  }
+
+  document.addEventListener('dragstart', (e) => {
+    const row = dragRowSelector(e.target);
+    if (!row) return;
+    App.drag = {
+      id: row.dataset.id,
+      parentId: row.dataset.parent || '',
+      pos: row.dataset.pos || '',
+    };
+    row.classList.add('dragging');
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = 'move';
+      // Some browsers ignore drops without setData.
+      e.dataTransfer.setData('text/plain', row.dataset.id);
+    }
+  });
+
+  document.addEventListener('dragend', () => {
+    document.querySelectorAll('.tree-row.dragging').forEach(el => el.classList.remove('dragging'));
+    clearDropMarkers();
+    App.drag = null;
+  });
+
+  document.addEventListener('dragover', (e) => {
+    if (!App.drag) return;
+    const row = dragRowSelector(e.target);
+    const rootZone = dragRootSelector(e.target);
+    const emptyZone = dragEmptyFolderSelector(e.target);
+    if (!row && !rootZone && !emptyZone) return;
+    e.preventDefault(); // allow drop
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+    clearDropMarkers();
+    if (row) {
+      // Don't show drop hints on the dragged row itself.
+      if (row.dataset.id === App.drag.id) return;
+      const zone = dropZoneOf(row, e);
+      row.classList.add('drop-' + zone);
+    } else if (emptyZone) {
+      emptyZone.classList.add('drop-active');
+    } else {
+      rootZone.classList.add('drop-active');
+    }
+  });
+
+  document.addEventListener('drop', async (e) => {
+    if (!App.drag) return;
+    const row = dragRowSelector(e.target);
+    const rootZone = dragRootSelector(e.target);
+    const emptyZone = dragEmptyFolderSelector(e.target);
+    if (!row && !rootZone && !emptyZone) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const draggedId = App.drag.id;
+    clearDropMarkers();
+    document.querySelectorAll('.tree-row.dragging').forEach(el => el.classList.remove('dragging'));
+    App.drag = null;
+
+    const sp = App.activeSpace();
+    if (!sp) return;
+
+    let target, zone;
+    if (row && row.dataset.id !== draggedId) {
+      target = {
+        kind: 'row',
+        id: row.dataset.id,
+        parentId: row.dataset.parent || '',
+        pos: row.dataset.pos || '',
+      };
+      zone = dropZoneOf(row, e);
+    } else if (emptyZone) {
+      target = { kind: 'row', id: emptyZone.dataset.treeEmptyFolder, parentId: '', pos: '' };
+      zone = 'into';
+    } else if (rootZone) {
+      target = { kind: 'root' };
+      zone = 'into';
+    } else {
+      return;
+    }
+    const result = resolveDrop(sp, draggedId, target, zone);
+    if (!result) return;
+    try {
+      // One setBase on the wiki type flips both columns atomically.
+      const wiki = sp.wiki;
+      if (!wiki) return;
+      const patch = {};
+      patch[wiki.parentId] = result.parentId;
+      patch[wiki.pos] = result.pos;
+      const r = await setBase(App.route.spaceId, draggedId, wiki.typeId, patch);
+      if (!r) return;
+      await refreshTree(App.route.spaceId);
+      App.persist();
+    } catch (err) {
+      console.error(err);
+      toast('err', 'drop failed', err.message || String(err));
+    }
+  });
+
+  // ---------- net log render ----------
+  function renderNetLog() {
+    const list = document.getElementById('netlog-list');
+    if (!list) return;
+    if (NetLog.entries.length === 0) {
+      list.innerHTML = '<div style="padding:14px;color:var(--muted);font-size:12px">no requests yet.</div>';
+      return;
+    }
+    list.innerHTML = NetLog.entries.map((e, i) => {
+      const sCls = e.ok ? 'ok' : 'err';
+      const sTxt = e.status === 0 ? 'ERR' : String(e.status);
+      const reqHTML = e.reqBody
+        ? '<div class="label">request body</div><pre>' + escapeHTML(pretty(e.reqBody)) + '</pre>'
+        : '';
+      const respHTML = '<div class="label">response body</div><pre>' +
+        escapeHTML(e.respBody ? pretty(e.respBody) : (e.statusText || '(empty)')) + '</pre>';
+      return '<div class="netlog-entry" data-net-i="' + i + '">' +
+        '<div class="head">' +
+          '<span class="ts">' + fmtTime(e.ts) + '</span>' +
+          '<span class="method ' + escapeHTML(e.method) + '">' + escapeHTML(e.method) + '</span>' +
+          '<span class="path" title="' + escapeHTML(e.path) + '">' + escapeHTML(e.path) + '</span>' +
+          '<span class="status ' + sCls + '">' + sTxt + '</span>' +
+          '<span class="ts">' + e.durationMs + 'ms</span>' +
+        '</div>' +
+        '<div class="body">' + reqHTML + respHTML + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  // ---------- click handlers ----------
+  // chat-submit fires when the textarea sees a bare Enter — re-route
+  // it through the same click pipeline that handles the send button
+  // so the action logic stays in one place.
+  document.addEventListener('chat-submit', (e) => {
+    const ta = e.target;
+    if (!ta || !ta.dataset || ta.dataset.input !== 'chat-text') return;
+    const id = ta.dataset.id;
+    const btn = document.querySelector('[data-act="chat-send"][data-id="' + cssEsc(id) + '"]');
+    if (btn) btn.click();
+  });
+
+  document.addEventListener('click', async (e) => {
+    const t = e.target;
+    const ne = t.closest && t.closest('.netlog-entry');
+    if (ne) { ne.classList.toggle('open'); return; }
+
+    // tree row click: chevron toggles expand; everything else opens
+    // the object editor (for items) or toggles the folder (for
+    // folders, when the row body — not the chevron — is clicked).
+    const treeChev = t.closest && t.closest('[data-tree-act]');
+    if (treeChev) {
+      const act = treeChev.dataset.treeAct;
+      const id = treeChev.dataset.id;
+      const sp = App.activeSpace();
+      if (!sp) return;
+      e.stopPropagation();
+      try {
+        if (act === 'toggle') {
+          await toggleFolder(App.route.spaceId, id);
+          renderTree();
+        } else if (act === 'open') {
+          // Body click — open the editor. Folders can be renamed
+          // there. Use the chevron to expand.
+          navigate(spaceUrl(App.route.spaceId, 'objects', id));
+        } else if (act === 'new-item') {
+          await createTreeChild(App.route.spaceId, id, false);
+        } else if (act === 'new-folder') {
+          await createTreeChild(App.route.spaceId, id, true);
+        }
+      } catch (err) {
+        console.error(err);
+        toast('err', 'tree action failed', err.message || String(err));
+      }
+      return;
+    }
+
+    if (!t.dataset || !t.dataset.act) return;
+    const act = t.dataset.act;
+    const id = t.dataset.id;
+    const spaceId = App.route.spaceId;
+
+    try {
+      switch (act) {
+        case 'tree-new-item':
+          if (!spaceId) { toast('err', 'pick a space first'); break; }
+          await createTreeChild(spaceId, WIKI_ROOT_PARENT, false);
+          break;
+        case 'tree-new-folder':
+          if (!spaceId) { toast('err', 'pick a space first'); break; }
+          await createTreeChild(spaceId, WIKI_ROOT_PARENT, true);
+          break;
+        case 'tree-refresh':
+          if (!spaceId) break;
+          await refreshTree(spaceId);
+          break;
+        case 'new-type-toggle':
+          toggle('[data-form="new-type"]'); break;
+        case 'new-object-toggle':
+          toggle('[data-form="new-object"]'); break;
+        case 'add-prop-toggle':
+          toggle('[data-form="add-prop:' + cssEsc(id) + '"]'); break;
+        case 'reload-object':
+          await loadObject(spaceId, id); render(); break;
+        case 'create-type': {
+          const name = val('[data-input="type-name"]');
+          const description = val('[data-input="type-description"]');
+          if (!name) { toast('err', 'name required'); return; }
+          await createType(spaceId, { name, description });
+          App.persist();
+          render();
+          break;
+        }
+        case 'add-prop': {
+          const name = val('[data-input="prop-name:' + cssEsc(id) + '"]');
+          const xKey = val('[data-input="prop-xkey:' + cssEsc(id) + '"]');
+          const kind = val('[data-input="prop-kind:' + cssEsc(id) + '"]');
+          if (!name) { toast('err', 'name required'); return; }
+          await addProperty(spaceId, id, { name, xKey, kind });
+          await refreshTypes(spaceId);
+          App.persist();
+          render();
+          toggle('[data-form="add-prop:' + cssEsc(id) + '"]');
+          break;
+        }
+        case 'create-object': {
+          const checks = document.querySelectorAll('[data-input="new-obj-type"]:checked');
+          const types = Array.from(checks).map(c => c.value);
+          if (types.length === 0) { toast('err', 'pick at least one type'); return; }
+          const o = await createObject(spaceId, { types });
+          if (o) {
+            App.persist();
+            // An object created here carries no wiki type, so it is
+            // not in the tree; the objects list is where it shows.
+            // Navigate straight into the new object's editor — the
+            // most common next step is to fill in name/properties.
+            navigate(spaceUrl(spaceId, 'objects', o.id));
+          }
+          break;
+        }
+        case 'save-object':
+          await saveObjectChanges(spaceId, id);
+          break;
+        case 'delete-object': {
+          if (!confirm('delete object ' + id + '?')) return;
+          if (await deleteObject(spaceId, id)) {
+            App.persist();
+            navigate(spaceUrl(spaceId, 'objects'));
+            const sp = App.activeSpace();
+            if (sp) sp.tree.expanded.delete(id);
+            // Full refresh — the row is now tombstoned server-side,
+            // so re-querying drops it from every folder it appeared in.
+            await refreshTree(spaceId);
+            refreshObjects(spaceId).then(() => { App.persist(); render(); }).catch(() => {});
+          }
+          break;
+        }
+        case 'refresh-objects':
+          await refreshObjects(spaceId); App.persist(); render(); break;
+        case 'bind-types': {
+          const checks = document.querySelectorAll('[data-input="bind-type"]:checked');
+          const tids = Array.from(checks).map(c => c.value);
+          if (tids.length === 0) { toast('err', 'pick at least one type'); return; }
+          const ok = await bindTypes(spaceId, id, tids);
+          if (!ok) break;
+          await refreshTypes(spaceId);
+          if (holdsEditor(App.spaces[spaceId], tids)) {
+            const sp = App.spaces[spaceId];
+            const o2 = sp && sp.objects[id];
+            if (o2 && o2.markdownContent === undefined) {
+              await loadMarkdown(spaceId, id);
+            }
+          }
+          if (holdsChat(App.spaces[spaceId], tids)) {
+            const sp = App.spaces[spaceId];
+            const o2 = sp && sp.objects[id];
+            if (o2 && o2.chatMessages === undefined) {
+              await loadChatMessages(spaceId, id);
+            }
+          }
+          // bindTypes may attach or detach the wiki type: refresh so
+          // the tree gains or loses the row.
+          refreshTree(spaceId).catch(() => {});
+          App.persist();
+          render();
+          break;
+        }
+        case 'save-markdown': {
+          // Read from EasyMDE and PUT. No render — destroying the
+          // editor on save would lose cursor/scroll state.
+          const content = editorValue();
+          await saveMarkdown(spaceId, id, content);
+          App.persist();
+          break;
+        }
+        case 'reload-markdown': {
+          const sp = App.spaces[spaceId];
+          const o3 = sp && sp.objects[id];
+          if (o3) o3.markdownContent = undefined;
+          await loadMarkdown(spaceId, id);
+          if (o3 && typeof o3.markdownContent === 'string') {
+            editorSetValue(o3.markdownContent);
+            toast('ok', 'reloaded');
+          }
+          break;
+        }
+        case 'chat-reload': {
+          await refreshChatMessages(spaceId, id);
+          toast('ok', 'reloaded');
+          break;
+        }
+        case 'chat-send': {
+          const ta = document.getElementById('chat-input-' + cssEsc(id));
+          const text = (ta?.value || '').trim();
+          if (!text) return;
+          const agentEl = document.getElementById('chat-agent-' + cssEsc(id));
+          const agentName = (agentEl?.value || '').trim();
+          const sp = App.spaces[spaceId];
+          const o4 = sp && sp.objects[id];
+          if (ta) ta.value = '';
+          if (o4) {
+            o4.chatComposing = '';
+            o4.chatAgentName = agentName;
+          }
+          if (ta) autosizeTextarea(ta);
+          const sent = await sendChatMessage(spaceId, id, text, '', agentName);
+          if (!sent) {
+            // Restore the draft so the user doesn't lose what they
+            // typed when the server rejected the write.
+            if (ta) { ta.value = text; autosizeTextarea(ta); }
+            if (o4) o4.chatComposing = text;
+            return;
+          }
+          await refreshChatMessages(spaceId, id);
+          break;
+        }
+        case 'chat-edit': {
+          const msgId = t.dataset.msg;
+          const sp = App.spaces[spaceId];
+          const o5 = sp && sp.objects[id];
+          const cur = (o5?.chatMessages || []).find(m => m.id === msgId);
+          if (!cur) return;
+          const next = prompt('edit message', cur.text || '');
+          if (next === null) return;
+          const trimmed = next.trim();
+          if (!trimmed) { toast('err', 'empty edit ignored'); return; }
+          if (trimmed === cur.text) return;
+          const ok = await editChatMessage(spaceId, id, msgId, trimmed);
+          if (ok) await refreshChatMessages(spaceId, id);
+          break;
+        }
+        case 'chat-delete': {
+          const msgId = t.dataset.msg;
+          if (!confirm('delete this message?')) return;
+          if (await deleteChatMessage(spaceId, id, msgId)) {
+            await refreshChatMessages(spaceId, id);
+          }
+          break;
+        }
+        case 'chat-react': {
+          const msgId = t.dataset.msg;
+          const emoji = t.dataset.emoji;
+          if (!emoji) return;
+          if (await toggleChatReaction(spaceId, id, msgId, emoji)) {
+            await refreshChatMessages(spaceId, id);
+          }
+          break;
+        }
+        case 'sharing-refresh':
+          await refreshMembers(spaceId);
+          break;
+        case 'invite-create': {
+          const out = await createInvite(spaceId);
+          if (out) {
+            const sp = App.spaces[spaceId];
+            sp.sharing = sp.sharing || {};
+            sp.sharing.lastInviteToken = out.inviteToken;
+            await refreshMembers(spaceId);
+          }
+          break;
+        }
+        case 'invite-token-clear': {
+          const sp = App.spaces[spaceId];
+          if (sp && sp.sharing) sp.sharing.lastInviteToken = null;
+          render();
+          break;
+        }
+        case 'invite-copy': {
+          const sp = App.spaces[spaceId];
+          const tok = sp && sp.sharing && sp.sharing.lastInviteToken;
+          if (!tok) { toast('err', 'no token to copy'); break; }
+          try {
+            await navigator.clipboard.writeText(tok);
+            toast('ok', 'copied');
+          } catch (e) {
+            toast('err', 'copy failed', e.message || String(e));
+          }
+          break;
+        }
+        case 'invite-revoke': {
+          if (!confirm('revoke this invite?')) break;
+          if (await revokeInvite(spaceId, id)) await refreshMembers(spaceId);
+          break;
+        }
+        case 'invite-revoke-all': {
+          if (!confirm('revoke every invite?')) break;
+          if (await revokeAllInvites(spaceId)) await refreshMembers(spaceId);
+          break;
+        }
+        case 'acl-accept': {
+          const perm = val('[data-input="accept-perm:' + cssEsc(id) + '"]') || 'writer';
+          if (await aclAccept(spaceId, id, perm)) await refreshMembers(spaceId);
+          break;
+        }
+        case 'acl-decline': {
+          if (await aclDecline(spaceId, id)) await refreshMembers(spaceId);
+          break;
+        }
+        case 'acl-grant': {
+          const perm = val('[data-input="member-perm:' + cssEsc(id) + '"]');
+          if (!perm) { toast('err', 'pick a permission first'); break; }
+          if (await aclChangePermission(spaceId, id, perm)) await refreshMembers(spaceId);
+          break;
+        }
+        case 'acl-remove': {
+          if (!confirm('remove ' + id + '? This rotates the read key.')) break;
+          if (await aclRemove(spaceId, id)) await refreshMembers(spaceId);
+          break;
+        }
+        case 'acl-stop-sharing': {
+          if (!confirm('stop sharing? this drops every non-owner and rotates the read key.')) break;
+          if (await aclStopSharing(spaceId)) await refreshMembers(spaceId);
+          break;
+        }
+        case 'delete-space': {
+          if (!confirm('delete space ' + (App.activeSpace().info.name || '') + '? (soft delete)')) return;
+          if (await deleteSpace(spaceId)) { App.persist(); render(); }
+          break;
+        }
+        case 'space-save-metadata': {
+          const sp = App.activeSpace();
+          if (!sp) return;
+          const info = sp.info || {};
+          // Diff against the cached info so we only PATCH fields the
+          // user actually changed — matches the wire's pointer-to-
+          // string contract (absent = leave-as-is).
+          const body = {};
+          const newName = val('#settings-name');
+          const newDesc = val('#settings-description');
+          const newIcon = val('#settings-icon-cid');
+          if (newName !== (info.name || '')) body.name = newName;
+          if (newDesc !== (info.description || '')) body.description = newDesc;
+          if (newIcon !== (info.iconCid || '')) body.iconCid = newIcon;
+          if (Object.keys(body).length === 0) {
+            toast('ok', 'nothing changed');
+            break;
+          }
+          if (await updateSpaceMetadata(spaceId, body)) { App.persist(); render(); }
+          break;
+        }
+        case 'space-reset-metadata': {
+          render();
+          break;
+        }
+        case 'debug-reload-sync': {
+          if (!spaceId) break;
+          await refreshSyncStatusSpace(spaceId);
+          renderDebugPanels();
+          break;
+        }
+        case 'debug-reload-debug': {
+          if (!spaceId) break;
+          await refreshDebugSpace(spaceId);
+          render();
+          break;
+        }
+        case 'debug-toggle-live': {
+          if (!spaceId) break;
+          const sp = App.spaces[spaceId];
+          if (!sp) break;
+          if (sp.sync.live) unmountSyncStatusLive();
+          else mountSyncStatusLive(spaceId);
+          renderDebugPanels();
+          break;
+        }
+        case 'debug-fetch-object':
+        case 'debug-fetch-object-sync':
+        case 'debug-fetch-object-debug': {
+          if (!spaceId) break;
+          const sp = App.spaces[spaceId];
+          if (!sp) break;
+          const oid = val('#debug-object-input').trim();
+          if (!oid) { toast('err', 'object id required'); break; }
+          sp.sync.lastObjectId = oid;
+          // Reset prior results so we don't show stale neighbour data.
+          if (act === 'debug-fetch-object' || act === 'debug-fetch-object-sync') sp.sync.object = null;
+          if (act === 'debug-fetch-object' || act === 'debug-fetch-object-debug') sp.sync.debugObject = null;
+          const tasks = [];
+          if (act !== 'debug-fetch-object-debug') tasks.push(refreshSyncStatusObject(spaceId, oid));
+          if (act !== 'debug-fetch-object-sync')  tasks.push(refreshDebugObject(spaceId, oid));
+          await Promise.all(tasks);
+          render();
+          break;
+        }
+        case 'query-scope-space': App.queryScope = 'space'; render(); break;
+        case 'query-scope-object': App.queryScope = 'object'; render(); break;
+        case 'query-clear':
+          App.lastQuery = null; App.lastQueryParams = null; App.lastQueryScope = null;
+          render(); break;
+        case 'run-query': {
+          const scope = App.queryScope || 'space';
+          const limit = parseInt(val('#query-limit') || '10', 10) || 0;
+          const filterRaw = val('#query-filter');
+          const sortRaw = val('#query-sort');
+          const body = {};
+          if (limit > 0) body.limit = limit;
+          if (filterRaw) {
+            try { body.filter = JSON.parse(filterRaw); }
+            catch (e) { toast('err', 'filter is not JSON', e.message); return; }
+          }
+          if (sortRaw) {
+            body.sort = sortRaw.split(',').map(s => s.trim()).filter(Boolean);
+          }
+          let r;
+          if (scope === 'object') {
+            body.objectId = val('#query-objectid');
+            body.dataset  = val('#query-dataset') || 'properties';
+            if (!body.objectId) { toast('err', 'objectId required'); return; }
+            r = await querySpace(spaceId, body);
+          } else {
+            r = await querySpaceObjects(spaceId, body);
+          }
+          if (r) {
+            App.lastQuery = r;
+            App.lastQueryParams = body;
+            App.lastQueryScope = scope;
+            render();
+            toast('ok', 'query: ' + (r.records || []).length + ' record(s)');
+          }
+          break;
+        }
+      }
+    } catch (err) {
+      console.error(err);
+      toast('err', 'error', err.message || String(err));
+    }
+  });
+
+  // saveObjectChanges scans `[data-edit]` inputs across the entire
+  // main pane (the object-edit page is one object at a time, so no
+  // per-container scoping is needed). The data-edit key encodes
+  // edit:<objectId>:<typeId>:<propId>; we verify the objectId prefix
+  // before applying so a stray input from a different page can't
+  // sneak in.
+  async function saveObjectChanges(spaceId, objectId) {
+    const sp = App.spaces[spaceId];
+    const obj = sp.objects[objectId];
+    if (!obj) return;
+    const rec = obj.lastRecord || {};
+    const root = document.getElementById('main');
+    if (!root) return;
+    const patches = {};
+    const inputs = root.querySelectorAll('[data-edit]');
+    for (const el of inputs) {
+      const key = el.getAttribute('data-edit') || '';
+      if (!key.startsWith('edit:')) continue;
+      const rest = key.slice('edit:'.length);
+      if (!rest.startsWith(objectId + ':')) continue;
+      const tail = rest.slice(objectId.length + 1);
+      const colon = tail.indexOf(':');
+      if (colon < 0) continue;
+      const tid = tail.slice(0, colon);
+      const pid = tail.slice(colon + 1);
+      const tt = sp.types[tid];
+      if (!tt) continue;
+      const pp = (tt.props || []).find(x => x.id === pid);
+      if (!pp) continue;
+      const raw = el.value;
+      const cur = (rec[tid] || {})[pid];
+      let parsed;
+      try { parsed = coerce(raw, pp.kind); }
+      catch (e) { toast('err', 'bad value for ' + pp.name, e.message); return; }
+      if (JSON.stringify(parsed) === JSON.stringify(cur)) continue;
+      if (cur === undefined && (parsed === '' || parsed === null) && pp.kind !== 'null') continue;
+      patches[tid] = patches[tid] || {};
+      patches[tid][pid] = parsed;
+    }
+    const typeIds = Object.keys(patches);
+    if (typeIds.length === 0) { toast('ok', 'no changes'); return; }
+    for (const tid of typeIds) {
+      const r = await setBase(spaceId, objectId, tid, patches[tid]);
+      if (!r) return;
+    }
+    // Saves can touch any.name (rename) or the wiki columns (move /
+    // reorder) — both invalidate the tree's cached child entries.
+    // Cheap full refresh.
+    refreshTree(spaceId).catch(() => {});
+    App.persist();
+    render();
+  }
+
+  // ---------- network log toolbar ----------
+  document.getElementById('btn-netlog-clear').addEventListener('click', (e) => {
+    e.stopPropagation(); NetLog.clear();
+  });
+  document.getElementById('btn-netlog-toggle').addEventListener('click', (e) => {
+    e.stopPropagation(); document.getElementById('netlog').classList.toggle('collapsed');
+  });
+
+  // ---------- left-sidebar account profile editor ----------
+  document.getElementById('btn-acct-edit').addEventListener('click', () => toggle('#form-acct-meta'));
+  document.getElementById('btn-acct-cancel').addEventListener('click', () => toggle('#form-acct-meta'));
+  document.getElementById('btn-acct-save').addEventListener('click', async () => {
+    const name = document.getElementById('acct-name').value.trim();
+    const description = document.getElementById('acct-desc').value.trim();
+    const meta = {};
+    if (name) meta.name = name;
+    if (description) meta.description = description;
+    if (Object.keys(meta).length === 0) {
+      toast('err', 'at least one of name / description required');
+      return;
+    }
+    try {
+      await updateAccountMetadata(meta);
+      toast('ok', 'profile updated');
+      toggle('#form-acct-meta');
+    } catch (e) {
+      toast('err', 'profile update failed', e.message);
+    }
+  });
+
+  // ---------- right-sidebar space picker ----------
+  document.getElementById('btn-new-space-toggle').addEventListener('click', () => toggle('#form-new-space'));
+  document.getElementById('btn-new-space-cancel').addEventListener('click', () => toggle('#form-new-space'));
+  document.getElementById('btn-new-space-create').addEventListener('click', async () => {
+    const name = document.getElementById('new-space-name').value;
+    const description = document.getElementById('new-space-description').value;
+    if (!name) { toast('err', 'name required'); return; }
+    const created = await createSpace({ name, description });
+    if (created) {
+      toggle('#form-new-space');
+      App.persist();
+      navigate(spaceUrl(created.id, 'objects'));
+    }
+  });
+  document.getElementById('btn-join-space-toggle').addEventListener('click', () => toggle('#form-join-space'));
+  document.getElementById('btn-join-space-cancel').addEventListener('click', () => toggle('#form-join-space'));
+  document.getElementById('btn-join-space-go').addEventListener('click', async () => {
+    const token = document.getElementById('join-token').value.trim();
+    const name  = document.getElementById('join-name').value.trim();
+    if (!token) { toast('err', 'invite token required'); return; }
+    const joined = await joinSpace(token, name);
+    if (joined) {
+      ensureSpace(joined.id, joined);
+      toggle('#form-join-space');
+      App.persist();
+      // Pending join requests sit at status=joining until owner accepts;
+      // either way drop into the new space's view.
+      navigate(spaceUrl(joined.id, 'objects'));
+    }
+  });
+  document.getElementById('space-select').addEventListener('change', (e) => {
+    const id = e.target.value;
+    if (!id) return;
+    navigate(spaceUrl(id, 'objects'));
+  });
+
+  // ---------- health probe ----------
+  async function probeHealth() {
+    const el = document.getElementById('health');
+    try {
+      const r = await fetch('/v1/health');
+      if (r.ok) {
+        const j = await r.json();
+        el.className = 'health ok';
+        el.textContent = 'ok · v' + j.version;
+      } else {
+        el.className = 'health err';
+        el.textContent = 'health ' + r.status;
+      }
+    } catch (e) {
+      el.className = 'health err';
+      el.textContent = 'unreachable';
+    }
+  }
+
+  // ---------- boot ----------
+  window.addEventListener('hashchange', onHashChange);
+
+  (async () => {
+    try { await loadAccount(); }
+    catch (e) { toast('err', 'cannot load account', e.message); return; }
+
+    App.rehydrate();
+    try { await refreshSpaces(); }
+    catch (e) { toast('err', 'cannot list spaces', e.message); }
+
+    App.route = parseHash();
+    if (!App.route.spaceId) {
+      // No space in the URL — drop into the first active space's
+      // objects page so the page isn't blank on first load.
+      const firstActive = Object.values(App.spaces).find(s => s.info?.status === 'active');
+      if (firstActive) {
+        location.replace(spaceUrl(firstActive.info.id, 'objects'));
+        App.route = parseHash();
+      }
+    }
+
+    App.persist();
+    render();
+    renderNetLog();
+    probeHealth();
+    setInterval(probeHealth, 15000);
+
+    if (App.route.spaceId) {
+      try { await ensurePageData(App.route); } catch (e) {}
+      App.persist();
+      render();
+    }
+  })();
+
+})();
+</script>
+
+</body>
+</html>

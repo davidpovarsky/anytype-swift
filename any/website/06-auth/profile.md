@@ -1,0 +1,145 @@
+---
+title: Profile
+description: Read your own account id and metadata, publish the encrypted name, description and icon other members see, redeem an alpha access code and read the account's network limits.
+order: 40
+---
+# Profile
+
+Your profile is the name, description and icon attached to your account id. You write it once; it becomes visible in every space you belong to, without a per-space write, to every contact who holds your profile key.
+
+## Reading your account
+
+```bash
+curl -s http://127.0.0.1:2046/v1/account
+```
+
+```json
+{ "id": "A8g1…",
+  "techSpaceId": "bafyrei…",
+  "metadata": { "name": "Alice", "description": "writer, reader", "iconCid": "bafy…" } }
+```
+
+| Field | Meaning |
+|-------|---------|
+| `id` | the account identity — what other people put into ACL grants, mentions and one-to-one derivations |
+| `techSpaceId` | the account's private tech space — the `:spaceId` for account-level [bundles](../collaboration/bundles.html); it never appears in `GET /v1/spaces` |
+| `metadata` | the profile as stored locally; omitted when never set on this device |
+
+`id` is the value you exchange out of band — via a link, a QR code, or a shared space's member list — so that someone can [add you by identity](../collaboration/acl.html) or [open a direct chat](../collaboration/one-to-one.html) with you.
+
+## Updating the profile
+
+```bash
+curl -s -X PUT http://127.0.0.1:2046/v1/account/metadata \
+  -H 'Content-Type: application/json' -d '{"name": "Alice", "description": "writer, reader, occasional debugger"}'
+# → 204
+```
+
+```bash
+any account set-metadata --name "Alice" [--description "..."]
+```
+
+At least one of `name` / `description` must be set; an all-empty body returns `400 request.missing_field`, and the body replaces both fields. The SDK persists the bytes to the local tech space and pushes them to the identity repository, so the new profile reaches every space you are a member of. Read it back from a space's roster with `GET /v1/spaces/:id/members/me`.
+
+`iconCid` is read-only on this route (`400 request.invalid_field`): the avatar is an image you upload, below. A name update keeps the avatar you have.
+
+## Setting the avatar
+
+The image is the raw request body, like a [file upload](../files/uploading.html). Its type is read from the bytes, not from the header: it must be a PNG, JPEG, GIF, WebP, AVIF, HEIC, HEIF, BMP, ICO, TIFF or JXL image, animated variants included — not SVG, which can carry script (`415 account.icon_not_image`) — and at most 1 MiB (`413 account.icon_too_large`):
+
+```bash
+curl -s -X PUT "http://127.0.0.1:2046/v1/account/icon?name=me.png" \
+  -H "Content-Type: image/png" --data-binary @me.png
+# → {"name": "Alice", "iconCid": "bafy…"}
+
+any account set-icon me.png
+any account icon -o me-back.png      # GET /v1/account/icon
+any account delete-icon              # DELETE /v1/account/icon
+```
+
+The reply's `iconCid` is the image's content address — what every directory row and members row shows for you once your profile resolves there, and what a client keys its avatar cache on: a new image is a new cid. `GET /v1/account/icon` streams the bytes back (`Range` supported; `404 account.icon_not_found` when none is set; `409 file.not_available` on another device of yours that has synced the profile but not yet the avatar's file row or its bytes).
+
+The image is stored as a file in your account's tech space, encrypted with its own key, and published to contacts only once its network backup is confirmed — a contact never holds a reference it cannot fetch. Until then contacts see no avatar, so replacing one shows as a short gap rather than the old picture. The key is sealed inside your profile, so exactly the people who can read your name can see your picture; the sync nodes and the object store hold ciphertext.
+
+## Who can see it
+
+The bytes pushed to the network are encrypted with an account-derived key that is shared with a contact only through an already-encrypted channel: a shared space's ACL metadata, or a one-to-one invite. A peer who has not received the key sees your **account id only**, with empty `name` / `description` / `iconCid`, until the key arrives and their background fetch resolves the profile.
+
+> **Why it matters.** Publishing a display name on a hosted service means the service knows it. Here the relay stores ciphertext; the set of people who can read your name is exactly the set of people you have shared data with.
+
+On the receiving side this shows up in two places, both of which must tolerate an empty name:
+
+| Surface | What it shows |
+|---------|---------------|
+| `GET /v1/spaces/:id/members` | roster with roles; `name` / `iconCid` resolved from the same cache, with the join-time metadata as the baseline |
+| `GET /v1/identities` | the account-global [directory](identities.html); rows surface id-only until resolved |
+
+The picture behind a row's `iconCid` comes from `GET /v1/identities/:identity/icon` ([identities](identities.html#avatars)).
+
+> **Note.** Profile writes are account-wide, not per space. There is no per-space display name; the join-time `metadata` passed to `POST /v1/spaces/join` seeds what members see before your profile key resolves, and is superseded once it does.
+
+## Redeeming an access code
+
+An alpha invite code raises the account's limits. The server signs `{purpose, ownerAnyId, code, ts}` with the account key and posts it to the invite service configured as `access.redeemUrl`, so the key never leaves the server and the client never talks to that service:
+
+```bash
+curl -s -X POST http://127.0.0.1:2046/v1/account/access-code -H 'Content-Type: application/json' -d '{"code": "K7QX-4MDP-…"}'
+# → {"status": "accepted", "redemptionId": "…"}
+
+any account redeem K7QX-4MDP-…
+```
+
+`status` is `accepted` (the limits grant is on its way) or `already_redeemed` (this account redeemed a code before; nothing is consumed). The code is compared upper-cased with whitespace removed.
+
+| Status | Code | When |
+|--------|------|------|
+| 409 | `access.disabled` | no `access.redeemUrl` configured |
+| 404 | `access.code_not_found` | unknown code |
+| 409 | `access.code_unusable` | disabled, expired or exhausted code (`details.code`) |
+| 400 | `access.request_rejected` | the service refused the request (`details.code`) |
+| 401 | `access.signature_rejected` | the service could not verify the account's signature |
+| 429 | `access.rate_limited` | the service is throttling this client |
+| 502 | `access.unavailable` | the service is unreachable or answered unexpectedly |
+
+## Reading the account's limits
+
+The any-sync network grants each account a file-storage pool and a number of shared spaces it may own. `GET /v1/account/limits` reads both:
+
+```bash
+curl -s http://127.0.0.1:2046/v1/account/limits
+any account limits
+```
+
+```json
+{
+  "storage": {
+    "limitBytes": 1073741824,
+    "usageBytes": 52428800,
+    "fetchedAt": "2026-08-20T17:06:40Z"
+  },
+  "sharedSpaces": {
+    "limit": 3,
+    "fetchedAt": "2026-08-20T17:06:40Z"
+  }
+}
+```
+
+`storage` is one pool for the whole account: the file nodes charge every file to the account that uploaded it, in whichever space it lives. `usageBytes` is the bytes of files whose backup is durable.
+
+`sharedSpaces.limit` is how many shared spaces the account may own. The coordinator refuses to make another space shareable beyond it, and the share answers `409 acl.limit_reached`.
+
+The network accounts the pool on its own schedule, so a redeemed code or a finished backup shows some minutes later. A file the pool has no room for stays `limited` ([status and durability](../files/status-and-durability.html)) until the pool grows or files are deleted.
+
+The file nodes answer `storage` and the coordinator answers `sharedSpaces`. The server keeps each answer in the device's database, and `fetchedAt` says when the network gave it. Requests a few seconds apart share one answer.
+
+A request waits for the network at most five seconds, and not at all while the network is failing or slower than that, so give it a longer timeout than five seconds. A part the network has not answered is its last answer.
+
+A part is missing when the network never answered for it on this device: a device that has never been online, or one that runs with no network, reads `{}`. `storage` is also missing on a network that has no file nodes or keeps no account pool. The route answers `200` in every one of these cases.
+
+> **Why it matters.** On a hosted backend a quota is a gate in front of the database. Here the limits bound only what the network stores and shares for the account: every read, write and query runs on the device without them, so this route answers with no network at all.
+
+## Related
+
+- [Accounts](accounts.html) — where the account id comes from.
+- [Identities](identities.html) — resolving other people's profiles.
+- [Members and roles](../collaboration/members-and-roles.html) — the per-space roster that carries profiles alongside rights.
