@@ -4556,7 +4556,7 @@ extension NativeLaunchTests {
         report["visibleBlocks"] = app.textViews.matching(NSPredicate(format: "identifier BEGINSWITH %@", "any-native-block-"))
             .allElementsBoundByIndex.map { element in
                 ["identifier": element.identifier, "value": element.value as? String ?? "",
-                 "frame": NSStringFromCGRect(element.frame)]
+                 "frame": NSCoder.string(for: element.frame)]
             }
         for (key, value) in extra { report[key] = value }
         try accessibilityJSON(report, name: "PRIVATE-native-styled-" + phase + "-context")
