@@ -133,6 +133,22 @@ public final class AnyNativePresentationSession {
             expectedLogicalID: expectedLogicalID)
     }
 
+    /// Borrows this current Any-native editor's existing managed service for
+    /// one fully awaited operation. No engine, journal or account is created.
+    /// Keep the service and SDK adapter inside the operation; do not retain
+    /// either, launch unawaited work, or close this owner from its own operation.
+    /// Account/Space changes and suspension cancel and drain the same work.
+    /// A post-dispatch cancellation/owner error is not a no-commit receipt:
+    /// retain the exact original intent for status reconciliation.
+    public func performManagedWorkspaceOperation<Value: Sendable>(
+        expectedAccountID: String, expectedSpaceID: String,
+        _ operation: @escaping @Sendable (AnyManagedWorkspaceService) async throws -> Value
+    ) async throws -> Value {
+        try await model.performManagedWorkspaceOperation(
+            expectedAccountID: expectedAccountID, expectedSpaceID: expectedSpaceID,
+            operation)
+    }
+
     public func suspendAndWait() async {
         model.suspend()
         await model.waitForSuspension()
@@ -937,6 +953,51 @@ fileprivate final class AnyNativeRootModel {
             }
             throw error
         }
+    }
+
+    /// Reuses the exact service attached by openSpaceOwned and both existing
+    /// presentation operation drains. A display scope never creates authority.
+    func performManagedWorkspaceOperation<Value: Sendable>(
+        expectedAccountID: String, expectedSpaceID: String,
+        _ action: @escaping @Sendable (AnyManagedWorkspaceService) async throws -> Value
+    ) async throws -> Value {
+        try Task.checkCancellation()
+        guard let owner = workspace, let lifetime = presentationLifetime,
+              let managed = managedWorkspace else {
+            throw AnyHostError.sessionClosed
+        }
+        let ticket = epoch
+        try requireDestinationOwner(owner, lifetime: lifetime, ticket: ticket,
+            expectedAccountID: expectedAccountID, expectedSpaceID: expectedSpaceID)
+        guard managed.isCurrent,
+              managed.scope.generation == owner.session.generation,
+              Data(managed.scope.engineStartedAt.utf8) == Data(owner.session.engineStartedAt.utf8),
+              Data(managed.scope.accountID.utf8) == Data(expectedAccountID.utf8),
+              Data(managed.scope.spaceID.utf8) == Data(expectedSpaceID.utf8) else {
+            throw AnyHostError.wrongWorkspace
+        }
+        let expectedSession = owner.session
+        let value = try await performDestinationOperation(
+            expectedAccountID: expectedAccountID, expectedSpaceID: expectedSpaceID
+        ) { _, session, lease in
+            guard session === expectedSession else { throw AnyHostError.sessionClosed }
+            let value = try await managed.perform { service in
+                // The already-bound service keeps its original native
+                // account/run/network guard; display IDs cannot replace it.
+                try await service.validate()
+                return try await action(service)
+            }
+            try await lease.validate()
+            return value
+        }
+        try Task.checkCancellation()
+        // No suspension between the original owner identity check and delivery.
+        try requireDestinationOwner(owner, lifetime: lifetime, ticket: ticket,
+            expectedAccountID: expectedAccountID, expectedSpaceID: expectedSpaceID)
+        guard managedWorkspace === managed, managed.isCurrent else {
+            throw AnyHostError.sessionClosed
+        }
+        return value
     }
 
     private func requireDestinationOwner(

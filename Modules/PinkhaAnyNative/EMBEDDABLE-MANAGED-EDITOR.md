@@ -1,10 +1,14 @@
-# Original embeddable managed document editor
+# Current Pinkha Any-native managed document editor
 
-This boundary is implemented by `AnyNativeManagedDocumentMount` and
-`AnyNativeManagedDocumentView` in the original Pinkha native package. The view
-renders the existing `AnyNativeDocumentView`, original block presentation,
-toolbar, selection, relations and native attachment interface. It is not a
-second editor implementation.
+This boundary reuses the repository's current AnyNativeManagedDocumentMount,
+AnyNativeManagedDocumentView, AnyNativeDocumentView and AnyNativeEditorController
+from the c94 source lineage. It retains that existing block presentation,
+toolbar, selection, relations and attachment interface.
+
+This is distinct from the historical AnytypeOriginalEditor framework and its
+EditorPage / PreparedEditorPage renderer. The mount and evidence below do not
+qualify that historical original Anytype renderer for managed documents.
+Original-Anytype-editor integration remains a separate unmet product gate.
 
 ## Host ownership
 
@@ -27,6 +31,63 @@ The headless `UnifiedDocumentsSDK` consumes the original managed service and
 does not depend on this UI package. Reuse the original application workspace's
 session, protected journal and creators when attaching the service. Do not
 open another journal/store or link a separate AnyLib/Go binary to host the SDK.
+
+## Borrowing the same service for the shared SDK
+
+The current Any-native presentation exposes a scoped operation. It supplies the
+service already attached to its selected account/Space, protected journal and
+original creators. It does not open an engine, reconnect an account, copy a
+repository or construct a second session.
+
+    import PinkhaAnyNative
+    import UnifiedDocumentsSDK
+
+    let snapshot = try await presentationSession.performManagedWorkspaceOperation(
+        expectedAccountID: reference.scope.accountID,
+        expectedSpaceID: reference.scope.spaceID
+    ) { service in
+        let sdk = try ManagedDocumentsAdapter(
+            service: service,
+            workspaceID: reference.scope.workspaceID
+        )
+        return try await sdk.read(reference)
+    }
+
+This callback is a cooperative ownership contract, not a Swift-enforced
+non-escaping borrow. A long-lived host provider must re-enter it for each
+operation instead of retaining a raw service or adapter.
+
+Await all SDK work inside the operation. Do not retain or return the borrowed
+service/adapter, launch escaping tasks, or call owner close/suspend from inside
+its own operation. The original presentation task slot and managed workspace
+registration cancel and drain the work before native teardown. The result is
+refused if its original account, Space, presentation or owner generation has
+retired. A host-supplied workspace label does not grant authority.
+
+A cancellation or generation/epoch error after a dispatched native mutation
+does not prove that nothing committed. The host must retain the original
+durable operation ID, intent, CAS and request bytes and reconcile that exact
+operation through its existing journal/Annotation Exchange integration. Do
+not allocate a replacement mutation ID, infer rollback, refresh the original
+CAS, or treat this wrapper's thrown error as a not-committed receipt.
+
+A long-lived host wrapper can retain the presentation alone and run the sample
+above inside each read/update method. It must not retain the callback's SDK
+adapter or managed service. UI lifetime, native authority and durable intent
+resolution remain separate responsibilities.
+
+This API belongs to AnyNativePresentationSession; it is not a cast or
+compatibility extension for historical AnytypeOriginalEditorAccountSession.
+The historical framework owns the separate original Heart protobuf services.
+The single qualified Lib contains both original engine families in one Go
+runtime, with separate account/Space authorization. Hosts must choose one
+coherent owner/source/native/resource closure. Never reconstruct an Any session
+from Heart display IDs or start another authority to make a facade compatible.
+
+The accessor is an additive source candidate after recorded R10/R12 gates.
+Those receipts establish their original tested surfaces, not this later
+accessor. Its Apple consumer compilation and same-owner host acceptance remain
+pending; no duplicate native binary build is required.
 
 ## Opening the existing document
 
@@ -95,7 +156,7 @@ expects the exact final d527 native source closure documented in
 `Tools/ManagedDocuments/ProductNative/PRO02-BUILD.md`; an older fe2 artifact
 must not be relabelled as that binary.
 
-The UI is the original UIKit/SwiftUI iOS editor, including original Hanlin and
+The UI is the current Pinkha Any-native UIKit/SwiftUI editor, including Hanlin and
 Expo consumers. Its current original application build uses iOS 27. The
 headless SDK/runtime macOS acceptance is a separate boundary. No AppKit editor
 port or macOS UI acceptance is claimed by this mount.

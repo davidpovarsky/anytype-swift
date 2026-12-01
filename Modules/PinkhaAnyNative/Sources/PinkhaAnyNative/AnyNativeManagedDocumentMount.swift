@@ -41,7 +41,7 @@ public struct AnyNativeManagedDocumentIdentity: Equatable, Sendable {
     }
 }
 
-/// UI observations only. A saved state has the original editor's verified
+/// UI observations only. A saved state has the current Any-native editor's verified
 /// native readback semantics; this does not assert delivery to another device.
 public enum AnyNativeManagedEditorEvent: Equatable {
     case opened(AnyNativeManagedDocumentIdentity)
@@ -50,8 +50,9 @@ public enum AnyNativeManagedEditorEvent: Equatable {
     case closed(AnyNativeManagedDocumentIdentity)
 }
 
-/// Borrows the mounted workspace and its original native editor. It starts no
-/// runtime, creates no account/session/store, and never closes the parent owner.
+/// Borrows the mounted workspace and existing Pinkha Any-native editor. This
+/// is not the historical Anytype EditorPage renderer. It starts no runtime,
+/// creates no account/session/store, and never closes the parent owner.
 @MainActor @Observable
 public final class AnyNativeManagedDocumentMount: Sendable {
     public let id = UUID()
@@ -170,8 +171,9 @@ public final class AnyNativeManagedDocumentMount: Sendable {
     }
 }
 
-/// The exact same block editor, selection, toolbar, properties, tables and
-/// attachment UI used by Pinkha. The host supplies its navigation container.
+/// The existing current Pinkha Any-native editor and attachment UI. Unsupported
+/// components keep that renderer's read-only capabilities. This does not mount
+/// the historical Anytype EditorPage renderer. The host supplies navigation.
 public struct AnyNativeManagedDocumentView: View {
     @Bindable private var mount: AnyNativeManagedDocumentMount
     @State private var showingAssets = false

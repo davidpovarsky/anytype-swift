@@ -4,8 +4,9 @@ import SwiftUI
 import PinkhaAnyHost
 import PinkhaAnyUI
 
-/// An experimental entry in the existing library. The original document view
-/// and its native block editor own editing, history, lifetime and writer CAS.
+/// An experimental entry in the existing library. The current Pinkha Any-native
+/// view owns editing, history, lifetime and writer CAS; it is distinct from
+/// the historical Anytype EditorPage renderer.
 @MainActor
 struct AnyNativeSharedLibraryEntry: View {
     let workspace: AnyNativeManagedWorkspace
