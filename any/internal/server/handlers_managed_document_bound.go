@@ -15,6 +15,9 @@ import (
 const managedBoundBase = "/v1/pinkha/bound/spaces/:spaceId/managed-documents"
 
 func managedDocumentBindingRoute(path string) bool {
+	if managedSourceBindingRoute(path) {
+		return true
+	}
 	switch path {
 	case managedBoundBase, managedBoundBase + "/query", managedBoundBase + "/:objectId",
 		managedBoundBase + "/capabilities", managedBoundBase + "/:objectId/mutations",
@@ -32,6 +35,7 @@ func managedDocumentBindingRoute(path string) bool {
 }
 
 func registerManagedDocumentBoundRoutes(v1 *echo.Group, d *deps) {
+	registerUnifiedManagedSourceRoutes(v1, d)
 	const base = "/pinkha/bound/spaces/:spaceId/managed-documents"
 	v1.GET(base+"/capabilities", d.unifiedManagedCapabilities)
 	v1.POST(base+"/:objectId/mutations", d.unifiedManagedMutate)
