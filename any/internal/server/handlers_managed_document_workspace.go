@@ -38,7 +38,8 @@ func managedWorkspaceID(id string) bool {
 
 // The cursor is the last SCANNED native object ID, not the last displayed row.
 // Each call scans a bounded keyset window, then classifies immutable roots. This
-// permits empty intermediate pages without exposing an ordinary object's data.
+// permits empty intermediate pages without returning ordinary title/body rows.
+// The continuation can contain an ordinary root ID in the authorized Space.
 // It is a live listing, not a cross-request snapshot or an authorization token.
 func (d *deps) boundManagedWorkspaceQuery(c echo.Context) error {
 	req, ok := bindBodyStrict[managedWorkspaceQueryRequest](c, "")
@@ -91,7 +92,7 @@ func (d *deps) boundManagedWorkspaceQuery(c echo.Context) error {
 				continue
 			}
 			title := row.GetString("any", "name")
-			if len(title) > 65536 {
+			if len(title) > 16384 {
 				return writeError(c, http.StatusRequestEntityTooLarge, "managed_document.read_limit", "managed document title is too large", nil)
 			}
 			out.Documents = append(out.Documents, managedWorkspaceDocument{ObjectID: id, Title: title})

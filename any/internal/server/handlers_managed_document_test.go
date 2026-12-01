@@ -286,10 +286,35 @@ func checkManagedWorkspaceDiscovery(t *testing.T, call func(string, string, any,
 		after = *page.NextAfterID
 	}
 	require.Equal(t, map[string]bool{bootstrapID: true, objectID: true}, found)
-	require.Positive(t, emptyPages, "the ordinary object is traversed without disclosure")
+	require.Positive(t, emptyPages, "the ordinary object is not returned as a document row")
 	var all managedWorkspacePage
 	require.NoError(t, json.Unmarshal(call(http.MethodPost, path,
 		map[string]any{"limit": 100}, http.StatusOK), &all))
 	require.Len(t, all.Documents, 2)
 	require.Nil(t, all.NextAfterID)
+
+	t.Run("display-title-bound", func(t *testing.T) {
+		createTitle := func(title string) string {
+			var made api.ObjectsCreateResponse
+			require.NoError(t, json.Unmarshal(call(http.MethodPost, strings.TrimSuffix(path, "/query"),
+				map[string]any{"type": "page", "managedPlaintext": true,
+					"initialProperties": map[string]any{"any": map[string]any{"name": title}}},
+				http.StatusCreated), &made))
+			return made.ObjectId
+		}
+		id := createTitle(strings.Repeat("t", 16384))
+		var page managedWorkspacePage
+		require.NoError(t, json.Unmarshal(call(http.MethodPost, path,
+			map[string]any{"limit": 100}, http.StatusOK), &page))
+		found := false
+		for _, doc := range page.Documents {
+			if doc.ObjectID == id {
+				found = true
+				require.Len(t, doc.Title, 16384)
+			}
+		}
+		require.True(t, found)
+		createTitle(strings.Repeat("t", 16385))
+		call(http.MethodPost, path, map[string]any{"limit": 100}, http.StatusRequestEntityTooLarge)
+	})
 }
