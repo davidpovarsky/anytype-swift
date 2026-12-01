@@ -5,7 +5,6 @@ import (
 	"context"
 	"errors"
 
-	"github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
 	"github.com/anyproto/any-sync-sdk/internal/migrationintent"
 	"github.com/anyproto/any-sync-sdk/internal/structural"
@@ -95,12 +94,12 @@ func (o *Object) structuralEditorEpochVerifyPreparedLocked(ctx context.Context,
 	if err!=nil { return empty,err }
 	if change.Id!=entry.ChangeID || change.Identity==nil ||
 		!change.Identity.Equals(o.signKey.GetPublic()) || change.IsSnapshot || change.IsDerived ||
-		change.ReadKeyId=="" || change.SnapshotId!=o.tree.Header().Id ||
+		!o.structuralEnvelopeEncodingMatches(o.tree,change) || change.SnapshotId!=o.tree.Header().Id ||
 		change.DataType!=StructuralEditorEpochDataset || change.Timestamp!=entry.Timestamp ||
 		!structuralHistorySameSet(change.PreviousIds,entry.NativeParents) {
 		return empty,ErrStructuralEditorEpoch
 	}
-	if err=commitguard.CheckPreparedPayload(ctx,o.tree,o.signKey.GetPublic(),raw,
+	if err=o.structuralCheckPreparedPayload(ctx,o.tree,o.signKey.GetPublic(),raw,
 		entry.Payload,StructuralEditorEpochDataset,entry.Timestamp);err!=nil { return empty,err }
 	return manifest,nil
 }
@@ -162,7 +161,7 @@ func (o *Object) PrepareStructuralEditorEpoch(ctx context.Context,journal *migra
 		if o.applyGap || o.replaying || !structuralHistorySameSet(entry.NativeParents,tree.Heads()) {
 			return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"obsolete",false)
 		}
-		if _,_,err=commitguard.PreparedContext(ctx,tree,o.signKey.GetPublic(),
+		if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
 			&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
 		return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"prepared",false)
 	}
@@ -172,8 +171,10 @@ func (o *Object) PrepareStructuralEditorEpoch(ctx context.Context,journal *migra
 	payload,err:=structuralEditorEpochEncode(manifest)
 	if err!=nil { return nil,err }
 	timestamp:=ts(0)
+	encrypted,err:=o.structuralNativeEncrypted(tree)
+	if err!=nil { return nil,err }
 	raw,err:=tree.PrepareChange(objecttree.SignableChangeContent{
-		Data:payload,Key:o.signKey,ShouldBeEncrypted:true,DataType:StructuralEditorEpochDataset,Timestamp:timestamp,
+		Data:payload,Key:o.signKey,ShouldBeEncrypted:encrypted,DataType:StructuralEditorEpochDataset,Timestamp:timestamp,
 	})
 	if err!=nil { return nil,err }
 	if raw==nil || raw.Id=="" || len(raw.RawChange)==0 || len(raw.RawChange)>migrationintent.StructuralActivationRawBytes {
@@ -194,7 +195,7 @@ func (o *Object) PrepareStructuralEditorEpoch(ctx context.Context,journal *migra
 	manifest,err=o.structuralEditorEpochVerifyPreparedLocked(ctx,entry,request)
 	if err!=nil { return nil,err }
 	if !structuralHistorySameSet(entry.NativeParents,tree.Heads()) { return nil,ErrStructuralActivationSeedChanged }
-	if _,_,err=commitguard.PreparedContext(ctx,tree,o.signKey.GetPublic(),
+	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
 		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
 	return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"prepared",false)
 }
@@ -228,7 +229,7 @@ func (o *Object) CommitStructuralEditorEpoch(ctx context.Context,journal *migrat
 	if err=journal.EnsureDurable(ctx);err!=nil { return nil,err }
 	if err=o.structuralActivationOwnerLocked(ctx,tree,journal,request.Binding);err!=nil { return nil,err }
 	raw:=&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:bytes.Clone(entry.Raw)}
-	appendCtx,_,err:=commitguard.PreparedContext(ctx,tree,o.signKey.GetPublic(),raw)
+	appendCtx,_,err:=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),raw)
 	if err!=nil { return nil,err }
 	_,err=tree.AddRawChanges(appendCtx,objecttree.RawChangesPayload{
 		NewHeads:[]string{raw.Id},RawChanges:[]*treechangeproto.RawTreeChangeWithId{raw},
@@ -268,7 +269,7 @@ func (o *Object) StructuralEditorEpochStatus(ctx context.Context,journal *migrat
 	if o.applyGap || o.replaying || !structuralHistorySameSet(entry.NativeParents,tree.Heads()) {
 		return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"obsolete",false)
 	}
-	if _,_,err=commitguard.PreparedContext(ctx,tree,o.signKey.GetPublic(),
+	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
 		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
 	return o.structuralEditorEpochFinalReceiptLocked(ctx,tree,journal,entry,manifest,"prepared",false)
 }

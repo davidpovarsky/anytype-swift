@@ -101,9 +101,11 @@ func (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree object
 		!structuralHistoryID(activation) || !limits.valid() {
 		return StructuralHistorySnapshot{}, ErrStructuralHistory
 	}
-	// This candidate is for the existing encrypted editor dataset. It does not
-	// reinterpret a plaintext object or silently install a handler.
-	if o.plaintextSpecFor(tree) != nil || !o.ctrl.HasDataset("editor_blocks") ||
+	// The existing encrypted mode stays unchanged. A plaintext mode is admitted
+	// only from the actual verified managed creation-v2 root; no handler is added.
+	encrypted, err := o.structuralNativeEncrypted(tree)
+	if err != nil { return StructuralHistorySnapshot{}, err }
+	if !o.ctrl.HasDataset("editor_blocks") ||
 		o.ctrl.IsShared("editor_blocks") || o.ctrl.IsKeyed("editor_blocks") {
 		return StructuralHistorySnapshot{}, ErrStructuralHistory
 	}
@@ -202,7 +204,8 @@ func (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree object
 			!sameStructuralEnvelope(ch, attached) ||
 			!sameStructuralHistoryIDs(ch.PreviousIds, stored.PrevIds) ||
 			len(ch.PreviousIds) == 0 || len(ch.PreviousIds) > limits.Parents ||
-			!structuralHistoryUnique(ch.PreviousIds) || ch.ReadKeyId == "" ||
+			!structuralHistoryUnique(ch.PreviousIds) ||
+			(encrypted && ch.ReadKeyId == "") || (!encrypted && ch.ReadKeyId != "") ||
 			!structuralHistoryID(ch.AclHeadId) || !structuralHistoryID(ch.Identity.Account()) ||
 			(ch.DataType != "" && !structuralHistoryID(ch.DataType)) {
 			return StructuralHistorySnapshot{}, ErrStructuralHistory
@@ -221,18 +224,20 @@ func (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree object
 		perms, err := aclState.PermissionsAtRecord(ch.AclHeadId, ch.Identity)
 		if err != nil { return StructuralHistorySnapshot{}, err }
 		if !perms.CanWrite() { return StructuralHistorySnapshot{}, ErrStructuralHistory }
-		key, exists := aclState.Keys()[ch.ReadKeyId]
-		if !exists || key.ReadKey == nil { return StructuralHistorySnapshot{}, ErrStructuralHistory }
-		// Native encrypted changes use the existing per-tree key derivation,
-		// exactly as commitguard.CheckPreparedPayload. The ACL read key itself
-		// is not the key used for change.Data; no new cryptographic scheme is
-		// introduced and no private key/plaintext is emitted by this capture.
-		keyBytes, err := key.ReadKey.Raw()
-		if err != nil { return StructuralHistorySnapshot{}, err }
-		derived, err := crypto.NewKeyDeriver(fmt.Sprintf(crypto.AnysyncTreePath, tree.Id())).DeriveKey(keyBytes)
-		if err != nil { return StructuralHistorySnapshot{}, err }
-		plain, err := derived.Decrypt(ch.Data)
-		if err != nil { return StructuralHistorySnapshot{}, err }
+		var plain []byte
+		if encrypted {
+			key, exists := aclState.Keys()[ch.ReadKeyId]
+			if !exists || key.ReadKey == nil { return StructuralHistorySnapshot{}, ErrStructuralHistory }
+			// The original per-tree key derivation remains unchanged.
+			keyBytes, err := key.ReadKey.Raw()
+			if err != nil { return StructuralHistorySnapshot{}, err }
+			derived, err := crypto.NewKeyDeriver(fmt.Sprintf(crypto.AnysyncTreePath, tree.Id())).DeriveKey(keyBytes)
+			if err != nil { return StructuralHistorySnapshot{}, err }
+			plain, err = derived.Decrypt(ch.Data)
+			if err != nil { return StructuralHistorySnapshot{}, err }
+		} else {
+			plain = bytes.Clone(ch.Data)
+		}
 		codecBytes, err := structuralHistoryPayloadCharge(plain, limits.RawChangeBytes)
 		if err != nil { return StructuralHistorySnapshot{}, err }
 		total += len(plain)+codecBytes+len(ch.Id)+len(ch.AclHeadId)+len(ch.DataType)+512
@@ -247,6 +252,11 @@ func (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree object
 		// while a node still refers to its anyenc operation payloads.
 		codec := NewCodec()
 		decoded, decodeErr := codec.Decode(plain)
+		if !encrypted {
+			if err := structuralManagedHistoryPayload(o.spaceId, tree.Id(), ch, decoded, decodeErr); err != nil {
+				return StructuralHistorySnapshot{}, err
+			}
+		}
 		if ch.DataType == "editor_blocks" || ch.DataType == structural.EditorLifecycleNativeDataType {
 			if decodeErr != nil || decoded.Dataset != "editor_blocks" || decoded.Local || decoded.Injected ||
 				(ch.DataType == structural.EditorLifecycleNativeDataType && decoded.DataVersion != structural.EditorLifecycleDataVersion) ||

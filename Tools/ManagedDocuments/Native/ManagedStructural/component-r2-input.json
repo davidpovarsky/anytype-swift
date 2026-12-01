@@ -1,0 +1,36 @@
+{
+  "base": "ea52989a1da753874f16be6d3a90c819155931e2",
+  "files": {
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/guard.go": "9846da3f13f8c3ff6097694b09376bc5f06d9dce70660dafbeb74620b3805152",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_document.go": "b151332094a30b5d0c7ae09f0221e0deac280e6b10ce21f40de0016a9f95bcbe",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural.go": "eb16b5a5a349e76ecd9113329743e32985c7e3fd32f1bbc9cc624bdc074adb77",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural_test.go": "578d97e66c9289ab779fe67bbded6f1fdd8ff172e393e60b3b98a916eb15d8f9",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_editor_mode.go": "d2a6120fab042e58425900e20c7ce9b32cc94087a5c38765eedbeca9f793d761",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_editor_mode_test.go": "bcdf16f2c23b70ea260fc9c713331745bae0c5d18c009662703c9f698ddaff1d",
+    "any/.runtime-artifacts/sdk-source/internal/object/object.go": "8d36be905446f8c4df50b71f03ca4d5569abb35acfbc4813b4252f1d97b73e15",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_managed.go": "6b862f72e9e1c054420666658f87e13c20db00f7c7365bb7d39be57199e51751",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_history.go": "35024e28bd611261638f0d1d306e0266655b2e96de01123393236ebc2e9e0890",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_record.go": "3744da6ebdec28e5c567506c07fde61842885d35607b7796b2862f7f13a48258",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_epoch_prepared.go": "890ce7bbfbfdab1d73b23cabbc16ebd5d0fb77b51a3ceeb5a3bba05b430a9873",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared.go": "3d52d80cf493666e4f9e3a50c34db6cb0ca9e2b6bd7f0fa594cc065a6513046a",
+    "any/.runtime-artifacts/sdk-source/internal/object/managed_editor_mode.go": "f89ec582ada44ce7f430a66b1b56762076169f5c5a693ec9cabb301e339c3f27",
+    "any/.runtime-artifacts/sdk-source/internal/managedintent/root.go": "3c59dd93e89066fe3c37f33673823e2bffd80f5f9b2cc4d1696e4e9769601701",
+    "any/.runtime-artifacts/sdk-source/internal/managedintent/class.go": "0fa58609ef7a389617ff2ae969311b11e676984ba99aa34731118c4c6a08753a",
+    "any/.runtime-artifacts/sdk-source/space/managed_editor_mode.go": "63b94b889ac348166a0c92be690751786fc4c45a0e57433ea19cd89afda6b0a4"
+  },
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "./internal/commitguard",
+    "./internal/object",
+    "-run",
+    "^(TestManagedEditorModeObservesControlsAndFencesGenericAppend|TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader|TestManagedDocumentCommitGuardBoundaries|TestManagedDocumentCurrentACLCommitFence|TestManagedDocumentGenericNoopChecksCurrentWriter|TestManagedCreationNativePreparedExactRetry|TestManagedCreationNativeFinalAuthorityAfterReservation)$",
+    "-count=1",
+    "-v",
+    "-timeout=5m",
+    "-p=2"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-structural-native-20261201/any/.runtime-artifacts/sdk-source",
+  "startUTC": "2026-12-01T21:44:51Z",
+  "status": "running"
+}

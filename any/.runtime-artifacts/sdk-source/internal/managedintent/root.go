@@ -2,7 +2,6 @@ package managedintent
 
 import (
 	"bytes"
-	"github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
 	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
 	"github.com/anyproto/any-sync/util/crypto"
@@ -21,7 +20,7 @@ func VerifyRoot(raw *treechangeproto.RawTreeChangeWithId, binding Binding) (*tre
 	envelope := &treechangeproto.RawTreeChange{}
 	root := &treechangeproto.RootChange{}
 	if envelope.UnmarshalVT(raw.RawChange) != nil || root.UnmarshalVT(envelope.Payload) != nil ||
-		root.ChangeType != commitguard.ManagedDocumentChangeType || root.IsDerived || root.ParentId != "" ||
+		root.ChangeType != ChangeType || root.IsDerived || root.ParentId != "" ||
 		root.SpaceId != binding.SpaceID || change.Identity == nil || change.Identity.Account() != binding.AccountID ||
 		!bytes.Equal(root.ChangePayload, RootPayload(binding)) || root.Timestamp <= 0 {
 		return nil, ErrCorrupt

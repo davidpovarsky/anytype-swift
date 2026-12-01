@@ -3,13 +3,15 @@ package commitguard
 import (
 	"context"
 
+	"github.com/anyproto/any-sync-sdk/internal/managedintent"
+
 	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
 	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
 	"github.com/anyproto/any-sync/util/crypto"
 )
 
 // ManagedDocumentChangeType is immutable and never applied to existing roots.
-const ManagedDocumentChangeType = "itorah-managed-document-v1"
+const ManagedDocumentChangeType = managedintent.ChangeType
 
 func managedDocumentHeader(header *treechangeproto.RawTreeChangeWithId) bool {
 	if header == nil {
@@ -40,6 +42,10 @@ func ManagedDocumentContext(ctx context.Context, tree objecttree.ObjectTree, aut
 		return nil, nil, err
 	}
 	guard.managedDocument = true
+	mode, err := ObserveManagedDocumentMode(ctx, tree, author)
+	if err != nil { return nil, nil, err }
+	if mode.HasStructuralControls { return nil, nil, ErrManagedStructuralModeRequired }
+	guard.managedLegacyParents = mode.NativeFrontier
 	return bound, guard, nil
 }
 

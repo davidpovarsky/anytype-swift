@@ -107,10 +107,10 @@ func (o *Object) structuralActivationOwnerLocked(ctx context.Context, tree objec
 		binding.ObjectID != tree.Id() || binding.SpaceID != o.spaceId ||
 		binding.AccountID != o.signKey.GetPublic().Account() ||
 		tree.Storage() == nil || tree.Storage().Id() != tree.Id() ||
-		tree.Header() == nil || tree.Header().Id != tree.Id() ||
-		o.plaintextSpecFor(tree) != nil {
+		tree.Header() == nil || tree.Header().Id != tree.Id() {
 		return ErrStructuralActivationRecord
 	}
+	if _, err := o.structuralNativeEncrypted(tree); err != nil { return err }
 	if err := ctx.Err(); err != nil { return err }
 	if o.closed { return ErrClosed }
 	if o.deleted { return ErrDeleted }
@@ -330,13 +330,13 @@ func (o *Object) structuralActivationVerifyEnvelopeLocked(ctx context.Context,
 	if err != nil { return err }
 	if change.Id != entry.ChangeID || change.Identity == nil ||
 		!change.Identity.Equals(o.signKey.GetPublic()) || change.IsSnapshot || change.IsDerived ||
-		change.ReadKeyId == "" || change.SnapshotId != o.tree.Header().Id ||
+		!o.structuralEnvelopeEncodingMatches(o.tree, change) || change.SnapshotId != o.tree.Header().Id ||
 		change.DataType != migrationintent.StructuralActivationDataset ||
 		change.Timestamp != entry.Timestamp ||
 		!structuralHistorySameSet(change.PreviousIds, entry.NativeParents) {
 		return ErrStructuralActivationRecord
 	}
-	return commitguard.CheckPreparedPayload(ctx, o.tree, o.signKey.GetPublic(), raw,
+	return o.structuralCheckPreparedPayload(ctx, o.tree, o.signKey.GetPublic(), raw,
 		entry.Payload, migrationintent.StructuralActivationDataset, entry.Timestamp)
 }
 
@@ -396,7 +396,7 @@ func (o *Object) PrepareStructuralActivationRecord(ctx context.Context, journal 
 		if o.applyGap || o.replaying || !structuralHistorySameSet(entry.NativeParents, tree.Heads()) {
 			return o.structuralActivationFinalReceiptLocked(ctx, tree, journal, entry, "obsolete", false)
 		}
-		if _, _, err = commitguard.PreparedContext(ctx, tree, o.signKey.GetPublic(),
+		if _, _, err = o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(),
 			&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}); err != nil {
 			return nil, err
 		}
@@ -410,8 +410,10 @@ func (o *Object) PrepareStructuralActivationRecord(ctx context.Context, journal 
 	payload, err := structuralActivationEncode(manifest)
 	if err != nil { return nil, err }
 	timestamp := ts(0)
+	encrypted, err := o.structuralNativeEncrypted(tree)
+	if err != nil { return nil, err }
 	raw, err := tree.PrepareChange(objecttree.SignableChangeContent{
-		Data: payload, Key: o.signKey, ShouldBeEncrypted: true,
+		Data: payload, Key: o.signKey, ShouldBeEncrypted: encrypted,
 		DataType: migrationintent.StructuralActivationDataset, Timestamp: timestamp,
 	})
 	if err != nil { return nil, err }
@@ -437,7 +439,7 @@ func (o *Object) PrepareStructuralActivationRecord(ctx context.Context, journal 
 	if err = o.structuralActivationOwnerLocked(ctx, tree, journal, request.Binding); err != nil { return nil, err }
 	if err = o.structuralActivationVerifyEnvelopeLocked(ctx, entry); err != nil { return nil, err }
 	if !structuralHistorySameSet(entry.NativeParents, tree.Heads()) { return nil, ErrStructuralActivationSeedChanged }
-	if _, _, err = commitguard.PreparedContext(ctx, tree, o.signKey.GetPublic(),
+	if _, _, err = o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(),
 		&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}); err != nil { return nil, err }
 	return o.structuralActivationFinalReceiptLocked(ctx, tree, journal, entry, "prepared", false)
 }
@@ -476,7 +478,7 @@ func (o *Object) CommitStructuralActivationRecord(ctx context.Context, journal *
 	if err = journal.EnsureDurable(ctx); err != nil { return nil, err }
 	if err = o.structuralActivationOwnerLocked(ctx, tree, journal, request.Binding); err != nil { return nil, err }
 	raw := &treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: bytes.Clone(entry.Raw)}
-	appendCtx, _, err := commitguard.PreparedContext(ctx, tree, o.signKey.GetPublic(), raw)
+	appendCtx, _, err := o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(), raw)
 	if err != nil { return nil, err }
 	_, err = tree.AddRawChanges(appendCtx, objecttree.RawChangesPayload{
 		NewHeads: []string{raw.Id}, RawChanges: []*treechangeproto.RawTreeChangeWithId{raw},
@@ -516,7 +518,7 @@ func (o *Object) StructuralActivationRecordStatus(ctx context.Context, journal *
 	if o.applyGap || o.replaying || !structuralHistorySameSet(entry.NativeParents, tree.Heads()) {
 		return o.structuralActivationFinalReceiptLocked(ctx, tree, journal, entry, "obsolete", false)
 	}
-	if _, _, err = commitguard.PreparedContext(ctx, tree, o.signKey.GetPublic(),
+	if _, _, err = o.structuralPreparedContext(ctx, tree, o.signKey.GetPublic(),
 		&treechangeproto.RawTreeChangeWithId{Id: entry.ChangeID, RawChange: entry.Raw}); err != nil {
 		return nil, err
 	}

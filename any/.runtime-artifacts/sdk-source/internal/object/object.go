@@ -819,6 +819,15 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
 		}
 	}
 
+	// Exact original creation/asset reconciliation above remains read-only.
+	// New generic writes and no-op successes cannot use stale legacy rows
+	// once a signed structural control is present in this native tree.
+	if spec != nil && o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType {
+		if err := o.requireManagedLegacyEditorModeLocked(ctx); err != nil {
+			return WriteResult{}, err
+		}
+	}
+
 	// The precondition runs before the state-dependent pre-flight: a
 	// write built on a stale read is a precondition failure (re-read
 	// and retry), not a validation error against state it never saw.

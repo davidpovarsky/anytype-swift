@@ -118,10 +118,10 @@ func (o *Object) structuralEditorGroupOwnerLocked(ctx context.Context, tree obje
 		binding.ObjectID != tree.Id() || binding.SpaceID != o.spaceId ||
 		binding.AccountID != o.signKey.GetPublic().Account() ||
 		tree.Storage() == nil || tree.Storage().Id() != tree.Id() ||
-		tree.Header() == nil || tree.Header().Id != tree.Id() ||
-		o.plaintextSpecFor(tree) != nil {
+		tree.Header() == nil || tree.Header().Id != tree.Id() {
 		return ErrStructuralEditorGroupRecord
 	}
+	if _, err := o.structuralNativeEncrypted(tree); err != nil { return err }
 	if err := ctx.Err(); err != nil { return err }
 	if o.closed { return ErrClosed }
 	if o.deleted { return ErrDeleted }
@@ -214,12 +214,12 @@ func (o *Object) structuralEditorGroupVerifyPreparedLocked(ctx context.Context,
 	if err!=nil { return nil,err }
 	if change.Id!=entry.ChangeID || change.Identity==nil ||
 		!change.Identity.Equals(o.signKey.GetPublic()) || change.IsSnapshot || change.IsDerived ||
-		change.ReadKeyId=="" || change.SnapshotId!=o.tree.Header().Id ||
+		!o.structuralEnvelopeEncodingMatches(o.tree,change) || change.SnapshotId!=o.tree.Header().Id ||
 		change.DataType!=structural.EditorLifecycleNativeDataType || change.Timestamp!=entry.Timestamp ||
 		!structuralHistorySameSet(change.PreviousIds,entry.NativeParents) {
 		return nil,ErrStructuralEditorGroupRecord
 	}
-	if err=commitguard.CheckPreparedPayload(ctx,o.tree,o.signKey.GetPublic(),raw,entry.Payload,
+	if err=o.structuralCheckPreparedPayload(ctx,o.tree,o.signKey.GetPublic(),raw,entry.Payload,
 		structural.EditorLifecycleNativeDataType,entry.Timestamp);err!=nil { return nil,err }
 	charge,err:=structuralHistoryPayloadCharge(entry.Payload,request.HistoryLimits.RawChangeBytes)
 	if err!=nil { return nil,err }
@@ -420,7 +420,7 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 		current,err:=o.structuralEditorGroupCurrentLocked(ctx,tree,request)
 		if err!=nil { return nil,err }
 		if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
-		if _,_,err=commitguard.PreparedContext(ctx,tree,o.signKey.GetPublic(),
+		if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
 			&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
 		if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 			return nil,err
@@ -435,8 +435,10 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 		return nil,err
 	}
 	timestamp:=ts(0)
+	encrypted,err:=o.structuralNativeEncrypted(tree)
+	if err!=nil { return nil,err }
 	raw,err:=tree.PrepareChange(objecttree.SignableChangeContent{
-		Data:payload,Key:o.signKey,ShouldBeEncrypted:true,
+		Data:payload,Key:o.signKey,ShouldBeEncrypted:encrypted,
 		DataType:structural.EditorLifecycleNativeDataType,Timestamp:timestamp,
 	})
 	if err!=nil { return nil,err }
@@ -468,7 +470,7 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 	native,err=o.structuralEditorGroupVerifyPreparedLocked(ctx,journal,entry,request,payload)
 	if err!=nil { return nil,err }
 	if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
-	if _,_,err=commitguard.PreparedContext(ctx,tree,o.signKey.GetPublic(),
+	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
 		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 		return nil,err
@@ -512,7 +514,7 @@ func (o *Object) CommitStructuralEditorGroup(ctx context.Context,journal *migrat
 		return nil,err
 	}
 	raw:=&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:bytes.Clone(entry.Raw)}
-	appendCtx,_,err:=commitguard.PreparedContext(ctx,tree,o.signKey.GetPublic(),raw)
+	appendCtx,_,err:=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),raw)
 	if err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 		return nil,err
@@ -572,7 +574,7 @@ func (o *Object) StructuralEditorGroupStatus(ctx context.Context,journal *migrat
 	current,err:=o.structuralEditorGroupCurrentLocked(ctx,tree,request)
 	if err!=nil { return nil,err }
 	if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
-	if _,_,err=commitguard.PreparedContext(ctx,tree,o.signKey.GetPublic(),
+	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
 		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw});err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 		return nil,err

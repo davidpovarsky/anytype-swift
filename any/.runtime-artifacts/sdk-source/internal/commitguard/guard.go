@@ -58,6 +58,11 @@ type Guard struct {
 	rendition       *RenditionEnvelope
 	managedDocument bool
 	managedSource   bool
+	// Exact original structural grammar on a verified managed creation-v2 root.
+	// This mode remains distinct from generic managed and encrypted prepared writes.
+	managedStructural *managedStructuralPrepared
+	// Produced only by the original native mode scan under this tree's lock.
+	managedLegacyParents []string
 }
 
 func boundNativeCommitStorage(tree objecttree.ObjectTree) (*nativeCommitStorage, error) {
@@ -200,7 +205,15 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 		(guard.rendition != nil && (guard.inlineFile != nil || guard.file != nil)) {
 		return ErrNativeCommitGuard
 	}
-	if guard.managedSource {
+	if guard.managedStructural != nil {
+		if guard.preparedRaw == nil || guard.managedSource || guard.managedDocument ||
+			guard.inlineFile != nil || guard.file != nil || guard.rendition != nil {
+			return ErrNativeCommitGuard
+		}
+		if _, err = managedStructuralEnvelope(s.header, guard.author, actual.RawTreeChangeWithId(), *guard.managedStructural); err != nil {
+			return err
+		}
+	} else if guard.managedSource {
 		if guard.managedDocument || guard.preparedRaw != nil || guard.inlineFile != nil || guard.file != nil || guard.rendition != nil {
 			return ErrNativeCommitGuard
 		}
@@ -212,6 +225,13 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 		if guard.preparedRaw != nil || guard.inlineFile != nil || guard.file != nil || guard.rendition != nil ||
 			!managedDocumentHeader(s.header) || !managedDocumentChange(change) {
 			return ErrNativeCommitGuard
+		}
+		if len(guard.managedLegacyParents) == 0 || !sameHeads(change.PreviousIds, guard.managedLegacyParents) {
+			return ErrManagedEditorModeUnavailable
+		}
+		storedHeads, readErr := s.Storage.Heads(ctx)
+		if readErr != nil || !sameHeads(storedHeads, guard.managedLegacyParents) {
+			return errors.Join(ErrManagedEditorModeUnavailable, readErr)
 		}
 	} else if guard.inlineFile == nil && guard.file == nil && guard.rendition == nil {
 		if change.ReadKeyId == "" {
@@ -265,7 +285,7 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 	if guard.rendition != nil {
 		readKeyID = guard.rendition.ReadKeyID
 	}
-	if guard.preparedRaw != nil && readKeyID != s.acl.AclState().CurrentReadKeyId() {
+	if guard.preparedRaw != nil && guard.managedStructural == nil && readKeyID != s.acl.AclState().CurrentReadKeyId() {
 		return ErrNativeACLChanged
 	}
 	if guard.inlineFile != nil {
