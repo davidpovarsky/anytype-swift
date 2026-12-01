@@ -132,6 +132,12 @@ struct MacOSProcessAcceptance {
         ]
         do {
             try require(AnyEmbeddedBuild.linked == .pinkhaUnifiedV1, "Verified original native artifact selection required.")
+            if phase == "reopen" {
+                var originalDirectory = ObjCBool(false)
+                try require(fm.fileExists(atPath: nativeDirectory.path, isDirectory: &originalDirectory) &&
+                            originalDirectory.boolValue,
+                            "Reopen requires the existing original native database directory.")
+            }
             let boot = try await runtime.start(dataDirectory: nativeDirectory,
                 network: .custom(nodeconfYAML: offlineNetwork), build: .linked)
             let scope = try AnyManagedIdentityScope(namespace: serviceName, networkID: boot.expectedNetworkID)
@@ -143,10 +149,13 @@ struct MacOSProcessAcceptance {
                 let auth = try await authenticate(runtime, boot: boot)
                 let binding = try AnyManagedIdentityBinding(providerID: provider.identifier,
                     scope: scope, accountID: auth.id, derivationIndex: 1)
+                proof["accountID"] = .string(auth.id)
+                proof["syntheticBindingRecordID"] = .string(binding.recordID)
                 let credential = try AnyManagedIdentityCredential(binding: binding, recoveryMaterial: auth.mnemonic)
                 let enrollment = try await AnyManagedIdentityRecovery.enroll(credential, consent: consent, provider: provider)
                 try require(enrollment.binding == binding && !enrollment.provesCrossDeviceReplication,
                             "Protected identity enrollment was not exact local provider readback.")
+                proof["protectedIdentityEnrolled"] = .bool(true)
                 checks.append("original-keychain-enrollment-without-secret-checkpoint")
                 let client = try boot.dataClient(expectedAccountID: auth.id)
                 let value = try await client.requestJSON(method: "POST", path: ["v1", "spaces"],
@@ -317,6 +326,8 @@ struct MacOSProcessAcceptance {
             proof["checks"] = .array(checks.map(AnyJSON.string))
             proof["failureType"] = .string(String(reflecting: type(of: error)))
             proof["retainedSyntheticNativeDirectory"] = .string(nativeDirectory.path)
+            proof["syntheticNativeDirectoryExists"] = .bool(fm.fileExists(atPath: nativeDirectory.path))
+            proof["nonsecretContinuityExists"] = .bool(fm.fileExists(atPath: stateFile.path))
             proof["retainedNonsecretContinuityPath"] = .string(stateFile.path)
             if let identityError = error as? AnyManagedIdentityError,
                case .unavailable(let status) = identityError {
