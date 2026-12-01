@@ -53,7 +53,8 @@ let package = Package(
             .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinMiniAppsBridge", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinMiniAppsPicker", package: "HanlinSDK", condition: .when(platforms: [.iOS]))
-        ], resources: [.process("Resources")]),
+        ], resources: [.process("Resources")],
+           swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
         .executableTarget(name: "PinkhaAnyHanlinProbe", dependencies: [
             "PinkhaAnyHanlin", "PinkhaHanlinCore", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),
@@ -65,6 +66,7 @@ let package = Package(
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK")
         ])
     ],
-    swiftLanguageModes: [.v6]
+    swiftLanguageModes: [.v6],
+    cxxLanguageStandard: .gnucxx20
 )
 

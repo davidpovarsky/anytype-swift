@@ -271,8 +271,9 @@ rather than returning a drained presentation from the library cache.
 Focused acceptance: AnyManagedEditorMountTests.
 testOriginalEditorMountVerifiesIdentityAndClosesOnlyItsChild creates a disposable
 native account/Space, verifies UUID admission, renders the actual editor through
-a UIHostingController, observes selection, drains/reopens the child and checks
-synchronous parent revocation. It does not assert three installed-app acceptance
+a UIHostingController, observes selection, changes Hebrew text through the
+original editor, verifies its native save event, drains/reopens the child and
+reads the persisted text before checking synchronous parent revocation. It does not assert three installed-app acceptance
 or remote device synchronization.
 
 ### Source-bound Hanlin build correction

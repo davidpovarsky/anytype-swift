@@ -64,6 +64,7 @@
    SWIFT_STRICT_CONCURRENCY = complete; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
   };};
   AA0000000000000000000003 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+   SWIFT_OBJC_INTEROP_MODE = objcxx; CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
    CODE_SIGN_ENTITLEMENTS = "$(PINKHA_MANAGED_APP_ENTITLEMENTS)";
    PRODUCT_BUNDLE_IDENTIFIER = io.pinkha.anynative.dev; PRODUCT_NAME = PinkhaAnyNative; PRODUCT_MODULE_NAME = PinkhaAnyNativeApp; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist;
    INFOPLIST_KEY_CFBundleDisplayName = Pinkha; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -73,6 +74,7 @@
    CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1.0;
   };};
   AA0000000000000000000004 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+   SWIFT_OBJC_INTEROP_MODE = objcxx; CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
    PRODUCT_BUNDLE_IDENTIFIER = io.pinkha.anynative.dev; PRODUCT_NAME = PinkhaAnyNative; PRODUCT_MODULE_NAME = PinkhaAnyNativeApp; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist;
    INFOPLIST_KEY_CFBundleDisplayName = Pinkha; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
    INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -197,6 +199,7 @@
    LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
   };};
   BA0000000000000000000003 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+   SWIFT_OBJC_INTEROP_MODE = objcxx; CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
    SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(PINKHA_MANAGED_TEST_CONDITIONS)";
    PRODUCT_BUNDLE_IDENTIFIER = io.pinkha.anynative.hostedtests; PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_MODULE_NAME = PinkhaAnyNativeTests;
    GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Automatic;
@@ -205,6 +208,7 @@
    LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
   };};
   BA0000000000000000000004 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+   SWIFT_OBJC_INTEROP_MODE = objcxx; CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
    PRODUCT_BUNDLE_IDENTIFIER = io.pinkha.anynative.hostedtests; PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_MODULE_NAME = PinkhaAnyNativeTests;
    GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Automatic;
    TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PinkhaAnyNativeTestHost.app/PinkhaAnyNativeTestHost"; BUNDLE_LOADER = "$(TEST_HOST)";

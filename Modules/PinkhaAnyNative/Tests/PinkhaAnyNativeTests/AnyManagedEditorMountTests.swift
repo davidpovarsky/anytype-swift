@@ -98,6 +98,21 @@ final class AnyManagedEditorMountTests: XCTestCase {
             }
             XCTAssertTrue(events.contains(.selectionChanged(blockIDs: [receipt.firstParagraphID],
                                                             range: NSRange(location: 0, length: 4))))
+            let editedText = text + " — נשמר בעורך המקורי"
+            try editor.changeText(blockID: paragraph.id, source: editedText,
+                displaySelection: NSRange(location: editedText.utf16.count, length: 0),
+                renderedBlock: paragraph)
+            await editor.flush()
+            XCTAssertEqual(editor.writeState, .saved, editor.message ?? "Original editor did not verify its save.")
+            let saved = try XCTUnwrap(editor.read)
+            XCTAssertNotEqual(saved.nativeVersion, read.nativeVersion)
+            let savedParagraph = try XCTUnwrap(saved.snapshot.blocks.first { $0.id == paragraph.id })
+            XCTAssertEqual(Data(savedParagraph.text.utf8), Data(editedText.utf8))
+            for _ in 0..<40 {
+                if events.contains(.writeStateChanged(.saved, nativeVersion: saved.nativeVersion)) { break }
+                try await Task.sleep(for: .milliseconds(25))
+            }
+            XCTAssertTrue(events.contains(.writeStateChanged(.saved, nativeVersion: saved.nativeVersion)))
             await mount.closeAndDrain()
             XCTAssertTrue(mount.isClosed)
             XCTAssertNil(mount.presentation)
@@ -113,6 +128,17 @@ final class AnyManagedEditorMountTests: XCTestCase {
             mountedEditor = reopened
             XCTAssertEqual(reopened.identity, mount.identity)
             XCTAssertFalse(reopened.presentation === editor, "A new host must not receive a drained cached editor.")
+            actualWindow.rootViewController = UIHostingController(rootView:
+                NavigationStack { AnyNativeManagedDocumentView(mount: reopened) })
+            actualWindow.makeKeyAndVisible()
+            let reopenedEditor = try XCTUnwrap(reopened.presentation)
+            for _ in 0..<200 {
+                if reopenedEditor.isMounted, reopenedEditor.read != nil { break }
+                try await Task.sleep(for: .milliseconds(50))
+            }
+            let reopenedRead = try XCTUnwrap(reopenedEditor.read)
+            let reopenedParagraph = try XCTUnwrap(reopenedRead.snapshot.blocks.first { $0.id == paragraph.id })
+            XCTAssertEqual(Data(reopenedParagraph.text.utf8), Data(editedText.utf8))
             lifetime.revoke()
             XCTAssertTrue(reopened.isClosed, "Parent revocation must remove the embedded child synchronously.")
             await lifetime.drain()

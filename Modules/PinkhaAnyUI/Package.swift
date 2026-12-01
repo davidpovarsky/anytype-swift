@@ -35,11 +35,12 @@ let package = Package(
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
             .product(name: "TorahInspectorUI", package: "TorahInspectorKit",
                      condition: .when(platforms: [.iOS, .macOS]))
-        ]),
+        ], swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
         .testTarget(name: "PinkhaAnyUITests", dependencies: [
             "PinkhaAnyUI", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
             .product(name: "DesignKit", package: "DesignKit", condition: .when(platforms: [.iOS]))
-        ])
-    ]
+        ], swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))])
+    ],
+    cxxLanguageStandard: .gnucxx20
 )
 

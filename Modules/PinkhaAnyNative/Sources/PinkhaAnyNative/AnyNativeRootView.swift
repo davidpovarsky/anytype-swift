@@ -597,6 +597,7 @@ fileprivate final class AnyNativeRootModel {
     }
 
     private func didAuthenticate(_ account: AnyNativeAccount) async throws {
+        try Task.checkCancellation()
         self.account = account
         lastAccountID = account.id
         backupAcknowledged = false
@@ -1171,7 +1172,7 @@ fileprivate final class AnyNativeRootModel {
     private func report(_ error: any Error) {
         // Recovery phrases, control tokens, raw responses and private push keys
         // never enter user diagnostics or logs.
-        if account?.pendingManagedRecovery != nil {
+        if !pendingManagedAccounts.isEmpty {
             errorMessage = hasUnavailableManagedRecovery
                 ? AnyUIErrorText.text(
                     "ספק השחזור של החשבון אינו זמין במארח הזה. יש להשתמש באותו ספק ובאותה רשת.",

@@ -28,7 +28,8 @@ let package = Package(
     targets: [
         .target(name: "PinkhaAnyNative", dependencies: ["PinkhaManagedIdentity", "PinkhaSharing", "PinkhaAnyRuntime", "PinkhaAnyUI",
             "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
-            .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin")]),
+            .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin")],
+            swiftSettings: [.interoperabilityMode(.Cxx)]),
         .testTarget(name: "PinkhaAnyNativeTests", dependencies: ["PinkhaManagedIdentity", "PinkhaAnyNative", "PinkhaAnyRuntime", "PinkhaAnyEngine",
             "PinkhaAnyHost", "PinkhaAnyIntegration", "PinkhaAnyUI",
             "PinkhaKit", "PinkhaTorahPresentation",
@@ -39,8 +40,10 @@ let package = Package(
             .product(name: "HanlinMiniAppsBridge", package: "HanlinSDK"),
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK")],
-            swiftSettings: (unifiedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])
+            swiftSettings: [.interoperabilityMode(.Cxx)]
+                + (unifiedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])
                 + (managedUnifiedRuntime ? [.define("PINKHA_MANAGED_UNIFIED_ACCEPTANCE")] : []))
-    ]
+    ],
+    cxxLanguageStandard: .gnucxx20
 )
 
