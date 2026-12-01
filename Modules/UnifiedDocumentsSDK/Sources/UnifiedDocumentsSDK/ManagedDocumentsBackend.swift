@@ -14,6 +14,7 @@ struct ManagedBackendPage: Sendable {
 /// Only this internal seam is doubled by focused SDK tests. Production always borrows the original service.
 protocol ManagedDocumentsBackend: Sendable {
     var accountID: String { get }
+    var nativeNetworkID: String? { get }
     var spaceID: String { get }
     var engineStartedAt: String { get }
     var generation: UUID { get }
@@ -38,6 +39,7 @@ protocol ManagedDocumentsBackend: Sendable {
 struct OriginalManagedDocumentsBackend: ManagedDocumentsBackend {
     let service: AnyManagedWorkspaceService
     var accountID: String { service.scope.accountID }
+    var nativeNetworkID: String? { service.networkID }
     var spaceID: String { service.scope.spaceID }
     var engineStartedAt: String { service.scope.engineStartedAt }
     var generation: UUID { service.scope.generation }
@@ -81,6 +83,8 @@ struct OriginalManagedDocumentsBackend: ManagedDocumentsBackend {
 }
 
 extension ManagedDocumentsBackend {
+    // Old test seams have no native network authority and cannot admit source-v1.
+    var nativeNetworkID: String? { nil }
     func unifiedCapabilities() async throws -> AnyJSON { throw UnifiedDocumentFailure.unsupported(.uncertainWriteReconciliation) }
     func unifiedMutate(objectID: String, body: AnyJSON) async throws -> AnyJSON { throw UnifiedDocumentFailure.unsupported(.uncertainWriteReconciliation) }
     func unifiedQuery(body: AnyJSON) async throws -> AnyJSON { throw UnifiedDocumentFailure.unsupported(.search) }

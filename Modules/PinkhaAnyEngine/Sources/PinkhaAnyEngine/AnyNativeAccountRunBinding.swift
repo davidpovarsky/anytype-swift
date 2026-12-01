@@ -84,7 +84,8 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
             && path[5] == "properties" && path[7] == "set" && path[8] == "any"
         guard settings || localProperty || isRenditionRoute(method: method, path: path)
             || isStructuralRoute(method: method, path: path)
-            || isManagedDocumentRoute(method: method, path: path) else {
+            || isManagedDocumentRoute(method: method, path: path)
+            || isManagedSourceRoute(method: method, path: path) else {
             throw AnyEngineError.invalidOperation("native bound mutation route")
         }
     }
@@ -165,6 +166,21 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
                 (method == "POST" && path[9] == "blocks")
         }
         return method == "PATCH" && path[9] == "blocks"
+    }
+
+
+    /// Source-derived roots use their own exact native contract and routes.
+    /// These paths do not admit ordinary unbound writes or wildcard operations.
+    static func isManagedSourceRoute(method: String, path: [String]) -> Bool {
+        guard path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." &&
+            $0.utf8.count <= 1024 && $0.utf8.allSatisfy({ $0 >= 0x21 && $0 <= 0x7e }) &&
+            !$0.contains("/") && !$0.contains("\\") && !$0.contains("?") &&
+            !$0.contains("#") && !$0.contains("%") }),
+            (7...8).contains(path.count),
+            Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
+            path[5] == "managed-sources" else { return false }
+        if path.count == 7 { return method == "POST" && ["commit", "recover", "resolve"].contains(path[6]) }
+        return method == "GET" && path[7] == "identity"
     }
 
     private static func canonicalManagedCreationUUID(_ value: String) -> Bool {

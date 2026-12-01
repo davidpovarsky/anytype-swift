@@ -79,7 +79,8 @@ public struct AnyHTTPClient: Sendable, CustomStringConvertible, CustomDebugStrin
         binding: AnyNativeAccountRunBinding,
         authorize: @escaping @Sendable () async throws -> Void
     ) async throws -> AnyJSON {
-        guard AnyNativeAccountRunBinding.isManagedDocumentRoute(method: method, path: path),
+        guard (AnyNativeAccountRunBinding.isManagedDocumentRoute(method: method, path: path) ||
+               AnyNativeAccountRunBinding.isManagedSourceRoute(method: method, path: path)),
               hasManagedAuthorization else {
             throw AnyEngineError.invalidOperation("managed document route or authorization")
         }
@@ -91,7 +92,9 @@ public struct AnyHTTPClient: Sendable, CustomStringConvertible, CustomDebugStrin
         try Task.checkCancellation()
         let result = try await rawResponse(method: method, path: path, body: body,
             maximumResponseBytes: 32 << 20, nativeBinding: binding)
-        let isRead = method == "GET" || (method == "POST" && path.last == "query")
+        let isRead = method == "GET" || (method == "POST" &&
+            (path.last == "query" || (AnyNativeAccountRunBinding.isManagedSourceRoute(method: method, path: path) &&
+             ["resolve", "recover"].contains(path.last ?? ""))))
         if isRead {
             try await requireNativeAccountRun(binding)
             try await authorize()
