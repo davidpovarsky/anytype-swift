@@ -33,3 +33,10 @@ Remaining constructor and action audits include original MiniApps/navigation ent
 Apple execution is held because the shared Scaleway Mac remains overloaded. The d5279d963e2ae43d554956981fd7e484e19bdfe4 simulator and macOS native products already exist; this work must reuse them. Required next gates are focused original renderer/projection/owner tests and the real existing-binary macOS SDK probe after queue admission. R10 five and R12 SDK one remain separate accepted evidence and are not rerun merely for this source checkpoint.
 
 No release branch merge, distribution claim, user-data migration, or security/permission change is included.
+
+
+## Prepared presentation checkpoint
+
+The current original controller's prepared path now receives explicit host navigation, settings content, appear/disappear and optional Hanlin/MiniApps callbacks. It does not automatically attach the Heart MiniApps coordinator or instantiate the Heart ObjectSettingsMenuContainer. Missing optional entrypoints are hidden in the original navigation/selection controls. The ordinary Heart path retains the original coordinator, menu and environment navigation. The only change in PinkhaHanlinSelectionEntry.swift is a selection-control visibility setter; its open method and native/Hanlin contracts are untouched.
+
+This is presentation wiring, not accepted MiniApps support on Any. A real host callback must still use the existing Hanlin contracts and same native owner. Native semantic anchors, rich-object routes, text-row service construction and original empty-block replacement behavior remain under source audit before the factory is enabled. Exact file ownership and before/after hashes are in presentation-source-checkpoint.json.

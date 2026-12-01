@@ -38,6 +38,7 @@ struct EditorPageServiceDependencies {
     let quickCaptureTypeSuggestionService: any QuickCaptureTypeSuggestionServiceProtocol
     let mentionObjectsService: any MentionObjectsServiceProtocol
     let spaceViewsStorage: any SpaceViewsStorageProtocol
+    let presentation: EditorPreparedPresentation
     let localEvents: any EditorLocalEventPublishing
     let localTextDrafts: (any EditorLocalTextDraftReceiving)?
 }

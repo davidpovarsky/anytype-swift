@@ -76,7 +76,8 @@ final class EditorPageModuleAssembly: EditorPageModuleAssemblyProtocol {
         let controller = EditorPageController(
             blocksSelectionOverlayView: blocksSelectionOverlayView,
             bottomNavigationManager: bottomNavigationManager,
-            showHeader: showHeader
+            showHeader: showHeader,
+            preparedPresentation: serviceDependencies?.presentation
         )
 
         let router = EditorRouter(
