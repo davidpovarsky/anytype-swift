@@ -14,9 +14,11 @@ public struct AnyManagedDocumentTransport: Sendable {
     }
 
     public let scope: Scope
-    private let client: AnyHTTPClient
-    private let owner: AnyApplicationSession
-    private let binding: AnyNativeAccountRunBinding
+    // Module-internal access lets the typed managed workspace service reuse this
+    // exact authenticated binding and existing owner without opening a session.
+    let client: AnyHTTPClient
+    let owner: AnyApplicationSession
+    let binding: AnyNativeAccountRunBinding
 
     public static func connect(client: AnyHTTPClient, workspace: AnyTorahWorkspace,
                                expectedNetworkID: String) async throws -> Self {
@@ -36,6 +38,32 @@ public struct AnyManagedDocumentTransport: Sendable {
         return .init(scope: .init(accountID: workspace.accountID, spaceID: workspace.spaceID,
             engineStartedAt: owner.engineStartedAt, generation: owner.generation),
             client: client, owner: owner, binding: binding)
+    }
+
+    /// Attach to the application's already selected account/Space owner. The
+    /// product facade never calls close on this borrowed transport; root teardown
+    /// revokes and drains the original owner after presentation invalidation.
+    public static func attach(client: AnyHTTPClient, session: AnyApplicationSession,
+                              expectedNetworkID: String) async throws -> Self {
+        let workspace = session.workspace
+        guard client.hasManagedAuthorization, Self.validComponent(workspace.spaceID),
+              client.expectedAccountID.utf8.elementsEqual(workspace.accountID.utf8) else {
+            throw AnyHostError.wrongWorkspace
+        }
+        let binding = try await session.perform { lease in
+            let binding = try await client.nativeAccountRunBinding(expectedNetworkID: expectedNetworkID)
+            let capability = try await client.requestJSON(method: "GET", path: ["v1", "pinkha", "capabilities"])
+            guard capability["managedPlaintextDocuments"]?.integer == 1,
+                  capability["managedDocumentBoundHTTP"]?.integer == 1 else {
+                throw AnyEngineError.invalidOperation("managed document native contract")
+            }
+            try await client.requireNativeAccountRun(binding)
+            try await lease.validate()
+            return binding
+        }
+        return .init(scope: .init(accountID: workspace.accountID, spaceID: workspace.spaceID,
+            engineStartedAt: session.engineStartedAt, generation: session.generation),
+            client: client, owner: session, binding: binding)
     }
 
     public func validate() async throws {
@@ -118,7 +146,7 @@ public struct AnyManagedDocumentTransport: Sendable {
         }
     }
 
-    private static func validComponent(_ value: String) -> Bool {
+    static func validComponent(_ value: String) -> Bool {
         !value.isEmpty && value != "." && value != ".." && value.utf8.count <= 1024 &&
             value.utf8.allSatisfy { $0 >= 0x21 && $0 <= 0x7e } &&
             !value.contains("/") && !value.contains("\\") &&

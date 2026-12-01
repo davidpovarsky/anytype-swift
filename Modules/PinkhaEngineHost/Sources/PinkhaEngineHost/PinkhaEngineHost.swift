@@ -82,8 +82,9 @@ public struct PinkhaEmbeddedAnyImportedDocumentView: View {
 public final class PinkhaEmbeddedAnyPresentation {
     fileprivate let session: AnyNativePresentationSession
 
-    public init(application: PinkhaEmbeddedAnyApplication) {
-        session = AnyNativePresentationSession(application: application.application)
+    public init(application: PinkhaEmbeddedAnyApplication, managedWorkspace: Bool = false) {
+        session = AnyNativePresentationSession(application: application.application,
+                                               managedWorkspace: managedWorkspace)
     }
 
     public func resume() { session.resume() }
@@ -196,6 +197,16 @@ public struct PinkhaEmbeddedAnyRootView: View {
 
     public init(session: PinkhaEmbeddedAnyPresentation) {
         content = AnyView(AnyNativeRootView(session: session.session))
+    }
+
+    /// Reuses the real account/backup/Space presentation. The supplied session
+    /// is initialized with managedWorkspace:true; ordinary Pinkha keeps its
+    /// existing library when this overload is not selected.
+    public init<Content: View>(session: PinkhaEmbeddedAnyPresentation,
+        @ViewBuilder workspaceContent: @escaping @MainActor (PinkhaEmbeddedManagedWorkspace) -> Content) {
+        content = AnyView(AnyNativeRootView(session: session.session, workspaceContent: { workspace in
+            workspaceContent(PinkhaEmbeddedManagedWorkspace(workspace))
+        }))
     }
 
     public var body: some View { content }

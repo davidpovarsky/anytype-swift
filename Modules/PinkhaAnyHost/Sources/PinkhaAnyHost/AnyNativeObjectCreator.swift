@@ -26,7 +26,7 @@ public struct AnyNativeCreationIdentity: Codable, Equatable, Sendable {
     public init(workspace: AnyTorahWorkspace, mutationID: String,
                 kind: String, fingerprint: String) throws {
         guard Self.isHex(mutationID, count: 32), Self.isHex(fingerprint, count: 64),
-              ["object", "editorBlock", "fileAttachment"].contains(kind) else { throw AnyNativeCreationError.invalidIntent }
+              ["object", "editorBlock", "fileAttachment", "managedDocumentWorkflow"].contains(kind) else { throw AnyNativeCreationError.invalidIntent }
         self.workspace = workspace; self.mutationID = mutationID
         self.kind = kind; self.fingerprint = fingerprint
     }
@@ -259,6 +259,43 @@ public actor AnyNativeObjectCreator {
     public func ensureObject(_ intent: AnyNativeObjectCreationIntent,
         authorize: @escaping @Sendable () async throws -> Void,
         onNativeConfirmed: @escaping @Sendable (String) async throws -> Void = { _ in }
+    ) async throws -> String {
+        try await ensureObjectUsing(intent, authorize: authorize, onNativeConfirmed: onNativeConfirmed,
+            dispatch: dispatch, inspect: inspect, validateContract: validateContract,
+            validateManagedStorage: validateManagedStorage)
+    }
+
+    /// The product workspace reuses this creator and journal. Only the HTTP
+    /// backend changes to the exact captured account/run's dedicated routes.
+    func ensureManagedObject(_ intent: AnyNativeObjectCreationIntent,
+        transport: AnyManagedDocumentTransport,
+        authorize: @escaping @Sendable () async throws -> Void,
+        onNativeConfirmed: @escaping @Sendable (String) async throws -> Void = { _ in }
+    ) async throws -> String {
+        try transport.requireWorkspace(workspace)
+        guard intent.managedPlaintext == true else { throw AnyNativeCreationError.invalidIntent }
+        return try await ensureObjectUsing(intent, authorize: authorize, onNativeConfirmed: onNativeConfirmed,
+            dispatch: { intent, authorize in
+                let value = try await transport.boundRequest(method: "POST", suffix: [],
+                    body: intent.body, authorize: authorize)
+                let id = try value.requireString("objectId")
+                guard AnyManagedDocumentTransport.validComponent(id) else {
+                    throw AnyNativeCreationError.writeUncertain
+                }
+                return id
+            },
+            inspect: { id in try await transport.managedObjectRecord(id: id, authorize: authorize) },
+            validateContract: { _ in try await transport.validate() },
+            validateManagedStorage: { id in try await transport.requireManagedObject(id: id, authorize: authorize) })
+    }
+
+    private func ensureObjectUsing(_ intent: AnyNativeObjectCreationIntent,
+        authorize: @escaping @Sendable () async throws -> Void,
+        onNativeConfirmed: @escaping @Sendable (String) async throws -> Void,
+        dispatch: @escaping @Sendable (AnyNativeObjectCreationIntent, @escaping @Sendable () async throws -> Void) async throws -> String,
+        inspect: @escaping @Sendable (String) async throws -> AnyJSON,
+        validateContract: @escaping @Sendable (AnyNativeObjectCreationIntent) async throws -> Void,
+        validateManagedStorage: @escaping @Sendable (String) async throws -> Void
     ) async throws -> String {
         guard intent.workspace == workspace else { throw AnyHostError.wrongWorkspace }
         try Task.checkCancellation()

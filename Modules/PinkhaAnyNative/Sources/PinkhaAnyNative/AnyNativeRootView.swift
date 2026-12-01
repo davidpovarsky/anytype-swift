@@ -32,8 +32,10 @@ public struct AnyNativeImportedDocumentSummary: Sendable, Identifiable {
 public final class AnyNativePresentationSession {
     fileprivate let model: AnyNativeRootModel
 
-    public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official) {
-        model = AnyNativeRootModel(application: application, network: network)
+    public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
+                managedWorkspace: Bool = false) {
+        model = AnyNativeRootModel(application: application, network: network,
+                                   managedWorkspace: managedWorkspace)
     }
 
     public func resume() { model.resume() }
@@ -129,15 +131,27 @@ public struct AnyNativeRootView: View {
     @State private var model: AnyNativeRootModel
     @Environment(\.scenePhase) private var scenePhase
     private let isActive: Bool
+    private let workspaceContent: (@MainActor (AnyNativeManagedWorkspace) -> AnyView)?
 
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official) {
         _model = State(initialValue: AnyNativeRootModel(application: application, network: network))
         isActive = true
+        workspaceContent = nil
     }
 
     public init(session: AnyNativePresentationSession, isActive: Bool = true) {
         _model = State(initialValue: session.model)
         self.isActive = isActive
+        workspaceContent = nil
+    }
+
+    /// The presentation must be created with managedWorkspace:true. Account,
+    /// backup, Space and background ownership stay in the same native root.
+    public init<Content: View>(session: AnyNativePresentationSession, isActive: Bool = true,
+        @ViewBuilder workspaceContent: @escaping @MainActor (AnyNativeManagedWorkspace) -> Content) {
+        _model = State(initialValue: session.model)
+        self.isActive = isActive
+        self.workspaceContent = { AnyView(workspaceContent($0)) }
     }
 
     public var body: some View {
@@ -152,7 +166,13 @@ public struct AnyNativeRootView: View {
             case .spaces:
                 spacesView
             case .workspace:
-                if let owner = model.workspace, let lifetime = model.presentationLifetime,
+                if let workspaceContent {
+                    if let managed = model.managedWorkspace, managed.isCurrent {
+                        workspaceContent(managed).id(managed.scope.generation)
+                    } else {
+                        ProgressView(AnyUIErrorText.text("סוגרים את המרחב", "Closing your Space"))
+                    }
+                } else if let owner = model.workspace, let lifetime = model.presentationLifetime,
                    let library = model.libraryPresentation,
                    library.session === owner.session, library.lifetime === lifetime {
                     AnyNativeLibraryView(presentation: library,
@@ -345,6 +365,8 @@ fileprivate final class AnyNativeRootModel {
     enum Page: Equatable { case starting, accounts, backup, spaces, workspace }
     let application: AnyNativeApplication
     let network: AnyEmbeddedNetwork
+    let usesManagedWorkspace: Bool
+    var managedWorkspace: AnyNativeManagedWorkspace?
     var page = Page.starting
     var busy = false
     var errorMessage: String?
@@ -380,8 +402,10 @@ fileprivate final class AnyNativeRootModel {
     private var backgroundTask = UIBackgroundTaskIdentifier.invalid
     private var epoch = UUID()
 
-    init(application: AnyNativeApplication, network: AnyEmbeddedNetwork) {
+    init(application: AnyNativeApplication, network: AnyEmbeddedNetwork,
+         managedWorkspace: Bool = false) {
         self.application = application; self.network = network
+        self.usesManagedWorkspace = managedWorkspace
     }
 
     func resume() {
@@ -806,7 +830,28 @@ fileprivate final class AnyNativeRootModel {
         let library = AnyLibraryPresentation(client: owner.client, session: owner.session,
             objects: owner.objects, blocks: owner.blocks, capabilities: owner.capabilities,
             lifetime: lifetime, recovery: recovery, personalNavigation: owner.personalNavigation)
+        let managed: AnyNativeManagedWorkspace?
+        do {
+            if usesManagedWorkspace {
+                let networkID = try await application.selectedDestinationNetworkID(expectedSession: owner.session)
+                let service = try await AnyManagedWorkspaceService.attach(client: owner.client,
+                    session: owner.session, journal: owner.journal, objects: owner.objects,
+                    blocks: owner.blocks, expectedNetworkID: networkID)
+                try Task.checkCancellation()
+                let name = spaces.first { $0.id.utf8.elementsEqual(id.utf8) }?.name ?? ""
+                managed = try AnyNativeManagedWorkspace(service: service, displayName: name,
+                    lifetime: lifetime, closeWorkspace: { [weak self] in
+                        await self?.closeWorkspace(expectedSession: owner.session)
+                    })
+            } else { managed = nil }
+        } catch {
+            lifetime.revoke()
+            await lifetime.drain()
+            try? await application.closeSpace()
+            throw error
+        }
         libraryRecovery = recovery
+        managedWorkspace = managed
         workspace = owner
         presentationLifetime = lifetime
         libraryPresentation = library
@@ -828,6 +873,7 @@ fileprivate final class AnyNativeRootModel {
             self.workspace = nil
             self.presentationLifetime = nil
             self.libraryPresentation = nil
+            self.managedWorkspace = nil
             self.lastSpaceID = nil
             try await self.loadSpaces()
         }
@@ -845,6 +891,7 @@ fileprivate final class AnyNativeRootModel {
             self.workspace = nil
             self.presentationLifetime = nil
             self.libraryPresentation = nil
+            self.managedWorkspace = nil
             self.account = nil
             self.lastAccountID = nil
             self.lastSpaceID = nil
@@ -884,6 +931,7 @@ fileprivate final class AnyNativeRootModel {
             workspace = nil
             presentationLifetime = nil
             libraryPresentation = nil
+            managedWorkspace = nil
             emergency = nil
             account = nil
             started = false
