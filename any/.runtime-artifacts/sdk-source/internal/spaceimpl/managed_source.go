@@ -25,6 +25,9 @@ func sourcePending(binding managedsource.Binding) space.ManagedSourceResult {
 func sourceCurrent(result *space.ManagedSourceResult, snapshot object.ManagedSourceSnapshot) {
 	result.CurrentState = "unavailable"
 	result.CurrentReference = nil
+	if snapshot.IdentityOnly {
+		return
+	}
 	if len(snapshot.PendingOperations) > 0 {
 		result.CurrentState = "partial"
 		return
@@ -147,7 +150,7 @@ func (o *objectService) inspectManagedSourceOnce(ctx context.Context, objectID s
 	if err = o.parent.store.CheckManagedSourceIdentity(ctx, identity); err != nil {
 		return space.ManagedSourceResult{}, err
 	}
-	snapshot, err := obj.CaptureManagedSource(ctx, identity)
+	snapshot, err := obj.CaptureManagedSourceForRead(ctx, identity)
 	if err != nil {
 		return space.ManagedSourceResult{}, err
 	}

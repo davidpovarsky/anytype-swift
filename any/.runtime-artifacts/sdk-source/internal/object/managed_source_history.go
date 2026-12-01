@@ -37,6 +37,7 @@ type ManagedSourceSnapshot struct {
 	ObjectRow, Projection *anyenc.Value
 	Commits               []ManagedSourceCommit
 	HasBootstrap          bool
+	IdentityOnly          bool
 	ProofBytes            int
 	PendingOperations     map[string]bool
 	AssetProofs           map[string]string
@@ -209,7 +210,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 			continue
 		}
 		if len(seen) >= managedSourceProofNodes {
-			return result, managedsource.ErrUnknown
+			return result, managedsource.ErrHistoryCapacity
 		}
 		attached, readErr := o.tree.GetChange(id)
 		if readErr != nil || attached == nil {
@@ -221,7 +222,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 		}
 		total += len(stored.RawChange)
 		if total > managedSourceProofLimit {
-			return result, managedsource.ErrUnknown
+			return result, managedsource.ErrHistoryCapacity
 		}
 		_, full, readErr := managedsource.VerifyEnvelope(o.tree.Header(), stored.RawTreeChangeWithId())
 		if readErr != nil || !sameStructuralEnvelope(full, attached) || !slices.Equal(full.PreviousIds, stored.PrevIds) {
@@ -237,7 +238,7 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 		}
 		total += charge
 		if total > managedSourceProofLimit {
-			return result, managedsource.ErrUnknown
+			return result, managedsource.ErrHistoryCapacity
 		}
 		decoded, _, readErr := decodeManagedSourcePayload(bytes.Clone(full.Data), full.DataType)
 		if readErr != nil {

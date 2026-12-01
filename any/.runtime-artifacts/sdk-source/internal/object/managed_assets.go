@@ -13,6 +13,7 @@ import (
 	"github.com/anyproto/any-store/v2/query"
 	"github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
+	"github.com/anyproto/any-sync-sdk/internal/managedsource"
 	"github.com/anyproto/any-sync-sdk/internal/schema"
 	"github.com/anyproto/any-sync-sdk/space"
 )
@@ -214,6 +215,9 @@ func (o *Object) ReadManagedAsset(ctx context.Context, id string) (space.Managed
 	if err := o.GuardReadyLocked(ctx); err != nil {
 		return space.ManagedAssetReference{}, nil, err
 	}
+	if o.tree.ChangeInfo().ChangeType == managedsource.ChangeType {
+		return o.readManagedSourceAssetLocked(ctx, id)
+	}
 	sourceProofs, err := o.managedSourceAssetProofsLocked(ctx)
 	if err != nil {
 		return space.ManagedAssetReference{}, nil, err
@@ -244,6 +248,9 @@ func (o *Object) ListManagedAssets(ctx context.Context, after string, limit int)
 	defer o.tree.Unlock()
 	if err := o.GuardReadyLocked(ctx); err != nil {
 		return page, err
+	}
+	if o.tree.ChangeInfo().ChangeType == managedsource.ChangeType {
+		return o.listManagedSourceAssetsLocked(ctx, after, limit)
 	}
 	sourceProofs, err := o.managedSourceAssetProofsLocked(ctx)
 	if err != nil {
