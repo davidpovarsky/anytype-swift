@@ -42,6 +42,7 @@ private struct SharedDocuments: View {
     @State private var pending: Creation?
     @State private var editor: AnyDocumentPresentation?
     @State private var showingEditor = false
+    @State private var showingAssets = false
     @State private var busy = false
     @State private var failure: String?
 
@@ -90,7 +91,20 @@ private struct SharedDocuments: View {
                 }
             }
             .navigationDestination(isPresented: $showingEditor) {
-                if let editor, workspace.isCurrent { AnyNativeDocumentView(presentation: editor) }
+                if let editor, workspace.isCurrent {
+                    AnyNativeDocumentView(presentation: editor)
+                        .toolbar {
+                            if let read = editor.read {
+                                Button(AnyUIErrorText.text("קבצים מצורפים משותפים", "Shared attachments"),
+                                       systemImage: "paperclip") { showingAssets = true }
+                                    .accessibilityIdentifier("any-managed-attachments")
+                                    .sheet(isPresented: $showingAssets) {
+                                        AnyNativeSharedAssets(workspace: workspace, objectID: editor.objectID,
+                                                              version: read.nativeVersion)
+                                    }
+                            }
+                        }
+                }
             }
             .task { await load(next: false) }
         }
