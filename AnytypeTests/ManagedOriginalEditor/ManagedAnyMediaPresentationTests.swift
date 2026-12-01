@@ -33,18 +33,47 @@ final class ManagedAnyMediaPresentationTests: XCTestCase {
         let view = BlockImageContentView(frame: .zero)
         let first = try XCTUnwrap(UIImage(systemName: "photo"))
         let second = try XCTUnwrap(UIImage(systemName: "doc"))
-        let imageView = try XCTUnwrap(view.subviews.compactMap { $0 as? UIImageView }.first)
         func configuration(_ image: EditorPreparedImagePresentation) -> BlockImageConfiguration {
             .init(blockId: "native-block-not-a-heart-file", maxWidth: 320,
                   alignment: .right, preparedImage: image, imageViewTapHandler: { _ in })
         }
 
         view.update(with: configuration(.image(first)))
+        let imageView = try XCTUnwrap(view.subviews.compactMap { $0 as? UIImageView }.first)
         XCTAssertTrue(imageView.image === first)
         view.update(with: configuration(.image(second)))
         XCTAssertTrue(imageView.image === second)
         view.update(with: configuration(.unavailable))
         XCTAssertNil(imageView.image)
+    }
+
+    // Exercise the retained target of a late downloader/animation callback.
+    // This is a UIKit ownership fixture, not a live Kingfisher network test.
+    func testRetiredDownloaderViewCannotReplacePreparedOrUnavailablePixels() throws {
+        let view = BlockImageContentView(frame: .zero)
+        let retired = try XCTUnwrap(view.subviews.compactMap { $0 as? UIImageView }.first)
+        let old = try XCTUnwrap(UIImage(systemName: "doc"))
+        let prepared = try XCTUnwrap(UIImage(systemName: "photo"))
+        retired.image = old
+        func configuration(_ image: EditorPreparedImagePresentation) -> BlockImageConfiguration {
+            .init(blockId: "native-block-not-a-heart-file", maxWidth: 320,
+                  alignment: .right, preparedImage: image, imageViewTapHandler: { _ in })
+        }
+
+        view.update(with: configuration(.image(prepared)))
+        let current = try XCTUnwrap(view.subviews.compactMap { $0 as? UIImageView }.first)
+        XCTAssertFalse(current === retired)
+        XCTAssertNil(retired.superview)
+        XCTAssertTrue(retired.isHidden)
+        retired.image = old
+        retired.alpha = 0
+        XCTAssertTrue(current.image === prepared)
+        XCTAssertEqual(current.alpha, 1)
+
+        view.update(with: configuration(.unavailable))
+        retired.image = old
+        XCTAssertNil(current.image)
+        XCTAssertTrue(current.superview === view)
     }
 }
 #endif

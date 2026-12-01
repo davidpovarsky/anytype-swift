@@ -4,7 +4,7 @@
   "sourceBuildAccepted": false,
   "nativeReadThroughNewProvider": "NOT_RUN",
   "originalMountedMedia": "NOT_RUN",
-  "newUIKitComponentCases": 2,
+  "newUIKitComponentCases": 3,
   "componentState": "NOT_RUN",
   "changes": [
     {
@@ -20,12 +20,12 @@
     {
       "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyMediaPresentationTests.swift",
       "beforeSHA256": null,
-      "afterSHA256": "d432b803c9e09a38742d6b68a2c07754a42693deed640d1ebdf7f9a4b03c4ba7"
+      "afterSHA256": "595654f8640f07d5fc89c4393e5db8a282185ed2edcc0757130bf76648917ad8"
     },
     {
       "path": "Tools/ManagedDocuments/OriginalRenderer/PREPARED_MEDIA.md",
       "beforeSHA256": null,
-      "afterSHA256": "2305eccf990d7bb4d99855e89866498c4db1ed668c193af478135e1bc9849754"
+      "afterSHA256": "76ee25a77d8bec5132adf3b4aaa6ee9e5118b8deb5b420a6f9abb9bc1cb21f0a"
     },
     {
       "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/File/BlockFileConfiguration.swift",
@@ -45,8 +45,17 @@
     {
       "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Image/BlockImageContentView.swift",
       "beforeSHA256": "4ddd060cfde174934324087d9bf02ca7fdccc2f0769a2598a826c61888b543cb",
-      "afterSHA256": "5de0f3239a618eb1d24d3a472ac3d05cd19da2ab0f1e3488919cf600f3b06bf5"
+      "afterSHA256": "e4e3369ef139a8ee6cb5a74fbf3bcbb1b0e98175ba3b3ac51cec0d2896e65cf9"
     }
   ],
-  "metadataSource": "Authenticated immutable asset listing; exact provider-local selection; content endpoint independently checks MIME/size/hash/current scope"
+  "metadataSource": "Authenticated immutable asset listing; exact provider-local selection; content endpoint independently checks MIME/size/hash/current scope",
+  "review": {
+    "reviewer": "managed_identity",
+    "finding": "Pinned original Kingfisher queued retrieval/fade can write after cancel",
+    "resolution": "Detach downloader-owned UIImageView on entering prepared mode; current pixels use a new original-layout view",
+    "sourceReviewOnly": true,
+    "runtime": "NOT_RUN",
+    "kingfisherRevision": "3db26ab625d194c38e68c1a40e43d1bc12743fe0",
+    "kingfisherImageViewSourceSHA256": "11828e383e347268b6a902761f840189a859364b9ed5bb0d63c1c2e557274220"
+  }
 }

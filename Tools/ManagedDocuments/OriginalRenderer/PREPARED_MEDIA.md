@@ -1,6 +1,6 @@
 # Prepared native media presentation
 
-Status: SOURCE_ONLY_NOT_COMPILED. The two new UIKit component cases are NOT_RUN.
+Status: SOURCE_ONLY_NOT_COMPILED. The three new UIKit component cases are NOT_RUN.
 Native attachment/asset receipts retain their previous source scope; this slice
 does not re-label them as original-renderer media acceptance.
 
@@ -38,9 +38,16 @@ retires its delivery generation so an already-queued old callback cannot replace
 new prepared metadata.
 
 The original BlockImageContentView accepts an explicit UIImage or unavailable
-state and uses its existing DownloadableImageViewWrapper.setImage(UIImage?)
-method, which cancels any old downloader. Its ordinary fileData constructor
-retains the original Heart image path. Prepared state never enters that path.
+state. Entering prepared mode cancels, hides and detaches the old downloader-owned
+UIImageView and installs a fresh UIImageView with the identical original layout.
+An already queued Kingfisher completion or fade can only mutate the retired view,
+which no longer participates in the visible/accessibility hierarchy. Cancellation
+alone was insufficient in the original pinned Kingfisher8.2.0 path because a queued
+retrieval or already-started transition can still assign old pixels. Repeated
+prepared updates reuse only the new direct-image view. The existing tap closure
+reads the current imageView property. Returning to ordinary mode clears prepared
+pixels and uses the original Heart image path; the next prepared transition again
+retires that downloader-owned view. No wrapper or downloader implementation changed.
 The native helper can derive a display thumbnail bounded to at most4096 pixels
 per side from the exact original asset bytes. It does not convert/rewrite storage.
 
@@ -67,8 +74,8 @@ the PDF or silently converting it into another body format.
 
 Select ManagedAnyMediaPresentationTests.swift explicitly in the derived original
 framework test target. It exercises the actual existing file/image UIKit views
-with prepared fixtures, exact Hebrew/Unicode filenames, replacement and explicit
-unavailable clearing. It is not a native/live/three-application acceptance test.
+with prepared fixtures, exact Hebrew/Unicode filenames, replacement, explicit
+unavailable clearing, and an old callback target that cannot repaint current pixels. It is not a native/live/three-application acceptance test.
 
 The original frozen55f42/d527 framework R2 inputs and tests stay unchanged.
 The four changed original visual leaves plus new adapter/model/test/documentation

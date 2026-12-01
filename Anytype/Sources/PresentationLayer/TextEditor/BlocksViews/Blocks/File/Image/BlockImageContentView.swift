@@ -10,6 +10,7 @@ final class BlockImageContentView: UIView, BlockContentView {
         imageViewTapHandler?(imageView)
     }
     private var currentFile: BlockFile?
+    private var usesPreparedImageView = false
     private var imageViewTapHandler: ((UIImageView) -> Void)?
 
     override init(frame: CGRect) {
@@ -33,30 +34,53 @@ final class BlockImageContentView: UIView, BlockContentView {
     
     func setupUIElements() {
         addGestureRecognizer(tapGesture)
-        imageView.contentMode = .scaleAspectFit
-        imageView.clipsToBounds = true
-        imageView.isUserInteractionEnabled = true
-        imageView.backgroundColor = .Shape.tertiary
-        
-        addSubview(imageView) {
+        installImageView(imageView)
+    }
+
+    private func installImageView(_ view: UIImageView) {
+        view.contentMode = .scaleAspectFit
+        view.clipsToBounds = true
+        view.isUserInteractionEnabled = true
+        view.backgroundColor = .Shape.tertiary
+
+        addSubview(view) {
             $0.pinToSuperview(insets: Layout.imageViewInsets)
             $0.height.equal(to: Layout.imageContentViewDefaultHeight)
         }
     }
+
+    // Cancelling Kingfisher does not retire an already queued completion or
+    // fade transition. Those callbacks may only retain the detached old view;
+    // the current prepared pixels have a distinct presentation owner.
+    private func setPreparedImage(_ image: UIImage?) {
+        currentFile = nil
+        if !usesPreparedImageView {
+            let retiredView = imageView
+            retiredView.isHidden = true
+            retiredView.wrapper.setImage(nil)
+            retiredView.removeFromSuperview()
+            imageView = UIImageView()
+            installImageView(imageView)
+            usesPreparedImageView = true
+        }
+        imageView.image = image
+    }
     
     private func handleFile(configuration: BlockImageConfiguration) {
         if let prepared = configuration.preparedImage {
-            currentFile = nil
             switch prepared {
-            case .unavailable: imageView.wrapper.setImage(nil)
-            case .image(let image): imageView.wrapper.setImage(image)
+            case .unavailable: setPreparedImage(nil)
+            case .image(let image): setPreparedImage(image)
             }
             return
         }
         guard let fileData = configuration.fileData else {
-            currentFile = nil
-            imageView.wrapper.setImage(nil)
+            setPreparedImage(nil)
             return
+        }
+        if usesPreparedImageView {
+            imageView.image = nil
+            usesPreparedImageView = false
         }
         anytypeAssert(
             fileData.state == .done,
