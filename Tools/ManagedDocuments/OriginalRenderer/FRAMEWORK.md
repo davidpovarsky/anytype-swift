@@ -63,3 +63,26 @@ python3 Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py \
 
 No Apple job is launched by preparation. Only the existing PRO-02 Apple build
 owner dispatches builds/tests, and only new or concretely affected gates run.
+
+## Explicit native artifact profiles
+
+Generation requires one exact PINKHA_ANY_NATIVE_ARTIFACT value:
+
+| Selector | Original native input | Profile |
+| --- | --- | --- |
+| verified-unified-managed-v1 | d5279d963e2ae43d554956981fd7e484e19bdfe4 | PinkhaUnifiedManagedRuntimeProfile |
+| verified-unified-managed-source-v1 | 061dde6aa875bd275e1f45ce0763bee6de0d59b1 | PinkhaUnifiedManagedSourceRuntimeProfile |
+
+The selected tracked Swift profile must exist at the actual source HEAD and
+declare the frozen native commit, full source manifest and explicit compilation
+condition. Its exact bytes are added to the generation receipt. The new source-v1
+profile uses the separate ManagedSourceMiddleware artifact and cannot make the
+retained d527 binary qualify for source operations. A checkout without that source
+profile refuses source-v1 generation.
+
+This generator verifies the selected source declaration and graph. It does not
+produce or validate a native binary, establish its link closure, run a native
+session, or accept the renderer UI. The Apple owner must retain the selected
+environment through package resolution and compilation, verify artifact provenance
+and runtime version, and report those results separately. The retained first
+renderer gate on source55f42/d527 keeps its original inputs and receipts.
