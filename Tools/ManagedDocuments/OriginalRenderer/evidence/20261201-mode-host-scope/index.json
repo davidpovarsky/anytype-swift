@@ -1,0 +1,173 @@
+{
+  "schema": "pro02-mode-scope-acceptance-index/1",
+  "sourceCommit": "8b1f9e68c911bfefac38cafb729dee2066f33b43",
+  "sourceCodeCommit": "4f0feaef994ea06d8c9063db7b310c3dbf052dff",
+  "result": "PASS",
+  "newTestMethods": 3,
+  "publicFixtureCompiles": 2,
+  "originalRendererAccepted": false,
+  "nativeRuntimeInvocations": 0,
+  "nativeBuildInvocations": 0,
+  "oldTestMethodsRepeated": 0,
+  "sourceInputArchiveSHA256": "a6817f474994bfa25d818b9cc74f4ef4b27cee3e406ceb1e38c4a35deaec6bea",
+  "sourceManifestSHA256": "a45cf0cdfdca7e48ce18cb140583d4ce4e6ea416574e31b1a2f50b384eb53c44",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "actualTestPhases": {
+    "engine-mode-route": {
+      "selection": "ManagedEditorModeRouteTests/testOnlyExactBoundReadRouteAdmitsModeObservation",
+      "passed": [
+        "-[PinkhaAnyEngineTests.ManagedEditorModeRouteTests testOnlyExactBoundReadRouteAdmitsModeObservation]"
+      ],
+      "exitCode": 0,
+      "seconds": 10.057331125019118,
+      "logSHA256": "603777703e24f360ec53dc16f99ac1e1f952de0f8895515fc1b8f4256b4d40aa"
+    },
+    "host-mode-wire": {
+      "selection": "ManagedEditorModeWireTests",
+      "passed": [
+        "-[PinkhaAnyHostTests.ManagedEditorModeWireTests testActualOriginalNativeWireKeepsModeIdentityAndFrontier]",
+        "-[PinkhaAnyHostTests.ManagedEditorModeWireTests testNativeWireCannotChangeScopeFlagsOrFallbackToLegacy]"
+      ],
+      "exitCode": 0,
+      "seconds": 181.5719519580016,
+      "logSHA256": "b99dbf74b3ea55cd195584e634f031f66212427a140061e74781d4317f62106c"
+    }
+  },
+  "remainingCompile": {
+    "target": "UnifiedDocumentsSDKPublicAPITests",
+    "exitCode": 0,
+    "seconds": 15.294805999961682,
+    "logSHA256": "a1283ffb00c73747e874be26220a4d31423eedb9510e85d7e65f6dc757050fb8"
+  },
+  "firstRunnerFailure": {
+    "result": "VERIFIER_LAYOUT_FAILURE_AFTER_THREE_TESTS_PASSED",
+    "detail": "No compiled original public fixture object host",
+    "receiptSHA256": "1a1df99770eaac3b23a71d3ab68132a6ce839b4322160219ab37f00a01f30fab",
+    "preserved": true
+  },
+  "finalReceiptSHA256": "443c4d8b618f5b93a8254bcd70d69c33ac91836ca687ff8520ac97cb6d11f21e",
+  "hostResolvedSHA256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec",
+  "sdkResolvedSHA256": "e8b31fc102e9db604e29d4e3b9cf580d2ce200e2b46a9a4d92f666e73b9b34f7",
+  "macEvidenceRoot": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor",
+  "sourceGuards": "runtimeQualified and keyboardActivated remain false; source/structural native runtime and UIKit are separate gates",
+  "files": {
+    "input/source.json": {
+      "bytes": 109824,
+      "sha256": "a45cf0cdfdca7e48ce18cb140583d4ce4e6ea416574e31b1a2f50b384eb53c44"
+    },
+    "mode-host-scope-r1/engine-mode-route-Package.resolved": {
+      "bytes": 656,
+      "sha256": "50ddc3fc5398afb197e62f3cd8aa251315dbdd8d9d1d67e0dc665862ef3258af"
+    },
+    "mode-host-scope-r1/engine-mode-route.json": {
+      "bytes": 2076,
+      "sha256": "8c201cd4cb068407b4d47a0c04e08b1a898735aba5a002ee7bac89387a7eb79f"
+    },
+    "mode-host-scope-r1/engine-mode-route.log": {
+      "bytes": 1526,
+      "sha256": "603777703e24f360ec53dc16f99ac1e1f952de0f8895515fc1b8f4256b4d40aa"
+    },
+    "mode-host-scope-r1/host-Package.resolved": {
+      "bytes": 915,
+      "sha256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec"
+    },
+    "mode-host-scope-r1/host-before-Package.resolved": {
+      "bytes": 915,
+      "sha256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec"
+    },
+    "mode-host-scope-r1/host-manifest-resolution.json": {
+      "bytes": 1132,
+      "sha256": "daba873c58f20fd0ddac442c382e284b60c59cc8fb545e2befd0ee85be67f4af"
+    },
+    "mode-host-scope-r1/host-manifest-resolution.log": {
+      "bytes": 347,
+      "sha256": "e198ccbf933eec6d2953dde00f2feb8fd869ab8a6925b8bf90cceebef779ac88"
+    },
+    "mode-host-scope-r1/host-mode-wire-Package.resolved": {
+      "bytes": 915,
+      "sha256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec"
+    },
+    "mode-host-scope-r1/host-mode-wire.json": {
+      "bytes": 11736,
+      "sha256": "4023b1279f4a5711e1a6d5ea0130f613b6b7d38738d54852f1805ad4e794d75c"
+    },
+    "mode-host-scope-r1/host-mode-wire.log": {
+      "bytes": 6071,
+      "sha256": "b99dbf74b3ea55cd195584e634f031f66212427a140061e74781d4317f62106c"
+    },
+    "mode-host-scope-r1/host-target.json": {
+      "bytes": 4665,
+      "sha256": "1fd3ac9f8b6e5e5cae62efe99f82631c994c8ecc332e7b1e047938e0775436f7"
+    },
+    "mode-host-scope-r1/previous-source.json": {
+      "bytes": 75435,
+      "sha256": "0617472323e7271e1e3a2d783ab5edc8224c1d38aa5574b81aa11bc9580ffb07"
+    },
+    "mode-host-scope-r1/result.json": {
+      "bytes": 19573,
+      "sha256": "1a1df99770eaac3b23a71d3ab68132a6ce839b4322160219ab37f00a01f30fab"
+    },
+    "mode-host-scope-r1/sdk-target.json": {
+      "bytes": 411,
+      "sha256": "506fe1983155c12ffee2987aabd462241e50e14e3e4aba8336010cb35451a512"
+    },
+    "mode-host-scope-r1/source.json": {
+      "bytes": 109824,
+      "sha256": "a45cf0cdfdca7e48ce18cb140583d4ce4e6ea416574e31b1a2f50b384eb53c44"
+    },
+    "mode-host-scope-r2/host-Package.resolved": {
+      "bytes": 915,
+      "sha256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec"
+    },
+    "mode-host-scope-r2/result.json": {
+      "bytes": 21317,
+      "sha256": "443c4d8b618f5b93a8254bcd70d69c33ac91836ca687ff8520ac97cb6d11f21e"
+    },
+    "mode-host-scope-r2/sdk-Package.resolved": {
+      "bytes": 915,
+      "sha256": "e8b31fc102e9db604e29d4e3b9cf580d2ce200e2b46a9a4d92f666e73b9b34f7"
+    },
+    "mode-host-scope-r2/sdk-public-provider-compile.json": {
+      "bytes": 2421,
+      "sha256": "2032aaf6f183e532730911b236277f96e4dd771910ce61a5933700b2b8553a59"
+    },
+    "mode-host-scope-r2/sdk-public-provider-compile.log": {
+      "bytes": 1040,
+      "sha256": "a1283ffb00c73747e874be26220a4d31423eedb9510e85d7e65f6dc757050fb8"
+    },
+    "mode-host-scope-r2/sdk-target.json": {
+      "bytes": 411,
+      "sha256": "506fe1983155c12ffee2987aabd462241e50e14e3e4aba8336010cb35451a512"
+    },
+    "public-fixtures/host.d": {
+      "bytes": 33975,
+      "sha256": "7adff77581f60c330ae0e8615af40ac8db7c38a33a5429a9d3a395147685bc00"
+    },
+    "public-fixtures/host.o": {
+      "bytes": 23304,
+      "sha256": "e5d7ff709f794cb743f77fbcaf8194b557f20d460eeb28a4e127c241b27d97b1"
+    },
+    "public-fixtures/sdk.d": {
+      "bytes": 21490,
+      "sha256": "6b24fc23c0512cb223457b32c591d707963283129f227f4ecb2a841e126575c9"
+    },
+    "public-fixtures/sdk.o": {
+      "bytes": 30168,
+      "sha256": "2496a562a9e7279701caf21b44fd6a5d568c79b3cb8c0bbf5ec3c8ec8796111c"
+    },
+    "runners/run-mode-host-scope-r1.py": {
+      "bytes": 11598,
+      "sha256": "f2e963f78bb0f1b18c7bbb741f9f44af592ac3f2689f0e904f971acd19788b47"
+    },
+    "runners/run-mode-host-scope-r2.py": {
+      "bytes": 5700,
+      "sha256": "54f6d9fe2aa89d09c4c9f8b65ba2eda58142c9d9a91446fea01a7552e4cb6e35"
+    }
+  },
+  "packet": {
+    "name": "mode-host-scope-evidence.zip",
+    "bytes": 131129,
+    "sha256": "775d8616f0fcbffb8da7d4d83e25b260789ed9ae358650f87e2c42df41d1e433",
+    "entries": 29
+  }
+}
