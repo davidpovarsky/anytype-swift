@@ -1,4 +1,4 @@
-# Consumer integration — 0.1.0
+# Consumer integration — 0.1.1
 
 Owner: PRO-02. Notebook consumer: PRO-01. Otzaria/editor routing and final product
 acceptance: PRO-03. No consumer-owned files are modified by this package.
@@ -110,3 +110,16 @@ version selection, Hebrew/RTL UI, native editor selection, physical-device and
 full macOS/iOS execution, release approvals, and reversible migration acceptance.
 Native engine/HTTP/network test evidence is coordinated by the PRO-02 root.
 The SDK fixture tests do not qualify those separate product gates.
+
+## 0.1.1 external text recovery
+
+After `apply(edit)` becomes uncertain, retain that exact `UnifiedTextEdit` and call
+`reconcileTextEdit(edit)`. The adapter shares its original native request builder
+between first dispatch and status. It retains the original UUID/reference/block/text/CAS/run,
+sets only `reconcileOnly`, and never retries an absent write. Native absence stays
+`unresolvedWrite(operationID)`; unsupported runtimes refuse before mutation.
+A historical ACK and optional fresh currentSnapshot remain separate; a later
+writer is visible in that snapshot. PRO-01's proposed acceptance policy (exact
+operation/reference, current source/title and usable changed native revision) is
+consistent with this contract. Public constructors support external consumer
+fixtures; production adapter identity/owner/CAS checks are still required.
