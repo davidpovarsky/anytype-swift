@@ -29,7 +29,7 @@ public struct UnifiedDocumentScope: Codable, Hashable, Sendable {
     public let spaceID: String
 
     public init(accountID: String, workspaceID: String, spaceID: String) throws {
-        guard Self.validComponent(accountID), Self.validComponent(workspaceID),
+        guard Self.validComponent(accountID), Self.validWorkspaceID(workspaceID),
               Self.validComponent(spaceID) else { throw UnifiedDocumentFailure.invalidReference }
         self.accountID = accountID; self.workspaceID = workspaceID; self.spaceID = spaceID
     }
@@ -39,6 +39,26 @@ public struct UnifiedDocumentScope: Codable, Hashable, Sendable {
         try self.init(accountID: values.decode(String.self, forKey: .accountID),
                       workspaceID: values.decode(String.self, forKey: .workspaceID),
                       spaceID: values.decode(String.self, forKey: .spaceID))
+    }
+
+    /// Workspace is an original opaque importer identifier, never a URL path
+    /// component. Match the source contract's UTF-8 budget without normalizing.
+    private static func validWorkspaceID(_ value: String) -> Bool {
+        !value.isEmpty && value.utf8.count <= 8192 && !value.utf8.contains(0)
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.accountID.utf8.elementsEqual(rhs.accountID.utf8) &&
+        lhs.workspaceID.utf8.elementsEqual(rhs.workspaceID.utf8) &&
+        lhs.spaceID.utf8.elementsEqual(rhs.spaceID.utf8)
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        // Hash the same exact bytes used by equality. String's canonical
+        // equivalence is not the native source identity contract.
+        hasher.combine(Data(accountID.utf8))
+        hasher.combine(Data(workspaceID.utf8))
+        hasher.combine(Data(spaceID.utf8))
     }
 
     static func validComponent(_ value: String) -> Bool {
