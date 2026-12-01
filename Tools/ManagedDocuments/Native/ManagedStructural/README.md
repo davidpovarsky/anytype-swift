@@ -22,10 +22,16 @@ uses the original encrypted prepared context. The root-class constant's bytes
 remain `itorah-managed-document-v1`; moving its definition to managedintent only
 removes an import cycle so the original verifier can be reused.
 
-Source-v1 structural admission remains unavailable in this foundation. Its
-separate complete bootstrap/typed structural linkage/current importer proof is
-owned by the source identity successor. A pure payload witness is DATA and never
-substitutes for enclosing native signature, historical ACL or complete linkage.
+Source-v1 admission was added in the separately reviewed native-bound successor
+`7622c23320ae694955e2a29ccdc2b6af97a0318c`, with prospective bounds in
+`a61d973ff5897761cbedfacd5819d515b55de903` / `179009b9fdd37e679389f6f62b44474487626383`.
+It reuses the complete original signed bootstrap pair and actual native Store
+account/network/Space binding. A pure payload witness remains DATA and never
+substitutes for native signatures, historical/current ACL, actual storage bytes,
+complete ancestry or the final original append fence. See
+[SOURCE-PREPARED-QUALIFICATION.md](SOURCE-PREPARED-QUALIFICATION.md) for exact
+source pins, the preserved mixed R2 outcome, and the genuine public Store gate
+at `0c5387ee8af52d7446c8e91621d24f8b1c13a40f`.
 
 ## Native mode boundary
 
@@ -56,8 +62,9 @@ success, and again in the original native append context against the exact
 captured native parents. Once any structural control exists, new text, objects
 and asset writes cannot use unchanged legacy rows. Exact historical creation
 reconciliation and immutable asset replay/readback run before this NEW-write
-fence and remain recoverable. Source-specific no-op/final-append closure is a
-separate coordinated successor.
+fence and remain recoverable. Source-specific no-op/final-append closure is
+included in the coordinated source successor described below; historical
+source/asset receipt recovery remains separate from current projection state.
 
 Structural capture itself keeps its original 1 MiB per raw/decoded envelope and
 8 MiB aggregate window. Existing larger asset graphs cannot be structurally
@@ -74,7 +81,10 @@ focused native component results, not full application or Apple acceptance.
 | R1 foundation | Four NEW managed structural guard methods, plus seven directly affected encrypted/current managed controls | 11 top-level methods passed; exit 0; 28.028 seconds |
 | R2 native mode | Two NEW complete-stream/mode/final-parent tests, plus five directly affected generic/creation controls | Seven top-level methods passed; exit 0; 31.335 seconds |
 | Creation-v2 actual ANY Store lifecycle and large-asset mode | Two NEW public-service methods plus one directly affected original encrypted Store reopen regression | Three top-level methods passed; exit 0; 46.904 seconds including compile |
-| Mode service/HTTP/Unified routing | Separate root-owned successor | Pending |
+| Source prepared authority | Four NEW native guard methods plus two affected original controls | Six passed on da61; exact input retained |
+| Source prospective limits | One NEW native count/raw-bound method; one NEW Object seed/epoch budget method plus one affected group control | Guard passed in R2; R2 Object compile failure retained; corrected R3 Object selection passed |
+| Source-v1 actual ANY Store lifecycle | One NEW public-service method on clean 0c538 | Passed in 1.70 seconds; package 1.847 seconds; exit 0 |
+| Mode service/HTTP/Unified routing | Separate root-owned successor | Coherent source HTTP integration is outside this branch's acceptance |
 | Genuine renderer/keyboard activation | Separate original renderer owner | No acceptance claimed here |
 
 R1 log SHA256:

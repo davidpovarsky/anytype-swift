@@ -1,0 +1,236 @@
+{
+  "schema": "pro02-managed-source-structural-evidence-v1",
+  "executedCoreSource": "0c5387ee8af52d7446c8e91621d24f8b1c13a40f",
+  "frozenParent": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+  "nativeSingleStoreLifecycleQualified": true,
+  "sourceStructuralHTTPQualifiedByThisBranch": false,
+  "genuineRendererQualifiedByThisBranch": false,
+  "appleSuccessorQualifiedByThisBranch": false,
+  "productionQualificationFlagsChanged": false,
+  "retainedMixedAttempt": "source-prepared-capacity-r2",
+  "cohorts": {
+    "source-prepared-guard-r1": {
+      "source": "da61c410de52e56d38b0a1dcd411313718383968",
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/commitguard",
+        "./internal/object",
+        "./internal/spaceobjects",
+        "./internal/spaceimpl",
+        "-run",
+        "^(TestManagedSourceStructuralGuardExactBoundNativeAppend|TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode|TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair|TestManagedSourceStructuralGuardRecoversExactHistoryAfterLostReply|TestManagedStructuralGuardExactPreparedNativeDurability|TestPreparedRawNativeDurableStoragePrecedesUpdater)$",
+        "-count=1",
+        "-v",
+        "-timeout=5m",
+        "-p=2"
+      ],
+      "result": {
+        "source": "da61c410de52e56d38b0a1dcd411313718383968",
+        "exitCode": 0,
+        "elapsedSeconds": 32.388,
+        "sourceUnchanged": true,
+        "logSHA256": "7aac9e45c022d1421d94d8f8e4b943299688f1794bad3e0cd33cd6e31c2ed1a0",
+        "inputSHA256": "0c4d2446f76cf9a8f5411fd583e780ad103a31f1ec88887c42d8883a16e99f17"
+      },
+      "files": {
+        "input.json": {
+          "bytes": 2809,
+          "sha256": "0c4d2446f76cf9a8f5411fd583e780ad103a31f1ec88887c42d8883a16e99f17"
+        },
+        "result.json": {
+          "bytes": 299,
+          "sha256": "2110ba081da1b9df2eea9d327fc8c1999971ea40189654d5b4b5ea8985b9e434"
+        },
+        "go-test.log": {
+          "bytes": 4312,
+          "sha256": "7aac9e45c022d1421d94d8f8e4b943299688f1794bad3e0cd33cd6e31c2ed1a0"
+        }
+      },
+      "verdicts": [
+        "=== RUN   TestManagedSourceStructuralGuardExactBoundNativeAppend",
+        "--- PASS: TestManagedSourceStructuralGuardExactBoundNativeAppend (0.08s)",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/unbound_builder",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/bare_derived_root",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/foreign_network",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/foreign_account",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/foreign_Space",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/swapped_pair",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/corrupt_pair",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/stale_frontier",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/generic_source_context",
+        "=== RUN   TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode/creation-v2_context",
+        "--- PASS: TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode (0.51s)",
+        "=== RUN   TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair",
+        "=== RUN   TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair/revoked",
+        "=== RUN   TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair/ACL_advanced",
+        "=== RUN   TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair/cancelled",
+        "=== RUN   TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair/native_frontier_advanced",
+        "=== RUN   TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair/stored_pair_changed",
+        "--- PASS: TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair (0.27s)",
+        "=== RUN   TestManagedSourceStructuralGuardRecoversExactHistoryAfterLostReply",
+        "--- PASS: TestManagedSourceStructuralGuardRecoversExactHistoryAfterLostReply (0.06s)",
+        "=== RUN   TestManagedStructuralGuardExactPreparedNativeDurability",
+        "--- PASS: TestManagedStructuralGuardExactPreparedNativeDurability (0.04s)",
+        "=== RUN   TestPreparedRawNativeDurableStoragePrecedesUpdater",
+        "--- PASS: TestPreparedRawNativeDurableStoragePrecedesUpdater (0.04s)",
+        "PASS",
+        "ok  \tgithub.com/anyproto/any-sync-sdk/internal/commitguard\t1.084s",
+        "PASS",
+        "ok  \tgithub.com/anyproto/any-sync-sdk/internal/object\t0.102s [no tests to run]",
+        "PASS",
+        "ok  \tgithub.com/anyproto/any-sync-sdk/internal/spaceobjects\t0.091s [no tests to run]",
+        "PASS",
+        "ok  \tgithub.com/anyproto/any-sync-sdk/internal/spaceimpl\t0.068s [no tests to run]"
+      ]
+    },
+    "source-prepared-capacity-r2": {
+      "source": "a61d973ff5897761cbedfacd5819d515b55de903",
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/commitguard",
+        "./internal/object",
+        "./internal/spaceobjects",
+        "./internal/spaceimpl",
+        "-run",
+        "^(TestManagedSourceStructuralGuardProspectiveHistoryBounds|TestManagedStructuralControlFutureHistoryBoundsBeforeAppend|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay)$",
+        "-count=1",
+        "-v",
+        "-timeout=5m",
+        "-p=2"
+      ],
+      "result": {
+        "source": "a61d973ff5897761cbedfacd5819d515b55de903",
+        "exitCode": 1,
+        "elapsedSeconds": 23.855,
+        "sourceUnchanged": true,
+        "logSHA256": "7fc5fd4cd88dfc181483262529a91eb3bc4df36fccb00b6d964b2de7c2a6d325",
+        "inputSHA256": "fe713ca6545ee94b10b61e05745bdc079d9d73c9b4e8aba7a45c9641889ba437"
+      },
+      "files": {
+        "input.json": {
+          "bytes": 2314,
+          "sha256": "fe713ca6545ee94b10b61e05745bdc079d9d73c9b4e8aba7a45c9641889ba437"
+        },
+        "result.json": {
+          "bytes": 299,
+          "sha256": "0a2566ff553d22ea9f466ede0bb8d6fa57978f7e081891cd6a246c50a3518e81"
+        },
+        "go-test.log": {
+          "bytes": 958,
+          "sha256": "7fc5fd4cd88dfc181483262529a91eb3bc4df36fccb00b6d964b2de7c2a6d325"
+        }
+      },
+      "verdicts": [
+        "# github.com/anyproto/any-sync-sdk/internal/object",
+        "internal/object/structural_activation_record.go:523:83: undefined: request",
+        "=== RUN   TestManagedSourceStructuralGuardProspectiveHistoryBounds",
+        "=== RUN   TestManagedSourceStructuralGuardProspectiveHistoryBounds/native_node_boundary",
+        "=== RUN   TestManagedSourceStructuralGuardProspectiveHistoryBounds/actual_raw_bytes_plus_candidate",
+        "--- PASS: TestManagedSourceStructuralGuardProspectiveHistoryBounds (4.73s)",
+        "PASS",
+        "ok  \tgithub.com/anyproto/any-sync-sdk/internal/commitguard\t4.936s",
+        "FAIL\tgithub.com/anyproto/any-sync-sdk/internal/object [build failed]",
+        "FAIL\tgithub.com/anyproto/any-sync-sdk/internal/spaceobjects [build failed]",
+        "FAIL\tgithub.com/anyproto/any-sync-sdk/internal/spaceimpl [build failed]",
+        "FAIL"
+      ]
+    },
+    "source-prepared-capacity-r3": {
+      "source": "179009b9fdd37e679389f6f62b44474487626383",
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/object",
+        "./internal/spaceobjects",
+        "./internal/spaceimpl",
+        "-run",
+        "^(TestManagedStructuralControlFutureHistoryBoundsBeforeAppend|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay)$",
+        "-count=1",
+        "-v",
+        "-timeout=5m",
+        "-p=2"
+      ],
+      "result": {
+        "source": "179009b9fdd37e679389f6f62b44474487626383",
+        "exitCode": 0,
+        "elapsedSeconds": 34.32,
+        "sourceUnchanged": true,
+        "logSHA256": "b9649f212cb9a725c53836e13844ba5c4c96fd26f4e404fa325379b628ce660b",
+        "inputSHA256": "f89bfe1d0f0b791fda045a333ae74512689ea39448ddc19adda663dcf50a1391"
+      },
+      "files": {
+        "input.json": {
+          "bytes": 2202,
+          "sha256": "f89bfe1d0f0b791fda045a333ae74512689ea39448ddc19adda663dcf50a1391"
+        },
+        "result.json": {
+          "bytes": 298,
+          "sha256": "2d46cb89618f2c99da0826a6c86eb01cad874c32640d887d5b7b29c2ffec9759"
+        },
+        "go-test.log": {
+          "bytes": 1175,
+          "sha256": "b9649f212cb9a725c53836e13844ba5c4c96fd26f4e404fa325379b628ce660b"
+        }
+      },
+      "verdicts": [
+        "=== RUN   TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay",
+        "--- PASS: TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay (0.30s)",
+        "=== RUN   TestManagedStructuralControlFutureHistoryBoundsBeforeAppend",
+        "=== RUN   TestManagedStructuralControlFutureHistoryBoundsBeforeAppend/seed",
+        "=== RUN   TestManagedStructuralControlFutureHistoryBoundsBeforeAppend/epoch",
+        "--- PASS: TestManagedStructuralControlFutureHistoryBoundsBeforeAppend (0.49s)",
+        "PASS",
+        "ok  \tgithub.com/anyproto/any-sync-sdk/internal/object\t0.905s",
+        "PASS",
+        "ok  \tgithub.com/anyproto/any-sync-sdk/internal/spaceobjects\t0.100s [no tests to run]",
+        "PASS",
+        "ok  \tgithub.com/anyproto/any-sync-sdk/internal/spaceimpl\t0.098s [no tests to run]"
+      ]
+    },
+    "source-store-r1": {
+      "source": "0c5387ee8af52d7446c8e91621d24f8b1c13a40f",
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/pinkha/migrationnative",
+        "-run",
+        "^TestManagedSourceStructuralActualANYStoreLifecycleAndReopen$",
+        "-count=1",
+        "-v",
+        "-timeout=6m",
+        "-p=2"
+      ],
+      "result": {
+        "source": "0c5387ee8af52d7446c8e91621d24f8b1c13a40f",
+        "exitCode": 0,
+        "elapsedSeconds": 15.906,
+        "sourceUnchanged": true,
+        "logSHA256": "86ca6667e0df90c1cdbe5c6086f8bdee2cbfb2a5101c5f20ea6875dc91546957",
+        "inputSHA256": "8ebd216c0c65e5990b6bbb2d1d922a9cd7a936fea6dc90d439940a349cc1cbc3"
+      },
+      "files": {
+        "input.json": {
+          "bytes": 798,
+          "sha256": "8ebd216c0c65e5990b6bbb2d1d922a9cd7a936fea6dc90d439940a349cc1cbc3"
+        },
+        "result.json": {
+          "bytes": 299,
+          "sha256": "43278b15001accc72802a6f05f475cfb4800ad3ac997424e509abcecdfd67e6c"
+        },
+        "go-test.log": {
+          "bytes": 77250,
+          "sha256": "86ca6667e0df90c1cdbe5c6086f8bdee2cbfb2a5101c5f20ea6875dc91546957"
+        }
+      },
+      "verdicts": [
+        "=== RUN   TestManagedSourceStructuralActualANYStoreLifecycleAndReopen",
+        "--- PASS: TestManagedSourceStructuralActualANYStoreLifecycleAndReopen (1.70s)",
+        "PASS",
+        "ok  \tgithub.com/anyproto/any/internal/pinkha/migrationnative\t1.847s"
+      ]
+    }
+  }
+}
