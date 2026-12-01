@@ -99,7 +99,7 @@ func (d *deps) prepareManagedAssets(c echo.Context) (space.Space, space.ManagedD
 	if root == "" || len(root) > 1024 || sp.Id() != c.Param("spaceId") {
 		return nil, nil, "", managedAssetError(c, space.ErrNotFound), true
 	}
-	managed, err := space.IsManagedPlaintextDocument(c.Request().Context(), sp, root)
+	managed, _, err := verifiedBoundManagedDocument(c, sp, root)
 	if err != nil {
 		return nil, nil, "", managedAssetError(c, err), true
 	}
@@ -232,6 +232,10 @@ func currentManagedAssetReader(c echo.Context) error {
 
 func managedAssetError(c echo.Context, err error) error {
 	switch {
+	case errors.Is(err, space.ErrManagedSourceCapacity):
+		return writeError(c, http.StatusRequestEntityTooLarge, "managed_source.capacity",
+			"native source proof capacity exceeded; preserve the original intent and earlier receipts",
+			map[string]any{"originalIntentRequired": true})
 	case errors.Is(err, space.ErrNotFound), errors.Is(err, space.ErrObjectNotFound):
 		return writeError(c, http.StatusNotFound, "managed_asset.not_found", "managed document or attachment is unavailable", nil)
 	case errors.Is(err, space.ErrManagedAssetInvalid):

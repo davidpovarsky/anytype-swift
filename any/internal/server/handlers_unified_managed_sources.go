@@ -69,6 +69,9 @@ func managedSourceOperationError(c echo.Context, err error, operationID string, 
 	switch {
 	case errors.Is(err, space.ErrManagedSourceUnavailable):
 		status, code, message = http.StatusNotImplemented, "managed_source.unavailable", "native source binding is unavailable"
+	case errors.Is(err, space.ErrManagedSourceCapacity):
+		status, code, message = http.StatusRequestEntityTooLarge, "managed_source.capacity",
+			"native source proof capacity exceeded; preserve the original intent and earlier receipts"
 	case errors.Is(err, space.ErrManagedSourceInvalid):
 		status, code, message = http.StatusBadRequest, "managed_source.invalid_intent", "native source intent is invalid"
 	case errors.Is(err, space.ErrManagedSourceScope):
