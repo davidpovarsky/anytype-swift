@@ -1,0 +1,26 @@
+{
+  "run": "PRO-02 managed migration package-r1",
+  "source": {
+    "sourceSHA": "4166258079438921f216428f2dbccfd12c5e4027",
+    "archiveSHA256": "c02e4d4dc652035a265a4edfd93d05650fc7ce273ffa5e38efaa5519e0038c69",
+    "archiveBytes": 5990400
+  },
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-managed-migration-20261201/Modules/UnifiedDocumentsMigration",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-managed-migration-20261201/.build-migration",
+    "--jobs",
+    "4",
+    "--filter",
+    "ManagedMigrationTests"
+  ],
+  "startedAt": 1796140963.7878752,
+  "nativeRuntime": false,
+  "testScope": "new focused migration component cases; original protected journal filesystem; injected native protocol faults",
+  "exitCode": 1,
+  "endedAt": 1796141006.5033169,
+  "logSHA256": "0eb4a6a2dfee9bd269a437a00625bd4247fe71c75ed2ef24da6e74c67c41e405"
+}
