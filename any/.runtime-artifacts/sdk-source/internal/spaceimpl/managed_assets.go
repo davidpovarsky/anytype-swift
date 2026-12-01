@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/anyproto/any-sync-sdk/internal/files/readguard"
+	"github.com/anyproto/any-sync-sdk/internal/managedsource"
 	"github.com/anyproto/any-sync-sdk/internal/object"
 	"github.com/anyproto/any-sync-sdk/space"
 )
@@ -14,7 +15,19 @@ func (s *spaceImpl) managedAssetRoot(ctx context.Context, id string) (*object.Ob
 		return nil, err
 	}
 	if !managed {
-		return nil, space.ErrUnsupported
+		target, loadErr := s.store.Get(ctx, id)
+		if loadErr != nil {
+			return nil, loadErr
+		}
+		if target.Tree() == nil || target.Tree().ChangeInfo().ChangeType != managedsource.ChangeType {
+			return nil, space.ErrUnsupported
+		}
+		// The new derived class is admitted only by its separate signed proof,
+		// actual account/network/Space and current native authority.
+		if _, inspectErr := s.objects.InspectManagedSource(ctx, id); inspectErr != nil {
+			return nil, inspectErr
+		}
+		return target, nil
 	}
 	return s.store.Get(ctx, id)
 }

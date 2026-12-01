@@ -7,6 +7,12 @@ import (
 	"github.com/anyproto/any-sync/util/crypto"
 )
 
+// The source asset lane uses the original native 4 MiB binary asset tier.
+// Codec metadata/frame overhead and the signed native envelope have separate
+// bounded allowances. Immutable source intent journal bounds remain unchanged.
+const MaxAssetPayloadBytes = (4 << 20) + (16 << 10)
+const MaxAssetEnvelopeBytes = MaxAssetPayloadBytes + (4 << 10)
+
 // VerifyRoot establishes deterministic identity only. The derived root is unsigned.
 func VerifyRoot(raw *treechangeproto.RawTreeChangeWithId) (Identity, error) {
 	if raw == nil || raw.Id == "" || len(raw.RawChange) == 0 || len(raw.RawChange) > MaxRootBytes+4096 {
@@ -38,12 +44,15 @@ func VerifyEnvelope(header, raw *treechangeproto.RawTreeChangeWithId) (Identity,
 	if err != nil {
 		return Identity{}, nil, err
 	}
-	if raw == nil || len(raw.RawChange) == 0 || len(raw.RawChange) > MaxEntryBytes {
+	if raw == nil || len(raw.RawChange) == 0 || len(raw.RawChange) > MaxAssetEnvelopeBytes {
 		return Identity{}, nil, ErrCorrupt
 	}
 	full, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), header).Unmarshall(raw, true)
 	if err != nil {
 		return Identity{}, nil, err
+	}
+	if full.DataType != "managed_document_assets" && len(raw.RawChange) > MaxEntryBytes {
+		return Identity{}, nil, ErrCorrupt
 	}
 	if full.Identity == nil || full.Identity.Account() != id.Scope.AccountID || full.IsDerived || full.IsSnapshot ||
 		full.ReadKeyId != "" || full.SnapshotId != header.Id || len(full.PreviousIds) == 0 || len(full.PreviousIds) > 32 ||

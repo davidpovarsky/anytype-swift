@@ -33,6 +33,7 @@ type ManagedSourceSnapshot struct {
 	Commits               []ManagedSourceCommit
 	HasBootstrap          bool
 	PendingOperations     map[string]bool
+	AssetProofs           map[string]string
 	seen                  map[string]bool
 	entries               map[string]*managedSourceHistoryEntry
 }
@@ -150,7 +151,7 @@ func (o *Object) CaptureManagedSource(ctx context.Context, expected managedsourc
 	return o.captureManagedSourceLocked(ctx, expected)
 }
 func (o *Object) captureManagedSourceLocked(ctx context.Context, expected managedsource.Identity) (ManagedSourceSnapshot, error) {
-	result := ManagedSourceSnapshot{entries: map[string]*managedSourceHistoryEntry{}, PendingOperations: map[string]bool{}}
+	result := ManagedSourceSnapshot{entries: map[string]*managedSourceHistoryEntry{}, PendingOperations: map[string]bool{}, AssetProofs: map[string]string{}}
 	if err := ctx.Err(); err != nil {
 		return result, err
 	}
@@ -224,13 +225,27 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 		if readErr != nil || !permissions.CanWrite() {
 			return result, managedsource.ErrCorrupt
 		}
-		if err = ValidateManagedSourcePayload(full.Data, full.DataType); err != nil {
-			return result, err
+		charge, chargeErr := managedSourcePayloadCharge(full.Data, full.DataType)
+		if chargeErr != nil {
+			return result, chargeErr
 		}
-		codec := NewCodec()
-		decoded, readErr := codec.Decode(bytes.Clone(full.Data))
+		total += charge
+		if total > 32<<20 {
+			return result, managedsource.ErrUnknown
+		}
+		decoded, _, readErr := decodeManagedSourcePayload(bytes.Clone(full.Data), full.DataType)
 		if readErr != nil {
 			return result, readErr
+		}
+		if full.DataType == commitguard.ManagedAssetDataset {
+			assetID, fingerprint, assetErr := managedSourceAssetChange(identity, o.tree.Id(), decoded)
+			if assetErr != nil {
+				return result, assetErr
+			}
+			if previous := result.AssetProofs[assetID]; previous != "" && previous != fingerprint {
+				return result, managedsource.ErrConflict
+			}
+			result.AssetProofs[assetID] = fingerprint
 		}
 		trace, readErr := sourceTraceFields(decoded.TraceIds)
 		if readErr != nil {

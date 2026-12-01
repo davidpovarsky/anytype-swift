@@ -132,7 +132,7 @@ func (o *Object) AttachManagedAsset(ctx context.Context, upload space.ManagedAss
 	if upload.Validate() != nil || upload.ValidateContent(data) != nil {
 		return space.ManagedAssetReference{}, space.ErrManagedAssetInvalid
 	}
-	if o.tree == nil || o.tree.ChangeInfo().ChangeType != commitguard.ManagedDocumentChangeType || o.signKey == nil {
+	if !o.managedAssetClass() || o.signKey == nil {
 		return space.ManagedAssetReference{}, space.ErrUnsupported
 	}
 	treeID, account := o.tree.Id(), o.signKey.GetPublic().Account()
@@ -158,11 +158,18 @@ func (o *Object) AttachManagedAsset(ctx context.Context, upload space.ManagedAss
 		}}}}
 	private := context.WithValue(ctx, managedAssetMutationKey{}, true)
 	_, err = o.localWriteIf(private, ch, nil, nil, true, func(ctx context.Context, ctrl *crdt.Controller) error {
+		sourceProofs, proofErr := o.managedSourceAssetProofsLocked(ctx)
+		if proofErr != nil {
+			return proofErr
+		}
 		old, err := ctrl.Lookup(ctx, commitguard.ManagedAssetDataset, id)
 		if err != nil {
 			return err
 		}
 		if old != nil {
+			if proofErr = o.checkManagedSourceAssetRowLocked(sourceProofs, old); proofErr != nil {
+				return proofErr
+			}
 			existing, err := parseManagedAsset(old.GetStringBytes(managedAssetField), old.Get(managedAssetContentField), id, o.spaceId, treeID, account, true)
 			if err != nil || existing.Ref != record.Ref || existing.EditorVersion != upload.IfVersion ||
 				!bytes.Equal(existing.Data, data) {
@@ -196,7 +203,7 @@ func (o *Object) AttachManagedAsset(ctx context.Context, upload space.ManagedAss
 }
 
 func (o *Object) ReadManagedAsset(ctx context.Context, id string) (space.ManagedAssetReference, []byte, error) {
-	if o.tree == nil || o.tree.ChangeInfo().ChangeType != commitguard.ManagedDocumentChangeType {
+	if !o.managedAssetClass() {
 		return space.ManagedAssetReference{}, nil, space.ErrUnsupported
 	}
 	if !space.ValidManagedAssetID(id) {
@@ -207,6 +214,10 @@ func (o *Object) ReadManagedAsset(ctx context.Context, id string) (space.Managed
 	if err := o.GuardReadyLocked(ctx); err != nil {
 		return space.ManagedAssetReference{}, nil, err
 	}
+	sourceProofs, err := o.managedSourceAssetProofsLocked(ctx)
+	if err != nil {
+		return space.ManagedAssetReference{}, nil, err
+	}
 	row, err := o.ctrl.Lookup(ctx, commitguard.ManagedAssetDataset, id)
 	if err != nil {
 		return space.ManagedAssetReference{}, nil, err
@@ -214,13 +225,16 @@ func (o *Object) ReadManagedAsset(ctx context.Context, id string) (space.Managed
 	if row == nil {
 		return space.ManagedAssetReference{}, nil, space.ErrNotFound
 	}
+	if err = o.checkManagedSourceAssetRowLocked(sourceProofs, row); err != nil {
+		return space.ManagedAssetReference{}, nil, err
+	}
 	record, err := parseManagedAsset(row.GetStringBytes(managedAssetField), row.Get(managedAssetContentField), id, o.spaceId, o.tree.Id(), "", true)
 	return record.Ref, record.Data, err
 }
 
 func (o *Object) ListManagedAssets(ctx context.Context, after string, limit int) (space.ManagedAssetPage, error) {
 	page := space.ManagedAssetPage{Assets: []space.ManagedAssetReference{}}
-	if o.tree == nil || o.tree.ChangeInfo().ChangeType != commitguard.ManagedDocumentChangeType {
+	if !o.managedAssetClass() {
 		return page, space.ErrUnsupported
 	}
 	if limit < 1 || limit > space.ManagedAssetMaximumPage || (after != "" && !space.ValidManagedAssetID(after)) {
@@ -229,6 +243,10 @@ func (o *Object) ListManagedAssets(ctx context.Context, after string, limit int)
 	o.tree.Lock()
 	defer o.tree.Unlock()
 	if err := o.GuardReadyLocked(ctx); err != nil {
+		return page, err
+	}
+	sourceProofs, err := o.managedSourceAssetProofsLocked(ctx)
+	if err != nil {
 		return page, err
 	}
 	coll, err := o.ctrl.PeekCollection(ctx, commitguard.ManagedAssetDataset)
@@ -254,6 +272,9 @@ func (o *Object) ListManagedAssets(ctx context.Context, after string, limit int)
 			return space.ManagedAssetPage{}, err
 		}
 		value := row.Value()
+		if err = o.checkManagedSourceAssetRowLocked(sourceProofs, value); err != nil {
+			return space.ManagedAssetPage{}, err
+		}
 		record, err := parseManagedAsset(value.GetStringBytes(managedAssetField), value.Get(managedAssetContentField),
 			value.GetString(crdt.IdField), o.spaceId, o.tree.Id(), "", false)
 		if err != nil {
