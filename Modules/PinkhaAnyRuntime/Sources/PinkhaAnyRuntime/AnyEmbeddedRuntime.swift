@@ -8,20 +8,6 @@ import AnyLib
 #endif
 import PinkhaAnyEngine
 
-public enum AnyEmbeddedRuntimeError: Error, Equatable, Sendable {
-    case invalidConfiguration
-    case alreadyRunning
-    case allocationFailed
-    case randomGenerationFailed(Int32)
-    case startFailed(code: Int32, message: String)
-    case invalidBoundAddress
-    case invalidBoundNetwork
-    case unexpectedVersion
-    case notRunning
-    case controlBusy
-    case controlHTTPStatus(Int)
-    case sessionChanged
-}
 
 /// Selects the native code contract, independently of which network is used.
 /// A native application explicitly requests its linked, qualified application build.
@@ -203,6 +189,7 @@ public struct AnyEmbeddedSession: Sendable, CustomStringConvertible, CustomDebug
 /// This is a real iOS embedded runtime binding, not the application's backend switch.
 public actor AnyEmbeddedRuntime {
     public static let shared = AnyEmbeddedRuntime()
+    private var storeLease: AnyManagedInteropLease?
     private var active: AnyEmbeddedSession?
     private var controlGeneration: UUID?
     private init() {}
@@ -210,11 +197,12 @@ public actor AnyEmbeddedRuntime {
     public func currentSession() -> AnyEmbeddedSession? { active }
 
     public func start(dataDirectory: URL, network: AnyEmbeddedNetwork, build: AnyEmbeddedBuild = .upstreamV050) throws -> AnyEmbeddedSession {
-        guard active == nil else { throw AnyEmbeddedRuntimeError.alreadyRunning }
+        guard active == nil, storeLease == nil else { throw AnyEmbeddedRuntimeError.alreadyRunning }
         guard dataDirectory.isFileURL, dataDirectory.path.hasPrefix("/"),
               dataDirectory.path != "/" else {
             throw AnyEmbeddedRuntimeError.invalidConfiguration
         }
+        let lease = try AnyManagedInteropDirectory.leaseIfShared(dataDirectory)
         let (nodeconf, pushPeer, pushAddresses) = try network.arguments
         #if PINKHA_DUAL_ENGINE_RUNTIME
         let version = PinkhaAnyEmbeddedBridge.version()
@@ -279,6 +267,7 @@ public actor AnyEmbeddedRuntime {
         }
         let session = AnyEmbeddedSession(baseURL: url, engineVersion: version,
             expectedNetworkID: expectedNetworkID, controlToken: token)
+        storeLease = lease
         active = session
         AnyRuntimeEmergencyRegistry.shared.install(session.generation)
         return session
@@ -323,6 +312,7 @@ public actor AnyEmbeddedRuntime {
         AnyRuntimeEmergencyRegistry.shared.clear(active.generation)
         anyNativeStop()
         self.active = nil
+        storeLease = nil
     }
 
     /// Await this while time remains in a background task. The main app's
@@ -333,7 +323,17 @@ public actor AnyEmbeddedRuntime {
         AnyRuntimeEmergencyRegistry.shared.clear(active.generation)
         anyNativeStopNow()
         self.active = nil
+        if storeLease != nil {
+            // StopNow only signals native cancellation. A different process may
+            // acquire this database only after its native teardown really ends.
+            Task.detached {
+                anyNativeStop()
+                await self.didDrainSharedStore()
+            }
+        }
     }
+
+    private func didDrainSharedStore() { storeLease = nil }
 
     private static func read<T>(_ value: inout T) -> String {
         withUnsafePointer(to: &value) { pointer in

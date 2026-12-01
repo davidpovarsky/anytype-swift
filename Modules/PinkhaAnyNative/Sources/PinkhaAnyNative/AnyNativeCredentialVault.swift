@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import PinkhaAnyRuntime
 
 public struct AnyNativeAccount: Codable, Sendable, Equatable, Identifiable {
     public let id: String
@@ -38,11 +39,18 @@ protocol AnyNativeCredentialStoring: Sendable {
 
 struct AnyNativeCredentialVault: AnyNativeCredentialStoring {
     let service: String
+    private let accessGroup: String?
 
     init(service: String) throws {
         guard !service.isEmpty, service.utf8.count <= 200,
               service.allSatisfy({ $0.isASCII && !$0.isWhitespace && !$0.isNewline }) else {
             throw AnyNativeVaultError.malformedCredential
+        }
+        if let scope = try AnyManagedInteropDirectory.scopeID(for: service) {
+            _ = try AnyManagedInteropDirectory.directory(for: scope)
+            accessGroup = AnyManagedInteropDirectory.groupID
+        } else {
+            accessGroup = nil
         }
         self.service = service
     }
@@ -110,8 +118,10 @@ struct AnyNativeCredentialVault: AnyNativeCredentialStoring {
     }
 
     private var base: [CFString: Any] {
-        [kSecClass: kSecClassGenericPassword, kSecAttrService: service,
-         kSecAttrSynchronizable: false]
+        var query: [CFString: Any] = [kSecClass: kSecClassGenericPassword, kSecAttrService: service,
+                                      kSecAttrSynchronizable: false]
+        if let accessGroup { query[kSecAttrAccessGroup] = accessGroup }
+        return query
     }
 
     private func decode(_ data: Data) throws -> AnyNativeCredential {

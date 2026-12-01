@@ -11,8 +11,10 @@ import PinkhaAnyEngine
 /// type metadata as unlinked transitive API in the original application.
 public final class PinkhaEmbeddedAnyApplication: Sendable {
     fileprivate let application: AnyNativeApplication
+    fileprivate let credentialService: String
 
     public init(dataDirectory: URL, credentialService: String) throws {
+        self.credentialService = credentialService
         application = try AnyNativeApplication(dataDirectory: dataDirectory,
                                               credentialService: credentialService)
     }
@@ -20,11 +22,16 @@ public final class PinkhaEmbeddedAnyApplication: Sendable {
 
 public struct PinkhaEmbeddedAnyLaunchConfiguration: Sendable {
     public let dataDirectory: URL
+    public let localDraftDirectory: URL
     public let credentialService: String
 
     public static func current() throws -> Self {
         let configuration = try AnyNativeLaunchConfiguration.current()
-        return Self(dataDirectory: configuration.dataDirectory,
+        let drafts = configuration.usesSharedStore
+            ? try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                          appropriateFor: nil, create: true)
+            : configuration.dataDirectory
+        return Self(dataDirectory: configuration.dataDirectory, localDraftDirectory: drafts,
                     credentialService: configuration.credentialService)
     }
 }
@@ -84,6 +91,7 @@ public final class PinkhaEmbeddedAnyPresentation {
 
     public init(application: PinkhaEmbeddedAnyApplication, managedWorkspace: Bool = false) {
         session = AnyNativePresentationSession(application: application.application,
+                                               network: AnyNativeLaunchConfiguration.network(for: application.credentialService),
                                                managedWorkspace: managedWorkspace)
     }
 

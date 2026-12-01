@@ -64,6 +64,7 @@
    SWIFT_STRICT_CONCURRENCY = complete; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
   };};
   AA0000000000000000000003 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+   CODE_SIGN_ENTITLEMENTS = "$(PINKHA_MANAGED_APP_ENTITLEMENTS)";
    PRODUCT_BUNDLE_IDENTIFIER = io.pinkha.anynative.dev; PRODUCT_NAME = PinkhaAnyNative; PRODUCT_MODULE_NAME = PinkhaAnyNativeApp; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist;
    INFOPLIST_KEY_CFBundleDisplayName = Pinkha; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
    INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

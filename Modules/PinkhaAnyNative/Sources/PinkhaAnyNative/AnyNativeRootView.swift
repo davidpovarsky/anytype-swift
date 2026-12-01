@@ -133,8 +133,10 @@ public struct AnyNativeRootView: View {
     private let isActive: Bool
     private let workspaceContent: (@MainActor (AnyNativeManagedWorkspace) -> AnyView)?
 
-    public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official) {
-        _model = State(initialValue: AnyNativeRootModel(application: application, network: network))
+    public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
+                managedWorkspace: Bool = false) {
+        _model = State(initialValue: AnyNativeRootModel(application: application, network: network,
+                                                       managedWorkspace: managedWorkspace))
         isActive = true
         workspaceContent = nil
     }
@@ -178,6 +180,11 @@ public struct AnyNativeRootView: View {
                     AnyNativeLibraryView(presentation: library,
                         onRequestClose: { await model.closeWorkspace(expectedSession: owner.session) },
                         onManageMembers: { model.showMembers() })
+                        .safeAreaInset(edge: .bottom) {
+                            if let managed = model.managedWorkspace, managed.isCurrent {
+                                AnyNativeSharedLibraryEntry(workspace: managed, library: library)
+                            }
+                        }
                         .id(lifetime.id)
                 } else {
                     ProgressView()

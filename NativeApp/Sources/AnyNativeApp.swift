@@ -8,6 +8,7 @@ import PinkhaAnyNative
 @MainActor
 struct AnyNativeApp: App {
     private let application: AnyNativeApplication?
+    private let launchConfiguration: AnyNativeLaunchConfiguration?
     #if DEBUG
     private let customTypeFixture: NativeCustomTypeFixture?
     private let bookmarkFixture: NativeBookmarkFixture?
@@ -27,8 +28,10 @@ struct AnyNativeApp: App {
             customTypeFixture = fixture
             bookmarkFixture = bookmark
             #endif
+            launchConfiguration = configuration
             application = prepared
         } catch {
+            launchConfiguration = nil
             application = nil
             #if DEBUG
             customTypeFixture = nil
@@ -39,9 +42,11 @@ struct AnyNativeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let application {
+            if let application, let launchConfiguration {
                 #if DEBUG
-                AnyNativeRootView(application: application)
+                AnyNativeRootView(application: application,
+                    network: AnyNativeLaunchConfiguration.network(for: launchConfiguration.credentialService),
+                    managedWorkspace: launchConfiguration.usesSharedStore)
                     .overlay(alignment: .bottom) {
                         if let customTypeFixture {
                             Text("Native custom Type fixture").font(.caption2)
