@@ -55,6 +55,10 @@ message PayloadSignedPeerIds {
     bytes identity = 1;
     // sign of (localPeerId + remotePeerId)
     bytes sign = 2;
+    // Optional read-fence capability of this authenticated peer. This is a
+    // claim carried over TLS, not remote code attestation. The original
+    // signature above still covers only (localPeerId + remotePeerId).
+    string managedReadPolicy = 3;
 }
 
 

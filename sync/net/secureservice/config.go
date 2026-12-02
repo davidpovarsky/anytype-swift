@@ -13,8 +13,11 @@ type configGetter interface {
 }
 
 type Config struct {
-	RequireClientAuth    bool     `yaml:"requireClientAuth"`
-	CompatibleVersions   []uint32 `yaml:"compatibleVersions"`
+	// AdvertiseManagedReadPolicy is enabled only by hosts that install every
+	// managed raw-content read fence. The default preserves no such claim.
+	AdvertiseManagedReadPolicy bool     `yaml:"advertiseManagedReadPolicy"`
+	RequireClientAuth          bool     `yaml:"requireClientAuth"`
+	CompatibleVersions         []uint32 `yaml:"compatibleVersions"`
 }
 
 // CtxAllowAccountCheck upgrades the context to allow identity check on handshake

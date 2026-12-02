@@ -48,7 +48,7 @@ func (n noVerifyChecker) CheckCredential(remotePeerId string, cred *handshakepro
 	}, nil
 }
 
-func newPeerSignVerifier(protoVersion uint32, compatibleProtoVersions []uint32, clientVersion string, account *accountdata.AccountKeys) handshake.CredentialChecker {
+func newPeerSignVerifier(protoVersion uint32, compatibleProtoVersions []uint32, clientVersion string, account *accountdata.AccountKeys) *peerSignVerifier {
 	return &peerSignVerifier{
 		protoVersion:       protoVersion,
 		clientVersion:      clientVersion,
@@ -58,6 +58,7 @@ func newPeerSignVerifier(protoVersion uint32, compatibleProtoVersions []uint32, 
 }
 
 type peerSignVerifier struct {
+	managedReadPolicy  string
 	protoVersion       uint32
 	clientVersion      string
 	account            *accountdata.AccountKeys
@@ -72,8 +73,9 @@ func (p *peerSignVerifier) MakeCredentials(remotePeerId string) *handshakeproto.
 	// this will actually be called only once
 	marshalled, _ := p.account.SignKey.GetPublic().Marshall()
 	msg := &handshakeproto.PayloadSignedPeerIds{
-		Identity: marshalled,
-		Sign:     sign,
+		Identity:          marshalled,
+		Sign:              sign,
+		ManagedReadPolicy: p.managedReadPolicy,
 	}
 	payload, _ := msg.MarshalVT()
 	return &handshakeproto.Credentials{
@@ -85,6 +87,9 @@ func (p *peerSignVerifier) MakeCredentials(remotePeerId string) *handshakeproto.
 }
 
 func (p *peerSignVerifier) CheckCredential(remotePeerId string, cred *handshakeproto.Credentials) (result handshake.Result, err error) {
+	if cred == nil {
+		return handshake.Result{}, handshake.ErrInvalidCredentials
+	}
 	if !slices.Contains(p.compatibleVersions, cred.Version) {
 		err = handshake.ErrIncompatibleVersion
 		return
@@ -117,8 +122,45 @@ func (p *peerSignVerifier) CheckCredential(remotePeerId string, cred *handshakep
 		return
 	}
 	return handshake.Result{
-		Identity:      msg.Identity,
-		ProtoVersion:  cred.Version,
-		ClientVersion: cred.ClientVersion,
+		Identity:          msg.Identity,
+		ManagedReadPolicy: msg.ManagedReadPolicy,
+		ProtoVersion:      cred.Version,
+		ClientVersion:     cred.ClientVersion,
 	}, nil
+}
+
+// opportunisticChecker uses the original account signature whenever a peer
+// supplies it. Legacy SkipVerify peers have neither an account principal nor a
+// managed-read claim. Invalid SignedPeerIds never fall back to legacy behavior.
+type opportunisticChecker struct {
+	signed handshake.CredentialChecker
+	legacy handshake.CredentialChecker
+}
+
+func newOpportunisticChecker(signed, legacy handshake.CredentialChecker) handshake.CredentialChecker {
+	return &opportunisticChecker{signed: signed, legacy: legacy}
+}
+
+func (o *opportunisticChecker) MakeCredentials(remotePeerId string) *handshakeproto.Credentials {
+	return o.signed.MakeCredentials(remotePeerId)
+}
+
+func (o *opportunisticChecker) CheckCredential(remotePeerId string, cred *handshakeproto.Credentials) (handshake.Result, error) {
+	if cred == nil {
+		return handshake.Result{}, handshake.ErrInvalidCredentials
+	}
+	switch cred.Type {
+	case handshakeproto.CredentialsType_SignedPeerIds:
+		return o.signed.CheckCredential(remotePeerId, cred)
+	case handshakeproto.CredentialsType_SkipVerify:
+		result, err := o.legacy.CheckCredential(remotePeerId, cred)
+		if err != nil {
+			return handshake.Result{}, err
+		}
+		result.Identity = nil
+		result.ManagedReadPolicy = ""
+		return result, nil
+	default:
+		return handshake.Result{}, handshake.ErrInvalidCredentials
+	}
 }
