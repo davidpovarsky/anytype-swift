@@ -11,7 +11,16 @@ import HanlinHostContracts
 /// Real Anytype authority, scoped to the presenting scene/route/editor, never to a model-supplied target.
 @MainActor
 final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
+    /// Explicit external READ containment. The receiving window owns this
+    /// validator and resolves its real native prompt controller. It grants no
+    /// consent and never satisfies a local ChatPresentation's mount guard.
+    struct ExternalReadMount {
+        let validate: @MainActor () throws -> Void
+        let promptController: @MainActor () throws -> UIViewController
+    }
+
     let session: HanlinHostSession
+    private let externalReadMount: ExternalReadMount?
     private weak var presenter: UIViewController?
     private weak var promptOwner: PinkhaHanlinChatController?
     private weak var scene: UIWindowScene?
@@ -37,7 +46,8 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
     private let lifecycle = Container.shared.objectLifecycleService()
 
     init(presenter: UIViewController, routeOwner: SpaceHubCoordinatorViewModel,
-         conversationID: UUID, locale: Locale) throws {
+         conversationID: UUID, locale: Locale,
+         externalReadMount: ExternalReadMount? = nil) throws {
         guard let scene = presenter.viewIfLoaded?.window?.windowScene,
               let spaceID = routeOwner.currentSpaceId, !spaceID.isEmpty else { throw HanlinHostError.invalidContext }
         let accountID = Container.shared.accountManager().account.id
@@ -50,6 +60,7 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
         guard document != nil || selected.isEmpty else { throw HanlinHostError.invalidContext }
         let snapshot = try document.map { try Self.project(document: $0, selection: selected) }
         self.presenter = presenter
+        self.externalReadMount = externalReadMount
         self.scene = scene
         self.routeOwner = routeOwner
         self.sourceEditor = editor
@@ -73,7 +84,7 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
             Task { @MainActor in self?.returnHandoff?.cancel() }
         }
         try validate(session.context)
-        editor?.pinkhaHanlinPresentationID = session.id
+        if externalReadMount == nil { editor?.pinkhaHanlinPresentationID = session.id }
         installInvalidation(document: document, selection: selection, routeOwner: routeOwner, scene: scene)
     }
 
@@ -85,6 +96,7 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
     }
 
     func installPromptOwner(_ controller: PinkhaHanlinChatController) throws {
+        guard externalReadMount == nil else { throw HanlinHostError.denied }
         try validate(session.context)
         guard controller.presentation.session == session,
               controller.viewIfLoaded?.window?.windowScene === scene else { throw HanlinHostError.staleContext }
@@ -93,8 +105,14 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
 
     func requestContextReadConsent() async throws {
         try validate(session.context)
-        guard objectWasBound, let presenter = promptOwner else { throw HanlinHostError.denied }
-        try await readConsent.request(from: presenter, locale: Locale(identifier: session.context.localeIdentifier)) { [weak self] in
+        guard objectWasBound else { throw HanlinHostError.denied }
+        let presenter: UIViewController
+        if let externalReadMount { presenter = try externalReadMount.promptController() }
+        else if let promptOwner { presenter = promptOwner }
+        else { throw HanlinHostError.denied }
+        try validate(session.context)
+        try await readConsent.request(from: presenter, locale: Locale(identifier: session.context.localeIdentifier),
+                                      externalRead: externalReadMount != nil) { [weak self] in
             guard let self else { throw HanlinHostError.staleContext }
             try self.validate(self.session.context)
         }
@@ -198,7 +216,11 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
         try validateOriginalSource(context)
         // Once the original prompt owner is bound, every read/write/Allow also
         // requires its current modal or embedded native mount and live scope.
-        if let promptOwner { try promptOwner.presentation.validateInstallation(for: session) }
+        if let externalReadMount {
+            try externalReadMount.validate()
+            // A host callback can synchronously revoke the captured source.
+            try validateOriginalSource(context)
+        } else if let promptOwner { try promptOwner.presentation.validateInstallation(for: session) }
     }
 
     /// Native ownership only. The sole post-close caller records a previously authorized UI receipt.

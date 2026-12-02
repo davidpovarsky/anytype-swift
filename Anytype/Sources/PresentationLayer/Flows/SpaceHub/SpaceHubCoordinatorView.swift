@@ -8,23 +8,17 @@ import UIKit
 struct SpaceHubCoordinatorView: View {
     @Environment(\.keyboardDismiss) private var keyboardDismiss
     @Environment(\.dismissAllPresented) private var dismissAllPresented
+    @Environment(\.scenePhase) private var scenePhase
     
     @State private var model: SpaceHubCoordinatorViewModel
-    @State private var hanlinBridge: HanlinBridgeHostScene
-    @Environment(\.scenePhase) private var scenePhase
+    private let bridgeOwner: PinkhaHanlinBridgeWindowOwner
 
-    /// Setup runs only from the original settings' explicit Connect action.
-    /// The account/session owner supplies genuine authority and checked drain.
-    /// Without that owner, the original settings remain reachable and unconfigured.
-    init(makeBridgeInstallation: (@MainActor @Sendable (SpaceHubCoordinatorViewModel) async throws -> HanlinBridgeHostInstallation)? = nil) {
+    /// Production passes the owner retained ABOVE this replaceable Home. The
+    /// default remains useful for an unconfigured Preview without native auth.
+    init(bridgeOwner: PinkhaHanlinBridgeWindowOwner = .init()) {
         let model = SpaceHubCoordinatorViewModel()
-        let factory: HanlinBridgeHostScene.InstallationFactory?
-        if let makeBridgeInstallation {
-            factory = { try await makeBridgeInstallation(model) }
-        } else { factory = nil }
         _model = State(initialValue: model)
-        _hanlinBridge = State(initialValue: HanlinBridgeHostScene(appDisplayName: "Pinkha",
-            deviceDisplayName: UIDevice.current.name, makeInstallation: factory))
+        self.bridgeOwner = bridgeOwner
     }
 
     private struct BridgeSource: Hashable {
@@ -37,17 +31,19 @@ struct SpaceHubCoordinatorView: View {
     
     var body: some View {
         content
-            .hanlinBridgeHost(hanlinBridge, settingsPlacement: .topInset)
-            .onChange(of: bridgeSource) { _, _ in _ = hanlinBridge.suspend() }
+            .hanlinBridgeHost(bridgeOwner.scene, settingsPlacement: .topInset)
+            .environment(\.pinkhaHanlinBridgeWindowOwner, bridgeOwner)
+            .onChange(of: bridgeSource) { _, _ in bridgeOwner.suspend() }
             .task(id: bridgeSource) {
-                await hanlinBridge.contextChanged()
-                guard !Task.isCancelled else { return }
-                await hanlinBridge.setAvailability(scenePhase == .active ? .visible : .background)
+                await bridgeOwner.sourceChanged(in: model)
             }
             .onAppear {
+                bridgeOwner.mountHub(model)
+                bridgeOwner.recordVisibility(scenePhase == .active)
                 model.keyboardDismiss = keyboardDismiss
                 model.dismissAllPresented = dismissAllPresented
             }
+            .onDisappear { bridgeOwner.hubDidDisappear(model) }
             .onChange(of: model.navigationPath) { model.onPathChange() }
         
             .taskWithMemoryScope { await model.setup() }

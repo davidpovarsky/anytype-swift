@@ -25,6 +25,7 @@ final class TorahEditorNativeHanlinOwner {
     @ObservationIgnored private weak var routeOwner: SpaceHubCoordinatorViewModel?
     @ObservationIgnored private weak var session: TorahEditorSession?
     @ObservationIgnored private var conversationID = UUID()
+    private var externalReadClaim: UUID?
     @ObservationIgnored private let makePresentation: MakePresentation
     @ObservationIgnored private var current: (id: UUID, embedding: TorahEditorHanlinEmbedding, presentation: PinkhaHanlinChatPresentation)?
     @ObservationIgnored private var preparing: [UUID: PinkhaHanlinChatPresentation] = [:]
@@ -60,7 +61,7 @@ final class TorahEditorNativeHanlinOwner {
     }
 
     var capability: TorahInspectorAICapability? {
-        guard isAttached else { return nil }
+        guard isAttached, externalReadClaim == nil else { return nil }
         let identity = attachmentID
         return TorahInspectorAICapability(id: "pinkha-native-editor-" + identity.uuidString,
             onContextRetired: { [weak self] id in self?.retire(id) }
@@ -195,8 +196,48 @@ final class TorahEditorNativeHanlinOwner {
         }
     }
 
-    private func validateAttachment(_ identity: UUID) throws {
+    /// The real editor/window owner captures this before waiting for any prior
+    /// native work. An open local chat/Return surface must close normally first.
+    func externalReadConversationID(attachment: UUID) throws -> UUID {
+        try validateExternalReadPreparation(attachment: attachment)
+        return conversationID
+    }
+
+    func validateExternalReadPreparation(attachment: UUID) throws {
+        try validateAttachment(attachment, requiresLocalAI: false)
+        guard current == nil, preparing.isEmpty, sourcePreparations.isEmpty,
+              awaitingDismissal.isEmpty else { throw HanlinHostError.denied }
+    }
+
+    func drainBeforeExternalRead(attachment: UUID) async throws {
+        try validateExternalReadPreparation(attachment: attachment)
+        do { try await drainPriorPresentations() }
+        catch { throw PinkhaHanlinExternalSessionError.originalNativeDrainFailed }
+        try validateExternalReadPreparation(attachment: attachment)
+    }
+
+    func claimExternalRead(attachment: UUID) throws -> UUID {
+        try validateExternalReadPreparation(attachment: attachment)
+        guard externalReadClaim == nil else { throw HanlinHostError.denied }
+        let claim = UUID()
+        externalReadClaim = claim
+        return claim
+    }
+
+    func validateExternalReadClaim(_ claim: UUID, attachment: UUID) throws {
+        guard externalReadClaim == claim else { throw HanlinHostError.staleContext }
+        try validateExternalReadPreparation(attachment: attachment)
+    }
+
+    /// Only the actual external host's successful checked drain releases this
+    /// local UI exclusion. A cancellation/requested dismissal is insufficient.
+    func releaseExternalReadClaim(_ claim: UUID) {
+        if externalReadClaim == claim { externalReadClaim = nil }
+    }
+
+    private func validateAttachment(_ identity: UUID, requiresLocalAI: Bool = true) throws {
         guard isAttached, attachmentID == identity, let editor, let session, let routeOwner,
+              !requiresLocalAI || externalReadClaim == nil,
               let model = editor.viewModel, let scene = editor.viewIfLoaded?.window?.windowScene,
               scene.activationState == .foregroundActive,
               !editor.isBeingDismissed, !editor.isMovingFromParent,

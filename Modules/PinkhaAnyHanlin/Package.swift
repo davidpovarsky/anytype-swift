@@ -57,6 +57,8 @@ let package = Package(
             .product(name: "Markdown", package: "swift-markdown")
         ]),
         .target(name: "PinkhaHanlinUI", dependencies: [
+            .product(name: "HanlinExternalBridge", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             "PinkhaHanlinCore", "PinkhaAnyHanlin", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),
@@ -79,6 +81,8 @@ let package = Package(
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK")
         ]),
         .testTarget(name: "PinkhaAnyHanlinTests", dependencies: [
+            .product(name: "HanlinExternalBridge", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinAgentCore", package: "HanlinSDK"),
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
             .target(name: "PinkhaHanlinUI", condition: .when(platforms: [.iOS])),

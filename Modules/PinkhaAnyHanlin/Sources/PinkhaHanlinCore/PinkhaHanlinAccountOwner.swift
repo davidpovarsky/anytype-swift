@@ -25,6 +25,15 @@ public protocol PinkhaHanlinOwnedPresentation: AnyObject, Sendable {
     func revokeAndDrain() async
 }
 
+/// An authenticated window registers before its first external factory can
+/// suspend. It is not a host session: pending factories must also be revoked
+/// and JOINED by the original account/engine close barrier.
+@MainActor
+public protocol PinkhaHanlinOwnedExternalLifetime: AnyObject, Sendable {
+    func revokeExternalLifetime()
+    func drainExternalLifetime() async throws
+}
+
 /// One implementation owns journals and revocation for both engines. A native account may
 /// exist in both engines; closing one host must not revoke or erase the other's metadata.
 @MainActor
@@ -49,7 +58,19 @@ public final class PinkhaHanlinAccountOwner {
         let account: AccountKey
         let task: Task<PinkhaHanlinWriteJournal, Error>
     }
+    private struct ExternalLifetime {
+        weak var value: (any PinkhaHanlinOwnedExternalLifetime)?
+        let account: AccountKey
+    }
+    private struct ExternalConfigurationRetirement {
+        let owner: ObjectIdentifier
+        let task: Task<Void, any Error>
+    }
     private var presentations: [UUID: Presentation] = [:]
+    private var externalLifetimes: [ObjectIdentifier: ExternalLifetime] = [:]
+    private var externalRetirements: [ObjectIdentifier: Task<Void, any Error>] = [:]
+    private var externalConfigurationRetirements: [AccountKey: ExternalConfigurationRetirement] = [:]
+    private var failedExternalDrains = Set<AccountKey>()
     private var journals: [String: Opening] = [:]
     private var closedAccounts = Set<AccountKey>()
     private var removingAccounts = Set<AccountKey>()
@@ -59,7 +80,8 @@ public final class PinkhaHanlinAccountOwner {
 
     public func isAvailable(account: String, app: String = PinkhaHanlinEngineNamespace.heart) -> Bool {
         PinkhaHanlinEngineNamespace.supports(app) && !inactiveEngines.contains(Data(app.utf8)) &&
-            !closedAccounts.contains(AccountKey(app: app, account: account))
+            !closedAccounts.contains(AccountKey(app: app, account: account)) &&
+            !failedExternalDrains.contains(AccountKey(app: app, account: account))
     }
 
     public func isAvailable(namespace: HanlinConversationNamespace) -> Bool {
@@ -74,6 +96,82 @@ public final class PinkhaHanlinAccountOwner {
     }
 
     public func unregister(_ id: UUID) { presentations[id] = nil }
+
+    public func registerExternalLifetime(_ owner: any PinkhaHanlinOwnedExternalLifetime,
+                                         account: String,
+                                         app: String = PinkhaHanlinEngineNamespace.heart) throws {
+        guard !account.isEmpty, isAvailable(account: account, app: app) else {
+            throw HanlinHostError.staleContext
+        }
+        externalLifetimes = externalLifetimes.filter { $0.value.value != nil }
+        let id = ObjectIdentifier(owner)
+        let key = AccountKey(app: app, account: account)
+        guard externalRetirements[id] == nil,
+              externalLifetimes[id].map({ $0.account == key }) ?? true else {
+            throw HanlinHostError.staleContext
+        }
+        externalLifetimes[id] = .init(value: owner, account: key)
+    }
+
+    /// The caller may unregister only after its own checked window retirement.
+    public func unregisterExternalLifetime(_ owner: any PinkhaHanlinOwnedExternalLifetime) {
+        externalLifetimes[ObjectIdentifier(owner)] = nil
+    }
+
+    public func ownsExternalLifetime(_ owner: any PinkhaHanlinOwnedExternalLifetime) -> Bool {
+        externalLifetimes[ObjectIdentifier(owner)]?.value === owner
+    }
+
+    /// Window disposal uses the SAME account owner to retain its checked task.
+    /// A failed window cannot disappear with its SwiftUI State and allow a new
+    /// root to evade the original account's unresolved native work.
+    public func retireExternalLifetime(_ owner: any PinkhaHanlinOwnedExternalLifetime) -> Task<Void, any Error> {
+        let id = ObjectIdentifier(owner)
+        if let existing = externalRetirements[id] { return existing }
+        guard let entry = externalLifetimes[id], entry.value === owner else {
+            return Task { throw HanlinHostError.staleContext }
+        }
+        let task = Task<Void, any Error> { @MainActor [self, owner] in
+            do { try await owner.drainExternalLifetime() }
+            catch {
+                failedExternalDrains.insert(entry.account)
+                throw error
+            }
+            if externalLifetimes[id]?.value === owner { externalLifetimes[id] = nil }
+            externalRetirements[id] = nil
+        }
+        externalRetirements[id] = task // Retain before a revocation callback can reenter.
+        owner.revokeExternalLifetime()
+        return task
+    }
+
+    /// The authenticated configuration owner clears its live configuration
+    /// BEFORE calling this. Revoke all of its actual windows synchronously and
+    /// join their original P3/native barriers, excluding the caller to avoid a
+    /// configuration -> account -> configuration self-join. This admits no new
+    /// session or configuration; the caller still awaits its own checked lifetime.
+    public func retireExternalConfiguration(account: String,
+                                            app: String = PinkhaHanlinEngineNamespace.heart,
+                                            excluding owner: any PinkhaHanlinOwnedExternalLifetime)
+        -> Task<Void, any Error> {
+        let key = AccountKey(app: app, account: account)
+        let id = ObjectIdentifier(owner)
+        guard let registration = externalLifetimes[id], registration.value === owner,
+              registration.account == key else { return Task { throw HanlinHostError.staleContext } }
+        if let existing = externalConfigurationRetirements[key] {
+            guard existing.owner == id else { return Task { throw HanlinHostError.staleContext } }
+            return existing.task
+        }
+        let windows = retainedExternalLifetimes { $0 == key }.filter { $0.1 !== owner }
+        let task = Task<Void, any Error> { @MainActor [self] in
+            try await drainExternal(windows)
+            externalConfigurationRetirements[key] = nil
+        }
+        externalConfigurationRetirements[key] = .init(owner: id, task: task)
+        // Store the actual task before a native revocation callback can reenter.
+        for (_, lifetime) in windows { lifetime.revokeExternalLifetime() }
+        return task
+    }
 
     public func owns(_ presentation: any PinkhaHanlinOwnedPresentation) -> Bool {
         presentations[presentation.session.id]?.value === presentation
@@ -105,13 +203,17 @@ public final class PinkhaHanlinAccountOwner {
         defer { drainingEngines.remove(key) }
         inactiveEngines.insert(key)
         let owned = presentations.values.filter { $0.account.app == key }.compactMap(\.value)
+        let external = retainedExternalLifetimes { $0.app == key }
         for presentation in owned { presentation.invalidate() }
+        for (_, lifetime) in external { lifetime.revokeExternalLifetime() }
         for presentation in owned { await presentation.revokeAndDrain() }
+        try await drainExternal(external)
     }
 
     public func activateEngine(_ app: String) throws {
         let key = Data(app.utf8)
-        guard PinkhaHanlinEngineNamespace.supports(app), !drainingEngines.contains(key) else {
+        guard PinkhaHanlinEngineNamespace.supports(app), !drainingEngines.contains(key),
+              !failedExternalDrains.contains(where: { $0.app == key }) else {
             throw HanlinHostError.staleContext
         }
         inactiveEngines.remove(key)
@@ -120,7 +222,7 @@ public final class PinkhaHanlinAccountOwner {
     public func accountDidOpen(_ account: String, app: String = PinkhaHanlinEngineNamespace.heart) throws {
         let key = AccountKey(app: app, account: account)
         guard PinkhaHanlinEngineNamespace.supports(app), !removingAccounts.contains(key),
-              !drainingAccounts.contains(key) else {
+              !drainingAccounts.contains(key), !failedExternalDrains.contains(key) else {
             throw HanlinHostError.staleContext
         }
         closedAccounts.remove(key)
@@ -136,10 +238,13 @@ public final class PinkhaHanlinAccountOwner {
         defer { drainingAccounts.remove(key) }
         closedAccounts.insert(key)
         let owned = presentations.values.filter { $0.account == key }.compactMap(\.value)
+        let external = retainedExternalLifetimes { $0 == key }
         // Revoke all presentations before the first suspension, then await each
         // concrete SDK/native owner before an engine or account may be replaced.
         for presentation in owned { presentation.invalidate() }
+        for (_, lifetime) in external { lifetime.revokeExternalLifetime() }
         for presentation in owned { await presentation.revokeAndDrain() }
+        try await drainExternal(external)
         guard removeData else { return }
         guard removingAccounts.insert(key).inserted else { throw HanlinHostError.staleContext }
         defer { removingAccounts.remove(key) }
@@ -150,5 +255,25 @@ public final class PinkhaHanlinAccountOwner {
         }
         try await PinkhaHanlinWriteJournal.removeAccountData(account, app: app)
         for (id, _) in openings { journals[id] = nil }
+    }
+
+    private func retainedExternalLifetimes(_ includes: (AccountKey) -> Bool)
+        -> [(AccountKey, any PinkhaHanlinOwnedExternalLifetime)] {
+        // Capture strongly BEFORE revocation callbacks or any presentation await.
+        externalLifetimes.values.filter { includes($0.account) }.compactMap { lifetime in
+            lifetime.value.map { (lifetime.account, $0) }
+        }
+    }
+
+    private func drainExternal(_ owned: [(AccountKey, any PinkhaHanlinOwnedExternalLifetime)]) async throws {
+        var failure: (any Error)?
+        for (account, lifetime) in owned {
+            do { try await lifetime.drainExternalLifetime() }
+            catch {
+                failedExternalDrains.insert(account)
+                failure = failure ?? error
+            }
+        }
+        if let failure { throw failure }
     }
 }

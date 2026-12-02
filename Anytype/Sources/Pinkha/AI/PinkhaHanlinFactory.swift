@@ -13,13 +13,15 @@ final class PinkhaHanlinPresentationBuilder {
     func make(presenter: UIViewController, routeOwner: SpaceHubCoordinatorViewModel,
               conversationID: UUID, locale: Locale = .autoupdatingCurrent,
               persistenceFactory: PinkhaHanlinConversationPersistence.Factory?) throws -> PinkhaHanlinChatPresentation {
-        try PinkhaHanlinChatPresentation(presenter: presenter, routeOwner: routeOwner,
+        try PinkhaHanlinExternalReadExclusion.requireLocalPresentationAllowed(presenter)
+        return try PinkhaHanlinChatPresentation(presenter: presenter, routeOwner: routeOwner,
             conversationID: conversationID, locale: locale, persistenceFactory: persistenceFactory)
     }
 
     func make(presenter: UIViewController, routeOwner: SpaceHubCoordinatorViewModel,
               conversationID: UUID, locale: Locale = .autoupdatingCurrent) throws -> PinkhaHanlinChatPresentation {
-        try PinkhaHanlinChatPresentation(presenter: presenter, routeOwner: routeOwner,
+        try PinkhaHanlinExternalReadExclusion.requireLocalPresentationAllowed(presenter)
+        return try PinkhaHanlinChatPresentation(presenter: presenter, routeOwner: routeOwner,
             conversationID: conversationID, locale: locale)
     }
 }
