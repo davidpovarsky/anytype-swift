@@ -28,11 +28,14 @@ func managedRootClass(raw *treechangeproto.RawTreeChangeWithId) (class string, m
 		return "", false, ErrManagedReadClassification
 	}
 	root, err := objecttree.UnmarshallRoot(raw)
-	if err != nil || root == nil || root.SpaceId == "" {
+	if err != nil || root == nil {
 		return "", false, ErrManagedReadClassification
 	}
 	switch root.ChangeType {
 	case managedDocumentRootClass, managedSourceRootClass:
+		if root.SpaceId == "" {
+			return "", false, ErrManagedReadClassification
+		}
 		return root.ChangeType, true, nil
 	default:
 		if strings.HasPrefix(root.ChangeType, "itorah-managed-") {
@@ -59,6 +62,12 @@ func newManagedTreeReadState(t objecttree.ObjectTree, spaceID string, configurat
 	class, managed, err := managedRootClass(t.Header())
 	if err != nil {
 		return nil, err
+	}
+	if !managed {
+		// The original signed/derived-root validator did not require SpaceId
+		// metadata on every historical class. This passive state adds no new
+		// admission requirement to those original, already validated roots.
+		return &managedTreeReadState{tree: t, spaceID: spaceID, configuration: configuration}, nil
 	}
 	root, err := objecttree.UnmarshallRoot(t.Header())
 	if err != nil || root.SpaceId != spaceID || t.Id() != t.Header().Id ||
@@ -113,6 +122,9 @@ func (s *syncTree) managedReadPermit() (*managedTreeReadPermit, error) {
 }
 
 func captureManagedTreeRead(t objecttree.ObjectTree, spaceID string) (*managedTreeReadPermit, error) {
+	if t == nil {
+		return nil, ErrManagedReadClassification
+	}
 	_, managed, err := managedRootClass(t.Header())
 	if err != nil {
 		return nil, err
