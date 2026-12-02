@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import plistlib
 import re
 import subprocess
 import xml.etree.ElementTree as ET
@@ -277,6 +278,36 @@ def main():
         "membershipExceptions": [excluded_entry], "target": framework_id})
     source_group.setdefault("exceptions", []).append(exception)
 
+    # The inert probe has its own explicit scene manifest. UIKit supplies the
+    # real UIWindowScene; the probe never constructs a session or native owner.
+    probe_info_path = args.project_name + ".xcodeproj/ProbeHost-Info.plist"
+    probe_info = {
+        "CFBundleExecutable": "$(EXECUTABLE_NAME)",
+        "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+        "CFBundleInfoDictionaryVersion": "6.0",
+        "CFBundleName": "$(PRODUCT_NAME)",
+        "CFBundlePackageType": "APPL",
+        "CFBundleShortVersionString": "1.0",
+        "CFBundleVersion": "1",
+        "LSRequiresIPhoneOS": True,
+        "UILaunchScreen": {},
+        "UIApplicationSupportsIndirectInputEvents": True,
+        "UIApplicationSceneManifest": {
+            "UIApplicationSupportsMultipleScenes": False,
+            "UISceneConfigurations": {
+                "UIWindowSceneSessionRoleApplication": [{
+                    "UISceneConfigurationName": "PRO02 Original Editor Probe",
+                    "UISceneClassName": "UIWindowScene",
+                    "UISceneDelegateClassName":
+                        "$(PRODUCT_MODULE_NAME).PreparedEditorProbeSceneDelegate",
+                }],
+            },
+        },
+    }
+    probe_info_bytes = plistlib.dumps(probe_info, fmt=plistlib.FMT_XML)
+    if plistlib.loads(probe_info_bytes) != probe_info:
+        raise AssertionError("probe Info.plist did not round-trip")
+
     configurations = objects[app["buildConfigurationList"]]["buildConfigurations"]
     def config_list(label, kind):
         ids = []
@@ -310,8 +341,8 @@ def main():
                                  "SKIP_INSTALL": "NO", "BUILD_LIBRARY_FOR_DISTRIBUTION": "NO",
                                  "DYLIB_INSTALL_NAME_BASE": "@rpath"})
             if kind == "host":
-                settings.update({"INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
-                                 "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES"})
+                settings.update({"GENERATE_INFOPLIST_FILE": "NO",
+                                 "INFOPLIST_FILE": probe_info_path})
             if kind == "test":
                 settings.update({"TEST_HOST": "$(BUILT_PRODUCTS_DIR)/" + HOST + ".app/" + HOST,
                                  "BUNDLE_LOADER": "$(TEST_HOST)", "ENABLE_TESTING_SEARCH_PATHS": "YES"})
@@ -421,6 +452,7 @@ def main():
         if key not in allowed_original_changes and objects[key] != value:
             raise AssertionError("unexpected original graph edit: " + key)
     (output / "project.pbxproj").write_bytes(generated)
+    (repo / probe_info_path).write_bytes(probe_info_bytes)
     workspace = output / "project.xcworkspace"
     workspace.mkdir(exist_ok=True)
     (workspace / "contents.xcworkspacedata").write_text('<?xml version="1.0" encoding="UTF-8"?><Workspace version="1.0"><FileRef location="self:"/></Workspace>\n')
@@ -478,6 +510,10 @@ def main():
         "excludedOriginalEntry": "Anytype/Sources/" + excluded_entry,
         "excludedApplicationResources": excluded_app_resources,
         "probeSource": {"path": probe_path, "sha256": sha(probe_bytes)},
+        "probeInfoPlist": {"path": probe_info_path, "sha256": sha(probe_info_bytes),
+            "sceneLifecycle": "UIKit-provided UIWindowScene",
+            "sceneConfigurationName": "PRO02 Original Editor Probe",
+            "sceneDelegateClass": HOST + ".PreparedEditorProbeSceneDelegate"},
         "sourceMembership": "original current filesystem-synchronized Sources minus sole application entry",
         "packageProducts": sorted({objects[key]["productName"] for key in products}),
         "originalApplicationEntryIncluded": False,
