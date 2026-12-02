@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -449,19 +450,22 @@ func TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals(t *testing.T) {
 		f := newTorahQuoteNativeFixture(t)
 		epoch := torahNativeEpoch(t, f, t.Name())
 		refused := false
-		// Deterministic owned opaque DATA avoids the old highly compressible
-		// carrier to charge more bytes per genuinely signed ancestor under
-		// the SAME original 64 MiB raw/decrypted/decoded prefix limit. Limits
-		// and the 4-minute context stay unchanged; this is owned fixture DATA.
+		// Deterministic owned DATA retains the same 60,000-byte carrier charge.
+		// Its original source grammar requires UTF-8: encode 45,000 digest
+		// bytes as 60,000 ASCII bytes instead of passing raw SHA-256 bytes.
+		// The original limits, 64 attempts and 4-minute context stay unchanged.
 		for i := 0; i < 64; i++ {
 			before := torahNativeRead(t, f, epoch)
 			input := torahNativeCaptureInputFromRead(t, f, epoch, fmt.Sprintf("budget-candidate-%d", i), before.Editor)
-			carrier := make([]byte, 60000)
-			for offset := 0; offset < len(carrier); offset += sha256.Size {
+			entropy := make([]byte, 45000)
+			for offset := 0; offset < len(entropy); offset += sha256.Size {
 				block := sha256.Sum256([]byte(fmt.Sprintf("owned-native-prefix/%d/%d", i, offset)))
-				copy(carrier[offset:], block[:])
+				copy(entropy[offset:], block[:])
 			}
-			input.Source.OriginalCarrier = carrier
+			input.Source.OriginalCarrier = []byte(base64.StdEncoding.EncodeToString(entropy))
+			require.Len(t, input.Source.OriginalCarrier, 60000)
+			_, sourceErr := structural.OwnTorahQuoteSourceCapture(input.Source)
+			require.NoError(t, sourceErr, "the aggregate fixture must first satisfy the original UTF-8 source DATA grammar")
 			compound := torahNativeCapture(t, f, input)
 			request := torahNativeRequest(t, f, compound)
 			appends := f.storage.appends
