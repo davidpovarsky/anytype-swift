@@ -1,0 +1,645 @@
+{
+  "contract": "pinkha-native-prefix-reuse-source-v1",
+  "state": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "baseCommit": "e22f5db580795c62d86c8ab4da92c425a3c19b03",
+  "baseTree": "09c4543b81bdfae585fe39daa09fcc408f02f513",
+  "worktree": "/mnt/development/projects/pro02-native-prefix-reuse-20261202",
+  "baseSourceClosure": {
+    "path": "/mnt/development/projects/evidence/pro02-native-replay-invocation-20261202/source-r1/source-closure.json",
+    "bytes": 1446981,
+    "sha256": "1935cd6d6af7251ca3c25f5460be0af46c598c779dd7f95b85323bd099503263",
+    "mode": 436,
+    "fileCount": 5329
+  },
+  "scope": {
+    "productionPaths": [
+      "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_projection.go"
+    ],
+    "newTestPaths": [
+      "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_prefix_reuse_test.go"
+    ],
+    "newDocumentationPaths": [
+      "Tools/ManagedDocuments/TorahAtomic/PrefixReuse/v1/PREFIX-REUSE.md",
+      "Tools/ManagedDocuments/TorahAtomic/PrefixReuse/v1/source-inputs.json"
+    ],
+    "noCRDTChange": true,
+    "noAuthorityOrCommitCache": true,
+    "maximumPurePrefixEntriesPerInvocation": 2
+  },
+  "codeDelta": [
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_projection.go",
+      "before": {
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_projection.go",
+        "bytes": 15226,
+        "sha256": "30f2cecdb3126de47611ec5f6a5b7512f40271778b0852f7f8844c2235e78748",
+        "gitMode": "100644",
+        "gitBlob": "a55eb4861f970a51d55e6cac14296b571a3395d9"
+      },
+      "after": {
+        "bytes": 17052,
+        "sha256": "d82f99b11d700560ac4749f1eaaedb341c6a94ff7175bbc7126139b922a6c5b6",
+        "gitMode": "100644"
+      }
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_prefix_reuse_test.go",
+      "before": null,
+      "after": {
+        "bytes": 5226,
+        "sha256": "6bc29a29bbcb3c6904dd5a6b1f3a18e04b6e8378a770214dd4e883b0e50d7600",
+        "gitMode": "100644"
+      }
+    }
+  ],
+  "guide": {
+    "path": "Tools/ManagedDocuments/TorahAtomic/PrefixReuse/v1/PREFIX-REUSE.md",
+    "bytes": 10409,
+    "sha256": "0a7bb3a2b276c08759f4461f502e846b2532fba4edc63ebfa198903be02ee9ed",
+    "gitMode": "100644"
+  },
+  "changedFunction": {
+    "symbol": "torahQuoteVerifyInputWindow",
+    "beforeBytes": 3292,
+    "beforeSHA256": "a1c7332be3e22995f64c0e756710fc17548785d5c43c561103b8ee1e20282912",
+    "afterBytes": 5118,
+    "afterSHA256": "9ba1db6bde590768b920f1d27fd43f56633b426414f9696608ff502cf9f8be2b"
+  },
+  "originalPerCandidateEvidenceTraversalChargeBlock": {
+    "bytes": 1557,
+    "sha256": "31482218efbb37ecd952eaaeceae6f86eb4144782704180699d85794d942565b",
+    "byteIdentical": true,
+    "originalOrderPreserved": true
+  },
+  "allOtherProductFunctionBytesExact": true,
+  "moduleLocks": [
+    {
+      "path": "any/.runtime-artifacts/sdk-source/go.mod",
+      "bytes": 6001,
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+      "gitMode": "100644"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/go.sum",
+      "bytes": 34431,
+      "sha256": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052",
+      "gitMode": "100644"
+    },
+    {
+      "path": "any/go.mod",
+      "bytes": 8371,
+      "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+      "gitMode": "100644"
+    },
+    {
+      "path": "any/go.sum",
+      "bytes": 44111,
+      "sha256": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948",
+      "gitMode": "100644"
+    },
+    {
+      "path": "go.work",
+      "bytes": 80,
+      "sha256": "865cb1c5300767b9849ad3d2d669af239b66a50aeda717e4c4bda47e991a2672",
+      "gitMode": "100644"
+    },
+    {
+      "path": "go.work.sum",
+      "bytes": 27345,
+      "sha256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "heart/go.mod",
+      "bytes": 16328,
+      "sha256": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661",
+      "gitMode": "100644"
+    },
+    {
+      "path": "heart/go.sum",
+      "bytes": 133594,
+      "sha256": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80",
+      "gitMode": "100644"
+    },
+    {
+      "path": "sync/go.mod",
+      "bytes": 4875,
+      "sha256": "96983c2f5049da7d3498911edab02509fb2f29a7314951224b9f4095f70ece85",
+      "gitMode": "100644"
+    },
+    {
+      "path": "sync/go.sum",
+      "bytes": 31033,
+      "sha256": "e9a0cde84666cc9b41ef668b6e4960e892864704c44ad72b8370061c7679ab71",
+      "gitMode": "100644"
+    }
+  ],
+  "aggregateFixture": {
+    "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_native_test.go",
+    "bytes": 37053,
+    "sha256": "6c19f81b32930e6f3c604495f50f79f17c334f729bb04821b6297ab4ab9c440e",
+    "gitMode": "100644",
+    "gitBlob": "f81f2e5e2c3f1936550cf24879b468056e60f97f"
+  },
+  "allOriginalTestBodiesAndModesExact": true,
+  "modeIdentityDefinition": "Git executable mode; the one actual POSIX checkout-mode difference is retained in external custody",
+  "unchangedCalleeWitnesses": [
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_replay.go",
+      "bytes": 5025,
+      "sha256": "00c8cf0c4eac79d4e805d83597f934bb47dab674decbd2445e614e2d93f8f6ae",
+      "gitMode": "100644",
+      "symbols": [
+        {
+          "symbol": "structuralReplayOwnsTreeLocked",
+          "startLine": 23,
+          "endLine": 26,
+          "bytes": 226,
+          "sha256": "7896a1b94a20f4815b834544db6dc05b9e870194634c364828022ee643c3cf80"
+        },
+        {
+          "symbol": "replayStructuralActivationRecordLocked",
+          "startLine": 33,
+          "endLine": 89,
+          "bytes": 3390,
+          "sha256": "8a405d1d7d378e86f058170d18338f17f778db6332da84b402a1c370a2568308"
+        }
+      ]
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_epoch.go",
+      "bytes": 14326,
+      "sha256": "b925d73e584d74fa3f180354c0b44462c7742e205ff0096853d1da9206a2e6a6",
+      "gitMode": "100644",
+      "symbols": [
+        {
+          "symbol": "verifyStructuralEditorEpochAtTreeLocked",
+          "startLine": 184,
+          "endLine": 282,
+          "bytes": 5525,
+          "sha256": "eab229ca7c6fcc9ade4fc051c14b468addbd06e9d5bdc400a9854416c3fb6cf5"
+        }
+      ]
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_structural_reader.go",
+      "bytes": 2164,
+      "sha256": "06995a38daf4b017b6af07ab74cdf57f1f521c4f9b5eeadecd54faaab844396c",
+      "gitMode": "100644",
+      "symbols": [
+        {
+          "symbol": "structuralSourceReaderFenceLocked",
+          "startLine": 47,
+          "endLine": 59,
+          "bytes": 593,
+          "sha256": "1b87ae1480e8d71605384e7174972ce6f66c0a57c80b8f0933727b08f2587535"
+        }
+      ]
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_history.go",
+      "bytes": 20609,
+      "sha256": "846668f60ea6b7c25e99a529804ab1c3c20b947eaa98df70b7023d4116304a07",
+      "gitMode": "100644",
+      "symbols": [
+        {
+          "symbol": "captureStructuralHistoryLocked",
+          "startLine": 97,
+          "endLine": 354,
+          "bytes": 14174,
+          "sha256": "7ac6a1c43d887cd9d21e31570cbe14478ad72affa2110603b4866250eef5e89b"
+        }
+      ]
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_prefix.go",
+      "bytes": 13898,
+      "sha256": "04990dc94f1f0ffa56ddb308c2667b7c982249ca957419c128f5ec2fd6ebe74e",
+      "gitMode": "100644",
+      "symbols": []
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_projection.go",
+      "bytes": 11534,
+      "sha256": "0bf00e98ee8b58139a381d0256269195892a9c7219bb8e9b9df777c8d57780bf",
+      "gitMode": "100644",
+      "symbols": [
+        {
+          "symbol": "structuralEditorVerifiedBatch",
+          "startLine": 70,
+          "endLine": 92,
+          "bytes": 1206,
+          "sha256": "f8ee3f18c6b69f22a4a1a2f6fc6d92503a3d791e9fea161ec9f8846962634c2e"
+        }
+      ]
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/native_replay_cohort.go",
+      "bytes": 3420,
+      "sha256": "a17decb46b912c274c9d862dddc2b3eadedeb590445ab53150f02dfd5d7f69e5",
+      "gitMode": "100644",
+      "symbols": [
+        {
+          "symbol": "orderNativeReplay",
+          "startLine": 18,
+          "endLine": 64,
+          "bytes": 1503,
+          "sha256": "708275ae85636f781a22d12c3dc2e1c18585307d93dcacce889ec74085cb0724"
+        },
+        {
+          "symbol": "applyNativeReplayCohorts",
+          "startLine": 66,
+          "endLine": 112,
+          "bytes": 1299,
+          "sha256": "1d2e384d28bee2df0dd56a3ff7a31c73f0258ef2509cd2668b43065674299cdf"
+        }
+      ]
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_read.go",
+      "bytes": 11118,
+      "sha256": "7d9e0ebee76e9d4fba7b1f35bd6c886d0df0339a478458aa71ea006561af1758",
+      "gitMode": "100644",
+      "symbols": []
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_managed.go",
+      "bytes": 6649,
+      "sha256": "c39cfee8dd15073f956a786b3a53e9935c83d45ab10c95336a3636f1ae2e0a52",
+      "gitMode": "100644",
+      "symbols": []
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_projection.go",
+      "bytes": 22387,
+      "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16",
+      "gitMode": "100644",
+      "symbols": [
+        {
+          "symbol": "structuralProjectionIDs",
+          "startLine": 123,
+          "endLine": 135,
+          "bytes": 393,
+          "sha256": "dca2b62732b9c81e89eea63345b2dde8d5b8e6139bf1daa9c5ba8b0314d8ff49"
+        }
+      ]
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay.go",
+      "bytes": 7877,
+      "sha256": "17db6183faa79a0695f2c4a9be49ada03e123605ff3e220502afb755609426f0",
+      "gitMode": "100644",
+      "symbols": []
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/torah_quote_projection_replay.go",
+      "bytes": 1473,
+      "sha256": "796a272bb7437a80ff3a48b3b1841fd9f216a712db74633a625150ff10422c43",
+      "gitMode": "100644",
+      "symbols": []
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/native_replay_cohort.go",
+      "bytes": 5950,
+      "sha256": "e59ac631f306957bb8d44eeaa4ecfa473d372bd39ef19c7a4ee4694298e47ab1",
+      "gitMode": "100644",
+      "symbols": [
+        {
+          "symbol": "NativeReplayMetadataAddSeq",
+          "startLine": 80,
+          "endLine": 91,
+          "bytes": 368,
+          "sha256": "2fa0a611235c4be95a5995af457ec56089cea73263c316e0f0ab731286f725e0"
+        }
+      ]
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_reader.go",
+      "bytes": 2804,
+      "sha256": "2f368280aa003222755ba25ce347f071d857332aded36325644080975b79ed03",
+      "gitMode": "100644",
+      "symbols": [
+        {
+          "symbol": "CheckCurrentReadAtHead",
+          "startLine": 28,
+          "endLine": 45,
+          "bytes": 698,
+          "sha256": "4d4c10bb3351398c871c9bb4bb9cce39b3f351db2cabb1a36a8393eb1f7b951f"
+        }
+      ]
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/guard.go",
+      "bytes": 13966,
+      "sha256": "93818241380c3478652ae1ea1b2e1d95cea445fc36bc1c3a8390f8774f13464d",
+      "gitMode": "100644",
+      "symbols": []
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/structural/editor_lifecycle_fold.go",
+      "bytes": 21822,
+      "sha256": "88e0e42d872148b77aceabd3a0cb931fc3422afb4ab10eb5b974564691409276",
+      "gitMode": "100644",
+      "symbols": []
+    },
+    {
+      "path": "sync/commonspace/object/tree/objecttree/storage.go",
+      "bytes": 13351,
+      "sha256": "4e952ba64700e8c3b07192053cf6e2bec4a90ef5f65981813422018a467ced97",
+      "gitMode": "100644"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_projection_digest.go",
+      "bytes": 525,
+      "sha256": "a2e4346b264e7119ce953f024202942acac32c0ac85d936cfabd997da43e2d06",
+      "gitMode": "100644",
+      "gitBlob": "9cc4706318ba2f4e298fd49cee44e24817ca9617"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/structural/torah_quote_projection.go",
+      "bytes": 3824,
+      "sha256": "b65591851dd346340f742bc8970661b0b5799356ae808870a7d33f84334e1a23",
+      "gitMode": "100644",
+      "gitBlob": "50ab08a6ccda0eb97597720f91feac15199f9ab0"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/structural/torah_quote_decode.go",
+      "bytes": 7790,
+      "sha256": "6bb58f8f63052a4bbb3ebb078985842b65bcf0b20ab8fd89d61ff34e0024c22d",
+      "gitMode": "100644",
+      "gitBlob": "bf7884dd0acd8641897aa6295903ca07a20ed840"
+    }
+  ],
+  "finiteGate": {
+    "module": "any/.runtime-artifacts/sdk-source",
+    "package": "./internal/object",
+    "uniqueTopLevelNames": 13,
+    "wholeMethods": 11,
+    "partialParents": 2,
+    "expectedNestedChildren": 13,
+    "selectors": [
+      {
+        "symbol": "TestStructuralEditorReplayInvocationReusesWindowAndDiscardsIt",
+        "startLine": 92,
+        "endLine": 128,
+        "bytes": 1688,
+        "sha256": "21c233323d3156fa19cb1fd0faf00fa0e976e0bdb34c738681f39efb000619df",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_replay_window_test.go",
+        "fileSHA256": "ade203d2c57922a31417bf4e00a6f9b50817b9aad03241aa9b47ada769fb3395",
+        "expectedChildren": [],
+        "wholeMethod": true,
+        "coverage": "new whole method",
+        "run": "^TestStructuralEditorReplayInvocationReusesWindowAndDiscardsIt$"
+      },
+      {
+        "symbol": "TestStructuralEditorReplayInvocationRefusesChangedContextAndAuthority",
+        "startLine": 133,
+        "endLine": 239,
+        "bytes": 4140,
+        "sha256": "78692101dbc44a35cba3a01e0e1e4715a043b4b055363490991b4821c576b49d",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_replay_window_test.go",
+        "fileSHA256": "ade203d2c57922a31417bf4e00a6f9b50817b9aad03241aa9b47ada769fb3395",
+        "expectedChildren": [
+          "cancelled",
+          "acl-head",
+          "reader-account",
+          "native-frontier",
+          "tree-owner",
+          "closed",
+          "deleted"
+        ],
+        "wholeMethod": true,
+        "coverage": "new whole method",
+        "run": "^TestStructuralEditorReplayInvocationRefusesChangedContextAndAuthority$"
+      },
+      {
+        "symbol": "TestNativeReplayCohortsKeepProtectedSiblingsAndReversedInsertion",
+        "startLine": 158,
+        "endLine": 195,
+        "bytes": 1686,
+        "sha256": "5cce69ced52c911185bdc97c9529ebcc06f121736123f0578030bbc6c48ffe73",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/native_replay_cohort_test.go",
+        "fileSHA256": "6e4b3788401bb198cdf9ce8431e25e526a7b511e8543cd39e1aaa5140d498b95",
+        "expectedChildren": [
+          "shared-addall-false",
+          "shared-addall-true"
+        ],
+        "wholeMethod": true,
+        "coverage": "affected whole method",
+        "run": "^TestNativeReplayCohortsKeepProtectedSiblingsAndReversedInsertion$"
+      },
+      {
+        "symbol": "TestNativeReplayCohortsKeepEncryptedCausalBatchAndReadiness",
+        "startLine": 226,
+        "endLine": 274,
+        "bytes": 2237,
+        "sha256": "bc380209bcbf8cd19bb4c90966d1d18086a32cb76bdb7d71117c97f0d39c6a3d",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/native_replay_cohort_test.go",
+        "fileSHA256": "6e4b3788401bb198cdf9ce8431e25e526a7b511e8543cd39e1aaa5140d498b95",
+        "expectedChildren": [],
+        "wholeMethod": true,
+        "coverage": "affected whole method",
+        "run": "^TestNativeReplayCohortsKeepEncryptedCausalBatchAndReadiness$"
+      },
+      {
+        "symbol": "TestStructuralEditorEpochColdReaderUsesHistoricalAuthority",
+        "startLine": 206,
+        "endLine": 240,
+        "bytes": 1707,
+        "sha256": "e9c5b2e2dc2cf6bcbbeab4a068f5983c5be0f2fc050aac1109461d1c8e148370",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_epoch_test.go",
+        "fileSHA256": "3caff04ed6f883edf13ecfb59a3a5b19c4c8e9e839c3dc9b2c27b4484d0c66ff",
+        "expectedChildren": [],
+        "wholeMethod": true,
+        "coverage": "affected whole method",
+        "run": "^TestStructuralEditorEpochColdReaderUsesHistoricalAuthority$"
+      },
+      {
+        "symbol": "TestStructuralEditorGroupPreparedCurrentWriterAndColdHistoricalReaderStaySeparate",
+        "startLine": 461,
+        "endLine": 500,
+        "bytes": 2063,
+        "sha256": "cfa4b6c5199154ebba2c9113fd6e5913832ef8e0c84dd70b77edd0827777bbfc",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared_test.go",
+        "fileSHA256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512",
+        "expectedChildren": [],
+        "wholeMethod": true,
+        "coverage": "affected whole method",
+        "run": "^TestStructuralEditorGroupPreparedCurrentWriterAndColdHistoricalReaderStaySeparate$"
+      },
+      {
+        "symbol": "TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay",
+        "startLine": 121,
+        "endLine": 173,
+        "bytes": 2707,
+        "sha256": "d286acdae21b85460e510127fa4eae472eb1b1d18c425c8542ab86eccf5a523b",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared_test.go",
+        "fileSHA256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512",
+        "expectedChildren": [],
+        "wholeMethod": true,
+        "coverage": "affected whole method",
+        "run": "^TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay$"
+      },
+      {
+        "symbol": "TestTorahQuoteNativeOperationClosureHasOneBirth",
+        "startLine": 670,
+        "endLine": 751,
+        "bytes": 3995,
+        "sha256": "ae2b0a6fd1bb617d0bf650f3c85d5d0fc143554ac8089fc02da70be3535def13",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_native_test.go",
+        "fileSHA256": "6c19f81b32930e6f3c604495f50f79f17c334f729bb04821b6297ab4ab9c440e",
+        "expectedChildren": [
+          "changed-intent-false",
+          "changed-intent-true"
+        ],
+        "wholeMethod": true,
+        "coverage": "affected whole method",
+        "run": "^TestTorahQuoteNativeOperationClosureHasOneBirth$"
+      },
+      {
+        "symbol": "TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused",
+        "startLine": 358,
+        "endLine": 406,
+        "bytes": 2639,
+        "sha256": "4b96a0d102a32d47240605cfc5d45f5311d95067f4962f38cf36d29dbc3bc1fa",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_snapshot_test.go",
+        "fileSHA256": "c005702366455fdbfeca25b1bb58817abfff2d28e98f6a7528fb2a6cb9efd439",
+        "expectedChildren": [],
+        "wholeMethod": true,
+        "coverage": "affected whole method",
+        "run": "^TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused$"
+      },
+      {
+        "symbol": "TestNativeReplayCohortsRetainIncompleteFloorAcrossNativeReopen",
+        "startLine": 276,
+        "endLine": 377,
+        "bytes": 4253,
+        "sha256": "06ccd6122ca00d5448ffb3dfef640f7c24d54b6b153be777a0dc62c3a6758d9f",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/native_replay_cohort_test.go",
+        "fileSHA256": "6e4b3788401bb198cdf9ce8431e25e526a7b511e8543cd39e1aaa5140d498b95",
+        "expectedChildren": [
+          "protected-cursor"
+        ],
+        "wholeMethod": false,
+        "coverage": "one selected child only",
+        "run": "^TestNativeReplayCohortsRetainIncompleteFloorAcrossNativeReopen$/^protected-cursor$"
+      },
+      {
+        "symbol": "TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals",
+        "startLine": 319,
+        "endLine": 668,
+        "bytes": 17851,
+        "sha256": "b7d18b9c82d5d68b38b95fafdb2127c41aab63250076faa9a2b1f86a48a6ba7e",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_native_test.go",
+        "fileSHA256": "6c19f81b32930e6f3c604495f50f79f17c334f729bb04821b6297ab4ab9c440e",
+        "expectedChildren": [
+          "aggregate-causal-prefix-budget-includes-prospective-candidate"
+        ],
+        "wholeMethod": false,
+        "coverage": "one selected child only",
+        "run": "^TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals$/^aggregate-causal-prefix-budget-includes-prospective-candidate$"
+      },
+      {
+        "symbol": "TestTorahQuotePrefixReuseStillChecksLosingCandidate",
+        "run": "^TestTorahQuotePrefixReuseStillChecksLosingCandidate$",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_prefix_reuse_test.go",
+        "wholeMethod": true,
+        "expectedChildren": [],
+        "coverage": "new authentic same-prefix invalid-losing-candidate control"
+      },
+      {
+        "symbol": "TestTorahQuotePrefixReuseSeparatesFrontiersAndInvocations",
+        "run": "^TestTorahQuotePrefixReuseSeparatesFrontiersAndInvocations$",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_prefix_reuse_test.go",
+        "wholeMethod": true,
+        "expectedChildren": [],
+        "coverage": "new authentic three-frontier eviction/invocation/cancellation control"
+      }
+    ],
+    "phase1Run": "^(TestStructuralEditorReplayInvocationReusesWindowAndDiscardsIt|TestStructuralEditorReplayInvocationRefusesChangedContextAndAuthority|TestNativeReplayCohortsKeepProtectedSiblingsAndReversedInsertion|TestNativeReplayCohortsKeepEncryptedCausalBatchAndReadiness|TestStructuralEditorEpochColdReaderUsesHistoricalAuthority|TestStructuralEditorGroupPreparedCurrentWriterAndColdHistoricalReaderStaySeparate|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay|TestTorahQuoteNativeOperationClosureHasOneBirth|TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused|TestTorahQuotePrefixReuseStillChecksLosingCandidate|TestTorahQuotePrefixReuseSeparatesFrontiersAndInvocations)$",
+    "phase2Run": "^TestNativeReplayCohortsRetainIncompleteFloorAcrossNativeReopen$/^protected-cursor$",
+    "phase3Run": "^TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals$/^aggregate-causal-prefix-budget-includes-prospective-candidate$",
+    "tools": [
+      "test",
+      "-race",
+      "-mod=readonly",
+      "-p=2",
+      "-count=1",
+      "-v",
+      "-timeout=8m"
+    ],
+    "environment": {
+      "GOMAXPROCS": "2",
+      "GOMEMLIMIT": "2GiB",
+      "GOPROXY": "off"
+    },
+    "fixtureDeadlineSeconds": 240,
+    "originalPerPhaseDeadlineSeconds": 600,
+    "rootOverallDeadline": "must be sealed by root for its actual finite sequence; no fixture timeout extension",
+    "requiredZero": [
+      "nested FAIL",
+      "nested SKIP",
+      "missing expected child",
+      "unexpected selected method"
+    ],
+    "noCorpusExport": true,
+    "executionAuthorization": false,
+    "newSourceOnlySelectors": [
+      {
+        "symbol": "TestTorahQuotePrefixReuseStillChecksLosingCandidate",
+        "run": "^TestTorahQuotePrefixReuseStillChecksLosingCandidate$",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_prefix_reuse_test.go",
+        "wholeMethod": true,
+        "expectedChildren": [],
+        "coverage": "new authentic same-prefix invalid-losing-candidate control"
+      },
+      {
+        "symbol": "TestTorahQuotePrefixReuseSeparatesFrontiersAndInvocations",
+        "run": "^TestTorahQuotePrefixReuseSeparatesFrontiersAndInvocations$",
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_prefix_reuse_test.go",
+        "wholeMethod": true,
+        "expectedChildren": [],
+        "coverage": "new authentic three-frontier eviction/invocation/cancellation control"
+      }
+    ],
+    "parentGateState": "R10/R11 aggregate failed; no pending phase promoted to PASS",
+    "rootMayRunAggregateFirst": true
+  },
+  "profileRationale": {
+    "index": {
+      "path": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r11-profile/profile-analysis-data-r1/index.json",
+      "bytes": 3364,
+      "sha256": "8fe57d62f100b7d532d07003da0c86a66ed71c5820154d15d8d973d40fd5132b",
+      "mode": 384
+    },
+    "wallSeconds": 240.102304583,
+    "sampledCPUSeconds": 242.48,
+    "prefixFoldCPUSeconds": 26.61,
+    "prefixDigestCPUSeconds": 6.39,
+    "verifierCPUSeconds": 34.81,
+    "unassignedRuntimeSystemCPUSeconds": 150.08,
+    "noWallSpeedClaim": true,
+    "noAcceptanceFromProfile": true
+  },
+  "retention": {
+    "R10": "FAILED at final capture before prospective limit assertions",
+    "R11": "FAILED in actual prospective Prepare with context deadline exceeded; expected ErrLimit not observed",
+    "priorPassAttribution": "unchanged original inputs only"
+  },
+  "qualification": {
+    "compiled": false,
+    "executed": false,
+    "aggregateAccepted": false,
+    "runtimeQualified": false,
+    "keyboardActivated": false
+  },
+  "staticChecks": {
+    "onlyVerifierBodyChanged": true,
+    "unchangedAccountingBlock": true,
+    "noGoOrCompilerInvocation": true,
+    "noASTCompileClaim": true,
+    "newSelectedMethods": 2,
+    "newSubtests": 0,
+    "noOldFixtureEdit": true
+  }
+}

@@ -280,6 +280,17 @@ func torahQuoteVerifyInputWindow(ctx context.Context, epoch *structuralVerifiedE
 	if baseCharge > torahQuotePrefixBytes {
 		return structural.ErrLimit
 	}
+	// These two entries belong only to THIS immutable verified input window.
+	// Exact copied parent sequences identify the same causal prefix here; no
+	// candidate acceptance, authority, storage batch or error is memoized.
+	// Eviction recomputes and never changes an admission or accounting limit.
+	type verifiedPrefix struct {
+		parents []string
+		data    *structuralEditorLifecycleData
+		digest  string
+	}
+	var prefixes [2]verifiedPrefix
+	nextPrefix := 0
 	visits, logicalBytes := 0, 0
 	for _, candidate := range epoch.nodes {
 		if err := ctx.Err(); err != nil {
@@ -339,16 +350,67 @@ func torahQuoteVerifyInputWindow(ctx context.Context, epoch *structuralVerifiedE
 				prefix = append(prefix, n)
 			}
 		}
-		data, _, batch, err := torahQuoteFoldData(ctx, epoch, prefix, candidate.Parents, seedLimits, limits)
+		// Even a hit follows the original evidence decode, FULL traversal and
+		// per-candidate visits/base/raw/plain/S2 charge above. Only the pure
+		// prefix fold and its original complete digest can be reused.
+		if err = ctx.Err(); err != nil {
+			return err
+		}
+		var data *structuralEditorLifecycleData
+		var digest string
+		for _, cached := range prefixes {
+			if cached.data == nil || len(cached.parents) != len(candidate.Parents) {
+				continue
+			}
+			same := true
+			for i, id := range cached.parents {
+				if id != candidate.Parents[i] {
+					same = false
+					break
+				}
+			}
+			if same {
+				data, digest = cached.data, cached.digest
+				break
+			}
+		}
+		reused := data != nil
+		if !reused {
+			var batch crdt.StructuralProjectionBatch
+			data, _, batch, err = torahQuoteFoldData(ctx, epoch, prefix, candidate.Parents, seedLimits, limits)
+			if ctxErr := ctx.Err(); ctxErr != nil {
+				return ctxErr
+			}
+			if err != nil {
+				return err
+			}
+			digest, err = crdt.StructuralProjectionDigest(batch)
+			if ctxErr := ctx.Err(); ctxErr != nil {
+				return ctxErr
+			}
+			if err != nil {
+				return err
+			}
+		}
+		if err = ctx.Err(); err != nil {
+			return err
+		}
+		// A previous carrier never supplies this candidate's semantic result.
+		// The materialization is read-only here; expected births/guards are new.
+		err = torahQuoteSemanticJoin(epoch, data, digest, candidate.Parents, input, seedLimits, limits)
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			return ctxErr
+		}
 		if err != nil {
 			return err
 		}
-		digest, err := crdt.StructuralProjectionDigest(batch)
-		if err != nil {
-			return err
-		}
-		if err = torahQuoteSemanticJoin(epoch, data, digest, candidate.Parents, input, seedLimits, limits); err != nil {
-			return err
+		if !reused {
+			prefixes[nextPrefix] = verifiedPrefix{
+				parents: append([]string(nil), candidate.Parents...),
+				data:    data,
+				digest:  digest,
+			}
+			nextPrefix = (nextPrefix + 1) % len(prefixes)
 		}
 	}
 	return ctx.Err()
