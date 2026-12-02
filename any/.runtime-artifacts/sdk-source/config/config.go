@@ -338,14 +338,31 @@ type Push struct {
 	Addrs []string `yaml:"addrs"`
 }
 
-// Network is the any-sync network configuration. v1 is deliberately
-// conservative — callers pass a serialized nodeconf blob and we decode
-// it inside anysyncx so any-sync type changes don't leak into the
-// public surface.
+// ManagedReadPolicy selects an explicit managed raw-content read contract.
+// The empty value is disabled. It is neither an ACL grant nor remote code
+// attestation; the original authenticated transport and current native ACL
+// still decide whether a peer may receive each managed payload.
+type ManagedReadPolicy string
+
+// ManagedReadPolicyV1 selects the original managed raw-read ACL fences and
+// authenticated encrypted-transport negotiation. Select it only in a coherent
+// host/node deployment that implements those fences. Unknown values are
+// rejected during SDK component initialization.
+const ManagedReadPolicyV1 ManagedReadPolicy = "pinkha-managed-read-acl-v1"
+
+// Network carries the serialized any-sync nodeconf and explicit SDK policy
+// choices. any-sync configuration types remain private to anysyncx.
 type Network struct {
 	// NodeConfYAML is the serialized any-sync nodeconf. If empty, the
 	// SDK refuses to start.
 	NodeConfYAML []byte
+
+	// ManagedReadPolicy is an explicit, versioned opt-in for this SDK instance.
+	// Empty (the default) advertises no managed read policy. It does not
+	// change document identity, migrate content, grant membership, or select
+	// a plaintext document class. The receiving original node/peer must use
+	// the matching fenced shared dependency and authenticated transport.
+	ManagedReadPolicy ManagedReadPolicy `yaml:"managedReadPolicy,omitempty"`
 }
 
 // Sync tunes sync timeouts and retries. All zero-valued fields fall

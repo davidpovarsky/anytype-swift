@@ -82,8 +82,23 @@ func newConfig(cfg config.Config, nc nodeconf.Configuration) *configAdapter {
 	return &configAdapter{sdk: cfg, nodeConf: nc}
 }
 
-func (c *configAdapter) Init(_ *app.App) error { return nil }
-func (c *configAdapter) Name() string          { return "config" }
+// Init runs before the original app starts any component. Reject an unknown
+// selection instead of silently downgrading it to the disabled contract.
+func (c *configAdapter) Init(_ *app.App) error {
+	switch policy := c.sdk.Network.ManagedReadPolicy; policy {
+	case "":
+		return nil
+	case config.ManagedReadPolicyV1:
+		if string(policy) != secureservice.ManagedReadPolicyV1 {
+			return fmt.Errorf("anysyncx: managed read policy differs from compiled transport")
+		}
+		return nil
+	default:
+		return fmt.Errorf("anysyncx: unsupported network.managedReadPolicy")
+	}
+}
+
+func (c *configAdapter) Name() string { return "config" }
 
 func (c *configAdapter) GetSpace() commonconfig.Config {
 	return commonconfig.Config{
@@ -141,7 +156,15 @@ func (c *configAdapter) GetWebTransport() webtransport.Config {
 	return webtransport.Config{DialTimeoutSec: 30}
 }
 
-func (c *configAdapter) GetSecureService() secureservice.Config { return secureservice.Config{} }
+func (c *configAdapter) GetSecureService() secureservice.Config {
+	policy := c.sdk.Network.ManagedReadPolicy
+	return secureservice.Config{
+		// Keep this exact comparison even though Init validates the selection:
+		// an invalid or mismatched value must never advertise before Init.
+		AdvertiseManagedReadPolicy: policy == config.ManagedReadPolicyV1 &&
+			string(policy) == secureservice.ManagedReadPolicyV1,
+	}
+}
 
 // GetStreamConfig sizes the shared outgoing queues. The dial queue is
 // one per process and takes every broadcast + head-sync send across all
