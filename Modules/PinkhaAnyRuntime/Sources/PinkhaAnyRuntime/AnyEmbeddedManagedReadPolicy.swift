@@ -7,14 +7,16 @@ public enum AnyEmbeddedManagedReadPolicy: String, Sendable, Codable, CaseIterabl
     case disabled = ""
 
     /// The original managed raw-read guard and authenticated protocol, version 1.
-    /// Requires the explicitly linked managed-network native artifact.
+    /// Requires an explicitly linked native artifact with the managed network ABI.
     case accountACLv1 = "pinkha-managed-read-acl-v1"
 }
 
 extension AnyEmbeddedBuild {
     /// Compiled ABI support only; this is not a live network acceptance claim.
     public var supportsManagedReadPolicy: Bool {
-        #if PINKHA_MANAGED_NETWORK_RUNTIME
+        #if PINKHA_MANAGED_COMPLETE_RUNTIME
+        self == .pinkhaUnifiedManagedCompleteV1 || self == .pinkhaUnifiedManagedNetworkV1
+        #elseif PINKHA_MANAGED_NETWORK_RUNTIME
         self == .pinkhaUnifiedManagedNetworkV1
         #else
         false

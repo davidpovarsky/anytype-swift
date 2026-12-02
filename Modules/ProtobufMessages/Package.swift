@@ -2,7 +2,8 @@
 import Foundation
 import PackageDescription
 
-let managedNetworkRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-network-v1"
+let managedCompleteRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-complete-v1"
+let managedNetworkRuntime = managedCompleteRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-network-v1"
 let managedStructuralRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-structural-v1"
 let managedSourceRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-source-v1"
 let managedUnifiedRuntime = managedNetworkRuntime || managedStructuralRuntime || managedSourceRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-v1"
@@ -52,7 +53,8 @@ let package = Package(
               + (managedUnifiedRuntime ? [.define("PINKHA_MANAGED_UNIFIED_RUNTIME")] : [])
               + (managedSourceRuntime ? [.define("PINKHA_MANAGED_SOURCE_RUNTIME")] : [])
               + (managedStructuralRuntime ? [.define("PINKHA_MANAGED_STRUCTURAL_RUNTIME")] : [])
-              + (managedNetworkRuntime ? [.define("PINKHA_MANAGED_NETWORK_RUNTIME")] : []),
+              + (managedNetworkRuntime ? [.define("PINKHA_MANAGED_NETWORK_RUNTIME")] : [])
+              + (managedCompleteRuntime ? [.define("PINKHA_MANAGED_COMPLETE_RUNTIME")] : []),
             linkerSettings: [
                 .linkedLibrary("c++"),
                 .linkedLibrary("resolv")
@@ -63,8 +65,9 @@ let package = Package(
             dependencies: ["ProtobufMessages"],
             resources: [.copy("Fixtures/NativePage")]
         ),
-        .binaryTarget(name: "Lib", path: managedNetworkRuntime
-            ? "../../Dependencies/ManagedNetworkMiddleware/Lib.xcframework"
+        .binaryTarget(name: "Lib", path: managedCompleteRuntime
+            ? "../../Dependencies/ManagedCompleteMiddleware/Lib.xcframework"
+            : managedNetworkRuntime ? "../../Dependencies/ManagedNetworkMiddleware/Lib.xcframework"
             : managedStructuralRuntime ? "../../Dependencies/ManagedStructuralMiddleware/Lib.xcframework"
             : managedSourceRuntime ? "../../Dependencies/ManagedSourceMiddleware/Lib.xcframework"
             : managedUnifiedRuntime ? "../../Dependencies/ManagedMiddleware/Lib.xcframework"
