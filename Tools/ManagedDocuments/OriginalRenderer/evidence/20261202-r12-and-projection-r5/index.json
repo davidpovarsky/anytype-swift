@@ -1,0 +1,368 @@
+{
+  "schema": "pro02-original-renderer-native-paragraph-acceptance/1",
+  "createdUTC": "2026-12-02T02:14:51.170883+00:00",
+  "sourceCommit": "17801ff59cb2b7a7979378de6439265ccbac9d8f",
+  "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeLibrarySHA256": "e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756",
+  "status": "BUILD_PASS_ONE_ORIGINAL_UIKIT_NATIVE_METHOD_PASS",
+  "compile": {
+    "exit": 0,
+    "seconds": 81.27358466607984,
+    "resultSHA256": "15ac4bf10c3698d3eb2b7200aaaf87cac86d58fce07e6417219bf5f8a04500e8",
+    "logSHA256": "e8d1f3d67d39b848f36d93bbcf33d030821901b9be3c4aa438b2684f3b680160",
+    "privateSimulatorIdentityVerified": true
+  },
+  "runtime": {
+    "exit": 0,
+    "seconds": 55.79192874999717,
+    "executedMethods": 1,
+    "passed": [
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyOriginalNativeEditorTests testOriginalUIKitParagraphUsesOneNativeOwnerAndReopensAfterSave]"
+    ],
+    "failed": [],
+    "resultSHA256": "21079e59a0ca89c8021d1fcd7a6ad12ba13fa9f131c3df91dd040221a36f9854",
+    "logSHA256": "58a5d0aa63c118ccccb3ac3ac0b028f2b0cc45354378389952c546e8c6af838f"
+  },
+  "elevenPriorProjectionPassesReused": [
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testCapturedNoOpClearsOnlyProvenMatchingDraftAndPreservesPendingIntent]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testExactSourceNoOpPreservesOriginalDelimitersUnicodeAndScopedAnchor]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testForcedWritingDirectionStaysOpaqueWithoutCaptureOrSave]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testMissingHistoricalProofDoesNotRetryOrClearPendingFromMatchingText]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testOptimisticEventsNeverRefreshAndEarlyDraftSurvivesPredecessorACK]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testProjectionRetainsNativeIdentityOpaqueFieldsAndUnknownAncestor]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testRetirementStopsNewAdmissionsAndDrainKeepsAdmittedWrite]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testUncertainWriteRetainsExactIntentAndOnlyExplicitHistoricalReconciliationClearsIt]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testUnqualifiedIntrinsicFontBlocksStayOpaqueWithoutTextMutation]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testWrongOwnerSnapshotCannotOpenAndDoesNotDispatch]",
+    "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testSupportedMarkUsesWholeUTF16ScalarAndUnknownMarksFailClosed]"
+  ],
+  "nativeJourneyReceipt": {
+    "accountID": "A6qihBtkQmHuRKnKYbpSqRrgDZ98GxCRzSGLLntLWzQJC4Yv",
+    "acknowledgementOperationIDs": [
+      "b0823756-6c3b-43bf-8f86-afe6a3398a14"
+    ],
+    "credentialServiceIdentifier": "io.pinkha.original.native.ui.tests.866AA072-F1B9-40C9-97E2-D0D57983C004",
+    "fixtureDirectory": "/Users/m1/Library/Developer/CoreSimulator/Devices/EFD8C62B-96B0-4B47-906D-0B319A0B467B/data/Containers/Data/Application/EA94C50B-B48C-4670-8FFB-7FCFF340800E/tmp/original-anytype-native-ui-6835C11B-605C-41D2-A398-15608C2B977B",
+    "hostErrorTypes": [],
+    "logicalDocumentID": "07922cde-e450-4688-bf18-427bf5d6e4db",
+    "nativeObjectID": "bafyreid5s7v3tgpgqir2outqmce2cn3utm7x27qagw6d3b3lzyqdzajtba",
+    "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+    "nativeVersionIDs": [
+      "bafyreiapyf5mhjs4c4w3gp7omjk4y7hfef4v4lzg6hkduhxn2nswox7ze4"
+    ],
+    "rtlObservations": [
+      {
+        "firstClusterUTF16": 3,
+        "followingCaretHeight": 22.5,
+        "followingCaretMidX": 983,
+        "inputBoundsMidX": 496,
+        "inputBoundsWidth": 992,
+        "interfaceDirection": 1,
+        "leadingCaretHeight": 22.5,
+        "leadingCaretMidX": 992,
+        "phase": "mounted-before-input",
+        "reportedBaseWritingDirection": -1,
+        "storageUTF16Length": 23,
+        "textAlignment": 2
+      },
+      {
+        "firstClusterUTF16": 3,
+        "followingCaretHeight": 22.5,
+        "followingCaretMidX": 983,
+        "inputBoundsMidX": 496,
+        "inputBoundsWidth": 992,
+        "interfaceDirection": 1,
+        "leadingCaretHeight": 22.5,
+        "leadingCaretMidX": 992,
+        "phase": "reopened-after-native-save",
+        "reportedBaseWritingDirection": -1,
+        "storageUTF16Length": 40,
+        "textAlignment": 2
+      }
+    ],
+    "schema": "pinkha-original-uikit-native-paragraph/1",
+    "singleOriginalOwner": true,
+    "spaceID": "bafyreibfqh7hg5knxunmuxb3ei4762esr7es7msi2h6bk35uwxmtrz4ope.1urapu79y3pqe",
+    "stage": "completed-awaiting-XCTest-result",
+    "structuralKeyboardAccepted": false,
+    "threeInstalledHostsAccepted": false
+  },
+  "nativeJourneyReceiptSHA256": "1718e233febddffa82d60ef9ff719aa404efa5ff789a65856a0a2795b192af54",
+  "nativeWitnessScope": "Original local engine signed mutation; offline fixture, no cross-peer network claim",
+  "products": [
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/Info.plist",
+      "bytes": 1319,
+      "sha256": "c3cc9512f8015e364ec7fc99d86c95e01afec597ecd83aa6af7e76dd4a025a92"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/PinkhaAnyOriginalEditorProbe.debug.dylib",
+      "bytes": 98608,
+      "sha256": "38760c6995cf85421e26e91b4d93fde75d987fe8450245e76418bed46d0f4d80"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/__preview.dylib",
+      "bytes": 16800,
+      "sha256": "b338597d99fd723bd28e7e40898f3d9a8e853659b9818f87031dc7c1596d7c8e"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/PinkhaAnyOriginalEditor_iphonesimulator27.0-arm64.xctestrun",
+      "bytes": 4486,
+      "sha256": "21bf179e8c246ae5e495ef197617f20ab27c101ddc0ba00f9270d169f4354776"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditor.framework/PinkhaAnyOriginalEditor",
+      "bytes": 108207848,
+      "sha256": "1969a0be51cd916c68c1a4c88879d47c1cac95c72caf35ed86fcb5136416736e"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/PinkhaAnyOriginalEditorProbe",
+      "bytes": 40528,
+      "sha256": "2f70f064b7abdc9af2e57cf5d825dd0281faec194d0de89164a6f329f8abfe60"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/PlugIns/PinkhaAnyOriginalEditorTests.xctest/PinkhaAnyOriginalEditorTests",
+      "bytes": 941120,
+      "sha256": "5aca76010e624c2eea725e4be88f6429d32288cd0e1a09dc670dd3425cf97934"
+    }
+  ],
+  "originalResourceInventorySource": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-r11-products-retained/receipt.json",
+  "originalResourceInventorySHA256": "75c6fd7180308997639ffb70afb1216ab3fbc349984426b3329638552738ea0c",
+  "fullProductsRetained": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-r12-products-retained",
+  "fullXCResultsRetainedNotIncluded": [
+    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/OriginalRendererBuild-r12.xcresult",
+    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r5/OriginalProjectionNativeTests-r5.xcresult"
+  ],
+  "syntheticNativeDirectoryRetainedNotExported": "/Users/m1/Library/Developer/CoreSimulator/Devices/EFD8C62B-96B0-4B47-906D-0B319A0B467B/data/Containers/Data/Application/EA94C50B-B48C-4670-8FFB-7FCFF340800E/tmp/original-anytype-native-ui-6835C11B-605C-41D2-A398-15608C2B977B",
+  "originalUIKitParagraphAccepted": true,
+  "structuralKeyboardAccepted": false,
+  "fullRichEditorAccepted": false,
+  "networkAccepted": false,
+  "physicalDeviceAccepted": false,
+  "threeApplicationAccepted": false,
+  "newBuildOrTestInvocationsByCollector": 0,
+  "files": [
+    {
+      "path": "original-framework-r12/Package.resolved",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/Package.resolved",
+      "bytes": 20821,
+      "sha256": "12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1"
+    },
+    {
+      "path": "original-framework-r12/compile.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/compile.log",
+      "bytes": 559587,
+      "sha256": "e8d1f3d67d39b848f36d93bbcf33d030821901b9be3c4aa438b2684f3b680160"
+    },
+    {
+      "path": "original-framework-r12/compiled-probe-Info.plist",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/compiled-probe-Info.plist",
+      "bytes": 1319,
+      "sha256": "c3cc9512f8015e364ec7fc99d86c95e01afec597ecd83aa6af7e76dd4a025a92"
+    },
+    {
+      "path": "original-framework-r12/prior-r4-result.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/prior-r4-result.json",
+      "bytes": 8691,
+      "sha256": "f7f6b57c5eb991d1ba4ecb71704095e46f26ed957e24fa038869e829488e745a"
+    },
+    {
+      "path": "original-framework-r12/prior-r4-test.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/prior-r4-test.log",
+      "bytes": 662694,
+      "sha256": "9775205fa2bc5c90391bf2f5cc8b94b4bbf2a25b58ae7d27bc54028f4d39e17e"
+    },
+    {
+      "path": "original-framework-r12/probe-Simulated.xcent",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/probe-Simulated.xcent",
+      "bytes": 432,
+      "sha256": "6b36896c4f89d5d663f2e3e4bb17884ba19e23df01421fb9e5cf3f83050bcd23"
+    },
+    {
+      "path": "original-framework-r12/probe-codesign.txt",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/probe-codesign.txt",
+      "bytes": 531,
+      "sha256": "bf81d5ad40e0cea8715b127cdcf99ce9b18c123363ae876b529cf5f4bdb9fec3"
+    },
+    {
+      "path": "original-framework-r12/r11-products-retention.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/r11-products-retention.json",
+      "bytes": 48410,
+      "sha256": "75c6fd7180308997639ffb70afb1216ab3fbc349984426b3329638552738ea0c"
+    },
+    {
+      "path": "original-framework-r12/result.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/result.json",
+      "bytes": 6910,
+      "sha256": "15ac4bf10c3698d3eb2b7200aaaf87cac86d58fce07e6417219bf5f8a04500e8"
+    },
+    {
+      "path": "original-projection-native-tests-r5/result.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r5/result.json",
+      "bytes": 8454,
+      "sha256": "21079e59a0ca89c8021d1fcd7a6ad12ba13fa9f131c3df91dd040221a36f9854"
+    },
+    {
+      "path": "original-projection-native-tests-r5/test.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r5/test.log",
+      "bytes": 662479,
+      "sha256": "58a5d0aa63c118ccccb3ac3ac0b028f2b0cc45354378389952c546e8c6af838f"
+    },
+    {
+      "path": "original-projection-native-tests-r5/xcresult-summary.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r5/xcresult-summary.json",
+      "bytes": 1055,
+      "sha256": "92fe80049cc4e12c459bd12c658872ca18a42c2c96f338a46640471e25f3b66b"
+    },
+    {
+      "path": "input/derived-project-17801ff.zip",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-input/derived-project-17801ff.zip",
+      "bytes": 27790,
+      "sha256": "324e3630e46ebc03e8e483557d3abe8be6fe4914b7b596c3647868742d1e3552"
+    },
+    {
+      "path": "input/generated-target-settings.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-input/generated-target-settings.json",
+      "bytes": 7587,
+      "sha256": "3a2426464cef3db7b4ac23a3f7dec59553d5394b22010e849e2846346d7616a6"
+    },
+    {
+      "path": "input/generation.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-input/generation.log",
+      "bytes": 376,
+      "sha256": "4a58611f7e8d6ffa4eb67e96ef3aac5a3249af74e4d6c1d916e5f7d1858848d7"
+    },
+    {
+      "path": "input/materialization.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-input/materialization.json",
+      "bytes": 4954,
+      "sha256": "337c68c523188ee5877c0edb226a3283b65b2f2f70f268029244152703cb4065"
+    },
+    {
+      "path": "input/run-original-framework-r12.py",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-input/run-original-framework-r12.py",
+      "bytes": 20885,
+      "sha256": "35ee873ef828d179d343a00557fedd24996ff421864d0fa9c88d4279609e41d9"
+    },
+    {
+      "path": "input/source-17801ff.bundle",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-input/source-17801ff.bundle",
+      "bytes": 3877,
+      "sha256": "bff902a2a2c1079074b5a1ac6eb72e037fadc87b4478b5f7d93df23e8f6b608b"
+    },
+    {
+      "path": "input/transfer.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-input/transfer.json",
+      "bytes": 2529,
+      "sha256": "e742f9df8c2e12b2a7a2a14ccccf2735d343d3ae63f0bc22ecb23ec1cb494b16"
+    },
+    {
+      "path": "runners/original-framework-r12-launch.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-launch.json",
+      "bytes": 683,
+      "sha256": "a018fa7c738d2eeeb5f026896c95a03bdc7442ca430e32c8f46c9a9c0e40caa4"
+    },
+    {
+      "path": "runners/original-framework-r12-preflight.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-preflight.json",
+      "bytes": 376,
+      "sha256": "84384c21c4c2ea429349c570d3ebccac83d4ae1bb740da2e25b6667ffed2f678"
+    },
+    {
+      "path": "runners/original-framework-r12-runner.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12-runner.log",
+      "bytes": 187,
+      "sha256": "aeecd3d5f7c950fb7e214ad1bd3834bcc607db1345816af6214450f97d5ef3b1"
+    },
+    {
+      "path": "runners/original-projection-native-tests-r5.py",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r5.py",
+      "bytes": 13428,
+      "sha256": "25f6531f77ad59dfb13d8bbfd2039fe4131cecffa499ffdf9bde4cc0505f1abb"
+    },
+    {
+      "path": "runners/original-projection-native-tests-r5-launch.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r5-launch.json",
+      "bytes": 200,
+      "sha256": "f8f2ef20495333fa2e4a887f67a554c9644f7febe123edcb383fc7f0259e24a6"
+    },
+    {
+      "path": "runners/original-projection-native-tests-r5-runner.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r5-runner.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prior/original-projection-native-tests-r3/result.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3/result.json",
+      "bytes": 10482,
+      "sha256": "ddb1d4cc8dee5248cbf44f5cb84404418859e63cd7dd35e89e98f9295d513654"
+    },
+    {
+      "path": "prior/original-projection-native-tests-r4/result.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r4/result.json",
+      "bytes": 8691,
+      "sha256": "f7f6b57c5eb991d1ba4ecb71704095e46f26ed957e24fa038869e829488e745a"
+    },
+    {
+      "path": "source/Tools/ManagedDocuments/OriginalRenderer/ProbeHost/ProbeAppDelegate.swift",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/Tools/ManagedDocuments/OriginalRenderer/ProbeHost/ProbeAppDelegate.swift",
+      "bytes": 1818,
+      "sha256": "489555270110db50d747350373cbe777665dbdf5cea13786f9e2fa85b5618bb1"
+    },
+    {
+      "path": "source/Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "bytes": 32617,
+      "sha256": "fcfc024e6de95450a441710cc304fc22bf560f002ea7c696e47221a1431cf813"
+    },
+    {
+      "path": "source/AnytypeTests/ManagedOriginalEditor/ManagedAnyProjectionTests.swift",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/AnytypeTests/ManagedOriginalEditor/ManagedAnyProjectionTests.swift",
+      "bytes": 30238,
+      "sha256": "a121fe630d5d2a1aea3cde014053fa197c61ef28add3d194109709eeee2eed22"
+    },
+    {
+      "path": "source/AnytypeTests/ManagedOriginalEditor/ManagedAnyOriginalNativeEditorTests.swift",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/AnytypeTests/ManagedOriginalEditor/ManagedAnyOriginalNativeEditorTests.swift",
+      "bytes": 21226,
+      "sha256": "2b33125a59c70cab8df63973037a81992ea3c71cf52cebb93371bea03a050d70"
+    },
+    {
+      "path": "source/Anytype/Sources/Models/Documents/Managed/ManagedAnyDocument.swift",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/Anytype/Sources/Models/Documents/Managed/ManagedAnyDocument.swift",
+      "bytes": 30413,
+      "sha256": "5a40124f522a9963992175378f0131f4d48de78a2113565403a0f98ca1e249f0"
+    },
+    {
+      "path": "source/RTL-HOSTING.md",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/Tools/ManagedDocuments/OriginalRenderer/RTL-HOSTING.md",
+      "bytes": 3484,
+      "sha256": "70cafbbe276693516b7a553b43cc7742d540a5efb6a41f90d11c5bb596194c06"
+    },
+    {
+      "path": "native-ui/original-ui-native-receipt.json",
+      "sourcePath": "/Users/m1/Library/Developer/CoreSimulator/Devices/EFD8C62B-96B0-4B47-906D-0B319A0B467B/data/Containers/Data/Application/EA94C50B-B48C-4670-8FFB-7FCFF340800E/tmp/original-anytype-native-ui-6835C11B-605C-41D2-A398-15608C2B977B/original-ui-native-receipt.json",
+      "bytes": 2052,
+      "sha256": "1718e233febddffa82d60ef9ff719aa404efa5ff789a65856a0a2795b192af54"
+    },
+    {
+      "path": "native-ui/original-uikit-native-saved.png",
+      "sourcePath": "/Users/m1/Library/Developer/CoreSimulator/Devices/EFD8C62B-96B0-4B47-906D-0B319A0B467B/data/Containers/Data/Application/EA94C50B-B48C-4670-8FFB-7FCFF340800E/tmp/original-anytype-native-ui-6835C11B-605C-41D2-A398-15608C2B977B/original-uikit-native-saved.png",
+      "bytes": 122059,
+      "sha256": "eda4e8dcc0c62c7c8ad2bc9c09f63adb2cf31c625fd5e127d2760eba58cf98e6"
+    },
+    {
+      "path": "native-ui/original-uikit-native-reopened.png",
+      "sourcePath": "/Users/m1/Library/Developer/CoreSimulator/Devices/EFD8C62B-96B0-4B47-906D-0B319A0B467B/data/Containers/Data/Application/EA94C50B-B48C-4670-8FFB-7FCFF340800E/tmp/original-anytype-native-ui-6835C11B-605C-41D2-A398-15608C2B977B/original-uikit-native-reopened.png",
+      "bytes": 114669,
+      "sha256": "06d38aec29edab225547fa9af6c1052d212e576cdc6cde5f9b1b6b15f86e3043"
+    },
+    {
+      "path": "r12-products-retention.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-r12-products-retained/receipt.json",
+      "bytes": 48410,
+      "sha256": "716f08b89f887003060833a66ff3b57a3ae3e30e6c92b30e22aa6882ef78e25c"
+    }
+  ]
+}
