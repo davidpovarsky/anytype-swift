@@ -369,7 +369,7 @@ func prepareConfigurations() (map[string]any, error) {
 		common := map[string]any{
 			"account": accounts[i], "network": generated,
 			"networkStorePath": path("data", r.Name, "network"), "networkUpdateIntervalSec": 2,
-			"drpc":   map[string]any{"stream": map[string]any{"timeoutMilliseconds": 10000, "maxMsgSizeMb": 256}, "snappy": true},
+			"drpc":   map[string]any{"stream": map[string]any{"maxMsgSizeMb": 256}, "snappy": true},
 			"yamux":  map[string]any{"listenAddrs": []string{loopback(r.TCP)}, "writeTimeoutSec": 10, "dialTimeoutSec": 10},
 			"quic":   map[string]any{"listenAddrs": []string{loopback(r.QUIC)}, "writeTimeoutSec": 10, "dialTimeoutSec": 10},
 			"metric": map[string]any{"addr": loopback(r.Metric)},
@@ -722,7 +722,6 @@ func servedNetwork(ctx context.Context, req request) (result map[string]any, ret
 	cfg := &coordinatorconfig.Config{Account: authority.Account, Network: expected,
 		NetworkStorePath: path("data", "readiness", "network"), NetworkUpdateIntervalSec: 600}
 	cfg.Drpc.Stream.MaxMsgSizeMb = 4
-	cfg.Drpc.Stream.TimeoutMilliseconds = 10000
 	cfg.Yamux = yamux.Config{DialTimeoutSec: 5, WriteTimeoutSec: 5}
 	cfg.Quic = quic.Config{DialTimeoutSec: 5, WriteTimeoutSec: 5}
 	// All real original components. No test account, mock NodeConf, custom

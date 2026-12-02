@@ -37,6 +37,7 @@ The original plan is deliberately unchanged. These findings are applied only her
 2. LIVE-ACL a173 consumes **contract: pinkha-managed-live-acl-deployment-v1**. The controller emits that exact field, rather than the plan's requiredFields entry named schema.
 3. The current original logger.Config uses levels and format; the old example YAML's namedLevels is not accepted by this helper's strict original config decoder.
 4. The acquired mongosh is retained as a pinned inventory/runtime binary, but this helper does not invoke it. Original mongosh 2.14.3 writes user-scoped logging/configuration beneath the real home directory. The helper instead uses the same original Mongo driver already used by both services. It does not repurpose HOME, change a user's shell configuration or install another database client.
+5. Pinned native 2d52239 `sync/net/rpc/drpcconfig.go` defines only `MaxMsgSizeMb` in `StreamConfig`. The helper-build R1 compiler refusal exposed an obsolete `TimeoutMilliseconds` assignment. Both that assignment and the old template's `timeoutMilliseconds` YAML key are removed; the latter would also be rejected by the strict original decoder. The original Yamux/QUIC timeouts and finite request context remain in force. R1 is retained as an actual compile failure; this source correction does not claim a successful rebuild or runtime result.
 
 ## New files
 
