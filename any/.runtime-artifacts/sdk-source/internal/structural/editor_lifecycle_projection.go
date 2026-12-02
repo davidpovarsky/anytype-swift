@@ -43,6 +43,18 @@ func BuildEditorLifecycleProjectionBatch(checkpoint EditorLifecycleCheckpoint,
 		len(nativeFrontier)>limits.Parents { return empty(ErrLimit) }
 	fold,err:=ProjectEditorLifecycleWindow(checkpoint,nodes,nativeFrontier,limits,validate)
 	if err!=nil { return empty(err) }
+	return editorLifecycleProjectionBatch(checkpoint,nodes,nativeFrontier,fold)
+}
+
+// One original bounded batch encoder is shared by the closed grammars. This
+// private function accepts only the already computed whole fold; it never
+// authenticates or commits a caller-provided Projection.
+func editorLifecycleProjectionBatch(checkpoint EditorLifecycleCheckpoint,
+	nodes []NativeCausalNode,nativeFrontier []string,fold EditorLifecycleProjection) (
+	EditorLifecycleProjection,crdt.StructuralProjectionBatch,error) {
+	empty:=func(err error)(EditorLifecycleProjection,crdt.StructuralProjectionBatch,error){
+		return EditorLifecycleProjection{},crdt.StructuralProjectionBatch{},err
+	}
 	p:=fold.Checked.Projection
 	base:=checkpoint.Base
 	checkpointBytes,err:=json.Marshal(checkpoint)

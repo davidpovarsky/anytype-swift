@@ -162,6 +162,9 @@ func admitPreparedEditorLifecycleWindow(base Checkpoint, nodes []NativeCausalNod
 	events := make(map[string]decoded, len(nodes))
 	foreign := make(map[string]bool, len(nodes))
 	for _, node := range nodes {
+		// Old v2 preflight cannot certify a frontier containing the new
+		// compound effect, even if a caller omits its decoded Editor body.
+		if node.DataType == TorahQuoteNativeDataType { return bad(ErrTorahQuoteUnsupported) }
 		if !validID(node.ChangeID) || !validID(node.Creator) || !validID(node.ACLHeadID) ||
 			(node.DataType != "" && !validID(node.DataType)) ||
 			!nativeDigest(node.RawSHA256) || !nativeDigest(node.PayloadSHA256) ||

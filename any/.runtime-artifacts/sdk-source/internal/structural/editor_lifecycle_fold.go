@@ -263,6 +263,14 @@ func applyEditorLifecycleGroup(s state, e decoded, covered, ancestors map[string
 
 func admitEditorLifecycleWindow(base Checkpoint, nodes []NativeCausalNode, frontier []string, l Limits) (
 	state, map[string]bool, map[string]decoded, map[string]bool, Work, error) {
+	return admitEditorLifecycleWindowWithTorah(base,nodes,frontier,l,nil)
+}
+
+// The closed optional extension changes neither original v2 decoding nor its
+// semantics. A nil extension explicitly refuses the new carrier; it cannot
+// become a transparent foreign dataset in a successful v2 projection.
+func admitEditorLifecycleWindowWithTorah(base Checkpoint, nodes []NativeCausalNode, frontier []string, l Limits,
+	quotes *torahQuoteWindow) (state, map[string]bool, map[string]decoded, map[string]bool, Work, error) {
 	bad := func(err error) (state, map[string]bool, map[string]decoded, map[string]bool, Work, error) {
 		return state{}, nil, nil, nil, Work{}, err
 	}
@@ -291,7 +299,23 @@ func admitEditorLifecycleWindow(base Checkpoint, nodes []NativeCausalNode, front
 		total += len(node.ChangeID)+len(node.Creator)+len(node.ACLHeadID)+len(node.DataType)+512
 		if total > l.TotalBytes { return bad(ErrLimit) }
 		var e decoded
-		if node.DataType == base.Scope.Dataset || node.DataType == EditorLifecycleNativeDataType {
+		if node.DataType == TorahQuoteNativeDataType {
+			if quotes==nil { return bad(ErrTorahQuoteUnsupported) }
+			if node.Editor==nil { return bad(ErrTorahQuoteInput) }
+			ch:=*node.Editor
+			if ch.ChangeId!=node.ChangeID || ch.Creator!=node.Creator || ch.ACLHeadId!=node.ACLHeadID ||
+				!sameNativeOrderedIDs(ch.PrevIds,node.Parents) { return bad(ErrTorahQuoteInput) }
+			var quote torahQuoteDecoded
+			var used int
+			e,quote,used,err=decodeTorahQuote(base.Scope,ch,l,quotes.preparedID==node.ChangeID)
+			if err!=nil { return bad(err) }
+			if quote.input.Group.Epoch!=base.Activation { return bad(ErrTorahQuoteInput) }
+			if quote.ownedBytes>l.TotalBytes-quotes.ownedBytes { return bad(ErrLimit) }
+			quotes.ownedBytes+=quote.ownedBytes
+			quotes.inputs[node.ChangeID]=quote
+			total+=used+quote.ownedBytes
+			if total>l.TotalBytes { return bad(ErrLimit) }
+		} else if node.DataType == base.Scope.Dataset || node.DataType == EditorLifecycleNativeDataType {
 			if node.Editor == nil { return bad(ErrInput) }
 			ch := *node.Editor
 			if ch.ChangeId != node.ChangeID || ch.Creator != node.Creator || ch.ACLHeadId != node.ACLHeadID ||
@@ -334,6 +358,14 @@ func admitEditorLifecycleWindow(base Checkpoint, nodes []NativeCausalNode, front
 
 func ProjectEditorLifecycleWindow(checkpoint EditorLifecycleCheckpoint, nodes []NativeCausalNode, nativeFrontier []string,
 	limits Limits, validate NativeStateValidator) (EditorLifecycleProjection, error) {
+	return projectEditorLifecycleWindowWithTorah(checkpoint,nodes,nativeFrontier,limits,validate,nil)
+}
+
+// Both grammars use this SAME original causal ordering, state application,
+// fixed semantic validation and atomic group outcome. The extra private DATA
+// argument cannot be supplied by a public native writer as authority.
+func projectEditorLifecycleWindowWithTorah(checkpoint EditorLifecycleCheckpoint, nodes []NativeCausalNode, nativeFrontier []string,
+	limits Limits, validate NativeStateValidator,quotes *torahQuoteWindow) (EditorLifecycleProjection, error) {
 	if checkpoint.Version!=EditorLifecycleDataVersion { return EditorLifecycleProjection{},ErrInvalidCheckpoint }
 	base:=checkpoint.Base
 	if validate==nil { return EditorLifecycleProjection{},ErrMissingNativeValidator }
@@ -345,12 +377,15 @@ func ProjectEditorLifecycleWindow(checkpoint EditorLifecycleCheckpoint, nodes []
 		copiedRows+=len(view.Rows)
 		return validate(view)==nil,nil
 	}
-	s, covered, events, foreign, work, err := admitEditorLifecycleWindow(base, nodes, nativeFrontier, limits)
+	s, covered, events, foreign, work, err := admitEditorLifecycleWindowWithTorah(base, nodes, nativeFrontier, limits,quotes)
 	if err != nil { return EditorLifecycleProjection{}, err }
 	graph, err := orderEvents(base.Activation, covered, events, &work)
 	if err != nil { return EditorLifecycleProjection{}, err }
 	for _, id := range graph.order {
 		if !graph.ready[id] { return EditorLifecycleProjection{}, ErrIncompleteNativeWindow }
+	}
+	if quotes!=nil {
+		if err=quotes.classify(events,graph,limits);err!=nil { return EditorLifecycleProjection{},err }
 	}
 	// Native derived IDs are reserved even when a group's projection conflicts.
 	// A collision never falls through to update/upsert an existing physical row.
@@ -383,6 +418,7 @@ func ProjectEditorLifecycleWindow(checkpoint EditorLifecycleCheckpoint, nodes []
 	if err!=nil { return EditorLifecycleProjection{},err }
 	if !accepted { return EditorLifecycleProjection{},ErrInvalidCheckpoint }
 	retainedReceiptBytes := 0
+	if quotes!=nil { retainedReceiptBytes=quotes.ownedBytes }
 	p := Projection{Provisional: true, epoch: base.Activation,
 		receipts: make(map[string]receipt), Work: work}
 	for _, id := range graph.order {
@@ -407,6 +443,12 @@ func ProjectEditorLifecycleWindow(checkpoint EditorLifecycleCheckpoint, nodes []
 					append([]string(nil), e.deletes...)})
 			}
 			continue
+		}
+		if quotes!=nil {
+			if code,related:=quotes.refusal(e,p.receipts);code!="" {
+				p.Outcomes=append(p.Outcomes,Outcome{id,Conflict,code,related})
+				continue
+			}
 		}
 		if e.group.Epoch != base.Activation || !graph.afterEpoch[id] {
 			p.Outcomes = append(p.Outcomes, Outcome{id, Conflict, WrongEpoch, nil})

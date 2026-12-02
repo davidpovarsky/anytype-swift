@@ -70,6 +70,8 @@ func EncodeEditorLifecycleRecords(scope Scope, g Group, limits Limits) ([]crdt.R
 }
 
 func decodeEditorLifecycle(scope Scope, ch crdt.Change, limits Limits) (decoded, int, error) {
+	// A compound carrier is never an ignorable ordinary legacy edit.
+	if ch.DataVersion == TorahQuoteDataVersion { return decoded{},0,ErrTorahQuoteUnsupported }
 	if ch.SpaceId != scope.SpaceID || ch.ObjectId != scope.ObjectID || ch.Dataset != scope.Dataset {
 		return decoded{}, 0, ErrScope
 	}
