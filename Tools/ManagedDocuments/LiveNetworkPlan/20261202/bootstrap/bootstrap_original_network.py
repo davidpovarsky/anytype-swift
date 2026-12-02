@@ -50,6 +50,34 @@ ENV_NAMES = (
     "PINKHA_MANAGED_ACL_DEPLOYMENT_RECEIPT_SHA256",
     "PINKHA_MANAGED_ACL_EVIDENCE_DIR",
 )
+# Constant public stage labels from the reviewed helper. Unknown JSON fields,
+# stages, duplicate keys and arbitrary error messages are never persisted.
+PROBE_FAILURE_STAGES = frozenset({
+    "credential-scope", "fresh-confapply-receipt", "helper-invocation",
+    "json-shape", "json-trailing", "mongo-abort",
+    "mongo-abort-readback", "mongo-admin-auth", "mongo-admin-connect",
+    "mongo-admin-primary", "mongo-cancelled", "mongo-change-stream-decode",
+    "mongo-change-stream-next", "mongo-change-stream-open", "mongo-change-stream-timeout",
+    "mongo-change-stream-write", "mongo-cross-db-read-not-denied", "mongo-cross-db-write-not-denied",
+    "mongo-exact-committed-readback", "mongo-first-admin", "mongo-fresh-connect",
+    "mongo-fresh-replica-init", "mongo-majority-commit", "mongo-negative-connect",
+    "mongo-primary-timeout", "mongo-probe-auth", "mongo-probe-collection",
+    "mongo-probe-session", "mongo-rs-scope", "mongo-rs-status",
+    "mongo-scoped-user", "mongo-service-auth", "mongo-unauth-read-not-denied",
+    "mongo-unauth-write-not-denied", "mongo-user-roles", "mongo-user-scope",
+    "mongo-user-scope-read", "network-serialize", "new-private-output",
+    "original-component-panic", "original-coordinator-served-rpc", "original-generated-role",
+    "original-generator-contract", "original-loopback-ring", "original-network-identity",
+    "original-peer-identity-mismatch", "original-peer-key-decode", "original-read-client-close",
+    "original-read-client-start", "original-ring-shape", "original-service-config-contract",
+    "original-signing-key-decode", "original-yaml-shape", "private-file-bound",
+    "private-file-identity", "private-file-owner", "private-open",
+    "private-output-directory", "private-output-owner", "private-output-path",
+    "private-output-root", "private-output-sync", "private-output-write",
+    "private-path", "probe-duplicates-service", "probe-original-authority",
+    "served-confapply-assignment-mismatch", "served-original-yaml", "served-ring-mismatch",
+    "stdin-bound", "unclassified", "unknown-action", "yaml-trailing",
+})
 
 
 class Refused(Exception):
@@ -272,27 +300,74 @@ def preflight(args, needs_helper=True):
     return inputs, receipt, closure, helper
 
 
-def command_result(name, argv, *, cwd=ROOT, stdin=None, timeout=60):
+def probe_failure_envelope(output):
+    if not output or len(output) > 4096:
+        return None
+
+    def unique_object(pairs):
+        keys = [key for key, _ in pairs]
+        if len(keys) != len(set(keys)):
+            raise ValueError("duplicate-helper-field")
+        return dict(pairs)
+
+    try:
+        value = json.loads(output.decode("utf-8"), object_pairs_hook=unique_object)
+    except (UnicodeError, ValueError):
+        return None
+    if not isinstance(value, dict):
+        return None
+    fields = {"contract", "state", "stage"}
+    if set(value) not in (fields, fields | {"nativeCode"}):
+        return None
+    stage = value.get("stage")
+    if (value.get("contract") != "pinkha-bootstrap-probe-result-v1"
+            or value.get("state") != "failed" or not isinstance(stage, str)
+            or stage not in PROBE_FAILURE_STAGES):
+        return None
+    result = {"contract": "pinkha-bootstrap-probe-result-v1", "state": "failed", "stage": stage}
+    if "nativeCode" in value:
+        code = value["nativeCode"]
+        if type(code) is not int or not -(2**31) <= code < 2**31:
+            return None
+        result["nativeCode"] = code
+    elif stage != "original-component-panic":
+        return None
+    return result
+
+
+def command_result(name, argv, *, cwd=ROOT, stdin=None, timeout=60, helper_failure=False):
     # Captured bytes remain only in this process. No arbitrary output or error
     # message is logged, including private URI errors from original binaries.
     p = subprocess.Popen(argv, cwd=cwd, env=clean_env(), stdin=subprocess.PIPE if stdin is not None else subprocess.DEVNULL,
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     started = utc()
+    timed_out = False
     try:
         out, err = p.communicate(stdin, timeout=timeout)
     except subprocess.TimeoutExpired:
+        timed_out = True
         # This PID is our exact still-live child, not a process-name match.
         p.terminate()
         try:
             out, err = p.communicate(timeout=10)
         except subprocess.TimeoutExpired:
-            write_json(EVIDENCE / (name + "-timeout.json"), {"state": "child_termination_pending", "pid": p.pid, "startedUTC": started})
+            write_json(EVIDENCE / (name + "-timeout.json"), {"state": "child_termination_pending", "pid": p.pid,
+                       "startedUTC": started, "timedOut": True, "timeoutSeconds": timeout, "terminationGraceSeconds": 10})
             raise Refused("owned-command-timeout-retained")
     require(len(out) <= 2 * 1024**2 and len(err) <= 2 * 1024**2, "command-output-bound")
     record = {"name": name, "pid": p.pid, "exitCode": p.returncode, "startedUTC": started, "finishedUTC": utc(),
               "stdoutSHA256": body_sha(out), "stdoutBytes": len(out), "stderrSHA256": body_sha(err), "stderrBytes": len(err),
-              "rawOutputPersisted": False}
+              "rawOutputPersisted": False, "timedOut": timed_out, "timeoutSeconds": timeout}
+    public_failure = None
+    if helper_failure and (timed_out or p.returncode != 0):
+        public_failure = probe_failure_envelope(out)
+        record["helperFailureEnvelope"] = "retained" if public_failure is not None else "invalid_or_absent"
     write_json(EVIDENCE / (name + ".json"), record)
+    if public_failure is not None:
+        write_json(EVIDENCE / (name + "-public.json"), public_failure)
+    # A child may handle our SIGTERM and exit zero. Its original operation still
+    # exceeded the deadline and must never authorize a later bootstrap stage.
+    require(not timed_out, "owned-command-timeout-retained")
     require(p.returncode == 0, "original-command-failed-" + name)
     return out
 
@@ -302,7 +377,7 @@ def probe(action, **fields):
     h = s["helper"]
     executable_check(ROOT / "bin/bootstrap-probe", h["binarySHA256"], h["binaryBytes"])
     result = command_result(action, [str(ROOT / "bin/bootstrap-probe")],
-                            stdin=json.dumps({"action": action, **fields}).encode(), timeout=150)
+                            stdin=json.dumps({"action": action, **fields}).encode(), timeout=150, helper_failure=True)
     parsed = json.loads(result)
     require(parsed.get("contract") == "pinkha-bootstrap-probe-result-v1" and parsed.get("state") != "failed", "native-probe-refused")
     write_json(EVIDENCE / (action + "-public.json"), parsed)

@@ -27,6 +27,8 @@ The control client has no configured listener, no document store, no mock NodeCo
 
 The versioned Tree policy remains an explicit per-instance claim. Only the three reviewed Tree binaries advertise it. Coordinator, consensus, readiness client and ordinary product defaults keep it off. A policy claim is not remote code attestation.
 
+The original `secure.requireClientAuth: false` setting is preserved. In pinned shared source 2d52239, `sync/net/secureservice/secureservice.go` selects strict inbound account verification when **either** that flag is true **or** the local peer has any configured native node role. Every one of this deployment's five service peers is checked against its original generated role, so all five still require `SignedPeerIds`; false does not disable their account verification or TLS. Configured-node outbound checks and the original signature over the two authenticated peer IDs remain mandatory. The original 5807 source has the same node-role rule; official compose 960805 templates omit the flag and therefore use the same false default. TLS peer-key proof, managed connection-policy proof and current ACL admission are separate requirements and are not replaced by this flag.
+
 ## Corrections to the retained plan
 
 The original plan is deliberately unchanged. These findings are applied only here:
@@ -117,6 +119,8 @@ Create only owned 0700 directories, exact original executable copies and private
 
 Run original anyconf create-network, then generate-nodes for exactly three Tree roles, coordinator and consensus. Retain the original generated files privately. Keep each generated peer key/ID; following original compose, copy only the original network signing key to account3 coordinator and account4 consensus. Add the reviewed loopback QUIC addresses through original NodeConf types. Strictly decode all resulting service YAML using the actual service config structs. Explicitly chmod only the enumerated newly generated files because original anyconf uses ModePerm.
 
+Original anyconf e7ed309 `anyconf/cmd/generatenodes.go` assigns `nodes.yml` its nonempty `Id` using the original `bson.NewObjectId().Hex()` before serialization. The helper retains and checks that original ID. No bootstrap-generated replacement ID is supplied to satisfy the pre-confapply ring check.
+
 Start one Mongo 8.0.38 process with authorization and keyfile already enabled, bind 127.0.0.1:27017, no Unix socket and replica set pro02_managed_rs. The member hostname is localhost:27017; no hostname-validation bypass. The documented localhost exception initializes this fresh empty set and creates the first administrator once. AlreadyInitialized or an existing-user condition is a failure, never a noauth or retry path.
 
 The bootstrap user has only the planned userAdminAnyDatabase and clusterAdmin roles. Coordinator, consensus and probe users each receive readWrite only on their distinct planned database. The helper authenticates, verifies the exact returned user roles and single primary, and proves:
@@ -144,6 +148,10 @@ All default policy/ACL/transport validation remains in the original services. Th
 The original executable runs as the direct child of a small owned Python log/custody wrapper. Receipts bind its actual PID, Linux start ticks, UID, executable SHA-256, exact command line and private config digest. A consumed one-shot launch intent prevents duplicate role starts.
 
 No raw original stdout/stderr is persisted. Finite CLI calls retain exit code, byte counts and output hashes; only the exact public confapply ID/epoch is extracted. Daemon logs retain allowlisted fixed event labels and per-line hashes/lengths. Unknown diagnostics—including native URI errors—are marked redacted. No secret-bearing error is stringified into public output. The original private DB, generated identity files and exact configuration remain available for authorized failure diagnosis.
+
+For a nonzero helper result, the controller also preserves its deliberately public failure envelope before refusing the stage: exact contract, `state: failed`, one of the helper's fixed reviewed stage labels, and an optional signed 32-bit native error code. A panic may omit that code. The decoder admits at most 4 KiB, rejects duplicate or extra fields and unknown stages, and reconstructs only the allowed fields; arbitrary error text and raw output remain absent. This does not make a nonzero exit successful.
+
+Every finite command receipt records `timedOut`. Once a deadline expires, the controller signals only its exact child and waits at most ten seconds for termination. Even a resulting exit code 0 remains a failed, retained operation; no later stage or replay is authorized. If termination remains pending, the retained timeout receipt says so explicitly. These are source-level failure-custody corrections, not executed fault-injection results.
 
 All fixed listener ports must be exact IPv4 loopback sockets belonging to the recorded process. Extra TCP listeners are refused. Original QUIC outbound clients may also create ephemeral UDP sockets; those are not misrepresented as configured public listeners.
 
