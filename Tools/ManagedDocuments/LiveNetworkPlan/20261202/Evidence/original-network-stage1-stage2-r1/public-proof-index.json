@@ -1,0 +1,452 @@
+{
+  "archive": {
+    "bytes": 43101,
+    "mode": "0644",
+    "path": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/public-readiness-stage1-stage2-r1/original-network-readiness-evidence.zip",
+    "sha256": "6b286738f37df9d34aadf3a7bf5d997cb8335ef30ab81da8abeb04556b8fba95"
+  },
+  "chronology": [
+    {
+      "finishUTC": "2026-12-02T05:47:09.096581+00:00",
+      "job": "job_7dc5b61d412a",
+      "phase": "prepare-launcher-r1",
+      "reason": "Launcher attempted to read its source from literal <stdin>; no controller invocation or runtime creation.",
+      "result": "FAILED_BEFORE_CONTROLLER",
+      "startUTC": "2026-12-02T05:47:08.614405+00:00"
+    },
+    {
+      "finishUTC": "2026-12-02T05:49:02.248522+00:00",
+      "job": "job_e9922f94d198",
+      "phase": "prepare-launcher-r2",
+      "reason": "operator.py shadowed Python's original operator module during imports; no controller invocation or runtime creation.",
+      "result": "FAILED_BEFORE_CONTROLLER",
+      "startUTC": "2026-12-02T05:49:02.066318+00:00"
+    },
+    {
+      "controllerPID": 1917443,
+      "elapsedSeconds": 26.26865517400438,
+      "exitCode": 0,
+      "finishUTC": "2026-12-02T05:52:02.206142+00:00",
+      "phase": "runtime-prepare-r3",
+      "processStartTicks": 13018270,
+      "result": "PASS_STAGE1_AUTHENTICATED_MONGO_READINESS",
+      "startUTC": "2026-12-02T05:51:35.937470+00:00"
+    },
+    {
+      "controllerPID": 1921537,
+      "elapsedSeconds": 28.40434258300229,
+      "exitCode": 0,
+      "finishUTC": "2026-12-02T05:56:32.821757+00:00",
+      "phase": "runtime-services-r1",
+      "processStartTicks": 13045118,
+      "result": "PASS_STAGE2_ORIGINAL_FIVE_SERVICE_READINESS",
+      "startUTC": "2026-12-02T05:56:04.417460+00:00"
+    },
+    {
+      "networkRPCs": 0,
+      "observedUTC": "2026-12-02T06:08:01.676909+00:00",
+      "phase": "independent-read-only-audit",
+      "result": "PASS_PROCESS_CONFIG_AND_SERVED_RECEIPT_CUSTODY_ONLY",
+      "serviceActions": 0
+    },
+    {
+      "exitCode": 1,
+      "failCount": 1,
+      "finishUTC": "2026-12-02T06:09:19.857629+00:00",
+      "nativeDirectoryEmpty": "Verified by root after the failure; fixtureReceipts is empty in the retained result.",
+      "passCount": 0,
+      "phase": "later-separate-live-fixture-r1",
+      "result": "FAILED_PRE_SDK_DEPLOYMENT_RECEIPT_DECODE",
+      "runtimeEngineOrACLAcceptance": false,
+      "skipCount": 0,
+      "sourceAndServiceCustodyUnchanged": true,
+      "startUTC": "2026-12-02T06:09:16.559359+00:00"
+    }
+  ],
+  "contract": "pinkha-original-network-readiness-public-proof-v1",
+  "controllerSHA256": "bf644b7466a0aeabce404b02cda5b6977c6ac4231ca814b45b2e71fea55ee544",
+  "controllerSourceCommit": "1aca7e40b6ed01cefdaf3501d921ed407c32f46b",
+  "createdUTC": "2026-12-02T06:17:48.292799+00:00",
+  "excluded": [
+    "runtime client.yml body",
+    "private runtime configuration bodies",
+    "keys",
+    "credentials",
+    "databases",
+    "process environments",
+    "daemon raw output",
+    "executables",
+    "later fixture input environment"
+  ],
+  "helperBinarySHA256": "c31aaddd3e0063572c07acbbb511e6d98de6bc909f4247683a67f6776f89a2c1",
+  "helperSourceSHA256": "1f4bc88bf76f3b5b86963dd6c3b028e3e66fdd2c0f349b763f0e8f31fe56b266",
+  "memberCount": 30,
+  "members": [
+    {
+      "bytes": 4573,
+      "name": "README.md",
+      "origin": {
+        "category": "scope-and-limitations",
+        "source": "Evidence narrative derived from retained receipts"
+      },
+      "sha256": "7e28111bd1863202a2971fca79ae8576d3086d5194106609b99eec5a25a7eabe"
+    },
+    {
+      "bytes": 813,
+      "name": "audit/initial-validator-refusals.json",
+      "origin": {
+        "category": "audit-validator-chronology",
+        "source": "Retained pre-audit outputs and direct original source/mode observations"
+      },
+      "sha256": "6b778d33bead8e495c4f2138a7a0096eabd44eeda1ee2303c299b8a61ffb98d7"
+    },
+    {
+      "bytes": 16319,
+      "name": "audit/read-only-audit.py",
+      "origin": {
+        "category": "read-only-audit-source",
+        "source": "Exact final read-only audit script; included for provenance, not executed by this sealing task"
+      },
+      "sha256": "98f9b0014b0d28a32daa2295d673bc0a43a62ab67800d8ee71a6b1f66e91a4b5"
+    },
+    {
+      "bytes": 7398,
+      "name": "audit/read-only-result.json",
+      "origin": {
+        "category": "independent-read-only-audit",
+        "source": "Exact retained Sentinel read-only audit stdout at 2026-12-02T06:08:01.676909Z"
+      },
+      "sha256": "c4390151f438a04c6adecf2fdcb3da3880c68b5e44917dda2c7c95ff375b3764"
+    },
+    {
+      "bytes": 25278,
+      "name": "audit/source-line-witnesses.json",
+      "origin": {
+        "category": "pinned-source-witness",
+        "source": "Exact Git blobs at controller1aca and native2d; no live configuration content"
+      },
+      "sha256": "b51f6d1db189c70b8ce53ca9a04bf490e0cd1a00900fde634b487af6d7788ab4"
+    },
+    {
+      "bytes": 2536,
+      "name": "chronology.json",
+      "origin": {
+        "category": "explicit-chronology",
+        "source": "Derived only from retained exact launcher/stage/audit/failure receipts"
+      },
+      "sha256": "8031a7e743a5f8527c90c370d3b17d965af561fcfbce1f81d12806d7f85e9a33"
+    },
+    {
+      "bytes": 1921,
+      "name": "later-fixture-r1/result.json",
+      "origin": {
+        "category": "later-separate-fixture-pre-sdk-failure",
+        "source": "/mnt/development/projects/evidence/pro02-managed-live-network-acceptance-20261202/live-r1/result.json",
+        "sourceBytes": 1921,
+        "sourceMode": "0600",
+        "sourceSHA256": "b6ec9e7bed5110d1e5dce75d69dad2eb845df8c6fb78a9b3d0c40223e5a8e62d"
+      },
+      "sha256": "b6ec9e7bed5110d1e5dce75d69dad2eb845df8c6fb78a9b3d0c40223e5a8e62d"
+    },
+    {
+      "bytes": 426,
+      "name": "later-fixture-r1/start.json",
+      "origin": {
+        "category": "later-separate-fixture-pre-sdk-failure",
+        "source": "/mnt/development/projects/evidence/pro02-managed-live-network-acceptance-20261202/live-r1/start.json",
+        "sourceBytes": 426,
+        "sourceMode": "0600",
+        "sourceSHA256": "b8241256ecbe108f469b334e1729c061bfbb3bbf24e345228e23632cd0005e87"
+      },
+      "sha256": "b8241256ecbe108f469b334e1729c061bfbb3bbf24e345228e23632cd0005e87"
+    },
+    {
+      "bytes": 313,
+      "name": "later-fixture-r1/test.log",
+      "origin": {
+        "category": "later-separate-fixture-pre-sdk-failure",
+        "source": "/mnt/development/projects/evidence/pro02-managed-live-network-acceptance-20261202/live-r1/test.log",
+        "sourceBytes": 313,
+        "sourceMode": "0600",
+        "sourceSHA256": "daa5dc3319c61895a544177f51e8f61b10e78cf13549672c913e84429c247318"
+      },
+      "sha256": "daa5dc3319c61895a544177f51e8f61b10e78cf13549672c913e84429c247318"
+    },
+    {
+      "bytes": 1128,
+      "name": "launch-and-stage-receipts/runtime-prepare-r1/launcher-failure.json",
+      "origin": {
+        "category": "pre-controller-launch-failure",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r1/launcher-failure.json",
+        "sourceBytes": 1128,
+        "sourceMode": "0600",
+        "sourceSHA256": "a0e33f0fd95835567df90665c327e1804965e75815791e03670e359efdb26de2"
+      },
+      "sha256": "a0e33f0fd95835567df90665c327e1804965e75815791e03670e359efdb26de2"
+    },
+    {
+      "bytes": 644,
+      "name": "launch-and-stage-receipts/runtime-prepare-r2-input/launch.json",
+      "origin": {
+        "category": "pre-controller-launch-failure",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r2-input/launch.json",
+        "sourceBytes": 644,
+        "sourceMode": "0600",
+        "sourceSHA256": "e200c62029dc3406380bddb2c95165e2606bab8ad7b0d4e4abbaeaa8f6e656f2"
+      },
+      "sha256": "e200c62029dc3406380bddb2c95165e2606bab8ad7b0d4e4abbaeaa8f6e656f2"
+    },
+    {
+      "bytes": 5786,
+      "name": "launch-and-stage-receipts/runtime-prepare-r2-input/launcher-failure.json",
+      "origin": {
+        "category": "pre-controller-launch-failure",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r2-input/launcher-failure.json",
+        "sourceBytes": 5786,
+        "sourceMode": "0600",
+        "sourceSHA256": "8010fe8042fe8254e1c0a3b2c8b02638e8d6a71c4b366cc8131914735226d5e9"
+      },
+      "sha256": "8010fe8042fe8254e1c0a3b2c8b02638e8d6a71c4b366cc8131914735226d5e9"
+    },
+    {
+      "bytes": 4491,
+      "name": "launch-and-stage-receipts/runtime-prepare-r2-input/operator.py",
+      "origin": {
+        "category": "pre-controller-launch-failure",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r2-input/operator.py",
+        "sourceBytes": 4491,
+        "sourceMode": "0600",
+        "sourceSHA256": "294e985050c81809fc379290d7e56d53f17429e39e10b9666cf721ffde870f2e"
+      },
+      "sha256": "294e985050c81809fc379290d7e56d53f17429e39e10b9666cf721ffde870f2e"
+    },
+    {
+      "bytes": 683,
+      "name": "launch-and-stage-receipts/runtime-prepare-r3-input/launch.json",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r3-input/launch.json",
+        "sourceBytes": 683,
+        "sourceMode": "0600",
+        "sourceSHA256": "27c6c7a95bc9a7e6da71f2db302ef0f49ee50aa3d6e59a5765c101caa96b67ed"
+      },
+      "sha256": "27c6c7a95bc9a7e6da71f2db302ef0f49ee50aa3d6e59a5765c101caa96b67ed"
+    },
+    {
+      "bytes": 140,
+      "name": "launch-and-stage-receipts/runtime-prepare-r3/controller.log",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r3/controller.log",
+        "sourceBytes": 140,
+        "sourceMode": "0600",
+        "sourceSHA256": "d6708ca0f4610f95b4a05dca74e301820f364e08768e4cae6d44d6f83aa768c6"
+      },
+      "sha256": "d6708ca0f4610f95b4a05dca74e301820f364e08768e4cae6d44d6f83aa768c6"
+    },
+    {
+      "bytes": 1586,
+      "name": "launch-and-stage-receipts/runtime-prepare-r3/input.json",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r3/input.json",
+        "sourceBytes": 1586,
+        "sourceMode": "0600",
+        "sourceSHA256": "ce57eded3fb6a849ddad674ce050186ff9a6f69a9d5cdfec07ba539f9a9a5410"
+      },
+      "sha256": "ce57eded3fb6a849ddad674ce050186ff9a6f69a9d5cdfec07ba539f9a9a5410"
+    },
+    {
+      "bytes": 4518,
+      "name": "launch-and-stage-receipts/runtime-prepare-r3/pro02_stage1_runner.py",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r3/pro02_stage1_runner.py",
+        "sourceBytes": 4518,
+        "sourceMode": "0600",
+        "sourceSHA256": "701603e53c103215ba508361097e0b9a3430795d601b1aad727fd06324c87d21"
+      },
+      "sha256": "701603e53c103215ba508361097e0b9a3430795d601b1aad727fd06324c87d21"
+    },
+    {
+      "bytes": 1744,
+      "name": "launch-and-stage-receipts/runtime-prepare-r3/result.json",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r3/result.json",
+        "sourceBytes": 1744,
+        "sourceMode": "0600",
+        "sourceSHA256": "0353183532439da96a2be54655675fd3bf6d37b3d9dfa7afa96230f91eebe119"
+      },
+      "sha256": "0353183532439da96a2be54655675fd3bf6d37b3d9dfa7afa96230f91eebe119"
+    },
+    {
+      "bytes": 355,
+      "name": "launch-and-stage-receipts/runtime-prepare-r3/start.json",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-prepare-r3/start.json",
+        "sourceBytes": 355,
+        "sourceMode": "0600",
+        "sourceSHA256": "985a2b48163fc8c63bd50f68922fc0abf336f68b80daf955c535f64699c45a9a"
+      },
+      "sha256": "985a2b48163fc8c63bd50f68922fc0abf336f68b80daf955c535f64699c45a9a"
+    },
+    {
+      "bytes": 707,
+      "name": "launch-and-stage-receipts/runtime-services-r1-input/launch.json",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-services-r1-input/launch.json",
+        "sourceBytes": 707,
+        "sourceMode": "0600",
+        "sourceSHA256": "7152adbda71f6f4ca7b37299233c6dfb6c527194fc8db8d4409d7885ccc07bb3"
+      },
+      "sha256": "7152adbda71f6f4ca7b37299233c6dfb6c527194fc8db8d4409d7885ccc07bb3"
+    },
+    {
+      "bytes": 128,
+      "name": "launch-and-stage-receipts/runtime-services-r1/controller.log",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-services-r1/controller.log",
+        "sourceBytes": 128,
+        "sourceMode": "0600",
+        "sourceSHA256": "c8fb6b2c6a54f6cf6b89845e7dfec18efb409d18f40e9ad4df2fecfbe915fcec"
+      },
+      "sha256": "c8fb6b2c6a54f6cf6b89845e7dfec18efb409d18f40e9ad4df2fecfbe915fcec"
+    },
+    {
+      "bytes": 1584,
+      "name": "launch-and-stage-receipts/runtime-services-r1/input.json",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-services-r1/input.json",
+        "sourceBytes": 1584,
+        "sourceMode": "0600",
+        "sourceSHA256": "8e5d3039d33c954c233d82eb5a8b9f14b42d05d8961e05cb7690e36fdb544f8d"
+      },
+      "sha256": "8e5d3039d33c954c233d82eb5a8b9f14b42d05d8961e05cb7690e36fdb544f8d"
+    },
+    {
+      "bytes": 4855,
+      "name": "launch-and-stage-receipts/runtime-services-r1/pro02_stage2_runner.py",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-services-r1/pro02_stage2_runner.py",
+        "sourceBytes": 4855,
+        "sourceMode": "0600",
+        "sourceSHA256": "638ea12a2e80d49056cc98f4983d8dff47a1a2db106802002214851c653807bd"
+      },
+      "sha256": "638ea12a2e80d49056cc98f4983d8dff47a1a2db106802002214851c653807bd"
+    },
+    {
+      "bytes": 1826,
+      "name": "launch-and-stage-receipts/runtime-services-r1/result.json",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-services-r1/result.json",
+        "sourceBytes": 1826,
+        "sourceMode": "0600",
+        "sourceSHA256": "96d40e59d46cbfedad6e3ad4cb6b64c873196c2dcbda84b51f656f69534569c6"
+      },
+      "sha256": "96d40e59d46cbfedad6e3ad4cb6b64c873196c2dcbda84b51f656f69534569c6"
+    },
+    {
+      "bytes": 356,
+      "name": "launch-and-stage-receipts/runtime-services-r1/start.json",
+      "origin": {
+        "category": "actual-stage-controller-custody",
+        "source": "/mnt/development/projects/evidence/pro02-managed-network-bootstrap-20261202/runtime-services-r1/start.json",
+        "sourceBytes": 356,
+        "sourceMode": "0600",
+        "sourceSHA256": "e80e99bb394d81662c5677b619dcf5f2961e568598a5092c449c2837ea9a1dab"
+      },
+      "sha256": "e80e99bb394d81662c5677b619dcf5f2961e568598a5092c449c2837ea9a1dab"
+    },
+    {
+      "bytes": 103,
+      "name": "public-runtime-receipts/confapply-assignment.json",
+      "origin": {
+        "category": "allowlisted-public-runtime-receipt",
+        "source": "/mnt/development/projects/pro02-managed-network-live-runtime-20261202/evidence/confapply-assignment.json",
+        "sourceBytes": 103,
+        "sourceMode": "0600",
+        "sourceSHA256": "3583783e3392911c6493c7674c30005632cd7d3563fd3fdb7a1ad015325f3ee0"
+      },
+      "sha256": "3583783e3392911c6493c7674c30005632cd7d3563fd3fdb7a1ad015325f3ee0"
+    },
+    {
+      "bytes": 4762,
+      "name": "public-runtime-receipts/deployment.json",
+      "origin": {
+        "category": "allowlisted-public-runtime-receipt",
+        "source": "/mnt/development/projects/pro02-managed-network-live-runtime-20261202/evidence/deployment.json",
+        "sourceBytes": 4762,
+        "sourceMode": "0600",
+        "sourceSHA256": "68a0f02ca68af6dae83eba5ad24e922803df0c0a72bd82c91b2a9b056569c01a"
+      },
+      "sha256": "68a0f02ca68af6dae83eba5ad24e922803df0c0a72bd82c91b2a9b056569c01a"
+    },
+    {
+      "bytes": 426,
+      "name": "public-runtime-receipts/mongo-bootstrap-public.json",
+      "origin": {
+        "category": "allowlisted-public-runtime-receipt",
+        "source": "/mnt/development/projects/pro02-managed-network-live-runtime-20261202/evidence/mongo-bootstrap-public.json",
+        "sourceBytes": 426,
+        "sourceMode": "0600",
+        "sourceSHA256": "daccb3dd2ba1a1df105d3e40c4eaffe4439719002785d6ea2d5dbba9153d5fce"
+      },
+      "sha256": "daccb3dd2ba1a1df105d3e40c4eaffe4439719002785d6ea2d5dbba9153d5fce"
+    },
+    {
+      "bytes": 1843,
+      "name": "public-runtime-receipts/prepare-configs-public.json",
+      "origin": {
+        "category": "allowlisted-public-runtime-receipt",
+        "source": "/mnt/development/projects/pro02-managed-network-live-runtime-20261202/evidence/prepare-configs-public.json",
+        "sourceBytes": 1843,
+        "sourceMode": "0600",
+        "sourceSHA256": "2ca743753115a407b26fcb11001b1690443af341c08b6dd40b198ae5dc70fced"
+      },
+      "sha256": "2ca743753115a407b26fcb11001b1690443af341c08b6dd40b198ae5dc70fced"
+    },
+    {
+      "bytes": 1502,
+      "name": "public-runtime-receipts/read-served-network-public.json",
+      "origin": {
+        "category": "allowlisted-public-runtime-receipt",
+        "source": "/mnt/development/projects/pro02-managed-network-live-runtime-20261202/evidence/read-served-network-public.json",
+        "sourceBytes": 1502,
+        "sourceMode": "0600",
+        "sourceSHA256": "c340e9a551b16eb5eb9c22ec3ed8498b97909471dd8af0b62aedad43986cfc3c"
+      },
+      "sha256": "c340e9a551b16eb5eb9c22ec3ed8498b97909471dd8af0b62aedad43986cfc3c"
+    }
+  ],
+  "nativeSourceCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+  "operationalSourceBefore": {
+    "branch": "experiment/pro02-managed-network-bootstrap-20261202",
+    "head": "1aca7e40b6ed01cefdaf3501d921ed407c32f46b",
+    "path": "/mnt/development/projects/pro02-managed-network-bootstrap-20261202",
+    "status": ""
+  },
+  "originalDeploymentSHA256": "68a0f02ca68af6dae83eba5ad24e922803df0c0a72bd82c91b2a9b056569c01a",
+  "qualification": {
+    "AppleAcceptance": false,
+    "independentCustodyAudit": "PASS_READ_ONLY",
+    "liveACL": "FAILED_AT_RECEIPT_DECODING_BEFORE_SDK",
+    "liveACLAcceptance": false,
+    "stage1AuthenticatedMongoReadiness": "PASS",
+    "stage2OriginalServicesAndServedConfigurationReadiness": "PASS",
+    "threeApplicationAcceptance": false
+  },
+  "serviceBuildReceiptSHA256": "12e0c0c9805ea9ea53e1ffc0cdc626ef23a31b04844edb1872091a2ec4fb90a7",
+  "verification": {
+    "allMemberSHA256": "PASS",
+    "explicitPublicAllowlist": true,
+    "runtimeBodiesAndSecretsExcluded": true,
+    "zipCRC": "PASS"
+  }
+}
