@@ -113,6 +113,64 @@ final class ManagedAnyProjectionTests: XCTestCase {
         }
     }
 
+    func testForcedWritingDirectionStaysOpaqueWithoutCaptureOrSave() async throws {
+        let fixture = try ManagedProjectionFixture()
+        let examples: [(direction: String?, editable: Bool)] = [
+            (nil, true), ("natural", true), ("leftToRight", false), ("rightToLeft", false)
+        ]
+        for example in examples {
+            var style: [String: AnyJSON] = [:]
+            if let direction = example.direction {
+                style["pinkhaWritingDirection"] = .string(direction)
+            }
+            let snapshot = try fixture.withFirstBlock(type: "paragraph", style: .object(style))
+            let probe = ManagedProjectionProbe(fixture: fixture, initialSnapshot: snapshot)
+            let document = try fixture.document(probe: probe)
+            try await document.open()
+            XCTAssertEqual(document.editableBlockIDs.contains("p"), example.editable)
+            XCTAssertEqual(document.permissions.canEditBlocks, example.editable)
+            let retained = try XCTUnwrap(document.retainedSnapshot)
+            XCTAssertEqual(retained.reference, snapshot.reference)
+            XCTAssertEqual(retained.responses.identity, snapshot.responses.identity)
+            XCTAssertEqual(retained.responses.object, snapshot.responses.object)
+            XCTAssertEqual(retained.responses.blockQuery, snapshot.responses.blockQuery)
+            XCTAssertEqual(retained.responses.markdown, snapshot.responses.markdown)
+            XCTAssertEqual(retained.nativeObject, snapshot.nativeObject)
+            XCTAssertEqual(retained.blocks.first?.native, snapshot.blocks.first?.native,
+                           "The exact native direction and all opaque block fields are retained")
+            if example.editable {
+                guard case let .text(text) = document.infoContainer.get(id: "p")?.content else {
+                    return XCTFail("Unforced/natural original paragraph was unnecessarily refused")
+                }
+                XCTAssertEqual(text.text, "old")
+                try await document.setText(contextID: "object", blockID: "p", value: .init(text: "old"))
+            } else {
+                XCTAssertEqual(document.infoContainer.get(id: "p")?.content, .unsupported)
+                XCTAssertThrowsError(try document.textWillEnqueue(
+                    contextID: "object", blockID: "p", value: .init(text: "visible change"))) {
+                    XCTAssertEqual($0 as? UnifiedDocumentFailure, .readOnlyBlock("p"))
+                }
+                for value in ["old", "changed"] {
+                    do {
+                        try await document.setText(contextID: "object", blockID: "p", value: .init(text: value))
+                        XCTFail("Forced native direction was discarded to admit text editing")
+                    } catch {
+                        XCTAssertEqual(error as? UnifiedDocumentFailure, .readOnlyBlock("p"))
+                    }
+                }
+            }
+            XCTAssertNil(document.pendingTextEdit)
+            XCTAssertNil(document.lastAcknowledgement)
+            XCTAssertTrue(document.undispatchedTextDrafts.isEmpty)
+            XCTAssertEqual(document.retainedSnapshot?.responses.blockQuery, snapshot.responses.blockQuery)
+            let stats = await probe.stats()
+            XCTAssertEqual(stats.reads, 1)
+            XCTAssertEqual(stats.saves, 0, "Neither refusal nor an exact natural-direction no-op dispatches")
+            XCTAssertTrue(stats.reconciliations.isEmpty)
+            try await document.close()
+        }
+    }
+
     func testCapturedNoOpClearsOnlyProvenMatchingDraftAndPreservesPendingIntent() async throws {
         let fixture = try ManagedProjectionFixture()
         let probe = ManagedProjectionProbe(fixture: fixture)
