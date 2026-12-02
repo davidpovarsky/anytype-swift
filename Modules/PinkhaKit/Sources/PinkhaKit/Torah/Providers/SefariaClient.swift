@@ -75,6 +75,43 @@ public struct SefariaClient: Sendable {
         request.setValue("application/json", forHTTPHeaderField: "Accept")
 
         let endpoint = pathSegments.prefix(2).joined(separator: "/")
+        return try await send(request, endpoint: endpoint)
+    }
+
+    /// Search is a read-only POST. It shares the original transport, retry,
+    /// cancellation and metrics path; this is not a retrying mutation API.
+    func postSearch(body: Data) async throws -> (Data, HTTPURLResponse) {
+        try Task.checkCancellation()
+        guard !body.isEmpty, body.count <= 65_536 else {
+            throw TorahProviderError.invalidRequest("The search request is too large.")
+        }
+        var request = URLRequest(url: try makeURL(pathSegments: ["api", "search-wrapper"]))
+        request.httpMethod = "POST"
+        request.httpBody = body
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        let result = try await send(request, endpoint: "api/search-wrapper")
+        try Self.requireBoundedResponse(result.0, maximumBytes: 4_194_304)
+        return result
+    }
+
+    /// A decode limit after the original transport returns; it does not claim
+    /// to impose a streaming limit on URLSession's receive buffer.
+    func get(pathSegments: [String], query: [URLQueryItem] = [],
+             maximumResponseBytes: Int) async throws -> (Data, HTTPURLResponse) {
+        let result = try await get(pathSegments: pathSegments, query: query)
+        try Self.requireBoundedResponse(result.0, maximumBytes: maximumResponseBytes)
+        return result
+    }
+
+    private static func requireBoundedResponse(_ data: Data, maximumBytes: Int) throws {
+        try Task.checkCancellation()
+        guard maximumBytes > 0, data.count <= maximumBytes else {
+            throw TorahProviderError.invalidResponse("The Sefaria response exceeds the decode limit.")
+        }
+    }
+
+    private func send(_ request: URLRequest, endpoint: String) async throws -> (Data, HTTPURLResponse) {
         let clock = ContinuousClock()
         for retryIndex in 0...retryPolicy.maximumRetryCount {
             let started = clock.now
