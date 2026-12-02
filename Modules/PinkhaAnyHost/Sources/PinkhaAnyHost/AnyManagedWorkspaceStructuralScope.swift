@@ -2,6 +2,35 @@ import PinkhaAnyEngine
 import PinkhaAnyIntegration
 
 extension AnyManagedWorkspaceService {
+    /// Reads explicit native source availability without constructing a writer
+    /// Store, opening a journal, activating an epoch or granting a lease.
+    /// Missing capability fields and errors never fall back to original v2.
+    public func structuralCompleteWindowCapabilities(
+        objectID: String,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyStructuralCompleteWindowCapabilities {
+        _ = try AnyStructuralContract.id(objectID)
+        let documents = documents
+        return try await documents.owner.perform { lease in
+            let scopedAuthorize: @Sendable () async throws -> Void = {
+                try await lease.validate()
+                try await documents.client.requireNativeAccountRun(documents.binding)
+                try await authorize()
+                try await lease.validate()
+            }
+            try await scopedAuthorize()
+            try await documents.requireManagedObject(id: objectID, authorize: scopedAuthorize)
+            let response = try await documents.client.requestStructuralJSON(method: "GET",
+                path: ["v1", "pinkha", "bound", "spaces", lease.workspace.spaceID,
+                       "objects", objectID, "structural", "capabilities"],
+                binding: documents.binding, authorize: scopedAuthorize)
+            let result = try AnyStructuralCompleteWindowCapabilities(response)
+            try await scopedAuthorize()
+            try Task.checkCancellation()
+            return result
+        }
+    }
+
     /// Borrows this workspace's original client and application session for one
     /// document editor lifetime. The caller supplies its already-open protected
     /// structural journal and keeps the body suspended until the editor closes.

@@ -11,6 +11,22 @@ public enum AnyStructuralOperationState: Sendable {
                              focusID: String?, focusUTF16: Int?)
 }
 
+private enum AnyStructuralGroupAdmission: Equatable {
+    case originalV2, completeWindow
+    var prefix: String { self == .originalV2 ? "group/" : "complete/" }
+}
+
+private enum AnyStructuralGroupDispatchPhase: String {
+    case prepareAndCommit, prepare, commit, status
+}
+
+private struct AnyStructuralGroupDispatch {
+    let response: AnyStructuralNativeEnvelope
+    let receipt: AnyJSON?
+    let stoppedAtPrepare: Bool
+    let originalRefusal: AnyStructuralOperationState?
+}
+
 /// Owns one document's service calls; the original application session tracks
 /// and drains every actual HTTP child. A busy owner refuses overlapping intents.
 /// Original inputs and ACKs belong to the protected journal, not UI task lifetime.
@@ -117,6 +133,83 @@ public actor AnyStructuralDocumentStore {
         return entry.kind == "keyboard" ? entry.request : nil
     }
 
+    /// Original journal inspection only; no native capture or new operation.
+    public func retainedCompleteKeyboardInput(operationID: String) throws -> AnyStructuralCompleteRetainedInput {
+        let entry = try completeEntry(operationID)
+        return .init(operationID: entry.operationID, request: entry.request,
+                     proposal: entry.inputs[AnyStructuralCompleteWindowContract.proposalRole],
+                     state: entry.state, nativeObservations: entry.observations.map(\.body))
+    }
+
+    /// Capability refusal precedes the first journal reservation. Capture binds
+    /// the exact complete proposal once, including native focus DATA, before
+    /// the shared original group worker sends prepare.
+    public func prepareCompleteKeyboard(_ input: AnyStructuralCompleteKeyboardInput) async throws
+        -> AnyStructuralCompleteOperationObservation {
+        try begin(); defer { finishOperation() }
+        try await requireCompleteService(mutation: true)
+        guard input.request["Request"]?["ObjectID"]?.string.map({ AnyStructuralContract.exact($0, objectID) }) == true else {
+            throw AnyStructuralEditorError.wrongScope
+        }
+        try journal.reserve(objectID: objectID, operationID: input.operationID,
+                            kind: AnyStructuralCompleteWindowContract.contract, request: input.request)
+        return try await prepareCompleteEntry(completeEntry(input.operationID))
+    }
+
+    /// Explicit cold continuation of the SAME retained visible request. Native
+    /// capture still receives its original projection/parents; a changed prefix
+    /// refuses instead of refreshing the CAS or allocating another operation.
+    public func prepareCompleteKeyboard(operationID: String) async throws -> AnyStructuralCompleteOperationObservation {
+        try begin(); defer { finishOperation() }
+        try await requireCompleteService(mutation: true)
+        return try await prepareCompleteEntry(completeEntry(operationID))
+    }
+
+    private func prepareCompleteEntry(_ original: AnyStructuralJournalEntry) async throws -> AnyStructuralCompleteOperationObservation {
+        var entry = original
+        if completeTerminal(entry) {
+            return try await completeGroupObservation(entry, phase: .status, retain: false)
+        }
+        if entry.inputs[AnyStructuralCompleteWindowContract.proposalRole] == nil {
+            // Capture cannot append. Store its full original proposal once;
+            // duplicating the response would consume the protected 1 MiB bound.
+            let captured = try await send("complete/keyboard", entry.request)
+            if captured.failure != nil {
+                try journal.mark("refused-before-prepare", operationID: entry.operationID)
+                throw AnyStructuralEditorError.native(captured.failure?["kind"]?.string ?? "complete capture")
+            }
+            let proposal = try captured.requireResult()
+            _ = try validateCompleteProposal(proposal, entry: entry)
+            try journal.bindInput(proposal, role: AnyStructuralCompleteWindowContract.proposalRole,
+                                  operationID: entry.operationID)
+            entry = try completeEntry(entry.operationID)
+        }
+        return try await completeGroupObservation(entry, phase: .prepare, retain: true)
+    }
+
+    /// Uses the already-bound native input. It never re-captures a projection,
+    /// prepares a missing operation or changes the admission mode.
+    public func commitCompleteKeyboard(operationID: String) async throws -> AnyStructuralCompleteOperationObservation {
+        try begin(); defer { finishOperation() }
+        try await requireCompleteService(mutation: true)
+        let entry = try completeEntry(operationID)
+        guard entry.inputs[AnyStructuralCompleteWindowContract.proposalRole] != nil else {
+            throw AnyStructuralEditorError.unresolvedOperation
+        }
+        let terminal = completeTerminal(entry)
+        return try await completeGroupObservation(entry, phase: terminal ? .status : .commit, retain: !terminal)
+    }
+
+    /// Native status is non-appending but remains current-writer gated. A
+    /// current-reader window is obtained separately by the existing quote read.
+    /// Terminal journal history is never extended or rewritten by a retry.
+    public func completeKeyboardStatus(operationID: String) async throws -> AnyStructuralCompleteOperationObservation {
+        try begin(); defer { finishOperation() }
+        try await requireCompleteService(mutation: false)
+        let entry = try completeEntry(operationID)
+        return try await completeGroupObservation(entry, phase: .status, retain: !completeTerminal(entry))
+    }
+
     /// Uses the SAME original protected journal. No prepare, recapture, new
     /// operation ID or native append occurs while inspecting retained DATA.
     public func retainedTorahQuoteInput(operationID: String) throws -> AnyTorahQuoteRetainedInput {
@@ -129,6 +222,10 @@ public actor AnyStructuralDocumentStore {
     public func readTorahQuoteInsertions(epochCID: String? = nil) async throws -> AnyTorahQuoteRead {
         try begin(); defer { finishOperation() }
         try await requireQuoteService(mutation: false)
+        return try await readCompleteWindow(epochCID)
+    }
+
+    private func readCompleteWindow(_ epochCID: String?) async throws -> AnyTorahQuoteRead {
         if let epochCID { _ = try AnyStructuralContract.id(epochCID) }
         let value = try await send("torah-quote/read", .object([
             "Contract": .string(AnyTorahQuoteContract.contract), "ObjectID": .string(objectID),
@@ -227,6 +324,223 @@ public actor AnyStructuralDocumentStore {
             try await lease.validate(); try await authorize(); try Task.checkCancellation()
         }
         guard active else { throw AnyStructuralEditorError.sessionClosed }
+    }
+
+    private func completeEntry(_ operationID: String) throws -> AnyStructuralJournalEntry {
+        _ = try AnyStructuralContract.digest(operationID)
+        let entry = try journal.entry(operationID)
+        guard entry.kind == AnyStructuralCompleteWindowContract.contract,
+              AnyStructuralContract.exact(entry.objectID, objectID),
+              entry.request["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+              entry.request["Request"]?["OperationID"]?.string == operationID else {
+            throw AnyStructuralEditorError.invalidContract("complete-window journal admission")
+        }
+        return entry
+    }
+
+    private func completeTerminal(_ entry: AnyStructuralJournalEntry) -> Bool {
+        ["verified-provisional", "conflict", "refused-before-prepare"].contains(entry.state)
+    }
+
+    private func requireCompleteService(mutation: Bool) async throws {
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+        let client = client, session = session, binding = binding, authorize = authorize
+        let workspace = workspace, objectID = objectID
+        try await session.perform { lease in
+            let value = try await client.requestStructuralJSON(method: "GET",
+                path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"),
+                binding: binding, authorize: { try await lease.validate(); try await authorize() })
+            let capability = try AnyStructuralCompleteWindowCapabilities(value)
+            if mutation { try capability.requireMutation() }
+            else { try capability.requireService() }
+            try await client.requireNativeAccountRun(binding)
+            try await lease.validate(); try await authorize(); try Task.checkCancellation()
+        }
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+    }
+
+    private func validateCompleteProposal(_ proposal: AnyJSON, entry: AnyStructuralJournalEntry) throws -> AnyJSON {
+        guard entry.kind == AnyStructuralCompleteWindowContract.contract,
+              let fields = proposal.object,
+              Set(fields.keys) == Set(["Contract", "Request", "Input", "FocusID", "FocusBirth", "FocusUTF16",
+                                      "CurrentStoreWriterCheckedAtCapture", "CurrentWriterLeaseGranted"]),
+              proposal["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+              let echoed = proposal["Request"], try AnyStructuralContract.same(echoed, entry.request),
+              proposal["CurrentStoreWriterCheckedAtCapture"]?.bool == true,
+              proposal["CurrentWriterLeaseGranted"]?.bool == false,
+              let outer = proposal["Input"], let outerFields = outer.object,
+              Set(outerFields.keys) == Set(["Contract", "Input"]),
+              outer["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+              let input = outer["Input"], let request = entry.request["Request"],
+              let focus = proposal["FocusID"]?.string,
+              let offset = proposal["FocusUTF16"]?.integer, offset >= 0, offset <= 65_536 else {
+            throw AnyStructuralEditorError.invalidContract("complete-window native proposal")
+        }
+        try validateGroup(input, entry: entry, keyboardRequest: request)
+        _ = try AnyStructuralContract.id(input.requireString("EpochCID"))
+        _ = try AnyStructuralContract.id(input.requireString("SeedActivationCID"))
+        _ = try AnyStructuralContract.digest(input.requireString("ExpectedSeedSHA256"))
+        _ = try AnyStructuralContract.digest(input.requireString("ExpectedProjectionSHA256"))
+        switch request["Action"]?.string {
+        case "edit":
+            guard proposal["FocusBirth"] == .null,
+                  request["SelectionUTF16"]?.integer == offset,
+                  request["BlockID"]?.string.map({ AnyStructuralContract.exact($0, focus) }) == true else {
+                throw AnyStructuralEditorError.invalidContract("complete body focus")
+            }
+        case "return":
+            guard proposal["FocusBirth"]?.integer == 0, focus.isEmpty, offset == 0 else {
+                throw AnyStructuralEditorError.invalidContract("complete birth focus")
+            }
+        case "backspace":
+            guard proposal["FocusBirth"] == .null,
+                  let previous = request["PreviousDraftText"]?.string,
+                  Int64(previous.utf16.count) == offset,
+                  request["PreviousID"]?.string.map({ AnyStructuralContract.exact($0, focus) }) == true else {
+                throw AnyStructuralEditorError.invalidContract("complete boundary focus")
+            }
+        default: throw AnyStructuralEditorError.invalidContract("complete keyboard action")
+        }
+        let actual = try AnyStructuralBinding(input["Binding"] ?? .null, lowerCase: false)
+        storeID = actual.storeID
+        return outer
+    }
+
+    private func completeReceipt(_ envelope: AnyStructuralNativeEnvelope, input: AnyJSON) throws -> AnyJSON? {
+        guard let value = envelope.result else { return nil }
+        guard let fields = value.object, Set(fields.keys) == Set(["Contract", "Record"]),
+              value["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+              let record = value["Record"], record.object != nil,
+              let originalInput = input["Input"] else {
+            throw AnyStructuralEditorError.invalidContract("complete-window public receipt")
+        }
+        // The ORIGINAL public mapper emits service-v2, not the private Object
+        // prepared-record-v2 contract. Its binding/seed/grammar checks are shared.
+        _ = try checkedGroupReceipt(record, input: originalInput)
+        _ = try AnyStructuralContract.id(record.requireString("ChangeID"))
+        _ = try AnyStructuralContract.digest(record.requireString("RawSHA256"))
+        _ = try AnyStructuralContract.digest(record.requireString("PayloadSHA256"))
+        let ids = try AnyStructuralContract.strings(record["NativeRecordIDs"], maximum: 2049, allowEmpty: false)
+        let parents = try AnyStructuralContract.strings(record["NativeParents"], maximum: 32, allowEmpty: false)
+        guard record["NativeRecordObserved"]?.bool != nil, !ids.isEmpty, !parents.isEmpty,
+              Set(ids.map(AnyStructuralContract.key)).count == ids.count,
+              Set(parents.map(AnyStructuralContract.key)).count == parents.count,
+              let actualParents = record["NativeParents"], let expectedParents = originalInput["ExpectedNativeParents"],
+              try AnyStructuralContract.same(actualParents, expectedParents) else {
+            throw AnyStructuralEditorError.invalidContract("complete-window signed record identity")
+        }
+        return record
+    }
+
+    /// Check every retained native observation against the same immutable
+    /// record, while retaining an earlier observed ACK if a later response is
+    /// unavailable. State/admission observations may change; signed bytes may not.
+    private func retainedCompleteRecord(_ entry: AnyStructuralJournalEntry, input: AnyJSON,
+                                        latest: AnyStructuralNativeEnvelope, record: AnyJSON?) throws
+        -> (receipt: AnyJSON?, record: AnyJSON?) {
+        var anchor = record
+        var observedReceipt: AnyJSON?, observedRecord: AnyJSON?
+        let immutable = ["Contract", "Grammar", "Binding", "EpochCID", "SeedActivationCID", "SeedSHA256",
+                         "ExpectedProjectionSHA256", "ChangeID", "RawSHA256", "PayloadSHA256",
+                         "NativeParents", "NativeRecordIDs"]
+        for observation in entry.observations {
+            guard AnyStructuralCompleteWindowContract.observationRoles.contains(observation.role) else {
+                throw AnyStructuralEditorError.invalidContract("complete-window observation route")
+            }
+            let envelope = try AnyStructuralNativeEnvelope(observation.body)
+            guard let candidate = try completeReceipt(envelope, input: input) else { continue }
+            if let first = anchor {
+                for key in immutable {
+                    guard let left = first[key], let right = candidate[key],
+                          try AnyStructuralContract.same(left, right) else { throw AnyStructuralEditorError.staleInput }
+                }
+            } else { anchor = candidate }
+            if candidate["NativeRecordObserved"]?.bool == true {
+                observedReceipt = envelope.result; observedRecord = candidate
+            }
+        }
+        if record?["NativeRecordObserved"]?.bool == true {
+            observedReceipt = latest.result; observedRecord = record
+        }
+        return (observedReceipt, observedRecord)
+    }
+
+    private func retainCompletePhase(_ phase: AnyStructuralCompleteOperationPhase,
+                                     entry: AnyStructuralJournalEntry, retain: Bool) throws {
+        guard retain else { return }
+        guard !completeTerminal(entry) else { throw AnyStructuralEditorError.staleInput }
+        let state: String
+        switch phase {
+        case .captured: state = "captured"
+        case .prepared, .pending: state = "pending"
+        case .verifiedProvisional: state = "verified-provisional"
+        case .conflict: state = "conflict"
+        case .refusedBeforePrepare: state = "refused-before-prepare"
+        }
+        if entry.state != state { try journal.mark(state, operationID: entry.operationID) }
+    }
+
+    private func completeGroupObservation(_ entry: AnyStructuralJournalEntry,
+                                          phase: AnyStructuralGroupDispatchPhase, retain: Bool) async throws
+        -> AnyStructuralCompleteOperationObservation {
+        guard let proposal = entry.inputs[AnyStructuralCompleteWindowContract.proposalRole] else {
+            guard phase == .status else { throw AnyStructuralEditorError.unresolvedOperation }
+            // A retained capture/refusal without a bound input cannot call
+            // native status. In particular status never captures or prepares.
+            return .init(operationID: entry.operationID, receipt: nil, historicalChangeID: nil,
+                         phase: entry.state == "refused-before-prepare" ? .refusedBeforePrepare : .captured,
+                         current: nil, outcome: nil, focusID: nil, focusUTF16: nil,
+                         nativeFailure: nil, currentReadError: nil)
+        }
+        let input = try validateCompleteProposal(proposal, entry: entry)
+        let dispatch = try await dispatchGroup(input, entry: entry, admission: .completeWindow, phase: phase, retain: retain)
+        let retained = try retainedCompleteRecord(completeEntry(entry.operationID), input: input,
+                                                 latest: dispatch.response, record: dispatch.receipt)
+        let receipt = retained.receipt ?? dispatch.response.result
+        let changeID = retained.record?["ChangeID"]?.string
+        var outcome: AnyJSON?, window: AnyTorahQuoteRead?, currentError: (any Error)?
+        var observedPhase: AnyStructuralCompleteOperationPhase = dispatch.response.failure == nil &&
+            dispatch.receipt?["State"]?.string == "prepared" ? .prepared : .pending
+        var focus: (String, Int)?
+        if let changeID {
+            observedPhase = .pending
+            do {
+                guard let originalInput = input["Input"] else {
+                    throw AnyStructuralEditorError.invalidContract("retained complete input")
+                }
+                let epoch = try originalInput.requireString("EpochCID")
+                let read = try await readCompleteWindow(epoch)
+                guard let record = retained.record,
+                      record["SeedActivationCID"]?.string.map({ AnyStructuralContract.exact($0, read.editor.seedCID) }) == true,
+                      record["SeedSHA256"]?.string == read.editor.seedSHA256 else {
+                    throw AnyStructuralEditorError.invalidContract("complete receipt/current seed join")
+                }
+                window = read
+                outcome = try read.editor.outcome(changeID)
+                if let status = outcome?["Status"]?.string {
+                    if status == "conflict" || status == "permanent-tombstone" {
+                        observedPhase = .conflict
+                    } else if status == "applied-provisionally", dispatch.response.failure == nil,
+                              dispatch.receipt?["NativeRecordObserved"]?.bool == true {
+                        observedPhase = .verifiedProvisional
+                        focus = try focusInProposal(proposal, receipt: record, read: read.editor)
+                    }
+                }
+            } catch {
+                try Task.checkCancellation()
+                // A current read may fail while the earlier ACK remains valid.
+                // Revalidate actual owner/run before returning retained DATA;
+                // retirement or a changed owner still throws through the borrow.
+                try await requireCompleteService(mutation: false)
+                currentError = error; observedPhase = .pending
+                window = nil; outcome = nil; focus = nil
+            }
+        }
+        try retainCompletePhase(observedPhase, entry: entry, retain: retain)
+        return .init(operationID: entry.operationID, receipt: receipt, historicalChangeID: changeID,
+                     phase: observedPhase, current: window, outcome: outcome,
+                     focusID: focus?.0, focusUTF16: focus?.1, nativeFailure: dispatch.response.failure,
+                     currentReadError: currentError)
     }
 
     private func validateQuoteInput(_ input: AnyJSON, entry: AnyStructuralJournalEntry) throws {
@@ -486,6 +800,9 @@ public actor AnyStructuralDocumentStore {
             return try await discovery().map(AnyStructuralOperationState.current) ?? .absent
         }
         guard entry.kind != AnyTorahQuoteContract.contract else { throw AnyTorahQuoteError.compoundMutationUnsupported }
+        guard entry.kind != AnyStructuralCompleteWindowContract.contract else {
+            throw AnyStructuralEditorError.invalidContract("complete-window intent requires its explicit route")
+        }
         _ = try await discovery()
         if entry.kind == "activation" { return try await resumeActivation(entry, commit: true) }
         return try await resumeGroup(entry, commit: true)
@@ -497,6 +814,9 @@ public actor AnyStructuralDocumentStore {
             return try await discovery().map(AnyStructuralOperationState.current) ?? .absent
         }
         guard entry.kind != AnyTorahQuoteContract.contract else { throw AnyTorahQuoteError.compoundMutationUnsupported }
+        guard entry.kind != AnyStructuralCompleteWindowContract.contract else {
+            throw AnyStructuralEditorError.invalidContract("complete-window intent requires its explicit route")
+        }
         _ = try await discovery()
         if entry.kind == "activation" { return try await resumeActivation(entry, commit: false) }
         return try await resumeGroup(entry, commit: false)
@@ -632,15 +952,17 @@ public actor AnyStructuralDocumentStore {
         return try await resumeGroup(try journal.entry(operation), commit: true)
     }
 
-    private func validateGroup(_ input: AnyJSON, entry: AnyStructuralJournalEntry) throws {
+    private func validateGroup(_ input: AnyJSON, entry: AnyStructuralJournalEntry,
+                               keyboardRequest: AnyJSON? = nil) throws {
+        let request = keyboardRequest ?? entry.request
         guard input["Contract"]?.string == AnyStructuralContract.service,
-              input["EpochCID"]?.string == entry.request["EpochCID"]?.string,
+              input["EpochCID"]?.string == request["EpochCID"]?.string,
               input["Group"]?["Epoch"]?.string == input["EpochCID"]?.string else {
             throw AnyStructuralEditorError.invalidContract("group proposal")
         }
-        if entry.kind == "keyboard" {
-            guard input["ExpectedProjectionSHA256"]?.string == entry.request["ExpectedProjectionSHA256"]?.string,
-                  let parents = input["ExpectedNativeParents"], let requested = entry.request["ExpectedNativeParents"],
+        if entry.kind == "keyboard" || keyboardRequest != nil {
+            guard input["ExpectedProjectionSHA256"]?.string == request["ExpectedProjectionSHA256"]?.string,
+                  let parents = input["ExpectedNativeParents"], let requested = request["ExpectedNativeParents"],
                   try AnyStructuralContract.same(parents, requested) else { throw AnyStructuralEditorError.staleInput }
         }
         let actual = try AnyStructuralBinding(input["Binding"] ?? .null, lowerCase: false)
@@ -649,6 +971,10 @@ public actor AnyStructuralDocumentStore {
 
     private func groupReceipt(_ envelope: AnyStructuralNativeEnvelope, input: AnyJSON) throws -> AnyJSON? {
         guard let receipt = envelope.result else { return nil }
+        return try checkedGroupReceipt(receipt, input: input)
+    }
+
+    private func checkedGroupReceipt(_ receipt: AnyJSON, input: AnyJSON) throws -> AnyJSON {
         let actual = try AnyStructuralBinding(receipt["Binding"] ?? .null, lowerCase: false)
         let expected = try AnyStructuralBinding(input["Binding"] ?? .null, lowerCase: false)
         try actual.require(workspace: workspace, objectID: objectID, operationID: expected.operationID, storeID: expected.storeID)
@@ -668,6 +994,50 @@ public actor AnyStructuralDocumentStore {
             throw AnyStructuralEditorError.invalidContract("group receipt")
         }
         return receipt
+    }
+
+    /// One original dispatch worker for both explicitly selected admissions.
+    /// Only the route/outer receipt differs. The sender retains ACKs before any
+    /// awaited delivery check; no complete-window path can enter original v2.
+    private func dispatchGroup(_ input: AnyJSON, entry: AnyStructuralJournalEntry,
+                               admission: AnyStructuralGroupAdmission, phase: AnyStructuralGroupDispatchPhase,
+                               retain: Bool) async throws -> AnyStructuralGroupDispatch {
+        if admission == .originalV2 {
+            guard (entry.kind == "keyboard" || entry.kind == "inverse"),
+                  phase == .prepareAndCommit || phase == .status, retain else {
+                throw AnyStructuralEditorError.invalidContract("original group dispatch")
+            }
+            try validateGroup(input, entry: entry)
+        } else {
+            guard entry.kind == AnyStructuralCompleteWindowContract.contract,
+                  phase != .prepareAndCommit,
+                  let proposal = entry.inputs[AnyStructuralCompleteWindowContract.proposalRole],
+                  try AnyStructuralContract.same(validateCompleteProposal(proposal, entry: entry), input),
+                  !retain || !completeTerminal(entry) else {
+                throw AnyStructuralEditorError.invalidContract("complete-window group dispatch")
+            }
+        }
+        let response: AnyStructuralNativeEnvelope
+        if phase == .prepareAndCommit {
+            let prepared = try await send("group/prepare", input, operationID: entry.operationID)
+            if let refusal = try await unreservedAdmissionConflict(prepared, input: input, entry: entry) {
+                return .init(response: prepared, receipt: nil, stoppedAtPrepare: true, originalRefusal: refusal)
+            }
+            guard let receipt = try groupReceipt(prepared, input: input), prepared.failure == nil,
+                  receipt["State"]?.string != "obsolete" else {
+                return .init(response: prepared, receipt: nil, stoppedAtPrepare: true, originalRefusal: nil)
+            }
+            response = try await send("group/commit", input, operationID: entry.operationID)
+        } else {
+            response = try await send(admission.prefix + phase.rawValue, input,
+                                      operationID: retain ? entry.operationID : nil)
+        }
+        let receipt: AnyJSON?
+        switch admission {
+        case .originalV2: receipt = try groupReceipt(response, input: input)
+        case .completeWindow: receipt = try completeReceipt(response, input: input)
+        }
+        return .init(response: response, receipt: receipt, stoppedAtPrepare: false, originalRefusal: nil)
     }
 
     private func unreservedAdmissionConflict(_ prepared: AnyStructuralNativeEnvelope,
@@ -729,17 +1099,12 @@ public actor AnyStructuralDocumentStore {
         }
         let input = entry.inputs["group"]!
         try validateGroup(input, entry: entry)
-        let response: AnyStructuralNativeEnvelope
-        if commit {
-            let prepared = try await send("group/prepare", input, operationID: entry.operationID)
-            if let refusal = try await unreservedAdmissionConflict(prepared, input: input, entry: entry) { return refusal }
-            guard let receipt = try groupReceipt(prepared, input: input), prepared.failure == nil,
-                  receipt["State"]?.string != "obsolete" else { return try pending(entry, phase: "group prepare") }
-            response = try await send("group/commit", input, operationID: entry.operationID)
-        } else {
-            response = try await send("group/status", input, operationID: entry.operationID)
-        }
-        guard let receipt = try groupReceipt(response, input: input),
+        let dispatch = try await dispatchGroup(input, entry: entry, admission: .originalV2,
+                                              phase: commit ? .prepareAndCommit : .status, retain: true)
+        if let refusal = dispatch.originalRefusal { return refusal }
+        if dispatch.stoppedAtPrepare { return try pending(entry, phase: "group prepare") }
+        let response = dispatch.response
+        guard let receipt = dispatch.receipt,
               receipt["NativeRecordObserved"]?.bool == true,
               let changeID = receipt["ChangeID"]?.string, !changeID.isEmpty else {
             return try pending(entry, phase: "group status")
@@ -765,8 +1130,12 @@ public actor AnyStructuralDocumentStore {
     private func focusFor(entry: AnyStructuralJournalEntry, receipt: AnyJSON, read: AnyStructuralRead) throws -> (String, Int)? {
         guard entry.kind == "keyboard",
               let observation = entry.observations.first(where: { $0.role == "keyboard/capture" }),
-              let proposal = try AnyStructuralNativeEnvelope(observation.body).result,
-              let offset = proposal["FocusUTF16"]?.integer, offset >= 0, offset <= 65_536 else { return nil }
+              let proposal = try AnyStructuralNativeEnvelope(observation.body).result else { return nil }
+        return try focusInProposal(proposal, receipt: receipt, read: read)
+    }
+
+    private func focusInProposal(_ proposal: AnyJSON, receipt: AnyJSON, read: AnyStructuralRead) throws -> (String, Int)? {
+        guard let offset = proposal["FocusUTF16"]?.integer, offset >= 0, offset <= 65_536 else { return nil }
         var id = proposal["FocusID"]?.string ?? ""
         if let index = proposal["FocusBirth"]?.integer {
             let ids = try AnyStructuralContract.strings(receipt["NativeRecordIDs"], maximum: 2049)

@@ -205,10 +205,40 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     private func validate(_ value: AnyStructuralJournalEntry, previous: AnyStructuralJournalEntry?) throws {
         _ = try AnyStructuralContract.id(value.objectID); _ = try AnyStructuralContract.digest(value.operationID)
         guard ["activation","keyboard","inverse","managed-document-text-v1","managed-content-migration-v1",
-               AnyTorahQuoteContract.contract].contains(value.kind),
+               AnyTorahQuoteContract.contract, AnyStructuralCompleteWindowContract.contract].contains(value.kind),
               value.inputs.count <= 4, value.observations.count <= 64,
               ["captured","pending","verified-provisional","conflict","refused-before-prepare"].contains(value.state) else {
             throw AnyStructuralEditorError.journalUnavailable
+        }
+        if value.kind == AnyStructuralCompleteWindowContract.contract {
+            guard let requestFields = value.request.object,
+                  Set(requestFields.keys) == Set(["Contract", "Request"]),
+                  value.request["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+                  let request = value.request["Request"],
+                  request["Contract"]?.string == AnyStructuralContract.keyboard,
+                  request["ObjectID"]?.string.map({ AnyStructuralContract.exact($0, value.objectID) }) == true,
+                  request["OperationID"]?.string == value.operationID,
+                  value.inputs.keys.allSatisfy({ $0 == AnyStructuralCompleteWindowContract.proposalRole }),
+                  value.observations.allSatisfy({ AnyStructuralCompleteWindowContract.observationRoles.contains($0.role) }),
+                  !["verified-provisional", "conflict"].contains(value.state) ||
+                    value.inputs[AnyStructuralCompleteWindowContract.proposalRole] != nil else {
+                throw AnyStructuralEditorError.journalUnavailable
+            }
+            if let proposal = value.inputs[AnyStructuralCompleteWindowContract.proposalRole] {
+                guard proposal["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+                      let echoed = proposal["Request"], try AnyStructuralContract.same(echoed, value.request),
+                      proposal["CurrentStoreWriterCheckedAtCapture"]?.bool == true,
+                      proposal["CurrentWriterLeaseGranted"]?.bool == false,
+                      let outer = proposal["Input"],
+                      outer["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+                      let input = outer["Input"], input["Contract"]?.string == AnyStructuralContract.service,
+                      input["Binding"]?["ObjectID"]?.string.map({ AnyStructuralContract.exact($0, value.objectID) }) == true,
+                      input["Binding"]?["OperationID"]?.string == value.operationID,
+                      input["EpochCID"] == request["EpochCID"],
+                      input["Group"]?["Epoch"] == input["EpochCID"] else {
+                    throw AnyStructuralEditorError.journalUnavailable
+                }
+            }
         }
         if value.kind == AnyTorahQuoteContract.contract {
             guard value.request["Contract"]?.string == AnyTorahQuoteContract.contract,
