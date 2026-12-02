@@ -1,0 +1,366 @@
+{
+  "contract": "pinkha-torah-native-compile-repair-v1",
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "frozenAttemptSourceCommit": "d97506d0fa73cdd5df7a9a47325663f1104d57bd",
+  "separateProductionRepairCommit": "409d7d4cf0d44fb7a0e905385a446cbf523f759b",
+  "helperOrigin": "Explicit reconstructed test-only source; earlier definitions not recovered",
+  "newSourceAndPlan": [
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_helpers_test.go",
+      "bytes": 2737,
+      "sha256": "b99ed79874bfe593c93b484d15028274c8d53144a5d85e20f0a97ebde3c9d4ac",
+      "mode": "0o644"
+    },
+    {
+      "path": "Tools/ManagedDocuments/TorahAtomic/v1/COMPILE-R2-GATE-PLAN.md",
+      "bytes": 5729,
+      "sha256": "5de574ebd954bd3276539f2f2bd8b717006e617f22f8ebd98f5c944cae1a837e",
+      "mode": "0o644"
+    }
+  ],
+  "unchangedOriginalWitnesses": [
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay_test.go",
+      "bytes": 12929,
+      "sha256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_projection_test.go",
+      "bytes": 15624,
+      "sha256": "09f6ec3d0dfd1e02c4d0b5646a7805d6638bc43440d7e4239834ee4b38566b97",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_activation_replay_test.go",
+      "bytes": 7670,
+      "sha256": "4f417482954c6cb89ceee09297e8fda91dae97d7e40c9ebbafe299fe8b029051",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay.go",
+      "bytes": 7568,
+      "sha256": "361f84c723473b60e9a86927840805342ff599c1146d03ae2ef15bce9e150502",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection.go",
+      "bytes": 8457,
+      "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/controller.go",
+      "bytes": 78938,
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/meta.go",
+      "bytes": 22971,
+      "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+      "mode": "0o664"
+    }
+  ],
+  "boundedSearchWitnesses": [
+    {
+      "sourceCommit": "75d80ae8e6246b8313dbf5f10270a7a621618efe",
+      "description": "Earliest available aggregate replay fixture import; definitions absent"
+    },
+    {
+      "sourceCommit": "4e0814942a5cf3086b1a0a3338f7f967668d7358",
+      "description": "Retained current5133 tree; definitions absent"
+    },
+    {
+      "sourceCommit": "3a4260db3df653bfc29689ce3ae50d6e1d2abdf9",
+      "description": "Retained current1742 tree; definitions absent"
+    }
+  ],
+  "reusedAttempt": {
+    "job": "job_23c4837bdd07",
+    "sourceCommit": "d97506d0fa73cdd5df7a9a47325663f1104d57bd",
+    "resultSHA256": "3233f60d81ae9f1579c21fa230747ecde549a4fe44a77657b546bac474f8d1e4",
+    "phaseLogSHA256": "5815ee415d82e1ece8effe38d701d7411db9442938aaee2ee6fb203b3045cbb7",
+    "result": "FAILED_COMPILATION_WITH_THREE_NAMED_METHODS_PASSED",
+    "reusedPassedMethods": [
+      "TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead",
+      "TestStructuralEditorGroupJournalImmutableCollisions",
+      "TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair"
+    ]
+  },
+  "pendingPhases": [
+    {
+      "id": "01-sdk-crdt-object",
+      "module": "any/.runtime-artifacts/sdk-source",
+      "packages": [
+        "./internal/crdt",
+        "./internal/object"
+      ],
+      "goTimeout": "8m",
+      "methods": [
+        "TestEditorReplayProjectionCannotAdoptReadAheadCachePosition",
+        "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata",
+        "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger",
+        "TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals",
+        "TestTorahQuoteNativeOperationClosureHasOneBirth",
+        "TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay",
+        "TestStructuralNativeEditorInlineMatchesOwnedSwiftCases",
+        "TestManagedSourceReadStreamNativeSignatureScopeAndCompletion",
+        "TestManagedSourceReadStreamDoesNotStopAtFirstAssetMatch"
+      ],
+      "selector": "^(TestEditorReplayProjectionCannotAdoptReadAheadCachePosition|TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata|TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger|TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals|TestTorahQuoteNativeOperationClosureHasOneBirth|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay|TestStructuralNativeEditorInlineMatchesOwnedSwiftCases|TestManagedSourceReadStreamNativeSignatureScopeAndCompletion|TestManagedSourceReadStreamDoesNotStopAtFirstAssetMatch)$",
+      "expectedMethods": 9,
+      "argv": [
+        "go",
+        "test",
+        "-race",
+        "-mod=readonly",
+        "-p=2",
+        "-count=1",
+        "-timeout=8m",
+        "./internal/crdt",
+        "./internal/object",
+        "-run",
+        "^(TestEditorReplayProjectionCannotAdoptReadAheadCachePosition|TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata|TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger|TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals|TestTorahQuoteNativeOperationClosureHasOneBirth|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay|TestStructuralNativeEditorInlineMatchesOwnedSwiftCases|TestManagedSourceReadStreamNativeSignatureScopeAndCompletion|TestManagedSourceReadStreamDoesNotStopAtFirstAssetMatch)$",
+        "-v"
+      ]
+    },
+    {
+      "id": "02-sdk-reader-vectors",
+      "module": "any/.runtime-artifacts/sdk-source",
+      "packages": [
+        "."
+      ],
+      "goTimeout": "6m",
+      "methods": [
+        "TestTorahQuoteNativeSourceReaderDowngradeAndRevocation"
+      ],
+      "selector": "^(TestTorahQuoteNativeSourceReaderDowngradeAndRevocation)$",
+      "expectedMethods": 1,
+      "argv": [
+        "go",
+        "test",
+        "-race",
+        "-mod=readonly",
+        "-p=2",
+        "-count=1",
+        "-timeout=6m",
+        ".",
+        "-run",
+        "^(TestTorahQuoteNativeSourceReaderDowngradeAndRevocation)$",
+        "-v"
+      ]
+    },
+    {
+      "id": "03-any-store-allocator",
+      "module": "any",
+      "packages": [
+        "./internal/pinkha/migrationnative",
+        "./internal/editor"
+      ],
+      "tags": [
+        "mobile"
+      ],
+      "goTimeout": "8m",
+      "methods": [
+        "TestTorahQuoteActualANYStorePreparedReopenAndCompoundRead",
+        "TestAllocateRun_Monotonic"
+      ],
+      "selector": "^(TestTorahQuoteActualANYStorePreparedReopenAndCompoundRead|TestAllocateRun_Monotonic)$",
+      "expectedMethods": 2,
+      "argv": [
+        "go",
+        "test",
+        "-race",
+        "-mod=readonly",
+        "-p=2",
+        "-count=1",
+        "-timeout=8m",
+        "-tags=mobile",
+        "./internal/pinkha/migrationnative",
+        "./internal/editor",
+        "-run",
+        "^(TestTorahQuoteActualANYStorePreparedReopenAndCompoundRead|TestAllocateRun_Monotonic)$",
+        "-v"
+      ]
+    }
+  ],
+  "methodSourceLocations": {
+    "TestEditorReplayProjectionCannotAdoptReadAheadCachePosition": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay_test.go",
+        "line": 20,
+        "sourceSHA256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+      }
+    ],
+    "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay_test.go",
+        "line": 66,
+        "sourceSHA256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+      }
+    ],
+    "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay_test.go",
+        "line": 113,
+        "sourceSHA256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+      }
+    ],
+    "TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_native_test.go",
+        "line": 293,
+        "sourceSHA256": "23e53933c2dbb400c4a716c8dbe9f0d415d69adaa8b57f799d969e6315428238"
+      }
+    ],
+    "TestTorahQuoteNativeOperationClosureHasOneBirth": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_native_test.go",
+        "line": 476,
+        "sourceSHA256": "23e53933c2dbb400c4a716c8dbe9f0d415d69adaa8b57f799d969e6315428238"
+      }
+    ],
+    "TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared_test.go",
+        "line": 121,
+        "sourceSHA256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512"
+      }
+    ],
+    "TestStructuralNativeEditorInlineMatchesOwnedSwiftCases": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_seed_test.go",
+        "line": 200,
+        "sourceSHA256": "b74b0113bea10bc5a30248f98bf118e4c6258c28a0db3525d3d80eeebf7d282e"
+      }
+    ],
+    "TestManagedSourceReadStreamNativeSignatureScopeAndCompletion": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_read_test.go",
+        "line": 187,
+        "sourceSHA256": "c1390472a1c3eebad21185a1e473cdd8fd44b92f3cc015f989a6543c60e705f7"
+      }
+    ],
+    "TestManagedSourceReadStreamDoesNotStopAtFirstAssetMatch": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_read_test.go",
+        "line": 282,
+        "sourceSHA256": "c1390472a1c3eebad21185a1e473cdd8fd44b92f3cc015f989a6543c60e705f7"
+      }
+    ],
+    "TestTorahQuoteNativeSourceReaderDowngradeAndRevocation": [
+      {
+        "path": "any/.runtime-artifacts/sdk-source/torah_quote_reader_linux_test.go",
+        "line": 181,
+        "sourceSHA256": "748068f047c7232dc9bf4906c26f6354150f7405efeae6e22bcba145e3875901"
+      }
+    ],
+    "TestTorahQuoteActualANYStorePreparedReopenAndCompoundRead": [
+      {
+        "path": "any/internal/pinkha/migrationnative/torah_quote_store_test.go",
+        "line": 177,
+        "sourceSHA256": "f3fd7ef01527a55c586639b02119fd09b0f0681ab5a8ba43300e743cdb1775c0"
+      }
+    ],
+    "TestAllocateRun_Monotonic": [
+      {
+        "path": "any/internal/editor/handler_test.go",
+        "line": 261,
+        "sourceSHA256": "89f27e98d3e3ff0af4234aa5859f04b570b151c1bd06a5fcb4267541d3ada75e"
+      }
+    ]
+  },
+  "unchangedOriginalTenLocks": [
+    {
+      "path": "go.work",
+      "bytes": 80,
+      "sha256": "865cb1c5300767b9849ad3d2d669af239b66a50aeda717e4c4bda47e991a2672",
+      "mode": "0o664"
+    },
+    {
+      "path": "go.work.sum",
+      "bytes": 27345,
+      "sha256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+      "mode": "0o664"
+    },
+    {
+      "path": "sync/go.mod",
+      "bytes": 4875,
+      "sha256": "96983c2f5049da7d3498911edab02509fb2f29a7314951224b9f4095f70ece85",
+      "mode": "0o664"
+    },
+    {
+      "path": "sync/go.sum",
+      "bytes": 31033,
+      "sha256": "e9a0cde84666cc9b41ef668b6e4960e892864704c44ad72b8370061c7679ab71",
+      "mode": "0o664"
+    },
+    {
+      "path": "heart/go.mod",
+      "bytes": 16328,
+      "sha256": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661",
+      "mode": "0o664"
+    },
+    {
+      "path": "heart/go.sum",
+      "bytes": 133594,
+      "sha256": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/go.mod",
+      "bytes": 8371,
+      "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/go.sum",
+      "bytes": 44111,
+      "sha256": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/go.mod",
+      "bytes": 6001,
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+      "mode": "0o664"
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/go.sum",
+      "bytes": 34431,
+      "sha256": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052",
+      "mode": "0o664"
+    }
+  ],
+  "plannedEnvironment": {
+    "GOTOOLCHAIN": "local",
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "2GiB",
+    "GOPROXY": "off",
+    "GOSUMDB": "sum.golang.org"
+  },
+  "goBinary": {
+    "path": "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050"
+  },
+  "formatOnly": {
+    "path": "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/gofmt",
+    "sha256": "96d48ae3c8754e4a10e8f5ec2472d1344767d276e0ba6e94948c00cf8558e378",
+    "newHelperFormatted": true
+  },
+  "execution": {
+    "performed": false,
+    "dispatcher": "root",
+    "freshVectorRootRequired": true,
+    "newGateInputRequired": true,
+    "outerPhaseDeadlineSeconds": 900,
+    "ownedProcessDrain": "Reuse reviewed native-r1 pidfd/session/start-tick functions"
+  },
+  "retention": {
+    "rawLogsAndInputs": "Retain exact future attempt",
+    "publicVectors": "Retain partials and completed manifest",
+    "temporaryComponentDBs": "Original Go t.TempDir cleanup; not retained after normal cleanup",
+    "reopenClaim": "Within-test original owner/controller reopen; no OS-process restart"
+  }
+}
