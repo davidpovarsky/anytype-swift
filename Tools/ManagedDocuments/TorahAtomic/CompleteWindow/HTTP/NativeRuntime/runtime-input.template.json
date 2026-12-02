@@ -1,0 +1,137 @@
+{
+  "AppleAcceptance": false,
+  "UIKitAcceptance": false,
+  "actualRuntimeResult": null,
+  "automaticRetry": false,
+  "command": [
+    "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/compile-r2/server-complete-status-drain.test",
+    "-test.v",
+    "-test.run=^TestStructuralCompleteStatusRealSwiftHTTPBridge$",
+    "-test.count=1",
+    "-test.timeout=15m"
+  ],
+  "compiledPins": {
+    "binary": "3b2e2f70dff36260144715c64d50dab1bdfd4f16df105a7a821d87903e2acddc",
+    "binaryBytes": 104662032,
+    "compileInput": "cbb676f0dc339305c2ddd946718cb0b16f128e923c550ba88b4eac282ea91db0",
+    "compileResult": "d7d967bd33d28bfe7631a850005d30e420e4b7bb0b53b89fbac7903054016c41",
+    "rootCompileReview": "6d607ff506e220e254514b39c1cf13ac54cfb8339bdad3be8eeda8823256df12",
+    "sourceAfterCompile": "2c718a2273e75f552da91e0126785bfce9fe6c8643153085e75afa0b75f1dae4"
+  },
+  "contract": "pro02-complete-paired-native-runtime-preparation-v1",
+  "cwd": "/mnt/development/projects/pro02-complete-http-prefix-native-20261202/any",
+  "deadlineLimits": {
+    "absoluteMaximumSeconds": 1200,
+    "finalReserveSeconds": 125,
+    "goTestTimeoutSeconds": 900,
+    "nativeContextSeconds": 360,
+    "ownedKillDrainSeconds": 10,
+    "ownedTermDrainSeconds": 20,
+    "responseHoldSeconds": 45,
+    "wrapperWaitSeconds": 940
+  },
+  "deadlineUTC": null,
+  "environment": {
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "2GiB",
+    "PINKHA_MANAGED_ACL_CLIENT_CONFIG": "/mnt/development/projects/pro02-managed-network-live-runtime-20261202/evidence/client.yml",
+    "PINKHA_MANAGED_ACL_CLIENT_CONFIG_SHA256": "ea7c8e4c982b805470733872e6f874448bec59d7c559432e7da9a95f5830f176",
+    "PINKHA_MANAGED_ACL_DEPLOYMENT_RECEIPT": "/mnt/development/projects/evidence/pro02-managed-live-network-acceptance-20261202/deployment-contract-r2/deployment.json",
+    "PINKHA_MANAGED_ACL_DEPLOYMENT_RECEIPT_SHA256": "105e584692dc7df9828ec3e2f01a3e0b80eb660528d5f9afbbc0ed1364de1dd4",
+    "PINKHA_MANAGED_ACL_EVIDENCE_DIR": "/mnt/development/projects/pro02-managed-network-live-runtime-20261202/evidence/native-acl",
+    "PINKHA_STRUCTURAL_COMPLETE_SWIFT_EVIDENCE_DIR": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/native",
+    "PINKHA_STRUCTURAL_COMPLETE_SWIFT_GATE_INPUT_SHA256": null,
+    "PINKHA_STRUCTURAL_COMPLETE_SWIFT_HANDSHAKE": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/handshake.json",
+    "PINKHA_STRUCTURAL_COMPLETE_SWIFT_NATIVE_SOURCE": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+    "PINKHA_STRUCTURAL_COMPLETE_SWIFT_RESULT": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/swift-result.json"
+  },
+  "expectedProcesses": [
+    {
+      "executableSHA256": "ef7e49b6b3fd6ba2a7214d0592ce073badf8bddbc5e966c83ad5e41dc34af0b2",
+      "processID": 1917556,
+      "processStartTicks": 13019998,
+      "role": "mongo",
+      "uid": 1000
+    },
+    {
+      "executableSHA256": "3c15d9c2f1702153b5b60ae44349c747a6fab81e002ebfed7c5bb99c14eed12c",
+      "processID": 1921713,
+      "processStartTicks": 13045987,
+      "role": "tree",
+      "uid": 1000
+    },
+    {
+      "executableSHA256": "3c15d9c2f1702153b5b60ae44349c747a6fab81e002ebfed7c5bb99c14eed12c",
+      "processID": 1921722,
+      "processStartTicks": 13046083,
+      "role": "tree",
+      "uid": 1000
+    },
+    {
+      "executableSHA256": "3c15d9c2f1702153b5b60ae44349c747a6fab81e002ebfed7c5bb99c14eed12c",
+      "processID": 1921732,
+      "processStartTicks": 13046244,
+      "role": "tree",
+      "uid": 1000
+    },
+    {
+      "executableSHA256": "961592b8392879760253fdb6c3ad1e17ea2a58ac139de4b63fba6ee762504d8c",
+      "processID": 1921684,
+      "processStartTicks": 13045813,
+      "role": "coordinator",
+      "uid": 1000
+    },
+    {
+      "executableSHA256": "be53c64bd6bccde51c95151105cad8e952519da2000aec852fa634244cf7ff17",
+      "processID": 1921699,
+      "processStartTicks": 13045908,
+      "role": "consensus",
+      "uid": 1000
+    }
+  ],
+  "expectedProcessesProvenance": "Only exact retained deployment tuple; this review did not inspect /proc or make a current liveness claim.",
+  "gateInput": {
+    "bytes": null,
+    "path": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-input/shared-gate-input.json",
+    "sha256": null
+  },
+  "infrastructurePins": {
+    "clientConfig": "ea7c8e4c982b805470733872e6f874448bec59d7c559432e7da9a95f5830f176",
+    "deploymentExport": "57a4c446aba87b9ae5bc633fbe8067eac7a75cb39da02c018cc3bac260b32154",
+    "fixtureInputs": "0ba0712c059e6223d0740bbd9c1231d687a251c6f2257ee3b2a411bede17b34f",
+    "fullDeployment": "68a0f02ca68af6dae83eba5ad24e922803df0c0a72bd82c91b2a9b056569c01a",
+    "originalRunner": "c2f4955ef4ddb66913c59b2ade615160f4d97687ae7cad1ed86f1e43830fe4e5",
+    "priorEncryptedRunner": "83f12df45267c08c50dcbb32bd418a644b91eef38f9da24081a33ad6da5e813c",
+    "priorRuntimeResult": "13f37651cca8decda21385513b90dcef329de6b0de07318b09e57308d914cddd",
+    "qualifiedTorahResult": "96f9fb0190b984c15583ff2bb91ebcc331052d78652c17d98fdf8a079082cc12",
+    "qualifiedTorahReview": "98a3b1ed93ed03fc526ac35c0c585835eaf217a759bf9742711ec126f67dda16",
+    "qualifiedTorahRunner": "9133f5a7dc4ad6a9ba85d9f3ffb0017c169f3416dc454aca5dd1c224dcbb1bdb",
+    "runtimeState": "ee61dc6059695003d437e23506d18f6c4f4bcc3e7e34b0a838c8ea676d2c4bfc",
+    "sourceReceipt": "5533652f1dd1430408cb2e078b5e18f1bcff8a8b288fa75cfdeeddc240e6d413",
+    "strictDeployment": "105e584692dc7df9828ec3e2f01a3e0b80eb660528d5f9afbbc0ed1364de1dd4"
+  },
+  "minimumResources": {
+    "freeDiskBytes": null,
+    "memoryAvailableKiB": null
+  },
+  "nativeSelector": "TestStructuralCompleteStatusRealSwiftHTTPBridge",
+  "pairedRelaySourceReview": null,
+  "pairedSwiftArtifactQualification": null,
+  "preparationStatus": "COMPILE_QUALIFIED_RUNTIME_NOT_RUN",
+  "privateRoles": {
+    "evidenceRoot": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/native",
+    "handshake": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/handshake.json",
+    "swiftResult": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/swift-result.json"
+  },
+  "recompileAuthorized": false,
+  "rootFreshPreflightReceipt": null,
+  "rootRuntimeQualification": null,
+  "runnerSHA256": "f33ccec6d3358f30d7fafd189e5d8200f0c1130e54098436bfde42a9e590955d",
+  "runtimeDispatchAuthorized": false,
+  "serviceMutationAuthorized": false,
+  "sourceCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+  "sourceTree": "cb655344b0a203014767439f1902adb6562920cf",
+  "swiftACKCustodyQualified": false,
+  "testInvocationsAuthorized": 0,
+  "threeApplicationAcceptance": false
+}
