@@ -45,8 +45,15 @@
     "sha256": "b48cae09736b43b12b728a5d73e48a78dd833219e8570fb44fb7cb132e347839"
   },
   "effectiveInventoryAfterSHA256": "f73f0df66b4ad8a699ca464b3e9c2376b6e6f362fc4a61eeb395f1e0aa954667",
-  "effectiveInventoryBeforeSHA256": "bef7c3cc963765282b4cfbcf3bd934b6f5bbfefc85d856ff5c819ec7cf99c64b",
+  "effectiveInventoryBeforeSHA256": "f73f0df66b4ad8a699ca464b3e9c2376b6e6f362fc4a61eeb395f1e0aa954667",
   "executedDuringSourcePreparation": false,
+  "existingCorrectedSource": {
+    "baseProductSourceCommit": "5e1067b06e7ad5f9e274bca7af7aea8f0e73ee63",
+    "derivedIntegrationLockSHA256": "b48cae09736b43b12b728a5d73e48a78dd833219e8570fb44fb7cb132e347839",
+    "inventorySHA256": "f73f0df66b4ad8a699ca464b3e9c2376b6e6f362fc4a61eeb395f1e0aa954667",
+    "sourceCommit": "5704ac85a9b543f97ace473bc967aa5c6b79e4c5",
+    "verifiedFiles": 496
+  },
   "future": {
     "actualResult": null,
     "admission": null,
@@ -54,6 +61,107 @@
     "nativeRuntimeQualification": null,
     "rootWholeClosureQualification": null,
     "uiAcceptance": false
+  },
+  "integrationInvocation": {
+    "artifactPrerequisite": "exact original completed Integration build/discovery and current artifact pin; no build or resolver in this phase",
+    "diagnosis": "The prior invocation compiled successfully but ran zero methods. This source/invocation correction is pending actual admission; the old filter has not been established as the unique cause.",
+    "discoveredIdentifiers": [
+      "PinkhaAnyIntegrationTests.AnyTorahTaggedListingTests/taggedListingPreservesAllCarriersAndRefusesLegacyReadAndMutation()",
+      "PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/movingReadinessRetriesWholeCaptureBeforePublishingCanonicalRecords()",
+      "PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/continuouslyMovingReadinessRefusesInsteadOfReturningPartialOrPolling()",
+      "PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/sameReadinessWithDifferentOriginalClosureIsRejected()",
+      "PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/incompleteCompoundReadCannotBecomeCanonicalOnlySuccess()"
+    ],
+    "filter": "^(?:PinkhaAnyIntegrationTests\\.AnyTorahTaggedListingTests/taggedListingPreservesAllCarriersAndRefusesLegacyReadAndMutation\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/movingReadinessRetriesWholeCaptureBeforePublishingCanonicalRecords\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/continuouslyMovingReadinessRefusesInsteadOfReturningPartialOrPolling\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/sameReadinessWithDifferentOriginalClosureIsRejected\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/incompleteCompoundReadCannotBecomeCanonicalOnlySuccess\\(\\))$",
+    "filterConstruction": "^ followed by noncapturing alternation of re.escape of every complete discovered identifier, then $; no optional suffix",
+    "flags": [
+      "--enable-swift-testing",
+      "--skip-build"
+    ]
+  },
+  "invocationPrerequisites": {
+    "artifactCount": 16,
+    "artifactInventorySource": "closed-custody.json:testBundle and ordinaryIntegrationObjects",
+    "closedArchive": {
+      "bytes": 90449,
+      "name": "original-mac-closed.zip",
+      "sha256": "29debf9ef43e71c8c6992c04e1eb51e7f4f15be9e3e077cf803b4ce1f911dc4f"
+    },
+    "discoveryOutcome": "ORIGINAL_LIST_ONLY_178_IDENTICAL_IDENTIFIERS_NO_TEST_PASS",
+    "members": [
+      {
+        "bytes": 12552,
+        "name": "closed-custody.json",
+        "sha256": "d952585b85b24e59ede9ddd17e39356a7e29b6fa24363c80e1efcce249b1237a"
+      },
+      {
+        "bytes": 4831,
+        "name": "continuation-r1/admission.json",
+        "sha256": "f5739e8d47ac6b15be7862b02f4502f1bd49e729fec54b78796502b418e544b2"
+      },
+      {
+        "bytes": 112011,
+        "name": "continuation-r1/effective-source-after-install.json",
+        "sha256": "47cd202104637833fa212d5a6b59cde1328d0da47ff49d2e27afa949de63fc4e"
+      },
+      {
+        "bytes": 112011,
+        "name": "continuation-r1/effective-source-before.json",
+        "sha256": "921f812c9c4a36e87237a8480c9ee0d93134a9e8ae0bdc7c04574ddfe566b161"
+      },
+      {
+        "bytes": 16362,
+        "name": "continuation-r1/integration-five-process.json",
+        "sha256": "fe396d56923c4816243c585fa54cbc3d15fd4d6f80526838461a3a8379d4cc23"
+      },
+      {
+        "bytes": 4897,
+        "name": "continuation-r1/integration-five.log",
+        "sha256": "bb2ef12aec2ff1d910a16e531225f30c63c6510837e9b80758fab6accf72933f"
+      },
+      {
+        "bytes": 564,
+        "name": "continuation-r1/locks-before.json",
+        "sha256": "94f03d64f998f5642ffa6a7db6b17ed69a35c254a932fe458518d4fb571591ae"
+      },
+      {
+        "bytes": 20577,
+        "name": "continuation-r1/result.json",
+        "sha256": "3d3cc000caf6372ccd99efea5461d2cfa6fb2830f375a1e6643124700ec92dbb"
+      },
+      {
+        "bytes": 6746,
+        "name": "discovery-r1/default-list-process.json",
+        "sha256": "acec40821e3f6821b8fbfc052723f232f203a3720c927ea44dcd126a64126e3a"
+      },
+      {
+        "bytes": 19752,
+        "name": "discovery-r1/default-list.log",
+        "sha256": "417d021a5f62e0e85cd6aea9f486537c1b8f66fefa04fab4e58b951db84b79a2"
+      },
+      {
+        "bytes": 62085,
+        "name": "discovery-r1/result.json",
+        "sha256": "b2a60a8f15fd713017bc7fcb9b9bf9754659c293d19babf62400bab7eb4b1939"
+      },
+      {
+        "bytes": 6792,
+        "name": "discovery-r1/swift-testing-list-process.json",
+        "sha256": "d9e195a17f72fb4137baa1aac19d04d19e335bc07d635879e8e981b9f38341a0"
+      },
+      {
+        "bytes": 19752,
+        "name": "discovery-r1/swift-testing-list.log",
+        "sha256": "417d021a5f62e0e85cd6aea9f486537c1b8f66fefa04fab4e58b951db84b79a2"
+      }
+    ],
+    "ordinaryIntegrationObjectCount": 2,
+    "previousOutcome": "FAILED_ZERO_METHODS_AFTER_COMPLETED_INTEGRATION_BUILD",
+    "rootImportReadback": {
+      "bytes": 4593,
+      "name": "root-import-readback.json",
+      "sha256": "0218bb7e3859f89bfc38d6e44de3f3f29acf2497f23d1f74a0462566a32aedee"
+    }
   },
   "native": {
     "completeVectorsManifest": {
@@ -90,6 +198,12 @@
     "bytes": 6503,
     "sha256": "4793e6ac94f5e9376381e9833b016cef1f33303d6f9c676c40d81c8f68ed4896"
   },
+  "previousAwaitInstallation": {
+    "afterInventorySHA256": "f73f0df66b4ad8a699ca464b3e9c2376b6e6f362fc4a61eeb395f1e0aa954667",
+    "beforeInventorySHA256": "bef7c3cc963765282b4cfbcf3bd934b6f5bbfefc85d856ff5c819ec7cf99c64b",
+    "controllerSourceCommit": "919fa898b426c0699181ebb47f2c730564017987"
+  },
+  "previousControllerSHA256": "416d94961340a94fbedec035b7d8f8bedcc1bacdb7ab75f64968539281aaedde",
   "prior": {
     "admission": {
       "bytes": 4867,
@@ -197,6 +311,13 @@
       "AnyAwaitedSSELifetimeTests/testAccountChangedAtFrameDeliveryClosesTransportWithoutCallingConsumer"
     ]
   },
+  "sourceAdoption": {
+    "effectiveInventorySHA256": "f73f0df66b4ad8a699ca464b3e9c2376b6e6f362fc4a61eeb395f1e0aa954667",
+    "mode": "REQUIRE_EXISTING_CORRECTED_496_NO_INSTALL_OR_REVERSION",
+    "productSourceCommit": "5704ac85a9b543f97ace473bc967aa5c6b79e4c5",
+    "sourceInstallations": 0,
+    "sourceReversions": 0
+  },
   "sourceArchive": {
     "bytes": 1509046,
     "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/torah-foundation-c9-r1-input/source-closure.zip",
@@ -218,6 +339,7 @@
     "generation"
   ],
   "state": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_REVIEW_AND_FRESH_ADMISSION",
+  "supersedesControllerSourceCommit": "919fa898b426c0699181ebb47f2c730564017987",
   "toolchain": {
     "bytes": 173118384,
     "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",

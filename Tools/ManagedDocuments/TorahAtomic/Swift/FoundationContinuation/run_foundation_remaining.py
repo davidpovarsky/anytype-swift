@@ -2,7 +2,7 @@
 """SOURCE ONLY until a fresh root admission: original c9 remaining phases.
 
 Reuses exact passed Engine4 and failed first-run custody. No resolver, original
-c9 main, native runtime, source restaging, cache fallback, or automatic retry.
+c9 main, native runtime, source installation or reversion, cache fallback, or automatic retry.
 """
 from pathlib import Path
 from datetime import datetime, timezone
@@ -20,7 +20,6 @@ import shutil
 import stat
 import subprocess
 import sys
-import tempfile
 import time
 import zipfile
 
@@ -184,6 +183,143 @@ def validate_prior(c9, a, plan):
     return prior, result, review, reuse
 
 
+def validate_compiled_discovery(c9, a, plan, prior):
+    # The archive contains original failure/discovery metadata, never a new
+    # test pass or a substitute test binary. It is already root-custodied.
+    pins = a['invocationPrerequisites']
+    expected = plan['invocationPrerequisites']
+    require(set(pins) == {'closedArchive', 'rootImportReadback'}, 'compiled-proof-pin-closure')
+    packet = pinned(pins['closedArchive'], expected['closedArchive'])
+    imported = json.loads(pinned(pins['rootImportReadback'], expected['rootImportReadback']))
+    members = {row['name']: row for row in expected['members']}
+    with zipfile.ZipFile(io.BytesIO(packet)) as archive:
+        require(len(archive.namelist()) == len(members) == 13 and
+                set(archive.namelist()) == set(members), 'compiled-proof-member-closure')
+        bodies = {name: archive.read(name) for name in members}
+    for name, body in bodies.items():
+        require(len(body) == members[name]['bytes'] and sha(body) == members[name]['sha256'],
+                'compiled-proof-member-mismatch')
+    custody = json.loads(bodies['closed-custody.json'])
+    result = json.loads(bodies['continuation-r1/result.json'])
+    old_admission = json.loads(bodies['continuation-r1/admission.json'])
+    discovery = json.loads(bodies['discovery-r1/result.json'])
+    process = json.loads(bodies['continuation-r1/integration-five-process.json'])
+    require(imported['contract'] == 'pro02-foundation-compile-discovery-import-v1' and
+            imported['state'] == 'ACTUAL_MAC_FAILURE_AND_DISCOVERY_BYTES_IMPORTED_NO_NEW_TEST_PASS' and
+            all(imported['packet'][k] == expected['closedArchive'][k] for k in ('bytes', 'sha256')) and
+            imported['compilerInvoked'] is False and imported['testInvoked'] is False,
+            'compiled-proof-import-not-original')
+    require(custody['contract'] == 'pro02-foundation-corrected-compile-discovery-custody-v1' and
+            custody['productSource'] == CORRECTED_SOURCE and custody['sourceFiles'] == 496 and
+            custody['sourceInventorySHA256'] == plan['effectiveInventoryAfterSHA256'] and
+            custody['dependencies'] == plan['dependencies'] and custody['noHostOrSSEExecution'] is True and
+            custody['futureRerun'] is None, 'compiled-custody-scope-mismatch')
+    require({r['path']: (r['bytes'], r['sha256']) for r in custody['members']} ==
+            {name: (row['bytes'], row['sha256']) for name, row in members.items()
+             if name != 'closed-custody.json'}, 'compiled-custody-member-disagreement')
+    require(result['contract'] == 'pinkha-torah-foundation-continuation-result-v1' and
+            result['state'] == 'FAIL_RETAINED_NO_RETRY' and result['productSourceCommit'] == CORRECTED_SOURCE and
+            result['runnerSHA256'] == plan['previousControllerSHA256'] and
+            result['admissionSHA256'] == sha(bodies['continuation-r1/admission.json']) and
+            result['failure'] == {'type': 'RuntimeError', 'message': 'integration-test-framework-mismatch'} and
+            result['phases'] == [] and result['newMethodCount'] == result['newSSEScenarioCount'] == 0 and
+            result['finalSourceCheck'] == plan['existingCorrectedSource'] and
+            result['sourceDelta']['sourceAfter'] == result['finalSourceCheck'] and
+            result['dependenciesBefore'] == result['finalDependenciesCheck'] == custody['dependencies'] and
+            result['toolchain'] == prior['toolchain'], 'compiled-attempt-not-the-retained-zero-selection')
+    require(set(old_admission['prior']) == set(a['prior']) and
+            all(old_admission['prior'][role][key] == a['prior'][role][key]
+                for role in a['prior'] for key in ('bytes', 'sha256')) and
+            all(old_admission['partialRootReview'][key] == a['partialRootReview'][key]
+                for key in ('bytes', 'sha256')) and
+            result['nativeInputSHA256'] == prior['native']['input']['sha256'] and
+            result['nativeResultSHA256'] == prior['native']['result']['sha256'] and
+            result['nativeRootReviewSHA256'] == prior['native']['rootReview']['sha256'] and
+            result['quoteVectorsManifestSHA256'] == prior['native']['vectorsManifest']['sha256'] and
+            result['completeVectorsManifestSHA256'] == prior['native']['completeVectorsManifest']['sha256'],
+            'compiled-inputs-disagree-with-original-engine-reuse')
+    require(discovery['contract'] == 'pro02-original-swift-discovery-only-v1' and
+            discovery['state'] == 'DISCOVERY_COMMANDS_COMPLETE_NOT_TEST_PASS' and
+            discovery['productSource'] == CORRECTED_SOURCE and discovery['expectedTestExecutions'] == 0 and
+            discovery['sourceBeforeSHA256'] == custody['sourceInventorySHA256'] and
+            discovery['sourceAfterUnchanged'] is True and discovery['dependenciesAfterUnchanged'] is True and
+            discovery['dependenciesBefore'] == custody['dependencies'] and
+            [x['name'] for x in discovery['commands']] == ['default-list', 'swift-testing-list'],
+            'discovery-is-not-original-list-only-proof')
+    process_rows = [('continuation-r1/integration-five', process)]
+    for command in discovery['commands']:
+        name = 'discovery-r1/' + command['name']
+        observed = json.loads(bodies[name + '-process.json'])
+        require(command['process'] == observed and command['stdout'].encode() == bodies[name + '.log'],
+                'discovery-result-process-log-disagreement')
+        process_rows.append((name, observed))
+    for name, observed in process_rows:
+        require(observed['exitCode'] == 0 and observed['ownedGroupGone'] is True and
+                observed['timedOut'] is False and observed['termination'] == [] and
+                observed['executionError'] is None and observed['executionErrors'] == [] and
+                observed['processGroup'] == observed['pid'] and observed['pid'] > 0 and
+                observed['logBytes'] == len(bodies[name + '.log']) and
+                observed['logSHA256'] == sha(bodies[name + '.log']), 'compiled-proof-process-not-closed')
+        for sample in observed['resources']:
+            c9.require_resource_observation(sample)
+    failure_log = bodies['continuation-r1/integration-five.log'].decode()
+    require('Build complete!' in failure_log and 'warning: No matching test cases were run' in failure_log and
+            not re.search(r"Test Case '[^']+' started|Test [A-Za-z_][A-Za-z_0-9]*\(\) started", failure_log),
+            'compiled-attempt-did-not-retain-exact-zero-selection')
+    lists = [bodies['discovery-r1/' + name + '.log'] for name in ('default-list', 'swift-testing-list')]
+    require(lists[0] == lists[1], 'original-discovery-outputs-differ')
+    identifiers = [line for line in lists[0].decode().splitlines() if line.startswith('PinkhaAnyIntegrationTests.')]
+    wanted = plan['integrationInvocation']['discoveredIdentifiers']
+    require(len(identifiers) == len(set(identifiers)) == 178 and
+            all(identifiers.count(x) == 1 for x in wanted), 'exact-five-identifiers-not-discovered')
+    return {'state': 'REUSE_ACTUAL_COMPLETED_BUILD_ZERO_PREVIOUS_METHODS',
+            'closedArchiveSHA256': sha(packet), 'closedCustodySHA256': sha(bodies['closed-custody.json']),
+            'rootImportReadbackSHA256': pins['rootImportReadback']['sha256'],
+            'failedResultSHA256': sha(bodies['continuation-r1/result.json']),
+            'processSHA256': sha(bodies['continuation-r1/integration-five-process.json']),
+            'logSHA256': sha(bodies['continuation-r1/integration-five.log']),
+            'discoveryResultSHA256': sha(bodies['discovery-r1/result.json']),
+            'discoveryLogSHA256': sha(lists[0]), 'discoveredIdentifiers': wanted,
+            'source': result['finalSourceCheck'], 'testBundle': custody['testBundle'],
+            'ordinaryIntegrationObjects': custody['ordinaryIntegrationObjects'],
+            'testExecutionQualifiedByThesePrerequisites': False}
+
+
+def verify_integration_artifacts(reuse):
+    bundle = reuse['testBundle']
+    root = WORKSPACE / '.build-sdk/out/Products/Debug/PinkhaAnyIntegrationTests.xctest'
+    require(bundle['path'] == str(root) and root.resolve() == root and root.is_dir() and
+            root.stat().st_uid == 501 and len(bundle['files']) == 16, 'compiled-bundle-root-mismatch')
+    wanted = {row['relativePath']: row for row in bundle['files']}
+    actual = set()
+    directories = 0
+    # Only the exact retained bundle is inventoried, never a cache fallback.
+    for base, dirs, files in os.walk(root, followlinks=False):
+        directories += 1
+        require(directories <= 32, 'compiled-bundle-directory-bound')
+        for name in dirs:
+            directory = Path(base) / name
+            require(not directory.is_symlink() and directory.resolve() == directory and
+                    directory.stat().st_uid == 501, 'compiled-bundle-directory-changed')
+        actual.update(str((Path(base) / name).relative_to(root)) for name in files)
+        require(len(actual) <= 16, 'compiled-bundle-file-bound')
+    require(actual == set(wanted) and len(wanted) == 16, 'compiled-bundle-file-closure')
+    for row in bundle['files'] + reuse['ordinaryIntegrationObjects']:
+        path = Path(row['path'])
+        if 'relativePath' in row:
+            require(path == root / row['relativePath'], 'compiled-bundle-member-path')
+        body = read_owned(path, 32 * 1024 * 1024)
+        info = path.lstat()
+        require(len(body) == row['bytes'] and sha(body) == row['sha256'] and
+                info.st_mtime_ns == row['mtimeNS'], 'compiled-artifact-changed')
+        if 'mode' in row:
+            require(oct(stat.S_IMODE(info.st_mode)) == row['mode'], 'compiled-bundle-mode-changed')
+    return {'state': 'EXACT_ORIGINAL_BUILD_ARTIFACTS_REUSED', 'bundleFiles': 16,
+            'ordinaryIntegrationObjects': 2, 'bundleInventorySHA256': sha(json.dumps(bundle, sort_keys=True).encode()),
+            'executableSHA256': wanted['Contents/MacOS/PinkhaAnyIntegrationTests']['sha256'],
+            'emptyCodeSignatureMarkersRetained': True}
+
+
 def verified_source(c9, rows, derived, corrected):
     actual = c9.inventory()  # Original owner, regular-file, roots and mode checks unchanged.
     require(len(actual) == 496 and len({x['path'] for x in actual}) == 496 and
@@ -199,38 +335,6 @@ def verified_source(c9, rows, derived, corrected):
               'derivedIntegrationLockSHA256': derived['sha256'],
               'inventorySHA256': sha(json.dumps(actual, sort_keys=True).encode())}
     return report, actual
-
-
-def install_exact_delta(c9, a, rows, derived, evidence):
-    before_report, before_rows = verified_source(c9, rows, derived, False)
-    target = WORKSPACE / DELTA_PATH
-    before = read_owned(target)
-    replacement = pinned(a['correctedBody'], {'bytes': 36216, 'sha256': AFTER_SHA})
-    old, new = b'let generation = session.generation', b'let generation = await session.generation'
-    require(len(before) == 36210 and sha(before) == BEFORE_SHA and before.count(old) == 1 and
-            replacement == before.replace(old, new, 1), 'delta-is-not-exact-reviewed-await-only-change')
-    info = target.lstat()
-    require(stat.S_IMODE(info.st_mode) == 0o644, 'original-delta-file-mode-changed')
-    backup = evidence / 'retained-original-AnyTorahAssociationRepository.swift'
-    with backup.open('xb') as stream:
-        backup.chmod(0o600)
-        stream.write(before); stream.flush(); os.fsync(stream.fileno())
-    require(read_owned(backup) == before, 'retained-preimage-readback-failed')
-    fd, temporary = tempfile.mkstemp(prefix='.pro02-reviewed-await-', dir=target.parent)
-    # A failed write is retained. No retry or reset-to-old-source is attempted.
-    with os.fdopen(fd, 'wb') as stream:
-        stream.write(replacement); stream.flush(); os.fsync(stream.fileno()); os.fchmod(stream.fileno(), 0o644)
-    require(read_owned(target) == before and target.lstat().st_ino == info.st_ino,
-            'target-changed-during-reviewed-install')
-    os.replace(temporary, target)
-    after_report, after_rows = verified_source(c9, rows, derived, True)
-    changed = [p['path'] for p, q in zip(before_rows, after_rows) if p != q]
-    require(changed == [DELTA_PATH], 'await-delta-touched-unrelated-source-or-lock')
-    c9.write_json(evidence / 'effective-source-before.json', before_rows)
-    c9.write_json(evidence / 'effective-source-after-install.json', after_rows)
-    return {'productFixCommit': CORRECTED_SOURCE, 'productFixParent': CORRECTED_PARENT,
-            'path': DELTA_PATH, 'beforeSHA256': BEFORE_SHA, 'afterSHA256': AFTER_SHA,
-            'retainedPreimage': str(backup), 'sourceBefore': before_report, 'sourceAfter': after_report}
 
 
 def import_observation(c9, rows, optional=False):
@@ -252,7 +356,7 @@ def import_observation(c9, rows, optional=False):
     return result
 
 
-def run_remaining(c9, a, prior, rows, derived, evidence, result, resources, budget, corpus, complete):
+def run_remaining(c9, a, plan, prior, rows, derived, evidence, result, resources, budget, corpus, complete):
     environment = os.environ.copy()
     environment['GIT_OPTIONAL_LOCKS'] = '0'
     environment['PYTHONDONTWRITEBYTECODE'] = '1'
@@ -271,13 +375,28 @@ def run_remaining(c9, a, prior, rows, derived, evidence, result, resources, budg
         PINKHA_STRUCTURAL_COMPLETE_ROOT_QUALIFICATION_SHA256=prior['native']['rootReview']['sha256'])
     result['ordinaryImportObjectsBefore'] = import_observation(c9, rows, optional=True)
     for name, package, kind, selectors in c9.PHASES[1:]:
-        selector = '(?:' + '|'.join(re.escape(x) for x in selectors) + r')(?:\(\))?$'
+        integration = name == 'integration-five'
+        selected_ids = plan['integrationInvocation']['discoveredIdentifiers'] if integration else selectors
+        selector = ('^(?:' + '|'.join(re.escape(x) for x in selected_ids) + ')$' if integration else
+                    '(?:' + '|'.join(re.escape(x) for x in selectors) + r')(?:\(\))?$')
         command = ['/usr/bin/xcrun', 'swift', 'test', '--package-path', str(WORKSPACE / 'Modules' / package),
                    '--scratch-path', str(WORKSPACE / '.build-sdk'), '--jobs', '1', '--skip-update',
-                   '--force-resolved-versions', '--filter', selector]
-        text, phase = c9.wait_owned_process(command, evidence, name, environment,
-            c9.remaining(budget.deadline, 1200), resources, budget)
+                   '--force-resolved-versions']
+        if integration:
+            command += ['--enable-swift-testing', '--skip-build']
+        command += ['--filter', selector]
+        if integration:
+            result['integrationArtifactsBefore'] = verify_integration_artifacts(result['integrationBuildReuse'])
+        try:
+            text, phase = c9.wait_owned_process(command, evidence, name, environment,
+                c9.remaining(budget.deadline, 1200), resources, budget)
+        finally:
+            if integration:
+                result['integrationArtifactsAfter'] = verify_integration_artifacts(result['integrationBuildReuse'])
         phase['selection'] = c9.selected_results(text, kind, selectors)
+        if integration:
+            phase['discoveredIdentifiers'] = selected_ids
+            phase['reusedCompletedBuild'] = result['integrationBuildReuse']
         phase['sourceAfter'], _ = verified_source(c9, rows, derived, True)
         phase['dependenciesAfter'] = c9.dependency_inventory()
         require(phase['dependenciesAfter'] == result['dependenciesBefore'], 'dependency-drift-after-phase')
@@ -330,7 +449,7 @@ def main():
     require(sha(raw) == args.admission_sha256, 'admission-hash-mismatch')
     a = json.loads(raw)
     require(set(a) == {'contract', 'state', 'runnerSHA256', 'plan', 'originalController', 'partialRootReview',
-                      'prior', 'correctedBody', 'reservation', 'evidencePath', 'sourceReview'}, 'admission-field-closure')
+                      'prior', 'invocationPrerequisites', 'reservation', 'evidencePath', 'sourceReview'}, 'admission-field-closure')
     require(a['contract'] == 'pinkha-torah-foundation-continuation-admission-v1' and
             a['state'] == 'ROOT_ADMITTED_SINGLE_INVOCATION' and
             a['runnerSHA256'] == sha(read_owned(Path(__file__).resolve())), 'source-packet-is-not-runtime-admission')
@@ -344,6 +463,11 @@ def main():
     require(plan['remainingPhases'] == [{'id': n, 'package': p, 'framework': k, 'selectors': list(s)}
             for n, p, k, s in c9.PHASES[1:]] and plan['sseScenarios'] == ['normal', 'redirect', 'generation'],
             'remaining-selection-drift')
+    wanted_ids = ['PinkhaAnyIntegrationTests.' + name + '()' for name in c9.PHASES[1][3]]
+    require(plan['integrationInvocation']['discoveredIdentifiers'] == wanted_ids and
+            plan['integrationInvocation']['flags'] == ['--enable-swift-testing', '--skip-build'] and
+            plan['integrationInvocation']['filter'] == '^(?:' + '|'.join(re.escape(x) for x in wanted_ids) + ')$',
+            'integration-invocation-is-not-exact-five')
     reservation = a['reservation']
     now = datetime.now(timezone.utc)
     end = datetime.fromisoformat(reservation['deadlineUTC']).timestamp()
@@ -358,6 +482,7 @@ def main():
     require(shutil.disk_usage('/System/Volumes/Data').free >= reservation['systemMarginBytes'] +
             reservation['incrementalDiskBytes'] + reservation['remainingPeerGrowthBytes'], 'current-disk-budget-refusal')
     prior, old_result, review, reuse = validate_prior(c9, a, plan)
+    compiled_reuse = validate_compiled_discovery(c9, a, plan, prior)
     # Keep original proof parsers and every native input. No receipt is manufactured.
     corpus, complete = c9.native_corpus(prior)
     _, rows = c9.source_packet(prior)
@@ -392,6 +517,8 @@ def main():
               'planSHA256': a['plan']['sha256'], 'admissionSHA256': sha(raw),
               'sourceReviewSHA256': a['sourceReview']['sha256'], 'startedUTC': c9.utc(),
               'toolchain': toolchain, 'phases': [], 'reusedEngineFour': reuse,
+              'integrationBuildReuse': compiled_reuse, 'sourceInstallations': 0, 'sourceReversions': 0,
+              'integrationBuildRequested': False, 'discoveryInvocations': 0,
               'nativeInputSHA256': prior['native']['input']['sha256'],
               'nativeResultSHA256': prior['native']['result']['sha256'],
               'nativeRootReviewSHA256': prior['native']['rootReview']['sha256'],
@@ -408,20 +535,19 @@ def main():
         result['resourcesBefore'] = c9.observed_resources(r1.resources, budget, 'continuation-baseline')
         c9.require_resource_observation(result['resourcesBefore'])
         c9.write_json(evidence / 'admission.json', a)
-        result['sourceBefore'], initial_rows = verified_source(c9, rows, derived, False)
-        require({k: result['sourceBefore'][k] for k in ('sourceCommit', 'verifiedFiles',
-                'derivedIntegrationLockSHA256', 'inventorySHA256')} == review['sourceAfterReadonlyVerification'],
-                'original-effective-preimage-no-longer-matches-reuse-proof')
+        result['sourceBefore'], initial_rows = verified_source(c9, rows, derived, True)
+        require(result['sourceBefore'] == plan['existingCorrectedSource'] == compiled_reuse['source'] and
+                result['sourceBefore']['inventorySHA256'] == plan['effectiveInventoryBeforeSHA256'] ==
+                plan['effectiveInventoryAfterSHA256'], 'existing-corrected-source-is-not-exact-preimage')
         result['dependenciesBefore'] = c9.dependency_inventory()
-        require(result['dependenciesBefore'] == review['dependenciesAfterReadonlyVerification'] == old_result['dependenciesBefore'],
-                'original-engine-reuse-dependencies-changed')
+        require(result['dependenciesBefore'] == review['dependenciesAfterReadonlyVerification'] == old_result['dependenciesBefore'] ==
+                plan['dependencies'], 'original-engine-reuse-dependencies-changed')
+        c9.write_json(evidence / 'effective-source-before.json', initial_rows)
         c9.write_json(evidence / 'locks-before.json', [x for x in initial_rows if x['path'].endswith('/Package.resolved')])
-        result['sourceDelta'] = install_exact_delta(c9, a, rows, derived, evidence)
-        require(result['sourceDelta']['sourceBefore']['inventorySHA256'] == plan['effectiveInventoryBeforeSHA256'] and
-                result['sourceDelta']['sourceAfter']['inventorySHA256'] == plan['effectiveInventoryAfterSHA256'],
-                'reviewed-effective-source-manifest-disagrees')
-        require(c9.dependency_inventory() == result['dependenciesBefore'], 'dependency-drift-during-install')
-        run_remaining(c9, a, prior, rows, derived, evidence, result, r1.resources, budget, corpus, complete)
+        result['sourceAdoption'] = {'state': 'EXISTING_CORRECTED_496_NO_INSTALL_OR_REVERSION',
+            'productFixCommit': CORRECTED_SOURCE, 'sourceBefore': result['sourceBefore'],
+            'previousFailedResultSHA256': compiled_reuse['failedResultSHA256']}
+        run_remaining(c9, a, plan, prior, rows, derived, evidence, result, r1.resources, budget, corpus, complete)
     except BaseException as error:
         result['state'] = 'FAIL_RETAINED_NO_RETRY'
         result['failure'] = {'type': type(error).__name__, 'message': str(error)[:1200]}

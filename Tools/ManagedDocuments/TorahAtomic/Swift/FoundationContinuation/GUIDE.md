@@ -1,79 +1,94 @@
-# Foundation continuation after the original actor-hop compile failure
+# Foundation continuation with the exact discovered Integration IDs
 
-## Status and ownership
+## Source-only successor
 
-This is a **source-only** continuation of the original c9 Foundation controller. No controller import, resolver, compiler, test, Mac staging, long-lived process, service, port, or runtime action was performed to prepare it. Google source reads/writes and Git operations used the existing root-authorized short foreground Windows-to-Google SSH route; no Windows repository, authentication, or permission changes were made. Root owns independent source review, fresh capacity admission, any later execution, custody, and publication. The admission template deliberately contains null future pins and `SOURCE_ONLY_NOT_ADMISSION`; it cannot authorize a run.
+This is a controller-only successor of `919fa898b426c0699181ebb47f2c730564017987`. It changes no Swift product, test, dependency, package manifest, lock, native input, corpus, or original c9 helper. It has not been imported or executed. No Mac staging, discovery, resolver, compiler, test, service, port, or runtime action was performed while preparing it. Google source work used the existing root-authorized short foreground Windows-to-Google route, without authentication or permission changes.
 
-The only product correction is root's `5704ac85a9b543f97ace473bc967aa5c6b79e4c5`, parent `c9c57567b5e941977e2854829407f155ae350414`. The original Integration actor property access now reads `let generation = await session.generation`. The controller does not alter any Engine, Host, test, dependency, package manifest, or lockfile. It has no native framework selector or capability override.
+Root owns the later source review, fresh capacity admission, single invocation, custody and publication. `admission.template.json` remains `SOURCE_ONLY_NOT_ADMISSION`, with null future paths, runner/admission/review/output pins and deadlines. This packet does not promise a launch.
 
-## Exact retained outcome
+## Retained outcomes and the narrow invocation correction
 
-The first c9 invocation was `job_9b916b1c3a1d`. Four Engine methods actually passed. Integration compilation then failed at `AnyTorahAssociationRepository.swift:100` because `session.generation` is actor-isolated. Integration and Host executed no methods; SSE and the complete ordinary-import closure were not reached. The original overall result remains `FAIL_RETAINED_NO_RETRY`.
+The original c9 run `job_9b916b1c3a1d` passed its four selected Engine methods, then failed Integration compilation on an actor-isolated `session.generation` access. Root's source correction `5704ac85a9b543f97ace473bc967aa5c6b79e4c5` added only `await ` to that access. The separate original Engine4 reuse review remains pinned by SHA-256 `4793e6ac94f5e9376381e9833b016cef1f33303d6f9c676c40d81c8f68ed4896`.
 
-The separate root partial review is 6,503 bytes, SHA-256 `4793e6ac94f5e9376381e9833b016cef1f33303d6f9c676c40d81c8f68ed4896`. It explicitly accepts reuse of Engine4 only for unchanged Engine sources, dependencies, toolchain, and native inputs. `plan.json` pins that review, all seven original run leaves, the original closed-custody member, and the 16,357-byte closed ZIP. The continuation verifies the actual Engine log with the unchanged original result parser and joins it to its process, phase, overall failure, admission, archive members, and post-failure source/dependency readback. It does not replace the old failure with a successful result. The original failed compiler log contains ANSI SGR highlighting inside the displayed source expression; only those display codes are removed for the exact diagnostic predicate. All stored log bytes and digests remain unchanged. This parser correction was found by a static receipt-join check before any controller execution; the first source checkpoint remains in Git history.
+The first continuation, `job_1d5e136a577b`, installed that reviewed correction and completed Integration compilation. Its original owned process exited 0 in 39.445 seconds, with no timeout, drain signals or surviving group. The log ended `warning: No matching test cases were run`. The unchanged c9 result parser correctly refused this as `integration-test-framework-mismatch`; the overall result remains `FAIL_RETAINED_NO_RETRY`, with zero new methods and zero SSE scenarios. Host and SSE were not reached. This is compile evidence, not Integration test acceptance.
 
-| Scope | Later continuation behavior |
+Root's subsequent list-only discovery, `job_18c78ebf836b`, ran the original default `swift test ... list --skip-build` and the same command with `--enable-swift-testing`. Both returned exactly the same 178 identifiers; neither ran tests. The desired five IDs contain the module prefix and parentheses. This successor uses those exact identifiers, an escaped anchored alternation, and explicit `--enable-swift-testing --skip-build`. The old filter has not been established as the unique cause of the prior outcome. The corrected invocation remains unqualified until its actual selected run.
+
+| Retained evidence | SHA-256 |
 | --- | --- |
-| Engine4 | Reuse exact original pass; no new Engine test invocation |
-| Integration5 | Select the five unchanged original methods; first method execution remains pending |
-| Host7 | Select the seven unchanged original methods; first method execution remains pending |
-| Original SSE3 | Build the original Engine probe, then select only normal, redirect, generation |
-| Six import roles | Observe the exact package/test-target object paths after the required target builds |
-| Resolver | Reuse actual resolver result `87514ac5…`, separate root review `b1b41ab9…`, and generated Integration lock `b48cae09…`; no resolver invocation |
-| Native/UI | Zero native builds and native runtime invocations; no UI or keyboard activation claim |
+| Failed continuation result | `3d3cc000caf6372ccd99efea5461d2cfa6fb2830f375a1e6643124700ec92dbb` |
+| Completed Integration process | `fe396d56923c4816243c585fa54cbc3d15fd4d6f80526838461a3a8379d4cc23` |
+| Integration compile / zero-selection log | `bb2ef12aec2ff1d910a16e531225f30c63c6510837e9b80758fab6accf72933f` |
+| Original list-only discovery result | `b2a60a8f15fd713017bc7fcb9b9bf9754659c293d19babf62400bab7eb4b1939` |
+| Each byte-identical discovery log | `417d021a5f62e0e85cd6aea9f486537c1b8f66fefa04fab4e58b951db84b79a2` |
+| Closed 13-member original Mac ZIP, 90,449 bytes | `29debf9ef43e71c8c6992c04e1eb51e7f4f15be9e3e077cf803b4ce1f911dc4f` |
+| Closed custody, 12,552 bytes | `d952585b85b24e59ede9ddd17e39356a7e29b6fa24363c80e1efcce249b1237a` |
+| Root import readback, 4,593 bytes | `0218bb7e3859f89bfc38d6e44de3f3f29acf2497f23d1f74a0462566a32aedee` |
 
-The twelve selected method names are frozen in `plan.json` and checked against `c9.PHASES[1:]` before execution. There are no new test methods. The probe build and original three-scenario process do not rerun Engine4.
+The Google proof packet is at `/mnt/development/projects/evidence/pro02-torah-swift-components-20261202/foundation-continuation-transfer-r1/actual-compile-discovery-r1`. The new runtime admission must pin the exact original closed ZIP and root import receipt at their actual normal-owner Mac locations. It verifies every member, the recorded failure and list-only states, the three owned process/log pairs, source/dependencies/toolchain/native-input joins and the five identifiers. It does not execute discovery again or convert a list result into a test pass.
 
-## Original helpers retained without modification
+## Existing corrected source only
 
-`run_foundation_remaining.py` hash-loads the original 46,866-byte c9 controller, SHA-256 `ba688a791cc5d5a0c3c6008cc4a90cd2132805b83e9a0f0571682951883f21ef`. It uses its `native_corpus`, `source_packet`, `inventory`, `dependency_inventory`, `OwnedDiskBudget`, `observed_resources`, `require_resource_observation`, `remaining`, `wait_owned_process`, `selected_results`, `write_json`, and original resource-module loader. Its `__main__` is never called. No c9 global is patched, no resolver branch is entered, and no materializer is called.
+The source-install function has been removed. Under the original nonblocking exclusive `pro02-source-component.lock`, the successor requires the already-corrected effective 496-file source inventory:
 
-The existing R1 resource reader remains SHA-256 `0790a48f3eeb5915fd4c22a0dce57a9ac8a50df1a5e69cc252c61826e45cb7f2`. Both helpers are checked again before the final receipt. Python bytecode writes are disabled. Source checks parse ASTs only and never import either controller.
+`f73f0df66b4ad8a699ca464b3e9c2376b6e6f362fc4a61eeb395f1e0aa954667`
 
-The actual native DATA producer input/result/root review and both real DTO corpora are reused through their original exact admission. All original fields, source hashes, seven quote roles, two complete root kinds, and eighteen complete roles are verified by c9's unchanged parsers. No successful DTO, capability, HTTP ACK, or source identity is synthesized.
+This joins the actual failed continuation's `finalSourceCheck`, the discovery's unchanged-source observation and the later custody readback. It preserves all original source modes and the actual generated Integration lock `b48cae09736b43b12b728a5d73e48a78dd833219e8570fb44fb7cb132e347839`. The corrected Integration body remains 36,216 bytes, SHA-256 `ca80e46b030789ffb3434e524dda523af6e5933cc4a635470978f98036a62f0b`. The product source is 5704, not the original 5e or controller commit.
 
-## One-file installation under the original lock
+There is no source install, revert, backup replacement, restaging, or resolver path. The old `bef7…` source inventory is retained only as historical evidence of the completed await installation. The old source body, unrelated drift, a changed lock or dependency, or an unexpected source file refuses this new invocation. `source-closure.json` is unchanged from 919 and continues to distinguish the exact Git closure from the effective generated-lock override.
 
-The later runner requires normal Darwin `m1`, UID/EUID 501, the existing workspace `/Users/m1/builds/pro02-unified-documents-sdk-20261201`, the original `pro02-source-component.lock`, and a fresh evidence sibling named `torah-foundation-components-continuation-rN`.
+## The exact five Integration methods
 
-It takes the original nonblocking exclusive flock before inspecting or changing the mutable workspace. It verifies all 496 original source paths, modes, and hashes using c9's inventory; the only existing effective override is the actual SwiftPM-generated Integration lock. The source preimage must equal the root's post-failure inventory `bef7c3cc963765282b4cfbcf3bd934b6f5bbfefc85d856ff5c819ec7cf99c64b`, with the same three complete dependency inventories and original toolchain.
+The command filter is computed as `^(?:` plus a `|`-joined `re.escape` of every full identifier, followed by `)$`. There is no broad class filter, optional suffix or fallback.
 
-Only after that check does it retain the exact 36,210-byte old Integration source in the new private evidence directory. It verifies that the 36,216-byte replacement is exactly one insertion of `await `, with preimage SHA `b57535d2afc1bf533fd143bdfef7306678eb5d413e4e3aabad0e6c6d7d5dcfb5` and postimage SHA `ca80e46b030789ffb3434e524dda523af6e5933cc4a635470978f98036a62f0b`. It fsyncs the replacement, rechecks the old inode/body, and atomically replaces that single 0644 owned source file. No lock or dependency is installed from the source archive.
+- `PinkhaAnyIntegrationTests.AnyTorahTaggedListingTests/taggedListingPreservesAllCarriersAndRefusesLegacyReadAndMutation()`
+- `PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/movingReadinessRetriesWholeCaptureBeforePublishingCanonicalRecords()`
+- `PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/continuouslyMovingReadinessRefusesInsteadOfReturningPartialOrPolling()`
+- `PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/sameReadinessWithDifferentOriginalClosureIsRejected()`
+- `PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/incompleteCompoundReadCannotBecomeCanonicalOnlySuccess()`
 
-The complete effective postimage is still 496 files, 5,667,430 bytes including the actual generated lock, inventory SHA `f73f0df66b4ad8a699ca464b3e9c2376b6e6f362fc4a61eeb395f1e0aa954667`. The Git product closure is 5,667,429 bytes; its tracked Integration lock remains the original Git body. `source-closure.json` explicitly distinguishes those two facts and records the generated-lock override separately. It attributes the correction to 5704, not to the old 5e product source.
+The exact original five semantic names remain the inputs to unchanged `c9.selected_results`. The command's discovered names are recorded separately. Thus result parsing still requires five distinct starts, five matching passes, the original five-test Swift Testing summary, no failures/skips and no unselected XCTest methods. A zero-test exit 0 remains a failure.
 
-A preexisting corrected body, any unrelated source drift, a changed lock, an unexpected file, or a changed dependency refuses admission. There is no silent restage, rollback, or retry. If failure follows replacement, the exact corrected workspace and retained preimage remain for root to review.
+Only Integration receives `--enable-swift-testing --skip-build`. The actual existing Integration bundle is checked before and after the phase, even when the owned command fails. There is no Integration compile or discovery request in this successor. The original Host7 command, probe build/path query, SSE3 command, source/dependency checks and six import roles are retained.
 
-## Swift 6.4 object layout correction
+## Exact compiled artifact custody
 
-Root's actual normal-user read observed the native backend's bin directory at `.build-sdk/out/Products/Debug`, with objects under the sibling `out/Intermediates.noindex`. The old c9 `.swift.o` recursive search beneath the bin directory cannot describe this layout. The continuation therefore requires the actual `--show-bin-path` result to be exactly this reviewed directory and has no fallback:
+The completed build's bundle is the concrete original path:
+
+`/Users/m1/builds/pro02-unified-documents-sdk-20261201/.build-sdk/out/Products/Debug/PinkhaAnyIntegrationTests.xctest`
+
+Its executable is 15,293,056 bytes, mode 0700, SHA-256 `54c290756a57beeaba4a545e73eea46d7267b908f72c93848ce3792e17984ef5`. The root's actual custody receipt records all 16 files, exact bytes, modes, hashes and nanosecond mtimes, plus the two original Integration test objects. The successor rechecks this exact inventory under the original flock, with no symlink or stale-cache fallback. The two original zero-byte `CodeSignature` marker files are valid recorded inputs and are retained; they are not treated as missing or repaired.
+
+Only the fixed bundle is walked, bounded to 16 files and 32 directories. Its actual file closure must match the original custody inventory. The two exact objects are checked by their original `Intermediates.noindex` paths. No binary is copied, rebuilt, codesigned or modified by the prerequisite check.
+
+The six ordinary-import roles continue to use the previously reviewed Swift 6.4 layout:
 
 `out/Intermediates.noindex/<Package>.build/Debug/<TestTarget>-p.build/Objects-normal/arm64/<Stem>.o`
 
-| Package / test target | Exact stems |
+Engine4 remains attributed to its actual original pass; the two Integration objects are reused from the completed build; Host import observations remain contingent on the later successful Host phase. Before/after object metadata distinguishes unchanged reuse from changed output. There is no recursive cache search beneath `out/Products/Debug`.
+
+## Original helpers, remaining work and limits
+
+The unchanged c9 helper is 46,866 bytes, SHA-256 `ba688a791cc5d5a0c3c6008cc4a90cd2132805b83e9a0f0571682951883f21ef`. It is hash-loaded only during a future admitted invocation; its `main`, resolver and materializer are never called and its globals are never patched. The original R1 resource helper remains SHA-256 `0790a48f3eeb5915fd4c22a0dce57a9ac8a50df1a5e69cc252c61826e45cb7f2`. The prior Engine4/corpus/source/resolver proof validators and the existing source/import observers are unchanged.
+
+| Scope | Successor behavior |
 | --- | --- |
-| PinkhaAnyHost / PinkhaAnyHostTests | ExternalTorahQuoteCompileFixture; ExternalStructuralHostScopeCompileFixture; ExternalStructuralCompleteWindowCompileFixture |
-| PinkhaAnyEngine / PinkhaAnyEngineTests | AnyTorahQuoteWireTests |
-| PinkhaAnyIntegration / PinkhaAnyIntegrationTests | AnyTorahTaggedListingTests; AnyTorahJoinedListingTests |
+| Engine4 | Reuse exact prior pass; no test rerun |
+| Integration5 | Exact discovered IDs, explicit Swift Testing, skip-build of pinned completed artifact |
+| Host7 | Original selected command and target build, unchanged |
+| Original SSE3 | Original Engine probe build, then normal / redirect / generation only |
+| Native inputs | Original genuine seven-role and eighteen-role corpora and producer/root receipts, unchanged |
+| Resolver | Reuse the actual `87514…` result, `b1b41…` root review and `b48…` lock; no invocation |
+| Native/UI | No native build/runtime invocation, UI acceptance or activation claim |
 
-Each record joins its immutable source path/hash, exact package/target, successful phase, owned regular object body/hash/mtime, and before/after observation. An old Host object seen before the successful remaining target build is not standalone acceptance. If the original build legitimately reuses an unchanged cached object, that is labeled reused; no fresh-emission claim is made. Engine4 remains joined to its original pass. There is no broad recursive scan, guessed alternate backend, deletion to force recompilation, or unobserved dependency-file format requirement.
+The original 1.5 GiB incremental allocation cap, 10 GiB minimum system margin plus peer growth, 16 MiB receipt reserve, 8 MiB JSON bound, jobs=1, 125-second drain reserve, absolute deadline of at most 3,600 seconds, original owned-group TERM20/KILL10 cleanup and one final receipt remain unchanged. Root must supply fresh capacity/ownership and admission; old resource samples are historical evidence only.
 
-## Capacity, process custody, failure, and output
+The result contract remains `pinkha-torah-foundation-continuation-result-v1`. Its success label remains `PASS_REMAINING_TWELVE_AND_THREE_SSE_REQUIRES_ROOT_JOIN`, with separate original Engine4 reuse. New fields record the reused completed Integration build/discovery, exact artifact observations, existing-source adoption and zero source installations/reversions/discovery invocations. `rootWholeClosureQualification` remains null. No whole-sixteen run is fabricated, and both earlier failures remain retained.
 
-The fresh root admission must name a new reviewed owner-coordination receipt, an absolute deadline no more than 3,600 seconds away, jobs=1, the original 1.5 GiB incremental allocation cap, at least 10 GiB system margin plus admitted peer growth, and the same 2 GiB memory forecast. Original measurements, 16 MiB receipt reserve, 8 MiB JSON cap, 125-second command/drain reserve, bounded process groups, TERM20/KILL10 cleanup, and zero-action success requirement are reused unchanged. Capacity and exclusive-owner decisions belong to the later root admission, not this source packet.
-
-Only the original selected `swift test` commands, original probe build and path query, and original three-scenario SSE helper are eligible after admission. Native artifact selectors are cleared. Each completed phase retains original log/process/result bytes, exact selection, source, and dependencies. The final receipt is written once and includes pre/post source inventories, three lock rows, reused Engine4, the separate remaining phase records, SSE results, six object observations, and resource measurements. A timeout, failure, skip, selection drift, changed source/dependency, cleanup signal, or missing object cannot become PASS.
-
-The success label is `PASS_REMAINING_TWELVE_AND_THREE_SSE_REQUIRES_ROOT_JOIN`. It is deliberately not a new sixteen-method result. Only a later independent root review can combine unchanged Engine4 with the remaining result. `rootWholeClosureQualification` stays null in the runner, and all actual execution/admission/output pins are null in this source packet.
-
-## Later invocation contract
-
-The source-only template is not executable admission. After separate review, root supplies actual absolute paths and hashes for the controller, plan, independent source review, original helper, all exact prior proof leaves, the single corrected body, and fresh capacity/ownership. The original source archive, manifest, resolver, and native inputs must still exist at the unchanged paths in the original actual admission.
-
-The only entry point is:
+The only future entry point remains:
 
 ```text
-python3 /exact/reviewed/run_foundation_remaining.py --admission /exact/new/admission.json --admission-sha256 <actual root-admitted SHA-256>
+python3 /exact/reviewed/run_foundation_remaining.py --admission /exact/new/admission.json --admission-sha256 <actual root-admitted hash>
 ```
 
-No command was invoked during this preparation. Engine4, the original failed Integration attempt, the resolver, and the native DATA corpus retain their separate source and outcome attribution.
+No controller or command in this guide was executed during source preparation.
