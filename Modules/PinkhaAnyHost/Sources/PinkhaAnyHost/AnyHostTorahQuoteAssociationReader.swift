@@ -184,7 +184,8 @@ public struct AnyTorahQuoteInsertionCapture: Sendable {
               selection.location >= 0, selection.length >= 0,
               selection.location <= selected.displayText.utf16.count,
               selection.length <= selected.displayText.utf16.count - selection.location,
-              Range(selection, in: selected.displayText) != nil else {
+              Range(selection, in: selected.displayText) != nil,
+              (try? AnyInlineMarkdown(literal: selected.displayText).sourceRange(for: selection)) != nil else {
             throw AnyTorahQuoteError.staleInput
         }
         // Use the ORIGINAL host escape function. Native checks its original
