@@ -274,7 +274,7 @@ func torahQuoteVerifyInputWindow(ctx context.Context, epoch *structuralVerifiedE
 		charges[record.Node.ChangeID] = len(record.Raw) + len(record.Decrypted) + codecCharge + 512
 	}
 	baseCharge := len(epoch.seed.cells.checkpoint.Ancestors)*128 + 1
-	for _, row := range epoch.seed.nativeRows {
+	for _, row := range epoch.seed.cells.nativeRows {
 		baseCharge += len(row.CanonicalValue) + len(row.ID) + 512
 	}
 	if baseCharge > torahQuotePrefixBytes {
