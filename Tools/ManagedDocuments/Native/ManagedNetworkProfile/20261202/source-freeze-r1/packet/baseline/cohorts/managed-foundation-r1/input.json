@@ -1,0 +1,31 @@
+{
+  "base": "051616def3f5ad3b4f5c901ccdf9f3aac398f658",
+  "files": {
+    "any/.runtime-artifacts/sdk-source/internal/managedintent/class.go": "0fa58609ef7a389617ff2ae969311b11e676984ba99aa34731118c4c6a08753a",
+    "any/.runtime-artifacts/sdk-source/internal/managedintent/root.go": "3c59dd93e89066fe3c37f33673823e2bffd80f5f9b2cc4d1696e4e9769601701",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_document.go": "fbcc66f7fd45dae52c78ca38ca9e8601235b77517bbfec824f28cc8c72cf5279",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural.go": "eb16b5a5a349e76ecd9113329743e32985c7e3fd32f1bbc9cc624bdc074adb77",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural_test.go": "578d97e66c9289ab779fe67bbded6f1fdd8ff172e393e60b3b98a916eb15d8f9",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/guard.go": "4484d8b5a4ac43830942cad167262d757e508a368821d08e8ff93d4611b0b251",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_managed.go": "6b862f72e9e1c054420666658f87e13c20db00f7c7365bb7d39be57199e51751",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_history.go": "35024e28bd611261638f0d1d306e0266655b2e96de01123393236ebc2e9e0890",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_record.go": "3744da6ebdec28e5c567506c07fde61842885d35607b7796b2862f7f13a48258",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_epoch_prepared.go": "890ce7bbfbfdab1d73b23cabbc16ebd5d0fb77b51a3ceeb5a3bba05b430a9873",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared.go": "3d52d80cf493666e4f9e3a50c34db6cb0ca9e2b6bd7f0fa594cc065a6513046a"
+  },
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "./internal/commitguard",
+    "./internal/object",
+    "-run",
+    "^(TestManagedStructuralGuardExactPreparedNativeDurability|TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution|TestManagedStructuralGuardCurrentACLAndCancellation|TestManagedStructuralGuardLostReplyRetainsExactSignedHistory|TestPreparedRawNativeDurableStoragePrecedesUpdater|TestPreparedRawCurrentACLRecheckedAtNativeAppend|TestManagedDocumentCommitGuardBoundaries|TestStructuralActivationNativeSignedReservationAndStoredObservation|TestStructuralEditorEpochSignedReservationAndCurrentProjection|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay|TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration)$",
+    "-count=1",
+    "-v",
+    "-timeout=5m",
+    "-p=2"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-structural-native-20261201/any/.runtime-artifacts/sdk-source",
+  "startUTC": "2026-12-01T21:19:18Z",
+  "status": "running"
+}

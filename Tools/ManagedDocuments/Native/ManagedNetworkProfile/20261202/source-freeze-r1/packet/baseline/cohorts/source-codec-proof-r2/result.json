@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b45bcd540fac9e294af68341ae952d309cd87f71",
+  "selection": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "./internal/object",
+    "./internal/spaceobjects",
+    "./internal/spaceimpl",
+    "-run",
+    "^(TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar|TestManagedSourceStructuralAtTreeCaptureDuringOriginalConstruction|TestCodec_(Roundtrip|DecodeEmpty|RoundtripDatetime)|TestManagedSourceStructural(SignedControlsPreserveIdentityAndHistoricalReceipt|ControlLinkageRefusesIncompleteOrForeignProof|RejectsSourceUpdateAfterControl|ObservationRechecksNativeCompletionAndACL))$",
+    "-count=1",
+    "-v",
+    "-timeout=5m",
+    "-p=2"
+  ],
+  "cwd": "/mnt/development/projects/pro02-source-structural-native-20261201/any/.runtime-artifacts/sdk-source",
+  "startedAt": "2026-12-01T22:10:17.018588+00:00",
+  "pid": 1383348,
+  "scope": "new signed-pair/pre-binding controls plus only directly changed shared-codec/source-proof consumers",
+  "testSHA256": {
+    "internal/object/managed_source_bootstrap_test.go": "99dfe58dbe6f49420521e9e7b2a8dc2852af0422d9fc261153571b1b983b9e69",
+    "internal/object/managed_source_structural_test.go": "511afcf1bb1cd6d111bf99ffb6881924f656534a65c53854a03082ea2d87a858",
+    "internal/object/wire_test.go": "c5be81a510de5e713f14eb7ef5be8881e049a4ac5bba8e936132af495be3504d"
+  },
+  "codecImplementationSHA256": "546fd2a52277a388fb3fad85c9d1b485840afeeb063b110127fe4abb10227911",
+  "finishedAt": "2026-12-01T22:10:46.919752+00:00",
+  "wallSeconds": 29.901155100000324,
+  "exitCode": 0,
+  "errorType": null,
+  "logPath": "/mnt/development/projects/evidence/pro02-source-structural-native-20261201/source-structural-r2.log",
+  "logSHA256": "42b1113d8bae2df4cb8ca3b064121e8fb9320bfc04d283f8c25a962ba477072c"
+}
