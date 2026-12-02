@@ -31,6 +31,13 @@ NATIVE_PROFILES = {
         "nativeSourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
         "nativeSourceManifestSHA256": "bb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a",
     },
+    "verified-unified-managed-structural-v1": {
+        "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedStructuralRuntimeProfile.swift",
+        "profileType": "PinkhaUnifiedManagedStructuralRuntimeProfile",
+        "compilationCondition": "PINKHA_MANAGED_STRUCTURAL_RUNTIME",
+        "nativeSourceCommit": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7",
+        "nativeSourceManifestSHA256": "f25296bad3cd81466cc809f1267abc40297132549a050f63a215f1fd9e0eb8f8",
+    },
 }
 MODULE = "PinkhaAnyOriginalEditor"
 HOST = MODULE + "Probe"
