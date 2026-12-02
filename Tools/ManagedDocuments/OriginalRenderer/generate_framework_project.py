@@ -280,6 +280,21 @@ def main():
 
     # The inert probe has its own explicit scene manifest. UIKit supplies the
     # real UIWindowScene; the probe never constructs a session or native owner.
+    probe_entitlements_path = "NativeApp/TestHost/NativeTestHost.entitlements"
+    probe_entitlements_bytes = tracked_bytes(repo / probe_entitlements_path)
+    private_identity = "$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)"
+    if plistlib.loads(probe_entitlements_bytes) != {
+        "application-identifier": private_identity,
+        "keychain-access-groups": [private_identity],
+    }:
+        raise SystemExit("original private test-host entitlements changed; review signing")
+    native_info_path = "NativeApp/Info.plist"
+    native_info_bytes = tracked_bytes(repo / native_info_path)
+    native_ats = plistlib.loads(native_info_bytes).get("NSAppTransportSecurity")
+    if native_ats != {"NSExceptionDomains": {
+        "127.0.0.1": {"NSExceptionAllowsInsecureHTTPLoads": True}
+    }}:
+        raise SystemExit("original literal loopback transport policy changed; review host")
     probe_info_path = args.project_name + ".xcodeproj/ProbeHost-Info.plist"
     probe_info = {
         "CFBundleExecutable": "$(EXECUTABLE_NAME)",
@@ -292,6 +307,7 @@ def main():
         "LSRequiresIPhoneOS": True,
         "UILaunchScreen": {},
         "UIApplicationSupportsIndirectInputEvents": True,
+        "NSAppTransportSecurity": copy.deepcopy(native_ats),
         "UIApplicationSceneManifest": {
             "UIApplicationSupportsMultipleScenes": False,
             "UISceneConfigurations": {
@@ -341,8 +357,18 @@ def main():
                                  "SKIP_INSTALL": "NO", "BUILD_LIBRARY_FOR_DISTRIBUTION": "NO",
                                  "DYLIB_INSTALL_NAME_BASE": "@rpath"})
             if kind == "host":
-                settings.update({"GENERATE_INFOPLIST_FILE": "NO",
-                                 "INFOPLIST_FILE": probe_info_path})
+                settings.update({
+                    "GENERATE_INFOPLIST_FILE": "NO", "INFOPLIST_FILE": probe_info_path,
+                    # The original native credential provider requires a sealed
+                    # host with its own private Keychain identity. Only this
+                    # simulator probe requests normal Xcode ad-hoc signing.
+                    "CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]": "YES",
+                    "CODE_SIGNING_REQUIRED[sdk=iphonesimulator*]": "YES",
+                    "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-",
+                    "CODE_SIGN_STYLE": "Automatic",
+                    "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": probe_entitlements_path,
+                    "CODE_SIGN_INJECT_BASE_ENTITLEMENTS": "YES",
+                })
             if kind == "test":
                 settings.update({"TEST_HOST": "$(BUILT_PRODUCTS_DIR)/" + HOST + ".app/" + HOST,
                                  "BUNDLE_LOADER": "$(TEST_HOST)", "ENABLE_TESTING_SEARCH_PATHS": "YES"})
@@ -514,6 +540,17 @@ def main():
             "sceneLifecycle": "UIKit-provided UIWindowScene",
             "sceneConfigurationName": "PRO02 Original Editor Probe",
             "sceneDelegateClass": HOST + ".PreparedEditorProbeSceneDelegate"},
+        "probeSigning": {
+            "requestedSDK": "iphonesimulator", "requestedIdentity": "-",
+            "entitlementsSource": probe_entitlements_path,
+            "entitlementsSHA256": sha(probe_entitlements_bytes),
+            "privateIdentityTemplate": private_identity,
+            "actualSignatureAcceptance": "NOT_VERIFIED_BY_GENERATOR",
+        },
+        "probeLoopbackTransport": {
+            "source": native_info_path, "sourceSHA256": sha(native_info_bytes),
+            "onlyHTTPException": "127.0.0.1", "arbitraryLoadsAllowed": False,
+        },
         "sourceMembership": "original current filesystem-synchronized Sources minus sole application entry",
         "packageProducts": sorted({objects[key]["productName"] for key in products}),
         "originalApplicationEntryIncluded": False,
