@@ -1,4 +1,6 @@
 import Foundation
+import HanlinAgentCore
+import HanlinTorahTools
 import HanlinHostContracts
 import HanlinPlatformContracts
 
@@ -43,8 +45,19 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
     private var calls: [HanlinToolInvocationID: Call] = [:]
     private var providerCalls: [ProviderCall: HanlinToolInvocationID] = [:]
     private var cancelled = Set<HanlinToolInvocationID>()
+    private var catalogWasRequested = false
+    private var torahInstallationAttempted = false
+    private var torahInstallation: PinkhaHanlinTorahInstallation?
+    private var torah: HanlinTorahToolContributor?
+    private var torahDefinitions: [HanlinTorahOperation: TorahDefinition] = [:]
+    private var torahReads: [HanlinToolInvocationID: Task<HanlinHostExecutionResult, Never>] = [:]
+    private var torahReceipts: [HanlinToolInvocationID: HanlinHostExecutionResult] = [:]
 
-    private enum Route: Sendable { case read, createPage, saveMessage }
+    private enum Route: Equatable, Sendable { case read, createPage, saveMessage, torah(HanlinTorahOperation) }
+    private struct TorahDefinition {
+        let tool: HanlinHostTool
+        let validation: HanlinHostSchemaValidation
+    }
     private struct ProviderCall: Hashable {
         let run: UUID
         let step: Int
@@ -66,6 +79,30 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
         self.readDescriptor = try .init(1)
     }
 
+    /// Bind the real shared provider registry to this original source lifetime.
+    /// Installation is one-shot and precedes catalog publication. It grants no
+    /// read permission; the original adapter checks consent when tools are used.
+    public func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        try validateLocal(session)
+        guard !torahInstallationAttempted, !catalogWasRequested, calls.isEmpty else {
+            throw HanlinHostError.staleContext
+        }
+        torahInstallationAttempted = true
+        try installation.validateSource()
+        try validateLocal(session) // The original source callback may synchronously revoke this host.
+        let authority = HanlinTorahHostAuthority(
+            catalogAccess: { [weak self] context in
+                guard let self else { throw HanlinHostError.staleContext }
+                return try await self.torahAccess(context)
+            },
+            invocationAccess: { [weak self] invocation, operation in
+                guard let self else { throw HanlinHostError.staleContext }
+                return try await self.torahAccess(invocation, operation: operation)
+            })
+        let contributor = try HanlinTorahToolContributor(registry: installation.registry, authority: authority)
+        self.torahInstallation = installation
+        self.torah = contributor
+    }
 
     public var missingWriteInstallation: [PinkhaHanlinWriteInstallationRequirement] {
         guard write != nil || saveMessage != nil else { return PinkhaHanlinWriteInstallationRequirement.missing }
@@ -84,6 +121,7 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
         write?.invalidate()
         saveMessage?.invalidate()
         for call in calls.values { call.cancellation.revoke() }
+        for task in torahReads.values { task.cancel() }
     }
 
     public func context(for session: HanlinHostSession) async throws -> HanlinHostContext {
@@ -96,6 +134,7 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
 
     public func catalog(for context: HanlinHostContext) async throws -> HanlinHostCatalog {
         guard context == session.context else { throw HanlinHostError.staleContext }
+        catalogWasRequested = true
         _ = try await self.context(for: session)
         let original = try await read.catalog(for: context)
         try original.validate()
@@ -115,7 +154,23 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
             try validateWriteTool(tool, route: .saveMessage)
             tools.append(tool)
         }
+        if !original.tools.isEmpty, let torah {
+            let contribution = try await torah.tools(for: context, alongside: tools)
+            for tool in contribution {
+                guard let operation = HanlinTorahOperation(rawValue: tool.route.alias),
+                      operation != .insertQuote, tool.writeGuarantee == .readOnly,
+                      let schema = tool.originalInputSchemaJSON else {
+                    throw HanlinHostError.resultMismatch
+                }
+                if torahDefinitions[operation] == nil {
+                    torahDefinitions[operation] = TorahDefinition(tool: tool,
+                        validation: try HanlinHostSchemaValidation(schemaJSON: schema))
+                }
+            }
+            tools.append(contentsOf: contribution)
+        }
         _ = try await self.context(for: session) // All delegated readiness operations are awaits.
+        if !original.tools.isEmpty, torah != nil { _ = try torahAccess(context) }
         let result = HanlinHostCatalog(revision: revision, context: context, tools: tools)
         try result.validate()
         return result
@@ -140,7 +195,11 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
                         && $0.route.descriptorRevision == invocation.request.descriptorRevision
                         && $0.writeGuarantee == invocation.writeGuarantee
                   }) else { throw HanlinHostError.unknownTool }
-            if tool.writeGuarantee == .readOnly {
+            if torah?.recognizes(invocation) == true,
+               let operation = HanlinTorahOperation(rawValue: tool.route.alias), operation != .insertQuote {
+                try validateTorahArguments(invocation, operation: operation)
+                route = .torah(operation)
+            } else if tool.writeGuarantee == .readOnly {
                 guard case .object(let members) = invocation.request.arguments, members.isEmpty else {
                     throw HanlinHostError.invalidArguments
                 }
@@ -183,10 +242,15 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
             case .saveMessage:
                 guard let saveMessage else { throw HanlinHostError.denied }
                 result = try await saveMessage.execute(invocation, cancellation: fence, progress: progress)
+            case .torah:
+                result = try await executeTorah(invocation)
             }
             // Delegates preserve ORIGINAL metadata before this stale/cancelled delivery check.
             _ = try await context(for: invocation.session)
             guard !fence.isRevoked, !cancelled.contains(invocation.request.id) else { throw HanlinHostError.cancelled }
+            if case .torah(let operation) = route {
+                _ = try torahAccess(invocation, operation: operation)
+            }
             return result
         } onCancel: {
             fence.revoke()
@@ -203,6 +267,7 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
         case .read: await read.cancel(id)
         case .createPage: await write?.cancel(id)
         case .saveMessage: await saveMessage?.cancel(id)
+        case .torah: torahReads[id]?.cancel()
         }
     }
 
@@ -214,6 +279,12 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
         case .read: return read.receipt(for: id)?.metadataReceipt()
         case .createPage: return await write?.drainCancelledInvocation(id)?.metadataReceipt()
         case .saveMessage: return await saveMessage?.drainCancelledInvocation(id)?.metadataReceipt()
+        case .torah:
+            if let task = torahReads[id] {
+                let result = await task.value
+                retainTorahMetadata(result, id: id)
+            }
+            return torahReceipts[id]
         }
     }
 
@@ -238,6 +309,7 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
         case .read: return read.receipt(for: id)?.metadataReceipt()
         case .createPage: return write?.metadataReceipt(for: id)
         case .saveMessage: return saveMessage?.metadataReceipt(for: id)
+        case .torah: return torahReceipts[id]
         }
     }
 
@@ -249,6 +321,7 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
             case .read: await read.cancel(id)
             case .createPage: await write?.cancel(id)
             case .saveMessage: await saveMessage?.cancel(id)
+            case .torah: torahReads[id]?.cancel()
             }
         }
         for id in calls.keys { _ = await drainCancelledInvocation(id) }
@@ -290,9 +363,12 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
         case .read: alias = "anytype_read_context_text"
         case .createPage: alias = PinkhaHanlinCreatePagePlan.alias
         case .saveMessage: alias = PinkhaHanlinSaveMessagePlan.alias
+        case .torah(let operation): alias = operation.rawValue
         }
+        let isReadOnly: Bool
+        switch route { case .read, .torah: isReadOnly = true; default: isReadOnly = false }
         guard request.aliasUsed.utf8.elementsEqual(alias.utf8), invocation.expectedRevision == nil,
-              invocation.writeGuarantee == (route == .read ? .readOnly : .independentObjectCreation),
+              invocation.writeGuarantee == (isReadOnly ? .readOnly : .independentObjectCreation),
               request.origin == .assistantModel, request.grantIDs.isEmpty,
               request.appSessionID == nil, request.runtimeSessionID == nil, PinkhaHanlinInvocationEnvelope.acceptsSDKIdentity(request),
               request.deadline.map({ $0.timeIntervalSinceReferenceDate.isFinite }) ?? true,
@@ -300,6 +376,8 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
         switch route {
         case .read:
             guard members.isEmpty else { throw HanlinHostError.invalidArguments }
+        case .torah(let operation):
+            try validateTorahArguments(invocation, operation: operation)
         case .createPage:
             guard members.count == 1, let value = members["title"], case .string(let title) = value,
                   title.utf8.count <= 512 else { throw HanlinHostError.invalidArguments }
@@ -312,7 +390,12 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
             }
         }
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        return PinkhaHanlinCreatePagePlan.digest(try encoder.encode(request))
+        var bytes = try encoder.encode(request)
+        if case .torah = route, let original = invocation.originalArgumentsJSON {
+            bytes.append(0)
+            bytes.append(try HanlinHostSchemaValidation.deterministicJSONData(original))
+        }
+        return PinkhaHanlinCreatePagePlan.digest(bytes)
     }
 
     /// A binding can expose only its assigned original route. A save body must
@@ -321,7 +404,7 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
         let alias: String
         let localToolID: String
         switch route {
-        case .read: throw HanlinHostError.resultMismatch
+        case .read, .torah: throw HanlinHostError.resultMismatch
         case .createPage: alias = PinkhaHanlinCreatePagePlan.alias; localToolID = "create-page"
         case .saveMessage: alias = PinkhaHanlinSaveMessagePlan.alias; localToolID = "save-message"
         }
@@ -345,6 +428,122 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
               let deadline = request.deadline, deadline > .now, deadline.timeIntervalSinceNow <= 30 else {
             throw HanlinHostError.invalidArguments
         }
+    }
+
+
+    private func torahAccess(_ context: HanlinHostContext) throws -> HanlinTorahAccess {
+        try validateLocal(session)
+        guard context == session.context, let installation = torahInstallation else {
+            throw HanlinHostError.staleContext
+        }
+        try read.validateDomainRead(for: session)
+        try validateLocal(session)
+        try installation.validateSource()
+        try validateLocal(session)
+        return HanlinTorahAccess(context: context, providerIDs: installation.providerIDs,
+            operations: [.read, .search, .cite], allowNetwork: installation.allowNetwork)
+    }
+
+    private func torahAccess(_ invocation: HanlinHostInvocation,
+                             operation: HanlinTorahOperation) throws -> HanlinTorahAccess {
+        try validateLocal(invocation.session)
+        try validateEnvelope(invocation)
+        guard operation != .insertQuote, torah?.recognizes(invocation) == true,
+              let call = calls[invocation.request.id], call.route == .torah(operation),
+              call.provider == ProviderCall(run: invocation.runID, step: invocation.step,
+                                             opaqueID: Data(invocation.providerCallID.utf8)),
+              !call.cancellation.isRevoked, !cancelled.contains(invocation.request.id) else {
+            throw HanlinHostError.cancelled
+        }
+        let access = try torahAccess(invocation.session.context)
+        // Original host validators can synchronously retire the presentation.
+        // Recheck the SAME reserved call after callbacks, including at final
+        // publication after its provider task has already drained.
+        try validateLocal(invocation.session)
+        try validateEnvelope(invocation)
+        guard !call.cancellation.isRevoked, !cancelled.contains(invocation.request.id) else {
+            throw HanlinHostError.cancelled
+        }
+        return access
+    }
+
+    /// Reuses the contributor's actual schema and original exact JSON validator.
+    /// The projection guard only bounds memory/work before that validator sees a
+    /// caller-supplied DTO; it does not replace schema or source validation.
+    private func validateTorahArguments(_ invocation: HanlinHostInvocation,
+                                        operation: HanlinTorahOperation) throws {
+        guard operation != .insertQuote, let definition = torahDefinitions[operation],
+              torah?.recognizes(invocation) == true, let original = invocation.originalArgumentsJSON,
+              original.count <= 1_048_576 else { throw HanlinHostError.invalidArguments }
+        try Self.requireBoundedProjection(invocation.request.arguments)
+        try definition.validation.validate(argumentsJSON: original)
+        try HanlinHostSchemaValidation.requirePortableProjection(
+            originalJSON: original, projected: invocation.request.arguments)
+    }
+
+    private static func requireBoundedProjection(_ value: HanlinJSONValue) throws {
+        var pending: [(HanlinJSONValue, Int)] = [(value, 0)]
+        var nodes = 0
+        var bytes = 0
+        while let (value, depth) = pending.popLast() {
+            nodes += 1
+            guard nodes <= 1_024, depth <= 4 else { throw HanlinHostError.invalidArguments }
+            switch value {
+            case .string(let text): bytes += text.utf8.count
+            case .array(let values):
+                guard values.count <= 256 else { throw HanlinHostError.invalidArguments }
+                pending.append(contentsOf: values.map { ($0, depth + 1) })
+            case .object(let members):
+                guard members.count <= 32 else { throw HanlinHostError.invalidArguments }
+                for (key, child) in members {
+                    guard key.utf8.count <= 80 else { throw HanlinHostError.invalidArguments }
+                    bytes += key.utf8.count
+                    pending.append((child, depth + 1))
+                }
+            default: break
+            }
+            guard bytes <= 1_048_576 else { throw HanlinHostError.invalidArguments }
+        }
+    }
+
+    private func executeTorah(_ invocation: HanlinHostInvocation) async throws -> HanlinHostExecutionResult {
+        guard let torah, torahReads[invocation.request.id] == nil else { throw HanlinHostError.staleContext }
+        let id = invocation.request.id
+        let task = Task { await torah.execute(invocation) }
+        torahReads[id] = task
+        // The original dispatcher normally cancels at this same deadline. A
+        // direct call still cancels the actual provider task through this router.
+        let delay = min(invocation.request.deadline?.timeIntervalSinceNow ?? 0,
+                        Double(invocation.request.limits.timeoutMilliseconds) / 1_000)
+        let deadline = Task { [weak self] in
+            do { try await Task.sleep(for: .seconds(max(0, delay))) }
+            catch { return }
+            await self?.cancel(id)
+        }
+        defer { deadline.cancel(); torahReads[id] = nil }
+        let result = await task.value
+        retainTorahMetadata(result, id: id)
+        guard result.result.invocationID == id,
+              result.result.logicalToolID == invocation.request.logicalToolID,
+              result.context == invocation.session.context,
+              result.effectState == .confirmedNoEffect || result.effectState == .notDispatched else {
+            throw HanlinHostError.resultMismatch
+        }
+        return result
+    }
+
+    /// No live-context check here: completed/cancelled reads settle ONLY the
+    /// original reserved identity before any payload publication check. Awaiting
+    /// the same real task is a drain; cancellation alone is never called a drain.
+    private func retainTorahMetadata(_ result: HanlinHostExecutionResult, id: HanlinToolInvocationID) {
+        guard let call = calls[id], case .torah(let operation) = call.route,
+              let definition = torahDefinitions[operation],
+              result.result.invocationID == id,
+              result.result.logicalToolID == definition.tool.route.logicalToolID,
+              result.context == session.context,
+              result.effectState == .confirmedNoEffect || result.effectState == .notDispatched,
+              torahReceipts[id] == nil else { return }
+        torahReceipts[id] = result.metadataReceipt()
     }
 
     private func refusal(_ invocation: HanlinHostInvocation) -> HanlinHostExecutionResult {

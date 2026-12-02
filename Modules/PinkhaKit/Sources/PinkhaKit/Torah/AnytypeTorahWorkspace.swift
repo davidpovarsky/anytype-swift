@@ -4,10 +4,28 @@ import TorahInspectorCore
 /// Reusable source-access facade. Despite its host-facing name, this type has
 /// no dependency on Anytype storage, services, protobufs, or UI.
 public final class AnytypeTorahWorkspace: Sendable {
+    public typealias SourceTransferVerifier = @Sendable (TorahSourceTransfer) async throws -> TorahSourceTransfer
     private let registry: TorahProviderRegistry
+    private let transferVerifier: SourceTransferVerifier?
 
-    public init(registry: TorahProviderRegistry) {
+    public init(registry: TorahProviderRegistry, verifySourceTransfer: SourceTransferVerifier? = nil) {
         self.registry = registry
+        transferVerifier = verifySourceTransfer
+    }
+
+    public var defaultProviderID: String { registry.defaultProviderID }
+    public var referenceProviderIDs: [String] { registry.referenceProviderIDs }
+    public var topicProviderIDs: [String] { registry.topicProviderIDs }
+    public var lexicalProviderIDs: [String] { registry.lexicalProviderIDs }
+
+    /// New shared providers install their live provenance verifier here. Legacy
+    /// workspace compositions keep their original insertion contract unchanged.
+    public func verifySourceTransfer(_ transfer: TorahSourceTransfer) async throws -> TorahSourceTransfer {
+        try Task.checkCancellation()
+        guard let transferVerifier else { return transfer }
+        let verified = try await transferVerifier(transfer)
+        try Task.checkCancellation()
+        return verified
     }
 
     public static func sefaria(

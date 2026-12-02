@@ -132,6 +132,10 @@ public final class AnyHanlinHost: HanlinHostCancellationDrainSource, PinkhaHanli
         saveBinding?.attach(presentation)
     }
 
+    public func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        try router.installReadOnlyTorah(installation)
+    }
+
     public var missingWriteInstallation: [PinkhaHanlinWriteInstallationRequirement] {
         router.missingWriteInstallation
     }

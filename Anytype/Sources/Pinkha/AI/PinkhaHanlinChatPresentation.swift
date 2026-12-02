@@ -83,6 +83,9 @@ private final class HeartHanlinPresentationHost: PinkhaHanlinPresentationHost {
     var session: HanlinHostSession { host.session }
     var integration: any HanlinHostIntegration { host }
     func validateOriginalSource() throws { try host.validateOriginalSource() }
+    func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        try host.installReadOnlyTorah(installation)
+    }
     func install(_ presentation: PinkhaHanlinChatPresentation,
                  controller: PinkhaHanlinChatController) throws {
         try host.install(presentation, controller: controller)

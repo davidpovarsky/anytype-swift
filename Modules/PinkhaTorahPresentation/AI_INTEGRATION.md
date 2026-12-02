@@ -121,3 +121,24 @@ The production package graph pins TorahInspectorKit at
 `TORAH_INSPECTOR_KIT_ROOT` to that exact original checkout; every direct module
 dependency uses the same override. No SDK implementation is vendored. PRO-03 retains pin integration and
 final publication; existing Unified Documents/native editor owners remain intact.
+
+## Shared original Torah tools
+
+The real Heart `TorahEditorNativeHanlinOwner` now joins the original editor and
+Inspector context before awaiting shared corpus preparation. Preparation cannot
+recapture a later source revision or association scope. Retirement synchronously
+revokes the pending canonical presentation while its original drain continues.
+
+After preparation it installs the read-only Torah contributor through the SAME
+canonical presentation host and original router before first mount/catalog.
+Sefaria is network-enabled only for an explicitly selected Sefaria source;
+Otzaria/Zayit remain a local provider subset. The contributor still requires the
+original native consent, source lifetime and call ledger on every invocation.
+The presentation-host forwarding default is denied, not a placeholder grant.
+
+This composition requires the sibling Core `PinkhaHanlinTorahInstallation`/
+`installReadOnlyTorah` feature to be combined by the parent PRO-02 owner before
+native admission. Final main/release integration belongs to PRO-03. The shared
+provider service has its own original-reader package pin; no second Hanlin engine,
+dispatcher or history store is constructed. Quote mutation tools remain absent
+until the original owner supplies an atomic native source-association receipt.

@@ -4,6 +4,8 @@ import HanlinHostContracts
 import Loc
 import Observation
 import PinkhaHanlinUI
+import PinkhaHanlinCore
+import PinkhaSharedTorah
 import SwiftUI
 import TorahInspectorUI
 import UIKit
@@ -24,6 +26,7 @@ final class TorahEditorNativeHanlinOwner {
     @ObservationIgnored private var conversationID = UUID()
     @ObservationIgnored private let makePresentation: MakePresentation
     @ObservationIgnored private var current: (id: UUID, embedding: TorahEditorHanlinEmbedding)?
+    @ObservationIgnored private var preparing: [UUID: PinkhaHanlinChatPresentation] = [:]
     @ObservationIgnored private var awaitingDismissal: [UUID: TorahEditorHanlinEmbedding] = [:]
     @ObservationIgnored private var draining: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var attemptedContexts = Set<UUID>()
@@ -60,8 +63,8 @@ final class TorahEditorNativeHanlinOwner {
         return TorahInspectorAICapability(id: "pinkha-native-editor-" + identity.uuidString,
             onContextRetired: { [weak self] id in self?.retire(id) }
         ) { [weak self] inspector in
-            if let self, let embedding = try? self.embedding(for: inspector, attachment: identity) {
-                embedding.content(for: inspector)
+            if let self {
+                NativeSurface(owner: self, inspector: inspector, attachment: identity)
             } else {
                 ContentUnavailableView(Loc.Pinkha.Torah.Error.staleDocument, systemImage: "doc.badge.ellipsis")
             }
@@ -77,7 +80,7 @@ final class TorahEditorNativeHanlinOwner {
         for embedding in waiting { embedding.containingSurfaceDidDismiss() }
     }
 
-    private func embedding(for inspector: TorahInspectorAIContext, attachment: UUID) throws -> TorahEditorHanlinEmbedding {
+    private func embedding(for inspector: TorahInspectorAIContext, attachment: UUID) async throws -> TorahEditorHanlinEmbedding {
         try inspector.validate()
         try validateAttachment(attachment)
         if let current, current.id == inspector.id { return current.embedding }
@@ -87,6 +90,8 @@ final class TorahEditorNativeHanlinOwner {
         retireCurrent()
         guard let editor, let session, let routeOwner else { throw HanlinHostError.staleContext }
         let presentation = try makePresentation(editor, routeOwner, conversationID)
+        preparing[inspector.id] = presentation
+        var joining: TorahEditorHanlinEmbedding?
         do {
             let context = presentation.session.context
             guard Self.exact(context.namespace.space, session.spaceId),
@@ -110,15 +115,39 @@ final class TorahEditorNativeHanlinOwner {
                     try presentation.validateOriginalSource()
                     return presentation
                 })
+            joining = embedding
+            let joined = try embedding.context(for: inspector)
+            // Capture the ORIGINAL native source before suspending. Loading
+            // corpus services cannot refresh this intention to a later revision.
+            let providerID = inspector.focus.selection.providerID
+            let sources = try TorahSharedSources.service()
+            let status = try await sources.prepare()
+            try Task.checkCancellation()
+            try joined.validate()
+            try inspector.validate()
+            try validateAttachment(attachment)
+            try presentation.validateOriginalSource()
+            guard preparing[inspector.id] === presentation else { throw HanlinHostError.staleContext }
+            let allowed: Set<String>
+            switch providerID {
+            case "sefaria": allowed = status.providerIDs.intersection(["sefaria"])
+            case "otzaria": allowed = status.providerIDs.intersection(["otzaria", "zayit"])
+            default: throw HanlinHostError.denied
+            }
+            guard allowed.contains(providerID) else {
+                throw PinkhaSharedTorahError.localUnavailable(status.localFailure ?? "The selected source is unavailable.")
+            }
+            let installation = try PinkhaHanlinTorahInstallation(registry: sources.registry,
+                providerIDs: allowed, allowNetwork: providerID == "sefaria",
+                validateSource: { try joined.validate() })
+            try presentation.installReadOnlyTorah(installation)
+            preparing[inspector.id] = nil
             current = (inspector.id, embedding)
             return embedding
         } catch {
-            presentation.invalidate()
-            let id = inspector.id
-            draining[id] = Task { [weak self] in
-                await presentation.revokeAndDrain()
-                self?.draining[id] = nil
-            }
+            joining?.invalidate()
+            preparing[inspector.id] = nil
+            revoke(presentation, id: inspector.id)
             throw error
         }
     }
@@ -135,9 +164,15 @@ final class TorahEditorNativeHanlinOwner {
         }
     }
 
-    private func retireCurrent() { if let current { retire(current.id) } }
+    private func retireCurrent() {
+        if let current { retire(current.id) }
+        for id in Array(preparing.keys) { retire(id) }
+    }
 
     private func retire(_ id: UUID) {
+        if let presentation = preparing.removeValue(forKey: id) {
+            revoke(presentation, id: id)
+        }
         guard let current, current.id == id else { return }
         self.current = nil
         let embedding = current.embedding
@@ -151,5 +186,40 @@ final class TorahEditorNativeHanlinOwner {
 
     private static func exact(_ lhs: String, _ rhs: String) -> Bool {
         lhs.utf8.elementsEqual(rhs.utf8)
+    }
+
+    private func revoke(_ presentation: PinkhaHanlinChatPresentation, id: UUID) {
+        presentation.invalidate()
+        guard draining[id] == nil else { return }
+        draining[id] = Task { [weak self] in
+            await presentation.revokeAndDrain()
+            self?.draining[id] = nil
+        }
+    }
+
+    @MainActor
+    private struct NativeSurface: View {
+        let owner: TorahEditorNativeHanlinOwner
+        let inspector: TorahInspectorAIContext
+        let attachment: UUID
+        @State private var embedding: TorahEditorHanlinEmbedding?
+        @State private var failure: String?
+
+        var body: some View {
+            Group {
+                if let embedding { embedding.content(for: inspector) }
+                else if let failure {
+                    ContentUnavailableView(Loc.Pinkha.Torah.title, systemImage: "doc.badge.ellipsis",
+                        description: Text(failure))
+                } else { ProgressView() }
+            }
+            .task(id: inspector.id) {
+                embedding = nil
+                failure = nil
+                do { embedding = try await owner.embedding(for: inspector, attachment: attachment) }
+                catch is CancellationError { }
+                catch { failure = error.localizedDescription }
+            }
+        }
     }
 }

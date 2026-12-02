@@ -83,6 +83,10 @@ final class PinkhaHanlinReadWriteHost: HanlinHostCancellationDrainSource {
         try installation.context.validateOriginalSource()
     }
 
+    func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        try router.installReadOnlyTorah(installation)
+    }
+
     var missingWriteInstallation: [PinkhaHanlinWriteInstallationRequirement] { router.missingWriteInstallation }
 
     func install(_ owner: PinkhaHanlinChatPresentation, controller: PinkhaHanlinChatController) throws {

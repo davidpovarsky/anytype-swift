@@ -171,6 +171,15 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         try host.validateOriginalSource()
     }
 
+    /// Attach to the original host catalog before its first mounted session.
+    /// This does not grant read consent; the original router rechecks it on
+    /// every contributor call and retains its existing call/receipt ledger.
+    public func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        guard controller == nil, agent == nil else { throw HanlinHostError.staleContext }
+        try validateOriginalSource()
+        try host.installReadOnlyTorah(installation)
+    }
+
     public func validateInstallation(for session: HanlinHostSession) throws {
         guard !closed, self.session == session,
               PinkhaHanlinAccountOwner.shared.owns(self),
@@ -855,4 +864,3 @@ public enum PinkhaHanlinModelConfiguration {
 }
 
 #endif
-

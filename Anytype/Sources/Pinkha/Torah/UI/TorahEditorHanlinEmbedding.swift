@@ -39,6 +39,10 @@ final class TorahEditorHanlinEmbedding {
 
     /// Used by the real editor's lazy factory after it captured the original
     /// native host revision. This reuses the current Kit mount identity.
+    func context(for inspector: TorahInspectorAIContext) throws -> TorahEditorAIContext {
+        try editorHost.context(for: inspector)
+    }
+
     @ViewBuilder
     func content(for inspector: TorahInspectorAIContext) -> some View {
         if let context = try? editorHost.context(for: inspector),

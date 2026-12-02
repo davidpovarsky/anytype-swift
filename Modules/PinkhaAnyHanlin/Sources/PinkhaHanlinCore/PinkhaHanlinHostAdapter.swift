@@ -103,6 +103,14 @@ public final class PinkhaHanlinHostAdapter: HanlinHostIntegration {
         return catalog
     }
 
+    /// Same native read authority used by the current-document tool. This is
+    /// internal to the original router, not a new grant or a consent shortcut.
+    func validateDomainRead(for session: HanlinHostSession) throws {
+        try validate(session)
+        guard session.context.objectReference != nil else { throw HanlinHostError.denied }
+        try access.validateRead(session.context)
+    }
+
     public func execute(_ invocation: HanlinHostInvocation,
                  progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
         let started = Date()

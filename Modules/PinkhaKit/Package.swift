@@ -14,6 +14,19 @@ if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_
         revision: "968893c1eb902b7a78e227cb6df9aa26980f96f2")
 }
 
+// Original shared reader is a separate product: existing PinkhaKit consumers
+// do not compile a second Otzaria engine merely by using document metadata.
+let sharedCorpusDependency: Package.Dependency
+if let root = ProcessInfo.processInfo.environment["OTZARIA_SHARED_CORPUS_ROOT"] {
+    guard root.hasPrefix("/"), FileManager.default.fileExists(atPath: root + "/Package.swift") else {
+        fatalError("OTZARIA_SHARED_CORPUS_ROOT must name the verified original Maktabah checkout.")
+    }
+    sharedCorpusDependency = .package(name: "Maktabah", path: root)
+} else {
+    sharedCorpusDependency = .package(url: "https://github.com/davidpovarsky/Maktabah.git",
+        revision: "ea148d6551f5068b51070f07a0281affd05fdb92")
+}
+
 let package = Package(
     name: "PinkhaKit",
     defaultLocalization: "en",
@@ -22,15 +35,27 @@ let package = Package(
         .macOS(.v14)
     ],
     products: [
+        .library(name: "PinkhaSharedTorah", targets: ["PinkhaSharedTorah"]),
         .library(
             name: "PinkhaKit",
             targets: ["PinkhaKit"]
         ),
     ],
     dependencies: [
-        pro02InspectorDependency
+        pro02InspectorDependency,
+        sharedCorpusDependency
     ],
     targets: [
+        .testTarget(name: "PinkhaSharedTorahTests", dependencies: [
+            "PinkhaSharedTorah", "PinkhaKit",
+            .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
+        ], path: "Tests/PinkhaSharedTorahTests", swiftSettings: [.swiftLanguageMode(.v6)]),
+        .target(name: "PinkhaSharedTorah", dependencies: [
+            "PinkhaKit",
+            .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
+            .product(name: "OtzariaSharedCorpus", package: "Maktabah"),
+            .product(name: "OtzariaSharedZayit", package: "Maktabah"),
+        ], path: "Sources/PinkhaSharedTorah", swiftSettings: [.swiftLanguageMode(.v6)]),
         .target(
             name: "PinkhaKit",
             dependencies: [

@@ -32,6 +32,7 @@
 		FA9602022F112500006805CC /* PinkhaEngineHost in Frameworks */ = {isa = PBXBuildFile; productRef = FA9601022F112500006805CC /* PinkhaEngineHost */; };
 		FA9702022F112500006805CC /* PinkhaAnyHost in Frameworks */ = {isa = PBXBuildFile; productRef = FA9701022F112500006805CC /* PinkhaAnyHost */; };
 		FA9102012F112100006805CC /* PinkhaKit in Frameworks */ = {isa = PBXBuildFile; productRef = FA9101012F112100006805CC /* PinkhaKit */; };
+		FC0201022F202612006805CC /* PinkhaSharedTorah in Frameworks */ = {isa = PBXBuildFile; productRef = FC0201012F202612006805CC /* PinkhaSharedTorah */; };
 		FA9102022F112100006805CC /* Loc in Frameworks */ = {isa = PBXBuildFile; productRef = FA9101022F112100006805CC /* Loc */; };
 		FA9102032F112100006805CC /* TorahInspectorUI in Frameworks */ = {isa = PBXBuildFile; productRef = FA9101032F112100006805CC /* TorahInspectorUI */; };
 		FA9102042F112100006805CC /* TorahInspectorCore in Frameworks */ = {isa = PBXBuildFile; productRef = FA9101042F112100006805CC /* TorahInspectorCore */; };
@@ -98,6 +99,7 @@
 		74B35D262D5B39C500AC9879 /* AsyncAlgorithms in Frameworks */ = {isa = PBXBuildFile; productRef = 74B35D252D5B39C500AC9879 /* AsyncAlgorithms */; };
 		74D79ED52D784FBF00658D0A /* AsyncTools in Frameworks */ = {isa = PBXBuildFile; productRef = 74D79ED42D784FBF00658D0A /* AsyncTools */; };
 		FA0000022E797AAD006805CC /* PinkhaKit in Frameworks */ = {isa = PBXBuildFile; productRef = FA0000012E797AAD006805CC /* PinkhaKit */; };
+		FC0200022F202612006805CC /* PinkhaSharedTorah in Frameworks */ = {isa = PBXBuildFile; productRef = FC0200012F202612006805CC /* PinkhaSharedTorah */; };
 		FA1000022F000001006805CC /* TorahInspectorUI in Frameworks */ = {isa = PBXBuildFile; productRef = FA1000012F000001006805CC /* TorahInspectorUI */; };
 		FA1000042F000001006805CC /* TorahInspectorCore in Frameworks */ = {isa = PBXBuildFile; productRef = FA1000032F000001006805CC /* TorahInspectorCore */; };
 		74D9D0F42E5F31F500CA09E7 /* AssetConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D9D0F32E5F31ED00CA09E7 /* AssetConstants.swift */; };
@@ -370,6 +372,7 @@
 				2A41A6782B84E57B00EAE6E6 /* DeepLinks in Frameworks */,
 				74D79ED52D784FBF00658D0A /* AsyncTools in Frameworks */,
 				FA0000022E797AAD006805CC /* PinkhaKit in Frameworks */,
+				FC0200022F202612006805CC /* PinkhaSharedTorah in Frameworks */,
 				FA1000022F000001006805CC /* TorahInspectorUI in Frameworks */,
 				FA1000042F000001006805CC /* TorahInspectorCore in Frameworks */,
 				5333421C262E249100238121 /* FloatingPanel in Frameworks */,
@@ -403,6 +406,7 @@
 				FA9B02042F112500006805CC /* PinkhaAnyEngine in Frameworks */,
 				FA9B02052F112500006805CC /* PinkhaAnyIntegration in Frameworks */,
 				FA9102012F112100006805CC /* PinkhaKit in Frameworks */,
+				FC0201022F202612006805CC /* PinkhaSharedTorah in Frameworks */,
 				FA9102022F112100006805CC /* Loc in Frameworks */,
 				FA9102032F112100006805CC /* TorahInspectorUI in Frameworks */,
 				FA9102042F112100006805CC /* TorahInspectorCore in Frameworks */,
@@ -653,6 +657,7 @@
 				74B35D252D5B39C500AC9879 /* AsyncAlgorithms */,
 				74D79ED42D784FBF00658D0A /* AsyncTools */,
 				FA0000012E797AAD006805CC /* PinkhaKit */,
+				FC0200012F202612006805CC /* PinkhaSharedTorah */,
 				FA1000012F000001006805CC /* TorahInspectorUI */,
 				FA1000032F000001006805CC /* TorahInspectorCore */,
 				74EB806B2D79D3EA003F8D84 /* Assets */,
@@ -692,6 +697,7 @@
 				FA9B01042F112500006805CC /* PinkhaAnyEngine */,
 				FA9B01052F112500006805CC /* PinkhaAnyIntegration */,
 				FA9101012F112100006805CC /* PinkhaKit */,
+				FC0201012F202612006805CC /* PinkhaSharedTorah */,
 				FA9101022F112100006805CC /* Loc */,
 				FA9101032F112100006805CC /* TorahInspectorUI */,
 				FA9101042F112100006805CC /* TorahInspectorCore */,
@@ -3005,6 +3011,7 @@
 		FA9B01032F112500006805CC /* PinkhaAnyRuntime */ = {isa = XCSwiftPackageProductDependency; package = FA9B00032F112500006805CC /* XCLocalSwiftPackageReference "PinkhaAnyRuntime" */; productName = PinkhaAnyRuntime; };
 		FA9B01042F112500006805CC /* PinkhaAnyEngine */ = {isa = XCSwiftPackageProductDependency; package = FA9B00042F112500006805CC /* XCLocalSwiftPackageReference "PinkhaAnyEngine" */; productName = PinkhaAnyEngine; };
 		FA9B01052F112500006805CC /* PinkhaAnyIntegration */ = {isa = XCSwiftPackageProductDependency; package = FA9B00052F112500006805CC /* XCLocalSwiftPackageReference "PinkhaAnyIntegration" */; productName = PinkhaAnyIntegration; };
+		FC0201012F202612006805CC /* PinkhaSharedTorah */ = {isa = XCSwiftPackageProductDependency; productName = PinkhaSharedTorah; };
 		FA9101012F112100006805CC /* PinkhaKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PinkhaKit;
@@ -3227,6 +3234,7 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = AsyncTools;
 		};
+		FC0200012F202612006805CC /* PinkhaSharedTorah */ = {isa = XCSwiftPackageProductDependency; productName = PinkhaSharedTorah; };
 		FA0000012E797AAD006805CC /* PinkhaKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PinkhaKit;

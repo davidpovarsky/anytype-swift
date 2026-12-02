@@ -5,6 +5,20 @@ import Foundation
 let combinedRuntime = ["verified-unified-v1", "verified-unified-managed-v1"].contains(
     ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
 
+// Same package identity and exact revision used by PinkhaTorahPresentation and
+// the canonical HanlinSDK export. The existing source materializer must provide
+// Dependencies/Hanlin at f74bf45fc848674b0c647d832364959ed4bff66f or its reviewed successor.
+let inspectorDependency: Package.Dependency
+if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {
+    guard inspectorRoot.hasPrefix("/"), FileManager.default.fileExists(atPath: inspectorRoot + "/Package.swift") else {
+        fatalError("TORAH_INSPECTOR_KIT_ROOT must name the verified original package checkout.")
+    }
+    inspectorDependency = .package(name: "TorahInspectorKit", path: inspectorRoot)
+} else {
+    inspectorDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        revision: "968893c1eb902b7a78e227cb6df9aa26980f96f2")
+}
+
 let package = Package(
     name: "PinkhaAnyHanlin",
     defaultLocalization: "en",
@@ -17,6 +31,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "HanlinSDK", path: "../../Dependencies/Hanlin"),
+        inspectorDependency,
         .package(path: "../PinkhaAnyHost"),
         .package(path: "../PinkhaAnyEngine"),
         .package(path: "../PinkhaAnyIntegration"),
@@ -28,6 +43,9 @@ let package = Package(
     ],
     targets: [
         .target(name: "PinkhaHanlinCore", dependencies: [
+            .product(name: "HanlinTorahTools", package: "HanlinSDK"),
+            .product(name: "HanlinAgentCore", package: "HanlinSDK"),
+            .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK"),
             .product(name: "Crypto", package: "swift-crypto")
@@ -61,6 +79,8 @@ let package = Package(
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK")
         ]),
         .testTarget(name: "PinkhaAnyHanlinTests", dependencies: [
+            .product(name: "HanlinAgentCore", package: "HanlinSDK"),
+            .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
             .target(name: "PinkhaHanlinUI", condition: .when(platforms: [.iOS])),
             "PinkhaAnyHanlin", "PinkhaHanlinCore", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),

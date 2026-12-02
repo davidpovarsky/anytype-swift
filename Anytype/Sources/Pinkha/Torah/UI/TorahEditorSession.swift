@@ -14,7 +14,7 @@ typealias TorahSourceInsertionAction = PinkhaTorahPresentation.TorahSourceInsert
 extension PinkhaTorahPresentation.TorahEditorSession {
     convenience init(spaceId: String, objectId: String) throws {
         self.init(spaceId: spaceId, objectId: objectId,
-                  workspace: try AnytypeTorahWorkspace.sefaria(),
+                  workspace: try TorahSharedSources.service().workspace,
                   associations: AnytypeTorahAssociationRepository())
     }
 

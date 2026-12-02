@@ -1,0 +1,86 @@
+import Foundation
+import PinkhaKit
+import TorahInspectorCore
+
+enum PinkhaSefariaRegistration {
+    private struct Edition: Codable {
+        let language: String
+        let title: String
+        let family: String?
+    }
+
+    static func make(texts: SefariaTextProvider, relationships: SefariaRelationshipProvider,
+                     baseURL: URL) -> TorahProviderRegistration {
+        .init(descriptor: .init(id: "sefaria", displayName: "Sefaria", connectivity: .online,
+            capabilities: [.text, .links, .commentaries, .topics],
+            attribution: .init(title: "Sefaria", sourceURL: baseURL)),
+            read: { request in
+                var textRequest = request.textRequest
+                if let expected = request.expectedSource {
+                    let edition = try JSONDecoder().decode(Edition.self, from: Data(expected.editionID.utf8))
+                    if let family = edition.family, !family.isEmpty, !family.contains("|") {
+                        textRequest = .init(language: family + "|" + edition.title, fillInMissingSegments: false)
+                    }
+                }
+                let document = try await texts.fetchText(reference: request.reference, request: textRequest)
+                let source = try source(for: document)
+                guard request.expectedSource == nil || request.expectedSource == source else {
+                    throw TorahProviderError.staleSource
+                }
+                return .init(source: source, document: document)
+            }, links: { source in
+                try await relationships.links(for: source.canonicalRef)
+            }, topics: { source in
+                try await relationships.topics(for: source.canonicalRef)
+            })
+    }
+
+    /// Read identity only from the ORIGINAL provider response and decoded
+    /// edition. Missing book metadata refuses identity; no colon/title guessing.
+    static func source(for document: TorahTextDocument) throws -> TorahSourceReference {
+        guard document.providerID.utf8.elementsEqual("sefaria".utf8),
+              let data = document.rawProviderPayload.data(using: .utf8),
+              let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let book = (root["indexTitle"] as? String) ?? (root["book"] as? String),
+              !book.isEmpty, !document.version.versionTitle.isEmpty else {
+            throw TorahProviderError.invalidResponse("The original source did not return a canonical book and edition identity.")
+        }
+        return try source(book: book, language: document.version.language, title: document.version.versionTitle,
+            family: document.version.languageFamilyName,
+            canonicalRef: document.canonicalRef, sectionRef: document.sectionRef)
+    }
+
+    /// These identity fields are defined by the original Texts v3 response:
+    /// https://developers.sefaria.org/reference/get-v3-texts
+    /// A transfer without one unambiguous original edition fails closed.
+    static func source(for transfer: TorahSourceTransfer) throws -> TorahSourceReference {
+        guard transfer.providerID == "sefaria", transfer.rawProviderPayload.utf8.count <= 262_144,
+              let data = transfer.rawProviderPayload.data(using: .utf8),
+              let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let book = (root["indexTitle"] as? String) ?? (root["book"] as? String),
+              let title = transfer.versionTitle, !title.isEmpty,
+              let versions = root["versions"] as? [[String: Any]] else {
+            throw TorahProviderError.staleSource
+        }
+        let matching = versions.filter { ($0["versionTitle"] as? String)?.utf8.elementsEqual(title.utf8) == true }
+        guard matching.count == 1, let version = matching.first,
+              let language = (version["language"] as? String) ?? (version["actualLanguage"] as? String) else {
+            throw TorahProviderError.staleSource
+        }
+        return try source(book: book, language: language, title: title,
+            family: version["languageFamilyName"] as? String,
+            canonicalRef: transfer.canonicalRef, sectionRef: transfer.sectionRef)
+    }
+
+    private static func source(book: String, language: String, title: String, family: String?,
+                               canonicalRef: String, sectionRef: String?) throws -> TorahSourceReference {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let bytes = try encoder.encode(Edition(language: language, title: title, family: family))
+        guard let edition = String(data: bytes, encoding: .utf8) else { throw TorahError.malformedResponse }
+        let source = TorahSourceReference(providerID: "sefaria", stableBookID: book,
+            editionID: edition, canonicalRef: canonicalRef, sectionRef: sectionRef)
+        try source.validate()
+        return source
+    }
+}

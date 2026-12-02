@@ -13,6 +13,7 @@ public protocol PinkhaHanlinPresentationHost: AnyObject, Sendable {
     /// Exact original account/document/selection lifetime only; no mounted UI
     /// validation recursion and no consent/permission grant.
     func validateOriginalSource() throws
+    func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws
     func install(_ presentation: PinkhaHanlinChatPresentation,
                  controller: PinkhaHanlinChatController) throws
     func observeInvalidation(_ callback: @escaping @MainActor () -> Void)
@@ -25,6 +26,9 @@ public protocol PinkhaHanlinPresentationHost: AnyObject, Sendable {
 
 extension PinkhaHanlinPresentationHost {
     public func validateOriginalSource() throws { throw HanlinHostError.denied }
+    public func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        throw HanlinHostError.denied
+    }
 }
 
 @MainActor
