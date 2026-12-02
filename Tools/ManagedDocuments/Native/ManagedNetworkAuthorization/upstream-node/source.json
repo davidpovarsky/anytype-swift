@@ -1,0 +1,26 @@
+{
+  "schema": "pinkha-managed-network-node-patch-v1",
+  "sourceRepository": "https://github.com/anyproto/any-sync-node",
+  "baselineCommit": "1a106249898493171fb704dc28f60a63036fee81",
+  "baselineTree": "968c0bb6eff5f3cd7c21696f0901a90c8ffa8418",
+  "sourceCommit": "c5611f06d1df51473a1bf578c286485a09c0065b",
+  "sourceTree": "1e3c7de43c3882f59a89e4770f988ff1cd4f76f8",
+  "patchSHA256": "f1d02e3a824c0697cd0e768e040a8d2c8762a9958327dec32f92575670279ced",
+  "changedFiles": [
+    {
+      "path": "nodespace/streamopener.go",
+      "sha256": "0e6081ee84849c70b2014c9d5f21c41a32f3c799dfb84af822da62f2c1e0dabd"
+    },
+    {
+      "path": "MANAGED_READ_POLICY.md",
+      "sha256": "9589a365512920e7a085aade25d6575425c894ad7e44ac5b7e26fa552521da4c"
+    }
+  ],
+  "status": "SOURCE_ONLY_NOT_COMPILED",
+  "managedPolicyAdvertised": false,
+  "requiredSharedFenceCommit": "81294db5d6fb61ccf5170a8def3dc8d6e4aad350",
+  "requiredTransport": "Corrected peer-key-authenticated retained encrypted transport; pending source pin. Config.AdvertiseManagedReadPolicy remains false.",
+  "qualifications": [],
+  "productionActivation": false,
+  "servicesStarted": false
+}

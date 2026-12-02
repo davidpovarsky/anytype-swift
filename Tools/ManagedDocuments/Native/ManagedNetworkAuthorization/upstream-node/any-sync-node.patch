@@ -1,0 +1,122 @@
+diff --git a/MANAGED_READ_POLICY.md b/MANAGED_READ_POLICY.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..91b3b5f795db5759bc610a31b838afba13c41f79
+--- /dev/null
++++ b/MANAGED_READ_POLICY.md
+@@ -0,0 +1,35 @@
++# Managed read policy — original node source candidate
++
++This isolated node patch starts from original `anyproto/any-sync-node`
++`1a106249898493171fb704dc28f60a63036fee81` (v0.13.5). It is source only and has not
++been compiled or executed. No node/service/network has been started.
++
++The node must be built with the complete reviewed PRO-02 original `any-sync`
++successor: original secure peer/account proof, an explicit managed read policy
++bound to encrypted payload transport, stored managed root classification,
++native current ACL and responsible-node checks, per-batch/outgoing-request
++guards, and queued-delivery checks. Stock v0.13.6 is not that successor.
++The node's original `Config.Secure` / `GetSecureService()` already carries the
++shared SecureService configuration. `AdvertiseManagedReadPolicy` remains false
++by default. This patch does not automatically enable it or change provisioning,
++network configuration, user accounts or encryption behavior.
++
++The new subscription filter borrows the actual original NodeSpace and its
++validated signed ACL. It leaves the existing pubsub ACL observer intact.
++Subscription tags remain routing state. Revoked existing subscriptions and
++already queued managed messages are denied by the common native final delivery
++guard, not by trusting that a tag was once added. Legacy peers remain unable to
++receive managed data even if they still have a legacy subscription tag.
++
++A configured TREE role alone is insufficient. A managed-capable responsible
++node must prove its original authenticated transport identity and exact policy;
++an arbitrary caller-supplied peer ID or WebTransport URL is not that proof.
++The capability is an authenticated protocol claim, not remote code attestation.
++Only the user's explicitly selected server/network is eligible for this
++server-readable managed path. Existing encrypted paths remain available.
++
++The minimum next gate is a synthetic original secure transport + signed local
++ACL deny/grant/remove test, including a subscription and actual raw response or
++queued body. This is distinct from live coordinator/consensus propagation.
++No public port, arbitrary latest dependency, mocked coordinator or second
++document store is introduced here.
+diff --git a/nodespace/streamopener.go b/nodespace/streamopener.go
+index 8d24ab950dedffadb769c10d6751f3ebbedd2947..4b7ea12793f6c7d18ee79b7f842e01f8ea99b6d1 100644
+--- a/nodespace/streamopener.go
++++ b/nodespace/streamopener.go
+@@ -4,11 +4,14 @@ import (
+ 	"errors"
+ 
+ 	"github.com/anyproto/any-sync/app"
++	"github.com/anyproto/any-sync/commonspace/object/acl/managedread"
+ 	"github.com/anyproto/any-sync/commonspace/spacesyncproto"
+ 	"github.com/anyproto/any-sync/commonspace/sync/objectsync/objectmessages"
+ 	"github.com/anyproto/any-sync/net/peer"
++	"github.com/anyproto/any-sync/net/secureservice"
+ 	"github.com/anyproto/any-sync/net/streampool"
+ 	"github.com/anyproto/any-sync/net/streampool/streamhandler"
++	"github.com/anyproto/any-sync/nodeconf"
+ 	"go.uber.org/zap"
+ 	"golang.org/x/net/context"
+ 	"storj.io/drpc"
+@@ -25,11 +28,13 @@ func NewStreamOpener() streamhandler.StreamHandler {
+ type streamOpener struct {
+ 	streamPool  streampool.StreamPool
+ 	spaceGetter Service
++	nodeConf    nodeconf.Service
+ }
+ 
+ func (s *streamOpener) Init(a *app.App) (err error) {
+ 	s.streamPool = a.MustComponent(streampool.CName).(streampool.StreamPool)
+ 	s.spaceGetter = a.MustComponent(CName).(Service)
++	s.nodeConf = a.MustComponent(nodeconf.CName).(nodeconf.Service)
+ 	return
+ }
+ 
+@@ -66,7 +71,11 @@ func (s *streamOpener) HandleMessage(peerCtx context.Context, peerId string, msg
+ 		}
+ 		log.InfoCtx(peerCtx, "got subscription message", zap.Strings("spaceIds", msg.SpaceIds))
+ 		if msg.Action == spacesyncproto.SpaceSubscriptionAction_Subscribe {
+-			return s.streamPool.AddTagsCtx(peerCtx, msg.SpaceIds...)
++			spaceIDs := s.managedSubscriptionSpaces(peerCtx, msg.SpaceIds)
++			if len(spaceIDs) == 0 {
++				return nil
++			}
++			return s.streamPool.AddTagsCtx(peerCtx, spaceIDs...)
+ 		} else {
+ 			return s.streamPool.RemoveTagsCtx(peerCtx, msg.SpaceIds...)
+ 		}
+@@ -78,6 +87,34 @@ func (s *streamOpener) HandleMessage(peerCtx context.Context, peerId string, msg
+ 	return sp.HandleMessage(peerCtx, syncMsg)
+ }
+ 
++// A subscription tag never grants access to managed bytes. Authenticate a new
++// managed-capable subscription against the original current native Space ACL;
++// the shared native tree guard separately rechecks every response and dequeue.
++// Legacy streams keep their existing routing semantics but lack the managed
++// policy required by that final delivery guard.
++func (s *streamOpener) managedSubscriptionSpaces(ctx context.Context, spaceIDs []string) []string {
++	policy, capable := secureservice.CtxManagedReadPolicy(ctx)
++	if !capable || policy != secureservice.ManagedReadPolicyV1 {
++		return spaceIDs
++	}
++	allowed := make([]string, 0, len(spaceIDs))
++	for _, spaceID := range spaceIDs {
++		if err := checkResponsible(ctx, s.nodeConf, spaceID); err != nil {
++			continue
++		}
++		sp, err := s.spaceGetter.GetSpace(ctx, spaceID)
++		if err != nil || sp.Id() != spaceID {
++			continue
++		}
++		if err := managedread.CheckCurrent(ctx, spaceID, sp.Acl(), s.nodeConf); err != nil {
++			log.DebugCtx(ctx, "managed subscription read admission refused", zap.Error(err))
++			continue
++		}
++		allowed = append(allowed, spaceID)
++	}
++	return allowed
++}
++
+ func (s *streamOpener) NewReadMessage() drpc.Message {
+ 	return &objectmessages.HeadUpdate{}
+ }
