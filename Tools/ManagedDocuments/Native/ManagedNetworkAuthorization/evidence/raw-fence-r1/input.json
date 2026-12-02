@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "-race",
+    "-mod=readonly",
+    "-p=2",
+    "-count=1",
+    "-timeout=5m",
+    "-run",
+    "^TestManagedTreeNativeTransportACLDeliveryFences$",
+    "-v",
+    "./commonspace/sync/objectsync"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-network-authorization-20261202/sync",
+  "environmentOverrides": {
+    "GOCACHE": "/home/ubuntu/.cache/go-build",
+    "GOMAXPROCS": "2",
+    "GOMODCACHE": "/home/ubuntu/go/pkg/mod",
+    "GOPATH": "/home/ubuntu/go",
+    "GOTOOLCHAIN": "local"
+  },
+  "excluded": [
+    "transport19 replay",
+    "live coordinator consensus",
+    "SDK source bootstrap",
+    "node responsibility/configuration admission",
+    "Apple",
+    "production activation"
+  ],
+  "managedProductionPolicyEnabled": false,
+  "runnerSHA256": "73f12776b44e7f4bbbf30536d51caa1a9fd276c4ae7924aa13e5cd468080832b",
+  "schema": "pro02-managed-native-raw-fence-input-v1",
+  "scope": "original native raw delivery / local signed ACL / original stream queue",
+  "selectedTests": [
+    "^TestManagedTreeNativeTransportACLDeliveryFences$"
+  ],
+  "sourceCommit": "3a5f43baab4f7dd63b9898e29196b32cf298ce66",
+  "sourceManifestSHA256": "25883a39fd8c7001e2004b5ac5eb44f91c3e612db14b0cf698b1573f118304fe",
+  "sourceTree": "d327b0916de496c89609b8a972e8012186a3589b",
+  "startedAt": "2026-12-02T03:34:19.735551+00:00"
+}
