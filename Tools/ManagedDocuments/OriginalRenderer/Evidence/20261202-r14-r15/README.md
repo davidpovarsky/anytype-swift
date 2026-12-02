@@ -1,0 +1,11 @@
+# R14 and R15 build-only custody
+
+R14 stopped before launching xcodebuild because the previously accepted A2UI generated outputs were absent. The original pinned generator, plugin, and all eleven JSON inputs were verified, and the two outputs were reproduced in owned scratch. Their bodies exactly matched the earlier accepted hashes before restoration. No stub, source edit, plugin disable, or native rebuild was used.
+
+R15 then ran the original generic simulator build-for-testing with one job on exact c629 and retained d527. It did not run a simulator or a test. Missing incremental state led to actual dependency rebuilding: 3,433 SwiftCompile activity lines across 73 dependency targets were observed. ProtobufMessages was still compiling when the original2GiB owned-growth guard stopped only its compiler group. No main PinkhaAnyOriginalEditor SwiftCompile activity was reached and no compiler error was reported. This is not a source-compile PASS or a failed test assertion.
+
+The original source, native library and resolved lock remain exact. The final owned growth after asynchronous drainage was2,184,429,568bytes, exceeding the2,147,483,648byte cap by36,945,920bytes. The later precise owned-root process scan found no survivors and sent no signals. Disk space was23,999,963,136bytes free at handback; no foreign process or data was changed.
+
+The outer launch observer omitted processes when combining comm and args columns. Its empty result is not used as evidence of absence. The independent runner health snapshot correctly retained contemporaneous processes; later separate comm/per-PID inspection identified the remaining peer as test-without-building. Future admission must use checked, unambiguous process parsing and current queue allocation.
+
+All raw failures, runners, source-transfer manifest, logs and exact restoration records are retained in the two closed ZIPs. The prior eleven projection passes and the original native RTL journey remain reused only for their original inputs. The eight new DATA methods and structural native method remain pending. A separately coordinated remaining-dependency/main-framework/test-target build allocation is needed; there is no automatic compiler or simulator follow-on.

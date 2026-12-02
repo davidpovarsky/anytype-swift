@@ -1,0 +1,210 @@
+{
+  "schema": "pro02-original-r14-r15-build-only-evidence/1",
+  "sourceCommit": "c629be50c471258497f9f166a47d159beaf99486",
+  "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeLibrarySHA256": "e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756",
+  "qualifiedSourceCompile": false,
+  "newTestMethodsExecuted": 0,
+  "newSimulatorInvocations": 0,
+  "newNativeBuildInvocations": 0,
+  "r14": {
+    "status": "PREFLIGHT_FAILED_MISSING_PRIOR_GENERATED_OUTPUT",
+    "resultSHA256": "1f3122be1303d92244bb26a9b44b0676286551c12a81007ac1c4f2f1e26c0270",
+    "compilerInvocations": 0,
+    "sourceHEADUnchanged": true,
+    "archive": {
+      "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/original-r14-r15-evidence-r1/r14-preflight-and-exact-restore.zip",
+      "bytes": 36891,
+      "sha256": "553ea2308b2bad51e06bc15742bf4fea5c5656c24797a4316bb5d7ae8c05648d",
+      "files": [
+        {
+          "relative": "known-a2ui-readback.json",
+          "bytes": 5730,
+          "sha256": "e60a249a84c0606d4c5a09b060be535f966cbd628743118988e2907e44cd6836"
+        },
+        {
+          "relative": "original-framework-r14/result.json",
+          "bytes": 4409,
+          "sha256": "1f3122be1303d92244bb26a9b44b0676286551c12a81007ac1c4f2f1e26c0270"
+        },
+        {
+          "relative": "original-framework-r14-a2ui-restore/A2UIJSON.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "relative": "original-framework-r14-a2ui-restore/BasicCatalog.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "relative": "original-framework-r14-a2ui-restore/GeneratedA2UIJSONSchemas.swift",
+          "bytes": 83366,
+          "sha256": "bbfa5901da00ec608aebeae9f8501a7b08025b51beb7a1f7bd9ccc0bfe3ca3ec"
+        },
+        {
+          "relative": "original-framework-r14-a2ui-restore/GeneratedBasicCatalogComponents.swift",
+          "bytes": 103345,
+          "sha256": "44d299b60ebbef0a5e5c11b91bcfbfd9135054f343f2aa0c1cf19deb72e3f0ec"
+        },
+        {
+          "relative": "original-framework-r14-a2ui-restore/receipt.json",
+          "bytes": 5126,
+          "sha256": "300a674c0f61755c268f27917fcfb9e946d2671fe9451b37eb8e59422ffb45ab"
+        },
+        {
+          "relative": "original-framework-r14-input/launch.json",
+          "bytes": 1460,
+          "sha256": "5236a692e70e10121b1eba8b19b40cefd1a315a5a9d8a4779adcb7e8b8d596aa"
+        },
+        {
+          "relative": "original-framework-r14-input/launch.log",
+          "bytes": 1539,
+          "sha256": "cbf0ff17129e012380935b04924f729239e321b5467bff3d35954cc066bee109"
+        },
+        {
+          "relative": "original-framework-r14-input/run-original-framework-r14.py",
+          "bytes": 25917,
+          "sha256": "9869ca2a80c8a12246c56a65fd189c91a8ba9b3b91f8891176a7db2cb4906c7a"
+        },
+        {
+          "relative": "restoration-readback.json",
+          "bytes": 5349,
+          "sha256": "a6038c0d0c99f9eaae50e892868a3f3bcdb23f79f97655d9de2bae2c0b18ee2b"
+        },
+        {
+          "relative": "restored-artifact-custody.json",
+          "bytes": 1052,
+          "sha256": "78ad7720f9a6feefd11f3971d8f8cdb656508b6c48a8715cda1592bf3a4ba340"
+        }
+      ]
+    }
+  },
+  "originalA2UIRestore": {
+    "status": "PASS_EXACT_PRIOR_GENERATED_BODIES",
+    "receiptSHA256": "300a674c0f61755c268f27917fcfb9e946d2671fe9451b37eb8e59422ffb45ab",
+    "sourceCommit": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+    "binarySHA256": "4345dd46db23f9b60f26965aaea53bd284b0eaf5b28184bb2649f1f31dd8ea38",
+    "outputSHA256": [
+      "bbfa5901da00ec608aebeae9f8501a7b08025b51beb7a1f7bd9ccc0bfe3ca3ec",
+      "44d299b60ebbef0a5e5c11b91bcfbfd9135054f343f2aa0c1cf19deb72e3f0ec"
+    ],
+    "noCompilerOrStubOrPluginDisable": true
+  },
+  "r15": {
+    "status": "STOPPED_BY_OWN_RESOURCE_GUARD",
+    "rawStatus": "FAILED",
+    "exitCode": 143,
+    "seconds": 581.947063708,
+    "resultSHA256": "7d12e9e30c9e71c77227aa5dce100f68e43c5335deba6dad2f441a1962a8b381",
+    "logSHA256": "8003c3ab6e0b08fbc298ab0a7d8cb9e421e9dbfb1070e3c69c8d1618ae9c6c73",
+    "reason": "owned-cache-and-evidence-growth-exceeded-approved-2GiB-phase",
+    "budgetBytes": 2147483648,
+    "ownedBytesBefore": 5565911040,
+    "ownedBytesAtWrapperExit": 7735271424,
+    "ownBytesAfterDrain": 7750340608,
+    "ownGrowthAfterDrain": 2184429568,
+    "afterDrainOverBudgetBytes": 36945920,
+    "executedSwiftCompileActivitiesByTarget": {
+      "TorahInspectorCore / TorahInspectorKit": 17,
+      "TorahLibraryKit / HanlinSDK": 24,
+      "Yams / Yams": 32,
+      "ZIPFoundation / ZIPFoundation": 33,
+      "XMLCoder / XMLCoder": 60,
+      "WrappingHStack / WrappingHStack": 3,
+      "SwiftyJSON / SwiftyJSON": 3,
+      "SwiftTreeSitter / SwiftTreeSitter": 31,
+      "SystemPackage / swift-system": 49,
+      "SwiftSoup / SwiftSoup": 71,
+      "SwiftProtobuf / SwiftProtobuf": 106,
+      "SwiftImageReadWrite / SwiftImageReadWrite": 29,
+      "SwiftEntryKit / SwiftEntryKit": 79,
+      "ShimmerSwift / ShimmerSwift": 9,
+      "Shimmer / SwiftUI-Shimmer": 3,
+      "SentryCppHelper / Sentry": 3,
+      "SwiftSyntax600 / swift-syntax": 3,
+      "SwiftSyntax510 / swift-syntax": 3,
+      "SwiftSyntax509 / swift-syntax": 3,
+      "SwiftDrawDOM / SwiftDraw": 58,
+      "RichTextKit / RichTextKit": 160,
+      "OpenTelemetryApi / opentelemetry-swift-core": 184,
+      "SecureService / SecureService": 7,
+      "TorahInspectorUI / TorahInspectorKit": 27,
+      "QRCodeGenerator / swift-qrcode-generator": 17,
+      "PinkhaSharing / PinkhaSharing": 9,
+      "PinkhaManagedIdentity / PinkhaManagedIdentity": 5,
+      "NetworkImage / NetworkImage": 21,
+      "JSON / HanlinSDK": 65,
+      "InternalCollectionsUtilities / swift-collections": 28,
+      "MathJaxSwift / MathJaxSwift": 62,
+      "Pulse / Pulse": 39,
+      "_RopeModule / swift-collections": 87,
+      "SwiftSyntax / swift-syntax": 82,
+      "Logging / swift-log": 9,
+      "LRUCache / LRUCache": 3,
+      "LLM / LLM": 3,
+      "SwiftDraw / SwiftDraw": 82,
+      "Markdown / swift-markdown": 81,
+      "Kingfisher / Kingfisher": 78,
+      "Loc / Loc": 11,
+      "Highlightr / Highlightr": 13,
+      "HighlightSwift / HighlightSwift": 30,
+      "HanlinPresentationKit / HanlinSDK": 17,
+      "HanlinMiniAppsBridge / HanlinSDK": 7,
+      "EventSourceParser / SwiftAISDK": 7,
+      "AISDKProvider / SwiftAISDK": 145,
+      "IOSSystemLite / HanlinSDK": 5,
+      "HanlinLocalization / HanlinSDK": 17,
+      "HanlinExtensionContracts / HanlinSDK": 3,
+      "HanlinChatPresentation / HanlinSDK": 7,
+      "HTMLEntities / HTMLEntities": 9,
+      "FloatingPanel / FloatingPanel": 26,
+      "Factory / Factory": 24,
+      "EventSource / EventSource": 9,
+      "DeviceKit / DeviceKit": 5,
+      "Crypto / swift-crypto": 91,
+      "ConfettiSwiftUI / ConfettiSwiftUI": 11,
+      "Cache / Cache": 47,
+      "BitByteData / BitByteData": 23,
+      "BigInt / BigInt": 33,
+      "AppTarget / AppTarget": 3,
+      "AnalyticsConnector / analytics-connector-ios": 7,
+      "HanlinExpoNativeAPI / HanlinSDK": 7,
+      "FirebaseCoreInternal / Firebase": 24,
+      "A2UISchemaGenerator-product / A2UISwiftCore": 3,
+      "HanlinPlatformContracts / HanlinSDK": 42,
+      "HanlinCameraCaptureUI / HanlinSDK": 11,
+      "HanlinExpoWidgetSubset / HanlinSDK": 125,
+      "QRCode / QRCode": 228,
+      "PulseUI / Pulse": 141,
+      "PinkhaKit / PinkhaKit": 1,
+      "ProtobufMessages / ProtobufMessages": 633
+    },
+    "activityCount": 3433,
+    "targetCount": 73,
+    "mainFrameworkCompilationObserved": false,
+    "assertionOrCompilerDiagnosticFailureObserved": false,
+    "sourceAfter": "c629be50c471258497f9f166a47d159beaf99486",
+    "originalLockSHA256": "12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1",
+    "nativeLibrarySHA256After": "e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756",
+    "admissionObserverLimitation": "Outer combined comm/args snapshot omitted processes. Its empty list is not absence proof. Independent runner comm-only snapshot recorded the contemporaneous peer processes and is preserved. Future admission must validate ps success and use separate comm and per-PID arguments or validated wide command parsing.",
+    "archive": {
+      "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/original-framework-r15-custody/r15-build-only-evidence.zip",
+      "bytes": 392166,
+      "sha256": "9ee05f33c5b94648a8abbda59ffd7449363cd0c694c0e9147a670ef282d3cb5a",
+      "entryCount": 14
+    }
+  },
+  "drain": {
+    "receiptSHA256": "6adba8cfa91fb29cc297855d8a6ae262f737bbb9b0ed0f15b5a652f02f6f9720",
+    "ownedDescendantsRemain": false,
+    "signalsSent": 0,
+    "diskFreeBytes": 23999963136,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 78%\n"
+  },
+  "acceptanceReuse": "Prior11 projection methods and the genuine UIKit/native RTL method remain their original source-bound passes; none was rerun here. DATA8 and native structural1 remain unexecuted.",
+  "nextBuildScope": "The former2GiB fixture-only estimate is disproved by actual dependency rebuilding. Preserve warm intermediates and request a separately coordinated bounded remaining-dependency/main-framework/test-target build allocation. No automatic retry.",
+  "archiveUpload": "NOT_ATTEMPTED_SHARED_QUOTA_HOLD",
+  "localRetirement": false,
+  "createdUTC": "2026-12-02T05:09:48.170434+00:00"
+}
