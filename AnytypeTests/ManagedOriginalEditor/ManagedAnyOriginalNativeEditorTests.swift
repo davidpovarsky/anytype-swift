@@ -40,23 +40,28 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
         var reference: UnifiedDocumentReference?
         var mount: AnyManagedOriginalEditorMount?
         var window: UIWindow?
-        var stage = "native-account-space"
+        var stage = "native-start"
         var acknowledgements: [UnifiedAcknowledgement] = []
         var hostErrors: [String] = []
         var unsupportedRoutes: [String] = []
         do {
             try await application.start(network: .custom(nodeconfYAML: Self.offlineNodeConfiguration))
+            stage = "native-account-create"
             let account = try await application.createAccount()
             accountID = account.id
             // Disposable QA identity only. No product recovery/consent guard changes.
+            stage = "native-recovery-acknowledge"
             try await application.acknowledgeRecoveryBackup(accountID: account.id)
+            stage = "native-space-create"
             let actualSpaceID = try await application.createSpace(name: "Original renderer QA only")
             spaceID = actualSpaceID
+            stage = "native-space-connect"
             let owner = try await application.connectSpace(id: actualSpaceID)
             // Expected fixture network only; public attach independently verifies
             // the actual original owner/run network before returning a service.
             let networkID = Self.offlineNetworkID
             let recovery = AnyNativeLibraryRecovery(workspace: owner.workspace)
+            stage = "native-managed-owner-attach"
             let workspace = try await AnyNativeManagedWorkspace.attach(
                 owner: owner, recovery: recovery, lifetime: lifetime,
                 expectedNetworkID: networkID, displayName: "Original renderer QA",
