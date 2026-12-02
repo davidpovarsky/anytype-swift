@@ -44,6 +44,7 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
         var acknowledgements: [UnifiedAcknowledgement] = []
         var hostErrors: [String] = []
         var unsupportedRoutes: [String] = []
+        var rtlObservations: [[String: Any]] = []
         do {
             try await application.start(network: .custom(nodeconfYAML: Self.offlineNodeConfiguration))
             stage = "native-account-create"
@@ -105,7 +106,11 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
             XCTAssertTrue(original.editableNativeBlockIDs.contains(paragraph.id))
             let actualWindow = UIWindow(windowScene: hostScene)
             actualWindow.frame = hostScene.coordinateSpace.bounds
-            actualWindow.rootViewController = UINavigationController(rootViewController: original.viewController)
+            let navigation = UINavigationController(rootViewController: original.viewController)
+            // The host supplies its application interface direction. Leave the
+            // original populated text view and native stored style untouched.
+            navigation.view.semanticContentAttribute = .forceRightToLeft
+            actualWindow.rootViewController = navigation
             actualWindow.makeKeyAndVisible()
             window = actualWindow
             original.viewController.loadViewIfNeeded()
@@ -126,8 +131,8 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
             XCTAssertTrue(input.isFirstResponder)
             input.selectedRange = NSRange(location: 0, length: 4)
             XCTAssertEqual(input.selectedRange, NSRange(location: 0, length: 4))
-            XCTAssertEqual(input.baseWritingDirection(for: input.beginningOfDocument, in: .forward), .rightToLeft,
-                           "Natural Hebrew direction must come from the original input renderer.")
+            rtlObservations.append(try observeOriginalRTLLayout(
+                input: input, text: initialText, phase: "mounted-before-input"))
 
             stage = "actual-uikit-input-and-signed-save"
             let suffix = " — נשמר דרך המקור"
@@ -175,12 +180,18 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
                 onSaved: { acknowledgements.append($0) })
             mount = reopened
             XCTAssertFalse(reopened.viewController === original.viewController)
-            actualWindow.rootViewController = UINavigationController(rootViewController: reopened.viewController)
+            let reopenedNavigation = UINavigationController(rootViewController: reopened.viewController)
+            reopenedNavigation.view.semanticContentAttribute = .forceRightToLeft
+            actualWindow.rootViewController = reopenedNavigation
             actualWindow.layoutIfNeeded()
             try await waitUntil("Reopened original row did not display the native saved bytes.") {
                 guard let row = Self.row(in: reopened.viewController.view, blockID: paragraph.id) else { return false }
                 return Data(row.textView.textView.text.utf8) == Data(editedText.utf8)
             }
+            let reopenedRow = try XCTUnwrap(Self.row(in: reopened.viewController.view, blockID: paragraph.id))
+            rtlObservations.append(try observeOriginalRTLLayout(
+                input: reopenedRow.textView.textView, text: editedText, phase: "reopened-after-native-save"))
+            try retainScreenshot(window: actualWindow, name: "original-uikit-native-reopened", directory: directory)
             XCTAssertEqual(reopened.reference, document)
             XCTAssertEqual(acknowledgements.count, 1, "Mount/reopen must not echo a new native write.")
             lifetime.revoke()
@@ -195,14 +206,16 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
             stage = "completed-awaiting-XCTest-result"
             try retainReceipt(directory: directory, stage: stage, credentialService: credentialService,
                 accountID: accountID, spaceID: spaceID, reference: reference,
-                acknowledgements: acknowledgements, hostErrors: hostErrors, error: nil)
+                acknowledgements: acknowledgements, hostErrors: hostErrors,
+                rtlObservations: rtlObservations, error: nil)
             // Keep this isolated synthetic DB/journal for evidence custody and
             // later scoped cleanup. Never export credentials or mnemonic data.
         } catch {
             if let window { try? retainScreenshot(window: window, name: "original-uikit-native-failure", directory: directory) }
             try? retainReceipt(directory: directory, stage: stage, credentialService: credentialService,
                 accountID: accountID, spaceID: spaceID, reference: reference,
-                acknowledgements: acknowledgements, hostErrors: hostErrors, error: error)
+                acknowledgements: acknowledgements, hostErrors: hostErrors,
+                rtlObservations: rtlObservations, error: error)
             lifetime.revoke()
             await lifetime.drain()
             window?.isHidden = true
@@ -213,6 +226,49 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
             _ = mount // Retain the original child until forced owner drain finishes.
             throw error
         }
+    }
+
+    private func observeOriginalRTLLayout(
+        input: UITextView, text: String, phase: String
+    ) throws -> [String: Any] {
+        input.layoutIfNeeded()
+        XCTAssertEqual(input.effectiveUserInterfaceLayoutDirection, .rightToLeft,
+                       "The real text row must inherit the host's RTL interface context.")
+        XCTAssertEqual(input.textAlignment, .right,
+                       "The original renderer must apply its RTL host alignment policy.")
+        let firstCluster = try XCTUnwrap(text.first)
+        let firstClusterUTF16 = String(firstCluster).utf16.count
+        let afterFirstCluster = try XCTUnwrap(input.position(
+            from: input.beginningOfDocument, offset: firstClusterUTF16))
+        let leadingCaret = input.caretRect(for: input.beginningOfDocument)
+        let followingCaret = input.caretRect(for: afterFirstCluster)
+        XCTAssertTrue([leadingCaret.midX, followingCaret.midX, leadingCaret.height,
+                       followingCaret.height, input.bounds.midX, input.bounds.width].allSatisfy { $0.isFinite })
+        XCTAssertGreaterThan(leadingCaret.height, 0)
+        XCTAssertGreaterThan(followingCaret.height, 0)
+        XCTAssertGreaterThan(leadingCaret.midX, followingCaret.midX,
+                             "The actual Hebrew-prefix caret must advance to the left.")
+        XCTAssertGreaterThan(leadingCaret.midX, input.bounds.midX,
+                             "The original paragraph must begin on the RTL side of its real input bounds.")
+        // A populated paragraph uses UIKit's natural bidi resolution. The
+        // original adapter writes explicit base direction only for empty rows.
+        func coordinate(_ value: CGFloat) -> Any {
+            if value.isFinite { return Double(value) }
+            return String(describing: value) // Keep failure evidence JSON writable.
+        }
+        return ["phase": phase,
+                "interfaceDirection": input.effectiveUserInterfaceLayoutDirection.rawValue,
+                "textAlignment": input.textAlignment.rawValue,
+                "reportedBaseWritingDirection": input.baseWritingDirection(
+                    for: input.beginningOfDocument, in: .forward).rawValue,
+                "firstClusterUTF16": firstClusterUTF16,
+                "storageUTF16Length": input.text.utf16.count,
+                "inputBoundsWidth": coordinate(input.bounds.width),
+                "inputBoundsMidX": coordinate(input.bounds.midX),
+                "leadingCaretMidX": coordinate(leadingCaret.midX),
+                "followingCaretMidX": coordinate(followingCaret.midX),
+                "leadingCaretHeight": coordinate(leadingCaret.height),
+                "followingCaretHeight": coordinate(followingCaret.height)]
     }
 
     private enum JourneyFailure: Error { case deadline, hostError, wrongNativeProfile }
@@ -257,13 +313,15 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
 
     private func retainReceipt(directory: URL, stage: String, credentialService: String,
         accountID: String?, spaceID: String?, reference: UnifiedDocumentReference?,
-        acknowledgements: [UnifiedAcknowledgement], hostErrors: [String], error: (any Error)?) throws {
+        acknowledgements: [UnifiedAcknowledgement], hostErrors: [String],
+        rtlObservations: [[String: Any]], error: (any Error)?) throws {
         var values: [String: Any] = ["schema": "pinkha-original-uikit-native-paragraph/1",
             "stage": stage, "fixtureDirectory": directory.path,
             "credentialServiceIdentifier": credentialService,
             "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
             "singleOriginalOwner": true, "structuralKeyboardAccepted": false,
             "threeInstalledHostsAccepted": false, "hostErrorTypes": hostErrors,
+            "rtlObservations": rtlObservations,
             "acknowledgementOperationIDs": acknowledgements.map { $0.operationID.uuidString.lowercased() },
             "nativeVersionIDs": acknowledgements.compactMap(\.nativeVersionID)]
         if let accountID { values["accountID"] = accountID }
