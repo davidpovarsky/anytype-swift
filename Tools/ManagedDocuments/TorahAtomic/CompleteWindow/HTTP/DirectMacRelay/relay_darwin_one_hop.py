@@ -48,11 +48,11 @@ HELPER_LOADER = ("import hashlib,os,stat,sys;"
                  "assert len(b)==int(sys.argv[2]) and hashlib.sha256(b).hexdigest()==sys.argv[3];"
                  "sys.argv=[p]+sys.argv[4:];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})")
 
-# Exact required fields from the immutable 3447 native writer; no native input is invented.
+# Exact required fields from the immutable 6a18 native writer; no native input is invented.
 NATIVE_LAUNCH_EXPECTED = {'contract': 'pro02-original-complete-paired-native-runtime-input-v1',
  'sourceCommit': '884f17a5450f3d2a384a9572fafb6a0f2a36ad61',
  'sourceTree': 'cb655344b0a203014767439f1902adb6562920cf',
- 'runnerSHA256': 'f33ccec6d3358f30d7fafd189e5d8200f0c1130e54098436bfde42a9e590955d',
+ 'runnerSHA256': '4c400bd9467f40bdd19960a365f885f494815e4ad50af335163478a90e16eed2',
  'nativeSelector': 'TestStructuralCompleteStatusRealSwiftHTTPBridge',
  'compiledPins': {'binary': '3b2e2f70dff36260144715c64d50dab1bdfd4f16df105a7a821d87903e2acddc',
                   'binaryBytes': 104662032,
@@ -67,7 +67,7 @@ NATIVE_LAUNCH_EXPECTED = {'contract': 'pro02-original-complete-paired-native-run
              '-test.timeout=15m'],
  'cwd': '/mnt/development/projects/pro02-complete-http-prefix-native-20261202/any',
  'privateRoles': {'evidenceRoot': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/native',
-                  'handshake': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/handshake.json',
+                  'handshake': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/native-handshake.json',
                   'swiftResult': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/swift-result.json'},
  'deadlineLimits': {'absoluteMaximumSeconds': 1200,
                     'finalReserveSeconds': 125,

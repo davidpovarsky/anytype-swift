@@ -2,6 +2,16 @@
 
 This is a bounded transport continuation of the frozen `52484d98244d328e319ffdda6ebaa287f7cf8b4b` packet. It replaces its unavailable Windows transport with one local forward on the already authenticated Mac → Google SSH route. It does not change the native protocol, private helper, R7 Darwin verifier, Swift test, native owner, compiler, artifact or product source.
 
+## Frozen private-role path successor: DR-PRIVATE-ROLE-002
+
+This path/pin-only child preserves `ca95168f9c6755d1df39fb73a75c47689261d097` and its four passing launch-binding DATA methods. The independent ca951 review closed `DR-START-001` but retained a separate mismatch: original native3447 named `bridge/handshake.json`, while frozen private I/O required `native-handshake.json` on both hosts. No runtime was admitted.
+
+Native controller child `6a18db59bdafb6a786519feedc3ef6af5cfa1262` changes only that external basename in `PRIVATE_ROLES`; its original environment already uses that same role. All 35 native function bodies, exact native884 product/tree/compiled binary, selector, start/input grammar, source checks, private role direction, 360-second bound and original drain remain unchanged. Its new writer is 43,899 bytes / `4c400bd9467f40bdd19960a365f885f494815e4ad50af335163478a90e16eed2`.
+
+This relay changes only the fixed expected writer hash, fixed handshake path and corresponding source comment in executable source. All 43 definitions are byte-identical to ca951, including the pure native-start verifier, admission call, deadline conversion, forward, private-byte flow and cleanup. Frozen private I/O `9ff044fc…`, Darwin `938ebb68…` and guard `a82b4be9…` are unchanged. There is no alias, symlink, out-of-role copy or rewritten handshake body.
+
+The single new `test_private_role_path_join.py` DATA method ran once and passed. It statically joins the original helper's closed basename to the real native constant/environment, both native templates and the relay's exact expected writer/path. It exercises the unchanged pure launch verifier with expired synthetic copies, and rejects rehashed old-basename and old-writer input variants. It never imports a runtime controller or donor, starts a subprocess, contacts a host or creates an actual admission. The prior four launch methods and original five route methods were not rerun; their receipts remain scoped to their original source/input pins. All future actual starts, admissions and results remain null.
+
 ## Native launch provenance successor: DR-START-001
 
 This source-only child preserves `0029b2e3edee95adef9cba598e1a6b8aa7878ceb`, including its published source status and its blocked independent review. It closes only that review's `DR-START-001`: a scalar deadline alone did not prove which native launch supplied the remaining window. No runtime admission or actual native start/input is created here.
@@ -10,7 +20,7 @@ The closed relay admission adds exactly two private local-copy pins, `nativeStar
 
 | Original writer or receipt | Required identity |
 | --- | --- |
-| Native writer source | `3447c8bbd7497fc462e1e12c973e550f944e6872`, 43,892 bytes, `f33ccec6d3358f30d7fafd189e5d8200f0c1130e54098436bfde42a9e590955d` |
+| Current native writer source | `6a18db59bdafb6a786519feedc3ef6af5cfa1262`, 43,899 bytes, `4c400bd9467f40bdd19960a365f885f494815e4ad50af335163478a90e16eed2` |
 | Original receipt root | `/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1` |
 | Start shape | Exactly the original 14 keys; no invented contract field |
 | Input shape | Full byte-pinned actual input, with the original required source, compile, command, gate and authorization joins |
