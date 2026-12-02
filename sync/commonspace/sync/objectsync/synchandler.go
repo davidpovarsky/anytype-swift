@@ -148,6 +148,15 @@ func (o *objectSync) SendStreamRequest(ctx context.Context, rq syncdeps.Request,
 		return err
 	}
 	err = pr.DoDrpc(ctx, func(conn drpc.Conn) error {
+		guarded, ok := rq.(interface{ CheckPeerSend(context.Context) error })
+		if !ok {
+			return objectmessages.ErrRequestSendOwnerUnavailable
+		}
+		// Refuse raw/unknown requests before Proto. A received ByteRequest
+		// has no original Inner owner and must never be forwarded as a root.
+		if err := guarded.CheckPeerSend(pr.Context()); err != nil {
+			return err
+		}
 		cl := spacesyncproto.NewDRPCSpaceSyncClient(conn)
 		res, err := rq.Proto()
 		if err != nil {
@@ -160,12 +169,11 @@ func (o *objectSync) SendStreamRequest(ctx context.Context, rq syncdeps.Request,
 		if err := ctx.Err(); err != nil {
 			return err
 		}
-		if guarded, ok := rq.(interface{ CheckPeerSend(context.Context) error }); ok {
-			// The caller context is cancellation/tracing only. Authority comes
-			// from this acquired native peer's authenticated transport.
-			if err := guarded.CheckPeerSend(pr.Context()); err != nil {
-				return err
-			}
+		// The caller context is cancellation/tracing only. Authority comes
+		// from this acquired native peer's authenticated transport. Recheck
+		// after marshalling, immediately before the original RPC handoff.
+		if err := guarded.CheckPeerSend(pr.Context()); err != nil {
+			return err
 		}
 		stream, err := cl.ObjectSyncRequestStream(ctx, msg)
 		if err != nil {

@@ -10,8 +10,9 @@ The implementation consumes the separately owned original SecureService seam:
 `secureservice.ManagedReadPolicyV1`, and `secureservice.CtxManagedReadPolicy`.
 An account signature alone on a transport with a caller-claimed peer ID is
 insufficient. The capability getter must prove the original authenticated remote
-peer transport as well as the account credential. In particular, unproven
-WebTransport peer IDs cannot authorize managed delivery. No SDK/node policy is
+peer and encrypted payload transport as well as the account credential. In
+particular, unproven WebTransport peer IDs and a TLS handshake followed by raw
+TCP payload cannot authorize managed delivery. No SDK/node policy is
 advertised in this checkpoint, and no server/network acceptance is claimed.
 
 ## Original authority and data
@@ -69,3 +70,36 @@ inline asset bytes, outgoing root refusal and original nonmanaged compatibility.
 The upstream original node subscription/configuration patch remains a separate
 explicit dependency. No services, public ports, real user accounts or production
 migrations have been started by this source checkpoint.
+
+## Native ownership checks during source review
+
+The original `sync/commonspace/objecttreebuilder/treebuilder.go` obtains
+`a.MustComponent(nodeconf.CName).(nodeconf.NodeConf)` and passes that same component
+into both `BuildDeps.Configuration` constructors. The SDK's original
+`internal/anysyncx/app.go` and original node's `cmd/any-sync-node.go` both register
+`nodeconf.New()`, the live Service. They do not pass `Configuration()` or an
+immutable `*nodeConf` snapshot into the native tree builder. The live Service
+locks and delegates each `Configuration`, `NodeIds` and `NodeTypes` observation.
+
+Only the original native tree and ACL factories construct outgoing
+`objectmessages.Request` values in the pinned SDK/shared source. Both now declare
+their original send boundary. Raw received `ByteRequest` and unknown owners are
+refused before `Proto()` as well as before RPC handoff; a typed native lookup
+request with no root remains available. ACL protocol requests retain their
+original signed/encrypted-key payload and do not acquire document authority.
+
+The pinned node's ordinary raw-sync `streamOpener` dispatches received Tree
+messages to the original `Space.HandleMessage` / native tree. A changed native
+tree creates a fresh owning HeadUpdate via `synctree` before `peermanager` sends
+or broadcasts it. It does not forward a received ownerless Tree envelope.
+The separate original `nodespace/pubsubrelay` uses the original encrypted pubsub
+engine and its own message type, not `objectmessages.HeadUpdate`; its existing
+ACL observer is unchanged. Native nonmanaged HeadUpdates retain their original
+bytes and are checked by their original owning tree. Unknown raw Tree forwarding
+is deliberately refused instead of guessing a class from caller metadata.
+
+For outgoing streams, the native handler consumes authenticated peer metadata.
+`streampool.streamCtx` adds the actual stream ID after the peer context is joined,
+and the original logging wrapper then adds its fields. Those original routing
+keys remain present; the DRPC stream still supplies cancellation/deadlines.
+Caller-carried identity/policy values are intentionally not inherited.

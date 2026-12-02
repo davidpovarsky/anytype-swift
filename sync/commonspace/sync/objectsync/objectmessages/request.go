@@ -2,6 +2,7 @@ package objectmessages
 
 import (
 	"context"
+	"errors"
 
 	"github.com/anyproto/any-sync/commonspace/spacesyncproto"
 	"google.golang.org/protobuf/proto"
@@ -20,11 +21,15 @@ type Request struct {
 	Bytes    []byte
 }
 
+var ErrRequestSendOwnerUnavailable = errors.New("request delivery has no native owning read guard")
+
 func (r *Request) CheckPeerSend(ctx context.Context) error {
 	if guarded, ok := r.Inner.(interface{ CheckPeerSend(context.Context) error }); ok {
 		return guarded.CheckPeerSend(ctx)
 	}
-	return nil
+	// Raw received bytes have no native owner. They are input to an object
+	// handler, never authority to forward a root in an outgoing request.
+	return ErrRequestSendOwnerUnavailable
 }
 
 func (r *Request) MsgSize() uint64 {
