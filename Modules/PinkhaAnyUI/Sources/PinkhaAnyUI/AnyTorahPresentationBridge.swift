@@ -27,6 +27,13 @@ public struct AnySessionTorahAssociationRepository: TorahAssociationSnapshotRepo
     public func listAssociationRecords(objectId: String, spaceId: String) async throws -> [TorahStoredAssociationRecord] {
         try check(spaceId)
         let repository = repository, operations = operations
+        if repository.hasDocumentQuoteReader {
+            return try await session.perform { lease in
+                let listing = try await repository.associationListing(objectID: objectId, spaceID: spaceId)
+                let records = try listing.canonicalRecordsForLegacyConsumer()
+                try await lease.validate(); return records
+            }
+        }
         if operations is any AnyTorahObjectOperationReading {
             return try await session.perform { lease in
                 let snapshot = try await repository.objectSnapshot(objectID: objectId, spaceID: spaceId)
@@ -64,6 +71,18 @@ public struct AnySessionTorahAssociationRepository: TorahAssociationSnapshotRepo
             }
             try await lease.validate()
             return records
+        }
+    }
+
+    /// Additive consumed carrier API for the original association service.
+    /// PRO-03/other consumers must explicitly retain the tagged native proof;
+    /// the legacy array method refuses compounds instead of hiding them.
+    public func listTaggedAssociations(objectId: String, spaceId: String) async throws -> AnyTorahAssociationListing {
+        try check(spaceId)
+        let repository = repository
+        return try await session.perform { lease in
+            let listing = try await repository.associationListing(objectID: objectId, spaceID: spaceId)
+            try await lease.validate(); return listing
         }
     }
 

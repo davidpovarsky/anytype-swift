@@ -136,6 +136,19 @@ public struct AnyStructuralBlock: Sendable {
     }
 }
 
+/// Closed read-only grammar selection. Ordinary structural callers retain the
+/// exact original v2 decoder; only the explicit compound service can admit its
+/// new grammar, through the SAME canonical/block/style decoder below.
+enum AnyStructuralReadGrammar {
+    case originalV2, torahQuoteV1
+    var wire: String {
+        switch self {
+        case .originalV2: AnyStructuralContract.grammar
+        case .torahQuoteV1: AnyTorahQuoteContract.contract
+        }
+    }
+}
+
 public struct AnyStructuralRead: Sendable {
     public let epochCID, seedCID, seedSHA256, projectionSHA256, historySHA256: String
     public let frontier: [String]
@@ -145,8 +158,14 @@ public struct AnyStructuralRead: Sendable {
     public let provisional = true
 
     init(_ value: AnyJSON, workspace: AnyTorahWorkspace, objectID: String, expectedEpoch: String? = nil) throws {
+        try self.init(value, workspace: workspace, objectID: objectID,
+                      expectedEpoch: expectedEpoch, admittedGrammar: .originalV2)
+    }
+
+    init(_ value: AnyJSON, workspace: AnyTorahWorkspace, objectID: String,
+         expectedEpoch: String?, admittedGrammar: AnyStructuralReadGrammar) throws {
         guard value["Contract"]?.string == AnyStructuralContract.service,
-              value["Grammar"]?.string == AnyStructuralContract.grammar,
+              value["Grammar"]?.string == admittedGrammar.wire,
               value["Dataset"]?.string == "editor_blocks",
               value["SpaceID"]?.string.map({ AnyStructuralContract.exact($0, workspace.spaceID) }) == true,
               value["ObjectID"]?.string.map({ AnyStructuralContract.exact($0, objectID) }) == true,

@@ -190,8 +190,17 @@ public final class AnyDocumentPresentation: Sendable {
         let access = try AnyHTTPTorahTargetAccess(client: client, workspace: session.workspace,
                                                  allowedTypeIDs: capabilities.allowedTargetTypes,
                                                    documentTypePolicy: .nativeCanonicalEditorV1)
-        let associations = try AnyTorahAssociationRepository(workspace: session.workspace,
-                                                             store: operations, access: access)
+        let associations: AnyTorahAssociationRepository
+        if let personalNavigation, client.hasManagedAuthorization {
+            let quoteReader = try AnyHostTorahQuoteAssociationReader(client: client, session: session,
+                binding: personalNavigation.binding,
+                authorize: { try await lifetime.requireActive() })
+            associations = try AnyTorahAssociationRepository(workspace: session.workspace,
+                store: operations, access: access, documentQuotes: quoteReader)
+        } else {
+            associations = try AnyTorahAssociationRepository(workspace: session.workspace,
+                store: operations, access: access)
+        }
         let workflow = try AnyNativeWorkflowBindings(client: client, session: session, objects: objects,
                                                       blocks: blocks, noteMarker: noteMarker)
         let noteService = try AnyTorahNotesService(workspace: session.workspace, associations: associations,

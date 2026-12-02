@@ -117,6 +117,285 @@ public actor AnyStructuralDocumentStore {
         return entry.kind == "keyboard" ? entry.request : nil
     }
 
+    /// Uses the SAME original protected journal. No prepare, recapture, new
+    /// operation ID or native append occurs while inspecting retained DATA.
+    public func retainedTorahQuoteInput(operationID: String) throws -> AnyTorahQuoteRetainedInput {
+        let entry = try quoteEntry(operationID)
+        return .init(operationID: entry.operationID, request: entry.request,
+                     input: entry.inputs["torah-quote"], state: entry.state,
+                     nativeObservations: entry.observations.map(\.body))
+    }
+
+    public func readTorahQuoteInsertions(epochCID: String? = nil) async throws -> AnyTorahQuoteRead {
+        try begin(); defer { finishOperation() }
+        try await requireQuoteService(mutation: false)
+        if let epochCID { _ = try AnyStructuralContract.id(epochCID) }
+        let value = try await send("torah-quote/read", .object([
+            "Contract": .string(AnyTorahQuoteContract.contract), "ObjectID": .string(objectID),
+            "EpochCID": .string(epochCID ?? "")
+        ])).requireResult()
+        return try .init(value, workspace: workspace, objectID: objectID, expectedEpoch: epochCID)
+    }
+
+    /// Explicit capture/prepare. Unsupported/unqualified native capability is
+    /// refused BEFORE reserving a caller intent. The full capture request is
+    /// then durable, and its exact Binding+Compound is bound before prepare.
+    public func prepareTorahQuoteInsertion(_ capture: AnyTorahQuoteInsertionCapture) async throws
+        -> AnyTorahQuoteInsertionObservation {
+        try begin(); defer { finishOperation() }
+        try await requireQuoteService(mutation: true)
+        guard capture.request["ObjectID"]?.string?.utf8.elementsEqual(objectID.utf8) == true else {
+            throw AnyTorahQuoteError.wrongScope
+        }
+        try journal.reserve(objectID: objectID, operationID: capture.operationID,
+                            kind: AnyTorahQuoteContract.contract, request: capture.request)
+        var entry = try quoteEntry(capture.operationID)
+        if quoteTerminal(entry) { return try await quoteObservation(entry: entry, role: "status", retain: false) }
+        if entry.inputs["torah-quote"] == nil {
+            // Capture is read-only and cannot produce an ACK. Retaining a
+            // second copy of the full capture response would consume the
+            // original 1 MiB journal record budget. Bind its complete immutable
+            // input once; never omit any fields or raise the original bound.
+            let captured = try await send("torah-quote/capture", entry.request)
+            if captured.failure != nil {
+                try journal.mark("refused-before-prepare", operationID: entry.operationID)
+                throw AnyStructuralEditorError.native(captured.failure?["kind"]?.string ?? "capture")
+            }
+            let source = try captured.requireResult()
+            guard let fields = source.object,
+                  Set(fields.keys) == Set(["Contract", "Binding", "Compound",
+                    "CurrentStoreWriterCheckedAtCapture", "CurrentWriterLeaseGranted"]),
+                  source["Contract"]?.string == AnyTorahQuoteContract.contract,
+                  source["CurrentStoreWriterCheckedAtCapture"]?.bool == true,
+                  source["CurrentWriterLeaseGranted"]?.bool == false,
+                  let binding = source["Binding"], let compound = source["Compound"] else {
+                throw AnyTorahQuoteError.invalidNativeResponse
+            }
+            let input: AnyJSON = .object(["Contract": .string(AnyTorahQuoteContract.contract),
+                "Binding": binding, "Compound": compound])
+            try validateQuoteInput(input, entry: entry)
+            try journal.bindInput(input, role: "torah-quote", operationID: entry.operationID)
+            entry = try quoteEntry(entry.operationID)
+        }
+        return try await quoteObservation(entry: entry, role: "prepare", retain: true)
+    }
+
+    /// Commits only the already-bound original intent. Cold callers first
+    /// inspect/reconcile that journal entry; this never recaptures a baseline.
+    public func commitTorahQuoteInsertion(operationID: String) async throws -> AnyTorahQuoteInsertionObservation {
+        try begin(); defer { finishOperation() }
+        try await requireQuoteService(mutation: true)
+        let entry = try quoteEntry(operationID)
+        guard entry.inputs["torah-quote"] != nil else { throw AnyStructuralEditorError.unresolvedOperation }
+        return try await quoteObservation(entry: entry,
+            role: quoteTerminal(entry) ? "status" : "commit", retain: !quoteTerminal(entry))
+    }
+
+    /// Native status is read-only. Local ACK retention uses the original
+    /// append-only journal; it does not reserve or prepare a native operation.
+    public func torahQuoteInsertionStatus(operationID: String) async throws -> AnyTorahQuoteInsertionObservation {
+        try begin(); defer { finishOperation() }
+        try await requireQuoteService(mutation: false)
+        let entry = try quoteEntry(operationID)
+        guard entry.inputs["torah-quote"] != nil else { throw AnyStructuralEditorError.unresolvedOperation }
+        return try await quoteObservation(entry: entry, role: "status", retain: !quoteTerminal(entry))
+    }
+
+    private func quoteEntry(_ operationID: String) throws -> AnyStructuralJournalEntry {
+        _ = try AnyStructuralContract.digest(operationID)
+        let entry = try journal.entry(operationID)
+        guard entry.kind == AnyTorahQuoteContract.contract,
+              entry.objectID.utf8.elementsEqual(objectID.utf8) else { throw AnyTorahQuoteError.wrongScope }
+        return entry
+    }
+
+    private func quoteTerminal(_ entry: AnyStructuralJournalEntry) -> Bool {
+        ["verified-provisional", "conflict", "refused-before-prepare"].contains(entry.state)
+    }
+
+    private func requireQuoteService(mutation: Bool) async throws {
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+        let client = client, session = session, binding = binding, authorize = authorize
+        let workspace = workspace, objectID = objectID
+        try await session.perform { lease in
+            let value = try await client.requestStructuralJSON(method: "GET",
+                path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"),
+                binding: binding, authorize: { try await lease.validate(); try await authorize() })
+            if mutation { try AnyTorahQuoteServiceCapabilities.requireMutation(value) }
+            else { try AnyTorahQuoteServiceCapabilities.requireRead(value) }
+            try await client.requireNativeAccountRun(binding)
+            try await lease.validate(); try await authorize(); try Task.checkCancellation()
+        }
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+    }
+
+    private func validateQuoteInput(_ input: AnyJSON, entry: AnyStructuralJournalEntry) throws {
+        guard let fields = input.object, Set(fields.keys) == Set(["Contract", "Binding", "Compound"]),
+              input["Contract"]?.string == AnyTorahQuoteContract.contract,
+              let compound = input["Compound"], let body = compound.object,
+              Set(body.keys) == Set(["Contract", "OperationID", "Baseline", "Group", "QuoteBirth", "QuoteUTF8", "QuoteDirection", "Source"]),
+              compound["Contract"]?.string == AnyTorahQuoteContract.contract,
+              compound["OperationID"]?.string == entry.operationID,
+              compound["QuoteBirth"]?.integer == 0,
+              compound["QuoteUTF8"] == entry.request["QuoteUTF8"],
+              compound["QuoteDirection"] == entry.request["QuoteDirection"],
+              compound["QuoteDirection"]?.string.flatMap(AnyTorahQuoteDirection.init(rawValue:)) != nil,
+              compound["Group"]?["Epoch"] == entry.request["EpochCID"],
+              let baseline = compound["Baseline"], let baselineFields = baseline.object,
+              Set(baselineFields.keys) == Set(["SeedActivationCID", "SeedSHA256", "ProjectionSHA256",
+                                              "NativeParents", "Placement", "AnchorID", "Selection"]),
+              baseline["SeedActivationCID"] == entry.request["ExpectedSeedActivationCID"],
+              baseline["SeedSHA256"] == entry.request["ExpectedSeedSHA256"],
+              baseline["ProjectionSHA256"] == entry.request["ExpectedProjectionSHA256"],
+              baseline["Placement"] == entry.request["Placement"],
+              let parents = baseline["NativeParents"], let requested = entry.request["ExpectedNativeParents"],
+              let selection = baseline["Selection"], let expectedSelection = entry.request["Selection"],
+              try AnyStructuralContract.same(parents, requested),
+              try AnyStructuralContract.same(selection, expectedSelection),
+              try AnyTorahQuoteSourceCapture(native: compound["Source"] ?? .null)
+                    == AnyTorahQuoteSourceCapture(native: entry.request["Source"] ?? .null) else {
+            throw AnyTorahQuoteError.staleInput
+        }
+        let anchor = try AnyStructuralContract.id(baseline.requireString("AnchorID"))
+        if entry.request["Placement"]?.string == "before-target" {
+            guard entry.request["TargetBlockID"]?.string?.utf8.elementsEqual(anchor.utf8) == true else {
+                throw AnyTorahQuoteError.staleInput
+            }
+        }
+        let actual = try AnyStructuralBinding(input["Binding"] ?? .null, lowerCase: false)
+        try actual.require(workspace: workspace, objectID: objectID,
+                           operationID: entry.operationID, storeID: storeID)
+        // Group/canonical validation remains ORIGINAL native authority. This
+        // host compares capture and frozen input; it never manufactures Group.
+        storeID = actual.storeID
+    }
+
+    private func quoteObservation(entry: AnyStructuralJournalEntry, role: String, retain: Bool) async throws
+        -> AnyTorahQuoteInsertionObservation {
+        guard let input = entry.inputs["torah-quote"] else { throw AnyStructuralEditorError.unresolvedOperation }
+        try validateQuoteInput(input, entry: entry)
+        let envelope = try await send("torah-quote/" + role, input,
+                                      operationID: retain ? entry.operationID : nil)
+        let output = try decodeQuoteObservation(envelope, input: input, entry: entry)
+        if retain {
+            var state = "pending"
+            if output.nativeFailure == nil, output.currentState == "ready",
+               let status = output.current?["Outcome"]?["Status"]?.string {
+                if status == "applied-provisionally" { state = "verified-provisional" }
+                else if status == "conflict" || status == "permanent-tombstone" { state = "conflict" }
+            }
+            if entry.state != state { try journal.mark(state, operationID: entry.operationID) }
+        }
+        return output
+    }
+
+    private func decodeQuoteObservation(_ envelope: AnyStructuralNativeEnvelope, input: AnyJSON,
+                                         entry: AnyStructuralJournalEntry) throws -> AnyTorahQuoteInsertionObservation {
+        guard let value = envelope.result else {
+            guard let failure = envelope.failure else { throw AnyTorahQuoteError.invalidNativeResponse }
+            return .init(operationID: entry.operationID, receipt: nil, historicalChangeID: nil,
+                         currentState: "unknown", current: nil, nativeFailure: failure, original: failure)
+        }
+        guard let fields = value.object,
+              Set(fields.keys) == Set(["Contract", "Receipt", "CurrentState", "Current"]),
+              value["Contract"]?.string == AnyTorahQuoteContract.contract,
+              let state = value["CurrentState"]?.string, ["ready", "unknown", "unavailable"].contains(state) else {
+            throw AnyTorahQuoteError.invalidNativeResponse
+        }
+        let receipt = value["Receipt"] == .null ? nil : value["Receipt"]
+        var observedChange: String?
+        if let receipt {
+            guard let receiptFields = receipt.object,
+                  Set(receiptFields.keys) == Set(["Contract", "Record", "InputSHA256", "SourceSHA256", "BirthOrdinal", "FinalBlockID"]),
+                  receipt["Contract"]?.string == AnyTorahQuoteContract.contract,
+                  receipt["BirthOrdinal"]?.integer == 0, let record = receipt["Record"], record.object != nil else {
+                throw AnyTorahQuoteError.invalidNativeResponse
+            }
+            _ = try AnyStructuralContract.digest(receipt.requireString("InputSHA256"))
+            _ = try AnyStructuralContract.digest(receipt.requireString("SourceSHA256"))
+            let finalID = try AnyStructuralContract.id(receipt.requireString("FinalBlockID"))
+            let actual = try AnyStructuralBinding(record["Binding"] ?? .null, lowerCase: false)
+            let expected = try AnyStructuralBinding(input["Binding"] ?? .null, lowerCase: false)
+            try actual.require(workspace: workspace, objectID: objectID,
+                               operationID: expected.operationID, storeID: expected.storeID)
+            let baseline = input["Compound"]?["Baseline"] ?? .null
+            guard record["Contract"]?.string == AnyTorahQuoteContract.contract,
+                  record["Grammar"]?.string == AnyTorahQuoteContract.contract,
+                  record["EpochCID"] == input["Compound"]?["Group"]?["Epoch"],
+                  record["SeedActivationCID"] == baseline["SeedActivationCID"],
+                  record["SeedSHA256"] == baseline["SeedSHA256"],
+                  record["ExpectedProjectionSHA256"] == baseline["ProjectionSHA256"],
+                  record["CurrentWriterLeaseGranted"]?.bool == false,
+                  record["ProjectionQualified"]?.bool == false,
+                  record["GlobalConflictAcceptanceFinal"]?.bool == false,
+                  record["CurrentWriterCheckedAtAdmission"]?.bool != nil,
+                  record["CandidateSemanticsCheckedAtAdmission"]?.bool != nil,
+                  let observed = record["NativeRecordObserved"]?.bool,
+                  let nativeState = record["State"]?.string,
+                  ["prepared", "obsolete", "outcome-pending", "stored-awaiting-current-read"].contains(nativeState),
+                  let actualParents = record["NativeParents"], let expectedParents = baseline["NativeParents"],
+                  try AnyStructuralContract.same(actualParents, expectedParents) else {
+                throw AnyTorahQuoteError.invalidNativeResponse
+            }
+            let change = try AnyStructuralContract.id(record.requireString("ChangeID"))
+            _ = try AnyStructuralContract.digest(record.requireString("RawSHA256"))
+            _ = try AnyStructuralContract.digest(record.requireString("PayloadSHA256"))
+            let ids = try AnyStructuralContract.strings(record["NativeRecordIDs"], maximum: 2049, allowEmpty: false)
+            guard ids.count == 2, ids[0] != ids[1], ids[1].utf8.elementsEqual(finalID.utf8) else {
+                throw AnyTorahQuoteError.invalidNativeResponse
+            }
+            if observed { observedChange = change }
+            // These are ORIGINAL native-produced digests. Swift does not hash
+            // a reordered/escaped JSON re-encoding to manufacture a native CID.
+            for observation in entry.observations {
+                if let old = try AnyStructuralNativeEnvelope(observation.body).result?["Receipt"], old != .null {
+                    for key in ["InputSHA256", "SourceSHA256", "BirthOrdinal", "FinalBlockID"] {
+                        guard old[key] == receipt[key] else { throw AnyTorahQuoteError.staleInput }
+                    }
+                    guard old["Record"]?["ChangeID"] == record["ChangeID"],
+                          old["Record"]?["RawSHA256"] == record["RawSHA256"],
+                          old["Record"]?["PayloadSHA256"] == record["PayloadSHA256"] else {
+                        throw AnyTorahQuoteError.staleInput
+                    }
+                }
+            }
+        }
+        let current = value["Current"] == .null ? nil : value["Current"]
+        if state == "ready" {
+            guard let current, let currentFields = current.object, let receipt, let observedChange,
+                  Set(currentFields.keys) == Set(["EpochCID", "SeedActivationCID", "SeedSHA256", "HistorySHA256",
+                    "ProjectionSHA256", "NativeFrontier", "Outcome", "FinalTargetState", "FinalTargetReachable",
+                    "CurrentSignedFrontierVerified", "WholeGroupSemanticsVerified", "AtomicallyPublished", "Provisional",
+                    "CurrentWriterLeaseGranted", "GlobalConflictAcceptanceFinal"]),
+                  current["CurrentSignedFrontierVerified"]?.bool == true,
+                  current["WholeGroupSemanticsVerified"]?.bool == true,
+                  current["AtomicallyPublished"]?.bool == true, current["Provisional"]?.bool == true,
+                  current["CurrentWriterLeaseGranted"]?.bool == false,
+                  current["GlobalConflictAcceptanceFinal"]?.bool == false,
+                  current["EpochCID"] == receipt["Record"]?["EpochCID"],
+                  current["SeedActivationCID"] == receipt["Record"]?["SeedActivationCID"],
+                  current["SeedSHA256"] == receipt["Record"]?["SeedSHA256"],
+                  let target = current["FinalTargetState"]?.string.flatMap(AnyTorahQuoteTargetState.init(rawValue:)),
+                  current["FinalTargetReachable"]?.bool == (target == .active) else {
+                throw AnyTorahQuoteError.incompleteClosure
+            }
+            _ = try AnyStructuralContract.digest(current.requireString("HistorySHA256"))
+            _ = try AnyStructuralContract.digest(current.requireString("ProjectionSHA256"))
+            let frontier = try AnyStructuralContract.strings(current["NativeFrontier"], maximum: 32, allowEmpty: false)
+            guard !frontier.isEmpty, Set(frontier.map(AnyStructuralContract.key)).count == frontier.count else {
+                throw AnyTorahQuoteError.incompleteClosure
+            }
+            let outcome = try AnyTorahQuoteOutcome(native: current["Outcome"] ?? .null)
+            guard outcome.changeID.utf8.elementsEqual(observedChange.utf8),
+                  (target != .active && target != .inactive) || outcome.status == .appliedProvisionally,
+                  target != .notApplied || outcome.status != .appliedProvisionally else {
+                throw AnyTorahQuoteError.incompleteClosure
+            }
+        } else if current != nil { throw AnyTorahQuoteError.incompleteClosure }
+        return .init(operationID: entry.operationID, receipt: receipt, historicalChangeID: observedChange,
+                     currentState: state, current: current, nativeFailure: envelope.failure, original: value)
+    }
+
 
     private func send(_ role: String, _ input: AnyJSON, operationID: String? = nil) async throws -> AnyStructuralNativeEnvelope {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
@@ -206,6 +485,7 @@ public actor AnyStructuralDocumentStore {
         guard let entry = try journal.unresolved(objectID: objectID) else {
             return try await discovery().map(AnyStructuralOperationState.current) ?? .absent
         }
+        guard entry.kind != AnyTorahQuoteContract.contract else { throw AnyTorahQuoteError.compoundMutationUnsupported }
         _ = try await discovery()
         if entry.kind == "activation" { return try await resumeActivation(entry, commit: true) }
         return try await resumeGroup(entry, commit: true)
@@ -216,6 +496,7 @@ public actor AnyStructuralDocumentStore {
         guard let entry = try journal.unresolved(objectID: objectID) else {
             return try await discovery().map(AnyStructuralOperationState.current) ?? .absent
         }
+        guard entry.kind != AnyTorahQuoteContract.contract else { throw AnyTorahQuoteError.compoundMutationUnsupported }
         _ = try await discovery()
         if entry.kind == "activation" { return try await resumeActivation(entry, commit: false) }
         return try await resumeGroup(entry, commit: false)

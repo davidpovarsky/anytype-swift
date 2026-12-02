@@ -204,10 +204,31 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
 
     private func validate(_ value: AnyStructuralJournalEntry, previous: AnyStructuralJournalEntry?) throws {
         _ = try AnyStructuralContract.id(value.objectID); _ = try AnyStructuralContract.digest(value.operationID)
-        guard ["activation","keyboard","inverse","managed-document-text-v1","managed-content-migration-v1"].contains(value.kind),
+        guard ["activation","keyboard","inverse","managed-document-text-v1","managed-content-migration-v1",
+               AnyTorahQuoteContract.contract].contains(value.kind),
               value.inputs.count <= 4, value.observations.count <= 64,
               ["captured","pending","verified-provisional","conflict","refused-before-prepare"].contains(value.state) else {
             throw AnyStructuralEditorError.journalUnavailable
+        }
+        if value.kind == AnyTorahQuoteContract.contract {
+            guard value.request["Contract"]?.string == AnyTorahQuoteContract.contract,
+                  value.request["ObjectID"]?.string?.utf8.elementsEqual(value.objectID.utf8) == true,
+                  value.request["OperationID"]?.string == value.operationID,
+                  value.inputs.keys.allSatisfy({ $0 == "torah-quote" }),
+                  value.observations.allSatisfy({
+                      ["torah-quote/prepare", "torah-quote/commit", "torah-quote/status"].contains($0.role)
+                  }),
+                  !["verified-provisional", "conflict"].contains(value.state) || value.inputs["torah-quote"] != nil else {
+                throw AnyStructuralEditorError.journalUnavailable
+            }
+            if let input = value.inputs["torah-quote"] {
+                guard input["Contract"]?.string == AnyTorahQuoteContract.contract,
+                      input["Binding"]?["ObjectID"]?.string?.utf8.elementsEqual(value.objectID.utf8) == true,
+                      input["Binding"]?["OperationID"]?.string == value.operationID,
+                      input["Compound"]?["OperationID"]?.string == value.operationID else {
+                    throw AnyStructuralEditorError.journalUnavailable
+                }
+            }
         }
         if value.kind == "managed-document-text-v1" {
             let allowed: Set<String>

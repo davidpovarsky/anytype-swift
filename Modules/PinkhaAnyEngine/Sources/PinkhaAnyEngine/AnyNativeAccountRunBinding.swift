@@ -124,7 +124,9 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
                 "activation/capture", "activation/prepare", "activation/commit", "activation/status",
                 "epoch/prepare", "epoch/commit", "epoch/status",
                 "keyboard/capture", "group/prepare", "group/commit", "group/status",
-                "inverse/read", "inverse/capture"].contains(role)
+                "inverse/read", "inverse/capture",
+                "torah-quote/capture", "torah-quote/prepare", "torah-quote/commit",
+                "torah-quote/status", "torah-quote/read"].contains(role)
     }
 
 
