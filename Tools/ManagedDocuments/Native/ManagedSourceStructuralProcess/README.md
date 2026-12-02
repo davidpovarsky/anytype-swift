@@ -45,3 +45,7 @@ test -tags mobile -p 2 -count=1 -timeout 8m \
 ```
 
 The count is one new parent-selected method with three explicit sequential child executions of that same method. Record the frozen source/test hashes, the actual PIDs, all actual exits and failures, and the exact result before making any qualification claim.
+
+## Subsequent qualification
+
+The source-only description above records the authored input. See [RESULT.md](RESULT.md) for the later single executed gate, exact source/receipt hashes and the separately retained relay failure.
