@@ -6,7 +6,7 @@ This packet describes an isolated synthetic deployment using the original servic
 
 ## 1. Minimum topology
 
-Run six daemon processes: one authenticated MongoDB replica set member, one original coordinator, one original consensus service, and three original Tree nodes. The three Tree peers match the original shared library replication factor of three. Four actual SDK accounts (admin, member 1, member 2, foreign) belong to the separately reviewed live ACL fixture; their processes and authority are not service identities.
+Run six daemon processes: one authenticated MongoDB replica set member, one original coordinator, one original consensus service, and three original Tree nodes. The three Tree peers match the original shared library replication factor of three. Four actual SDK roles over three accounts (admin A, shared managed M for devices M1/M2, foreign F) belong to the separately reviewed live ACL fixture; their processes and authority are not service identities.
 
 Managed attachment bytes are in the existing signed document tree. This gate therefore excludes filenode, Redis/RedisBloom, S3/MinIO/Garage, payment and push services. Tree S3 and archive features remain disabled. This does not qualify ordinary remote file-v2 storage, topology changes, or production network operation.
 
@@ -15,8 +15,8 @@ Managed attachment bytes are in the existing signed document tree. This gate the
 | Input | Immutable pin | Role |
 |---|---|---|
 |Original Tree source|upstream v0.13.5 / 1a106249898493171fb704dc28f60a63036fee81; scoped candidate c5611f06d1df51473a1bf578c286485a09c0065b|Original server plus the reviewed managed stream-open fence; not compiled|
-|Shared sync and SDK candidate|3bbfc6252bfbea125d2fea39409b27a23b984de5|Public default-off SDK opt-in and additive native propagation; service composition not built|
-|Shared sync tree|b20e19bb5848c4680e94ad51859649358930e006|Production bytes equal to local-qualified 957331; only its NodeConf test file is absent|
+|Shared sync and SDK candidate|2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb|Published composition; production bytes unchanged from3bb; service composition not built|
+|Shared sync tree|603508cac5616d980817fe7b2008f6749ffb15da|Original qualified transport/raw/NodeConf source; 3bb→2d production bytes unchanged|
 |Embedded SDK tree|245680f986e8f19b41ea61202889c62255eff654|Same candidate; exact original public policy must be explicitly selected by the fixture|
 |Original coordinator|v0.13.2 / 7948962800b7662dcf4ba0e224bf38fcc5e83877|Original coordinator and confapply packages|
 |Original consensus|v0.13.3 / 9f3486a3e2ba0a50855db4b50c5ef71a3f362ba5|Original consensus and Mongo transactions/change stream|
@@ -33,7 +33,7 @@ The retained /mnt/development/toolchains/go1.27.4/go/bin/go is an AArch64 Linux 
 
 ### Original build closure
 
-Create one new external go.work for the exact original node, coordinator, consensus, shared sync and SDK source directories. Do not edit their go.mod/go.sum or existing go.work. Select the same complete reviewed sync tree for every runtime/control binary and the fixture. Build these original packages:
+Create one new external go.work for all seven original modules: native sync, heart, any, embedded SDK, plus node, coordinator and consensus. Pin the native aggregate to published 2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb. Do not edit their go.mod/go.sum or existing go.work. Select the same complete reviewed sync tree for every runtime/control binary and the fixture. Build these original packages:
 
 | Binary | Original module | Package |
 |---|---|---|
@@ -46,7 +46,7 @@ Use GOTOOLCHAIN=local, GOMAXPROCS=2 and build parallelism 1–2; existing GOPATH
 
 The official coordinator/consensus release archive digests in runtime-plan.json are provenance and fallback inventory only. They are not selected runtime binaries in this common-source composition. Offline anyconf can use its original pinned release because it is not a running protocol peer. The release's four inspected key-generation files are byte-identical to the same files at current upstream 9bfbcf756f538045b97ad53d1d1039fbe01bc6fd.
 
-Parent reports Peer2 actual SDK acceptance on a test/docs successor of 3bb at 04:07 UTC: signed receipt + 4 MiB path and source offline/concurrent conflict. That separate sealed receipt must accompany the final source pin. It does not qualify the unbuilt node/coordinator/consensus module graph or native StartBound ABI.
+The root-published 2d52239 composition retains the original transport/raw/NodeConf evidence and actual SDK Peer2 acceptance: signed receipt + 4 MiB path and source offline/concurrent conflict. Exact comparison with3bb changes only three test files under sync/heart/any; SDK tree and production bytes are unchanged. It does not qualify the unbuilt node/coordinator/consensus module graph or native StartBound ABI.
 
 ## 3. Tree-only loopback topology
 
@@ -137,7 +137,7 @@ Only the complete reviewed Tree code and SDK fixture may opt in to pinkha-manage
 
 Require PINKHA_MANAGED_ACL_CLIENT_CONFIG and PINKHA_MANAGED_ACL_CLIENT_CONFIG_SHA256 for the original public NodeConf, plus PINKHA_MANAGED_ACL_DEPLOYMENT_RECEIPT and PINKHA_MANAGED_ACL_DEPLOYMENT_RECEIPT_SHA256 for the exact deployment receipt, and PINKHA_MANAGED_ACL_EVIDENCE_DIR for private synthetic native data and sanitized failure custody. The receipt must bind source pins, each original executable/hash/module graph, actual network/configuration ID/epoch, all five generated service peer IDs/roles/addresses, the fixture's explicit disabled P2P/local/global settings, private-policy selection and readiness results.
 
-Do not pass server signing keys or Mongo passwords to the fixture. Use original SDK account/ACL operations to grant, remove and synchronize four real fixture accounts. Never mutate an ACL in Mongo to manufacture acceptance. This live fixture must independently demonstrate actual Tree-backed delivery. It makes no direct-peer live-network claim. At revocation, wait for the actual signed ACL frontier at every serving instance before claiming denial. Missing configuration, no listening coordinator, a skip or a lazy offline open cannot count as live network PASS.
+Do not pass server signing keys or Mongo passwords to the fixture. Use original SDK account/ACL operations for four real fixture roles over three accounts: A, M shared by M1/M2, and F. Never mutate an ACL in Mongo to manufacture acceptance. This live fixture must independently demonstrate actual Tree-backed delivery. It makes no direct-peer live-network claim. At revocation, wait for the actual signed ACL frontier at every serving instance before claiming denial. Missing configuration, no listening coordinator, a skip or a lazy offline open cannot count as live network PASS.
 
 ## 8. Capacity, custody and owner-only stop
 

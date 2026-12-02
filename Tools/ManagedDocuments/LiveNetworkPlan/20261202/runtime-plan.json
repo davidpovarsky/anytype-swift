@@ -25,7 +25,7 @@
       "requiresWorkspaceOverride": true
     },
     "sharedSync": {
-      "nativeAggregate": "3bbfc6252bfbea125d2fea39409b27a23b984de5",
+      "nativeAggregate": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
       "actuallyExecutedNodeConfSource": "3dcb04a223429f8a5b25c7163225a2f89924091e",
       "transportCode": "297b926fd94e38c9c23d6c139157387aa5397682",
       "rawACLCode": "3a5f43baab4f7dd63b9898e29196b32cf298ce66",
@@ -34,9 +34,9 @@
       "worktree": "/mnt/development/projects/pro02-managed-native-policy-20261202/sync",
       "qualificationPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/LOCAL-QUALIFICATION.json",
       "liveNetworkQualified": false,
-      "tree": "b20e19bb5848c4680e94ad51859649358930e006",
+      "tree": "603508cac5616d980817fe7b2008f6749ffb15da",
       "localCohortCarrier": "957331a209218be39f80cb97b4d89e7dd7755b53",
-      "productionComparison": "git diff 957..3bb -- sync: only deletion of managed_read_node_configuration_test.go; production shared-sync bytes identical"
+      "productionComparison": "Exact 3bb..2d diff in sync/heart/any contains only three test-file changes; production source and SDK tree unchanged. 957 original transport/raw/NodeConf cohort lineage retained."
     },
     "coordinator": {
       "repository": "https://github.com/anyproto/any-sync-coordinator",
@@ -83,12 +83,12 @@
       "liveFixturePolicy": "Explicit generated NodeConfYAML required; no production/staging/dead-port fallback or skip-as-pass"
     },
     "finalComposedSDKAndSharedSync": {
-      "status": "CANDIDATE_PINNED_SERVICE_COMPOSITION_NOT_BUILT",
-      "nativeAggregate": "3bbfc6252bfbea125d2fea39409b27a23b984de5",
+      "status": "PUBLISHED_COMPOSITION_SERVICE_BUILDS_NOT_RUN",
+      "nativeAggregate": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+      "sharedSyncTree": "603508cac5616d980817fe7b2008f6749ffb15da",
       "sdkTree": "245680f986e8f19b41ea61202889c62255eff654",
-      "owner": "PRO-02 root",
-      "qualification": "Parent reports actual SDK Peer2 PASS on 3c5db06 successor (test/docs delta), 2026-12-02 04:07Z; exact sealed receipt pending. Service MVS/node/coordinator/consensus and native StartBound remain NOT_RUN.",
-      "mustUpdateIfParentFreezesSuccessor": true
+      "productionBaseline": "3bbfc6252bfbea125d2fea39409b27a23b984de5",
+      "qualification": "Root-published coherent composition including original local transport/raw/NodeConf and SDK Peer2 evidence; original service MVS/native StartBound remain separate gates."
     }
   },
   "downloads": {
@@ -186,10 +186,19 @@
     "CGO_ENABLED": 1,
     "GOOS": "linux",
     "GOARCH": "amd64",
-    "workFile": "One new per-run external go.work listing exact node, coordinator, consensus, 3bb sync and 3bb SDK modules. Keep original module manifests and existing workspaces unchanged. All four runtime/control binaries use this one main-module graph and original packages; anyconf remains standalone offline original release.",
+    "workFile": "One new per-run external go.work with ALL seven original modules: native sync, heart, any, embedded SDK, then node, coordinator and consensus. Exact published native2d composition. All original services and live Any/server fixture share this single MVS graph; original manifests/workspaces stay unchanged.",
     "moduleGate": "Inspect go list -m -json all and original packages with readonly module intent before build; require any-sync resolves to the exact local reviewed tree. Record MVS selection, module checksums, go version -m for each binary, executable SHA-256 and unchanged source/lock hashes. A missing module/checksum requires separate bounded original dependency acquisition, not a silent graph update.",
     "compatibility": "Declared co sync0.13.8, node+cons sync0.13.6, common module Go1.26, SDK Go1.26.2; actual Go1.27.4. These facts justify a compile attempt only; package/runtime compatibility is not yet qualified.",
-    "downloads": "Official coordinator/consensus release archives are immutable provenance/fallback inventory, not selected runtime binaries. Build those services and confapply from exact original source against the common reviewed sync. Mongo, mongosh and offline anyconf archives remain selected download candidates."
+    "downloads": "Official coordinator/consensus release archives are immutable provenance/fallback inventory, not selected runtime binaries. Build those services and confapply from exact original source against the common reviewed sync. Mongo, mongosh and offline anyconf archives remain selected download candidates.",
+    "moduleDirectories": [
+      "sources/native/sync",
+      "sources/native/heart",
+      "sources/native/any",
+      "sources/native/any/.runtime-artifacts/sdk-source",
+      "sources/node",
+      "sources/coordinator",
+      "sources/consensus"
+    ]
   },
   "runtime": {
     "root": "/mnt/development/runtime/pro02-managed-network-live-20261202",
@@ -405,7 +414,20 @@
       "sourceSHA256": "e8a762452a30915f714f8e7d007f72f4b9800d96e43809649397ddcbafefbf80",
       "configuredNodePoolPreserved": true,
       "noNamespaceOrFirewallChange": true,
-      "runtimeReadiness": "All four SDKs report listenerStarted=false, disabled local/global discovery; no outbound external peer/staging route. All original service endpoints exact loopback. Fail if mismatch."
+      "runtimeReadiness": "All four SDKs report listenerStarted=false, disabled local/global discovery; no outbound external peer/staging route. All original service endpoints exact loopback. Fail if mismatch.",
+      "roles": [
+        "adminA",
+        "managedM-device1",
+        "managedM-device2",
+        "foreignF"
+      ],
+      "distinctAccounts": 3,
+      "accountMapping": {
+        "adminA": "A",
+        "managedM-device1": "M",
+        "managedM-device2": "M",
+        "foreignF": "F"
+      }
     }
   },
   "bootstrapOrder": [
@@ -428,7 +450,7 @@
       "NetworkID+actual coordinator-served configuration ID/epoch",
       "Exactly3 tree,1coordinator,1consensus; generated peerIDs and loopback endpoints; nofile roles",
       "Exact node binary hash, reviewed shared-sync/SDK hashes and policy selection",
-      "Original typed SDK accounts and real signed ACL grant/remove, never direct database ACL edits",
+      "Original typed SDK roles over three accounts and real signed ACL grant/remove, never direct database ACL edits",
       "Tree-backed actual native delivery separately observed; every serving instance's current signed ACL frontier recorded before revocation denial",
       "All four SDKs explicitly disable P2P, local discovery and global discovery; original status reports no listener"
     ],
@@ -446,7 +468,7 @@
       "deploymentReceiptSHA256": "PINKHA_MANAGED_ACL_DEPLOYMENT_RECEIPT_SHA256",
       "evidenceDirectory": "PINKHA_MANAGED_ACL_EVIDENCE_DIR"
     },
-    "authPolicy": "Fixture receives public client NodeConf and private deployment receipt path/hash only; no Mongo/service signing key; native ACL roles admin/M1/M2/foreign are independently generated real SDK accounts.",
+    "authPolicy": "Four actual SDK roles over three native accounts: admin A, shared managed M for devices M1/M2, foreign F. Public original client NodeConf and hashed deployment receipt only; no server signing keys or Mongo credentials.",
     "schema": "pinkha-managed-live-acl-deployment-v1",
     "requiredState": "ready_for_acceptance",
     "publicReceipt": {
@@ -509,7 +531,7 @@
     "beforeStart": [
       "Parent reviews this exact deployment plan and Tree-only/authenticated Mongo bootstrap scope",
       "Acquire immutable original sources/Mongo/mongosh/offline anyconf artifacts, verify hashes/ELF/dependencies; no OS package install implied",
-      "Freeze final sharedsync/SDK policy pin (3bb production candidate, parent successor receipt pending) and compile original node/coordinator/consensus/confapply with one pinned external module graph",
+      "Freeze final sharedsync/SDK policy pin (published2d composition with unchanged3bb production) and compile original node/coordinator/consensus/confapply with one pinned external seven-module graph",
       "Keep all newly generated private keys/configs0700/0600 (Mongo keyfile0400) and no secrets in logs/Git",
       "Fresh resource checks and exact loopback endpoint/process ownership proof",
       "Actual auth/replica-set/transaction/service readiness before live ACL fixture"
@@ -536,5 +558,18 @@
     ],
     "publicEvidence": "Sanitized source/binary/input/config-public hashes, process ownership, loopback listeners, DB replica/transaction outcomes, original confapply output, test outcomes. Private logs/native state stay under0700/0600 on failure.",
     "namespace": "No namespace is used in the approved Tree-only topology"
+  },
+  "executionAuthorization": {
+    "atUTC": "2026-12-02T04:26:10.229195+00:00",
+    "owner": "PRO-02 root",
+    "scope": "Isolated source/archive acquisition, safe extraction/hash/ELF/ldd, common7 module graph, serial readonly1–2 job originalservice build including confapply",
+    "excluded": [
+      "daemon start",
+      "key generation",
+      "Mongo bootstrap",
+      "Apple dispatch",
+      "OS package install",
+      "security policy change"
+    ]
   }
 }
