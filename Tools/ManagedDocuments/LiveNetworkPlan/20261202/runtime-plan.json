@@ -1,0 +1,540 @@
+{
+  "schema": "pro02-original-live-network-plan-v1",
+  "createdAtUTC": "2026-12-02T04:16:07.110311+00:00",
+  "status": "SOURCE_ONLY_NOT_DEPLOYED_NOT_NETWORK_QUALIFIED",
+  "purpose": "Original coordinator/consensus/Tree deployment for a separately reviewed managed-document account-membership and revocation gate.",
+  "sideEffectsThisTask": {
+    "serviceStart": false,
+    "listeners": false,
+    "packageInstall": false,
+    "binaryDownload": false,
+    "credentialGeneration": false,
+    "sourceEngineChange": false,
+    "apple": false,
+    "cleanup": false
+  },
+  "source": {
+    "node": {
+      "repository": "https://github.com/anyproto/any-sync-node",
+      "upstreamCommit": "1a106249898493171fb704dc28f60a63036fee81",
+      "upstreamVersion": "v0.13.5",
+      "candidateCommit": "c5611f06d1df51473a1bf578c286485a09c0065b",
+      "worktree": "/mnt/development/projects/pro02-managed-network-node-20261202",
+      "status": "SOURCE_ONLY_NOT_COMPILED",
+      "declaredAnySync": "v0.13.6",
+      "requiresWorkspaceOverride": true
+    },
+    "sharedSync": {
+      "nativeAggregate": "3bbfc6252bfbea125d2fea39409b27a23b984de5",
+      "actuallyExecutedNodeConfSource": "3dcb04a223429f8a5b25c7163225a2f89924091e",
+      "transportCode": "297b926fd94e38c9c23d6c139157387aa5397682",
+      "rawACLCode": "3a5f43baab4f7dd63b9898e29196b32cf298ce66",
+      "module": "github.com/anyproto/any-sync",
+      "upstreamVersion": "v0.13.8",
+      "worktree": "/mnt/development/projects/pro02-managed-native-policy-20261202/sync",
+      "qualificationPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/LOCAL-QUALIFICATION.json",
+      "liveNetworkQualified": false,
+      "tree": "b20e19bb5848c4680e94ad51859649358930e006",
+      "localCohortCarrier": "957331a209218be39f80cb97b4d89e7dd7755b53",
+      "productionComparison": "git diff 957..3bb -- sync: only deletion of managed_read_node_configuration_test.go; production shared-sync bytes identical"
+    },
+    "coordinator": {
+      "repository": "https://github.com/anyproto/any-sync-coordinator",
+      "version": "v0.13.2",
+      "commit": "7948962800b7662dcf4ba0e224bf38fcc5e83877",
+      "tree": "ee842fc997df83cbf745c5b66c0d08f804b6c454",
+      "go": "1.26.0",
+      "anySync": "v0.13.8",
+      "mongoDriver": "v1.17.9",
+      "sourceInspected": true
+    },
+    "consensus": {
+      "repository": "https://github.com/anyproto/any-sync-consensusnode",
+      "version": "v0.13.3",
+      "commit": "9f3486a3e2ba0a50855db4b50c5ef71a3f362ba5",
+      "tree": "60966450c7aad0b854d7f13b20d899c1c37a4fce",
+      "go": "1.26.0",
+      "anySync": "v0.13.6",
+      "mongoDriver": "v1.17.9",
+      "sourceInspected": true
+    },
+    "anyconf": {
+      "repository": "https://github.com/anyproto/any-sync-tools",
+      "version": "v0.6.1",
+      "commit": "e7ed309323b77049625f0cb7c97b04686b3ede3a",
+      "tree": "3dc33616c7092c6fc9e2dccf61214f0ee0e98184",
+      "go": "1.24.6",
+      "anySync": "v0.11.8",
+      "scope": "Offline original network/account configuration generation only; no runtime peer or ACL authority replacement",
+      "generationFilesIdenticalToCurrent": "9bfbcf756f538045b97ad53d1d1039fbe01bc6fd"
+    },
+    "composeReference": {
+      "repository": "https://github.com/anyproto/any-sync-dockercompose",
+      "commit": "960805aab318d45854f4cbd735fb28059d835573",
+      "usedAs": "Source reference for anyconf key wiring, confapply bootstrap, service dependency/data layout; not executed",
+      "mongoVersion": "7.0.28",
+      "serviceVersionDefaultsAreNotThisPlan": true
+    },
+    "sdkReference": {
+      "repository": "https://github.com/anyproto/any-sync-sdk",
+      "inspectedUpstream": "f9f93b9a1b50aeba1fcc7b729b54d53a2265bc2b",
+      "localRetainedNative": "83c26dd38283fcde12a0d257970b2eaf1551a039",
+      "localPath": "any/.runtime-artifacts/sdk-source/e2e",
+      "liveFixturePolicy": "Explicit generated NodeConfYAML required; no production/staging/dead-port fallback or skip-as-pass"
+    },
+    "finalComposedSDKAndSharedSync": {
+      "status": "CANDIDATE_PINNED_SERVICE_COMPOSITION_NOT_BUILT",
+      "nativeAggregate": "3bbfc6252bfbea125d2fea39409b27a23b984de5",
+      "sdkTree": "245680f986e8f19b41ea61202889c62255eff654",
+      "owner": "PRO-02 root",
+      "qualification": "Parent reports actual SDK Peer2 PASS on 3c5db06 successor (test/docs delta), 2026-12-02 04:07Z; exact sealed receipt pending. Service MVS/node/coordinator/consensus and native StartBound remain NOT_RUN.",
+      "mustUpdateIfParentFreezesSuccessor": true
+    }
+  },
+  "downloads": {
+    "coordinator": {
+      "release": "v0.13.2",
+      "name": "any-sync-coordinator-0.13.2.linux-amd64.tgz",
+      "url": "https://github.com/anyproto/any-sync-coordinator/releases/download/v0.13.2/any-sync-coordinator-0.13.2.linux-amd64.tgz",
+      "bytes": 31727552,
+      "sha256": "ab0428a845075f1dd1fb9ded2074436d65977c386ce8ebdd26569e556f729ebe",
+      "downloaded": false,
+      "selection": "Inventory only, source build selected"
+    },
+    "consensus": {
+      "release": "v0.13.3",
+      "name": "any-sync-consensusnode-0.13.3.linux-amd64.tgz",
+      "url": "https://github.com/anyproto/any-sync-consensusnode/releases/download/v0.13.3/any-sync-consensusnode-0.13.3.linux-amd64.tgz",
+      "bytes": 13645798,
+      "sha256": "e6f1070ba478be21d8e86aba36394a44bcd1fa751deb34ac3a648f63459e43dc",
+      "downloaded": false,
+      "selection": "Inventory only, source build selected"
+    },
+    "anyconfTools": {
+      "release": "v0.6.1",
+      "name": "any-sync-tools-0.6.1.linux-amd64.tgz",
+      "url": "https://github.com/anyproto/any-sync-tools/releases/download/v0.6.1/any-sync-tools-0.6.1.linux-amd64.tgz",
+      "bytes": 46029768,
+      "sha256": "25aee60898fda1a162d2406eec63ccaa96be6b3a89f1863f7ef08ebc7e58782c",
+      "downloaded": false
+    },
+    "mongo": {
+      "version": "8.0.38",
+      "sourceCommit": "b2f7afe3a6838999fd375c7a7ea678189f795568",
+      "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-8.0.38.tgz",
+      "sha256": "2885d4382bd47b96bfaf3edc7dec0ef44463e3e2a79479f584d20deb6182cda9",
+      "bytes": 105803359,
+      "downloaded": false
+    },
+    "mongosh": {
+      "release": "v2.14.3",
+      "name": "mongosh-2.14.3-linux-x64-openssl3.tgz",
+      "url": "https://github.com/mongodb-js/mongosh/releases/download/v2.14.3/mongosh-2.14.3-linux-x64-openssl3.tgz",
+      "bytes": 91449030,
+      "sha256": "def63b72a7f3af042f0fb9f4cfa28669efc933ea5d718fd8210d7eba519706c0",
+      "downloaded": false
+    }
+  },
+  "go": {
+    "path": "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "size": 17256487,
+    "sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+    "ELF_machine": 62,
+    "version": {
+      "exit": 0,
+      "stdout": "go version go1.27.4 linux/amd64\n",
+      "stderr": ""
+    }
+  },
+  "buildPlan": {
+    "status": "NOT_RUN",
+    "originalEntryPoints": [
+      {
+        "role": "tree",
+        "source": "c5611f06d1df51473a1bf578c286485a09c0065b",
+        "module": "github.com/anyproto/any-sync-node",
+        "package": "./cmd",
+        "binaryCount": 1,
+        "processCount": 3
+      },
+      {
+        "role": "coordinator",
+        "source": "7948962800b7662dcf4ba0e224bf38fcc5e83877",
+        "module": "github.com/anyproto/any-sync-coordinator",
+        "package": "./cmd/coordinator"
+      },
+      {
+        "role": "confapply",
+        "source": "7948962800b7662dcf4ba0e224bf38fcc5e83877",
+        "module": "github.com/anyproto/any-sync-coordinator",
+        "package": "./cmd/confapply"
+      },
+      {
+        "role": "consensus",
+        "source": "9f3486a3e2ba0a50855db4b50c5ef71a3f362ba5",
+        "module": "github.com/anyproto/any-sync-consensusnode",
+        "package": "./cmd"
+      }
+    ],
+    "GOTOOLCHAIN": "local",
+    "GOPATH": "/home/ubuntu/go",
+    "GOMODCACHE": "/home/ubuntu/go/pkg/mod",
+    "GOCACHE": "/home/ubuntu/.cache/go-build",
+    "GOPROXYInitial": "off",
+    "GOMAXPROCS": 2,
+    "goBuildP": 2,
+    "CGO_ENABLED": 1,
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "workFile": "One new per-run external go.work listing exact node, coordinator, consensus, 3bb sync and 3bb SDK modules. Keep original module manifests and existing workspaces unchanged. All four runtime/control binaries use this one main-module graph and original packages; anyconf remains standalone offline original release.",
+    "moduleGate": "Inspect go list -m -json all and original packages with readonly module intent before build; require any-sync resolves to the exact local reviewed tree. Record MVS selection, module checksums, go version -m for each binary, executable SHA-256 and unchanged source/lock hashes. A missing module/checksum requires separate bounded original dependency acquisition, not a silent graph update.",
+    "compatibility": "Declared co sync0.13.8, node+cons sync0.13.6, common module Go1.26, SDK Go1.26.2; actual Go1.27.4. These facts justify a compile attempt only; package/runtime compatibility is not yet qualified.",
+    "downloads": "Official coordinator/consensus release archives are immutable provenance/fallback inventory, not selected runtime binaries. Build those services and confapply from exact original source against the common reviewed sync. Mongo, mongosh and offline anyconf archives remain selected download candidates."
+  },
+  "runtime": {
+    "root": "/mnt/development/runtime/pro02-managed-network-live-20261202",
+    "owner": "Existing ubuntu account; no new user or global service registration",
+    "directoryMode": "0700",
+    "privateFileMode": "0600",
+    "roles": [
+      {
+        "name": "tree-1",
+        "role": "tree",
+        "tcp": 4430,
+        "quic": 5430,
+        "control": 18401,
+        "metrics": 19401,
+        "accountFile": "account0.yml",
+        "listenHost": "127.0.0.1",
+        "advertisedAddresses": [
+          "127.0.0.1:4430",
+          "quic://127.0.0.1:5430"
+        ],
+        "configPath": "/mnt/development/runtime/pro02-managed-network-live-20261202/private/config/tree-1.yml",
+        "networkStorePath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/tree-1/network",
+        "storage": {
+          "legacyPath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/tree-1/legacy",
+          "anyStorePath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/tree-1/any-store",
+          "anyStoreSynchronous": "full"
+        }
+      },
+      {
+        "name": "tree-2",
+        "role": "tree",
+        "tcp": 4431,
+        "quic": 5431,
+        "control": 18402,
+        "metrics": 19402,
+        "accountFile": "account1.yml",
+        "listenHost": "127.0.0.1",
+        "advertisedAddresses": [
+          "127.0.0.1:4431",
+          "quic://127.0.0.1:5431"
+        ],
+        "configPath": "/mnt/development/runtime/pro02-managed-network-live-20261202/private/config/tree-2.yml",
+        "networkStorePath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/tree-2/network",
+        "storage": {
+          "legacyPath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/tree-2/legacy",
+          "anyStorePath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/tree-2/any-store",
+          "anyStoreSynchronous": "full"
+        }
+      },
+      {
+        "name": "tree-3",
+        "role": "tree",
+        "tcp": 4432,
+        "quic": 5432,
+        "control": 18403,
+        "metrics": 19403,
+        "accountFile": "account2.yml",
+        "listenHost": "127.0.0.1",
+        "advertisedAddresses": [
+          "127.0.0.1:4432",
+          "quic://127.0.0.1:5432"
+        ],
+        "configPath": "/mnt/development/runtime/pro02-managed-network-live-20261202/private/config/tree-3.yml",
+        "networkStorePath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/tree-3/network",
+        "storage": {
+          "legacyPath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/tree-3/legacy",
+          "anyStorePath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/tree-3/any-store",
+          "anyStoreSynchronous": "full"
+        }
+      },
+      {
+        "name": "coordinator",
+        "role": "coordinator",
+        "tcp": 4830,
+        "quic": 5830,
+        "control": null,
+        "metrics": 19404,
+        "accountFile": "account3.yml",
+        "listenHost": "127.0.0.1",
+        "advertisedAddresses": [
+          "127.0.0.1:4830",
+          "quic://127.0.0.1:5830"
+        ],
+        "configPath": "/mnt/development/runtime/pro02-managed-network-live-20261202/private/config/coordinator.yml",
+        "networkStorePath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/coordinator/network"
+      },
+      {
+        "name": "consensus",
+        "role": "consensus",
+        "tcp": 4530,
+        "quic": 5530,
+        "control": null,
+        "metrics": 19405,
+        "accountFile": "account4.yml",
+        "listenHost": "127.0.0.1",
+        "advertisedAddresses": [
+          "127.0.0.1:4530",
+          "quic://127.0.0.1:5530"
+        ],
+        "configPath": "/mnt/development/runtime/pro02-managed-network-live-20261202/private/config/consensus.yml",
+        "networkStorePath": "/mnt/development/runtime/pro02-managed-network-live-20261202/data/consensus/network"
+      }
+    ],
+    "mongo": {
+      "version": "8.0.38",
+      "platform": "ubuntu2404-x86_64",
+      "deploymentDeviation": "Official compose pins Mongo7.0.28; original Mongo7 native Ubuntu support does not include Noble. Mongo8 Noble is explicitly different and requires actual service/transaction acceptance.",
+      "replicaSet": "pro02_managed_rs",
+      "bindIp": "127.0.0.1",
+      "port": 27017,
+      "memberHostname": "localhost:27017",
+      "wiredTigerCacheGiB": 0.5,
+      "authorization": "enabled",
+      "keyFile": "private/mongo/member.key (fresh original Mongo keyfile; owner-only, same uid as mongod)",
+      "bootstrap": "Original keyfile/localhost exception on a fresh empty replica set only, initiate one member, wait actual primary, create first private user-admin then authenticate; never disable authorization or alter an existing DB.",
+      "credentials": "Fresh random local synthetic passwords and keyfile generated directly on approved host into0700 private directory/0600 files (Mongo keyfile0400). No secret in argv, environment dumps, public logs, Git or archive packet.",
+      "users": [
+        {
+          "name": "pro02_bootstrap",
+          "authSource": "admin",
+          "roles": [
+            {
+              "role": "userAdminAnyDatabase",
+              "db": "admin"
+            },
+            {
+              "role": "clusterAdmin",
+              "db": "admin"
+            }
+          ],
+          "use": "Private provisioning/RS status only; never given to service/SDK"
+        },
+        {
+          "name": "pro02_coordinator",
+          "authSource": "pro02_managed_coordinator",
+          "roles": [
+            {
+              "role": "readWrite",
+              "db": "pro02_managed_coordinator"
+            }
+          ],
+          "use": "Original coordinator and confapply"
+        },
+        {
+          "name": "pro02_consensus",
+          "authSource": "pro02_managed_consensus",
+          "roles": [
+            {
+              "role": "readWrite",
+              "db": "pro02_managed_consensus"
+            }
+          ],
+          "use": "Original consensus including collection creation/transactions/change stream"
+        },
+        {
+          "name": "pro02_probe",
+          "authSource": "pro02_managed_bootstrap_probe",
+          "roles": [
+            {
+              "role": "readWrite",
+              "db": "pro02_managed_bootstrap_probe"
+            }
+          ],
+          "use": "Separate positive/negative transaction/auth readiness; no native ACL mutation"
+        }
+      ],
+      "uriTemplate": "mongodb://<percent-encoded-user>:<percent-encoded-password>@localhost:27017/<service-db>?replicaSet=pro02_managed_rs&authSource=<service-db>&authMechanism=SCRAM-SHA-256&w=majority",
+      "originalSupport": "Coordinator db.Init and consensus db.Run both use mongo.Connect(options.Client().ApplyURI(conf.Connect)); both original config structs expose connect and database. No service code change required for authentication.",
+      "requiredReadiness": [
+        "Authenticated primary status",
+        "Service DB user cannot read another service DB",
+        "Unauthenticated read/write rejected after first user",
+        "Original majority transaction commit exact records + abort no records",
+        "Consensus actual change-stream and original service start succeeds"
+      ],
+      "stopPolicy": "If a scoped role lacks a required native DB action, preserve original error and review a precise role adjustment; no noauth fallback or unreviewed broad user grant."
+    },
+    "optionalServicesExcluded": [
+      "any-sync-filenode",
+      "Redis/RedisBloom",
+      "S3/MinIO/Garage",
+      "payments",
+      "push service",
+      "Docker/Podman",
+      "remote metrics"
+    ],
+    "nodeFeatures": {
+      "s3StoreEnabled": false,
+      "archiveEnabled": false,
+      "changingTreeTopology": false,
+      "pprofEnvironmentUnset": true,
+      "advertiseManagedReadPolicyDefault": false,
+      "managedPolicyCandidateOnlyAfterFullClosure": "pinkha-managed-read-acl-v1"
+    },
+    "executablePaths": {
+      "coordinator": "/mnt/development/runtime/pro02-managed-network-live-20261202/bin/any-sync-coordinator",
+      "confapply": "/mnt/development/runtime/pro02-managed-network-live-20261202/bin/any-sync-confapply",
+      "consensus": "/mnt/development/runtime/pro02-managed-network-live-20261202/bin/any-sync-consensusnode",
+      "node": "/mnt/development/runtime/pro02-managed-network-live-20261202/bin/any-sync-node",
+      "anyconf": "/mnt/development/runtime/pro02-managed-network-live-20261202/bin/anyconf",
+      "mongod": "/mnt/development/runtime/pro02-managed-network-live-20261202/bin/mongod",
+      "mongosh": "/mnt/development/runtime/pro02-managed-network-live-20261202/bin/mongosh"
+    },
+    "sdkFixtureTopology": {
+      "scope": "Tree-backed live ACL only; independently accepted direct-peer cohort is separate",
+      "publicSettings": {
+        "P2P.Enabled": false,
+        "P2P.LocalDiscovery": false,
+        "P2P.Global.Enabled": false
+      },
+      "explicitlyFalseRequired": true,
+      "originalSource": "3bb any/.runtime-artifacts/sdk-source/internal/anysyncx/p2pserver.go Run returns before start if !cfg.IsEnabled()",
+      "sourceSHA256": "e8a762452a30915f714f8e7d007f72f4b9800d96e43809649397ddcbafefbf80",
+      "configuredNodePoolPreserved": true,
+      "noNamespaceOrFirewallChange": true,
+      "runtimeReadiness": "All four SDKs report listenerStarted=false, disabled local/global discovery; no outbound external peer/staging route. All original service endpoints exact loopback. Fail if mismatch."
+    }
+  },
+  "bootstrapOrder": [
+    "Acquire exact original sources/artifacts and record Git trees, SHA-256, ELF/dynamic dependency checks. Freeze reviewed sharedsync/SDK successor and compile four original service/control packages from one pinned external workspace.",
+    "Create a fresh owned private runtime directory; prove each intended listener is available and no existing owner is displaced.",
+    "Run original anyconf create-network and generate-nodes (3tree+coordinator+consensus); copy original generated network ID/signing authority to exact roles following original compose, retain original peer keys; private modes and no logged keys.",
+    "Validate every listen/advertise/control/metric endpoint is exact loopback; initialize fresh Mongo keyfile+auth config.",
+    "Start one mongod with authorization/keyfile enabled. Original localhost exception initializes one-member RS and first private administrator; then authenticated creation of separate service/probe DB users.",
+    "Run actual authenticated majority transaction commit+abort, forbidden cross-DB and unauthenticated denial checks; require original replica-set primary and change-stream capability.",
+    "Run original any-sync-confapply -c private/config/coordinator.yml -n private/config/network.yml -e once with coordinator DB credentials; retain actual assigned configuration ID/epoch; never -force.",
+    "Start original coordinator, original consensus, then three original Tree processes with exact loopback endpoints and original TLS/signatures. Advertise managed read policy only in Tree/private SDK fixture config.",
+    "Read actual coordinator-served network ID/configuration ID/epoch and exact peer-role/address ring; derive public client YAML from that actual result, not stale generated IDs.",
+    "Run only separately reviewed real Tree-backed ACL fixture with explicit config/receipt hashes and public P2P/local/global explicitly false. No SDK listener, missing-config skip, dead-port fallback, mocked coordinator or direct ACL database writes."
+  ],
+  "fixtureInputContract": {
+    "requiredExplicitConfigPath": true,
+    "configFormat": "Original flattened nodeconf YAML (networkId, configuration id/creationTime/epoch when served, nodes peerId/types/addresses)",
+    "mustVerify": [
+      "Exact active deployment receipt and fixture source pin",
+      "NetworkID+actual coordinator-served configuration ID/epoch",
+      "Exactly3 tree,1coordinator,1consensus; generated peerIDs and loopback endpoints; nofile roles",
+      "Exact node binary hash, reviewed shared-sync/SDK hashes and policy selection",
+      "Original typed SDK accounts and real signed ACL grant/remove, never direct database ACL edits",
+      "Tree-backed actual native delivery separately observed; every serving instance's current signed ACL frontier recorded before revocation denial",
+      "All four SDKs explicitly disable P2P, local discovery and global discovery; original status reports no listener"
+    ],
+    "forbidden": [
+      "Default production or staging config",
+      "Dead-port local fixture as live authority",
+      "Skip counts as PASS",
+      "Caller asserted peer/account authority",
+      "Server private signing keys or Mongo secrets in fixture/public receipts"
+    ],
+    "environmentNames": {
+      "clientConfig": "PINKHA_MANAGED_ACL_CLIENT_CONFIG",
+      "clientConfigSHA256": "PINKHA_MANAGED_ACL_CLIENT_CONFIG_SHA256",
+      "deploymentReceipt": "PINKHA_MANAGED_ACL_DEPLOYMENT_RECEIPT",
+      "deploymentReceiptSHA256": "PINKHA_MANAGED_ACL_DEPLOYMENT_RECEIPT_SHA256",
+      "evidenceDirectory": "PINKHA_MANAGED_ACL_EVIDENCE_DIR"
+    },
+    "authPolicy": "Fixture receives public client NodeConf and private deployment receipt path/hash only; no Mongo/service signing key; native ACL roles admin/M1/M2/foreign are independently generated real SDK accounts.",
+    "schema": "pinkha-managed-live-acl-deployment-v1",
+    "requiredState": "ready_for_acceptance",
+    "publicReceipt": {
+      "required": [
+        "schema",
+        "state",
+        "clientConfigSHA256",
+        "configurationID",
+        "networkID",
+        "epoch",
+        "nativeSourceCommit",
+        "sharedSyncSourceCommit",
+        "nodeSourceCommit",
+        "coordinatorCommit",
+        "consensusCommit",
+        "nodes"
+      ],
+      "nodesExactly": 5,
+      "nodeFields": [
+        "peerID",
+        "role",
+        "addresses",
+        "processID",
+        "processStartTicks",
+        "executableSHA256"
+      ],
+      "excludedNodeRole": "Mongo is outside the five-node native ring; separate private bootstrap readiness may be recorded without secrets",
+      "checks": "Fixture reads only those exact five process identities/executable hashes, actual authenticated coordinator NetworkConfiguration and genuine transport context policy. Receipt assertions are not authority."
+    }
+  },
+  "planningBudget": {
+    "status": "ESTIMATE_NOT_MEASURED",
+    "freshOwnedDiskGiB": 6,
+    "combinedRuntimeRAMGiB": 4,
+    "maxAdditionalBuildRAMGiB": 2,
+    "downloadBytes": 288655507,
+    "freshFitRequired": true,
+    "parentInitialObservedFreeDiskBytes": 26090057728,
+    "parentInitialObservedMemAvailableKiB": 14159612,
+    "observationSource": "Parent's bounded inventory at task assignment; not claimed current at deployment.",
+    "runtimeGiB": 4,
+    "transientBuildGiB": 2,
+    "incrementalDiskGiB": 6,
+    "source": "Planning estimate, not measured runtime memory or admission. One serial 1–2-job original Go build producer and six runtime daemons plus four SDK roles.",
+    "selectedArchiveDownloadBytes": 243282157,
+    "allListedArchiveDownloadBytes": 288655507
+  },
+  "prerequisites": {
+    "alreadyVerified": [
+      "Linuxamd64 Go1.27.4 de0ae3e0... version exit0",
+      "GCC/G++ and core OpenSSL/curl/lzma runtime packages",
+      "Original c561 source and local-qualified957 shared-sync source"
+    ],
+    "absentInInspectedScope": [
+      "coordinator/consensus/anyconf/node executables",
+      "mongod/mongosh",
+      "Docker/Podman",
+      "cached coordinator/consensus/tools module trees"
+    ],
+    "beforeStart": [
+      "Parent reviews this exact deployment plan and Tree-only/authenticated Mongo bootstrap scope",
+      "Acquire immutable original sources/Mongo/mongosh/offline anyconf artifacts, verify hashes/ELF/dependencies; no OS package install implied",
+      "Freeze final sharedsync/SDK policy pin (3bb production candidate, parent successor receipt pending) and compile original node/coordinator/consensus/confapply with one pinned external module graph",
+      "Keep all newly generated private keys/configs0700/0600 (Mongo keyfile0400) and no secrets in logs/Git",
+      "Fresh resource checks and exact loopback endpoint/process ownership proof",
+      "Actual auth/replica-set/transaction/service readiness before live ACL fixture"
+    ],
+    "documentedMongoDependencyGaps": [
+      "libsasl2-modules: not installed",
+      "libsasl2-modules-gssapi-mit: not installed"
+    ]
+  },
+  "stopAndCustody": {
+    "beforeSignal": "Validate recorded PID+uid+proc starttime+exe/hash+unique config path against the owned process; PID reuse or mismatch aborts.",
+    "order": [
+      "Close/drain owned SDK clients",
+      "SIGTERM exactly ownedTreePIDs and wait",
+      "SIGTERM exact consensus/coordinator and wait",
+      "SIGTERM exact mongod and wait for clean checkpoint"
+    ],
+    "forbidden": [
+      "pkill/killall or matching process name alone",
+      "foreign processes",
+      "global daemon/service changes",
+      "rm/db retirement before qualified custody",
+      "archive upload of keys/private configs"
+    ],
+    "publicEvidence": "Sanitized source/binary/input/config-public hashes, process ownership, loopback listeners, DB replica/transaction outcomes, original confapply output, test outcomes. Private logs/native state stay under0700/0600 on failure.",
+    "namespace": "No namespace is used in the approved Tree-only topology"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "status": "READ_ONLY_INVENTORY_NO_DEPLOYMENT",
+  "host": "development-server",
+  "platform": "Ubuntu 24.04.5 x86_64",
+  "historicalParentCapacity": {
+    "freeDiskBytes": 26090057728,
+    "memAvailableKiB": 14159612,
+    "notCurrentAdmission": true
+  },
+  "serviceAbsence": "Parent observed no any-sync/mongod/redis/dockerd processes or expected ports4430–4432/4530/4830/27017/6379 at assignment; node and binary directory inventory found no original daemon executables. No claim this observation remains fresh at startup.",
+  "linuxGo": {
+    "path": "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "size": 17256487,
+    "sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+    "ELF_machine": 62,
+    "version": {
+      "exit": 0,
+      "stdout": "go version go1.27.4 linux/amd64\n",
+      "stderr": ""
+    }
+  },
+  "packages": {
+    "exit": 1,
+    "stdout": "g++ 4:13.2.0-7ubuntu1 install ok installed\ngcc 4:13.2.0-7ubuntu1 install ok installed\nlibcurl4t64 8.5.0-2ubuntu10.16 install ok installed\nliblzma5 5.6.1+really5.4.5-1ubuntu0.4 install ok installed\nlibsnappy1v5 1.1.10-1build1 install ok installed\nlibssl3t64 3.0.13-0ubuntu3.16 install ok installed\n",
+    "stderr": "dpkg-query: no packages found matching mongodb-org-server\ndpkg-query: no packages found matching mongodb-org-shell\ndpkg-query: no packages found matching mongodb-mongosh\n"
+  },
+  "mongoPackageInventory": {
+    "exit": 1,
+    "out": "libgssapi-krb5-2 1.20.1-6ubuntu2.12 install ok installed\nlibldap2 2.6.10+dfsg-0ubuntu0.24.04.1 install ok installed\nlibsasl2-2 2.1.28+dfsg1-5ubuntu3.2 install ok installed\nlibsasl2-modules  unknown ok not-installed\nlibwrap0 7.6.q-33 install ok installed\nopenssl 3.0.13-0ubuntu3.16 install ok installed\n",
+    "err": "dpkg-query: no packages found matching libsasl2-modules-gssapi-mit\n"
+  },
+  "sharedSyncProductionComparison": {
+    "exit": 0,
+    "stdout": "D\tsync/commonspace/sync/objectsync/managed_read_node_configuration_test.go\n",
+    "stderr": ""
+  },
+  "sdkTreeOnlyWitness": {
+    "any/.runtime-artifacts/sdk-source/internal/anysyncx/p2pserver.go": {
+      "exit": 0,
+      "sha256": "e8a762452a30915f714f8e7d007f72f4b9800d96e43809649397ddcbafefbf80",
+      "selected": "75: \tstarted bool\n76: }\n77: \n78: func newP2PServer(cfg config.P2P, dataDir string) *p2pServer {\n79: \treturn &p2pServer{cfg: cfg, portFile: filepath.Join(dataDir, portFileName)}\n80: }\n81: \n82: func (s *p2pServer) Init(a *app.App) error {\n83: \tif s.quic == nil {\n84: \t\ts.quic = a.MustComponent(quic.CName).(quic.Quic)\n85: \t}\n86: \tif s.yamux == nil {\n87: \t\ts.yamux = a.MustComponent(yamux.CName).(yamux.Yamux)\n88: \t}\n89: \treturn nil\n90: }\n91: \n92: func (s *p2pServer) Name() string { return p2pServerCName }\n93: \n94: func (s *p2pServer) Run(ctx context.Context) error {\n95: \tif !s.cfg.IsEnabled() {\n96: \t\treturn nil\n97: \t}\n98: \tif err := s.start(ctx); err != nil {\n99: \t\tp2pLog.WarnCtx(ctx, \"p2p listeners not started\", zap.Error(err))\n100: \t}\n101: \treturn nil\n102: }\n103: \n104: func (s *p2pServer) Close(_ context.Context) error { return nil }\n105: \n106: // Port returns the bound listen port; zero when not started.\n107: func (s *p2pServer) Port() int {\n108: \ts.mu.Lock()\n109: \tdefer s.mu.Unlock()\n110: \treturn s.port"
+    },
+    "any/.runtime-artifacts/sdk-source/internal/anysyncx/app.go": {
+      "exit": 0,
+      "sha256": "c2cb2d1e6c353a84895fb3095902813086d509fe6e99cb6a23be264853c0361e",
+      "selected": "359: \t\texchange:           exchange,\n360: \t\taddrBook:           addrBook,\n361: \t\tglobal:             global,\n362: \t\tp2pEnabled:         p2pCfg.IsEnabled(),\n363: \t\tglobalEnabled:      globalEnabled,\n364: \t\theadCache:          newHeadCache(),\n365: \t\tsyncStatus:         syncstatus.NewService(),\n366: \t\tsyncers:            map[string]*treeSyncerAdapter{},\n367: \t\ttreeLimits:         newPeerLimits(),\n368: \t\tkeys:               keys,\n994: \tst := sdkp2p.Status{\n995: \t\tPeerId:          a.keys.PeerId,\n996: \t\tEnabled:         a.p2pEnabled,\n997: \t\tLocalDiscovery:  a.discovery.Enabled(),\n998: \t\tListenerStarted: a.p2pServer.Started(),\n999: \t\tPort:            a.p2pServer.Port(),\n1000: \t\tPossibility:     a.discovery.Possibility(),\n1001: \t\tState:           p2pStateFor(a.p2pEnabled, a.globalEnabled, a.discovery.Possibility(), allPeers, a.peerStore.AllGlobalPeers(), pickable),\n1002: \t\tGlobal:          sdkp2p.GlobalStatus{Enabled: a.globalEnabled},"
+    }
+  },
+  "earlierSourceAudit": {
+    "directory": "/mnt/development/projects/evidence/pro02-managed-network-authorization-20261202/source-audit-r1",
+    "auditSHA256": "eb22c9190ad45b9bf783a2ca1ce20900b32b716b534fcf88532df495b706fb44",
+    "receiptSHA256": "c54d4e1e112bf34d31f1798e46118e22fb17754742a7523c6f49a0fe916f901d"
+  },
+  "executedLocalCohortCarrier": "957331a209218be39f80cb97b4d89e7dd7755b53",
+  "noArtifactDownload": true,
+  "noPortOrServiceChange": true,
+  "noAppleOperation": true
+}
