@@ -1,0 +1,1352 @@
+{
+  "schema": "pinkha-original-network-services-build-custody/1",
+  "status": "ORIGINAL_SERVICES_BUILD_PASS_NOT_RUNTIME_ACCEPTED",
+  "controllerCommit": "2ac6ed4ce7114d67755c3f1872c1a7daaa58e0d0",
+  "nativeSourceCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+  "sources": {
+    "native": {
+      "head": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+      "tree": "aa0aabccc24d121c776c9d595eb8ea88e4044826",
+      "trackedStatus": "",
+      "pinnedInputs": {
+        "files": 5258,
+        "bytes": 93680617,
+        "gitBodyAndModeVerified": true,
+        "membershipSHA256": "951bdee09f5651dbcfa660343449fc938df79e2a940f4e17112d0a885d3c16d8"
+      }
+    },
+    "node": {
+      "head": "c5611f06d1df51473a1bf578c286485a09c0065b",
+      "tree": "1e3c7de43c3882f59a89e4770f988ff1cd4f76f8",
+      "trackedStatus": "",
+      "pinnedInputs": {
+        "files": 137,
+        "bytes": 839179,
+        "gitBodyAndModeVerified": true,
+        "membershipSHA256": "3a367fe9806c8d4176318e0e8ec3444d5220369980fb5c17908e839e920d71a8"
+      }
+    },
+    "coordinator": {
+      "head": "7948962800b7662dcf4ba0e224bf38fcc5e83877",
+      "tree": "ee842fc997df83cbf745c5b66c0d08f804b6c454",
+      "trackedStatus": "",
+      "pinnedInputs": {
+        "files": 71,
+        "bytes": 338275,
+        "gitBodyAndModeVerified": true,
+        "membershipSHA256": "7ae2fda503632dd90940afeb633e47a5682a3bba1ad89a777615f811dff0e6a7"
+      }
+    },
+    "consensus": {
+      "head": "9f3486a3e2ba0a50855db4b50c5ef71a3f362ba5",
+      "tree": "60966450c7aad0b854d7f13b20d899c1c37a4fce",
+      "trackedStatus": "",
+      "pinnedInputs": {
+        "files": 36,
+        "bytes": 110748,
+        "gitBodyAndModeVerified": true,
+        "membershipSHA256": "bcdc3bd688ffcd20529cc5c5e3c7e18dbf038290e47f5d8b47880e9f4cc58788"
+      }
+    }
+  },
+  "moduleGraph": {
+    "mainModules": [
+      {
+        "Path": "github.com/anyproto/any",
+        "Main": true,
+        "Dir": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/native/any",
+        "GoMod": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/native/any/go.mod",
+        "GoVersion": "1.27.1"
+      },
+      {
+        "Path": "github.com/anyproto/any-sync",
+        "Main": true,
+        "Dir": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/native/sync",
+        "GoMod": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/native/sync/go.mod",
+        "GoVersion": "1.26.0"
+      },
+      {
+        "Path": "github.com/anyproto/any-sync-consensusnode",
+        "Main": true,
+        "Dir": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/consensus",
+        "GoMod": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/consensus/go.mod",
+        "GoVersion": "1.26.0"
+      },
+      {
+        "Path": "github.com/anyproto/any-sync-coordinator",
+        "Main": true,
+        "Dir": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/coordinator",
+        "GoMod": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/coordinator/go.mod",
+        "GoVersion": "1.26.0"
+      },
+      {
+        "Path": "github.com/anyproto/any-sync-node",
+        "Main": true,
+        "Dir": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/node",
+        "GoMod": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/node/go.mod",
+        "GoVersion": "1.26.0"
+      },
+      {
+        "Path": "github.com/anyproto/any-sync-sdk",
+        "Main": true,
+        "Dir": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/native/any/.runtime-artifacts/sdk-source",
+        "GoMod": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/native/any/.runtime-artifacts/sdk-source/go.mod",
+        "GoVersion": "1.26.2"
+      },
+      {
+        "Path": "github.com/anyproto/anytype-heart",
+        "Main": true,
+        "Dir": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/native/heart",
+        "GoMod": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/native/heart/go.mod",
+        "GoVersion": "1.26.5"
+      }
+    ],
+    "selectedModuleCount": 775,
+    "sha256": "d800d277b2b8225c8954d1f1788d381b0fb81e3104704bd6b71ec6097459ae57",
+    "bytes": 259396,
+    "workspaceSHA256": "c7384735e21528de36bc22583192aadf9b9cddeafa2152d1cf838f3323b7d1d5",
+    "workspaceSumSHA256": "85f7dd94c4a27705af3ef7540cc374d0d4abbbb355ef9f6013b45ad09a663bc2"
+  },
+  "originalLockFiles": {
+    "native/sync/go.mod": {
+      "sha256": "96983c2f5049da7d3498911edab02509fb2f29a7314951224b9f4095f70ece85",
+      "bytes": 4875
+    },
+    "native/sync/go.sum": {
+      "sha256": "e9a0cde84666cc9b41ef668b6e4960e892864704c44ad72b8370061c7679ab71",
+      "bytes": 31033
+    },
+    "native/heart/go.mod": {
+      "sha256": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661",
+      "bytes": 16328
+    },
+    "native/heart/go.sum": {
+      "sha256": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80",
+      "bytes": 133594
+    },
+    "native/any/go.mod": {
+      "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+      "bytes": 8371
+    },
+    "native/any/go.sum": {
+      "sha256": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948",
+      "bytes": 44111
+    },
+    "native/any/.runtime-artifacts/sdk-source/go.mod": {
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+      "bytes": 6001
+    },
+    "native/any/.runtime-artifacts/sdk-source/go.sum": {
+      "sha256": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052",
+      "bytes": 34431
+    },
+    "node/go.mod": {
+      "sha256": "d1f77717998838d1c6d7bfeb9eaa052953fdbbb1c5968a5a585c17e5d517f16a",
+      "bytes": 4130
+    },
+    "node/go.sum": {
+      "sha256": "2178c8b1e0f315c0b0c177f659d4f4b04e46fb30347f4432e7358dfe60c60364",
+      "bytes": 21849
+    },
+    "coordinator/go.mod": {
+      "sha256": "04eca652de17828a73ebc952b76d0d98feb7490e75053ae174095d1de6a93ff0",
+      "bytes": 4315
+    },
+    "coordinator/go.sum": {
+      "sha256": "587b6a3c2e212fb24d3588647533b381f24475e54fdfa192cea5bb19c8dc57f8",
+      "bytes": 24575
+    },
+    "consensus/go.mod": {
+      "sha256": "fc16091bfea08a691d2bc7f380bf6da6a30bedaca10a08c8440a14141afe4ac2",
+      "bytes": 3423
+    },
+    "consensus/go.sum": {
+      "sha256": "60e0e72e272ad14f5cf4804ae305c1d0a49437afde8e49828f4e0941a97181d5",
+      "bytes": 17495
+    },
+    "native/go.work": {
+      "sha256": "865cb1c5300767b9849ad3d2d669af239b66a50aeda717e4c4bda47e991a2672",
+      "bytes": 80
+    },
+    "native/go.work.sum": {
+      "sha256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+      "bytes": 27345
+    }
+  },
+  "originalInputsUnchanged": true,
+  "products": [
+    {
+      "role": "node",
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-node",
+      "binaryBytes": 50526460,
+      "binarySHA256": "3c15d9c2f1702153b5b60ae44349c747a6fab81e002ebfed7c5bb99c14eed12c",
+      "build": {
+        "name": "build-node-online",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-buildvcs=true",
+          "-o",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-node",
+          "./cmd"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/node",
+        "startedUTC": "2026-12-02T04:50:05.114860+00:00",
+        "finishedUTC": "2026-12-02T04:53:17.047267+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-node-online.log",
+        "logSHA256": "a93c57db8659ed34b04f7ca3294a886794d1ef08f54d9355e7b482667415b631",
+        "logBytes": 234,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:50:05.115055+00:00",
+          "diskFreeBytes": 30343401472,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14573480 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:17.049224+00:00",
+          "diskFreeBytes": 28785582080,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14025016 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "versionM": {
+        "name": "version-m-node",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "version",
+          "-m",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-node"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:18.039539+00:00",
+        "finishedUTC": "2026-12-02T04:53:18.086014+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-node.log",
+        "logSHA256": "7e4f200f65509244756c1a54e25f56a0e3d30bd212af85e8501fc3761b41bce7",
+        "logBytes": 8113,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:18.039928+00:00",
+          "diskFreeBytes": 28785582080,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14019528 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:18.086626+00:00",
+          "diskFreeBytes": 28785573888,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14019840 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ldd": {
+        "name": "ldd-built-node",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-node"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:18.092394+00:00",
+        "finishedUTC": "2026-12-02T04:53:18.134994+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-node.log",
+        "logSHA256": "02fb685e625c2fd12c01e6b97cf07a7c4f37366c7dff05ec1a94e8c302bb80aa",
+        "logBytes": 155,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:18.092632+00:00",
+          "diskFreeBytes": 28785569792,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14019840 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:18.135755+00:00",
+          "diskFreeBytes": 28785565696,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14027996 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ELF": "ELF64 little-endian EM_X86_64"
+    },
+    {
+      "role": "coordinator",
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-coordinator",
+      "binaryBytes": 42246290,
+      "binarySHA256": "961592b8392879760253fdb6c3ad1e17ea2a58ac139de4b63fba6ee762504d8c",
+      "build": {
+        "name": "build-coordinator-online",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-buildvcs=true",
+          "-o",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-coordinator",
+          "./cmd/coordinator"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/coordinator",
+        "startedUTC": "2026-12-02T04:53:18.362632+00:00",
+        "finishedUTC": "2026-12-02T04:53:49.000493+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-coordinator-online.log",
+        "logSHA256": "f391a032fcd4e6247bcdb16bb3546045035ae1488fa32273512419dec07f09c0",
+        "logBytes": 410,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:18.362895+00:00",
+          "diskFreeBytes": 28785553408,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14028256 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:49.000935+00:00",
+          "diskFreeBytes": 29068328960,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397908 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "versionM": {
+        "name": "version-m-coordinator",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "version",
+          "-m",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-coordinator"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:49.799134+00:00",
+        "finishedUTC": "2026-12-02T04:53:49.822120+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-coordinator.log",
+        "logSHA256": "c081ce66f85b59241bfb4c6311381ec6c8f2b526f502a5065fe8d3102d765c50",
+        "logBytes": 8380,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:49.799399+00:00",
+          "diskFreeBytes": 29068316672,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14430464 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:49.822782+00:00",
+          "diskFreeBytes": 29068304384,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14430876 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ldd": {
+        "name": "ldd-built-coordinator",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-coordinator"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:49.827211+00:00",
+        "finishedUTC": "2026-12-02T04:53:49.848814+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-coordinator.log",
+        "logSHA256": "28f77a67bbbd5aa82c9f7484689d8a5d6d662eadb93c5bef3f5d094645c14161",
+        "logBytes": 155,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:49.827465+00:00",
+          "diskFreeBytes": 29068300288,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14430980 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:49.849344+00:00",
+          "diskFreeBytes": 29068296192,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14430824 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ELF": "ELF64 little-endian EM_X86_64"
+    },
+    {
+      "role": "confapply",
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-confapply",
+      "binaryBytes": 33758817,
+      "binarySHA256": "a3cbb8a721665ebff605e91a1810c567bdfe1e231d0b404ed67c725853ca3805",
+      "build": {
+        "name": "build-confapply-online",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-buildvcs=true",
+          "-o",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-confapply",
+          "./cmd/confapply"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/coordinator",
+        "startedUTC": "2026-12-02T04:53:50.034638+00:00",
+        "finishedUTC": "2026-12-02T04:53:53.672632+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-confapply-online.log",
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logBytes": 0,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:50.034875+00:00",
+          "diskFreeBytes": 29068288000,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14433932 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:53.672971+00:00",
+          "diskFreeBytes": 29033721856,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14372144 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "versionM": {
+        "name": "version-m-confapply",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "version",
+          "-m",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-confapply"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:54.400089+00:00",
+        "finishedUTC": "2026-12-02T04:53:54.412809+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-confapply.log",
+        "logSHA256": "ff345dda8b52eedf2bb06e73d1d88cd0bc261434c9f19922ab22c8e6bb3668eb",
+        "logBytes": 7788,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:54.400360+00:00",
+          "diskFreeBytes": 29033717760,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397080 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:54.413163+00:00",
+          "diskFreeBytes": 29033709568,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397104 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ldd": {
+        "name": "ldd-built-confapply",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-confapply"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:54.417017+00:00",
+        "finishedUTC": "2026-12-02T04:53:54.437341+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-confapply.log",
+        "logSHA256": "8fda9af9c2f2891db9deb329f71d2cadb87d05658cdb82d9ce6a75d06a4fa9a2",
+        "logBytes": 155,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:54.417221+00:00",
+          "diskFreeBytes": 29033705472,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397124 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:54.437700+00:00",
+          "diskFreeBytes": 29033701376,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397316 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ELF": "ELF64 little-endian EM_X86_64"
+    },
+    {
+      "role": "consensus",
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-consensus",
+      "binaryBytes": 27974615,
+      "binarySHA256": "be53c64bd6bccde51c95151105cad8e952519da2000aec852fa634244cf7ff17",
+      "build": {
+        "name": "build-consensus-online",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-buildvcs=true",
+          "-o",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-consensus",
+          "./cmd"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/consensus",
+        "startedUTC": "2026-12-02T04:53:54.570038+00:00",
+        "finishedUTC": "2026-12-02T04:53:59.114415+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-consensus-online.log",
+        "logSHA256": "30fe2532e5a0a745dd2436b17dfef3526b19c146bea108a7e9e2713c9a95d88f",
+        "logBytes": 41,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:54.570311+00:00",
+          "diskFreeBytes": 29033689088,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397920 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:59.115344+00:00",
+          "diskFreeBytes": 28997988352,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14361640 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "versionM": {
+        "name": "version-m-consensus",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "version",
+          "-m",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-consensus"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:59.990755+00:00",
+        "finishedUTC": "2026-12-02T04:54:00.012506+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-consensus.log",
+        "logSHA256": "b227836072985113650f7ab9e2f2c942183688c3393d3193cbb762234a3708b1",
+        "logBytes": 6685,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:59.990935+00:00",
+          "diskFreeBytes": 28997984256,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14395132 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:54:00.013036+00:00",
+          "diskFreeBytes": 28997976064,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14395356 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ldd": {
+        "name": "ldd-built-consensus",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-consensus"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:54:00.016946+00:00",
+        "finishedUTC": "2026-12-02T04:54:00.040495+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-consensus.log",
+        "logSHA256": "87618fd43dfdeebe8b145b53722214404854a967fe93790453235a32ca25eedd",
+        "logBytes": 155,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:54:00.017363+00:00",
+          "diskFreeBytes": 28997971968,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14395356 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:54:00.041913+00:00",
+          "diskFreeBytes": 28997967872,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14395132 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ELF": "ELF64 little-endian EM_X86_64"
+    }
+  ],
+  "officialAcquiredTools": [
+    {
+      "role": "mongo",
+      "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-8.0.38.tgz",
+      "archive": "/mnt/development/projects/pro02-managed-network-services-20261202/downloads/mongo.tgz",
+      "bytes": 105803359,
+      "archiveSHA256": "2885d4382bd47b96bfaf3edc7dec0ef44463e3e2a79479f584d20deb6182cda9",
+      "extraction": "/mnt/development/projects/pro02-managed-network-services-20261202/upstream-artifacts/mongo",
+      "members": 9,
+      "expandedBytes": 397004823,
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/upstream-artifacts/mongo/mongodb-linux-x86_64-ubuntu2404-8.0.38/bin/mongod",
+      "binaryBytes": 223659216,
+      "binarySHA256": "ef7e49b6b3fd6ba2a7214d0592ce073badf8bddbc5e966c83ad5e41dc34af0b2",
+      "ELF": "ELF64 little-endian EM_X86_64",
+      "ldd": {
+        "name": "ldd-mongo",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/upstream-artifacts/mongo/mongodb-linux-x86_64-ubuntu2404-8.0.38/bin/mongod"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:31:34.588084+00:00",
+        "finishedUTC": "2026-12-02T04:31:34.660787+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-mongo.log",
+        "logSHA256": "07f3b9b45ee310f9b2006ac9f9a03a94c696497637332742f2f9a4a4e3976d5e",
+        "logBytes": 2601,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:31:34.588438+00:00",
+          "diskFreeBytes": 31810138112,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "10984948 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:31:34.661569+00:00",
+          "diskFreeBytes": 31810129920,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "11092056 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "modePolicy": "Owned dirs0700; files0600/owner-executable0700; original member mode was inspected, no global permission changes"
+    },
+    {
+      "role": "mongosh",
+      "url": "https://github.com/mongodb-js/mongosh/releases/download/v2.14.3/mongosh-2.14.3-linux-x64-openssl3.tgz",
+      "archive": "/mnt/development/projects/pro02-managed-network-services-20261202/downloads/mongosh.tgz",
+      "bytes": 91449030,
+      "archiveSHA256": "def63b72a7f3af042f0fb9f4cfa28669efc933ea5d718fd8210d7eba519706c0",
+      "extraction": "/mnt/development/projects/pro02-managed-network-services-20261202/upstream-artifacts/mongosh",
+      "members": 10,
+      "expandedBytes": 289714252,
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/upstream-artifacts/mongosh/mongosh-2.14.3-linux-x64-openssl3/bin/mongosh",
+      "binaryBytes": 191274520,
+      "binarySHA256": "4d34c8116de14833c4f36d1d23b1ca02b98ee0120d53402751faac24ff43ee53",
+      "ELF": "ELF64 little-endian EM_X86_64",
+      "ldd": {
+        "name": "ldd-mongosh",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/upstream-artifacts/mongosh/mongosh-2.14.3-linux-x64-openssl3/bin/mongosh"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:31:42.680586+00:00",
+        "finishedUTC": "2026-12-02T04:31:42.725137+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-mongosh.log",
+        "logSHA256": "5a52e298736b6326efa0325e1911222fdad4798a82000e1beff8807847863ce1",
+        "logBytes": 737,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:31:42.680849+00:00",
+          "diskFreeBytes": 31428579328,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14567080 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:31:42.725651+00:00",
+          "diskFreeBytes": 31428583424,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14565116 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "modePolicy": "Owned dirs0700; files0600/owner-executable0700; original member mode was inspected, no global permission changes"
+    },
+    {
+      "role": "anyconf",
+      "url": "https://github.com/anyproto/any-sync-tools/releases/download/v0.6.1/any-sync-tools-0.6.1.linux-amd64.tgz",
+      "archive": "/mnt/development/projects/pro02-managed-network-services-20261202/downloads/anyconf.tgz",
+      "bytes": 46029768,
+      "archiveSHA256": "25aee60898fda1a162d2406eec63ccaa96be6b3a89f1863f7ef08ebc7e58782c",
+      "extraction": "/mnt/development/projects/pro02-managed-network-services-20261202/upstream-artifacts/anyconf",
+      "members": 7,
+      "expandedBytes": 85276512,
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/upstream-artifacts/anyconf/anyconf",
+      "binaryBytes": 12722606,
+      "binarySHA256": "f9dac9133973b3eee3f29974d70da81bf91d1879edcc16c55a09a28eeda92b2a",
+      "ELF": "ELF64 little-endian EM_X86_64",
+      "ldd": {
+        "name": "ldd-anyconf",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/upstream-artifacts/anyconf/anyconf"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:37:42.557384+00:00",
+        "finishedUTC": "2026-12-02T04:37:42.580134+00:00",
+        "exitCode": 1,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-anyconf.log",
+        "logSHA256": "a34ab9523e85bf2b370e1afb84a5998de7007958c18b9a79ff32062b0035c29b",
+        "logBytes": 26,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:37:42.557644+00:00",
+          "diskFreeBytes": 30511042560,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14522760 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:37:42.580584+00:00",
+          "diskFreeBytes": 30511038464,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14522364 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "modePolicy": "Owned dirs0700; files0600/owner-executable0700; original member mode was inspected, no global permission changes"
+    }
+  ],
+  "resultSHA256": "12e0c0c9805ea9ea53e1ffc0cdc626ef23a31b04844edb1872091a2ec4fb90a7",
+  "archive": {
+    "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/live-network-original-build-r1/original-service-build-evidence.zip",
+    "bytes": 177971,
+    "sha256": "fa90ea577ee927e65b21e6ece5fae87a2c5c9ad39267978ec6234d356e01ea06",
+    "entryCount": 89,
+    "exactBodyReadback": true
+  },
+  "files": [
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/archive-anyconf.json",
+      "name": "evidence/archive-anyconf.json",
+      "sha256": "3b8eca69f62d39e574adb220582c1ad5660f3f46470694e28bc56fcec4e1a23c",
+      "bytes": 2073
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/archive-mongo.json",
+      "name": "evidence/archive-mongo.json",
+      "sha256": "87dc3623ef30afb67583fef1a61e047368e3acaf688d2d7cb3c44537ee26d2ab",
+      "bytes": 2119
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/archive-mongosh.json",
+      "name": "evidence/archive-mongosh.json",
+      "sha256": "9a491e8317b4ccde3fd608b339e686a16ac7b6d6b3e69c3b5a4efce1aaaa6a3f",
+      "bytes": 2150
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-confapply-online.json",
+      "name": "evidence/build-confapply-online.json",
+      "sha256": "059fc86461d6831779d35ef0f015aa415fdd7d3692918da273e124e8f6da166d",
+      "bytes": 1267
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-confapply-online.log",
+      "name": "evidence/build-confapply-online.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-consensus-online.json",
+      "name": "evidence/build-consensus-online.json",
+      "sha256": "1651462c515a499bf1f3795098a3f3b11f16f49a1247f96fbe789af6ad452a6a",
+      "bytes": 1256
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-consensus-online.log",
+      "name": "evidence/build-consensus-online.log",
+      "sha256": "30fe2532e5a0a745dd2436b17dfef3526b19c146bea108a7e9e2713c9a95d88f",
+      "bytes": 41
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-coordinator-online.json",
+      "name": "evidence/build-coordinator-online.json",
+      "sha256": "9fac992e389bb357c70b1f7bb155ecd38f37754fce3f2c27c5486d51735476b9",
+      "bytes": 1277
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-coordinator-online.log",
+      "name": "evidence/build-coordinator-online.log",
+      "sha256": "f391a032fcd4e6247bcdb16bb3546045035ae1488fa32273512419dec07f09c0",
+      "bytes": 410
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-node-online.json",
+      "name": "evidence/build-node-online.json",
+      "sha256": "5fa49e8e6d4e8220f437d267acd84fe6f342b670e0d24d5e2422ea6ca7568af3",
+      "bytes": 1237
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-node-online.log",
+      "name": "evidence/build-node-online.log",
+      "sha256": "a93c57db8659ed34b04f7ca3294a886794d1ef08f54d9355e7b482667415b631",
+      "bytes": 234
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/built-confapply.json",
+      "name": "evidence/built-confapply.json",
+      "sha256": "5f4fd531c813481619ff67d45fa23cf1e7a687e57ed06f328ac30eb2ea1023c5",
+      "bytes": 4231
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/built-consensus.json",
+      "name": "evidence/built-consensus.json",
+      "sha256": "e8a8a57a4910da90569b8ae98eea9262b93c3ca6dd8313025e5253cd501445a6",
+      "bytes": 4220
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/built-coordinator.json",
+      "name": "evidence/built-coordinator.json",
+      "sha256": "3153b505e74e13736f50d650c5d1ed02465d267bcd7c1ddd0f4d0df2dcce843d",
+      "bytes": 4257
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/built-node.json",
+      "name": "evidence/built-node.json",
+      "sha256": "c5293a0c981e4a1e732b9770f5af2b85ae7f959bbdc81ad74300e13788cebc64",
+      "bytes": 4161
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/controller-build-online-r1.log",
+      "name": "evidence/controller-build-online-r1.log",
+      "sha256": "65a635714b7de75c251ffb5a2f5b5b4fd5fca2a25f419616125f0bccc56909a1",
+      "bytes": 154
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/controller-launch-r2.log",
+      "name": "evidence/controller-launch-r2.log",
+      "sha256": "1900d2da0eb268c3f24098b6e52aaec6ee31c943eb9dcc6842cd64092f0597f8",
+      "bytes": 138
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/controller-launch.log",
+      "name": "evidence/controller-launch.log",
+      "sha256": "8774b1ff9631ae0fa1ae72fe2b7c1810e1fbb3488d5adefe317fbc418451ffe0",
+      "bytes": 886
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/controller-materialize-r3.log",
+      "name": "evidence/controller-materialize-r3.log",
+      "sha256": "1900d2da0eb268c3f24098b6e52aaec6ee31c943eb9dcc6842cd64092f0597f8",
+      "bytes": 138
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/failure-prepare-1830210.json",
+      "name": "evidence/failure-prepare-1830210.json",
+      "sha256": "05abc5f77cd5588bce9a7bbc88669414b519fe80b78b0ae78d9e82c2ad171649",
+      "bytes": 402
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/go-version.json",
+      "name": "evidence/go-version.json",
+      "sha256": "fde22e2b7775d01ed02f589177dfd31fa8c99666ef3ffde5a06562e6b531a526",
+      "bytes": 1056
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/go-version.log",
+      "name": "evidence/go-version.log",
+      "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4",
+      "bytes": 32
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/launch-build-online-r1.json",
+      "name": "evidence/launch-build-online-r1.json",
+      "sha256": "231a8e3c1d4836acff378ceba65d4f3aba74ed88a54b3181242cf55981db38a1",
+      "bytes": 1929
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/launch-materialize-r3.json",
+      "name": "evidence/launch-materialize-r3.json",
+      "sha256": "468a273348c22d71c72d419a459b2ad6a524bd0d44493a115b3cd19baef5d5e7",
+      "bytes": 626
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/launch-prepare-r2.json",
+      "name": "evidence/launch-prepare-r2.json",
+      "sha256": "90f851fecde1f64ebe4de0a827032bc9fd05094db58a62dc10326d6e3e4de477",
+      "bytes": 384
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/launch-prepare.json",
+      "name": "evidence/launch-prepare.json",
+      "sha256": "71546eae09ca4dbc0f22d9288af8857f942c80f037f63bb5f0485f42c487b97b",
+      "bytes": 449
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-anyconf.json",
+      "name": "evidence/ldd-anyconf.json",
+      "sha256": "04ea45955d511e3fb3e086d9551d371d8d2f4c0b2f6d7c9e1a59312d729ccb73",
+      "bytes": 1084
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-anyconf.log",
+      "name": "evidence/ldd-anyconf.log",
+      "sha256": "a34ab9523e85bf2b370e1afb84a5998de7007958c18b9a79ff32062b0035c29b",
+      "bytes": 26
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-confapply.json",
+      "name": "evidence/ldd-built-confapply.json",
+      "sha256": "fa32b907de6319adcd0a969be80736791e54ab2ac31d94352771c2ad650d71ff",
+      "bytes": 1089
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-confapply.log",
+      "name": "evidence/ldd-built-confapply.log",
+      "sha256": "8fda9af9c2f2891db9deb329f71d2cadb87d05658cdb82d9ce6a75d06a4fa9a2",
+      "bytes": 155
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-consensus.json",
+      "name": "evidence/ldd-built-consensus.json",
+      "sha256": "025cfb018d57206f1a126967ee4261d914786c031ac2ae4601c6238d29da3429",
+      "bytes": 1089
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-consensus.log",
+      "name": "evidence/ldd-built-consensus.log",
+      "sha256": "87618fd43dfdeebe8b145b53722214404854a967fe93790453235a32ca25eedd",
+      "bytes": 155
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-coordinator.json",
+      "name": "evidence/ldd-built-coordinator.json",
+      "sha256": "820df6e11800a846198155a8d60c127d885e108abcc4f6d85d045baf1b68032a",
+      "bytes": 1095
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-coordinator.log",
+      "name": "evidence/ldd-built-coordinator.log",
+      "sha256": "28f77a67bbbd5aa82c9f7484689d8a5d6d662eadb93c5bef3f5d094645c14161",
+      "bytes": 155
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-node.json",
+      "name": "evidence/ldd-built-node.json",
+      "sha256": "de959fd3fb2c1faea8cd3868f9ce6cd0735b6b12876a5f0e52be270979d6fc11",
+      "bytes": 1074
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-node.log",
+      "name": "evidence/ldd-built-node.log",
+      "sha256": "02fb685e625c2fd12c01e6b97cf07a7c4f37366c7dff05ec1a94e8c302bb80aa",
+      "bytes": 155
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-mongo.json",
+      "name": "evidence/ldd-mongo.json",
+      "sha256": "ea2ae2e33d2d33692d5a54887385ebfbdfd470d14afa4ca19beef23e9590e6cd",
+      "bytes": 1122
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-mongo.log",
+      "name": "evidence/ldd-mongo.log",
+      "sha256": "07f3b9b45ee310f9b2006ac9f9a03a94c696497637332742f2f9a4a4e3976d5e",
+      "bytes": 2601
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-mongosh.json",
+      "name": "evidence/ldd-mongosh.json",
+      "sha256": "57634551602cbeead49b42a3c3d1c1c582bcb7612adbfdb25227f9771d1c6696",
+      "bytes": 1123
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-mongosh.log",
+      "name": "evidence/ldd-mongosh.log",
+      "sha256": "5a52e298736b6326efa0325e1911222fdad4798a82000e1beff8807847863ce1",
+      "bytes": 737
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/module-graph-offline-r3.json",
+      "name": "evidence/module-graph-offline-r3.json",
+      "sha256": "884e5b04300ac5f9fb823feec5b243a1fdb90d1bb533efb0dc29ac436a3bdddc",
+      "bytes": 1114
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/module-graph-offline-r3.log",
+      "name": "evidence/module-graph-offline-r3.log",
+      "sha256": "b02860320884beaa6ef0265ba210f4dc551b0537742208aa49a882879409a441",
+      "bytes": 458
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/module-graph-offline.json",
+      "name": "evidence/module-graph-offline.json",
+      "sha256": "a0e21a0fd8287a4eec52a0aee50fc5ceb03efef68301faa134e19d62d731bc7c",
+      "bytes": 1108
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/module-graph-offline.log",
+      "name": "evidence/module-graph-offline.log",
+      "sha256": "f539c7af8b1eb5b474e5cd7ae1284d25f6b09ec658c3608d35dd39fda315f513",
+      "bytes": 254
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/module-graph-online-for-build.json",
+      "name": "evidence/module-graph-online-for-build.json",
+      "sha256": "35a28b400c293e2ebfa2cce9dbbfdf0199600bae12f21968671884f364582128",
+      "bytes": 1129
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/module-graph-online-for-build.log",
+      "name": "evidence/module-graph-online-for-build.log",
+      "sha256": "d800d277b2b8225c8954d1f1788d381b0fb81e3104704bd6b71ec6097459ae57",
+      "bytes": 259396
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/prepare-result-r3.json",
+      "name": "evidence/prepare-result-r3.json",
+      "sha256": "8efa1c269ba530b0606b00542d945488c6affc354d4bd515c322c6b378bec54e",
+      "bytes": 18994
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/prepare-result.json",
+      "name": "evidence/prepare-result.json",
+      "sha256": "a7ee10765f3d2a6adb6709fbea272d265906dab8a889fe492cbf627b56d59698",
+      "bytes": 14134
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/progress.json",
+      "name": "evidence/progress.json",
+      "sha256": "275ef7586a1cbea6e82cb511a999da549d07871089220dcd659a9e87f53d2884",
+      "bytes": 401
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/result-build-online.json",
+      "name": "evidence/result-build-online.json",
+      "sha256": "12e0c0c9805ea9ea53e1ffc0cdc626ef23a31b04844edb1872091a2ec4fb90a7",
+      "bytes": 29254
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/result-materialize-offline.json",
+      "name": "evidence/result-materialize-offline.json",
+      "sha256": "732a70c72038824094de62df86a0c565b93231ae84c9da60f5492e58f6701a65",
+      "bytes": 19712
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/result-prepare-offline.json",
+      "name": "evidence/result-prepare-offline.json",
+      "sha256": "bb6eb07c23e9b2c6531261d32389abc7047438dd0eaae01fe3850ea056609aa2",
+      "bytes": 14852
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-before-r3.json",
+      "name": "evidence/source-before-r3.json",
+      "sha256": "caacf1a60c2efdc929d29cc3597049c5da0f29038dfe6b601c79a526ac73da74",
+      "bytes": 3847
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-before.json",
+      "name": "evidence/source-before.json",
+      "sha256": "9256535316f6609a6e9df418c7c65713e908e7761892b0f33dd76e37bc5da99e",
+      "bytes": 2424
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-checkout-consensus.json",
+      "name": "evidence/source-checkout-consensus.json",
+      "sha256": "c10eeb41bbc508e3c02733125b17544ec760a8b2c06ec09c13852d770c054b42",
+      "bytes": 1176
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-checkout-consensus.log",
+      "name": "evidence/source-checkout-consensus.log",
+      "sha256": "fc6f3f6a4b0e53d7aa8494622a5d3a3eadcfac913792f84b93f922cc29e57a3e",
+      "bytes": 91
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-checkout-coordinator.json",
+      "name": "evidence/source-checkout-coordinator.json",
+      "sha256": "e8fe85846595ef91d40999d5069385c63b092a778065b1772c48da7a755dd724",
+      "bytes": 1182
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-checkout-coordinator.log",
+      "name": "evidence/source-checkout-coordinator.log",
+      "sha256": "957d17c1fe2ad08b042c04dc3e2fde78c43923a8bcd65fa23abc4e4ec7885038",
+      "bytes": 78
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-fetch-consensus.json",
+      "name": "evidence/source-fetch-consensus.json",
+      "sha256": "c0b403f3194a49231bfe750a45c60e90fc9f1bbd64f4333f2e72b99a8067633d",
+      "bytes": 1200
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-fetch-consensus.log",
+      "name": "evidence/source-fetch-consensus.log",
+      "sha256": "35ff443383eb6c55a73f469fa1529c6c497b7faeea05c6b0c72a6888aada15ed",
+      "bytes": 132
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-fetch-coordinator.json",
+      "name": "evidence/source-fetch-coordinator.json",
+      "sha256": "c61b2f81538973a9a57695a1279743cb8ec8bf4c433c459e9c03bfcd46740231",
+      "bytes": 1206
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-fetch-coordinator.log",
+      "name": "evidence/source-fetch-coordinator.log",
+      "sha256": "5a2308e9bacc86e0483dcf68bd351ae3e3c57fb08b155bfcb696fad2b1e70559",
+      "bytes": 130
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-init-consensus.json",
+      "name": "evidence/source-init-consensus.json",
+      "sha256": "39db40cf12f2ccc231c795cc422ebacb99064e13924c830913cabe802de0de8c",
+      "bytes": 1091
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-init-consensus.log",
+      "name": "evidence/source-init-consensus.log",
+      "sha256": "77d0a3e755a5787c37b4047678fdcfcb2620ed19f49b7f3aeaa8d594499aad16",
+      "bytes": 611
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-init-coordinator.json",
+      "name": "evidence/source-init-coordinator.json",
+      "sha256": "5b6c044bbbcc34c060fc3fd1c0656110c5fdab0dac0c1825135e5d670aace3d3",
+      "bytes": 1097
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-init-coordinator.log",
+      "name": "evidence/source-init-coordinator.log",
+      "sha256": "3a619031cfe0de1be9927ce86a9484aa063b20a020310230f16e9ea035303c53",
+      "bytes": 613
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-materialize-native-r3.json",
+      "name": "evidence/source-materialize-native-r3.json",
+      "sha256": "8e1cd4a580cc88f057f0b4d9055134cfc19d018c6094b20d7aba28ecaff0de7f",
+      "bytes": 1269
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-materialize-native-r3.log",
+      "name": "evidence/source-materialize-native-r3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-remote-consensus.json",
+      "name": "evidence/source-remote-consensus.json",
+      "sha256": "834a4866eeabe4e01a49cd82e075bd9011476931a04a5216fc46aad3a43d92fd",
+      "bytes": 1192
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-remote-consensus.log",
+      "name": "evidence/source-remote-consensus.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-remote-coordinator.json",
+      "name": "evidence/source-remote-coordinator.json",
+      "sha256": "01d5ea403942686ef73b902ed3675d82ad29097d78ef1f8816d046c56c8f7b86",
+      "bytes": 1196
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-remote-coordinator.log",
+      "name": "evidence/source-remote-coordinator.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-worktree-native.json",
+      "name": "evidence/source-worktree-native.json",
+      "sha256": "b9fd896c8917f7b5f13cee2509bb558f7909e92f53acf1953387417af421e99c",
+      "bytes": 1249
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-worktree-native.log",
+      "name": "evidence/source-worktree-native.log",
+      "sha256": "d5c2c3c720a9654c721aea2e7d840f04b8422e05acb62dfd4e740d6f2d51879e",
+      "bytes": 148
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-worktree-node.json",
+      "name": "evidence/source-worktree-node.json",
+      "sha256": "0265a955fbe81e6fc3c0ab921c83e78948b586ea2a6da24aebbf3836af98a4d0",
+      "bytes": 1242
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/source-worktree-node.log",
+      "name": "evidence/source-worktree-node.log",
+      "sha256": "0a8e45efadcae8c819fba95614900b5b6a4d6598b71fe02a6cf1254db8986ae8",
+      "bytes": 136
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-confapply.json",
+      "name": "evidence/version-m-confapply.json",
+      "sha256": "5979bf1f45807d16cee0f11dfcd91c96b815e0630bfef881266cfd4916192846",
+      "bytes": 1182
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-confapply.log",
+      "name": "evidence/version-m-confapply.log",
+      "sha256": "ff345dda8b52eedf2bb06e73d1d88cd0bc261434c9f19922ab22c8e6bb3668eb",
+      "bytes": 7788
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-consensus.json",
+      "name": "evidence/version-m-consensus.json",
+      "sha256": "3335e600c9a3a49d8ebd5b0ded2a6a3ea8fe8a3d417dae35ccb8e120609c1ff9",
+      "bytes": 1182
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-consensus.log",
+      "name": "evidence/version-m-consensus.log",
+      "sha256": "b227836072985113650f7ab9e2f2c942183688c3393d3193cbb762234a3708b1",
+      "bytes": 6685
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-coordinator.json",
+      "name": "evidence/version-m-coordinator.json",
+      "sha256": "4cadf39fe27b083d36ac424450e5373b0ed749e60c3dfd3cfe1e6c2551610c74",
+      "bytes": 1188
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-coordinator.log",
+      "name": "evidence/version-m-coordinator.log",
+      "sha256": "c081ce66f85b59241bfb4c6311381ec6c8f2b526f502a5065fe8d3102d765c50",
+      "bytes": 8380
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-node.json",
+      "name": "evidence/version-m-node.json",
+      "sha256": "75f53bd28339fa676b29e6090c351a109374710172a900ff273db8d3b6e52e92",
+      "bytes": 1167
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-node.log",
+      "name": "evidence/version-m-node.log",
+      "sha256": "7e4f200f65509244756c1a54e25f56a0e3d30bd212af85e8501fc3761b41bce7",
+      "bytes": 8113
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/live-original.go.work",
+      "name": "inputs/live-original.go.work",
+      "sha256": "c7384735e21528de36bc22583192aadf9b9cddeafa2152d1cf838f3323b7d1d5",
+      "bytes": 648
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/live-original.go.work.sum",
+      "name": "inputs/live-original.go.work.sum",
+      "sha256": "85f7dd94c4a27705af3ef7540cc374d0d4abbbb355ef9f6013b45ad09a663bc2",
+      "bytes": 27701
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/prepare_original_services.py",
+      "name": "inputs/prepare_original_services.py",
+      "sha256": "b093509fb78a1d07ec8aae99080e2e7e66875ed0d73e2c27f90579052818925a",
+      "bytes": 18951
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/prepare_original_services-r2.py",
+      "name": "inputs/prepare_original_services-r2.py",
+      "sha256": "52e0116c18b4e58940e06e369a7b856e558e020499db861241eeed56624d88f6",
+      "bytes": 19141
+    },
+    {
+      "source": "/mnt/development/projects/pro02-managed-network-services-20261202/prepare_original_services-r3.py",
+      "name": "inputs/prepare_original_services-r3.py",
+      "sha256": "b02acb5abab96e0f468e7569a8d58f8770cd0ff7094fd2b0b497fb846efcdcd5",
+      "bytes": 24098
+    }
+  ],
+  "qualified": {
+    "compile": true,
+    "moduleGraph": true,
+    "originalInputs": true,
+    "daemonStart": false,
+    "mongoReplicaSet": false,
+    "configurationBootstrap": false,
+    "managedLiveACL": false
+  },
+  "noLocalRetirement": true,
+  "encryptedArchiveUpload": "NOT_ATTEMPTED_CURRENT_SHARED_QUOTA_HOLD",
+  "finishedUTC": "2026-12-02T04:57:30.506525+00:00"
+}
