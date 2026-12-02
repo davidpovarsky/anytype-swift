@@ -16,12 +16,14 @@ NATIVE_LIBRARIES = {
     "heart/deps/libs/darwin-arm64/libtantivy_go.a": "30c4bc974615e03575c2d1f796ff594f2d0a0f7dd21e5b97ffbd836c99c31788",
 }
 
-def check_source(source, manifest):
+def check_source(source, manifest, packet=source_packet):
     extras = {name: {"sha256": sha, "bytes": (source / name).stat().st_size}
               for name, sha in NATIVE_LIBRARIES.items()}
-    return source_packet.verify_source(source, manifest, extras)
+    return packet.verify_source(source, manifest, extras)
 
-def main():
+def main(*, packet=source_packet):
+    # One original generated-module/MVS path, with an explicit source packet.
+    source_packet = packet
     require = source_packet.require
     real = Path(os.environ["PINKHA_MANAGED_REAL_GO"])
     source = Path(os.environ["PINKHA_MANAGED_SOURCE"])
@@ -43,7 +45,7 @@ def main():
     tools = Path(__file__).resolve().parent
     graph_path, qualified_sum = tools / "qualified-mvs.json", tools / "qualified-workspace.sum"
     manifest = source_packet.load_manifest()
-    before = check_source(source, manifest)
+    before = check_source(source, manifest, packet=source_packet)
     pins = {m["Path"]: m for m in json.loads(graph_path.read_bytes())["modules"]}
     require(module_graph.digest(graph_path) == module_graph.GRAPH_SHA, "qualified_graph_changed")
     native = {name: source / prefix for name, prefix in module_graph.NATIVE_PREFIXES.items()}
@@ -90,7 +92,7 @@ def main():
         actual = subprocess.check_output([str(real), "list", "-m", "-json", "all"], env=env, text=True)
         (audit / "actual-module-graph.jsonstream").write_text(actual)
         receipt["graph"] = module_graph.qualify(graph_path, actual, source, qualified_sum, generated=cwd)
-        receipt["sourceAfterDerivation"] = check_source(source, manifest)
+        receipt["sourceAfterDerivation"] = check_source(source, manifest, packet=source_packet)
         receipt.update(status="EXACT_MVS_WITH_OWNED_GENERATED_BRIDGE",
                        effectiveGoModSHA256=source_packet.digest(mod),
                        effectiveWorkspaceSHA256=source_packet.digest(work),
@@ -101,7 +103,7 @@ def main():
     finally:
         final_source_error = None
         try:
-            receipt["sourceAfterAttempt"] = check_source(source, manifest)
+            receipt["sourceAfterAttempt"] = check_source(source, manifest, packet=source_packet)
             receipt["nativeModulesModified"] = False
         except BaseException as error:
             receipt["nativeModulesModified"] = None

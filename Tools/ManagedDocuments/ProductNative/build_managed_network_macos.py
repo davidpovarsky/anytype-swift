@@ -122,7 +122,14 @@ def framework_inventory(output, framework):
     require(observed == allowed, "original_five_framework_aliases_required")
     return result
 
-def main():
+def main(*, packet=source_packet, source_commit=SOURCE_COMMIT,
+         profile_name="verified-unified-managed-network-v1",
+         build_root_prefix="notebook-managed-network-v1-",
+         heart_version_prefix="pinkha-unified-managed-network-v1-",
+         any_version_prefix="v0.5.0-pinkha.unified.managed.network.1-",
+         runtime_wrapper="runtime_managed_network_macos_go.py", extra_tool_files=(), entrypoint=None):
+    # Explicit source identity only; original producer/default entry stays intact.
+    source_packet, SOURCE_COMMIT = packet, source_commit
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--darwin-native-library", type=Path, required=True)
@@ -135,10 +142,12 @@ def main():
     args = parser.parse_args()
     require(platform.system() == "Darwin" and platform.machine() == "arm64", "actual_apple_silicon_required")
     root, controller = args.root, Path(__file__).resolve().parent
+    selected_entrypoint = Path(__file__ if entrypoint is None else entrypoint).resolve(strict=True)
+    require(selected_entrypoint.parent == controller, "owned_source_entrypoint_required")
     require(source_packet.digest(controller / "build_managed_structural_macos.py") == STRUCTURAL_CONTROLLER_SHA256,
             "retained_structural_controller_changed")
     require(root.is_dir() and root.resolve() == root and root.parent == Path("/Users/m1/builds")
-            and root.name.startswith("notebook-managed-network-v1-"), "fresh_owned_managed_build_root_required")
+            and root.name.startswith(build_root_prefix), "fresh_owned_managed_build_root_required")
     require(source_packet.digest(controller / "build_pro02_apple.py") == IOS_CONTROLLER_SHA256,
             "retained_ios_controller_changed")
     require(re.fullmatch(r"[0-9a-f]{40}", args.controller_sha), "exact_controller_commit_required")
@@ -154,9 +163,10 @@ def main():
     source = root / "source"
     manifest = source_packet.load_manifest()
     require(manifest["sourceAuthority"]["aggregateGitCommit"] == SOURCE_COMMIT, "native_snapshot_changed")
-    receipt = {"status": "FAIL", "profile": "verified-unified-managed-network-v1", "slice": "macos-arm64",
+    receipt = {"status": "FAIL", "profile": profile_name, "slice": "macos-arm64",
                "sourceManifestSHA256": source_packet.MANIFEST_SHA, "nativeSourceCommit": SOURCE_COMMIT,
                "suppliedControllerCommit": args.controller_sha, "controllerSHA256": source_packet.digest(Path(__file__)),
+               "entrypointSHA256": source_packet.digest(selected_entrypoint),
                "retainedIOSControllerSHA256": IOS_CONTROLLER_SHA256, "commands": [],
                "deploymentTarget": MACOS_DEPLOYMENT, "runtimeAcceptance": "NOT_RUN",
                "productAcceptance": "NOT_RUN", "nativeEditorMacOSSupport": "NOT_IMPLEMENTED_UIKIT_EDITOR",
@@ -226,9 +236,9 @@ def main():
                      "materialize_pro02.py", "pro02-profile.json",
                      "materialize_source_binding.py", "source-binding-profile.json",
                       "materialize_managed_structural.py", "managed-structural-profile.json",
-                      "materialize_managed_network.py", "managed-network-profile.json"):
+                      "materialize_managed_network.py", "managed-network-profile.json") + tuple(extra_tool_files):
             shutil.copyfile(controller / name, tools / name)
-        shutil.copyfile(controller / "runtime_managed_network_macos_go.py", tools / "go")
+        shutil.copyfile(controller / runtime_wrapper, tools / "go")
         (tools / "go").chmod(0o755)
         native_paths = [source / name for name in module_graph.NATIVE_PREFIXES.values()]
         (workspace / "go.work").write_text("go 1.27.4\n\nuse (\n" +
@@ -254,8 +264,8 @@ def main():
         run([GO, "install", "golang.org/x/mobile/cmd/gomobile", "golang.org/x/mobile/cmd/gobind"],
             "install-bind-tools", source, env, 600)
         run([tools / "gomobile", "init"], "gomobile-init", source, env, 300)
-        heart_version = "pinkha-unified-managed-network-v1-" + source_packet.MANIFEST_SHA
-        any_version = "v0.5.0-pinkha.unified.managed.network.1-" + source_packet.MANIFEST_SHA
+        heart_version = heart_version_prefix + source_packet.MANIFEST_SHA
+        any_version = any_version_prefix + source_packet.MANIFEST_SHA
         bindings = {"github.com/anyproto/anytype-heart/util/vcs.GitSummary": heart_version,
                     "github.com/anyproto/anytype-heart/util/vcs.GitCommit": SOURCE_COMMIT,
                     "github.com/anyproto/any/internal/version.Version": any_version,
