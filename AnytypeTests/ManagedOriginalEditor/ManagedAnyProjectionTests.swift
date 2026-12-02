@@ -29,28 +29,38 @@ final class ManagedAnyProjectionTests: XCTestCase {
     }
 
     func testSupportedMarkUsesWholeUTF16ScalarAndUnknownMarksFailClosed() throws {
+        // The complete emoji scalar is representable between spaces. The
+        // original formatter also enforces delimiter flanking, independently
+        // of UTF-16 range validity; the intraword case below must stay refused.
+        let text = "א 😀 ב"
         var marks = Anytype_Model_Block.Content.Text.Marks()
-        marks.marks = [Self.mark(.bold, from: 1, to: 3)]
-        let value = MiddlewareString(text: "א😀ב", marks: marks)
-        let source = try ManagedAnyInlineCodec.replacing(source: "א😀ב", literal: false,
+        marks.marks = [Self.mark(.bold, from: 2, to: 4)]
+        let value = MiddlewareString(text: text, marks: marks)
+        let source = try ManagedAnyInlineCodec.replacing(source: text, literal: false,
             with: value, spaceID: "space", objectID: "object")
         let parsed = try ManagedAnyInlineCodec.read(source: source, literal: false,
             spaceID: "space", objectID: "object")
         XCTAssertEqual(Data(parsed.text.utf8), Data(value.text.utf8))
         XCTAssertEqual(parsed.marks, marks)
 
-        marks.marks = [Self.mark(.bold, from: 1, to: 2)]
-        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: "א😀ב", literal: false,
-            with: .init(text: "א😀ב", marks: marks), spaceID: "space", objectID: "object")) { error in
+        marks.marks = [Self.mark(.bold, from: 2, to: 3)]
+        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: text, literal: false,
+            with: .init(text: text, marks: marks), spaceID: "space", objectID: "object")) { error in
             XCTAssertEqual(error as? ManagedAnyEditorError, .invalidMarks)
         }
         marks.marks = [Self.mark(.underscored, from: 0, to: 1)]
-        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: "א😀ב", literal: false,
-            with: .init(text: "א😀ב", marks: marks), spaceID: "space", objectID: "object")) { error in
+        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: text, literal: false,
+            with: .init(text: text, marks: marks), spaceID: "space", objectID: "object")) { error in
             XCTAssertEqual(error as? ManagedAnyEditorError, .unsupportedInline)
         }
-        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: "א😀ב", literal: true,
+        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: text, literal: true,
             with: value, spaceID: "space", objectID: "object"))
+
+        marks.marks = [Self.mark(.bold, from: 1, to: 3)]
+        XCTAssertThrowsError(try ManagedAnyInlineCodec.replacing(source: "א😀ב", literal: false,
+            with: .init(text: "א😀ב", marks: marks), spaceID: "space", objectID: "object")) { error in
+            XCTAssertEqual(error as? AnyInlineTextError, .unsupportedFormattingChange)
+        }
     }
 
     func testProjectionRetainsNativeIdentityOpaqueFieldsAndUnknownAncestor() async throws {
