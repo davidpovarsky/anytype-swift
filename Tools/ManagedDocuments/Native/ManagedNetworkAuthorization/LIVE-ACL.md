@@ -147,8 +147,15 @@ stock server behavior cannot silently become acceptance.
    rotation and live coordinator/consensus work. Each Tree must expose the
    actual removal frontier from that same serving owner's native ACL stream.
    Only after this does the fixture assert zero-message ACL denial on the
-   retained M1 native Peer handles. An unrelated F remains denied. A's positive
-   raw control proves the stored root/body/frontier remain available and intact.
+   retained M1 native Peer handles. An unrelated F remains denied. Separately,
+   M1's original local `Members.Me` must converge to its removed tombstone with
+   `PermissionNone`. The retained original Space then receives exactly one new
+   `CommitManagedSource` call using the exact current reference captured before
+   removal. It must return original `list.ErrInsufficientPermissions`, with no
+   change ID, historical evidence ID, acknowledgement, replay flag or current
+   reference. Closure, lookup, timeout and CAS errors do not satisfy this check.
+   A's positive raw control runs after that attempt and proves the stored
+   root/body/frontier remain available and unchanged on every Tree.
 7. M2 closes and reopens again, retaining account/device/source identity but
    obtaining fresh native transport connections. Each actual Tree again proves
    its removal frontier and denies M2's raw content request. All four SDKs
@@ -186,6 +193,31 @@ The denial assertion requires zero received ObjectSync messages, zero payload
 bytes and the original code-zero `managed read denied` error over a still-live
 policy-qualified native Peer. Timeout, EOF, missing tree, unsupported policy,
 transport close or an arbitrary nonzero error is not accepted as ACL denial.
+
+### Separate native writer-refusal boundary
+
+The added writer check is not implied by raw-read denial. It reaches the
+original public `space.CommitManagedSource` on the still-loaded M1 Space,
+without refreshing the captured source revision, installing ACL state or
+retrying an operation. Its source identity/account/network/Space/key stay
+unchanged; only a new operation ID and source content/hash are supplied.
+
+The original route is `CommitManagedSource` → `ManagedSourceJournal` →
+`CheckManagedSourceIdentity` → `CheckManagedCreationWriter`. The current
+writer check precedes journal opening/reservation. For this prior Writer,
+`aclmirror_watcher.mirrorWriteGate` deliberately leaves `PermissionNone`
+unchanged; its separate `ErrReadOnlySpace` cache applies to Reader/Guest
+roles. Original commonspace cache retention and the removed membership
+tombstone allow the retained handle to reach the native ACL check. The
+fixture requires its exact insufficient-permission error; if the actual
+owner instead closes or another admission fails, this gate fails.
+
+This assertion proves the local native writer refuses after its own original
+ACL has learned removal. The separate signed serving-node frontier and
+zero-message raw reads prove remote read enforcement. Neither observation
+claims rollback of previously delivered bytes or a global write
+acknowledgement. This successor remains source-only until the integration
+owner runs the one selected live-network method.
 
 ## Dispatch and evidence boundaries
 

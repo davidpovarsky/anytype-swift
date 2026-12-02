@@ -423,6 +423,28 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 		baseline[treeID] = managedLiveACLAwaitTree(t, ctx, owners[1], managedSpaces[0], treeID, spaceID, created.Reference.ObjectID, []string{created.ChangeID, updated.ChangeID})
 	}
 	receipt.Public["authorizedTreeReads"] = baseline
+
+	// Capture the real current revision while M1 is still an admitted writer.
+	// The post-removal attempt must not refresh CAS or replay an old operation.
+	beforeRemoval, err := space.ResolveManagedSource(ctx, managedSpaces[0], input.Source)
+	managedLiveACLNoError(t, err, "original-source-reference-before-removal")
+	require.Equal(t, created.Identity, beforeRemoval.Identity)
+	require.Equal(t, "ready", beforeRemoval.CurrentState)
+	require.NotNil(t, beforeRemoval.CurrentReference)
+	previousBeforeRemoval := *beforeRemoval.CurrentReference
+	require.Equal(t, created.Reference.LogicalID, previousBeforeRemoval.LogicalID)
+	require.Equal(t, created.Reference.ObjectID, previousBeforeRemoval.ObjectID)
+	require.Equal(t, created.Reference.ProjectionID, previousBeforeRemoval.ProjectionID)
+	require.NotEmpty(t, previousBeforeRemoval.Revision)
+	deniedInput := updatedInput
+	deniedInput.OperationID = "native-live/" + uuid.NewString()
+	deniedInput.Previous = &previousBeforeRemoval
+	deniedInput.Paragraph = "פעולת מקור חדשה שחייבת להידחות אחרי הסרת ההרשאה"
+	deniedInput.SourceHash = managedLiveACLHash([]byte(deniedInput.Paragraph))
+	deniedInput.PayloadHash = managedLiveACLHash([]byte("complete denied input:" + deniedInput.Paragraph))
+	receipt.Public["writerRefusalOriginalInputSHA256"] = managedLiveACLJSONHash(deniedInput)
+	receipt.Public["writerRefusalOriginalReference"] = previousBeforeRemoval
+
 	receipt.Phase = "original-signed-removal-and-serving-acl-convergence"
 	managedLiveACLNoError(t, adminSpace.ACL().RemoveAccounts(ctx, []string{managedID}), "original-remove-managed-account")
 	removalHead := managedLiveACLHead(t, ctx, adminSpace, adminID, conf.NetworkId)
@@ -436,13 +458,48 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 		managedLiveACLAssertDenied(t, ctx, heldM1[treeID], spaceID, created.Reference.ObjectID)
 		managedLiveACLAssertDenied(t, ctx, heldM1[treeID], spaceID, canary.Reference.ObjectID)
 		managedLiveACLAssertDenied(t, ctx, managedLiveACLPeer(t, ctx, owners[3], treeID, true), spaceID, created.Reference.ObjectID)
+		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, conf.NetworkId, aclRoot, removalHead, adminKeys, foreignKeys, false)
+	}
+
+	// This is a separate local native-writer proof, not a substitute for the
+	// serving Tree ACL/frontier and raw-read denial checked above. The original
+	// Me view reads the retained commonspace ACL, including removed tombstones.
+	receipt.Phase = "original-native-writer-refusal-after-removal"
+	var removedMembership space.Member
+	managedLiveACLAwait(t, ctx, "m1-original-membership-removed", func(attempt context.Context) bool {
+		_ = managedSpaces[0].SyncHeads(attempt)
+		me, readErr := managedSpaces[0].Members().Me(attempt)
+		if readErr != nil || me.Identity != managedID || me.Status != space.MemberStatusRemoved || me.Permission != space.PermissionNone {
+			return false
+		}
+		removedMembership = me
+		return true
+	})
+	// Exactly one new mutation request, with the original pre-removal input.
+	// No retry/reprepare and no closed/not-found/timeout/CAS surrogate denial.
+	deniedResult, writeErr := space.CommitManagedSource(ctx, managedSpaces[0], deniedInput)
+	require.True(t, errors.Is(writeErr, list.ErrInsufficientPermissions),
+		"the original native writer ACL check must refuse the new operation")
+	require.Equal(t, created.Identity, deniedResult.Identity)
+	require.Equal(t, deniedInput.OperationID, deniedResult.OperationID)
+	require.Empty(t, deniedResult.ChangeID)
+	require.Empty(t, deniedResult.EvidenceChangeID)
+	require.Empty(t, deniedResult.Acknowledgement)
+	require.False(t, deniedResult.Replayed)
+	require.Nil(t, deniedResult.CurrentReference)
+	receipt.Public["nativeWriterRefusal"] = map[string]any{
+		"error": "list.ErrInsufficientPermissions", "operationID": deniedInput.OperationID,
+		"localMembershipIdentity": removedMembership.Identity,
+		"localMembershipStatus":   removedMembership.Status, "localPermission": removedMembership.Permission,
+		"changeID": deniedResult.ChangeID, "acknowledgement": deniedResult.Acknowledgement,
+	}
+	for _, treeID := range treeIDs {
 		adminPeer := managedLiveACLPeer(t, ctx, owners[0], treeID, true)
 		after, readErr := managedLiveACLReadTree(ctx, adminPeer, spaceID, created.Reference.ObjectID)
-		managedLiveACLNoError(t, readErr, "administrator-positive-control-after-removal")
+		managedLiveACLNoError(t, readErr, "administrator-positive-control-after-writer-refusal")
 		require.Equal(t, baseline[treeID].RootSHA256, after.RootSHA256)
 		require.Equal(t, baseline[treeID].RecordsSHA256, after.RecordsSHA256)
 		require.Equal(t, baseline[treeID].Heads, after.Heads)
-		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, conf.NetworkId, aclRoot, removalHead, adminKeys, foreignKeys, false)
 	}
 
 	receipt.Phase = "fresh-original-connection-after-revocation"
@@ -471,7 +528,7 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 	// were separately joined to that serving Tree's own original ACL stream.
 	receipt.Public["deniedTreeIDsAfterServingRemoval"] = treeIDs
 	receipt.Phase = "completed-native-tree-acl-gate"
-	t.Log("PASS original Tree network: signed pending/grant/removal, source-origin identity, node-only transfer, cold-owner asset/source recovery, exact serving ACL frontier, foreign/revoked raw denial with zero messages, fresh connection denial; no global ACK, process-restart or UI claim")
+	t.Log("PASS original Tree network: signed pending/grant/removal, source-origin identity, node-only transfer, cold-owner asset/source recovery, exact serving ACL frontier, foreign/revoked raw denial with zero messages, exact local native writer ACL refusal without ACK, unchanged administrator content/frontier, fresh connection denial; no global ACK, process-restart or UI claim")
 }
 
 func managedLiveACLNoError(t *testing.T, err error, phase string) {
