@@ -1,0 +1,94 @@
+{
+  "schema": "pro02-minimal-original-migration-hosted-source/1",
+  "baselineCommit": "4b2ca0797d093ea88e681384fd8e13be8a5d737a",
+  "migrationDonorCommit": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232",
+  "nativeProfile": "verified-unified-managed-v1",
+  "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "selector": "PinkhaAnyNativeHostedTests/AnyManagedMigrationNativeTests/testOriginalEncryptedSourceManagedPreparationAndRollbackEligibility",
+  "requiredConditions": [
+    "PINKHA_MANAGED_UNIFIED_ACCEPTANCE",
+    "PINKHA_UNIFIED_SDK_HOSTED_ACCEPTANCE"
+  ],
+  "files": [
+    {
+      "path": "Modules/UnifiedDocumentsMigration/Package.swift",
+      "sha256": "61144028dd89978217235bdb87d70315d9a18d536c4aef23f246f8f2eb8495f9",
+      "beforeSHA256": null,
+      "donor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232"
+    },
+    {
+      "path": "Modules/UnifiedDocumentsMigration/README.md",
+      "sha256": "db0ca8656009264d92c3006cc7df110b1f15b5f06197f67b8703d24e9d55ac4f",
+      "beforeSHA256": null,
+      "donor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232"
+    },
+    {
+      "path": "Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/ManagedMigrationCoordinator.swift",
+      "sha256": "d65bc72627996496d7d5b25a65ab40d805037e20d0c41e8ca893df275d687501",
+      "beforeSHA256": null,
+      "donor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232"
+    },
+    {
+      "path": "Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/MigrationContract.swift",
+      "sha256": "666223f8b32df714a48942437be74f33088c39765cecd8632d5e4e2e71b6f4fc",
+      "beforeSHA256": null,
+      "donor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232"
+    },
+    {
+      "path": "Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/OriginalNativeMigration.swift",
+      "sha256": "23ea23cc5e4ae7ec54180ed5ceb7c5a7ff153e9911afe7882c9f8fb88dd388c1",
+      "beforeSHA256": null,
+      "donor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232"
+    },
+    {
+      "path": "Modules/UnifiedDocumentsMigration/Tests/UnifiedDocumentsMigrationTests/ManagedMigrationTests.swift",
+      "sha256": "d7cf2d1c03b7f23e089d2fd1d67e0edbe09fdc76e3051906c5bd64d5e8ba0252",
+      "beforeSHA256": null,
+      "donor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyManagedMigrationJournal.swift",
+      "sha256": "ed0bfbe46963a3541af4dad10c518791c4c75290ce2586bad19a628b71154288",
+      "beforeSHA256": null,
+      "donor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralIntentJournal.swift",
+      "sha256": "367b2a176b21300eb66ec3f1186b5ef16ff77d702ac3a966a60cbca32e42808d",
+      "beforeSHA256": "5159f8106862df95c27201e7eeca3a14e4ce5206e74439837864877acfad5deb",
+      "donor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232"
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/AnyManagedMigrationNativeTests.swift",
+      "sha256": "4e7f687a7158206c82a022e3d535a18e5c7b1f851ea487dab65cdabcd0a9ba2d",
+      "beforeSHA256": null,
+      "donor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232"
+    },
+    {
+      "path": "NativeApp/AnyNative.xcodeproj/project.pbxproj",
+      "beforeSHA256": "b2afbd8858eca9dbec0ef665cb31d9b567fa56496a2ae2555319ba7ecb0bb810",
+      "sha256": "37d31bf80fb0344d9f51afde4e3f8f9e15e02f113231c132351288f00afbd51f",
+      "change": "Add original hosted test source and UnifiedDocumentsMigration product; no configuration/security changes"
+    }
+  ],
+  "pbxGraph": {
+    "newObjects": [
+      "D10000000000000000000006",
+      "D10000000000000000000007",
+      "D20000000000000000000004",
+      "D70000000000000000000003",
+      "D80000000000000000000003"
+    ],
+    "changedObjects": [
+      "A60000000000000000000001",
+      "B30000000000000000000002",
+      "B40000000000000000000004",
+      "B40000000000000000000005",
+      "B50000000000000000000002"
+    ],
+    "buildConfigurationsUnchanged": true
+  },
+  "packageResolvedChanges": false,
+  "componentEvidence": "Original eight plus affected dynamic-schema one reused; no component replay",
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN"
+}
