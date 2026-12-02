@@ -538,3 +538,58 @@ extension AnyStructuralDocumentStore {
     }
 }
 #endif
+
+#if DEBUG && PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE
+extension AnyStructuralDocumentStore {
+    /// Separately compiled acceptance entry for the actual embedded managed
+    /// runtime. The caller's authorize closure must validate its retained
+    /// AnyEmbeddedSession and exact structural profile for every operation.
+    /// This preserves the managed control capability, original account/run
+    /// binding, signed document authority and protected journal. Production
+    /// connect and the standalone HTTP fixture remain unchanged.
+    static func connectForManagedNativeAcceptance(
+        client: AnyHTTPClient, session: AnyApplicationSession,
+        objectID: String, networkID: String, journal: AnyStructuralIntentJournal,
+        nonce: String, authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyStructuralDocumentStore {
+        guard client.hasManagedAuthorization,
+              client.baseURL.scheme == "http", client.baseURL.host == "127.0.0.1",
+              client.baseURL.port != nil,
+              nonce.utf8.count == 32,
+              nonce.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+              AnyStructuralContract.exact(client.expectedAccountID, session.workspace.accountID),
+              AnyStructuralContract.exact(journal.workspace.accountID, session.workspace.accountID),
+              AnyStructuralContract.exact(journal.workspace.spaceID, session.workspace.spaceID),
+              AnyStructuralContract.exact(journal.networkID, networkID) else {
+            throw AnyStructuralEditorError.wrongScope
+        }
+        _ = try AnyStructuralContract.id(objectID)
+        let binding = try await session.perform { lease in
+            try await lease.validate()
+            try await authorize()
+            let binding = try await client.nativeAccountRunBinding(expectedNetworkID: networkID)
+            let response = try await client.requestStructuralJSON(method: "GET",
+                path: path(workspace: lease.workspace, objectID: objectID, role: "capabilities"),
+                binding: binding, authorize: { try await lease.validate(); try await authorize() })
+            guard response["contract"]?.string == AnyStructuralContract.transport,
+                  response["serviceContract"]?.string == AnyStructuralContract.service,
+                  response["activationContract"]?.string == AnyStructuralContract.activation,
+                  response["discoveryContract"]?.string == AnyStructuralContract.discovery,
+                  response["keyboardContract"]?.string == AnyStructuralContract.keyboard,
+                  response["groupGrammar"]?.string == AnyStructuralContract.grammar,
+                  response["requiresExplicitEpoch"]?.bool == true,
+                  response["inverse"]?.bool == true,
+                  response["runtimeQualified"]?.bool == false,
+                  response["keyboardActivated"]?.bool == false else {
+                throw AnyStructuralEditorError.invalidContract("unqualified managed native acceptance")
+            }
+            try await client.requireNativeAccountRun(binding)
+            try await lease.validate()
+            try await authorize()
+            return binding
+        }
+        return .init(client: client, session: session, objectID: objectID,
+                     binding: binding, journal: journal, authorize: authorize)
+    }
+}
+#endif
