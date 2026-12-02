@@ -66,3 +66,9 @@ All **six methods / nine cases are NOT_RUN** in this source handoff. They exerci
 The original repository explicitly remains the single-active-writer track with per-document queueing and native readback. This patch does not add a compare-and-swap API for captured association records, a cross-document transaction, multi-client synchronization, durable process-crash recovery, or stronger uncertain-write receipts. Concurrent native mutation beyond that original boundary and the experimental `PinkhaAnyIntegration.AnyTorahNotesService` remain with the original document/G3 owner. A source-only helper pass must not be reported as their acceptance.
 
 For qualification, use the same original PinkhaKit package and its existing `TORAH_INSPECTOR_KIT_ROOT` override pointing at the parent's verified exact-source Kit checkout (source `ff570c4719a5f5609d3116f58e69502e33676f46` or its byte-identical published composition), plus the parent's admitted original shared reader dependency. No package pins or test harness are changed here. Final dependency integration and release remain PRO-03-owned.
+
+## Native compile correction — 2026-12-02
+
+The parent's first combined Native attempt used public source `773305353b9c523c1d30afd32aa39823c0a3d772`. It compiled production sources but stopped before executing any tests: three new `#require` expressions in this helper test file omitted the inner `try` for `identity.match`. The retained failure log SHA-256 is `3f421ed9716eb2bcc22e70efdd7c9849985c65119623365c4ccc1630d03e0935`.
+
+This isolated successor adds only those three inner `try` expressions, preserving every assertion, fixture and all six methods / nine cases. The production source is unchanged. The existing inventory now records the corrected test bytes and this receipt. No Swift, compiler, resolver or Native command was run by this correction's author; the corrected cohort remains **NOT_RUN** pending the parent's next admission.
