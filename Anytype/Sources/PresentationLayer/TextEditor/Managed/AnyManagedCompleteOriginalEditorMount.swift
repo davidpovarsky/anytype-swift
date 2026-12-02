@@ -192,14 +192,15 @@ public final class AnyManagedCompleteOriginalEditorMount {
     public func reconcilePendingBodyEdit(operationID: String) async throws {
         try requireCurrent(); try lifetime.owner.validateDocument(lifetime.document)
         let document = lifetime.document
-        defer { document.finishReconciliation() }
+        let attempt = ManagedAnyCompleteOperationAdmission.Attempt(.reconciliation)
+        defer { document.finishReconciliation(attempt) }
         let observed = try await lifetime.owner.performRead(
             contextId: reference.nativeObjectID, spaceId: reference.scope.spaceID
         ) {
-            try await document.reconcilePending(operationID: operationID)
+            try await document.reconcilePending(operationID: operationID, attempt: attempt)
         }
         try requireCurrent(); try lifetime.owner.validateDocument(document)
-        _ = try document.accept(.observed(observed))
+        _ = try document.accept(.observed(observed), attempt: attempt)
     }
 
     public func resumeObservationAfterReconnect() async throws {

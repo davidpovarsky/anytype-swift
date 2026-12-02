@@ -20,17 +20,18 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
         let capture = try document.capture(input)
         return .init(input: input) { [document, owner, host] in
             if capture.input.isComposing { return false }
+            let attempt = ManagedAnyCompleteOperationAdmission.Attempt(.dispatch)
             var failed = true
-            defer { document.finishDispatch(failed: failed) }
+            defer { document.finishDispatch(attempt, failed: failed) }
             do {
                 // Coalescing belongs to the original row queue. Do not reserve
                 // a one-use scheduled write for each superseded keystroke: its
                 // destructor would correctly record abandonment as a failure.
                 let result = try await owner.performMutation(contextId: input.contextID) {
-                    try await document.dispatch(capture)
+                    try await document.dispatch(capture, attempt: attempt)
                 }
                 try owner.validateDocument(document)
-                let saved = try document.accept(result)
+                let saved = try document.accept(result, attempt: attempt)
                 failed = false
                 return saved
             } catch {

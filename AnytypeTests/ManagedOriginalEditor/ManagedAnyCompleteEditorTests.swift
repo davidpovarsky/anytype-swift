@@ -234,6 +234,53 @@ final class ManagedAnyCompleteEditorTests: XCTestCase {
         throw ManagedAnyCompleteVectorFailure.genuineDarwinJournalRequired
         #endif
     }
+    /// Reproduces the interleaving at the original owner's awaited postflight:
+    /// another attempt is rejected but still reaches its finally cleanup.
+    /// This is local ownership DATA, not a native receipt or onSaved/UI proof.
+    func testRejectedCleanupPreservesCompleteOperationAdmission() throws {
+        typealias Admission = ManagedAnyCompleteOperationAdmission
+        for kind in [Admission.Kind.dispatch, .reconciliation] {
+            let otherKind: Admission.Kind = kind == .dispatch ? .reconciliation : .dispatch
+            var admission = Admission()
+            let first = Admission.Attempt(kind)
+            let rejectedSameKind = Admission.Attempt(kind)
+            let rejectedOtherKind = Admission.Attempt(otherKind)
+            try admission.admit(first, sequence: 41)
+
+            // A second row or reconciliation is rejected before it owns state.
+            // Its unconditional finally cannot retire the first admitted task.
+            XCTAssertThrowsError(try admission.admit(rejectedSameKind, sequence: 42))
+            XCTAssertFalse(admission.finish(rejectedSameKind))
+            XCTAssertThrowsError(try admission.admit(rejectedOtherKind, sequence: 42))
+            XCTAssertFalse(admission.finish(rejectedOtherKind))
+            XCTAssertTrue(admission.owns(first))
+            XCTAssertEqual(admission.isDispatching, kind == .dispatch)
+            XCTAssertEqual(admission.isReconciling, kind == .reconciliation)
+            XCTAssertThrowsError(try admission.sequence(for: rejectedSameKind))
+            XCTAssertThrowsError(try admission.sequence(for: rejectedOtherKind))
+
+            // The first task can still cross the SAME token/sequence gate used
+            // by acceptVerified after its real write-owner postflight. Native
+            // evidence validation remains a separate, unchanged requirement.
+            XCTAssertEqual(try admission.sequence(for: first), 41)
+            XCTAssertTrue(admission.finish(first))
+            XCTAssertFalse(admission.isDispatching)
+            XCTAssertFalse(admission.isReconciling)
+
+            // A stale finally from any prior attempt must not clear a later
+            // admitted operation or lend the earlier invalidation sequence.
+            let next = Admission.Attempt(otherKind)
+            try admission.admit(next, sequence: 43)
+            XCTAssertFalse(admission.finish(first))
+            XCTAssertFalse(admission.finish(rejectedSameKind))
+            XCTAssertFalse(admission.finish(rejectedOtherKind))
+            XCTAssertThrowsError(try admission.sequence(for: first))
+            XCTAssertTrue(admission.owns(next))
+            XCTAssertEqual(try admission.sequence(for: next), 43)
+            XCTAssertTrue(admission.finish(next))
+        }
+    }
+
 }
 
 private struct CompleteRendererCase {

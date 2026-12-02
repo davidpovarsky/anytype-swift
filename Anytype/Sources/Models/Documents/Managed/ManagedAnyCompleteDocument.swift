@@ -7,6 +7,48 @@ import Services
 import SwiftProtobuf
 import UnifiedDocumentsSDK
 
+/// Local cleanup ownership only. An attempt is never a native operation ID,
+/// document identity, writer lease or acknowledgment. The original write owner
+/// and Store still decide whether an operation may run and whether it saved.
+struct ManagedAnyCompleteOperationAdmission {
+    enum Kind: Equatable, Sendable { case dispatch, reconciliation }
+
+    struct Attempt: Equatable, Sendable {
+        let kind: Kind
+        private let identity = UUID()
+        init(_ kind: Kind) { self.kind = kind }
+    }
+
+    private struct Held {
+        let attempt: Attempt
+        let sequence: UInt64
+    }
+    private var held: Held?
+
+    var isDispatching: Bool { held?.attempt.kind == .dispatch }
+    var isReconciling: Bool { held?.attempt.kind == .reconciliation }
+
+    mutating func admit(_ attempt: Attempt, sequence: UInt64) throws {
+        guard held == nil else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+        held = .init(attempt: attempt, sequence: sequence)
+    }
+
+    func owns(_ attempt: Attempt) -> Bool { held?.attempt == attempt }
+
+    func sequence(for attempt: Attempt) throws -> UInt64 {
+        guard let held, held.attempt == attempt else {
+            throw AnyManagedCompleteEditorFailure.staleCapture
+        }
+        return held.sequence
+    }
+
+    mutating func finish(_ attempt: Attempt) -> Bool {
+        guard owns(attempt) else { return false }
+        held = nil
+        return true
+    }
+}
+
 /// A BaseDocument adapter for the original EditorPage. The full native complete
 /// read remains authoritative; this object owns no persistent document or engine.
 final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
@@ -31,9 +73,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         var drafts: [String: ManagedAnyCompleteCapture] = [:]
         var revision: UInt64 = 0
         var pending: ManagedAnyCompletePending?
-        var dispatching = false
-        var reconciling = false
-        var dispatchSequence: UInt64?
+        var operation = ManagedAnyCompleteOperationAdmission()
         var invalidationFrontier: [String]?
         var lastNativeObservation: AnyStructuralCompleteOperationObservation?
     }
@@ -65,7 +105,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     var children: [BlockInformation] { withState { $0.children } }
     var isOpened: Bool { withState { $0.opened && !$0.retired } }
     var isLocked: Bool {
-        withState { $0.retired || (!$0.dispatching && !$0.reconciling &&
+        withState { $0.retired || (!$0.operation.isDispatching && !$0.operation.isReconciling &&
             ($0.pending != nil || $0.resolutionRequired || $0.refreshRequired)) }
     }
     var details: ObjectDetails? { detailsStorage.get(id: objectId) }
@@ -81,7 +121,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     var permissions: ObjectPermissions {
         let ready = withState { value in
             value.opened && !value.retired && !value.editableIDs.isEmpty &&
-                (value.dispatching || value.reconciling ||
+                (value.operation.isDispatching || value.operation.isReconciling ||
                     (!value.refreshRequired && !value.resolutionRequired && value.pending == nil)) &&
                 value.observation.map { (try? ManagedAnyCompleteEvidence.requireWriter($0.capabilities)) != nil } == true
         }
@@ -93,7 +133,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     @MainActor
     func isTextRowReadOnly(_ blockID: String) -> Bool {
         !permissions.canEditBlocks || !editableBlockIDs.contains(blockID) ||
-            withState { $0.pending != nil || $0.dispatching || $0.reconciling }
+            withState { $0.pending != nil || $0.operation.isDispatching || $0.operation.isReconciling }
     }
 
     var syncPublisher: AnyPublisher<[BaseDocumentUpdate], Never> {
@@ -151,7 +191,9 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     /// Called only by the original row queue inside its original write owner.
     /// The receiver retains dispatching until that owner's postflight completes.
     @MainActor
-    func dispatch(_ capture: ManagedAnyCompleteCapture) async throws -> ManagedAnyCompleteDispatch {
+    func dispatch(_ capture: ManagedAnyCompleteCapture,
+                  attempt: ManagedAnyCompleteOperationAdmission.Attempt) async throws -> ManagedAnyCompleteDispatch {
+        guard attempt.kind == .dispatch else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
         if capture.input.isComposing { return .deferred }
         let admission = try admit()
         defer { admission.cancel() }
@@ -159,7 +201,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         try ManagedAnyCompleteEvidence.validateVisibleInput(capture.input, allowComposition: false)
         let base = try withState { value -> ManagedAnyCompleteReadObservation in
             guard !value.retired, value.opened, !value.refreshRequired, !value.resolutionRequired,
-                  value.pending == nil, !value.dispatching, !value.reconciling,
+                  value.pending == nil, !value.operation.isDispatching, !value.operation.isReconciling,
                   let current = value.observation,
                   value.drafts[capture.input.blockID]?.revision == capture.revision,
                   value.editableIDs.contains(capture.input.blockID) else {
@@ -186,16 +228,16 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                   value.drafts[capture.input.blockID]?.revision == capture.revision else {
                 throw AnyManagedCompleteEditorFailure.staleCapture
             }
+            try value.operation.admit(attempt, sequence: invalidationSequence)
             value.pending = .init(request: input.request, capture: capture)
             value.drafts.removeValue(forKey: capture.input.blockID)
-            value.dispatching = true; value.dispatchSequence = invalidationSequence
         }
         do {
             let observed = try await provider.save(input, base: capture.base)
-            try retain(observed)
+            try retain(observed, attempt: attempt)
             return .observed(observed)
         } catch {
-            withState { $0.resolutionRequired = true }
+            withState { if $0.operation.owns(attempt) { $0.resolutionRequired = true } }
             throw error
         }
     }
@@ -203,7 +245,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     /// Runs synchronously AFTER the original write owner's awaited postflight.
     /// Matching local display or a prepared response never invokes this callback.
     @MainActor
-    func accept(_ delivery: ManagedAnyCompleteDispatch) throws -> Bool {
+    func accept(_ delivery: ManagedAnyCompleteDispatch,
+                attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws -> Bool {
         try Task.checkCancellation()
         guard !withState({ $0.retired }) else { throw AnyManagedCompleteEditorFailure.retired }
         switch delivery {
@@ -220,13 +263,15 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
             }
             return true
         case .observed(let observed):
-            return try acceptVerified(observed)
+            return try acceptVerified(observed, attempt: attempt)
         }
     }
 
     @MainActor
-    private func retain(_ observed: ManagedAnyCompleteWriteObservation) throws {
+    private func retain(_ observed: ManagedAnyCompleteWriteObservation,
+                        attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws {
         try withState { value in
+            _ = try value.operation.sequence(for: attempt)
             guard var pending = value.pending else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
             try ManagedAnyCompleteEvidence.requireRetained(observed.retained, request: pending.request)
             pending.retained = observed.retained; pending.observation = observed.native
@@ -235,13 +280,14 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     }
 
     @MainActor
-    private func acceptVerified(_ observed: ManagedAnyCompleteWriteObservation) throws -> Bool {
+    private func acceptVerified(_ observed: ManagedAnyCompleteWriteObservation,
+                                attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws -> Bool {
         let pending = try withState { value -> ManagedAnyCompletePending in
-            guard !value.retired, let pending = value.pending,
-                  value.dispatchSequence != nil else {
+            guard !value.retired, let pending = value.pending else {
                 throw AnyManagedCompleteEditorFailure.staleCapture
             }
-            if value.dispatchSequence != invalidationSequence {
+            let sequence = try value.operation.sequence(for: attempt)
+            if sequence != invalidationSequence {
                 // An event never supplies an ACK or a new CAS. Only the
                 // independently verified current Store read may cover an
                 // event that arrived while this exact operation was in flight.
@@ -273,42 +319,46 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     }
 
     @MainActor
-    func finishDispatch(failed: Bool) {
-        withState { value in
-            value.dispatching = false; value.dispatchSequence = nil
+    func finishDispatch(_ attempt: ManagedAnyCompleteOperationAdmission.Attempt, failed: Bool) {
+        guard attempt.kind == .dispatch else { return }
+        let finished = withState { value -> Bool in
+            guard value.operation.finish(attempt) else { return false }
             if failed { value.resolutionRequired = true }
+            return true
         }
-        updates.send([.permissions])
+        if finished { updates.send([.permissions]) }
     }
 
     @MainActor
-    func reconcilePending(operationID: String) async throws -> ManagedAnyCompleteWriteObservation {
+    func reconcilePending(operationID: String,
+                          attempt: ManagedAnyCompleteOperationAdmission.Attempt) async throws -> ManagedAnyCompleteWriteObservation {
+        guard attempt.kind == .reconciliation else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
         let admission = try admit()
         defer { admission.cancel() }
         let request = try withState { value -> AnyJSON in
-            guard !value.dispatching, !value.reconciling, let pending = value.pending,
+            guard !value.operation.isDispatching, !value.operation.isReconciling, let pending = value.pending,
                   pending.operationID.map({ ManagedAnyCompleteEvidence.exact($0, operationID) }) == true else {
                 throw AnyManagedCompleteEditorFailure.unresolvedInput
             }
-            value.reconciling = true; value.dispatchSequence = invalidationSequence
+            try value.operation.admit(attempt, sequence: invalidationSequence)
             return pending.request
         }
         let observed = try await provider.status(request: request)
-        try retain(observed)
+        try retain(observed, attempt: attempt)
         // Return through the original read owner's postflight before delivering
         // a saved callback. The caller always finishes reconciliation.
         return observed
     }
 
     @MainActor
-    func finishReconciliation() {
-        withState { $0.reconciling = false; $0.dispatchSequence = nil }
-        updates.send([.permissions])
+    func finishReconciliation(_ attempt: ManagedAnyCompleteOperationAdmission.Attempt) {
+        guard attempt.kind == .reconciliation else { return }
+        if withState({ $0.operation.finish(attempt) }) { updates.send([.permissions]) }
     }
 
     @MainActor
     func refreshFromNative() async throws {
-        guard withState({ $0.pending == nil && $0.drafts.isEmpty && !$0.dispatching && !$0.reconciling }) else {
+        guard withState({ $0.pending == nil && $0.drafts.isEmpty && !$0.operation.isDispatching && !$0.operation.isReconciling }) else {
             throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
         }
         while true {
@@ -365,7 +415,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         let mayRead = withState { value -> Bool in
             value.refreshRequired = true
             value.invalidationFrontier = observed.nativeFrontier
-            return value.pending == nil && value.drafts.isEmpty && !value.dispatching && !value.reconciling
+            return value.pending == nil && value.drafts.isEmpty && !value.operation.isDispatching && !value.operation.isReconciling
         }
         if mayRead { try await refreshFromNative() }
         else { updates.send([.permissions]) }
