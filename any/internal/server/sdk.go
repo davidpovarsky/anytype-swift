@@ -76,6 +76,9 @@ func pinNodeconf(cfg *config.Config) (string, error) {
 // Topology defaults to Shared; only "shared" is supported in v1
 // (per-space topology is on the SDK side but not yet exercised here).
 func OpenSDK(ctx context.Context, cfg config.Config, nodeconf []byte, dataDir string, provider auth.Provider) (*anysyncsdk.SDK, error) {
+	if err := config.ValidateManagedReadPolicy(cfg.Network.ManagedReadPolicy); err != nil {
+		return nil, err
+	}
 	topology := sdkconfig.StorageShared
 	switch cfg.Storage.Topology {
 	case "", "shared":
@@ -94,8 +97,11 @@ func OpenSDK(ctx context.Context, cfg config.Config, nodeconf []byte, dataDir st
 			DataDir:  filepath.Join(dataDir, "sdk"),
 			Topology: topology,
 		},
-		Network: sdkconfig.Network{NodeConfYAML: nodeconf},
-		Sync:    sdkconfig.Sync{ChangeBatchSize: cfg.Sync.ChangeBatchSize},
+		Network: sdkconfig.Network{
+			NodeConfYAML:      nodeconf,
+			ManagedReadPolicy: sdkconfig.ManagedReadPolicy(cfg.Network.ManagedReadPolicy),
+		},
+		Sync: sdkconfig.Sync{ChangeBatchSize: cfg.Sync.ChangeBatchSize},
 		P2P: sdkconfig.P2P{
 			Enabled:        cfg.P2P.Enabled,
 			Port:           cfg.P2P.Port,

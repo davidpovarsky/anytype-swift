@@ -59,6 +59,11 @@ func RunWith(ctx context.Context, cfg config.Config, opts RunOptions) error {
 	if err := ValidateLoopback(cfg.Listen.Addr); err != nil {
 		return err
 	}
+	// Direct managed RunWith can start before any account SDK exists.
+	// Reject an invalid explicit policy before creating a server data root.
+	if err := config.ValidateManagedReadPolicy(cfg.Network.ManagedReadPolicy); err != nil {
+		return err
+	}
 
 	root, err := config.EnsureDataDir(cfg.DataDir)
 	if err != nil {

@@ -26,14 +26,19 @@ type boundStartResult struct {
 }
 
 func startBoundEngine(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken string) boundStartResult {
+	return startBoundEngineWithManagedReadPolicy(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken, "")
+}
+
+func startBoundEngineWithManagedReadPolicy(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken, managedReadPolicy string) boundStartResult {
 	result, err := embedded.StartBound(embedded.Options{
-		DataDir:      dataDir,
-		ListenAddr:   listenAddr,
-		NodeconfYAML: nodeconfYAML,
-		PushPeerId:   pushPeerId,
-		PushAddrs:    pushAddrs,
-		Mode:         mode,
-		ControlToken: controlToken,
+		DataDir:           dataDir,
+		ListenAddr:        listenAddr,
+		NodeconfYAML:      nodeconfYAML,
+		ManagedReadPolicy: managedReadPolicy,
+		PushPeerId:        pushPeerId,
+		PushAddrs:         pushAddrs,
+		Mode:              mode,
+		ControlToken:      controlToken,
 	})
 	if err != nil {
 		return boundStartResult{code: embedded.Code(err), message: err.Error()}
@@ -46,10 +51,20 @@ func startBoundEngine(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, 
 //
 //export AnyLibStartBoundWithMode
 func AnyLibStartBoundWithMode(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken *C.char) C.AnyLibBoundStartResult {
-	result := startBoundEngine(
+	return AnyLibStartBoundWithManagedReadPolicy(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken, nil)
+}
+
+// AnyLibStartBoundWithManagedReadPolicy is additive: the original result
+// layout and seven inputs are unchanged. The eighth input is an exact policy
+// version; NULL/empty stays off. Unknown values retain code 5 and the original
+// single-owner failure cleanup. Hosts need the matching regenerated artifact.
+//
+//export AnyLibStartBoundWithManagedReadPolicy
+func AnyLibStartBoundWithManagedReadPolicy(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken, managedReadPolicy *C.char) C.AnyLibBoundStartResult {
+	result := startBoundEngineWithManagedReadPolicy(
 		C.GoString(dataDir), C.GoString(listenAddr), C.GoString(nodeconfYAML),
 		C.GoString(pushPeerId), C.GoString(pushAddrs),
-		C.GoString(mode), C.GoString(controlToken),
+		C.GoString(mode), C.GoString(controlToken), C.GoString(managedReadPolicy),
 	)
 	var out C.AnyLibBoundStartResult
 	out.code = C.int32_t(result.code)

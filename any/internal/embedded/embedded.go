@@ -117,6 +117,10 @@ type Options struct {
 	// NodeconfYAML is the any-sync network config contents (staging/prod
 	// yml). Empty selects the embedded production nodeconf.
 	NodeconfYAML string
+	// ManagedReadPolicy is an explicit per-run version string. Empty is off.
+	// It is independent of Mode and NodeconfYAML and is never inferred from
+	// either. The original SDK validates the same exact public contract.
+	ManagedReadPolicy string
 	// PushPeerId is the push node's peer id. The push node is a
 	// direct out-of-band peer, deliberately NOT part of NodeconfYAML —
 	// but it pairs with the nodeconf choice (staging vs prod), so the
@@ -174,6 +178,9 @@ func validateOptions(opts Options) error {
 	if mode == config.ModeManaged && strings.TrimSpace(opts.ControlToken) == "" {
 		return fmt.Errorf("%w: managed mode requires ControlToken", ErrBadOptions)
 	}
+	if err := config.ValidateManagedReadPolicy(opts.ManagedReadPolicy); err != nil {
+		return fmt.Errorf("%w: %w", ErrBadOptions, err)
+	}
 	if nc := strings.TrimSpace(opts.NodeconfYAML); nc != "" {
 		if _, err := config.NodeconfNetworkId([]byte(nc)); err != nil {
 			return fmt.Errorf("%w: %w", ErrBadOptions, err)
@@ -195,6 +202,7 @@ func assembleConfig(opts Options) config.Config {
 	// falls through to config's embedded production default, rather than
 	// reaching any-sync as an unparseable conf.
 	cfg.Network.Nodeconf = strings.TrimSpace(opts.NodeconfYAML)
+	cfg.Network.ManagedReadPolicy = opts.ManagedReadPolicy
 	// FTS-only index policy, not a host parameter: "none" makes the
 	// embedder factory return a true-nil, so no vector pipeline runs
 	// in-process. Index.Enabled keeps its config.Defaults() value (on).

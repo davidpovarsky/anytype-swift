@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"time"
 
+	sdkconfig "github.com/anyproto/any-sync-sdk/config"
 	"github.com/anyproto/any-sync/app/logger"
 
 	"github.com/anyproto/any/internal/api"
@@ -61,6 +62,21 @@ type Auth struct {
 type Network struct {
 	NodeconfPath string `yaml:"nodeconfPath"`
 	Nodeconf     string `yaml:"nodeconf"`
+
+	// ManagedReadPolicy is an explicit versioned choice for this server
+	// instance. Empty is off; ownership mode and nodeconf never enable it.
+	ManagedReadPolicy string `yaml:"managedReadPolicy,omitempty"`
+}
+
+// ValidateManagedReadPolicy preserves the SDK's exact public selection.
+// No trimming, case folding, future-version fallback, or input echoing.
+func ValidateManagedReadPolicy(policy string) error {
+	switch sdkconfig.ManagedReadPolicy(policy) {
+	case "", sdkconfig.ManagedReadPolicyV1:
+		return nil
+	default:
+		return fmt.Errorf("network.managedReadPolicy: unsupported policy")
+	}
 }
 
 type Storage struct {

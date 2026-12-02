@@ -17,14 +17,22 @@ type BoundStartResult struct {
 // StartBoundWithResult captures network identity inside the same native call
 // that starts this listener. It retains the exact original seven host inputs.
 func StartBoundWithResult(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken string) *BoundStartResult {
+	return StartBoundWithManagedReadPolicy(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken, "")
+}
+
+// StartBoundWithManagedReadPolicy adds one explicit versioned policy to the
+// original seven inputs. Empty is off. Unknown selections fail through the
+// original bad-options path, without changing engine ownership or result shape.
+func StartBoundWithManagedReadPolicy(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken, managedReadPolicy string) *BoundStartResult {
 	result, err := embedded.StartBound(embedded.Options{
-		DataDir:      dataDir,
-		ListenAddr:   listenAddr,
-		NodeconfYAML: nodeconfYAML,
-		PushPeerId:   pushPeerId,
-		PushAddrs:    pushAddrs,
-		Mode:         mode,
-		ControlToken: controlToken,
+		DataDir:           dataDir,
+		ListenAddr:        listenAddr,
+		NodeconfYAML:      nodeconfYAML,
+		ManagedReadPolicy: managedReadPolicy,
+		PushPeerId:        pushPeerId,
+		PushAddrs:         pushAddrs,
+		Mode:              mode,
+		ControlToken:      controlToken,
 	})
 	if err != nil {
 		return &BoundStartResult{Code: embedded.Code(err), Message: err.Error()}

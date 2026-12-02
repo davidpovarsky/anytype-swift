@@ -63,23 +63,55 @@ native document IDs, native storage, or content consent. Unsupported or
 non-negotiating connections receive no managed-policy authority. The default
 remains off for existing SDK callers.
 
-## Native Any and Swift forwarding are separate
+## Native Any and mobile propagation
 
-A direct caller of `anysyncsdk.Open` can select this field. At this source base,
-the existing Any server still constructs `sdkconfig.Network` with only
-`NodeConfYAML` in `any/internal/server/sdk.go`; its
-`any/internal/config/config.go` Network type carries only nodeconf/path.
-Consequently the server and embedded Apple runtime do not opt in merely by
-including this SDK source.
+The additive native forwarding candidate follows SDK source `d3bb629d98c49ab71e2fce01ff8162b6006a5b95`.
+Any's per-instance `config.Network.ManagedReadPolicy` forwards the exact string
+to the SDK selection above. A single validator rejects every nonempty unknown
+selection; it is used by `server.RunWith` before data-directory creation, by
+`OpenSDK` before account SDK boot, and by `embedded.validateOptions` through
+the original bad-options/owner-cleanup path. Embedded
+`Options.ManagedReadPolicy` is copied without whitespace or case normalization.
 
-A future explicit Any/embedded host configuration must validate and forward
-the same versioned selection to that constructor. The Swift runtime's current
-network configuration and native launch arguments also need an additive,
-default-off propagation seam before a Swift host can select this policy.
-Account `mode: managed` alone must never enable it: account-key custody and
-plaintext network policy are distinct choices. This SDK change does not edit
-the Any server, mobile ABI, Swift wrappers, runtime profile, or installed
-products.
+The original nodeconf parser, account `mode`, key custody, account binding,
+single engine owner, listener, native databases, and shutdown/drain remain the
+same. Neither `mode: managed` nor the contents of `NodeconfYAML` imply this
+selection. There is no new environment variable or global setter.
+
+The bound-start entry points are additive:
+
+| Surface | Existing API | New explicit API |
+| --- | --- | --- |
+| Original gomobile `package mobile` | `StartBoundWithResult`, seven strings | `StartBoundWithManagedReadPolicy`, the same seven strings followed by `managedReadPolicy` |
+| Original iOS C archive | `AnyLibStartBoundWithMode`, seven C strings | `AnyLibStartBoundWithManagedReadPolicy`, the same seven C strings followed by `managedReadPolicy` |
+
+Both new APIs return the existing bound-result type and call the original
+`embedded.StartBound`. The old seven-argument APIs delegate with an empty
+policy. The older unbound start APIs also retain their empty-policy default.
+Argument order and existing result layouts are unchanged. Unknown embedded
+selections produce the original `ErrBadOptions` / code 5; unsuccessful bound
+starts expose neither an address nor another run's network identity.
+
+The combined Heart/Any producer already binds the original
+`any/mobile/android` package. Its Mobile-prefixed export is generated from
+that package; no second engine or handwritten Heart forwarding owner is
+introduced. Actual generated signatures/symbols must be verified from the
+original binding generator and a new immutable native artifact. This source
+change does not regenerate bindings or assert that an installed artifact has
+the new API.
+
+## Swift and artifact intake still required
+
+The existing Swift `AnyEmbeddedNetwork`, `AnyEmbeddedRuntime.start`, and
+`PinkhaAnyEmbeddedBridge` are unchanged. A Swift host still needs an explicit,
+default-off versioned selection, the additive generated/native entry point,
+and a matching exact runtime profile before it can use this policy. It must
+fail as unsupported on older artifacts rather than silently invoke the
+seven-argument default-off entry point after an explicit selection.
+
+This native candidate is source-only. It does not change Swift wrappers,
+runtime profiles, generated bindings, Apple producers, installed products,
+or publication/activation flags.
 
 ## Required acceptance
 
