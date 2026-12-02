@@ -69,6 +69,13 @@
       "beforeSHA256": "b2afbd8858eca9dbec0ef665cb31d9b567fa56496a2ae2555319ba7ecb0bb810",
       "sha256": "37d31bf80fb0344d9f51afde4e3f8f9e15e02f113231c132351288f00afbd51f",
       "change": "Add original hosted test source and UnifiedDocumentsMigration product; no configuration/security changes"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Package.resolved",
+      "beforeSHA256": "71498aacdd54f0614f65508e85519f78bcdf2350f1dc198e797f5d6782af6942",
+      "sha256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec",
+      "donor": "ea24aaa7d336fcb001d1c244095b8a8335d5b411",
+      "change": "Reuse exact prior SwiftPM manifest-resolved lock, already present byte-identically in original Mac hosted workspace"
     }
   ],
   "pbxGraph": {
@@ -88,7 +95,20 @@
     ],
     "buildConfigurationsUnchanged": true
   },
-  "packageResolvedChanges": false,
+  "packageResolvedChanges": true,
   "componentEvidence": "Original eight plus affected dynamic-schema one reused; no component replay",
-  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN"
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "resolverGraphChanged": false,
+  "resolvedLockProvenance": {
+    "actualMacPath": "/Users/m1/builds/pinkha-managed-p1-integration-20261201/Modules/PinkhaAnyHost/Package.resolved",
+    "actualMacSHA256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec",
+    "previousQualifiedLockCommit": "ea24aaa7d336fcb001d1c244095b8a8335d5b411",
+    "generation": "Existing original SwiftPM resolution; no hand edit or new dependency resolution",
+    "unchangedManifestPinPaths": [
+      "Modules/PinkhaKit/Package.swift",
+      "Modules/PinkhaAnyNative/Package.swift"
+    ],
+    "difference": "TorahInspector stale414e lock aligned to unchanged manifest6da2; final newline",
+    "originalActualMacBytesPreserved": true
+  }
 }
