@@ -129,7 +129,7 @@ final class ManagedAnyStructuralProjectionTests: XCTestCase {
     }
 }
 
-private struct StructuralProjectionFixture {
+struct StructuralProjectionFixture {
     let reference: UnifiedDocumentReference
     let workspace: AnyTorahWorkspace
     let opaque = Data([0, 255, 17, 0, 65, 3, 128])
