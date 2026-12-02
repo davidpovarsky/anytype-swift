@@ -84,6 +84,41 @@ def git(path, *args):
         raise RuntimeError(p.stderr[:2000])
     return p.stdout
 
+def verify_pinned_inputs(path):
+    listing = subprocess.check_output(["git", "-C", str(path), "ls-tree", "-r", "-z", "HEAD"])
+    count = 0
+    total = 0
+    material = hashlib.sha256()
+    for entry in listing.split(b"\0"):
+        if not entry:
+            continue
+        meta, raw_name = entry.split(b"\t", 1)
+        mode, kind, blob = meta.split(b" ")
+        name = os.fsdecode(raw_name)
+        # Native documentary Tools are not compiler input; all three original module trees are.
+        if path.name == "native" and name.split("/", 1)[0] not in {"sync", "heart", "any"}:
+            continue
+        candidate = path / name
+        if mode == b"120000":
+            if not candidate.is_symlink():
+                raise RuntimeError("Missing original symlink: " + str(candidate))
+            body = os.fsencode(os.readlink(candidate))
+        elif mode in {b"100644", b"100755"} and kind == b"blob":
+            if not candidate.is_file() or candidate.is_symlink():
+                raise RuntimeError("Missing original pinned input: " + str(candidate))
+            if bool(candidate.stat().st_mode & 0o111) != (mode == b"100755"):
+                raise RuntimeError("Original input executable mode mismatch: " + str(candidate))
+            body = candidate.read_bytes()
+        else:
+            raise RuntimeError("Original tree has an unhandled input mode: " + str(candidate))
+        actual = hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
+        if actual != blob.decode():
+            raise RuntimeError("Original pinned input differs: " + str(candidate))
+        material.update(meta + b"\t" + raw_name + b"\0")
+        count += 1
+        total += len(body)
+    return {"files": count, "bytes": total, "gitBodyAndModeVerified": True, "membershipSHA256": material.hexdigest()}
+
 def source_state():
     out = {}
     for name in ["native", "node", "coordinator", "consensus"]:
@@ -92,16 +127,24 @@ def source_state():
                      "trackedStatus": git(p, "status", "--porcelain=v1", "-uno")}
         if out[name]["trackedStatus"]:
             raise RuntimeError("Original source changed: " + name)
+        expected = {"native": NATIVE, "node": NODE, "coordinator": COORD, "consensus": CONS}[name]
+        if out[name]["head"] != expected:
+            raise RuntimeError("Original source pin changed: " + name)
+        out[name]["pinnedInputs"] = verify_pinned_inputs(p)
     locks = {}
     for module in MODULES:
         for name in ["go.mod", "go.sum"]:
             p = SOURCE / module / name
-            if p.exists():
-                locks[module + "/" + name] = {"sha256": sha(p), "bytes": p.stat().st_size}
+            if not p.is_file():
+                raise RuntimeError("Required original module lock missing: " + str(p))
+            locks[module + "/" + name] = {"sha256": sha(p), "bytes": p.stat().st_size}
     for name in ["go.work", "go.work.sum"]:
         p = SOURCE / "native" / name
-        if p.exists():
-            locks["native/" + name] = {"sha256": sha(p), "bytes": p.stat().st_size}
+        if not p.is_file():
+            raise RuntimeError("Required original workspace lock missing: " + str(p))
+        locks["native/" + name] = {"sha256": sha(p), "bytes": p.stat().st_size}
+    if len(locks) != 16:
+        raise RuntimeError("Expected all 14 original module locks plus native workspace pair")
     return {"repositories": out, "originalLocks": locks}
 
 def ensure_unchanged(before):
@@ -250,8 +293,42 @@ def prepare():
     write_json(EVIDENCE / "prepare-result.json", receipt)
     return receipt
 
+def materialize():
+    prior_path = EVIDENCE / "prepare-result.json"
+    prior = json.loads(prior_path.read_text())
+    if (EVIDENCE / "prepare-result-r3.json").exists():
+        raise RuntimeError("R3 materialization already receipted; inspect instead of repeating")
+    if prior["nativeSourceCommit"] != NATIVE or sha(WORK) != prior["workspaceSHA256"]:
+        raise RuntimeError("Original preparation pin/workspace changed")
+    for name, state in prior["sourceAfter"]["repositories"].items():
+        path = SOURCE / name
+        if git(path, "rev-parse", "HEAD").strip() != state["head"] or git(path, "rev-parse", "HEAD^{tree}").strip() != state["tree"] or git(path, "status", "--porcelain=v1", "-uno"):
+            raise RuntimeError("Existing source changed before sparse materialization")
+    for relative, value in prior["sourceAfter"]["originalLocks"].items():
+        if sha(SOURCE / relative) != value["sha256"]:
+            raise RuntimeError("Existing original lock changed before sparse materialization")
+    sparse = git(SOURCE / "native", "sparse-checkout", "list")
+    repair = run("source-materialize-native-r3",
+                 ["git", "-C", str(SOURCE / "native"), "restore", "--source=" + NATIVE,
+                  "--worktree", "--ignore-skip-worktree-bits", "--", "sync", "heart", "any"],
+                 timeout=180)
+    baseline = source_state()
+    write_json(EVIDENCE / "source-before-r3.json", baseline)
+    graph = run("module-graph-offline-r3", [str(GO), "list", "-m", "-json", "all"],
+                env=go_env("off"), timeout=300, check=False)
+    after = ensure_unchanged(baseline)
+    receipt = {"status": "PREPARED_OFFLINE_GRAPH_PASS" if graph["exitCode"] == 0 else "PREPARED_OFFLINE_GRAPH_INCOMPLETE",
+               "nativeSourceCommit": NATIVE, "nodeSourceCommit": NODE, "coordinatorCommit": COORD, "consensusCommit": CONS,
+               "artifacts": prior["artifacts"], "workspace": str(WORK), "workspaceSHA256": sha(WORK), "modules": MODULES,
+               "moduleGraph": graph, "sourceBefore": baseline, "sourceAfter": after,
+               "inheritedSparseCheckout": sparse.splitlines(), "exactNativeMaterialization": repair,
+               "priorPreparationReceipt": {"path": str(prior_path), "sha256": sha(prior_path), "preserved": True},
+               "daemonInvocations": 0, "keyGenerationInvocations": 0, "bootstrapInvocations": 0, "serviceBuildInvocations": 0}
+    write_json(EVIDENCE / "prepare-result-r3.json", receipt)
+    return receipt
+
 def build(proxy):
-    prep = json.loads((EVIDENCE / "prepare-result.json").read_text())
+    prep = json.loads((EVIDENCE / "prepare-result-r3.json").read_text())
     baseline = prep["sourceBefore"]
     ensure_unchanged(baseline)
     env = go_env(proxy)
@@ -297,7 +374,7 @@ def build(proxy):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["prepare", "build"])
+    parser.add_argument("mode", choices=["prepare", "materialize", "build"])
     parser.add_argument("--checksum-verified-online-dependencies", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
@@ -311,7 +388,7 @@ def main():
     started = utc()
     initial_resources = resources()
     try:
-        result = prepare() if args.mode == "prepare" else build("https://proxy.golang.org" if args.checksum_verified_online_dependencies else "off")
+        result = prepare() if args.mode == "prepare" else materialize() if args.mode == "materialize" else build("https://proxy.golang.org" if args.checksum_verified_online_dependencies else "off")
         result.update({"startedUTC": started, "finishedUTC": utc(), "pid": os.getpid(), "controllerSHA256": sha(__file__), "resourcesBefore": initial_resources, "resourcesAfter": resources()})
         write_json(EVIDENCE / ("result-" + args.mode + "-" + ("online" if args.checksum_verified_online_dependencies else "offline") + ".json"), result)
         phase("finished", status=result["status"])
