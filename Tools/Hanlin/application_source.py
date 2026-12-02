@@ -104,11 +104,11 @@ def read_contract(path: Path) -> tuple[dict, bytes]:
     require(set(value.get("bootstrap", {})) == set(BOOTSTRAP),
             "Only the original installer and its unchanged native helper may bootstrap")
     require(isinstance(value.get("manifestInputs"), dict)
-            and len(value["manifestInputs"]) == 20
+            and len(value["manifestInputs"]) == 22
             and "Scripts/SDK/application_products.json" in value["manifestInputs"]
             and sum(p.startswith("Packages/") and p.endswith("/Package.swift")
-                    for p in value["manifestInputs"]) == 19,
-            "The profile must retain all nineteen original package manifests")
+                    for p in value["manifestInputs"]) == 21,
+            "The profile must retain all twenty-one original package manifests")
     for name, sha in value["manifestInputs"].items():
         safe_relative(name)
         require(isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{64}", sha) is not None,
@@ -248,7 +248,7 @@ def inspect_application(root: Path, contract: dict, contract_raw: bytes,
             and metadata.get("localPackageEdgesRemaining") == 0,
             "The genuine generated profile is not the single original application graph")
     require(metadata.get("inputs") == contract["manifestInputs"],
-            "Genuine generation did not consume the exact nineteen original manifests")
+            "Genuine generation did not consume the exact twenty-one original manifests")
     require(isinstance(metadata.get("applicationSourceCount"), int)
             and metadata["applicationSourceCount"] > 0
             and (checkout / "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift").is_file(),
