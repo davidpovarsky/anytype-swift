@@ -169,7 +169,10 @@ native ACL object. `syncacl.HandleStreamRequest` locks its live ACL while
 building `FullSyncResponse`; the response includes its actual head and original
 signed records. The fixture requires the expected frontier and validates those
 unaltered bytes using original `list.NewInMemoryStorage`,
-`BuildAclListWithIdentity` and `recordverifier.NewValidateFull`.
+`BuildAclListWithIdentity` and `recordverifier.NewValidateFull`, and separately
+using original `recordverifier.New(crypto.DecodeNetworkId(networkID))` for the
+actual network acceptor. Both original validators must agree on the returned
+head and membership; no new verifier or signature format is introduced.
 
 This last step is an ephemeral, read-only verifier of returned evidence, never
 installed into a running SDK/node and never used as permission authority.

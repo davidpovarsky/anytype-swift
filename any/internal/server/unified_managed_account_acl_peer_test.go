@@ -194,6 +194,10 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 		require.False(t, status.ListenerStarted)
 		require.Zero(t, status.Port)
 		require.Empty(t, status.Peers)
+		require.False(t, status.Global.Enabled)
+		require.False(t, status.Global.RelayConnected)
+		require.Empty(t, status.Global.Peers)
+		require.False(t, status.Global.Account.Enabled)
 	}
 	for i := range owners {
 		openOwner(i)
@@ -291,7 +295,7 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 		return false
 	})
 	for _, treeID := range treeIDs {
-		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, aclRoot, "", adminKeys, managedKeys, false)
+		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, conf.NetworkId, aclRoot, "", adminKeys, managedKeys, false)
 		for _, index := range []int{1, 3} {
 			p := managedLiveACLPeer(t, ctx, owners[index], treeID, true)
 			managedLiveACLAssertDenied(t, ctx, p, spaceID, canary.Reference.ObjectID)
@@ -324,7 +328,7 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 	// closing its local Space is not accepted as server ACL-denial evidence.
 	heldM1 := make(map[string]peer.Peer)
 	for _, treeID := range treeIDs {
-		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, aclRoot, grantHead, adminKeys, managedKeys, true)
+		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, conf.NetworkId, aclRoot, grantHead, adminKeys, managedKeys, true)
 		heldM1[treeID] = managedLiveACLPeer(t, ctx, owners[1], treeID, true)
 		_, err = managedLiveACLReadTree(ctx, heldM1[treeID], spaceID, canary.Reference.ObjectID)
 		managedLiveACLNoError(t, err, "granted-raw-canary-read")
@@ -425,7 +429,7 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 	require.NotEqual(t, grantHead, removalHead)
 	receipt.Public["removalACLHead"] = removalHead
 	for _, treeID := range treeIDs {
-		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, aclRoot, removalHead, adminKeys, managedKeys, false)
+		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, conf.NetworkId, aclRoot, removalHead, adminKeys, managedKeys, false)
 		// Same native Peer handle and still-live authenticated policy. Only the
 		// signed serving ACL changed; retained/in-flight prior bytes are not erased.
 		managedLiveACLCheckPeer(t, heldM1[treeID], treeID, true)
@@ -438,7 +442,7 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 		require.Equal(t, baseline[treeID].RootSHA256, after.RootSHA256)
 		require.Equal(t, baseline[treeID].RecordsSHA256, after.RecordsSHA256)
 		require.Equal(t, baseline[treeID].Heads, after.Heads)
-		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, aclRoot, removalHead, adminKeys, foreignKeys, false)
+		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, conf.NetworkId, aclRoot, removalHead, adminKeys, foreignKeys, false)
 	}
 
 	receipt.Phase = "fresh-original-connection-after-revocation"
@@ -448,7 +452,7 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 	require.Equal(t, managedID, owners[2].Account().Id())
 	require.Equal(t, m2PeerID, owners[2].PeerId())
 	for _, treeID := range treeIDs {
-		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, aclRoot, removalHead, adminKeys, managedKeys, false)
+		managedLiveACLWaitFrontier(t, ctx, owners[0], adminSpace, treeID, spaceID, conf.NetworkId, aclRoot, removalHead, adminKeys, managedKeys, false)
 		managedLiveACLAssertDenied(t, ctx, managedLiveACLPeer(t, ctx, owners[2], treeID, true), spaceID, created.Reference.ObjectID)
 	}
 	for _, owner := range owners {
@@ -458,6 +462,10 @@ func TestUnifiedManagedAccountACLRevocationAcrossPeers(t *testing.T) {
 		require.False(t, status.ListenerStarted)
 		require.Zero(t, status.Port)
 		require.Empty(t, status.Peers)
+		require.False(t, status.Global.Enabled)
+		require.False(t, status.Global.RelayConnected)
+		require.Empty(t, status.Global.Peers)
+		require.False(t, status.Global.Account.Enabled)
 	}
 	// RuntimeState is local evidence only; all server-denial assertions above
 	// were separately joined to that serving Tree's own original ACL stream.
@@ -749,9 +757,11 @@ func managedLiveACLHead(t *testing.T, ctx context.Context, sp space.Space, accou
 	return state.Scope.ACLHeadID
 }
 
-func managedLiveACLWaitFrontier(t *testing.T, ctx context.Context, owner *sdk.SDK, adminSpace space.Space, treeID, spaceID string,
+func managedLiveACLWaitFrontier(t *testing.T, ctx context.Context, owner *sdk.SDK, adminSpace space.Space, treeID, spaceID, networkID string,
 	root *consensusproto.RawRecordWithId, expectedHead string, admin, subject *accountdata.AccountKeys, allowed bool) {
 	t.Helper()
+	networkKey, err := crypto.DecodeNetworkId(networkID)
+	managedLiveACLNoError(t, err, "original-network-acceptor-key")
 	managedLiveACLAwait(t, ctx, "same-serving-tree-signed-acl-frontier", func(attempt context.Context) bool {
 		_ = adminSpace.SyncHeads(attempt)
 		p, err := owner.PoolInternal().Get(attempt, treeID)
@@ -812,22 +822,33 @@ func managedLiveACLWaitFrontier(t *testing.T, ctx context.Context, owner *sdk.SD
 			}
 			seen[record.Id] = true
 		}
-		storage, err := list.NewInMemoryStorage(root.Id, records)
-		if err != nil {
-			return false
+		// Validate both original domains on the same untouched native records:
+		// full author/permission transitions, and the actual network acceptor.
+		// These temporary read views never enter a running SDK or grant authority.
+		for _, verifier := range []recordverifier.AcceptorVerifier{
+			recordverifier.NewValidateFull(), recordverifier.New(networkKey),
+		} {
+			storage, storageErr := list.NewInMemoryStorage(root.Id, records)
+			if storageErr != nil {
+				return false
+			}
+			verified, verifyErr := list.BuildAclListWithIdentity(admin, storage, verifier)
+			if verifyErr != nil {
+				return false
+			}
+			valid := func() bool {
+				defer verified.Close(attempt)
+				verified.RLock()
+				defer verified.RUnlock()
+				return verified.Head().Id == observed.Head &&
+					!verified.AclState().Permissions(admin.SignKey.GetPublic()).NoPermissions() &&
+					(!verified.AclState().Permissions(subject.SignKey.GetPublic()).NoPermissions()) == allowed
+			}()
+			if !valid {
+				return false
+			}
 		}
-		// Read-only validation of actual returned native signatures/state, never
-		// installed into any SDK/node and never used to grant network authority.
-		verified, err := list.BuildAclListWithIdentity(admin, storage, recordverifier.NewValidateFull())
-		if err != nil {
-			return false
-		}
-		defer verified.Close(attempt)
-		verified.RLock()
-		defer verified.RUnlock()
-		return verified.Head().Id == observed.Head &&
-			!verified.AclState().Permissions(admin.SignKey.GetPublic()).NoPermissions() &&
-			(!verified.AclState().Permissions(subject.SignKey.GetPublic()).NoPermissions()) == allowed
+		return true
 	})
 }
 
