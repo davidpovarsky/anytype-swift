@@ -1,0 +1,36 @@
+{
+  "addedChecksumLines": 12,
+  "afterSHA256": "161b3540da802c569e9a71805c179abebe2e258c9e93f5ba46dadd643c666023",
+  "artifacts": [
+    {
+      "path": "dependency-inspection-go.work.sum.before",
+      "sha256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1"
+    },
+    {
+      "path": "dependency-inspection-go.work.sum.after",
+      "sha256": "161b3540da802c569e9a71805c179abebe2e258c9e93f5ba46dadd643c666023"
+    },
+    {
+      "path": "dependency-inspection.patch",
+      "sha256": "3ef267795ed7d79d7c8467a1883ad9bae290376055e8f7633ba64c3e3b9981f5"
+    }
+  ],
+  "beforeSHA256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+  "changedTrackedPaths": [
+    "go.work.sum"
+  ],
+  "moduleGraphSHA256": "bebb5c58a010fd84b27a398b0886d7a47f7cfeb0c64a219d8f8b87a59cc526ab",
+  "moduleRequirementsChanged": false,
+  "observedCommand": [
+    "go",
+    "list",
+    "-m",
+    "-json",
+    "all"
+  ],
+  "productionSourceChanged": false,
+  "restoreAction": "write exact original Git blob for the single metadata file modified by this controller",
+  "schema": "pro02-native-style-preparation-delta-v1",
+  "sourceCommit": "fe19b86dadaa3c5f118476a82b88affcd486b4cb",
+  "testsDispatched": false
+}

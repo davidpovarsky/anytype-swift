@@ -1,9 +1,12 @@
 # Structural paragraph style display DATA v1
 
-Status: **SOURCE_ONLY — NOT_COMPILED / NOT_RUN** for this new slice. The native
-base is `088f1f67c064cd0218b6490150ad098628f802ce`; the Host base is
-`8b1f9e68c911bfefac38cafb729dee2066f33b43`. Earlier accepted cohorts retain their
-original inputs. No existing peer, seed, reducer or keyboard cohort was rerun.
+Status: **NATIVE SELECTED 3 PASS** on exact source
+`fe19b86dadaa3c5f118476a82b88affcd486b4cb` (base
+`088f1f67c064cd0218b6490150ad098628f802ce`). The separate Host source is
+`be156f4144d41abda9602de7fdc23f4046cda530` (base
+`8b1f9e68c911bfefac38cafb729dee2066f33b43`); its Apple result is not included
+in this native receipt. Earlier accepted cohorts retain their original inputs.
+No existing peer, seed, reducer or keyboard cohort was rerun in this selection.
 
 ## Additive wire data
 
@@ -96,3 +99,26 @@ contract. Reverting these isolated commits removes the optional display fields
 and consumer while leaving all original canonical documents, identities and
 native receipts intact. Older native reads remain usable as retained data, with
 this new paragraph-style projection explicitly unavailable.
+
+## Exact native qualification
+
+[NATIVE_QUALIFICATION.json](NATIVE_QUALIFICATION.json) records the three selected
+methods and the complete retained evidence index. R2 ended
+2026-12-02T00:25:22.554547Z with exit 0; the Object package took 0.438 seconds
+and SpaceImpl 0.121 seconds. Controller wall time, including dependency
+compilation after the canonical derivative cache was observed absent, was
+236.848 seconds. The input's full native source manifest, HEAD and tracked bytes
+remained unchanged.
+
+R1 was a preparation refusal and executed no tests: optional module-graph
+inspection added only checksum entries in the worktree's original go.work.sum.
+Its complete before/after/diff and failure receipt are retained. After exact
+restoration of that controller-confirmed delta, R2 reused the recorded module
+graph and the original root workspace, dependency requirements and toolchain.
+No alternative module, source codec or synthetic passing envelope was used.
+
+This receipt proves the new native DATA seam only. The original real peer test
+compares complete public read fields, so the added style fields invalidate reuse
+of that test as qualification for this combined revision. The joined candidate
+will receive exactly one affected peer selection and a separate receipt; the
+prior peer result remains attached to its original source.
