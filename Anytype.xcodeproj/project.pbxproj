@@ -115,6 +115,7 @@
 		C960DFB328D88618002898AE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C960DFB228D88618002898AE /* Assets.xcassets */; };
 		C960DFB928D88618002898AE /* AnytypeWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C960DFA928D88615002898AE /* AnytypeWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C99A53AC28A1380300B3E5F4 /* ShimmerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = C99A53AB28A1380300B3E5F4 /* ShimmerSwift */; };
+		FC0300022F202612006805CC /* HanlinExternalBridgeUI in Frameworks */ = {isa = PBXBuildFile; productRef = FC0300012F202612006805CC /* HanlinExternalBridgeUI */; };
 		FA6300012F111800006805CC /* HanlinHostContracts in Frameworks */ = {isa = PBXBuildFile; productRef = FA6200012F111800006805CC /* HanlinHostContracts */; };
 		FA6300022F111800006805CC /* HanlinPlatformContracts in Frameworks */ = {isa = PBXBuildFile; productRef = FA6200022F111800006805CC /* HanlinPlatformContracts */; };
 		FA6300032F111800006805CC /* HanlinAgentCore in Frameworks */ = {isa = PBXBuildFile; productRef = FA6200032F111800006805CC /* HanlinAgentCore */; };
@@ -123,6 +124,7 @@
 		FA6300062F111800006805CC /* HanlinScriptUI in Frameworks */ = {isa = PBXBuildFile; productRef = FA6200062F111800006805CC /* HanlinScriptUI */; };
 		FA6300072F111800006805CC /* HanlinChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = FA6200072F111800006805CC /* HanlinChatUI */; };
 		FA6300082F111800006805CC /* HanlinPresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = FA6200082F111800006805CC /* HanlinPresentationKit */; };
+		FC0301022F202612006805CC /* HanlinExternalBridgeUI in Frameworks */ = {isa = PBXBuildFile; productRef = FC0301012F202612006805CC /* HanlinExternalBridgeUI */; };
 		FA6301012F111800006805CC /* HanlinHostContracts in Frameworks */ = {isa = PBXBuildFile; productRef = FA6201012F111800006805CC /* HanlinHostContracts */; };
 		FA6301022F111800006805CC /* HanlinPlatformContracts in Frameworks */ = {isa = PBXBuildFile; productRef = FA6201022F111800006805CC /* HanlinPlatformContracts */; };
 		FA6301032F111800006805CC /* HanlinAgentCore in Frameworks */ = {isa = PBXBuildFile; productRef = FA6201032F111800006805CC /* HanlinAgentCore */; };
@@ -343,6 +345,7 @@
 				FA7300012F111900006805CC /* PinkhaHanlinCore in Frameworks */,
 				FAB300012F112300006805CC /* HanlinMiniAppsBridge in Frameworks */,
 				FAB300022F112300006805CC /* HanlinMiniAppsPicker in Frameworks */,
+				FC0300022F202612006805CC /* HanlinExternalBridgeUI in Frameworks */,
 				FA6300012F111800006805CC /* HanlinHostContracts in Frameworks */,
 				FA6300022F111800006805CC /* HanlinPlatformContracts in Frameworks */,
 				FA6300032F111800006805CC /* HanlinAgentCore in Frameworks */,
@@ -417,6 +420,7 @@
 				FA7501012F111900006805CC /* PinkhaHanlinUI in Frameworks */,
 				FA7301012F111900006805CC /* PinkhaHanlinCore in Frameworks */,
 				FAB301012F112300006805CC /* HanlinMiniAppsBridge in Frameworks */,
+				FC0301022F202612006805CC /* HanlinExternalBridgeUI in Frameworks */,
 				FA6301012F111800006805CC /* HanlinHostContracts in Frameworks */,
 				FA6301022F111800006805CC /* HanlinPlatformContracts in Frameworks */,
 				FA6301032F111800006805CC /* HanlinAgentCore in Frameworks */,
@@ -620,6 +624,7 @@
 				FA7200012F111900006805CC /* PinkhaHanlinCore */,
 				FAB200012F112300006805CC /* HanlinMiniAppsBridge */,
 				FAB200022F112300006805CC /* HanlinMiniAppsPicker */,
+				FC0300012F202612006805CC /* HanlinExternalBridgeUI */,
 				FA6200012F111800006805CC /* HanlinHostContracts */,
 				FA6200022F111800006805CC /* HanlinPlatformContracts */,
 				FA6200032F111800006805CC /* HanlinAgentCore */,
@@ -708,6 +713,7 @@
 				FA7401012F111900006805CC /* PinkhaHanlinUI */,
 				FA7201012F111900006805CC /* PinkhaHanlinCore */,
 				FAB201012F112300006805CC /* HanlinMiniAppsBridge */,
+				FC0301012F202612006805CC /* HanlinExternalBridgeUI */,
 				FA6201012F111800006805CC /* HanlinHostContracts */,
 				FA6201022F111800006805CC /* HanlinPlatformContracts */,
 				FA6201032F111800006805CC /* HanlinAgentCore */,
@@ -3271,6 +3277,11 @@
 			package = C9BFBA8C28A133320003D9E6 /* XCRemoteSwiftPackageReference "ShimmerSwift" */;
 			productName = ShimmerSwift;
 		};
+		FC0300012F202612006805CC /* HanlinExternalBridgeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinSDK" */;
+			productName = HanlinExternalBridgeUI;
+		};
 		FA6200012F111800006805CC /* HanlinHostContracts */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinSDK" */;
@@ -3310,6 +3321,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinSDK" */;
 			productName = HanlinPresentationKit;
+		};
+		FC0301012F202612006805CC /* HanlinExternalBridgeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FA6100012F111800006805CC /* XCLocalSwiftPackageReference "HanlinSDK" */;
+			productName = HanlinExternalBridgeUI;
 		};
 		FA6201012F111800006805CC /* HanlinHostContracts */ = {
 			isa = XCSwiftPackageProductDependency;

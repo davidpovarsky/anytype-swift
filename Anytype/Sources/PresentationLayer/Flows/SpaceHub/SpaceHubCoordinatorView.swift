@@ -1,18 +1,49 @@
 import SwiftUI
 import AnytypeCore
 import Services
+import HanlinExternalBridgeUI
+import UIKit
 
 
 struct SpaceHubCoordinatorView: View {
     @Environment(\.keyboardDismiss) private var keyboardDismiss
     @Environment(\.dismissAllPresented) private var dismissAllPresented
     
-    @State private var model = SpaceHubCoordinatorViewModel()
+    @State private var model: SpaceHubCoordinatorViewModel
+    @State private var hanlinBridge: HanlinBridgeHostScene
+    @Environment(\.scenePhase) private var scenePhase
+
+    /// Setup runs only from the original settings' explicit Connect action.
+    /// The account/session owner supplies genuine authority and checked drain.
+    /// Without that owner, the original settings remain reachable and unconfigured.
+    init(makeBridgeInstallation: (@MainActor @Sendable (SpaceHubCoordinatorViewModel) async throws -> HanlinBridgeHostInstallation)? = nil) {
+        let model = SpaceHubCoordinatorViewModel()
+        let factory: HanlinBridgeHostScene.InstallationFactory?
+        if let makeBridgeInstallation {
+            factory = { try await makeBridgeInstallation(model) }
+        } else { factory = nil }
+        _model = State(initialValue: model)
+        _hanlinBridge = State(initialValue: HanlinBridgeHostScene(appDisplayName: "Pinkha",
+            deviceDisplayName: UIDevice.current.name, makeInstallation: factory))
+    }
+
+    private struct BridgeSource: Hashable {
+        let space: String?
+        let path: [AnyHashable]
+    }
+    private var bridgeSource: BridgeSource { .init(space: model.currentSpaceId, path: model.navigationPath) }
     
     @Namespace private var namespace
     
     var body: some View {
         content
+            .hanlinBridgeHost(hanlinBridge, settingsPlacement: .topInset)
+            .onChange(of: bridgeSource) { _, _ in _ = hanlinBridge.suspend() }
+            .task(id: bridgeSource) {
+                await hanlinBridge.contextChanged()
+                guard !Task.isCancelled else { return }
+                await hanlinBridge.setAvailability(scenePhase == .active ? .visible : .background)
+            }
             .onAppear {
                 model.keyboardDismiss = keyboardDismiss
                 model.dismissAllPresented = dismissAllPresented
