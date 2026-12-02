@@ -188,3 +188,39 @@ The future separately reviewed test must still check process liveness, exact has
 ## Acceptance remaining
 
 This packet has source review/formatting only. Required subsequent gates are the actual helper compile/receipt, stage-1 authenticated Mongo readiness, stage-2 original service/served-nodeconf readiness, and the separately owned real Tree-backed live ACL scenario. Existing transport, raw ACL, NodeConf, direct SDK peer and native StartBound cohorts retain their own exact input pins; none is relabeled as this deployment.
+
+
+## Strict fixture-v1 receipt correction — 2026-12-02
+
+The first actual live-fixture invocation at 06:09 UTC reached the original
+strict JSON decoder and failed before an SDK owner or native run directory
+was created. The retained full deployment.json at the first deployment is
+SHA-256 68a0f02ca68af6dae83eba5ad24e922803df0c0a72bd82c91b2a9b056569c01a.
+It contains eleven custody fields beyond the original fixture's fourteen
+top-level fields, and two custody fields beyond each node's six fields.
+The original decoder correctly refused its first unknown field,
+controllerSHA256. The failure is retained; it is not an ACL test pass or
+a failure of the deployed original services.
+
+The producer now writes full custody to deployment-custody.json under
+the explicit pinkha-original-network-deployment-custody-v1 contract.
+Its deployment.json is the pure, closed fourteen/six-field projection for
+the unchanged original fixture contract. The full sidecar retains process
+UID/configuration hashes, Mongo process identity, controller/helper/build
+identity, policy settings and qualification boundaries.
+
+The fixture_deployment_projection function admits only the exact known
+custody shape. It preserves every fixture field and node value; it does not
+infer, replace, or update source pins, network identity, configuration, epoch,
+process identity, hash, or readiness. It invokes no native/runtime operation
+and does not weaken the fixture's strict JSON admission.
+
+An already running deployment must NOT rerun prepare, services, confapply,
+or any helper to obtain this projection. A separate, explicitly reviewed
+export can load the retained full receipt at its exact hash and write the
+projection plus a custody-link sidecar in a new evidence directory.
+That exporter must recheck current owned process identities and the existing
+state/client/served-receipt hashes before and after. It must retain the
+original runtime state and receipt bytes unchanged. The exact compiled test
+binary can then be selected once against the corrected input; its original
+source and all dependency/producer evidence remain unchanged.

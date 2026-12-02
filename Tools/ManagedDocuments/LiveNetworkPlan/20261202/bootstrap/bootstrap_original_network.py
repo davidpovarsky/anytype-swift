@@ -653,6 +653,52 @@ def prepare(args, checked):
                "mongo": owned_process("mongo"), "readiness": mongo_result, "serviceStarts": 0, "dataRetained": True})
 
 
+def fixture_deployment_projection(custody):
+    """Project complete retained custody into the closed original fixture v1.
+
+    The fixture deliberately rejects unknown fields. Full custody belongs in
+    its own sidecar; this pure projection neither mutates input nor consults
+    services. The legacy full receipt is accepted only in its exact known shape
+    so an existing deployment can be exported without replaying either stage.
+    """
+    fields = (
+        "contract", "state", "clientConfigSHA256", "configurationID",
+        "networkID", "epoch", "nativeSourceCommit", "sharedSyncSourceCommit",
+        "sharedSyncTree", "nodeSourceCommit", "coordinatorCommit",
+        "consensusCommit", "nodes", "mongoReadiness",
+    )
+    extra = {
+        "createdUTC", "mongoProcess", "serviceBuildReceiptSHA256",
+        "controllerSHA256", "helperBinarySHA256", "managedTreePolicy",
+        "productDefaultPolicy", "sdkP2PRequirements", "runtimeBoundary",
+        "liveACLAcceptance", "threeApplicationAcceptance",
+    }
+    node_fields = (
+        "peerID", "role", "addresses", "processID", "processStartTicks",
+        "executableSHA256",
+    )
+    require(isinstance(custody, dict) and set(custody) == set(fields) | extra,
+            "deployment-custody-fields")
+    require(custody["contract"] in (
+        "pinkha-original-network-deployment-custody-v1",
+        "pinkha-managed-live-acl-deployment-v1",
+    ), "deployment-custody-contract")
+    require(custody["state"] == "ready_for_acceptance",
+            "deployment-custody-state")
+    require(isinstance(custody["nodes"], list) and len(custody["nodes"]) == 5,
+            "deployment-custody-nodes")
+    nodes = []
+    for node in custody["nodes"]:
+        require(isinstance(node, dict) and set(node) == set(node_fields) | {
+            "configSHA256", "uid",
+        }, "deployment-custody-node-fields")
+        nodes.append({key: node[key] for key in node_fields})
+    result = {key: custody[key] for key in fields}
+    result["contract"] = "pinkha-managed-live-acl-deployment-v1"
+    result["nodes"] = nodes
+    return result
+
+
 def services(args, checked):
     inputs, receipt, closure, helper = checked
     s = state_read()
@@ -686,7 +732,7 @@ def services(args, checked):
     require(source_and_binaries(inputs)[1] == closure, "source-changed-during-services")
     verify_private_inputs()
     deployment = {
-        "contract": "pinkha-managed-live-acl-deployment-v1", "state": "ready_for_acceptance",
+        "contract": "pinkha-original-network-deployment-custody-v1", "state": "ready_for_acceptance",
         "createdUTC": utc(), "clientConfigSHA256": served["clientConfigSHA256"],
         "configurationID": served["configurationID"], "networkID": served["networkID"], "epoch": served["epoch"],
         "nativeSourceCommit": inputs["nativeSourceCommit"], "sharedSyncSourceCommit": inputs["nativeSourceCommit"],
@@ -700,7 +746,8 @@ def services(args, checked):
         "runtimeBoundary": "synthetic_original_services_ready_only",
         "liveACLAcceptance": False, "threeApplicationAcceptance": False,
     }
-    write_json(EVIDENCE / "deployment.json", deployment)
+    write_json(EVIDENCE / "deployment-custody.json", deployment)
+    write_json(EVIDENCE / "deployment.json", fixture_deployment_projection(deployment))
     env = dict(zip(ENV_NAMES, (str(EVIDENCE / "client.yml"), sha(EVIDENCE / "client.yml"),
                               str(EVIDENCE / "deployment.json"), sha(EVIDENCE / "deployment.json"),
                               str(EVIDENCE / "native-acl"))))
