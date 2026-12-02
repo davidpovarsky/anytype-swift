@@ -1,0 +1,157 @@
+{
+  "MacAction": false,
+  "compilerInvoked": false,
+  "contract": "pro02-torah-foundation-google-worktree-preparation-v1",
+  "correction": {
+    "clean": true,
+    "command": [
+      "git",
+      "-C",
+      "/mnt/development/projects/pro02-torah-swift-foundation-plan-20261202",
+      "checkout-index",
+      "--stdin",
+      "-z"
+    ],
+    "head": "b52798514458e719101e4b55402c782aedc6a84a",
+    "missingPathsBefore": [
+      ".editorconfig",
+      ".gitattributes",
+      ".gitignore",
+      ".mcp.json",
+      ".pre-commit-config.yaml",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "GEMINI.md",
+      "Gemfile",
+      "Gemfile.lock",
+      "LICENSE.md",
+      "Libraryfile",
+      "Makefile",
+      "PROJECT_BOARD.md",
+      "README.md",
+      "TASTE_INVARIANTS.md",
+      "Tools/ManagedDocuments/EDITOR_MODE-SWIFT-v1.md",
+      "Tools/ManagedDocuments/PinkhaProbe.swift",
+      "Tools/ManagedDocuments/README.md",
+      "Tools/ManagedDocuments/STRUCTURAL_HOST_SCOPE-v1.md",
+      "Tools/ManagedDocuments/TorahAtomic/Swift/COMPONENT-GATES-v1.md",
+      "Tools/ManagedDocuments/TorahAtomic/Swift/SWIFT-BRIDGE-v1.md",
+      "Tools/ManagedDocuments/TorahAtomic/Swift/component-source-inputs.json",
+      "Tools/ManagedDocuments/TorahAtomic/Swift/source-inputs.json",
+      "Tools/ManagedDocuments/paired_acceptance.py",
+      "Tools/anytype-swift-codegen",
+      "crowdin.yml"
+    ],
+    "scope": "Only the 27 verified absent selected paths in the newly owned worktree; no existing source overwritten",
+    "state": "NEW_OWNED_SPARSE_WORKTREE_MATERIALIZED"
+  },
+  "originalAttempt": {
+    "duration": 1.85,
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 28, in <module>\nAssertionError",
+    "returncode": 1
+  },
+  "originalResolverArchiveReadback": {
+    "bytes": 105864,
+    "members": {
+      "source-swift-r2/PinkhaAnyHost-resolve.log": {
+        "bytes": 734,
+        "sha256": "4bda76adf8a474dec901aea50fa73b09a021e64969c0ddab5f440648aabd5037"
+      },
+      "source-swift-r2/result.json": {
+        "bytes": 16901,
+        "sha256": "9faf3bfd0610a101f78d4977964e2f551ddde0eaa3d5a5df3281310ac38ceadc"
+      }
+    },
+    "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/source-swift-r1-r2-exact-evidence.zip",
+    "sha256": "6bbd6d519523e9161e029b5814e864d06aea8366df7d8f1ff3788d80dcac90e3"
+  },
+  "readback": {
+    "branch": {
+      "exit": 0,
+      "lineCount": 1,
+      "stderr": "",
+      "stdout": "experiment/pro02-torah-swift-foundation-plan-20261202\n"
+    },
+    "exists": true,
+    "head": {
+      "exit": 0,
+      "lineCount": 1,
+      "stderr": "",
+      "stdout": "b52798514458e719101e4b55402c782aedc6a84a\n"
+    },
+    "indexCount": {
+      "exit": 0,
+      "lineCount": 31667,
+      "stderr": "",
+      "stdout": ".agents/agents/dana.md\n.agents/agents/eitan.md\n.agents/agents/maya.md\n.agents/agents/noam.md\n.agents/agents/roni.md\n.agents/agents/tomer.md\n.agents/agents/yael.md\n.agents/roles/dana.md\n.agents/roles/eitan.md\n.agents/roles/maya.md\n.agents/roles/noam.md\n.agents/roles/roni.md\n.agents/roles/tomer.md\n.agents/roles/yael.md\n.agents/rules/ai-team-router.md\n.agents/skills/asana-team-coordination/SKILL.md\n.claude/CODE_REVIEW_GUIDE.md\n.claude/OBSERVABLE_MIGRATION_STATUS.md\n.claude/SKILLS_MANAGEMENT_GUIDE.m"
+    },
+    "sparse": {
+      "exit": 0,
+      "lineCount": 1,
+      "stderr": "",
+      "stdout": "Tools/ManagedDocuments/TorahAtomic/Swift\n"
+    },
+    "status": {
+      "exit": 0,
+      "lineCount": 27,
+      "stderr": "",
+      "stdout": " D .editorconfig\n D .gitattributes\n D .gitignore\n D .mcp.json\n D .pre-commit-config.yaml\n D AGENTS.md\n D CLAUDE.md\n D GEMINI.md\n D Gemfile\n D Gemfile.lock\n D LICENSE.md\n D Libraryfile\n D Makefile\n D PROJECT_BOARD.md\n D README.md\n D TASTE_INVARIANTS.md\n D Tools/ManagedDocuments/EDITOR_MODE-SWIFT-v1.md\n D Tools/ManagedDocuments/PinkhaProbe.swift\n D Tools/ManagedDocuments/README.md\n D Tools/ManagedDocuments/STRUCTURAL_HOST_SCOPE-v1.md\n D Tools/ManagedDocuments/TorahAtomic/Swift/COMPONENT-GATES-v1.md\n D Tools/ManagedDocuments/TorahAtomic/Swift/SWIFT-BRIDGE-v1.md\n D Tools/ManagedDocuments/TorahAtomic/Swift/component-source-inputs.json\n D Tools/ManagedDocuments/TorahAtomic/Swift/source-inputs.json\n D Tools/ManagedDocuments/paired_acceptance.py\n D Tools/anytype-swift-codegen\n D crowdin.yml\n"
+    },
+    "worktreeConfig": {
+      "exit": 0,
+      "lineCount": 2,
+      "stderr": "",
+      "stdout": "core.sparsecheckout=true\ncore.sparsecheckoutcone=true\n"
+    }
+  },
+  "sourceOnly": true,
+  "sourceOwnerRules": {
+    "AGENTS_SHA256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142",
+    "upstreamIntegritySHA256": "089408931f69cfd7845086df57c5d3052bc2720fe0d9a506ad16a38f719cc9c9"
+  },
+  "sourceStagingR1": {
+    "MacAction": false,
+    "contract": "pinkha-torah-foundation-source-staging-attempt-v1",
+    "inputPacketSHA256": "cf5eb81b42e5db20c6e50954b8259027d908df2d678744cbc18c58fcdfb6e6ca",
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 31, in <module>\n  File \"<stdin>\", line 7, in git\n  File \"/usr/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '-C', '/mnt/development/projects/pro02-torah-swift-foundation-plan-20261202', 'diff', '--cached', '--check']' returned non-zero exit status 2.",
+    "readback": {
+      "check": {
+        "rc": 2,
+        "stderr": "",
+        "stdout": "Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/mac-readonly-execution.json:22: new blank line at EOF.\nTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/owner-observation.json:37: new blank line at EOF.\nTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/resolver-precedent.json:68: new blank line at EOF.\nTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/worktree-preparation.json:115: new blank line at EOF.\nTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/plan.json:89: new blank line at EOF.\n"
+      },
+      "evidenceFiles": [
+        {
+          "bytes": 29492,
+          "name": "source-controller-packet.zip",
+          "sha256": "cf5eb81b42e5db20c6e50954b8259027d908df2d678744cbc18c58fcdfb6e6ca"
+        }
+      ],
+      "head": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "b52798514458e719101e4b55402c782aedc6a84a\n"
+      },
+      "hookPath": {
+        "rc": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "staged": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "A\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/PLAN.md\nA\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/mac-readonly-controller.py\nA\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/mac-readonly-execution.json\nA\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/mac-readonly-result.json\nA\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/owner-observation.json\nA\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/resolver-precedent.json\nA\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/worktree-preparation.json\nA\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/plan.json\nA\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/run_foundation_components.py\nA\tTools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/source-package.json\n"
+      },
+      "status": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "A  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/PLAN.md\nA  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/mac-readonly-controller.py\nA  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/mac-readonly-execution.json\nA  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/mac-readonly-result.json\nA  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/owner-observation.json\nA  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/resolver-precedent.json\nA  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/evidence/worktree-preparation.json\nA  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/plan.json\nA  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/run_foundation_components.py\nA  Tools/ManagedDocuments/TorahAtomic/Swift/FoundationComponents/source-package.json\n"
+      }
+    },
+    "returncode": 1,
+    "sourceExecuted": false,
+    "state": "STOPPED_BEFORE_COMMIT_DIFF_CHECK"
+  },
+  "testsInvoked": false
+}
