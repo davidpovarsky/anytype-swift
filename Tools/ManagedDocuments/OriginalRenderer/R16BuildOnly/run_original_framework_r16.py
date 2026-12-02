@@ -18,6 +18,8 @@ SOURCE = 'c629be50c471258497f9f166a47d159beaf99486'
 MANIFEST = '9f52d4265c1ff7ca6e859c2787a083d281728e1521fd6d631d0eedf70db20d19'
 LOCK = '12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1'
 NATIVE = 'e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756'
+HANLIN_VERIFIER_SHA256 = 'd2675724bc9d3aa66ccd5a3a6d8ba2bc32405990636aad324886c026454b368c'
+HANLIN_CONTRACT_SHA256 = 'ee17f604cbec9b93cad1a785d06281764a8ea0a935442f1dfb10a46190ee8ec1'
 ENV = os.environ.copy()
 ENV['CFFIXED_USER_HOME'] = '/Users/m1/validation/pinkha-managed-p1-a1076ca/package-home'
 ENV['PINKHA_ANY_NATIVE_ARTIFACT'] = 'verified-unified-managed-v1'
@@ -179,7 +181,7 @@ def read_admission():
     read_pinned(r['sourceCapacityReview'])
     read_pinned(a['retentionPolicyReview'])
     inventory = json.loads(read_pinned(a['currentInventory']))
-    require(inventory['schema'] == 'pro02-original-renderer-reconstruction-current-inventory/1' and
+    require(inventory['schema'] == 'pro02-original-renderer-reconstruction-current-inventory/2' and
             inventory['state'] == 'READ_ONLY_OBSERVED' and inventory['observerUID'] == 501 and
             inventory['sourceCommit'] == SOURCE and inventory['workspace'] == str(ROOT) and
             inventory['derivedData'] == str(DERIVED) and inventory['trackedStatus'] == '' and
@@ -328,7 +330,56 @@ class OwnedBuildProcesses:
                 'ownershipLimit': 'Original new session and directly observed descendant chains only; no daemon-name ownership inference'}
 
 
-def verify_current_inventory(inventory, include_cache=False):
+def load_hanlin_snapshot_verifier():
+    """Load only the reviewed adjacent read-only verifier bytes; never a module path."""
+    directory = Path(__file__).resolve().parent
+    namespace = {"__name__": "pro02_hanlin_snapshot_verified_source"}
+    rows = {}
+    for name, expected_hash, maximum in (
+            ("verify_hanlin_snapshot.py", HANLIN_VERIFIER_SHA256, 65536),
+            ("hanlin-snapshot-inputs.json", HANLIN_CONTRACT_SHA256, 65536)):
+        path = directory / name
+        require(path.resolve() == path, "hanlin-shared-input-not-canonical")
+        before = path.lstat()
+        before_identity = (before.st_dev, before.st_ino, before.st_mode, before.st_uid,
+                           before.st_gid, before.st_size, before.st_mtime_ns, before.st_ctime_ns)
+        require(stat.S_ISREG(before.st_mode) and before.st_uid == 501 and
+                stat.S_IMODE(before.st_mode) & 0o022 == 0 and
+                0 < before.st_size <= maximum, "hanlin-shared-input-owner-mode-bound")
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            opened = os.fstat(fd)
+            require((opened.st_dev, opened.st_ino, opened.st_mode, opened.st_uid,
+                     opened.st_gid, opened.st_size, opened.st_mtime_ns, opened.st_ctime_ns) ==
+                    before_identity, "hanlin-shared-input-open-race")
+            body = b""
+            while len(body) <= maximum:
+                chunk = os.read(fd, min(65536, maximum + 1 - len(body)))
+                if not chunk:
+                    break
+                body += chunk
+            after = os.fstat(fd)
+        finally:
+            os.close(fd)
+        current = path.lstat()
+        require(len(body) == before.st_size and hashlib.sha256(body).hexdigest() == expected_hash and
+                (after.st_dev, after.st_ino, after.st_mode, after.st_uid, after.st_gid,
+                 after.st_size, after.st_mtime_ns, after.st_ctime_ns) == before_identity and
+                (current.st_dev, current.st_ino, current.st_mode, current.st_uid, current.st_gid,
+                 current.st_size, current.st_mtime_ns, current.st_ctime_ns) == before_identity,
+                "hanlin-shared-input-body-or-identity-drift")
+        rows[name] = {"path": str(path), "bytes": len(body), "sha256": expected_hash,
+                      "mode": stat.S_IMODE(before.st_mode)}
+        if name == "verify_hanlin_snapshot.py":
+            source = body
+    # Executing these exact reviewed definitions writes no pyc and performs no
+    # filesystem or process work. Actual reads occur only in verify_snapshot.
+    exec(compile(source, str(directory / "verify_hanlin_snapshot.py"), "exec"), namespace)
+    require(namespace["CONTRACT_SHA256"] == HANLIN_CONTRACT_SHA256,
+            "hanlin-shared-contract-source-binding")
+    return namespace["verify_snapshot"], rows
+
+def verify_current_inventory(inventory, include_cache=False, *, snapshot_deadline, snapshot_phase):
     require(command(['git', 'rev-parse', 'HEAD']).strip() == SOURCE and
             command(['git', 'status', '--porcelain', '--untracked-files=no']) == '',
             'already-materialized-c629-required')
@@ -373,11 +424,32 @@ def verify_current_inventory(inventory, include_cache=False):
     delegate = '/Users/m1/.local/share/mac-storage/mac_storage.py'
     require(any(row['path'] == delegate and row['sha256'] == STORAGE_DELEGATE_SHA
                 for row in routes), 'original-retention-and-lock-policy-source-drift')
+    # A copied vendor snapshot has no current Git HEAD. Revalidate all actual
+    # bodies now, independently of the previously observed inventory proof.
+    recorded = inventory["hanlinSnapshot"]
+    require(recorded["schema"] == "pro02-original-renderer-hanlin-snapshot-binding/1" and
+            recorded["verifierSHA256"] == HANLIN_VERIFIER_SHA256 and
+            recorded["contractSHA256"] == HANLIN_CONTRACT_SHA256,
+            "reviewed-hanlin-snapshot-interface-required")
+    verify_snapshot, loaded = load_hanlin_snapshot_verifier()
+    snapshot = verify_snapshot(Path(loaded["hanlin-snapshot-inputs.json"]["path"]),
+                               deadline=snapshot_deadline, phase=snapshot_phase)
+    old_proof, current_proof = recorded["proof"], snapshot.proof
+    require(old_proof["state"] == "CURRENT_SNAPSHOT_VERIFIED_NO_BUILD_ACCEPTANCE" and
+            old_proof["metadataAndMembershipRechecked"] is True and
+            old_proof["fileBodiesRehashedThisInvocation"] == 24098 and
+            old_proof["actualBuildAccepted"] is False,
+            "prior-hanlin-observation-not-complete")
+    for key in ("root", "sourceCommit", "supplierRevision", "currentGitRevision",
+                "sourceKind", "contractSHA256", "counts", "effectiveSnapshotSHA256",
+                "observedSnapshotSHA256"):
+        require(old_proof[key] == current_proof[key], "hanlin-current-closure-drift:" + key)
     if include_cache:
         verify_reconstruction_preimage(inventory)
     return {'sourceFiles': len(files), 'packageCheckouts': len(checkouts),
             'originalRouteFiles': len(routes), 'dependencyFiles': len(dependency_files),
-            'reconstructionPreimageChecked': include_cache}
+            'reconstructionPreimageChecked': include_cache, 'hanlinSnapshot': current_proof,
+            'hanlinSharedInputs': loaded}
 
 
 def verify_retained_derived(transfer):
@@ -797,7 +869,9 @@ def main():
     try:
         assert command(['git', 'rev-parse', 'HEAD']).strip() == SOURCE
         assert command(['git', 'status', '--porcelain', '--untracked-files=no']) == ''
-        result['currentInputVerificationBefore'] = verify_current_inventory(inventory, include_cache=True)
+        result['currentInputVerificationBefore'] = verify_current_inventory(inventory, include_cache=True,
+            snapshot_deadline=time.monotonic() + max(0.0, budget.deadline - time.time() - DRAIN_RESERVE_SECONDS),
+            snapshot_phase='build-entry')
         initial_budget = budget.observe('reconstruction-baseline-before-any-restore')
         expected_allocated = inventory['ownedAllocatedBytesByPath']
         require(set(expected_allocated) == {str(DERIVED), str(SOURCES), str(PACKAGES)} and
@@ -1076,7 +1150,9 @@ def main():
             result['trackedStatusAfter'] = command(['git', 'status', '--porcelain', '--untracked-files=no'])
             result['nativeLibrarySHA256After'] = sha(ROOT / 'Dependencies/ManagedMiddleware/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib')
             result['resolvedLockSHA256After'] = sha(ROOT / 'PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved')
-            result['currentInputVerificationAfter'] = verify_current_inventory(inventory)
+            result['currentInputVerificationAfter'] = verify_current_inventory(inventory,
+                snapshot_deadline=time.monotonic() + max(0.0, budget.deadline - time.time() - DRAIN_RESERVE_SECONDS),
+                snapshot_phase='final-source-check')
             if 'cacheRetention' in result:
                 verify_cache_retention(result['cacheRetention'])
             require(result['sourceHEADAfter'] == SOURCE and result['trackedStatusAfter'] == '' and

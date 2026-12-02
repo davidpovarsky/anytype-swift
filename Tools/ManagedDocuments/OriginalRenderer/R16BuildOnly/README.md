@@ -123,3 +123,10 @@ The adjacent templates deliberately contain unfilled future inventory/review/cap
 A later root-reviewed invocation would use the staged exact controller at `BASE/original-framework-r17-input/run-original-framework-r17.py` with only `--admission` and `--admission-sha256`. The source file retains its existing R16 Tools filename to keep the reserved five-file scope. No invocation is authorized by this source packet.
 
 The sole success state remains **PASS_BUILD_FOR_TESTING_ONLY**. testCount, Simulator invocations, native producer invocations and UI/runtime acceptance remain zero or false. DATA8 requires a separate root review and admission using the actual compiled artifacts. This packet grants no UIKit, structural mutation, network, native runtime or overall application qualification.
+
+
+## Copied Hanlin snapshot source successor
+
+The original 6c707 controller and failed R17 collector R1 remain immutable. The new inventory schema /2 requires the separate fixed Hanlin snapshot contract and exact shared read-only verifier in ../R17Inventory. Hanlin is a copied application snapshot with two declared source overlays and original same-Xcode Expo artifact replacements; it has no current Git HEAD. Both collector and this controller load only the reviewed adjacent verifier bytes by exact hash. This controller performs a new full current-body/mode/membership scan at build entry and final source check while both original flocks remain held. It never treats a previous proof digest as current source verification. See ../R17Inventory/README.md for exact counts, original input hashes, exclusions, metadata bounds, R1 failure custody and source-only prerequisites.
+
+All original process/drain/foreign-driver/capacity/retention/restore commands and bounds remain unchanged. Each snapshot read consumes the current phase deadline; there is no additional allocation, timeout, retry, resolver or test. Root must stage the exact verify_hanlin_snapshot.py and hanlin-snapshot-inputs.json next to the controller before any later separately reviewed admission.
