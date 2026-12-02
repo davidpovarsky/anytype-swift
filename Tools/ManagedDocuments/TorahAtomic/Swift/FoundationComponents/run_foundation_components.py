@@ -40,6 +40,10 @@ EXPORTER = 'TestTorahQuoteNativeSourceReaderDowngradeAndRevocation'
 DEPENDENCIES = {'swift-asn1': '917b472dbe53ba699cbb0495f9a95a084bc6364d',
                 'swift-crypto': 'e8d6eba1fef23ae5b359c46b03f7d94be2f41fed',
                 'TorahInspectorKit': CORE}
+MAX_RECEIPT_BYTES = 8 * 1024 * 1024
+RECEIPT_RESERVE_BYTES = 2 * MAX_RECEIPT_BYTES
+MEASUREMENT_TIMEOUT = 12  # Same bounded du observation as the retained Mac read.
+DRAIN_RESERVE_SECONDS = 125  # Three <=27s observations, TERM20/KILL10, final receipt margin.
 PHASES = (
     ('engine-four', 'PinkhaAnyEngine', 'xctest', (
         'AnyTorahQuoteWireTests/testExactSourceVariantsPreserveUTF8AndOpaqueBytes',
@@ -72,8 +76,7 @@ def utc():
 
 
 def remaining(deadline, maximum):
-    # Preserve 30 seconds for the original TERM20/KILL10 child-group drain.
-    seconds = deadline - time.time() - 35
+    seconds = deadline - time.time() - DRAIN_RESERVE_SECONDS
     require(seconds > 0, 'owned-invocation-deadline-exhausted')
     return min(maximum, seconds)
 
@@ -94,10 +97,82 @@ def pinned(row, maximum=64 * 1024 * 1024):
 
 
 def write_json(path, value):
-    with path.open('x', encoding='utf-8') as f:
-        json.dump(value, f, ensure_ascii=False, indent=2, sort_keys=True)
-        f.write('\n'); f.flush(); os.fsync(f.fileno())
+    body = (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
+    require(len(body) <= MAX_RECEIPT_BYTES, 'bounded-receipt-too-large')
+    with path.open('xb') as f:
+        f.write(body); f.flush(); os.fsync(f.fileno())
     path.chmod(0o600)
+
+
+class OwnedDiskBudget:
+    """One sampled allocation baseline for cache, four source roots and evidence."""
+    def __init__(self, reservation, evidence):
+        self.cap = reservation['incrementalDiskBytes']
+        self.floor = reservation['systemMarginBytes'] + reservation['remainingPeerGrowthBytes']
+        self.evidence = evidence
+        candidates = [WORKSPACE / '.build-sdk', *(WORKSPACE / r for r in ROOTS), evidence]
+        self.paths = []
+        for p in candidates:
+            if any(p == kept or kept in p.parents for kept in self.paths):
+                continue
+            self.paths = [kept for kept in self.paths if p not in kept.parents]
+            self.paths.append(p)
+        self.baseline = None
+
+    def observe(self, reason):
+        # Measurement failure is DATA retained in the receipt. It cannot escape
+        # a caller's finally and erase an earlier process error or violation.
+        result = {'reason': reason, 'atUTC': utc(), 'incrementalDiskBytes': self.cap,
+                  'systemAndPeerFloorBytes': self.floor, 'receiptReserveBytes': RECEIPT_RESERVE_BYTES,
+                  'scopedPaths': [str(p) for p in self.paths]}
+        try:
+            require(all(p.resolve() == p and p.is_dir() and p.stat().st_uid == 501 for p in self.paths),
+                    'owned-budget-path-missing-symlink-or-owner-change')
+            output = subprocess.check_output(['/usr/bin/du', '-sk', *(str(p) for p in self.paths)],
+                text=True, stderr=subprocess.PIPE, timeout=MEASUREMENT_TIMEOUT)
+            current = {}
+            for line in output.splitlines():
+                count, path = line.split('\t', 1)
+                require(count.isdecimal() and path in result['scopedPaths'] and path not in current,
+                        'owned-budget-du-output-mismatch')
+                current[path] = int(count) * 1024
+            require(set(current) == set(result['scopedPaths']), 'owned-budget-incomplete-measurement')
+            if self.baseline is None:
+                self.baseline = dict(current)
+                # The new evidence directory is charged in full, including its
+                # initial directory allocation and every output written later.
+                self.baseline[str(self.evidence)] = 0
+            free = shutil.disk_usage('/System/Volumes/Data').free
+            growth = max(0, sum(current.values()) - sum(self.baseline.values()))
+            violations = []
+            if growth + RECEIPT_RESERVE_BYTES > self.cap:
+                violations.append('owned-scope-incremental-disk-exceeded')
+            if free < self.floor + RECEIPT_RESERVE_BYTES:
+                violations.append('system-or-peer-disk-margin-crossed')
+            result.update(state='VIOLATION' if violations else 'WITHIN_ADMITTED_BOUNDS',
+                allocatedBytesByPath=current, baselineAllocatedBytesByPath=dict(self.baseline),
+                ownedGrowthBytes=growth, growthIncludingReceiptReserveBytes=growth + RECEIPT_RESERVE_BYTES,
+                freeDiskBytes=free, requiredFreeBytes=self.floor + RECEIPT_RESERVE_BYTES,
+                violations=violations)
+        except BaseException as error:
+            result.update(state='MEASUREMENT_UNAVAILABLE',
+                          measurementError={'type': type(error).__name__, 'message': str(error)[:1200]})
+        return result
+
+
+def observed_resources(resource_reader, budget, reason):
+    try:
+        result = resource_reader()
+    except BaseException as error:
+        result = {'originalResourceReaderError': {'type': type(error).__name__, 'message': str(error)[:1200]}}
+    result['ownedDiskBudget'] = budget.observe(reason)
+    return result
+
+
+def require_resource_observation(value):
+    require('originalResourceReaderError' not in value and
+            value['ownedDiskBudget']['state'] == 'WITHIN_ADMITTED_BOUNDS',
+            'owned-resource-observation-refused')
 
 
 def load_original(name, path, expected):
@@ -286,13 +361,21 @@ def dependency_inventory():
     return result
 
 
-def wait_owned_process(command, evidence, name, environment, timeout, resource_reader):
+def wait_owned_process(command, evidence, name, environment, timeout, resource_reader, budget):
     """Original R1 owned group, including drainage after errors or leader exit."""
     log = evidence / (name + '.log')
-    samples, timed_out, termination, execution_error = [], False, [], None
+    samples, timed_out, termination, execution_errors = [], False, [], []
     began = time.monotonic()
     child = None
     pgid = None
+
+    def sample(reason):
+        value = observed_resources(resource_reader, budget, reason)
+        samples.append(value)
+        require_resource_observation(value)
+
+    def retain_error(stage, error):
+        execution_errors.append({'stage': stage, 'type': type(error).__name__, 'message': str(error)[:1200]})
 
     def group_alive():
         if pgid is None:
@@ -330,32 +413,46 @@ def wait_owned_process(command, evidence, name, environment, timeout, resource_r
     with log.open('xb') as output:
         log.chmod(0o600)
         try:
+            sample('before-launch')
             child = subprocess.Popen(command, cwd=WORKSPACE, env=environment, stdout=output,
                                      stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
             pgid = child.pid  # Popen created this new session before returning.
             require(os.getpgid(child.pid) == pgid, 'owned-child-group-missing')
-            next_sample = began
+            next_sample = time.monotonic() + 10
             while child.poll() is None:
                 now = time.monotonic()
                 if now - began > timeout:
                     timed_out = True
                     break
                 if now >= next_sample:
-                    samples.append(resource_reader())
+                    sample('during-owned-phase')
                     next_sample = time.monotonic() + 10
                 time.sleep(min(0.2, max(0, timeout - (time.monotonic() - began))))
         except BaseException as error:
-            execution_error = {'type': type(error).__name__, 'message': str(error)[:1200]}
+            retain_error('owned-phase', error)
         finally:
-            group_gone = drain_owned_group()
-            output.flush(); os.fsync(output.fileno())
+            try:
+                group_gone = drain_owned_group()
+            except BaseException as error:
+                group_gone = False
+                retain_error('owned-group-drain', error)
+            try:
+                sample('after-owned-group-drain')
+            except BaseException as error:
+                retain_error('post-drain-observation', error)
+            try:
+                output.flush(); os.fsync(output.fileno())
+            except BaseException as error:
+                retain_error('private-log-flush', error)
     result = {'command': command, 'pid': child.pid if child is not None else None, 'processGroup': pgid,
               'exitCode': child.returncode if child is not None else None,
-              'timedOut': timed_out, 'termination': termination, 'executionError': execution_error,
+              'timedOut': timed_out, 'termination': termination,
+              'executionError': execution_errors[0] if execution_errors else None,
+              'executionErrors': execution_errors,
               'ownedGroupGone': group_gone, 'seconds': time.monotonic() - began,
               'logSHA256': sha(log.read_bytes()), 'logBytes': log.stat().st_size, 'resources': samples}
     write_json(evidence / (name + '-process.json'), result)
-    require(result['exitCode'] == 0 and not timed_out and group_gone and execution_error is None and
+    require(result['exitCode'] == 0 and not timed_out and group_gone and not execution_errors and
             not termination, 'child-phase-failed:' + name)
     return log.read_text(errors='replace'), result
 
@@ -445,9 +542,12 @@ def main():
               'nativeInputSHA256': corpus['gateInputSHA256'], 'nativeSource': corpus['sourceCommit'],
               'sourceArchiveSHA256': ARCHIVE_SHA, 'sourceManifestSHA256': MANIFEST_SHA,
               'toolchain': toolchain,
-              'runnerSHA256': sha(Path(__file__).read_bytes()), 'resourcesBefore': r1.resources()}
-    write_json(evidence / 'admission.json', a)
+              'runnerSHA256': sha(Path(__file__).read_bytes())}
+    budget = OwnedDiskBudget(reservation, evidence)
     try:
+        result['resourcesBefore'] = observed_resources(r1.resources, budget, 'invocation-baseline')
+        require_resource_observation(result['resourcesBefore'])
+        write_json(evidence / 'admission.json', a)
         environment = os.environ.copy()
         for key in ('PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE', 'PINKHA_ANY_NATIVE_ARTIFACT'):
             environment.pop(key, None)
@@ -465,7 +565,7 @@ def main():
                        str(WORKSPACE / 'Modules/PinkhaAnyIntegration'), '--scratch-path',
                        str(WORKSPACE / '.build-sdk'), 'resolve']
             _, outcome = wait_owned_process(command, evidence, 'PinkhaAnyIntegration-resolve',
-                environment, 300, r1.resources)
+                environment, 300, r1.resources, budget)
             outcome['beforeSHA256'] = sha(before)
             result['resolver'] = outcome
             after = (WORKSPACE / LOCK).read_bytes()
@@ -500,18 +600,23 @@ def main():
                     '--scratch-path', str(WORKSPACE / '.build-sdk'), '--jobs', '1', '--skip-update',
                     '--force-resolved-versions', '--filter', selector]
                 text, phase = wait_owned_process(command, evidence, name, environment,
-                    remaining(end, 1200), r1.resources)
+                    remaining(end, 1200), r1.resources, budget)
                 phase['selection'] = selected_results(text, kind, selectors)
                 phase['sourceAfter'] = verify_source(rows, derived)
                 write_json(evidence / (name + '-result.json'), phase); result['phases'].append(phase)
             common = ['/usr/bin/xcrun', 'swift', 'build', '--package-path', str(WORKSPACE / 'Modules/PinkhaAnyEngine'),
                 '--scratch-path', str(WORKSPACE / '.build-sdk'), '--jobs', '1', '--skip-update', '--force-resolved-versions']
             _, result['probeBuild'] = wait_owned_process(common + ['--product', 'PinkhaAnyEngineProbe'],
-                evidence, 'original-engine-probe', environment, remaining(end, 1200), r1.resources)
-            require(remaining(end, 30) == 30, 'insufficient-probe-path-window')
-            path = subprocess.check_output(common + ['--show-bin-path'], cwd=WORKSPACE, env=environment,
-                                           text=True, timeout=30).strip()
-            binary = Path(path) / 'PinkhaAnyEngineProbe'
+                evidence, 'original-engine-probe', environment, remaining(end, 1200), r1.resources, budget)
+            path_output, result['probePathProcess'] = wait_owned_process(common + ['--show-bin-path'],
+                evidence, 'original-engine-probe-bin-path', environment, remaining(end, 30), r1.resources, budget)
+            candidates = [line for line in path_output.splitlines()
+                          if line.startswith(str(WORKSPACE / '.build-sdk') + '/')]
+            require(len(candidates) == 1, 'original-probe-bin-path-missing-or-ambiguous')
+            bin_path = Path(candidates[0])
+            require(bin_path.is_absolute() and bin_path.resolve() == bin_path and bin_path.is_dir() and
+                    bin_path.is_relative_to(WORKSPACE / '.build-sdk'), 'original-probe-bin-path-not-canonical')
+            binary = bin_path / 'PinkhaAnyEngineProbe'
             require(binary.resolve().is_relative_to((WORKSPACE / '.build-sdk').resolve()) and binary.is_file(),
                     'original-probe-not-in-owned-cache')
             result['probeSHA256'] = sha(binary.read_bytes())
@@ -519,7 +624,7 @@ def main():
             command = ['/usr/bin/python3', str(fixture), '--probe', str(binary),
                        '--scenario', 'normal', '--scenario', 'redirect', '--scenario', 'generation']
             text, result['sseProcess'] = wait_owned_process(command, evidence, 'original-sse-three', environment,
-                remaining(end, 180), r1.resources)
+                remaining(end, 180), r1.resources, budget)
             proof = json.loads(text)
             require(proof['status'] == 'PASS_REAL_HTTP_SSE_BOUNDARIES' and
                     proof['checks'] == ['normal', 'redirect', 'generation'], 'original-sse-selection-mismatch')
@@ -541,9 +646,18 @@ def main():
         result['state'] = 'FAIL_RETAINED_NO_RETRY'
         result['failure'] = {'type': type(error).__name__, 'message': str(error)[:1200]}
     finally:
-        result['finishedUTC'] = utc(); result['resourcesAfter'] = r1.resources()
-        write_json(evidence / 'result.json', result)
-        os.close(lockfd)
+        result['finishedUTC'] = utc()
+        result['resourcesAfter'] = observed_resources(r1.resources, budget, 'final-before-result-receipt')
+        try:
+            require_resource_observation(result['resourcesAfter'])
+        except BaseException as error:
+            result['stateBeforeFinalObservationRefusal'] = result['state']
+            result['state'] = 'FAIL_RETAINED_NO_RETRY'
+            result['finalObservationError'] = {'type': type(error).__name__, 'message': str(error)[:1200]}
+        try:
+            write_json(evidence / 'result.json', result)
+        finally:
+            os.close(lockfd)
     return 0 if result['state'].startswith(('RESOLVER_COMPLETE', 'PASS_TWELVE')) else 1
 
 
