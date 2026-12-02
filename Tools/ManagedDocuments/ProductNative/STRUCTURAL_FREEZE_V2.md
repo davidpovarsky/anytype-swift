@@ -46,5 +46,7 @@ runtime build, original mounted renderer and full three-application acceptance
 are pending; this packaging step cannot grant them. Only the existing Apple
 owner may consume the new descriptor in a distinct source/artifact selection.
 
-This controller source is syntactically checked but has no freeze receipt yet.
-The next evidence-only commit will retain the actual output hashes and readback.
+The exact controller91b2 completed source closure/readback with exit0. The
+versioned evidence packet is ../NativeStructuralSource/v2/; it retains the
+immutable actual receipt and full hashes without relabeling this evidence-only
+commit as a controller execution or native test input.

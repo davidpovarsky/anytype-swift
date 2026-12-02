@@ -1,0 +1,65 @@
+=== RUN   TestManagedDocumentCommitGuardBoundaries
+=== RUN   TestManagedDocumentCommitGuardBoundaries/properties
+2026-12-01T21:45:12.623Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreicc52cgcw3f7yrxpddtv34yisuix54yx65n7q5hnka3j4rdtnrmcm", "head": "bafyreig4ioi23qtq7yki2dnuwhz27fa44hwkycjv4bno677slf34yahpha"}
+=== RUN   TestManagedDocumentCommitGuardBoundaries/editor
+2026-12-01T21:45:12.778Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreic3amxalmgkyqbfwcbm2ptz77k7zw6n4mbxycjq4ph5eapi3h3dzu", "head": "bafyreianq5gmtbhikwpufdtkt5psayzhc4qvqfogrtb2wjdzrtkl46wkpi"}
+=== RUN   TestManagedDocumentCommitGuardBoundaries/foreign-dataset
+=== RUN   TestManagedDocumentCommitGuardBoundaries/encrypted-managed
+=== RUN   TestManagedDocumentCommitGuardBoundaries/ordinary-context
+=== RUN   TestManagedDocumentCommitGuardBoundaries/ordinary-root
+--- PASS: TestManagedDocumentCommitGuardBoundaries (0.80s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/properties (0.15s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/editor (0.16s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/foreign-dataset (0.13s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/encrypted-managed (0.12s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/ordinary-context (0.13s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/ordinary-root (0.10s)
+=== RUN   TestManagedDocumentCurrentACLCommitFence
+=== RUN   TestManagedDocumentCurrentACLCommitFence/revocation
+=== RUN   TestManagedDocumentCurrentACLCommitFence/head_advance
+=== RUN   TestManagedDocumentCurrentACLCommitFence/cancellation
+=== RUN   TestManagedDocumentCurrentACLCommitFence/readonly
+--- PASS: TestManagedDocumentCurrentACLCommitFence (0.50s)
+    --- PASS: TestManagedDocumentCurrentACLCommitFence/revocation (0.13s)
+    --- PASS: TestManagedDocumentCurrentACLCommitFence/head_advance (0.15s)
+    --- PASS: TestManagedDocumentCurrentACLCommitFence/cancellation (0.11s)
+    --- PASS: TestManagedDocumentCurrentACLCommitFence/readonly (0.11s)
+=== RUN   TestManagedEditorModeObservesControlsAndFencesGenericAppend
+--- PASS: TestManagedEditorModeObservesControlsAndFencesGenericAppend (0.14s)
+=== RUN   TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader
+=== RUN   TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/truncated
+2026-12-01T21:45:14.007Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreiag4yq7pzijsjcz4p27zcv6satfe2ft3ucosxo6yc5zbrwcsn7xqu", "head": "bafyreiamvewzhlt5txck4b4tmy7lgfml2nb6ibo7ag4rxb72hbwljntqvm"}
+=== RUN   TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/repeated
+2026-12-01T21:45:14.121Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreiefb7ciae6p2qwh4cqmrzuyun4jlnjf27chlhrrg45u3kxozc65oy", "head": "bafyreihuvdu4hg4ptsvmfel6nlkhnxd7sx4lp54p5l5uhhfcm2amz5av5q"}
+=== RUN   TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/corrupt
+2026-12-01T21:45:14.232Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreieu2mbimuxxkrhqyh6i5bjj3e5xmysxsu777i5ifhzcmjeak7naq4", "head": "bafyreiajyxvayk3jjdx6degh6shd32hthnzufab66zan2buxci3pwqaka4"}
+=== RUN   TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/cancelled
+2026-12-01T21:45:14.343Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreibwxmrdmbg42xm44xy62bdi3ngoxm74qchmonkffafrhklfzxnfly", "head": "bafyreibtnorki4zmqmpb5dojly5q63rkbftpte5hnvv3j4v6yz5ryeswx4"}
+=== RUN   TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/ACL_advanced
+2026-12-01T21:45:14.452Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreifho5vi2xnrcmfelo7aesevtz3x2tq6vp5kqvcxhmllmrptnru3xm", "head": "bafyreibo6fnpxaxp6vvofe2s2nzrmrafnjzvgfrsdktylg755uhhrfhe5a"}
+=== RUN   TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/actual_reader_and_revocation
+--- PASS: TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader (0.73s)
+    --- PASS: TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/truncated (0.09s)
+    --- PASS: TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/repeated (0.12s)
+    --- PASS: TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/corrupt (0.10s)
+    --- PASS: TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/cancelled (0.11s)
+    --- PASS: TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/ACL_advanced (0.13s)
+    --- PASS: TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader/actual_reader_and_revocation (0.17s)
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/commitguard	2.429s
+=== RUN   TestManagedCreationNativePreparedExactRetry
+2026-12-01T21:45:21.873Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreib7x3awecy2b53ww7iagob7rfgyznppxnoo3nykpoh326g4k4exxe", "head": "bafyreihfqf4kq7rhxodac4ytgkiomq75zedmzttbzje6q45hyrc6ee2vve"}
+--- PASS: TestManagedCreationNativePreparedExactRetry (0.16s)
+=== RUN   TestManagedCreationNativeFinalAuthorityAfterReservation
+=== RUN   TestManagedCreationNativeFinalAuthorityAfterReservation/revocation
+=== RUN   TestManagedCreationNativeFinalAuthorityAfterReservation/ACL_head
+=== RUN   TestManagedCreationNativeFinalAuthorityAfterReservation/cancel
+--- PASS: TestManagedCreationNativeFinalAuthorityAfterReservation (0.37s)
+    --- PASS: TestManagedCreationNativeFinalAuthorityAfterReservation/revocation (0.11s)
+    --- PASS: TestManagedCreationNativeFinalAuthorityAfterReservation/ACL_head (0.13s)
+    --- PASS: TestManagedCreationNativeFinalAuthorityAfterReservation/cancel (0.13s)
+=== RUN   TestManagedDocumentGenericNoopChecksCurrentWriter
+2026-12-01T21:45:22.350Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreiahyvy7qg67cbauj2uiqxldkwulfjumhupwqtxi7tvzn7m2amzr7e", "head": "bafyreic7aaaqmsqdo4fvtvsuwezkynhfswrtrymz5pdbqsq2ydmwunl3da"}
+--- PASS: TestManagedDocumentGenericNoopChecksCurrentWriter (0.11s)
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/object	0.774s
