@@ -56,7 +56,10 @@ type TorahQuoteInsertionCapture struct {
 	TargetBlockID                                                           string
 	QuoteUTF8                                                               []byte
 	QuoteDirection                                                          TorahQuoteDirection
-	Source                                                                  TorahQuoteSourceCapture
+	// Exact original host escapeLiteral output; independently bounded to 64 KiB.
+	// The native original parser must join visible bytes before preparation.
+	QuoteInlineUTF8 []byte
+	Source          TorahQuoteSourceCapture
 }
 
 type TorahQuoteInsertionPreparationSource struct {

@@ -138,6 +138,14 @@ to `natural`. That existing HOST mapping precedes the new native capture; native
 does not infer direction from the opaque carrier. The new contract rejects an
 empty value, `auto`, `rtl` and unknown values. Original quote style is exactly
 `pinkhaWritingDirection: <raw value>` plus `pinkhaTextAlignment: natural`.
+Capture also requires owned `QuoteInlineUTF8` bytes produced only by the
+original host `AnyInlineMarkdown.escapeLiteral`. Its 65,536-byte limit is
+independent of the visible quote limit; oversized escaping is a refusal. Native
+must join the existing inline parser's exact displayed bytes to `QuoteUTF8`,
+refuse formatting/source marks and bind the unchanged inline bytes in the
+original canonical Group birth. Compound has no redundant inline serializer or
+second field. This DTO declaration is source-only; the native join follows.
+
 Direction participates in canonical input bytes and whole-operation collision
 comparison. The later native semantic join must prove these original style
 fields in the actual birth, rather than certify them from the DATA enum alone.
