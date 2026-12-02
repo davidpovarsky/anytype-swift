@@ -171,7 +171,12 @@ def main():
         changes.append(row)
     require({r["path"] for r in changes} == set(changed), "complete_native_delta_required")
     module_files = {n for n in files if n.startswith(("any/", "heart/", "sync/"))}
-    require(len(module_files) == 5256, "complete_original_four_module_source_required")
+    # NUL output retains non-ASCII original fixture names without Git C quoting.
+    # Match the whole set, not only a count or a sparse working-tree inventory.
+    native_paths = {n.decode() for n in git(root, "ls-tree", "-rz", "--name-only", SOURCE,
+                                          "--", "any", "heart", "sync").split(b"\0") if n}
+    require(module_files == native_paths and len(module_files) == 5258,
+            "complete_original_four_module_source_required")
     locks = {}
     for name in MODULE_LOCKS:
         before, after = git(root, "show", BASE + ":" + name), git(root, "show", SOURCE + ":" + name)
