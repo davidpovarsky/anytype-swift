@@ -1,8 +1,8 @@
 {
-  "schema": "pro02-original-renderer-r16-source-inputs/1",
-  "state": "SOURCE_ONLY_BLOCKED_MISSING_RETAINED_INTERMEDIATES_NOT_STAGED_NOT_ADMITTED_NOT_COMPILED",
-  "createdUTC": "2026-12-02T15:45:35.560026+00:00",
-  "parentSourceCommit": "c629be50c471258497f9f166a47d159beaf99486",
+  "schema": "pro02-original-renderer-reconstruction-source-inputs/1",
+  "state": "SOURCE_ONLY_NOT_STAGED_NOT_ADMITTED_NOT_RESTORED_NOT_COMPILED_NOT_RUN",
+  "createdUTC": "2026-12-02T16:24:06.018544+00:00",
+  "parentSourceCommit": "63839b395350f8ef0f498ecc65b3c3115f227495",
   "originalMacSourceCommit": "c629be50c471258497f9f166a47d159beaf99486",
   "ownedScope": [
     "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/run_original_framework_r16.py",
@@ -26,27 +26,27 @@
   "sourceFiles": [
     {
       "path": "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/run_original_framework_r16.py",
-      "bytes": 53920,
-      "sha256": "8ccc69965c2871174031e07313b230a47c2fe42286c8a387bde2173b6a84f5e4",
-      "mode": 420
+      "bytes": 70096,
+      "sha256": "7901ff7f8efad7556a795b1aea7f2672d3481472e14d0c22f1f2f838efb6fa02",
+      "mode": 436
     },
     {
       "path": "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/README.md",
-      "bytes": 14807,
-      "sha256": "d8586580783a1bdaf078d0c004eac6e608ceda15c462626457da98a689a6637f",
-      "mode": 420
+      "bytes": 14589,
+      "sha256": "7234d9ab774a63a4e16848f4292d0e4ef6006589c20dcb73b01976ab2a9b4e2c",
+      "mode": 436
     },
     {
       "path": "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/admission-template.json",
-      "bytes": 1232,
-      "sha256": "44a5b6492e203c2e030aa515720210ebd152423b9d7ea22e9bb212bc21ce3102",
-      "mode": 420
+      "bytes": 1675,
+      "sha256": "f21a7709956ca1cf1e23514989b832427adb1c8427b6a0c268d9670babebe8d8",
+      "mode": 436
     },
     {
       "path": "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/inventory-template.json",
-      "bytes": 1441,
-      "sha256": "d136f246bf24a6820df92b6f30735f277db684568932549c7b25a628c0d5624c",
-      "mode": 420
+      "bytes": 4849,
+      "sha256": "5fba0db7e60846dbe8863c519594434a10c87f7e08b3434f1385b064e4c10032",
+      "mode": 436
     }
   ],
   "retainedInputs": [
@@ -320,21 +320,215 @@
   "futureAdmission": {
     "buildOnly": true,
     "jobs": 1,
-    "incrementalDiskCeilingBytes": 2147483648,
+    "incrementalDiskCeilingBytes": 6442450944,
     "memoryForecastBytes": 2147483648,
     "minimumSystemFloorBytes": 10737418240,
+    "pendingReceiptReserveBytes": 16777216,
     "currentPeerGrowthRequired": true,
-    "missingBuildDBRefuses": true,
+    "singleBaselineScope": [
+      "derived/18941c25cfa2838a07d20239",
+      "sources/18941c25cfa2838a07d20239",
+      "packages/77404701492c1775f316e0d0",
+      "fresh original-framework-r17 evidence"
+    ],
+    "includesExactRestoration": true,
+    "missingBuildDB": "Required named absent preimage; only original xcodebuild may recreate it",
     "freshRootAdmissionRequired": true,
-    "completionForecast": "NOT_ESTABLISHED_WITH_MISSING_INTERMEDIATES"
+    "freshRootRetentionPolicyReviewRequired": true,
+    "commandTimeoutSeconds": 1800,
+    "drainAndReceiptReserveSeconds": 125,
+    "maximumAdmissionDeadlineSeconds": 2250,
+    "completionForecast": "NOT_ESTABLISHED; a single monitored 6 GiB ceiling is not a promise",
+    "noAutomaticRetry": true,
+    "actualAdmission": null,
+    "actualResult": null,
+    "actualRootQualification": null
   },
   "validation": {
-    "pythonAST": "PARSED_ONLY",
+    "pythonAST": "PARSED_ONLY_NOT_IMPORTED_OR_EXECUTED",
     "noControllerImport": true,
     "noMacAction": true,
     "noCompilerOrTests": true,
     "noProductSourceChange": true,
-    "noAutomaticRestore": true,
-    "noArchiveOrCleanup": true
+    "restorationExecuted": false,
+    "controllerRequiresRootAdmittedRestore": true,
+    "noArchiveOrCleanupOfMac": true,
+    "noPublication": true,
+    "exactOriginalUnchangedTopLevelDefinitions": [
+      "OwnedBuildProcesses",
+      "build_rows",
+      "command",
+      "health",
+      "observed_resources",
+      "process_identity",
+      "process_snapshot",
+      "read_pinned",
+      "require",
+      "require_resource_observation",
+      "sha",
+      "utc",
+      "verify_file_row",
+      "verify_retained_derived",
+      "write"
+    ],
+    "changedTopLevelDefinitions": [
+      "OwnedDiskBudget",
+      "main",
+      "read_admission",
+      "verify_current_inventory",
+      "wait_owned_build"
+    ],
+    "addedTopLevelDefinitions": [
+      "a2ui_destination",
+      "ensure_owned_cache_parent",
+      "restore_exact_a2ui",
+      "retain_original_cache",
+      "verify_cache_retention",
+      "verify_marker_preimage",
+      "verify_reconstruction_preimage"
+    ]
+  },
+  "predecessorSourcePlan": {
+    "commit": "63839b395350f8ef0f498ecc65b3c3115f227495",
+    "controllerSHA256": "8ccc69965c2871174031e07313b230a47c2fe42286c8a387bde2173b6a84f5e4",
+    "state": "SOURCE_ONLY_BLOCKED_MISSING_RETAINED_INTERMEDIATES",
+    "preservedUnchanged": true
+  },
+  "originalStorageDelegate": {
+    "path": "/mnt/development/projects/evidence/pro02-renderer-storage-delegate-20261202/mac_storage.py",
+    "bytes": 33379,
+    "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+    "readbackPath": "/mnt/development/projects/evidence/pro02-renderer-storage-delegate-20261202/readback.json",
+    "readbackSHA256": "2326806a14a70836f860a87262e12db4ce67ddc110cd08812de8fa434f3cd113",
+    "use": "Source-inspected original command/lock/retention mechanism only; never imported or invoked"
+  },
+  "originalRoute": {
+    "kind": "r15ActualManagedRoute",
+    "member": "original-framework-r15/compile.log",
+    "boundedReadBytes": 558,
+    "managed": {
+      "managed_build": {
+        "workspace": "/Users/m1/builds/pro02-original-renderer-20261201",
+        "workspace_lock_key": "76c6f45835e630794208a188.workspace.lock",
+        "project": "PinkhaAnyOriginalEditor",
+        "profile": "iOS27-current-original",
+        "job_key": "18941c25cfa2838a07d20239",
+        "package_key": "77404701492c1775f316e0d0",
+        "derived": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239",
+        "sources": "/Users/m1/caches/managed/sources/18941c25cfa2838a07d20239",
+        "packages": "/Users/m1/caches/managed/packages/77404701492c1775f316e0d0"
+      },
+      "available_bytes": 27984646144
+    }
+  },
+  "retainedExactRestoration": {
+    "kind": "r14ExactRestoreSource",
+    "archive": "/mnt/development/projects/evidence/pro02-native-editor-20261201/original-r14-r15-evidence-r1/r14-preflight-and-exact-restore.zip",
+    "archiveSHA256": "553ea2308b2bad51e06bc15742bf4fea5c5656c24797a4316bb5d7ae8c05648d",
+    "receiptSHA256": "300a674c0f61755c268f27917fcfb9e946d2671fe9451b37eb8e59422ffb45ab",
+    "status": "PASS_EXACT_ORIGINAL_GENERATED_OUTPUTS_RESTORED",
+    "sourceCommit": "d3f71e4a607f5b11eae39903633780745a51bff4",
+    "dependencyCommit": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+    "generatorSHA256": "4345dd46db23f9b60f26965aaea53bd284b0eaf5b28184bb2649f1f31dd8ea38",
+    "sourceProof": {
+      "plugin": {
+        "path": "/Users/m1/caches/managed/sources/18941c25cfa2838a07d20239/checkouts/a2ui/swift/core/Plugins/A2UISchemaGeneratorPlugin/A2UISchemaGeneratorPlugin.swift",
+        "sha256": "91601e8696f428eb2a088a8dc897ce7c30a2c843377b4822b2bd0b5b491e5a6a"
+      },
+      "generatorSource": {
+        "path": "/Users/m1/caches/managed/sources/18941c25cfa2838a07d20239/checkouts/a2ui/swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift",
+        "sha256": "0d39e7e6ebdf922847bb82679250dc2ac67132d0515002055e3a0563b1bea972"
+      }
+    },
+    "inputFiles": {
+      "specification/v0_9_1/json/common_types.json": {
+        "bytes": 9086,
+        "sha256": "a13897d7dbe14c37512c5cbc9b8561782fc3b01e3a6ff114c1f12c82275b5884"
+      },
+      "specification/v0_9_1/json/server_to_client.json": {
+        "bytes": 5905,
+        "sha256": "b586dfffbb23220e881f4563e58b879ceb5d2ad7f65419552d10ba35c9f3a00f"
+      },
+      "specification/v0_9_1/json/client_to_server.json": {
+        "bytes": 3089,
+        "sha256": "5d245e8581b07d2b5beb2863175896b8ac7f66f96715c70358dfc02cdca8fd06"
+      },
+      "specification/v0_9_1/json/client_capabilities.json": {
+        "bytes": 3441,
+        "sha256": "917ff302b883c8c50475f0fafa836c17620078e7e2089392b322dc5df01de78f"
+      },
+      "specification/v0_9_1/catalogs/basic/catalog.json": {
+        "bytes": 46328,
+        "sha256": "8cc94d0a482e67048f9fc989964ca5da56fe42f531d919315a508989fb22e13e"
+      },
+      "specification/v1_0/json/common_types.json": {
+        "bytes": 13111,
+        "sha256": "c4e78305be1de73eecb37f8179ba169730250611703683af291b18135a6430dc"
+      },
+      "specification/v1_0/json/catalog_definition.json": {
+        "bytes": 9997,
+        "sha256": "836a48b2deb7ae76c3b68cb4e79c2faa24cba36d4d5396474894796797364d44"
+      },
+      "specification/v1_0/json/agent_to_renderer.json": {
+        "bytes": 8968,
+        "sha256": "2f575f783fdda0e4d175fe5d331661655e4a4901613262322792dae7e823761d"
+      },
+      "specification/v1_0/json/renderer_to_agent.json": {
+        "bytes": 5653,
+        "sha256": "58ecde02101f0f37566b5e238dc6ef6af628c3ff312fce0e17ab7670b7215465"
+      },
+      "specification/v1_0/json/renderer_capabilities.json": {
+        "bytes": 1349,
+        "sha256": "3ebd2889764d892df16d034643ecd9e3a3fc02f298fa05577b95d9e287e703de"
+      },
+      "catalogs/basic/v1/catalog.json": {
+        "bytes": 41967,
+        "sha256": "d4ce11f8fff2da8d5fd0b2793db524f6aa7eef541eefb6fe2b71f0efc17cbfa9"
+      }
+    },
+    "rows": [
+      {
+        "destination": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output/A2UIJSON/A2UISchemaGeneratorPlugin/GeneratedA2UIJSONSchemas.swift",
+        "member": "original-framework-r14-a2ui-restore/GeneratedA2UIJSONSchemas.swift",
+        "bytes": 83366,
+        "sha256": "bbfa5901da00ec608aebeae9f8501a7b08025b51beb7a1f7bd9ccc0bfe3ca3ec"
+      },
+      {
+        "destination": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output/BasicCatalog/A2UISchemaGeneratorPlugin/GeneratedBasicCatalogComponents.swift",
+        "member": "original-framework-r14-a2ui-restore/GeneratedBasicCatalogComponents.swift",
+        "bytes": 103345,
+        "sha256": "44d299b60ebbef0a5e5c11b91bcfbfd9135054f343f2aa0c1cf19deb72e3f0ec"
+      }
+    ],
+    "totalBytes": 186711
+  },
+  "actualScope": {
+    "sourceFiles": [
+      "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/run_original_framework_r16.py",
+      "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/README.md",
+      "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/admission-template.json",
+      "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/inventory-template.json",
+      "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/source-inputs.json"
+    ],
+    "productOrTestChanges": 0,
+    "macSource": "c629be50c471258497f9f166a47d159beaf99486",
+    "originalOwnerLocks": [
+      "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-compile.lock",
+      "/Users/m1/.local/state/mac-storage/locks/76c6f45835e630794208a188.workspace.lock"
+    ],
+    "retentionMarker": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/.storage-pin",
+    "retentionAfterTerminal": true,
+    "sharedStoragePolicyOrPermissionsEdited": false,
+    "newManagedLease": false,
+    "exactMissingPaths": [
+      "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output/A2UIJSON/A2UISchemaGeneratorPlugin/GeneratedA2UIJSONSchemas.swift",
+      "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output/BasicCatalog/A2UISchemaGeneratorPlugin/GeneratedBasicCatalogComponents.swift",
+      "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/ProtobufMessages.build/Debug-iphonesimulator/ProtobufMessages-t.build/Objects-normal/arm64/ProtobufMessages.SwiftFileList",
+      "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/ProtobufMessages.build/Debug-iphonesimulator/ProtobufMessages-t.build/Objects-normal/arm64/ProtobufMessages.swiftmodule",
+      "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/XCBuildData/build.db"
+    ],
+    "futureRestoreContentBytes": 186711,
+    "generatedBodiesSource": "Exact original R14 source files only; both exclusive destination creates after root admission",
+    "sharedStorageMaintenanceInvocations": 0
   }
 }

@@ -1,108 +1,125 @@
-# R16: original renderer build-only continuation
+# R17: bounded original renderer reconstruction
 
-**SOURCE_ONLY_NOT_STAGED_NOT_ADMITTED_NOT_COMPILED_NOT_RUN.** This packet continues the already-materialized original c629 renderer. It changes no product, generated project, native binary, package version, lock or test.
+**SOURCE_ONLY_NOT_STAGED_NOT_ADMITTED_NOT_RESTORED_NOT_COMPILED_NOT_RUN.**
 
-The controller is a bounded successor of the exact retained R15 controller. It retains the original mac-storage route, workspace/profile, generic Simulator build-for-testing arguments and jobs1. Its only execution mode is one root-admitted build. The pending eight DATA methods require a separate result review and Simulator allocation.
+This is a source-only successor of the frozen R16 plan at `63839b395350f8ef0f498ecc65b3c3115f227495`. Its five existing Tools leaves describe one explicit reconstruction of the already-materialized original renderer at `c629be50c471258497f9f166a47d159beaf99486`. The historical R16 refusal remains in that immutable parent. R17 changes no product, test, generated project, dependency, native binary or lock.
 
-## Retained evidence
+The previous two-gigabyte continuation cannot honestly describe the current missing build database and intermediates. This successor permits original framework/dependency recompilation under one monitored **six-gigabyte total incremental ceiling**, with no claim that it will finish within that ceiling. Root alone may admit the future invocation after reviewing current capacity, other owners, both existing locks, the exact preimage and the retention policy. No Mac operation was performed to author this packet.
 
-| Input | Exact identity |
+## Original inputs and retained chronology
+
+| Role | Exact identity |
 |---|---|
-| Source | c629be50c471258497f9f166a47d159beaf99486 |
-| Original workspace | /Users/m1/builds/pro02-original-renderer-20261201 |
-| Original derived data | /Users/m1/caches/managed/derived/18941c25cfa2838a07d20239 |
-| Native source/profile | d5279d963e2ae43d554956981fd7e484e19bdfe4 / verified-unified-managed-v1 |
-| Native Simulator Lib | e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756 |
-| Actual generated-project resolved lock | 12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1 |
-| R15 controller | 27,117 B / c454b1b88c4e0ed030336559068780bc9314c4f2e311056e4160590b8917e8ae |
-| R15 transfer | 3,696 B / 9f52d4265c1ff7ca6e859c2787a083d281728e1521fd6d631d0eedf70db20d19 |
-| R15 custody index | 4,998 B / 52944add45a042855b06f1b587c1c6845fd0d6eb3b402f1414b0d5e6a4aac005 |
-| R15 result | 10,158 B / 7d12e9e30c9e71c77227aa5dce100f68e43c5335deba6dad2f441a1962a8b381 |
-| R15 log | 9,018,783 B / 8003c3ab6e0b08fbc298ab0a7d8cb9e421e9dbfb1070e3c69c8d1618ae9c6c73 |
-| R15 closed ZIP | 392,166 B / 9ee05f33c5b94648a8abbda59ffd7449363cd0c694c0e9147a670ef282d3cb5a |
-| Original post-R15 drain | 563 B / 6adba8cfa91fb29cc297855d8a6ae262f737bbb9b0ed0f15b5a652f02f6f9720 |
+| Original Mac source | `c629be50c471258497f9f166a47d159beaf99486` |
+| Workspace | `/Users/m1/builds/pro02-original-renderer-20261201` |
+| Original derived cache | `/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239` |
+| Original sources cache | `/Users/m1/caches/managed/sources/18941c25cfa2838a07d20239` |
+| Original packages cache | `/Users/m1/caches/managed/packages/77404701492c1775f316e0d0` |
+| Native source / selector | `d5279d963e2ae43d554956981fd7e484e19bdfe4` / `verified-unified-managed-v1` |
+| Native Simulator Lib SHA256 | `e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756` |
+| Actual resolved lock SHA256 | `12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1` |
+| R15 transfer SHA256 | `9f52d4265c1ff7ca6e859c2787a083d281728e1521fd6d631d0eedf70db20d19` |
+| R15 result SHA256 | `7d12e9e30c9e71c77227aa5dce100f68e43c5335deba6dad2f441a1962a8b381` |
+| R15 log SHA256 | `8003c3ab6e0b08fbc298ab0a7d8cb9e421e9dbfb1070e3c69c8d1618ae9c6c73` |
+| Original post-R15 drain SHA256 | `6adba8cfa91fb29cc297855d8a6ae262f737bbb9b0ed0f15b5a652f02f6f9720` |
+| Frozen R16 controller SHA256 | `8ccc69965c2871174031e07313b230a47c2fe42286c8a387bde2173b6a84f5e4` |
 
-R15 actually ran from 04:53:13 to 05:02:54 UTC, 581.947 seconds, and exited143 after the original 2 GiB growth guard observed 2,169,360,384 bytes. The later original05:05 drain recorded no owned descendants remaining and 2,184,429,568 bytes of total growth. It did not delete anything. The retained log ends in ProtobufMessages compilation and BUILD INTERRUPTED; it has no compiler error line and no original-framework broad-recompile marker. These observations do not establish how much compilation remains.
+R15 actually ran for 581.947 seconds, exited 143 and stopped when its original two-gigabyte guard observed 2,169,360,384 bytes of growth. Its later drain found no owned descendants and recorded 2,184,429,568 bytes of total growth. Neither observation predicts the remaining reconstruction cost. R15's failure, original R14 preflight failure, exact R14 restoration, and R16 blocked source all remain unchanged.
 
-The successful R12 build, immutable174-product retention receipt716f08..., original R3 ten projection passes, corrected R4 formatting pass, and R5 original UIKit/native RTL journey remain on their original inputs. R16 does not rerun any of them. DATA8 was never executed. The old drain is historical custody, not a current process/capacity admission.
+Root's reported December 2 15:36 observation found five named cache paths absent: build.db, two Protobuf intermediate witnesses and both A2UI generated bodies. Products still contained the original 39,796,016-byte Protobuf module and 171,168-byte A2UI generator. The cause of the missing files is unestablished. This historical observation does not supply a current holder check or allocation.
 
-## Fresh15:36 observation and current blocker
+The successful original R12 build and immutable 174-product custody receipt remain reused on their original source. The existing ten projection passes, corrected formatting pass and genuine original UIKit/native RTL journey are not selected again. The eight pending DATA methods have not been run by this controller.
 
-Root's actual15:36:10 read found the18941 build.db, both named Protobuf intermediate witnesses and BOTH generated A2UI output files absent. The cause is unestablished; no deletion is attributed to any owner. The retained Products Protobuf swiftmodule is39,796,016B/SHA c7cb364ddaba425ba18033ebb01d791ee1518f78297a3b2378ae70d4c8b34696, and the original A2UI generator remains171,168B/SHA4345dd46.... These Products are not substitutes for a complete build database/object closure.
+## Why the direct original command is explicit
 
-Root observed c629 HEAD and six expected untracked generated-project leaves. The controller deliberately checks tracked status only, then separately checks all five derived bodies and the actual lock. The real original owner lock is BASE/original-framework-compile.lock, as in R15; there is no requirement for a new workspace-root lock.
+The observed original launcher delegates to `/Users/m1/.local/share/mac-storage/mac_storage.py`, retained at SHA256 `612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9`. Its run_build appends the three original cache arguments to xcodebuild and holds the original shared workspace lock. It also invokes maintenance automatically: pre-build when capacity is below its own need-plus-margin check, and post-build when free disk is below 100 GiB. The root observation of 106,038,091,776 free bytes was below that post-build trigger. The 100/50 GiB policy values are warnings, not the admitted floor in this packet.
 
-The observed launcher is /Users/m1/.local/bin/mac-storage and literally delegates /Users/m1/.local/share/mac-storage/mac_storage.py through /opt/homebrew/opt/python@3.12/libexec/bin/python3. The delegated source's fresh hash is still a required input. No R16 allocation exists; several foreign compiler processes were active in the root observation.
+R17 therefore executes the exact original xcodebuild route directly while holding both real locks. It neither invokes nor imports mac-storage, changes its configuration, nor creates a synthetic storage lease. It performs no maintenance, archive, retirement, deletion, resolver, permission or global-policy change. The original R15 managed_build record supplies the exact workspace/cache/lock mapping; the retained delegate supplies the command construction. Both are recorded in source-inputs.json and the source evidence.
 
-Accordingly, this checkpoint remains BLOCKED_MISSING_RETAINED_INTERMEDIATES. It preserves the build.db refusal and never silently turns the2 GiB continuation into a full rebuild. The measured R15 prefix alone consumed more than2 GiB before reaching the new DATA target. Lost intermediates remove the evidence needed to predict additional completion growth. A full reconstruction requires a separately reviewed source/route/peak-growth plan and fresh capacity; no broader allowance is proposed as already sufficient.
+The delegate's original pinned(path) recognizes `.storage-pin`, `.storage-keep` and `.storage-active` at a candidate or ancestor. R17 uses only `18941c25cfa2838a07d20239/.storage-pin`, inside the owned cache. It preserves an existing bounded regular marker byte-for-byte or creates a fresh private regular marker exclusively after admission and both locks. The marker stays after success or failure to retain intermediates for DATA8 and reuse. Root releases it later only through explicit ownership review.
 
-### Separate exact two-body restoration proposal
+The marker does not claim protection for other owners or prove every external cleanup delegate's behavior. A separately pinned root retention-policy review is mandatory before admission; root must confirm compatibility with the then-current pressure/retirement routes. No implicit maintenance is allowed through this controller.
 
-No restoration is performed by this packet. After root explicitly admits the exact small write and verifies the real original scope lock/holder, it can compare and restore only:
+## Both existing locks and closed preimage
 
-- GeneratedA2UIJSONSchemas.swift:83,366B, SHA bbfa5901da00ec608aebeae9f8501a7b08025b51beb7a1f7bd9ccc0bfe3ca3ec.
-- GeneratedBasicCatalogComponents.swift:103,345B, SHA44d299b60ebbef0a5e5c11b91bcfbfd9135054f343f2aa0c1cf19deb72e3f0ec.
+The normal m1 process must acquire these two existing regular UID501 locks, nonblocking and without creating a replacement:
 
-Faithful source bytes already exist under Mac BASE/original-framework-r14-a2ui-restore, and independently in the closed Google original-r14-r15-evidence-r1/r14-preflight-and-exact-restore.zip under matching member names. Prefer those exact bytes; no generator or compiler run is necessary. Bind the original receipt300a674..., dependency3ed960..., plugin/source hashes and all11 unchanged JSON input hashes first. The only destinations are the two original BuildToolPluginIntermediates paths recorded by that receipt. Refuse any differing existing destination or source/input drift; record exact pre-state, copied byte count, post-hashes and unchanged source/locks. This restores186,711 bytes plus bounded directory/receipt allocation. It restores neither build.db nor any Protobuf object and does not admit a rebuild.
+1. `/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-compile.lock`.
+2. `/Users/m1/.local/state/mac-storage/locks/76c6f45835e630794208a188.workspace.lock`.
 
-## Exact continuation behavior
+Both stay held through restoration, xcodebuild, owned descendant drain, source/lock postflight and final receipt. Failure to acquire either refuses the invocation.
 
-R16 requires the current Mac HEAD to be c629 and tracked state clean. It verifies the existing source delta in its AFTER state; there is no Git fetch, checkout, restore, source extraction, lock rewrite, package resolver or dependency update.
+The new inventory schema is `pro02-original-renderer-reconstruction-current-inventory/1`. Its reconstructionPreimage has exactly missingPaths, retainedFiles and retentionMarker. The five expected absent paths are listed in the adjacent template and are checked again as canonical absent paths while both locks are held. The original build.db and Protobuf intermediates are never fabricated or copied from unrelated builds.
 
-The original derived ZIP is compared with the five retained generated files without extraction. Its sixth member is the historical generator-input Package.resolved (01be588...). That member is deliberately not copied over the actual resolved12a lock. The original materialization receipt1c0362... binds this distinction. The original PBX,18 Cxx/condition target configurations, private Simulator signing template, actual scene plist and exact loopback ATS entry retain the R15 checks.
+Three to 256 unique current retained file witnesses must include the actual framework binary, the fixed Protobuf Products module and the fixed original A2UI generator. Their current mode, size, owner and hash are checked. The framework witness is supplied by the fresh observation; it is not represented as a newly compiled binary.
 
-The original A2UI materialization and exact restoration receipts are rechecked with their unchanged input/source/generator/output witnesses. Missing or changed generated bytes stop preflight; this controller does not run a generator or substitute output.
+The complete original declared input inventory, five generated project bodies, actual resolved lock, original native Lib, locked package revisions, dependency files and route sources must also match. A changed or already-restored preimage refuses this exact attempt; there is no automatic adaptation or retry.
 
-Existing R12 retained products are checked against their prior immutable custody receipt and actual retained file sizes. Their previous complete body-hash verification is reused honestly; this is not a new174-file product qualification. Source/native/locks, the selected dependency checkout revisions and declared dependency input files are verified again after the build. Git observations use GIT_OPTIONAL_LOCKS=0.
+## Exact two-body restoration
 
-Only the fresh R16 evidence directory is created. Original Products, Intermediates, SourcePackages, R12 retained generations, prior results and source inputs are never retired, copied aside or deleted by this controller.
+After the future root admission, both locks, baseline measurement and original source/toolchain/input checks, the controller may copy exactly these two retained original bodies:
 
-## Fresh admission and bounded allowance
+| Original output | Bytes | SHA256 |
+|---|---:|---|
+| GeneratedA2UIJSONSchemas.swift | 83,366 | `bbfa5901da00ec608aebeae9f8501a7b08025b51beb7a1f7bd9ccc0bfe3ca3ec` |
+| GeneratedBasicCatalogComponents.swift | 103,345 | `44d299b60ebbef0a5e5c11b91bcfbfd9135054f343f2aa0c1cf19deb72e3f0ec` |
 
-The adjacent template intentionally has state SOURCE_ONLY_NOT_ADMITTED and unfilled future fields. It cannot start a build. Root must separately approve and hash a real admission after reviewing a fresh Mac observation.
+The source bodies are the original files under Mac `BASE/original-framework-r14-a2ui-restore`; they are independently retained in the original Google R14 archive. Their destination is only the original BuildToolPluginIntermediates/a2ui.output target/plugin path recorded by receipt `300a674c0f61755c268f27917fcfb9e946d2671fe9451b37eb8e59422ffb45ab`.
 
-Proposed next-phase ceiling: **2 GiB additional allocated disk**, jobs1,2 GiB memory forecast. This is a monitored finite allowance, not a completion estimate and not automatic expansion of R15. Existing retained R15 work is the reason to attempt a bounded continuation; fresh build.db and Protobuf cache witnesses must establish that the work still exists. If that state is missing or changed, this packet refuses rather than starting a broad rebuild.
+Before copying, R17 rechecks the original materialization receipt `cf35fb3f3cbc2d87cf6c91f12acd91b52e9c659c82c7c0f73bc75745b38ffb39`, actual clean A2UI checkout at `3ed9601862ecc78027e20ac80ad8b1b98a5d9079`, all 11 exact JSON bodies, original plugin/generator source hashes, original built generator body, native Lib and actual lock. Both output identities and sources must match the original receipt. This is byte restoration; the controller does not invoke the generator.
 
-Admission requires current free space for the2 GiB allowance, **at least10 GiB system floor**, all currently reserved peer growth and16 MiB receipt reserve. The same baseline covers the exact derived-data family plus the new evidence directory throughout the one invocation. Source files are not staged, so no separate source-copy growth is planned.
+Missing canonical parent directories may be created only below the original derived cache, owned by m1. Each destination is created exclusively with no symlink or overwrite. The receipt records COPY_ENTERED before each write and the exact post-hash afterward. Total file content is exactly 186,711 bytes. Directory and receipt allocation is also charged to the one baseline. A partial copy failure remains explicit and retained; no cleanup or replay erases it.
 
-The original c9 resource/budget pattern is reused with the scope changed from the Foundation source/cache roots to the original renderer derived-data root plus evidence. It samples allocated bytes and actual data-volume free bytes throughout the phase and after draining. A sampling interval can overshoot a threshold; actual measured growth and any overshoot are retained, never relabeled as within the cap.
+After xcodebuild, both generated bodies must still have the same original hashes. Original build tooling may rebuild its own intermediates during the admitted command; the controller makes no other generated-source writes.
 
-The original1800-second command ceiling remains. A root reservation must leave the original125-second drain/receipt reserve and a finite overall deadline no more than2250 seconds from admission. The fresh start window is no longer than10 minutes; the source/capacity inventory must be no older than15 minutes at invocation. A failure, exhausted budget, new unreviewed peer build-driver identity, unexpected original-framework rebuild or expired deadline ends this attempt. There is no retry or budget-reset loop.
+## One finite reconstruction budget
 
-The build-driver comparison uses actual PID/UID/start identities, not a stale no-process assumption. Compiler leaves remain observed resource DATA; the controller does not infer daemon ownership from their names.
+The reservation is exactly 6,442,450,944 bytes of incremental allocated disk, jobs=1, with a 2 GiB memory forecast. Current free disk must cover that entire reservation, at least 10 GiB system margin, fresh remaining peer commitments and the original 16 MiB pending-receipt reserve. The six-gigabyte cap is a stopping limit, not a peak-growth estimate or promise of completion.
 
-## Owned process termination and handback
+One invocation-wide baseline is established before any marker/restoration write. Its deduplicated scope is the exact derived, sources and packages caches plus the fresh evidence directory. The evidence baseline is zero, so all fresh evidence is charged. The three cache allocations must equal the fresh inventory before proceeding. There is no phase-local reset, second allowance for restoration, unaccounted package-cache growth or blind cleanup.
 
-R15 stop_owned stopped only while its leader was alive. R16 retains the original start_new_session process group and observes actual descendant chains while the invocation is active. PID, UID and the observed start-time identity remain attached to each recorded descendant even after reparenting or detachment. Only that original session or a positively observed descendant can be signaled.
+The original resource sampling/drain pattern remains: actual allocated bytes, free data-volume bytes, memory/swap and process identities are observed before/during/after the one owned build. A sample can observe overshoot; the exact measurement is retained and the phase is failed. Measurement failure also fails the phase and remains in the result. Fresh peer build-driver identities are accepted only if the root inventory already reviewed their actual PID/UID/start tuple.
 
-The bounded original TERM20/KILL10 drain runs after every leader exit or error. A zero leader exit is insufficient: the whole original group and every recorded live descendant must be gone, and a successful build must not require termination. The receipt retains the known identities, their ownership origins, actions, initial/final bounded observations and the count of omitted intermediate observations. No environment or arbitrary command line is captured.
+The xcodebuild ceiling remains 1,800 seconds. The original 125-second drain/receipt reserve is subtracted from the absolute admitted deadline; the reservation deadline is at most 2,250 seconds from admission. Start must be within the admitted 10-minute window and inventory no older than 15 minutes. No timeout, budget, failure or interrupted command is retried automatically.
 
-A daemon name, an existing XCBuildService, another owner's process or an unseen XPC child is not ownership proof. There is no name-based kill or fallback. If identity observation or drain fails, the result explicitly refuses a clean handback; root must reconcile it. The fresh original route inventory must include the actual mac-storage launcher and delegated source, so any known session-detachment behavior can be reviewed before dispatch.
+## Exact command and immutable inputs
 
-An existing original framework lock is acquired exclusively and held through drain and postflight. The mac-storage driver retains its original storage lease behavior. A result never claims that a prior/stale lease has been edited or that a foreign allocation is released.
+The only build argv is the original route, with the fresh result-bundle path and the three original cache arguments normally appended by mac-storage:
 
-## Required actual Mac inventory before root can admit
+```text
+/usr/bin/xcodebuild
+  -project PinkhaAnyOriginalEditor.xcodeproj
+  -scheme PinkhaAnyOriginalEditor
+  -configuration Debug
+  -destination "generic/platform=iOS Simulator"
+  -jobs 1
+  ARCHS=arm64
+  ONLY_ACTIVE_ARCH=YES
+  IPHONEOS_DEPLOYMENT_TARGET=27.0
+  -disableAutomaticPackageResolution
+  -resultBundlePath <BASE>/original-framework-r17/OriginalRendererBuild-r17-reconstruction.xcresult
+  build-for-testing
+  -derivedDataPath /Users/m1/caches/managed/derived/18941c25cfa2838a07d20239
+  -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/18941c25cfa2838a07d20239
+  -packageCachePath /Users/m1/caches/managed/packages/77404701492c1775f316e0d0
+```
 
-The fresh inventory uses schema pro02-original-renderer-r16-current-inventory/1. It must contain actual observations, not copied old success fields.
+The environment retains the original CFFIXED_USER_HOME and verified-unified-managed-v1 selector, with GIT_OPTIONAL_LOCKS=0. No global signing override is added.
 
-1. Normal m1 UID501, current c629 HEAD and clean tracked state, the exact workspace/derived paths, timestamp, current holder observation and current allocated bytes of18941.
-2. Current file/hash/mode rows covering the original generator's11 declared inputs, all five derived files plus actual12a lock, native Lib, and every additional original source input root deems necessary from the actual filesystem-synchronized target. The generated manifest still says completeExportClosureVerified=false; this controller does not manufacture a broader export claim.
-3. All actual Package.resolved identities mapped to their existing canonical checkout paths and exact locked revisions, with clean tracked state. Dependency file rows must cover the actual selected workspace-state, binary artifact and original generator/plugin inputs. Missing dependencies are a refusal; no acquisition or resolver action is included.
-4. Existing18941 Build/Intermediates.noindex/XCBuildData/build.db with a full hash and size, plus bounded relevant ProtobufMessages module/object/dependency witnesses. No cached output is assumed present from the old log alone.
-5. Exact current original mac-storage launcher/delegated source hashes and original route ownership; original R12 retained174 generation and R15/A2UI receipts/outputs still available.
-6. Actual xcrun-resolved Swift and xcodebuild executable paths/hashes/modes, Xcode27.0 build27A266a, Swift6.4 and SimulatorSDK27.0 equal to R15. System-owned toolchain/route files may be UID0 or501; source/cache files remain the original m1-owned inputs.
-7. Current memory/swap/process observations, exact reviewed peer build-driver identities, peer remaining-growth commitments, original lock/holder checks and a root source/capacity review. Historical2 GiB and05:05 drain evidence do not fill these fields.
+The generated-project ZIP is only compared: its five actual generated bodies must match, while its historical generator-input lock is never copied over the actual resolved12a lock. R15 materialization provenance binds this distinction. The existing original PBX, 18 Cxx/condition configurations, loopback ATS exception, actual scene plist and Simulator private identity checks remain.
 
-No Mac observation, source staging, file transfer, lock acquisition, compiler or test was performed to author this packet.
+Expected actual output verification still includes the xctestrun, compiled probe plist/scene, valid ad-hoc bundle seal, original private Simulator entitlement and unchanged source/native/lock/dependency inputs. Build-for-testing may rebuild the original framework now that the reconstruction is explicitly admitted. This observation is recorded without claiming any test executed.
 
-## Command and outcome
+## Owned process and final handback
 
-Future root-reviewed invocation, only after exact source/input staging and admission:
+The existing OwnedBuildProcesses implementation is retained byte-for-byte. It follows only the new owned session and positively observed descendant chains, with PID/UID/start identity retained across reparenting. It never owns a daemon merely by its name. The original TERM20/KILL10 drain runs after every leader exit or error, including a zero exit. A successful result requires no termination actions and no remaining owned group or observed descendants.
 
-python3 /Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r16-input/run-original-framework-r16.py --admission <fresh-private-admission.json> --admission-sha256 <actual-root-admission-sha256>
+A failed or ambiguous observation refuses clean handback and retains identity evidence for root reconciliation. Reused source/cache/product bodies and the retention marker remain. Both locks are released only after final receipt/postflight. No foreign process, allocation, lease, directory or permission is changed.
 
-The controller's sole build command retains:
+## Source-only admission and outcome boundary
 
-/Users/m1/.local/bin/mac-storage build --workspace /Users/m1/builds/pro02-original-renderer-20261201 --project PinkhaAnyOriginalEditor --profile iOS27-current-original --need-gib 2 -- -project PinkhaAnyOriginalEditor.xcodeproj -scheme PinkhaAnyOriginalEditor -configuration Debug -destination generic/platform=iOS Simulator -jobs 1 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES IPHONEOS_DEPLOYMENT_TARGET=27.0 -disableAutomaticPackageResolution -resultBundlePath <fresh-R16.xcresult> build-for-testing
+The adjacent templates deliberately contain unfilled future inventory/review/capacity values and state SOURCE_ONLY_NOT_ADMITTED. The controller requires a newly hashed root admission with exact source/runner identity, ROOT_ADMITTED_SINGLE_RECONSTRUCTION_BUILD_ONLY, direct-route/retention approval, current peer commitments and the independent root retention-policy review. The templates cannot allocate or restore anything.
 
-No global signing override is added. The original successful-output checks still require the actual xctestrun, scene/loopback plist, ad-hoc bundle seal, original private Simulator entitlement and unchanged source/native/lock. Successful state is PASS_BUILD_FOR_TESTING_ONLY. It gives no executed test, UIKit, structural mutation, network or runtime credit. Root must review the result and separately admit exactly the eight previously pending DATA methods without rebuilding or replaying the11 unchanged projection methods or original native RTL journey.
+A later root-reviewed invocation would use the staged exact controller at `BASE/original-framework-r17-input/run-original-framework-r17.py` with only `--admission` and `--admission-sha256`. The source file retains its existing R16 Tools filename to keep the reserved five-file scope. No invocation is authorized by this source packet.
+
+The sole success state remains **PASS_BUILD_FOR_TESTING_ONLY**. testCount, Simulator invocations, native producer invocations and UI/runtime acceptance remain zero or false. DATA8 requires a separate root review and admission using the actual compiled artifacts. This packet grants no UIKit, structural mutation, network, native runtime or overall application qualification.

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""SOURCE ONLY: one separately admitted build-only continuation of retained R15.
+"""SOURCE ONLY: one root-admitted reconstruction of the original c629 build.
 
-No source checkout/staging, resolver, test, Simulator, cleanup, retry, or native producer.
+Only the exact two retained A2UI bodies may be restored after admission. No source
+checkout, resolver, test, Simulator, cleanup, retry, or native producer.
 """
 from pathlib import Path, PurePosixPath
 import argparse, datetime, fcntl, hashlib, json, os, platform, plistlib, pwd, resource, shutil, signal, stat, subprocess, time, traceback, zipfile
 
 ROOT = Path('/Users/m1/builds/pro02-original-renderer-20261201')
 BASE = Path('/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor')
-INPUT = BASE / 'original-framework-r16-input'
-EVIDENCE = BASE / 'original-framework-r16'
+INPUT = BASE / 'original-framework-r17-input'
+EVIDENCE = BASE / 'original-framework-r17'
 PRODUCTS = Path('/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products')
 OLD = 'd3f71e4a607f5b11eae39903633780745a51bff4'
 QUALIFIED = '17801ff59cb2b7a7979378de6439265ccbac9d8f'
@@ -73,8 +74,38 @@ DRAIN_RESERVE_SECONDS = 125
 MAX_RECEIPT_BYTES = 8 * 1024 * 1024
 RECEIPT_RESERVE_BYTES = 2 * MAX_RECEIPT_BYTES
 MEASUREMENT_TIMEOUT = 12
-MAX_INCREMENT_BYTES = 2 * (1 << 30)
+MAX_INCREMENT_BYTES = 6 * (1 << 30)
 DERIVED = PRODUCTS.parents[1]
+SOURCES = Path('/Users/m1/caches/managed/sources/18941c25cfa2838a07d20239')
+PACKAGES = Path('/Users/m1/caches/managed/packages/77404701492c1775f316e0d0')
+WORKSPACE_LOCK = Path('/Users/m1/.local/state/mac-storage/locks/76c6f45835e630794208a188.workspace.lock')
+RETENTION_MARKER = DERIVED / '.storage-pin'
+STORAGE_DELEGATE_SHA = '612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9'
+A2UI_DEPENDENCY = '3ed9601862ecc78027e20ac80ad8b1b98a5d9079'
+A2UI_GENERATOR_SHA = '4345dd46db23f9b60f26965aaea53bd284b0eaf5b28184bb2649f1f31dd8ea38'
+A2UI_RESTORE_SHA = '300a674c0f61755c268f27917fcfb9e946d2671fe9451b37eb8e59422ffb45ab'
+A2UI_MATERIALIZATION_SHA = 'cf35fb3f3cbc2d87cf6c91f12acd91b52e9c659c82c7c0f73bc75745b38ffb39'
+A2UI_OUTPUTS = (
+    {'name': 'GeneratedA2UIJSONSchemas.swift', 'target': 'A2UIJSON', 'bytes': 83366,
+     'sha256': 'bbfa5901da00ec608aebeae9f8501a7b08025b51beb7a1f7bd9ccc0bfe3ca3ec'},
+    {'name': 'GeneratedBasicCatalogComponents.swift', 'target': 'BasicCatalog', 'bytes': 103345,
+     'sha256': '44d299b60ebbef0a5e5c11b91bcfbfd9135054f343f2aa0c1cf19deb72e3f0ec'},
+)
+def a2ui_destination(row):
+    return DERIVED / 'Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output' / row['target'] / 'A2UISchemaGeneratorPlugin' / row['name']
+RECONSTRUCTION_MISSING_PATHS = tuple(sorted([
+    str(DERIVED / 'Build/Intermediates.noindex/XCBuildData/build.db'),
+    str(DERIVED / 'Build/Intermediates.noindex/ProtobufMessages.build/Debug-iphonesimulator/ProtobufMessages-t.build/Objects-normal/arm64/ProtobufMessages.SwiftFileList'),
+    str(DERIVED / 'Build/Intermediates.noindex/ProtobufMessages.build/Debug-iphonesimulator/ProtobufMessages-t.build/Objects-normal/arm64/ProtobufMessages.swiftmodule'),
+    *(str(a2ui_destination(row)) for row in A2UI_OUTPUTS),
+]))
+RETAINED_CACHE_PINS = {
+    str(PRODUCTS / 'Debug-iphonesimulator/ProtobufMessages.swiftmodule/arm64-apple-ios-simulator.swiftmodule'):
+        (39796016, 'c7cb364ddaba425ba18033ebb01d791ee1518f78297a3b2378ae70d4c8b34696'),
+    str(PRODUCTS / 'Debug/A2UISchemaGenerator'):
+        (171168, A2UI_GENERATOR_SHA),
+}
+FRAMEWORK_BINARY = PRODUCTS / 'Debug-iphonesimulator/PinkhaAnyOriginalEditor.framework/PinkhaAnyOriginalEditor'
 PRIOR_INPUT = BASE / 'original-framework-r15-input'
 R15_RESULT_SHA = '7d12e9e30c9e71c77227aa5dce100f68e43c5335deba6dad2f441a1962a8b381'
 R15_DRAIN_SHA = '6adba8cfa91fb29cc297855d8a6ae262f737bbb9b0ed0f15b5a652f02f6f9720'
@@ -122,11 +153,14 @@ def read_admission():
     raw = p.read_bytes()
     require(hashlib.sha256(raw).hexdigest() == args.admission_sha256, 'admission-hash-mismatch')
     a = json.loads(raw)
-    require(a['schema'] == 'pro02-original-renderer-r16-admission/1' and
-            a['state'] == 'ROOT_ADMITTED_SINGLE_BUILD_ONLY' and
+    require(a['schema'] == 'pro02-original-renderer-reconstruction-admission/1' and
+            a['state'] == 'ROOT_ADMITTED_SINGLE_RECONSTRUCTION_BUILD_ONLY' and
             a['sourceCommit'] == SOURCE and a['runnerSHA256'] == sha(Path(__file__)) and
             a['workspace'] == str(ROOT) and a['derivedData'] == str(DERIVED) and
-            a['mode'] == 'build-for-testing-only', 'source-draft-is-not-build-admission')
+            a['mode'] == 'reconstruct-original-build-for-testing-only' and
+            a['cacheRetentionMarkerApproved'] is True and
+            a['directOriginalRouteApproved'] is True and
+            a['originalWorkspaceLock'] == str(WORKSPACE_LOCK), 'source-draft-is-not-build-admission')
     r = a['reservation']
     approved = datetime.datetime.fromisoformat(r['approvedUTC'])
     latest = datetime.datetime.fromisoformat(r['latestStartUTC'])
@@ -143,11 +177,13 @@ def read_admission():
             'reviewed-capacity-contract-required')
     read_pinned(r['ownerCoordinationReceipt'])
     read_pinned(r['sourceCapacityReview'])
+    read_pinned(a['retentionPolicyReview'])
     inventory = json.loads(read_pinned(a['currentInventory']))
-    require(inventory['schema'] == 'pro02-original-renderer-r16-current-inventory/1' and
+    require(inventory['schema'] == 'pro02-original-renderer-reconstruction-current-inventory/1' and
             inventory['state'] == 'READ_ONLY_OBSERVED' and inventory['observerUID'] == 501 and
             inventory['sourceCommit'] == SOURCE and inventory['workspace'] == str(ROOT) and
-            inventory['derivedData'] == str(DERIVED) and inventory['trackedStatus'] == '',
+            inventory['derivedData'] == str(DERIVED) and inventory['trackedStatus'] == '' and
+            inventory['originalWorkspaceLock'] == str(WORKSPACE_LOCK),
             'exact-current-source-inventory-required')
     observed = datetime.datetime.fromisoformat(inventory['observedUTC'])
     require(observed.tzinfo is not None and observed <= approved and
@@ -334,17 +370,14 @@ def verify_current_inventory(inventory, include_cache=False):
     for row in routes:
         verify_file_row(row, [Path('/Users/m1/.local/bin'), Path('/Users/m1/.local/lib'),
                               Path('/Users/m1/.local/share/mac-storage')], owners=(0, 501))
+    delegate = '/Users/m1/.local/share/mac-storage/mac_storage.py'
+    require(any(row['path'] == delegate and row['sha256'] == STORAGE_DELEGATE_SHA
+                for row in routes), 'original-retention-and-lock-policy-source-drift')
     if include_cache:
-        cache = inventory['cacheWitnesses']
-        required = str(DERIVED / 'Build/Intermediates.noindex/XCBuildData/build.db')
-        require(any(x['path'] == required and x['bytes'] > 0 for x in cache),
-                'retained-original-build-db-required-no-broad-rebuild')
-        require(len(cache) <= 256, 'bounded-cache-witness-required')
-        for row in cache:
-            verify_file_row(row, [DERIVED])
+        verify_reconstruction_preimage(inventory)
     return {'sourceFiles': len(files), 'packageCheckouts': len(checkouts),
             'originalRouteFiles': len(routes), 'dependencyFiles': len(dependency_files),
-            'cacheWitnessesChecked': include_cache}
+            'reconstructionPreimageChecked': include_cache}
 
 
 def verify_retained_derived(transfer):
@@ -372,8 +405,178 @@ def verify_retained_derived(transfer):
             'sourceOrGeneratedFilesWritten': 0, 'resolvedLockWritten': False}
 
 
+def verify_marker_preimage(row):
+    require(isinstance(row, dict) and row.get('path') == str(RETENTION_MARKER) and
+            row.get('state') in ('absent', 'regular'), 'closed-retention-marker-preimage')
+    if row['state'] == 'absent':
+        require(set(row) == {'path', 'state'} and not RETENTION_MARKER.exists() and
+                not RETENTION_MARKER.is_symlink(), 'retention-marker-preimage-changed')
+    else:
+        require(set(row) == {'path', 'state', 'bytes', 'sha256', 'mode'} and
+                type(row['bytes']) is int and 0 <= row['bytes'] <= 65536,
+                'bounded-existing-retention-marker')
+        verify_file_row({k: row[k] for k in ('path', 'bytes', 'sha256', 'mode')}, [DERIVED])
+
+
+def verify_reconstruction_preimage(inventory):
+    pre = inventory['reconstructionPreimage']
+    require(set(pre) == {'missingPaths', 'retainedFiles', 'retentionMarker'} and
+            pre['missingPaths'] == list(RECONSTRUCTION_MISSING_PATHS),
+            'exact-five-observed-missing-paths-required')
+    for name in pre['missingPaths']:
+        p = Path(name)
+        require(p.resolve() == p and p.is_relative_to(DERIVED) and
+                not p.exists() and not p.is_symlink(), 'missing-cache-preimage-changed:' + name)
+    rows = pre['retainedFiles']
+    require(isinstance(rows, list) and 3 <= len(rows) <= 256 and
+            len({x['path'] for x in rows}) == len(rows), 'closed-retained-product-witnesses')
+    by_path = {row['path']: row for row in rows}
+    require((set(RETAINED_CACHE_PINS) | {str(FRAMEWORK_BINARY)}) <= set(by_path),
+            'original-retained-product-witness-missing')
+    for name, (size, digest) in RETAINED_CACHE_PINS.items():
+        require(by_path[name]['bytes'] == size and by_path[name]['sha256'] == digest,
+                'retained-original-product-identity-changed')
+    for row in rows:
+        verify_file_row(row, [DERIVED])
+    verify_marker_preimage(pre['retentionMarker'])
+
+
+def retain_original_cache(preimage, admission_sha):
+    verify_marker_preimage(preimage)
+    created = preimage['state'] == 'absent'
+    if created:
+        body = (json.dumps({'contract': 'pro02-original-renderer-cache-retention-v1',
+            'sourceCommit': SOURCE, 'admissionSHA256': admission_sha, 'createdUTC': utc(),
+            'purpose': 'Preserve original18941 intermediates and products for pending DATA8 and reuse',
+            'releaseOwner': 'root explicit review; no automatic release or cleanup'},
+            sort_keys=True, indent=2) + '\n').encode()
+        fd = os.open(RETENTION_MARKER, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(body); stream.flush(); os.fsync(stream.fileno())
+        require(RETENTION_MARKER.read_bytes() == body, 'retention-marker-write-readback')
+    state = RETENTION_MARKER.lstat()
+    require(stat.S_ISREG(state.st_mode) and state.st_uid == 501 and state.st_size <= 65536,
+            'retention-marker-owner-or-shape')
+    return {'path': str(RETENTION_MARKER), 'bytes': state.st_size, 'sha256': sha(RETENTION_MARKER),
+            'mode': stat.S_IMODE(state.st_mode), 'createdThisInvocation': created,
+            'retainedAfterTerminal': True, 'globalStorageConfigurationChanged': False,
+            'originalPolicySHA256': STORAGE_DELEGATE_SHA}
+
+
+def verify_cache_retention(row):
+    verify_file_row({k: row[k] for k in ('path', 'bytes', 'sha256', 'mode')}, [DERIVED])
+    require(row['path'] == str(RETENTION_MARKER) and row['retainedAfterTerminal'] is True,
+            'retention-marker-scope-changed')
+
+
+def ensure_owned_cache_parent(parent, created):
+    require(parent.resolve() == parent and parent.is_relative_to(DERIVED),
+            'generated-output-parent-escape')
+    here = DERIVED
+    for part in parent.relative_to(DERIVED).parts:
+        here = here / part
+        if not here.exists():
+            require(not here.is_symlink(), 'generated-output-parent-link')
+            here.mkdir(mode=0o700)
+            created.append(str(here))
+        state = here.lstat()
+        require(here.resolve() == here and stat.S_ISDIR(state.st_mode) and state.st_uid == 501,
+                'generated-output-parent-owner-or-kind')
+
+
+def restore_exact_a2ui(result, persist):
+    original = BASE / 'original-framework-r14-a2ui-restore'
+    receipt_path = original / 'receipt.json'
+    material_path = BASE / 'original-framework-a2ui-materialization-r1/receipt.json'
+    require(sha(receipt_path) == A2UI_RESTORE_SHA and sha(material_path) == A2UI_MATERIALIZATION_SHA,
+            'original-a2ui-restoration-provenance-changed')
+    old, material = json.loads(receipt_path.read_text()), json.loads(material_path.read_text())
+    require(old['status'] == 'PASS_EXACT_ORIGINAL_GENERATED_OUTPUTS_RESTORED' and
+            old['dependencyCommit'] == material['dependencyCommit'] == A2UI_DEPENDENCY and
+            old['generatorSHA256'] == material['originalBuiltGeneratorSHA256'] == A2UI_GENERATOR_SHA and
+            old['inputFiles'] == material['inputFiles'] and len(old['inputFiles']) == 11,
+            'original-a2ui-exact-input-join')
+    dependency = SOURCES / 'checkouts/a2ui'
+    require(dependency.resolve() == dependency and
+            command(['git', 'rev-parse', 'HEAD'], cwd=dependency).strip() == A2UI_DEPENDENCY and
+            command(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=dependency) == '',
+            'original-a2ui-checkout-changed')
+    for name, row in old['inputFiles'].items():
+        relative = PurePosixPath(name)
+        require(not relative.is_absolute() and '..' not in relative.parts,
+                'original-a2ui-input-path')
+        path = dependency / name
+        require(path.resolve() == path and path.is_file() and path.stat().st_uid == 501 and
+                path.stat().st_size == row['bytes'] and sha(path) == row['sha256'],
+                'original-a2ui-json-input-changed')
+    for proof in old['sourceProof'].values():
+        path = Path(proof['path'])
+        require(path.resolve() == path and path.is_relative_to(dependency) and
+                path.is_file() and path.stat().st_uid == 501 and sha(path) == proof['sha256'],
+                'original-a2ui-plugin-or-generator-source-changed')
+    generator = PRODUCTS / 'Debug/A2UISchemaGenerator'
+    require(generator.resolve() == generator and generator.is_file() and
+            generator.stat().st_uid == 501 and generator.stat().st_size == 171168 and
+            sha(generator) == A2UI_GENERATOR_SHA, 'original-a2ui-generator-body-changed')
+    require(sha(ROOT / 'PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') == LOCK and
+            sha(ROOT / 'Dependencies/ManagedMiddleware/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib') == NATIVE,
+            'original-lock-or-native-changed-before-restoration')
+    outputs = {item['output']['path']: item['output'] for item in old['commands']}
+    require(set(outputs) == {str(a2ui_destination(row)) for row in A2UI_OUTPUTS},
+            'exact-two-original-generated-destinations')
+    bodies = []
+    for row in A2UI_OUTPUTS:
+        dest = a2ui_destination(row)
+        recorded = outputs[str(dest)]
+        require(recorded['bytes'] == row['bytes'] and recorded['sha256'] == row['sha256'],
+                'original-generated-output-identity')
+        source = original / row['name']
+        require(source.resolve() == source and source.is_file() and source.stat().st_uid == 501 and
+                source.stat().st_size == row['bytes'], 'retained-original-generated-body-missing')
+        body = source.read_bytes()
+        require(len(body) == row['bytes'] and hashlib.sha256(body).hexdigest() == row['sha256'] and
+                dest.resolve() == dest and not dest.exists() and not dest.is_symlink(),
+                'generated-output-body-or-absent-preimage-changed')
+        bodies.append((row, source, dest, body))
+    report = {'contract': 'pro02-original-renderer-two-body-restoration-v1',
+        'state': 'RESTORING_EXACT_RETAINED_BODIES', 'sourceCommit': SOURCE,
+        'originalReceipt': {'path': str(receipt_path), 'sha256': A2UI_RESTORE_SHA},
+        'originalSourceCommit': old['sourceCommit'], 'dependencyCommit': A2UI_DEPENDENCY,
+        'generatorSHA256': A2UI_GENERATOR_SHA, 'verifiedJSONInputCount': 11,
+        'generatorInvocations': 0, 'compilerInvocations': 0, 'sourceOrLockWrites': 0,
+        'restoredBytes': 0, 'createdDirectories': [], 'entries': []}
+    result['exactGeneratedRestore'] = report
+    write(EVIDENCE / 'exact-generated-restoration.json', report); persist()
+    try:
+        for row, source, dest, body in bodies:
+            entry = {'source': str(source), 'destination': str(dest), 'bytes': row['bytes'],
+                     'sha256': row['sha256'], 'preState': 'ABSENT', 'state': 'COPY_ENTERED'}
+            report['entries'].append(entry)
+            write(EVIDENCE / 'exact-generated-restoration.json', report); persist()
+            ensure_owned_cache_parent(dest.parent, report['createdDirectories'])
+            fd = os.open(dest, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(body); stream.flush(); os.fsync(stream.fileno())
+            require(dest.resolve() == dest and dest.stat().st_size == row['bytes'] and
+                    sha(dest) == row['sha256'], 'exact-generated-restoration-readback')
+            entry.update(state='EXACT_BODY_RESTORED', mode=stat.S_IMODE(dest.stat().st_mode))
+            report['restoredBytes'] += len(body)
+            result['generatedRestoreBytes'] = report['restoredBytes']
+            write(EVIDENCE / 'exact-generated-restoration.json', report); persist()
+        require(report['restoredBytes'] == 186711 and len(report['entries']) == 2,
+                'exact-generated-restoration-total')
+        report['state'] = 'PASS_EXACT_TWO_RETAINED_BODIES_RESTORED'
+        write(EVIDENCE / 'exact-generated-restoration.json', report); persist()
+        return report
+    except BaseException as error:
+        report['state'] = 'FAILED_PARTIAL_RESTORATION_RETAINED'
+        report['failureType'] = type(error).__name__
+        write(EVIDENCE / 'exact-generated-restoration.json', report); persist()
+        raise
+
+
 def wait_owned_build(argv, log, result, budget, allowed_foreign):
-    """R15 single build, with original bounded group drain after every exit."""
+    """One original build, with the original bounded owned drain after every exit."""
     child = None
     tracker = None
     errors, samples = [], []
@@ -403,7 +606,10 @@ def wait_owned_build(argv, log, result, budget, allowed_foreign):
             with log.open('r', errors='replace') as stream:
                 broad = [line.strip() for line in stream
                          if line.startswith('SwiftCompile ') and "in target 'PinkhaAnyOriginalEditor'" in line]
-            require(not broad, 'original-framework-recompile-outside-approved-continuation')
+            # Missing original intermediates are the explicit admitted mode.
+            # Record actual rebuilding; never convert it into a passed test.
+            result['originalFrameworkCompileLinesObserved'] = len(broad)
+            result['originalFrameworkRecompileObserved'] = bool(broad)
         result['lastResourceObservation'] = value
         result['ownedGrowthBytes'] = value['ownedDiskBudget'].get('ownedGrowthBytes')
         write(EVIDENCE / 'result.json', result)
@@ -470,7 +676,7 @@ def wait_owned_build(argv, log, result, budget, allowed_foreign):
             signal.signal(sig, handler)
         result['ownedDrainKnown'] = drain['ownedGroupAndObservedDescendantsGone']
         result['ownedProcessDrain'] = drain
-        process_receipt = {'schema': 'pro02-original-renderer-r16-owned-build/1',
+        process_receipt = {'schema': 'pro02-original-renderer-reconstruction-owned-build/1',
             'command': argv, 'pid': child.pid if child is not None else None,
             'processGroup': tracker.pgid if tracker is not None else None,
             'exitCode': child.poll() if child is not None else None,
@@ -482,13 +688,13 @@ def wait_owned_build(argv, log, result, budget, allowed_foreign):
 
 
 class OwnedDiskBudget:
-    """Original c9 allocation guard, scoped to the retained R15 derived cache plus fresh evidence."""
+    """One allocation baseline for the exact original cache paths and fresh evidence."""
     def __init__(self, reservation, evidence):
         self.deadline = datetime.datetime.fromisoformat(reservation['deadlineUTC']).timestamp()
         self.cap = reservation['incrementalDiskBytes']
         self.floor = reservation['systemMarginBytes'] + reservation['remainingPeerGrowthBytes']
         self.evidence = evidence
-        candidates = [DERIVED, evidence]
+        candidates = [DERIVED, SOURCES, PACKAGES, evidence]
         self.paths = []
         for p in candidates:
             if any(p == kept or kept in p.parents for kept in self.paths):
@@ -557,19 +763,34 @@ def require_resource_observation(value):
 def main():
     admission, inventory, admission_sha = read_admission()
     os.umask(0o077)
-    require(ROOT.resolve() == ROOT and BASE.resolve() == BASE and DERIVED.resolve() == DERIVED,
-            'original-canonical-workspace-required')
+    require(all(p.resolve() == p and p.is_dir() and p.stat().st_uid == 501
+                for p in (ROOT, BASE, DERIVED, SOURCES, PACKAGES)),
+            'original-canonical-workspace-and-caches-required')
     lock_fd = os.open(BASE / 'original-framework-compile.lock', os.O_RDWR | os.O_NOFOLLOW)
     require(os.fstat(lock_fd).st_uid == 501 and stat.S_ISREG(os.fstat(lock_fd).st_mode),
             'original-owner-lock-required')
     lease = os.fdopen(lock_fd, 'r+')
     fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    EVIDENCE.mkdir(mode=0o700)
+    workspace_lease = None
+    try:
+        require(WORKSPACE_LOCK.resolve() == WORKSPACE_LOCK, 'canonical-original-workspace-lock')
+        workspace_fd = os.open(WORKSPACE_LOCK, os.O_RDWR | os.O_NOFOLLOW)
+        workspace_lease = os.fdopen(workspace_fd, 'r+')
+        state = os.fstat(workspace_lease.fileno())
+        require(stat.S_ISREG(state.st_mode) and state.st_uid == 501,
+                'original-shared-workspace-lock-owner')
+        fcntl.flock(workspace_lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        EVIDENCE.mkdir(mode=0o700)
+    except BaseException:
+        if workspace_lease is not None:
+            workspace_lease.close()
+        lease.close()
+        raise
     budget = OwnedDiskBudget(admission['reservation'], EVIDENCE)
     process_result = None
     compile_start = None
     log = EVIDENCE / 'compile.log'
-    result = {'schema': 'pro02-original-renderer-apple-build/3', 'status': 'RUNNING', 'phase': 'preflight', 'sourceCommit': SOURCE, 'previousSourceCommit': SOURCE, 'historicalR15Predecessor': OLD, 'nativeSourceCommit': 'd5279d963e2ae43d554956981fd7e484e19bdfe4', 'nativeLibrarySHA256': NATIVE, 'runnerPID': os.getpid(), 'runnerSHA256': sha(Path(__file__)), 'startedUTC': utc(), 'testCount': 0, 'simulatorInvocations': 0, 'nativeBuildInvocations': 0, 'originalRendererUIAccepted': False, 'nativeRuntimeAccepted': False, 'preflight': health(), 'admissionSHA256': admission_sha, 'sourceWrites': 0, 'resolverInvocations': 0, 'continuationOfR15': True}
+    result = {'schema': 'pro02-original-renderer-apple-build/3', 'status': 'RUNNING', 'phase': 'preflight', 'sourceCommit': SOURCE, 'previousSourceCommit': SOURCE, 'historicalR15Predecessor': OLD, 'nativeSourceCommit': 'd5279d963e2ae43d554956981fd7e484e19bdfe4', 'nativeLibrarySHA256': NATIVE, 'runnerPID': os.getpid(), 'runnerSHA256': sha(Path(__file__)), 'startedUTC': utc(), 'testCount': 0, 'simulatorInvocations': 0, 'nativeBuildInvocations': 0, 'originalRendererUIAccepted': False, 'nativeRuntimeAccepted': False, 'preflight': health(), 'admissionSHA256': admission_sha, 'sourceWrites': 0, 'resolverInvocations': 0, 'continuationOfR15': False, 'reconstructionAfterMissingIntermediates': True, 'originalR16SourcePlan': '63839b395350f8ef0f498ecc65b3c3115f227495', 'maintenanceInvocations': 0, 'syntheticStorageLeasesCreated': 0, 'generatedRestoreBytes': 0}
     def persist():
         write(EVIDENCE / 'result.json', result)
     persist()
@@ -577,11 +798,16 @@ def main():
         assert command(['git', 'rev-parse', 'HEAD']).strip() == SOURCE
         assert command(['git', 'status', '--porcelain', '--untracked-files=no']) == ''
         result['currentInputVerificationBefore'] = verify_current_inventory(inventory, include_cache=True)
-        initial_budget = budget.observe('continuation-baseline')
-        require(initial_budget['state'] == 'WITHIN_ADMITTED_BOUNDS' and
-                initial_budget['allocatedBytesByPath'][str(DERIVED)] == inventory['derivedAllocatedBytes'],
-                'retained-cache-baseline-drift')
+        initial_budget = budget.observe('reconstruction-baseline-before-any-restore')
+        expected_allocated = inventory['ownedAllocatedBytesByPath']
+        require(set(expected_allocated) == {str(DERIVED), str(SOURCES), str(PACKAGES)} and
+                all(type(n) is int and n >= 0 for n in expected_allocated.values()) and
+                initial_budget['state'] == 'WITHIN_ADMITTED_BOUNDS' and
+                all(initial_budget['allocatedBytesByPath'][p] == n for p, n in expected_allocated.items()),
+                'original-cache-baseline-drift')
         result['resourceBaseline'] = initial_budget
+        result['actualOwnerLocks'] = [str(BASE / 'original-framework-compile.lock'), str(WORKSPACE_LOCK)]
+        persist()
         allowed_foreign = {process_identity(x) for x in inventory['reviewedForeignBuildProcesses']}
         r15 = BASE / 'original-framework-r15/result.json'
         require(sha(r15) == R15_RESULT_SHA, 'retained-r15-result-changed')
@@ -658,6 +884,16 @@ def main():
         assert restored['dependencyCommit'] == a2ui['dependencyCommit'] and restored['inputFiles'] == a2ui['inputFiles']
         result['retainedPreflightFailure'] = {'path': str(failed_r14), 'sha256': sha(failed_r14), 'compilerInvocations': 0}
         result['exactA2UIRestorationReceipt'] = {'path': str(restored_path), 'sha256': sha(restored_path)}
+        # Restoration is an admitted cache write, never a source/package update.
+        # Establish the retention marker before restoring the exact original bodies.
+        result['cacheRetention'] = retain_original_cache(inventory['reconstructionPreimage']['retentionMarker'], admission_sha)
+        persist()
+        result['phase'] = 'exact-two-body-restore'
+        result['exactGeneratedRestore'] = restore_exact_a2ui(result, persist)
+        result['generatedRestoreBytes'] = result['exactGeneratedRestore']['restoredBytes']
+        require_resource_observation(observed_resources(health, budget, 'after-exact-two-body-restore'))
+        result['phase'] = 'preflight-after-exact-restoration'
+        persist()
         for item in a2ui['commands']:
             assert item['exitCode'] == 0 and sha(Path(item['output']['path'])) == item['output']['sha256']
         result['originalA2UIMaterializationReceiptSHA256'] = sha(a2ui_path)
@@ -688,7 +924,7 @@ def main():
         result['incrementalBudgetBytes'] = MAX_INCREMENT_BYTES
         result['ownedBytesBefore'] = sum(initial_budget['baselineAllocatedBytesByPath'].values())
         result['frameworkBefore'] = {'path': str(PRODUCTS / 'Debug-iphonesimulator/PinkhaAnyOriginalEditor.framework/PinkhaAnyOriginalEditor'), 'sha256': sha(PRODUCTS / 'Debug-iphonesimulator/PinkhaAnyOriginalEditor.framework/PinkhaAnyOriginalEditor')}
-        result['phase'] = 'verify-already-materialized-continuation'
+        result['phase'] = 'verify-already-materialized-original-source'
         result['retainedMaterialization'] = verify_retained_derived(transfer)
         assert sha(lock) == LOCK and sha(original_project) == original_project_sha and sha(native) == NATIVE
         probe_info_path = ROOT / 'PinkhaAnyOriginalEditor.xcodeproj/ProbeHost-Info.plist'
@@ -726,7 +962,7 @@ def main():
         text = project.read_text()
         for path in transfer['selectedTestSources']:
             assert path in text
-        write(EVIDENCE / 'continuation-input-verification.json', {'schema': 'pro02-r16-continuation-input/1',
+        write(EVIDENCE / 'reconstruction-input-verification.json', {'schema': 'pro02-original-renderer-reconstruction-input/1',
             'sourceCommit': SOURCE, 'transferSHA256': MANIFEST, 'resolvedLockSHA256': LOCK,
             'originalProjectSHA256': original_project_sha, 'targetSettings': target_settings,
             'retainedMaterializationSHA256': R15_MATERIALIZATION_SHA, 'sourceOrProjectWrites': 0})
@@ -734,9 +970,20 @@ def main():
         result['materializationSHA256'] = R15_MATERIALIZATION_SHA
         result['sourceDelta'] = transfer['sourceDelta']
         result['resolvedLockSHA256'] = LOCK
-        result['phase'] = 'incremental-build-for-testing'
-        wrapper = ['/Users/m1/.local/bin/mac-storage', 'build', '--workspace', str(ROOT), '--project', 'PinkhaAnyOriginalEditor', '--profile', 'iOS27-current-original', '--need-gib', '2', '--']
-        argv = wrapper + ['-project', 'PinkhaAnyOriginalEditor.xcodeproj', '-scheme', 'PinkhaAnyOriginalEditor', '-configuration', 'Debug', '-destination', 'generic/platform=iOS Simulator', '-jobs', '1', 'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES', 'IPHONEOS_DEPLOYMENT_TARGET=27.0', '-disableAutomaticPackageResolution', '-resultBundlePath', str(EVIDENCE / 'OriginalRendererBuild-r16.xcresult'), 'build-for-testing']
+        result['phase'] = 'reconstruct-original-build-for-testing'
+        argv = ['/usr/bin/xcodebuild', '-project', 'PinkhaAnyOriginalEditor.xcodeproj',
+                '-scheme', 'PinkhaAnyOriginalEditor', '-configuration', 'Debug',
+                '-destination', 'generic/platform=iOS Simulator', '-jobs', '1',
+                'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES', 'IPHONEOS_DEPLOYMENT_TARGET=27.0',
+                '-disableAutomaticPackageResolution', '-resultBundlePath',
+                str(EVIDENCE / 'OriginalRendererBuild-r17-reconstruction.xcresult'), 'build-for-testing',
+                '-derivedDataPath', str(DERIVED), '-clonedSourcePackagesDirPath', str(SOURCES),
+                '-packageCachePath', str(PACKAGES)]
+        result['buildRoute'] = {'kind': 'original-direct-xcodebuild-with-both-existing-locks',
+            'originalStorageDelegateSHA256': STORAGE_DELEGATE_SHA,
+            'originalRouteReceipt': 'retained-r15-managed_build',
+            'derived': str(DERIVED), 'sources': str(SOURCES), 'packages': str(PACKAGES),
+            'storageMaintenanceInvoked': False, 'managedLeaseCreated': False}
         assert not any(argument.startswith(('CODE_SIGNING_ALLOWED=', 'CODE_SIGNING_REQUIRED=', 'CODE_SIGN_IDENTITY=')) for argument in argv)
         result['command'] = argv
         result['compileStartedUTC'] = utc()
@@ -755,6 +1002,11 @@ def main():
         result['compileLogSHA256'] = sha(log)
         assert code == 0, f'build-for-testing exited {code}'
         assert sha(lock) == LOCK and sha(native) == NATIVE
+        for row in A2UI_OUTPUTS:
+            require(a2ui_destination(row).stat().st_size == row['bytes'] and
+                    sha(a2ui_destination(row)) == row['sha256'],
+                    'original-generated-output-drift-after-build')
+        verify_cache_retention(result['cacheRetention'])
         assert command(['git', 'rev-parse', 'HEAD']).strip() == SOURCE
         assert command(['git', 'status', '--porcelain', '--untracked-files=no']) == ''
         for item in transfer['sourceDelta']:
@@ -825,6 +1077,8 @@ def main():
             result['nativeLibrarySHA256After'] = sha(ROOT / 'Dependencies/ManagedMiddleware/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib')
             result['resolvedLockSHA256After'] = sha(ROOT / 'PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved')
             result['currentInputVerificationAfter'] = verify_current_inventory(inventory)
+            if 'cacheRetention' in result:
+                verify_cache_retention(result['cacheRetention'])
             require(result['sourceHEADAfter'] == SOURCE and result['trackedStatusAfter'] == '' and
                     result['nativeLibrarySHA256After'] == NATIVE and result['resolvedLockSHA256After'] == LOCK,
                     'postflight-original-input-drift')
@@ -837,12 +1091,16 @@ def main():
         result['remainingPhaseGrowthBytes'] = 0 if drained else None
         result['remainingGrowthState'] = 'TERMINAL_OWNED_PHASE_DRAINED' if drained else 'UNKNOWN_OWNED_PROCESS_RECONCILIATION_REQUIRED'
         result['newAllocationRequiresRootReview'] = True
-        result['allocation'] = 'R16 one admitted build-only continuation; DATA8 requires separate root result review and Simulator admission'
+        result['allocation'] = 'One admitted 6GiB-ceiling original reconstruction; completion not forecast. DATA8 requires separate root result review and Simulator admission'
         if result['status'] != 'PASS_BUILD_FOR_TESTING_ONLY':
             result['sourceCompileAccepted'] = False
-        persist()
-        lease.close()
-        print(json.dumps({k: result.get(k) for k in ['status', 'phase', 'sourceCommit', 'compileExitCode', 'compileSeconds', 'error']}), flush=True)
+        try:
+            persist()
+            print(json.dumps({k: result.get(k) for k in ['status', 'phase', 'sourceCommit', 'compileExitCode', 'compileSeconds', 'error']}), flush=True)
+        finally:
+            # The narrow retention marker remains for DATA8/reuse and root review.
+            workspace_lease.close()
+            lease.close()
 
 if __name__ == '__main__':
     main()
