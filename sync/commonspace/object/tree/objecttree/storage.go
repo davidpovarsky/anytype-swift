@@ -249,7 +249,7 @@ func (s *storage) GetAfterOrder(ctx context.Context, orderId string, storageIter
 	return nil
 }
 
-func (s *storage) GetAfterAddSeq(ctx context.Context, addSeq uint64, storageIter StorageIterator) error {
+func (s *storage) GetAfterAddSeq(ctx context.Context, addSeq uint64, storageIter StorageIterator) (err error) {
 	filter := query.And{
 		query.Key{Path: []string{AddSeqKey}, Filter: query.NewComp(query.CompOpGt, addSeq)},
 		query.Key{Path: []string{TreeKey}, Filter: query.NewComp(query.CompOpEq, s.id)},
@@ -259,7 +259,13 @@ func (s *storage) GetAfterAddSeq(ctx context.Context, addSeq uint64, storageIter
 	if err != nil {
 		return fmt.Errorf("find iter: %w", err)
 	}
-	defer iter.Close()
+	defer func() {
+		// Preserve an existing document/callback/step error exactly. A close
+		// failure matters only when the original scan otherwise succeeded.
+		if closeErr := iter.Close(); err == nil {
+			err = closeErr
+		}
+	}()
 	for iter.Next() {
 		doc, err := iter.Doc()
 		if err != nil {
@@ -270,7 +276,8 @@ func (s *storage) GetAfterAddSeq(ctx context.Context, addSeq uint64, storageIter
 			return err
 		}
 	}
-	return nil
+	// Next also returns false on a failed native database step.
+	return iter.Err()
 }
 
 func (s *storage) AddAll(ctx context.Context, changes []StorageChange, heads []string, commonSnapshot string) (err error) {

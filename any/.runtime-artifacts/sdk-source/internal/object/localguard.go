@@ -21,6 +21,12 @@ func (o *Object) GuardReadyLocked(ctx context.Context) error {
 	if o.deleted {
 		return ErrDeleted
 	}
+	// A hook cannot turn an intermediate cohort into a current read or
+	// recursively enter replay. Verified internal capture uses the explicit
+	// tree path and does not enter this public readiness gate.
+	if o.replaying || (o.replayNotifying && o.applyGap) {
+		return ErrReplayInProgress
+	}
 	// SyncTree.Delete completes its underlying native deletion before Store's
 	// later MarkDeleted updates this wrapper. GetChange checks the tree's own
 	// deletion flag, closing that otherwise observable authority window.
