@@ -1,0 +1,65 @@
+{
+  "schema": "pro02-live-acl-compile-input-v1",
+  "sourceCommit": "63a438a60e0d7eabd0e003532d1fa98b4a5b3ebd",
+  "nativeProductionBase": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+  "nativeModuleFileCount": 5259,
+  "sourceBeforeSHA256": "1f8b6c3c29cd550cc07e1d7d6a7738ea657a40e241d7f8b7bdec8026d6a3ba1a",
+  "runnerSHA256": "8c8ab7eea2841cfdeff476b7ecdbac217e0314e4295e85013f3e6ccf9ba1d200",
+  "toolchain": {
+    "path": "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050"
+  },
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "-c",
+    "-mod=readonly",
+    "-race",
+    "-p",
+    "2",
+    "-tags=mobile,pinkha_managed_live_acl_acceptance",
+    "-o",
+    "/mnt/development/projects/evidence/pro02-managed-live-network-acceptance-20261202/compile-r2/server-live.test",
+    "./internal/server"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-live-network-acceptance-20261202/any",
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOPATH": "/home/ubuntu/go",
+    "GOMODCACHE": "/home/ubuntu/go/pkg/mod",
+    "GOCACHE": "/home/ubuntu/.cache/go-build",
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "2GiB",
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "1",
+    "GOFLAGS": "-mod=readonly",
+    "GOWORK": "/mnt/development/projects/evidence/pro02-managed-live-network-acceptance-20261202/compile-r2/live-acceptance.go.work",
+    "GOPROXY": "off",
+    "GOSUMDB": "sum.golang.org"
+  },
+  "workspaceSHA256": "5f0b88cc06473529ebc1720d06d992871019e51bf03cff4ffb0cea0f71cb83a9",
+  "workspaceSumSHA256": "85f7dd94c4a27705af3ef7540cc374d0d4abbbb355ef9f6013b45ad09a663bc2",
+  "serviceGraphSHA256": "d800d277b2b8225c8954d1f1788d381b0fb81e3104704bd6b71ec6097459ae57",
+  "canonicalGraphSHA256": "1f449517de0d20fa354c173d0db011d370f87da3c16444401c944d6554bfeedd",
+  "moduleCount": 775,
+  "mainModuleCount": 7,
+  "originalMetadataCompletionSHA256": "dab99b033c85759648e70dd2c2ad7f3577698e09a4e87062280200f9389988cd",
+  "sourceIntakeSHA256": "aaf3544c00fdf6633eba26573e4e1df270f700ef58bf0dbb0a16f49ce80f4164",
+  "fixtureSelectorForLaterExecutionOnly": "TestUnifiedManagedAccountACLRevocationAcrossPeers",
+  "testsExecuted": 0,
+  "sdkStarts": 0,
+  "serviceStarts": 0,
+  "preparedAt": "2026-12-02T05:14:05.856576+00:00",
+  "resources": {
+    "at": "2026-12-02T05:14:05.857068+00:00",
+    "uid": 1000,
+    "freeDiskBytes": 27978596352,
+    "memoryAvailable": "9872032 kB",
+    "load": [
+      0.6220703125,
+      0.5263671875,
+      0.8212890625
+    ]
+  }
+}

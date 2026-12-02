@@ -1,0 +1,775 @@
+{
+  "status": "ORIGINAL_SERVICES_BUILD_PASS_NOT_RUNTIME_ACCEPTED",
+  "products": [
+    {
+      "role": "node",
+      "nativeSourceCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-node",
+      "binaryBytes": 50526460,
+      "binarySHA256": "3c15d9c2f1702153b5b60ae44349c747a6fab81e002ebfed7c5bb99c14eed12c",
+      "build": {
+        "name": "build-node-online",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-buildvcs=true",
+          "-o",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-node",
+          "./cmd"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/node",
+        "startedUTC": "2026-12-02T04:50:05.114860+00:00",
+        "finishedUTC": "2026-12-02T04:53:17.047267+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-node-online.log",
+        "logSHA256": "a93c57db8659ed34b04f7ca3294a886794d1ef08f54d9355e7b482667415b631",
+        "logBytes": 234,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:50:05.115055+00:00",
+          "diskFreeBytes": 30343401472,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14573480 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:17.049224+00:00",
+          "diskFreeBytes": 28785582080,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14025016 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "versionM": {
+        "name": "version-m-node",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "version",
+          "-m",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-node"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:18.039539+00:00",
+        "finishedUTC": "2026-12-02T04:53:18.086014+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-node.log",
+        "logSHA256": "7e4f200f65509244756c1a54e25f56a0e3d30bd212af85e8501fc3761b41bce7",
+        "logBytes": 8113,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:18.039928+00:00",
+          "diskFreeBytes": 28785582080,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14019528 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:18.086626+00:00",
+          "diskFreeBytes": 28785573888,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14019840 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ldd": {
+        "name": "ldd-built-node",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-node"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:18.092394+00:00",
+        "finishedUTC": "2026-12-02T04:53:18.134994+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-node.log",
+        "logSHA256": "02fb685e625c2fd12c01e6b97cf07a7c4f37366c7dff05ec1a94e8c302bb80aa",
+        "logBytes": 155,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:18.092632+00:00",
+          "diskFreeBytes": 28785569792,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14019840 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:18.135755+00:00",
+          "diskFreeBytes": 28785565696,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14027996 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ELF": "ELF64 little-endian EM_X86_64",
+      "workspaceSHA256": "c7384735e21528de36bc22583192aadf9b9cddeafa2152d1cf838f3323b7d1d5"
+    },
+    {
+      "role": "coordinator",
+      "nativeSourceCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-coordinator",
+      "binaryBytes": 42246290,
+      "binarySHA256": "961592b8392879760253fdb6c3ad1e17ea2a58ac139de4b63fba6ee762504d8c",
+      "build": {
+        "name": "build-coordinator-online",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-buildvcs=true",
+          "-o",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-coordinator",
+          "./cmd/coordinator"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/coordinator",
+        "startedUTC": "2026-12-02T04:53:18.362632+00:00",
+        "finishedUTC": "2026-12-02T04:53:49.000493+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-coordinator-online.log",
+        "logSHA256": "f391a032fcd4e6247bcdb16bb3546045035ae1488fa32273512419dec07f09c0",
+        "logBytes": 410,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:18.362895+00:00",
+          "diskFreeBytes": 28785553408,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14028256 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:49.000935+00:00",
+          "diskFreeBytes": 29068328960,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397908 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "versionM": {
+        "name": "version-m-coordinator",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "version",
+          "-m",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-coordinator"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:49.799134+00:00",
+        "finishedUTC": "2026-12-02T04:53:49.822120+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-coordinator.log",
+        "logSHA256": "c081ce66f85b59241bfb4c6311381ec6c8f2b526f502a5065fe8d3102d765c50",
+        "logBytes": 8380,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:49.799399+00:00",
+          "diskFreeBytes": 29068316672,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14430464 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:49.822782+00:00",
+          "diskFreeBytes": 29068304384,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14430876 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ldd": {
+        "name": "ldd-built-coordinator",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-coordinator"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:49.827211+00:00",
+        "finishedUTC": "2026-12-02T04:53:49.848814+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-coordinator.log",
+        "logSHA256": "28f77a67bbbd5aa82c9f7484689d8a5d6d662eadb93c5bef3f5d094645c14161",
+        "logBytes": 155,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:49.827465+00:00",
+          "diskFreeBytes": 29068300288,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14430980 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:49.849344+00:00",
+          "diskFreeBytes": 29068296192,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14430824 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ELF": "ELF64 little-endian EM_X86_64",
+      "workspaceSHA256": "c7384735e21528de36bc22583192aadf9b9cddeafa2152d1cf838f3323b7d1d5"
+    },
+    {
+      "role": "confapply",
+      "nativeSourceCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-confapply",
+      "binaryBytes": 33758817,
+      "binarySHA256": "a3cbb8a721665ebff605e91a1810c567bdfe1e231d0b404ed67c725853ca3805",
+      "build": {
+        "name": "build-confapply-online",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-buildvcs=true",
+          "-o",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-confapply",
+          "./cmd/confapply"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/coordinator",
+        "startedUTC": "2026-12-02T04:53:50.034638+00:00",
+        "finishedUTC": "2026-12-02T04:53:53.672632+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-confapply-online.log",
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logBytes": 0,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:50.034875+00:00",
+          "diskFreeBytes": 29068288000,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14433932 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:53.672971+00:00",
+          "diskFreeBytes": 29033721856,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14372144 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "versionM": {
+        "name": "version-m-confapply",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "version",
+          "-m",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-confapply"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:54.400089+00:00",
+        "finishedUTC": "2026-12-02T04:53:54.412809+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-confapply.log",
+        "logSHA256": "ff345dda8b52eedf2bb06e73d1d88cd0bc261434c9f19922ab22c8e6bb3668eb",
+        "logBytes": 7788,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:54.400360+00:00",
+          "diskFreeBytes": 29033717760,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397080 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:54.413163+00:00",
+          "diskFreeBytes": 29033709568,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397104 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ldd": {
+        "name": "ldd-built-confapply",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-confapply"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:54.417017+00:00",
+        "finishedUTC": "2026-12-02T04:53:54.437341+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-confapply.log",
+        "logSHA256": "8fda9af9c2f2891db9deb329f71d2cadb87d05658cdb82d9ce6a75d06a4fa9a2",
+        "logBytes": 155,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:54.417221+00:00",
+          "diskFreeBytes": 29033705472,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397124 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:54.437700+00:00",
+          "diskFreeBytes": 29033701376,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397316 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ELF": "ELF64 little-endian EM_X86_64",
+      "workspaceSHA256": "c7384735e21528de36bc22583192aadf9b9cddeafa2152d1cf838f3323b7d1d5"
+    },
+    {
+      "role": "consensus",
+      "nativeSourceCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+      "binary": "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-consensus",
+      "binaryBytes": 27974615,
+      "binarySHA256": "be53c64bd6bccde51c95151105cad8e952519da2000aec852fa634244cf7ff17",
+      "build": {
+        "name": "build-consensus-online",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-buildvcs=true",
+          "-o",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-consensus",
+          "./cmd"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202/sources/consensus",
+        "startedUTC": "2026-12-02T04:53:54.570038+00:00",
+        "finishedUTC": "2026-12-02T04:53:59.114415+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/build-consensus-online.log",
+        "logSHA256": "30fe2532e5a0a745dd2436b17dfef3526b19c146bea108a7e9e2713c9a95d88f",
+        "logBytes": 41,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:54.570311+00:00",
+          "diskFreeBytes": 29033689088,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14397920 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:53:59.115344+00:00",
+          "diskFreeBytes": 28997988352,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14361640 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "versionM": {
+        "name": "version-m-consensus",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "version",
+          "-m",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-consensus"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:53:59.990755+00:00",
+        "finishedUTC": "2026-12-02T04:54:00.012506+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/version-m-consensus.log",
+        "logSHA256": "b227836072985113650f7ab9e2f2c942183688c3393d3193cbb762234a3708b1",
+        "logBytes": 6685,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:53:59.990935+00:00",
+          "diskFreeBytes": 28997984256,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14395132 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:54:00.013036+00:00",
+          "diskFreeBytes": 28997976064,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14395356 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ldd": {
+        "name": "ldd-built-consensus",
+        "command": [
+          "/usr/bin/ldd",
+          "/mnt/development/projects/pro02-managed-network-services-20261202/bin/any-sync-consensus"
+        ],
+        "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+        "startedUTC": "2026-12-02T04:54:00.016946+00:00",
+        "finishedUTC": "2026-12-02T04:54:00.040495+00:00",
+        "exitCode": 0,
+        "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/ldd-built-consensus.log",
+        "logSHA256": "87618fd43dfdeebe8b145b53722214404854a967fe93790453235a32ca25eedd",
+        "logBytes": 155,
+        "resourcesBefore": {
+          "utc": "2026-12-02T04:54:00.017363+00:00",
+          "diskFreeBytes": 28997971968,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14395356 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        },
+        "resourcesAfter": {
+          "utc": "2026-12-02T04:54:00.041913+00:00",
+          "diskFreeBytes": 28997967872,
+          "memory": {
+            "MemTotal": "16369232 kB",
+            "MemAvailable": "14395132 kB",
+            "SwapTotal": "0 kB",
+            "SwapFree": "0 kB"
+          }
+        }
+      },
+      "ELF": "ELF64 little-endian EM_X86_64",
+      "workspaceSHA256": "c7384735e21528de36bc22583192aadf9b9cddeafa2152d1cf838f3323b7d1d5"
+    }
+  ],
+  "sourceBefore": {
+    "repositories": {
+      "native": {
+        "head": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+        "tree": "aa0aabccc24d121c776c9d595eb8ea88e4044826",
+        "trackedStatus": "",
+        "pinnedInputs": {
+          "files": 5258,
+          "bytes": 93680617,
+          "gitBodyAndModeVerified": true,
+          "membershipSHA256": "951bdee09f5651dbcfa660343449fc938df79e2a940f4e17112d0a885d3c16d8"
+        }
+      },
+      "node": {
+        "head": "c5611f06d1df51473a1bf578c286485a09c0065b",
+        "tree": "1e3c7de43c3882f59a89e4770f988ff1cd4f76f8",
+        "trackedStatus": "",
+        "pinnedInputs": {
+          "files": 137,
+          "bytes": 839179,
+          "gitBodyAndModeVerified": true,
+          "membershipSHA256": "3a367fe9806c8d4176318e0e8ec3444d5220369980fb5c17908e839e920d71a8"
+        }
+      },
+      "coordinator": {
+        "head": "7948962800b7662dcf4ba0e224bf38fcc5e83877",
+        "tree": "ee842fc997df83cbf745c5b66c0d08f804b6c454",
+        "trackedStatus": "",
+        "pinnedInputs": {
+          "files": 71,
+          "bytes": 338275,
+          "gitBodyAndModeVerified": true,
+          "membershipSHA256": "7ae2fda503632dd90940afeb633e47a5682a3bba1ad89a777615f811dff0e6a7"
+        }
+      },
+      "consensus": {
+        "head": "9f3486a3e2ba0a50855db4b50c5ef71a3f362ba5",
+        "tree": "60966450c7aad0b854d7f13b20d899c1c37a4fce",
+        "trackedStatus": "",
+        "pinnedInputs": {
+          "files": 36,
+          "bytes": 110748,
+          "gitBodyAndModeVerified": true,
+          "membershipSHA256": "bcdc3bd688ffcd20529cc5c5e3c7e18dbf038290e47f5d8b47880e9f4cc58788"
+        }
+      }
+    },
+    "originalLocks": {
+      "native/sync/go.mod": {
+        "sha256": "96983c2f5049da7d3498911edab02509fb2f29a7314951224b9f4095f70ece85",
+        "bytes": 4875
+      },
+      "native/sync/go.sum": {
+        "sha256": "e9a0cde84666cc9b41ef668b6e4960e892864704c44ad72b8370061c7679ab71",
+        "bytes": 31033
+      },
+      "native/heart/go.mod": {
+        "sha256": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661",
+        "bytes": 16328
+      },
+      "native/heart/go.sum": {
+        "sha256": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80",
+        "bytes": 133594
+      },
+      "native/any/go.mod": {
+        "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+        "bytes": 8371
+      },
+      "native/any/go.sum": {
+        "sha256": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948",
+        "bytes": 44111
+      },
+      "native/any/.runtime-artifacts/sdk-source/go.mod": {
+        "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+        "bytes": 6001
+      },
+      "native/any/.runtime-artifacts/sdk-source/go.sum": {
+        "sha256": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052",
+        "bytes": 34431
+      },
+      "node/go.mod": {
+        "sha256": "d1f77717998838d1c6d7bfeb9eaa052953fdbbb1c5968a5a585c17e5d517f16a",
+        "bytes": 4130
+      },
+      "node/go.sum": {
+        "sha256": "2178c8b1e0f315c0b0c177f659d4f4b04e46fb30347f4432e7358dfe60c60364",
+        "bytes": 21849
+      },
+      "coordinator/go.mod": {
+        "sha256": "04eca652de17828a73ebc952b76d0d98feb7490e75053ae174095d1de6a93ff0",
+        "bytes": 4315
+      },
+      "coordinator/go.sum": {
+        "sha256": "587b6a3c2e212fb24d3588647533b381f24475e54fdfa192cea5bb19c8dc57f8",
+        "bytes": 24575
+      },
+      "consensus/go.mod": {
+        "sha256": "fc16091bfea08a691d2bc7f380bf6da6a30bedaca10a08c8440a14141afe4ac2",
+        "bytes": 3423
+      },
+      "consensus/go.sum": {
+        "sha256": "60e0e72e272ad14f5cf4804ae305c1d0a49437afde8e49828f4e0941a97181d5",
+        "bytes": 17495
+      },
+      "native/go.work": {
+        "sha256": "865cb1c5300767b9849ad3d2d669af239b66a50aeda717e4c4bda47e991a2672",
+        "bytes": 80
+      },
+      "native/go.work.sum": {
+        "sha256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+        "bytes": 27345
+      }
+    }
+  },
+  "sourceAfter": {
+    "repositories": {
+      "native": {
+        "head": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+        "tree": "aa0aabccc24d121c776c9d595eb8ea88e4044826",
+        "trackedStatus": "",
+        "pinnedInputs": {
+          "files": 5258,
+          "bytes": 93680617,
+          "gitBodyAndModeVerified": true,
+          "membershipSHA256": "951bdee09f5651dbcfa660343449fc938df79e2a940f4e17112d0a885d3c16d8"
+        }
+      },
+      "node": {
+        "head": "c5611f06d1df51473a1bf578c286485a09c0065b",
+        "tree": "1e3c7de43c3882f59a89e4770f988ff1cd4f76f8",
+        "trackedStatus": "",
+        "pinnedInputs": {
+          "files": 137,
+          "bytes": 839179,
+          "gitBodyAndModeVerified": true,
+          "membershipSHA256": "3a367fe9806c8d4176318e0e8ec3444d5220369980fb5c17908e839e920d71a8"
+        }
+      },
+      "coordinator": {
+        "head": "7948962800b7662dcf4ba0e224bf38fcc5e83877",
+        "tree": "ee842fc997df83cbf745c5b66c0d08f804b6c454",
+        "trackedStatus": "",
+        "pinnedInputs": {
+          "files": 71,
+          "bytes": 338275,
+          "gitBodyAndModeVerified": true,
+          "membershipSHA256": "7ae2fda503632dd90940afeb633e47a5682a3bba1ad89a777615f811dff0e6a7"
+        }
+      },
+      "consensus": {
+        "head": "9f3486a3e2ba0a50855db4b50c5ef71a3f362ba5",
+        "tree": "60966450c7aad0b854d7f13b20d899c1c37a4fce",
+        "trackedStatus": "",
+        "pinnedInputs": {
+          "files": 36,
+          "bytes": 110748,
+          "gitBodyAndModeVerified": true,
+          "membershipSHA256": "bcdc3bd688ffcd20529cc5c5e3c7e18dbf038290e47f5d8b47880e9f4cc58788"
+        }
+      }
+    },
+    "originalLocks": {
+      "native/sync/go.mod": {
+        "sha256": "96983c2f5049da7d3498911edab02509fb2f29a7314951224b9f4095f70ece85",
+        "bytes": 4875
+      },
+      "native/sync/go.sum": {
+        "sha256": "e9a0cde84666cc9b41ef668b6e4960e892864704c44ad72b8370061c7679ab71",
+        "bytes": 31033
+      },
+      "native/heart/go.mod": {
+        "sha256": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661",
+        "bytes": 16328
+      },
+      "native/heart/go.sum": {
+        "sha256": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80",
+        "bytes": 133594
+      },
+      "native/any/go.mod": {
+        "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+        "bytes": 8371
+      },
+      "native/any/go.sum": {
+        "sha256": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948",
+        "bytes": 44111
+      },
+      "native/any/.runtime-artifacts/sdk-source/go.mod": {
+        "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+        "bytes": 6001
+      },
+      "native/any/.runtime-artifacts/sdk-source/go.sum": {
+        "sha256": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052",
+        "bytes": 34431
+      },
+      "node/go.mod": {
+        "sha256": "d1f77717998838d1c6d7bfeb9eaa052953fdbbb1c5968a5a585c17e5d517f16a",
+        "bytes": 4130
+      },
+      "node/go.sum": {
+        "sha256": "2178c8b1e0f315c0b0c177f659d4f4b04e46fb30347f4432e7358dfe60c60364",
+        "bytes": 21849
+      },
+      "coordinator/go.mod": {
+        "sha256": "04eca652de17828a73ebc952b76d0d98feb7490e75053ae174095d1de6a93ff0",
+        "bytes": 4315
+      },
+      "coordinator/go.sum": {
+        "sha256": "587b6a3c2e212fb24d3588647533b381f24475e54fdfa192cea5bb19c8dc57f8",
+        "bytes": 24575
+      },
+      "consensus/go.mod": {
+        "sha256": "fc16091bfea08a691d2bc7f380bf6da6a30bedaca10a08c8440a14141afe4ac2",
+        "bytes": 3423
+      },
+      "consensus/go.sum": {
+        "sha256": "60e0e72e272ad14f5cf4804ae305c1d0a49437afde8e49828f4e0941a97181d5",
+        "bytes": 17495
+      },
+      "native/go.work": {
+        "sha256": "865cb1c5300767b9849ad3d2d669af239b66a50aeda717e4c4bda47e991a2672",
+        "bytes": 80
+      },
+      "native/go.work.sum": {
+        "sha256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+        "bytes": 27345
+      }
+    }
+  },
+  "moduleGraph": {
+    "name": "module-graph-online-for-build",
+    "command": [
+      "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+      "list",
+      "-m",
+      "-json",
+      "all"
+    ],
+    "cwd": "/mnt/development/projects/pro02-managed-network-services-20261202",
+    "startedUTC": "2026-12-02T04:50:03.916616+00:00",
+    "finishedUTC": "2026-12-02T04:50:04.443409+00:00",
+    "exitCode": 0,
+    "log": "/mnt/development/projects/pro02-managed-network-services-20261202/evidence/module-graph-online-for-build.log",
+    "logSHA256": "d800d277b2b8225c8954d1f1788d381b0fb81e3104704bd6b71ec6097459ae57",
+    "logBytes": 259396,
+    "resourcesBefore": {
+      "utc": "2026-12-02T04:50:03.916827+00:00",
+      "diskFreeBytes": 30343917568,
+      "memory": {
+        "MemTotal": "16369232 kB",
+        "MemAvailable": "14553140 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      }
+    },
+    "resourcesAfter": {
+      "utc": "2026-12-02T04:50:04.444975+00:00",
+      "diskFreeBytes": 30343409664,
+      "memory": {
+        "MemTotal": "16369232 kB",
+        "MemAvailable": "14562760 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      }
+    }
+  },
+  "workspaceSHA256": "c7384735e21528de36bc22583192aadf9b9cddeafa2152d1cf838f3323b7d1d5",
+  "workspaceSumSHA256": "85f7dd94c4a27705af3ef7540cc374d0d4abbbb355ef9f6013b45ad09a663bc2",
+  "daemonInvocations": 0,
+  "keyGenerationInvocations": 0,
+  "bootstrapInvocations": 0,
+  "startedUTC": "2026-12-02T04:50:03.197669+00:00",
+  "finishedUTC": "2026-12-02T04:54:00.958779+00:00",
+  "pid": 1870872,
+  "controllerSHA256": "b02acb5abab96e0f468e7569a8d58f8770cd0ff7094fd2b0b497fb846efcdcd5",
+  "resourcesBefore": {
+    "utc": "2026-12-02T04:50:03.197904+00:00",
+    "diskFreeBytes": 30350143488,
+    "memory": {
+      "MemTotal": "16369232 kB",
+      "MemAvailable": "14565756 kB",
+      "SwapTotal": "0 kB",
+      "SwapFree": "0 kB"
+    }
+  },
+  "resourcesAfter": {
+    "utc": "2026-12-02T04:54:00.959088+00:00",
+    "diskFreeBytes": 28997955584,
+    "memory": {
+      "MemTotal": "16369232 kB",
+      "MemAvailable": "14397644 kB",
+      "SwapTotal": "0 kB",
+      "SwapFree": "0 kB"
+    }
+  }
+}
