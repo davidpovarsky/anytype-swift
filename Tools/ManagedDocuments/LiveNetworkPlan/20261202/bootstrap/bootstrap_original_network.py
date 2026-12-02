@@ -26,7 +26,7 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-ROOT = pathlib.Path("/mnt/development/runtime/pro02-managed-network-live-20261202")
+ROOT = pathlib.Path("/mnt/development/projects/pro02-managed-network-live-runtime-20261202")
 BUILD = pathlib.Path("/mnt/development/projects/pro02-managed-network-services-20261202")
 PLAN_HOME = pathlib.Path("/mnt/development/projects/pro02-managed-network-infra-plan-20261202/Tools/ManagedDocuments/LiveNetworkPlan/20261202")
 PRIVATE = ROOT / "private"

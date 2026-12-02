@@ -49,7 +49,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const runtimeRoot = "/mnt/development/runtime/pro02-managed-network-live-20261202"
+const runtimeRoot = "/mnt/development/projects/pro02-managed-network-live-runtime-20261202"
 const replicaSet = "pro02_managed_rs"
 const policy = "pinkha-managed-read-acl-v1"
 

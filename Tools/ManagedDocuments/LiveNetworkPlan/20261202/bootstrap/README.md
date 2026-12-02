@@ -113,7 +113,7 @@ python3 bootstrap_original_network.py services \
 
 ### Stage 1: private original configs and authenticated Mongo
 
-The root is fixed to /mnt/development/runtime/pro02-managed-network-live-20261202. It must not already exist. Its existing parent must be writable by ubuntu; the controller does not escalate, chown an existing path or weaken permissions.
+The root is fixed to /mnt/development/projects/pro02-managed-network-live-runtime-20261202. It must not already exist. Its existing parent must be writable by ubuntu; the controller does not escalate, chown an existing path or weaken permissions.
 
 Create only owned 0700 directories, exact original executable copies and private 0600 files. Mongo's fresh supported-length keyfile is 0400. Fresh synthetic passwords/keyfile use host randomness and never enter argv, environment, Git or public diagnostics.
 
