@@ -1,0 +1,46 @@
+{
+  "schema": "pro02-native-migration-r1-r2-evidence/1",
+  "createdUTC": "2026-12-02T02:45:20.783409+00:00",
+  "sourceCommit": "72b39da0f63f22861c406c55a1954a301d75e832",
+  "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeLibrarySHA256": "e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756",
+  "sourceClosureDonor": "e6fdd644cf5a6e4917946e747ef3bf0e7cf6d232",
+  "originalBaselineCommit": "4b2ca0797d093ea88e681384fd8e13be8a5d737a",
+  "R1": {
+    "status": "FAILED_BEFORE_COMPILER",
+    "reason": "Two tracked documentation files omitted by existing sparse checkout",
+    "testCount": 0,
+    "resultSHA256": "c0cd4103dce04ccdf82f7b6bc1cb47cf05490d157119e1c2f44bae3159281b8b"
+  },
+  "R2": {
+    "status": "PASS",
+    "testCount": 1,
+    "selectedMethods": [
+      "-[PinkhaAnyNativeTests.AnyManagedMigrationNativeTests testOriginalEncryptedSourceManagedPreparationAndRollbackEligibility]"
+    ],
+    "methodSeconds": 14.267,
+    "buildAndTestSeconds": 343.0275914579397,
+    "exitCode": 0,
+    "resultSHA256": "7f7ec7d1165aa6cfe38c64c7782ed41fdc24d4b7ed962f948b768666344f473e",
+    "logSHA256": "ba58d9c0763650b284895ada94d270d79071738ad0fe198d7828a601fca1daa8",
+    "xcresultSummarySHA256": "1909e80b17b97b3e54877e5dee35e6a1db9783d74081986eefe1179aafbaf000"
+  },
+  "verifiedScope": [
+    "original encrypted source capture",
+    "managed target and backup capsule preparation",
+    "same-process original owner stop/start",
+    "rollback eligibility on unchanged source/target",
+    "rollback refusal after real native target text edit"
+  ],
+  "reused": "Original migration component8 plus affected Dynamic1; prior native SDK/owner cohorts not repeated",
+  "nativeBuildInvocations": 0,
+  "productionAuthorityCutoverAccepted": false,
+  "OSProcessContinuityAccepted": false,
+  "physicalDeviceOrThreeAppAcceptance": false,
+  "retainedProductReceipt": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/native-migration-r2-products-retained/receipt.json",
+  "retainedProductReceiptSHA256": "cbc0c9f7e25833ca3adfa75f8c00dbd0b328896afd1b8ca8bba6cd5485593248",
+  "retainedRegularFileCount": 10970,
+  "fullXCResultRetained": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/native-migration-r2/OriginalNativeMigration-r2.xcresult",
+  "syntheticCredentialsOrDatabasesExported": false,
+  "dependencyPinsAndMatchedLocksChangedByRun": false
+}
