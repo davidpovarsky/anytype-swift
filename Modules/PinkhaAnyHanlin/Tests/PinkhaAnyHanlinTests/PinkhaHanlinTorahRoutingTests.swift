@@ -243,6 +243,61 @@ final class PinkhaHanlinTorahRoutingTests: XCTestCase {
         XCTAssertEqual(counts.reads, 1)
     }
 
+    @MainActor
+    func testHandoffJoinsNativeReadAfterOrdinaryCancellationAlreadyReturned() async throws {
+        let fixture = try await DomainFixture.make(consented: true)
+        let gate = DomainNativeReadGate()
+        fixture.access.nativeReadGate = gate
+        let invocation = try await fixture.invocation(alias: "anytype_read_context_text", arguments: Data("{}".utf8))
+        let execution = Task { try await fixture.router.execute(invocation) { _ in } }
+        await gate.waitUntilEntered()
+        var handoffReturned = false
+        let handoff = Task {
+            try await fixture.router.invalidateAndDrainForHandoff()
+            handoffReturned = true
+        }
+        // The original read timeout/cancellation contract still returns promptly;
+        // the separate handoff must keep waiting for the actual native callback.
+        _ = await execution.result
+        XCTAssertFalse(handoffReturned)
+        XCTAssertEqual(fixture.router.metadataReceipt(for: invocation.request.id)?.effectState, .confirmedNoEffect)
+        await gate.release()
+        try await handoff.value
+        XCTAssertTrue(handoffReturned)
+        try await fixture.router.invalidateAndDrainForHandoff()
+        XCTAssertEqual(fixture.access.documentReads, 1)
+    }
+
+    @MainActor
+    func testHandoffRequiresOriginalSettledWriteReceipt() async throws {
+        for disposition in DomainReceiptBinding.Disposition.allCases {
+            let fixture = try await DomainFixture.make(consented: true)
+            let binding = DomainReceiptBinding(disposition: disposition)
+            let router = try PinkhaHanlinHostRouter(read: .init(access: fixture.access),
+                session: fixture.access.session, write: binding)
+            let routed = DomainFixture(access: fixture.access, registry: fixture.registry,
+                probe: fixture.probe, installation: fixture.installation, router: router)
+            let invocation = try await routed.invocation(alias: PinkhaHanlinCreatePagePlan.alias,
+                arguments: Data(#"{"title":"Receipt boundary fixture"}"#.utf8))
+            _ = try await router.execute(invocation) { _ in }
+            for _ in 0..<2 {
+                do {
+                    try await router.invalidateAndDrainForHandoff()
+                    XCTAssertEqual(disposition, .settled)
+                } catch {
+                    let expected: PinkhaHanlinHandoffError
+                    switch disposition {
+                    case .missing: expected = .pendingNativeOperation
+                    case .uncertain: expected = .uncertainNativeEffect
+                    case .mismatch: expected = .mismatchedOriginalReceipt
+                    case .settled: throw error
+                    }
+                    XCTAssertEqual(error as? PinkhaHanlinHandoffError, expected)
+                }
+            }
+            XCTAssertEqual(binding.executions, 1) // Reconciliation never reruns the effect.
+        }
+    }
 }
 
 @MainActor
@@ -254,6 +309,7 @@ private final class DomainReadAccess: PinkhaHanlinHostAccess {
     var sourceDidRevoke = false
     var onSourceValidation: (@MainActor @Sendable () -> Void)?
     var documentReads = 0
+    var nativeReadGate: DomainNativeReadGate?
 
     init(consented: Bool) throws {
         self.consented = consented
@@ -272,6 +328,7 @@ private final class DomainReadAccess: PinkhaHanlinHostAccess {
     func read(_ context: HanlinHostContext) async throws -> PinkhaHanlinTextSnapshot {
         try validateRead(context)
         documentReads += 1
+        if let nativeReadGate { await nativeReadGate.pause() }
         return .init(objectReference: "document", spaceReference: "space", sourceRevision: "revision",
             title: "Document", blocks: [.init(reference: "native-block", text: "Document text")],
             coverage: "selectedTextBlocksOnly")
@@ -280,6 +337,59 @@ private final class DomainReadAccess: PinkhaHanlinHostAccess {
         try validate(destination.context)
         return .queued(requestID: destination.requestID, context: destination.context)
     }
+}
+
+/// A native callback that deliberately ignores cancellation. The production read
+/// race owns its only worker; this fixture supplies no execution/permission engine.
+private actor DomainNativeReadGate {
+    private var entered = false
+    private var enterWaiters: [CheckedContinuation<Void, Never>] = []
+    private var releaseWaiter: CheckedContinuation<Void, Never>?
+    func pause() async {
+        entered = true
+        enterWaiters.forEach { $0.resume() }; enterWaiters.removeAll()
+        await withCheckedContinuation { releaseWaiter = $0 }
+    }
+    func waitUntilEntered() async {
+        if entered { return }
+        await withCheckedContinuation { enterWaiters.append($0) }
+    }
+    func release() { releaseWaiter?.resume(); releaseWaiter = nil }
+}
+
+/// Result-contract fixture only. It does not perform an editor write or claim a
+/// durable receipt; the original router must reject absent/uncertain/wrong IDs.
+@MainActor private final class DomainReceiptBinding: PinkhaHanlinWriteBinding {
+    enum Disposition: CaseIterable, Equatable { case missing, uncertain, mismatch, settled }
+    let disposition: Disposition
+    private(set) var executions = 0
+    private var receipt: HanlinHostExecutionResult?
+    init(disposition: Disposition) { self.disposition = disposition }
+    var missingInstallation: [PinkhaHanlinWriteInstallationRequirement] { [] }
+    func observeInvalidation(_ callback: @escaping @MainActor () -> Void) { }
+    func catalogTool() async throws -> HanlinHostTool? { try PinkhaHanlinCreatePageTool.make() }
+    func execute(_ invocation: HanlinHostInvocation, cancellation: PinkhaHanlinRevocationFence,
+                 progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
+        executions += 1
+        let result = HanlinHostExecutionResult(result: .init(invocationID: invocation.request.id,
+            logicalToolID: invocation.request.logicalToolID, outcome: .completed([]), completedAt: .now),
+            effectState: disposition == .uncertain ? .uncertain : .confirmedNoEffect,
+            context: invocation.session.context)
+        switch disposition {
+        case .missing: receipt = nil
+        case .mismatch:
+            receipt = .init(result: .init(invocationID: try .init(validating: UUID().uuidString.lowercased()),
+                logicalToolID: invocation.request.logicalToolID, outcome: .completed([]), completedAt: .now),
+                effectState: .confirmedNoEffect, context: invocation.session.context)
+        case .uncertain, .settled: receipt = result.metadataReceipt()
+        }
+        return result
+    }
+    func cancel(_ id: HanlinToolInvocationID) async { }
+    func drainCancelledInvocation(_ id: HanlinToolInvocationID) async -> HanlinHostExecutionResult? { receipt }
+    func invalidate() { }
+    func requestContextReadConsent() async throws { throw HanlinHostError.denied }
+    func metadataReceipt(for id: HanlinToolInvocationID) -> HanlinHostExecutionResult? { receipt }
 }
 
 @MainActor

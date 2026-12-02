@@ -22,9 +22,12 @@ public protocol PinkhaHanlinPresentationHost: AnyObject, Sendable {
                           controller: PinkhaHanlinChatController) throws -> PinkhaHanlinNavigationHandoff
     func revokePresentation()
     func invalidate() async
+    /// Original native effect/receipt barrier; required before successor issuance.
+    func invalidateAndDrainForHandoff() async throws
 }
 
 extension PinkhaHanlinPresentationHost {
+    public func invalidateAndDrainForHandoff() async throws { throw HanlinHostError.unresolvedWrite }
     public func validateOriginalSource() throws { throw HanlinHostError.denied }
     public func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
         throw HanlinHostError.denied

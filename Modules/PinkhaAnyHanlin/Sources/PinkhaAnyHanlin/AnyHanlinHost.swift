@@ -190,6 +190,13 @@ public final class AnyHanlinHost: HanlinHostCancellationDrainSource, PinkhaHanli
 
     public func revokeAndDrain() async { await close() }
 
+    public func invalidateAndDrainForHandoff() async throws {
+        invalidate()
+        try await router.invalidateAndDrainForHandoff()
+        let owner = PinkhaHanlinAccountOwner.shared
+        if owner.owns(self) { owner.unregister(session.id) }
+    }
+
     public func close() async {
         invalidate()
         await router.invalidate()

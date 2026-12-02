@@ -765,6 +765,17 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         await closing?.value
     }
 
+    /// A successor requires both the original native receipt barrier and the
+    /// canonical SDK persistence barrier. Ordinary dismissal still uses the
+    /// existing nonthrowing API; it never serves as a handoff receipt.
+    public func revokeAndDrainForHandoff() async throws {
+        close(completion: nil)
+        guard let closing else { throw HanlinHostError.unresolvedWrite }
+        await closing.value
+        try await host.invalidateAndDrainForHandoff()
+        guard !receiptState.requiresReconciliation else { throw HanlinHostError.unresolvedWrite }
+    }
+
     /// UIKit/its coordinator has already started dismissing this owned host.
     /// Revoke synchronously before any queued Allow action without another dismiss.
     public func observedInvalidation(_ cause: String) {

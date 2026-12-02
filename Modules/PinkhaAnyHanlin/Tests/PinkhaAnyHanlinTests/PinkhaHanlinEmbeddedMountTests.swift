@@ -93,6 +93,47 @@ final class PinkhaHanlinEmbeddedMountTests: XCTestCase {
         await fixture.presentation.revokeAndDrain()
     }
 
+    func testHandoffWaitsForOriginalNativeDrainAndPropagatesFailure() async throws {
+        let gate = DrainGate()
+        let fixture = try Fixture(nativeDrain: { try await gate.wait() })
+        let completions = Counter()
+        let handoff = Task { @MainActor in
+            try await fixture.presentation.revokeAndDrainForHandoff()
+            completions.value += 1
+        }
+        await gate.started()
+        XCTAssertEqual(completions.value, 0)
+        gate.fail()
+        do {
+            try await handoff.value
+            XCTFail("An unresolved original native drain must block a successor.")
+        } catch {
+            XCTAssertEqual(error as? HanlinHostError, .unresolvedWrite)
+        }
+        XCTAssertEqual(completions.value, 0)
+    }
+
+    @MainActor
+    private final class DrainGate {
+        private var entered = false
+        private var starting: CheckedContinuation<Void, Never>?
+        private var continuation: CheckedContinuation<Void, any Error>?
+        func wait() async throws {
+            entered = true
+            starting?.resume()
+            starting = nil
+            try await withCheckedThrowingContinuation { continuation = $0 }
+        }
+        func started() async {
+            if entered { return }
+            await withCheckedContinuation { starting = $0 }
+        }
+        func fail() {
+            continuation?.resume(throwing: HanlinHostError.unresolvedWrite)
+            continuation = nil
+        }
+    }
+
     @MainActor
     private final class Counter { var value = 0 }
 
@@ -102,18 +143,19 @@ final class PinkhaHanlinEmbeddedMountTests: XCTestCase {
         let presentation: PinkhaHanlinChatPresentation
         let child: PinkhaHanlinChatController
 
-        init(persistenceRevoke: (@MainActor @Sendable () -> Void)? = nil) throws {
+        init(persistenceRevoke: (@MainActor @Sendable () -> Void)? = nil,
+             nativeDrain: (@MainActor @Sendable () async throws -> Void)? = nil) throws {
             let namespace = try HanlinConversationNamespace(app: "anytype",
                 account: "mount-test-" + UUID().uuidString, workspace: "test", space: "test")
             let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID(),
                 objectReference: nil, selectionReferences: [], sourceRevision: nil, localeIdentifier: "en")
             let session = HanlinHostSession(conversationID: UUID(), context: context)
             if let persistenceRevoke {
-                presentation = try PinkhaHanlinChatPresentation(host: NoEffectHost(session: session),
+                presentation = try PinkhaHanlinChatPresentation(host: NoEffectHost(session: session, nativeDrain: nativeDrain),
                     presenter: parent, conversationPersistence: .init(session: session,
                         store: NoEffectStore(), revokeAccess: persistenceRevoke))
             } else {
-                presentation = try PinkhaHanlinChatPresentation(host: NoEffectHost(session: session), presenter: parent)
+                presentation = try PinkhaHanlinChatPresentation(host: NoEffectHost(session: session, nativeDrain: nativeDrain), presenter: parent)
             }
             child = PinkhaHanlinChatController(presentation: presentation)
         }
@@ -139,7 +181,12 @@ final class PinkhaHanlinEmbeddedMountTests: XCTestCase {
     @MainActor
     private final class NoEffectHost: PinkhaHanlinPresentationHost {
         let session: HanlinHostSession
-        init(session: HanlinHostSession) { self.session = session }
+        private let nativeDrain: (@MainActor @Sendable () async throws -> Void)?
+        init(session: HanlinHostSession,
+             nativeDrain: (@MainActor @Sendable () async throws -> Void)? = nil) {
+            self.session = session
+            self.nativeDrain = nativeDrain
+        }
         var integration: any HanlinHostIntegration { NoEffectIntegration(session: session) }
         func install(_ presentation: PinkhaHanlinChatPresentation,
                      controller: PinkhaHanlinChatController) throws {
@@ -153,6 +200,10 @@ final class PinkhaHanlinEmbeddedMountTests: XCTestCase {
         }
         func revokePresentation() {}
         func invalidate() async {}
+        func invalidateAndDrainForHandoff() async throws {
+            guard let nativeDrain else { throw HanlinHostError.unresolvedWrite }
+            try await nativeDrain()
+        }
     }
 
     private struct NoEffectIntegration: HanlinHostIntegration {

@@ -60,10 +60,12 @@ the application modifier wraps the latter without dropping the original session
 action. The original native target validator remains the only source of a
 successful Return receipt. There is no timer, synthetic ACK or assumed rollback.
 
-Six UIKit tests cover exact original-store session binding and synchronous lease
+Seven UIKit tests cover exact original-store session binding and synchronous lease
 revocation, as well as the dismissal join in both event orders, the distinction
 between controller/view detachment, and refusal to rebind an attached child. They
 use a no-effect canonical-host fixture, not a model or native-write fixture.
+The additional test holds the actual presentation-to-native drain callback open,
+then reports an unresolved receipt and verifies that handoff cannot complete.
 They do not establish foreground app-scene, account, model or end-to-end evidence.
 
 ## Original execution-store injection
@@ -142,3 +144,25 @@ native admission. Final main/release integration belongs to PRO-03. The shared
 provider service has its own original-reader package pin; no second Hanlin engine,
 dispatcher or history store is constructed. Quote mutation tools remain absent
 until the original owner supplies an atomic native source-association receipt.
+
+## Original drain before successor issuance
+
+A new embedded presentation is issued only after the previous original native
+and canonical SDK persistence barriers succeed. `revokeAndDrainForHandoff()` is
+separate from ordinary nonthrowing dismissal. Its host-side default refuses an
+unqualified barrier; the real native host must return the original settled
+receipt outcome. The original receipt state also rejects uncertain persistence.
+A failed barrier remains retained and blocks a successor.
+
+Before awaiting that barrier, the actual Heart owner captures a read-only source
+preparation witness through `PinkhaHanlinNativeAccess`'s existing projector,
+source fence and selection/account notifications. It creates no new host session
+or grant. After the await, the original native presentation must match this
+same source, selection, account and scene. Every factory/installation callback
+is followed by another exact context and owner check before publication.
+Reentrant retirement cannot refresh or republish an old Kit intention.
+
+This source additionally requires the sibling original-router
+`invalidateAndDrainForHandoff()` feature. The parent combines that owned feature
+before its single native validation; a Void cancellation return is never treated
+as a successful native handoff receipt.

@@ -7,6 +7,7 @@ import PinkhaHanlinUI
 import PinkhaHanlinCore
 import PinkhaSharedTorah
 import SwiftUI
+import TorahInspectorCore
 import TorahInspectorUI
 import UIKit
 
@@ -25,10 +26,11 @@ final class TorahEditorNativeHanlinOwner {
     @ObservationIgnored private weak var session: TorahEditorSession?
     @ObservationIgnored private var conversationID = UUID()
     @ObservationIgnored private let makePresentation: MakePresentation
-    @ObservationIgnored private var current: (id: UUID, embedding: TorahEditorHanlinEmbedding)?
+    @ObservationIgnored private var current: (id: UUID, embedding: TorahEditorHanlinEmbedding, presentation: PinkhaHanlinChatPresentation)?
     @ObservationIgnored private var preparing: [UUID: PinkhaHanlinChatPresentation] = [:]
+    @ObservationIgnored private var sourcePreparations: [UUID: PinkhaHanlinNativeAccess.SourcePreparation] = [:]
     @ObservationIgnored private var awaitingDismissal: [UUID: TorahEditorHanlinEmbedding] = [:]
-    @ObservationIgnored private var draining: [UUID: Task<Void, Never>] = [:]
+    @ObservationIgnored private var draining: [UUID: Task<Void, any Error>] = [:]
     @ObservationIgnored private var attemptedContexts = Set<UUID>()
 
     /// PRO-01 may inject its canonical persistent-conversation builder here.
@@ -89,10 +91,36 @@ final class TorahEditorNativeHanlinOwner {
         guard attemptedContexts.insert(inspector.id).inserted else { throw HanlinHostError.staleContext }
         retireCurrent()
         guard let editor, let session, let routeOwner else { throw HanlinHostError.staleContext }
-        let presentation = try makePresentation(editor, routeOwner, conversationID)
-        preparing[inspector.id] = presentation
+        guard let originalSelection = session.selection else { throw HanlinHostError.staleContext }
+        let originalAssociation = session.associationContext
+        let originalPresentationHost = session.presentationHost
+        let source = try PinkhaHanlinNativeAccess.prepareSource(editor: editor, routeOwner: routeOwner)
+        sourcePreparations[inspector.id] = source
+        var candidate: PinkhaHanlinChatPresentation?
         var joining: TorahEditorHanlinEmbedding?
         do {
+            // The source witness predates this suspension; only the original
+            // canonical owner's completed native/persistence barrier permits a
+            // new factory. Cancellation cannot be treated as a successful drain.
+            try await drainPriorPresentations()
+            try Task.checkCancellation()
+            try source.validate()
+            try inspector.validate()
+            try validateAttachment(attachment)
+            guard sourcePreparations[inspector.id] === source,
+                  self.editor === editor, self.session === session, self.routeOwner === routeOwner,
+                  session.associationContext == originalAssociation,
+                  Self.exact(session.associationContext.id, originalAssociation.id),
+                  session.presentationHost == originalPresentationHost,
+                  let currentSelection = session.selection,
+                  Self.sameSelection(currentSelection, originalSelection) else { throw HanlinHostError.staleContext }
+            let presentation = try makePresentation(editor, routeOwner, conversationID)
+            candidate = presentation
+            try source.validate(presentation.session.context)
+            try inspector.validate()
+            try validateAttachment(attachment)
+            guard sourcePreparations[inspector.id] === source else { throw HanlinHostError.staleContext }
+            preparing[inspector.id] = presentation
             let context = presentation.session.context
             guard Self.exact(context.namespace.space, session.spaceId),
                   context.objectReference.map({ Self.exact($0, session.objectId) }) == true,
@@ -108,6 +136,8 @@ final class TorahEditorNativeHanlinOwner {
                           presentation.session.context == context else { throw HanlinHostError.staleContext }
                     try self.validateAttachment(attachment)
                     try presentation.validateOriginalSource()
+                    try self.validateAttachment(attachment)
+                    guard presentation.session.context == context else { throw HanlinHostError.staleContext }
                 }, makePresentation: { joined in
                     guard Self.exact(joined.spaceID, context.namespace.space),
                           context.objectReference.map({ Self.exact(joined.objectID, $0) }) == true,
@@ -141,13 +171,26 @@ final class TorahEditorNativeHanlinOwner {
                 providerIDs: allowed, allowNetwork: providerID == "sefaria",
                 validateSource: { try joined.validate() })
             try presentation.installReadOnlyTorah(installation)
+            // Installation invokes original owner callbacks and can reenter
+            // retirement synchronously. Never publish without a final join.
+            try joined.validate()
+            try inspector.validate()
+            try validateAttachment(attachment)
+            try presentation.validateOriginalSource()
+            try source.validate(presentation.session.context)
+            guard preparing[inspector.id] === presentation,
+                  sourcePreparations[inspector.id] === source else { throw HanlinHostError.staleContext }
             preparing[inspector.id] = nil
-            current = (inspector.id, embedding)
+            sourcePreparations[inspector.id] = nil
+            source.retire()
+            current = (inspector.id, embedding, presentation)
             return embedding
         } catch {
             joining?.invalidate()
-            preparing[inspector.id] = nil
-            revoke(presentation, id: inspector.id)
+            if preparing[inspector.id] === candidate { preparing[inspector.id] = nil }
+            if sourcePreparations[inspector.id] === source { sourcePreparations[inspector.id] = nil }
+            source.retire()
+            if let candidate { revoke(candidate, id: inspector.id) }
             throw error
         }
     }
@@ -166,10 +209,11 @@ final class TorahEditorNativeHanlinOwner {
 
     private func retireCurrent() {
         if let current { retire(current.id) }
-        for id in Array(preparing.keys) { retire(id) }
+        for id in Set(preparing.keys).union(sourcePreparations.keys) { retire(id) }
     }
 
     private func retire(_ id: UUID) {
+        sourcePreparations.removeValue(forKey: id)?.retire()
         if let presentation = preparing.removeValue(forKey: id) {
             revoke(presentation, id: id)
         }
@@ -178,9 +222,40 @@ final class TorahEditorNativeHanlinOwner {
         let embedding = current.embedding
         embedding.invalidate()
         if embedding.needsContainingDismissal { awaitingDismissal[id] = embedding }
-        draining[id] = Task { [weak self] in
-            await embedding.invalidateAndDrain()
-            self?.draining[id] = nil
+        let presentation = current.presentation
+        presentation.invalidate() // Also covers retirement before the first UI mount.
+        draining[id] = Task {
+            // Join every owned branch even if one barrier reports uncertainty.
+            var failure: (any Error)?
+            do { try await embedding.invalidateAndDrainForHandoff() } catch { failure = error }
+            do { try await presentation.revokeAndDrainForHandoff() } catch { failure = failure ?? error }
+            if let failure { throw failure }
+        }
+    }
+
+    private func drainPriorPresentations() async throws {
+        let prior = draining
+        var failure: (any Error)?
+        for (id, task) in prior {
+            do {
+                try await task.value
+                draining[id] = nil
+            } catch {
+                // Keep the original failed barrier. Recomposition or a new
+                // source cannot turn uncertainty into permission to start again.
+                failure = failure ?? error
+            }
+        }
+        if let failure { throw failure }
+    }
+
+    private static func sameSelection(_ lhs: TorahInspectorSelection, _ rhs: TorahInspectorSelection) -> Bool {
+        guard exact(lhs.providerID, rhs.providerID), exact(lhs.canonicalRef, rhs.canonicalRef),
+              lhs.scope == rhs.scope else { return false }
+        switch (lhs.preferredSegmentRef, rhs.preferredSegmentRef) {
+        case (nil, nil): return true
+        case let (lhs?, rhs?): return exact(lhs, rhs)
+        default: return false
         }
     }
 
@@ -191,10 +266,7 @@ final class TorahEditorNativeHanlinOwner {
     private func revoke(_ presentation: PinkhaHanlinChatPresentation, id: UUID) {
         presentation.invalidate()
         guard draining[id] == nil else { return }
-        draining[id] = Task { [weak self] in
-            await presentation.revokeAndDrain()
-            self?.draining[id] = nil
-        }
+        draining[id] = Task { try await presentation.revokeAndDrainForHandoff() }
     }
 
     @MainActor

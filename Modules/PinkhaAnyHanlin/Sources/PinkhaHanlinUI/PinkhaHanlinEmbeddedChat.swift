@@ -73,6 +73,12 @@ public final class PinkhaHanlinEmbeddedChatController: UIViewController {
         await drainTask?.value
     }
 
+    public func revokeAndDrainForHandoff() async throws {
+        revoke()
+        await drainTask?.value
+        try await chat.presentation.revokeAndDrainForHandoff()
+    }
+
     /// Call only from the containing original Sheet's actual onDismiss (or its
     /// real UIKit dismissal completion), never from tab/source retirement.
     /// The original native return handoff still validates its exact target.

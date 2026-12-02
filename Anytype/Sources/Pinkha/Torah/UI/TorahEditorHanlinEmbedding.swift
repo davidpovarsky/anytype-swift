@@ -1,5 +1,6 @@
 import Foundation
 import Loc
+import HanlinHostContracts
 import PinkhaHanlinUI
 import PinkhaTorahPresentation
 import SwiftUI
@@ -67,12 +68,17 @@ final class TorahEditorHanlinEmbedding {
         await owners.drain()
     }
 
+    func invalidateAndDrainForHandoff() async throws {
+        invalidate()
+        try await owners.drainForHandoff()
+    }
+
     func containingSurfaceDidDismiss() { owners.containingSurfaceDidDismiss() }
 
     @MainActor
     private final class Owners {
         private var current: (id: UUID, controller: PinkhaHanlinEmbeddedChatController)?
-        private var retiring: [UUID: Task<Void, Never>] = [:]
+        private var retiring: [UUID: Task<Void, any Error>] = [:]
         private var awaitingSurfaceDismissal: [UUID: PinkhaHanlinEmbeddedChatController] = [:]
         private var isRetired = false
 
@@ -84,7 +90,11 @@ final class TorahEditorHanlinEmbedding {
             let id = context.inspector.id
             if let current, current.id == id { return current.controller }
             if let current { retire(current.id) }
+            // This synchronous view factory cannot await an old native receipt.
+            // The original owner must finish drainForHandoff before a successor.
+            guard retiring.isEmpty else { throw HanlinHostError.unresolvedWrite }
             let presentation = try factory(context)
+            var candidate: PinkhaHanlinEmbeddedChatController?
             do {
                 try context.validate()
                 let controller = try PinkhaHanlinEmbeddedChatController(presentation: presentation, scopeID: id,
@@ -95,10 +105,15 @@ final class TorahEditorHanlinEmbedding {
                         }
                         context.originalActions.onClose?()
                     })
+                candidate = controller
+                try context.validate()
+                guard !isRetired, current == nil, retiring.isEmpty else { throw HanlinHostError.staleContext }
                 current = (id, controller)
                 return controller
             } catch {
+                candidate?.revoke()
                 presentation.invalidate()
+                retiring[id] = Task { try await presentation.revokeAndDrainForHandoff() }
                 throw error
             }
         }
@@ -108,10 +123,7 @@ final class TorahEditorHanlinEmbedding {
             self.current = nil
             let controller = current.controller
             controller.revoke()
-            retiring[id] = Task { [weak self] in
-                await controller.revokeAndDrain()
-                self?.retiring[id] = nil
-            }
+            retiring[id] = Task { try await controller.revokeAndDrainForHandoff() }
         }
 
         func invalidate() {
@@ -126,8 +138,18 @@ final class TorahEditorHanlinEmbedding {
         }
 
         func drain() async {
-            let tasks = Array(retiring.values)
-            for task in tasks { await task.value }
+            // Dismissal joins every branch but does not issue a success receipt.
+            _ = try? await drainForHandoff()
+        }
+
+        func drainForHandoff() async throws {
+            let tasks = retiring
+            var failure: (any Error)?
+            for (id, task) in tasks {
+                do { try await task.value; retiring[id] = nil }
+                catch { failure = failure ?? error }
+            }
+            if let failure { throw failure }
         }
     }
 }

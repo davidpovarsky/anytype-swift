@@ -34,6 +34,7 @@ public struct TorahEditorAIContext {
     public func validate() throws {
         try inspector.validate()
         try validateOriginalHost()
+        try inspector.validate()
     }
 }
 
@@ -105,34 +106,44 @@ public final class TorahEditorAIHost {
                   !revision.isEmpty, let session, let selection = session.selection else {
                 throw TorahEditorSession.SessionError.staleDocument
             }
-            try validateHost(revision)
-            if let existing = contexts[inspector.id] {
-                try existing.validate()
-                return existing // Recomposition cannot silently recapture a new revision.
-            }
             let space = session.spaceId
             let object = session.objectId
             let association = session.associationContext
             let presentation = session.presentationHost
             let revision = self.revision
-            let context = TorahEditorAIContext(inspector: inspector, session: session,
-                documentRevision: revision) { [weak self, weak session] in
-                    guard let self, !self.isRetired, let session,
-                          self.session === session, self.contexts[inspector.id] != nil,
-                          Self.exact(session.spaceId, space), Self.exact(session.objectId, object),
-                          session.associationContext == association,
-                          Self.exact(session.associationContext.id, association.id),
-                          session.presentationHost == presentation,
-                          let current = session.selection,
-                          Self.sameSelection(current, selection) else {
-                        throw TorahEditorSession.SessionError.staleDocument
-                    }
-                    try self.validateHost(revision)
+            let validateCaptured: (Bool) throws -> Void = { [weak self, weak session] requiresRegistered in
+                guard let self, !self.isRetired, !self.retiredContexts.contains(inspector.id),
+                      let session, self.session === session,
+                      !requiresRegistered || self.contexts[inspector.id] != nil,
+                      Self.exact(session.spaceId, space), Self.exact(session.objectId, object),
+                      session.associationContext == association,
+                      Self.exact(session.associationContext.id, association.id),
+                      session.presentationHost == presentation,
+                      let current = session.selection, Self.sameSelection(current, selection) else {
+                    throw TorahEditorSession.SessionError.staleDocument
                 }
-            // Only the current Kit surface is retained. Retiring an old context
-            // cancels its canonical work without creating another manager/session.
+                try inspector.validate()
+            }
+            try validateHost(revision)
+            // A host callback may synchronously retire or replace its editor.
+            // It cannot make a previously captured intention current again.
+            try validateCaptured(false)
+            if let existing = contexts[inspector.id] {
+                try existing.validate()
+                return existing // Recomposition cannot silently recapture a new revision.
+            }
+            let context = TorahEditorAIContext(inspector: inspector, session: session,
+                documentRevision: revision) { [weak self] in
+                    try validateCaptured(true)
+                    guard let self else { throw TorahEditorSession.SessionError.staleDocument }
+                    try self.validateHost(revision)
+                    try validateCaptured(true)
+                }
+            // Retirement callbacks may also reenter this owner, so validate
+            // again before publishing the new context.
             let prior = Array(contexts.keys)
             for id in prior { retire(id) }
+            try validateCaptured(false)
             contexts[inspector.id] = context
             try context.validate()
             return context

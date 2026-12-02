@@ -128,6 +128,9 @@ final class PinkhaHanlinReadWriteHost: HanlinHostCancellationDrainSource {
     func requestContextReadConsent() async throws { try await router.requestContextReadConsent() }
     func metadataReceipt(for id: HanlinToolInvocationID) -> HanlinHostExecutionResult? { router.metadataReceipt(for: id) }
     func invalidate() async { await router.invalidate() }
+    func invalidateAndDrainForHandoff() async throws {
+        try await router.invalidateAndDrainForHandoff()
+    }
 }
 
 /// The two concrete native runners delegate execution/cancellation to the ONE

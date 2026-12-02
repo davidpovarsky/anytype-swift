@@ -4,6 +4,13 @@ import HanlinTorahTools
 import HanlinHostContracts
 import HanlinPlatformContracts
 
+/// Bounded original-scope failures. A pending read is not mislabeled as a write.
+public enum PinkhaHanlinHandoffError: Error, Equatable, Sendable {
+    case pendingNativeOperation
+    case mismatchedOriginalReceipt
+    case uncertainNativeEffect
+}
+
 /// Concrete product ownership requirements, never model/user-selectable permission switches.
 public enum PinkhaHanlinWriteInstallationRequirement: String, CaseIterable, Sendable {
     case presentingAppLifetimeHook
@@ -52,6 +59,7 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
     private var torahDefinitions: [HanlinTorahOperation: TorahDefinition] = [:]
     private var torahReads: [HanlinToolInvocationID: Task<HanlinHostExecutionResult, Never>] = [:]
     private var torahReceipts: [HanlinToolInvocationID: HanlinHostExecutionResult] = [:]
+    private var handoffDrain: Task<Void, any Error>?
 
     private enum Route: Equatable, Sendable { case read, createPage, saveMessage, torah(HanlinTorahOperation) }
     private struct TorahDefinition {
@@ -325,6 +333,54 @@ public final class PinkhaHanlinHostRouter: HanlinHostCancellationDrainSource {
             }
         }
         for id in calls.keys { _ = await drainCancelledInvocation(id) }
+    }
+
+    /// A checked native-effect barrier, independent of the original SDK's ordered
+    /// conversation-store drain. Both must succeed before a successor is issued.
+    /// Repeated calls join the same original work and preserve any failed outcome.
+    public func invalidateAndDrainForHandoff() async throws {
+        if let handoffDrain { return try await handoffDrain.value }
+        revokePresentation()
+        let task = Task<Void, any Error> { [self] in
+            await invalidate()
+            await read.drainNativeReadForHandoff()
+            for (id, call) in calls {
+                guard let receipt = await drainCancelledInvocation(id) else {
+                    throw PinkhaHanlinHandoffError.pendingNativeOperation
+                }
+                let logical: HanlinLogicalToolID
+                switch call.route {
+                case .read: logical = readLogical
+                case .createPage:
+                    logical = .init(providerInstanceID: try .init(validating: "anytype.host"),
+                                    localToolID: try .init(validating: "create-page"))
+                case .saveMessage:
+                    logical = .init(providerInstanceID: try .init(validating: "anytype.host"),
+                                    localToolID: try .init(validating: "save-message"))
+                case .torah(let operation):
+                    guard let definition = torahDefinitions[operation] else {
+                        throw PinkhaHanlinHandoffError.mismatchedOriginalReceipt
+                    }
+                    logical = definition.tool.route.logicalToolID
+                }
+                guard receipt.context == session.context, receipt.result.invocationID == id,
+                      receipt.result.logicalToolID == logical else {
+                    throw PinkhaHanlinHandoffError.mismatchedOriginalReceipt
+                }
+                guard receipt.effectState != .uncertain else {
+                    throw PinkhaHanlinHandoffError.uncertainNativeEffect
+                }
+                switch call.route {
+                case .read, .torah:
+                    guard receipt.effectState == .confirmedNoEffect || receipt.effectState == .notDispatched else {
+                        throw PinkhaHanlinHandoffError.mismatchedOriginalReceipt
+                    }
+                case .createPage, .saveMessage: break // Original native receipt owns the settled disposition.
+                }
+            }
+        }
+        handoffDrain = task
+        try await task.value
     }
 
     public func validateCurrentSession(_ session: HanlinHostSession) throws { try validateLocal(session) }

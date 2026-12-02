@@ -98,4 +98,5 @@ private final class HeartHanlinPresentationHost: PinkhaHanlinPresentationHost {
     }
     func revokePresentation() { host.revokePresentation() }
     func invalidate() async { await host.invalidate() }
+    func invalidateAndDrainForHandoff() async throws { try await host.invalidateAndDrainForHandoff() }
 }

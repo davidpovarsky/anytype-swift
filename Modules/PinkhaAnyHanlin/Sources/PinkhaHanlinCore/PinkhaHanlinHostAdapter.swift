@@ -222,6 +222,12 @@ public final class PinkhaHanlinHostAdapter: HanlinHostIntegration {
         calls[invocation]?.receipt
     }
 
+    /// Only the revoked router's handoff path uses this join. A cancellation
+    /// receipt can precede the native callback's actual completion.
+    func drainNativeReadForHandoff() async {
+        if let original = pendingRead?.race { await original.waitUntilEnded() }
+    }
+
     private func validate(_ session: HanlinHostSession) throws {
         guard session == access.session else { throw HanlinHostError.staleContext }
         try access.validate(session.context)

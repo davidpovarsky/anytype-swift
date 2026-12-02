@@ -108,6 +108,87 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
 
     /// Source lifetime only, for composing a real embedded mount. This grants
     /// no read/write consent and deliberately does not recurse into the UI.
+    /// Captures the original source BEFORE waiting for an older conversation to
+    /// drain. This witness owns no host session, presentation, consent or grant.
+    /// It reuses this access owner's exact projector and one-way source fences.
+    static func prepareSource(editor: EditorPageController,
+                              routeOwner: SpaceHubCoordinatorViewModel) throws -> SourcePreparation {
+        guard let model = editor.viewModel, let scene = editor.viewIfLoaded?.window?.windowScene,
+              let space = routeOwner.currentSpaceId else { throw HanlinHostError.staleContext }
+        let document = model.document
+        let selection = model.blocksStateManager
+        let selected = selectedIDs(selection)
+        let snapshot = try project(document: document, selection: selected)
+        let originalSource = try sourceFence(document: document, selection: selected)
+        let accounts = Container.shared.accountManager()
+        let account = accounts.account.id
+        let fence = PinkhaHanlinRevocationFence()
+        var subscriptions: [AnyCancellable] = []
+        document.syncPublisher.sink { [weak document] _ in
+            guard let document,
+                  (try? Self.sourceFence(document: document, selection: selected)) == originalSource else {
+                fence.revoke(); return
+            }
+        }.store(in: &subscriptions)
+        observeSelection(selection.editorEditingStatePublisher, expected: selected,
+                         revoke: { fence.revoke() }).store(in: &subscriptions)
+        accounts.accountPublisher.sink { value in
+            if !Self.exact(value.id, account) || value.status != .active { fence.revoke() }
+        }.store(in: &subscriptions)
+        NotificationCenter.default.publisher(for: UIScene.willDeactivateNotification, object: scene)
+            .sink { _ in fence.revoke() }.store(in: &subscriptions)
+        withObservationTracking { _ = routeOwner.currentSpaceId } onChange: { fence.revoke() }
+        let witness = SourcePreparation(fence: fence, subscriptions: subscriptions) {
+            [weak editor, weak routeOwner, weak document, weak selection, weak scene] context in
+            guard let editor, let routeOwner, let document, let selection, let scene,
+                  let model = editor.viewModel, model.document === document,
+                  model.blocksStateManager === selection,
+                  editor.viewIfLoaded?.window?.windowScene === scene,
+                  scene.activationState == .foregroundActive,
+                  !editor.isBeingDismissed, !editor.isMovingFromParent,
+                  Self.exact(accounts.account.id, account), accounts.account.status == .active,
+                  routeOwner.currentSpaceId.map({ Self.exact($0, space) }) == true,
+                  Self.selectedIDs(selection).map({ Data($0.utf8) }) == selected.map({ Data($0.utf8) }),
+                  try Self.sourceFence(document: document, selection: selected) == originalSource else {
+                throw HanlinHostError.staleContext
+            }
+            if let context {
+                guard Self.exact(context.namespace.app, "anytype"),
+                      Self.exact(context.namespace.account, account),
+                      Self.exact(context.namespace.workspace, space), Self.exact(context.namespace.space, space),
+                      context.objectReference.map({ Self.exact($0, snapshot.objectReference) }) == true,
+                      context.sourceRevision.map({ Self.exact($0, snapshot.sourceRevision) }) == true,
+                      context.selectionReferences.map({ Data($0.utf8) }) == selected.map({ Data($0.utf8) }) else {
+                    throw HanlinHostError.staleContext
+                }
+            }
+        }
+        try witness.validate()
+        return witness
+    }
+
+    @MainActor
+    final class SourcePreparation {
+        private let fence: PinkhaHanlinRevocationFence
+        private var subscriptions: [AnyCancellable]
+        private let originalSource: (HanlinHostContext?) throws -> Void
+
+        fileprivate init(fence: PinkhaHanlinRevocationFence, subscriptions: [AnyCancellable],
+                         originalSource: @escaping (HanlinHostContext?) throws -> Void) {
+            self.fence = fence
+            self.subscriptions = subscriptions
+            self.originalSource = originalSource
+        }
+
+        func validate(_ context: HanlinHostContext? = nil) throws {
+            guard !fence.isRevoked else { throw HanlinHostError.staleContext }
+            try originalSource(context)
+            guard !fence.isRevoked else { throw HanlinHostError.staleContext }
+        }
+
+        func retire() { fence.revoke(); subscriptions.removeAll() }
+    }
+
     func validateOriginalSource(_ context: HanlinHostContext) throws {
         guard !fence.isRevoked else { throw HanlinHostError.staleContext }
         try validateNativeOwner(context)

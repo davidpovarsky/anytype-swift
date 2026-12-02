@@ -214,6 +214,7 @@ private final class AnyHanlinUIPresentationHost: PinkhaHanlinPresentationHost {
     }
     func revokePresentation() { host.invalidate() }
     func invalidate() async { await host.close() }
+    func invalidateAndDrainForHandoff() async throws { try await host.invalidateAndDrainForHandoff() }
 }
 
 /// Owns only UIKit presentation and per-sheet completion. The shared native
