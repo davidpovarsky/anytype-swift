@@ -1,0 +1,83 @@
+{
+  "contract": "pinkha-original-live-bootstrap-source-inputs-v1",
+  "state": "source_only_not_compiled_not_executed",
+  "basePlanCommit": "2ac6ed4ce7114d67755c3f1872c1a7daaa58e0d0",
+  "nativeSourceCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+  "sharedSyncTree": "603508cac5616d980817fe7b2008f6749ffb15da",
+  "sdkTree": "245680f986e8f19b41ea61202889c62255eff654",
+  "nodeSourceCommit": "c5611f06d1df51473a1bf578c286485a09c0065b",
+  "coordinatorCommit": "7948962800b7662dcf4ba0e224bf38fcc5e83877",
+  "consensusCommit": "9f3486a3e2ba0a50855db4b50c5ef71a3f362ba5",
+  "anyconfCommit": "e7ed309323b77049625f0cb7c97b04686b3ede3a",
+  "liveFixtureSourceCommit": "a1731d2d75ac38979a1ae46fcf86b8aefffe4362",
+  "producerSHA256": "b02acb5abab96e0f468e7569a8d58f8770cd0ff7094fd2b0b497fb846efcdcd5",
+  "planSHA256": "eb92e1564a190f9cc0bd7ca81b0cd9c81436d233d5f39cf7d628992e53776c67",
+  "witnessSHA256": "e56cd0faddfcedfc6c673e1590f317ba5bc1ab425d1e8667760368dfb4aa0bfd",
+  "buildReceiptSHA256": "12e0c0c9805ea9ea53e1ffc0cdc626ef23a31b04844edb1872091a2ec4fb90a7",
+  "goSHA256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+  "workspaceSHA256": "c7384735e21528de36bc22583192aadf9b9cddeafa2152d1cf838f3323b7d1d5",
+  "workspaceSumSHA256": "85f7dd94c4a27705af3ef7540cc374d0d4abbbb355ef9f6013b45ad09a663bc2",
+  "binaries": {
+    "node": {
+      "relativePath": "bin/any-sync-node",
+      "runtimeName": "any-sync-node",
+      "bytes": 50526460,
+      "sha256": "3c15d9c2f1702153b5b60ae44349c747a6fab81e002ebfed7c5bb99c14eed12c"
+    },
+    "coordinator": {
+      "relativePath": "bin/any-sync-coordinator",
+      "runtimeName": "any-sync-coordinator",
+      "bytes": 42246290,
+      "sha256": "961592b8392879760253fdb6c3ad1e17ea2a58ac139de4b63fba6ee762504d8c"
+    },
+    "confapply": {
+      "relativePath": "bin/any-sync-confapply",
+      "runtimeName": "any-sync-confapply",
+      "bytes": 33758817,
+      "sha256": "a3cbb8a721665ebff605e91a1810c567bdfe1e231d0b404ed67c725853ca3805"
+    },
+    "consensus": {
+      "relativePath": "bin/any-sync-consensus",
+      "runtimeName": "any-sync-consensusnode",
+      "bytes": 27974615,
+      "sha256": "be53c64bd6bccde51c95151105cad8e952519da2000aec852fa634244cf7ff17"
+    },
+    "mongo": {
+      "relativePath": "upstream-artifacts/mongo/mongodb-linux-x86_64-ubuntu2404-8.0.38/bin/mongod",
+      "runtimeName": "mongod",
+      "bytes": 223659216,
+      "sha256": "ef7e49b6b3fd6ba2a7214d0592ce073badf8bddbc5e966c83ad5e41dc34af0b2"
+    },
+    "mongosh": {
+      "relativePath": "upstream-artifacts/mongosh/mongosh-2.14.3-linux-x64-openssl3/bin/mongosh",
+      "runtimeName": "mongosh",
+      "bytes": 191274520,
+      "sha256": "4d34c8116de14833c4f36d1d23b1ca02b98ee0120d53402751faac24ff43ee53"
+    },
+    "anyconf": {
+      "relativePath": "upstream-artifacts/anyconf/anyconf",
+      "runtimeName": "anyconf",
+      "bytes": 12722606,
+      "sha256": "f9dac9133973b3eee3f29974d70da81bf91d1879edcc16c55a09a28eeda92b2a"
+    }
+  },
+  "archives": {
+    "mongo": "2885d4382bd47b96bfaf3edc7dec0ef44463e3e2a79479f584d20deb6182cda9",
+    "mongosh": "def63b72a7f3af042f0fb9f4cfa28669efc933ea5d718fd8210d7eba519706c0",
+    "anyconf": "25aee60898fda1a162d2406eec63ccaa96be6b3a89f1863f7ef08ebc7e58782c"
+  },
+  "scope": {
+    "newNetworkKeys": "original anyconf only; never this helper",
+    "mongoDriver": "original go.mongodb.org/mongo-driver v1.17.9",
+    "configurationSource": "actual original coordinatorclient + nodeconfsource.GetLast",
+    "noACLMutation": true,
+    "noSDKDocumentOwner": true,
+    "testsExecuted": 0,
+    "servicesStarted": 0
+  },
+  "corrections": [
+    "Original confapply -e enables the configuration; it does not export YAML. Full public YAML comes only from the authenticated coordinator RPC.",
+    "LIVE-ACL consumes the key contract, not the plan requiredFields key schema.",
+    "Original logger.Config uses levels and format; legacy example namedLevels is not used by the strict helper."
+  ]
+}
