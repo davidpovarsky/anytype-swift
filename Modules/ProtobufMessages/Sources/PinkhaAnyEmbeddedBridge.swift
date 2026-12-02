@@ -4,7 +4,9 @@ import Lib
 
 /// One source-qualified library owns both engines and the shared Go runtime.
 /// Native account/Space authorization remains in each engine's existing API.
-#if PINKHA_MANAGED_SOURCE_RUNTIME
+#if PINKHA_MANAGED_STRUCTURAL_RUNTIME
+public typealias PinkhaUnifiedRuntimeProfile = PinkhaUnifiedManagedStructuralRuntimeProfile
+#elseif PINKHA_MANAGED_SOURCE_RUNTIME
 public typealias PinkhaUnifiedRuntimeProfile = PinkhaUnifiedManagedSourceRuntimeProfile
 #elseif PINKHA_MANAGED_UNIFIED_RUNTIME
 public typealias PinkhaUnifiedRuntimeProfile = PinkhaUnifiedManagedRuntimeProfile
