@@ -140,7 +140,10 @@ def validate_prior(c9, a, plan):
             c9.require_resource_observation(sample)
     engine_selection = c9.selected_results(bodies['engineLog'].decode(), c9.PHASES[0][2], c9.PHASES[0][3])
     require(engine_selection == phase['selection'] == review['engineSelection'], 'engine-four-proof-disagrees')
-    failure_text = bodies['failedIntegrationLog'].decode()
+    # The exact retained log includes Swift's ANSI SGR highlighting inside the
+    # source expression. Remove only those display codes for this diagnostic
+    # predicate; custody and every digest still use the original raw bytes.
+    failure_text = re.sub(r'\x1b\[[0-9;]*m', '', bodies['failedIntegrationLog'].decode())
     require("actor-isolated property 'generation' cannot be accessed from outside of the actor" in failure_text and
             'let generation = session.generation' in failure_text and
             not re.search(r"Test Case '[^']+' started|Test [A-Za-z_][A-Za-z_0-9]*\(\) started", failure_text),
