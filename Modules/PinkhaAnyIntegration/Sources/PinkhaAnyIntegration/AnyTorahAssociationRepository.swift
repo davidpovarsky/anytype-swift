@@ -97,7 +97,7 @@ public actor AnyTorahAssociationRepository: TorahAssociationRepository {
               let observable = store as? any AnyTorahObjectSnapshotObserving else {
             throw AnyTorahQuoteError.unavailable
         }
-        let generation = session.generation
+        let generation = await session.generation
         try Task.checkCancellation()
         try await session.requireActive(generation: generation)
         try await access.validate(.object(objectId: objectID), intent: .read)
