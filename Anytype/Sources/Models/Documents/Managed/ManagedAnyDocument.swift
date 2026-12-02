@@ -528,6 +528,12 @@ final class ManagedAnyDocument: BaseDocumentProtocol,
               style["pinkhaAlignmentWasExplicit"] == nil || style["pinkhaAlignmentWasExplicit"]?.bool != nil else {
             throw ManagedAnyEditorError.unsupportedInline
         }
+        // The original renderer infers inherited/natural direction from its
+        // UIKit context. It has no retained input for a native forced direction
+        // yet; preserve that complete block as opaque instead of dropping it.
+        guard block.direction == nil || block.direction == .natural else {
+            throw ManagedAnyEditorError.unsupportedOperation("forcedParagraphDirection")
+        }
         let alignment: LayoutAlignment
         switch block.alignment {
         case .center: alignment = .center
