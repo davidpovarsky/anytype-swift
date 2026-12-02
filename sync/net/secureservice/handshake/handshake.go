@@ -79,9 +79,12 @@ type CredentialChecker interface {
 }
 
 type Result struct {
-	Identity      []byte
-	ProtoVersion  uint32
-	ClientVersion string
+	// ManagedReadPolicy is populated only after the original account signature
+	// has been verified. It is a peer claim carried over authenticated TLS.
+	ManagedReadPolicy string
+	Identity          []byte
+	ProtoVersion      uint32
+	ClientVersion     string
 }
 
 func newHandshake() *handshake {

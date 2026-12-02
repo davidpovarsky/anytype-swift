@@ -69,9 +69,9 @@ type secureService struct {
 	protoVersion       uint32
 	compatibleVersions []uint32
 
-	noVerifyChecker  handshake.CredentialChecker
-	peerSignVerifier handshake.CredentialChecker
-	inboundChecker   handshake.CredentialChecker
+	opportunisticChecker handshake.CredentialChecker
+	peerSignVerifier     handshake.CredentialChecker
+	inboundChecker       handshake.CredentialChecker
 }
 
 func (s *secureService) Init(a *app.App) (err error) {
@@ -101,12 +101,17 @@ func (s *secureService) Init(a *app.App) (err error) {
 	if s.key, err = crypto.UnmarshalEd25519PrivateKey(peerKey); err != nil {
 		return
 	}
-	s.noVerifyChecker = newNoVerifyChecker(s.protoVersion, s.compatibleVersions, a.VersionName())
-	s.peerSignVerifier = newPeerSignVerifier(s.protoVersion, s.compatibleVersions, a.VersionName(), account.Account())
+	legacyChecker := newNoVerifyChecker(s.protoVersion, s.compatibleVersions, a.VersionName())
+	signedChecker := newPeerSignVerifier(s.protoVersion, s.compatibleVersions, a.VersionName(), account.Account())
+	if conf.AdvertiseManagedReadPolicy {
+		signedChecker.managedReadPolicy = ManagedReadPolicyV1
+	}
+	s.peerSignVerifier = signedChecker
+	s.opportunisticChecker = newOpportunisticChecker(signedChecker, legacyChecker)
 
 	s.nodeconf = a.MustComponent(nodeconf.CName).(nodeconf.Service)
 
-	s.inboundChecker = s.noVerifyChecker
+	s.inboundChecker = s.opportunisticChecker
 	confTypes := s.nodeconf.NodeTypes(account.Account().PeerId)
 	if conf.RequireClientAuth || len(confTypes) > 0 {
 		// require identity verification if we are node
@@ -136,9 +141,9 @@ func (s *secureService) SecureInbound(ctx context.Context, conn net.Conn) (cctx 
 }
 
 // HandshakeInbound runs the inbound handshake. A ctx carrying
-// CtxAllowAccountCheck verifies the remote's signed identity even when the
-// service default is not to (a client that accepts internet-reachable
-// connections), so the resulting context always names a proven identity.
+// CtxAllowAccountCheck requires a signed identity, including for ordinary
+// clients. Without that flag, a valid signed identity is still verified;
+// legacy SkipVerify peers are accepted without an account or managed policy.
 func (s *secureService) HandshakeInbound(ctx context.Context, conn io.ReadWriteCloser, peerId string) (cctx context.Context, err error) {
 	checker := s.inboundChecker
 	if CtxIsAccountCheckAllowed(ctx) {
@@ -153,6 +158,7 @@ func (s *secureService) HandshakeInbound(ctx context.Context, conn io.ReadWriteC
 	cctx = peer.CtxWithIdentity(cctx, res.Identity)
 	cctx = peer.CtxWithClientVersion(cctx, res.ClientVersion)
 	cctx = peer.CtxWithProtoVersion(cctx, res.ProtoVersion)
+	cctx = ctxWithManagedReadPolicy(cctx, res.ManagedReadPolicy)
 	return
 }
 
@@ -170,7 +176,7 @@ func (s *secureService) HandshakeOutbound(ctx context.Context, conn io.ReadWrite
 	if CtxIsAccountCheckAllowed(ctx) || len(confTypes) > 0 {
 		checker = s.peerSignVerifier
 	} else {
-		checker = s.noVerifyChecker
+		checker = s.opportunisticChecker
 	}
 	res, err := handshake.OutgoingHandshake(ctx, conn, peerId, checker)
 	if err != nil {
@@ -181,6 +187,7 @@ func (s *secureService) HandshakeOutbound(ctx context.Context, conn io.ReadWrite
 	cctx = peer.CtxWithIdentity(cctx, res.Identity)
 	cctx = peer.CtxWithClientVersion(cctx, res.ClientVersion)
 	cctx = peer.CtxWithProtoVersion(cctx, res.ProtoVersion)
+	cctx = ctxWithManagedReadPolicy(cctx, res.ManagedReadPolicy)
 	return cctx, nil
 }
 
