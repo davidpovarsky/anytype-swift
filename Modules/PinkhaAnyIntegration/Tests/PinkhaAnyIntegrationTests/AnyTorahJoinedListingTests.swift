@@ -11,7 +11,16 @@ import PinkhaAnyIntegration
 struct AnyTorahJoinedListingTests {
     @Test func movingReadinessRetriesWholeCaptureBeforePublishingCanonicalRecords() async throws {
         let first = try joinedOperation("1", itemID: "first")
-        let second = try joinedOperation("2", itemID: "second")
+        // Context links share semantic identity by source, regardless of item ID.
+        // This retry control needs two distinct original canonical sources.
+        let secondItem = TorahAssociationItem(id: "second", kind: .ref, role: .context, providerID: "sefaria",
+            externalID: "Genesis.1.2", canonicalKey: "Genesis 1:2", labelHe: "בראשית")
+        let secondPayload = try TorahAssociationPayloadCodec().encodeCanonicalDocument(.init(records: [
+            .init(location: .init(spaceId: "space", target: .object(objectId: "document")), item: secondItem)
+        ]))
+        let second = try AnyTorahOperation(operationID: String(repeating: "2", count: 32),
+            spaceID: "space", authorID: "account", kind: .add, targetObjectID: "document",
+            providerID: secondItem.providerID, canonicalRef: secondItem.canonicalKey, payload: secondPayload)
         let store = JoinedListingStore(try [joinedSnapshot("a", [first]),
             joinedSnapshot("b", [first, second]), joinedSnapshot("b", [first, second]),
             joinedSnapshot("b", [first, second])])
