@@ -364,12 +364,12 @@ func torahQuoteVerifiedBatch(ctx context.Context, epoch *structuralVerifiedEdito
 }
 
 func structuralEditorRequestBatch(ctx context.Context, epoch *structuralVerifiedEditorEpoch, request StructuralEditorGroupRequest) (
-	*structuralEditorLifecycleData, crdt.StructuralProjectionBatch, error) {
-	if request.grammar == torahQuoteEditorGroup {
-		data, _, batch, err := torahQuoteVerifiedBatch(ctx, epoch, request.SeedLimits, request.Limits)
-		return data, batch, err
+	*structuralEditorLifecycleData, []structural.TorahQuoteEffect, crdt.StructuralProjectionBatch, error) {
+	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup {
+		return torahQuoteVerifiedBatch(ctx, epoch, request.SeedLimits, request.Limits)
 	}
-	return structuralEditorVerifiedBatch(epoch, request.SeedLimits, request.Limits)
+	data, batch, err := structuralEditorVerifiedBatch(epoch, request.SeedLimits, request.Limits)
+	return data, nil, batch, err
 }
 
 func torahQuotePreparedPreflight(current *structuralEditorGroupCurrent, entry *migrationintent.PreparedStructuralEditorGroup,

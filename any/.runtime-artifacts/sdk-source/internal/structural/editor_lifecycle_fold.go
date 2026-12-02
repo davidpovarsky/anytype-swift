@@ -324,7 +324,14 @@ func admitEditorLifecycleWindowWithTorah(base Checkpoint, nodes []NativeCausalNo
 				return bad(ErrInput)
 			}
 			var used int
-			e, used, err = decodeEditorLifecycle(base.Scope, ch, l)
+			if quotes != nil && quotes.preparedID == node.ChangeID {
+				// Only the closed complete-window candidate builder selects
+				// this ORIGINAL unpositioned v2 decoder. Stored rows remain
+				// subject to the unchanged native-position decoder.
+				e, used, err = decodePreparedEditorLifecycle(base.Scope, ch, l)
+			} else {
+				e, used, err = decodeEditorLifecycle(base.Scope, ch, l)
+			}
 			if err != nil { return bad(err) }
 			total += used
 			if total > l.TotalBytes { return bad(ErrLimit) }

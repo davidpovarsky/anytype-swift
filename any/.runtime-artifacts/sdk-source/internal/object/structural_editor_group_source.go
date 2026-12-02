@@ -34,6 +34,19 @@ type StructuralEditorGroupSource struct {
 func (o *Object) CaptureStructuralEditorGroupSource(ctx context.Context,epochCID string,
 	rowIDs []string,historyLimits StructuralHistoryLimits,seedLimits crdt.StructuralSeedLimits,
 	limits structural.Limits) (*StructuralEditorGroupSource,error) {
+	value,err:=o.captureStructuralEditorGroupSource(ctx,epochCID,rowIDs,historyLimits,seedLimits,limits,originalEditorGroup)
+	if err!=nil { return nil,err }
+	return value.source,nil
+}
+
+// The original and complete capture share one locked native capture and guard
+// extraction. Only the closed additive entry point can request the full window.
+func (o *Object) captureStructuralEditorGroupSource(ctx context.Context,epochCID string,
+	rowIDs []string,historyLimits StructuralHistoryLimits,seedLimits crdt.StructuralSeedLimits,
+	limits structural.Limits,admission structuralEditorGroupGrammar) (*structuralEditorCapturedSource,error) {
+	if admission!=originalEditorGroup && admission!=completeWindowEditorGroup {
+		return nil,ErrStructuralEditorGroupSource
+	}
 	if ctx==nil || o==nil || o.tree==nil || !structuralHistoryID(epochCID) ||
 		!historyLimits.valid() || !seedLimits.Valid() || !structuralSeedCellLimits(limits) {
 		return nil,ErrStructuralEditorGroupSource
@@ -57,12 +70,20 @@ func (o *Object) CaptureStructuralEditorGroupSource(ctx context.Context,epochCID
 		return nil,ErrStructuralEditorEpoch
 	}
 	if err:=o.GuardReadyLocked(ctx);err!=nil { return nil,err }
+	completeACLHead:=""
+	if admission==completeWindowEditorGroup {
+		var err error
+		completeACLHead,err=o.torahQuoteReaderFenceLocked(ctx,tree,"")
+		if err!=nil { return nil,err }
+		if err=o.torahQuoteManagedOwnerLocked(ctx,tree);err!=nil { return nil,err }
+	}
     sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
     if sourceACLErr!=nil{return nil,sourceACLErr}
 	epoch,err:=o.verifyStructuralEditorEpochAtTreeLocked(ctx,tree,epochCID,
 		historyLimits,seedLimits,limits)
 	if err!=nil { return nil,err }
-	data,batch,err:=structuralEditorVerifiedBatch(epoch,seedLimits,limits)
+	data,effects,batch,err:=structuralEditorRequestBatch(ctx,epoch,StructuralEditorGroupRequest{
+		grammar:admission,SeedLimits:seedLimits,Limits:limits})
 	if err!=nil { return nil,err }
 	if !data.fold.Checked.FinalStateAccepted || data.materialization==nil {
 		return nil,ErrStructuralEditorViewUnavailable
@@ -107,8 +128,19 @@ func (o *Object) CaptureStructuralEditorGroupSource(ctx context.Context,epochCID
 	position:=o.ctrl.StructuralProjectionPosition()
 	snapshot,err:=o.structuralEditorRefreshLocked(ctx,batch,position)
 	if err!=nil { return nil,err }
-	read,err:=structuralEditorReadObservation(epoch,data,snapshot)
-	if err!=nil { return nil,err }
+	var read *StructuralEditorProjectionRead
+	var window *TorahQuoteAssociationRead
+	if admission==completeWindowEditorGroup {
+		window,err=torahQuoteReadObservation(epoch,data,effects,snapshot)
+		if err!=nil { return nil,err }
+		read=window.Editor
+		reachable:=make(map[string]bool,len(read.Blocks))
+		for _,block:=range read.Blocks { reachable[block.ID]=true }
+		for _,id:=range ownedIDs { if !reachable[id] { return nil,ErrStructuralEditorGroupSource } }
+	} else {
+		read,err=structuralEditorReadObservation(epoch,data,snapshot)
+		if err!=nil { return nil,err }
+	}
 	if err=ctx.Err();err!=nil { return nil,err }
 	if !o.structuralReplayOwnsTreeLocked(tree) || o.closed || o.deleted ||
 		o.ctrl.StructuralProjectionPosition()!=position ||
@@ -116,10 +148,13 @@ func (o *Object) CaptureStructuralEditorGroupSource(ctx context.Context,epochCID
 		return nil,ErrStructuralEditorEpoch
 	}
     if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return nil,sourceACLErr}
-	return &StructuralEditorGroupSource{
+	if admission==completeWindowEditorGroup {
+		if _,err=o.torahQuoteReaderFenceLocked(ctx,tree,completeACLHead);err!=nil { return nil,err }
+	}
+	return &structuralEditorCapturedSource{source:&StructuralEditorGroupSource{
 		Contract:StructuralEditorGroupSourceContract,Read:read,Guards:guards,
 		GuardLogicalBytes:logicalBytes,
-	},nil
+	},window:window},nil
 }
 
 

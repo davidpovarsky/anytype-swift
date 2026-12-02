@@ -10,17 +10,19 @@ import (
 	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
 )
 
-// Closed private format selection changes encoding only. The original Object
-// owner/current ACL/frontier/first-envelope journal/append guards remain required.
+// Closed private admission selects the payload and complete proof window.
+// Complete-window editing keeps original v2 payload bytes. Every mode retains
+// the original owner/current ACL/frontier/first-envelope journal/append guards.
 type structuralEditorGroupGrammar uint8
 
 const (
 	originalEditorGroup structuralEditorGroupGrammar = iota
 	torahQuoteEditorGroup
+	completeWindowEditorGroup
 )
 
 func (g structuralEditorGroupGrammar) valid() bool {
-	return g == originalEditorGroup || g == torahQuoteEditorGroup
+	return g == originalEditorGroup || g == torahQuoteEditorGroup || g == completeWindowEditorGroup
 }
 func (g structuralEditorGroupGrammar) dataVersion() string {
 	if g == torahQuoteEditorGroup {
@@ -35,6 +37,9 @@ func (g structuralEditorGroupGrammar) dataType() string {
 	return structural.EditorLifecycleNativeDataType
 }
 func (g structuralEditorGroupGrammar) journalContract() string {
+	if g == completeWindowEditorGroup {
+		return migrationintent.StructuralEditorCompleteJournalContract
+	}
 	if g == torahQuoteEditorGroup {
 		return migrationintent.TorahQuoteJournalContract
 	}
@@ -44,6 +49,10 @@ func (g structuralEditorGroupGrammar) fingerprint(journal *migrationintent.Store
 	entry *migrationintent.PreparedStructuralEditorGroup) (string, error) {
 	if !g.valid() {
 		return "", ErrStructuralEditorGroupRecord
+	}
+	if g == completeWindowEditorGroup {
+		return journal.StructuralEditorCompleteFingerprint(entry.Binding, entry.EpochCID, entry.SeedActivationCID,
+			entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload)
 	}
 	if g == torahQuoteEditorGroup {
 		return journal.TorahQuoteFingerprint(entry.Binding, entry.EpochCID, entry.SeedActivationCID,
@@ -57,6 +66,9 @@ func (g structuralEditorGroupGrammar) load(ctx context.Context, journal *migrati
 	if !g.valid() {
 		return nil, ErrStructuralEditorGroupRecord
 	}
+	if g == completeWindowEditorGroup {
+		return journal.LoadStructuralEditorComplete(ctx, binding)
+	}
 	if g == torahQuoteEditorGroup {
 		return journal.LoadTorahQuote(ctx, binding)
 	}
@@ -66,6 +78,9 @@ func (g structuralEditorGroupGrammar) reserve(ctx context.Context, journal *migr
 	entry *migrationintent.PreparedStructuralEditorGroup) (*migrationintent.PreparedStructuralEditorGroup, error) {
 	if !g.valid() {
 		return nil, ErrStructuralEditorGroupRecord
+	}
+	if g == completeWindowEditorGroup {
+		return journal.ReserveStructuralEditorComplete(ctx, entry)
 	}
 	if g == torahQuoteEditorGroup {
 		return journal.ReserveTorahQuote(ctx, entry)
@@ -88,7 +103,7 @@ func (o *Object) structuralEditorRequestOwnerLocked(ctx context.Context, tree ob
 	if !request.grammar.valid() {
 		return ErrStructuralEditorGroupRecord
 	}
-	if request.grammar == torahQuoteEditorGroup {
+	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup {
 		if err := o.torahQuoteManagedOwnerLocked(ctx, tree); err != nil {
 			return err
 		}

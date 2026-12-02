@@ -157,7 +157,23 @@ func structuralKeyboardJoinCompatible(a,b space.StructuralEditorGuard) bool {
 
 func CaptureStructuralKeyboard(ctx context.Context,service space.StructuralEditorService,in StructuralKeyboardRequest) (
 	*StructuralKeyboardProposal,error) {
-	if service==nil || in.Contract!=StructuralKeyboardContract || in.ObjectID=="" || in.BlockID=="" ||
+	if service==nil { return nil,structuralKeyboardRefusal("identity or bound") }
+	rowIDs,err:=structuralKeyboardCaptureRows(in)
+	if err!=nil { return nil,err }
+	captured,err:=service.CaptureStructuralEditorPreparation(ctx,space.StructuralEditorPreparationCapture{
+		Contract:space.StructuralEditorServiceContract,ObjectID:in.ObjectID,EpochCID:in.EpochCID,
+		OperationID:in.OperationID,RowIDs:rowIDs,
+	})
+	if err!=nil { return nil,err }
+	if captured==nil || captured.Source==nil || captured.Source.Read==nil ||
+		!captured.CurrentStoreWriterCheckedAtCapture || captured.CurrentWriterLeaseGranted {
+		return nil,space.ErrStructuralEditorUnavailable
+	}
+	return structuralKeyboardFromCapture(in,captured)
+}
+
+func structuralKeyboardCaptureRows(in StructuralKeyboardRequest) ([]string,error) {
+	if in.Contract!=StructuralKeyboardContract || in.ObjectID=="" || in.BlockID=="" ||
 		in.OperationID=="" || in.EpochCID=="" || len(in.DraftText)>65536 || len(in.PreviousDraftText)>65536 {
 		return nil,structuralKeyboardRefusal("identity or bound")
 	}
@@ -171,28 +187,29 @@ func CaptureStructuralKeyboard(ctx context.Context,service space.StructuralEdito
 		in.PreviousRawText!="" || in.PreviousDraftText!="" {
 		return nil,structuralKeyboardRefusal("unexpected previous row")
 	}
-	captured,err:=service.CaptureStructuralEditorPreparation(ctx,space.StructuralEditorPreparationCapture{
-		Contract:space.StructuralEditorServiceContract,ObjectID:in.ObjectID,EpochCID:in.EpochCID,
-		OperationID:in.OperationID,RowIDs:rowIDs,
-	})
-	if err!=nil { return nil,err }
-	if captured==nil || captured.Source==nil || captured.Source.Read==nil ||
-		!captured.CurrentStoreWriterCheckedAtCapture || captured.CurrentWriterLeaseGranted {
-		return nil,space.ErrStructuralEditorUnavailable
-	}
-	return structuralKeyboardFromCapture(in,captured)
+	return rowIDs,nil
 }
 
 func structuralKeyboardFromCapture(in StructuralKeyboardRequest,captured *space.StructuralEditorPreparationSource) (
 	*StructuralKeyboardProposal,error) {
 	if captured==nil || captured.Source==nil || captured.Source.Read==nil { return nil,space.ErrStructuralEditorUnavailable }
-	read:=captured.Source.Read
-	if read.Contract!=space.StructuralEditorServiceContract || read.Grammar!="pinkha-structural-editor-v2" ||
+	return structuralKeyboardFromRead(in,captured.Source.Read,captured.Binding,captured.Source.Guards,"pinkha-structural-editor-v2")
+}
+
+// The two explicit adapters share original selection, lossless field-copy and
+// allocator behavior. This helper neither changes the read grammar nor grants
+// admission; prepare independently validates the complete native window.
+func structuralKeyboardFromRead(in StructuralKeyboardRequest,read *space.StructuralEditorRead,
+	binding space.StructuralEditorBinding,capturedGuards []space.StructuralEditorGuard,grammar string) (*StructuralKeyboardProposal,error) {
+	if read==nil || (grammar!="pinkha-structural-editor-v2" && grammar!=space.TorahQuoteEditorGrammar) {
+		return nil,space.ErrStructuralEditorUnavailable
+	}
+	if read.Contract!=space.StructuralEditorServiceContract || read.Grammar!=grammar ||
 		read.ObjectID!=in.ObjectID || read.EpochCID!=in.EpochCID || read.ProjectionSHA256!=in.ExpectedProjectionSHA256 ||
 		!structuralKeyboardSameSet(read.NativeFrontier,in.ExpectedNativeParents) ||
 		!read.CurrentSignedFrontierVerified || !read.WholeGroupSemanticsVerified || !read.AtomicallyPublished ||
-		!read.Provisional || read.CurrentWriterLeaseGranted || captured.Binding.ObjectID!=in.ObjectID ||
-		captured.Binding.OperationID!=in.OperationID || captured.Binding.SpaceID!=read.SpaceID {
+		!read.Provisional || read.CurrentWriterLeaseGranted || binding.ObjectID!=in.ObjectID ||
+		binding.OperationID!=in.OperationID || binding.SpaceID!=read.SpaceID {
 		return nil,structuralKeyboardRefusal("stale captured projection")
 	}
 	var block,previous *space.StructuralEditorBlock
@@ -213,7 +230,7 @@ func structuralKeyboardFromCapture(in StructuralKeyboardRequest,captured *space.
 		}
 	}
 	guards:=map[string]space.StructuralEditorGuard{}
-	for _,guard:=range captured.Source.Guards {
+	for _,guard:=range capturedGuards {
 		if !guard.Whole || guards[guard.ID].ID!="" { return nil,structuralKeyboardRefusal("whole guards") }
 		guards[guard.ID]=guard
 	}
@@ -221,7 +238,7 @@ func structuralKeyboardFromCapture(in StructuralKeyboardRequest,captured *space.
 	if !ok || guard.StateWriter!=block.StateWriter { return nil,structuralKeyboardRefusal("guard identity") }
 	left,right,err:=structuralKeyboardRange(in.DraftText,in.SelectionUTF16,in.SelectionLengthUTF16)
 	if err!=nil { return nil,err }
-	group:=space.StructuralEditorGroup{Epoch:read.EpochCID,Kind:space.StructuralEditorEdit,Guards:captured.Source.Guards}
+	group:=space.StructuralEditorGroup{Epoch:read.EpochCID,Kind:space.StructuralEditorEdit,Guards:capturedGuards}
 	out:=&StructuralKeyboardProposal{Contract:StructuralKeyboardContract,Request:in,FocusID:in.BlockID,
 		FocusUTF16:in.SelectionUTF16,CurrentStoreWriterCheckedAtCapture:true,CurrentWriterLeaseGranted:false}
 	textField:=structuralKeyboardCell("value","text")
@@ -262,7 +279,7 @@ func structuralKeyboardFromCapture(in StructuralKeyboardRequest,captured *space.
 	default:return nil,structuralKeyboardRefusal("action")
 	}
 	out.Input=space.StructuralEditorGroupInput{
-		Contract:space.StructuralEditorServiceContract,Binding:captured.Binding,EpochCID:read.EpochCID,
+		Contract:space.StructuralEditorServiceContract,Binding:binding,EpochCID:read.EpochCID,
 		SeedActivationCID:read.SeedActivationCID,ExpectedSeedSHA256:read.SeedSHA256,
 		ExpectedProjectionSHA256:read.ProjectionSHA256,ExpectedNativeParents:append([]string(nil),read.NativeFrontier...),
 		Group:group,

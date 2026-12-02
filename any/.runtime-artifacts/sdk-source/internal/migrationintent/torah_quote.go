@@ -2,10 +2,10 @@ package migrationintent
 
 import "context"
 
-// A closed second payload protocol uses the SAME original operation key,
-// collection, transaction, first-envelope reservation and durability barrier.
-// The two public method sets never adopt one another's stored grammar. This
-// supplies no signature, current ACL, native projection or append authority.
+// Closed admission pairs use the SAME original operation key, collection,
+// transaction, first-envelope reservation and durability barrier. Original v2,
+// quote, and complete-window methods never adopt another admission's first
+// reservation. This supplies no signature, ACL, projection or append authority.
 const TorahQuoteJournalContract = "pinkha-torah-quote-journal-v1"
 const TorahQuoteGrammar = "pinkha-torah-quote-insertion-v1"
 
@@ -19,7 +19,7 @@ func torahQuoteGroupFormat() structuralGroupJournalFormat {
 }
 
 func (f structuralGroupJournalFormat) valid() bool {
-	return f == originalStructuralGroupFormat() || f == torahQuoteGroupFormat()
+	return f == originalStructuralGroupFormat() || f == torahQuoteGroupFormat() || f == structuralEditorCompleteFormat()
 }
 
 // Keep original package-level helpers available to its existing controls.

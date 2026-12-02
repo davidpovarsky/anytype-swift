@@ -37,6 +37,12 @@ type structuralHTTPEnvelope struct {
 
 func structuralHTTPRoute(path string) bool {
 	switch path {
+    case "/v1"+structuralHTTPPrefix+"/complete/capture",
+        "/v1"+structuralHTTPPrefix+"/complete/keyboard",
+        "/v1"+structuralHTTPPrefix+"/complete/prepare",
+        "/v1"+structuralHTTPPrefix+"/complete/commit",
+        "/v1"+structuralHTTPPrefix+"/complete/status":
+        return true
     case "/v1"+structuralHTTPPrefix+"/torah-quote/capture",
         "/v1"+structuralHTTPPrefix+"/torah-quote/prepare",
         "/v1"+structuralHTTPPrefix+"/torah-quote/commit",
@@ -66,6 +72,9 @@ func structuralHTTPRoute(path string) bool {
 }
 
 func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
+    for _,role:=range []string{"capture","keyboard","prepare","commit","status"} {
+        g.POST(structuralHTTPPrefix+"/complete/"+role,d.structuralCompleteHTTPCall)
+    }
     for _,role:=range []string{"capture","prepare","commit","status","read"} {
         g.POST(structuralHTTPPrefix+"/torah-quote/"+role,d.torahQuoteHTTPCall)
     }
@@ -80,6 +89,7 @@ func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
 // Use only the Space from the already captured account/run gate. The optional
 // interface belongs to that Space's actual object service and parent Store.
 type structuralHTTPServiceSet struct {
+    complete space.StructuralEditorCompleteService
     torahQuote space.TorahQuoteInsertionService
 	editor space.StructuralEditorService
 	activation space.StructuralActivationRecordService
@@ -99,7 +109,8 @@ func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet
 	}
 	inverse,_:=sp.Objects().(space.StructuralEditorInverseService)
     torahQuote,_:=sp.Objects().(space.TorahQuoteInsertionService)
-	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote},nil,false
+    complete,_:=sp.Objects().(space.StructuralEditorCompleteService)
+	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote,complete:complete},nil,false
 }
 
 func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
