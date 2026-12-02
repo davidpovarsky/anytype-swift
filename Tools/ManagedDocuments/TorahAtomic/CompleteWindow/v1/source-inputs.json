@@ -7,7 +7,7 @@
     "409d7d4cf0d44fb7a0e905385a446cbf523f759b",
     "91ea7607c35983cc97919385579858cdd053b534"
   ],
-  "branch": "experiment/pro02-structural-complete-window-capabilities-20261202",
+  "branch": "experiment/pro02-structural-complete-window-vectors-20261202",
   "sourceCommitLocator": "The Git commit containing this manifest; no self-referential source hash is asserted.",
   "publicContract": "pinkha-structural-editor-complete-window-v1",
   "journalContract": "pinkha-structural-editor-complete-window-journal-v1",
@@ -161,8 +161,8 @@
     },
     {
       "path": "any/internal/pinkha/migrationnative/structural_editor_complete_store_test.go",
-      "bytes": 10636,
-      "sha256": "50ec5144c73b52c686a29c7279e0c5c90748ca37162b0b1ef382b629d2e0701f",
+      "bytes": 11710,
+      "sha256": "f646a4c8f8317fcc620530590e547fc16c44263df98cf4bba4ba445cd830f3a7",
       "new": true,
       "kind": "new-control",
       "fileMode": "0o664",
@@ -203,6 +203,24 @@
       "kind": "source-document",
       "fileMode": "0o664",
       "gitMode": "100644"
+    },
+    {
+      "path": "any/internal/pinkha/migrationnative/structural_editor_complete_vectors_test.go",
+      "new": true,
+      "kind": "test-export-helper",
+      "fileMode": "0o664",
+      "gitMode": "100644",
+      "bytes": 10987,
+      "sha256": "e9e97844d5704b26e976a16cc930d31a2a29b9e952ee3f7ce5ffcf2a16fd8d62"
+    },
+    {
+      "path": "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/v1/DTO-EXPORT.md",
+      "new": true,
+      "kind": "source-document",
+      "fileMode": "0o664",
+      "gitMode": "100644",
+      "bytes": 9339,
+      "sha256": "cfa4f9f621a9f28cd5c7d205b9f554024599eeb608fdad37181c4bfd3a502b2c"
     }
   ],
   "baselineModifiedSources": [
@@ -423,7 +441,7 @@
     "runtime": false,
     "apple": false,
     "publication": false,
-    "sourceSyntaxOnly": "Parent 4344 retains its original gofmt/diff-only observation. This successor is source/diff review only; no compiler, tests, runtime or publication."
+    "sourceSyntaxOnly": "Two owned Go test leaves formatted with original cached Go 1.27.4 gofmt; git diff --check only. No compiler, tests, runtime, Apple or publication."
   },
   "retainedOriginalAttempt": {
     "sourceCommit": "d97506d0fa73cdd5df7a9a47325663f1104d57bd",
@@ -456,15 +474,61 @@
     "Sparse authoring checkout is not a full original compilation closure"
   ],
   "sourceRevision": {
-    "parentCommit": "4344bafc1e4637d42a5ef60dcf0d53fa7d374dab",
-    "parentManifestSHA256": "e8ec6cfd891f653b8157a0a49e54ca7cd384edd79cde454556e9d169bf79ed17",
-    "scope": "Six additive capability fields; public receipt documentation correction; refreshed source manifest. Original complete-window production and controls unchanged.",
+    "parentCommit": "23bf8c031bf673f1dc245c510aa9f0e663417dc1",
+    "parentManifestSHA256": "3f52dec99b232eb6bf8d84f775814906402ba01d30f55291c9bba11d71737bb4",
+    "scope": "Existing two-case complete ANY Store method retains nine actual public DTO observations per root kind; new bounded optional exporter and guide; source-manifest maintenance only. Production and selected method set unchanged.",
     "changedPaths": [
-      "any/internal/server/handlers_pinkha_structural.go",
-      "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/v1/CONTRACT.md",
+      "any/internal/pinkha/migrationnative/structural_editor_complete_store_test.go",
+      "any/internal/pinkha/migrationnative/structural_editor_complete_vectors_test.go",
+      "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/v1/DTO-EXPORT.md",
       "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/v1/source-inputs.json"
-    ]
+    ],
+    "parentTestSHA256": "50ec5144c73b52c686a29c7279e0c5c90748ca37162b0b1ef382b629d2e0701f"
   },
   "publicRecordContract": "pinkha-structural-editor-service-v2",
-  "internalRecordContract": "pinkha-structural-editor-prepared-record-v2"
+  "internalRecordContract": "pinkha-structural-editor-prepared-record-v2",
+  "priorSourceRevisions": [
+    {
+      "parentCommit": "4344bafc1e4637d42a5ef60dcf0d53fa7d374dab",
+      "parentManifestSHA256": "e8ec6cfd891f653b8157a0a49e54ca7cd384edd79cde454556e9d169bf79ed17",
+      "scope": "Six additive capability fields; public receipt documentation correction; refreshed source manifest. Original complete-window production and controls unchanged.",
+      "changedPaths": [
+        "any/internal/server/handlers_pinkha_structural.go",
+        "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/v1/CONTRACT.md",
+        "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/v1/source-inputs.json"
+      ]
+    }
+  ],
+  "publicDTOExport": {
+    "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+    "contract": "pinkha-structural-complete-window-native-vectors-v1",
+    "inputContract": "pinkha-structural-complete-window-native-vector-input-v1",
+    "selector": "TestStructuralEditorCompleteActualANYStoreEditingAfterQuote",
+    "rootKinds": [
+      "creation-v2",
+      "source-v1"
+    ],
+    "roles": [
+      "beforeRead",
+      "request",
+      "proposal",
+      "prepared",
+      "stored",
+      "read",
+      "statusAfterReopen",
+      "replayed",
+      "readAfterReopen"
+    ],
+    "files": 18,
+    "maxInputBytes": 8192,
+    "maxFileBytes": 12582912,
+    "maxAggregateDTOBytes": 67108864,
+    "maxManifestBytes": 65536,
+    "outputAfterBothSubtestsAndCleanupOnly": true,
+    "publicCorpusProduced": false,
+    "nativeMutationsAdded": false,
+    "httpEnvelopeExported": false,
+    "capabilityMapExported": false,
+    "qualificationAuthority": "External actual successful runner source/input/result/log/manifest custody plus root review; never the labels or manifest alone"
+  }
 }
