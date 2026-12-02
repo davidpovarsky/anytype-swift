@@ -75,6 +75,7 @@ final class AnyManagedStructuralNativeTests: XCTestCase {
             try await AnyStructuralIntentJournal.removeAccountData(accountID: account.id)
             try await evidence.cleanupCompleted("original-structural-journal")
             try FileManager.default.removeItem(at: directory)
+            try await evidence.cleanupCompleted("synthetic-native-directory")
             let receipt = try await evidence.finish(status: "passed", errorType: nil,
                                                     assertionCount: run.totalFailureCount)
             Self.attach(receipt, to: self)
@@ -608,6 +609,11 @@ private actor ManagedStructuralNativeEvidence {
             "nativeCommit": PinkhaUnifiedManagedStructuralRuntimeProfile.anyCommit,
             "sourceManifestSHA256": PinkhaUnifiedManagedStructuralRuntimeProfile.sourceManifestSHA256,
             "evidenceHashes": hashes, "completedCleanup": completedCleanup,
+            "fixtureDirectoryExists": FileManager.default.fileExists(atPath: directory.path),
+            "privateEvidenceDirectoryExists": FileManager.default.fileExists(atPath: privateDirectory.path),
+            "privateEvidenceFilesExist": Dictionary(uniqueKeysWithValues: hashes.keys.sorted().map {
+                ($0, FileManager.default.fileExists(atPath: privateDirectory.appendingPathComponent($0).path))
+            }),
             "fixtureDirectory": directory.path, "retentionPolicy": "preserve-original-synthetic-owner-on-failure",
             "productionRuntimeQualified": false, "productionKeyboardActivated": false,
             "remoteAcknowledgement": false, "threeApplicationAcceptance": false,
