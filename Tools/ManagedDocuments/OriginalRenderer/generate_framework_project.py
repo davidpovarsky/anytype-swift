@@ -31,6 +31,34 @@ NATIVE_PROFILES = {
         "nativeSourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
         "nativeSourceManifestSHA256": "bb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a",
     },
+    "verified-unified-managed-complete-v1": {
+        "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedCompleteRuntimeProfile.swift",
+        "profileType": "PinkhaUnifiedManagedCompleteRuntimeProfile",
+        "compilationCondition": "PINKHA_MANAGED_COMPLETE_RUNTIME",
+        "nativeSourceCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+        "nativeSourceManifestSHA256": "9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f",
+        "nativeSourceProfileSHA256": "8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba",
+        "nativeArtifactPath": "Dependencies/ManagedCompleteMiddleware/Lib.xcframework",
+        "nativeBinaryOwner": "ProtobufMessages.Lib",
+        "nativeEntryPoint": "MobileStartBoundWithManagedReadPolicy",
+        "nativeEntryPointArgumentCount": 8,
+        "abiCompilationCondition": "PINKHA_MANAGED_NETWORK_RUNTIME",
+        "expectedProfileSHA256": "5511c205806f2badc325bc54f243469174544030d71635b8f5e4ab3b7736cd88",
+        "sourceBindings": [
+            {
+                "path": "Modules/ProtobufMessages/Package.swift",
+                "sha256": "657e81b6080842b246889feca5abd5cf6b5baa1d3d7f467bcef6cfb76ff577e3",
+            },
+            {
+                "path": "Modules/PinkhaAnyRuntime/Package.swift",
+                "sha256": "0254047ac77de82589f320d5196730410d998589566cc9d406d387cc2a08dc9d",
+            },
+            {
+                "path": "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
+                "sha256": "998103f52d8c40f4979391045900a709bb569df63c5fc964b7b8122bd11df453",
+            },
+        ],
+    },
 }
 MODULE = "PinkhaAnyOriginalEditor"
 HOST = MODULE + "Probe"
@@ -193,6 +221,14 @@ def main():
     )
     if any(declaration not in profile_text for declaration in expected_declarations):
         raise SystemExit("selected native profile source differs from the frozen contract")
+    # The complete profile binds the reviewed single-Lib owner and eight-input
+    # bridge source. This verifies source only, not an installed native binary.
+    if "sourceBindings" in native_profile:
+        if sha(profile_bytes) != native_profile["expectedProfileSHA256"]:
+            raise SystemExit("selected native profile body differs from the frozen contract")
+        for binding in native_profile["sourceBindings"]:
+            if sha(tracked_bytes(repo / binding["path"])) != binding["sha256"]:
+                raise SystemExit("selected native profile binding differs: " + binding["path"])
     native_profile["profileSHA256"] = sha(profile_bytes)
     native_profile["artifactAndRuntimeAcceptance"] = "NOT_VERIFIED_BY_GENERATOR"
     original = repo / "Anytype.xcodeproj/project.pbxproj"
