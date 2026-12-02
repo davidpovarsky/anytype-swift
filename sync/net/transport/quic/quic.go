@@ -10,14 +10,13 @@ import (
 	"time"
 
 	libp2crypto "github.com/libp2p/go-libp2p/core/crypto"
-	"github.com/libp2p/go-libp2p/core/peer"
-	libp2ptls "github.com/libp2p/go-libp2p/p2p/security/tls"
 	"github.com/quic-go/quic-go"
 	"go.uber.org/zap"
 
 	"github.com/anyproto/any-sync/app"
 	"github.com/anyproto/any-sync/app/logger"
 	"github.com/anyproto/any-sync/net/secureservice"
+	"github.com/anyproto/any-sync/net/secureservice/managedquic"
 	"github.com/anyproto/any-sync/net/transport"
 )
 
@@ -145,24 +144,9 @@ func (q *quicTransport) Dial(ctx context.Context, addr string) (mc transport.Mul
 		return nil, fmt.Errorf("libp2p tls handshake bug: no key")
 	}
 
-	remotePeerId, err := peer.IDFromPublicKey(remotePubKey)
-	if err != nil {
-		_ = qConn.CloseWithError(1, "")
-		_ = udpConn.Close()
-		return nil, err
-	}
-
-	stream, err := qConn.OpenStreamSync(ctx)
-	if err != nil {
-		_ = qConn.CloseWithError(1, err.Error())
-		_ = udpConn.Close()
-		return nil, err
-	}
-	defer func() {
-		_ = stream.Close()
-	}()
-
-	cctx, err := q.secure.HandshakeOutbound(ctx, stream, remotePeerId.String())
+	// The adapter reuses this concrete connection's original certificate
+	// proof and owns its handshake stream; no detached peer-ID assertion.
+	cctx, err := managedquic.HandshakeOutbound(ctx, q.secure, qConn)
 	if err != nil {
 		defer func() {
 			_ = qConn.CloseWithError(3, "outbound handshake failed")
@@ -202,24 +186,7 @@ func (q *quicTransport) acceptLoop(ctx context.Context, list *quic.Listener) {
 func (q *quicTransport) accept(conn *quic.Conn) (err error) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*time.Duration(q.conf.DialTimeoutSec))
 	defer cancel()
-	remotePubKey, err := libp2ptls.PubKeyFromCertChain(conn.ConnectionState().TLS.PeerCertificates)
-	if err != nil {
-		return err
-	}
-	remotePeerId, err := peer.IDFromPublicKey(remotePubKey)
-	if err != nil {
-		return err
-	}
-
-	// wait new stream for any handshake
-	stream, err := conn.AcceptStream(ctx)
-	if err != nil {
-		return err
-	}
-	defer func() {
-		_ = stream.Close()
-	}()
-	cctx, err := q.secure.HandshakeInbound(ctx, stream, remotePeerId.String())
+	cctx, err := managedquic.HandshakeInbound(ctx, q.secure, conn)
 	if err != nil {
 		defer func() {
 			_ = conn.CloseWithError(3, "inbound handshake failed")

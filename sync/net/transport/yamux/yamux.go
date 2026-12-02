@@ -122,14 +122,21 @@ func (y *yamuxTransport) Dial(ctx context.Context, addr string) (mc transport.Mu
 
 	ctx, cancel := context.WithTimeout(ctx, dialTimeout)
 	defer cancel()
-	cctx, err := y.secure.SecureOutbound(ctx, conn)
+	var cctx context.Context
+	payloadConn := conn
+	if streamSecure, ok := y.secure.(secureservice.StreamSecureService); ok {
+		cctx, payloadConn, err = streamSecure.SecureOutboundTransport(ctx, conn)
+	} else {
+		cctx, err = y.secure.SecureOutbound(ctx, conn)
+	}
 	if err != nil {
 		_ = conn.Close()
 		return nil, err
 	}
-	luc := connutil.NewLastUsageConn(connutil.NewTimeout(conn, time.Duration(y.conf.WriteTimeoutSec)*time.Second))
+	luc := connutil.NewLastUsageConn(connutil.NewTimeout(payloadConn, time.Duration(y.conf.WriteTimeoutSec)*time.Second))
 	sess, err := yamux.Client(luc, y.yamuxConf)
 	if err != nil {
+		_ = luc.Close()
 		return
 	}
 	mc = NewMultiConn(cctx, luc, addr, sess)
@@ -168,20 +175,30 @@ func (y *yamuxTransport) acceptLoop(ctx context.Context, list net.Listener) {
 func (y *yamuxTransport) accept(conn net.Conn) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(y.conf.DialTimeoutSec)*time.Second)
 	defer cancel()
-	cctx, err := y.secure.SecureInbound(ctx, conn)
+	var cctx context.Context
+	var err error
+	payloadConn := conn
+	if streamSecure, ok := y.secure.(secureservice.StreamSecureService); ok {
+		cctx, payloadConn, err = streamSecure.SecureInboundTransport(ctx, conn)
+	} else {
+		cctx, err = y.secure.SecureInbound(ctx, conn)
+	}
 	if err != nil {
 		log.Info("incoming connection handshake error", zap.Error(err), zap.String("remoteAddr", conn.RemoteAddr().String()))
+		_ = conn.Close()
 		return
 	}
-	luc := connutil.NewLastUsageConn(connutil.NewTimeout(conn, time.Duration(y.conf.WriteTimeoutSec)*time.Second))
+	luc := connutil.NewLastUsageConn(connutil.NewTimeout(payloadConn, time.Duration(y.conf.WriteTimeoutSec)*time.Second))
 	sess, err := yamux.Server(luc, y.yamuxConf)
 	if err != nil {
 		log.Info("incoming connection yamux session error", zap.Error(err), zap.String("remoteAddr", conn.RemoteAddr().String()))
+		_ = luc.Close()
 		return
 	}
 	mc := NewMultiConn(cctx, luc, conn.RemoteAddr().String(), sess)
 	if err = y.accepter.Accept(mc); err != nil {
 		log.Info("connection accept error", zap.Error(err), zap.String("remoteAddr", conn.RemoteAddr().String()))
+		_ = mc.Close()
 	}
 }
 
