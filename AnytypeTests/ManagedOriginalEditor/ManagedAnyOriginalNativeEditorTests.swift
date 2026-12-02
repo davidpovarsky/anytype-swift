@@ -20,6 +20,13 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
             XCTFail("This immutable acceptance input requires the original d527 artifact.")
             throw JourneyFailure.wrongNativeProfile
         }
+        // Use the real hosted application's foreground scene. A detached
+        // UIWindow must not stand in for a UIKit scene/first-responder lifetime.
+        try await waitUntil("The original test host has no active UIKit scene.") {
+            Self.foregroundHostScene() != nil
+        }
+        let hostScene = try XCTUnwrap(Self.foregroundHostScene())
+        let previousKeyWindow = try XCTUnwrap(hostScene.windows.first { $0.isKeyWindow })
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(
             "original-anytype-native-ui-" + UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -33,7 +40,6 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
         var reference: UnifiedDocumentReference?
         var mount: AnyManagedOriginalEditorMount?
         var window: UIWindow?
-        let previousKeyWindow = UIApplication.shared.windows.first { $0.isKeyWindow }
         var stage = "native-account-space"
         var acknowledgements: [UnifiedAcknowledgement] = []
         var hostErrors: [String] = []
@@ -92,7 +98,8 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
             XCTAssertTrue(original.viewController is EditorPageController)
             XCTAssertEqual(original.reference, document)
             XCTAssertTrue(original.editableNativeBlockIDs.contains(paragraph.id))
-            let actualWindow = UIWindow(frame: UIScreen.main.bounds)
+            let actualWindow = UIWindow(windowScene: hostScene)
+            actualWindow.frame = hostScene.coordinateSpace.bounds
             actualWindow.rootViewController = UINavigationController(rootViewController: original.viewController)
             actualWindow.makeKeyAndVisible()
             window = actualWindow
@@ -177,7 +184,7 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
             await lifetime.drain()
             window?.isHidden = true
             window?.rootViewController = nil
-            previousKeyWindow?.makeKeyAndVisible()
+            previousKeyWindow.makeKeyAndVisible()
             try await application.closeSpace()
             await application.stop()
             stage = "completed-awaiting-XCTest-result"
@@ -195,7 +202,7 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
             await lifetime.drain()
             window?.isHidden = true
             window?.rootViewController = nil
-            previousKeyWindow?.makeKeyAndVisible()
+            previousKeyWindow.makeKeyAndVisible()
             try? await application.closeSpace()
             await application.stop()
             _ = mount // Retain the original child until forced owner drain finishes.
@@ -204,6 +211,12 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
     }
 
     private enum JourneyFailure: Error { case deadline, hostError, wrongNativeProfile }
+
+    private static func foregroundHostScene() -> UIWindowScene? {
+        let candidates = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive && $0.windows.contains { $0.isKeyWindow } }
+        return candidates.count == 1 ? candidates[0] : nil
+    }
 
     private func waitUntil(_ message: String, _ condition: @MainActor () throws -> Bool) async throws {
         for _ in 0..<400 {
