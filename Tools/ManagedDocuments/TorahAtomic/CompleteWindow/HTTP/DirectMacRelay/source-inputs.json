@@ -18,16 +18,32 @@
       "sha256": "9ff044fc5f47817e396271961042c89f8328c472f04b7aea39a62685657a5cf1"
     },
     "ownedProcessGuard": {
-      "bytes": 25200,
+      "bytes": 25482,
       "calledDefinitions": [
         "OwnedBuildProcesses construction",
         "tracker.observe",
         "tracker.drain",
         "process_identity"
       ],
+      "independentSourceReview": {
+        "bytes": 11399,
+        "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/signed-uid-native-editor-review-r1/review.json",
+        "sha256": "d38264ad562934e416135d6e732b8ea1a937ef51e7b4352480c21794a59a940c"
+      },
+      "rootSourceReview": {
+        "bytes": 2610,
+        "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/signed-uid-root-source-review-r1/review.json",
+        "sha256": "a54357bb52b45bf072d0dbe5d549ba1b900e0987da0fbf740a1be8e9d1cf5c05"
+      },
+      "runtimeBlockReason": "Fresh root runtime admission and actual current prerequisites remain absent.",
       "runtimeBlocked": true,
-      "sha256": "68d108df7851cb356f288b4889ba5ba603c747eda36e3d537c494642e7ed8ce4",
-      "sourceCommit": "534e71820ced171eedc491bd4f3b615e25269949"
+      "selectedSignedUIDDataReceipt": {
+        "bytes": 1146,
+        "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/signed-uid-source-r1/test-result.json",
+        "sha256": "57cc0fdd9f24398436389184731049dd7906d4a078d18a641016c87674579f5f"
+      },
+      "sha256": "a82b4be9d0a9f7d696f39d5ec93bcd6e84bff644b81bb64dbad073b83f38198f",
+      "sourceCommit": "401d99343ad82df769d8c88b3ad3c65b455d5e2f"
     },
     "r7Darwin": {
       "bytes": 39448,
@@ -49,15 +65,30 @@
     "scope": "Existing R7 compile only; original FAIL retained; no transport admission.",
     "sha256": "290d04a509de100d0665317d7e6feb23ab9441276e54533d2c67134164d114e5"
   },
+  "guardCorrection": {
+    "actualRuntimeQualified": false,
+    "changedDefinition": "process_snapshot signed UID token observation only",
+    "originalBlockedRelayCommit": "0e28cbf91313556b53f75d4e53821b8eb6b84f73",
+    "originalFailureRetained": true,
+    "otherQualifiedDefinitionsUnchanged": 17,
+    "ownedUID501Unchanged": true,
+    "priorFailedGuard": {
+      "bytes": 25200,
+      "sha256": "68d108df7851cb356f288b4889ba5ba603c747eda36e3d537c494642e7ed8ce4",
+      "sourceCommit": "534e71820ced171eedc491bd4f3b615e25269949"
+    }
+  },
   "newRiskMocks": {
     "controllerImports": 0,
     "donorImports": 0,
     "newMethods": 5,
+    "originalSourceSHA256": "88eb9a31df28e487ddbc13598332b67f881f572d476bcda54c8674d264b97d4a",
     "realSubprocesses": 0,
     "result": {
       "bytes": 1768,
       "sha256": "c2f1e2b2b9c4f484154f438c9ab2af66715cb51892ca63931f01472f40e64e00"
     },
+    "reuseBasis": "Exact test bytes and all selected definitions/constants unchanged; the sole GUARD_PIN constant is outside the mock AST allowlist. The separately reviewed donor owns signed-UID DATA coverage.",
     "runs": 1,
     "selectors": [
       "test_one_forward_uses_same_port_and_closed_strict_alias",
@@ -65,20 +96,22 @@
       "test_private_copy_preserves_binary_and_refuses_short_or_overflow",
       "test_cleanup_joins_runtime_before_short_children_and_forward",
       "test_expiry_retains_unresolved_ownership_without_budget_reset"
-    ]
+    ],
+    "successorInvocations": 0,
+    "successorSourceSHA256": "eb913ff1e158cb95b90a2f4bf093ad4a6d9337191929f775914980e6817eb3a9"
   },
   "newSourceFiles": {
     "README.md": {
-      "bytes": 9350,
-      "sha256": "8d2335ed588c228e8a102ef7bb76bdf204d566e66a6a9c9354ea3820857af67a"
+      "bytes": 10338,
+      "sha256": "38a7439ae57f910a5b5eaa211cde125c1ff46ceef2f1238a1b0ea40b4962df1a"
     },
     "admission.template.json": {
       "bytes": 1706,
-      "sha256": "836e5f1097ed0334e6d3de7ee5fce5c1049ac2f489c295a6715c9c6ca7611743"
+      "sha256": "eeae2c05bbea2706b6b091a90e97f782e09c1ef79cf44101e41af5cda6f43a89"
     },
     "relay_darwin_one_hop.py": {
       "bytes": 37303,
-      "sha256": "88eb9a31df28e487ddbc13598332b67f881f572d476bcda54c8674d264b97d4a"
+      "sha256": "eb913ff1e158cb95b90a2f4bf093ad4a6d9337191929f775914980e6817eb3a9"
     },
     "test_one_hop_transport.py": {
       "bytes": 10855,
@@ -100,12 +133,10 @@
     "shortCommandMaximumSeconds": 20,
     "transportTailSeconds": 50
   },
-  "sourceParent": "52484d98244d328e319ffdda6ebaa287f7cf8b4b",
-  "state": "SOURCE_ONLY_BLOCKED_PENDING_CORRECTED_DARWIN_GUARD",
+  "sourceParent": "0e28cbf91313556b53f75d4e53821b8eb6b84f73",
+  "state": "SOURCE_ONLY_REVIEWED_GUARD_PIN_RUNTIME_UNADMITTED",
   "unresolved": {
     "actualNativePairedRuntimeInput": null,
-    "correctedGuardIndependentReview": null,
-    "correctedGuardSource": null,
     "currentSSHExecutableAndAliasPins": null,
     "freshCapacityAndOwnerReceipt": null,
     "freshPrivateHostAdmissions": null,

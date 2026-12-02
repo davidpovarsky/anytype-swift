@@ -2,9 +2,13 @@
 
 This is a bounded transport continuation of the frozen `52484d98244d328e319ffdda6ebaa287f7cf8b4b` packet. It replaces its unavailable Windows transport with one local forward on the already authenticated Mac → Google SSH route. It does not change the native protocol, private helper, R7 Darwin verifier, Swift test, native owner, compiler, artifact or product source.
 
-## Current blocker
+## Reviewed guard intake; runtime remains unadmitted
 
-**Not admitted for execution.** Root reported that its original `534e718` producer attempt reached a successful read-only source verifier, then the `68d108` guard refused with `process-row-unparseable` before the producer/compiler. That actual failure is separate from the new transport mocks. This packet retains the exact donor reference and must receive a separately reviewed donor-pin successor after root's Darwin `ps` correction. No source label or mock result qualifies the failing parser. Root retains sole ownership of that correction and all runtime admissions.
+This minimal successor preserves the blocked original relay checkpoint `0e28cbf91313556b53f75d4e53821b8eb6b84f73` and its exact five passing route mocks. It changes only the frozen guard size/hash in executable source. Guard `401d99343ad82df769d8c88b3ad3c65b455d5e2f` admits signed decimal UIDs when observing Darwin process rows; the actual unrelated `distnoted` UID `-2` caused the prior observation refusal. All other 17 qualified guard definitions remain byte-identical, including UID501 ownership, PID/start identity, signals and absolute deadlines. The original failed producer receipt and unresolved cleanup remain unchanged.
+
+Root source review `a54357bb52b45bf072d0dbe5d549ba1b900e0987da0fbf740a1be8e9d1cf5c05` and independent review `d38264ad562934e416135d6e732b8ea1a937ef51e7b4352480c21794a59a940c` qualify only this source correction. The separately retained signed-UID DATA method `57cc0fdd…` is not a real process or runtime proof. The five original route methods and every definition/constant they exercise are unchanged and are not rerun. Their original receipt still names the original relay source hash.
+
+**Not admitted for execution.** Corrected guard intake does not provide current capacity, process ownership, native runtime readiness, private host admissions or a root runtime admission. The exact existing `frozen_534_owned_processes` module label is retained as an internal donor-family name; the admitted file bytes must match the new 401d guard pin.
 
 The original R7 compiler and metadata receipts are separately qualified compile-only by root receipt `290d04a509de100d0665317d7e6feb23ab9441276e54533d2c67134164d114e5`. Its original final `a834af40…` remains `FAIL_RETAINED_NO_RETRY`. A root runtime admission and the separately owned native paired controller are still required; the old OwnerRecovery runtime is not this paired selector.
 
@@ -16,7 +20,7 @@ The original R7 compiler and metadata receipts are separately qualified compile-
 | Native product | `884f17a5450f3d2a384a9572fafb6a0f2a36ad61` |
 | R7 Darwin consumer | 39,448 bytes, `938ebb68bb22f5b165d1627c2c37071117852e38e8e33906d602fe9c0940748a` |
 | Original private I/O | 15,715 bytes, `9ff044fc5f47817e396271961042c89f8328c472f04b7aea39a62685657a5cf1` |
-| Reviewed process/deadline donor | 25,200 bytes, `68d108df7851cb356f288b4889ba5ba603c747eda36e3d537c494642e7ed8ce4` — currently blocked as described above |
+| Reviewed process/deadline donor | 25,482 bytes, `a82b4be9d0a9f7d696f39d5ec93bcd6e84bff644b81bb64dbad073b83f38198f` — 401d signed-UID source correction only |
 | Original Swift selector | `NativeStructuralCompleteHTTPTests/testActualCompleteStatusAndOwnerDrainRetainFirstACK` |
 
 The new source calls only the donor's `OwnedBuildProcesses`, `process_identity`, and their original internal deadline/snapshot operations. It does not call the donor's producer, source verifier, resource measurement or disk-budget entry points. It does not patch donor globals. The full frozen module is hash-checked when loaded only by a future admitted runtime; its original main/producer functions are never invoked.
@@ -62,7 +66,7 @@ After a successful original runtime join, the unused owner-drain allowance can s
 
 The only transport success label is `RELAY_COMPLETED_AWAITING_NATIVE_OWNER_TERMINAL`. `pairedQualification`, `runtimeQualified`, `keyboardActivated` and `productionActivation` remain false. Root must separately join the original native selector's real terminal receipt, process ownership and current private/result provenance. No UI, Apple producer or product activation follows from this relay.
 
-Future CLI, only after the parser correction and root admission:
+Future CLI, only after fresh root admission:
 
 ```text
 <pinned Mac Python> -I relay_darwin_one_hop.py \
@@ -81,4 +85,4 @@ The five named methods in `test_one_hop_transport.py` evaluate only selected new
 4. Lease closure and original runtime join before short-child/forward cleanup.
 5. Expiry retains unresolved ownership, no budget reset and no false absence/signal claim.
 
-They run once for this new route. Original R7 receipt tests and product/guard suites are not repeated. The guard parser and real remote behavior remain outside these mocks and require their own actual proof.
+They run once for this new route. Original R7 receipt tests and product/guard suites are not repeated. The corrected guard parser is covered only by its separately retained source/DATA review; real remote behavior and process observations remain outside these route mocks.
