@@ -22,15 +22,15 @@ import time
 import zipfile
 
 sys.dont_write_bytecode = True
-PRODUCER_COMMIT = "e8b5aa329b59c3d97a04b3cc080c627f6a293356"
+PRODUCER_COMMIT = "f466fb5e9544327c8a748e1ddb5336a23cde1412"
 NATIVE_COMMIT = "884f17a5450f3d2a384a9572fafb6a0f2a36ad61"
 MANIFEST_SHA = "9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f"
 PROFILE_SHA = "8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba"
 SELECTOR = "verified-unified-managed-complete-v1"
 BASE = Path("/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor")
-ROOT = Path("/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202")
-INPUT = BASE / "managed-complete-884-producer-input-r2"
-OUTPUT = BASE / "managed-complete-884-producer-r2"
+ROOT = Path("/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3")
+INPUT = BASE / "managed-complete-884-producer-input-r3"
+OUTPUT = BASE / "managed-complete-884-producer-r3"
 GO_CACHE = Path("/Users/m1/caches/anytapy-go1.27.4-build")
 MODULE_CACHE = Path("/Users/m1/caches/anytapy-go-mod")
 GO = Path("/Users/m1/toolchains/anytapy-go1.27.4/go/bin/go")

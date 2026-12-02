@@ -217,3 +217,29 @@ after that entry path, native source/root, caches, toolchain, 54 producer files,
 unadmitted. Independent source review and a fresh actual capacity admission are
 required before one actual invocation. This correction grants no runtime, UI,
 release or real-user-data authority.
+
+## Exact original init helper successor (fresh R3)
+
+Actual R2 invoked the original producer once and stopped at gomobile init.
+Its original pinned tool installation passed, but upstream init asks for
+gobind@latest and the closed offline policy correctly refused the lookup.
+The original R2 outer/inner failures remain unchanged, with source-after checks
+and owned-process drainage retained; no combined native library bind occurred.
+
+The separately sealed producer-source successor changes only the downstream
+generated-module Go wrapper and complete wrapper pin for this exact original
+init helper call. The original producer entry/engine and native source remain
+unchanged. The closed helper performs a real workspace-selected Go install,
+with frozen graph/checksums, exact source/workspace/destination and offline,
+readonly, local-toolchain policy. It does not skip init or claim its intent
+record is success. The existing generated-bridge path is otherwise unchanged.
+
+This outer child changes only four module constants and their source/admission
+pins, plus this explanation. Fresh input-r3/output-r3/native-root-r3 preserve
+all R1/R2 evidence. The initial source may be copied from the already verified
+original native rows, with a new truthful copy receipt and full original
+body/size/mode verification; dependency extras are not copied as native source.
+No source materializer or passing product test is replayed merely for staging.
+All process ownership,18 guard definitions,22 outer function bodies, budgets
+and deadlines remain unchanged. Current capacity and root admission are still
+required; there is no execution, public activation or runtime authority here.

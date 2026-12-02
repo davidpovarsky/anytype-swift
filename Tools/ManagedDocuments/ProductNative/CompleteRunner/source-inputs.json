@@ -1,7 +1,7 @@
 {
   "schema": "pinkha-managed-complete-outer-control-source-v1",
   "state": "SOURCE_ONLY_NOT_ADMITTED_NOT_BUILT",
-  "producerCommit": "e8b5aa329b59c3d97a04b3cc080c627f6a293356",
+  "producerCommit": "f466fb5e9544327c8a748e1ddb5336a23cde1412",
   "nativeCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
   "swiftConsumerSourceCommit": "9980a1e903ebf266427dc6c575cbdee256907e64",
   "sourceManifestSHA256": "9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f",
@@ -253,9 +253,9 @@
     },
     "Tools/ManagedDocuments/ProductNative/runtime_managed_complete_go.py": {
       "bytes": 555,
-      "gitBlob": "0c9502eeeedc1998ede719362a16860e3085a576",
-      "gitMode": "100644",
-      "sha256": "4a4c881e807a6ed15b326eb59f0f21d5b098f4240e1932808dfbd6905da6c623"
+      "sha256": "4f73d61387d14f45ec4aa695b358c0eaa7559efbd7e3d4bed1dc3d0c77bb29ba",
+      "gitBlob": "d50c63c944ffa36d35ffd9c5b0ec879f551e3868",
+      "gitMode": "100644"
     },
     "Tools/ManagedDocuments/ProductNative/runtime_managed_complete_macos_go.py": {
       "bytes": 561,
@@ -264,10 +264,10 @@
       "sha256": "340e4dd67a625be01d6185a70005a3521960fa2d41e9a36bf3614e9974828f37"
     },
     "Tools/ManagedDocuments/ProductNative/runtime_managed_network_go.py": {
-      "bytes": 7127,
-      "gitBlob": "1b5ecca730ffb48eb664b0cd9ba8b006442d2a3f",
-      "gitMode": "100644",
-      "sha256": "b11793220a6a85a564805f543f09e41056c91a01ac4aeaa5e5e8052423749555"
+      "bytes": 10804,
+      "sha256": "541d3e1b52493f4e4cd5c7d31c6b033ff7055c0e4da3f29c488a15979e670953",
+      "gitBlob": "d3361a8d6a4e8fcbab284d04d264e828140e919c",
+      "gitMode": "100644"
     },
     "Tools/ManagedDocuments/ProductNative/runtime_managed_network_macos_go.py": {
       "bytes": 6977,
@@ -337,9 +337,9 @@
     }
   },
   "originalProducerSourceCheck": {
-    "path": "/mnt/development/projects/evidence/pro02-managed-complete-apple-source-20261202/producer-source-r1/source-check.json",
-    "bytes": 22174,
-    "sha256": "d92b26a510cf18c2c3d4360cbaddb8403d8bf063d200ba113acc3967d50647c5"
+    "path": "/mnt/development/projects/evidence/pro02-managed-complete-apple-source-20261202/pinned-gomobile-init-source-r1/source-check.json",
+    "bytes": 2611,
+    "sha256": "9f4bf9810e54f45be293bc4df525a596ee69acaf381fe4813a8c5c53827a02b1"
   },
   "originalNativeGraph": {
     "selectedModuleCount": 764,
@@ -377,15 +377,15 @@
   },
   "proposedOriginalProducerArgv": [
     "/opt/homebrew/bin/python3.12",
-    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r2/controller/Tools/ManagedDocuments/ProductNative/build_managed_complete_apple.py",
+    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r3/controller/Tools/ManagedDocuments/ProductNative/build_managed_complete_apple.py",
     "--root",
-    "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202",
+    "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3",
     "--slice",
     "simulator",
     "--native-dependencies",
     "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201/native-dependencies.tar.gz",
     "--controller-sha",
-    "e8b5aa329b59c3d97a04b3cc080c627f6a293356",
+    "f466fb5e9544327c8a748e1ddb5336a23cde1412",
     "--go-jobs",
     "1",
     "--go-cache",
@@ -448,15 +448,12 @@
     "insufficientBecause": "Unbounded outer child.wait; inner commands create new sessions."
   },
   "explicitAdaptations": [
-    "Original require/process_identity helpers, identity predicates, ownership chains, signal targets and bounded identity receipts are retained; class/snapshot methods now carry an absolute deadline.",
-    "One monotonic invocation deadline is shared by all roles. Snapshot subprocess timeouts, identity loops, TERM/KILL passes, sleeps and du/memory/swap/RSS observations are clipped to remaining time.",
-    "TERM20/KILL10 share a maximum30-second cleanup window, including their observations. Expiry or observation failure retains known identities/actions/last observations and refuses resource handback.",
-    "The final15seconds are reserved for terminal receipts and lock release. No new observation or worker begins after its remaining window is exhausted.",
-    "Original full source and artifact verification execute in two read-only same-controller workers using the unchanged verifier; the unconditional synchronous finally scan is removed.",
-    "Verifier role counts/process receipts are separate from the one unchanged original producer invocation. All roles use the same process guard/allocation baseline/deadline; no role resets a125-second allowance.",
-    "Original producer argv,54 producer bodies/Git modes, materializer body, native4-module graph and10 lock pins remain unchanged.",
-    "Existing full-scope disk-budget fixture uses a live future timestamp because deadline enforcement now reaches that method; no product test source changes.",
-    "Darwin signed system UIDs are parsed as integer observations. Only PID/PPID/PGID remain unsigned; owned session/descendant UID501 and every identity/signal/deadline/resource predicate are unchanged. Input/output move to a fresh R2 slot; the original producer entry bytes and all arguments after its relocated path are unchanged."
+    "All401d process ownership, signed-UID observation, absolute deadlines, budgets, verification workers and signal/drain methods remain byte-identical.",
+    "The22 outer runner definitions remain byte-identical; only PRODUCER_COMMIT, ROOT, INPUT and OUTPUT constants change to separately pinned/freshR3 inputs.",
+    "The original build_managed_complete_apple entry and build_managed_network_apple producer engine remain byte-identical. Two existing downstream Go-wrapper files change only for the closed original gomobile init helper admission and its wrapper digest.",
+    "The real original gomobile init remains invoked. Its observed latest helper install is dispatched to real Go under the existing frozen original workspace MVS; GOPROXY=off, readonly modules, checksums and local toolchain are mandatory.",
+    "The764-module native graph,5478 original source files,ten locks, native884 manifest/profile and single combined three-package Go library are unchanged.",
+    "R3 source can be a full verified copy of the retained5478 original source rows, excluding the two dependency extras; the actual copy receipt must disclose reuse and no materializer replay. The original full verifier still runs before/after the producer."
   ],
   "proposedReservation": {
     "incrementalDiskBytes": 5368709120,
@@ -474,9 +471,13 @@
   "ownershipLimit": "Original new session and directly observed descendant chains only. Expired or unavailable observations return unresolved ownership and no resource handback; no daemon-name ownership inference.",
   "sourceOnlyChecks": {
     "syntax": "AST parse only; no controller/materializer import",
-    "guardTests": "One new mocked signed-UID method: unrelated negative UID parsed, malformed UID refused, negative owned group and descendant UID refused; no process or signal.",
+    "producerHelperMethods": "Two new DATA-only pure admission methods passed once on exact f466 source, retained without replay.",
+    "unchangedControlMethodsNotReselected": 10,
+    "all22OuterRunnerFunctionBodiesUnchanged": true,
+    "all18GuardDefinitionsUnchanged": true,
     "productTestsInvoked": 0,
-    "unchangedPriorMethodsNotReselected": 9
+    "compilerInvocations": 0,
+    "runtimeInvocations": 0
   },
   "actualRootAdmission": null,
   "actualMaterializationQualification": null,
@@ -487,7 +488,7 @@
   "actualAppleArtifactQualification": null,
   "runtimeQualified": false,
   "keyboardActivated": false,
-  "baseControlCommit": "534e71820ced171eedc491bd4f3b615e25269949",
+  "baseControlCommit": "f466fb5e9544327c8a748e1ddb5336a23cde1412",
   "retainedPlanSupersededItems": {
     "sourcePlanUnchanged": true,
     "oldWrapperSeconds": 6300,
@@ -496,15 +497,6 @@
     "currentRootPlannedRendererRoute": "single latest44003/complete-seam renderer build after884Lib qualification; DATA8 once",
     "rendererAuthorityGrantedByThisController": false,
     "materializationLogicalSourceBytes": 210656730
-  },
-  "producerRelocationOnly": {
-    "oldInputDirectory": "managed-complete-884-producer-input-r1",
-    "newInputDirectory": "managed-complete-884-producer-input-r2",
-    "originalProducerEntryBodyAndGitModeUnchanged": true,
-    "allProducerArgumentsAfterEntryPathUnchanged": true,
-    "nativeRootAndCachePathsUnchanged": true,
-    "newOutputDirectory": "managed-complete-884-producer-r2",
-    "why": "Preserve immutable actual failed R1 inputs and output; no same-path retry."
   },
   "sourceBlockerHistory": [
     {
@@ -515,23 +507,82 @@
         "bytes": 14695,
         "sha256": "c722f5e7e76f4473b7a467b58a2ff95010e677edfbf25ee58eb8e3bccef222b5"
       }
+    },
+    {
+      "id": "CR-DARWIN-SIGNED-SYSTEM-UID",
+      "state": "SOURCE_CORRECTION_PENDING_INDEPENDENT_REVIEW",
+      "priorGuardSHA256": "68d108df7851cb356f288b4889ba5ba603c747eda36e3d537c494642e7ed8ce4",
+      "actualJob": "job_7336435778e4",
+      "actualResultSHA256": "d5f6294713e7558a8ad56f25edc310eb2020fe7c767374fb3579427f1e9e09d8",
+      "actualBeforeSourceProcessSHA256": "b37be86ad27118b441d8dfe4b979c1379abdea4ede1be6d3fbe91d1ecec24985",
+      "actualSourceVerificationSHA256": "8b0349cdf2338ab36fd1603027c2c92ba1ffb30b775a532e1616d06fdec66cce",
+      "separateTerminalObservationSHA256": "55df98638831ff66d7ca9c5005cf87893777d34e64f4033b5be52e9f6af3b14e",
+      "observedUnrelatedRow": {
+        "pid": 320,
+        "uid": -2,
+        "basename": "distnoted"
+      },
+      "actualProducerInvocations": 0,
+      "originalFailureRetained": true
     }
   ],
   "sourceBlocker": {
-    "id": "CR-DARWIN-SIGNED-SYSTEM-UID",
+    "id": "CR-GOMOBILE-INIT-LATEST-OFFLINE",
     "state": "SOURCE_CORRECTION_PENDING_INDEPENDENT_REVIEW",
-    "priorGuardSHA256": "68d108df7851cb356f288b4889ba5ba603c747eda36e3d537c494642e7ed8ce4",
-    "actualJob": "job_7336435778e4",
-    "actualResultSHA256": "d5f6294713e7558a8ad56f25edc310eb2020fe7c767374fb3579427f1e9e09d8",
-    "actualBeforeSourceProcessSHA256": "b37be86ad27118b441d8dfe4b979c1379abdea4ede1be6d3fbe91d1ecec24985",
-    "actualSourceVerificationSHA256": "8b0349cdf2338ab36fd1603027c2c92ba1ffb30b775a532e1616d06fdec66cce",
-    "separateTerminalObservationSHA256": "55df98638831ff66d7ca9c5005cf87893777d34e64f4033b5be52e9f6af3b14e",
-    "observedUnrelatedRow": {
-      "pid": 320,
-      "uid": -2,
-      "basename": "distnoted"
-    },
-    "actualProducerInvocations": 0,
+    "actualJob": "job_ae8428cabc8e",
+    "actualOuterResultSHA256": "c65ba8594599c788029bfcc027f1fbc4b2c9f5435f71a12d9f545672394c585e",
+    "actualInnerReceiptSHA256": "e43a8746d0cc7f129e7905b302965e35f03cd9151225934302838313173bf132",
+    "actualInitLogBytes": 233,
+    "actualInitLogSHA256": "9aab268e30b184723fa0f55d6a24104da4b94ddbda299456da3f7ea48d8e0902",
+    "upstreamInitSourceSHA256": "25acf5a956daa3db272f8c986b500bcecdb81b3972cb4c1e764f1dae20854596",
+    "actualProducerInvocations": 1,
+    "actualNativeLibraryBindInvocations": 0,
+    "originalOwnedDrainKnown": true,
     "originalFailureRetained": true
-  }
+  },
+  "retainedOriginalProducerSourceCheck": {
+    "path": "/mnt/development/projects/evidence/pro02-managed-complete-apple-source-20261202/producer-source-r1/source-check.json",
+    "bytes": 22174,
+    "sha256": "d92b26a510cf18c2c3d4360cbaddb8403d8bf063d200ba113acc3967d50647c5"
+  },
+  "retainedPriorProducerRelocation": {
+    "oldInputDirectory": "managed-complete-884-producer-input-r1",
+    "newInputDirectory": "managed-complete-884-producer-input-r2",
+    "originalProducerEntryBodyAndGitModeUnchanged": true,
+    "allProducerArgumentsAfterEntryPathUnchanged": true,
+    "nativeRootAndCachePathsUnchanged": true,
+    "newOutputDirectory": "managed-complete-884-producer-r2",
+    "why": "Preserve immutable actual failed R1 inputs and output; no same-path retry."
+  },
+  "producerDispatchChanges": {
+    "freshInputDirectory": "managed-complete-884-producer-input-r3",
+    "freshOutputDirectory": "managed-complete-884-producer-r3",
+    "freshNativeRoot": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3",
+    "producerCommit": "f466fb5e9544327c8a748e1ddb5336a23cde1412",
+    "retainedOriginalEntryAndEngineBytesUnchanged": true,
+    "qualifiedWrapperFilesChanged": [
+      "Tools/ManagedDocuments/ProductNative/runtime_managed_complete_go.py",
+      "Tools/ManagedDocuments/ProductNative/runtime_managed_network_go.py"
+    ],
+    "retainedOriginalProducerBodiesAndModes": 52,
+    "cacheAndGoPathsUnchanged": true,
+    "sourceManifestAndNativeModulesUnchanged": true,
+    "onlyArgvChanges": [
+      "original entry relocated into fresh input",
+      "fresh native root",
+      "controller source commit"
+    ],
+    "reason": "Keep failed R1/R2 immutable; use the reviewed exact original init helper pin and a fresh independently verified copy of original884 source."
+  },
+  "retainedPriorExplicitAdaptations": [
+    "Original require/process_identity helpers, identity predicates, ownership chains, signal targets and bounded identity receipts are retained; class/snapshot methods now carry an absolute deadline.",
+    "One monotonic invocation deadline is shared by all roles. Snapshot subprocess timeouts, identity loops, TERM/KILL passes, sleeps and du/memory/swap/RSS observations are clipped to remaining time.",
+    "TERM20/KILL10 share a maximum30-second cleanup window, including their observations. Expiry or observation failure retains known identities/actions/last observations and refuses resource handback.",
+    "The final15seconds are reserved for terminal receipts and lock release. No new observation or worker begins after its remaining window is exhausted.",
+    "Original full source and artifact verification execute in two read-only same-controller workers using the unchanged verifier; the unconditional synchronous finally scan is removed.",
+    "Verifier role counts/process receipts are separate from the one unchanged original producer invocation. All roles use the same process guard/allocation baseline/deadline; no role resets a125-second allowance.",
+    "Original producer argv,54 producer bodies/Git modes, materializer body, native4-module graph and10 lock pins remain unchanged.",
+    "Existing full-scope disk-budget fixture uses a live future timestamp because deadline enforcement now reaches that method; no product test source changes.",
+    "Darwin signed system UIDs are parsed as integer observations. Only PID/PPID/PGID remain unsigned; owned session/descendant UID501 and every identity/signal/deadline/resource predicate are unchanged. Input/output move to a fresh R2 slot; the original producer entry bytes and all arguments after its relocated path are unchanged."
+  ]
 }
