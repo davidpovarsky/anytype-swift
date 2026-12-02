@@ -1,0 +1,504 @@
+{
+  "DATAOnly": true,
+  "actualR7": {
+    "completeManifestSHA256": "c29826504572ccaaa9b2297e526557080f3eb74c7fa894174300cc55835511d2",
+    "inputSHA256": "4ddf0df9a90c0fa6e19f39605be8070d0d0f717b3855552b8bb1fdef93939d33",
+    "job": {
+      "durationSeconds": 160.53,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-02T12:47:43.969695+00:00",
+      "id": "job_905cf461de44",
+      "startedUTC": "2026-12-02T12:45:03.440039+00:00"
+    },
+    "methodCount": 5,
+    "methods": [
+      "TestTorahQuoteNativeSourceReaderDowngradeAndRevocation",
+      "TestStructuralEditorCompleteActualANYStoreEditingAfterQuote",
+      "TestStructuralKeyboardActualANYStoreReturnBackspaceAndColdIntent",
+      "TestTorahQuoteActualANYStorePreparedReopenAndCompoundRead",
+      "TestAllocateRun_Monotonic"
+    ],
+    "quoteManifestSHA256": "82eed692e49e447dfe35ac41ff84e6ff77ef74fb787528f19dc92a7bc0cb28d0",
+    "requiredChildCount": 4,
+    "requiredChildren": [
+      "TestStructuralEditorCompleteActualANYStoreEditingAfterQuote/creation-v2",
+      "TestStructuralEditorCompleteActualANYStoreEditingAfterQuote/source-v1",
+      "TestTorahQuoteActualANYStorePreparedReopenAndCompoundRead/creation-v2",
+      "TestTorahQuoteActualANYStorePreparedReopenAndCompoundRead/source-v1"
+    ],
+    "resultSHA256": "996df34f367a069f09e87f2da2450b9ad160bbe5ed9ab820fb709ce6739d47d9",
+    "rootQualificationSHA256": "b027aa157acb9fdaa588e5aa1d783e45e059937461d0f974ddf97b80815bee19",
+    "sourceBytes": 94255370,
+    "sourceFiles": 5324,
+    "unchangedLocks": 10
+  },
+  "aggregateBudgetGate": {
+    "actualR5ResultSHA256": "43686df236bc5a68a7ba0dd8d79dbeefc27b035e7e16b00d3440a7b33e93c99a",
+    "state": "FAILED_UNRESOLVED_NOT_SELECTED",
+    "wholeAggregateParentQualified": false
+  },
+  "archive": {
+    "bytes": 79871,
+    "path": "/mnt/development/projects/evidence/pro02-torah-complete-data-proof-20261202/package-r1/public-native-data-evidence.zip",
+    "sha256": "005a899c214abba97950a1b36d086299ce23533bffb5d50d60542a3d0a24de2b"
+  },
+  "contract": "pinkha-torah-complete-native-DATA-public-proof-v1",
+  "expandedBytes": 209757,
+  "limitations": {
+    "AppleAcceptance": false,
+    "R8Included": false,
+    "SwiftACKCustody": false,
+    "UIActivation": false,
+    "actualOSProcessRestart": false,
+    "aggregateBudgetAcceptance": false,
+    "globalRemoteDurabilityACK": false,
+    "liveConsensusOrP2P": false,
+    "nativeAuthorityGrantedByCorpora": false,
+    "threeApplicationAcceptance": false,
+    "whole31Acceptance": false
+  },
+  "limits": {
+    "archiveBytes": 262144,
+    "expandedBytes": 524288,
+    "memberBytes": 65536,
+    "memberCount": 36
+  },
+  "memberCount": 36,
+  "members": [
+    {
+      "bytes": 11431,
+      "kind": "derived-public-metadata",
+      "mode": "100644",
+      "path": "README.md",
+      "sha256": "6b3eda47947da272e31562c2baf9db259617c05c93eceb1e9ee9d75791a0237e"
+    },
+    {
+      "bytes": 2565,
+      "kind": "derived-public-metadata",
+      "mode": "100644",
+      "path": "chronology.json",
+      "sha256": "cacde6f3a64f4dff4a3bf487a477ca99b486d730c2c870d4fcffae77fd4295f0"
+    },
+    {
+      "bytes": 10642,
+      "kind": "derived-public-metadata",
+      "mode": "100644",
+      "path": "custody/source-and-cohorts.json",
+      "sha256": "406c4a7b0c09c40ccae819735a4182d3bdf4cf5d60850c47497d7f0451b00b34"
+    },
+    {
+      "bytes": 410,
+      "kind": "exact-public-vector-input",
+      "mode": "100644",
+      "path": "input/complete-vector-input.json",
+      "sha256": "26b651ab33d98879810cd3a939b08a7bbe2210e067a4c88d4e01c5708e2d90d4",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7-input/complete-public-vector-input.json"
+    },
+    {
+      "bytes": 44182,
+      "kind": "exact-allowlisted-gate-input",
+      "mode": "100644",
+      "path": "input/gate-input.json",
+      "sha256": "4ddf0df9a90c0fa6e19f39605be8070d0d0f717b3855552b8bb1fdef93939d33",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7-input/input.json"
+    },
+    {
+      "bytes": 296,
+      "kind": "exact-public-vector-input",
+      "mode": "100644",
+      "path": "input/quote-vector-input.json",
+      "sha256": "2570b3d24890fcaaa808645cde8b175e6b215c955219c77c8612a4eb1ebf98d2",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7-input/public-vector-input.json"
+    },
+    {
+      "bytes": 3693,
+      "kind": "derived-public-metadata",
+      "mode": "100644",
+      "path": "packaging/preparation-receipt.json",
+      "sha256": "6a212c4535757381a5ab140e277cf29ed9e909bcac663735d621657260d6f589"
+    },
+    {
+      "bytes": 5798,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/creation-v2-beforeRead.json",
+      "role": "beforeRead",
+      "rootKind": "creation-v2",
+      "sha256": "50da88c7f45a9877976e7bba4b4c46aed96510afb0ebe33f6b1a31b2aba8f49a",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/creation-v2-beforeRead.json"
+    },
+    {
+      "bytes": 1458,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/creation-v2-prepared.json",
+      "role": "prepared",
+      "rootKind": "creation-v2",
+      "sha256": "a65606bd7ead98fecc98c835ad70fd0f8923627b7db2c5c06c7866bd8693cd91",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/creation-v2-prepared.json"
+    },
+    {
+      "bytes": 4003,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/creation-v2-proposal.json",
+      "role": "proposal",
+      "rootKind": "creation-v2",
+      "sha256": "55796426bd0a3dfb6ae03e5e68453a7a7af9f11e4f43b5137e8becb5f0909c0a",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/creation-v2-proposal.json"
+    },
+    {
+      "bytes": 5942,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/creation-v2-read.json",
+      "role": "read",
+      "rootKind": "creation-v2",
+      "sha256": "1577d83b1bb6014bb3216ff4044809f1a42d91d1407bb412787ee601971a092c",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/creation-v2-read.json"
+    },
+    {
+      "bytes": 5942,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/creation-v2-readAfterReopen.json",
+      "role": "readAfterReopen",
+      "rootKind": "creation-v2",
+      "sha256": "1577d83b1bb6014bb3216ff4044809f1a42d91d1407bb412787ee601971a092c",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/creation-v2-readAfterReopen.json"
+    },
+    {
+      "bytes": 1478,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/creation-v2-replayed.json",
+      "role": "replayed",
+      "rootKind": "creation-v2",
+      "sha256": "915a04a80f8b949b28d58968caa438b0c0840e875e00e51e477b2779a8e6ab2f",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/creation-v2-replayed.json"
+    },
+    {
+      "bytes": 952,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/creation-v2-request.json",
+      "role": "request",
+      "rootKind": "creation-v2",
+      "sha256": "7957b28e635cf2d78a4fa22ae659027c62013cd636ccd39ec997d175e67a31ce",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/creation-v2-request.json"
+    },
+    {
+      "bytes": 1478,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/creation-v2-statusAfterReopen.json",
+      "role": "statusAfterReopen",
+      "rootKind": "creation-v2",
+      "sha256": "915a04a80f8b949b28d58968caa438b0c0840e875e00e51e477b2779a8e6ab2f",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/creation-v2-statusAfterReopen.json"
+    },
+    {
+      "bytes": 1477,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/creation-v2-stored.json",
+      "role": "stored",
+      "rootKind": "creation-v2",
+      "sha256": "b51244da951928c70f39aa569c48273e2b74d352391d69f36a17b7c79417d081",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/creation-v2-stored.json"
+    },
+    {
+      "bytes": 4170,
+      "kind": "exact-native-public-manifest",
+      "mode": "100644",
+      "path": "public/complete/manifest.json",
+      "sha256": "c29826504572ccaaa9b2297e526557080f3eb74c7fa894174300cc55835511d2",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/manifest.json"
+    },
+    {
+      "bytes": 6149,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/source-v1-beforeRead.json",
+      "role": "beforeRead",
+      "rootKind": "source-v1",
+      "sha256": "57327219da8d8a5a433ed8124cc48294003544c239aa574ef58d9d1e95037c62",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/source-v1-beforeRead.json"
+    },
+    {
+      "bytes": 1459,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/source-v1-prepared.json",
+      "role": "prepared",
+      "rootKind": "source-v1",
+      "sha256": "4ee39438fd08196bf7593e2634cb27955ecbb1ffa349c8d846e047facb75ff58",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/source-v1-prepared.json"
+    },
+    {
+      "bytes": 4004,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/source-v1-proposal.json",
+      "role": "proposal",
+      "rootKind": "source-v1",
+      "sha256": "54d9d9d43897b3285c96bdafc2ae0ae28842890da2d8db68b489d80a462d4558",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/source-v1-proposal.json"
+    },
+    {
+      "bytes": 6293,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/source-v1-read.json",
+      "role": "read",
+      "rootKind": "source-v1",
+      "sha256": "da580eeee0bdc1554beacc6a21c232f52da0ca5b849b59f8951fd09e6291cf2d",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/source-v1-read.json"
+    },
+    {
+      "bytes": 6293,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/source-v1-readAfterReopen.json",
+      "role": "readAfterReopen",
+      "rootKind": "source-v1",
+      "sha256": "da580eeee0bdc1554beacc6a21c232f52da0ca5b849b59f8951fd09e6291cf2d",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/source-v1-readAfterReopen.json"
+    },
+    {
+      "bytes": 1479,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/source-v1-replayed.json",
+      "role": "replayed",
+      "rootKind": "source-v1",
+      "sha256": "042ab39fccf07eab51887e6be3041baf2ae1a28f8b0b18d412786eb89621fb2c",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/source-v1-replayed.json"
+    },
+    {
+      "bytes": 952,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/source-v1-request.json",
+      "role": "request",
+      "rootKind": "source-v1",
+      "sha256": "635a95ea9f27cdadc04b498882a44751b4443435574a2f28c8ebd5588aaaeddf",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/source-v1-request.json"
+    },
+    {
+      "bytes": 1479,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/source-v1-statusAfterReopen.json",
+      "role": "statusAfterReopen",
+      "rootKind": "source-v1",
+      "sha256": "042ab39fccf07eab51887e6be3041baf2ae1a28f8b0b18d412786eb89621fb2c",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/source-v1-statusAfterReopen.json"
+    },
+    {
+      "bytes": 1478,
+      "corpus": "complete",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/complete/source-v1-stored.json",
+      "role": "stored",
+      "rootKind": "source-v1",
+      "sha256": "879e4a9068a4dcc088a8c9a90995a02976700f555224aa2dc513ddf8bd2437b6",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-structural-complete-window-native-20261202/native-r5/public-vectors/source-v1-stored.json"
+    },
+    {
+      "bytes": 2319,
+      "corpus": "quote",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/quote/beforeRead.json",
+      "role": "beforeRead",
+      "sha256": "ec2884b72ca0735d80b00116907814c795cf6aa8ebf3c7dd1ba9b0ac604e1612",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7/public-vectors/beforeRead.json"
+    },
+    {
+      "bytes": 5700,
+      "corpus": "quote",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/quote/capture.json",
+      "role": "capture",
+      "sha256": "d58fec7dd28d5b973d8b3c82fc7818531583d411ef3849db9988cd3697be8101",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7/public-vectors/capture.json"
+    },
+    {
+      "bytes": 1395,
+      "corpus": "quote",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/quote/captureRequest.json",
+      "role": "captureRequest",
+      "sha256": "bc82fb663d626a4a46d9f2652cc56e95552697e0fb7deb1420fa556613210a57",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7/public-vectors/captureRequest.json"
+    },
+    {
+      "bytes": 7870,
+      "corpus": "quote",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/quote/collisionRead.json",
+      "role": "collisionRead",
+      "sha256": "c1b60e79b935b5c34abfcebeafb5ddf4cdd7e070dbb9bc3e83c6c23fd13b9d47",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7/public-vectors/collisionRead.json"
+    },
+    {
+      "bytes": 1274,
+      "kind": "exact-native-public-manifest",
+      "mode": "100644",
+      "path": "public/quote/manifest.json",
+      "sha256": "82eed692e49e447dfe35ac41ff84e6ff77ef74fb787528f19dc92a7bc0cb28d0",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7/public-vectors/manifest.json"
+    },
+    {
+      "bytes": 1775,
+      "corpus": "quote",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/quote/prepared.json",
+      "role": "prepared",
+      "sha256": "06e51a3ba434def1bab01f552053ff674391501070f0ac60ca002ec1c0e6dd87",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7/public-vectors/prepared.json"
+    },
+    {
+      "bytes": 5147,
+      "corpus": "quote",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/quote/read.json",
+      "role": "read",
+      "sha256": "4f1b06edc9318dacaed9ed55d4d925a2a0d3d92d4e376148f7c8f1188b970af8",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7/public-vectors/read.json"
+    },
+    {
+      "bytes": 2659,
+      "corpus": "quote",
+      "kind": "exact-native-public-DTO",
+      "mode": "100644",
+      "path": "public/quote/stored.json",
+      "role": "stored",
+      "sha256": "d6e31e284b7578c45b84f0af286f62d0cec01d2fdbc49d4c9cc3cd55323e5ab4",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7/public-vectors/stored.json"
+    },
+    {
+      "bytes": 13163,
+      "kind": "exact-root-DATA-qualification",
+      "mode": "100644",
+      "path": "result/root-qualification.json",
+      "sha256": "b027aa157acb9fdaa588e5aa1d783e45e059937461d0f974ddf97b80815bee19",
+      "sourceMode": "0644",
+      "sourcePath": "/mnt/development/projects/evidence/unified-documents-pro-20261201/pro02-native-r7-data-corpus-qualification-20261202.json"
+    },
+    {
+      "bytes": 32952,
+      "kind": "exact-allowlisted-runner-result",
+      "mode": "100644",
+      "path": "result/runner-result.json",
+      "sha256": "996df34f367a069f09e87f2da2450b9ad160bbe5ed9ab820fb709ce6739d47d9",
+      "sourceMode": "0600",
+      "sourcePath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r7/result.json"
+    }
+  ],
+  "nativeManifestCount": 2,
+  "privacy": {
+    "approvedSyntheticPublicIDsPublished": true,
+    "authOrRunBindingHeadersPublished": false,
+    "databaseKeyConfigCredentialBodiesReadOrPublished": false,
+    "explicitBuildEnvironmentMetadataPublished": true,
+    "opaqueSourceAndCanonicalBytesPreserved": true,
+    "originalCustodyPathHashReferencesPublished": true,
+    "privateNativeRESULTReadOrPublished": false,
+    "processEnvironmentDumpPublished": false,
+    "rawLogBodiesReadOrPublished": false,
+    "rawSignedEnvelopesPublished": false
+  },
+  "publicDTOBytes": 84979,
+  "publicDTOCount": 25,
+  "publication": "PENDING_ROOT_PUSH_AND_REMOTE_READBACK",
+  "retainedPriorScopedPasses": {
+    "R3a": 10,
+    "R4": 15,
+    "rerun": false,
+    "sourceAttributionPreserved": true
+  },
+  "sealedUTC": "2026-12-02T13:39:29.771842+00:00",
+  "sealingActions": {
+    "AppleActions": 0,
+    "GoInvocations": 0,
+    "SDKInvocations": 0,
+    "SwiftInvocations": 0,
+    "WindowsActions": 0,
+    "compilerInvocations": 0,
+    "processChecks": 0,
+    "pushes": 0,
+    "serviceActions": 0,
+    "testInvocations": 0
+  },
+  "sourceBase": "566fbe9601aacd5929614e62e474d3fc1dce06ed",
+  "sourceTree": "f2148c8f44888a2d0b482b8b3d88f1ec36ba99c7",
+  "state": "QUALIFIED_R7_FIVE_METHODS_TWO_DATA_CORPORA",
+  "verification": {
+    "CRCReadback": true,
+    "NFCNFDNotNormalized": true,
+    "all25DTOAnd2ManifestBytesExact": true,
+    "closedMemberSet": true,
+    "coldReadAndReplayExact": true,
+    "completeBodyEditPreservesSourceAndQuoteBytes": true,
+    "everyMemberSHA256": true,
+    "noSymlinksOrEncryptedMembers": true,
+    "original32FileBytesExact": true,
+    "regular100644Members": true,
+    "safeRelativeNames": true
+  }
+}
