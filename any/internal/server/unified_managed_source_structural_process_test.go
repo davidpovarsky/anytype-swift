@@ -540,7 +540,9 @@ func verifyManagedProcessRetained(t *testing.T, ctx context.Context, sp space.Sp
 		expected = state.Current
 	}
 	managedProcessCheck(t, result, "retained-shared-projection",
-		expected != nil && reflect.DeepEqual(managedProcessSharedRead(expected), managedProcessSharedRead(current)))
+		expected != nil && bytes.Equal(
+			managedProcessJSON(t, managedProcessSharedRead(expected)),
+			managedProcessJSON(t, managedProcessSharedRead(current))))
 	managedProcessCheck(t, result, "retained-native-read-proof", current.SpaceID == state.SpaceID &&
 		current.ObjectID == state.Created.Reference.ObjectID && current.EpochCID == state.ReadRequest.EpochCID &&
 		current.CurrentSignedFrontierVerified && current.WholeGroupSemanticsVerified &&
@@ -551,7 +553,9 @@ func managedProcessSharedRead(value *space.StructuralEditorRead) space.Structura
 	copy := *value
 	// These two counters are explicitly native-host-local. Every other field,
 	// including style DTO, opaque content, IDs, order, outcomes and frontier,
-	// remains an exact comparison across process boundaries.
+	// remains an exact comparison across process boundaries using the
+	// original public JSON encoding. Native nil RawMessage and wire null
+	// have the same JSON representation; opaque anyenc bytes stay exact.
 	copy.LocalAddSeq, copy.LocalApplySeq = 0, 0
 	return copy
 }
@@ -595,7 +599,7 @@ func verifyManagedProcessCurrent(t *testing.T, result *managedProcessResult, vie
 			value.Get("_ver") == nil)
 		managedProcessCheck(t, result, "unsupported-style-remains-opaque",
 			block.StyleProjectionContract == space.StructuralEditorParagraphStyleContract &&
-				bytes.Equal(block.Style, []byte("null")))
+				block.Style == nil)
 	}
 	outcomes := 0
 	for _, outcome := range view.Outcomes {
