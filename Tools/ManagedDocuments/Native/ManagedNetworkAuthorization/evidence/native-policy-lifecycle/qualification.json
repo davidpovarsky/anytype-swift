@@ -1,0 +1,44 @@
+{
+  "schema": "pro02-native-policy-lifecycle-qualification-v1",
+  "status": "PASS_WITH_RETAINED_PRIOR_FIXTURE_FAILURE",
+  "testedSource": "cebf6e653cf00c712c2e665c288688738b33f8c7",
+  "productionBase": "3bbfc6252bfbea125d2fea39409b27a23b984de5",
+  "coherentPublishedProduction": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+  "productionBytesIdenticalToPublishedCoherent": true,
+  "unselectedTestOnlyDifferences": [
+    "any/internal/server/unified_managed_peer_test.go",
+    "any/internal/server/unified_managed_source_structural_peer_test.go",
+    "any/mobile/android/managed_read_policy_lifecycle_test.go",
+    "sync/commonspace/sync/objectsync/managed_read_node_configuration_test.go"
+  ],
+  "selectedTopLevelMethods": [
+    "TestBoundManagedReadPolicyLifecycle"
+  ],
+  "sourceFiles": 5258,
+  "moduleWorkspaceLocks": 10,
+  "firstRunSource": "0e6879f101e8900af8fc14dcf8f4c5bcf5780889",
+  "firstRunStatus": "FAILED",
+  "firstRunCause": "fixture supplied 32-byte Ed25519 seed to original device key API requiring full 64-byte private key; native legacy start/auth passed before companion creation failed",
+  "fixtureOnlyCorrection": "private.Seed() to private; full raw original Ed25519 private-key representation, no product parser or assertion change",
+  "originalModuleFilesChangedBetweenRuns": [
+    "any/mobile/android/managed_read_policy_lifecycle_test.go"
+  ],
+  "secondRunStatus": "PASS",
+  "actualEndedAt": "2026-12-02T04:25:53.719998+00:00",
+  "scope": [
+    "unknown policy refused before data directory/listener reservation",
+    "legacy seven-argument API keeps managed read policy disabled",
+    "actual tokened native managed authentication and original secured peer inspection",
+    "explicit eighth argument negotiates exact V1 with original same-account distinct-device SDK peer",
+    "same data directory stop/drain/rebind/restart and actual connection retirement"
+  ],
+  "excluded": [
+    "generated Objective-C/Swift/C ABI invocation",
+    "Apple product/framework qualification",
+    "live coordinator/consensus/tree administrative propagation",
+    "three application acceptance",
+    "remote durable acknowledgement"
+  ],
+  "privateSyntheticFailureDatabaseRetained": "/tmp/pro02-bound-managed-policy-1225157529",
+  "createdAt": "2026-12-02T04:36:20.437730+00:00"
+}
