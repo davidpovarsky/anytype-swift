@@ -500,12 +500,19 @@ func TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals(t *testing.T) {
 		// by the original AddRawChanges; no OrderId, sequence, journal row or
 		// local ACK is constructed by this remote-input component setup.
 		largeInput := torahNativeCaptureInputFromRead(t, f, epoch, "budget-large-layer", initialRead.Editor)
-		entropy := make([]byte, 45000)
+		// The original MarshalCompressed keeps high-entropy input plain.
+		// Repeat a deterministic valid UTF-8 chunk so that same original
+		// codec, without a forced compression frame, can select S2. The
+		// 15,000-byte chunk is divisible by three, so the compound JSON's
+		// base64 encoding of OriginalCarrier preserves the repetition.
+		entropy := make([]byte, 11250)
 		for offset := 0; offset < len(entropy); offset += sha256.Size {
 			block := sha256.Sum256([]byte(fmt.Sprintf("owned-native-two-layer-prefix/%d", offset)))
 			copy(entropy[offset:], block[:])
 		}
-		largeInput.Source.OriginalCarrier = []byte(base64.StdEncoding.EncodeToString(entropy))
+		carrierChunk := []byte(base64.StdEncoding.EncodeToString(entropy))
+		require.Len(t, carrierChunk, 15000)
+		largeInput.Source.OriginalCarrier = bytes.Repeat(carrierChunk, 4)
 		require.Len(t, largeInput.Source.OriginalCarrier, 60000)
 		_, sourceErr := structural.OwnTorahQuoteSourceCapture(largeInput.Source)
 		require.NoError(t, sourceErr, "the unchanged large carrier must satisfy the original UTF-8 DATA grammar")
@@ -525,6 +532,7 @@ func TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals(t *testing.T) {
 		for n := 1; n <= historyLimits.Parents; n++ {
 			raw := torahNativeSign(t, f, large, large.Baseline.NativeParents, timestamp+int64(n))
 			charge, decoded := chargeSigned(raw)
+			require.Positive(t, decoded, "the actual signed repeated-carrier payload must use the original S2 path")
 			largeRaws = append(largeRaws, raw)
 			largeIDs = append(largeIDs, raw.Id)
 			largeCharge += charge
