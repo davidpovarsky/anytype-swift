@@ -215,6 +215,31 @@ def executable_check(path, expected_sha, size=None):
     require(header[:6] == b"\x7fELF\x02\x01" and int.from_bytes(header[18:20], "little") == 62, "executable-platform")
 
 
+def source_product_executable_check(path, expected_sha, size):
+    # Read-only intake of the four exact original producer outputs. Their
+    # original group-write bit is inaccessible through the private parent;
+    # it is never accepted on the later runtime/helper executable path.
+    p = pathlib.Path(path)
+    require(p.parent == BUILD / "bin" and p.name in {
+        "any-sync-node", "any-sync-coordinator", "any-sync-confapply", "any-sync-consensus",
+    }, "source-product-path")
+    st = p.lstat()
+    require(stat.S_ISREG(st.st_mode) and not p.is_symlink(), "source-product-kind")
+    require(st.st_uid == os.getuid() and not st.st_mode & 0o002 and st.st_mode & 0o100,
+            "source-product-owner-mode")
+    if st.st_mode & 0o020:
+        parent = p.parent.lstat()
+        require(stat.S_ISDIR(parent.st_mode) and not p.parent.is_symlink()
+                and parent.st_uid == st.st_uid and not parent.st_mode & 0o077,
+                "source-product-private-parent")
+    require(st.st_size == size, "source-product-size")
+    require(sha(p) == expected_sha, "source-product-digest")
+    with p.open("rb") as f:
+        header = f.read(64)
+    require(header[:6] == b"\x7fELF\x02\x01" and int.from_bytes(header[18:20], "little") == 62,
+            "source-product-platform")
+
+
 def load_producer(inputs):
     producer = PLAN_HOME / "prepare_original_services.py"
     require(sha(producer) == inputs["producerSHA256"], "producer-source-drift")
@@ -247,7 +272,7 @@ def source_and_binaries(inputs):
     for product in receipt["products"]:
         expected = inputs["binaries"][product["role"]]
         require(product["binarySHA256"] == expected["sha256"] and product["binaryBytes"] == expected["bytes"], "product-manifest")
-        executable_check(product["binary"], expected["sha256"], expected["bytes"])
+        source_product_executable_check(product["binary"], expected["sha256"], expected["bytes"])
         for evidence in ("build", "versionM", "ldd"):
             r = product[evidence]
             require(r["exitCode"] == 0 and sha(r["log"]) == r["logSHA256"], "original-product-evidence")

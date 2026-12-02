@@ -57,6 +57,8 @@ The controller:
 - Requires a separately reviewed helper binary/receipt with exact source, compiler, original source closure and workspace hashes.
 - Checks every intended fixed listener is free before creating the private runtime. It never displaces another service.
 
+The actual read-only intake observed the four original service outputs as Ubuntu-owned files with mode 0775 inside their same-owner, non-symlink `bin` directory with mode 02700. Their original modes are retained. Only these four fixed source-product paths may carry the group-write bit, and only while their immediate parent grants no group or other access; exact size, SHA-256, regular-file kind, owner, executable bit, no world-write and ELF platform checks still apply. Acquired archive executables remain under the strict check. All helper and runtime executables also retain the original strict no-group/world-write guard. Stage 1 copies each reviewed input into a fresh private runtime binary, sets that new copy to 0700 and rechecks its full digest before any invocation. The two retained read-only audit refusals—unwritable original parent, then the original source-file mode—are preflight outcomes, not failed service starts.
+
 The future helper producer must use the already verified Go 1.27.4 and original external workspace:
 
 ~~~text
