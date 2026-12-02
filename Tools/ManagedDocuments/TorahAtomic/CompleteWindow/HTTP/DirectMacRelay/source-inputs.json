@@ -13,6 +13,13 @@
       "sha256": "e7cf35ca58ff54aad07deed2a8679b41f071d80d4ebcad91b66cbe28cd0a83ff",
       "sourceCommit": "52484d98244d328e319ffdda6ebaa287f7cf8b4b"
     },
+    "originalNativePairedWriter": {
+      "bytes": 43892,
+      "parent": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+      "path": "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/HTTP/NativeRuntime/run_native_paired_bridge.py",
+      "sha256": "f33ccec6d3358f30d7fafd189e5d8200f0c1130e54098436bfde42a9e590955d",
+      "sourceCommit": "3447c8bbd7497fc462e1e12c973e550f944e6872"
+    },
     "originalPrivateIO": {
       "bytes": 15715,
       "sha256": "9ff044fc5f47817e396271961042c89f8328c472f04b7aea39a62685657a5cf1"
@@ -78,6 +85,65 @@
       "sourceCommit": "534e71820ced171eedc491bd4f3b615e25269949"
     }
   },
+  "nativeStartBinding": {
+    "actualInput": null,
+    "actualStart": null,
+    "blockedReview": {
+      "bytes": 8953,
+      "path": "/mnt/development/projects/evidence/pro02-structural-complete-loopback-plan-20261202/direct-mac-contracts-audit-review-r1/review.json",
+      "sha256": "5250b6b8fe56c03b1490f69b16d3cf3aa35bdcad4daf4a9395df26831810c27b"
+    },
+    "changedOriginalDefinitions": [
+      "load"
+    ],
+    "deadlineKind": "conservative-process-launch-bound",
+    "effectiveCanBeEarlier": true,
+    "exactNativeSecondsFromOriginalStartedUTC": 360,
+    "findingClosedBySource": "DR-START-001",
+    "independentReviewStillRequired": true,
+    "inputWholeBytesPinned": true,
+    "interface": {
+      "bytes": 6972,
+      "path": "/mnt/development/projects/evidence/pro02-structural-complete-loopback-plan-20261202/direct-mac-contracts-audit-review-r1/native-start-interface.json",
+      "sha256": "05a6ee09b89465402f704f1c79895b89b14897f83947618cf7ec1c6f8891e278"
+    },
+    "localCopyRoles": [
+      "nativeStart",
+      "nativeInput"
+    ],
+    "nativeContextStartObserved": false,
+    "newDefinitions": [
+      "verify_native_launch",
+      "verify_native_launch.utc"
+    ],
+    "originalInputPathRetainedInsideStart": true,
+    "originalPaths": {
+      "input": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1/input.json",
+      "start": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1/start.json"
+    },
+    "originalRecursiveDefinitionCount": 41,
+    "relativeResetAllowed": false,
+    "startClosedKeyCount": 14,
+    "startHasInventedContract": false,
+    "tests": {
+      "invocations": 1,
+      "newMethods": [
+        "test_exact_original_shape_allows_local_copy_paths_and_earlier_effective_end",
+        "test_closed_start_identity_and_original_full_input_copy_are_required",
+        "test_actual_input_source_runner_compile_selector_and_gate_provenance_is_exact",
+        "test_deadline_is_the_original_aware_utc_launch_bound_without_refresh"
+      ],
+      "oldRouteInvocations": 0,
+      "result": {
+        "bytes": 2454,
+        "path": "/mnt/development/projects/evidence/pro02-structural-complete-loopback-plan-20261202/direct-mac-start-binding-source-r1/proofs/new-start-binding-data-result.json",
+        "sha256": "4b1c15ea8dacdbd326814d7f07ffe5ed9a1fae4e385e936976b2ddce3e41c157"
+      },
+      "runtimeQualified": false,
+      "scope": "AST-selected pure definitions and explicitly synthetic expired input; no authentic receipt, runtime admission or authority is manufactured. Input semantic negatives rebind full hashes to reach the new joins."
+    },
+    "unchangedOriginalDefinitions": 40
+  },
   "newRiskMocks": {
     "controllerImports": 0,
     "donorImports": 0,
@@ -88,7 +154,7 @@
       "bytes": 1768,
       "sha256": "c2f1e2b2b9c4f484154f438c9ab2af66715cb51892ca63931f01472f40e64e00"
     },
-    "reuseBasis": "Exact test bytes and all selected definitions/constants unchanged; the sole GUARD_PIN constant is outside the mock AST allowlist. The separately reviewed donor owns signed-UID DATA coverage.",
+    "reuseBasis": "Exact old test bytes and all 17 AST-selected nodes (11 definitions/classes plus 6 constants) are unchanged. New launch verifier and changed load are outside that allowlist; the original five methods are not rerun.",
     "runs": 1,
     "selectors": [
       "test_one_forward_uses_same_port_and_closed_strict_alias",
@@ -98,20 +164,24 @@
       "test_expiry_retains_unresolved_ownership_without_budget_reset"
     ],
     "successorInvocations": 0,
-    "successorSourceSHA256": "eb913ff1e158cb95b90a2f4bf093ad4a6d9337191929f775914980e6817eb3a9"
+    "successorSourceSHA256": "9532eb8d43a90cd9031f5057467dd75e4062c45a95c90a2b6d1a2780832b6115"
   },
   "newSourceFiles": {
     "README.md": {
-      "bytes": 10338,
-      "sha256": "38a7439ae57f910a5b5eaa211cde125c1ff46ceef2f1238a1b0ea40b4962df1a"
+      "bytes": 15180,
+      "sha256": "967e6344dd19a0eaa237de331f44ef86d18570f2a0d26332106668ae0d243810"
     },
     "admission.template.json": {
-      "bytes": 1706,
-      "sha256": "eeae2c05bbea2706b6b091a90e97f782e09c1ef79cf44101e41af5cda6f43a89"
+      "bytes": 1752,
+      "sha256": "3b5f8870a1854ca16bbd273f403f4b85fd428ccbf7c8b66e7a1abc1786d97ff0"
     },
     "relay_darwin_one_hop.py": {
-      "bytes": 37303,
-      "sha256": "eb913ff1e158cb95b90a2f4bf093ad4a6d9337191929f775914980e6817eb3a9"
+      "bytes": 44660,
+      "sha256": "9532eb8d43a90cd9031f5057467dd75e4062c45a95c90a2b6d1a2780832b6115"
+    },
+    "test_native_start_binding.py": {
+      "bytes": 10736,
+      "sha256": "e4ed4b52325cc4f2e30f8439f3028f3083125a69ddbd2da667accfba78da792c"
     },
     "test_one_hop_transport.py": {
       "bytes": 10855,
@@ -133,9 +203,10 @@
     "shortCommandMaximumSeconds": 20,
     "transportTailSeconds": 50
   },
-  "sourceParent": "0e28cbf91313556b53f75d4e53821b8eb6b84f73",
-  "state": "SOURCE_ONLY_REVIEWED_GUARD_PIN_RUNTIME_UNADMITTED",
+  "sourceParent": "0029b2e3edee95adef9cba598e1a6b8aa7878ceb",
+  "state": "SOURCE_ONLY_NATIVE_START_BINDING_REVIEW_PENDING",
   "unresolved": {
+    "actualNativeLaunchStart": null,
     "actualNativePairedRuntimeInput": null,
     "currentSSHExecutableAndAliasPins": null,
     "freshCapacityAndOwnerReceipt": null,

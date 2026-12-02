@@ -5,7 +5,7 @@ Private protocol, private I/O, artifact verifier and native owner are external,
 immutable inputs. This file never starts a native service or a compiler.
 """
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -47,6 +47,44 @@ HELPER_LOADER = ("import hashlib,os,stat,sys;"
                  "assert s.st_uid==os.geteuid() and s.st_mode&18==0;"
                  "assert len(b)==int(sys.argv[2]) and hashlib.sha256(b).hexdigest()==sys.argv[3];"
                  "sys.argv=[p]+sys.argv[4:];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})")
+
+# Exact required fields from the immutable 3447 native writer; no native input is invented.
+NATIVE_LAUNCH_EXPECTED = {'contract': 'pro02-original-complete-paired-native-runtime-input-v1',
+ 'sourceCommit': '884f17a5450f3d2a384a9572fafb6a0f2a36ad61',
+ 'sourceTree': 'cb655344b0a203014767439f1902adb6562920cf',
+ 'runnerSHA256': 'f33ccec6d3358f30d7fafd189e5d8200f0c1130e54098436bfde42a9e590955d',
+ 'nativeSelector': 'TestStructuralCompleteStatusRealSwiftHTTPBridge',
+ 'compiledPins': {'binary': '3b2e2f70dff36260144715c64d50dab1bdfd4f16df105a7a821d87903e2acddc',
+                  'binaryBytes': 104662032,
+                  'compileInput': 'cbb676f0dc339305c2ddd946718cb0b16f128e923c550ba88b4eac282ea91db0',
+                  'compileResult': 'd7d967bd33d28bfe7631a850005d30e420e4b7bb0b53b89fbac7903054016c41',
+                  'rootCompileReview': '6d607ff506e220e254514b39c1cf13ac54cfb8339bdad3be8eeda8823256df12',
+                  'sourceAfterCompile': '2c718a2273e75f552da91e0126785bfce9fe6c8643153085e75afa0b75f1dae4'},
+ 'command': ['/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/compile-r2/server-complete-status-drain.test',
+             '-test.v',
+             '-test.run=^TestStructuralCompleteStatusRealSwiftHTTPBridge$',
+             '-test.count=1',
+             '-test.timeout=15m'],
+ 'cwd': '/mnt/development/projects/pro02-complete-http-prefix-native-20261202/any',
+ 'privateRoles': {'evidenceRoot': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/native',
+                  'handshake': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/handshake.json',
+                  'swiftResult': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/swift-result.json'},
+ 'deadlineLimits': {'absoluteMaximumSeconds': 1200,
+                    'finalReserveSeconds': 125,
+                    'goTestTimeoutSeconds': 900,
+                    'nativeContextSeconds': 360,
+                    'ownedKillDrainSeconds': 10,
+                    'ownedTermDrainSeconds': 20,
+                    'responseHoldSeconds': 45,
+                    'wrapperWaitSeconds': 940},
+ 'runtimeDispatchAuthorized': True,
+ 'testInvocationsAuthorized': 1,
+ 'recompileAuthorized': False,
+ 'serviceMutationAuthorized': False,
+ 'realUserData': False,
+ 'automaticRetry': False}
+NATIVE_INPUT_PATH = '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1/input.json'
+NATIVE_GATE_PATH = '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-input/shared-gate-input.json'
 
 
 class Refused(Exception):
@@ -532,6 +570,75 @@ def validate_handshake(raw, a):
     return h, u.port
 
 
+def verify_native_launch(start_raw, input_raw, admission):
+    """Join genuine pinned local copies; this never observes or starts a native context."""
+    start, actual = json_value(start_raw), json_value(input_raw)
+    require(type(start) is dict and set(start) == {
+        "pid", "uid", "state", "ppid", "processGroup", "sessionID", "startTicks",
+        "startedUTC", "input", "binarySHA256", "nativeDeadlineUTC", "nativeDeadlineKind",
+        "nativeContextStartObserved", "nativeContextSeconds"}, "closed-original-native-start")
+    for name in ("pid", "ppid", "startTicks"):
+        require(type(start[name]) is int and start[name] > 0, "original-native-process-identity")
+    require(type(start["uid"]) is int and start["uid"] == 1000 and
+            type(start["processGroup"]) is int and start["processGroup"] == start["pid"] and
+            type(start["sessionID"]) is int and start["sessionID"] == start["pid"] and
+            type(start["state"]) is str and re.fullmatch(r"[A-Za-z]", start["state"]) is not None,
+            "original-native-process-identity")
+    require(start["nativeDeadlineKind"] == "conservative-process-launch-bound" and
+            start["nativeContextStartObserved"] is False and
+            type(start["nativeContextSeconds"]) is int and start["nativeContextSeconds"] == 360,
+            "original-native-launch-bound-required")
+    copied = admission["nativeInput"]
+    require(type(start["input"]) is dict and set(start["input"]) == {"path", "bytes", "sha256"} and
+            start["input"]["path"] == NATIVE_INPUT_PATH and
+            type(start["input"]["bytes"]) is int and
+            start["input"]["bytes"] == copied["bytes"] == len(input_raw) and
+            start["input"]["sha256"] == copied["sha256"] == sha(input_raw),
+            "original-native-input-copy-join")
+    require(type(actual) is dict and all(type(actual.get(name)) is type(value) and
+            actual[name] == value for name, value in NATIVE_LAUNCH_EXPECTED.items()),
+            "original-native-input-provenance")
+    for group in ("compiledPins", "deadlineLimits"):
+        require(all(type(actual[group][name]) is type(value) for name, value in
+                NATIVE_LAUNCH_EXPECTED[group].items()), "original-native-input-field-types")
+    require({"sourceBefore", "processes", "sameSelectorGuard", "privateInputFenceBefore",
+             "resourcesBefore"} <= set(actual), "actual-native-preflight-input-required")
+    pins = NATIVE_LAUNCH_EXPECTED["compiledPins"]
+    binary = admission["nativeBinary"]
+    require(type(binary) is dict and set(binary) == {"path", "bytes", "sha256"} and
+            type(binary["bytes"]) is int and binary == {
+                "path": NATIVE_LAUNCH_EXPECTED["command"][0],
+                "bytes": pins["binaryBytes"], "sha256": pins["binary"]} and
+            start["binarySHA256"] == pins["binary"] and
+            admission["nativeCompileQualification"]["sha256"] == pins["rootCompileReview"],
+            "same-qualified-native-binary-and-compile")
+    gate = actual.get("gateInput")
+    require(type(gate) is dict and set(gate) == {"path", "bytes", "sha256"} and
+            gate["path"] == NATIVE_GATE_PATH and type(gate["bytes"]) is int and
+            0 < gate["bytes"] <= MAX_META and
+            gate["sha256"] == admission["nativeGateInputSHA256"] and
+            type(actual.get("environment")) is dict and
+            actual["environment"].get("PINKHA_STRUCTURAL_COMPLETE_SWIFT_GATE_INPUT_SHA256") == gate["sha256"],
+            "same-original-native-shared-gate")
+
+    def utc(value):
+        require(type(value) is str and len(value) <= 64, "native-launch-utc-required")
+        try:
+            parsed = datetime.fromisoformat(value)
+        except ValueError:
+            raise Refused("native-launch-utc-required") from None
+        require(parsed.tzinfo is not None and parsed.utcoffset() == timedelta(0),
+                "native-launch-utc-required")
+        return parsed
+
+    launched = utc(start["startedUTC"])
+    native_end = utc(start["nativeDeadlineUTC"])
+    effective_end = utc(admission["deadlineUTC"])
+    require(native_end == launched + timedelta(seconds=360) and
+            admission["nativeDeadlineUTC"] == start["nativeDeadlineUTC"] and
+            effective_end <= native_end, "same-original-native-launch-deadline")
+
+
 def load(path, expected):
     require(sys.platform == "darwin" and os.getuid() == os.geteuid() == 501,
             "normal-original-mac-owner-required")
@@ -540,9 +647,12 @@ def load(path, expected):
     a = json_value(raw)
     require(set(a) == {"contract", "state", "selfSHA256", "deadlineUTC", "nativeDeadlineUTC",
                        "nativeGateInputSHA256", "ownerCoordinationReceipt", "mac", "google",
-                       "darwin", "guard", "nativeCompileQualification", "nativeBinary"} and
+                       "darwin", "guard", "nativeCompileQualification", "nativeBinary",
+                       "nativeStart", "nativeInput"} and
             a["contract"] == ADMISSION and a["state"] == "ADMITTED_RUNTIME_ONCE",
             "closed-root-one-hop-admission")
+    verify_native_launch(read_pin(a["nativeStart"], owner=501, private_control=True),
+                         read_pin(a["nativeInput"], owner=501, private_control=True), a)
     window = Window(a["deadlineUTC"], a["nativeDeadlineUTC"])
     require(sha(Path(__file__).read_bytes()) == a["selfSHA256"], "relay-source-changed")
     require(set(a["mac"]) == {"python", "ssh", "helper", "hostAdmission", "evidenceDirectory"} and

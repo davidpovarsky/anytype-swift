@@ -2,9 +2,33 @@
 
 This is a bounded transport continuation of the frozen `52484d98244d328e319ffdda6ebaa287f7cf8b4b` packet. It replaces its unavailable Windows transport with one local forward on the already authenticated Mac → Google SSH route. It does not change the native protocol, private helper, R7 Darwin verifier, Swift test, native owner, compiler, artifact or product source.
 
-## Reviewed guard intake; runtime remains unadmitted
+## Native launch provenance successor: DR-START-001
 
-This minimal successor preserves the blocked original relay checkpoint `0e28cbf91313556b53f75d4e53821b8eb6b84f73` and its exact five passing route mocks. It changes only the frozen guard size/hash in executable source. Guard `401d99343ad82df769d8c88b3ad3c65b455d5e2f` admits signed decimal UIDs when observing Darwin process rows; the actual unrelated `distnoted` UID `-2` caused the prior observation refusal. All other 17 qualified guard definitions remain byte-identical, including UID501 ownership, PID/start identity, signals and absolute deadlines. The original failed producer receipt and unresolved cleanup remain unchanged.
+This source-only child preserves `0029b2e3edee95adef9cba598e1a6b8aa7878ceb`, including its published source status and its blocked independent review. It closes only that review's `DR-START-001`: a scalar deadline alone did not prove which native launch supplied the remaining window. No runtime admission or actual native start/input is created here.
+
+The closed relay admission adds exactly two private local-copy pins, `nativeStart` and `nativeInput`, each with `path`, `bytes` and `sha256`. Root must supply complete byte-identical copies of the genuine original writer's files after its actual one-time launch. Existing strict pin readers check the copies' full bytes, owner501, regular single-link files and protected modes. Their local paths may differ from the original Google custody paths. The `start.input.path` inside the copied receipt must still name the original `native-runtime-r1/input.json`; its size and digest must match the entire local input copy.
+
+| Original writer or receipt | Required identity |
+| --- | --- |
+| Native writer source | `3447c8bbd7497fc462e1e12c973e550f944e6872`, 43,892 bytes, `f33ccec6d3358f30d7fafd189e5d8200f0c1130e54098436bfde42a9e590955d` |
+| Original receipt root | `/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1` |
+| Start shape | Exactly the original 14 keys; no invented contract field |
+| Input shape | Full byte-pinned actual input, with the original required source, compile, command, gate and authorization joins |
+| Native bound | `nativeDeadlineKind = conservative-process-launch-bound`, `nativeContextStartObserved = false`, `nativeContextSeconds = 360` |
+
+The new pure `verify_native_launch` check runs inside `load` before the unchanged `Window` constructor and before forwarding/runtime. It checks positive original PID/parent/start ticks, UID1000 and PGID/session equal to PID. The actual input must bind native884 and its exact tree, writer SHA, compile-result/input/source/binary/root-qualification tuple, one bridge selector and original command/cwd, original private roles, deadline limits, one authorized dispatch, no retry/recompile/service mutation/real data, and the shared gate digest in both its pin and original environment field. Original preflight fields must be present. The whole input remains pinned; the relay does not replace the native controller's complete preflight or qualify its fields independently.
+
+`startedUTC`, the recorded native end and effective end must be aware UTC. The native end must be exactly `startedUTC + 360 seconds`, and the admission's native end must equal the original recorded string. The effective end may be earlier. The native writer records time immediately before its original `Popen`; this is a conservative process-launch bound, not an observation of the later Go context start. No handshake timestamp, `now + 360`, future timer refresh or reconstructed start is accepted. The relay does not signal or assume ownership of that recorded Google PID.
+
+All 40 other recursively enumerated original function/method definitions remain byte-identical; only `load` changes among the original 41. The only new definitions are the pure verifier and its nested UTC parser. Frozen Darwin/private I/O/guard pins, one monotonic conversion, same-port forward, exact private-byte copies, pre-Darwin `runtime + 125 + 50` check, cancellation and cleanup bodies remain unchanged. Root still owns fresh capacity, sufficient actual native outer time, current ownership, exact source reviews and one-time runtime admission.
+
+Four new DATA methods in `test_native_start_binding.py` ran once and passed. They evaluate only AST-selected pure definitions; they never import the controller/donor, invoke a process, contact a host or create authority. Synthetic receipts are expired and use nonexistent local paths. Their scope is: exact original shape with distinct copy paths and earlier end; closed identity/full-input-copy refusal; source/writer/compile/selector/gate provenance refusal with full hashes rebound for semantic cases; and aware UTC/no-reset deadline refusal. The original five route tests and their exercised nodes are unchanged and were not rerun. Full actual test output and the original five-method receipt are retained separately in the source evidence.
+
+The original independent blocked review is 8,953 bytes / `5250b6b8fe56c03b1490f69b16d3cf3aa35bdcad4daf4a9395df26831810c27b`; its exact native interface note is 6,972 bytes / `05a6ee09b89465402f704f1c79895b89b14897f83947618cf7ec1c6f8891e278`. This successor awaits independent/root source review and actual runtime inputs. All activation flags remain false.
+
+## Historical reviewed guard intake; runtime remains unadmitted
+
+The prior 0029 guard-only successor preserves the blocked original relay checkpoint `0e28cbf91313556b53f75d4e53821b8eb6b84f73` and its exact five passing route mocks. It changes only the frozen guard size/hash in executable source. Guard `401d99343ad82df769d8c88b3ad3c65b455d5e2f` admits signed decimal UIDs when observing Darwin process rows; the actual unrelated `distnoted` UID `-2` caused the prior observation refusal. All other 17 qualified guard definitions remain byte-identical, including UID501 ownership, PID/start identity, signals and absolute deadlines. The original failed producer receipt and unresolved cleanup remain unchanged.
 
 Root source review `a54357bb52b45bf072d0dbe5d549ba1b900e0987da0fbf740a1be8e9d1cf5c05` and independent review `d38264ad562934e416135d6e732b8ea1a937ef51e7b4352480c21794a59a940c` qualify only this source correction. The separately retained signed-UID DATA method `57cc0fdd…` is not a real process or runtime proof. The five original route methods and every definition/constant they exercise are unchanged and are not rerun. Their original receipt still names the original relay source hash.
 
@@ -85,4 +109,4 @@ The five named methods in `test_one_hop_transport.py` evaluate only selected new
 4. Lease closure and original runtime join before short-child/forward cleanup.
 5. Expiry retains unresolved ownership, no budget reset and no false absence/signal claim.
 
-They run once for this new route. Original R7 receipt tests and product/guard suites are not repeated. The corrected guard parser is covered only by its separately retained source/DATA review; real remote behavior and process observations remain outside these route mocks.
+That original five-method route cohort ran once; this launch-binding successor reuses it without another invocation. Original R7 receipt tests and product/guard suites are not repeated. The corrected guard parser is covered only by its separately retained source/DATA review; real remote behavior and process observations remain outside these route mocks.
