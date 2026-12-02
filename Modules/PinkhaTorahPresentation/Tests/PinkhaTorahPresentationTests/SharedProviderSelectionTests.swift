@@ -65,7 +65,8 @@ struct SharedProviderSelectionTests {
         let registry = try PinkhaKit.TorahProviderRegistry(referenceProviders: [online, local],
             topicProviders: [], lexicalProviders: [], defaultProviderID: "sefaria")
         return TorahEditorSession(spaceId: "space", objectId: "document",
-            workspace: AnytypeTorahWorkspace(registry: registry), associations: SelectionUnusedAssociations())
+            workspace: AnytypeTorahWorkspace(registry: registry), associations: SelectionUnusedAssociations(),
+            notesService: SelectionUnusedNotes())
     }
 }
 
@@ -122,4 +123,35 @@ private actor SelectionUnusedAssociations: TorahAssociationSnapshotRepository {
                            authorize: @escaping TorahAssociationWriteAuthorization) async throws { throw CancellationError() }
     func removeAssociation(associationId: String, target: TorahAssociationTarget, spaceId: String) async throws { throw CancellationError() }
 }
+/// Required original editor dependency; source-routing tests must never invoke
+/// note persistence or pretend that a fixture grants a native note capability.
+@MainActor
+private final class SelectionUnusedNotes: TorahEditorNotesService {
+    private func unexpected() throws -> Never {
+        Issue.record("Provider routing unexpectedly invoked the note service")
+        throw CancellationError()
+    }
+    func notes(for selection: TorahInspectorSelection) async throws -> [TorahInspectorNote] {
+        try unexpected()
+    }
+    func relatedDocuments(for selection: TorahInspectorSelection) async throws -> TorahRelatedDocumentsSnapshot {
+        try unexpected()
+    }
+    func createNote(for selection: TorahInspectorSelection,
+                    authorize: @escaping TorahAssociationWriteAuthorization) async throws -> T5NoteCreationOutcome {
+        try unexpected()
+    }
+    func noteObjectId(noteId: String, for selection: TorahInspectorSelection) async throws -> String? {
+        try unexpected()
+    }
+    func unlink(noteId: String, for selection: TorahInspectorSelection,
+                authorize: @escaping TorahAssociationWriteAuthorization) async throws {
+        try unexpected()
+    }
+    func unlink(document: TorahRelatedDocument, for selection: TorahInspectorSelection,
+                authorize: @escaping TorahAssociationWriteAuthorization) async throws {
+        try unexpected()
+    }
+}
+
 #endif
