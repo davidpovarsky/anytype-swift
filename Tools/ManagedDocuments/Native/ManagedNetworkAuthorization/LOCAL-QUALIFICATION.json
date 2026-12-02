@@ -1,0 +1,50 @@
+{
+  "cohorts": [
+    {
+      "logSHA256": "7cb624e33dabba09d243d271562032ed7dbbd3154ca7c9f59ba2a941d9c8c929",
+      "name": "retained authenticated encrypted transports",
+      "owner": "PRO-02 root/transport",
+      "resultSHA256": "da0fe3561b43e075543279a597a235095ec0cbb65adc509b479d1c30d57a29f0",
+      "sourceCommit": "297b926fd94e38c9c23d6c139157387aa5397682",
+      "status": "PASS_REUSED",
+      "topLevelMethods": 19
+    },
+    {
+      "logSHA256": "6d1a38043ac62c72ed1c384777fc818090fd57615f01b5785d6f20d562cca53a",
+      "name": "native raw account ACL queue and legacy",
+      "result": "evidence/raw-fence-r1/result.json",
+      "resultSHA256": "ff92de57115cf229388effe3e427bc292c55e75c4511f4f2f3980a19597679f8",
+      "selector": "TestManagedTreeNativeTransportACLDeliveryFences",
+      "sourceCommit": "3a5f43baab4f7dd63b9898e29196b32cf298ce66",
+      "status": "PASS"
+    },
+    {
+      "logSHA256": "6e7ba0e9d03481ef29501b7a45612f668a093214e5af78541f187d5b4b1dd920",
+      "name": "native current NodeConf responsibility and generation",
+      "result": "evidence/node-configuration-r1/result.json",
+      "resultSHA256": "1b46f4adbf79e337c856e3f54fd71b9566c80f466519c59eaa113e330c1e51b0",
+      "selector": "TestManagedTreeNativeNodeConfigurationFences",
+      "sourceCommit": "3dcb04a223429f8a5b25c7163225a2f89924091e",
+      "status": "PASS"
+    }
+  ],
+  "currentExecutedNativeSource": "3dcb04a223429f8a5b25c7163225a2f89924091e",
+  "liveNetworkQualified": false,
+  "nativeBaseline": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7",
+  "productionManagedPolicyEnabled": false,
+  "remaining": [
+    "live authenticated coordinator configuration distribution",
+    "original coordinator/consensus ACL propagation and actual SDK managed-account removal",
+    "compiled original node subscription admission in the composed network",
+    "explicit reviewed SDK/host opt-in composition",
+    "three application product acceptance"
+  ],
+  "schema": "pro02-managed-network-local-qualification-v1",
+  "upstreamNode": {
+    "baseCommit": "1a106249898493171fb704dc28f60a63036fee81",
+    "custody": "upstream-node/source.json",
+    "requires": "coherent reviewed shared sync successor, explicit managed policy, genuine node build and live-network acceptance",
+    "sourcePatchCommit": "c5611f06d1df51473a1bf578c286485a09c0065b",
+    "status": "SOURCE_ONLY_NOT_COMPILED"
+  }
+}
