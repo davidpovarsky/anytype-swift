@@ -134,6 +134,12 @@ func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
         "torahQuoteServiceAvailable":services.torahQuote!=nil,
         "torahQuoteRuntimeQualified":false,
         "torahQuoteActivated":false,
+        "completeWindowContract":space.StructuralEditorCompleteWindowContract,
+        "completeWindowGroupGrammar":"pinkha-structural-editor-v2",
+        "completeWindowReadGrammar":space.TorahQuoteEditorGrammar,
+        "completeWindowServiceAvailable":services.complete!=nil,
+        "completeWindowRuntimeQualified":false,
+        "completeWindowActivated":false,
 	})
 }
 

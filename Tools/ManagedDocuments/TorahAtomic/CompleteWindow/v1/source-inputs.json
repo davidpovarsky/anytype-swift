@@ -7,7 +7,7 @@
     "409d7d4cf0d44fb7a0e905385a446cbf523f759b",
     "91ea7607c35983cc97919385579858cdd053b534"
   ],
-  "branch": "experiment/pro02-structural-complete-window-native-20261202",
+  "branch": "experiment/pro02-structural-complete-window-capabilities-20261202",
   "sourceCommitLocator": "The Git commit containing this manifest; no self-referential source hash is asserted.",
   "publicContract": "pinkha-structural-editor-complete-window-v1",
   "journalContract": "pinkha-structural-editor-complete-window-journal-v1",
@@ -170,8 +170,8 @@
     },
     {
       "path": "any/internal/server/handlers_pinkha_structural.go",
-      "bytes": 16895,
-      "sha256": "79528b9b1d34453940801f9485b60b01be602785d42bdd8343917a6129c87b64",
+      "bytes": 17263,
+      "sha256": "f87701a0c9e51d5bcc6dd536f98c85568c054e4c6524b28cfa360d3e582b8bc4",
       "new": false,
       "kind": "production-source",
       "fileMode": "0o664",
@@ -188,8 +188,8 @@
     },
     {
       "path": "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/v1/CONTRACT.md",
-      "bytes": 12165,
-      "sha256": "62ecd6491c5accb599eb5b8e7b14f1d12460fc45dc113e88c5ae6b5edc2e5389",
+      "bytes": 14628,
+      "sha256": "ce4b9c5283f47b9c7298f5ce718b83c8f0fb67efb0e542d1695c09c2f641730f",
       "new": true,
       "kind": "source-document",
       "fileMode": "0o664",
@@ -423,7 +423,7 @@
     "runtime": false,
     "apple": false,
     "publication": false,
-    "sourceSyntaxOnly": "Original gofmt -e; new Go leaves formatted. git diff --check. No full module closure or compiler acceptance asserted."
+    "sourceSyntaxOnly": "Parent 4344 retains its original gofmt/diff-only observation. This successor is source/diff review only; no compiler, tests, runtime or publication."
   },
   "retainedOriginalAttempt": {
     "sourceCommit": "d97506d0fa73cdd5df7a9a47325663f1104d57bd",
@@ -438,7 +438,13 @@
     "keyboardActivated": false,
     "torahQuoteRuntimeQualified": false,
     "torahQuoteActivated": false,
-    "noExistingCapabilityFieldsChanged": true
+    "noExistingCapabilityFieldsChanged": true,
+    "completeWindowContract": "pinkha-structural-editor-complete-window-v1",
+    "completeWindowGroupGrammar": "pinkha-structural-editor-v2",
+    "completeWindowReadGrammar": "pinkha-torah-quote-insertion-v1",
+    "completeWindowServiceAvailable": "actual StructuralEditorCompleteService interface presence",
+    "completeWindowRuntimeQualified": false,
+    "completeWindowActivated": false
   },
   "claimLimits": [
     "No bound HTTP delivery test in this selection",
@@ -448,5 +454,17 @@
     "No complete-window runtime/profile activation",
     "No source-origin or encrypted default change",
     "Sparse authoring checkout is not a full original compilation closure"
-  ]
+  ],
+  "sourceRevision": {
+    "parentCommit": "4344bafc1e4637d42a5ef60dcf0d53fa7d374dab",
+    "parentManifestSHA256": "e8ec6cfd891f653b8157a0a49e54ca7cd384edd79cde454556e9d169bf79ed17",
+    "scope": "Six additive capability fields; public receipt documentation correction; refreshed source manifest. Original complete-window production and controls unchanged.",
+    "changedPaths": [
+      "any/internal/server/handlers_pinkha_structural.go",
+      "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/v1/CONTRACT.md",
+      "Tools/ManagedDocuments/TorahAtomic/CompleteWindow/v1/source-inputs.json"
+    ]
+  },
+  "publicRecordContract": "pinkha-structural-editor-service-v2",
+  "internalRecordContract": "pinkha-structural-editor-prepared-record-v2"
 }

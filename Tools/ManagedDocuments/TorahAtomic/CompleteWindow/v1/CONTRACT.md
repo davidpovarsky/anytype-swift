@@ -17,7 +17,7 @@ The original strict v2 preparation/read route cannot admit a document frontier c
 | Inner public Input.Contract | Original `pinkha-structural-editor-service-v2` | Existing Group input DTO |
 | Journal Grammar and signed Group DataVersion | Original `pinkha-structural-editor-v2` | Original v2 candidate bytes and decoder |
 | Complete current read Contract/Grammar | Existing `pinkha-torah-quote-insertion-v1` | Complete original Editor plus all quote effects |
-| Historical Record.Contract | Original `pinkha-structural-editor-prepared-record-v2` | Small original signed-record observation |
+| Public historical Record.Contract | Original `pinkha-structural-editor-service-v2` | Small original public signed-record observation |
 
 The nested input is the original `StructuralEditorGroupInput`, including its complete immutable binding, seed, epoch, expected projection, parent frontier and Group. Its public type, wire fields and original encoder are unchanged. The outer contract cannot be silently inferred from that inner v2 grammar.
 
@@ -34,7 +34,7 @@ The new optional `space.StructuralEditorCompleteService` has four methods:
 
 Go's original JSON field spelling is preserved. `StructuralEditorCompleteCapture` contains `Contract`, `ObjectID`, `EpochCID`, `OperationID` and `RowIDs`. Its result contains `Contract`, `Binding`, `Window`, `Guards`, `GuardLogicalBytes`, `CurrentStoreWriterCheckedAtCapture` and `CurrentWriterLeaseGranted`. `Window` is the existing complete `TorahQuoteAssociationRead`, not a reduced block or effect projection.
 
-The mutation/status request is `{Contract, Input}`. The response is the small `{Contract, Record}` wrapper. Record IDs, raw/payload hashes, native parents, original state and observed-record flags remain the original native receipt; no complete Editor or source-carrier body enters the protected acknowledgement journal. The private native receipt retains its admission provenance for the mapper; a caller-constructed public DTO supplies no such proof or lease.
+The mutation/status request is `{Contract, Input}`. The response is the small `{Contract, Record}` wrapper. Record IDs, raw/payload hashes, native parents, original state and observed-record flags remain the original native receipt; no complete Editor or source-carrier body enters the protected acknowledgement journal. The private native receipt retains its admission provenance for the mapper; a caller-constructed public DTO supplies no such proof or lease. The internal Object receipt uses `pinkha-structural-editor-prepared-record-v2`; the unchanged `spaceimpl.structuralEditorGroupOut` validates that internal receipt and maps its public `Record.Contract` to `pinkha-structural-editor-service-v2`. The complete wrapper does not alter that original public mapping.
 
 All five additive roles are POST under the existing bound base `/v1/pinkha/bound/spaces/{spaceId}/objects/{objectId}/structural`:
 
@@ -95,3 +95,20 @@ Complete quote input verification reuses the existing aggregate causal-prefix li
 ## Acceptance boundary
 
 Three new control methods and five directly affected original controls are proposed in `SOURCE-GATES.md`. They have not been compiled or executed at this source handoff. The parent d975 attempt failed at compilation and produced no public corpus; its three passing methods retain only their original scope. Reviewed repairs are explicit ancestors, not retroactive acceptance of that attempt. Bound HTTP delivery, complete-window Swift/UI intake, concurrent peer editing, process/crash recovery and production activation require separate actual evidence.
+
+## Capability discovery successor
+
+This additive source revision has exact parent `4344bafc1e4637d42a5ef60dcf0d53fa7d374dab`. That reviewed source, its manifest `e8ec6cfd891f653b8157a0a49e54ca7cd384edd79cde454556e9d169bf79ed17`, and its unexecuted gate plan remain retained at the parent. This revision adds only six capability response fields and corrects the public receipt documentation above; it does not change native Group preparation, replay, journal, ACL, status or append code.
+
+| Additive field | Source value |
+|---|---|
+| `completeWindowContract` | `pinkha-structural-editor-complete-window-v1` |
+| `completeWindowGroupGrammar` | `pinkha-structural-editor-v2` |
+| `completeWindowReadGrammar` | `pinkha-torah-quote-insertion-v1` |
+| `completeWindowServiceAvailable` | Whether the actual native object service implements `StructuralEditorCompleteService` |
+| `completeWindowRuntimeQualified` | `false` |
+| `completeWindowActivated` | `false` |
+
+Source service availability is separate from runtime qualification and activation. Clients must require these exact contracts and typed flags; old v2/Torah capability fields, a missing route, or a transport error do not establish complete-window availability. Complete current reads separately require the original Torah quote read service. Existing capability fields and values remain unchanged. The original public Store connection still requires its runtime and keyboard activation gates; complete mutations additionally require their explicit qualification/activation. Native complete status remains current-writer gated even though it does not append. Current-reader access uses the separate complete quote read.
+
+Only source/diff checks are included here. This revision has no compiler, method, HTTP, Swift, UI, process, peer or activation acceptance. The current native replay/budget diagnoses and any repair lineage remain separate; this capability revision does not relabel their outcomes. The future complete-window gate must capture actual public capabilities and complete proposal/receipt/read DTOs rather than treating the old seven-role quote corpus as complete-route evidence.
