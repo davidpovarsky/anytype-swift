@@ -2,7 +2,7 @@
 
 ## Status and ownership
 
-This is a **source-only** continuation of the original c9 Foundation controller. No controller import, resolver, compiler, test, Mac/Windows staging, process, service, port, or runtime action was performed to prepare it. Root owns independent source review, fresh capacity admission, any later execution, custody, and publication. The admission template deliberately contains null future pins and `SOURCE_ONLY_NOT_ADMISSION`; it cannot authorize a run.
+This is a **source-only** continuation of the original c9 Foundation controller. No controller import, resolver, compiler, test, Mac staging, long-lived process, service, port, or runtime action was performed to prepare it. Google source reads/writes and Git operations used the existing root-authorized short foreground Windows-to-Google SSH route; no Windows repository, authentication, or permission changes were made. Root owns independent source review, fresh capacity admission, any later execution, custody, and publication. The admission template deliberately contains null future pins and `SOURCE_ONLY_NOT_ADMISSION`; it cannot authorize a run.
 
 The only product correction is root's `5704ac85a9b543f97ace473bc967aa5c6b79e4c5`, parent `c9c57567b5e941977e2854829407f155ae350414`. The original Integration actor property access now reads `let generation = await session.generation`. The controller does not alter any Engine, Host, test, dependency, package manifest, or lockfile. It has no native framework selector or capability override.
 
