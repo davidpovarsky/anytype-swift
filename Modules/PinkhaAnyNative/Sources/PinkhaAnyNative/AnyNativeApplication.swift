@@ -76,6 +76,7 @@ public actor AnyNativeApplication {
     private var account: AnyNativeAccount?
     private var pendingCredential: AnyNativeCredential?
     private var lastNetwork: AnyEmbeddedNetwork?
+    private var lastManagedReadPolicy: AnyEmbeddedManagedReadPolicy = .disabled
     private var workspaceOwner: AnyNativeWorkspaceOwner?
     private var closing = false
     private var shutdown: Task<Void, Never>?
@@ -120,22 +121,35 @@ public actor AnyNativeApplication {
     public func emergencyStop() -> AnyEmbeddedEmergencyStop? { embedded?.emergencyStop }
 
     public func start(network: AnyEmbeddedNetwork) async throws {
+        try await start(network: network, managedReadPolicy: .disabled)
+    }
+
+    /// The host chooses managed network admission explicitly for this owner.
+    /// Existing start(network:) callers retain the original disabled policy.
+    public func start(network: AnyEmbeddedNetwork,
+                      managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
         try await transition {
-            try await self.startOwned(network: network)
+            try await self.startOwned(network: network, managedReadPolicy: managedReadPolicy)
         }
     }
 
-    private func startOwned(network: AnyEmbeddedNetwork) async throws {
+    private func startOwned(network: AnyEmbeddedNetwork,
+                            managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
         guard embedded == nil else { throw AnyNativeApplicationError.busy }
         try Task.checkCancellation()
+        guard managedReadPolicy == .disabled || AnyEmbeddedBuild.linked.supportsManagedReadPolicy else {
+            throw AnyEmbeddedRuntimeError.unsupportedManagedReadPolicy
+        }
         try FileManager.default.createDirectory(at: dataDirectory, withIntermediateDirectories: true,
             attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
         guard AnyEmbeddedBuild.linked.supportsNativeApplication else {
             throw AnyEmbeddedRuntimeError.unexpectedVersion
         }
-        let session = try await runtime.start(dataDirectory: dataDirectory, network: network, build: .linked)
+        let session = try await runtime.start(dataDirectory: dataDirectory, network: network,
+            build: .linked, managedReadPolicy: managedReadPolicy)
         embedded = session
         lastNetwork = network
+        lastManagedReadPolicy = managedReadPolicy
     }
 
     /// A generated recovery phrase is saved before any successful account
@@ -306,7 +320,7 @@ public actor AnyNativeApplication {
         // clearing pendingCredential must not turn a retry into false success.
         if embedded == nil {
             guard let lastNetwork else { throw AnyNativeApplicationError.closed }
-            try await startOwned(network: lastNetwork)
+            try await startOwned(network: lastNetwork, managedReadPolicy: lastManagedReadPolicy)
         }
         _ = try await authenticate(mnemonic: updated.mnemonic, index: updated.derivationIndex,
                                    generated: false, expectedAccountID: updated.accountID, managedRecovery: updated.managedRecovery)

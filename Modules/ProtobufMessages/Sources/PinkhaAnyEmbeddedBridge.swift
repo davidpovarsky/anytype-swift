@@ -4,7 +4,9 @@ import Lib
 
 /// One source-qualified library owns both engines and the shared Go runtime.
 /// Native account/Space authorization remains in each engine's existing API.
-#if PINKHA_MANAGED_STRUCTURAL_RUNTIME
+#if PINKHA_MANAGED_NETWORK_RUNTIME
+public typealias PinkhaUnifiedRuntimeProfile = PinkhaUnifiedManagedNetworkRuntimeProfile
+#elseif PINKHA_MANAGED_STRUCTURAL_RUNTIME
 public typealias PinkhaUnifiedRuntimeProfile = PinkhaUnifiedManagedStructuralRuntimeProfile
 #elseif PINKHA_MANAGED_SOURCE_RUNTIME
 public typealias PinkhaUnifiedRuntimeProfile = PinkhaUnifiedManagedSourceRuntimeProfile
@@ -57,6 +59,21 @@ public enum PinkhaAnyEmbeddedBridge {
         return BoundStartResult(code: result.code, address: result.address,
             message: result.message, networkID: result.networkID)
     }
+
+    #if PINKHA_MANAGED_NETWORK_RUNTIME
+    /// Compiled only with the new generated eight-input native symbol. A wrong
+    /// framework is a link/typecheck failure, never a policy-downgrading fallback.
+    public static func startBoundWithManagedReadPolicy(
+        dataDirectory: String, listenAddress: String, nodeConfiguration: String,
+        pushPeerID: String, pushAddresses: String, mode: String, controlToken: String,
+        managedReadPolicy: String
+    ) -> BoundStartResult? {
+        guard let result = Lib.MobileStartBoundWithManagedReadPolicy(dataDirectory, listenAddress,
+            nodeConfiguration, pushPeerID, pushAddresses, mode, controlToken, managedReadPolicy) else { return nil }
+        return BoundStartResult(code: result.code, address: result.address,
+            message: result.message, networkID: result.networkID)
+    }
+    #endif
 
     /// The original mobile bridge calls embedded.Stop(true), waits for the drain,
     /// and returns nil. This has the same contract as the prior void C shim.

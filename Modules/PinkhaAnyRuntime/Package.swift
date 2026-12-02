@@ -4,11 +4,12 @@ import Foundation
 
 let nativeMode = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"]
 precondition(nativeMode == nil || nativeMode == "verified-v1" || nativeMode == "verified-prepared-v1" ||
-             nativeMode == "verified-prepared-inline-v1" || nativeMode == "verified-prepared-file-v1" || nativeMode == "verified-prepared-components-v1" || nativeMode == "verified-prepared-components-v2" || nativeMode == "verified-unified-v1" || nativeMode == "verified-managed-v1" || nativeMode == "verified-unified-managed-v1" || nativeMode == "verified-unified-managed-source-v1" || nativeMode == "verified-unified-managed-structural-v1", "Unknown native artifact selection")
+             nativeMode == "verified-prepared-inline-v1" || nativeMode == "verified-prepared-file-v1" || nativeMode == "verified-prepared-components-v1" || nativeMode == "verified-prepared-components-v2" || nativeMode == "verified-unified-v1" || nativeMode == "verified-managed-v1" || nativeMode == "verified-unified-managed-v1" || nativeMode == "verified-unified-managed-source-v1" || nativeMode == "verified-unified-managed-structural-v1" || nativeMode == "verified-unified-managed-network-v1", "Unknown native artifact selection")
 let isManagedCandidate = nativeMode == "verified-managed-v1"
 let isManagedSource = nativeMode == "verified-unified-managed-source-v1"
+let isManagedNetwork = nativeMode == "verified-unified-managed-network-v1"
 let isManagedStructural = nativeMode == "verified-unified-managed-structural-v1"
-let isUnifiedManaged = nativeMode == "verified-unified-managed-v1" || isManagedSource || isManagedStructural
+let isUnifiedManaged = nativeMode == "verified-unified-managed-v1" || isManagedSource || isManagedStructural || isManagedNetwork
 let isUnified = nativeMode == "verified-unified-v1" || isUnifiedManaged
 let isManagedAcceptance = isManagedCandidate || isUnifiedManaged
 let isPreparedCandidate = nativeMode == "verified-prepared-v1"
@@ -47,6 +48,7 @@ var runtimeSettings: [SwiftSetting] = []
 if isUnified { runtimeSettings.append(.define("PINKHA_DUAL_ENGINE_RUNTIME")) }
 if isManagedSource { runtimeSettings.append(.define("PINKHA_MANAGED_SOURCE_RUNTIME")) }
 if isManagedStructural { runtimeSettings.append(.define("PINKHA_MANAGED_STRUCTURAL_RUNTIME")) }
+if isManagedNetwork { runtimeSettings.append(.define("PINKHA_MANAGED_NETWORK_RUNTIME")) }
 if isNative { runtimeSettings.append(.define("PINKHA_NATIVE_RUNTIME")) }
 if isPreparedCandidate { runtimeSettings.append(.define("PINKHA_PREPARED_MIGRATION_RUNTIME")) }
 if isPreparedInlineCandidate { runtimeSettings.append(.define("PINKHA_PREPARED_INLINE_MIGRATION_RUNTIME")) }
@@ -55,6 +57,7 @@ if isPreparedComponentsCandidate { runtimeSettings.append(.define("PINKHA_PREPAR
 if isPreparedComponentsV2Candidate { runtimeSettings.append(.define("PINKHA_PREPARED_COMPONENTS_V2_RUNTIME")) }
 if isManagedCandidate { runtimeSettings.append(.define("PINKHA_MANAGED_DOCUMENT_RUNTIME")) }
 var acceptanceSettings: [SwiftSetting] = []
+if isManagedNetwork { acceptanceSettings.append(.define("PINKHA_MANAGED_NETWORK_RUNTIME")) }
 if isReadCandidate { acceptanceSettings.append(.define("PINKHA_AUTHORIZED_READ_CANDIDATE")) }
 if isPreparedCandidate { acceptanceSettings.append(.define("PINKHA_PREPARED_MIGRATION_ACCEPTANCE")) }
 if isPreparedInlineCandidate { acceptanceSettings.append(.define("PINKHA_PREPARED_INLINE_MIGRATION_ACCEPTANCE")) }
