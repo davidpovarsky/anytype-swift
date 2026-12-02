@@ -43,8 +43,8 @@
     },
     {
       "path": "any/.runtime-artifacts/sdk-source/space/torah_quote.go",
-      "sha256": "96d7f35f6c123ea01c45a6f7a235774cdcf66a0bb3950046fd8febc2a26a6495",
-      "bytes": 7033,
+      "sha256": "da74d3eae72bec07142a4e9499e5dbed8085d1ed0c9689c47205434776c75df4",
+      "bytes": 7444,
       "baselineSHA256": null
     },
     {
@@ -55,8 +55,8 @@
     },
     {
       "path": "any/.runtime-artifacts/sdk-source/internal/structural/torah_quote_fold.go",
-      "sha256": "578a76e9c87e9a166444b0d5166e10612711cda96efdf8b9d2151b1e6860bd05",
-      "bytes": 7878,
+      "sha256": "0418e4c2c9cb18f5176713825976dcd7245a1d5e68a7ffa6f2c4cf824392abdb",
+      "bytes": 7937,
       "baselineSHA256": null
     },
     {
@@ -67,21 +67,57 @@
     },
     {
       "path": "any/.runtime-artifacts/sdk-source/internal/structural/torah_quote_test.go",
-      "sha256": "62dcf692905eeceeaeab1643c8bb15b206bc51a0971a1f81ce2c822c782d5eab",
-      "bytes": 17511,
+      "sha256": "b91fdac2c732e42c399fca8f659f3778d4295ccbaa07f09d8d05caa97bc89502",
+      "bytes": 19630,
       "baselineSHA256": null
     },
     {
       "path": "any/.runtime-artifacts/sdk-source/internal/structural/torah_quote_types.go",
-      "sha256": "fe4578369617473196f82fd45da6bb517f8558383644994ad79e48e95191817c",
-      "bytes": 10168,
+      "sha256": "ceb612229c19fd710cd365962c64c43d5e6800de4d475d9da1222bf3fb26ed3c",
+      "bytes": 11061,
       "baselineSHA256": null
     },
     {
       "path": "Tools/ManagedDocuments/TorahAtomic/v1/DATA-CONTRACT.md",
-      "sha256": "ae167e45ea9ae95803f7cdd5c214b7258c1482aedd548146c46ca158d4d9cff8",
-      "bytes": 10741,
+      "sha256": "1655ca46a76e65344d7caac06b75efdad81d0051f45f815862bbcc33272a5051",
+      "bytes": 12289,
       "baselineSHA256": null
     }
-  ]
+  ],
+  "previousDataContractCommit": "e02da733fab7757b9800f2884cf003ada174e049",
+  "quoteDirection": {
+    "field": "QuoteDirection",
+    "values": [
+      "natural",
+      "leftToRight",
+      "rightToLeft"
+    ],
+    "required": true,
+    "providerPayloadInference": false,
+    "originalHostTransferMapping": {
+      "rtl": "rightToLeft",
+      "ltr": "leftToRight",
+      "otherwise": "natural"
+    },
+    "nativeStyleKeys": [
+      "pinkhaWritingDirection",
+      "pinkhaTextAlignment"
+    ],
+    "alignment": "natural",
+    "sourceCommit": "7af892605d412cdd12d34e4a440ae080e93eee3c",
+    "sourceWitnesses": [
+      {
+        "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyEditorSnapshot.swift",
+        "sha256": "d2956d5e698631a7ab90c039b2647ac518da2dea224f4e01c59dd4ca0cf9ea9f"
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeTextBlockKind.swift",
+        "sha256": "61f1fe2d2d2a282dd846279db9be519c00628bf6d2b2f4771bb52350ec889275"
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift",
+        "sha256": "f57e901dbe2319f0b1f160a6da5d9008e24b23b3a1f4e14397df1b05e04f8441"
+      }
+    ]
+  }
 }

@@ -34,7 +34,7 @@ func torahQuoteFixture(t *testing.T) (EditorLifecycleCheckpoint, TorahQuoteGroup
 		},
 		Group: Group{Epoch: base.Activation, Kind: Structural, Guards: []Guard{wholeGuard(a)},
 			Births: []Birth{{Fields: values(quote)}}},
-		QuoteBirth: 0, QuoteUTF8: bytes.Clone(quote.Fields["text"].Value),
+		QuoteBirth: 0, QuoteUTF8: bytes.Clone(quote.Fields["text"].Value), QuoteDirection: TorahQuoteDirectionNatural,
 		Source: TorahQuoteSourceCapture{
 			Contract: TorahQuoteSourceCaptureContract, ProviderID: "original-provider/מקור", Encoding: TorahQuoteOtzariaActionRef,
 			OriginalCarrier:       []byte("{ \"backend\":\"otzaria\",\"workKey\":\"e\\u0301/מקור\",\"position\":{\"kind\":\"legacyLine\",\"value\":7},\"catalogRevision\":\"r1\",\"unknown\":{\"retain\":true} }"),
@@ -136,6 +136,32 @@ func TestTorahQuoteCanonicalCarrierAndPreparedPositionData(t *testing.T) {
 		}
 	}
 	node := torahQuoteFixtureNode(t, base, input, "quote-current", false)
+	for _, direction := range []TorahQuoteDirection{TorahQuoteDirectionNatural, TorahQuoteDirectionLeftToRight, TorahQuoteDirectionRightToLeft} {
+		copy := input
+		copy.QuoteDirection = direction
+		candidate := torahQuoteFixtureNode(t, base, copy, "direction", false)
+		decoded, err := ValidateTorahQuoteNativeChange(base.Base.Scope, base.Base.Activation, TorahQuoteNativeDataType, *candidate.Editor, DefaultLimits())
+		if err != nil || decoded.QuoteDirection != direction {
+			t.Fatalf("original direction %s was not retained: %v", direction, err)
+		}
+		out := torahQuoteFixtureProjection(t, base, []string{candidate.ChangeID}, candidate)
+		if out.Effects[0].QuoteDirection != direction {
+			t.Fatal("historical effect dropped explicit direction")
+		}
+	}
+	for _, direction := range []TorahQuoteDirection{"", "auto", "rtl", "lefttoright", "future"} {
+		copy := input
+		copy.QuoteDirection = direction
+		if _, err := EncodeTorahQuoteRecords(base.Base.Scope, copy, DefaultLimits()); err == nil {
+			t.Fatalf("unknown direction %q was accepted", direction)
+		}
+		// Bypass the encoder in this negative to exercise the closed decoder.
+		body, _ := json.Marshal(copy)
+		invalid := torahQuoteFixtureBody(node, body)
+		if _, err := ValidateTorahQuoteNativeChange(base.Base.Scope, base.Base.Activation, TorahQuoteNativeDataType, *invalid.Editor, DefaultLimits()); err == nil {
+			t.Fatalf("native decode accepted direction %q", direction)
+		}
+	}
 	if _, err := ValidatePreparedTorahQuoteNativeChange(base.Base.Scope, base.Base.Activation, TorahQuoteNativeDataType, *node.Editor, DefaultLimits()); err == nil {
 		t.Fatal("positioned current input passed prepared admission")
 	}
@@ -237,6 +263,16 @@ func TestTorahQuoteOperationClosureDeduplicatesAndConflictsAtomically(t *testing
 				t.Fatal("collision retained a partial quote/association birth")
 			}
 		}
+	}
+	changedDirection := input
+	changedDirection.QuoteDirection = TorahQuoteDirectionRightToLeft
+	d := torahQuoteFixtureNode(t, base, changedDirection, "quote-different-direction", false)
+	directed := torahQuoteFixtureProjection(t, base, []string{a.ChangeID, d.ChangeID}, a, d)
+	if len(directed.Editor.Checked.Projection.Rows) != len(base.Base.Rows) || directed.Effects[0].InputSHA256 == directed.Effects[1].InputSHA256 {
+		t.Fatal("direction was omitted from the immutable whole intent")
+	}
+	for _, effect := range directed.Effects {
+		outcome(t, directed.Editor.Checked.Projection, effect.ChangeID, Conflict, TorahQuoteOperationCollision)
 	}
 	// An exact repeat of an actual CID is not a new candidate. Native closure
 	// must de-duplicate storage itself; a repeated captured node is refused.

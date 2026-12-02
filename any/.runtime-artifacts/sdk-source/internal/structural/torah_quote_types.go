@@ -72,6 +72,22 @@ const (
 	TorahQuoteAfterLastVisible TorahQuotePlacement = "after-last-visible"
 )
 
+// Exact ORIGINAL AnyWritingDirection/native style spellings. The host maps
+// transfer rtl/ltr/other to rightToLeft/leftToRight/natural before capture.
+// This native contract requires an explicit value and never reads direction
+// from the opaque provider carrier or silently accepts an unknown value.
+type TorahQuoteDirection string
+
+const (
+	TorahQuoteDirectionNatural     TorahQuoteDirection = "natural"
+	TorahQuoteDirectionLeftToRight TorahQuoteDirection = "leftToRight"
+	TorahQuoteDirectionRightToLeft TorahQuoteDirection = "rightToLeft"
+)
+
+func validTorahQuoteDirection(value TorahQuoteDirection) bool {
+	return value == TorahQuoteDirectionNatural || value == TorahQuoteDirectionLeftToRight || value == TorahQuoteDirectionRightToLeft
+}
+
 // Placement preserves the original insertQuote new-block action. Selection is
 // a captured destination precondition, not a caret split or replacement.
 // Native Object must join these DATA fields to its actual current projection.
@@ -100,13 +116,14 @@ type TorahQuoteBaseline struct {
 // Its physical ID is never a payload field: ResolveRecordIds supplies it from
 // the original actual native CID and the declared birth ordinal.
 type TorahQuoteGroup struct {
-	Contract    string
-	OperationID string
-	Baseline    TorahQuoteBaseline
-	Group       Group
-	QuoteBirth  int
-	QuoteUTF8   []byte
-	Source      TorahQuoteSourceCapture
+	Contract       string
+	OperationID    string
+	Baseline       TorahQuoteBaseline
+	Group          Group
+	QuoteBirth     int
+	QuoteUTF8      []byte
+	QuoteDirection TorahQuoteDirection
+	Source         TorahQuoteSourceCapture
 }
 
 type TorahQuoteTargetState string
@@ -131,6 +148,7 @@ type TorahQuoteEffect struct {
 	BirthOrdinal       int
 	FinalBlockID       string
 	QuoteUTF8          []byte
+	QuoteDirection     TorahQuoteDirection
 	Source             TorahQuoteSourceCapture
 	SourceCaptureBytes []byte
 	SourceSHA256       string
@@ -196,7 +214,7 @@ func validateTorahQuoteGroup(scope Scope, input TorahQuoteGroup, limits Limits) 
 		len(input.Group.Births) != 1 || input.QuoteBirth != 0 || input.Group.Births[0].RestoreOf != "" ||
 		len(input.Group.Writes) != 0 || len(input.Group.Consumes) != 0 || len(input.Group.Moves) != 0 ||
 		len(input.Group.Guards) == 0 || len(input.QuoteUTF8) == 0 || len(input.QuoteUTF8) > TorahQuoteTextBytes ||
-		!utf8.Valid(input.QuoteUTF8) || bytes.IndexByte(input.QuoteUTF8, 0) >= 0 {
+		!utf8.Valid(input.QuoteUTF8) || bytes.IndexByte(input.QuoteUTF8, 0) >= 0 || !validTorahQuoteDirection(input.QuoteDirection) {
 		return ErrTorahQuoteInput
 	}
 	// Reuse the original finite Group validation. No parallel field/guard,

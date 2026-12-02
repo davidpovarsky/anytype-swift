@@ -129,6 +129,28 @@ presentation owner checks scene/focus and provider currentness. The DATA fold
 alone does not join quote text to native anyenc birth content; that exact
 original-parser semantic join is a mandatory next integration gate.
 
+`QuoteDirection` is an explicit closed field on Capture, Compound and retained
+Effect. Its only admitted values are the ORIGINAL `AnyWritingDirection` raw
+spellings `natural`, `leftToRight`, and `rightToLeft`. The original
+`AnyDocumentPresentation.insertQuote` maps a provider transfer's `rtl` to
+`rightToLeft`, `ltr` to `leftToRight`, and any other/unspecified transfer string
+to `natural`. That existing HOST mapping precedes the new native capture; native
+does not infer direction from the opaque carrier. The new contract rejects an
+empty value, `auto`, `rtl` and unknown values. Original quote style is exactly
+`pinkhaWritingDirection: <raw value>` plus `pinkhaTextAlignment: natural`.
+Direction participates in canonical input bytes and whole-operation collision
+comparison. The later native semantic join must prove these original style
+fields in the actual birth, rather than certify them from the DATA enum alone.
+
+Original mapping witnesses at Swift `7af892605d412cdd12d34e4a440ae080e93eee3c`:
+`Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyEditorSnapshot.swift` (enum,
+SHA256 `d2956d5e698631a7ab90c039b2647ac518da2dea224f4e01c59dd4ca0cf9ea9f`),
+`Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeTextBlockKind.swift` (style,
+SHA256 `61f1fe2d2d2a282dd846279db9be519c00628bf6d2b2f4771bb52350ec889275`),
+and `Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift`
+(transfer mapping, SHA256
+`f57e901dbe2319f0b1f160a6da5d9008e24b23b3a1f4e14397df1b05e04f8441`).
+
 `read` is a current-reader operation. Empty EpochCID requests read-only discovery
 of the exact verified active epoch; missing, inactive, partial or unknown state
 is a typed refusal. Reading must not open a writer journal or call capture or
@@ -155,7 +177,8 @@ Four new DATA methods are authored in `internal/structural/torah_quote_test.go`:
 
 1. `TestTorahQuoteCanonicalCarrierAndPreparedPositionData`: original opaque
    carrier ownership, closed/canonical grammar, native current versus
-   unpositioned candidate distinction, missing ancestry and bounded refusal.
+   unpositioned candidate distinction, all three original directions and
+   invalid direction refusal, missing ancestry and bounded refusal.
 2. `TestTorahQuoteOperationClosureDeduplicatesAndConflictsAtomically`: complete
    same-operation duplicate/collision outcomes across delivery permutations,
    no duplicate birth, no global ACK and no peer-local ordering authority.

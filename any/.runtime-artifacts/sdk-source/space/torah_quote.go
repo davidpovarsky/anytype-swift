@@ -17,6 +17,7 @@ type TorahQuoteSourceEncoding = structural.TorahQuoteSourceEncoding
 type TorahQuoteAnnotationCapture = structural.TorahQuoteAnnotationCapture
 type TorahQuoteSourceCapture = structural.TorahQuoteSourceCapture
 type TorahQuotePlacement = structural.TorahQuotePlacement
+type TorahQuoteDirection = structural.TorahQuoteDirection
 type TorahQuoteSelection = structural.TorahQuoteSelection
 type TorahQuoteBaseline = structural.TorahQuoteBaseline
 type TorahQuoteCompound = structural.TorahQuoteGroup
@@ -24,15 +25,18 @@ type TorahQuoteEffect = structural.TorahQuoteEffect
 type TorahQuoteTargetState = structural.TorahQuoteTargetState
 
 const (
-	TorahQuotePinkhaPayload    = structural.TorahQuotePinkhaPayload
-	TorahQuoteOtzariaLocator   = structural.TorahQuoteOtzariaLocator
-	TorahQuoteOtzariaActionRef = structural.TorahQuoteOtzariaActionRef
-	TorahQuoteBeforeTarget     = structural.TorahQuoteBeforeTarget
-	TorahQuoteAfterLastVisible = structural.TorahQuoteAfterLastVisible
-	TorahQuoteTargetActive     = structural.TorahQuoteTargetActive
-	TorahQuoteTargetInactive   = structural.TorahQuoteTargetInactive
-	TorahQuoteTargetPermanent  = structural.TorahQuoteTargetPermanent
-	TorahQuoteTargetUnborn     = structural.TorahQuoteTargetUnborn
+	TorahQuotePinkhaPayload        = structural.TorahQuotePinkhaPayload
+	TorahQuoteOtzariaLocator       = structural.TorahQuoteOtzariaLocator
+	TorahQuoteOtzariaActionRef     = structural.TorahQuoteOtzariaActionRef
+	TorahQuoteBeforeTarget         = structural.TorahQuoteBeforeTarget
+	TorahQuoteAfterLastVisible     = structural.TorahQuoteAfterLastVisible
+	TorahQuoteDirectionNatural     = structural.TorahQuoteDirectionNatural
+	TorahQuoteDirectionLeftToRight = structural.TorahQuoteDirectionLeftToRight
+	TorahQuoteDirectionRightToLeft = structural.TorahQuoteDirectionRightToLeft
+	TorahQuoteTargetActive         = structural.TorahQuoteTargetActive
+	TorahQuoteTargetInactive       = structural.TorahQuoteTargetInactive
+	TorahQuoteTargetPermanent      = structural.TorahQuoteTargetPermanent
+	TorahQuoteTargetUnborn         = structural.TorahQuoteTargetUnborn
 )
 
 // Capture is writer-side preparation DATA, never an append. Native derives
@@ -51,6 +55,7 @@ type TorahQuoteInsertionCapture struct {
 	Placement                                                               TorahQuotePlacement
 	TargetBlockID                                                           string
 	QuoteUTF8                                                               []byte
+	QuoteDirection                                                          TorahQuoteDirection
 	Source                                                                  TorahQuoteSourceCapture
 }
 

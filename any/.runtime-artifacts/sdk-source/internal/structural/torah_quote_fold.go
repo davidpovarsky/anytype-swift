@@ -166,7 +166,8 @@ func (quotes *torahQuoteWindow) projection(fold EditorLifecycleProjection, limit
 		out.Effects = append(out.Effects, TorahQuoteEffect{
 			OperationID: quote.input.OperationID, InputSHA256: quote.inputSHA256, ChangeID: outcome.ChangeID,
 			Creator: quote.creator, ACLHeadID: quote.acl, BirthOrdinal: quote.input.QuoteBirth, FinalBlockID: id,
-			QuoteUTF8: bytes.Clone(quote.input.QuoteUTF8), Source: cloneTorahQuoteSource(quote.input.Source),
+			QuoteUTF8: bytes.Clone(quote.input.QuoteUTF8), QuoteDirection: quote.input.QuoteDirection,
+			Source:             cloneTorahQuoteSource(quote.input.Source),
 			SourceCaptureBytes: bytes.Clone(quote.sourceBytes), SourceSHA256: quote.sourceSHA256,
 			CurrentOutcome: outcome, CurrentTargetState: state,
 		})
