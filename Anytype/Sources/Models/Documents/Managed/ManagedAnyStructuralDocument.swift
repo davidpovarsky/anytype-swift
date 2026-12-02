@@ -34,7 +34,14 @@ final class ManagedAnyStructuralDocument: BaseDocumentProtocol,
     private let provider: ManagedAnyStructuralOperationProvider
     private let displayTitle: String
     private let updates = PassthroughSubject<[BaseDocumentUpdate], Never>()
-    @MainActor private var readTask: Task<Void, any Error>?
+    private struct AdmittedRead {
+        let id: UUID
+        let invalidationSequence: UInt64
+        let task: Task<Void, any Error>
+    }
+
+    @MainActor private var readTask: AdmittedRead?
+    @MainActor private var invalidationSequence: UInt64 = 0
 
     /// displayTitle is presentation context supplied by the original host. It
     /// is never written back as native metadata or inferred from block content.
@@ -95,28 +102,55 @@ final class ManagedAnyStructuralDocument: BaseDocumentProtocol,
     @MainActor
     func update() async throws { try await refreshFromNative() }
 
-    /// One tracked read may be joined by multiple original renderer refreshes.
-    /// Cancellation/retirement cannot install its late result after close.
+    /// One model-owned read may be joined by multiple renderer refreshes. A mode
+    /// invalidation arriving during that read requires a later admission; it is
+    /// never consumed by the older read merely because both callers awaited it.
     @MainActor
     func refreshFromNative() async throws {
-        if let readTask { return try await readTask.value }
-        let task = Task { @MainActor [self] in
-            let admission = try admit()
-            defer { admission.cancel() }
-            do {
-                let observation = try await provider.read()
-                try Task.checkCancellation()
-                try install(observation)
-                editorWriteLifetime.confirmOpened()
-            } catch {
-                withState { $0.refreshFailed = true }
-                updates.send([.permissions])
-                throw error
+        while true {
+            try Task.checkCancellation()
+            guard !withState({ $0.retired }) else { throw ManagedAnyEditorError.retired }
+
+            let admitted: AdmittedRead
+            if let existing = readTask {
+                admitted = existing
+            } else {
+                let id = UUID()
+                let sequence = invalidationSequence
+                let task = Task { @MainActor [self] in
+                    // Cleanup belongs to this actual task, not any one waiter.
+                    // An older waiter cannot clear a subsequently admitted read.
+                    defer {
+                        if readTask?.id == id { readTask = nil }
+                    }
+                    try Task.checkCancellation()
+                    let admission = try admit()
+                    defer { admission.cancel() }
+                    do {
+                        let observation = try await provider.read()
+                        try Task.checkCancellation()
+                        guard sequence == invalidationSequence else { return }
+                        try install(observation)
+                        // This preview instance never un-retires. In particular,
+                        // do not reactivate its lifetime after a concurrent retire.
+                    } catch {
+                        withState { $0.refreshFailed = true }
+                        updates.send([.permissions])
+                        throw error
+                    }
+                }
+                admitted = AdmittedRead(id: id, invalidationSequence: sequence, task: task)
+                readTask = admitted
             }
+
+            // Cancelling one waiter does not discard a read shared with another.
+            // The actual owner remains tracked until completion; close cancels
+            // it and drain joins it even before its native admission begins.
+            try await admitted.task.value
+            try Task.checkCancellation()
+            guard !withState({ $0.retired }) else { throw ManagedAnyEditorError.retired }
+            if admitted.invalidationSequence == invalidationSequence { return }
         }
-        readTask = task
-        defer { readTask = nil }
-        try await task.value
     }
 
     /// A mode event is an invalidation hint. It cannot supply renderer rows,
@@ -138,8 +172,16 @@ final class ManagedAnyStructuralDocument: BaseDocumentProtocol,
                 throw UnifiedDocumentFailure.wrongOwner
             }
         }
-        // The authenticated provider performs a fresh full-reference/frontier
-        // join; matching visible text is never treated as freshness or an ACK.
+        try Task.checkCancellation()
+        guard !withState({ $0.retired }) else { throw ManagedAnyEditorError.retired }
+        guard invalidationSequence < UInt64.max else {
+            retire()
+            throw ManagedAnyEditorError.limit
+        }
+        invalidationSequence += 1
+        // A pre-existing read cannot satisfy this event. The authenticated
+        // provider must perform a new full-reference/frontier join; the event
+        // supplies no renderer rows, CAS, ancestor proof or acknowledgement.
         try await refreshFromNative()
     }
 
@@ -148,18 +190,21 @@ final class ManagedAnyStructuralDocument: BaseDocumentProtocol,
         editorWriteLifetime.markUnavailable()
     }
 
-    func drain() async { await editorWriteLifetime.waitForOperationsToDrain() }
+    /// The parent first retires this document, preventing any new admissions.
+    /// Join the retained task as well as the original lifetime's native work:
+    /// a task queued on MainActor may not have acquired its admission yet.
+    @MainActor
+    func drain() async {
+        let retained = readTask
+        await editorWriteLifetime.waitForOperationsToDrain()
+        if let retained { _ = try? await retained.task.value }
+    }
 
     @MainActor
     func close() async throws {
         retire()
-        readTask?.cancel()
+        readTask?.task.cancel()
         await drain()
-        if let readTask {
-            // The document admission already drained. Join the retained task as
-            // well before the host releases its original presentation lifetime.
-            _ = try? await readTask.value
-        }
         withState { $0.opened = false }
         updates.send([.permissions])
     }
