@@ -1,6 +1,8 @@
 package objectmessages
 
 import (
+	"context"
+
 	"github.com/anyproto/any-sync/commonspace/spacesyncproto"
 	"google.golang.org/protobuf/proto"
 )
@@ -16,6 +18,13 @@ type Request struct {
 	objectId string
 	Inner    InnerRequest
 	Bytes    []byte
+}
+
+func (r *Request) CheckPeerSend(ctx context.Context) error {
+	if guarded, ok := r.Inner.(interface{ CheckPeerSend(context.Context) error }); ok {
+		return guarded.CheckPeerSend(ctx)
+	}
+	return nil
 }
 
 func (r *Request) MsgSize() uint64 {

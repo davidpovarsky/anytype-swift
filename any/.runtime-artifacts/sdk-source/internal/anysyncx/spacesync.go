@@ -13,10 +13,12 @@ import (
 	"github.com/anyproto/any-sync/app"
 	"github.com/anyproto/any-sync/app/logger"
 	"github.com/anyproto/any-sync/commonspace"
+	"github.com/anyproto/any-sync/commonspace/object/acl/managedread"
 	"github.com/anyproto/any-sync/commonspace/spacesyncproto"
 	"github.com/anyproto/any-sync/commonspace/sync/objectsync/objectmessages"
 	"github.com/anyproto/any-sync/net/peer"
 	"github.com/anyproto/any-sync/net/rpc/server"
+	"github.com/anyproto/any-sync/net/secureservice"
 	"github.com/anyproto/any-sync/net/streampool"
 	"github.com/anyproto/any-sync/net/streampool/streamhandler"
 	"github.com/anyproto/any-sync/nodeconf"
@@ -540,6 +542,10 @@ func (h *streamHandler) HandleMessage(ctx context.Context, _ string, msg drpc.Me
 		}
 		peerId, _ := peer.CtxPeerId(ctx)
 		if sub.Action == spacesyncproto.SpaceSubscriptionAction_Subscribe {
+			spaceIds = h.managedSubscriptionSpaces(ctx, spaceIds)
+			if len(spaceIds) == 0 {
+				return nil
+			}
 			if err := h.streamPool.AddTagsCtx(ctx, spaceIds...); err != nil {
 				streamLog.Debug("add stream tags", zap.Error(err))
 			}
@@ -568,6 +574,30 @@ func (h *streamHandler) HandleMessage(ctx context.Context, _ string, msg drpc.Me
 		streamLog.Debug("apply head update", zap.String("spaceId", headUpdate.SpaceId()), zap.Error(err))
 	}
 	return nil
+}
+
+// A managed-capable subscription uses the actual native Space ACL. Legacy
+// streams retain their original encrypted routing behavior, but cannot receive
+// managed tree data: every queued tree message has its own final read fence.
+// Removing a tag is not the security boundary; stale handles remain guarded.
+func (h *streamHandler) managedSubscriptionSpaces(ctx context.Context, spaceIDs []string) []string {
+	policy, capable := secureservice.CtxManagedReadPolicy(ctx)
+	if !capable || policy != secureservice.ManagedReadPolicyV1 {
+		return spaceIDs
+	}
+	allowed := make([]string, 0, len(spaceIDs))
+	for _, spaceID := range spaceIDs {
+		sp, ok := h.syncHandler.servable(spaceID)
+		if !ok || sp.Id() != spaceID {
+			continue
+		}
+		if err := managedread.CheckCurrent(ctx, spaceID, sp.Acl(), h.nodeConf); err != nil {
+			streamLog.Debug("managed subscription read admission refused", zap.Error(err))
+			continue
+		}
+		allowed = append(allowed, spaceID)
+	}
+	return allowed
 }
 
 func (h *streamHandler) NewReadMessage() drpc.Message { return &objectmessages.HeadUpdate{} }

@@ -72,6 +72,15 @@ func (sr *stream) writeLoop() {
 			}
 			return
 		}
+		if guarded, ok := msg.(interface{ CheckPeerSend(context.Context) error }); ok {
+			// Routing tags and the time a message entered the queue confer no
+			// authority. Use this stream's real authenticated peer at dequeue.
+			if err := guarded.CheckPeerSend(sr.peerCtx); err != nil {
+				sr.stats.RemoveMessage(msg)
+				sr.l.Debug("queued message read admission refused", zap.Error(err))
+				continue
+			}
+		}
 		if err := sr.stream.MsgSend(msg, nil); err != nil {
 			sr.l.Warn("msg send error", zap.Error(err))
 			sr.streamClose()

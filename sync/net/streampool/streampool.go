@@ -227,13 +227,17 @@ func (s *streamPool) AddStream(drpcStream drpc.Stream, queueSize int, tags ...st
 	if err != nil {
 		return err
 	}
+	s.startStream(st)
+	return nil
+}
+
+func (s *streamPool) startStream(st *stream) {
 	go func() {
 		_ = st.readLoop()
 	}()
 	go func() {
 		st.writeLoop()
 	}()
-	return nil
 }
 
 func (s *streamPool) Streams(tags ...string) (streams []drpc.Stream) {
@@ -248,7 +252,10 @@ func (s *streamPool) Streams(tags ...string) (streams []drpc.Stream) {
 }
 
 func (s *streamPool) addStream(drpcStream drpc.Stream, queueSize int, tags ...string) (*stream, error) {
-	ctx := drpcStream.Context()
+	return s.addStreamWithPeerContext(drpcStream, drpcStream.Context(), queueSize, tags...)
+}
+
+func (s *streamPool) addStreamWithPeerContext(drpcStream drpc.Stream, ctx context.Context, queueSize int, tags ...string) (*stream, error) {
 	peerId, err := peer.CtxPeerId(ctx)
 	if err != nil {
 		return nil, err
@@ -400,10 +407,24 @@ func (s *streamPool) openStream(ctx context.Context, p peer.Peer) *openingProces
 			op.err = err
 			return
 		}
-		if err = s.AddStream(st, queueSize, tags...); err != nil {
-			op.err = nil
+		// OpenStream's ctx belongs to the caller. It can carry no identity,
+		// or the identity of an unrelated inbound peer. Only p.Context is the
+		// authenticated transport backing this outgoing stream.
+		authenticated := p.Context()
+		authenticatedID, authErr := peer.CtxPeerId(authenticated)
+		if authErr != nil || authenticatedID != p.Id() {
+			_ = st.Close()
+			op.err = fmt.Errorf("outgoing stream peer context mismatch")
 			return
 		}
+		streamCtx := authenticatedStreamContext{Context: st.Context(), peerContext: authenticated}
+		pooled, err := s.addStreamWithPeerContext(st, streamCtx, queueSize, tags...)
+		if err != nil {
+			_ = st.Close()
+			op.err = err
+			return
+		}
+		s.startStream(pooled)
 	}()
 	return op
 }

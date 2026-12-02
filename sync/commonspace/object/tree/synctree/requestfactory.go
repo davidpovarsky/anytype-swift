@@ -33,6 +33,10 @@ func (r *requestFactory) CreateHeadUpdate(t objecttree.ObjectTree, ignoredPeer s
 	if err != nil {
 		return
 	}
+	permit, err := captureManagedTreeRead(t, r.spaceId)
+	if err != nil {
+		return nil, err
+	}
 	headUpdate = &objectmessages.HeadUpdate{
 		Meta: objectmessages.ObjectMeta{
 			ObjectId: t.Id(),
@@ -44,6 +48,7 @@ func (r *requestFactory) CreateHeadUpdate(t objecttree.ObjectTree, ignoredPeer s
 			changes:      added,
 			snapshotPath: snapshotPath,
 			root:         t.Header(),
+			managedRead:  permit,
 		},
 	}
 	err = headUpdate.Update.Prepare()
@@ -59,7 +64,13 @@ func (r *requestFactory) CreateFullSyncRequest(peerId string, t objecttree.Objec
 	if err != nil {
 		return nil, err
 	}
-	return NewRequest(peerId, r.spaceId, t.Id(), t.Heads(), path, t.Header()), nil
+	permit, err := captureManagedTreeRead(t, r.spaceId)
+	if err != nil {
+		return nil, err
+	}
+	request := NewRequest(peerId, r.spaceId, t.Id(), t.Heads(), path, t.Header())
+	request.Inner.(*InnerRequest).managedRead = permit
+	return request, nil
 }
 
 func (r *requestFactory) CreateResponseProducer(t objecttree.ObjectTree, theirHeads, theirSnapshotPath []string) (response.ResponseProducer, error) {

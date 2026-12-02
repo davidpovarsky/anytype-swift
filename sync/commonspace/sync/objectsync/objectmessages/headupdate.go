@@ -1,6 +1,8 @@
 package objectmessages
 
 import (
+	"context"
+	"errors"
 	"fmt"
 	"sync"
 
@@ -61,6 +63,25 @@ type HeadUpdate struct {
 	Update     InnerHeadUpdate
 	objectType spacesyncproto.ObjectType
 	msg        *spacesyncproto.ObjectSyncMessage
+}
+
+var ErrTreeSendOwnerUnavailable = errors.New("tree delivery has no native owning read guard")
+
+// The original inner message owns any native read permit. Copy preserves that
+// immutable owner through queueing, peer-specific marshalling and retries.
+func (h *HeadUpdate) CheckPeerSend(ctx context.Context) error {
+	if guarded, ok := h.Update.(interface{ CheckPeerSend(context.Context) error }); ok {
+		return guarded.CheckPeerSend(ctx)
+	}
+	if h.Update != nil && h.Update.ObjectType() == spacesyncproto.ObjectType_Tree {
+		return ErrTreeSendOwnerUnavailable
+	}
+	if h.Update == nil && h.Meta.SpaceId != "" && h.objectType == spacesyncproto.ObjectType_Tree {
+		// Received raw Tree bytes have no native owner. They must not be
+		// forwarded by reusing a decoded envelope as a routing message.
+		return ErrTreeSendOwnerUnavailable
+	}
+	return nil
 }
 
 func (h *HeadUpdate) MsgSize() uint64 {

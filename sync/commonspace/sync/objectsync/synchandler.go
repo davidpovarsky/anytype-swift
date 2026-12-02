@@ -157,6 +157,16 @@ func (o *objectSync) SendStreamRequest(ctx context.Context, rq syncdeps.Request,
 		if !ok {
 			return fmt.Errorf("unexpected message type %T", res)
 		}
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if guarded, ok := rq.(interface{ CheckPeerSend(context.Context) error }); ok {
+			// The caller context is cancellation/tracing only. Authority comes
+			// from this acquired native peer's authenticated transport.
+			if err := guarded.CheckPeerSend(pr.Context()); err != nil {
+				return err
+			}
+		}
 		stream, err := cl.ObjectSyncRequestStream(ctx, msg)
 		if err != nil {
 			return err

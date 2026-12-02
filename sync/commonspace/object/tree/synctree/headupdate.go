@@ -1,6 +1,7 @@
 package synctree
 
 import (
+	"context"
 	"slices"
 
 	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
@@ -16,6 +17,11 @@ type InnerHeadUpdate struct {
 	root          *treechangeproto.RawTreeChangeWithId
 	prepared      []byte
 	emptyPrepared []byte
+	managedRead   *managedTreeReadPermit
+}
+
+func (h *InnerHeadUpdate) CheckPeerSend(ctx context.Context) error {
+	return checkManagedTreeSend(ctx, h.root, h.managedRead, false)
 }
 
 func (h *InnerHeadUpdate) MsgSize() (size uint64) {

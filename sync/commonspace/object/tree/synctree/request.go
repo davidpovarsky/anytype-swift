@@ -1,6 +1,8 @@
 package synctree
 
 import (
+	"context"
+
 	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
 	"github.com/anyproto/any-sync/commonspace/sync/objectsync/objectmessages"
 )
@@ -10,6 +12,11 @@ type InnerRequest struct {
 	snapshotPath []string
 	root         *treechangeproto.RawTreeChangeWithId
 	probe        bool
+	managedRead  *managedTreeReadPermit
+}
+
+func (r *InnerRequest) CheckPeerSend(ctx context.Context) error {
+	return checkManagedTreeSend(ctx, r.root, r.managedRead, true)
 }
 
 func (r *InnerRequest) MsgSize() uint64 {

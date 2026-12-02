@@ -58,6 +58,7 @@ type syncTree struct {
 	syncStatus     syncstatus.StatusUpdater
 	listener       updatelistener.UpdateListener
 	statsCollector *TreeStatsCollector
+	managedRead    *managedTreeReadState
 	onClose        func(id string)
 	isClosed       bool
 	isDeleted      bool
@@ -127,6 +128,11 @@ func buildSyncTree(ctx context.Context, peerId string, deps BuildDeps) (t SyncTr
 	if err != nil {
 		return
 	}
+	managedRead, err := newManagedTreeReadState(objTree, deps.SpaceId, deps.Configuration)
+	if err != nil {
+		_ = objTree.Close()
+		return nil, err
+	}
 	syncClient := deps.SyncClient
 	syncTree := &syncTree{
 		ObjectTree:     objTree,
@@ -135,6 +141,7 @@ func buildSyncTree(ctx context.Context, peerId string, deps BuildDeps) (t SyncTr
 		listener:       deps.Listener,
 		syncStatus:     deps.SyncStatus,
 		statsCollector: deps.StatsCollector,
+		managedRead:    managedRead,
 		buildTime:      time.Since(buildStart),
 	}
 	syncHandler := NewSyncHandler(syncTree, syncClient, deps.SpaceId)
@@ -145,7 +152,7 @@ func buildSyncTree(ctx context.Context, peerId string, deps BuildDeps) (t SyncTr
 	syncTree.Unlock()
 
 	if peerId != "" && !objecttree.IsEmptyTree(objTree) {
-		headUpdate, err := syncTree.syncClient.CreateHeadUpdate(objTree, "", nil)
+		headUpdate, err := syncTree.syncClient.CreateHeadUpdate(syncTree, "", nil)
 		if err != nil {
 			return nil, err
 		}
@@ -293,6 +300,9 @@ func (s *syncTree) Delete() (err error) {
 	if err != nil {
 		return
 	}
+	if s.managedRead != nil {
+		s.managedRead.retired.Store(true)
+	}
 	s.isDeleted = true
 	return
 }
@@ -324,6 +334,9 @@ func (s *syncTree) close() (err error) {
 	if s.isClosed {
 		err = ErrSyncTreeClosed
 		return
+	}
+	if s.managedRead != nil {
+		s.managedRead.retired.Store(true)
 	}
 	s.onClose(s.Id())
 	s.isClosed = true

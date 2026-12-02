@@ -113,6 +113,24 @@ func (s *syncHandler) HandleStreamRequest(ctx context.Context, rq syncdeps.Reque
 	if request == nil {
 		return nil, ErrUnexpectedRequestType
 	}
+	permit, err := captureManagedTreeRead(s.tree, s.spaceId)
+	if err != nil {
+		return nil, err
+	}
+	if permit != nil {
+		if err := permit.CheckPeerSend(ctx); err != nil {
+			return nil, err
+		}
+		originalSend := send
+		send = func(resp proto.Message) error {
+			// Recheck after preparing each real response, including probes and
+			// empty-root responses. Never hold the ACL lock during I/O.
+			if err := permit.CheckPeerSend(ctx); err != nil {
+				return err
+			}
+			return originalSend(resp)
+		}
+	}
 	if request.Probe {
 		// A probe declares nothing about the requester's state, so no
 		// counter-request — just root + current heads, no change bodies.
