@@ -89,10 +89,24 @@ public struct PinkhaEmbeddedAnyImportedDocumentView: View {
 public final class PinkhaEmbeddedAnyPresentation {
     fileprivate let session: AnyNativePresentationSession
 
-    public init(application: PinkhaEmbeddedAnyApplication, managedWorkspace: Bool = false) {
-        session = AnyNativePresentationSession(application: application.application,
-                                               network: AnyNativeLaunchConfiguration.network(for: application.credentialService),
-                                               managedWorkspace: managedWorkspace)
+    public convenience init(application: PinkhaEmbeddedAnyApplication, managedWorkspace: Bool = false) {
+        self.init(application: application, managedWorkspace: managedWorkspace,
+                  managedReadPolicy: .disabled)
+    }
+
+    /// Selects the same original native owner's network policy explicitly.
+    /// The facade's data enum adds no Runtime-module API or second engine.
+    public init(application: PinkhaEmbeddedAnyApplication, managedWorkspace: Bool = false,
+                managedReadPolicy: PinkhaEmbeddedManagedReadPolicy) {
+        let network = AnyNativeLaunchConfiguration.network(for: application.credentialService)
+        switch managedReadPolicy {
+        case .disabled:
+            session = AnyNativePresentationSession(application: application.application,
+                network: network, managedWorkspace: managedWorkspace, managedReadPolicy: .disabled)
+        case .accountACLv1:
+            session = AnyNativePresentationSession(application: application.application,
+                network: network, managedWorkspace: managedWorkspace, managedReadPolicy: .accountACLv1)
+        }
     }
 
     public func resume() { session.resume() }

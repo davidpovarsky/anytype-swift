@@ -40,6 +40,41 @@ and `AnyNativeApplication.start(network:)` signatures are retained. They always
 use the disabled, seven-input native entry. Existing calls and typed function
 references do not acquire the new policy as a side effect of linking an artifact.
 
+The original presentation and facade now have additive, required-policy
+initializers as well. Their previous four-input Native and two-input facade
+initializer signatures remain available and delegate to `.disabled`, including
+when a caller retains an initializer function reference.
+
+```swift
+let presentation = AnyNativePresentationSession(
+    application: existingApplication,
+    network: .custom(nodeconfYAML: approvedOriginalNodeConfiguration),
+    managedWorkspace: true,
+    managedReadPolicy: .accountACLv1
+)
+let nativeView = AnyNativeRootView(session: presentation)
+```
+
+`AnyNativeRootView(application:network:managedWorkspace:managedIdentity:managedReadPolicy:)`
+accepts the same explicit Native policy for hosts that own the root view directly.
+The application facade forwards its own public data enum, without requiring a
+consumer to name private Runtime-module metadata:
+
+```swift
+let presentation = PinkhaEmbeddedAnyPresentation(
+    application: existingEmbeddedApplication,
+    managedWorkspace: true,
+    managedReadPolicy: .accountACLv1
+)
+```
+
+`PinkhaEmbeddedManagedReadPolicy` maps exhaustively to the same two Native
+values. The facade continues using its original launch configuration and private
+application owner. The captured presentation policy is immutable. No policy is
+inferred from `managedWorkspace`, account recovery, content consent, the selected
+artifact or a saved document. These source additions do not opt in an existing
+application or establish that its configured network is approved.
+
 For the explicit policy, an unsupported build refuses with
 `unsupportedManagedReadPolicy` before the shared-store lease or native start.
 The full linked runtime version is also checked before acquiring the lease.
@@ -72,6 +107,29 @@ retry forwards that same choice when it restarts the original runtime. Failed
 starts do not replace that saved successful configuration. Original stop,
 emergency generation fencing, account ownership, credential vault and document
 session drain remain unchanged.
+
+Presentation resume enters the existing serialized application transition. It
+reuses an installed owner with the same selected policy, without starting a
+second engine. A contradictory policy produces the distinct
+`AnyNativeApplicationError.managedReadPolicyMismatch`. Error reconciliation
+observes the actual installed generation, network, emergency handle and account
+metadata in one actor turn after that same policy check. A rejected observation
+does not mark the model started, attach recovery/account state from the other
+owner, or expose an old workspace. Existing workspace/lifetime handles remain
+available for their original awaited drain. If a protected-credential failure
+left no runtime, its pending backup remains recoverable only under the last
+successful policy; the original vault error is retained.
+
+Presentation suspension still cancels and awaits its own operation, join and
+presentation lifetime before asking the application to stop. Its internal stop
+checks an actually installed matching policy synchronously in the original
+shutdown prelude, before retirement or generation changes. A mismatched owner,
+or an in-flight start that has not installed a session, is not stopped. The
+unrestricted public `AnyNativeApplication.stop()` signature and original
+partial-start cancellation behavior remain available to the actual application
+owner. The draining stop is not wrapped in a transition ticket that it would
+have to drain itself. The original generation-bound emergency signal is borrowed
+only from a matching observation.
 
 The selected policy controls managed raw network admission. It does not change
 the original encrypted document class, account recovery-phrase requirements,
@@ -153,6 +211,19 @@ start/restart, and retains a failed synthetic directory. It does not prove a
 remote peer's ACL or receipt. The already accepted native Linux lifecycle
 cohort separately verifies an actual secured peer policy after native
 authentication; its receipt is reused, not rerun here.
+
+The presentation/facade addition is source-only and has not been typechecked
+or run on Apple. Its remaining focused acceptance must exercise the actual
+original owner and all three old initializer function-reference shapes: matching-policy
+resume reuses the same generation; a contradictory active disabled/V1 request
+is refused; error reconciliation does not attach that owner's account/workspace;
+and the rejected model's subsequent suspension leaves that owner, generation
+and protected state intact. Include suspension while another presentation's
+native start is still in flight and no session has been installed. Also retain
+the genuine protected-credential retry case so last-successful-policy recovery
+and pending backup behavior are observed with the same original runtime. These
+are pending native lifecycle cases, not mirrored model-state tests or results
+inferred from the existing Linux cohort.
 
 Still required for this new Apple profile: the genuine combined library build
 and generated ABI typecheck, the focused Swift runtime selections, appropriate

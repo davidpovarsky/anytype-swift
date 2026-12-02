@@ -33,11 +33,22 @@ public struct AnyNativeImportedDocumentSummary: Sendable, Identifiable {
 public final class AnyNativePresentationSession {
     fileprivate let model: AnyNativeRootModel
 
+    public convenience init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
+                            managedWorkspace: Bool = false,
+                            managedIdentity: AnyNativeManagedIdentityConfiguration? = nil) {
+        self.init(application: application, network: network, managedWorkspace: managedWorkspace,
+                  managedIdentity: managedIdentity, managedReadPolicy: .disabled)
+    }
+
+    /// Explicit native network admission for this presentation. Merely using
+    /// managed documents or linking an artifact never enables the policy.
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
                 managedWorkspace: Bool = false,
-                managedIdentity: AnyNativeManagedIdentityConfiguration? = nil) {
+                managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
+                managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
         model = AnyNativeRootModel(application: application, network: network,
-                                   managedWorkspace: managedWorkspace, managedIdentity: managedIdentity)
+                                   managedWorkspace: managedWorkspace, managedIdentity: managedIdentity,
+                                   managedReadPolicy: managedReadPolicy)
     }
 
     public func resume() { model.resume() }
@@ -176,9 +187,18 @@ public struct AnyNativeRootView: View {
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
                 managedWorkspace: Bool = false,
                 managedIdentity: AnyNativeManagedIdentityConfiguration? = nil) {
+        self.init(application: application, network: network, managedWorkspace: managedWorkspace,
+                  managedIdentity: managedIdentity, managedReadPolicy: .disabled)
+    }
+
+    public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
+                managedWorkspace: Bool = false,
+                managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
+                managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
         _model = State(initialValue: AnyNativeRootModel(application: application, network: network,
                                                        managedWorkspace: managedWorkspace,
-                                                       managedIdentity: managedIdentity))
+                                                       managedIdentity: managedIdentity,
+                                                       managedReadPolicy: managedReadPolicy))
         isActive = true
         workspaceContent = nil
     }
@@ -438,6 +458,7 @@ fileprivate final class AnyNativeRootModel {
     enum Page: Equatable { case starting, accounts, backup, spaces, workspace }
     let application: AnyNativeApplication
     let network: AnyEmbeddedNetwork
+    let managedReadPolicy: AnyEmbeddedManagedReadPolicy
     let usesManagedWorkspace: Bool
     let managedIdentityConfiguration: AnyNativeManagedIdentityConfiguration?
     var managedIdentityScope: AnyManagedIdentityScope?
@@ -480,8 +501,10 @@ fileprivate final class AnyNativeRootModel {
 
     init(application: AnyNativeApplication, network: AnyEmbeddedNetwork,
          managedWorkspace: Bool = false,
-         managedIdentity: AnyNativeManagedIdentityConfiguration? = nil) {
+         managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
+         managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
         self.application = application; self.network = network
+        self.managedReadPolicy = managedReadPolicy
         self.usesManagedWorkspace = managedWorkspace
         self.managedIdentityConfiguration = managedWorkspace ? managedIdentity : nil
     }
@@ -516,18 +539,28 @@ fileprivate final class AnyNativeRootModel {
         wantsForeground = true
         guard suspension == nil, !started, operation == nil else { return }
         execute {
-            if !(await self.application.isRunning()) {
-                try await self.application.start(network: self.network)
-            }
+            try await self.application.startPresentationIfNeeded(network: self.network,
+                managedReadPolicy: self.managedReadPolicy)
+            let observed = try await self.application.presentationObservation(
+                managedReadPolicy: self.managedReadPolicy)
             try Task.checkCancellation()
-            self.started = true
-            self.emergency = await self.application.emergencyStop()
+            guard observed.generation != nil else { throw AnyNativeApplicationError.closed }
+            let saved = try observed.savedAccounts.get()
+            let identityScope: AnyManagedIdentityScope?
             if let configuration = self.managedIdentityConfiguration {
-                self.managedIdentityScope = try await self.application.managedIdentityScope(
-                    namespace: configuration.namespace)
+                guard let networkID = observed.networkID else { throw AnyNativeApplicationError.closed }
+                identityScope = try AnyManagedIdentityScope(namespace: configuration.namespace,
+                                                            networkID: networkID)
+            } else {
+                identityScope = nil
             }
-            self.savedAccounts = try await self.application.savedAccounts()
-            if let pending = await self.application.pendingRecoveryAccount() {
+            // Publish one matching native observation without another actor
+            // hop between its runtime, recovery scope and account metadata.
+            self.started = true
+            self.emergency = observed.emergency
+            self.managedIdentityScope = identityScope
+            self.savedAccounts = saved
+            if let pending = observed.pendingAccount {
                 try Task.checkCancellation()
                 self.account = pending
                 self.lastAccountID = pending.id
@@ -654,11 +687,13 @@ fileprivate final class AnyNativeRootModel {
         guard let id = account?.id, backupAcknowledged else { return }
         execute {
             try await self.application.acknowledgeRecoveryBackup(accountID: id)
+            let observed = try await self.application.presentationObservation(
+                managedReadPolicy: self.managedReadPolicy)
             try Task.checkCancellation()
             self.recoveryText = ""
-            self.account = await self.application.currentAccount()
-            self.started = await self.application.isRunning()
-            self.emergency = await self.application.emergencyStop()
+            self.account = observed.account
+            self.started = observed.generation != nil
+            self.emergency = observed.emergency
             try await self.loadSpaces()
         }
     }
@@ -1195,7 +1230,7 @@ fileprivate final class AnyNativeRootModel {
             await pending?.value
             _ = try? await pendingJoin?.value
             await lifetime?.drain()
-            await application.stop()
+            await application.stopPresentation(managedReadPolicy: managedReadPolicy)
             workspace = nil
             presentationLifetime = nil
             libraryPresentation = nil
@@ -1233,24 +1268,46 @@ fileprivate final class AnyNativeRootModel {
             do { try await action() }
             catch is CancellationError { }
             catch {
-                let running = await application.isRunning()
-                let pending = await application.pendingRecoveryAccount()
-                let saved = try? await application.savedAccounts()
-                let stopSignal = await application.emergencyStop()
-                guard ticket == epoch, !Task.isCancelled else { return }
-                started = running
-                emergency = stopSignal
-                if let saved { savedAccounts = saved }
-                if let pending {
-                    account = pending
-                    lastAccountID = pending.id
+                let operationError = error
+                do {
+                    let observed = try await application.presentationObservation(
+                        managedReadPolicy: managedReadPolicy)
+                    guard ticket == epoch, !Task.isCancelled else { return }
+                    started = observed.generation != nil
+                    emergency = observed.emergency
+                    if let saved = try? observed.savedAccounts.get() { savedAccounts = saved }
+                    if let pending = observed.pendingAccount {
+                        account = pending
+                        lastAccountID = pending.id
+                        recoveryText = ""
+                        backupAcknowledged = false
+                        page = pending.pendingManagedRecovery == nil ? .backup : .accounts
+                    } else if page == .starting || !started {
+                        page = .accounts
+                    }
+                    report(operationError)
+                } catch {
+                    guard ticket == epoch, !Task.isCancelled else { return }
+                    // Retain the original owner/lifetime handles for the
+                    // existing awaited suspension drain, but expose no account
+                    // or mounted workspace from a rejected runtime observation.
+                    presentationLifetime?.revoke()
+                    started = false
+                    emergency = nil
+                    account = nil
+                    savedAccounts = []
+                    spaces = []
+                    managedIdentityScope = nil
+                    managedRecoveryAccounts = []
                     recoveryText = ""
+                    restorePhrase = ""
                     backupAcknowledged = false
-                    page = pending.pendingManagedRecovery == nil ? .backup : .accounts
-                } else if page == .starting || !running {
+                    showingMembers = false
+                    showingJoin = false
+                    sharingService = nil
                     page = .accounts
+                    report(error)
                 }
-                report(error)
             }
         }
         operation = task
@@ -1260,6 +1317,12 @@ fileprivate final class AnyNativeRootModel {
     private func report(_ error: any Error) {
         // Recovery phrases, control tokens, raw responses and private push keys
         // never enter user diagnostics or logs.
+        if case AnyNativeApplicationError.managedReadPolicyMismatch = error {
+            errorMessage = AnyUIErrorText.text(
+                "מדיניות הרשת של המסך אינה תואמת להפעלה הפעילה. סגור את ההפעלה הקיימת דרך המארח ונסה שוב.",
+                "This presentation's network policy differs from the active runtime. Close the existing session through its host and try again.")
+            return
+        }
         if !pendingManagedAccounts.isEmpty {
             errorMessage = hasUnavailableManagedRecovery
                 ? AnyUIErrorText.text(
@@ -1277,7 +1340,8 @@ fileprivate final class AnyNativeRootModel {
         case AnyEngineError.writeUncertain, AnyHostError.writeUncertain:
             errorMessage = AnyUIErrorText.text("עדיין לא ניתן לאשר את תוצאת הפעולה. רענן את המרחב לפני ניסיון נוסף.",
                 "The result of the operation cannot be confirmed yet. Refresh the Space before trying again.")
-        case AnyEmbeddedRuntimeError.unexpectedVersion, AnyUIActivationError.unexpectedRuntimeContract:
+        case AnyEmbeddedRuntimeError.unexpectedVersion, AnyEmbeddedRuntimeError.unsupportedManagedReadPolicy,
+             AnyUIActivationError.unexpectedRuntimeContract:
             errorMessage = AnyUIErrorText.text("גרסת האפליקציה אינה תואמת למנוע. יש להתקין בנייה תואמת.",
                 "This app version does not match the engine. Install a matching build.")
         case AnyNativeApplicationError.secureStorageUnavailable:
