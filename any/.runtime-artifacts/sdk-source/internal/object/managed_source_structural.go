@@ -22,7 +22,7 @@ func managedSourceStructuralCharge(raw []byte, dataType string) (int, error) {
 		encoded = migrationintent.StructuralActivationPayloadBytes
 	case structural.EditorEpochNativeDataType:
 		encoded, decoded = structuralEditorEpochPayloadBytes, structuralEditorEpochPayloadBytes
-	case structural.EditorLifecycleNativeDataType:
+	case structural.EditorLifecycleNativeDataType, structural.TorahQuoteNativeDataType:
 		encoded = migrationintent.StructuralEditorGroupPayloadBytes
 	default:
 		return 0, managedsource.ErrCorrupt
@@ -226,11 +226,12 @@ func (v *sourceStructuralLinks) observe(native *objecttree.Change,
 			}
 			v.epochID = strings.Clone(native.Id)
 			flags |= sourceHasEpoch
-		case ManagedStructuralGroup:
+		case ManagedStructuralGroup, ManagedStructuralTorahQuote:
 			if v.epochID == "" {
 				return managedsource.ErrUnknown
 			}
-			if proof.EpochCID != v.epochID || inherited&sourceHasEpoch == 0 {
+			if proof.EpochCID != v.epochID || inherited&sourceHasEpoch == 0 ||
+                (proof.Kind==ManagedStructuralTorahQuote && (proof.SeedActivationCID!=v.seedID || proof.SeedSHA256!=v.seedSHA)) {
 				return managedsource.ErrCorrupt
 			}
 			// Whole-group semantic/CAS acceptance remains solely the original

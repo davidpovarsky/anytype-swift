@@ -37,7 +37,12 @@ type structuralHTTPEnvelope struct {
 
 func structuralHTTPRoute(path string) bool {
 	switch path {
-	case "/v1"+structuralHTTPPrefix+"/capabilities",
+    case "/v1"+structuralHTTPPrefix+"/torah-quote/capture",
+        "/v1"+structuralHTTPPrefix+"/torah-quote/prepare",
+        "/v1"+structuralHTTPPrefix+"/torah-quote/commit",
+        "/v1"+structuralHTTPPrefix+"/torah-quote/status",
+        "/v1"+structuralHTTPPrefix+"/torah-quote/read",
+        "/v1"+structuralHTTPPrefix+"/capabilities",
 		"/v1"+structuralHTTPPrefix+"/discover",
 		"/v1"+structuralHTTPPrefix+"/activation/capture",
 		"/v1"+structuralHTTPPrefix+"/activation/prepare",
@@ -61,6 +66,9 @@ func structuralHTTPRoute(path string) bool {
 }
 
 func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
+    for _,role:=range []string{"capture","prepare","commit","status","read"} {
+        g.POST(structuralHTTPPrefix+"/torah-quote/"+role,d.torahQuoteHTTPCall)
+    }
 	g.GET(structuralHTTPPrefix+"/capabilities", d.structuralHTTPCapabilities)
 	for _, role := range []string{"discover","activation/capture","activation/prepare","activation/commit","activation/status",
 		"keyboard/capture","read","source","capture","epoch/prepare","epoch/commit","epoch/status",
@@ -72,6 +80,7 @@ func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
 // Use only the Space from the already captured account/run gate. The optional
 // interface belongs to that Space's actual object service and parent Store.
 type structuralHTTPServiceSet struct {
+    torahQuote space.TorahQuoteInsertionService
 	editor space.StructuralEditorService
 	activation space.StructuralActivationRecordService
 	discovery space.StructuralEditorDiscoveryService
@@ -89,7 +98,8 @@ func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet
 			"the current object service lacks the complete explicit structural contracts",nil),true
 	}
 	inverse,_:=sp.Objects().(space.StructuralEditorInverseService)
-	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse},nil,false
+    torahQuote,_:=sp.Objects().(space.TorahQuoteInsertionService)
+	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote},nil,false
 }
 
 func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
@@ -108,6 +118,11 @@ func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
 		// and consumer execution. Root binds a qualified release explicitly.
 		"runtimeQualified":false,
 		"keyboardActivated":false,
+        "torahQuoteContract":space.TorahQuoteInsertionContract,
+        "torahQuoteGrammar":space.TorahQuoteEditorGrammar,
+        "torahQuoteServiceAvailable":services.torahQuote!=nil,
+        "torahQuoteRuntimeQualified":false,
+        "torahQuoteActivated":false,
 	})
 }
 

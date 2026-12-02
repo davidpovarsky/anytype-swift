@@ -191,3 +191,22 @@ func ValidatePreparedTorahQuoteNativeChange(scope Scope, epoch, nativeDataType s
 	}
 	return quote.input, nil
 }
+
+// TorahQuoteNativeEvidence reuses the one canonical decoder for an authenticated
+// native envelope. The caller still owns signature/ACL/ancestry/storage checks.
+// Local record status may use the unpositioned original reserved envelope;
+// a current projection must use its actual stored version and sequence.
+type TorahQuoteNativeEvidence struct {
+    Input TorahQuoteGroup
+    InputSHA256, SourceSHA256, FinalBlockID string
+}
+func InspectTorahQuoteNativeEvidence(scope Scope, epoch, nativeDataType string,
+    change crdt.Change, limits Limits, prepared bool) (TorahQuoteNativeEvidence, error) {
+    if nativeDataType != TorahQuoteNativeDataType || !validID(epoch) {
+        return TorahQuoteNativeEvidence{}, ErrTorahQuoteInput
+    }
+    _, quote, _, err := decodeTorahQuote(scope, change, limits, prepared)
+    if err != nil { return TorahQuoteNativeEvidence{}, err }
+    if quote.input.Group.Epoch != epoch { return TorahQuoteNativeEvidence{}, ErrTorahQuoteInput }
+    return TorahQuoteNativeEvidence{quote.input,quote.inputSHA256,quote.sourceSHA256,quote.finalBlockID},nil
+}

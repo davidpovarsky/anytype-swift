@@ -10,7 +10,8 @@ import (
 func StructuralEnvelopeType(dataType string) bool {
 	return dataType == migrationintent.StructuralActivationDataset ||
 		dataType == structural.EditorEpochNativeDataType ||
-		dataType == structural.EditorLifecycleNativeDataType
+		dataType == structural.EditorLifecycleNativeDataType ||
+		dataType == structural.TorahQuoteNativeDataType
 }
 
 // AllowedEnvelopeType is envelope admission only. Object must still invoke the

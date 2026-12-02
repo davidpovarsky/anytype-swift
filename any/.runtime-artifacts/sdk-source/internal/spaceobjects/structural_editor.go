@@ -39,10 +39,15 @@ func (s *Store) structuralEditorReadOwner(ctx context.Context) error {
 	return ctx.Err()
 }
 
-func structuralEditorReadMatches(value *object.StructuralEditorProjectionRead,
-	spaceID,objectID,epochCID string) bool {
+func structuralEditorReadMatches(value *object.StructuralEditorProjectionRead,spaceID,objectID,epochCID string) bool {
+    return structuralEditorReadMatchesGrammar(value,spaceID,objectID,epochCID,structural.EditorLifecycleDataVersion)
+}
+
+func structuralEditorReadMatchesGrammar(value *object.StructuralEditorProjectionRead,
+    spaceID,objectID,epochCID,grammar string) bool {
+    if grammar!=structural.EditorLifecycleDataVersion && grammar!=structural.TorahQuoteDataVersion{return false}
 	return value!=nil && value.Contract==object.StructuralEditorProjectionReadContract &&
-		value.Grammar==structural.EditorLifecycleDataVersion &&
+		value.Grammar==grammar &&
 		value.Scope.SpaceID==spaceID && value.Scope.ObjectID==objectID &&
 		value.Scope.Dataset=="editor_blocks" && value.EpochCID==epochCID &&
 		structuralActivationStoreID(value.SeedActivationCID) &&

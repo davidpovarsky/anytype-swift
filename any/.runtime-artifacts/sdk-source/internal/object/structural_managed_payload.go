@@ -19,6 +19,7 @@ const (
 	ManagedStructuralSeed  ManagedStructuralPayloadKind = "seed"
 	ManagedStructuralEpoch ManagedStructuralPayloadKind = "epoch"
 	ManagedStructuralGroup ManagedStructuralPayloadKind = "group"
+	ManagedStructuralTorahQuote ManagedStructuralPayloadKind = "torah-quote"
 )
 
 // ManagedStructuralPayloadProof contains owned comparison DATA from the
@@ -102,6 +103,8 @@ func InspectManagedStructuralPayload(spaceID, objectID string,
 		proof.SeedActivationCID = manifest.SeedActivationCID
 		proof.SeedSHA256 = manifest.SeedSHA256
 		proof.SeedCheckpointSHA256 = manifest.SeedCheckpointSHA256
+	case structural.TorahQuoteNativeDataType:
+		return inspectManagedTorahQuotePayload(proof,scope,change)
 	case structural.EditorLifecycleNativeDataType:
 		if len(change.Data) == 0 || len(change.Data) > migrationintent.StructuralEditorGroupPayloadBytes {
 			return empty, ErrManagedStructuralPayload

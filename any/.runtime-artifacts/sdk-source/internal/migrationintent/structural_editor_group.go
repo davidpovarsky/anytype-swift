@@ -103,9 +103,10 @@ func structuralEditorGroupCheckpoint(binding StructuralEditorGroupBinding,
 // The complete normalized native payload hash is part of this fingerprint.
 // The native Object still checks payload/envelope equality independently; this
 // private digest does not prove a CID, signature, ACL, native seed or authority.
-func (s *Store) StructuralEditorGroupFingerprint(binding StructuralEditorGroupBinding,
+func (s *Store) structuralEditorGroupFingerprint(format structuralGroupJournalFormat, binding StructuralEditorGroupBinding,
 	epochCID string, seedActivationCID string, seedSHA256 string,
 	expectedProjectionSHA256 string, nativeParents []string, payload []byte) (string, error) {
+	if !format.valid() { return "", ErrStructuralEditorGroupJournal }
 	if err := s.CheckStructuralEditorGroupBinding(binding); err != nil { return "", err }
 	if !structuralEditorGroupCheckpoint(binding, epochCID, seedActivationCID,
 		seedSHA256, expectedProjectionSHA256) || !structuralEditorGroupParents(nativeParents) ||
@@ -122,7 +123,7 @@ func (s *Store) StructuralEditorGroupFingerprint(binding StructuralEditorGroupBi
 		ExpectedProjectionSHA256 string
 		NativeParents []string
 		PayloadSHA256 string
-	}{StructuralEditorGroupJournalContract, StructuralEditorGroupGrammar, binding,
+	}{format.contract, format.grammar, binding,
 		epochCID, seedActivationCID, seedSHA256, expectedProjectionSHA256,
 		nativeParents, Digest(payload)}
 	raw, err := json.Marshal(input)
@@ -130,13 +131,13 @@ func (s *Store) StructuralEditorGroupFingerprint(binding StructuralEditorGroupBi
 	return Digest(raw), nil
 }
 
-func (s *Store) validateStructuralEditorGroup(entry *PreparedStructuralEditorGroup) error {
-	if entry == nil { return ErrStructuralEditorGroupJournal }
+func (s *Store) validateStructuralEditorGroupForFormat(format structuralGroupJournalFormat, entry *PreparedStructuralEditorGroup) error {
+	if !format.valid() || entry == nil { return ErrStructuralEditorGroupJournal }
 	if err := s.CheckStructuralEditorGroupBinding(entry.Binding); err != nil { return err }
 	// Every caller-controlled vector, identity and hash is bounded before
 	// canonical encoding or any copy of caller buffers.
-	if entry.Contract != StructuralEditorGroupJournalContract ||
-		entry.Grammar != StructuralEditorGroupGrammar || !validHex(entry.Fingerprint) ||
+	if entry.Contract != format.contract ||
+		entry.Grammar != format.grammar || !validHex(entry.Fingerprint) ||
 		!structuralEditorGroupCheckpoint(entry.Binding, entry.EpochCID,
 			entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256) ||
 		!structuralEditorGroupParents(entry.NativeParents) ||
@@ -153,7 +154,7 @@ func (s *Store) validateStructuralEditorGroup(entry *PreparedStructuralEditorGro
 	if entry.RawSHA256 != Digest(entry.Raw) || entry.PayloadSHA256 != Digest(entry.Payload) {
 		return ErrStructuralEditorGroupJournal
 	}
-	fp, err := s.StructuralEditorGroupFingerprint(entry.Binding, entry.EpochCID,
+	fp, err := s.structuralEditorGroupFingerprint(format, entry.Binding, entry.EpochCID,
 		entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256,
 		entry.NativeParents, entry.Payload)
 	if err != nil || fp != entry.Fingerprint { return ErrStructuralEditorGroupJournal }
@@ -165,7 +166,7 @@ func structuralEditorGroupKey(operationID string) (string, error) {
 	return "structural-editor-group-v2/" + operationID, nil
 }
 
-func (s *Store) readStructuralEditorGroup(ctx context.Context,
+func (s *Store) readStructuralEditorGroupForFormat(ctx context.Context, format structuralGroupJournalFormat,
 	binding StructuralEditorGroupBinding) (*PreparedStructuralEditorGroup, error) {
 	if err := s.CheckStructuralEditorGroupBinding(binding); err != nil { return nil, err }
 	key, err := structuralEditorGroupKey(binding.OperationID)
@@ -179,7 +180,7 @@ func (s *Store) readStructuralEditorGroup(ctx context.Context,
 	if len(body) == 0 || len(body) > StructuralEditorGroupEntryBytes { return nil, ErrStructuralEditorGroupJournal }
 	var entry PreparedStructuralEditorGroup
 	if !utf8.Valid(body) || json.Unmarshal(body, &entry) != nil { return nil, ErrStructuralEditorGroupJournal }
-	if err := s.validateStructuralEditorGroup(&entry); err != nil { return nil, err }
+	if err := s.validateStructuralEditorGroupForFormat(format, &entry); err != nil { return nil, err }
 	// The stored canonical body is closed: duplicate/unknown members and
 	// alternate encodings cannot silently replace its immutable interpretation.
 	canonical, err := json.Marshal(entry)
@@ -190,7 +191,7 @@ func (s *Store) readStructuralEditorGroup(ctx context.Context,
 
 // Load owns and closes its read transaction and returns owned decoded slices.
 // A successful load is not a durability barrier and never authorizes append.
-func (s *Store) LoadStructuralEditorGroup(ctx context.Context,
+func (s *Store) loadStructuralEditorGroup(ctx context.Context, format structuralGroupJournalFormat,
 	binding StructuralEditorGroupBinding) (entry *PreparedStructuralEditorGroup, err error) {
 	if ctx == nil { return nil, ErrStructuralEditorGroupBinding }
 	if err = s.CheckStructuralEditorGroupBinding(binding); err != nil { return nil, err }
@@ -204,17 +205,17 @@ func (s *Store) LoadStructuralEditorGroup(ctx context.Context,
 			err = errors.Join(err, closeErr)
 		}
 	}()
-	return s.readStructuralEditorGroup(tx.Context(), binding)
+	return s.readStructuralEditorGroupForFormat(tx.Context(), format, binding)
 }
 
 // Reserve admits only bounded DATA. The unique operation key and exact entry
 // comparison are one real private DB transaction, outside native tree storage.
 // Full checkpoint is repeated even when a previous logical commit lost its
 // acknowledgement. An error permits no native append; Load can reconcile it.
-func (s *Store) ReserveStructuralEditorGroup(ctx context.Context,
+func (s *Store) reserveStructuralEditorGroup(ctx context.Context, format structuralGroupJournalFormat,
 	proposed *PreparedStructuralEditorGroup) (stored *PreparedStructuralEditorGroup, err error) {
 	if ctx == nil { return nil, ErrStructuralEditorGroupBinding }
-	if err = s.validateStructuralEditorGroup(proposed); err != nil { return nil, err }
+	if err = s.validateStructuralEditorGroupForFormat(format, proposed); err != nil { return nil, err }
 	if _, held := anystore.TxFromContext(ctx); held { return nil, ErrStructuralEditorGroupTransaction }
 	if err = ctx.Err(); err != nil { return nil, err }
 	// Canonical encoding owns every caller slice before any DB await. The
@@ -237,7 +238,7 @@ func (s *Store) ReserveStructuralEditorGroup(ctx context.Context,
 	if err = s.insert(tx.Context(), key, &owned); err != nil && !errors.Is(err, anystore.ErrDocExists) {
 		return nil, err
 	}
-	stored, err = s.readStructuralEditorGroup(tx.Context(), owned.Binding)
+	stored, err = s.readStructuralEditorGroupForFormat(tx.Context(), format, owned.Binding)
 	if err != nil { return nil, err }
 	if stored.Binding != owned.Binding || stored.Contract != owned.Contract || stored.Grammar != owned.Grammar ||
 		stored.Fingerprint != owned.Fingerprint || stored.EpochCID != owned.EpochCID ||

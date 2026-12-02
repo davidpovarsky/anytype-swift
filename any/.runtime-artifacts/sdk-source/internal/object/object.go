@@ -1280,12 +1280,12 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 		if ch.Id == rootId {
 			return nil, nil
 		}
-		if ch.DataType == migrationintent.StructuralActivationDataset || ch.DataType == StructuralEditorEpochDataset || ch.DataType == structural.EditorLifecycleNativeDataType {
+		if ch.DataType == migrationintent.StructuralActivationDataset || ch.DataType == StructuralEditorEpochDataset || (ch.DataType == structural.EditorLifecycleNativeDataType || ch.DataType == structural.TorahQuoteNativeDataType) {
 			limit := migrationintent.StructuralActivationPayloadBytes
 			if ch.DataType == StructuralEditorEpochDataset {
 				limit = structuralEditorEpochPayloadBytes
 			}
-			if ch.DataType == structural.EditorLifecycleNativeDataType {
+			if (ch.DataType == structural.EditorLifecycleNativeDataType || ch.DataType == structural.TorahQuoteNativeDataType) {
 				limit = 1 << 20
 			}
 			if len(decrypted) == 0 || len(decrypted) > limit {

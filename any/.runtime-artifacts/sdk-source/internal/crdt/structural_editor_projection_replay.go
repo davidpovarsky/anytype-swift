@@ -24,13 +24,18 @@ import (
 // the complete fold. No writer, signature or current-read grant is minted here.
 func (c *Controller) CommitEditorLifecycleProjectionReplay(ctx context.Context,
 	position StructuralProjectionPosition,ch Change,expectedSHA256 string,batch StructuralProjectionBatch) (result *StructuralProjectionSnapshot, err error) {
+	return c.commitEditorLifecycleProjectionReplay(ctx, position, ch, expectedSHA256, batch, originalEditorLifecycleReplay)
+}
+
+func (c *Controller) commitEditorLifecycleProjectionReplay(ctx context.Context,
+	position StructuralProjectionPosition,ch Change,expectedSHA256 string,batch StructuralProjectionBatch,
+	grammar editorLifecycleReplayGrammar) (result *StructuralProjectionSnapshot, err error) {
 	if err:=c.editorLifecycleProjectionScope(ctx);err!=nil { return nil,err }
 	if !c.editorLifecyclePositionMatches(position) { return nil,ErrStructuralProjectionStale }
 	if err := c.structuralProjectionScope(batch); err != nil { return nil, err }
 	if expectedSHA256 != "" && !structuralProjectionValidSHA(expectedSHA256) { return nil, ErrStructuralProjection }
 	if ch.SpaceId != c.spaceId || ch.ObjectId != c.objectId || ch.Local || ch.Injected ||
-		!((ch.Dataset=="editor_blocks" && ch.DataVersion=="pinkha-structural-editor-v2") ||
-		  (ch.Dataset=="pinkha_structural_editor_epoch" && ch.DataVersion=="pinkha-structural-editor-epoch-v2")) ||
+		!grammar.matches(ch) ||
 		ch.VersionId == "" || ch.AddSeq == 0 || !editorLifecycleCounterExact(ch.AddSeq) || !structuralProjectionID(ch.ChangeId, 1024) ||
 		!structuralProjectionID(ch.Creator, 1024) || !structuralProjectionID(ch.ACLHeadId, 1024) ||
 		len(ch.PrevIds) == 0 || len(ch.PrevIds) > 32 {

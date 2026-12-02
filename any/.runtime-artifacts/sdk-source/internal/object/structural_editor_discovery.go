@@ -34,6 +34,8 @@ func (o *Object) DiscoverStructuralEditorProjection(ctx context.Context,
 	tree:=o.tree;tree.Lock();defer tree.Unlock()
 	if !o.structuralReplayOwnsTreeLocked(tree) || o.closed || o.deleted { return nil,ErrStructuralEditorEpoch }
 	if err:=o.GuardReadyLocked(ctx);err!=nil { return nil,err }
+    sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
+    if sourceACLErr!=nil{return nil,sourceACLErr}
 	history,err:=o.captureStructuralHistoryLocked(ctx,tree,tree.Id(),historyLimits)
 	if err!=nil { return nil,err }
 	epochs:=0
@@ -49,7 +51,7 @@ func (o *Object) DiscoverStructuralEditorProjection(ctx context.Context,
 	}
 	if epochs==0 {
 		for _,record:=range history.Records {
-			if record.Node.DataType==structural.EditorLifecycleNativeDataType { return nil,ErrStructuralEditorEpoch }
+			if (record.Node.DataType==structural.EditorLifecycleNativeDataType || record.Node.DataType==structural.TorahQuoteNativeDataType) { return nil,ErrStructuralEditorEpoch }
 		}
 	} else {
 		epoch,err:=o.verifyStructuralEditorEpochAtTreeLocked(ctx,tree,"",historyLimits,seedLimits,limits)
@@ -68,5 +70,6 @@ func (o *Object) DiscoverStructuralEditorProjection(ctx context.Context,
 	if err=ctx.Err();err!=nil { return nil,err }
 	if !o.structuralReplayOwnsTreeLocked(tree) || o.closed || o.deleted ||
 		!structuralHistorySameSet(history.Frontier,tree.Heads()) { return nil,ErrStructuralEditorEpoch }
+    if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return nil,sourceACLErr}
 	return out,nil
 }

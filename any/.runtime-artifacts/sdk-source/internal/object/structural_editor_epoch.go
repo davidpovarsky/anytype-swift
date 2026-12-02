@@ -194,6 +194,8 @@ func (o *Object) verifyStructuralEditorEpochAtTreeLocked(ctx context.Context,tre
 	// Only private replay uses empty to discover the sole real signed epoch.
 	// Public current reads require an explicitly captured epoch CID.
 	if requested=="" { requested=tree.Id() }
+    sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
+    if sourceACLErr!=nil{return nil,sourceACLErr}
 	initial,err:=o.captureStructuralHistoryLocked(ctx,tree,requested,historyLimits)
 	if err!=nil { return nil,err }
 	var epoch *StructuralHistoryRecord
@@ -243,12 +245,15 @@ func (o *Object) verifyStructuralEditorEpochAtTreeLocked(ctx context.Context,tre
 	// logical dataset, closed v2 grammar and THIS exact signed epoch. No caller
 	// checkpoint, wrong-header v2 body or group for a different epoch is reused.
 	for _,record:=range prefix.history.Records {
-		if record.Node.DataType!=structural.EditorLifecycleNativeDataType { continue }
+		if record.Node.DataType!=structural.EditorLifecycleNativeDataType && record.Node.DataType!=structural.TorahQuoteNativeDataType { continue }
 		if record.Node.Editor==nil { return nil,ErrStructuralEditorEpoch }
-		if _,groupErr:=structural.ValidateEditorLifecycleNativeChange(manifest.Scope,epochCID,
-			record.Node.DataType,*record.Node.Editor,limits);groupErr!=nil {
-			return nil,errors.Join(ErrStructuralEditorEpoch,groupErr)
-		}
+        var groupErr error
+        if record.Node.DataType==structural.TorahQuoteNativeDataType {
+            _,groupErr=structural.ValidateTorahQuoteNativeChange(manifest.Scope,epochCID,record.Node.DataType,*record.Node.Editor,limits)
+        } else {
+            _,groupErr=structural.ValidateEditorLifecycleNativeChange(manifest.Scope,epochCID,record.Node.DataType,*record.Node.Editor,limits)
+        }
+        if groupErr!=nil { return nil,errors.Join(ErrStructuralEditorEpoch,groupErr) }
 	}
 	ancestors,err:=structuralEditorEpochAncestors(prefix.history,epochCID,manifest.SeedActivationCID)
 	if err!=nil { return nil,err }
@@ -271,6 +276,7 @@ func (o *Object) verifyStructuralEditorEpochAtTreeLocked(ctx context.Context,tre
 	if err=ctx.Err();err!=nil { return nil,err }
 	if o.closed || o.deleted || !o.structuralReplayOwnsTreeLocked(tree) ||
 		!structuralHistorySameSet(prefix.history.Frontier,tree.Heads()) { return nil,ErrStructuralEditorEpoch }
+    if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return nil,sourceACLErr}
 	return &structuralVerifiedEditorEpoch{manifest:manifest,epochCID:epochCID,record:*epoch,
 		prefix:prefix,seed:seed,nodes:nodes},nil
 }

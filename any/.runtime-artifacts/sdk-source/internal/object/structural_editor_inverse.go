@@ -49,6 +49,8 @@ func (o *Object) CaptureStructuralEditorInverseSource(ctx context.Context,
 		return nil,ErrStructuralEditorEpoch
 	}
 	if err:=o.GuardReadyLocked(ctx);err!=nil { return nil,err }
+    sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
+    if sourceACLErr!=nil{return nil,sourceACLErr}
 	epoch,err:=o.verifyStructuralEditorEpochAtTreeLocked(ctx,tree,epochCID,
 		historyLimits,seedLimits,limits)
 	if err!=nil { return nil,err }
@@ -82,6 +84,7 @@ func (o *Object) CaptureStructuralEditorInverseSource(ctx context.Context,
 		!structuralHistorySameSet(epoch.prefix.history.Frontier,tree.Heads()) {
 		return nil,ErrStructuralEditorEpoch
 	}
+    if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return nil,sourceACLErr}
 	return &StructuralEditorInverseSource{
 		Contract:StructuralEditorInverseSourceContract,Read:read,
 		TargetChangeID:targetChangeID,Kind:kind,Group:group,

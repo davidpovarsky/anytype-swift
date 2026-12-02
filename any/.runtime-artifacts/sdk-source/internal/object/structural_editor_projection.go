@@ -57,19 +57,21 @@ type StructuralEditorProjectionRead struct {
 	CurrentWriterLeaseGranted bool
 }
 
-func structuralEditorVerifiedBatch(epoch *structuralVerifiedEditorEpoch,
-	seedLimits crdt.StructuralSeedLimits,limits structural.Limits) (
-	*structuralEditorLifecycleData,crdt.StructuralProjectionBatch,error) {
-	var empty crdt.StructuralProjectionBatch
-	if epoch==nil || epoch.prefix==nil || epoch.seed==nil ||
+func structuralEditorBatchEpochValid(epoch *structuralVerifiedEditorEpoch, seedLimits crdt.StructuralSeedLimits, limits structural.Limits) bool {
+    return !(epoch==nil || epoch.prefix==nil || epoch.seed==nil ||
 		epoch.seed.cells==nil || epoch.seed.contract!=StructuralNativeEditorSeedContract ||
 		epoch.manifest.Contract!=StructuralEditorEpochContract ||
 		epoch.manifest.Grammar!=structural.EditorLifecycleDataVersion ||
 		epoch.epochCID!=epoch.seed.cells.checkpoint.Activation ||
 		epoch.seed.cells.requiresEditorSemantics || !epoch.seed.requiresVerifiedProjection ||
-		!seedLimits.Valid() || !structuralSeedCellLimits(limits) {
-		return nil,empty,ErrStructuralEditorEpoch
-	}
+		!seedLimits.Valid() || !structuralSeedCellLimits(limits))
+}
+
+func structuralEditorVerifiedBatch(epoch *structuralVerifiedEditorEpoch,
+	seedLimits crdt.StructuralSeedLimits,limits structural.Limits) (
+	*structuralEditorLifecycleData,crdt.StructuralProjectionBatch,error) {
+	var empty crdt.StructuralProjectionBatch
+	if !structuralEditorBatchEpochValid(epoch,seedLimits,limits) {return nil,empty,ErrStructuralEditorEpoch}
 	var final *structuralEditorMaterialization
 	validate:=func(view structural.NativeStateView) error {
 		final=nil
@@ -224,6 +226,8 @@ func (o *Object) ReadStructuralEditorProjection(ctx context.Context,epochCID str
 	// This existing native-read fence includes actual tree deletion/catch-up;
 	// it is not a current-writer or private-journal grant.
 	if err:=o.GuardReadyLocked(ctx);err!=nil { return nil,err }
+    sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
+    if sourceACLErr!=nil{return nil,sourceACLErr}
 	epoch,err:=o.verifyStructuralEditorEpochAtTreeLocked(ctx,tree,epochCID,historyLimits,seedLimits,limits)
 	if err!=nil { return nil,err }
 	data,batch,err:=structuralEditorVerifiedBatch(epoch,seedLimits,limits)
@@ -237,6 +241,7 @@ func (o *Object) ReadStructuralEditorProjection(ctx context.Context,epochCID str
 		!structuralHistorySameSet(epoch.prefix.history.Frontier,tree.Heads()) {
 		return nil,ErrStructuralEditorEpoch
 	}
+    if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return nil,sourceACLErr}
 	return structuralEditorReadObservation(epoch,data,snapshot)
 }
 

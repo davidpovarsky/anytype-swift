@@ -3,6 +3,8 @@ package object
 import (
 	"bytes"
 	"context"
+    "github.com/anyproto/any-sync/commonspace/object/acl/list"
+    "github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -151,6 +153,12 @@ func (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree object
 	defer acl.RUnlock()
 	aclState := acl.AclState()
 	if aclState == nil { return StructuralHistorySnapshot{}, ErrStructuralHistory }
+    // Check the actual current reader again UNDER this existing historical
+    // scan lock. Do not recursively call a lock-taking commitguard fence.
+    if !encrypted && rootPayload.ChangeType==managedsource.ChangeType &&
+        (o.signKey==nil || acl.Head()==nil || !commitguard.IsManagedReadPermission(aclState.Permissions(o.signKey.GetPublic()))) {
+        return StructuralHistorySnapshot{},list.ErrInsufficientPermissions
+    }
 	if !root.IsDerived {
 		if root.Identity == nil || len(root.Signature) == 0 { return StructuralHistorySnapshot{}, ErrStructuralHistory }
 		perms, err := aclState.PermissionsAtRecord(root.AclHeadId, root.Identity)
@@ -215,7 +223,7 @@ func (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree object
 		// Independently refuse snapshot-shaped groups and groups based on a
 		// later snapshot before allocating their Codec/projection. Ordinary
 		// and legacy snapshot routes retain their existing behavior.
-		if ch.DataType == structural.EditorLifecycleNativeDataType &&
+		if (ch.DataType == structural.EditorLifecycleNativeDataType || ch.DataType == structural.TorahQuoteNativeDataType) &&
 			(ch.IsSnapshot || ch.SnapshotId != root.Id) {
 			return StructuralHistorySnapshot{}, ErrStructuralHistory
 		}
@@ -264,10 +272,12 @@ func (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree object
 			}
 			if payloadErr != nil { return StructuralHistorySnapshot{}, payloadErr }
 		}
-		if ch.DataType == "editor_blocks" || ch.DataType == structural.EditorLifecycleNativeDataType {
+		if ch.DataType == structural.TorahQuoteNativeDataType && encrypted { return StructuralHistorySnapshot{}, ErrManagedStructuralUnavailable }
+		if ch.DataType == "editor_blocks" || ch.DataType == structural.EditorLifecycleNativeDataType || ch.DataType == structural.TorahQuoteNativeDataType {
 			if decodeErr != nil || decoded.Dataset != "editor_blocks" || decoded.Local || decoded.Injected ||
 				(ch.DataType == structural.EditorLifecycleNativeDataType && decoded.DataVersion != structural.EditorLifecycleDataVersion) ||
-				(ch.DataType == "editor_blocks" && decoded.DataVersion == structural.EditorLifecycleDataVersion) {
+				(ch.DataType == structural.TorahQuoteNativeDataType && decoded.DataVersion != structural.TorahQuoteDataVersion) ||
+				(ch.DataType == "editor_blocks" && (decoded.DataVersion == structural.EditorLifecycleDataVersion || decoded.DataVersion == structural.TorahQuoteDataVersion)) {
 				return StructuralHistorySnapshot{}, ErrStructuralHistory
 			}
 			decoded.SpaceId, decoded.ObjectId, decoded.ChangeId = o.spaceId, tree.Id(), ch.Id

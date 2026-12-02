@@ -30,11 +30,11 @@ func (o *Object) structuralNativeEncrypted(ctx context.Context, tree objecttree.
 	}
 	info := tree.ChangeInfo()
 	if info != nil && info.ChangeType == commitguard.ManagedSourceDocumentChangeType {
-		witness, err := o.structuralManagedSourceWitness(ctx, tree)
+		witness, err := o.structuralManagedSourceReadWitness(ctx, tree)
 		if err != nil {
 			return false, err
 		}
-		if err = commitguard.CheckManagedSourceStructuralWitness(ctx, tree, o.signKey.GetPublic(), witness); err != nil {
+		if err = commitguard.CheckManagedSourceStructuralReadWitness(ctx, tree, o.signKey.GetPublic(), witness); err != nil {
 			return false, errors.Join(ErrManagedStructuralUnavailable, err)
 		}
 		return false, nil
@@ -126,7 +126,7 @@ func structuralManagedHistoryPayload(spaceID, objectID string, native *objecttre
 	decoded crdt.Change, decodeError error) error {
 	switch native.DataType {
 	case migrationintent.StructuralActivationDataset, structural.EditorEpochNativeDataType,
-		structural.EditorLifecycleNativeDataType:
+		structural.EditorLifecycleNativeDataType, structural.TorahQuoteNativeDataType:
 		_, err := InspectManagedStructuralPayload(spaceID, objectID, native)
 		return err
 	case "objects", "editor_blocks", commitguard.ManagedAssetDataset:

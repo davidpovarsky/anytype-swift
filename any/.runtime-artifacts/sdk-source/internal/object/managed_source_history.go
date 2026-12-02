@@ -75,8 +75,20 @@ func (o *Object) captureManagedSourceLocked(ctx context.Context, expected manage
 // The original constructor/replay may own the explicit tree before assigning
 // o.tree. The caller holds that original tree lock; this pure history capture
 // never repairs projection state or calls the structural editor fold.
-func (o *Object) captureManagedSourceAtTreeLocked(ctx context.Context, tree objecttree.ObjectTree,
-	expected managedsource.Identity) (ManagedSourceSnapshot, error) {
+func (o *Object) captureManagedSourceAtTreeLocked(ctx context.Context,tree objecttree.ObjectTree,
+    expected managedsource.Identity) (ManagedSourceSnapshot,error) {
+    return o.captureManagedSourceAtTreeForAccessLocked(ctx,tree,expected,managedSourceCaptureWriter)
+}
+
+// Only structural historical/current readers use this explicit full proof.
+// Existing source importer, adoption, recovery and append routes remain writer.
+func (o *Object) captureManagedSourceAtTreeForReadLocked(ctx context.Context,tree objecttree.ObjectTree,
+    expected managedsource.Identity) (ManagedSourceSnapshot,error) {
+    return o.captureManagedSourceAtTreeForAccessLocked(ctx,tree,expected,managedSourceCaptureReader)
+}
+
+func (o *Object) captureManagedSourceAtTreeForAccessLocked(ctx context.Context,tree objecttree.ObjectTree,
+    expected managedsource.Identity,access managedSourceCaptureAccess) (ManagedSourceSnapshot,error) {
 	result := ManagedSourceSnapshot{entries: map[string]*managedSourceHistoryEntry{}, PendingOperations: map[string]bool{}, AssetProofs: map[string]string{}}
 	if !o.structuralReplayOwnsTreeLocked(tree) {
 		return result, managedsource.ErrScope
@@ -95,7 +107,7 @@ func (o *Object) captureManagedSourceAtTreeLocked(ctx context.Context, tree obje
 		identity.Scope.AccountID != o.signKey.GetPublic().Account() {
 		return result, managedsource.ErrScope
 	}
-	if err = commitguard.CheckCurrentWrite(ctx, tree, o.signKey.GetPublic()); err != nil {
+	if err = access.check(ctx, tree, o.signKey.GetPublic()); err != nil {
 		return result, err
 	}
 	result.Identity = identity
@@ -115,7 +127,7 @@ func (o *Object) captureManagedSourceAtTreeLocked(ctx context.Context, tree obje
 	}
 	acl.RLock()
 	defer acl.RUnlock()
-	if !acl.AclState().Permissions(o.signKey.GetPublic()).CanWrite() {
+	if !access.permits(acl.AclState().Permissions(o.signKey.GetPublic())) {
 		return result, managedsource.ErrScope
 	}
 	seen := map[string]bool{tree.Id(): true}

@@ -14,7 +14,13 @@ import (
 // The original source proof is completed under the already-held native tree
 // mutex, before any final ACL RLock. The explicit tree is required for original
 // Object.New replay, whose Object.tree is deliberately not bound yet.
-func (o *Object) structuralManagedSourceWitness(ctx context.Context, tree objecttree.ObjectTree) (commitguard.ManagedSourceStructuralWitness, error) {
+func (o *Object) structuralManagedSourceWitness(ctx context.Context,tree objecttree.ObjectTree) (commitguard.ManagedSourceStructuralWitness,error) {
+    return o.structuralManagedSourceWitnessForAccess(ctx,tree,managedSourceCaptureWriter)
+}
+func (o *Object) structuralManagedSourceReadWitness(ctx context.Context,tree objecttree.ObjectTree) (commitguard.ManagedSourceStructuralWitness,error) {
+    return o.structuralManagedSourceWitnessForAccess(ctx,tree,managedSourceCaptureReader)
+}
+func (o *Object) structuralManagedSourceWitnessForAccess(ctx context.Context,tree objecttree.ObjectTree,access managedSourceCaptureAccess) (commitguard.ManagedSourceStructuralWitness,error) {
 	var empty commitguard.ManagedSourceStructuralWitness
 	if ctx == nil || o == nil || tree == nil || o.signKey == nil ||
 		!o.structuralReplayOwnsTreeLocked(tree) {
@@ -24,7 +30,8 @@ func (o *Object) structuralManagedSourceWitness(ctx context.Context, tree object
 	if err != nil {
 		return empty, errors.Join(ErrManagedStructuralUnavailable, err)
 	}
-	snapshot, err := o.captureManagedSourceAtTreeLocked(ctx, tree, identity)
+	var snapshot ManagedSourceSnapshot
+    if access==managedSourceCaptureReader {snapshot,err=o.captureManagedSourceAtTreeForReadLocked(ctx,tree,identity)} else if access==managedSourceCaptureWriter {snapshot,err=o.captureManagedSourceAtTreeLocked(ctx,tree,identity)} else {return empty,ErrManagedStructuralUnavailable}
 	if err != nil || !snapshot.HasBootstrap || snapshot.IdentityOnly || len(snapshot.PendingOperations) != 0 {
 		return empty, errors.Join(ErrManagedStructuralUnavailable, err)
 	}

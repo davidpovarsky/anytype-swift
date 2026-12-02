@@ -39,6 +39,8 @@ func (o *Object) replayStructuralActivationRecordLocked(ctx context.Context,
 		return true, ErrStructuralActivationReplay
 	}
 	if err := ctx.Err(); err != nil { return true, err }
+    sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
+    if sourceACLErr!=nil{return true,sourceACLErr}
 	verified, err := o.verifyStructuralActivationPrefixAtTreeLocked(ctx, tree, item.changeId,
 		DefaultStructuralHistoryLimits(), crdt.DefaultStructuralSeedLimits())
 	if err != nil { return true, errors.Join(ErrStructuralActivationReplay, err) }
@@ -82,6 +84,7 @@ func (o *Object) replayStructuralActivationRecordLocked(ctx context.Context,
 		!structuralHistorySameSet(verified.history.Frontier, tree.Heads()) {
 		return true, ErrStructuralActivationReplay
 	}
+    if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return true,sourceACLErr}
 	return true, nil
 }
 

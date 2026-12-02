@@ -57,6 +57,8 @@ func (o *Object) CaptureStructuralEditorGroupSource(ctx context.Context,epochCID
 		return nil,ErrStructuralEditorEpoch
 	}
 	if err:=o.GuardReadyLocked(ctx);err!=nil { return nil,err }
+    sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
+    if sourceACLErr!=nil{return nil,sourceACLErr}
 	epoch,err:=o.verifyStructuralEditorEpochAtTreeLocked(ctx,tree,epochCID,
 		historyLimits,seedLimits,limits)
 	if err!=nil { return nil,err }
@@ -113,6 +115,7 @@ func (o *Object) CaptureStructuralEditorGroupSource(ctx context.Context,epochCID
 		!structuralHistorySameSet(epoch.prefix.history.Frontier,tree.Heads()) {
 		return nil,ErrStructuralEditorEpoch
 	}
+    if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return nil,sourceACLErr}
 	return &StructuralEditorGroupSource{
 		Contract:StructuralEditorGroupSourceContract,Read:read,Guards:guards,
 		GuardLogicalBytes:logicalBytes,
@@ -125,6 +128,7 @@ func (o *Object) CaptureStructuralEditorGroupSource(ctx context.Context,epochCID
 // each actual Object method independently re-encodes and verifies this intent.
 func OwnStructuralEditorGroupRequest(request StructuralEditorGroupRequest) (
 	StructuralEditorGroupRequest,error) {
+    if request.grammar!=originalEditorGroup || request.quote!=nil{return StructuralEditorGroupRequest{},ErrStructuralEditorGroupRecord}
 	owned,_,err:=structuralEditorGroupOwnIntent(request)
 	if err!=nil { return StructuralEditorGroupRequest{},err }
 	// The original encoder above has already checked every count/value and

@@ -85,6 +85,8 @@ func (o *Object) verifyStructuralActivationPrefixLocked(ctx context.Context,acti
 func (o *Object) verifyStructuralActivationPrefixAtTreeLocked(ctx context.Context,tree objecttree.ObjectTree,
 	activationCID string,historyLimits StructuralHistoryLimits,seedLimits crdt.StructuralSeedLimits) (
 	*structuralVerifiedActivationPrefix,error) {
+    sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
+    if sourceACLErr!=nil{return nil,sourceACLErr}
 	history,err:=o.captureStructuralHistoryLocked(ctx,tree,activationCID,historyLimits)
 	if err!=nil { return nil,err }
 	var activation *StructuralHistoryRecord
@@ -131,6 +133,7 @@ func (o *Object) verifyStructuralActivationPrefixAtTreeLocked(ctx context.Contex
 		!structuralHistorySameSet(history.Frontier,tree.Heads()) {
 		return nil,ErrStructuralActivationPrefix
 	}
+    if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return nil,sourceACLErr}
 	return &structuralVerifiedActivationPrefix{
 		manifest:manifest,history:history,rows:rows,replayed:replayed,rejections:rejections,
 		legacyConflicts:conflicts,

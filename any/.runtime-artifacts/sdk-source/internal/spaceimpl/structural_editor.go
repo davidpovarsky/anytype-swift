@@ -39,10 +39,15 @@ func structuralEditorBindingOut(value migrationintent.StructuralEditorGroupBindi
 	}
 }
 
-func structuralEditorReadOut(value *object.StructuralEditorProjectionRead,
-	objectID,epochCID string) (*space.StructuralEditorRead,error) {
+func structuralEditorReadOut(value *object.StructuralEditorProjectionRead,objectID,epochCID string) (*space.StructuralEditorRead,error) {
+    return structuralEditorReadOutGrammar(value,objectID,epochCID,structural.EditorLifecycleDataVersion)
+}
+
+func structuralEditorReadOutGrammar(value *object.StructuralEditorProjectionRead,
+    objectID,epochCID,grammar string) (*space.StructuralEditorRead,error) {
+    if grammar!=structural.EditorLifecycleDataVersion && grammar!=structural.TorahQuoteDataVersion{return nil,space.ErrStructuralEditorProtocol}
 	if value==nil || value.Contract!=object.StructuralEditorProjectionReadContract ||
-		value.Grammar!=structural.EditorLifecycleDataVersion || value.Scope.ObjectID!=objectID ||
+		value.Grammar!=grammar || value.Scope.ObjectID!=objectID ||
 		value.Scope.Dataset!="editor_blocks" || value.EpochCID!=epochCID ||
 		!value.CurrentSignedFrontierVerified || !value.WholeGroupSemanticsVerified ||
 		!value.AtomicallyPublished || !value.Provisional || value.CurrentWriterLeaseGranted {

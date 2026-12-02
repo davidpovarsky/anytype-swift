@@ -28,6 +28,7 @@ type structuralEditorInline struct {
 	Raw, Display string
 	Marks []structuralEditorMark
 	Editable, Literal bool
+	observedFormat bool
 }
 
 type structuralInlineParser struct {
@@ -36,6 +37,7 @@ type structuralInlineParser struct {
 	displayUnits, markedRuns, work int
 	marks []structuralEditorMark
 	unsupported bool
+	observedFormat bool
 }
 
 // Only this exact ASCII spelling is an internal marker. A foreign canonical
@@ -181,6 +183,7 @@ func (p *structuralInlineParser) parse(start,end,depth int,marker string,insideL
 					childMarker,ok,err:=structuralInlineLink(target)
 					if err!=nil { return err }
 					if !ok { p.unsupported=true;return nil }
+					p.observedFormat=true
 					if err=p.parse(i+1,labelEnd,depth+1,childMarker,true);err!=nil { return err }
 					if p.unsupported { return nil }
 					i=urlEnd+1;continue
@@ -222,6 +225,7 @@ func (p *structuralInlineParser) parse(start,end,depth int,marker string,insideL
 				if err=p.parse(body,finish,depth+1,marker,insideLink);err!=nil { return err }
 				if p.unsupported { return nil }
 			}
+			p.observedFormat=true
 			i=finish+len(delimiter);consumed=true;break
 		}
 		if consumed { continue }
@@ -246,6 +250,7 @@ func structuralParseEditorInline(raw string,literal bool) (structuralEditorInlin
 		result.Display=strings.Clone(raw);result.Editable=false
 		return result,nil
 	}
+	result.observedFormat=p.observedFormat
 	result.Display=p.display.String()
 	result.Marks=p.marks
 	return result,nil

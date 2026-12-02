@@ -30,7 +30,7 @@ type ManagedDocumentMode struct {
 }
 
 func managedModeReader(p list.AclPermissions) bool {
-	return p == list.AclPermissionsReader || p == list.AclPermissionsGuest || p.CanWrite()
+	return IsManagedReadPermission(p)
 }
 
 func managedModeEnvelopeMatches(a, b *objecttree.Change) bool {
@@ -144,7 +144,7 @@ func ObserveManagedDocumentMode(ctx context.Context, tree objecttree.ObjectTree,
 			}
 			switch change.DataType {
 			case migrationintent.StructuralActivationDataset, structural.EditorEpochNativeDataType,
-				structural.EditorLifecycleNativeDataType:
+				structural.EditorLifecycleNativeDataType, structural.TorahQuoteNativeDataType:
 				result.HasStructuralControls = true
 			}
 		}

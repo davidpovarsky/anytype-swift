@@ -21,7 +21,8 @@ var ErrStructuralEditorPreparedRoute = errors.New("object: editor lifecycle requ
 func structuralEditorRejectGeneric(change crdt.Change) error {
 	if change.Dataset==StructuralEditorEpochDataset ||
 		change.DataVersion==StructuralEditorEpochContract ||
-		change.DataVersion==structural.EditorLifecycleDataVersion {
+		change.DataVersion==structural.EditorLifecycleDataVersion || change.DataVersion==structural.TorahQuoteDataVersion ||
+        change.Dataset==structural.TorahQuoteNativeDataType {
 		return ErrStructuralEditorPreparedRoute
 	}
 	return nil
@@ -42,12 +43,14 @@ func (o *Object) structuralEditorCommitReplayLocked(ctx context.Context,
 	// A native iterator must supply the next unacknowledged item. A surviving
 	// private cache (including a prior read) is never an alternative watermark.
 	if change.AddSeq<=position.AddSeq { return nil,crdt.ErrStructuralProjectionStale }
-	snapshot,err:=o.ctrl.CommitEditorLifecycleProjectionReplay(ctx,position,change,"",batch)
+	commit:=o.ctrl.CommitEditorLifecycleProjectionReplay
+    if change.DataVersion==structural.TorahQuoteDataVersion {commit=o.ctrl.CommitTorahQuoteProjectionReplay}
+    snapshot,err:=commit(ctx,position,change,"",batch)
 	if errors.Is(err,crdt.ErrStructuralProjectionStale) && o.ctrl.StructuralProjectionPosition()==position {
 		before,readErr:=o.ctrl.ReadEditorLifecycleProjection(ctx)
 		if readErr!=nil { return nil,readErr }
 		if before==nil || before.SHA256=="" { return nil,crdt.ErrStructuralProjectionCorrupt }
-		snapshot,err=o.ctrl.CommitEditorLifecycleProjectionReplay(ctx,position,change,before.SHA256,batch)
+		snapshot,err=commit(ctx,position,change,before.SHA256,batch)
 	}
 	if err!=nil { return nil,err }
 	now:=o.ctrl.StructuralProjectionPosition()
@@ -70,8 +73,10 @@ func (o *Object) replayStructuralEditorLocked(ctx context.Context,tree objecttre
 	item *replayItem,decoded *crdt.Change) (bool,error) {
 	if item==nil { return false,nil }
 	control:=item.dataType==StructuralEditorEpochDataset
-	group:=item.dataType==structural.EditorLifecycleNativeDataType
-	wrongHeader:=decoded!=nil && decoded.DataVersion==structural.EditorLifecycleDataVersion && !group
+	quote:=item.dataType==structural.TorahQuoteNativeDataType
+	group:=item.dataType==structural.EditorLifecycleNativeDataType || quote
+	wrongHeader:=decoded!=nil && ((decoded.DataVersion==structural.EditorLifecycleDataVersion && item.dataType!=structural.EditorLifecycleNativeDataType) ||
+        (decoded.DataVersion==structural.TorahQuoteDataVersion && !quote))
 	if wrongHeader { return true,ErrStructuralEditorReplay }
 	if !control && !group { return false,nil }
 	if ctx==nil || !o.structuralReplayOwnsTreeLocked(tree) || o.closed || o.deleted ||
@@ -82,6 +87,8 @@ func (o *Object) replayStructuralEditorLocked(ctx context.Context,tree objecttre
 	if err:=ctx.Err();err!=nil { return true,err }
 	epochCID:=""
 	if control { epochCID=item.changeId }
+    sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
+    if sourceACLErr!=nil{return true,sourceACLErr}
 	epoch,err:=o.verifyStructuralEditorEpochAtTreeLocked(ctx,tree,epochCID,
 		DefaultStructuralHistoryLimits(),crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits())
 	if err!=nil { return true,errors.Join(ErrStructuralEditorReplay,err) }
@@ -95,16 +102,20 @@ func (o *Object) replayStructuralEditorLocked(ctx context.Context,tree objecttre
 		return true,ErrStructuralEditorReplay
 	}
 	if group && (native.Node.Editor==nil ||
-		native.Node.Editor.DataVersion!=structural.EditorLifecycleDataVersion) {
+		((!quote && native.Node.Editor.DataVersion!=structural.EditorLifecycleDataVersion) ||
+         (quote && native.Node.Editor.DataVersion!=structural.TorahQuoteDataVersion))) {
 		return true,ErrStructuralEditorReplay
 	}
-	_,batch,err:=structuralEditorVerifiedBatch(epoch,crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits())
+	var batch crdt.StructuralProjectionBatch
+    if torahQuoteHasNodes(epoch.nodes) {
+        _,_,batch,err=torahQuoteVerifiedBatch(ctx,epoch,crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits())
+    } else { _,batch,err=structuralEditorVerifiedBatch(epoch,crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits()) }
 	if err!=nil { return true,errors.Join(ErrStructuralEditorReplay,err) }
 	// Only these actual native header fields enter the DATA commit. The full
 	// group was decoded/checked by the fixed complete-window fold, not by this
 	// header or by an ordinary per-operation handler.
 	version:=StructuralEditorEpochContract
-	if group { version=structural.EditorLifecycleDataVersion }
+	if group { version=structural.EditorLifecycleDataVersion };if quote {version=structural.TorahQuoteDataVersion}
 	dataset:=StructuralEditorEpochDataset
 	if group { dataset="editor_blocks" }
 	change:=crdt.Change{
@@ -124,6 +135,7 @@ func (o *Object) replayStructuralEditorLocked(ctx context.Context,tree objecttre
 	// authenticated tombstone/conflict fold still commits; only a current-view
 	// read refuses that unavailable content. A conflicted group is retained
 	// raw history, never a partial set of ordinary row mutations.
+    if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return true,sourceACLErr}
 	return true,nil
 }
 

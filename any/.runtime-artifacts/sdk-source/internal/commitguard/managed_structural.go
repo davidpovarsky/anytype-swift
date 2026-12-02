@@ -63,7 +63,7 @@ func managedStructuralPayloadLimit(dataset string) int {
 		return migrationintent.StructuralActivationPayloadBytes
 	case structural.EditorEpochNativeDataType:
 		return 64 << 10
-	case structural.EditorLifecycleNativeDataType:
+	case structural.EditorLifecycleNativeDataType, structural.TorahQuoteNativeDataType:
 		return migrationintent.StructuralEditorGroupPayloadBytes
 	default:
 		return 0

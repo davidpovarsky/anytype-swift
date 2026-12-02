@@ -95,8 +95,13 @@ func sourceStructuralFrontier(heads []string) ([]string, error) {
 	return result, nil
 }
 
-func checkManagedSourceStructuralWitness(ctx context.Context, tree objecttree.ObjectTree,
-	author crypto.PubKey, witness ManagedSourceStructuralWitness) (*managedSourceStructuralPrepared, error) {
+func checkManagedSourceStructuralWitness(ctx context.Context,tree objecttree.ObjectTree,
+    author crypto.PubKey,witness ManagedSourceStructuralWitness) (*managedSourceStructuralPrepared,error) {
+    return checkManagedSourceStructuralWitnessForAccess(ctx,tree,author,witness,managedSourceStructuralWriter)
+}
+
+func checkManagedSourceStructuralWitnessForAccess(ctx context.Context,tree objecttree.ObjectTree,
+    author crypto.PubKey,witness ManagedSourceStructuralWitness,access managedSourceStructuralAccess) (*managedSourceStructuralPrepared,error) {
 	storage, err := boundNativeCommitStorage(tree)
 	if ctx == nil || err != nil || author == nil || storage.managedSourceScope == nil ||
 		witness.Bootstrap == nil || witness.Projection == nil ||
@@ -134,7 +139,7 @@ func checkManagedSourceStructuralWitness(ctx context.Context, tree objecttree.Ob
 	}
 	storage.acl.RLock()
 	aclHead := storage.acl.Head()
-	if aclHead == nil || !storage.acl.AclState().Permissions(author).CanWrite() {
+	if aclHead == nil || !access.permits(storage.acl.AclState().Permissions(author)) {
 		storage.acl.RUnlock()
 		return nil, list.ErrInsufficientPermissions
 	}
@@ -212,7 +217,7 @@ func checkManagedSourceStructuralWitness(ctx context.Context, tree objecttree.Ob
 	if err = ctx.Err(); err != nil {
 		return nil, err
 	}
-	if !storage.acl.AclState().Permissions(author).CanWrite() {
+	if !access.permits(storage.acl.AclState().Permissions(author)) {
 		return nil, list.ErrInsufficientPermissions
 	}
 	if storage.acl.Head() == nil || storage.acl.Head().Id != aclHeadID {

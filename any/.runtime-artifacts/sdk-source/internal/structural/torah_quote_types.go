@@ -291,3 +291,11 @@ func cloneTorahQuoteSource(source TorahQuoteSourceCapture) TorahQuoteSourceCaptu
 	}
 	return source
 }
+
+// OwnTorahQuoteSourceCapture validates the original finite source DATA grammar
+// before copying provider-owned slices. It does not parse the external carrier
+// or certify provider identity, aliases, source currentness, or native authority.
+func OwnTorahQuoteSourceCapture(source TorahQuoteSourceCapture) (TorahQuoteSourceCapture,error) {
+    if _,err:=torahQuoteSourceSize(source);err!=nil{return TorahQuoteSourceCapture{},err}
+    return cloneTorahQuoteSource(source),nil
+}
