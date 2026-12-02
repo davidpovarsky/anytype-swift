@@ -1334,9 +1334,13 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 		return true
 	}
 
+	// Proof/fold reuse belongs only to this locked replay invocation. It is
+	// discarded on every return; native item commits and cohorts stay original.
+	var editorWindow structuralEditorReplayWindow
+
 	// apply sets fatalErr when the replay must halt.
 	apply := func(item *replayItem) {
-		if handled, err := o.replayStructuralEditorLocked(ctx, tree, item, nil); handled {
+		if handled, err := o.replayStructuralEditorWindowLocked(ctx, tree, item, nil, &editorWindow); handled {
 			if err != nil {
 				fatalErr = structuralEditorReplayError(item.changeId, err)
 			}
@@ -1358,7 +1362,7 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 			// poison the rest.
 			return
 		}
-		if handled, err := o.replayStructuralEditorLocked(ctx, tree, item, &decoded); handled {
+		if handled, err := o.replayStructuralEditorWindowLocked(ctx, tree, item, &decoded, &editorWindow); handled {
 			if err != nil {
 				fatalErr = structuralEditorReplayError(item.changeId, err)
 			}

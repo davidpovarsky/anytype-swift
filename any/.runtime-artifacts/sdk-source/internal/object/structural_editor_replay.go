@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/anyproto/any-sync-sdk/internal/commitguard"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
 	"github.com/anyproto/any-sync-sdk/internal/structural"
 	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
@@ -63,6 +64,53 @@ func (o *Object) structuralEditorCommitReplayLocked(ctx context.Context,
 	return snapshot,nil
 }
 
+// A window is owned only by ONE replayLocked invocation under its original
+// tree lock. It is never stored on Object/Controller or returned as authority.
+// Standalone replay calls below always construct a fresh window.
+type structuralEditorReplayWindow struct {
+	owner *Object
+	controller *crdt.Controller
+	tree objecttree.ObjectTree
+	spaceID, objectID, readerAccount, aclHead string
+	frontier []string
+	epoch *structuralVerifiedEditorEpoch
+	batch crdt.StructuralProjectionBatch
+}
+
+// The full capture checked historical signatures/ACL and exact stored bodies.
+// Reuse still requires the same live owner, account, ACL head and native
+// frontier before AND after every original per-item projection transaction.
+// A nil local signer remains valid for original encrypted historical replay;
+// the unchanged source-class reader fence alone selects current-reader policy.
+func (o *Object) structuralEditorReplayWindowFenceLocked(ctx context.Context,
+	tree objecttree.ObjectTree, window *structuralEditorReplayWindow) error {
+	if ctx==nil || o==nil || window==nil || window.owner!=o || window.controller!=o.ctrl || window.tree!=tree ||
+		!o.structuralReplayOwnsTreeLocked(tree) || o.closed || o.deleted ||
+		window.spaceID!=o.spaceId || window.objectID!=tree.Id() {
+		return ErrStructuralEditorReplay
+	}
+	if err:=ctx.Err();err!=nil { return err }
+	if tree.Storage()==nil || tree.Storage().Id()!=window.objectID ||
+		!structuralHistorySameSet(window.frontier,tree.Heads()) {
+		return ErrStructuralEditorReplay
+	}
+	account:=""
+	if o.signKey!=nil { account=o.signKey.GetPublic().Account() }
+	if account!=window.readerAccount || window.controller!=o.ctrl || window.spaceID!=o.spaceId ||
+		!o.structuralReplayOwnsTreeLocked(tree) || o.closed || o.deleted {
+		return ErrStructuralEditorReplay
+	}
+	acl:=tree.AclList()
+	if acl==nil { return ErrStructuralEditorReplay }
+	acl.RLock()
+	head:=""
+	if acl.Head()!=nil { head=acl.Head().Id }
+	acl.RUnlock()
+	if head=="" || head!=window.aclHead { return commitguard.ErrNativeACLChanged }
+	if _,err:=o.structuralSourceReaderFenceLocked(ctx,tree,window.aclHead);err!=nil { return err }
+	return ctx.Err()
+}
+
 // Called only by the actual native iterator while its tree is held. A control
 // and each NEW v2 group are recognized from fixed signed DataTypes BEFORE
 // ordinary decode. The independently bounded full capture joins DataType,
@@ -70,52 +118,86 @@ func (o *Object) structuralEditorCommitReplayLocked(ctx context.Context,
 // A decoded v2 body under another header is a typed refusal, never a route.
 // No local signer/current writer/private originating Store or journal is used.
 // Read-only, another authorized account and constructor prebind replay share
-// this historical authority path.
+// this historical authority path. A standalone call keeps its fresh proof.
 func (o *Object) replayStructuralEditorLocked(ctx context.Context,tree objecttree.ObjectTree,
 	item *replayItem,decoded *crdt.Change) (bool,error) {
+	var window structuralEditorReplayWindow
+	return o.replayStructuralEditorWindowLocked(ctx,tree,item,decoded,&window)
+}
+
+// Only replayLocked shares this private window across its own native items.
+// Complete verification/folding is repeated on the next invocation, including
+// after any incomplete cohort or error. A previously published projection is
+// never a substitute for this native proof or the original replay watermark.
+func (o *Object) replayStructuralEditorWindowLocked(ctx context.Context,tree objecttree.ObjectTree,
+	item *replayItem,decoded *crdt.Change,window *structuralEditorReplayWindow) (bool,error) {
 	if item==nil { return false,nil }
 	control:=item.dataType==StructuralEditorEpochDataset
 	quote:=item.dataType==structural.TorahQuoteNativeDataType
 	group:=item.dataType==structural.EditorLifecycleNativeDataType || quote
 	wrongHeader:=decoded!=nil && ((decoded.DataVersion==structural.EditorLifecycleDataVersion && item.dataType!=structural.EditorLifecycleNativeDataType) ||
-        (decoded.DataVersion==structural.TorahQuoteDataVersion && !quote))
+		(decoded.DataVersion==structural.TorahQuoteDataVersion && !quote))
 	if wrongHeader { return true,ErrStructuralEditorReplay }
 	if !control && !group { return false,nil }
-	if ctx==nil || !o.structuralReplayOwnsTreeLocked(tree) || o.closed || o.deleted ||
+	if ctx==nil || window==nil || !o.structuralReplayOwnsTreeLocked(tree) || o.closed || o.deleted ||
 		!structuralHistoryID(item.changeId) || item.orderId=="" || item.addSeq==0 ||
 		len(item.raw)==0 || len(item.raw)>DefaultStructuralHistoryLimits().RawChangeBytes {
 		return true,ErrStructuralEditorReplay
 	}
 	if err:=ctx.Err();err!=nil { return true,err }
-	epochCID:=""
-	if control { epochCID=item.changeId }
-    sourceACLHead,sourceACLErr:=o.structuralSourceReaderFenceLocked(ctx,tree,"")
-    if sourceACLErr!=nil{return true,sourceACLErr}
-	epoch,err:=o.verifyStructuralEditorEpochAtTreeLocked(ctx,tree,epochCID,
-		DefaultStructuralHistoryLimits(),crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits())
-	if err!=nil { return true,errors.Join(ErrStructuralEditorReplay,err) }
+	if window.epoch==nil {
+		candidate:=structuralEditorReplayWindow{
+			owner:o,controller:o.ctrl,tree:tree,spaceID:o.spaceId,objectID:tree.Id(),
+			frontier:append([]string(nil),tree.Heads()...),
+		}
+		if o.signKey!=nil { candidate.readerAccount=o.signKey.GetPublic().Account() }
+		acl:=tree.AclList()
+		if acl==nil { return true,ErrStructuralEditorReplay }
+		acl.RLock()
+		if acl.Head()!=nil { candidate.aclHead=acl.Head().Id }
+		acl.RUnlock()
+		if err:=o.structuralEditorReplayWindowFenceLocked(ctx,tree,&candidate);err!=nil { return true,err }
+		epochCID:=""
+		if control { epochCID=item.changeId }
+		epoch,err:=o.verifyStructuralEditorEpochAtTreeLocked(ctx,tree,epochCID,
+			DefaultStructuralHistoryLimits(),crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits())
+		if err!=nil { return true,errors.Join(ErrStructuralEditorReplay,err,ctx.Err()) }
+		if !structuralHistorySameSet(candidate.frontier,epoch.prefix.history.Frontier) {
+			return true,ErrStructuralEditorReplay
+		}
+		candidate.epoch=epoch
+		if torahQuoteHasNodes(epoch.nodes) {
+			_,_,candidate.batch,err=torahQuoteVerifiedBatch(ctx,epoch,crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits())
+		} else {
+			_,candidate.batch,err=structuralEditorVerifiedBatch(epoch,crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits())
+		}
+		// The DATA validator reports a rejected initial state as an invalid
+		// checkpoint even when its fixed callback observed cancellation.
+		// Preserve that refusal AND the original context cause; never retry it.
+		if err!=nil { return true,errors.Join(ErrStructuralEditorReplay,err,ctx.Err()) }
+		if err=o.structuralEditorReplayWindowFenceLocked(ctx,tree,&candidate);err!=nil { return true,err }
+		*window=candidate
+	}
+	if err:=o.structuralEditorReplayWindowFenceLocked(ctx,tree,window);err!=nil { return true,err }
+	epoch:=window.epoch
 	var native *StructuralHistoryRecord
 	for i:=range epoch.prefix.history.Records {
 		row:=&epoch.prefix.history.Records[i]
 		if row.Node.ChangeID==item.changeId { native=row;break }
 	}
 	if !structuralEditorReplayItemMatches(item,native) { return true,ErrStructuralEditorReplay }
-	if control && (native.Node.Creator!=epoch.manifest.AccountID || native.Node.Editor!=nil) {
+	if control && (item.changeId!=epoch.epochCID || native.Node.Creator!=epoch.manifest.AccountID || native.Node.Editor!=nil) {
 		return true,ErrStructuralEditorReplay
 	}
 	if group && (native.Node.Editor==nil ||
 		((!quote && native.Node.Editor.DataVersion!=structural.EditorLifecycleDataVersion) ||
-         (quote && native.Node.Editor.DataVersion!=structural.TorahQuoteDataVersion))) {
+		 (quote && native.Node.Editor.DataVersion!=structural.TorahQuoteDataVersion))) {
 		return true,ErrStructuralEditorReplay
 	}
-	var batch crdt.StructuralProjectionBatch
-    if torahQuoteHasNodes(epoch.nodes) {
-        _,_,batch,err=torahQuoteVerifiedBatch(ctx,epoch,crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits())
-    } else { _,batch,err=structuralEditorVerifiedBatch(epoch,crdt.DefaultStructuralSeedLimits(),structural.DefaultLimits()) }
-	if err!=nil { return true,errors.Join(ErrStructuralEditorReplay,err) }
 	// Only these actual native header fields enter the DATA commit. The full
 	// group was decoded/checked by the fixed complete-window fold, not by this
-	// header or by an ordinary per-operation handler.
+	// header or by an ordinary per-operation handler. The original commit owns
+	// copies of IDs and document bytes, leaving this invocation's batch exact.
 	version:=StructuralEditorEpochContract
 	if group { version=structural.EditorLifecycleDataVersion };if quote {version=structural.TorahQuoteDataVersion}
 	dataset:=StructuralEditorEpochDataset
@@ -127,17 +209,12 @@ func (o *Object) replayStructuralEditorLocked(ctx context.Context,tree objecttre
 		AddSeq:item.addSeq,Timestamp:item.timestamp,
 	}
 	position:=o.ctrl.StructuralProjectionPosition()
-	if _,err=o.structuralEditorCommitReplayLocked(ctx,position,change,batch);err!=nil { return true,err }
-	if err=ctx.Err();err!=nil { return true,err }
-	if !o.structuralReplayOwnsTreeLocked(tree) || o.closed || o.deleted ||
-		!structuralHistorySameSet(epoch.prefix.history.Frontier,tree.Heads()) {
-		return true,ErrStructuralEditorReplay
-	}
+	if _,err:=o.structuralEditorCommitReplayLocked(ctx,position,change,window.batch);err!=nil { return true,err }
+	if err:=o.structuralEditorReplayWindowFenceLocked(ctx,tree,window);err!=nil { return true,err }
 	// A permanent delete may make the final view unavailable. Its complete
 	// authenticated tombstone/conflict fold still commits; only a current-view
 	// read refuses that unavailable content. A conflicted group is retained
 	// raw history, never a partial set of ordinary row mutations.
-    if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return true,sourceACLErr}
 	return true,nil
 }
 
