@@ -39,7 +39,8 @@ func (s *Store) observeManagedSourceEditorModeOnce(ctx context.Context, objectID
 	if err != nil {
 		return empty, err
 	}
-	if err = s.CheckManagedSourceIdentity(ctx, identity); err != nil {
+	aclHead, err := s.CheckManagedSourceReaderAtHead(ctx, identity, "")
+	if err != nil {
 		return empty, err
 	}
 	result, err := obj.ObserveManagedSourceEditorMode(ctx)
@@ -50,7 +51,7 @@ func (s *Store) observeManagedSourceEditorModeOnce(ctx context.Context, objectID
 		result.Contract != space.ManagedDocumentEditorModeContract {
 		return empty, managedsource.ErrScope
 	}
-	if err = s.CheckManagedSourceIdentity(ctx, identity); err != nil {
+	if _, err = s.CheckManagedSourceReaderAtHead(ctx, identity, aclHead); err != nil {
 		return empty, err
 	}
 	if err = ctx.Err(); err != nil {

@@ -147,14 +147,22 @@ func (o *objectService) inspectManagedSourceOnce(ctx context.Context, objectID s
 	if err != nil {
 		return space.ManagedSourceResult{}, err
 	}
-	if err = o.parent.store.CheckManagedSourceIdentity(ctx, identity); err != nil {
+	aclHead, err := o.parent.store.CheckManagedSourceReaderAtHead(ctx, identity, "")
+	if err != nil {
 		return space.ManagedSourceResult{}, err
 	}
 	snapshot, err := obj.CaptureManagedSourceForRead(ctx, identity)
 	if err != nil {
 		return space.ManagedSourceResult{}, err
 	}
-	return sourceInspected(snapshot)
+	result, err := sourceInspected(snapshot)
+	if err != nil {
+		return space.ManagedSourceResult{}, err
+	}
+	if _, err = o.parent.store.CheckManagedSourceReaderAtHead(ctx, identity, aclHead); err != nil {
+		return space.ManagedSourceResult{}, err
+	}
+	return result, nil
 }
 
 // existingOnly is genuine read-only operation recovery. It does not reserve,

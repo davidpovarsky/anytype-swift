@@ -51,24 +51,46 @@ func (s *sourceReadSummary) remember(table map[string]string, key, value string,
 	return nil
 }
 
-// CaptureManagedSourceForRead keeps the complete proof path unchanged while it
-// fits. Only its specific capacity error permits a separate streaming identity
-// proof. Unknown, malformed, missing, revoked or conflicting evidence is never
-// reclassified as capacity. The fallback is never an import/operation ACK.
+// CaptureManagedSourceForRead is explicitly for current readers. The original
+// CaptureManagedSource and every importer/journal/adoption/recovery/write path
+// retain their current-writer admission. Only the specific history-capacity
+// error permits the same complete streaming identity proof, never an ACK.
 func (o *Object) CaptureManagedSourceForRead(ctx context.Context, expected managedsource.Identity) (ManagedSourceSnapshot, error) {
-	if o.tree == nil {
+	if o == nil || o.tree == nil {
 		return ManagedSourceSnapshot{}, ErrTreeNotSet
 	}
 	o.tree.Lock()
 	defer o.tree.Unlock()
+	return o.captureManagedSourceForCurrentReaderLocked(ctx, expected, nil)
+}
+
+// This helper owns one initial/final signed ACL-head comparison ACROSS the
+// full-to-stream handoff. It shares the existing parsers, byte/node limits,
+// bootstrap/collision proof and complete per-target asset divergence checks.
+// No current reader role can enter the unchanged source write witness.
+func (o *Object) captureManagedSourceForCurrentReaderLocked(ctx context.Context, expected managedsource.Identity,
+	wanted map[string]bool) (ManagedSourceSnapshot, error) {
+	if ctx == nil || o == nil || o.tree == nil || o.signKey == nil {
+		return ManagedSourceSnapshot{}, managedsource.ErrScope
+	}
 	if err := o.GuardReadyLocked(ctx); err != nil {
 		return ManagedSourceSnapshot{}, err
 	}
-	result, err := o.captureManagedSourceLocked(ctx, expected)
-	if !errors.Is(err, managedsource.ErrHistoryCapacity) {
-		return result, err
+	aclHead, err := o.structuralSourceReaderFenceLocked(ctx, o.tree, "")
+	if err != nil {
+		return ManagedSourceSnapshot{}, err
 	}
-	return o.streamManagedSourceReadLocked(ctx, expected, nil)
+	result, err := o.captureManagedSourceAtTreeForReadLocked(ctx, o.tree, expected)
+	if errors.Is(err, managedsource.ErrHistoryCapacity) {
+		result, err = o.streamManagedSourceCurrentReaderLocked(ctx, expected, wanted)
+	}
+	if err != nil {
+		return ManagedSourceSnapshot{}, err
+	}
+	if _, err = o.structuralSourceReaderFenceLocked(ctx, o.tree, aclHead); err != nil {
+		return ManagedSourceSnapshot{}, err
+	}
+	return result, nil
 }
 
 // sourceReadEntryLocked verifies a single original native storage record and
@@ -218,7 +240,22 @@ func (o *Object) sourceReadPairLocked(ctx context.Context, identity managedsourc
 // signed conflicting source or requested-asset claims must still be rejected.
 func (o *Object) streamManagedSourceReadLocked(ctx context.Context, expected managedsource.Identity,
 	wanted map[string]bool) (ManagedSourceSnapshot, error) {
+	return o.streamManagedSourceForAccessLocked(ctx, expected, wanted, managedSourceCaptureWriter)
+}
+
+// Only genuine source mode, inspection and asset-reader callers select this
+// explicit entry. The old stream entry remains writer-only for all its callers.
+func (o *Object) streamManagedSourceCurrentReaderLocked(ctx context.Context, expected managedsource.Identity,
+	wanted map[string]bool) (ManagedSourceSnapshot, error) {
+	return o.streamManagedSourceForAccessLocked(ctx, expected, wanted, managedSourceCaptureReader)
+}
+
+func (o *Object) streamManagedSourceForAccessLocked(ctx context.Context, expected managedsource.Identity,
+	wanted map[string]bool, access managedSourceCaptureAccess) (ManagedSourceSnapshot, error) {
 	result := ManagedSourceSnapshot{IdentityOnly: true, AssetProofs: map[string]string{}}
+	if ctx == nil || o == nil || o.tree == nil {
+		return result, managedsource.ErrScope
+	}
 	if len(wanted) > space.ManagedAssetMaximumPage {
 		return result, managedsource.ErrInvalid
 	}
@@ -235,7 +272,7 @@ func (o *Object) streamManagedSourceReadLocked(ctx context.Context, expected man
 		o.signKey == nil || identity.Scope.AccountID != o.signKey.GetPublic().Account() {
 		return result, managedsource.ErrScope
 	}
-	if err = commitguard.CheckCurrentWrite(ctx, o.tree, o.signKey.GetPublic()); err != nil {
+	if err = access.check(ctx, o.tree, o.signKey.GetPublic()); err != nil {
 		return result, err
 	}
 	acl := o.tree.AclList()
@@ -243,9 +280,13 @@ func (o *Object) streamManagedSourceReadLocked(ctx context.Context, expected man
 		return result, managedsource.ErrCorrupt
 	}
 	acl.RLock()
-	if acl.Head() == nil {
+	if acl.Head() == nil || acl.AclState() == nil {
 		acl.RUnlock()
 		return result, managedsource.ErrCorrupt
+	}
+	if !access.permits(acl.AclState().Permissions(o.signKey.GetPublic())) {
+		acl.RUnlock()
+		return result, list.ErrInsufficientPermissions
 	}
 	aclHead := acl.Head().Id
 	acl.RUnlock()
@@ -394,7 +435,7 @@ func (o *Object) streamManagedSourceReadLocked(ctx context.Context, expected man
 	if err = ctx.Err(); err != nil {
 		return result, err
 	}
-	if acl.Head() == nil || !acl.AclState().Permissions(o.signKey.GetPublic()).CanWrite() {
+	if acl.Head() == nil || acl.AclState() == nil || !access.permits(acl.AclState().Permissions(o.signKey.GetPublic())) {
 		return result, managedsource.ErrScope
 	}
 	if acl.Head().Id != aclHead {

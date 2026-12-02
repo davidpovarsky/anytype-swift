@@ -37,7 +37,7 @@ func (o *Object) ObserveManagedSourceEditorMode(ctx context.Context) (space.Mana
 	// historical ACL, completed original source bootstrap, control linkage,
 	// EOF/count/frontier and final current account/ACL. No blanket overflow or
 	// corrupt-data catch is permitted here.
-	snapshot, err := o.streamManagedSourceReadLocked(ctx, identity, nil)
+	snapshot, err := o.streamManagedSourceCurrentReaderLocked(ctx, identity, nil)
 	if err != nil {
 		return empty, err
 	}

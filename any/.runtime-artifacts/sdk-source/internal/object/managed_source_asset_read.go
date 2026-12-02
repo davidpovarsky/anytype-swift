@@ -2,7 +2,6 @@ package object
 
 import (
 	"context"
-	"errors"
 
 	"github.com/anyproto/any-store/v2/query"
 	"github.com/anyproto/any-sync-sdk/internal/commitguard"
@@ -18,10 +17,7 @@ func (o *Object) managedSourceAssetReadProofsLocked(ctx context.Context, wanted 
 	if err != nil {
 		return nil, err
 	}
-	snapshot, err := o.captureManagedSourceLocked(ctx, identity)
-	if errors.Is(err, managedsource.ErrHistoryCapacity) {
-		snapshot, err = o.streamManagedSourceReadLocked(ctx, identity, wanted)
-	}
+	snapshot, err := o.captureManagedSourceForCurrentReaderLocked(ctx, identity, wanted)
 	if err != nil {
 		return nil, err
 	}
@@ -32,6 +28,10 @@ func (o *Object) managedSourceAssetReadProofsLocked(ctx context.Context, wanted 
 }
 
 func (o *Object) readManagedSourceAssetLocked(ctx context.Context, id string) (space.ManagedAssetReference, []byte, error) {
+	aclHead, err := o.structuralSourceReaderFenceLocked(ctx, o.tree, "")
+	if err != nil {
+		return space.ManagedAssetReference{}, nil, err
+	}
 	row, err := o.ctrl.Lookup(ctx, commitguard.ManagedAssetDataset, id)
 	if err != nil {
 		return space.ManagedAssetReference{}, nil, err
@@ -48,11 +48,21 @@ func (o *Object) readManagedSourceAssetLocked(ctx context.Context, id string) (s
 	}
 	record, err := parseManagedAsset(row.GetStringBytes(managedAssetField), row.Get(managedAssetContentField),
 		id, o.spaceId, o.tree.Id(), "", true)
-	return record.Ref, record.Data, err
+	if err != nil {
+		return space.ManagedAssetReference{}, nil, err
+	}
+	if _, err = o.structuralSourceReaderFenceLocked(ctx, o.tree, aclHead); err != nil {
+		return space.ManagedAssetReference{}, nil, err
+	}
+	return record.Ref, record.Data, nil
 }
 
 func (o *Object) listManagedSourceAssetsLocked(ctx context.Context, after string, limit int) (space.ManagedAssetPage, error) {
 	page := space.ManagedAssetPage{Assets: []space.ManagedAssetReference{}}
+	aclHead, err := o.structuralSourceReaderFenceLocked(ctx, o.tree, "")
+	if err != nil {
+		return page, err
+	}
 	identity, err := managedsource.VerifyRoot(o.tree.Header())
 	if err != nil {
 		return page, err
@@ -111,6 +121,9 @@ func (o *Object) listManagedSourceAssetsLocked(ctx context.Context, after string
 		if proofs[id] == "" || proofs[id] != fingerprint {
 			return space.ManagedAssetPage{}, managedsource.ErrUnknown
 		}
+	}
+	if _, err = o.structuralSourceReaderFenceLocked(ctx, o.tree, aclHead); err != nil {
+		return space.ManagedAssetPage{}, err
 	}
 	return page, nil
 }

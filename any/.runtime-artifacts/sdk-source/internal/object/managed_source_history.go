@@ -80,8 +80,8 @@ func (o *Object) captureManagedSourceAtTreeLocked(ctx context.Context,tree objec
     return o.captureManagedSourceAtTreeForAccessLocked(ctx,tree,expected,managedSourceCaptureWriter)
 }
 
-// Only structural historical/current readers use this explicit full proof.
-// Existing source importer, adoption, recovery and append routes remain writer.
+// Structural readers, source inspection/mode and immutable asset readers use
+// this explicit full proof. Importer, adoption, recovery and append stay writer.
 func (o *Object) captureManagedSourceAtTreeForReadLocked(ctx context.Context,tree objecttree.ObjectTree,
     expected managedsource.Identity) (ManagedSourceSnapshot,error) {
     return o.captureManagedSourceAtTreeForAccessLocked(ctx,tree,expected,managedSourceCaptureReader)
