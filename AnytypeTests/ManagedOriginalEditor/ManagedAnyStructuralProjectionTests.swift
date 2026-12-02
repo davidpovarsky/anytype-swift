@@ -120,8 +120,16 @@ final class ManagedAnyStructuralProjectionTests: XCTestCase {
                 XCTAssertEqual($0 as? ManagedAnyEditorError, .invalidHierarchy)
             }
         }
-        let tooDeep = (0...256).map { index in
-            f.block("p" + String(index), parent: index == 0 ? "" : "p" + String(index - 1), position: "a")
+        var tooDeep: [AnyJSON] = []
+        for index in 0...256 {
+            let blockID: String = "p" + String(index)
+            let parentID: String
+            if index == 0 {
+                parentID = ""
+            } else {
+                parentID = "p" + String(index - 1)
+            }
+            tooDeep.append(f.block(blockID, parent: parentID, position: "a"))
         }
         XCTAssertThrowsError(try f.project(f.read(tooDeep))) {
             XCTAssertEqual($0 as? ManagedAnyEditorError, .invalidHierarchy)
