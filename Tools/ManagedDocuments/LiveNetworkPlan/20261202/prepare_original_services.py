@@ -167,8 +167,10 @@ def acquire(role, url, size, expected, binary):
         names = set()
         for m in members:
             rel = pathlib.PurePosixPath(m.name)
+            if not rel.parts and m.isdir() and m.name in {".", "./"}:
+                continue  # Explicit harmless root-directory entry in the verified original anyconf archive.
             if rel.is_absolute() or ".." in rel.parts or not rel.parts:
-                raise RuntimeError("Unsafe archive member")
+                raise RuntimeError("Unsafe archive member: " + m.name)
             path = extract.joinpath(*rel.parts)
             if not (m.isdir() or m.isfile()):
                 raise RuntimeError("Archive has a link/device requiring exact review: " + m.name)
