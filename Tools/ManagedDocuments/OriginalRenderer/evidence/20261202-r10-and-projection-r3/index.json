@@ -1,0 +1,1311 @@
+{
+  "schema": "pro02-original-renderer-compile-and-partial-runtime/1",
+  "createdUTC": "2026-12-02T01:25:34.388097+00:00",
+  "sourceCommit": "3e9e19f7e717b92795d150544c2a85dde596edfe",
+  "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeLibrarySHA256": "e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756",
+  "status": "COMPILE_PASS_RUNTIME_PARTIAL_10_PASS_2_FAIL",
+  "r9Compile": {
+    "source": "ed2d2955ce3d0eab85ab6eaf37446664558ab4d9",
+    "exit": 0,
+    "seconds": 505.149014833034
+  },
+  "r10Compile": {
+    "source": "3e9e19f7e717b92795d150544c2a85dde596edfe",
+    "exit": 0,
+    "seconds": 83.80397520808037,
+    "compiledSceneManifest": true
+  },
+  "r2": {
+    "exit": 65,
+    "executedMethods": 0,
+    "observedFailure": "Probe app missing required UIScene lifecycle; later diagnostic collection timeout"
+  },
+  "r3": {
+    "exit": 65,
+    "seconds": 92.16206262505148,
+    "executedMethods": 12,
+    "passed": [
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testCapturedNoOpClearsOnlyProvenMatchingDraftAndPreservesPendingIntent]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testExactSourceNoOpPreservesOriginalDelimitersUnicodeAndScopedAnchor]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testForcedWritingDirectionStaysOpaqueWithoutCaptureOrSave]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testMissingHistoricalProofDoesNotRetryOrClearPendingFromMatchingText]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testOptimisticEventsNeverRefreshAndEarlyDraftSurvivesPredecessorACK]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testProjectionRetainsNativeIdentityOpaqueFieldsAndUnknownAncestor]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testRetirementStopsNewAdmissionsAndDrainKeepsAdmittedWrite]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testUncertainWriteRetainsExactIntentAndOnlyExplicitHistoricalReconciliationClearsIt]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testUnqualifiedIntrinsicFontBlocksStayOpaqueWithoutTextMutation]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testWrongOwnerSnapshotCannotOpenAndDoesNotDispatch]"
+    ],
+    "failed": [
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyOriginalNativeEditorTests testOriginalUIKitParagraphUsesOneNativeOwnerAndReopensAfterSave]",
+      "-[PinkhaAnyOriginalEditorTests.ManagedAnyProjectionTests testSupportedMarkUsesWholeUTF16ScalarAndUnknownMarksFailClosed]"
+    ],
+    "errors": [
+      "Native journey: secureStorageUnavailable at native-account-space before account/Space/ACK",
+      "UTF16 mark test: unsupportedFormattingChange at ManagedAnyInlineCodec.swift:210"
+    ]
+  },
+  "products": [
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/Info.plist",
+      "bytes": 1198,
+      "sha256": "861d0c5ee69b046ba617648612dfe6ca5d0474899f64497a3367f54417bf89d1"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/PinkhaAnyOriginalEditorProbe.debug.dylib",
+      "bytes": 99080,
+      "sha256": "f8fcf668ad3bd59e58e383a48379014f38b7d437512739335f365155b69e60d6"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/__preview.dylib",
+      "bytes": 16776,
+      "sha256": "0ea857f84a0eb84896b4082accce02f148918f872f30b7f2b01a8d0a24c4f981"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/PinkhaAnyOriginalEditor_iphonesimulator27.0-arm64.xctestrun",
+      "bytes": 4486,
+      "sha256": "21bf179e8c246ae5e495ef197617f20ab27c101ddc0ba00f9270d169f4354776"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditor.framework/PinkhaAnyOriginalEditor",
+      "bytes": 108207848,
+      "sha256": "1969a0be51cd916c68c1a4c88879d47c1cac95c72caf35ed86fcb5136416736e"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/PinkhaAnyOriginalEditorProbe",
+      "bytes": 40240,
+      "sha256": "38034114347d94a822424fbe61728f4a245d77ecf1f0c3e2e3bb6dc17e51a790"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/PlugIns/PinkhaAnyOriginalEditorTests.xctest/PinkhaAnyOriginalEditorTests",
+      "bytes": 890784,
+      "sha256": "bdd42586eb8049f61c47c6fa3ac19030f28fa491732a743a49d7625b0752039b"
+    }
+  ],
+  "originalPackageResources": [
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/Assets_Assets.bundle",
+      "fileCount": 2,
+      "inventorySHA256": "c83717f4daab9b88408eb5b9240b78b1953bb9f353a826a73b680b298faee650",
+      "files": [
+        {
+          "path": "Assets.car",
+          "bytes": 74471016,
+          "sha256": "2c3f002151d4874e4bb649d5cecfe63479fe065c38e004227dfebcf004ba624e"
+        },
+        {
+          "path": "Info.plist",
+          "bytes": 644,
+          "sha256": "2e508c634bd88cb57c868905c8c7a5dbbd3886de0f0394a66cb14eeff6703aa1"
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/Loc_Loc.bundle",
+      "fileCount": 131,
+      "inventorySHA256": "0ac1789b5abd31d8c0aac3ccdcc18f58f8eff2130c260c2c49da8f84e469b20e",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 632,
+          "sha256": "0b79c9b85fcc585bc1846212cebc1731f15845c33e274f2e6d28644253235836"
+        },
+        {
+          "path": "ar.lproj/Auth.strings",
+          "bytes": 9104,
+          "sha256": "1844ea5ce9b440e74de72c59436216421bb73bea48f6d01fc6d5f0bb1ba97a6e"
+        },
+        {
+          "path": "ar.lproj/UI.strings",
+          "bytes": 41293,
+          "sha256": "d61b0200d74dbbee888856c2fdbf8552f39b5e35e8b1aa9a7770eeb708ed5997"
+        },
+        {
+          "path": "ar.lproj/UI.stringsdict",
+          "bytes": 3855,
+          "sha256": "5769ba372dafb6b8d0688693df8a07d44cb4b0bdb3ea40a5cc2b4508af80f364"
+        },
+        {
+          "path": "ar.lproj/Workspace.strings",
+          "bytes": 42289,
+          "sha256": "42fe2fc6ab7f971b210477ae2a06e1f5084082efe38fb0033b23bb72ee40f6da"
+        },
+        {
+          "path": "ar.lproj/Workspace.stringsdict",
+          "bytes": 3012,
+          "sha256": "f75a8a9ee4a50386cafba81c5bb4261b348c87eeb41dddbe7b9384d135259143"
+        },
+        {
+          "path": "be.lproj/Auth.strings",
+          "bytes": 8846,
+          "sha256": "32ff829e3528577937a8ee22a38ede45cb6b84a6e614f71beb2bc98950fbfaa5"
+        },
+        {
+          "path": "be.lproj/UI.strings",
+          "bytes": 39856,
+          "sha256": "2e5b35d5fdf3aa81b792b6f13fc2814314935dd32a3993ea97765ae4c5e866fb"
+        },
+        {
+          "path": "be.lproj/UI.stringsdict",
+          "bytes": 2659,
+          "sha256": "9d685d79041b9151d8c99b330ea698fdcebe036b6b994c95067997054c62915a"
+        },
+        {
+          "path": "be.lproj/Workspace.strings",
+          "bytes": 41103,
+          "sha256": "45d40edf76c6f7112ef6fc75cc6fbe98493c26c288722561c7c185d86dcc36be"
+        },
+        {
+          "path": "be.lproj/Workspace.stringsdict",
+          "bytes": 1791,
+          "sha256": "a95cf3cbb4d2de6890f70693e724529ebec0806c3a57a4ad5e0c505097ae6d8c"
+        },
+        {
+          "path": "cs.lproj/Auth.strings",
+          "bytes": 7796,
+          "sha256": "9f5d15614011d740cdb1c96e1cb9535452963944f63161a07e9f8cb7e604ac4b"
+        },
+        {
+          "path": "cs.lproj/UI.strings",
+          "bytes": 27718,
+          "sha256": "ae9b3757d64958ba11c330ee07e20d4fb2a910f72cb65bb0ea3cc313495a54be"
+        },
+        {
+          "path": "cs.lproj/UI.stringsdict",
+          "bytes": 2334,
+          "sha256": "fef60a1d47e1d9f07d47e5e2dfae5baee7348f313c589b7dc1d4c003b9cb85c8"
+        },
+        {
+          "path": "cs.lproj/Workspace.strings",
+          "bytes": 34341,
+          "sha256": "12dd3bd593d0aba228203e7f06379bb33d560574c78116f37d99e17915f984c4"
+        },
+        {
+          "path": "cs.lproj/Workspace.stringsdict",
+          "bytes": 1791,
+          "sha256": "a95cf3cbb4d2de6890f70693e724529ebec0806c3a57a4ad5e0c505097ae6d8c"
+        },
+        {
+          "path": "de.lproj/Auth.strings",
+          "bytes": 9659,
+          "sha256": "24c8987975c959f462d80058feea84411081e815d579e7cb64b08f2cd0442ba2"
+        },
+        {
+          "path": "de.lproj/UI.strings",
+          "bytes": 40315,
+          "sha256": "ef7177915feeb5a084401477c634ae871730a9e90023ca892569832808a559fe"
+        },
+        {
+          "path": "de.lproj/UI.stringsdict",
+          "bytes": 2444,
+          "sha256": "9440687bec51ff44772f7384ab625850d6e8b4e7c56d6bedce0fa2d3a335f438"
+        },
+        {
+          "path": "de.lproj/Workspace.strings",
+          "bytes": 41192,
+          "sha256": "0cb5179f8ce214eca54d1fb6f5536877e3f088af071ad5ac245f4def3b8b65b0"
+        },
+        {
+          "path": "de.lproj/Workspace.stringsdict",
+          "bytes": 1725,
+          "sha256": "fab028d950f03d621542c49ab3283d1239c3a5f803dab3ba461982c7a2675f25"
+        },
+        {
+          "path": "en.lproj/Auth.strings",
+          "bytes": 7765,
+          "sha256": "4f7599e0dc37696b9be83527abe161b8cd2397d4b774aeedc71e0a74264d17de"
+        },
+        {
+          "path": "en.lproj/UI.strings",
+          "bytes": 29154,
+          "sha256": "9ac7ce3639d4f3a28de1cb7a8db06ad30e15ce32cb176b8d4d0e1d88fe611b28"
+        },
+        {
+          "path": "en.lproj/UI.stringsdict",
+          "bytes": 2055,
+          "sha256": "497acea912cae249e27f4b06a8bd3dfa1d1bfa58630884c81f8b218e256fff9e"
+        },
+        {
+          "path": "en.lproj/Workspace.strings",
+          "bytes": 40342,
+          "sha256": "df2d0aecc201de24880cac8a17f997ffe9a29ef038cb17bb29e9602d6305aa2f"
+        },
+        {
+          "path": "en.lproj/Workspace.stringsdict",
+          "bytes": 2079,
+          "sha256": "fc390977c29ad9c881db944412a0010a284ea6406db42ba5fc33046d86ad9bec"
+        },
+        {
+          "path": "es.lproj/Auth.strings",
+          "bytes": 9924,
+          "sha256": "28c63ea8399ed2764ec348dadad3131752d89ebc1b71166b21a993cccc0bd0ab"
+        },
+        {
+          "path": "es.lproj/UI.strings",
+          "bytes": 40929,
+          "sha256": "3d5a9183171ccb47361d999db620c05081adbd7c011d2e103202a4ab06f5b9fb"
+        },
+        {
+          "path": "es.lproj/UI.stringsdict",
+          "bytes": 2500,
+          "sha256": "46fcbe53d28f262818bdf17e7f77d40de97a3047ef55f447d371e877eb24302e"
+        },
+        {
+          "path": "es.lproj/Workspace.strings",
+          "bytes": 44582,
+          "sha256": "b1cab0d472b6c3ac101fff037ff8e47eb4f2b79a353cb1a83e38653789635f11"
+        },
+        {
+          "path": "es.lproj/Workspace.stringsdict",
+          "bytes": 2015,
+          "sha256": "88a6b25af150c0add139916786a966d3b67ae359957675e5c8e367418d173f12"
+        },
+        {
+          "path": "fa.lproj/Auth.strings",
+          "bytes": 7540,
+          "sha256": "292a02809d97cb9053b6037f7d1f3a898d45f403e34ff56e17438662a64ceb5d"
+        },
+        {
+          "path": "fa.lproj/UI.strings",
+          "bytes": 27280,
+          "sha256": "f214c4aaf5a053b8d9bf2d60113ec8487a4098e0aed3259fcff11557e0bc9ed9"
+        },
+        {
+          "path": "fa.lproj/UI.stringsdict",
+          "bytes": 2055,
+          "sha256": "497acea912cae249e27f4b06a8bd3dfa1d1bfa58630884c81f8b218e256fff9e"
+        },
+        {
+          "path": "fa.lproj/Workspace.strings",
+          "bytes": 34355,
+          "sha256": "52378256fc42520446fdd54d1db6efb12c012fad77e0d9d1e75ffbc9e11f43d3"
+        },
+        {
+          "path": "fa.lproj/Workspace.stringsdict",
+          "bytes": 1730,
+          "sha256": "4e3e0f3868e82376596d57604a5a92ecbfb696fa5c1fd696a7b05b32f834df85"
+        },
+        {
+          "path": "fi.lproj/Auth.strings",
+          "bytes": 7844,
+          "sha256": "ba547f1870515f5a72be2e7e8854face4b994f37aa5707b9dc7549b7776c58e7"
+        },
+        {
+          "path": "fi.lproj/UI.strings",
+          "bytes": 29693,
+          "sha256": "a078ef40f77812cde8e4d05c1990343d2bcd4517191aae86309664e1ad9be5db"
+        },
+        {
+          "path": "fi.lproj/UI.stringsdict",
+          "bytes": 2055,
+          "sha256": "497acea912cae249e27f4b06a8bd3dfa1d1bfa58630884c81f8b218e256fff9e"
+        },
+        {
+          "path": "fi.lproj/Workspace.strings",
+          "bytes": 34885,
+          "sha256": "86da1d62d7c9873409a39da7a2791949d2814e5203e8df898acedc86a9a8b625"
+        },
+        {
+          "path": "fi.lproj/Workspace.stringsdict",
+          "bytes": 1730,
+          "sha256": "4e3e0f3868e82376596d57604a5a92ecbfb696fa5c1fd696a7b05b32f834df85"
+        },
+        {
+          "path": "fr.lproj/Auth.strings",
+          "bytes": 10087,
+          "sha256": "ca81d73016a3b9d627a87a6774679220fddbea18f1e6a5c42600da2871db9b32"
+        },
+        {
+          "path": "fr.lproj/UI.strings",
+          "bytes": 39910,
+          "sha256": "971c7b61ec01bb3e1be8d150ce01b81fffd0d912171fffec732cea64fa75dfbf"
+        },
+        {
+          "path": "fr.lproj/UI.stringsdict",
+          "bytes": 2321,
+          "sha256": "2befd4f547ee0c8ad9752cf1ff4c9cded50d1010b6c4f8852ec513d72a13a0d2"
+        },
+        {
+          "path": "fr.lproj/Workspace.strings",
+          "bytes": 41358,
+          "sha256": "28c96e6d7428375d295fc8ddfd0a14d09c791e2ee58b562f2339b7835aed2bc6"
+        },
+        {
+          "path": "fr.lproj/Workspace.stringsdict",
+          "bytes": 1730,
+          "sha256": "4e3e0f3868e82376596d57604a5a92ecbfb696fa5c1fd696a7b05b32f834df85"
+        },
+        {
+          "path": "he.lproj/Auth.strings",
+          "bytes": 8642,
+          "sha256": "af55e8044bebbe0198b1c2d925ae0c9083918750299240b47e3f148ab6cf24e3"
+        },
+        {
+          "path": "he.lproj/UI.strings",
+          "bytes": 39902,
+          "sha256": "2d9b16558bb88ffd48ac6c911ca0b51c84f7164dd73f82775ad86aff9e3384d2"
+        },
+        {
+          "path": "he.lproj/UI.stringsdict",
+          "bytes": 2875,
+          "sha256": "738a50ed2aef5385b1cc2630c688573254f17d745ca051a325e1173a7a78c8a3"
+        },
+        {
+          "path": "he.lproj/Workspace.strings",
+          "bytes": 47127,
+          "sha256": "7b220eb532d8f4f6159c862f017b134aa9306ea30e41dd158b8e5c7963bd1dea"
+        },
+        {
+          "path": "he.lproj/Workspace.stringsdict",
+          "bytes": 1953,
+          "sha256": "e71cc7190d73e57e6745c3a430a7112f28a086be37704678879af3b213372d8f"
+        },
+        {
+          "path": "id.lproj/Auth.strings",
+          "bytes": 7295,
+          "sha256": "b04a796988708bb502386ea1555187a53ec64a127acef7c10788a5c195d80364"
+        },
+        {
+          "path": "id.lproj/UI.strings",
+          "bytes": 32888,
+          "sha256": "eb04a28da5d3217b39d1ba6d35d934ee56206a9052d25a35550b15de97fd0b4f"
+        },
+        {
+          "path": "id.lproj/UI.stringsdict",
+          "bytes": 1812,
+          "sha256": "5a8fb0b638d2f62b03a38b44a0f847a589b8b2f97be1900c395e3a73866a1d9d"
+        },
+        {
+          "path": "id.lproj/Workspace.strings",
+          "bytes": 35017,
+          "sha256": "98eed500391be80f123445d6cbec17c20d4ea10b097e74b64b0513b30abda2c6"
+        },
+        {
+          "path": "id.lproj/Workspace.stringsdict",
+          "bytes": 1320,
+          "sha256": "8d3941eebb21d7e15adbed822596d5088113bbadc3793bfac0a693a512ed294d"
+        },
+        {
+          "path": "it.lproj/Auth.strings",
+          "bytes": 9312,
+          "sha256": "364d4924e84e5121cda264239ec90b5a96c66db062c7fb8f8ad611616b4ebce0"
+        },
+        {
+          "path": "it.lproj/UI.strings",
+          "bytes": 35417,
+          "sha256": "e046a0ca18267cf3a88b0d8b55521f22bad2c4ace86684c6040da98fc4f4e806"
+        },
+        {
+          "path": "it.lproj/UI.stringsdict",
+          "bytes": 2181,
+          "sha256": "c5397c27f5905959ab934b040cefdf1177f0c7660a52ba158ba79da5b3f1e55f"
+        },
+        {
+          "path": "it.lproj/Workspace.strings",
+          "bytes": 39192,
+          "sha256": "d5eeceeed48d98b6c1066a042a991f7b699919f10652f41ea09ac7a5609990b2"
+        },
+        {
+          "path": "it.lproj/Workspace.stringsdict",
+          "bytes": 1730,
+          "sha256": "4e3e0f3868e82376596d57604a5a92ecbfb696fa5c1fd696a7b05b32f834df85"
+        },
+        {
+          "path": "ja.lproj/Auth.strings",
+          "bytes": 6845,
+          "sha256": "a1663efccb2a87811c1f5dbd7252bbb03250855cb6e4be556d0dd41d0c4deb79"
+        },
+        {
+          "path": "ja.lproj/UI.strings",
+          "bytes": 30983,
+          "sha256": "5b07fed1b17f14dae2fda071dfd978c3738ce8d380cd103959af59f2e1126866"
+        },
+        {
+          "path": "ja.lproj/UI.stringsdict",
+          "bytes": 1976,
+          "sha256": "244c9f659f3ceb6de738ce7aba2541b9562726154e8e9ea655f14be0ee4acaf4"
+        },
+        {
+          "path": "ja.lproj/Workspace.strings",
+          "bytes": 34091,
+          "sha256": "a6dbc22a13b90756a2aa8b40591cf1aa054c5304aadc81fd1e29d023334c03dd"
+        },
+        {
+          "path": "ja.lproj/Workspace.stringsdict",
+          "bytes": 1345,
+          "sha256": "936046447e9abfb941ad3b8466478facf1e01ef8c5bdb4106cf2c55d504ca9a2"
+        },
+        {
+          "path": "ko.lproj/Auth.strings",
+          "bytes": 6850,
+          "sha256": "602e323dd10629f7895f29204645fdc17c581a9c675e15879c4380c5d951f590"
+        },
+        {
+          "path": "ko.lproj/UI.strings",
+          "bytes": 30993,
+          "sha256": "3a958f72d5c24dc487fabf06f113733c0c3594d440f9aff504d37964e2f0b403"
+        },
+        {
+          "path": "ko.lproj/UI.stringsdict",
+          "bytes": 2022,
+          "sha256": "b90e910017f35da1f3776fa63715fb3a781f70f12248306fecec25a342b5faae"
+        },
+        {
+          "path": "ko.lproj/Workspace.strings",
+          "bytes": 33475,
+          "sha256": "e7e439c7271217d37ab812118b1f433509bb1ffcd0fc2db12b30c438ac6b322b"
+        },
+        {
+          "path": "ko.lproj/Workspace.stringsdict",
+          "bytes": 1345,
+          "sha256": "936046447e9abfb941ad3b8466478facf1e01ef8c5bdb4106cf2c55d504ca9a2"
+        },
+        {
+          "path": "nb.lproj/Auth.strings",
+          "bytes": 8091,
+          "sha256": "8bd99a2d5b1097aca606249e5b1ca5666cf57d26c020b5fde7bb4f578dad2503"
+        },
+        {
+          "path": "nb.lproj/UI.strings",
+          "bytes": 32650,
+          "sha256": "23e8a5ea6b31f0ec26ab2195e020d74a6a8907a048a34f36e70f32f33de7fd26"
+        },
+        {
+          "path": "nb.lproj/UI.stringsdict",
+          "bytes": 2055,
+          "sha256": "497acea912cae249e27f4b06a8bd3dfa1d1bfa58630884c81f8b218e256fff9e"
+        },
+        {
+          "path": "nb.lproj/Workspace.strings",
+          "bytes": 35942,
+          "sha256": "ad7e282798398aaba8893600c2205f3c95040b0c1a9f27e515bafecf44768635"
+        },
+        {
+          "path": "nb.lproj/Workspace.stringsdict",
+          "bytes": 1730,
+          "sha256": "4e3e0f3868e82376596d57604a5a92ecbfb696fa5c1fd696a7b05b32f834df85"
+        },
+        {
+          "path": "nl.lproj/Auth.strings",
+          "bytes": 7656,
+          "sha256": "d51f5c2d71953a039c2fbadb0164e845cb6827f0122f26b513b0d3fff88ca3b4"
+        },
+        {
+          "path": "nl.lproj/UI.strings",
+          "bytes": 33329,
+          "sha256": "bdf003a2f6c2238c111b3e1a15e8ec67810bd319e03bcd3d2e242414ce1c139a"
+        },
+        {
+          "path": "nl.lproj/UI.stringsdict",
+          "bytes": 2214,
+          "sha256": "6e0ff077d8d6788471c3da307d5bbc5f0c92ba70c45f25d4bc5879f26b84812e"
+        },
+        {
+          "path": "nl.lproj/Workspace.strings",
+          "bytes": 35699,
+          "sha256": "2ffe92a67a5ed63c6a46efd68ba28be2c856515553260d58e1c5116178ceee8b"
+        },
+        {
+          "path": "nl.lproj/Workspace.stringsdict",
+          "bytes": 1730,
+          "sha256": "4e3e0f3868e82376596d57604a5a92ecbfb696fa5c1fd696a7b05b32f834df85"
+        },
+        {
+          "path": "or.lproj/Auth.strings",
+          "bytes": 8485,
+          "sha256": "9b2e4ff2ee3ab3c19f26be5264226b4096bd522924ec9528099a9cd8c0bfb88e"
+        },
+        {
+          "path": "or.lproj/UI.strings",
+          "bytes": 33874,
+          "sha256": "ddd79bcd4677c2781f8420f288bb93800fa8ed9ba935c3bacb9f7682a36e5a40"
+        },
+        {
+          "path": "or.lproj/UI.stringsdict",
+          "bytes": 2055,
+          "sha256": "497acea912cae249e27f4b06a8bd3dfa1d1bfa58630884c81f8b218e256fff9e"
+        },
+        {
+          "path": "or.lproj/Workspace.strings",
+          "bytes": 36111,
+          "sha256": "2e3f214e705a11329097d43643cc0a893751d663d569a43fdd1a8fac1d1876e1"
+        },
+        {
+          "path": "or.lproj/Workspace.stringsdict",
+          "bytes": 1730,
+          "sha256": "4e3e0f3868e82376596d57604a5a92ecbfb696fa5c1fd696a7b05b32f834df85"
+        },
+        {
+          "path": "pl.lproj/Auth.strings",
+          "bytes": 8995,
+          "sha256": "a6835100573b527aafb5fa30628f4478c8f2398486b2d8f8d272fe64db196957"
+        },
+        {
+          "path": "pl.lproj/UI.strings",
+          "bytes": 37298,
+          "sha256": "94332ee5b043a919401521806af4ae70d05dc590f8b3d923cf44df243a25b2c1"
+        },
+        {
+          "path": "pl.lproj/UI.stringsdict",
+          "bytes": 2606,
+          "sha256": "3f0eb100a93aa6e225ae3dbe243cbc931ea137b9c171b533b09765a3942710b0"
+        },
+        {
+          "path": "pl.lproj/Workspace.strings",
+          "bytes": 41026,
+          "sha256": "03f722757675c882d5bb4cfb93c73814f5f72462cf01685999af694fe7f3a682"
+        },
+        {
+          "path": "pl.lproj/Workspace.stringsdict",
+          "bytes": 1791,
+          "sha256": "a95cf3cbb4d2de6890f70693e724529ebec0806c3a57a4ad5e0c505097ae6d8c"
+        },
+        {
+          "path": "pt-BR.lproj/Auth.strings",
+          "bytes": 9192,
+          "sha256": "d7beb270d3bd217e6efb5327448df782634c8edcb3c6db0b9abe57ee6ea4bdfd"
+        },
+        {
+          "path": "pt-BR.lproj/UI.strings",
+          "bytes": 37914,
+          "sha256": "997caeb5816af083868edf449c2fb3f5699d94fca2b5d34f6bcc3b5f08db7900"
+        },
+        {
+          "path": "pt-BR.lproj/UI.stringsdict",
+          "bytes": 2096,
+          "sha256": "87dc6313a7e4ce74b84a2869ebfa2be0f8493298773c875b17b3f9066bbf0511"
+        },
+        {
+          "path": "pt-BR.lproj/Workspace.strings",
+          "bytes": 40328,
+          "sha256": "9e046bf054027e44761ec9660ff1407254d849674d5c9c3e3f1d137a7df61308"
+        },
+        {
+          "path": "pt-BR.lproj/Workspace.stringsdict",
+          "bytes": 1805,
+          "sha256": "fa695f34ff559e4ed2618b2cb1910f27bba53681103865b900a623f8eec885cb"
+        },
+        {
+          "path": "pt-PT.lproj/Auth.strings",
+          "bytes": 8900,
+          "sha256": "1bb72eef34fbc31b6b2999746c35ea6b38549e71937cf64634ae42e65280b880"
+        },
+        {
+          "path": "pt-PT.lproj/UI.strings",
+          "bytes": 30538,
+          "sha256": "98545ec15f929f39694bbd06eb85715b97f4292efde096f28502a663f83369fb"
+        },
+        {
+          "path": "pt-PT.lproj/UI.stringsdict",
+          "bytes": 2059,
+          "sha256": "2318d495f32a2298f6153a044841981fcb77d291c3128c079e0cb18375471e59"
+        },
+        {
+          "path": "pt-PT.lproj/Workspace.strings",
+          "bytes": 35253,
+          "sha256": "237ccbe3afda2264d3868a6bf87e20bbb3d05d6f6b4ac4909e3b66636ba310d7"
+        },
+        {
+          "path": "pt-PT.lproj/Workspace.stringsdict",
+          "bytes": 1730,
+          "sha256": "4e3e0f3868e82376596d57604a5a92ecbfb696fa5c1fd696a7b05b32f834df85"
+        },
+        {
+          "path": "ru.lproj/Auth.strings",
+          "bytes": 10780,
+          "sha256": "64c2b929a18f01f9eb751882ade3beaeb97e16b665bd4d3963d12fa8e4f46ad7"
+        },
+        {
+          "path": "ru.lproj/UI.strings",
+          "bytes": 45556,
+          "sha256": "dd9f6246bb2a9ce15f4370e765c52aae22019ff6027702eac4f6fc5f903cfc12"
+        },
+        {
+          "path": "ru.lproj/UI.stringsdict",
+          "bytes": 3852,
+          "sha256": "fcddc0a4318eb909aef9da59b32cef8a08fcc1b0eca2199a9ae9c0cb74763c21"
+        },
+        {
+          "path": "ru.lproj/Workspace.strings",
+          "bytes": 48315,
+          "sha256": "ffde563ce69929fd170fed5e53791d8546f26e44da2a5a6f6e66d02bfa8d47e8"
+        },
+        {
+          "path": "ru.lproj/Workspace.stringsdict",
+          "bytes": 2376,
+          "sha256": "b9d2a224196fd3514add97582d8e3142bdf1036265f4f4c21da39904636d65fd"
+        },
+        {
+          "path": "tr.lproj/Auth.strings",
+          "bytes": 9896,
+          "sha256": "9a46b6dc87cbf7aca29e503c6cb816e32cac340d00e5b949d82473b5f53eea0c"
+        },
+        {
+          "path": "tr.lproj/UI.strings",
+          "bytes": 43611,
+          "sha256": "1d5dc766c9c16474b62d5267a85025d8eb180db93e3784ccc1af026eea220aed"
+        },
+        {
+          "path": "tr.lproj/UI.stringsdict",
+          "bytes": 2524,
+          "sha256": "356aa99cad9dd038de7a6439915f38c27135bfcbedb47b42e241c52babce6990"
+        },
+        {
+          "path": "tr.lproj/Workspace.strings",
+          "bytes": 45946,
+          "sha256": "00d8006c3bb1fd2947a68eac483778642167e3e4549d4139072b874a293f486a"
+        },
+        {
+          "path": "tr.lproj/Workspace.stringsdict",
+          "bytes": 1600,
+          "sha256": "24008e0103cb12b003db44ff33f05a85462f558d64dce0c58661a61173eb18f2"
+        },
+        {
+          "path": "uk.lproj/Auth.strings",
+          "bytes": 7784,
+          "sha256": "89495bf21df4036ebe7393d3ec32797722021be6f9e28bad5417cc7725f54d72"
+        },
+        {
+          "path": "uk.lproj/UI.strings",
+          "bytes": 35220,
+          "sha256": "6bbe075542cef9d502c3e4f9cf5ae3e58f6049bd912221437a9d28b230c6a2c1"
+        },
+        {
+          "path": "uk.lproj/UI.stringsdict",
+          "bytes": 2267,
+          "sha256": "4891a28ee93440f2e4130747dd85dd97f16afbc5d07e5825fbf3e1e7a0968e59"
+        },
+        {
+          "path": "uk.lproj/Workspace.strings",
+          "bytes": 36744,
+          "sha256": "308a243ef53d5a04f51630cd255cad80347e84111bad411c68d7e03ac292d0fc"
+        },
+        {
+          "path": "uk.lproj/Workspace.stringsdict",
+          "bytes": 1791,
+          "sha256": "a95cf3cbb4d2de6890f70693e724529ebec0806c3a57a4ad5e0c505097ae6d8c"
+        },
+        {
+          "path": "vi.lproj/Auth.strings",
+          "bytes": 7762,
+          "sha256": "fa33c102c481d28e97b91484be091045193262f2f8d11b12e30056342f1a54e7"
+        },
+        {
+          "path": "vi.lproj/UI.strings",
+          "bytes": 33958,
+          "sha256": "768f455d8364e9e1088acd1e6614e7e02902635d6bf882e2af154272aed4e1b6"
+        },
+        {
+          "path": "vi.lproj/UI.stringsdict",
+          "bytes": 1894,
+          "sha256": "2f9d9fcd6ceae4971e7b53d14958e86d1db4ad96428db8a55ecb9cbd00e51cc6"
+        },
+        {
+          "path": "vi.lproj/Workspace.strings",
+          "bytes": 37508,
+          "sha256": "cf0ef6505a15a3132da30b6ce86fe3b6e4c79d10f25d8c5f89ed28326c9d9fd1"
+        },
+        {
+          "path": "vi.lproj/Workspace.stringsdict",
+          "bytes": 1345,
+          "sha256": "936046447e9abfb941ad3b8466478facf1e01ef8c5bdb4106cf2c55d504ca9a2"
+        },
+        {
+          "path": "zh-Hans.lproj/Auth.strings",
+          "bytes": 5646,
+          "sha256": "a10b0f5daeb9ad6be2fd2314fcd1bc60e0dede392e043e071290f5337dd21976"
+        },
+        {
+          "path": "zh-Hans.lproj/UI.strings",
+          "bytes": 27533,
+          "sha256": "0a3f56c898ebbbd9453aacd3829d1642833a7a8ffc14f76f5e5307c89a7cee6e"
+        },
+        {
+          "path": "zh-Hans.lproj/UI.stringsdict",
+          "bytes": 1960,
+          "sha256": "dac2453c6fed46cd19a51f12734c1403cb6d88b069ecb7ca2ae36dcbea755b30"
+        },
+        {
+          "path": "zh-Hans.lproj/Workspace.strings",
+          "bytes": 29280,
+          "sha256": "8ea27c6576f552dcc93aff0c8cf366946bd5eaaec6edcefa5261e4f81c066e32"
+        },
+        {
+          "path": "zh-Hans.lproj/Workspace.stringsdict",
+          "bytes": 1208,
+          "sha256": "3312403678a7f2afeadc8f18182bb34e47bec8874db315a70232e1db3bedd727"
+        },
+        {
+          "path": "zh-Hant.lproj/Auth.strings",
+          "bytes": 7102,
+          "sha256": "20554f6c3dbb9340bf5c87da2b99bb0309655ab6c7d8ee8badfdb5e1f61998b6"
+        },
+        {
+          "path": "zh-Hant.lproj/UI.strings",
+          "bytes": 28268,
+          "sha256": "a90a8978c978b7c7961dd50e3ec394f254ccf808afcbdd01b65d90e110f59b4a"
+        },
+        {
+          "path": "zh-Hant.lproj/UI.stringsdict",
+          "bytes": 1872,
+          "sha256": "44ffb358f8c7a128329248f5d7142411ffc2014175528db62e5b9409f503352c"
+        },
+        {
+          "path": "zh-Hant.lproj/Workspace.strings",
+          "bytes": 32524,
+          "sha256": "e5ad70c66157bd80c62eb3aad7ff700a114afac0c9569cd3b16ee768e5c2af95"
+        },
+        {
+          "path": "zh-Hant.lproj/Workspace.stringsdict",
+          "bytes": 1345,
+          "sha256": "936046447e9abfb941ad3b8466478facf1e01ef8c5bdb4106cf2c55d504ca9a2"
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/DesignKit_DesignKit.bundle",
+      "fileCount": 7,
+      "inventorySHA256": "1339457997959e5c2ecf6c9bf81ae02e62b7963b49a5066921fd35eae0dfd640",
+      "files": [
+        {
+          "path": "IBMPlexMono-Bold.ttf",
+          "bytes": 112548,
+          "sha256": "0fd843ff0cb496861d9c25a72c850e8ce444e9fc1370c72f664a196c1cc8c4a1"
+        },
+        {
+          "path": "IBMPlexMono-BoldItalic.ttf",
+          "bytes": 119152,
+          "sha256": "9134be2e2d380a5f54b84374fcf7cfe50fa1c6b4a02874659201043e2ee5d838"
+        },
+        {
+          "path": "IBMPlexMono-Italic.ttf",
+          "bytes": 118560,
+          "sha256": "a449db614f46683377c321c5e3d9b573c5590a7c8afb9a1e01eba2c2b02a5e47"
+        },
+        {
+          "path": "IBMPlexMono-Regular.ttf",
+          "bytes": 110308,
+          "sha256": "fe068226e163685a9f34b046dea8d049fc9802fdf54d3bdf9b1d3247860c7175"
+        },
+        {
+          "path": "Info.plist",
+          "bytes": 658,
+          "sha256": "8732728e71a9a99a0918b1902eb60f3fe10a2a35f4158695171fd915c6a55791"
+        },
+        {
+          "path": "Inter.ttf",
+          "bytes": 777688,
+          "sha256": "1e79751d92d9913b8b60ce49f68ed20b27d377a26cf8a49b344b17346deefdef"
+        },
+        {
+          "path": "Riccione-Xlight.ttf",
+          "bytes": 45084,
+          "sha256": "17a6b2d6323647872523a6febaee49275aa93145571d05733866f12418a712f6"
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/ProtobufMessages_ProtobufMessages.bundle",
+      "fileCount": 27,
+      "inventorySHA256": "386fb5457d00baf9812c8f4f6d967745c596868709102a84d0821ee7d86db993",
+      "files": [
+        {
+          "path": "Info.plist",
+          "bytes": 686,
+          "sha256": "5fdc2487538df568666183060696eee40e110f262ef91d6525742d9a48d3d706"
+        },
+        {
+          "path": "ar.lproj/LocalizableError.strings",
+          "bytes": 6181,
+          "sha256": "7498577a7b93058e82415550b5528b14e11cc27ca06cb0114c1606d99f831e0f"
+        },
+        {
+          "path": "be.lproj/LocalizableError.strings",
+          "bytes": 6957,
+          "sha256": "91b74706585c2e74228edf37a24ba4a7fb0699b327db202a2cbe52792e65af57"
+        },
+        {
+          "path": "cs.lproj/LocalizableError.strings",
+          "bytes": 5978,
+          "sha256": "a2259bf58e710d53050ef972594ca3b6aa73f2e997ab1aa980a2a9ab513d3620"
+        },
+        {
+          "path": "de.lproj/LocalizableError.strings",
+          "bytes": 6955,
+          "sha256": "4a631f3af496fbb83083db75027f6d6a8c918cc8e3bffa5b6765add03c78aba1"
+        },
+        {
+          "path": "en.lproj/LocalizableError.strings",
+          "bytes": 9959,
+          "sha256": "bb40ded1c652f7f6291331040525e7187dbb122986a9bb1490a62999a951e6ad"
+        },
+        {
+          "path": "es.lproj/LocalizableError.strings",
+          "bytes": 7037,
+          "sha256": "a7fd54c06a0c719044e98382c477a0182acf0355f99e16211c1cfc5a9a619b51"
+        },
+        {
+          "path": "fa.lproj/LocalizableError.strings",
+          "bytes": 5425,
+          "sha256": "d0f9fc04868ee2878d9afafec06fbc0f5744cab2952b0036e6604f0712199adb"
+        },
+        {
+          "path": "fi.lproj/LocalizableError.strings",
+          "bytes": 5495,
+          "sha256": "de704780bc1ad8a7a3c8a2bf0f4dbea656982479ec82b4d28d81e5183fb21fa4"
+        },
+        {
+          "path": "fr.lproj/LocalizableError.strings",
+          "bytes": 7094,
+          "sha256": "e9343d9cf79dd97596cc9e48c04bdbb462db2b4efd71c27594784b93d74f06a3"
+        },
+        {
+          "path": "he.lproj/LocalizableError.strings",
+          "bytes": 11092,
+          "sha256": "1e07799625971288d31e2a2983466960aa419daf3cf3fbfb8cb8778f1b910072"
+        },
+        {
+          "path": "id.lproj/LocalizableError.strings",
+          "bytes": 5428,
+          "sha256": "674d3a1b326c37bf0bc4578c78f84f9b16f231a5514b79ae75e7214f191dbd06"
+        },
+        {
+          "path": "it.lproj/LocalizableError.strings",
+          "bytes": 6621,
+          "sha256": "fabbad37baa50b2fa2c35a551883ca884fd2805e90ff537690ba5662be514d06"
+        },
+        {
+          "path": "ja.lproj/LocalizableError.strings",
+          "bytes": 5393,
+          "sha256": "1105a7380bd67b8cf63770c5a9d8326220c2619d48308894cd19d2826d64b9ac"
+        },
+        {
+          "path": "ko.lproj/LocalizableError.strings",
+          "bytes": 5527,
+          "sha256": "b48d38be3ecc330c6dc6b127bb6bbb70baa0c6020820d328665da72fe2329149"
+        },
+        {
+          "path": "nb.lproj/LocalizableError.strings",
+          "bytes": 6686,
+          "sha256": "aa6f68f888a6e5894cb270eafea8fec59d5f2e6d4f00b1abddff4cdd620206c5"
+        },
+        {
+          "path": "nl.lproj/LocalizableError.strings",
+          "bytes": 5732,
+          "sha256": "7fba99de9ab857f4dc22639c2dce04a3693b3fa51ade0c1c0dd8073870f5209e"
+        },
+        {
+          "path": "or.lproj/LocalizableError.strings",
+          "bytes": 5425,
+          "sha256": "d0f9fc04868ee2878d9afafec06fbc0f5744cab2952b0036e6604f0712199adb"
+        },
+        {
+          "path": "pl.lproj/LocalizableError.strings",
+          "bytes": 7044,
+          "sha256": "f4d00bb1f1348366a379c459969b74ab967056768f9b6c20931102d0892a4cd0"
+        },
+        {
+          "path": "pt-BR.lproj/LocalizableError.strings",
+          "bytes": 6751,
+          "sha256": "3b74a000ef58dbcf7b1c6c4115fe1e6cfe80db5f3f6519c36b1a1228628f7d9f"
+        },
+        {
+          "path": "pt-PT.lproj/LocalizableError.strings",
+          "bytes": 5754,
+          "sha256": "f67c18c43a7a786ef927389676337b4b94824eccbbc5463b443c4cd63dddf64c"
+        },
+        {
+          "path": "ru.lproj/LocalizableError.strings",
+          "bytes": 7045,
+          "sha256": "97988a86f0d46c8b67601050690b3b1ddbcfb75fbd5ac663ee94f6e68e220fe4"
+        },
+        {
+          "path": "tr.lproj/LocalizableError.strings",
+          "bytes": 6525,
+          "sha256": "7c21dbceef09921d84e8f9eac2cc104ca653284b9bfc46e6cde351a33fa21e5d"
+        },
+        {
+          "path": "uk.lproj/LocalizableError.strings",
+          "bytes": 6104,
+          "sha256": "3efc7a32a49ab00267394773da9afd0a0d41f8ce9c67b60ec0f900f1de34dcb5"
+        },
+        {
+          "path": "vi.lproj/LocalizableError.strings",
+          "bytes": 5425,
+          "sha256": "d0f9fc04868ee2878d9afafec06fbc0f5744cab2952b0036e6604f0712199adb"
+        },
+        {
+          "path": "zh-Hans.lproj/LocalizableError.strings",
+          "bytes": 4793,
+          "sha256": "dfa0e0630c11665e6f41daee292833b9b8f9ddb0d52282a5fadf10205b8712cb"
+        },
+        {
+          "path": "zh-Hant.lproj/LocalizableError.strings",
+          "bytes": 4789,
+          "sha256": "6e13f456158bfa7b37fb8c6df38d73906052ddbf519ec3a12ce2309de58398c8"
+        }
+      ]
+    }
+  ],
+  "r9FullProductsRetained": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-r9-products-retained",
+  "r10ProductsRetainedAt": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products",
+  "fullXCResultsRetainedNotIncluded": [
+    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9/OriginalRendererBuild-r9.xcresult",
+    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10/OriginalRendererBuild-r10.xcresult",
+    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r2/OriginalProjectionNativeTests-r2.xcresult",
+    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3/OriginalProjectionNativeTests-r3.xcresult"
+  ],
+  "syntheticNativeDirectoryRetainedNotExported": [
+    "/Users/m1/Library/Developer/CoreSimulator/Devices/EFD8C62B-96B0-4B47-906D-0B319A0B467B/data/Containers/Data/Application/B9DDDC99-F46D-42DF-B253-AE9F9A434194/tmp/original-anytype-native-ui-A02FB7D0-C377-44ED-82D9-9D546906B927"
+  ],
+  "originalUIKitNativeAccepted": false,
+  "structuralKeyboardAccepted": false,
+  "threeApplicationAccepted": false,
+  "newNativeBuildInvocations": 0,
+  "signingObservation": "Prior native host has original simulator entitlement packaging and full Xcode ad-hoc bundle seal; current probe has linker-only signing. This identifies a host prerequisite gap, not a unique native storage-error diagnosis.",
+  "files": [
+    {
+      "path": "original-framework-r9/result.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9/result.json",
+      "bytes": 6271,
+      "sha256": "303247ac6f9fb5fe276a5ab4889f961fcb1490a61f2b33491a4a58bce24ba1c2"
+    },
+    {
+      "path": "original-framework-r9/compile.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9/compile.log",
+      "bytes": 3592998,
+      "sha256": "59cee2bcae504c671799c3fdba767d7f0a7cd6849c187d5138045144d4d8a24f"
+    },
+    {
+      "path": "original-framework-r9/Package.resolved",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9/Package.resolved",
+      "bytes": 20821,
+      "sha256": "12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1"
+    },
+    {
+      "path": "original-framework-r9/r8-products-retention.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9/r8-products-retention.json",
+      "bytes": 747,
+      "sha256": "687116261e965b5b38a87b5e107af8f423e37c81d9bf86d9d4dde43a5a7f2abc"
+    },
+    {
+      "path": "original-framework-r10/result.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10/result.json",
+      "bytes": 55635,
+      "sha256": "701a49bd0a9686d1fe263181557eee911e43218663ad6928f2c742ff48438c36"
+    },
+    {
+      "path": "original-framework-r10/compile.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10/compile.log",
+      "bytes": 612810,
+      "sha256": "f697e3066a60d3447995d2c6562a2d5e8148279b981dbe83aa1cac8a37bac0b0"
+    },
+    {
+      "path": "original-framework-r10/Package.resolved",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10/Package.resolved",
+      "bytes": 20821,
+      "sha256": "12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1"
+    },
+    {
+      "path": "original-framework-r10/r9-products-retention.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10/r9-products-retention.json",
+      "bytes": 47979,
+      "sha256": "9c227931fadba898f7efc9ab79f25bdf2f4b91962599356ca284b276b5ef68d4"
+    },
+    {
+      "path": "original-framework-r10/compiled-probe-Info.plist",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10/compiled-probe-Info.plist",
+      "bytes": 1198,
+      "sha256": "861d0c5ee69b046ba617648612dfe6ca5d0474899f64497a3367f54417bf89d1"
+    },
+    {
+      "path": "original-projection-native-tests-r2/result.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r2/result.json",
+      "bytes": 6511,
+      "sha256": "b6a02d5fab8944750c6e1f3fb03fde6ae89eaf43fd6fa90af665e5620693e260"
+    },
+    {
+      "path": "original-projection-native-tests-r2/test.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r2/test.log",
+      "bytes": 3312,
+      "sha256": "b60b926a1a12490c046e3f095589a931833c26007085542c632f56c28dcd2852"
+    },
+    {
+      "path": "original-projection-native-tests-r2/xcresult-summary.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r2/xcresult-summary.json",
+      "bytes": 1540,
+      "sha256": "8fa43b7be52e7b71e597832f50bc63fa0d39d2cf71e05a1569f1b9f70eb76404"
+    },
+    {
+      "path": "original-projection-native-tests-r3/result.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3/result.json",
+      "bytes": 10482,
+      "sha256": "ddb1d4cc8dee5248cbf44f5cb84404418859e63cd7dd35e89e98f9295d513654"
+    },
+    {
+      "path": "original-projection-native-tests-r3/test.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3/test.log",
+      "bytes": 12548,
+      "sha256": "6faf14f5f592710a565bb5d09865f673f8752395fcdc527de945b0242c678803"
+    },
+    {
+      "path": "original-projection-native-tests-r3/xcresult-summary.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3/xcresult-summary.json",
+      "bytes": 2426,
+      "sha256": "7ce9b8d71f4b958708a4efea24823aaeaf2a1e10195bd0dbc06f6e49da78e48c"
+    },
+    {
+      "path": "original-projection-native-tests-r3/host-signing-diagnostic.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3/host-signing-diagnostic.json",
+      "bytes": 5530,
+      "sha256": "f7db3615d5a4ae82c71ef9986f01b275cd0265bf41537b585dd124d8a1a0b023"
+    },
+    {
+      "path": "original-framework-r9-input/bundle-r1-failure.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-input/bundle-r1-failure.json",
+      "bytes": 357,
+      "sha256": "4e787b10c8571681af9d971309493aa04ea4efc188600adee937957738f7fd94"
+    },
+    {
+      "path": "original-framework-r9-input/derived-project-ed2d295.zip",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-input/derived-project-ed2d295.zip",
+      "bytes": 26421,
+      "sha256": "3d8869f56ca0e9bd0a8528b967607c7922d66f82f53d5537392691bcf9c6f737"
+    },
+    {
+      "path": "original-framework-r9-input/generation.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-input/generation.log",
+      "bytes": 376,
+      "sha256": "b2fe2bf823f8895846c883ebb12cfe25e10632a68e5aa39f7b9f937c555f5e50"
+    },
+    {
+      "path": "original-framework-r9-input/launch.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-input/launch.json",
+      "bytes": 388,
+      "sha256": "7ce1cd0f0b69675e1c74c9d6d09a01ee25c719313f9c2b0484a39e136f7ff011"
+    },
+    {
+      "path": "original-framework-r9-input/materialization.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-input/materialization.json",
+      "bytes": 5491,
+      "sha256": "d7397715cf677076850c5d60605d516206a68908e6e89ad37192e12ca7afdfe6"
+    },
+    {
+      "path": "original-framework-r9-input/run-original-framework-r9.py",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-input/run-original-framework-r9.py",
+      "bytes": 14688,
+      "sha256": "95641825869c1b3db03527eb3b6a92dab1449326742584fc8fa79aa1f6f48f9a"
+    },
+    {
+      "path": "original-framework-r9-input/source-ed2d295.bundle",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-input/source-ed2d295.bundle",
+      "bytes": 11155,
+      "sha256": "ebb0127c93a6a977725cd276940ceca8753b4344424127c7599cbeb8daffec64"
+    },
+    {
+      "path": "original-framework-r9-input/transfer.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-input/transfer.json",
+      "bytes": 2994,
+      "sha256": "1132f07cbf4b91baceaa5f5c1c663a29b24885e225075be634ce12d2a1f052c8"
+    },
+    {
+      "path": "original-framework-r9-input/worktree-initialization-r1-failure.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-input/worktree-initialization-r1-failure.json",
+      "bytes": 416,
+      "sha256": "3277f654c4d4c73792cf25cf972c49ea0bbbdc49f49885995d10d0d6de88d5e8"
+    },
+    {
+      "path": "original-framework-r10-input/derived-project-3e9e19f.zip",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10-input/derived-project-3e9e19f.zip",
+      "bytes": 27907,
+      "sha256": "2a4f02693f69e130ad965559c39d493dd97151b9f27e3ac1f32a1c8b7552d161"
+    },
+    {
+      "path": "original-framework-r10-input/generation.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10-input/generation.log",
+      "bytes": 376,
+      "sha256": "4dedd15fcdf96d0837e1378647406ea2871571cce948a5f9740dd2da7a7a512d"
+    },
+    {
+      "path": "original-framework-r10-input/launch.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10-input/launch.json",
+      "bytes": 521,
+      "sha256": "21186489e0681ed26ccbf179f8df767704517e65fe30a23e6bea6a1450555e45"
+    },
+    {
+      "path": "original-framework-r10-input/materialization.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10-input/materialization.json",
+      "bytes": 5327,
+      "sha256": "98ce8a56d4d56bfafeef09b1735c61f503749ccd3e323311170148fb2fa9822e"
+    },
+    {
+      "path": "original-framework-r10-input/preflight-observation.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10-input/preflight-observation.json",
+      "bytes": 740,
+      "sha256": "cfb56b3a93b6026566112b1dfcde3887c3abc22283553a1e37038a993cb5a59d"
+    },
+    {
+      "path": "original-framework-r10-input/run-original-framework-r10.py",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10-input/run-original-framework-r10.py",
+      "bytes": 18644,
+      "sha256": "8476ab64ea8762a85d4befa188f098657e2628b52b3c8c7ec7b5850d9cdb5844"
+    },
+    {
+      "path": "original-framework-r10-input/source-3e9e19f.bundle",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10-input/source-3e9e19f.bundle",
+      "bytes": 3272,
+      "sha256": "a6992d090636d8b5cc686d747d663dffb75b3390ab9d02fcb7abc015e50c8a3c"
+    },
+    {
+      "path": "original-framework-r10-input/transfer.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10-input/transfer.json",
+      "bytes": 2274,
+      "sha256": "5575cbd7b0832e70aa2e506aa4a2b3ee97f3f6c96029699eee3c3f26f30f8046"
+    },
+    {
+      "path": "original-projection-native-tests-r2-input/launch.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r2-input/launch.json",
+      "bytes": 470,
+      "sha256": "79e9c5611f689445dc45b0a7531212b5bc3756481856add1381ed814f98204be"
+    },
+    {
+      "path": "original-projection-native-tests-r2-input/preflight-observation.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r2-input/preflight-observation.json",
+      "bytes": 3266,
+      "sha256": "5792c33fc478029e9d97ba473bedc20e54dcbfe526dbcd0e54514efd6206806d"
+    },
+    {
+      "path": "original-projection-native-tests-r2-input/run-original-projection-native-tests-r2.py",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r2-input/run-original-projection-native-tests-r2.py",
+      "bytes": 11967,
+      "sha256": "9cc2861471c23ff9a7f85e881a19d7fe74fef018e0c728765e179f9e5508ec37"
+    },
+    {
+      "path": "original-projection-native-tests-r3-input/launch.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3-input/launch.json",
+      "bytes": 570,
+      "sha256": "c05fe0f52ed1d0dc1c6920dd44f32114f698d2ef03c70cf57bab527dee796fda"
+    },
+    {
+      "path": "original-projection-native-tests-r3-input/preflight-products.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3-input/preflight-products.json",
+      "bytes": 2656,
+      "sha256": "7328ad3ca7db9a7254f177d1c45abd050f35bf00f1abe2cf2e64de8b268dc4ad"
+    },
+    {
+      "path": "original-projection-native-tests-r3-input/probe-code-witness.json",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3-input/probe-code-witness.json",
+      "bytes": 3442,
+      "sha256": "e38737293a5728633cec6a9b5ee84d9f18e9a4118b9c5247f0688dd323d61f33"
+    },
+    {
+      "path": "original-projection-native-tests-r3-input/run-original-projection-native-tests-r3.py",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3-input/run-original-projection-native-tests-r3.py",
+      "bytes": 12981,
+      "sha256": "e302d86e67617010d5654a28342dc2808bf62e431db06d8e5a6f56e3ab9a9e62"
+    },
+    {
+      "path": "controllers/original-framework-r9-controller.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r9-controller.log",
+      "bytes": 186,
+      "sha256": "8d3b17cadeb7a6c03d41b4401d98be4a09dc0a2e12b84f4d0e828e2b0964fe64"
+    },
+    {
+      "path": "controllers/original-framework-r10-controller.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r10-controller.log",
+      "bytes": 187,
+      "sha256": "1af4310bab4d336392031e1dae09cdce2c82b7122d15d064f733261e02878c1d"
+    },
+    {
+      "path": "controllers/original-projection-native-tests-r2-controller.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r2-controller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controllers/original-projection-native-tests-r3-controller.log",
+      "sourcePath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-projection-native-tests-r3-controller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "compiled-source/AnytypeTests/ManagedOriginalEditor/ManagedAnyProjectionTests.swift",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/AnytypeTests/ManagedOriginalEditor/ManagedAnyProjectionTests.swift",
+      "bytes": 29652,
+      "sha256": "7af83d0ac92ce1004f4a965e8f154a006203a2d02b46ecfe1516120c27c25c5c"
+    },
+    {
+      "path": "compiled-source/AnytypeTests/ManagedOriginalEditor/ManagedAnyOriginalNativeEditorTests.swift",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/AnytypeTests/ManagedOriginalEditor/ManagedAnyOriginalNativeEditorTests.swift",
+      "bytes": 17272,
+      "sha256": "a636efc3d398c9ffff5d9894c2f0d4d3fa8ed0ca91ab95f38de204c8978f404a"
+    },
+    {
+      "path": "compiled-source/Anytype/Sources/Models/Documents/Managed/ManagedAnyDocument.swift",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/Anytype/Sources/Models/Documents/Managed/ManagedAnyDocument.swift",
+      "bytes": 30413,
+      "sha256": "5a40124f522a9963992175378f0131f4d48de78a2113565403a0f98ca1e249f0"
+    },
+    {
+      "path": "compiled-source/Anytype/Sources/Models/Documents/Managed/ManagedAnyInlineCodec.swift",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/Anytype/Sources/Models/Documents/Managed/ManagedAnyInlineCodec.swift",
+      "bytes": 12713,
+      "sha256": "f210e246cb7739b888487722ca5e918704d3001858373f27361221a027150802"
+    },
+    {
+      "path": "compiled-source/Tools/ManagedDocuments/OriginalRenderer/ProbeHost/ProbeAppDelegate.swift",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/Tools/ManagedDocuments/OriginalRenderer/ProbeHost/ProbeAppDelegate.swift",
+      "bytes": 1818,
+      "sha256": "489555270110db50d747350373cbe777665dbdf5cea13786f9e2fa85b5618bb1"
+    },
+    {
+      "path": "compiled-source/Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "bytes": 30433,
+      "sha256": "aed66c91ca82b6baaef77220d9e530e0f5b4581faa67b4eaba662d1ed20dbc84"
+    },
+    {
+      "path": "compiled-source/PinkhaAnyOriginalEditor.xcodeproj/pro02-input.json",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/PinkhaAnyOriginalEditor.xcodeproj/pro02-input.json",
+      "bytes": 6234,
+      "sha256": "48edd5eb57d22a2fb7c614d0aa2ddc805d1cdea070eba492865f48aebe5e5b6b"
+    },
+    {
+      "path": "compiled-source/PinkhaAnyOriginalEditor.xcodeproj/ProbeHost-Info.plist",
+      "sourcePath": "/Users/m1/builds/pro02-original-renderer-20261201/PinkhaAnyOriginalEditor.xcodeproj/ProbeHost-Info.plist",
+      "bytes": 1304,
+      "sha256": "2bd66bdf57cf018ad176ecc02c4caccd1dedc76798b779cc694de579e3b36231"
+    },
+    {
+      "path": "diagnostics/original-private-host-entitlements.plist",
+      "sourceGitPath": "NativeApp/TestHost/NativeTestHost.entitlements",
+      "bytes": 437,
+      "sha256": "7148596996a53442a38f2b73d5db5e47b072334ad0a27b874657d319f6a84406"
+    },
+    {
+      "path": "diagnostics/PinkhaAnyNativeTestHost.app-Simulated.xcent",
+      "sourcePath": "/Users/m1/caches/managed/derived/3397300027117b429ad82b22/Build/Intermediates.noindex/AnyNative.build/Debug-iphonesimulator/PinkhaAnyNativeTestHost.build/PinkhaAnyNativeTestHost.app-Simulated.xcent",
+      "bytes": 394,
+      "sha256": "7778d9750e1190275320441f5a170c6938bfb165d63e1be03d4a5c7ab136d2a4"
+    },
+    {
+      "path": "diagnostics/PinkhaAnyNativeTestHost.app-Simulated.xcent.der",
+      "sourcePath": "/Users/m1/caches/managed/derived/3397300027117b429ad82b22/Build/Intermediates.noindex/AnyNative.build/Debug-iphonesimulator/PinkhaAnyNativeTestHost.build/PinkhaAnyNativeTestHost.app-Simulated.xcent.der",
+      "bytes": 145,
+      "sha256": "ed1b9a6ed4686198102263db49430fd584e45cf06f54550271fa0e5ddf14b5e9"
+    },
+    {
+      "path": "diagnostics/PinkhaAnyNativeTestHost.app.xcent",
+      "sourcePath": "/Users/m1/caches/managed/derived/3397300027117b429ad82b22/Build/Intermediates.noindex/AnyNative.build/Debug-iphonesimulator/PinkhaAnyNativeTestHost.build/PinkhaAnyNativeTestHost.app.xcent",
+      "bytes": 181,
+      "sha256": "97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c"
+    },
+    {
+      "path": "diagnostics/original-native-fixture-0.json",
+      "sourcePath": "/Users/m1/Library/Developer/CoreSimulator/Devices/EFD8C62B-96B0-4B47-906D-0B319A0B467B/data/Containers/Data/Application/B9DDDC99-F46D-42DF-B253-AE9F9A434194/tmp/original-anytype-native-ui-A02FB7D0-C377-44ED-82D9-9D546906B927/original-ui-native-receipt.json",
+      "bytes": 815,
+      "sha256": "777748a8dbf48d8e4277b8904d3686ca92c8b4b8d2ca01d6f1d75369b76916ea"
+    }
+  ]
+}
