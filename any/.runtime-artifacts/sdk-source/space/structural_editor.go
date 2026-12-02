@@ -2,6 +2,7 @@ package space
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 
 	"github.com/anyproto/any-sync-sdk/internal/structural"
@@ -12,6 +13,9 @@ import (
 // Existing ObjectService and ordinary editor APIs are unchanged. Unsupported
 // runtimes must refuse, never certify an empty/current structural projection.
 const StructuralEditorServiceContract = "pinkha-structural-editor-service-v2"
+
+// Additive display DATA only. It grants no writer lease or renderer capability.
+const StructuralEditorParagraphStyleContract = "pinkha-structural-paragraph-style-v1"
 
 var (
 	ErrStructuralEditorProtocol = errors.New("space: unsupported structural editor contract")
@@ -82,6 +86,10 @@ type StructuralEditorBlock struct {
 	RawText,DisplayText string
 	Editable,Literal bool
 	Marks []StructuralEditorMark
+	// Style is a complete compatible object or explicit null; never omit it.
+	// CanonicalContent retains every field and is the sole lossless content.
+	StyleProjectionContract string
+	Style json.RawMessage
 	CanonicalContent []byte
 	ContentSHA256 string
 	ParentCapturedID,ParentOriginID string

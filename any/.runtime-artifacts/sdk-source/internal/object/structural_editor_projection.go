@@ -3,6 +3,7 @@ package object
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
@@ -22,6 +23,8 @@ type StructuralEditorProjectionBlock struct {
 	RawText,DisplayText string
 	Editable,Literal bool
 	Marks []StructuralEditorProjectionMark
+	StyleProjectionContract string
+	Style json.RawMessage
 	CanonicalContent []byte
 	ContentSHA256 string
 	ParentCapturedID,ParentOriginID string
@@ -169,11 +172,14 @@ func structuralEditorReadObservation(epoch *structuralVerifiedEditorEpoch,
 	for _,block:=range view.blocks {
 		row,exists:=content[block.ID]
 		if !exists { return nil,ErrStructuralEditorCells }
+		style,err:=structuralEditorParagraphStyleForRead(row)
+		if err!=nil { return nil,err }
 		copy:=StructuralEditorProjectionBlock{
 			ID:row.ID,OriginID:row.OriginID,BirthCID:row.BirthCID,StateWriter:row.StateWriter,
 			Type:block.Type,ParentID:block.ParentID,Position:block.Position,
 			RawText:block.Text.Raw,DisplayText:block.Text.Display,
 			Editable:block.Text.Editable,Literal:block.Text.Literal,
+			StyleProjectionContract:structuralEditorParagraphStyleContract,Style:style,
 			CanonicalContent:bytes.Clone(row.CanonicalContent),ContentSHA256:row.ContentSHA256,
 			ParentCapturedID:row.ParentCapturedID,ParentOriginID:row.ParentOriginID,
 		}
