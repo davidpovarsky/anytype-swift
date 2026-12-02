@@ -61,10 +61,11 @@ let package = Package(
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK")
         ]),
         .testTarget(name: "PinkhaAnyHanlinTests", dependencies: [
+            .target(name: "PinkhaHanlinUI", condition: .when(platforms: [.iOS])),
             "PinkhaAnyHanlin", "PinkhaHanlinCore", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK")
-        ])
+        ], swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))])
     ],
     swiftLanguageModes: [.v6],
     cxxLanguageStandard: .gnucxx20

@@ -76,6 +76,13 @@ final class PinkhaHanlinReadWriteHost: HanlinHostCancellationDrainSource {
     }
     #endif
 
+    /// Original source lifetime without mounted-prompt recursion; no tool grant.
+    func validateOriginalSource() throws {
+        try router.validateCurrentSession(session)
+        guard let installation else { throw HanlinHostError.denied }
+        try installation.context.validateOriginalSource()
+    }
+
     var missingWriteInstallation: [PinkhaHanlinWriteInstallationRequirement] { router.missingWriteInstallation }
 
     func install(_ owner: PinkhaHanlinChatPresentation, controller: PinkhaHanlinChatController) throws {

@@ -48,6 +48,7 @@ public final class TorahEditorAIHost {
     private let validateHost: ValidateOriginalHost
     private let retired: (UUID) -> Void
     private var contexts: [UUID: TorahEditorAIContext] = [:]
+    private var retiredContexts = Set<UUID>()
     private var isRetired = false
 
     /// documentRevision is the ORIGINAL native editor's captured version, never
@@ -69,7 +70,7 @@ public final class TorahEditorAIHost {
         TorahInspectorAICapability(id: id,
             onContextRetired: { [weak self] id in self?.retire(id) }
         ) { [weak self] inspector in
-            if let context = self?.context(for: inspector) {
+            if let self, let context = try? self.context(for: inspector) {
                 canonicalContent(context)
             } else {
                 ContentUnavailableView(Loc.Pinkha.Torah.Error.staleDocument,
@@ -89,14 +90,19 @@ public final class TorahEditorAIHost {
     }
 
     private func retire(_ id: UUID) {
+        retiredContexts.insert(id)
         guard contexts.removeValue(forKey: id) != nil else { return }
         retired(id)
     }
 
-    private func context(for inspector: TorahInspectorAIContext) -> TorahEditorAIContext? {
+    /// Allows an original native owner to prepare its canonical presentation
+    /// lazily at the actual AI mount, then join the SAME Kit context. A failed
+    /// capture remains retired; recomposition cannot refresh its old intention.
+    public func context(for inspector: TorahInspectorAIContext) throws -> TorahEditorAIContext {
         do {
             try inspector.validate()
-            guard !isRetired, !revision.isEmpty, let session, let selection = session.selection else {
+            guard !isRetired, !retiredContexts.contains(inspector.id),
+                  !revision.isEmpty, let session, let selection = session.selection else {
                 throw TorahEditorSession.SessionError.staleDocument
             }
             try validateHost(revision)
@@ -132,7 +138,7 @@ public final class TorahEditorAIHost {
             return context
         } catch {
             retire(inspector.id)
-            return nil
+            throw error
         }
     }
 

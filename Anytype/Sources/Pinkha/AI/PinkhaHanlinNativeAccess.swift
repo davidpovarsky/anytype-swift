@@ -106,9 +106,18 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
         guard objectWasBound, readConsent.authorized else { throw HanlinHostError.denied }
     }
 
-    func validate(_ context: HanlinHostContext) throws {
+    /// Source lifetime only, for composing a real embedded mount. This grants
+    /// no read/write consent and deliberately does not recurse into the UI.
+    func validateOriginalSource(_ context: HanlinHostContext) throws {
         guard !fence.isRevoked else { throw HanlinHostError.staleContext }
         try validateNativeOwner(context)
+    }
+
+    func validate(_ context: HanlinHostContext) throws {
+        try validateOriginalSource(context)
+        // Once the original prompt owner is bound, every read/write/Allow also
+        // requires its current modal or embedded native mount and live scope.
+        if let promptOwner { try promptOwner.presentation.validateInstallation(for: session) }
     }
 
     /// Native ownership only. The sole post-close caller records a previously authorized UI receipt.
