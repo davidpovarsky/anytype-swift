@@ -25,9 +25,9 @@ import zipfile
 
 WORKSPACE = Path('/Users/m1/builds/pro02-unified-documents-sdk-20261201')
 EVIDENCE_PARENT = Path('/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor')
-SOURCE = 'b52798514458e719101e4b55402c782aedc6a84a'
-ARCHIVE_SHA = 'b53eda6f574d894f5d1a571fbe7706b04f6b2d5bc9c8bf4987e513044bd48c56'
-MANIFEST_SHA = 'dd6e0eb6394a61e4700c1a79f63611fed8c7d7a57b963c8fcf7a3071f735dadd'
+SOURCE = '5e1067b06e7ad5f9e274bca7af7aea8f0e73ee63'
+ARCHIVE_SHA = 'a59e5200cffd0f8bee83771c5fe6cc9b60a4d560812513454f7d2059238370a8'
+MANIFEST_SHA = '94ee70f04c5e3dc8a95bcd971f353cb77e1f07fd3e98968e153cb29e34b4468b'
 R1_SHA = '0790a48f3eeb5915fd4c22a0dce57a9ac8a50df1a5e69cc252c61826e45cb7f2'
 R2_SHA = '7a70935b6bca5cb17660ffa6bdf1a421b8383f64d86c5e132f5a2f3e6c3ee275'
 OLD_CORE = '414e0d3e95d53509381d233a23fcdd28ef24167a'
@@ -37,6 +37,10 @@ ROOTS = ('Modules/PinkhaAnyEngine/', 'Modules/PinkhaAnyIntegration/',
 LOCK = 'Modules/PinkhaAnyIntegration/Package.resolved'
 ROLES = ('beforeRead', 'captureRequest', 'capture', 'prepared', 'stored', 'read', 'collisionRead')
 EXPORTER = 'TestTorahQuoteNativeSourceReaderDowngradeAndRevocation'
+COMPLETE_EXPORTER = 'TestStructuralEditorCompleteActualANYStoreEditingAfterQuote'
+COMPLETE_ROLES = ('beforeRead', 'request', 'proposal', 'prepared', 'stored', 'read',
+                  'statusAfterReopen', 'replayed', 'readAfterReopen')
+COMPLETE_KINDS = ('creation-v2', 'source-v1')
 DEPENDENCIES = {'swift-asn1': '917b472dbe53ba699cbb0495f9a95a084bc6364d',
                 'swift-crypto': 'e8d6eba1fef23ae5b359c46b03f7d94be2f41fed',
                 'TorahInspectorKit': CORE}
@@ -56,10 +60,14 @@ PHASES = (
         'AnyTorahJoinedListingTests/continuouslyMovingReadinessRefusesInsteadOfReturningPartialOrPolling',
         'AnyTorahJoinedListingTests/sameReadinessWithDifferentOriginalClosureIsRejected',
         'AnyTorahJoinedListingTests/incompleteCompoundReadCannotBecomeCanonicalOnlySuccess')),
-    ('host-three', 'PinkhaAnyHost', 'xctest', (
+    ('host-seven', 'PinkhaAnyHost', 'xctest', (
         'NativeTorahQuoteContractTests/testCaptureUsesOriginalLiteralDirectionAndUTF16Selection',
         'NativeTorahQuoteContractTests/testCompleteReadJoinsNativeOutcomesAndFinalBirths',
-        'NativeTorahQuoteJournalTests/testFirstIntentAndACKRemainImmutableAcrossProtectedReopen')))
+        'NativeTorahQuoteJournalTests/testFirstIntentAndACKRemainImmutableAcrossProtectedReopen',
+        'AnyStructuralCompleteWindowContractTests/testNativeCompleteProposalUsesOriginalV2RecordAndFullWindow',
+        'AnyStructuralCompleteWindowJournalTests/testOriginalColdBoundariesAndTerminalHistoryStayImmutable',
+        'AnyStructuralIntentJournalTests/testWholeInputAndEffectErrorSurviveColdJournalOpenWithoutASecondOperation',
+        'AnyStructuralIntentJournalTests/testFirstInputAndTerminalDecisionCannotBeRewritten')))
 
 
 def require(ok, reason):
@@ -185,7 +193,12 @@ def load_original(name, path, expected):
 
 
 def native_corpus(admission):
-    """Join actual native input/result/export; no invented successful corpus."""
+    """Join the exact successful DATA producer and both genuine public exports.
+
+    Earlier failed or reused cohorts are not promoted to PASS here. The root's
+    separate review may qualify this finite DATA selection while leaving the
+    aggregate-budget or other product gates unresolved; it grants no activation.
+    """
     native = admission['native']
     i = json.loads(pinned(native['input']))
     r = json.loads(pinned(native['result']))
@@ -198,10 +211,15 @@ def native_corpus(admission):
     require(r['source'] == i['source'] and r['inputSHA256'] == native['input']['sha256'] and
             r['runnerSHA256'] == i['runnerSHA256'], 'native-source-input-disagreement')
     expected = [x['selector'] for x in i['selections']]
-    require(len(expected) == len(set(expected)) and EXPORTER in expected, 'native-exporter-not-selected')
+    require(len(expected) == len(set(expected)) and
+            {EXPORTER, COMPLETE_EXPORTER}.issubset(expected), 'native-exporters-not-selected')
+    planned_methods = [name for phase in i['phases'] for name in phase['selections']]
+    require(sorted(planned_methods) == sorted(expected), 'native-planned-phase-closure-mismatch')
     require(r['state'] == 'PASS_REQUIRES_ROOT_REVIEW' and r['exactSelectionPassed'] is True and
             r['sourceAndAllTenLocksUnchanged'] is True and not r['unexecutedPhases'] and
-            not r['failedMethods'] and not r['skippedMethods'], 'native-gate-not-successful')
+            not r['failedMethods'] and not r['skippedMethods'] and
+            r['allFailureAndSkipMarkersAbsent'] is True and not r['allFailureMarkers'] and
+            not r['allSkipMarkers'], 'native-gate-not-successful')
     require(sorted(r['startedMethods']) == sorted(r['passedMethods']) == sorted(expected),
             'native-selection-incomplete')
     require(len(r['phases']) == len(i['phases']), 'native-phase-closure-incomplete')
@@ -211,6 +229,23 @@ def native_corpus(admission):
                 actual['sourceAndLocksUnchanged'] is True and not actual['timedOut'] and
                 actual['ownedGroupDrain']['drained'] is True and not actual['dataRaceReported'],
                 'native-phase-not-qualified')
+        require(sorted(actual['startedMethods']) == sorted(actual['passedMethods']) ==
+                sorted(planned['selections']) and not actual['failedMethods'] and
+                not actual['skippedMethods'], 'native-phase-selection-incomplete')
+        children = planned.get('requiredSubtests', [])
+        require(len(children) == len(set(children)) and actual['requiredSubtests'] == children and
+                actual['requiredSubtestsPassed'] is True and actual['exactSubtestScopePassed'] is True and
+                actual['allFailureAndSkipMarkersAbsent'] is True and
+                not actual['allFailureMarkers'] and not actual['allSkipMarkers'],
+                'native-nested-outcomes-incomplete')
+        require(all(actual['startedSubtests'].count(name) == actual['passedSubtests'].count(name) == 1
+                    for name in children), 'native-required-child-not-observed-once')
+        if COMPLETE_EXPORTER in planned['selections']:
+            require({COMPLETE_EXPORTER + '/' + kind for kind in COMPLETE_KINDS}.issubset(children),
+                    'native-complete-root-cases-not-required')
+        if 'exactSubtests' in planned:
+            require(sorted(actual['startedSubtests']) == sorted(actual['passedSubtests']) ==
+                    sorted(planned['exactSubtests']), 'native-exact-child-scope-mismatch')
     manifest_bytes = pinned(native['vectorsManifest'], 1024 * 1024)
     m = json.loads(manifest_bytes)
     require(set(m) == {'contract', 'sourceCommit', 'gateInputSHA256', 'selection', 'networkID', 'files'},
@@ -233,6 +268,69 @@ def native_corpus(admission):
                    12 * 1024 * 1024)
         total += len(b)
     require(total <= 64 * 1024 * 1024, 'native-corpus-too-large')
+    complete = complete_native_corpus(native, i, r)
+    return m, complete
+
+
+def complete_native_corpus(native, gate_input, gate_result):
+    """Check the original c8 public export schema; do not decode or invent DTOs."""
+    manifest_bytes = pinned(native['completeVectorsManifest'], 64 * 1024)
+    m = json.loads(manifest_bytes)
+    spec = gate_input['completeVectors']
+    require(set(m) == {'contract', 'sourceCommit', 'sourceManifestSHA256', 'gateInputSHA256',
+                       'selection', 'cases'}, 'complete-native-manifest-fields')
+    require(m['contract'] == 'pinkha-structural-complete-window-native-vectors-v1' and
+            m['sourceCommit'] == gate_input['source'] and
+            m['sourceManifestSHA256'] == spec['sourceManifestSHA256'] and
+            re.fullmatch('[0-9a-f]{64}', m['sourceManifestSHA256']) is not None and
+            m['gateInputSHA256'] == native['input']['sha256'] and
+            m['selection'] == spec['selection'] == [COMPLETE_EXPORTER] and
+            spec['roles'] == list(COMPLETE_ROLES) and spec['cases'] == list(COMPLETE_KINDS),
+            'complete-native-scope-mismatch')
+    require(type(m['cases']) is list and len(m['cases']) == 2 and
+            [case['rootKind'] for case in m['cases']] == list(COMPLETE_KINDS),
+            'complete-native-root-case-closure')
+    root = Path(native['completeVectorsManifest']['path']).parent
+    allowed = {kind + '-' + role + '.json' for kind in COMPLETE_KINDS for role in COMPLETE_ROLES}
+    require({p.name for p in root.iterdir()} == allowed | {'manifest.json'},
+            'unexpected-complete-native-vector-file')
+    total = 0
+    for case in m['cases']:
+        require(set(case) == {'rootKind', 'testName', 'binding', 'epochCID', 'files'} and
+                case['testName'] == COMPLETE_EXPORTER + '/' + case['rootKind'],
+                'complete-native-case-fields')
+        binding = case['binding']
+        require(type(binding) is dict and
+                set(binding) == {'StoreID', 'AccountID', 'SpaceID', 'ObjectID', 'OperationID'},
+                'complete-native-binding-fields')
+        for key, value in binding.items():
+            require(type(value) is str and 0 < len(value.encode()) <= 8192 and '\0' not in value,
+                    'complete-native-binding-value')
+            if key in ('StoreID', 'OperationID'):
+                require(re.fullmatch('[0-9a-f]{64}', value) is not None, 'complete-native-binding-id')
+        require(type(case['epochCID']) is str and 0 < len(case['epochCID'].encode()) <= 8192 and
+                '\0' not in case['epochCID'], 'complete-native-epoch')
+        require(type(case['files']) is list and len(case['files']) == 9 and
+                [row['role'] for row in case['files']] == list(COMPLETE_ROLES),
+                'complete-native-role-closure')
+        for row in case['files']:
+            require(set(row) == {'role', 'path', 'bytes', 'sha256'} and
+                    row['path'] == case['rootKind'] + '-' + row['role'] + '.json' and
+                    type(row['bytes']) is int and row['bytes'] > 0 and
+                    type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}', row['sha256']) is not None,
+                    'complete-native-role-fields')
+            b = pinned({'path': str(root / row['path']), 'bytes': row['bytes'], 'sha256': row['sha256']},
+                       12 * 1024 * 1024)
+            total += len(b)
+    require(total <= 64 * 1024 * 1024, 'complete-native-corpus-too-large')
+    observed = gate_result['completeVectors']
+    require(observed['state'] ==
+            'NATIVE_TWO_CASE_MANIFEST_AND_EIGHTEEN_FILES_VERIFIED_REQUIRES_GATE_RESULT_REVIEW' and
+            observed['manifestSHA256'] == sha(manifest_bytes) and
+            observed['manifestBytes'] == len(manifest_bytes) and observed['DTOBytes'] == total and
+            all(observed[key] == m[key] for key in
+                ('sourceCommit', 'sourceManifestSHA256', 'gateInputSHA256', 'selection')),
+            'native-result-complete-export-mismatch')
     return m
 
 
@@ -242,9 +340,9 @@ def source_packet(admission):
     require(sha(b) == MANIFEST_SHA and sha(z) == ARCHIVE_SHA, 'wrong-swift-source-packet')
     m = json.loads(b)
     require(m['sourceCommit'] == SOURCE and tuple(m['roots']) == ROOTS and
-            m['entryCount'] == 491 and m['sourceBytes'] == 5599857, 'swift-source-closure-mismatch')
+            m['entryCount'] == 496 and m['sourceBytes'] == 5667423, 'swift-source-closure-mismatch')
     rows = {x['path']: x for x in m['entries']}
-    require(len(rows) == 491, 'duplicate-swift-source-path')
+    require(len(rows) == 496, 'duplicate-swift-source-path')
     with zipfile.ZipFile(admission['sourceArchive']['path']) as archive:
         require(len(archive.namelist()) == len(rows) and set(archive.namelist()) == set(rows),
                 'archive-path-closure-mismatch')
@@ -286,7 +384,7 @@ def verify_source(rows, derived_lock=None):
         wanted = derived_lock if name == LOCK and derived_lock is not None else original
         require(all(actual[name][key] == wanted[key] for key in ('bytes', 'sha256', 'mode')),
                 'installed-source-drift:' + name)
-    return {'sourceCommit': SOURCE, 'verifiedFiles': 491,
+    return {'sourceCommit': SOURCE, 'verifiedFiles': 496,
             'derivedIntegrationLockSHA256': derived_lock['sha256'] if derived_lock else None,
             'inventorySHA256': sha(json.dumps(list(actual.values()), sort_keys=True).encode())}
 
@@ -523,7 +621,7 @@ def main():
             reservation['incrementalDiskBytes'] + reservation['remainingPeerGrowthBytes'], 'current-disk-budget-refusal')
     end = datetime.fromisoformat(reservation['deadlineUTC']).timestamp()
     require(time.time() < end <= time.time() + 3600, 'bounded-owned-deadline-required')
-    corpus = native_corpus(a)  # Before source staging or any resolver/compiler.
+    corpus, complete_corpus = native_corpus(a)  # Before source staging or any resolver/compiler.
     manifest, rows = source_packet(a)
     swift_path = Path(subprocess.check_output(['/usr/bin/xcrun', '--find', 'swift'],
                                              text=True, timeout=10).strip()).resolve()
@@ -550,6 +648,11 @@ def main():
               'startedUTC': utc(), 'nativeRuntimeInvocations': 0, 'nativeBuildInvocations': 0,
               'uiAcceptance': False, 'keyboardActivated': False, 'phases': [],
               'nativeInputSHA256': corpus['gateInputSHA256'], 'nativeSource': corpus['sourceCommit'],
+              'nativeQualificationScope': 'DATA_CORPORA_ONLY_NO_PRODUCT_ACTIVATION',
+              'nativeResultSHA256': a['native']['result']['sha256'],
+              'nativeRootReviewSHA256': a['native']['rootReview']['sha256'],
+              'quoteVectorsManifestSHA256': a['native']['vectorsManifest']['sha256'],
+              'completeVectorsManifestSHA256': a['native']['completeVectorsManifest']['sha256'],
               'sourceArchiveSHA256': ARCHIVE_SHA, 'sourceManifestSHA256': MANIFEST_SHA,
               'toolchain': toolchain,
               'runnerSHA256': sha(Path(__file__).read_bytes())}
@@ -562,7 +665,7 @@ def main():
         for key in ('PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE', 'PINKHA_ANY_NATIVE_ARTIFACT'):
             environment.pop(key, None)
         (evidence / 'source-manifest.json').write_bytes(pinned(a['sourceManifest'], 1024 * 1024))
-        for name in ('input', 'result', 'rootReview', 'vectorsManifest'):
+        for name in ('input', 'result', 'rootReview', 'vectorsManifest', 'completeVectorsManifest'):
             (evidence / ('native-' + name + '.json')).write_bytes(pinned(a['native'][name]))
         if args.mode == 'resolve':
             (evidence / 'workspace-baseline.json').write_bytes(pinned(a['workspaceBaseline']))
@@ -604,6 +707,14 @@ def main():
                 PINKHA_TORAH_NATIVE_VECTORS_SHA256=a['native']['vectorsManifest']['sha256'],
                 PINKHA_TORAH_NATIVE_SOURCE_COMMIT=corpus['sourceCommit'],
                 PINKHA_TORAH_NATIVE_GATE_INPUT_SHA256=corpus['gateInputSHA256'])
+            environment.update(
+                PINKHA_STRUCTURAL_COMPLETE_NATIVE_VECTORS=a['native']['completeVectorsManifest']['path'],
+                PINKHA_STRUCTURAL_COMPLETE_NATIVE_VECTORS_SHA256=a['native']['completeVectorsManifest']['sha256'],
+                PINKHA_STRUCTURAL_COMPLETE_NATIVE_SOURCE_COMMIT=complete_corpus['sourceCommit'],
+                PINKHA_STRUCTURAL_COMPLETE_NATIVE_SOURCE_MANIFEST_SHA256=complete_corpus['sourceManifestSHA256'],
+                PINKHA_STRUCTURAL_COMPLETE_NATIVE_GATE_INPUT_SHA256=complete_corpus['gateInputSHA256'],
+                PINKHA_STRUCTURAL_COMPLETE_NATIVE_RESULT_SHA256=a['native']['result']['sha256'],
+                PINKHA_STRUCTURAL_COMPLETE_ROOT_QUALIFICATION_SHA256=a['native']['rootReview']['sha256'])
             for name, package, kind, selectors in PHASES:
                 selector = '(?:' + '|'.join(re.escape(x) for x in selectors) + r')(?:\(\))?$'
                 command = ['/usr/bin/xcrun', 'swift', 'test', '--package-path', str(WORKSPACE / 'Modules' / package),
@@ -641,6 +752,7 @@ def main():
             result['sse'] = proof
             objects = []
             for name in ('ExternalTorahQuoteCompileFixture.swift.o', 'ExternalStructuralHostScopeCompileFixture.swift.o',
+                         'ExternalStructuralCompleteWindowCompileFixture.swift.o',
                          'AnyTorahQuoteWireTests.swift.o',
                          'AnyTorahTaggedListingTests.swift.o', 'AnyTorahJoinedListingTests.swift.o'):
                 matches = sorted(set(p.resolve() for p in binary.parent.rglob(name)))
@@ -651,7 +763,7 @@ def main():
             result['sourceAfter'] = verify_source(rows, derived)
             result['dependenciesAfter'] = dependency_inventory()
             require(result['dependenciesAfter'] == result['dependenciesBefore'], 'dependency-body-changed-during-tests')
-            result['state'] = 'PASS_TWELVE_COMPONENTS_THREE_SSE_REQUIRES_ROOT_REVIEW'
+            result['state'] = 'PASS_SIXTEEN_COMPONENTS_THREE_SSE_REQUIRES_ROOT_REVIEW'
     except Exception as error:
         result['state'] = 'FAIL_RETAINED_NO_RETRY'
         result['failure'] = {'type': type(error).__name__, 'message': str(error)[:1200]}
@@ -668,7 +780,7 @@ def main():
             write_json(evidence / 'result.json', result)
         finally:
             os.close(lockfd)
-    return 0 if result['state'].startswith(('RESOLVER_COMPLETE', 'PASS_TWELVE')) else 1
+    return 0 if result['state'].startswith(('RESOLVER_COMPLETE', 'PASS_SIXTEEN')) else 1
 
 
 if __name__ == '__main__':
