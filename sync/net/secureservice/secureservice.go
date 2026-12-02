@@ -18,6 +18,7 @@ import (
 	"github.com/anyproto/any-sync/commonspace/object/accountdata"
 	"github.com/anyproto/any-sync/net/peer"
 	"github.com/anyproto/any-sync/net/secureservice/handshake"
+	"github.com/anyproto/any-sync/net/secureservice/internal/managedtransport"
 	"github.com/anyproto/any-sync/nodeconf"
 )
 
@@ -69,9 +70,13 @@ type secureService struct {
 	protoVersion       uint32
 	compatibleVersions []uint32
 
-	opportunisticChecker handshake.CredentialChecker
-	peerSignVerifier     handshake.CredentialChecker
-	inboundChecker       handshake.CredentialChecker
+	opportunisticChecker        handshake.CredentialChecker
+	peerSignVerifier            handshake.CredentialChecker
+	inboundChecker              handshake.CredentialChecker
+	managedOpportunisticChecker handshake.CredentialChecker
+	managedPeerSignVerifier     handshake.CredentialChecker
+	advertiseManagedReadPolicy  bool
+	strictInbound               bool
 }
 
 func (s *secureService) Init(a *app.App) (err error) {
@@ -103,17 +108,22 @@ func (s *secureService) Init(a *app.App) (err error) {
 	}
 	legacyChecker := newNoVerifyChecker(s.protoVersion, s.compatibleVersions, a.VersionName())
 	signedChecker := newPeerSignVerifier(s.protoVersion, s.compatibleVersions, a.VersionName(), account.Account())
+	managedSignedChecker := newPeerSignVerifier(s.protoVersion, s.compatibleVersions, a.VersionName(), account.Account())
+	s.advertiseManagedReadPolicy = conf.AdvertiseManagedReadPolicy
 	if conf.AdvertiseManagedReadPolicy {
-		signedChecker.managedReadPolicy = ManagedReadPolicyV1
+		managedSignedChecker.managedReadPolicy = ManagedReadPolicyV1
 	}
 	s.peerSignVerifier = signedChecker
 	s.opportunisticChecker = newOpportunisticChecker(signedChecker, legacyChecker)
+	s.managedPeerSignVerifier = managedSignedChecker
+	s.managedOpportunisticChecker = newOpportunisticChecker(managedSignedChecker, legacyChecker)
 
 	s.nodeconf = a.MustComponent(nodeconf.CName).(nodeconf.Service)
 
 	s.inboundChecker = s.opportunisticChecker
 	confTypes := s.nodeconf.NodeTypes(account.Account().PeerId)
-	if conf.RequireClientAuth || len(confTypes) > 0 {
+	s.strictInbound = conf.RequireClientAuth || len(confTypes) > 0
+	if s.strictInbound {
 		// require identity verification if we are node
 		s.inboundChecker = s.peerSignVerifier
 	}
@@ -145,9 +155,25 @@ func (s *secureService) SecureInbound(ctx context.Context, conn net.Conn) (cctx 
 // clients. Without that flag, a valid signed identity is still verified;
 // legacy SkipVerify peers are accepted without an account or managed policy.
 func (s *secureService) HandshakeInbound(ctx context.Context, conn io.ReadWriteCloser, peerId string) (cctx context.Context, err error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	permit, err := managedtransport.Consume(ctx, conn, peerId)
+	if err != nil {
+		return nil, err
+	}
 	checker := s.inboundChecker
+	if permit != nil {
+		checker = s.managedOpportunisticChecker
+		if s.strictInbound {
+			checker = s.managedPeerSignVerifier
+		}
+	}
 	if CtxIsAccountCheckAllowed(ctx) {
 		checker = s.peerSignVerifier
+		if permit != nil {
+			checker = s.managedPeerSignVerifier
+		}
 	}
 	res, err := handshake.IncomingHandshake(ctx, conn, peerId, checker)
 	if err != nil {
@@ -158,8 +184,7 @@ func (s *secureService) HandshakeInbound(ctx context.Context, conn io.ReadWriteC
 	cctx = peer.CtxWithIdentity(cctx, res.Identity)
 	cctx = peer.CtxWithClientVersion(cctx, res.ClientVersion)
 	cctx = peer.CtxWithProtoVersion(cctx, res.ProtoVersion)
-	cctx = ctxWithManagedReadPolicy(cctx, res.ManagedReadPolicy)
-	return
+	return managedtransport.Complete(cctx, permit, res.ManagedReadPolicy)
 }
 
 func (s *secureService) SecureOutbound(ctx context.Context, conn net.Conn) (cctx context.Context, err error) {
@@ -171,12 +196,25 @@ func (s *secureService) SecureOutbound(ctx context.Context, conn net.Conn) (cctx
 }
 
 func (s *secureService) HandshakeOutbound(ctx context.Context, conn io.ReadWriteCloser, peerId string) (cctx context.Context, err error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	permit, err := managedtransport.Consume(ctx, conn, peerId)
+	if err != nil {
+		return nil, err
+	}
 	confTypes := s.nodeconf.NodeTypes(peerId)
 	var checker handshake.CredentialChecker
 	if CtxIsAccountCheckAllowed(ctx) || len(confTypes) > 0 {
 		checker = s.peerSignVerifier
+		if permit != nil {
+			checker = s.managedPeerSignVerifier
+		}
 	} else {
 		checker = s.opportunisticChecker
+		if permit != nil {
+			checker = s.managedOpportunisticChecker
+		}
 	}
 	res, err := handshake.OutgoingHandshake(ctx, conn, peerId, checker)
 	if err != nil {
@@ -187,8 +225,7 @@ func (s *secureService) HandshakeOutbound(ctx context.Context, conn io.ReadWrite
 	cctx = peer.CtxWithIdentity(cctx, res.Identity)
 	cctx = peer.CtxWithClientVersion(cctx, res.ClientVersion)
 	cctx = peer.CtxWithProtoVersion(cctx, res.ProtoVersion)
-	cctx = ctxWithManagedReadPolicy(cctx, res.ManagedReadPolicy)
-	return cctx, nil
+	return managedtransport.Complete(cctx, permit, res.ManagedReadPolicy)
 }
 
 func (s *secureService) TlsConfig() (*tls.Config, <-chan crypto.PubKey, error) {

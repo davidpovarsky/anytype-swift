@@ -22,6 +22,7 @@ import (
 	"github.com/anyproto/any-sync/app/logger"
 	"github.com/anyproto/any-sync/net/peer"
 	"github.com/anyproto/any-sync/net/secureservice"
+	"github.com/anyproto/any-sync/net/secureservice/managediroh"
 	"github.com/anyproto/any-sync/net/transport"
 	"github.com/anyproto/any-sync/util/crypto"
 )
@@ -467,17 +468,9 @@ func (i *irohTransport) Dial(ctx context.Context, addr string) (mc transport.Mul
 		_ = conn.CloseWithError(closeCodeHandshake, "unexpected endpoint id")
 		return nil, ErrPeerIdMismatched
 	}
-	stream, err := conn.OpenStreamSync(ctx)
-	if err != nil {
-		_ = conn.CloseWithError(closeCodeHandshake, "no handshake stream")
-		return nil, err
-	}
-	defer func() {
-		_ = stream.Close()
-	}()
 	// every iroh handshake proves identities: the endpoint is internet
 	// reachable and admission may depend on the account, not the device
-	cctx, err := i.secure.HandshakeOutbound(secureservice.CtxAllowAccountCheck(ctx), stream, peerId)
+	cctx, err := managediroh.HandshakeOutbound(ctx, i.secure, conn)
 	if err != nil {
 		_ = conn.CloseWithError(closeCodeHandshake, "outbound handshake failed")
 		return nil, err
@@ -615,16 +608,7 @@ func (i *irohTransport) accept(in *goiroh.Incoming, source netip.Addr) {
 		_ = conn.CloseWithError(closeCodeRefused, "refused")
 		return
 	}
-	stream, err := conn.AcceptStream(ctx)
-	if err != nil {
-		l.Info("incoming connection handshake stream error", zap.Error(err))
-		_ = conn.CloseWithError(closeCodeHandshake, "no handshake stream")
-		return
-	}
-	defer func() {
-		_ = stream.Close()
-	}()
-	cctx, err := i.secure.HandshakeInbound(secureservice.CtxAllowAccountCheck(ctx), stream, peerId)
+	cctx, err := managediroh.HandshakeInbound(ctx, i.secure, conn)
 	if err != nil {
 		l.Info("incoming connection handshake error", zap.Error(err))
 		_ = conn.CloseWithError(closeCodeHandshake, "inbound handshake failed")

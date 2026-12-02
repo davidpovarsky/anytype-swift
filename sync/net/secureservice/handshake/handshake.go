@@ -79,8 +79,10 @@ type CredentialChecker interface {
 }
 
 type Result struct {
-	// ManagedReadPolicy is populated only after the original account signature
-	// has been verified. It is a peer claim carried over authenticated TLS.
+	// ManagedReadPolicy is DATA from the original account-signature checker.
+	// Generic callers can supply peer IDs; this result alone therefore grants
+	// no managed authority. Only the concrete encrypted transport join exposes
+	// the connection-bound claim through secureservice.CtxManagedReadPolicy.
 	ManagedReadPolicy string
 	Identity          []byte
 	ProtoVersion      uint32

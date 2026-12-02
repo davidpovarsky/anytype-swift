@@ -6,7 +6,7 @@ import (
 	libp2ppeer "github.com/libp2p/go-libp2p/core/peer"
 	"github.com/tmc/go-iroh/key"
 
-	"github.com/anyproto/any-sync/util/crypto"
+	"github.com/anyproto/any-sync/net/secureservice/managediroh"
 )
 
 // The iroh endpoint id is the device's ed25519 peer key, so the any-sync
@@ -15,16 +15,7 @@ import (
 
 // PeerIdFromEndpointId returns the any-sync peer id of an iroh endpoint.
 func PeerIdFromEndpointId(id key.EndpointID) (string, error) {
-	b := id.Bytes()
-	pub, err := crypto.NewSigningEd25519PubKeyFromBytes(b[:])
-	if err != nil {
-		return "", err
-	}
-	peerId, err := crypto.IdFromSigningPubKey(pub)
-	if err != nil {
-		return "", err
-	}
-	return peerId.String(), nil
+	return managediroh.PeerIDFromEndpointID(id)
 }
 
 // EndpointIdFromPeerId returns the iroh endpoint id of an any-sync peer.
