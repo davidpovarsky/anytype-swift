@@ -107,6 +107,7 @@ def write_json(path, value):
 class OwnedDiskBudget:
     """One sampled allocation baseline for cache, four source roots and evidence."""
     def __init__(self, reservation, evidence):
+        self.deadline = datetime.fromisoformat(reservation['deadlineUTC']).timestamp()
         self.cap = reservation['incrementalDiskBytes']
         self.floor = reservation['systemMarginBytes'] + reservation['remainingPeerGrowthBytes']
         self.evidence = evidence
@@ -366,6 +367,8 @@ def wait_owned_process(command, evidence, name, environment, timeout, resource_r
     log = evidence / (name + '.log')
     samples, timed_out, termination, execution_errors = [], False, [], []
     began = time.monotonic()
+    command_began = None
+    command_timeout = None
     child = None
     pgid = None
 
@@ -414,6 +417,11 @@ def wait_owned_process(command, evidence, name, environment, timeout, resource_r
         log.chmod(0o600)
         try:
             sample('before-launch')
+            # Measurement is part of total phase wall time. The command gets
+            # its own maximum, bounded again by the actual admission deadline.
+            command_timeout = min(timeout, budget.deadline - time.time() - DRAIN_RESERVE_SECONDS)
+            require(command_timeout > 0, 'owned-command-deadline-exhausted-before-launch')
+            command_began = time.monotonic()
             child = subprocess.Popen(command, cwd=WORKSPACE, env=environment, stdout=output,
                                      stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
             pgid = child.pid  # Popen created this new session before returning.
@@ -421,13 +429,13 @@ def wait_owned_process(command, evidence, name, environment, timeout, resource_r
             next_sample = time.monotonic() + 10
             while child.poll() is None:
                 now = time.monotonic()
-                if now - began > timeout:
+                if now - command_began > command_timeout:
                     timed_out = True
                     break
                 if now >= next_sample:
                     sample('during-owned-phase')
                     next_sample = time.monotonic() + 10
-                time.sleep(min(0.2, max(0, timeout - (time.monotonic() - began))))
+                time.sleep(min(0.2, max(0, command_timeout - (time.monotonic() - command_began))))
         except BaseException as error:
             retain_error('owned-phase', error)
         finally:
@@ -450,6 +458,8 @@ def wait_owned_process(command, evidence, name, environment, timeout, resource_r
               'executionError': execution_errors[0] if execution_errors else None,
               'executionErrors': execution_errors,
               'ownedGroupGone': group_gone, 'seconds': time.monotonic() - began,
+              'commandStartOffsetSeconds': command_began - began if command_began is not None else None,
+              'admittedCommandTimeoutSeconds': command_timeout,
               'logSHA256': sha(log.read_bytes()), 'logBytes': log.stat().st_size, 'resources': samples}
     write_json(evidence / (name + '-process.json'), result)
     require(result['exitCode'] == 0 and not timed_out and group_gone and not execution_errors and

@@ -6,6 +6,8 @@ The product/test source remains `b52798514458e719101e4b55402c782aedc6a84a`, base
 
 This Tools-only custody correction follows the frozen preparation commit `6bdcec9a5f547a923cef9dab329e890e53d19f4c`. It changes only the controller, this guide and their two metadata manifests. The original source packet and every selected test remain unchanged. Neither preparation controller has been dispatched.
 
+The command-clock successor follows frozen `a7f56467395aea677b5f9d5121f19a6f08eaf389`. A bounded prelaunch resource observation remains part of total phase wall time, but no longer consumes the command's nominal maximum. Immediately after that observation, the helper recomputes available time from the original absolute admission deadline minus the unchanged125-second finalization reserve; if exhausted, it refuses before spawning. The command clock then starts at launch. Its actual admitted timeout and launch offset are retained. This preserves the same whole-invocation deadline,30-second metadata maximum and original resolver/test maxima without treating a resource measurement as SwiftPM execution.
+
 ## Exact original machinery
 
 | Role | Existing path and provenance |
