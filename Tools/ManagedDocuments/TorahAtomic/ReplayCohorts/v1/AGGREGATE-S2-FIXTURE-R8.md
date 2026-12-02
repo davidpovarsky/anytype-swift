@@ -49,7 +49,7 @@ Read-only callee witnesses:
 | Cached `github.com/anyproto/any-store/v2@v2.5.0/anyenc/compression_type_test.go` | 99–126 | `a672bbdb0c9df56ef65d4d65dce441a9fe04b23895db31c26ce215ce00f82f51` |
 | SDK `internal/nativewire/wire.go` | original `Codec.Encode` and `MarshalCompressed` call | `dab8fa188d13fbe1629c1213198ca404f3c7fbcaf90c04ffd8a85feadb97a21c` |
 | `sync/commonspace/object/tree/objecttree/changebuilder.go` | 227–293; plaintext body 242–243; signing 256–285 | `b473107b7a6c514cae9034f4b9593698e312e9c1b553860304a3177f20d8a57b` |
-| SDK `internal/object/structural_payload_bound.go` | 23–45 | `50a1f871d7f6efbf140c6c34252efa7f96664dc37a5a7638bfcea5d3d30e68aa` |
+| SDK `internal/object/structural_payload_bound.go` | 23–42 | `50a1f871d7f6efbf140c6c34252efa7f96664dc37a5a7638bfcea5d3d30e68aa` |
 | SDK `internal/object/torah_quote_projection.go` | 264–279 and original aggregate traversal | `30f2cecdb3126de47611ec5f6a5b7512f40271778b0852f7f8844c2235e78748` |
 
 The adjacent source receipt retains exact absolute cache paths, byte counts and source excerpts. These are source witnesses, not an independently rerun codec cohort.
