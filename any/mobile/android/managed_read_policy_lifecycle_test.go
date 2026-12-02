@@ -186,7 +186,7 @@ func TestBoundManagedReadPolicyLifecycle(t *testing.T) {
 			companion, err = sdk.Open(ctx, sdkconfig.Config{
 				Storage: sdkconfig.Storage{DataDir: filepath.Join(root, phase.name), Topology: sdkconfig.StorageShared},
 				Network: sdkconfig.Network{NodeConfYAML: nodeconf, ManagedReadPolicy: sdkconfig.ManagedReadPolicyV1},
-			}, boundPolicyIdentity{account: accountSeed, device: private.Seed()})
+			}, boundPolicyIdentity{account: accountSeed, device: private})
 			if err != nil {
 				t.Fatal("open the genuine companion SDK through its original public constructor")
 			}

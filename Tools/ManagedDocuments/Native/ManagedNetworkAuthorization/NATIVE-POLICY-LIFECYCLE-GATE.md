@@ -1,6 +1,6 @@
 # Original bound native policy lifecycle
 
-Status: SOURCE_ONLY_NOT_COMPILED_NOT_RUN.
+Status: corrected fixture source only; successor NOT_RUN. Initial R1 failed before peer negotiation.
 
 Source prerequisite: `3bbfc6252bfbea125d2fea39409b27a23b984de5`, the additive
 original Any configuration, embedded options and mobile ABI forwarding over
@@ -55,12 +55,14 @@ loopback discovery; it supplies no account, credential, managed-policy context,
 native response or authorization. Each running peer is a real original SDK
 owner with its own database. No live coordinator, consensus or relay is used.
 
-The mnemonic, account/device keys and control token are generated and retained
-only in process memory. Test diagnostics never print request/reply bodies,
-credentials or unclassified auth decoder errors. Failure closes the real
-owners and retains their synthetic native database directory; success removes
-it only after both phases have drained and all Go assertions
-have passed. This does not export or introduce a production identity store.
+The fixture generates credential inputs in process memory and writes no
+additional mnemonic, key or token file. Test diagnostics never print
+request/reply bodies, credentials or unclassified auth decoder errors. This
+is a fixture-input and log-redaction claim; it does not assert that the
+original native runtime or device provider has no legitimate private identity
+persistence. Failure closes the real owners and retains their synthetic native
+database directory; success removes it only after both phases have drained
+and all Go assertions have passed. No production identity store is replaced.
 
 ## Future dispatch and limits
 
@@ -78,3 +80,28 @@ selection and regenerated Apple artifacts need their own artifact gate.
 The test proves no live ACL grant/revocation, remote code attestation, remote
 content ACK, three-application integration, E2EE regression cohort or managed
 content peer transfer. Those remain separately attributed acceptance cohorts.
+
+## Retained R1 and narrow source correction
+
+The initial execution at `0e6879f101e8900af8fc14dcf8f4c5bcf5780889`
+failed on opening the genuine companion SDK, after the legacy bound owner had
+started and passed its authenticated health, discovery and P2P observations.
+No secured companion connection or policy result was reached. The original
+runner result, log and synthetic database remain retained; this source change
+neither deletes them nor reclassifies that attempt.
+
+The fixture passed `ed25519.PrivateKey.Seed()` (32 bytes) as DeviceKey. The
+original `anysyncx.loadAccountKeys` calls
+`crypto.NewSigningEd25519PrivKeyFromBytes`, whose original private-key parser
+requires the full 64-byte raw key (or its existing 96-byte redundant form).
+The original `auth.GenerateDeviceKey` contract and accepted SDK peer fixture
+also use the full raw key. The correction passes `private` directly, retaining
+the original in-memory account returned by `auth.DeriveAccount`. No production
+provider, parser, configuration or authorization logic changes.
+
+R1 result SHA-256:
+`af2f3c7d07d66602ddb09ef25429bbc77ea47cc80bfd6fb7c0127a95eb20c4a2`.
+R1 log SHA-256:
+`11547a254ee0ea37a19a3cbf207e483ee3e48ad0af639599b17abeb8eef58856`.
+The integration owner alone may execute the same one selector on this
+corrected source; there is no acceptance result for this successor yet.
