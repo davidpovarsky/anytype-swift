@@ -1,5 +1,9 @@
 package server
 
+// The raw managed-root authorization and retained transport changed after the
+// original acceptance. Select the explicit per-SDK V1 policy for this affected
+// cohort; all existing mutations, assertions, peer owners and discovery remain.
+
 // This targeted successor reuses the original ec3aba18 loopback discovery
 // harness. Only discovery is injected: signed history and the 4 MiB native
 // asset must transfer through actual SDK peers. HTTP authentication is
@@ -93,7 +97,7 @@ func TestUnifiedSignedReceiptsAndLargeAssetsAcrossPeers(t *testing.T) {
 	open := func(folder string, identity unifiedPeerIdentity) *sdk.SDK {
 		owner, err := sdk.Open(ctx, sdkconfig.Config{
 			Storage: sdkconfig.Storage{DataDir: folder, Topology: sdkconfig.StorageShared},
-			Network: sdkconfig.Network{NodeConfYAML: nodeConfig},
+			Network: sdkconfig.Network{NodeConfYAML: nodeConfig, ManagedReadPolicy: sdkconfig.ManagedReadPolicyV1},
 			Types:   serverTypes(), Collections: serverCollections(), Modules: serverModules(),
 		}, identity)
 		require.NoError(t, err)

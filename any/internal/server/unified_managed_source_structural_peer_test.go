@@ -1,5 +1,9 @@
 package server
 
+// The raw managed-root authorization and retained transport changed after the
+// original acceptance. Select the explicit per-SDK V1 policy for this affected
+// cohort; all existing mutations, assertions, peer owners and discovery remain.
+
 // One new real-P2P acceptance for source-v1 structural editing. The original
 // source and asset peer cohorts remain unchanged and are not selected here.
 // Only discovery is injected; two actual SDK databases, signed native trees,
@@ -57,7 +61,7 @@ func TestUnifiedManagedSourceStructuralOfflinePeers(t *testing.T) {
 		require.Nil(t, owners[index], "one original SDK owner per peer slot")
 		owner, err := sdk.Open(ctx, sdkconfig.Config{
 			Storage: sdkconfig.Storage{DataDir: folders[index], Topology: sdkconfig.StorageShared},
-			Network: sdkconfig.Network{NodeConfYAML: nodeConfig},
+			Network: sdkconfig.Network{NodeConfYAML: nodeConfig, ManagedReadPolicy: sdkconfig.ManagedReadPolicyV1},
 			Types:   serverTypes(), Collections: serverCollections(), Modules: serverModules(),
 		}, identities[index])
 		require.NoError(t, err)
