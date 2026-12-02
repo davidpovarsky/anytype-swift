@@ -2,9 +2,9 @@
 import PackageDescription
 import Foundation
 
-let managedUnifiedRuntime = ["verified-unified-managed-v1", "verified-unified-managed-source-v1"].contains(
+let managedUnifiedRuntime = ["verified-unified-managed-v1", "verified-unified-managed-source-v1", "verified-unified-managed-structural-v1"].contains(
     ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
-let unifiedRuntime = ["verified-unified-v1", "verified-unified-managed-v1", "verified-unified-managed-source-v1"].contains(
+let unifiedRuntime = ["verified-unified-v1", "verified-unified-managed-v1", "verified-unified-managed-source-v1", "verified-unified-managed-structural-v1"].contains(
     ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
 
 let package = Package(
