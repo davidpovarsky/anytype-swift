@@ -1,0 +1,254 @@
+#if PINKHA_MANAGED_ORIGINAL_EDITOR
+import Foundation
+import SwiftUI
+import UIKit
+import Services
+import PinkhaAnyHost
+import PinkhaAnyNative
+import UnifiedDocumentsSDK
+
+@MainActor
+private final class ManagedAnyCompleteDrain {
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+    func complete() {
+        let current = waiters; waiters.removeAll()
+        for waiter in current { waiter.resume() }
+    }
+    func wait(for owner: EditorDocumentWriteOwner) async {
+        if owner.isDrained { return }
+        await withCheckedContinuation { waiters.append($0) }
+    }
+}
+
+@MainActor
+private final class ManagedAnyCompleteLifetime {
+    let document: ManagedAnyCompleteDocument
+    let owner: EditorDocumentWriteOwner
+    let drained: ManagedAnyCompleteDrain
+    weak var viewController: UIViewController?
+    private(set) var retired = false
+    var observationTask: Task<Void, Never>?
+
+    init(document: ManagedAnyCompleteDocument, owner: EditorDocumentWriteOwner,
+         drained: ManagedAnyCompleteDrain) {
+        self.document = document; self.owner = owner; self.drained = drained
+    }
+    func revoke() {
+        guard !retired else { return }
+        retired = true; observationTask?.cancel()
+        viewController?.viewIfLoaded?.isUserInteractionEnabled = false
+        owner.retire(); document.retire()
+    }
+    func drain() async {
+        await document.drain()
+        await drained.wait(for: owner)
+        if let observationTask { await observationTask.value }
+    }
+}
+
+/// The CURRENT original EditorPage and UITextView, explicitly using the complete
+/// window after a Torah compound. This mount never starts an engine or creates a
+/// second account/session/journal. The caller retains its original workspace.
+///
+/// Initial mutations are plain body edits only. Exact editable row IDs narrow
+/// the static type list further (including forced-direction/marked refusals).
+/// Every unsupported block and opaque field remains in retainedState.currentRead.
+/// Opening requires the REAL native production qualification/activation gates;
+/// a source profile or DATA vector cannot enable this mount.
+@MainActor
+public final class AnyManagedCompleteOriginalEditorMount {
+    public static let capabilities = UnifiedEditorCapabilities(
+        editorID: "pinkha.original.complete-window.body.v1",
+        editableNativeBlockKinds: ["paragraph", "quote"],
+        readableFormats: ["native-blocks", "inline-markdown"],
+        preservesOpaquePayloads: true)
+    public static let supportsParagraphReturn = false
+    public static let supportsBlockMerge = false
+    public static let supportsRichBodyEditing = false
+
+    public let reference: UnifiedDocumentReference
+    public var viewController: UIViewController { state.viewController }
+    public var editableNativeBlockIDs: Set<String> { lifetime.document.editableBlockIDs }
+    public var pendingOperationID: String? { lifetime.document.pendingOperationID }
+    public var hasUndispatchedDraft: Bool { lifetime.document.hasDrafts }
+    public var hasRefreshFailure: Bool { lifetime.document.hasRefreshFailure }
+    public var isCurrent: Bool {
+        !closed && !lifetime.retired && workspace.isCurrent && lifetime.document.isOpened
+    }
+    public var isObservingNativeChanges: Bool { observing && isCurrent }
+
+    private let workspace: AnyNativeManagedWorkspace
+    private let provider: ManagedAnyCompleteOperationProvider
+    private let lifetime: ManagedAnyCompleteLifetime
+    private let state: EditorPageViewState
+    private let hostUI: ManagedAnyHostUI
+    private let onChange: @MainActor (UnifiedDocumentEditorModeObservation) -> Void
+    private var registration: UUID?
+    private var closed = false
+    private var observing = false
+
+    private init(reference: UnifiedDocumentReference, workspace: AnyNativeManagedWorkspace,
+                 provider: ManagedAnyCompleteOperationProvider, lifetime: ManagedAnyCompleteLifetime,
+                 state: EditorPageViewState, hostUI: ManagedAnyHostUI, registration: UUID,
+                 onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void) {
+        self.reference = reference; self.workspace = workspace; self.provider = provider
+        self.lifetime = lifetime; self.state = state; self.hostUI = hostUI
+        self.registration = registration; self.onChange = onChange
+    }
+
+    public static func open(
+        reference: UnifiedDocumentReference,
+        workspace: AnyNativeManagedWorkspace,
+        host: AnyManagedOriginalEditorHost,
+        displayTitle: String,
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace, reference: reference)
+        let document = try ManagedAnyCompleteDocument(reference: reference, provider: provider,
+            displayTitle: displayTitle, onSaved: onSaved)
+        try await document.open()
+        let data = EditorPageObject(objectId: reference.nativeObjectID, spaceId: reference.scope.spaceID)
+        let drained = ManagedAnyCompleteDrain()
+        let owner: EditorDocumentWriteOwner
+        do {
+            owner = try EditorDocumentWriteOwner(data: data, lifetimeDocument: document,
+                onDrained: { drained.complete() })
+        } catch {
+            document.retire(); await document.drain(); throw error
+        }
+        let lifetime = ManagedAnyCompleteLifetime(document: document, owner: owner, drained: drained)
+        var registration: UUID?
+        do {
+            registration = try workspace.register(revoke: { lifetime.revoke() },
+                                                   drain: { await lifetime.drain() })
+            guard let actualNetworkID = document.boundNetworkID else {
+                throw AnyManagedCompleteEditorFailure.unavailable
+            }
+            try Task.checkCancellation(); try owner.validateDocument(document)
+            let ui = ManagedAnyHostUI(host: host)
+            let unavailable = ManagedAnyUnavailableServices()
+            let input = ManagedAnyCompleteInputReceiver(document: document, owner: owner, host: host)
+            let presentation = EditorPreparedPresentation(
+                settingsMenu: AnyView(EmptyView()),
+                onUnsupportedAction: host.onUnsupportedAction,
+                onBack: host.onCloseRequested, onBackToRoot: host.onCloseRequested,
+                onTitle: { host.onUnsupportedAction("documentTitleAction") },
+                onSyncStatus: { host.onUnsupportedAction("peerConvergenceStatus") },
+                onAppear: { _ in }, onDisappear: { _ in }, onHanlin: nil, onMiniApps: nil)
+            let services = EditorPageServiceDependencies(
+                networkID: { actualNetworkID },
+                audioSessionService: AudioSessionService(),
+                blockService: unavailable, blockTableService: unavailable,
+                bookmarkService: unavailable, defaultObjectCreationService: unavailable,
+                detailsService: unavailable,
+                destinationDocument: { _, _ in
+                    throw AnyManagedCompleteEditorFailure.unsupportedAction("crossDocumentWrite")
+                },
+                fileActionsService: unavailable,
+                keyboardInsertedBlocksStorage: KeyboardInsertedBlocksStorage(),
+                legacyNavigationContext: ui, legacySetObjectCreationSettingsCoordinator: ui,
+                legacyTemplatesCoordinator: ui, legacyToastPresenter: ui,
+                objectActionsService: unavailable, objectDateByTimestampService: unavailable,
+                objectHeaderUploadingService: nil, objectTypeProvider: nil, participantsStorage: nil,
+                pasteboardBlockDocumentService: nil, pasteboardBlockService: nil,
+                publishedUrlBuilder: nil, publishingService: unavailable, searchService: unavailable,
+                templatesService: unavailable, templatesSubscription: nil, textServiceHandler: input,
+                typesService: unavailable, quickCaptureTypeSuggestionService: nil,
+                mentionObjectsService: unavailable, spaceViewsStorage: nil, presentation: presentation,
+                localEvents: input, localTextDrafts: input,
+                blockPublicationLifetime: document.editorWriteLifetime,
+                permitsEmptyBlockIdentityFork: false, permitsBlockCreation: false, textRowObjectLinks: nil)
+            let state = try EditorPageModuleAssembly().buildStateModel(
+                data: data, preparedDocument: document, owner: owner,
+                serviceDependencies: services, output: ui, showHeader: true, torahSession: nil)
+            try Task.checkCancellation(); try owner.validateDocument(document)
+            guard workspace.isCurrent, let registration else { throw AnyManagedCompleteEditorFailure.retired }
+            ui.presenter = state.viewController; lifetime.viewController = state.viewController
+            let mount = AnyManagedCompleteOriginalEditorMount(reference: reference, workspace: workspace,
+                provider: provider, lifetime: lifetime, state: state, hostUI: ui,
+                registration: registration, onChange: onChange)
+            mount.startObserving()
+            return mount
+        } catch {
+            lifetime.revoke(); await lifetime.drain()
+            if let registration { workspace.unregister(registration) }
+            throw error
+        }
+    }
+
+    public func retainedState() throws -> AnyManagedCompleteEditorRetainedState {
+        try lifetime.document.retainedState()
+    }
+
+    public func refresh() async throws {
+        try requireCurrent(); try lifetime.owner.validateDocument(lifetime.document)
+        try await lifetime.document.refreshFromNative()
+        try requireCurrent(); try lifetime.owner.validateDocument(lifetime.document)
+    }
+
+    /// Uses only the original journal's retained request/proposal and native
+    /// status. A captured/refused/absent operation remains unresolved.
+    public func reconcilePendingBodyEdit(operationID: String) async throws {
+        try requireCurrent(); try lifetime.owner.validateDocument(lifetime.document)
+        let document = lifetime.document
+        defer { document.finishReconciliation() }
+        let observed = try await lifetime.owner.performRead(
+            contextId: reference.nativeObjectID, spaceId: reference.scope.spaceID
+        ) {
+            try await document.reconcilePending(operationID: operationID)
+        }
+        try requireCurrent(); try lifetime.owner.validateDocument(document)
+        _ = try document.accept(.observed(observed))
+    }
+
+    public func resumeObservationAfterReconnect() async throws {
+        try requireCurrent(); try await provider.validate(); try requireCurrent()
+        if pendingOperationID == nil && !hasUndispatchedDraft { try await refresh() }
+        if !observing { startObserving() }
+    }
+
+    public func close() async throws {
+        guard !closed else { return }
+        guard pendingOperationID == nil, !hasUndispatchedDraft else {
+            throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+        }
+        lifetime.revoke(); await lifetime.drain()
+        try await lifetime.document.close()
+        if let registration { workspace.unregister(registration); self.registration = nil }
+        closed = true
+    }
+
+    private func startObserving() {
+        guard !observing else { return }
+        observing = true
+        let provider = provider
+        lifetime.observationTask = Task { @MainActor [weak self] in
+            defer { self?.observing = false }
+            do {
+                try await provider.observe { [weak self] observed in
+                    guard let self else { throw AnyManagedCompleteEditorFailure.retired }
+                    try await self.receive(observed)
+                }
+            } catch is CancellationError {
+                // The existing presentation owner awaits this task during drain.
+            } catch {
+                guard let self, isCurrent else { return }
+                hostUI.report(error)
+            }
+        }
+    }
+
+    private func receive(_ observed: UnifiedDocumentEditorModeObservation) async throws {
+        try requireCurrent()
+        try await lifetime.document.receiveMode(observed)
+        try requireCurrent()
+        onChange(observed)
+    }
+
+    private func requireCurrent() throws {
+        try Task.checkCancellation()
+        guard isCurrent else { throw AnyManagedCompleteEditorFailure.retired }
+    }
+}
+#endif

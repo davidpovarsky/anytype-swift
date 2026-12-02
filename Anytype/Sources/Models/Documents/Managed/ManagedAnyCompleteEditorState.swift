@@ -1,0 +1,235 @@
+#if PINKHA_MANAGED_ORIGINAL_EDITOR
+import Foundation
+import PinkhaAnyEngine
+import PinkhaAnyHost
+import Services
+import ProtobufMessages
+import SwiftProtobuf
+import UnifiedDocumentsSDK
+
+public enum AnyManagedCompleteEditorFailure: Error, Sendable {
+    case retired, wrongDocument, unavailable, staleCapture, unresolvedInput
+    case unsupportedBody(String), unsupportedAction(String), invalidSavedEvidence
+    case retainedInputRequiresResolution, inputLimit
+}
+
+/// Exact accepted UIKit input and its original native base. This is a retained
+/// local draft, not a prepared native operation or permission to write.
+public struct AnyManagedCompleteEditorDraft: Sendable {
+    public let base: AnyTorahQuoteRead
+    public let nativeBlockID: String
+    public let text: String
+    public let originalMarks: Data
+    public let selectionUTF16: NSRange
+    public let isComposing: Bool
+    public let revision: UInt64
+}
+
+/// A current verified local-native body save. It does not claim remote/global
+/// convergence or that a later visible draft has also been saved.
+public struct AnyManagedCompleteEditorSaved: Sendable {
+    public let reference: UnifiedDocumentReference
+    public let operationID: String
+    public let historicalChangeID: String
+    public let nativeReceipt: AnyJSON
+    public let currentRead: AnyTorahQuoteRead
+    public let hasUndispatchedInput: Bool
+}
+
+public struct AnyManagedCompleteEditorRetainedState: Sendable {
+    public let reference: UnifiedDocumentReference
+    public let currentRead: AnyTorahQuoteRead?
+    public let nativeCapabilities: AnyStructuralCompleteWindowCapabilities?
+    public let pendingRequest: AnyJSON?
+    public let retainedNativeInput: AnyStructuralCompleteRetainedInput?
+    public let lastNativeObservation: AnyStructuralCompleteOperationObservation?
+    public let drafts: [AnyManagedCompleteEditorDraft]
+    public let refreshRequired: Bool
+}
+
+struct ManagedAnyCompleteReadObservation: Sendable {
+    let reference: UnifiedDocumentReference
+    let ownerGeneration: UUID
+    let engineStartedAt: String
+    let networkID: String
+    let capabilities: AnyStructuralCompleteWindowCapabilities
+    let read: AnyTorahQuoteRead
+    let pending: AnyStructuralCompleteRetainedInput?
+}
+
+struct ManagedAnyCompleteWriteObservation: Sendable {
+    let native: AnyStructuralCompleteOperationObservation
+    let retained: AnyStructuralCompleteRetainedInput
+    let current: ManagedAnyCompleteReadObservation?
+}
+
+struct ManagedAnyCompleteCapture: Sendable {
+    let input: EditorCapturedTextInput
+    let base: ManagedAnyCompleteReadObservation
+    let revision: UInt64
+
+    func publicDraft() throws -> AnyManagedCompleteEditorDraft {
+        .init(base: base.read, nativeBlockID: input.blockID, text: input.value.text,
+              originalMarks: try input.value.marks.serializedData(),
+              selectionUTF16: input.selection, isComposing: input.isComposing, revision: revision)
+    }
+}
+
+struct ManagedAnyCompletePending: Sendable {
+    let request: AnyJSON
+    let capture: ManagedAnyCompleteCapture?
+    var retained: AnyStructuralCompleteRetainedInput?
+    var observation: AnyStructuralCompleteOperationObservation?
+
+    var operationID: String? { request["Request"]?["OperationID"]?.string }
+}
+
+enum ManagedAnyCompleteDispatch: Sendable {
+    case deferred
+    case unchanged(ManagedAnyCompleteCapture)
+    case observed(ManagedAnyCompleteWriteObservation)
+}
+
+/// Pure identity/readback joins. These functions neither send nor observe an
+/// ACK and cannot grant a capability. Live save delivery additionally requires
+/// the provider's actual Store observation and current original owner.
+enum ManagedAnyCompleteEvidence {
+    static func exact(_ a: String, _ b: String) -> Bool { a.utf8.elementsEqual(b.utf8) }
+
+    static func bytes(_ value: AnyJSON) throws -> Data {
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        let data = try encoder.encode(value)
+        guard data.count <= 16 << 20 else { throw AnyManagedCompleteEditorFailure.inputLimit }
+        return data
+    }
+
+    static func same(_ a: AnyJSON, _ b: AnyJSON) throws -> Bool { try bytes(a) == bytes(b) }
+
+    static func frontier(_ values: [String]) throws -> Set<Data> {
+        let items = values.map { Data($0.utf8) }
+        guard !items.isEmpty, items.count <= 32, Set(items).count == items.count else {
+            throw AnyManagedCompleteEditorFailure.staleCapture
+        }
+        return Set(items)
+    }
+
+    static func sameBase(_ a: AnyTorahQuoteRead, _ b: AnyTorahQuoteRead) throws -> Bool {
+        guard exact(a.editor.epochCID, b.editor.epochCID),
+              exact(a.editor.seedCID, b.editor.seedCID),
+              exact(a.editor.seedSHA256, b.editor.seedSHA256),
+              exact(a.editor.projectionSHA256, b.editor.projectionSHA256) else { return false }
+        return try frontier(a.editor.frontier) == frontier(b.editor.frontier)
+    }
+
+    static func requireWriter(_ value: AnyStructuralCompleteWindowCapabilities) throws {
+        guard value.serviceAvailable, value.quoteReadServiceAvailable else {
+            throw AnyStructuralEditorError.unavailable
+        }
+        guard value.originalRuntimeQualified, value.keyboardActivated,
+              value.runtimeQualified, value.activated else {
+            throw AnyStructuralEditorError.unqualifiedRuntime
+        }
+    }
+
+    static func validateVisibleInput(_ value: EditorCapturedTextInput, allowComposition: Bool) throws {
+        guard value.value.text.utf8.count <= 65_536, !value.value.text.utf8.contains(0),
+              value.selection.location >= 0, value.selection.length >= 0,
+              value.selection.location <= value.value.text.utf16.count,
+              value.selection.length <= value.value.text.utf16.count - value.selection.location,
+              value.value.marks.marks.isEmpty, value.value.marks.unknownFields == .init() else {
+            throw AnyManagedCompleteEditorFailure.unsupportedBody(value.blockID)
+        }
+        if value.isComposing {
+            guard allowComposition else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+            return
+        }
+        _ = try AnyInlineMarkdown(literal: value.value.text).sourceRange(for: value.selection)
+        let literal = AnyInlineMarkdown(value.value.text)
+        guard literal.isEditable, exact(literal.display, value.value.text) else {
+            throw AnyManagedCompleteEditorFailure.unsupportedBody(value.blockID)
+        }
+    }
+
+    static func requireRetained(_ retained: AnyStructuralCompleteRetainedInput,
+                                request: AnyJSON) throws {
+        guard let operation = request["Request"]?["OperationID"]?.string,
+              request["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+              request["Request"]?["Contract"]?.string == AnyStructuralContract.keyboard,
+              request["Request"]?["Action"]?.string == AnyStructuralKeyboardAction.edit.rawValue,
+              exact(operation, retained.operationID),
+              try same(retained.request, request) else {
+            throw AnyManagedCompleteEditorFailure.staleCapture
+        }
+        if let proposal = retained.proposal {
+            guard proposal["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+                  let echoed = proposal["Request"], try same(echoed, request),
+                  let input = proposal["Input"]?["Input"],
+                  proposal["Input"]?["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+                  input["Contract"]?.string == AnyStructuralContract.service,
+                  input["Binding"]?["OperationID"]?.string == operation,
+                  input["EpochCID"] == request["Request"]?["EpochCID"] else {
+                throw AnyManagedCompleteEditorFailure.staleCapture
+            }
+        }
+    }
+
+    /// An actual signed/native-observed DATA record must join the same retained
+    /// proposal and current native read. No synthetic transport envelope is made.
+    static func requireRecordReadback(request: AnyJSON, proposal: AnyJSON,
+                                      receipt: AnyJSON, read: AnyTorahQuoteRead,
+                                      reference: UnifiedDocumentReference) throws -> String {
+        guard request["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+              let keyboard = request["Request"],
+              keyboard["Contract"]?.string == AnyStructuralContract.keyboard,
+              keyboard["Action"]?.string == AnyStructuralKeyboardAction.edit.rawValue,
+              let operation = keyboard["OperationID"]?.string,
+              proposal["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+              let echoed = proposal["Request"], try same(echoed, request),
+              receipt["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+              let record = receipt["Record"], record["Contract"]?.string == AnyStructuralContract.service,
+              record["NativeRecordObserved"]?.bool == true,
+              let changeID = record["ChangeID"]?.string, !changeID.isEmpty,
+              let binding = record["Binding"],
+              binding["OperationID"]?.string == operation,
+              binding["AccountID"]?.string.map({ exact($0, reference.scope.accountID) }) == true,
+              binding["SpaceID"]?.string.map({ exact($0, reference.scope.spaceID) }) == true,
+              binding["ObjectID"]?.string.map({ exact($0, reference.nativeObjectID) }) == true,
+              let originalBinding = proposal["Input"]?["Input"]?["Binding"],
+              try same(binding, originalBinding),
+              record["EpochCID"] == keyboard["EpochCID"],
+              record["SeedActivationCID"]?.string.map({ exact($0, read.editor.seedCID) }) == true,
+              record["SeedSHA256"]?.string == read.editor.seedSHA256,
+              let outcome = try read.editor.outcome(changeID),
+              outcome["Status"]?.string == "applied-provisionally",
+              try AnyStructuralKeyboardInput.matchesReadback(read.editor, request: keyboard,
+                  focusID: keyboard["BlockID"]?.string) else {
+            throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
+        }
+        return changeID
+    }
+
+    static func requireSaved(_ value: ManagedAnyCompleteWriteObservation,
+                             request: AnyJSON, reference: UnifiedDocumentReference) throws
+        -> (String, AnyJSON, AnyTorahQuoteRead) {
+        try requireRetained(value.retained, request: request)
+        guard value.native.phase == .verifiedProvisional,
+              value.native.nativeFailure == nil, value.native.currentReadError == nil,
+              exact(value.native.operationID, value.retained.operationID),
+              let current = value.current, current.reference == reference,
+              let nativeCurrent = value.native.current,
+              try sameBase(current.read, nativeCurrent),
+              let receipt = value.native.receipt, let proposal = value.retained.proposal else {
+            throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
+        }
+        try requireWriter(current.capabilities)
+        let changeID = try requireRecordReadback(request: request, proposal: proposal,
+            receipt: receipt, read: current.read, reference: reference)
+        guard value.native.historicalChangeID.map({ exact($0, changeID) }) == true,
+              let expected = try current.read.editor.outcome(changeID),
+              let observed = value.native.outcome, try same(expected, observed) else {
+            throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
+        }
+        return (changeID, receipt, current.read)
+    }
+}
+#endif

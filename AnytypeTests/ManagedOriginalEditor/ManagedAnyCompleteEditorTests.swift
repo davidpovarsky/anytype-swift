@@ -1,0 +1,266 @@
+#if PINKHA_MANAGED_ORIGINAL_EDITOR
+import Foundation
+import UIKit
+import XCTest
+import PinkhaAnyEngine
+@testable import PinkhaAnyHost
+import PinkhaKit
+import ProtobufMessages
+import Services
+import UnifiedDocumentsSDK
+@testable import PinkhaAnyOriginalEditor
+
+/// Original UI capture and native DATA/journal boundaries only. No engine is
+/// opened, no capability is granted, no HTTP envelope/ACK is fabricated, and no
+/// Store observation is manufactured. A real onSaved callback needs the later
+/// separately admitted production-mount/native-artifact gate.
+@MainActor
+final class ManagedAnyCompleteEditorTests: XCTestCase {
+    func testActualUIKitCapturePreservesSelectionAndDefersMarkedInput() async throws {
+        let corpus = try ManagedAnyCompleteVectorCorpus()
+        let item = try XCTUnwrap(corpus.cases.first)
+        let f = try CompleteRendererCase(item: item, gateInput: corpus.gateInputSHA256)
+        let blockID = try XCTUnwrap(item.value("request")["Request"]?.requireString("BlockID"))
+        let view = UITextView(frame: .init(x: 0, y: 0, width: 320, height: 100))
+        let original = "א😀ב e\u{0301}"
+        view.attributedText = NSAttributedString(string: original)
+        view.selectedRange = .init(location: 1, length: 2)
+        let captured = EditorCapturedTextInput.capture(
+            contextID: f.objectID, blockID: blockID, textView: view)
+        XCTAssertEqual(Data(captured.value.text.utf8), Data(original.utf8))
+        XCTAssertEqual(captured.selection, NSRange(location: 1, length: 2))
+        XCTAssertFalse(captured.isComposing)
+        try ManagedAnyCompleteEvidence.validateVisibleInput(captured, allowComposition: false)
+        let input = try AnyStructuralCompleteKeyboardInput(read: f.before, objectID: f.objectID,
+            blockID: blockID, action: .edit, draft: captured.value.text,
+            selection: captured.selection, revision: 1, isComposing: captured.isComposing)
+        XCTAssertEqual(input.original.request["SelectionUTF16"], .integer(1))
+        XCTAssertEqual(input.original.request["SelectionLengthUTF16"], .integer(2))
+        XCTAssertEqual(Data(try input.original.request.requireString("DraftText").utf8), Data(original.utf8))
+
+        // A queued capture does not reread a reused or subsequently edited view.
+        view.attributedText = NSAttributedString(string: "later buffer")
+        view.selectedRange = .init(location: 0, length: 0)
+        XCTAssertEqual(Data(captured.value.text.utf8), Data(original.utf8))
+        XCTAssertEqual(captured.selection, NSRange(location: 1, length: 2))
+        let splitScalar = EditorCapturedTextInput(contextID: f.objectID, blockID: blockID,
+            value: captured.value, selection: .init(location: 2, length: 0), isComposing: false)
+        XCTAssertThrowsError(try ManagedAnyCompleteEvidence.validateVisibleInput(splitScalar, allowComposition: false))
+
+        // Use UIKit's ACTUAL marked range; absence is a failed control, never a
+        // hand-set isComposing flag or an alternate test-only IME implementation.
+        view.text = "אב"
+        view.selectedRange = .init(location: 1, length: 0)
+        view.setMarkedText("文", selectedRange: .init(location: 1, length: 0))
+        XCTAssertNotNil(view.markedTextRange)
+        let marked = EditorCapturedTextInput.capture(
+            contextID: f.objectID, blockID: blockID, textView: view)
+        XCTAssertTrue(marked.isComposing)
+        XCTAssertEqual(marked.selection, view.selectedRange)
+        try ManagedAnyCompleteEvidence.validateVisibleInput(marked, allowComposition: true)
+        XCTAssertThrowsError(try AnyStructuralCompleteKeyboardInput(read: f.before, objectID: f.objectID,
+            blockID: blockID, action: .edit, draft: marked.value.text,
+            selection: marked.selection, revision: 2, isComposing: marked.isComposing))
+
+        // Exercise the SAME optional-input gate and original row queue. This
+        // counter is UI dispatch DATA, not a native Store or a saved callback.
+        let queue = PinkhaSerialTextEditQueue()
+        var dispatches: [Data] = []
+        let composingSubmission = EditorCapturedTextSubmission(input: marked) {
+            dispatches.append(Data(marked.value.text.utf8)); return true
+        }
+        let deferred = queue.enqueue { try await composingSubmission.dispatchAcceptedInput() }
+        try await deferred.value
+        XCTAssertTrue(dispatches.isEmpty)
+        XCTAssertTrue(queue.hasPendingChanges)
+
+        view.unmarkText()
+        XCTAssertNil(view.markedTextRange)
+        let finished = EditorCapturedTextInput.capture(
+            contextID: f.objectID, blockID: blockID, textView: view)
+        XCTAssertFalse(finished.isComposing)
+        let accepted = EditorCapturedTextSubmission(input: finished) {
+            dispatches.append(Data(finished.value.text.utf8)); return true
+        }
+        let dispatched = queue.enqueue { try await accepted.dispatchAcceptedInput() }
+        // Mutation after enqueue cannot change the value crossing that boundary.
+        view.text = "reused again"
+        try await dispatched.value
+        try await queue.drain()
+        XCTAssertEqual(dispatches, [Data(finished.value.text.utf8)])
+        XCTAssertFalse(queue.hasPendingChanges)
+    }
+
+    func testCompleteProjectionRetainsOpaqueSourceAndHistoricalQuoteAfterBodyEdit() throws {
+        let corpus = try ManagedAnyCompleteVectorCorpus()
+        for item in corpus.cases {
+            let f = try CompleteRendererCase(item: item, gateInput: corpus.gateInputSHA256)
+            let blockID = try XCTUnwrap(item.value("request")["Request"]?.requireString("BlockID"))
+            let before = try ManagedAnyCompleteProjection(read: f.before, reference: f.reference, title: "מקור")
+            let after = try ManagedAnyCompleteProjection(read: f.after, reference: f.reference, title: "מקור")
+            let reopened = try ManagedAnyCompleteProjection(read: f.reopened, reference: f.reference, title: "מקור")
+            for (projection, read) in [(before, f.before), (after, f.after), (reopened, f.reopened)] {
+                XCTAssertEqual(projection.children.map { Data($0.id.utf8) },
+                    read.editor.blocks.map { Data($0.id.utf8) })
+                XCTAssertEqual(try completeRendererVectorJSONBytes(projection.retainedRead.native.original),
+                    try completeRendererVectorJSONBytes(read.native.original))
+                XCTAssertEqual(try completeRendererVectorJSONBytes(projection.retainedRead.editor.original),
+                    try completeRendererVectorJSONBytes(read.editor.original))
+                XCTAssertEqual(projection.retainedRead.editor.blocks.map(\.canonicalContent),
+                    read.editor.blocks.map(\.canonicalContent))
+                XCTAssertTrue(projection.editableIDs.contains(blockID))
+                let quote = try XCTUnwrap(projection.children.first { $0.id == blockID })
+                guard case let .text(text) = quote.content else { return XCTFail("Original quote row absent") }
+                XCTAssertEqual(text.contentType, .quote)
+                XCTAssertEqual(Data(text.text.utf8), Data(try XCTUnwrap(read.editor.block(blockID)).rawText.utf8))
+
+                // This genuine corpus includes an opaque original paragraph
+                // style. Keep its original row and bytes; never flatten it into
+                // a writable plain paragraph or parse its anyenc in Swift.
+                let unsupported = try XCTUnwrap(read.editor.blocks.first {
+                    $0.type == "paragraph" && $0.paragraphStyle == nil
+                })
+                let retained = try XCTUnwrap(projection.children.first { $0.id == unsupported.id })
+                XCTAssertEqual(retained.content, .unsupported)
+                XCTAssertFalse(projection.editableIDs.contains(unsupported.id))
+                XCTAssertEqual(try XCTUnwrap(projection.retainedRead.editor.block(unsupported.id)).canonicalContent,
+                    unsupported.canonicalContent)
+            }
+            let oldEffect = try XCTUnwrap(f.before.native.effects.first)
+            let newEffect = try XCTUnwrap(f.after.native.effects.first)
+            XCTAssertEqual(try completeRendererVectorJSONBytes(oldEffect.original),
+                try completeRendererVectorJSONBytes(newEffect.original))
+            XCTAssertEqual(oldEffect.sourceCaptureBytes, newEffect.sourceCaptureBytes)
+            XCTAssertEqual(Data(oldEffect.sourceSHA256.utf8), Data(newEffect.sourceSHA256.utf8))
+            XCTAssertNotEqual(newEffect.quoteUTF8, Data(try XCTUnwrap(f.after.editor.block(blockID)).rawText.utf8))
+            XCTAssertEqual(AnyManagedCompleteOriginalEditorMount.capabilities.editableNativeBlockKinds,
+                ["paragraph", "quote"])
+            XCTAssertFalse(AnyManagedCompleteOriginalEditorMount.supportsParagraphReturn)
+            XCTAssertFalse(AnyManagedCompleteOriginalEditorMount.supportsBlockMerge)
+            XCTAssertFalse(AnyManagedCompleteOriginalEditorMount.supportsRichBodyEditing)
+        }
+    }
+
+    func testOriginalPendingProposalColdReopenAndCurrentReadbackStayBound() throws {
+        #if DEBUG && canImport(Darwin)
+        let corpus = try ManagedAnyCompleteVectorCorpus()
+        let parent = FileManager.default.temporaryDirectory.appendingPathComponent(
+            "pro02-complete-editor-component-" + UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false,
+            attributes: [.posixPermissions: 0o700])
+        var completed = false
+        defer {
+            if completed && testRun?.totalFailureCount == 0 {
+                try? FileManager.default.removeItem(at: parent)
+            } else {
+                print("Complete editor component journal retained: " + parent.path)
+            }
+        }
+        for item in corpus.cases {
+            let f = try CompleteRendererCase(item: item, gateInput: corpus.gateInputSHA256)
+            let operationID = try item.binding.requireString("OperationID")
+            let request = try item.value("request"), proposal = try item.value("proposal")
+            let local = parent.appendingPathComponent(item.rootKind, isDirectory: true)
+            try FileManager.default.createDirectory(at: local, withIntermediateDirectories: false,
+                attributes: [.posixPermissions: 0o700])
+            func open() throws -> AnyStructuralIntentJournal {
+                // Local component file scope only; the corpus has no network
+                // binding and this string cannot confer native authority.
+                try .openForTesting(workspace: f.workspace,
+                    networkID: "component-custody-" + corpus.gateInputSHA256, parent: local)
+            }
+            var journal: AnyStructuralIntentJournal? = try open()
+            try journal!.reserve(objectID: f.objectID, operationID: operationID,
+                kind: AnyStructuralCompleteWindowContract.contract, request: request)
+            try journal!.bindInput(proposal, role: "complete-window", operationID: operationID)
+            try journal!.mark("pending", operationID: operationID)
+            weak var previousOwner = journal
+            journal = nil
+            XCTAssertNil(previousOwner, "The real original flock must be released before cold reopen")
+            journal = try open()
+            let pending = try XCTUnwrap(journal!.unresolved(objectID: f.objectID))
+            XCTAssertEqual(pending.state, "pending")
+            XCTAssertEqual(try completeRendererVectorJSONBytes(pending.request),
+                try completeRendererVectorJSONBytes(request))
+            let retainedProposal = try XCTUnwrap(pending.inputs["complete-window"])
+            XCTAssertEqual(try completeRendererVectorJSONBytes(retainedProposal),
+                try completeRendererVectorJSONBytes(proposal))
+            XCTAssertTrue(pending.observations.isEmpty, "No native observation is fabricated by this test")
+            let retained = AnyStructuralCompleteRetainedInput(operationID: pending.operationID,
+                request: pending.request, proposal: retainedProposal,
+                state: pending.state, nativeObservations: [])
+            try ManagedAnyCompleteEvidence.requireRetained(retained, request: request)
+
+            // A new visible draft cannot alter the operation already retained.
+            let changedKeyboard = try completeRendererVectorReplacing(XCTUnwrap(request["Request"]),
+                "DraftText", with: .string("different accepted DATA"))
+            let changedRequest = try completeRendererVectorReplacing(request, "Request", with: changedKeyboard)
+            XCTAssertThrowsError(try ManagedAnyCompleteEvidence.requireRetained(retained, request: changedRequest))
+            XCTAssertThrowsError(try journal!.reserve(objectID: f.objectID, operationID: operationID,
+                kind: AnyStructuralCompleteWindowContract.contract, request: changedRequest)) {
+                XCTAssertEqual($0 as? AnyStructuralEditorError, .staleInput)
+            }
+            XCTAssertEqual(try completeRendererVectorJSONBytes(journal!.entry(operationID).request),
+                try completeRendererVectorJSONBytes(request))
+
+            // These are the unmodified native exporter roles. This pure join
+            // neither injects them into the journal nor calls onSaved; the live
+            // provider must additionally deliver verifiedProvisional after its
+            // original Store and write-owner postflights.
+            let stored = try item.value("stored")
+            let changeID = try ManagedAnyCompleteEvidence.requireRecordReadback(
+                request: request, proposal: proposal, receipt: stored, read: f.after, reference: f.reference)
+            XCTAssertEqual(Data(changeID.utf8),
+                Data(try XCTUnwrap(stored["Record"]?.requireString("ChangeID")).utf8))
+            _ = try ManagedAnyCompleteEvidence.requireRecordReadback(request: request, proposal: proposal,
+                receipt: item.value("statusAfterReopen"), read: f.reopened, reference: f.reference)
+            XCTAssertThrowsError(try ManagedAnyCompleteEvidence.requireRecordReadback(
+                request: request, proposal: proposal, receipt: item.value("prepared"),
+                read: f.after, reference: f.reference))
+            XCTAssertThrowsError(try ManagedAnyCompleteEvidence.requireRecordReadback(
+                request: request, proposal: proposal, receipt: stored, read: f.before, reference: f.reference))
+            XCTAssertThrowsError(try ManagedAnyCompleteEvidence.requireRecordReadback(
+                request: changedRequest, proposal: proposal, receipt: stored,
+                read: f.after, reference: f.reference))
+            let other = try XCTUnwrap(corpus.cases.first { $0.rootKind != item.rootKind })
+            XCTAssertThrowsError(try ManagedAnyCompleteEvidence.requireRecordReadback(
+                request: request, proposal: proposal, receipt: other.value("stored"),
+                read: f.after, reference: f.reference))
+            XCTAssertTrue(try journal!.entry(operationID).observations.isEmpty)
+            journal = nil
+        }
+        completed = true
+        #else
+        throw ManagedAnyCompleteVectorFailure.genuineDarwinJournalRequired
+        #endif
+    }
+}
+
+private struct CompleteRendererCase {
+    let workspace: AnyTorahWorkspace
+    let objectID: String
+    let reference: UnifiedDocumentReference
+    let before: AnyTorahQuoteRead
+    let after: AnyTorahQuoteRead
+    let reopened: AnyTorahQuoteRead
+
+    init(item: ManagedAnyCompleteVectorCorpus.RootCase, gateInput: String) throws {
+        workspace = try AnyTorahWorkspace(accountID: item.binding.requireString("AccountID"),
+            spaceID: item.binding.requireString("SpaceID"))
+        objectID = try item.binding.requireString("ObjectID")
+        let scope = try UnifiedDocumentScope(accountID: workspace.accountID,
+            workspaceID: "renderer-component-" + gateInput, spaceID: workspace.spaceID)
+        // Logical ID and workspaceID are component-only reference DATA. Native
+        // account, Space, object, operation and all signed bodies stay original.
+        reference = try UnifiedDocumentReference(scope: scope,
+            logicalID: UUID(uuidString: "981afcc8-90bb-41cb-8a8a-5810d9b93db7")!,
+            nativeObjectID: objectID)
+        before = try AnyTorahQuoteRead(item.value("beforeRead"), workspace: workspace,
+            objectID: objectID, expectedEpoch: item.epochCID)
+        after = try AnyTorahQuoteRead(item.value("read"), workspace: workspace,
+            objectID: objectID, expectedEpoch: item.epochCID)
+        reopened = try AnyTorahQuoteRead(item.value("readAfterReopen"), workspace: workspace,
+            objectID: objectID, expectedEpoch: item.epochCID)
+    }
+}
+#endif

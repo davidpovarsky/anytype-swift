@@ -378,6 +378,18 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         onEnterSelectionMode(info)
     }
 
+    private var capturedTextInput: (any EditorCapturedTextInputHandling)? {
+        localTextDrafts as? any EditorCapturedTextInputHandling
+    }
+
+    /// The optional complete-window route narrows this original UI. Callers
+    /// without it retain every existing callback and queue below.
+    private func refuseUncapturedMutation(_ action: String) -> Bool {
+        guard let capturedTextInput else { return false }
+        capturedTextInput.refuseTextAction(action)
+        return true
+    }
+
     private func accessoryConfiguration(using textView: UITextView) -> TextViewAccessoryConfiguration {
         TextViewAccessoryConfiguration(
             textView: textView,
@@ -393,6 +405,27 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         replacementText: String,
         range: NSRange
     ) -> Bool {
+        if let capturedTextInput {
+            guard capturedTextInput.permitsAcceptedText(contextID: document.objectId, blockID: info.id) else {
+                capturedTextInput.refuseTextAction("rowNotReady")
+                return false
+            }
+            guard !replacementText.contains("\n"), !replacementText.contains("\r") else {
+                capturedTextInput.refuseTextAction("paragraphReturn")
+                return false
+            }
+            let current = textView.attributedText.string as NSString
+            guard range.location >= 0, range.length >= 0,
+                  range.location <= current.length, range.length <= current.length - range.location,
+                  replacementText.utf8.count <= 65_536, !replacementText.utf8.contains(0),
+                  current.replacingCharacters(in: range, with: replacementText).utf8.count <= 65_536 else {
+                capturedTextInput.refuseTextAction("bodyLimitOrSelection")
+                return false
+            }
+            // UIKit owns the accepted text and IME. Do not turn its text into
+            // an automatic Markdown, relation, mention, bookmark or block action.
+            return true
+        }
         changeType = textView
             .textChangeType(changeTextRange: range, replacementText: replacementText)
         
@@ -634,6 +667,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func shouldPaste(range: NSRange, textView: UITextView) -> Bool {
+        if refuseUncapturedMutation("paste") { return false }
         guard pasteboardService != nil else { return false }
 
         if pasteboardService?.hasValidURL == true {
@@ -689,6 +723,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func cut(range: NSRange) {
+        if refuseUncapturedMutation("cut") { return }
         guard !isVirtualUnmaterialized else { return }
         guard let pasteboardService else {
             onUnsupportedAction?("richPasteboard")
@@ -700,11 +735,13 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func createEmptyBlock() {
+        if refuseUncapturedMutation("createBlock") { return }
         guard !isVirtualUnmaterialized else { return }
         actionHandler.createEmptyBlock(parentId: info.id)
     }
 
     private func handleKeyboardAction(action: CustomTextView.KeyboardAction, textView: UITextView) {
+        if refuseUncapturedMutation("structuralKeyboardAction") { return }
         if textEditQueue.hasPendingChanges, textView.attributedText.length > 0 {
             // Snapshot in the delegate's turn, before this view could be reused.
             // A structural key explicitly commits a deferred composition/search buffer.
@@ -745,6 +782,10 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
 
     @MainActor
     private func textViewDidChangeText(textView: UITextView) {
+        if capturedTextInput != nil {
+            enqueueTextChange(textView: textView, allowDeferral: true)
+            return
+        }
         changeType.map { accessoryViewStateManager.textDidChange(changeType: $0) }
         enqueueTextChange(textView: textView, allowDeferral: true)
     }
@@ -788,6 +829,23 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     /// after suspension can read another row; dispatching one Task per key can
     /// also resume old snapshots out of order after the same native fork.
     private func enqueueTextChange(textView: UITextView, allowDeferral: Bool) {
+        if let capturedTextInput {
+            let input = EditorCapturedTextInput.capture(contextID: document.objectId,
+                blockID: info.id, textView: textView)
+            let submission = Result { try capturedTextInput.captureAcceptedText(input) }
+            let task = textEditQueue.enqueue { [weak self] in
+                guard let self else { return false }
+                guard document.objectId.utf8.elementsEqual(input.contextID.utf8),
+                      info.id.utf8.elementsEqual(input.blockID.utf8) else {
+                    throw EditorDocumentWriteError.rejected(.documentChanged)
+                }
+                // Never force a marked buffer through on defocus/structural
+                // action. Only a later ACTUAL unmarked UIKit input may save it.
+                return try await submission.get().dispatchAcceptedInput()
+            }
+            capturedTextInput.trackAcceptedTextTask(task)
+            return
+        }
         let text = textView.attributedText.sendable()
         let caret = textView.selectedRange
         let hasMarkedText = textView.markedTextRange != nil
@@ -856,12 +914,14 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func toggleCheckBox() {
+        if refuseUncapturedMutation("checked") { return }
         guard !isVirtualUnmaterialized else { return }
         guard let content = info.textContent else { return }
         actionHandler.checkbox(selected: !content.checked, blockId: info.id)
     }
 
     private func toggleDropdownView() {
+        if refuseUncapturedMutation("toggle") { return }
         guard !isVirtualUnmaterialized else { return }
         info.toggle()
         actionHandler.toggle(blockId: info.id)
@@ -913,6 +973,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
 extension TextBlockActionHandler: AccessoryViewOutput {
     @MainActor
     func showLinkToSearch(range: NSRange, text: NSAttributedString) {
+        if refuseUncapturedMutation("objectLink") { return }
         guard !isVirtualUnmaterialized else { return }
         guard let linkToSearchHelper else {
             onUnsupportedAction?("objectLinks")
@@ -955,6 +1016,14 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     /// Accept an explicit replacement before notifying synchronous subscribers.
     /// Link callbacks use this same entry point before their first Task suspension.
     private func enqueueNewText(attributedString: SafeNSAttributedString) -> Task<Void, any Error> {
+        if let capturedTextInput {
+            capturedTextInput.refuseTextAction("programmaticTextReplacement")
+            let task = textEditQueue.enqueue {
+                throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+            }
+            capturedTextInput.trackAcceptedTextTask(task)
+            return task
+        }
         let draft = captureTextDraft(attributedString)
         let task = textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
@@ -975,6 +1044,7 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func changeText(attributedString: SafeNSAttributedString) {
+        if refuseUncapturedMutation("textWithoutCapturedSelectionAndIME") { return }
         let draft = captureTextDraft(attributedString)
         textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
@@ -1016,6 +1086,9 @@ extension TextBlockActionHandler: AccessoryViewOutput {
         at position: Int,
         textView: UITextView?
     ) async throws {
+        if refuseUncapturedMutation("slashAction") {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         // setNewText normally materializes first; this covers actions reached without it.
         _ = try await carryOrSync(textView?.attributedText ?? NSAttributedString(), focusAt: nil)
         try await slashMenuActionHandler.handle(
@@ -1040,6 +1113,7 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func didSelectShowStyleMenu() {
+        if refuseUncapturedMutation("style") { return }
         if isVirtualUnmaterialized {
             Task { @MainActor in
                 try await materializeVirtualBlock(carrying: NSAttributedString())
@@ -1051,10 +1125,12 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func didSelectUndoRedo() {
+        if refuseUncapturedMutation("undoRedo") { return }
         onSelectUndoRedo()
     }
 
     func didSelectDeleteBlock() {
+        if refuseUncapturedMutation("deleteBlock") { return }
         if isVirtualUnmaterialized {
             virtualBlockSession?.dismissAndFocusPreviousBlock()
             return
@@ -1063,11 +1139,13 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func didSelectIndentLeft() {
+        if refuseUncapturedMutation("indentLeft") { return }
         guard !isVirtualUnmaterialized else { return }
         onIndentLeft(info)
     }
 
     func didSelectIndentRight() {
+        if refuseUncapturedMutation("indentRight") { return }
         guard !isVirtualUnmaterialized else { return }
         onIndentRight(info)
     }

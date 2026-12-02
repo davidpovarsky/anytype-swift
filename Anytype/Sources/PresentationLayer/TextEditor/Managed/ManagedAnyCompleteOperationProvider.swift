@@ -1,0 +1,224 @@
+#if PINKHA_MANAGED_ORIGINAL_EDITOR
+import Foundation
+import PinkhaAnyEngine
+import PinkhaAnyHost
+import PinkhaAnyNative
+import UnifiedDocumentsSDK
+
+/// No new runtime/session/journal. Every call re-enters the same original owner,
+/// resolves the complete logical reference and borrows its existing Store.
+@MainActor
+final class ManagedAnyCompleteOperationProvider {
+    let reference: UnifiedDocumentReference
+    private let workspace: AnyNativeManagedWorkspace
+    private let generation: UUID
+    private let startedAt: String
+
+    init(workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference) throws {
+        self.workspace = workspace; self.reference = reference
+        generation = workspace.scope.generation; startedAt = workspace.scope.engineStartedAt
+        try requireCurrent()
+    }
+
+    func validate() async throws {
+        try requireCurrent()
+        try await workspace.validate()
+        try requireCurrent()
+    }
+
+    func read() async throws -> ManagedAnyCompleteReadObservation {
+        try requireCurrent()
+        let reference = reference, generation = generation, startedAt = startedAt
+        let result: ManagedAnyCompleteReadObservation = try await workspace.performEditorOperation { service, journal in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
+            let before = try await adapter.editorMode(reference)
+            try Self.requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
+            let capabilities = try await service.structuralCompleteWindowCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            try ManagedAnyCompleteEvidence.requireWriter(capabilities)
+            return try await service.withStructuralDocument(
+                objectID: reference.nativeObjectID, journal: journal,
+                authorize: { try await service.validate() }
+            ) { store in
+                let pending: AnyStructuralCompleteRetainedInput?
+                if let id = try await store.retainedPendingOperation() {
+                    // A different retained kind refuses; it is never adopted as complete.
+                    pending = try await store.retainedCompleteKeyboardInput(operationID: id)
+                } else { pending = nil }
+                let read = try await store.readTorahQuoteInsertions()
+                let after = try await adapter.editorMode(reference)
+                return try Self.join(read: read, pending: pending, capabilities: capabilities,
+                    before: before, after: after, reference: reference, generation: generation,
+                    startedAt: startedAt, networkID: service.networkID, requiresSameBefore: true)
+            }
+        }
+        try requireCurrent()
+        return result
+    }
+
+    func save(_ input: AnyStructuralCompleteKeyboardInput,
+              base: ManagedAnyCompleteReadObservation) async throws -> ManagedAnyCompleteWriteObservation {
+        try requireCurrent()
+        guard base.reference == reference, base.ownerGeneration == generation,
+              ManagedAnyCompleteEvidence.exact(base.engineStartedAt, startedAt),
+              input.request["Request"]?["ObjectID"]?.string.map({
+                  ManagedAnyCompleteEvidence.exact($0, reference.nativeObjectID)
+              }) == true else { throw UnifiedDocumentFailure.wrongOwner }
+        let reference = reference, generation = generation, startedAt = startedAt
+        let result: ManagedAnyCompleteWriteObservation = try await workspace.performEditorOperation { service, journal in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope,
+                  ManagedAnyCompleteEvidence.exact(service.networkID, base.networkID) else {
+                throw UnifiedDocumentFailure.wrongOwner
+            }
+            let before = try await adapter.editorMode(reference)
+            try Self.requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
+            guard try ManagedAnyCompleteEvidence.frontier(before.nativeFrontier) ==
+                ManagedAnyCompleteEvidence.frontier(base.read.editor.frontier) else {
+                throw AnyStructuralEditorError.staleInput
+            }
+            let capabilities = try await service.structuralCompleteWindowCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            try ManagedAnyCompleteEvidence.requireWriter(capabilities)
+            return try await service.withStructuralDocument(
+                objectID: reference.nativeObjectID, journal: journal,
+                authorize: { try await service.validate() }
+            ) { store in
+                let prepared = try await store.prepareCompleteKeyboard(input)
+                let observed: AnyStructuralCompleteOperationObservation
+                if prepared.phase == .prepared {
+                    observed = try await store.commitCompleteKeyboard(operationID: input.operationID)
+                } else {
+                    // Unknown/pending/refused preparation is not an instruction
+                    // to append again. Terminal native evidence is retained.
+                    observed = prepared
+                }
+                let retained = try await store.retainedCompleteKeyboardInput(operationID: input.operationID)
+                try ManagedAnyCompleteEvidence.requireRetained(retained, request: input.request)
+                let after = try await adapter.editorMode(reference)
+                try Self.requireMode(after, reference: reference, generation: generation, startedAt: startedAt)
+                let current = try observed.current.map {
+                    try Self.join(read: $0, pending: retained, capabilities: capabilities,
+                        before: before, after: after, reference: reference, generation: generation,
+                        startedAt: startedAt, networkID: service.networkID, requiresSameBefore: false)
+                }
+                return .init(native: observed, retained: retained, current: current)
+            }
+        }
+        try requireCurrent()
+        return result
+    }
+
+    /// Status only for the SAME durable request. No capture, prepare, commit,
+    /// operation allocation, source refresh or retry of a mutation is hidden here.
+    func status(request: AnyJSON) async throws -> ManagedAnyCompleteWriteObservation {
+        try requireCurrent()
+        guard let operationID = request["Request"]?["OperationID"]?.string else {
+            throw AnyManagedCompleteEditorFailure.unresolvedInput
+        }
+        let reference = reference, generation = generation, startedAt = startedAt
+        let result: ManagedAnyCompleteWriteObservation = try await workspace.performEditorOperation { service, journal in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
+            let before = try await adapter.editorMode(reference)
+            try Self.requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
+            let capabilities = try await service.structuralCompleteWindowCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            // The existing Store still enforces production connect/current writer
+            // gates. A recovery call cannot manufacture a writer capability.
+            return try await service.withStructuralDocument(
+                objectID: reference.nativeObjectID, journal: journal,
+                authorize: { try await service.validate() }
+            ) { store in
+                let original = try await store.retainedCompleteKeyboardInput(operationID: operationID)
+                try ManagedAnyCompleteEvidence.requireRetained(original, request: request)
+                let observed = try await store.completeKeyboardStatus(operationID: operationID)
+                let retained = try await store.retainedCompleteKeyboardInput(operationID: operationID)
+                try ManagedAnyCompleteEvidence.requireRetained(retained, request: request)
+                let after = try await adapter.editorMode(reference)
+                try Self.requireMode(after, reference: reference, generation: generation, startedAt: startedAt)
+                let current = try observed.current.map {
+                    try Self.join(read: $0, pending: retained, capabilities: capabilities,
+                        before: before, after: after, reference: reference, generation: generation,
+                        startedAt: startedAt, networkID: service.networkID, requiresSameBefore: false)
+                }
+                return .init(native: observed, retained: retained, current: current)
+            }
+        }
+        try requireCurrent()
+        return result
+    }
+
+    func observe(
+        onChange: @escaping @Sendable (UnifiedDocumentEditorModeObservation) async throws -> Void
+    ) async throws {
+        try requireCurrent()
+        let reference = reference, generation = generation, startedAt = startedAt
+        try await workspace.performEditorOperation { service, _ in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
+            try await adapter.observeEditorModes(documents: [reference]) { observed in
+                try Self.requireMode(observed, reference: reference, generation: generation, startedAt: startedAt)
+                try await onChange(observed)
+            }
+        }
+        try requireCurrent()
+    }
+
+    nonisolated static func join(
+        read: AnyTorahQuoteRead, pending: AnyStructuralCompleteRetainedInput?,
+        capabilities: AnyStructuralCompleteWindowCapabilities,
+        before: UnifiedDocumentEditorModeObservation, after: UnifiedDocumentEditorModeObservation,
+        reference: UnifiedDocumentReference, generation: UUID, startedAt: String,
+        networkID: String, requiresSameBefore: Bool
+    ) throws -> ManagedAnyCompleteReadObservation {
+        try requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
+        try requireMode(after, reference: reference, generation: generation, startedAt: startedAt)
+        guard !networkID.isEmpty, networkID.utf8.count <= 1024, !networkID.utf8.contains(0),
+              read.editor.original["SpaceID"]?.string.map({
+                  ManagedAnyCompleteEvidence.exact($0, reference.scope.spaceID)
+              }) == true,
+              read.editor.original["ObjectID"]?.string.map({
+                  ManagedAnyCompleteEvidence.exact($0, reference.nativeObjectID)
+              }) == true else { throw UnifiedDocumentFailure.wrongOwner }
+        let frontier = try ManagedAnyCompleteEvidence.frontier(read.editor.frontier)
+        guard try ManagedAnyCompleteEvidence.frontier(after.nativeFrontier) == frontier else {
+            throw AnyStructuralEditorError.staleInput
+        }
+        if requiresSameBefore,
+           try ManagedAnyCompleteEvidence.frontier(before.nativeFrontier) != frontier {
+            throw AnyStructuralEditorError.staleInput
+        }
+        if let pending {
+            guard pending.request["Request"]?["ObjectID"]?.string.map({
+                ManagedAnyCompleteEvidence.exact($0, reference.nativeObjectID)
+            }) == true else { throw UnifiedDocumentFailure.wrongOwner }
+            try ManagedAnyCompleteEvidence.requireRetained(pending, request: pending.request)
+        }
+        return .init(reference: reference, ownerGeneration: generation, engineStartedAt: startedAt,
+            networkID: networkID, capabilities: capabilities, read: read, pending: pending)
+    }
+
+    private nonisolated static func requireMode(
+        _ value: UnifiedDocumentEditorModeObservation, reference: UnifiedDocumentReference,
+        generation: UUID, startedAt: String
+    ) throws {
+        guard value.document == reference, value.ownerGeneration == generation,
+              !startedAt.isEmpty, ManagedAnyCompleteEvidence.exact(value.engineStartedAt, startedAt) else {
+            throw UnifiedDocumentFailure.wrongOwner
+        }
+        guard value.mode == .structuralRequired else { throw AnyStructuralEditorError.unavailable }
+    }
+
+    private func requireCurrent() throws {
+        try Task.checkCancellation()
+        guard workspace.isCurrent, workspace.scope.generation == generation,
+              ManagedAnyCompleteEvidence.exact(workspace.scope.engineStartedAt, startedAt),
+              ManagedAnyCompleteEvidence.exact(workspace.scope.accountID, reference.scope.accountID),
+              ManagedAnyCompleteEvidence.exact(workspace.scope.spaceID, reference.scope.spaceID) else {
+            throw UnifiedDocumentFailure.wrongOwner
+        }
+    }
+}
+#endif

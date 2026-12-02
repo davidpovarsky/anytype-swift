@@ -1,0 +1,472 @@
+#if PINKHA_MANAGED_ORIGINAL_EDITOR
+import Combine
+import Foundation
+import PinkhaAnyEngine
+import PinkhaAnyHost
+import Services
+import SwiftProtobuf
+import UnifiedDocumentsSDK
+
+/// A BaseDocument adapter for the original EditorPage. The full native complete
+/// read remains authoritative; this object owns no persistent document or engine.
+final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
+    EditorDocumentWriteLifetimeProviding, EditorTextRowReadOnlyProviding, @unchecked Sendable {
+    let reference: UnifiedDocumentReference
+    let objectId: String
+    let spaceId: String
+    let mode: DocumentMode = .handling
+    let infoContainer: any InfoContainerProtocol = InfoContainer()
+    let detailsStorage = ObjectDetailsStorage()
+    let editorWriteLifetime = EditorDocumentWriteLifetime()
+
+    private struct State {
+        var opened = false
+        var retired = false
+        var refreshRequired = false
+        var resolutionRequired = false
+        var observation: ManagedAnyCompleteReadObservation?
+        var children: [BlockInformation] = []
+        var modelIDs: Set<String> = []
+        var editableIDs: Set<String> = []
+        var drafts: [String: ManagedAnyCompleteCapture] = [:]
+        var revision: UInt64 = 0
+        var pending: ManagedAnyCompletePending?
+        var dispatching = false
+        var reconciling = false
+        var dispatchSequence: UInt64?
+        var invalidationFrontier: [String]?
+        var lastNativeObservation: AnyStructuralCompleteOperationObservation?
+    }
+
+    private let stateLock = NSLock()
+    private var state = State()
+    private let provider: ManagedAnyCompleteOperationProvider
+    private let displayTitle: String
+    private let updates = PassthroughSubject<[BaseDocumentUpdate], Never>()
+    @MainActor private let onSaved: (AnyManagedCompleteEditorSaved) -> Void
+    @MainActor private var invalidationSequence: UInt64 = 0
+    private struct AdmittedRead {
+        let id: UUID
+        let sequence: UInt64
+        let task: Task<Void, any Error>
+    }
+    @MainActor private var readTask: AdmittedRead?
+    @MainActor private var textTasks: [UUID: Task<Void, any Error>] = [:]
+
+    @MainActor
+    init(reference: UnifiedDocumentReference, provider: ManagedAnyCompleteOperationProvider,
+         displayTitle: String, onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void) throws {
+        guard provider.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
+        guard displayTitle.utf8.count <= 16_384 else { throw AnyManagedCompleteEditorFailure.inputLimit }
+        self.reference = reference; self.provider = provider; self.displayTitle = displayTitle
+        objectId = reference.nativeObjectID; spaceId = reference.scope.spaceID; self.onSaved = onSaved
+    }
+
+    var children: [BlockInformation] { withState { $0.children } }
+    var isOpened: Bool { withState { $0.opened && !$0.retired } }
+    var isLocked: Bool {
+        withState { $0.retired || (!$0.dispatching && !$0.reconciling &&
+            ($0.pending != nil || $0.resolutionRequired || $0.refreshRequired)) }
+    }
+    var details: ObjectDetails? { detailsStorage.get(id: objectId) }
+    var parsedProperties: ParsedProperties { .empty }
+    var syncStatus: SpaceSyncStatus? { nil }
+    var isEmpty: Bool { withState { $0.observation?.read.editor.blocks.isEmpty ?? true } }
+    var editableBlockIDs: Set<String> { withState { $0.editableIDs } }
+    var pendingOperationID: String? { withState { $0.pending?.operationID } }
+    var hasDrafts: Bool { withState { !$0.drafts.isEmpty } }
+    var hasRefreshFailure: Bool { withState { $0.refreshRequired } }
+    var boundNetworkID: String? { withState { $0.observation?.networkID } }
+
+    var permissions: ObjectPermissions {
+        let ready = withState { value in
+            value.opened && !value.retired && !value.editableIDs.isEmpty &&
+                (value.dispatching || value.reconciling ||
+                    (!value.refreshRequired && !value.resolutionRequired && value.pending == nil)) &&
+                value.observation.map { (try? ManagedAnyCompleteEvidence.requireWriter($0.capabilities)) != nil } == true
+        }
+        var result = ObjectPermissions()
+        if ready { result.canEditBlocks = true; result.editBlocks = .edit }
+        return result
+    }
+
+    @MainActor
+    func isTextRowReadOnly(_ blockID: String) -> Bool {
+        !permissions.canEditBlocks || !editableBlockIDs.contains(blockID) ||
+            withState { $0.pending != nil || $0.dispatching || $0.reconciling }
+    }
+
+    var syncPublisher: AnyPublisher<[BaseDocumentUpdate], Never> {
+        updates.merge(with: Just(isOpened ? [.general] : []))
+            .filter { !$0.isEmpty }.eraseToAnyPublisher()
+    }
+    func subscibeFor(update requested: [BaseDocumentUpdate]) -> AnyPublisher<[BaseDocumentUpdate], Never> {
+        updates.merge(with: Just(isOpened ? requested : []))
+            .map { change in change.contains(.general) ? requested : requested.filter { change.contains($0) } }
+            .filter { !$0.isEmpty }.eraseToAnyPublisher()
+    }
+
+    @MainActor func open() async throws { if !isOpened { try await refreshFromNative() } }
+    @MainActor func update() async throws { try await refreshFromNative() }
+
+    @MainActor
+    func capture(_ input: EditorCapturedTextInput) throws -> ManagedAnyCompleteCapture {
+        guard ManagedAnyCompleteEvidence.exact(input.contextID, objectId) else {
+            throw AnyManagedCompleteEditorFailure.wrongDocument
+        }
+        // Retention is bounded before accepting even an unsupported visible draft.
+        guard input.value.text.utf8.count <= 65_536, input.value.marks.marks.count <= 4096,
+              try input.value.marks.serializedData().count <= 1 << 20 else {
+            throw AnyManagedCompleteEditorFailure.inputLimit
+        }
+        let capture = try withState { value -> ManagedAnyCompleteCapture in
+            guard let current = value.observation,
+                  current.read.editor.block(input.blockID) != nil,
+                  value.revision < UInt64(Int64.max) - 1 else {
+                throw AnyManagedCompleteEditorFailure.unavailable
+            }
+            value.revision += 1
+            // The first unsent draft's actual base is immutable. A later UI value
+            // does not silently receive a different CAS after an older ACK.
+            let base = value.drafts[input.blockID]?.base ?? current
+            let capture = ManagedAnyCompleteCapture(input: input, base: base, revision: value.revision)
+            value.drafts[input.blockID] = capture
+            return capture
+        }
+        do {
+            guard !withState({ $0.retired }), isOpened,
+                  editableBlockIDs.contains(input.blockID) else {
+                throw AnyManagedCompleteEditorFailure.unsupportedBody(input.blockID)
+            }
+            try ManagedAnyCompleteEvidence.requireWriter(capture.base.capabilities)
+            try ManagedAnyCompleteEvidence.validateVisibleInput(input, allowComposition: true)
+            return capture
+        } catch {
+            withState { $0.resolutionRequired = true }
+            updates.send([.permissions])
+            throw error
+        }
+    }
+
+    /// Called only by the original row queue inside its original write owner.
+    /// The receiver retains dispatching until that owner's postflight completes.
+    @MainActor
+    func dispatch(_ capture: ManagedAnyCompleteCapture) async throws -> ManagedAnyCompleteDispatch {
+        if capture.input.isComposing { return .deferred }
+        let admission = try admit()
+        defer { admission.cancel() }
+        try Task.checkCancellation()
+        try ManagedAnyCompleteEvidence.validateVisibleInput(capture.input, allowComposition: false)
+        let base = try withState { value -> ManagedAnyCompleteReadObservation in
+            guard !value.retired, value.opened, !value.refreshRequired, !value.resolutionRequired,
+                  value.pending == nil, !value.dispatching, !value.reconciling,
+                  let current = value.observation,
+                  value.drafts[capture.input.blockID]?.revision == capture.revision,
+                  value.editableIDs.contains(capture.input.blockID) else {
+                throw AnyManagedCompleteEditorFailure.unresolvedInput
+            }
+            return current
+        }
+        guard readTask == nil, try ManagedAnyCompleteEvidence.sameBase(capture.base.read, base.read) else {
+            throw AnyManagedCompleteEditorFailure.staleCapture
+        }
+        guard let block = base.read.editor.block(capture.input.blockID) else {
+            throw AnyManagedCompleteEditorFailure.wrongDocument
+        }
+        if ManagedAnyCompleteEvidence.exact(block.rawText, capture.input.value.text) {
+            // A local no-op can clear only this exact retained draft, never an ACK.
+            return .unchanged(capture)
+        }
+        let input = try AnyStructuralCompleteKeyboardInput(read: capture.base.read,
+            objectID: objectId, blockID: capture.input.blockID, action: .edit,
+            draft: capture.input.value.text, selection: capture.input.selection,
+            revision: capture.revision, isComposing: capture.input.isComposing)
+        try withState { value in
+            guard !value.retired, value.pending == nil,
+                  value.drafts[capture.input.blockID]?.revision == capture.revision else {
+                throw AnyManagedCompleteEditorFailure.staleCapture
+            }
+            value.pending = .init(request: input.request, capture: capture)
+            value.drafts.removeValue(forKey: capture.input.blockID)
+            value.dispatching = true; value.dispatchSequence = invalidationSequence
+        }
+        do {
+            let observed = try await provider.save(input, base: capture.base)
+            try retain(observed)
+            return .observed(observed)
+        } catch {
+            withState { $0.resolutionRequired = true }
+            throw error
+        }
+    }
+
+    /// Runs synchronously AFTER the original write owner's awaited postflight.
+    /// Matching local display or a prepared response never invokes this callback.
+    @MainActor
+    func accept(_ delivery: ManagedAnyCompleteDispatch) throws -> Bool {
+        try Task.checkCancellation()
+        guard !withState({ $0.retired }) else { throw AnyManagedCompleteEditorFailure.retired }
+        switch delivery {
+        case .deferred:
+            return false
+        case .unchanged(let capture):
+            try withState { value in
+                guard value.pending == nil, let current = value.observation,
+                      try ManagedAnyCompleteEvidence.sameBase(current.read, capture.base.read),
+                      value.drafts[capture.input.blockID]?.revision == capture.revision else {
+                    throw AnyManagedCompleteEditorFailure.staleCapture
+                }
+                value.drafts.removeValue(forKey: capture.input.blockID)
+            }
+            return true
+        case .observed(let observed):
+            return try acceptVerified(observed)
+        }
+    }
+
+    @MainActor
+    private func retain(_ observed: ManagedAnyCompleteWriteObservation) throws {
+        try withState { value in
+            guard var pending = value.pending else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+            try ManagedAnyCompleteEvidence.requireRetained(observed.retained, request: pending.request)
+            pending.retained = observed.retained; pending.observation = observed.native
+            value.pending = pending; value.lastNativeObservation = observed.native
+        }
+    }
+
+    @MainActor
+    private func acceptVerified(_ observed: ManagedAnyCompleteWriteObservation) throws -> Bool {
+        let pending = try withState { value -> ManagedAnyCompletePending in
+            guard !value.retired, let pending = value.pending,
+                  value.dispatchSequence != nil else {
+                throw AnyManagedCompleteEditorFailure.staleCapture
+            }
+            if value.dispatchSequence != invalidationSequence {
+                // An event never supplies an ACK or a new CAS. Only the
+                // independently verified current Store read may cover an
+                // event that arrived while this exact operation was in flight.
+                guard let invalidated = value.invalidationFrontier,
+                      let current = observed.current,
+                      try ManagedAnyCompleteEvidence.frontier(invalidated) ==
+                          ManagedAnyCompleteEvidence.frontier(current.read.editor.frontier) else {
+                    throw AnyManagedCompleteEditorFailure.staleCapture
+                }
+            }
+            return pending
+        }
+        let (changeID, receipt, currentRead) = try ManagedAnyCompleteEvidence.requireSaved(
+            observed, request: pending.request, reference: reference)
+        guard let current = observed.current, let operationID = pending.operationID else {
+            throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
+        }
+        // Keep every later draft; its original base is not changed to this read.
+        let hasLater = withState { !$0.drafts.isEmpty }
+        try install(current, resolving: operationID, publish: !hasLater)
+        withState { value in
+            value.pending = nil
+            value.resolutionRequired = hasLater
+        }
+        onSaved(.init(reference: reference, operationID: operationID,
+            historicalChangeID: changeID, nativeReceipt: receipt, currentRead: currentRead,
+            hasUndispatchedInput: hasLater))
+        return !hasLater
+    }
+
+    @MainActor
+    func finishDispatch(failed: Bool) {
+        withState { value in
+            value.dispatching = false; value.dispatchSequence = nil
+            if failed { value.resolutionRequired = true }
+        }
+        updates.send([.permissions])
+    }
+
+    @MainActor
+    func reconcilePending(operationID: String) async throws -> ManagedAnyCompleteWriteObservation {
+        let admission = try admit()
+        defer { admission.cancel() }
+        let request = try withState { value -> AnyJSON in
+            guard !value.dispatching, !value.reconciling, let pending = value.pending,
+                  pending.operationID.map({ ManagedAnyCompleteEvidence.exact($0, operationID) }) == true else {
+                throw AnyManagedCompleteEditorFailure.unresolvedInput
+            }
+            value.reconciling = true; value.dispatchSequence = invalidationSequence
+            return pending.request
+        }
+        let observed = try await provider.status(request: request)
+        try retain(observed)
+        // Return through the original read owner's postflight before delivering
+        // a saved callback. The caller always finishes reconciliation.
+        return observed
+    }
+
+    @MainActor
+    func finishReconciliation() {
+        withState { $0.reconciling = false; $0.dispatchSequence = nil }
+        updates.send([.permissions])
+    }
+
+    @MainActor
+    func refreshFromNative() async throws {
+        guard withState({ $0.pending == nil && $0.drafts.isEmpty && !$0.dispatching && !$0.reconciling }) else {
+            throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+        }
+        while true {
+            try Task.checkCancellation()
+            guard !withState({ $0.retired }) else { throw AnyManagedCompleteEditorFailure.retired }
+            let admitted: AdmittedRead
+            if let existing = readTask {
+                admitted = existing
+            } else {
+                let id = UUID(), sequence = invalidationSequence
+                let task = Task { @MainActor [self] in
+                    defer { if readTask?.id == id { readTask = nil } }
+                    let admission = try admit(); defer { admission.cancel() }
+                    do {
+                        let observed = try await provider.read()
+                        try Task.checkCancellation()
+                        guard sequence == invalidationSequence else { return }
+                        guard withState({ $0.pending == nil && $0.drafts.isEmpty }) else {
+                            throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+                        }
+                        try install(observed, resolving: nil, publish: true)
+                    } catch {
+                        withState { $0.refreshRequired = true }
+                        updates.send([.permissions])
+                        throw error
+                    }
+                }
+                admitted = .init(id: id, sequence: sequence, task: task); readTask = admitted
+            }
+            try await admitted.task.value
+            try Task.checkCancellation()
+            guard !withState({ $0.retired }) else { throw AnyManagedCompleteEditorFailure.retired }
+            if admitted.sequence == invalidationSequence { return }
+        }
+    }
+
+    @MainActor
+    func receiveMode(_ observed: UnifiedDocumentEditorModeObservation) async throws {
+        guard observed.document == reference, observed.mode == .structuralRequired else {
+            retire(); throw AnyManagedCompleteEditorFailure.wrongDocument
+        }
+        if let current = withState({ $0.observation }) {
+            guard current.ownerGeneration == observed.ownerGeneration,
+                  ManagedAnyCompleteEvidence.exact(current.engineStartedAt, observed.engineStartedAt) else {
+                retire(); throw UnifiedDocumentFailure.wrongOwner
+            }
+            if try ManagedAnyCompleteEvidence.frontier(current.read.editor.frontier) ==
+                ManagedAnyCompleteEvidence.frontier(observed.nativeFrontier) { return }
+        }
+        guard !withState({ $0.retired }), invalidationSequence < UInt64.max else {
+            throw AnyManagedCompleteEditorFailure.retired
+        }
+        invalidationSequence += 1
+        let mayRead = withState { value -> Bool in
+            value.refreshRequired = true
+            value.invalidationFrontier = observed.nativeFrontier
+            return value.pending == nil && value.drafts.isEmpty && !value.dispatching && !value.reconciling
+        }
+        if mayRead { try await refreshFromNative() }
+        else { updates.send([.permissions]) }
+    }
+
+    /// Retain the ACTUAL task returned by the original row queue, even before it
+    /// enters its native admission. Superseded submissions still drain normally.
+    @MainActor
+    func trackTextTask(_ task: Task<Void, any Error>) {
+        let id = UUID(); textTasks[id] = task
+        Task { @MainActor [weak self] in
+            _ = await task.result
+            self?.textTasks.removeValue(forKey: id)
+        }
+    }
+
+    func retire() {
+        withState { $0.retired = true }
+        editorWriteLifetime.markUnavailable()
+    }
+
+    @MainActor
+    func drain() async {
+        let queued = Array(textTasks.values), read = readTask
+        for task in queued { _ = await task.result }
+        if let read { _ = await read.task.result }
+        await editorWriteLifetime.waitForOperationsToDrain()
+    }
+
+    @MainActor
+    func close() async throws {
+        guard withState({ $0.pending == nil && $0.drafts.isEmpty }) else {
+            throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+        }
+        retire(); readTask?.task.cancel()
+        await drain()
+        withState { $0.opened = false }
+        updates.send([.permissions])
+    }
+
+    @MainActor
+    func retainedState() throws -> AnyManagedCompleteEditorRetainedState {
+        try withState { value in
+            .init(reference: reference, currentRead: value.observation?.read,
+                nativeCapabilities: value.observation?.capabilities,
+                pendingRequest: value.pending?.request, retainedNativeInput: value.pending?.retained,
+                lastNativeObservation: value.lastNativeObservation,
+                drafts: try value.drafts.values.sorted { $0.revision < $1.revision }.map { try $0.publicDraft() },
+                refreshRequired: value.refreshRequired)
+        }
+    }
+
+    private func admit() throws -> EditorDocumentWriteLifetime.Observation {
+        guard let token = editorWriteLifetime.token(),
+              let admitted = editorWriteLifetime.admitOperation(token) else {
+            throw AnyManagedCompleteEditorFailure.retired
+        }
+        guard !withState({ $0.retired }) else { admitted.cancel(); throw AnyManagedCompleteEditorFailure.retired }
+        return admitted
+    }
+
+    @MainActor
+    private func install(_ observed: ManagedAnyCompleteReadObservation,
+                         resolving operationID: String?, publish: Bool) throws {
+        guard observed.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
+        let projection = try ManagedAnyCompleteProjection(read: observed.read,
+            reference: reference, title: displayTitle)
+        try withState { value in
+            guard !value.retired else { throw AnyManagedCompleteEditorFailure.retired }
+            if let old = value.observation {
+                guard old.ownerGeneration == observed.ownerGeneration,
+                      ManagedAnyCompleteEvidence.exact(old.engineStartedAt, observed.engineStartedAt),
+                      ManagedAnyCompleteEvidence.exact(old.networkID, observed.networkID) else {
+                    throw UnifiedDocumentFailure.wrongOwner
+                }
+            }
+            if let operationID {
+                guard value.pending?.operationID == operationID else {
+                    throw AnyManagedCompleteEditorFailure.unresolvedInput
+                }
+            } else if let retained = observed.pending {
+                value.pending = .init(request: retained.request, capture: nil, retained: retained)
+                value.resolutionRequired = true
+            }
+            value.observation = observed
+            value.editableIDs = projection.editableIDs
+            value.opened = true; value.refreshRequired = false; value.invalidationFrontier = nil
+            if publish {
+                let ids = Set(projection.information.map(\.id))
+                for item in projection.information { infoContainer.add(item) }
+                for old in value.modelIDs.subtracting(ids) { infoContainer.remove(id: old) }
+                detailsStorage.removeAll(); detailsStorage.add(details: projection.details)
+                value.children = projection.children; value.modelIDs = ids
+            }
+        }
+        if publish { updates.send([.general]) }
+    }
+
+    private func withState<Value>(_ body: (inout State) throws -> Value) rethrows -> Value {
+        stateLock.lock(); defer { stateLock.unlock() }
+        return try body(&state)
+    }
+}
+#endif

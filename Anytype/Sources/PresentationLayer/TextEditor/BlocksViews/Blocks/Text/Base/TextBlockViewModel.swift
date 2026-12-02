@@ -206,7 +206,8 @@ final class TextBlockViewModel: BlockViewModelProtocol {
                 actionHandler?.hasPendingTextChanges ?? false
             },
             inputOwnerIdentity: ObjectIdentifier(actionHandler),
-            isExplicitTextReplacement: attributedString != nil
+            isExplicitTextReplacement: attributedString != nil,
+            isTextReadOnly: (document as? any EditorTextRowReadOnlyProviding)?.isTextRowReadOnly(info.id) ?? false
         )
 
         return contentConfiguration
