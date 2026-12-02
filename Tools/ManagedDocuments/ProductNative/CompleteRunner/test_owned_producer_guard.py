@@ -24,6 +24,47 @@ class GuardLogicTests(unittest.TestCase):
             tracker = guard.OwnedBuildProcesses(child, started.isoformat())
         return tracker, row
 
+    def test_signed_system_uid_observation_preserves_owned_uid_boundary(self):
+        tracker, row = self.fixture()
+        owned = row(71001, 1, 71001)
+        unrelated = {**row(320, 1, 320), "uid": -2, "basename": "distnoted"}
+
+        def ps_text(rows):
+            return "\n".join("{pid} {ppid} {pgid} {uid} {start} {state} {basename}".format(**r)
+                             for r in rows) + "\n"
+
+        def observation(rows):
+            return mock.patch.object(guard.subprocess, "run", return_value=SimpleNamespace(
+                returncode=0, stdout=ps_text(rows)))
+
+        with observation([unrelated, owned]), \
+             mock.patch.object(guard.os, "kill") as kill, \
+             mock.patch.object(guard.os, "killpg") as killpg:
+            rows, live = tracker.observe()
+        self.assertEqual(rows[320]["uid"], -2)
+        self.assertEqual([r["pid"] for r in live], [71001])
+        self.assertEqual(set(tracker.known), {71001})
+        kill.assert_not_called()
+        killpg.assert_not_called()
+
+        for malformed in ("--2", "-", "+2", "2x"):
+            with self.subTest(malformedUID=malformed), \
+                 observation([{**unrelated, "uid": malformed}, owned]):
+                with self.assertRaisesRegex(RuntimeError, "process-row-unparseable"):
+                    guard.process_snapshot()
+
+        group_tracker, _ = self.fixture()
+        with observation([{**owned, "uid": -2}]):
+            with self.assertRaisesRegex(RuntimeError, "original-session-identity-ambiguous"):
+                group_tracker.observe()
+        self.assertEqual(group_tracker.known, {})
+
+        descendant_tracker, _ = self.fixture()
+        with observation([owned, {**row(71002, 71001, 71002), "uid": -2}]):
+            with self.assertRaisesRegex(RuntimeError, "owned-descendant-uid-changed"):
+                descendant_tracker.observe()
+        self.assertEqual(descendant_tracker.known, {})
+
     def test_retains_observed_nested_session_after_parent_exit(self):
         tracker, row = self.fixture()
         first = {71001: row(71001, 1, 71001), 71002: row(71002, 71001, 71002),

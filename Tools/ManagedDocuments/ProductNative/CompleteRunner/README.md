@@ -191,3 +191,29 @@ cannot qualify actual Apple drainage or verifier-worker behavior on that host.
 All execution and staging remain the root owner's responsibility after
 independent source review. Preserve the original failed sparse preparation
 receipt; its correction materializes only original e8b5 index files.
+
+## Actual Darwin signed UID correction (R2 source)
+
+The first actual R1 controller run, job733643, invoked one read-only source
+verification worker and zero producers. That worker emitted the original full
+source PASS. The outer guard failed before producer launch because macOS ps
+reported an unrelated distnoted process with UID -2 and the lexer required every
+identity field to be unsigned. Original result d5f62947 remains FAIL_RETAINED_NO_RETRY
+with unresolved original drain; the separate later root observation 55df9863
+finds both exact PIDs, their parent/group rows absent and the owned cache lock free.
+It does not rewrite the original result or accept a native artifact.
+
+This child changes only UID token parsing to allow a single leading minus. PID,
+PPID and PGID parsing remains unsigned. OwnedBuildProcesses, process_identity,
+UID501 ownership, start-time checks, signaling, descendant retention, absolute
+deadlines and resource budgets are byte-identical. One new mocked method covers
+the observed unrelated negative UID, malformed tokens, and negative UID rejection
+inside the owned group or descendant chain. Prior passing methods are not rerun.
+
+A fresh input-r2/output-r2 slot preserves the actual failed R1 files. The original
+producer entrypoint is copied byte-for-byte to the new input slot; every argument
+after that entry path, native source/root, caches, toolchain, 54 producer files,
+764-module graph and ten locks are unchanged. The admission template remains
+unadmitted. Independent source review and a fresh actual capacity admission are
+required before one actual invocation. This correction grants no runtime, UI,
+release or real-user-data authority.

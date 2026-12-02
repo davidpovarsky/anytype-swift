@@ -65,7 +65,11 @@ def process_snapshot(deadline=None):
     for line in p.stdout.splitlines():
         require_time(deadline)
         f = line.split(None, 10)
-        require(len(f) == 11 and all(x.isdecimal() for x in f[:4]), 'process-row-unparseable')
+        # Darwin can render unrelated system UIDs as signed decimal (for example -2).
+        # Parsing is observation only; owned groups and descendants still require UID501.
+        require(len(f) == 11 and all(x.isdecimal() for x in f[:3]) and
+                (f[3].isdecimal() or (f[3].startswith('-') and f[3][1:].isdecimal())),
+                'process-row-unparseable')
         pid, ppid, pgid, uid = map(int, f[:4])
         rows[pid] = {'pid': pid, 'ppid': ppid, 'pgid': pgid, 'uid': uid,
                      'start': ' '.join(f[4:9]), 'state': f[9], 'basename': Path(f[10]).name}
