@@ -183,8 +183,8 @@ func (c *Controller) CommitStructuralActivationReplay(ctx context.Context,
 		return nil, ErrStructuralActivationReplayConflict
 	}
 	if before == nil && addSeq <= c.maxAddSeq { return nil, ErrStructuralActivationReplayConflict }
-	newMax := c.maxAddSeq
-	if addSeq > newMax { newMax = addSeq }
+	newMax, err := c.NativeReplayMetadataAddSeq(record.ChangeID, addSeq)
+	if err != nil { return nil, err }
 	// The record stores only ITS immutable local native AddSeq. It must not
 	// remember unrelated later progress and leapfrog it during a reindex.
 	result = &StructuralActivationReplayObservation{Record: owned, MaxAddSeq: addSeq, ProjectionQualified: false}

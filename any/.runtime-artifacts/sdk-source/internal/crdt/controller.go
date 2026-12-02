@@ -229,6 +229,8 @@ type Controller struct {
 	metaColl    anystore.Collection // _meta — persisted maxAddSeq/maxApplySeq + handler versions
 	maxAddSeq   uint64
 	maxApplySeq uint64
+	// Only Object-owned native replay holds progress at a completed cohort.
+	replayCohort *NativeReplayCohort
 	// applySeqs mints the per-space apply sequence (shared across the
 	// space's Controllers). nil disables applySeq stamping (unit
 	// tests, callers without a consumer feed).
@@ -1287,9 +1289,10 @@ func (c *Controller) ApplyChangeWithResult(ctx context.Context, ch Change) (Appl
 	// in-tx persist is also what makes the applySeq allocator
 	// crash-safe without a counter row of its own — re-seeding reads
 	// the max persisted stamp.
-	newMaxAddSeq := c.maxAddSeq
-	if ch.AddSeq > newMaxAddSeq {
-		newMaxAddSeq = ch.AddSeq
+	newMaxAddSeq, err := c.NativeReplayMetadataAddSeq(ch.ChangeId, ch.AddSeq)
+	if err != nil {
+		_ = tx.Rollback()
+		return res, err
 	}
 	newMaxApplySeq := c.maxApplySeq
 	if ch.ApplySeq > newMaxApplySeq {

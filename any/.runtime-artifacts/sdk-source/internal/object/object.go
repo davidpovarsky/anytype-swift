@@ -123,6 +123,9 @@ type Object struct {
 	// the AfterApply hook (same lock) to tell a bulk replay from a
 	// single local write. See Replaying.
 	replaying bool
+	// AfterReplay keeps Replaying false. An errored notification may not
+	// recursively retry a current read while that same callback is active.
+	replayNotifying bool
 	// applyGap is set when a change may be in the tree's storage above
 	// the controller's watermark with its apply not committed: a local
 	// write whose AddContent or post-AddContent apply failed, or a
@@ -1255,6 +1258,10 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 		return nil
 	}
 
+	if o.replaying || o.replayNotifying {
+		return ErrReplayInProgress
+	}
+
 	rootId := tree.Id()
 	from := o.ctrl.MaxAddSeq()
 
@@ -1301,9 +1308,8 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 				return nil, err
 			}
 		}
-		if len(decrypted) == 0 {
-			return nil, nil
-		}
+		// Empty non-root records still belong to their native cohort. They
+		// take the existing non-CRDT skip path, but cannot hide a parent.
 		// any-sync reuses `decrypted` across iterations.
 		return &replayItem{raw: append([]byte(nil), decrypted...)}, nil
 	}
@@ -1323,6 +1329,7 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 		item.addSeq = ch.AddSeq
 		item.timestamp = ch.Timestamp
 		item.dataType = ch.DataType
+		item.parents = append([]string(nil), ch.PreviousIds...)
 		batch = append(batch, item)
 		return true
 	}
@@ -1389,10 +1396,9 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 		o.stampObjectMetaFromTree(&decoded, tree)
 
 		// Schema gate: a DataVersion referencing unknown shortIds
-		// parks the change (proceed=false) — intentional skip, don't
-		// advance our visibility of the watermark for this row but
-		// keep iterating; the row goes into `_detached` and the
-		// drainer picks it up later.
+		// parks the change (proceed=false) in `_detached` for the
+		// original drainer. That durable park completes this native
+		// cohort member without publishing its ordinary row.
 		//
 		// gateErr means Park itself failed (disk, etc.) — abort the
 		// replay so the watermark doesn't leapfrog this AddSeq. The
@@ -1438,28 +1444,35 @@ func (o *Object) replayLocked(ctx context.Context, tree objecttree.ObjectTree) e
 		defer func() { o.replaying = false }()
 		// Changes buffered before a cursor error are applied too.
 		err := tree.IterateAfterAddSeq(ctx, from, convert, collect)
-		for i, item := range batch {
-			if fatalErr != nil {
-				break
+		if fatalErr == nil {
+			if orderErr := orderNativeReplay(ctx, tree, from, batch); orderErr != nil {
+				fatalErr = orderErr
 			}
-			batch[i] = nil
-			apply(item)
+		}
+		if fatalErr == nil && len(batch) > 0 {
+			// The tree lock serializes other owners; this mark also fences
+			// reentrant current reads from per-item callbacks.
+			o.setApplyGap(true)
+			o.applyNativeReplayCohorts(ctx, batch, err == nil, apply, &fatalErr)
 		}
 		return err
 	}()
-	// Applied changes are committed whatever ended the iteration, so
-	// the batch hook runs on the error paths too, on a context the
-	// caller cannot end.
-	if applied > 0 && o.afterReplay != nil {
-		o.afterReplay(context.WithoutCancel(ctx), o)
-	}
 	// The error that halted the applies outranks the cursor's.
 	if fatalErr != nil {
 		iterErr = fatalErr
 	}
-	// A halted replay leaves stored changes above the watermark; a
-	// finished one has applied, parked or skipped every stored change.
+	// Final gap and batch notifications run after Replaying becomes false.
+	// An errored notification cannot recursively replay its own incomplete scan.
+	o.replayNotifying = true
+	defer func() { o.replayNotifying = false }()
+	// Publish readiness only after the last complete cohort. Error paths
+	// retain a gap and the preceding durable floor, including cursor errors.
 	o.setApplyGap(iterErr != nil)
+	// Per-item effects may have committed on an error path. The original
+	// batch hook still runs, but it now observes the FINAL readiness state.
+	if applied > 0 && o.afterReplay != nil {
+		o.afterReplay(context.WithoutCancel(ctx), o)
+	}
 	return iterErr
 }
 
@@ -1477,6 +1490,7 @@ type replayItem struct {
 	addSeq    uint64
 	timestamp int64
 	dataType  string
+	parents   []string
 	raw       []byte
 }
 

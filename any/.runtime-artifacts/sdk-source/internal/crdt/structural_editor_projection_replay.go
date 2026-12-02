@@ -75,6 +75,8 @@ func (c *Controller) commitEditorLifecycleProjectionReplay(ctx context.Context,
 	// Controller position must still precede the item; never copy a cache's
 	// newer AddSeq/ApplySeq into ordinary replay, including during a reindex.
 	if ch.AddSeq<=position.AddSeq { return nil,ErrStructuralProjectionStale }
+	metadataAddSeq, err := c.NativeReplayMetadataAddSeq(ch.ChangeId, ch.AddSeq)
+	if err != nil { return nil, err }
 	if before==nil || before.SHA256!=head.SHA256 {
 		if got!=expectedSHA256 { return nil,ErrStructuralProjectionStale }
 	}
@@ -112,10 +114,11 @@ func (c *Controller) commitEditorLifecycleProjectionReplay(ctx context.Context,
 		if err := ctx.Err(); err != nil { return nil, err }
 		if err := collection.DeleteId(txCtx, key); err != nil { return nil, err }
 	}
-	// The exact replay item's position is the only advancing input. The batch
-	// may cover later native records; publishing that independently verified
-	// projection cannot skip their ordinary replay/acknowledgment.
-	head.MaxAddSeq,head.MaxApplySeq=ch.AddSeq,position.ApplySeq
+	// Progress comes only from the actual replay item. An Object-owned
+	// native cohort holds its metadata at the preceding COMPLETE cohort;
+	// standalone callers keep the original exact-item position. The batch
+	// may cover later records but cannot acknowledge their replay.
+	head.MaxAddSeq,head.MaxApplySeq=metadataAddSeq,position.ApplySeq
 	if c.applySeqs != nil {
 		seq, err := c.applySeqs.Next(txCtx)
 		if err != nil { return nil, err }
@@ -141,5 +144,9 @@ func (c *Controller) commitEditorLifecycleProjectionReplay(ctx context.Context,
 	if c.collsReleased.Load() || !c.editorLifecyclePositionMatches(position) { return nil,ErrStructuralProjectionStale }
 	if err := tx.Commit(); err != nil { return nil, err }
 	c.maxAddSeq, c.maxApplySeq = head.MaxAddSeq, head.MaxApplySeq
+	if c.replayCohort != nil {
+		c.replayCohort.projectionSHA = head.SHA256
+		c.replayCohort.projectionApplySeq = head.MaxApplySeq
+	}
 	return result, nil
 }

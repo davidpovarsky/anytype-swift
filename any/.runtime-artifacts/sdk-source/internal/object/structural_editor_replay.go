@@ -43,6 +43,8 @@ func (o *Object) structuralEditorCommitReplayLocked(ctx context.Context,
 	// A native iterator must supply the next unacknowledged item. A surviving
 	// private cache (including a prior read) is never an alternative watermark.
 	if change.AddSeq<=position.AddSeq { return nil,crdt.ErrStructuralProjectionStale }
+	expectedAddSeq, err := o.ctrl.NativeReplayMetadataAddSeq(change.ChangeId, change.AddSeq)
+	if err != nil { return nil, err }
 	commit:=o.ctrl.CommitEditorLifecycleProjectionReplay
     if change.DataVersion==structural.TorahQuoteDataVersion {commit=o.ctrl.CommitTorahQuoteProjectionReplay}
     snapshot,err:=commit(ctx,position,change,"",batch)
@@ -54,7 +56,7 @@ func (o *Object) structuralEditorCommitReplayLocked(ctx context.Context,
 	}
 	if err!=nil { return nil,err }
 	now:=o.ctrl.StructuralProjectionPosition()
-	if now.AddSeq!=change.AddSeq || now.ApplySeq<position.ApplySeq ||
+	if now.AddSeq!=expectedAddSeq || now.ApplySeq<position.ApplySeq ||
 		!structuralEditorStoredBatchMatches(snapshot,batch,now) {
 		return nil,crdt.ErrStructuralProjectionCorrupt
 	}

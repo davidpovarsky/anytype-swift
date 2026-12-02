@@ -1,0 +1,584 @@
+{
+  "baseCommit": "91ea7607c35983cc97919385579858cdd053b534",
+  "constraints": {
+    "capabilitiesChanged": false,
+    "compilerInvoked": false,
+    "moduleLocksChanged": false,
+    "nativeSigningOrACLChanged": false,
+    "originalR2Mutated": false,
+    "productionLimitsChanged": false,
+    "runtimeInvoked": false,
+    "testsInvoked": false
+  },
+  "contract": "pinkha-native-replay-cohort-source-v1",
+  "createdAtUTC": "2026-12-02T11:21:24.004318+00:00",
+  "documents": [
+    {
+      "bytes": 8897,
+      "path": "Tools/ManagedDocuments/TorahAtomic/ReplayCohorts/v1/CONTRACT.md",
+      "sha256": "bf6437906b975eb71ccf86867475a636884cabb57a7b7d32563e1b89ed208be8"
+    },
+    {
+      "bytes": 9177,
+      "path": "Tools/ManagedDocuments/TorahAtomic/ReplayCohorts/v1/SOURCE-GATES.md",
+      "sha256": "a72610138f6475a00acba167186d0fb9707bf4fe06cbbd0eb4ecead6504785e8"
+    }
+  ],
+  "gate": {
+    "definitionSpanHashRule": "UTF-8 source from exact top-level func definition to the next top-level func definition, or EOF; includes intervening comments.",
+    "directlyAffectedExistingMethodCount": 14,
+    "flags": [
+      "-mod=readonly",
+      "-p=2",
+      "-race",
+      "-count=1",
+      "-timeout=8m"
+    ],
+    "goToolchainSHA256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+    "groups": [
+      {
+        "expectedTopLevelPassMarkers": 3,
+        "id": "01-native-storage",
+        "methods": [
+          {
+            "definitionLine": 16,
+            "definitionSpanSHA256": "d571dec64a21b6c473868c5e698635b9a535b02059480313196efbc6693a3f05",
+            "kind": "new",
+            "method": "TestGetAfterAddSeqRequiresSuccessfulIteratorCompletion",
+            "path": "sync/commonspace/object/tree/objecttree/storage_replay_completion_test.go",
+            "sourceSHA256": "6b0bc46d39eb02c8f8ee1b1d34b2a31e17fd6c8b253bb37a841c309143668a49"
+          },
+          {
+            "definitionLine": 139,
+            "definitionSpanSHA256": "e2ea7c7a40db8e3e5cf79274de15ed12ab0b8e624e849485845fcf808f383ce2",
+            "kind": "affected",
+            "method": "TestAddSeq_GetAfterAddSeq",
+            "path": "sync/commonspace/object/tree/objecttree/storage_addseq_test.go",
+            "sourceSHA256": "28f8f309b6ad023b0889fa177ae5b524bd9a0e5bed5be82546d2a0d297028561"
+          },
+          {
+            "definitionLine": 205,
+            "definitionSpanSHA256": "54a423919c3e78809d0879ed68ebfc562260f68fafd1d66527ea5a3907ac6700",
+            "kind": "affected",
+            "method": "TestAddSeq_GetAfterAddSeq_Empty",
+            "path": "sync/commonspace/object/tree/objecttree/storage_addseq_test.go",
+            "sourceSHA256": "28f8f309b6ad023b0889fa177ae5b524bd9a0e5bed5be82546d2a0d297028561"
+          }
+        ],
+        "module": "sync",
+        "packages": [
+          "./commonspace/object/tree/objecttree"
+        ],
+        "rejectAnyNestedFailOrSkip": true,
+        "run": "^(TestGetAfterAddSeqRequiresSuccessfulIteratorCompletion|TestAddSeq_GetAfterAddSeq|TestAddSeq_GetAfterAddSeq_Empty)$",
+        "status": "NOT_RUN"
+      },
+      {
+        "expectedTopLevelPassMarkers": 4,
+        "id": "02-sdk-crdt",
+        "methods": [
+          {
+            "definitionLine": 11,
+            "definitionSpanSHA256": "23a0e0fa32b4abb5fdea3261c9cdb27b336ee5145c680d0245b0e74fba04d792",
+            "kind": "new",
+            "method": "TestNativeReplayCohortCompletionKeepsStrictMembershipAndAtomicMetadata",
+            "path": "any/.runtime-artifacts/sdk-source/internal/crdt/native_replay_cohort_test.go",
+            "sourceSHA256": "959d6c1054d3553467c65bf763b40cf8ae91b034dfee665c26da6862f23771fc"
+          },
+          {
+            "definitionLine": 20,
+            "definitionSpanSHA256": "804368ef9f89c85f796e93c1a5edd130336c2939af199be8cdb008776fdfbaa7",
+            "kind": "affected_R2_pass",
+            "method": "TestEditorReplayProjectionCannotAdoptReadAheadCachePosition",
+            "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay_test.go",
+            "sourceSHA256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+          },
+          {
+            "definitionLine": 66,
+            "definitionSpanSHA256": "d39e9a5b6482c49b2684d20f3beca89d890b81cf4864a2397707d288fb7bae62",
+            "kind": "affected_R2_pass",
+            "method": "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata",
+            "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay_test.go",
+            "sourceSHA256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+          },
+          {
+            "definitionLine": 113,
+            "definitionSpanSHA256": "a9641665f11a8d458ab3a49f9513fc40ad96b6f2268bfd0dd1b3f1dbd8db5d41",
+            "kind": "affected_R2_pass",
+            "method": "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger",
+            "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay_test.go",
+            "sourceSHA256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+          }
+        ],
+        "module": "any/.runtime-artifacts/sdk-source",
+        "packages": [
+          "./internal/crdt"
+        ],
+        "rejectAnyNestedFailOrSkip": true,
+        "run": "^(TestNativeReplayCohortCompletionKeepsStrictMembershipAndAtomicMetadata|TestEditorReplayProjectionCannotAdoptReadAheadCachePosition|TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata|TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger)$",
+        "status": "NOT_RUN"
+      },
+      {
+        "expectedTopLevelPassMarkers": 13,
+        "id": "03-sdk-object",
+        "methods": [
+          {
+            "definitionLine": 158,
+            "definitionSpanSHA256": "a6d4a113f2997d3ae77bd61ed5befa0598e032a501ceba17f5a5876623835afa",
+            "kind": "new",
+            "method": "TestNativeReplayCohortsKeepProtectedSiblingsAndReversedInsertion",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/native_replay_cohort_test.go",
+            "sourceSHA256": "6e4b3788401bb198cdf9ce8431e25e526a7b511e8543cd39e1aaa5140d498b95"
+          },
+          {
+            "definitionLine": 226,
+            "definitionSpanSHA256": "15b84e303c6a7e5ca6b9129cb882c547b06f5ca5840ac68d3ffbec8f8d773e55",
+            "kind": "new",
+            "method": "TestNativeReplayCohortsKeepEncryptedCausalBatchAndReadiness",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/native_replay_cohort_test.go",
+            "sourceSHA256": "6e4b3788401bb198cdf9ce8431e25e526a7b511e8543cd39e1aaa5140d498b95"
+          },
+          {
+            "definitionLine": 276,
+            "definitionSpanSHA256": "2dba65f3ece512d10e86f12d105efbe7e871aec896fb8df97744abc5d8478294",
+            "kind": "new",
+            "method": "TestNativeReplayCohortsRetainIncompleteFloorAcrossNativeReopen",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/native_replay_cohort_test.go",
+            "sourceSHA256": "6e4b3788401bb198cdf9ce8431e25e526a7b511e8543cd39e1aaa5140d498b95"
+          },
+          {
+            "definitionLine": 501,
+            "definitionSpanSHA256": "b71bf83789272b5de6651fe8eee86933a1837b8b22bb0586fcc24c628d676ee3",
+            "kind": "prior_failed_method_both_subcases",
+            "method": "TestTorahQuoteNativeOperationClosureHasOneBirth",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_native_test.go",
+            "sourceSHA256": "bfc7c012d633064a3012967dfb79c174e528583decbccf496e2e475cf28f2678"
+          },
+          {
+            "definitionLine": 36,
+            "definitionSpanSHA256": "6bccdfe4301c6c6c956af858a1399a5b2482812edca1ebce2449ce0b963b621f",
+            "kind": "affected",
+            "method": "TestReplay_AppliesWithCursorClosed",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/object_replay_test.go",
+            "sourceSHA256": "5b8667a31a1405703970129da10eb5b73ce43a99ee4cc77e3eb1a877366fed1b"
+          },
+          {
+            "definitionLine": 57,
+            "definitionSpanSHA256": "dbe590987282915e57a1ab6557ab964d3a02b6684c7cbea66a742b6799d72c94",
+            "kind": "affected",
+            "method": "TestReplay_EndedContextStopsCursor",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/object_replay_test.go",
+            "sourceSHA256": "5b8667a31a1405703970129da10eb5b73ce43a99ee4cc77e3eb1a877366fed1b"
+          },
+          {
+            "definitionLine": 70,
+            "definitionSpanSHA256": "2b7ed6d8da2603733c75d08e877aa0719576bd0124d8c7552a50bc050f21c75f",
+            "kind": "affected",
+            "method": "TestReplay_CursorErrorAppliesBufferedChanges",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/object_replay_test.go",
+            "sourceSHA256": "5b8667a31a1405703970129da10eb5b73ce43a99ee4cc77e3eb1a877366fed1b"
+          },
+          {
+            "definitionLine": 82,
+            "definitionSpanSHA256": "16550a92dd8cea4a182b672dd838fb04ec9dfdcbc837858cc0cb04f9be425ae2",
+            "kind": "affected",
+            "method": "TestReplay_ApplyErrorOutranksCursorError",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/object_replay_test.go",
+            "sourceSHA256": "5b8667a31a1405703970129da10eb5b73ce43a99ee4cc77e3eb1a877366fed1b"
+          },
+          {
+            "definitionLine": 163,
+            "definitionSpanSHA256": "7835f2454c5321111735918a5dded5806cfe6044d4c4b5b902ba2f1855bbc88c",
+            "kind": "affected",
+            "method": "TestLocalWrite_CatchUpDispatchOutlivesRequestCtx",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/object_applygap_test.go",
+            "sourceSHA256": "4f16f07806acdeb9bfd0cab4e1b5cea3bf4fdd643be2a83cca032af44f998bfe"
+          },
+          {
+            "definitionLine": 147,
+            "definitionSpanSHA256": "ee94370a985f7d4ed1a8fbdc1644007ca477a503bdc136bcf17588e5d77b51f2",
+            "kind": "affected",
+            "method": "TestStructuralActivationReplayColdReaderBeforeBinding",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_replay_test.go",
+            "sourceSHA256": "332b158c4f2481f806c4f723fd4dfb46cc66965391c3ddaf7265c117899d442a"
+          },
+          {
+            "definitionLine": 183,
+            "definitionSpanSHA256": "fdd7eb2a951b25ea2223c2bf6c4f0bd97e978189712a4abd608e6d2daa34a66b",
+            "kind": "affected",
+            "method": "TestStructuralActivationReplayHotObservationHasNoEditorEvent",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_replay_test.go",
+            "sourceSHA256": "332b158c4f2481f806c4f723fd4dfb46cc66965391c3ddaf7265c117899d442a"
+          },
+          {
+            "definitionLine": 121,
+            "definitionSpanSHA256": "b47e638bce12701ee01fa9a68bf533e0b9467d06c48fa8531a54fff28db54b41",
+            "kind": "affected_R2_pass",
+            "method": "TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared_test.go",
+            "sourceSHA256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512"
+          },
+          {
+            "definitionLine": 198,
+            "definitionSpanSHA256": "af2dd25c5526f04b063a0600930a06567e0e4adcf7e5844dfa7f75768319d8f2",
+            "kind": "affected",
+            "method": "TestReplay_PlaintextSkipsForeignDataset",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/object_plaintext_test.go",
+            "sourceSHA256": "8b7ffa4dcc2773fe5537ff5995a26807393ff72cb80c42af930e9efa3db3d210"
+          }
+        ],
+        "module": "any/.runtime-artifacts/sdk-source",
+        "packages": [
+          "./internal/object"
+        ],
+        "rejectAnyNestedFailOrSkip": true,
+        "run": "^(TestNativeReplayCohortsKeepProtectedSiblingsAndReversedInsertion|TestNativeReplayCohortsKeepEncryptedCausalBatchAndReadiness|TestNativeReplayCohortsRetainIncompleteFloorAcrossNativeReopen|TestTorahQuoteNativeOperationClosureHasOneBirth|TestReplay_AppliesWithCursorClosed|TestReplay_EndedContextStopsCursor|TestReplay_CursorErrorAppliesBufferedChanges|TestReplay_ApplyErrorOutranksCursorError|TestLocalWrite_CatchUpDispatchOutlivesRequestCtx|TestStructuralActivationReplayColdReaderBeforeBinding|TestStructuralActivationReplayHotObservationHasNoEditorEvent|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay|TestReplay_PlaintextSkipsForeignDataset)$",
+        "status": "NOT_RUN"
+      },
+      {
+        "coverage": "Only the named aggregate subcase; a parent PASS marker does not qualify the unselected sibling subcases.",
+        "expectedLeafSelection": [
+          "TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals/aggregate-causal-prefix-budget-includes-prospective-candidate"
+        ],
+        "expectedSubtestPassMarkers": 1,
+        "expectedTopLevelPassMarkers": 1,
+        "id": "04-sdk-aggregate-budget-only",
+        "methods": [
+          {
+            "definitionLine": 302,
+            "definitionSpanSHA256": "03abe91a05ca55f6735cd55728446dbbf66e3ce6e25f63a7b9dde7d72f570f33",
+            "kind": "prior_failed_subcase_only",
+            "method": "TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals",
+            "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_native_test.go",
+            "sourceSHA256": "bfc7c012d633064a3012967dfb79c174e528583decbccf496e2e475cf28f2678"
+          }
+        ],
+        "module": "any/.runtime-artifacts/sdk-source",
+        "packages": [
+          "./internal/object"
+        ],
+        "rejectAnyNestedFailOrSkip": true,
+        "run": "^TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals$/^aggregate-causal-prefix-budget-includes-prospective-candidate$",
+        "status": "NOT_RUN"
+      }
+    ],
+    "newMethodCount": 5,
+    "outerPhaseDeadlineSeconds": 900,
+    "previousFailedMethodCount": 2,
+    "requiredEnvironment": {
+      "GOMAXPROCS": "2",
+      "GOMEMLIMIT": "2GiB",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local"
+    },
+    "status": "NOT_RUN",
+    "topLevelMethodCount": 21
+  },
+  "nativeIteratorDependencyWitness": {
+    "GoGraphInvoked": false,
+    "bytes": 2328,
+    "cachedArchiveMemberMatches": true,
+    "cachedArchiveMemberSHA256": "8f34f95703cc74031b5485aae50a6305325c04b55a7c8afb564342a3d32576fb",
+    "declaredModule": "github.com/anyproto/any-store",
+    "observedFile": "/home/ubuntu/go/pkg/mod/github.com/anyproto/any-store@v1.0.3/iterator.go",
+    "sha256": "8f34f95703cc74031b5485aae50a6305325c04b55a7c8afb564342a3d32576fb",
+    "version": "v1.0.3"
+  },
+  "patch": {
+    "bytes": 54780,
+    "path": "/mnt/development/projects/evidence/pro02-torah-replay-cohort-fix-20261202/source-r1/cohort-source.patch",
+    "sha256": "394ffa7ea9e09906365b9b9e9108cde2360750f1e6056120f435ccfd1b5bc422"
+  },
+  "preservedOriginalWitnesses": [
+    {
+      "bytes": 14282,
+      "path": "sync/commonspace/object/tree/objecttree/tree.go",
+      "sha256": "7ff12f8e82ea6b8d9c85c7a86d20e9956a9dd1d69734a71b4510d9aba53acd56",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 1884,
+      "path": "sync/commonspace/object/tree/objecttree/treeiterator.go",
+      "sha256": "119463a89223b6c30ca4ecd2f0c35b021a2da5de23b80d445d6ba8dcbf4b59a1",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 25152,
+      "path": "sync/commonspace/object/tree/objecttree/objecttree.go",
+      "sha256": "8e439c2a300e0cf089e59eb3cf9bb2e10a9a0fd80e37d6288f91902a69544766",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 12291,
+      "path": "sync/commonspace/object/tree/objecttree/changebuilder.go",
+      "sha256": "b473107b7a6c514cae9034f4b9593698e312e9c1b553860304a3177f20d8a57b",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 22971,
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/meta.go",
+      "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 8457,
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection.go",
+      "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 20609,
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_history.go",
+      "sha256": "846668f60ea6b7c25e99a529804ab1c3c20b947eaa98df70b7023d4116304a07",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 14326,
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_epoch.go",
+      "sha256": "b925d73e584d74fa3f180354c0b44462c7742e205ff0096853d1da9206a2e6a6",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 13898,
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_prefix.go",
+      "sha256": "04990dc94f1f0ffa56ddb308c2667b7c982249ca957419c128f5ec2fd6ebe74e",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 2164,
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_structural_reader.go",
+      "sha256": "06995a38daf4b017b6af07ab74cdf57f1f521c4f9b5eeadecd54faaab844396c",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 3524,
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_managed_source.go",
+      "sha256": "2a15dbe28d4f11e7ddea360c08889f4f20a4834118a0104c322df319610e6ae8",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 14780,
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_history.go",
+      "sha256": "46af20b58cddd47766485641391e1ca9a37cf3039db097c00812a2cdf55fe100",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 17518,
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_read.go",
+      "sha256": "c6b8854c50a88789d6860cb709039fef61967e7c4e1b8346333769b51c524971",
+      "unchangedFromBase": true
+    },
+    {
+      "bytes": 15146,
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_projection.go",
+      "sha256": "198fc3804f1c2cb15172e3133d8fd07d143253599730ea500165d6f8aa21f987",
+      "unchangedFromBase": true
+    }
+  ],
+  "productFiles": [
+    {
+      "beforeSHA256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+      "bytes": 79089,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/controller.go",
+      "sha256": "3f79046313560626db50a38959a6a10fe8c6ecd645caa95c81c12006956dd790",
+      "status": "M"
+    },
+    {
+      "bytes": 5950,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/native_replay_cohort.go",
+      "sha256": "e59ac631f306957bb8d44eeaa4ecfa473d372bd39ef19c7a4ee4694298e47ab1",
+      "status": "A"
+    },
+    {
+      "bytes": 5533,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/native_replay_cohort_test.go",
+      "sha256": "959d6c1054d3553467c65bf763b40cf8ae91b034dfee665c26da6862f23771fc",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "4fe0d902922de123e2176eee3eea3134565e6418de3934e9eca88384139f7707",
+      "bytes": 10158,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_activation_replay.go",
+      "sha256": "208873e200ef37be21ecc3732c285f3e0f28ef98e3e04f90f1ab3335cf0a073e",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "361f84c723473b60e9a86927840805342ff599c1146d03ae2ef15bce9e150502",
+      "bytes": 7877,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay.go",
+      "sha256": "17db6183faa79a0695f2c4a9be49ada03e123605ff3e220502afb755609426f0",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "6bcdc5f5bd3ed92490691ad71090bad8d7a616bc451a3124323218f8072861d3",
+      "bytes": 1413,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/localguard.go",
+      "sha256": "4f7a9ecf0131a722ef8d19dd8f8db0db9ac84837ac92d72c585ac6d0cedf7b5b",
+      "status": "M"
+    },
+    {
+      "bytes": 3420,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/native_replay_cohort.go",
+      "sha256": "a17decb46b912c274c9d862dddc2b3eadedeb590445ab53150f02dfd5d7f69e5",
+      "status": "A"
+    },
+    {
+      "bytes": 15392,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/native_replay_cohort_test.go",
+      "sha256": "6e4b3788401bb198cdf9ce8431e25e526a7b511e8543cd39e1aaa5140d498b95",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "ee6f0b23e3cc0dc61edd415fe6fbb62e7a302764626379b5b851d9d66c5e74d9",
+      "bytes": 59561,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/object.go",
+      "sha256": "f1151602b75eda87d8c87e744a3c6e6142b49605d077051ad00c5484ea92acb1",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "93037193272a85a8539c6214c04c9c950f124bb5cc538ba6f0ddfa4efe463632",
+      "bytes": 7967,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_replay.go",
+      "sha256": "be9528ff68ff18efb7abe99d6d42c21a2c9fe03f48c8fa7af8ac96614388e8b4",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "23e53933c2dbb400c4a716c8dbe9f0d415d69adaa8b57f799d969e6315428238",
+      "bytes": 28521,
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_native_test.go",
+      "sha256": "bfc7c012d633064a3012967dfb79c174e528583decbccf496e2e475cf28f2678",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "2f53235a74ab3f23dcc5166124205080c9c98f86bcc54382a6c870cd201300f9",
+      "bytes": 13351,
+      "mode": "100644",
+      "path": "sync/commonspace/object/tree/objecttree/storage.go",
+      "sha256": "4e952ba64700e8c3b07192053cf6e2bec4a90ef5f65981813422018a467ced97",
+      "status": "M"
+    },
+    {
+      "bytes": 4513,
+      "mode": "100644",
+      "path": "sync/commonspace/object/tree/objecttree/storage_replay_completion_test.go",
+      "sha256": "6b0bc46d39eb02c8f8ee1b1d34b2a31e17fd6c8b253bb37a841c309143668a49",
+      "status": "A"
+    }
+  ],
+  "productSourceCommit": "f8deb8b338d96181fef8d6fb1f16e38780e16b80",
+  "productSourceTree": "aed39cae38e80674a555643eba9795be3dfa212b",
+  "retainedR2": {
+    "logCopied": false,
+    "nestedFailures": 2,
+    "privateLogBytes": 13820,
+    "privateLogPath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r2/01-sdk-affected-and-object.log",
+    "privateLogSHA256": "ccc2f799cb725e4bcb1eadbae6b590524efb086662efd49d527c67ae17f1430a",
+    "publicCorpusAvailable": false,
+    "readerAndAnyPhasesExecuted": false,
+    "resultBytes": 10747,
+    "resultPath": "/mnt/development/projects/evidence/pro02-torah-atomic-native-20261202/native-r2/result.json",
+    "resultSHA256": "096ada5c9ab169aaeadd9c1623d1d594d0921caa64b3fa124a9eaa0f0691bf1b",
+    "topLevelFailures": 2,
+    "topLevelPasses": 7
+  },
+  "sourceCheckReceipt": {
+    "bytes": 6805,
+    "path": "/mnt/development/projects/evidence/pro02-torah-replay-cohort-fix-20261202/source-r1/source-check.json",
+    "sha256": "addc4981f9ad85fcad12334ad52a31168279e0034b3214a9db76d92ceca0d16d"
+  },
+  "sourceSyntaxOnly": {
+    "exitCode": 0,
+    "sha256": "96d48ae3c8754e4a10e8f5ec2472d1344767d276e0ba6e94948c00cf8558e378",
+    "sourceFileCount": 13,
+    "tool": "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/gofmt"
+  },
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "trackedModuleReadback": {
+    "claim": "Read-only tracked input/body/mode inventory; no Go dependency or compiler invocation.",
+    "mismatches": [],
+    "missingEntries": 0,
+    "missingPaths": [],
+    "presentBytes": 93942547,
+    "presentEntries": 5287,
+    "presentInventorySHA256": "068833a03c6ceca3b96b07a00ac9c9e43ef0384589d707228049c2b23f5bef02",
+    "selectedRoots": [
+      "sync",
+      "heart",
+      "any (including embedded SDK)"
+    ],
+    "trackedEntries": 5287
+  },
+  "unchangedLocks": [
+    {
+      "bytes": 80,
+      "path": "go.work",
+      "sha256": "865cb1c5300767b9849ad3d2d669af239b66a50aeda717e4c4bda47e991a2672",
+      "unchanged": true
+    },
+    {
+      "bytes": 27345,
+      "path": "go.work.sum",
+      "sha256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+      "unchanged": true
+    },
+    {
+      "bytes": 4875,
+      "path": "sync/go.mod",
+      "sha256": "96983c2f5049da7d3498911edab02509fb2f29a7314951224b9f4095f70ece85",
+      "unchanged": true
+    },
+    {
+      "bytes": 31033,
+      "path": "sync/go.sum",
+      "sha256": "e9a0cde84666cc9b41ef668b6e4960e892864704c44ad72b8370061c7679ab71",
+      "unchanged": true
+    },
+    {
+      "bytes": 16328,
+      "path": "heart/go.mod",
+      "sha256": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661",
+      "unchanged": true
+    },
+    {
+      "bytes": 133594,
+      "path": "heart/go.sum",
+      "sha256": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80",
+      "unchanged": true
+    },
+    {
+      "bytes": 8371,
+      "path": "any/go.mod",
+      "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+      "unchanged": true
+    },
+    {
+      "bytes": 44111,
+      "path": "any/go.sum",
+      "sha256": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948",
+      "unchanged": true
+    },
+    {
+      "bytes": 6001,
+      "path": "any/.runtime-artifacts/sdk-source/go.mod",
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+      "unchanged": true
+    },
+    {
+      "bytes": 34431,
+      "path": "any/.runtime-artifacts/sdk-source/go.sum",
+      "sha256": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052",
+      "unchanged": true
+    }
+  ]
+}

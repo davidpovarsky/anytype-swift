@@ -3,6 +3,7 @@ package object
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -164,7 +165,15 @@ func torahNativeRead(t *testing.T, f *activationNativeFixture, epoch string) *To
 
 func torahNativeCaptureInput(t *testing.T, f *activationNativeFixture, epoch, label string) space.TorahQuoteInsertionCapture {
 	t.Helper()
-	view := torahNativeRead(t, f, epoch).Editor
+	return torahNativeCaptureInputFromRead(t, f, epoch, label, torahNativeRead(t, f, epoch).Editor)
+}
+
+// The budget fixture already holds an authenticated whole current read. Reuse
+// that exact DATA instead of folding the same prefix a second time.
+func torahNativeCaptureInputFromRead(t *testing.T, f *activationNativeFixture, epoch, label string,
+	view *StructuralEditorProjectionRead) space.TorahQuoteInsertionCapture {
+	t.Helper()
+	require.NotNil(t, view)
 	at := -1
 	for i, block := range view.Blocks {
 		if block.ID == f.seedRecordID {
@@ -441,13 +450,19 @@ func TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals(t *testing.T) {
 		f := newTorahQuoteNativeFixture(t)
 		epoch := torahNativeEpoch(t, f, t.Name())
 		refused := false
-		// The native source bytes are valid, owned opaque DATA and compress
-		// well. The original decoded-byte charge must still bound repeated
-		// historical-prefix work, before the 8 MiB history and 256-event limits.
-		for i := 0; i < 96; i++ {
+		// Deterministic owned opaque DATA avoids the old highly compressible
+		// carrier to charge more bytes per genuinely signed ancestor under
+		// the SAME original 64 MiB raw/decrypted/decoded prefix limit. Limits
+		// and the 4-minute context stay unchanged; this is owned fixture DATA.
+		for i := 0; i < 64; i++ {
 			before := torahNativeRead(t, f, epoch)
-			input := torahNativeCaptureInput(t, f, epoch, fmt.Sprintf("budget-candidate-%d", i))
-			input.Source.OriginalCarrier = []byte(strings.Repeat("opaque-original-", 4000))
+			input := torahNativeCaptureInputFromRead(t, f, epoch, fmt.Sprintf("budget-candidate-%d", i), before.Editor)
+			carrier := make([]byte, 60000)
+			for offset := 0; offset < len(carrier); offset += sha256.Size {
+				block := sha256.Sum256([]byte(fmt.Sprintf("owned-native-prefix/%d/%d", i, offset)))
+				copy(carrier[offset:], block[:])
+			}
+			input.Source.OriginalCarrier = carrier
 			compound := torahNativeCapture(t, f, input)
 			request := torahNativeRequest(t, f, compound)
 			appends := f.storage.appends
@@ -458,6 +473,16 @@ func TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals(t *testing.T) {
 				_, loadErr := f.journal.LoadTorahQuote(f.ctx, request.Binding)
 				require.ErrorIs(t, loadErr, migrationintent.ErrNotFound)
 				require.Equal(t, appends, f.storage.appends)
+				// The complete ORIGINAL signed current history and whole read
+				// remain valid immediately around the prospective refusal.
+				history, historyErr := f.obj.CaptureStructuralHistory(f.ctx, epoch, DefaultStructuralHistoryLimits())
+				require.NoError(t, historyErr)
+				rawBytes := 0
+				for _, record := range history.Records {
+					rawBytes += len(record.Raw)
+				}
+				require.Less(t, rawBytes, DefaultStructuralHistoryLimits().TotalBytes)
+				require.Less(t, len(history.Records), structural.DefaultLimits().Events)
 				require.Equal(t, torahNativeSharedRead(t, before), torahNativeSharedRead(t, torahNativeRead(t, f, epoch)))
 				refused = true
 				break
