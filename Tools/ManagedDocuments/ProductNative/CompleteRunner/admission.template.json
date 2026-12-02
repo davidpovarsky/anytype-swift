@@ -1,0 +1,57 @@
+{
+  "schema": "pinkha-managed-complete-producer-admission-v1",
+  "state": "UNADMITTED_SOURCE_TEMPLATE",
+  "producerCommit": "e8b5aa329b59c3d97a04b3cc080c627f6a293356",
+  "nativeCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+  "sourceManifestSHA256": "9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f",
+  "profileSHA256": "8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba",
+  "slice": "simulator",
+  "runnerSHA256": null,
+  "guardSHA256": null,
+  "sourceInputsSHA256": null,
+  "goJobs": 1,
+  "paths": {
+    "input": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r1",
+    "root": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202",
+    "output": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-r1",
+    "goCache": "/Users/m1/caches/anytapy-go1.27.4-build",
+    "moduleCache": "/Users/m1/caches/anytapy-go-mod"
+  },
+  "reservation": {
+    "deadlineUTC": null,
+    "dispatchTimeoutSeconds": 3600,
+    "maximumWorkSeconds": 3000,
+    "drainReserveSeconds": 125,
+    "incrementalDiskBytes": 5368709120,
+    "systemMarginBytes": 10737418240,
+    "remainingPeerGrowthBytes": null,
+    "memoryForecastBytes": 2147483648,
+    "maximumOwnedRSSBytes": null
+  },
+  "proofs": {
+    "currentInventory": {
+      "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r1/current-inventory.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "sourceMaterialization": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202/managed-complete-materialization.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "cacheOwnership": {
+      "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r1/cache-ownership.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "toolchain": {
+      "path": "/Users/m1/toolchains/anytapy-go1.27.4/go/bin/go",
+      "bytes": null,
+      "sha256": null
+    }
+  },
+  "actualSourceReview": null,
+  "actualCapacityAdmission": null,
+  "actualIndependentRootQualification": null,
+  "note": "Root alone fills a separate actual admission after current source/materialization/toolchain/cache ownership/capacity review. This template is not executable authority. Preserve original failures; no retries."
+}
