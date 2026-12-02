@@ -221,6 +221,7 @@ func TestOriginalEncryptedPolicyOffSDKTreeMaterialization(t *testing.T) {
 	createRaw := encryptedTreeAwaitRaw(t, ctx, owners[0], writerSpace, treeIDs, objectID,
 		accountID, []string{created.ChangeId}, []string{beforeText})
 	receipt.Public["createTreeObservations"] = createRaw
+	encryptedTreePublishAccountIndex(t, ctx, owners[0], treeIDs, spaceID, accountID, &receipt)
 	// The first receiver cannot read from an in-process writer or its database.
 	closeOwner(0)
 	_, err = os.Lstat(filepath.Join(stateDir, "receiver"))
@@ -234,8 +235,7 @@ func TestOriginalEncryptedPolicyOffSDKTreeMaterialization(t *testing.T) {
 	require.NotEqual(t, writerID, receiverID)
 	receipt.Public["receiverPeerID"] = receiverID
 	managedLiveACLNoError(t, owners[1].Spaces().WaitListSynced(ctx), "receiver-original-account-space-index")
-	receiverSpace, err := owners[1].Spaces().Get(ctx, spaceID)
-	managedLiveACLNoError(t, err, "receiver-original-space-get")
+	receiverSpace := encryptedTreeAwaitColdSpace(t, ctx, owners[1], spaceID, &receipt)
 	managedLiveACLNoError(t, receiverSpace.WaitIndexSynced(ctx), "receiver-original-object-index")
 	encryptedTreeAwaitBlock(t, ctx, receiverSpace, objectID, blockID, beforeText)
 	fresh := encryptedTreeReadBlock(t, ctx, receiverSpace, objectID, blockID, beforeText)
@@ -457,6 +457,138 @@ func encryptedTreeRequireStable(t *testing.T, ctx context.Context, owner *sdk.SD
 	}
 }
 
+// The account's original derived index root is content-addressed, not signed.
+// Its captured non-root frontier changes must still pass the original CID and
+// signature verifier and carry encrypted data with a nonempty ReadKeyId.
+func encryptedTreePublishAccountIndex(t *testing.T, ctx context.Context, owner *sdk.SDK,
+	treeIDs []string, spaceID, accountID string, receipt *managedLiveACLReceipt) {
+	t.Helper()
+	receipt.Phase = "account-index-publication-before-writer-close"
+	started := time.Now()
+	proof := map[string]any{
+		"startedAt": started.UTC(), "state": "awaiting_original_index_convergence",
+		"rootKind": "original_derived_cid_root", "completedTreeCount": 0,
+	}
+	receipt.Public["accountIndexPublication"] = proof
+	defer func() { proof["elapsedMilliseconds"] = time.Since(started).Milliseconds() }()
+	publishCtx, cancel := context.WithTimeout(ctx, 90*time.Second)
+	defer cancel()
+	managedLiveACLNoError(t, owner.Spaces().WaitListSynced(publishCtx), "writer-original-account-index-convergence")
+	// Confirm the intended row through the original public service before
+	// freezing its native index frontier. Never construct or inject a row.
+	indexed, err := owner.Spaces().Get(publishCtx, spaceID)
+	managedLiveACLNoError(t, err, "writer-original-indexed-space")
+	require.Equal(t, spaceID, indexed.Id())
+	techID, indexID := owner.TechSpaceId(), owner.Spaces().SpaceIndexObjectId()
+	require.NotEmpty(t, techID)
+	require.NotEmpty(t, indexID)
+	tech, err := owner.Spaces().Get(publishCtx, techID)
+	managedLiveACLNoError(t, err, "writer-original-tech-space")
+	require.Equal(t, techID, tech.Id())
+	require.Equal(t, indexID, tech.SpaceIndexObjectId())
+	frozenHeads := encryptedTreeObjectHeads(t, publishCtx, tech, indexID)
+	for i, head := range frozenHeads {
+		require.NotEmpty(t, head)
+		require.NotEqual(t, indexID, head, "account index must contain signed non-root changes")
+		if i != 0 {
+			require.NotEqual(t, frozenHeads[i-1], head)
+		}
+	}
+	proof["techSpaceID"], proof["indexObjectID"] = techID, indexID
+	proof["frozenNativeHeads"] = append([]string(nil), frozenHeads...)
+	proof["localOriginalIndexRowConfirmed"] = true
+	proof["state"] = "awaiting_each_original_tree"
+	observations := make([]encryptedTreeRawObservation, 0, len(treeIDs))
+	for _, treeID := range treeIDs {
+		var observed encryptedTreeRawObservation
+		managedLiveACLAwait(t, publishCtx, "original-account-index-tree-publication", func(attempt context.Context) bool {
+			if err := tech.SyncHeads(attempt); err != nil {
+				return false
+			}
+			p, err := owner.PoolInternal().Get(attempt, treeID)
+			if err != nil {
+				return false
+			}
+			encryptedTreePolicyOffPeer(t, p, treeID)
+			observed, err = encryptedTreeObserveRawWithRoot(attempt, p, techID, indexID, accountID,
+				frozenHeads, []string{spaceID}, encryptedTreeAccountIndexRoot)
+			return err == nil
+		})
+		if len(observations) != 0 {
+			require.Equal(t, observations[0].RootSHA256, observed.RootSHA256)
+			require.Equal(t, observations[0].Encrypted, observed.Encrypted,
+				"each Tree must hold the exact frozen signed index changes")
+		}
+		observations = append(observations, observed)
+		proof["treeObservations"] = append([]encryptedTreeRawObservation(nil), observations...)
+		proof["completedTreeCount"] = len(observations)
+	}
+	require.Len(t, observations, 3)
+	// Later metadata can advance the account index; it cannot replace the
+	// captured comparison heads or erase the exact signed records proved above.
+	proof["state"] = "captured_signed_index_heads_present_on_each_original_tree"
+	proof["completedAt"] = time.Now().UTC()
+}
+
+func encryptedTreeAwaitColdSpace(t *testing.T, ctx context.Context, owner *sdk.SDK,
+	spaceID string, receipt *managedLiveACLReceipt) space.Space {
+	t.Helper()
+	started := time.Now()
+	proof := map[string]any{
+		"startedAt": started.UTC(), "state": "awaiting_original_space_get",
+		"budgetMilliseconds": int64(30_000), "retryIntervalMilliseconds": int64(250),
+		"attempts": 0, "retryAttempts": 0, "unknownSpaceResults": 0, "originalColdSyncRounds": 0,
+	}
+	receipt.Public["coldSpaceAdmission"] = proof
+	defer func() { proof["elapsedMilliseconds"] = time.Since(started).Milliseconds() }()
+	coldCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	attempts, unknownResults, rounds := 0, 0, 0
+	for {
+		attempts++
+		proof["attempts"] = attempts
+		proof["retryAttempts"] = attempts - 1
+		sp, err := owner.Spaces().Get(coldCtx, spaceID)
+		if err == nil {
+			if coldCtx.Err() != nil {
+				proof["state"] = "failed_original_space_get_deadline"
+				managedLiveACLNoError(t, coldCtx.Err(), "receiver-original-space-get-deadline")
+				return nil
+			}
+			require.NotNil(t, sp)
+			require.Equal(t, spaceID, sp.Id())
+			proof["state"] = "original_space_get_succeeded"
+			proof["completedAt"] = time.Now().UTC()
+			return sp
+		}
+		if !errors.Is(err, space.ErrSpaceUnknown) {
+			proof["state"] = "failed_nonretryable_original_error"
+			managedLiveACLNoError(t, err, "receiver-original-space-get")
+			return nil
+		}
+		unknownResults++
+		proof["unknownSpaceResults"] = unknownResults
+		timer := time.NewTimer(250 * time.Millisecond)
+		select {
+		case <-coldCtx.Done():
+			timer.Stop()
+			proof["state"] = "failed_original_space_unknown_deadline"
+			managedLiveACLNoError(t, coldCtx.Err(), "receiver-original-space-get-deadline")
+			return nil
+		case <-timer.C:
+		}
+		// Cold setup only. No use of this helper or refresh in the warm
+		// subscription window, and no retry of any other original error.
+		rounds++
+		proof["originalColdSyncRounds"] = rounds
+		if err := owner.Spaces().SyncSpaceList(coldCtx); err != nil {
+			proof["state"] = "failed_original_cold_sync"
+			managedLiveACLNoError(t, err, "receiver-original-cold-space-index-sync")
+			return nil
+		}
+	}
+}
+
 func encryptedTreeReadBlock(t *testing.T, ctx context.Context, sp space.Space, objectID, blockID, text string) editor.Block {
 	t.Helper()
 	block, err := editor.Get(ctx, sp, objectID, editor.Dataset, blockID)
@@ -520,9 +652,25 @@ func encryptedTreeAwaitRaw(t *testing.T, ctx context.Context, owner *sdk.SDK, sp
 // This is a test-local read observer using the unchanged generated native
 // client/request/response and original CID/signature decoder. It supplies no
 // server, transport adapter, symmetric read key, alternate decryption or store.
+type encryptedTreeRootKind uint8
+
+const (
+	encryptedTreeDocumentRoot encryptedTreeRootKind = iota
+	encryptedTreeAccountIndexRoot
+)
+
 func encryptedTreeObserveRaw(ctx context.Context, p peer.Peer, spaceID, objectID, accountID string,
 	required []string, plaintexts []string) (encryptedTreeRawObservation, error) {
+	return encryptedTreeObserveRawWithRoot(ctx, p, spaceID, objectID, accountID,
+		required, plaintexts, encryptedTreeDocumentRoot)
+}
+
+func encryptedTreeObserveRawWithRoot(ctx context.Context, p peer.Peer, spaceID, objectID, accountID string,
+	required []string, plaintexts []string, rootKind encryptedTreeRootKind) (encryptedTreeRawObservation, error) {
 	out := encryptedTreeRawObservation{managedLiveACLRawWitness: managedLiveACLRawWitness{PeerID: p.Id(), ObjectID: objectID}}
+	if rootKind != encryptedTreeDocumentRoot && rootKind != encryptedTreeAccountIndexRoot {
+		return out, errors.New("unsupported encrypted observation root kind")
+	}
 	request, err := synctree.NewRequest(p.Id(), spaceID, objectID, nil, nil, nil).Proto()
 	if err != nil {
 		return out, err
@@ -581,8 +729,18 @@ func encryptedTreeObserveRaw(ctx context.Context, p peer.Peer, spaceID, objectID
 			if err := root.UnmarshalVT(signedRoot.Payload); err != nil {
 				return err
 			}
-			if root.SpaceId != spaceID || root.IsDerived || len(signedRoot.Signature) == 0 {
-				return errors.New("ordinary encrypted root identity differs")
+			if root.SpaceId != spaceID {
+				return errors.New("encrypted root scope differs")
+			}
+			switch rootKind {
+			case encryptedTreeDocumentRoot:
+				if root.IsDerived || len(signedRoot.Signature) == 0 {
+					return errors.New("ordinary encrypted root identity differs")
+				}
+			case encryptedTreeAccountIndexRoot:
+				if !root.IsDerived || len(signedRoot.Signature) != 0 {
+					return errors.New("original derived account-index root identity differs")
+				}
 			}
 			out.RootChangeType = root.ChangeType
 			out.Heads = append([]string(nil), response.Heads...)
@@ -602,7 +760,7 @@ func encryptedTreeObserveRaw(ctx context.Context, p peer.Peer, spaceID, objectID
 				if !wanted[raw.Id] {
 					continue
 				}
-				if raw.Id == objectID || decoded.ReadKeyId == "" || len(decoded.Data) == 0 ||
+				if raw.Id == objectID || decoded.IsDerived || decoded.ReadKeyId == "" || len(decoded.Data) == 0 ||
 					len(decoded.Signature) == 0 || decoded.Identity == nil || decoded.Identity.Account() != accountID {
 					return errors.New("requested native change is not encrypted under the original account")
 				}
