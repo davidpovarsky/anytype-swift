@@ -43,6 +43,9 @@ public actor AnyStructuralDocumentStore {
     private var storeID: String?
     private var current: AnyStructuralRead?
     private var active = true
+    #if DEBUG && PINKHA_STRUCTURAL_COMPLETE_HTTP_ACCEPTANCE
+    private var completeStatusAcceptanceOnly = false
+    #endif
 
     private init(client: AnyHTTPClient, session: AnyApplicationSession, objectID: String,
                  binding: AnyNativeAccountRunBinding, journal: AnyStructuralIntentJournal,
@@ -90,8 +93,13 @@ public actor AnyStructuralDocumentStore {
             + role.split(separator: "/").map(String.init)
     }
 
-    private func begin() throws {
+    private func begin(acceptsCompleteStatus: Bool = false) throws {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
+        #if DEBUG && PINKHA_STRUCTURAL_COMPLETE_HTTP_ACCEPTANCE
+        guard !completeStatusAcceptanceOnly || acceptsCompleteStatus else {
+            throw AnyStructuralEditorError.unqualifiedRuntime
+        }
+        #endif
         guard !busy else { throw AnyStructuralEditorError.unresolvedOperation }
         busy = true
     }
@@ -204,7 +212,7 @@ public actor AnyStructuralDocumentStore {
     /// current-reader window is obtained separately by the existing quote read.
     /// Terminal journal history is never extended or rewritten by a retry.
     public func completeKeyboardStatus(operationID: String) async throws -> AnyStructuralCompleteOperationObservation {
-        try begin(); defer { finishOperation() }
+        try begin(acceptsCompleteStatus: true); defer { finishOperation() }
         try await requireCompleteService(mutation: false)
         let entry = try completeEntry(operationID)
         return try await completeGroupObservation(entry, phase: .status, retain: !completeTerminal(entry))
@@ -220,7 +228,7 @@ public actor AnyStructuralDocumentStore {
     }
 
     public func readTorahQuoteInsertions(epochCID: String? = nil) async throws -> AnyTorahQuoteRead {
-        try begin(); defer { finishOperation() }
+        try begin(acceptsCompleteStatus: true); defer { finishOperation() }
         try await requireQuoteService(mutation: false)
         return try await readCompleteWindow(epochCID)
     }
@@ -1240,6 +1248,77 @@ extension AnyStructuralDocumentStore {
         }
         return .init(client: client, session: session, objectID: objectID,
                      binding: binding, journal: journal, authorize: authorize)
+    }
+}
+#endif
+
+#if DEBUG && PINKHA_STRUCTURAL_COMPLETE_HTTP_ACCEPTANCE
+extension AnyStructuralDocumentStore {
+    /// Separately compiled acceptance of one original managed Go HTTP owner.
+    /// This constructs only status/read admission; all mutation entry points
+    /// still refuse. It grants no production capability or native writer lease.
+    static func connectForOwnedCompleteStatusAcceptance(
+        client: AnyHTTPClient, session: AnyApplicationSession,
+        objectID: String, networkID: String, journal: AnyStructuralIntentJournal,
+        nonce: String, authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyStructuralDocumentStore {
+        guard client.hasManagedAuthorization,
+              client.baseURL.scheme == "http", client.baseURL.host == "127.0.0.1",
+              client.baseURL.port != nil,
+              nonce.utf8.count == 32,
+              nonce.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+              AnyStructuralContract.exact(client.expectedAccountID, session.workspace.accountID),
+              AnyStructuralContract.exact(journal.workspace.accountID, session.workspace.accountID),
+              AnyStructuralContract.exact(journal.workspace.spaceID, session.workspace.spaceID),
+              AnyStructuralContract.exact(journal.networkID, networkID) else {
+            throw AnyStructuralEditorError.wrongScope
+        }
+        _ = try AnyStructuralContract.id(objectID)
+        let binding = try await session.perform { lease in
+            try await lease.validate()
+            try await authorize()
+            let binding = try await client.nativeAccountRunBinding(expectedNetworkID: networkID)
+            let permission: @Sendable () async throws -> Void = {
+                try await lease.validate()
+                try await authorize()
+            }
+            let classification = try await client.requestManagedDocumentJSON(method: "GET",
+                path: ["v1", "pinkha", "bound", "spaces", lease.workspace.spaceID,
+                       "managed-documents", objectID],
+                binding: binding, authorize: permission)
+            guard let fields = classification.object,
+                  Set(fields.keys) == Set(["objectId", "spaceId", "managedPlaintext"]),
+                  classification["objectId"]?.string.map({ AnyStructuralContract.exact($0, objectID) }) == true,
+                  classification["spaceId"]?.string.map({ AnyStructuralContract.exact($0, lease.workspace.spaceID) }) == true,
+                  classification["managedPlaintext"]?.bool == true else {
+                throw AnyStructuralEditorError.wrongScope
+            }
+            let value = try await client.requestStructuralJSON(method: "GET",
+                path: path(workspace: lease.workspace, objectID: objectID, role: "capabilities"),
+                binding: binding, authorize: permission)
+            let capability = try AnyStructuralCompleteWindowCapabilities(value)
+            try capability.requireService()
+            guard value["activationContract"]?.string == AnyStructuralContract.activation,
+                  value["discoveryContract"]?.string == AnyStructuralContract.discovery,
+                  value["requiresExplicitEpoch"]?.bool == true, value["inverse"]?.bool == true,
+                  !capability.originalRuntimeQualified, !capability.keyboardActivated,
+                  !capability.runtimeQualified, !capability.activated,
+                  value["torahQuoteRuntimeQualified"]?.bool == false,
+                  value["torahQuoteActivated"]?.bool == false else {
+                throw AnyStructuralEditorError.invalidContract("unqualified managed complete-status fixture")
+            }
+            try await client.requireNativeAccountRun(binding)
+            try await permission()
+            return binding
+        }
+        let store = AnyStructuralDocumentStore(client: client, session: session,
+            objectID: objectID, binding: binding, journal: journal, authorize: authorize)
+        await store.limitToCompleteStatusAcceptance()
+        return store
+    }
+
+    private func limitToCompleteStatusAcceptance() {
+        completeStatusAcceptanceOnly = true
     }
 }
 #endif
