@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "-c",
+    "-mod=readonly",
+    "-race",
+    "-p",
+    "2",
+    "-tags=mobile,pinkha_managed_live_acl_acceptance",
+    "-o",
+    "/mnt/development/projects/evidence/pro02-managed-live-network-acceptance-20261202/compile-r2/server-live.test",
+    "./internal/server"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-live-network-acceptance-20261202/any",
+  "startedAt": "2026-12-02T05:14:40.939707+00:00",
+  "endedAt": "2026-12-02T05:16:07.267112+00:00",
+  "exitCode": 0,
+  "wallSeconds": 86.32720003300346,
+  "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "logBytes": 0,
+  "resourcesBefore": {
+    "at": "2026-12-02T05:14:40.939909+00:00",
+    "uid": 1000,
+    "freeDiskBytes": 27978399744,
+    "memoryAvailable": "14507256 kB",
+    "load": [
+      0.78125,
+      0.5791015625,
+      0.82763671875
+    ]
+  },
+  "resourcesAfter": {
+    "at": "2026-12-02T05:16:07.267675+00:00",
+    "uid": 1000,
+    "freeDiskBytes": 27621699584,
+    "memoryAvailable": "14355936 kB",
+    "load": [
+      1.68994140625,
+      0.9814453125,
+      0.95263671875
+    ]
+  }
+}
