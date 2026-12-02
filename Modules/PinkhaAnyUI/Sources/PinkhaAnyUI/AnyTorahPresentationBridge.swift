@@ -86,6 +86,36 @@ public struct AnySessionTorahAssociationRepository: TorahAssociationSnapshotRepo
         }
     }
 
+    /// Keeps the WHOLE original SSE, joined recaptures and consumer callbacks
+    /// inside the existing application owner. Cancel/invalidate and await this
+    /// method before releasing presentation state. It neither reconnects nor
+    /// creates another runtime/observer. Queued consumers must still validate
+    /// their own presentation generation before publishing.
+    public func observeTaggedAssociations(
+        objectId: String, spaceId: String, streamSession: AnyStreamSession, limit: Int = 10_000,
+        onChange: @escaping @Sendable (AnyTorahAssociationListingObservation) async throws -> Void
+    ) async throws {
+        try check(spaceId)
+        guard streamSession.generation == session.generation else { throw AnyHostError.engineRestarted }
+        let repository = repository, workspace = workspace
+        try await session.perform { lease in
+            try await repository.observeAssociationListings(objectID: objectId, spaceID: spaceId,
+                session: streamSession, limit: limit) { update in
+                    guard update.generation == lease.generation,
+                          update.listing.workspace.accountID.utf8.elementsEqual(workspace.accountID.utf8),
+                          update.listing.workspace.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
+                          update.listing.objectID.utf8.elementsEqual(objectId.utf8) else {
+                        throw AnyHostError.wrongWorkspace
+                    }
+                    try await lease.validate()
+                    try await streamSession.requireActive(generation: lease.generation)
+                    try await onChange(update)
+                    try await lease.validate()
+                    try await streamSession.requireActive(generation: lease.generation)
+                }
+        }
+    }
+
     public func listDocumentAssociations(objectId: String, spaceId: String) async throws -> [TorahAssociationItem] {
         try check(spaceId)
         let repository = repository

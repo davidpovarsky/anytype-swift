@@ -79,6 +79,18 @@ struct AnyGuardedTorahObjectWatchWindow {
     }
 }
 
+/// Per-observation isolation for the ORIGINAL window. It owns no tasks,
+/// subscriptions or native state; the awaiting transport owns processing.
+private actor AnyGuardedTorahAwaitedObjectWindow {
+    private var window: AnyGuardedTorahObjectWatchWindow
+    init(spaceID: String, rootID: String, objectID: String, limit: Int) {
+        window = .init(spaceID: spaceID, rootID: rootID, objectID: objectID, limit: limit)
+    }
+    func apply(_ frame: AnySSEFrame) throws -> (snapshot: AnyGuardedTorahObjectSnapshot, initial: Bool)? {
+        try window.apply(frame)
+    }
+}
+
 extension AnyGuardedTorahClaimsRepository {
     public func watch(
         session: AnyStreamSession, limit: Int = 10000
@@ -111,6 +123,38 @@ extension AnyGuardedTorahClaimsRepository {
             decode: { try AnyGuardedTorahObjectSnapshot(response: $0, expectedSpaceID: spaceID,
                 expectedRootObjectID: root, expectedObjectID: objectID, limit: limit) },
             update: { .init(generation: $0, snapshot: $1, initial: $2) })
+    }
+
+    /// One original target+canonical-bundle subscription, processed serially
+    /// inside the caller's lifetime. Returning/throwing joins every account
+    /// check and onSnapshot invocation. Invalidate/cancel and await this call
+    /// before releasing its native owner. No automatic reconnect or replay.
+    public func observeObject(
+        objectID: String, session: AnyStreamSession, limit: Int = 10000,
+        onSnapshot: @escaping @Sendable (AnyGuardedTorahObjectLiveSnapshot) async throws -> Void
+    ) async throws {
+        try AnyGuardedTorahObjectSnapshot.validateObjectID(objectID)
+        guard (1...10000).contains(limit) else { throw AnyEngineError.readLimit }
+        let generation = session.generation
+        try await session.requireActive(generation: generation)
+        let capabilities = try await verifyCapabilities()
+        guard capabilities.nativeObjectClaimsSnapshot, capabilities.nativeObjectClaimsWatch else {
+            throw AnyEngineError.incompatibleSchema("nativeObjectClaimsSnapshot/nativeObjectClaimsWatch")
+        }
+        let root = try await storageRoot()
+        let window = AnyGuardedTorahAwaitedObjectWindow(
+            spaceID: spaceID, rootID: root, objectID: objectID, limit: limit)
+        try await client.observeFrames(method: "GET",
+            path: ["v1", "spaces", spaceID, "pinkha", "objects", objectID, "claims", "subscribe"],
+            query: ["limit": String(limit)], streamSession: session,
+            maximumFrameBytes: AnyGuardedTorahCapabilities.maximumBytes + 1024) { frame in
+                guard let next = try await window.apply(frame) else { return }
+                try Task.checkCancellation()
+                try await session.requireActive(generation: generation)
+                try await onSnapshot(.init(generation: generation, snapshot: next.snapshot, initial: next.initial))
+                try Task.checkCancellation()
+                try await session.requireActive(generation: generation)
+            }
     }
 
     private func nativeWatch<Snapshot: AnyGuardedWatchSnapshot, Update: Sendable>(

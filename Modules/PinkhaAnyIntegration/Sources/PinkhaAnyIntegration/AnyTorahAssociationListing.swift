@@ -81,7 +81,8 @@ public enum AnyTorahAssociationListingEntry: Sendable {
 }
 
 /// The two original observations have DIFFERENT authority/frontier domains.
-/// This is a complete combined listing, not a cross-tree atomic snapshot.
+/// Complete quote capture is bracketed by equal original object-readiness
+/// stamps; this is a bounded combined listing, not a cross-tree transaction.
 /// Canonical export/import never receives a compound as an untagged record.
 public struct AnyTorahAssociationListing: Sendable {
     public let workspace: AnyTorahWorkspace
@@ -124,5 +125,19 @@ public struct AnyTorahAssociationListing: Sendable {
             }
         }
         return records
+    }
+}
+
+/// A complete recapture caused by the ORIGINAL target+bundle subscription.
+/// `generation` is the caller's stream lifetime; `initial` refers to the first
+/// SSE snapshot. Neither is a canonical revision, native frontier or ACK. The
+/// recapture can be newer than its trigger and may coalesce native changes.
+public struct AnyTorahAssociationListingObservation: Sendable {
+    public let generation: UUID
+    public let initial: Bool
+    public let listing: AnyTorahAssociationListing
+
+    init(generation: UUID, initial: Bool, listing: AnyTorahAssociationListing) {
+        self.generation = generation; self.initial = initial; self.listing = listing
     }
 }

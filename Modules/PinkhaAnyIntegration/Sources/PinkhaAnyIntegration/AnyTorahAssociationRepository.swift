@@ -48,39 +48,96 @@ public actor AnyTorahAssociationRepository: TorahAssociationRepository {
         self.documentQuotes = documentQuotes; self.hasDocumentQuoteReader = true
     }
 
-    /// Complete selected-document listing with tagged carriers. Native quote
-    /// currentness and canonical bundle currentness remain separate observed
-    /// frontiers. No compound is cast into a canonical export/import record.
+    /// Complete selected-document listing with tagged carriers. The original
+    /// object readiness stamp must be unchanged across the complete quote
+    /// read. It remains distinct from the quote's actual native frontier; this
+    /// bounded read is not a cross-tree transaction or a new revision domain.
     public func associationListing(objectID: String, spaceID: String,
                                    limit: Int = 10_000) async throws -> AnyTorahAssociationListing {
         try checkSpace(spaceID)
-        guard (1...10_000).contains(limit), let documentQuotes else {
+        guard (1...10_000).contains(limit), let documentQuotes,
+              let scoped = store as? any AnyTorahObjectOperationReading else {
             throw AnyTorahQuoteError.unavailable
         }
         if let mutationTail { await mutationTail.value }
-        let compound = try await documentQuotes.readQuoteAssociations(objectID: objectID)
+        // Exactly three attempts, without delay, polling or a reconnect. A
+        // moving/incomplete frontier is an explicit refusal, never a filtered
+        // canonical result or a one-time proof that compounds cannot appear.
+        for _ in 0..<3 {
+            try Task.checkCancellation()
+            let before = try await scoped.objectSnapshot(objectID: objectID, limit: limit)
+            try requireCanonicalScope(before, objectID: objectID)
+            let compound = try await documentQuotes.readQuoteAssociations(objectID: objectID)
+            let after = try await scoped.objectSnapshot(objectID: objectID, limit: limit)
+            try requireCanonicalScope(after, objectID: objectID)
+            guard before.rootObjectID.utf8.elementsEqual(after.rootObjectID.utf8) else {
+                throw AnyTorahQuoteError.wrongScope
+            }
+            guard before.readinessGeneration.utf8.elementsEqual(after.readinessGeneration.utf8) else { continue }
+            guard before.projection == after.projection, before.provenance == after.provenance,
+                  Set(before.reachableClaimBlockIDs.map { Data($0.utf8) }) ==
+                    Set(after.reachableClaimBlockIDs.map { Data($0.utf8) }) else {
+                throw AnyLiveQueryError.invalidSequence("native readiness reused for different object closure")
+            }
+            return try await listing(objectID: objectID, canonical: after, compound: compound)
+        }
+        throw AnyTorahQuoteError.staleInput
+    }
+
+    /// Uses the ONE original target+canonical-bundle SSE. Each invalidation
+    /// recaptures the entire bounded listing; the stream payload is never used
+    /// as an ersatz quote frontier. The awaiting caller owns account checks,
+    /// recapture and callback through completion and must await cancellation.
+    public func observeAssociationListings(
+        objectID: String, spaceID: String, session: AnyStreamSession, limit: Int = 10_000,
+        onChange: @escaping @Sendable (AnyTorahAssociationListingObservation) async throws -> Void
+    ) async throws {
+        try checkSpace(spaceID)
+        guard (1...10_000).contains(limit), documentQuotes != nil,
+              let observable = store as? any AnyTorahObjectSnapshotObserving else {
+            throw AnyTorahQuoteError.unavailable
+        }
+        let generation = session.generation
+        try Task.checkCancellation()
+        try await session.requireActive(generation: generation)
+        try await access.validate(.object(objectId: objectID), intent: .read)
+        try await session.requireActive(generation: generation)
+        try await observable.observeObject(objectID: objectID, session: session, limit: limit) { [self] update in
+            try Task.checkCancellation()
+            guard update.generation == generation else { throw AnyLiveQueryError.staleGeneration }
+            try await session.requireActive(generation: generation)
+            try await requireCanonicalScope(update.snapshot, objectID: objectID)
+            let value = try await associationListing(objectID: objectID, spaceID: spaceID, limit: limit)
+            try Task.checkCancellation()
+            try await session.requireActive(generation: generation)
+            try await onChange(.init(generation: generation, initial: update.initial, listing: value))
+            try Task.checkCancellation()
+            try await session.requireActive(generation: generation)
+        }
+        // A native observation is open-ended. A provider that returns without
+        // a terminal error has not supplied a complete continuing observation.
+        throw AnyLiveQueryError.disconnected
+    }
+
+    private func requireCanonicalScope(_ native: AnyGuardedTorahObjectSnapshot, objectID: String) throws {
+        guard native.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
+              native.targetObjectID.utf8.elementsEqual(objectID.utf8),
+              native.projection.all.allSatisfy({ $0.operation.spaceID.utf8.elementsEqual(workspace.spaceID.utf8) }) else {
+            throw AnyTorahQuoteError.wrongScope
+        }
+    }
+
+    /// Both one-shot and live reads use this SAME original canonical fold and
+    /// complete native compound decoder. No source variant is filtered before
+    /// collision/current-outcome handling.
+    private func listing(objectID: String, canonical: AnyGuardedTorahObjectSnapshot,
+                         compound: AnyTorahDocumentQuoteObservation) async throws -> AnyTorahAssociationListing {
         if case .structural(let native) = compound {
             guard native.workspace.accountID.utf8.elementsEqual(workspace.accountID.utf8),
                   native.workspace.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
                   native.objectID.utf8.elementsEqual(objectID.utf8) else { throw AnyTorahQuoteError.wrongScope }
         }
-        let projection: AnyTorahProjection
-        let generation: String?
-        let originalReachable: Set<String>?
-        if let scoped = store as? any AnyTorahObjectOperationReading {
-            let native = try await scoped.objectSnapshot(objectID: objectID, limit: limit)
-            guard native.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
-                  native.targetObjectID.utf8.elementsEqual(objectID.utf8) else {
-                throw AnyTorahQuoteError.wrongScope
-            }
-            projection = native.projection; generation = native.readinessGeneration
-            originalReachable = native.reachableClaimBlockIDs
-        } else {
-            projection = try await store.snapshot(); generation = nil; originalReachable = nil
-        }
-        guard projection.all.allSatisfy({ $0.operation.spaceID.utf8.elementsEqual(workspace.spaceID.utf8) }) else {
-            throw AnyTorahQuoteError.wrongScope
-        }
+        let projection = canonical.projection
         var targets: [TorahAssociationTarget] = [.object(objectId: objectID)]
         let declaredBlocks = projection.all.filter {
             $0.operation.targetObjectID.utf8.elementsEqual(objectID.utf8) && !$0.operation.targetBlockID.isEmpty
@@ -90,23 +147,10 @@ public actor AnyTorahAssociationRepository: TorahAssociationRepository {
             guard seen.insert(Data(block.utf8)).inserted else { continue }
             switch compound {
             case .structural(let native):
-                guard native.workspace.accountID.utf8.elementsEqual(workspace.accountID.utf8),
-                      native.workspace.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
-                      native.objectID.utf8.elementsEqual(objectID.utf8) else { throw AnyTorahQuoteError.wrongScope }
                 if native.contains(blockID: block) { targets.append(.block(objectId: objectID, blockId: block)) }
             case .canonicalOnly:
-                if let originalReachable {
-                    if originalReachable.contains(where: { $0.utf8.elementsEqual(block.utf8) }) {
-                        targets.append(.block(objectId: objectID, blockId: block))
-                    }
-                } else {
-                    do {
-                        try await access.validate(.block(objectId: objectID, blockId: block), intent: .read)
-                        targets.append(.block(objectId: objectID, blockId: block))
-                    } catch TorahAssociationRepositoryError.targetNotFound {
-                        // Original canonical history for a removed block stays
-                        // in the retained projection, not a live association.
-                    }
+                if canonical.reachableClaimBlockIDs.contains(where: { $0.utf8.elementsEqual(block.utf8) }) {
+                    targets.append(.block(objectId: objectID, blockId: block))
                 }
             }
         }
@@ -119,7 +163,7 @@ public actor AnyTorahAssociationRepository: TorahAssociationRepository {
         try await access.validate(.object(objectId: objectID), intent: .read)
         try Task.checkCancellation()
         return .init(workspace: workspace, objectID: objectID, records: records, conflicts: conflicts,
-                     canonicalProjection: projection, canonicalReadinessGeneration: generation,
+                     canonicalProjection: projection, canonicalReadinessGeneration: canonical.readinessGeneration,
                      compoundObservation: compound)
     }
 
@@ -146,10 +190,10 @@ public actor AnyTorahAssociationRepository: TorahAssociationRepository {
 
     private func requireOriginalCanonicalWatch(objectID: String) async throws {
         guard let documentQuotes else { return }
-        // The existing watcher has no structural invalidation source. Only
-        // the original immutable non-managed class can keep its old scope.
-        // A managed watcher requires a future joined native observation API;
-        // a one-time empty compound read cannot certify future completeness.
+        // Compatibility watchers publish canonical arrays only. Managed
+        // callers use observeAssociationListings, which joins the complete
+        // read for EVERY original target+bundle invalidation. A one-time empty
+        // compound read cannot certify this old array's future completeness.
         let observed = try await documentQuotes.readQuoteAssociations(objectID: objectID)
         guard case .canonicalOnly(let native) = observed,
               native["managedPlaintext"]?.bool == false,
