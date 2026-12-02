@@ -299,6 +299,23 @@ func torahNativeSharedRead(t *testing.T, value *TorahQuoteAssociationRead) []byt
 	return raw
 }
 
+// Size-only fixture selection delegates the codec charge to the ORIGINAL
+// admission function. It neither parses a Group nor grants native authority.
+// Only S2's additional decoded buffer is reported separately; its encoded copy
+// remains charged in logicalBytes. The later complete native read and actual
+// Prepare are the proof, not this arithmetic over owned signed input bytes.
+func torahNativeOriginalBudgetCharge(t *testing.T, raw, decrypted []byte) (logicalBytes, decodedBytes int64) {
+	t.Helper()
+	codecBytes, err := structuralHistoryPayloadCharge(decrypted, DefaultStructuralHistoryLimits().RawChangeBytes)
+	require.NoError(t, err)
+	logicalBytes = int64(len(raw) + len(decrypted) + codecBytes + 512)
+	if len(decrypted) != 0 && decrypted[0] == byte(anyenc.TypeCompressedObjectS2) {
+		decodedBytes = int64(codecBytes - len(decrypted))
+		require.Positive(t, decodedBytes)
+	}
+	return
+}
+
 func TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals(t *testing.T) {
 	t.Run("exact-capture-and-whole-intent-before-reservation", func(t *testing.T) {
 		f := newTorahQuoteNativeFixture(t)
@@ -449,55 +466,196 @@ func TestTorahQuoteNativeSemanticPrefixAndCapacityRefusals(t *testing.T) {
 	t.Run("aggregate-causal-prefix-budget-includes-prospective-candidate", func(t *testing.T) {
 		f := newTorahQuoteNativeFixture(t)
 		epoch := torahNativeEpoch(t, f, t.Name())
-		refused := false
-		// Deterministic owned DATA retains the same 60,000-byte carrier charge.
-		// Its original source grammar requires UTF-8: encode 45,000 digest
-		// bytes as 60,000 ASCII bytes instead of passing raw SHA-256 bytes.
-		// The original limits, 64 attempts and 4-minute context stay unchanged.
-		for i := 0; i < 64; i++ {
-			before := torahNativeRead(t, f, epoch)
-			input := torahNativeCaptureInputFromRead(t, f, epoch, fmt.Sprintf("budget-candidate-%d", i), before.Editor)
-			entropy := make([]byte, 45000)
-			for offset := 0; offset < len(entropy); offset += sha256.Size {
-				block := sha256.Sum256([]byte(fmt.Sprintf("owned-native-prefix/%d/%d", i, offset)))
-				copy(entropy[offset:], block[:])
-			}
-			input.Source.OriginalCarrier = []byte(base64.StdEncoding.EncodeToString(entropy))
-			require.Len(t, input.Source.OriginalCarrier, 60000)
-			_, sourceErr := structural.OwnTorahQuoteSourceCapture(input.Source)
-			require.NoError(t, sourceErr, "the aggregate fixture must first satisfy the original UTF-8 source DATA grammar")
-			compound := torahNativeCapture(t, f, input)
-			request := torahNativeRequest(t, f, compound)
-			appends := f.storage.appends
-			value, err := f.obj.PrepareStructuralEditorGroup(f.ctx, f.journal, request)
-			if err != nil {
-				require.ErrorIs(t, err, structural.ErrLimit, "the new aggregate-prefix budget, not a relaxed history limit, must refuse")
-				require.Nil(t, value)
-				_, loadErr := f.journal.LoadTorahQuote(f.ctx, request.Binding)
-				require.ErrorIs(t, loadErr, migrationintent.ErrNotFound)
-				require.Equal(t, appends, f.storage.appends)
-				// The complete ORIGINAL signed current history and whole read
-				// remain valid immediately around the prospective refusal.
-				history, historyErr := f.obj.CaptureStructuralHistory(f.ctx, epoch, DefaultStructuralHistoryLimits())
-				require.NoError(t, historyErr)
-				rawBytes := 0
-				for _, record := range history.Records {
-					rawBytes += len(record.Raw)
-				}
-				require.Less(t, rawBytes, DefaultStructuralHistoryLimits().TotalBytes)
-				require.Less(t, len(history.Records), structural.DefaultLimits().Events)
-				require.Equal(t, torahNativeSharedRead(t, before), torahNativeSharedRead(t, torahNativeRead(t, f, epoch)))
-				refused = true
+		initialRead := torahNativeRead(t, f, epoch)
+		historyLimits, limits := DefaultStructuralHistoryLimits(), structural.DefaultLimits()
+		budget := int64(torahQuotePrefixBytes)
+
+		// The original verifier supplies the actual epoch/seed. This one
+		// initial component read is used only to select finite input sizes.
+		// All initial native ancestors must be covered by the actual seed;
+		// there is no fixture traversal or replacement prefix validator.
+		tree := f.obj.Tree()
+		tree.Lock()
+		verified, verifyErr := f.obj.verifyStructuralEditorEpochAtTreeLocked(f.ctx, tree, epoch,
+			historyLimits, crdt.DefaultStructuralSeedLimits(), limits)
+		tree.Unlock()
+		require.NoError(t, verifyErr)
+		require.NotNil(t, verified)
+		require.Empty(t, verified.nodes)
+		initialIDs := make([]string, 0, len(verified.prefix.history.Records))
+		for _, record := range verified.prefix.history.Records {
+			initialIDs = append(initialIDs, record.Node.ChangeID)
+		}
+		require.ElementsMatch(t, verified.seed.cells.checkpoint.Ancestors, initialIDs)
+		baseCharge := int64(len(verified.seed.cells.checkpoint.Ancestors)*128 + 1)
+		for _, row := range verified.seed.cells.nativeRows {
+			baseCharge += int64(len(row.CanonicalValue) + len(row.ID) + 512)
+		}
+		require.Positive(t, baseCharge)
+		require.Less(t, baseCharge, budget)
+
+		// Two bounded sibling layers avoid repeatedly preparing, committing
+		// and reading a growing linear prefix. All candidates are genuinely
+		// signed with the existing native codec/ACL writer and later ingested
+		// by the original AddRawChanges; no OrderId, sequence, journal row or
+		// local ACK is constructed by this remote-input component setup.
+		largeInput := torahNativeCaptureInputFromRead(t, f, epoch, "budget-large-layer", initialRead.Editor)
+		entropy := make([]byte, 45000)
+		for offset := 0; offset < len(entropy); offset += sha256.Size {
+			block := sha256.Sum256([]byte(fmt.Sprintf("owned-native-two-layer-prefix/%d", offset)))
+			copy(entropy[offset:], block[:])
+		}
+		largeInput.Source.OriginalCarrier = []byte(base64.StdEncoding.EncodeToString(entropy))
+		require.Len(t, largeInput.Source.OriginalCarrier, 60000)
+		_, sourceErr := structural.OwnTorahQuoteSourceCapture(largeInput.Source)
+		require.NoError(t, sourceErr, "the unchanged large carrier must satisfy the original UTF-8 DATA grammar")
+		large := torahNativeCapture(t, f, largeInput)
+		chargeSigned := func(raw *treechangeproto.RawTreeChangeWithId) (int64, int64) {
+			native, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), tree.Header()).Unmarshall(raw, true)
+			require.NoError(t, err)
+			require.Equal(t, raw.Id, native.Id)
+			require.Empty(t, native.ReadKeyId, "this is the original managed plaintext class")
+			return torahNativeOriginalBudgetCharge(t, raw.RawChange, native.Data)
+		}
+		var largeRaws []*treechangeproto.RawTreeChangeWithId
+		largeIDs := []string{}
+		largeCharge, largeDecoded := int64(0), int64(0)
+		smallCount := 0
+		timestamp := time.Now().Unix()
+		for n := 1; n <= historyLimits.Parents; n++ {
+			raw := torahNativeSign(t, f, large, large.Baseline.NativeParents, timestamp+int64(n))
+			charge, decoded := chargeSigned(raw)
+			largeRaws = append(largeRaws, raw)
+			largeIDs = append(largeIDs, raw.Id)
+			largeCharge += charge
+			largeDecoded += decoded
+			// Every large sibling sees only the covered original seed. Every
+			// small sibling will see that seed plus ALL large siblings,
+			// including the original fold's losing duplicate variants.
+			firstCost := int64(n) * baseCharge
+			if firstCost >= budget {
 				break
 			}
-			require.NotNil(t, value)
-			require.Equal(t, appends, f.storage.appends)
-			stored, commitErr := f.obj.CommitStructuralEditorGroup(f.ctx, f.journal, request)
-			require.NoError(t, commitErr)
-			require.Equal(t, value.ChangeID, stored.ChangeID)
-			require.True(t, stored.NativeRecordObserved)
+			m := int((budget - firstCost) / (baseCharge + largeCharge))
+			if m >= 1 && m <= historyLimits.Parents && n+m <= 64 {
+				smallCount = m
+				break
+			}
 		}
-		require.True(t, refused, "finite native sequence must reach the real complete-prefix work fence")
+		require.Positive(t, smallCount, "finite original signed sizes must select a bounded two-layer window")
+		require.LessOrEqual(t, len(largeRaws), 32)
+		require.LessOrEqual(t, smallCount, 32)
+		require.LessOrEqual(t, len(largeRaws)+smallCount, 64)
+		require.Positive(t, largeDecoded, "the actual original S2 decoded-buffer charge must be exercised")
+		torahNativeIngest(t, f, largeRaws...)
+		require.NoError(t, f.obj.ColdRestore(f.ctx))
+		firstRead := torahNativeRead(t, f, epoch)
+		require.Len(t, firstRead.Effects, len(largeRaws))
+		require.ElementsMatch(t, largeIDs, firstRead.Editor.NativeFrontier)
+		require.Len(t, firstRead.Editor.Blocks, len(initialRead.Editor.Blocks)+1)
+
+		smallInput := torahNativeCaptureInputFromRead(t, f, epoch, "budget-small-layer", firstRead.Editor)
+		small := torahNativeCapture(t, f, smallInput)
+		require.ElementsMatch(t, largeIDs, small.Baseline.NativeParents)
+		var smallRaws []*treechangeproto.RawTreeChangeWithId
+		smallIDs := []string{}
+		smallCharge, smallDecoded := int64(0), int64(0)
+		for i := 0; i < smallCount; i++ {
+			raw := torahNativeSign(t, f, small, small.Baseline.NativeParents, timestamp+64+int64(i))
+			charge, decoded := chargeSigned(raw)
+			smallRaws = append(smallRaws, raw)
+			smallIDs = append(smallIDs, raw.Id)
+			smallCharge += charge
+			smallDecoded += decoded
+		}
+		currentCost := int64(len(largeRaws))*baseCharge + int64(smallCount)*(baseCharge+largeCharge)
+		futureCost := currentCost + baseCharge + largeCharge + smallCharge
+		futureDecoded := int64(smallCount)*largeDecoded + largeDecoded + smallDecoded
+		require.LessOrEqual(t, currentCost, budget)
+		require.Greater(t, futureCost, budget)
+		require.Less(t, futureCost-futureDecoded, budget,
+			"removing only actual S2 decoded-buffer charges would miss this prospective limit")
+		torahNativeIngest(t, f, smallRaws...)
+		require.NoError(t, f.obj.ColdRestore(f.ctx))
+		before := torahNativeRead(t, f, epoch)
+		require.Len(t, before.Effects, len(largeRaws)+smallCount)
+		require.ElementsMatch(t, smallIDs, before.Editor.NativeFrontier)
+		require.Len(t, before.Editor.Blocks, len(initialRead.Editor.Blocks)+2)
+		applied, duplicates := map[string]int{}, map[string]int{}
+		for _, effect := range before.Effects {
+			require.Contains(t, []string{large.OperationID, small.OperationID}, effect.OperationID)
+			if effect.CurrentOutcome.Status == structural.Applied {
+				applied[effect.OperationID]++
+				require.Equal(t, structural.TorahQuoteTargetActive, effect.CurrentTargetState)
+			} else {
+				duplicates[effect.OperationID]++
+				require.Equal(t, structural.Conflict, effect.CurrentOutcome.Status)
+				require.Equal(t, structural.TorahQuoteDuplicate, effect.CurrentOutcome.Code)
+				require.Equal(t, structural.TorahQuoteTargetUnborn, effect.CurrentTargetState)
+				for _, block := range before.Editor.Blocks {
+					require.NotEqual(t, effect.FinalBlockID, block.ID)
+				}
+			}
+		}
+		require.Equal(t, 1, applied[large.OperationID])
+		require.Equal(t, 1, applied[small.OperationID])
+		require.Equal(t, len(largeRaws)-1, duplicates[large.OperationID])
+		require.Equal(t, smallCount-1, duplicates[small.OperationID])
+
+		// Join the selection arithmetic to the actual stored signed bytes.
+		// Capture itself retains all original signature/ACL/codec/history
+		// checks and the unchanged complete 8 MiB accounting limit.
+		history, historyErr := f.obj.CaptureStructuralHistory(f.ctx, epoch, historyLimits)
+		require.NoError(t, historyErr)
+		rawBytes, actualLarge, actualSmall := 0, int64(0), int64(0)
+		actualLargeDecoded, actualSmallDecoded := int64(0), int64(0)
+		layer := map[string]int{}
+		for _, id := range largeIDs {
+			layer[id] = 1
+		}
+		for _, id := range smallIDs {
+			layer[id] = 2
+		}
+		for _, record := range history.Records {
+			rawBytes += len(record.Raw)
+			require.LessOrEqual(t, len(record.Node.Parents), 32)
+			if layer[record.Node.ChangeID] == 0 {
+				continue
+			}
+			charge, decoded := torahNativeOriginalBudgetCharge(t, record.Raw, record.Decrypted)
+			if layer[record.Node.ChangeID] == 1 {
+				actualLarge += charge
+				actualLargeDecoded += decoded
+			} else {
+				actualSmall += charge
+				actualSmallDecoded += decoded
+			}
+		}
+		require.Equal(t, largeCharge, actualLarge)
+		require.Equal(t, smallCharge, actualSmall)
+		require.Equal(t, largeDecoded, actualLargeDecoded)
+		require.Equal(t, smallDecoded, actualSmallDecoded)
+		require.Less(t, rawBytes, historyLimits.TotalBytes)
+		require.Less(t, len(history.Records), limits.Events)
+
+		// The sole prospective local Prepare must reach the unchanged
+		// aggregate prefix fence before the original journal reservation or
+		// any append. Current full native history/read stays usable.
+		finalInput := torahNativeCaptureInputFromRead(t, f, epoch, "budget-prospective-refusal", before.Editor)
+		request := torahNativeRequest(t, f, torahNativeCapture(t, f, finalInput))
+		appends := f.storage.appends
+		heads := append([]string(nil), tree.Heads()...)
+		value, err := f.obj.PrepareStructuralEditorGroup(f.ctx, f.journal, request)
+		require.ErrorIs(t, err, structural.ErrLimit)
+		require.Nil(t, value)
+		_, loadErr := f.journal.LoadTorahQuote(f.ctx, request.Binding)
+		require.ErrorIs(t, loadErr, migrationintent.ErrNotFound)
+		require.Equal(t, appends, f.storage.appends)
+		require.Equal(t, heads, tree.Heads())
+		require.Equal(t, torahNativeSharedRead(t, before), torahNativeSharedRead(t, torahNativeRead(t, f, epoch)))
+		require.NoError(t, f.ctx.Err(), "the original four-minute fixture context is unchanged")
+		t.Logf("original signed duplicate DAG: large=%d small=%d currentLogicalBytes=%d prospectiveLogicalBytes=%d prospectiveDecodedBytes=%d storedRawBytes=%d records=%d",
+			len(largeRaws), smallCount, currentCost, futureCost, futureDecoded, rawBytes, len(history.Records))
 	})
 }
 
