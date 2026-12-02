@@ -139,7 +139,8 @@ final class ManagedAnyProjectionTests: XCTestCase {
             XCTAssertEqual(retained.blocks.first?.native, snapshot.blocks.first?.native,
                            "The exact native direction and all opaque block fields are retained")
             if example.editable {
-                guard case let .text(text) = document.infoContainer.get(id: "p")?.content else {
+                let paragraph = try XCTUnwrap(document.infoContainer.get(id: "p"))
+                guard case let .text(text) = paragraph.content else {
                     return XCTFail("Unforced/natural original paragraph was unnecessarily refused")
                 }
                 XCTAssertEqual(text.text, "old")
