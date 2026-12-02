@@ -4,6 +4,14 @@ This is a narrow successor of the already qualified Google HTTP runner, prepared
 
 The source parent is `884f17a5450f3d2a384a9572fafb6a0f2a36ad61` (tree `cb655344b0a203014767439f1902adb6562920cf`). The original controller preimage is the evidence-only `pro02-structural-complete-http-20261202/live-r1-input/pro02_structural_complete_http_runner.py`, 30,622 bytes, SHA-256 `80b00a4f1966ca579b7b7ad2d63926dbb18aab74244d320360ab91fbdb3a456b`. That controller qualified the different `62fa` OwnerRecovery journey. Its prior runtime admission and twelve-body result schema do not authorize this paired journey.
 
+## Private-role filename correction (source only)
+
+This isolated child of `3447c8bbd7497fc462e1e12c973e550f944e6872` changes only the external handshake filename to `native-handshake.json`, required by frozen `private_io.py` (15,715 bytes / `9ff044fc5f47817e396271961042c89f8328c472f04b7aea39a62685657a5cf1`). The prior `handshake.json` constant could not pass that helper's original closed host-role admission. The helper is unchanged; no alias, symlink, shadow copy or renamed private body is introduced.
+
+The only executable source delta is the `PRIVATE_ROLES["handshake"]` basename. The existing `ENVIRONMENT_BASE` already consumes this same role. All native controller function bodies, original input/start record grammar, actual process identity, source/compile/fleet fences, one invocation, 360-second conservative launch bound, 45-second native barriers and 1,200/125-second outer deadline/drain behavior remain byte-identical. All Go/native product source, module locks and the existing compiled binary are unchanged.
+
+The two source templates bind the corrected path and new writer body hash. The original3447 root review (`d1b97fd4565f8e9d311da711142c58334e7002360c8f79db7c4dda07218dba9a`) stays historical source evidence. This child needs its own narrow delta review and a matching relay writer/path intake. It has no actual launch, input, handshake, runtime result, source-review qualification or runtime admission. Root owns all later fresh input/capacity/owner/compiled-artifact joins. The original fixed source/read/byte protocol and private role directions are unchanged.
+
 ## Existing exact native inputs
 
 The binary is the original race-enabled Linux test binary at:
@@ -37,7 +45,7 @@ The existing five `PINKHA_MANAGED_ACL_*` variables remain exact. The five added 
 
 | Variable suffix under `PINKHA_STRUCTURAL_COMPLETE_SWIFT_` | Fixed role |
 | --- | --- |
-| `HANDSHAKE` | `native-runtime-r1-private/bridge/handshake.json` |
+| `HANDSHAKE` | `native-runtime-r1-private/bridge/native-handshake.json` |
 | `RESULT` | `native-runtime-r1-private/bridge/swift-result.json` |
 | `EVIDENCE_DIR` | `native-runtime-r1-private/native` |
 | `NATIVE_SOURCE` | Exact `884f17a…` |

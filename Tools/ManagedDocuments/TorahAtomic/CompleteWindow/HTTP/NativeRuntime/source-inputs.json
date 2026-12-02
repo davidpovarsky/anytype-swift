@@ -28,6 +28,7 @@
   },
   "contract": "pro02-complete-paired-native-runtime-source-inputs-v1",
   "controllerInvocations": 0,
+  "controllerParentCommit": "3447c8bbd7497fc462e1e12c973e550f944e6872",
   "controllerPreimage": {
     "bytes": 30622,
     "path": "/mnt/development/projects/evidence/pro02-structural-complete-http-20261202/live-r1-input/pro02_structural_complete_http_runner.py",
@@ -209,28 +210,28 @@
   "parentSourceCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
   "payloads": [
     {
-      "bytes": 43892,
+      "bytes": 43899,
       "gitMode": "100644",
       "path": "run_native_paired_bridge.py",
-      "sha256": "f33ccec6d3358f30d7fafd189e5d8200f0c1130e54098436bfde42a9e590955d"
+      "sha256": "4c400bd9467f40bdd19960a365f885f494815e4ad50af335163478a90e16eed2"
     },
     {
-      "bytes": 7000,
+      "bytes": 7014,
       "gitMode": "100644",
       "path": "runtime-input.template.json",
-      "sha256": "d3add3e65f5655472b44c2834921afbd1a8beba38d47508804643ff169f3ca52"
+      "sha256": "0cffb097a856a7ed65b7e4179da3e16642096b554f718cffe5d70fe9b2e67074"
     },
     {
-      "bytes": 1777,
+      "bytes": 1784,
       "gitMode": "100644",
       "path": "root-admission.template.json",
-      "sha256": "885b3484d6facb71bdc3e9d5109a8cb2e38a9923bd4ab26681698a4f9d03ef68"
+      "sha256": "45d8214be4a258c8f275c8229aa26ed8241b9f8758d430bb19b0fc29896656d0"
     },
     {
-      "bytes": 13723,
+      "bytes": 15321,
       "gitMode": "100644",
       "path": "README.md",
-      "sha256": "b781bc3ca96b5d9aea9993293f583ee5bcc72edfac0d5f88d13dd7cef8cea079"
+      "sha256": "43b2b0e81ca50e45d4cc00e06186f49fc16d2d68a6e00625e0224260a9d51f17"
     }
   ],
   "prerequisiteReview": {
@@ -240,16 +241,40 @@
   },
   "privateInputCount": 17,
   "privateInputInventoryMetadataSHA256": "daf47a99b14875d9b3d0cae270f43d5467709ff00e673c1f0780cf2626c1f57b",
+  "privateRolePathCorrection": {
+    "correctedHandshakeBasename": "native-handshake.json",
+    "currentController": {
+      "bytes": 43899,
+      "sha256": "4c400bd9467f40bdd19960a365f885f494815e4ad50af335163478a90e16eed2"
+    },
+    "functionBodyChanges": 0,
+    "goOrProductChanges": 0,
+    "newRuntimeAdmission": null,
+    "originalController": {
+      "bytes": 43892,
+      "sha256": "f33ccec6d3358f30d7fafd189e5d8200f0c1130e54098436bfde42a9e590955d"
+    },
+    "originalHandshakeBasename": "handshake.json",
+    "originalRootSourceReview": {
+      "bytes": 3622,
+      "path": "/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-controller-root-source-review-r1/review.json",
+      "sha256": "d1b97fd4565f8e9d311da711142c58334e7002360c8f79db7c4dda07218dba9a"
+    },
+    "unchangedPrivateHelper": {
+      "bytes": 15715,
+      "sha256": "9ff044fc5f47817e396271961042c89f8328c472f04b7aea39a62685657a5cf1"
+    }
+  },
   "serviceActions": 0,
   "serviceCount": 6,
   "sourceEditOutsideFiveLeaves": false,
   "sourcePreparationChecks": [
     "AST parse only; no controller import",
-    "actual native compile constant equality",
-    "unchanged fixture role/result field correspondence",
-    "full predecessor diff",
-    "only five new leaves on exact884"
+    "one original PRIVATE_ROLES basename change; ENVIRONMENT_BASE follows the original role",
+    "all original function bodies identical to3447",
+    "five existing NativeRuntime leaves on3447; native884 product/tree/locks/binary unchanged",
+    "future source review/admission remains separate"
   ],
-  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "state": "SOURCE_ONLY_PRIVATE_ROLE_PATH_REVIEW_PENDING",
   "testsExecuted": 0
 }

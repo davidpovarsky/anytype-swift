@@ -60,7 +60,7 @@ COMPILED_PINS = {
     "binaryBytes": 104662032,
     "rootCompileReview": "6d607ff506e220e254514b39c1cf13ac54cfb8339bdad3be8eeda8823256df12",
 }
-PRIVATE_ROLES = {"handshake": str(BRIDGE / "handshake.json"),
+PRIVATE_ROLES = {"handshake": str(BRIDGE / "native-handshake.json"),
                  "swiftResult": str(BRIDGE / "swift-result.json"),
                  "evidenceRoot": str(NATIVE_EVIDENCE)}
 
