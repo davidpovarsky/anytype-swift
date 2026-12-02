@@ -18,6 +18,21 @@ let managedStructuralNativeAcceptanceSettings: [SwiftSetting] = managedStructura
     ? [.define("PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE", .when(configuration: .debug))]
     : []
 
+// Separate original-renderer synthetic admission; never a production capability.
+let managedCompleteEditorAcceptanceOption =
+    ProcessInfo.processInfo.environment["PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE"]
+if let option = managedCompleteEditorAcceptanceOption, option != "0", option != "1" {
+    fatalError("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE must be absent, 0, or 1")
+}
+let managedCompleteEditorAcceptance = managedCompleteEditorAcceptanceOption == "1"
+if managedCompleteEditorAcceptance &&
+    ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] != "verified-unified-managed-complete-v1" {
+    fatalError("Complete editor native acceptance requires the exact complete artifact selector")
+}
+let managedCompleteEditorAcceptanceSettings: [SwiftSetting] = managedCompleteEditorAcceptance
+    ? [.define("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE", .when(configuration: .debug))]
+    : []
+
 let package = Package(
     name: "PinkhaAnyHost",
     platforms: [.iOS(.v18), .macOS(.v14)],
@@ -33,7 +48,7 @@ let package = Package(
         .target(name: "PinkhaAnyHost", dependencies: [
             "PinkhaAnyEngine", "PinkhaAnyIntegration", "PinkhaKit",
             .product(name: "Crypto", package: "swift-crypto")
-        ], swiftSettings: managedStructuralNativeAcceptanceSettings),
+        ], swiftSettings: managedStructuralNativeAcceptanceSettings + managedCompleteEditorAcceptanceSettings),
         .testTarget(name: "PinkhaAnyHostTests", dependencies: ["PinkhaAnyHost"],
                     resources: [.copy("Fixtures/native-editor-mode-wire.json")]),
         .executableTarget(name: "PinkhaAnyHostProbe", dependencies: ["PinkhaAnyHost"])

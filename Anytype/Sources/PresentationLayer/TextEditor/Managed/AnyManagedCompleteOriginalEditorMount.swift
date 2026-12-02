@@ -105,6 +105,48 @@ public final class AnyManagedCompleteOriginalEditorMount {
         onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in }
     ) async throws -> AnyManagedCompleteOriginalEditorMount {
         let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace, reference: reference)
+        return try await assemble(reference: reference, workspace: workspace, provider: provider,
+            host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: onChange)
+    }
+
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+    static func openForManagedCompleteNativeAcceptance(
+        reference: UnifiedDocumentReference, workspace: AnyNativeManagedWorkspace,
+        admission: ManagedAnyCompleteNativeAdmission,
+        host: AnyManagedOriginalEditorHost, displayTitle: String,
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        var created: AnyManagedCompleteOriginalEditorMount?
+        do {
+            try admission.requireScope(reference: reference, workspace: workspace)
+            try await admission.validate()
+            let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace,
+                reference: reference, nativeAdmission: admission)
+            let mount = try await assemble(reference: reference, workspace: workspace, provider: provider,
+                host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: { _ in })
+            created = mount
+            try await admission.validate()
+            return mount
+        } catch {
+            admission.retire()
+            if let created {
+                created.lifetime.revoke(); await created.lifetime.drain()
+                if let registration = created.registration {
+                    workspace.unregister(registration); created.registration = nil
+                }
+                created.closed = true
+            }
+            throw error
+        }
+    }
+    #endif
+
+    private static func assemble(
+        reference: UnifiedDocumentReference, workspace: AnyNativeManagedWorkspace,
+        provider: ManagedAnyCompleteOperationProvider, host: AnyManagedOriginalEditorHost,
+        displayTitle: String, onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
         let document = try ManagedAnyCompleteDocument(reference: reference, provider: provider,
             displayTitle: displayTitle, onSaved: onSaved)
         try await document.open()

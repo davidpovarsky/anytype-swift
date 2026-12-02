@@ -177,6 +177,14 @@ def main():
     selector = os.environ.get("PINKHA_ANY_NATIVE_ARTIFACT")
     if selector not in NATIVE_PROFILES:
         raise SystemExit("an explicit qualified managed artifact selector is required")
+    complete_native_opt_in = os.environ.get("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE")
+    if complete_native_opt_in not in (None, "0", "1"):
+        raise SystemExit("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE must be absent, 0, or 1")
+    complete_native_acceptance = complete_native_opt_in == "1"
+    if complete_native_acceptance and selector != "verified-unified-managed-complete-v1":
+        raise SystemExit("complete editor native acceptance requires the exact managed complete artifact")
+    if complete_native_acceptance and "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift" not in args.test_source:
+        raise SystemExit("complete editor native acceptance requires its explicit original UIKit test source")
     native_profile = dict(NATIVE_PROFILES[selector])
     def git(*arguments):
         result = subprocess.run(["git", "-C", str(repo), *arguments],
@@ -207,6 +215,18 @@ def main():
         verified_inputs.append({"path": relative, "bytes": len(data),
                                 "sha256": sha(data)})
         return data
+    if complete_native_acceptance:
+        for path in (
+            "Modules/PinkhaAnyHost/Package.swift",
+            "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyManagedCompleteNativeAcceptance.swift",
+            "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift",
+            "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+            "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteNativeAcceptance.swift",
+            "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteOperationProvider.swift",
+            "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteDocument.swift",
+            "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedCompleteOriginalEditorMount.swift",
+        ):
+            tracked_bytes(repo / path)
     # A source-v1 artifact is a separate profile, never an alias for the retained
     # creation-v2 binary. This checks source declarations only; the Apple owner
     # must still verify the exact native artifact and linked runtime separately.
@@ -388,6 +408,8 @@ def main():
                 "FRAMEWORK_SEARCH_PATHS": ["$(inherited)", "$(BUILT_PRODUCTS_DIR)"],
                 "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks"],
             })
+            if complete_native_acceptance and debug and kind in {"framework", "test"}:
+                settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] += " PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE"
             if kind == "framework":
                 settings.update({"MACH_O_TYPE": "mh_dylib", "DEFINES_MODULE": "YES",
                                  "SKIP_INSTALL": "NO", "BUILD_LIBRARY_FOR_DISTRIBUTION": "NO",
@@ -567,7 +589,9 @@ def main():
         "derivedSwiftInteroperability": {"mode": "objcxx",
             "targets": [MODULE, HOST] + ([TESTS] if test_files else [])},
         "schemeSHA256": sha(scheme_bytes), "resolvedInput": resolved_record,
-        "requiredEnvironment": {"PINKHA_ANY_NATIVE_ARTIFACT": selector},
+        "requiredEnvironment": {"PINKHA_ANY_NATIVE_ARTIFACT": selector,
+            **({"PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE": "1"}
+               if complete_native_acceptance else {})},
         "selectedNativeProfile": native_profile,
         "excludedOriginalEntry": "Anytype/Sources/" + excluded_entry,
         "excludedApplicationResources": excluded_app_resources,

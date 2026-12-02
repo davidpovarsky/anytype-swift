@@ -43,6 +43,10 @@ public actor AnyStructuralDocumentStore {
     private var storeID: String?
     private var current: AnyStructuralRead?
     private var active = true
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+    private var completeNativeAcceptancePhase: AnyManagedCompleteNativeAcceptancePhase?
+    private var completeNativeEntering = false
+    #endif
     #if DEBUG && PINKHA_STRUCTURAL_COMPLETE_HTTP_ACCEPTANCE
     private var completeStatusAcceptanceOnly = false
     #endif
@@ -95,6 +99,11 @@ public actor AnyStructuralDocumentStore {
 
     private func begin(acceptsCompleteStatus: Bool = false) throws {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        guard completeNativeAcceptancePhase == nil || completeNativeEntering else {
+            throw AnyStructuralEditorError.unqualifiedRuntime
+        }
+        #endif
         #if DEBUG && PINKHA_STRUCTURAL_COMPLETE_HTTP_ACCEPTANCE
         guard !completeStatusAcceptanceOnly || acceptsCompleteStatus else {
             throw AnyStructuralEditorError.unqualifiedRuntime
@@ -154,7 +163,12 @@ public actor AnyStructuralDocumentStore {
     /// the shared original group worker sends prepare.
     public func prepareCompleteKeyboard(_ input: AnyStructuralCompleteKeyboardInput) async throws
         -> AnyStructuralCompleteOperationObservation {
-        try begin(); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.body, request: input.request)
+        #else
+        try begin()
+        #endif
+        defer { finishOperation() }
         try await requireCompleteService(mutation: true)
         guard input.request["Request"]?["ObjectID"]?.string.map({ AnyStructuralContract.exact($0, objectID) }) == true else {
             throw AnyStructuralEditorError.wrongScope
@@ -168,7 +182,12 @@ public actor AnyStructuralDocumentStore {
     /// capture still receives its original projection/parents; a changed prefix
     /// refuses instead of refreshing the CAS or allocating another operation.
     public func prepareCompleteKeyboard(operationID: String) async throws -> AnyStructuralCompleteOperationObservation {
-        try begin(); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.body, request: try completeEntry(operationID).request)
+        #else
+        try begin()
+        #endif
+        defer { finishOperation() }
         try await requireCompleteService(mutation: true)
         return try await prepareCompleteEntry(completeEntry(operationID))
     }
@@ -198,7 +217,12 @@ public actor AnyStructuralDocumentStore {
     /// Uses the already-bound native input. It never re-captures a projection,
     /// prepares a missing operation or changes the admission mode.
     public func commitCompleteKeyboard(operationID: String) async throws -> AnyStructuralCompleteOperationObservation {
-        try begin(); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.body, request: try completeEntry(operationID).request)
+        #else
+        try begin()
+        #endif
+        defer { finishOperation() }
         try await requireCompleteService(mutation: true)
         let entry = try completeEntry(operationID)
         guard entry.inputs[AnyStructuralCompleteWindowContract.proposalRole] != nil else {
@@ -212,7 +236,12 @@ public actor AnyStructuralDocumentStore {
     /// current-reader window is obtained separately by the existing quote read.
     /// Terminal journal history is never extended or rewritten by a retry.
     public func completeKeyboardStatus(operationID: String) async throws -> AnyStructuralCompleteOperationObservation {
-        try begin(acceptsCompleteStatus: true); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.body, request: try completeEntry(operationID).request, acceptsCompleteStatus: true)
+        #else
+        try begin(acceptsCompleteStatus: true)
+        #endif
+        defer { finishOperation() }
         try await requireCompleteService(mutation: false)
         let entry = try completeEntry(operationID)
         return try await completeGroupObservation(entry, phase: .status, retain: !completeTerminal(entry))
@@ -228,7 +257,12 @@ public actor AnyStructuralDocumentStore {
     }
 
     public func readTorahQuoteInsertions(epochCID: String? = nil) async throws -> AnyTorahQuoteRead {
-        try begin(acceptsCompleteStatus: true); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.read, acceptsCompleteStatus: true)
+        #else
+        try begin(acceptsCompleteStatus: true)
+        #endif
+        defer { finishOperation() }
         try await requireQuoteService(mutation: false)
         return try await readCompleteWindow(epochCID)
     }
@@ -247,7 +281,12 @@ public actor AnyStructuralDocumentStore {
     /// then durable, and its exact Binding+Compound is bound before prepare.
     public func prepareTorahQuoteInsertion(_ capture: AnyTorahQuoteInsertionCapture) async throws
         -> AnyTorahQuoteInsertionObservation {
-        try begin(); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.quote)
+        #else
+        try begin()
+        #endif
+        defer { finishOperation() }
         try await requireQuoteService(mutation: true)
         guard capture.request["ObjectID"]?.string?.utf8.elementsEqual(objectID.utf8) == true else {
             throw AnyTorahQuoteError.wrongScope
@@ -288,7 +327,12 @@ public actor AnyStructuralDocumentStore {
     /// Commits only the already-bound original intent. Cold callers first
     /// inspect/reconcile that journal entry; this never recaptures a baseline.
     public func commitTorahQuoteInsertion(operationID: String) async throws -> AnyTorahQuoteInsertionObservation {
-        try begin(); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.quote)
+        #else
+        try begin()
+        #endif
+        defer { finishOperation() }
         try await requireQuoteService(mutation: true)
         let entry = try quoteEntry(operationID)
         guard entry.inputs["torah-quote"] != nil else { throw AnyStructuralEditorError.unresolvedOperation }
@@ -299,7 +343,12 @@ public actor AnyStructuralDocumentStore {
     /// Native status is read-only. Local ACK retention uses the original
     /// append-only journal; it does not reserve or prepare a native operation.
     public func torahQuoteInsertionStatus(operationID: String) async throws -> AnyTorahQuoteInsertionObservation {
-        try begin(); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.quote)
+        #else
+        try begin()
+        #endif
+        defer { finishOperation() }
         try await requireQuoteService(mutation: false)
         let entry = try quoteEntry(operationID)
         guard entry.inputs["torah-quote"] != nil else { throw AnyStructuralEditorError.unresolvedOperation }
@@ -322,12 +371,27 @@ public actor AnyStructuralDocumentStore {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
         let client = client, session = session, binding = binding, authorize = authorize
         let workspace = workspace, objectID = objectID
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        let fixturePhase = completeNativeAcceptancePhase
+        #endif
         try await session.perform { lease in
             let value = try await client.requestStructuralJSON(method: "GET",
                 path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"),
                 binding: binding, authorize: { try await lease.validate(); try await authorize() })
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+            if let fixturePhase {
+                guard !mutation || fixturePhase == .bootstrap else {
+                    throw AnyStructuralEditorError.unqualifiedRuntime
+                }
+                try AnyManagedCompleteNativeCapabilityCheck.requireFalse(value)
+            } else {
             if mutation { try AnyTorahQuoteServiceCapabilities.requireMutation(value) }
             else { try AnyTorahQuoteServiceCapabilities.requireRead(value) }
+            }
+            #else
+            if mutation { try AnyTorahQuoteServiceCapabilities.requireMutation(value) }
+            else { try AnyTorahQuoteServiceCapabilities.requireRead(value) }
+            #endif
             try await client.requireNativeAccountRun(binding)
             try await lease.validate(); try await authorize(); try Task.checkCancellation()
         }
@@ -354,13 +418,28 @@ public actor AnyStructuralDocumentStore {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
         let client = client, session = session, binding = binding, authorize = authorize
         let workspace = workspace, objectID = objectID
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        let fixturePhase = completeNativeAcceptancePhase
+        #endif
         try await session.perform { lease in
             let value = try await client.requestStructuralJSON(method: "GET",
                 path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"),
                 binding: binding, authorize: { try await lease.validate(); try await authorize() })
             let capability = try AnyStructuralCompleteWindowCapabilities(value)
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+            if let fixturePhase {
+                guard !mutation || fixturePhase == .body else {
+                    throw AnyStructuralEditorError.unqualifiedRuntime
+                }
+                try AnyManagedCompleteNativeCapabilityCheck.requireFalse(value)
+            } else {
             if mutation { try capability.requireMutation() }
             else { try capability.requireService() }
+            }
+            #else
+            if mutation { try capability.requireMutation() }
+            else { try capability.requireService() }
+            #endif
             try await client.requireNativeAccountRun(binding)
             try await lease.validate(); try await authorize(); try Task.checkCancellation()
         }
@@ -775,7 +854,12 @@ public actor AnyStructuralDocumentStore {
     }
 
     public func open() async throws -> AnyStructuralOperationState {
-        try begin(); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.read)
+        #else
+        try begin()
+        #endif
+        defer { finishOperation() }
         let read = try await discovery()
         if let entry = try journal.unresolved(objectID: objectID) {
             return .pending(operationID: entry.operationID, phase: entry.kind, read: read)
@@ -786,7 +870,12 @@ public actor AnyStructuralDocumentStore {
     /// Explicit initial activation. A prior ambiguous attempt is never replaced.
     /// Both operation IDs are durable before the first capture/prepare call.
     public func activate() async throws -> AnyStructuralOperationState {
-        try begin(); defer { finishOperation() }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        try beginManagedCompleteNative(.activation)
+        #else
+        try begin()
+        #endif
+        defer { finishOperation() }
         if let old = try journal.unresolved(objectID: objectID) {
             return .pending(operationID: old.operationID, phase: old.kind, read: current)
         }
@@ -1319,6 +1408,101 @@ extension AnyStructuralDocumentStore {
 
     private func limitToCompleteStatusAcceptance() {
         completeStatusAcceptanceOnly = true
+    }
+}
+#endif
+
+#if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+extension AnyStructuralDocumentStore {
+    /// Only the separately compiled, fresh synthetic original-renderer fixture.
+    /// Public production connect and the status-only acceptance remain separate.
+    static func connectForManagedCompleteNativeAcceptance(
+        client: AnyHTTPClient, session: AnyApplicationSession,
+        objectID: String, networkID: String, journal: AnyStructuralIntentJournal,
+        nonce: String, phase: AnyManagedCompleteNativeAcceptancePhase,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyStructuralDocumentStore {
+        guard client.hasManagedAuthorization,
+              client.baseURL.scheme == "http", client.baseURL.host == "127.0.0.1",
+              client.baseURL.port != nil, nonce.utf8.count == 32,
+              nonce.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+              AnyStructuralContract.exact(client.expectedAccountID, session.workspace.accountID),
+              AnyStructuralContract.exact(journal.workspace.accountID, session.workspace.accountID),
+              AnyStructuralContract.exact(journal.workspace.spaceID, session.workspace.spaceID),
+              AnyStructuralContract.exact(journal.networkID, networkID) else {
+            throw AnyStructuralEditorError.wrongScope
+        }
+        _ = try AnyStructuralContract.id(objectID)
+        let binding = try await session.perform { lease in
+            try await lease.validate(); try await authorize()
+            let binding = try await client.nativeAccountRunBinding(expectedNetworkID: networkID)
+            let permission: @Sendable () async throws -> Void = {
+                try await lease.validate(); try await authorize()
+            }
+            let classification = try await client.requestManagedDocumentJSON(method: "GET",
+                path: ["v1", "pinkha", "bound", "spaces", lease.workspace.spaceID,
+                       "managed-documents", objectID], binding: binding, authorize: permission)
+            guard let fields = classification.object,
+                  Set(fields.keys) == Set(["objectId", "spaceId", "managedPlaintext"]),
+                  classification["objectId"]?.string.map({ AnyStructuralContract.exact($0, objectID) }) == true,
+                  classification["spaceId"]?.string.map({ AnyStructuralContract.exact($0, lease.workspace.spaceID) }) == true,
+                  classification["managedPlaintext"]?.bool == true else {
+                throw AnyStructuralEditorError.wrongScope
+            }
+            let capabilities = try await client.requestStructuralJSON(method: "GET",
+                path: path(workspace: lease.workspace, objectID: objectID, role: "capabilities"),
+                binding: binding, authorize: permission)
+            try AnyManagedCompleteNativeCapabilityCheck.requireFalse(capabilities)
+            try await client.requireNativeAccountRun(binding)
+            try await permission()
+            return binding
+        }
+        let store = AnyStructuralDocumentStore(client: client, session: session,
+            objectID: objectID, binding: binding, journal: journal, authorize: authorize)
+        try await store.installManagedCompleteNativePhase(phase)
+        return store
+    }
+
+    private func installManagedCompleteNativePhase(_ phase: AnyManagedCompleteNativeAcceptancePhase) throws {
+        guard active, !busy, completeNativeAcceptancePhase == nil else {
+            throw AnyStructuralEditorError.sessionClosed
+        }
+        completeNativeAcceptancePhase = phase
+    }
+
+    private enum ManagedCompleteNativeOperation: Equatable { case read, activation, quote, body }
+
+    /// Called synchronously before begin/reserve/bind/mark. The temporary entry
+    /// mark exists only on this actor's stack; no suspension can adopt it.
+    private func beginManagedCompleteNative(
+        _ operation: ManagedCompleteNativeOperation, request: AnyJSON? = nil,
+        acceptsCompleteStatus: Bool = false
+    ) throws {
+        if let phase = completeNativeAcceptancePhase {
+            switch (phase, operation) {
+            case (.bootstrap, .read), (.bootstrap, .activation), (.bootstrap, .quote),
+                 (.body, .read), (.body, .body):
+                break
+            default:
+                throw AnyStructuralEditorError.unqualifiedRuntime
+            }
+            if operation == .body {
+                guard let request,
+                      request["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
+                      request["Request"]?["Contract"]?.string == AnyStructuralContract.keyboard,
+                      request["Request"]?["Action"]?.string == AnyStructuralKeyboardAction.edit.rawValue,
+                      request["Request"]?["ObjectID"]?.string.map({
+                          AnyStructuralContract.exact($0, objectID)
+                      }) == true else {
+                    throw AnyStructuralEditorError.invalidContract("synthetic complete body scope")
+                }
+            }
+            completeNativeEntering = true
+            defer { completeNativeEntering = false }
+            try begin(acceptsCompleteStatus: acceptsCompleteStatus)
+        } else {
+            try begin(acceptsCompleteStatus: acceptsCompleteStatus)
+        }
     }
 }
 #endif

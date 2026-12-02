@@ -201,7 +201,7 @@ public struct AnyStructuralRead: Sendable {
         blocks.first { AnyStructuralContract.exact($0.id, id) }
     }
 
-    func outcome(_ changeID: String) throws -> AnyJSON? {
+    public func outcome(_ changeID: String) throws -> AnyJSON? {
         let matches = outcomes.filter { $0["ChangeID"]?.string.map { AnyStructuralContract.exact($0, changeID) } == true }
         guard matches.count <= 1 else { throw AnyStructuralEditorError.invalidContract("duplicate outcome") }
         return matches.first

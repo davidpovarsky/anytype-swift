@@ -13,12 +13,24 @@ final class ManagedAnyCompleteOperationProvider {
     private let workspace: AnyNativeManagedWorkspace
     private let generation: UUID
     private let startedAt: String
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+    private(set) var completeNativeAdmission: ManagedAnyCompleteNativeAdmission?
+    #endif
 
     init(workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference) throws {
         self.workspace = workspace; self.reference = reference
         generation = workspace.scope.generation; startedAt = workspace.scope.engineStartedAt
         try requireCurrent()
     }
+
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+    convenience init(workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference,
+                     nativeAdmission: ManagedAnyCompleteNativeAdmission) throws {
+        try self.init(workspace: workspace, reference: reference)
+        try nativeAdmission.requireScope(reference: reference, workspace: workspace)
+        completeNativeAdmission = nativeAdmission
+    }
+    #endif
 
     func validate() async throws {
         try requireCurrent()
@@ -29,6 +41,9 @@ final class ManagedAnyCompleteOperationProvider {
     func read() async throws -> ManagedAnyCompleteReadObservation {
         try requireCurrent()
         let reference = reference, generation = generation, startedAt = startedAt
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        let nativeAdmission = completeNativeAdmission
+        #endif
         let result: ManagedAnyCompleteReadObservation = try await workspace.performEditorOperation { service, journal in
             let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
             guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
@@ -36,11 +51,16 @@ final class ManagedAnyCompleteOperationProvider {
             try Self.requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
             let capabilities = try await service.structuralCompleteWindowCapabilities(
                 objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+            if let nativeAdmission {
+                try nativeAdmission.requireCapabilities(capabilities, reference: reference)
+            } else {
+                try ManagedAnyCompleteEvidence.requireWriter(capabilities)
+            }
+            #else
             try ManagedAnyCompleteEvidence.requireWriter(capabilities)
-            return try await service.withStructuralDocument(
-                objectID: reference.nativeObjectID, journal: journal,
-                authorize: { try await service.validate() }
-            ) { store in
+            #endif
+            let operation: @Sendable (AnyStructuralDocumentStore) async throws -> ManagedAnyCompleteReadObservation = { store in
                 let pending: AnyStructuralCompleteRetainedInput?
                 if let id = try await store.retainedPendingOperation() {
                     // A different retained kind refuses; it is never adopted as complete.
@@ -52,6 +72,14 @@ final class ManagedAnyCompleteOperationProvider {
                     before: before, after: after, reference: reference, generation: generation,
                     startedAt: startedAt, networkID: service.networkID, requiresSameBefore: true)
             }
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+            if let nativeAdmission {
+                return try await nativeAdmission.borrow(service: service, journal: journal, operation)
+            }
+            #endif
+            return try await service.withStructuralDocument(
+                objectID: reference.nativeObjectID, journal: journal,
+                authorize: { try await service.validate() }, operation)
         }
         try requireCurrent()
         return result
@@ -66,6 +94,9 @@ final class ManagedAnyCompleteOperationProvider {
                   ManagedAnyCompleteEvidence.exact($0, reference.nativeObjectID)
               }) == true else { throw UnifiedDocumentFailure.wrongOwner }
         let reference = reference, generation = generation, startedAt = startedAt
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        let nativeAdmission = completeNativeAdmission
+        #endif
         let result: ManagedAnyCompleteWriteObservation = try await workspace.performEditorOperation { service, journal in
             let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
             guard adapter.scope == reference.scope,
@@ -80,11 +111,16 @@ final class ManagedAnyCompleteOperationProvider {
             }
             let capabilities = try await service.structuralCompleteWindowCapabilities(
                 objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+            if let nativeAdmission {
+                try nativeAdmission.requireCapabilities(capabilities, reference: reference)
+            } else {
+                try ManagedAnyCompleteEvidence.requireWriter(capabilities)
+            }
+            #else
             try ManagedAnyCompleteEvidence.requireWriter(capabilities)
-            return try await service.withStructuralDocument(
-                objectID: reference.nativeObjectID, journal: journal,
-                authorize: { try await service.validate() }
-            ) { store in
+            #endif
+            let operation: @Sendable (AnyStructuralDocumentStore) async throws -> ManagedAnyCompleteWriteObservation = { store in
                 let prepared = try await store.prepareCompleteKeyboard(input)
                 let observed: AnyStructuralCompleteOperationObservation
                 if prepared.phase == .prepared {
@@ -105,6 +141,14 @@ final class ManagedAnyCompleteOperationProvider {
                 }
                 return .init(native: observed, retained: retained, current: current)
             }
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+            if let nativeAdmission {
+                return try await nativeAdmission.borrow(service: service, journal: journal, operation)
+            }
+            #endif
+            return try await service.withStructuralDocument(
+                objectID: reference.nativeObjectID, journal: journal,
+                authorize: { try await service.validate() }, operation)
         }
         try requireCurrent()
         return result
@@ -118,6 +162,9 @@ final class ManagedAnyCompleteOperationProvider {
             throw AnyManagedCompleteEditorFailure.unresolvedInput
         }
         let reference = reference, generation = generation, startedAt = startedAt
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        let nativeAdmission = completeNativeAdmission
+        #endif
         let result: ManagedAnyCompleteWriteObservation = try await workspace.performEditorOperation { service, journal in
             let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
             guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
@@ -127,10 +174,7 @@ final class ManagedAnyCompleteOperationProvider {
                 objectID: reference.nativeObjectID, authorize: { try await service.validate() })
             // The existing Store still enforces production connect/current writer
             // gates. A recovery call cannot manufacture a writer capability.
-            return try await service.withStructuralDocument(
-                objectID: reference.nativeObjectID, journal: journal,
-                authorize: { try await service.validate() }
-            ) { store in
+            let operation: @Sendable (AnyStructuralDocumentStore) async throws -> ManagedAnyCompleteWriteObservation = { store in
                 let original = try await store.retainedCompleteKeyboardInput(operationID: operationID)
                 try ManagedAnyCompleteEvidence.requireRetained(original, request: request)
                 let observed = try await store.completeKeyboardStatus(operationID: operationID)
@@ -145,6 +189,14 @@ final class ManagedAnyCompleteOperationProvider {
                 }
                 return .init(native: observed, retained: retained, current: current)
             }
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+            if let nativeAdmission {
+                return try await nativeAdmission.borrow(service: service, journal: journal, operation)
+            }
+            #endif
+            return try await service.withStructuralDocument(
+                objectID: reference.nativeObjectID, journal: journal,
+                authorize: { try await service.validate() }, operation)
         }
         try requireCurrent()
         return result

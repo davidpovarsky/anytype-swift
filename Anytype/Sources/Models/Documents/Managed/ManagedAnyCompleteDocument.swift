@@ -81,6 +81,9 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     private let stateLock = NSLock()
     private var state = State()
     private let provider: ManagedAnyCompleteOperationProvider
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+    private let completeNativeAdmission: ManagedAnyCompleteNativeAdmission?
+    #endif
     private let displayTitle: String
     private let updates = PassthroughSubject<[BaseDocumentUpdate], Never>()
     @MainActor private let onSaved: (AnyManagedCompleteEditorSaved) -> Void
@@ -99,6 +102,9 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         guard provider.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
         guard displayTitle.utf8.count <= 16_384 else { throw AnyManagedCompleteEditorFailure.inputLimit }
         self.reference = reference; self.provider = provider; self.displayTitle = displayTitle
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        completeNativeAdmission = provider.completeNativeAdmission
+        #endif
         objectId = reference.nativeObjectID; spaceId = reference.scope.spaceID; self.onSaved = onSaved
     }
 
@@ -118,12 +124,22 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     var hasRefreshFailure: Bool { withState { $0.refreshRequired } }
     var boundNetworkID: String? { withState { $0.observation?.networkID } }
 
+    private func requireWriter(_ capabilities: AnyStructuralCompleteWindowCapabilities) throws {
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        if let completeNativeAdmission {
+            try completeNativeAdmission.requireCapabilities(capabilities, reference: reference)
+            return
+        }
+        #endif
+        try ManagedAnyCompleteEvidence.requireWriter(capabilities)
+    }
+
     var permissions: ObjectPermissions {
         let ready = withState { value in
             value.opened && !value.retired && !value.editableIDs.isEmpty &&
                 (value.operation.isDispatching || value.operation.isReconciling ||
                     (!value.refreshRequired && !value.resolutionRequired && value.pending == nil)) &&
-                value.observation.map { (try? ManagedAnyCompleteEvidence.requireWriter($0.capabilities)) != nil } == true
+                value.observation.map { (try? requireWriter($0.capabilities)) != nil } == true
         }
         var result = ObjectPermissions()
         if ready { result.canEditBlocks = true; result.editBlocks = .edit }
@@ -178,7 +194,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                   editableBlockIDs.contains(input.blockID) else {
                 throw AnyManagedCompleteEditorFailure.unsupportedBody(input.blockID)
             }
-            try ManagedAnyCompleteEvidence.requireWriter(capture.base.capabilities)
+            try requireWriter(capture.base.capabilities)
             try ManagedAnyCompleteEvidence.validateVisibleInput(input, allowComposition: true)
             return capture
         } catch {
@@ -300,8 +316,20 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
             }
             return pending
         }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        let verified: (String, AnyJSON, AnyTorahQuoteRead)
+        if let completeNativeAdmission {
+            verified = try completeNativeAdmission.requireSaved(observed,
+                request: pending.request, reference: reference)
+        } else {
+            verified = try ManagedAnyCompleteEvidence.requireSaved(observed,
+                request: pending.request, reference: reference)
+        }
+        let (changeID, receipt, currentRead) = verified
+        #else
         let (changeID, receipt, currentRead) = try ManagedAnyCompleteEvidence.requireSaved(
             observed, request: pending.request, reference: reference)
+        #endif
         guard let current = observed.current, let operationID = pending.operationID else {
             throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
         }
@@ -434,6 +462,9 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     func retire() {
         withState { $0.retired = true }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+        completeNativeAdmission?.retire()
+        #endif
         editorWriteLifetime.markUnavailable()
     }
 
