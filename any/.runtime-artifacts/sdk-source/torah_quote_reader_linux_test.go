@@ -20,7 +20,6 @@ import (
 	"github.com/anyproto/any-sync-sdk/auth"
 	"github.com/anyproto/any-sync-sdk/config"
 	"github.com/anyproto/any-sync-sdk/handler"
-	"github.com/anyproto/any-sync-sdk/index"
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
 	"github.com/anyproto/any-sync-sdk/internal/object"
 	"github.com/anyproto/any-sync-sdk/internal/structural"
@@ -278,7 +277,7 @@ func TestTorahQuoteNativeSourceReaderDowngradeAndRevocation(t *testing.T) {
 	require.Len(t, rows, 1)
 	var sequence uint64
 	for _, row := range rows {
-		sequence = max(sequence, uint64(row.GetInt(index.ApplySeqField)))
+		sequence = max(sequence, uint64(row.GetInt(crdt.ApplySeqField)))
 	}
 	assetBytes := []byte{0, 0xff, 0x80, 1, 0x0a, 7}
 	assetInput := space.ManagedAssetUpload{MutationID: uuid.NewString(), Name: "מקור.bin", Mime: "application/octet-stream",
