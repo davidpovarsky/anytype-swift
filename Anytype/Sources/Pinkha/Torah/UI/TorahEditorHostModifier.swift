@@ -117,11 +117,12 @@ struct TorahEditorHostModifier: ViewModifier {
             onInspectorDidDismiss?()
         }
         actions.ai = ai
-        actions.search = TorahInspectorSearchCapability { navigation in
-            TorahInspectorEmbeddedSearchView(
-                session: session,
-                navigation: navigation
-            )
+        if session.repository.sourceRegistry != nil {
+            actions.search = session.unifiedSourceSearch(theme: .anytype)
+        } else {
+            actions.search = TorahInspectorSearchCapability { navigation in
+                TorahInspectorEmbeddedSearchView(session: session, navigation: navigation)
+            }
         }
         return actions
     }

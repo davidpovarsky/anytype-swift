@@ -207,6 +207,10 @@ public final class TorahEditorSession {
     public let objectId: String
     public let workspace: AnytypeTorahWorkspace
     public let repository: TorahInspectorRepository
+    private let sourceSearchAllowsNetwork: Bool
+    private let sourceCorpus: TorahInspectorCorpusCapability?
+    private let sourceSearchOwnerID: String?
+    private let sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)?
 
     public var selection: TorahInspectorSelection?
     public var selectedTool: TorahStudyToolID = .commentaries
@@ -248,13 +252,22 @@ public final class TorahEditorSession {
         objectId: String,
         workspace: AnytypeTorahWorkspace,
         associations: any TorahAssociationSnapshotRepository,
-        notesService: any TorahEditorNotesService
+        notesService: any TorahEditorNotesService,
+        sourceRegistry: TorahInspectorCore.TorahProviderRegistry? = nil,
+        allowNetwork: Bool = false,
+        corpus: TorahInspectorCorpusCapability? = nil,
+        sourceSearchOwnerID: String? = nil,
+        sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)? = nil
     ) {
         self.spaceId = spaceId
         self.objectId = objectId
         self.workspace = workspace
         self.associations = associations
         self.notesService = notesService
+        self.sourceSearchAllowsNetwork = allowNetwork
+        self.sourceCorpus = corpus
+        self.sourceSearchOwnerID = sourceSearchOwnerID
+        self.sourceSearchValidateHost = sourceSearchValidateHost
         self.associationContext = TorahAssociationContext(
             spaceId: spaceId, objectId: objectId, scope: .document
         )
@@ -265,7 +278,9 @@ public final class TorahEditorSession {
             },
             relatedDocumentsFetcher: { [notesService] selection in
                 try await notesService.relatedDocuments(for: selection)
-            }
+            },
+            sourceRegistry: sourceRegistry,
+            allowNetwork: allowNetwork
         )
     }
 
@@ -324,7 +339,7 @@ public final class TorahEditorSession {
         let actionEpoch = noteActionEpoch
         let inspectorSelectionID = selection?.id
         let insertSource = makeInspectorSourceInsertionAction()
-        return TorahInspectorHostActions(
+        var actions = TorahInspectorHostActions(
             onClose: { [weak self] in
                 guard let self, self.isCurrentNoteAction(epoch: actionEpoch, selectionID: inspectorSelectionID) else { return }
                 self.inspectorDidDismiss()
@@ -366,6 +381,51 @@ public final class TorahEditorSession {
             },
             showsCloseButton: true
         )
+        // The existing policy remains the final execution authority as well.
+        // A read-only original document should not offer a silent Add action
+        // or unlink controls that its native owner cannot perform.
+        let permitsChanges = canEditAssociations
+        if !permitsChanges || !isActiveDocument {
+            actions.onAddNote = nil
+            actions.onDeleteNote = nil
+            actions.onUnlinkRelatedDocument = nil
+        }
+        return actions
+    }
+
+    /// Search belongs to this original document/presentation intention. Public
+    /// corpus provenance is not permission to read or mutate native documents.
+    public func unifiedSourceSearch(theme: TorahInspectorTheme = .native) -> TorahInspectorSearchCapability? {
+        guard isActiveDocument, let selection, let registry = repository.sourceRegistry,
+              let sourceSearchOwnerID, let validateHost = sourceSearchValidateHost else { return nil }
+        let documentEpoch = documentActionEpoch
+        let inspectorEpoch = noteActionEpoch
+        let selectionID = selection.id
+        let context = associationContext
+        let originalHost = presentationHost
+        let originalRepository = repository
+        let identity = [sourceSearchOwnerID, spaceId, objectId,
+            String(describing: ObjectIdentifier(self)), String(describing: ObjectIdentifier(repository)),
+            String(documentEpoch), String(inspectorEpoch), context.id, selectionID,
+            String(describing: originalHost)]
+        guard let encoded = try? JSONEncoder().encode(identity) else { return nil }
+        return TorahInspectorSearchCapability(registry: registry, ownerID: encoded.base64EncodedString(),
+            allowNetwork: sourceSearchAllowsNetwork, corpus: sourceCorpus, theme: theme) { [weak self] in
+                guard let self,
+                      self.isCurrentNoteAction(epoch: inspectorEpoch, selectionID: selectionID),
+                      self.documentActionEpoch == documentEpoch, self.associationContext == context,
+                      self.presentationHost == originalHost, self.repository === originalRepository else {
+                    throw SessionError.staleDocument
+                }
+                try self.validate(context: context)
+                try validateHost()
+                guard self.isCurrentNoteAction(epoch: inspectorEpoch, selectionID: selectionID),
+                      self.documentActionEpoch == documentEpoch, self.associationContext == context,
+                      self.presentationHost == originalHost, self.repository === originalRepository else {
+                    throw SessionError.staleDocument
+                }
+                try self.validate(context: context)
+            }
     }
 
     public func installInsertionHandler(

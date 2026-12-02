@@ -9,12 +9,17 @@ import TorahInspectorCore
 public struct PinkhaSharedCorpusRuntime: Sendable {
     public let reader: OtzariaCorpusReader
     public let registrations: [TorahProviderRegistration]
+    public let availability: @Sendable () async throws -> TorahCorpusAvailability
     public let retire: @Sendable () async -> Void
 
     public init(reader: OtzariaCorpusReader, registrations: [TorahProviderRegistration],
+                availability: @escaping @Sendable () async throws -> TorahCorpusAvailability = {
+                    throw TorahProviderError.capabilityUnavailable("otzaria")
+                },
                 retire: @escaping @Sendable () async -> Void) {
         self.reader = reader
         self.registrations = registrations
+        self.availability = availability
         self.retire = retire
     }
 }
@@ -57,7 +62,9 @@ public final class PinkhaSharedTorahService: Sendable {
             let paths = try TorahCorpusPaths.resolveAppGroup(profileID: profileID, profileVersion: profileVersion)
             let original = try await OtzariaSharedZayitRuntime(paths: paths, attribution: attribution)
             return try PinkhaSharedCorpusRuntime(reader: original.reader,
-                registrations: original.providerRegistrations(), retire: { await original.retire() })
+                registrations: original.providerRegistrations(),
+                availability: { try await original.availability() },
+                retire: { await original.retire() })
         }, transport: transport)
     }
 
@@ -96,6 +103,13 @@ public final class PinkhaSharedTorahService: Sendable {
     public func prepare() async throws -> PinkhaSharedTorahStatus {
         let result = try await prepared.prepare()
         return .init(providerIDs: result.providerIDs, localFailure: result.localFailure)
+    }
+
+    /// The SAME original runtime validates manifests, generation, original
+    /// engine and leases. A registration or missing error is not a ready claim.
+    /// Preparation also makes the retained registry available to the Inspector.
+    public func corpusAvailability() async throws -> TorahCorpusAvailability {
+        try await prepared.corpusAvailability()
     }
 
     public func retire() async { await prepared.retire() }
@@ -181,6 +195,17 @@ actor PinkhaPreparedTorahSources {
             throw PinkhaSharedTorahError.localUnavailable(state.localFailure ?? "Otzaria is unavailable.")
         }
         return runtime.reader
+    }
+
+    func corpusAvailability() async throws -> TorahCorpusAvailability {
+        let state = try await prepare(retryUnavailable: true)
+        guard let runtime = state.runtime else {
+            throw PinkhaSharedTorahError.localUnavailable(state.localFailure ?? "Otzaria is unavailable.")
+        }
+        let availability = try await runtime.availability()
+        try Task.checkCancellation()
+        guard !isRetired else { throw TorahProviderError.unavailable("shared-torah") }
+        return availability
     }
 
     func retire() async {
