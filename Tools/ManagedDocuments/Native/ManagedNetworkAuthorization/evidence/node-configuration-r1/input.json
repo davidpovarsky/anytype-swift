@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "-race",
+    "-mod=readonly",
+    "-p=2",
+    "-count=1",
+    "-timeout=5m",
+    "-run",
+    "^TestManagedTreeNativeNodeConfigurationFences$",
+    "-v",
+    "./commonspace/sync/objectsync"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-network-authorization-20261202/sync",
+  "environmentOverrides": {
+    "GOCACHE": "/home/ubuntu/.cache/go-build",
+    "GOMAXPROCS": "2",
+    "GOMODCACHE": "/home/ubuntu/go/pkg/mod",
+    "GOPATH": "/home/ubuntu/go",
+    "GOTOOLCHAIN": "local"
+  },
+  "excluded": [
+    "transport19 replay",
+    "live coordinator consensus",
+    "SDK source bootstrap",
+    "old raw ACL cohort replay",
+    "Apple",
+    "production activation"
+  ],
+  "managedProductionPolicyEnabled": false,
+  "runnerSHA256": "4da720baa7c8701763e16c343b82a7f7eab6809a82529dd1622b669c4199b66a",
+  "schema": "pro02-managed-native-node-configuration-input-v1",
+  "scope": "original native Tree responsibility / live NodeConf service generation / original native queue",
+  "selectedTests": [
+    "^TestManagedTreeNativeNodeConfigurationFences$"
+  ],
+  "sourceCommit": "3dcb04a223429f8a5b25c7163225a2f89924091e",
+  "sourceManifestSHA256": "526e1836468ef5948e07dad6d3314cca6b003e1709a77c3d08df4d6d5b2e75c6",
+  "sourceTree": "663cd58614dfcd2f58d313578750bf30cd0bb921",
+  "startedAt": "2026-12-02T03:53:53.740682+00:00"
+}
