@@ -5,6 +5,9 @@ import TorahInspectorUI
 struct TorahEditorHostModifier: ViewModifier {
     let session: TorahEditorSession?
     var presentationHost: TorahEditorSession.PresentationHost = .editor
+    /// Supplied by the original canonical Hanlin mount owner. Nil keeps the
+    /// existing Inspector without an AI tab or a second chat presentation.
+    var ai: TorahInspectorAICapability? = nil
     @Environment(\.locale) private var locale
     @State private var routeIsMounted = false
 
@@ -105,6 +108,7 @@ struct TorahEditorHostModifier: ViewModifier {
 
     private func inspectorActions(for session: TorahEditorSession) -> TorahInspectorHostActions {
         var actions = session.hostActions
+        actions.ai = ai
         actions.search = TorahInspectorSearchCapability { navigation in
             TorahInspectorEmbeddedSearchView(
                 session: session,
@@ -118,8 +122,9 @@ struct TorahEditorHostModifier: ViewModifier {
 extension View {
     func torahEditorHost(
         session: TorahEditorSession?,
-        presentationHost: TorahEditorSession.PresentationHost = .editor
+        presentationHost: TorahEditorSession.PresentationHost = .editor,
+        ai: TorahInspectorAICapability? = nil
     ) -> some View {
-        modifier(TorahEditorHostModifier(session: session, presentationHost: presentationHost))
+        modifier(TorahEditorHostModifier(session: session, presentationHost: presentationHost, ai: ai))
     }
 }

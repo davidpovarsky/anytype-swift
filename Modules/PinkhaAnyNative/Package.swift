@@ -6,6 +6,18 @@ let managedUnifiedRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATI
 let unifiedRuntime = ["verified-unified-v1", "verified-unified-managed-v1"].contains(
     ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
 
+// The native validation job may use the exact original checkout without a second SDK copy.
+let pro02InspectorDependency: Package.Dependency
+if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {
+    guard inspectorRoot.hasPrefix("/"), FileManager.default.fileExists(atPath: inspectorRoot + "/Package.swift") else {
+        fatalError("TORAH_INSPECTOR_KIT_ROOT must name the verified original package checkout.")
+    }
+    pro02InspectorDependency = .package(name: "TorahInspectorKit", path: inspectorRoot)
+} else {
+    pro02InspectorDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        revision: "968893c1eb902b7a78e227cb6df9aa26980f96f2")
+}
+
 let package = Package(
     name: "PinkhaAnyNative",
     platforms: [.iOS("27.0")],
@@ -21,8 +33,7 @@ let package = Package(
         .package(path: "../PinkhaAnyIntegration"),
         .package(path: "../PinkhaKit"),
         .package(path: "../PinkhaTorahPresentation"),
-        .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-                 revision: "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"),
+        pro02InspectorDependency,
         .package(path: "../PinkhaAnyHanlin"),
     ],
     targets: [

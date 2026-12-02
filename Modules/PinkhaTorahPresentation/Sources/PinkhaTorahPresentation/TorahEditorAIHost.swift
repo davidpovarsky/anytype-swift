@@ -1,0 +1,152 @@
+#if canImport(SwiftUI)
+import Foundation
+import Loc
+import PinkhaKit
+import SwiftUI
+import TorahInspectorCore
+import TorahInspectorUI
+
+/// A view-level join of the original editor and Inspector contexts. It grants
+/// nothing: the canonical Hanlin host must still execute through its original
+/// tool registry, consent and native revision checks.
+@MainActor
+public struct TorahEditorAIContext {
+    public let inspector: TorahInspectorAIContext
+    public let spaceID: String
+    public let objectID: String
+    public let documentRevision: String
+    public let associationContext: TorahAssociationContext
+    /// Existing native UI actions, not durable tool receipts.
+    public let originalActions: TorahInspectorHostActions
+    private let validateOriginalHost: () throws -> Void
+
+    fileprivate init(inspector: TorahInspectorAIContext, session: TorahEditorSession,
+                     documentRevision: String, validateOriginalHost: @escaping () throws -> Void) {
+        self.inspector = inspector
+        spaceID = session.spaceId
+        objectID = session.objectId
+        self.documentRevision = documentRevision
+        associationContext = session.associationContext
+        originalActions = session.hostActions
+        self.validateOriginalHost = validateOriginalHost
+    }
+
+    public func validate() throws {
+        try inspector.validate()
+        try validateOriginalHost()
+    }
+}
+
+/// Injects a canonical chat factory into the original TorahEditorSession's
+/// Inspector. No Anytype engine, Hanlin presentation, document or history is made.
+/// Keep this owner alongside the existing editor for one captured native revision.
+@MainActor
+public final class TorahEditorAIHost {
+    public typealias ValidateOriginalHost = @MainActor (_ originalRevision: String) throws -> Void
+    private weak var session: TorahEditorSession?
+    private let revision: String
+    private let validateHost: ValidateOriginalHost
+    private let retired: (UUID) -> Void
+    private var contexts: [UUID: TorahEditorAIContext] = [:]
+    private var isRetired = false
+
+    /// documentRevision is the ORIGINAL native editor's captured version, never
+    /// an arbitrary UUID or a freshly-read CAS substituted for an old intention.
+    /// validateHost checks current account, Space, native session, scene and this
+    /// revision through the host's existing authority. Missing authority refuses.
+    public init(session: TorahEditorSession, documentRevision: String,
+                validateHost: @escaping ValidateOriginalHost,
+                onContextRetired: @escaping (UUID) -> Void) {
+        self.session = session
+        revision = documentRevision
+        self.validateHost = validateHost
+        retired = onContextRetired
+    }
+
+    public func capability<Content: View>(id: String,
+        @ViewBuilder canonicalContent: @escaping (TorahEditorAIContext) -> Content
+    ) -> TorahInspectorAICapability {
+        TorahInspectorAICapability(id: id,
+            onContextRetired: { [weak self] id in self?.retire(id) }
+        ) { [weak self] inspector in
+            if let context = self?.context(for: inspector) {
+                canonicalContent(context)
+            } else {
+                ContentUnavailableView(Loc.Pinkha.Torah.Error.staleDocument,
+                                       systemImage: "doc.badge.ellipsis")
+            }
+        }
+    }
+
+    /// The application calls this before account/Space/editor retirement. The
+    /// original chat owner cancels synchronously in retired and owns async drain.
+    public func invalidate() {
+        guard !isRetired else { return }
+        isRetired = true
+        let ids = Array(contexts.keys)
+        contexts.removeAll()
+        for id in ids { retired(id) }
+    }
+
+    private func retire(_ id: UUID) {
+        guard contexts.removeValue(forKey: id) != nil else { return }
+        retired(id)
+    }
+
+    private func context(for inspector: TorahInspectorAIContext) -> TorahEditorAIContext? {
+        do {
+            try inspector.validate()
+            guard !isRetired, !revision.isEmpty, let session, let selection = session.selection else {
+                throw TorahEditorSession.SessionError.staleDocument
+            }
+            try validateHost(revision)
+            if let existing = contexts[inspector.id] {
+                try existing.validate()
+                return existing // Recomposition cannot silently recapture a new revision.
+            }
+            let space = session.spaceId
+            let object = session.objectId
+            let association = session.associationContext
+            let presentation = session.presentationHost
+            let revision = self.revision
+            let context = TorahEditorAIContext(inspector: inspector, session: session,
+                documentRevision: revision) { [weak self, weak session] in
+                    guard let self, !self.isRetired, let session,
+                          self.session === session, self.contexts[inspector.id] != nil,
+                          Self.exact(session.spaceId, space), Self.exact(session.objectId, object),
+                          session.associationContext == association,
+                          Self.exact(session.associationContext.id, association.id),
+                          session.presentationHost == presentation,
+                          let current = session.selection,
+                          Self.sameSelection(current, selection) else {
+                        throw TorahEditorSession.SessionError.staleDocument
+                    }
+                    try self.validateHost(revision)
+                }
+            // Only the current Kit surface is retained. Retiring an old context
+            // cancels its canonical work without creating another manager/session.
+            let prior = Array(contexts.keys)
+            for id in prior { retire(id) }
+            contexts[inspector.id] = context
+            try context.validate()
+            return context
+        } catch {
+            retire(inspector.id)
+            return nil
+        }
+    }
+
+    private static func exact(_ lhs: String, _ rhs: String) -> Bool {
+        lhs.utf8.elementsEqual(rhs.utf8)
+    }
+    private static func sameSelection(_ lhs: TorahInspectorSelection, _ rhs: TorahInspectorSelection) -> Bool {
+        guard exact(lhs.providerID, rhs.providerID), exact(lhs.canonicalRef, rhs.canonicalRef),
+              lhs.scope == rhs.scope else { return false }
+        switch (lhs.preferredSegmentRef, rhs.preferredSegmentRef) {
+        case (nil, nil): return true
+        case let (lhs?, rhs?): return exact(lhs, rhs)
+        default: return false
+        }
+    }
+}
+#endif
