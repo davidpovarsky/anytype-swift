@@ -3,6 +3,9 @@ import PinkhaKit
 import TorahInspectorCore
 
 enum PinkhaSefariaRegistration {
+    // Preserve the canonical three-field bytes already emitted by the other
+    // app adapters. Sefaria keys versions by index/direction/versionTitle;
+    // actualLanguage is classification metadata, not a new edition identity.
     private struct Edition: Codable {
         let language: String
         let title: String
@@ -12,17 +15,22 @@ enum PinkhaSefariaRegistration {
     static func make(texts: SefariaTextProvider, relationships: SefariaRelationshipProvider,
                      baseURL: URL) -> TorahProviderRegistration {
         .init(descriptor: .init(id: "sefaria", displayName: "Sefaria", connectivity: .online,
-            capabilities: [.text, .links, .commentaries, .topics],
+            capabilities: [.text, .links, .commentaries, .topics, .search],
             attribution: .init(title: "Sefaria", sourceURL: baseURL)),
             read: { request in
-                var textRequest = request.textRequest
-                if let expected = request.expectedSource {
-                    let edition = try JSONDecoder().decode(Edition.self, from: Data(expected.editionID.utf8))
-                    if let family = edition.family, !family.isEmpty, !family.contains("|") {
-                        textRequest = .init(language: family + "|" + edition.title, fillInMissingSegments: false)
+                let document: TorahTextDocument
+                if let expected = request.expectedSource ?? request.sourceContext {
+                    guard expected.providerID.utf8.elementsEqual("sefaria".utf8),
+                          expected.editionID.utf8.count <= 4_096,
+                          let edition = try? JSONDecoder().decode(Edition.self,
+                            from: Data(expected.editionID.utf8)) else {
+                        throw TorahProviderError.staleSource
                     }
+                    document = try await texts.fetchText(reference: request.reference,
+                        exactEdition: .init(language: edition.language, title: edition.title, family: edition.family))
+                } else {
+                    document = try await texts.fetchText(reference: request.reference, request: request.textRequest)
                 }
-                let document = try await texts.fetchText(reference: request.reference, request: textRequest)
                 let source = try source(for: document)
                 guard request.expectedSource == nil || request.expectedSource == source else {
                     throw TorahProviderError.staleSource
@@ -32,6 +40,18 @@ enum PinkhaSefariaRegistration {
                 try await relationships.links(for: source.canonicalRef)
             }, topics: { source in
                 try await relationships.topics(for: source.canonicalRef)
+            }, search: { request in
+                let page = try await texts.search(request)
+                let hits = try page.results.map { result in
+                    try Task.checkCancellation()
+                    return TorahSearchHit(searchProviderID: "sefaria",
+                        source: try source(book: result.bookTitle, language: result.edition.language,
+                            title: result.edition.title, family: result.edition.family,
+                            canonicalRef: result.canonicalRef, sectionRef: result.sectionRef),
+                        title: result.title, snippet: result.snippet, sourceURL: result.sourceURL,
+                        editionDisplayName: result.edition.title)
+                }
+                return .init(hits: hits, nextCursor: page.nextCursor)
             })
     }
 
