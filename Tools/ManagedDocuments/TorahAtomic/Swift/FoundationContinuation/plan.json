@@ -64,7 +64,7 @@
   },
   "integrationInvocation": {
     "artifactPrerequisite": "exact original completed Integration build/discovery and current artifact pin; no build or resolver in this phase",
-    "diagnosis": "The prior invocation compiled successfully but ran zero methods. This source/invocation correction is pending actual admission; the old filter has not been established as the unique cause.",
+    "diagnosis": "Official Swift Testing 6.4 matches full Test.ID.description, which may append a slash and source location; its unambiguous nonverbose list omits that component. The prior terminal $ can exclude the runtime ID. This is a source-backed invocation correction; the bundled Apple implementation was not separately read and actual selected execution remains pending.",
     "discoveredIdentifiers": [
       "PinkhaAnyIntegrationTests.AnyTorahTaggedListingTests/taggedListingPreservesAllCarriersAndRefusesLegacyReadAndMutation()",
       "PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/movingReadinessRetriesWholeCaptureBeforePublishingCanonicalRecords()",
@@ -72,11 +72,37 @@
       "PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/sameReadinessWithDifferentOriginalClosureIsRejected()",
       "PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/incompleteCompoundReadCannotBecomeCanonicalOnlySuccess()"
     ],
-    "filter": "^(?:PinkhaAnyIntegrationTests\\.AnyTorahTaggedListingTests/taggedListingPreservesAllCarriersAndRefusesLegacyReadAndMutation\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/movingReadinessRetriesWholeCaptureBeforePublishingCanonicalRecords\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/continuouslyMovingReadinessRefusesInsteadOfReturningPartialOrPolling\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/sameReadinessWithDifferentOriginalClosureIsRejected\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/incompleteCompoundReadCannotBecomeCanonicalOnlySuccess\\(\\))$",
-    "filterConstruction": "^ followed by noncapturing alternation of re.escape of every complete discovered identifier, then $; no optional suffix",
+    "filter": "^(?:PinkhaAnyIntegrationTests\\.AnyTorahTaggedListingTests/taggedListingPreservesAllCarriersAndRefusesLegacyReadAndMutation\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/movingReadinessRetriesWholeCaptureBeforePublishingCanonicalRecords\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/continuouslyMovingReadinessRefusesInsteadOfReturningPartialOrPolling\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/sameReadinessWithDifferentOriginalClosureIsRejected\\(\\)|PinkhaAnyIntegrationTests\\.AnyTorahJoinedListingTests/incompleteCompoundReadCannotBecomeCanonicalOnlySuccess\\(\\))(?:/|$)",
+    "filterConstruction": "^ followed by a noncapturing alternation of re.escape of each complete discovered method identifier, then (?:/|$), admitting only the method boundary before an optional runtime source-location component",
     "flags": [
       "--enable-swift-testing",
       "--skip-build"
+    ],
+    "primarySourceWitnesses": [
+      {
+        "bytes": 19975,
+        "end": 260,
+        "path": "Sources/Testing/Running/Configuration.TestFilter.swift",
+        "sha256": "08b40dd9ee4711aa0affe31d3c27444081100815cb4edcf912dea3389a547018",
+        "start": 251,
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-testing/efd8d65801f569d480de7ce0be9fd2ae42fc6b4d/Sources/Testing/Running/Configuration.TestFilter.swift"
+      },
+      {
+        "bytes": 5753,
+        "end": 156,
+        "path": "Sources/Testing/Test.ID.swift",
+        "sha256": "81e73591fe8a69ac21c745ea8f4901e720989f763e62af7a7ad20124f91dd8f9",
+        "start": 122,
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-testing/efd8d65801f569d480de7ce0be9fd2ae42fc6b4d/Sources/Testing/Test.ID.swift"
+      },
+      {
+        "bytes": 34781,
+        "end": 216,
+        "path": "Sources/Testing/ABI/EntryPoints/EntryPoint.swift",
+        "sha256": "9f2dad3c4c180d78b00ad91f8eab678927b9196a9def9935fc37e5603cfdfb3e",
+        "start": 180,
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-testing/efd8d65801f569d480de7ce0be9fd2ae42fc6b4d/Sources/Testing/ABI/EntryPoints/EntryPoint.swift"
+      }
     ]
   },
   "invocationPrerequisites": {
@@ -204,6 +230,7 @@
     "controllerSourceCommit": "919fa898b426c0699181ebb47f2c730564017987"
   },
   "previousControllerSHA256": "416d94961340a94fbedec035b7d8f8bedcc1bacdb7ab75f64968539281aaedde",
+  "previousUndispatchedSourceCommit": "3c792a858bf16cb24b26511c42a480e592a27ab9",
   "prior": {
     "admission": {
       "bytes": 4867,

@@ -377,7 +377,7 @@ def run_remaining(c9, a, plan, prior, rows, derived, evidence, result, resources
     for name, package, kind, selectors in c9.PHASES[1:]:
         integration = name == 'integration-five'
         selected_ids = plan['integrationInvocation']['discoveredIdentifiers'] if integration else selectors
-        selector = ('^(?:' + '|'.join(re.escape(x) for x in selected_ids) + ')$' if integration else
+        selector = ('^(?:' + '|'.join(re.escape(x) for x in selected_ids) + ')(?:/|$)' if integration else
                     '(?:' + '|'.join(re.escape(x) for x in selectors) + r')(?:\(\))?$')
         command = ['/usr/bin/xcrun', 'swift', 'test', '--package-path', str(WORKSPACE / 'Modules' / package),
                    '--scratch-path', str(WORKSPACE / '.build-sdk'), '--jobs', '1', '--skip-update',
@@ -466,7 +466,7 @@ def main():
     wanted_ids = ['PinkhaAnyIntegrationTests.' + name + '()' for name in c9.PHASES[1][3]]
     require(plan['integrationInvocation']['discoveredIdentifiers'] == wanted_ids and
             plan['integrationInvocation']['flags'] == ['--enable-swift-testing', '--skip-build'] and
-            plan['integrationInvocation']['filter'] == '^(?:' + '|'.join(re.escape(x) for x in wanted_ids) + ')$',
+            plan['integrationInvocation']['filter'] == '^(?:' + '|'.join(re.escape(x) for x in wanted_ids) + ')(?:/|$)',
             'integration-invocation-is-not-exact-five')
     reservation = a['reservation']
     now = datetime.now(timezone.utc)

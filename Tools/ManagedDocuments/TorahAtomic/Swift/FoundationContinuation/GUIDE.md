@@ -2,7 +2,7 @@
 
 ## Source-only successor
 
-This is a controller-only successor of `919fa898b426c0699181ebb47f2c730564017987`. It changes no Swift product, test, dependency, package manifest, lock, native input, corpus, or original c9 helper. It has not been imported or executed. No Mac staging, discovery, resolver, compiler, test, service, port, or runtime action was performed while preparing it. Google source work used the existing root-authorized short foreground Windows-to-Google route, without authentication or permission changes.
+This is a minimal controller-only successor of `3c792a858bf16cb24b26511c42a480e592a27ab9`, preserving its source packet and the earlier `919fa898b426c0699181ebb47f2c730564017987` lineage. It changes no Swift product, test, dependency, package manifest, lock, native input, corpus, or original c9 helper. It has not been imported or executed. No Mac staging, discovery, resolver, compiler, test, service, port, or runtime action was performed while preparing it. Google source work used the existing root-authorized short foreground Windows-to-Google route, without authentication or permission changes.
 
 Root owns the later source review, fresh capacity admission, single invocation, custody and publication. `admission.template.json` remains `SOURCE_ONLY_NOT_ADMISSION`, with null future paths, runner/admission/review/output pins and deadlines. This packet does not promise a launch.
 
@@ -12,7 +12,7 @@ The original c9 run `job_9b916b1c3a1d` passed its four selected Engine methods, 
 
 The first continuation, `job_1d5e136a577b`, installed that reviewed correction and completed Integration compilation. Its original owned process exited 0 in 39.445 seconds, with no timeout, drain signals or surviving group. The log ended `warning: No matching test cases were run`. The unchanged c9 result parser correctly refused this as `integration-test-framework-mismatch`; the overall result remains `FAIL_RETAINED_NO_RETRY`, with zero new methods and zero SSE scenarios. Host and SSE were not reached. This is compile evidence, not Integration test acceptance.
 
-Root's subsequent list-only discovery, `job_18c78ebf836b`, ran the original default `swift test ... list --skip-build` and the same command with `--enable-swift-testing`. Both returned exactly the same 178 identifiers; neither ran tests. The desired five IDs contain the module prefix and parentheses. This successor uses those exact identifiers, an escaped anchored alternation, and explicit `--enable-swift-testing --skip-build`. The old filter has not been established as the unique cause of the prior outcome. The corrected invocation remains unqualified until its actual selected run.
+Root's subsequent list-only discovery, `job_18c78ebf836b`, ran the original default `swift test ... list --skip-build` and the same command with `--enable-swift-testing`. Both returned exactly the same 178 identifiers; neither ran tests. The desired five IDs contain the module prefix and parentheses. This successor uses those exact identifiers, an escaped start-anchored alternation with the closed method boundary `(?:/|$)`, and explicit `--enable-swift-testing --skip-build`. The source-backed runtime-ID issue and its limits are recorded below. The corrected invocation remains unqualified until its actual selected run.
 
 | Retained evidence | SHA-256 |
 | --- | --- |
@@ -39,7 +39,7 @@ There is no source install, revert, backup replacement, restaging, or resolver p
 
 ## The exact five Integration methods
 
-The command filter is computed as `^(?:` plus a `|`-joined `re.escape` of every full identifier, followed by `)$`. There is no broad class filter, optional suffix or fallback.
+The command filter is computed as `^(?:` plus a `|`-joined `re.escape` of every full listed method identifier, followed by `)(?:/|$)`. The slash accepts the boundary before the runtime source-location component; the end alternative accepts an ID without that component. Names that merely extend the selected method, a different module, or an omitted `()` cannot match. There is no broad class filter or fallback.
 
 - `PinkhaAnyIntegrationTests.AnyTorahTaggedListingTests/taggedListingPreservesAllCarriersAndRefusesLegacyReadAndMutation()`
 - `PinkhaAnyIntegrationTests.AnyTorahJoinedListingTests/movingReadinessRetriesWholeCaptureBeforePublishingCanonicalRecords()`
@@ -50,6 +50,16 @@ The command filter is computed as `^(?:` plus a `|`-joined `re.escape` of every 
 The exact original five semantic names remain the inputs to unchanged `c9.selected_results`. The command's discovered names are recorded separately. Thus result parsing still requires five distinct starts, five matching passes, the original five-test Swift Testing summary, no failures/skips and no unselected XCTest methods. A zero-test exit 0 remains a failure.
 
 Only Integration receives `--enable-swift-testing --skip-build`. The actual existing Integration bundle is checked before and after the phase, even when the owned command fails. There is no Integration compile or discovery request in this successor. The original Host7 command, probe build/path query, SSE3 command, source/dependency checks and six import roles are retained.
+
+## Primary source evidence for the runtime-ID boundary
+
+The immutable official `swiftlang/swift-testing` tree is `efd8d65801f569d480de7ce0be9fd2ae42fc6b4d` (6.4). The three original bodies were independently fetched read-only and hash-verified. This is upstream source evidence; the Apple-bundled implementation was not separately read or disassembled.
+
+- [Configuration.TestFilter.swift](https://github.com/swiftlang/swift-testing/blob/efd8d65801f569d480de7ce0be9fd2ae42fc6b4d/Sources/Testing/Running/Configuration.TestFilter.swift#L255-L259), 19,975 bytes, SHA-256 `08b40dd9ee4711aa0affe31d3c27444081100815cb4edcf912dea3389a547018`: patterns are matched against the full `Test.ID` description.
+- [Test.ID.swift](https://github.com/swiftlang/swift-testing/blob/efd8d65801f569d480de7ce0be9fd2ae42fc6b4d/Sources/Testing/Test.ID.swift#L128-L155), 5,753 bytes, SHA-256 `81e73591fe8a69ac21c745ea8f4901e720989f763e62af7a7ad20124f91dd8f9`: a non-suite function can retain a source location, emitted as an extra slash-delimited component.
+- [EntryPoint.swift](https://github.com/swiftlang/swift-testing/blob/efd8d65801f569d480de7ce0be9fd2ae42fc6b4d/Sources/Testing/ABI/EntryPoints/EntryPoint.swift#L188-L214), 34,781 bytes, SHA-256 `9f2dad3c4c180d78b00ad91f8eab678927b9196a9def9935fc37e5603cfdfb3e`: verbose listing retains full IDs; ordinary unambiguous listing removes the source-location component.
+
+Consequently, matching a displayed identifier followed by bare `$` is insufficient for that documented full-ID representation. The prior actual argv was correctly escaped and matched all five displayed names, so an escaping error is not being claimed. The new boundary retains all five exact method names and the original strict outcome parser. DATA-only checks use the recorded 179-line output (178 identifiers plus its warning), separately labeled synthetic source-location positives, and same-name-prefix/module/parentheses negatives. These checks do not invoke Swift Testing or qualify a runtime result. The sealed 3c packet and every actual zero-run outcome remain unchanged.
 
 ## Exact compiled artifact custody
 
