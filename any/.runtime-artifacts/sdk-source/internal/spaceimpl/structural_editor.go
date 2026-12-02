@@ -65,6 +65,7 @@ func structuralEditorReadOut(value *object.StructuralEditorProjectionRead,
 			ID:block.ID,OriginID:block.OriginID,BirthCID:block.BirthCID,StateWriter:block.StateWriter,
 			Type:block.Type,ParentID:block.ParentID,Position:block.Position,
 			RawText:block.RawText,DisplayText:block.DisplayText,Editable:block.Editable,Literal:block.Literal,
+			StyleProjectionContract:block.StyleProjectionContract,Style:bytes.Clone(block.Style),
 			CanonicalContent:bytes.Clone(block.CanonicalContent),ContentSHA256:block.ContentSHA256,
 			ParentCapturedID:block.ParentCapturedID,ParentOriginID:block.ParentOriginID,
 		}
