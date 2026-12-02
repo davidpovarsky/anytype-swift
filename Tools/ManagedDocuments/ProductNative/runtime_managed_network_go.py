@@ -22,6 +22,27 @@ def check_source(source, manifest, packet=source_packet):
               for name, sha in NATIVE_LIBRARIES.items()}
     return packet.verify_source(source, manifest, extras)
 
+def pinned_gomobile_init_args(argv, *, cwd, source, mobile_version, manifest_version,
+                              environment, tools, workspace, require):
+    """Admit only upstream init's observed helper install inside the frozen workspace."""
+    if argv != ["install", "golang.org/x/mobile/cmd/gobind@latest"]:
+        return None
+    require(cwd == source and cwd.resolve() == cwd,
+            "pinned_init_requires_original_source_cwd")
+    require(mobile_version == manifest_version and bool(mobile_version),
+            "pinned_init_mobile_version_changed")
+    require(environment.get("GOWORK") == str(workspace / "go.work") and
+            environment.get("GOBIN") == str(tools), "pinned_init_workspace_or_destination_changed")
+    require(environment.get("GOPROXY") == "off" and
+            environment.get("GOTOOLCHAIN") == "local" and
+            environment.get("GOFLAGS") in ("-mod=readonly -p=1", "-mod=readonly -p=2") and
+            environment.get("GOSUMDB", "sum.golang.org") not in ("", "off") and
+            environment.get("GONOSUMDB", "") == "" and environment.get("GOPRIVATE", "") == "",
+            "pinned_init_offline_readonly_checksum_policy_required")
+    # An unversioned package install uses this verified original workspace MVS.
+    # No @latest/version query, dependency change, skipped command or fake success.
+    return ["install", "golang.org/x/mobile/cmd/gobind"]
+
 def main(*, packet=source_packet):
     # One original generated-module/MVS path, with an explicit source packet.
     source_packet = packet
@@ -37,6 +58,40 @@ def main(*, packet=source_packet):
     require(source_packet.digest(source / "source-manifest.json") == source_packet.MANIFEST_SHA,
             "native_source_manifest_changed")
     env, argv, cwd = dict(os.environ), sys.argv[1:], Path.cwd()
+    if argv == ["install", "golang.org/x/mobile/cmd/gobind@latest"]:
+        tools = Path(__file__).resolve().parent
+        graph_path = tools / "qualified-mvs.json"
+        qualified_sum = tools / "qualified-workspace.sum"
+        require(module_graph.digest(graph_path) == module_graph.GRAPH_SHA and
+                module_graph.digest(qualified_sum) == module_graph.WORKSPACE_SUM_SHA,
+                "pinned_init_qualified_graph_or_checksums_changed")
+        manifest = source_packet.load_manifest()
+        pins = {m["Path"]: m for m in json.loads(graph_path.read_bytes())["modules"]}
+        workspace = root / "workspace"
+        expected_work = "go 1.27.4\n\nuse (\n" + "".join(
+            "\t" + str(source / prefix) + "\n" for prefix in module_graph.NATIVE_PREFIXES.values()) + ")\n"
+        require(workspace.resolve() == workspace and
+                (workspace / "go.work").read_text() == expected_work and
+                module_graph.digest(workspace / "go.work.sum") == module_graph.WORKSPACE_SUM_SHA,
+                "pinned_init_original_workspace_changed")
+        admitted = pinned_gomobile_init_args(argv, cwd=cwd, source=source,
+            mobile_version=pins["golang.org/x/mobile"]["Version"],
+            manifest_version=manifest["gomobileVersion"], environment=env,
+            tools=tools, workspace=workspace, require=require)
+        before = check_source(source, manifest, packet=source_packet)
+        audit = phase / "evidence/pinned-gomobile-init-install.json"
+        require(not audit.exists(), "pinned_init_install_replay")
+        source_packet.write_json(audit, {
+            "state": "DISPATCHED_REAL_PINNED_INSTALL_NOT_A_SUCCESS_RECEIPT",
+            "sourceManifestSHA256": source_packet.MANIFEST_SHA,
+            "originalArgv": argv, "actualArgv": admitted,
+            "mobileVersion": manifest["gomobileVersion"],
+            "qualifiedGraphSHA256": module_graph.GRAPH_SHA,
+            "qualifiedWorkspaceSumSHA256": module_graph.WORKSPACE_SUM_SHA,
+            "sourceBefore": before, "cwd": str(cwd), "tools": str(tools),
+            "nativeSourceModified": False, "networkResolutionEnabled": False,
+            "successRequiresOriginalGomobileCommandReceipt": True})
+        os.execve(real, [str(real), *admitted], env)
     mod = cwd / "go.mod"
     if not mod.is_file() or not mod.read_text().startswith("module gobind\n"):
         os.execve(real, [str(real), *argv], env)

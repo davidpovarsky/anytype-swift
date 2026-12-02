@@ -7,7 +7,7 @@ sys.dont_write_bytecode = True
 import materialize_managed_complete as packet
 import runtime_managed_network_go as original
 
-ENGINE_SHA256 = "b11793220a6a85a564805f543f09e41056c91a01ac4aeaa5e5e8052423749555"
+ENGINE_SHA256 = "541d3e1b52493f4e4cd5c7d31c6b033ff7055c0e4da3f29c488a15979e670953"
 
 
 if __name__ == "__main__":
