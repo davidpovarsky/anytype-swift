@@ -33,7 +33,7 @@ OWNER_LOCK = BASE / "original-framework-compile.lock"
 WORKSPACE_LOCK = Path("/Users/m1/.local/state/mac-storage/locks/76c6f45835e630794208a188.workspace.lock")
 MARKER = DERIVED / ".storage-pin"
 SOURCE = "c629be50c471258497f9f166a47d159beaf99486"
-EXPECTED_INPUT_SHA256 = "a916d2f10026b0386eefad7e4a2316281f897d067fc30fb1005d3797c1317bc9"
+EXPECTED_INPUT_SHA256 = "ec4a5a9fb3c8ed83f09e071b51e6818cd6bc14191a8077a62c2656443a4e99c2"
 COLLECTION_SECONDS = 160
 HARD_ALARM_SECONDS = 175
 MAX_FILES = 2048
@@ -487,7 +487,18 @@ def collect(expected, inventory, receipt):
         checkout_paths[item["identity"]] = path
         inventory["packageCheckouts"].append({"identity": item["identity"],
                                               "path": str(path), "revision": state["revision"]})
-        package_manifests(path, item["identity"], dependency_rows, path, required=(key != "a2ui"))
+        manifest_paths = package_manifests(path, item["identity"], dependency_rows, path)
+        if key == "a2ui":
+            # This original dependency owns its products at repository root.
+            # The later swift/core directory is a source subtree, not a package.
+            roots = expected["a2ui"]["rootManifests"]
+            require(len(roots) == 1 and roots[0]["path"] == "Package.swift" and
+                    manifest_paths == [str(path / "Package.swift")],
+                    "original-a2ui-root-package-membership")
+            actual_root = dependency_rows[manifest_paths[0]]
+            require(all(actual_root[field] == roots[0][field]
+                        for field in ("bytes", "sha256")),
+                    "original-a2ui-root-package-changed")
     for item in expected["localModuleManifests"]:
         path = ROOT / safe_relative(item["path"])
         dependency_rows[str(path)] = observe_file(path, "original-local-module-manifest", item,
@@ -534,8 +545,19 @@ def collect(expected, inventory, receipt):
     a2ui = checkout_paths["a2ui"]
     require(a2ui == CHECKOUTS / "a2ui", "original-a2ui-case-sensitive-route-drift")
     require(wanted["a2ui"]["revision"] == expected["a2ui"]["revision"], "original-a2ui-revision")
-    package_manifests(a2ui / safe_relative(expected["a2ui"]["additionalManifestRoot"]),
-                      "a2ui-swift-core", dependency_rows, a2ui)
+    core = a2ui / safe_relative(expected["a2ui"]["sourceSubtreeRoot"])
+    core_manifests = package_manifests(core, "a2ui-swift-core", dependency_rows,
+                                      a2ui, required=False)
+    require(expected["a2ui"]["sourceSubtreeManifests"] == [] and core_manifests == [],
+            "original-a2ui-core-is-source-subtree")
+    receipt["originalA2UIPackageOwnership"] = {
+        "revision": wanted["a2ui"]["revision"], "checkout": str(a2ui),
+        "rootManifests": [dependency_rows[str(a2ui / row["path"])]
+                          for row in expected["a2ui"]["rootManifests"]],
+        "sourceSubtree": str(core), "sourceSubtreeManifests": [],
+        "consumedProducts": expected["a2ui"]["consumedProducts"],
+        "generatedSchemaAndCatalogBodiesAreSeparate": True}
+
     require(len(expected["a2ui"]["witnesses"]) == 13, "original-a2ui-witness-count")
     for item in expected["a2ui"]["witnesses"]:
         p = a2ui / safe_relative(item["path"])

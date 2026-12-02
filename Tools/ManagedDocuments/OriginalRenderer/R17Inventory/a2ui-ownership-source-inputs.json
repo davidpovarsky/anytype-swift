@@ -1,0 +1,209 @@
+{
+  "baseCommit": "1f4805cfdc08e0207ccb1e4662ab0a879068860f",
+  "changedBodies": {
+    "Tools/ManagedDocuments/OriginalRenderer/R17Inventory/A2UI-PACKAGE-OWNERSHIP.md": {
+      "bytes": 5647,
+      "gitMode": "100644",
+      "sha256": "eff5d849c65641f8871f3d454d20da0fcf92dccbcae6d84d1e0fa7b08ddc70d0"
+    },
+    "Tools/ManagedDocuments/OriginalRenderer/R17Inventory/collect_r17_inventory.py": {
+      "bytes": 41372,
+      "gitMode": "100644",
+      "sha256": "2b474791e29a60527984650e160b74f982ef673f96d77a4207aafdd9c325d7f8"
+    },
+    "Tools/ManagedDocuments/OriginalRenderer/R17Inventory/expected-inputs.json": {
+      "bytes": 29592,
+      "gitMode": "100644",
+      "sha256": "ec4a5a9fb3c8ed83f09e071b51e6818cd6bc14191a8077a62c2656443a4e99c2"
+    }
+  },
+  "changedCollectorDefinitions": [
+    "collect"
+  ],
+  "classification": "TOOLS_ONLY_ORIGINAL_PACKAGE_OWNERSHIP_CORRECTION",
+  "execution": {
+    "MacCalls": 0,
+    "builds": 0,
+    "cleanup": 0,
+    "collectorRuns": 0,
+    "restores": 0,
+    "tests": 0
+  },
+  "futureRootMustReviewAndRun": true,
+  "genericManifestBoundAndFunctionUnchanged": true,
+  "lowercaseRouteCheckUnchanged": true,
+  "original13A2UIWitnessesUnchanged": true,
+  "original78PinsUnchanged": true,
+  "originalBuildController": {
+    "bytes": 74981,
+    "path": "Tools/ManagedDocuments/OriginalRenderer/R16BuildOnly/run_original_framework_r16.py",
+    "sha256": "0f9889be97f70290b6151f1d81b9eebf42341b195606fcf01b7f68706622f5d8"
+  },
+  "originalCollectorSHA256": "edd2e87664a5d5dd18724ce5b7bfc8f9b8eb24d789efa2a547d33c56290c711e",
+  "originalExpectedInputsSHA256": "a916d2f10026b0386eefad7e4a2316281f897d067fc30fb1005d3797c1317bc9",
+  "originalRendererCommit": "c629be50c471258497f9f166a47d159beaf99486",
+  "ownerProof": {
+    "aggregateManifest": {
+      "bytes": 3311,
+      "path": "/mnt/development/projects/evidence/pro02-original-renderer-reconstruction-20261202/hanlin-current-receipts-root-read-r1/unified-package-manifest.json",
+      "sha256": "81f8fc38bf084527dc7dbb6df353b6bcbe1c8f941bf55902c9c4d874a3e96283"
+    },
+    "collectorSource": "1f4805cfdc08e0207ccb1e4662ab0a879068860f",
+    "consumingTargets": [
+      {
+        "lines": [
+          320,
+          324
+        ],
+        "name": "HanlinA2UI",
+        "source": "        .target(\n            name: \"HanlinA2UI\",\n            dependencies: [.target(name: \"HanlinPresentationKit\"), .target(name: \"HanlinLocalization\"), .product(name: \"A2UISwiftCore\", package: \"a2ui\"), .product(name: \"A2UISwiftUI\", package: \"a2ui\"), .product(name: \"BasicCatalog\", package: \"a2ui\"), .product(name: \"BasicCatalogSwiftUI\", package: \"a2ui\"), .product(name: \"SwiftSoup\", package: \"SwiftSoup\")],\n            path: \"Packages/HanlinPresentationSDK/Sources/HanlinA2UI\"\n        ),"
+      },
+      {
+        "line": 398,
+        "name": "AI_Hanlin",
+        "source": "        .target(name: \"AI_Hanlin\", dependencies: [\"HanlinPresentationKit\", \"HanlinRichUI\", \"HanlinChatUI\", \"HanlinChatPresentation\", .product(name: \"A2UISwiftCore\", package: \"a2ui\"), .product(name: \"A2UISwiftUI\", package: \"a2ui\"), .product(name: \"BasicCatalog\", package: \"a2ui\"), .product(name: \"BasicCatalogSwiftUI\", package: \"a2ui\"), .product(name: \"SwiftTreeSitter\", package: \"swift-tree-sitter\"), .product(name: \"TreeSitter\", package: \"tree-sitter\"), .product(name: \"TreeSitterBash\", package: \"tree-sitter-bash\"), \"HanlinSkillFormat\", \"HanlinHostContracts\", \"HanlinAgentCore\", \"HanlinPersistenceAdapters\", \"HanlinParityMiniApp\", \"HanlinSefariaMiniApp\", \"TorahLibraryKit\", \"HanlinWikipediaMiniApp\", \"HanlinTextStudioMiniApp\", \"HanlinMiniAppCore\", \"HanlinNativeScriptRuntime\", \"HanlinExpoRuntime\", \"HanlinExpoNativeAPI\", \"HanlinExpoNativeAPICore\", \"HanlinExpoWorklets\", \"HanlinScriptDeviceServices\", \"HanlinScriptingApplicationRuntime\", \"HanlinScriptExtensions\", \"HanlinScriptingSDK\", \"HanlinScriptStore\", \"HanlinScriptCompiler\", \"HanlinScriptContracts\", \"CQuickJS\", \"HanlinPlatformContracts\", \"IOSSystemLite\", .product(name: \"MCP\", package: \"swift-sdk\"), .product(name: \"SWCompression\", package: \"SWCompression\"), .product(name: \"Logging\", package: \"swift-log\"), .product(name: \"CoreXLSX\", package: \"CoreXLSX\"), .product(name: \"RichTextKit\", package: \"RichTextKit\"), .product(name: \"LaTeXSwiftUI\", package: \"LaTeXSwiftUI\"), .product(name: \"ZIPFoundation\", package: \"ZIPFoundation\"), .product(name: \"MarkdownUI\", package: \"MarkdownUI\"), .product(name: \"SwiftStreamingMarkdown\", package: \"hanlin-streaming-markdown\"), .product(name: \"SwiftSoup\", package: \"SwiftSoup\"), .product(name: \"LLM\", package: \"LLM.swift\"), \"HanlinProductSplit\", \"HanlinA2UI\", \"HanlinLocalization\", \"HanlinExtensionContracts\", \"HanlinTranslationUI\", \"ExpoWidgets\", \"ExpoWidgetsHost\", .product(name: \"LRUCache\", package: \"LRUCache\"), \"HanlinCameraCaptureUI\", \"HanlinNodeBridge\", \"HanlinPythonBridge\", \"HanlinAgentActivityCore\", \"HanlinAgentActivityUI\", \"HanlinWidgetUI\", \"HanlinMiniAppsUI\", \"HanlinMiniAppsBridge\", \"HanlinMiniAppsPicker\"],"
+      }
+    ],
+    "generatedHanlinPackage": {
+      "bytes": 74946,
+      "path": "/mnt/development/projects/evidence/pro02-original-renderer-reconstruction-20261202/hanlin-current-receipts-root-read-r1/original-generated-Package.swift",
+      "sha256": "5a616646a187c08e654dfd4169b91118bab77bb76043910a131626032ff323ae",
+      "sourceKind": "retained generated original application-v1 snapshot; current Git revision absent",
+      "supplierRevision": "9e35545895e5da16fc7f8e961ee6d42cc75e2140"
+    },
+    "originalA2UIProducts": [
+      "A2UISwiftCore",
+      "A2UISwiftUI",
+      "BasicCatalog",
+      "BasicCatalogSwiftUI"
+    ],
+    "originalRemoteDeclaration": {
+      "line": 25,
+      "text": "        .package(url: \"https://github.com/a2ui-project/a2ui\", revision: \"3ed9601862ecc78027e20ac80ad8b1b98a5d9079\"),"
+    },
+    "originalRendererSource": "c629be50c471258497f9f166a47d159beaf99486",
+    "r14Restoration": {
+      "bodies": [
+        {
+          "bytes": 83366,
+          "name": "GeneratedA2UIJSONSchemas.swift",
+          "sha256": "bbfa5901da00ec608aebeae9f8501a7b08025b51beb7a1f7bd9ccc0bfe3ca3ec"
+        },
+        {
+          "bytes": 103345,
+          "name": "GeneratedBasicCatalogComponents.swift",
+          "sha256": "44d299b60ebbef0a5e5c11b91bcfbfd9135054f343f2aa0c1cf19deb72e3f0ec"
+        }
+      ],
+      "packageManifestRestoreClaim": false,
+      "receiptSHA256": "300a674c0f61755c268f27917fcfb9e946d2671fe9451b37eb8e59422ffb45ab"
+    },
+    "r3": {
+      "failure": "package-manifest-bound:a2ui-swift-core",
+      "noBuild": true,
+      "receiptBytes": 144995,
+      "receiptPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r17-inventory-r3/collector-receipt.json",
+      "receiptSHA256": "05488a2419303b7a6bbf56f5776529150167e7d68c2d0726b4cd8c76bd6b8628"
+    },
+    "rendererGenerator": {
+      "behavior": "Clones the original Anytype package-product dependency graph, including original local Dependencies/Hanlin; no A2UI owner/manifest substitution.",
+      "bytes": 32617,
+      "path": "Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "sha256": "fcfc024e6de95450a441710cc304fc22bf560f002ea7c696e47221a1431cf813"
+    },
+    "rootManifest": {
+      "actualDirectoryEntry": "a2ui",
+      "bytes": 4198,
+      "exactGitBlobAtRevision": true,
+      "path": "/mnt/development/projects/evidence/pro02-original-renderer-reconstruction-20261202/hanlin-current-receipts-root-read-r1/original-A2UI-Package.swift",
+      "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "rootObservation": {
+        "bytes": 5834,
+        "path": "/mnt/development/projects/evidence/pro02-original-renderer-reconstruction-20261202/hanlin-current-receipts-root-read-r1/original-A2UI-root-package-observation.json",
+        "sha256": "64e3f386fa66b3db7bfc2f7e99a52249b590512b59e1238c936bb29ce86b87f2"
+      },
+      "sha256": "28501404ddc90b9b9f6d753584e055a0a052b6d867b5688c6bc37d30ffbe55bb"
+    },
+    "schema": "pro02-original-a2ui-package-owner-source-join-v1",
+    "sourceOnly": true,
+    "sourceReadLimitations": [
+      "Original Hanlin supplier Git objects in the GCP mirror were not readable as Ubuntu; no permission or identity change performed.",
+      "Root's actual directory-entry observation confirms lowercase a2ui; its existing route check is unchanged.",
+      "No actual successor collector or build was executed for this source checkpoint."
+    ]
+  },
+  "rootObservedInputs": [
+    {
+      "bytes": 4198,
+      "path": "/mnt/development/projects/evidence/pro02-original-renderer-reconstruction-20261202/hanlin-current-receipts-root-read-r1/original-A2UI-Package.swift",
+      "sha256": "28501404ddc90b9b9f6d753584e055a0a052b6d867b5688c6bc37d30ffbe55bb"
+    },
+    {
+      "bytes": 5834,
+      "path": "/mnt/development/projects/evidence/pro02-original-renderer-reconstruction-20261202/hanlin-current-receipts-root-read-r1/original-A2UI-root-package-observation.json",
+      "sha256": "64e3f386fa66b3db7bfc2f7e99a52249b590512b59e1238c936bb29ce86b87f2"
+    }
+  ],
+  "schema": "pro02-original-renderer-a2ui-inventory-source-v1",
+  "sourceReadOnlyValidation": [
+    "Python AST parse only; no import or controller execution",
+    "Exact immutable source/body hashes",
+    "Only collect changed among original collector definitions",
+    "Build consumer remains byte-identical; root Package body joins original dependencyFiles"
+  ],
+  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "unchangedCollectorDefinitions": {
+    "Refusal": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec",
+    "acquire_original_locks": "b588615746436abec68da3e4ee47238c68d09fcc331c580cd12ee65c2251c6a2",
+    "alarm_handler": "a47c0eb04e7bc2a865e7b4fdc1d99a060950958aba0e24dc47acfabd3eada169",
+    "allocated_roots": "df6bc232f2259f156628283768deef417a8cfc4263468db163d8a154b58ac54b",
+    "canonical_directory": "00ed621a074398374120297b507232f4f763254d2ba7e9118f63a2dcb4684b66",
+    "check_time": "1bf736c4794324b03db6fef49f58445ea5d162fca708cf3b470fa06efe71b68a",
+    "collect_resources": "93a847876e5cb5b27b5730601fb1c2f8414d9d53cbd865e7c2f4470f5e95c44c",
+    "command": "b030111f2b55414ed8fe604599828c54f854092c47526791c96c6741d5a8f3b4",
+    "digest": "b46c442db8153d4caa4e3d7ebb3560f6dc261f2c614ac20722d41b32fb1785fd",
+    "file_state": "2b6407dc320838a5eea2d3ff66910c0cf4d000376c2eb4c4e6b2db0fa344853e",
+    "git_status": "3f58425a7dd154ef5663e5465bcbc219ed29d15171d74fbd549370d536fad410",
+    "holder_observation": "c890fc91a0205608b70d9c467a01884ffb3692b5f8a90545f064dc38d09865bd",
+    "load_hanlin_snapshot_verifier": "5e3d13cb04f1a991042332039a47b99a2b2da55206eb1459c909a59eb74e11b6",
+    "lsof_scope": "2136b69b4d276f692b4295f7cadecd55264435c75e328f84d4bdabad67c39b82",
+    "main": "f2f5b825a06639eb88da37db346a58a9329fd2548e66edc85e8daa830958b800",
+    "observe_file": "fafd871aba083c3ad8eb8c651a8d158e692ea280b9963160cade5c1d9a797783",
+    "package_manifests": "97e54a3f6306c927df6c6882b0e0066798212e1710446595afcffa4255c47a01",
+    "path_scope": "1b643425ae4332aca025d5329ce9e18eef9f53add46aba0729865d26ca84401a",
+    "process_snapshot": "82fd6fd79f316b158c139f2799f4721fc2c671f1138f0cb2b09e5459a28a02f7",
+    "put_json": "f4ce5a5997e88f3d6ffee36f7761b7b3715fcd2f39a74f55ba94ced8528890f2",
+    "release_original_locks": "c3368dc69bc376345df2dc973f777dc7c5fa9e77e9187cd6759ecaf61f6103c8",
+    "require": "e8e141cbd54c6b881e8d1211c1ad1f31d6820a411c248627982005b8443289fc",
+    "safe_relative": "765f7e44d4fc788cf905397d578d7a1c729b5a32309e5422c582c99b8eb0e413",
+    "scope_argument_observation": "64e27d86bca638064c51431d581c22bfcaad6cd888fd5d9689e7d13c1298f1ac",
+    "utc": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+  },
+  "unmodifiedExpectedSections": [
+    "declaredInputs",
+    "generatedProjectFiles",
+    "generatedProjectSHA256",
+    "hanlinSnapshot",
+    "independentReviewSHA256",
+    "localModuleManifests",
+    "localProjectReferences",
+    "macExecution",
+    "missingPaths",
+    "noRootAdmission",
+    "originalWitnesses",
+    "packagePins",
+    "packageResolved",
+    "peerRemainingGrowth",
+    "retainedFiles",
+    "routeFiles",
+    "schema",
+    "sourceCommit",
+    "sourceControllerBaseCommit",
+    "sourceControllerIndexSHA256",
+    "sourceControllerSHA256",
+    "sourceDelta",
+    "sourceFiles",
+    "state",
+    "toolchain"
+  ]
+}
