@@ -24,4 +24,6 @@ The generator must explicitly include this new test source in addition to the de
 
 Only synthetic fixture data is used. Private failure/success-stage receipts, the native directory and original journal are retained for custody and later scoped cleanup. They contain identifiers and stage information, never secret keys or mnemonic values. UIKit screenshots and a JSON receipt are attached to XCTest. The receipt's terminal stage is only “completed-awaiting-XCTest-result”; an actual zero-failure XCTest result is required before reporting acceptance.
 
-Source SHA-256: `5f469d49bd1d35c5a4ae37df0f8b3774aa210cbe8cb5bae9a5790d69f6e0fd81`.
+Source SHA-256: `9dbc24cf1056ca441cd511e39647fa17a916919a18854b044c2788836d7c6bab`.
+
+Independent source review corrected the external test's access to an internal native network getter. The test now supplies its exact original fixture network ID as the expectation; the public attach/service still validates the actual native owner and network. No native API was expanded. The private receipt includes the retained synthetic fixture directory for custody. Compile/runtime remain NOT_RUN.

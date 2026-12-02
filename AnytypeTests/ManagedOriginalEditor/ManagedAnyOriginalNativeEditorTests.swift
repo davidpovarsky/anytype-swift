@@ -47,7 +47,9 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
             let actualSpaceID = try await application.createSpace(name: "Original renderer QA only")
             spaceID = actualSpaceID
             let owner = try await application.connectSpace(id: actualSpaceID)
-            let networkID = try await application.selectedDestinationNetworkID(expectedSession: owner.session)
+            // Expected fixture network only; public attach independently verifies
+            // the actual original owner/run network before returning a service.
+            let networkID = Self.offlineNetworkID
             let recovery = AnyNativeLibraryRecovery(workspace: owner.workspace)
             let workspace = try await AnyNativeManagedWorkspace.attach(
                 owner: owner, recovery: recovery, lifetime: lifetime,
@@ -239,7 +241,8 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
         accountID: String?, spaceID: String?, reference: UnifiedDocumentReference?,
         acknowledgements: [UnifiedAcknowledgement], hostErrors: [String], error: (any Error)?) throws {
         var values: [String: Any] = ["schema": "pinkha-original-uikit-native-paragraph/1",
-            "stage": stage, "credentialServiceIdentifier": credentialService,
+            "stage": stage, "fixtureDirectory": directory.path,
+            "credentialServiceIdentifier": credentialService,
             "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
             "singleOriginalOwner": true, "structuralKeyboardAccepted": false,
             "threeInstalledHostsAccepted": false, "hostErrorTypes": hostErrors,
@@ -264,8 +267,9 @@ final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
 
     /// Existing original-owner offline fixture configuration; real local native
     /// storage/signatures are used. This test makes no cross-peer network claim.
+    private static let offlineNetworkID = "N9DU6hLkTAbvcpji3TCKPPd3UQWKGyzUxGmgJEyvhByqAjfD"
     private static let offlineNodeConfiguration = """
-    networkId: N9DU6hLkTAbvcpji3TCKPPd3UQWKGyzUxGmgJEyvhByqAjfD
+    networkId: \(offlineNetworkID)
     nodes:
       - peerId: FAKE_PEER_ID1
         addresses: [lol1-any-sync-node1.somefakesite.com:6666]
