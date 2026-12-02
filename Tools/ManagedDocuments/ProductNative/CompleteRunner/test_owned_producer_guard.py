@@ -65,7 +65,7 @@ class GuardLogicTests(unittest.TestCase):
     def test_full_new_path_charge_dedup_and_measurement_failure(self):
         roots = [Path("/owned/root"), Path("/owned/root/source"), Path("/owned/input"),
                  Path("/owned/output"), Path("/owned/cache")]
-        reservation = {"deadlineUTC": "2026-12-03T00:00:00+00:00",
+        reservation = {"deadlineUTC": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)).isoformat(),
             "incrementalDiskBytes": 5 << 30, "systemMarginBytes": 10 << 30,
             "remainingPeerGrowthBytes": 4 << 30}
         budget = guard.OwnedDiskBudget(reservation, roots[3], roots, [roots[0], roots[2], roots[3]])

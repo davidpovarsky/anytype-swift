@@ -1,6 +1,7 @@
 # One bounded original managed-complete simulator producer
 
-Status: **SOURCE ONLY / NOT ADMITTED / NOT BUILT**. Parent producer is
+Status: **SOURCE ONLY / NOT ADMITTED / NOT BUILT**. The source controller succeeds
+blocked c1f582340c0b35def6c4b7a201706cf7602a1fc8; the unchanged original producer is
 e8b5aa329b59c3d97a04b3cc080c627f6a293356. This directory adds only an outer control
 boundary; the original materializers, producer, generated Go bridge, compiler,
 module graph, source profiles and product test sources are unchanged.
@@ -24,11 +25,21 @@ typecheck remain that original producer's responsibility.
 
 The proposed source and input paths come from the sealed next-phase plan.
 Source derivation 5807 → 2d → 884 is a **separate prerequisite**. This controller
-never calls a materializer or reconstructs source. It requires the actual
+never calls a materializer main or reconstructs source. It requires the actual
 materialization receipt and the fully verified fresh 884 tree already in place.
+The retained plan's derivation accounts for210,656,730 logical source bytes;
+that source custody, the54 producer files,764-module graph and10 locks remain
+prerequisites, regardless of the shorter outer dispatch window.
 It refuses a prior phase, preparation, tools, workspace or go-state directory.
 No retry, later device slice, macOS slice, test, SDK, network, UI, archive or
 cleanup follows automatically.
+
+The retained next-phase plan is historical source evidence. Its6,300-second
+wrapper proposal is superseded by this controller's actual at-most3,600-second
+shared deadline. Its separate c629/R17 renderer route is also superseded by the
+root-coordinated single latest44003/complete-seam renderer build after the884
+Lib is qualified, with DATA8 selected once. That later route is not dispatched
+or admitted by this simulator producer and supplies no current UI credit.
 
 ## Invocation and root prerequisites
 
@@ -76,9 +87,16 @@ deleted or reset.
   Root must independently admit a separate aggregate owned-RSS ceiling. Current
   memory/swap are observed; a breached RSS/disk guard stops only owned work.
 - Root dispatch and absolute invocation deadline:at most3600seconds total,
-  including125seconds reserved for owned drain/postflight. Proposed work maximum
-  is3000seconds. Prelaunch observations do not consume the command's nominal
-  clock; actual command time is clipped to the remaining absolute deadline.
+  including125seconds reserved for owned drain/postflight. Proposed producer work
+  maximum is3000seconds. One monotonic deadline is derived at invocation start
+  and shared by all roles; no worker receives a fresh125-second allowance.
+  Prelaunch observations do not consume a command's nominal clock; its actual
+  timeout is clipped to that same remaining absolute deadline.
+- Each read-only verification worker has a maximum60-second work window, further
+  clipped to the shared deadline. Cleanup is at most30seconds including identity
+  snapshots and both TERM/KILL passes. The final15seconds are held for bounded
+  terminal receipts and releasing the held locks. A late worker is refused
+  before Popen; insufficient time does not permit abbreviated verification.
 - The original inner command limits remain unchanged, including bind3600s.
   The outer bound may stop that command earlier. This is a real retained
   failure, never an automatic increase or repeat. The6300-second planning
@@ -94,12 +112,27 @@ evidence remain private until separately reviewed for publication.
 ## Original ownership and drainage
 
 The exact donor is the reviewed R17 controller at79289a9f65c3007e72fabc9c85c9cf982caf798b.
-process_identity and the entire OwnedBuildProcesses class are copied byte-exact.
-The process snapshot differs only by the explicit minimal observation environment.
-The disk helper is parameterized for native roots and full charging of the new
-root/input/evidence; its measurement/error semantics are retained.
+The first c1 controller copied its class but did not bound the accumulated
+per-descendant snapshots or final verification tail. Independent review
+c722f5e7e76f4473b7a467b58a2ff95010e677edfbf25ee58eb8e3bccef222b5 retained
+that source blocker as CR-ABSOLUTE-DRAIN-DEADLINE. c1 and its packet remain intact.
 
-The wrapper starts one new session, keeps observed PID+UID+start identities,
+This successor retains the original PID/UID/start identity predicates, parent
+chain ownership, reparenting rules and signal targets. It threads the shared
+deadline through observations, every identity loop, each final pre-signal
+snapshot and the TERM20/KILL10 passes. Each ps timeout is the smaller of five
+seconds and its remaining pass budget. Expiry returns retained identities,
+origins, actions and prior observations with unresolved ownership and
+resourceHandbackEligible:false; it starts no extra confirming scan.
+
+The disk helper keeps the single allocation baseline. Its du observation and
+the memory/swap/RSS observations each consume the remaining shared tail budget;
+their nominal12/5/5/5-second limits cannot be stacked beyond that deadline.
+Observation errors are retained, and later observations are not launched after
+exhaustion. A failed observation cannot become a successful resource handback.
+
+Each of the three separately counted roles starts one owned session and keeps
+observed PID+UID+start identities. The single producer invocation
 discovers parent chains, remembers known descendants across new sessions and
 reparenting, and retains the original TERM20/KILL10 sequence. It never selects
 foreign processes by name, shared-cache path, or PID alone. The receipt names
@@ -111,10 +144,24 @@ TERM/INT/HUP/ALRM only set a one-shot cancellation mark. The first signal disarm
 an inherited alarm; later signals do not raise inside the helper/drain.
 Cancellation is checked after the helper returns and again before terminal
 success. The command and phase clocks remain separate. All final observations
-remain under the original absolute deadline. A forced external SIGKILL cannot
+remain under the shared absolute deadline. A forced external SIGKILL cannot
 supply a clean-drain receipt and is never treated as success.
 
-## Receipt and artifact boundary
+## Read-only verification and receipt boundary
+
+The unchanged original full source verifier has no deadline parameter. It now
+runs in two narrowly defined read-only worker roles in this same controller:
+before-source, and postflight source/artifact verification. Both are observed
+and drained through the same guard and the same invocation deadline. Workers
+never invoke a materializer main, compiler, producer, SDK or runtime. A worker's
+partial output or unsuccessful exit is not verification authority.
+
+The producer counter can become one only for the original producer role; the
+two verification workers have a separate counter, process receipts and source
+proofs. All three roles must complete and drain before build-only success.
+There is no unconditional full-source scan in finally. On failure, missing
+postflight verification stays explicitly unverified, all available role errors
+and original producer evidence remain, and successful handback is refused.
 
 The outer receipt retains exact admission, source/profile/lock/tool hashes,
 command, process identities and resources, inner receipt pin, full actual
@@ -131,12 +178,15 @@ three-app acceptance remain separate gates.
 
 ## Verification in this source task
 
-Only syntax/source checks and the five explicitly synthetic guard-logic cases
-are planned. Those cases use invented process-table DATA and mocked signal
-functions to check retained nested ownership, PID-reuse refusal, full-scope
-budget accounting, measurement-error retention and repeated cancellation during
-drain. They do not launch a process family, compiler, SDK or Mac action and
-cannot qualify actual Apple drainage.
+The selected changed-risk source gate is four new mocked deadline methods plus
+the directly affected existing disk-budget method. They cover200 detached
+identities under a shared snapshot deadline, a complete TERM/KILL time window,
+resource observations after du exhausts its budget, and three distinct role
+counts with late-worker refusal. The existing budget fixture now derives its
+future deadline from its actual test clock. Four unchanged c1 test methods are
+not selected again. No test imports the controller or original materializer.
+These checks do not launch a process family, compiler, SDK or Mac action and
+cannot qualify actual Apple drainage or verifier-worker behavior on that host.
 
 All execution and staging remain the root owner's responsibility after
 independent source review. Preserve the original failed sparse preparation

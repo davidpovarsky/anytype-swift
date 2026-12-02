@@ -12,6 +12,7 @@ import hashlib
 import importlib
 import importlib.util
 import json
+import math
 import os
 import platform
 import signal
@@ -40,6 +41,8 @@ MAX_DISPATCH_SECONDS = 3600
 INCREMENT = 5 * (1 << 30)
 FLOOR = 10 * (1 << 30)
 MEMORY_FORECAST = 2 * (1 << 30)
+VERIFICATION_SECONDS = 60
+FINAL_RECEIPT_SECONDS = 15
 
 
 def require(ok, reason):
@@ -52,16 +55,20 @@ def utc():
 
 
 def deadline_check(deadline):
-    require(time.time() < deadline, "absolute-invocation-deadline-exhausted")
+    require(time.monotonic() < deadline, "absolute-invocation-deadline-exhausted")
 
 
 def sha(path, deadline=None):
+    if deadline is not None:
+        deadline_check(deadline)
     h = hashlib.sha256()
     with path.open("rb") as stream:
         for block in iter(lambda: stream.read(1 << 20), b""):
             if deadline is not None:
                 deadline_check(deadline)
             h.update(block)
+    if deadline is not None:
+        deadline_check(deadline)
     return h.hexdigest()
 
 
@@ -96,6 +103,7 @@ def write_json(path, value):
         f.flush()
         os.fsync(f.fileno())
     os.replace(temp, path)
+    return {"path": str(path), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
 def observed_pin(path, deadline=None):
@@ -228,12 +236,74 @@ def checked_artifact(phase, receipt, deadline):
             "rootArtifactQualification": None}
 
 
+def verification_worker(args):
+    """Read-only role; the parent owns its absolute timeout and process drain.
+
+    This uses the unchanged original full verifier and the same artifact checker.
+    It never calls a materializer main, a compiler, the producer or an SDK.
+    """
+    require(args.verification_role in ("before-source", "postflight") and
+            args.worker_deadline is not None and math.isfinite(args.worker_deadline),
+            "closed-verification-worker-role-required")
+    require(platform.system() == "Darwin" and platform.machine() == "arm64" and os.getuid() == 501,
+            "actual-normal-m1-verification-worker-required")
+    admission = read_json(args.admission, 128 * 1024)
+    require(sha(args.admission) == args.admission_sha256 and
+            admission.get("schema") == "pinkha-managed-complete-producer-admission-v1" and
+            admission.get("state") == "ROOT_ADMITTED_SINGLE_INVOCATION",
+            "same-root-admission-required-by-verification-worker")
+    wall_deadline = datetime.datetime.fromisoformat(admission["reservation"]["deadlineUTC"]).timestamp()
+    deadline = min(args.worker_deadline, time.monotonic() + wall_deadline - time.time())
+    deadline_check(deadline)
+    own = Path(__file__).resolve()
+    controller = INPUT / "controller/Tools/ManagedDocuments/ProductNative"
+    require(own.parent == controller / "CompleteRunner" and
+            sha(own, deadline) == admission["runnerSHA256"] and
+            admission["producerCommit"] == PRODUCER_COMMIT and admission["nativeCommit"] == NATIVE_COMMIT
+            and admission["sourceManifestSHA256"] == MANIFEST_SHA and admission["profileSHA256"] == PROFILE_SHA,
+            "verification-worker-source-identity-changed")
+    inputs_path = own.with_name("source-inputs.json")
+    require(sha(inputs_path, deadline) == admission["sourceInputsSHA256"], "worker-input-pin-changed")
+    inputs = read_json(inputs_path)
+    verify_tools(controller, inputs, deadline)
+    source_locks(ROOT / "source", inputs, deadline)
+    target = OUTPUT / (args.verification_role + "-verification.json")
+    require(OUTPUT.resolve() == OUTPUT and OUTPUT.is_dir() and OUTPUT.stat().st_uid == 501
+            and not target.exists(), "fresh-owned-verification-output-required")
+    sys.path.insert(0, str(controller))
+    packet = importlib.import_module("materialize_managed_complete")
+    manifest = packet.load_manifest()
+    proof = source_proof(packet, ROOT / "source", manifest)
+    deadline_check(deadline)
+    value = {"schema": "pinkha-managed-complete-read-only-verification-v1",
+             "state": "PASS_FULL_ORIGINAL_VERIFICATION", "role": args.verification_role,
+             "sourceManifestSHA256": MANIFEST_SHA, "nativeCommit": NATIVE_COMMIT,
+             "sourceProof": proof, "sourceUnchanged": True,
+             "producerInvocations": 0, "compilerInvocations": 0, "runtimeInvocations": 0}
+    if args.verification_role == "postflight":
+        receipt = read_json(ROOT / "slices/simulator/evidence/receipt.json")
+        value["artifact"] = checked_artifact(ROOT / "slices/simulator", receipt, deadline)
+    source_locks(ROOT / "source", inputs, deadline)
+    verify_tools(controller, inputs, deadline)
+    deadline_check(deadline)
+    write_json(target, value)
+    deadline_check(deadline)
+    print(json.dumps({"role": args.verification_role, "state": value["state"]}))
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--admission", type=Path, required=True)
     parser.add_argument("--admission-sha256", required=True)
+    parser.add_argument("--verification-role", choices=("before-source", "postflight"))
+    parser.add_argument("--worker-deadline", type=float)
     args = parser.parse_args()
+    if args.verification_role is not None:
+        return verification_worker(args)
+    require(args.worker_deadline is None, "worker-deadline-only-for-read-only-role")
     started = time.time()
+    started_monotonic = time.monotonic()
     admission = read_json(args.admission, 128 * 1024)
     require(sha(args.admission) == args.admission_sha256, "root-admission-body-changed")
     require(admission.get("schema") == "pinkha-managed-complete-producer-admission-v1" and
@@ -252,10 +322,12 @@ def main():
     guard_path = own.with_name("owned_producer_guard.py")
     require(sha(guard_path) == admission["guardSHA256"] == inputs["guardSHA256"], "original-guard-source-changed")
     reservation = admission["reservation"]
-    deadline = datetime.datetime.fromisoformat(reservation["deadlineUTC"]).timestamp()
+    wall_deadline = datetime.datetime.fromisoformat(reservation["deadlineUTC"]).timestamp()
+    deadline = started_monotonic + wall_deadline - started
+    work_tail_deadline = deadline - FINAL_RECEIPT_SECONDS
     require(isinstance(reservation["dispatchTimeoutSeconds"], int) and
             0 < reservation["dispatchTimeoutSeconds"] <= MAX_DISPATCH_SECONDS and
-            0 < deadline - started <= reservation["dispatchTimeoutSeconds"] and
+            0 < wall_deadline - started <= reservation["dispatchTimeoutSeconds"] and
             reservation["drainReserveSeconds"] == DRAIN_SECONDS,
             "admitted-deadline-must-fit-real-dispatch-route")
     require(reservation["incrementalDiskBytes"] == INCREMENT and reservation["systemMarginBytes"] == FLOOR
@@ -263,6 +335,9 @@ def main():
             and reservation["remainingPeerGrowthBytes"] >= 0
             and reservation["memoryForecastBytes"] == MEMORY_FORECAST,
             "explicit-five-gib-ten-gib-peer-and-memory-proposal-required")
+    require(reservation["verificationMaximumSeconds"] == VERIFICATION_SECONDS and
+            reservation["finalReceiptReserveSeconds"] == FINAL_RECEIPT_SECONDS,
+            "shared-verification-and-final-receipt-budget-required")
     require(type(reservation["maximumOwnedRSSBytes"]) is int
             and reservation["maximumOwnedRSSBytes"] >= MEMORY_FORECAST,
             "separate-root-admitted-aggregate-rss-ceiling-required")
@@ -314,16 +389,16 @@ def main():
     OUTPUT.mkdir(mode=0o700)
     result = {"schema": "pinkha-managed-complete-producer-result-v1",
         "status": "RUNNING", "startedUTC": utc(), "producerInvocations": 0,
+        "verificationInvocations": 0, "sharedAbsoluteDeadlineMonotonic": deadline,
         "nativeCommit": NATIVE_COMMIT, "producerCommit": PRODUCER_COMMIT,
         "sourceManifestSHA256": MANIFEST_SHA, "profileSHA256": PROFILE_SHA,
         "admission": observed_pin(args.admission), "runnerSHA256": sha(own),
         "guardSHA256": sha(guard_path), "sourceInputsSHA256": sha(inputs_path),
         "goJobs": admission["goJobs"], "reservation": reservation,
         "memoryForecastIsNotMeasuredPeak": True, "runtimeAcceptance": "NOT_RUN",
-        "UIKitAcceptance": "NOT_RUN", "productTestsInvoked": 0, "ownedDrainKnown": True}
+        "UIKitAcceptance": "NOT_RUN", "productTestsInvoked": 0, "ownedDrainKnown": True,
+        "resourceHandbackEligible": False}
     locks = []
-    packet = None
-    manifest = None
     process = None
     stop = {"signal": None}
     saved = {}
@@ -343,16 +418,12 @@ def main():
         controller = INPUT / "controller/Tools/ManagedDocuments/ProductNative"
         verify_tools(controller, inputs, deadline)
         require(own.parent == controller / "CompleteRunner", "outer-controller-must-use-closed-producer-packet")
-        require(sha(DEPENDENCIES, deadline) == "a20d84bcffa31bab35909ad0555142ec5b1f54f07c1482fb023675ad81309159",
+        require(sha(DEPENDENCIES, work_tail_deadline) == "a20d84bcffa31bab35909ad0555142ec5b1f54f07c1482fb023675ad81309159",
                 "original-native-dependency-archive-changed")
-        sys.path.insert(0, str(controller))
-        packet = importlib.import_module("materialize_managed_complete")
-        manifest = packet.load_manifest()
-        result["sourceBefore"] = source_proof(packet, ROOT / "source", manifest)
-        source_locks(ROOT / "source", inputs, deadline)
         budget = guard.OwnedDiskBudget(reservation, OUTPUT,
-            [ROOT, INPUT, OUTPUT, GO_CACHE, MODULE_CACHE], [ROOT, INPUT, OUTPUT])
-        first = budget.observe("initial-whole-allocation")
+            [ROOT, INPUT, OUTPUT, GO_CACHE, MODULE_CACHE], [ROOT, INPUT, OUTPUT],
+            absolute_deadline=deadline)
+        first = budget.observe("initial-whole-allocation", work_tail_deadline)
         result["initialBudget"] = first
         guard.require(first["state"] == "WITHIN_ADMITTED_BOUNDS", "initial-owned-budget-unavailable")
         require(first["freeDiskBytes"] >= FLOOR + reservation["remainingPeerGrowthBytes"] +
@@ -362,56 +433,91 @@ def main():
             "GOSUMDB": "sum.golang.org", "GONOSUMDB": "", "GOPRIVATE": "",
             "GOTOOLCHAIN": "local", "GIT_OPTIONAL_LOCKS": "0",
             "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"}
+        def fence():
+            deadline_check(work_tail_deadline)
+            for fd, witness in locks:
+                verify_lock(fd, witness)
+            source_locks(ROOT / "source", inputs, work_tail_deadline)
+
+        def launch_role(role, command, maximum, reserve):
+            result["resourceHandbackEligible"] = False
+            process, _, _ = guard.wait_owned_producer(
+                command, controller, environment, OUTPUT / (role + ".log"), result, budget,
+                maximum, reservation["maximumOwnedRSSBytes"], fence, write_result,
+                stop=stop, role=role, absolute_deadline=deadline, work_reserve_seconds=reserve)
+            # Always retain process/drain errors first. Log hashing may be
+            # unavailable near the deadline and cannot erase that evidence.
+            log = OUTPUT / (role + ".log")
+            try:
+                process["log"] = observed_pin(log, work_tail_deadline) if log.is_file() else None
+            except BaseException as error:
+                process["logPinUnavailable"] = {"type": type(error).__name__, "message": str(error)[:1200]}
+                process["errors"].append({"stage": "log-pin", **process["logPinUnavailable"]})
+            process_name = "owned-producer-process.json" if role == "producer" else role + "-process.json"
+            proof = write_json(OUTPUT / process_name, process)
+            result.setdefault("roleProcessReceipts", {})[role] = proof
+            require(process["exitCode"] == 0 and not process["errors"] and not process["timedOut"]
+                    and process["controllerSignal"] is None and stop["signal"] is None
+                    and process["drain"]["ownedGroupAndObservedDescendantsGone"],
+                    "owned-role-failed-or-bounded-drain-unresolved:" + role)
+            return process
+
+        def verify_role(role):
+            reserve = DRAIN_SECONDS if role == "before-source" else guard.MAX_DRAIN_SECONDS + FINAL_RECEIPT_SECONDS
+            worker_deadline = deadline - reserve
+            deadline_check(worker_deadline)
+            command = ["/opt/homebrew/bin/python3.12", str(own), "--admission", str(args.admission),
+                       "--admission-sha256", args.admission_sha256,
+                       "--verification-role", role, "--worker-deadline", repr(worker_deadline)]
+            launch_role(role, command, VERIFICATION_SECONDS, reserve)
+            p = OUTPUT / (role + "-verification.json")
+            proof_pin = observed_pin(p, work_tail_deadline)
+            value = read_json(p)
+            require(value.get("schema") == "pinkha-managed-complete-read-only-verification-v1"
+                    and value.get("state") == "PASS_FULL_ORIGINAL_VERIFICATION"
+                    and value.get("role") == role and value.get("nativeCommit") == NATIVE_COMMIT
+                    and value.get("sourceManifestSHA256") == MANIFEST_SHA
+                    and value.get("sourceUnchanged") is True
+                    and all(value.get(k) == 0 for k in ("producerInvocations", "compilerInvocations", "runtimeInvocations")),
+                    "full-original-verification-worker-proof-required")
+            result.setdefault("verificationReceipts", {})[role] = proof_pin
+            return value
+
+        result["sourceBefore"] = verify_role("before-source")["sourceProof"]
         argv = ["/opt/homebrew/bin/python3.12", str(controller / "build_managed_complete_apple.py"),
             "--root", str(ROOT), "--slice", "simulator", "--native-dependencies", str(DEPENDENCIES),
             "--controller-sha", PRODUCER_COMMIT, "--go-jobs", str(admission["goJobs"]),
             "--go-cache", str(GO_CACHE), "--module-cache", str(MODULE_CACHE)]
         result["command"] = argv
         result["environmentPolicy"] = "Closed original local-toolchain/checksum policy; no inherited credentials, configuration, token, or environment dump."
-        def fence():
-            deadline_check(deadline)
-            for fd, witness in locks:
-                verify_lock(fd, witness)
-            source_locks(ROOT / "source", inputs, deadline)
-        process, _, _ = guard.wait_owned_producer(
-            argv, controller, environment, OUTPUT / "producer.log", result, budget,
-            reservation["maximumWorkSeconds"], reservation["maximumOwnedRSSBytes"], fence, write_result,
-            stop=stop)
-        process["log"] = observed_pin(OUTPUT / "producer.log", deadline) if (OUTPUT / "producer.log").is_file() else None
-        write_json(OUTPUT / "owned-producer-process.json", process)
-        require(process["exitCode"] == 0 and not process["errors"] and not process["timedOut"]
-                and process["controllerSignal"] is None and stop["signal"] is None
-                and process["drain"]["ownedGroupAndObservedDescendantsGone"],
-                "original-producer-failed-or-owned-drain-unresolved")
-        result["sourceAfter"] = source_proof(packet, ROOT / "source", manifest)
-        source_locks(ROOT / "source", inputs, deadline)
-        verify_tools(controller, inputs, deadline)
-        receipt = read_json(ROOT / "slices/simulator/evidence/receipt.json")
-        result["artifact"] = checked_artifact(ROOT / "slices/simulator", receipt, deadline)
-        final = budget.observe("final-source-and-artifact-receipts")
+        process = launch_role("producer", argv, reservation["maximumWorkSeconds"], DRAIN_SECONDS)
+        postflight = verify_role("postflight")
+        result["sourceAfter"] = postflight["sourceProof"]
+        result["sourceUnchanged"] = True
+        result["artifact"] = postflight["artifact"]
+        final = budget.observe("final-source-and-artifact-receipts", work_tail_deadline)
         result["finalBudget"] = final
         require(final["state"] == "WITHIN_ADMITTED_BOUNDS" and stop["signal"] is None,
                 "postflight-resource-or-cancellation-refused")
+        require(result["producerInvocations"] == 1 and result["verificationInvocations"] == 2
+                and set(result["roleProcessReceipts"]) == {"before-source", "producer", "postflight"},
+                "one-producer-and-two-read-only-verifications-required")
+        result["resourceHandbackEligible"] = True
         result["status"] = "PASS_NATIVE_SLICE_BUILT_NOT_RUNTIME_ACCEPTED"
     except BaseException as error:
         result["status"] = "FAIL_RETAINED_NO_RETRY"
         result["failure"] = {"type": type(error).__name__, "message": str(error)[:1200]}
     finally:
-        if packet is not None and manifest is not None:
-            try:
-                deadline_check(deadline)
-                result["sourceAfterAttempt"] = source_proof(packet, ROOT / "source", manifest)
-                deadline_check(deadline)
-                result["sourceUnchanged"] = True
-            except BaseException as error:
-                result["sourceUnchanged"] = None
-                result["status"] = "FAIL_RETAINED_NO_RETRY"
-                result["sourceVerificationFailure"] = {"type": type(error).__name__, "message": str(error)[:1200]}
+        # Never restart the synchronous original full verifier during cleanup.
+        # A failed/expired role retains its source/worker evidence as incomplete.
+        if "sourceAfter" not in result:
+            result["sourceUnchanged"] = None
+            result["sourceAfterAttemptState"] = "NOT_VERIFIED_AFTER_FAILED_OR_INCOMPLETE_ROLE"
         try:
             for path, expected in ((own, admission["runnerSHA256"]),
                                    (guard_path, admission["guardSHA256"]),
                                    (inputs_path, admission["sourceInputsSHA256"])):
-                require(sha(path, deadline) == expected, "outer-control-source-changed")
+                require(sha(path, work_tail_deadline) == expected, "outer-control-source-changed")
             result["controlSourcesUnchanged"] = True
         except BaseException as error:
             result["controlSourcesUnchanged"] = None
@@ -421,9 +527,11 @@ def main():
         if stop["signal"] is not None:
             result["status"] = "FAIL_RETAINED_NO_RETRY"
         result["finishedUTC"] = utc()
-        result["absoluteDeadlineRespected"] = time.time() <= deadline
+        result["absoluteDeadlineRespected"] = time.monotonic() <= deadline
         if not result["absoluteDeadlineRespected"]:
             result["status"] = "FAIL_RETAINED_NO_RETRY"
+        if result["status"] != "PASS_NATIVE_SLICE_BUILT_NOT_RUNTIME_ACCEPTED":
+            result["resourceHandbackEligible"] = False
         try:
             write_result(result)
         except BaseException as error:
@@ -431,15 +539,19 @@ def main():
             # failure or assert clean drain. Original producer evidence stays.
             fallback = {"schema": result["schema"], "status": "FAIL_TERMINAL_RECEIPT",
                 "finishedUTC": utc(), "producerInvocations": result["producerInvocations"],
+                "verificationInvocations": result["verificationInvocations"],
                 "ownedDrainKnown": result.get("ownedDrainKnown", False),
                 "remainingIdentityUnresolved": not result.get("ownedDrainKnown", False),
+                "resourceHandbackEligible": False,
                 "errorType": type(error).__name__, "runtimeAcceptance": "NOT_RUN"}
-            write_json(OUTPUT / "terminal-failure.json", fallback)
             result["status"] = fallback["status"]
-        for fd, _ in reversed(locks):
-            os.close(fd)
-        for sig, handler in saved.items():
-            signal.signal(sig, handler)
+            result["resourceHandbackEligible"] = False
+            write_json(OUTPUT / "terminal-failure.json", fallback)
+        finally:
+            for fd, _ in reversed(locks):
+                os.close(fd)
+            for sig, handler in saved.items():
+                signal.signal(sig, handler)
     print(json.dumps({"status": result["status"], "result": str(OUTPUT / "result.json"),
                       "producerInvocations": result["producerInvocations"],
                       "ownedDrainKnown": result["ownedDrainKnown"]}))
