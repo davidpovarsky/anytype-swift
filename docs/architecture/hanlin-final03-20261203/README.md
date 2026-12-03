@@ -13,6 +13,7 @@ These are local source commits. The integration owner publishes corresponding ex
 
 | Check | Result and bound inputs |
 | --- | --- |
+| Current affected shared-store suite | **18 tests passed, 0 failures** at22:59:29Z for e9052d6bec1a47ce107cb7c3a707df25acce4a11: prior9 binding and6 selection cases plus3 new authority cases. Exact64 inputs unchanged; all60 original bodies verified against public a4a. This supersedes older binding/selection inputs for current code; not33 unique cases. |
 | Original SQLite consumer binding | **9 tests passed, 0 failures** on Mac1, Xcode/Swift6.4. Exact 60 original Hanlin e09 source files plus 2 consumer files. Reopen/revision, exact lease identity, account/space/conversation isolation, cancellation, original CAS/tombstones, source retirement and post-read suppression. |
 | Original SQLite selected history choice | **6 new tests passed, 0 failures** on Mac1 at 2026-12-03T22:36:51Z. Exact64 inputs, with prior62 verified unchanged; the original9 tests were not repeated. New host lifetime reopens the same canonical UUID; wrong UUID never acquires a lease; unavailable authentication does not fall back; selection/factory retirement and wrong lifetime revoke the actual original lease. |
 | Original application receipt validation | **10 tests passed, 0 skipped** against immutable e09 Git objects. Validates actual original manifest/products/26 inputs and retained original package edges; negative controls reject altered inputs/receipt/edges. This is source validation, not SDK installation. |
@@ -21,6 +22,12 @@ These are local source commits. The integration owner publishes corresponding ex
 | Physical-device acceptance | **NOT_RUN.** No device receipt is substituted. |
 
 The focused native package imports the real original platform/host contracts, persistence adapter, CSQLite and system SQLite. It does not replace storage with a mock. Initial fixture compilation failures are retained in the archive; only the final successful runs are counted. The package's original resource declaration was corrected and concrete SQLite creation dates were supplied; test assertions were not weakened.
+
+## Live authority follow-up
+
+Source e9052d6bec1a47ce107cb7c3a707df25acce4a11 binds the selected authenticated owner into every existing store validation before and after native dispatch. It uses a weak owner, checks authority around the native source callback, and revokes the exact original lease when authority is lost or its owner disappears. Cancelling a request does not retire a valid selection or lease. Three new real SQLite cases cover post-acquisition authority loss, released owner and selected request cancellation; the complete affected18 XCTest suite passed. Prior9 and6 receipts remain historical and source-bound.
+
+An independent domain worker read both types and reported no confirmed new authority/reentry defect. This source review is separate from actual18 native acceptance. Merged RootView0120ccfcf94afe426580d8a6117e9ff06eefba4e was also reviewed: default and explicit managedReadPolicy paths preserve sharedHanlin injection through RootModel and Library. Its exact3741b19a... body parsed successfully; no UIKit execution is inferred.
 
 ## Production injection contract
 
@@ -77,3 +84,5 @@ It exists on both the owned Mac1 build path and the Google Quality Lab run path.
 `dev_archive_crypt:evidence/Anytype-Pinkha/conv-aa43e0f2f8004b958da58c13f4cc2b6d/hanlin-final03-shared-selection/hanlin-final03-native-evidence.tar.gz`
 
 The separate archive receipt records the explicit restore/readback result. No existing product/native evidence, resident TaskStream run, active SDK build or release owner output was removed.
+
+The final authority packet is 280819B/SHA25624059d7b56b142e3ea5072b648fbb373557778d56199886664c467d76e46b0f5. It nests prior evidence and current18 native receipts; see authority-evidence-index.json and authority-archive-readback.json. No prior evidence is deleted.
