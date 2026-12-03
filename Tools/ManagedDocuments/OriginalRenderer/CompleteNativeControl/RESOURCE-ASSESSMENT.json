@@ -1,0 +1,287 @@
+{
+  "controlParent": "fc2f15d0bab0585df05e0e33c23034a95aed2af8",
+  "findings": {
+    "completionBound": "R15 stopped during dependency compilation. Its 2169360384 B growth is a lower observation from an incomplete run, not a completed-build upper bound. Missing later intermediates prevent a warm-cache completion claim.",
+    "r12Measurements": "The original controller records global free space, VM/resource observations and a 12 GiB preflight request; it has no scoped allocation-growth measurement. Its 2 GiB emergency reserve is a historical stop threshold, not an observed completed-build peak.",
+    "r15": {
+      "compileExitCode": 143,
+      "compileSeconds": 581.947063708,
+      "compileStartedUTC": "2026-12-02T04:53:13.098465+00:00",
+      "finishedUTC": "2026-12-02T05:02:54.638937+00:00",
+      "incrementalBudgetBytes": 2147483648,
+      "nativeBuildInvocations": 0,
+      "ownedBytesAfter": 7735271424,
+      "ownedBytesBefore": 5565911040,
+      "ownedBytesLast": 7734026240,
+      "ownedGrowthBytes": 2169360384,
+      "ownedStopReason": "owned-cache-and-evidence-growth-exceeded-approved-2GiB-phase",
+      "simulatorInvocations": 0,
+      "startedUTC": "2026-12-02T04:53:11.045645+00:00",
+      "status": "FAILED",
+      "testCount": 0
+    },
+    "r15Progress": {
+      "last20CompileOperationsAllProtobufMessages": true,
+      "lineCount": 72854,
+      "originalRendererSwiftCompileProgressRows": 0,
+      "proposedMeaning": "Xcode progress rows, not unique files or successful target count.",
+      "swiftCompileProgressRows": 3433,
+      "topSwiftCompileTargets": [
+        {
+          "count": 633,
+          "operation": "SwiftCompile",
+          "project": "ProtobufMessages",
+          "target": "ProtobufMessages"
+        },
+        {
+          "count": 228,
+          "operation": "SwiftCompile",
+          "project": "QRCode",
+          "target": "QRCode"
+        },
+        {
+          "count": 184,
+          "operation": "SwiftCompile",
+          "project": "opentelemetry-swift-core",
+          "target": "OpenTelemetryApi"
+        },
+        {
+          "count": 160,
+          "operation": "SwiftCompile",
+          "project": "RichTextKit",
+          "target": "RichTextKit"
+        },
+        {
+          "count": 145,
+          "operation": "SwiftCompile",
+          "project": "SwiftAISDK",
+          "target": "AISDKProvider"
+        },
+        {
+          "count": 141,
+          "operation": "SwiftCompile",
+          "project": "Pulse",
+          "target": "PulseUI"
+        },
+        {
+          "count": 125,
+          "operation": "SwiftCompile",
+          "project": "HanlinSDK",
+          "target": "HanlinExpoWidgetSubset"
+        },
+        {
+          "count": 106,
+          "operation": "SwiftCompile",
+          "project": "SwiftProtobuf",
+          "target": "SwiftProtobuf"
+        }
+      ]
+    },
+    "r17": {
+      "allocatedBytesByPath": {
+        "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239": 5565583360,
+        "/Users/m1/caches/managed/packages/77404701492c1775f316e0d0": 0,
+        "/Users/m1/caches/managed/sources/18941c25cfa2838a07d20239": 7500054528
+      },
+      "missingPaths": [
+        "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output/A2UIJSON/A2UISchemaGeneratorPlugin/GeneratedA2UIJSONSchemas.swift",
+        "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output/BasicCatalog/A2UISchemaGeneratorPlugin/GeneratedBasicCatalogComponents.swift",
+        "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/ProtobufMessages.build/Debug-iphonesimulator/ProtobufMessages-t.build/Objects-normal/arm64/ProtobufMessages.SwiftFileList",
+        "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/ProtobufMessages.build/Debug-iphonesimulator/ProtobufMessages-t.build/Objects-normal/arm64/ProtobufMessages.swiftmodule",
+        "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/XCBuildData/build.db"
+      ],
+      "observedUTC": "2026-12-02T19:17:57.812466+00:00",
+      "retainedFiles": [
+        {
+          "bytes": 39796016,
+          "mode": 420,
+          "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/ProtobufMessages.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+          "sha256": "c7cb364ddaba425ba18033ebb01d791ee1518f78297a3b2378ae70d4c8b34696"
+        },
+        {
+          "bytes": 171168,
+          "mode": 493,
+          "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug/A2UISchemaGenerator",
+          "sha256": "4345dd46db23f9b60f26965aaea53bd284b0eaf5b28184bb2649f1f31dd8ea38"
+        },
+        {
+          "bytes": 108532984,
+          "mode": 493,
+          "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditor.framework/PinkhaAnyOriginalEditor",
+          "sha256": "f019dacad6d9d378395a797c2ecabb76d1c8c3190d057cfecac4429b09baa301"
+        }
+      ]
+    },
+    "r5Measurements": {
+      "buildInvocations": 0,
+      "limitation": "One historical original UIKit method, different source/artifact. Global free-space change is not an owned peak and cannot size this two-selector run.",
+      "nativeBuildInvocations": 0,
+      "postflightGlobalFreeBytes": 42566733824,
+      "preflightGlobalFreeBytes": 42730336256,
+      "testSeconds": 55.79192874999717
+    }
+  },
+  "focusedSourceChange": {
+    "adapterPath": "Tools/ManagedDocuments/OriginalRenderer/CompleteNativeControl/run_complete_native_control.py",
+    "allOtherAdapterDefinitionsByteExact": true,
+    "applicationSourceUnchanged": true,
+    "changedDefinitions": [
+      "read_admission",
+      "verify_generated"
+    ],
+    "engineByteExact": true,
+    "engineSHA256": "4fcb5c31dbf5a1493641d36b8649dc4c631671a4075df84f804952761fdbda2d",
+    "newAdapterBytes": 58048,
+    "newAdapterSHA256": "65bdbbcfc07fe4bd5dce590764c913317615698f1c319c03770fdff9afb22dd4",
+    "newSystemMarginBytes": 4294967296,
+    "oldSystemMarginBytes": 10737418240,
+    "parentAdapterBytes": 57989,
+    "parentAdapterSHA256": "58284ce70ee49a7cf0831e0ae7d1dc3855d410e22ad2194d6bcf2ce9a749ece7",
+    "resolvedGraphShadowingCorrection": {
+      "finding": "UIKIT96-RESOLVED-GRAPH-SHADOW-001",
+      "notObservedRuntimeFailure": true,
+      "observedBy": "independent immutable source review",
+      "projectGraphAndResolvedGraphNowSeparate": true,
+      "returnUsesOriginalResolvedReceipt": true
+    },
+    "testsExecuted": 0
+  },
+  "futureMeasurements": {
+    "actualBuild": null,
+    "actualGeneratedProjectBytes": null,
+    "actualNativeLibAllocatedBytes": null,
+    "actualNativeLibBytes": null,
+    "actualResolvedGraph": null,
+    "actualTests": null,
+    "currentPeerCommitments": null,
+    "currentScopedBaseline": null,
+    "freshFreeAfterNativeAndStagingBytes": null
+  },
+  "inputs": {
+    "compactNativeBudgetReview": {
+      "bytes": 7166,
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/compact-budget-independent-review-r1/review.json",
+      "scope": "Separate native producer planning rationale only; no UIKit completion or current fit authority.",
+      "sha256": "0d6e22a1c34359bd5a1ab798c59892159263c90ab7bbf5947cc9157b8821b690"
+    },
+    "r12ActualResult": {
+      "pathOnOriginalMac": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-r12/result.json",
+      "rawBodyReadInThisAudit": false,
+      "reason": "No exact durable Google raw member located in the bounded retained inputs. Root has no further locator; no repeated search or Mac call.",
+      "sha256ReferencedByRetainedControls": "15ac4bf10c3698d3eb2b7200aaaf87cac86d58fce07e6417219bf5f8a04500e8"
+    },
+    "r12Controller": {
+      "bytes": 20885,
+      "emergencyReserveBytes": 2147483648,
+      "emergencyReserveLine": 223,
+      "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/original-framework-r12-input/run-original-framework-r12.py",
+      "sha256": "35ee873ef828d179d343a00557fedd24996ff421864d0fa9c88d4279609e41d9"
+    },
+    "r12ProductsRetention": {
+      "bytes": 48410,
+      "member": "original-framework-r15/r12-products-retention.json",
+      "sha256": "716f08b89f887003060833a66ff3b57a3ae3e30e6c92b30e22aa6882ef78e25c"
+    },
+    "r15Archive": {
+      "bytes": 392166,
+      "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/original-framework-r15-custody/r15-build-only-evidence.zip",
+      "sha256": "9ee05f33c5b94648a8abbda59ffd7449363cd0c694c0e9147a670ef282d3cb5a"
+    },
+    "r15CompileLog": {
+      "bytes": 9018783,
+      "member": "original-framework-r15/compile.log",
+      "sha256": "8003c3ab6e0b08fbc298ab0a7d8cb9e421e9dbfb1070e3c69c8d1618ae9c6c73"
+    },
+    "r15Result": {
+      "bytes": 10158,
+      "member": "original-framework-r15/result.json",
+      "sha256": "7d12e9e30c9e71c77227aa5dce100f68e43c5335deba6dad2f441a1962a8b381"
+    },
+    "r17Inventory": {
+      "bytes": 67238,
+      "path": "/mnt/development/projects/evidence/pro02-original-renderer-reconstruction-20261202/original-framework-r17-inventory-r4-root-intake-r1/inventory.json",
+      "sha256": "0628e66586d5667507d91364c068e09778abdd1dff499cf3112c5296b16f2c5c"
+    },
+    "r17RootQualification": {
+      "bytes": 7449,
+      "path": "/mnt/development/projects/evidence/pro02-original-renderer-reconstruction-20261202/original-framework-r17-inventory-r4-root-intake-r1/root-actual-qualification.json",
+      "sha256": "a17755123faa4b32d800707e981d2a37e3485cf0a195c527c3acead114680bb0"
+    },
+    "r5UIKitResult": {
+      "bytes": 8454,
+      "member": "original-framework-r15/reused-r5-result.json",
+      "sha256": "21079e59a0ca89c8021d1fcd7a6ad12ba13fa9f131c3df91dd040221a36f9854"
+    }
+  },
+  "observedOnMacDuringThisAssessment": false,
+  "productSource": "2985edb9b1a9fbea6077b1eea0bf6236c9331fa8",
+  "proposedPolicy": {
+    "buildOrTestRequiredAtIllustrativePeer2GiB": 12901679104,
+    "currentPeerGrowthBytes": null,
+    "deficitFormula": "max(0, initialRequiredFreeBytes - freshActualFreeAfterNativeAndStagingBytes)",
+    "initialRequiredFreeFormula": "systemMarginBytes + actualRemainingPeerGrowthBytes + admittedPhaseGrowthCapBytes + receiptReserveBytes",
+    "marginRationale": "A separately reviewed planning margin of 4 GiB, twice the original R12 2 GiB emergency reserve. It is not a security-policy change or an OS sufficiency proof. Actual peer growth remains additional.",
+    "originalGuardsPreserved": [
+      "6 GiB build/test and 1 GiB resolver maximums",
+      "jobs 1 and 2 GiB memory forecast/RSS bound",
+      "both original locks",
+      "owned PID/UID/start and descendants",
+      "strict foreign driver identity observation",
+      "live single scoped allocation census",
+      "125-second drain and 15-second final receipt reserve",
+      "900/2250/1325-second whole deadlines and 300/1800/900-second work ceilings",
+      "c482 cancellation and terminal-snapshot limitation",
+      "no automatic growth, retry, cleanup or historical method rerun"
+    ],
+    "ownedGrowthCapBytes": 6442450944,
+    "receiptReserveBytes": 16777216,
+    "resolverGrowthCapBytes": 1073741824,
+    "resolverRequiredAtIllustrativePeer2GiB": 7532969984,
+    "systemMarginBytes": 4294967296
+  },
+  "retention": {
+    "automaticCleanup": false,
+    "currentDProducts": true,
+    "oldNativeArtifacts": true,
+    "protectedR12ColdProducts": true,
+    "rawFailures": true,
+    "sourceAndPackages": true
+  },
+  "schema": "pro02-original-uikit-kit96-resource-assessment/1",
+  "scope": {
+    "compilerInvocations": 0,
+    "controllerImports": 0,
+    "macCalls": 0,
+    "resolverInvocations": 0,
+    "sourceOnly": true,
+    "testInvocations": 0
+  },
+  "sourceStaging": {
+    "limitations": [
+      "Logical sum is not an allocation forecast and assumes all four representations are retained.",
+      "Git objects, actual controls/input receipts, generated six files, actual Lib/framework directory and filesystem allocation need their own measured intake.",
+      "Use the existing 78 checkout roots, full original Hanlin snapshot and package home; do not duplicate them.",
+      "Source and final Lib placement precede phase allocation. Fresh free space already includes their actual cost; do not add existing baseline bytes again.",
+      "The build budget still counts subsequent ROOT/D/S/P/package-home/evidence changes, and the admitted Simulator device is additionally counted during testing.",
+      "Retained old native/renderer products are provenance inputs, not latest884/Kit96 products or deletion candidates."
+    ],
+    "nineBodyOverlay": {
+      "bytes": 25503,
+      "sha256": "8cee940b17f93d3d5d790407f4836b612f11749877b6a0c09d35ced1524d4b25"
+    },
+    "originalScopedSource": {
+      "files": 6369,
+      "logicalBytes": 57189128
+    },
+    "priorArchive": {
+      "bytes": 28389144,
+      "sha256": "b583e43f860b7f2cf0ad97e69f87c4a28c5d374b0622c240008c9619fd13291d"
+    },
+    "priorManifest": {
+      "bytes": 2383053,
+      "sha256": "94b567ca330bbdec5cc5b5d2b9ad117736e6d341ca20a2a698d018a4d3c45f4a"
+    },
+    "sourceArchiveManifestOverlayLogicalSum": 87986828
+  },
+  "state": "SOURCE_EVIDENCE_ONLY_NOT_ACTUAL_ADMISSION_OR_COMPLETION_FORECAST"
+}

@@ -198,7 +198,7 @@ def read_admission(args):
             (args.worker_request is not None or now <= latest) and
             0 < (latest - approved).total_seconds() <= 600 and
             125 < (deadline - now).total_seconds() <= WHOLE_SECONDS[args.phase] and
-            reservation['systemMarginBytes'] == 10 * (1 << 30) and
+            reservation['systemMarginBytes'] == 4 * (1 << 30) and
             type(reservation['remainingPeerGrowthBytes']) is int and reservation['remainingPeerGrowthBytes'] >= 0 and
             type(reservation['incrementalDiskBytes']) is int and 0 < reservation['incrementalDiskBytes'] <= (1 if args.phase == 'resolve' else 6) * (1 << 30) and
             reservation['memoryForecastBytes'] == 2 * (1 << 30) and
@@ -362,11 +362,11 @@ def verify_generated(r, a, inventory, expectations, *, stage):
     require(g['testSources'] == list(TEST_SOURCES) and
             g['selectedNativeProfile'] == expectations['selectedNativeProfile'], 'original-test-or-profile-selection')
     resolved = a['phase'] != 'resolve' or stage == 'postflight'
-    graph = read_resolved_graph(r, a, resolved=resolved)
+    resolved_graph = read_resolved_graph(r, a, resolved=resolved)
     require(r.sha(ROOT / expectations['trackedLock']['path']) == DECLARED_LOCK_SHA,
             'exact-tracked-kit96-source-proposal')
     if a['phase'] != 'resolve':
-        require_resolver_receipt(a, graph)
+        require_resolver_receipt(a, resolved_graph)
     intake = json.loads(pinned(a['sourceIntakeReceipt']))
     require(intake['schema'] == 'pro02-original-complete-uikit-source-intake/2' and
             intake['state'] == 'ROOT_REVIEWED_EXACT_SOURCE_AND_GENERATED_PRE_RESOLVE_INPUTS' and
@@ -381,9 +381,9 @@ def verify_generated(r, a, inventory, expectations, *, stage):
     require(r.sha(ROOT / PROJECT / 'project.pbxproj') == g['generatedProjectSHA256'] and
             r.sha(ROOT / PROJECT / 'xcshareddata/xcschemes/PinkhaAnyOriginalEditor.xcscheme') == g['schemeSHA256'],
             'actual-generated-project-or-scheme-changed')
-    graph = json.loads(r.command(['/usr/bin/plutil', '-convert', 'json', '-o', '-', str(ROOT / PROJECT / 'project.pbxproj')]))
-    objects = graph['objects']; settings_rows = []
-    targets = objects[graph['rootObject']]['targets']
+    project_graph = json.loads(r.command(['/usr/bin/plutil', '-convert', 'json', '-o', '-', str(ROOT / PROJECT / 'project.pbxproj')]))
+    objects = project_graph['objects']; settings_rows = []
+    targets = objects[project_graph['rootObject']]['targets']
     require({objects[t]['name'] for t in targets} == {MODULE, HOST, TESTS}, 'original-three-targets-only')
     for target_id in targets:
         target = objects[target_id]
@@ -408,7 +408,7 @@ def verify_generated(r, a, inventory, expectations, *, stage):
     require(len(settings_rows) == 18, 'original-18-target-configurations')
     return {'generatedReceiptSHA256': a['generatorReceipt']['sha256'], 'targetSettings': settings_rows,
             'trackedResolvedSHA256': DECLARED_LOCK_SHA,
-            'effectiveResolvedSHA256': graph['effectiveResolved']['sha256'], 'resolvedGraph': graph}
+            'effectiveResolvedSHA256': resolved_graph['effectiveResolved']['sha256'], 'resolvedGraph': resolved_graph}
 
 
 def verify_toolchain(r, inventory):

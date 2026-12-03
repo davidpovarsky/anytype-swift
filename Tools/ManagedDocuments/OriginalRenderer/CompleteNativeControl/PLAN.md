@@ -8,7 +8,7 @@ The product source is `2985edb9b1a9fbea6077b1eea0bf6236c9331fa8`, tree `c5945685
 
 The four Package.swift revision declarations and four tracked lock proposals from46434 are preserved. The only2985 change is `Anytype.xcodeproj/project.pbxproj:2997`, original remote package object `FA1000002F000001006805CC`: revision6da changes to exact `96c94e6d730516982fc51bbdaaf78a0a2ce46963`. This corrects the remaining original renderer requirement. All other project objects, generated-project code, Swift/test bodies and other dependencies are unchanged. The nine source bodies have identical lengths to their70b preimages.
 
-The controls are a separate Tools-only child of `c482ae8e08fbb5628be91e850e19cce267bd9058`. Do not check out the control commit as application source. Copy its exact control payload into the three private input directories; the actual original renderer workspace must remain clean at2985. This preserves both source lineages without silently combining their commit identities.
+The original separate Tools-only control lineage starts at `c482ae8e08fbb5628be91e850e19cce267bd9058`. Do not check out the control commit as application source. Copy its exact control payload into the three private input directories; the actual original renderer workspace must remain clean at2985. This preserves both source lineages without silently combining their commit identities.
 
 Native input stays `884f17a5450f3d2a384a9572fafb6a0f2a36ad61`, manifest `9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f`, profile `8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba`, selector `verified-unified-managed-complete-v1`. Kit96 does not alter Go source, ABI, one-Lib ownership or the eight-input managed-policy entry. A real matching Apple Lib and its root qualification are required before the generator or any controller phase. No old d527/e7c3 or R7 Foundation artifact substitutes for it.
 
@@ -90,7 +90,7 @@ The original engine changes only `wait_owned_build`: add the closed role `resolv
 | Build for testing |1800 seconds|2250 seconds|6 GiB|Root reviews actual products/xctestrun; no test|
 | Test without building |900 seconds|1325 seconds|6 GiB|Root reviews two outcomes plus genuine native attachment|
 
-All phases retain jobs1, the original2 GiB memory forecast, actual admitted RSS bound,10 GiB OS floor, current peer-growth term,16 MiB receipt reserve, shared125-second drain reserve and15-second final-receipt reserve. The1 GiB resolver cap is a finite planning ceiling for the existing78 checkouts plus the small Kit transition, not an observed peak or guarantee. It cannot trigger automatic growth or lower the existing UIKit floor. Root must independently admit each phase from fresh allocated bytes, owner/process scope and current peer evidence. The separate compact native producer's3/4 GiB policy does not change this controller.
+All phases retain jobs 1, the original 2 GiB memory forecast and RSS bound, the current peer-growth term, the 16 MiB receipt reserve, the shared 125-second drain reserve and the 15-second final-receipt reserve. This separately reviewed successor uses a 4 GiB system planning margin. The 6 GiB build/test growth cap and 1 GiB resolver cap are unchanged. The resolver cap is a finite ceiling for the existing 78 checkouts plus the small Kit transition, not an observed peak or a completion guarantee. Root must independently admit every phase from fresh allocated bytes, owner/process scope and current peer evidence. The rationale and limitations of the system-margin change are below; it is not borrowed silently from another controller.
 
 ROOT, D, S, P, the original package-home and evidence are in the single allocation census; the exact admitted Simulator device directory is additionally included for the test. The original foreign-driver predicate stays strict: newly observed foreign build identities can interrupt the phase. No other owner's process is signalled.
 
@@ -118,3 +118,71 @@ The three fresh pairs under the existing validation BASE are `original-complete-
 Do not dispatch the templates. Root must first fill actual native Lib and full artifact inventory, producer/root qualification, original source/generator/intake receipts, actual toolchain/Python identity, current input/dependency/Hanlin/resource/peer inventory, fresh dates and private paths. Build/test additionally require actual resolver output and root review; test also requires actual new build products, xctestrun, root build review and the existing owned Simulator identity. All source-only records keep these unknowns null.
 
 The already retained91,449,269 logical bytes for old source/archive/manifest and two old control sets are historical planning data, not a current free-space observation. The new nine-file overlay and current control payload have exact sizes in the new source packet. The actual Lib, generated six files, resolver metadata and filesystem allocation remain future measured quantities. Never add the already-staged native-source bytes twice to a charged cap.
+
+
+## Separately grounded system margin; owned growth is unchanged
+
+This focused child has parent fc2f15d0bab0585df05e0e33c23034a95aed2af8.
+Two source corrections are isolated here. The live adapter admission predicate
+changes systemMarginBytes equal to 10 GiB to exactly 4 GiB. The three non-admitted
+templates and their actual runner hashes follow that change. Separately, the
+concrete fc2f source finding in verify_generated is corrected: the authentic
+resolver graph stays in resolved_graph, and plutil project data stays in
+project_graph. The returned effectiveResolvedSHA256 and resolvedGraph now join
+the resolver result without being overwritten by PBX data. This was found by
+source review; no resolver or controller attempt failed in this lane.
+
+The engine and all other adapter definitions, application source 2985, source expectations,
+original selectors, native/profile inputs, locks and deadlines remain exact.
+The old standalone R17 engine's historical admission function remains at its
+original 10 GiB value; the Kit96 adapter does not call that historical entry.
+Its original generic budget and sampler enforce the margin explicitly admitted
+by this adapter.
+
+RESOURCE-ASSESSMENT.json binds the following retained observations:
+
+- R15 ran for 581.947 seconds and stopped at 2,169,360,384 bytes of scoped
+  growth. Its 2 GiB cap was exceeded before completion. The final 20 compile
+  progress rows are ProtobufMessages; no original renderer SwiftCompile row
+  appears. This is an incomplete dependency-build observation, not a completed
+  UIKit peak or a reason to reduce the 6 GiB owned cap.
+- R17 at 19:17:57 on December 2 retained 5,565,583,360 allocated bytes in the
+  original derived root and 7,500,054,528 bytes in the original source cache.
+  The build database, two Protobuf intermediates and two generated A2UI bodies
+  were absent. Retained Products do not establish a complete warm-cache build.
+- The original R12 controller has a 2 GiB emergency stop reserve and global
+  free-space observations, but no scoped-growth sampler. The new 4 GiB system
+  margin is twice that historical emergency reserve, with actual peer growth
+  additional and separately reserved. It is a planning margin, not an OS
+  sufficiency proof, a user-permission change or a measured build peak.
+- Original R5's single passed test used different source and native artifacts.
+  Its global free-space delta cannot size the two never-run current selectors.
+
+The exact unchanged initial admission equation is:
+free >= systemMargin + actualPeerGrowth + fullAdmittedPhaseCap + 16 MiB.
+
+With the illustrative, not currently admitted, peer term of 2 GiB, build or
+test needs 12,901,679,104 free bytes and the 1 GiB resolver phase needs
+7,532,969,984 free bytes. The later build deficit is the positive difference
+between that required total and actual free space after native production and
+staging. No dated free-space observation establishes that a future phase fits.
+
+The one allocation baseline is measured after source and native artifact
+placement. Those existing bytes are already reflected in fresh free space;
+do not add the whole D/S/P, old native source or protected R12 Products again.
+Subsequent changes in the existing ROOT/D/S/P/package-home/evidence scopes
+remain charged, and testing also charges the exact admitted Simulator device.
+New evidence is charged in full. There is no automatic cap expansion, retry,
+cache deletion, product retirement or new cleanup authority.
+
+The retained source archive, manifest, extracted scope and nine-body overlay
+sum to 87,986,828 logical bytes if all four representations are kept. This is
+not a filesystem-allocation estimate. Exact current controls/input files,
+Git objects, the actual matching Lib/framework, six generated files and
+filesystem metadata remain separately measured staging inputs. The actual
+Lib, generation, resolver, build and test fields stay null at this seal.
+
+A later attempt may stop safely at the existing cap or another original guard
+without completing. Root must review its real terminal, retained logs, exact
+source and owned drain. The 6 GiB cap is a finite authorized attempt boundary,
+not a forecast that the broad original dependency closure will finish within it.
