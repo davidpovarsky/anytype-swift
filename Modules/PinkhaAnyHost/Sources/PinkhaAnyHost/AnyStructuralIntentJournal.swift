@@ -205,10 +205,14 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
     private func validate(_ value: AnyStructuralJournalEntry, previous: AnyStructuralJournalEntry?) throws {
         _ = try AnyStructuralContract.id(value.objectID); _ = try AnyStructuralContract.digest(value.operationID)
         guard ["activation","keyboard","inverse","managed-document-text-v1","managed-content-migration-v1",
-               AnyTorahQuoteContract.contract, AnyStructuralCompleteWindowContract.contract].contains(value.kind),
+               AnyTorahQuoteContract.contract, AnyStructuralCompleteWindowContract.contract,
+               AnyStructuralRichContract.contract].contains(value.kind),
               value.inputs.count <= 4, value.observations.count <= 64,
               ["captured","pending","verified-provisional","conflict","refused-before-prepare"].contains(value.state) else {
             throw AnyStructuralEditorError.journalUnavailable
+        }
+        if value.kind == AnyStructuralRichContract.contract {
+            try AnyStructuralRichContract.validateJournalEntry(value, workspace: workspace)
         }
         if value.kind == AnyStructuralCompleteWindowContract.contract {
             guard let requestFields = value.request.object,
