@@ -1,0 +1,863 @@
+{
+  "schema": "pro02-r4-compiler-tmp-source-spec-v1",
+  "state": "SOURCE_ONLY_NOT_ADMITTED",
+  "parentCommit": "8cf1cf907495b8c0efc79de41d24de01717f10e3",
+  "nativeCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+  "producerCommit": "f466fb5e9544327c8a748e1ddb5336a23cde1412",
+  "sourceManifestSHA256": "9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f",
+  "root": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3",
+  "originalSlice": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator",
+  "retainedSlice": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator-r4-failed",
+  "temporaryChildren": [
+    "go-build2861654113",
+    "gomobile-work-1628639125"
+  ],
+  "historicalRoot": {
+    "device": 16777232,
+    "inode": 107491139,
+    "uid": 501,
+    "gid": 20,
+    "mode": 448
+  },
+  "historicalTmp": {
+    "device": 16777232,
+    "inode": 108292049,
+    "uid": 501,
+    "gid": 20,
+    "mode": 448
+  },
+  "locks": [
+    {
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "mode": "SH",
+      "device": 16777232,
+      "inode": 36187052
+    },
+    {
+      "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-go-cache.lock",
+      "mode": "EX",
+      "device": 16777232,
+      "inode": 106925434
+    },
+    {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/producer-simulator.lock",
+      "mode": "EX",
+      "device": 16777232,
+      "inode": 108291983
+    }
+  ],
+  "knownProofs": {
+    "originalResult": {
+      "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-r4/result.json",
+      "bytes": 178046,
+      "sha256": "88a194baec1685931675d6cd4143cb97a9d6303938b0ee88f1b2bfffcd612de2"
+    },
+    "originalProcess": {
+      "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-r4/owned-producer-process.json",
+      "bytes": 230945,
+      "sha256": "4dd147999e73d7a09d5a526950177ee9525c01497de224e153494bb60bb616f5"
+    },
+    "failureCustody": {
+      "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r5/reuse-proofs/r4-custody-index.json",
+      "bytes": 37022,
+      "sha256": "d39e96bb6c5db0965b72abcd484bac8c5928ef5e3fa2deb8f91854518449f1a6"
+    },
+    "failureReview": {
+      "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r5/reuse-proofs/r4-root-failure-review.json",
+      "bytes": 8967,
+      "sha256": "e8534f3ef943af2a71449935d5dcf06e08d6638f2f55438f052c21674d133042"
+    },
+    "postFailureSource": {
+      "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/r4-post-failure-source-observation-r2/result.json",
+      "bytes": 4629,
+      "sha256": "e20dc5a4bd259166d869864613c939cdbd6e244681478489871e81a290f921e5"
+    }
+  },
+  "originalEvidence": [
+    {
+      "bytes": 178046,
+      "device": 16777232,
+      "inode": 108313436,
+      "member": "controller/result.json",
+      "mtimeNS": 1796271876740373000,
+      "originalGID": 20,
+      "originalMode": "0o600",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-r4/result.json",
+      "originalUID": 501,
+      "sha256": "88a194baec1685931675d6cd4143cb97a9d6303938b0ee88f1b2bfffcd612de2"
+    },
+    {
+      "bytes": 230945,
+      "device": 16777232,
+      "inode": 108313435,
+      "member": "controller/owned-producer-process.json",
+      "mtimeNS": 1796271876732381700,
+      "originalGID": 20,
+      "originalMode": "0o600",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-r4/owned-producer-process.json",
+      "originalUID": 501,
+      "sha256": "4dd147999e73d7a09d5a526950177ee9525c01497de224e153494bb60bb616f5"
+    },
+    {
+      "bytes": 0,
+      "device": 16777232,
+      "inode": 108292011,
+      "member": "controller/producer.log",
+      "mtimeNS": 1796271578630645000,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-r4/producer.log",
+      "originalUID": 501,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 70,
+      "device": 16777232,
+      "inode": 108291997,
+      "member": "controller/before-source.log",
+      "mtimeNS": 1796271576734254600,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-r4/before-source.log",
+      "originalUID": 501,
+      "sha256": "94e78eab5d457c1c94eb78824d4b77d1ba2a44078e99f1dd394e700242efe59f"
+    },
+    {
+      "bytes": 8428,
+      "device": 16777232,
+      "inode": 108292009,
+      "member": "controller/before-source-process.json",
+      "mtimeNS": 1796271578164589000,
+      "originalGID": 20,
+      "originalMode": "0o600",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-r4/before-source-process.json",
+      "originalUID": 501,
+      "sha256": "963d7ec9ed23aed0531d4916bf91efa66248dfa766ed7275d5ee9d36dc45d71d"
+    },
+    {
+      "bytes": 593,
+      "device": 16777232,
+      "inode": 108292007,
+      "member": "controller/before-source-verification.json",
+      "mtimeNS": 1796271576733752800,
+      "originalGID": 20,
+      "originalMode": "0o600",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-r4/before-source-verification.json",
+      "originalUID": 501,
+      "sha256": "8b0349cdf2338ab36fd1603027c2c92ba1ffb30b775a532e1616d06fdec66cce"
+    },
+    {
+      "bytes": 2321,
+      "device": 16777232,
+      "inode": 108282325,
+      "member": "intake/root-request.json",
+      "mtimeNS": 1796270868450634500,
+      "originalGID": 20,
+      "originalMode": "0o600",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r4/root-request.json",
+      "originalUID": 501,
+      "sha256": "391c0cfe35c732b3385902d4197a45149572d050081e7dcbf276f0f4cabe442c"
+    },
+    {
+      "bytes": 3974,
+      "device": 16777232,
+      "inode": 108290541,
+      "member": "intake/root-producer-admission.json",
+      "mtimeNS": 1796270996237136600,
+      "originalGID": 20,
+      "originalMode": "0o600",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r4/root-producer-admission.json",
+      "originalUID": 501,
+      "sha256": "bd576b5d9a93b1aeca6056416818423cd324f66b99ac693a1a1ccce628c0ad5d"
+    },
+    {
+      "bytes": 3674,
+      "device": 16777232,
+      "inode": 108290542,
+      "member": "intake/root-producer-input-preparation.json",
+      "mtimeNS": 1796270996237525800,
+      "originalGID": 20,
+      "originalMode": "0o600",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r4/root-producer-input-preparation.json",
+      "originalUID": 501,
+      "sha256": "cb7e0105186818103f835286ee08617c0070fab078fb8af3ca894c3081cd6b4e"
+    },
+    {
+      "bytes": 3209,
+      "device": 16777232,
+      "inode": 108291980,
+      "member": "intake/root-dispatch.json",
+      "mtimeNS": 1796271574036001800,
+      "originalGID": 20,
+      "originalMode": "0o600",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r4/root-dispatch.json",
+      "originalUID": 501,
+      "sha256": "bee2791ab1555f349694779b899451613ac6c44cc75e260460368a668c30d5fc"
+    },
+    {
+      "bytes": 927,
+      "device": 16777232,
+      "inode": 108291957,
+      "member": "intake/root-dispatch-window-continuation-r1.json",
+      "mtimeNS": 1796271571962687700,
+      "originalGID": 20,
+      "originalMode": "0o600",
+      "originalPath": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r4/root-dispatch-window-continuation-r1.json",
+      "originalUID": 501,
+      "sha256": "ef8dc7a618705b0f99b40662912b694c4f45c18e1ced0d0d3bdd2662fb9bf46a"
+    },
+    {
+      "bytes": 470,
+      "device": 16777232,
+      "inode": 108292052,
+      "member": "producer-evidence/checksum-policy.command.json",
+      "mtimeNS": 1796271582872893200,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/checksum-policy.command.json",
+      "originalUID": 501,
+      "sha256": "92156cbe0267ad6fac374c6e147144fd09212939f30e6b2bd9ed1bb81fe9395a"
+    },
+    {
+      "bytes": 17,
+      "device": 16777232,
+      "inode": 108292050,
+      "member": "producer-evidence/checksum-policy.log",
+      "mtimeNS": 1796271581735000000,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/checksum-policy.log",
+      "originalUID": 501,
+      "sha256": "79f42af23669f41519a8b9d1b6dde03fa99b661def67e4b2562d26afbd312fde"
+    },
+    {
+      "bytes": 0,
+      "device": 16777232,
+      "inode": 108294672,
+      "member": "producer-evidence/combined-gomobile-bind.log",
+      "mtimeNS": 1796271615219544600,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/combined-gomobile-bind.log",
+      "originalUID": 501,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 296335,
+      "device": 16777232,
+      "inode": 108302922,
+      "member": "producer-evidence/generated-modules/ae5fddd6829341f1bb2314d6df15a5c3/actual-module-graph.jsonstream",
+      "mtimeNS": 1796271709241038000,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/generated-modules/ae5fddd6829341f1bb2314d6df15a5c3/actual-module-graph.jsonstream",
+      "originalUID": 501,
+      "sha256": "1b9a40460a244d7f90d43bc7ceb7080622bab7085499b1e33225a6a94af435e6"
+    },
+    {
+      "bytes": 89,
+      "device": 16777232,
+      "inode": 108302921,
+      "member": "producer-evidence/generated-modules/ae5fddd6829341f1bb2314d6df15a5c3/gomobile-go.mod",
+      "mtimeNS": 1796271709157887200,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/generated-modules/ae5fddd6829341f1bb2314d6df15a5c3/gomobile-go.mod",
+      "originalUID": 501,
+      "sha256": "ad7caad3ab7d7073c03ce7b3cee42e2cd41ac8e8ebbab63ee8288054611ffd13"
+    },
+    {
+      "bytes": 2717,
+      "device": 16777232,
+      "inode": 108302923,
+      "member": "producer-evidence/generated-modules/ae5fddd6829341f1bb2314d6df15a5c3/receipt.json",
+      "mtimeNS": 1796271710378786600,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/generated-modules/ae5fddd6829341f1bb2314d6df15a5c3/receipt.json",
+      "originalUID": 501,
+      "sha256": "8b58d91cb2c53a91e4652baa341879dbf213d66f8521a4e53455cb2cb9b9385a"
+    },
+    {
+      "bytes": 296335,
+      "device": 16777232,
+      "inode": 108302916,
+      "member": "producer-evidence/generated-modules/be26461f4e78412ba4845d38b401d030/actual-module-graph.jsonstream",
+      "mtimeNS": 1796271707129796400,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/generated-modules/be26461f4e78412ba4845d38b401d030/actual-module-graph.jsonstream",
+      "originalUID": 501,
+      "sha256": "1b9a40460a244d7f90d43bc7ceb7080622bab7085499b1e33225a6a94af435e6"
+    },
+    {
+      "bytes": 16820,
+      "device": 16777232,
+      "inode": 108302912,
+      "member": "producer-evidence/generated-modules/be26461f4e78412ba4845d38b401d030/actual-tidy-go.mod",
+      "mtimeNS": 1796271707039416800,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/generated-modules/be26461f4e78412ba4845d38b401d030/actual-tidy-go.mod",
+      "originalUID": 501,
+      "sha256": "a69a3ea2511a24e959335e84ce38bf632786556a6696335608851fb33ed66d8d"
+    },
+    {
+      "bytes": 91215,
+      "device": 16777232,
+      "inode": 108302913,
+      "member": "producer-evidence/generated-modules/be26461f4e78412ba4845d38b401d030/actual-tidy-go.sum",
+      "mtimeNS": 1796271707039593700,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/generated-modules/be26461f4e78412ba4845d38b401d030/actual-tidy-go.sum",
+      "originalUID": 501,
+      "sha256": "753da1595ca2aaa43234f03bd5cdc84e0063bffd3644e3021bfb4826595b6fb4"
+    },
+    {
+      "bytes": 35000,
+      "device": 16777232,
+      "inode": 108302301,
+      "member": "producer-evidence/generated-modules/be26461f4e78412ba4845d38b401d030/gomobile-go.mod",
+      "mtimeNS": 1796271704467019500,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/generated-modules/be26461f4e78412ba4845d38b401d030/gomobile-go.mod",
+      "originalUID": 501,
+      "sha256": "f814303ec194301243c8584c4918a2fa1606a73599f5d85a5228d95864124031"
+    },
+    {
+      "bytes": 1817,
+      "device": 16777232,
+      "inode": 108302917,
+      "member": "producer-evidence/generated-modules/be26461f4e78412ba4845d38b401d030/receipt.json",
+      "mtimeNS": 1796271708317427200,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/generated-modules/be26461f4e78412ba4845d38b401d030/receipt.json",
+      "originalUID": 501,
+      "sha256": "b18810882f330530086dd9122ccd85fb35ea4f934e9c17acbc25beb8be580573"
+    },
+    {
+      "bytes": 413,
+      "device": 16777232,
+      "inode": 108292023,
+      "member": "producer-evidence/go-version.command.json",
+      "mtimeNS": 1796271580647990000,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/go-version.command.json",
+      "originalUID": 501,
+      "sha256": "f9bdc341fbf49bfe7dea0a4e651763487e4efa0ee172e95773987c18ceb64356"
+    },
+    {
+      "bytes": 33,
+      "device": 16777232,
+      "inode": 108292021,
+      "member": "producer-evidence/go-version.log",
+      "mtimeNS": 1796271579520480500,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/go-version.log",
+      "originalUID": 501,
+      "sha256": "c6f1c8d54aedc3afa72560d934397ad6c33b28f1b4d3546ec53176439b2397d5"
+    },
+    {
+      "bytes": 454,
+      "device": 16777232,
+      "inode": 108294670,
+      "member": "producer-evidence/gomobile-init.command.json",
+      "mtimeNS": 1796271614448260000,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/gomobile-init.command.json",
+      "originalUID": 501,
+      "sha256": "a680010fd7eb7c77c9bb46e31a8a15be148906f20cb3b69ffc3766561c99744c"
+    },
+    {
+      "bytes": 0,
+      "device": 16777232,
+      "inode": 108294662,
+      "member": "producer-evidence/gomobile-init.log",
+      "mtimeNS": 1796271612144468200,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/gomobile-init.log",
+      "originalUID": 501,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 506,
+      "device": 16777232,
+      "inode": 108294661,
+      "member": "producer-evidence/install-bind-tools.command.json",
+      "mtimeNS": 1796271612144337700,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/install-bind-tools.command.json",
+      "originalUID": 501,
+      "sha256": "a77189c82fe14d829a4beccc35f5e04072e22d877533db323ded9e95578dff05"
+    },
+    {
+      "bytes": 0,
+      "device": 16777232,
+      "inode": 108292085,
+      "member": "producer-evidence/install-bind-tools.log",
+      "mtimeNS": 1796271590373801700,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/install-bind-tools.log",
+      "originalUID": 501,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 453,
+      "device": 16777232,
+      "inode": 108292084,
+      "member": "producer-evidence/module-graph.command.json",
+      "mtimeNS": 1796271590343891700,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/module-graph.command.json",
+      "originalUID": 501,
+      "sha256": "fe894f7eaffcc684ac4384aa559ddab5716f92422b9adcf3d847f064d617599b"
+    },
+    {
+      "bytes": 295853,
+      "device": 16777232,
+      "inode": 108292082,
+      "member": "producer-evidence/module-graph.log",
+      "mtimeNS": 1796271589456479500,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/module-graph.log",
+      "originalUID": 501,
+      "sha256": "7663b786d62bc14012b18ec3e78ddf5eb301caee6173354ab525e93b631d9d64"
+    },
+    {
+      "bytes": 1062,
+      "device": 16777232,
+      "inode": 108294668,
+      "member": "producer-evidence/pinned-gomobile-init-install.json",
+      "mtimeNS": 1796271613420032500,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/pinned-gomobile-init-install.json",
+      "originalUID": 501,
+      "sha256": "ea87b42f0061932c1d744e217cc12f52b03dd4bba05599dae446f308672300c2"
+    },
+    {
+      "bytes": 549,
+      "device": 16777232,
+      "inode": 108292069,
+      "member": "producer-evidence/tantivy-ios-arm64-native-symbols.command.json",
+      "mtimeNS": 1796271585815051300,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/tantivy-ios-arm64-native-symbols.command.json",
+      "originalUID": 501,
+      "sha256": "56b6482ce767c29c67a858a47149c6aef3b8be9e05e997cf491e2401880ca444"
+    },
+    {
+      "bytes": 4577490,
+      "device": 16777232,
+      "inode": 108292068,
+      "member": "producer-evidence/tantivy-ios-arm64-native-symbols.log",
+      "mtimeNS": 1796271584815432000,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/tantivy-ios-arm64-native-symbols.log",
+      "originalUID": 501,
+      "sha256": "8f3d1325be04a2536246233f05132a024462397172af80a341c546fa9c8ec2d1"
+    },
+    {
+      "bytes": 568,
+      "device": 16777232,
+      "inode": 108292067,
+      "member": "producer-evidence/tantivy-ios-arm64-original-symbols.command.json",
+      "mtimeNS": 1796271584670589000,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/tantivy-ios-arm64-original-symbols.command.json",
+      "originalUID": 501,
+      "sha256": "0c2f8b9bc5ee463021225bc02c60068d6dc025bce4cba6733824ddb0e89b8a36"
+    },
+    {
+      "bytes": 4577490,
+      "device": 16777232,
+      "inode": 108292066,
+      "member": "producer-evidence/tantivy-ios-arm64-original-symbols.log",
+      "mtimeNS": 1796271583645505300,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/tantivy-ios-arm64-original-symbols.log",
+      "originalUID": 501,
+      "sha256": "8f3d1325be04a2536246233f05132a024462397172af80a341c546fa9c8ec2d1"
+    },
+    {
+      "bytes": 555,
+      "device": 16777232,
+      "inode": 108292078,
+      "member": "producer-evidence/tantivy-ios-arm64-sim-native-symbols.command.json",
+      "mtimeNS": 1796271588420011000,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/tantivy-ios-arm64-sim-native-symbols.command.json",
+      "originalUID": 501,
+      "sha256": "83c3920b30e312242f6540e768e5ad3eceb5a630be9a8865a3825c6c24db61ff"
+    },
+    {
+      "bytes": 4569074,
+      "device": 16777232,
+      "inode": 108292077,
+      "member": "producer-evidence/tantivy-ios-arm64-sim-native-symbols.log",
+      "mtimeNS": 1796271587402504400,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/tantivy-ios-arm64-sim-native-symbols.log",
+      "originalUID": 501,
+      "sha256": "7bb681ae14803d7802e80d68ed990931f13134aac6285db6d2e13c5ba69a7021"
+    },
+    {
+      "bytes": 577,
+      "device": 16777232,
+      "inode": 108292076,
+      "member": "producer-evidence/tantivy-ios-arm64-sim-original-symbols.command.json",
+      "mtimeNS": 1796271587247154400,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/tantivy-ios-arm64-sim-original-symbols.command.json",
+      "originalUID": 501,
+      "sha256": "fb63879e001a35d014d5ac37b7b4a9fd21739c59159d113d3c74096e94b811d3"
+    },
+    {
+      "bytes": 4569074,
+      "device": 16777232,
+      "inode": 108292075,
+      "member": "producer-evidence/tantivy-ios-arm64-sim-original-symbols.log",
+      "mtimeNS": 1796271586191729000,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/tantivy-ios-arm64-sim-original-symbols.log",
+      "originalUID": 501,
+      "sha256": "7bb681ae14803d7802e80d68ed990931f13134aac6285db6d2e13c5ba69a7021"
+    },
+    {
+      "bytes": 379,
+      "device": 16777232,
+      "inode": 108292025,
+      "member": "producer-evidence/xcode-version.command.json",
+      "mtimeNS": 1796271581694277600,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/xcode-version.command.json",
+      "originalUID": 501,
+      "sha256": "9d2c1e761f7499854d8f720082c00a4d80476b12e5b2c4c81e5245c698b45f04"
+    },
+    {
+      "bytes": 33,
+      "device": 16777232,
+      "inode": 108292024,
+      "member": "producer-evidence/xcode-version.log",
+      "mtimeNS": 1796271580911650600,
+      "originalGID": 20,
+      "originalMode": "0o644",
+      "originalPath": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator/evidence/xcode-version.log",
+      "originalUID": 501,
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    }
+  ],
+  "copiedOriginalToolNames": [
+    "materialize_source.py",
+    "materialize_assets.py",
+    "assets-profile.json",
+    "module_graph.py",
+    "source-manifest.json",
+    "qualified-mvs.json",
+    "qualified-workspace.sum",
+    "materialize_pro02.py",
+    "pro02-profile.json",
+    "materialize_source_binding.py",
+    "source-binding-profile.json",
+    "materialize_managed_structural.py",
+    "managed-structural-profile.json",
+    "materialize_managed_network.py",
+    "managed-network-profile.json",
+    "materialize_managed_complete.py",
+    "managed-complete-profile.json",
+    "runtime_managed_network_go.py"
+  ],
+  "historicalPreparedFiles": {
+    "managed-preparation.json": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/managed-preparation.json",
+      "bytes": 2033,
+      "sha256": "987f64793230ee85c1c0d95e667fb097410c2f6ba07150e39a5013108d8217de",
+      "mode": 420,
+      "uid": 501
+    },
+    "native-dependencies.tar.gz": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/native-dependencies.tar.gz",
+      "bytes": 55038316,
+      "sha256": "a20d84bcffa31bab35909ad0555142ec5b1f54f07c1482fb023675ad81309159",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/assets-profile.json": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/assets-profile.json",
+      "bytes": 3914,
+      "sha256": "2eb2776026181cdb59fffe480124635c5cfa608b44f8f355883299d4a16a40c5",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/go": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/go",
+      "bytes": 555,
+      "sha256": "4f73d61387d14f45ec4aa695b358c0eaa7559efbd7e3d4bed1dc3d0c77bb29ba",
+      "mode": 493,
+      "uid": 501
+    },
+    "tools/gobind": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/gobind",
+      "bytes": 8884354,
+      "sha256": "d397cfbb82d4153da1c8bcc555b6727df73941e18ebf253bd7e7fef0b7097b49",
+      "mode": 493,
+      "uid": 501
+    },
+    "tools/gomobile": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/gomobile",
+      "bytes": 12851922,
+      "sha256": "0c4a6b320b46b269e620e90a524746642d9d411b5853081c77aab3083b72017f",
+      "mode": 493,
+      "uid": 501
+    },
+    "tools/managed-complete-profile.json": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/managed-complete-profile.json",
+      "bytes": 29457,
+      "sha256": "8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/managed-network-profile.json": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/managed-network-profile.json",
+      "bytes": 19582,
+      "sha256": "8db4138f0affe702ddc50bb6ddf9f499ef1cfa2db8ec3fa348c53622c43006a2",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/managed-structural-profile.json": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/managed-structural-profile.json",
+      "bytes": 87485,
+      "sha256": "b1f475ac1adfad36522b65b4fff0a78ca4a56ef49005e9bb528f75f1a02956d2",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/materialize_assets.py": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/materialize_assets.py",
+      "bytes": 3923,
+      "sha256": "95bd2e792f08bb1d4540f4c41c3a90fee75ac432e1de7fc3b76957c2b9c68b69",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/materialize_managed_complete.py": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/materialize_managed_complete.py",
+      "bytes": 5549,
+      "sha256": "2a36c08f6e5df59e5f8f0dc68a4bbda7c095ba6d08f3e6904f54cde8b1db2010",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/materialize_managed_network.py": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/materialize_managed_network.py",
+      "bytes": 5086,
+      "sha256": "d44b2308be46a7c8d29ceb1c530b4dad6dfdeaf3d123f2a2ee81de12302b3aa9",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/materialize_managed_structural.py": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/materialize_managed_structural.py",
+      "bytes": 4696,
+      "sha256": "b91135051f4318ef063df6ecbc53fcb9f646f0eb5a8102805698709f47d007a7",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/materialize_pro02.py": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/materialize_pro02.py",
+      "bytes": 4471,
+      "sha256": "ae7c381c2becd5090fec284b383ff0565747e6b6398e45dbe29ab5c638090d9f",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/materialize_source.py": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/materialize_source.py",
+      "bytes": 10027,
+      "sha256": "f92c256f18180c28d0dd98e8afa82c3b0d251970a60116c10f5b5e5bbf82e207",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/materialize_source_binding.py": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/materialize_source_binding.py",
+      "bytes": 4621,
+      "sha256": "51b9f617fc188a401cd7c89e7a4a04db0f5bfe92c5ef68270ae3e58d133c5388",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/module_graph.py": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/module_graph.py",
+      "bytes": 5105,
+      "sha256": "9828a432d08266e9a18575bae59ee9023239e1e670908ca0ebe18cf715c595a6",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/pro02-profile.json": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/pro02-profile.json",
+      "bytes": 2855,
+      "sha256": "462845419473b5e18e79ea0292d8915923dc85b1bea9e462e41489ae08a0504f",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/qualified-mvs.json": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/qualified-mvs.json",
+      "bytes": 234429,
+      "sha256": "a2c518a3053d2c27ba77d9bcd792d27dcc8eb7621dac20c1e2e260c9da630be9",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/qualified-workspace.sum": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/qualified-workspace.sum",
+      "bytes": 28423,
+      "sha256": "161b3540da802c569e9a71805c179abebe2e258c9e93f5ba46dadd643c666023",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/runtime_managed_network_go.py": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/runtime_managed_network_go.py",
+      "bytes": 10804,
+      "sha256": "541d3e1b52493f4e4cd5c7d31c6b033ff7055c0e4da3f29c488a15979e670953",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/source-binding-profile.json": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/source-binding-profile.json",
+      "bytes": 51537,
+      "sha256": "89393cabef49e81d4d4d5cf45a489a56b68d3d00bbeb426bfde00b089905cd45",
+      "mode": 420,
+      "uid": 501
+    },
+    "tools/source-manifest.json": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/tools/source-manifest.json",
+      "bytes": 983760,
+      "sha256": "d17898cb6e5c5e88b82d96982a806c9958f643898221d34f5bb13204e25bb852",
+      "mode": 420,
+      "uid": 501
+    },
+    "workspace/go.work": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/workspace/go.work",
+      "bytes": 368,
+      "sha256": "67150eb2908fc4072b5299542db23100feb4f3ffbc76397e6d9cd7e3186bfd3a",
+      "mode": 420,
+      "uid": 501
+    },
+    "workspace/go.work.sum": {
+      "path": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/workspace/go.work.sum",
+      "bytes": 28423,
+      "sha256": "161b3540da802c569e9a71805c179abebe2e258c9e93f5ba46dadd643c666023",
+      "mode": 420,
+      "uid": 501
+    }
+  },
+  "originalKnownProcessIdentityCount": 181,
+  "bounds": {
+    "maximumSeconds": 120,
+    "receiptReserveSeconds": 15,
+    "maximumPriorObservationAgeSeconds": 300,
+    "maximumTemporaryNodes": 4096,
+    "maximumTemporaryDepth": 16,
+    "maximumTemporaryAllocatedBytes": 2147483648,
+    "maximumEvidenceBytes": 16777216,
+    "maximumJSONBytes": 8388608,
+    "maximumMetadataCommandSeconds": 10,
+    "maximumSliceChildren": 16
+  },
+  "sourceWitnesses": {
+    "originalProducer": {
+      "path": "Tools/ManagedDocuments/ProductNative/build_managed_network_apple.py",
+      "bytes": 24631,
+      "relevantLines": [
+        303,
+        306,
+        307,
+        308
+      ],
+      "meaning": "Original phase/tmp is the exclusive TMPDIR/GOTMPDIR; prepared inputs and external caches are separate.",
+      "sha256": "392f159a931f905cb3721190680149a08fb4e357e03d275172df4f6bb3d56951"
+    },
+    "originalR5": {
+      "path": "Tools/ManagedDocuments/ProductNative/CompleteRunner/run_managed_complete.py",
+      "bytes": 44740,
+      "sha256": "816a03f9ea99d15ae96a9f8130ac3552c03a038344bbd4829aad218cefd5d90b",
+      "callee": "verify_prepared_reuse"
+    },
+    "originalGuard": {
+      "path": "Tools/ManagedDocuments/ProductNative/CompleteRunner/owned_producer_guard.py",
+      "bytes": 25482,
+      "sha256": "a82b4be9d0a9f7d696f39d5ec93bcd6e84bff644b81bb64dbad073b83f38198f",
+      "unchangedDefinitions": [
+        "bounded_timeout",
+        "process_snapshot",
+        "process_identity",
+        "require_time"
+      ]
+    },
+    "originalScan": {
+      "path": "/workspace/scratch/0b786099f86d/pro02-control/r4_tmp_cache_duplicate_scan_actual.json",
+      "bytes": 12679,
+      "sha256": "c36ba1a1d4b2f9238060fabf79f121a401a0f5011959cf7efd9cc95c6511910e"
+    },
+    "producerWitness": {
+      "path": "/workspace/scratch/0b786099f86d/pro02-control/r4_tmp_producer_source_witness.json",
+      "bytes": 6800,
+      "sha256": "28931c2ecaffd43844b7930b9d402ae5eaca31018c5d9d75623a17e5c65e0026"
+    },
+    "renameAPI": {
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/stdio.h",
+      "declaration": "int renameatx_np(int, const char *, int, const char *, unsigned int);",
+      "flag": "RENAME_EXCL",
+      "value": 4,
+      "scope": "Descriptor-relative single rename; refuse if unsupported, no non-exclusive fallback."
+    }
+  },
+  "historicalAllocation": {
+    "observedUTC": "2026-12-03T05:02:25.942181+00:00",
+    "rootAllocatedBytes": 1772736512,
+    "temporaryAllocatedBytes": 1285173248,
+    "rootMinusTemporaryBytes": 487563264,
+    "temporaryMembersScanned": 3147,
+    "physicalReclaimBytes": null
+  },
+  "capacityRule": {
+    "admission": "free >= OS + peers + (cap - fullyChargedRootAndIO)",
+    "removalAllocatedBytes": "q",
+    "measuredPhysicalReclaimBytes": "r",
+    "changeInFullCapDeficit": "q - r; at best zero improvement",
+    "ownedCapWorkingRoomImproves": true,
+    "retainedSliceRemainsFullyCharged": true,
+    "renameReclaimBytes": 0
+  },
+  "exclusions": [
+    "source",
+    "tools",
+    "workspace",
+    "native-dependencies.tar.gz",
+    "managed-preparation.json",
+    "go-state",
+    "all producer evidence",
+    "all 41 R4 originals",
+    "I4/O4",
+    "I5/O5",
+    "external Go build and module caches",
+    "Products",
+    "all foreign paths"
+  ],
+  "actualRetirement": null,
+  "actualRename": null,
+  "rootRuntimeAdmission": null
+}

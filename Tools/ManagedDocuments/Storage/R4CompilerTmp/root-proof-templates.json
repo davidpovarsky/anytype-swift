@@ -1,0 +1,78 @@
+{
+  "schema": "pro02-r4-tmp-root-proof-templates-v1",
+  "state": "SOURCE_ONLY_NULL_AUTHORITY",
+  "retirement": {
+    "target": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r5/reuse-proofs/r4-temporary-retirement-root-review.json",
+    "body": {
+      "schema": "pro02-root-r4-compiler-tmp-retirement-v1",
+      "state": null,
+      "actualRetirementResult": null,
+      "actualTerminal": null,
+      "rootSourceReview": null,
+      "independentSourceReview": null,
+      "exactTwoChildrenAndEmptyTmpOnly": null,
+      "all41OriginalsPreserved": null,
+      "all25PreparedFilesPreserved": null,
+      "originalFailureRewritten": false,
+      "retainedSliceFullyChargedInRoot": true,
+      "measuredPhysicalReclaimBytes": null,
+      "observedFreeDeltaBytes": null,
+      "freeDeltaIsNotAttributedPhysicalReclaim": true,
+      "r5Admitted": false
+    }
+  },
+  "mapping": {
+    "target": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r5/reuse-proofs/root-r4-retention-mapping.json",
+    "body": {
+      "schema": "pinkha-r4-prepared-reuse-retention-v1",
+      "state": null,
+      "root": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3",
+      "originalSlice": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator",
+      "retainedSlice": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/slices/simulator-r4-failed",
+      "nativeCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+      "sourceManifestSHA256": "9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f",
+      "originalFailureSHA256": "88a194baec1685931675d6cd4143cb97a9d6303938b0ee88f1b2bfffcd612de2",
+      "originalProcessSHA256": "4dd147999e73d7a09d5a526950177ee9525c01497de224e153494bb60bb616f5",
+      "sourceAfterSHA256": "e20dc5a4bd259166d869864613c939cdbd6e244681478489871e81a290f921e5",
+      "custodyIndexSHA256": "d39e96bb6c5db0965b72abcd484bac8c5928ef5e3fa2deb8f91854518449f1a6",
+      "retainedSliceFullyChargedInRoot": true,
+      "originalFailureRewritten": false,
+      "nativeArtifactQualified": false,
+      "retainedSliceChildNames": null,
+      "temporaryDisposition": "RETIRED_BY_SEPARATE_ROOT_QUALIFIED_ACTION",
+      "temporaryRetirementQualification": null,
+      "actualMappingResult": null,
+      "actualTerminal": null
+    }
+  },
+  "preparation": {
+    "target": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r5/reuse-proofs/r4-preparation-current-inventory.json",
+    "body": {
+      "schema": "pinkha-r4-prepared-reuse-current-inventory-v1",
+      "state": null,
+      "uid": 501,
+      "root": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3",
+      "producerCommit": "f466fb5e9544327c8a748e1ddb5336a23cde1412",
+      "nativeCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+      "sourceManifestSHA256": "9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f",
+      "sourceAfterSHA256": "e20dc5a4bd259166d869864613c939cdbd6e244681478489871e81a290f921e5",
+      "retentionMappingSHA256": null,
+      "observedUTC": null,
+      "files": null,
+      "actualMappingResult": null,
+      "actualTerminal": null
+    }
+  },
+  "rootOnlyStateTransitions": {
+    "retirement": "ROOT_QUALIFIED_R4_COMPILER_TMP_RETIREMENT",
+    "mapping": "ROOT_QUALIFIED_R4_RETENTION_MAPPING",
+    "preparation": "ROOT_QUALIFIED_R4_PREPARATION_CURRENT_INVENTORY"
+  },
+  "fillRules": [
+    "Review genuine exit/terminal, unchanged 41 originals and 25 prepared inputs, exact action journal and current observations before qualifying.",
+    "Mapping state cannot be filled before successful exclusive rename and postchecks.",
+    "Preparation files are exactly the 25 seven-field pins returned by the actual protectedAfter result; never copy historical hashes as a current observation.",
+    "Write mapping first; hash its exact final bytes and join that SHA into preparation. Preparation observedUTC retains actual observation time, maximum age 900 seconds at R5 intake.",
+    "No compiler, producer, native, Apple or UIKit acceptance is implied."
+  ]
+}
