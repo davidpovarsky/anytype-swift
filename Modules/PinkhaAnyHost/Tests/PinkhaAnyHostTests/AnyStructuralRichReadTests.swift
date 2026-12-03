@@ -14,7 +14,10 @@ final class AnyStructuralRichReadTests: XCTestCase {
     }
 
     private func decode(_ value: AnyJSON) throws -> AnyStructuralRichReadObservation {
-        let editor = try XCTUnwrap(value["Window"]?["Editor"])
+        // Bind every adversarial response to the ORIGINAL native fixture scope,
+        // so a missing Window reaches the production decoder under assertion.
+        let original = try nativeValue()
+        let editor = try XCTUnwrap(original["Window"]?["Editor"])
         let workspace = try AnyTorahWorkspace(accountID: "rich-read-decoder-fixture-account",
             spaceID: editor.requireString("SpaceID"))
         return try .init(value, workspace: workspace, objectID: editor.requireString("ObjectID"))
