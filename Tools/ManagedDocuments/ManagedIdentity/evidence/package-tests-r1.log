@@ -1,0 +1,69 @@
+Building for debugging...
+[Pre-planning 1 / 95]
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] PinkhaManagedIdentity
+[38 / 93]
+[41 / 93]
+[47 / 93]
+[49 / 93]
+[53 / 93]
+[55 / 93]
+[58 / 93]
+[62 / 93]
+[64 / 93]
+[65 / 93]
+[69 / 93] PinkhaManagedIdentity
+[77 / 93] PinkhaManagedIdentity
+[83 / 94] PinkhaManagedIdentityTests-product
+[94 / 128]
+[102 / 128]
+[104 / 128]
+[107 / 128]
+[110 / 128]
+[111 / 128]
+[113 / 128]
+[114 / 128]
+[117 / 128] PinkhaManagedIdentityTests-product
+[122 / 128] PinkhaManagedIdentityTests-product
+/Users/m1/builds/pro02-managed-identity-c94-20261201/PinkhaManagedIdentity/Tests/PinkhaManagedIdentityTests/ManagedIdentityTests.swift:94:9: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m92 |[0;0m         let scope = try scope(), record = try credential(scope), provider = Provider()
+ [0;36m93 |[0;0m         _ = try await AnyManagedIdentityRecovery.enroll(record, consent: consent(scope), provider: provider)
+ [0;36m94 |[0;0m         try await provider.revoke(record.binding)
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m95 |[0;0m         await expect(.revoked) {
+ [0;36m96 |[0;0m             _ = try await AnyManagedIdentityRecovery.enroll(record, consent: self.consent(scope), provider: provider)
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[124 / 128] PinkhaManagedIdentityTests-product
+[125 / 128] PinkhaManagedIdentityTests-product
+Build complete! (12,69 secs)
+Test Suite 'All tests' started at 2026-12-01 15:30:46.433.
+Test Suite 'PinkhaManagedIdentityTests.xctest' started at 2026-12-01 15:30:46.435.
+Test Suite 'ManagedIdentityTests' started at 2026-12-01 15:30:46.435.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testChangedSecretIsRejectedDespiteSameIdentityAndCanonicalStringEquality]' started.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testChangedSecretIsRejectedDespiteSameIdentityAndCanonicalStringEquality]' passed (0.005 seconds).
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testExplicitConsentIsRequiredForBothDisclosures]' started.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testExplicitConsentIsRequiredForBothDisclosures]' passed (0.000 seconds).
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testRecoveredForeignAccountAndScopeAreRejected]' started.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testRecoveredForeignAccountAndScopeAreRejected]' passed (0.001 seconds).
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testRevokedRecoveryCannotBeResurrectedByRetry]' started.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testRevokedRecoveryCannotBeResurrectedByRetry]' passed (0.001 seconds).
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testRoundTripIsExactAndReceiptDoesNotClaimRemoteReplication]' started.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testRoundTripIsExactAndReceiptDoesNotClaimRemoteReplication]' passed (0.001 seconds).
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testUnknownSchemaAndForgedBindingDoNotValidate]' started.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testUnknownSchemaAndForgedBindingDoNotValidate]' passed (0.001 seconds).
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testWriteWithoutMatchingReadbackCannotCompleteEnrollment]' started.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testWriteWithoutMatchingReadbackCannotCompleteEnrollment]' passed (0.001 seconds).
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testWrongProviderIsRejectedBeforeDispatch]' started.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testWrongProviderIsRejectedBeforeDispatch]' passed (0.001 seconds).
+Test Suite 'ManagedIdentityTests' passed at 2026-12-01 15:30:46.447.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.011 (0.012) seconds
+Test Suite 'PinkhaManagedIdentityTests.xctest' passed at 2026-12-01 15:30:46.447.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.011 (0.012) seconds
+Test Suite 'All tests' passed at 2026-12-01 15:30:46.447.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.011 (0.014) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

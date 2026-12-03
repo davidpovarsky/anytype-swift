@@ -1,0 +1,65 @@
+{
+  "schema": "pro02.source-host-discovery-correction/1",
+  "assembledAtUTC": "2026-12-01T20:25:43.578521+00:00",
+  "sourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+  "sourceTree": "523d4a37945e7e5ee9ea1b808104faed8d524eb7",
+  "supersededPreproductionSource": "bf7729c1bf10a39371f8faad84ff11604eb216f5",
+  "nativeBaseline": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "hostSourceAPI": "2918b61e2fd394eb029513bacc457cdfebda64a7",
+  "reason": "Public Host consumes GET /v1/pinkha/capabilities; bf advertised only on bound workspace endpoint. Corrected before any successor native Apple producer.",
+  "globalAndBoundHTTPDiscovery": {
+    "status": "PASS",
+    "test": "TestUnifiedManagedSourceHostCapabilityDiscovery",
+    "testSeconds": 0.25,
+    "logSHA256": "2c1619c37df99275eaca6880afe836dcb4df9ddcf2bce69f78838a2de56db073",
+    "source": "061dde6aa875bd275e1f45ce0763bee6de0d59b1"
+  },
+  "frozenChangedFiles": 47,
+  "individualNativeCohorts": 15,
+  "requiresPreviousSourcePacket": "../SourceV1Candidate/native-source-v1.patch",
+  "requiredPreviousPatchSHA256": "06931aac6ba856324f9f53fa12e960518d899309022126fa252f6e17a03d247f",
+  "incrementalPatchSHA256": "5e5210dc3ae1392bd07eb666ff63cc7e14a654620d7ba44d0617ed6cfdf017d0",
+  "qualifiedNativeSourceV2SHA256": "490b60039e0068ede98f83481ef08aa52de0c0a8a04a9951db754e590dd4d918",
+  "nativeAppleSourceAccepted": false,
+  "genuineRendererAccepted": false,
+  "fullThreeApplicationAcceptance": false,
+  "records": [
+    {
+      "member": "pro02-source-binding-http-20261201/source-capability-discovery-r1-start.json",
+      "bytes": 1061,
+      "sha256": "dd61299da70abd0287a2b8441f4be00db370bd0dd95016ba2c4b9cae566df5a2"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-capability-discovery-r1-result.json",
+      "bytes": 1257,
+      "sha256": "ee375585d947425fb663af829c06cc4a2a20841f61265b1aee8e3460a94e34af"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-capability-discovery-r1.log",
+      "bytes": 5101,
+      "sha256": "2c1619c37df99275eaca6880afe836dcb4df9ddcf2bce69f78838a2de56db073"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "NATIVE_CONTRACT.md",
+      "bytes": 16978,
+      "sha256": "3dcc6c0b05603fc6d00573ee8802ec974e577a6d907018ed9d49eab52546d047"
+    },
+    {
+      "path": "discovery-evidence.zip",
+      "bytes": 3394,
+      "sha256": "da0f4def69c85a16361dcf8d88ca3f43705c46af122d1196d0f7667f7b026d36"
+    },
+    {
+      "path": "native-host-discovery.patch",
+      "bytes": 6511,
+      "sha256": "5e5210dc3ae1392bd07eb666ff63cc7e14a654620d7ba44d0617ed6cfdf017d0"
+    },
+    {
+      "path": "qualified-native-source-v2.json",
+      "bytes": 64297,
+      "sha256": "490b60039e0068ede98f83481ef08aa52de0c0a8a04a9951db754e590dd4d918"
+    }
+  ]
+}

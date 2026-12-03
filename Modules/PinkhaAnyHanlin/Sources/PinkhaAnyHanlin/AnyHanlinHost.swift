@@ -132,6 +132,10 @@ public final class AnyHanlinHost: HanlinHostCancellationDrainSource, PinkhaHanli
         saveBinding?.attach(presentation)
     }
 
+    public func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        try router.installReadOnlyTorah(installation)
+    }
+
     public var missingWriteInstallation: [PinkhaHanlinWriteInstallationRequirement] {
         router.missingWriteInstallation
     }
@@ -185,6 +189,13 @@ public final class AnyHanlinHost: HanlinHostCancellationDrainSource, PinkhaHanli
     }
 
     public func revokeAndDrain() async { await close() }
+
+    public func invalidateAndDrainForHandoff() async throws {
+        invalidate()
+        try await router.invalidateAndDrainForHandoff()
+        let owner = PinkhaHanlinAccountOwner.shared
+        if owner.owns(self) { owner.unregister(session.id) }
+    }
 
     public func close() async {
         invalidate()

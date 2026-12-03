@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "agent": "PRO-02 managed_identity",
+  "contract": "pinkha-managed-source-document-v1",
+  "nativeProductionCommit": "e9e07afeed296ce3cc169e0048df85c2993b6b44",
+  "nativeSourceTip": "e70f66e162df5a1846903b6d9287a172ac36f8d2",
+  "scope": "Synthetic original native SDK execution on Google Cloud; Apple/consumer activation is separate.",
+  "entries": [
+    {
+      "label": "deterministic source peers",
+      "kind": "native peer",
+      "status": "PASS",
+      "head": "b0a31e1d7fe4f6fd9b40e770aaf96e97e48a9261",
+      "log": "/mnt/development/projects/evidence/pro02-source-binding-peer-20261201/source-peer-r2.log",
+      "sha256": "de4055218dc67685864f479f7e6ee6b201f084bdbe847fda09cdcf6910a83441",
+      "owner": "PRO-02 root",
+      "scope": "Actual two original SDK databases; identical and divergent offline forks, original signed historical recovery, local adoption, exact CAS and durable original input.",
+      "verifiedLogPath": "/mnt/development/projects/evidence/pro02-source-binding-peer-20261201/source-peer-r2.log"
+    },
+    {
+      "label": "source asset codec and signed proof",
+      "kind": "component",
+      "status": "PASS",
+      "head": "42b8b8c78c1ef6515ee4442275f0d816058cb96b",
+      "directory": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/source-assets-r1",
+      "logSHA256": "015345f88530273dcb281610562a695f68192d9c2d5c6278790e17ee9a6d6256",
+      "scope": "Two focused source-asset proof/codec cases; real 4MiB encoded payload, exact signed original metadata/body binding, original ordinary-input limit retained.",
+      "verifiedLogPath": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/source-assets-r1/run.log",
+      "recordedResult": {
+        "source": "42b8b8c78c1ef6515ee4442275f0d816058cb96b",
+        "exit": 0,
+        "elapsedSeconds": 28.771573066711426,
+        "ended": 1796149071.298416,
+        "logSha256": "015345f88530273dcb281610562a695f68192d9c2d5c6278790e17ee9a6d6256"
+      }
+    },
+    {
+      "label": "source assets over original P2P",
+      "kind": "native peer",
+      "status": "PASS",
+      "head": "46fa911500c961c21e7a3b295f23b6955c58a1af",
+      "directory": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/peer-r2",
+      "logSHA256": "98741459c0d1065985e07dc963ae2e8ebe3c6adea5821d61c564f2c84ecec853",
+      "selector": "TestUnifiedManagedSourceAssetsAcrossPeers",
+      "testSeconds": 21.25,
+      "scope": "Actual incompressible 4MiB transfer, exact retry/no duplicate, differing-body conflict, retired owner refusal, cold receiver offline reopen, structure edit preserves identity/assets, prospective byte-capacity rejection before append, incomplete source bootstrap refusal.",
+      "verifiedLogPath": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/peer-r2/run.log",
+      "recordedResult": {
+        "source": "46fa911500c961c21e7a3b295f23b6955c58a1af",
+        "exit": 0,
+        "elapsedSeconds": 144.102441072464,
+        "ended": 1796151537.2170367,
+        "logSha256": "98741459c0d1065985e07dc963ae2e8ebe3c6adea5821d61c564f2c84ecec853"
+      }
+    },
+    {
+      "label": "prospective candidate capacity",
+      "kind": "component",
+      "status": "PASS",
+      "head": "9303a6c984b1c4e9a3359c72f2f5aee979896d17",
+      "directory": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/capacity-r1",
+      "logSHA256": "809cde8fc73e3940be6c04dacded330651b4956d88830585ac4686d117870f1b",
+      "selector": "TestManagedSourceCapacityNeverCheckpointsAnUnreadableCandidate",
+      "subcases": 6,
+      "scope": "Exact byte/node limits, stale parent and cancellation refuse before checkpoint callback.",
+      "verifiedLogPath": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/capacity-r1/run.log",
+      "recordedResult": {
+        "source": "9303a6c984b1c4e9a3359c72f2f5aee979896d17",
+        "exit": 0,
+        "elapsedSeconds": 21.844293355941772,
+        "ended": 1796151662.4857793,
+        "logSha256": "809cde8fc73e3940be6c04dacded330651b4956d88830585ac4686d117870f1b"
+      }
+    },
+    {
+      "label": "stream proof independent cases and service compile",
+      "kind": "component",
+      "status": "PARTIAL_REUSED",
+      "head": "e9e07afeed296ce3cc169e0048df85c2993b6b44",
+      "directory": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r1",
+      "logSHA256": "87b430e9e9cc026857eed20749eb0abb77f5e8a5246a6eadfb7fa04f15df01b4",
+      "acceptedSelectors": [
+        "TestManagedSourceReadStreamRejectsContradictorySignedBootstrap",
+        "TestManagedSourceReadStreamDoesNotStopAtFirstAssetMatch",
+        "TestManagedSourceReadMetadataBoundDoesNotRetryAsHistoryOverflow"
+      ],
+      "scope": "Only these three independent functions and original object/spaceimpl compile are accepted from this run. Native fixture main function failed; its negative subcases are not counted.",
+      "verifiedLogPath": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r1/run.log",
+      "recordedResult": {
+        "source": "e9e07afeed296ce3cc169e0048df85c2993b6b44",
+        "exit": 1,
+        "elapsedSeconds": 31.84985041618347,
+        "ended": 1796152984.8996227,
+        "logSha256": "87b430e9e9cc026857eed20749eb0abb77f5e8a5246a6eadfb7fa04f15df01b4"
+      }
+    },
+    {
+      "label": "actual native streaming signature and authority",
+      "kind": "component",
+      "status": "PASS",
+      "head": "e70f66e162df5a1846903b6d9287a172ac36f8d2",
+      "directory": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r2",
+      "logSHA256": "b9b71bb47ba05ff3da4025282d96814d46f233624ab76a870f905bf6726aa855",
+      "selector": "TestManagedSourceReadStreamNativeSignatureScopeAndCompletion",
+      "subcases": 8,
+      "testSeconds": 0.52,
+      "scope": "Original native DB/tree/signature/ACL. Valid complete proof, real storage truncation/corrupt/repeated order/cancellation, ACL generation advance, revocation, foreign account. Fixture observer is below the original storage guard.",
+      "verifiedLogPath": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r2/run.log",
+      "recordedResult": {
+        "source": "e70f66e162df5a1846903b6d9287a172ac36f8d2",
+        "exit": 0,
+        "elapsedSeconds": 10.909640550613403,
+        "ended": 1796153153.903634,
+        "logSha256": "b9b71bb47ba05ff3da4025282d96814d46f233624ab76a870f905bf6726aa855"
+      }
+    },
+    {
+      "label": "oversized offline union keeps verified reads",
+      "kind": "native peer",
+      "status": "PASS",
+      "head": "48d485f8a04a58c1db2530d3df312ead739705ee",
+      "directory": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/union-peer-r1",
+      "logSHA256": "ffc1bab3c02b694411c92a43b537a78ed918ed0e545db7866c608bdea69229cd",
+      "selector": "TestUnifiedManagedSourceOfflineUnionRetainsVerifiedReads",
+      "testSeconds": 32.82,
+      "scope": "Two actual isolated offline original peers each attach two 4MiB bodies. Reconnected union exceeds full proof budget. Both peers retain exact identity, body and all independently verified asset bytes; inspection unavailable/no ACK/no currentReference. Full import recovery/resolve/new append refuse capacity. Cold receiver alone retains verified reads.",
+      "verifiedLogPath": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/union-peer-r1/run.log",
+      "recordedResult": {
+        "source": "48d485f8a04a58c1db2530d3df312ead739705ee",
+        "exit": 0,
+        "elapsedSeconds": 93.22614598274231,
+        "ended": 1796153429.2642853,
+        "logSha256": "ffc1bab3c02b694411c92a43b537a78ed918ed0e545db7866c608bdea69229cd"
+      }
+    }
+  ],
+  "independentReview": {
+    "agent": "contracts_audit",
+    "commit": "e9e07afeed296ce3cc169e0048df85c2993b6b44",
+    "result": "No new blocking issue in inspected source; review is not execution acceptance."
+  },
+  "limitations": [
+    "No remoteReplicated acknowledgement from local commit or adoption.",
+    "No claim that local capacity fences reserve global offline capacity.",
+    "Identity-only oversized-history inspection has no currentReference or operation ACK; mutation/import/recovery remain bounded.",
+    "No source-v1 Apple native execution recorded here.",
+    "No three-app consumer release/authority activation or real user migration authorized by this evidence.",
+    "Existing creation-v2/encrypted acceptance inputs were not rerun."
+  ],
+  "assembledUTC": "2026-12-01T19:49:58.449286+00:00",
+  "documentationCommit": "123a6dd5b0c649b9f408bb6255dd789ebca08a64"
+}

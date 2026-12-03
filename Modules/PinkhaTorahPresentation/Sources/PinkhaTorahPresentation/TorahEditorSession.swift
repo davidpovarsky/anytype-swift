@@ -135,6 +135,7 @@ public final class TorahEditorSession {
     public struct SearchResult: Identifiable, Hashable {
         public let id: String
         public let scope: SearchScope
+        public let providerID: String
         public let providerValue: String
         public let labelHe: String?
         public let labelEn: String?
@@ -143,8 +144,9 @@ public final class TorahEditorSession {
 
         public init(id: String, scope: SearchScope, providerValue: String,
                     labelHe: String?, labelEn: String?, fallbackTitle: String,
-                    fallbackSubtitle: String?) {
+                    fallbackSubtitle: String?, providerID: String = "sefaria") {
             self.id = id; self.scope = scope; self.providerValue = providerValue
+            self.providerID = providerID
             self.labelHe = labelHe; self.labelEn = labelEn
             self.fallbackTitle = fallbackTitle; self.fallbackSubtitle = fallbackSubtitle
         }
@@ -205,6 +207,10 @@ public final class TorahEditorSession {
     public let objectId: String
     public let workspace: AnytypeTorahWorkspace
     public let repository: TorahInspectorRepository
+    private let sourceSearchAllowsNetwork: Bool
+    private let sourceCorpus: TorahInspectorCorpusCapability?
+    private let sourceSearchOwnerID: String?
+    private let sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)?
 
     public var selection: TorahInspectorSelection?
     public var selectedTool: TorahStudyToolID = .commentaries
@@ -246,13 +252,22 @@ public final class TorahEditorSession {
         objectId: String,
         workspace: AnytypeTorahWorkspace,
         associations: any TorahAssociationSnapshotRepository,
-        notesService: any TorahEditorNotesService
+        notesService: any TorahEditorNotesService,
+        sourceRegistry: TorahInspectorCore.TorahProviderRegistry? = nil,
+        allowNetwork: Bool = false,
+        corpus: TorahInspectorCorpusCapability? = nil,
+        sourceSearchOwnerID: String? = nil,
+        sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)? = nil
     ) {
         self.spaceId = spaceId
         self.objectId = objectId
         self.workspace = workspace
         self.associations = associations
         self.notesService = notesService
+        self.sourceSearchAllowsNetwork = allowNetwork
+        self.sourceCorpus = corpus
+        self.sourceSearchOwnerID = sourceSearchOwnerID
+        self.sourceSearchValidateHost = sourceSearchValidateHost
         self.associationContext = TorahAssociationContext(
             spaceId: spaceId, objectId: objectId, scope: .document
         )
@@ -263,7 +278,9 @@ public final class TorahEditorSession {
             },
             relatedDocumentsFetcher: { [notesService] selection in
                 try await notesService.relatedDocuments(for: selection)
-            }
+            },
+            sourceRegistry: sourceRegistry,
+            allowNetwork: allowNetwork
         )
     }
 
@@ -322,7 +339,7 @@ public final class TorahEditorSession {
         let actionEpoch = noteActionEpoch
         let inspectorSelectionID = selection?.id
         let insertSource = makeInspectorSourceInsertionAction()
-        return TorahInspectorHostActions(
+        var actions = TorahInspectorHostActions(
             onClose: { [weak self] in
                 guard let self, self.isCurrentNoteAction(epoch: actionEpoch, selectionID: inspectorSelectionID) else { return }
                 self.inspectorDidDismiss()
@@ -364,6 +381,51 @@ public final class TorahEditorSession {
             },
             showsCloseButton: true
         )
+        // The existing policy remains the final execution authority as well.
+        // A read-only original document should not offer a silent Add action
+        // or unlink controls that its native owner cannot perform.
+        let permitsChanges = canEditAssociations
+        if !permitsChanges || !isActiveDocument {
+            actions.onAddNote = nil
+            actions.onDeleteNote = nil
+            actions.onUnlinkRelatedDocument = nil
+        }
+        return actions
+    }
+
+    /// Search belongs to this original document/presentation intention. Public
+    /// corpus provenance is not permission to read or mutate native documents.
+    public func unifiedSourceSearch(theme: TorahInspectorTheme = .native) -> TorahInspectorSearchCapability? {
+        guard isActiveDocument, let selection, let registry = repository.sourceRegistry,
+              let sourceSearchOwnerID, let validateHost = sourceSearchValidateHost else { return nil }
+        let documentEpoch = documentActionEpoch
+        let inspectorEpoch = noteActionEpoch
+        let selectionID = selection.id
+        let context = associationContext
+        let originalHost = presentationHost
+        let originalRepository = repository
+        let identity = [sourceSearchOwnerID, spaceId, objectId,
+            String(describing: ObjectIdentifier(self)), String(describing: ObjectIdentifier(repository)),
+            String(documentEpoch), String(inspectorEpoch), context.id, selectionID,
+            String(describing: originalHost)]
+        guard let encoded = try? JSONEncoder().encode(identity) else { return nil }
+        return TorahInspectorSearchCapability(registry: registry, ownerID: encoded.base64EncodedString(),
+            allowNetwork: sourceSearchAllowsNetwork, corpus: sourceCorpus, theme: theme) { [weak self] in
+                guard let self,
+                      self.isCurrentNoteAction(epoch: inspectorEpoch, selectionID: selectionID),
+                      self.documentActionEpoch == documentEpoch, self.associationContext == context,
+                      self.presentationHost == originalHost, self.repository === originalRepository else {
+                    throw SessionError.staleDocument
+                }
+                try self.validate(context: context)
+                try validateHost()
+                guard self.isCurrentNoteAction(epoch: inspectorEpoch, selectionID: selectionID),
+                      self.documentActionEpoch == documentEpoch, self.associationContext == context,
+                      self.presentationHost == originalHost, self.repository === originalRepository else {
+                    throw SessionError.staleDocument
+                }
+                try self.validate(context: context)
+            }
     }
 
     public func installInsertionHandler(
@@ -664,7 +726,7 @@ public final class TorahEditorSession {
         )
         let explicitSection = item.customMetadata?["sectionRef"]?
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        if TorahReferenceUtil.isSegmentRef(canonical) {
+        if item.providerID == "sefaria", TorahReferenceUtil.isSegmentRef(canonical) {
             let section = if let explicitSection, !explicitSection.isEmpty {
                 explicitSection
             } else {
@@ -724,44 +786,63 @@ public final class TorahEditorSession {
         }
     }
 
-    public func search(query: String, scope: SearchScope) async throws -> [SearchResult] {
+    public var defaultSearchProviderID: String { workspace.defaultProviderID }
+
+    public func searchProviderIDs(for scope: SearchScope? = nil) -> [String] {
+        switch scope {
+        case .references: workspace.referenceProviderIDs
+        case .topics: workspace.topicProviderIDs
+        case .words: workspace.lexicalProviderIDs
+        case nil: Set(workspace.referenceProviderIDs + workspace.topicProviderIDs + workspace.lexicalProviderIDs).sorted()
+        }
+    }
+
+    public func searchScopes(providerID: String) -> [SearchScope] {
+        SearchScope.allCases.filter { searchProviderIDs(for: $0).contains(providerID) }
+    }
+
+    public func search(query: String, scope: SearchScope, providerID: String? = nil) async throws -> [SearchResult] {
+        let providerID = providerID ?? workspace.defaultProviderID
         switch scope {
         case .references:
-            try await workspace.suggestReferences(query).map {
+            return try await workspace.suggestReferences(query, providerID: providerID).map {
                 let isHebrew = TorahAssociationDisplayFormatter.containsHebrew($0.label)
                 return SearchResult(
-                    id: "reference:\($0.id)",
+                    id: "\(providerID):reference:\($0.id)",
                     scope: .references,
                     providerValue: $0.id,
                     labelHe: isHebrew ? $0.label : nil,
                     labelEn: isHebrew ? $0.id : $0.label,
                     fallbackTitle: $0.label,
-                    fallbackSubtitle: nil
+                    fallbackSubtitle: nil,
+                    providerID: providerID
                 )
             }
         case .topics:
-            try await workspace.suggestTopics(query).map {
+            return try await workspace.suggestTopics(query, providerID: providerID).map {
                 SearchResult(
-                    id: "topic:\($0.id)",
+                    id: "\(providerID):topic:\($0.id)",
                     scope: .topics,
                     providerValue: $0.id,
                     labelHe: $0.labelHe,
                     labelEn: $0.labelEn,
                     fallbackTitle: $0.displayTitle,
-                    fallbackSubtitle: nil
+                    fallbackSubtitle: nil,
+                    providerID: providerID
                 )
             }
         case .words:
-            try await workspace.suggestWords(query).map {
+            return try await workspace.suggestWords(query, providerID: providerID).map {
                 let isHebrew = TorahAssociationDisplayFormatter.containsHebrew($0.headword)
                 return SearchResult(
-                    id: "word:\($0.id)",
+                    id: "\(providerID):word:\($0.id)",
                     scope: .words,
                     providerValue: $0.surface,
                     labelHe: isHebrew ? $0.headword : nil,
                     labelEn: isHebrew ? $0.description : $0.headword,
                     fallbackTitle: $0.headword,
-                    fallbackSubtitle: $0.lexicon
+                    fallbackSubtitle: $0.lexicon,
+                    providerID: providerID
                 )
             }
         }
@@ -791,16 +872,16 @@ public final class TorahEditorSession {
         guard result.scope == .references else {
             throw TorahError.referenceTooBroad
         }
-        let resolved = try await workspace.resolveReference(result.providerValue)
+        let resolved = try await workspace.resolveReference(result.providerValue, providerID: result.providerID)
         try Task.checkCancellation()
-        return try Self.inspectorSelection(for: resolved)
+        return try Self.inspectorSelection(for: resolved, providerID: result.providerID)
     }
 
     public func openResolvedReferenceFromStandaloneSearch(_ selection: TorahInspectorSelection) {
         presentInspector(selection: selection, entryMode: .sourceReader)
     }
 
-    public static func inspectorSelection(for resolved: ResolvedReference) throws -> TorahInspectorSelection {
+    public static func inspectorSelection(for resolved: ResolvedReference, providerID: String = "sefaria") throws -> TorahInspectorSelection {
         let displayMetadata = TorahReferenceDisplayMetadata(
             english: resolved.labelEn,
             hebrew: resolved.labelHe
@@ -810,17 +891,17 @@ public final class TorahEditorSession {
                 throw TorahError.referenceTooBroad
             }
             return TorahInspectorSelection(
-                providerID: "sefaria",
+                providerID: providerID,
                 canonicalRef: sectionRef,
                 scope: .section,
                 displayMetadata: displayMetadata
             )
         }
 
-        if TorahReferenceUtil.isSegmentRef(resolved.canonical) {
+        if providerID == "sefaria", TorahReferenceUtil.isSegmentRef(resolved.canonical) {
             let sectionRef = TorahReferenceUtil.sectionRef(from: resolved.canonical)
             return TorahInspectorSelection(
-                providerID: "sefaria",
+                providerID: providerID,
                 canonicalRef: sectionRef,
                 preferredSegmentRef: resolved.canonical,
                 scope: .segment,
@@ -829,7 +910,7 @@ public final class TorahEditorSession {
         }
 
         return TorahInspectorSelection(
-            providerID: "sefaria",
+            providerID: providerID,
             canonicalRef: resolved.canonical,
             scope: .section,
             displayMetadata: displayMetadata
@@ -962,6 +1043,8 @@ public final class TorahEditorSession {
             try authorize()
             guard let insertionHandler else { throw SessionError.insertionUnavailable }
             persistenceState = .waiting
+            let transfer = try await workspace.verifySourceTransfer(transfer)
+            try authorize()
             let blockId = try await insertionHandler(transfer, targetBlockId)
             let item = TorahAssociationItem(
                 kind: .ref,
@@ -1024,11 +1107,11 @@ public final class TorahEditorSession {
     ) async throws -> TorahAssociationItem {
         switch result.scope {
         case .references:
-            let resolved = try await workspace.resolveReference(result.providerValue)
+            let resolved = try await workspace.resolveReference(result.providerValue, providerID: result.providerID)
             return TorahAssociationItem(
                 kind: .ref,
                 role: .context,
-                providerID: "sefaria",
+                providerID: result.providerID,
                 externalID: resolved.canonical,
                 canonicalKey: resolved.canonical,
                 labelHe: resolved.labelHe,
@@ -1036,16 +1119,16 @@ public final class TorahEditorSession {
                 rawInput: rawQuery,
                 providerPayload: resolved.payload,
                 createdAt: Date(),
-                customMetadata: TorahReferenceUtil.isSegmentRef(resolved.canonical)
+                customMetadata: result.providerID == "sefaria" && TorahReferenceUtil.isSegmentRef(resolved.canonical)
                     ? ["sectionRef": TorahReferenceUtil.sectionRef(from: resolved.canonical)]
                     : nil
             )
         case .topics:
-            let resolved = try await workspace.resolveTopic(result.providerValue)
+            let resolved = try await workspace.resolveTopic(result.providerValue, providerID: result.providerID)
             return TorahAssociationItem(
                 kind: .topic,
                 role: .context,
-                providerID: "sefaria",
+                providerID: result.providerID,
                 externalID: resolved.slug,
                 canonicalKey: resolved.slug,
                 labelHe: resolved.labelHe ?? "",
@@ -1059,13 +1142,13 @@ public final class TorahEditorSession {
                 createdAt: Date()
             )
         case .words:
-            guard let resolved = try await workspace.resolveWord(result.providerValue).first else {
+            guard let resolved = try await workspace.resolveWord(result.providerValue, providerID: result.providerID).first else {
                 throw SessionError.noResolvedWord
             }
             return TorahAssociationItem(
                 kind: .word,
                 role: .context,
-                providerID: "sefaria",
+                providerID: result.providerID,
                 externalID: resolved.candidate.id,
                 canonicalKey: resolved.candidate.headword,
                 labelHe: TorahAssociationDisplayFormatter.containsHebrew(resolved.candidate.headword)
@@ -1261,6 +1344,7 @@ public final class TorahEditorSession {
         if let torahError = error as? TorahError {
             return TorahStrings.message(for: torahError, locale: effectiveLocale)
         }
+        if let reason = (error as? any LocalizedError)?.errorDescription { return reason }
         return Loc.Pinkha.Torah.Error.backendFailure
     }
 

@@ -1,0 +1,89 @@
+Building for debugging...
+[Computing dependencies]
+[Provisioning 3 / 20]
+[4 / 34] UnifiedDocumentsMigration
+[9 / 38] UnifiedDocumentsMigration
+[10 / 48] PinkhaAnyHost
+[11 / 48] UnifiedDocumentsMigration
+[13 / 48] UnifiedDocumentsMigration
+[18 / 48] UnifiedDocumentsMigration
+[19 / 54] UnifiedDocumentsMigrationTests-product
+[23 / 57] PinkhaAnyHost
+[23 / 58] PinkhaAnyHost
+[26 / 58] PinkhaAnyHost
+[28 / 58] PinkhaAnyHost
+[30 / 58] PinkhaAnyHost
+[32 / 61] PinkhaAnyHost
+[35 / 71] PinkhaAnyHost
+[37 / 71] PinkhaAnyHost
+[38 / 71] PinkhaAnyHost
+[39 / 74] PinkhaAnyHost
+[40 / 74] PinkhaAnyHost
+[41 / 74] PinkhaAnyHost
+[42 / 74] PinkhaAnyHost
+[43 / 74] PinkhaAnyHost
+[44 / 74] PinkhaAnyHost
+[45 / 74] PinkhaAnyHost
+[46 / 74] PinkhaAnyHost
+/Users/m1/builds/pro02-managed-migration-20261201/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift:92:9: [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m90 |[0;0m         let current = try Self.openJournalDirectories(journalFD, parent: journalParent,
+ [0;36m91 |[0;0m             scope: journalScope, captured: capturedDirectories)
+ [0;36m92 |[0;0m         defer { for (_, fd) in current.reversed() { _ = close(fd) } }
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m93 |[0;0m     }
+ [0;36m94 |[0;0m 
+[47 / 74] PinkhaAnyHost
+[49 / 74] PinkhaAnyHost
+[50 / 74] PinkhaAnyHost
+[51 / 74] PinkhaAnyHost
+[52 / 74] PinkhaAnyHost
+[52 / 74]
+[54 / 74] PinkhaAnyHost
+[56 / 74] PinkhaAnyHost
+[58 / 74] UnifiedDocumentsMigration
+[64 / 75] UnifiedDocumentsMigrationTests-product
+[64 / 75] UnifiedDocumentsMigration-product
+[64 / 75] UnifiedDocumentsMigrationTests-product
+[69 / 107]
+[73 / 107]
+[77 / 107]
+[79 / 107]
+[82 / 107]
+[83 / 107]
+[84 / 107]
+[87 / 107]
+[88 / 107]
+[89 / 107]
+[90 / 107]
+[92 / 107]
+[93 / 107]
+[96 / 107] UnifiedDocumentsMigrationTests-product
+[101 / 107] UnifiedDocumentsMigrationTests-product
+[103 / 107] UnifiedDocumentsMigrationTests-product
+[105 / 107] UnifiedDocumentsMigrationTests-product
+Build complete! (24,07 secs)
+Test Suite 'Selected tests' started at 2026-12-01 17:06:20.395.
+Test Suite 'UnifiedDocumentsMigrationTests.xctest' started at 2026-12-01 17:06:20.397.
+Test Suite 'ManagedMigrationTests' started at 2026-12-01 17:06:20.397.
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testAuthorityHoldDenialPrecedesAllManagedWrites]' started.
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testAuthorityHoldDenialPrecedesAllManagedWrites]' passed (0.027 seconds).
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testChangedSourceAndUnicodeBytesRefuseBeforeManagedCreation]' started.
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testChangedSourceAndUnicodeBytesRefuseBeforeManagedCreation]' passed (0.061 seconds).
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testEditedTargetAndCorruptBackupRefuseRollback]' started.
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testEditedTargetAndCorruptBackupRefuseRollback]' passed (0.325 seconds).
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testLostAssetReplyKeepsOriginalCASAcrossProtectedJournalReopen]' started.
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testLostAssetReplyKeepsOriginalCASAcrossProtectedJournalReopen]' passed (0.062 seconds).
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testOriginalJournalKeepsScopeAndImmutableInputs]' started.
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testOriginalJournalKeepsScopeAndImmutableInputs]' passed (0.055 seconds).
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testPreparationAndRollbackAssessmentRetainSourceAndLogicalIdentity]' started.
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testPreparationAndRollbackAssessmentRetainSourceAndLogicalIdentity]' passed (0.058 seconds).
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testTamperedPlanIsRejectedBeforeAuthorityOrCreation]' started.
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testTamperedPlanIsRejectedBeforeAuthorityOrCreation]' passed (0.010 seconds).
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testUnsupportedGraphsAndMissingConsentCauseNoManagedWrites]' started.
+Test Case '-[UnifiedDocumentsMigrationTests.ManagedMigrationTests testUnsupportedGraphsAndMissingConsentCauseNoManagedWrites]' passed (0.008 seconds).
+Test Suite 'ManagedMigrationTests' passed at 2026-12-01 17:06:21.005.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.607 (0.608) seconds
+Test Suite 'UnifiedDocumentsMigrationTests.xctest' passed at 2026-12-01 17:06:21.005.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.607 (0.608) seconds
+Test Suite 'Selected tests' passed at 2026-12-01 17:06:21.005.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.607 (0.610) seconds

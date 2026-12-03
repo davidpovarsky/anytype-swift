@@ -6,16 +6,25 @@ import PinkhaAnyRuntime
 import PinkhaAnyUI
 import PinkhaHanlinCore
 import PinkhaSharing
+import PinkhaManagedIdentity
 
 public enum AnyNativeApplicationError: Error, Equatable, Sendable {
     case busy
     case closed
     case signedOut
     case recoveryBackupRequired
+    case managedRecoveryRequired
     case malformedResponse
     case wrongAccount
     case invalidConfiguration
     case secureStorageUnavailable
+}
+
+/// A verified local provider readback plus a real native account. This receipt
+/// is not a remote replication ACK and contains no signing material.
+public struct AnyNativeManagedAccount: Sendable {
+    public let account: AnyNativeAccount
+    public let recovery: AnyManagedIdentityReceipt
 }
 
 public struct AnyNativeSpace: Identifiable, Sendable, Equatable {
@@ -148,7 +157,9 @@ public actor AnyNativeApplication {
             let credential = try await self.readCredential(id: id)
             return try await self.authenticate(mnemonic: credential.mnemonic,
                 index: credential.derivationIndex, generated: false,
-                preserveBackupRequirement: credential.needsRecoveryBackup, expectedAccountID: id)
+                preserveBackupRequirement: credential.needsRecoveryBackup, expectedAccountID: id,
+                managedRecovery: credential.managedRecovery,
+                pendingManagedRecovery: credential.pendingManagedRecovery)
         }
     }
 
@@ -156,7 +167,11 @@ public actor AnyNativeApplication {
 
     private func authenticate(mnemonic: String?, index: UInt32, generated: Bool,
                               preserveBackupRequirement: Bool = false,
-                              expectedAccountID: String? = nil) async throws -> AnyNativeAccount {
+                              expectedAccountID: String? = nil,
+                              managedRecovery: AnyManagedIdentityBinding? = nil,
+                              pendingManagedRecovery: AnyManagedIdentityBinding? = nil,
+                              pendingManagedScope: AnyManagedIdentityScope? = nil,
+                              pendingManagedProviderID: String? = nil) async throws -> AnyNativeAccount {
         guard let embedded else { throw AnyNativeApplicationError.closed }
         guard account == nil else { throw AnyNativeApplicationError.busy }
         guard pendingCredential == nil else { throw AnyNativeApplicationError.recoveryBackupRequired }
@@ -184,11 +199,33 @@ public actor AnyNativeApplication {
             }
             validatedAccountID = id
             if let expectedAccountID, id != expectedAccountID { throw AnyNativeApplicationError.wrongAccount }
+            let pendingBinding: AnyManagedIdentityBinding?
+            if pendingManagedScope != nil || pendingManagedProviderID != nil {
+                guard let scope = pendingManagedScope, let providerID = pendingManagedProviderID,
+                      scope.networkID == embedded.expectedNetworkID else {
+                    throw AnyManagedIdentityError.wrongNetwork
+                }
+                pendingBinding = try AnyManagedIdentityBinding(providerID: providerID,
+                    scope: scope, accountID: id, derivationIndex: index)
+            } else {
+                pendingBinding = pendingManagedRecovery
+            }
+            guard managedRecovery == nil || pendingBinding == nil else {
+                throw AnyManagedIdentityError.malformedRecord
+            }
+            for managedRecovery in [managedRecovery, pendingBinding].compactMap({ $0 }) {
+                try managedRecovery.validate()
+                guard managedRecovery.accountID == id, managedRecovery.derivationIndex == index,
+                      managedRecovery.scope.networkID == embedded.expectedNetworkID else {
+                    throw AnyManagedIdentityError.wrongAccount
+                }
+            }
             // Preserve a confirmed credential before any cancellation boundary.
             // A persistence failure may expose it only through explicit recovery
             // UI; it never enables document access or an automatic new account.
             let credential = AnyNativeCredential(version: 1, accountID: id, derivationIndex: index,
-                mnemonic: secret, needsRecoveryBackup: generated || preserveBackupRequirement)
+                mnemonic: secret, needsRecoveryBackup: generated || preserveBackupRequirement,
+                managedRecovery: managedRecovery, pendingManagedRecovery: pendingBinding)
             do { try vault.save(credential) }
             catch {
                 pendingCredential = credential
@@ -223,8 +260,16 @@ public actor AnyNativeApplication {
     /// Call only from the explicit recovery/backup UI. No receipt includes it.
     public func recoveryPhrase(accountID: String) throws -> String {
         guard !closing else { throw AnyNativeApplicationError.closed }
-        if pendingCredential?.accountID == accountID { return pendingCredential!.mnemonic }
-        return try vault.read(accountID: accountID).mnemonic
+        let credential: AnyNativeCredential
+        if let pendingCredential, pendingCredential.accountID == accountID {
+            credential = pendingCredential
+        } else {
+            credential = try vault.read(accountID: accountID)
+        }
+        guard credential.managedRecovery == nil, credential.pendingManagedRecovery == nil else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
+        return credential.mnemonic
     }
 
     public func acknowledgeRecoveryBackup(accountID: String) async throws {
@@ -243,8 +288,12 @@ public actor AnyNativeApplication {
         if let pendingCredential, recovering { old = pendingCredential }
         else { old = try vault.read(accountID: accountID) }
         guard old.accountID == accountID else { throw AnyNativeApplicationError.wrongAccount }
+        guard old.managedRecovery == nil, old.pendingManagedRecovery == nil else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
         let updated = AnyNativeCredential(version: old.version, accountID: old.accountID,
-            derivationIndex: old.derivationIndex, mnemonic: old.mnemonic, needsRecoveryBackup: false)
+            derivationIndex: old.derivationIndex, mnemonic: old.mnemonic, needsRecoveryBackup: false,
+            managedRecovery: old.managedRecovery)
         do { try vault.save(updated) }
         catch { throw AnyNativeApplicationError.secureStorageUnavailable }
         if recovering { pendingCredential = nil }
@@ -260,7 +309,202 @@ public actor AnyNativeApplication {
             try await startOwned(network: lastNetwork)
         }
         _ = try await authenticate(mnemonic: updated.mnemonic, index: updated.derivationIndex,
-                                   generated: false, expectedAccountID: updated.accountID)
+                                   generated: false, expectedAccountID: updated.accountID, managedRecovery: updated.managedRecovery)
+    }
+
+    /// Explicit managed onboarding. Original encrypted-account creation still
+    /// requires its existing phrase acknowledgement. A managed account opens
+    /// documents only after an independent protected-provider readback.
+    public func createManagedAccount(scope: AnyManagedIdentityScope,
+                                     consent: AnyManagedIdentityConsent,
+                                     recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyNativeManagedAccount {
+        try await transition {
+            try await self.createManagedAccountOwned(scope: scope, consent: consent, recovery: recovery)
+        }
+    }
+
+    private func createManagedAccountOwned(scope: AnyManagedIdentityScope,
+                                            consent: AnyManagedIdentityConsent,
+                                            recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyNativeManagedAccount {
+        let run = try requireManagedScope(scope)
+        try consent.validate(scope: scope, providerID: recovery.identifier)
+        let saved = try vault.allMetadata()
+        let matchingPending = saved.contains { metadata in
+            metadata.pendingManagedRecovery?.scope == scope
+                && metadata.pendingManagedRecovery?.providerID == recovery.identifier
+        }
+        guard !matchingPending, pendingCredential?.pendingManagedRecovery == nil else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
+        let created = try await authenticate(mnemonic: nil, index: 1, generated: true,
+            pendingManagedScope: scope, pendingManagedProviderID: recovery.identifier)
+        do {
+            return try await completeManagedRecoveryOwned(accountID: created.id, scope: scope,
+                consent: consent, recovery: recovery, run: run)
+        } catch {
+            await failClosedAuthentication(generation: run, accountID: created.id)
+            throw error
+        }
+    }
+
+    /// Explicit retry for the SAME saved or pending native identity. A missing
+    /// protected record never causes an automatic new account to be generated.
+    /// Existing accounts are enrolled only after the same explicit consent.
+    public func completeManagedRecovery(accountID: String, scope: AnyManagedIdentityScope,
+                                        consent: AnyManagedIdentityConsent,
+                                        recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyNativeManagedAccount {
+        try await transition {
+            try await self.completeManagedRecoveryTransition(accountID: accountID, scope: scope,
+                consent: consent, recovery: recovery)
+        }
+    }
+
+    private func completeManagedRecoveryTransition(accountID: String, scope: AnyManagedIdentityScope,
+                                                   consent: AnyManagedIdentityConsent,
+                                                   recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyNativeManagedAccount {
+        let run = try requireManagedScope(scope)
+        // Do not sign out an unrelated account for an invalid recovery request.
+        guard account == nil || account?.id == accountID,
+              pendingCredential == nil || pendingCredential?.accountID == accountID,
+              workspaceOwner == nil else { throw AnyNativeApplicationError.busy }
+        do {
+            return try await completeManagedRecoveryOwned(accountID: accountID, scope: scope,
+                consent: consent, recovery: recovery, run: run)
+        } catch {
+            await failClosedAuthentication(generation: run, accountID: accountID)
+            throw error
+        }
+    }
+
+    private func completeManagedRecoveryOwned(accountID: String, scope: AnyManagedIdentityScope,
+                                               consent: AnyManagedIdentityConsent,
+                                               recovery: any AnyManagedIdentityRecoveryProvider,
+                                               run: UUID) async throws -> AnyNativeManagedAccount {
+        try consent.validate(scope: scope, providerID: recovery.identifier)
+        guard embedded?.generation == run, !closing, workspaceOwner == nil else {
+            throw AnyNativeApplicationError.closed
+        }
+        guard account == nil || account?.id == accountID,
+              pendingCredential == nil || pendingCredential?.accountID == accountID else {
+            throw AnyNativeApplicationError.wrongAccount
+        }
+        let original = try pendingCredential ?? vault.read(accountID: accountID)
+        guard original.accountID == accountID else { throw AnyNativeApplicationError.wrongAccount }
+        let binding = try AnyManagedIdentityBinding(providerID: recovery.identifier, scope: scope,
+            accountID: accountID, derivationIndex: original.derivationIndex)
+        if let previous = original.managedRecovery ?? original.pendingManagedRecovery, previous != binding {
+            throw AnyManagedIdentityError.conflictingRecord
+        }
+        // Durable intent is separate from a verified recovery binding. Restart
+        // retains the same managed retry without displaying a phrase or opening
+        // documents before protected recovery succeeds.
+        let pendingEnrollment = AnyNativeCredential(version: original.version, accountID: original.accountID,
+            derivationIndex: original.derivationIndex, mnemonic: original.mnemonic,
+            needsRecoveryBackup: true, pendingManagedRecovery: binding)
+        // A failed recheck must not downgrade an already verified local identity
+        // into a new enrollment or silently discard its existing recovery mode.
+        let staged = original.managedRecovery == nil ? pendingEnrollment : original
+        do { try vault.save(staged) }
+        catch {
+            pendingCredential = pendingEnrollment
+            throw AnyNativeApplicationError.secureStorageUnavailable
+        }
+        if account?.id == accountID { account = staged.metadata }
+        let protectedCredential = try AnyManagedIdentityCredential(binding: binding,
+            recoveryMaterial: original.mnemonic)
+        let receipt = try await AnyManagedIdentityRecovery.enroll(protectedCredential,
+            consent: consent, provider: recovery)
+        try Task.checkCancellation()
+        guard embedded?.generation == run, !closing else { throw AnyNativeApplicationError.closed }
+        let updated = AnyNativeCredential(version: original.version, accountID: original.accountID,
+            derivationIndex: original.derivationIndex, mnemonic: original.mnemonic,
+            needsRecoveryBackup: false, managedRecovery: receipt.binding)
+        do { try vault.save(updated) }
+        catch {
+            pendingCredential = pendingEnrollment
+            throw AnyNativeApplicationError.secureStorageUnavailable
+        }
+        pendingCredential = nil
+        try Task.checkCancellation()
+        guard !closing else { throw AnyNativeApplicationError.closed }
+        if account?.id == accountID {
+            account = updated.metadata
+            return AnyNativeManagedAccount(account: updated.metadata, recovery: receipt)
+        }
+        // Recovery re-enters the original authenticate path and recreates the
+        // original account owner. No session or authorization token is invented.
+        let opened = try await authenticate(mnemonic: updated.mnemonic, index: updated.derivationIndex,
+            generated: false, expectedAccountID: accountID, managedRecovery: receipt.binding)
+        return AnyNativeManagedAccount(account: opened, recovery: receipt)
+    }
+
+    /// Restore through the protected provider into the original native owner.
+    /// Space ACL and the account/run-bound session are checked by connectSpace.
+    public func restoreManagedAccount(accountID: String, scope: AnyManagedIdentityScope,
+                                       consent: AnyManagedIdentityConsent,
+                                       recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyNativeManagedAccount {
+        try await transition {
+            try await self.restoreManagedAccountOwned(accountID: accountID, scope: scope,
+                consent: consent, recovery: recovery)
+        }
+    }
+
+    private func restoreManagedAccountOwned(accountID: String, scope: AnyManagedIdentityScope,
+                                             consent: AnyManagedIdentityConsent,
+                                             recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyNativeManagedAccount {
+        _ = try requireManagedScope(scope)
+        guard account == nil, pendingCredential == nil, workspaceOwner == nil else {
+            throw AnyNativeApplicationError.busy
+        }
+        let recovered = try await AnyManagedIdentityRecovery.restore(scope: scope,
+            accountID: accountID, consent: consent, provider: recovery)
+        let credential = recovered.credential
+        let opened = try await authenticate(mnemonic: credential.recoveryMaterial,
+            index: credential.binding.derivationIndex, generated: false,
+            expectedAccountID: accountID, managedRecovery: credential.binding)
+        return AnyNativeManagedAccount(account: opened, recovery: recovered.receipt)
+    }
+
+    /// Read-only configuration of the currently running native network.
+    /// Hosts do not infer a network identifier from an app name or a URL.
+    public func managedIdentityScope(namespace: String) throws -> AnyManagedIdentityScope {
+        guard !closing, let embedded else { throw AnyNativeApplicationError.closed }
+        return try AnyManagedIdentityScope(namespace: namespace, networkID: embedded.expectedNetworkID)
+    }
+
+    public func managedRecoveryAccounts(scope: AnyManagedIdentityScope,
+                                        consent: AnyManagedIdentityConsent,
+                                        recovery: any AnyManagedIdentityRecoveryProvider) async throws -> [AnyManagedIdentityBinding] {
+        try await transition {
+            try await self.managedRecoveryAccountsOwned(scope: scope, consent: consent, recovery: recovery)
+        }
+    }
+
+    private func managedRecoveryAccountsOwned(scope: AnyManagedIdentityScope,
+                                               consent: AnyManagedIdentityConsent,
+                                               recovery: any AnyManagedIdentityRecoveryProvider) async throws -> [AnyManagedIdentityBinding] {
+        let run = try requireManagedScope(scope)
+        try consent.validate(scope: scope, providerID: recovery.identifier)
+        let bindings = try await recovery.availableAccounts(scope: scope)
+        guard bindings.count <= 128 else { throw AnyManagedIdentityError.malformedRecord }
+        var seen = Set<String>()
+        for binding in bindings {
+            try binding.validate()
+            guard binding.scope == scope, binding.providerID == recovery.identifier,
+                  seen.insert(binding.accountID).inserted else {
+                throw AnyManagedIdentityError.malformedRecord
+            }
+        }
+        try Task.checkCancellation()
+        guard !closing, embedded?.generation == run else { throw AnyNativeApplicationError.closed }
+        return bindings
+    }
+
+    private func requireManagedScope(_ scope: AnyManagedIdentityScope) throws -> UUID {
+        try scope.validate()
+        guard !closing, let embedded else { throw AnyNativeApplicationError.closed }
+        guard scope.networkID == embedded.expectedNetworkID else { throw AnyManagedIdentityError.wrongNetwork }
+        return embedded.generation
     }
 
     public func listSpaces() async throws -> [AnyNativeSpace] {
@@ -338,9 +582,59 @@ public actor AnyNativeApplication {
         _ = try await client.requestJSON(method: "DELETE", path: ["v1", "spaces", id])
     }
 
+    /// Forget only the device cache, after a fresh exact protected-provider
+    /// readback. This does not delete native documents or revoke recovery.
+    public func forgetManagedAccount(id: String, consent: AnyManagedIdentityConsent,
+                                     recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyManagedIdentityReceipt {
+        try await transition {
+            try await self.forgetManagedAccountOwned(id: id, consent: consent, recovery: recovery)
+        }
+    }
+
+    private func forgetManagedAccountOwned(id: String, consent: AnyManagedIdentityConsent,
+                                           recovery: any AnyManagedIdentityRecoveryProvider) async throws -> AnyManagedIdentityReceipt {
+        guard !closing, account?.id != id, pendingCredential?.accountID != id else {
+            throw AnyNativeApplicationError.busy
+        }
+        let local = try vault.read(accountID: id)
+        guard !local.needsRecoveryBackup, local.pendingManagedRecovery == nil,
+              let binding = local.managedRecovery else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
+        let run = try requireManagedScope(binding.scope)
+        let restored = try await AnyManagedIdentityRecovery.restore(scope: binding.scope,
+            accountID: id, consent: consent, provider: recovery)
+        guard restored.credential.binding == binding,
+              Data(restored.credential.recoveryMaterial.utf8) == Data(local.mnemonic.utf8) else {
+            throw AnyManagedIdentityError.verificationFailed
+        }
+        try Task.checkCancellation()
+        guard !closing, account?.id != id, pendingCredential?.accountID != id else {
+            throw AnyNativeApplicationError.busy
+        }
+        guard embedded?.generation == run else { throw AnyNativeApplicationError.closed }
+        // Recheck under the existing exclusive native runtime owner after
+        // provider I/O. Unrelated keychain metadata never authorizes retirement.
+        let current = try vault.read(accountID: id)
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        guard try encoder.encode(current) == encoder.encode(local) else {
+            throw AnyManagedIdentityError.conflictingRecord
+        }
+        try vault.remove(accountID: id)
+        do {
+            _ = try vault.read(accountID: id)
+            throw AnyNativeApplicationError.secureStorageUnavailable
+        } catch AnyNativeVaultError.missingCredential {
+            return restored.receipt
+        }
+    }
+
     public func removeSavedAccount(id: String) throws {
         guard !closing, calls.isEmpty, account?.id != id else { throw AnyNativeApplicationError.busy }
         let credential = try vault.read(accountID: id)
+        guard credential.managedRecovery == nil, credential.pendingManagedRecovery == nil else {
+            throw AnyNativeApplicationError.managedRecoveryRequired
+        }
         guard !credential.needsRecoveryBackup else { throw AnyNativeApplicationError.recoveryBackupRequired }
         try vault.remove(accountID: id)
     }
@@ -416,7 +710,7 @@ public actor AnyNativeApplication {
 
     private func accountClient(requireBackup: Bool) throws -> AnyHTTPClient {
         guard !closing, let embedded, let account else { throw AnyNativeApplicationError.signedOut }
-        guard !requireBackup || !account.needsRecoveryBackup else {
+        guard !requireBackup || (!account.needsRecoveryBackup && account.pendingManagedRecovery == nil) else {
             throw AnyNativeApplicationError.recoveryBackupRequired
         }
         return try embedded.dataClient(expectedAccountID: account.id)

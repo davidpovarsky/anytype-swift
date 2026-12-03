@@ -1,0 +1,100 @@
+{
+  "schema": "pinkha-managed-identity-three-host-source-audit/1",
+  "status": "SOURCE_AUDIT_ONLY",
+  "actualSignedBundleInventory": "NOT_COLLECTED",
+  "actualThreeHostRecovery": "NOT_RUN",
+  "commonAccessGroupSelected": false,
+  "sourceCore": {
+    "commit": "da1691f78d3bff6e8784196bd816520637301be0",
+    "provider": "Modules/PinkhaManagedIdentity/Sources/PinkhaManagedIdentity/KeychainIdentityRecovery.swift",
+    "actualSharedConfiguration": "Modules/PinkhaAnyNative/Sources/PinkhaAnyNative/AnyManagedIdentityEntryView.swift"
+  },
+  "hosts": [
+    {
+      "role": "pinkha",
+      "sourceCommit": "2918b61e2fd394eb029513bacc457cdfebda64a7",
+      "paths": [
+        "NativeApp/ManagedInterop.entitlements",
+        "NativeApp/AnyNative.xcodeproj/project.pbxproj",
+        "Modules/PinkhaAnyRuntime/Sources/PinkhaAnyRuntime/AnyManagedInteropDirectory.swift"
+      ],
+      "bundleIDs": [
+        "io.pinkha.anynative.dev",
+        "io.pinkha.anynative.testhost"
+      ],
+      "managedAppGroup": "group.io.pinkha.notebook.managed-experiment",
+      "team": "ACTUAL_SIGNED_BUNDLE_REQUIRED",
+      "note": "Original hosted identity acceptance used a private nil-group provider; shared group is an explicit managed app configuration."
+    },
+    {
+      "role": "notebook",
+      "sourceCommit": "308c9a11c1bc6bcebc2b0538d8f0af393bb10091",
+      "paths": [
+        "Config/Shared.xcconfig",
+        "Config/Notebook-iOS.entitlements",
+        "Config/Notebook-macOS.entitlements",
+        "Config/AppGroup.entitlements",
+        "Config/AppGroup-macOS.entitlements"
+      ],
+      "bundleIDs": [
+        "com.davidpovarsky.NotebookHebrew"
+      ],
+      "defaultAppGroup": "",
+      "appStoreOrSimulatorAppGroup": "group.com.davidpovarsky.NotebookHebrew",
+      "defaultTeam": "",
+      "note": "Local.xcconfig/command-line build settings may override checked-in defaults; source is not actual codesign evidence."
+    },
+    {
+      "role": "otzaria",
+      "sourceCommit": "7576f667a27a16525bd2bc793df121beeed76d0b",
+      "sourceRef": "refs/heads/integration/pro03-unified-documents-20261201",
+      "paths": [
+        "Source/ChavrusaText-iOS.entitlements",
+        "Source/Maktabah.entitlements",
+        "Source/MaktabahDirect.entitlements",
+        "Maktabah.xcodeproj/project.pbxproj"
+      ],
+      "iOS": {
+        "bundleID": "com.davidpovarsky.chavrusatext",
+        "declaredTeam": "NA6HPWARQ2",
+        "appGroups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ]
+      },
+      "macOS": {
+        "bundleIDs": [
+          "com.Drn.maktabah",
+          "com.Drn.maktabah.debug"
+        ],
+        "declaredTeam": "Q37L5CJ4ZG",
+        "appGroups": [
+          "group.com.Drn.maktabah"
+        ],
+        "directAppGroups": [
+          "$(TeamIdentifierPrefix)group.com.Drn.maktabah"
+        ]
+      },
+      "note": "Declared team/group choices are not verified installed app entitlements. Do not rewrite prefixes or alter consumer provisioning from this audit."
+    }
+  ],
+  "evidenceReuse": {
+    "hostedIdentityMethods": 3,
+    "sourceNative": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+    "scope": "Original native owner plus real protected Keychain recovery within one hosted bundle; nil accessGroup. Reuse only; not reexecuted.",
+    "xcresult": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/PinkhaManagedOriginalFive-r10.xcresult"
+  },
+  "remainingGates": [
+    "PRO01/PRO03 choose the same existing approved Developer Team and effective access group for actual participating bundles on each supported platform.",
+    "Read-only actual codesign/profile preflight for three distinct built bundles.",
+    "Synthetic original-owner enrollment and same account restoration from those actual signed hosts; exact provider/network/binding.",
+    "Optional excluded signed bundle refusal paired with an entitled positive read; exact tombstone observation in all three.",
+    "Separate physical-device iCloud replication and native Space ACL/document acceptance; local provider readback cannot establish these."
+  ],
+  "primaryReferences": [
+    "https://developer.apple.com/documentation/Security/sharing-access-to-keychain-items-among-a-collection-of-apps",
+    "https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups",
+    "https://developer.apple.com/documentation/bundleresources/entitlements/keychain-access-groups"
+  ]
+}

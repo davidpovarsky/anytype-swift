@@ -1,0 +1,1825 @@
+{
+  "schema": "managed-current1742-linux-acceptance-v1",
+  "claim": "Native and HTTP acceptance only; Apple host and real app UI are separate gates.",
+  "runs": [
+    {
+      "sha": "aff9be7262fbf2da2863c4d9dbf850e95fb926d7",
+      "baseFiles": 1625,
+      "packetFiles": 117,
+      "files": 1742,
+      "bytes": 18652385,
+      "mapSHA256": "42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16",
+      "directory": "/mnt/development/projects/managed-native-current1742-20261201",
+      "receiptFile": "current1742-restored.receipt.json",
+      "receiptSHA256": "3f5f2a26b45ec854419f06515002787451e709dacfea5ee896ca8672d7599c81"
+    },
+    {
+      "sha": "c4d662972fb6912dbc9780539e780ddcb725ee5e",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOCACHE=/home/ubuntu/.cache/managed-native-20261201",
+        "GOMAXPROCS=2",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.1.linux-amd64/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=2",
+        "-count=1",
+        "-json",
+        "./internal/spaceobjects",
+        "./internal/spaceimpl",
+        "./internal/object",
+        "-run",
+        "TestManagedDocument|TestLocalWrite_Plaintext|TestLocalWrite_RegularObjectStaysEncrypted|TestReplay_Plaintext|TestApplyDecoded_PlaintextGuard|TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage",
+        "-timeout",
+        "5m"
+      ],
+      "cwd": "/mnt/development/projects/managed-native-current1742-20261201/.runtime-artifacts/sdk-source",
+      "started": 1796086675.0194879,
+      "exit": 0,
+      "finished": 1796086754.2333913,
+      "receiptFile": "current1742-sdk-managed-wire.receipt.json",
+      "receiptSHA256": "0516b8acb9e664bcc710ae454a671e16099011e1b33833d1c993e6d7f0422443",
+      "testEvents": [
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentPlaintextRegistration",
+          "Elapsed": 0
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentSignedWireRoundtrip/managed",
+          "Elapsed": 0.68
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentSignedWireRoundtrip/ordinary-encrypted",
+          "Elapsed": 0.53
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentSignedWireRoundtrip",
+          "Elapsed": 1.21
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/valid",
+          "Elapsed": 0.08
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/forged_inner_author",
+          "Elapsed": 0.11
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/disguised_outer_dataset",
+          "Elapsed": 0.11
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/wrong_root_seed",
+          "Elapsed": 0.12
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/oversized_canonical_envelope",
+          "Elapsed": 0.23
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/malformed_canonical_envelope",
+          "Elapsed": 0.09
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage",
+          "Elapsed": 0.74
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Elapsed": 2.078
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceimpl",
+          "Test": "TestManagedDocumentCreationPolicy",
+          "Elapsed": 0
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestLocalWrite_PlaintextShipsUnencrypted",
+          "Elapsed": 0.02
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceimpl",
+          "Elapsed": 0.137
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestLocalWrite_PlaintextRejectsForeignDataset",
+          "Elapsed": 0.02
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestLocalWrite_RegularObjectStaysEncrypted",
+          "Elapsed": 0.01
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestReplay_PlaintextSkipsForeignDataset",
+          "Elapsed": 0.01
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestApplyDecoded_PlaintextGuard",
+          "Elapsed": 0.01
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Elapsed": 0.207
+        }
+      ],
+      "logBytes": 22546,
+      "logSHA256": "6e70e0ee14a1fd0cc3b949c35c2da0d00628db1390bbd1a83543b60eb477af32",
+      "logPath": "/mnt/development/projects/managed-native-evidence-20261201/current1742-sdk-managed-wire.jsonl"
+    },
+    {
+      "sha": "fdd363f9a0428499849d21428fc4fd439404e8c3",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOCACHE=/home/ubuntu/.cache/managed-native-20261201",
+        "GOMAXPROCS=3",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.1.linux-amd64/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=3",
+        "-count=1",
+        "-json",
+        "./internal/commitguard",
+        "-timeout",
+        "4m"
+      ],
+      "cwd": "/mnt/development/projects/managed-native-current1742-20261201/.runtime-artifacts/sdk-source",
+      "started": 1796086896.9082084,
+      "exit": 0,
+      "finished": 1796086902.9574971,
+      "receiptFile": "current1742-managed-commitguard.receipt.json",
+      "receiptSHA256": "6650612735b1f490026dd68be51b278b2435d07afbe3b8d05b16a93f9825a685",
+      "testEvents": [
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRefusesAfterSigning/revocation",
+          "Elapsed": 0.08
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRefusesAfterSigning/head_advance",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRefusesAfterSigning/cancellation",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRefusesAfterSigning",
+          "Elapsed": 0.19
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootHoldsACLThroughActualStorage",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootPreservesUncertainStoredID",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/foreign_space",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/different_author",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/wrong_CID",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/wrong_heads",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/extra_change",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/derived",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope",
+          "Elapsed": 0.23
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestActualACLFinalCommitFence/revocation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestActualACLFinalCommitFence/head_advance",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestActualACLFinalCommitFence/cancellation",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestActualACLFinalCommitFence",
+          "Elapsed": 0.14
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestACLHeldThroughRealCommitAndReleasedAfter",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestExactRetryRequiresCurrentWriter",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestHistoricalReplaySurvivesLaterRevocation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestIntrinsicValidatorRejectsBeforeNativeStorage",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/properties",
+          "Elapsed": 0.08
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/editor",
+          "Elapsed": 0.27
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/foreign-dataset",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/encrypted-managed",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/ordinary-context",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/ordinary-root",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries",
+          "Elapsed": 0.54
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence/revocation",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence/head_advance",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence/cancellation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence/readonly",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence",
+          "Elapsed": 0.21
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/current",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/wrong-kind",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/ordinary-object-route",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/foreign-space",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/revoked",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/head-advanced",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/canceled",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/current",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/wrong-kind",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/ordinary-object-route",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/foreign-space",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/revoked",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/head-advanced",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/canceled",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority",
+          "Elapsed": 0.64
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardDurableStorageBeforeUpdater",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/wrong-class",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/wrong-dataset",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/encrypted",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/wrong-hash",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/not-sealed",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/extra-cleartext",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/changed-reserved-payload",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/ordinary-token",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/encrypted-prepared-token",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/missing-deferred",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion",
+          "Elapsed": 0.41
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage/head-advance",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage/rekey",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage/revoked-writer",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage/canceled",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage",
+          "Elapsed": 0.22
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardLostAckAndRevokedHistoryRead",
+          "Elapsed": 0.07
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawNativeDurableStoragePrecedesUpdater",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion/missing_deferred",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion/ordinary_token",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion/prepared_AddContent",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion/changed_bytes",
+          "Elapsed": 0.03
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion",
+          "Elapsed": 0.16
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawCurrentACLRecheckedAtNativeAppend",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRevokedWriterCannotAppendOrRecoverAsAuthorized/before_append",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRevokedWriterCannotAppendOrRecoverAsAuthorized/after_committed_ACK_loss",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRevokedWriterCannotAppendOrRecoverAsAuthorized",
+          "Elapsed": 0.11
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawLostAckRecoversExactNativeHistory",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Elapsed": 3.455
+        }
+      ],
+      "logBytes": 81868,
+      "logSHA256": "1c6b517df36135738117afe7e82c255b2467930cd09ec7a0402dbbdb813fcc90",
+      "logPath": "/mnt/development/projects/managed-native-evidence-20261201/current1742-managed-commitguard.jsonl"
+    },
+    {
+      "sha": "c206acee5ba594c7debaeecbe677d86a73fde4ae",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOCACHE=/home/ubuntu/.cache/managed-native-20261201",
+        "GOMAXPROCS=3",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.1.linux-amd64/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=3",
+        "-count=1",
+        "-json",
+        "./internal/object",
+        "./internal/spaceobjects",
+        "./internal/spaceimpl",
+        "-run",
+        "TestManagedDocument|TestLocalWrite_Plaintext|TestLocalWrite_RegularObjectStaysEncrypted|TestReplay_Plaintext|TestApplyDecoded_PlaintextGuard|TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage",
+        "-timeout",
+        "4m"
+      ],
+      "cwd": "/mnt/development/projects/managed-native-current1742-20261201/.runtime-artifacts/sdk-source",
+      "started": 1796087151.7539008,
+      "exit": 0,
+      "finished": 1796087170.3269048,
+      "receiptFile": "current1742-guard-object-regression.receipt.json",
+      "receiptSHA256": "b9f53fa0ec67ff991988f5d7aa15560dc7e9023cc7c5b3ad17de2ffd68a2b9b2",
+      "testEvents": [
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestLocalWrite_PlaintextShipsUnencrypted",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestLocalWrite_PlaintextRejectsForeignDataset",
+          "Elapsed": 0.02
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestLocalWrite_RegularObjectStaysEncrypted",
+          "Elapsed": 0.02
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestReplay_PlaintextSkipsForeignDataset",
+          "Elapsed": 0.02
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestApplyDecoded_PlaintextGuard",
+          "Elapsed": 0.02
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Elapsed": 0.297
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentPlaintextRegistration",
+          "Elapsed": 0
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentSignedWireRoundtrip/managed",
+          "Elapsed": 0.13
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentSignedWireRoundtrip/ordinary-encrypted",
+          "Elapsed": 0.09
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentSignedWireRoundtrip",
+          "Elapsed": 0.22
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/valid",
+          "Elapsed": 0.08
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/forged_inner_author",
+          "Elapsed": 0.07
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/disguised_outer_dataset",
+          "Elapsed": 0.09
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/wrong_root_seed",
+          "Elapsed": 0.09
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/oversized_canonical_envelope",
+          "Elapsed": 0.17
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage/malformed_canonical_envelope",
+          "Elapsed": 0.08
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestRealSignedRemoteChangesUseIntrinsicGuardBeforeStorage",
+          "Elapsed": 0.58
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Elapsed": 0.935
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceimpl",
+          "Test": "TestManagedDocumentCreationPolicy",
+          "Elapsed": 0
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceimpl",
+          "Elapsed": 0.079
+        }
+      ],
+      "logBytes": 22537,
+      "logSHA256": "0ae91c7f35cad35b8b3415a61f50eaee2d13de54a67522b14923fc43d53a3145",
+      "logPath": "/mnt/development/projects/managed-native-evidence-20261201/current1742-guard-object-regression.jsonl"
+    },
+    {
+      "sha": "c206acee5ba594c7debaeecbe677d86a73fde4ae",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOCACHE=/home/ubuntu/.cache/managed-native-20261201",
+        "GOMAXPROCS=3",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.1.linux-amd64/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=3",
+        "-count=1",
+        "-json",
+        "./internal/server",
+        "-run",
+        "^TestManagedDocumentAuthenticatedHTTPRoundtrip$",
+        "-timeout",
+        "4m"
+      ],
+      "cwd": "/mnt/development/projects/managed-native-current1742-20261201",
+      "started": 1796087170.3281326,
+      "exit": 0,
+      "finished": 1796087211.6432536,
+      "receiptFile": "current1742-managed-http-r3.receipt.json",
+      "receiptSHA256": "4b730c2e5a18cca15c48016ee58d5c2cb5673a019522cd864dee833d86315195",
+      "testEvents": [
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Test": "TestManagedDocumentAuthenticatedHTTPRoundtrip",
+          "Elapsed": 0.51
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Elapsed": 0.597
+        }
+      ],
+      "logBytes": 29947,
+      "logSHA256": "ca1becad82a8c40f46aa1fc877a8ddb640ffafff44b8f1af68316d22d7d4be96",
+      "logPath": "/mnt/development/projects/managed-native-evidence-20261201/current1742-managed-http-r3.jsonl"
+    },
+    {
+      "sha": "1282a84541ee6d4b5194b877123f828bdf59a6da",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOCACHE=/home/ubuntu/.cache/managed-native-20261201",
+        "GOMAXPROCS=3",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.1.linux-amd64/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=3",
+        "-count=1",
+        "-json",
+        "./internal/server",
+        "-run",
+        "^TestManagedDocument",
+        "-timeout",
+        "4m"
+      ],
+      "cwd": "/mnt/development/projects/managed-native-current1742-20261201",
+      "started": 1796087314.1390676,
+      "exit": 0,
+      "finished": 1796087345.6650245,
+      "receiptFile": "current1742-managed-bound-http.receipt.json",
+      "receiptSHA256": "397b3587528aef1af55677d93b86a989880b7ba3f310d08d2a77069614839e9b",
+      "testEvents": [
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Test": "TestManagedDocumentAuthenticatedHTTPRoundtrip",
+          "Elapsed": 0.48
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Test": "TestManagedDocumentBoundHTTPRoundtrip",
+          "Elapsed": 0.43
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Elapsed": 1.011
+        }
+      ],
+      "logBytes": 58664,
+      "logSHA256": "d41bd2c76b61c86f9cdec5bd39b7b48ec5764d2fe1938d8d77130291e5fb99c6",
+      "logPath": "/mnt/development/projects/managed-native-evidence-20261201/current1742-managed-bound-http.jsonl"
+    },
+    {
+      "sha": "6cf85a5c8656b51b7bda23f11cc509dd73648e16",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOCACHE=/home/ubuntu/.cache/managed-native-20261201",
+        "GOMAXPROCS=3",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.1.linux-amd64/bin/go",
+        "test",
+        "-mod=readonly",
+        "-tags",
+        "mobile",
+        "-p=3",
+        "-count=1",
+        "-json",
+        "./internal/server",
+        "-run",
+        "^TestManagedDocument",
+        "-timeout",
+        "4m"
+      ],
+      "cwd": "/mnt/development/projects/managed-native-current1742-20261201",
+      "started": 1796087582.9680722,
+      "exit": 0,
+      "finished": 1796087599.6726859,
+      "receiptFile": "current1742-managed-mobile-http.receipt.json",
+      "receiptSHA256": "cdeeeb689bbcdd568e5f89b3fc4eae88ab66672fafb0773f02fcede6bd81ce87",
+      "testEvents": [
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Test": "TestManagedDocumentAuthenticatedHTTPRoundtrip",
+          "Elapsed": 0.52
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Test": "TestManagedDocumentBoundHTTPRoundtrip",
+          "Elapsed": 0.48
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Elapsed": 1.103
+        }
+      ],
+      "logBytes": 61769,
+      "logSHA256": "4e6e42c1506c51fcecf7567b2b77002981008464c19b5efbd27003f7c881b215",
+      "logPath": "/mnt/development/projects/managed-native-evidence-20261201/current1742-managed-mobile-http.jsonl"
+    },
+    {
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "python3",
+        "/mnt/development/projects/pinkha-managed-20261201/Tools/ManagedDocuments/Native/restore-current1742.py",
+        "--pinkha-root",
+        "/mnt/development/projects/pinkha-managed-20261201",
+        "--verified-base",
+        "/mnt/development/projects/managed-native-evidence-20261201/native-bundles/current1742-baseline",
+        "--destination",
+        "/mnt/development/projects/managed-current1742-restorecheck-20261201"
+      ],
+      "exit": 0,
+      "stdout": "{\"baseFiles\": 1625, \"destination\": \"/mnt/development/projects/managed-current1742-restorecheck-20261201\", \"files\": 1742, \"mapSHA256\": \"42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16\", \"overlayApplied\": true, \"packetFiles\": 117}\n",
+      "stderr": "",
+      "receiptFile": "current1742-portable-restore.receipt.json",
+      "receiptSHA256": "d0ab8a21b434f430cc15f64e1e3b73aacf5ee765116c6ffb8c8171b06d7d2a1d"
+    },
+    {
+      "sha": "3a4260db3df653bfc29689ce3ae50d6e1d2abdf9",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOCACHE=/home/ubuntu/.cache/managed-native-20261201",
+        "GOMAXPROCS=3",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.1.linux-amd64/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=3",
+        "-count=1",
+        "-json",
+        "./internal/object",
+        "./internal/spaceobjects",
+        "-run",
+        "^(TestManagedDocument|TestNativeConditionalBlock|TestNativeCurrentWriter|TestNativeObjectRowCAS)",
+        "-timeout",
+        "4m"
+      ],
+      "cwd": "/mnt/development/projects/managed-native-current1742-20261201/.runtime-artifacts/sdk-source",
+      "started": 1796089190.5120234,
+      "exit": 0,
+      "finished": 1796089205.2174697,
+      "receiptFile": "current1742-managed-class-fence.receipt.json",
+      "receiptSHA256": "d64702bbb75c91371823fbc37977ee1345610acb248b56a7b4d78e7f326fa15f",
+      "testEvents": [
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationFinalFence/objects/revocation",
+          "Elapsed": 0.09
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationFinalFence/objects/head_advance",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationFinalFence/objects/cancellation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationFinalFence/objects",
+          "Elapsed": 0.2
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationFinalFence/editor_blocks/revocation",
+          "Elapsed": 0.07
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationFinalFence/editor_blocks/head_advance",
+          "Elapsed": 0.08
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationFinalFence/editor_blocks/cancellation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationFinalFence/editor_blocks",
+          "Elapsed": 0.21
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationFinalFence",
+          "Elapsed": 0.41
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBlockCreationRejectsNativeTombstoneWindow",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeCurrentWriterBootstrapAndBlockCreationSuccess",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeConditionalBlockFinalWriterFence/revocation",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeConditionalBlockFinalWriterFence/head_advance",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentPlaintextRegistration",
+          "Elapsed": 0
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeConditionalBlockFinalWriterFence/cancellation",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeConditionalBlockFinalWriterFence",
+          "Elapsed": 0.18
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentSignedWireRoundtrip/managed",
+          "Elapsed": 0.11
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeConditionalBlockEmptyPatchChecksSequenceAndWriter",
+          "Elapsed": 0.08
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeConditionalBlockRefusesDeletedTreeBeforeSDKCallback",
+          "Elapsed": 0.07
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentSignedWireRoundtrip/ordinary-encrypted",
+          "Elapsed": 0.1
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Test": "TestManagedDocumentSignedWireRoundtrip",
+          "Elapsed": 0.21
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+          "Elapsed": 0.287
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestManagedDocumentGenericWriteFinalWriterFence/revocation",
+          "Elapsed": 0.07
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestManagedDocumentGenericWriteFinalWriterFence/head_advance",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestManagedDocumentGenericWriteFinalWriterFence/cancellation",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestManagedDocumentGenericWriteFinalWriterFence",
+          "Elapsed": 0.19
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestManagedDocumentGenericNoopChecksCurrentWriter",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestManagedDocumentGenericWriteRefusesNativeTombstone",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeObjectRowCASRejectsABAAndFutureStamp",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeObjectRowCASFourCompetingWriters",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Test": "TestNativeObjectRowCASMissingRowAndIdentityGuards",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/object",
+          "Elapsed": 1.427
+        }
+      ],
+      "logBytes": 40150,
+      "logSHA256": "e8b58e16535b4e02e454dd6f740fcdbc3d071483a52cdf099f5222e3ae5b465f",
+      "logPath": "/mnt/development/projects/managed-native-evidence-20261201/current1742-managed-class-fence.jsonl"
+    },
+    {
+      "sha": "3a4260db3df653bfc29689ce3ae50d6e1d2abdf9",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOCACHE=/home/ubuntu/.cache/managed-native-20261201",
+        "GOMAXPROCS=3",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.1.linux-amd64/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=3",
+        "-count=1",
+        "-json",
+        "./internal/commitguard",
+        "-timeout",
+        "4m"
+      ],
+      "cwd": "/mnt/development/projects/managed-native-current1742-20261201/.runtime-artifacts/sdk-source",
+      "started": 1796089205.2197301,
+      "exit": 0,
+      "finished": 1796089209.8537886,
+      "receiptFile": "current1742-managed-class-commitguard.receipt.json",
+      "receiptSHA256": "b3672ce5a07fd1d93131cc89caed373898532a26f7cacd8b3a361d1bdd8c516e",
+      "testEvents": [
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRefusesAfterSigning/revocation",
+          "Elapsed": 0.06
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRefusesAfterSigning/head_advance",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRefusesAfterSigning/cancellation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRefusesAfterSigning",
+          "Elapsed": 0.15
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootHoldsACLThroughActualStorage",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootPreservesUncertainStoredID",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/foreign_space",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/different_author",
+          "Elapsed": 0.03
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/wrong_CID",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/wrong_heads",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/extra_change",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope/derived",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestNativeCurrentWriterRootRejectsForgedScopeAndEnvelope",
+          "Elapsed": 0.22
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestActualACLFinalCommitFence/revocation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestActualACLFinalCommitFence/head_advance",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestActualACLFinalCommitFence/cancellation",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestActualACLFinalCommitFence",
+          "Elapsed": 0.13
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestACLHeldThroughRealCommitAndReleasedAfter",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestExactRetryRequiresCurrentWriter",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestHistoricalReplaySurvivesLaterRevocation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestIntrinsicValidatorRejectsBeforeNativeStorage",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/properties",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/editor",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/foreign-dataset",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/encrypted-managed",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/ordinary-context",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries/ordinary-root",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCommitGuardBoundaries",
+          "Elapsed": 0.25
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence/revocation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence/head_advance",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence/cancellation",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence/readonly",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestManagedDocumentCurrentACLCommitFence",
+          "Elapsed": 0.2
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/current",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/wrong-kind",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/ordinary-object-route",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/foreign-space",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/revoked",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/head-advanced",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/type/canceled",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/current",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/wrong-kind",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/ordinary-object-route",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/foreign-space",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/revoked",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/head-advanced",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority/collection/canceled",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedDefinitionRootRequiresClosedKindAndCurrentAuthority",
+          "Elapsed": 0.59
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardDurableStorageBeforeUpdater",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/wrong-class",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/wrong-dataset",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/encrypted",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/wrong-hash",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/not-sealed",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/extra-cleartext",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/changed-reserved-payload",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/ordinary-token",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/encrypted-prepared-token",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion/missing-deferred",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardRejectsClassAndPayloadConfusion",
+          "Elapsed": 0.42
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage/head-advance",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage/rekey",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage/revoked-writer",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage/canceled",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardCurrentACLRekeyAndRevocationAtStorage",
+          "Elapsed": 0.21
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedInlineGuardLostAckAndRevokedHistoryRead",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawNativeDurableStoragePrecedesUpdater",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion/missing_deferred",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion/ordinary_token",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion/prepared_AddContent",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion/changed_bytes",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRefusesMissingDeferredUpdaterAndModeConfusion",
+          "Elapsed": 0.16
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawCurrentACLRecheckedAtNativeAppend",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRevokedWriterCannotAppendOrRecoverAsAuthorized/before_append",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRevokedWriterCannotAppendOrRecoverAsAuthorized/after_committed_ACK_loss",
+          "Elapsed": 0.05
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawRevokedWriterCannotAppendOrRecoverAsAuthorized",
+          "Elapsed": 0.1
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Test": "TestPreparedRawLostAckRecoversExactNativeHistory",
+          "Elapsed": 0.04
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+          "Elapsed": 2.984
+        }
+      ],
+      "logBytes": 81859,
+      "logSHA256": "d6996844b73242a136402b4d4b1b50817b1224eeedd0071a3cc40469aadad523",
+      "logPath": "/mnt/development/projects/managed-native-evidence-20261201/current1742-managed-class-commitguard.jsonl"
+    },
+    {
+      "sha": "3a4260db3df653bfc29689ce3ae50d6e1d2abdf9",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOCACHE=/home/ubuntu/.cache/managed-native-20261201",
+        "GOMAXPROCS=3",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.1.linux-amd64/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=3",
+        "-count=1",
+        "-json",
+        "-tags",
+        "mobile",
+        "./internal/server",
+        "-run",
+        "^TestManagedDocument",
+        "-timeout",
+        "4m"
+      ],
+      "cwd": "/mnt/development/projects/managed-native-current1742-20261201",
+      "started": 1796089209.8565676,
+      "exit": 0,
+      "finished": 1796089240.3964434,
+      "receiptFile": "current1742-managed-class-mobile-http.receipt.json",
+      "receiptSHA256": "e422a5ff5c2396a1fd275892f7c750a0b31e3a551cb4b673c759f48a938f02bc",
+      "testEvents": [
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Test": "TestManagedDocumentAuthenticatedHTTPRoundtrip",
+          "Elapsed": 0.48
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Test": "TestManagedDocumentBoundHTTPRoundtrip",
+          "Elapsed": 0.47
+        },
+        {
+          "Action": "pass",
+          "Package": "github.com/anyproto/any/internal/server",
+          "Elapsed": 1.043
+        }
+      ],
+      "logBytes": 80350,
+      "logSHA256": "0af868c29e475e7a25182bc71a7b461d33a4d1cafa2cdfe2038bd513cb105c52",
+      "logPath": "/mnt/development/projects/managed-native-evidence-20261201/current1742-managed-class-mobile-http.jsonl"
+    },
+    {
+      "sha": "3a4260db3df653bfc29689ce3ae50d6e1d2abdf9",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "python3",
+        "/mnt/development/projects/pinkha-managed-20261201/Tools/ManagedDocuments/Native/restore-current1742.py",
+        "--pinkha-root",
+        "/mnt/development/projects/pinkha-managed-20261201",
+        "--verified-base",
+        "/mnt/development/projects/managed-native-evidence-20261201/native-bundles/current1742-baseline",
+        "--destination",
+        "/mnt/development/projects/managed-current1742-restorecheck-r2-20261201"
+      ],
+      "exit": 0,
+      "stdout": "{\"baseFiles\": 1625, \"destination\": \"/mnt/development/projects/managed-current1742-restorecheck-r2-20261201\", \"files\": 1742, \"mapSHA256\": \"42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16\", \"overlayApplied\": true, \"packetFiles\": 117}\n",
+      "stderr": "",
+      "receiptFile": "current1742-portable-restore-r2.receipt.json",
+      "receiptSHA256": "c04a0f44126ea1dc6956b414a7105e949dad4ce62d33e1477444005ea36f88d8"
+    }
+  ],
+  "currentQualifiedNativeSHA": "3a4260db3df653bfc29689ce3ae50d6e1d2abdf9",
+  "independentSourceReview": {
+    "reviewer": "/root/asana_audit",
+    "nativeBefore": "6cf85a5c8656b51b7bda23f11cc509dd73648e16",
+    "nativeAfter": "3a4260db3df653bfc29689ce3ae50d6e1d2abdf9",
+    "swiftBefore": "591c15eec723c69fb961e760fdca1bb576cda3e9",
+    "resolved": [
+      "dedicated managed PATCH missing CAS admission",
+      "generic managed root final writer fence",
+      "managed generic no-op authority",
+      "exact Swift paragraph CAS payload admission"
+    ],
+    "result": "Read-only source review found no remaining blocking defect in the corrective delta. No tests run by reviewer; real test evidence remains separate."
+  }
+}

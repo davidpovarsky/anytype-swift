@@ -122,6 +122,9 @@ public final class AnyLibraryPresentation {
     public private(set) var isSearching = false
     public private(set) var requiresSetup = false
     public private(set) var canWrite = false
+    public private(set) var managedDocumentsAvailable = false
+    public private(set) var pendingManagedDocument: AnyNativeObjectCreationIntent?
+    public private(set) var isCreatingManagedDocument = false
     public private(set) var isWorkingWithHome = false
     public var message: String?
     public var searchQuery = ""
@@ -284,6 +287,13 @@ public final class AnyLibraryPresentation {
     /// An imported mount owns this editor's drain. Do not put it in the
     /// ordinary document cache, which may survive a context replacement.
     func makeImportedDocument(_ id: String) throws -> AnyDocumentPresentation {
+        try makeHostedDocument(id)
+    }
+
+    /// A host-owned presentation of the original editor. The caller drains this
+    /// child on replacement; its native session and workspace remain borrowed.
+    /// No entry is inserted into the ordinary library's editor cache.
+    public func makeHostedDocument(_ id: String) throws -> AnyDocumentPresentation {
         try lifetime.requireActive()
         guard let marker, let operations else { throw AnyHostError.incompleteDocument }
         return try AnyDocumentPresentation(client: client, session: session,
@@ -413,6 +423,65 @@ public final class AnyLibraryPresentation {
     private static var homeAcknowledgedWithoutReadback: String {
         AnyUIErrorText.text("השינוי בבית אושר, אך לא ניתן לבדוק את ההגדרה הנוכחית. אפשר לפתוח את הבית כדי לבדוק.",
                            "The Home change was accepted, but the current setting could not be checked. Open Home to check.")
+    }
+
+    /// The new engine route is never inferred from an ordinary create.
+    public func checkManagedDocumentsAvailability() async {
+        guard lifetime.isActive, isReady else { return }
+        let expected = epoch, client = client
+        do {
+            let available = try await session.perform { lease in
+                let value = try await client.requestJSON(method: "GET", path: ["v1", "pinkha", "capabilities"])
+                try await lease.validate()
+                return value["contract"]?.string == "pinkha-torah-native-v1"
+                    && value["currentWriterObjectCreate"]?.integer == 1
+                    && value["managedPlaintextDocuments"]?.integer == 1
+            }
+            try validate(expected)
+            managedDocumentsAvailable = available
+        } catch {
+            if epoch == expected, lifetime.isActive { managedDocumentsAvailable = false }
+        }
+    }
+
+    /// Experimental root page in All Documents; no hierarchy or Notes marker
+    /// is inserted until the managed native schema supports those datasets.
+    /// The caller must present explicit server-readable storage consent.
+    public func createManagedDocument(title: String) async {
+        guard managedDocumentsAvailable, canWrite, lifetime.isActive,
+              pendingManagedDocument == nil, !isCreatingManagedDocument else { return }
+        do {
+            let mutationID = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
+            pendingManagedDocument = try .init(workspace: session.workspace, mutationID: mutationID,
+                typeID: "page", initialProperties: .object(["any": .object(["name": .string(title)])]),
+                managedPlaintext: true)
+            await retryManagedDocument()
+        } catch { message = AnyUIErrorText.describe(error) }
+    }
+
+    /// Retry retains the same intent, not a new create. The native journal
+    /// rejects an unresolved dispatch instead of silently creating a duplicate.
+    public func retryManagedDocument() async {
+        guard managedDocumentsAvailable, canWrite, lifetime.isActive,
+              !isCreatingManagedDocument, let intent = pendingManagedDocument else { return }
+        isCreatingManagedDocument = true
+        defer { isCreatingManagedDocument = false }
+        let expected = epoch, authorize = authorization(epoch), objects = objects
+        do {
+            let id = try await session.perform { lease in
+                try await objects.ensureObject(intent) {
+                    try await lease.validate(); try await authorize()
+                }
+            }
+            try validate(expected)
+            pendingManagedDocument = nil
+            await refresh()
+            try validate(expected)
+            onOpenDocument?(id, nil)
+        } catch {
+            guard epoch == expected, lifetime.isActive else { return }
+            message = AnyUIErrorText.describe(error)
+        }
     }
 
     public func create(title: String, kind: PinkhaHierarchyNodeKind, parentID: String?, isNote: Bool = false) async {
@@ -951,6 +1020,7 @@ public final class AnyLibraryPresentation {
 
     public func revoke() {
         epoch = UUID(); canWrite = false; bookmarkTypes = []
+        managedDocumentsAvailable = false; pendingManagedDocument = nil
         homeRequestID = nil; isWorkingWithHome = false; homeSnapshot = nil
         homeTask?.cancel()
         if let homeTask { closingObservations.append(homeTask) }

@@ -1,0 +1,237 @@
+{
+  "schema": "pro02.native-source-candidate/1",
+  "assembledAtUTC": "2026-12-01T19:58:43.694900+00:00",
+  "hostCodeCommit": "49412d5a4cbb17246085fed76a97a1bcae689d76",
+  "nativeBase": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeCandidateCommit": "bf7729c1bf10a39371f8faad84ff11604eb216f5",
+  "nativeCandidateTree": "15a872284c49a2039cf42f427a2c74017b72b96d",
+  "nativeCapabilityFields": {
+    "managedSourceBinding": 1,
+    "managedSourceIdentityAdmission": 1,
+    "managedSourceAssets": 1,
+    "managedSourceOverflowReads": 1
+  },
+  "nativeAppleSourceAccepted": false,
+  "originalRendererUIAccepted": false,
+  "threeApplicationAccepted": false,
+  "realUserDataMigrated": false,
+  "evidencePolicy": "Individual exact source cohorts; no claim all gates executed on the final combined commit. Unchanged passing gates reused. Raw failed attempts retained with their actual scope.",
+  "nativeSourcePeerTest": {
+    "commit": "48d485f8a04a58c1db2530d3df312ead739705ee",
+    "path": "any/internal/server/unified_managed_source_union_peer_test.go"
+  },
+  "swiftQualification": {
+    "source8": {
+      "source": "842131109b43bcdeb14027a7355a13dc44de681c",
+      "engineCases": 1,
+      "hostCases": 5,
+      "sdkQueueCases": 2,
+      "status": "PASS",
+      "actualResolverLockCommit": "ea24aaa7d336fcb001d1c244095b8a8335d5b411"
+    },
+    "opaqueWorkspace": {
+      "source": "247c9dd79b6a66c93f0c7d512319dcec1a046312",
+      "newCases": 1,
+      "status": "PASS"
+    },
+    "awaitedObservation": {
+      "upstreamSource": "1ceac293e7d31ff7275a869426038bb1bf43978a",
+      "consumerSource": "bb97828fb1cbafee91562cfbb891f0872fc37d55",
+      "newCases": 1,
+      "affectedPriorCases": 1,
+      "status": "PASS_REPORTED_BY_SOLE_APPLE_OWNER",
+      "logSHA256": "55e329c746bd703ffbd7cd2e780782d8a50ebec382289d35bf00feb8aef35cf3",
+      "archiveIncluded": false
+    }
+  },
+  "sourceAssetsHTTP": {
+    "source": "c6d6f5a36c5bd0349942f22da19fc510c2235cbc",
+    "status": "PASS",
+    "logSHA256": "b8adca281385c1d2d6083de2f3855f18eda9a65184414b56f260e786887598f9",
+    "priorRunnerAttempts": "R1/R2 NOT_RUN; R3 fixture header scope failure; unchanged production succeeded in R4 after the one fixture condition fix"
+  },
+  "artifacts": [
+    {
+      "path": "NATIVE_CONTRACT.md",
+      "bytes": 16297,
+      "sha256": "9f1c1ab41aa98c4fe869d9ad6f4cbc88415d47ebf5471d9ca570a1c18b60340f"
+    },
+    {
+      "path": "candidate-evidence.zip",
+      "bytes": 222401,
+      "sha256": "5cbdf8ec556addd13ac53fb2f6a7fbcf740e2527ee62d0cff73fb7bf1f30c6e3"
+    },
+    {
+      "path": "native-acceptance-index.json",
+      "bytes": 8709,
+      "sha256": "59967088810fd64039f74ff5d364ff4e7f5620eb82871d9d156f36f36437a985"
+    },
+    {
+      "path": "native-source-v1.patch",
+      "bytes": 262460,
+      "sha256": "06931aac6ba856324f9f53fa12e960518d899309022126fa252f6e17a03d247f"
+    },
+    {
+      "path": "source-offline-union-peer-test.go",
+      "bytes": 10446,
+      "sha256": "8f988526a1e769ba89c72e5279dcdf72e61d3888dfb35174d619f26533ce8a03"
+    }
+  ],
+  "evidence": [
+    {
+      "member": "pro02-native-editor-20261201/source-swift-r1-r2-exact-evidence.zip",
+      "bytes": 105864,
+      "sha256": "6bbd6d519523e9161e029b5814e864d06aea8366df7d8f1ff3788d80dcac90e3"
+    },
+    {
+      "member": "pro02-native-editor-20261201/source-swift-r3-exact-evidence.zip",
+      "bytes": 39031,
+      "sha256": "88fa84abda03b86e95c3af3490b9259100113cbc0c4e87a66f36c26c6e54724c"
+    },
+    {
+      "member": "pro02-source-assets-peer-20261201/peer-r2/input.json",
+      "bytes": 787,
+      "sha256": "15292d7b057965d4596130b59c39e1e790e2487b557e6b2479c7a293be6b1fbb"
+    },
+    {
+      "member": "pro02-source-assets-peer-20261201/peer-r2/result.json",
+      "bytes": 223,
+      "sha256": "f495e39eee35674989c61f36fc3762b4b15b2eb2425e26aaf87c0d8913023a0d"
+    },
+    {
+      "member": "pro02-source-assets-peer-20261201/peer-r2/run.log",
+      "bytes": 224250,
+      "sha256": "98741459c0d1065985e07dc963ae2e8ebe3c6adea5821d61c564f2c84ecec853"
+    },
+    {
+      "member": "pro02-source-assets-peer-20261201/union-peer-r1/input.json",
+      "bytes": 653,
+      "sha256": "0bd818e054b62d8b9d95c96211f3eb0f7886017fdc1b6c73d32b33b7b2456469"
+    },
+    {
+      "member": "pro02-source-assets-peer-20261201/union-peer-r1/result.json",
+      "bytes": 224,
+      "sha256": "38ccd69383e06f72188bff08627aa54b488ba2568f0d76873f064a9f8a02eb4d"
+    },
+    {
+      "member": "pro02-source-assets-peer-20261201/union-peer-r1/run.log",
+      "bytes": 368310,
+      "sha256": "ffc1bab3c02b694411c92a43b537a78ed918ed0e545db7866c608bdea69229cd"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-assets-http-r1-runner-failure.json",
+      "bytes": 287,
+      "sha256": "8910d1c52742b5b7cb5ee1e081b25bb61de156100a658e002457f6e48f1afdec"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-assets-http-r2-runner-failure.json",
+      "bytes": 256,
+      "sha256": "ce06e2e5dbf1a90e49068bdf3bfc82a801a6c2bcb8e2af049e85d9e31061e154"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-assets-http-r3-result.json",
+      "bytes": 1142,
+      "sha256": "22fc53096e9039857d301a6cf744fd2881607078e5f772307b6007cbf8c6d5a8"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-assets-http-r3-start.json",
+      "bytes": 730,
+      "sha256": "7a865b109c6ceb1665c362f53f5ffeea3da01f246ff8f914005a9adacca3eb8f"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-assets-http-r3.log",
+      "bytes": 30924,
+      "sha256": "f43a146b79eff3ba7a8f5964b6a30e54c03ea8b84f71902e6fff383c935575a9"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-assets-http-r4-result.json",
+      "bytes": 1143,
+      "sha256": "10d843c52a74c148980e58a6a48dd1dfe349d12e374dbe6d55af42bc70dfbaa8"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-assets-http-r4-start.json",
+      "bytes": 730,
+      "sha256": "acebab727945b3139213e32c8a26311dcff93beb598de00b4f2ca2655c93fffd"
+    },
+    {
+      "member": "pro02-source-binding-http-20261201/source-assets-http-r4.log",
+      "bytes": 28391,
+      "sha256": "b8adca281385c1d2d6083de2f3855f18eda9a65184414b56f260e786887598f9"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/CONTRACT-v1-qualified.md",
+      "bytes": 14546,
+      "sha256": "964dde3a77bd0e94e166fb41a83e8a8db29bf8034ab0706ad8975bbf2c531ec5"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/PRO02-SOURCE-ACCEPTANCE.json",
+      "bytes": 8709,
+      "sha256": "59967088810fd64039f74ff5d364ff4e7f5620eb82871d9d156f36f36437a985"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/capacity-r1/input.json",
+      "bytes": 608,
+      "sha256": "aeb7cb66eb62e0a4b78ba659ecca0ade8b96e9fdab039084c6d44e2a73daece1"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/capacity-r1/result.json",
+      "bytes": 225,
+      "sha256": "22929578d20801af9fdbd1669274bffc54c172a8f933c453f19fcceb200a32fb"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/capacity-r1/run.log",
+      "bytes": 1350,
+      "sha256": "809cde8fc73e3940be6c04dacded330651b4956d88830585ac4686d117870f1b"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/source-assets-r1/input.json",
+      "bytes": 736,
+      "sha256": "ab38a66375cd9e7108955c54666300ae324571d60b3bb0552d95da8bc0ec3c05"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/source-assets-r1/result.json",
+      "bytes": 224,
+      "sha256": "2634d9aa3b632296c3592993077befec8ae8b9e08cbf9b5cc7410d56fb3797b0"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/source-assets-r1/run.log",
+      "bytes": 1160,
+      "sha256": "015345f88530273dcb281610562a695f68192d9c2d5c6278790e17ee9a6d6256"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/union-read-r1/input.json",
+      "bytes": 670,
+      "sha256": "75b88811ff0b74b786be59f7a4d38defce7ce6acea8dc94e63fd743e5f171cdf"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/union-read-r1/result.json",
+      "bytes": 224,
+      "sha256": "d21ea7d6c99401cf82e9e25b804871fe1e89201a982856f7c45efe2da6294b1d"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/union-read-r1/run.log",
+      "bytes": 2603,
+      "sha256": "87b430e9e9cc026857eed20749eb0abb77f5e8a5246a6eadfb7fa04f15df01b4"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/union-read-r2/input.json",
+      "bytes": 622,
+      "sha256": "cd771461f65ad2b6bb74ea67b074e840edf78c369c3b24955cc94e9c33b8ba81"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/union-read-r2/result.json",
+      "bytes": 224,
+      "sha256": "b96a435ad596f3723467ab3b76c715037f06deae64fbca85f943014f6a4563dd"
+    },
+    {
+      "member": "pro02-source-binding-native-20261201/union-read-r2/run.log",
+      "bytes": 1608,
+      "sha256": "b9b71bb47ba05ff3da4025282d96814d46f233624ab76a870f905bf6726aa855"
+    },
+    {
+      "member": "pro02-source-binding-peer-20261201/source-peer-r2.log",
+      "bytes": 306370,
+      "sha256": "de4055218dc67685864f479f7e6ee6b201f084bdbe847fda09cdcf6910a83441"
+    }
+  ]
+}

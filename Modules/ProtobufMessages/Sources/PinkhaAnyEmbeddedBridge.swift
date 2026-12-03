@@ -4,6 +4,9 @@ import Lib
 
 /// One source-qualified library owns both engines and the shared Go runtime.
 /// Native account/Space authorization remains in each engine's existing API.
+#if PINKHA_MANAGED_UNIFIED_RUNTIME
+public typealias PinkhaUnifiedRuntimeProfile = PinkhaUnifiedManagedRuntimeProfile
+#else
 public enum PinkhaUnifiedRuntimeProfile {
     public static let sourceManifestSHA256 = "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
     public static let heartVersion = "pinkha-dual-runtime-v1-" + sourceManifestSHA256
@@ -13,6 +16,8 @@ public enum PinkhaUnifiedRuntimeProfile {
     public static let anyRuntimeVersion = "any " + anyVersion
         + " (commit " + anyCommit + ", built " + anyBuildDate + ")"
 }
+
+#endif
 
 public enum PinkhaAnyEmbeddedBridge {
     public struct StartResult: Sendable {

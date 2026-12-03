@@ -1,10 +1,22 @@
 import Foundation
 import Security
+import PinkhaAnyRuntime
+import PinkhaManagedIdentity
 
 public struct AnyNativeAccount: Codable, Sendable, Equatable, Identifiable {
     public let id: String
     public let derivationIndex: UInt32
     public let needsRecoveryBackup: Bool
+    public let managedRecovery: AnyManagedIdentityBinding?
+    public let pendingManagedRecovery: AnyManagedIdentityBinding?
+
+    public init(id: String, derivationIndex: UInt32, needsRecoveryBackup: Bool,
+                managedRecovery: AnyManagedIdentityBinding? = nil,
+                pendingManagedRecovery: AnyManagedIdentityBinding? = nil) {
+        self.id = id; self.derivationIndex = derivationIndex
+        self.needsRecoveryBackup = needsRecoveryBackup; self.managedRecovery = managedRecovery
+        self.pendingManagedRecovery = pendingManagedRecovery
+    }
 }
 
 /// Never interpolate a credential into diagnostics, receipts, or UI errors.
@@ -14,10 +26,21 @@ struct AnyNativeCredential: Codable, Sendable, CustomStringConvertible, CustomDe
     let derivationIndex: UInt32
     let mnemonic: String
     let needsRecoveryBackup: Bool
+    let managedRecovery: AnyManagedIdentityBinding?
+    let pendingManagedRecovery: AnyManagedIdentityBinding?
+    init(version: Int, accountID: String, derivationIndex: UInt32, mnemonic: String,
+         needsRecoveryBackup: Bool, managedRecovery: AnyManagedIdentityBinding? = nil,
+         pendingManagedRecovery: AnyManagedIdentityBinding? = nil) {
+        self.version = version; self.accountID = accountID; self.derivationIndex = derivationIndex
+        self.mnemonic = mnemonic; self.needsRecoveryBackup = needsRecoveryBackup
+        self.managedRecovery = managedRecovery
+        self.pendingManagedRecovery = pendingManagedRecovery
+    }
     var description: String { "AnyNativeCredential(redacted)" }
     var debugDescription: String { description }
     var metadata: AnyNativeAccount {
-        .init(id: accountID, derivationIndex: derivationIndex, needsRecoveryBackup: needsRecoveryBackup)
+        .init(id: accountID, derivationIndex: derivationIndex, needsRecoveryBackup: needsRecoveryBackup,
+              managedRecovery: managedRecovery, pendingManagedRecovery: pendingManagedRecovery)
     }
 }
 
@@ -38,11 +61,18 @@ protocol AnyNativeCredentialStoring: Sendable {
 
 struct AnyNativeCredentialVault: AnyNativeCredentialStoring {
     let service: String
+    private let accessGroup: String?
 
     init(service: String) throws {
         guard !service.isEmpty, service.utf8.count <= 200,
               service.allSatisfy({ $0.isASCII && !$0.isWhitespace && !$0.isNewline }) else {
             throw AnyNativeVaultError.malformedCredential
+        }
+        if let scope = try AnyManagedInteropDirectory.scopeID(for: service) {
+            _ = try AnyManagedInteropDirectory.directory(for: scope)
+            accessGroup = AnyManagedInteropDirectory.groupID
+        } else {
+            accessGroup = nil
         }
         self.service = service
     }
@@ -110,8 +140,10 @@ struct AnyNativeCredentialVault: AnyNativeCredentialStoring {
     }
 
     private var base: [CFString: Any] {
-        [kSecClass: kSecClassGenericPassword, kSecAttrService: service,
-         kSecAttrSynchronizable: false]
+        var query: [CFString: Any] = [kSecClass: kSecClassGenericPassword, kSecAttrService: service,
+                                      kSecAttrSynchronizable: false]
+        if let accessGroup { query[kSecAttrAccessGroup] = accessGroup }
+        return query
     }
 
     private func decode(_ data: Data) throws -> AnyNativeCredential {
@@ -126,6 +158,16 @@ struct AnyNativeCredentialVault: AnyNativeCredentialStoring {
               value.accountID.utf8.count <= 128, !value.mnemonic.isEmpty,
               value.mnemonic.utf8.count <= 4096 else {
             throw AnyNativeVaultError.malformedCredential
+        }
+        guard value.managedRecovery == nil || value.pendingManagedRecovery == nil,
+              value.pendingManagedRecovery == nil || value.needsRecoveryBackup else {
+            throw AnyNativeVaultError.malformedCredential
+        }
+        for binding in [value.managedRecovery, value.pendingManagedRecovery].compactMap({ $0 }) {
+            try binding.validate()
+            guard binding.accountID == value.accountID, binding.derivationIndex == value.derivationIndex else {
+                throw AnyNativeVaultError.malformedCredential
+            }
         }
     }
 }
