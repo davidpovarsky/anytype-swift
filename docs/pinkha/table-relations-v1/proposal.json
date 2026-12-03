@@ -1,0 +1,405 @@
+{
+  "schema": "pro02-native-table-relations-contract-proposal-v1",
+  "state": "FROZEN_DESIGN_ONLY_NOT_IMPLEMENTATION_OR_RUNTIME",
+  "baseCommit": "d14367babfb594c3c2a806661491ecb85088e296",
+  "slices": [
+    "A-any-table-source",
+    "C-managed-relation-value"
+  ],
+  "requiredIncompleteSlice": "B-original-Heart-table-owner-adapter",
+  "wireConventions": {
+    "transport": "Existing bound structural HTTP family; POST JSON, existing run/identity/Space/object gate, strict decoder, error envelope and outer ACK.",
+    "prefix": "/v1/pinkha/bound/spaces/:spaceId/objects/:objectId/structural",
+    "keys": "Case-sensitive Go field spellings below. All declared keys required; unknown/duplicate keys, wrong types, omitted keys and trailing JSON refuse through the original structuralDecode path. No omitempty.",
+    "strings": "Valid UTF-8, original native identity/hash predicates and exact source strings; no trimming, Unicode normalization, URI rewriting or source rendering.",
+    "byteFields": "Standard padded base64 of the original owned bytes, as the existing Go []byte JSON encoding. Opaque anyenc is comparison DATA, not a consumer-side canonical model or parser.",
+    "arrays": "Required arrays are non-null. Values preserves order and duplicates; [] explicitly clears a relation. NativeParents and each definition-head list use the existing sorted unique native-head comparison.",
+    "null": "Only RelationComparison.ValueCanonical may be null, and exactly when ValuePresent=false. Successful result Record is non-null; errors use the existing error envelope, not a synthetic successful null record.",
+    "originalTypes": {
+      "StructuralEditorBinding": {
+        "source": "any/.runtime-artifacts/sdk-source/space/structural_editor.go",
+        "fields": [
+          "StoreID",
+          "AccountID",
+          "SpaceID",
+          "ObjectID",
+          "OperationID"
+        ]
+      },
+      "StructuralEditorGroupInput": {
+        "source": "any/.runtime-artifacts/sdk-source/space/structural_editor.go",
+        "fields": [
+          "Contract",
+          "Binding",
+          "EpochCID",
+          "SeedActivationCID",
+          "ExpectedSeedSHA256",
+          "ExpectedProjectionSHA256",
+          "ExpectedNativeParents",
+          "Group"
+        ],
+        "contract": "pinkha-structural-editor-service-v2",
+        "group": "Exact original opaque Group/guards/write grammar, validated by its unchanged native limits. Hosts retain it without reconstruction."
+      },
+      "StructuralEditorGroupReceipt": {
+        "source": "any/.runtime-artifacts/sdk-source/space/structural_editor.go",
+        "fields": [
+          "Contract",
+          "Grammar",
+          "Binding",
+          "EpochCID",
+          "SeedActivationCID",
+          "SeedSHA256",
+          "ExpectedProjectionSHA256",
+          "ChangeID",
+          "RawSHA256",
+          "PayloadSHA256",
+          "NativeParents",
+          "NativeRecordIDs",
+          "State",
+          "NativeRecordObserved",
+          "CurrentWriterCheckedAtAdmission",
+          "CandidateSemanticsCheckedAtAdmission",
+          "CurrentWriterLeaseGranted",
+          "ProjectionQualified",
+          "GlobalConflictAcceptanceFinal"
+        ]
+      }
+    }
+  },
+  "A": {
+    "contract": "pinkha-complete-table-source-v1",
+    "journalContract": "pinkha-complete-table-source-journal-v1",
+    "journalGrammar": "pinkha-structural-editor-v2",
+    "signedDataset": "editor_blocks",
+    "signedDataVersion": "pinkha-structural-editor-v2",
+    "routes": {
+      "/complete-table/capture": {
+        "request": "TableCapture",
+        "response": "TableProposal"
+      },
+      "/complete-table/prepare": {
+        "request": "TableInput",
+        "response": "TableResult"
+      },
+      "/complete-table/commit": {
+        "request": "TableInput",
+        "response": "TableResult"
+      },
+      "/complete-table/status": {
+        "request": "TableInput",
+        "response": "TableResult"
+      }
+    },
+    "objects": {
+      "TableOperation": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Kind": {
+            "const": "replace-source"
+          },
+          "BlockID": "existing native block ID",
+          "SourceMarkdown": "byte-exact current table text string",
+          "ReplacementMarkdown": "explicit replacement table source string"
+        },
+        "description": "One operation; no type conversion, cell coordinates, structural topology command, source IDs or inferred annotation IDs."
+      },
+      "TableCapture": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Contract": {
+            "const": "pinkha-complete-table-source-v1"
+          },
+          "ObjectID": "bound object ID",
+          "EpochCID": "actual epoch CID",
+          "OperationID": "fresh immutable existing-format operation ID",
+          "ExpectedProjectionSHA256": "lowercase SHA256",
+          "ExpectedNativeParents": "nonempty native CID array",
+          "Operation": "TableOperation"
+        },
+        "description": "Actual current native source/CAS is verified, not adopted from the client."
+      },
+      "TableInput": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Contract": {
+            "const": "pinkha-complete-table-source-v1"
+          },
+          "Operation": "TableOperation",
+          "Input": "StructuralEditorGroupInput"
+        },
+        "description": "Retain this entire native-captured value for prepare, commit, status and explicit prepare-resume."
+      },
+      "TableProposal": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Contract": {
+            "const": "pinkha-complete-table-source-v1"
+          },
+          "Request": "TableCapture",
+          "Input": "TableInput",
+          "FocusID": "the unchanged existing BlockID",
+          "CurrentStoreWriterCheckedAtCapture": "true",
+          "CurrentWriterLeaseGranted": "false"
+        },
+        "description": "No caret offset, birth, lifetime grant or mutation occurs during capture."
+      },
+      "TableResult": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Contract": {
+            "const": "pinkha-complete-table-source-v1"
+          },
+          "Record": "StructuralEditorGroupReceipt"
+        },
+        "description": "The original signed Group record and local durable state; separate native complete read establishes the observed result."
+      }
+    },
+    "eligibility": [
+      "Existing active same-object table leaf only, native type exactly table; no descendants, protected quote lineage/effects, semantic bindings, reserved markers in source/replacement, or hidden parent changes.",
+      "SourceMarkdown equals the native current text bytes exactly; current source and replacement each classify as exactly one table block through original ANY markdown.Split and ParseBlock.",
+      "The original recognizer accepts a leading-pipe block through the next blank line; it is not a cell, alignment or rectangular-table grammar. Classification uses the existing parser, but the write uses the original ReplacementMarkdown bytes, never Split/Join/Render output.",
+      "UTF-8/source and encoded native string each fit the original 65,536-byte value bound; complete intent, Group, signed envelope and history must independently fit their original bounds.",
+      "Capture one original native guard covering every existing field/writer/StateWriter. Only the already-present text field is written. Type, style, nav, identity, origin, birth, unknown canonical fields, all other rows and protected effects remain exact.",
+      "Before first reservation and unappended commit, reconstruct the same Group from actual current native before-state and require exact equality. Never reconstruct against the advanced current state on a retained exact record replay/status."
+    ],
+    "nativeValidator": {
+      "type": "space.StructuralEditorTableSourceValidator func(source string) error",
+      "source": "New small ANY handler function calls unchanged any/internal/markdown.Split and ParseBlock; table-source classification only.",
+      "lifetime": "Required non-nil compiled in-process argument, threaded through the original Store operation. No serialized validator/approved boolean, mutable registration, caller-selected parser, permissive fallback or new parser.",
+      "invocation": "Exact immutable original source and replacement at capture and first/unappended native admission. Durable exact stored replay returns the original record first; it does not recapture or render source."
+    },
+    "readBoundary": {
+      "newReadRoute": false,
+      "existing": "Original complete-window read remains byte/schema unchanged; table Type, RawText and CanonicalContent remain authoritative. Consumers preserve unsupported/native Heart content and use the compatible renderer. Capture is a current-writer check, not a reader API or edit lease.",
+      "support": "Service availability advertises only this source operation; it does not flip the original Block.Editable flag or qualify the original UIKit table service."
+    },
+    "capabilityKeys": {
+      "completeTableSourceContract": "pinkha-complete-table-source-v1",
+      "completeTableSourceOperations": [
+        "replace-source"
+      ],
+      "completeTableSourceWritableForms": [
+        "any-markdown-table-v1"
+      ],
+      "completeTableSourceServiceAvailable": "bool: interface plus required compiled ANY validator available",
+      "completeTableSourceCellEditing": false,
+      "completeTableSourceRowColumnEditing": false,
+      "completeTableSourceHeartTopologyEditing": false,
+      "completeTableSourceRuntimeQualified": false,
+      "completeTableSourceActivated": false
+    }
+  },
+  "C": {
+    "contract": "pinkha-structural-relation-value-v1",
+    "journalContract": "pinkha-structural-relation-value-journal-v1",
+    "journalGrammar": "pinkha-structural-relation-value-v1",
+    "signedDataset": "objects",
+    "signedDataVersion": "Original dataVersionForType for the actual current owner; recorded payload value, never the journal grammar substituted as an objects schema version.",
+    "routes": {
+      "/relation-value/capture": {
+        "request": "RelationCapture",
+        "response": "RelationProposal"
+      },
+      "/relation-value/prepare": {
+        "request": "RelationInput",
+        "response": "RelationResult"
+      },
+      "/relation-value/commit": {
+        "request": "RelationInput",
+        "response": "RelationResult"
+      },
+      "/relation-value/status": {
+        "request": "RelationInput",
+        "response": "RelationResult"
+      }
+    },
+    "objects": {
+      "RelationOperation": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Kind": {
+            "const": "set-relation-values"
+          },
+          "OwnerID": "actual current type or collection owner ID",
+          "PropertyID": "existing native synced relation-property ID",
+          "Values": "non-null ordered array of original bare any://<objectId> strings"
+        },
+        "description": "One field's complete value; [] sets an empty array. No unset, definitions, membership, targets, reverse links, account/local writes or computed properties."
+      },
+      "RelationCapture": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Contract": {
+            "const": "pinkha-structural-relation-value-v1"
+          },
+          "ObjectID": "bound object ID",
+          "EpochCID": "actual epoch CID",
+          "OperationID": "fresh immutable existing-format operation ID",
+          "ExpectedProjectionSHA256": "lowercase SHA256",
+          "ExpectedNativeParents": "nonempty native CID array",
+          "Operation": "RelationOperation"
+        },
+        "description": "The original document/owner/definitions are loaded and fenced by the native ordered-lock path."
+      },
+      "RelationComparison": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "ObjectRowSHA256": "SHA256 of full owned current objects row canonical anyenc bytes",
+          "OwnerKind": "type or collection",
+          "DefinitionCanonicalJSON": "base64 of native json.Marshal of the complete original selected space.PropertyDef",
+          "DefinitionSHA256": "SHA256 of those exact definition JSON bytes",
+          "DefinitionHeads": "object mapping every actually locked dynamic definition object ID to its sorted native CID heads, excluding the carrier; {} for an entirely static definition set",
+          "ValuePresent": "bool: original selected owner/property field exists",
+          "ValueCanonical": "base64 exact original anyenc value bytes when present; null iff absent"
+        },
+        "description": "Comparison DATA, not authority. Definition heads bind the native revisions even where a consumer-level definition projection has opaque metadata. Original unknown definition/value bytes are never rewritten by this operation."
+      },
+      "RelationInput": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Contract": {
+            "const": "pinkha-structural-relation-value-v1"
+          },
+          "Binding": "StructuralEditorBinding",
+          "EpochCID": "actual epoch CID",
+          "SeedActivationCID": "original signed seed activation CID",
+          "ExpectedSeedSHA256": "lowercase SHA256",
+          "ExpectedProjectionSHA256": "lowercase SHA256",
+          "ExpectedNativeParents": "nonempty native CID array",
+          "Operation": "RelationOperation",
+          "Comparison": "RelationComparison"
+        },
+        "description": "Exact immutable complete input, including the original captured definition/value comparison, persists in the SAME existing native operation journal row."
+      },
+      "RelationProposal": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Contract": {
+            "const": "pinkha-structural-relation-value-v1"
+          },
+          "Request": "RelationCapture",
+          "Input": "RelationInput",
+          "CurrentStoreWriterCheckedAtCapture": "true",
+          "CurrentWriterLeaseGranted": "false"
+        },
+        "description": "No signed append or definition mutation during capture; current-writer observation is not a lease."
+      },
+      "RelationResult": {
+        "closed": true,
+        "allKeysRequired": true,
+        "fields": {
+          "Contract": {
+            "const": "pinkha-structural-relation-value-v1"
+          },
+          "Record": "StructuralEditorGroupReceipt"
+        },
+        "description": "Record.Grammar is the closed relation admission grammar. Its signed payload is the original objects data version, and NativeRecordIDs is exactly the current object ID. Stored means the immutable signed record exists, not that its value is still current or targets are live."
+      }
+    },
+    "eligibility": [
+      "One existing non-upsert objects row in the same bound root/account/Space/object. Owner/property IDs use the existing no-dot/no-NUL bounded path rules. No any.type, any.collections, template, source identity or definition writes.",
+      "Current owner membership and type/collection kind are validated using original NativeObjectPolicy and current original definitions under the existing ordered native tree locks. Required dynamic dependencies are loaded before locking; a changed unseen dependency refuses.",
+      "Only current synced PropertyKindArray with string items and the original relation descriptor is supported. Required original descriptor validator checks the complete descriptor and checkDescriptorValue; values must be converted to its original fastjson input, because passing plain []string to validateDescriptorValues would skip validation.",
+      "Preserve original bare in-Space any://<objectId> syntax and config.multiple cardinality. Order and duplicates are retained. The original validator does not establish referenced-object existence, targetTypes membership or future availability; this API must not imply them.",
+      "Capture full current objects-row SHA, selected value presence/bytes, complete selected PropertyDef JSON/hash and exact dynamic definition heads under the same native lock set as the complete-window capture. First reservation/unappended commit compares every captured value and revision; no read-then-unlocked append.",
+      "Original route/schema validation and BeforeUpdate run for exactly one OpSet owner.property path. All other canonical property fields and unknown bytes are preserved by the original properties reducer.",
+      "Use one new closed native prepared relation mode. Keep generic ManagedDocumentContext's HasStructuralControls rejection and the existing asset-only guard unchanged. Never turn an asset flag into a dataset override or use generic post-activation SetConditional.",
+      "The actual signed objects record is a foreign causal node with Editor=nil. Original future complete fold, protected quote/effect comparison, signed root/current ACL/final source-v1 witness, 2,048 source-v1 node ceiling and all ordinary history bounds remain mandatory.",
+      "All dynamic definition locks remain held through the original exact signing/reservation or durable append transition. Reuse prepared-head observation and the existing lock order; do not call public property methods recursively while holding the locks.",
+      "Current definition or membership changes can refuse an unappended captured operation. They must not cause stored exact status/replay to allocate a new record, regenerate input, or masquerade as never prepared. Current signed record presence and current property value are distinct observations."
+    ],
+    "nativeValidator": {
+      "type": "space.StructuralRelationValueValidator func(definition PropertyDef, values []string) error",
+      "source": "New small ANY server binding calls unchanged descriptor.validateDescriptor/checkDescriptorValue and anyuri.IsPropertyValueRef semantics; no new relation parser.",
+      "lifetime": "Required non-nil compiled in-process argument, following the existing MigrationPropertyValidator boundary. Only the original SDK resolves the current definition and passes it while native definition locks are held. No JSON-selected callback, authority flag or caller-supplied replacement definition.",
+      "mutation": "Pure validation only: no object lookup, tree loading, HTTP, definition edit or payload rewriting in the callback."
+    },
+    "readBoundary": {
+      "newReadRoute": false,
+      "existing": "Original current-ACL property/catalog/native snapshot APIs remain the read path and keep unknown or orphan property values. Original complete-window read remains unchanged. Relation capture returns opaque current comparison bytes for one exact write and does not replace either reader.",
+      "availability": "A successful capture/record is not current value acceptance. Read the actual objects property again using the original reader to observe current value; no graph-wide atomicity or target liveness is inferred."
+    },
+    "capabilityKeys": {
+      "structuralRelationValueContract": "pinkha-structural-relation-value-v1",
+      "structuralRelationValueOperations": [
+        "set-relation-values"
+      ],
+      "structuralRelationValueWritableScopes": [
+        "synced"
+      ],
+      "structuralRelationValueServiceAvailable": "bool: interface plus required compiled original ANY descriptor validator available",
+      "structuralRelationValueDefinitionEditing": false,
+      "structuralRelationValueTargetLivenessVerified": false,
+      "structuralRelationValueCrossObjectAtomic": false,
+      "structuralRelationValueRuntimeQualified": false,
+      "structuralRelationValueActivated": false
+    }
+  },
+  "sharedReplay": {
+    "journal": "Original Store.LockMigration, private generation identity, same operation key/collection/unique first-row reservation, worker, durability and status path. Add only the two closed contract/grammar pairs; no separate engine/outbox/table store.",
+    "first": "Native current capture, exact canonical source/row/definition/heads checks, original payload/native guard/future-fold preflight, one signed first envelope, durable journal reservation. Prepare never appends.",
+    "replay": "Load and compare exact durable contract/binding/intent/payload before current reconstruction. Return/status the same first CID/raw/payload. Another contract or changed intent under the same operation key is a collision, not an upgrade.",
+    "unknownPrepare": "Status first after uncertainty; explicit resumePrepare may submit only the retained identical input. No generic error means absence, no new OperationID/capture/CAS. If never reserved, original stale-CAS/revocation/current-definition guards may refuse. If already reserved/stored, exact native replay reconciles the original record.",
+    "states": [
+      "prepared",
+      "stored",
+      "obsolete",
+      "outcome-pending"
+    ],
+    "notFound": "Preserve original error behavior; no new successful absent state.",
+    "falseFlags": [
+      "CurrentWriterLeaseGranted",
+      "ProjectionQualified",
+      "GlobalConflictAcceptanceFinal",
+      "runtimeQualified",
+      "activated",
+      "AppleLibAccepted",
+      "UIKitAccepted",
+      "fullThreeApplicationAccepted"
+    ]
+  },
+  "bounds": {
+    "httpRequestBytes": 1048576,
+    "sourceOrValueBytes": 65536,
+    "encodedNativeValueBytes": 65536,
+    "selectedDefinitionJSONBytes": 65536,
+    "wholeIntentBytes": 262144,
+    "wholeGroupBytes": 262144,
+    "signedRawBytes": 1048576,
+    "encodedPayloadBytes": 1048576,
+    "decodedPayloadBytes": 1048576,
+    "fullJournalRowBytes": 4194304,
+    "historyLogicalBytes": 8388608,
+    "nativeParents": 32,
+    "generalHistoryNodes": 4352,
+    "sourceV1HistoryNodes": 2048,
+    "meaning": "Existing bounds are unchanged. The selected definition JSON limit is an additional closed C-input limit. Individual maximum-sized values do not guarantee that the complete encoded request/intent/envelope/history/row fits. No caller budgets or bound overrides."
+  },
+  "verificationPlan": {
+    "A": [
+      "One focused original-ANY parser/closed-wire test: one leading-pipe block, multi-block/blank/malformed wrong form refusals, explicit CRLF and escaped-pipe/Unicode bytes preserved, no canonical rendering, exact body/header binding.",
+      "One focused native Group test: type/leaf/marker/protected lineage, exact current text and all-field guards, unchanged unknown fields, malformed/group/collision/stale cases.",
+      "One genuine original Store selector with creation-v2 and source-v1: table source capture/prepare/commit/read, same-input status/cold replay, original parser callback, one immutable CID and unchanged non-target bytes/effects. No replay of earlier rich/assets cohorts."
+    ],
+    "C": [
+      "One focused original descriptor/closed-wire test: real relation descriptor, synced array/string kind, single/multiple, typed/external URI rejection, no []string validation skip, field-name/scope/bound refusal.",
+      "One focused original journal/guard test: closed objects payload, unchanged generic fence/asset mode, same-key collisions, exact value/definition comparison and all original envelope/history bounds.",
+      "One genuine original Store selector with creation-v2/source-v1 and actual current definition: first signed foreign objects node, same-capture row/owner/definition heads, stale definition/membership refusal, unchanged editor/effects/other properties, cold status/exact replay and current-writer revocation. One owner and only changed-risk selectors."
+    ],
+    "failures": "Retain every actual failed attempt/output; fix concrete changed inputs and rerun only affected selectors. No old passing full-suite replay or Apple/UI inference."
+  },
+  "productionChanges": 0,
+  "newTestsRun": 0,
+  "runtimeAdmissions": 0
+}

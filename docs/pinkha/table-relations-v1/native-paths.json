@@ -1,0 +1,85 @@
+{
+  "schema": "pro02-native-table-relations-owned-path-plan-v1",
+  "baseCommit": "d14367babfb594c3c2a806661491ecb85088e296",
+  "commits": "Frozen documentation first; A and C implementation are separate commits/new selector receipts. B remains separate required original Heart/UI work.",
+  "A_additive": [
+    "any/.runtime-artifacts/sdk-source/space/structural_editor_table.go",
+    "any/.runtime-artifacts/sdk-source/internal/structural/editor_table.go",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_table.go",
+    "any/.runtime-artifacts/sdk-source/internal/migrationintent/structural_editor_table.go",
+    "any/.runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor_table.go",
+    "any/.runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor_table.go",
+    "any/internal/server/handlers_pinkha_structural_table.go"
+  ],
+  "C_additive": [
+    "any/.runtime-artifacts/sdk-source/space/structural_relation_value.go",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_relation_value.go",
+    "any/.runtime-artifacts/sdk-source/internal/migrationintent/structural_relation_value.go",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural_relation.go",
+    "any/.runtime-artifacts/sdk-source/internal/spaceobjects/structural_relation_value.go",
+    "any/.runtime-artifacts/sdk-source/internal/spaceimpl/structural_relation_value.go",
+    "any/internal/server/handlers_pinkha_structural_relation.go"
+  ],
+  "existingSeams": [
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/migrationintent/torah_quote.go",
+      "purpose": "Exactly two closed format allowlist additions, all old pairs/key unchanged."
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/migrationintent/structural_editor_group.go",
+      "purpose": "Recognize the two new immutable-intent fingerprints/row modes, retaining original canonical row/bounds."
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_complete.go",
+      "purpose": "Entry-to-closed-admission mapping and complete-window capture acceptance; old shape/quote grammar unchanged."
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_prepared.go",
+      "purpose": "Two private closed grammar enum/journal dispatch branches; original grammars remain byte/behavior compatible."
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared.go",
+      "purpose": "Original Group request/native record/current/future preflight and append path; relation-only ordered-definition lock selection, no new engine."
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_source.go",
+      "purpose": "Original source capture routing for the additional table grammar only; original source fields and predicates retained."
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_managed_assets.go",
+      "purpose": "Only shared payload dispatch seam may gain a separately named relation branch; asset payload/parser/guard behavior unchanged."
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor.go",
+      "purpose": "Thread required native validator and separate closed grammar through the original Store/journal worker; no new worker."
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural.go",
+      "purpose": "Separate closed relation payload guard routing; never generic dataset override or asset flag reuse."
+    },
+    {
+      "path": "any/internal/server/handlers_pinkha_structural.go",
+      "purpose": "Original exact routes/bound service lookup/capability names; all activation flags false."
+    }
+  ],
+  "unchangedAuthoritySources": [
+    "any/internal/markdown/split.go",
+    "any/internal/markdown/convert.go",
+    "any/internal/server/descriptor.go",
+    "any/internal/server/pinkha_property_validated.go",
+    "any/.runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go",
+    "any/.runtime-artifacts/sdk-source/internal/spaceobjects/native_definitions.go",
+    "any/.runtime-artifacts/sdk-source/internal/spaceimpl/properties_conditional.go",
+    "any/.runtime-artifacts/sdk-source/internal/object/migration_property_update.go",
+    "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_document.go",
+    "any/.runtime-artifacts/sdk-source/internal/structural/types.go"
+  ],
+  "testScope": "New sibling tests in original object/journal/server packages and any/internal/pinkha/migrationnative only. No original passing test bodies are rewritten or rerun without a changed-risk need.",
+  "excluded": [
+    "Shared Swift Modules",
+    "Notebook/Otzaria/MiniApps consumers",
+    "Heart original table command bodies",
+    "Apple producer/profile/artifact controls",
+    "dependency graph and all ten native locks"
+  ]
+}
