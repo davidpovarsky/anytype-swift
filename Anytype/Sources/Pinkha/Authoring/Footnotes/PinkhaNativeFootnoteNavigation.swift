@@ -84,7 +84,10 @@ enum PinkhaNativeFootnoteNavigation {
         // A Torah/open-question anchor without a native note body must not consume
         // its source tap, including when unrelated notes need review elsewhere.
         guard snapshot.blocks.contains(where: { $0.footnoteAnchor == anchor }) else { return nil }
-        let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
+        let projection = try await PinkhaNativeFootnoteProjection.make(snapshot)
+        try Task.checkCancellation()
+        try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
+        try owner.validateOwnership()
         if let issue = projection.issues.first(where: { $0.anchor == anchor }) {
             throw PinkhaNativeFootnoteNavigationError.unresolvedFootnote(issue.reason)
         }
