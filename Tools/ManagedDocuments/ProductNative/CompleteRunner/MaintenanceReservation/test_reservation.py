@@ -335,5 +335,63 @@ class EvidenceJoinTests(unittest.TestCase):
                     check(p, q)
 
 
+class EntryClockTests(unittest.TestCase):
+    def test_main_proof_read_wall_reversal_cannot_renew_entry_caps(self):
+        # Exercise the original main conversion boundary. File/identity/OS hooks
+        # are synthetic; no Darwin CLI, lock, native phase or admission is run.
+        for proof_seconds in (5, 21):
+            with self.subTest(proof_seconds=proof_seconds):
+                clock = Clock()
+                entry_utc = clock.utc()
+                expires = entry_utc + dt.timedelta(seconds=holder.MAX_SECONDS)
+                acquire = entry_utc + dt.timedelta(seconds=holder.ACQUIRE_SECONDS)
+                admission = {'runID': 'r1'}
+                received_anchor = []
+
+                def proof_read(_admission, _path, _sha, *anchor):
+                    received_anchor.extend(anchor)
+                    clock.seconds += proof_seconds
+                    clock.wall_shift = -3600
+                    return 1000, expires, acquire
+
+                def bounded_core(_admission, _pin, _input, _output, _required,
+                                 end, acquire_end, _identity, _stopped):
+                    self.assertEqual(end, holder.MAX_SECONDS)
+                    self.assertEqual(acquire_end, holder.ACQUIRE_SECONDS)
+                    self.assertEqual(end - clock.seconds, holder.MAX_SECONDS - proof_seconds)
+                    self.assertEqual(acquire_end - clock.seconds,
+                                     holder.ACQUIRE_SECONDS - proof_seconds)
+                    return {'state': 'RELEASED_ON_EXPLICIT_ROOT_REVIEW'}
+
+                with mock.patch.object(holder.sys, 'argv', ['synthetic-holder', '/synthetic/admission.json']), \
+                     mock.patch.object(holder.sys, 'platform', 'darwin'), \
+                     mock.patch.object(holder.os, 'getuid', return_value=501), \
+                     mock.patch.object(holder.os, 'getgid', return_value=20), \
+                     mock.patch.object(holder.time, 'monotonic', clock.monotonic), \
+                     mock.patch.object(holder, 'utc', clock.utc), \
+                     mock.patch.object(holder, 'read_regular', return_value=holder.encoded(admission)), \
+                     mock.patch.object(holder, 'validate_admission', side_effect=proof_read), \
+                     mock.patch.object(holder, 'self_identity', return_value={'synthetic': True}) as identity, \
+                     mock.patch.object(holder, 'run_holder', side_effect=bounded_core) as core, \
+                     mock.patch.object(holder.signal, 'signal'), \
+                     mock.patch.object(holder.signal, 'setitimer') as timer, \
+                     mock.patch('builtins.print'):
+                    if proof_seconds < holder.ACQUIRE_SECONDS:
+                        self.assertEqual(holder.main(), 0)
+                        core.assert_called_once()
+                        self.assertEqual(timer.call_args_list[0].args,
+                                         (holder.signal.ITIMER_REAL,
+                                          holder.MAX_SECONDS - holder.FINAL_SECONDS - proof_seconds))
+                        self.assertEqual(timer.call_args_list[-1].args,
+                                         (holder.signal.ITIMER_REAL, 0))
+                    else:
+                        with self.assertRaisesRegex(holder.Refused, 'window expired before identity'):
+                            holder.main()
+                        identity.assert_not_called()
+                        core.assert_not_called()
+                        timer.assert_not_called()
+                self.assertEqual(received_anchor, [entry_utc])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

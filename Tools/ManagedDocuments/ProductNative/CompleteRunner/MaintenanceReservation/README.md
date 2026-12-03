@@ -7,8 +7,9 @@ non-inheritable shared flock for one finite attempt. It does not invoke an
 observer, qualifier, preparer, dispatcher, producer, compiler, or native test.
 It creates no mac-storage lease and does not change the daemon or its APIs.
 
-The source-only parent is `8d52ed39350a5eb31d3a033e29d650b3806d55c1`. The original
-R3 controls are source witnesses, not reusable actual R3 inputs. Their consumed
+The original source-witness base is `8d52ed39350a5eb31d3a033e29d650b3806d55c1`;
+the direct corrective parent is `f10b240999492a93c97f77d7bd6915db8a86445c`. The
+original R3 controls are source witnesses, not reusable actual R3 inputs. Their consumed
 paths and expired observations remain consumed/expired. This folder adds no R4
 alias and makes no changes to product, consumer, original control, lock, or
 producer bodies.
@@ -45,8 +46,13 @@ field is null; it grants no inventory freshness. The original qualifier,
 preparer, and dispatcher still enforce their own actual clocks and one-use
 barriers.
 
-The UTC expiry is mapped once to monotonic time. A backwards wall-clock change
-cannot renew it; an observed forwards change can only end it sooner. SIGINT,
+The UTC expiry is mapped from one paired entry UTC/monotonic anchor, sampled
+before input/proof reads within a bounded one-second bracket. Admission
+validation uses that same UTC sample. Explicit entry-monotonic caps of 300
+seconds for holding and 20 seconds for acquisition still apply; elapsed proof
+reading consumes both windows, and an expired acquisition refuses before the
+identity/lock path. A backwards wall-clock change between validation and main
+cannot renew either cap; an observed forwards change can only end it sooner. SIGINT,
 SIGTERM, SIGHUP, capacity refusal, input/inode failure, and expiry all release
 this process's independent descriptor. The controller does not signal any
 other PID. An expiry alarm backs up the cooperative checks. Local filesystem
@@ -189,6 +195,14 @@ parent Git entries outside these new Tools leaves remain byte/mode exact.
 There is no original control rewrite, future actual holder pin, actual
 capacity claim, fresh native inventory, runtime result, or publication in this
 checkpoint.
+
+The frozen `f10b240999492a93c97f77d7bd6915db8a86445c` candidate is retained with
+the independent split-clock finding. This narrow successor corrects only that
+main/validation anchor and the associated source pins. One new synthetic method
+checks a backwards step during proof reads and proof-time exhaustion of the
+acquisition cap. The nine earlier focused methods are reused without rerun;
+the original lock, phase, capacity, explicit-release and receipt bodies remain
+byte-exact. No Darwin runtime or holder admission is established by this test.
 
 Primary references for source review:
 

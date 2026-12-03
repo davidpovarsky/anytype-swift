@@ -252,7 +252,7 @@ def validate_capacity_evidence(admission, now, required):
     require(not os.path.lexists(output), 'holder output already consumed')
 
 
-def validate_admission(admission, path, own_sha):
+def validate_admission(admission, path, own_sha, now):
     expected = {'schema', 'state', 'runID', 'sourceSHA256', 'issuedUTC', 'expiresUTC',
                 'acquireDeadlineUTC', 'originalRootDeadlineUTC', 'existingInventoryObservedUTC',
                 'lockIdentity', 'capacity', 'sourceReview'}
@@ -266,7 +266,6 @@ def validate_admission(admission, path, own_sha):
     require(parent.st_uid == 501 and parent.st_gid == 20
             and stat.S_IMODE(parent.st_mode) == 0o700, 'private root input directory required')
     require(admission['sourceSHA256'] == own_sha, 'holder source hash mismatch')
-    now = utc()
     issued = parse_utc(admission['issuedUTC'])
     expires = parse_utc(admission['expiresUTC'])
     acquire = parse_utc(admission['acquireDeadlineUTC'])
@@ -502,17 +501,22 @@ def run_holder(admission, admission_pin, input_dir, output, required_free,
 def main():
     require(len(sys.argv) == 2 and sys.platform == 'darwin'
             and os.getuid() == 501 and os.getgid() == 20, 'normal m1 Darwin invocation required')
+    # Anchor before any input/proof reads; their elapsed time cannot renew either cap.
+    mono = time.monotonic()
+    now = utc()
+    require(0 <= time.monotonic() - mono <= 1, 'entry clock bracket exceeded one second')
     path = Path(sys.argv[1])
     body = read_regular(path, 501, private=True)
     admission = json.loads(body)
     admission_pin = {'path': str(path), 'bytes': len(body), 'sha256': digest(body)}
     own_body = read_regular(Path(__file__).resolve(), 501, limit=65536)
-    required, expires, acquire = validate_admission(admission, path, digest(own_body))
-    # Pair UTC and monotonic once; later wall-clock changes cannot renew this deadline.
-    now, mono = utc(), time.monotonic()
-    end = mono + (expires - now).total_seconds()
-    acquire_end = min(end - FINAL_SECONDS, mono + (acquire - now).total_seconds())
-    require(end - mono > FINAL_SECONDS and acquire_end > mono, 'window expired before identity')
+    required, expires, acquire = validate_admission(admission, path, digest(own_body), now)
+    end = min(mono + MAX_SECONDS, mono + (expires - now).total_seconds())
+    acquire_end = min(end - FINAL_SECONDS, mono + ACQUIRE_SECONDS,
+                      mono + (acquire - now).total_seconds())
+    current_mono = time.monotonic()
+    require(end - current_mono > FINAL_SECONDS and acquire_end > current_mono,
+            'window expired before identity')
     identity = self_identity()
     output = BASE / ('maintenance-reservation-' + admission['runID'])
     stopped = {'signal': None}

@@ -1,8 +1,30 @@
 {
+  "clockCorrection": {
+    "blockedIndependentReview": {
+      "bytes": 11190,
+      "finding": "MSH-TIME-001",
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/maintenance-reservation-contracts-audit-review-r1/review.json",
+      "sha256": "2a94556fc8c529daf6273ebbde8ccc190f8d83fedcf066b9e273295392c113fd"
+    },
+    "maximumMonotonicAcquisitionSeconds": 20,
+    "maximumMonotonicHoldSeconds": 300,
+    "newTargetedTestReceipt": {
+      "bytes": 1827,
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/maintenance-reservation-clock-tests-r1/result.json",
+      "sha256": "dbcd1b78b09da89a1d32c9451404418966577025f89d6e992967c829f3537fec"
+    },
+    "noReanchorAfterProofReads": true,
+    "pairedEntryBracketSeconds": 1
+  },
   "design": {
     "bytes": 13500,
     "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/r5-continuous-maintenance-reservation-design-r1/review.json",
     "sha256": "6f2331b370c1093eceab7ceae02533e866b2f199b4fa7c9fd318fe60b38a6f16"
+  },
+  "frozenPriorSourceIndex": {
+    "bytes": 7546,
+    "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/maintenance-reservation-source-r1/index.json",
+    "sha256": "30985d341d699974dfcafc8074fb4fc5b97f2a1056a58f05768a8e2d6347f86c"
   },
   "future": {
     "actualAdmission": null,
@@ -17,16 +39,16 @@
   },
   "newSourceFiles": [
     {
-      "bytes": 11865,
+      "bytes": 12887,
       "gitMode": "100644",
       "name": "README.md",
-      "sha256": "e8bef6d5b1c6b2dc587312ac49b965d35c978eec54deb8309a8189055d403f25"
+      "sha256": "a0de982a44c42dd6c3cb5e83df6119e313c685784b88bddc049d279e71893f21"
     },
     {
       "bytes": 1005,
       "gitMode": "100644",
       "name": "admission.NON-ADMITTED.json",
-      "sha256": "3cab9f8c79c2377ade6394ee2bfec99525ad30d4f12ffe6467d8a051a789f5d5"
+      "sha256": "a07efffae2a9adb63cde570cc0046b9b4bf710c17f67727d491a9531d587bd5d"
     },
     {
       "bytes": 197,
@@ -41,16 +63,16 @@
       "sha256": "af3d6e197be3e26b73563021254bc67d3548e43232d18709ff1ec658b9257a91"
     },
     {
-      "bytes": 28116,
+      "bytes": 28338,
       "gitMode": "100644",
       "name": "reserve_maintenance.py",
-      "sha256": "2e8e31e58fe383b182a0270ef8acb5c77b34f86ce5d37e482d837687cb77544d"
+      "sha256": "f1dd4d8ba975a2bdcba6753cf6bc6ce7e4ef7750595c16b3b60615350fb27af8"
     },
     {
       "bytes": 1928,
       "gitMode": "100644",
       "name": "root-preflight.NON-OBSERVED.json",
-      "sha256": "a4898aae9567ce23a5c0c54515ecb340d5c55ce5f6307bd30718735e4281d290"
+      "sha256": "247a3ce7aae634d9e2243dcf89bffe8c82ba3765a1005df123b8a671a380ef8f"
     },
     {
       "bytes": 231,
@@ -62,16 +84,16 @@
       "bytes": 366,
       "gitMode": "100644",
       "name": "root-source-review.NON-QUALIFIED.json",
-      "sha256": "034ac82331a7106bb9f2212d1f59be5d6d43d653d079d312d40aaede1e459ee0"
+      "sha256": "b0bbcd4c08a35d81f2674dcac02edd638b2425b2e74aa7811b8971b5ea238b3b"
     },
     {
-      "bytes": 16497,
+      "bytes": 20111,
       "gitMode": "100644",
       "name": "test_reservation.py",
-      "sha256": "7415c97997af2e9531c35177a5131052cd65d2be1899a23b5f98d14e59cf463d"
+      "sha256": "f5eead27fe1eb8ca3e5d61aad3467cc1845e589bba2c8f716f3d97788cf859f9"
     }
   ],
-  "note": "A pin-only root/peer proof intake found during preliminary root source review was corrected before seal. Current source parses exact original timestamps/operands, fixed 2 GiB peer policy and current owner window. No original production/controller/test bodies or aliases are changed.",
+  "note": "Narrow correction of the frozen f10b independent main clock finding: validation and conversion share one bounded entry UTC/monotonic anchor, with explicit entry+300 / entry+20 caps. Evidence reads consume the same windows. Original hold/lock/phase/release and all nine prior test methods remain byte-exact.",
   "originalConstraints": {
     "automaticHandoffVerification": false,
     "cacheAndProducerExclusiveLocks": false,
@@ -87,8 +109,8 @@
     "subprocessCalls": 0,
     "systemMarginBytes": 4294967296
   },
-  "parentCommit": "8d52ed39350a5eb31d3a033e29d650b3806d55c1",
-  "parentTree": "7bbbe25ffd4f9ffe7ea14e1d7687f14d86652da8",
+  "parentCommit": "f10b240999492a93c97f77d7bd6915db8a86445c",
+  "parentTree": "b6978ccfc337e08d7755d04097904d68702be5bd",
   "primaryDocumentation": [
     {
       "facts": [
@@ -204,6 +226,14 @@
       "reusedMethods": 7,
       "scope": "Only new acquisition-owner and evidence-intake methods; nine evidence-mismatch subcases; no rerun of unchanged seven methods",
       "sha256": "12aaf591415357e029c45d93b047dbf04d365a94f126e639e9fb1db7e48070af"
+    },
+    {
+      "bytes": 1827,
+      "newMethods": 1,
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/maintenance-reservation-clock-tests-r1/result.json",
+      "reusedMethods": 9,
+      "scope": "One new main-entry clock mapping test, with five/21-second synthetic proof-read cases and a backwards wall step. No Darwin process/lock/native operation; no prior method rerun.",
+      "sha256": "dbcd1b78b09da89a1d32c9451404418966577025f89d6e992967c829f3537fec"
     }
   ]
 }
