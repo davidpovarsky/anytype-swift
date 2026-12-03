@@ -1,0 +1,29 @@
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift
+@@ -141,6 +141,26 @@
+         blockInformationProvider.rebind(to: info)
+         actionHandler.info = info
+         actionHandler.resetEmptyBlockFork()
++    }
++
++    /// Changes the current native disclosure through this row's existing action.
++    /// The result reports expansion state; callers still await the rendered child row.
++    @discardableResult
++    func pinkhaSetDisclosureExpanded(_ expanded: Bool) -> Bool {
++        guard document.isOpened, document.mode.isHandling,
++              let current = document.infoContainer.get(id: info.id),
++              case let .text(text) = current.content,
++              !current.childrenIds.isEmpty else { return false }
++        switch text.contentType {
++        case .toggle, .toggleHeader, .toggleHeader2, .toggleHeader3:
++            break
++        default:
++            return false
++        }
++        guard current.isToggled != expanded else { return true }
++        actionHandler.info = current
++        actionHandler.textBlockActions().toggleDropDown()
++        return document.infoContainer.get(id: current.id)?.isToggled == expanded
+     }
+ 
+     func didSelectRowInTableView(editorEditingState: EditorEditingState) {}
