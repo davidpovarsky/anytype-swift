@@ -12,19 +12,22 @@ public enum AnyStructuralOperationState: Sendable {
 }
 
 private enum AnyStructuralGroupAdmission: Equatable {
-    case originalV2, completeWindow, completeRich
+    case originalV2, completeWindow, completeRich, assetReference
     var prefix: String {
         switch self {
         case .originalV2: "group/"
         case .completeWindow: "complete/"
         case .completeRich: "complete-rich/"
+        case .assetReference: "complete-rich/assets/reference/"
         }
     }
     var completeContract: String {
-        self == .completeRich ? AnyStructuralRichContract.contract : AnyStructuralCompleteWindowContract.contract
+        if self == .assetReference { return AnyStructuralManagedAssetContract.reference }
+        return self == .completeRich ? AnyStructuralRichContract.contract : AnyStructuralCompleteWindowContract.contract
     }
     var observationRoles: Set<String> {
-        self == .completeRich ? AnyStructuralRichContract.observationRoles : AnyStructuralCompleteWindowContract.observationRoles
+        if self == .assetReference { return AnyStructuralManagedAssetContract.referenceRoles }
+        return self == .completeRich ? AnyStructuralRichContract.observationRoles : AnyStructuralCompleteWindowContract.observationRoles
     }
 }
 
@@ -554,6 +557,9 @@ public actor AnyStructuralDocumentStore {
     private func completeReceipt(_ envelope: AnyStructuralNativeEnvelope, input: AnyJSON,
                                  admission: AnyStructuralGroupAdmission = .completeWindow) throws -> AnyJSON? {
         guard let value = envelope.result else { return nil }
+        if admission == .assetReference {
+            guard try AnyStructuralManagedAssetContract.referenceRecord(value, input: input) != nil else { return nil }
+        }
         guard let fields = value.object, Set(fields.keys) == Set(["Contract", "Record"]),
               value["Contract"]?.string == admission.completeContract,
               let record = value["Record"], record.object != nil,
@@ -862,6 +868,9 @@ public actor AnyStructuralDocumentStore {
         guard active else { throw AnyStructuralEditorError.sessionClosed }
         let client = client, session = session, binding = binding, journal = journal
         let authorize = authorize, objectID = objectID, workspace = workspace
+        if let operationID, AnyStructuralManagedAssetContract.isJournalKind(try journal.entry(operationID).kind) {
+            try journal.beginAssetDispatch(operationID: operationID, role: role, input: input)
+        }
         let body = try await session.perform { lease in
             guard lease.generation == session.generation,
                   AnyStructuralContract.exact(lease.workspace.accountID, workspace.accountID),
@@ -1173,6 +1182,13 @@ public actor AnyStructuralDocumentStore {
                   !retain || !completeTerminal(entry) else {
                 throw AnyStructuralEditorError.invalidContract("complete-window group dispatch")
             }
+        } else if admission == .assetReference {
+            guard entry.kind == AnyStructuralManagedAssetContract.referenceJournal,
+                  phase != .prepareAndCommit,
+                  try AnyStructuralContract.same(assetInput(entry), input),
+                  !retain || !completeTerminal(entry) else {
+                throw AnyStructuralEditorError.invalidContract("asset reference group dispatch")
+            }
         } else {
             guard entry.kind == AnyStructuralRichContract.contract,
                   phase != .prepareAndCommit,
@@ -1202,6 +1218,7 @@ public actor AnyStructuralDocumentStore {
         case .originalV2: receipt = try groupReceipt(response, input: input)
         case .completeWindow: receipt = try completeReceipt(response, input: input)
         case .completeRich: receipt = try completeReceipt(response, input: input, admission: .completeRich)
+        case .assetReference: receipt = try completeReceipt(response, input: input, admission: .assetReference)
         }
         return .init(response: response, receipt: receipt, stoppedAtPrepare: false, originalRefusal: nil)
     }
@@ -1883,3 +1900,360 @@ extension AnyStructuralDocumentStore {
     }
 }
 #endif
+
+
+// This extension borrows the SAME actor/session/HTTP child ownership and journal.
+// It never enters either DEBUG native-acceptance admission or the old file API.
+extension AnyStructuralDocumentStore {
+    /// Local-only durable retention. No capability is activated, no native
+    /// method is called, and no signed candidate/ACK is implied by this return.
+    @discardableResult
+    public func retainAssetAppend(capture: AnyStructuralManagedAssetAppendCapture,
+                                  source: AnyManagedAssetSource) throws -> AnyStructuralManagedAssetRetainedInput {
+        try begin(); defer { finishOperation() }
+        try retainAssetSource(capture, source: source)
+        return try retainedAssetInput(operationID: capture.operationID)
+    }
+
+    public func retainedAssetInput(operationID: String) throws -> AnyStructuralManagedAssetRetainedInput {
+        let entry = try assetEntry(operationID, kind: AnyStructuralManagedAssetContract.appendJournal)
+        let capture = try AnyStructuralManagedAssetContract.captured(entry)
+        return .init(operationID: operationID, capture: capture,
+            proposal: entry.inputs[AnyStructuralManagedAssetContract.appendProposalRole], state: entry.state,
+            nativeObservations: entry.observations.map(\.body), contentSize: capture["Upload"]?["Size"]?.integer,
+            contentSHA256: capture["Upload"]?["SHA256"]?.string)
+    }
+
+    public func retainedAssetReferenceInput(operationID: String) throws -> AnyStructuralManagedAssetRetainedInput {
+        let entry = try assetEntry(operationID, kind: AnyStructuralManagedAssetContract.referenceJournal)
+        return .init(operationID: operationID, capture: entry.request,
+            proposal: entry.inputs[AnyStructuralManagedAssetContract.referenceProposalRole], state: entry.state,
+            nativeObservations: entry.observations.map(\.body), contentSize: nil, contentSHA256: nil)
+    }
+
+    public func readAssetReferences(epochCID: String) async throws -> AnyStructuralManagedAssetReferenceRead {
+        try begin(); defer { finishOperation() }
+        _ = try AnyStructuralContract.id(epochCID)
+        try await requireAssetService(kind: AnyStructuralManagedAssetContract.referenceJournal, mutation: false, read: true)
+        let response = try await send(AnyStructuralManagedAssetContract.prefix + "reference/read", .object([
+            "Contract": .string(AnyStructuralManagedAssetContract.read), "ObjectID": .string(objectID), "EpochCID": .string(epochCID)]))
+        let read = try AnyStructuralManagedAssetReferenceRead(response.requireResult(), workspace: workspace,
+            objectID: objectID, expectedEpoch: epochCID)
+        current = read.window.editor
+        return read
+    }
+
+    /// Uses the original bounded content reader and current native ACL. A typed
+    /// reference/witness never substitutes for that reader's access/hash checks.
+    public func readAssetContent(_ record: AnyStructuralManagedAssetRecord) async throws -> Data {
+        try begin(); defer { finishOperation() }
+        try AnyStructuralManagedAssetContract.requireScope(record.original, workspace: workspace, objectID: objectID)
+        try await requireAssetService(kind: AnyStructuralManagedAssetContract.referenceJournal, mutation: false, read: true)
+        let client = client, session = session, binding = binding, authorize = authorize, workspace = workspace
+        let result = try await session.perform { lease in
+            try await client.readManagedAsset(spaceID: workspace.spaceID, asset: record.asset,
+                binding: binding, authorize: { try await lease.validate(); try await authorize() })
+        }
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+        return result
+    }
+
+    /// Initial preparation is explicit. A retained operation goes through the
+    /// same status-first replay rule; its source URL is never opened again.
+    public func prepareAssetAppend(capture: AnyStructuralManagedAssetAppendCapture,
+                                   source: AnyManagedAssetSource) async throws -> AnyStructuralManagedAssetAppendObservation {
+        try begin(); defer { finishOperation() }
+        try await requireAssetService(kind: AnyStructuralManagedAssetContract.appendJournal, mutation: true)
+        try retainAssetSource(capture, source: source)
+        return try await prepareAssetEntry(assetEntry(capture.operationID, kind: AnyStructuralManagedAssetContract.appendJournal))
+    }
+
+    /// Caller-requested replay, NEVER an inference that an error means absence.
+    /// The original native Prepare loads/validates the shared key before signing.
+    /// A transport/authorization failure during status stops this call pending;
+    /// a native error envelope is retained and does not become an absent state.
+    public func resumeAssetPrepare(operationID: String) async throws -> AnyStructuralManagedAssetAppendObservation {
+        try begin(); defer { finishOperation() }
+        try await requireAssetService(kind: AnyStructuralManagedAssetContract.appendJournal, mutation: true)
+        return try await prepareAssetEntry(assetEntry(operationID, kind: AnyStructuralManagedAssetContract.appendJournal))
+    }
+
+    public func assetAppendStatus(operationID: String) async throws -> AnyStructuralManagedAssetAppendObservation {
+        try begin(); defer { finishOperation() }
+        return try await appendPhase(assetEntry(operationID, kind: AnyStructuralManagedAssetContract.appendJournal), phase: .status)
+    }
+
+    public func commitAssetAppend(operationID: String) async throws -> AnyStructuralManagedAssetAppendObservation {
+        try begin(); defer { finishOperation() }
+        let entry = try assetEntry(operationID, kind: AnyStructuralManagedAssetContract.appendJournal)
+        try await requireAssetService(kind: entry.kind, mutation: true)
+        guard entry.inputs[AnyStructuralManagedAssetContract.appendProposalRole] != nil else {
+            throw AnyStructuralEditorError.unresolvedOperation
+        }
+        let status = try await appendPhase(entry, phase: .status)
+        let after = try assetEntry(operationID, kind: entry.kind)
+        if completeTerminal(after) || status.nativeRecordObserved { return status }
+        guard status.nativeFailure == nil, status.record != nil, status.state != "obsolete" else { return status }
+        return try await appendPhase(after, phase: .commit)
+    }
+
+    public func prepareAssetReference(_ capture: AnyStructuralManagedAssetReferenceCapture) async throws
+        -> AnyStructuralManagedAssetReferenceObservation {
+        try begin(); defer { finishOperation() }
+        try await requireAssetService(kind: AnyStructuralManagedAssetContract.referenceJournal, mutation: true)
+        guard capture.request["ObjectID"]?.string.map({ AnyStructuralContract.exact($0, objectID) }) == true else {
+            throw AnyStructuralEditorError.wrongScope
+        }
+        try journal.reserveAsset(objectID: objectID, operationID: capture.operationID,
+            kind: AnyStructuralManagedAssetContract.referenceJournal, request: capture.request)
+        return try await prepareAssetReferenceEntry(assetEntry(capture.operationID, kind: AnyStructuralManagedAssetContract.referenceJournal))
+    }
+
+    /// Same immutable reference Operation/Group, original operation and first
+    /// native record. No current-read recapture or replacement CAS is permitted.
+    public func resumeAssetReferencePrepare(operationID: String) async throws -> AnyStructuralManagedAssetReferenceObservation {
+        try begin(); defer { finishOperation() }
+        try await requireAssetService(kind: AnyStructuralManagedAssetContract.referenceJournal, mutation: true)
+        return try await prepareAssetReferenceEntry(assetEntry(operationID, kind: AnyStructuralManagedAssetContract.referenceJournal))
+    }
+
+    public func assetReferenceStatus(operationID: String) async throws -> AnyStructuralManagedAssetReferenceObservation {
+        try begin(); defer { finishOperation() }
+        return try await referencePhase(assetEntry(operationID, kind: AnyStructuralManagedAssetContract.referenceJournal), phase: .status)
+    }
+
+    public func commitAssetReference(operationID: String) async throws -> AnyStructuralManagedAssetReferenceObservation {
+        try begin(); defer { finishOperation() }
+        let entry = try assetEntry(operationID, kind: AnyStructuralManagedAssetContract.referenceJournal)
+        try await requireAssetService(kind: entry.kind, mutation: true)
+        guard entry.inputs[AnyStructuralManagedAssetContract.referenceProposalRole] != nil else {
+            throw AnyStructuralEditorError.unresolvedOperation
+        }
+        let status = try await referencePhase(entry, phase: .status)
+        let after = try assetEntry(operationID, kind: entry.kind)
+        if completeTerminal(after) || status.historicalChangeID != nil { return status }
+        guard status.nativeFailure == nil, status.receipt?["Record"]?.object != nil,
+              status.receipt?["Record"]?["State"]?.string != "obsolete" else { return status }
+        return try await referencePhase(after, phase: .commit)
+    }
+
+    private func retainAssetSource(_ capture: AnyStructuralManagedAssetAppendCapture, source: AnyManagedAssetSource) throws {
+        guard capture.request["ObjectID"]?.string.map({ AnyStructuralContract.exact($0, objectID) }) == true,
+              let upload = capture.request["Upload"] else { throw AnyStructuralEditorError.wrongScope }
+        let bytes = source.copyContents()
+        try AnyStructuralManagedAssetContract.content(bytes, upload: upload)
+        try journal.reserveAsset(objectID: objectID, operationID: capture.operationID,
+            kind: AnyStructuralManagedAssetContract.appendJournal, request: .object([
+                "Contract": .string(AnyStructuralManagedAssetContract.appendJournal),
+                "Capture": capture.request, "ContentBase64": .string(bytes.base64EncodedString())]))
+    }
+
+    private func assetEntry(_ operationID: String, kind: String) throws -> AnyStructuralJournalEntry {
+        _ = try AnyStructuralContract.digest(operationID)
+        let entry = try journal.entry(operationID)
+        guard entry.kind == kind, AnyStructuralManagedAssetContract.isJournalKind(kind),
+              AnyStructuralContract.exact(entry.objectID, objectID) else { throw AnyStructuralEditorError.wrongScope }
+        try AnyStructuralManagedAssetContract.validateJournalEntry(entry, workspace: workspace)
+        return entry
+    }
+
+    private func assetInput(_ entry: AnyStructuralJournalEntry) throws -> AnyJSON {
+        guard let proposal = entry.inputs[AnyStructuralManagedAssetContract.proposalRole(entry.kind)] else {
+            throw AnyStructuralEditorError.unresolvedOperation
+        }
+        let input = try AnyStructuralManagedAssetContract.proposal(proposal, entry: entry, workspace: workspace, storeID: storeID)
+        let nested = entry.kind == AnyStructuralManagedAssetContract.appendJournal ? input : input["Input"] ?? .null
+        storeID = try AnyStructuralBinding(nested["Binding"] ?? .null, lowerCase: false).storeID
+        return input
+    }
+
+    private func captureAssetIfNeeded(_ original: AnyStructuralJournalEntry) async throws -> AnyStructuralJournalEntry {
+        if original.inputs[AnyStructuralManagedAssetContract.proposalRole(original.kind)] != nil { return original }
+        guard !completeTerminal(original) else { throw AnyStructuralEditorError.unresolvedOperation }
+        try await requireAssetService(kind: original.kind, mutation: true)
+        let suffix = original.kind == AnyStructuralManagedAssetContract.appendJournal ? "capture" : "reference/capture"
+        let response = try await send(AnyStructuralManagedAssetContract.prefix + suffix,
+                                      AnyStructuralManagedAssetContract.captured(original))
+        let proposal = try response.requireResult()
+        _ = try AnyStructuralManagedAssetContract.proposal(proposal, entry: original, workspace: workspace, storeID: storeID)
+        // Capacity is recalculated against this genuine proposal before binding
+        // or any Prepare. A refusal keeps the original retained input unchanged.
+        try journal.bindInput(proposal, role: AnyStructuralManagedAssetContract.proposalRole(original.kind),
+                              operationID: original.operationID)
+        return try assetEntry(original.operationID, kind: original.kind)
+    }
+
+    private func prepareAssetEntry(_ original: AnyStructuralJournalEntry) async throws -> AnyStructuralManagedAssetAppendObservation {
+        let entry = try await captureAssetIfNeeded(original)
+        let status = try await appendPhase(entry, phase: .status)
+        let after = try assetEntry(entry.operationID, kind: entry.kind)
+        if completeTerminal(after) || status.nativeRecordObserved || status.state == "obsolete" { return status }
+        // Native failure DATA is retained; it is NOT interpreted as absence.
+        // Only this explicit caller action authorizes the exact Prepare replay.
+        return try await appendPhase(after, phase: .prepare, statusBeforePrepare: status.receipt)
+    }
+
+    private func prepareAssetReferenceEntry(_ original: AnyStructuralJournalEntry) async throws -> AnyStructuralManagedAssetReferenceObservation {
+        let entry = try await captureAssetIfNeeded(original)
+        let status = try await referencePhase(entry, phase: .status)
+        let after = try assetEntry(entry.operationID, kind: entry.kind)
+        if completeTerminal(after) || status.historicalChangeID != nil || status.receipt?["Record"]?["State"]?.string == "obsolete" {
+            return status
+        }
+        return try await referencePhase(after, phase: .prepare, statusBeforePrepare: status.receipt)
+    }
+
+    private func requireAssetService(kind: String, mutation: Bool, read: Bool = false) async throws {
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+        let client = client, session = session, binding = binding, authorize = authorize, workspace = workspace, objectID = objectID
+        try await session.perform { lease in
+            let value = try await client.requestStructuralJSON(method: "GET",
+                path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"),
+                binding: binding, authorize: { try await lease.validate(); try await authorize() })
+            if read { try AnyStructuralManagedAssetReadCapabilities(value).requireService() }
+            else if kind == AnyStructuralManagedAssetContract.appendJournal {
+                let capabilities = try AnyStructuralManagedAssetAppendCapabilities(value)
+                if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
+            } else {
+                let capabilities = try AnyStructuralManagedAssetReferenceCapabilities(value)
+                if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
+            }
+            try await client.requireNativeAccountRun(binding)
+            try await lease.validate(); try await authorize(); try Task.checkCancellation()
+        }
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+    }
+
+    private func sendAssetBytes(_ entry: AnyStructuralJournalEntry, input: AnyJSON) async throws -> AnyStructuralNativeEnvelope {
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+        let role = AnyStructuralManagedAssetContract.prefix + "prepare"
+        let bytes = try AnyStructuralManagedAssetContract.retainedContent(entry)
+        try journal.beginAssetDispatch(operationID: entry.operationID, role: role, input: input)
+        let client = client, session = session, binding = binding, journal = journal, authorize = authorize
+        let objectID = objectID, workspace = workspace, operationID = entry.operationID
+        let body = try await session.perform { lease in
+            guard lease.generation == session.generation,
+                  AnyStructuralContract.exact(lease.workspace.accountID, workspace.accountID),
+                  AnyStructuralContract.exact(lease.workspace.spaceID, workspace.spaceID) else { throw AnyStructuralEditorError.wrongScope }
+            let response = try await client.prepareStructuralManagedAssetJSON(
+                path: Self.path(workspace: workspace, objectID: objectID, role: role), input: input, bytes: bytes,
+                binding: binding, authorize: { try await lease.validate(); try await authorize() })
+            // Same first-ACK lifetime boundary as send(): no awaited owner check
+            // before synchronous fsync of the complete original response.
+            try journal.observe(response, role: role, operationID: operationID)
+            return response
+        }
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+        return try .init(body)
+    }
+
+    private func appendPhase(_ original: AnyStructuralJournalEntry, phase: AnyStructuralGroupDispatchPhase,
+                             statusBeforePrepare: AnyJSON? = nil) async throws -> AnyStructuralManagedAssetAppendObservation {
+        guard phase != .prepareAndCommit else { throw AnyStructuralEditorError.invalidContract("asset phase") }
+        try await requireAssetService(kind: original.kind, mutation: phase != .status)
+        guard original.inputs[AnyStructuralManagedAssetContract.appendProposalRole] != nil else {
+            guard phase == .status else { throw AnyStructuralEditorError.unresolvedOperation }
+            return .init(operationID: original.operationID, state: original.state, record: nil,
+                nativeRecordObserved: false, assetContentReadbackVerified: false, receipt: nil,
+                nativeFailure: nil, statusBeforePrepare: statusBeforePrepare)
+        }
+        let input = try assetInput(original)
+        let retain = !completeTerminal(original)
+        guard retain || phase == .status else { throw AnyStructuralEditorError.staleInput }
+        let envelope: AnyStructuralNativeEnvelope
+        if phase == .prepare { envelope = try await sendAssetBytes(original, input: input) }
+        else { envelope = try await send(AnyStructuralManagedAssetContract.prefix + phase.rawValue,
+                                         input, operationID: retain ? original.operationID : nil) }
+        let entry = try assetEntry(original.operationID, kind: original.kind)
+        let captured = try AnyStructuralManagedAssetContract.captured(entry)
+        var anchor: AnyJSON?, best: AnyJSON?
+        var candidates = try entry.observations.map { try AnyStructuralNativeEnvelope($0.body) }
+        candidates.append(envelope)
+        for candidate in candidates {
+            guard let result = candidate.result else { continue }
+            let record = try AnyStructuralManagedAssetContract.appendResult(result, input: input, capture: captured,
+                workspace: workspace, objectID: objectID)
+            if let record {
+                if let first = anchor { guard try AnyStructuralContract.same(first, record) else { throw AnyStructuralEditorError.staleInput } }
+                else { anchor = record }
+            }
+            if result["NativeRecordObserved"]?.bool == true {
+                // A later unavailable read cannot downgrade an earlier actual
+                // record/content ACK. It remains historical, not a fresh lease.
+                if best?["AssetContentReadbackVerified"]?.bool != true || result["AssetContentReadbackVerified"]?.bool == true { best = result }
+            }
+        }
+        let result = best ?? envelope.result
+        let observed = result?["NativeRecordObserved"]?.bool == true
+        let verified = result?["AssetContentReadbackVerified"]?.bool == true
+        let state = result?["State"]?.string ?? "outcome-pending"
+        let witness: AnyStructuralManagedAssetRecord?
+        if let asset = anchor?["AssetRecord"] { witness = try AnyStructuralManagedAssetRecord(asset) }
+        else { witness = nil }
+        if retain {
+            let next = observed && verified ? "verified-provisional" : (!observed && state == "obsolete" ? "conflict" : "pending")
+            if entry.state != next { try journal.mark(next, operationID: entry.operationID) }
+        }
+        return .init(operationID: entry.operationID, state: state, record: witness,
+            nativeRecordObserved: observed, assetContentReadbackVerified: verified, receipt: result,
+            nativeFailure: envelope.failure, statusBeforePrepare: statusBeforePrepare)
+    }
+
+    private func referencePhase(_ original: AnyStructuralJournalEntry, phase: AnyStructuralGroupDispatchPhase,
+                                statusBeforePrepare: AnyJSON? = nil) async throws -> AnyStructuralManagedAssetReferenceObservation {
+        try await requireAssetService(kind: original.kind, mutation: phase != .status)
+        guard let proposal = original.inputs[AnyStructuralManagedAssetContract.referenceProposalRole] else {
+            guard phase == .status else { throw AnyStructuralEditorError.unresolvedOperation }
+            return .init(operationID: original.operationID, phase: .captured, receipt: nil,
+                historicalChangeID: nil, current: nil, outcome: nil, focusID: nil,
+                nativeFailure: nil, currentReadError: nil, statusBeforePrepare: statusBeforePrepare)
+        }
+        let input = try assetInput(original)
+        let retain = !completeTerminal(original)
+        let dispatch = try await dispatchGroup(input, entry: original, admission: .assetReference, phase: phase, retain: retain)
+        let entry = try assetEntry(original.operationID, kind: original.kind)
+        let retained = try retainedCompleteRecord(entry, input: input, latest: dispatch.response,
+            record: dispatch.receipt, admission: .assetReference)
+        let receipt = retained.receipt ?? dispatch.response.result
+        let changeID = retained.record?["ChangeID"]?.string
+        var outcome: AnyJSON?, window: AnyTorahQuoteRead?, currentError: (any Error)?, focus: String?
+        var observedPhase: AnyStructuralCompleteOperationPhase = dispatch.response.failure == nil &&
+            dispatch.receipt?["State"]?.string == "prepared" ? .prepared : .pending
+        if changeID == nil, dispatch.response.failure == nil, dispatch.receipt?["State"]?.string == "obsolete" {
+            observedPhase = .conflict
+        }
+        if let changeID {
+            observedPhase = .pending
+            do {
+                guard let originalInput = input["Input"] else { throw AnyStructuralEditorError.staleInput }
+                let read = try await readCompleteWindow(originalInput.requireString("EpochCID"))
+                guard let record = retained.record,
+                      record["SeedActivationCID"]?.string.map({ AnyStructuralContract.exact($0, read.editor.seedCID) }) == true,
+                      record["SeedSHA256"]?.string == read.editor.seedSHA256 else { throw AnyStructuralEditorError.staleInput }
+                window = read; outcome = try read.editor.outcome(changeID)
+                if let status = outcome?["Status"]?.string {
+                    if status == "conflict" || status == "permanent-tombstone" { observedPhase = .conflict }
+                    else if status == "applied-provisionally", dispatch.response.failure == nil,
+                            dispatch.receipt?["NativeRecordObserved"]?.bool == true {
+                        observedPhase = .verifiedProvisional
+                        var id = proposal["FocusID"]?.string ?? ""
+                        if let birth = proposal["FocusBirth"]?.integer {
+                            let ids = try AnyStructuralContract.strings(record["NativeRecordIDs"], maximum: 2, allowEmpty: false)
+                            guard birth == 0, ids.count == 2 else { throw AnyStructuralEditorError.invalidContract("asset signed birth") }
+                            id = ids[1]
+                        }
+                        if !id.isEmpty, read.editor.block(id) != nil { focus = id }
+                    }
+                }
+            } catch {
+                try Task.checkCancellation()
+                try await requireAssetService(kind: original.kind, mutation: false)
+                currentError = error; observedPhase = .pending; window = nil; outcome = nil; focus = nil
+            }
+        }
+        try retainCompletePhase(observedPhase, entry: entry, retain: retain)
+        return .init(operationID: entry.operationID, phase: observedPhase, receipt: receipt,
+            historicalChangeID: changeID, current: window, outcome: outcome, focusID: focus,
+            nativeFailure: dispatch.response.failure, currentReadError: currentError, statusBeforePrepare: statusBeforePrepare)
+    }
+}

@@ -119,3 +119,21 @@ The package has focused protocol/adapter tests and actual Darwin protected-journ
 reopen tests. Their fixture nature is explicit in the test source.
 Native engine, HTTP/network peers and full mounted application acceptance remain
 separate evidence. See `EVIDENCE.md` for the exact validated source and commands.
+
+
+## Structural managed assets (0.1.5, source integration)
+
+`nativeStructuralAssetReadCapabilities`, `nativeStructuralAssetAppendCapabilities`,
+and `nativeStructuralAssetReferenceCapabilities` expose independent native
+contracts. `withNativeStructuralAssets` borrows the original document Store and
+protected journal. The Store can retain a bounded local file selection, explicitly
+prepare/resume/commit its native asset append, read typed references, and perform a
+separate reference operation. No capability or Apple/runtime qualification is
+activated by this source API. The retained request and bytes survive uncertainty;
+status never becomes an inferred absent operation and explicit prepare resume
+never recaptures the document or changes an operation ID.
+
+See [STRUCTURAL-ASSETS-V1.md](STRUCTURAL-ASSETS-V1.md) for the nine closed routes,
+independent ACKs, original-journal capacity reservation, source/ACL boundaries,
+and the supported-reference versus whole-block-editability distinction. The new
+focused tests require their own actual execution; this source is not that result.

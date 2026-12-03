@@ -113,6 +113,7 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
     /// Exact dedicated native routes only. An older binary refuses these;
     /// ordinary editor POST/PATCH is never a structural fallback.
     static func isStructuralRoute(method: String, path: [String]) -> Bool {
+        if isStructuralManagedAssetRoute(method: method, path: path) { return true }
         guard path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && !$0.utf8.contains(0) }),
               (9...10).contains(path.count),
               Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
@@ -131,6 +132,20 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
                 "complete/commit", "complete/status",
                 "complete-rich/capture", "complete-rich/prepare", "complete-rich/commit",
                 "complete-rich/status", "complete-rich/read"].contains(role)
+    }
+
+    /// The asset service has its own exact closed routes. It never enables
+    /// ordinary Attach, a wildcard editor operation or a FilesV2 identifier.
+    static func isStructuralManagedAssetRoute(method: String, path: [String]) -> Bool {
+        guard method == "POST", (11...12).contains(path.count),
+              path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && !$0.utf8.contains(0) }),
+              Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
+              path[5] == "objects", path[7] == "structural" else { return false }
+        return ["complete-rich/assets/capture", "complete-rich/assets/prepare",
+                "complete-rich/assets/commit", "complete-rich/assets/status",
+                "complete-rich/assets/reference/capture", "complete-rich/assets/reference/prepare",
+                "complete-rich/assets/reference/commit", "complete-rich/assets/reference/status",
+                "complete-rich/assets/reference/read"].contains(path.dropFirst(8).joined(separator: "/"))
     }
 
 

@@ -21,6 +21,8 @@ struct AnyStructuralJournalEntry: Codable, Sendable {
     var inputs: [String: AnyJSON] = [:]
     var observations: [Observation] = []
     var state = "captured"
+    // Synthesized Codable omits nil. All original entry encodings stay exact.
+    var assetRetention: AnyStructuralAssetRetentionPlan? = nil
     struct Observation: Codable, Sendable {
         let role: String
         let body: AnyJSON
@@ -102,6 +104,10 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
             result.entries[record.entry.operationID] = record.entry
             result.sequence = record.sequence; result.chain = AnyContentDigest.sha256(data)
             result.allocated += data.count
+            let reserved = result.entries.values.reduce(0) { $0 + ($1.assetRetention?.reservedBytes ?? 0) }
+            let slots = result.entries.values.reduce(0) { $0 + ($1.assetRetention?.rows.count ?? 0) }
+            guard result.allocated <= maximumBytes, reserved <= maximumBytes - result.allocated,
+                  slots <= 4096 - result.sequence else { throw AnyStructuralEditorError.journalUnavailable }
         }
         guard hasScope || stored.isEmpty, result.allocated <= maximumBytes else {
             throw AnyStructuralEditorError.journalUnavailable
@@ -176,6 +182,94 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
         try append(.init(objectID: objectID, operationID: operationID, kind: kind, request: request))
     }
 
+    /// Local retention only: no HTTP, native capture, authority or lease. The
+    /// original chain atomically owns the bytes and their complete immutable
+    /// capture, together with finite future record/ACK headroom.
+    func reserveAsset(objectID: String, operationID: String, kind: String, request: AnyJSON) throws {
+        lock.lock(); defer { lock.unlock() }
+        guard !poisoned, AnyStructuralManagedAssetContract.isJournalKind(kind) else {
+            throw AnyStructuralEditorError.journalUnavailable
+        }
+        if let old = entries[operationID] {
+            guard AnyStructuralContract.exact(old.objectID, objectID), old.kind == kind,
+                  try AnyStructuralContract.same(old.request, request) else { throw AnyStructuralEditorError.staleInput }
+            return
+        }
+        guard !entries.values.contains(where: {
+            AnyStructuralContract.exact($0.objectID, objectID) && !Self.terminal($0)
+        }) else { throw AnyStructuralEditorError.unresolvedOperation }
+        var value = AnyStructuralJournalEntry(objectID: objectID, operationID: operationID, kind: kind, request: request)
+        value = try planAsset(value, additionalAcknowledgements: 0, records: 3, phase: "", inputSHA256: "")
+        // Expected capacity refusal must precede append's poison-on-failure path.
+        _ = try preparedWrite(value)
+        try append(value)
+    }
+
+    /// Retain a phase/input fingerprint BEFORE the network await. Renewing a
+    /// finite plan preserves all unconsumed credit; time never releases it.
+    func beginAssetDispatch(operationID: String, role: String, input: AnyJSON) throws {
+        lock.lock(); defer { lock.unlock() }
+        guard !poisoned, var value = entries[operationID], !Self.terminal(value),
+              AnyStructuralManagedAssetContract.isJournalKind(value.kind),
+              AnyStructuralManagedAssetContract.roles(value.kind).contains(role) else {
+            throw AnyStructuralEditorError.journalUnavailable
+        }
+        let expected = try AnyStructuralManagedAssetContract.boundInput(value, workspace: workspace)
+        guard try AnyStructuralContract.same(expected, input) else { throw AnyStructuralEditorError.staleInput }
+        let fingerprint = AnyContentDigest.sha256(try AnyHostCanonical.bytes(input, maximumBytes: 16 << 20))
+        value.state = "pending"
+        // Spend already promised rows first. Replanning is needed only if the
+        // exact next ACK/terminal row no longer fits the unconsumed credit.
+        // No other operation may consume that credit between these writes.
+        let remaining = 64 - value.observations.count
+        guard remaining > 0 else { throw AnyStructuralEditorError.journalFull }
+        if let old = value.assetRetention, old.rows.count >= 3,
+           let available = old.rows.prefix(3).min(),
+           try assetRowBound(value, additionalAcknowledgements: 1, records: old.rows.count) <= available {
+            value.assetRetention = .init(version: 1, rows: old.rows, pendingPhase: role, inputSHA256: fingerprint)
+        } else {
+            value = try planAsset(value, additionalAcknowledgements: min(4, remaining), records: 10,
+                                  phase: role, inputSHA256: fingerprint)
+        }
+        _ = try preparedWrite(value)
+        try append(value)
+    }
+
+    private static func terminal(_ value: AnyStructuralJournalEntry) -> Bool {
+        ["verified-provisional", "conflict", "refused-before-prepare"].contains(value.state)
+    }
+
+    private func planAsset(_ original: AnyStructuralJournalEntry, additionalAcknowledgements: Int,
+                           records: Int, phase: String, inputSHA256: String) throws -> AnyStructuralJournalEntry {
+        var value = original
+        let retainedCount = original.assetRetention?.rows.count ?? 0
+        let count = max(records, retainedCount)
+        guard count > 0, count <= 4096 - sequence,
+              additionalAcknowledgements >= 0,
+              additionalAcknowledgements <= 64 - value.observations.count else {
+            throw AnyStructuralEditorError.journalFull
+        }
+        let maximum = try assetRowBound(value, additionalAcknowledgements: additionalAcknowledgements, records: count)
+        let oldRows = original.assetRetention?.rows ?? []
+        let rows = (0..<count).map { max(maximum, $0 < oldRows.count ? oldRows[$0] : 0) }
+        value.assetRetention = .init(version: 1, rows: rows, pendingPhase: phase, inputSHA256: inputSHA256)
+        return value
+    }
+
+    private func assetRowBound(_ value: AnyStructuralJournalEntry, additionalAcknowledgements: Int, records: Int) throws -> Int {
+        // Forecast objects are local measurements only; the actual chain never
+        // contains a fabricated native Group, receipt or response.
+        var forecast = try AnyStructuralManagedAssetContract.capacityEntry(value, workspace: workspace,
+            additionalAcknowledgements: additionalAcknowledgements)
+        forecast.state = "refused-before-prepare" // longest original state spelling
+        forecast.assetRetention = .init(version: 1, rows: Array(repeating: 1 << 20, count: records),
+            pendingPhase: AnyStructuralManagedAssetContract.prefix + "reference/prepare",
+            inputSHA256: String(repeating: "f", count: 64))
+        let maximum = try encodedRecord(forecast, sequence: 4096, chain: String(repeating: "f", count: 64)).count
+        guard maximum <= 1 << 20 else { throw AnyStructuralEditorError.journalFull }
+        return maximum
+    }
+
     func bindInput(_ input: AnyJSON, role: String, operationID: String) throws {
         lock.lock(); defer { lock.unlock() }
         guard !poisoned, var value = entries[operationID] else { throw AnyStructuralEditorError.journalUnavailable }
@@ -183,7 +277,15 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
             guard try AnyStructuralContract.same(old, input) else { throw AnyStructuralEditorError.staleInput }
             return
         }
-        value.inputs[role] = input; try append(value)
+        value.inputs[role] = input
+        if AnyStructuralManagedAssetContract.isJournalKind(value.kind) {
+            // Capture has not signed/appended anything. Bind its genuine Group
+            // only after accounting for the complete input and future ACK rows.
+            value = try planAsset(value, additionalAcknowledgements: min(4, 64 - value.observations.count),
+                                  records: 10, phase: "", inputSHA256: "")
+            _ = try preparedWrite(value)
+        }
+        try append(value)
     }
 
     /// Called synchronously immediately after the bound HTTP response, before
@@ -206,11 +308,25 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
         _ = try AnyStructuralContract.id(value.objectID); _ = try AnyStructuralContract.digest(value.operationID)
         guard ["activation","keyboard","inverse","managed-document-text-v1","managed-content-migration-v1",
                AnyTorahQuoteContract.contract, AnyStructuralCompleteWindowContract.contract,
-               AnyStructuralRichContract.contract].contains(value.kind),
+               AnyStructuralRichContract.contract, AnyStructuralManagedAssetContract.appendJournal,
+               AnyStructuralManagedAssetContract.referenceJournal].contains(value.kind),
               value.inputs.count <= 4, value.observations.count <= 64,
               ["captured","pending","verified-provisional","conflict","refused-before-prepare"].contains(value.state) else {
             throw AnyStructuralEditorError.journalUnavailable
         }
+        if AnyStructuralManagedAssetContract.isJournalKind(value.kind) {
+            try AnyStructuralManagedAssetContract.validateJournalEntry(value, workspace: workspace)
+            if let plan = value.assetRetention {
+                guard plan.version == 1, plan.rows.count <= 4096,
+                      plan.rows.allSatisfy({ $0 > 0 && $0 <= 1 << 20 }),
+                      plan.reservedBytes <= Self.maximumBytes,
+                      (plan.pendingPhase.isEmpty && plan.inputSHA256.isEmpty) ||
+                        (AnyStructuralManagedAssetContract.roles(value.kind).contains(plan.pendingPhase) &&
+                         plan.inputSHA256 == AnyContentDigest.sha256(try AnyHostCanonical.bytes(
+                            AnyStructuralManagedAssetContract.boundInput(value, workspace: workspace), maximumBytes: 16 << 20))),
+                      !Self.terminal(value) else { throw AnyStructuralEditorError.journalUnavailable }
+            } else if !Self.terminal(value) { throw AnyStructuralEditorError.journalUnavailable }
+        } else if value.assetRetention != nil { throw AnyStructuralEditorError.journalUnavailable }
         if value.kind == AnyStructuralRichContract.contract {
             try AnyStructuralRichContract.validateJournalEntry(value, workspace: workspace)
         }
@@ -283,6 +399,13 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
             }
         }
         if let old = previous {
+            if let before = old.assetRetention, !Self.terminal(value) {
+                guard let after = value.assetRetention,
+                      after.rows.count >= max(0, before.rows.count - 1),
+                      zip(before.rows.dropFirst(), after.rows).allSatisfy({ $0.1 >= $0.0 }) else {
+                    throw AnyStructuralEditorError.journalUnavailable
+                }
+            }
             if ["verified-provisional","conflict","refused-before-prepare"].contains(old.state) {
                 guard value.state == old.state, value.inputs.count == old.inputs.count,
                       value.observations.count == old.observations.count else {
@@ -307,15 +430,44 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
         }
     }
 
-    private func append(_ entry: AnyStructuralJournalEntry) throws {
-        do {
-            try validate(entry, previous: entries[entry.operationID])
-            guard sequence < 4096 else { throw AnyStructuralEditorError.journalFull }
-            let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-            let bytes = try encoder.encode(Record(version: 1, sequence: sequence+1, previousSHA256: chain, entry: entry))
-            guard bytes.count <= 1 << 20, bytes.count <= Self.maximumBytes-allocated else {
+    private func encodedRecord(_ entry: AnyStructuralJournalEntry, sequence: Int, chain: String) throws -> Data {
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        return try encoder.encode(Record(version: 1, sequence: sequence, previousSHA256: chain, entry: entry))
+    }
+
+    /// Consumption replaces this entry's old credit with its remaining credit.
+    /// Thus an operation spends its own reservation once, while every other
+    /// entry sees that reservation as unavailable. The plan's serialized bytes
+    /// and record slot are included in the SAME original journal row.
+    private func preparedWrite(_ original: AnyStructuralJournalEntry) throws -> (AnyStructuralJournalEntry, Data) {
+        var entry = original
+        var ownRowBound: Int?
+        if AnyStructuralManagedAssetContract.isJournalKind(entry.kind) {
+            guard var plan = entry.assetRetention, !plan.rows.isEmpty else {
                 throw AnyStructuralEditorError.journalFull
             }
+            ownRowBound = plan.rows.removeFirst()
+            entry.assetRetention = Self.terminal(entry) ? nil : plan
+        }
+        try validate(entry, previous: entries[entry.operationID])
+        guard sequence < 4096 else { throw AnyStructuralEditorError.journalFull }
+        let bytes = try encodedRecord(entry, sequence: sequence + 1, chain: chain)
+        var reservedBytes = entry.assetRetention?.reservedBytes ?? 0
+        var reservedRecords = entry.assetRetention?.rows.count ?? 0
+        for other in entries.values where other.operationID != entry.operationID {
+            reservedBytes += other.assetRetention?.reservedBytes ?? 0
+            reservedRecords += other.assetRetention?.rows.count ?? 0
+        }
+        guard bytes.count <= 1 << 20, ownRowBound.map({ bytes.count <= $0 }) ?? true,
+              reservedBytes <= Self.maximumBytes - allocated,
+              bytes.count <= Self.maximumBytes - allocated - reservedBytes,
+              reservedRecords <= 4096 - sequence - 1 else { throw AnyStructuralEditorError.journalFull }
+        return (entry, bytes)
+    }
+
+    private func append(_ original: AnyStructuralJournalEntry) throws {
+        do {
+            let (entry, bytes) = try preparedWrite(original)
             try files.append(name: String(format: "%06d.json", sequence+1), bytes: bytes)
             sequence += 1; chain = AnyContentDigest.sha256(bytes); allocated += bytes.count
             entries[entry.operationID] = entry

@@ -147,7 +147,7 @@ final class NativeAccountRunBindingTests: XCTestCase {
         }
         let refused = [
             prefix, prefix + ["keyboard"], prefix + ["inverse"], prefix + ["Read"],
-            prefix + ["commit", "extra"], prefix + ["assets", "prepare"],
+            prefix + ["commit", "extra"], prefix + ["assets", "unknown"],
             Array(prefix.dropLast()) + ["complete-rich-v2", "read"],
             ["v1", "spaces", "space", "objects", "object", "structural", "complete-rich", "read"],
             ["v1", "pinkha", "bound", "spaces", "", "objects", "object", "structural", "complete-rich", "read"],

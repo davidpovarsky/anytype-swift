@@ -50,13 +50,41 @@ final class ExternalConsumerAPITests: XCTestCase {
         let injected = UnifiedEditResult(acknowledgement: acknowledgement, currentSnapshot: nil)
         let seam = ConsumerSaveSeam(save: { _ in injected })
         let result = try await seam.save(edit)
-        XCTAssertEqual(capabilities.contractVersion, "0.1.4")
+        XCTAssertEqual(capabilities.contractVersion, "0.1.5")
         XCTAssertTrue(capabilities.supports(.editText))
         XCTAssertEqual(creation.snapshot.reference, document)
         XCTAssertEqual(projection.opaqueState, opaque)
         XCTAssertEqual(result.acknowledgement.operationID, edit.operationID)
         XCTAssertNil(result.currentSnapshot, "The public seam must represent unverified current state.")
         XCTAssertEqual(edit.original.responses.blockQuery, raw.blockQuery)
+    }
+
+    // Ordinary-import compile witness only; this is not called by the test and
+    // does not create an owner, fake a capability or claim native execution.
+    private func structuralAssetPublicSeam(_ adapter: ManagedDocumentsAdapter,
+        document: UnifiedDocumentReference, journal: AnyStructuralIntentJournal,
+        source: AnyManagedAssetSource, read: AnyTorahQuoteRead, record: AnyStructuralManagedAssetRecord
+    ) async throws {
+        _ = try await adapter.nativeStructuralAssetReadCapabilities(document)
+        _ = try await adapter.nativeStructuralAssetAppendCapabilities(document)
+        _ = try await adapter.nativeStructuralAssetReferenceCapabilities(document)
+        let capture = try AnyStructuralManagedAssetAppendCapture(read: read, objectID: document.nativeObjectID,
+            source: source, name: "report.pdf", mime: "application/pdf", consent: true)
+        let operation = try AnyStructuralManagedAssetReferenceOperation.insert(record, presentation: .pdf,
+            relativeTo: "native-target", placement: .after)
+        let reference = try AnyStructuralManagedAssetReferenceCapture(read: read, objectID: document.nativeObjectID, operation: operation)
+        try await adapter.withNativeStructuralAssets(document, journal: journal) { store in
+            _ = try await store.retainAssetAppend(capture: capture, source: source)
+            _ = try await store.resumeAssetPrepare(operationID: capture.operationID)
+            _ = try await store.assetAppendStatus(operationID: capture.operationID)
+            _ = try await store.commitAssetAppend(operationID: capture.operationID)
+            _ = try await store.prepareAssetReference(reference)
+            _ = try await store.resumeAssetReferencePrepare(operationID: reference.operationID)
+            _ = try await store.assetReferenceStatus(operationID: reference.operationID)
+            _ = try await store.commitAssetReference(operationID: reference.operationID)
+            _ = try await store.readAssetReferences(epochCID: read.editor.epochCID)
+            _ = try await store.readAssetContent(record)
+        }
     }
 
     private struct ConsumerSaveSeam: Sendable {
