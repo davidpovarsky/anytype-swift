@@ -57,7 +57,8 @@ enum PinkhaNativeExportSnapshot {
         locale: Locale = .current,
         citationStyle: TorahReferenceFormatStyle = .localized,
         associations: AnytypeTorahAssociationRepository = .init(),
-        accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage()
+        accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage(),
+        forNavigation: Bool = false
     ) async throws -> PinkhaDocumentExportSnapshot {
         let scope = Scope(accountID: accountStorage.usersId,
                           spaceID: document.spaceId, objectID: document.objectId)
@@ -67,18 +68,21 @@ enum PinkhaNativeExportSnapshot {
         let records = try await associations.listAssociationRecords(
             objectId: scope.objectID, spaceId: scope.spaceID)
         try validate(document, scope: scope, accounts: accountStorage)
-        let links = try await linkedDocuments(in: before, document: document,
-                                              scope: scope, accounts: accountStorage)
+        let links: [String: LinkedDocument]
+        if forNavigation { links = [:] }
+        else { links = try await linkedDocuments(in: before, document: document,
+                                                 scope: scope, accounts: accountStorage) }
         let after = try await read(document, scope: scope, accounts: accountStorage)
         guard before.fence == after.fence,
               visibleBefore == (try visibleFence(document)) else { throw Failure.changedDocument }
         let projected = try project(after, records: records, links: links,
-                                    document: document, scope: scope, locale: locale)
+            document: document, scope: scope, locale: locale, forNavigation: forNavigation)
         try validate(document, scope: scope, accounts: accountStorage)
         return try PinkhaDocumentExportSnapshot(
             spaceID: scope.spaceID, objectID: scope.objectID, title: after.details.name,
-            localeIdentifier: locale.identifier, blocks: projected,
-            citationStyle: citationStyle).validated()
+            localeIdentifier: locale.identifier, blocks: projected.blocks,
+            citationStyle: citationStyle, exportRestrictions: projected.restrictions)
+            .validated(requireExportable: !forNavigation)
     }
 
     private static func validate(_ document: any BaseDocumentProtocol, scope: Scope,
@@ -195,7 +199,8 @@ enum PinkhaNativeExportSnapshot {
     private static func project(_ state: NativeState, records: [TorahStoredAssociationRecord],
                                 links: [String: LinkedDocument],
                                 document: any BaseDocumentProtocol, scope: Scope,
-                                locale: Locale) throws -> [PinkhaAuthoringBlock] {
+                                locale: Locale, forNavigation: Bool) throws
+        -> (blocks: [PinkhaAuthoringBlock], restrictions: [String]) {
         guard Set(state.blocks.map(\.id)).count == state.blocks.count else { throw Failure.invalidStructure }
         let byID = Dictionary(uniqueKeysWithValues: state.blocks.map { ($0.id, $0) })
         guard byID[scope.objectID] != nil else { throw Failure.invalidStructure }
@@ -230,6 +235,11 @@ enum PinkhaNativeExportSnapshot {
         }
         _ = IndentationBuilder.build(container: container, id: scope.objectID)
 
+        var restrictions: [String] = []
+        func requireExportSupport(_ element: String) throws {
+            if forNavigation { restrictions.append(element) }
+            else { throw Failure.unsupportedContent(element) }
+        }
         var emitted = Set<String>()
         for block in ordered {
             guard let content = block.content else { throw Failure.invalidStructure }
@@ -237,9 +247,10 @@ enum PinkhaNativeExportSnapshot {
             case .text, .div, .link: emitted.insert(block.id)
             case .smartblock, .layout, .featuredRelations, .relation, .tableOfContents, .icon:
                 if citations[block.id]?.isEmpty == false { emitted.insert(block.id) }
-                if try noteAnchor(block, scope: scope) != nil { throw Failure.invalidFootnote }
-            default: throw Failure.unsupportedContent(contentDescription(content))
+                if !forNavigation, try noteAnchor(block, scope: scope) != nil { throw Failure.invalidFootnote }
+            default: try requireExportSupport(contentDescription(content))
             }
+            if forNavigation { emitted.insert(block.id) }
         }
         // Flatten only original structural chrome. Retain every substantive
         // descendant and its native id; the full note subtree survives projection.
@@ -249,7 +260,7 @@ enum PinkhaNativeExportSnapshot {
                 emitted.contains($0) ? [$0] : (visibleChildren[$0] ?? [])
             }
         }
-        return try ordered.filter { emitted.contains($0.id) }.map { block in
+        let blocks = try ordered.filter { emitted.contains($0.id) }.map { block in
             guard let info = container.get(id: block.id), let content = block.content else {
                 throw Failure.invalidStructure
             }
@@ -257,19 +268,26 @@ enum PinkhaNativeExportSnapshot {
             let children = visibleChildren[block.id] ?? []
             switch content {
             case .text(let text):
-                guard text.color.isEmpty, block.backgroundColor.isEmpty else {
-                    throw Failure.unsupportedContent(String(localized: "text or background color"))
+                if !text.color.isEmpty || !block.backgroundColor.isEmpty {
+                    try requireExportSupport(String(localized: "text or background color"))
                 }
-                let (semantic, spans) = try textProjection(text, links: links, scope: scope)
+                let (semantic, spans) = try textProjection(text, links: links, scope: scope,
+                    forNavigation: forNavigation, requireExportSupport: requireExportSupport)
                 let presentation = writingPresentation(document: document, info: info, text: text.text, locale: locale)
                 return PinkhaAuthoringBlock(id: block.id, text: semantic,
-                    style: try style(text, info: info), inlineStyles: spans, children: children,
+                    style: try style(text, info: info, requireExportSupport: requireExportSupport),
+                    inlineStyles: spans, children: children,
                     direction: presentation.direction, alignment: presentation.alignment,
                     footnoteAnchor: try noteAnchor(block, scope: scope), citations: values)
             case .div:
                 return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), style: .divider,
                     children: children, footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
             case .link(let link):
+                if forNavigation {
+                    try requireExportSupport(String(localized: "linked document requires an export snapshot"))
+                    return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), children: children,
+                        footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
+                }
                 guard let target = links[link.targetBlockID] else { throw Failure.unavailableDocument }
                 let presentation = writingPresentation(document: document, info: info,
                                                         text: target.title, locale: locale)
@@ -282,13 +300,15 @@ enum PinkhaNativeExportSnapshot {
                 // A source attached to native structural chrome remains visible
                 // at that exact position, without fabricating document text.
                 return try PinkhaAuthoringBlock(id: block.id, text: .init(text: ""), children: children,
-                    citations: values)
+                    footnoteAnchor: noteAnchor(block, scope: scope), citations: values)
             }
         }
+        return (blocks, Array(Set(restrictions)).sorted())
     }
 
     private static func style(_ text: Anytype_Model_Block.Content.Text,
-                              info: BlockInformation) throws -> PinkhaAuthoringBlockStyle {
+                              info: BlockInformation,
+                              requireExportSupport: (String) throws -> Void) throws -> PinkhaAuthoringBlockStyle {
         switch text.style {
         case .title: return .title
         case .paragraph, .description_, .toggle: return .paragraph
@@ -303,15 +323,18 @@ enum PinkhaNativeExportSnapshot {
             guard case .text(let value) = info.content else { throw Failure.invalidStructure }
             return .numbered(value.number)
         case .checkbox, .callout, .UNRECOGNIZED:
-            throw Failure.unsupportedContent(String(describing: text.style))
+            try requireExportSupport(String(describing: text.style))
+            return .paragraph
         }
     }
 
     private static func textProjection(_ text: Anytype_Model_Block.Content.Text,
-                                       links: [String: LinkedDocument], scope: Scope) throws
+                                       links: [String: LinkedDocument], scope: Scope,
+                                       forNavigation: Bool,
+                                       requireExportSupport: (String) throws -> Void) throws
         -> (PinkhaSemanticText, [PinkhaAuthoringSpan]) {
-        guard text.unknownFields.data.isEmpty, text.marks.unknownFields.data.isEmpty else {
-            throw Failure.unsupportedContent(String(localized: "unrecognized text formatting"))
+        if !text.unknownFields.data.isEmpty || !text.marks.unknownFields.data.isEmpty {
+            try requireExportSupport(String(localized: "unrecognized text formatting"))
         }
         var anchors: [PinkhaSemanticText.Mark] = []
         var spans: [PinkhaAuthoringSpan] = []
@@ -329,6 +352,10 @@ enum PinkhaNativeExportSnapshot {
             case .strikethrough: styles = .strikethrough
             case .keyboard: styles = .code
             case .mention, .object:
+                if forNavigation {
+                    try requireExportSupport(String(localized: "object mention requires an export snapshot"))
+                    continue
+                }
                 guard let target = links[mark.param] else { throw Failure.unavailableDocument }
                 spans.append(.init(range: range, link: target.url))
                 continue
@@ -344,7 +371,9 @@ enum PinkhaNativeExportSnapshot {
                     spans.append(.init(range: range, link: url))
                 }
                 continue
-            default: throw Failure.unsupportedContent(String(describing: mark.type))
+            default:
+                try requireExportSupport(String(describing: mark.type))
+                continue
             }
             spans.append(.init(range: range, styles: styles))
         }
