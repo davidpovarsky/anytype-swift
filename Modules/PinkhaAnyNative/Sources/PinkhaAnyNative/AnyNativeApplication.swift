@@ -18,6 +18,7 @@ public enum AnyNativeApplicationError: Error, Equatable, Sendable {
     case wrongAccount
     case invalidConfiguration
     case secureStorageUnavailable
+    case managedReadPolicyMismatch
 }
 
 /// A verified local provider readback plus a real native account. This receipt
@@ -76,6 +77,7 @@ public actor AnyNativeApplication {
     private var account: AnyNativeAccount?
     private var pendingCredential: AnyNativeCredential?
     private var lastNetwork: AnyEmbeddedNetwork?
+    private var lastManagedReadPolicy: AnyEmbeddedManagedReadPolicy = .disabled
     private var workspaceOwner: AnyNativeWorkspaceOwner?
     private var closing = false
     private var shutdown: Task<Void, Never>?
@@ -120,22 +122,84 @@ public actor AnyNativeApplication {
     public func emergencyStop() -> AnyEmbeddedEmergencyStop? { embedded?.emergencyStop }
 
     public func start(network: AnyEmbeddedNetwork) async throws {
+        try await start(network: network, managedReadPolicy: .disabled)
+    }
+
+    /// The host chooses managed network admission explicitly for this owner.
+    /// Existing start(network:) callers retain the original disabled policy.
+    public func start(network: AnyEmbeddedNetwork,
+                      managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
         try await transition {
-            try await self.startOwned(network: network)
+            try await self.startOwned(network: network, managedReadPolicy: managedReadPolicy)
         }
     }
 
-    private func startOwned(network: AnyEmbeddedNetwork) async throws {
+    /// A presentation may reuse this original owner only with its explicit
+    /// policy. The comparison and any start share the original transition.
+    func startPresentationIfNeeded(network: AnyEmbeddedNetwork,
+                                  managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
+        try await transition {
+            try await self.startPresentationOwned(network: network,
+                                                   managedReadPolicy: managedReadPolicy)
+        }
+    }
+
+    private func startPresentationOwned(network: AnyEmbeddedNetwork,
+                                        managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
+        if let embedded {
+            guard embedded.managedReadPolicy == managedReadPolicy else {
+                throw AnyNativeApplicationError.managedReadPolicyMismatch
+            }
+            return
+        }
+        try await startOwned(network: network, managedReadPolicy: managedReadPolicy)
+    }
+
+    /// One actor-isolated observation; a rejected presentation never reads an
+    /// incompatible owner's account state or borrows its emergency stop.
+    /// A protected-credential failure may leave no installed runtime, so its
+    /// original pending backup remains observable under the last successful
+    /// policy. The saved-account result preserves the original vault error.
+    func presentationObservation(managedReadPolicy: AnyEmbeddedManagedReadPolicy) throws -> (
+        generation: UUID?, networkID: String?, emergency: AnyEmbeddedEmergencyStop?,
+        account: AnyNativeAccount?, pendingAccount: AnyNativeAccount?,
+        savedAccounts: Result<[AnyNativeAccount], any Error>
+    ) {
+        try Task.checkCancellation()
+        guard !closing, shutdown == nil else { throw AnyNativeApplicationError.closed }
+        if let embedded {
+            guard embedded.managedReadPolicy == managedReadPolicy else {
+                throw AnyNativeApplicationError.managedReadPolicyMismatch
+            }
+        } else {
+            // Another presentation's start may still be awaiting the native
+            // actor. Its future session is not this observation's authority.
+            guard calls.isEmpty else { throw AnyNativeApplicationError.busy }
+            if lastNetwork != nil, lastManagedReadPolicy != managedReadPolicy {
+                throw AnyNativeApplicationError.managedReadPolicyMismatch
+            }
+        }
+        return (embedded?.generation, embedded?.expectedNetworkID, embedded?.emergencyStop, account,
+                pendingCredential?.metadata, Result { try vault.allMetadata() })
+    }
+
+    private func startOwned(network: AnyEmbeddedNetwork,
+                            managedReadPolicy: AnyEmbeddedManagedReadPolicy) async throws {
         guard embedded == nil else { throw AnyNativeApplicationError.busy }
         try Task.checkCancellation()
+        guard managedReadPolicy == .disabled || AnyEmbeddedBuild.linked.supportsManagedReadPolicy else {
+            throw AnyEmbeddedRuntimeError.unsupportedManagedReadPolicy
+        }
         try FileManager.default.createDirectory(at: dataDirectory, withIntermediateDirectories: true,
             attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
         guard AnyEmbeddedBuild.linked.supportsNativeApplication else {
             throw AnyEmbeddedRuntimeError.unexpectedVersion
         }
-        let session = try await runtime.start(dataDirectory: dataDirectory, network: network, build: .linked)
+        let session = try await runtime.start(dataDirectory: dataDirectory, network: network,
+            build: .linked, managedReadPolicy: managedReadPolicy)
         embedded = session
         lastNetwork = network
+        lastManagedReadPolicy = managedReadPolicy
     }
 
     /// A generated recovery phrase is saved before any successful account
@@ -306,7 +370,7 @@ public actor AnyNativeApplication {
         // clearing pendingCredential must not turn a retry into false success.
         if embedded == nil {
             guard let lastNetwork else { throw AnyNativeApplicationError.closed }
-            try await startOwned(network: lastNetwork)
+            try await startOwned(network: lastNetwork, managedReadPolicy: lastManagedReadPolicy)
         }
         _ = try await authenticate(mnemonic: updated.mnemonic, index: updated.derivationIndex,
                                    generated: false, expectedAccountID: updated.accountID, managedRecovery: updated.managedRecovery)
@@ -741,6 +805,21 @@ public actor AnyNativeApplication {
     /// Called only after the native UI has revoked/dismissed its owners.
     /// In-flight effects settle their original-scope receipts before stop.
     public func stop() async {
+        await stopOwned(expectedPresentationPolicy: nil)
+    }
+
+    /// A rejected or stale presentation cannot retire a differently configured
+    /// owner, or cancel a start that has not installed a matching session.
+    func stopPresentation(managedReadPolicy: AnyEmbeddedManagedReadPolicy) async {
+        await stopOwned(expectedPresentationPolicy: managedReadPolicy)
+    }
+
+    private func stopOwned(expectedPresentationPolicy: AnyEmbeddedManagedReadPolicy?) async {
+        if let expectedPresentationPolicy {
+            guard let embedded, embedded.managedReadPolicy == expectedPresentationPolicy else { return }
+        }
+        // The policy check and retirement prelude have no suspension between
+        // them. Never enter a transition here: shutdown drains those tickets.
         if let shutdown {
             await shutdown.value
             return

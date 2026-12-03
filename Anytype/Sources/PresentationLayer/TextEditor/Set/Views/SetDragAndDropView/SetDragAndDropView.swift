@@ -27,7 +27,7 @@ struct SetDragAndDropView<Content>: View where Content: View {
     
     var body: some View {
         content()
-            .if(FeatureFlags.dndOnCollectionsAndSets && dragAndDropDelegate.canDragCards) {
+            .if(FeatureFlags.dndOnCollectionsAndSets && dragAndDropDelegate.canDragCards, transform: {
                 $0.ifLet(configuration) { view, configuration in
                     view
                         .onDrag {
@@ -57,7 +57,7 @@ struct SetDragAndDropView<Content>: View where Content: View {
                     of: SetItemProviderObject.writableTypeIdentifiersForItemProvider,
                     delegate: buildDelegate(with: configuration, groupId: groupId)
                 )
-            }
+            })
     }
     
     private func updateDropData(with configuration: SetContentViewItemConfiguration, groupId: String) {

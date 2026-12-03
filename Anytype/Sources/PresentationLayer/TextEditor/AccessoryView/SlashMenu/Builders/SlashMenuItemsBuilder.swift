@@ -2,7 +2,11 @@ import Services
 
 struct SlashMenuItemsBuilder: Sendable {
     
-    private let typesService: any TypesServiceProtocol = Container.shared.typesService()
+    private let typesService: any TypesServiceProtocol
+
+    init(typesService: (any TypesServiceProtocol)? = nil) {
+        self.typesService = typesService ?? Container.shared.typesService()
+    }
     
     func slashMenuItems(spaceId: String, resrictions: some BlockRestrictions, relations: [Property]) async throws -> [SlashMenuItem] {
         let searchObjectsMenuItem = try? await searchObjectsMenuItem(spaceId: spaceId)

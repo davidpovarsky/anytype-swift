@@ -76,6 +76,11 @@ public struct AnyManagedAssetSource: Sendable {
     public let sha256: String
     let bytes: Data
 
+    /// Copy the already-owned selection for protected, durable intent retention.
+    /// This never reopens its original URL. Data value semantics preserve the
+    /// immutable selection if a caller changes its returned copy.
+    public func copyContents() -> Data { bytes }
+
     public static func read(fileURL: URL) async throws -> Self {
         try Task.checkCancellation()
         guard fileURL.isFileURL else { throw AnyEngineError.invalidOperation("managed asset source") }

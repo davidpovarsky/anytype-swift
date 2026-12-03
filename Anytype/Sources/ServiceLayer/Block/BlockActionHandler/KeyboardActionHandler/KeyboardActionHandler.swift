@@ -23,10 +23,8 @@ final class KeyboardActionHandler: KeyboardActionHandlerProtocol {
     private weak var modelsHolder: EditorMainItemModelsHolder?
     private let editorCollectionController: EditorBlockCollectionController
     
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
-    @Injected(\.keyboardInsertedBlocksStorage)
-    private var keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
+    private let blockService: any BlockServiceProtocol
+    private let keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
 
 
     init(
@@ -36,8 +34,11 @@ final class KeyboardActionHandler: KeyboardActionHandlerProtocol {
         toggleStorage: ToggleStorage,
         container: some InfoContainerProtocol,
         modelsHolder: EditorMainItemModelsHolder,
-        editorCollectionController: EditorBlockCollectionController
+        editorCollectionController: EditorBlockCollectionController,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
+        self.keyboardInsertedBlocksStorage = serviceDependencies?.keyboardInsertedBlocksStorage ?? Container.shared.keyboardInsertedBlocksStorage()
         self.documentId = documentId
         self.spaceId = spaceId
         self.service = service

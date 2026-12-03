@@ -1,0 +1,60 @@
+{
+  "schema": "pro02-explicit-sdk-peer-input-v1",
+  "sourceCommit": "3c5db06f3f262898f6926b1c5dd30b005470ab4e",
+  "sourceTree": "94b20d3b0c8d6abfb0a46f6990939194eb730d76",
+  "runnerSHA256": "48c46c3db8e6887a7131a6475dbfc9d2951cea5a13e9722949364e19091cd319",
+  "sourceManifestSHA256": "269bceffd9925d23ce125e96c8652d5b28186ddcc8e4e4fe5c4a87b044607580",
+  "toolchainSHA256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "-race",
+    "-mod=readonly",
+    "-p=2",
+    "-count=1",
+    "-json",
+    "-timeout=12m",
+    "-run",
+    "^(TestUnifiedSignedReceiptsAndLargeAssetsAcrossPeers|TestUnifiedManagedSourceStructuralOfflinePeers)$",
+    "./internal/server"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-sdk-peer-acceptance-20261202/any",
+  "environmentOverrides": {
+    "GOTOOLCHAIN": "local",
+    "GOPATH": "/home/ubuntu/go",
+    "GOMODCACHE": "/home/ubuntu/go/pkg/mod",
+    "GOCACHE": "/home/ubuntu/.cache/go-build",
+    "GOWORK": "/mnt/development/projects/pro02-managed-sdk-peer-acceptance-20261202/go.work",
+    "GOPROXY": "off",
+    "GOMAXPROCS": "2"
+  },
+  "moduleLocks": {
+    "go.work": "865cb1c5300767b9849ad3d2d669af239b66a50aeda717e4c4bda47e991a2672",
+    "go.work.sum": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+    "sync/go.mod": "96983c2f5049da7d3498911edab02509fb2f29a7314951224b9f4095f70ece85",
+    "sync/go.sum": "e9a0cde84666cc9b41ef668b6e4960e892864704c44ad72b8370061c7679ab71",
+    "heart/go.mod": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661",
+    "heart/go.sum": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80",
+    "any/go.mod": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+    "any/go.sum": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948",
+    "any/.runtime-artifacts/sdk-source/go.mod": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+    "any/.runtime-artifacts/sdk-source/go.sum": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052"
+  },
+  "selectedMethods": [
+    "TestUnifiedSignedReceiptsAndLargeAssetsAcrossPeers",
+    "TestUnifiedManagedSourceStructuralOfflinePeers"
+  ],
+  "sourceCount": 5257,
+  "freeDiskBytes": 34660347904,
+  "scope": "two affected original SDK peer cohorts; exact public policy; both managed root classes; same account distinct device keys/databases",
+  "excluded": [
+    "local raw ACL cohort",
+    "local NodeConf cohort",
+    "transport19 cohort",
+    "live coordinator consensus",
+    "new Apple ABI",
+    "Swift host selection",
+    "three-application acceptance",
+    "global remote ACK"
+  ]
+}

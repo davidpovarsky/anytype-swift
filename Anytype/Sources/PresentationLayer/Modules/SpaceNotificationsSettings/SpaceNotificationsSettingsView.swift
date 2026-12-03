@@ -74,9 +74,9 @@ struct SpaceNotificationsSettingsView: View {
             }
         }
         .frame(height: 72)
-        .if(chat.id != model.chatsWithCustomNotifications.last?.id) {
+        .if(chat.id != model.chatsWithCustomNotifications.last?.id, transform: {
             $0.newDivider()
-        }
+        })
     }
 
     private func modeView(_ mode: SpacePushNotificationsMode) -> some View {
@@ -94,9 +94,9 @@ struct SpaceNotificationsSettingsView: View {
             }
             .frame(height: 52)
             .frame(maxWidth: .infinity)
-            .if(!mode.isLast) {
+            .if(!mode.isLast, transform: {
                 $0.newDivider()
-            }
+            })
         }
         .disabled(model.disabledStatus())
     }

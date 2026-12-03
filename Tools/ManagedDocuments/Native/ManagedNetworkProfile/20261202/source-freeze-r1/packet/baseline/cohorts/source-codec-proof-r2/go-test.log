@@ -1,0 +1,74 @@
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/valid_compressed_pair
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/wrong_source_root
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/foreign_signed_projection
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/projection_omits_bootstrap
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/wrong_stable_record
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/unsupported_rich_field
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/different_operation_trace
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/content_does_not_match_signed_trace
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/duplicate_source_trace
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/corrupt_signed_bytes
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/oversized_envelope
+=== RUN   TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/oversized_decoded_payload
+--- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar (0.09s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/valid_compressed_pair (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/wrong_source_root (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/foreign_signed_projection (0.01s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/projection_omits_bootstrap (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/wrong_stable_record (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/unsupported_rich_field (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/different_operation_trace (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/content_does_not_match_signed_trace (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/duplicate_source_trace (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/corrupt_signed_bytes (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/oversized_envelope (0.00s)
+    --- PASS: TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar/oversized_decoded_payload (0.01s)
+=== RUN   TestManagedSourceStructuralAtTreeCaptureDuringOriginalConstruction
+--- PASS: TestManagedSourceStructuralAtTreeCaptureDuringOriginalConstruction (0.10s)
+=== RUN   TestManagedSourceStructuralSignedControlsPreserveIdentityAndHistoricalReceipt
+--- PASS: TestManagedSourceStructuralSignedControlsPreserveIdentityAndHistoricalReceipt (0.09s)
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/no_source_bootstrap
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/omitted_source_parent
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/foreign_signed_control
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/epoch_without_seed
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/mismatched_seed_hash
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/competing_epochs
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/group_without_epoch
+--- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof (0.36s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/no_source_bootstrap (0.04s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/omitted_source_parent (0.05s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/foreign_signed_control (0.05s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/epoch_without_seed (0.05s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/mismatched_seed_hash (0.05s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/competing_epochs (0.06s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/group_without_epoch (0.05s)
+=== RUN   TestManagedSourceStructuralRejectsSourceUpdateAfterControl
+--- PASS: TestManagedSourceStructuralRejectsSourceUpdateAfterControl (0.07s)
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/cancelled
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/revoked
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/ACL_advanced
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/truncated
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/corrupt
+--- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL (0.26s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/cancelled (0.05s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/revoked (0.05s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/ACL_advanced (0.06s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/truncated (0.05s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/corrupt (0.05s)
+=== RUN   TestCodec_Roundtrip
+--- PASS: TestCodec_Roundtrip (0.00s)
+=== RUN   TestCodec_DecodeEmpty
+--- PASS: TestCodec_DecodeEmpty (0.00s)
+=== RUN   TestCodec_RoundtripDatetime
+--- PASS: TestCodec_RoundtripDatetime (0.00s)
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/object	1.045s
+testing: warning: no tests to run
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/spaceobjects	0.069s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/spaceimpl	0.074s [no tests to run]

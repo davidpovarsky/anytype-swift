@@ -1,0 +1,24 @@
+{
+  "elapsedSeconds": 68.971,
+  "error": null,
+  "exitCode": 0,
+  "finishedAtUTC": "2026-12-01T23:46:15.418141+00:00",
+  "freeBytesAfter": 8523063296,
+  "inputSHA256": "0fa3f95f4a45f9f8cf0bee05d68f365bffcba5151c5243db08508482619b67ad",
+  "logSHA256": "e3b076a260a6f41692a1de8319b92d49c1524764fae58b85491d1b65fae1f287",
+  "schema": "pro02-source-structural-peer-gate-result-v1",
+  "source": "701d5174a5774acb68abb0b6fef09d3f3de5de33",
+  "sourceUnchanged": true,
+  "verdicts": [
+    "=== RUN   TestUnifiedManagedSourceStructuralOfflinePeers",
+    "    unified_managed_source_structural_peer_test.go:243: stage=initial-source-seed-epoch-committed",
+    "2026-12-01T23:46:12.332Z\tERROR\tcommon.commonspace.headsync\tcan't sync with peer\t{\"spaceId\": \"bafyreidhl6jpunyalwfmcj6fmpxkzuk2adri6gzadm32eag7cw3pct72xa.rlwc998i0vu6\", \"peer\": \"12D3KooWModGi5h8T9UrcHm8NpjEHGmW8C6bHJFeGjoiEhjqDGDX\", \"error\": \"anysyncx: space bafyreidhl6jpunyalwfmcj6fmpxkzuk2adri6gzadm32eag7cw3pct72xa.rlwc998i0vu6 not registered\", \"errorVerbose\": \"anysyncx: space bafyreidhl6jpunyalwfmcj6fmpxkzuk2adri6gzadm32eag7cw3pct72xa.rlwc998i0vu6 not registered\\n\\tstorj.io/drpc/drpcwire.UnmarshalError:26\\n\\tstorj.io/drpc/drpcstream.(*Stream).HandlePacket:245\\n\\tstorj.io/drpc/drpcmanager.(*Manager).manageReader:251\"}",
+    "    unified_managed_source_structural_peer_test.go:277: stage=both-actual-databases-reopened-disconnected",
+    "    unified_managed_source_structural_peer_test.go:343: stage=two-independent-signed-provisional-groups",
+    "    unified_managed_source_structural_peer_test.go:417: stage=actual-p2p-union-converged-with-explicit-whole-group-conflict",
+    "    unified_managed_source_structural_peer_test.go:463: stage=original-intent-replay-no-duplicate-legacy-write-refused",
+    "--- PASS: TestUnifiedManagedSourceStructuralOfflinePeers (3.36s)",
+    "PASS",
+    "ok  \tgithub.com/anyproto/any/internal/server\t3.458s"
+  ]
+}

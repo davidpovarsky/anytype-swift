@@ -1,0 +1,109 @@
+{
+  "schema": "pro02-original-macos-sdk-probe/v1",
+  "sourceCommit": "4b2ca0797d093ea88e681384fd8e13be8a5d737a",
+  "nativeSource": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeBinarySHA256": "b0bc60736eae08f4885ac39d948e572f4e9ee8ad081136e3d77f5fd5789b9083",
+  "nativeBuildInvocations": 0,
+  "oneOriginalRuntimePerProcess": true,
+  "status": "PASS",
+  "phase": "native-runtime",
+  "jobs": 2,
+  "startedUTC": "2026-12-01T18:36:23.903302+00:00",
+  "uiAcceptance": "NOT_RUN_NO_MACOS_UI_PORT",
+  "deploymentFloor": "macOS14-manifest-not-minimum-OS-runtime-acceptance",
+  "preflight": {
+    "utc": "2026-12-01T18:36:24.115655+00:00",
+    "load": [
+      153.7578125,
+      341.60986328125,
+      464.06298828125
+    ],
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 283587812 146935372    66% 3366012 1469353720    0%   /System/Volumes/Data",
+    "swap": "vm.swapusage: total = 9216.00M  used = 8252.19M  free = 963.81M  (encrypted)",
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 26%"
+  },
+  "freeBytesBefore": 150460768256,
+  "estimatedIncrementalBytes": 6442450944,
+  "jobSpecificMarginBytes": 2147483648,
+  "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "framework": {
+    "binarySHA256": "b0bc60736eae08f4885ac39d948e572f4e9ee8ad081136e3d77f5fd5789b9083",
+    "bytes": 370505616,
+    "platform": "macos-arm64",
+    "nativeSource": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+    "symlinks": {
+      "macos-arm64/Lib.framework/Resources": "Versions/Current/Resources",
+      "macos-arm64/Lib.framework/Headers": "Versions/Current/Headers",
+      "macos-arm64/Lib.framework/Lib": "Versions/Current/Lib",
+      "macos-arm64/Lib.framework/Modules": "Versions/Current/Modules",
+      "macos-arm64/Lib.framework/Versions/Current": "A"
+    }
+  },
+  "installedFramework": {
+    "binarySHA256": "b0bc60736eae08f4885ac39d948e572f4e9ee8ad081136e3d77f5fd5789b9083",
+    "bytes": 370505616,
+    "platform": "macos-arm64",
+    "nativeSource": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+    "symlinks": {
+      "macos-arm64/Lib.framework/Resources": "Versions/Current/Resources",
+      "macos-arm64/Lib.framework/Headers": "Versions/Current/Headers",
+      "macos-arm64/Lib.framework/Lib": "Versions/Current/Lib",
+      "macos-arm64/Lib.framework/Modules": "Versions/Current/Modules",
+      "macos-arm64/Lib.framework/Versions/Current": "A"
+    }
+  },
+  "compileCommand": [
+    "/usr/bin/xcrun",
+    "swift",
+    "build",
+    "--package-path",
+    "/Users/m1/builds/pro02-macos-sdk-native-20261201/Tools/ManagedDocuments/MacOSNativeAcceptance",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-macos-sdk-native-20261201/Tools/ManagedDocuments/MacOSNativeAcceptance/.build-macos-original",
+    "--configuration",
+    "debug",
+    "--jobs",
+    "2",
+    "--product",
+    "unified-documents-macos-native"
+  ],
+  "compile": {
+    "exitCode": 0,
+    "timeout": false,
+    "seconds": 614.854527541,
+    "pid": 76365
+  },
+  "compileLogSHA256": "b1c63f96e2b0538d6f7761f2fcc67f2b24feb2c4f3b2360dbe752158af094818",
+  "executableSHA256": "6eb41414cd1696385c2da4c796ef2a7a5f9bbecd516384de580a08085295f74d",
+  "native": {
+    "exitCode": 0,
+    "timeout": false,
+    "seconds": 12.805892707999988,
+    "pid": 83265
+  },
+  "nativeLogSHA256": "ff5a7bdb45a5b3eeefe0109a623de35975ab74f718dd6a8201240251c6a1502e",
+  "acceptanceSHA256": "f99edcaf7e92cc6b5b13222a6f3fc98748dc3aca4b2181c66d7fc59a52bf9fd3",
+  "checks": [
+    "original-owner-native-capabilities",
+    "native-create-read-stable-identity-hebrew",
+    "native-text-cas-signed-ack-stale-refusal",
+    "native-metadata-tags-valid-pdf-exact-roundtrip",
+    "native-history-bin-query-restore",
+    "same-account-native-reopen-typed-reconcile-no-duplicate"
+  ],
+  "sourceDirtyAfter": "?? Tools/ManagedDocuments/MacOSNativeAcceptance/.build-macos-original/\n?? Tools/ManagedDocuments/MacOSNativeAcceptance/Package.resolved",
+  "finishedUTC": "2026-12-01T18:46:59.176551+00:00",
+  "resourcesAfter": {
+    "utc": "2026-12-01T18:46:59.176577+00:00",
+    "load": [
+      189.6181640625,
+      219.625,
+      326.17529296875
+    ],
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 286835456 143687728    67% 3390987 1436877280    0%   /System/Volumes/Data",
+    "swap": "vm.swapusage: total = 9216.00M  used = 8533.75M  free = 682.25M  (encrypted)",
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 51%"
+  },
+  "freeBytesAfter": 147136233472
+}

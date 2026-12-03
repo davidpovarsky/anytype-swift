@@ -924,7 +924,7 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
       "baselineBlob": "05e3e4c43a7cb8c75e17472c2ec03a058ca4b1f2",
-      "replacementBlob": "1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e",
+      "replacementBlob": "be73e2231cccdff35f85e0d016862f343aaaedbc",
       "reason": "Use the common text-render policy while respecting composing/pending input; a different handler or explicit user reset replaces stale row contents without delivering them to the incoming handler. Candidate Page154 continuation: Expose the current block and input-owner identity only while no local text changes are pending, preventing a stale selection from addressing a recycled input. Expose the original configured native block identity for MiniApps, including table cells; all input owner, direction and semantic anchor behavior remains. Retain the same editor request until its inserted input becomes visible; coalesce owned layout/attachment callbacks and preserve native refusal without a repeated-layout loop. Reviewed2026-11-27 Wave3 source preservation: Deliver the existing current request after UIKit layout, retaining lifetime/cursor/window/visibility/editability checks. Mark native attempt once, forbid layout-driven native-refusal replay, retain original diagnostics.",
       "sharedSources": [
         {
@@ -944,7 +944,8 @@
         "2026-11-25 final integration: reviewed additive original-source diff, shared UI extraction and exact replacement blobs. Five Swift grammar checks and original 32 owner configuration hashes pass; native app, current MiniApps five methods and genuine device profile grants remain required. Source retention does not establish UI/product parity.",
         "2026-11-25 App13 original preparation failed before typing because the input focus attempt preceded visible layout. Source-only independent review accepted this candidate and three new UIKit cases; actual current UIKit/F acceptance is still pending. See docs/validation/20261125-f-app13-visible-focus.",
         "Exact mapped-to-a089ff29 source delta reviewed by integration owner. Source provenance only; current Apple/runtime/UI acceptance remains separate. Original failed receipts retained. See docs/validation/20261127-wave3-upstream-integration/source-map-review.json.",
-        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping.",
+        "2026-12-03 FINAL02 forward source composition: conflict-free three-way merge against commoned22 retains both the original provider e52 service/row-input restrictions and owned RTL/writer seam. Exact parent deltas preserved. This maps only this owned merged path; producer-wide source retention, coherent Hanlin forward graph and current App/native/UI acceptance remain pending."
       ]
     },
     {
@@ -997,13 +998,14 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
       "baselineBlob": "8baf1dbe2cb71db66589b0f2ac6f74908124cab3",
-      "replacementBlob": "a563a8983d08c72d642959811adf92b8f57063fe",
+      "replacementBlob": "a9dcc890778c978eb79b8757bad42b9438c0d508",
       "reason": "Carry the Page154 owner through the existing Combine main delivery and require the same open mounted editor before consuming fenced updates. G07 additionally delegates both existing source-insertion guards to the same downstream predicate used by the COPY preview, preserving their exact boolean authority. FINAL02 exposes only the already-qualified original write owner through a weak binding for the existing downstream authoring consumer; document identity and native source binding are validated, and an overlapping live or undrained owner cannot replace it.",
       "sharedSources": [],
       "validation": [
         "Reviewed candidate diffs 5316f036 and mounted observation 27deb7d; root verified 706 original copied inputs, 18 metadata inputs, 7 original evidence files, 9 preserved products and exactly 19 Client starts/passes. Eleven unchanged Wire results are retained separately (30 current distinct controls). Host controls do not compile these App consumers. Actual Apple App typecheck, native boundary XCTest and mounted/cold UI remain separate NOT_RUN gates. See docs/validation/20261123-semantic-heart-swift/root-publication-mounted-review.json.",
         "2026-11-27 Wave2 G07: exact2207 source audit demonstrates that native .details restriction retains block editing but denies relation values. Reuse one downstream source-insertion predicate in the existing COPY preview and both original insertion guards. Two additive App-hosted regression methods cover four real ObjectPermissions restriction states and three actual/absent readonly-detail states. Original methods and internal MOVE behavior retained. Apple compilation/UI/Native execution remain NOT_RUN; see docs/validation/20261127-wave2-quote-drop-authority.",
-        "2026-12-03 FINAL02 source seam: provider must attach its existing qualified owner through bindPinkhaOriginalWriteOwner. No owner is constructed, no pending text is declared saved, and a retired or absent owner remains unavailable. Original provider attachment, App compilation, native writes/drains and authoring acceptance remain separate pending gates."
+        "2026-12-03 FINAL02 source seam: provider must attach its existing qualified owner through bindPinkhaOriginalWriteOwner. No owner is constructed, no pending text is declared saved, and a retired or absent owner remains unavailable. Original provider attachment, App compilation, native writes/drains and authoring acceptance remain separate pending gates.",
+        "2026-12-03 FINAL02 forward source composition: conflict-free three-way merge against commoned22 retains both the original provider e52 service/row-input restrictions and owned RTL/writer seam. Exact parent deltas preserved. This maps only this owned merged path; producer-wide source retention, coherent Hanlin forward graph and current App/native/UI acceptance remain pending."
       ]
     },
     {

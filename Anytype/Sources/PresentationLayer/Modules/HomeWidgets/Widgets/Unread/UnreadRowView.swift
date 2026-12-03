@@ -28,9 +28,9 @@ struct UnreadRowView: View {
             .fixTappableArea()
         }
         .buttonStyle(.plain)
-        .if(showDivider) {
+        .if(showDivider, transform: {
             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
-        }
+        })
     }
 
     private var titleColor: Color {

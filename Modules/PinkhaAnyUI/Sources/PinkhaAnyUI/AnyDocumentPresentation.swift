@@ -106,6 +106,7 @@ public final class AnyDocumentPresentation: Sendable {
     @ObservationIgnored public let noteMarker: AnyNativeNoteMarker
     @ObservationIgnored public let capabilities: AnyUIFoundationCapabilities
     @ObservationIgnored let operations: AnyGuardedTorahOperationStore
+    @ObservationIgnored private let taggedAssociations: AnySessionTorahAssociationRepository?
     @ObservationIgnored let index: AnyGuardedTorahIndex
     @ObservationIgnored let metadata: AnyHTTPTorahRelatedDocumentReader
     @ObservationIgnored let lifetime: AnyUIPresentationLifetime
@@ -169,6 +170,12 @@ public final class AnyDocumentPresentation: Sendable {
         }
         try lifetime.requireActive()
         try recovery.requireWorkspace(session.workspace)
+        // An authenticated manual composition is also a legitimate caller.
+        // Without its captured original binding it cannot silently construct
+        // a canonical-only repository and overlook a document compound.
+        guard !client.hasManagedAuthorization || personalNavigation != nil else {
+            throw AnyEngineError.unsupportedEngine("managed association native binding unavailable")
+        }
         if let personalNavigation {
             guard AnyNativeNavigationAcknowledgmentHolder.sameWorkspace(
                 personalNavigation.workspace, session.workspace) else { throw AnyHostError.wrongWorkspace }
@@ -190,8 +197,17 @@ public final class AnyDocumentPresentation: Sendable {
         let access = try AnyHTTPTorahTargetAccess(client: client, workspace: session.workspace,
                                                  allowedTypeIDs: capabilities.allowedTargetTypes,
                                                    documentTypePolicy: .nativeCanonicalEditorV1)
-        let associations = try AnyTorahAssociationRepository(workspace: session.workspace,
-                                                             store: operations, access: access)
+        let associations: AnyTorahAssociationRepository
+        if let personalNavigation, client.hasManagedAuthorization {
+            let quoteReader = try AnyHostTorahQuoteAssociationReader(client: client, session: session,
+                binding: personalNavigation.binding,
+                authorize: { try await lifetime.requireActive() })
+            associations = try AnyTorahAssociationRepository(workspace: session.workspace,
+                store: operations, access: access, documentQuotes: quoteReader)
+        } else {
+            associations = try AnyTorahAssociationRepository(workspace: session.workspace,
+                store: operations, access: access)
+        }
         let workflow = try AnyNativeWorkflowBindings(client: client, session: session, objects: objects,
                                                       blocks: blocks, noteMarker: noteMarker)
         let noteService = try AnyTorahNotesService(workspace: session.workspace, associations: associations,
@@ -208,6 +224,7 @@ public final class AnyDocumentPresentation: Sendable {
             notes: noteService, nativeRelated: nativeRelated)
         let adapter = try AnySessionTorahAssociationRepository(session: session,
             repository: associations, operations: operations)
+        self.taggedAssociations = associations.hasDocumentQuoteReader ? adapter : nil
         self.torah = TorahEditorSession(spaceId: session.workspace.spaceID, objectId: objectID,
             workspace: try sourceWorkspace ?? .sefaria(), associations: adapter, notesService: notes)
         torah.installAssociationEditingPolicy { [weak self] in self?.canMutate == true }
@@ -1335,6 +1352,15 @@ public final class AnyDocumentPresentation: Sendable {
         streamTasks.append(Task { [weak self] in
             guard let self else { return }
             do {
+                if let taggedAssociations {
+                    try await taggedAssociations.observeTaggedAssociations(
+                        objectId: objectID, spaceId: workspace.spaceID, streamSession: stream,
+                        limit: capabilities.maximumClaimRecords) { [weak self] update in
+                            guard let self else { throw CancellationError() }
+                            try await self.receiveAssociationListing(update, stream: stream, owner: requestEpoch)
+                        }
+                    return
+                }
                 let updates = try await operations.watchObject(objectID: objectID, session: stream, limit: capabilities.maximumClaimRecords)
                 for try await update in updates {
                     try await stream.requireActive(generation: update.generation)
@@ -1347,6 +1373,24 @@ public final class AnyDocumentPresentation: Sendable {
                 message = AnyUIErrorText.describe(error)
             }
         })
+    }
+
+    private func receiveAssociationListing(_ update: AnyTorahAssociationListingObservation,
+                                           stream: AnyStreamSession, owner: UUID) async throws {
+        try Task.checkCancellation()
+        try await stream.requireActive(generation: update.generation)
+        guard update.generation == nativeSession.generation, epoch == owner, lifetime.isActive else {
+            throw CancellationError()
+        }
+        // The original Torah UI still consumes canonical records. It must
+        // refuse EVERY compound (including losing/unsupported carriers) until
+        // that consumer adopts the tagged API. No structural UI is activated.
+        _ = try update.listing.canonicalRecordsForLegacyConsumer()
+        await torah.refreshAssociationSnapshot()
+        try Task.checkCancellation()
+        try await stream.requireActive(generation: update.generation)
+        guard epoch == owner, lifetime.isActive else { throw CancellationError() }
+        try await refreshNativeProperties(expectedEpoch: owner)
     }
 
     public func retryObservation() async {

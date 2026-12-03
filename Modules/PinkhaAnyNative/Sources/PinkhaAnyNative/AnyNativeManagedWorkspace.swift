@@ -12,6 +12,8 @@ public final class AnyNativeManagedWorkspace {
     public var isCurrent: Bool { active && lifetime.isActive }
     private let service: AnyManagedWorkspaceService
     private let lifetime: AnyUIPresentationLifetime
+    private let recovery: AnyNativeLibraryRecovery?
+    private let journalNetworkID: String?
     private let closeWorkspace: @MainActor () async -> Void
     private var active = true
     private var calls: [UUID: @Sendable () -> Void] = [:]
@@ -20,14 +22,84 @@ public final class AnyNativeManagedWorkspace {
 
     init(service: AnyManagedWorkspaceService, displayName: String,
          lifetime: AnyUIPresentationLifetime,
+         recovery: AnyNativeLibraryRecovery? = nil,
+         expectedNetworkID: String? = nil,
          closeWorkspace: @escaping @MainActor () async -> Void) throws {
         self.scope = service.scope
         self.service = service
         self.displayName = displayName
         self.lifetime = lifetime
+        if let recovery {
+            guard Data(recovery.workspace.accountID.utf8) == Data(service.scope.accountID.utf8),
+                  Data(recovery.workspace.spaceID.utf8) == Data(service.scope.spaceID.utf8),
+                  let expectedNetworkID, !expectedNetworkID.isEmpty else {
+                throw AnyHostError.wrongWorkspace
+            }
+        } else if expectedNetworkID != nil {
+            throw AnyHostError.wrongWorkspace
+        }
+        self.recovery = recovery
+        self.journalNetworkID = expectedNetworkID
         self.closeWorkspace = closeWorkspace
         registration = try lifetime.register(revoke: { [weak self] in self?.revoke() },
                                               drain: { [weak self] in await self?.drain() })
+    }
+
+    /// Attaches an embeddable document host to an already connected original
+    /// Any owner. No RootView, library renderer, second account/session/runtime,
+    /// or new document store is required. Keep one recovery owner for this
+    /// account/Space and reuse it across mounts and same-account run restarts.
+    /// Revoke/drain the supplied presentation lifetime before closing the parent.
+    public static func attach(
+        owner: AnyNativeWorkspaceOwner,
+        recovery: AnyNativeLibraryRecovery,
+        lifetime: AnyUIPresentationLifetime,
+        expectedNetworkID: String,
+        displayName: String = "",
+        closeWorkspace: @escaping @MainActor () async -> Void
+    ) async throws -> AnyNativeManagedWorkspace {
+        try lifetime.requireActive()
+        try recovery.requireWorkspace(owner.workspace)
+        let service = try await AnyManagedWorkspaceService.attach(
+            client: owner.client, session: owner.session, journal: owner.journal,
+            objects: owner.objects, blocks: owner.blocks,
+            expectedNetworkID: expectedNetworkID)
+        try Task.checkCancellation()
+        try lifetime.requireActive()
+        guard service.scope.generation == owner.session.generation,
+              Data(service.scope.engineStartedAt.utf8) == Data(owner.session.engineStartedAt.utf8) else {
+            throw AnyHostError.engineRestarted
+        }
+        return try AnyNativeManagedWorkspace(service: service, displayName: displayName,
+            lifetime: lifetime, recovery: recovery, expectedNetworkID: expectedNetworkID,
+            closeWorkspace: closeWorkspace)
+    }
+
+    /// Each SDK operation re-enters this same owner's cancellation/drain slot
+    /// and borrows its existing structural journal. Await all work inside the
+    /// callback; retain neither service/journal/adapter nor detached tasks.
+    /// Swift does not enforce that cooperative borrowing rule in the type.
+    /// A late cancellation/owner failure can follow a committed native write:
+    /// retain its original durable intent and reconcile; never allocate a new ID.
+    public func performEditorOperation<Value: Sendable>(
+        _ operation: @escaping @Sendable (
+            AnyManagedWorkspaceService, AnyStructuralIntentJournal
+        ) async throws -> Value
+    ) async throws -> Value {
+        try requireCurrent()
+        guard let recovery, let journalNetworkID else {
+            throw AnyEngineError.invalidOperation("managed editor recovery owner unavailable")
+        }
+        let workspace = recovery.workspace
+        return try await perform { service in
+            try await service.validate()
+            return try await recovery.withStructuralIntentJournal(
+                workspace: workspace, networkID: journalNetworkID
+            ) { journal in
+                try await service.validate()
+                return try await operation(service, journal)
+            }
+        }
     }
 
     /// Consumer revocation runs synchronously before this root starts draining.

@@ -22,6 +22,7 @@ final class AccessoryViewSwitcher: AccessoryViewSwitcherProtocol {
     
     private var typePickerDismissedByUser = false
     private let document: any BaseDocumentProtocol
+    private let hostInteraction: EditorHostInteraction?
     
     private let cursorModeAccessoryView: CursorModeAccessoryView
     private let mentionsView: MentionView
@@ -35,9 +36,11 @@ final class AccessoryViewSwitcher: AccessoryViewSwitcherProtocol {
         slashMenuView: SlashMenuView,
         cursorModeAccessoryView: CursorModeAccessoryView,
         markupAccessoryView: MarkupAccessoryView,
-        changeTypeView: ChangeTypeAccessoryView
+        changeTypeView: ChangeTypeAccessoryView,
+        hostInteraction: EditorHostInteraction? = nil
     ) {
         self.document = document
+        self.hostInteraction = hostInteraction
         self.slashMenuView = slashMenuView
         self.cursorModeAccessoryView = cursorModeAccessoryView
         self.markupAccessoryView = markupAccessoryView
@@ -54,14 +57,17 @@ final class AccessoryViewSwitcher: AccessoryViewSwitcherProtocol {
     }
     
     func showMentionsView() {
+        guard hostInteraction?.permits(.mention) ?? true else { return }
         showAccessoryView(.mention(mentionsView))
     }
     
     func showSlashMenuView() {
+        guard hostInteraction?.permits(.insertBlock) ?? true else { return }
         showAccessoryView(.slashMenu(slashMenuView))
     }
 
     func showMarkupView() {
+        guard hostInteraction?.permits(.richTextFormatting) ?? true else { showDefaultView(); return }
         showAccessoryView(.markup(markupAccessoryView))
     }
 
@@ -69,7 +75,8 @@ final class AccessoryViewSwitcher: AccessoryViewSwitcherProtocol {
         let isSelectType = document.details?.isSelectType ?? false
         let canSelectType = document.permissions.canChangeType
         
-        if isSelectType && canSelectType && !typePickerDismissedByUser {
+        if isSelectType && canSelectType && !typePickerDismissedByUser
+            && (hostInteraction?.permits(.changeObjectType) ?? true) {
             showAccessoryView(.changeType(changeTypeView), animation: activeView.animation)
         } else {
             showAccessoryView(.default(cursorModeAccessoryView), animation: activeView.animation)
@@ -85,13 +92,19 @@ final class AccessoryViewSwitcher: AccessoryViewSwitcherProtocol {
     /// Called before the text view becomes first responder, so the keyboard presents with the
     /// bar already in place; the later show call early-returns on the same instance.
     func preattachAccessoryView(to configuration: TextViewAccessoryConfiguration) {
+        guard hostInteraction?.showsKeyboardAccessory ?? true else {
+            configuration.textView.inputAccessoryView = nil
+            return
+        }
         let view: UIView
-        if configuration.textView.selectedRange.length != .zero {
+        if configuration.textView.selectedRange.length != .zero
+            && (hostInteraction?.permits(.richTextFormatting) ?? true) {
             view = markupAccessoryView
         } else {
             let isSelectType = document.details?.isSelectType ?? false
             let canSelectType = document.permissions.canChangeType
             let showTypePicker = isSelectType && canSelectType && !typePickerDismissedByUser
+                && (hostInteraction?.permits(.changeObjectType) ?? true)
             view = showTypePicker ? changeTypeView : cursorModeAccessoryView
         }
         view.transform = .identity
@@ -101,6 +114,14 @@ final class AccessoryViewSwitcher: AccessoryViewSwitcherProtocol {
     // MARK: - Private methods
     private func showAccessoryView(_ view: AccessoryViewType, animation: Bool = false) {
         guard let textView = configuration?.textView else { return }
+        guard hostInteraction?.showsKeyboardAccessory ?? true else {
+            activeView = .none
+            if textView.inputAccessoryView != nil {
+                textView.inputAccessoryView = nil
+                DispatchQueue.main.async { [weak textView] in textView?.reloadInputViews() }
+            }
+            return
+        }
         
         activeView = view
         

@@ -4,8 +4,17 @@ import Combine
 import AnytypeCore
 import ProtobufMessages
 
+/// A row that already captured its visible draft before its outer queue uses
+/// this internal route. Re-observing that older value could replace a newer
+/// queued draft. Programmatic callers keep the ordinary pre-await capture.
 @MainActor
-final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
+protocol EditorCapturedTextActionHandling: AnyObject {
+    func changeCapturedText(_ text: SafeNSAttributedString, blockId: String) async throws
+}
+
+@MainActor
+final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextActionHandling,
+    EditorCapturedRichCommandHandling, Sendable {
     private let document: any BaseDocumentProtocol
     
     private let service: any BlockActionServiceProtocol
@@ -23,26 +32,44 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     private var unacknowledgedNativeText: [String: MiddlewareString] = [:]
     
     
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
-    @Injected(\.blockTableService)
-    private var blockTableService: any BlockTableServiceProtocol
-    @Injected(\.fileActionsService)
-    private var fileService: any FileActionsServiceProtocol
-    @Injected(\.objectActionsService)
-    private var objectService: any ObjectActionsServiceProtocol
-    @Injected(\.pasteboardBlockService)
-    private var pasteboardBlockService: any PasteboardBlockServiceProtocol
-    @Injected(\.bookmarkService)
-    private var bookmarkService: any BookmarkServiceProtocol
-    @Injected(\.objectTypeProvider)
-    private var objectTypeProvider: any ObjectTypeProviderProtocol
+    private let blockService: any BlockServiceProtocol
+    private let blockTableService: any BlockTableServiceProtocol
+    private let fileService: any FileActionsServiceProtocol
+    private let objectService: any ObjectActionsServiceProtocol
+    private let pasteboardBlockService: (any PasteboardBlockServiceProtocol)?
+    private let bookmarkService: any BookmarkServiceProtocol
+    private let objectTypeProvider: (any ObjectTypeProviderProtocol)?
     
+    private let localEvents: any EditorLocalEventPublishing
+    private let localTextDrafts: (any EditorLocalTextDraftReceiving)?
+    private let permitsEmptyBlockIdentityFork: Bool
+    private let onUnsupportedAction: ((String) -> Void)?
+
     init(
         document: some BaseDocumentProtocol,
         markupChanger: some BlockMarkupChangerProtocol,
-        service: some BlockActionServiceProtocol
+        service: some BlockActionServiceProtocol,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
+        self.blockTableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
+        self.fileService = serviceDependencies?.fileActionsService ?? Container.shared.fileActionsService()
+        self.objectService = serviceDependencies?.objectActionsService ?? Container.shared.objectActionsService()
+        if let serviceDependencies {
+            self.pasteboardBlockService = serviceDependencies.pasteboardBlockService
+        } else {
+            self.pasteboardBlockService = Container.shared.pasteboardBlockService()
+        }
+        self.bookmarkService = serviceDependencies?.bookmarkService ?? Container.shared.bookmarkService()
+        if let serviceDependencies {
+            self.objectTypeProvider = serviceDependencies.objectTypeProvider
+        } else {
+            self.objectTypeProvider = Container.shared.objectTypeProvider()
+        }
+        self.localEvents = serviceDependencies?.localEvents ?? OriginalEditorLocalEventPublisher()
+        self.onUnsupportedAction = serviceDependencies?.presentation.onUnsupportedAction
+        self.localTextDrafts = serviceDependencies?.localTextDrafts
+        self.permitsEmptyBlockIdentityFork = serviceDependencies?.permitsEmptyBlockIdentityFork ?? true
         self.document = document
         self.markupChanger = markupChanger
         self.service = service
@@ -55,6 +82,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     }
     
     func turnInto(_ style: BlockText.Style, blockId: String, route: AnalyticsEventsRouteKind?) async throws {
+        if usesCapturedRichCommands {
+            refuseRichCommand("styleMustCaptureBeforeTask")
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         switch style {
         case .toggle, .toggleHeader, .toggleHeader2, .toggleHeader3:
             if let blockInformation = document.infoContainer.get(id: blockId),
@@ -80,6 +111,9 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     
     @discardableResult
     func turnIntoBookmark(url: AnytypeURL) async throws -> ObjectType {
+        guard let objectTypeProvider else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         let type = try objectTypeProvider.objectType(uniqueKey: .bookmark, spaceId: document.spaceId)
         try await setObjectType(type: type)
         try await bookmarkService.fetchBookmarkContent(bookmarkId: document.objectId, url: url)
@@ -120,17 +154,18 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     }
     
     func checkbox(selected: Bool, blockId: String) {
+        if startRichCommand(.checked(selected), blockIDs: [blockId]) { return }
         service.checked(blockId: blockId, newValue: selected)
     }
     
     func toggle(blockId: String) {
         Task {
-            await EventsBunch(contextId: document.objectId, localEvents: [.setToggled(blockId: blockId)])
-                .send()
+            await localEvents.send(contextId: document.objectId, localEvents: [.setToggled(blockId: blockId)])
         }
     }
     
     func setAlignment(_ alignment: LayoutAlignment, blockIds: [String], route: AnalyticsEventsRouteKind?) {
+        if startRichCommand(.alignment(alignment), blockIDs: blockIds) { return }
         AnytypeAnalytics.instance().logSetAlignment(alignment, isBlock: blockIds.isNotEmpty, route: route)
         Task {
             try await blockService.setAlign(objectId: document.objectId, blockIds: blockIds, alignment: alignment)
@@ -144,7 +179,38 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     }
     
     func delete(blockIds: [String]) {
+        if startRichCommand(.remove, blockIDs: blockIds) { return }
         service.delete(blockIds: blockIds)
+    }
+
+    private var capturedRichCommands: (any EditorCapturedRichCommandHandling)? {
+        guard let route = localTextDrafts as? any EditorCapturedRichCommandHandling,
+              route.usesCapturedRichCommands else { return nil }
+        return route
+    }
+
+    var usesCapturedRichCommands: Bool { capturedRichCommands != nil }
+    func permitsRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String]) -> Bool {
+        capturedRichCommands?.permitsRichCommand(command, blockIDs: blockIDs) ?? false
+    }
+    func captureRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String],
+                            visibleInput: EditorCapturedTextInput?) throws -> EditorCapturedRichSubmission {
+        guard let route = capturedRichCommands else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+        return try route.captureRichCommand(command, blockIDs: blockIDs, visibleInput: visibleInput)
+    }
+    func trackRichCommandTask(_ task: Task<Void, any Error>) { capturedRichCommands?.trackRichCommandTask(task) }
+    func refuseRichCommand(_ action: String) { capturedRichCommands?.refuseRichCommand(action) }
+
+    /// Capture before starting the original block action's Task. The receiver
+    /// enters the same write owner and retains this task through owner drain.
+    private func startRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String]) -> Bool {
+        guard let route = capturedRichCommands else { return false }
+        do {
+            let submission = try route.captureRichCommand(command, blockIDs: blockIDs, visibleInput: nil)
+            let task = Task { @MainActor in _ = try await submission.perform() }
+            route.trackRichCommandTask(task)
+        } catch { route.refuseRichCommand("blockCommandRefused") }
+        return true
     }
     
     func moveToPage(blockIds: [String], pageId: String) async throws {
@@ -230,6 +296,7 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     // align) is carried over. `fields` is set on the model but BlockInformationConverter
     // currently drops it from the wire request.
     func makeEmptyBlockReplacement(info: BlockInformation, middlewareString: MiddlewareString) -> BlockInformation? {
+        guard permitsEmptyBlockIdentityFork else { return nil }
         guard var content = info.textContent else {
             anytypeAssertionFailure("Replace of a non-text block")
             return nil
@@ -263,6 +330,18 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     }
 
     func changeText(_ text: SafeNSAttributedString, blockId: String) async throws {
+        try await changeText(text, blockId: blockId, observeDraft: true)
+    }
+
+    func changeCapturedText(_ text: SafeNSAttributedString, blockId: String) async throws {
+        guard localTextDrafts != nil else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
+        try await changeText(text, blockId: blockId, observeDraft: false)
+    }
+
+    private func changeText(_ text: SafeNSAttributedString, blockId: String,
+                            observeDraft: Bool) async throws {
         let value = AttributedTextConverter.asMiddleware(attributedText: text.value)
         let currentContent = document.infoContainer.get(id: blockId)?.textContent
         let modelMatches = currentContent.map {
@@ -275,6 +354,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
         // in-flight write can fail.
         if modelMatches, let pending, Self.sameNativeText(pending.value, value) {
             try await pending.task.value
+            if !observeDraft {
+                try localTextDrafts?.textDidCompleteWithoutDispatch(
+                    contextId: document.objectId, blockId: blockId, text: value)
+            }
             return
         }
 
@@ -284,7 +367,21 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
         // Keep this decision before the first suspension: a no-op focus callback
         // must not become a whole-value LWW write after a peer changes the model.
         // Swift String equality is canonical; text persistence needs exact UTF-8.
-        if pending == nil, modelMatches, !needsRetry { return }
+        if pending == nil, modelMatches, !needsRetry {
+            if !observeDraft {
+                try localTextDrafts?.textDidCompleteWithoutDispatch(
+                    contextId: document.objectId, blockId: blockId, text: value)
+            }
+            return
+        }
+
+        // Managed prepared documents retain a later display intention now,
+        // before the predecessor await can publish an older native readback.
+        // The ordinary Heart route has no receiver and keeps its event order.
+        if observeDraft {
+            try localTextDrafts?.textWillEnqueue(
+                contextId: document.objectId, blockId: blockId, text: value)
+        }
 
         let writeID = UUID()
         let predecessor = pending?.task
@@ -297,10 +394,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
                 }
             }
             unacknowledgedNativeText[blockId] = value
-            await EventsBunch(
+            await localEvents.send(
                 contextId: document.objectId,
                 localEvents: [.setText(blockId: blockId, text: value)]
-            ).send()
+            )
             try await service.setText(
                 contextId: document.objectId, blockId: blockId, middlewareString: value
             )
@@ -320,10 +417,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     func uploadMediaFile(uploadingSource: FileUploadingSource, type: MediaPickerContentType, blockId: String, route: UploadMediaRoute) {
         
         Task {
-            await EventsBunch(
+            await localEvents.send(
                 contextId: document.objectId,
                 localEvents: [.setLoadingState(blockId: blockId)]
-            ).send()
+            )
             
             try await fileService.uploadDataAt(source: uploadingSource, contextID: document.objectId, blockID: blockId)
         }
@@ -337,10 +434,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
                 return
             }
             
-            await EventsBunch(
+            await localEvents.send(
                 contextId: document.objectId,
                 localEvents: [.setLoadingState(blockId: blockId)]
-            ).send()
+            )
             
             try await fileService.uploadDataAt(data: fileData, contextID: document.objectId, blockID: blockId)
         }
@@ -352,10 +449,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
         AnytypeAnalytics.instance().logUploadMedia(type: .file, route: route)
         
         Task {
-            await EventsBunch(
+            await localEvents.send(
                 contextId: document.objectId,
                 localEvents: [.setLoadingState(blockId: blockId)]
-            ).send()
+            )
             
             try await upload(blockId: blockId, filePath: localPath)
         }
@@ -432,6 +529,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, Sendable {
     }
     
     func pasteContent() {
+        guard let pasteboardBlockService else {
+            onUnsupportedAction?("richPasteboard")
+            return
+        }
         Task {
             let blockId = try await blockService.addFirstBlock(contextId: document.objectId, info: .emptyText)
             pasteboardBlockService.pasteInsideBlock(

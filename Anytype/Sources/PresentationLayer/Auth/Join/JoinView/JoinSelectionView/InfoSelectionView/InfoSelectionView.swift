@@ -68,12 +68,12 @@ struct InfoSelectionView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
-        .if(isSelected) {
+        .if(isSelected, transform: {
             $0.overlay(alignment: .topTrailing) {
                 AnytypeCircleCheckbox(checked: .constant(true))
                     .padding([.top, .trailing], -8)
             }
-        }
+        })
     }
 }
 

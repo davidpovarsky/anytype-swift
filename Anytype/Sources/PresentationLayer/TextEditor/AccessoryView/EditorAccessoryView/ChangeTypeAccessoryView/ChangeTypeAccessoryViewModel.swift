@@ -18,10 +18,8 @@ final class ChangeTypeAccessoryViewModel {
     private let handler: any BlockActionHandlerProtocol
     private let document: any BaseDocumentProtocol
 
-    @Injected(\.typesService)
-    private var typesService: any TypesServiceProtocol
-    @Injected(\.quickCaptureTypeSuggestionService)
-    private var suggestionService: any QuickCaptureTypeSuggestionServiceProtocol
+    private let typesService: any TypesServiceProtocol
+    private let suggestionService: (any QuickCaptureTypeSuggestionServiceProtocol)?
 
     private var cancellables = [AnyCancellable]()
     private var lastFetchedTypes = [ObjectDetails]()
@@ -33,8 +31,15 @@ final class ChangeTypeAccessoryViewModel {
         router: some EditorRouterProtocol,
         handler: some BlockActionHandlerProtocol,
         document: some BaseDocumentProtocol,
-        quickCapture: Bool = false
+        quickCapture: Bool = false,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.typesService = serviceDependencies?.typesService ?? Container.shared.typesService()
+        if let serviceDependencies {
+            self.suggestionService = serviceDependencies.quickCaptureTypeSuggestionService
+        } else {
+            self.suggestionService = Container.shared.quickCaptureTypeSuggestionService()
+        }
         self.router = router
         self.handler = handler
         self.document = document
@@ -122,7 +127,7 @@ final class ChangeTypeAccessoryViewModel {
     // MARK: - Quick capture type suggestions (on-device AFM)
 
     private func subscribeOnContentForSuggestions() {
-        guard suggestionService.isAvailable else { return }
+        guard let suggestionService, suggestionService.isAvailable else { return }
         document.syncPublisher
             .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
             .sink { [weak self] _ in
@@ -139,7 +144,7 @@ final class ChangeTypeAccessoryViewModel {
         guard text != lastClassifiedText else { return }
         suggestionTask?.cancel()
         suggestionTask = Task { [weak self] in
-            guard let self else { return }
+            guard let self, let suggestionService else { return }
             let typeNames = lastFetchedTypes.map(\.name)
             // Types have not arrived yet - leave the text unclassified so it is retried
             guard typeNames.isNotEmpty else { return }

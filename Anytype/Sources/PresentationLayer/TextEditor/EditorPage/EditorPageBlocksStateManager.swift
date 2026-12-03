@@ -70,25 +70,28 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     // We need to store interspace between root and all childs to disable cursor moving between those indexPaths
     private var movingBlocksWithChildsIndexPaths = [[IndexPath]]()
     
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
-    @Injected(\.pasteboardBlockDocumentService)
-    private var pasteboardService: any PasteboardBlockDocumentServiceProtocol
-    @Injected(\.documentsProvider)
-    private var documentsProvider: any DocumentsProviderProtocol
-    @Injected(\.objectActionsService)
-    private var objectActionsService: any ObjectActionsServiceProtocol
+    private let blockService: any BlockServiceProtocol
+    private let onUnsupportedAction: ((String) -> Void)?
+    private let hostInteraction: EditorHostInteraction?
+    private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
+    private let destinationDocument: @MainActor (String, String) throws -> any BaseDocumentProtocol
+    private let objectActionsService: any ObjectActionsServiceProtocol
 
     private let document: any BaseDocumentProtocol
     private let modelsHolder: EditorMainItemModelsHolder
-    @Injected(\.legacyToastPresenter)
-    private var toastPresenter: any ToastPresenterProtocol
+    private let toastPresenter: any ToastPresenterProtocol
     private let actionHandler: any BlockActionHandlerProtocol
     private let router: any EditorRouterProtocol
     private let bottomNavigationManager: any EditorBottomNavigationManagerProtocol
     private weak var torahSession: TorahEditorSession?
     
-    weak var blocksOptionViewModel: SelectionOptionsViewModel?
+    weak var blocksOptionViewModel: SelectionOptionsViewModel? {
+        didSet {
+            #if PINKHA_MANAGED_ORIGINAL_EDITOR && DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+            (document as? ManagedAnyCompleteDocument)?.observeMountedRichSelection(blocksOptionViewModel)
+            #endif
+        }
+    }
     weak var blocksSelectionOverlayViewModel: BlocksSelectionOverlayViewModel?
     weak var viewInput: (any EditorPageViewInput)?
 
@@ -103,8 +106,27 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
         initialEditingState: EditorEditingState,
         viewInput: some EditorPageViewInput,
         bottomNavigationManager: some EditorBottomNavigationManagerProtocol,
-        torahSession: TorahEditorSession?
+        torahSession: TorahEditorSession?,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
+        self.onUnsupportedAction = serviceDependencies?.presentation.onUnsupportedAction
+        self.hostInteraction = serviceDependencies?.hostInteraction
+        if let serviceDependencies {
+            self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
+        } else {
+            self.pasteboardService = Container.shared.pasteboardBlockDocumentService()
+        }
+        if let serviceDependencies {
+            self.destinationDocument = serviceDependencies.destinationDocument
+        } else {
+            let documentsProvider = Container.shared.documentsProvider()
+            self.destinationDocument = { objectID, spaceID in
+                documentsProvider.document(objectId: objectID, spaceId: spaceID)
+            }
+        }
+        self.objectActionsService = serviceDependencies?.objectActionsService ?? Container.shared.objectActionsService()
+        self.toastPresenter = serviceDependencies?.legacyToastPresenter ?? Container.shared.legacyToastPresenter()
         self.document = document
         self.modelsHolder = modelsHolder
         self.blocksSelectionOverlayViewModel = blocksSelectionOverlayViewModel
@@ -254,6 +276,14 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
             case let .simpleTablesSelection(_,  blocks, model):
                 blocksSelectionOverlayViewModel?.state = .simpleTableMenu(selectedBlocksCount: blocks.count, model: model)
             }
+            switch state {
+            case let .selecting(blocks, _), let .simpleTablesSelection(_, blocks, _):
+                hostInteraction?.blockSelectionChanged(contextID: document.objectId, nativeBlockIDs: blocks)
+            case .moving:
+                hostInteraction?.blockSelectionChanged(contextID: document.objectId, nativeBlockIDs: movingBlocksIds)
+            case .editing, .readonly, .loading:
+                hostInteraction?.endBlockSelection()
+            }
         }.store(in: &cancellables)
 
 
@@ -296,7 +326,9 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
             if let info = document.infoContainer.get(id: blockId),
                case let .link(content) = info.content {
                 
-                let targetDocument = documentsProvider.document(objectId: content.targetBlockID, spaceId: document.spaceId)
+                guard let targetDocument = try? destinationDocument(
+                    content.targetBlockID, document.spaceId
+                ) else { return }
                 let filteredBlocksIds = filteredMovingBlocksWith(excludedObjectId: targetDocument.objectId)
             
                 Task { @MainActor [weak self] in
@@ -358,9 +390,29 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     }
     
     private func moveSync(position: BlockPosition, targetId: String, dropTargetId: String, blocksIds: [String]) {
+        if let route = capturedRichCommands {
+            do {
+                let submission = try route.captureRichCommand(
+                    .move(targetContextID: targetId, targetID: dropTargetId, position: position),
+                    blockIDs: blocksIds, visibleInput: nil)
+                let task = Task { @MainActor [weak self] in
+                    guard try await submission.perform() else { return }
+                    self?.movingBlocksIds.removeAll()
+                    self?.editingState = .editing
+                }
+                route.trackRichCommandTask(task)
+            } catch { route.refuseRichCommand("selectionMoveRefused") }
+            return
+        }
         Task {
             try await move(position: position, targetId: targetId, dropTargetId: dropTargetId, blocksIds: blocksIds)
         }
+    }
+
+    private var capturedRichCommands: (any EditorCapturedRichCommandHandling)? {
+        guard let route = actionHandler as? any EditorCapturedRichCommandHandling,
+              route.usesCapturedRichCommands else { return nil }
+        return route
     }
     
     private func move(
@@ -437,6 +489,26 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
             modelsHolder.blockViewModel(at: $0.row)
         }
         AnytypeAnalytics.instance().logBlockAction(type: item.analyticsEventValue)
+
+        if let route = capturedRichCommands {
+            switch item {
+            case .addBlockBelow:
+                do {
+                    let submission = try route.captureRichCommand(.insertParagraph,
+                        blockIDs: elements.map(\.blockId), visibleInput: nil)
+                    let task = Task { @MainActor in _ = try await submission.perform() }
+                    route.trackRichCommandTask(task)
+                } catch { route.refuseRichCommand("selectionInsertRefused") }
+                return
+            case .delete, .style, .move:
+                guard elements.count == 1 else {
+                    route.refuseRichCommand("multipleSelectedBlocks"); return
+                }
+            case .duplicate, .turnInto, .moveTo, .paste:
+                route.refuseRichCommand("unsupportedSelectionMutation"); return
+            default: break
+            }
+        }
 
         switch item {
         case .delete:
@@ -532,6 +604,10 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
         case .paste:
             let blockIds = elements.map(\.blockId)
 
+            guard let pasteboardService else {
+                onUnsupportedAction?("richPasteboard")
+                return
+            }
             pasteboardService.pasteInSelectedBlocks(objectId: document.objectId, spaceId: document.spaceId, selectedBlockIds: blockIds) { [weak self] in
                 self?.router.showWaitingView(text: Loc.pasteProcessing)
             } completion: { [weak self] _ in
@@ -550,6 +626,10 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
                 }
             }
 
+            guard let pasteboardService else {
+                onUnsupportedAction?("richPasteboard")
+                return
+            }
             AnytypeAnalytics.instance().logCopyBlock(countBlocks: blocksIds.count)
             Task { @MainActor [blocksIds] in
                 try await pasteboardService.copy(document: document, blocksIds: blocksIds, selectedTextRange: NSRange())

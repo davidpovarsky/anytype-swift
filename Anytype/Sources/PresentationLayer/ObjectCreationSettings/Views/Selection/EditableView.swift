@@ -25,9 +25,9 @@ struct EditableView<Content: View & ContextualMenuItemsProvider>: View {
         .disabled(isEditing)
         .padding(.trailing, 8)
         .padding(.top, 8)
-        .if(canBeEdited && isEditing) {
+        .if(canBeEdited && isEditing, transform: {
             $0.overlay(dotImageButton, alignment: .topTrailing)
-        }
+        })
     }
     
     var dotImageButton: some View {

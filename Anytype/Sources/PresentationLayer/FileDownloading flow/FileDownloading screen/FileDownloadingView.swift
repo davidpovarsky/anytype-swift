@@ -26,9 +26,9 @@ struct FileDownloadingView: View {
     private var errorView: some View {
         AnytypeText(viewModel.errorMessage, style: .bodyRegular)
                 .foregroundStyle(Color.Text.primary)
-            .if(size.isNotZero) {
+            .if(size.isNotZero, transform: {
                 $0.frame(minHeight: size.height)
-            }
+            })
     }
 
     private var loadingView: some View {

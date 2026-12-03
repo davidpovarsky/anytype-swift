@@ -8,7 +8,7 @@ final class SimpleTableCellsBuilder {
     private let document: any BaseDocumentProtocol
     private let router: any EditorRouterProtocol
     private let handler: any BlockActionHandlerProtocol
-    private let pasteboardService: any PasteboardBlockDocumentServiceProtocol
+    private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
     private let markdownListener: any MarkdownListener
     private let cursorManager: EditorCursorManager
     private let focusSubjectHolder: FocusSubjectsHolder
@@ -27,7 +27,7 @@ final class SimpleTableCellsBuilder {
         document: some BaseDocumentProtocol,
         router: some EditorRouterProtocol,
         handler: some BlockActionHandlerProtocol,
-        pasteboardService: some PasteboardBlockDocumentServiceProtocol,
+        pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?,
         markdownListener: some MarkdownListener,
         cursorManager: EditorCursorManager,
         focusSubjectHolder: FocusSubjectsHolder,

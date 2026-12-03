@@ -16,10 +16,10 @@ struct FileStorageView: View {
                 }
                 .padding(.horizontal, 20)
             }
-            .if(!model.contentLoaded) {
+            .if(!model.contentLoaded, transform: {
                 $0.redacted(reason: .placeholder)
                   .allowsHitTesting(false)
-            }
+            })
         }
         .onAppear {
             model.onAppear()
