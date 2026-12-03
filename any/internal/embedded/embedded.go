@@ -121,6 +121,9 @@ type Options struct {
 	// It is independent of Mode and NodeconfYAML and is never inferred from
 	// either. The original SDK validates the same exact public contract.
 	ManagedReadPolicy string
+	// ManagedStructuralWriterPolicy is a separate exact, default-off
+	// host selection. It grants no account, ACL or runtime qualification.
+	ManagedStructuralWriterPolicy string
 	// PushPeerId is the push node's peer id. The push node is a
 	// direct out-of-band peer, deliberately NOT part of NodeconfYAML —
 	// but it pairs with the nodeconf choice (staging vs prod), so the
@@ -181,6 +184,9 @@ func validateOptions(opts Options) error {
 	if err := config.ValidateManagedReadPolicy(opts.ManagedReadPolicy); err != nil {
 		return fmt.Errorf("%w: %w", ErrBadOptions, err)
 	}
+	if err := config.ValidateManagedStructuralWriterPolicy(opts.ManagedStructuralWriterPolicy, opts.Mode, opts.ControlToken); err != nil {
+		return fmt.Errorf("%w: %w", ErrBadOptions, err)
+	}
 	if nc := strings.TrimSpace(opts.NodeconfYAML); nc != "" {
 		if _, err := config.NodeconfNetworkId([]byte(nc)); err != nil {
 			return fmt.Errorf("%w: %w", ErrBadOptions, err)
@@ -203,6 +209,7 @@ func assembleConfig(opts Options) config.Config {
 	// reaching any-sync as an unparseable conf.
 	cfg.Network.Nodeconf = strings.TrimSpace(opts.NodeconfYAML)
 	cfg.Network.ManagedReadPolicy = opts.ManagedReadPolicy
+	cfg.ManagedStructuralWriterPolicy = opts.ManagedStructuralWriterPolicy
 	// FTS-only index policy, not a host parameter: "none" makes the
 	// embedder factory return a true-nil, so no vector pipeline runs
 	// in-process. Index.Enabled keeps its config.Defaults() value (on).
@@ -272,6 +279,12 @@ func startEmbeddedWithBinding(opts Options, binding *BoundStartResult) (string, 
 type embeddedRunFunc func(context.Context, config.Config, server.RunOptions) error
 
 func startEmbeddedWithRunner(opts Options, binding *BoundStartResult, run embeddedRunFunc) (string, error) {
+	// Reject only a new invalid experiment selection before taking the
+	// original lifecycle reservation or waiting for an earlier drain.
+	// Disabled legacy starts retain all original validation/order below.
+	if err := config.ValidateManagedStructuralWriterPolicy(opts.ManagedStructuralWriterPolicy, opts.Mode, opts.ControlToken); err != nil {
+		return "", fmt.Errorf("%w: %w", ErrBadOptions, err)
+	}
 	debug.SetMemoryLimit(gomemlimitBytes)
 
 	// Reserve ownership before releasing the lock, including while waiting for

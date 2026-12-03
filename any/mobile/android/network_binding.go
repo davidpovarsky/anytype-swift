@@ -24,11 +24,20 @@ func StartBoundWithResult(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAdd
 // original seven inputs. Empty is off. Unknown selections fail through the
 // original bad-options path, without changing engine ownership or result shape.
 func StartBoundWithManagedReadPolicy(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken, managedReadPolicy string) *BoundStartResult {
+	return StartBoundWithManagedPolicies(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken, managedReadPolicy, "")
+}
+
+// StartBoundWithManagedPolicies adds explicit experimental structural
+// admission to the original eight inputs. Empty remains disabled. The
+// selection is not proof of native, artifact or consumer qualification.
+// Original managed auth, current account/run/ACL and Store checks remain.
+func StartBoundWithManagedPolicies(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken, managedReadPolicy, managedStructuralWriterPolicy string) *BoundStartResult {
 	result, err := embedded.StartBound(embedded.Options{
 		DataDir:           dataDir,
 		ListenAddr:        listenAddr,
 		NodeconfYAML:      nodeconfYAML,
 		ManagedReadPolicy: managedReadPolicy,
+		ManagedStructuralWriterPolicy: managedStructuralWriterPolicy,
 		PushPeerId:        pushPeerId,
 		PushAddrs:         pushAddrs,
 		Mode:              mode,

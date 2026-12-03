@@ -23,6 +23,9 @@ type Config struct {
 	// spawning host; account key supplied per boot, never on disk).
 	// See mode.go.
 	Mode string `yaml:"mode"`
+	// ManagedStructuralWriterPolicy is explicit embedded-host experiment
+	// admission, never a disk-config/environment default or qualification.
+	ManagedStructuralWriterPolicy string `yaml:"-"`
 	// Account selects which account to boot when the root holds more
 	// than one. Empty = the default (root wallet.key, or the sole
 	// per-account dir). Standalone only.

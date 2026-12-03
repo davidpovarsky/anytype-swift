@@ -11,6 +11,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/anyproto/any-sync-sdk/space"
+	"github.com/anyproto/any/internal/config"
 	"github.com/anyproto/any/internal/editor"
 	"github.com/labstack/echo/v4"
 )
@@ -138,10 +139,53 @@ func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet
 	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote,complete:complete,table:table,relation:relation,rich:rich,richRead:richRead,managedAssets:managedAssets},nil,false
 }
 
+// structuralExperimentalWriterAdmission is explicit per-run configuration
+// observed only after the existing account/run/Space gate. It is not a native
+// writer lease, signed qualification, current object classification or a claim
+// that any test/artifact/UI was accepted. Old qualification flags remain false.
+type structuralExperimentalWriterAdmission struct {
+	policy    string
+	admitted  bool
+	contracts []string
+}
+
+func (d *deps) experimentalStructuralWriterAdmission(services *structuralHTTPServiceSet) structuralExperimentalWriterAdmission {
+	admission := structuralExperimentalWriterAdmission{contracts: []string{}}
+	policy := d.cfg.ManagedStructuralWriterPolicy
+	if policy == "" || config.ValidateManagedStructuralWriterPolicy(policy, d.cfg.Mode, d.controlToken) != nil {
+		return admission
+	}
+	admission.policy = policy
+	if services == nil || services.editor == nil || services.activation == nil || services.discovery == nil {
+		return admission
+	}
+	admission.admitted = true
+	admission.contracts = append(admission.contracts, editor.StructuralKeyboardContract)
+	if services.complete != nil {
+		admission.contracts = append(admission.contracts, space.StructuralEditorCompleteWindowContract)
+	}
+	if services.rich != nil && services.richRead != nil {
+		admission.contracts = append(admission.contracts, space.StructuralEditorCompleteRichContract)
+	}
+	if services.managedAssets != nil {
+		admission.contracts = append(admission.contracts, space.StructuralManagedAssetAppendContract, space.StructuralManagedAssetReferenceContract)
+	}
+	if services.table != nil {
+		admission.contracts = append(admission.contracts, space.StructuralEditorCompleteTableContract)
+	}
+	if services.relation != nil {
+		admission.contracts = append(admission.contracts, space.StructuralRelationValueContract)
+	}
+	return admission
+}
 func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
 	services,response,done:=d.structuralHTTPServices(c)
 	if done { return response }
+	experiment := d.experimentalStructuralWriterAdmission(services)
 	return c.JSON(http.StatusOK,map[string]any{
+		"managedExperimentalStructuralWriterPolicy":experiment.policy,
+		"managedExperimentalStructuralWriterAdmitted":experiment.admitted,
+		"managedExperimentalStructuralWriterContracts":experiment.contracts,
 		"contract":structuralHTTPContract,
         "structuralManagedAssetAppendContract":space.StructuralManagedAssetAppendContract,
         "structuralManagedAssetReferenceContract":space.StructuralManagedAssetReferenceContract,

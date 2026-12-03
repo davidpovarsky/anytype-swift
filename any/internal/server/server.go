@@ -53,6 +53,11 @@ func Run(ctx context.Context, cfg config.Config) error {
 // learn the bound address synchronously and surface bind / wallet / SDK
 // errors before returning.
 func RunWith(ctx context.Context, cfg config.Config, opts RunOptions) error {
+	// This experiment requires an explicitly supplied managed-host token;
+	// the later standalone/CLI token-minting path cannot opt itself in.
+	if err := config.ValidateManagedStructuralWriterPolicy(cfg.ManagedStructuralWriterPolicy, cfg.Mode, opts.ControlToken); err != nil {
+		return err
+	}
 	logConfigOnce.Do(cfg.Log.ApplyGlobal)
 	lg := logger.NewNamed("server")
 
