@@ -50,7 +50,7 @@ final class ExternalConsumerAPITests: XCTestCase {
         let injected = UnifiedEditResult(acknowledgement: acknowledgement, currentSnapshot: nil)
         let seam = ConsumerSaveSeam(save: { _ in injected })
         let result = try await seam.save(edit)
-        XCTAssertEqual(capabilities.contractVersion, "0.1.5")
+        XCTAssertEqual(capabilities.contractVersion, "0.1.6")
         XCTAssertTrue(capabilities.supports(.editText))
         XCTAssertEqual(creation.snapshot.reference, document)
         XCTAssertEqual(projection.opaqueState, opaque)
@@ -86,6 +86,60 @@ final class ExternalConsumerAPITests: XCTestCase {
             _ = try await store.commitAssetReference(operationID: reference.operationID)
             _ = try await store.readAssetReferences(epochCID: read.editor.epochCID)
             _ = try await store.readAssetContent(record)
+        }
+    }
+
+    func testConsumerConstructsClosedTableAndRelationOperations() throws {
+        let source = "| עברית e\u{301} | 🌱 |\n| --- | --- |\n"
+        let table = try AnyStructuralTableSourceOperation(blockID: "native-table",
+            sourceMarkdown: source, replacementMarkdown: source + "| exact | source |\n")
+        XCTAssertTrue(table.sourceMarkdown.utf8.elementsEqual(source.utf8))
+        XCTAssertEqual(table.original["Kind"]?.string, "replace-source")
+        XCTAssertNil(table.original["Cells"])
+        let property = try AnyNativePropertyKey(ownerID: "native-owner", propertyID: "native-relation")
+        let values = ["any://space/target", "any://space/target"]
+        let relation = try AnyStructuralRelationValueOperation(property: property, values: values)
+        XCTAssertEqual(relation.values, values)
+        XCTAssertEqual(relation.original["Kind"]?.string, "set-relation-values")
+        XCTAssertNil(relation.original["Group"])
+        XCTAssertEqual(try AnyStructuralRelationValueOperation(property: property, values: []).original["Values"], .array([]))
+        XCTAssertEqual(UnifiedDocumentsContract.version, "0.1.6")
+    }
+
+    // Ordinary-import API witness only. Explicit policy/read inputs come from
+    // the caller; this uninvoked function grants no capability or native lease.
+    private func tableRelationPublicSeam(_ adapter: ManagedDocumentsAdapter,
+        document: UnifiedDocumentReference, journal: AnyStructuralIntentJournal,
+        read: AnyTorahQuoteRead, propertyPolicy: AnyNativePropertyPolicy,
+        tableBlockID: String, rawTableSource: String, replacementTableSource: String,
+        relationProperty: AnyNativePropertyKey, orderedValues: [String]
+    ) async throws {
+        _ = try await adapter.nativeStructuralWindowReadCapabilities(document)
+        _ = try await adapter.nativeStructuralPropertyReadCapabilities(document)
+        _ = try await adapter.readNativeStructuralWindow(document, epochCID: read.editor.epochCID)
+        let catalog = try await adapter.readNativeStructuralPropertyCatalog(document, policy: propertyPolicy)
+        _ = try await adapter.readNativeStructuralProperties(document, policy: propertyPolicy, catalog: catalog)
+        _ = try await adapter.nativeTableSourceCapabilities(document)
+        _ = try await adapter.nativeRelationValueCapabilities(document)
+        let table = try AnyStructuralTableSourceCapture(read: read, objectID: document.nativeObjectID,
+            operation: AnyStructuralTableSourceOperation(blockID: tableBlockID, sourceMarkdown: rawTableSource,
+                replacementMarkdown: replacementTableSource))
+        try await adapter.withNativeTableSource(document, journal: journal) { store in
+            _ = try await store.prepareTableSource(table)
+            _ = try await store.retainedTableSourceInput(operationID: table.operationID)
+            _ = try await store.resumeTableSourcePrepare(operationID: table.operationID)
+            _ = try await store.tableSourceStatus(operationID: table.operationID)
+            _ = try await store.commitTableSource(operationID: table.operationID)
+        }
+        let relation = try AnyStructuralRelationValueCapture(read: read, objectID: document.nativeObjectID,
+            operation: AnyStructuralRelationValueOperation(property: relationProperty, values: orderedValues))
+        try await adapter.withNativeRelationValues(document, journal: journal) { store in
+            _ = try await store.prepareRelationValue(relation)
+            _ = try await store.retainedRelationValueInput(operationID: relation.operationID)
+            _ = try await store.resumeRelationValuePrepare(operationID: relation.operationID)
+            _ = try await store.relationValueStatus(operationID: relation.operationID)
+            _ = try await store.commitRelationValue(operationID: relation.operationID)
+            _ = try await store.readRelationValue(operationID: relation.operationID, policy: propertyPolicy)
         }
     }
 

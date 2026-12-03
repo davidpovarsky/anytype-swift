@@ -23,6 +23,11 @@ struct AnyStructuralJournalEntry: Codable, Sendable {
     var state = "captured"
     // Synthesized Codable omits nil. All original entry encodings stay exact.
     var assetRetention: AnyStructuralAssetRetentionPlan? = nil
+    // Closed table/relation kinds use the same physical chain and plan shape.
+    // Nil is omitted; every pre-0.1.6 ordinary and asset encoding stays exact.
+    var tableRelationRetention: AnyStructuralAssetRetentionPlan? = nil
+    var reservedBytes: Int { (assetRetention?.reservedBytes ?? 0) + (tableRelationRetention?.reservedBytes ?? 0) }
+    var reservedRecords: Int { (assetRetention?.rows.count ?? 0) + (tableRelationRetention?.rows.count ?? 0) }
     struct Observation: Codable, Sendable {
         let role: String
         let body: AnyJSON
@@ -104,8 +109,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
             result.entries[record.entry.operationID] = record.entry
             result.sequence = record.sequence; result.chain = AnyContentDigest.sha256(data)
             result.allocated += data.count
-            let reserved = result.entries.values.reduce(0) { $0 + ($1.assetRetention?.reservedBytes ?? 0) }
-            let slots = result.entries.values.reduce(0) { $0 + ($1.assetRetention?.rows.count ?? 0) }
+            let reserved = result.entries.values.reduce(0) { $0 + $1.reservedBytes }
+            let slots = result.entries.values.reduce(0) { $0 + $1.reservedRecords }
             guard result.allocated <= maximumBytes, reserved <= maximumBytes - result.allocated,
                   slots <= 4096 - result.sequence else { throw AnyStructuralEditorError.journalUnavailable }
         }
@@ -235,6 +240,59 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
         try append(value)
     }
 
+    /// Local retention only: no HTTP, native capture, authority or lease. The
+    /// original chain atomically owns the bytes and their complete immutable
+    /// capture, together with finite future record/ACK headroom.
+    func reserveTableRelation(objectID: String, operationID: String, kind: String, request: AnyJSON) throws {
+        lock.lock(); defer { lock.unlock() }
+        guard !poisoned, AnyStructuralTableRelationContract.isJournalKind(kind) else {
+            throw AnyStructuralEditorError.journalUnavailable
+        }
+        if let old = entries[operationID] {
+            guard AnyStructuralContract.exact(old.objectID, objectID), old.kind == kind,
+                  try AnyStructuralContract.same(old.request, request) else { throw AnyStructuralEditorError.staleInput }
+            return
+        }
+        guard !entries.values.contains(where: {
+            AnyStructuralContract.exact($0.objectID, objectID) && !Self.terminal($0)
+        }) else { throw AnyStructuralEditorError.unresolvedOperation }
+        var value = AnyStructuralJournalEntry(objectID: objectID, operationID: operationID, kind: kind, request: request)
+        value = try planTableRelation(value, additionalAcknowledgements: 0, records: 3, phase: "", inputSHA256: "")
+        // Expected capacity refusal must precede append's poison-on-failure path.
+        _ = try preparedWrite(value)
+        try append(value)
+    }
+
+    /// Retain a phase/input fingerprint BEFORE the network await. Renewing a
+    /// finite plan preserves all unconsumed credit; time never releases it.
+    func beginTableRelationDispatch(operationID: String, role: String, input: AnyJSON) throws {
+        lock.lock(); defer { lock.unlock() }
+        guard !poisoned, var value = entries[operationID], !Self.terminal(value),
+              AnyStructuralTableRelationContract.isJournalKind(value.kind),
+              AnyStructuralTableRelationContract.roles(value.kind).contains(role) else {
+            throw AnyStructuralEditorError.journalUnavailable
+        }
+        let expected = try AnyStructuralTableRelationContract.boundInput(value, workspace: workspace)
+        guard try AnyStructuralContract.same(expected, input) else { throw AnyStructuralEditorError.staleInput }
+        let fingerprint = AnyContentDigest.sha256(try AnyHostCanonical.bytes(input, maximumBytes: 16 << 20))
+        value.state = "pending"
+        // Spend already promised rows first. Replanning is needed only if the
+        // exact next ACK/terminal row no longer fits the unconsumed credit.
+        // No other operation may consume that credit between these writes.
+        let remaining = 64 - value.observations.count
+        guard remaining > 0 else { throw AnyStructuralEditorError.journalFull }
+        if let old = value.tableRelationRetention, old.rows.count >= 3,
+           let available = old.rows.prefix(3).min(),
+           try tableRelationRowBound(value, additionalAcknowledgements: 1, records: old.rows.count) <= available {
+            value.tableRelationRetention = .init(version: 1, rows: old.rows, pendingPhase: role, inputSHA256: fingerprint)
+        } else {
+            value = try planTableRelation(value, additionalAcknowledgements: min(4, remaining), records: 10,
+                                  phase: role, inputSHA256: fingerprint)
+        }
+        _ = try preparedWrite(value)
+        try append(value)
+    }
+
     private static func terminal(_ value: AnyStructuralJournalEntry) -> Bool {
         ["verified-provisional", "conflict", "refused-before-prepare"].contains(value.state)
     }
@@ -270,6 +328,37 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
         return maximum
     }
 
+    private func planTableRelation(_ original: AnyStructuralJournalEntry, additionalAcknowledgements: Int,
+                           records: Int, phase: String, inputSHA256: String) throws -> AnyStructuralJournalEntry {
+        var value = original
+        let retainedCount = original.tableRelationRetention?.rows.count ?? 0
+        let count = max(records, retainedCount)
+        guard count > 0, count <= 4096 - sequence,
+              additionalAcknowledgements >= 0,
+              additionalAcknowledgements <= 64 - value.observations.count else {
+            throw AnyStructuralEditorError.journalFull
+        }
+        let maximum = try tableRelationRowBound(value, additionalAcknowledgements: additionalAcknowledgements, records: count)
+        let oldRows = original.tableRelationRetention?.rows ?? []
+        let rows = (0..<count).map { max(maximum, $0 < oldRows.count ? oldRows[$0] : 0) }
+        value.tableRelationRetention = .init(version: 1, rows: rows, pendingPhase: phase, inputSHA256: inputSHA256)
+        return value
+    }
+
+    private func tableRelationRowBound(_ value: AnyStructuralJournalEntry, additionalAcknowledgements: Int, records: Int) throws -> Int {
+        // Forecast objects are local measurements only; the actual chain never
+        // contains a fabricated native Group, receipt or response.
+        var forecast = try AnyStructuralTableRelationContract.capacityEntry(value, workspace: workspace,
+            additionalAcknowledgements: additionalAcknowledgements)
+        forecast.state = "refused-before-prepare" // longest original state spelling
+        forecast.tableRelationRetention = .init(version: 1, rows: Array(repeating: 1 << 20, count: records),
+            pendingPhase: AnyStructuralTableRelationContract.prefix(value.kind) + "prepare",
+            inputSHA256: String(repeating: "f", count: 64))
+        let maximum = try encodedRecord(forecast, sequence: 4096, chain: String(repeating: "f", count: 64)).count
+        guard maximum <= 1 << 20 else { throw AnyStructuralEditorError.journalFull }
+        return maximum
+    }
+
     func bindInput(_ input: AnyJSON, role: String, operationID: String) throws {
         lock.lock(); defer { lock.unlock() }
         guard !poisoned, var value = entries[operationID] else { throw AnyStructuralEditorError.journalUnavailable }
@@ -284,7 +373,32 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
             value = try planAsset(value, additionalAcknowledgements: min(4, 64 - value.observations.count),
                                   records: 10, phase: "", inputSHA256: "")
             _ = try preparedWrite(value)
+        } else if AnyStructuralTableRelationContract.isJournalKind(value.kind) {
+            // Retain the genuine native proposal only after measuring its full
+            // row plus the closed successful ACK and terminal record bounds.
+            value = try planTableRelation(value, additionalAcknowledgements: min(4, 64 - value.observations.count),
+                                           records: 10, phase: "", inputSHA256: "")
+            _ = try preparedWrite(value)
         }
+        try append(value)
+    }
+
+    /// One atomic local readback/terminal row, after the ORIGINAL current
+    /// reader has returned. Its complete raw snapshot/catalog/definitions and
+    /// original selected policy are measured, never truncated or fabricated.
+    /// A predictable capacity refusal leaves the previous pending row intact.
+    func retainRelationReadback(_ proof: AnyJSON, operationID: String, matches: Bool) throws {
+        lock.lock(); defer { lock.unlock() }
+        guard !poisoned, var value = entries[operationID],
+              value.kind == AnyStructuralRelationValueContract.journalKind, !Self.terminal(value),
+              value.inputs[AnyStructuralRelationValueContract.readbackRole] == nil else {
+            throw AnyStructuralEditorError.journalUnavailable
+        }
+        value.inputs[AnyStructuralRelationValueContract.readbackRole] = proof
+        value.state = matches ? "verified-provisional" : "conflict"
+        try AnyStructuralTableRelationContract.validateRelationReadback(proof, entry: value, workspace: workspace)
+        value = try planTableRelation(value, additionalAcknowledgements: 0, records: 1, phase: "", inputSHA256: "")
+        _ = try preparedWrite(value)
         try append(value)
     }
 
@@ -309,7 +423,8 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
         guard ["activation","keyboard","inverse","managed-document-text-v1","managed-content-migration-v1",
                AnyTorahQuoteContract.contract, AnyStructuralCompleteWindowContract.contract,
                AnyStructuralRichContract.contract, AnyStructuralManagedAssetContract.appendJournal,
-               AnyStructuralManagedAssetContract.referenceJournal].contains(value.kind),
+               AnyStructuralManagedAssetContract.referenceJournal, AnyStructuralTableSourceContract.journalKind,
+               AnyStructuralRelationValueContract.journalKind].contains(value.kind),
               value.inputs.count <= 4, value.observations.count <= 64,
               ["captured","pending","verified-provisional","conflict","refused-before-prepare"].contains(value.state) else {
             throw AnyStructuralEditorError.journalUnavailable
@@ -327,6 +442,19 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
                       !Self.terminal(value) else { throw AnyStructuralEditorError.journalUnavailable }
             } else if !Self.terminal(value) { throw AnyStructuralEditorError.journalUnavailable }
         } else if value.assetRetention != nil { throw AnyStructuralEditorError.journalUnavailable }
+        if AnyStructuralTableRelationContract.isJournalKind(value.kind) {
+            try AnyStructuralTableRelationContract.validateJournalEntry(value, workspace: workspace)
+            if let plan = value.tableRelationRetention {
+                guard plan.version == 1, plan.rows.count <= 4096,
+                      plan.rows.allSatisfy({ $0 > 0 && $0 <= 1 << 20 }),
+                      plan.reservedBytes <= Self.maximumBytes,
+                      (plan.pendingPhase.isEmpty && plan.inputSHA256.isEmpty) ||
+                        (AnyStructuralTableRelationContract.roles(value.kind).contains(plan.pendingPhase) &&
+                         plan.inputSHA256 == AnyContentDigest.sha256(try AnyHostCanonical.bytes(
+                            AnyStructuralTableRelationContract.boundInput(value, workspace: workspace), maximumBytes: 16 << 20))),
+                      !Self.terminal(value) else { throw AnyStructuralEditorError.journalUnavailable }
+            } else if !Self.terminal(value) { throw AnyStructuralEditorError.journalUnavailable }
+        } else if value.tableRelationRetention != nil { throw AnyStructuralEditorError.journalUnavailable }
         if value.kind == AnyStructuralRichContract.contract {
             try AnyStructuralRichContract.validateJournalEntry(value, workspace: workspace)
         }
@@ -406,6 +534,13 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
                     throw AnyStructuralEditorError.journalUnavailable
                 }
             }
+            if let before = old.tableRelationRetention, !Self.terminal(value) {
+                guard let after = value.tableRelationRetention,
+                      after.rows.count >= max(0, before.rows.count - 1),
+                      zip(before.rows.dropFirst(), after.rows).allSatisfy({ $0.1 >= $0.0 }) else {
+                    throw AnyStructuralEditorError.journalUnavailable
+                }
+            }
             if ["verified-provisional","conflict","refused-before-prepare"].contains(old.state) {
                 guard value.state == old.state, value.inputs.count == old.inputs.count,
                       value.observations.count == old.observations.count else {
@@ -448,15 +583,21 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
             }
             ownRowBound = plan.rows.removeFirst()
             entry.assetRetention = Self.terminal(entry) ? nil : plan
+        } else if AnyStructuralTableRelationContract.isJournalKind(entry.kind) {
+            guard var plan = entry.tableRelationRetention, !plan.rows.isEmpty else {
+                throw AnyStructuralEditorError.journalFull
+            }
+            ownRowBound = plan.rows.removeFirst()
+            entry.tableRelationRetention = Self.terminal(entry) ? nil : plan
         }
         try validate(entry, previous: entries[entry.operationID])
         guard sequence < 4096 else { throw AnyStructuralEditorError.journalFull }
         let bytes = try encodedRecord(entry, sequence: sequence + 1, chain: chain)
-        var reservedBytes = entry.assetRetention?.reservedBytes ?? 0
-        var reservedRecords = entry.assetRetention?.rows.count ?? 0
+        var reservedBytes = entry.reservedBytes
+        var reservedRecords = entry.reservedRecords
         for other in entries.values where other.operationID != entry.operationID {
-            reservedBytes += other.assetRetention?.reservedBytes ?? 0
-            reservedRecords += other.assetRetention?.rows.count ?? 0
+            reservedBytes += other.reservedBytes
+            reservedRecords += other.reservedRecords
         }
         guard bytes.count <= 1 << 20, ownRowBound.map({ bytes.count <= $0 }) ?? true,
               reservedBytes <= Self.maximumBytes - allocated,

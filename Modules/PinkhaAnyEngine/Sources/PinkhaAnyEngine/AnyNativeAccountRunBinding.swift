@@ -131,7 +131,9 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
                 "complete/capture", "complete/keyboard", "complete/prepare",
                 "complete/commit", "complete/status",
                 "complete-rich/capture", "complete-rich/prepare", "complete-rich/commit",
-                "complete-rich/status", "complete-rich/read"].contains(role)
+                "complete-rich/status", "complete-rich/read",
+                "complete-table/capture", "complete-table/prepare", "complete-table/commit", "complete-table/status",
+                "relation-value/capture", "relation-value/prepare", "relation-value/commit", "relation-value/status"].contains(role)
     }
 
     /// The asset service has its own exact closed routes. It never enables

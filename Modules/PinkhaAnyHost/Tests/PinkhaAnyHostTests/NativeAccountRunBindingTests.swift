@@ -159,6 +159,35 @@ final class NativeAccountRunBindingTests: XCTestCase {
         }
     }
 
+    func testTableAndRelationRoutesKeepOriginalBindingAndClosedReadSurface() throws {
+        let binding = try AnyNativeAccountRunBinding(accountID: "alice", networkID: "network", runID: firstRun)
+        let prefix = ["v1", "pinkha", "bound", "spaces", "space", "objects", "object", "structural"]
+        for family in ["complete-table", "relation-value"] {
+            for action in ["capture", "prepare", "commit", "status"] {
+                let path = prefix + [family, action]
+                XCTAssertTrue(AnyNativeAccountRunBinding.isStructuralRoute(method: "POST", path: path))
+                try AnyNativeAccountRunBinding.requireRoute(method: "POST", path: path)
+                var request = URLRequest(url: URL(string: "http://127.0.0.1:1")!)
+                binding.apply(to: &request)
+                XCTAssertEqual(request.value(forHTTPHeaderField: "X-Any-Expected-Account-Id"), "alice")
+                XCTAssertEqual(request.value(forHTTPHeaderField: "X-Any-Expected-Run-Id"), firstRun)
+                try binding.requireResponse(response())
+                XCTAssertThrowsError(try binding.requireResponse(response(run: secondRun))) {
+                    XCTAssertEqual($0 as? AnyEngineError, .writeUncertain)
+                }
+                for method in ["GET", "PUT", "PATCH", "DELETE", "post"] {
+                    XCTAssertThrowsError(try AnyNativeAccountRunBinding.requireRoute(method: method, path: path))
+                }
+                XCTAssertThrowsError(try AnyNativeAccountRunBinding.requireRoute(method: "POST", path: path + ["extra"]))
+            }
+            for action in ["read", "cells", "definition", "unset", "inverse"] {
+                XCTAssertThrowsError(try AnyNativeAccountRunBinding.requireRoute(method: "POST", path: prefix + [family, action]))
+            }
+        }
+        try AnyNativeAccountRunBinding.requireRoute(method: "POST", path: prefix + ["torah-quote", "read"])
+        try AnyNativeAccountRunBinding.requireRoute(method: "POST", path: prefix + ["complete-rich", "read"])
+    }
+
     private func wire(account: String = "alice", network: String = "network", run: String? = nil,
                       extra: [String: AnyJSON] = [:]) -> AnyJSON {
         var fields: [String: AnyJSON] = [
