@@ -209,6 +209,7 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
 		return ErrNativeCommitGuard
 	}
 	if guard.managedStructural != nil {
+		if guard.managedStructural.asset && change.DataType != ManagedAssetDataset { return ErrNativeCommitGuard }
 		if guard.preparedRaw == nil || guard.managedSource || guard.managedDocument ||
 			guard.inlineFile != nil || guard.file != nil || guard.rendition != nil {
 			return ErrNativeCommitGuard

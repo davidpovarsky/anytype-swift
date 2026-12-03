@@ -37,6 +37,8 @@ type structuralHTTPEnvelope struct {
 
 func structuralHTTPRoute(path string) bool {
 	switch path {
+ case "/v1"+structuralAssetHTTPPrefix+"/capture", "/v1"+structuralAssetHTTPPrefix+"/prepare", "/v1"+structuralAssetHTTPPrefix+"/commit", "/v1"+structuralAssetHTTPPrefix+"/status", "/v1"+structuralAssetHTTPPrefix+"/reference/capture", "/v1"+structuralAssetHTTPPrefix+"/reference/prepare", "/v1"+structuralAssetHTTPPrefix+"/reference/commit", "/v1"+structuralAssetHTTPPrefix+"/reference/status", "/v1"+structuralAssetHTTPPrefix+"/reference/read":
+  return true
 	case "/v1"+structuralHTTPPrefix+"/complete-rich/read":
 		return true
 	case "/v1"+structuralHTTPPrefix+"/complete-rich/capture", "/v1"+structuralHTTPPrefix+"/complete-rich/prepare", "/v1"+structuralHTTPPrefix+"/complete-rich/commit", "/v1"+structuralHTTPPrefix+"/complete-rich/status":
@@ -76,6 +78,7 @@ func structuralHTTPRoute(path string) bool {
 }
 
 func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
+ for _,role:=range []string{"capture","prepare","commit","status","reference/capture","reference/prepare","reference/commit","reference/status","reference/read"}{g.POST(structuralAssetHTTPPrefix+"/"+role,d.structuralManagedAssetHTTPCall)}
 	g.POST(structuralHTTPPrefix+"/complete-rich/read", d.structuralRichReadHTTPCall)
 	for _, role := range []string{"capture", "prepare", "commit", "status"} { g.POST(structuralHTTPPrefix+"/complete-rich/"+role, d.structuralRichHTTPCall) }
     for _,role:=range []string{"capture","keyboard","prepare","commit","status"} {
@@ -95,6 +98,7 @@ func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
 // Use only the Space from the already captured account/run gate. The optional
 // interface belongs to that Space's actual object service and parent Store.
 type structuralHTTPServiceSet struct {
+ managedAssets space.StructuralManagedAssetsService
 	richRead space.StructuralEditorCompleteRichReadService
 	rich space.StructuralEditorCompleteRichService
     complete space.StructuralEditorCompleteService
@@ -119,8 +123,9 @@ func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet
     torahQuote,_:=sp.Objects().(space.TorahQuoteInsertionService)
     complete,_:=sp.Objects().(space.StructuralEditorCompleteService)
 	rich,_:=sp.Objects().(space.StructuralEditorCompleteRichService)
+	managedAssets,_:=sp.Objects().(space.StructuralManagedAssetsService)
 	richRead,_:=sp.Objects().(space.StructuralEditorCompleteRichReadService)
-	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote,complete:complete,rich:rich,richRead:richRead},nil,false
+	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote,complete:complete,rich:rich,richRead:richRead,managedAssets:managedAssets},nil,false
 }
 
 func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
@@ -128,6 +133,20 @@ func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
 	if done { return response }
 	return c.JSON(http.StatusOK,map[string]any{
 		"contract":structuralHTTPContract,
+        "structuralManagedAssetAppendContract":space.StructuralManagedAssetAppendContract,
+        "structuralManagedAssetReferenceContract":space.StructuralManagedAssetReferenceContract,
+        "structuralManagedAssetReferenceReadContract":space.StructuralManagedAssetReferenceReadContract,
+        "structuralManagedAssetAppendServiceAvailable":services.managedAssets!=nil,
+        "structuralManagedAssetReferenceServiceAvailable":services.managedAssets!=nil,
+        "structuralManagedAssetMaximumUploadBytes":4194304,
+        "structuralManagedAssetMaximumEnvelopeBytes":1048576,
+        "structuralManagedAssetMaximumDecodedPayloadBytes":1048576,
+        "structuralManagedAssetMaximumHistoryBytes":8388608,
+        "structuralManagedAssetAllMaximumSizeUploadsSupported":false,
+        "structuralManagedAssetCrossDatasetAtomic":false,
+        "structuralManagedAssetRuntimeQualified":false,
+        "structuralManagedAssetActivated":false,
+
 		"completeRichReadContract":space.StructuralEditorCompleteRichReadContract,
 		"completeRichStyleContract":space.StructuralEditorRichStyleContract,
 		"completeRichReadServiceAvailable":services.richRead!=nil,

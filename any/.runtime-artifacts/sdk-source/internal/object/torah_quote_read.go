@@ -70,6 +70,22 @@ func (o *Object) ReadTorahQuoteInsertions(ctx context.Context, epochCID string,
 	tree := o.tree
 	tree.Lock()
 	defer tree.Unlock()
+	value, err := o.readTorahQuoteContextLocked(ctx,tree,epochCID,historyLimits,seedLimits,limits)
+	if err != nil { return nil,err }
+	return value.window,nil
+}
+
+// Private owned context lives only while the original tree lock is held.
+type structuralManagedReadContext struct {
+ window *TorahQuoteAssociationRead
+ epoch *structuralVerifiedEditorEpoch
+ data *structuralEditorLifecycleData
+ effects []structural.TorahQuoteEffect
+ position crdt.StructuralProjectionPosition
+ aclHead string
+}
+func (o *Object) readTorahQuoteContextLocked(ctx context.Context, tree objecttree.ObjectTree, epochCID string,
+ historyLimits StructuralHistoryLimits, seedLimits crdt.StructuralSeedLimits, limits structural.Limits) (*structuralManagedReadContext,error) {
 	if err := o.GuardReadyLocked(ctx); err != nil {
 		return nil, err
 	}
@@ -103,7 +119,7 @@ func (o *Object) ReadTorahQuoteInsertions(ctx context.Context, epochCID string,
 	if _, err = o.torahQuoteReaderFenceLocked(ctx, tree, aclHead); err != nil {
 		return nil, err
 	}
-	return out, nil
+	return &structuralManagedReadContext{window:out, epoch:epoch, data:data, effects:effects, position:position, aclHead:aclHead}, nil
 }
 
 // Bounds and owned immutable DATA are established BEFORE the Store opens its

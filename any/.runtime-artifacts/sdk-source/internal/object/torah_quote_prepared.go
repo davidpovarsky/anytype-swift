@@ -20,24 +20,30 @@ const (
 	torahQuoteEditorGroup
 	completeWindowEditorGroup
 	completeRichEditorGroup
+	structuralManagedAssetAppend
+	structuralManagedAssetReference
 )
 
 func (g structuralEditorGroupGrammar) valid() bool {
-	return g == originalEditorGroup || g == torahQuoteEditorGroup || g == completeWindowEditorGroup || g == completeRichEditorGroup
+	return g == originalEditorGroup || g == torahQuoteEditorGroup || g == completeWindowEditorGroup || g == completeRichEditorGroup || g == structuralManagedAssetAppend || g == structuralManagedAssetReference
 }
 func (g structuralEditorGroupGrammar) dataVersion() string {
+	if g == structuralManagedAssetAppend { return managedAssetVersion }
 	if g == torahQuoteEditorGroup {
 		return structural.TorahQuoteDataVersion
 	}
 	return structural.EditorLifecycleDataVersion
 }
 func (g structuralEditorGroupGrammar) dataType() string {
+	if g == structuralManagedAssetAppend { return "managed_document_assets" }
 	if g == torahQuoteEditorGroup {
 		return structural.TorahQuoteNativeDataType
 	}
 	return structural.EditorLifecycleNativeDataType
 }
 func (g structuralEditorGroupGrammar) journalContract() string {
+	if g == structuralManagedAssetAppend { return migrationintent.StructuralManagedAssetAppendJournalContract }
+	if g == structuralManagedAssetReference { return migrationintent.StructuralManagedAssetReferenceJournalContract }
 	if g == completeRichEditorGroup { return migrationintent.StructuralEditorRichJournalContract }
 	if g == completeWindowEditorGroup {
 		return migrationintent.StructuralEditorCompleteJournalContract
@@ -51,6 +57,9 @@ func (g structuralEditorGroupGrammar) fingerprint(journal *migrationintent.Store
 	entry *migrationintent.PreparedStructuralEditorGroup) (string, error) {
 	if !g.valid() {
 		return "", ErrStructuralEditorGroupRecord
+	}
+	if g == structuralManagedAssetAppend || g == structuralManagedAssetReference {
+		return journal.StructuralManagedAssetFingerprint(g == structuralManagedAssetReference, entry.Binding, entry.EpochCID, entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload, entry.Intent)
 	}
 	if g == completeRichEditorGroup {
 		return journal.StructuralEditorRichFingerprint(entry.Binding, entry.EpochCID, entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload, entry.Intent)
@@ -71,6 +80,7 @@ func (g structuralEditorGroupGrammar) load(ctx context.Context, journal *migrati
 	if !g.valid() {
 		return nil, ErrStructuralEditorGroupRecord
 	}
+	if g == structuralManagedAssetAppend || g == structuralManagedAssetReference { return journal.LoadStructuralManagedAsset(ctx, g == structuralManagedAssetReference, binding) }
 	if g == completeRichEditorGroup { return journal.LoadStructuralEditorRich(ctx, binding) }
 	if g == completeWindowEditorGroup {
 		return journal.LoadStructuralEditorComplete(ctx, binding)
@@ -85,6 +95,7 @@ func (g structuralEditorGroupGrammar) reserve(ctx context.Context, journal *migr
 	if !g.valid() {
 		return nil, ErrStructuralEditorGroupRecord
 	}
+	if g == structuralManagedAssetAppend || g == structuralManagedAssetReference { return journal.ReserveStructuralManagedAsset(ctx, g == structuralManagedAssetReference, entry) }
 	if g == completeRichEditorGroup { return journal.ReserveStructuralEditorRich(ctx, entry) }
 	if g == completeWindowEditorGroup {
 		return journal.ReserveStructuralEditorComplete(ctx, entry)
@@ -110,7 +121,7 @@ func (o *Object) structuralEditorRequestOwnerLocked(ctx context.Context, tree ob
 	if !request.grammar.valid() {
 		return ErrStructuralEditorGroupRecord
 	}
-	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup || request.grammar == completeRichEditorGroup {
+	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup || request.grammar == completeRichEditorGroup || request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference {
 		if err := o.torahQuoteManagedOwnerLocked(ctx, tree); err != nil {
 			return err
 		}
@@ -171,6 +182,8 @@ func structuralEditorGroupEncodeIntent(request StructuralEditorGroupRequest) ([]
 	}
 	if request.grammar == completeRichEditorGroup {
 		if _, err := structuralRichIntentOperation(request.richIntent); err != nil { return nil, err }
+	} else if request.grammar == structuralManagedAssetReference {
+		if _, err := structuralAssetReferenceIntent(request.richIntent); err != nil { return nil, err }
 	} else if len(request.richIntent) != 0 { return nil, ErrStructuralEditorGroupRecord }
 	if request.quote != nil {
 		return nil, ErrStructuralEditorGroupRecord
@@ -181,6 +194,7 @@ func structuralEditorGroupEncodeIntent(request StructuralEditorGroupRequest) ([]
 func (native *structuralEditorPreparedNative) receipt(entry *migrationintent.PreparedStructuralEditorGroup,
 	state string, stored, writerChecked, preflightChecked bool) *StructuralEditorGroupReceipt {
 	out := structuralEditorGroupReceipt(entry, native.recordIDs, state, stored, writerChecked, preflightChecked)
+	if native.assetRecord != nil { out.assetRecord = native.assetRecord }
 	if native.quoteEvidence != nil {
 		// Preserve only immutable small native proof; not source bytes or the
 		// complete editor in the original protected acknowledgement journal.

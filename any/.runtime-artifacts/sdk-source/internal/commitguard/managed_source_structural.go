@@ -238,12 +238,15 @@ func CheckManagedSourceStructuralWitness(ctx context.Context, tree objecttree.Ob
 func CheckManagedSourceStructuralPayload(ctx context.Context, tree objecttree.ObjectTree, author crypto.PubKey,
 	witness ManagedSourceStructuralWitness, raw *treechangeproto.RawTreeChangeWithId,
 	payload []byte, dataset string, timestamp int64) error {
+	return checkManagedSourceStructuralPayload(ctx,tree,author,witness,raw,payload,dataset,timestamp,false)
+}
+func checkManagedSourceStructuralPayload(ctx context.Context, tree objecttree.ObjectTree, author crypto.PubKey, witness ManagedSourceStructuralWitness, raw *treechangeproto.RawTreeChangeWithId, payload []byte, dataset string, timestamp int64, asset bool) error {
 	source, err := checkManagedSourceStructuralWitness(ctx, tree, author, witness)
 	if err != nil {
 		return err
 	}
 	_, err = managedStructuralEnvelope(tree.Header(), author, raw,
-		managedStructuralPrepared{source: source, dataset: dataset, timestamp: timestamp, payload: payload})
+		managedStructuralPrepared{asset:asset, source: source, dataset: dataset, timestamp: timestamp, payload: payload})
 	if err != nil {
 		return err
 	}
@@ -253,11 +256,14 @@ func CheckManagedSourceStructuralPayload(ctx context.Context, tree objecttree.Ob
 func ManagedSourceStructuralPreparedContext(ctx context.Context, tree objecttree.ObjectTree, author crypto.PubKey,
 	witness ManagedSourceStructuralWitness, raw *treechangeproto.RawTreeChangeWithId,
 	payload []byte, dataset string, timestamp int64) (context.Context, *Guard, error) {
+	return managedSourceStructuralPreparedContext(ctx,tree,author,witness,raw,payload,dataset,timestamp,false)
+}
+func managedSourceStructuralPreparedContext(ctx context.Context, tree objecttree.ObjectTree, author crypto.PubKey, witness ManagedSourceStructuralWitness, raw *treechangeproto.RawTreeChangeWithId, payload []byte, dataset string, timestamp int64, asset bool) (context.Context,*Guard,error) {
 	source, err := checkManagedSourceStructuralWitness(ctx, tree, author, witness)
 	if err != nil {
 		return nil, nil, err
 	}
-	expected := managedStructuralPrepared{source: source, dataset: dataset,
+	expected := managedStructuralPrepared{asset:asset, source: source, dataset: dataset,
 		timestamp: timestamp, payload: bytes.Clone(payload)}
 	change, err := managedStructuralEnvelope(tree.Header(), author, raw, expected)
 	if err != nil || !sameHeads(change.PreviousIds, source.frontier) {

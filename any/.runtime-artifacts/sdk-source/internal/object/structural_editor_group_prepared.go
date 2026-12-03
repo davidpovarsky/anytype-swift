@@ -10,6 +10,7 @@ import (
 	"github.com/anyproto/any-sync-sdk/internal/crdt"
 	"github.com/anyproto/any-sync-sdk/internal/migrationintent"
 	"github.com/anyproto/any-sync-sdk/internal/structural"
+	"github.com/anyproto/any-sync-sdk/space"
 	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
 	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
 	"github.com/anyproto/any-sync/util/crypto"
@@ -35,6 +36,7 @@ type StructuralEditorGroupRequest struct {
 	grammar structuralEditorGroupGrammar
 	quote *structural.TorahQuoteGroup
 	richIntent []byte
+	assetPayload []byte // owned native-only bytes, never an RPC input
 	Binding migrationintent.StructuralEditorGroupBinding
 	EpochCID,SeedActivationCID,ExpectedSeedSHA256,ExpectedProjectionSHA256 string
 	ExpectedNativeParents []string
@@ -47,6 +49,7 @@ type StructuralEditorGroupRequest struct {
 type StructuralEditorGroupReceipt struct {
     journalContract string
     quoteEvidence *structural.TorahQuoteNativeEvidence
+    assetRecord *space.StructuralManagedAssetAppendRecord
 	Contract,Grammar string
 	Binding migrationintent.StructuralEditorGroupBinding
 	EpochCID,SeedActivationCID,SeedSHA256,ExpectedProjectionSHA256 string
@@ -84,7 +87,7 @@ func structuralEditorGroupOwnIntent(request StructuralEditorGroupRequest) (
 		!migrationintent.ValidID(request.ExpectedSeedSHA256) ||
 		!migrationintent.ValidID(request.ExpectedProjectionSHA256) ||
 		!request.HistoryLimits.valid() || !request.SeedLimits.Valid() ||
-		!structuralSeedCellLimits(request.Limits) || request.Group.Epoch!=request.EpochCID ||
+		!structuralSeedCellLimits(request.Limits) || (request.grammar != structuralManagedAssetAppend && request.Group.Epoch!=request.EpochCID) ||
 		len(request.ExpectedNativeParents)==0 ||
 		len(request.ExpectedNativeParents)>request.HistoryLimits.Parents ||
 		len(request.ExpectedNativeParents)>request.Limits.Parents ||
@@ -96,11 +99,7 @@ func structuralEditorGroupOwnIntent(request StructuralEditorGroupRequest) (
 			return StructuralEditorGroupRequest{},nil,ErrStructuralEditorGroupRecord
 		}
 	}
-	records,err:=structuralEditorGroupEncodeIntent(request)
-	if err!=nil { return StructuralEditorGroupRequest{},nil,err }
-	payload,err:=NewCodec().Encode(&crdt.Change{
-		Dataset:"editor_blocks",DataVersion:request.grammar.dataVersion(),Records:records,
-	})
+	payload,err:=structuralManagedAssetOrGroupPayload(request)
 	if err!=nil { return StructuralEditorGroupRequest{},nil,err }
 	if len(payload)==0 || len(payload)>migrationintent.StructuralEditorGroupPayloadBytes {
 		return StructuralEditorGroupRequest{},nil,ErrStructuralHistoryBound
@@ -110,6 +109,7 @@ func structuralEditorGroupOwnIntent(request StructuralEditorGroupRequest) (
 	}
 	request.ExpectedNativeParents=append([]string(nil),request.ExpectedNativeParents...)
 	request.richIntent=bytes.Clone(request.richIntent)
+	request.assetPayload=bytes.Clone(request.assetPayload)
 	request.Group=structural.Group{} // the owned encoded bytes are the sole subsequent intent
 	request.quote=nil
 	return request,payload,nil
@@ -152,6 +152,7 @@ func (o *Object) structuralEditorGroupStoredLocked(ctx context.Context,
 
 type structuralEditorPreparedNative struct {
     quoteEvidence *structural.TorahQuoteNativeEvidence
+    assetRecord *space.StructuralManagedAssetAppendRecord
 	node structural.NativeCausalNode
 	recordIDs []string
 }
@@ -161,7 +162,7 @@ func structuralEditorGroupReceipt(entry *migrationintent.PreparedStructuralEdito
 	contract:=StructuralEditorGroupRecordContract
     if entry.Grammar==structural.TorahQuoteDataVersion {contract=structural.TorahQuoteDataVersion}
 	completeAdmission:=""
-	if (entry.Contract==migrationintent.StructuralEditorCompleteJournalContract || entry.Contract==migrationintent.StructuralEditorRichJournalContract) && entry.Grammar==structural.EditorLifecycleDataVersion {
+	if (entry.Contract==migrationintent.StructuralEditorCompleteJournalContract || entry.Contract==migrationintent.StructuralEditorRichJournalContract || entry.Contract==migrationintent.StructuralManagedAssetReferenceJournalContract) && entry.Grammar==structural.EditorLifecycleDataVersion {
 		completeAdmission=entry.Contract
 	}
 	return &StructuralEditorGroupReceipt{
@@ -245,6 +246,9 @@ func (o *Object) structuralEditorGroupVerifyPreparedLocked(ctx context.Context,
 	decoded.PrevIds=append([]string(nil),change.PreviousIds...)
 	decoded.Timestamp=change.Timestamp
 	scope:=structural.Scope{SpaceID:o.spaceId,ObjectID:o.tree.Id(),Dataset:"editor_blocks"}
+	if request.grammar == structuralManagedAssetAppend {
+		return structuralManagedAssetVerifyNative(entry, request, decoded, change.Identity.Account(), change.AclHeadId)
+	}
 	var quoteEvidence *structural.TorahQuoteNativeEvidence
     if request.grammar==torahQuoteEditorGroup {
         proof,proofErr:=structural.InspectTorahQuoteNativeEvidence(scope,entry.EpochCID,change.DataType,decoded,request.Limits,true)
@@ -309,7 +313,9 @@ func (o *Object) structuralEditorGroupCurrentLocked(ctx context.Context,
 		!structuralHistorySameSet(epoch.prefix.history.Frontier,request.ExpectedNativeParents) {
 		return nil,ErrStructuralEditorGroupChanged
 	}
-	data,effects,batch,err:=structuralEditorRequestBatch(ctx,epoch,request)
+	batchRequest := request
+	if request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference { batchRequest.grammar = completeRichEditorGroup }
+	data,effects,batch,err:=structuralEditorRequestBatch(ctx,epoch,batchRequest)
 	if err!=nil { return nil,err }
 	if !data.fold.Checked.FinalStateAccepted || data.materialization==nil {
 		return nil,ErrStructuralEditorViewUnavailable
@@ -342,6 +348,8 @@ func structuralEditorGroupPreflight(current *structuralEditorGroupCurrent,
     if request.grammar==torahQuoteEditorGroup { return torahQuotePreparedPreflight(current,entry,native,request) }
 	if request.grammar==completeWindowEditorGroup { return structuralEditorCompletePreflight(current,entry,native,request) }
 	if request.grammar==completeRichEditorGroup { return structuralEditorRichPreflight(current,entry,native,request) }
+	if request.grammar==structuralManagedAssetAppend { return structuralManagedAssetPreflight(current,entry,native,request) }
+	if request.grammar==structuralManagedAssetReference { return structuralManagedAssetReferencePreflight(current,entry,native,request) }
 	validate:=func(view structural.NativeStateView) error {
 		materialized,err:=structuralMaterializeEditorData(epoch.seed,view.Rows,
 			request.SeedLimits,request.Limits)
@@ -447,6 +455,11 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 	native,err:=o.structuralEditorGroupVerifyPreparedLocked(ctx,journal,entry,request,payload)
 	if err!=nil { return nil,err }
 	if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
+	// New asset admissions must also pass the original source-v1 final
+	// capacity guard before any reservation; the final append repeats it.
+	if request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference {
+		if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),raw,request.HistoryLimits);err!=nil { return nil,err }
+	}
 	entry,err=request.grammar.reserve(ctx,journal,entry)
 	if err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {

@@ -60,6 +60,10 @@ func (o *Object) structuralCheckPreparedPayload(ctx context.Context, tree object
 	if err != nil {
 		return err
 	}
+	if dataset == commitguard.ManagedAssetDataset {
+		if encrypted { return ErrManagedStructuralUnavailable }
+		return o.structuralManagedAssetCheckPayload(ctx,tree,author,raw,payload,timestamp)
+	}
 	if encrypted {
 		return commitguard.CheckPreparedPayload(ctx, tree, author, raw, payload, dataset, timestamp)
 	}
@@ -98,6 +102,9 @@ func (o *Object) structuralPreparedContext(ctx context.Context, tree objecttree.
 	change, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), tree.Header()).Unmarshall(raw, true)
 	if err != nil {
 		return nil, nil, err
+	}
+	if change.DataType == commitguard.ManagedAssetDataset {
+		return o.structuralManagedAssetContext(ctx,tree,author,raw,change)
 	}
 	if _, err = InspectManagedStructuralPayload(o.spaceId, tree.Id(), change); err != nil {
 		return nil, nil, err

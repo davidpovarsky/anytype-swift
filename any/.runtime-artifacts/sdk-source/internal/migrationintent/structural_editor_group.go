@@ -135,7 +135,7 @@ func (s *Store) structuralEditorGroupFingerprint(format structuralGroupJournalFo
 
 func (s *Store) validateStructuralEditorGroupForFormat(format structuralGroupJournalFormat, entry *PreparedStructuralEditorGroup) error {
 	if !format.valid() || entry == nil { return ErrStructuralEditorGroupJournal }
-	if format == structuralEditorRichFormat() {
+	if format == structuralEditorRichFormat() || format == structuralManagedAssetAppendFormat() || format == structuralManagedAssetReferenceFormat() {
 		if !structuralEditorRichIntentValid(entry.Intent) { return ErrStructuralEditorGroupJournal }
 	} else if len(entry.Intent) != 0 { return ErrStructuralEditorGroupJournal }
 	if err := s.CheckStructuralEditorGroupBinding(entry.Binding); err != nil { return err }
@@ -164,6 +164,9 @@ func (s *Store) validateStructuralEditorGroupForFormat(format structuralGroupJou
 		entry.NativeParents, entry.Payload)
 	if format == structuralEditorRichFormat() {
 		fp, err = s.StructuralEditorRichFingerprint(entry.Binding, entry.EpochCID, entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload, entry.Intent)
+	}
+	if format == structuralManagedAssetAppendFormat() || format == structuralManagedAssetReferenceFormat() {
+		fp, err = s.structuralManagedAssetFingerprint(format, entry.Binding, entry.EpochCID, entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload, entry.Intent)
 	}
 	if err != nil || fp != entry.Fingerprint { return ErrStructuralEditorGroupJournal }
 	return nil
