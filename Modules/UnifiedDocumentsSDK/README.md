@@ -141,3 +141,13 @@ See [STRUCTURAL-ASSETS-V1.md](STRUCTURAL-ASSETS-V1.md) for the nine closed route
 independent ACKs, original-journal capacity reservation, source/ACL boundaries,
 and the supported-reference versus whole-block-editability distinction. The new
 focused tests require their own actual execution; this source is not that result.
+# SDK 0.1.6 additive table and relation APIs
+
+The source-only 0.1.6 additions bind one original ANY table-source replacement
+and one current synced relation-property value to the existing native owner,
+Store, protected journal and bound HTTP client. Independent window/property
+reads use the original public workspace owner with mutation activation false.
+Write capabilities remain dynamically gated; this source revision enables no
+production native flag. See [TABLES-RELATIONS-V1.md](TABLES-RELATIONS-V1.md) for
+the exact public APIs, native wire identities, immutable replay, signed-ACK vs
+current-value semantics, retained full-row accounting and unrun test scope.

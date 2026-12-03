@@ -12,21 +12,24 @@ public enum AnyStructuralOperationState: Sendable {
 }
 
 private enum AnyStructuralGroupAdmission: Equatable {
-    case originalV2, completeWindow, completeRich, assetReference
+    case originalV2, completeWindow, completeRich, assetReference, tableSource
     var prefix: String {
         switch self {
         case .originalV2: "group/"
         case .completeWindow: "complete/"
         case .completeRich: "complete-rich/"
         case .assetReference: "complete-rich/assets/reference/"
+        case .tableSource: "complete-table/"
         }
     }
     var completeContract: String {
         if self == .assetReference { return AnyStructuralManagedAssetContract.reference }
+        if self == .tableSource { return AnyStructuralTableSourceContract.contract }
         return self == .completeRich ? AnyStructuralRichContract.contract : AnyStructuralCompleteWindowContract.contract
     }
     var observationRoles: Set<String> {
         if self == .assetReference { return AnyStructuralManagedAssetContract.referenceRoles }
+        if self == .tableSource { return AnyStructuralTableSourceContract.roles }
         return self == .completeRich ? AnyStructuralRichContract.observationRoles : AnyStructuralCompleteWindowContract.observationRoles
     }
 }
@@ -560,6 +563,9 @@ public actor AnyStructuralDocumentStore {
         if admission == .assetReference {
             guard try AnyStructuralManagedAssetContract.referenceRecord(value, input: input) != nil else { return nil }
         }
+        if admission == .tableSource {
+            guard try AnyStructuralTableRelationContract.tableRecord(value, input: input) != nil else { return nil }
+        }
         guard let fields = value.object, Set(fields.keys) == Set(["Contract", "Record"]),
               value["Contract"]?.string == admission.completeContract,
               let record = value["Record"], record.object != nil,
@@ -870,6 +876,8 @@ public actor AnyStructuralDocumentStore {
         let authorize = authorize, objectID = objectID, workspace = workspace
         if let operationID, AnyStructuralManagedAssetContract.isJournalKind(try journal.entry(operationID).kind) {
             try journal.beginAssetDispatch(operationID: operationID, role: role, input: input)
+        } else if let operationID, AnyStructuralTableRelationContract.isJournalKind(try journal.entry(operationID).kind) {
+            try journal.beginTableRelationDispatch(operationID: operationID, role: role, input: input)
         }
         let body = try await session.perform { lease in
             guard lease.generation == session.generation,
@@ -1182,6 +1190,12 @@ public actor AnyStructuralDocumentStore {
                   !retain || !completeTerminal(entry) else {
                 throw AnyStructuralEditorError.invalidContract("complete-window group dispatch")
             }
+        } else if admission == .tableSource {
+            guard entry.kind == AnyStructuralTableSourceContract.journalKind, phase != .prepareAndCommit,
+                  try AnyStructuralContract.same(tableRelationInput(entry), input),
+                  !retain || !completeTerminal(entry) else {
+                throw AnyStructuralEditorError.invalidContract("table source group dispatch")
+            }
         } else if admission == .assetReference {
             guard entry.kind == AnyStructuralManagedAssetContract.referenceJournal,
                   phase != .prepareAndCommit,
@@ -1219,6 +1233,7 @@ public actor AnyStructuralDocumentStore {
         case .completeWindow: receipt = try completeReceipt(response, input: input)
         case .completeRich: receipt = try completeReceipt(response, input: input, admission: .completeRich)
         case .assetReference: receipt = try completeReceipt(response, input: input, admission: .assetReference)
+        case .tableSource: receipt = try completeReceipt(response, input: input, admission: .tableSource)
         }
         return .init(response: response, receipt: receipt, stoppedAtPrepare: false, originalRefusal: nil)
     }
@@ -2255,5 +2270,338 @@ extension AnyStructuralDocumentStore {
         return .init(operationID: entry.operationID, phase: observedPhase, receipt: receipt,
             historicalChangeID: changeID, current: window, outcome: outcome, focusID: focus,
             nativeFailure: dispatch.response.failure, currentReadError: currentError, statusBeforePrepare: statusBeforePrepare)
+    }
+
+    // MARK: - Original ANY table source, same owner/journal/dispatch
+
+    public func retainedTableSourceInput(operationID: String) throws -> AnyStructuralTableSourceRetainedInput {
+        let entry = try tableRelationEntry(operationID, kind: AnyStructuralTableSourceContract.journalKind)
+        let capture = try AnyStructuralTableSourceCapture(validating: entry.request)
+        let proposal = try entry.inputs[AnyStructuralTableSourceContract.proposalRole].map {
+            try AnyStructuralTableSourceProposal($0, capture: capture, workspace: workspace, storeID: storeID)
+        }
+        return .init(operationID: operationID, capture: capture, proposal: proposal,
+                     state: entry.state, nativeObservations: entry.observations.map(\.body))
+    }
+
+    public func prepareTableSource(_ capture: AnyStructuralTableSourceCapture) async throws -> AnyStructuralTableSourceObservation {
+        try begin(); defer { finishOperation() }
+        try await requireTableRelationService(kind: AnyStructuralTableSourceContract.journalKind, mutation: true)
+        guard capture.request["ObjectID"]?.string.map({ AnyStructuralContract.exact($0, objectID) }) == true else {
+            throw AnyStructuralEditorError.wrongScope
+        }
+        try journal.reserveTableRelation(objectID: objectID, operationID: capture.operationID,
+            kind: AnyStructuralTableSourceContract.journalKind, request: capture.request)
+        return try await prepareTableSourceEntry(tableRelationEntry(capture.operationID, kind: AnyStructuralTableSourceContract.journalKind))
+    }
+
+    /// Explicit caller intent to replay the exact retained native Input after
+    /// status. An unknown/error response is never interpreted as absence.
+    public func resumeTableSourcePrepare(operationID: String) async throws -> AnyStructuralTableSourceObservation {
+        try begin(); defer { finishOperation() }
+        try await requireTableRelationService(kind: AnyStructuralTableSourceContract.journalKind, mutation: true)
+        return try await prepareTableSourceEntry(tableRelationEntry(operationID, kind: AnyStructuralTableSourceContract.journalKind))
+    }
+
+    public func tableSourceStatus(operationID: String) async throws -> AnyStructuralTableSourceObservation {
+        try begin(); defer { finishOperation() }
+        return try await tableSourcePhase(tableRelationEntry(operationID, kind: AnyStructuralTableSourceContract.journalKind), phase: .status)
+    }
+
+    public func commitTableSource(operationID: String) async throws -> AnyStructuralTableSourceObservation {
+        try begin(); defer { finishOperation() }
+        let entry = try tableRelationEntry(operationID, kind: AnyStructuralTableSourceContract.journalKind)
+        try await requireTableRelationService(kind: entry.kind, mutation: true)
+        guard entry.inputs[AnyStructuralTableSourceContract.proposalRole] != nil else { throw AnyStructuralEditorError.unresolvedOperation }
+        let status = try await tableSourcePhase(entry, phase: .status)
+        let after = try tableRelationEntry(operationID, kind: entry.kind)
+        if completeTerminal(after) || status.historicalChangeID != nil { return status }
+        guard status.nativeFailure == nil, status.receipt?["Record"]?.object != nil,
+              status.receipt?["Record"]?["State"]?.string != "obsolete" else { return status }
+        return try await tableSourcePhase(after, phase: .commit)
+    }
+
+    private func tableRelationEntry(_ operationID: String, kind: String) throws -> AnyStructuralJournalEntry {
+        _ = try AnyStructuralContract.digest(operationID)
+        let entry = try journal.entry(operationID)
+        guard entry.kind == kind, AnyStructuralTableRelationContract.isJournalKind(kind),
+              AnyStructuralContract.exact(entry.objectID, objectID) else { throw AnyStructuralEditorError.wrongScope }
+        try AnyStructuralTableRelationContract.validateJournalEntry(entry, workspace: workspace)
+        return entry
+    }
+
+    private func tableRelationInput(_ entry: AnyStructuralJournalEntry) throws -> AnyJSON {
+        let input = try AnyStructuralTableRelationContract.boundInput(entry, workspace: workspace, storeID: storeID)
+        let native = entry.kind == AnyStructuralRelationValueContract.journalKind ? input : (input["Input"] ?? .null)
+        storeID = try AnyStructuralBinding(native["Binding"] ?? .null, lowerCase: false).storeID
+        return input
+    }
+
+    private func captureTableSourceIfNeeded(_ entry: AnyStructuralJournalEntry) async throws -> AnyStructuralJournalEntry {
+        if entry.inputs[AnyStructuralTableSourceContract.proposalRole] != nil { return entry }
+        guard !completeTerminal(entry) else { throw AnyStructuralEditorError.unresolvedOperation }
+        try await requireTableRelationService(kind: entry.kind, mutation: true)
+        let response = try await send("complete-table/capture", entry.request)
+        let proposal = try response.requireResult()
+        let capture = try AnyStructuralTableSourceCapture(validating: entry.request)
+        _ = try AnyStructuralTableSourceProposal(proposal, capture: capture, workspace: workspace, storeID: storeID)
+        // This genuine read-only capture can be too large for promised journal
+        // retention. Refuse before Prepare; keep the original capture intact.
+        try journal.bindInput(proposal, role: AnyStructuralTableSourceContract.proposalRole, operationID: entry.operationID)
+        return try tableRelationEntry(entry.operationID, kind: entry.kind)
+    }
+
+    private func prepareTableSourceEntry(_ original: AnyStructuralJournalEntry) async throws -> AnyStructuralTableSourceObservation {
+        let entry = try await captureTableSourceIfNeeded(original)
+        let status = try await tableSourcePhase(entry, phase: .status)
+        let after = try tableRelationEntry(entry.operationID, kind: entry.kind)
+        if completeTerminal(after) || status.historicalChangeID != nil || status.receipt?["Record"]?["State"]?.string == "obsolete" {
+            return status
+        }
+        return try await tableSourcePhase(after, phase: .prepare, statusBeforePrepare: status.receipt)
+    }
+
+    private func requireTableRelationService(kind: String, mutation: Bool) async throws {
+        guard active, AnyStructuralTableRelationContract.isJournalKind(kind) else { throw AnyStructuralEditorError.sessionClosed }
+        let client = client, session = session, binding = binding, authorize = authorize, workspace = workspace, objectID = objectID
+        try await session.perform { lease in
+            let value = try await client.requestStructuralJSON(method: "GET",
+                path: Self.path(workspace: workspace, objectID: objectID, role: "capabilities"), binding: binding,
+                authorize: { try await lease.validate(); try await authorize() })
+            if kind == AnyStructuralRelationValueContract.journalKind {
+                let capabilities = try AnyStructuralRelationValueCapabilities(value)
+                if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
+            } else {
+                let capabilities = try AnyStructuralTableSourceCapabilities(value)
+                if mutation { try capabilities.requireMutation() } else { try capabilities.requireService() }
+            }
+            try await client.requireNativeAccountRun(binding)
+            try await lease.validate(); try await authorize(); try Task.checkCancellation()
+        }
+        guard active else { throw AnyStructuralEditorError.sessionClosed }
+    }
+
+    private func tableSourcePhase(_ original: AnyStructuralJournalEntry, phase: AnyStructuralGroupDispatchPhase,
+                                  statusBeforePrepare: AnyJSON? = nil) async throws -> AnyStructuralTableSourceObservation {
+        try await requireTableRelationService(kind: original.kind, mutation: phase != .status)
+        guard original.inputs[AnyStructuralTableSourceContract.proposalRole] != nil else {
+            guard phase == .status else { throw AnyStructuralEditorError.unresolvedOperation }
+            return .init(operationID: original.operationID, phase: .captured, receipt: nil, historicalChangeID: nil,
+                current: nil, outcome: nil, focusID: nil, nativeFailure: nil, currentReadError: nil, statusBeforePrepare: statusBeforePrepare)
+        }
+        let input = try tableRelationInput(original)
+        let retain = !completeTerminal(original)
+        let dispatch = try await dispatchGroup(input, entry: original, admission: .tableSource, phase: phase, retain: retain)
+        let entry = try tableRelationEntry(original.operationID, kind: original.kind)
+        let retained = try retainedCompleteRecord(entry, input: input, latest: dispatch.response,
+            record: dispatch.receipt, admission: .tableSource)
+        let receipt = retained.receipt ?? dispatch.response.result
+        let changeID = retained.record?["ChangeID"]?.string
+        var outcome: AnyJSON?, window: AnyTorahQuoteRead?, currentError: (any Error)?, focus: String?
+        var observedPhase: AnyStructuralCompleteOperationPhase = dispatch.response.failure == nil &&
+            dispatch.receipt?["State"]?.string == "prepared" ? .prepared : .pending
+        if changeID == nil, dispatch.response.failure == nil, dispatch.receipt?["State"]?.string == "obsolete" {
+            observedPhase = .conflict
+        }
+        if let changeID {
+            observedPhase = .pending
+            do {
+                let operation = try AnyStructuralTableSourceOperation(validating: input["Operation"] ?? .null)
+                guard let native = input["Input"] else { throw AnyStructuralEditorError.staleInput }
+                let read = try await readCompleteWindow(native.requireString("EpochCID"))
+                guard let record = retained.record,
+                      record["SeedActivationCID"]?.string.map({ AnyStructuralContract.exact($0, read.editor.seedCID) }) == true,
+                      record["SeedSHA256"]?.string == read.editor.seedSHA256 else { throw AnyStructuralEditorError.staleInput }
+                window = read; outcome = try read.editor.outcome(changeID)
+                if let status = outcome?["Status"]?.string {
+                    if status == "conflict" || status == "permanent-tombstone" { observedPhase = .conflict }
+                    else if status == "applied-provisionally", dispatch.response.failure == nil,
+                            dispatch.receipt?["NativeRecordObserved"]?.bool == true,
+                            let block = read.editor.block(operation.blockID), block.type == "table",
+                            AnyStructuralContract.exact(block.rawText, operation.replacementMarkdown) {
+                        observedPhase = .verifiedProvisional; focus = block.id
+                    }
+                }
+            } catch {
+                try Task.checkCancellation()
+                try await requireTableRelationService(kind: original.kind, mutation: false)
+                currentError = error; observedPhase = .pending; window = nil; outcome = nil; focus = nil
+            }
+        }
+        try retainCompletePhase(observedPhase, entry: entry, retain: retain)
+        return .init(operationID: entry.operationID, phase: observedPhase, receipt: receipt, historicalChangeID: changeID,
+            current: window, outcome: outcome, focusID: focus, nativeFailure: dispatch.response.failure,
+            currentReadError: currentError, statusBeforePrepare: statusBeforePrepare)
+    }
+
+    // MARK: - One original synced relation value, no fabricated Group
+
+    public func retainedRelationValueInput(operationID: String) throws -> AnyStructuralRelationValueRetainedInput {
+        let entry = try tableRelationEntry(operationID, kind: AnyStructuralRelationValueContract.journalKind)
+        let capture = try AnyStructuralRelationValueCapture(validating: entry.request)
+        let proposal = try entry.inputs[AnyStructuralRelationValueContract.proposalRole].map {
+            try AnyStructuralRelationValueProposal($0, capture: capture, workspace: workspace, storeID: storeID)
+        }
+        return .init(operationID: operationID, capture: capture, proposal: proposal,
+                     state: entry.state, nativeObservations: entry.observations.map(\.body))
+    }
+
+    public func prepareRelationValue(_ capture: AnyStructuralRelationValueCapture) async throws -> AnyStructuralRelationValueObservation {
+        try begin(); defer { finishOperation() }
+        try await requireTableRelationService(kind: AnyStructuralRelationValueContract.journalKind, mutation: true)
+        guard capture.request["ObjectID"]?.string.map({ AnyStructuralContract.exact($0, objectID) }) == true else {
+            throw AnyStructuralEditorError.wrongScope
+        }
+        try journal.reserveTableRelation(objectID: objectID, operationID: capture.operationID,
+            kind: AnyStructuralRelationValueContract.journalKind, request: capture.request)
+        return try await prepareRelationValueEntry(tableRelationEntry(capture.operationID, kind: AnyStructuralRelationValueContract.journalKind))
+    }
+    public func resumeRelationValuePrepare(operationID: String) async throws -> AnyStructuralRelationValueObservation {
+        try begin(); defer { finishOperation() }
+        try await requireTableRelationService(kind: AnyStructuralRelationValueContract.journalKind, mutation: true)
+        return try await prepareRelationValueEntry(tableRelationEntry(operationID, kind: AnyStructuralRelationValueContract.journalKind))
+    }
+    public func relationValueStatus(operationID: String) async throws -> AnyStructuralRelationValueObservation {
+        try begin(); defer { finishOperation() }
+        return try await relationValuePhase(tableRelationEntry(operationID, kind: AnyStructuralRelationValueContract.journalKind), phase: .status)
+    }
+    public func commitRelationValue(operationID: String) async throws -> AnyStructuralRelationValueObservation {
+        try begin(); defer { finishOperation() }
+        let entry = try tableRelationEntry(operationID, kind: AnyStructuralRelationValueContract.journalKind)
+        try await requireTableRelationService(kind: entry.kind, mutation: true)
+        guard entry.inputs[AnyStructuralRelationValueContract.proposalRole] != nil else { throw AnyStructuralEditorError.unresolvedOperation }
+        let status = try await relationValuePhase(entry, phase: .status)
+        let after = try tableRelationEntry(operationID, kind: entry.kind)
+        if completeTerminal(after) || status.nativeRecordObserved { return status }
+        guard status.nativeFailure == nil, status.receipt?["Record"]?.object != nil, status.state != "obsolete" else { return status }
+        return try await relationValuePhase(after, phase: .commit)
+    }
+
+    private func captureRelationValueIfNeeded(_ entry: AnyStructuralJournalEntry) async throws -> AnyStructuralJournalEntry {
+        if entry.inputs[AnyStructuralRelationValueContract.proposalRole] != nil { return entry }
+        guard !completeTerminal(entry) else { throw AnyStructuralEditorError.unresolvedOperation }
+        try await requireTableRelationService(kind: entry.kind, mutation: true)
+        let response = try await send("relation-value/capture", entry.request)
+        let proposal = try response.requireResult()
+        let capture = try AnyStructuralRelationValueCapture(validating: entry.request)
+        _ = try AnyStructuralRelationValueProposal(proposal, capture: capture, workspace: workspace, storeID: storeID)
+        try journal.bindInput(proposal, role: AnyStructuralRelationValueContract.proposalRole, operationID: entry.operationID)
+        return try tableRelationEntry(entry.operationID, kind: entry.kind)
+    }
+    private func prepareRelationValueEntry(_ original: AnyStructuralJournalEntry) async throws -> AnyStructuralRelationValueObservation {
+        let entry = try await captureRelationValueIfNeeded(original)
+        let status = try await relationValuePhase(entry, phase: .status)
+        let after = try tableRelationEntry(entry.operationID, kind: entry.kind)
+        if completeTerminal(after) || status.nativeRecordObserved || status.state == "obsolete" { return status }
+        // An explicit immutable replay, never an inference from an error.
+        return try await relationValuePhase(after, phase: .prepare, statusBeforePrepare: status.receipt)
+    }
+
+    private func retainedRelationRecord(_ entry: AnyStructuralJournalEntry, input: AnyJSON,
+                                        latest: AnyStructuralNativeEnvelope? = nil) throws -> (receipt: AnyJSON?, record: AnyJSON?) {
+        var anchor: AnyJSON?, bestReceipt: AnyJSON?, bestRecord: AnyJSON?
+        let immutable = ["Contract", "Grammar", "Binding", "EpochCID", "SeedActivationCID", "SeedSHA256",
+            "ExpectedProjectionSHA256", "ChangeID", "RawSHA256", "PayloadSHA256", "NativeParents", "NativeRecordIDs"]
+        var envelopes = try entry.observations.map { observation -> AnyStructuralNativeEnvelope in
+            guard AnyStructuralRelationValueContract.roles.contains(observation.role) else { throw AnyStructuralEditorError.staleInput }
+            return try .init(observation.body)
+        }
+        if let latest { envelopes.append(latest) }
+        for envelope in envelopes {
+            guard let result = envelope.result,
+                  let record = try AnyStructuralTableRelationContract.relationRecord(result, input: input) else { continue }
+            if let first = anchor {
+                for key in immutable {
+                    guard let before = first[key], let after = record[key], try AnyStructuralContract.same(before, after) else {
+                        throw AnyStructuralEditorError.staleInput
+                    }
+                }
+            } else { anchor = record }
+            if record["NativeRecordObserved"]?.bool == true { bestReceipt = result; bestRecord = record }
+        }
+        return (bestReceipt, bestRecord)
+    }
+
+    private func relationValuePhase(_ original: AnyStructuralJournalEntry, phase: AnyStructuralGroupDispatchPhase,
+                                    statusBeforePrepare: AnyJSON? = nil) async throws -> AnyStructuralRelationValueObservation {
+        guard phase != .prepareAndCommit else { throw AnyStructuralEditorError.invalidContract("relation phase") }
+        try await requireTableRelationService(kind: original.kind, mutation: phase != .status)
+        guard original.inputs[AnyStructuralRelationValueContract.proposalRole] != nil else {
+            guard phase == .status else { throw AnyStructuralEditorError.unresolvedOperation }
+            return .init(operationID: original.operationID, state: original.state, nativeRecordObserved: false,
+                receipt: nil, historicalChangeID: nil, nativeFailure: nil, statusBeforePrepare: statusBeforePrepare)
+        }
+        let input = try tableRelationInput(original), retain = !completeTerminal(original)
+        guard retain || phase == .status else { throw AnyStructuralEditorError.staleInput }
+        let response = try await send("relation-value/" + phase.rawValue, input, operationID: retain ? original.operationID : nil)
+        let entry = try tableRelationEntry(original.operationID, kind: original.kind)
+        let retained = try retainedRelationRecord(entry, input: input, latest: response)
+        let latest = try response.result.flatMap { try AnyStructuralTableRelationContract.relationRecord($0, input: input) }
+        let receipt = retained.receipt ?? response.result
+        let record = retained.record ?? latest
+        let observed = retained.record != nil
+        let state = record?["State"]?.string ?? "outcome-pending"
+        if retain {
+            let next = !observed && response.failure == nil && state == "obsolete" ? "conflict" : "pending"
+            if next != entry.state { try journal.mark(next, operationID: entry.operationID) }
+        }
+        return .init(operationID: entry.operationID, state: state, nativeRecordObserved: observed, receipt: receipt,
+            historicalChangeID: retained.record?["ChangeID"]?.string, nativeFailure: response.failure,
+            statusBeforePrepare: statusBeforePrepare)
+    }
+
+    /// Explicit original property readback after a retained signed ACK. The
+    /// caller supplies its real application policy; no default policy or
+    /// fabricated editor outcome is used. A failed read leaves that ACK intact.
+    public func readRelationValue(operationID: String, policy: AnyNativePropertyPolicy) async throws -> AnyStructuralRelationValueReadObservation {
+        try begin(); defer { finishOperation() }
+        let entry = try tableRelationEntry(operationID, kind: AnyStructuralRelationValueContract.journalKind)
+        let input = try tableRelationInput(entry)
+        guard let record = try retainedRelationRecord(entry, input: input).record else { throw AnyStructuralEditorError.unresolvedOperation }
+        let changeID = try record.requireString("ChangeID")
+        let operation = try AnyStructuralRelationValueOperation(validating: input["Operation"] ?? .null)
+        let epoch = try input.requireString("EpochCID")
+        try await requireQuoteService(mutation: false)
+        let before = try await readCompleteWindow(epoch)
+        guard before.editor.seedCID.utf8.elementsEqual(try input.requireString("SeedActivationCID").utf8),
+              before.editor.seedSHA256 == input["ExpectedSeedSHA256"]?.string else { throw AnyStructuralEditorError.staleInput }
+        let client = client, session = session, binding = binding, authorize = authorize, workspace = workspace, objectID = objectID
+        let snapshot = try await session.perform { lease in
+            guard lease.generation == session.generation, lease.workspace == workspace else { throw AnyStructuralEditorError.wrongScope }
+            try await client.requireNativeAccountRun(binding); try await lease.validate(); try await authorize()
+            let reader = try AnyNativePropertyStore(client: client, workspace: workspace, policy: policy)
+            let snapshot = try await reader.read(objectID: objectID, lease: lease)
+            try await client.requireNativeAccountRun(binding); try await lease.validate(); try await authorize(); try Task.checkCancellation()
+            return snapshot
+        }
+        guard active, snapshot.workspace == workspace, snapshot.objectID.utf8.elementsEqual(objectID.utf8),
+              snapshot.generation == session.generation else { throw AnyStructuralEditorError.wrongScope }
+        let window = try await readCompleteWindow(epoch)
+        guard window.editor.seedCID.utf8.elementsEqual(before.editor.seedCID.utf8),
+              window.editor.seedSHA256 == before.editor.seedSHA256 else { throw AnyStructuralEditorError.staleInput }
+        let expected = AnyJSON.array(operation.values.map(AnyJSON.string))
+        let actual = snapshot.raw[operation.property.ownerID]?[operation.property.propertyID]
+        let matches = try actual.map { try AnyStructuralContract.same($0, expected) } ?? false
+        let row = snapshot.rows.first { $0.id == operation.property }
+        let readable = row?.isVisible == true && row?.definition.kind == .array &&
+            row?.definition.scope == "synced" && row?.definition.xFormat?["type"]?.string == "relation"
+        var readError: (any Error)?, retentionError: (any Error)?
+        if !readable { readError = AnyNativePropertyError.readOnly }
+        else if !completeTerminal(entry) {
+            let proof = AnyStructuralTableRelationContract.relationReadback(snapshot: snapshot, window: window,
+                record: record, operation: operation, policy: policy, matches: matches)
+            do { try journal.retainRelationReadback(proof, operationID: operationID, matches: matches) }
+            catch { retentionError = error }
+        }
+        // If actual storage failed the original journal is poisoned. Return the
+        // complete actual snapshot plus that uncertainty; do not invent closure.
+        var after: AnyStructuralJournalEntry?
+        do { after = try tableRelationEntry(operationID, kind: entry.kind) }
+        catch { if retentionError == nil { retentionError = error } }
+        let state = after?.state ?? entry.state
+        let closed = after?.inputs[AnyStructuralRelationValueContract.readbackRole] != nil
+        return .init(operationID: operationID, historicalChangeID: changeID, nativeRecordObserved: true,
+            snapshot: snapshot, window: window, currentValueMatches: readable && matches, journalClosureRetained: closed,
+            journalState: state, currentReadError: readError, retentionError: retentionError)
     }
 }
