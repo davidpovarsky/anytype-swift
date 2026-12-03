@@ -163,7 +163,7 @@ func (o *Object) captureStructuralEditorGroupSource(ctx context.Context,epochCID
 // each actual Object method independently re-encodes and verifies this intent.
 func OwnStructuralEditorGroupRequest(request StructuralEditorGroupRequest) (
 	StructuralEditorGroupRequest,error) {
-    if request.grammar!=originalEditorGroup || request.quote!=nil || len(request.richIntent)!=0{return StructuralEditorGroupRequest{},ErrStructuralEditorGroupRecord}
+    if request.grammar!=originalEditorGroup || request.quote!=nil || len(request.richIntent)!=0 || request.tableValidator!=nil{return StructuralEditorGroupRequest{},ErrStructuralEditorGroupRecord}
 	owned,_,err:=structuralEditorGroupOwnIntent(request)
 	if err!=nil { return StructuralEditorGroupRequest{},err }
 	// The original encoder above has already checked every count/value and

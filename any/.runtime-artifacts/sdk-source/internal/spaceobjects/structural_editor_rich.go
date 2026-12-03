@@ -60,19 +60,19 @@ func (s *Store) CaptureStructuralEditorRichPreparation(ctx context.Context, obje
 }
 
 func (s *Store) PrepareStructuralEditorRichGroup(ctx context.Context, request object.StructuralEditorGroupRequest, op structural.CompleteRichOperation) (*object.StructuralEditorGroupReceipt, error) {
-	return s.withStructuralEditorCompleteAdmission(ctx, request, &op, func(native *object.Object, journal *migrationintent.Store, owned object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error) {
+	return s.withStructuralEditorCompleteAdmission(ctx, request, &op, nil, nil, func(native *object.Object, journal *migrationintent.Store, owned object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error) {
 		return native.PrepareStructuralEditorGroup(ctx, journal, owned)
 	})
 }
 
 func (s *Store) CommitStructuralEditorRichGroup(ctx context.Context, request object.StructuralEditorGroupRequest, op structural.CompleteRichOperation) (*object.StructuralEditorGroupReceipt, error) {
-	return s.withStructuralEditorCompleteAdmission(ctx, request, &op, func(native *object.Object, journal *migrationintent.Store, owned object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error) {
+	return s.withStructuralEditorCompleteAdmission(ctx, request, &op, nil, nil, func(native *object.Object, journal *migrationintent.Store, owned object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error) {
 		return native.CommitStructuralEditorGroup(ctx, journal, owned)
 	})
 }
 
 func (s *Store) StructuralEditorRichGroupStatus(ctx context.Context, request object.StructuralEditorGroupRequest, op structural.CompleteRichOperation) (*object.StructuralEditorGroupReceipt, error) {
-	return s.withStructuralEditorCompleteAdmission(ctx, request, &op, func(native *object.Object, journal *migrationintent.Store, owned object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error) {
+	return s.withStructuralEditorCompleteAdmission(ctx, request, &op, nil, nil, func(native *object.Object, journal *migrationintent.Store, owned object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error) {
 		return native.StructuralEditorGroupStatus(ctx, journal, owned)
 	})
 }

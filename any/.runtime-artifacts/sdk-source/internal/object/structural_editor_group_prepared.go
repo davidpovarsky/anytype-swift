@@ -36,6 +36,7 @@ type StructuralEditorGroupRequest struct {
 	grammar structuralEditorGroupGrammar
 	quote *structural.TorahQuoteGroup
 	richIntent []byte
+	tableValidator structural.TableSourceValidator
 	assetPayload []byte // owned native-only bytes, never an RPC input
 	Binding migrationintent.StructuralEditorGroupBinding
 	EpochCID,SeedActivationCID,ExpectedSeedSHA256,ExpectedProjectionSHA256 string
@@ -78,6 +79,7 @@ func (e *StructuralEditorGroupConflict) Unwrap() error { return ErrStructuralEdi
 
 func structuralEditorGroupOwnIntent(request StructuralEditorGroupRequest) (
 	StructuralEditorGroupRequest,[]byte,error) {
+	if (request.grammar == completeTableEditorGroup) != (request.tableValidator != nil) { return request, nil, ErrStructuralEditorGroupRecord }
 	if !structuralHistoryID(request.Binding.AccountID) ||
 		!structuralHistoryID(request.Binding.SpaceID) || !structuralHistoryID(request.Binding.ObjectID) ||
 		!migrationintent.ValidID(request.Binding.StoreID) || !migrationintent.ValidID(request.Binding.OperationID) ||
@@ -162,7 +164,7 @@ func structuralEditorGroupReceipt(entry *migrationintent.PreparedStructuralEdito
 	contract:=StructuralEditorGroupRecordContract
     if entry.Grammar==structural.TorahQuoteDataVersion {contract=structural.TorahQuoteDataVersion}
 	completeAdmission:=""
-	if (entry.Contract==migrationintent.StructuralEditorCompleteJournalContract || entry.Contract==migrationintent.StructuralEditorRichJournalContract || entry.Contract==migrationintent.StructuralManagedAssetReferenceJournalContract) && entry.Grammar==structural.EditorLifecycleDataVersion {
+	if (entry.Contract==migrationintent.StructuralEditorCompleteJournalContract || entry.Contract==migrationintent.StructuralEditorRichJournalContract || entry.Contract==migrationintent.StructuralManagedAssetReferenceJournalContract || entry.Contract==migrationintent.StructuralEditorTableJournalContract) && entry.Grammar==structural.EditorLifecycleDataVersion {
 		completeAdmission=entry.Contract
 	}
 	return &StructuralEditorGroupReceipt{
@@ -314,7 +316,7 @@ func (o *Object) structuralEditorGroupCurrentLocked(ctx context.Context,
 		return nil,ErrStructuralEditorGroupChanged
 	}
 	batchRequest := request
-	if request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference { batchRequest.grammar = completeRichEditorGroup }
+	if request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference || request.grammar == completeTableEditorGroup { batchRequest.grammar = completeRichEditorGroup }
 	data,effects,batch,err:=structuralEditorRequestBatch(ctx,epoch,batchRequest)
 	if err!=nil { return nil,err }
 	if !data.fold.Checked.FinalStateAccepted || data.materialization==nil {
@@ -348,6 +350,7 @@ func structuralEditorGroupPreflight(current *structuralEditorGroupCurrent,
     if request.grammar==torahQuoteEditorGroup { return torahQuotePreparedPreflight(current,entry,native,request) }
 	if request.grammar==completeWindowEditorGroup { return structuralEditorCompletePreflight(current,entry,native,request) }
 	if request.grammar==completeRichEditorGroup { return structuralEditorRichPreflight(current,entry,native,request) }
+	if request.grammar==completeTableEditorGroup { return structuralEditorTablePreflight(current,entry,native,request) }
 	if request.grammar==structuralManagedAssetAppend { return structuralManagedAssetPreflight(current,entry,native,request) }
 	if request.grammar==structuralManagedAssetReference { return structuralManagedAssetReferencePreflight(current,entry,native,request) }
 	validate:=func(view structural.NativeStateView) error {

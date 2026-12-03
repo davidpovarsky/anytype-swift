@@ -69,19 +69,21 @@ func (s *Store) CaptureStructuralEditorCompletePreparation(ctx context.Context, 
 // worker. Only immutable admission/whole-window preflight are selected here.
 func (s *Store) withStructuralEditorComplete(ctx context.Context, request object.StructuralEditorGroupRequest,
 	action func(*object.Object, *migrationintent.Store, object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error)) (*object.StructuralEditorGroupReceipt, error) {
-	return s.withStructuralEditorCompleteAdmission(ctx, request, nil, action)
+	return s.withStructuralEditorCompleteAdmission(ctx, request, nil, nil, nil, action)
 }
 
 // Closed additive operation mode; both callers use this original lock/journal/worker path.
 func (s *Store) withStructuralEditorCompleteAdmission(ctx context.Context, request object.StructuralEditorGroupRequest,
-	rich *structural.CompleteRichOperation,
+	rich *structural.CompleteRichOperation, table *structural.CompleteTableOperation, validator structural.TableSourceValidator,
 	action func(*object.Object, *migrationintent.Store, object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error)) (*object.StructuralEditorGroupReceipt, error) {
 	if ctx == nil || s == nil || action == nil || !structuralEditorStoreBudgets(request.HistoryLimits, request.SeedLimits, request.Limits) {
 		return nil, ErrStructuralEditorStore
 	}
 	var owned object.StructuralEditorGroupRequest
 	var err error
-	if rich == nil { owned, err = object.OwnStructuralEditorCompleteGroupRequest(request) } else { owned, err = object.OwnStructuralEditorRichGroupRequest(request, *rich) }
+	if table != nil {
+		if rich != nil { return nil, ErrStructuralEditorStore }; owned, err = object.OwnStructuralEditorTableGroupRequest(request, *table, validator)
+	} else if rich == nil { owned, err = object.OwnStructuralEditorCompleteGroupRequest(request) } else { owned, err = object.OwnStructuralEditorRichGroupRequest(request, *rich) }
 	if err != nil {
 		return nil, err
 	}
@@ -106,6 +108,7 @@ func (s *Store) withStructuralEditorCompleteAdmission(ctx context.Context, reque
 	if value != nil {
 		admitted := value.CompleteWindowRecordEvidence()
 		if rich != nil { admitted = value.CompleteRichRecordEvidence() }
+		if table != nil { admitted = value.CompleteTableRecordEvidence() }
 		if !admitted || value.Binding != binding || value.EpochCID != owned.EpochCID ||
 			value.SeedActivationCID != owned.SeedActivationCID || value.SeedSHA256 != owned.ExpectedSeedSHA256 ||
 			value.ExpectedProjectionSHA256 != owned.ExpectedProjectionSHA256 || value.ProjectionQualified ||

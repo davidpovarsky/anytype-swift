@@ -22,10 +22,11 @@ const (
 	completeRichEditorGroup
 	structuralManagedAssetAppend
 	structuralManagedAssetReference
+	completeTableEditorGroup
 )
 
 func (g structuralEditorGroupGrammar) valid() bool {
-	return g == originalEditorGroup || g == torahQuoteEditorGroup || g == completeWindowEditorGroup || g == completeRichEditorGroup || g == structuralManagedAssetAppend || g == structuralManagedAssetReference
+	return g == originalEditorGroup || g == torahQuoteEditorGroup || g == completeWindowEditorGroup || g == completeRichEditorGroup || g == structuralManagedAssetAppend || g == structuralManagedAssetReference || g == completeTableEditorGroup
 }
 func (g structuralEditorGroupGrammar) dataVersion() string {
 	if g == structuralManagedAssetAppend { return managedAssetVersion }
@@ -44,6 +45,7 @@ func (g structuralEditorGroupGrammar) dataType() string {
 func (g structuralEditorGroupGrammar) journalContract() string {
 	if g == structuralManagedAssetAppend { return migrationintent.StructuralManagedAssetAppendJournalContract }
 	if g == structuralManagedAssetReference { return migrationintent.StructuralManagedAssetReferenceJournalContract }
+	if g == completeTableEditorGroup { return migrationintent.StructuralEditorTableJournalContract }
 	if g == completeRichEditorGroup { return migrationintent.StructuralEditorRichJournalContract }
 	if g == completeWindowEditorGroup {
 		return migrationintent.StructuralEditorCompleteJournalContract
@@ -60,6 +62,9 @@ func (g structuralEditorGroupGrammar) fingerprint(journal *migrationintent.Store
 	}
 	if g == structuralManagedAssetAppend || g == structuralManagedAssetReference {
 		return journal.StructuralManagedAssetFingerprint(g == structuralManagedAssetReference, entry.Binding, entry.EpochCID, entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload, entry.Intent)
+	}
+	if g == completeTableEditorGroup {
+		return journal.StructuralEditorTableFingerprint(entry.Binding, entry.EpochCID, entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload, entry.Intent)
 	}
 	if g == completeRichEditorGroup {
 		return journal.StructuralEditorRichFingerprint(entry.Binding, entry.EpochCID, entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload, entry.Intent)
@@ -81,6 +86,7 @@ func (g structuralEditorGroupGrammar) load(ctx context.Context, journal *migrati
 		return nil, ErrStructuralEditorGroupRecord
 	}
 	if g == structuralManagedAssetAppend || g == structuralManagedAssetReference { return journal.LoadStructuralManagedAsset(ctx, g == structuralManagedAssetReference, binding) }
+	if g == completeTableEditorGroup { return journal.LoadStructuralEditorTable(ctx, binding) }
 	if g == completeRichEditorGroup { return journal.LoadStructuralEditorRich(ctx, binding) }
 	if g == completeWindowEditorGroup {
 		return journal.LoadStructuralEditorComplete(ctx, binding)
@@ -96,6 +102,7 @@ func (g structuralEditorGroupGrammar) reserve(ctx context.Context, journal *migr
 		return nil, ErrStructuralEditorGroupRecord
 	}
 	if g == structuralManagedAssetAppend || g == structuralManagedAssetReference { return journal.ReserveStructuralManagedAsset(ctx, g == structuralManagedAssetReference, entry) }
+	if g == completeTableEditorGroup { return journal.ReserveStructuralEditorTable(ctx, entry) }
 	if g == completeRichEditorGroup { return journal.ReserveStructuralEditorRich(ctx, entry) }
 	if g == completeWindowEditorGroup {
 		return journal.ReserveStructuralEditorComplete(ctx, entry)
@@ -121,7 +128,7 @@ func (o *Object) structuralEditorRequestOwnerLocked(ctx context.Context, tree ob
 	if !request.grammar.valid() {
 		return ErrStructuralEditorGroupRecord
 	}
-	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup || request.grammar == completeRichEditorGroup || request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference {
+	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup || request.grammar == completeRichEditorGroup || request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference || request.grammar == completeTableEditorGroup {
 		if err := o.torahQuoteManagedOwnerLocked(ctx, tree); err != nil {
 			return err
 		}
@@ -182,6 +189,8 @@ func structuralEditorGroupEncodeIntent(request StructuralEditorGroupRequest) ([]
 	}
 	if request.grammar == completeRichEditorGroup {
 		if _, err := structuralRichIntentOperation(request.richIntent); err != nil { return nil, err }
+	} else if request.grammar == completeTableEditorGroup {
+		if _, err := structuralTableIntentOperation(request.richIntent); err != nil { return nil, err }
 	} else if request.grammar == structuralManagedAssetReference {
 		if _, err := structuralAssetReferenceIntent(request.richIntent); err != nil { return nil, err }
 	} else if len(request.richIntent) != 0 { return nil, ErrStructuralEditorGroupRecord }
