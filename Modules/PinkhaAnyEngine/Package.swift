@@ -10,8 +10,8 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", exact: "3.12.3"),
-        // One constraint for every SDK, Host, Integration and Provenance root.
-        // A consumer must not silently combine different ASN.1 module versions.
+        // Keep this standalone root on the same ASN.1 pin as its sibling roots.
+        // Transitive unused constraints are pruned by SwiftPM.
         .package(url: "https://github.com/apple/swift-asn1.git", exact: "1.7.6")
     ],
     targets: [
