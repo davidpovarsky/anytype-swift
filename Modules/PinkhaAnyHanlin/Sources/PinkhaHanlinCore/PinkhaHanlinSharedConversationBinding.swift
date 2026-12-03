@@ -14,6 +14,8 @@ public final class PinkhaHanlinSharedConversationBinding: HanlinConversationStor
     private let access: HanlinSharedConversationAccess
     private let validateSource: @MainActor @Sendable () throws -> Void
     private var revoked = false
+    private weak var selectionOwner: PinkhaHanlinSharedConversationSelection?
+    private var hasSelectionOwner = false
 
     public init(session: HanlinHostSession, store: HanlinSQLiteConversationStore,
                 access: HanlinSharedConversationAccess,
@@ -31,9 +33,38 @@ public final class PinkhaHanlinSharedConversationBinding: HanlinConversationStor
 
     public func validate(for original: HanlinHostSession) throws {
         guard !revoked, session == original else { throw HanlinHostError.staleContext }
+        try validateSelectionAuthority()
         try validateSource()
         // Native validation can retire this binding synchronously.
         guard !revoked, session == original else { throw HanlinHostError.staleContext }
+        try validateSelectionAuthority()
+    }
+
+    /// Only the selecting original host can attach this live authority. A store
+    /// already issued through another selection cannot be silently rebound.
+    func bindSelection(_ selection: PinkhaHanlinSharedConversationSelection) throws {
+        guard !revoked, !hasSelectionOwner || selectionOwner === selection else {
+            throw HanlinHostError.staleContext
+        }
+        try selection.validateAuthority()
+        selectionOwner = selection
+        hasSelectionOwner = true
+        try validate(for: session)
+    }
+
+    private func validateSelectionAuthority() throws {
+        guard hasSelectionOwner else { return }
+        guard let selectionOwner else {
+            revoke()
+            throw HanlinHostError.staleContext
+        }
+        do { try selectionOwner.validateAuthority() }
+        catch is CancellationError { throw CancellationError() }
+        catch {
+            revoke()
+            throw error
+        }
+        guard !revoked else { throw HanlinHostError.staleContext }
     }
 
     public func revoke() {

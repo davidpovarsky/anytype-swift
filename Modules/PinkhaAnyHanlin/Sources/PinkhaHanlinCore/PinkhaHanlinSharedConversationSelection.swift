@@ -28,10 +28,21 @@ public final class PinkhaHanlinSharedConversationSelection {
     }
 
     public func validate() throws {
-        guard !retired else { throw HanlinHostError.staleContext }
-        try validateSelection()
-        guard !retired else { throw HanlinHostError.staleContext }
+        try validateAuthority()
         try Task.checkCancellation()
+    }
+
+    /// Store validation must not turn one cancelled request into account/lease
+    /// retirement. Original dispatch still checks its actual task cancellation.
+    func validateAuthority() throws {
+        guard !retired else { throw HanlinHostError.staleContext }
+        do { try validateSelection() }
+        catch is CancellationError { throw CancellationError() }
+        catch {
+            retire()
+            throw error
+        }
+        guard !retired else { throw HanlinHostError.staleContext }
     }
 
     /// Existing presentation lifetimes revoke/drain their actual store leases.
@@ -50,6 +61,7 @@ public final class PinkhaHanlinSharedConversationSelection {
         do {
             try validate()
             try binding.validate(for: session)
+            try binding.bindSelection(self)
             try validate()
             leases.removeAll { $0.binding == nil }
             leases.append(Lease(binding))

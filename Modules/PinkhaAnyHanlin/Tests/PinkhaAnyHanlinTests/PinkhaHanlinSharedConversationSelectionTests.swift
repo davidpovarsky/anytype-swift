@@ -156,5 +156,65 @@ final class PinkhaHanlinSharedConversationSelectionTests: XCTestCase {
         do { _ = try await owner.store.conversation(owner.session.conversationID); XCTFail("Mismatched lease survived") }
         catch { XCTAssertEqual(error as? HanlinHostError, .staleContext) }
     }
+
+    @MainActor func testAuthorityLossAfterAcquisitionRevokesOriginalLeaseBeforeWrite() async throws {
+        let owner = try Owner()
+        defer { owner.removeOwnedFixture() }
+        try await owner.createConversation()
+        let selection = PinkhaHanlinSharedConversationSelection(conversationID: owner.session.conversationID,
+            validate: { try owner.validate() }, binding: { _ in owner.binding })
+        let binding = try selection.binding(for: owner.session)
+        owner.live = false
+        do { try await binding.save(owner.record(), replacing: nil); XCTFail("Lost authority wrote") }
+        catch { XCTAssertEqual(error as? HanlinHostError, .staleContext) }
+        do { _ = try await owner.store.conversation(owner.session.conversationID); XCTFail("Actual lease survived") }
+        catch { XCTAssertEqual(error as? HanlinHostError, .staleContext) }
+        let access = try HanlinSharedConversationAccess(verifiedContext: owner.session.context,
+            isTemporary: false, isPrivate: false)
+        defer { access.revoke() }
+        let reopened = try HanlinSQLiteConversationStore(directory: owner.directory, access: access)
+        let untouched = try await reopened.loadExecutionRecord(owner.session.conversationID)
+        XCTAssertNil(untouched)
+    }
+
+    @MainActor func testReleasedSelectionCannotLeaveIssuedStoreAuthorityAlive() async throws {
+        let owner = try Owner()
+        defer { owner.removeOwnedFixture() }
+        try await owner.createConversation()
+        var selection: PinkhaHanlinSharedConversationSelection? = .init(
+            conversationID: owner.session.conversationID,
+            validate: { try owner.validate() }, binding: { _ in owner.binding })
+        let binding = try XCTUnwrap(selection).binding(for: owner.session)
+        selection = nil
+        do { _ = try await binding.load(owner.session.conversationID, namespace: owner.session.context.namespace)
+            XCTFail("Released owner disclosed conversation") }
+        catch { XCTAssertEqual(error as? HanlinHostError, .staleContext) }
+        do { _ = try await owner.store.conversation(owner.session.conversationID); XCTFail("Orphaned lease survived") }
+        catch { XCTAssertEqual(error as? HanlinHostError, .staleContext) }
+    }
+
+    @MainActor func testCancelledSelectedRequestPreservesLiveConversationLease() async throws {
+        let owner = try Owner()
+        defer { owner.removeOwnedFixture() }
+        try await owner.createConversation()
+        let selection = PinkhaHanlinSharedConversationSelection(conversationID: owner.session.conversationID,
+            validate: { try owner.validate() }, binding: { _ in owner.binding })
+        defer { selection.retire() }
+        let binding = try selection.binding(for: owner.session)
+        let request = Task { @MainActor in
+            withUnsafeCurrentTask { $0?.cancel() }
+            do { try await binding.save(owner.record(), replacing: nil); return false }
+            catch is CancellationError { return true }
+            catch { return false }
+        }
+        let cancelled = await request.value
+        XCTAssertTrue(cancelled)
+        try selection.validate()
+        try binding.validate(for: owner.session)
+        let original = try await owner.store.conversation(owner.session.conversationID)
+        XCTAssertEqual(original?.id, owner.session.conversationID)
+        let untouched = try await owner.store.loadExecutionRecord(owner.session.conversationID)
+        XCTAssertNil(untouched)
+    }
 }
 #endif
