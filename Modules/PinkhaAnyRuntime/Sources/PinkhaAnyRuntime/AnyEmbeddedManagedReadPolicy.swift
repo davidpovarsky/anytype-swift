@@ -14,7 +14,10 @@ public enum AnyEmbeddedManagedReadPolicy: String, Sendable, Codable, CaseIterabl
 extension AnyEmbeddedBuild {
     /// Compiled ABI support only; this is not a live network acceptance claim.
     public var supportsManagedReadPolicy: Bool {
-        #if PINKHA_MANAGED_COMPLETE_RUNTIME
+        #if PINKHA_MANAGED_COMPLETE_RICH_RUNTIME
+        self == .pinkhaUnifiedManagedCompleteRichV1 || self == .pinkhaUnifiedManagedCompleteV1 ||
+            self == .pinkhaUnifiedManagedNetworkV1
+        #elseif PINKHA_MANAGED_COMPLETE_RUNTIME
         self == .pinkhaUnifiedManagedCompleteV1 || self == .pinkhaUnifiedManagedNetworkV1
         #elseif PINKHA_MANAGED_NETWORK_RUNTIME
         self == .pinkhaUnifiedManagedNetworkV1

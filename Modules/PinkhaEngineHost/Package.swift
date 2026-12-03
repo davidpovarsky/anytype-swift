@@ -4,7 +4,7 @@ import PackageDescription
 
 // This facade is inert in the preserved Heart-only acceptance build. Shipping
 // composition must supply the verified one-runtime artifact explicitly.
-let unified = ["verified-unified-v1", "verified-unified-managed-v1", "verified-unified-managed-source-v1", "verified-unified-managed-structural-v1", "verified-unified-managed-network-v1", "verified-unified-managed-complete-v1"].contains(
+let unified = ["verified-unified-v1", "verified-unified-managed-v1", "verified-unified-managed-source-v1", "verified-unified-managed-structural-v1", "verified-unified-managed-network-v1", "verified-unified-managed-complete-v1", "verified-unified-managed-complete-rich-v1"].contains(
     ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
 let package = Package(
     name: "PinkhaEngineHost",

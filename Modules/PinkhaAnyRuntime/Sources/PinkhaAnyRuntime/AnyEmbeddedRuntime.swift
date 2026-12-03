@@ -16,6 +16,9 @@ public enum AnyEmbeddedBuild: String, Sendable, Codable {
     case pinkhaNativeV1
     #if PINKHA_DUAL_ENGINE_RUNTIME
     case pinkhaUnifiedV1
+    #if PINKHA_MANAGED_COMPLETE_RICH_RUNTIME
+    case pinkhaUnifiedManagedCompleteRichV1
+    #endif
     #if PINKHA_MANAGED_COMPLETE_RUNTIME
     case pinkhaUnifiedManagedCompleteV1
     #endif
@@ -37,7 +40,9 @@ public enum AnyEmbeddedBuild: String, Sendable, Codable {
     case pinkhaManagedDocumentCandidateV1
 
     public static var linked: Self {
-        #if PINKHA_MANAGED_COMPLETE_RUNTIME
+        #if PINKHA_MANAGED_COMPLETE_RICH_RUNTIME
+        return .pinkhaUnifiedManagedCompleteRichV1
+        #elseif PINKHA_MANAGED_COMPLETE_RUNTIME
         return .pinkhaUnifiedManagedCompleteV1
         #elseif PINKHA_MANAGED_NETWORK_RUNTIME
         return .pinkhaUnifiedManagedNetworkV1
@@ -71,6 +76,9 @@ public enum AnyEmbeddedBuild: String, Sendable, Codable {
         case .pinkhaNativeV1: return true
         #if PINKHA_DUAL_ENGINE_RUNTIME
         case .pinkhaUnifiedV1: return true
+        #if PINKHA_MANAGED_COMPLETE_RICH_RUNTIME
+        case .pinkhaUnifiedManagedCompleteRichV1: return true
+        #endif
         #if PINKHA_MANAGED_COMPLETE_RUNTIME
         case .pinkhaUnifiedManagedCompleteV1: return true
         #endif
@@ -94,6 +102,10 @@ public enum AnyEmbeddedBuild: String, Sendable, Codable {
         case .pinkhaNativeV1: return "any v0.5.0-pinkha.1 "
         #if PINKHA_DUAL_ENGINE_RUNTIME
         case .pinkhaUnifiedV1: return "any " + PinkhaUnifiedRuntimeProfile.anyVersion + " "
+        #if PINKHA_MANAGED_COMPLETE_RICH_RUNTIME
+        case .pinkhaUnifiedManagedCompleteRichV1:
+            return "any " + PinkhaUnifiedManagedCompleteRichRuntimeProfile.anyVersion + " "
+        #endif
         #if PINKHA_MANAGED_COMPLETE_RUNTIME
         case .pinkhaUnifiedManagedCompleteV1:
             return "any " + PinkhaUnifiedManagedCompleteRuntimeProfile.anyVersion + " "

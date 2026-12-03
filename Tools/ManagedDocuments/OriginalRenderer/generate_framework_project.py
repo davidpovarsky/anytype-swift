@@ -16,20 +16,44 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 
+HISTORICAL_SOURCE_BINDINGS = {
+    "complete-v1-source-bindings-v1": {
+        "state": "HISTORICAL_SOURCE_TUPLE_NON_EXECUTABLE",
+        "sourceCommit": "ca191d161de1267aa33ff16ca6cc5b7de8a3dc45",
+        "generatorSHA256": "5f63cca967e4a3362b2332b5013a1e0eafc270c61611b60569b027f320425cb4",
+        "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedCompleteRuntimeProfile.swift",
+        "profileSHA256": "5511c205806f2badc325bc54f243469174544030d71635b8f5e4ab3b7736cd88",
+        "sourceBindings": [
+            {
+                "path": "Modules/ProtobufMessages/Package.swift",
+                "sha256": "657e81b6080842b246889feca5abd5cf6b5baa1d3d7f467bcef6cfb76ff577e3"
+            },
+            {
+                "path": "Modules/PinkhaAnyRuntime/Package.swift",
+                "sha256": "0254047ac77de82589f320d5196730410d998589566cc9d406d387cc2a08dc9d"
+            },
+            {
+                "path": "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
+                "sha256": "998103f52d8c40f4979391045900a709bb569df63c5fc964b7b8122bd11df453"
+            }
+        ]
+    }
+}
+
 NATIVE_PROFILES = {
     "verified-unified-managed-v1": {
         "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedRuntimeProfile.swift",
         "profileType": "PinkhaUnifiedManagedRuntimeProfile",
         "compilationCondition": "PINKHA_MANAGED_UNIFIED_RUNTIME",
         "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
-        "nativeSourceManifestSHA256": "33cf4cfc3822cd314033e01c3e20a50e830b4bd4f3f90e051e487cbec6127601",
+        "nativeSourceManifestSHA256": "33cf4cfc3822cd314033e01c3e20a50e830b4bd4f3f90e051e487cbec6127601"
     },
     "verified-unified-managed-source-v1": {
         "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedSourceRuntimeProfile.swift",
         "profileType": "PinkhaUnifiedManagedSourceRuntimeProfile",
         "compilationCondition": "PINKHA_MANAGED_SOURCE_RUNTIME",
         "nativeSourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
-        "nativeSourceManifestSHA256": "bb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a",
+        "nativeSourceManifestSHA256": "bb18b8efe025eb47360d02f53ab2446fd5f708c1f63930452d6fcc46c876035a"
     },
     "verified-unified-managed-complete-v1": {
         "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedCompleteRuntimeProfile.swift",
@@ -47,18 +71,49 @@ NATIVE_PROFILES = {
         "sourceBindings": [
             {
                 "path": "Modules/ProtobufMessages/Package.swift",
-                "sha256": "657e81b6080842b246889feca5abd5cf6b5baa1d3d7f467bcef6cfb76ff577e3",
+                "sha256": "9ac1380db42b2f23a16e204fd9dd017ba92d20edf301fe271d448ed8ebb1a734"
             },
             {
                 "path": "Modules/PinkhaAnyRuntime/Package.swift",
-                "sha256": "0254047ac77de82589f320d5196730410d998589566cc9d406d387cc2a08dc9d",
+                "sha256": "3b5eadcb4eac681423a96f2ebaf28509df65aca1e05e71051fede36baea8480e"
             },
             {
                 "path": "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
-                "sha256": "998103f52d8c40f4979391045900a709bb569df63c5fc964b7b8122bd11df453",
-            },
+                "sha256": "e9be88f6ebdb075c3e855c7a4f3fb6bbd147a541e10edd1bda504938f7ac4105"
+            }
         ],
+        "sourceBindingsVersion": "complete-v1-source-bindings-v2",
+        "sourceBindingsCompatibility": "Explicit new shared-source tuple; historical runtime identity is unchanged. No old runtime/UI qualification is transferred."
     },
+    "verified-unified-managed-complete-rich-v1": {
+        "profilePath": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedCompleteRichRuntimeProfile.swift",
+        "profileType": "PinkhaUnifiedManagedCompleteRichRuntimeProfile",
+        "compilationCondition": "PINKHA_MANAGED_COMPLETE_RICH_RUNTIME",
+        "nativeSourceCommit": "7fa218901fd30d56931903bb315c35dce34517b5",
+        "nativeSourceManifestSHA256": "1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7",
+        "nativeSourceProfileSHA256": "ef29d0c74faec4d3b95cdf4bbc207461a593627a5e84943d53898447a87839c6",
+        "nativeArtifactPath": "Dependencies/ManagedCompleteMiddleware/Lib.xcframework",
+        "nativeBinaryOwner": "ProtobufMessages.Lib",
+        "nativeEntryPoint": "MobileStartBoundWithManagedReadPolicy",
+        "nativeEntryPointArgumentCount": 8,
+        "abiCompilationCondition": "PINKHA_MANAGED_NETWORK_RUNTIME",
+        "expectedProfileSHA256": "1a4ddddf237f82663cfbd9f7221f59e2337dba737cca39f835918baf443240cd",
+        "sourceBindings": [
+            {
+                "path": "Modules/ProtobufMessages/Package.swift",
+                "sha256": "9ac1380db42b2f23a16e204fd9dd017ba92d20edf301fe271d448ed8ebb1a734"
+            },
+            {
+                "path": "Modules/PinkhaAnyRuntime/Package.swift",
+                "sha256": "3b5eadcb4eac681423a96f2ebaf28509df65aca1e05e71051fede36baea8480e"
+            },
+            {
+                "path": "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
+                "sha256": "e9be88f6ebdb075c3e855c7a4f3fb6bbd147a541e10edd1bda504938f7ac4105"
+            }
+        ],
+        "sourceBindingsVersion": "complete-rich-v1-source-bindings-v1"
+    }
 }
 MODULE = "PinkhaAnyOriginalEditor"
 HOST = MODULE + "Probe"
@@ -178,11 +233,17 @@ def main():
     if selector not in NATIVE_PROFILES:
         raise SystemExit("an explicit qualified managed artifact selector is required")
     complete_native_opt_in = os.environ.get("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE")
+    rich_native_opt_in = os.environ.get("PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE")
     if complete_native_opt_in not in (None, "0", "1"):
         raise SystemExit("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE must be absent, 0, or 1")
-    complete_native_acceptance = complete_native_opt_in == "1"
-    if complete_native_acceptance and selector != "verified-unified-managed-complete-v1":
-        raise SystemExit("complete editor native acceptance requires the exact managed complete artifact")
+    if rich_native_opt_in not in (None, "0", "1"):
+        raise SystemExit("PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE must be absent, 0, or 1")
+    rich_native_acceptance = rich_native_opt_in == "1"
+    complete_native_acceptance = complete_native_opt_in == "1" or rich_native_acceptance
+    if rich_native_acceptance and selector != "verified-unified-managed-complete-rich-v1":
+        raise SystemExit("rich editor native acceptance requires the exact managed rich artifact")
+    if complete_native_acceptance and selector != "verified-unified-managed-complete-v1" and not rich_native_acceptance:
+        raise SystemExit("complete editor native acceptance requires its exact artifact or explicit rich fixture")
     if complete_native_acceptance and "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift" not in args.test_source:
         raise SystemExit("complete editor native acceptance requires its explicit original UIKit test source")
     native_profile = dict(NATIVE_PROFILES[selector])
@@ -227,6 +288,14 @@ def main():
             "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedCompleteOriginalEditorMount.swift",
         ):
             tracked_bytes(repo / path)
+    if rich_native_acceptance:
+        for path in (
+            "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyManagedCompleteRichNativeAcceptance.swift",
+            "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralRichRead.swift",
+            "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralRichOperation.swift",
+            "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteRichInput.swift",
+        ):
+            tracked_bytes(repo / path)
     # A source-v1 artifact is a separate profile, never an alias for the retained
     # creation-v2 binary. This checks source declarations only; the Apple owner
     # must still verify the exact native artifact and linked runtime separately.
@@ -246,9 +315,13 @@ def main():
     if "sourceBindings" in native_profile:
         if sha(profile_bytes) != native_profile["expectedProfileSHA256"]:
             raise SystemExit("selected native profile body differs from the frozen contract")
+        actual_bindings = []
         for binding in native_profile["sourceBindings"]:
-            if sha(tracked_bytes(repo / binding["path"])) != binding["sha256"]:
+            actual_sha = sha(tracked_bytes(repo / binding["path"]))
+            if actual_sha != binding["sha256"]:
                 raise SystemExit("selected native profile binding differs: " + binding["path"])
+            actual_bindings.append({"path": binding["path"], "sha256": actual_sha})
+        native_profile["actualSourceBindings"] = actual_bindings
     native_profile["profileSHA256"] = sha(profile_bytes)
     native_profile["artifactAndRuntimeAcceptance"] = "NOT_VERIFIED_BY_GENERATOR"
     original = repo / "Anytype.xcodeproj/project.pbxproj"
@@ -410,6 +483,8 @@ def main():
             })
             if complete_native_acceptance and debug and kind in {"framework", "test"}:
                 settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] += " PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE"
+            if rich_native_acceptance and debug and kind in {"framework", "test"}:
+                settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] += " PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE"
             if kind == "framework":
                 settings.update({"MACH_O_TYPE": "mh_dylib", "DEFINES_MODULE": "YES",
                                  "SKIP_INSTALL": "NO", "BUILD_LIBRARY_FOR_DISTRIBUTION": "NO",
@@ -591,7 +666,9 @@ def main():
         "schemeSHA256": sha(scheme_bytes), "resolvedInput": resolved_record,
         "requiredEnvironment": {"PINKHA_ANY_NATIVE_ARTIFACT": selector,
             **({"PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE": "1"}
-               if complete_native_acceptance else {})},
+               if complete_native_acceptance else {}),
+            **({"PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE": "1"}
+               if rich_native_acceptance else {})},
         "selectedNativeProfile": native_profile,
         "excludedOriginalEntry": "Anytype/Sources/" + excluded_entry,
         "excludedApplicationResources": excluded_app_resources,

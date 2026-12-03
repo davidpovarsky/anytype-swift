@@ -2,7 +2,8 @@
 import Foundation
 import PackageDescription
 
-let managedCompleteRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-complete-v1"
+let managedCompleteRichRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-complete-rich-v1"
+let managedCompleteRuntime = managedCompleteRichRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-complete-v1"
 let managedNetworkRuntime = managedCompleteRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-network-v1"
 let managedStructuralRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-structural-v1"
 let managedSourceRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-source-v1"
@@ -54,7 +55,8 @@ let package = Package(
               + (managedSourceRuntime ? [.define("PINKHA_MANAGED_SOURCE_RUNTIME")] : [])
               + (managedStructuralRuntime ? [.define("PINKHA_MANAGED_STRUCTURAL_RUNTIME")] : [])
               + (managedNetworkRuntime ? [.define("PINKHA_MANAGED_NETWORK_RUNTIME")] : [])
-              + (managedCompleteRuntime ? [.define("PINKHA_MANAGED_COMPLETE_RUNTIME")] : []),
+              + (managedCompleteRuntime ? [.define("PINKHA_MANAGED_COMPLETE_RUNTIME")] : [])
+              + (managedCompleteRichRuntime ? [.define("PINKHA_MANAGED_COMPLETE_RICH_RUNTIME")] : []),
             linkerSettings: [
                 .linkedLibrary("c++"),
                 .linkedLibrary("resolv")
