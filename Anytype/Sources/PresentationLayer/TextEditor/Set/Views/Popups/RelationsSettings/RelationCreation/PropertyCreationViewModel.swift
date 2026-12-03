@@ -16,6 +16,7 @@ final class PropertyCreationViewModel: PropertyInfoCoordinatorViewOutput {
     var hasLookupFailure: Bool { nativeLookupFailed || existingLookupFailed }
     private var lastSearchText = ""
     private var activeSearch: UUID?
+    private var isActive = true
     let propertySelection = PinkhaPropertyPickerSelection()
     private var retryProperty: PropertyDetails?
 
@@ -49,12 +50,29 @@ final class PropertyCreationViewModel: PropertyInfoCoordinatorViewOutput {
         self.searchLoader = searchLoader ?? PinkhaPropertyPickerSearchLoader()
     }
 
+    func activate() {
+        isActive = true
+        propertySelection.activate()
+    }
+
+    func deactivate() {
+        isActive = false
+        activeSearch = nil
+        rows = []
+        nativeLookupFailed = false
+        existingLookupFailed = false
+        isSearching = true
+        retryProperty = nil
+        propertySelection.deactivate()
+        dismiss = nil
+    }
+
     func isInstalledButHidden(_ relationId: String) -> Bool {
         data.hiddenRelationsIds.contains(relationId)
     }
     
     func search(text: String) async {
-        guard !Task.isCancelled else { return }
+        guard isActive, !Task.isCancelled else { return }
         let request = UUID()
         activeSearch = request
         lastSearchText = text
@@ -105,12 +123,13 @@ final class PropertyCreationViewModel: PropertyInfoCoordinatorViewOutput {
     }
     
     func retryNativeLookup() async {
+        guard isActive, !Task.isCancelled else { return }
         searchLoader.invalidate(spaceId: data.spaceId)
         await search(text: lastSearchText)
     }
 
     func onRowTap(_ row: PropertySearchData) async {
-        guard !propertySelection.isRunning else { return }
+        guard isActive, !propertySelection.isRunning, !Task.isCancelled else { return }
         switch row {
         case .existing(let details):
             retryProperty = details
@@ -149,7 +168,7 @@ final class PropertyCreationViewModel: PropertyInfoCoordinatorViewOutput {
     }
     
     func onNewPropertyTap(name: String) {
-        guard !propertySelection.isRunning else { return }
+        guard isActive, !propertySelection.isRunning else { return }
         propertySelection.clearFailure()
         retryProperty = nil
         newPropertyData = PropertyInfoData(

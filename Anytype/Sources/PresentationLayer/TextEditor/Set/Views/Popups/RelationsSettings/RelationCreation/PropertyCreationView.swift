@@ -37,7 +37,11 @@ struct PropertyCreationView: View {
                     .background(Color.Background.primary)
                 }
             }
-            .onAppear { model.dismiss = dismiss }
+            .onAppear {
+                model.activate()
+                model.dismiss = dismiss
+            }
+            .onDisappear { model.deactivate() }
             .sheet(item: $model.newPropertyData) {
                 PropertyInfoCoordinatorView(data: $0, output: model)
                     .mediumPresentationDetents()

@@ -734,3 +734,49 @@ does not force a native RPC to stop and does not diagnose the old T2-L relaunch
 storage timeout. Rollback restores only the whole original helper, removes
 this one new test file, and reverses this exact register append. Existing
 histories and acceptance receipts remain retained.
+
+
+## 2026-12-03 — Properties picker and canonical identity lifetime
+
+PINKHA-FINAL-02 continues the owner's explicitly authorized execution from
+`dfed8b31e11e0358d8199032fb2fc2fc14a541ac`. Fresh upstream `develop` was read as
+`7f4faf14b1d14274564a182c223d408527ce028f`. The original upstream-owned
+RelationCreation/`PropertyCreationView.swift` and `PropertyCreationViewModel.swift`
+remain the actual picker and actions. Their current upstream blobs are
+`eccb0a091dc85495c394dd4b53c234c687a8aa5d` and
+`ced751ce229c212cca4c69bd37d467732233ead9`, respectively.
+
+The two narrow original hooks bind appearance/disappearance to the existing
+downstream selection owner and invalidate retired search publication. An external
+wrapper cannot observe this picker's pending action owner or its private query
+token. No replacement sheet, editor, styling, property mutations, Type behavior,
+canonical storage or SDK is introduced. The original nested new-property
+coordinator remains unchanged.
+
+The downstream `PinkhaPropertyPickerSelection` keeps an unsettled native mutation
+serialized across retirement/reappearance while suppressing its retired callback,
+dismissal and error. Completing that mutation is not described as rollback.
+`PinkhaTorahPropertyPolicy.IdentityStore` now associates each asynchronous lookup
+with its token; invalidation or a current cached manifest retires the old token and
+cancels its task outside the lock. A noncooperative old provider cannot publish
+obsolete canonical IDs, remove a newer task, or return its obsolete result as a
+current known identity. Existing synchronous public APIs, source lookup and
+manifest identity rules are retained.
+
+Only existing source-map rows 121, 122, 123 and 129 (zero based) receive current
+replacement/dependency hashes and an appended validation note; all 156 rows and
+their historical evidence remain. Five new hosted test methods / ten cases are
+appended to the two existing test files without changing their prior bodies.
+They cover closed/reopened picker success/error/search, per-Space and global
+identity invalidation in both completion orders, and a cached manifest overtaking
+an outstanding provider.
+
+Source implementation and immutable publication are separate from actual hosted
+compilation, simulator UI, persistence and physical-device acceptance. Those
+results remain NOT_RUN at source publication. The exact files/selectors and the
+retained C14 and Properties postflight obligations are recorded in
+`docs/validation/20261203-final02-properties-lifecycle/README.md`.
+
+Rollback reverses this scoped commit and the four corresponding map changes;
+it does not discard current parallel work, erase user data or relabel prior
+Properties/T4 failures.

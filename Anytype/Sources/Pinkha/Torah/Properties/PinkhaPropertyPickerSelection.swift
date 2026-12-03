@@ -9,6 +9,21 @@ import OSLog
 final class PinkhaPropertyPickerSelection {
     private(set) var isRunning = false
     private(set) var failed = false
+    private var isActive = true
+    private var presentationID = UUID()
+
+    /// A suspended native write may finish after the picker closes. Retire only
+    /// its UI owner; keep serialization until the original operation settles.
+    func deactivate() {
+        guard isActive else { return }
+        isActive = false
+        presentationID = UUID()
+        failed = false
+    }
+
+    func activate() {
+        isActive = true
+    }
 
     private static let logger = Logger(subsystem: "com.anytype.pinkha", category: "PropertyPickerSelection")
 
@@ -24,7 +39,8 @@ final class PinkhaPropertyPickerSelection {
         publishSuccess: @MainActor () -> Void = {},
         action: @MainActor () async throws -> Void
     ) async -> Bool {
-        guard !isRunning, !Task.isCancelled else { return false }
+        guard isActive, !isRunning, !Task.isCancelled else { return false }
+        let owner = presentationID
         isRunning = true
         failed = false
         let correlationID = UUID().uuidString
@@ -34,12 +50,12 @@ final class PinkhaPropertyPickerSelection {
             try await action()
             // Cancellation cannot undo a completed mutation, but its former
             // consumer must not publish selection or dismiss another screen.
-            if !Task.isCancelled { publishSuccess() }
+            if isActive, presentationID == owner, !Task.isCancelled { publishSuccess() }
             return true
         } catch is CancellationError {
             return false
         } catch {
-            guard !Task.isCancelled else { return false }
+            guard isActive, presentationID == owner, !Task.isCancelled else { return false }
             failed = true
             let failure = error as NSError
             Self.logger.error("Property selection failed correlation=\(correlationID, privacy: .public) space=\(spaceID, privacy: .private(mask: .hash)) object=\(objectID, privacy: .private(mask: .hash)) property=\(propertyID, privacy: .private(mask: .hash)) domain=\(failure.domain, privacy: .public) code=\(failure.code)")

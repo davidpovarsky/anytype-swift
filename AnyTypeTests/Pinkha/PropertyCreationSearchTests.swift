@@ -632,3 +632,184 @@ private final class InvalidatingPickerPropertyStorage: PropertyDetailsStoragePro
     func stopSubscription() async {}
     func prepareData(spaceId: String) async {}
 }
+
+@MainActor
+extension PropertyCreationSearchTests {
+    @Test("A picker closed during search cannot publish late rows, errors, or retry shared state", arguments: [false, true])
+    func retiredPickerRejectsLateSearch(reopen: Bool) async {
+        let loader = SuspendedPropertyPickerLoader()
+        let model = makeModel(loader)
+        let pending = Task { await model.search(text: "retired") }
+        await loader.waitForRequest("retired")
+        model.deactivate()
+        await model.retryNativeLookup()
+        #expect(loader.invalidatedSpaces.isEmpty)
+        #expect(loader.calls == ["retired"])
+        if reopen { model.activate() }
+        loader.finish("retired", properties: [property("stale")], nativeFailed: true)
+        await pending.value
+        #expect(existingIDs(model).isEmpty)
+        #expect(!model.hasLookupFailure)
+
+        guard reopen else { return }
+        let current = Task { await model.search(text: "current") }
+        await loader.waitForRequest("current")
+        loader.finish("current", properties: [property("current")])
+        await current.value
+        #expect(existingIDs(model) == ["current"])
+        #expect(!model.isSearching && !model.hasLookupFailure)
+    }
+}
+
+@MainActor
+@Suite("Property identity lookup ownership", .timeLimit(.minutes(1)))
+struct PropertyIdentityLookupOwnershipTests {
+    @Test("Invalidation fences obsolete identity reads before and after replacement completion", arguments: [
+        "space-old-first", "space-current-first", "all-old-first", "all-current-first"
+    ])
+    func invalidatedIdentityCannotReplaceCurrentLookup(mode: String) async throws {
+        let bootstrap = ControlledIdentityBootstrap()
+        let policy = PinkhaTorahPropertyPolicy(bootstrapService: bootstrap)
+        let staleManifest = manifest(prefix: "stale")
+        let currentManifest = manifest(prefix: "current")
+        let expected = InternalIdentityStatus.known(try #require(PinkhaInternalPropertyIdentities(manifest: currentManifest)))
+        let older = Task { await policy.awaitInternalIdentity(spaceId: "identity-space") }
+        do { try await bootstrap.probe.waitForRead(1) }
+        catch {
+            await bootstrap.probe.cancelOutstanding()
+            _ = await older.value
+            throw error
+        }
+        policy.invalidateCache(spaceId: mode.hasPrefix("all") ? nil : "identity-space")
+        let current = Task { await policy.awaitInternalIdentity(spaceId: "identity-space") }
+        do { try await bootstrap.probe.waitForRead(2) }
+        catch {
+            await bootstrap.probe.cancelOutstanding()
+            _ = await older.value
+            _ = await current.value
+            throw error
+        }
+
+        if mode.hasSuffix("old-first") {
+            await bootstrap.probe.finish(1, manifest: staleManifest)
+            if case .known = await older.value {
+                Issue.record("An invalidated identity request returned an obsolete authoritative identity")
+            }
+            #expect(policy.internalIdentityStatus(spaceId: "identity-space") == .loading)
+            await bootstrap.probe.finish(2, manifest: currentManifest)
+            #expect(await current.value == expected)
+        } else {
+            await bootstrap.probe.finish(2, manifest: currentManifest)
+            #expect(await current.value == expected)
+            await bootstrap.probe.finish(1, manifest: staleManifest)
+            if case .known = await older.value {
+                Issue.record("A late identity request returned obsolete canonical property IDs")
+            }
+        }
+        #expect(policy.internalIdentityStatus(spaceId: "identity-space") == expected)
+        #expect(await bootstrap.probe.calls == 2)
+    }
+
+    @Test("A current cached manifest retires an older asynchronous identity provider")
+    func currentManifestSupersedesPendingIdentity() async throws {
+        let bootstrap = ControlledIdentityBootstrap()
+        let policy = PinkhaTorahPropertyPolicy(bootstrapService: bootstrap)
+        let currentManifest = manifest(prefix: "cached")
+        let expected = InternalIdentityStatus.known(try #require(PinkhaInternalPropertyIdentities(manifest: currentManifest)))
+        let pending = Task { await policy.awaitInternalIdentity(spaceId: "identity-space") }
+        do { try await bootstrap.probe.waitForRead(1) }
+        catch {
+            await bootstrap.probe.cancelOutstanding()
+            _ = await pending.value
+            throw error
+        }
+        bootstrap.setCached(currentManifest)
+        #expect(policy.internalIdentityStatus(spaceId: "identity-space") == expected)
+        bootstrap.setCached(nil)
+        await bootstrap.probe.finish(1, manifest: manifest(prefix: "stale"))
+        if case .known = await pending.value {
+            Issue.record("A retired provider returned identity superseded by the current cached manifest")
+        }
+        #expect(policy.internalIdentityStatus(spaceId: "identity-space") == expected)
+        #expect(await bootstrap.probe.calls == 1)
+    }
+
+    private func manifest(prefix: String) -> PinkhaSpaceManifest {
+        .init(spaceId: "identity-space", orderPropertyId: prefix + "-order-id",
+              orderPropertyKey: prefix + "-order-key",
+              documentAssociationsPropertyId: prefix + "-canonical-id",
+              documentAssociationsPropertyKey: prefix + "-canonical-key")
+    }
+}
+
+private final class ControlledIdentityBootstrap: PinkhaSpaceBootstrapServiceProtocol, @unchecked Sendable {
+    let probe = ControlledIdentityReads()
+    private let lock = NSLock()
+    private var cached: PinkhaSpaceManifest?
+
+    func bootstrapSpace(spaceId: String) async throws -> PinkhaSpaceManifest {
+        // Deliberately ignore cancellation at this service boundary. Production
+        // identity ownership must still reject this obsolete provider's result.
+        try await probe.read()
+    }
+
+    func manifest(forSpaceId spaceId: String) -> PinkhaSpaceManifest? {
+        lock.lock()
+        defer { lock.unlock() }
+        return cached?.spaceId == spaceId ? cached : nil
+    }
+
+    func isBootstrapped(spaceId: String) -> Bool { manifest(forSpaceId: spaceId) != nil }
+
+    func setCached(_ manifest: PinkhaSpaceManifest?) {
+        lock.lock()
+        cached = manifest
+        lock.unlock()
+    }
+}
+
+private actor ControlledIdentityReads {
+    private(set) var calls = 0
+    private var pending: [Int: CheckedContinuation<PinkhaSpaceManifest, any Error>] = [:]
+    private var observers: [Int: CheckedContinuation<Void, any Error>] = [:]
+
+    func read() async throws -> PinkhaSpaceManifest {
+        calls += 1
+        let ordinal = calls
+        return try await withCheckedThrowingContinuation { continuation in
+            pending[ordinal] = continuation
+            observers.removeValue(forKey: ordinal)?.resume()
+        }
+    }
+
+    func waitForRead(_ ordinal: Int) async throws {
+        guard pending[ordinal] == nil else { return }
+        let deadline = Task {
+            do { try await Task.sleep(for: .seconds(10)) } catch { return }
+            failWaiter(ordinal)
+        }
+        defer { deadline.cancel() }
+        try await withCheckedThrowingContinuation { observers[ordinal] = $0 }
+    }
+
+    func finish(_ ordinal: Int, manifest: PinkhaSpaceManifest) {
+        guard let continuation = pending.removeValue(forKey: ordinal) else {
+            Issue.record("Expected identity provider was not pending")
+            return
+        }
+        continuation.resume(returning: manifest)
+    }
+
+    func cancelOutstanding() {
+        let calls = Array(pending.values)
+        let waiters = Array(observers.values)
+        pending.removeAll()
+        observers.removeAll()
+        for call in calls { call.resume(throwing: CancellationError()) }
+        for waiter in waiters { waiter.resume(throwing: CancellationError()) }
+    }
+
+    private func failWaiter(_ ordinal: Int) {
+        observers.removeValue(forKey: ordinal)?.resume(throwing: PickerNativeReadDeadline())
+    }
+}
