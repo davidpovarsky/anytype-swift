@@ -101,3 +101,26 @@ GitHub object `383414e63a89f43ad4fe52a4d471871b92aba2fb`. Intermittent SentinelX
 MCP errors prevented reliable continuation there, so immutable publication used
 the connected GitHub API on the owned branch. No force-push or shared final ref
 mutation is involved.
+
+## Creation confirmation follow-up
+
+The original creation sheet launches its native asynchronous create and dismisses
+immediately. Its coordinator has a weak output, so checking the current sheet
+item would incorrectly discard valid native completion. The picker now retains
+one downstream confirmation relay per request; deactivation, another creation,
+or selecting an existing property retires the old owner. A current callback may
+complete after inner-sheet dismissal and publishes only once.
+
+Additional original App tests:
+
+| Suite | Method | Cases |
+| --- | --- | ---: |
+| PropertyCreationSearchTests | retiredPickerRejectsNewPropertyConfirmation | 1 |
+| PropertyCreationSearchTests | creationCoordinatorCannotConfirmIntoReplacement | 2 |
+
+The second method drives the actual original `PropertyInfoCoordinatorViewModel`
+with its actual weak-output protocol. It holds the old output to exercise a late
+callback after same-presentation replacement or picker deactivate/reactivate,
+checks valid completion after the new child sheet dismisses, and rejects a second
+completion. These add to the first commit's five methods/ten cases: **seven new
+methods/thirteen cases**, all **NOT_RUN** until retained native results exist.

@@ -813,3 +813,60 @@ private actor ControlledIdentityReads {
         observers.removeValue(forKey: ordinal)?.resume(throwing: PickerNativeReadDeadline())
     }
 }
+
+@MainActor
+extension PropertyCreationSearchTests {
+    @Test("A creation coordinator cannot publish into its retired property picker")
+    func retiredPickerRejectsNewPropertyConfirmation() {
+        var selected: [(id: String, isNew: Bool)] = []
+        let model = PropertyCreationViewModel(data: .init(
+            objectId: "picker-object", spaceId: "picker-space", excludedRelationsIds: [],
+            target: .library, onRelationSelect: { selected.append(($0.id, $1)) }
+        ), searchLoader: SuspendedPropertyPickerLoader())
+
+        model.deactivate()
+        model.didPressConfirm(property("retired"))
+        #expect(selected.isEmpty)
+
+        model.activate()
+        model.didPressConfirm(property("current"))
+        #expect(selected.map { $0.id } == ["current"])
+        #expect(selected.allSatisfy { $0.isNew })
+    }
+}
+
+@MainActor
+extension PropertyCreationSearchTests {
+    @Test("Native creation confirmations belong to one child request across dismissal and reopening", arguments: [false, true])
+    func creationCoordinatorCannotConfirmIntoReplacement(reopen: Bool) throws {
+        var selected: [(id: String, isNew: Bool)] = []
+        let model = PropertyCreationViewModel(data: .init(
+            objectId: "picker-object", spaceId: "picker-space", excludedRelationsIds: [],
+            target: .library, onRelationSelect: { selected.append(($0.id, $1)) }
+        ), searchLoader: SuspendedPropertyPickerLoader())
+        model.onNewPropertyTap(name: "older")
+        let oldData = try #require(model.newPropertyData)
+        let oldOutput = try #require(model.newPropertyOutput)
+        let oldCoordinator = PropertyInfoCoordinatorViewModel(data: oldData, output: oldOutput)
+        // The original child dismisses immediately, before its async create completes.
+        model.newPropertyData = nil
+        if reopen {
+            model.deactivate()
+            model.activate()
+        }
+        model.onNewPropertyTap(name: "current")
+        let currentData = try #require(model.newPropertyData)
+        let currentOutput = try #require(model.newPropertyOutput)
+        let currentCoordinator = PropertyInfoCoordinatorViewModel(data: currentData, output: currentOutput)
+        oldCoordinator.didPressConfirm(property("retired"))
+        oldOutput.didPressConfirm(property("also-retired"))
+        #expect(selected.isEmpty)
+
+        model.newPropertyData = nil
+        currentCoordinator.didPressConfirm(property("current"))
+        currentOutput.didPressConfirm(property("duplicate"))
+        #expect(selected.map { $0.id } == ["current"])
+        #expect(selected.allSatisfy { $0.isNew })
+        #expect(model.newPropertyOutput == nil)
+    }
+}

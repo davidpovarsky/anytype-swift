@@ -43,7 +43,7 @@ struct PropertyCreationView: View {
             }
             .onDisappear { model.deactivate() }
             .sheet(item: $model.newPropertyData) {
-                PropertyInfoCoordinatorView(data: $0, output: model)
+                PropertyInfoCoordinatorView(data: $0, output: model.newPropertyOutput)
                     .mediumPresentationDetents()
             }
     }

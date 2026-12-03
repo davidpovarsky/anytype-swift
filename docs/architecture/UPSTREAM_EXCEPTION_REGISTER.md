@@ -780,3 +780,21 @@ retained C14 and Properties postflight obligations are recorded in
 Rollback reverses this scoped commit and the four corresponding map changes;
 it does not discard current parallel work, erase user data or relabel prior
 Properties/T4 failures.
+
+### FINAL02 property creation confirmation ownership follow-up
+
+The original `PropertyInfoView` calls `didTapAddButton()` and immediately
+`dismiss()`; its async view model later calls the coordinator's weak output.
+Therefore sheet-item presence is not a valid completion requirement. The native
+coordinator signature and creation/write paths remain unchanged. The original
+picker retains one downstream `PinkhaPropertyPickerConfirmation` per request,
+passes it to the existing sheet, and retires its UUID owner on picker deactivation
+or replacement by another creation/selection. An active current confirmation is
+published once even after the inner sheet has dismissed; an old owner cannot
+publish after reopening. The direct model output also rejects an inactive picker.
+
+Two additive real VM/coordinator tests (three cases) preserve the initial five
+methods/ten cases, for seven new methods/thirteen cases total. Execution remains
+NOT_RUN pending the shared original App test target. This does not establish
+native write persistence, C14 admission, runtime sheet lifecycle or physical-device
+acceptance. No original creation coordinator files were modified.
