@@ -31,7 +31,8 @@ CONSUMER_BRANCH = "codex/chatgpt-wave15-hanlin-consumer-20261119"
 UI_RESUME_BRANCH = "codex/chatgpt-wave15-ui-resume-20261119"
 SHARED_BRANCH = "codex/chatgpt-wave15-shared-20261121"
 CONTINUATION_BRANCH = "codex/chatgpt-wave15-acceptance-continuation-20261122"
-APPROVED_BRANCHES = (BRANCH, CONSUMER_BRANCH, UI_RESUME_BRANCH, SHARED_BRANCH, CONTINUATION_BRANCH)
+FINAL_BRANCH = "codex/chatgpt-wave15-final-20261125"
+APPROVED_BRANCHES = (BRANCH, CONSUMER_BRANCH, UI_RESUME_BRANCH, SHARED_BRANCH, CONTINUATION_BRANCH, FINAL_BRANCH)
 EDITOR_DEVICE_PREFERENCES_TIMEOUT_SECONDS = 120
 LANES = {
     "hanlin-selection": {
@@ -54,6 +55,19 @@ LANES = {
     "quote-drop": {
         "suite": "PinkhaTorahQuoteAcceptanceUITests",
         "methods": ["testNativeQuoteUndoRedoDragAndRelaunch"],
+        "preparation": "SimulatorAcceptancePreparationTests/prepareRealUIFixture",
+        "preparation_environment": {"PINKHA_SIMULATOR_ACCEPTANCE_PREPARATION": "1", "PINKHA_SIMULATOR_UI_DISPOSABLE": "1"},
+        "fixture": "pinkha-simulator-ui27-fixture.json",
+    },
+    "authoring": {
+        "suite": "PinkhaAuthoringAcceptanceUITests",
+        "methods": [
+            "testBasketAndAnchoredQuestionSurviveColdRelaunch",
+            "testFootnoteNavigationAndNativeUndo",
+            "testOriginalQuickCaptureDraftSurvivesColdRelaunch",
+            "testNativeExportFilesAndShareControls",
+            "testNativeLockDisablesResearchWrites",
+        ],
         "preparation": "SimulatorAcceptancePreparationTests/prepareRealUIFixture",
         "preparation_environment": {"PINKHA_SIMULATOR_ACCEPTANCE_PREPARATION": "1", "PINKHA_SIMULATOR_UI_DISPOSABLE": "1"},
         "fixture": "pinkha-simulator-ui27-fixture.json",
@@ -165,7 +179,7 @@ def nonempty(value, name):
 
 def fixture_environment(lane, value, language, observed_device_language=None):
     nonempty(value.get("spaceId"), "Space")
-    if lane in {"inspector", "inspector-search", "quote-drop", "properties", "properties-set"}:
+    if lane in {"inspector", "inspector-search", "quote-drop", "authoring", "properties", "properties-set"}:
         docs = value.get("universalDocuments", {})
         page = nonempty(docs.get("page"), "Page")
         source = nonempty(value.get("manySourcesDocument"), "source document")
@@ -644,6 +658,11 @@ def execute(args, receipt, *, build_context=None, sdk06_original_native=None):
                                                datetime.now(timezone.utc).timestamp(), raw_fixture)
     else:
         environment = fixture_environment(args.lane, fixture, args.language, observed_device_language)
+    if args.lane == "authoring":
+        # This is the actual disposable container observed above after native
+        # preparation, never a caller-supplied export path or replacement seed.
+        require(container.is_dir(), "Original prepared app container is missing")
+        environment["PINKHA_AUTHORING_APP_DATA_CONTAINER"] = str(container.resolve(strict=True))
     if args.lane == "canonical-properties":
         environment.update(property_environment(evidence / "preparation", fixture["spaceId"]))
     shared.write(evidence / "fixture-ids.json", fixture)

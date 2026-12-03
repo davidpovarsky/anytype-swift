@@ -1,0 +1,13 @@
+{
+  "schema": "pinkha-authoring-controller-controls/1",
+  "startedAt": 1796340650.740185,
+  "originalBlob": "ebd14014bfbffe0698bec2772899726bd018a325",
+  "candidateBlob": "e796d7b865af04486b731e8812637fb00668b838",
+  "testBlob": "3578efcbcf3c57a5caa4c7a58f679b379d17c840",
+  "python": "Python 3.9.6",
+  "prior": "R1 module import failed missing original PinkhaNativeDerived path; retained, no test method executed. R2 supplies original sibling dependency path; assertions unchanged.",
+  "scope": "Original full Python module and actual source dependencies; controller controls only, no native/App/UI PASS.",
+  "exit": 1,
+  "finishedAt": 1796340650.899106,
+  "log": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-final02-20261203/evidence/authoring-controller/r2/test_authoring_selection.py\", line 18, in <module>\n    original = load(\"original_wave15\", original_path)\n  File \"/Users/m1/builds/pinkha-final02-20261203/evidence/authoring-controller/r2/test_authoring_selection.py\", line 15, in load\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 850, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"/Users/m1/builds/pinkha-final02-20261203/source/Tools/PinkhaSimulatorGate/run_wave15_acceptance.py\", line 19, in <module>\n    import run_ui27 as shared\n  File \"/Users/m1/builds/pinkha-final02-20261203/source/Tools/PinkhaSimulatorGate/run_ui27.py\", line 14, in <module>\n    from build_custom_heart import command, digest, git, contains\nModuleNotFoundError: No module named 'build_custom_heart'\n"
+}
