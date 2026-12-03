@@ -86,3 +86,35 @@ It exists on both the owned Mac1 build path and the Google Quality Lab run path.
 The separate archive receipt records the explicit restore/readback result. No existing product/native evidence, resident TaskStream run, active SDK build or release owner output was removed.
 
 The final authority packet is 280819B/SHA25624059d7b56b142e3ea5072b648fbb373557778d56199886664c467d76e46b0f5. It nests prior evidence and current18 native receipts; see authority-evidence-index.json and authority-archive-readback.json. No prior evidence is deleted.
+
+
+## Published original native distribution intake
+
+The current consumer source is the publicly verified original Hanlin distribution
+`73ff7415a09fa4884ac7dc7447e9a76a6b5c8548`, product parent
+`70799b0dbd44378aa49c694e8078d62b312f3c46`. Its only product change after the
+reviewed a4a Kit-fc4 source is the genuine published native catalog. The consumer
+descriptor protects the catalog's exact Git blob, byte length and SHA-256. All
+26 generator inputs, all 16 native recipe inputs, unchanged original bootstrap
+and reviewed execution bodies were read from immutable source objects. The
+public release catalog digest also matches. Ten affected consumer source-binding
+tests passed at 23:21:53 UTC; no generator, installer or native producer was run
+by this lane. This source intake does not establish installed SDK or full native
+product acceptance.
+
+The retained 18 real SQLite tests remain bound to their unchanged original
+source and consumer files. Their exact two production files and two test files
+are present unchanged in the composed d66 candidate/tree cc12. Three files
+combined during that merge passed actual Swift syntax parsing at 23:10:30 UTC;
+this does not claim type checking, UIKit runtime or cross-app acceptance.
+
+A final bounded read of canonical store/P3 and the original authority handoff
+found the existing InstallationFactory API but no later genuine common-principal,
+entitled-container and original receiving-scene/renderer supplier. The typed
+Pinkha injection route is implemented. Its default nil means local new chat;
+it does not establish shared UUID/history/sidebar use between installed apps.
+See the authority handoff receipt for the exact original-owner dependency.
+
+The 34 immutable Git blobs acknowledged by GitHub cover the preceding evidence
+and code tranches plus all three d66 combined files. This helper changed no
+remote ref; the existing root owner publishes the actual composed candidate.

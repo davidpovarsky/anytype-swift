@@ -1,0 +1,26 @@
+{
+  "schema": "pinkha-original-shared-history-authority-handoff-review-v1",
+  "atUTC": "2026-12-03T23:22:40.951692+00:00",
+  "originalSource": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "sourceAPIs": [
+    "HanlinSharedHistoryInstallationFactory(sceneID) async throws -> HanlinSharedHistoryInstallation",
+    "HanlinSharedHistoryInstallation(store:access:applications:migratedConversationIDs:conversationView:openSource:)"
+  ],
+  "lastAuthorityOwnerTask": "1221080523101007",
+  "lastAuthorityOwnerUpdateUTC": "2026-12-03T18:41:16.683Z",
+  "latestCanonicalStoreTask": "1221075811016205",
+  "latestProducerTask": "1221075810967698",
+  "settingsSource": "784962fdf88eb826d854872fa72998a72f0dda66",
+  "finding": "Existing original APIs are present. No newer canonical authenticated account/workspace issuer and participating-host deployment/receiving-scene factory was handed off in the bounded latest owner read. Provider credential-record identity is not canonical conversation principal authority.",
+  "consumerRoute": "AnyNativePresentationSession/AnyNativeRootView -> AnyLibraryPresentation.SharedHanlinConversationProvider -> AnyDocumentPresentation -> original modal and same Inspector Sheet",
+  "nilProviderMeaning": "A new local conversation only; not shared-history acceptance",
+  "requiredOriginalSupplier": [
+    "Live verified canonical account/workspace mapping and revocation events",
+    "Entitled common conversation URL and same original SQLite store/access instance",
+    "Fresh authenticated original Host/Session for actual receiving scene",
+    "Trusted application registry and original shared-transcript renderer/continuation",
+    "All original writer participation and durable cutover activation"
+  ],
+  "sharedCrossApplicationAcceptance": "NOT_RUN",
+  "newAuthOrEngineImplemented": false
+}

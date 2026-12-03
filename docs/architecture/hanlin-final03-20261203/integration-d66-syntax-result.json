@@ -1,0 +1,44 @@
+{
+  "scope": "exact merged three original Swift files syntax only; no typecheck/native runtime",
+  "started_at": "2026-12-03T23:10:28.913350+00:00",
+  "finished_at": "2026-12-03T23:10:30.679255+00:00",
+  "returncode": 0,
+  "output": "",
+  "source": {
+    "commit": "d66df839b30a30331e4d798f095aeed2bdb42355",
+    "tree": "cc12cf18075cad329094fc5bdbafb01d00a10d7a",
+    "files": {
+      "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift": {
+        "blob": "be73e2231cccdff35f85e0d016862f343aaaedbc",
+        "sha256": "fbc715822329df12c038562fdfb2be575d48898fbecd3bfe27384bb2a6556173",
+        "bytes": 24862
+      },
+      "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift": {
+        "blob": "a9dcc890778c978eb79b8757bad42b9438c0d508",
+        "sha256": "5bbb98ac7f446e80cb79495b874f3c9f5188514019f7b28454c2fef18b5f979b",
+        "bytes": 31004
+      },
+      "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeEditor.swift": {
+        "blob": "7f7c7a76743fe9d56f19d0bfc965cd9bfe9c3913",
+        "sha256": "170209ae5366e6fe558ebd477a153443225bdfaa59f0810a59870aa237501c47",
+        "bytes": 64357
+      }
+    },
+    "archive_sha256": "88aeb9d4b0bb79d67c7eef1ca1b87d867c13d23eff5e2f8d645840c61ebf2233",
+    "archive_bytes": 27320
+  },
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk",
+    "-module-cache-path",
+    "/Users/m1/builds/pinkha-final03-hanlin-20261203/ui-module-cache",
+    "/Users/m1/builds/pinkha-final03-hanlin-20261203/integration-d66/AnyNativeEditor.swift",
+    "/Users/m1/builds/pinkha-final03-hanlin-20261203/integration-d66/EditorPageViewModel.swift",
+    "/Users/m1/builds/pinkha-final03-hanlin-20261203/integration-d66/TextBlockContentView.swift"
+  ]
+}
