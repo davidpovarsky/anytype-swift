@@ -163,6 +163,25 @@ public final class AnyManagedCompleteOriginalEditorMount {
             onAssetEvent: onAssetEvent, onAssetChange: onChange)
     }
 
+    /// One original mounted editor with independently checked rich and asset
+    /// operations. This is the ordinary authenticated Store path, never a native
+    /// acceptance exception. The explicit epoch comes from a genuine current read.
+    public static func openRichAssets(
+        workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference, epochCID: String,
+        host: AnyManagedOriginalEditorHost, displayTitle: String,
+        assetPolicy: AnyManagedOriginalAssetPolicy = .readOnly,
+        onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in },
+        onAssetChange: @escaping @MainActor (AnyManagedOriginalAssetRetainedState) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace, reference: reference,
+            mode: .richAssets, assetEpochCID: epochCID, assetPolicy: assetPolicy)
+        return try await assemble(reference: reference, workspace: workspace, provider: provider,
+            host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: onChange,
+            onAssetEvent: onAssetEvent, onAssetChange: onAssetChange)
+    }
+
     #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
     static func openForManagedCompleteRichNativeAcceptance(
         reference: UnifiedDocumentReference, workspace: AnyNativeManagedWorkspace,
@@ -266,7 +285,7 @@ public final class AnyManagedCompleteOriginalEditorMount {
             lifetime.hostInteraction = interaction
             let unavailable = ManagedAnyUnavailableServices()
             let input = ManagedAnyCompleteInputReceiver(document: document, owner: owner, host: host)
-            let assetMedia = provider.mode == .assets ? ManagedAnyCompleteAssetMedia(
+            let assetMedia = provider.mode.includesAssets ? ManagedAnyCompleteAssetMedia(
                 document: document, provider: provider, owner: owner, receiver: input, host: host) : nil
             lifetime.assetMedia = assetMedia
             let presentation = EditorPreparedPresentation(

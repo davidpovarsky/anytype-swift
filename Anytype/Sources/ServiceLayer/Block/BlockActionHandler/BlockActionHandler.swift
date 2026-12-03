@@ -191,9 +191,9 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func checkbox(selected: Bool, blockId: String) {
+        if startRichCommand(.checked(selected), blockIDs: [blockId]) { return }
         guard permitsOriginalAction("checkbox") else { return }
 
-        if startRichCommand(.checked(selected), blockIDs: [blockId]) { return }
         service.checked(blockId: blockId, newValue: selected)
     }
     
@@ -206,9 +206,9 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func setAlignment(_ alignment: LayoutAlignment, blockIds: [String], route: AnalyticsEventsRouteKind?) {
+        if startRichCommand(.alignment(alignment), blockIDs: blockIds) { return }
         guard permitsOriginalAction("setAlignment") else { return }
 
-        if startRichCommand(.alignment(alignment), blockIDs: blockIds) { return }
         AnytypeAnalytics.instance().logSetAlignment(alignment, isBlock: blockIds.isNotEmpty, route: route)
         Task {
             try await blockService.setAlign(objectId: document.objectId, blockIds: blockIds, alignment: alignment)
@@ -223,7 +223,9 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     
     func delete(blockIds: [String]) {
         #if PINKHA_MANAGED_ORIGINAL_EDITOR
-        if let managedAssets {
+        if let managedAssets,
+           capturedRichCommands == nil ||
+             (blockIds.count == 1 && blockIds.first.map { managedAssets.row(blockID: $0) != nil } == true) {
             do {
                 let submission = try managedAssets.captureRemove(blockIDs: blockIds)
                 let task = Task { @MainActor in _ = try await submission.perform() }

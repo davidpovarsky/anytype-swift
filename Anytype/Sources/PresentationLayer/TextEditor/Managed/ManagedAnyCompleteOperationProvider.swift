@@ -9,7 +9,11 @@ import UnifiedDocumentsSDK
 /// resolves the complete logical reference and borrows its existing Store.
 @MainActor
 final class ManagedAnyCompleteOperationProvider {
-    enum Mode: Sendable, Equatable { case keyboard, rich, assets }
+    enum Mode: Sendable, Equatable {
+        case keyboard, rich, assets, richAssets
+        var includesRich: Bool { self == .rich || self == .richAssets }
+        var includesAssets: Bool { self == .assets || self == .richAssets }
+    }
     let reference: UnifiedDocumentReference
     let mode: Mode
     let assetPolicy: AnyManagedOriginalAssetPolicy
@@ -26,7 +30,7 @@ final class ManagedAnyCompleteOperationProvider {
          assetPolicy: AnyManagedOriginalAssetPolicy = .readOnly) throws {
         self.mode = mode
         self.assetEpochCID = assetEpochCID; self.assetPolicy = assetPolicy
-        if mode == .assets {
+        if mode.includesAssets {
             guard let assetEpochCID, !assetEpochCID.isEmpty, assetEpochCID.utf8.count <= 1024,
                   !assetEpochCID.utf8.contains(0) else { throw AnyManagedCompleteEditorFailure.unavailable }
         } else if assetEpochCID != nil { throw AnyManagedCompleteEditorFailure.unavailable }
@@ -51,6 +55,7 @@ final class ManagedAnyCompleteOperationProvider {
     }
 
     func read() async throws -> ManagedAnyCompleteReadObservation {
+        if mode == .richAssets { return try await readRichAssets() }
         if mode == .assets { return try await readAssets() }
         if mode == .rich { return try await readRich() }
         try requireCurrent()
@@ -153,10 +158,94 @@ final class ManagedAnyCompleteOperationProvider {
         return result
     }
 
+    /// The combined entry uses one ordinary Store borrow and its one protected
+    /// journal. The two native read roles must describe the entire same window;
+    /// they are never merged by epoch/frontier alone or retried after a race.
+    private func readRichAssets() async throws -> ManagedAnyCompleteReadObservation {
+        try requireCurrent()
+        guard let epoch = assetEpochCID else { throw AnyManagedCompleteEditorFailure.unavailable }
+        let reference = reference, generation = generation, startedAt = startedAt, policy = assetPolicy
+        let result: ManagedAnyCompleteReadObservation = try await workspace.performEditorOperation { service, journal in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
+            let before = try await adapter.editorMode(reference)
+            try Self.requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
+            let complete = try await service.structuralCompleteWindowCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            let rich = try await service.structuralRichCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            let append = policy == .originalNativeCapabilities
+                ? try await adapter.nativeStructuralAssetAppendCapabilities(reference) : nil
+            let references = policy == .originalNativeCapabilities
+                ? try await adapter.nativeStructuralAssetReferenceCapabilities(reference) : nil
+            // Ordinary connect still enforces its original general writer gates.
+            // Each feature's mutation gates remain separate from typed reads.
+            return try await service.withStructuralDocument(objectID: reference.nativeObjectID,
+                journal: journal, authorize: { try await service.validate() }) { store in
+                var richPending: AnyStructuralRichRetainedInput?
+                var assetPending: AnyStructuralManagedAssetRetainedInput?
+                if let id = try await store.retainedPendingOperation() {
+                    // These are read-only typed checks of the same original row.
+                    // Unknown/invalid kinds refuse; no journal reset or recapture.
+                    if let retained = try? await store.retainedRichInput(operationID: id) {
+                        richPending = retained
+                    } else if let retained = try? await store.retainedAssetInput(operationID: id) {
+                        assetPending = retained
+                    } else {
+                        assetPending = try await store.retainedAssetReferenceInput(operationID: id)
+                    }
+                }
+                let richRead = try await store.readRich(epochCID: epoch)
+                let assetRead = try await store.readAssetReferences(epochCID: epoch)
+                try assetRead.requireSameWindow(richRead.window)
+                let after = try await adapter.editorMode(reference)
+                let richObservation = try Self.joinRich(read: richRead, pending: richPending,
+                    complete: complete, rich: rich, before: before, after: after,
+                    reference: reference, generation: generation, startedAt: startedAt,
+                    networkID: service.networkID, requiresSameBefore: true)
+                let assetObservation = try Self.joinAssets(read: assetRead, pending: assetPending,
+                    complete: complete, append: append, references: references, inspected: true,
+                    before: before, after: after, reference: reference, generation: generation,
+                    startedAt: startedAt, networkID: service.networkID, requiresSameBefore: true)
+                return try Self.joinRichAssets(richObservation, assets: assetObservation)
+            }
+        }
+        try requireCurrent(); return result
+    }
+
+    /// Shared production join, also exercised directly by source unit coverage.
+    /// A typed observation is DATA, never a promotion of either writer capability.
+    nonisolated static func joinRichAssets(_ rich: ManagedAnyCompleteReadObservation,
+                                          assets: ManagedAnyCompleteReadObservation) throws
+        -> ManagedAnyCompleteReadObservation {
+        guard rich.reference == assets.reference, rich.ownerGeneration == assets.ownerGeneration,
+              ManagedAnyCompleteEvidence.exact(rich.engineStartedAt, assets.engineStartedAt),
+              ManagedAnyCompleteEvidence.exact(rich.networkID, assets.networkID),
+              rich.pending == nil, assets.pending == nil,
+              rich.assetRead == nil, assets.richRead == nil,
+              rich.assetPending == nil, assets.richPending == nil,
+              rich.richPending == nil || assets.assetPending == nil,
+              let richRead = rich.richRead, let assetRead = assets.assetRead,
+              rich.richCapabilities != nil, assets.assetJournalInspected,
+              try ManagedAnyCompleteEvidence.same(rich.capabilities.original, assets.capabilities.original) else {
+            throw AnyManagedCompleteEditorFailure.unresolvedInput
+        }
+        try richRead.requireSameWindow(rich.read)
+        try assetRead.requireSameWindow(assets.read)
+        try assetRead.requireSameWindow(rich.read)
+        return .init(reference: rich.reference, ownerGeneration: rich.ownerGeneration,
+            engineStartedAt: rich.engineStartedAt, networkID: rich.networkID,
+            capabilities: rich.capabilities, read: rich.read, pending: nil,
+            richRead: richRead, richCapabilities: rich.richCapabilities, richPending: rich.richPending,
+            assetRead: assetRead, assetAppendCapabilities: assets.assetAppendCapabilities,
+            assetReferenceCapabilities: assets.assetReferenceCapabilities,
+            assetPending: assets.assetPending, assetJournalInspected: true)
+    }
+
     func saveRich(_ input: AnyStructuralRichCaptureRequest,
                   base: ManagedAnyCompleteReadObservation) async throws -> ManagedAnyCompleteRichWriteObservation {
         try requireCurrent()
-        guard mode == .rich, base.reference == reference, base.ownerGeneration == generation,
+        guard mode.includesRich, base.reference == reference, base.ownerGeneration == generation,
               ManagedAnyCompleteEvidence.exact(base.engineStartedAt, startedAt), base.richRead != nil,
               input.request["ObjectID"]?.string.map({ ManagedAnyCompleteEvidence.exact($0, reference.nativeObjectID) }) == true else {
             throw UnifiedDocumentFailure.wrongOwner
@@ -166,7 +255,7 @@ final class ManagedAnyCompleteOperationProvider {
 
     func richStatus(request: AnyJSON) async throws -> ManagedAnyCompleteRichWriteObservation {
         try requireCurrent()
-        guard mode == .rich else { throw AnyManagedCompleteEditorFailure.unavailable }
+        guard mode.includesRich else { throw AnyManagedCompleteEditorFailure.unavailable }
         return try await richObservation(request: request, preparing: nil, base: nil)
     }
 
@@ -179,6 +268,7 @@ final class ManagedAnyCompleteOperationProvider {
             throw AnyManagedCompleteEditorFailure.unresolvedInput
         }
         let reference = reference, generation = generation, startedAt = startedAt
+        let combined = mode == .richAssets, policy = assetPolicy
         #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
         let nativeAdmission = completeNativeAdmission
         #endif
@@ -198,6 +288,10 @@ final class ManagedAnyCompleteOperationProvider {
                 objectID: reference.nativeObjectID, authorize: { try await service.validate() })
             let rich = try await service.structuralRichCapabilities(
                 objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            let append = combined && policy == .originalNativeCapabilities
+                ? try await adapter.nativeStructuralAssetAppendCapabilities(reference) : nil
+            let references = combined && policy == .originalNativeCapabilities
+                ? try await adapter.nativeStructuralAssetReferenceCapabilities(reference) : nil
             #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
             if let nativeAdmission {
                 try nativeAdmission.requireRichCapabilities(rich, complete: complete, reference: reference)
@@ -225,10 +319,20 @@ final class ManagedAnyCompleteOperationProvider {
                     // A second current observation may not silently replace the
                     // exact snapshot that verified this immutable native record.
                     try read.requireSameWindow(nativeCurrent)
+                    let assetRead = combined
+                        ? try await store.readAssetReferences(epochCID: nativeCurrent.editor.epochCID) : nil
+                    try assetRead?.requireSameWindow(nativeCurrent)
                     let after = try await adapter.editorMode(reference)
-                    current = try Self.joinRich(read: read, pending: retained, complete: complete, rich: rich,
+                    let joined = try Self.joinRich(read: read, pending: retained, complete: complete, rich: rich,
                         before: before, after: after, reference: reference, generation: generation,
                         startedAt: startedAt, networkID: service.networkID, requiresSameBefore: false)
+                    if let assetRead {
+                        let assets = try Self.joinAssets(read: assetRead, pending: nil, complete: complete,
+                            append: append, references: references, inspected: true,
+                            before: before, after: after, reference: reference, generation: generation,
+                            startedAt: startedAt, networkID: service.networkID, requiresSameBefore: false)
+                        current = try Self.joinRichAssets(joined, assets: assets)
+                    } else { current = joined }
                 } else {
                     let after = try await adapter.editorMode(reference)
                     try Self.requireMode(after, reference: reference, generation: generation, startedAt: startedAt)
@@ -335,7 +439,7 @@ final class ManagedAnyCompleteOperationProvider {
 
     func readAssetContent(_ record: AnyStructuralManagedAssetRecord) async throws -> Data {
         try requireCurrent()
-        guard mode == .assets else { throw AnyManagedCompleteEditorFailure.unavailable }
+        guard mode.includesAssets else { throw AnyManagedCompleteEditorFailure.unavailable }
         let reference = reference
         try ManagedAnyCompleteAssetEvidence.requireScope(record, reference: reference)
         let result: Data = try await workspace.performEditorOperation { service, _ in
@@ -363,13 +467,14 @@ final class ManagedAnyCompleteOperationProvider {
                                   recovery: AnyManagedOriginalAssetRecovery?) async throws
         -> ManagedAnyCompleteAssetWriteObservation {
         try requireCurrent()
-        guard mode == .assets, assetPolicy == .originalNativeCapabilities,
+        guard mode.includesAssets, assetPolicy == .originalNativeCapabilities,
               let operationID = request["OperationID"]?.string,
               let contract = request["Contract"]?.string,
               [AnyStructuralManagedAssetContract.append, AnyStructuralManagedAssetContract.reference].contains(contract) else {
             throw AnyManagedCompleteEditorFailure.unavailable
         }
         let reference = reference, generation = generation, startedAt = startedAt
+        let combined = mode == .richAssets
         if let capture {
             guard capture.base.reference == reference, capture.base.ownerGeneration == generation,
                   ManagedAnyCompleteEvidence.exact(capture.base.engineStartedAt, startedAt),
@@ -391,6 +496,8 @@ final class ManagedAnyCompleteOperationProvider {
                 objectID: reference.nativeObjectID, authorize: { try await service.validate() })
             let append = try await adapter.nativeStructuralAssetAppendCapabilities(reference)
             let references = try await adapter.nativeStructuralAssetReferenceCapabilities(reference)
+            let rich = combined ? try await service.structuralRichCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() }) : nil
             let value: ManagedAnyCompleteAssetWriteObservation = try await adapter.withNativeStructuralAssets(reference, journal: journal) { store in
                 if contract == AnyStructuralManagedAssetContract.append {
                     let observed: AnyStructuralManagedAssetAppendObservation
@@ -434,11 +541,20 @@ final class ManagedAnyCompleteOperationProvider {
                 if let nativeCurrent = observed.current {
                     let read = try await store.readAssetReferences(epochCID: nativeCurrent.editor.epochCID)
                     try read.requireSameWindow(nativeCurrent)
+                    let richRead = combined ? try await store.readRich(epochCID: nativeCurrent.editor.epochCID) : nil
+                    try richRead?.requireSameWindow(nativeCurrent)
                     let after = try await adapter.editorMode(reference)
-                    current = try Self.joinAssets(read: read, pending: retained, complete: complete,
+                    let joined = try Self.joinAssets(read: read, pending: retained, complete: complete,
                         append: append, references: references, inspected: true, before: before, after: after,
                         reference: reference, generation: generation, startedAt: startedAt,
                         networkID: service.networkID, requiresSameBefore: false)
+                    if let richRead, let rich {
+                        let richObservation = try Self.joinRich(read: richRead, pending: nil,
+                            complete: complete, rich: rich, before: before, after: after,
+                            reference: reference, generation: generation, startedAt: startedAt,
+                            networkID: service.networkID, requiresSameBefore: false)
+                        current = try Self.joinRichAssets(richObservation, assets: joined)
+                    } else { current = joined }
                 } else { current = nil }
                 return .reference(observed, retained, current)
             }

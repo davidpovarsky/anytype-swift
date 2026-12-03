@@ -202,8 +202,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         guard provider.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
         guard displayTitle.utf8.count <= 16_384 else { throw AnyManagedCompleteEditorFailure.inputLimit }
         self.reference = reference; self.provider = provider; self.displayTitle = displayTitle
-        isRichMode = provider.mode == .rich
-        isAssetMode = provider.mode == .assets; assetPolicy = provider.assetPolicy
+        isRichMode = provider.mode.includesRich
+        isAssetMode = provider.mode.includesAssets; assetPolicy = provider.assetPolicy
         self.onAssetEvent = onAssetEvent
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
         completeNativeAdmission = provider.completeNativeAdmission
@@ -470,15 +470,27 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     }
 
     private func requireObservationWriter(_ observed: ManagedAnyCompleteReadObservation) throws {
-        if isAssetMode {
-            guard assetPolicy == .originalNativeCapabilities, observed.assetRead != nil,
-                  observed.assetAppendCapabilities?.mutationQualified == true ||
-                    observed.assetReferenceCapabilities?.mutationQualified == true else {
-                throw AnyStructuralEditorError.unqualifiedRuntime
+        // Aggregate original view permissions only. Captures below still check
+        // their own feature; one capability never authorizes the other grammar.
+        if isRichMode {
+            if isAssetMode, (try? requireRichObservationWriter(observed)) == nil {
+                return try requireAssetObservationWriter(observed)
             }
-            return
+            return try requireRichObservationWriter(observed)
         }
-        guard isRichMode else { return try requireWriter(observed.capabilities) }
+        if isAssetMode { return try requireAssetObservationWriter(observed) }
+        try requireWriter(observed.capabilities)
+    }
+
+    private func requireAssetObservationWriter(_ observed: ManagedAnyCompleteReadObservation) throws {
+        guard assetPolicy == .originalNativeCapabilities, observed.assetRead != nil,
+              observed.assetAppendCapabilities?.mutationQualified == true ||
+                observed.assetReferenceCapabilities?.mutationQualified == true else {
+            throw AnyStructuralEditorError.unqualifiedRuntime
+        }
+    }
+
+    private func requireRichObservationWriter(_ observed: ManagedAnyCompleteReadObservation) throws {
         guard let rich = observed.richCapabilities, observed.richRead != nil else {
             throw AnyManagedCompleteEditorFailure.unavailable
         }
@@ -536,7 +548,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         return try withState { value in
             guard value.opened, !value.retired, !value.refreshRequired, !value.resolutionRequired,
                   value.pending == nil, !value.operation.isDispatching, !value.operation.isReconciling,
-                  value.drafts.isEmpty, value.editableIDs.contains(blockID),
+                  value.drafts.isEmpty, value.assetDraft == nil, value.editableIDs.contains(blockID),
                   let current = value.observation, current.richRead != nil,
                   value.revision < UInt64(Int64.max) - 1 else {
                 throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
@@ -553,7 +565,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
             guard let rich = base.richRead, let block = base.read.editor.block(blockID) else {
                 throw AnyManagedCompleteEditorFailure.wrongDocument
             }
-            try requireObservationWriter(base)
+            try requireRichObservationWriter(base)
             try rich.requireSameWindow(current.read)
             let operation: AnyStructuralRichOperation?
             if let command {
@@ -595,7 +607,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         let base = try withState { value -> ManagedAnyCompleteReadObservation in
             guard !value.retired, value.opened, !value.refreshRequired, !value.resolutionRequired,
                   value.pending == nil, !value.operation.isDispatching, !value.operation.isReconciling,
-                  value.drafts.isEmpty, value.richDraft?.revision == capture.revision,
+                  value.drafts.isEmpty, value.assetDraft == nil, value.richDraft?.revision == capture.revision,
                   let current = value.observation else {
                 throw AnyManagedCompleteEditorFailure.unresolvedInput
             }
@@ -607,7 +619,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         try capturedRead.requireSameWindow(base.read)
         guard let request = capture.request else { return .unchanged(capture) }
         try withState { value in
-            guard value.pending == nil, value.richDraft?.revision == capture.revision else {
+            guard value.pending == nil, value.assetDraft == nil, value.richDraft?.revision == capture.revision else {
                 throw AnyManagedCompleteEditorFailure.staleCapture
             }
             try value.operation.admit(attempt, sequence: invalidationSequence)
@@ -645,7 +657,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         case .deferred: return false
         case .unchanged(let capture):
             try withState { value in
-                guard value.pending == nil, value.richDraft?.revision == capture.revision,
+                guard value.pending == nil, value.assetDraft == nil, value.richDraft?.revision == capture.revision,
                       let current = value.observation, let rich = capture.base.richRead else {
                     throw AnyManagedCompleteEditorFailure.staleCapture
                 }
@@ -686,7 +698,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                 capture: capture, reference: reference)
             #endif
             guard let current = observed.current, let request = capture.request,
-                  !withState({ $0.retired || $0.richDraft != nil || !$0.drafts.isEmpty }) else {
+                  !withState({ $0.retired || $0.richDraft != nil || $0.assetDraft != nil || !$0.drafts.isEmpty }) else {
                 throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
             }
             // The current native row identities/positions are installed directly.
@@ -710,6 +722,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         let admission = try admit(); defer { admission.cancel() }
         let request = try withState { value -> AnyJSON in
             guard !value.operation.isDispatching, !value.operation.isReconciling, let pending = value.pending,
+                  value.richDraft == nil, value.assetDraft == nil, value.drafts.isEmpty,
                   pending.operationID.map({ ManagedAnyCompleteEvidence.exact($0, operationID) }) == true,
                   pending.request["Contract"]?.string == AnyStructuralRichContract.contract else {
                 throw AnyManagedCompleteEditorFailure.unresolvedInput
@@ -736,8 +749,13 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     @MainActor
     func isTextRowReadOnly(_ blockID: String) -> Bool {
-        isAssetMode || !permissions.canEditBlocks || !editableBlockIDs.contains(blockID) ||
+        if isAssetMode && !isRichMode { return true }
+        if isRichMode, !withState({ value in
+            value.observation.map { (try? requireRichObservationWriter($0)) != nil } == true
+        }) { return true }
+        return !permissions.canEditBlocks || !editableBlockIDs.contains(blockID) ||
             withState { $0.pending != nil || $0.operation.isDispatching || $0.operation.isReconciling ||
+                $0.assetDraft != nil ||
                 $0.richDraft.map { !$0.isBodyInput } == true ||
                 $0.drafts.values.contains { $0.action != .edit } }
     }
@@ -1210,7 +1228,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                 value.resolutionRequired = true
             }
             value.observation = observed
-            value.editableIDs = isAssetMode
+            value.editableIDs = isAssetMode && !isRichMode
                 ? (observed.assetReferenceCapabilities?.mutationQualified == true ? projection.assetIDs : [])
                 : projection.editableIDs
             value.opened = true; value.refreshRequired = false; value.invalidationFrontier = nil

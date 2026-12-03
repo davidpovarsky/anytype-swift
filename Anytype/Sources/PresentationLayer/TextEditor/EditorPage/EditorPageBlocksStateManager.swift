@@ -397,7 +397,9 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     
     private func moveSync(position: BlockPosition, targetId: String, dropTargetId: String, blocksIds: [String]) {
         #if PINKHA_MANAGED_ORIGINAL_EDITOR
-        if let managedAssets {
+        if let managedAssets,
+           capturedRichCommands == nil ||
+             (blocksIds.count == 1 && blocksIds.first.map { managedAssets.row(blockID: $0) != nil } == true) {
             do {
                 let submission = try managedAssets.captureMove(blockIDs: blocksIds, targetContextID: targetId,
                     targetID: dropTargetId, position: position)
@@ -511,7 +513,9 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
         AnytypeAnalytics.instance().logBlockAction(type: item.analyticsEventValue)
 
         #if PINKHA_MANAGED_ORIGINAL_EDITOR
-        if let managedAssets {
+        if let managedAssets,
+           capturedRichCommands == nil ||
+             (elements.count == 1 && elements.first.map { managedAssets.row(blockID: $0.blockId) != nil } == true) {
             switch item {
             case .delete, .move:
                 guard elements.count == 1, let id = elements.first?.blockId, managedAssets.row(blockID: id) != nil else {

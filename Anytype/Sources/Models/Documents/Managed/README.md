@@ -6,6 +6,87 @@ Unified Documents SDK. It is an in-memory rendering projection over the same
 native Any document. It does not construct a Go engine, Heart session, native
 account, storage owner, journal or second document.
 
+## Combined rich text and managed assets
+
+`AnyManagedCompleteOriginalEditorMount.openRichAssets` is an additive ordinary
+entry for one original EditorPage with both existing feature routes. It keeps
+the same `AnyNativeManagedWorkspace`, reference, document lifetime, write owner,
+Store and protected journal. Existing `open`, `openRich` and `openAssets` keep
+their previous policies and acceptance profiles.
+
+```swift
+let mount = try await AnyManagedCompleteOriginalEditorMount.openRichAssets(
+    workspace: originalWorkspace, reference: currentReference,
+    epochCID: currentNativeEpoch, host: originalHost, displayTitle: title,
+    assetPolicy: .readOnly,
+    onAssetEvent: observeAssetOperation,
+    onSaved: observeVerifiedDocumentSave,
+    onChange: observeDocumentMode,
+    onAssetChange: observeRetainedAssetState
+)
+```
+
+The epoch must come from a genuine current native read. This entry borrows the
+ordinary Store and retains its original general writer gates. It never borrows
+the historical 7fa DEBUG fixture. Rich mutation and asset append/reference
+mutation each require their own existing SDK capability checks; one qualified
+feature cannot authorize another. `assetPolicy` defaults to `.readOnly` even
+when rich text is writable. Conversely, an asset writer does not make an
+unqualified rich row editable. Merely rendering a supported row supplies no
+mutation authority.
+
+Both typed read roles run in the same Store borrow. Their original
+`requireSameWindow` checks must agree on the entire retained editor snapshot,
+including opaque original fields, rather than only epoch, projection digest or
+frontier. A race refuses; it does not merge snapshots or retry. The shared
+production join also preserves exact owner generation, engine start, network,
+complete capability declaration and the single original pending-operation
+slot. On a rich or asset-reference result, both typed reads must match the
+original current snapshot that verified that native record before installation
+and operation-specific saved delivery. The corrected post-publication lifetime,
+attempt and invalidation fence remains shared by all save paths.
+
+The existing rich projection supplies only supported text rows, with the same
+strict display/source mapping and refusal boundaries. The separate asset side
+table selects the original file/image/QuickLook views without inventing Heart
+file IDs or rewriting canonical content. Delete and move use the exact current
+single asset row when selected; other rows use the existing captured rich
+command route, which must independently accept or refuse them. Checkbox and
+alignment reach that captured route before the legacy Heart-only refusal.
+Unknown, mixed or unsupported selections do not fall through to Heart mutation.
+Rich body/command captures refuse any retained asset draft, and asset captures
+refuse body/rich drafts. No gesture replaces another kind's immutable input.
+
+Append remains an explicit byte-storage operation and never emits `onSaved`.
+Reference insertion is a separate action with its own capture and actual native
+receipt. Rich Return/Backspace, forced direction, heading 5/6, code mutation,
+unsupported source/display mappings and multiselection decomposition remain
+refused. The same media cancellation, private preview and owner-drain behavior
+applies; no new upload store, renderer, engine, queue or automatic recovery is
+introduced.
+
+Two additional source unit methods exercise the actual combined join and
+projection: `testCombinedProjectionKeepsRichTextAndAssetIdentityInOneWindow`
+and `testCombinedJoinRefusesDifferentFullWindowOwnerAndCapabilityData`.
+They preserve rich text and typed asset IDs/canonical bytes and reject differing
+opaque editor fields even with equal epoch/frontier/digest, changed owner
+generation, absent journal inspection and differing capability data. All
+mutation flags stay false in their explicitly synthetic decoder input. The
+eight earlier asset/lifetime tests remain unchanged. All ten methods are
+**NOT_RUN** in this source-authoring lane; they are not native save or UI
+acceptance evidence.
+
+Actual combined editing still requires the exact forthcoming native
+assets+A+C source/artifact/profile, its independently qualified ordinary writer
+selection, authenticated managed account/Space/current-writer ACL and matching
+SDK admission. The proposed native policy
+`pinkha-managed-experimental-structural-writer-v1` is separate from historical
+runtime qualification flags; this UI does not reinterpret it or bypass any
+existing check. The old rich-only artifact does not supply these prerequisites.
+Actual native combined UIKit acceptance remains **NOT_RUN**. This source also
+does not implement the still-required original Heart table topology bridge or
+a nonterminal draft checkpoint/export-and-restore protocol.
+
 ## Explicit managed-asset original-view mode
 
 The separate `AnyManagedCompleteOriginalEditorMount.openAssets` entry uses the

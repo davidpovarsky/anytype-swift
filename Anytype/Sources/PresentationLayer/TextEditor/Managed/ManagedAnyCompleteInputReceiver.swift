@@ -19,7 +19,7 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
     }
 
     func captureAcceptedText(_ input: EditorCapturedTextInput) throws -> EditorCapturedTextSubmission {
-        guard !document.isAssetMode else {
+        guard !document.isAssetMode || document.isRichMode else {
             refuseTextAction("assetModeIsReadOnlyText")
             throw AnyManagedCompleteEditorFailure.unsupportedAction("assetModeText")
         }

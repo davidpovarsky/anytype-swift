@@ -296,6 +296,72 @@ final class ManagedAnyCompleteAssetEditorTests: XCTestCase {
         withExtendedLifetime(subscriber) { }
     }
 
+    /// Exercises the production combined join and projection. These decoder
+    /// values remain synthetic DATA with every mutation capability false.
+    func testCombinedProjectionKeepsRichTextAndAssetIdentityInOneWindow() throws {
+        let f = try CombinedViewData()
+        let joined = try ManagedAnyCompleteOperationProvider.joinRichAssets(f.rich, assets: f.assets())
+        let richRead = try XCTUnwrap(joined.richRead)
+        let assetRead = try XCTUnwrap(joined.assetRead)
+        try richRead.requireSameWindow(joined.read)
+        try assetRead.requireSameWindow(joined.read)
+        let projection = try ManagedAnyCompleteProjection(read: joined.read, reference: joined.reference,
+            title: "Combined component", richRead: richRead, assetRead: assetRead)
+        let text = try XCTUnwrap(projection.children.first { $0.id == f.textID }?.textContent)
+        XCTAssertEqual(Data(text.text.utf8), Data(f.text.utf8))
+        XCTAssertEqual(projection.editableIDs, [f.textID])
+        XCTAssertEqual(projection.assetIDs, [f.base.row.blockID])
+        let assetInfo = try XCTUnwrap(projection.children.first { $0.id == f.base.row.blockID })
+        XCTAssertEqual(assetInfo.content, .unsupported)
+        XCTAssertEqual(projection.retainedRead.editor.blocks.map(\.canonicalContent),
+                       joined.read.editor.blocks.map(\.canonicalContent))
+        let row = try ManagedAnyAssetRow(observed: joined,
+            row: XCTUnwrap(assetRead.reference(for: f.base.row.blockID)))
+        XCTAssertEqual(Data(row.blockID.utf8), Data(f.base.row.blockID.utf8))
+        XCTAssertEqual(row.value.assetRecord.original, f.base.row.value.assetRecord.original)
+        XCTAssertFalse(joined.capabilities.runtimeQualified)
+        XCTAssertFalse(joined.capabilities.keyboardActivated)
+        XCTAssertFalse(try XCTUnwrap(joined.richCapabilities).mutationQualified)
+        XCTAssertNil(joined.assetAppendCapabilities)
+        XCTAssertNil(joined.assetReferenceCapabilities)
+        XCTAssertNil(joined.pending)
+        XCTAssertNil(joined.richPending)
+        XCTAssertNil(joined.assetPending)
+        XCTAssertTrue(joined.assetJournalInspected)
+
+        // Existing asset-only and rich-only projections keep their meanings.
+        let assetsOnly = try ManagedAnyCompleteProjection(read: joined.read, reference: joined.reference,
+            title: "Assets", assetRead: assetRead)
+        XCTAssertTrue(assetsOnly.editableIDs.isEmpty)
+        let richOnly = try ManagedAnyCompleteProjection(read: joined.read, reference: joined.reference,
+            title: "Rich", richRead: richRead)
+        XCTAssertEqual(richOnly.editableIDs, [f.textID])
+        XCTAssertTrue(richOnly.assetIDs.isEmpty)
+    }
+
+    func testCombinedJoinRefusesDifferentFullWindowOwnerAndCapabilityData() throws {
+        let f = try CombinedViewData()
+        var window = try XCTUnwrap(f.window.object)
+        var editor = try XCTUnwrap(window["Editor"]?.object)
+        editor["ComponentOpaqueFutureField"] = .string("different preserved native field")
+        window["Editor"] = .object(editor)
+        let different = try f.assets(window: .object(window))
+        XCTAssertEqual(different.read.editor.epochCID, f.rich.read.editor.epochCID)
+        XCTAssertEqual(different.read.editor.frontier, f.rich.read.editor.frontier)
+        XCTAssertEqual(different.read.editor.projectionSHA256, f.rich.read.editor.projectionSHA256)
+        XCTAssertThrowsError(try ManagedAnyCompleteOperationProvider.joinRichAssets(f.rich, assets: different))
+        XCTAssertThrowsError(try ManagedAnyCompleteOperationProvider.joinRichAssets(
+            f.rich, assets: f.assets(ownerGeneration: UUID())))
+        XCTAssertThrowsError(try ManagedAnyCompleteOperationProvider.joinRichAssets(
+            f.rich, assets: f.assets(inspected: false)))
+        var declared = try XCTUnwrap(f.base.observed.capabilities.original.object)
+        declared["ComponentOpaqueCapability"] = .string("different declaration, no authority")
+        let capabilities = try AnyStructuralCompleteWindowCapabilities(.object(declared))
+        XCTAssertFalse(capabilities.runtimeQualified)
+        XCTAssertThrowsError(try ManagedAnyCompleteOperationProvider.joinRichAssets(
+            f.rich, assets: f.assets(capabilities: capabilities)))
+    }
+
     private func privateDirectory() throws -> URL {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("asset-view-unit-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
@@ -452,6 +518,81 @@ private struct AssetViewData {
             networkID: "component-network", capabilities: capabilities, read: read.window,
             pending: nil, assetRead: read)
         row = try .init(observed: observed, row: XCTUnwrap(read.reference(for: id)))
+    }
+}
+
+/// Two typed views of one synthetic original Window. No writer, receipt,
+/// journal, transport or acceptance fixture is constructed by this helper.
+private struct CombinedViewData {
+    let base: AssetViewData
+    let window: AnyJSON
+    let rich: ManagedAnyCompleteReadObservation
+    let text: String
+    var textID: String { base.otherBlockID }
+
+    init() throws {
+        let base = try AssetViewData(presentation: .pdf)
+        self.base = base
+        let text = "Rich e\u{301} 🌱"; self.text = text
+        var window = try XCTUnwrap(base.read.original["Window"]?.object)
+        var editor = try XCTUnwrap(window["Editor"]?.object)
+        var blocks = try XCTUnwrap(editor["Blocks"]?.array)
+        let index = try XCTUnwrap(blocks.firstIndex { $0["ID"]?.string == base.otherBlockID })
+        var paragraph = try XCTUnwrap(blocks[index].object)
+        let opaque = Data("opaque combined paragraph canonical".utf8)
+        paragraph["Type"] = .string("paragraph")
+        paragraph["RawText"] = .string(text); paragraph["DisplayText"] = .string(text)
+        paragraph["Editable"] = .bool(true); paragraph["Style"] = .object([:])
+        paragraph["CanonicalContent"] = .string(opaque.base64EncodedString())
+        paragraph["ContentSHA256"] = .string(AnyContentDigest.sha256(opaque))
+        blocks[index] = .object(paragraph); editor["Blocks"] = .array(blocks)
+        window["Editor"] = .object(editor)
+        let combinedWindow = AnyJSON.object(window); self.window = combinedWindow
+        let styles = blocks.map { block -> AnyJSON in
+            let supported = block["ID"]?.string == base.otherBlockID
+            return .object(["BlockID": block["ID"]!, "Type": block["Type"]!,
+                "ContentSHA256": block["ContentSHA256"]!, "Supported": .bool(supported),
+                "Style": supported ? .object([:]) : .null])
+        }
+        let richRead = try AnyStructuralRichReadObservation(.object([
+            "Contract": .string(AnyStructuralRichReadContract.contract),
+            "StyleContract": .string(AnyStructuralRichReadContract.styleContract),
+            "Window": combinedWindow, "Styles": .array(styles)]), workspace: base.workspace,
+            objectID: base.observed.reference.nativeObjectID, expectedEpoch: "component-epoch")
+        var capabilities = try XCTUnwrap(base.observed.capabilities.original.object)
+        capabilities["completeRichContract"] = .string(AnyStructuralRichContract.contract)
+        capabilities["completeRichServiceAvailable"] = .bool(true)
+        capabilities["completeRichRuntimeQualified"] = .bool(false)
+        capabilities["completeRichActivated"] = .bool(false)
+        capabilities["completeRichSemanticMarkerEditing"] = .bool(false)
+        capabilities["completeRichOperations"] = .array(AnyStructuralRichOperationKind.allCases.map { .string($0.rawValue) })
+        rich = .init(reference: base.observed.reference, ownerGeneration: base.observed.ownerGeneration,
+            engineStartedAt: base.observed.engineStartedAt, networkID: base.observed.networkID,
+            capabilities: base.observed.capabilities, read: richRead.window, pending: nil,
+            richRead: richRead, richCapabilities: try .init(.object(capabilities)))
+    }
+
+    func assets(window changedWindow: AnyJSON? = nil, ownerGeneration: UUID? = nil,
+                inspected: Bool = true, capabilities: AnyStructuralCompleteWindowCapabilities? = nil) throws
+        -> ManagedAnyCompleteReadObservation {
+        let current = changedWindow ?? window
+        let blocks = try XCTUnwrap(current["Editor"]?["Blocks"]?.array)
+        let originalRows = try XCTUnwrap(base.read.original["References"]?.array)
+        let rows = try blocks.map { block -> AnyJSON in
+            let original = try XCTUnwrap(originalRows.first { $0["BlockID"] == block["ID"] })
+            return .object(["BlockID": block["ID"]!, "Type": block["Type"]!,
+                "ContentSHA256": block["ContentSHA256"]!, "Supported": original["Supported"]!,
+                "Reference": original["Reference"]!])
+        }
+        let read = try AnyStructuralManagedAssetReferenceRead(.object([
+            "Contract": .string(AnyStructuralManagedAssetContract.read), "Window": current,
+            "References": .array(rows)]), workspace: base.workspace,
+            objectID: base.observed.reference.nativeObjectID, expectedEpoch: "component-epoch")
+        return .init(reference: base.observed.reference,
+            ownerGeneration: ownerGeneration ?? base.observed.ownerGeneration,
+            engineStartedAt: base.observed.engineStartedAt, networkID: base.observed.networkID,
+            capabilities: capabilities ?? base.observed.capabilities, read: read.window,
+            pending: nil, assetRead: read, assetJournalInspected: inspected)
     }
 }
 #endif

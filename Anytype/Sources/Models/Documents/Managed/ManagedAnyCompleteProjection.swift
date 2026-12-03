@@ -24,11 +24,14 @@ struct ManagedAnyCompleteProjection {
          assetRead: AnyStructuralManagedAssetReferenceRead? = nil) throws {
         if let assetRead {
             try assetRead.requireSameWindow(read)
+            if let richRead { try richRead.requireSameWindow(read) }
             // Assets have their own native typed side table. No Heart BlockFile
             // targetObjectId or native content is invented for presentation.
-            let base = try Self(plainRead: read, reference: reference, title: title)
+            let base: Self
+            if let richRead { base = try Self(richRead: richRead, reference: reference, title: title) }
+            else { base = try Self(plainRead: read, reference: reference, title: title) }
             retainedRead = read; information = base.information; children = base.children
-            details = base.details; editableIDs = []
+            details = base.details; editableIDs = richRead == nil ? [] : base.editableIDs
             assetIDs = Set(assetRead.references.compactMap { row in
                 row.supported && row.reference != nil ? row.blockID : nil
             })
