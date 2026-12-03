@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "scope": "SOURCE_API_AND_RETENTION_REVIEW_ONLY",
+  "sourceHookCommit": "6a6c786026c62beef1063855fa68e59aad4357f0",
+  "hostCompanionCommit": "517ed8a38b5614aa7538ec0260bd3f9172cbd7c7",
+  "currentOriginalSourceCommit": "6c8f3939f9607c03573df7f868b90799ce41a265",
+  "hostFiles": [
+    {
+      "name": "PinkhaAuthoringNativeHost.swift",
+      "gitBlob": "01b29fb34614e90c9bcb96fecc29123a20878976",
+      "sha256": "0a01bc166f9ac21e7ec9b1721085952b9fbe8b27751abb7285051860e7a3f602"
+    },
+    {
+      "name": "PinkhaAuthoringSidebar.swift",
+      "gitBlob": "243ead0b258416f113fa584690f5f2702196d666",
+      "sha256": "5f05bf61366030e99d8ab12450420e3d46de84be63e8173f4d14dc0bb2e18191"
+    },
+    {
+      "name": "PinkhaAuthoringCoordinator.swift",
+      "gitBlob": "6adcee53dab31eb327fcccc81722e35f4fce93cc",
+      "sha256": "6997505e441ce2daa790a67dc09952e5634a850da37c039e618757776ff15cd5"
+    }
+  ],
+  "originalHooks": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+      "currentProviderBlob": "d3c629a9dea6d234959398414bd675702cb769ae",
+      "composedHookBlob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b",
+      "forwardSHA256": "f79a609ca163cbc4615d92e310a02a7ff51226633f52a4710aef7fbf1857039b",
+      "inverseThreeWayChecks": [
+        {
+          "operation": "remove-hooks",
+          "returncode": 0,
+          "exactOtherParent": true
+        },
+        {
+          "operation": "remove-provider",
+          "returncode": 0,
+          "exactOtherParent": true
+        }
+      ]
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+      "currentProviderBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1",
+      "composedHookBlob": "97a723a308c9fe39d7086e4ca9e98f9f777fb18d",
+      "forwardSHA256": "8191016c09449338a963da072f20ae9dabe84ff6bf92b649a55f1a6673217df3",
+      "inverseThreeWayChecks": [
+        {
+          "operation": "remove-hooks",
+          "returncode": 0,
+          "exactOtherParent": true
+        },
+        {
+          "operation": "remove-provider",
+          "returncode": 0,
+          "exactOtherParent": true
+        }
+      ]
+    }
+  ],
+  "reviewedProperties": [
+    "Published MainActor PinkhaAuthoringNativeHostModel is a class compatible with the weak original-controller slot.",
+    "Published PinkhaAuthoringNativeHost.init(editor:content:) matches the original view wrapper exactly.",
+    "Actual pageNavigation is read from the enclosing SwiftUI environment and passed to original HomeWidgetsCoordinatorView; no replacement navigation object is created.",
+    "The actual UIKit window is observed through this host's UIViewRepresentable; current editor/model/document/account/window identity fences remain in Host.",
+    "Original EditorSwiftUIViewContainer occupies the same unconditional editor position within the layout HStack across sidebar visibility. This is source structure, not mounted identity acceptance.",
+    "Both original provider parents and the separate two-hook leaf are reproduced by exact forward and inverse three-way merges. All original lifecycle/modifier/provider callback bytes remain."
+  ],
+  "confirmedOpenFinding": {
+    "owner": "PINKHA-FINAL-04",
+    "source": "Host517 inspectorPresented",
+    "finding": "Selection/search guard omits current session.isInspectorPending, permitting an action during native Inspector preparation unless the owner adds the same existing pending reservation.",
+    "asanaStory": "1221152050535867",
+    "status": "OWNER_FIX_PENDING_AT_REVIEW"
+  },
+  "withdrawnConcern": {
+    "story": "1221152057430448",
+    "correctionStory": "1221152280991078",
+    "reason": "Actual current TorahEditorSession blob03876d6128115943ed547b1daab713a555a23960 uses Swift Observation @Observable. No Combine objectWillChange API or extra relay is requested. Verify actual compact-sheet invalidation in native runtime."
+  },
+  "acceptance": {
+    "twoHookAPIReview": "COMPLETED",
+    "combinedOriginalAppTypecheck": "NOT_RUN_BY_THIS_REVIEW",
+    "mountedSidebarAndControllerIdentity": "NOT_RUN",
+    "nativeNavigationAndInspectorHandoff": "NOT_RUN"
+  },
+  "resourceHandback": "resource-handback-20261203.json"
+}
