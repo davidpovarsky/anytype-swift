@@ -139,6 +139,17 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: missing, locale: .init(identifier: "he")), item.canonicalKey)
     }
 
+    func testCanonicalFormattingIgnoresDisplayOverridesWithoutMutatingSource() {
+        var item = source()
+        item.customMetadata = [TorahAssociationDisplayFormatter.customLabelKey: "כותרת אישית"]
+        let original = item
+        let locale = Locale(identifier: "he")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: locale), "כותרת אישית")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: locale, style: .canonical), "Berakhot 27b")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: locale, style: .canonical, customLabel: "תצוגה אחרת"), "Berakhot 27b")
+        XCTAssertEqual(item, original)
+    }
+
     func testExplicitLeftAlignmentRemainsIndependentFromHebrewDirection() throws {
         let value = snapshot(try [.init(id: "left-hebrew", text: .init(text: "עברית"), direction: .rightToLeft, alignment: .left)])
         let parts = try PinkhaDOCXExport.parts(for: value)
