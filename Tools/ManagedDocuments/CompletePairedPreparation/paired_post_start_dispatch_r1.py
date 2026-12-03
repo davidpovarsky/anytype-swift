@@ -17,10 +17,10 @@ B = Path('/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor')
 I, C = B/'complete-direct-mac-r1-input', B/'complete-direct-mac-r1-control'
 G = '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202'
 PY = '/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12'
-POST = C/'materialize_post_start_admissions.py'
-POST_PIN = (19342, 'a9864feb22fdb17d9e3208fb88c6f5550112b7464f2ad0385b334fed482eb819')
-RELAY = C/'relay_darwin_one_hop.py'
-RELAY_PIN = (44667, 'a4abf04ad8ea23efc4569f4a956d59eb305c9c48d43518e1a8a52e9f1da61d37')
+POST = C/'materialize_post_start_admissions_5gib.py'
+POST_PIN = (19917, '46d94ccc65231cfecf50bb2134e0b3e0ddb2f20f28b640291af3e0e012814ff3')
+RELAY = C/'relay_darwin_one_hop_5gib.py'
+RELAY_PIN = (44667, '433b567be18bda84d39aa2fbf9d6acd8a6f35cf4f8355a82f0efd7cf5572fb13')
 SSH = ['/usr/bin/ssh', '-T', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes',
        '-oUpdateHostKeys=no', '-oExitOnForwardFailure=yes', '-oConnectTimeout=10',
        '-oConnectionAttempts=1', '-oServerAliveInterval=5', '-oServerAliveCountMax=2',
@@ -162,7 +162,7 @@ def main():
     now = datetime.now(timezone.utc)
     need(utc(q['issuedUTC']) <= now < utc(q['preparationDeadlineUTC']) <= utc(q['issuedUTC'])+timedelta(seconds=300), 'fresh-root-request')
     STOP = min(STOP, time.monotonic()+(utc(q['preparationDeadlineUTC'])-now).total_seconds())
-    need(q['incrementalDiskBytes'] == 512 << 20 and q['systemMarginBytes'] == 10 << 30 and
+    need(q['incrementalDiskBytes'] == 512 << 20 and q['systemMarginBytes'] == 5 << 30 and
          q['remainingPeerGrowthBytes'] == 2 << 30 and q['transportAllowanceBytes'] == 64 << 20,
          'exact-short-window-root-resource-plan')
     for key in ('sourceReview','ownerCoordinationReceipt','rootMacWindowReceipt','preNativePreparationReceipt'):

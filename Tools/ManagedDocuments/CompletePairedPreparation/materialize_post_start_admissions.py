@@ -19,22 +19,33 @@ PRIVATE = M / 'complete-direct-mac-r1-private'
 EXPORT = I / 'google-host-admission-export'
 MAX = 128 << 10
 STOP = None
-PRE_CONTROL = (12494, '236d7b25e6b7541e30b01296ec957520c243b7e8b7f53acd41371d8d8266b651')
+PRE_CONTROL = (12494, '886fea62c024b167d50ff4a45acbe7d2f7fb7951975759f63cd1044905a6a681')
 NATIVE = '884f17a5450f3d2a384a9572fafb6a0f2a36ad61'
 SWIFT = '6843cf2a012940d9048c97e52dbc99b5640eb812'
 TEMPLATES = {
     'nativeRoot': (1784, '45d8214be4a258c8f275c8229aa26ed8241b9f8758d430bb19b0fc29896656d0'),
     'googleHost': (736, '781aa3c819590bec40a52d82fc92f3db69f083193aa4c8f61fd6cf4bb2bc3c61'),
     'darwinHost': (666, '58007c28a424055d558ba5bbec65f8a4a0e3f0872479b970c4a00da5173f8f61'),
-    'darwinRuntime': (3306, 'ffef1807ed350e1ef17d1665d6858113d3562975be263216d5b583ea5192bf80'),
-    'relay': (3497, '216b747b23f0125ba3cf13ede83355b21497bf400f7f59d157223e31fd6ec8e0'),
+    'darwinRuntime': (3310, '2b89df754c5daeac953ec69d7f091d303e1a62b7d93d21e4322e04c3525ac457'),
+    'relay': (3502, 'b6f10bd530a6997fe0c9c6dbfb8edb9d6a35342ba762aa630a8950d8cc8ed909'),
 }
 CONTROLS = {
-    'relay_darwin_one_hop.py': (44667, 'a4abf04ad8ea23efc4569f4a956d59eb305c9c48d43518e1a8a52e9f1da61d37'),
-    'run_precompiled_darwin.py': (39448, '938ebb68bb22f5b165d1627c2c37071117852e38e8e33906d602fe9c0940748a'),
+    'relay_darwin_one_hop.py': (44667, '433b567be18bda84d39aa2fbf9d6acd8a6f35cf4f8355a82f0efd7cf5572fb13'),
+    'run_precompiled_darwin.py': (39444, '18dc3cb87180bc36c38862aec6ee2e2eea0e23be32f0c5c2bca4a0f239315539'),
     'private_io.py': (15715, '9ff044fc5f47817e396271961042c89f8328c472f04b7aea39a62685657a5cf1'),
     'owned_producer_guard.py': (25482, 'a82b4be9d0a9f7d696f39d5ec93bcd6e84bff644b81bb64dbad073b83f38198f'),
 }
+# Append-only control/template aliases; original C/I files remain untouched.
+CONTROL_FILENAMES = {
+    'relay_darwin_one_hop.py': 'relay_darwin_one_hop_5gib.py',
+    'run_precompiled_darwin.py': 'run_precompiled_darwin_5gib.py',
+}
+TEMPLATE_FILENAMES = {
+    'darwinRuntime': 'darwinRuntime.5gib.template.json',
+    'relay': 'relay.5gib.template.json',
+}
+# This is the unchanged historical 17-written/42-retained stage receipt.
+# New aliases are checked directly below; it is not new-stage evidence.
 STAGE = {'path': str(I / 'static-stage-receipt.json'), 'bytes': 23624,
          'sha256': '739ea5a5e3cbb186835d702f8f471482af1857b695077abe89c5a144f3e91c36'}
 
@@ -169,9 +180,9 @@ def main():
     STOP = min(STOP, time.monotonic() + (expires - now).total_seconds())
     for key in ('sourceReview', 'ownerCoordinationReceipt', 'rootMacWindowReceipt'):
         need(type(decode(read(q[key], private=False))) is dict, 'root-proof-object-required')
-    need(type(q['incrementalDiskBytes']) is int and 0 < q['incrementalDiskBytes'] <= 1536 << 20 and
-         type(q['systemMarginBytes']) is int and q['systemMarginBytes'] >= 10 << 30 and
-         type(q['remainingPeerGrowthBytes']) is int and q['remainingPeerGrowthBytes'] >= 0,
+    need(type(q['incrementalDiskBytes']) is int and q['incrementalDiskBytes'] == 512 << 20 and
+         type(q['systemMarginBytes']) is int and q['systemMarginBytes'] == 5 << 30 and
+         type(q['remainingPeerGrowthBytes']) is int and q['remainingPeerGrowthBytes'] == 2 << 30,
          'original-explicit-cap-floor-and-peer-bounds-required')
     for key, name in (('preNativePreparationReceipt', 'pre-native-preparation.json'),
                       ('nativeInput', 'native-input.json'), ('nativeStart', 'native-start.json')):
@@ -190,9 +201,9 @@ def main():
          stage['runtimeCapacityAdmission'] is False and stage['actualAdmissionFilesWritten'] == 0 and
          len(stage['writtenFiles']) == 17 and len(stage['retainedReadOnlyFiles']) == 42,
          'original-static-custody-required')
-    templates = {name: decode(read({'path': str(I / 'templates-non-admitted' / (name + '.template.json')),
+    templates = {name: decode(read({'path': str(I / 'templates-non-admitted' / TEMPLATE_FILENAMES.get(name, name + '.template.json')),
                  'bytes': row[0], 'sha256': row[1]})) for name, row in TEMPLATES.items()}
-    control_raw = {name: read({'path': str(C / name), 'bytes': row[0], 'sha256': row[1]})
+    control_raw = {name: read({'path': str(C / CONTROL_FILENAMES.get(name, name)), 'bytes': row[0], 'sha256': row[1]})
                    for name, row in CONTROLS.items()}
     relay, runtime = templates['relay'], templates['darwinRuntime']
     native_root = templates['nativeRoot']
@@ -237,7 +248,7 @@ def main():
                  nativeGateInputSHA256=gate_pin['sha256'], ownerCoordinationReceipt=q['ownerCoordinationReceipt'])
     # At future admitted preparation only: load immutable definitions, call ONLY the original pure join.
     # No relay main/load, process owner, transport, helper, runtime or native main is called here.
-    ns = {'__name__': 'original_b593_pure_launch_custody', '__file__': str(C / 'relay_darwin_one_hop.py')}
+    ns = {'__name__': 'original_b593_pure_launch_custody', '__file__': str(C / CONTROL_FILENAMES['relay_darwin_one_hop.py'])}
     exec(compile(control_raw['relay_darwin_one_hop.py'], ns['__file__'], 'exec'), ns)
     ns['verify_native_launch'](start_raw, input_raw, relay)
     extra = {'createdUTC', 'sourceBefore', 'processes', 'sameSelectorGuard', 'privateInputFenceBefore',

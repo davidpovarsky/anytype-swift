@@ -510,9 +510,9 @@ def main():
             type(reserve["systemMarginBytes"]) is int and
             type(reserve["remainingPeerGrowthBytes"]) is int and
             type(a["runtimeTimeoutSeconds"]) is int and
-            0 < reserve["incrementalDiskBytes"] <= 1536 << 20 and
-            reserve["systemMarginBytes"] >= 10 << 30 and reserve["remainingPeerGrowthBytes"] >= 0 and
-            0 < a["runtimeTimeoutSeconds"] <= 180, "fresh-original-capacity-reservation")
+            reserve["incrementalDiskBytes"] == 512 << 20 and
+            reserve["systemMarginBytes"] == 5 << 30 and reserve["remainingPeerGrowthBytes"] == 2 << 30 and
+            a["runtimeTimeoutSeconds"] == 120, "fresh-original-capacity-reservation")
     pin(reserve["ownerCoordinationReceipt"])
     deadline = datetime.fromisoformat(reserve["deadlineUTC"]).timestamp()
     require(time.time() + 125 < deadline <= datetime.fromisoformat(args.native_deadline_utc).timestamp()
