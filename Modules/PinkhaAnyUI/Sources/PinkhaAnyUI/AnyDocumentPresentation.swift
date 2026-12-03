@@ -59,6 +59,11 @@ public final class AnyDocumentPresentation: Sendable {
     public let objectID: String
     public let workspace: AnyTorahWorkspace
     public let torah: TorahEditorSession
+    #if canImport(UIKit)
+    /// Same original Sheet witnesses, retained by this native document owner.
+    @ObservationIgnored public private(set) lazy var torahNavigation =
+        AnyNativeTorahInspectorNavigation(document: self)
+    #endif
     public private(set) var read: AnyEditorRead?
     public private(set) var structuralEditor: AnyStructuralEditorPresentation?
     public private(set) var structuralChecking = false

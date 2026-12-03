@@ -262,6 +262,8 @@ public struct AnyNativeDocumentView: View {
         .onChange(of: presentation.torah.isSearchPresented) { _, value in
             if value { documentChildReserved = true }
         }
+        .background { presentation.torahNavigation.documentWitness }
+        .environment(\.anyNativeTorahInspectorNavigation, presentation.torahNavigation)
         .disabled(presentation.isNavigating)
         // The UIKit controller/dismantle hook owns actual removal. Owned
         // property/inspector sheets may cover this view without retiring it.
@@ -452,6 +454,7 @@ struct AnyTorahInspectorLayer: ViewModifier {
     var onInspectorDismissed: (() -> Void)?
     var onSearchDismissed: (() -> Void)?
     @Environment(\.locale) private var locale
+    @Environment(\.anyNativeTorahInspectorNavigation) private var navigation
     private var owns: Bool { session.presentationHost == host }
     private var selection: Binding<TorahInspectorSelection?> {
         .init(get: { owns ? session.selection : nil },
@@ -492,6 +495,7 @@ struct AnyTorahInspectorLayer: ViewModifier {
                 configuration: .init(availableTools: [.commentaries, .links, .relatedDocuments, .notes],
                                      allowsInlineFullSourceNavigation: true),
                 actions: actions)
+            .torahInspectorNavigation(navigation?.hooks(for: host))
             .alert(Loc.Pinkha.Torah.title,
                 isPresented: Binding(get: { owns && session.message != nil },
                     set: { if owns && !$0 { session.message = nil } })) {
