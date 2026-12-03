@@ -1,0 +1,46 @@
+{
+  "scope": "Execute exact native runtime version through production Swift bridge; no account, data, start, or service invocation",
+  "owner": {
+    "owner": "pinkha-final01-native",
+    "udid": "9956B50F-1AF6-48D2-B12E-05232FCC7222",
+    "name": "Pinkha-Final01-Native-5bb4721",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "createdAt": "2026-12-03T22:37:15.287571+00:00"
+  },
+  "sourceCommit": "5bb472148373a018774353314f5766e899c2e014",
+  "startedAt": "2026-12-03T22:40:38.355468+00:00",
+  "runs": [
+    {
+      "binary": "simulator-Debug",
+      "binarySHA256": "ea0dc6316cf5f3667fab15fbe7bbb34e589fb30e5c9bb7fe834272d3a43807cc",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/simctl",
+        "spawn",
+        "9956B50F-1AF6-48D2-B12E-05232FCC7222",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/abi-link-r1/simulator-Debug"
+      ],
+      "exitCode": 0,
+      "seconds": 15.350012875000001,
+      "stdout": "mw lib: build on 0001-01-01 00:00:00 +0000 UTC at #ea796999d648e27dcb7ad23a0bbd849d35fadc5a\nPASS_NATIVE49D_EXACT_RUNTIME_VERSION\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "binary": "simulator-Release",
+      "binarySHA256": "83020cd872889e7275616aaf4b6abaa0b62414f55f26c2d25fb6afda9f66913f",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/simctl",
+        "spawn",
+        "9956B50F-1AF6-48D2-B12E-05232FCC7222",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/abi-link-r1/simulator-Release"
+      ],
+      "exitCode": 0,
+      "seconds": 1.4062244580000005,
+      "stdout": "mw lib: build on 0001-01-01 00:00:00 +0000 UTC at #ea796999d648e27dcb7ad23a0bbd849d35fadc5a\nPASS_NATIVE49D_EXACT_RUNTIME_VERSION\n",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "finishedAt": "2026-12-03T22:40:57.870386+00:00"
+}

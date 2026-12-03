@@ -899,3 +899,30 @@ table or a test that mirrors the one-line call. Actual original native navigatio
 title observation and full Properties UI remain NOT_RUN. All prior test and
 source evidence retains its original scope. Rollback reverses only this line and
 its appended map/register evidence.
+
+## 2026-12-03 — Original document menu entry for advanced authoring
+
+The current owner requests FINAL02's minimal original-editor hook for FINAL04's
+downstream workspace. EditorNavigationBarHelper's existing
+ObjectSettingsMenuContainer.additionalMenuItems gains one native SwiftUI Button,
+calling PinkhaAuthoringCoordinator.present(from:) and its localized menuTitle.
+The original parent controller is weakly captured and must still be loaded in a
+window. The downstream coordinator retains responsibility for current document,
+account/Space, selection, pending edit and permission checks. No extra Home,
+folder hierarchy, toolbar replacement, editor or persistence owner is introduced.
+
+Source baseline blob139f54ba151cfe496daa46c09b5a2fb0400f473e is preserved by
+removing only the nine added lines. Replacement blobcd4cf2eb7079fc28c7dbfb14900e65ac38e6d7c4
+is recorded in existing map row108. The composed FINAL04 provider must be present
+before typecheck. Compilation, actual menu presentation, VoiceOver and UIKit
+acceptance remain separate pending gates. Rollback removes this one action and
+reverses only its map/register record; other menu entries remain exact.
+
+### FINAL02 prepared original factory binding preservation
+
+The existing prepared factory now tries to attach its SAME retained owner through the downstream model seam. Source review showed that the current managed complete mount constructs a document-lifetime owner without an original RPC source binding. The hook catches only unqualifiedDispatch, retaining that original managed renderer and leaving original-RPC authoring unavailable. Every other document/owner error and the final owner validation still propagate. No additional owner, authority, flush, pending-draft acknowledgement or native capability is introduced. This is a forward source hook, not completed provider/runtime acceptance. The ordinary Heart factory remains unchanged until its existing qualified owner is supplied.
+
+
+### FINAL02 coordinated authoring source composition at current provider
+
+Compose the complete FINAL04 ec87 authoring cohort with FINAL03 shared bae1c508. The original settings-menu hook is placed only inside the existing ordinary menu; the prepared provider's settingsMenu route remains byte-identical. The shared TorahEditorSession formatter extraction is a clean three-way merge with exact inverse restoration of both complete parents. Add the original semantic-marker route only with its actual owner-bound FootnoteNavigation and snapshot dependencies. All current UI01/title, source types, provider package/native graph and earlier evidence are retained. The original qualified factory hook tolerates only missing original-RPC qualification and does not synthesize a writer. Sidebar host and folded-row companion hooks remain separate. Full App compilation, current native authoring, UI4, PDF correctness and runtime parity remain open.

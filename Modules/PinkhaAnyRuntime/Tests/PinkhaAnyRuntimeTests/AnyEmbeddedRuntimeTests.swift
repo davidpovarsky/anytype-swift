@@ -26,7 +26,7 @@ final class AnyEmbeddedRuntimeTests: XCTestCase {
             let authJSON = try XCTUnwrap(JSONSerialization.jsonObject(with: auth) as? [String: Any])
             XCTAssertEqual(authJSON["authorized"] as? Bool, false)
 
-            if AnyEmbeddedBuild.linked == .pinkhaNativeV1 {
+            if AnyEmbeddedBuild.linked.supportsNativeApplication {
                 for path in ["health", "auth", "spaces", "pinkha/capabilities"] {
                     let (_, refused) = try await observedRuntimeDeniedRead(
                         from: first.baseURL.appendingPathComponent("v1/" + path), route: path)

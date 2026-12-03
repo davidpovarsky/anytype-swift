@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only A/B retention against current production baseline; no accepted tests repeated",
+  "consumerCommit": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+  "A": {
+    "task": "1220709693925028",
+    "acceptedCommit": "2004e281ecb215934c798a959dab3c1daf97ea55",
+    "inventoryPath": "docs/any-engine-port/SOURCE_INVENTORY.json",
+    "inventorySHA256": "da0257c96ec1312756beafb4dadd7f5261be058e2924a6e6cf02e8350ea6fd79",
+    "byteIdenticalToAccepted": true,
+    "inventoryEntries": 320,
+    "capabilityCount": 38,
+    "uniqueCapabilityIDs": 38,
+    "samePathUnchanged": 206,
+    "samePathChanged": 103,
+    "relocated": 11,
+    "relocationRoots": [
+      "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore",
+      "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/Resources"
+    ],
+    "unresolvedMissing": 0,
+    "relocatedByteIdentical": [
+      "PinkhaHanlinReadRace.swift"
+    ],
+    "limitation": "This verifies retention and explicit evolution, not current semantic parity of the 103 changed and 10 changed relocated files."
+  },
+  "B": {
+    "task": "1220709584627832",
+    "acceptedCommit": "d86bac0738bdf14f4fe1cb4c513354cd632a9fbe",
+    "anyTag": "v0.5.0",
+    "anySourceSHA": "88fae2e5ae7d0f46d6707567a3123081faa8de9a",
+    "sdkVersion": "v0.8.0",
+    "sdkSourceSHA": "b161a0475479bbe7d9d693bc496c6fdd90c3969b",
+    "retainedEvidence": [
+      {
+        "path": "Tools/AnyEngineValidation/evidence/source-build.json",
+        "currentSHA256": "adb6eb76d4b5a000bc9ae5b10f569270f52562c1555325fe4fa6251e2ac49573",
+        "jsonIdentical": true,
+        "byteIdentical": false
+      },
+      {
+        "path": "Tools/AnyEngineValidation/evidence/runtime-firewall-v3.json",
+        "currentSHA256": "251eaddca26644f47b898fe41a065828ce9705106dfd026366616a43da258fd1",
+        "jsonIdentical": true,
+        "byteIdentical": false
+      }
+    ],
+    "recordedChecks": {
+      "PASS": 30,
+      "NOT_RUN": 1
+    },
+    "notRun": "swift_adapter_real_http",
+    "repeatedTests": 0
+  },
+  "currentNative": {
+    "sourceManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "originalRun": 46315551122,
+    "heartTree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+    "anyVersion": "v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "sdkModuleVersion": "v0.8.0",
+    "sdkLocalReplacement": "./.runtime-artifacts/sdk-source",
+    "anySyncModuleVersion": "v0.13.8",
+    "qualifiedModuleHashes": {
+      "any/go.mod": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+      "any/.runtime-artifacts/sdk-source/go.mod": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825"
+    },
+    "originalGitPinsAreProvenanceOnly": true,
+    "wholeNativeManifestIsCurrentAuthority": true,
+    "originalQualificationExcludes": [
+      "current native HTTP",
+      "generated Invocation linking",
+      "whole application acceptance",
+      "x86_64 simulator",
+      "physical device"
+    ]
+  },
+  "checkedAtUTC": "2026-12-03T21:58:46.328950+00:00"
+}

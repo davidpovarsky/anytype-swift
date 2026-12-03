@@ -1,0 +1,158 @@
+{
+  "scope": "Original generated AppGetVersion through Invocation and native Heart",
+  "status": "PASS_GENERATED_VERSION_INVOCATION_ONLY",
+  "startedAtUTC": "2026-12-03T23:02:05.360715+00:00",
+  "commands": [
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-emit-executable",
+        "-target",
+        "arm64-apple-ios18.4-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk",
+        "-I",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime-derived-data/Build/Products/Debug-iphonesimulator",
+        "-F",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime-derived-data/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+        "-F",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime-derived-data/Build/Products/Debug-iphonesimulator",
+        "-framework",
+        "ProtobufMessages",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime-derived-data/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+        "-module-cache-path",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/generated-invocation-r1/module-cache",
+        "-Onone",
+        "-v",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/native49d_generated_invocation_probe.swift",
+        "-o",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/generated-invocation-r1/original-generated-invocation"
+      ],
+      "pid": 45503,
+      "log": "compile.log",
+      "exitCode": 0,
+      "seconds": 6.558364792000001,
+      "logSHA256": "0f8fa7f78708164cdcde8cc44f6a47b539b423716f5a937baec84bd6836ae7d2"
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm",
+        "-gU",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/generated-invocation-r1/original-generated-invocation"
+      ],
+      "pid": 45561,
+      "log": "defined-symbols.log",
+      "exitCode": 0,
+      "seconds": 0.05588200000000043,
+      "logSHA256": "f6a5d7bc1eb8cffd314d6c44d5db52bd86719a9486a143cd6dc0ada0f9d45fe1"
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/otool",
+        "-L",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/generated-invocation-r1/original-generated-invocation"
+      ],
+      "pid": 45563,
+      "log": "dynamic-dependencies.log",
+      "exitCode": 0,
+      "seconds": 0.029500290999999734,
+      "logSHA256": "554d9db70d61f9d7daec58f21c239f78d68f4e1c5d24b6e24dd4c2c0c31a6140"
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/simctl",
+        "spawn",
+        "9956B50F-1AF6-48D2-B12E-05232FCC7222",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/generated-invocation-r1/original-generated-invocation"
+      ],
+      "pid": 45565,
+      "log": "execute.log",
+      "exitCode": 0,
+      "seconds": 0.9628020830000006,
+      "logSHA256": "6420d6e742564f5366ea925fc39b7a986431912f468a7946105cf039afb1b721"
+    }
+  ],
+  "runtime3": {
+    "owner": "pinkha-final01-native",
+    "sourceCommit": "5bb472148373a018774353314f5766e899c2e014",
+    "status": "COMMAND_SUCCEEDED_REQUIRES_TEST_RESULT_REVIEW",
+    "startedAt": "2026-12-03T22:42:02.218601+00:00",
+    "command": [
+      "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+      "test",
+      "-scheme",
+      "PinkhaAnyRuntime",
+      "-sdk",
+      "iphonesimulator",
+      "-destination",
+      "platform=iOS Simulator,id=9956B50F-1AF6-48D2-B12E-05232FCC7222",
+      "-destination-timeout",
+      "60",
+      "-derivedDataPath",
+      "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime-derived-data",
+      "-clonedSourcePackagesDirPath",
+      "/Users/m1/builds/pinkha-final01-native-runtime-20261203/source-packages",
+      "-skipPackageUpdates",
+      "-disableAutomaticPackageResolution",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-parallel-testing-enabled",
+      "NO",
+      "-maximum-concurrent-test-simulator-destinations",
+      "1",
+      "-only-testing:PinkhaAnyRuntimeTests/AnyEmbeddedRuntimeTests",
+      "-resultBundlePath",
+      "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime3-r1.xcresult",
+      "-jobs",
+      "1",
+      "CODE_SIGNING_ALLOWED=NO",
+      "OTHER_SWIFT_FLAGS=$(inherited) -j2"
+    ],
+    "cwd": "/Users/m1/builds/pinkha-final01-native-runtime-20261203/source/Modules/PinkhaAnyRuntime",
+    "environment": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+      "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+      "SDKROOT": "unset"
+    },
+    "freeBytes": 37115977728,
+    "load": [
+      310.4228515625,
+      401.517578125,
+      316.24169921875
+    ],
+    "lockSHA256": "4ebe498bf5b3442c91fdadbdcd33a5e8dd2da008489617676ffae2213a4db230",
+    "testSHA256": "046b38dd0a14b2eb60939f9f5fede6b3f52c3b6d9a5ef8177f8c626360e45568",
+    "pid": 29497,
+    "exitCode": 0,
+    "finishedAt": "2026-12-03T22:59:57.358845+00:00",
+    "finalLockSHA256": "4ebe498bf5b3442c91fdadbdcd33a5e8dd2da008489617676ffae2213a4db230"
+  },
+  "simulator": {
+    "owner": "pinkha-final01-native",
+    "udid": "9956B50F-1AF6-48D2-B12E-05232FCC7222",
+    "name": "Pinkha-Final01-Native-5bb4721",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "createdAt": "2026-12-03T22:37:15.287571+00:00"
+  },
+  "inputSHA256": {
+    "probe": "8f7b60f02361f4119bf4e02452906393b82f8e657cee3e8e7b10240a1e7df308",
+    "ProtobufMessages": "1158e940fedb3a5566acbc29063e2a125a7654cc10a2564ae2b6e3089ea2db5e",
+    "nativeLibrary": "579a45cb5334cdc51c36a1937edff7bbdd55ee422d056e28badc16ca6dae3624",
+    "resolvedDependencies": "4ebe498bf5b3442c91fdadbdcd33a5e8dd2da008489617676ffae2213a4db230"
+  },
+  "binarySHA256": "472a04d5e613fcf1435a0161e8e5e54ecc68fe080fe629a6d6cbfb58f4bcefc8",
+  "duplicateNativeRuntimeSymbols": [],
+  "observedResult": {
+    "anyVersion": "any v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35 (commit 8fbd1e819fb132ac0e0a848d2ddf5c5714189b81, built 2026-11-28)",
+    "case": "originalGeneratedAppGetVersionAndUnifiedIdentity",
+    "expectedAnyVersion": "any v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35 (commit 8fbd1e819fb132ac0e0a848d2ddf5c5714189b81, built 2026-11-28)",
+    "expectedHeartVersion": "pinkha-dual-runtime-v1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "heartVersion": "pinkha-dual-runtime-v1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "nativeSourceManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "status": "PASS"
+  },
+  "finishedAtUTC": "2026-12-03T23:02:14.049654+00:00"
+}

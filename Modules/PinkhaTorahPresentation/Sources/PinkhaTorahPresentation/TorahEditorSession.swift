@@ -50,45 +50,7 @@ public struct TorahAssociationContext: Hashable, Sendable, Identifiable {
     }
 }
 
-public enum TorahAssociationDisplayFormatter {
-    public static func prefersHebrew(_ locale: Locale) -> Bool {
-        let language = locale.identifier
-            .split(whereSeparator: { $0 == "_" || $0 == "-" })
-            .first?
-            .lowercased()
-        return language == "he" || language == "iw"
-    }
-
-    public static func label(for item: TorahAssociationItem, locale: Locale) -> String {
-        localized(
-            hebrew: item.labelHe,
-            english: item.labelEn,
-            fallback: item.canonicalKey.isEmpty ? item.externalID : item.canonicalKey,
-            locale: locale
-        )
-    }
-
-    public static func localized(
-        hebrew: String?,
-        english: String?,
-        fallback: String,
-        locale: Locale
-    ) -> String {
-        let preferred = prefersHebrew(locale) ? hebrew : english
-        let secondary = prefersHebrew(locale) ? english : hebrew
-        return nonempty(preferred) ?? nonempty(secondary) ?? fallback
-    }
-
-    public static func containsHebrew(_ value: String) -> Bool {
-        value.unicodeScalars.contains { (0x0590...0x05FF).contains(Int($0.value)) }
-    }
-
-    private static func nonempty(_ value: String?) -> String? {
-        guard let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !trimmed.isEmpty else { return nil }
-        return trimmed
-    }
-}
+public typealias TorahAssociationDisplayFormatter = PinkhaKit.TorahAssociationDisplayFormatter
 
 public typealias TorahSourceInsertionAction = @MainActor @Sendable (TorahSourceTransfer) async -> Void
 
