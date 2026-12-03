@@ -38,10 +38,11 @@ final class AnyNativeTorahHanlinEmbedding {
     /// Side-effect-free so SwiftUI may discard an unretained initializer value.
     /// An authenticated owner can supply its original shared store factory; this
     /// consumer never derives cross-app identity from the local account or Space.
-    init(document: AnyDocumentPresentation,
-         persistenceFactory: PinkhaHanlinConversationPersistence.Factory? = nil) {
+    init(document: AnyDocumentPresentation) {
         self.document = document
-        self.persistenceFactory = persistenceFactory
+        self.persistenceFactory = document.sharedHanlinConversation.map {
+            PinkhaHanlinConversationPersistence.shared($0)
+        }
     }
 
     var capability: TorahInspectorAICapability? {
@@ -74,6 +75,7 @@ final class AnyNativeTorahHanlinEmbedding {
         let original = try document.currentScope()
         guard let snapshot = original.document, !snapshot.revision.isEmpty else { throw HanlinHostError.staleContext }
         let originalRange = document.selectedTextRange
+        let originalFocusedBlock = document.focusedBlockID
         let originalRevision = document.contentRevision
         let fence = PinkhaHanlinRevocationFence()
         try document.installSourceInvalidator { fence.revoke() }
@@ -82,6 +84,7 @@ final class AnyNativeTorahHanlinEmbedding {
             guard let self, !self.retired, let document, self.document === document,
                   let editor, document.surface === editor, !fence.isRevoked,
                   document.selectedTextRange == originalRange,
+                  document.focusedBlockID == originalFocusedBlock,
                   document.contentRevision == originalRevision else { throw HanlinHostError.staleContext }
             let live = try document.currentScope()
             guard live.sceneID == original.sceneID, live.ownerID == original.ownerID,

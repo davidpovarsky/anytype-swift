@@ -113,6 +113,21 @@ public enum AnyHanlinPresentation {
             client: client, sourceOwner: sourceOwner, conversationID: conversationID,
             locale: locale, creation: creation, hooks: hooks)
     }
+
+    @discardableResult
+    public static func presentForSaveMessageAcceptance(
+        from presenter: UIViewController, native: AnyApplicationSession,
+        documents: AnyEditorDocumentStore, client: AnyHTTPClient,
+        sourceOwner: any AnyHanlinSourcePresentationOwner,
+        conversationID: UUID, locale: Locale = .autoupdatingCurrent,
+        creation: AnyHanlinCreationServices,
+        hooks: PinkhaHanlinPresentationHooks = .init(),
+        persistenceFactory: PinkhaHanlinConversationPersistence.Factory?
+    ) throws -> PinkhaHanlinChatController {
+        try presentForSavingMessages(from: presenter, native: native, documents: documents,
+            client: client, sourceOwner: sourceOwner, conversationID: conversationID,
+            locale: locale, creation: creation, hooks: hooks, persistenceFactory: persistenceFactory)
+    }
     #endif
 
     /// Creates genuine child-controller containment for the original canonical

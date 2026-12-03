@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import SwiftUI
 import PinkhaKit
+import PinkhaHanlinCore
 import PinkhaSharedTorah
 import PinkhaAnyEngine
 import PinkhaAnyIntegration
@@ -108,6 +109,15 @@ public struct AnyLibraryPendingCreation: Identifiable, Sendable {
 
 @MainActor @Observable
 public final class AnyLibraryPresentation {
+    /// The original authenticated history owner resolves its current choice.
+    /// Returning nil explicitly requests a new local conversation. A selected
+    /// shared conversation whose identity/store is unavailable must throw.
+    public typealias SharedHanlinConversationProvider = @MainActor (
+        _ workspace: AnyTorahWorkspace, _ objectID: String
+    ) throws -> PinkhaHanlinSharedConversationSelection?
+
+    public enum SharedConversationError: Error { case documentSelectionChanged }
+
     public private(set) var hierarchyPresentation: AnyHierarchyPresentationState
     public var hierarchy: AnyHierarchySnapshot? { hierarchyPresentation.snapshot }
     public private(set) var allDocuments: [AnyLibraryDocument] = []
@@ -153,6 +163,7 @@ public final class AnyLibraryPresentation {
     @ObservationIgnored private var knownDocumentTypeIDs: Set<String> = []
     @ObservationIgnored private var editors: [String: AnyDocumentPresentation] = [:]
     @ObservationIgnored private var torahSources: PinkhaSharedTorahService?
+    @ObservationIgnored private let sharedHanlinConversationForDocument: SharedHanlinConversationProvider?
     @ObservationIgnored private var torahSourcesRetired = false
     @ObservationIgnored private var streamSession: AnyStreamSession?
     @ObservationIgnored private var observation: Task<Void, Never>?
@@ -170,11 +181,13 @@ public final class AnyLibraryPresentation {
                 capabilities: AnyUIFoundationCapabilities, lifetime: AnyUIPresentationLifetime,
                 recovery: AnyNativeLibraryRecovery,
                 personalNavigation: AnyNativePersonalNavigationStore? = nil,
-                sourceServices: PinkhaSharedTorahService? = nil) {
+                sourceServices: PinkhaSharedTorahService? = nil,
+                sharedHanlinConversationForDocument: SharedHanlinConversationProvider? = nil) {
         self.client = client; self.session = session; self.objects = objects; self.blocks = blocks
         self.capabilities = capabilities; self.lifetime = lifetime; self.recovery = recovery
         self.personalNavigation = personalNavigation
         self.torahSources = sourceServices
+        self.sharedHanlinConversationForDocument = sharedHanlinConversationForDocument
         self.hierarchyPresentation = .init(workspace: session.workspace)
         registration = try? lifetime.register(revoke: { [weak self] in self?.revoke() },
                                               drain: { [weak self] in await self?.drain() })
@@ -278,12 +291,21 @@ public final class AnyLibraryPresentation {
 
     public func document(_ id: String) throws -> AnyDocumentPresentation {
         try lifetime.requireActive()
-        if let existing = editors[id] { return existing }
+        let selection = try sharedConversation(for: id)
+        if let existing = editors[id] {
+            // An existing editor may still own work. Its original host must
+            // drain/replace it before a different history choice is mounted.
+            guard existing.sharedHanlinConversation === selection else {
+                throw SharedConversationError.documentSelectionChanged
+            }
+            return existing
+        }
         guard let marker, let operations else { throw AnyHostError.incompleteDocument }
         let model = try AnyDocumentPresentation(client: client, session: session,
             objects: objects, blocks: blocks, capabilities: capabilities, operations: operations,
             noteMarker: marker, objectID: id, lifetime: lifetime, recovery: recovery, hierarchySchema: hierarchy?.schema,
-            sourceServices: try sharedTorahSources(), personalNavigation: personalNavigation)
+            sourceServices: try sharedTorahSources(), personalNavigation: personalNavigation,
+            sharedHanlinConversation: selection)
         model.onOpenObject = { [weak self] objectID, blockID in self?.onOpenDocument?(objectID, blockID) }
         editors[id] = model
         return model
@@ -300,12 +322,22 @@ public final class AnyLibraryPresentation {
     /// No entry is inserted into the ordinary library's editor cache.
     public func makeHostedDocument(_ id: String) throws -> AnyDocumentPresentation {
         try lifetime.requireActive()
+        let selection = try sharedConversation(for: id)
         guard let marker, let operations else { throw AnyHostError.incompleteDocument }
         return try AnyDocumentPresentation(client: client, session: session,
             objects: objects, blocks: blocks, capabilities: capabilities, operations: operations,
             noteMarker: marker, objectID: id, lifetime: lifetime, recovery: recovery,
             hierarchySchema: hierarchy?.schema, sourceServices: try sharedTorahSources(),
-            personalNavigation: personalNavigation)
+            personalNavigation: personalNavigation, sharedHanlinConversation: selection)
+    }
+
+    private func sharedConversation(for objectID: String) throws -> PinkhaHanlinSharedConversationSelection? {
+        let expected = epoch
+        try lifetime.requireActive()
+        let selection = try sharedHanlinConversationForDocument?(session.workspace, objectID)
+        try selection?.validate()
+        try validate(expected)
+        return selection
     }
 
     /// Every original editor in this library borrows the same provider registry

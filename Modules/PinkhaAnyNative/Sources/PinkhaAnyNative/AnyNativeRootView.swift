@@ -35,9 +35,11 @@ public final class AnyNativePresentationSession {
 
     public convenience init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
                             managedWorkspace: Bool = false,
-                            managedIdentity: AnyNativeManagedIdentityConfiguration? = nil) {
+                            managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
+                sharedHanlinConversationForDocument: AnyLibraryPresentation.SharedHanlinConversationProvider? = nil) {
         self.init(application: application, network: network, managedWorkspace: managedWorkspace,
-                  managedIdentity: managedIdentity, managedReadPolicy: .disabled)
+                  managedIdentity: managedIdentity, managedReadPolicy: .disabled,
+                  sharedHanlinConversationForDocument: sharedHanlinConversationForDocument)
     }
 
     /// Explicit native network admission for this presentation. Merely using
@@ -45,10 +47,12 @@ public final class AnyNativePresentationSession {
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
                 managedWorkspace: Bool = false,
                 managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
-                managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
+                managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                sharedHanlinConversationForDocument: AnyLibraryPresentation.SharedHanlinConversationProvider? = nil) {
         model = AnyNativeRootModel(application: application, network: network,
                                    managedWorkspace: managedWorkspace, managedIdentity: managedIdentity,
-                                   managedReadPolicy: managedReadPolicy)
+                                   managedReadPolicy: managedReadPolicy,
+                                   sharedHanlinConversationForDocument: sharedHanlinConversationForDocument)
     }
 
     public func resume() { model.resume() }
@@ -186,19 +190,23 @@ public struct AnyNativeRootView: View {
 
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
                 managedWorkspace: Bool = false,
-                managedIdentity: AnyNativeManagedIdentityConfiguration? = nil) {
+                managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
+                sharedHanlinConversationForDocument: AnyLibraryPresentation.SharedHanlinConversationProvider? = nil) {
         self.init(application: application, network: network, managedWorkspace: managedWorkspace,
-                  managedIdentity: managedIdentity, managedReadPolicy: .disabled)
+                  managedIdentity: managedIdentity, managedReadPolicy: .disabled,
+                  sharedHanlinConversationForDocument: sharedHanlinConversationForDocument)
     }
 
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
                 managedWorkspace: Bool = false,
                 managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
-                managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
+                managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                sharedHanlinConversationForDocument: AnyLibraryPresentation.SharedHanlinConversationProvider? = nil) {
         _model = State(initialValue: AnyNativeRootModel(application: application, network: network,
                                                        managedWorkspace: managedWorkspace,
                                                        managedIdentity: managedIdentity,
-                                                       managedReadPolicy: managedReadPolicy))
+                                                       managedReadPolicy: managedReadPolicy,
+                                   sharedHanlinConversationForDocument: sharedHanlinConversationForDocument))
         isActive = true
         workspaceContent = nil
     }
@@ -461,6 +469,7 @@ fileprivate final class AnyNativeRootModel {
     let managedReadPolicy: AnyEmbeddedManagedReadPolicy
     let usesManagedWorkspace: Bool
     let managedIdentityConfiguration: AnyNativeManagedIdentityConfiguration?
+    let sharedHanlinConversationForDocument: AnyLibraryPresentation.SharedHanlinConversationProvider?
     var managedIdentityScope: AnyManagedIdentityScope?
     var managedRecoveryAccounts: [AnyManagedIdentityBinding] = []
     var managedWorkspace: AnyNativeManagedWorkspace?
@@ -502,11 +511,13 @@ fileprivate final class AnyNativeRootModel {
     init(application: AnyNativeApplication, network: AnyEmbeddedNetwork,
          managedWorkspace: Bool = false,
          managedIdentity: AnyNativeManagedIdentityConfiguration? = nil,
-         managedReadPolicy: AnyEmbeddedManagedReadPolicy) {
+         managedReadPolicy: AnyEmbeddedManagedReadPolicy,
+                sharedHanlinConversationForDocument: AnyLibraryPresentation.SharedHanlinConversationProvider? = nil) {
         self.application = application; self.network = network
         self.managedReadPolicy = managedReadPolicy
         self.usesManagedWorkspace = managedWorkspace
         self.managedIdentityConfiguration = managedWorkspace ? managedIdentity : nil
+        self.sharedHanlinConversationForDocument = sharedHanlinConversationForDocument
     }
 
     var openableSavedAccounts: [AnyNativeAccount] {
@@ -1131,7 +1142,8 @@ fileprivate final class AnyNativeRootModel {
         let lifetime = AnyUIPresentationLifetime()
         let library = AnyLibraryPresentation(client: owner.client, session: owner.session,
             objects: owner.objects, blocks: owner.blocks, capabilities: owner.capabilities,
-            lifetime: lifetime, recovery: recovery, personalNavigation: owner.personalNavigation)
+            lifetime: lifetime, recovery: recovery, personalNavigation: owner.personalNavigation,
+            sharedHanlinConversationForDocument: sharedHanlinConversationForDocument)
         let managed: AnyNativeManagedWorkspace?
         do {
             if usesManagedWorkspace {

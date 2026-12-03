@@ -55,10 +55,12 @@ public struct AnyNativeLibraryView: View {
                 onRequestClose: @escaping @MainActor () async -> Void,
                 lifetime: AnyUIPresentationLifetime, recovery: AnyNativeLibraryRecovery,
                 onManageMembers: (@MainActor () -> Void)? = nil,
-                personalNavigation: AnyNativePersonalNavigationStore? = nil) {
+                personalNavigation: AnyNativePersonalNavigationStore? = nil,
+                sharedHanlinConversationForDocument: AnyLibraryPresentation.SharedHanlinConversationProvider? = nil) {
         _model = State(initialValue: AnyLibraryPresentation(client: client, session: session,
             objects: objects, blocks: blocks, capabilities: capabilities, lifetime: lifetime, recovery: recovery,
-            personalNavigation: personalNavigation))
+            personalNavigation: personalNavigation,
+            sharedHanlinConversationForDocument: sharedHanlinConversationForDocument))
         _path = State(initialValue: recovery.workspace == session.workspace ? recovery.navigation : [])
         self.onRequestClose = onRequestClose; self.lifetime = lifetime
         self.onManageMembers = onManageMembers

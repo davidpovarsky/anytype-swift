@@ -29,6 +29,11 @@ public struct PinkhaHanlinConversationPersistence {
                   revokeAccess: { sharedBinding.revoke() })
     }
 
+    /// Shared selection has no in-memory fallback: admission failure propagates.
+    public static func shared(_ selection: PinkhaHanlinSharedConversationSelection) -> Factory {
+        { session in Self(sharedBinding: try selection.binding(for: session)) }
+    }
+
     func validate(for original: HanlinHostSession) throws {
         guard session == original else { throw HanlinHostError.staleContext }
         if let binding = store as? PinkhaHanlinSharedConversationBinding {

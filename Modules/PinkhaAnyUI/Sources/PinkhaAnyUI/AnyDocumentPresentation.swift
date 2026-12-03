@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import SwiftUI
 import PinkhaKit
+import PinkhaHanlinCore
 import PinkhaSharedTorah
 import PinkhaAnyEngine
 import PinkhaAnyIntegration
@@ -100,6 +101,9 @@ public final class AnyDocumentPresentation: Sendable {
     @ObservationIgnored public weak var surface: (any AnyEditorMountedSurface)?
     @ObservationIgnored public let client: AnyHTTPClient
     @ObservationIgnored public let nativeSession: AnyApplicationSession
+    /// Supplied by the original authenticated host/history owner, never inferred
+    /// from this document or the local account/Space identifiers.
+    @ObservationIgnored public let sharedHanlinConversation: PinkhaHanlinSharedConversationSelection?
     /// Borrowed from the original library; only that owner retires the runtime.
     @ObservationIgnored let sourceServices: PinkhaSharedTorahService?
     @ObservationIgnored public let documents: AnyEditorDocumentStore
@@ -166,7 +170,8 @@ public final class AnyDocumentPresentation: Sendable {
                 hierarchySchema: AnyHierarchySchema? = nil,
                 sourceWorkspace: AnytypeTorahWorkspace? = nil,
                 sourceServices: PinkhaSharedTorahService? = nil,
-                personalNavigation: AnyNativePersonalNavigationStore? = nil) throws {
+                personalNavigation: AnyNativePersonalNavigationStore? = nil,
+                sharedHanlinConversation: PinkhaHanlinSharedConversationSelection? = nil) throws {
         guard operations.workspace == session.workspace, noteMarker.workspace == session.workspace,
               objects.workspace == session.workspace, blocks.workspace == session.workspace,
               client.expectedAccountID == session.workspace.accountID, !objectID.isEmpty else {
@@ -192,6 +197,8 @@ public final class AnyDocumentPresentation: Sendable {
         self.objectID = objectID; self.workspace = session.workspace
         self.client = client; self.nativeSession = session; self.objects = objects; self.blocks = blocks
         self.sourceServices = sourceServices
+        try sharedHanlinConversation?.validate()
+        self.sharedHanlinConversation = sharedHanlinConversation
         self.capabilities = capabilities; self.operations = operations; self.lifetime = lifetime
         self.noteMarker = noteMarker
         self.propertyStore = try hierarchySchema.map {
@@ -600,7 +607,11 @@ public final class AnyDocumentPresentation: Sendable {
     public func select(blockIDs: [String], focusedBlockID: String?, range: NSRange) {
         guard Set(blockIDs).count == blockIDs.count,
               Set(blockIDs).isSubset(of: Set(read?.snapshot.depthFirstIDs ?? [])) else { return }
-        if selectedBlockIDs != blockIDs { invalidateSourceScope() }
+        // Revoke permanently even when range/focus later return to their old
+        // values while an original AI preparation is suspended (A -> B -> A).
+        if selectedBlockIDs != blockIDs || self.focusedBlockID != focusedBlockID || selectedTextRange != range {
+            invalidateSourceScope()
+        }
         selectedBlockIDs = blockIDs; self.focusedBlockID = focusedBlockID; selectedTextRange = range
         retainRecovery()
     }
