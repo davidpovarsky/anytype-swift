@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "agent_id": "pinkha-final01-migration",
+  "conversation_id": "conv-14d4cf73eea7407b9bd686f968c96633",
+  "scope": "Read-only current primary upstream review. No source, producer, dependency pin or migration gate change; no full-repository divergence count.",
+  "upstream": {
+    "repository": "anyproto/anytype-swift",
+    "branch": "develop",
+    "commit": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "tree": "2f4820e7fe82f7b4605dbb2458b61e1027d7bbe3",
+    "publishedAt": "2026-12-02T03:17:41Z",
+    "previousAuditHead": "d857b23ea540be33d6faab4f7a7a1a260ab578c1",
+    "primaryBranchURL": "https://api.github.com/repos/anyproto/anytype-swift/branches/develop"
+  },
+  "comparison": {
+    "repository_full_name": "anyproto/anytype-swift",
+    "base": "d857b23ea540be33d6faab4f7a7a1a260ab578c1",
+    "head": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "d857b23ea540be33d6faab4f7a7a1a260ab578c1",
+      "url": "https://api.github.com/repos/anyproto/anytype-swift/commits/d857b23ea540be33d6faab4f7a7a1a260ab578c1",
+      "html_url": "https://github.com/anyproto/anytype-swift/commit/d857b23ea540be33d6faab4f7a7a1a260ab578c1"
+    },
+    "merge_base_commit": {
+      "sha": "d857b23ea540be33d6faab4f7a7a1a260ab578c1",
+      "url": "https://api.github.com/repos/anyproto/anytype-swift/commits/d857b23ea540be33d6faab4f7a7a1a260ab578c1",
+      "html_url": "https://github.com/anyproto/anytype-swift/commit/d857b23ea540be33d6faab4f7a7a1a260ab578c1"
+    },
+    "files": [
+      {
+        "filename": "Libraryfile",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.History.Version.swift",
+        "status": "modified",
+        "additions": 11,
+        "deletions": 1,
+        "changes": 12,
+        "previous_filename": null
+      },
+      {
+        "filename": "Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_ChatMessage.swift",
+        "status": "modified",
+        "additions": 16,
+        "deletions": 1,
+        "changes": 17,
+        "previous_filename": null
+      },
+      {
+        "filename": "Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 0,
+        "changes": 5,
+        "previous_filename": null
+      },
+      {
+        "filename": "Modules/Services/Sources/Generated/BundledPropertyKey+SystemKeys.swift",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "Modules/Services/Sources/Generated/BundledPropertyKey+internalKeys.swift",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "Modules/Services/Sources/Generated/BundledPropertyKey.swift",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 0,
+        "changes": 3,
+        "previous_filename": null
+      }
+    ]
+  },
+  "primaryCommit": {
+    "sha": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "parents": [
+      "d857b23ea540be33d6faab4f7a7a1a260ab578c1"
+    ],
+    "stats": {
+      "total": 41,
+      "additions": 38,
+      "deletions": 3
+    },
+    "files": [
+      {
+        "sha": "f47b9384a77f5c5601913e6eb034483841dd4faf",
+        "filename": "Libraryfile",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "blob_url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Libraryfile",
+        "raw_url": "https://github.com/anyproto/anytype-swift/raw/7f4faf14b1d14274564a182c223d408527ce028f/Libraryfile",
+        "contents_url": "https://api.github.com/repos/anyproto/anytype-swift/contents/Libraryfile?ref=7f4faf14b1d14274564a182c223d408527ce028f",
+        "patch": "@@ -1 +1 @@\n-MIDDLE_VERSION=v0.51.11-nightly.20261111.1\n+MIDDLE_VERSION=v0.51.14-nightly.20261201.1"
+      },
+      {
+        "sha": "9987144a3d569356944971fc1d0ef3a699b1dccc",
+        "filename": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.History.Version.swift",
+        "status": "modified",
+        "additions": 11,
+        "deletions": 1,
+        "changes": 12,
+        "blob_url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FProtobufMessages%2FSources%2FProtocol%2FCommands%2FAnytype_Rpc.History.Version.swift",
+        "raw_url": "https://github.com/anyproto/anytype-swift/raw/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FProtobufMessages%2FSources%2FProtocol%2FCommands%2FAnytype_Rpc.History.Version.swift",
+        "contents_url": "https://api.github.com/repos/anyproto/anytype-swift/contents/Modules%2FProtobufMessages%2FSources%2FProtocol%2FCommands%2FAnytype_Rpc.History.Version.swift?ref=7f4faf14b1d14274564a182c223d408527ce028f",
+        "patch": "@@ -29,6 +29,11 @@ extension Anytype_Rpc.History {\n \n       public var groupID: Int64 = 0\n \n+      /// integrationName is the RAW app name of the API key whose request authored\n+      /// this version's changes (Change.integrationName); empty for changes made in\n+      /// an Anytype app. A version group never mixes two different values.\n+      public var integrationName: String = String()\n+\n       public var unknownFields = SwiftProtobuf.UnknownStorage()\n \n       public init() {}\n@@ -37,7 +42,7 @@ extension Anytype_Rpc.History {\n \n extension Anytype_Rpc.History.Version: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {\n   public static let protoMessageName: String = Anytype_Rpc.History.protoMessageName + \".Version\"\n-  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: \"\\0\\u{1}id\\0\\u{1}previousIds\\0\\u{1}authorId\\0\\u{1}authorName\\0\\u{1}time\\0\\u{1}groupId\\0\")\n+  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: \"\\0\\u{1}id\\0\\u{1}previousIds\\0\\u{1}authorId\\0\\u{1}authorName\\0\\u{1}time\\0\\u{1}groupId\\0\\u{1}integrationName\\0\")\n \n   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {\n     while let fieldNumber = try decoder.nextFieldNumber() {\n@@ -51,6 +56,7 @@ extension Anytype_Rpc.History.Version: SwiftProtobuf.Message, SwiftProtobuf._Mes\n       case 4: try { try decoder.decodeSingularStringField(value: &self.authorName) }()\n       case 5: try { try decoder.decodeSingularInt64Field(value: &self.time) }()\n       case 6: try { try decoder.decodeSingularInt64Field(value: &self.groupID) }()\n+      case 7: try { try decoder.decodeSingularStringField(value: &self.integrationName) }()\n       default: break\n       }\n     }\n@@ -75,6 +81,9 @@ extension Anytype_Rpc.History.Version: SwiftProtobuf.Message, SwiftProtobuf._Mes\n     if self.groupID != 0 {\n       try visitor.visitSingularInt64Field(value: self.groupID, fieldNumber: 6)\n     }\n+    if !self.integrationName.isEmpty {\n+      try visitor.visitSingularStringField(value: self.integrationName, fieldNumber: 7)\n+    }\n     try unknownFields.traverse(visitor: &visitor)\n   }\n \n@@ -85,6 +94,7 @@ extension Anytype_Rpc.History.Version: SwiftProtobuf.Message, SwiftProtobuf._Mes\n     if lhs.authorName != rhs.authorName {return false}\n     if lhs.time != rhs.time {return false}\n     if lhs.groupID != rhs.groupID {return false}\n+    if lhs.integrationName != rhs.integrationName {return false}\n     if lhs.unknownFields != rhs.unknownFields {return false}\n     return true\n   }"
+      },
+      {
+        "sha": "ef8ad0c642487f3e4e3444c8fb33d51d0571cda4",
+        "filename": "Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_ChatMessage.swift",
+        "status": "modified",
+        "additions": 16,
+        "deletions": 1,
+        "changes": 17,
+        "blob_url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FProtobufMessages%2FSources%2FProtocol%2FModels%2FAnytype_Model_ChatMessage.swift",
+        "raw_url": "https://github.com/anyproto/anytype-swift/raw/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FProtobufMessages%2FSources%2FProtocol%2FModels%2FAnytype_Model_ChatMessage.swift",
+        "contents_url": "https://api.github.com/repos/anyproto/anytype-swift/contents/Modules%2FProtobufMessages%2FSources%2FProtocol%2FModels%2FAnytype_Model_ChatMessage.swift?ref=7f4faf14b1d14274564a182c223d408527ce028f",
+        "patch": "@@ -128,6 +128,14 @@ public struct Anytype_Model_ChatMessage: @unchecked Sendable {\n     set {_uniqueStorage()._deleted = newValue}\n   }\n \n+  /// integrationName is the RAW app name of the API key whose request CREATED the\n+  /// message (StoreChange.integrationName of the creating change); empty for a message\n+  /// sent from an Anytype app. Creation-only: a later edit or reaction never changes it.\n+  public var integrationName: String {\n+    get {return _storage._integrationName}\n+    set {_uniqueStorage()._integrationName = newValue}\n+  }\n+\n   public var unknownFields = SwiftProtobuf.UnknownStorage()\n \n   public init() {}\n@@ -137,7 +145,7 @@ public struct Anytype_Model_ChatMessage: @unchecked Sendable {\n \n extension Anytype_Model_ChatMessage: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {\n   public static let protoMessageName: String = _protobuf_package + \".ChatMessage\"\n-  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: \"\\0\\u{1}id\\0\\u{1}orderId\\0\\u{1}creator\\0\\u{1}createdAt\\0\\u{1}replyToMessageId\\0\\u{1}message\\0\\u{1}attachments\\0\\u{1}reactions\\0\\u{1}modifiedAt\\0\\u{1}read\\0\\u{1}stateId\\0\\u{1}mentionRead\\0\\u{1}synced\\0\\u{1}hasMention\\0\\u{1}pinned\\0\\u{1}unreadReaction\\0\\u{1}blocks\\0\\u{1}deleted\\0\")\n+  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: \"\\0\\u{1}id\\0\\u{1}orderId\\0\\u{1}creator\\0\\u{1}createdAt\\0\\u{1}replyToMessageId\\0\\u{1}message\\0\\u{1}attachments\\0\\u{1}reactions\\0\\u{1}modifiedAt\\0\\u{1}read\\0\\u{1}stateId\\0\\u{1}mentionRead\\0\\u{1}synced\\0\\u{1}hasMention\\0\\u{1}pinned\\0\\u{1}unreadReaction\\0\\u{1}blocks\\0\\u{1}deleted\\0\\u{1}integrationName\\0\")\n \n   fileprivate class _StorageClass {\n     var _id: String = String()\n@@ -158,6 +166,7 @@ extension Anytype_Model_ChatMessage: SwiftProtobuf.Message, SwiftProtobuf._Messa\n     var _unreadReaction: Bool = false\n     var _blocks: [Anytype_Model_ChatMessage.MessageBlock] = []\n     var _deleted: Bool = false\n+    var _integrationName: String = String()\n \n       // This property is used as the initial default value for new instances of the type.\n       // The type itself is protecting the reference to its storage via CoW semantics.\n@@ -186,6 +195,7 @@ extension Anytype_Model_ChatMessage: SwiftProtobuf.Message, SwiftProtobuf._Messa\n       _unreadReaction = source._unreadReaction\n       _blocks = source._blocks\n       _deleted = source._deleted\n+      _integrationName = source._integrationName\n     }\n   }\n \n@@ -222,6 +232,7 @@ extension Anytype_Model_ChatMessage: SwiftProtobuf.Message, SwiftProtobuf._Messa\n         case 16: try { try decoder.decodeSingularBoolField(value: &_storage._unreadReaction) }()\n         case 17: try { try decoder.decodeRepeatedMessageField(value: &_storage._blocks) }()\n         case 18: try { try decoder.decodeSingularBoolField(value: &_storage._deleted) }()\n+        case 19: try { try decoder.decodeSingularStringField(value: &_storage._integrationName) }()\n         default: break\n         }\n       }\n@@ -288,6 +299,9 @@ extension Anytype_Model_ChatMessage: SwiftProtobuf.Message, SwiftProtobuf._Messa\n       if _storage._deleted != false {\n         try visitor.visitSingularBoolField(value: _storage._deleted, fieldNumber: 18)\n       }\n+      if !_storage._integrationName.isEmpty {\n+        try visitor.visitSingularStringField(value: _storage._integrationName, fieldNumber: 19)\n+      }\n     }\n     try unknownFields.traverse(visitor: &visitor)\n   }\n@@ -315,6 +329,7 @@ extension Anytype_Model_ChatMessage: SwiftProtobuf.Message, SwiftProtobuf._Messa\n         if _storage._unreadReaction != rhs_storage._unreadReaction {return false}\n         if _storage._blocks != rhs_storage._blocks {return false}\n         if _storage._deleted != rhs_storage._deleted {return false}\n+        if _storage._integrationName != rhs_storage._integrationName {return false}\n         return true\n       }\n       if !storagesAreEqual {return false}"
+      },
+      {
+        "sha": "a6c3118e8b71f8f071adb90ed2c793d2840baeef",
+        "filename": "Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 0,
+        "changes": 5,
+        "blob_url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertiesValueProvider.swift",
+        "raw_url": "https://github.com/anyproto/anytype-swift/raw/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertiesValueProvider.swift",
+        "contents_url": "https://api.github.com/repos/anyproto/anytype-swift/contents/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertiesValueProvider.swift?ref=7f4faf14b1d14274564a182c223d408527ce028f",
+        "patch": "@@ -88,6 +88,7 @@ public protocol BundledPropertiesValueProvider {\n     var links: [ObjectId] { get }\n     var coverId: String { get }\n     var lastModifiedBy: ObjectId { get }\n+    var lastModifiedVia: String { get }\n     var relationMaxCount: Int? { get }\n     var widthInPixels: Int? { get }\n     var progress: Int? { get }\n@@ -514,6 +515,10 @@ public extension BundledPropertiesValueProvider where Self: PropertyValueProvide\n     var lastModifiedBy: ObjectId {\n         return value(for: BundledPropertyKey.lastModifiedBy.rawValue)\n     }\n+    /// Name of the app that made the last change through the local API. Empty when the last change was made in an Anytype app\n+    var lastModifiedVia: String {\n+        return value(for: BundledPropertyKey.lastModifiedVia.rawValue)\n+    }\n     /// Relation allows multi values\n     var relationMaxCount: Int? {\n         return value(for: BundledPropertyKey.relationMaxCount.rawValue)"
+      },
+      {
+        "sha": "17dfd331b620ebfcfa8f4bc6c2083514f33f1619",
+        "filename": "Modules/Services/Sources/Generated/BundledPropertyKey+SystemKeys.swift",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "blob_url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertyKey%2BSystemKeys.swift",
+        "raw_url": "https://github.com/anyproto/anytype-swift/raw/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertyKey%2BSystemKeys.swift",
+        "contents_url": "https://api.github.com/repos/anyproto/anytype-swift/contents/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertyKey%2BSystemKeys.swift?ref=7f4faf14b1d14274564a182c223d408527ce028f",
+        "patch": "@@ -20,6 +20,7 @@ public extension BundledPropertyKey {\n         .creator,\n         .lastModifiedDate,\n         .lastModifiedBy,\n+        .lastModifiedVia,\n         .lastOpenedDate,\n         .featuredRelations,\n         .isFavorite,"
+      },
+      {
+        "sha": "17ca88c28dfeb7d8d56b37b2dba6cf833fee5d54",
+        "filename": "Modules/Services/Sources/Generated/BundledPropertyKey+internalKeys.swift",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "blob_url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertyKey%2BinternalKeys.swift",
+        "raw_url": "https://github.com/anyproto/anytype-swift/raw/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertyKey%2BinternalKeys.swift",
+        "contents_url": "https://api.github.com/repos/anyproto/anytype-swift/contents/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertyKey%2BinternalKeys.swift?ref=7f4faf14b1d14274564a182c223d408527ce028f",
+        "patch": "@@ -12,6 +12,7 @@ public extension BundledPropertyKey {\n         .creator,\n         .lastModifiedDate,\n         .lastModifiedBy,\n+        .lastModifiedVia,\n         .lastOpenedDate,\n         .isFavorite,\n         .isArchived,"
+      },
+      {
+        "sha": "39d65fed819d3591ae8e5cdcfad44e454c5169b5",
+        "filename": "Modules/Services/Sources/Generated/BundledPropertyKey.swift",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 0,
+        "changes": 3,
+        "blob_url": "https://github.com/anyproto/anytype-swift/blob/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertyKey.swift",
+        "raw_url": "https://github.com/anyproto/anytype-swift/raw/7f4faf14b1d14274564a182c223d408527ce028f/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertyKey.swift",
+        "contents_url": "https://api.github.com/repos/anyproto/anytype-swift/contents/Modules%2FServices%2FSources%2FGenerated%2FBundledPropertyKey.swift?ref=7f4faf14b1d14274564a182c223d408527ce028f",
+        "patch": "@@ -230,6 +230,9 @@ public enum BundledPropertyKey: String, Sendable {\n     /// Human who updated the object last time\n     case lastModifiedBy = \"lastModifiedBy\"\n \n+    /// Name of the app that made the last change through the local API. Empty when the last change was made in an Anytype app\n+    case lastModifiedVia = \"lastModifiedVia\"\n+\n     /// Relation allows multi values\n     case relationMaxCount = \"relationMaxCount\"\n "
+      }
+    ]
+  },
+  "selectedProduct": {
+    "repository": "davidpovarsky/anytype-swift",
+    "commit": "6e3d3799ec119de1887baa79cf59b827e96a7a80",
+    "tree": "3a7c96b13753ecad5c406df7cb6ee8cefccc0c05",
+    "actualReadPaths": [
+      {
+        "path": "Libraryfile",
+        "content": "MIDDLE_VERSION=v0.51.7-nightly.20261014.1\n"
+      },
+      {
+        "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.History.Version.swift",
+        "characters": 4251,
+        "hasIntegrationName": false,
+        "hasLastModifiedVia": false,
+        "hasUnknownFields": true
+      },
+      {
+        "path": "Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_ChatMessage.swift",
+        "characters": 15030,
+        "hasIntegrationName": false,
+        "hasLastModifiedVia": false,
+        "hasUnknownFields": true
+      },
+      {
+        "path": "Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift",
+        "characters": 38265,
+        "hasIntegrationName": false,
+        "hasLastModifiedVia": false,
+        "hasUnknownFields": false
+      },
+      {
+        "path": "Modules/Services/Sources/Generated/BundledPropertyKey+SystemKeys.swift",
+        "characters": 2674,
+        "hasIntegrationName": false,
+        "hasLastModifiedVia": false,
+        "hasUnknownFields": false
+      },
+      {
+        "path": "Modules/Services/Sources/Generated/BundledPropertyKey+internalKeys.swift",
+        "characters": 515,
+        "hasIntegrationName": false,
+        "hasLastModifiedVia": false,
+        "hasUnknownFields": false
+      },
+      {
+        "path": "Modules/Services/Sources/Generated/BundledPropertyKey.swift",
+        "characters": 17613,
+        "hasIntegrationName": false,
+        "hasLastModifiedVia": false,
+        "hasUnknownFields": false
+      }
+    ],
+    "method": "Fetched complete bytes of each listed immutable GitHub contents path at this commit; field-presence observations only, not semantic ABI acceptance."
+  },
+  "interpretation": {
+    "newFields": "History.Version integrationName field7; ChatMessage integrationName field19 (creation-only semantics in generated comment); lastModifiedVia generated property/internal+system classification.",
+    "actualVersionBoundary": "Libraryfile upstream moves0.51.11→0.51.14, selected product remains0.51.7. Native49d producer was built2026-11-28; its actualAny version probe does not prove this later upstream API or database compatibility.",
+    "requiredAcceptance": "Adoption requires the original native producer source/protobuf composition, actual version/ABI pairing, data preservation and migration/downgrade gates. Do not hand-edit generated wrappers or relabel old artifacts/pins.",
+    "U10": "Prior focused actual197named/229parameterized pass preserved without rerun; original workflow overallred duepost-testvalidator remains scoped.",
+    "U12": "No new physical iPhone/iPad acceptance receipt acquired by thislane.",
+    "U13": "Historic authentic0.49.0build0IPA recovered, matching closed originalstore and original physicalmigration/downgrade remain unproved in currenttask. Historicalr14/r15 had0AccountMigrate and is not substituted."
+  },
+  "recordedUTC": "2026-12-03 22:47:28 UTC"
+}
