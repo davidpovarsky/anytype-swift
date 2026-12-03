@@ -1,0 +1,103 @@
+{
+  "acceptanceScope": "Source-v1 original shared seed/epoch, two same-account native DB peers, concurrent offline same-block Return groups, exact original local replay and cold receiver DB reconstruction. One provisional winner, one explicit whole-group conflict.",
+  "actualNativeMethodExecutions": 1,
+  "actualResult": {
+    "elapsedSeconds": 68.971,
+    "error": null,
+    "exitCode": 0,
+    "finishedAtUTC": "2026-12-01T23:46:15.418141+00:00",
+    "freeBytesAfter": 8523063296,
+    "inputSHA256": "0fa3f95f4a45f9f8cf0bee05d68f365bffcba5151c5243db08508482619b67ad",
+    "logSHA256": "e3b076a260a6f41692a1de8319b92d49c1524764fae58b85491d1b65fae1f287",
+    "schema": "pro02-source-structural-peer-gate-result-v1",
+    "source": "701d5174a5774acb68abb0b6fef09d3f3de5de33",
+    "sourceUnchanged": true,
+    "verdicts": [
+      "=== RUN   TestUnifiedManagedSourceStructuralOfflinePeers",
+      "    unified_managed_source_structural_peer_test.go:243: stage=initial-source-seed-epoch-committed",
+      "2026-12-01T23:46:12.332Z\tERROR\tcommon.commonspace.headsync\tcan't sync with peer\t{\"spaceId\": \"bafyreidhl6jpunyalwfmcj6fmpxkzuk2adri6gzadm32eag7cw3pct72xa.rlwc998i0vu6\", \"peer\": \"12D3KooWModGi5h8T9UrcHm8NpjEHGmW8C6bHJFeGjoiEhjqDGDX\", \"error\": \"anysyncx: space bafyreidhl6jpunyalwfmcj6fmpxkzuk2adri6gzadm32eag7cw3pct72xa.rlwc998i0vu6 not registered\", \"errorVerbose\": \"anysyncx: space bafyreidhl6jpunyalwfmcj6fmpxkzuk2adri6gzadm32eag7cw3pct72xa.rlwc998i0vu6 not registered\\n\\tstorj.io/drpc/drpcwire.UnmarshalError:26\\n\\tstorj.io/drpc/drpcstream.(*Stream).HandlePacket:245\\n\\tstorj.io/drpc/drpcmanager.(*Manager).manageReader:251\"}",
+      "    unified_managed_source_structural_peer_test.go:277: stage=both-actual-databases-reopened-disconnected",
+      "    unified_managed_source_structural_peer_test.go:343: stage=two-independent-signed-provisional-groups",
+      "    unified_managed_source_structural_peer_test.go:417: stage=actual-p2p-union-converged-with-explicit-whole-group-conflict",
+      "    unified_managed_source_structural_peer_test.go:463: stage=original-intent-replay-no-duplicate-legacy-write-refused",
+      "--- PASS: TestUnifiedManagedSourceStructuralOfflinePeers (3.36s)",
+      "PASS",
+      "ok  \tgithub.com/anyproto/any/internal/server\t3.458s"
+    ]
+  },
+  "appleBuildDispatched": false,
+  "archiveUploadAttempted": false,
+  "executedSourceCommit": "701d5174a5774acb68abb0b6fef09d3f3de5de33",
+  "executedSourceTree": "c1b971981ef5e69414b4dcb9d328890b35ce224b",
+  "files": {
+    "README.md": {
+      "bytes": 7500,
+      "sha256": "d22e7ec4ad8999ea8efe07a07dda20343e65dca0dda83462aabebc3f817d1a25"
+    },
+    "controllers/peer-r2-runner.py": {
+      "bytes": 3943,
+      "sha256": "0f58f00a8b385da1459504689e76d30082d578594debbbb91c98fcbba36250ec"
+    },
+    "controllers/peer-r3-runner.py": {
+      "bytes": 4302,
+      "sha256": "a6814a121aa8be7d4e40bf1df0143d1a5848dcc0b581cc134547cc4fa8cf4898"
+    },
+    "peer-r1/preflight.log": {
+      "bytes": 537,
+      "sha256": "13e5bb6df54d2dde4b21801e4756632c8762ad2d77d473320ad60a90ec6bc9b4"
+    },
+    "peer-r1/result.json": {
+      "bytes": 1170,
+      "sha256": "208fb47428442743af4b0d30c465bf7b04c4523b7ec200f625e058b8a3adec44"
+    },
+    "peer-r2/go-test.log": {
+      "bytes": 206,
+      "sha256": "f5b03a009d415567ef9a2ffec073ed10460422440a3d995f8b11b38f6931e3af"
+    },
+    "peer-r2/input.json": {
+      "bytes": 2963,
+      "sha256": "a94eecd7d588774c661024d1b27f3f6d44853c8d03c135e0d68960903fa4bff8"
+    },
+    "peer-r2/result.json": {
+      "bytes": 479,
+      "sha256": "4169bb7a385961e24ddd05d21338117b110c9a7ca1317836db4fe40a092501e1"
+    },
+    "peer-r2/workspace-correction.json": {
+      "bytes": 1165,
+      "sha256": "0a9cd8325bbd03f2bfe3a5bf28034a3aeda6321f714584466b09d3173960fad3"
+    },
+    "peer-r3/go-test.log": {
+      "bytes": 334206,
+      "sha256": "e3b076a260a6f41692a1de8319b92d49c1524764fae58b85491d1b65fae1f287"
+    },
+    "peer-r3/input.json": {
+      "bytes": 3732,
+      "sha256": "0fa3f95f4a45f9f8cf0bee05d68f365bffcba5151c5243db08508482619b67ad"
+    },
+    "peer-r3/result.json": {
+      "bytes": 1937,
+      "sha256": "02f1add512722903105020d6e26dd65cd0830f016fcccb49eb70db251740a188"
+    }
+  },
+  "frozen088PacketRewritten": false,
+  "ignoredCrossPeerReadFields": [
+    "LocalAddSeq",
+    "LocalApplySeq"
+  ],
+  "keyboardActivated": false,
+  "localRetirementPerformed": false,
+  "osProcessReopenAcceptance": false,
+  "productionBaseCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+  "productionSourceChanged": false,
+  "runtimeQualified": false,
+  "schema": "pro02-managed-source-structural-peer-acceptance-v1",
+  "selectedMethodCount": 1,
+  "selector": "TestUnifiedManagedSourceStructuralOfflinePeers",
+  "setupFailuresRetained": [
+    "peer-r1/result.json",
+    "peer-r2/result.json"
+  ],
+  "structuralPeerMergeAccepted": true,
+  "testPath": "any/internal/server/unified_managed_source_structural_peer_test.go",
+  "testSHA256": "baae3b8516fbd130c6759d4a56339174bd2d8c99c75ecf18ef050a7f131d4c6e"
+}

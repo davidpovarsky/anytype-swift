@@ -1,0 +1,71 @@
+{
+  "schema": "pro02-original-macos-sdk-probe/v1",
+  "sourceCommit": "4b2ca0797d093ea88e681384fd8e13be8a5d737a",
+  "nativeSource": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeBinarySHA256": "b0bc60736eae08f4885ac39d948e572f4e9ee8ad081136e3d77f5fd5789b9083",
+  "nativeBuildInvocations": 0,
+  "oneOriginalRuntimePerProcess": true,
+  "status": "RUNNING",
+  "phase": "compile",
+  "jobs": 2,
+  "startedUTC": "2026-12-01T18:36:23.903302+00:00",
+  "uiAcceptance": "NOT_RUN_NO_MACOS_UI_PORT",
+  "deploymentFloor": "macOS14-manifest-not-minimum-OS-runtime-acceptance",
+  "preflight": {
+    "utc": "2026-12-01T18:36:24.115655+00:00",
+    "load": [
+      153.7578125,
+      341.60986328125,
+      464.06298828125
+    ],
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 283587812 146935372    66% 3366012 1469353720    0%   /System/Volumes/Data",
+    "swap": "vm.swapusage: total = 9216.00M  used = 8252.19M  free = 963.81M  (encrypted)",
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 26%"
+  },
+  "freeBytesBefore": 150460768256,
+  "estimatedIncrementalBytes": 6442450944,
+  "jobSpecificMarginBytes": 2147483648,
+  "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "framework": {
+    "binarySHA256": "b0bc60736eae08f4885ac39d948e572f4e9ee8ad081136e3d77f5fd5789b9083",
+    "bytes": 370505616,
+    "platform": "macos-arm64",
+    "nativeSource": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+    "symlinks": {
+      "macos-arm64/Lib.framework/Resources": "Versions/Current/Resources",
+      "macos-arm64/Lib.framework/Headers": "Versions/Current/Headers",
+      "macos-arm64/Lib.framework/Lib": "Versions/Current/Lib",
+      "macos-arm64/Lib.framework/Modules": "Versions/Current/Modules",
+      "macos-arm64/Lib.framework/Versions/Current": "A"
+    }
+  },
+  "installedFramework": {
+    "binarySHA256": "b0bc60736eae08f4885ac39d948e572f4e9ee8ad081136e3d77f5fd5789b9083",
+    "bytes": 370505616,
+    "platform": "macos-arm64",
+    "nativeSource": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+    "symlinks": {
+      "macos-arm64/Lib.framework/Resources": "Versions/Current/Resources",
+      "macos-arm64/Lib.framework/Headers": "Versions/Current/Headers",
+      "macos-arm64/Lib.framework/Lib": "Versions/Current/Lib",
+      "macos-arm64/Lib.framework/Modules": "Versions/Current/Modules",
+      "macos-arm64/Lib.framework/Versions/Current": "A"
+    }
+  },
+  "compileCommand": [
+    "/usr/bin/xcrun",
+    "swift",
+    "build",
+    "--package-path",
+    "/Users/m1/builds/pro02-macos-sdk-native-20261201/Tools/ManagedDocuments/MacOSNativeAcceptance",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-macos-sdk-native-20261201/Tools/ManagedDocuments/MacOSNativeAcceptance/.build-macos-original",
+    "--configuration",
+    "debug",
+    "--jobs",
+    "2",
+    "--product",
+    "unified-documents-macos-native"
+  ]
+}

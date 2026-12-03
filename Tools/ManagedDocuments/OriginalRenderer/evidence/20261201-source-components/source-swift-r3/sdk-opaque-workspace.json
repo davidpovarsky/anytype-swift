@@ -1,0 +1,74 @@
+{
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-unified-documents-sdk-20261201/Modules/UnifiedDocumentsSDK",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-unified-documents-sdk-20261201/.build-sdk",
+    "--jobs",
+    "4",
+    "--skip-update",
+    "--force-resolved-versions",
+    "--filter",
+    "UnifiedDocumentScopeTests/testOpaqueWorkspacePreservesExactUTF8ThroughScopeHashingAndSourceIdentityAdmission"
+  ],
+  "pid": 10678,
+  "exitCode": 0,
+  "seconds": 30.217480166999998,
+  "expectedCount": 1,
+  "passed": [
+    "-[UnifiedDocumentsSDKPublicAPITests.UnifiedDocumentScopeTests testOpaqueWorkspacePreservesExactUTF8ThroughScopeHashingAndSourceIdentityAdmission]"
+  ],
+  "failed": [],
+  "logSHA256": "bdfa06d53594ef1bf106e8d06d70ff957f78942c184628cf03d693101d141898",
+  "preflight": {
+    "utc": "2026-12-01T19:27:59.549079+00:00",
+    "loadDiagnosticOnly": [
+      55.2880859375,
+      54.49267578125,
+      88.2099609375
+    ],
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296249192 133225384    69% 3602370 1332253840    0%   /System/Volumes/Data",
+    "swap": "vm.swapusage: total = 10240.00M  used = 8841.75M  free = 1398.25M  (encrypted)",
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 25%"
+  },
+  "resources": [
+    {
+      "utc": "2026-12-01T19:27:59.587679+00:00",
+      "loadDiagnosticOnly": [
+        55.2880859375,
+        54.49267578125,
+        88.2099609375
+      ],
+      "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296249192 133225384    69% 3602371 1332253840    0%   /System/Volumes/Data",
+      "swap": "vm.swapusage: total = 10240.00M  used = 8841.75M  free = 1398.25M  (encrypted)",
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 25%"
+    },
+    {
+      "utc": "2026-12-01T19:28:09.622376+00:00",
+      "loadDiagnosticOnly": [
+        57.27099609375,
+        54.92529296875,
+        87.96826171875
+      ],
+      "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296252740 132173216    70% 3602392 1321732160    0%   /System/Volumes/Data",
+      "swap": "vm.swapusage: total = 11264.00M  used = 10076.44M  free = 1187.56M  (encrypted)",
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 41%"
+    },
+    {
+      "utc": "2026-12-01T19:28:19.662230+00:00",
+      "loadDiagnosticOnly": [
+        65.146484375,
+        56.7021484375,
+        88.21337890625
+      ],
+      "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296228304 132197652    70% 3602413 1321976520    0%   /System/Volumes/Data",
+      "swap": "vm.swapusage: total = 11264.00M  used = 10004.44M  free = 1259.56M  (encrypted)",
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 51%"
+    }
+  ],
+  "status": "PASS",
+  "resolvedSHA256": "e8b31fc102e9db604e29d4e3b9cf580d2ce200e2b46a9a4d92f666e73b9b34f7"
+}

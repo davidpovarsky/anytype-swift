@@ -40,9 +40,9 @@ struct SetViewPicker: View {
         List {
             ForEach(viewModel.rows) {
                 row(with: $0)
-                    .if($0 != viewModel.rows.last) {
+                    .if($0 != viewModel.rows.last, transform: {
                         $0.divider()
-                    }
+                    })
                     .listRowSeparator(.hidden)
                     .listRowInsets(.init(top: 0, leading: 20, bottom: 0, trailing: 20))
                     .deleteDisabled(viewModel.disableDeletion)

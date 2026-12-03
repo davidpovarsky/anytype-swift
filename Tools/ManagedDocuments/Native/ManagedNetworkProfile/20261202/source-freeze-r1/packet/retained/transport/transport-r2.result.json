@@ -1,0 +1,326 @@
+{
+  "source": "297b926fd94e38c9c23d6c139157387aa5397682",
+  "status": "PASS",
+  "pid": 1714043,
+  "startedAtUTC": "2026-12-02T03:21:00.941858+00:00",
+  "inputSHA256": "bf8ed8d26ca805d4880277cf279adda95d056cc5842d8b140697ebcfc7078047",
+  "goPID": 1714102,
+  "exitCode": 0,
+  "locksUnchanged": true,
+  "sourceStillClean": true,
+  "passed": [
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyOriginalTLSLAN/both_opt_in",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyOriginalTLSLAN/only_server_opt_in",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyOriginalTLSLAN/only_client_opt_in",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyOriginalTLSLAN/default_off",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyOriginalTLSLAN",
+      "seconds": 0.16
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyLegacyTLSLANHasNoPrincipal/false",
+      "seconds": 0.03
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyLegacyTLSLANHasNoPrincipal/true",
+      "seconds": 0.03
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyLegacyTLSLANHasNoPrincipal",
+      "seconds": 0.06
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice/internal/managedtransport",
+      "test": "TestPermitBindsSingleStreamAndConnectionLifetime",
+      "seconds": 0
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice/internal/managedtransport",
+      "test": "TestPermitCannotCompleteWithoutExactPrincipal",
+      "seconds": 0
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyStrictTLSStillRejectsLegacy/configured_inbound",
+      "seconds": 5.03
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/transport/yamux",
+      "test": "TestManagedReadPolicyOriginalYamuxRetainsNegotiatedStream/true",
+      "seconds": 0.08
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/transport/yamux",
+      "test": "TestManagedReadPolicyOriginalYamuxRetainsNegotiatedStream/false",
+      "seconds": 0.03
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/transport/yamux",
+      "test": "TestManagedReadPolicyOriginalYamuxRetainsNegotiatedStream",
+      "seconds": 0.11
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/transport/yamux",
+      "test": "TestYamuxTransport_Dial",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyStrictTLSStillRejectsLegacy/context_inbound",
+      "seconds": 5.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyStrictTLSStillRejectsLegacy/context_outbound",
+      "seconds": 5.05
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyStrictTLSStillRejectsLegacy",
+      "seconds": 15.12
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyInvalidSignedNeverDowngrades/malformed_payload",
+      "seconds": 0
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyInvalidSignedNeverDowngrades/unknown_type",
+      "seconds": 0
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyInvalidSignedNeverDowngrades/wrong_protocol",
+      "seconds": 0
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyInvalidSignedNeverDowngrades/excluded_client",
+      "seconds": 0.01
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyInvalidSignedNeverDowngrades/wrong_signature",
+      "seconds": 0.01
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyInvalidSignedNeverDowngrades/missing_account",
+      "seconds": 0
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyInvalidSignedNeverDowngrades/nil_credential",
+      "seconds": 0
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyInvalidSignedNeverDowngrades/wrong_tls_peer",
+      "seconds": 0.01
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyInvalidSignedNeverDowngrades",
+      "seconds": 0.06
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyOriginalWireRoundTrips",
+      "seconds": 0.06
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/1",
+      "seconds": 0.02
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/0",
+      "seconds": 0.03
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/6",
+      "seconds": 0.03
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/7",
+      "seconds": 0.08
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/8",
+      "seconds": 0.07
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/15",
+      "seconds": 0.06
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/14",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/12",
+      "seconds": 0.06
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/13",
+      "seconds": 0.05
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/11",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/9",
+      "seconds": 0.03
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/10",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/4",
+      "seconds": 0.06
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/3",
+      "seconds": 0.01
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/5",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent/2",
+      "seconds": 0.05
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyConcurrentCredentialsAreIndependent",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyCannotExistWithoutPrincipal",
+      "seconds": 0
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyGenericClaimedPeerReplayHasNoPolicy/true",
+      "seconds": 0.01
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyGenericClaimedPeerReplayHasNoPolicy/false",
+      "seconds": 0.04
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestManagedReadPolicyGenericClaimedPeerReplayHasNoPolicy",
+      "seconds": 0.12
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestHandshake",
+      "seconds": 0.23
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/secureservice",
+      "test": "TestHandshakeIncompatibleVersion",
+      "seconds": 5.15
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/transport/quic",
+      "test": "TestManagedReadPolicyOriginalQUICConnection",
+      "seconds": 0.11
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/transport/quic",
+      "test": "TestQuicTransport_Dial",
+      "seconds": 0.09
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/transport/iroh",
+      "test": "TestIrohTransport_ExpectedPeerIdMismatch",
+      "seconds": 0.05
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/transport/iroh",
+      "test": "TestIrohTransport_ClientsProveIdentity",
+      "seconds": 0.07
+    },
+    {
+      "package": "github.com/anyproto/any-sync/net/transport/iroh",
+      "test": "TestManagedReadPolicyOriginalIrohConnection",
+      "seconds": 0.09
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "packages": [
+    {
+      "Package": "github.com/anyproto/any-sync/net/secureservice/internal/managedtransport",
+      "Action": "pass",
+      "Elapsed": 1.054
+    },
+    {
+      "Package": "github.com/anyproto/any-sync/net/transport/yamux",
+      "Action": "pass",
+      "Elapsed": 1.2
+    },
+    {
+      "Package": "github.com/anyproto/any-sync/net/secureservice",
+      "Action": "pass",
+      "Elapsed": 22.501
+    },
+    {
+      "Package": "github.com/anyproto/any-sync/net/transport/quic",
+      "Action": "pass",
+      "Elapsed": 1.3
+    },
+    {
+      "Package": "github.com/anyproto/any-sync/net/transport/iroh",
+      "Action": "pass",
+      "Elapsed": 1.27
+    }
+  ],
+  "topLevelPassCount": 19,
+  "finishedAtUTC": "2026-12-02T03:23:15.260104+00:00",
+  "seconds": 134.31824141899415,
+  "logSHA256": "7cb624e33dabba09d243d271562032ed7dbbd3154ca7c9f59ba2a941d9c8c929"
+}

@@ -28,26 +28,16 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     let blockActionService: any BlockActionServiceProtocol
     weak var torahSession: TorahEditorSession?
     
-    @Injected(\.objectActionsService)
     var objectActionsService: any ObjectActionsServiceProtocol
-    @Injected(\.objectTypeProvider)
-    var objectTypeProvider: any ObjectTypeProviderProtocol
-    @Injected(\.searchService)
-    private var searchService: any SearchServiceProtocol
-    @Injected(\.templatesSubscription)
-    private var templatesSubscriptionService: any TemplatesSubscriptionServiceProtocol
-    @Injected(\.accountManager)
-    private var accountManager: any AccountManagerProtocol
-    @Injected(\.publishingService)
-    private var publishingService: any PublishingServiceProtocol
-    @Injected(\.participantsStorage)
-    private var participantStorage: any ParticipantsStorageProtocol
-    @Injected(\.publishedUrlBuilder)
-    private var publishedUrlBuilder: any PublishedUrlBuilderProtocol
-    @Injected(\.keyboardInsertedBlocksStorage)
-    private var keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
+    var objectTypeProvider: (any ObjectTypeProviderProtocol)?
+    private let searchService: any SearchServiceProtocol
+    private let templatesSubscriptionService: (any TemplatesSubscriptionServiceProtocol)?
+    private let networkID: @MainActor () -> String
+    private let publishingService: any PublishingServiceProtocol
+    private let participantStorage: (any ParticipantsStorageProtocol)?
+    private let publishedUrlBuilder: (any PublishedUrlBuilderProtocol)?
+    private let keyboardInsertedBlocksStorage: any KeyboardInsertedBlocksStorageProtocol
+    private let blockService: any BlockServiceProtocol
 
 
     private let cursorManager: EditorCursorManager
@@ -64,6 +54,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     private var didScrollToInitialBlock = false
     private var publishState: PublishState?
     private var trailingBlockPlaceholder: (session: VirtualTrailingBlockSession, item: EditorItem)?
+    private let permitsBlockCreation: Bool
 
     @Published var bottomPanelHidden: Bool = false
     @Published var bottomPanelHiddenAnimated: Bool = true
@@ -87,8 +78,41 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
         configuration: EditorPageViewModelConfiguration,
         blockActionService: some BlockActionServiceProtocol,
         torahSession: TorahEditorSession?,
-        output: (any EditorPageModuleOutput)?
+        output: (any EditorPageModuleOutput)?,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.objectActionsService = serviceDependencies?.objectActionsService ?? Container.shared.objectActionsService()
+        if let serviceDependencies {
+            self.objectTypeProvider = serviceDependencies.objectTypeProvider
+        } else {
+            self.objectTypeProvider = Container.shared.objectTypeProvider()
+        }
+        self.searchService = serviceDependencies?.searchService ?? Container.shared.searchService()
+        if let serviceDependencies {
+            self.templatesSubscriptionService = serviceDependencies.templatesSubscription
+        } else {
+            self.templatesSubscriptionService = Container.shared.templatesSubscription()
+        }
+        self.permitsBlockCreation = serviceDependencies?.permitsBlockCreation ?? true
+        if let serviceDependencies {
+            self.networkID = serviceDependencies.networkID
+        } else {
+            let accountManager = Container.shared.accountManager()
+            self.networkID = { accountManager.account.info.networkId }
+        }
+        self.publishingService = serviceDependencies?.publishingService ?? Container.shared.publishingService()
+        if let serviceDependencies {
+            self.participantStorage = serviceDependencies.participantsStorage
+        } else {
+            self.participantStorage = Container.shared.participantsStorage()
+        }
+        if let serviceDependencies {
+            self.publishedUrlBuilder = serviceDependencies.publishedUrlBuilder
+        } else {
+            self.publishedUrlBuilder = Container.shared.publishedUrlBuilder()
+        }
+        self.keyboardInsertedBlocksStorage = serviceDependencies?.keyboardInsertedBlocksStorage ?? Container.shared.keyboardInsertedBlocksStorage()
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.viewInput = viewInput
         self.document = document
         self.router = router
@@ -384,11 +408,12 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     private func handleTemplatesIfNeeded() {
         Task { @MainActor in
             guard document.permissions.canApplyTemplates, let details = document.details, details.isSelectTemplate else {
-                await templatesSubscriptionService.stopSubscription()
+                await templatesSubscriptionService?.stopSubscription()
                 viewInput?.update(details: document.details, templatesCount: 0)
                 return
             }
             
+            guard let templatesSubscriptionService else { return }
             _ = await templatesSubscriptionService.startSubscription(
                 objectType: details.type,
                 spaceId: document.spaceId
@@ -401,13 +426,14 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     private func handleSyncStatus(data: DocumentSyncStatusData) {
         let data = SyncStatusData(
             status: data.syncStatus,
-            networkId: accountManager.account.info.networkId,
+            networkId: networkID(),
             isHidden: data.layout == .participant
         )
         viewInput?.update(syncStatusData: data)
     }
     
     func tapOnEmptyPlace(isBelowContent: Bool) {
+        guard permitsBlockCreation else { return }
         guard FeatureFlags.virtualTrailingBlock else {
             actionHandler.createEmptyBlock(parentId: document.objectId)
             return
@@ -441,6 +467,7 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     }
 
     private func activateTrailingBlockPlaceholder() {
+        guard permitsBlockCreation else { return }
         // The placeholder is born with the block's final id: materialization sends this id
         // in the BlockCreate request, so becoming real never changes the row's identity —
         // the focused cell and its keyboard input session continue untouched.
@@ -603,12 +630,12 @@ extension EditorPageViewModel {
             return
         }
         
-        guard let domain = participantStorage.participants.first?.publishingDomain else {
+        guard let domain = participantStorage?.participants.first?.publishingDomain else {
             anytypeAssertionFailure("No participants found for account")
             return
         }
         
-        guard let url = publishedUrlBuilder.buildPublishedUrl(domain: domain, customPath: publishState.uri) else { return }
+        guard let url = publishedUrlBuilder?.buildPublishedUrl(domain: domain, customPath: publishState.uri) else { return }
         
         output?.openUrl(url)
     }

@@ -47,9 +47,9 @@ struct SearchBar: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .if(shouldShowDivider) {
+        .if(shouldShowDivider, transform: {
             $0.divider()
-        }
+        })
     }
 
     @ViewBuilder

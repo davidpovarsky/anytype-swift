@@ -113,6 +113,7 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
     /// Exact dedicated native routes only. An older binary refuses these;
     /// ordinary editor POST/PATCH is never a structural fallback.
     static func isStructuralRoute(method: String, path: [String]) -> Bool {
+        if isStructuralManagedAssetRoute(method: method, path: path) { return true }
         guard path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && !$0.utf8.contains(0) }),
               (9...10).contains(path.count),
               Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
@@ -124,7 +125,29 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
                 "activation/capture", "activation/prepare", "activation/commit", "activation/status",
                 "epoch/prepare", "epoch/commit", "epoch/status",
                 "keyboard/capture", "group/prepare", "group/commit", "group/status",
-                "inverse/read", "inverse/capture"].contains(role)
+                "inverse/read", "inverse/capture",
+                "torah-quote/capture", "torah-quote/prepare", "torah-quote/commit",
+                "torah-quote/status", "torah-quote/read",
+                "complete/capture", "complete/keyboard", "complete/prepare",
+                "complete/commit", "complete/status",
+                "complete-rich/capture", "complete-rich/prepare", "complete-rich/commit",
+                "complete-rich/status", "complete-rich/read",
+                "complete-table/capture", "complete-table/prepare", "complete-table/commit", "complete-table/status",
+                "relation-value/capture", "relation-value/prepare", "relation-value/commit", "relation-value/status"].contains(role)
+    }
+
+    /// The asset service has its own exact closed routes. It never enables
+    /// ordinary Attach, a wildcard editor operation or a FilesV2 identifier.
+    static func isStructuralManagedAssetRoute(method: String, path: [String]) -> Bool {
+        guard method == "POST", (11...12).contains(path.count),
+              path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && !$0.utf8.contains(0) }),
+              Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
+              path[5] == "objects", path[7] == "structural" else { return false }
+        return ["complete-rich/assets/capture", "complete-rich/assets/prepare",
+                "complete-rich/assets/commit", "complete-rich/assets/status",
+                "complete-rich/assets/reference/capture", "complete-rich/assets/reference/prepare",
+                "complete-rich/assets/reference/commit", "complete-rich/assets/reference/status",
+                "complete-rich/assets/reference/read"].contains(path.dropFirst(8).joined(separator: "/"))
     }
 
 
@@ -149,7 +172,7 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
             if path[6] == "creations" {
                 return method == "GET" && canonicalManagedCreationUUID(path[7])
             }
-            return (method == "GET" && ["object", "identity"].contains(path[7])) ||
+            return (method == "GET" && ["object", "identity", "editor-mode"].contains(path[7])) ||
                 (method == "POST" && ["query", "mutations"].contains(path[7]))
         }
         if path.count == 9, path[6] == "creations", path[8] == "resume" {

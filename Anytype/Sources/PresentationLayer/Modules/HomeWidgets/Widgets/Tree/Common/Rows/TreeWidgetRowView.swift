@@ -53,9 +53,9 @@ struct TreeWidgetRowView: View {
             .buttonStyle(.plain)
         }
         .frame(height: 40)
-        .if(showDivider) {
+        .if(showDivider, transform: {
             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
-        }
+        })
     }
     
     // MARK: - Private

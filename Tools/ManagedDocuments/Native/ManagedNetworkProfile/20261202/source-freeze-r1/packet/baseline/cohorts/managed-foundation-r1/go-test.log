@@ -1,0 +1,77 @@
+=== RUN   TestManagedDocumentCommitGuardBoundaries
+=== RUN   TestManagedDocumentCommitGuardBoundaries/properties
+2026-12-01T21:19:35.613Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreicfwo763oa7mgrsswjg76ewgttmzjio4n2wcsnglo5y5siuqqiwuu", "head": "bafyreianfjptjp4k3gikwcufbkellxjfqimm7yyhli7xyr3wui3py3mf3a"}
+=== RUN   TestManagedDocumentCommitGuardBoundaries/editor
+2026-12-01T21:19:35.674Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreiakoutabpvsdeg7n5lg7ixoeq35oubozm5szktgp4lo5rjrda4pty", "head": "bafyreidhgvzhehnq4slbtqvwnj3xrehgwksj7j3olpne54ans4hzqrxqe4"}
+=== RUN   TestManagedDocumentCommitGuardBoundaries/foreign-dataset
+=== RUN   TestManagedDocumentCommitGuardBoundaries/encrypted-managed
+=== RUN   TestManagedDocumentCommitGuardBoundaries/ordinary-context
+=== RUN   TestManagedDocumentCommitGuardBoundaries/ordinary-root
+--- PASS: TestManagedDocumentCommitGuardBoundaries (0.52s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/properties (0.23s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/editor (0.06s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/foreign-dataset (0.05s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/encrypted-managed (0.06s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/ordinary-context (0.07s)
+    --- PASS: TestManagedDocumentCommitGuardBoundaries/ordinary-root (0.05s)
+=== RUN   TestManagedStructuralGuardExactPreparedNativeDurability
+--- PASS: TestManagedStructuralGuardExactPreparedNativeDurability (0.07s)
+=== RUN   TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution
+=== RUN   TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/legacy_without_identity
+=== RUN   TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/encrypted_ordinary_root
+=== RUN   TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/payload
+=== RUN   TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/dataset
+=== RUN   TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/timestamp
+=== RUN   TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/signer
+=== RUN   TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/encrypted
+=== RUN   TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/ordinary_prepared_mode
+--- PASS: TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution (0.42s)
+    --- PASS: TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/legacy_without_identity (0.04s)
+    --- PASS: TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/encrypted_ordinary_root (0.09s)
+    --- PASS: TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/payload (0.05s)
+    --- PASS: TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/dataset (0.04s)
+    --- PASS: TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/timestamp (0.06s)
+    --- PASS: TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/signer (0.06s)
+    --- PASS: TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/encrypted (0.04s)
+    --- PASS: TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution/ordinary_prepared_mode (0.04s)
+=== RUN   TestManagedStructuralGuardCurrentACLAndCancellation
+=== RUN   TestManagedStructuralGuardCurrentACLAndCancellation/revocation
+=== RUN   TestManagedStructuralGuardCurrentACLAndCancellation/head_advance
+=== RUN   TestManagedStructuralGuardCurrentACLAndCancellation/cancellation
+--- PASS: TestManagedStructuralGuardCurrentACLAndCancellation (0.18s)
+    --- PASS: TestManagedStructuralGuardCurrentACLAndCancellation/revocation (0.06s)
+    --- PASS: TestManagedStructuralGuardCurrentACLAndCancellation/head_advance (0.07s)
+    --- PASS: TestManagedStructuralGuardCurrentACLAndCancellation/cancellation (0.06s)
+=== RUN   TestManagedStructuralGuardLostReplyRetainsExactSignedHistory
+--- PASS: TestManagedStructuralGuardLostReplyRetainsExactSignedHistory (0.06s)
+=== RUN   TestPreparedRawNativeDurableStoragePrecedesUpdater
+--- PASS: TestPreparedRawNativeDurableStoragePrecedesUpdater (0.05s)
+=== RUN   TestPreparedRawCurrentACLRecheckedAtNativeAppend
+--- PASS: TestPreparedRawCurrentACLRecheckedAtNativeAppend (0.05s)
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/commitguard	1.566s
+=== RUN   TestStructuralActivationNativeSignedReservationAndStoredObservation
+2026-12-01T21:19:45.611Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreibocamxxdscyrsylfnzvqfhuo4metifxf6l56uoy346rj6npdsug4", "head": "bafyreidw2kvrhsq223fgkdxnpx7277fz6dcuoixhdmxpl7ujgenfqyyyx4"}
+--- PASS: TestStructuralActivationNativeSignedReservationAndStoredObservation (0.10s)
+=== RUN   TestStructuralEditorEpochSignedReservationAndCurrentProjection
+2026-12-01T21:19:45.688Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreibxb4qspg3frdqhjhax4zvhbjqkxfr2btayscyxj75qxu2gc4iafq", "head": "bafyreibcc3u65lwu5rtnqaot6ypjoy65lomxdp2qcgg3rppp5wkjmj4xci"}
+--- PASS: TestStructuralEditorEpochSignedReservationAndCurrentProjection (0.11s)
+=== RUN   TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay
+2026-12-01T21:19:45.803Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreie67w43xywqgkycioybxyd3hc7cith2jsl4nycvyttncncziqgavm", "head": "bafyreicwaubvz2qwmlt6xyzf2rxgkgx37kz63wed4kelnyfehna7ggbhhy"}
+--- PASS: TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay (0.19s)
+=== RUN   TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration
+=== RUN   TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration/revoked-writer
+2026-12-01T21:19:45.996Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreihpif76pjn4wrthxkka3meqo7imobue56rkz6isur2q4rw2doi27a", "head": "bafyreihjkc3ily5hzfjxemys7arxhg5nge3ttlri6vwc55o72fduzigsti"}
+=== RUN   TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration/current-write-gate
+2026-12-01T21:19:46.146Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreibrb3mx4h7q3icrc7353hi7f6a4ym32donkgzlg45tbltjz7sctj4", "head": "bafyreiandere5ko5yhpevpyxl6sva6e5vujwidnsq7d5rsfvnhbefn7e5e"}
+=== RUN   TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration/foreign-store
+2026-12-01T21:19:46.280Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreibvmbxbsiu2iw65wjc3y75lgafepaxjvdgfefp4pmlheg66oiwryu", "head": "bafyreihwwunvtwvvzzt762xqca2zveojmvozlx5cm4lgpeql6xbgtbhgsi"}
+=== RUN   TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration/cancelled
+2026-12-01T21:19:46.405Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreicz4p7emcfbix6tri3cfwywiiwwgzudztly5xtmdojwt7nonu77ta", "head": "bafyreibq76e2yysobmkh6tk3l5rnh36mgz6tfiq5ar3phgwwqxdxgc23mm"}
+--- PASS: TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration (0.54s)
+    --- PASS: TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration/revoked-writer (0.15s)
+    --- PASS: TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration/current-write-gate (0.13s)
+    --- PASS: TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration/foreign-store (0.14s)
+    --- PASS: TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration/cancelled (0.13s)
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/object	1.012s

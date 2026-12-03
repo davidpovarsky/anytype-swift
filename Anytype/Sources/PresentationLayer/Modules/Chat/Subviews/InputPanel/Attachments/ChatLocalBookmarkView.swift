@@ -41,9 +41,9 @@ struct ChatLocalBookmarkView: View {
             )
         }
         .buttonStyle(.plain)
-        .if(model.loading) {
+        .if(model.loading, transform: {
             $0.redacted(reason: .placeholder)
-        }
+        })
         .messageLinkObjectStyle()
         .messageLinkRemoveButton(onTapRemove: onTapRemove)
     }

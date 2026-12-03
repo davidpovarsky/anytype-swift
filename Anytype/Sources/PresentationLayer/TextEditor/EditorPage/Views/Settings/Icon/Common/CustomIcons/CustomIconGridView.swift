@@ -99,7 +99,7 @@ struct CustomIconGridView: View {
                         UISelectionFeedbackGenerator().selectionChanged()
                         iconToPickColor = icon
                     }
-                    .if(iconToPickColor == icon) { view in
+                    .if(iconToPickColor == icon, transform: { view in
                         view.overlay {
                             GeometryReader { geometry in
                                 CustomIconColorOverlay(icon: icon) { color in
@@ -116,7 +116,7 @@ struct CustomIconGridView: View {
                                 )
                             }
                         }.zIndex(1000)
-                    }
+                    })
             }
         }
     }

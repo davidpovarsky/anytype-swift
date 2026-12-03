@@ -1,0 +1,259 @@
+{
+  "contract": "pinkha-structural-editor-complete-rich-v1",
+  "state": "FROZEN_INTERFACE_SOURCE_ONLY_NOT_RUNTIME_QUALIFICATION",
+  "baseCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+  "baseTree": "cb655344b0a203014767439f1902adb6562920cf",
+  "routes": {
+    "prefix": "/v1/pinkha/bound/spaces/:spaceId/objects/:objectId/structural/complete-rich",
+    "POST": [
+      "capture",
+      "prepare",
+      "commit",
+      "status"
+    ],
+    "envelope": "unchanged pinkha-structural-editor-http-v1"
+  },
+  "jsonRules": {
+    "caseSensitive": true,
+    "unknownAndDuplicateKeysRefused": true,
+    "allStructFieldsRequired": true,
+    "inactiveVariantFields": "explicit JSON null",
+    "byteVectors": "original Go JSON base64",
+    "nullDoesNotEqualAbsent": true,
+    "styleMaps": "closed allowed-key subset; insert Style must be non-null, values cannot be null; style Patch must be non-null, null removes only that known scalar key"
+  },
+  "captureRequest": {
+    "Contract": "pinkha-structural-editor-complete-rich-v1",
+    "ObjectID": "existing bound native object ID",
+    "EpochCID": "actual active epoch CID",
+    "OperationID": "existing immutable lower-case 64-hex operation ID",
+    "ExpectedProjectionSHA256": "actual complete read SHA256",
+    "ExpectedNativeParents": "actual sorted nonempty signed frontier, max32",
+    "Operation": "operation below"
+  },
+  "operation": {
+    "requiredFields": [
+      "Kind",
+      "Inline",
+      "Style",
+      "Insert",
+      "Move",
+      "Remove"
+    ],
+    "variants": {
+      "set-inline": {
+        "active": "Inline",
+        "fields": {
+          "BlockID": "existing active same-object block",
+          "SourceInlineMarkdown": "byte-exact authoritative editor_blocks.text before edit",
+          "SourceStartUTF16": "nonnegative offset in RAW SOURCE UTF16, never display or selection coordinates",
+          "SourceLengthUTF16": "nonnegative RAW SOURCE UTF16 length",
+          "ReplacementInlineMarkdown": "exact new inline Markdown fragment; source scalar boundaries mandatory"
+        }
+      },
+      "set-style": {
+        "active": "Style",
+        "fields": {
+          "BlockID": "existing active same-object block",
+          "Type": "null retains type; otherwise exact allowed block type",
+          "Patch": "closed known style-key subset below; {} allowed only with an actual type change"
+        }
+      },
+      "insert": {
+        "active": "Insert",
+        "fields": {
+          "TargetID": "existing active same-object target",
+          "Placement": "before | after | first-child | last-child",
+          "Type": "exact allowed block type",
+          "InlineMarkdown": "exact initial text (divider must be empty)",
+          "Style": "closed known style-key subset below; non-null object; no null values"
+        }
+      },
+      "move": {
+        "active": "Move",
+        "fields": {
+          "BlockID": "existing active same-object subtree root",
+          "TargetID": "distinct existing active same-object target outside moved subtree",
+          "Placement": "before | after | first-child | last-child"
+        }
+      },
+      "remove": {
+        "active": "Remove",
+        "fields": {
+          "BlockID": "existing active same-object LEAF; children cause refusal"
+        }
+      }
+    }
+  },
+  "allowedTypes": [
+    "paragraph",
+    "heading",
+    "list_item",
+    "check_list_item",
+    "quote",
+    "code",
+    "divider"
+  ],
+  "styleKeys": {
+    "level": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 6,
+      "appliesTo": [
+        "heading"
+      ]
+    },
+    "ordered": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "appliesTo": [
+        "list_item"
+      ]
+    },
+    "number": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 2147483647,
+      "appliesTo": [
+        "list_item"
+      ]
+    },
+    "checked": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "appliesTo": [
+        "check_list_item"
+      ]
+    },
+    "lang": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maximumUTF8Bytes": 64,
+      "rejectNUL": true,
+      "appliesTo": [
+        "code"
+      ]
+    },
+    "pinkhaWritingDirection": {
+      "enum": [
+        "natural",
+        "leftToRight",
+        "rightToLeft",
+        null
+      ]
+    },
+    "pinkhaTextAlignment": {
+      "enum": [
+        "natural",
+        "left",
+        "center",
+        "right",
+        "justified",
+        null
+      ]
+    },
+    "pinkhaAlignmentWasExplicit": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "captureResponse": {
+    "Contract": "pinkha-structural-editor-complete-rich-v1",
+    "Request": "exact owned capture request",
+    "Input": {
+      "Contract": "pinkha-structural-editor-complete-rich-v1",
+      "Operation": "exact owned operation",
+      "Input": "unchanged StructuralEditorGroupInput, including original service-v2 Contract/Binding/epoch/seed/projection/frontier/native-captured Group"
+    },
+    "FocusID": "existing block ID, or empty for birth/removal",
+    "FocusBirth": "0 for single inserted birth, otherwise null",
+    "CurrentStoreWriterCheckedAtCapture": true,
+    "CurrentWriterLeaseGranted": false
+  },
+  "prepareCommitStatusRequest": "captureResponse.Input, byte-for-byte immutable semantically/canonically; no recapture, rebase, new ID or refreshed comparison fields",
+  "prepareCommitStatusResponse": {
+    "Contract": "pinkha-structural-editor-complete-rich-v1",
+    "Record": "unchanged StructuralEditorGroupReceipt; original ACK/status record-only semantics and all authority/finality booleans unchanged"
+  },
+  "captureAndAdmission": [
+    "Capture uses same actual Store, LockMigration, bound account/Space/object and native current complete projection; no supplied guards/pos/birthIDs/budget.",
+    "Original v2 Group is reconstructed natively from the current full window plus exact Operation at admission. A caller-edited Group cannot bypass operation shape.",
+    "Whole guards/native parent frontier/projection CAS remain unchanged. Native birth identifiers derive from the first signed envelope, not from the caller.",
+    "Original position allocator and rooted acyclic unique sibling order validator are reused; same-object IDs and no descendant cycles are mandatory.",
+    "Move preserves subtree bytes except the selected root nav.parentId/nav.pos. Remove is leaf-only. No cascade, cross-object move or inherited _ver on a birth.",
+    "Unknown cells/styles/metadata on existing rows remain exact. Type conversion never drops text; divider conversion requires empty text and no children."
+  ],
+  "inlineRules": [
+    "editor_blocks.text is authoritative raw inline Markdown. Original structuralParseEditorInline only derives display/semantic DATA and is never a formatter.",
+    "Set-inline compares SourceInlineMarkdown byte-for-byte with current raw text; scalar-safe source UTF16 splice concatenates exact untouched prefix + exact replacement + exact suffix. No NFC, whitespace or Markdown normalization.",
+    "Both original and resulting non-code source must be supported by the ORIGINAL native inline parser; no unsupported literal fallback is accepted as editable.",
+    "Conservative v1: reject every reserved-marker-bearing source/replacement/result (case-insensitive pinkha-anchor:) for inline edit or insert. No new marker or marker rewrite authority.",
+    "Original supported formatting includes bold, italic, strikethrough, single-backtick inline code and supported HTTP(S) links. Code block text remains literal exact source. Unsupported formatting refuses without rewriting.",
+    "No semantic anchor rich-edit capability is advertised. Style without type conversion preserves the original raw text; protected quote rows permit only inline body edit, with all original lineage/effect fields exact."
+  ],
+  "protectedLineage": [
+    "Original complete quote rows/effects remain authoritative. No move/remove/type/style mutation of a quote-owned row; no move of an ancestor carrying protected quote or anchor descendants.",
+    "Semantic binding targets/marker-bearing subtrees refuse move/remove; type conversions refuse reserved marker text. No Group.Moves semantic-binding operation in rich-v1.",
+    "Original full future-window proof, complete reducer, binding-agreement and post-candidate quote/effect preservation remain mandatory before journal reservation/append."
+  ],
+  "journal": {
+    "collectionAndOperationKey": "UNCHANGED original Store collection and structural-editor-group-v2/<OperationID>",
+    "admission": "pinkha-structural-editor-complete-rich-journal-v1",
+    "nativeGrammar": "pinkha-structural-editor-v2",
+    "richIntent": "canonical closed Operation JSON is optional rich-only intent on SAME original row; included in fingerprint and exact comparison; omitted for every old mode, preserving old canonical bytes",
+    "collision": "same OperationID with different operation, binding, contract, group or comparisons refuses; old/new routes never adopt each other",
+    "worker": "UNCHANGED original prepare/commit/status first-envelope worker and ACK semantics"
+  },
+  "capabilities": {
+    "completeRichContract": "pinkha-structural-editor-complete-rich-v1",
+    "completeRichOperations": [
+      "set-inline",
+      "set-style",
+      "insert",
+      "move",
+      "remove"
+    ],
+    "completeRichServiceAvailable": "actual interface availability only",
+    "completeRichRuntimeQualified": false,
+    "completeRichActivated": false,
+    "completeRichSemanticMarkerEditing": false,
+    "tableOperations": false,
+    "assetAttachment": false,
+    "relationEditing": false,
+    "existingSixFlagsRemainFalse": true
+  },
+  "sourceMap": {
+    "publicDTO": "any/.runtime-artifacts/sdk-source/space/structural_editor_rich.go",
+    "closedOperationDATA": "any/.runtime-artifacts/sdk-source/internal/structural/editor_rich.go",
+    "nativeCaptureAndPreflight": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_rich.go",
+    "originalRawSourceWitness": "any/internal/editor/blocks.go",
+    "originalInlineReadParser": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_inline.go",
+    "originalGuardCapture": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_source.go",
+    "originalAtomicWorker": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared.go",
+    "sameJournalMode": "any/.runtime-artifacts/sdk-source/internal/migrationintent/structural_editor_rich.go",
+    "sameStoreService": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor_rich.go",
+    "publicServiceAdapter": "any/.runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor_rich.go",
+    "sameBoundHTTP": "any/internal/server/handlers_pinkha_structural_rich.go"
+  },
+  "focusedTests": [
+    "New pure DATA tests: closed variants/style values/source UTF16 scalar boundaries/exact raw splice/unsupported and reserved marker refusal, opaque field preservation, native positions/cycles/leaf removal/protected descendants.",
+    "New same-journal test: rich intent canonical bytes and same-ID old/new/different-op collision, first-envelope durability/cold load; old omitted canonical bytes unchanged.",
+    "New actual original ANY Store test: managed object + complete quote window, rich inline/style/type/insert/move/remove, stale CAS/tamper/readonly failure, exact retry/status after cold reopen, original effect/opaque bytes unchanged.",
+    "Only new/affected selectors on existing Google Go1.27.4 and compatible cache. No old49/37/broadbaseline replay, product runtime, Mac, Windows or capability activation."
+  ],
+  "scopeLimits": "Source-first tranche only; tables, file/assets and relations require later explicit operations. No Apple artifact/UIKit/three-app acceptance."
+}

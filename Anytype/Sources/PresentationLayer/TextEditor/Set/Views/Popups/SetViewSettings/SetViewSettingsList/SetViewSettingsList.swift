@@ -82,9 +82,9 @@ struct SetViewSettingsList: View {
             }
         }
         .frame(height: 52, alignment: .leading)
-        .if(!setting.isLast) {
+        .if(!setting.isLast, transform: {
             $0.divider()
-        }
+        })
     }
     
     private func value(for setting: SetViewSettings) -> some View {

@@ -1,0 +1,14 @@
+{
+  "correctionScope": "Resolve original Go workspace location and correct receipt paths only.",
+  "elapsedSeconds": 5.33,
+  "errorOutput": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/pro02-source-structural-peer-20261201/any/go.work'",
+  "exitCode": 1,
+  "failure": "Receipt inventory referenced absent any/go.work before subprocess.run; the exact test/source files were not changed.",
+  "finishedAtUTC": "2026-12-01T23:35:10.714002+00:00",
+  "jobID": "job_e63d29d809a7",
+  "nativeOrGoBuildDispatched": false,
+  "schema": "pro02-source-structural-peer-preflight-failure-v1",
+  "source": "701d5174a5774acb68abb0b6fef09d3f3de5de33",
+  "startedAtUTC": "2026-12-01T23:35:05.387048+00:00",
+  "testExecuted": false
+}

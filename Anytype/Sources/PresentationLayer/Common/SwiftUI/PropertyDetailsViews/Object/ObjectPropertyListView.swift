@@ -40,11 +40,11 @@ struct ObjectPropertyListView: View {
                 optionRow(with: option)
                     .deleteDisabled(option.disableDeletion)
             }
-            .if(viewModel.configuration.isEditable) {
+            .if(viewModel.configuration.isEditable, transform: {
                 $0.onDelete {
                     viewModel.onOptionDelete(with: $0)
                 }
-            }
+            })
         }
     }
     
@@ -87,7 +87,7 @@ struct ObjectPropertyListView: View {
         .frame(height: 72)
         .newDivider()
         .padding(.horizontal, 20)
-        .if(viewModel.configuration.isEditable) {
+        .if(viewModel.configuration.isEditable, transform: {
             $0.contextMenu {
                 Button(Loc.openObject) {
                     viewModel.onOpenAsObject(option)
@@ -105,7 +105,7 @@ struct ObjectPropertyListView: View {
                     }
                 }
             }
-        }
+        })
     }
 }
 

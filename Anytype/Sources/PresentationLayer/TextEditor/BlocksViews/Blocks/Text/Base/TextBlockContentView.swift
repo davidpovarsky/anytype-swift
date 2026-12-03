@@ -37,6 +37,8 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     private var resetSubscription: AnyCancellable?
     private var configuredBlockId: String?
     private var configuredInputOwnerIdentity: ObjectIdentifier?
+    private var originalCellLocked = false
+    private var rowTextReadOnly = false
 
     /// Read-only identity of the native text component, including nested table cells.
     /// MiniApps must not infer this from the outer collection view's table block.
@@ -115,14 +117,20 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     }
 
     func update(with state: UICellConfigurationState) {
-        textView.textView.isLockedForEditing = state.isLocked
-        createEmptyBlockButton.isEnabled = !state.isLocked
-        textBlockLeadingView.checkboxView?.isUserInteractionEnabled = !state.isLocked
-        textBlockLeadingView.calloutIconView?.isUserInteractionEnabled = !state.isLocked
+        originalCellLocked = state.isLocked
+        applyInputRestriction()
         textView.textView.isUserInteractionEnabled = state.isEditing
-        if state.isLocked || !state.isEditing {
+        if state.isLocked || rowTextReadOnly || !state.isEditing {
             cancelPendingFocus(observation: .cancelledState)
         }
+    }
+
+    private func applyInputRestriction() {
+        let locked = originalCellLocked || rowTextReadOnly
+        textView.textView.isLockedForEditing = locked
+        createEmptyBlockButton.isEnabled = !locked
+        textBlockLeadingView.checkboxView?.isUserInteractionEnabled = !locked
+        textBlockLeadingView.calloutIconView?.isUserInteractionEnabled = !locked
     }
 
     func updateTorahAccessory(_ configuration: TorahBlockAccessoryConfiguration?) {
@@ -335,6 +343,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     }
 
     private func applyNewConfiguration(configuration: TextBlockContentConfiguration) {
+        rowTextReadOnly = configuration.isTextReadOnly
         let sameInputOwner: Bool
         switch (configuredInputOwnerIdentity, configuration.inputOwnerIdentity) {
         case let (previous?, incoming?):
@@ -368,6 +377,8 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     
         let restrictions = BlockRestrictionsBuilder.build(textContentType: configuration.content.contentType)
         TextBlockTextViewStyler.applyStyle(textView: textView, configuration: configuration, restrictions: restrictions)
+        applyInputRestriction()
+        if rowTextReadOnly { cancelPendingFocus(observation: .cancelledState) }
         PinkhaTextDirectionUIKitAdapter.apply(
             context: configuration.pinkhaWritingContext,
             to: textView.textView

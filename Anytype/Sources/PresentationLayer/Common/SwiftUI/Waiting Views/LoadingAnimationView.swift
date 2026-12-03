@@ -41,13 +41,13 @@ struct LoadingAnimationView: View {
             .fill(color)
             .frame(width: circleSize, height: circleSize)
             .scaleEffect(scale)
-            .if(!showError) { circle in
+            .if(!showError, transform: { circle in
                 circle.animation(
                     Animation.easeInOut(duration: 0.5)
                         .repeatForever().delay(animationDelay),
                     value: shouldAnimate
                 )
-            }
+            })
     }
 }
 

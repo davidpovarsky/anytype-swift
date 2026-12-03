@@ -227,31 +227,10 @@ extension AnyHTTPClient {
         query: [String: String] = [:], streamSession: AnyStreamSession,
         maximumFrameBytes: Int
     ) async throws -> AsyncThrowingStream<AnySSEFrame, Error> {
-        guard ["GET", "POST"].contains(method),
-              (1024...64 * 1024 * 1024).contains(maximumFrameBytes) else {
-            throw AnyLiveQueryError.incompleteWindow
-        }
         let generation = streamSession.generation
-        try await streamSession.requireActive(generation: generation)
-        try await checkAccount()
-        try Task.checkCancellation()
-        try await streamSession.requireActive(generation: generation)
-        var request = try makeRequest(method: method, path: path, body: body, query: query)
-        request.timeoutInterval = 90
-        request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
-        guard (request.httpBody?.count ?? 0) <= 1024 * 1024 else { throw AnyLiveQueryError.frameTooLarge }
-        let (connection, frames) = AnySSEConnection.open(
-            request: request, maximumFrameBytes: maximumFrameBytes)
-        let registration: UUID
-        do { registration = try await streamSession.register(generation: generation) { connection.cancel() } }
-        catch { connection.cancel(); throw error }
-        // Registration can suspend while the caller is cancelled.
-        do { try Task.checkCancellation() }
-        catch {
-            connection.cancel()
-            await streamSession.unregister(registration)
-            throw error
-        }
+        let (connection, frames, registration) = try await openFrames(
+            method: method, path: path, body: body, query: query,
+            streamSession: streamSession, maximumFrameBytes: maximumFrameBytes)
         return AsyncThrowingStream(bufferingPolicy: .bufferingOldest(2)) { continuation in
             let worker = Task {
                 do {
@@ -277,5 +256,75 @@ extension AnyHTTPClient {
                 connection.cancel()
             }
         }
+    }
+
+    /// Uses the SAME connection/parser and bounded raw frame stream, but all
+    /// account checks and frame processing run in the awaiting caller. There
+    /// is no producer task whose cleanup can outlive the application lease.
+    /// Cancellation closes the socket immediately; return still awaits an
+    /// in-flight consumer and unregisters the original stream cancellation.
+    func observeFrames(
+        method: String, path: [String], body: AnyJSON? = nil,
+        query: [String: String] = [:], streamSession: AnyStreamSession,
+        maximumFrameBytes: Int,
+        onFrame: @escaping @Sendable (AnySSEFrame) async throws -> Void
+    ) async throws {
+        let generation = streamSession.generation
+        let (connection, frames, registration) = try await openFrames(
+            method: method, path: path, body: body, query: query,
+            streamSession: streamSession, maximumFrameBytes: maximumFrameBytes)
+        do {
+            try await withTaskCancellationHandler {
+                for try await frame in frames {
+                    try Task.checkCancellation()
+                    try await streamSession.requireActive(generation: generation)
+                    try await checkAccount()
+                    try Task.checkCancellation()
+                    try await streamSession.requireActive(generation: generation)
+                    try await onFrame(frame)
+                    try Task.checkCancellation()
+                    try await streamSession.requireActive(generation: generation)
+                }
+                throw AnyLiveQueryError.disconnected
+            } onCancel: { connection.cancel() }
+        } catch {
+            connection.cancel()
+            await streamSession.unregister(registration)
+            throw error
+        }
+    }
+
+    /// Common opening/registration path for compatibility streams and awaited
+    /// observers. The route, account check, limits and HTTP framing stay exact.
+    private func openFrames(
+        method: String, path: [String], body: AnyJSON?, query: [String: String],
+        streamSession: AnyStreamSession, maximumFrameBytes: Int
+    ) async throws -> (AnySSEConnection, AsyncThrowingStream<AnySSEFrame, Error>, UUID) {
+        guard ["GET", "POST"].contains(method),
+              (1024...64 * 1024 * 1024).contains(maximumFrameBytes) else {
+            throw AnyLiveQueryError.incompleteWindow
+        }
+        let generation = streamSession.generation
+        try await streamSession.requireActive(generation: generation)
+        try await checkAccount()
+        try Task.checkCancellation()
+        try await streamSession.requireActive(generation: generation)
+        var request = try makeRequest(method: method, path: path, body: body, query: query)
+        request.timeoutInterval = 90
+        request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+        guard (request.httpBody?.count ?? 0) <= 1024 * 1024 else { throw AnyLiveQueryError.frameTooLarge }
+        let (connection, frames) = AnySSEConnection.open(
+            request: request, maximumFrameBytes: maximumFrameBytes)
+        let registration: UUID
+        do { registration = try await streamSession.register(generation: generation) { connection.cancel() } }
+        catch { connection.cancel(); throw error }
+        // Registration can suspend while the caller is cancelled.
+        do { try Task.checkCancellation() }
+        catch {
+            connection.cancel()
+            await streamSession.unregister(registration)
+            throw error
+        }
+        return (connection, frames, registration)
     }
 }
