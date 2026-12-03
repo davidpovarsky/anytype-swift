@@ -14,6 +14,8 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
     private var epoch = UUID()
     private var activeID: UUID?
     private var preparation: Task<Void, Never>?
+    private var markerNavigation: Task<Void, Never>?
+    private var markerNavigationID: UUID?
     private var confirmation: UIAlertController?
     private var observedLease: PinkhaNativeReadLease?
     private var leaseObserver: OwnerObserver?
@@ -37,7 +39,7 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
         textView.pinkhaSemanticAnchorOpenURL = { [weak self, weak textView, weak model] url in
             guard let self, let textView, let model,
                   self.ownsDisplayedInput(textView, model: model) else { return }
-            do { openSources(try PinkhaSemanticTextAnchor(markerURL: url)) }
+            do { openMarker(try PinkhaSemanticTextAnchor(markerURL: url)) }
             catch { presentMessage(PinkhaSemanticAnchorStrings.message(for: error)) }
         }
     }
@@ -54,6 +56,7 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
 #if DEBUG && targetEnvironment(simulator)
         observeSourceEntry("coordinator-invalidate")
 #endif
+        cancelMarkerNavigation()
         epoch = UUID()
         activeID = nil
         preparation?.cancel()
@@ -127,7 +130,72 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
             }
     }
 
+    /// The original link tap first gives a qualified native footnote its route.
+    /// Explicit Sources actions continue to use the existing Inspector directly.
+    private func openMarker(_ anchor: PinkhaSemanticTextAnchor) {
+        guard activeID == nil, let editor, let model = editor.viewModel,
+              editor.presentedViewController == nil, editor.viewIfLoaded?.window != nil,
+              model.document.mode.isHandling, model.document.isOpened else { return }
+        guard let owner = model.pinkhaOriginalWriteOwner else {
+            openSources(anchor)
+            return
+        }
+        cancelMarkerNavigation()
+        let id = UUID(), capturedEpoch = epoch
+        let document = model.document
+        markerNavigationID = id
+        markerNavigation = Task { @MainActor [weak self, weak editor, weak model] in
+            guard let self, let editor, let model else { return }
+            defer { finishMarkerNavigation(id) }
+            do {
+                guard ownsMarkerNavigation(id, epoch: capturedEpoch, model: model,
+                                           document: document, owner: owner) else { return }
+                try owner.validateDocument(document)
+                let handled = try await PinkhaNativeFootnoteNavigation.open(anchor: anchor, from: editor)
+                try Task.checkCancellation()
+                guard ownsMarkerNavigation(id, epoch: capturedEpoch, model: model,
+                                           document: document, owner: owner) else { return }
+                if !handled {
+                    finishMarkerNavigation(id)
+                    openSources(anchor)
+                }
+            } catch is CancellationError {
+                // A new intent or editor lifetime superseded this marker tap.
+            } catch {
+                guard !Task.isCancelled,
+                      ownsMarkerNavigation(id, epoch: capturedEpoch, model: model,
+                                           document: document, owner: owner) else { return }
+                presentMessage((error as? LocalizedError)?.errorDescription
+                    ?? PinkhaSemanticAnchorStrings.message(for: error))
+            }
+        }
+    }
+
+    private func ownsMarkerNavigation(_ id: UUID, epoch capturedEpoch: UUID,
+                                      model: any EditorPageViewModelProtocol,
+                                      document: any BaseDocumentProtocol,
+                                      owner: EditorDocumentWriteOwner) -> Bool {
+        guard markerNavigationID == id, epoch == capturedEpoch, activeID == nil,
+              let editor, editor.viewModel === model, model.document === document,
+              model.pinkhaOriginalWriteOwner === owner, editor.viewIfLoaded?.window != nil,
+              document.mode.isHandling, document.isOpened else { return false }
+        return true
+    }
+
+    private func cancelMarkerNavigation() {
+        markerNavigationID = nil
+        markerNavigation?.cancel()
+        markerNavigation = nil
+    }
+
+    private func finishMarkerNavigation(_ id: UUID) {
+        guard markerNavigationID == id else { return }
+        markerNavigationID = nil
+        markerNavigation = nil
+    }
+
     private func openSources(_ anchor: PinkhaSemanticTextAnchor) {
+        cancelMarkerNavigation()
 #if DEBUG && targetEnvironment(simulator)
         observeSourceEntry("open-sources-guard")
 #endif
@@ -196,6 +264,7 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
     private func prepare(_ selection: Selection) {
         guard activeID == nil, owns(selection, focused: true), let editor,
               editor.presentedViewController == nil else { return }
+        cancelMarkerNavigation()
         let id = UUID()
         activeID = id
         preparation = Task { @MainActor [weak self] in
