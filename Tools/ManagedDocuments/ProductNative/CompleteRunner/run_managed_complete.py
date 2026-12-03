@@ -29,8 +29,8 @@ PROFILE_SHA = "8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba"
 SELECTOR = "verified-unified-managed-complete-v1"
 BASE = Path("/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor")
 ROOT = Path("/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3")
-INPUT = BASE / "managed-complete-884-producer-input-r4"
-OUTPUT = BASE / "managed-complete-884-producer-r4"
+INPUT = BASE / "managed-complete-884-producer-input-r5"
+OUTPUT = BASE / "managed-complete-884-producer-r5"
 GO_CACHE = Path("/Users/m1/caches/anytapy-go1.27.4-build")
 MODULE_CACHE = Path("/Users/m1/caches/anytapy-go-mod")
 GO = Path("/Users/m1/toolchains/anytapy-go1.27.4/go/bin/go")
@@ -38,7 +38,7 @@ DEPENDENCIES = Path("/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-202612
 MAX_JSON = 8 * 1024 * 1024
 DRAIN_SECONDS = 125
 MAX_DISPATCH_SECONDS = 3600
-INCREMENT = 3 * (1 << 30)
+INCREMENT = 4 * (1 << 30)
 FLOOR = 4 * (1 << 30)
 MEMORY_FORECAST = 2 * (1 << 30)
 VERIFICATION_SECONDS = 60
@@ -236,6 +236,181 @@ def checked_artifact(phase, receipt, deadline):
             "rootArtifactQualification": None}
 
 
+def verify_prepared_reuse(admission, inputs, controller, deadline):
+    """Read-only R4 exception, inside the existing bounded before-source role."""
+    reuse = admission.get("preparedReuse")
+    contract = inputs["r4PreparedReuse"]
+    require(isinstance(reuse, dict) and set(reuse) ==
+            {"mode", "proofs", "preparationInventory", "retentionMapping"} and
+            reuse["mode"] == "ROOT_REVIEWED_SAME_ROOT_R4_PREPARED_REUSE" and
+            reuse["proofs"] == contract["knownProofs"], "exact-r4-prepared-reuse-required")
+    proofs = {}
+    for name, pin in reuse["proofs"].items():
+        proofs[name] = read_json(verify_pin(pin, deadline))
+    prior, process = proofs["originalResult"], proofs["originalProcess"]
+    after, custody, review = proofs["postFailureSource"], proofs["failureCustody"], proofs["failureReview"]
+    require(prior.get("status") == "FAIL_RETAINED_NO_RETRY" and
+            prior.get("resourceHandbackEligible") is False and prior.get("sourceUnchanged") is None and
+            process.get("exitCode") == -15 and
+            process["drain"].get("ownedGroupAndObservedDescendantsGone") is True,
+            "original-r4-failure-and-drain-must-stay-facts")
+    require(review.get("state") == "ROOT_CONFIRMED_ORIGINAL_RESOURCE_STOP_FAILURE_RETAINED" and
+            review["custody"]["index"]["sha256"] == reuse["proofs"]["failureCustody"]["sha256"] and
+            review.get("appleArtifactQualified") is False,
+            "original-root-r4-failure-review-required")
+    require(after.get("state") == "ORIGINAL_FULL_SOURCE_VERIFIED_AFTER_FAILED_PRODUCER" and
+            after.get("nativeCommit") == NATIVE_COMMIT and after.get("sourceManifestSHA256") == MANIFEST_SHA and
+            after.get("originalSourceBodiesAndLocksUnchanged") is True and
+            after.get("originalResult") == reuse["proofs"]["originalResult"] and
+            after.get("originalRole") == reuse["proofs"]["originalProcess"] and
+            after["sourceProof"].get("sourceFiles") == 5478 and
+            after["sourceProof"].get("sourceBytes") == 105966541 and
+            after["sourceProof"].get("nativeDependencyFiles") == 2 and
+            after.get("originalFailureRewritten") is False and
+            after.get("originalResourceHandbackEligible") is False and
+            after.get("newProducerAdmitted") is False, "separate-exact-post-failure-source-proof-required")
+    for name, leaf in (("retentionMapping", "root-r4-retention-mapping.json"),
+                       ("preparationInventory", "r4-preparation-current-inventory.json")):
+        require(reuse[name]["path"] == str(INPUT / "reuse-proofs" / leaf),
+                "closed-r4-reuse-proof-location:" + name)
+        verify_pin(reuse[name], deadline)
+    mapping = read_json(Path(reuse["retentionMapping"]["path"]))
+    retained = ROOT / "slices/simulator-r4-failed"
+    original = ROOT / "slices/simulator"
+    require(mapping.get("schema") == "pinkha-r4-prepared-reuse-retention-v1" and
+            mapping.get("state") == "ROOT_QUALIFIED_R4_RETENTION_MAPPING" and
+            mapping.get("root") == str(ROOT) and mapping.get("originalSlice") == str(original) and
+            mapping.get("retainedSlice") == str(retained) and
+            mapping.get("nativeCommit") == NATIVE_COMMIT and
+            mapping.get("sourceManifestSHA256") == MANIFEST_SHA and
+            mapping.get("originalFailureSHA256") == reuse["proofs"]["originalResult"]["sha256"] and
+            mapping.get("originalProcessSHA256") == reuse["proofs"]["originalProcess"]["sha256"] and
+            mapping.get("sourceAfterSHA256") == reuse["proofs"]["postFailureSource"]["sha256"] and
+            mapping.get("custodyIndexSHA256") == reuse["proofs"]["failureCustody"]["sha256"] and
+            mapping.get("retainedSliceFullyChargedInRoot") is True and
+            mapping.get("originalFailureRewritten") is False and
+            mapping.get("nativeArtifactQualified") is False, "separate-root-qualified-r4-retention-required")
+    require(not os.path.lexists(original) and retained.is_dir() and retained.resolve() == retained and
+            retained.stat().st_uid == 501, "fresh-canonical-slice-and-owned-retained-r4-required")
+    children = mapping.get("retainedSliceChildNames")
+    require(isinstance(children, list) and 1 <= len(children) <= 16 and
+            children == sorted(set(children)) and "evidence" in children and
+            all(isinstance(n, str) and n not in (".", "..") and "/" not in n for n in children),
+            "bounded-retained-r4-child-inventory-required")
+    actual_children = []
+    for child in retained.iterdir():
+        deadline_check(deadline)
+        require(len(actual_children) < 16 and not child.is_symlink() and child.resolve() == child,
+                "retained-r4-child-bound-or-link")
+        actual_children.append(child.name)
+    require(sorted(actual_children) == children, "retained-r4-child-inventory-changed")
+    if mapping.get("temporaryDisposition") == "RETAINED_INSIDE_CHARGED_ROOT":
+        require((retained / "tmp").is_dir() and mapping.get("temporaryRetirementQualification") is None,
+                "retained-r4-tmp-required")
+    else:
+        require(mapping.get("temporaryDisposition") == "RETIRED_BY_SEPARATE_ROOT_QUALIFIED_ACTION" and
+                not os.path.lexists(retained / "tmp"), "explicit-r4-temporary-disposition-required")
+        retirement = mapping["temporaryRetirementQualification"]
+        require(retirement["path"] == str(INPUT / "reuse-proofs/r4-temporary-retirement-root-review.json"),
+                "exact-separate-temporary-retirement-proof-required")
+        verify_pin(retirement, deadline)
+    require(custody.get("state") == "ACTUAL_FAILED_ORIGINALS_COPIED_BYTE_EXACT" and
+            custody.get("originalFailureRetained") is True and len(custody["files"]) == 41,
+            "closed-original-r4-custody-required")
+    retained_evidence = set()
+    for row in custody["files"]:
+        deadline_check(deadline)
+        old = row["original"]
+        member = Path(old["member"])
+        require(not member.is_absolute() and ".." not in member.parts and len(member.parts) >= 2,
+                "closed-original-r4-member-required")
+        p = Path(old["originalPath"])
+        if member.parts[0] == "producer-evidence":
+            require(p == original / "evidence" / Path(*member.parts[1:]), "original-r4-evidence-path")
+            p = retained / "evidence" / Path(*member.parts[1:])
+            retained_evidence.add(str(p.relative_to(retained / "evidence")))
+        else:
+            expected_parent = {"controller": BASE / "managed-complete-884-producer-r4",
+                               "intake": BASE / "managed-complete-884-producer-input-r4"}.get(member.parts[0])
+            require(expected_parent is not None and p == expected_parent / Path(*member.parts[1:]),
+                    "original-r4-controller-or-intake-path")
+        st = regular(p)
+        require(st.st_uid == old["originalUID"] == 501 and st.st_gid == old["originalGID"] and
+                st.st_nlink == 1 and stat.S_IMODE(st.st_mode) == int(old["originalMode"], 8) and
+                st.st_size == old["bytes"] and sha(p, deadline) == old["sha256"],
+                "retained-original-r4-evidence-changed:" + old["member"])
+    actual_evidence = set()
+    for p in (retained / "evidence").rglob("*"):
+        deadline_check(deadline)
+        require(not p.is_symlink() and p.resolve() == p, "retained-r4-evidence-link")
+        if p.is_file():
+            require(len(actual_evidence) < 30, "retained-r4-evidence-count-bound")
+            actual_evidence.add(str(p.relative_to(retained / "evidence")))
+    require(actual_evidence == retained_evidence and len(retained_evidence) == 30,
+            "complete-retained-r4-evidence-inventory-required")
+    inventory = read_json(Path(reuse["preparationInventory"]["path"]))
+    require(inventory.get("schema") == "pinkha-r4-prepared-reuse-current-inventory-v1" and
+            inventory.get("state") == "ROOT_QUALIFIED_R4_PREPARATION_CURRENT_INVENTORY" and
+            inventory.get("uid") == 501 and inventory.get("root") == str(ROOT) and
+            inventory.get("producerCommit") == PRODUCER_COMMIT and
+            inventory.get("nativeCommit") == NATIVE_COMMIT and
+            inventory.get("sourceManifestSHA256") == MANIFEST_SHA and
+            inventory.get("sourceAfterSHA256") == reuse["proofs"]["postFailureSource"]["sha256"] and
+            inventory.get("retentionMappingSHA256") == reuse["retentionMapping"]["sha256"],
+            "root-qualified-current-r4-preparation-required")
+    observed = datetime.datetime.fromisoformat(inventory["observedUTC"]).timestamp()
+    require(0 <= time.time() - observed <= 900, "fresh-r4-preparation-inventory-required")
+    copied = contract["copiedOriginalToolNames"]
+    require(len(copied) == len(set(copied)) == 18, "original-prepared-tool-inventory-count")
+    expected = {"managed-preparation.json", "workspace/go.work", "workspace/go.work.sum",
+                "native-dependencies.tar.gz"} | {"tools/" + n for n in copied + ["go", "gomobile", "gobind"]}
+    require(set(inventory["files"]) == expected and len(expected) == 25,
+            "exact-current-r4-prepared-file-set")
+    for directory, names in ((ROOT / "tools", set(copied) | {"go", "gomobile", "gobind"}),
+                             (ROOT / "workspace", {"go.work", "go.work.sum"})):
+        require(directory.is_dir() and directory.resolve() == directory and directory.stat().st_uid == 501 and
+                {p.name for p in directory.iterdir()} == names, "prepared-directory-membership-changed")
+    for relative, pin in inventory["files"].items():
+        deadline_check(deadline)
+        require(set(pin) == {"path", "bytes", "sha256", "mode", "uid", "gid", "nlink"} and
+                pin["path"] == str(ROOT / relative), "closed-current-preparation-file-pin")
+        p = verify_pin({k: pin[k] for k in ("path", "bytes", "sha256")}, deadline)
+        expected_pin = contract["historicalPreparedFiles"][relative]
+        require(all(pin[k] == expected_pin[k] for k in ("path", "bytes", "sha256", "mode", "uid")),
+                "prepared-body-or-mode-differs-from-original-r4:" + relative)
+        st = p.stat()
+        require(st.st_uid == pin["uid"] == 501 and st.st_gid == pin["gid"] and
+                st.st_nlink == pin["nlink"] == 1 and stat.S_IMODE(st.st_mode) == pin["mode"] and
+                pin["mode"] in (0o600, 0o644, 0o700, 0o755), "owned-prepared-file-metadata-changed:" + relative)
+    for name in copied + ["go"]:
+        original_name = "runtime_managed_complete_go.py" if name == "go" else name
+        wanted = inputs["originalProducerFiles"]["Tools/ManagedDocuments/ProductNative/" + original_name]
+        actual = inventory["files"]["tools/" + name]
+        require(actual["bytes"] == wanted["bytes"] and actual["sha256"] == wanted["sha256"],
+                "original-prepared-tool-body-changed:" + name)
+    prepared = read_json(ROOT / "managed-preparation.json")
+    require(set(prepared) == {"sourceManifestSHA256", "nativeDependencies", "bindingTools"} and
+            prepared["sourceManifestSHA256"] == MANIFEST_SHA and
+            set(prepared["bindingTools"]) == {"gomobile", "gobind"} and
+            all(prepared["bindingTools"][n] == inventory["files"]["tools/" + n]["sha256"]
+                for n in ("gomobile", "gobind")), "original-preparation-and-binding-tool-pins-required")
+    expected_work = "go 1.27.4\n\nuse (\n" + "".join("\t" + str(ROOT / "source" / p) + "\n"
+        for p in ("any", "sync", "any/.runtime-artifacts/sdk-source", "heart")) + ")\n"
+    require((ROOT / "workspace/go.work").read_text() == expected_work and
+            inventory["files"]["native-dependencies.tar.gz"]["sha256"] ==
+                "a20d84bcffa31bab35909ad0555142ec5b1f54f07c1482fb023675ad81309159",
+            "original-absolute-workspace-or-dependency-archive-changed")
+    deadline_check(deadline)
+    return {"state": "PASS_EXACT_R4_PREPARED_REUSE_INPUTS_ONLY",
+            "proofs": reuse["proofs"], "preparationInventory": reuse["preparationInventory"],
+            "retentionMapping": reuse["retentionMapping"], "retainedSlice": str(retained),
+            "retainedOriginalEvidenceFiles": 41, "retainedSliceEvidenceFiles": 30,
+            "preparedFiles": 25, "temporaryDisposition": mapping["temporaryDisposition"],
+            "retainedSliceFullyChargedInRoot": True, "originalR4Status": prior["status"],
+            "originalR4ResourceHandbackEligible": False, "actualR5ArtifactQualification": None}
+
+
+
 def verification_worker(args):
     """Read-only role; the parent owns its absolute timeout and process drain.
 
@@ -280,6 +455,8 @@ def verification_worker(args):
              "sourceManifestSHA256": MANIFEST_SHA, "nativeCommit": NATIVE_COMMIT,
              "sourceProof": proof, "sourceUnchanged": True,
              "producerInvocations": 0, "compilerInvocations": 0, "runtimeInvocations": 0}
+    if args.verification_role == "before-source":
+        value["preparedReuse"] = verify_prepared_reuse(admission, inputs, controller, deadline)
     if args.verification_role == "postflight":
         receipt = read_json(ROOT / "slices/simulator/evidence/receipt.json")
         value["artifact"] = checked_artifact(ROOT / "slices/simulator", receipt, deadline)
@@ -334,27 +511,28 @@ def main():
             and type(reservation["remainingPeerGrowthBytes"]) is int
             and reservation["remainingPeerGrowthBytes"] >= 0
             and reservation["memoryForecastBytes"] == MEMORY_FORECAST,
-            "explicit-five-gib-ten-gib-peer-and-memory-proposal-required")
+            "explicit-four-gib-own-four-gib-system-peer-and-memory-proposal-required")
     require(reservation["verificationMaximumSeconds"] == VERIFICATION_SECONDS and
             reservation["finalReceiptReserveSeconds"] == FINAL_RECEIPT_SECONDS,
             "shared-verification-and-final-receipt-budget-required")
     require(type(reservation["maximumOwnedRSSBytes"]) is int
             and reservation["maximumOwnedRSSBytes"] >= MEMORY_FORECAST,
             "separate-root-admitted-aggregate-rss-ceiling-required")
-    require(type(admission["goJobs"]) is int and 1 <= admission["goJobs"] <= 2
+    require(type(admission["goJobs"]) is int and admission["goJobs"] == 1
             and type(reservation["maximumWorkSeconds"]) is int
             and 0 < reservation["maximumWorkSeconds"] <= MAX_DISPATCH_SECONDS - DRAIN_SECONDS,
             "bounded-original-go-jobs-and-work-required")
     require(admission["paths"] == {"input": str(INPUT), "root": str(ROOT), "output": str(OUTPUT),
             "goCache": str(GO_CACHE), "moduleCache": str(MODULE_CACHE)}, "closed-native-path-map-required")
     require(args.admission.resolve().is_relative_to(INPUT), "admission-must-be-owned-input")
-    require(not OUTPUT.exists() and not (ROOT / "slices/simulator").exists(),
-            "fresh-output-and-original-slice-required-no-retry")
+    require(not os.path.lexists(OUTPUT) and not os.path.lexists(ROOT / "slices/simulator"),
+            "fresh-r5-output-and-separately-qualified-absent-canonical-slice-required")
     for p in (INPUT, ROOT, ROOT / "source", GO_CACHE, MODULE_CACHE):
         require(p.is_dir() and p.resolve() == p and p.stat().st_uid == 501,
                 "canonical-owned-input-root-or-cache-required")
-    require(not any((ROOT / x).exists() for x in ("managed-preparation.json", "tools", "workspace", "go-state", "native-dependencies.tar.gz")),
-            "first-fresh-original-producer-attempt-required")
+    require((ROOT / "managed-preparation.json").is_file() and (ROOT / "tools").is_dir() and
+            (ROOT / "workspace").is_dir() and (ROOT / "native-dependencies.tar.gz").is_file(),
+            "existing-r4-preparation-required-before-bounded-worker-verification")
     for role in ("currentInventory", "sourceMaterialization", "cacheOwnership", "toolchain"):
         verify_pin(admission["proofs"][role], deadline)
     require(Path(admission["proofs"]["toolchain"]["path"]) == GO, "exact-original-go-executable")
@@ -483,7 +661,9 @@ def main():
             result.setdefault("verificationReceipts", {})[role] = proof_pin
             return value
 
-        result["sourceBefore"] = verify_role("before-source")["sourceProof"]
+        before = verify_role("before-source")
+        result["sourceBefore"] = before["sourceProof"]
+        result["preparedReuse"] = before["preparedReuse"]
         argv = ["/opt/homebrew/bin/python3.12", str(controller / "build_managed_complete_apple.py"),
             "--root", str(ROOT), "--slice", "simulator", "--native-dependencies", str(DEPENDENCIES),
             "--controller-sha", PRODUCER_COMMIT, "--go-jobs", str(admission["goJobs"]),

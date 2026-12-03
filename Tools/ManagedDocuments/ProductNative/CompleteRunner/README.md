@@ -1,3 +1,223 @@
+# R5 proposal: one original prepared-root simulator attempt
+
+**SOURCE ONLY. No R5 admission, Mac action, compiler, native artifact or runtime qualification.**
+
+This is a narrow child of `13aeac6c2fec9690038aecd116b330684e3aadb5`.
+The original R4 attempt remains failed. The R5 proposal uses the same original
+f466 producer, source884, manifest9b780 and profile8a4, with fresh input/output
+directories and the original producer's existing prepared-root branch.
+
+The four changed leaves are this guide, the existing outer controller,
+its source-inputs metadata and its non-admitted admission template.
+No producer, materializer, wrapper, native source, lock, guard, package,
+test, runtime flag or consumer body changes.
+
+## Exact behavior changed
+
+The previous outer gate required the absence of all preparation leaves.
+R4 legitimately created those leaves before its resource stop. R5 instead
+requires their exact R4 bodies and a separately root-qualified current
+inventory, verified by one new read-only helper inside the existing bounded
+`before-source` worker. The original 60-second worker limit, shared absolute
+deadline, process observation and drain still bound this work.
+
+Only `main` and `verification_worker` change among the 22 original controller
+definitions. The 20 other definitions, the a82 guard, all 54 f466 producer
+bodies/modes, and all ten native locks remain exact. The original
+`checked_artifact` body is unchanged. It still requires one real combined
+three-package bind, the original inner success, exact native/source/profile
+identity, actual inventory/binary/archive hashes, ZIP membership/CRC, one Go
+runtime, original version strings and original ABI checks.
+
+The proposed charged cap changes from 3 GiB to 4 GiB. The separate system
+margin remains 4 GiB. Peer growth must be supplied from actual current owner
+evidence, and compiler jobs are now exactly 1. No current fit or completed-build
+upper bound is asserted.
+
+## Retained actual evidence
+
+| Evidence | Bytes | SHA256 | Meaning |
+| --- | ---: | --- | --- |
+| R4 original outer result | 178,046 | 88a194baec1685931675d6cd4143cb97a9d6303938b0ee88f1b2bfffcd612de2 | FAIL_RETAINED_NO_RETRY; original resource handback false; final source check absent |
+| R4 original producer process | 230,945 | 4dd147999e73d7a09d5a526950177ee9525c01497de224e153494bb60bb616f5 | One producer, exit -15 after 298.098 s; tracked group/descendants drained |
+| R4 closed failure custody index | 37,022 | d39e96bb6c5db0965b72abcd484bac8c5928ef5e3fa2deb8f91854518449f1a6 | 41 original files, including all 30 producer-evidence files |
+| R4 root failure review | 8,967 | e8534f3ef943af2a71449935d5dcf06e08d6638f2f55438f052c21674d133042 | Confirms resource-stop failure; no Apple artifact qualification |
+| Separate original source-after result | 4,629 | e20dc5a4bd259166d869864613c939cdbd6e244681478489871e81a290f921e5 | At 04:39:16, all 5,478 files / 105,966,541 B, two exact Tantivy extras, ten locks and original tools remained unchanged |
+| Root preparation observation tool record | 15,285 | 4ad9a06c3c89c4c2c8b7a06c1394806a78d52c5d0671181a5198d60d566c00f8 | At 04:43:17, the 25 prepared-file hashes/modes/UIDs were observed; this is historical metadata, not a fresh R5 admission |
+
+The exact original Mac/GCP paths are in `source-inputs.json`. The separate e20
+verification does not rewrite R4's result or its resource handback. The earlier
+root source-observer self-exec launcher failure also stays separate; no source
+PASS is attributed to that failed launcher.
+
+The historical preparation rows include the 2,033-byte managed-preparation
+receipt (`987f64793230ee85c1c0d95e667fb097410c2f6ba07150e39a5013108d8217de`),
+the actual 12,851,922-byte gomobile and 8,884,354-byte gobind, the 368-byte
+absolute go.work, the original 28,423-byte workspace checksums and the
+55,038,316-byte native dependency archive. All 25 current bodies must still
+match those observed R4 values. Current GID/nlink, canonical paths and fresh
+root qualification are additional requirements, not invented historical data.
+
+## Explicit retained-slice prerequisite
+
+The fixed original root stays:
+
+`/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3`.
+
+Before an R5 admission, root must independently qualify the disposition of
+the old canonical slice. This controller performs no rename, deletion, cleanup,
+archive, copy, materialization or cache reset.
+
+The only proposed retained location is:
+
+`ROOT/slices/simulator-r4-failed`.
+
+It remains inside the fully charged root. The canonical
+`ROOT/slices/simulator` must be absent, including no dangling symlink, so the
+unchanged f466 producer can create a fresh original phase. Absence alone is
+insufficient: the admitted retention mapping must bind the actual original
+failure/process/source-after/custody hashes and the exact retained child names.
+All 30 producer-evidence files must be present byte-for-byte under the retained
+slice; all 11 original controller/intake files must remain at their original
+paths. Their original modes, UID/GID and single-link regular-file identity are
+checked. No historical receipt is rewritten.
+
+The retained tmp may either stay in that charged directory or be absent only
+after a separate root-qualified retirement action whose exact receipt is pinned.
+The helper never performs that action. It refuses a missing/changed retained
+evidence file, an extra evidence file, a different child inventory, a link or
+an unqualified temporary disposition. If root chooses a different preservation
+mapping, review a new source change; do not silently move data outside this map.
+
+## Additional unadmitted input shapes
+
+The existing `admission.template.json` now names R5 input/output paths and a
+`preparedReuse` object. Its five historical proof pins are exact; the following
+two actual pins remain null:
+
+1. `INPUT/reuse-proofs/root-r4-retention-mapping.json`.
+2. `INPUT/reuse-proofs/r4-preparation-current-inventory.json`.
+
+The retention mapping is a separate root-owned receipt with:
+
+- `schema: pinkha-r4-prepared-reuse-retention-v1`;
+  `state: ROOT_QUALIFIED_R4_RETENTION_MAPPING` only after actual root review.
+- Exact `root`, `originalSlice`, `retainedSlice`, `nativeCommit`,
+  `sourceManifestSHA256`, `originalFailureSHA256`, `originalProcessSHA256`,
+  `sourceAfterSHA256`, and `custodyIndexSHA256`.
+- `retainedSliceFullyChargedInRoot: true`,
+  `originalFailureRewritten: false`, `nativeArtifactQualified: false`.
+- `retainedSliceChildNames`: exact sorted unique observed shallow names,
+  1–16 names including `evidence`.
+- `temporaryDisposition: RETAINED_INSIDE_CHARGED_ROOT` with
+  `temporaryRetirementQualification: null`; or
+  `RETIRED_BY_SEPARATE_ROOT_QUALIFIED_ACTION` with the exact file pin at
+  `INPUT/reuse-proofs/r4-temporary-retirement-root-review.json`.
+  The retained tmp directory must respectively exist or be absent.
+
+The current preparation receipt is root-owned, with:
+
+- `schema: pinkha-r4-prepared-reuse-current-inventory-v1`;
+  `state: ROOT_QUALIFIED_R4_PREPARATION_CURRENT_INVENTORY`.
+- `uid: 501`, exact `root`, `producerCommit`, `nativeCommit`,
+  `sourceManifestSHA256`, `sourceAfterSHA256`,
+  `retentionMappingSHA256`, and actual `observedUTC` at most 900 seconds old.
+- `files`: exactly the 25 relative paths in
+  `source-inputs.r4PreparedReuse.historicalPreparedFiles`.
+  Each value has exactly `path, bytes, sha256, mode, uid, gid, nlink`.
+  Mode is an integer; GID/nlink come from the fresh actual observation.
+  Every path/body/size/mode/UID must also equal its historical R4 pin,
+  nlink must be 1, and no symlink or noncanonical path is accepted.
+
+The helper verifies the closed original copied tool set, including the
+complete Go wrapper, rather than accepting a caller-selected tool collection.
+The original managed-preparation manifest and exact two binding-tool hashes
+must agree with the current files. The absolute original four-module go.work
+text and dependency archive are checked again. The workspace sum is pinned
+and remains the original qualified sum in the observed R4 body.
+
+These are future input contracts, not fabricated receipts. The template stays
+`UNADMITTED_SOURCE_TEMPLATE`; deadline, current ownership/capacity/RSS/peer
+fields, current preparation and retention qualification remain unfilled.
+Root must preserve its original shared maintenance-lock coordination as well
+as the unchanged cooperating cache EX and original producer EX locks.
+
+## Resource limit and remaining uncertainty
+
+R4 stopped during the original bind. Its post-drain charged observation was
+3,246,260,224 B including the unchanged 16 MiB receipt reserve, 25,034,752 B over
+the 3 GiB cap. This incomplete observation cannot establish a completed884 peak.
+The proposed 4 GiB stop cap is an explicit reviewed allowance, not a guarantee
+that the next original attempt will finish.
+
+The budget still charges the entire ROOT, new INPUT and new OUTPUT at entry,
+including every retained failed slice byte. It then includes observed growth
+of the same original Go/module caches. Cache bodies are not reset and no bytes
+are moved outside the budget. Reuse does not prove a hit ratio or a complete
+warm build. The original module graph, readonly/offline/checksum checks and
+source verifications run again through f466.
+
+The unchanged initial reservation and continuing limits are:
+
+```text
+free >= 4 GiB + actual peer growth + max(0, 4 GiB - initial charged allocation)
+charged allocation/growth + 16 MiB <= 4 GiB
+free during work >= 4 GiB + actual peer growth + 16 MiB
+```
+
+If separately authorized retirement removes T bytes from fully charged ROOT,
+free space rises by T and the remaining part of the fixed cap also rises by T.
+That removal prevents duplicate temporary work and increases useful growth
+room, but alone it does not reduce this initial admission deficit. A fresh
+capacity check and current peer ownership are still mandatory.
+
+At the separate 04:39 source check, ROOT allocated 1,772,736,512 B, the failed tmp
+1,285,173,248 B, and the original build cache 1,454,125,056 B. Free space was only
+4,523,741,184 B. This is historical, already insufficient for the system margin
+plus the prior 2 GiB example peer forecast; no current fit is claimed. The later
+04:43 preparation observation remains separate and is not a capacity admission.
+
+The original5807 completed simulator receipt records a 361,241,760-byte binary
+and a 101,557,282-byte ZIP. The original finishing route can retain the direct
+archive, framework binary and ZIP, roughly 824,040,802 bytes at those historical
+sizes before auxiliary files. Those old source/artifact figures explain why
+bind completion is not the last disk requirement; they are not a latest884 peak
+or a reason to weaken the final artifact gate.
+
+The same original full simulator phase remains indivisible at this public CLI:
+prepared verification, actual graph/checksum validation, one combined bind,
+repack, platform/symbol/runtime checks, Swift ABI typecheck and archive.
+No new prepare-only or resume CLI is introduced.
+
+## Unchanged terminal and later gates
+
+One original producer and two read-only verification roles are required.
+The 3,600-second absolute dispatch, proposed 3,000-second work, shared
+125-second drain/postflight reserve, 60-second verification windows and final
+15-second receipt reserve remain unchanged. Exact PID/UID/start ownership,
+signed foreign-UID parsing, descendant retention, RSS/memory checks,
+no-foreign-signal rule and both original EX locks are unchanged.
+
+On any refusal or timeout, the original failure is retained. There is no
+automatic second attempt or cap extension. Success remains build-only:
+`PASS_NATIVE_SLICE_BUILT_NOT_RUNTIME_ACCEPTED`, followed by a separate
+root artifact qualification. All six actual capability declarations remain
+unchanged. The matching Lib, runtime/ABI acceptance and the separate a15/2985
+resolver, original renderer build and two never-run UIKit selectors remain
+separate future gates.
+
+Only static AST, exact body/mode/lock comparisons and Git closure checks are
+performed in this source task. No controller/module import, test, toolchain,
+producer, Mac/Windows call, artifact offload or cleanup is performed.
+
+---
+
+# Retained R1–R4 source history
+
+The following earlier sections are preserved as historical source documentation.
+Their fresh-first-attempt and 3 GiB R4 statements do not replace the explicit
+R5 prepared-reuse contract above.
+
 # One bounded original managed-complete simulator producer
 
 Status: **SOURCE ONLY / NOT ADMITTED / NOT BUILT**. The source controller succeeds
