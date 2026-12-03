@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import SwiftUI
 import PinkhaKit
+import PinkhaSharedTorah
 import PinkhaAnyEngine
 import PinkhaAnyIntegration
 import PinkhaAnyHost
@@ -99,6 +100,8 @@ public final class AnyDocumentPresentation: Sendable {
     @ObservationIgnored public weak var surface: (any AnyEditorMountedSurface)?
     @ObservationIgnored public let client: AnyHTTPClient
     @ObservationIgnored public let nativeSession: AnyApplicationSession
+    /// Borrowed from the original library; only that owner retires the runtime.
+    @ObservationIgnored let sourceServices: PinkhaSharedTorahService?
     @ObservationIgnored public let documents: AnyEditorDocumentStore
     @ObservationIgnored public let objects: AnyNativeObjectCreator
     @ObservationIgnored public let blocks: AnyNativeBlockCreator
@@ -162,6 +165,7 @@ public final class AnyDocumentPresentation: Sendable {
                 recovery: AnyNativeLibraryRecovery,
                 hierarchySchema: AnyHierarchySchema? = nil,
                 sourceWorkspace: AnytypeTorahWorkspace? = nil,
+                sourceServices: PinkhaSharedTorahService? = nil,
                 personalNavigation: AnyNativePersonalNavigationStore? = nil) throws {
         guard operations.workspace == session.workspace, noteMarker.workspace == session.workspace,
               objects.workspace == session.workspace, blocks.workspace == session.workspace,
@@ -169,6 +173,9 @@ public final class AnyDocumentPresentation: Sendable {
             throw AnyHostError.wrongWorkspace
         }
         try lifetime.requireActive()
+        // A custom workspace and a shared registry must not describe different
+        // source providers for the same original Inspector.
+        guard sourceWorkspace == nil || sourceServices == nil else { throw AnyHostError.wrongWorkspace }
         try recovery.requireWorkspace(session.workspace)
         // An authenticated manual composition is also a legitimate caller.
         // Without its captured original binding it cannot silently construct
@@ -184,6 +191,7 @@ public final class AnyDocumentPresentation: Sendable {
         self.recovery = recovery
         self.objectID = objectID; self.workspace = session.workspace
         self.client = client; self.nativeSession = session; self.objects = objects; self.blocks = blocks
+        self.sourceServices = sourceServices
         self.capabilities = capabilities; self.operations = operations; self.lifetime = lifetime
         self.noteMarker = noteMarker
         self.propertyStore = try hierarchySchema.map {
@@ -220,13 +228,20 @@ public final class AnyDocumentPresentation: Sendable {
         self.index = index
         let nativeRelated = try AnyNativeTorahRelatedPresentation(index: index, reader: metadata,
                                                                    associations: associations)
+        let sourceContext = try sourceServices.map {
+            try AnyNativeTorahSourceContext(sources: $0, session: session, lifetime: lifetime)
+        }
         let notes = try AnySessionTorahNotesService(session: session, objectID: objectID,
-            notes: noteService, nativeRelated: nativeRelated)
+            notes: noteService, nativeRelated: nativeRelated, resolveSource: sourceContext?.resolver)
         let adapter = try AnySessionTorahAssociationRepository(session: session,
             repository: associations, operations: operations)
         self.taggedAssociations = associations.hasDocumentQuoteReader ? adapter : nil
         self.torah = TorahEditorSession(spaceId: session.workspace.spaceID, objectId: objectID,
-            workspace: try sourceWorkspace ?? .sefaria(), associations: adapter, notesService: notes)
+            workspace: try sourceServices?.workspace ?? sourceWorkspace ?? .sefaria(),
+            associations: adapter, notesService: notes,
+            sourceRegistry: sourceContext?.registry, allowNetwork: sourceContext?.allowNetwork ?? false,
+            corpus: sourceContext?.corpus, sourceSearchOwnerID: sourceContext?.ownerID,
+            sourceSearchValidateHost: sourceContext?.validation)
         torah.installAssociationEditingPolicy { [weak self] in self?.canMutate == true }
         torah.installInsertionEditingPolicy { [weak self] in self?.canMutate == true }
         torah.installInsertionHandler { [weak self] transfer, target in
