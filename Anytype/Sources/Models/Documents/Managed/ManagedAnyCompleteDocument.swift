@@ -199,9 +199,12 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
             // does not silently receive a different CAS after an older ACK.
             let base = value.drafts[input.blockID]?.base ?? current
             if action != .edit {
+                // Mandatory keyboard ordering preserves the preceding body
+                // submission. Refuse before replacing that unsent draft; its
+                // original capture must drain before a fresh user key can run.
                 guard value.opened, !value.retired, !value.refreshRequired, !value.resolutionRequired,
                       value.pending == nil, !value.operation.isDispatching, !value.operation.isReconciling,
-                      value.drafts.keys.allSatisfy({ ManagedAnyCompleteEvidence.exact($0, input.blockID) }),
+                      value.drafts.isEmpty,
                       value.editableIDs.contains(input.blockID),
                       try ManagedAnyCompleteEvidence.sameBase(base.read, current.read),
                       let block = base.read.editor.block(input.blockID), block.type == "paragraph" else {

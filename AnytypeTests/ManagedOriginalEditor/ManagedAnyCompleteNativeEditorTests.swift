@@ -282,22 +282,79 @@ final class ManagedAnyCompleteNativeEditorTests: XCTestCase {
                 XCTAssertFalse(targets.contains(.string(seed.paragraphID)),
                     "The actual fixture must expose an unbound paragraph; no bypass is permitted")
             }
+            stage = "queued-body-before-return"
+            let queuedRow = try XCTUnwrap(Self.row(in: original.viewController.view, id: seed.paragraphID))
+            let queuedInput = queuedRow.textView.textView
+            XCTAssertTrue(queuedInput.becomeFirstResponder())
+            queuedInput.selectedRange = NSRange(location: paragraph.rawText.utf16.count, length: 0)
+            let suffix = " — queued e\u{0301}"
+            queuedInput.insertText(suffix)
+            let bodyText = paragraph.rawText + suffix
+            XCTAssertEqual(Data(queuedInput.text.utf8), Data(bodyText.utf8))
+            let bodyState = try original.retainedState()
+            XCTAssertEqual(bodyState.drafts.count, 1)
+            let bodyCapture = try XCTUnwrap(bodyState.drafts.first)
+            XCTAssertEqual(bodyCapture.action, .edit)
+            XCTAssertEqual(Data(bodyCapture.text.utf8), Data(bodyText.utf8))
+            XCTAssertFalse(bodyCapture.isComposing)
+            XCTAssertNil(bodyState.pendingRequest)
+            XCTAssertTrue(saved.isEmpty)
+            // No await/yield between the real body callback and this real key:
+            // mandatory ordering must preserve the first body's captured input.
+            queuedInput.selectedRange = (bodyText as NSString).range(of: "😀")
+            queuedInput.insertText("\n")
+            let afterRefusedKey = try original.retainedState()
+            XCTAssertEqual(afterRefusedKey.drafts.count, 1)
+            let retainedBody = try XCTUnwrap(afterRefusedKey.drafts.first)
+            XCTAssertEqual(retainedBody.revision, bodyCapture.revision)
+            XCTAssertEqual(retainedBody.action, .edit)
+            XCTAssertEqual(Data(retainedBody.nativeBlockID.utf8), Data(bodyCapture.nativeBlockID.utf8))
+            XCTAssertEqual(Data(retainedBody.text.utf8), Data(bodyCapture.text.utf8))
+            XCTAssertEqual(retainedBody.originalMarks, bodyCapture.originalMarks)
+            XCTAssertEqual(retainedBody.selectionUTF16, bodyCapture.selectionUTF16)
+            XCTAssertEqual(retainedBody.isComposing, bodyCapture.isComposing)
+            XCTAssertEqual(try Self.stableWindow(retainedBody.base), try Self.stableWindow(bodyCapture.base))
+            XCTAssertNil(afterRefusedKey.pendingRequest)
+            XCTAssertTrue(saved.isEmpty)
+            XCTAssertEqual(unsupported, ["completeKeyboard.requiresEligibleParagraph"])
+            try await waitUntil("The original queued body did not save after the refused Return") {
+                if !hostErrors.isEmpty { throw JourneyFailure.hostError }
+                return saved.count == 1 && original.pendingOperationID == nil && !original.hasUndispatchedDraft
+            }
+            let bodySaved = saved[0]
+            let bodyWitness = try await actual.savedWitness(bodySaved)
+            try assertSaved(bodySaved, witness: bodyWitness, blockID: seed.paragraphID,
+                text: bodyText, selection: bodyCapture.selectionUTF16)
+            XCTAssertEqual(bodyWitness.retained.request["Request"]?["ExpectedProjectionSHA256"]?.string,
+                bodyCapture.base.editor.projectionSHA256)
+            XCTAssertEqual(Data(try XCTUnwrap(bodyWitness.retained.request["Request"]).requireString("RawText").utf8),
+                Data(paragraph.rawText.utf8))
+            // A later mutation could succeed even with failedWrite latched.
+            // This original exclusive read is the direct regression boundary.
+            let exclusiveBody = try await original.retainedStateThroughExclusiveNativeAcceptanceRead()
+            XCTAssertNil(exclusiveBody.pendingRequest); XCTAssertTrue(exclusiveBody.drafts.isEmpty)
+            XCTAssertEqual(exclusiveBody.lastNativeObservation?.historicalChangeID, bodySaved.historicalChangeID)
+            let keyboardRead = try XCTUnwrap(exclusiveBody.currentRead)
+            let keyboardParagraph = try XCTUnwrap(keyboardRead.editor.block(seed.paragraphID))
+            XCTAssertEqual(Data(keyboardParagraph.rawText.utf8), Data(bodyText.utf8))
+            XCTAssertEqual(saved.count, 1, "The refusal and exclusive read do not fabricate another save")
+
             let row = try XCTUnwrap(Self.row(in: original.viewController.view, id: seed.paragraphID))
             let input = row.textView.textView
             XCTAssertTrue(input.becomeFirstResponder())
-            let selection = (paragraph.rawText as NSString).range(of: "😀")
+            let selection = (keyboardParagraph.rawText as NSString).range(of: "😀")
             XCTAssertNotEqual(selection.location, NSNotFound)
             XCTAssertEqual(selection.length, 2)
             input.selectedRange = selection
             stage = "actual-captured-paragraph-return"
             input.insertText("\n")
-            XCTAssertEqual(Data(input.text.utf8), Data(paragraph.rawText.utf8),
+            XCTAssertEqual(Data(input.text.utf8), Data(keyboardParagraph.rawText.utf8),
                 "The original UIKit buffer is not a local split or native ACK")
             let queued = try original.retainedState()
             let firstCapture = try XCTUnwrap(queued.drafts.first)
             XCTAssertEqual(firstCapture.action, .returnKey)
             XCTAssertEqual(firstCapture.selectionUTF16, selection)
-            XCTAssertEqual(Data(firstCapture.text.utf8), Data(paragraph.rawText.utf8))
+            XCTAssertEqual(Data(firstCapture.text.utf8), Data(keyboardParagraph.rawText.utf8))
             // A second real key and actual defocus cannot replace the retained
             // first intent or recapture its pre-split buffer as a body edit.
             input.insertText("\n")
@@ -306,18 +363,18 @@ final class ManagedAnyCompleteNativeEditorTests: XCTestCase {
             XCTAssertEqual(stillQueued.drafts.count, 1)
             XCTAssertEqual(stillQueued.drafts.first?.revision, firstCapture.revision)
             XCTAssertEqual(stillQueued.drafts.first?.action, .returnKey)
-            XCTAssertEqual(unsupported, ["completeBodyWrite.keyboardRowNotReady"])
+            XCTAssertEqual(unsupported, ["completeKeyboard.requiresEligibleParagraph", "completeBodyWrite.keyboardRowNotReady"])
             try await waitUntil("Captured Return did not produce a verified native save") {
                 if !hostErrors.isEmpty { throw JourneyFailure.hostError }
-                return saved.count == 1 && original.pendingOperationID == nil && !original.hasUndispatchedDraft
+                return saved.count == 2 && original.pendingOperationID == nil && !original.hasUndispatchedDraft
             }
-            let splitSaved = saved[0]
+            let splitSaved = saved[1]
             let splitWitness = try await actual.savedWitness(splitSaved)
             try assertKeyboardSaved(splitSaved, witness: splitWitness, action: "return")
             let splitRequest = try XCTUnwrap(splitWitness.retained.request["Request"])
             XCTAssertEqual(splitRequest["SelectionUTF16"]?.integer, Int64(selection.location))
             XCTAssertEqual(splitRequest["SelectionLengthUTF16"]?.integer, Int64(selection.length))
-            XCTAssertEqual(Data(try splitRequest.requireString("DraftText").utf8), Data(paragraph.rawText.utf8))
+            XCTAssertEqual(Data(try splitRequest.requireString("DraftText").utf8), Data(keyboardParagraph.rawText.utf8))
             let bornID = try XCTUnwrap(splitWitness.observation.focusID)
             XCTAssertNotEqual(Data(bornID.utf8), Data(seed.paragraphID.utf8))
             let splitProposal = try XCTUnwrap(splitWitness.retained.proposal)
@@ -327,7 +384,7 @@ final class ManagedAnyCompleteNativeEditorTests: XCTestCase {
             XCTAssertGreaterThan(nativeIDs.count, 1)
             XCTAssertEqual(nativeIDs.dropFirst().first?.string, bornID,
                 "Only the actual signed native birth record supplies the new row ID")
-            let full = paragraph.rawText as NSString
+            let full = keyboardParagraph.rawText as NSString
             let expectedLeft = full.substring(to: selection.location)
             let expectedRight = full.substring(from: selection.location + selection.length)
             XCTAssertEqual(Data(try XCTUnwrap(splitSaved.currentRead.editor.block(seed.paragraphID)).rawText.utf8),
@@ -350,9 +407,9 @@ final class ManagedAnyCompleteNativeEditorTests: XCTestCase {
             XCTAssertEqual(merging.drafts.first?.selectionUTF16, NSRange(location: 0, length: 0))
             try await waitUntil("Captured Backspace did not produce a verified native merge") {
                 if !hostErrors.isEmpty { throw JourneyFailure.hostError }
-                return saved.count == 2 && original.pendingOperationID == nil && !original.hasUndispatchedDraft
+                return saved.count == 3 && original.pendingOperationID == nil && !original.hasUndispatchedDraft
             }
-            let mergedSaved = saved[1]
+            let mergedSaved = saved[2]
             let mergedWitness = try await actual.savedWitness(mergedSaved)
             try assertKeyboardSaved(mergedSaved, witness: mergedWitness, action: "backspace")
             let mergeRequest = try XCTUnwrap(mergedWitness.retained.request["Request"])
@@ -381,14 +438,14 @@ final class ManagedAnyCompleteNativeEditorTests: XCTestCase {
                 XCTAssertEqual(try ManagedAnyCompleteNativeAcceptance.json(retained.original),
                                try ManagedAnyCompleteNativeAcceptance.json(old.original))
             }
-            let finalState = try original.retainedState()
+            let finalState = try await original.retainedStateThroughExclusiveNativeAcceptanceRead()
             XCTAssertNil(finalState.pendingRequest); XCTAssertTrue(finalState.drafts.isEmpty)
             try ManagedAnyCompleteNativeAdmission.requireFalseDeclarations(
                 try XCTUnwrap(finalState.nativeCapabilities).original)
             try await actual.verifyAssetsAndClosedPhase()
             try await actual.requirePublicMountRefusal(host: host)
             XCTAssertTrue(hostErrors.isEmpty)
-            XCTAssertEqual(unsupported, ["completeBodyWrite.keyboardRowNotReady"])
+            XCTAssertEqual(unsupported, ["completeKeyboard.requiresEligibleParagraph", "completeBodyWrite.keyboardRowNotReady"])
             try screenshot(actualWindow, name: "original-complete-native-keyboard", directory: actual.directory)
             try await original.close(); mount = nil
             try await actual.stopAndRetain()

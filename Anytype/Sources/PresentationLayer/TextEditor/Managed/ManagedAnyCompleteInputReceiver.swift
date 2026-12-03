@@ -26,6 +26,11 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
             // Retain the real marked buffer as a deferred body draft, never as
             // a structural intent. Only a later actual unmarked event may save.
             host.onUnsupportedAction("completeKeyboard.composition")
+            // The mandatory key cannot supersede a preceding body submission
+            // that the original queue still owns, even with marked input.
+            guard !document.hasDrafts else {
+                throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+            }
             return try captureAcceptedText(input.input)
         }
         let action: AnyStructuralKeyboardAction

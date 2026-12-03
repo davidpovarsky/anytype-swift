@@ -56,6 +56,9 @@ private final class ManagedAnyCompleteLifetime {
 /// across an eligible adjacent paragraph boundary. Native capture independently
 /// refuses protected lineage, bindings, children and incompatible opaque fields.
 /// Exact editable IDs and actual UTF-16/IME validation narrow the static types.
+/// A structural key while a body draft is unsent is explicitly refused. After
+/// that body drains, a fresh user key captures its actual current native base;
+/// this mount does not automatically replay or rebase the refused gesture.
 /// Every unsupported block and opaque field remains in retainedState.currentRead.
 /// Opening requires the REAL native production qualification/activation gates;
 /// a source profile or DATA vector cannot enable this mount.
@@ -234,6 +237,28 @@ public final class AnyManagedCompleteOriginalEditorMount {
     public func retainedState() throws -> AnyManagedCompleteEditorRetainedState {
         try lifetime.document.retainedState()
     }
+
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
+    /// Regression observation only: the unchanged original owner must drain
+    /// and accept an exclusive read. No native RPC, mutation or save is supplied.
+    func retainedStateThroughExclusiveNativeAcceptanceRead() async throws
+        -> AnyManagedCompleteEditorRetainedState {
+        try requireCurrent()
+        guard let admission = provider.completeNativeAdmission else {
+            throw AnyManagedCompleteEditorFailure.unavailable
+        }
+        try await admission.validate()
+        let document = lifetime.document
+        try lifetime.owner.validateDocument(document)
+        let retained = try await lifetime.owner.withExclusiveRead(
+            contextId: reference.nativeObjectID, spaceId: reference.scope.spaceID, rpcNames: []
+        ) {
+            try await document.retainedState()
+        }
+        try requireCurrent(); try lifetime.owner.validateDocument(document)
+        return retained
+    }
+    #endif
 
     public func refresh() async throws {
         try requireCurrent(); try lifetime.owner.validateDocument(lifetime.document)
