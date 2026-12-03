@@ -114,6 +114,51 @@ final class NativeAccountRunBindingTests: XCTestCase {
         }
     }
 
+    // These five POST endpoints are the exact registrations in native 7fa2189.
+    // Their route admission must still use the captured account/run ACK guard.
+    func testCompleteRichNativeRoutesRetainCapturedRunBinding() throws {
+        let binding = try AnyNativeAccountRunBinding(accountID: "alice", networkID: "network", runID: firstRun)
+        let prefix = ["v1", "pinkha", "bound", "spaces", "space", "objects", "object", "structural", "complete-rich"]
+        for action in ["capture", "prepare", "commit", "status", "read"] {
+            let path = prefix + [action]
+            XCTAssertTrue(AnyNativeAccountRunBinding.isStructuralRoute(method: "POST", path: path), action)
+            XCTAssertNoThrow(try AnyNativeAccountRunBinding.requireRoute(method: "POST", path: path), action)
+            var request = URLRequest(url: try XCTUnwrap(URL(string: "http://127.0.0.1:1/" + path.joined(separator: "/"))))
+            binding.apply(to: &request)
+            XCTAssertEqual(request.value(forHTTPHeaderField: "X-Any-Expected-Account-Id"), "alice")
+            XCTAssertEqual(request.value(forHTTPHeaderField: "X-Any-Expected-Run-Id"), firstRun)
+            XCTAssertNoThrow(try binding.requireResponse(response()), action)
+            for altered in [response(account: "bob"), response(run: secondRun),
+                            response(omitting: "X-Any-Binding-Contract")] {
+                XCTAssertThrowsError(try binding.requireResponse(altered)) {
+                    XCTAssertEqual($0 as? AnyEngineError, .writeUncertain)
+                }
+            }
+        }
+    }
+
+    func testCompleteRichRouteAdditionDoesNotAdmitOtherMethodsOrFamilies() throws {
+        let prefix = ["v1", "pinkha", "bound", "spaces", "space", "objects", "object", "structural", "complete-rich"]
+        for action in ["capture", "prepare", "commit", "status", "read"] {
+            for method in ["GET", "PUT", "PATCH", "DELETE", "post"] {
+                XCTAssertFalse(AnyNativeAccountRunBinding.isStructuralRoute(method: method, path: prefix + [action]))
+                XCTAssertThrowsError(try AnyNativeAccountRunBinding.requireRoute(method: method, path: prefix + [action]))
+            }
+        }
+        let refused = [
+            prefix, prefix + ["keyboard"], prefix + ["inverse"], prefix + ["Read"],
+            prefix + ["commit", "extra"], prefix + ["assets", "prepare"],
+            Array(prefix.dropLast()) + ["complete-rich-v2", "read"],
+            ["v1", "spaces", "space", "objects", "object", "structural", "complete-rich", "read"],
+            ["v1", "pinkha", "bound", "spaces", "", "objects", "object", "structural", "complete-rich", "read"],
+            ["v1", "pinkha", "bound", "spaces", "space", "objects", "..", "structural", "complete-rich", "commit"]
+        ]
+        for path in refused {
+            XCTAssertFalse(AnyNativeAccountRunBinding.isStructuralRoute(method: "POST", path: path))
+            XCTAssertThrowsError(try AnyNativeAccountRunBinding.requireRoute(method: "POST", path: path))
+        }
+    }
+
     private func wire(account: String = "alice", network: String = "network", run: String? = nil,
                       extra: [String: AnyJSON] = [:]) -> AnyJSON {
         var fields: [String: AnyJSON] = [
