@@ -35,6 +35,8 @@ let package = Package(
         .package(path: "../PinkhaAnyUI"),
         .package(path: "../PinkhaAnyHost"),
         .package(path: "../PinkhaAnyEngine"),
+        // Root constraints survive SwiftPM pruning of unused transitive packages.
+        .package(url: "https://github.com/apple/swift-asn1.git", exact: "1.7.6"),
         .package(path: "../PinkhaAnyIntegration"),
         .package(path: "../PinkhaKit"),
         .package(path: "../PinkhaTorahPresentation"),
