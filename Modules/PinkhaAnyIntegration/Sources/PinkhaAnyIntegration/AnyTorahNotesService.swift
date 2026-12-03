@@ -328,16 +328,107 @@ public final class AnyTorahNotesService {
         pendingUnlinks.removeValue(forKey: key)
     }
 
+    /// Whether the original repository supplies complete document-local carrier
+    /// observations. Managed Notes must consume these instead of legacy arrays.
+    public var usesTaggedNoteListings: Bool { associations.hasDocumentQuoteReader }
+
     /// Project Notes from the SAME admitted native T5 results used by In Documents.
-    /// This reads the original associations and never builds a second index.
+    /// Every call recaptures the original associations; no persistent cache/index.
     public func spaceNotes(documents: [TorahSpaceNoteCandidate],
-                           sourceIdentity: TorahNoteSourceIdentity) async throws -> [TorahSpaceNoteReference] {
-        try await TorahSpaceNotesProjection.resolve(spaceID: workspace.spaceID, identity: sourceIdentity,
-                                                    documents: documents) { [self] target in
-            let values = try await readSourceAssociations(target: target)
-            try await access.validate(target, intent: .read)
-            return values
+                           sourceIdentity: TorahNoteSourceIdentity) async throws -> [AnyTorahSpaceNoteReference] {
+        if !usesTaggedNoteListings {
+            return try await TorahSpaceNotesProjection.resolve(spaceID: workspace.spaceID, identity: sourceIdentity,
+                                                                documents: documents) { [self] target in
+                let values = try await readSourceAssociations(target: target)
+                try await access.validate(target, intent: .read)
+                return values
+            }.map(AnyTorahSpaceNoteReference.init(canonical:))
         }
+        var listings: [String: AnyTorahAssociationListing] = [:]
+        var result: [AnyTorahSpaceNoteReference] = []
+        var seen = Set<String>()
+        for document in documents where document.kind == .note {
+            try Task.checkCancellation()
+            guard document.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
+                  !document.objectID.isEmpty, document.blockID?.isEmpty != true else {
+                throw TorahAssociationRepositoryError.targetOutsideSpace
+            }
+            let target: TorahAssociationTarget = document.blockID.map {
+                .block(objectId: document.objectID, blockId: $0)
+            } ?? .object(objectId: document.objectID)
+            let listing: AnyTorahAssociationListing
+            if let existing = listings[document.objectID] { listing = existing }
+            else {
+                do {
+                    listing = try await associations.associationListing(
+                        objectID: document.objectID, spaceID: workspace.spaceID)
+                } catch TorahAssociationRepositoryError.targetNotFound { continue }
+                listings[document.objectID] = listing
+            }
+            guard listing.workspace.accountID.utf8.elementsEqual(workspace.accountID.utf8),
+                  listing.workspace.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
+                  listing.objectID.utf8.elementsEqual(document.objectID.utf8) else {
+                throw TorahAssociationRepositoryError.targetOutsideSpace
+            }
+            guard listing.canonicalConflicts.isEmpty else {
+                throw TorahAssociationRepositoryError.writeConflict("Canonical source identities conflict")
+            }
+            var canonicalItems: [TorahAssociationItem] = []
+            var compounds: [AnyTorahStructuralQuoteAssociation] = []
+            for entry in listing.entries {
+                switch entry {
+                case .canonicalBundleV1(let record):
+                    guard record.location.spaceId.utf8.elementsEqual(workspace.spaceID.utf8),
+                          record.location.target.objectId.utf8.elementsEqual(document.objectID.utf8) else {
+                        throw TorahAssociationRepositoryError.targetOutsideSpace
+                    }
+                    if record.location.target == target { canonicalItems.append(record.item) }
+                case .documentStructuralQuoteV1(let compound):
+                    guard compound.isCurrentlyReachable else { continue }
+                    guard case .structural(let native) = listing.compoundObservation,
+                          native.contains(blockID: compound.effect.finalBlockID) else {
+                        throw AnyTorahQuoteError.staleInput
+                    }
+                    guard document.blockID?.utf8.elementsEqual(compound.effect.finalBlockID.utf8) == true else {
+                        continue
+                    }
+                    switch compound.display {
+                    case .pinkha(let payload):
+                        let reference = payload.canonicalKey.isEmpty ? payload.externalID : payload.canonicalKey
+                        let quoted = T5SourceIdentity(providerID: payload.providerID, canonicalReference: reference)
+                        if quoted == sourceIdentity.originalSource { compounds.append(compound) }
+                    case .unsupported:
+                        // Only the original provider can interpret an opaque
+                        // locator/ActionTextRef. It cannot become an empty match
+                        // or a guessed current source in this consumer.
+                        if compound.effect.source.providerID.utf8.elementsEqual(sourceIdentity.providerID.utf8) {
+                            throw AnyTorahQuoteError.unsupportedSourceProjection
+                        }
+                    }
+                }
+            }
+            let captured = canonicalItems
+            let canonical = try await TorahSpaceNotesProjection.resolve(spaceID: workspace.spaceID,
+                identity: sourceIdentity, documents: [document], readAssociations: { _ in captured }).first
+            guard canonical != nil || !compounds.isEmpty else { continue }
+            try await access.validate(target, intent: .read)
+            try Task.checkCancellation()
+            let note = AnyTorahSpaceNoteReference(document: document, sourceIdentity: sourceIdentity,
+                listing: listing, canonical: canonical, structuralQuotes: compounds)
+            if seen.insert(note.id).inserted { result.append(note) }
+        }
+        try Task.checkCancellation()
+        return result
+    }
+
+    /// A tagged native carrier is read-only in the canonical association API.
+    /// Even an unrelated/inactive carrier keeps this boundary closed.
+    public func unlinkSpaceNote(_ note: AnyTorahSpaceNoteReference, sourceIdentity: TorahNoteSourceIdentity,
+                                authorize: @escaping AnyTorahNoteAuthorization = {}) async throws {
+        guard note.canUnlink, let canonical = note.canonicalReference else {
+            throw TorahAssociationRepositoryError.permissionDenied
+        }
+        try await unlinkSpaceNote(canonical, sourceIdentity: sourceIdentity, authorize: authorize)
     }
 
     /// Removing a Space note link preserves its object, body, other sources and

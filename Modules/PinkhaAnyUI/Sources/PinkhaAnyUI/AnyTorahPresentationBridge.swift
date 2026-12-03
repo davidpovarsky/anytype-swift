@@ -202,7 +202,7 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
     private let resolveSource: ResolveSource?
     private var pending: [TorahNoteSourceIdentity: AnyTorahNoteCreationPlan] = [:]
     private var creating = Set<TorahNoteSourceIdentity>()
-    private var pendingSpaceUnlinks: [String: TorahSpaceNoteReference] = [:]
+    private var pendingSpaceUnlinks: [String: AnyTorahSpaceNoteReference] = [:]
     private var unlinkingSpaceNotes = Set<String>()
     private struct PresentedNote: Sendable {
         let id: String
@@ -210,7 +210,7 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
         let blockID: String?
         let title: String
         let isUnversioned: Bool
-        let spaceReference: TorahSpaceNoteReference?
+        let spaceReference: AnyTorahSpaceNoteReference?
     }
 
     public init(session: AnyApplicationSession, objectID: String, notes: AnyTorahNotesService,
@@ -243,9 +243,13 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
                                 identity: TorahNoteSourceIdentity) async throws -> [PresentedNote] {
         let candidates = try await relatedDocuments(for: selection)
         let service = notes, objectID = objectID
+        let usesTaggedListings = notes.usesTaggedNoteListings
         return try await session.perform { lease in
-            let local = try await service.noteItems(originObjectID: objectID, sourceIdentity: identity)
             let acrossSpace = try await service.spaceNotes(documents: candidates.documents, sourceIdentity: identity)
+            // The original all-Space native query already includes origin notes.
+            // A legacy origin-list read cannot express document-local carriers.
+            let local = usesTaggedListings ? []
+                : try await service.noteItems(originObjectID: objectID, sourceIdentity: identity)
             try await lease.validate()
             var localObjectIDs = Set<String>()
             var result: [PresentedNote] = []
@@ -356,7 +360,7 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
                 throw TorahAssociationRepositoryError.writeConflict("This note unlink is already in progress")
             }
             defer { unlinkingSpaceNotes.remove(noteId) }
-            let admitted: TorahSpaceNoteReference
+            let admitted: AnyTorahSpaceNoteReference
             if let pending = pendingSpaceUnlinks[noteId] {
                 guard pending.sourceIdentity == identity else {
                     throw TorahAssociationRepositoryError.writeConflict("The pending note source changed")
