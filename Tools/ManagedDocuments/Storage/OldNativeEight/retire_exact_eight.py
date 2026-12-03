@@ -248,12 +248,16 @@ def main():
             admission["controllerSHA256"] == hashlib.sha256(own.read_bytes()).hexdigest() and
             admission["collectorSHA256"] == COLLECTOR_SHA256 and admission["sourceSpecSHA256"] == SPEC_SHA256,
             "exact-root-admission-required")
+    expiry_clock = time.monotonic()
     now = datetime.datetime.now(datetime.timezone.utc)
     issued = datetime.datetime.fromisoformat(admission["issuedUTC"])
     expires = datetime.datetime.fromisoformat(admission["expiresUTC"])
     require(issued.tzinfo is not None and expires.tzinfo is not None and
             0 <= (now - issued).total_seconds() <= 300 and now < expires and
             0 < (expires - issued).total_seconds() <= 600, "fresh-finite-root-release-required")
+    deadline = min(deadline, expiry_clock + (expires - now).total_seconds())
+    work = deadline - FINAL_SECONDS
+    require(time.monotonic() < work, "release-expiry-insufficient-final-receipt-reserve")
     require(admission["ownerReleased"] is True and admission["retentionApproved"] is True and
             admission["noActiveLeaseOrWriter"] is True and admission["boundedCurrentReferencesReviewed"] is True and
             admission["retentionProtected"] is True, "actual-owner-reference-retention-release-required")

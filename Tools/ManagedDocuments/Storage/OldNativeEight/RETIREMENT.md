@@ -118,3 +118,8 @@ permission change. The actual current inventory, metadata companion, rolling
 Darwin restoration, owner/reference/retention release and root execution
 decision remain required. The existing original8 and optional5 scopes are
 separate; no third unified-source root is proposed.
+
+
+## Release expiry correction
+
+The original 7aee source is retained with independent finding EIGHT-RELEASE-DEADLINE-001. The action deadline is now the earlier of the original 60-second monotonic window and the admission's actual expiry converted using a paired monotonic/UTC observation. The same ten-second final receipt reserve is deducted from that bound. If no work time remains after the reserve, the controller refuses before target verification or unlink. All original checks, path scope, locks, signal behavior and per-node work checks are unchanged. No release renewal or deadline reset is introduced. This is source-only; neither controller has been admitted or executed.
