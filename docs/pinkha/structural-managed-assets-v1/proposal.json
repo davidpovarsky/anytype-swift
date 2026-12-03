@@ -1,0 +1,1220 @@
+{
+  "contract": "pro02-structural-managed-assets-design-v1",
+  "state": "FROZEN_PROPOSAL_ONLY_NOT_IMPLEMENTED_OR_ADMITTED",
+  "base": {
+    "commit": "7fa218901fd30d56931903bb315c35dce34517b5",
+    "tree": "c07c907cc3cfd2d389a90f37ec3be18480799ea8",
+    "sdkTree": "9c362ff208fbe99da79bb2483d8fd69daac5d39d",
+    "worktree": "/mnt/development/projects/pro02-structural-managed-assets-design-20261203",
+    "branch": "experiment/pro02-structural-managed-assets-design-20261203"
+  },
+  "scope": {
+    "append": "One immutable original managed-asset-v2 record in this same actual managed root.",
+    "references": [
+      "insert-reference",
+      "move-reference",
+      "remove-reference"
+    ],
+    "read": "One opt-in typed reference view over one original complete Window; no change to older read DTOs.",
+    "notIncluded": [
+      "table editing",
+      "relation editing",
+      "asset byte replacement",
+      "asset metadata mutation",
+      "asset deletion or garbage collection",
+      "arbitrary remote URLs",
+      "large-file offload",
+      "Heart file-object conversion",
+      "FilesV2 ID conversion",
+      "UIKit implementation",
+      "cross-dataset atomic commit"
+    ],
+    "productionSourceWritten": false,
+    "testsRun": false,
+    "runtimeQualified": false,
+    "activated": false,
+    "appleBuildAffected": false,
+    "protectedBuildSources": [
+      "7fa218901fd30d56931903bb315c35dce34517b5",
+      "a26ab37f346238849489b33a23c8f25c99dc3a5e"
+    ]
+  },
+  "contractNames": {
+    "append": "pinkha-structural-managed-asset-append-v1",
+    "reference": "pinkha-structural-managed-asset-reference-v1",
+    "referenceRead": "pinkha-structural-managed-asset-reference-read-v1",
+    "appendJournal": "pinkha-structural-managed-asset-append-journal-v1",
+    "referenceJournal": "pinkha-structural-managed-asset-reference-journal-v1",
+    "existingSignedAssetVersion": "managed-asset-v2",
+    "existingSignedEditorGrammar": "pinkha-structural-editor-v2",
+    "existingAssetDataset": "managed_document_assets",
+    "existingJournalKey": "structural-editor-group-v2/<OperationID>"
+  },
+  "wire": {
+    "case": "PascalCase for new structural DTOs; the embedded existing Asset keeps its six original lower-camel keys.",
+    "closed": "All listed keys required, including inactive variant nulls; unknown/duplicate/case-aliased keys refused by original structuralDecode.",
+    "sourceOfAuthority": "Actual captured account/run/Space/Store/root and native current writer ACL, never caller fields or a receipt alone.",
+    "semanticRules": [
+      "String limits are native UTF-8 BYTE limits; JSON Schema maxLength alone is not the complete validator.",
+      "Upload.Validate and Upload.ValidateContent remain authoritative, including non-nil canonical UUID, canonical MIME, original filename restrictions and exact content digest.",
+      "Upload.IfVersion must equal ExpectedProjectionSHA256. It is recorded as the original managedAssetRecord.EditorVersion; it is not a legacy Markdown sequence.",
+      "AssetID is recomputed by original managedAssetID(account, Space, root, Upload.MutationID); caller substitution refuses.",
+      "ExpectedNativeParents are strictly sorted, unique actual native CIDs. Epoch/seed/root identities must be distinct and exact.",
+      "Append and reference have distinct immutable OperationIDs in the SAME journal keyspace; a reused ID for a different contract, root, account, intent or content refuses.",
+      "Reference preparation/commit/status accepts the exact captured Group and Operation; no client-generated positions, IDs, parent sentinels or CAS refresh.",
+      "Insert focus is FocusID empty and FocusBirth 0 until native CID resolution; other operations never invent a future caret offset.",
+      "Presentation file accepts any original valid MIME; image requires canonical MIME beginning image/; pdf requires application/pdf. Presentation is not a decoder/security verdict.",
+      "References is always an array, including []; rows match the same Window.Editor.Blocks order/ID/type/content hash. Unsupported/unknown reference shapes use false/null; canonical corruption is an error.",
+      "All external original:<type>@7fa references in this proposal mean exact already-owned source DTOs, not network schema retrieval."
+    ],
+    "definitionLocation": "#/$defs"
+  },
+  "transport": {
+    "prefix": "/v1/pinkha/bound/spaces/:spaceId/objects/:objectId/structural/complete-rich/assets",
+    "outerEnvelope": "Original pinkha-structural-editor-http-v1 result/error envelope and bound run gate.",
+    "routes": [
+      {
+        "method": "POST",
+        "suffix": "/capture",
+        "input": "AppendCapture",
+        "output": "AppendProposal",
+        "nativeAppend": false
+      },
+      {
+        "method": "POST",
+        "suffix": "/prepare",
+        "input": "AppendInput in X-Pinkha-Structural-Asset-Input; original raw binary body",
+        "output": "AppendResult",
+        "nativeAppend": false,
+        "privateJournalReservation": true
+      },
+      {
+        "method": "POST",
+        "suffix": "/commit",
+        "input": "AppendInput JSON without binary",
+        "output": "AppendResult",
+        "nativeAppend": "At most first exact reserved asset CID"
+      },
+      {
+        "method": "POST",
+        "suffix": "/status",
+        "input": "AppendInput JSON without binary",
+        "output": "AppendResult",
+        "nativeAppend": false
+      },
+      {
+        "method": "POST",
+        "suffix": "/reference/capture",
+        "input": "ReferenceCapture",
+        "output": "ReferenceProposal",
+        "nativeAppend": false
+      },
+      {
+        "method": "POST",
+        "suffix": "/reference/prepare",
+        "input": "ReferenceInput",
+        "output": "ReferenceResult",
+        "nativeAppend": false
+      },
+      {
+        "method": "POST",
+        "suffix": "/reference/commit",
+        "input": "ReferenceInput",
+        "output": "ReferenceResult",
+        "nativeAppend": "At most first exact reserved Group CID"
+      },
+      {
+        "method": "POST",
+        "suffix": "/reference/status",
+        "input": "ReferenceInput",
+        "output": "ReferenceResult",
+        "nativeAppend": false
+      },
+      {
+        "method": "POST",
+        "suffix": "/reference/read",
+        "input": "ReferenceReadRequest",
+        "output": "ReferenceReadResult",
+        "nativeAppend": false
+      }
+    ],
+    "binaryPrepare": {
+      "header": "X-Pinkha-Structural-Asset-Input",
+      "headerCount": 1,
+      "encoding": "strict standard base64 of complete AppendInput JSON, decoded by original structuralDecode",
+      "maximumEncodedHeaderBytes": 65536,
+      "contentType": "application/octet-stream",
+      "bodyRead": "Read original declared Upload.Size+1 detection byte; exact Size/SHA256 required.",
+      "maximumContentBytes": 4194304,
+      "query": "empty",
+      "notes": "New closed transport envelope only; original legacy 4096-byte metadata header and its route are unchanged. No multipart/parser/temporary-upload store."
+    },
+    "assetContentRead": "Use original same-root ManagedDocumentAssets.ReadManagedAsset / bound assets/:fileId/content, current reader and digest checks unchanged.",
+    "ack": "The existing outer transport ACK is retained for each call. An append ACK never acknowledges a reference Group; record presence never certifies current projection."
+  },
+  "nativeStorage": {
+    "assetFormat": "Original managedAssetRecord plus native binary content, exact managed-asset-v2 CRDT record; no new stored blob parser or asset-ID algorithm.",
+    "recordMutation": "Exactly one original immutable upsert/create; BeforeModify and BeforeDelete stay refused.",
+    "journal": "Reuse PreparedStructuralEditorGroup raw/payload/Intent container, same collection, shared operation key, original transaction/EnsureDurable/first-envelope behavior; two additional closed format kinds only.",
+    "whyFullEnvelopeFits": "Admissible candidates already obey unchanged 1 MiB raw and encoded/decoded causal payload bounds. Check the ENTIRE canonical serialized row, including base64 expansion, Intent and all proof metadata, against the original 4 MiB entry cap before reservation. No special metadata-only recovery mode is introduced.",
+    "intent": "Canonical bounded AppendInput metadata fingerprints complete upload hash/size, root/account/Space/Store, epoch/seed/frontier/projection and distinct contract. Raw/private payload are never accepted from a wire request.",
+    "worker": "Extend original request mode dispatch for asset records and reference Groups; keep original prepare/reserve/commit/status control flow, original worker/Store/LockMigration, native storage and ACL linearization.",
+    "noCrossDatasetAtomicity": true,
+    "assetReferenceLifecycle": "Append may succeed while reference capture or commit fails. Retain the original asset and append receipt; do not silently delete it, resend with a new ID, or claim whole-action atomicity."
+  },
+  "prepareAndReplay": [
+    "Capture is metadata/current-window comparison DATA only, not reservation or signed-envelope admission.",
+    "First prepare verifies uploaded bytes, builds the ORIGINAL asset payload, captures the actual complete signed state under original locks, and checks exact epoch/seed/frontier/projection/current writer.",
+    "A pre-existing asset ID without this exact new durable append record is not adopted as a new append receipt. Existing legacy read/reconciliation behavior stays unchanged.",
+    "Sign the actual candidate with original tree.PrepareChange. Verify native identity/author, original asset BeforeCreate grammar, raw and decoded bounds, and the exact future complete-history charge BEFORE durable reservation.",
+    "Asset candidate is a foreign causal node with Editor=nil, never an invented editor Group or local OrderId/AddSeq. Use original structuralPreparedHistoryFits plus ProjectTorahQuoteWindow on the actual before nodes and exact signed candidate as DATA-only future preflight; require unchanged editor rows, opaque fields, bindings and Torah quote effects. The group-only BuildPreparedCompleteEditorProjectionBatch remains closed to real editor candidates.",
+    "Reserve first exact signed raw/payload/intent via original transaction+EnsureDurable. The explicit result reports the actual candidate byte counts and admitted bounds; it grants no lease.",
+    "Commit/status metadata rejoin the stored original payload and immutable intent before any current-state recapture. Verify original bytes/grammar/hash and current owner/ACL; never rebuild replacement bytes or a new signed CID.",
+    "If exact CID is already durable, return original stored state/receipt independent of newer current CAS. If absent and frontier changed, return obsolete; never silently recapture or regenerate.",
+    "A lost ACK or uncertain append is outcome-pending and requires status of the SAME Input/OperationID. Native stored CID/raw and actual byte readback must be joined before claiming AssetContentReadbackVerified.",
+    "Every prepare/commit/status retains current writer and Store-generation checks, even exact replay. Revocation cannot be bypassed by an old receipt; independent historical reader replay stays the original path.",
+    "After asset storage, obtain a NEW genuine complete read for reference capture: the asset changed native frontier. Do not reuse or relabel the pre-append CAS.",
+    "Reference witness is comparison DATA. Native verifies exact signed asset CID/raw/payload/parser/content and same account/Space/object in the current causal closure. Its originating StoreID is not an imported authority token.",
+    "Reference prepare/commit/status retain original Group first-envelope behavior and distinct immutable operation ID. Removal changes only the reference Group; asset binary remains retained."
+  ],
+  "referenceContent": {
+    "nativeType": "managed_asset",
+    "fields": {
+      "type": "managed_asset",
+      "text": "",
+      "style": {},
+      "nav": "Original native captured parentId/allocated pos.",
+      "managedAsset": "ReferenceValue canonical native object; no opaque Heart targetObjectId."
+    },
+    "construction": "Use original structural seed cell/anyenc canonicalization and native ResolveRecordIds; no Markdown serialization or external format parser.",
+    "unknownFields": "All existing rows and unknown fields remain exact; move changes only guarded native nav cells, remove consumes only the exact unprotected leaf. Unknown keys in the new managedAsset subobject cause typed-reference refusal, not loss.",
+    "protectedLineage": "Use original quote rows/effects, semantic bindings and descendant checks. No protected target/ancestor subtree mutation or new reserved marker authority.",
+    "topology": "Same-object active target; original native position allocation and parent/cycle validation. New reference blocks are leaves. No final-active-block removal.",
+    "oldRoutes": "Old complete-window-v1 and complete-rich-v1 operation sets stay closed; they do not gain managed_asset write capability.",
+    "rendererBoundary": "Native type managed_asset is explicit and distinct from Heart BlockContentFile and ANY Markdown image. UI adaptation must use typed ReferenceValue plus the original managed asset reader; no identifier masquerade."
+  },
+  "limits": {
+    "uploadContentBytes": 4194304,
+    "signedEnvelopeBytes": 1048576,
+    "encodedJournalPayloadBytes": 1048576,
+    "decodedCausalPayloadBytes": 1048576,
+    "historyNodes": 4352,
+    "parents": 32,
+    "historyLogicalBytes": 8388608,
+    "preparedJournalEntryBytes": 4194304,
+    "referenceGroupBytes": 262144,
+    "referenceValueBytes": 65536,
+    "allMaximumSizeUploadsSupported": false,
+    "futureReferenceCapacityGuaranteedByAppend": false,
+    "capacityBehavior": "Refuse before reservation/append when any actual bound fails; do not truncate history, relax limits, add hidden headroom claims or promise a subsequent reference will fit.",
+    "originalLargeAssetBoundary": "The original legacy managed asset cap remains 4 MiB. Its header-only legacy mode scan can read histories outside the complete structural window; that is not structural append authority."
+  },
+  "capabilityProposal": {
+    "structuralManagedAssetAppendContract": "pinkha-structural-managed-asset-append-v1",
+    "structuralManagedAssetReferenceContract": "pinkha-structural-managed-asset-reference-v1",
+    "structuralManagedAssetReferenceReadContract": "pinkha-structural-managed-asset-reference-read-v1",
+    "structuralManagedAssetAppendServiceAvailable": "Runtime interface presence only after implementation.",
+    "structuralManagedAssetReferenceServiceAvailable": "Runtime interface presence only after implementation.",
+    "structuralManagedAssetMaximumUploadBytes": 4194304,
+    "structuralManagedAssetMaximumEnvelopeBytes": 1048576,
+    "structuralManagedAssetMaximumDecodedPayloadBytes": 1048576,
+    "structuralManagedAssetMaximumHistoryBytes": 8388608,
+    "structuralManagedAssetAllMaximumSizeUploadsSupported": false,
+    "structuralManagedAssetCrossDatasetAtomic": false,
+    "structuralManagedAssetRuntimeQualified": false,
+    "structuralManagedAssetActivated": false
+  },
+  "largerAssetAlternatives": [
+    {
+      "existingPath": "any/.runtime-artifacts/sdk-source/internal/migrationintent/file_payload.go",
+      "relatedPath": "any/.runtime-artifacts/sdk-source/internal/commitguard/prepared_file.go",
+      "existingTier": "Original independent FilesV2 full payload tier with its own file root/key/receipt and up-to-512-MiB validator.",
+      "currentManagedBridge": null,
+      "futureNeed": "Explicit separate managed-to-FilesV2 reference/ownership/read contract; not this slice, no copying an ID into managedAsset.fileId."
+    },
+    {
+      "existingPath": "heart/core/block/editor/file/file.go",
+      "existingTier": "Original Heart fileuploader/File block, fileObjectId, targetObjectId and original storage pipeline.",
+      "currentManagedBridge": null,
+      "futureNeed": "Explicit authority and lossless representation bridge; never treat a managed asset hash as a Heart object ID."
+    }
+  ],
+  "validationPlanNotExecuted": [
+    "One changed DATA/journal selector: same ID exact replay versus changed contract/root/content/frontier; byte caps at actual signed/decoded/entry boundaries; original contracts still reject the new modes.",
+    "One changed object/guard selector: valid small native asset and over-bound asset; same-root/current ACL; revocation at durable append; no-reservation on failed preflight; exact lost-ACK/first CID/cold status.",
+    "One original Store creation-v2 selector and one source-v1 selector covering new append then separate reference insert/move/remove, unchanged protected/unknown bytes and true original cold read; no whole rich lifecycle replay.",
+    "One changed HTTP selector: closed JSON/header/raw-size/hash behavior and separate append/reference status; original routes/fences remain unchanged.",
+    "Typed reference-read changed-risk cases: same snapshot ID/type/hash join, empty array, unsupported false/null, opaque field preservation, no writes on read."
+  ],
+  "coordination": {
+    "nativeOwner": "/root/managed_identity",
+    "publicSwiftContractOwner": "/root",
+    "originalRendererOwner": "/root/native_editor",
+    "independentReviewer": "/root/contracts_audit",
+    "PRO03Handoff": "Proposal only. Existing 7fa/a26 artifact work continues independently; no consumer API or artifact acceptance inferred.",
+    "implementationApproval": null,
+    "actualArtifact": null,
+    "actualRuntime": null,
+    "actualUIAcceptance": null
+  },
+  "$defs": {
+    "Binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "StoreID",
+        "AccountID",
+        "SpaceID",
+        "ObjectID",
+        "OperationID"
+      ],
+      "properties": {
+        "StoreID": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "AccountID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "SpaceID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "ObjectID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "OperationID": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "Upload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "MutationID",
+        "Name",
+        "Mime",
+        "Size",
+        "SHA256",
+        "IfVersion",
+        "Consent"
+      ],
+      "properties": {
+        "MutationID": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "Name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "Mime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "Size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4194304
+        },
+        "SHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "IfVersion": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Consent": {
+          "const": true
+        }
+      }
+    },
+    "Asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fileId",
+        "objectId",
+        "name",
+        "mime",
+        "size",
+        "sha256"
+      ],
+      "properties": {
+        "fileId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "objectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "mime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4194304
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "AppendCapture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "ObjectID",
+        "EpochCID",
+        "OperationID",
+        "ExpectedProjectionSHA256",
+        "ExpectedNativeParents",
+        "Upload"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-append-v1"
+        },
+        "ObjectID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "EpochCID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "OperationID": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ExpectedProjectionSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ExpectedNativeParents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "Upload": {
+          "$ref": "#/$defs/Upload"
+        }
+      }
+    },
+    "AppendInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "Binding",
+        "EpochCID",
+        "SeedActivationCID",
+        "ExpectedSeedSHA256",
+        "ExpectedProjectionSHA256",
+        "ExpectedNativeParents",
+        "Upload",
+        "AssetID"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-append-v1"
+        },
+        "Binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "EpochCID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "SeedActivationCID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "ExpectedSeedSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ExpectedProjectionSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ExpectedNativeParents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "Upload": {
+          "$ref": "#/$defs/Upload"
+        },
+        "AssetID": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "AppendProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "Request",
+        "Input",
+        "CurrentStoreWriterCheckedAtCapture",
+        "CurrentWriterLeaseGranted",
+        "SignedEnvelopeAdmissionEstablished"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-append-v1"
+        },
+        "Request": {
+          "$ref": "#/$defs/AppendCapture"
+        },
+        "Input": {
+          "$ref": "#/$defs/AppendInput"
+        },
+        "CurrentStoreWriterCheckedAtCapture": {
+          "const": true
+        },
+        "CurrentWriterLeaseGranted": {
+          "const": false
+        },
+        "SignedEnvelopeAdmissionEstablished": {
+          "const": false
+        }
+      }
+    },
+    "Preflight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "SignedEnvelopeBytes",
+        "EncodedPayloadBytes",
+        "DecodedPayloadWithinBound",
+        "FutureHistoryWithinBound",
+        "JournalEntryWithinBound",
+        "MaximumUploadBytes",
+        "MaximumEnvelopeBytes",
+        "MaximumDecodedPayloadBytes",
+        "MaximumHistoryLogicalBytes",
+        "MaximumJournalEntryBytes",
+        "AllUploadsAtMaximumSupported",
+        "CurrentWriterLeaseGranted"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-preflight-v1"
+        },
+        "SignedEnvelopeBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "EncodedPayloadBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "DecodedPayloadWithinBound": {
+          "const": true
+        },
+        "FutureHistoryWithinBound": {
+          "const": true
+        },
+        "JournalEntryWithinBound": {
+          "const": true
+        },
+        "MaximumUploadBytes": {
+          "const": 4194304
+        },
+        "MaximumEnvelopeBytes": {
+          "const": 1048576
+        },
+        "MaximumDecodedPayloadBytes": {
+          "const": 1048576
+        },
+        "MaximumHistoryLogicalBytes": {
+          "const": 8388608
+        },
+        "MaximumJournalEntryBytes": {
+          "const": 4194304
+        },
+        "AllUploadsAtMaximumSupported": {
+          "const": false
+        },
+        "CurrentWriterLeaseGranted": {
+          "const": false
+        }
+      }
+    },
+    "AssetRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "AccountID",
+        "SpaceID",
+        "ObjectID",
+        "ChangeID",
+        "RawSHA256",
+        "PayloadSHA256",
+        "NativeDataType",
+        "NativeDataVersion",
+        "Asset"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-record-v1"
+        },
+        "AccountID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "SpaceID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "ObjectID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "ChangeID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "RawSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "PayloadSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "NativeDataType": {
+          "const": "managed_document_assets"
+        },
+        "NativeDataVersion": {
+          "const": "managed-asset-v2"
+        },
+        "Asset": {
+          "$ref": "#/$defs/Asset"
+        }
+      }
+    },
+    "AppendRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "Binding",
+        "EpochCID",
+        "SeedActivationCID",
+        "SeedSHA256",
+        "ExpectedProjectionSHA256",
+        "NativeParents",
+        "IntentSHA256",
+        "AssetRecord",
+        "Preflight"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-append-record-v1"
+        },
+        "Binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "EpochCID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "SeedActivationCID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "SeedSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ExpectedProjectionSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "NativeParents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "IntentSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "AssetRecord": {
+          "$ref": "#/$defs/AssetRecord"
+        },
+        "Preflight": {
+          "$ref": "#/$defs/Preflight"
+        }
+      }
+    },
+    "AppendResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "Record",
+        "State",
+        "NativeRecordObserved",
+        "AssetContentReadbackVerified",
+        "CurrentWriterCheckedAtAdmission",
+        "CandidateSemanticsCheckedAtAdmission",
+        "CurrentWriterLeaseGranted",
+        "EditorReferenceCreated",
+        "ProjectionQualified",
+        "GlobalConflictAcceptanceFinal"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-append-v1"
+        },
+        "Record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AppendRecord"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "State": {
+          "enum": [
+            "prepared",
+            "stored-awaiting-current-read",
+            "obsolete",
+            "outcome-pending"
+          ]
+        },
+        "NativeRecordObserved": {
+          "type": "boolean"
+        },
+        "AssetContentReadbackVerified": {
+          "type": "boolean"
+        },
+        "CurrentWriterCheckedAtAdmission": {
+          "type": "boolean"
+        },
+        "CandidateSemanticsCheckedAtAdmission": {
+          "type": "boolean"
+        },
+        "CurrentWriterLeaseGranted": {
+          "const": false
+        },
+        "EditorReferenceCreated": {
+          "const": false
+        },
+        "ProjectionQualified": {
+          "const": false
+        },
+        "GlobalConflictAcceptanceFinal": {
+          "const": false
+        }
+      }
+    },
+    "Insert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "TargetID",
+        "Placement",
+        "AssetRecord",
+        "Presentation"
+      ],
+      "properties": {
+        "TargetID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "Placement": {
+          "enum": [
+            "before",
+            "after",
+            "first-child",
+            "last-child"
+          ]
+        },
+        "AssetRecord": {
+          "$ref": "#/$defs/AssetRecord"
+        },
+        "Presentation": {
+          "enum": [
+            "file",
+            "image",
+            "pdf"
+          ]
+        }
+      }
+    },
+    "Move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "BlockID",
+        "TargetID",
+        "Placement"
+      ],
+      "properties": {
+        "BlockID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "TargetID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "Placement": {
+          "enum": [
+            "before",
+            "after",
+            "first-child",
+            "last-child"
+          ]
+        }
+      }
+    },
+    "Remove": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "BlockID"
+      ],
+      "properties": {
+        "BlockID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      }
+    },
+    "ReferenceOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Kind",
+        "Insert",
+        "Move",
+        "Remove"
+      ],
+      "properties": {
+        "Kind": {
+          "enum": [
+            "insert-reference",
+            "move-reference",
+            "remove-reference"
+          ]
+        },
+        "Insert": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Insert"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Move": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Move"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Remove": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Remove"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "Kind": {
+              "const": "insert-reference"
+            },
+            "Insert": {
+              "$ref": "#/$defs/Insert"
+            },
+            "Move": {
+              "const": null
+            },
+            "Remove": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "Kind": {
+              "const": "move-reference"
+            },
+            "Insert": {
+              "const": null
+            },
+            "Move": {
+              "$ref": "#/$defs/Move"
+            },
+            "Remove": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "Kind": {
+              "const": "remove-reference"
+            },
+            "Insert": {
+              "const": null
+            },
+            "Move": {
+              "const": null
+            },
+            "Remove": {
+              "$ref": "#/$defs/Remove"
+            }
+          }
+        }
+      ]
+    },
+    "ReferenceCapture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "ObjectID",
+        "EpochCID",
+        "OperationID",
+        "ExpectedProjectionSHA256",
+        "ExpectedNativeParents",
+        "Operation"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-reference-v1"
+        },
+        "ObjectID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "EpochCID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "OperationID": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ExpectedProjectionSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ExpectedNativeParents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "Operation": {
+          "$ref": "#/$defs/ReferenceOperation"
+        }
+      }
+    },
+    "ReferenceInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "Operation",
+        "Input"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-reference-v1"
+        },
+        "Operation": {
+          "$ref": "#/$defs/ReferenceOperation"
+        },
+        "Input": {
+          "description": "Exact existing space.StructuralEditorGroupInput at 7fa; full closed shape and opaque native Group unchanged.",
+          "$ref": "original:space.StructuralEditorGroupInput@7fa218901fd30d56931903bb315c35dce34517b5"
+        }
+      }
+    },
+    "ReferenceProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "Request",
+        "Input",
+        "FocusID",
+        "FocusBirth",
+        "CurrentStoreWriterCheckedAtCapture",
+        "CurrentWriterLeaseGranted"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-reference-v1"
+        },
+        "Request": {
+          "$ref": "#/$defs/ReferenceCapture"
+        },
+        "Input": {
+          "$ref": "#/$defs/ReferenceInput"
+        },
+        "FocusID": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "FocusBirth": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "const": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "CurrentStoreWriterCheckedAtCapture": {
+          "const": true
+        },
+        "CurrentWriterLeaseGranted": {
+          "const": false
+        }
+      }
+    },
+    "ReferenceResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "Record"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-reference-v1"
+        },
+        "Record": {
+          "$ref": "original:space.StructuralEditorGroupReceipt@7fa218901fd30d56931903bb315c35dce34517b5"
+        }
+      }
+    },
+    "ReferenceValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "AssetRecord",
+        "Presentation"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-reference-v1"
+        },
+        "AssetRecord": {
+          "$ref": "#/$defs/AssetRecord"
+        },
+        "Presentation": {
+          "enum": [
+            "file",
+            "image",
+            "pdf"
+          ]
+        }
+      }
+    },
+    "ReferenceReadRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "ObjectID",
+        "EpochCID"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-reference-read-v1"
+        },
+        "ObjectID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "EpochCID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      }
+    },
+    "ReferenceReadRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "BlockID",
+        "Type",
+        "ContentSHA256",
+        "Supported",
+        "Reference"
+      ],
+      "properties": {
+        "BlockID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "Type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "ContentSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "Supported": {
+          "type": "boolean"
+        },
+        "Reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReferenceValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "Supported": {
+              "const": true
+            },
+            "Reference": {
+              "$ref": "#/$defs/ReferenceValue"
+            },
+            "Type": {
+              "const": "managed_asset"
+            }
+          }
+        },
+        {
+          "properties": {
+            "Supported": {
+              "const": false
+            },
+            "Reference": {
+              "const": null
+            }
+          }
+        }
+      ]
+    },
+    "ReferenceReadResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Contract",
+        "Window",
+        "References"
+      ],
+      "properties": {
+        "Contract": {
+          "const": "pinkha-structural-managed-asset-reference-read-v1"
+        },
+        "Window": {
+          "$ref": "original:space.TorahQuoteAssociationRead@7fa218901fd30d56931903bb315c35dce34517b5"
+        },
+        "References": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReferenceReadRow"
+          }
+        }
+      }
+    }
+  }
+}
