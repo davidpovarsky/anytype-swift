@@ -1,0 +1,56 @@
+{
+  "mac1": {
+    "host": "Mac1",
+    "source": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203",
+    "archive": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-r3-evidence.zip",
+    "bytes": 119880,
+    "sha256": "23e01e5073fcb89ac46a9251d15dd38b14c72108c019d41d2ec2e5145780a386",
+    "sourceCommit": "302960f9148519905f2a26315d5ace87fc298e08",
+    "run": "chat-ce20bf8dd1664b8998c41a14e0dea8df",
+    "at": "2026-12-03T22:40:42.453061+00:00",
+    "put": {
+      "returncode": 0,
+      "output": "{\"schema\": 1, \"at\": \"2026-12-03T22:41:35.183895+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-r3-evidence.zip\", \"remote\": \"dev_archive_crypt:evidence/anytype-pinkha/chat-ce20bf8dd1664b8998c41a14e0dea8df/pinkha-final02-navigation-302960f9-mac1-r3/pinkha-final02-navigation-302960f9-mac1-r3-evidence.zip\", \"bytes\": 119880, \"sha256\": \"23e01e5073fcb89ac46a9251d15dd38b14c72108c019d41d2ec2e5145780a386\", \"local_deleted\": false}\n",
+      "stderr": "ks\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\n2026/12/03 23:41:00 ERROR : Attempt 1/2 failed with 1 errors and: couldn't list directory: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/202264815644\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"840000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\n2026/12/03 23:41:30 ERROR : Attempt 2/2 succeeded\n2026/12/03 23:41:31 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+    },
+    "remote": "dev_archive_crypt:evidence/anytype-pinkha/chat-ce20bf8dd1664b8998c41a14e0dea8df/pinkha-final02-navigation-302960f9-mac1-r3/pinkha-final02-navigation-302960f9-mac1-r3-evidence.zip",
+    "get": {
+      "returncode": 0,
+      "output": "{\"schema\": 1, \"at\": \"2026-12-03T22:41:41.490589+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/anytype-pinkha/chat-ce20bf8dd1664b8998c41a14e0dea8df/pinkha-final02-navigation-302960f9-mac1-r3/pinkha-final02-navigation-302960f9-mac1-r3-evidence.zip\", \"destination\": \"/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-r3-archive-restore.zip\", \"bytes\": 119880, \"sha256\": \"23e01e5073fcb89ac46a9251d15dd38b14c72108c019d41d2ec2e5145780a386\"}\n",
+      "stderr": "2026/12/03 23:41:37 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+    },
+    "restoredSha256": "23e01e5073fcb89ac46a9251d15dd38b14c72108c019d41d2ec2e5145780a386",
+    "filesVerified": 72,
+    "fileModeSymlinkDifferences": [],
+    "xattrsVerified": true,
+    "restoreVerified": true,
+    "finishedAt": "2026-12-03T22:41:42.203011+00:00"
+  },
+  "mac2": {
+    "host": "Mac2",
+    "source": "/Users/m1/builds/pinkha-final02-navigation-302960f9-20261203",
+    "archive": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac2-r1-r2-evidence.zip",
+    "bytes": 94481018,
+    "sha256": "c225cb04abb2d7efc1c48900f8f26d83e8b08d62017636deede5aa34fbc5931f",
+    "sourceCommit": "302960f9148519905f2a26315d5ace87fc298e08",
+    "run": "chat-ce20bf8dd1664b8998c41a14e0dea8df",
+    "at": "2026-12-03T22:39:34.188581+00:00",
+    "put": {
+      "returncode": 0,
+      "output": "{\"schema\": 1, \"at\": \"2026-12-03T22:41:54.509242+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/pinkha-final02-navigation-302960f9-mac2-r1-r2-evidence.zip\", \"remote\": \"dev_archive_crypt:evidence/anytype-pinkha/chat-ce20bf8dd1664b8998c41a14e0dea8df/pinkha-final02-navigation-302960f9-mac2-r1-r2/pinkha-final02-navigation-302960f9-mac2-r1-r2-evidence.zip\", \"bytes\": 94481018, \"sha256\": \"c225cb04abb2d7efc1c48900f8f26d83e8b08d62017636deede5aa34fbc5931f\", \"local_deleted\": false}\n",
+      "stderr": "2026/12/03 23:39:42 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/03 23:40:55 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+    },
+    "remote": "dev_archive_crypt:evidence/anytype-pinkha/chat-ce20bf8dd1664b8998c41a14e0dea8df/pinkha-final02-navigation-302960f9-mac2-r1-r2/pinkha-final02-navigation-302960f9-mac2-r1-r2-evidence.zip",
+    "get": {
+      "returncode": 0,
+      "output": "{\"schema\": 1, \"at\": \"2026-12-03T22:42:45.444489+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/anytype-pinkha/chat-ce20bf8dd1664b8998c41a14e0dea8df/pinkha-final02-navigation-302960f9-mac2-r1-r2/pinkha-final02-navigation-302960f9-mac2-r1-r2-evidence.zip\", \"destination\": \"/Users/m1/builds/pinkha-final02-navigation-302960f9-mac2-r1-r2-archive-restore.zip\", \"bytes\": 94481018, \"sha256\": \"c225cb04abb2d7efc1c48900f8f26d83e8b08d62017636deede5aa34fbc5931f\"}\n",
+      "stderr": "2026/12/03 23:41:57 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+    },
+    "restoredSha256": "c225cb04abb2d7efc1c48900f8f26d83e8b08d62017636deede5aa34fbc5931f",
+    "filesVerified": 1464,
+    "fileModeSymlinkDifferences": [],
+    "xattrsVerified": true,
+    "restoreVerified": true,
+    "finishedAt": "2026-12-03T22:42:47.746908+00:00"
+  }
+}
