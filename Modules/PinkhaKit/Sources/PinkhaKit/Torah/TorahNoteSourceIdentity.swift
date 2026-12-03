@@ -58,6 +58,17 @@ public struct TorahNoteSourceIdentity: Hashable, Sendable {
         return try .init(source: actual)
     }
 
+    /// The persisted exact address deliberately has no installation generation.
+    /// Reopening must resolve this same book/edition/profile through the original
+    /// live registry; the stored identity is not current read authority.
+    public var persistentSource: TorahSourceReference? {
+        guard case .exact(let source) = value else { return nil }
+        return TorahSourceReference(providerID: source.providerID, stableBookID: source.stableBookID,
+            editionID: source.editionID, profileID: source.profileID,
+            canonicalRef: source.canonicalRef, sectionRef: source.sectionRef,
+            startLine: source.startLine, endLine: source.endLine)
+    }
+
     public var isUnversioned: Bool {
         if case .unversioned = value { return true }
         return false

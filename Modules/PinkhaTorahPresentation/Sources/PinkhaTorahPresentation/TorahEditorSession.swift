@@ -678,10 +678,14 @@ public final class TorahEditorSession {
 
     public func openAssociation(_ item: TorahAssociationItem) {
         guard canOpenAssociation(item) else { return }
-        presentInspector(
-            selection: Self.inspectorSelection(for: item),
-            entryMode: .relationships
-        )
+        do {
+            presentInspector(
+                selection: try Self.inspectorSelection(for: item),
+                entryMode: .relationships
+            )
+        } catch {
+            recordAssociationError(error)
+        }
     }
 
     public func openLinkedAssociations(blockId: String) {
@@ -718,34 +722,8 @@ public final class TorahEditorSession {
         return !item.canonicalKey.hasPrefix("anytype-note:") && !item.canonicalKey.isEmpty
     }
 
-    public static func inspectorSelection(for item: TorahAssociationItem) -> TorahInspectorSelection {
-        let canonical = item.canonicalKey
-        let displayMetadata = TorahReferenceDisplayMetadata(
-            english: item.labelEn,
-            hebrew: item.labelHe
-        )
-        let explicitSection = item.customMetadata?["sectionRef"]?
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-        if item.providerID == "sefaria", TorahReferenceUtil.isSegmentRef(canonical) {
-            let section = if let explicitSection, !explicitSection.isEmpty {
-                explicitSection
-            } else {
-                TorahReferenceUtil.sectionRef(from: canonical)
-            }
-            return TorahInspectorSelection(
-                providerID: item.providerID,
-                canonicalRef: section,
-                preferredSegmentRef: canonical,
-                scope: .segment,
-                displayMetadata: displayMetadata
-            )
-        }
-        return TorahInspectorSelection(
-            providerID: item.providerID,
-            canonicalRef: canonical,
-            scope: .section,
-            displayMetadata: displayMetadata
-        )
+    public static func inspectorSelection(for item: TorahAssociationItem) throws -> TorahInspectorSelection {
+        try TorahAssociationInspectorSelection.resolve(item)
     }
 
     public func performSearch(debounce: Duration = .zero) async {
