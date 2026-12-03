@@ -362,6 +362,290 @@ final class ManagedAnyCompleteAssetEditorTests: XCTestCase {
             f.rich, assets: f.assets(capabilities: capabilities)))
     }
 
+    func testCheckpointEmptyRPCBarrierDrainsOriginalScopedChildAndRemainsNonterminal() async throws {
+        let f = try AssetViewData(presentation: .pdf)
+        let document = AssetViewDocument(reference: f.observed.reference)
+        let source = try EditorDocumentWriteSourceBinding(lifetime: document.editorWriteLifetime,
+            isCurrent: { document.isOpened })
+        let owner = try EditorDocumentWriteOwner(data: .init(objectId: document.objectId,
+            spaceId: document.spaceId), lifetimeDocument: document, sourceBinding: source)
+        let childEntered = expectation(description: "Original scoped child entered")
+        let outerReturned = expectation(description: "Checkpoint callback returned before child")
+        let child = CheckpointScopedRead(entered: childEntered)
+        defer { child.finish() }
+        let barrier = Task { @MainActor in
+            try await owner.withExclusiveRead(contextId: document.objectId, spaceId: document.spaceId,
+                rpcNames: [], retireOnSuccess: false) {
+                let inherited = try await owner.childSourceBinding()
+                await child.start(inherited)
+                outerReturned.fulfill()
+                return 17
+            }
+        }
+        await fulfillment(of: [childEntered, outerReturned], timeout: 1)
+        XCTAssertTrue(owner.isCapturing)
+        XCTAssertFalse(owner.isDrained, "Returning a DATA value is not original child drain")
+        do {
+            _ = try await owner.performRead(contextId: document.objectId, spaceId: document.spaceId,
+                rpcNames: []) { 0 }
+            XCTFail("A fresh read cannot pass the original capture barrier")
+        } catch { XCTAssertEqual(error as? EditorDocumentWriteError, .rejected(.captureInProgress)) }
+        child.finish()
+        let captured = try await barrier.value
+        XCTAssertEqual(captured, 17)
+        try await child.waitForActualCompletion()
+        XCTAssertTrue(owner.isDrained); XCTAssertFalse(owner.isCapturing)
+        XCTAssertFalse(owner.isRetired)
+        try owner.validateDocument(document)
+        let next = try await owner.withExclusiveRead(contextId: document.objectId,
+            spaceId: document.spaceId, rpcNames: []) { 19 }
+        XCTAssertEqual(next, 19, "A checkpoint does not retire or replace the original owner")
+    }
+
+    func testCheckpointCancellationDoesNotReleaseAnUndrainedOriginalChild() async throws {
+        let f = try AssetViewData(presentation: .pdf)
+        let document = AssetViewDocument(reference: f.observed.reference)
+        let source = try EditorDocumentWriteSourceBinding(lifetime: document.editorWriteLifetime,
+            isCurrent: { document.isOpened })
+        let owner = try EditorDocumentWriteOwner(data: .init(objectId: document.objectId,
+            spaceId: document.spaceId), lifetimeDocument: document, sourceBinding: source)
+        let entered = expectation(description: "Child retained by original owner")
+        let returned = expectation(description: "Outer callback returned")
+        let child = CheckpointScopedRead(entered: entered)
+        defer { child.finish() }
+        let barrier = Task { @MainActor in
+            try await owner.withExclusiveRead(contextId: document.objectId, spaceId: document.spaceId,
+                rpcNames: []) {
+                let inherited = try await owner.childSourceBinding()
+                await child.start(inherited); returned.fulfill()
+            }
+        }
+        await fulfillment(of: [entered, returned], timeout: 1)
+        barrier.cancel()
+        do { try await barrier.value; XCTFail("Cancelled checkpoint cannot claim success") }
+        catch {
+            let original = error as? EditorDocumentWriteError
+            XCTAssertTrue(error is CancellationError || original == .rejected(.cancelled)
+                || original == .completedWithoutOwnership(.cancelled))
+        }
+        XCTAssertTrue(owner.isCapturing)
+        XCTAssertFalse(owner.isDrained)
+        child.finish(); try await child.waitForActualCompletion()
+        XCTAssertTrue(owner.isDrained); XCTAssertFalse(owner.isCapturing)
+        try owner.validateDocument(document)
+        let next = try await owner.withExclusiveRead(contextId: document.objectId,
+            spaceId: document.spaceId, rpcNames: []) { true }
+        XCTAssertTrue(next)
+    }
+
+    func testCheckpointPassiveFenceRejectsLaterInputInvalidationAndOriginalLifetimeChange() async throws {
+        let f = try AssetViewData(presentation: .pdf)
+        let document = AssetViewDocument(reference: f.observed.reference)
+        let owner = try EditorDocumentWriteOwner(data: .init(objectId: document.objectId,
+            spaceId: document.spaceId), lifetimeDocument: document)
+        let fence = try await owner.withExclusiveRead(contextId: document.objectId,
+            spaceId: document.spaceId, rpcNames: []) {
+            try ManagedAnyCompleteCheckpointFence(lifetime: document.editorWriteLifetime,
+                version: 7, invalidation: 2)
+        }
+        try fence.requireCurrent(lifetime: document.editorWriteLifetime, version: 7, invalidation: 2)
+        XCTAssertThrowsError(try fence.requireCurrent(lifetime: document.editorWriteLifetime,
+            version: 8, invalidation: 2))
+        XCTAssertThrowsError(try fence.requireCurrent(lifetime: document.editorWriteLifetime,
+            version: 7, invalidation: 3))
+        document.editorWriteLifetime.invalidate()
+        XCTAssertThrowsError(try fence.requireCurrent(lifetime: document.editorWriteLifetime,
+            version: 7, invalidation: 2))
+        XCTAssertThrowsError(try owner.validateDocument(document))
+        XCTAssertTrue(owner.isDrained)
+    }
+
+    func testCheckpointTransferRequiresActualReleaseSameScopeAndOneSuccessfulConsumption() throws {
+        let f = try AssetViewData(presentation: .pdf)
+        let document = AssetViewDocument(reference: f.observed.reference)
+        let other = AssetViewDocument(reference: f.observed.reference)
+        let owner = try EditorDocumentWriteOwner(data: .init(objectId: document.objectId,
+            spaceId: document.spaceId), lifetimeDocument: document)
+        // Exercise the exact local transfer state machine with real object
+        // identities. This is not a public handoff constructor or native grant.
+        var transfer = ManagedAnyCompleteCheckpointTransfer(workspaceIdentity: ObjectIdentifier(document))
+        XCTAssertThrowsError(try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(document)))
+        owner.retire(); XCTAssertTrue(owner.isDrained)
+        try transfer.didDrain()
+        XCTAssertThrowsError(try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(other)))
+        let first = try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(document))
+        XCTAssertThrowsError(try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(document)))
+        transfer.failedRestore(UUID())
+        XCTAssertThrowsError(try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(document)))
+        transfer.failedRestore(first)
+        let second = try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(document))
+        XCTAssertThrowsError(try transfer.completedRestore(first))
+        try transfer.completedRestore(second)
+        transfer.failedRestore(second)
+        XCTAssertTrue(transfer.isReleased); XCTAssertTrue(transfer.isConsumed)
+        XCTAssertThrowsError(try transfer.beginRestore(workspaceIdentity: ObjectIdentifier(document)))
+    }
+
+    func testCheckpointRestoresExactLocalInputOnOriginalRowsWithoutDispatchOrNativeReconstruction() throws {
+        let f = try CombinedViewData()
+        let joined = try ManagedAnyCompleteOperationProvider.joinRichAssets(f.rich, assets: f.assets())
+        let value = "Unsent e\u{301} 🌱"
+        let input = EditorCapturedTextInput(contextID: joined.reference.nativeObjectID,
+            blockID: f.textID, value: .init(text: value, marks: .init()),
+            selection: .init(location: value.utf16.count, length: 0), isComposing: false)
+        let capture = ManagedAnyCompleteCapture(input: input, base: joined, revision: 11, action: .edit)
+        let payload = try checkpointData(observed: joined, drafts: [input.blockID: capture])
+        try payload.requireBounded()
+        let restored = try payload.restoration(over: joined, currentPending: nil)
+        XCTAssertTrue(restored.sameWindow); XCTAssertNil(restored.pending)
+        let projection = try ManagedAnyCompleteProjection(read: joined.read, reference: joined.reference,
+            title: payload.title, richRead: joined.richRead, assetRead: joined.assetRead)
+        let rows = try payload.presentationChildren(afterExactWindowJoin: projection.children)
+        XCTAssertEqual(rows.map(\.id), projection.children.map(\.id))
+        let row = try XCTUnwrap(rows.first { $0.id == f.textID })
+        XCTAssertEqual(Data(try XCTUnwrap(row.textContent).text.utf8), Data(value.utf8))
+        XCTAssertEqual(try row.textContent?.marks.serializedData(), try input.value.marks.serializedData())
+        XCTAssertEqual(payload.visibleCaptures.last?.selection, input.selection)
+        XCTAssertEqual(payload.drafts[input.blockID]?.revision, 11)
+        XCTAssertEqual(payload.observed.read.editor.blocks.map(\.canonicalContent),
+                       joined.read.editor.blocks.map(\.canonicalContent))
+        let asset = try XCTUnwrap(rows.first { $0.id == f.base.row.blockID })
+        let originalAsset = try XCTUnwrap(projection.children.first { $0.id == f.base.row.blockID })
+        XCTAssertEqual(Data(asset.id.utf8), Data(originalAsset.id.utf8))
+        XCTAssertEqual(asset.content, originalAsset.content)
+        XCTAssertFalse(joined.capabilities.runtimeQualified)
+        // No provider, transport, Store, new capture constructor, task or onSaved
+        // exists in this production DATA join; this is not mounted UIKit acceptance.
+    }
+
+    func testCheckpointRestoreRefusesOtherPendingAndPreservesCurrentJournalHistory() throws {
+        let f = try CombinedViewData()
+        let joined = try ManagedAnyCompleteOperationProvider.joinRichAssets(f.rich, assets: f.assets())
+        let request = AnyJSON.object(["Contract": .string(AnyStructuralRichContract.contract),
+                                      "OperationID": .string("component-retained-operation")])
+        let oldHistory = AnyJSON.object(["ComponentObservation": .string("older opaque DATA")])
+        let newHistory = AnyJSON.object(["ComponentObservation": .string("later opaque DATA")])
+        let old = AnyStructuralRichRetainedInput(operationID: "component-retained-operation",
+            request: request, proposal: nil, state: "pending", nativeObservations: [oldHistory])
+        let now = AnyStructuralRichRetainedInput(operationID: old.operationID,
+            request: request, proposal: nil, state: "pending", nativeObservations: [oldHistory, newHistory])
+        let pending = ManagedAnyCompletePending(request: request, capture: nil, richRetained: old)
+        let current = ManagedAnyCompletePending(request: request, capture: nil, richRetained: now)
+        let payload = try checkpointData(observed: joined, pending: pending)
+        let restored = try payload.restoration(over: joined, currentPending: current)
+        XCTAssertEqual(restored.pending?.request, request)
+        XCTAssertEqual(restored.pending?.richRetained?.nativeObservations, [oldHistory, newHistory])
+        XCTAssertEqual(payload.pending?.richRetained?.nativeObservations, [oldHistory])
+        XCTAssertThrowsError(try payload.restoration(over: joined, currentPending: nil))
+        let other = ManagedAnyCompletePending(request: .object([
+            "Contract": .string(AnyStructuralRichContract.contract),
+            "OperationID": .string("different component operation")]), capture: nil)
+        XCTAssertThrowsError(try payload.restoration(over: joined, currentPending: other))
+        XCTAssertThrowsError(try payload.restoration(over: f.assets(ownerGeneration: UUID()), currentPending: current))
+        var window = try XCTUnwrap(f.window.object)
+        var editor = try XCTUnwrap(window["Editor"]?.object)
+        editor["CheckpointOpaqueCurrentField"] = .string("changed original window")
+        window["Editor"] = .object(editor)
+        let changed = try f.assets(window: .object(window))
+        let changedResult = try payload.restoration(over: changed, currentPending: current)
+        XCTAssertFalse(changedResult.sameWindow, "The production Document retains input unresolved and never rebases it")
+        XCTAssertEqual(changedResult.pending?.request, request)
+    }
+
+    func testCheckpointRefusesIMEAndOversizedCaptureBeforeExport() throws {
+        let f = try CombinedViewData()
+        let joined = try ManagedAnyCompleteOperationProvider.joinRichAssets(f.rich, assets: f.assets())
+        func payload(text: String, composing: Bool) throws -> ManagedAnyCompleteCheckpointPayload {
+            let input = EditorCapturedTextInput(contextID: joined.reference.nativeObjectID,
+                blockID: f.textID, value: .init(text: text, marks: .init()),
+                selection: .init(location: 0, length: 0), isComposing: composing)
+            let capture = ManagedAnyCompleteCapture(input: input, base: joined, revision: 3, action: .edit)
+            return try checkpointData(observed: joined, drafts: [input.blockID: capture])
+        }
+        let marked = try payload(text: "未確定", composing: true)
+        XCTAssertThrowsError(try marked.requireBounded())
+        XCTAssertTrue(try XCTUnwrap(marked.drafts[f.textID]).input.isComposing)
+        XCTAssertEqual(marked.drafts[f.textID]?.revision, 3)
+        let large = try payload(text: String(repeating: "x", count: 65_537), composing: false)
+        XCTAssertThrowsError(try large.requireBounded())
+        XCTAssertEqual(large.drafts[f.textID]?.input.value.text.utf8.count, 65_537)
+    }
+
+    func testCheckpointRefusesTrackedSelectionWithoutLosingItsFirstRead() async throws {
+        let f = try AssetViewData(presentation: .pdf)
+        let document = AssetViewDocument(reference: f.observed.reference)
+        let owner = try EditorDocumentWriteOwner(data: .init(objectId: document.objectId,
+            spaceId: document.spaceId), lifetimeDocument: document)
+        let directory = try privateDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("selected.pdf")
+        let firstBytes = Data("first immutable selected asset bytes".utf8)
+        try firstBytes.write(to: url)
+        let entered = expectation(description: "Original asset source read precedes capture")
+        let gate = AssetReadGate(entered: entered)
+        defer { gate.finish(Data()) }
+        var reads = 0
+        var retainedSource: AnyManagedAssetSource?
+        let task = Task<Void, any Error> { @MainActor in
+            reads += 1
+            let source = try await AnyManagedAssetSource.read(fileURL: url)
+            // Hold the real source after its original read, before capture.
+            // No alternate source reader, provider, native ACK or writer exists.
+            _ = await gate.read()
+            try owner.validateDocument(document)
+            retainedSource = source
+        }
+        let id = UUID()
+        var tracked = [id: task]
+        await fulfillment(of: [entered], timeout: 1)
+        XCTAssertEqual(reads, 1); XCTAssertNil(retainedSource)
+        var checkpointStarted = false
+        do {
+            try ManagedAnyCompleteDocument.requireCheckpointTasksDrained(tracked)
+            checkpointStarted = true
+            XCTFail("Pause must refuse before changing capture state")
+        } catch AnyManagedCompleteEditorFailure.unresolvedInput { }
+        XCTAssertFalse(checkpointStarted); XCTAssertFalse(task.isCancelled)
+        try owner.validateDocument(document)
+        // A URL change cannot replace the already-selected first bytes.
+        try Data("later unrelated URL contents".utf8).write(to: url)
+        gate.finish(Data()); try await task.value
+        XCTAssertEqual(try XCTUnwrap(retainedSource).copyContents(), firstBytes)
+        XCTAssertEqual(reads, 1)
+        XCTAssertThrowsError(try ManagedAnyCompleteDocument.requireCheckpointTasksDrained(tracked),
+            "Actual completion does not fabricate the original cleanup event")
+        tracked.removeValue(forKey: id) // Only after the actual task result above.
+        try ManagedAnyCompleteDocument.requireCheckpointTasksDrained(tracked)
+        let selected = try XCTUnwrap(retainedSource)
+        let retained = try await owner.withExclusiveRead(contextId: document.objectId,
+            spaceId: document.spaceId, rpcNames: []) {
+            selected.copyContents()
+        }
+        XCTAssertEqual(retained, firstBytes); XCTAssertEqual(reads, 1)
+        XCTAssertTrue(owner.isDrained); XCTAssertFalse(owner.isRetired)
+        // This exercises the production entry guard and original read/owner
+        // boundary. It is not mounted Document or native checkpoint acceptance.
+    }
+
+    /// Synthetic immutable DATA for the production restoration join only.
+    /// It never initializes a Document/provider/owner or native acceptance gate.
+    private func checkpointData(observed: ManagedAnyCompleteReadObservation,
+        drafts: [String: ManagedAnyCompleteCapture] = [:], pending: ManagedAnyCompletePending? = nil)
+        throws -> ManagedAnyCompleteCheckpointPayload {
+        let retained = AnyManagedCompleteEditorRetainedState(reference: observed.reference,
+            currentRead: observed.read, nativeCapabilities: observed.capabilities,
+            pendingRequest: pending?.request, retainedNativeInput: pending?.retained,
+            lastNativeObservation: nil, drafts: try drafts.values.map { try $0.publicDraft() },
+            refreshRequired: false, richRead: observed.richRead, richCapabilities: observed.richCapabilities,
+            richDraft: nil, retainedRichInput: pending?.richRetained, lastRichObservation: nil,
+            assetRead: observed.assetRead, assetDraft: nil, retainedAssetInput: pending?.assetRetained,
+            lastAssetAppend: nil, lastAssetReference: nil, assetJournalInspected: observed.assetJournalInspected)
+        return .init(reference: observed.reference, title: "Checkpoint DATA", mode: .richAssets,
+            assetPolicy: .readOnly, observed: observed, drafts: drafts, richDraft: nil, assetDraft: nil,
+            pending: pending, revision: drafts.values.map(\.revision).max() ?? 0,
+            resolutionRequired: pending != nil, invalidationFrontier: nil, retained: retained)
+    }
+
     private func privateDirectory() throws -> URL {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("asset-view-unit-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
@@ -409,6 +693,31 @@ private final class AssetPresentationServices: EditorManagedAssetMediaServices {
     func trackTask(_ task: Task<Void, any Error>) { task.cancel() }
     func refuse(_ action: String) { refusals.append(action) }
     func report(_ error: any Error) { errors.append(error) }
+}
+
+@MainActor
+private final class CheckpointScopedRead {
+    let entered: XCTestExpectation
+    private var child: Task<Void, any Error>?
+    private var enteredChild = false
+    private var entryWaiter: CheckedContinuation<Void, Never>?
+    private var completion: CheckedContinuation<Void, Never>?
+    init(entered: XCTestExpectation) { self.entered = entered }
+    func start(_ binding: EditorDocumentWriteSourceBinding) async {
+        child = Task { @MainActor in
+            try await binding.performRead(rpcNames: []) { await self.read() }
+        }
+        if !enteredChild { await withCheckedContinuation { entryWaiter = $0 } }
+    }
+    private func read() async {
+        await withCheckedContinuation { continuation in
+            completion = continuation; enteredChild = true
+            let waiter = entryWaiter; entryWaiter = nil; waiter?.resume()
+            entered.fulfill()
+        }
+    }
+    func finish() { let actual = completion; completion = nil; actual?.resume() }
+    func waitForActualCompletion() async throws { if let child { try await child.value } }
 }
 
 @MainActor

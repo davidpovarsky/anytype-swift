@@ -417,3 +417,88 @@ semantics cannot be mapped exactly, accepted-body capture reports the explicit
 `bodyRequiresExactUnambiguousSourceMapping` refusal before replacing the retained
 revision or allocating a native intent. This is a source limitation, not a saved
 heading-body claim.
+# Same-process checkpoint and explicit editor handoff
+
+`AnyManagedCompleteOriginalEditorMount.checkpointDraft()` is a nonterminal,
+DATA-only observation. Before changing pause or capture state, it refuses while
+any original tracked row/media task remains, including an asset selection that
+is still reading before its first capture. It neither cancels nor clears that
+task; the caller can explicitly try again after genuine completion and original
+cleanup. Even completed tasks awaiting cleanup conservatively refuse. After
+this check it pauses new capture and uses the unchanged original
+`EditorDocumentWriteOwner.withExclusiveRead(rpcNames: [], retireOnSuccess: false)`.
+That owner drains its registered descendants as well as the outer callback.
+An original failed write, cancellation, stale lifetime, or observer invalidation
+refuses the checkpoint; none is reset or relabeled as success.
+
+The returned `AnyManagedCompleteEditorCheckpoint` has no public initializer or
+native methods. It retains the exact internal body/rich/asset captures, original
+base and revisions, pending request and retained observations, original title,
+mode and asset policy, and the first immutable selected asset bytes. It exposes
+read-only reference/retained-state DATA. The transfer is limited to 64 local
+body drafts and a conservative 32 MiB sum of retained wire/draft/content bytes;
+individual original text, marks, history and 4 MiB asset limits also remain.
+Repeated bases are counted again. This is not a portable encoding, durable
+backup, native writer token, recovered lease, or completed save.
+
+An active composing capture or marked text in the actual mounted view refuses
+before release. The editor is not unmarked, closed, or recreated to manufacture
+an IME boundary. Every capture route checks the pause before a native capture
+constructor or local revision replacement. The pause does not make the original
+owner read-only or cancel an earlier genuine queue task to obtain a checkpoint.
+
+The explicit consumer sequence is:
+
+1. Retain `let checkpoint = try await mount.checkpointDraft()` while the old
+   editor remains current. Later input, native result, invalidation, retirement,
+   or local pending cleanup makes that checkpoint stale.
+2. Call `let handoff = try await mount.releaseForSwitch(checkpoint)`. A fresh
+   original barrier and final synchronous version/lifetime checks precede
+   presentation revoke. The original lifetime/media/owner drain and workspace
+   unregister finish before `handoff.isReleased` becomes true. Native account,
+   workspace, document, protected journal and Store are not closed or replaced.
+3. Call `openRestoring(workspace:handoff:host:onAssetEvent:onSaved:onChange:onAssetChange:)`
+   on the same still-current authenticated workspace. The weak original-object
+   identity and full scope/generation/engine-start/network joins prevent a new
+   workspace from adopting an old ticket. Mode, title and asset policy are not
+   widened. Opening uses the existing ordinary read/capability path and the
+   same protected journal; it does not use a native-acceptance fixture.
+
+Only a successful current restore consumes a handoff, exactly once. Concurrent
+or repeated consumption refuses. A failed restore retires/drains only its new
+presentation and leaves the same immutable handoff ready for explicit recovery.
+Cancellation during release does not cancel or infer the original drain:
+`checkpoint.releasedHandoff` retains the ticket, and `isReleased` remains false
+until the real drain completes. Keep the checkpoint until restoration succeeds.
+
+Restoration performs no dispatch, recapture, new operation-ID creation, CAS
+refresh, automatic status/retry, ACK, or saved callback. It requires the current
+protected journal pending identity/request to match; a different or missing
+pending intent refuses without discarding either record. The latest same-input
+journal row is kept alongside the original local capture, preserving its full
+retained history. Historical positive observations remain DATA, never a new save.
+
+For an exact current native window, the original current text row receives the
+retained visible text/marks as a presentation overlay; native canonical bytes,
+IDs, positions and typed reads remain unchanged. The retained local UTF-16
+selection uses the same original cursor/pending-focus closure, explicitly as
+local selection rather than native focus evidence. Setup remains capture-paused
+until it completes. A changed native window retains the input unresolved and
+read-only, displays the genuine current native projection, and does not move a
+caret or silently rebase the old input. Unsupported/missing text rows refuse
+overlay rather than inventing a replacement native row. Exact original captures
+and selections remain observable in the retained DATA.
+
+Eight added source-unit methods cover the real original empty-RPC/child barrier,
+cancellation with a retained child, actual lifetime/stale version fences, the
+production once-only transfer state, and the production restoration/bounds
+helpers with explicitly synthetic DATA. The additional suspended-selection
+regression uses the real original asset reader and entry guard, retains its first
+bytes across a URL change, and admits a later original owner barrier only after
+the actual task result; it is not mounted Document acceptance. All are **NOT_RUN** in this source
+handoff. They do not qualify native ACKs or mounted UIKit switching. Actual
+editor typing → checkpoint → release/drain → restore acceptance remains required;
+asset coverage additionally needs the qualified combined artifact and ordinary
+writer path. The old 7fa fixture cannot supply that acceptance. Existing open,
+close, native save and a665 post-publication delivery fences are preserved outside
+this explicit new path.
