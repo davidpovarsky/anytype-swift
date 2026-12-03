@@ -9,28 +9,39 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var rows: [PinkhaDocumentOutline.Row] = []
     @Published private(set) var activeHeadingID: String?
     @Published private(set) var error: String?
-    @Published var state: PinkhaSidebarState { didSet { persist() } }
+    @Published var state: PinkhaSidebarState { didSet { if state != oldValue { persist() } } }
 
     private let document: any BaseDocumentProtocol
     private let preferences: UserDefaults
-    private let preferenceKey: String
+    private let preferenceKey: String?
     private let jump: (String) -> Void
+    private let isCurrent: () -> Bool
+    private let canNavigate: (String) -> Bool
+    private var observing = true
     private var outline: PinkhaDocumentOutline?
     private var orderedBlockIDs: [String] = []
+    private var headingByBlockID: [String: String] = [:]
+    private var lastVisibleBlockID: String?
     private var subscriptions = Set<AnyCancellable>()
 
     init(document: some BaseDocumentProtocol, accountID: String, windowID: String,
-         preferences: UserDefaults = .standard, jump: @escaping (String) -> Void) {
+         preferences: UserDefaults = .standard, isCurrent: @escaping () -> Bool = { true },
+         canNavigate: @escaping (String) -> Bool = { _ in true }, jump: @escaping (String) -> Void) {
         self.document = document
         self.preferences = preferences
         self.jump = jump
-        self.preferenceKey = PinkhaSidebarState.preferenceKey(accountID: accountID,
+        self.isCurrent = isCurrent
+        self.canNavigate = canNavigate
+        let key = accountID.isEmpty || windowID.isEmpty ? nil : PinkhaSidebarState.preferenceKey(accountID: accountID,
             spaceID: document.spaceId, objectID: document.objectId, windowID: windowID)
-        self.state = preferences.data(forKey: preferenceKey)
+        self.preferenceKey = key
+        self.state = key.flatMap { preferences.data(forKey: $0) }
             .flatMap { try? JSONDecoder().decode(PinkhaSidebarState.self, from: $0) } ?? .init()
         rebuild()
         // One native stream, no per-heading subscriptions or additional search index.
-        document.syncPublisher.receiveOnMain().sink { [weak self] updates in
+        document.syncPublisher.receiveOnMain()
+            .throttle(for: .milliseconds(80), scheduler: RunLoop.main, latest: true)
+            .sink { [weak self] updates in
             guard updates.contains(where: {
                 switch $0 {
                 case .general, .children, .block, .unhandled: return true
@@ -42,28 +53,47 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func toggle(_ blockID: String) {
+        guard observing, isCurrent(), outline?.rows.contains(where: { $0.id == blockID }) == true else { return }
         if state.collapsedHeadingIDs.contains(blockID) { state.collapsedHeadingIDs.remove(blockID) }
         else { state.collapsedHeadingIDs.insert(blockID) }
         rows = outline?.visibleRows(collapsed: state.collapsedHeadingIDs) ?? []
     }
 
     func navigate(_ blockID: String) {
-        guard document.isOpened, orderedBlockIDs.contains(blockID) else { return }
+        guard observing, isCurrent(), document.isOpened, orderedBlockIDs.contains(blockID) else { return }
+        guard canNavigate(blockID) else {
+            error = PinkhaAuthoringStrings.text(
+                "הכותרת אינה מוצגת כרגע בעורך. פתח את הפרק המקופל ונסה שוב.",
+                "This heading is not currently visible in the editor. Expand its folded chapter and try again.")
+            return
+        }
+        error = nil
         state.lastVisitedBlockID = blockID
         activeHeadingID = blockID
         jump(blockID)
     }
 
     func editorDidScroll(firstVisibleBlockID: String) {
-        let id = outline?.activeHeading(firstVisibleBlockID: firstVisibleBlockID, orderedBlockIDs: orderedBlockIDs)
+        guard observing, isCurrent() else { return }
+        lastVisibleBlockID = firstVisibleBlockID
+        let id = headingByBlockID[firstVisibleBlockID]
         if id != activeHeadingID { activeHeadingID = id }
     }
 
+    func invalidate() {
+        observing = false
+        subscriptions.removeAll()
+        rows = []; activeHeadingID = nil; outline = nil
+        orderedBlockIDs = []; headingByBlockID = [:]; lastVisibleBlockID = nil
+        error = PinkhaAuthoringStrings.text("המסמך או החלון השתנו", "The document or window changed")
+    }
+
     private func rebuild() {
+        guard observing, isCurrent(), document.isOpened else { return }
         let blocks = document.children
         orderedBlockIDs = blocks.map(\.id)
         let headings = blocks.compactMap { block -> PinkhaDocumentOutline.Heading? in
-            guard let text = block.textContent else { return nil }
+            guard case .text(let text) = block.content else { return nil }
             let level: Int
             switch text.contentType {
             case .header, .toggleHeader: level = 1
@@ -76,7 +106,22 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         }
         do {
             let updated = try PinkhaDocumentOutline(headings: headings)
-            state.reconcile(liveHeadingIDs: Set(headings.map(\.id)), liveBlockIDs: Set(orderedBlockIDs))
+            let headingIDs = Set(headings.map(\.id))
+            var active: String?
+            var byBlock: [String: String] = [:]
+            byBlock.reserveCapacity(orderedBlockIDs.count)
+            for id in orderedBlockIDs {
+                if headingIDs.contains(id) { active = id }
+                if let active { byBlock[id] = active }
+            }
+            headingByBlockID = byBlock
+            var reconciled = state
+            reconciled.reconcile(liveHeadingIDs: headingIDs, liveBlockIDs: Set(orderedBlockIDs))
+            if reconciled != state { state = reconciled }
+            if let lastVisibleBlockID {
+                let active = byBlock[lastVisibleBlockID]
+                if activeHeadingID != active { activeHeadingID = active }
+            }
             guard updated != outline else { return }
             outline = updated
             rows = updated.visibleRows(collapsed: state.collapsedHeadingIDs)
@@ -90,7 +135,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     private func persist() {
-        guard let data = try? JSONEncoder().encode(state) else { return }
+        guard observing, isCurrent(), let preferenceKey,
+              let data = try? JSONEncoder().encode(state) else { return }
         preferences.set(data, forKey: preferenceKey)
     }
 }
@@ -109,23 +155,39 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     @Environment(\.layoutDirection) private var direction
     let library: Library
     var openTools: (() -> Void)?
+    var close: (() -> Void)?
 
-    init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil,
+    init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
          @ViewBuilder library: () -> Library) {
         self.model = model
         self.openTools = openTools
+        self.close = close
         self.library = library()
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            Picker(text("ניווט", "Navigation"), selection: $model.state.page) {
-                Text(text("ספרייה", "Library")).tag(PinkhaSidebarPage.library)
-                Text(text("מסמך", "Document")).tag(PinkhaSidebarPage.document)
+            HStack(spacing: 8) {
+                Picker(text("ניווט", "Navigation"), selection: $model.state.page) {
+                    Text(text("ספרייה", "Library")).tag(PinkhaSidebarPage.library)
+                    Text(text("מסמך", "Document")).tag(PinkhaSidebarPage.document)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("pinkha.authoring.sidebar.page")
+                if let close {
+                    Button(action: close) { Image(systemName: "xmark").frame(width: 44, height: 44) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(text("סגירת סרגל הניווט", "Close navigation sidebar"))
+                        .accessibilityIdentifier("pinkha.authoring.sidebar.close")
+                }
             }
-            .pickerStyle(.segmented)
             .padding(12)
-            .accessibilityIdentifier("pinkha.authoring.sidebar.page")
+            // Only this header owns the gesture; editor and Library gestures stay original.
+            .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { value in
+                guard abs(value.translation.width) > max(48, abs(value.translation.height) * 1.5) else { return }
+                let next = direction == .rightToLeft ? value.translation.width > 0 : value.translation.width < 0
+                model.state.page = next ? .document : .library
+            })
             Group {
                 if model.state.page == .library { library }
                 else { outline }
@@ -166,7 +228,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                         .frame(width: 28, height: 44)
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel(text("הרחבה או קיפול", "Expand or collapse") + " " + row.heading.title)
+                                .accessibilityLabel(text("הרחבה או קיפול של תוכן העניינים", "Expand or collapse outline") + " " + row.heading.title)
                             } else { Color.clear.frame(width: 28, height: 44) }
                             Button { model.navigate(row.id) } label: {
                                 AnytypeText(row.heading.title, style: .previewTitle2Medium)
@@ -184,9 +246,13 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                         .id(row.id)
                     }
                 }
+                .scrollTargetLayout()
             }
+            .scrollPosition(id: $model.state.outlineScrollAnchorID, anchor: .top)
             .onAppear {
-                if let id = model.state.lastVisitedBlockID { proxy.scrollTo(id, anchor: .center) }
+                if let id = model.state.outlineScrollAnchorID ?? model.state.lastVisitedBlockID {
+                    proxy.scrollTo(id, anchor: .top)
+                }
             }
             .onChange(of: model.activeHeadingID) { _, id in
                 if let id, model.rows.contains(where: { $0.id == id }) { proxy.scrollTo(id, anchor: .center) }
@@ -204,13 +270,18 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
 struct PinkhaAuthoringEditorLayout<Sidebar: View, Editor: View>: View {
     @Binding var sidebarPresented: Bool
     let inspectorPresented: Bool
+    let onOverlayPresented: (() -> Void)?
+    let onOverlayDismissed: (() -> Void)?
     let sidebar: Sidebar
     let editor: Editor
 
     init(sidebarPresented: Binding<Bool>, inspectorPresented: Bool,
+         onOverlayPresented: (() -> Void)? = nil, onOverlayDismissed: (() -> Void)? = nil,
          @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder editor: () -> Editor) {
         self._sidebarPresented = sidebarPresented
         self.inspectorPresented = inspectorPresented
+        self.onOverlayPresented = onOverlayPresented
+        self.onOverlayDismissed = onOverlayDismissed
         self.sidebar = sidebar()
         self.editor = editor()
     }
@@ -228,9 +299,10 @@ struct PinkhaAuthoringEditorLayout<Sidebar: View, Editor: View>: View {
             }
             .sheet(isPresented: Binding(
                 get: { sidebarPresented && !wide && !inspectorPresented },
-                set: { if !$0 { sidebarPresented = false } }
-            )) {
+                set: { if !$0, !inspectorPresented { sidebarPresented = false } }
+            ), onDismiss: { onOverlayDismissed?() }) {
                 sidebar.presentationDetents([.large])
+                    .onAppear { onOverlayPresented?() }
             }
         }
     }

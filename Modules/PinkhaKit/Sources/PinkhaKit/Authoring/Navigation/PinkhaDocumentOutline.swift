@@ -85,17 +85,37 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
     public var page: PinkhaSidebarPage
     public var collapsedHeadingIDs: Set<String>
     public var lastVisitedBlockID: String?
+    public var isPresented: Bool
+    public var outlineScrollAnchorID: String?
 
     public init(page: PinkhaSidebarPage = .document, collapsedHeadingIDs: Set<String> = [],
-                lastVisitedBlockID: String? = nil) {
+                lastVisitedBlockID: String? = nil, isPresented: Bool = false,
+                outlineScrollAnchorID: String? = nil) {
         self.page = page
         self.collapsedHeadingIDs = collapsedHeadingIDs
         self.lastVisitedBlockID = lastVisitedBlockID
+        self.isPresented = isPresented
+        self.outlineScrollAnchorID = outlineScrollAnchorID
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case page, collapsedHeadingIDs, lastVisitedBlockID, isPresented, outlineScrollAnchorID
+    }
+
+    /// Preserve preferences already written by the v1 outline-only surface.
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        page = try values.decodeIfPresent(PinkhaSidebarPage.self, forKey: .page) ?? .document
+        collapsedHeadingIDs = try values.decodeIfPresent(Set<String>.self, forKey: .collapsedHeadingIDs) ?? []
+        lastVisitedBlockID = try values.decodeIfPresent(String.self, forKey: .lastVisitedBlockID)
+        isPresented = try values.decodeIfPresent(Bool.self, forKey: .isPresented) ?? false
+        outlineScrollAnchorID = try values.decodeIfPresent(String.self, forKey: .outlineScrollAnchorID)
     }
 
     public mutating func reconcile(liveHeadingIDs: Set<String>, liveBlockIDs: Set<String>) {
         collapsedHeadingIDs.formIntersection(liveHeadingIDs)
         if let id = lastVisitedBlockID, !liveBlockIDs.contains(id) { lastVisitedBlockID = nil }
+        if let id = outlineScrollAnchorID, !liveHeadingIDs.contains(id) { outlineScrollAnchorID = nil }
     }
 
     /// Length-prefixed components prevent cross-Space/window key collisions.
