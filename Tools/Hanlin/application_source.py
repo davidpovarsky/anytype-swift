@@ -20,6 +20,7 @@ import tempfile
 
 REPOSITORY = "https://github.com/davidpovarsky/hanlin-ai.git"
 SCHEMA = "pinkha-hanlin-original-application-source-v1"
+RECEIPT_SCHEMA = "pinkha-hanlin-original-application-source-v2"
 MARKER = ".hanlin-sdk/pinkha-application-source.json"
 INSTALLATION = ".hanlin-sdk/installation.json"
 BOOTSTRAP = ("Scripts/SDK/install.py", "Scripts/SDK/native_artifacts.py")
@@ -88,7 +89,7 @@ def verify_blob(data: bytes, row: dict, path: str) -> None:
 def read_contract(path: Path) -> tuple[dict, bytes]:
     raw = regular_bytes(path)
     value = json.loads(raw)
-    require(value.get("schema") == SCHEMA and value.get("ready") is True,
+    require(value.get("schema") in (SCHEMA, RECEIPT_SCHEMA) and value.get("ready") is True,
             "The original application profile is not activated")
     require(value.get("repository") == REPOSITORY
             and re.fullmatch(r"[0-9a-f]{40}", value.get("revision", "")) is not None,
@@ -103,12 +104,24 @@ def read_contract(path: Path) -> tuple[dict, bytes]:
             "The application profile requires exact public product names")
     require(set(value.get("bootstrap", {})) == set(BOOTSTRAP),
             "Only the original installer and its unchanged native helper may bootstrap")
-    require(isinstance(value.get("manifestInputs"), dict)
-            and len(value["manifestInputs"]) == 20
-            and "Scripts/SDK/application_products.json" in value["manifestInputs"]
-            and sum(p.startswith("Packages/") and p.endswith("/Package.swift")
-                    for p in value["manifestInputs"]) == 19,
-            "The profile must retain all nineteen original package manifests")
+    require(isinstance(value.get("manifestInputs"), dict),
+            "The profile requires exact original generator inputs")
+    if value["schema"] == SCHEMA:
+        # Historical contracts keep their original admission rules.
+        require(len(value["manifestInputs"]) == 20
+                and "Scripts/SDK/application_products.json" in value["manifestInputs"]
+                and sum(p.startswith("Packages/") and p.endswith("/Package.swift")
+                        for p in value["manifestInputs"]) == 19,
+                "The profile must retain all nineteen original package manifests")
+    else:
+        require(isinstance(value.get("originalGeneratedManifest"), dict)
+                and set(value["originalGeneratedManifest"]) == {"gitBlob", "bytes", "sha256"},
+                "The profile requires the exact committed original generator receipt")
+        require({"Packages/HanlinAgentSDK/Package.swift", "Packages/HanlinPlatform/Package.swift",
+                 "Scripts/SDK/application_products.json"}.issubset(value["manifestInputs"])
+                and all(p == "Scripts/SDK/application_products.json" or p.endswith("/Package.swift")
+                        for p in value["manifestInputs"]),
+                "The original generator input set is incomplete")
     for name, sha in value["manifestInputs"].items():
         safe_relative(name)
         require(isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{64}", sha) is not None,
@@ -123,15 +136,62 @@ def read_contract(path: Path) -> tuple[dict, bytes]:
     return value, raw
 
 
+
+def verify_original_graph(source: Path, contract: dict) -> dict | None:
+    """Bind the consumer to the producer's committed graph, not a guessed count.
+
+    This reads immutable original Git objects. It does not run a generator,
+    create an SDK, alter a producer pin or qualify native artifacts.
+    """
+    if contract["schema"] == SCHEMA:
+        return None
+    raw = git(source, "show", contract["revision"] + ":" + GENERATED[1])
+    verify_blob(raw, contract["originalGeneratedManifest"], GENERATED[1])
+    graph = json.loads(raw)
+    require(graph.get("inputs") == contract["manifestInputs"],
+            "The contract differs from the committed original generator inputs")
+    require(graph.get("applicationModule") == "AI_Hanlin"
+            and isinstance(graph.get("products"), list)
+            and set(contract["products"]).issubset(graph["products"]),
+            "A selected product is absent from the committed original graph")
+    require(isinstance(graph.get("applicationSourceCount"), int)
+            and graph["applicationSourceCount"] > 0
+            and isinstance(graph.get("retainedPackages"), list)
+            and all(isinstance(graph.get(key), int) and graph[key] >= 0
+                    for key in ("localPackageEdgesRemaining", "localPackageEdgesInClosure")),
+            "The original application graph receipt is incomplete")
+    return graph
+
+
+def verify_generated_profile(metadata: dict, contract: dict, original_graph: dict | None) -> None:
+    require(metadata.get("applicationModule") == "AI_Hanlin"
+            and metadata.get("selectedProducts") == contract["products"],
+            "The genuine generated profile has a different application/product scope")
+    require(metadata.get("inputs") == contract["manifestInputs"],
+            "Genuine generation did not consume the exact original manifest inputs")
+    if original_graph is None:
+        require(metadata.get("localPackageEdgesRemaining") == 0,
+                "The legacy application profile contains an unreviewed package edge")
+    else:
+        # Original Node/Expo dynamic package boundaries are part of the current
+        # producer graph. Preserve their exact identities, manifests and edges.
+        for key in ("retainedPackages", "localPackageEdgesRemaining",
+                    "localPackageEdgesInClosure", "applicationSourceCount"):
+            require(metadata.get(key) == original_graph[key],
+                    "The generated application changed an original graph boundary: " + key)
+
+
 def verify_bootstrap(checkout: Path, contract: dict) -> None:
     for name in BOOTSTRAP:
         verify_blob(regular_bytes(checkout / name), contract["bootstrap"][name], name)
 
 
-def verify_manifest_inputs(checkout: Path, contract: dict) -> None:
+def verify_manifest_inputs(checkout: Path, contract: dict) -> dict | None:
+    original_graph = verify_original_graph(checkout, contract)
     for name, expected in contract["manifestInputs"].items():
         require(digest(regular_bytes(checkout / name)) == expected,
                 "An original package or application dependency manifest changed: " + name)
+    return original_graph
 
 
 def verify_repository(checkout: Path, contract: dict) -> None:
@@ -237,25 +297,20 @@ def inspect_application(root: Path, contract: dict, contract_raw: bytes,
     require(result.get("revision") == contract["revision"]
             and result.get("products") == contract["products"],
             "The original installation receipt has a different source/product scope")
-    verify_manifest_inputs(checkout, contract)
+    original_graph = verify_manifest_inputs(checkout, contract)
     for name, row in contract["requiredOriginalSource"].items():
         verify_blob(regular_bytes(checkout / name), row, name)
         require(git(checkout, "rev-parse", "HEAD:" + name).decode().strip() == row["gitBlob"],
                 "The reviewed original SDK API is not committed in the selected source")
     metadata = json.loads(regular_bytes(checkout / GENERATED[1]))
-    require(metadata.get("applicationModule") == "AI_Hanlin"
-            and metadata.get("selectedProducts") == contract["products"]
-            and metadata.get("localPackageEdgesRemaining") == 0,
-            "The genuine generated profile is not the single original application graph")
-    require(metadata.get("inputs") == contract["manifestInputs"],
-            "Genuine generation did not consume the exact nineteen original manifests")
+    verify_generated_profile(metadata, contract, original_graph)
     require(isinstance(metadata.get("applicationSourceCount"), int)
             and metadata["applicationSourceCount"] > 0
             and (checkout / "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift").is_file(),
             "The original application source/resources are absent")
     native_receipt = checkout / ".hanlin-sdk/native-artifacts-installed.json"
     return {
-        "schema": SCHEMA, "mode": "application-v1",
+        "schema": contract["schema"], "mode": "application-v1",
         "repository": contract["repository"], "revision": contract["revision"],
         "packageName": "HanlinSDK", "products": contract["products"],
         "contractSHA256": digest(contract_raw),
@@ -284,6 +339,7 @@ def materialize_application(root: Path, source: Path | None, contract_path: Path
         source = source.resolve(strict=True)
         require(git(source, "rev-parse", contract["revision"] + "^{commit}").decode().strip()
                 == contract["revision"], "The supplied source lacks the selected application commit")
+        verify_original_graph(source, contract)
         bootstrap = {name: git(source, "show", contract["revision"] + ":" + name) for name in BOOTSTRAP}
         for name, body in bootstrap.items():
             verify_blob(body, contract["bootstrap"][name], name)
