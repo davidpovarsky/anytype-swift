@@ -11,19 +11,19 @@ source, cache, framework, archive, Git checkout, lease or permission.
 
 Stage only the pinned collector and source-spec.json in a fresh private input:
 
-`/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/old-native-eight-inventory-input-r1/`.
+`/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/old-native-eight-inventory-input-r2/`.
 
 The exact future command is:
 
 ```sh
 /opt/homebrew/opt/python@3.12/bin/python3.12 \
-  /Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/old-native-eight-inventory-input-r1/collect_current_metadata.py \
+  /Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/old-native-eight-inventory-input-r2/collect_current_metadata.py \
   --observe-exact-eight
 ```
 
 No such staging or invocation is performed by this source task. Root alone
 reviews and executes the read-only command. The fixed output is a fresh private
-`BASE/old-native-eight-current-inventory-r1/inventory.json`; existing output
+`BASE/old-native-eight-current-inventory-r2/inventory.json`; existing output
 refuses. There is no retry, mutation mode or retirement entrypoint.
 
 The command takes the existing maintenance lock SH nonblocking and releases it
@@ -154,3 +154,20 @@ XATTR_NOFOLLOW and XATTR_MAXNAMELEN127. Apple's public API descriptions agree:
 Those are source references, not a collector execution. Current metadata
 recovery must separately preserve actual0755 symlink modes as well as the
 recorded timestamps, ownership, ACLs and xattrs before any retirement.
+
+## Fresh R2 output after the original lock refusal
+
+The sole original2b9b attempt job_057b68f8fd05 ended exit1 at
+2026-12-03T05:35:27.839932+00:00 after0.11s. It refused maintenance SH
+with BlockingIOError Errno35 before any candidate or handle observation.
+Its immutable inventory is1,243 B /
+6826d0c4fd97dd7264b1c995913d942eb97e5f084020b2751f1a4d9e70bf874a
+at BASE/old-native-eight-current-inventory-r1/inventory.json.
+This remains a failed actual observation; no API or node validation ran.
+
+This successor changes only the output constant to a fresh R2 directory and
+this guide. All12 collector definitions and the complete source specification
+are byte-identical. Root must use the fresh R2 input directory and recheck
+the maintenance owner before any one-shot invocation. The05:37:49 root
+observation found no maintenance holder but is historical evidence, not a
+release or present lock grant. This source task invokes nothing.

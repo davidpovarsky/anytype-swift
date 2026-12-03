@@ -26,7 +26,7 @@ import time
 sys.dont_write_bytecode = True
 SPEC_SHA256 = "f19c06c0c034ac2edaee24743df5b6b9d7b95bd0a545434150c302e594758c17"
 BASE = Path("/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor")
-OUTPUT = BASE / "old-native-eight-current-inventory-r1"
+OUTPUT = BASE / "old-native-eight-current-inventory-r2"
 MAINTENANCE_LOCK = Path("/Users/m1/caches/.scaleway-cache-maintenance.lock")
 TOTAL_SECONDS = 60
 FINAL_SECONDS = 10
