@@ -1,0 +1,32 @@
+{
+  "scope": "Original source consumer component tests; not app/corpus/device acceptance",
+  "command": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-final03-inspector-20261203/focused",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-final03-inspector-20261203/focused/build",
+    "-j",
+    "2",
+    "--filter",
+    "AnyNativeTorahSourceContextTests",
+    "--xunit-output",
+    "/Users/m1/builds/pinkha-final03-inspector-20261203/evidence/source-context-r2.xml"
+  ],
+  "startedAt": "2026-12-03T22:14:02.539912+00:00",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "freeBefore": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk2s5   482797652 256155272 180660712    59% 3761863 1806607120    0%   /System/Volumes/Data\n",
+  "sourceFiles": 284,
+  "sourceManifestSHA256": "547c1f1156485d5d18404ccf87d0f3b7d6f13935b6de450e0106760a807a28ca",
+  "status": "TIMED_OUT_BEFORE_TEST_EXECUTION",
+  "wrapperExitCode": 1,
+  "finishedAt": "2026-12-03T22:34:37.020550+00:00",
+  "timeoutSeconds": 1200,
+  "originalJobID": "job_ebabb66b1c90",
+  "logSHA256": "91dbc566496850381874f782b4517d597a92a503378bf1e4c755a279dd396170",
+  "ownedProcessesAfterTimeout": [],
+  "ownedProcessReceiptJobID": "job_91104d563361"
+}
