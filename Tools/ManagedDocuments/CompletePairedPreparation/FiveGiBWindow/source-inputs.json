@@ -133,7 +133,7 @@
   "sourceChecks": {
     "controllersImported": 0,
     "controllersInvoked": 0,
-    "definitionCounting": "Recursive function and class definitions, including nested functions and class bodies; not test method counts.",
+    "definitionCounting": "All recursive function and class definitions, including nested definitions under control-flow bodies; not test method counts.",
     "definitions": {
       "materialize_post_start_admissions.py": {
         "after": [
@@ -187,7 +187,7 @@
           "a4abf04ad8ea23efc4569f4a956d59eb305c9c48d43518e1a8a52e9f1da61d37"
         ],
         "changedDefinitions": [],
-        "unchangedDefinitionCount": 47
+        "unchangedDefinitionCount": 48
       },
       "run_precompiled_darwin.py": {
         "after": [
@@ -205,6 +205,13 @@
       }
     },
     "exactControlTemplatePinsJoinedAsData": true,
+    "initialCountClarification": {
+      "callbackBodySHA256": "1442e946c78de8f02856ff24c05e7b0f56c812b8120d404d58d2e20da8d9ba1b",
+      "executableAndTemplateBodiesChanged": false,
+      "finalUnchangedDefinitionCount": 114,
+      "initialCommit": "8d4800bc01953c669adf9cbf75acb0961fcb5667",
+      "omittedUnchangedNestedCallback": "OwnedChild.__init__.send"
+    },
     "productTestsRun": 0
   },
   "sourcePolicy": "Build-router/workspace lifecycle uses actual phase incremental growth, concurrent growth and situation-specific OS margin; no cosmetic cleanup target.",
