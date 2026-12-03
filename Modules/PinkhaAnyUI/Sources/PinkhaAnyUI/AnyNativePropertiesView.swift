@@ -9,6 +9,12 @@ import PinkhaTorahPresentation
 import TorahInspectorCore
 import TorahInspectorUI
 
+private struct AnyNativeImportedPropertiesReadIdentity: Hashable {
+    let sourceID: UUID?
+    let mountedOwnerID: UUID
+    let propertiesID: UUID?
+}
+
 private struct AnyPropertyValueSelection: Identifiable {
     var id: AnyNativePropertyKey { row.id }
     let snapshot: AnyNativePropertySnapshot
@@ -21,6 +27,7 @@ public struct AnyNativePropertiesView: View {
     @State private var model: AnyNativePropertyPresentation
     @State private var importedProperties = AnyNativeImportedPropertiesPresentation()
     @Environment(\.anyNativeImportedPropertiesSource) private var importedSource
+    @Environment(\.anyNativeImportedPropertiesResolver) private var importedResolver
     @State private var editing: AnyPropertyValueSelection?
     @State private var showsCustomization = false
     @State private var propertyChildReservation = AnyNativePropertyChildReservation()
@@ -92,7 +99,9 @@ public struct AnyNativePropertiesView: View {
                         }.accessibilityIdentifier("any-native-property-review")
                     }
                 }
-                if importedSource != nil { importedPropertySection }
+                if importedProperties.isLoading || importedProperties.snapshot != nil || importedProperties.failed {
+                    importedPropertySection
+                }
                 if model.isSaving { ProgressView(AnyUIErrorText.text("שומר…", "Saving…")) }
             }
             .navigationTitle(AnyUIErrorText.text("מאפיינים", "Properties"))
@@ -177,9 +186,10 @@ public struct AnyNativePropertiesView: View {
                 Button(AnyUIErrorText.text("אישור", "OK"), role: .cancel) { model.message = nil }
             } message: { Text(model.message ?? "") }
             .task { model.activate(); await model.load() }
-            .task(id: importedSource?.id) {
-                guard let importedSource else { importedProperties.deactivate(); return }
-                importedProperties.activate(importedSource)
+            .task(id: importedReadIdentity) {
+                importedProperties.deactivate()
+                guard let source = importedReadSource else { return }
+                importedProperties.activate(source)
                 await importedProperties.load()
             }
             .onChange(of: presentation.isMounted) { _, mounted in
@@ -196,6 +206,15 @@ public struct AnyNativePropertiesView: View {
                 }
             }
         }
+    }
+
+    private var importedReadSource: AnyNativeImportedPropertiesSource? {
+        importedSource ?? importedResolver?.source(for: presentation)
+    }
+
+    private var importedReadIdentity: AnyNativeImportedPropertiesReadIdentity {
+        .init(sourceID: importedReadSource?.id, mountedOwnerID: presentation.mountedOwnerID,
+              propertiesID: presentation.propertiesPresentationID)
     }
 
     private var importedPropertySection: some View {

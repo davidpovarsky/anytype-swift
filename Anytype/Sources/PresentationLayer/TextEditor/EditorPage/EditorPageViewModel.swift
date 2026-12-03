@@ -27,6 +27,26 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
     let actionHandler: any BlockActionHandlerProtocol
     let blockActionService: any BlockActionServiceProtocol
     weak var torahSession: TorahEditorSession?
+
+    private weak var pinkhaBoundOriginalWriteOwner: EditorDocumentWriteOwner?
+
+    /// The existing original provider owns retirement and native draining.
+    /// This view model neither creates a second writer nor grants authority.
+    var pinkhaOriginalWriteOwner: EditorDocumentWriteOwner? {
+        guard let owner = pinkhaBoundOriginalWriteOwner, !owner.isRetired else { return nil }
+        return owner
+    }
+
+    func bindPinkhaOriginalWriteOwner(_ owner: EditorDocumentWriteOwner) throws {
+        try owner.validateDocument(document)
+        _ = try owner.childSourceBinding()
+        if let current = pinkhaBoundOriginalWriteOwner, current !== owner {
+            guard current.isRetired, current.isDrained else {
+                throw EditorDocumentWriteError.rejected(.invalidLease)
+            }
+        }
+        pinkhaBoundOriginalWriteOwner = owner
+    }
     
     @Injected(\.objectActionsService)
     var objectActionsService: any ObjectActionsServiceProtocol

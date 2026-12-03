@@ -110,6 +110,50 @@ struct AnyNativeImportedPropertiesPresentationTests {
         #expect(AnyNativeImportedPropertyDisplay.title(.modifiedBy, locale: english) == "Modified by")
     }
 
+    @Test("No completed import is distinct from a denied or failed source read")
+    func absentImportIsNotAReadFailure() async throws {
+        let probe = ImportedPropertyReadProbe()
+        defer { probe.cancelAll() }
+        let model = AnyNativeImportedPropertiesPresentation()
+        model.activate(probe.source())
+        for ordinal in 1...3 {
+            let work = Task { await model.load() }
+            do { try await probe.waitUntilStarted(ordinal) }
+            catch { probe.cancelAll(); await work.value; throw error }
+            if ordinal == 1 { probe.finish(ordinal, value: snapshot("captured")) }
+            else if ordinal == 2 { probe.finish(ordinal, value: nil) }
+            else { probe.fail(ordinal) }
+            await work.value
+            if ordinal == 1 { #expect(model.snapshot?.sourceObjectID == "captured") }
+            else { #expect(model.snapshot == nil) }
+            #expect(model.failed == (ordinal == 3))
+            #expect(!model.isLoading)
+        }
+    }
+
+    @Test("Retiring Properties cancels and joins its actual source read")
+    func retirementCancelsTheOwnedRead() async throws {
+        let probe = ImportedPropertyReadProbe()
+        probe.honorsCancellation = true
+        defer { probe.cancelAll() }
+        let model = AnyNativeImportedPropertiesPresentation()
+        model.activate(probe.source())
+        let work = Task { await model.load() }
+        do { try await probe.waitUntilStarted(1) }
+        catch { probe.cancelAll(); await work.value; throw error }
+        // A broken cancellation hook fails within the normal probe deadline,
+        // rather than leaving an unresumed native-shaped read indefinitely.
+        let deadline = Task { @MainActor in
+            do { try await Task.sleep(for: .seconds(10)) } catch { return }
+            probe.cancelAll()
+        }
+        defer { deadline.cancel() }
+        model.deactivate()
+        await work.value
+        #expect(probe.cancellationCount == 1)
+        #expect(model.snapshot == nil && !model.failed && !model.isLoading)
+    }
+
     private func snapshot(_ source: String) -> AnyNativeImportedPropertiesSnapshot {
         .init(sourceObjectID: source, values: [.init(role: .author, originalValue: .string(source))])
     }
@@ -120,9 +164,11 @@ private struct ImportedPropertyReadDeadline: Error {}
 @MainActor
 private final class ImportedPropertyReadProbe {
     var permitsRead = true
+    var honorsCancellation = false
+    private(set) var cancellationCount = 0
     private(set) var authorizationChecks = 0
     private(set) var readCount = 0
-    private var pending: [Int: CheckedContinuation<AnyNativeImportedPropertiesSnapshot, any Error>] = [:]
+    private var pending: [Int: CheckedContinuation<AnyNativeImportedPropertiesSnapshot?, any Error>] = [:]
     private var observers: [Int: CheckedContinuation<Void, any Error>] = [:]
 
     func source() -> AnyNativeImportedPropertiesSource {
@@ -136,12 +182,22 @@ private final class ImportedPropertyReadProbe {
         })
     }
 
-    private func read() async throws -> AnyNativeImportedPropertiesSnapshot {
+    private func read() async throws -> AnyNativeImportedPropertiesSnapshot? {
         readCount += 1
         let ordinal = readCount
-        return try await withCheckedThrowingContinuation { continuation in
-            pending[ordinal] = continuation
-            observers.removeValue(forKey: ordinal)?.resume()
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                pending[ordinal] = continuation
+                observers.removeValue(forKey: ordinal)?.resume()
+            }
+        } onCancel: {
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.cancellationCount += 1
+                if self.honorsCancellation {
+                    self.pending.removeValue(forKey: ordinal)?.resume(throwing: CancellationError())
+                }
+            }
         }
     }
 
@@ -155,7 +211,7 @@ private final class ImportedPropertyReadProbe {
         try await withCheckedThrowingContinuation { observers[ordinal] = $0 }
     }
 
-    func finish(_ ordinal: Int, value: AnyNativeImportedPropertiesSnapshot) {
+    func finish(_ ordinal: Int, value: AnyNativeImportedPropertiesSnapshot?) {
         guard let continuation = pending.removeValue(forKey: ordinal) else {
             Issue.record("Expected captured-value read was not pending")
             return
