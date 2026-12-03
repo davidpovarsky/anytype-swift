@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "owner": {
+    "conversationID": "conv-f931f7eba54641b19f21fe164692c345",
+    "agentID": "agent-1e6cf9e5800d440fa61c3f297217391d"
+  },
+  "observation": {
+    "startedAt": "2026-12-03T23:03:17.811099+00:00",
+    "finishedAt": "2026-12-03T23:03:19.368607+00:00",
+    "root": "/Users/m1/builds/pinkha-final02-20261203/source",
+    "immutableCommit": "c2ab7fbb5b3e932f7a50cad0baf203903d54f428",
+    "tree": "c2f2282d11b1268693bbf341f1fd18779282c3b4",
+    "before": {
+      "head": "c2ab7fbb5b3e932f7a50cad0baf203903d54f428",
+      "dirty": [],
+      "dirtySelectedProductionPaths": []
+    },
+    "after": {
+      "head": "c2ab7fbb5b3e932f7a50cad0baf203903d54f428",
+      "dirty": [],
+      "dirtySelectedProductionPaths": []
+    },
+    "selectedFiles": 3747,
+    "readFiles": 3747,
+    "bytesRead": 24694626,
+    "encodings": {
+      "utf-8-sig": 3747
+    },
+    "scope": "All tracked Anytype/Sources and Modules/**/Sources code (Swift,C,ObjC,headers) and localization strings, plus app localization; includes separate diagnostic/probe sources and classifies them without deleting acceptance guards",
+    "scanner": "Original local Git blob batch; strict UTF-8/BOM-UTF16 casefold line scan; no lazy fetch",
+    "matches": [
+      {
+        "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaHanlinNativeAcceptanceDriver.swift",
+        "line": 14,
+        "text": "/// Disposable simulator diagnostic. XCTest still presses the production consent,"
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaHanlinNativeAcceptanceFixture.swift",
+        "line": 4,
+        "text": "/// Written only by the real disposable native preparation test. No credentials."
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaHanlinNativeAcceptanceFixture.swift",
+        "line": 36,
+        "text": "              environment[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\" else {"
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaHanlinSelectionAcceptanceFixture.swift",
+        "line": 21,
+        "text": "              environment[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\" else {"
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaSemanticAnchorMountedFixture.swift",
+        "line": 51,
+        "text": "            && env[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\", \"explicit-owned-ui-required\")"
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaStage1AcceptanceState.swift",
+        "line": 8,
+        "text": "/// disposable local-only account and Space created inside the UI-test application container."
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaTypePreservationLaunchProof.swift",
+        "line": 54,
+        "text": "            \"PINKHA_SIMULATOR_ACCEPTANCE_PREPARATION\", \"PINKHA_SIMULATOR_UI_DISPOSABLE\","
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaUI27StartupDiagnostics.swift",
+        "line": 4,
+        "text": "/// Opt-in observations for disposable simulator acceptance; no authentication behavior."
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Editor/PinkhaSemanticAnchorSelectionCoordinator.swift",
+        "line": 379,
+        "text": "        guard env[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\","
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Migration/PinkhaHeartSourceCaptureController.swift",
+        "line": 33,
+        "text": "            env[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\""
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Prewarm/TreeWidgetsPrewarmer.swift",
+        "line": 74,
+        "text": "            // and we need a unique pair so disposable storages don't collide."
+      },
+      {
+        "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngineProbe/Probe.swift",
+        "line": 118,
+        "text": "            guard args.contains(\"--allow-disposable-writes\"),"
+      },
+      {
+        "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngineProbe/Probe.swift",
+        "line": 158,
+        "text": "        guard !nativeLane, mode == \"exercise\", args.contains(\"--allow-disposable-writes\") else {"
+      },
+      {
+        "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngineProbe/Probe.swift",
+        "line": 159,
+        "text": "            throw AnyEngineError.invalidOperation(\"disposable writes must be explicit\")"
+      },
+      {
+        "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngineProbe/Probe.swift",
+        "line": 165,
+        "text": "            \"initialProperties\": .object([\"any\": .object([\"name\": .string(\"Pinkha Any disposable acceptance\")])])"
+      },
+      {
+        "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngineProbe/Probe.swift",
+        "line": 206,
+        "text": "            \"scope\": .string(\"single process, disposable space, new repository reopen; not two-device or iOS UI parity\"),"
+      },
+      {
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlinProbe/Probe.swift",
+        "line": 47,
+        "text": "        guard args.contains(\"--allow-disposable-writes\"),"
+      },
+      {
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlinProbe/Probe.swift",
+        "line": 134,
+        "text": "            \"fixtureCleanup\": .string(\"synthetic page retained in disposable account for inspection\")"
+      },
+      {
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessageNativeObservation.swift",
+        "line": 23,
+        "text": "            && environment[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\""
+      },
+      {
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptanceFixture.swift",
+        "line": 58,
+        "text": "        guard environment[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\","
+      },
+      {
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptanceFixture.swift",
+        "line": 80,
+        "text": "              environment[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\","
+      },
+      {
+        "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptancePreparation.swift",
+        "line": 32,
+        "text": "                  environment[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\","
+      },
+      {
+        "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHostProbe/Probe.swift",
+        "line": 41,
+        "text": "            guard arguments.contains(\"--allow-disposable-writes\") else { throw ProbeError.usage }"
+      },
+      {
+        "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHostProbe/Probe.swift",
+        "line": 46,
+        "text": "            guard arguments.contains(\"--allow-disposable-writes\") else { throw ProbeError.usage }"
+      },
+      {
+        "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHostProbe/Probe.swift",
+        "line": 51,
+        "text": "            guard arguments.contains(\"--allow-disposable-writes\") else { throw ProbeError.usage }"
+      },
+      {
+        "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHostProbe/SemanticAnchorPeerProbe.swift",
+        "line": 108,
+        "text": "        try require(arguments.contains(\"--allow-disposable-writes\"), \"explicit disposable native writes required\")"
+      },
+      {
+        "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHostProbe/TorahWorkflowProbe.swift",
+        "line": 8,
+        "text": "/// a real disposable Any Space. The creation receipt fixture is IN MEMORY."
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/GuardedHierarchyProbe.swift",
+        "line": 6,
+        "text": "/// Actual guarded Wiki operations on a caller-owned disposable Space. No"
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/GuardedHierarchyProbe.swift",
+        "line": 42,
+        "text": "                let retainedDisposableFixture: Bool"
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/GuardedHierarchyProbe.swift",
+        "line": 47,
+        "text": "                                crossObjectAtomicity: false, retainedDisposableFixture: true)"
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/NativeArchiveProbe.swift",
+        "line": 48,
+        "text": "            let source = try await create(\"Disposable canonical archive source \" + UUID().uuidString)"
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/NativeArchiveProbe.swift",
+        "line": 50,
+        "text": "            let destination = try await create(\"Disposable canonical archive target \" + UUID().uuidString)"
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/NativeArchiveProbe.swift",
+        "line": 133,
+        "text": "            try check(\"owned_disposable_objects_cleaned\", leftovers.isEmpty)"
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/Probe.swift",
+        "line": 16,
+        "text": "        if args.count == 6, args[1] == \"--guarded-hierarchy\", args[2] == \"--disposable\","
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/Probe.swift",
+        "line": 21,
+        "text": "        if args.count == 6, args[1] == \"--archive\", args[2] == \"--disposable\","
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/Probe.swift",
+        "line": 26,
+        "text": "        guard args.count == 5, args[1] == \"--disposable\","
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/Probe.swift",
+        "line": 47,
+        "text": "                \"name\": .string(\"Pinkha Any bridge disposable \" + suffix)"
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/Probe.swift",
+        "line": 163,
+        "text": "        let wrong = try AnyHTTPClient(baseURL: url, expectedAccountID: \"different-disposable-account\")"
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnySemanticAnchorObservation.swift",
+        "line": 49,
+        "text": "            && process.environment[\"PINKHA_SIMULATOR_UI_DISPOSABLE\"] == \"1\""
+      }
+    ],
+    "errors": [],
+    "manifestSHA256": "0c7cc377909e09a44e84abd7b09dc7853d4b6860b0f0fb3ef251a7e4e4ff8012",
+    "headStable": true,
+    "selectedWorkingTreeCleanBeforeAndAfter": true,
+    "runtimeAcceptance": "NOT_RUN"
+  },
+  "classification": {
+    "sourceCommit": "c2ab7fbb5b3e932f7a50cad0baf203903d54f428",
+    "matches": 39,
+    "ordinaryProductUICopyOrTrialWallMatches": 0,
+    "groups": [
+      {
+        "kind": "Opt-in diagnostics and acceptance fixtures",
+        "count": 15,
+        "files": [
+          "Anytype/Sources/Pinkha/Diagnostics/PinkhaHanlinNativeAcceptanceDriver.swift",
+          "Anytype/Sources/Pinkha/Diagnostics/PinkhaHanlinNativeAcceptanceFixture.swift",
+          "Anytype/Sources/Pinkha/Diagnostics/PinkhaHanlinSelectionAcceptanceFixture.swift",
+          "Anytype/Sources/Pinkha/Diagnostics/PinkhaSemanticAnchorMountedFixture.swift",
+          "Anytype/Sources/Pinkha/Diagnostics/PinkhaStage1AcceptanceState.swift",
+          "Anytype/Sources/Pinkha/Diagnostics/PinkhaTypePreservationLaunchProof.swift",
+          "Anytype/Sources/Pinkha/Diagnostics/PinkhaUI27StartupDiagnostics.swift",
+          "Anytype/Sources/Pinkha/Editor/PinkhaSemanticAnchorSelectionCoordinator.swift",
+          "Anytype/Sources/Pinkha/Migration/PinkhaHeartSourceCaptureController.swift",
+          "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinSaveMessageNativeObservation.swift",
+          "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptanceFixture.swift",
+          "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinSaveMessageAcceptancePreparation.swift",
+          "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnySemanticAnchorObservation.swift"
+        ],
+        "interpretation": "Retained explicit diagnostic/owned-test admission and observation; no ordinary write policy is removed."
+      },
+      {
+        "kind": "Separate executable CLI probes",
+        "count": 23,
+        "files": [
+          "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngineProbe/Probe.swift",
+          "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlinProbe/Probe.swift",
+          "Modules/PinkhaAnyHost/Sources/PinkhaAnyHostProbe/Probe.swift",
+          "Modules/PinkhaAnyHost/Sources/PinkhaAnyHostProbe/SemanticAnchorPeerProbe.swift",
+          "Modules/PinkhaAnyHost/Sources/PinkhaAnyHostProbe/TorahWorkflowProbe.swift",
+          "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/GuardedHierarchyProbe.swift",
+          "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/NativeArchiveProbe.swift",
+          "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegrationProbe/Probe.swift"
+        ],
+        "interpretation": "Four original Package.swift manifests declare these as separate executable targets; their explicit fixture-write guards are retained."
+      },
+      {
+        "kind": "Unrelated original implementation comment",
+        "count": 1,
+        "files": [
+          "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Prewarm/TreeWidgetsPrewarmer.swift"
+        ],
+        "interpretation": "Home TreeWidgetsPrewarmer describes short-lived storage identity; not displayed copy."
+      }
+    ],
+    "reviewedNonobviousMatches": [
+      {
+        "path": "Anytype/Sources/Pinkha/Migration/PinkhaHeartSourceCaptureController.swift",
+        "blob": "b98b85f87c40e35bd515110e231be7a2e114c7f1",
+        "finding": "The token participates only in #if DEBUG observation selection; the original capture authority/controller is initialized independently."
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Editor/PinkhaSemanticAnchorSelectionCoordinator.swift",
+        "blob": "f88cc232040ff724099791f2b6111eb0d348b4d1",
+        "finding": "The token belongs to the separate PinkhaSemanticSourceEntryDiagnostics scope, not original action/edit authority."
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnySemanticAnchorObservation.swift",
+        "blob": "2049af655b538c1aea6eea614fda64ea4f21ca92",
+        "finding": "DEBUG UIKit observation requires explicit test arguments or simulator-owned normal-storage observation; it does not edit or authorize the document."
+      }
+    ],
+    "packageProofs": [
+      {
+        "path": "Modules/PinkhaAnyEngine/Package.swift",
+        "blob": "4b5f21e56f8110acfcada98a740cc08eed2cbcdc"
+      },
+      {
+        "path": "Modules/PinkhaAnyHost/Package.swift",
+        "blob": "eb84d17902d027f3c3791dd9e341facc5b919ef8"
+      },
+      {
+        "path": "Modules/PinkhaAnyIntegration/Package.swift",
+        "blob": "7f59f980b1ad76e9ac957d4aecbe48f5a92adc8d"
+      },
+      {
+        "path": "Modules/PinkhaAnyHanlin/Package.swift",
+        "blob": "1f907b31f24f1293586be97f3175399909291a06"
+      }
+    ],
+    "limit": "Literal source/localization scan and source review only. This does not close native/runtime/device UI, old GATE-02/03, permissions or full editor acceptance."
+  },
+  "previousUnqualifiedAttempts": [
+    {
+      "scope": "Tool availability check before full scan",
+      "result": {
+        "ok": false,
+        "interpreter": "python3",
+        "sudo": false,
+        "cwd": null,
+        "cleanup": true,
+        "command": [
+          "python3",
+          "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_d8211f5dbbbd413d97f2041f9c19c4ab/script.py"
+        ],
+        "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_d8211f5dbbbd413d97f2041f9c19c4ab/script.py\", line 23, in <module>\n    if not rg: raise RuntimeError('rg unavailable; no qualified scan performed')\nRuntimeError: rg unavailable; no qualified scan performed",
+        "duration": 2.95,
+        "returncode": 1,
+        "_notice": "You have 12 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+        "hub_request_id": "hreq_e8b591a4b9f94389"
+      }
+    },
+    {
+      "scope": "Working-tree per-file scan timed out without a returned scan result; no absence claim",
+      "result": {
+        "ok": true,
+        "job": {
+          "id": "job_1d4041a213fd",
+          "type": "job_result",
+          "source": "script_run@host_a7a5c99a2800101b",
+          "severity": "warning",
+          "tool": "script_run",
+          "host": "host_a7a5c99a2800101b",
+          "status": "timeout",
+          "exit_code": -1,
+          "created_at": 1796338842.159834,
+          "started_at": null,
+          "finished_at": "2026-12-03T23:00:58.247367+00:00",
+          "duration_s": 60.57,
+          "error": null,
+          "output_truncated": false,
+          "timeout_s": 75,
+          "read": false,
+          "notified": {
+            "telegram": null,
+            "resend": null
+          },
+          "notify_spec": {},
+          "output": "⏱️ Timeout"
+        }
+      }
+    }
+  ]
+}

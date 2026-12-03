@@ -1,0 +1,250 @@
+{
+  "schema": "pinkha-final02-uilabel-api-probe-v1",
+  "status": "PASS_API_PROBE_ONLY",
+  "scope": "UIKit UILabel API diagnosis; not the original PropertyBlockView, original App target, or UI01 visual acceptance",
+  "relatedProductCommit": "d012ffcba9e0c9ba4701595b0693169de7a38d38",
+  "reporter": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-3f207138a47e451d920578e7d22b2bda",
+    "run": "chat-ce20bf8dd1664b8998c41a14e0dea8df"
+  },
+  "jobId": "job_93c43e3a4d16",
+  "startedAt": "2026-12-03T22:56:29.013876+00:00",
+  "finishedAt": "2026-12-03T22:59:19.057890+00:00",
+  "toolchain": {
+    "xcode": "27.0",
+    "xcodeBuild": "27A266a",
+    "developerDir": "/Applications/Xcode.app/Contents/Developer",
+    "swift": "Apple Swift 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "sdk": "iphonesimulator27.0",
+    "deploymentTarget": "iOS 26.0"
+  },
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+    "deviceName": "Pinkha-Final02-Navigation-302960f9-Mac1",
+    "modelName": "iPhone 18 Pro",
+    "osBuildNumber": "24A434",
+    "osVersion": "27.0",
+    "platform": "iOS Simulator"
+  },
+  "method": "UILabelAttributedAlignmentProbeTests/attributedReplacementAfterRightAlignment()",
+  "result": {
+    "exitCode": 0,
+    "methodCount": 1,
+    "caseCount": 1,
+    "loopedFixtures": 2,
+    "passedTests": 1,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "expectedFailures": 0,
+    "runtimeWarnings": []
+  },
+  "findings": [
+    "Assigning a fresh attributed paragraph with .left resets the UILabel.textAlignment getter to .left after a prior .right assignment, for English and pointed Hebrew.",
+    "The equality guard sees that reset, assigns .right, and both paragraph alignment and actual rendered ink become right aligned.",
+    "Drawing the label did not change the textAlignment getter in these observations."
+  ],
+  "sourceHashes": {
+    "Sources/NativeNavigationComponentHost.swift": "44832bbf02b85d5d98d65ea4e3241d89257918677f861b058354f0c5079912c5",
+    "Tests/UILabelAttributedAlignmentProbeTests.swift": "5b22a26db68315515e1714a9ff47a1a583cf6e6b2c2b6ef2324ebfebdb0b7ee6",
+    "HostInfo.plist": "7e148b19656be8be6c5c81438c91812ac66b0a2528f923151e8f8f07498cb8ec",
+    "project.yml": "8fdb96ad446e1e03325da023c510dad4c029ccb9716c34a971d1cc4c68cf04bf"
+  },
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test",
+    "-project",
+    "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/PinkhaUILabelAlignmentProbe.xcodeproj",
+    "-scheme",
+    "UILabelProbe",
+    "-destination",
+    "platform=iOS Simulator,id=48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+    "-destination-timeout",
+    "60",
+    "-derivedDataPath",
+    "/Users/m1/caches/DerivedData/pinkha-final02-uilabel-alignment-probe",
+    "-resultBundlePath",
+    "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/UILabelProbe-r1.xcresult",
+    "-only-testing:AnyTypeTests/UILabelAttributedAlignmentProbeTests/attributedReplacementAfterRightAlignment()",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "1",
+    "-disableAutomaticPackageResolution",
+    "CODE_SIGNING_ALLOWED=NO",
+    "OTHER_SWIFT_FLAGS=-j1"
+  ],
+  "observations": [
+    {
+      "text": "Source",
+      "guardRequiresAssignment": true,
+      "observations": [
+        {
+          "paragraph": 0,
+          "rightInkMargin": 144,
+          "getter": 0,
+          "stage": "freshLeft",
+          "getterAfterDraw": 0,
+          "leftInkMargin": 1
+        },
+        {
+          "paragraph": 2,
+          "rightInkMargin": 0,
+          "getter": 2,
+          "stage": "setRight",
+          "getterAfterDraw": 2,
+          "leftInkMargin": 144
+        },
+        {
+          "paragraph": 0,
+          "rightInkMargin": 129,
+          "getter": 0,
+          "stage": "replaceWithFreshLeft",
+          "getterAfterDraw": 0,
+          "leftInkMargin": 1
+        },
+        {
+          "paragraph": 2,
+          "rightInkMargin": 0,
+          "getter": 2,
+          "stage": "afterEqualityGuard",
+          "getterAfterDraw": 2,
+          "leftInkMargin": 129
+        },
+        {
+          "paragraph": 2,
+          "rightInkMargin": 0,
+          "getter": 2,
+          "stage": "afterUnconditionalRight",
+          "getterAfterDraw": 2,
+          "leftInkMargin": 129
+        }
+      ]
+    },
+    {
+      "text": "מָקוֹר",
+      "guardRequiresAssignment": true,
+      "observations": [
+        {
+          "rightInkMargin": 164,
+          "getter": 0,
+          "stage": "freshLeft",
+          "paragraph": 0,
+          "getterAfterDraw": 0,
+          "leftInkMargin": 0
+        },
+        {
+          "rightInkMargin": 0,
+          "getter": 2,
+          "stage": "setRight",
+          "paragraph": 2,
+          "getterAfterDraw": 2,
+          "leftInkMargin": 164
+        },
+        {
+          "rightInkMargin": 149,
+          "getter": 0,
+          "stage": "replaceWithFreshLeft",
+          "paragraph": 0,
+          "getterAfterDraw": 0,
+          "leftInkMargin": 1
+        },
+        {
+          "rightInkMargin": 0,
+          "getter": 2,
+          "stage": "afterEqualityGuard",
+          "paragraph": 2,
+          "getterAfterDraw": 2,
+          "leftInkMargin": 149
+        },
+        {
+          "rightInkMargin": 0,
+          "getter": 2,
+          "stage": "afterUnconditionalRight",
+          "paragraph": 2,
+          "getterAfterDraw": 2,
+          "leftInkMargin": 149
+        }
+      ]
+    }
+  ],
+  "rawFiles": [
+    {
+      "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/result-r1.json",
+      "bytes": 1226,
+      "sha256": "f12a401c59352bcfce005371a02cd5c9e9d82d0da041ccbc35b4de5fcf6e1827"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/command-r1.json",
+      "bytes": 1139,
+      "sha256": "510c8e1b6081ba9ddfb41a8974e7f3a99e1303a28d9cf45bd647909de9203fe7"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/source-inputs.json",
+      "bytes": 10617,
+      "sha256": "99bf5748b574750c3dac1875f214f8d4787502d0ab65dfab32677f3810f7c044"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/xcodebuild-r1.log",
+      "bytes": 115673,
+      "sha256": "c321d9073748ea61789ff8f6a379704732bf509359335490640ea8361f9e5329"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/xcresult-summary-r1.json",
+      "bytes": 1031,
+      "sha256": "7c62d53533b37abbd9a7b02cf3417957dabae5c08f2c110721448a1be61cafd2"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/xcresult-tests-r1.json",
+      "bytes": 1885,
+      "sha256": "9720c55f797ac5be8ec7e236ee00be8d91e80f922ca0aa472e0afd798eb73a28"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/probe-observations.json",
+      "bytes": 2065,
+      "sha256": "5330e5b3580fc94bb0c3158ec17a72a24203ea34f8fa5a26fa1512010edc1f99"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/test-events.log",
+      "bytes": 1644,
+      "sha256": "68282beeda8b0db2a2e47e790b6215b60d1bb49636a41ce6035873c188be6965"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/xcresult-tree-manifest.json",
+      "bytes": 6984,
+      "sha256": "9202e767dea4c5fbeba3e9ffcb01f0ebe4782803814c11627330903473221691"
+    }
+  ],
+  "rawXCResult": {
+    "path": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-20261203/evidence/UILabelProbe-r1.xcresult",
+    "fileCount": 32,
+    "totalFileBytes": 284935,
+    "manifestSHA256": "9202e767dea4c5fbeba3e9ffcb01f0ebe4782803814c11627330903473221691",
+    "fingerprintDefinition": "SHA256 of the canonical sorted relative-file path/length/SHA256 manifest; not a native directory hash."
+  },
+  "ownedDeviceStateAfter": 1,
+  "navigationTestsReplayed": false,
+  "productSourceModified": false,
+  "limitations": [
+    "This fixture uses a real UIKit UILabel with system font18 in a genuine UIScene test host; it does not construct AnytypeLabel or PropertyBlockView.",
+    "The original PropertyBlockNameAlignmentTests 2 methods/3 cases remain required in the original App target with real property renderer, fonts, Services and LayoutKit.",
+    "This run does not establish screenshot/UI parity, other OS releases, iPad behavior, or physical device acceptance."
+  ],
+  "archive": {
+    "status": "REMOTE_OFFLOAD_BLOCKED_QUOTA",
+    "localContainer": "/Users/m1/builds/pinkha-final02-uilabel-alignment-probe-mac1-r1-evidence.zip",
+    "bytes": 105645,
+    "sha256": "b0fb57d9151f5b735291016d613a60a7b0ad782386f66c4bbf250b8dbbd7c7fa",
+    "localRestoreVerified": true,
+    "localRestoreFiles": 64,
+    "remoteRestoreVerified": false,
+    "originalsRetained": true,
+    "attemptJobs": [
+      "job_bfdc3933b203",
+      "job_f6e3ea86be3e"
+    ],
+    "reason": "Google Drive RATE_LIMIT_EXCEEDED/defaultPerMinutePerProject",
+    "receiptFile": "archive-receipt.json"
+  }
+}
