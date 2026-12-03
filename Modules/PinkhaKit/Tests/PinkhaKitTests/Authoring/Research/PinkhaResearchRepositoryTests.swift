@@ -94,6 +94,26 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertEqual(loaded[1].capturedDocument?.version.license, "CC-BY")
     }
 
+    func testCaptureKeepsExactNiqqudBytesAndLicenseProvenance() async throws {
+        let (_, _, repository) = try environment()
+        let firstText = "א\u{05B7}\u{05BC}"
+        let secondText = "א\u{05BC}\u{05B7}"
+        // Swift equality normalizes combining marks; source preservation must not.
+        XCTAssertEqual(firstText, secondText)
+        XCTAssertNotEqual(Data(firstText.utf8), Data(secondText.utf8))
+        for (text, license) in [(firstText, "CC-BY"), (secondText, "CC-BY"), (firstText, "CC0")] {
+            let transfer = TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
+                hebrewRef: nil, text: text, versionTitle: "Original", license: license)
+            _ = try await repository.collect(PinkhaCollectedSource(association: source(),
+                excerpt: transfer, permitsExcerptRetention: true))
+        }
+        let loaded = try await repository.sources()
+        XCTAssertEqual(loaded.count, 3)
+        XCTAssertEqual(loaded.compactMap { $0.excerpt.map { Data($0.text.utf8) } },
+                       [Data(firstText.utf8), Data(secondText.utf8), Data(firstText.utf8)])
+        XCTAssertEqual(loaded.compactMap { $0.excerpt?.license }, ["CC-BY", "CC-BY", "CC0"])
+    }
+
     func testQuestionResolveReopenAndStaleEditConflictPreserveResolution() async throws {
         let (_, _, repository) = try environment()
         let initial = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",

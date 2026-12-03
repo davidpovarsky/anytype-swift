@@ -189,7 +189,8 @@ final class PinkhaResearchWorkspaceModel {
 
     private func retainedExcerpt(from item: TorahAssociationItem) -> TorahSourceTransfer? {
         guard item.kind == .ref, item.role == .sourceQuote,
-              let metadata = item.customMetadata, let text = metadata["snapshotText"], !text.isEmpty else {
+              let metadata = item.customMetadata, let text = metadata["snapshotText"], !text.isEmpty,
+              let retainedAt = item.createdAt ?? item.updatedAt else {
             return nil
         }
         func value(_ key: String) -> String? { metadata[key].flatMap { $0.isEmpty ? nil : $0 } }
@@ -197,7 +198,7 @@ final class PinkhaResearchWorkspaceModel {
             hebrewRef: item.labelHe.isEmpty ? nil : item.labelHe, sectionRef: value("sectionRef"),
             text: text, versionTitle: value("versionTitle"), license: value("license"),
             direction: value("direction"), rawProviderPayload: item.providerPayload ?? "{}",
-            retrievedAt: item.createdAt ?? item.updatedAt ?? Date())
+            retrievedAt: retainedAt)
     }
 
     func remove(_ source: PinkhaCollectedSource) async {
