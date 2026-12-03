@@ -9,6 +9,98 @@ import TorahInspectorCore
 @MainActor
 struct SharedRelatedDocumentsLifetimeTests {
     @Test
+    func retiredBadgeCannotReplaceTheOriginalContext() async throws {
+        let item = TorahAssociationItem(kind: .ref, role: .context, providerID: "sefaria",
+            externalID: "Genesis 1:1", canonicalKey: "Genesis 1:1", labelHe: "בראשית")
+        let record = TorahStoredAssociationRecord(
+            location: .init(spaceId: "space", target: .block(objectId: "document", blockId: "old-block")),
+            item: item)
+        let session = TorahEditorSession(spaceId: "space", objectId: "document",
+            workspace: try AnytypeTorahWorkspace.sefaria(),
+            associations: LifetimeUnusedAssociations(records: [record]), notesService: LifetimeRelatedNotes())
+        await session.refreshAssociationSnapshot()
+        #expect(session.linkedAssociationCount(blockId: "old-block") == 1)
+        let originalContext = session.associationContext
+        let originalAssociations = session.currentAssociations
+        session.deactivateDocument()
+        session.openLinkedAssociations(blockId: "old-block")
+        #expect(session.associationContext == originalContext)
+        #expect(session.currentAssociations == originalAssociations)
+        #expect(!session.canOpenAssociation(item))
+        #expect(session.selection == nil)
+        #expect(!session.isInspectorPending)
+    }
+
+    @Test
+    func retiredMalformedAssociationDoesNotPublishAnError() throws {
+        let session = TorahEditorSession(spaceId: "space", objectId: "document",
+            workspace: try AnytypeTorahWorkspace.sefaria(),
+            associations: LifetimeUnusedAssociations(), notesService: LifetimeRelatedNotes())
+        let item = TorahAssociationItem(kind: .ref, role: .context, providerID: "sefaria",
+            externalID: "Genesis 1:1", canonicalKey: "Genesis 1:1", labelHe: "בראשית",
+            customMetadata: [TorahNoteSourceIdentity.metadataKey: "malformed-original-metadata"])
+        session.message = "current document message"
+        session.deactivateDocument()
+        session.openAssociation(item)
+        #expect(session.message == "current document message")
+        #expect(session.persistenceState == nil)
+        #expect(session.selection == nil)
+    }
+
+    @Test
+    func retiredReferenceDoesNotDispatchToItsProvider() async throws {
+        let provider = LifetimeReferenceProvider(suspended: false)
+        let session = try makeReferenceSession(provider)
+        let result = try #require(try await session.search(query: "Genesis", scope: .references).first)
+        session.deactivateDocument()
+        await session.openReference(result)
+        #expect(await provider.resolutions == 0)
+        #expect(session.selection == nil)
+        #expect(session.message == nil)
+    }
+
+    @Test(arguments: [0, 1, 2, 3], [false, true])
+    func lateResolvedReferenceRespectsItsOriginalIntention(retirement: Int, failure: Bool) async throws {
+        let provider = LifetimeReferenceProvider(suspended: true)
+        let session = try makeReferenceSession(provider)
+        let result = try #require(try await session.search(query: "Genesis", scope: .references).first)
+        let pending = Task { await session.openReference(result) }
+        await provider.waitUntilStarted()
+        switch retirement {
+        case 0:
+            session.deactivateDocument()
+            session.activateDocument()
+        case 1:
+            session.presentSearch(scope: .block("replacement-block"))
+        case 2:
+            session.activatePresentationHost(.properties)
+        default: break // The original, still-current request must remain usable.
+        }
+        await provider.finish(failure: failure)
+        await pending.value
+        if retirement == 3 {
+            if failure {
+                #expect(session.selection == nil)
+                #expect(session.message != nil)
+            } else {
+                #expect(session.selection?.relationshipRef == "Genesis 1:1")
+                #expect(session.message == nil)
+            }
+        } else {
+            #expect(session.selection == nil)
+            #expect(session.message == nil)
+        }
+    }
+
+    private func makeReferenceSession(_ provider: LifetimeReferenceProvider) throws -> TorahEditorSession {
+        let registry = try PinkhaKit.TorahProviderRegistry(referenceProviders: [provider],
+            topicProviders: [], lexicalProviders: [], defaultProviderID: "sefaria")
+        return TorahEditorSession(spaceId: "space", objectId: "document",
+            workspace: .init(registry: registry),
+            associations: LifetimeUnusedAssociations(), notesService: LifetimeRelatedNotes())
+    }
+
+    @Test
     func coldExactSourceWaitsForOriginalPreparation() async throws {
         let gate = SourcePreparationGate()
         let session = try makePreparationSession(gate)
@@ -163,6 +255,48 @@ struct SharedRelatedDocumentsLifetimeTests {
     }
 }
 
+private actor LifetimeReferenceProvider: ReferenceProvider {
+    nonisolated let providerID = "sefaria"
+    private let suspended: Bool
+    private(set) var resolutions = 0
+    private var started: CheckedContinuation<Void, Never>?
+    private var completion: CheckedContinuation<ResolvedReference, any Error>?
+
+    init(suspended: Bool) { self.suspended = suspended }
+
+    func suggestReferences(query: String, limit: Int) async throws -> [ReferenceCandidate] {
+        [.init(id: "Genesis 1:1", label: "Genesis 1:1")]
+    }
+
+    func resolveReference(_ input: String) async throws -> ResolvedReference {
+        resolutions += 1
+        if !suspended { return resolved() }
+        return try await withCheckedThrowingContinuation { continuation in
+            completion = continuation
+            let waiter = started
+            started = nil
+            waiter?.resume()
+        }
+    }
+
+    func waitUntilStarted() async {
+        if resolutions > 0 { return }
+        await withCheckedContinuation { started = $0 }
+    }
+
+    func finish(failure: Bool) {
+        let continuation = completion
+        completion = nil
+        if failure { continuation?.resume(throwing: SourcePreparationFailure.unavailable) }
+        else { continuation?.resume(returning: resolved()) }
+    }
+
+    private func resolved() -> ResolvedReference {
+        .init(canonical: "Genesis 1:1", labelHe: "בראשית",
+              nodeType: "JaggedArrayNode", depth: 1, startIndexes: [1], endIndexes: [1])
+    }
+}
+
 private enum SourcePreparationFailure: Error { case unavailable }
 
 @MainActor
@@ -222,7 +356,9 @@ private final class LifetimeRelatedNotes: TorahEditorNotesService {
 }
 
 private actor LifetimeUnusedAssociations: TorahAssociationSnapshotRepository {
-    func listAssociationRecords(objectId: String, spaceId: String) async throws -> [TorahStoredAssociationRecord] { [] }
+    private let records: [TorahStoredAssociationRecord]
+    init(records: [TorahStoredAssociationRecord] = []) { self.records = records }
+    func listAssociationRecords(objectId: String, spaceId: String) async throws -> [TorahStoredAssociationRecord] { records }
     func listDocumentAssociations(objectId: String, spaceId: String) async throws -> [TorahAssociationItem] { [] }
     func listBlockAssociations(objectId: String, blockId: String, spaceId: String) async throws -> [TorahAssociationItem] { [] }
     func addAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String,

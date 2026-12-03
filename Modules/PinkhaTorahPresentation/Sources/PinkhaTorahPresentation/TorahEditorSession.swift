@@ -705,7 +705,7 @@ public final class TorahEditorSession {
     }
 
     public func openAssociation(_ item: TorahAssociationItem) {
-        guard canOpenAssociation(item) else { return }
+        guard isActiveDocument, canOpenAssociation(item) else { return }
         do {
             presentInspector(
                 selection: try Self.inspectorSelection(for: item),
@@ -717,6 +717,7 @@ public final class TorahEditorSession {
     }
 
     public func openLinkedAssociations(blockId: String) {
+        guard isActiveDocument else { return }
         let context = TorahAssociationContext(
             spaceId: spaceId,
             objectId: objectId,
@@ -746,7 +747,7 @@ public final class TorahEditorSession {
     }
 
     public func canOpenAssociation(_ item: TorahAssociationItem) -> Bool {
-        guard case .ref = item.kind else { return false }
+        guard isActiveDocument, case .ref = item.kind else { return false }
         return !item.canonicalKey.hasPrefix("anytype-note:") && !item.canonicalKey.isEmpty
     }
 
@@ -865,11 +866,29 @@ public final class TorahEditorSession {
     }
 
     public func openReference(_ result: SearchResult) async {
-        guard result.scope == .references else { return }
+        guard isActiveDocument, !Task.isCancelled, result.scope == .references else { return }
+        let originalDocumentEpoch = documentActionEpoch
+        let originalSearchEpoch = searchRequestEpoch
+        let originalInspectorEpoch = noteActionEpoch
+        let originalContext = associationContext
+        let originalHost = presentationHost
+        let isCurrent: @MainActor () -> Bool = { [weak self] in
+            guard let self else { return false }
+            return !Task.isCancelled && self.isActiveDocument
+                && self.documentActionEpoch == originalDocumentEpoch
+                && self.searchRequestEpoch == originalSearchEpoch
+                && self.noteActionEpoch == originalInspectorEpoch
+                && self.associationContext == originalContext
+                && self.presentationHost == originalHost
+        }
         do {
             let nextSelection = try await resolveReference(result)
+            guard isCurrent() else { return }
+            try validate(context: originalContext)
             presentInspector(selection: nextSelection, entryMode: .sourceReader)
+        } catch is CancellationError {
         } catch {
+            guard isCurrent() else { return }
             message = error.localizedDescription
         }
     }
