@@ -832,3 +832,23 @@ competing component build is authorized by this entry. Physical-device, eight
 language/theme/device cells, accessibility and complete Properties acceptance
 remain independently open. Rollback reverses only this leaf and its new map row,
 preserving all parallel UI, storage, SDK and source-evidence work.
+
+## 2026-12-03 — FINAL02 native Torah property picker title
+
+The original downstream TorahNativePropertyEditorView displayed the schema's
+fixed Hebrew name in its navigation title even when the shared picker interface
+was English. A one-line original UI hook now uses the same existing localized
+SearchScope title as that shared picker. Stored property metadata and the three
+native חידוש / מאמר / מחקר Type names remain byte-identical. No source/topic/word
+identity, search, repository, Inspector, model or callback changes.
+
+Protected baseline586c98, currentd012 and FINAL03 peer0eab all contain the same
+complete preimage60c5d0027a257bae83d99bfa7b296ee8d966e8ed. The one-line inverse and
+retained preimage are in `docs/validation/20261203-final02-property-picker-title`. Ownership coordination is recorded in
+continuation comment1221151128571166; FINAL02 root authorized the narrow hook.
+
+This reuses established localized strings rather than creating a second title
+table or a test that mirrors the one-line call. Actual original native navigation
+title observation and full Properties UI remain NOT_RUN. All prior test and
+source evidence retains its original scope. Rollback reverses only this line and
+its appended map/register evidence.
