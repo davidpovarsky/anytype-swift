@@ -19,7 +19,7 @@ TERMINAL_SHA256 = None
 RESULT_BYTES = None
 RESULT_SHA256 = None
 OBSERVER_BYTES = 17589
-OBSERVER_SHA256 = 'f0167e0c6cd5df829fc2337974db4a1bdec58b41e2dee03b7e42e98373fd8bd9'
+OBSERVER_SHA256 = '4a97774af7547632c0800e6f90fb3844e4f9aa31ba7dafa21ae59a8ab7dbe984'
 ADMISSION_BYTES = None
 ADMISSION_SHA256 = None
 
@@ -30,10 +30,10 @@ os.umask(0o077)
 STARTED = time.monotonic()
 BASE = Path('/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor')
 INPUT = BASE / 'managed-complete-884-producer-input-r5'
-OUTPUT = BASE / 'r5-prepared-inventory-r3-evidence'
-NEW = INPUT / 'reuse-proofs/r4-preparation-current-inventory-r3.json'
-OBSERVER = INPUT / 'root-controls/observe_prepared_inventory_r3.py'
-ADMISSION = INPUT / 'root-controls/observe-prepared-inventory-r3.admission.json'
+OUTPUT = BASE / 'r5-prepared-inventory-r4-evidence'
+NEW = INPUT / 'reuse-proofs/r4-preparation-current-inventory-r4.json'
+OBSERVER = INPUT / 'root-controls/observe_prepared_inventory_r4.py'
+ADMISSION = INPUT / 'root-controls/observe-prepared-inventory-r4.admission.json'
 
 
 def read(path, size, digest):
@@ -97,7 +97,7 @@ for role in ('rootSourceReview', 'independentSourceReview'):
 mapping = read_pin(admission['retentionMapping'])
 previous = read_pin(admission['previousPreparedInventory'])
 assert admission['retentionMapping']['path'] == str(INPUT / 'reuse-proofs/root-r4-retention-mapping.json')
-assert admission['previousPreparedInventory']['path'] == str(INPUT / 'reuse-proofs/r4-preparation-current-inventory-r2.json')
+assert admission['previousPreparedInventory']['path'] == str(INPUT / 'reuse-proofs/r4-preparation-current-inventory-r3.json')
 assert mapping['state'] == 'ROOT_QUALIFIED_R4_RETENTION_MAPPING' and mapping['actualExitCode'] == 0
 assert previous['state'] == 'ROOT_QUALIFIED_R4_PREPARATION_CURRENT_INVENTORY'
 assert previous['retentionMappingSHA256'] == admission['retentionMapping']['sha256']

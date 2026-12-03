@@ -50,3 +50,30 @@ The native output, root-dispatch.json and canonical simulator launch barriers,
 4 GiB own / 4 GiB OS / separately reconciled 2 GiB peer, 3000/125-second bounds
 remain unchanged. New root reviews, observations, terminals and admissions are
 pending; prior passed DATA checks retain their original input scope, with no replay.
+
+
+## Immutable R4 source preparation
+
+This append-only source preparation retains the exact R3 source and all R3
+receipts. Its previous inventory is the genuine 10,714-byte 44c7e018 R3 receipt,
+observed at 2026-12-03T10:13:23.601000+00:00 and expired at 10:28:23.601000.
+The R3 observer succeeded; subsequent original dispatcher job_62ce8fbc1ec7
+stopped at its original maintenance SH gate before controller entry. Root wrapper
+job_b7c43945097e later stopped in the same original finite precheck before entering
+the dispatcher. Both failures and the last absent launch barriers remain separate
+actual evidence; no old observation is retimed or relabelled.
+
+The R4 aliases select one future fresh observation, terminal, qualified current
+inventory and preparation metadata set. The original 120/15-second observation
+bounds, 900-second checks, 41 retained originals, 25 prepared files, locks, handle
+checks and external Sentinel terminal requirements remain exact after the recorded
+literal reversal. All 54 producer files, ten locks, a82 guard, native884/f466,
+one job, existing budgets and native launch barriers remain unchanged.
+
+No reservation or runtime is granted here. A separately reviewed finite shared
+maintenance holder is an independent root control; this source neither invokes it
+nor substitutes its metadata for the original guards. Root must first establish
+a fitting resource window and the actual failed-attempt/no-producer closure.
+Static authoring completes before a holder is acquired. Actual new reviews,
+observation, qualification, capacity, peer request, preparation and dispatch remain
+unadmitted. Existing DATA tests are not replayed.
