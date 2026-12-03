@@ -44,6 +44,7 @@ extension TextBlockContentView: CustomTextViewDelegate {
 
     func textViewDidChangeText(_ textView: UITextView) {
         actions?.textViewDidChangeText(textView)
+        refreshParagraphDirection()
 
         if textView.isLayoutNeeded {
             heightDidChanged?()
