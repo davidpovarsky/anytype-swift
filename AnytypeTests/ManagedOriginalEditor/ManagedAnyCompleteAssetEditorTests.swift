@@ -219,6 +219,83 @@ final class ManagedAnyCompleteAssetEditorTests: XCTestCase {
                                                                              reference: wrongReference))
     }
 
+    /// Direct coverage of the production Document publication fence. The
+    /// retained bytes below are a cleanup sentinel, never a native ACK/receipt.
+    /// No live provider, alternate document initializer or mutation gate exists.
+    func testOriginalDocumentPublicationFenceRetainsPendingAcrossSynchronousInvalidation() throws {
+        enum Fault: CaseIterable { case retire, lifetime, attempt, invalidation, closed, pending }
+        for fault in Fault.allCases {
+            let lifetime = EditorDocumentWriteLifetime()
+            var operation = ManagedAnyCompleteOperationAdmission()
+            let attempt = ManagedAnyCompleteOperationAdmission.Attempt(.dispatch)
+            try operation.admit(attempt, sequence: 7)
+            var sequence: UInt64 = 9 // Earlier native-read reconciliation is already complete.
+            var opened = true, retired = false
+            var pending: String? = "local-retained-operation"
+            let retainedBytes = Data("retained-input-and-ack-cleanup-sentinel".utf8)
+            var retained: Data? = retainedBytes
+            var delivered = 0
+            func current() -> ManagedAnyCompleteDocument.SavedDeliveryState {
+                .init(opened: opened, retired: retired, operation: operation,
+                      invalidationSequence: sequence, pendingOperationID: pending)
+            }
+            let fence = try ManagedAnyCompleteDocument.SavedDeliveryFence(
+                lifetime: lifetime, state: current(), attempt: attempt)
+            let updates = PassthroughSubject<Void, Never>()
+            let subscriber = updates.sink {
+                switch fault {
+                case .retire: retired = true; lifetime.markUnavailable()
+                case .lifetime: lifetime.invalidate()
+                case .attempt:
+                    XCTAssertTrue(operation.finish(attempt))
+                    XCTAssertNoThrow(try operation.admit(.init(.dispatch), sequence: 7))
+                case .invalidation: sequence += 1
+                case .closed: opened = false
+                case .pending: pending = "different-local-operation"
+                }
+            }
+            XCTAssertThrowsError(try fence.publishThenComplete(lifetime: lifetime,
+                publish: { updates.send(()) }, current: current) {
+                    retained = nil; pending = nil; delivered += 1
+                }, "A synchronous subscriber must fence cleanup and saved delivery: \(fault)")
+            XCTAssertEqual(retained, retainedBytes)
+            XCTAssertEqual(delivered, 0)
+            withExtendedLifetime(subscriber) { }
+        }
+    }
+
+    func testOriginalDocumentPublicationFenceRechecksAfterFirstSavedCallback() throws {
+        let lifetime = EditorDocumentWriteLifetime()
+        var operation = ManagedAnyCompleteOperationAdmission()
+        let attempt = ManagedAnyCompleteOperationAdmission.Attempt(.reconciliation)
+        try operation.admit(attempt, sequence: 4)
+        var pending: String? = "original-local-operation"
+        var retained: Data? = Data("cleanup-sentinel".utf8)
+        var saved = 0, secondCallback = 0, publications = 0
+        func current() -> ManagedAnyCompleteDocument.SavedDeliveryState {
+            .init(opened: true, retired: false, operation: operation,
+                  invalidationSequence: 4, pendingOperationID: pending)
+        }
+        let fence = try ManagedAnyCompleteDocument.SavedDeliveryFence(
+            lifetime: lifetime, state: current(), attempt: attempt)
+        let updates = PassthroughSubject<Void, Never>()
+        let subscriber = updates.sink { publications += 1 }
+        try fence.publishThenComplete(lifetime: lifetime,
+            publish: { updates.send(()) }, current: current) {
+                XCTAssertEqual(publications, 1)
+                retained = nil; pending = nil
+                saved += 1 // Local callback counter, not a native saved observation.
+                lifetime.invalidate() // A synchronous saved subscriber retires this generation.
+                if (try? fence.requireCurrent(lifetime: lifetime,
+                    state: current(), retainedPending: false)) != nil { secondCallback += 1 }
+            }
+        XCTAssertNil(retained)
+        XCTAssertEqual(saved, 1)
+        XCTAssertEqual(secondCallback, 0)
+        XCTAssertTrue(operation.owns(attempt), "Delivery fencing never finishes or replaces the original attempt")
+        withExtendedLifetime(subscriber) { }
+    }
+
     private func privateDirectory() throws -> URL {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("asset-view-unit-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,

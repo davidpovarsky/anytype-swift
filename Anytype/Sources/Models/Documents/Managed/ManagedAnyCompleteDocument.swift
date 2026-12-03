@@ -83,6 +83,72 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         var lastNativeObservation: AnyStructuralCompleteOperationObservation?
     }
 
+    /// Local delivery fencing only. These values contain no native authority,
+    /// receipt constructor or alternate document/owner. The same production
+    /// fence is exercised directly by the synchronous-publication unit tests.
+    struct SavedDeliveryState {
+        let opened: Bool
+        let retired: Bool
+        let operation: ManagedAnyCompleteOperationAdmission
+        let invalidationSequence: UInt64
+        let pendingOperationID: String?
+    }
+
+    @MainActor
+    struct SavedDeliveryFence {
+        private let token: EditorDocumentWriteLifetime.Token
+        private let attempt: ManagedAnyCompleteOperationAdmission.Attempt
+        private let sequence: UInt64
+        private let invalidationSequence: UInt64
+        private let operationID: String
+
+        init(lifetime: EditorDocumentWriteLifetime, state: SavedDeliveryState,
+             attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws {
+            try Task.checkCancellation()
+            guard state.opened, !state.retired, let token = lifetime.token(),
+                  let operationID = state.pendingOperationID else {
+                throw AnyManagedCompleteEditorFailure.retired
+            }
+            self.token = token; self.attempt = attempt
+            sequence = try state.operation.sequence(for: attempt)
+            invalidationSequence = state.invalidationSequence
+            self.operationID = operationID
+        }
+
+        func requireCurrent(lifetime: EditorDocumentWriteLifetime,
+                            state: SavedDeliveryState, retainedPending: Bool = true) throws {
+            try Task.checkCancellation()
+            guard lifetime.isCurrent(token), state.opened, !state.retired else {
+                throw AnyManagedCompleteEditorFailure.retired
+            }
+            guard try state.operation.sequence(for: attempt) == sequence,
+                  state.invalidationSequence == invalidationSequence,
+                  retainedPending
+                    ? state.pendingOperationID.map({ ManagedAnyCompleteEvidence.exact($0, operationID) }) == true
+                    : state.pendingOperationID == nil else {
+                throw AnyManagedCompleteEditorFailure.staleCapture
+            }
+        }
+
+        func publishThenComplete<Value>(lifetime: EditorDocumentWriteLifetime,
+            publish: () throws -> Void, current: () -> SavedDeliveryState,
+            complete: () throws -> Value) throws -> Value {
+            try publish()
+            // Combine/InfoContainer publication can synchronously revoke the
+            // owner or replace local attempt/invalidation state. Keep pending
+            // input and its retained native ACK until this exact recheck passes.
+            try requireCurrent(lifetime: lifetime, state: current())
+            return try complete()
+        }
+    }
+
+    @MainActor
+    private func savedDeliveryState() -> SavedDeliveryState {
+        withState { .init(opened: $0.opened, retired: $0.retired,
+            operation: $0.operation, invalidationSequence: invalidationSequence,
+            pendingOperationID: $0.pending?.operationID) }
+    }
+
     private let stateLock = NSLock()
     private var state = State()
     private let provider: ManagedAnyCompleteOperationProvider
@@ -293,6 +359,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     func acceptAsset(_ observed: ManagedAnyCompleteAssetWriteObservation,
                      attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws -> Bool {
         try Task.checkCancellation()
+        let deliveryFence = try SavedDeliveryFence(lifetime: editorWriteLifetime,
+            state: savedDeliveryState(), attempt: attempt)
         let pending = try withState { value -> ManagedAnyCompletePending in
             guard value.opened, !value.retired, let pending = value.pending else {
                 throw AnyManagedCompleteEditorFailure.retired
@@ -309,7 +377,10 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
             } else { withState { $0.resolutionRequired = true } }
             onAssetEvent(.init(reference: reference, operationID: retained.operationID,
                 append: native, referenceOperation: nil, storedUnreferenced: stored))
-            updates.send([.permissions])
+            if (try? deliveryFence.requireCurrent(lifetime: editorWriteLifetime,
+                state: savedDeliveryState(), retainedPending: stored == nil)) != nil {
+                updates.send([.permissions])
+            }
             return stored != nil // Explicitly no onSaved, no placeholder row.
         case .reference(let native, let retained, let current):
             guard native.phase == .verifiedProvisional, native.nativeFailure == nil,
@@ -334,16 +405,20 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
             }
             let verified = try ManagedAnyCompleteAssetEvidence.requireSaved(native, retained: retained,
                 current: current, capture: capture, reference: reference)
-            try install(current, resolving: retained.operationID, publish: true)
-            withState { $0.pending = nil; $0.resolutionRequired = false }
-            onSaved(.init(reference: reference, operationID: retained.operationID,
-                historicalChangeID: verified.0, nativeReceipt: verified.1,
-                currentRead: verified.2, hasUndispatchedInput: false))
-            if isOpened {
-                onAssetEvent(.init(reference: reference, operationID: retained.operationID,
-                    append: nil, referenceOperation: native, storedUnreferenced: nil))
-            }
-            return true
+            return try deliveryFence.publishThenComplete(lifetime: editorWriteLifetime,
+                publish: { try install(current, resolving: retained.operationID, publish: true) },
+                current: savedDeliveryState) {
+                    withState { $0.pending = nil; $0.resolutionRequired = false }
+                    onSaved(.init(reference: reference, operationID: retained.operationID,
+                        historicalChangeID: verified.0, nativeReceipt: verified.1,
+                        currentRead: verified.2, hasUndispatchedInput: false))
+                    if (try? deliveryFence.requireCurrent(lifetime: editorWriteLifetime,
+                        state: savedDeliveryState(), retainedPending: false)) != nil {
+                        onAssetEvent(.init(reference: reference, operationID: retained.operationID,
+                            append: nil, referenceOperation: native, storedUnreferenced: nil))
+                    }
+                    return true
+                }
         }
     }
 
@@ -579,6 +654,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
             }
             return true // local no-op, never onSaved
         case .observed(let observed):
+            let deliveryFence = try SavedDeliveryFence(lifetime: editorWriteLifetime,
+                state: savedDeliveryState(), attempt: attempt)
             let capture = try withState { value -> ManagedAnyCompleteRichCapture in
                 guard !value.retired, let pending = value.pending, let capture = pending.richCapture else {
                     // Reopened historical pending input stays visible/status-only.
@@ -614,12 +691,15 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
             }
             // The current native row identities/positions are installed directly.
             // Rich native focus has no UTF16 offset; none is fabricated here.
-            try install(current, resolving: request.operationID, publish: true)
-            withState { $0.pending = nil; $0.resolutionRequired = false }
-            onSaved(.init(reference: reference, operationID: request.operationID,
-                historicalChangeID: verified.0, nativeReceipt: verified.1,
-                currentRead: verified.2, hasUndispatchedInput: false))
-            return true
+            return try deliveryFence.publishThenComplete(lifetime: editorWriteLifetime,
+                publish: { try install(current, resolving: request.operationID, publish: true) },
+                current: savedDeliveryState) {
+                    withState { $0.pending = nil; $0.resolutionRequired = false }
+                    onSaved(.init(reference: reference, operationID: request.operationID,
+                        historicalChangeID: verified.0, nativeReceipt: verified.1,
+                        currentRead: verified.2, hasUndispatchedInput: false))
+                    return true
+                }
         }
     }
 
@@ -845,6 +925,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     @MainActor
     private func acceptVerified(_ observed: ManagedAnyCompleteWriteObservation,
                                 attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws -> Bool {
+        let deliveryFence = try SavedDeliveryFence(lifetime: editorWriteLifetime,
+            state: savedDeliveryState(), attempt: attempt)
         let pending = try withState { value -> ManagedAnyCompletePending in
             guard !value.retired, let pending = value.pending else {
                 throw AnyManagedCompleteEditorFailure.staleCapture
@@ -902,15 +984,18 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         }
         try Task.checkCancellation()
         guard !withState({ $0.retired }) else { throw AnyManagedCompleteEditorFailure.retired }
-        try install(current, resolving: operationID, publish: !hasLater)
-        withState { value in
-            value.pending = nil
-            value.resolutionRequired = hasLater
-        }
-        onSaved(.init(reference: reference, operationID: operationID,
-            historicalChangeID: changeID, nativeReceipt: receipt, currentRead: currentRead,
-            hasUndispatchedInput: hasLater))
-        return !hasLater
+        return try deliveryFence.publishThenComplete(lifetime: editorWriteLifetime,
+            publish: { try install(current, resolving: operationID, publish: !hasLater) },
+            current: savedDeliveryState) {
+                withState { value in
+                    value.pending = nil
+                    value.resolutionRequired = hasLater
+                }
+                onSaved(.init(reference: reference, operationID: operationID,
+                    historicalChangeID: changeID, nativeReceipt: receipt, currentRead: currentRead,
+                    hasUndispatchedInput: hasLater))
+                return !hasLater
+            }
     }
 
     @MainActor
