@@ -1,4 +1,4 @@
-# Unified Documents SDK — contract 0.1.3
+# Unified Documents SDK — contract 0.1.4
 
 Owner: PRO-02. Consumers: Notebook (PRO-01), Pinkha/Anytype and Otzaria (PRO-03).
 Base: anytype-swift c94c5db54b8582e91c681d555d23ba899fbb2921.
@@ -6,6 +6,30 @@ Base: anytype-swift c94c5db54b8582e91c681d555d23ba899fbb2921.
 This package is a native service adapter. The existing Any/Anytype native store,
 signed history, ACL, current-writer admission, runtime and session remain authoritative.
 It does not create a document database, Go engine, account, session or credential.
+
+## Typed complete reads in 0.1.4
+
+`nativeRichReadCapabilities(_:)` discovers the separate original native
+`pinkha-structural-editor-complete-rich-read-v1` service. `Store.readRich()` returns
+the unchanged complete quote-aware window plus `pinkha-structural-rich-style-v1`
+styles, exactly joined by block order, native ID, type and canonical hash.
+The original complete reader and paragraph-style grammar remain unchanged.
+Unsupported styles are unavailable as a whole; their canonical bytes are retained.
+No default style, block identity or display/raw offset is invented.
+
+After a rich commit/status, a host calls `readRich` in the same original owner
+scope and `requireSameWindow(observation.current)` before evaluating exact
+operation-specific readback. A raced read must retain the original receipt and
+unresolved state, without a saved callback. This check alone does not prove remote
+delivery or replace native signed outcome verification. The protected journal,
+native engine and application session remain shared. Rich admission requires both
+the explicit read declaration and the independently qualified write capabilities.
+
+The separate DEBUG rich fixture SPI is compiled only with the explicit rich
+acceptance option and exact rich native artifact selector. It permits original
+read and the five closed rich operations; the original keyboard/bootstrap SPI
+stays separate. All production native qualification/activation flags remain false
+pending actual Apple/original UI acceptance. See `Contracts/complete-rich-read-v1.json`.
 
 ## Additive original rich operations in 0.1.3
 

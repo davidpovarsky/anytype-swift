@@ -185,7 +185,7 @@ public struct AnyStructuralRichOperation: Sendable {
         offset == 0 || offset == units.count || !(0xDC00...0xDFFF).contains(units[offset])
     }
 
-    private static func validateStyle(_ fields: [String: AnyJSON], allowNull: Bool) throws {
+    static func validateStyle(_ fields: [String: AnyJSON], allowNull: Bool) throws {
         for (key, value) in fields {
             guard ["level", "ordered", "number", "checked", "lang", "pinkhaWritingDirection",
                    "pinkhaTextAlignment", "pinkhaAlignmentWasExplicit"].contains(key) else {

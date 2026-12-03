@@ -124,3 +124,24 @@ PRO-03 owns final three-app integration and release. PRO-01 owns Notebook and
 NotesSyncKit; PRO-03 owns Otzaria and Annotation Exchange. Neither consumer's source
 is edited by this lane. Production adoption and real-user migration remain separate
 from the isolated managed experiment and require the appropriate acceptance.
+
+## Additive typed read, SDK 0.1.4
+
+`complete-rich/read` uses the explicit rich-read and style contracts, distinct
+from rich mutation and the unchanged complete paragraph reader. The frozen wire
+is `Contracts/complete-rich-read-v1.json`. Native performs one original complete
+read and projects only that returned immutable canonical snapshot through the
+original bounded anyenc parser. Swift reuses the original complete Window decoder
+and never implements another anyenc engine. Exact row cardinality/order and native
+ID/type/content-hash joins are mandatory; unsupported styles are null as a whole.
+An absent supported style is `{}`; an empty Styles vector is `[]`, never null.
+
+Read availability is independently declared. It grants no mutation qualification.
+Hosts keep one original Store borrow across rich commit/status and typed read,
+compare the complete original editor snapshot with `requireSameWindow`, then
+verify operation-specific exact content/style/position/birth/removal. A stale join
+does not discard historical signed evidence or trigger a second capture.
+
+The explicit DEBUG rich fixture has its own SPI and compiler option. Ordinary
+`connect`, complete keyboard phases, journal validation, native current-writer
+checks and all production capability flags retain their prior requirements.

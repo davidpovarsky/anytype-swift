@@ -18,20 +18,27 @@ let managedStructuralNativeAcceptanceSettings: [SwiftSetting] = managedStructura
     ? [.define("PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE", .when(configuration: .debug))]
     : []
 
-// Separate original-renderer synthetic admission; never a production capability.
-let managedCompleteEditorAcceptanceOption =
-    ProcessInfo.processInfo.environment["PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE"]
-if let option = managedCompleteEditorAcceptanceOption, option != "0", option != "1" {
-    fatalError("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE must be absent, 0, or 1")
+// Distinct original-renderer synthetic admissions. Neither is production authority.
+func fixtureOption(_ name: String) -> Bool {
+    let option = ProcessInfo.processInfo.environment[name]
+    if let option, option != "0", option != "1" { fatalError("\(name) must be absent, 0, or 1") }
+    return option == "1"
 }
-let managedCompleteEditorAcceptance = managedCompleteEditorAcceptanceOption == "1"
-if managedCompleteEditorAcceptance &&
-    ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] != "verified-unified-managed-complete-v1" {
-    fatalError("Complete editor native acceptance requires the exact complete artifact selector")
+let managedCompleteEditorAcceptance = fixtureOption("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE")
+let managedCompleteRichEditorAcceptance = fixtureOption("PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE")
+let artifact = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"]
+if managedCompleteRichEditorAcceptance && artifact != "verified-unified-managed-complete-rich-v1" {
+    fatalError("Rich editor native acceptance requires the exact rich artifact selector")
 }
-let managedCompleteEditorAcceptanceSettings: [SwiftSetting] = managedCompleteEditorAcceptance
-    ? [.define("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE", .when(configuration: .debug))]
-    : []
+if managedCompleteEditorAcceptance && artifact != "verified-unified-managed-complete-v1" &&
+    !(managedCompleteRichEditorAcceptance && artifact == "verified-unified-managed-complete-rich-v1") {
+    fatalError("Complete editor native acceptance requires its exact artifact or explicit rich fixture")
+}
+let managedCompleteEditorAcceptanceSettings: [SwiftSetting] =
+    (managedCompleteEditorAcceptance || managedCompleteRichEditorAcceptance
+        ? [.define("PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE", .when(configuration: .debug))] : []) +
+    (managedCompleteRichEditorAcceptance
+        ? [.define("PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE", .when(configuration: .debug))] : [])
 
 let package = Package(
     name: "PinkhaAnyHost",
@@ -50,7 +57,8 @@ let package = Package(
             .product(name: "Crypto", package: "swift-crypto")
         ], swiftSettings: managedStructuralNativeAcceptanceSettings + managedCompleteEditorAcceptanceSettings),
         .testTarget(name: "PinkhaAnyHostTests", dependencies: ["PinkhaAnyHost"],
-                    resources: [.copy("Fixtures/native-editor-mode-wire.json")]),
+                    resources: [.copy("Fixtures/native-editor-mode-wire.json"),
+                                .copy("Fixtures/native-rich-read.json")]),
         .executableTarget(name: "PinkhaAnyHostProbe", dependencies: ["PinkhaAnyHost"])
     ]
 )
