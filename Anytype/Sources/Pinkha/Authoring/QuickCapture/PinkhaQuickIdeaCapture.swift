@@ -42,7 +42,7 @@ final class PinkhaQuickIdeaBridge {
     func classify(_ capture: QuickCaptureCreatedBanner, kind: PinkhaIdeaWritingKind,
                   source: TorahAssociationItem?) async throws {
         let owner = try captureOwner(objectID: capture.objectId, spaceID: capture.spaceId)
-        try await owner.performMutation(contextId: capture.objectId,
+        try await owner.performMutation(spaceId: capture.spaceId, createdInContext: capture.objectId,
                                         requiredPermissions: [.changeType]) { @MainActor [self] in
             try await classifyWithOriginalOwner(capture, kind: kind, source: source)
         }
@@ -90,7 +90,7 @@ final class PinkhaQuickIdeaBridge {
     /// Original link block: the capture remains a native object, with original backlinks and navigation.
     func link(_ capture: QuickCaptureCreatedBanner, into targetObjectID: String, spaceID: String) async throws {
         guard let nativeOwner else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
-        try await nativeOwner.performMutation(contextId: targetObjectID) { @MainActor [self] in
+        try await nativeOwner.performMutation(spaceId: spaceID, createdInContext: targetObjectID) { @MainActor [self] in
             try await linkWithOriginalOwner(capture, into: targetObjectID, spaceID: spaceID)
         }
     }
@@ -112,7 +112,7 @@ final class PinkhaQuickIdeaBridge {
 
     func archive(_ capture: QuickCaptureCreatedBanner) async throws {
         let owner = try captureOwner(objectID: capture.objectId, spaceID: capture.spaceId)
-        try await owner.performMutation(contextId: capture.objectId,
+        try await owner.performMutation(spaceId: capture.spaceId, createdInContext: capture.objectId,
                                         requiredPermissions: [.archive]) { @MainActor [self] in
             try authorize()
             try await objects.setArchive(objectIds: [capture.objectId], true)
