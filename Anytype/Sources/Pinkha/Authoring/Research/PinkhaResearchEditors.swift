@@ -11,6 +11,7 @@ struct PinkhaResearchQuestionEditor: View {
     @State private var kind: PinkhaQuestionKind
     @State private var state: PinkhaQuestionState
     @State private var error: Error?
+    @State private var submitted: PinkhaOpenQuestion?
 
     init(model: PinkhaResearchWorkspaceModel, expected: PinkhaOpenQuestion?) {
         self.model = model
@@ -54,13 +55,16 @@ struct PinkhaResearchQuestionEditor: View {
             .navigationTitle(expected == nil ? tr("קושיה חדשה", "New question") : tr("עריכת קושיה", "Edit question"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(tr("ביטול", "Cancel")) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("ביטול", "Cancel")) { dismiss() }.disabled(model.isSaving)
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(tr("שמירה", "Save")) {
                         Task {
                             do {
-                                try await model.saveQuestion(text: text, kind: kind, resolution: resolution,
-                                                             state: state, expected: expected)
+                                let draft = try submission()
+                                submitted = draft
+                                try await model.saveQuestion(draft, expected: expected)
                                 dismiss()
                             } catch {
                                 self.error = error
@@ -75,6 +79,26 @@ struct PinkhaResearchQuestionEditor: View {
         }
         .interactiveDismissDisabled(model.isSaving)
         .presentationDetents([.medium, .large])
+    }
+
+    private func submission() throws -> PinkhaOpenQuestion {
+        var draft: PinkhaOpenQuestion
+        if let existing = submitted ?? expected { draft = existing }
+        else {
+            guard let blockID = model.selectedBlockID() else { throw PinkhaResearchError.missingBlock }
+            draft = try PinkhaOpenQuestion(spaceID: model.repository.spaceID, objectID: model.repository.objectID,
+                blockID: blockID, anchor: model.selectedAnchor(), text: text, kind: kind,
+                state: state, resolution: resolution)
+        }
+        // Keep the exact identity and timestamp on an identical manual retry.
+        // Changing an uncertain draft retains its id and conflicts if the old
+        // value was already saved; it cannot create a duplicate or overwrite it.
+        if !draft.text.utf8.elementsEqual(text.utf8) || !draft.resolution.utf8.elementsEqual(resolution.utf8)
+            || draft.kind != kind || draft.state != state {
+            draft.text = text; draft.resolution = resolution; draft.kind = kind; draft.state = state
+            draft.updatedAt = Date()
+        }
+        return draft
     }
 }
 

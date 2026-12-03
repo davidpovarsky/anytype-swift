@@ -108,7 +108,13 @@ public final class PinkhaResearchRepository {
         guard liveIDs.contains(question.blockID) else { throw PinkhaResearchError.missingBlock }
         let raw = try await store.read(blockID: question.blockID, key: Self.questionsKey)
         var items = try decode([PinkhaOpenQuestion].self, raw: raw, empty: [])
-        guard !items.contains(where: { $0.id == question.id }) else { throw PinkhaResearchError.writeConflict }
+        if let existing = items.first(where: { $0.id == question.id }) {
+            // A native write may have committed before its acknowledgement was
+            // interrupted. Retrying the same draft acknowledges that exact value;
+            // a changed payload with the same id is a conflict, never an upsert.
+            guard try exactQuestion(existing, question) else { throw PinkhaResearchError.writeConflict }
+            return
+        }
         items.append(question)
         try await save(items, blockID: question.blockID, key: Self.questionsKey, expected: raw)
     }
@@ -124,7 +130,8 @@ public final class PinkhaResearchRepository {
         guard let index = items.firstIndex(where: { $0.id == updated.id }) else { throw PinkhaResearchError.missingItem }
         var current = items[index]
         current.blockID = expected.blockID
-        guard current == expected else { throw PinkhaResearchError.writeConflict }
+        if try exactQuestion(current, updated) { return }
+        guard try exactQuestion(current, expected) else { throw PinkhaResearchError.writeConflict }
         items[index] = updated
         try await save(items, blockID: updated.blockID, key: Self.questionsKey, expected: raw)
     }
@@ -136,7 +143,7 @@ public final class PinkhaResearchRepository {
         guard let index = items.firstIndex(where: { $0.id == expected.id }) else { throw PinkhaResearchError.missingItem }
         var current = items[index]
         current.blockID = expected.blockID
-        guard current == expected else { throw PinkhaResearchError.writeConflict }
+        guard try exactQuestion(current, expected) else { throw PinkhaResearchError.writeConflict }
         items.remove(at: index)
         try await save(items, blockID: expected.blockID, key: Self.questionsKey, expected: raw)
     }
@@ -147,6 +154,12 @@ public final class PinkhaResearchRepository {
               item.anchor == nil || item.anchor!.belongsTo(spaceID: spaceID, objectID: objectID) else {
             throw PinkhaResearchError.invalidScope
         }
+    }
+
+    private func exactQuestion(_ lhs: PinkhaOpenQuestion, _ rhs: PinkhaOpenQuestion) throws -> Bool {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return try encoder.encode(lhs) == encoder.encode(rhs)
     }
 
     private struct StoredSource: Codable {

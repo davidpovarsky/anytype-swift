@@ -32,87 +32,117 @@ enum PinkhaLinkedWriting {
         report: @escaping @MainActor (String) -> Void
     ) {
         do { try authorize() } catch { report(error.localizedDescription); return }
-        guard let model = editor.viewModel else { report(Failure.unavailable.localizedDescription); return }
+        guard let model = editor.viewModel, let nativeOwner = model.pinkhaOriginalWriteOwner else {
+            report(Failure.unavailable.localizedDescription); return
+        }
         let document = model.document
         let objectID = document.objectId
         let spaceID = document.spaceId
         let accounts = Container.shared.basicUserInfoStorage()
         let accountID = accounts.usersId
+        let sourceBinding: EditorDocumentWriteSourceBinding
+        do {
+            try nativeOwner.validateDocument(document)
+            sourceBinding = try nativeOwner.childSourceBinding()
+        } catch { report(error.localizedDescription); return }
         // This is only the original picker's single-use selection callback,
         // never a new queue or a replacement native editor operation owner.
         var consumed = false
         model.router.showLinkTo { [weak editor, weak model] selected in
             guard !consumed else { return }
+            let scheduled: EditorDocumentScheduledWrite
+            do {
+                try authorize()
+                try sourceBinding.validate()
+                scheduled = try nativeOwner.scheduleMutation(contextId: objectID)
+            } catch { report(error.localizedDescription); return }
             consumed = true
             Task { @MainActor in
-                var dispatched = false
                 do {
-                    @MainActor func validate() throws {
-                        try authorize()
-                        guard let editor, let model, editor.viewModel === model,
-                              model.document === document, editor.viewIfLoaded?.window != nil,
-                              !accountID.isEmpty, exact(accounts.usersId, accountID),
-                              exact(document.spaceId, spaceID), exact(document.objectId, objectID),
-                              document.isOpened, document.mode.isHandling,
-                              document.permissions.canEditBlocks, !document.isLocked else {
-                            throw Failure.unavailable
+                    let blockID = try await scheduled.run { @MainActor [weak editor, weak model] in
+                        var dispatched = false
+                        do {
+                            @MainActor func validate() throws {
+                                try authorize()
+                                try nativeOwner.validateDocument(document)
+                                try sourceBinding.validate()
+                                guard let editor, let model, editor.viewModel === model,
+                                      model.pinkhaOriginalWriteOwner === nativeOwner,
+                                      model.document === document, editor.viewIfLoaded?.window != nil,
+                                      !accountID.isEmpty, exact(accounts.usersId, accountID),
+                                      exact(document.spaceId, spaceID), exact(document.objectId, objectID),
+                                      document.isOpened, document.mode.isHandling,
+                                      document.permissions.canEditBlocks, !document.isLocked else {
+                                    throw Failure.unavailable
+                                }
+                            }
+                            try validate()
+                            guard exact(selected.spaceId, spaceID), !selected.id.isEmpty,
+                                  !exact(selected.id, objectID) else { throw Failure.unavailable }
+                            // Read the existing manifest only. Linking must not create
+                            // object types, bootstrap schemas or publish another object.
+                            let manifest = try await sourceBinding.performRead(
+                                rpcNames: ["ObjectShow", "ObjectSearch", "ObjectSearchWithMeta"]
+                            ) { @MainActor in
+                                try await PinkhaSpaceManifestStore().loadManifest(spaceId: spaceID)
+                            }
+                            try validate()
+                            guard let manifest, exact(manifest.spaceId, spaceID) else { throw Failure.wrongType }
+                            let supported = [PinkhaSchemaRoles.chiddushKey, PinkhaSchemaRoles.articleKey,
+                                             PinkhaSchemaRoles.researchKey].compactMap { manifest.registeredDocumentTypes[$0] }
+                            let target = try await sourceBinding.performRead(rpcNames: ["ObjectShow"]) { @MainActor in
+                                try await readObject(selected.id, spaceID: spaceID)
+                            }
+                            try validate()
+                            guard let targetRow = target.details.first(where: { exact($0.id, selected.id) }) else {
+                                throw Failure.unavailable
+                            }
+                            let targetDetails = try ObjectDetails(protobufStruct: targetRow.details)
+                            guard exact(targetDetails.spaceId, spaceID), !targetDetails.isDeleted,
+                                  !targetDetails.isArchived, targetDetails.type.contains(where: { supported.contains($0) }) else {
+                                throw Failure.wrongType
+                            }
+                            // Take the insertion destination from the current native
+                            // document immediately before one normal Block.Create.
+                            let current = try await readObject(objectID, spaceID: spaceID)
+                            try validate()
+                            guard let root = current.blocks.first(where: { exact($0.id, objectID) }),
+                                  let row = current.details.first(where: { exact($0.id, objectID) }) else {
+                                throw Failure.unavailable
+                            }
+                            let details = try ObjectDetails(protobufStruct: row.details)
+                            let restrictions = MiddlewareObjectRestrictionsConverter
+                                .convertObjectRestrictions(middlewareRestrictions: current.restrictions).objectRestriction
+                            guard exact(details.spaceId, spaceID), !details.isDeleted, !details.isArchived,
+                                  !details.isReadonly, !restrictions.contains(.blocks) else { throw Failure.unavailable }
+                            let destination = root.childrenIds.last ?? objectID
+                            let position: BlockPosition = root.childrenIds.isEmpty ? .inner : .bottom
+                            let service = Container.shared.blockService()
+                            try validate()
+                            dispatched = true
+                            let blockID = try await service.add(contextId: objectID, targetId: destination,
+                                info: .emptyLink(targetId: selected.id), position: position)
+                            // Never retry an uncertain native mutation. A real readback
+                            // proves the exact newly returned block and target identity.
+                            try validate()
+                            let after = try await readObject(objectID, spaceID: spaceID)
+                            try validate()
+                            guard !blockID.isEmpty, reachable(blockID, root: objectID, blocks: after.blocks),
+                                  let added = after.blocks.first(where: { exact($0.id, blockID) }),
+                                  case .some(.link(let link)) = added.content,
+                                  exact(link.targetBlockID, selected.id) else { throw Failure.unconfirmed }
+                            try await document.update()
+                            try validate()
+                            return blockID
+                        } catch {
+                            if dispatched { throw Failure.unconfirmed }
+                            throw error
                         }
                     }
-                    try validate()
-                    guard exact(selected.spaceId, spaceID), !selected.id.isEmpty,
-                          !exact(selected.id, objectID) else { throw Failure.unavailable }
-                    // Read the existing manifest only. Linking must not create
-                    // object types, bootstrap schemas or publish another object.
-                    let manifest = try await PinkhaSpaceManifestStore().loadManifest(spaceId: spaceID)
-                    try validate()
-                    guard let manifest, exact(manifest.spaceId, spaceID) else { throw Failure.wrongType }
-                    let supported = [PinkhaSchemaRoles.chiddushKey, PinkhaSchemaRoles.articleKey,
-                                     PinkhaSchemaRoles.researchKey].compactMap { manifest.registeredDocumentTypes[$0] }
-                    let target = try await readObject(selected.id, spaceID: spaceID)
-                    try validate()
-                    guard let targetRow = target.details.first(where: { exact($0.id, selected.id) }) else {
-                        throw Failure.unavailable
-                    }
-                    let targetDetails = try ObjectDetails(protobufStruct: targetRow.details)
-                    guard exact(targetDetails.spaceId, spaceID), !targetDetails.isDeleted,
-                          !targetDetails.isArchived, targetDetails.type.contains(where: { supported.contains($0) }) else {
-                        throw Failure.wrongType
-                    }
-                    // Take the insertion destination from the current native
-                    // document immediately before one normal Block.Create.
-                    let current = try await readObject(objectID, spaceID: spaceID)
-                    try validate()
-                    guard let root = current.blocks.first(where: { exact($0.id, objectID) }),
-                          let row = current.details.first(where: { exact($0.id, objectID) }) else {
-                        throw Failure.unavailable
-                    }
-                    let details = try ObjectDetails(protobufStruct: row.details)
-                    let restrictions = MiddlewareObjectRestrictionsConverter
-                        .convertObjectRestrictions(middlewareRestrictions: current.restrictions).objectRestriction
-                    guard exact(details.spaceId, spaceID), !details.isDeleted, !details.isArchived,
-                          !details.isReadonly, !restrictions.contains(.blocks) else { throw Failure.unavailable }
-                    let destination = root.childrenIds.last ?? objectID
-                    let position: BlockPosition = root.childrenIds.isEmpty ? .inner : .bottom
-                    let service = Container.shared.blockService()
-                    try validate()
-                    dispatched = true
-                    let blockID = try await service.add(contextId: objectID, targetId: destination,
-                        info: .emptyLink(targetId: selected.id), position: position)
-                    // Never retry an uncertain native mutation. A real readback
-                    // proves the exact newly returned block and target identity.
-                    try validate()
-                    let after = try await readObject(objectID, spaceID: spaceID)
-                    try validate()
-                    guard !blockID.isEmpty, reachable(blockID, root: objectID, blocks: after.blocks),
-                          let added = after.blocks.first(where: { exact($0.id, blockID) }),
-                          case .some(.link(let link)) = added.content,
-                          exact(link.targetBlockID, selected.id) else { throw Failure.unconfirmed }
-                    try await document.update()
-                    try validate()
                     editor?.revealBlock(blockId: blockID)
                     report(PinkhaAuthoringStrings.text("הקישור נוסף למסמך.", "The link was added to the document."))
                 } catch {
-                    report(dispatched ? Failure.unconfirmed.localizedDescription : error.localizedDescription)
+                    report(error.localizedDescription)
                 }
             }
         }

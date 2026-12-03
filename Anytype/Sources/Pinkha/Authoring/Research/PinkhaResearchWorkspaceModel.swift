@@ -6,6 +6,7 @@ import TorahInspectorCore
 @Observable
 @MainActor
 final class PinkhaResearchWorkspaceModel {
+    private enum Failure: Error { case missingNativeOwner }
     let repository: PinkhaResearchRepository
     let inspectorRepository: TorahInspectorRepository
     let canEdit: () -> Bool
@@ -18,6 +19,7 @@ final class PinkhaResearchWorkspaceModel {
     let openQuestion: (PinkhaOpenQuestion) -> Void
     let openDocument: (TorahRelatedDocument) -> Void
     private let retentionPolicy: ((TorahSourceTransfer) -> Bool)?
+    private let nativeOwner: EditorDocumentWriteOwner?
 
     private(set) var sources: [PinkhaCollectedSource] = []
     private(set) var questions: [PinkhaOpenQuestion] = []
@@ -44,10 +46,11 @@ final class PinkhaResearchWorkspaceModel {
          insertSource: @escaping (TorahSourceTransfer) async throws -> Void,
          openQuestion: @escaping (PinkhaOpenQuestion) -> Void,
          openDocument: @escaping (TorahRelatedDocument) -> Void,
-         retentionPolicy: ((TorahSourceTransfer) -> Bool)? = nil) {
+         retentionPolicy: ((TorahSourceTransfer) -> Bool)? = nil,
+         nativeOwner: EditorDocumentWriteOwner? = nil) {
         self.repository = repository
         self.inspectorRepository = inspectorRepository
-        self.canEdit = canEdit
+        self.canEdit = { nativeOwner?.isRetired == false && canEdit() }
         self.availableSources = availableSources
         self.selectedBlockID = selectedBlockID
         self.selectedAnchor = selectedAnchor
@@ -57,6 +60,7 @@ final class PinkhaResearchWorkspaceModel {
         self.openQuestion = openQuestion
         self.openDocument = openDocument
         self.retentionPolicy = retentionPolicy
+        self.nativeOwner = nativeOwner
     }
 
     var groups: [String] { Array(Set(sources.map(\.group).filter { !$0.isEmpty })).sorted() }
@@ -104,8 +108,11 @@ final class PinkhaResearchWorkspaceModel {
         isLoading = true
         defer { if loadGeneration == generation { isLoading = false } }
         do {
-            let newSources = try await repository.sources()
-            let newQuestions = try await repository.questions()
+            let (newSources, newQuestions) = try await readNative { [repository] in
+                let sources = try await repository.sources()
+                let questions = try await repository.questions()
+                return (sources, questions)
+            }
             try Task.checkCancellation()
             guard loadGeneration == generation else { return }
             sources = newSources
@@ -132,7 +139,9 @@ final class PinkhaResearchWorkspaceModel {
         relatedIsLoading = true
         defer { if relatedGeneration == generation { relatedIsLoading = false } }
         do {
-            let snapshot = try await inspectorRepository.relatedDocuments(for: source.selection, forceRefresh: force)
+            let snapshot = try await readNative { [inspectorRepository] in
+                try await inspectorRepository.relatedDocuments(for: source.selection, forceRefresh: force)
+            }
             try Task.checkCancellation()
             guard relatedGeneration == generation, activeSource?.id == sourceID else { return }
             // A current-Space view never expands another Space's results.
@@ -148,7 +157,7 @@ final class PinkhaResearchWorkspaceModel {
     }
 
     func collect(_ item: TorahAssociationItem) async {
-        await mutate {
+        await mutate(requiredPermissions: [.editRelationValues]) {
             let retained = self.retainedExcerpt(from: item)
             let excerpt = retained.flatMap { self.canRetainExcerpt($0) ? $0 : nil }
             _ = try await self.repository.collect(PinkhaCollectedSource(association: item,
@@ -157,7 +166,7 @@ final class PinkhaResearchWorkspaceModel {
     }
 
     func collect(_ transfer: TorahSourceTransfer, permitsExcerptRetention: Bool) async {
-        await mutate {
+        await mutate(requiredPermissions: [.editRelationValues]) {
             guard !permitsExcerptRetention || self.canRetainExcerpt(transfer) else {
                 throw PinkhaResearchError.excerptRetentionNotAllowed
             }
@@ -220,49 +229,50 @@ final class PinkhaResearchWorkspaceModel {
         var updated = question
         updated.state = question.state == .open ? .resolved : .open
         updated.updatedAt = Date()
-        await mutate { try await self.repository.updateQuestion(updated, expected: question) }
+        let submitted = updated
+        await mutate { try await self.repository.updateQuestion(submitted, expected: question) }
     }
 
     /// Returns only after durable native acknowledgement, so the sheet retains failed drafts.
-    func saveQuestion(text: String, kind: PinkhaQuestionKind, resolution: String,
-                      state: PinkhaQuestionState, expected: PinkhaOpenQuestion?) async throws {
+    func saveQuestion(_ submitted: PinkhaOpenQuestion, expected: PinkhaOpenQuestion?) async throws {
         guard canEdit(), !isSaving else { throw PinkhaResearchError.readOnly }
         isSaving = true
         defer { isSaving = false }
-        if let expected {
-            var updated = expected
-            updated.text = text
-            updated.kind = kind
-            updated.resolution = resolution
-            updated.state = state
-            updated.updatedAt = Date()
-            try await repository.updateQuestion(updated, expected: expected)
-        } else {
-            guard let blockID = selectedBlockID() else { throw PinkhaResearchError.missingBlock }
-            let question = try PinkhaOpenQuestion(spaceID: repository.spaceID, objectID: repository.objectID,
-                blockID: blockID, anchor: selectedAnchor(), text: text, kind: kind,
-                state: state, resolution: resolution)
-            try await repository.addQuestion(question)
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        try await nativeOwner.performMutation(contextId: repository.objectID) { @MainActor [repository] in
+            if let expected { try await repository.updateQuestion(submitted, expected: expected) }
+            else { try await repository.addQuestion(submitted) }
         }
         await reload()
     }
 
     func quote(_ source: PinkhaCollectedSource) async {
         guard let excerpt = source.excerpt else { return }
-        await mutate { try await self.insertSource(excerpt) }
+        await mutate(requiredPermissions: [.editRelationValues]) { try await self.insertSource(excerpt) }
     }
 
-    private func mutate(_ operation: () async throws -> Void) async {
+    private func mutate(requiredPermissions: Set<EditorDocumentWritePermission> = [],
+                        _ operation: @escaping @MainActor @Sendable () async throws -> Void) async {
         guard canEdit(), !isSaving else { error = PinkhaResearchError.readOnly; return }
         isSaving = true
         defer { isSaving = false }
         do {
-            try await operation()
+            guard let nativeOwner else { throw Failure.missingNativeOwner }
+            try await nativeOwner.performMutation(contextId: repository.objectID,
+                requiredPermissions: requiredPermissions, operation: operation)
             await reload()
         } catch is CancellationError {
         } catch {
             self.error = error
         }
+    }
+
+    private func readNative<Value: Sendable>(
+        _ operation: @escaping @MainActor @Sendable () async throws -> Value
+    ) async throws -> Value {
+        guard let nativeOwner else { throw Failure.missingNativeOwner }
+        return try await nativeOwner.performRead(contextId: repository.objectID, spaceId: repository.spaceID,
+            rpcNames: ["ObjectShow", "ObjectSearch", "ObjectSearchWithMeta"], operation: operation)
     }
 
     private func matches(_ value: String) -> Bool {

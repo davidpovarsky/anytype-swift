@@ -87,7 +87,7 @@ struct PinkhaResearchWorkspaceView: View {
             .sheet(isPresented: $showsSourcePicker) {
                 sourcePicker
             }
-            .sheet(isPresented: $showsQuestionEditor) {
+            .sheet(isPresented: $showsQuestionEditor, onDismiss: { Task { await model.reload() } }) {
                 PinkhaResearchQuestionEditor(model: model, expected: editingQuestion)
             }
             .sheet(item: $groupingSource) { source in
@@ -314,6 +314,22 @@ struct PinkhaResearchWorkspaceView: View {
 
 enum PinkhaResearchErrorText {
     static func message(_ error: Error, hebrew: Bool) -> String {
+        if let value = error as? AnytypePinkhaResearchMetadataStore.Failure {
+            switch value {
+            case .writeUncertain:
+                return hebrew ? "לא ניתן לאמת את השמירה. בדוק את המסמך לפני ניסיון נוסף."
+                    : "Saving could not be verified. Check the document before trying again."
+            case .conflict, .readbackFailed:
+                return hebrew ? "המסמך השתנה. רענן כדי להמשיך." : "The document changed. Refresh to continue."
+            case .closedDocument, .wrongScope:
+                return hebrew ? "המסמך השתנה. פתח את כלי הכתיבה מחדש."
+                    : "The document changed. Reopen the writing tools."
+            case .permissionDenied:
+                return hebrew ? "אין כעת הרשאה לשנות את המסמך." : "You cannot currently edit this document."
+            default:
+                break
+            }
+        }
         if let value = error as? PinkhaResearchError {
             switch value {
             case .writeConflict:
@@ -327,6 +343,9 @@ enum PinkhaResearchErrorText {
             default:
                 break
             }
+        }
+        if let localized = error as? LocalizedError, let message = localized.errorDescription {
+            return message
         }
         return hebrew ? "לא ניתן להשלים כעת. נסה שוב." : "Unable to complete this now. Try again."
     }

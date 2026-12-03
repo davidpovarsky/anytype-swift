@@ -141,6 +141,39 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         XCTAssertEqual(questions.first?.resolution, "יישוב ראשון")
     }
 
+    func testQuestionRetryAcknowledgesExactCommittedDraftWithoutDuplicateOrOverwrite() async throws {
+        let (store, _, repository) = try environment()
+        let draft = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+            text: "קושיה שנשמרה", createdAt: Date(timeIntervalSince1970: 4000))
+        store.throwAfterNextWrite = true
+        do {
+            try await repository.addQuestion(draft)
+            XCTFail("The first receipt is deliberately interrupted after persistence.")
+        } catch is ResearchTestStore.InterruptedReceipt {}
+        try await repository.addQuestion(draft)
+        let acknowledged = try await repository.questions()
+        XCTAssertEqual(acknowledged, [draft])
+        var changed = draft
+        changed.text = "changed uncertain draft"
+        do {
+            try await repository.addQuestion(changed)
+            XCTFail("A retry must not overwrite the committed payload with changed text.")
+        } catch {
+            XCTAssertEqual(error as? PinkhaResearchError, .writeConflict)
+        }
+        var resolved = draft
+        resolved.state = .resolved
+        resolved.updatedAt = Date(timeIntervalSince1970: 4001)
+        store.throwAfterNextWrite = true
+        do {
+            try await repository.updateQuestion(resolved, expected: draft)
+            XCTFail("An updated receipt can also be interrupted.")
+        } catch is ResearchTestStore.InterruptedReceipt {}
+        try await repository.updateQuestion(resolved, expected: draft)
+        let final = try await repository.questions()
+        XCTAssertEqual(final, [resolved])
+    }
+
     func testDeletedBlockIsAbsentAndRestoredNativeFieldsRecoverQuestion() async throws {
         let (store, _, repository) = try environment()
         let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1", text: "למה?")
@@ -217,6 +250,8 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
 
 @MainActor
 private final class ResearchTestStore: PinkhaResearchBatchMetadataStore {
+    struct InterruptedReceipt: Error {}
+    var throwAfterNextWrite = false
     var values: [String: [String: String]] = [:]
     var live: Set<String> = ["doc", "p1"]
     var readOnly = false
@@ -234,6 +269,10 @@ private final class ResearchTestStore: PinkhaResearchBatchMetadataStore {
         guard live.contains(blockID) else { throw PinkhaResearchError.missingBlock }
         guard values[blockID]?[key] == expected else { throw PinkhaResearchError.writeConflict }
         values[blockID, default: [:]][key] = replacement
+        if throwAfterNextWrite {
+            throwAfterNextWrite = false
+            throw InterruptedReceipt()
+        }
     }
 
     func liveBlockIDs() async throws -> Set<String> { live }
