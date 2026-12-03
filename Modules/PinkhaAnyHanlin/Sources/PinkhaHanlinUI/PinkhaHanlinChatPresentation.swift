@@ -87,7 +87,16 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
                 appearance: PinkhaHanlinAppearance = .system,
                 hooks: PinkhaHanlinPresentationHooks = .init(),
                 conversationPersistence: PinkhaHanlinConversationPersistence?) throws {
-        try conversationPersistence?.validate(for: host.session)
+        do {
+            try host.validateOriginalSource()
+            try conversationPersistence?.validate(for: host.session)
+            // The supplied factory/validator may synchronously retire the native
+            // source. Never register a presentation under that stale authority.
+            try host.validateOriginalSource()
+        } catch {
+            conversationPersistence?.revoke()
+            throw error
+        }
         self.conversationPersistence = conversationPersistence
         self.host = host
         self.session = host.session

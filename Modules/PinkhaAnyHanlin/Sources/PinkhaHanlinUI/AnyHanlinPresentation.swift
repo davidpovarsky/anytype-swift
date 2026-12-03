@@ -35,7 +35,24 @@ public enum AnyHanlinPresentation {
         conversationID: UUID, locale: Locale = .autoupdatingCurrent,
         creation: AnyHanlinCreationServices? = nil
     ) throws -> PinkhaHanlinChatController {
-        try present(from: presenter, sourceOwner: sourceOwner) { owner in
+        try present(from: presenter, native: native, documents: documents, sourceOwner: sourceOwner,
+                    conversationID: conversationID, locale: locale, creation: creation,
+                    persistenceFactory: nil)
+    }
+
+    /// Authenticated composition of the original modal UI with the same store
+    /// injection already supported by the Inspector's embedded presentation.
+    @discardableResult
+    public static func present(
+        from presenter: UIViewController, native: AnyApplicationSession,
+        documents: AnyEditorDocumentStore,
+        sourceOwner: any AnyHanlinSourcePresentationOwner,
+        conversationID: UUID, locale: Locale = .autoupdatingCurrent,
+        creation: AnyHanlinCreationServices? = nil,
+        persistenceFactory: PinkhaHanlinConversationPersistence.Factory?
+    ) throws -> PinkhaHanlinChatController {
+        try present(from: presenter, sourceOwner: sourceOwner,
+                    persistenceFactory: persistenceFactory) { owner in
             try AnyHanlinHost(native: native, documents: documents, owner: owner,
                 conversationID: conversationID, locale: locale, creation: creation)
         }
@@ -54,10 +71,26 @@ public enum AnyHanlinPresentation {
         creation: AnyHanlinCreationServices,
         hooks: PinkhaHanlinPresentationHooks = .init()
     ) throws -> PinkhaHanlinChatController {
+        try presentForSavingMessages(from: presenter, native: native, documents: documents,
+            client: client, sourceOwner: sourceOwner, conversationID: conversationID,
+            locale: locale, creation: creation, hooks: hooks, persistenceFactory: nil)
+    }
+
+    @discardableResult
+    public static func presentForSavingMessages(
+        from presenter: UIViewController, native: AnyApplicationSession,
+        documents: AnyEditorDocumentStore, client: AnyHTTPClient,
+        sourceOwner: any AnyHanlinSourcePresentationOwner,
+        conversationID: UUID, locale: Locale = .autoupdatingCurrent,
+        creation: AnyHanlinCreationServices,
+        hooks: PinkhaHanlinPresentationHooks = .init(),
+        persistenceFactory: PinkhaHanlinConversationPersistence.Factory?
+    ) throws -> PinkhaHanlinChatController {
         let services = AnyHanlinSaveMessageServices(client: client) {
             try await PinkhaHanlinOriginalMarkdownSavePlanner.convert($0)
         }
-        return try present(from: presenter, sourceOwner: sourceOwner, hooks: hooks) { owner in
+        return try present(from: presenter, sourceOwner: sourceOwner, hooks: hooks,
+                           persistenceFactory: persistenceFactory) { owner in
             try AnyHanlinHost.makeForSavingMessages(native: native, documents: documents,
                 owner: owner, conversationID: conversationID, locale: locale,
                 creation: creation, saveServices: services)
@@ -160,6 +193,7 @@ public enum AnyHanlinPresentation {
     private static func present(from presenter: UIViewController,
         sourceOwner: any AnyHanlinSourcePresentationOwner,
         hooks: PinkhaHanlinPresentationHooks = .init(),
+        persistenceFactory: PinkhaHanlinConversationPersistence.Factory? = nil,
         makeHost: @MainActor (AnyHanlinUIKitOwner) throws -> AnyHanlinHost
     ) throws -> PinkhaHanlinChatController {
         guard presenter.presentedViewController == nil,
@@ -172,7 +206,10 @@ public enum AnyHanlinPresentation {
         let host = try makeHost(owner)
         do {
             let adapter = AnyHanlinUIPresentationHost(host: host, owner: owner)
-            let presentation = try PinkhaHanlinChatPresentation(host: adapter, presenter: presenter, hooks: hooks)
+            try adapter.validateOriginalSource()
+            let persistence = try persistenceFactory?(host.session)
+            let presentation = try PinkhaHanlinChatPresentation(host: adapter, presenter: presenter, hooks: hooks,
+                                                              conversationPersistence: persistence)
             let controller = PinkhaHanlinChatController(presentation: presentation)
             presenter.present(controller, animated: true) { [weak controller, weak presentation] in
                 if controller?.viewIfLoaded?.window == nil { presentation?.invalidate() }
