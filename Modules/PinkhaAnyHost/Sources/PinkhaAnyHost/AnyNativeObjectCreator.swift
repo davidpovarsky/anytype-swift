@@ -152,6 +152,16 @@ public protocol AnyNativeCreationJournaling: Sendable {
     func lookup(_ identity: AnyNativeCreationIdentity) async throws -> AnyNativeCreationState?
 }
 
+extension AnyNativeCreationJournaling {
+    /// Authorization may suspend after reserve. Confirm the same durable owner
+    /// and unresolved intention again at the existing native dispatch boundary.
+    func requireReservedOwnership(_ identity: AnyNativeCreationIdentity) async throws {
+        guard try await lookup(identity) == .reserved else {
+            throw AnyNativeCreationError.writeUncertain
+        }
+    }
+}
+
 public actor AnyNativeObjectCreator {
     public nonisolated let workspace: AnyTorahWorkspace
     private let journal: any AnyNativeCreationJournaling
@@ -321,6 +331,7 @@ public actor AnyNativeObjectCreator {
                     id = try await dispatch(intent) {
                         try fence.check()
                         try await authorize()
+                        try await journal.requireReservedOwnership(intent.identity)
                         try fence.beginDispatch()
                     }
                 }

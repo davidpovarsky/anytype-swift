@@ -305,6 +305,44 @@ final class AnyDestinationMigrationExecutorTests: XCTestCase, @unchecked Sendabl
         let after = await driver.stats(); XCTAssertEqual(after.preparations, stable.preparations)
     }
 
+
+    func testReplacedJournalOwnerAfterCheckpointRefusesNativePreparation() async throws {
+        let plan = try fixturePlan(), parent = try directory()
+        let driver = DestinationFixtureDriver()
+        let replacement = DestinationOwnerReplacement(parent: parent)
+        await expectFailure {
+            _ = try await AnyDestinationMigrationExecutor(journalDirectory: parent, driver: driver,
+                checkpointHook: { _ in try await replacement.replace() })
+                .execute(plan: plan, payloads: { _ in throw FixtureFailure.noPayload },
+                         verifySource: { _ in }, authorize: {})
+        }
+        let observed = await driver.stats()
+        XCTAssertTrue(observed.preparations.isEmpty,
+                      "Losing the original journal lock must refuse before native prepare")
+        let replaced = await replacement.didReplace()
+        XCTAssertTrue(replaced)
+    }
+
+    func testReplacedJournalOwnerDuringAuthorizationRefusesNativePreparation() async throws {
+        let plan = try fixturePlan(), parent = try directory()
+        let driver = DestinationFixtureDriver()
+        let replacement = DestinationOwnerReplacement(parent: parent)
+        await expectFailure {
+            _ = try await AnyDestinationMigrationExecutor(journalDirectory: parent, driver: driver,
+                checkpointHook: { _ in await replacement.arm() })
+                .execute(plan: plan, payloads: { _ in throw FixtureFailure.noPayload },
+                         verifySource: { _ in }, authorize: {
+                             await Task.yield()
+                             try await replacement.replaceIfArmed()
+                         })
+        }
+        let observed = await driver.stats()
+        XCTAssertTrue(observed.preparations.isEmpty,
+                      "An authorization suspension cannot retain authority from a moved owner.lock")
+        let replaced = await replacement.didReplace()
+        XCTAssertTrue(replaced)
+    }
+
     private func directory() throws -> URL {
         let path = FileManager.default.temporaryDirectory.appendingPathComponent("destination-executor-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: path, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
@@ -483,5 +521,33 @@ private actor DestinationFixtureDriver: AnyDestinationNativeDriving {
             value["changeId"] = .string(object)
         }
         value.merge(extra) { _, b in b }; return value
+    }
+}
+
+/// Filesystem/dispatch boundary control only; the native driver above remains a
+/// fixture and this test does not claim multi-client or migration acceptance.
+private actor DestinationOwnerReplacement {
+    private let parent: URL
+    private var armed = false
+    private var replaced = false
+    init(parent: URL) { self.parent = parent }
+    func arm() { armed = true }
+    func didReplace() -> Bool { replaced }
+    func replaceIfArmed() throws {
+        guard armed else { return }
+        try replace()
+    }
+    func replace() throws {
+        guard !replaced else { return }
+        let root = parent.appendingPathComponent("AnyDestinationMigrationV1", isDirectory: true)
+        let directories = try FileManager.default.contentsOfDirectory(at: root,
+            includingPropertiesForKeys: nil)
+        let directory = try XCTUnwrap(directories.first)
+        let lock = directory.appendingPathComponent("owner.lock")
+        try FileManager.default.moveItem(at: lock,
+            to: parent.appendingPathComponent("retained-owner.lock"))
+        XCTAssertTrue(FileManager.default.createFile(atPath: lock.path, contents: Data(),
+            attributes: [.posixPermissions: 0o600]))
+        replaced = true
     }
 }
