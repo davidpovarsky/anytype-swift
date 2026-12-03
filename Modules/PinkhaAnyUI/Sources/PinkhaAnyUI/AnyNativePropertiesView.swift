@@ -19,6 +19,8 @@ private struct AnyPropertyValueSelection: Identifiable {
 public struct AnyNativePropertiesView: View {
     @Bindable private var presentation: AnyDocumentPresentation
     @State private var model: AnyNativePropertyPresentation
+    @State private var importedProperties = AnyNativeImportedPropertiesPresentation()
+    @Environment(\.anyNativeImportedPropertiesSource) private var importedSource
     @State private var editing: AnyPropertyValueSelection?
     @State private var showsCustomization = false
     @State private var propertyChildReservation = AnyNativePropertyChildReservation()
@@ -90,11 +92,15 @@ public struct AnyNativePropertiesView: View {
                         }.accessibilityIdentifier("any-native-property-review")
                     }
                 }
+                if importedSource != nil { importedPropertySection }
                 if model.isSaving { ProgressView(AnyUIErrorText.text("שומר…", "Saving…")) }
             }
             .navigationTitle(AnyUIErrorText.text("מאפיינים", "Properties"))
             .accessibilityIdentifier("any-native-properties-list")
-            .refreshable { await model.load(reviewCurrent: true) }
+            .refreshable {
+                await model.load(reviewCurrent: true)
+                await importedProperties.load()
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
@@ -171,16 +177,56 @@ public struct AnyNativePropertiesView: View {
                 Button(AnyUIErrorText.text("אישור", "OK"), role: .cancel) { model.message = nil }
             } message: { Text(model.message ?? "") }
             .task { model.activate(); await model.load() }
+            .task(id: importedSource?.id) {
+                guard let importedSource else { importedProperties.deactivate(); return }
+                importedProperties.activate(importedSource)
+                await importedProperties.load()
+            }
+            .onChange(of: presentation.isMounted) { _, mounted in
+                if !mounted { importedProperties.deactivate() }
+            }
             .onAppear { presentation.torah.activatePresentationHost(.properties) }
             .onDisappear {
                 // Owned child sheets keep this document policy alive.
                 if !presentation.showsProperties {
                     propertyChildReservation.retire()
                     model.deactivate()
+                    importedProperties.deactivate()
                     presentation.torah.dismissPropertiesPresentation()
                 }
             }
         }
+    }
+
+    private var importedPropertySection: some View {
+        Section {
+            if importedProperties.isLoading {
+                ProgressView()
+                    .accessibilityIdentifier("any-native-imported-properties-loading")
+            } else if let snapshot = importedProperties.snapshot {
+                ForEach(snapshot.values) { value in
+                    LabeledContent(
+                        AnyNativeImportedPropertyDisplay.title(value.role, locale: locale),
+                        value: AnyNativeImportedPropertyDisplay.value(value.originalValue, locale: locale))
+                        .accessibilityIdentifier("any-native-imported-property-" + value.id)
+                }
+            } else if importedProperties.failed {
+                Text(AnyNativeImportedPropertyDisplay.text(
+                    "לא ניתן לטעון את הערכים שנקלטו בייבוא.",
+                    "The original imported values could not be loaded.", locale: locale))
+                Button(AnyNativeImportedPropertyDisplay.text("ניסיון נוסף", "Retry", locale: locale)) {
+                    Task { await importedProperties.load() }
+                }.accessibilityIdentifier("any-native-imported-properties-retry")
+            }
+        } header: {
+            Text(AnyNativeImportedPropertyDisplay.text(
+                "ערכים שנקלטו בייבוא", "Original imported values", locale: locale))
+        } footer: {
+            Text(AnyNativeImportedPropertyDisplay.text(
+                "הערכים שנקלטו מהמסמך המקורי, לקריאה בלבד.",
+                "Values captured from the original document, read-only.", locale: locale))
+        }
+        .accessibilityIdentifier("any-native-imported-properties-section")
     }
 
     private var canPresentPropertyChild: Bool {
