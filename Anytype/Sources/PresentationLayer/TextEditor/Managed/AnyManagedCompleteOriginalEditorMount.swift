@@ -173,7 +173,7 @@ public final class AnyManagedCompleteOriginalEditorMount {
         onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in },
         onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
         onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in },
-        onAssetChange: @escaping @MainActor (AnyManagedOriginalAssetRetainedState) -> Void = { _ in }
+        onAssetChange: @escaping @MainActor (AnyManagedCompleteEditorRetainedState) -> Void = { _ in }
     ) async throws -> AnyManagedCompleteOriginalEditorMount {
         let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace, reference: reference,
             mode: .richAssets, assetEpochCID: epochCID, assetPolicy: assetPolicy)
