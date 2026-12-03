@@ -435,10 +435,10 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
                 guard plan.version == 1, plan.rows.count <= 4096,
                       plan.rows.allSatisfy({ $0 > 0 && $0 <= 1 << 20 }),
                       plan.reservedBytes <= Self.maximumBytes,
-                      (plan.pendingPhase.isEmpty && plan.inputSHA256.isEmpty) ||
+                      try ((plan.pendingPhase.isEmpty && plan.inputSHA256.isEmpty) ||
                         (AnyStructuralManagedAssetContract.roles(value.kind).contains(plan.pendingPhase) &&
-                         plan.inputSHA256 == AnyContentDigest.sha256(try AnyHostCanonical.bytes(
-                            AnyStructuralManagedAssetContract.boundInput(value, workspace: workspace), maximumBytes: 16 << 20))),
+                         plan.inputSHA256 == AnyContentDigest.sha256(AnyHostCanonical.bytes(
+                            AnyStructuralManagedAssetContract.boundInput(value, workspace: workspace), maximumBytes: 16 << 20)))),
                       !Self.terminal(value) else { throw AnyStructuralEditorError.journalUnavailable }
             } else if !Self.terminal(value) { throw AnyStructuralEditorError.journalUnavailable }
         } else if value.assetRetention != nil { throw AnyStructuralEditorError.journalUnavailable }
@@ -448,10 +448,10 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
                 guard plan.version == 1, plan.rows.count <= 4096,
                       plan.rows.allSatisfy({ $0 > 0 && $0 <= 1 << 20 }),
                       plan.reservedBytes <= Self.maximumBytes,
-                      (plan.pendingPhase.isEmpty && plan.inputSHA256.isEmpty) ||
+                      try ((plan.pendingPhase.isEmpty && plan.inputSHA256.isEmpty) ||
                         (AnyStructuralTableRelationContract.roles(value.kind).contains(plan.pendingPhase) &&
-                         plan.inputSHA256 == AnyContentDigest.sha256(try AnyHostCanonical.bytes(
-                            AnyStructuralTableRelationContract.boundInput(value, workspace: workspace), maximumBytes: 16 << 20))),
+                         plan.inputSHA256 == AnyContentDigest.sha256(AnyHostCanonical.bytes(
+                            AnyStructuralTableRelationContract.boundInput(value, workspace: workspace), maximumBytes: 16 << 20)))),
                       !Self.terminal(value) else { throw AnyStructuralEditorError.journalUnavailable }
             } else if !Self.terminal(value) { throw AnyStructuralEditorError.journalUnavailable }
         } else if value.tableRelationRetention != nil { throw AnyStructuralEditorError.journalUnavailable }
