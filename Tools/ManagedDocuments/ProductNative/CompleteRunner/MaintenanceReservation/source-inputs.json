@@ -1,0 +1,209 @@
+{
+  "design": {
+    "bytes": 13500,
+    "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/r5-continuous-maintenance-reservation-design-r1/review.json",
+    "sha256": "6f2331b370c1093eceab7ceae02533e866b2f199b4fa7c9fd318fe60b38a6f16"
+  },
+  "future": {
+    "actualAdmission": null,
+    "actualCapacity": null,
+    "actualDarwinLibprocIdentity": null,
+    "actualHolder": null,
+    "actualNativeHandoff": null,
+    "actualRootRelease": null,
+    "independentReview": null,
+    "publication": null,
+    "rootSourceReview": null
+  },
+  "newSourceFiles": [
+    {
+      "bytes": 11865,
+      "gitMode": "100644",
+      "name": "README.md",
+      "sha256": "e8bef6d5b1c6b2dc587312ac49b965d35c978eec54deb8309a8189055d403f25"
+    },
+    {
+      "bytes": 1005,
+      "gitMode": "100644",
+      "name": "admission.NON-ADMITTED.json",
+      "sha256": "3cab9f8c79c2377ade6394ee2bfec99525ad30d4f12ffe6467d8a051a789f5d5"
+    },
+    {
+      "bytes": 197,
+      "gitMode": "100644",
+      "name": "phase-request.NON-ADMITTED.json",
+      "sha256": "1210b390da6a74d7a1fc1691ec3244a07598b637d9cca82715e984adcf36d04c"
+    },
+    {
+      "bytes": 313,
+      "gitMode": "100644",
+      "name": "release-request.NON-ADMITTED.json",
+      "sha256": "af3d6e197be3e26b73563021254bc67d3548e43232d18709ff1ec658b9257a91"
+    },
+    {
+      "bytes": 28116,
+      "gitMode": "100644",
+      "name": "reserve_maintenance.py",
+      "sha256": "2e8e31e58fe383b182a0270ef8acb5c77b34f86ce5d37e482d837687cb77544d"
+    },
+    {
+      "bytes": 1928,
+      "gitMode": "100644",
+      "name": "root-preflight.NON-OBSERVED.json",
+      "sha256": "a4898aae9567ce23a5c0c54515ecb340d5c55ce5f6307bd30718735e4281d290"
+    },
+    {
+      "bytes": 231,
+      "gitMode": "100644",
+      "name": "root-release-review.NON-REVIEWED.json",
+      "sha256": "5d011c90af6bdc9feb67ee3d9213c5601f0e9b2ed24de5151f96c0fb755f55d4"
+    },
+    {
+      "bytes": 366,
+      "gitMode": "100644",
+      "name": "root-source-review.NON-QUALIFIED.json",
+      "sha256": "034ac82331a7106bb9f2212d1f59be5d6d43d653d079d312d40aaede1e459ee0"
+    },
+    {
+      "bytes": 16497,
+      "gitMode": "100644",
+      "name": "test_reservation.py",
+      "sha256": "7415c97997af2e9531c35177a5131052cd65d2be1899a23b5f98d14e59cf463d"
+    }
+  ],
+  "note": "A pin-only root/peer proof intake found during preliminary root source review was corrected before seal. Current source parses exact original timestamps/operands, fixed 2 GiB peer policy and current owner window. No original production/controller/test bodies or aliases are changed.",
+  "originalConstraints": {
+    "automaticHandoffVerification": false,
+    "cacheAndProducerExclusiveLocks": false,
+    "capacityIntervalSeconds": 2,
+    "finalRecordSeconds": 3,
+    "holderNativeAcceptance": false,
+    "maximumAcquisitionSeconds": 20,
+    "maximumHolderSeconds": 300,
+    "onlyLockMode": "independent non-inheritable legacy SH",
+    "ownCapBytes": 4294967296,
+    "peerAllowanceBytes": 2147483648,
+    "receiptReserveBytes": 16777216,
+    "subprocessCalls": 0,
+    "systemMarginBytes": 4294967296
+  },
+  "parentCommit": "8d52ed39350a5eb31d3a033e29d650b3806d55c1",
+  "parentTree": "7bbbe25ffd4f9ffe7ea14e1d7687f14d86652da8",
+  "primaryDocumentation": [
+    {
+      "facts": [
+        "PROC_PIDTBSDINFO flavor 3",
+        "proc_bsdinfo fixed integer/character field order, kernel start seconds and microseconds"
+      ],
+      "limit": "Published primary header source only; installed Darwin runtime has not been exercised.",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/proc_info.h"
+    },
+    {
+      "facts": [
+        "MAXCOMLEN used by proc_bsdinfo"
+      ],
+      "limit": "Struct size/offset also checked fail-closed at runtime.",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/param.h"
+    },
+    {
+      "facts": [
+        "proc_pidinfo(int,int,uint64_t,void*,int) returns bytes",
+        "Header describes interfaces as subject to change"
+      ],
+      "limit": "Self-only call; no automatic foreign-PID/FD handoff implementation.",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/libproc/libproc.h"
+    },
+    {
+      "facts": [
+        "Independent SH compatibility and EX conflict",
+        "Inherited/duplicated open-file description semantics"
+      ],
+      "limit": "No imported/inherited descriptor is used by this holder.",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/flock.2.html"
+    },
+    {
+      "facts": [
+        "Descriptor non-inheritance"
+      ],
+      "limit": "Explicit set_inheritable(False) and repeated getter checks remain in code.",
+      "url": "https://docs.python.org/3.12/library/os.html#inheritance-of-file-descriptors"
+    }
+  ],
+  "schema": "pro02-maintenance-reservation-source-inputs-v1",
+  "sourceWitnesses": [
+    {
+      "bytes": 33379,
+      "custody": "exact local source body independently rehashed",
+      "path": "/workspace/scratch/0b786099f86d/pro02-control/original_mac_storage_612cb6b3.py",
+      "role": "retainedMacStorageSource",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+    },
+    {
+      "bytes": 17589,
+      "custody": "exact local source body independently rehashed",
+      "path": "/workspace/scratch/0b786099f86d/r5-inventory-r3-supersession-20261203/phase1/source/PreparedInventory/observe_prepared_inventory.py",
+      "role": "observer",
+      "sha256": "f0167e0c6cd5df829fc2337974db4a1bdec58b41e2dee03b7e42e98373fd8bd9"
+    },
+    {
+      "bytes": 7337,
+      "custody": "exact local source body independently rehashed",
+      "path": "/workspace/scratch/0b786099f86d/r5-inventory-r3-supersession-20261203/phase1/source/PreparedInventory/qualify_prepared_inventory.template.py",
+      "role": "externalTerminalQualifier",
+      "sha256": "be630d56ed09718c8ad5a25ce2742267e86d903f7a92c4b6b5671319bc0132db"
+    },
+    {
+      "bytes": 33644,
+      "custody": "exact local source body independently rehashed",
+      "path": "/workspace/scratch/0b786099f86d/r5-inventory-r3-supersession-20261203/phase2-final/source/prepare_r5_admission_inventory_r3.py",
+      "role": "preparer",
+      "sha256": "7f54659850d0e39a5877785b5ceefedb2ade0037373d280a44de885f56457f48"
+    },
+    {
+      "bytes": 21900,
+      "custody": "exact local source body independently rehashed",
+      "path": "/workspace/scratch/0b786099f86d/r5-inventory-r3-supersession-20261203/phase2-final/source/dispatch_r5_inventory_r3.py",
+      "role": "dispatcher",
+      "sha256": "b01dd6340878cf605dc695d10b9a20f926e6961f19420083e09cdb5bd18d6da1"
+    },
+    {
+      "bytes": 44769,
+      "custody": "exact local source body independently rehashed",
+      "path": "/workspace/scratch/0b786099f86d/r5-inventory-r3-supersession-20261203/phase1/source/run_managed_complete.py",
+      "role": "runner",
+      "sha256": "d7001220864327cc625ae35fd85c95a037146367ae3bcb4524205faa2fcfa4a8"
+    },
+    {
+      "bytes": 8654,
+      "custody": "exact local source body independently rehashed",
+      "path": "/workspace/scratch/0b786099f86d/r5-inventory-r3-supersession-20261203/root-static-orchestration-proposal-r1/admit_observer_inventory_r3.with-precheck.template.py",
+      "role": "observerRootCaller",
+      "sha256": "cf22bd6632ad5155715fd11b756476b2569e92131d78e1e7a359da6844284fc0"
+    },
+    {
+      "bytes": 10956,
+      "custody": "exact local source body independently rehashed",
+      "path": "/workspace/scratch/0b786099f86d/r5-inventory-r3-supersession-20261203/root-static-orchestration-proposal-r1/prepare_inputs_once_inventory_r3.template.py",
+      "role": "preparerRootCaller",
+      "sha256": "b73a84099c7ddf8dab64833b463ca64e9e79d5038f1fee1477467feb19c24fa8"
+    }
+  ],
+  "state": "SOURCE_ONLY_NOT_ADMITTED",
+  "tests": [
+    {
+      "bytes": 1500,
+      "methods": 7,
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/maintenance-reservation-tests-r1/result.json",
+      "scope": "Google synthetic temporary advisory-lock and lifetime controls only",
+      "sha256": "d9e01043987ede6f4daf639ef516f16401cdc1087b5196aa01d0bd062e5a93aa"
+    },
+    {
+      "bytes": 3780,
+      "newMethods": 2,
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/maintenance-reservation-tests-r2/result.json",
+      "reusedMethods": 7,
+      "scope": "Only new acquisition-owner and evidence-intake methods; nine evidence-mismatch subcases; no rerun of unchanged seven methods",
+      "sha256": "12aaf591415357e029c45d93b047dbf04d365a94f126e639e9fb1db7e48070af"
+    }
+  ]
+}
