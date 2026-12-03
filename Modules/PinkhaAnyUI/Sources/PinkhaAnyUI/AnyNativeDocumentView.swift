@@ -262,6 +262,10 @@ public struct AnyNativeDocumentView: View {
         .onChange(of: presentation.torah.isSearchPresented) { _, value in
             if value { documentChildReserved = true }
         }
+        .onChange(of: presentation.torah.isInspectorPending) { _, pending in
+            if pending { documentChildReserved = true }
+            else { releaseDocumentChildIfAbsent() }
+        }
         .background { presentation.torahNavigation.documentWitness }
         .environment(\.anyNativeTorahInspectorNavigation, presentation.torahNavigation)
         .disabled(presentation.isNavigating)
@@ -333,7 +337,7 @@ public struct AnyNativeDocumentView: View {
     private var canPresentOwnedChild: Bool {
         AnyNativeDocumentNavigation.canBeginOwnedPresentation(
             isReserved: documentChildReserved,
-            hasInspector: presentation.torah.selection != nil,
+            hasInspector: presentation.torah.selection != nil || presentation.torah.isInspectorPending,
             hasSearch: presentation.torah.isSearchPresented,
             hasNativeChild: presentation.showsProperties || presentation.showsArchiveTransfer || presentation.showsDraftReview || history != nil || showsAttachments,
             isNavigating: presentation.isNavigating)
@@ -347,6 +351,7 @@ public struct AnyNativeDocumentView: View {
 
     private func releaseDocumentChildIfAbsent() {
         guard presentation.torah.selection == nil, !presentation.torah.isSearchPresented,
+              !presentation.torah.isInspectorPending,
               !presentation.showsProperties, !presentation.showsArchiveTransfer,
               !presentation.showsDraftReview, history == nil, !showsAttachments else { return }
         documentChildReserved = false

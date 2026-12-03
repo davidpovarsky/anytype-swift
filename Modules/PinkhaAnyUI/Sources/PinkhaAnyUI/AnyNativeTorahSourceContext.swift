@@ -14,6 +14,7 @@ struct AnyNativeTorahSourceContext {
     let ownerID: String
     let allowNetwork: Bool
     let validation: @MainActor @Sendable () throws -> Void
+    let prepare: @MainActor @Sendable () async throws -> Void
     let availability: @MainActor @Sendable () async throws -> TorahCorpusAvailability
     let resolver: @MainActor @Sendable (TorahInspectorSelection) async throws -> TorahSourceReference
 
@@ -38,6 +39,15 @@ struct AnyNativeTorahSourceContext {
             try lifetime.requireActive()
         }
         validation = validate
+        prepare = {
+            try validate()
+            try await session.perform { lease in
+                try await validate()
+                _ = try await sources.prepare()
+                try await lease.validate()
+            }
+            try validate()
+        }
         availability = {
             try validate()
             let result = try await session.perform { lease in

@@ -253,7 +253,8 @@ public final class AnyDocumentPresentation: Sendable {
             associations: adapter, notesService: notes,
             sourceRegistry: sourceContext?.registry, allowNetwork: sourceContext?.allowNetwork ?? false,
             corpus: sourceContext?.corpus, sourceSearchOwnerID: sourceContext?.ownerID,
-            sourceSearchValidateHost: sourceContext?.validation)
+            sourceSearchValidateHost: sourceContext?.validation,
+            sourcePrepare: sourceContext?.prepare)
         torah.installAssociationEditingPolicy { [weak self] in self?.canMutate == true }
         torah.installInsertionEditingPolicy { [weak self] in self?.canMutate == true }
         torah.installInsertionHandler { [weak self] transfer, target in
