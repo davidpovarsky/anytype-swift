@@ -1,0 +1,93 @@
+{
+  "scope": "Original full generated messages, twelve binary controls and six JSON boundary observations; no native migration claim",
+  "sourceOwner": "pinkha-final01-migration",
+  "executionOwner": "pinkha-final01-native",
+  "startedAtUTC": "2026-12-03T23:04:48.516840+00:00",
+  "sourceSHA256": "41d630d03b65fb57c9832fa8a49dd49b2862bc4fb332a3e70a081fa982ab6389",
+  "ProtobufMessagesSHA256": "1158e940fedb3a5566acbc29063e2a125a7654cc10a2564ae2b6e3089ea2db5e",
+  "moduleSHA256": {
+    "SwiftProtobuf.swiftmodule/arm64-apple-ios-simulator.abi.json": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+    "SwiftProtobuf.swiftmodule/arm64-apple-ios-simulator.swiftmodule": "f2983f696e7070f3014c4132d849d54e84858597ee15f7b02bc5eef0fd8b7080",
+    "SwiftProtobuf.swiftmodule/arm64-apple-ios-simulator.swiftdoc": "a8df5159cf3b16c2a409c0859ca4ef10a53ea9591b4b2ce1e0f7f0e39aa7664e",
+    "ProtobufMessages.swiftmodule/arm64-apple-ios-simulator.abi.json": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+    "ProtobufMessages.swiftmodule/arm64-apple-ios-simulator.swiftmodule": "e4d1ccc91a960f6d4328245b232bb8da8f9807f3d354374bcd0d32f65d3d04e4",
+    "ProtobufMessages.swiftmodule/arm64-apple-ios-simulator.swiftdoc": "76db3036e9098be58ed6563f1f4f485449f7c8400f60fcb829542109f3bd512a"
+  },
+  "commands": [
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-emit-executable",
+        "-target",
+        "arm64-apple-ios18.4-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk",
+        "-I",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime-derived-data/Build/Products/Debug-iphonesimulator",
+        "-F",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime-derived-data/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+        "-F",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime-derived-data/Build/Products/Debug-iphonesimulator",
+        "-framework",
+        "ProtobufMessages",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime-derived-data/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+        "-module-cache-path",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/wire-controls-r1/module-cache",
+        "-Onone",
+        "-v",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/wire-controls-r1/UpstreamIntegrationNameWireControls.swift",
+        "-o",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/wire-controls-r1/upstream-wire-controls"
+      ],
+      "pid": 46895,
+      "log": "compile.log",
+      "exitCode": 0,
+      "seconds": 4.026918542000001,
+      "logSHA256": "8838730a8c1e264309d7dd289637119d45c2502b07d8e13024a04ff800cb9d8f"
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm",
+        "-gU",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/wire-controls-r1/upstream-wire-controls"
+      ],
+      "pid": 46912,
+      "log": "defined-symbols.log",
+      "exitCode": 0,
+      "seconds": 0.031709542000000646,
+      "logSHA256": "4eb2ba2af132168b3bf638e9567331f15962dae337262e293145454a867e78c0"
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/simctl",
+        "spawn",
+        "9956B50F-1AF6-48D2-B12E-05232FCC7222",
+        "/Users/m1/builds/pinkha-final01-native-runtime-20261203/wire-controls-r1/upstream-wire-controls"
+      ],
+      "pid": 46913,
+      "log": "execute.log",
+      "exitCode": 0,
+      "seconds": 0.8582945000000004,
+      "logSHA256": "54f708fec837466637ac95c48f7169ded00419808083a39995cdd58cefe46cf0"
+    }
+  ],
+  "status": "BINARY_PASS_WITH_JSON_LIMITATIONS",
+  "simulator": {
+    "owner": "pinkha-final01-native",
+    "udid": "9956B50F-1AF6-48D2-B12E-05232FCC7222",
+    "name": "Pinkha-Final01-Native-5bb4721",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "createdAt": "2026-12-03T22:37:15.287571+00:00"
+  },
+  "binarySHA256": "8ef7632c620e4152745a80ed3aa302e1d24fa078842e285cdedc52691dd02a9a",
+  "duplicateNativeRuntimeSymbols": [],
+  "observedReportSHA256": "d92914d47aa807a296971c70ea85cde18a1475350c7f8116e75c4daaf5d38e42",
+  "binaryControls": 12,
+  "jsonBoundaryControls": 6,
+  "failed": 0,
+  "finishedAtUTC": "2026-12-03T23:04:53.609774+00:00"
+}
