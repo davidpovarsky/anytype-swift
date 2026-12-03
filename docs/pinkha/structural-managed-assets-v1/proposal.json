@@ -5,8 +5,8 @@
     "commit": "7fa218901fd30d56931903bb315c35dce34517b5",
     "tree": "c07c907cc3cfd2d389a90f37ec3be18480799ea8",
     "sdkTree": "9c362ff208fbe99da79bb2483d8fd69daac5d39d",
-    "worktree": "/mnt/development/projects/pro02-structural-managed-assets-design-20261203",
-    "branch": "experiment/pro02-structural-managed-assets-design-20261203"
+    "worktree": "/mnt/development/projects/pro02-structural-managed-assets-read-proof-design-20261203",
+    "branch": "experiment/pro02-structural-managed-assets-read-proof-design-20261203"
   },
   "scope": {
     "append": "One immutable original managed-asset-v2 record in this same actual managed root.",
@@ -64,7 +64,7 @@
       "Reference preparation/commit/status accepts the exact captured Group and Operation; no client-generated positions, IDs, parent sentinels or CAS refresh.",
       "Insert focus is FocusID empty and FocusBirth 0 until native CID resolution; other operations never invent a future caret offset.",
       "Presentation file accepts any original valid MIME; image requires canonical MIME beginning image/; pdf requires application/pdf. Presentation is not a decoder/security verdict.",
-      "References is always an array, including []; rows match the same Window.Editor.Blocks order/ID/type/content hash. Unsupported/unknown reference shapes use false/null; canonical corruption is an error.",
+      "References is always an array, including []; rows match the SAME Window.Editor.Blocks order/ID/type/content hash. Supported=true additionally requires the exact referenced native CID/raw/payload, original managed-asset-v2 parser and content digest, actual account/Space/object and all six asset metadata values to agree inside that SAME captured root/frontier. A recognized shape or caller witness is insufficient. Unknown, forged, missing or mismatched references remain in canonical Window and yield false/null; actual ACL/root/history/canonical corruption fails the original read.",
       "All external original:<type>@7fa references in this proposal mean exact already-owned source DTOs, not network schema retrieval."
     ],
     "definitionLocation": "#/$defs"
@@ -160,7 +160,8 @@
     "intent": "Canonical bounded AppendInput metadata fingerprints complete upload hash/size, root/account/Space/Store, epoch/seed/frontier/projection and distinct contract. Raw/private payload are never accepted from a wire request.",
     "worker": "Extend original request mode dispatch for asset records and reference Groups; keep original prepare/reserve/commit/status control flow, original worker/Store/LockMigration, native storage and ACL linearization.",
     "noCrossDatasetAtomicity": true,
-    "assetReferenceLifecycle": "Append may succeed while reference capture or commit fails. Retain the original asset and append receipt; do not silently delete it, resend with a new ID, or claim whole-action atomicity."
+    "assetReferenceLifecycle": "Append may succeed while reference capture or commit fails. Retain the original asset and append receipt; do not silently delete it, resend with a new ID, or claim whole-action atomicity.",
+    "journalFormatAllowlist": "Add only the two explicit new contract/grammar pairs to internal/migrationintent/torah_quote.go::structuralGroupJournalFormat.valid(). Keep the four original pairs, canonical encodings and shared operation key unchanged."
   },
   "prepareAndReplay": [
     "Capture is metadata/current-window comparison DATA only, not reservation or signed-envelope admission.",
@@ -191,7 +192,8 @@
     "protectedLineage": "Use original quote rows/effects, semantic bindings and descendant checks. No protected target/ancestor subtree mutation or new reserved marker authority.",
     "topology": "Same-object active target; original native position allocation and parent/cycle validation. New reference blocks are leaves. No final-active-block removal.",
     "oldRoutes": "Old complete-window-v1 and complete-rich-v1 operation sets stay closed; they do not gain managed_asset write capability.",
-    "rendererBoundary": "Native type managed_asset is explicit and distinct from Heart BlockContentFile and ANY Markdown image. UI adaptation must use typed ReferenceValue plus the original managed asset reader; no identifier masquerade."
+    "rendererBoundary": "Native type managed_asset is explicit and distinct from Heart BlockContentFile and ANY Markdown image. UI adaptation must use typed ReferenceValue plus the original managed asset reader; no identifier masquerade.",
+    "typedReadSupport": "Same-capture exact native asset proof as referenceReadValidation, not syntactic compatibility."
   },
   "limits": {
     "uploadContentBytes": 4194304,
@@ -207,7 +209,10 @@
     "allMaximumSizeUploadsSupported": false,
     "futureReferenceCapacityGuaranteedByAppend": false,
     "capacityBehavior": "Refuse before reservation/append when any actual bound fails; do not truncate history, relax limits, add hidden headroom claims or promise a subsequent reference will fit.",
-    "originalLargeAssetBoundary": "The original legacy managed asset cap remains 4 MiB. Its header-only legacy mode scan can read histories outside the complete structural window; that is not structural append authority."
+    "originalLargeAssetBoundary": "The original legacy managed asset cap remains 4 MiB. Its header-only legacy mode scan can read histories outside the complete structural window; that is not structural append authority.",
+    "sourceV1AdditionalMaximumNodes": 2048,
+    "sourceV1AdditionalBoundSource": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_source_structural.go::managedSourceStructuralMaximumNodes",
+    "sourceV1AdditionalBoundSemantics": "The source-v1 final native witness has its own unchanged stricter 2048-node ceiling. Its prospective check refuses a candidate at that bound. The general 4352 history ceiling and small asset bytes do not guarantee source-v1 admission."
   },
   "capabilityProposal": {
     "structuralManagedAssetAppendContract": "pinkha-structural-managed-asset-append-v1",
@@ -244,7 +249,7 @@
     "One changed object/guard selector: valid small native asset and over-bound asset; same-root/current ACL; revocation at durable append; no-reservation on failed preflight; exact lost-ACK/first CID/cold status.",
     "One original Store creation-v2 selector and one source-v1 selector covering new append then separate reference insert/move/remove, unchanged protected/unknown bytes and true original cold read; no whole rich lifecycle replay.",
     "One changed HTTP selector: closed JSON/header/raw-size/hash behavior and separate append/reference status; original routes/fences remain unchanged.",
-    "Typed reference-read changed-risk cases: same snapshot ID/type/hash join, empty array, unsupported false/null, opaque field preservation, no writes on read."
+    "Typed reference-read changed-risk cases: same captured snapshot plus CID/raw/payload/parser/content/six-metadata join; forged/missing/mismatched witness yields false/null with original Window intact; actual ACL/root/history corruption fails; no second recapture; final reader/frontier fence; empty array and original opaque-field preservation. No new journal or native asset write on read."
   ],
   "coordination": {
     "nativeOwner": "/root/managed_identity",
@@ -1154,7 +1159,8 @@
           "pattern": "^[0-9a-f]{64}$"
         },
         "Supported": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "True only for an exact original native managed-asset-v2 record/content witness verified within the same captured root and frontier that produced Window; grants no lease or future availability."
         },
         "Reference": {
           "anyOf": [
@@ -1191,7 +1197,8 @@
             }
           }
         }
-      ]
+      ],
+      "description": "A native same-capture asset proof observation, not merely a recognized JSON shape. Supported=true is permitted only after all referenceReadValidation joins pass. The original canonical Window remains byte-exact for supported and unsupported rows."
     },
     "ReferenceReadResult": {
       "type": "object",
@@ -1216,5 +1223,66 @@
         }
       }
     }
+  },
+  "designRevision": 2,
+  "priorProposal": {
+    "commit": "0371b74dacaab9a999b91540bc442c7c2c5741f3",
+    "proposalBytes": 39899,
+    "proposalSHA256": "2f9d6af4838b7e164cdd7c946ca2223ffb9556acc1722771ca45250faba2fa74",
+    "state": "RETAINED_UNMODIFIED_PROPOSAL_HISTORY"
+  },
+  "referenceReadValidation": {
+    "sameCaptureRequired": true,
+    "publicReadCalls": 1,
+    "secondHistoryCapturePermitted": false,
+    "secondAssetServiceReadPermittedForThisProof": false,
+    "requestMaySupplyAuthority": false,
+    "nativeSeam": {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_read.go",
+      "bytes": 11118,
+      "sha256": "7d9e0ebee76e9d4fba7b1f35bd6c886d0df0339a478458aa71ea006561af1758",
+      "originalEntry": "Object.ReadTorahQuoteInsertions",
+      "minimalRefactor": "Extract its existing locked pipeline into a private typed read-context helper returning the same Window plus retained verified epoch/history, ACL-head and projection-position comparisons. The public original entry keeps its signature, lock, existing validations and output. The new reference reader uses this helper once under the same tree lock; no generic callback/provider or public proof token is added.",
+      "actualOwnedRecords": "The exact epoch.prefix.history.Records captured by verifyStructuralEditorEpochAtTreeLocked: owned Raw/Decrypted bytes plus original authenticated Node metadata; never records fetched from a later view.",
+      "originalStoreBoundary": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/torah_quote.go::Store.ReadTorahQuoteInsertions supplies the existing structuralEditorReadOwner checks, original Store.Get identity and default bounds; the new reader retains these owner checks around the single native call."
+    },
+    "orderedJoins": [
+      "Use original GuardReadyLocked, current-reader ACL fence and managed creation-v2/source-v1 identity checks under the existing object tree lock.",
+      "Run the original epoch/history verification, torahQuoteVerifiedBatch, structuralEditorRefreshLocked and torahQuoteReadObservation once. Retain only their private owned read context while forming the new typed observation.",
+      "For each canonical Window block, rejoin exact ID/type/content SHA and parse the proposed managedAsset field using the existing native canonical anyenc rules. This source witness supplies comparisons only.",
+      "Resolve AssetRecord.ChangeID solely in that captured history record set. Require original signed managed_document_assets DataType, managed-asset-v2 decoded version, one original asset record, and the original scope/creator fields.",
+      "Require witness RawSHA256 and PayloadSHA256 to equal the captured record hashes and actual retained bytes. Decode only those already bounded bytes through original Codec; invoke original managedAssetHandler/parseManagedAsset with content verification, never a new asset parser.",
+      "Join actual signed creator and parsed AccountID to the claimed AccountID; actual captured Space/root to SpaceID/ObjectID; require all six native Asset values fileId, objectId, name, mime, size and sha256 to match exactly. The parser recomputes original asset identity, size and content SHA.",
+      "For source-v1, retain the original source/bootstrap proof checks already performed by the same complete capture and its original managed-source payload verifier. Do not synthesize a caller permission or substitute a later native row.",
+      "After building all rows, repeat the original structural projection-position, captured native frontier/tree-head and current reader-at-the-same-ACL-head fences before releasing the tree lock. Repeat existing Store/owner checks before returning to the bound service."
+    ],
+    "unsupportedRow": {
+      "cases": [
+        "unknown reference contract or keys",
+        "wrong block/reference shape",
+        "claimed CID absent from the otherwise valid captured history",
+        "foreign/wrong dataset or version witness",
+        "wrong raw/payload hash",
+        "wrong account/Space/object",
+        "any mismatched fileId/objectId/name/mime/size/sha256"
+      ],
+      "output": {
+        "Supported": false,
+        "Reference": null
+      },
+      "canonicalWindowChanged": false,
+      "importantDistinction": "An absent claimed reference CID is unsupported DATA. A missing/corrupt ancestor required for the actual native closure is an original history error and cannot be downgraded to an unsupported row."
+    },
+    "wholeReadError": [
+      "original root/signed-history/ACL verification failure",
+      "unavailable or corrupt actual native closure",
+      "canonical block/hash mismatch",
+      "actual native asset corruption detected by the original history/parser",
+      "original current-reader/owner/frontier/projection fence changed"
+    ],
+    "readSideEffects": "No new journal reservation, signed append or asset mutation. Existing original projection refresh semantics remain unchanged.",
+    "historicalWitness": "A witness is not stale merely because newer frontier nodes exist. It remains supported when its exact original asset is valid in this current captured causal closure and all stated joins pass; the asset CID need not itself be a current head.",
+    "contentRetrieval": "A later content request still calls the original bound ManagedDocumentAssets reader, which rechecks actual current reader authority, original native scope and content hash at retrieval. Supported=true grants no read lease, future access or future availability.",
+    "rawOrContentExposure": "The new public read returns the bounded witness/metadata only; native raw envelopes and binary asset bytes remain behind their existing services."
   }
 }

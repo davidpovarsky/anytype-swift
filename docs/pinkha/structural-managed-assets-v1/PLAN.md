@@ -39,6 +39,18 @@ All SDK paths below are relative to `any/.runtime-artifacts/sdk-source/`.
 
 The asset candidate has `Editor=nil` in the original causal representation. It must not be passed as a fabricated editor Group to `BuildPreparedCompleteEditorProjectionBatch`, whose existing contract correctly requires a real editor candidate. The original pure complete/quote fold can verify the future foreign-node closure without publishing it or inventing local native ordering.
 
+## Reference read: native proof from the same capture
+
+`Supported=true` requires more than a recognized `managedAsset` field. Native must verify the referenced CID, exact retained raw/payload hashes, original `managed-asset-v2` parser and content digest, actual account/Space/root, and all six asset metadata values against the **same captured native history** that produced `Window`.
+
+The original `Object.ReadTorahQuoteInsertions` already holds `tree.Lock` while it verifies the epoch, retains `epoch.prefix.history.Records`, constructs the complete Window and performs final position/frontier/reader-ACL checks. The proposed narrow refactor extracts that existing locked pipeline into a private typed read-context helper. The old public read remains behaviorally unchanged. The new sibling reader calls the helper once, joins references against its already-owned Raw/Decrypted records with the original Codec/asset parser, then performs the original final fences before releasing the lock. It does not call the public read twice, issue a second `ReadManagedAsset`, use a later row or accept caller-supplied authority.
+
+Unknown, forged, absent or mismatched reference witnesses remain preserved in the original canonical Window and produce `Supported=false, Reference=null`. Corrupt actual roots/history/assets, missing required ancestry, changed reader authority or failed original fences fail the whole read. Newer frontier nodes alone do not make a historical asset witness stale: its exact record may remain valid in the current closure without being a current head. A later content retrieval still uses the original current-ACL/hash-checked reader; this observation grants no lease or future availability.
+
+The original source-v1 final witness also has a stricter **2,048-node** ceiling in `commitguard/managed_source_structural.go`. Its prospective check remains unchanged. The general 4,352 history-node ceiling and small asset bytes do not establish that a source-v1 candidate fits.
+
+The intended paths also explicitly include `internal/migrationintent/torah_quote.go`, whose existing `structuralGroupJournalFormat.valid()` must admit the two new closed format pairs. All four old pairs and the shared operation key remain unchanged.
+
 ## Proposed wire and sequencing
 
 `proposal.json` is the exact versioned DTO/route/behavior proposal. `native-paths.json` is the intended closed implementation scope, including why each original seam would change. Both are proposals for root review, not proof that those APIs exist.

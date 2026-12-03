@@ -12,6 +12,10 @@
       "boundedDelta": "Two additional closed journal formats/intents at the SAME key and row limits; old canonical bytes unchanged."
     },
     {
+      "path": "any/.runtime-artifacts/sdk-source/internal/migrationintent/torah_quote.go",
+      "boundedDelta": "Only structuralGroupJournalFormat.valid() admits the two explicit new pairs; preserve all four old pairs, canonical bytes and original shared key."
+    },
+    {
       "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_prepared.go",
       "boundedDelta": "Private original request mode dispatch for asset append and asset reference only."
     },
@@ -38,6 +42,10 @@
     {
       "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/guard.go",
       "boundedDelta": "One closed prepared asset mode using the existing AddAll/current-ACL/one-use transaction; forbidden mode combinations remain explicit."
+    },
+    {
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_read.go",
+      "boundedDelta": "Private extraction of existing tree-locked read pipeline so the SAME verified epoch/history/Window is available to the new reference proof join. Original public API, DTO and validations preserved; no second capture or generic callback."
     }
   ],
   "add": [
@@ -109,5 +117,12 @@
     "status/heartbeat/publication"
   ],
   "implementationFilesWritten": [],
-  "testsExecuted": []
+  "testsExecuted": [],
+  "designRevision": 2,
+  "sameCaptureReadDependencies": [
+    "any/.runtime-artifacts/sdk-source/internal/spaceobjects/torah_quote.go",
+    "any/.runtime-artifacts/sdk-source/internal/object/structural_history.go",
+    "any/.runtime-artifacts/sdk-source/internal/object/managed_assets.go",
+    "any/.runtime-artifacts/sdk-source/internal/object/managed_source_assets.go"
+  ]
 }
