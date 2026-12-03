@@ -1,0 +1,78 @@
+name: Current Application Native UI Compiler
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinkha-current-native-ui-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-ui:
+    runs-on: xcode-27
+    timeout-minutes: 85
+    permissions:
+      contents: read
+      actions: read
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - name: Check out exact reviewed compiler controls
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: controls-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Select original Python family
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12.10'
+      - name: Inspect Root-bound current product request
+        id: request
+        run: >-
+          python3 controls-source/Tools/PinkhaHostedNativeUI/run.py
+          --request controls-source/Tools/PinkhaHostedNativeUI/requests/current-native-ui.json
+          --inspect-request
+      - name: Check out exact original Application compiler source
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ steps.request.outputs.app-source }}
+          path: app-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Compile only original current Native UI runner
+        id: compiler
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 controls-source/Tools/PinkhaHostedNativeUI/run.py
+          --request controls-source/Tools/PinkhaHostedNativeUI/requests/current-native-ui.json
+      - name: Preserve original compiler and source evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pinkha-current-native-ui-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: error
+          include-hidden-files: true
+          path: |
+            ${{ runner.temp }}/pinkha-current-native-ui-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
+            ${{ runner.temp }}/pinkha-current-native-ui-${{ github.run_id }}-${{ github.run_attempt }}/native-ui/evidence/
+            ${{ runner.temp }}/pinkha-current-native-ui-${{ github.run_id }}-${{ github.run_attempt }}/native-ui/source/
+            ${{ runner.temp }}/pinkha-current-native-ui-${{ github.run_id }}-${{ github.run_attempt }}/native-ui/Build.xcresult/
+            ${{ runner.temp }}/pinkha-current-native-ui-${{ github.run_id }}-${{ github.run_attempt }}/inputs/product-contract.bound.json
+      - name: Preserve separate whole Native UI products
+        if: success() && steps.compiler.outcome == 'success'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pinkha-current-native-ui-products-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
+          path: ${{ runner.temp }}/pinkha-current-native-ui-${{ github.run_id }}-${{ github.run_attempt }}/native-ui/native-ui-products.tar

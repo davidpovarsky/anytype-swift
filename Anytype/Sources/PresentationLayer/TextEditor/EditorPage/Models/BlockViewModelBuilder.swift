@@ -31,18 +31,13 @@ final class BlockViewModelBuilder {
     private weak var torahSession: TorahEditorSession?
     private var documentMetadataRow: PinkhaDocumentMetadataRowModel?
     
-    @Injected(\.blockTableService)
-    private var tableService: any BlockTableServiceProtocol
-    @Injected(\.detailsService)
-    private var detailsService: any DetailsServiceProtocol
-    @Injected(\.audioSessionService)
-    private var audioSessionService: any AudioSessionServiceProtocol
-    @Injected(\.objectTypeProvider)
-    private var objectTypeProvider: any ObjectTypeProviderProtocol
-    @Injected(\.pasteboardBlockDocumentService)
-    private var pasteboardService: any PasteboardBlockDocumentServiceProtocol
-    @Injected(\.blockService)
-    private var blockService: any BlockServiceProtocol
+    private let tableService: any BlockTableServiceProtocol
+    private let detailsService: any DetailsServiceProtocol
+    private let audioSessionService: any AudioSessionServiceProtocol
+    private let objectTypeProvider: (any ObjectTypeProviderProtocol)?
+    private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
+    private let blockService: any BlockServiceProtocol
+    private let serviceDependencies: EditorPageServiceDependencies?
     
     init(
         document: some BaseDocumentProtocol,
@@ -64,8 +59,24 @@ final class BlockViewModelBuilder {
         mediaBlockActionsProvider: some MediaBlockActionsProviderProtocol,
         editorPageBlocksStateManager: EditorPageBlocksStateManager,
         torahSession: TorahEditorSession? = nil,
-        output: (any EditorPageModuleOutput)?
+        output: (any EditorPageModuleOutput)?,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.serviceDependencies = serviceDependencies
+        self.tableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
+        self.detailsService = serviceDependencies?.detailsService ?? Container.shared.detailsService()
+        self.audioSessionService = serviceDependencies?.audioSessionService ?? Container.shared.audioSessionService()
+        if let serviceDependencies {
+            self.objectTypeProvider = serviceDependencies.objectTypeProvider
+        } else {
+            self.objectTypeProvider = Container.shared.objectTypeProvider()
+        }
+        if let serviceDependencies {
+            self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
+        } else {
+            self.pasteboardService = Container.shared.pasteboardBlockDocumentService()
+        }
+        self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.document = document
         self.handler = handler
         self.router = router
@@ -174,8 +185,10 @@ final class BlockViewModelBuilder {
     }
 
     func buildVirtualTrailingItem(blockId: String, session: some VirtualTrailingBlockSessionProtocol) -> EditorItem? {
+        guard serviceDependencies?.permitsBlockCreation ?? true else { return nil }
         guard let info = infoContainer.get(id: blockId) else { return nil }
-        let blockInformationProvider = BlockModelInfomationProvider(document: document, info: info)
+        let blockInformationProvider = BlockModelInfomationProvider(document: document, info: info,
+            publicationLifetime: serviceDependencies?.blockPublicationLifetime)
         let viewModel = makeTextBlockViewModel(
             info: info,
             blockInformationProvider: blockInformationProvider,
@@ -260,7 +273,8 @@ final class BlockViewModelBuilder {
             reconfigureLiveBlock: { [weak modelsHolder, weak blockCollectionController] blockId in
                 guard let model = modelsHolder?.blocksMapping[blockId] else { return }
                 blockCollectionController?.reconfigure(items: [.block(model)])
-            }
+            },
+            serviceDependencies: serviceDependencies
         )
         let viewModel = TextBlockViewModel(
             document: document,
@@ -298,7 +312,8 @@ final class BlockViewModelBuilder {
         
         let documentId = document.objectId
         let spaceId = document.spaceId
-        let blockInformationProvider = BlockModelInfomationProvider(document: document, info: info)
+        let blockInformationProvider = BlockModelInfomationProvider(document: document, info: info,
+            publicationLifetime: serviceDependencies?.blockPublicationLifetime)
         
         switch info.content {
         case let .text(content):
@@ -449,7 +464,8 @@ final class BlockViewModelBuilder {
             return DataViewBlockViewModel(
                 blockInformationProvider: BlockModelInfomationProvider(
                     document: document,
-                    info: info
+                    info: info,
+                    publicationLifetime: serviceDependencies?.blockPublicationLifetime
                 ),
                 document: document,
                 reloadable: blockCollectionController,

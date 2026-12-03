@@ -1,0 +1,31 @@
+{
+  "contract": "pro02-complete-rich-v1-contract-addendum-r2",
+  "baseContract": {
+    "path": "complete-rich-v1-contract.json",
+    "bytes": 11901,
+    "sha256": "dfdd4b2b9f342f761606c95863df8b1a2d24734979bd36d245a24934526f02a8"
+  },
+  "scope": "SOURCE_AND_NEW_FOCUSED_TESTS_ONLY",
+  "reason": "Actual R1 style preparation was refused by the unchanged original group validator because new written style fields were missing explicit absent-field guards.",
+  "guardClarification": {
+    "wholeGuardDefault": true,
+    "onlyException": "For a rich operation writing a previously absent field, the affected guard uses original Whole=false per-field semantics and adds ExpectedField{Name:<native-derived missing field>, Writer:\"\", Present:false, Value:null}.",
+    "retained": [
+      "every original captured field including exact writer/present/value",
+      "original StateWriter",
+      "exact original expected projection and native frontier CAS",
+      "native deterministic operation-to-Group reconstruction and exact signed Group comparison",
+      "original field count/byte limits",
+      "all other whole guards and old complete-window-v1 unchanged"
+    ],
+    "concurrency": "A later concurrent unknown field outside the captured/written field set is preserved by the original reducer; a competing write to the same previously absent field conflicts. New focused DATA exercises both CID orderings and delivery permutations.",
+    "notClaimed": "The additive per-field guard is not an exact row-cardinality check. Existing reducers and old grammar remain byte-identical."
+  },
+  "knownStyleShape": "Known scalar style keys cannot retain object subtrees under those same names, even when another style key is patched; unknown keys remain exact.",
+  "otherClarifications": {
+    "finalActiveBlockRemoval": "refused; no invented object-root insertion sentinel",
+    "tableOperationsAssetAttachmentRelationEditing": "documentation limitations only, not new emitted capability keys"
+  },
+  "actualRuntimeQualified": false,
+  "publicActivated": false
+}

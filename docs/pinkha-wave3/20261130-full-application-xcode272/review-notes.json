@@ -1,0 +1,105 @@
+{
+  "checksPerformed": "Whole source primary identity joins, full forward/reverse byte splices and AST parsing only. No new optional tests, candidate imports or runtime.",
+  "commandBounds": {
+    "allCommandsUseOriginalRunWhole": true,
+    "countAdded": 7,
+    "existingOverallSeconds": 20400,
+    "maximumTimeChargedToExistingOverallSeconds": 420,
+    "originalColdAllowanceBytes": 32212254720,
+    "originalFloorBytes": 2147483648,
+    "originalReserveBytes": 536870912,
+    "resourceAllowanceEachBytes": 67108864,
+    "timeoutSecondsEach": 60
+  },
+  "historicalEquality": {
+    "basis": "current_inputs.py1cbb",
+    "oldOutcome": "Actual App2 source admission passed under27.0; subsequent full compile failed for ExpoUI/Asset27.2 modules.",
+    "predicate": "receipt.toolchain.swift == current_swift",
+    "successor": "Historical Swift is checked against the original full128-byte27.0 text, and currentSwift is independently checked against actual27.2 observation. No historical typecheck is credited to27.2."
+  },
+  "newCommands": [
+    [
+      "swiftc-version",
+      [
+        "xcrun",
+        "swiftc",
+        "--version"
+      ]
+    ],
+    [
+      "selected-tool-xcodebuild",
+      [
+        "xcrun",
+        "--find",
+        "xcodebuild"
+      ]
+    ],
+    [
+      "selected-tool-swift",
+      [
+        "xcrun",
+        "--find",
+        "swift"
+      ]
+    ],
+    [
+      "selected-tool-swiftc",
+      [
+        "xcrun",
+        "--find",
+        "swiftc"
+      ]
+    ],
+    [
+      "selected-simulator-sdk-path",
+      [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ]
+    ],
+    [
+      "selected-simulator-sdk-version",
+      [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ]
+    ],
+    [
+      "selected-simulator-sdk-build",
+      [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-build-version"
+      ]
+    ]
+  ],
+  "newSourceAdmissionProofFields": {
+    "compilerScope.currentApplicationCompiler.observation": "Exact reference to actual application-toolchain.json; no receipt rewriting.",
+    "compilerScope.currentApplicationCompiler.status": "IDENTITY_OBSERVED_FULL_APP_COMPILATION_PENDING",
+    "compilerScope.historicalGenerationAndTypecheck.acceptanceOnConsumerCompilerClaimed": false,
+    "compilerScope.historicalGenerationAndTypecheck.status": "SOURCE_PROVENANCE_REUSED"
+  },
+  "schema": "pinkha-application27.2-review-notes-v1",
+  "scope": "Four operational path proposal; new Application-specific source reader leaves legacy1cbb whole.",
+  "sourceProofCounts": {
+    "literalOperations": 15,
+    "newCallerFunctions": 1,
+    "originalCallerDeclarationsWhole": 33,
+    "originalInputReaderDeclarationsWhole": 18,
+    "pairs": 4,
+    "typedRequestOperations": 2
+  },
+  "toolchainReceipt": {
+    "createdOnlyAfterAllTenIdentityCommandsPass": true,
+    "pathRelativeToEvidence": "application-toolchain.json",
+    "receiptField": "currentToolchain",
+    "retainedInNormalEvidenceUpload": true,
+    "schema": "pinkha-actual-application-toolchain-v1",
+    "toolMetadataNanoseconds": "decimal strings; no lossy JSON number roundtrip"
+  }
+}

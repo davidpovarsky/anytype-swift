@@ -1,0 +1,996 @@
+{
+  "schema": "pinkha-ui02-static-source-qualification-v1",
+  "status": "PASS_WHOLE_SOURCE_MECHANICS_NOT_RUNTIME",
+  "baseCommit": "8eec48246e91fd717b35014e73c00de25d735888",
+  "changedPaths": 7,
+  "splices": 33,
+  "allBeforeBodiesMatchPrimaryGitSHA256": true,
+  "allWholeForwardInverse": true,
+  "functionDeclarationProofs": [
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+      "beforeCount": 26,
+      "afterCount": 26,
+      "unchangedCount": 23,
+      "unchanged": [
+        {
+          "name": "activeDisplayLayoutPreservesComposition",
+          "beforeLine": 249,
+          "afterLine": 251,
+          "sha256": "097a105f9103d9ee7dc40ba08d274380afd7bf34b4d912f609946bb4b523186f"
+        },
+        {
+          "name": "activeIMECompositionIsUntouched",
+          "beforeLine": 288,
+          "afterLine": 290,
+          "sha256": "368d75581f183ad85c5fe6db518a5f91c3e9d5f01d17103fcd86220fbae4aa9f"
+        },
+        {
+          "name": "appLevelHebrewDirectionOverridesDeviceLTR",
+          "beforeLine": 505,
+          "afterLine": 507,
+          "sha256": "c3d1c7a61cb9e8d486504b229befa8b07622de5c05f0c6a7ff345becb6bbb66b"
+        },
+        {
+          "name": "caretObservationIsNotAFocusRequest",
+          "beforeLine": 14,
+          "afterLine": 14,
+          "sha256": "a0f82a8be9e2fc18ef682bbd334822a343ece87209bcf64f91293a9652363a8b"
+        },
+        {
+          "name": "darkPixelBounds",
+          "beforeLine": 220,
+          "afterLine": 222,
+          "sha256": "80c33c9b6e1ef82818820cb2667bc1b4612b928e1d60338568bd4b7d48c39fdf"
+        },
+        {
+          "name": "editingPreparationRestoresTypingDefaults",
+          "beforeLine": 576,
+          "afterLine": 578,
+          "sha256": "7e99b22d2e7c951b881f14d5ffe7603ad99c8ee3a67901c578db9ee3d01bc6a0"
+        },
+        {
+          "name": "emptyToTypingToReturnToNextBlockLifecycle",
+          "beforeLine": 432,
+          "afterLine": 434,
+          "sha256": "a848b705a55b11759a3626eaf2907db96f713892e136fbd2d9d501631c0728eb"
+        },
+        {
+          "name": "expectOnlyPresentationAlignmentChanged",
+          "beforeLine": 189,
+          "afterLine": 191,
+          "sha256": "94e24e2181b97165b8358fa5b75dea39472601e1f9d9b56d78299043171a8965"
+        },
+        {
+          "name": "expectTypingFormattingPreserved",
+          "beforeLine": 206,
+          "afterLine": 208,
+          "sha256": "35de661cb3096ab93dbb8f2b61d4c2ad3b2dcbd175938ec550a6efd8cda6f47c"
+        },
+        {
+          "name": "explicitAlignmentWins",
+          "beforeLine": 393,
+          "afterLine": 395,
+          "sha256": "a110a50a78d321e774658a9a3329d3fe22e942fb311e9b3a9729a80d9a45d30e"
+        },
+        {
+          "name": "ignoringAlignment",
+          "beforeLine": 194,
+          "afterLine": 196,
+          "sha256": "dc5883e238196b69e1a2527fa34e90d77aedd627fb471febb2823f48d9f60365"
+        },
+        {
+          "name": "makeDocument",
+          "beforeLine": 832,
+          "afterLine": 834,
+          "sha256": "f2ea088c27fa5f4d2114c50b9ce6d13de97c29e3495acbb2dcbebc39d4ccc532"
+        },
+        {
+          "name": "makeInfo",
+          "beforeLine": 851,
+          "afterLine": 853,
+          "sha256": "4879d33ae0c318d3e4b652bd68ec92ce759fd649d3a6e299529e4b1632872a4a"
+        },
+        {
+          "name": "nativeBeginAndInsertionRestoreEmptyDirection",
+          "beforeLine": 746,
+          "afterLine": 748,
+          "sha256": "55a25d5136207eabf8b3fb527c522340579ff80b15fc489068e0fc8681ce8da6"
+        },
+        {
+          "name": "nativeFocusRestoresEmptyDirection",
+          "beforeLine": 693,
+          "afterLine": 695,
+          "sha256": "dcfcfd00ab7f721ac789735db80de783c819da4a246299c9eb2e045f3556f25c"
+        },
+        {
+          "name": "nativeRowAttachmentProbe",
+          "beforeLine": 604,
+          "afterLine": 606,
+          "sha256": "c622252d938e425502c068ddf4fd804f71823b061b506fd3bfb5f2b85a10f801"
+        },
+        {
+          "name": "oldAutomaticMarkerUsesCurrentLanguage",
+          "beforeLine": 409,
+          "afterLine": 411,
+          "sha256": "c24fe063a247832fc60a10fcc3f6641b73b3e4b5c82de59282a160951f9d47d1"
+        },
+        {
+          "name": "oppositeDirectionContainersIsolateTextViews",
+          "beforeLine": 528,
+          "afterLine": 530,
+          "sha256": "dc68826b15985e4223036ae8037134c37463199f5b9013bc993589b03b5bf707"
+        },
+        {
+          "name": "ordinaryDocumentsAreNotGated",
+          "beforeLine": 361,
+          "afterLine": 363,
+          "sha256": "f6d96765b1410b041eb9cb1bc213de23406566e5c111a48088db99d53abfbc7f"
+        },
+        {
+          "name": "placeholderAndCaretAlignment",
+          "beforeLine": 322,
+          "afterLine": 324,
+          "sha256": "f89edbf3137ffa6a64c00080626e9648f94fdb069a3d24bf9fc8ec4944eb3746"
+        },
+        {
+          "name": "reset",
+          "beforeLine": 880,
+          "afterLine": 882,
+          "sha256": "7a2cf55c7f67101088790c440af318d353d556103370252d6389ec03877c636f"
+        },
+        {
+          "name": "textStorage",
+          "beforeLine": 890,
+          "afterLine": 892,
+          "sha256": "d76231909ce6c8c0e4fe6ae40fef8686345bb831028ee0ed6e6b90dffb5f2000"
+        },
+        {
+          "name": "textViewDidChange",
+          "beforeLine": 886,
+          "afterLine": 888,
+          "sha256": "1e9dde133bb7c1647385bc828862cfdf445b948f0eb13abfc8f0d28f2e0f166b"
+        }
+      ],
+      "changed": [
+        {
+          "name": "contentDirectionAndDefaultAlignmentAreIndependent",
+          "beforeLines": [
+            378,
+            390
+          ],
+          "afterLines": [
+            380,
+            392
+          ]
+        },
+        {
+          "name": "languageRenderingIsDisplayOnly",
+          "beforeLines": [
+            36,
+            105
+          ],
+          "afterLines": [
+            36,
+            106
+          ]
+        },
+        {
+          "name": "nativeGlyphRenderingAndHitTesting",
+          "beforeLines": [
+            109,
+            183
+          ],
+          "afterLines": [
+            110,
+            185
+          ]
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "proofScope": "Literal bounded Swift function declaration equality only; not Swift AST, typecheck or execution"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+      "beforeCount": 12,
+      "afterCount": 12,
+      "unchangedCount": 11,
+      "unchanged": [
+        {
+          "name": "apply",
+          "beforeLine": 121,
+          "afterLine": 121,
+          "sha256": "9579ca87b9a2571aa0d63c9248a2471d08907b1fb90991aa4fd9a510f95c0b82"
+        },
+        {
+          "name": "applyDisplayAlignment",
+          "beforeLine": 314,
+          "afterLine": 314,
+          "sha256": "f7223256ef37116630c3c788a2882514b0d42279acd30341ff5275ea54f7642a"
+        },
+        {
+          "name": "detectedDirection",
+          "beforeLine": 172,
+          "afterLine": 172,
+          "sha256": "230a35437d1fcba2107bab0675fe78976f1e0841cd5ce33d6147e8d7d7d33d45"
+        },
+        {
+          "name": "effectiveInterfaceDirection",
+          "beforeLine": 94,
+          "afterLine": 94,
+          "sha256": "eb7c5ceec4739ee518ca835d6d251a6b89208ae5c2f44de7719cd22db64474ba"
+        },
+        {
+          "name": "marker",
+          "beforeLine": 302,
+          "afterLine": 302,
+          "sha256": "81161fe2ed28bfff1bb6ff724bb652883b5c34b97372a394708b83bf8cdbdd7f"
+        },
+        {
+          "name": "prepareForEditing",
+          "beforeLine": 252,
+          "afterLine": 252,
+          "sha256": "0489b5d060824e02419b01119023d0f49aa66e8159bbf9f5c34eed40f3e15581"
+        },
+        {
+          "name": "recordEditingDiagnostics",
+          "beforeLine": 286,
+          "afterLine": 286,
+          "sha256": "13fef9a4d4571754a73f59a18c6772f278441928aa123e5806b7e0ddd7c18a27"
+        },
+        {
+          "name": "refreshAfterAttachment",
+          "beforeLine": 279,
+          "afterLine": 279,
+          "sha256": "4a918aaa5ec3e3d52fe7ca8354745438a7a114e5b606fb7555011d94c08a281a"
+        },
+        {
+          "name": "restoreAfterNativeSelection",
+          "beforeLine": 230,
+          "afterLine": 230,
+          "sha256": "784be32ede9ee6c56b431ed10d77284e12b170b2e76ac28d339b225d1c5684e0"
+        },
+        {
+          "name": "restoringEmptyTypingDirection",
+          "beforeLine": 191,
+          "afterLine": 191,
+          "sha256": "8265fa9176d5b5131cb9d3d8a64d2fd172330a918a18d320f979ffd3ab431d09"
+        },
+        {
+          "name": "visualAlignment",
+          "beforeLine": 310,
+          "afterLine": 310,
+          "sha256": "50afec06199a04c32b286936e8dcabe4cc981c7682f9b068b9021578c2df3241"
+        }
+      ],
+      "changed": [
+        {
+          "name": "context",
+          "beforeLines": [
+            34,
+            90
+          ],
+          "afterLines": [
+            34,
+            90
+          ]
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "proofScope": "Literal bounded Swift function declaration equality only; not Swift AST, typecheck or execution"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeWritingPolicy.swift",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "unchangedCount": 0,
+      "unchanged": [],
+      "changed": [
+        {
+          "name": "resolve",
+          "beforeLines": [
+            8,
+            32
+          ],
+          "afterLines": [
+            10,
+            34
+          ]
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "proofScope": "Literal bounded Swift function declaration equality only; not Swift AST, typecheck or execution"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeWritingPolicyTests.swift",
+      "beforeCount": 6,
+      "afterCount": 8,
+      "unchangedCount": 5,
+      "unchanged": [
+        {
+          "name": "block",
+          "beforeLine": 32,
+          "afterLine": 32,
+          "sha256": "56906e222ed5c564a41d84820943c8b1cfbc4bb0d84300f097accd0f3e7bdcb4"
+        },
+        {
+          "name": "explicitAlignmentAndUnambiguousCenterSurviveLocaleChanges",
+          "beforeLine": 51,
+          "afterLine": 84,
+          "sha256": "544a0a9d071e37dbdc410a49b7eee66a64251c0cc161e60fb409d1b22cd52ff1"
+        },
+        {
+          "name": "explicitNativeDirectionSurvivesEmptyParagraphWithoutChangingAlignmentDefault",
+          "beforeLine": 59,
+          "afterLine": 92,
+          "sha256": "6d71889cf6f8eb5922fc1d817d09c9798ff234efd2b610d803dc06a9433b36b6"
+        },
+        {
+          "name": "nativeCodeNeverTreatsMarkdownOrHTMLAsFormatting",
+          "beforeLine": 10,
+          "afterLine": 10,
+          "sha256": "b68a4d4252b53ece24cb802479ef335617e9e0e8c0d5533d9d5957d3b4b68a99"
+        },
+        {
+          "name": "nativeCodeRejectsSurrogateSplitsAndInlineFormatCommands",
+          "beforeLine": 19,
+          "afterLine": 19,
+          "sha256": "511eceb63d2a002125204d220a9641cbf695668868a176a1779a1801cbc707db"
+        }
+      ],
+      "changed": [
+        {
+          "name": "automaticAlignmentFollowsApplicationWhileContentKeepsOwnDirection",
+          "beforeLines": [
+            42,
+            50
+          ],
+          "afterLines": [
+            42,
+            54
+          ]
+        }
+      ],
+      "added": [
+        {
+          "name": "emptyAndUnresolvedNativeTextUseInterfaceAlignment",
+          "afterLines": [
+            70,
+            83
+          ]
+        },
+        {
+          "name": "nativeBaseDirectionAndAutomaticAlignmentRemainSeparate",
+          "afterLines": [
+            56,
+            68
+          ]
+        }
+      ],
+      "removed": [],
+      "proofScope": "Literal bounded Swift function declaration equality only; not Swift AST, typecheck or execution"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "unchangedCount": 0,
+      "unchanged": [],
+      "changed": [
+        {
+          "name": "resolve",
+          "beforeLines": [
+            65,
+            92
+          ],
+          "afterLines": [
+            65,
+            92
+          ]
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "proofScope": "Literal bounded Swift function declaration equality only; not Swift AST, typecheck or execution"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift",
+      "beforeCount": 7,
+      "afterCount": 9,
+      "unchangedCount": 6,
+      "unchanged": [
+        {
+          "name": "ambiguousLegacyAlignmentIsDisplayOnly",
+          "beforeLine": 61,
+          "afterLine": 101,
+          "sha256": "46fafdf4861da30ac4efc6fae631c04a439c68c9c749951cc9eb9344cc684137"
+        },
+        {
+          "name": "emptyDefaultFollowsApplicationDirection",
+          "beforeLine": 10,
+          "afterLine": 10,
+          "sha256": "48f8196de7625960308f3c205b84cc0e07a0027a62db5bcd98f5dc55a6d562b4"
+        },
+        {
+          "name": "explicitAlignmentWins",
+          "beforeLine": 42,
+          "afterLine": 82,
+          "sha256": "aca4bfceeac6dcc5f9c3b317139865e386921700120baa4d88f8f4dbb0c91f10"
+        },
+        {
+          "name": "multiBlockPrecedenceSequence",
+          "beforeLine": 90,
+          "afterLine": 130,
+          "sha256": "3cf03a5829fbb67873aed6ba8128884cf4268a7c8647d457033171b9a02493ea"
+        },
+        {
+          "name": "resolve",
+          "beforeLine": 134,
+          "afterLine": 174,
+          "sha256": "8f62c93ba364efe78c62f30bae72b3a6e995cd5e5d7f6645ec3e18d27906d99c"
+        },
+        {
+          "name": "unmarkedNonDefaultAlignmentIsPreserved",
+          "beforeLine": 77,
+          "afterLine": 117,
+          "sha256": "2fc617093438854e9b580fc82d01891dbea7785a81045830e5035a7407bf99f0"
+        }
+      ],
+      "changed": [
+        {
+          "name": "contentDirectionDoesNotOwnDefaultAlignment",
+          "beforeLines": [
+            24,
+            34
+          ],
+          "afterLines": [
+            24,
+            41
+          ]
+        }
+      ],
+      "added": [
+        {
+          "name": "emptyContentIgnoresEarlierDetection",
+          "afterLines": [
+            63,
+            74
+          ]
+        },
+        {
+          "name": "unresolvedContentUsesInterfaceDirection",
+          "afterLines": [
+            46,
+            58
+          ]
+        }
+      ],
+      "removed": [],
+      "proofScope": "Literal bounded Swift function declaration equality only; not Swift AST, typecheck or execution"
+    },
+    {
+      "path": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+      "beforeCount": 79,
+      "afterCount": 79,
+      "unchangedCount": 75,
+      "unchanged": [
+        {
+          "name": "assertNativePropertiesPresent",
+          "beforeLine": 930,
+          "afterLine": 931,
+          "sha256": "e2fc23ff162a0070ba1ae25c2ae88b7666cdd05acd57c5d9d5e0612f89cd20c3"
+        },
+        {
+          "name": "assertSetMembers",
+          "beforeLine": 451,
+          "afterLine": 452,
+          "sha256": "8da26d7c89783b7e89020a16845132c533d4fde141bce6dac96bc09a631d2b9e"
+        },
+        {
+          "name": "assertUniversalSetMembers",
+          "beforeLine": 464,
+          "afterLine": 465,
+          "sha256": "997f63a29da1747935d6ee8d9340f84b641526b3a14a6d261c9367153a8a8f87"
+        },
+        {
+          "name": "attach",
+          "beforeLine": 1627,
+          "afterLine": 1642,
+          "sha256": "37f6294ccc4c9b0e8d42cbf914261a775f788f79a980b74234fd60ffc24a0a8c"
+        },
+        {
+          "name": "attachMutationState",
+          "beforeLine": 1917,
+          "afterLine": 1932,
+          "sha256": "e448078d109365351643126f85d4a3d039bd22e953f7f3a0fe4943e960ac31eb"
+        },
+        {
+          "name": "attachPropertiesScreenshot",
+          "beforeLine": 937,
+          "afterLine": 938,
+          "sha256": "ae9926e435e6de2562d8199ce1839eafafae562ed6e074d606ff7cde5d981f68"
+        },
+        {
+          "name": "attachScreenshot",
+          "beforeLine": 1401,
+          "afterLine": 1416,
+          "sha256": "51393d37a8ab2869fc89222846b0840831e79fa7a1da315cf60ebaa9ee881ac1"
+        },
+        {
+          "name": "captureTypeSwitch",
+          "beforeLine": 395,
+          "afterLine": 396,
+          "sha256": "b09dbf5c31a04f9e9396fc344e563f026d15250e236cae8504645a5912719aa6"
+        },
+        {
+          "name": "coldReadMutation",
+          "beforeLine": 1852,
+          "afterLine": 1867,
+          "sha256": "721d02952774009b401b75cffbb458add127e61ac89274ba1510db1e26bd1a1b"
+        },
+        {
+          "name": "createMutationTarget",
+          "beforeLine": 1758,
+          "afterLine": 1773,
+          "sha256": "03969f08bcafa0beee24f4b5e692b1458ab3cfeb92a850f2db994a38bb1668ce"
+        },
+        {
+          "name": "documentTitle",
+          "beforeLine": 1285,
+          "afterLine": 1286,
+          "sha256": "ed2bed609fdea3dc1c83d205d80a6e018882c5b8e9dcd1e2123a13c816efe3c5"
+        },
+        {
+          "name": "editableBody",
+          "beforeLine": 1367,
+          "afterLine": 1382,
+          "sha256": "2fa003e4f7d0b292189be0dd8ce015de66b2349f6c951eb27748196ebaa347ca"
+        },
+        {
+          "name": "editorBody",
+          "beforeLine": 1170,
+          "afterLine": 1171,
+          "sha256": "1a0175755cec0a551e7cde515ddf3e3a747d4c4dd90929de3bdfdde30bb2eee7"
+        },
+        {
+          "name": "editorBody#2",
+          "beforeLine": 1359,
+          "afterLine": 1374,
+          "sha256": "70824bb1b806a4482522ac2ce63bf23e38ef7754a3009d9f4d3436dcc2b2d086"
+        },
+        {
+          "name": "enableNativeColumns",
+          "beforeLine": 486,
+          "afterLine": 487,
+          "sha256": "83b8c6a1090092a4deaf204fd9169f8180afd71b6a0711ffee7f82d499004239"
+        },
+        {
+          "name": "expectNativeValue",
+          "beforeLine": 433,
+          "afterLine": 434,
+          "sha256": "4a0bf82703b636dcfb337e6dc04c92f3ed2a86cb1eb75a83a0d700b1ca651e5b"
+        },
+        {
+          "name": "expectNativeValue#2",
+          "beforeLine": 926,
+          "afterLine": 927,
+          "sha256": "0b4ed16e2db4f452acdd9804a6ef67bc722a8562778aa75fd6f2a5e08928dd41"
+        },
+        {
+          "name": "expectOverflowSources",
+          "beforeLine": 686,
+          "afterLine": 687,
+          "sha256": "6268eaf866cf2f4cc79080f1b4ad5105a608fa4ef2eda4171b2dc2e852f3780b"
+        },
+        {
+          "name": "expectSourceHeader",
+          "beforeLine": 658,
+          "afterLine": 659,
+          "sha256": "06a49227f7449c39cfbe5de881fb4058e0a7e67b0ede1f67f4dfecaeae1123e6"
+        },
+        {
+          "name": "expectTypeSwitchValues",
+          "beforeLine": 311,
+          "afterLine": 312,
+          "sha256": "bafd712f03d39a8d65d064260060f27479e5f176568d64d5c4220a4bcb319c93"
+        },
+        {
+          "name": "failReadiness",
+          "beforeLine": 383,
+          "afterLine": 384,
+          "sha256": "8b7d9561b7c63f0e0a3eed4626d6baa27c31273b68b06a07bda16cdcb7968dc4"
+        },
+        {
+          "name": "failure",
+          "beforeLine": 1622,
+          "afterLine": 1637,
+          "sha256": "6f0371c854184c76b5f5cb5cec5684fac15c895e814d3aa839c2a1ee4cfee128"
+        },
+        {
+          "name": "findNativeValue",
+          "beforeLine": 906,
+          "afterLine": 907,
+          "sha256": "016b700cabb2afbf6cb235ef14b6c94f8f874aa1847c005412fe9731943831ef"
+        },
+        {
+          "name": "hittablePropertyButton",
+          "beforeLine": 411,
+          "afterLine": 412,
+          "sha256": "77b37d78f6077b58be106d36d34b88390faeff75256a7971c340a2bc50ce5d71"
+        },
+        {
+          "name": "launch",
+          "beforeLine": 1321,
+          "afterLine": 1336,
+          "sha256": "90294bbac3b853b48556e89c6c08202d20c3fe1aaa066f62f28013268a8c8402"
+        },
+        {
+          "name": "link",
+          "beforeLine": 880,
+          "afterLine": 881,
+          "sha256": "150f2a03fc6908cbd8c21324fea63804018c59d7eb94719277fb485fae06648e"
+        },
+        {
+          "name": "matches",
+          "beforeLine": 1608,
+          "afterLine": 1623,
+          "sha256": "e48ad7d51d3b5733ad516b5d5d6994ae4d75cfe3a0767e6b93a16417cc51b32a"
+        },
+        {
+          "name": "mutationBody",
+          "beforeLine": 1774,
+          "afterLine": 1789,
+          "sha256": "3bdecc8b4eaab6c17f4701415bce0a756e3c9f90cedec6b322cb80e6059ac831"
+        },
+        {
+          "name": "mutationBody#2",
+          "beforeLine": 1778,
+          "afterLine": 1793,
+          "sha256": "28a3c1f218f5207cec8bd5311873bcd6c865b6dd6f763a319323dde707f252dd"
+        },
+        {
+          "name": "mutationProcessID",
+          "beforeLine": 1866,
+          "afterLine": 1881,
+          "sha256": "08c8378fd5a873393ee852dfd4fe242b4e3978488469bc7d21f2351c6c07f041"
+        },
+        {
+          "name": "mutationRequire",
+          "beforeLine": 1927,
+          "afterLine": 1942,
+          "sha256": "4ab79787cec6cca4ec32f1d9a171fedd4f14dcf7e7cf349d7d1aed6739b1b029"
+        },
+        {
+          "name": "open",
+          "beforeLine": 525,
+          "afterLine": 526,
+          "sha256": "029519deb54537fe48bbe31e3847501fe14bc1cc043a87b493d602205cc7cf7f"
+        },
+        {
+          "name": "openDocumentIfNeeded",
+          "beforeLine": 1233,
+          "afterLine": 1234,
+          "sha256": "5a348d89abd4d1c66bcf279291a0cc4f3bf44c648208ca699614f4bed6de942a"
+        },
+        {
+          "name": "openNativePicker",
+          "beforeLine": 870,
+          "afterLine": 871,
+          "sha256": "c79d82487eec26cf4b90361e9f6157bc95ec3494e143261d2d731d3caa4b2490"
+        },
+        {
+          "name": "openProperties",
+          "beforeLine": 552,
+          "afterLine": 553,
+          "sha256": "e93e5ceb33ead64fc636577f690216b39da5dcdd27dcf979da7878d003e92d6c"
+        },
+        {
+          "name": "openSetSettings",
+          "beforeLine": 474,
+          "afterLine": 475,
+          "sha256": "b8b1a36aa349ab6471c1103dd1750de937e366a7b7b3934bb3abafe933289be8"
+        },
+        {
+          "name": "performInteractiveBack",
+          "beforeLine": 1329,
+          "afterLine": 1344,
+          "sha256": "381932334d90a77b3cb9b8a844076a1f6a12520becbce8a37ad457066d1c0e8c"
+        },
+        {
+          "name": "performMutationHistory",
+          "beforeLine": 1818,
+          "afterLine": 1833,
+          "sha256": "b90b06055044e242d36820f01f5921df1b1934d206942c4c894300d8b5302a1b"
+        },
+        {
+          "name": "propertyTitle",
+          "beforeLine": 573,
+          "afterLine": 574,
+          "sha256": "67ba8212264c5af20d5276471584df4a71932ad24b459569161efbf08a6c8a82"
+        },
+        {
+          "name": "propertyTitle#2",
+          "beforeLine": 863,
+          "afterLine": 864,
+          "sha256": "3c947bc63e38e83c3c2fc956d299b1e140fe45b3adcbf6484ec42f81d649546b"
+        },
+        {
+          "name": "recordMutation",
+          "beforeLine": 1877,
+          "afterLine": 1892,
+          "sha256": "0a32ad6ac0a08208fa1143b8b2bbbb8828530ddad11e966e53fd8d86492763d2"
+        },
+        {
+          "name": "remaining",
+          "beforeLine": 1612,
+          "afterLine": 1627,
+          "sha256": "08a5f7b68c626b98cae7db67857ccf96a93fadc2bc2de4870b08b9751b3cf3f8"
+        },
+        {
+          "name": "reopenProperties",
+          "beforeLine": 829,
+          "afterLine": 830,
+          "sha256": "ab8659f58ba39b0c1fb82dffe2e8be7c7e86a472806f50bb8e967d1dba3d82f4"
+        },
+        {
+          "name": "replaceSourceFilter",
+          "beforeLine": 502,
+          "afterLine": 503,
+          "sha256": "8e775d2026c92b70b5dd71839632615430c410dc978b754940ec41f61893f363"
+        },
+        {
+          "name": "require",
+          "beforeLine": 1618,
+          "afterLine": 1633,
+          "sha256": "2493148b1efd5ba94ff266649c9b0cc7bf59bb047ea77e6a95ae06ea4e7375cb"
+        },
+        {
+          "name": "requireHittable",
+          "beforeLine": 367,
+          "afterLine": 368,
+          "sha256": "8ef841bcf447de80a9f24dcd2343d9a11654c7130e00f073bfda3fd24e64a527"
+        },
+        {
+          "name": "requireMutationFocus",
+          "beforeLine": 1807,
+          "afterLine": 1822,
+          "sha256": "adc80b7a54d2ae1e9cb100b34761df8376476f9c6604c6f13018a19c902dad73"
+        },
+        {
+          "name": "screenshot",
+          "beforeLine": 652,
+          "afterLine": 653,
+          "sha256": "3e0472b38eef8ac1069a666cfb8712d7f52077600b9fd5a509ddb423cfb33251"
+        },
+        {
+          "name": "selectNativeProperty",
+          "beforeLine": 583,
+          "afterLine": 584,
+          "sha256": "8008ed74f47e63f1a14239101721009d63b31b75e77764c64f268dfdd5e41123"
+        },
+        {
+          "name": "selectedCanonicalLabel",
+          "beforeLine": 629,
+          "afterLine": 630,
+          "sha256": "ece6d844f2c8c746b11245f07aa3733ba07cfe3d7765e9c77063115d77139406"
+        },
+        {
+          "name": "setLabel",
+          "beforeLine": 429,
+          "afterLine": 430,
+          "sha256": "8c217d079f8c75c3bcf7b374cd499c29e96830472a80805f03dd28eaf8054015"
+        },
+        {
+          "name": "setPropertySearch",
+          "beforeLine": 403,
+          "afterLine": 404,
+          "sha256": "17a39f894e502a75c2443d3960b4464a28fff8da45a49c752a235bbd5d781650"
+        },
+        {
+          "name": "setUpWithError",
+          "beforeLine": 33,
+          "afterLine": 34,
+          "sha256": "17cb35126fd203d8b89ccf3935407e2bf7419cde62bec1c9418cc41ddd1732dd"
+        },
+        {
+          "name": "setUpWithError#2",
+          "beforeLine": 769,
+          "afterLine": 770,
+          "sha256": "b181b393dddfc6927af2083dd5980031c1e4f1e673762cc6b37893d5e8b3a6ed"
+        },
+        {
+          "name": "setUpWithError#3",
+          "beforeLine": 965,
+          "afterLine": 966,
+          "sha256": "f4bc0f68ab6669ac67cc132d465d4ed6a5420a57de1f001eeba410ea075103bf"
+        },
+        {
+          "name": "tearDownWithError",
+          "beforeLine": 52,
+          "afterLine": 53,
+          "sha256": "06e905c615940a4df6b48aba6f20588555d6fde35628f5d36a04610152da62fa"
+        },
+        {
+          "name": "testAppWideDirectionPersistenceAndInteractiveBack",
+          "beforeLine": 988,
+          "afterLine": 989,
+          "sha256": "dca52d1dd93d3dac10fb2837643e1c75e57f8bfe5f7a68e4ede870d4f6108390"
+        },
+        {
+          "name": "testDocumentSourcesEntryOpensExistingSearch",
+          "beforeLine": 1022,
+          "afterLine": 1023,
+          "sha256": "7455771e5dc0d1c248905d73136c453950b4628df99df5d13af4fb1efd94eeac"
+        },
+        {
+          "name": "testMiddleSplitMergeUndoRedoAndColdReopen",
+          "beforeLine": 1642,
+          "afterLine": 1657,
+          "sha256": "dc56a3f0258f9a690a37785af5c9813d452176580e2d242f3550924e50c2190c"
+        },
+        {
+          "name": "testMultiBlockEnterCreationAndTypingLifecycle",
+          "beforeLine": 1005,
+          "afterLine": 1006,
+          "sha256": "4621498d4b1ae75b342b2a1386fac61732ccaa48d5a85cd99457df867cf86c50"
+        },
+        {
+          "name": "testNativePropertiesPickerChipsSetMembershipAndRelaunch",
+          "beforeLine": 71,
+          "afterLine": 72,
+          "sha256": "60e06e6aa0e8dbc5ae4b442c0be034d74777d0ca425dbea2f64daa1c04fa04d3"
+        },
+        {
+          "name": "testOriginalPropertiesCanonicalLinkUnlinkAndRelaunchForAllWritingTypes",
+          "beforeLine": 792,
+          "afterLine": 793,
+          "sha256": "7d82ec713123f5b90fb2bdb31693e01b585f09a45e772df34e061624ebe23b8b"
+        },
+        {
+          "name": "testPartialRangeReplacementUndoRedoAndColdReopen",
+          "beforeLine": 1709,
+          "afterLine": 1724,
+          "sha256": "75e0be4f37d983a5f7cdf378ed4c8d58d1242b7a1ed7080cbdaebf2395338801"
+        },
+        {
+          "name": "testRemainingNativeSourceFilterEditing",
+          "beforeLine": 232,
+          "afterLine": 233,
+          "sha256": "a737e3b7c6bf396b56bfffec24e5d0b35f40dcc80085f900709c482651015693"
+        },
+        {
+          "name": "testRemainingUniversalTypePickersAndMixedSet",
+          "beforeLine": 250,
+          "afterLine": 251,
+          "sha256": "75dd4c7c70a6a457ae3ad26304ae705f7f69b949225968c0a39c37224c9f6f96"
+        },
+        {
+          "name": "testSourceHeaderSelectionAndOverflow",
+          "beforeLine": 129,
+          "afterLine": 130,
+          "sha256": "4ca7dcd1d48c02f15f71d918b3332b36866e63edd51b0d98d8781a766c5d2798"
+        },
+        {
+          "name": "testUniversalPageNoteCustomPropertiesAndMixedSet",
+          "beforeLine": 159,
+          "afterLine": 160,
+          "sha256": "8ca2f855c18fc5c55c509dbc4d6f6d4fdb246d4c635371df88b67eeeacf9cab1"
+        },
+        {
+          "name": "text",
+          "beforeLine": 1392,
+          "afterLine": 1407,
+          "sha256": "b8dd2a6a682ccca4827daf99e83ea27f87acc2e403d607d4214adbfbf877de4b"
+        },
+        {
+          "name": "typeValueButton",
+          "beforeLine": 318,
+          "afterLine": 319,
+          "sha256": "9d8c5c7144a410253a38c3ec213fc85a7b8f61fde1e4ad76db57ac8801c57068"
+        },
+        {
+          "name": "unlink",
+          "beforeLine": 896,
+          "afterLine": 897,
+          "sha256": "647257ff0c537387ebbed25dbb8e74b624940908e1c57b99497f22598d1b46b6"
+        },
+        {
+          "name": "validateBinding",
+          "beforeLine": 1496,
+          "afterLine": 1511,
+          "sha256": "165d318888ac81160ec88b84ec99b81eaaf4be7a072228d13487c7f95e859d82"
+        },
+        {
+          "name": "waitForMutationSnapshot",
+          "beforeLine": 1788,
+          "afterLine": 1803,
+          "sha256": "5ae0e795a1e459398da38e00fbe531113df7279513fde69ef5ddc07c8c07405f"
+        },
+        {
+          "name": "waitForNavigation",
+          "beforeLine": 1444,
+          "afterLine": 1459,
+          "sha256": "e23372e0999706c935806a5688a6b4c07261a4fa7d5843dd6ac5a31e04bbb487"
+        },
+        {
+          "name": "waitForPinkhaNativeNavigation",
+          "beforeLine": 4,
+          "afterLine": 5,
+          "sha256": "9c87749fa0dafdd7297d0b1eb02d2c9f1ad5ebc1b2c05930b498a879e26dbd63"
+        },
+        {
+          "name": "warningStrings",
+          "beforeLine": 1595,
+          "afterLine": 1610,
+          "sha256": "a831b88b71b2ef8d567b08f12ddf31eacf83ed83ce01d1a81179325ee02efbc9"
+        }
+      ],
+      "changed": [
+        {
+          "name": "assertRuntimeDirection",
+          "beforeLines": [
+            1296,
+            1319
+          ],
+          "afterLines": [
+            1297,
+            1334
+          ]
+        },
+        {
+          "name": "exerciseDocument",
+          "beforeLines": [
+            1178,
+            1231
+          ],
+          "afterLines": [
+            1179,
+            1232
+          ]
+        },
+        {
+          "name": "exerciseMultiBlockEnterLifecycle",
+          "beforeLines": [
+            1115,
+            1168
+          ],
+          "afterLines": [
+            1116,
+            1169
+          ]
+        },
+        {
+          "name": "testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen",
+          "beforeLines": [
+            1052,
+            1113
+          ],
+          "afterLines": [
+            1053,
+            1114
+          ]
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "proofScope": "Literal bounded Swift function declaration equality only; not Swift AST, typecheck or execution"
+    }
+  ],
+  "unchangedDeclarations": 120,
+  "changedDeclarations": 12,
+  "addedDeclarations": 4,
+  "removedDeclarations": 0,
+  "heartAdapterCodeByteIdenticalExceptTwoCommentLines": true,
+  "nativeExplicitBaseDirectionReturnWhole": true,
+  "allStage1FixtureTextAndGestureColdCaretCodeOutsideListedSplicesPreserved": true,
+  "allOriginalTestSelectorNamesPreserved": true,
+  "testsRun": 0,
+  "swiftASTRun": 0,
+  "compilerRun": 0,
+  "simulatorRun": 0,
+  "refsChanged": 0,
+  "semanticReview": "See source-review.json; static reconstruction is not acceptance."
+}

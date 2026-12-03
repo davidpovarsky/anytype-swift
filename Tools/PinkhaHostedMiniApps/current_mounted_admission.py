@@ -39,7 +39,9 @@ LOCK_PATH = "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.
 LOCK_SEED_SHA = "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f"
 MEMBERSHIP_SHA = "ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f"
 UI_GENERATOR_SHA = "7bf69636b42875aa7dd0fa39c11393e02e6760ef502cf68ef47b740f3bd066c0"
-APPLICATION_ADMISSION_SHA = "65ef57a32d07444c341679ff64cd0b0c99c843206d9a9b2b4bf9f46875caa023"
+APPLICATION_ADMISSION_SHA = "3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa"
+APPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'sdkSelector': 'iphonesimulator'}
+HISTORICAL_SWIFT = 'swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n'
 COMPANION_REUSE_SHA = "60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201"
 STAT_FIELDS = ("st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_nlink",
                "st_size", "st_mtime_ns", "st_ctime_ns")
@@ -536,12 +538,47 @@ def native_and_generated(custody, contract, receipt, effective, runtime):
             and str(job["currentTypecheckRunId"]) == str(phase["actualTypecheckRunId"])
                 == str(admission["actualTypecheckRunID"]) == str(contract["swift"]["actualTypecheckRunID"]),
             "Earlier failed generation and fresh typecheck origins were conflated")
-    require(gen["generationOrigin"] == phase["generationOrigin"] == admission["generationOrigin"]
-            and gen["completedGeneration"] == phase["completedGeneration"]
-            and gen["sourceManifestSHA256"] == phase["sourceManifestSHA256"] == job["sourceManifestSHA256"] == NATIVE_SHA
-            and gen["toolchain"]["xcode"].strip() == receipt["toolchain"]["xcode"].strip()
-            and gen["toolchain"]["swift"] == receipt["toolchain"]["swift"],
-            "Genuine generation/typecheck/App compiler identity differs")
+    if contract["app"].get("sourceMode") == "application-v1":
+        # The old typecheck is retained source provenance. Only the independently
+        # authenticated current Application receipt can establish its new compile.
+        require(gen["generationOrigin"] == phase["generationOrigin"] == admission["generationOrigin"]
+                and gen["completedGeneration"] == phase["completedGeneration"]
+                and gen["sourceManifestSHA256"] == phase["sourceManifestSHA256"] == job["sourceManifestSHA256"] == NATIVE_SHA
+                and gen["toolchain"]["xcode"].strip() == "Xcode 27.0\nBuild version 27A266a"
+                and gen["toolchain"]["swift"] == HISTORICAL_SWIFT,
+                "Literal historical 27.0 generation/typecheck source provenance differs")
+        reference = receipt["currentToolchain"]
+        require(reference["path"] == contract["app"]["originalEvidenceRoot"] + "/application-toolchain.json",
+                "This Application run's original toolchain record is required")
+        observed = custody.json(reference, 65536)
+        require(observed["schema"] == "pinkha-actual-application-toolchain-v1"
+                and observed["status"] == "PASS_ACTUAL_SELECTED_TOOLCHAIN_NOT_COMPILATION"
+                and observed["sourceCommit"] == receipt["sourceCommit"]
+                and observed["workflowRun"] == receipt["workflowRun"]
+                and observed["workflowAttempt"] == receipt["workflowAttempt"]
+                and observed["developerDir"] == APPLICATION_TOOLCHAIN["developerDir"]
+                and observed["xcode"] == receipt["toolchain"]["xcode"] == APPLICATION_TOOLCHAIN["xcodeVersion"]
+                and observed["swift"] == observed["swiftc"] == receipt["toolchain"]["swift"] == APPLICATION_TOOLCHAIN["swiftVersion"]
+                and observed["physicalToolsInSelectedDeveloper"] is True
+                and observed["sdk"]["physicalPathInSelectedDeveloper"] is True,
+                "Independent current 27.2 Application compiler provenance differs")
+        require(admission["compilerScope"] == {
+            "historicalGenerationAndTypecheck": {
+                "status": "SOURCE_PROVENANCE_REUSED", "toolchain": gen["toolchain"],
+                "typecheckRunId": str(contract["swift"]["actualTypecheckRunID"]),
+                "acceptanceOnConsumerCompilerClaimed": False},
+            "currentApplicationCompiler": {
+                "status": "IDENTITY_OBSERVED_FULL_APP_COMPILATION_PENDING", "observation": reference,
+                "generatedSourceBytesAndDependenciesChanged": False, "historicalTypecheckRecredited": False,
+                "generatorInvocations": 0}},
+            "Original generation-admission scope cannot become new-compiler typecheck acceptance")
+    else:
+        require(gen["generationOrigin"] == phase["generationOrigin"] == admission["generationOrigin"]
+                and gen["completedGeneration"] == phase["completedGeneration"]
+                and gen["sourceManifestSHA256"] == phase["sourceManifestSHA256"] == job["sourceManifestSHA256"] == NATIVE_SHA
+                and gen["toolchain"]["xcode"].strip() == receipt["toolchain"]["xcode"].strip()
+                and gen["toolchain"]["swift"] == receipt["toolchain"]["swift"],
+                "Genuine generation/typecheck/App compiler identity differs")
     for key in ("receipt", "generatedSourceMap", "phaseClosure", "jobReceipt"):
         require(generated_refs[key] == admission["originals"][key], "Swift retained original reference differs")
     for key, reference in admission["originals"].items():
@@ -592,7 +629,8 @@ def native_and_generated(custody, contract, receipt, effective, runtime):
         "nativeFrameworkInventoryEntries": len(inventory), "nativeSameRun": product["sameRun"],
         "generatedSwift": {"actualTypecheckRunID": admission["actualTypecheckRunID"],
             "generationOrigin": admission["generationOrigin"], "selectedSourceCount": len(mapped),
-            "protectedCurrentCount": 19, "runtimeProfileFollower": follower},
+            "protectedCurrentCount": 19, "runtimeProfileFollower": follower,
+            **({"compilerScope": admission["compilerScope"]} if contract["app"].get("sourceMode") == "application-v1" else {})},
         "nativeHTTPAcceptanceReused": False, "InvocationNativeLinkClaimed": False}
 
 def sdk_materialization(custody, receipt, contract, command_root):

@@ -1,0 +1,47 @@
+{
+  "schema": "pinkha-existing-browser-apple-portal-availability-v1",
+  "requestID": "XQ2TUWC284",
+  "scope": "Only an already open matching Apple Developer portal tab in the originating connected browser; no navigation/login/account switch permitted.",
+  "skill": "browser:control-browser (c7/control-browser)",
+  "attempts": 1,
+  "entryPoint": "Browser plugin setupBrowserRuntime → browsers.get('extension') → documentation",
+  "providerOriginal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again."
+      }
+    ],
+    "structuredContent": {
+      "error": {
+        "message": "Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again."
+      },
+      "error_code": "UNKNOWN"
+    },
+    "isError": true
+  },
+  "outcome": "BLOCKED_BEFORE_TAB_INVENTORY",
+  "literalBoundary": "Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again.",
+  "tabInventoryObserved": false,
+  "matchingPortalTabObserved": false,
+  "authenticatedAppleAccountObserved": false,
+  "portalRequestStatus": "UNKNOWN",
+  "portalStatusObservedAt": null,
+  "actions": {
+    "newTabs": 0,
+    "navigations": 0,
+    "login": 0,
+    "accountSwitch": 0,
+    "credentialsMoved": 0,
+    "portalMutation": 0,
+    "notificationSend": 0,
+    "takeover": 0,
+    "cloudBrowserFallback": 0,
+    "MacSentinelCommands": 0,
+    "AppleAPIRefresh": 0,
+    "retries": 0
+  },
+  "interpretation": "This is a browser-context availability failure. It establishes neither absence of an Apple tab nor approval/denial of the Multicast request. The separate active-profile entitlement observation remains distinct.",
+  "recordedUTC": "2026-11-30 19:32:02 UTC",
+  "observationTimestamp": "Provider result contains no wall-clock timestamp; recordedUTC is the subsequent seal time."
+}

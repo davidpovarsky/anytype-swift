@@ -1,0 +1,90 @@
+{
+  "schema": "pinkha-ui02-validation-plan-v1",
+  "status": "NOT_RUN_NO_EXECUTION_GRANT",
+  "sourceOnly": true,
+  "newMethods": [
+    {
+      "target": "PinkhaKitTests",
+      "suite": "PinkhaWritingDirectionPolicyTests",
+      "method": "unresolvedContentUsesInterfaceDirection(direction:)",
+      "cases": 2
+    },
+    {
+      "target": "PinkhaKitTests",
+      "suite": "PinkhaWritingDirectionPolicyTests",
+      "method": "emptyContentIgnoresEarlierDetection(direction:)",
+      "cases": 2
+    },
+    {
+      "target": "PinkhaAnyUITests",
+      "suite": "AnyNativeWritingPolicyTests",
+      "method": "nativeBaseDirectionAndAutomaticAlignmentRemainSeparate(contentIsRTL:)",
+      "cases": 2
+    },
+    {
+      "target": "PinkhaAnyUITests",
+      "suite": "AnyNativeWritingPolicyTests",
+      "method": "emptyAndUnresolvedNativeTextUseInterfaceAlignment(interfaceIsRTL:)",
+      "cases": 2
+    }
+  ],
+  "changedExistingMethods": [
+    {
+      "target": "PinkhaKitTests",
+      "suite": "PinkhaWritingDirectionPolicyTests",
+      "method": "contentDirectionDoesNotOwnDefaultAlignment()",
+      "cases": 1,
+      "internalInputCombinations": 16
+    },
+    {
+      "target": "PinkhaAnyUITests",
+      "suite": "AnyNativeWritingPolicyTests",
+      "method": "automaticAlignmentFollowsApplicationWhileContentKeepsOwnDirection()",
+      "cases": 1
+    },
+    {
+      "target": "AnytypeTests",
+      "suite": "PinkhaTextDirectionUIKitAdapterTests",
+      "method": "languageRenderingIsDisplayOnly()",
+      "cases": 1
+    },
+    {
+      "target": "AnytypeTests",
+      "suite": "PinkhaTextDirectionUIKitAdapterTests",
+      "method": "nativeGlyphRenderingAndHitTesting(hostUsesRight:text:)",
+      "cases": 4
+    },
+    {
+      "target": "AnytypeTests",
+      "suite": "PinkhaTextDirectionUIKitAdapterTests",
+      "method": "contentDirectionAndDefaultAlignmentAreIndependent()",
+      "cases": 1
+    }
+  ],
+  "totals": {
+    "newMethods": 4,
+    "newDeclaredCases": 8,
+    "changedExistingComponentMethods": 5,
+    "changedExistingDeclaredCases": 8,
+    "componentMethods": 9,
+    "componentDeclaredCases": 16,
+    "internalLoopIterationsAreNotAdditionalTestCases": true
+  },
+  "currentOriginalUIJourneysAffected": [
+    "PinkhaStage1AcceptanceUITests/testAppWideDirectionPersistenceAndInteractiveBack",
+    "PinkhaStage1AcceptanceUITests/testMultiBlockEnterCreationAndTypingLifecycle",
+    "PinkhaStage1AcceptanceUITests/testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen"
+  ],
+  "unchangedSelectedUIJourney": "PinkhaStage1AcceptanceUITests/testDocumentSourcesEntryOpensExistingSearch",
+  "preservedRegressionBodies": [
+    "PinkhaWritingDirectionPolicyTests/explicitAlignmentWins",
+    "PinkhaWritingDirectionPolicyTests/unmarkedNonDefaultAlignmentIsPreserved",
+    "AnyNativeWritingPolicyTests/explicitAlignmentAndUnambiguousCenterSurviveLocaleChanges",
+    "AnyNativeWritingPolicyTests/explicitNativeDirectionSurvivesEmptyParagraphWithoutChangingAlignmentDefault",
+    "PinkhaTextDirectionUIKitAdapterTests/activeDisplayLayoutPreservesComposition",
+    "PinkhaTextDirectionUIKitAdapterTests/activeIMECompositionIsUntouched",
+    "PinkhaTextDirectionPersistenceTests/languageRenderingProducesZeroWrites",
+    "Entire AnyNativeEmptyParagraphDirectionTests and AnyNativeTextRendererTests original bodies"
+  ],
+  "executionPolicy": "Root selects a finite meaningful regression/changed-method route on genuine current products. This plan does not dispatch, grant replay of accepted unrelated methods, or shorten any existing journey timeout."
+}

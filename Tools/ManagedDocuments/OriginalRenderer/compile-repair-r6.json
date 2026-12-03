@@ -1,0 +1,26 @@
+{
+  "schema": "pro02-original-renderer-compile-repair/1",
+  "inputSourceCommit": "a42aaf941c291e4f712beae452722cd092d0ae1d",
+  "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "priorGate": {
+    "name": "original-framework-r5",
+    "compileExitCode": 65,
+    "testCount": 0,
+    "logSHA256": "f992da8fcd48c6558ce35ccb6b619f778554cc33641fbc2c30ec1ea007e2e9ca",
+    "error": "ambiguous SwiftUI if overload at ObjectPropertyListView lines43 and90"
+  },
+  "changedSource": {
+    "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListView.swift",
+    "beforeSHA256": "d98782bed9ee0cc91fa64783f6d0b7e518809103634ecdc5c7c4044fa6b6eb54",
+    "afterSHA256": "51223e9a9d589b41d60c5865eac10b3253c4eee08ca247cc8814be30f3d14aaa"
+  },
+  "selectedOriginalImplementation": {
+    "path": "Modules/DesignKit/Sources/DesignKit/SystemExtensions/View+LogicOperators.swift",
+    "sha256": "d9a37ed9580e29c4765aa788325b22b1a700d1709255292497f94e44294c6cc3",
+    "signature": "if(_ condition: Bool, transform: (Self) -> Transform)"
+  },
+  "reason": "Explicit transform label selects the unchanged original DesignKit overload rather than imported unlabeled Expo/Hanlin variants.",
+  "supplierCodeChanged": false,
+  "nativeRebuilt": false,
+  "qualification": "SOURCE_ONLY_PENDING_INCREMENTAL_COMPILE"
+}

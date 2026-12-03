@@ -80,9 +80,9 @@ struct SetLayoutSettingsView: View {
         VStack(spacing: 0) {
             ForEach(model.settings) { setting in
                 settingContent(setting)
-                    .if(model.settings.last != setting) {
+                    .if(model.settings.last != setting, transform: {
                         $0.divider()
-                    }
+                    })
             }
         }
     }

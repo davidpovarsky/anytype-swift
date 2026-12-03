@@ -1,0 +1,227 @@
+{
+  "schema": "pinkha-ui02-five-retention-operations-v1",
+  "sourceBase": "f7ce4474e94c9afe9456c5a51f64f03d7347f6d5",
+  "path": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+  "mode": "100644",
+  "before": {
+    "bytes": 267028,
+    "sha256": "6a09fac4cc1d58baf8cb5d03382f2579f54abea9a20ac2f347047cb21eed34dc",
+    "gitBlob": "6ecac5c7c4e97eb531668d965c558aea26a25189"
+  },
+  "after": {
+    "bytes": 272239,
+    "sha256": "0b2d4054523c1dc949252eb631bd898042b149760e90480b80d3936e5ab8a334",
+    "gitBlob": "ddd2417edc4eee6aaa7e598f97caefb182cb68a2"
+  },
+  "semanticOperations": [
+    {
+      "operation": "replace-existing-row",
+      "index": 5,
+      "before": {
+        "kind": "refactor",
+        "from": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+        "to": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+        "baselineBlob": "964c291053ac7aabb67ea759171967198ae45b50",
+        "replacementBlob": "3a502235a2337e9a3cc61a363dcaf4362322c407",
+        "inheritedSourceCommit": "a05088b98844bba30f90b794effb8cf579e2ef08",
+        "inheritedSourceBlob": "3a502235a2337e9a3cc61a363dcaf4362322c407",
+        "reason": "Retain the exact old-engine UIKit, fixture, runtime-pair or shared dependency correction from its active work lane.",
+        "sharedSources": [],
+        "validation": [
+          "Git blob comparison proves byte-identical retention from a05088b98844bba30f90b794effb8cf579e2ef08.",
+          "The merge keeps both engine histories; no old-lane source or acceptance fixture is replaced by the earlier Any branch.",
+          "This mapping establishes preservation/provenance only. Historical test claims retain their original source/run and scope; no new semantic or product acceptance is inferred."
+        ]
+      },
+      "after": {
+        "kind": "refactor",
+        "from": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+        "to": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+        "baselineBlob": "964c291053ac7aabb67ea759171967198ae45b50",
+        "replacementBlob": "13b395e3cca9086a73401c5c2b63be85c564c62a",
+        "inheritedSourceCommit": "a05088b98844bba30f90b794effb8cf579e2ef08",
+        "inheritedSourceBlob": "3a502235a2337e9a3cc61a363dcaf4362322c407",
+        "reason": "Retain the exact old-engine UIKit, fixture, runtime-pair or shared dependency correction from its active work lane.",
+        "sharedSources": [],
+        "validation": [
+          "Git blob comparison proves byte-identical retention from a05088b98844bba30f90b794effb8cf579e2ef08.",
+          "The merge keeps both engine histories; no old-lane source or acceptance fixture is replaced by the earlier Any branch.",
+          "This mapping establishes preservation/provenance only. Historical test claims retain their original source/run and scope; no new semantic or product acceptance is inferred.",
+          "UI02 source-only follower: the immediately preceding replacement 3a502235a2337e9a3cc61a363dcaf4362322c407 at f7ce4474e94c9afe9456c5a51f64f03d7347f6d5 is preserved whole by inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c; the selected replacement is 13b395e3cca9086a73401c5c2b63be85c564c62a. Earlier provenance and runtime statements above retain their original source/run scope. No new Swift or UI execution is claimed."
+        ]
+      }
+    },
+    {
+      "operation": "replace-existing-row",
+      "index": 100,
+      "before": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+        "to": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+        "baselineBlob": "e87be1d0635a15cf8988b847cadcf72b7b51d78b",
+        "replacementBlob": "4556a53309c4d4cd8dc38c5c19a12d9aa274ef60",
+        "reason": "Restore only empty, unmarked, nonexplicit typing direction through the shared UIKit adapter. Preserve explicit alignment, fonts, attributes and stored content. Restore the existing empty-paragraph policy after the native selection callback, with focused/attached/non-composing/empty storage guards and a per-view reentrancy fence.",
+        "sharedSources": [],
+        "validation": [
+          "Reviewed original source diff against the protected baseline on 2026-11-25; no capability removed. Current App/native and UI runner compiled in 45535451242 at406fd73. That run stopped in controller selection before F product tests.",
+          "Affected product acceptance remains separately tracked; source provenance is not a substitute for UI execution.",
+          "Original recovered source406fd73 Return3 passed; prepareRealApplicationState failed three unchanged pre-insertion RTL assertions. Product candidate modifies no test body or storage/caret/focus behavior; actual Apple compilation and original preparation remain required. See docs/validation/20261125-f-native-selection-direction."
+        ]
+      },
+      "after": {
+        "kind": "refactor",
+        "from": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+        "to": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+        "baselineBlob": "e87be1d0635a15cf8988b847cadcf72b7b51d78b",
+        "replacementBlob": "22ccafec61d99a2f02006a33dfe5a94f425f9ce1",
+        "reason": "Restore only empty, unmarked, nonexplicit typing direction through the shared UIKit adapter. Preserve explicit alignment, fonts, attributes and stored content. Restore the existing empty-paragraph policy after the native selection callback, with focused/attached/non-composing/empty storage guards and a per-view reentrancy fence.",
+        "sharedSources": [],
+        "validation": [
+          "Reviewed original source diff against the protected baseline on 2026-11-25; no capability removed. Current App/native and UI runner compiled in 45535451242 at406fd73. That run stopped in controller selection before F product tests.",
+          "Affected product acceptance remains separately tracked; source provenance is not a substitute for UI execution.",
+          "Original recovered source406fd73 Return3 passed; prepareRealApplicationState failed three unchanged pre-insertion RTL assertions. Product candidate modifies no test body or storage/caret/focus behavior; actual Apple compilation and original preparation remain required. See docs/validation/20261125-f-native-selection-direction.",
+          "UI02 source-only follower: the immediately preceding replacement 4556a53309c4d4cd8dc38c5c19a12d9aa274ef60 at f7ce4474e94c9afe9456c5a51f64f03d7347f6d5 is preserved whole by inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c; the selected replacement is 22ccafec61d99a2f02006a33dfe5a94f425f9ce1. Earlier provenance and runtime statements above retain their original source/run scope. No new Swift or UI execution is claimed."
+        ]
+      }
+    },
+    {
+      "operation": "append-baseline-row",
+      "index": 153,
+      "before": null,
+      "after": {
+        "kind": "refactor",
+        "from": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift",
+        "to": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift",
+        "baselineBlob": "a2cbf6045e2276f96ddb18de3743d32ca4482b8e",
+        "replacementBlob": "2afd860b5918fcf2a62bfcd4ada7db1fdf864abc",
+        "inheritedSourceCommit": "f7ce4474e94c9afe9456c5a51f64f03d7347f6d5",
+        "inheritedSourceBlob": "a2cbf6045e2276f96ddb18de3743d32ca4482b8e",
+        "reason": "UI02: recognized nonempty block content selects automatic paragraph alignment; empty or unresolved content follows the interface. Explicit left/right/center/justified formatting remains authoritative. No data write or IME behavior is added.",
+        "sharedSources": [],
+        "validation": [
+          "The exact baseline 586c98bcc17dee425664224e508fc0e8df277678 body and current preimage a2cbf6045e2276f96ddb18de3743d32ca4482b8e are retained separately. A differing baseline/current body is not claimed byte-identical.",
+          "UI02 whole-source inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c restores the complete immediately preceding body; all original declarations and unrelated current additions remain present.",
+          "Source-only mechanical reconstruction passed. Swift/compiler/UI/runtime tests were not run; current product compilation and affected original acceptance remain separate."
+        ]
+      }
+    },
+    {
+      "operation": "append-baseline-row",
+      "index": 154,
+      "before": null,
+      "after": {
+        "kind": "refactor",
+        "from": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift",
+        "to": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift",
+        "baselineBlob": "a121f49c730378ec9347e379dc30de6f67c1de24",
+        "replacementBlob": "905f8b838f199f1ae9993f1a26f06286c9206624",
+        "inheritedSourceCommit": "f7ce4474e94c9afe9456c5a51f64f03d7347f6d5",
+        "inheritedSourceBlob": "a121f49c730378ec9347e379dc30de6f67c1de24",
+        "reason": "UI02: retain every original shared writing-policy selector and explicit-format case; follow the corrected automatic-alignment expectations and add focused empty/unresolved fallback coverage. This is source preparation only.",
+        "sharedSources": [],
+        "validation": [
+          "The exact baseline 586c98bcc17dee425664224e508fc0e8df277678 body and current preimage a121f49c730378ec9347e379dc30de6f67c1de24 are retained separately. A differing baseline/current body is not claimed byte-identical.",
+          "UI02 whole-source inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c restores the complete immediately preceding body; all original declarations and unrelated current additions remain present.",
+          "Source-only mechanical reconstruction passed. Swift/compiler/UI/runtime tests were not run; current product compilation and affected original acceptance remain separate."
+        ]
+      }
+    },
+    {
+      "operation": "append-baseline-row",
+      "index": 155,
+      "before": null,
+      "after": {
+        "kind": "refactor",
+        "from": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+        "to": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+        "baselineBlob": "4160938d504811ed130e53c78993f084d9815e36",
+        "replacementBlob": "8f1c652879662a21f8f2f275830a499afb133c09",
+        "inheritedSourceCommit": "f7ce4474e94c9afe9456c5a51f64f03d7347f6d5",
+        "inheritedSourceBlob": "9e1766d81529f1716f13ffb8a5f146dc4ade8e43",
+        "reason": "UI02: preserve the complete current Stage1 four-journey source, including all earlier additions, fixture strings, gestures, selection/caret checks, engine switch and cold reopen. Supply known nonempty fixture text only to the existing alignment expectation helper; empty-row interface expectations remain unchanged.",
+        "sharedSources": [],
+        "validation": [
+          "The exact baseline 586c98bcc17dee425664224e508fc0e8df277678 body and current preimage 9e1766d81529f1716f13ffb8a5f146dc4ade8e43 are retained separately. A differing baseline/current body is not claimed byte-identical.",
+          "UI02 whole-source inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c restores the complete immediately preceding body; all original declarations and unrelated current additions remain present.",
+          "Source-only mechanical reconstruction passed. Swift/compiler/UI/runtime tests were not run; current product compilation and affected original acceptance remain separate."
+        ]
+      }
+    }
+  ],
+  "literalOperations": [
+    {
+      "beforeOffset": 5135,
+      "beforeBytes": 69,
+      "afterOffset": 5135,
+      "afterBytes": 69,
+      "beforeSHA256": "5e324648aad4e4ac163b8a138f8f013647159e542dba135d76aa84ab28ed1590",
+      "afterSHA256": "b38f70543938a1758b27c0bfd7279374ba591f5d111daadb036d75b71829dbad",
+      "beforeUTF8": "      \"replacementBlob\": \"3a502235a2337e9a3cc61a363dcaf4362322c407\",\n",
+      "afterUTF8": "      \"replacementBlob\": \"13b395e3cca9086a73401c5c2b63be85c564c62a\",\n"
+    },
+    {
+      "beforeOffset": 5776,
+      "beforeBytes": 183,
+      "afterOffset": 5776,
+      "afterBytes": 615,
+      "beforeSHA256": "217f45bca16fc31d8ffdb21ab71f6ec9bdd8b5d468d92d31480f6c4f5b44c3fe",
+      "afterSHA256": "8050bbf65f276d8cf947ba031d16b9ab3bc1c0aaa5bf65985b524d4d2f46b01a",
+      "beforeUTF8": "        \"This mapping establishes preservation/provenance only. Historical test claims retain their original source/run and scope; no new semantic or product acceptance is inferred.\"\n",
+      "afterUTF8": "        \"This mapping establishes preservation/provenance only. Historical test claims retain their original source/run and scope; no new semantic or product acceptance is inferred.\",\n        \"UI02 source-only follower: the immediately preceding replacement 3a502235a2337e9a3cc61a363dcaf4362322c407 at f7ce4474e94c9afe9456c5a51f64f03d7347f6d5 is preserved whole by inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c; the selected replacement is 13b395e3cca9086a73401c5c2b63be85c564c62a. Earlier provenance and runtime statements above retain their original source/run scope. No new Swift or UI execution is claimed.\"\n"
+    },
+    {
+      "beforeOffset": 181892,
+      "beforeBytes": 69,
+      "afterOffset": 182324,
+      "afterBytes": 69,
+      "beforeSHA256": "b9ebadc36754cb73ebeac7314d5820f3ed3b31524580498e4fff59f57697594d",
+      "afterSHA256": "5efbb26711882e576afc2001f789602ff8515e9d25b52aa7fd1ec5515fcbea9e",
+      "beforeUTF8": "      \"replacementBlob\": \"4556a53309c4d4cd8dc38c5c19a12d9aa274ef60\",\n",
+      "afterUTF8": "      \"replacementBlob\": \"22ccafec61d99a2f02006a33dfe5a94f425f9ce1\",\n"
+    },
+    {
+      "beforeOffset": 182726,
+      "beforeBytes": 339,
+      "afterOffset": 183158,
+      "afterBytes": 771,
+      "beforeSHA256": "69ee130c5a84e72e72b70bd7898e38e44932fbb146c162a8a67deafe2a3c1dab",
+      "afterSHA256": "a78ebb2c547f04a50948a3b31db16de5c9465a42a704747de0c4f623b019610c",
+      "beforeUTF8": "        \"Original recovered source406fd73 Return3 passed; prepareRealApplicationState failed three unchanged pre-insertion RTL assertions. Product candidate modifies no test body or storage/caret/focus behavior; actual Apple compilation and original preparation remain required. See docs/validation/20261125-f-native-selection-direction.\"\n",
+      "afterUTF8": "        \"Original recovered source406fd73 Return3 passed; prepareRealApplicationState failed three unchanged pre-insertion RTL assertions. Product candidate modifies no test body or storage/caret/focus behavior; actual Apple compilation and original preparation remain required. See docs/validation/20261125-f-native-selection-direction.\",\n        \"UI02 source-only follower: the immediately preceding replacement 4556a53309c4d4cd8dc38c5c19a12d9aa274ef60 at f7ce4474e94c9afe9456c5a51f64f03d7347f6d5 is preserved whole by inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c; the selected replacement is 22ccafec61d99a2f02006a33dfe5a94f425f9ce1. Earlier provenance and runtime statements above retain their original source/run scope. No new Swift or UI execution is claimed.\"\n"
+    },
+    {
+      "beforeOffset": 266686,
+      "beforeBytes": 0,
+      "afterOffset": 267550,
+      "afterBytes": 4347,
+      "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "afterSHA256": "9396aa6a2653469d63dd74ea896a53ac51466a128add5415f6d9634a2d82359e",
+      "beforeUTF8": "",
+      "afterUTF8": "    },\n    {\n      \"kind\": \"refactor\",\n      \"from\": \"Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift\",\n      \"to\": \"Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift\",\n      \"baselineBlob\": \"a2cbf6045e2276f96ddb18de3743d32ca4482b8e\",\n      \"replacementBlob\": \"2afd860b5918fcf2a62bfcd4ada7db1fdf864abc\",\n      \"inheritedSourceCommit\": \"f7ce4474e94c9afe9456c5a51f64f03d7347f6d5\",\n      \"inheritedSourceBlob\": \"a2cbf6045e2276f96ddb18de3743d32ca4482b8e\",\n      \"reason\": \"UI02: recognized nonempty block content selects automatic paragraph alignment; empty or unresolved content follows the interface. Explicit left/right/center/justified formatting remains authoritative. No data write or IME behavior is added.\",\n      \"sharedSources\": [],\n      \"validation\": [\n        \"The exact baseline 586c98bcc17dee425664224e508fc0e8df277678 body and current preimage a2cbf6045e2276f96ddb18de3743d32ca4482b8e are retained separately. A differing baseline/current body is not claimed byte-identical.\",\n        \"UI02 whole-source inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c restores the complete immediately preceding body; all original declarations and unrelated current additions remain present.\",\n        \"Source-only mechanical reconstruction passed. Swift/compiler/UI/runtime tests were not run; current product compilation and affected original acceptance remain separate.\"\n      ]\n    },\n    {\n      \"kind\": \"refactor\",\n      \"from\": \"Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift\",\n      \"to\": \"Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift\",\n      \"baselineBlob\": \"a121f49c730378ec9347e379dc30de6f67c1de24\",\n      \"replacementBlob\": \"905f8b838f199f1ae9993f1a26f06286c9206624\",\n      \"inheritedSourceCommit\": \"f7ce4474e94c9afe9456c5a51f64f03d7347f6d5\",\n      \"inheritedSourceBlob\": \"a121f49c730378ec9347e379dc30de6f67c1de24\",\n      \"reason\": \"UI02: retain every original shared writing-policy selector and explicit-format case; follow the corrected automatic-alignment expectations and add focused empty/unresolved fallback coverage. This is source preparation only.\",\n      \"sharedSources\": [],\n      \"validation\": [\n        \"The exact baseline 586c98bcc17dee425664224e508fc0e8df277678 body and current preimage a121f49c730378ec9347e379dc30de6f67c1de24 are retained separately. A differing baseline/current body is not claimed byte-identical.\",\n        \"UI02 whole-source inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c restores the complete immediately preceding body; all original declarations and unrelated current additions remain present.\",\n        \"Source-only mechanical reconstruction passed. Swift/compiler/UI/runtime tests were not run; current product compilation and affected original acceptance remain separate.\"\n      ]\n    },\n    {\n      \"kind\": \"refactor\",\n      \"from\": \"PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift\",\n      \"to\": \"PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift\",\n      \"baselineBlob\": \"4160938d504811ed130e53c78993f084d9815e36\",\n      \"replacementBlob\": \"8f1c652879662a21f8f2f275830a499afb133c09\",\n      \"inheritedSourceCommit\": \"f7ce4474e94c9afe9456c5a51f64f03d7347f6d5\",\n      \"inheritedSourceBlob\": \"9e1766d81529f1716f13ffb8a5f146dc4ade8e43\",\n      \"reason\": \"UI02: preserve the complete current Stage1 four-journey source, including all earlier additions, fixture strings, gestures, selection/caret checks, engine switch and cold reopen. Supply known nonempty fixture text only to the existing alignment expectation helper; empty-row interface expectations remain unchanged.\",\n      \"sharedSources\": [],\n      \"validation\": [\n        \"The exact baseline 586c98bcc17dee425664224e508fc0e8df277678 body and current preimage 9e1766d81529f1716f13ffb8a5f146dc4ade8e43 are retained separately. A differing baseline/current body is not claimed byte-identical.\",\n        \"UI02 whole-source inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c restores the complete immediately preceding body; all original declarations and unrelated current additions remain present.\",\n        \"Source-only mechanical reconstruction passed. Swift/compiler/UI/runtime tests were not run; current product compilation and affected original acceptance remain separate.\"\n      ]\n"
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "unchangedOriginalRows": 151,
+  "beforeRows": 153,
+  "afterRows": 156,
+  "allOtherTopLevelFieldsUnchanged": true,
+  "originalGuardsModified": false,
+  "runtimeExecuted": false,
+  "nativePathsAbsentAtBaseline": [
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeWritingPolicy.swift",
+      "baselineCommit": "586c98bcc17dee425664224e508fc0e8df277678",
+      "primaryErrorCode": "NOT_FOUND",
+      "status": 404,
+      "mapRowAdded": false
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeWritingPolicyTests.swift",
+      "baselineCommit": "586c98bcc17dee425664224e508fc0e8df277678",
+      "primaryErrorCode": "NOT_FOUND",
+      "status": 404,
+      "mapRowAdded": false
+    }
+  ]
+}

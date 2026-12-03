@@ -1,0 +1,504 @@
+{
+  "schema": "pinkha-full-application2-original-causal-review-v1",
+  "status": "ACTUAL_APP_COMPILE_FAILURE_SDK_MISMATCH_NOT_PRODUCT_ACCEPTANCE",
+  "run": {
+    "id": 46437443045,
+    "attempt": 1,
+    "job": 141913116342,
+    "workflow": 435703486,
+    "sourceCommit": "2a989413bf5f5c85c90c00a1d0f290e19dcf560e"
+  },
+  "artifact": {
+    "id": 15391862817,
+    "bytes": 455121415,
+    "sha256": "3798e36ea41e9bc081730fa4410204ace9efdb1d8db50f88d3ae3d0a9726446d"
+  },
+  "originalFailure": {
+    "member": "failure.json",
+    "bytes": 280747,
+    "sha256": "b118206dcf77b865a7f3669693e23cca74bf262032ff604dcc7b244a0461fa28",
+    "git": "4f016f38e965391e151f174a3e3aba3f60ded282"
+  },
+  "wholeCompilerLog": {
+    "member": "app.compiler.original.log.gz",
+    "bytes": 608104,
+    "sha256": "3f2a2f5072ec5c5ab4218ca9fca4342a992d4b985b1efed6e4695d7c955cc1f9",
+    "git": "6d157bd78ea535dfec4c374c96991da1bc22697a",
+    "uncompressedOriginal": {
+      "member": "commands/app/original.log",
+      "bytes": 15445132,
+      "sha256": "f5e7598a24c4ce616e5f32e079fc3bc637646a2f76465710fe0e58ac452d4dbb",
+      "git": "c5027edeb0a09120a473b8d6dcc909d3c994bfad"
+    }
+  },
+  "genuineErrors": [
+    {
+      "line": 93214,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedModifiers.swift:3:8: error: Unable to resolve Swift module dependency to a compatible module: 'ExpoUI' (in target 'HanlinExpoRuntime' from project 'HanlinSDK')"
+    },
+    {
+      "line": 93225,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift:2:8: error: Unable to resolve Swift module dependency to a compatible module: 'ExpoAsset' (in target 'HanlinExpoRuntime' from project 'HanlinSDK')"
+    }
+  ],
+  "allErrorStringCandidates": [
+    {
+      "line": 78767,
+      "text": "138 |     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {",
+      "genuineCompilerError": false
+    },
+    {
+      "line": 79459,
+      "text": "138 |     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {",
+      "genuineCompilerError": false
+    },
+    {
+      "line": 93214,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedModifiers.swift:3:8: error: Unable to resolve Swift module dependency to a compatible module: 'ExpoUI' (in target 'HanlinExpoRuntime' from project 'HanlinSDK')",
+      "genuineCompilerError": true
+    },
+    {
+      "line": 93225,
+      "text": "/Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift:2:8: error: Unable to resolve Swift module dependency to a compatible module: 'ExpoAsset' (in target 'HanlinExpoRuntime' from project 'HanlinSDK')",
+      "genuineCompilerError": true
+    }
+  ],
+  "warnings": {
+    "member": "compiler-warning-lines.json",
+    "bytes": 1243757,
+    "sha256": "a4b997f22b2491b9135333879e3031b2f74697052e8c35fc4f2b89fba765016b",
+    "git": "405f47f53efb71e59d180b77d833de5f1ff63c6c"
+  },
+  "firstCausalModule": "HanlinExpoRuntime",
+  "literalCause": "ARM64 ExpoUI and ExpoAsset serialized Swift modules: SDK does not match. x86_64 alternatives separately report built for incompatible target.",
+  "compilerCommand": {
+    "member": "commands/app/command.json",
+    "bytes": 1760,
+    "sha256": "68ba29aa2009ad4a08a2b82d25e53354369cc5175b342ca5d803035ea0511cff",
+    "git": "201565c67a9c24dbdc56f03e0674cc2863d9d010"
+  },
+  "compilerResult": {
+    "member": "commands/app/result.json",
+    "bytes": 2263,
+    "sha256": "a7b1d11db6597a6f548ec40c5299ba81b29e08b55f95c7de8bf65abf2e3cd60f",
+    "git": "8b6a27c924d52f3fcd4fe995b41101d01def9c54"
+  },
+  "compilerExit": {
+    "member": "commands/app/process-exit.json",
+    "bytes": 2058,
+    "sha256": "e61bd3331efde8c2bb30ad546a7ebde2a520a0e1c0c7d4627f4b0995da539e05",
+    "git": "70d436fd175312553e40ec1e80fd1146b1178a10"
+  },
+  "consumerToolchain": {
+    "xcode-version": {
+      "original": {
+        "member": "commands/xcode-version/original.log",
+        "bytes": 33,
+        "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77",
+        "git": "23ffaeea794879d2dcdbe9f4ae13d9ce30399f05"
+      },
+      "text": "Xcode 27.0\nBuild version 27A266a\n"
+    },
+    "swift-version": {
+      "original": {
+        "member": "commands/swift-version/original.log",
+        "bytes": 128,
+        "sha256": "30bb0d72a580e8e936ab32e24cab2876f82fa6b06d66fef876fe21a47e828acc",
+        "git": "5bf04387d3b0558d26a1ad98252303de898e7bf1"
+      },
+      "text": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+    },
+    "xcode-sdks": {
+      "original": {
+        "member": "commands/xcode-sdks/original.log",
+        "bytes": 745,
+        "sha256": "68b2cdfa4a24ff8ff2f6fbf2e01f0ad0ffe65ce46e5217fe39fb97e2b836902f",
+        "git": "82ce7696421d1ae02d658b25afc38f61b9a77896"
+      },
+      "text": "DriverKit SDKs:\n\tDriverKit 27.0                \t-sdk driverkit27.0\n\niOS SDKs:\n\tiOS 27.0                      \t-sdk iphoneos27.0\n\niOS Simulator SDKs:\n\tSimulator - iOS 27.0          \t-sdk iphonesimulator27.0\n\nmacOS SDKs:\n\tmacOS 27.0                    \t-sdk macosx27.0\n\tmacOS 27.0                    \t-sdk macosx27.0\n\ntvOS SDKs:\n\ttvOS 27.0                     \t-sdk appletvos27.0\n\ntvOS Simulator SDKs:\n\tSimulator - tvOS 27.0         \t-sdk appletvsimulator27.0\n\nvisionOS SDKs:\n\tvisionOS 27.0                 \t-sdk xros27.0\n\nvisionOS Simulator SDKs:\n\tSimulator - visionOS 27.0     \t-sdk xrsimulator27.0\n\nwatchOS SDKs:\n\twatchOS 27.0                  \t-sdk watchos27.0\n\nwatchOS Simulator SDKs:\n\tSimulator - watchOS 27.0      \t-sdk watchsimulator27.0\n\n"
+    }
+  },
+  "modules": [
+    {
+      "target": "ExpoUI",
+      "catalogOriginalRow": {
+        "archive": "ExpoUI.xcframework.zip",
+        "bytes": 20202553,
+        "checksum": "e90687894ff12ff8f8106f2a616386ae75e974df73cfe57acefda636cae8d9f5",
+        "installPath": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework",
+        "kind": "xcframework",
+        "libraries": [
+          {
+            "architectures": [
+              "arm64"
+            ],
+            "binary": "ios-arm64/ExpoUI.framework/ExpoUI",
+            "binarySHA256": "6fe67afdbd71c250a580fa13afae4e1f2d780a62ebe05991d863190c14ed1f3f",
+            "identifier": "ios-arm64",
+            "platform": "ios",
+            "variant": null
+          },
+          {
+            "architectures": [
+              "arm64",
+              "x86_64"
+            ],
+            "binary": "ios-arm64_x86_64-simulator/ExpoUI.framework/ExpoUI",
+            "binarySHA256": "b6357889311d9f9c1ecfc9ce770ef6d29a4c5d5ed356855c79f8fb8d2213bfce",
+            "identifier": "ios-arm64_x86_64-simulator",
+            "platform": "ios",
+            "variant": "simulator"
+          }
+        ],
+        "root": "ExpoUI.xcframework",
+        "target": "ExpoUI",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-db5c9f8dce3029e29205e29be296211d54a2414960dcbd37900deb5719689eaa/ExpoUI.xcframework.zip"
+      },
+      "physicalModuleRows": {
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64/ExpoUI.framework/Modules/ExpoUI.swiftmodule": {
+          "kind": "directory",
+          "mode": 493
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64/ExpoUI.framework/Modules/ExpoUI.swiftmodule/Project": {
+          "kind": "directory",
+          "mode": 493
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64/ExpoUI.framework/Modules/ExpoUI.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo": {
+          "bytes": 80856,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "00fdf63a4c4d49322ca4c59faa308ef9aaf0614985ee5f812936c58f6870cc41"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64/ExpoUI.framework/Modules/ExpoUI.swiftmodule/arm64-apple-ios.abi.json": {
+          "bytes": 149,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64/ExpoUI.framework/Modules/ExpoUI.swiftmodule/arm64-apple-ios.swiftdoc": {
+          "bytes": 3532,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "22a1fd98e3d46164d740a4633088c363a8cbc2764fbc9833dcc1772decca362b"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64/ExpoUI.framework/Modules/ExpoUI.swiftmodule/arm64-apple-ios.swiftmodule": {
+          "bytes": 2016900,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "5e0deacfcdc0ee00221012403d99144002f48e9e6154a3b9793248fd6d09b9ad"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64/ExpoUI.framework/Modules/module.modulemap": {
+          "bytes": 153,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "937f3963fd4b51b0cfc01c391981edc8ed9b4ff05023fc40e9a9553cb7dcec2c"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule": {
+          "kind": "directory",
+          "mode": 493
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/Project": {
+          "kind": "directory",
+          "mode": 493
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+          "bytes": 80868,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "6cdceac95f6d932999510470aac809e0553fefd986fbf5235678112a699ac0d4"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo": {
+          "bytes": 80868,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "0ed3ab2defa86b265cf6b531bce901e8926d4113d3532e4262cd36621892c6bc"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+          "bytes": 149,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+          "bytes": 3544,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "55ca321b41e2a2294fc96499b5c1051ae31884e74e3d875d7074837c55c17c99"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+          "bytes": 2019548,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "5555fa6e2c06ab9b5867444e0b9d20d52bfed79f0f1c37d80383858c0a78c369"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/x86_64-apple-ios-simulator.abi.json": {
+          "bytes": 149,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/x86_64-apple-ios-simulator.swiftdoc": {
+          "bytes": 3544,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "53b65ff0725b55ac0ef416c1eb22c148de97d93c77f839ec7229b49c601b50c1"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/x86_64-apple-ios-simulator.swiftmodule": {
+          "bytes": 2019640,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "d0313e939b6c239ae20e2f513749310b559bb630251e0befe2ffdf4fc9c8ef20"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/module.modulemap": {
+          "bytes": 153,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "937f3963fd4b51b0cfc01c391981edc8ed9b4ff05023fc40e9a9553cb7dcec2c"
+        }
+      },
+      "swiftinterfaceRows": {},
+      "absenceScope": "Complete actual installed inventory under this exact XCFramework; no external archive fetched",
+      "producerCompiler": null,
+      "producerSDK": null,
+      "compilerAndSDKAbsenceReason": "The retained catalog and physical inventory do not record the compiler/SDK which serialized these modules."
+    },
+    {
+      "target": "ExpoAsset",
+      "catalogOriginalRow": {
+        "archive": "ExpoAsset.xcframework.zip",
+        "bytes": 238766,
+        "checksum": "ead98510be173df8af69067e2547cfc98ac1a90751b095dbb9e65fda58febaad",
+        "installPath": "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework",
+        "kind": "xcframework",
+        "libraries": [
+          {
+            "architectures": [
+              "arm64",
+              "x86_64"
+            ],
+            "binary": "ios-arm64_x86_64-simulator/ExpoAsset.framework/ExpoAsset",
+            "binarySHA256": "38154349054a296f7b8982a01edc1a7b4a639a28d905d4fda3ee24bc326ce59c",
+            "identifier": "ios-arm64_x86_64-simulator",
+            "platform": "ios",
+            "variant": "simulator"
+          },
+          {
+            "architectures": [
+              "arm64"
+            ],
+            "binary": "ios-arm64/ExpoAsset.framework/ExpoAsset",
+            "binarySHA256": "cac09ad19bdc69d50337e713502745393a3eb4219536b45fb7eda8d808d42d6d",
+            "identifier": "ios-arm64",
+            "platform": "ios",
+            "variant": null
+          }
+        ],
+        "root": "ExpoAsset.xcframework",
+        "target": "ExpoAsset",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-db5c9f8dce3029e29205e29be296211d54a2414960dcbd37900deb5719689eaa/ExpoAsset.xcframework.zip"
+      },
+      "physicalModuleRows": {
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule": {
+          "kind": "directory",
+          "mode": 493
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/Project": {
+          "kind": "directory",
+          "mode": 493
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo": {
+          "bytes": 1040,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "dcf8df6d1fff9af5ced057e2b67792d0649faf4db6fcd63f4eb4bc63acccd66b"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/arm64-apple-ios.abi.json": {
+          "bytes": 149,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/arm64-apple-ios.swiftdoc": {
+          "bytes": 408,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "3143c282c79c42cf8c40c5e7205f8e5a0e9689e4bf326637cc85eba8f8374ddc"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/arm64-apple-ios.swiftmodule": {
+          "bytes": 125888,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "3c56cef106554c1d79ca0701e3cff7d492d15b32e94eccfb54c3f9b9079527b0"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/Modules/module.modulemap": {
+          "bytes": 165,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "aac06fabbe4f3ecf82b88309c177eaff5ca139255b9f721ee96c62fb91e6e30a"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule": {
+          "kind": "directory",
+          "mode": 493
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/Project": {
+          "kind": "directory",
+          "mode": 493
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+          "bytes": 1052,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "dc583d41a6f9e20b258045b207122647748caf47f954bf3a12b0e7ffd4e97b3b"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo": {
+          "bytes": 1052,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "28fbdab82f02b19cd252a7f45a2d71cd13a013fc63aa2ebf16cab19bce031413"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+          "bytes": 149,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+          "bytes": 420,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "f040f01ea9f626b4e70d8d2b0c99bba6abaf1fe4b0fd7edd9c83b53b41aa590f"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+          "bytes": 128244,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "9301ea5e4f036f843857ed34908561eb06a96b3065672dd11066e23876cbc6e7"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/x86_64-apple-ios-simulator.abi.json": {
+          "bytes": 149,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/x86_64-apple-ios-simulator.swiftdoc": {
+          "bytes": 420,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "1f178eccdacf5a2a46e158b527262a51c20b1754913e77825acda5fdfbcb2618"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/x86_64-apple-ios-simulator.swiftmodule": {
+          "bytes": 128336,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "4d7c4e253b7a5ac82686212b8a41c903de523bca30281f05bc506a97c5350723"
+        },
+        "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/module.modulemap": {
+          "bytes": 165,
+          "kind": "file",
+          "mode": 420,
+          "sha256": "aac06fabbe4f3ecf82b88309c177eaff5ca139255b9f721ee96c62fb91e6e30a"
+        }
+      },
+      "swiftinterfaceRows": {},
+      "absenceScope": "Complete actual installed inventory under this exact XCFramework; no external archive fetched",
+      "producerCompiler": null,
+      "producerSDK": null,
+      "compilerAndSDKAbsenceReason": "The retained catalog and physical inventory do not record the compiler/SDK which serialized these modules."
+    }
+  ],
+  "originalXCFrameworkProcessingBlocks": [
+    {
+      "startLine": 2164,
+      "endLine": 2166,
+      "text": "ProcessXCFramework /Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework /Users/runner/work/_temp/pinkha-application-46437443045-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/ExpoUI.framework ios simulator\n    cd /Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj\n    builtin-process-xcframework --xcframework /Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework --platform ios --environment simulator --target-path /Users/runner/work/_temp/pinkha-application-46437443045-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator\n"
+    },
+    {
+      "startLine": 2184,
+      "endLine": 2186,
+      "text": "ProcessXCFramework /Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework /Users/runner/work/_temp/pinkha-application-46437443045-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/ExpoAsset.framework ios simulator\n    cd /Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj\n    builtin-process-xcframework --xcframework /Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework --platform ios --environment simulator --target-path /Users/runner/work/_temp/pinkha-application-46437443045-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator\n"
+    },
+    {
+      "startLine": 2293,
+      "endLine": 2295,
+      "text": "ProcessXCFramework /Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework /Users/runner/work/_temp/pinkha-application-46437443045-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/ExpoUI.framework ios simulator\n    cd /Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj\n    builtin-process-xcframework --xcframework /Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework --platform ios --environment simulator --target-path /Users/runner/work/_temp/pinkha-application-46437443045-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks\n"
+    },
+    {
+      "startLine": 2317,
+      "endLine": 2319,
+      "text": "ProcessXCFramework /Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework /Users/runner/work/_temp/pinkha-application-46437443045-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks/ExpoAsset.framework ios simulator\n    cd /Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj\n    builtin-process-xcframework --xcframework /Users/runner/work/anytype-swift/anytype-swift/Dependencies/Hanlin/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework --platform ios --environment simulator --target-path /Users/runner/work/_temp/pinkha-application-46437443045-1/app-derived/Build/Products/Debug-Anytype-iphonesimulator/PackageFrameworks\n"
+    }
+  ],
+  "physicalMarker": {
+    "member": "application-originals/after-resolve.marker.json",
+    "bytes": 7523388,
+    "sha256": "cb76e55d38f70d57ac62d07d7f35f0b1037d3fde44fad0c985a3ef4ab81220b5",
+    "git": "476c6de15dc6237f18b6b3f7098c400d9e08b57f"
+  },
+  "physicalSnapshot": {
+    "member": "application-source-after-resolve.json",
+    "bytes": 8877609,
+    "sha256": "a7199241a3d19346b8ef32acc04a1d01d75460adb32ceeb1b6264c36746a795e",
+    "git": "c7ee4c3d0d2076656159addf4749a9183663868e"
+  },
+  "catalog": {
+    "member": "application-originals/committed-native-catalog.original.json",
+    "bytes": 29918,
+    "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7",
+    "git": "4e35a7eed958b03bbd817208263dbc9f1161eb2d"
+  },
+  "producerToolchainKnown": false,
+  "later5faHostToolchainAttributedToOriginalModules": false,
+  "buildProductCopiesSeparatelyHashedAfterFailure": false,
+  "successfulEarlierStages": {
+    "a2uiApproval": {
+      "member": "a2ui-plugin-approval-before-app.json",
+      "bytes": 3602,
+      "sha256": "c6149f46000bf8dad87653f3d329e7704854c705c7d1ef6cac19459dafa79bc6",
+      "git": "806249ff575b46ed5c005aefbd3286b39fd86dd7"
+    },
+    "selected13Installation": {
+      "member": "application-materialization-before-compiler.json",
+      "bytes": 6297,
+      "sha256": "c9e2c1ca7935713ed887dcbbfa3af409a9dee1774be6f3db76a5a41878c8de1e",
+      "git": "6bb430eaabc8cd33ac2b3c876e0cef65d965b9de"
+    },
+    "genuineResolution": {
+      "member": "application-resolution-before-compiler.json",
+      "bytes": 13903,
+      "sha256": "d8abd717faebc4bd40fd22d0348915187a80775f090170e2b6c6112d843bd62f",
+      "git": "7547194bea7f8f8c83482309d8f47c3538d41d17"
+    },
+    "actualRemotePins": 78,
+    "actualLocalPackages": {
+      "hanlin": "Dependencies/Hanlin"
+    },
+    "all78PhysicalHEADAndCleanLogsVerified": true,
+    "resolvedLock": {
+      "member": "application-originals/after-resolve.resolved-lock.original.json",
+      "bytes": 20820,
+      "sha256": "2d6cc976c6a26fe2cb491a95ec5231c82823c4b89dac8fc39eacfb8c2b0d293b",
+      "git": "8b3d8481536f0267760ed8b3dfe609f0775aefa8"
+    },
+    "workspaceState": {
+      "member": "application-originals/after-resolve.workspace-state.original.json",
+      "bytes": 73585,
+      "sha256": "6e58a3913aaf27134c32a549d9977725ae6f97be0946a52029f00e1dfd19aa8d",
+      "git": "8cdcbc5fb845ed06c9b840a7823927149b4c4e37"
+    }
+  },
+  "sourceChangedPathsBeforeCompiler": [
+    "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+  ],
+  "commandClosures": {
+    "member": "whole-command-closure-review.json",
+    "bytes": 181374,
+    "sha256": "510863c39455fbe81229f60879110d72c6736f4a89b0e7b1723d672399267999",
+    "git": "624334140fa932ff768337a46b8825452aa2948e"
+  },
+  "applicationTestsExecuted": 0,
+  "fullApplicationBuildPassed": false,
+  "stage1UIBuildExecuted": false,
+  "sourceMutationByQualification": false,
+  "newCompileOrDownloadByQualification": false,
+  "scope": "Read original immutable ZIP only. Native framework producer toolchain remains unknown; no new binary, source fix, native rebuild, full App, runtime, or release acceptance."
+}

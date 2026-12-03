@@ -67,17 +67,14 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     // this re-syncs its text view before the next keystroke can read stale text back.
     private let reconfigureLiveBlock: @MainActor (String) -> Void
 
-    @Injected(\.linkToSearchHelper)
-    private var linkToSearchHelper: any LinkToSearchHelperProtocol
-
-    @Injected(\.deepLinkParser)
-    private var deepLinkParser: any DeepLinkParserProtocol
-
-    @Injected(\.universalLinkParser)
-    private var universalLinkParser: any UniversalLinkParserProtocol
-
-    @Injected(\.searchService)
-    private var searchService: any SearchServiceProtocol
+    private let linkToSearchHelper: (any LinkToSearchHelperProtocol)?
+    private let deepLinkParser: (any DeepLinkParserProtocol)?
+    private let universalLinkParser: (any UniversalLinkParserProtocol)?
+    private let searchService: any SearchServiceProtocol
+    private let localTextDrafts: (any EditorLocalTextDraftReceiving)?
+    private let permitsEmptyBlockIdentityFork: Bool
+    private let onUnsupportedAction: ((String) -> Void)?
+    private let hostInteraction: EditorHostInteraction?
     
     weak var viewModel: TextBlockViewModel?
     
@@ -113,7 +110,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         hideWaitingView: @escaping () -> Void,
         showURLBookmarkPopup: @escaping (TextBlockURLInputParameters) -> Void,
         actionHandler: some BlockActionHandlerProtocol,
-        pasteboardService: some PasteboardBlockDocumentServiceProtocol,
+        pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?,
         markdownListener: some MarkdownListener,
         collectionController: some EditorCollectionReloadable,
         cursorManager: EditorCursorManager,
@@ -127,8 +124,25 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         // the row — the delete+insert keyboard dip this wiring exists to prevent.
         rebindForkedBlock: @MainActor @escaping (_ oldInfo: BlockInformation, _ replacement: BlockInformation) -> Bool,
         rollbackForkedBlockRebind: @MainActor @escaping (_ replacementId: String, _ oldId: String) -> Void,
-        reconfigureLiveBlock: @MainActor @escaping (String) -> Void = { _ in }
+        reconfigureLiveBlock: @MainActor @escaping (String) -> Void = { _ in },
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        if let serviceDependencies {
+            linkToSearchHelper = serviceDependencies.textRowObjectLinks?.helper
+            deepLinkParser = serviceDependencies.textRowObjectLinks?.deepLinkParser
+            universalLinkParser = serviceDependencies.textRowObjectLinks?.universalLinkParser
+            searchService = serviceDependencies.searchService
+            onUnsupportedAction = serviceDependencies.presentation.onUnsupportedAction
+        } else {
+            linkToSearchHelper = Container.shared.linkToSearchHelper()
+            deepLinkParser = Container.shared.deepLinkParser()
+            universalLinkParser = Container.shared.universalLinkParser()
+            searchService = Container.shared.searchService()
+            onUnsupportedAction = nil
+        }
+        localTextDrafts = serviceDependencies?.localTextDrafts
+        hostInteraction = serviceDependencies?.hostInteraction
+        permitsEmptyBlockIdentityFork = serviceDependencies?.permitsEmptyBlockIdentityFork ?? true
         self.document = document
         self.info = info
         self.focusSubject = focusSubject
@@ -211,7 +225,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     // MARK: - Empty block identity fork
 
     private func canForkEmptyBlockOnFill(_ newText: NSAttributedString) -> Bool {
-        guard FeatureFlags.forkEmptyBlockOnFill else { return false }
+        guard permitsEmptyBlockIdentityFork, FeatureFlags.forkEmptyBlockOnFill else { return false }
         // The virtual trailing block creates its real block with content directly.
         guard virtualBlockSession == nil else { return false }
         guard newText.length > 0 else { return false }
@@ -366,6 +380,45 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         onEnterSelectionMode(info)
     }
 
+    private var capturedTextInput: (any EditorCapturedTextInputHandling)? {
+        localTextDrafts as? any EditorCapturedTextInputHandling
+    }
+
+    private var capturedRichCommands: (any EditorCapturedRichCommandHandling)? {
+        guard let route = localTextDrafts as? any EditorCapturedRichCommandHandling,
+              route.usesCapturedRichCommands else { return nil }
+        return route
+    }
+
+    private func enqueueCapturedRich(_ command: EditorCapturedRichCommand, textView: UITextView?) {
+        guard let route = capturedRichCommands, !isVirtualUnmaterialized else { return }
+        let contextID = document.objectId, blockID = info.id
+        let input = textView.map { EditorCapturedTextInput.capture(contextID: contextID,
+            blockID: blockID, textView: $0) }
+        do {
+            // Synchronous capture/refusal precedes the original mandatory row
+            // queue. Rejection cannot supersede a preceding body capture.
+            let submission = try route.captureRichCommand(command, blockIDs: [blockID], visibleInput: input)
+            let task = textEditQueue.enqueue(mode: .mandatory) { [weak self] in
+                guard let self else { return false }
+                guard document.objectId.utf8.elementsEqual(contextID.utf8),
+                      info.id.utf8.elementsEqual(blockID.utf8) else {
+                    throw EditorDocumentWriteError.rejected(.documentChanged)
+                }
+                return try await submission.perform()
+            }
+            route.trackRichCommandTask(task)
+        } catch { route.refuseRichCommand("rowCommandRefused") }
+    }
+
+    /// The optional complete-window route narrows this original UI. Callers
+    /// without it retain every existing callback and queue below.
+    private func refuseUncapturedMutation(_ action: String) -> Bool {
+        guard let capturedTextInput else { return false }
+        capturedTextInput.refuseTextAction(action)
+        return true
+    }
+
     private func accessoryConfiguration(using textView: UITextView) -> TextViewAccessoryConfiguration {
         TextViewAccessoryConfiguration(
             textView: textView,
@@ -381,6 +434,27 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         replacementText: String,
         range: NSRange
     ) -> Bool {
+        if let capturedTextInput {
+            guard capturedTextInput.permitsAcceptedText(contextID: document.objectId, blockID: info.id) else {
+                capturedTextInput.refuseTextAction("rowNotReady")
+                return false
+            }
+            guard !replacementText.contains("\n"), !replacementText.contains("\r") else {
+                capturedTextInput.refuseTextAction("paragraphReturn")
+                return false
+            }
+            let current = textView.attributedText.string as NSString
+            guard range.location >= 0, range.length >= 0,
+                  range.location <= current.length, range.length <= current.length - range.location,
+                  replacementText.utf8.count <= 65_536, !replacementText.utf8.contains(0),
+                  current.replacingCharacters(in: range, with: replacementText).utf8.count <= 65_536 else {
+                capturedTextInput.refuseTextAction("bodyLimitOrSelection")
+                return false
+            }
+            // UIKit owns the accepted text and IME. Do not turn its text into
+            // an automatic Markdown, relation, mention, bookmark or block action.
+            return true
+        }
         changeType = textView
             .textChangeType(changeTextRange: range, replacementText: replacementText)
         
@@ -622,6 +696,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func shouldPaste(range: NSRange, textView: UITextView) -> Bool {
+        if refuseUncapturedMutation("paste") { return false }
         guard pasteboardService != nil else { return false }
 
         if pasteboardService?.hasValidURL == true {
@@ -666,25 +741,57 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
 
     private func copy(range: NSRange) {
         guard !isVirtualUnmaterialized else { return }
+        guard let pasteboardService else {
+            onUnsupportedAction?("richPasteboard")
+            return
+        }
         AnytypeAnalytics.instance().logCopyBlock(countBlocks: 1)
         Task {
-            try await pasteboardService?.copy(document: document, blocksIds: [info.id], selectedTextRange: range)
+            try await pasteboardService.copy(document: document, blocksIds: [info.id], selectedTextRange: range)
         }
     }
 
     private func cut(range: NSRange) {
+        if refuseUncapturedMutation("cut") { return }
         guard !isVirtualUnmaterialized else { return }
+        guard let pasteboardService else {
+            onUnsupportedAction?("richPasteboard")
+            return
+        }
         Task {
-            try await pasteboardService?.cut(document: document, blocksIds: [info.id], selectedTextRange: range)
+            try await pasteboardService.cut(document: document, blocksIds: [info.id], selectedTextRange: range)
         }
     }
 
     private func createEmptyBlock() {
+        if refuseUncapturedMutation("createBlock") { return }
         guard !isVirtualUnmaterialized else { return }
         actionHandler.createEmptyBlock(parentId: info.id)
     }
 
     private func handleKeyboardAction(action: CustomTextView.KeyboardAction, textView: UITextView) {
+        if let capturedTextInput {
+            guard capturedTextInput.permitsAcceptedText(contextID: document.objectId, blockID: info.id) else {
+                capturedTextInput.refuseTextAction("keyboardRowNotReady")
+                return
+            }
+            let input = Result { try EditorCapturedKeyboardInput.capture(
+                contextID: document.objectId, blockID: info.id, action: action, textView: textView) }
+            let submission = input.flatMap { keyboard in
+                Result { try capturedTextInput.captureKeyboardAction(keyboard) }
+            }
+            let task = textEditQueue.enqueue(mode: .mandatory) { [weak self] in
+                guard let self else { return false }
+                let keyboard = try input.get()
+                guard document.objectId.utf8.elementsEqual(keyboard.input.contextID.utf8),
+                      info.id.utf8.elementsEqual(keyboard.input.blockID.utf8) else {
+                    throw EditorDocumentWriteError.rejected(.documentChanged)
+                }
+                return try await submission.get().dispatchAcceptedInput()
+            }
+            capturedTextInput.trackAcceptedTextTask(task)
+            return
+        }
         if textEditQueue.hasPendingChanges, textView.attributedText.length > 0 {
             // Snapshot in the delegate's turn, before this view could be reused.
             // A structural key explicitly commits a deferred composition/search buffer.
@@ -725,19 +832,85 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
 
     @MainActor
     private func textViewDidChangeText(textView: UITextView) {
+        if capturedTextInput != nil {
+            enqueueTextChange(textView: textView, allowDeferral: true)
+            publishHostSelection(textView: textView, range: textView.selectedRange)
+            return
+        }
         changeType.map { accessoryViewStateManager.textDidChange(changeType: $0) }
         enqueueTextChange(textView: textView, allowDeferral: true)
+        publishHostSelection(textView: textView, range: textView.selectedRange)
+    }
+
+    /// Capture the real native base before either of the original serial queues
+    /// can suspend. Legacy Heart rows retain their existing identity-fork flow.
+    /// A failed admission remains a dirty queued error; it never dispatches.
+    private func captureTextDraft(_ text: SafeNSAttributedString) -> Result<String?, any Error> {
+        guard let localTextDrafts else { return .success(nil) }
+        return Result {
+            let blockID = info.id
+            try localTextDrafts.textWillEnqueue(contextId: document.objectId,
+                blockId: blockID,
+                text: AttributedTextConverter.asMiddleware(attributedText: text.value))
+            return blockID
+        }
+    }
+
+    private func validateCapturedTextDraft(_ capture: Result<String?, any Error>) throws {
+        if let blockID = try capture.get() {
+            guard info.id.utf8.elementsEqual(blockID.utf8) else {
+                throw EditorDocumentWriteError.rejected(.documentChanged)
+            }
+        }
+    }
+
+    private func dispatchCapturedText(_ text: SafeNSAttributedString,
+                                      capture: Result<String?, any Error>) async throws {
+        if let blockID = try capture.get() {
+            try validateCapturedTextDraft(capture)
+            guard let capturedHandler = actionHandler as? any EditorCapturedTextActionHandling else {
+                throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+            }
+            try await capturedHandler.changeCapturedText(text, blockId: blockID)
+        } else {
+            try await actionHandler.changeText(text, blockId: info.id)
+        }
     }
 
     /// Capture UIKit's accepted edit synchronously. Re-reading a reused text view
     /// after suspension can read another row; dispatching one Task per key can
     /// also resume old snapshots out of order after the same native fork.
     private func enqueueTextChange(textView: UITextView, allowDeferral: Bool) {
+        if let capturedTextInput {
+            // A verified structural save can defocus/remove this original row.
+            // Its old UIKit buffer is not a new accepted edit. The existing
+            // pending/row readiness gate retains the first input instead.
+            if !allowDeferral, !capturedTextInput.permitsAcceptedText(
+                contextID: document.objectId, blockID: info.id) { return }
+            let input = EditorCapturedTextInput.capture(contextID: document.objectId,
+                blockID: info.id, textView: textView)
+            let submission = Result { try capturedTextInput.captureAcceptedText(input) }
+            let task = textEditQueue.enqueue { [weak self] in
+                guard let self else { return false }
+                guard document.objectId.utf8.elementsEqual(input.contextID.utf8),
+                      info.id.utf8.elementsEqual(input.blockID.utf8) else {
+                    throw EditorDocumentWriteError.rejected(.documentChanged)
+                }
+                // Never force a marked buffer through on defocus/structural
+                // action. Only a later ACTUAL unmarked UIKit input may save it.
+                return try await submission.get().dispatchAcceptedInput()
+            }
+            capturedTextInput.trackAcceptedTextTask(task)
+            return
+        }
         let text = textView.attributedText.sendable()
         let caret = textView.selectedRange
         let hasMarkedText = textView.markedTextRange != nil
+        let draft = captureTextDraft(text)
         textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
+            try validateCapturedTextDraft(draft)
+            if localTextDrafts != nil, allowDeferral, hasMarkedText { return false }
             let generation = forkGeneration
             if isVirtualUnmaterialized {
                 // Search sessions may open just after the delegate returns.
@@ -754,7 +927,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             let carried = try await forkEmptyBlockIfNeeded(carrying: text.value, focusAt: .at(caret))
             guard generation == forkGeneration else { throw CancellationError() }
             if carried { return true }
-            try await actionHandler.changeText(text, blockId: info.id)
+            try await dispatchCapturedText(text, capture: draft)
             return true
         }
     }
@@ -769,6 +942,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     private func textViewDidBeginEditing(textView: UITextView) {
         accessoryViewStateManager.didBeginEdition(with: accessoryConfiguration(using: textView))
         collectionController.textBlockDidBeginEditing(firstResponderView: textView)
+        publishHostSelection(textView: textView, range: textView.selectedRange, began: true)
     }
 
     @MainActor
@@ -785,6 +959,8 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
 
         collectionController.blockDidFinishEditing()
         accessoryViewStateManager.didEndEditing(with: configuration)
+        hostInteraction?.textSelectionEnded(contextID: document.objectId,
+            nativeBlockID: info.id, textView: textView)
     }
 
     @MainActor
@@ -795,15 +971,34 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         // Selection is observed state, not a pending focus command. A native echo consumes
         // blockFocus during reconfiguration and would replay this old offset while typing.
         cursorManager.didChangeCursorPosition(at: info.id, position: .at(range))
+        publishHostSelection(textView: textView, range: range)
+    }
+
+    private func publishHostSelection(textView: UITextView, range: NSRange, began: Bool = false) {
+        guard !isVirtualUnmaterialized else { return }
+        if began {
+            hostInteraction?.textSelectionBegan(contextID: document.objectId,
+                nativeBlockID: info.id, textView: textView, rangeUTF16: range)
+        } else {
+            hostInteraction?.textSelectionChanged(contextID: document.objectId,
+                nativeBlockID: info.id, textView: textView, rangeUTF16: range)
+        }
     }
 
     private func toggleCheckBox() {
+        if capturedRichCommands != nil {
+            guard let content = info.textContent else { return }
+            enqueueCapturedRich(.checked(!content.checked), textView: nil)
+            return
+        }
+        if refuseUncapturedMutation("checked") { return }
         guard !isVirtualUnmaterialized else { return }
         guard let content = info.textContent else { return }
         actionHandler.checkbox(selected: !content.checked, blockId: info.id)
     }
 
     private func toggleDropdownView() {
+        if refuseUncapturedMutation("toggle") { return }
         guard !isVirtualUnmaterialized else { return }
         info.toggle()
         actionHandler.toggle(blockId: info.id)
@@ -811,6 +1006,9 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func objectDetails(forObjectId objectId: String) async throws -> ObjectDetails {
+        guard linkToSearchHelper != nil, deepLinkParser != nil, universalLinkParser != nil else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         if let cached = document.detailsStorage.get(id: objectId) {
             return cached
         }
@@ -822,6 +1020,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func parsedLocalObjectId(from url: URL) -> String? {
+        guard let deepLinkParser, let universalLinkParser else { return nil }
         // Web link form (https://object.any.coop/...) is what desktop and iOS share/copy generate,
         // so it covers nearly every real paste. Fall back to anytype:// deep link form only if the
         // web parser didn't recognize the URL at all (rare edge case — internal scheme rarely ends
@@ -848,10 +1047,30 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 }
 
-extension TextBlockActionHandler: AccessoryViewOutput {
+extension TextBlockActionHandler: AccessoryViewOutput, EditorCapturedRichAccessoryHandling {
+    var usesCapturedRichAccessory: Bool { capturedRichCommands != nil }
+
+    func permitsCapturedRichMarkup(_ markup: MarkupType) -> Bool {
+        (hostInteraction?.permits(.richTextFormatting) ?? true) &&
+            (capturedRichCommands?.permitsRichCommand(.format(markup), blockIDs: [info.id]) ?? false)
+    }
+
+    func enqueueCapturedRichMarkup(_ markup: MarkupType, textView: UITextView) {
+        guard permitsCapturedRichMarkup(markup) else {
+            capturedRichCommands?.refuseRichCommand("markupRowNotReady"); return
+        }
+        enqueueCapturedRich(.format(markup), textView: textView)
+    }
+
+    func refuseCapturedRichAccessory(_ action: String) { capturedRichCommands?.refuseRichCommand(action) }
     @MainActor
     func showLinkToSearch(range: NSRange, text: NSAttributedString) {
+        if refuseUncapturedMutation("objectLink") { return }
         guard !isVirtualUnmaterialized else { return }
+        guard let linkToSearchHelper else {
+            onUnsupportedAction?("objectLinks")
+            return
+        }
         linkToSearchHelper.showLinkToSearch(
             range: range,
             text: text,
@@ -889,10 +1108,20 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     /// Accept an explicit replacement before notifying synchronous subscribers.
     /// Link callbacks use this same entry point before their first Task suspension.
     private func enqueueNewText(attributedString: SafeNSAttributedString) -> Task<Void, any Error> {
+        if let capturedTextInput {
+            capturedTextInput.refuseTextAction("programmaticTextReplacement")
+            let task = textEditQueue.enqueue {
+                throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+            }
+            capturedTextInput.trackAcceptedTextTask(task)
+            return task
+        }
+        let draft = captureTextDraft(attributedString)
         let task = textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
+            try validateCapturedTextDraft(draft)
             if try await carryOrSync(attributedString.value, focusAt: endOfTextFocus(attributedString.value)) { return true }
-            try await actionHandler.changeText(attributedString, blockId: info.id)
+            try await dispatchCapturedText(attributedString, capture: draft)
             return true
         }
         resetSubject.send(attributedString.value)
@@ -907,10 +1136,13 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func changeText(attributedString: SafeNSAttributedString) {
+        if refuseUncapturedMutation("textWithoutCapturedSelectionAndIME") { return }
+        let draft = captureTextDraft(attributedString)
         textEditQueue.enqueue { [weak self] in
             guard let self else { return false }
+            try validateCapturedTextDraft(draft)
             if try await carryOrSync(attributedString.value, focusAt: nil) { return true }
-            try await actionHandler.changeText(attributedString, blockId: info.id)
+            try await dispatchCapturedText(attributedString, capture: draft)
             return true
         }
     }
@@ -946,6 +1178,9 @@ extension TextBlockActionHandler: AccessoryViewOutput {
         at position: Int,
         textView: UITextView?
     ) async throws {
+        if refuseUncapturedMutation("slashAction") {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         // setNewText normally materializes first; this covers actions reached without it.
         _ = try await carryOrSync(textView?.attributedText ?? NSAttributedString(), focusAt: nil)
         try await slashMenuActionHandler.handle(
@@ -970,6 +1205,16 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func didSelectShowStyleMenu() {
+        if let route = capturedRichCommands {
+            guard !isVirtualUnmaterialized,
+                  route.permitsRichCommand(.style(.text), blockIDs: [info.id]) ||
+                    route.permitsRichCommand(.style(.header), blockIDs: [info.id]) else {
+                route.refuseRichCommand("styleRowNotReady"); return
+            }
+            onShowStyleMenu(info)
+            return
+        }
+        if refuseUncapturedMutation("style") { return }
         if isVirtualUnmaterialized {
             Task { @MainActor in
                 try await materializeVirtualBlock(carrying: NSAttributedString())
@@ -981,10 +1226,16 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func didSelectUndoRedo() {
+        if refuseUncapturedMutation("undoRedo") { return }
         onSelectUndoRedo()
     }
 
     func didSelectDeleteBlock() {
+        if capturedRichCommands != nil {
+            enqueueCapturedRich(.remove, textView: nil)
+            return
+        }
+        if refuseUncapturedMutation("deleteBlock") { return }
         if isVirtualUnmaterialized {
             virtualBlockSession?.dismissAndFocusPreviousBlock()
             return
@@ -993,11 +1244,13 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func didSelectIndentLeft() {
+        if refuseUncapturedMutation("indentLeft") { return }
         guard !isVirtualUnmaterialized else { return }
         onIndentLeft(info)
     }
 
     func didSelectIndentRight() {
+        if refuseUncapturedMutation("indentRight") { return }
         guard !isVirtualUnmaterialized else { return }
         onIndentRight(info)
     }

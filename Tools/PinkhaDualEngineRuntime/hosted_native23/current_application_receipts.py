@@ -23,19 +23,7 @@ PREFIX = "Tools/PinkhaHostedNativeUI/"
 CONTROL_NAMES = {PREFIX + name for name in (
     "run.py", "native_ui_context.py", "native_ui_build.py", "native_ui_build_contract.json")}
 # Exact whole producer sources, independently read from their primary Git blobs.
-COMPILER_PINS = {
-    PREFIX + "native_ui_build.py": {
-        "bytes": 38917, "sha256": "2e3747f8676989d4c418ac9245646369fdd21e5210ace5ea2103f3fcd783ec27",
-        "gitBlob": "cc24684017dd8c039cc704cbb4a15ad883731a62"},
-    PREFIX + "native_ui_build_contract.json": {
-        "bytes": 38722, "sha256": "008d64d8b9ca9fd364294cf8ecd41f9dfda22ebfaeec3e70173d9d1b0973c10b",
-        "gitBlob": "d4fd6471e74493bac950b73da49ac6d8628400c2"},
-    PREFIX + "native_ui_context.py": {
-        "bytes": 19590, "sha256": "4db87354b010e7e729016b86d9860aec29eb24323a00be516e797a270be2ba80",
-        "gitBlob": "e1793de2b10adc0121cbe6419b188dbaa0ecd67d"},
-    PREFIX + "run.py": {
-        "bytes": 14259, "sha256": "ed2977c7e037c85ba9dfcd41b9c3e004138fe54b686d4cc0f5d5d681f51116f4",
-        "gitBlob": "88376319251c150bf9587317aa5d476f79e8ebe3"}}
+COMPILER_PINS = {'Tools/PinkhaHostedNativeUI/native_ui_build.py': {'bytes': 38917, 'sha256': '8ee92de43c0aed294a0ffdcb7c63a6bcde3a04edd413e59740ab9e6e43053a5f', 'gitBlob': '1ed3cc801c6069aa471be6cda1f7ac8ee622ce21'}, 'Tools/PinkhaHostedNativeUI/native_ui_build_contract.json': {'bytes': 40135, 'sha256': '54d3c817703a1c9c21b3911d2f6a61a4d225d1bc2426e70c5f3e3c79e352f03d', 'gitBlob': '28a7693fa70447ac746c12530a9133ac57c833a3'}, 'Tools/PinkhaHostedNativeUI/native_ui_context.py': {'bytes': 20200, 'sha256': '2ad16461ee2aa61749e0be7b3ed549b0133c1a8857667b1fbf20abe50ceda3d9', 'gitBlob': 'f7b22d8f39546c9a047592ba8ed102702e5fe3e0'}, 'Tools/PinkhaHostedNativeUI/run.py': {'bytes': 18894, 'sha256': 'f04c1a0976783b1913df6cf53e4b9f03e05b623a800a03fb35c4bd085de2144e', 'gitBlob': '11fae5eaa25f68eb9a4ae72eec227e219f7e14c4'}}
 ORIGINAL_HELPER = {
     "path": "Tools/PinkhaDualEngineRuntime/hosted_shared_build/native23_build.py",
     "bytes": 31104, "sha256": "9d6d8410507955d340ffc7c6fceb52477965ec8ec380255dce7d936b30fb643d",
@@ -46,6 +34,7 @@ RESOURCE_POLICY = {
 STATUS = "PASS_ORIGINAL_NATIVE_UI_RUNNER_BUILD_NOT_RUNTIME_ACCEPTANCE"
 SCHEMA = "pinkha-hosted-application-native-ui-compiler-v1"
 PRODUCT_PREFIX = "native-ui/derived/Build/Products"
+APPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'sdkSelector': 'iphonesimulator'}
 
 
 def require(value, message):
@@ -232,7 +221,7 @@ def application_join(custody, record, current):
             and proof["testsExecutedNow"] == 0 and proof["companionAccepted"] is False,
             "The compiler's parent admission must have the separate zero-method input purpose")
     same_keys = ("appOrigin", "sourceCommit", "sourceTree", "moduleTrees", "sourceMode",
-                 "applicationResolution", "stageCopies", "compilerInputs", "nativeAndGenerated",
+                 "applicationResolution", "stageCopies", "toolchain", "compilerInputs", "nativeAndGenerated",
                  "sdk", "productsInventory", "legacySameJobBuild16Claimed",
                  "legacy9bReceiptClaimed", "historicalMain56Claimed", "sourceAndReceiptJSONRewritten",
                  "fullCThroughFOrT2ThroughT6Accepted")
@@ -294,21 +283,66 @@ def toolchain_join(custody, record, current, output, source_root):
     require(ref(record["toolchain"])["path"] == str(output.parent / "evidence/actual-toolchain.json"),
             "The exact original current compiler toolchain role is required")
     evidence = custody.json(record["toolchain"], 16 * MIB)
-    require(set(evidence) == {"xcode", "swift", "sdk", "producerSDK", "runtime"},
-            "The complete actual compiler toolchain evidence is required")
-    raw = {}
-    for role, argv in (("xcode", ["xcodebuild", "-version"]),
-                       ("swift", ["swift", "--version"]),
-                       ("sdk", ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-build-version"])):
-        raw[role] = original_query(custody, evidence[role], output, "toolchain-" + role,
-                                   argv, 60, source_root).decode("utf-8")
-    require(raw["xcode"].strip() == current["receipt"]["toolchain"]["xcode"].strip()
-                == "Xcode 27.0\nBuild version 27A266a"
-            and raw["swift"] == current["receipt"]["toolchain"]["swift"],
-            "The UI-only compiler and the original Application used different actual Xcode/Swift")
+    query_argv = {
+        "xcode": ["xcodebuild", "-version"], "swift": ["swift", "--version"],
+        "sdk": ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-build-version"],
+        "swiftc": ["xcrun", "swiftc", "--version"],
+        **{"tool-" + name: ["xcrun", "--find", name] for name in ("xcodebuild", "swift", "swiftc")},
+        "sdk-path": ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"],
+        "sdk-version": ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"],
+    }
+    require(set(evidence) == set(query_argv) | {"producerSDK", "selectedToolchain", "runtime"},
+            "The complete actual compiler and physical toolchain evidence is required")
+    raw = {role: original_query(custody, evidence[role], output, "toolchain-" + role,
+                               argv, 60, source_root).decode("utf-8") for role, argv in query_argv.items()}
+    producer = current["applicationState"]["toolchain"]["observation"]
+    selected = evidence["selectedToolchain"]
+    require(raw["xcode"].strip() == current["receipt"]["toolchain"]["xcode"] == producer["xcode"] == APPLICATION_TOOLCHAIN["xcodeVersion"]
+            and raw["swift"] == raw["swiftc"] == current["receipt"]["toolchain"]["swift"]
+                == producer["swift"] == producer["swiftc"] == APPLICATION_TOOLCHAIN["swiftVersion"],
+            "The current NativeUI compiler and original Application must both use actual Xcode27.2/Swift6.4.2")
+    require(set(selected) == {"schema", "applicationOriginal", "developerDir", "physicalDeveloperDir",
+                "parentDeveloperDir", "childDeveloperDir", "tools", "sdk", "xcodeAliasesCreated", "historicalTypecheckRecredited"}
+            and selected["schema"] == "pinkha-current-product-toolchain-identity-v1"
+            and selected["applicationOriginal"] == current["applicationState"]["toolchain"]["reference"]
+                == current["receipt"]["currentToolchain"]
+            and selected["developerDir"] == selected["parentDeveloperDir"] == selected["childDeveloperDir"]
+                == APPLICATION_TOOLCHAIN["developerDir"]
+            and selected["physicalDeveloperDir"] == producer["physicalDeveloperDir"]
+            and selected["xcodeAliasesCreated"] is selected["historicalTypecheckRecredited"] is False,
+            "Original NativeUI parent/child/physical compiler provenance differs")
+    developer, physical = absolute(selected["developerDir"]), absolute(selected["physicalDeveloperDir"])
+    suffixes = {"xcodebuild": "usr/bin/xcodebuild", "swift": "Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+                "swiftc": "Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"}
+    require(set(selected["tools"]) == set(suffixes), "All three original physical compiler-tool witnesses required")
+    metadata_fields = {"st_dev", "st_ino", "st_size", "st_mode", "st_uid", "st_gid", "st_nlink", "st_mtime_ns", "st_ctime_ns"}
+    for name, suffix in suffixes.items():
+        tool = selected["tools"][name]
+        require(set(tool) == {"xcrunPath", "selectedPath", "physicalPath", "metadata"}
+                and tool["xcrunPath"] == raw["tool-" + name].strip()
+                and tool["selectedPath"] == str(developer / suffix)
+                and tool["physicalPath"] == producer["tools"][name]["physicalPath"]
+                and absolute(tool["physicalPath"]).is_relative_to(physical),
+                "Actual NativeUI selected tool path differs from the App")
+        absolute(tool["xcrunPath"])
+        metadata = tool["metadata"]
+        require(set(metadata) == metadata_fields and all(isinstance(value, str) and re.fullmatch(r"[0-9]+", value)
+                for value in metadata.values()) and stat.S_ISREG(int(metadata["st_mode"]))
+                and int(metadata["st_mode"]) & 0o111 and int(metadata["st_ino"]) > 0
+                and int(metadata["st_size"]) > 0 and int(metadata["st_nlink"]) > 0,
+                "Whole original current tool metadata differs")
+    sdk = selected["sdk"]
+    require(set(sdk) == {"selector", "path", "physicalPath", "version", "buildVersion"}
+            and sdk["selector"] == "iphonesimulator" and sdk["path"] == raw["sdk-path"].strip()
+            and sdk["version"] == raw["sdk-version"].strip() == producer["sdk"]["version"]
+            and sdk["buildVersion"] == raw["sdk"].strip() == producer["sdk"]["buildVersion"]
+            and sdk["physicalPath"] == producer["sdk"]["physicalPath"]
+            and absolute(sdk["physicalPath"]).is_relative_to(physical),
+            "Actual NativeUI SDK physical/version/build identities differ from the App")
+    absolute(sdk["path"])
     info = plistlib.loads((current["app"] / "Info.plist").read_bytes())
     require(evidence["producerSDK"] == {key: info[key] for key in ("DTXcodeBuild", "DTSDKName", "DTSDKBuild")}
-            and info["DTXcodeBuild"] == "27A266a" and info["DTSDKName"] == "iphonesimulator27.0"
+            and info["DTXcodeBuild"] == "27B52" and info["DTSDKName"] == "iphonesimulator" + sdk["version"]
             and raw["sdk"].strip() == info["DTSDKBuild"],
             "The genuine App and current NativeUI compiler SDK build differ")
     runtime = evidence["runtime"]
@@ -316,20 +350,20 @@ def toolchain_join(custody, record, current, output, source_root):
                             ["xcrun", "simctl", "list", "--json"], 120, source_root))
     request = custody.json(ref(record["request"]), 16 * MIB)
     plan = request["runtime"]
-    selected = runtime["selected"]
-    require(request["appSource"] == record["compilerSource"]
+    selected_runtime = runtime["selected"]
+    require(request["toolchain"] == APPLICATION_TOOLCHAIN
+            and request["appSource"] == record["compilerSource"]
             and plan["buildBinding"] == "ACTUAL_PRECREATION_ORIGINAL_INVENTORY"
-            and selected["identifier"] == plan["identifier"]
-            and selected["version"] == plan["version"] == "27.0" and selected["isAvailable"] is True
-            and isinstance(selected["buildversion"], str) and selected["buildversion"]
-            and (plan["build"] is None or plan["build"] == selected["buildversion"])
-            and [row for row in inventory["runtimes"] if row.get("identifier") == plan["identifier"]] == [selected]
-            and runtime["devicesCreated"] == runtime["devicesBooted"] == 0
-            and runtime["runtimeAccepted"] is False,
+            and selected_runtime["identifier"] == plan["identifier"]
+            and selected_runtime["version"] == plan["version"] == "27.0" and selected_runtime["isAvailable"] is True
+            and isinstance(selected_runtime["buildversion"], str) and selected_runtime["buildversion"]
+            and (plan["build"] is None or plan["build"] == selected_runtime["buildversion"])
+            and [row for row in inventory["runtimes"] if row.get("identifier") == plan["identifier"]] == [selected_runtime]
+            and runtime["devicesCreated"] == runtime["devicesBooted"] == 0 and runtime["runtimeAccepted"] is False,
             "The original runtime inventory must bind one actual available build without runtime credit")
     return {"original": record["toolchain"], "xcode": raw["xcode"], "swift": raw["swift"],
-            "producerSDK": evidence["producerSDK"], "runtime": selected,
-            "originalQueriesClosed": 4, "runtimeAcceptance": False}
+            "producerSDK": evidence["producerSDK"], "selectedToolchain": selected, "runtime": selected_runtime,
+            "originalQueriesClosed": 10, "runtimeAcceptance": False}
 
 
 def source_join(custody, record, current, fixture, helper, contract, output, pulse):
@@ -425,7 +459,7 @@ def compiler_join(custody, record, contract, fixture, helper, source_root, outpu
             and not phase["termination"] and type(phase["pid"]) is int and phase["pid"] > 1
             and phase["pgid"] == phase["pid"] and phase["timeoutSeconds"] == 1200 and phase["jobs"] == 4
             and phase["minimumFreeBytes"] >= 2 * GIB and phase["freeBytesBefore"] >= 3 * GIB
-            and phase["environment"] == {"DEVELOPER_DIR": "/Applications/Xcode_27.app/Contents/Developer",
+            and phase["environment"] == {"DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
                 "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1", "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"},
             "Original compiler command did not pass within its unchanged ownership/resource scope")
     exit_ref = by_path(custody, output / "evidence/native23-ui/process-exit.json")

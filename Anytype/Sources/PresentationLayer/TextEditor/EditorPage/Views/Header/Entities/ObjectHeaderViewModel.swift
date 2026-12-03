@@ -16,8 +16,7 @@ protocol ObjectHeaderModuleOutput: AnyObject {
 @MainActor
 final class ObjectHeaderViewModel: ObservableObject {
     
-    @Injected(\.objectHeaderUploadingService)
-    private var objectHeaderUploadingService: any ObjectHeaderUploadingServiceProtocol
+    private let objectHeaderUploadingService: (any ObjectHeaderUploadingServiceProtocol)?
     
     @Published private(set) var header: ObjectHeader?
 
@@ -54,8 +53,14 @@ final class ObjectHeaderViewModel: ObservableObject {
         document: some BaseDocumentProtocol,
         targetObjectId: String,
         configuration: EditorPageViewModelConfiguration,
-        output: (any ObjectHeaderModuleOutput)?
+        output: (any ObjectHeaderModuleOutput)?,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        if let serviceDependencies {
+            self.objectHeaderUploadingService = serviceDependencies.objectHeaderUploadingService
+        } else {
+            self.objectHeaderUploadingService = Container.shared.objectHeaderUploadingService()
+        }
         self.document = document
         self.targetObjectId = targetObjectId
         self.configuration = configuration
@@ -145,6 +150,7 @@ final class ObjectHeaderViewModel: ObservableObject {
             self.header = header
         }
         
+        guard let objectHeaderUploadingService else { return }
         uploadingStatusSubscription = objectHeaderUploadingService
             .coverUploadPublisher(objectId: details.id, spaceId: details.spaceId)
             .receiveOnMain()

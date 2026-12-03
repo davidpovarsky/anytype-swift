@@ -13,9 +13,9 @@ struct ObjectSettingRow: View {
         } label: {
             settingButton
         }
-        .if(showDivider) {
+        .if(showDivider, transform: {
             $0.divider()
-        }
+        })
     }
 
     private var settingButton: some View {

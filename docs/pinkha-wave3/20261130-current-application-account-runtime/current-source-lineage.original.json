@@ -1,0 +1,67 @@
+{
+  "compilerInputsRewritten": false,
+  "rows": {
+    "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift": {
+      "after": {
+        "bytes": 32664,
+        "gitBlob": "b8cd5f02d0bd0833f65a24debea01a56d2d7fa8c",
+        "sha256": "ad220f6e26175308251b11efb892bc9ce0fd2bf05ad84fe6dfd1433d41cf44fc"
+      },
+      "before": {
+        "bytes": 32653,
+        "gitBlob": "421aabecc0e1686ff62a1096b2c0b937c9b9ae81",
+        "sha256": "3156332458bcccccbac05404db172db49d992a163b4531543aa2577d2d5a695e"
+      },
+      "fixtureChanges": [
+        {
+          "afterUTF8": "original.status.statusType = .active",
+          "beforeUTF8": "original.status = .active",
+          "kind": "ORIGINAL_SCHEMA_TYPED_STATUS_FIELD",
+          "productionSourceChangedHere": false,
+          "selectedMethodBodiesChanged": false
+        }
+      ],
+      "operations": [
+        {
+          "afterBytes": 11,
+          "afterOffset": 14798,
+          "afterSHA256": "96bc2106c72bc4e782063bfe8f836e7eb0d82c2c4025c071972607713b9a8e22",
+          "afterUTF8": ".statusType",
+          "beforeBytes": 0,
+          "beforeOffset": 14798,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        }
+      ],
+      "selectedMethodSpans": {
+        "accountReplacementRejectsPendingSelectionAndLateBootstrap": {
+          "afterOffset": 7779,
+          "beforeOffset": 7779,
+          "bytes": 2650,
+          "sha256": "ade53a2a8abfe3319a1ede1f727bad8949c070acf38642a5321315ca8a22adbb"
+        },
+        "cachedSameSpaceFailedBootstrapRetriesOnceWithoutWorkspaceReopen": {
+          "afterOffset": 10430,
+          "beforeOffset": 10430,
+          "bytes": 2290,
+          "sha256": "f0e7834616860cb4b6b70e3fc7fa24e1890e92f948ce095aefb29325187b24da"
+        },
+        "queuedPublicationCannotReopenOwnersAfterStop": {
+          "afterOffset": 5337,
+          "beforeOffset": 5337,
+          "bytes": 2441,
+          "sha256": "f537f10f05ba4f244c225820a8d724c99e8656c0e9fc4abd1149975a061c0471"
+        },
+        "startupStopRetiresOriginalAttemptAndDrainsBeforeReplacement": {
+          "afterOffset": 2366,
+          "beforeOffset": 2366,
+          "bytes": 2970,
+          "sha256": "c2a667b448e01c8dbc4d96acbc9ead0e61cccef641c6f1dd092df330d91ca8dd"
+        }
+      }
+    }
+  },
+  "runtimeTestsExecuted": 0,
+  "schema": "pinkha-current-component-test-source-lineage-v1",
+  "sourceProposal": "202d977d536f23aa90cf691c530ec26b510570cd"
+}

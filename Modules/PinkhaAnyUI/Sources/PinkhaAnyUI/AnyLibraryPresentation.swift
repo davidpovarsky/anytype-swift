@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import SwiftUI
 import PinkhaKit
+import PinkhaSharedTorah
 import PinkhaAnyEngine
 import PinkhaAnyIntegration
 import PinkhaAnyHost
@@ -151,6 +152,8 @@ public final class AnyLibraryPresentation {
     @ObservationIgnored private var eligibleDocumentTypeIDs: Set<String> = []
     @ObservationIgnored private var knownDocumentTypeIDs: Set<String> = []
     @ObservationIgnored private var editors: [String: AnyDocumentPresentation] = [:]
+    @ObservationIgnored private var torahSources: PinkhaSharedTorahService?
+    @ObservationIgnored private var torahSourcesRetired = false
     @ObservationIgnored private var streamSession: AnyStreamSession?
     @ObservationIgnored private var observation: Task<Void, Never>?
     @ObservationIgnored private var searchTask: Task<Void, Never>?
@@ -166,10 +169,12 @@ public final class AnyLibraryPresentation {
                 objects: AnyNativeObjectCreator, blocks: AnyNativeBlockCreator,
                 capabilities: AnyUIFoundationCapabilities, lifetime: AnyUIPresentationLifetime,
                 recovery: AnyNativeLibraryRecovery,
-                personalNavigation: AnyNativePersonalNavigationStore? = nil) {
+                personalNavigation: AnyNativePersonalNavigationStore? = nil,
+                sourceServices: PinkhaSharedTorahService? = nil) {
         self.client = client; self.session = session; self.objects = objects; self.blocks = blocks
         self.capabilities = capabilities; self.lifetime = lifetime; self.recovery = recovery
         self.personalNavigation = personalNavigation
+        self.torahSources = sourceServices
         self.hierarchyPresentation = .init(workspace: session.workspace)
         registration = try? lifetime.register(revoke: { [weak self] in self?.revoke() },
                                               drain: { [weak self] in await self?.drain() })
@@ -278,7 +283,7 @@ public final class AnyLibraryPresentation {
         let model = try AnyDocumentPresentation(client: client, session: session,
             objects: objects, blocks: blocks, capabilities: capabilities, operations: operations,
             noteMarker: marker, objectID: id, lifetime: lifetime, recovery: recovery, hierarchySchema: hierarchy?.schema,
-            personalNavigation: personalNavigation)
+            sourceServices: try sharedTorahSources(), personalNavigation: personalNavigation)
         model.onOpenObject = { [weak self] objectID, blockID in self?.onOpenDocument?(objectID, blockID) }
         editors[id] = model
         return model
@@ -299,7 +304,19 @@ public final class AnyLibraryPresentation {
         return try AnyDocumentPresentation(client: client, session: session,
             objects: objects, blocks: blocks, capabilities: capabilities, operations: operations,
             noteMarker: marker, objectID: id, lifetime: lifetime, recovery: recovery,
-            hierarchySchema: hierarchy?.schema, personalNavigation: personalNavigation)
+            hierarchySchema: hierarchy?.schema, sourceServices: try sharedTorahSources(),
+            personalNavigation: personalNavigation)
+    }
+
+    /// Every original editor in this library borrows the same provider registry
+    /// and original corpus runtime. Construction performs no I/O or download.
+    private func sharedTorahSources() throws -> PinkhaSharedTorahService {
+        try lifetime.requireActive()
+        guard !torahSourcesRetired else { throw AnyHostError.sessionClosed }
+        if let torahSources { return torahSources }
+        let sources = try PinkhaSharedTorahService.appGroup(attribution: [.init(title: "אוצריא")])
+        torahSources = sources
+        return sources
     }
 
     /// These personal preferences require current READ authority, independently
@@ -1019,6 +1036,11 @@ public final class AnyLibraryPresentation {
     }
 
     public func revoke() {
+        torahSourcesRetired = true
+        if let sources = torahSources {
+            torahSources = nil
+            closingObservations.append(Task { await sources.retire() })
+        }
         epoch = UUID(); canWrite = false; bookmarkTypes = []
         managedDocumentsAvailable = false; pendingManagedDocument = nil
         homeRequestID = nil; isWorkingWithHome = false; homeSnapshot = nil

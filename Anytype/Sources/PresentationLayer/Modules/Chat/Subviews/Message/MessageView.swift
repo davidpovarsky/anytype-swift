@@ -60,9 +60,9 @@ struct MessageView: View {
             bubble
             reactions
         }
-        .if(UIDevice.isPad) {
+        .if(UIDevice.isPad, transform: {
             $0.frame(maxWidth: 350, alignment: data.position.isRight ? .trailing : .leading)
-        }
+        })
     }
     
     @ViewBuilder

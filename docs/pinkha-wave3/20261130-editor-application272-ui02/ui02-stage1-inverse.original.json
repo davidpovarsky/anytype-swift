@@ -1,0 +1,169 @@
+{
+  "path": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+  "before": {
+    "bytes": 103720,
+    "sha256": "c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906",
+    "gitBlob": "9e1766d81529f1716f13ffb8a5f146dc4ade8e43"
+  },
+  "after": {
+    "bytes": 104568,
+    "sha256": "4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f",
+    "gitBlob": "8f1c652879662a21f8f2f275830a499afb133c09"
+  },
+  "operations": [
+    {
+      "beforeByteStart": 17,
+      "afterByteStart": 17,
+      "beforeLines": [
+        2,
+        1
+      ],
+      "afterLines": [
+        2,
+        2
+      ],
+      "before": "",
+      "after": "import NaturalLanguage\n"
+    },
+    {
+      "beforeByteStart": 55326,
+      "afterByteStart": 55349,
+      "beforeLines": [
+        1063,
+        1063
+      ],
+      "afterLines": [
+        1064,
+        1064
+      ],
+      "before": "        assertRuntimeDirection(on: written, document: .pinkha)\n",
+      "after": "        assertRuntimeDirection(on: written, document: .pinkha, content: marker)\n"
+    },
+    {
+      "beforeByteStart": 57529,
+      "afterByteStart": 57569,
+      "beforeLines": [
+        1101,
+        1101
+      ],
+      "afterLines": [
+        1102,
+        1102
+      ],
+      "before": "        assertRuntimeDirection(on: retained, document: .pinkha)\n",
+      "after": "        assertRuntimeDirection(on: retained, document: .pinkha, content: marker)\n"
+    },
+    {
+      "beforeByteStart": 58063,
+      "afterByteStart": 58120,
+      "beforeLines": [
+        1111,
+        1111
+      ],
+      "afterLines": [
+        1112,
+        1112
+      ],
+      "before": "        assertRuntimeDirection(on: reopened, document: .pinkha)\n",
+      "after": "        assertRuntimeDirection(on: reopened, document: .pinkha, content: marker)\n"
+    },
+    {
+      "beforeByteStart": 59094,
+      "afterByteStart": 59168,
+      "beforeLines": [
+        1131,
+        1131
+      ],
+      "afterLines": [
+        1132,
+        1132
+      ],
+      "before": "            assertRuntimeDirection(on: typedRow, document: kind)\n",
+      "after": "            assertRuntimeDirection(on: typedRow, document: kind, content: line)\n"
+    },
+    {
+      "beforeByteStart": 60857,
+      "afterByteStart": 60946,
+      "beforeLines": [
+        1164,
+        1164
+      ],
+      "afterLines": [
+        1165,
+        1165
+      ],
+      "before": "            assertRuntimeDirection(on: row, document: kind)\n",
+      "after": "            assertRuntimeDirection(on: row, document: kind, content: line)\n"
+    },
+    {
+      "beforeByteStart": 62023,
+      "afterByteStart": 62127,
+      "beforeLines": [
+        1192,
+        1192
+      ],
+      "afterLines": [
+        1193,
+        1193
+      ],
+      "before": "        assertRuntimeDirection(on: body, document: kind)\n",
+      "after": "        assertRuntimeDirection(on: body, document: kind, content: enteredText)\n"
+    },
+    {
+      "beforeByteStart": 62751,
+      "afterByteStart": 62877,
+      "beforeLines": [
+        1210,
+        1210
+      ],
+      "afterLines": [
+        1211,
+        1211
+      ],
+      "before": "        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind)\n",
+      "after": "        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind, content: enteredText)\n"
+    },
+    {
+      "beforeByteStart": 63405,
+      "afterByteStart": 63553,
+      "beforeLines": [
+        1225,
+        1225
+      ],
+      "afterLines": [
+        1226,
+        1226
+      ],
+      "before": "        assertRuntimeDirection(on: reopenedBody, document: kind)\n",
+      "after": "        assertRuntimeDirection(on: reopenedBody, document: kind, content: enteredText)\n"
+    },
+    {
+      "beforeByteStart": 66674,
+      "afterByteStart": 66844,
+      "beforeLines": [
+        1298,
+        1298
+      ],
+      "afterLines": [
+        1299,
+        1300
+      ],
+      "before": "        document kind: DocumentKind\n",
+      "after": "        document kind: DocumentKind,\n        content: String? = nil\n"
+    },
+    {
+      "beforeByteStart": 66769,
+      "afterByteStart": 66971,
+      "beforeLines": [
+        1301,
+        1301
+      ],
+      "afterLines": [
+        1303,
+        1316
+      ],
+      "before": "        let alignment = expectsRTL ? \"right\" : \"left\"\n",
+      "after": "        let interfaceAlignment = expectsRTL ? \"right\" : \"left\"\n        let alignment: String\n        // Derive the expectation from the original fixture text, never from the\n        // App's reported alignment. Mixed-language fixtures keep their exact bytes.\n        if let content, !content.isEmpty,\n           let language = NLLanguageRecognizer.dominantLanguage(for: content)?.rawValue {\n            switch NSLocale.characterDirection(forLanguage: language) {\n            case .rightToLeft: alignment = \"right\"\n            case .leftToRight: alignment = \"left\"\n            default: alignment = interfaceAlignment\n            }\n        } else {\n            alignment = interfaceAlignment\n        }\n"
+    }
+  ]
+}

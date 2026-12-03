@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "inputSHA256": "4304e57e72432e132918a7df8b6b49b757778576dab5b25b5ae43a2eb947c6dc",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "cocoaPods": "1.17.0",
+  "podLockSHA256": "5c1b97719179dcc1ecdfb9966cbe7fcbf4027c65d34c6d991f093e14cd1839e3",
+  "originalPackage": {
+    "name": "@expo/ui",
+    "version": "58.0.30",
+    "sha256": "3c9f177e31c6552515fb170192b9621f88e81f86ef5d1e5861500b0c7b13be94",
+    "integrity": "sha512-b31dbJSKyMTylptXbb3Dx+XG57ehvYa+JVIkkoBwY6zLIAePNGlgQKzlFUyWF5jsgzqNZUXKJTjw0roY4MicZA=="
+  },
+  "nativeBuild": "original Expo CLI prebuild + original CocoaPods podspec + Xcode device/simulator frameworks",
+  "swiftModuleDistribution": "same-Xcode internal build input; exact compiler identity is part of inputSHA256",
+  "slices": [
+    {
+      "LibraryPath": "ExpoUI.framework",
+      "SupportedPlatform": "ios",
+      "BinaryPath": "ExpoUI.framework/ExpoUI",
+      "LibraryIdentifier": "ios-arm64",
+      "SupportedArchitectures": [
+        "arm64"
+      ]
+    },
+    {
+      "LibraryPath": "ExpoUI.framework",
+      "SupportedPlatformVariant": "simulator",
+      "SupportedPlatform": "ios",
+      "BinaryPath": "ExpoUI.framework/ExpoUI",
+      "LibraryIdentifier": "ios-arm64_x86_64-simulator",
+      "SupportedArchitectures": [
+        "arm64",
+        "x86_64"
+      ]
+    }
+  ]
+}

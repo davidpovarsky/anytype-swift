@@ -1,0 +1,227 @@
+{
+  "allocationAttempt": {
+    "currentAllocations": null,
+    "currentReclaimableBytes": null,
+    "entriesObserved": 0,
+    "failure": {
+      "message": "[Errno 35] Resource temporarily unavailable",
+      "type": "BlockingIOError"
+    },
+    "freeBefore": 2937671680,
+    "lockMetadataStable": true,
+    "maintenanceLockAcquired": false,
+    "maintenanceLockBusy": true,
+    "nativeLockAcquiredAndReleased": true,
+    "observedAt": "2026-11-30T17:55:37.415525+00:00",
+    "originalReleasedFieldInterpretation": "The refusal original records released=true for both descriptor cleanup paths; only the native lock had acquired state. The maintenance lock was never acquired. No release of another owner was performed.",
+    "status": "REFUSED_OR_PARTIAL"
+  },
+  "app15": {
+    "app": {
+      "argv": [
+        "xcodebuild",
+        "build-for-testing",
+        "-project",
+        "/Users/m1/development/anytype-d-active-20261125/main14/source/Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-configuration",
+        "Debug-Anytype",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-derivedDataPath",
+        "/Users/m1/development/anytype-d-active-20261125/main14/app-derived",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/development/anytype-d-active-20261125/main14/app-derived/SourcePackages",
+        "-resultBundlePath",
+        "/Users/m1/development/anytype-d-active-20261125/main15/build15/App.xcresult",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-jobs",
+        "4",
+        "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+        "ENABLE_TESTABILITY=YES",
+        "ONLY_ACTIVE_ARCH=YES",
+        "ARCHS=arm64",
+        "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGNING_REQUIRED=YES",
+        "PROVISIONING_PROFILE_SPECIFIER="
+      ],
+      "cleanupErrors": [],
+      "cwd": "/Users/m1/development/anytype-d-active-20261125/main14/source",
+      "exitCode": 0,
+      "finished": 1795674744.691054,
+      "ownedGroupObservations": [
+        {
+          "at": 1795674744.710635,
+          "status": "ABSENT_ESRCH"
+        }
+      ],
+      "ownedProcessGroup": "ABSENT_ESRCH",
+      "sourceCommit": "379ca3568f247d2fc218ed63df24796d461713c0",
+      "started": 1795672563.328531,
+      "status": "PASS_BUILD_EXIT_0",
+      "termination": []
+    },
+    "configuration": "Debug-Anytype",
+    "historicalCacheSizesCurrentQualification": false,
+    "historicalCacheSizesLiteral": "2899200\t/Users/m1/development/anytype-d-active-20261125/main14/app-derived/Build/Products\n3626520\t/Users/m1/development/anytype-d-active-20261125/main14/app-derived/Build/Intermediates.noindex\n",
+    "originalAppProductsAfterSHA256": "6f2ad6f4ee8d4ef48bcb3a87a21adf451bef54f9481b38ac116e207fb00be057",
+    "originalAppProductsBeforeSHA256": "6f2ad6f4ee8d4ef48bcb3a87a21adf451bef54f9481b38ac116e207fb00be057",
+    "originalAppProductsPreserved": true,
+    "originalPath": "/Users/m1/development/anytype-d-active-20261125/main15/build15-ui-continuation1/receipt.json",
+    "originalProductInventory": {
+      "entries": 4602,
+      "path": "/Users/m1/development/anytype-d-active-20261125/main15/build15-ui-continuation1/products-all.json",
+      "sha256": "d4846f9c640dcb03e56626425ec0ec5649496de885ed464d5258cdfb9431424b"
+    },
+    "receipt": {
+      "bytes": 141246,
+      "gitBlob": "1cccdcdd9fa39824741d0a33cb374662afaee61e",
+      "path": "app15.receipt.original.json",
+      "sha256": "0f0a1241dc76b6585a42866f5d129ea8f5aaa722addc74873245ebe71a09b735"
+    },
+    "releaseCredit": false,
+    "sourceCommit": "379ca3568f247d2fc218ed63df24796d461713c0",
+    "sourceUnchanged": true,
+    "status": "PASS_ORIGINAL_APP_AND_CONTINUED_COMPLETE_UI_BUILD_NOT_ACCEPTANCE",
+    "testsExecuted": 0,
+    "ui": {
+      "argv": [
+        "xcodebuild",
+        "build-for-testing",
+        "-project",
+        "/Users/m1/development/anytype-d-active-20261125/main15/ui-source-build15/PinkhaStage1Acceptance/PinkhaPrebuiltUI.xcodeproj",
+        "-scheme",
+        "PinkhaPrebuiltUI",
+        "-configuration",
+        "Debug-Anytype",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-derivedDataPath",
+        "/Users/m1/development/anytype-d-active-20261125/main15/ui-derived",
+        "-resultBundlePath",
+        "/Users/m1/development/anytype-d-active-20261125/main15/build15-ui-continuation1/UI.xcresult",
+        "-jobs",
+        "4",
+        "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+        "ENABLE_TESTABILITY=YES",
+        "ONLY_ACTIVE_ARCH=YES",
+        "ARCHS=arm64",
+        "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGNING_REQUIRED=YES",
+        "PROVISIONING_PROFILE_SPECIFIER="
+      ],
+      "cleanupErrors": [],
+      "cwd": "/Users/m1/development/anytype-d-active-20261125/main14/source",
+      "exitCode": 0,
+      "finished": 1795676777.654541,
+      "ownedGroupObservations": [
+        {
+          "at": 1795676777.6560798,
+          "status": "ABSENT_ESRCH"
+        }
+      ],
+      "ownedProcessGroup": "ABSENT_ESRCH",
+      "sourceCommit": "379ca3568f247d2fc218ed63df24796d461713c0",
+      "started": 1795676751.5487628,
+      "status": "PASS_BUILD_EXIT_0",
+      "termination": []
+    }
+  },
+  "capacity": {
+    "guaranteedReclaimBytes": null,
+    "inference": "A current build cannot be admitted at this measured free-space value. Whether owned intermediates can close the gap remains unknown because the lock-protected allocation traversal performed zero entries.",
+    "latestObservedAt": "2026-11-30T17:58:33.216895+00:00",
+    "latestObservedFreeBytes": 3164971008,
+    "observedShortfallBytes": 29047283712,
+    "originalApp3AdmissionChanged": false,
+    "qualifiedReclamationCandidates": [],
+    "requiredFreshApp3Bytes": 32212254720
+  },
+  "currentFinalContext": "6dc7b34563acee0b6834e1589870bde57447a4a5",
+  "exactDerivedRoots": [
+    "/Users/m1/development/anytype-d-active-20261125/main14/app-derived",
+    "/Users/m1/development/anytype-d-active-20261125/main15/ui-derived"
+  ],
+  "lockHolderQuery": {
+    "argv": [
+      "/usr/sbin/lsof",
+      "-nP",
+      "-F",
+      "pcuftn",
+      "/Users/m1/caches/.scaleway-cache-maintenance.lock"
+    ],
+    "cleanupErrors": [],
+    "emptyLog": true,
+    "exitCode": 1,
+    "freeAfter": 3164971008,
+    "freeBefore": 3165007872,
+    "groupObservation": "ABSENT_ESRCH",
+    "holderIdentity": null,
+    "interpretation": "The exact lsof query returned exit1 with no visible matching entries. This neither identifies the earlier lock holder nor establishes a new exclusive lock handback.",
+    "lockIsNowFree": null,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observedAt": "2026-11-30T17:58:33.216895+00:00",
+    "originalOwnerWholeAndUnchanged": true,
+    "ownedPGID": 72205,
+    "ownerSourceSHA256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+    "retainedBytes": 1959,
+    "signals": []
+  },
+  "nextRequirement": "Explicit cache-maintenance owner handback before a newly admitted exact-root allocation observation; keep Products/source/receipts/compiler witnesses protected. No cleanup proposal is qualified by the present packet.",
+  "notPerformed": {
+    "app3Retry": true,
+    "build": true,
+    "cleanup": true,
+    "compiler": true,
+    "foreignSignals": true,
+    "githubCancellationCauseInference": true,
+    "lockedTraversalRetry": true,
+    "profileOrDeviceProbe": true,
+    "resolver": true,
+    "signing": true
+  },
+  "protection": {
+    "compilerWitnessInsideIntermediates": {
+      "basis": "basis/app15-original-admission.py APP15_CONTINUATION",
+      "currentBytesNotRead": true,
+      "path": "/Users/m1/development/anytype-d-active-20261125/main14/app-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeTests.build/Objects-normal/arm64/AnytypeTests.SwiftFileList",
+      "sha256": "fb4016eb5c58578cbdc64abbf51be59ec59ef9e474df203150ba0bd1c799e227"
+    },
+    "evidenceRoots": [
+      "/Users/m1/development/anytype-d-active-20261125/main15/build15",
+      "/Users/m1/development/anytype-d-active-20261125/main15/build15-ui-continuation1"
+    ],
+    "productsRoots": [
+      "/Users/m1/development/anytype-d-active-20261125/main14/app-derived/Build/Products",
+      "/Users/m1/development/anytype-d-active-20261125/main15/ui-derived/Build/Products"
+    ],
+    "protectedOtzariaUDIDTouched": false,
+    "sourcePackages": "/Users/m1/development/anytype-d-active-20261125/main14/app-derived/SourcePackages",
+    "sourceRoots": [
+      "/Users/m1/development/anytype-d-active-20261125/main14/source",
+      "/Users/m1/development/anytype-d-active-20261125/main15/ui-source-build15"
+    ],
+    "wholeIntermediatesDisposable": false
+  },
+  "receiptRead": {
+    "children": 0,
+    "freeAfter": 2931331072,
+    "freeBefore": 2931367936,
+    "networkRequests": 0,
+    "observedAt": "2026-11-30T17:52:21.972545+00:00",
+    "peakRSSBytes": 19546112,
+    "providerExit": 0,
+    "stableMetadata": true,
+    "targetWrites": 0,
+    "wholeSizeAndSHA256Match": true
+  },
+  "repository": "davidpovarsky/anytype-swift",
+  "schema": "pinkha-app15-readonly-capacity-boundary-v1",
+  "status": "ORIGINAL_DEBUG_RECEIPT_QUALIFIED_CAPACITY_TRAVERSAL_REFUSED_NO_CLEANUP_AUTHORITY"
+}

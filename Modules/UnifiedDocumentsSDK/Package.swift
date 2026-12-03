@@ -8,7 +8,9 @@ let package = Package(
     dependencies: [
         .package(path: "../PinkhaAnyHost"),
         .package(path: "../PinkhaAnyEngine"),
-        .package(path: "../PinkhaAnyIntegration")
+        .package(path: "../PinkhaAnyIntegration"),
+        // Root constraints survive SwiftPM product-based pruning of transitive packages.
+        .package(url: "https://github.com/apple/swift-asn1.git", exact: "1.7.6")
     ],
     targets: [
         .target(name: "UnifiedDocumentsSDK", dependencies: [

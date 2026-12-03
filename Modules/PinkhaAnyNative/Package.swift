@@ -2,8 +2,25 @@
 import PackageDescription
 import Foundation
 
-let managedUnifiedRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-v1"
-let unifiedRuntime = ["verified-unified-v1", "verified-unified-managed-v1"].contains(
+// Opt-in for the one owned embedded structural acceptance fixture only.
+// The ordinary package graph and production capability flags remain unchanged.
+let managedStructuralNativeAcceptanceOption =
+    ProcessInfo.processInfo.environment["PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE"]
+if let option = managedStructuralNativeAcceptanceOption, option != "0", option != "1" {
+    fatalError("PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE must be absent, 0, or 1")
+}
+let managedStructuralNativeAcceptance = managedStructuralNativeAcceptanceOption == "1"
+if managedStructuralNativeAcceptance &&
+    ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] != "verified-unified-managed-structural-v1" {
+    fatalError("Managed structural native acceptance requires PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-structural-v1")
+}
+let managedStructuralNativeAcceptanceSettings: [SwiftSetting] = managedStructuralNativeAcceptance
+    ? [.define("PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE", .when(configuration: .debug))]
+    : []
+
+let managedUnifiedRuntime = ["verified-unified-managed-v1", "verified-unified-managed-source-v1", "verified-unified-managed-structural-v1", "verified-unified-managed-network-v1", "verified-unified-managed-complete-v1", "verified-unified-managed-complete-rich-v1"].contains(
+    ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
+let unifiedRuntime = ["verified-unified-v1", "verified-unified-managed-v1", "verified-unified-managed-source-v1", "verified-unified-managed-structural-v1", "verified-unified-managed-network-v1", "verified-unified-managed-complete-v1", "verified-unified-managed-complete-rich-v1"].contains(
     ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
 
 // The native validation job may use the exact original checkout without a second SDK copy.
@@ -15,7 +32,7 @@ if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_
     pro02InspectorDependency = .package(name: "TorahInspectorKit", path: inspectorRoot)
 } else {
     pro02InspectorDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-        revision: "968893c1eb902b7a78e227cb6df9aa26980f96f2")
+        revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea")
 }
 
 let package = Package(
@@ -35,7 +52,10 @@ let package = Package(
         .package(path: "../PinkhaTorahPresentation"),
         pro02InspectorDependency,
         .package(path: "../PinkhaAnyHanlin"),
-    ],
+    ] + (managedStructuralNativeAcceptance ? [
+        .package(path: "../UnifiedDocumentsSDK"),
+        .package(path: "../ProtobufMessages")
+    ] : []),
     targets: [
         .target(name: "PinkhaAnyNative", dependencies: ["PinkhaManagedIdentity", "PinkhaSharing", "PinkhaAnyRuntime", "PinkhaAnyUI",
             "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
@@ -50,10 +70,15 @@ let package = Package(
             .product(name: "PinkhaHanlinUI", package: "PinkhaAnyHanlin"),
             .product(name: "HanlinMiniAppsBridge", package: "HanlinSDK"),
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),
-            .product(name: "HanlinPlatformContracts", package: "HanlinSDK")],
+            .product(name: "HanlinPlatformContracts", package: "HanlinSDK")]
+                + (managedStructuralNativeAcceptance ? [
+                    .product(name: "UnifiedDocumentsSDK", package: "UnifiedDocumentsSDK"),
+                    .product(name: "ProtobufMessages", package: "ProtobufMessages")
+                ] : []),
             swiftSettings: [.interoperabilityMode(.Cxx)]
                 + (unifiedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])
-                + (managedUnifiedRuntime ? [.define("PINKHA_MANAGED_UNIFIED_ACCEPTANCE")] : []))
+                + (managedUnifiedRuntime ? [.define("PINKHA_MANAGED_UNIFIED_ACCEPTANCE")] : [])
+                + managedStructuralNativeAcceptanceSettings)
     ],
     cxxLanguageStandard: .gnucxx20
 )

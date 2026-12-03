@@ -1,5 +1,6 @@
 public enum AnyEmbeddedRuntimeError: Error, Equatable, Sendable {
     case invalidConfiguration
+    case unsupportedManagedReadPolicy
     case alreadyRunning
     case allocationFailed
     case randomGenerationFailed(Int32)

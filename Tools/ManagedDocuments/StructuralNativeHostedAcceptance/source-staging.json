@@ -1,0 +1,52 @@
+{
+  "schema": "pro02-managed-structural-hosted-source-staging/1",
+  "baseCommit": "0dfc6f488e38ccb6d58072dc8d0deadea17aea1d",
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "createdUTC": "2026-12-02T03:21:55.256352+00:00",
+  "ownedPaths": [
+    {
+      "path": "Modules/PinkhaAnyHost/Package.swift",
+      "beforeSHA256": "3c3971b43f68fea71c3fb759bb1f26cc6feb6d22fbb09625f8d6c9aabaf6128e",
+      "sha256": "8dc6c3ccab3e19653464e559311582c50a7d5a2e2056cc6d1facc3c5e75fcad3"
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Package.swift",
+      "beforeSHA256": "b82828b9c4a69b82b5c854e8b34bcc0c7d62ef32b821af396fd418139be66675",
+      "sha256": "1740f6107e16ad4107a62a526280ca8b12ee628b59efdb4dd406423bb694d660"
+    },
+    {
+      "path": "NativeApp/AnyNative.xcodeproj/project.pbxproj",
+      "beforeSHA256": "26479b12451e73aa6df6e41f683086814e80758dd83cb6b0001a232a4c4696a5",
+      "sha256": "cc85388245bab917f0fecf4fa9be2a1001be390d11e0ea1959fed8515483e0be"
+    }
+  ],
+  "nativeSourceCommit": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7",
+  "nativeSourceManifestSHA256": "f25296bad3cd81466cc809f1267abc40297132549a050f63a215f1fd9e0eb8f8",
+  "simulatorLibSHA256": "540dee2a2c47668977664d44ad54f3fa98367ddab7ffa07802c927350229212e",
+  "testSourceSHA256": "ae2e731d4170573ca501595a95f9a8363b7eb0adfee8adfcfb377cb233f35307",
+  "testSelector": "PinkhaAnyNativeHostedTests/AnyManagedStructuralNativeTests/testOriginalManagedSourceStructuralKeyboardAndProtectedOwnerReopen",
+  "requiredEnvironment": {
+    "PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE": "1",
+    "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-managed-structural-v1"
+  },
+  "hostedBuildConditions": "PINKHA_MANAGED_TEST_CONDITIONS=PINKHA_MANAGED_STRUCTURAL_NATIVE_ACCEPTANCE",
+  "configuration": "Debug",
+  "staticPBXAudit": {
+    "addedObjects": [
+      "D10000000000000000000008",
+      "D20000000000000000000005"
+    ],
+    "changedObjects": [
+      "B30000000000000000000002",
+      "B40000000000000000000004"
+    ],
+    "allBuildConfigurationsUnchanged": true,
+    "packageProductsUnchanged": true
+  },
+  "unchangedRuntimeManifestSHA256": "670869f8a32f66ed4d264c55c3e49e0949fe20154e670517c0a0eb585991dcbc",
+  "unchangedProtobufManifestSHA256": "348a42679986aba264127ad43d7e0be7a645c6e30e6760a3e93a906d2a6650b8",
+  "runtimeOwner": "Existing unified ProtobufMessages dynamic product contains the sole original Lib; no AnyLib target added",
+  "publicQualificationFlagsChanged": false,
+  "nativeNetworkAccepted": false,
+  "appleDispatch": "QUEUED_AFTER_OTZ_PRO03_AND_HANLIN_NO_DISPATCH"
+}

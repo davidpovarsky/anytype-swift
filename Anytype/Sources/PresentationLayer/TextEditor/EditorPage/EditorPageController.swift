@@ -89,32 +89,47 @@ final class EditorPageController: UIViewController {
         onTemplatesButtonTap: { [weak viewModel] in
             viewModel?.showTemplates()
         },
-        onTitleTap: { [weak viewModel] in
-            viewModel?.showWidgets()
+        onTitleTap: { [weak self] in
+            guard let self else { return }
+            if let preparedPresentation { preparedPresentation.onTitle() }
+            else { viewModel?.showWidgets() }
         },
-        onSyncStatusTap: { [weak viewModel] in
+        onSyncStatusTap: { [weak self] in
+            guard let self else { return }
             UISelectionFeedbackGenerator().selectionChanged()
-            viewModel?.showSyncStatusInfo()
+            if let preparedPresentation { preparedPresentation.onSyncStatus() }
+            else { viewModel?.showSyncStatusInfo() }
         },
         torahSession: viewModel.torahSession,
         onHanlinSelectionTap: { [weak self] in
-            guard let self, let owner = self.pinkhaHanlinRouteOwner else { return }
+            guard let self else { return }
+            if let preparedPresentation {
+                preparedPresentation.onHanlin?(self)
+                return
+            }
+            guard let owner = pinkhaHanlinRouteOwner else { return }
             PinkhaHanlinSelectionEntry.open(editor: self, routeOwner: owner)
         },
         onMiniAppsTap: { [weak self] in
             guard let self else { return }
+            if let preparedPresentation {
+                preparedPresentation.onMiniApps?(self)
+                return
+            }
             PinkhaMiniAppsCoordinator.shared.present(editor: self)
         },
         onWebBannerTap: { [weak viewModel] in
             UISelectionFeedbackGenerator().selectionChanged()
             viewModel?.onPublishingBannerTap()
-        }
+        },
+        preparedPresentation: preparedPresentation
     )
 
     private let blocksSelectionOverlayView: BlocksSelectionOverlayView
     private let navigationBarView = EditorNavigationBarView()
     private let navigationBarBlurView = HomeBlurEffectUIView()
     private let showHeader: Bool
+    private let preparedPresentation: EditorPreparedPresentation?
     var viewModel: (any EditorPageViewModelProtocol)! {
         didSet {
             pinkhaHanlinPresentationID = nil
@@ -137,11 +152,13 @@ final class EditorPageController: UIViewController {
     init(
         blocksSelectionOverlayView: BlocksSelectionOverlayView,
         bottomNavigationManager: some EditorBottomNavigationManagerProtocol,
-        showHeader: Bool
+        showHeader: Bool,
+        preparedPresentation: EditorPreparedPresentation? = nil
     ) {
         self.blocksSelectionOverlayView = blocksSelectionOverlayView
         self.bottomNavigationManager = bottomNavigationManager
         self.showHeader = showHeader
+        self.preparedPresentation = preparedPresentation
 
         super.init(nibName: nil, bundle: nil)
     }
@@ -184,10 +201,14 @@ final class EditorPageController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         viewModel.viewDidAppear()
-        PinkhaMiniAppsCoordinator.shared.attach(editor: self)
+        if let preparedPresentation {
+            preparedPresentation.onAppear(self)
+        } else {
+            PinkhaMiniAppsCoordinator.shared.attach(editor: self)
 #if DEBUG && targetEnvironment(simulator) && PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
-        PinkhaSemanticAnchorMountedObserver.startIfRequested(editor: self)
+            PinkhaSemanticAnchorMountedObserver.startIfRequested(editor: self)
 #endif
+        }
     }
 
     override func didMove(toParent parent: UIViewController?) {
@@ -215,6 +236,7 @@ final class EditorPageController: UIViewController {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         viewModel.viewDidDissapear()
+        preparedPresentation?.onDisappear(self)
 
         navigationBarHelper.handleViewWillDisappear()
         insetsHelper = nil
@@ -359,6 +381,11 @@ final class EditorPageController: UIViewController {
     }
 
     func setPinkhaHanlinRouteOwner(_ owner: SpaceHubCoordinatorViewModel?) {
+        if let preparedPresentation {
+            // An embedded Any owner cannot be rebound to the Heart route owner.
+            navigationBarHelper.setHanlinSelectionAvailable(preparedPresentation.onHanlin != nil)
+            return
+        }
         if pinkhaHanlinRouteOwner !== owner { pinkhaHanlinPresentationID = nil }
         pinkhaHanlinRouteOwner = owner
         navigationBarHelper.setHanlinSelectionAvailable(owner != nil)
@@ -505,6 +532,9 @@ extension EditorPageController: EditorPageViewInput {
     }
 
     private func bindSemanticAnchorInput(_ textView: TextViewWithPlaceholder) {
+        // This coordinator captures a Heart native read authority. A prepared
+        // Any mount must not instantiate or bind it; existing markup stays raw.
+        guard preparedPresentation == nil else { return }
         if pinkhaSemanticSelection == nil {
             pinkhaSemanticSelection = PinkhaSemanticAnchorSelectionCoordinator(editor: self)
         }

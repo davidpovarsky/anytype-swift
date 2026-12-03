@@ -52,7 +52,7 @@ struct SettingsSectionItemView: View {
                     decorationView
                 }
                 .frame(maxHeight: .infinity)
-                .if(showDivider) { $0.newDivider() }
+                .if(showDivider, transform: { $0.newDivider() })
             }
         }
         .frame(height: 52)

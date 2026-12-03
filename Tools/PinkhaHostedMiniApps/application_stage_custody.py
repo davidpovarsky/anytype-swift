@@ -16,7 +16,7 @@ import re
 STAGES = ("after-resolve", "after-app", "after-ui")
 RECORD_LIMIT = 64 * 1024 ** 2
 APP_STATUS = "PASS_HOSTED_ORIGINAL_APPLICATION_AND_COMPLETE_UI_BUILD_NOT_ACCEPTANCE"
-APP_CALLER_SHA256 = "a36a39bc0eb80e485129ffe6063f1da4ff8d44deae76ea16037e27586e4dd4d8"
+APP_CALLER_SHA256 = "e11d86e69b302acbe798190ae9437e9cdf3aeaaa4721681ed1898673c0d9d6b8"
 APP_HELPER_SHA256 = "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74"
 LOCK_PATH = "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 

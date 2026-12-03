@@ -27,6 +27,13 @@ public struct AnySessionTorahAssociationRepository: TorahAssociationSnapshotRepo
     public func listAssociationRecords(objectId: String, spaceId: String) async throws -> [TorahStoredAssociationRecord] {
         try check(spaceId)
         let repository = repository, operations = operations
+        if repository.hasDocumentQuoteReader {
+            return try await session.perform { lease in
+                let listing = try await repository.associationListing(objectID: objectId, spaceID: spaceId)
+                let records = try listing.canonicalRecordsForLegacyConsumer()
+                try await lease.validate(); return records
+            }
+        }
         if operations is any AnyTorahObjectOperationReading {
             return try await session.perform { lease in
                 let snapshot = try await repository.objectSnapshot(objectID: objectId, spaceID: spaceId)
@@ -64,6 +71,48 @@ public struct AnySessionTorahAssociationRepository: TorahAssociationSnapshotRepo
             }
             try await lease.validate()
             return records
+        }
+    }
+
+    /// Additive consumed carrier API for the original association service.
+    /// PRO-03/other consumers must explicitly retain the tagged native proof;
+    /// the legacy array method refuses compounds instead of hiding them.
+    public func listTaggedAssociations(objectId: String, spaceId: String) async throws -> AnyTorahAssociationListing {
+        try check(spaceId)
+        let repository = repository
+        return try await session.perform { lease in
+            let listing = try await repository.associationListing(objectID: objectId, spaceID: spaceId)
+            try await lease.validate(); return listing
+        }
+    }
+
+    /// Keeps the WHOLE original SSE, joined recaptures and consumer callbacks
+    /// inside the existing application owner. Cancel/invalidate and await this
+    /// method before releasing presentation state. It neither reconnects nor
+    /// creates another runtime/observer. Queued consumers must still validate
+    /// their own presentation generation before publishing.
+    public func observeTaggedAssociations(
+        objectId: String, spaceId: String, streamSession: AnyStreamSession, limit: Int = 10_000,
+        onChange: @escaping @Sendable (AnyTorahAssociationListingObservation) async throws -> Void
+    ) async throws {
+        try check(spaceId)
+        guard streamSession.generation == session.generation else { throw AnyHostError.engineRestarted }
+        let repository = repository, workspace = workspace
+        try await session.perform { lease in
+            try await repository.observeAssociationListings(objectID: objectId, spaceID: spaceId,
+                session: streamSession, limit: limit) { update in
+                    guard update.generation == lease.generation,
+                          update.listing.workspace.accountID.utf8.elementsEqual(workspace.accountID.utf8),
+                          update.listing.workspace.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
+                          update.listing.objectID.utf8.elementsEqual(objectId.utf8) else {
+                        throw AnyHostError.wrongWorkspace
+                    }
+                    try await lease.validate()
+                    try await streamSession.requireActive(generation: lease.generation)
+                    try await onChange(update)
+                    try await lease.validate()
+                    try await streamSession.requireActive(generation: lease.generation)
+                }
         }
     }
 

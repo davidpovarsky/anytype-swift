@@ -34,8 +34,9 @@ OWNER_SIGNING_SHA="9676deff98252a367a15c0bbcb27e335889d8834ca75b657ba391df9824a5
 ADMISSION_SHA="5aef29032549fb414997dc450c650887ffdbc0c807492afa72576f7754fd4486"
 APP_HELPER_SHA="b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c"
 CONTRACTS_SHA="73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59"
-POST_UPLOAD_SHA="589b53bbecdd75466f7ea33afffe6b7802976d832622133d9c05601cadd1902c"
+POST_UPLOAD_SHA="0b5ca37ee27a3621861db5753adbb00f389b7d957fac9a7198084c0038e923ed"
 XCODE="Xcode 27.0\nBuild version 27A266a\n"
+APPLICATION_RELEASE_SHA="12e5128b926870453fc34097185aa6d16d7c8e82d33deadaf0a40f44cfe45fb2"
 LOCKS=("/Users/m1/caches/hanlin-two-wave-native-app.lock","/Users/m1/caches/.scaleway-cache-maintenance.lock")
 MIB=1024**2
 GIB=1024**3
@@ -130,15 +131,26 @@ class Execution:
         # credentials, acceptance fixtures or unselected package-graph switches.
         self.commands.environment={k:v for k,v in self.commands.environment.items() if k in BASIC_ENVIRONMENT_KEYS}
         self.commands.environment.update(self.native_build_environment)
+        self.application_mode=request.get("sourceMode")=="application-v1"
+        if self.application_mode:
+            require(os.environ.get("DEVELOPER_DIR")==request["toolchain"]["developerDir"],
+                    "Explicit current Release parent developer selection required")
+            self.commands.environment.update(DEVELOPER_DIR=request["toolchain"]["developerDir"],
+                                             PYTHONDONTWRITEBYTECODE="1")
     def run(self,argv,label,seconds,checked=True):
         require(len(self.rows)<self.budget.limits["maxCommands"],"Release direct Owner.run cap")
         require(label not in [x["label"] for x in self.rows],"Unique owned command labels")
         require(not any(x in argv for x in ("-allowProvisioningUpdates","-allowProvisioningDeviceRegistration")),
                 "Automatic portal/profile mutations are forbidden")
+        if self.application_mode:
+            require(self.commands.environment.get("DEVELOPER_DIR")==self.application_module.TOOLCHAIN["developerDir"]
+                    and self.commands.environment.get("PYTHONDONTWRITEBYTECODE")=="1",
+                    "Current Release command environment changed")
         if Path(str(argv[0])).name=="xcodebuild":
             require(self.native_build_environment==NATIVE_BUILD_ENVIRONMENT
                     and {k:self.commands.environment.get(k) for k in NATIVE_BUILD_ENVIRONMENT}==self.native_build_environment
-                    and set(self.commands.environment).issubset(BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)),
+                    and set(self.commands.environment).issubset(BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)
+                        |({"PYTHONDONTWRITEBYTECODE"} if self.application_mode else set())),
                     "Xcode command environment differs from exact request-bound native shipping inputs")
         entry={"label":label,"argv":list(map(str,argv)),"invoked":False,
                "nativeBuildEnvironment":dict(self.native_build_environment) if self.native_build_environment is not None else None}
@@ -229,15 +241,21 @@ def source_input_maps(execution,request,label):
     importer=execution.source/"Tools/Hanlin/prepare_sdk.py"
     K.exact_ref(request["sdkImporter"],pulse)
     require(importer==Path(request["sdkImporter"]["path"]),"Original current importer path differs")
-    execution.run([sys.executable,importer,"--check"],label+"-sdk-check",90)
+    if execution.application_mode:
+        execution.release_application.check_sdk(label)
+    else:
+        execution.run([sys.executable,importer,"--check"],label+"-sdk-check",90)
     return write(execution.root/(label+"-effective-inputs.json"),result)
 
 def admission(execution,request):
     pulse=execution.budget.pulse
-    admission=module(request["controls"]["currentProductAdmission"]["path"],ADMISSION_SHA,"release_existing_product_admission")
     raw_contract=request["qualifiedProducts"]["contract"]
     K.exact_ref(raw_contract,pulse)
-    accepted=admission.admit(raw_contract["path"],raw_contract["sha256"],pulse)
+    if execution.application_mode:
+        accepted=execution.application_module.admit(sys.modules[__name__],execution,request)
+    else:
+        admission=module(request["controls"]["currentProductAdmission"]["path"],ADMISSION_SHA,"release_existing_product_admission")
+        accepted=admission.admit(raw_contract["path"],raw_contract["sha256"],pulse)
     require(accepted["proof"]["status"]=="ADMITTED_CURRENT_ORIGINAL_PRODUCTS_NO_RUNTIME_ACCEPTANCE",
             "Original complete current product input admission required")
     qualification=K.json_ref(request["rootQualification"],pulse,64*MIB)
@@ -269,8 +287,13 @@ def admission(execution,request):
     require(all(before.get(p)==r for p,r in accepted["effective"]["files"].items()),
             "Whole qualified effective source does not contain every original actual compiler input")
     K.validate_source_delta(before,selected,qualification["approvedReleaseSourceFollowers"])
-    require(current["files"][K.LOCK_PATH]["sha256"]==accepted["proof"]["main56"]["generatedLock"]["sha256"],
-            "Genuine qualified Main56 output must already be committed before the fixed Release resolver")
+    generated_lock=(accepted["proof"]["applicationResolution"]["generatedLock"] if execution.application_mode
+                    else accepted["proof"]["main56"]["generatedLock"])
+    require(current["files"][K.LOCK_PATH]["sha256"]==generated_lock["sha256"],
+            "Genuine qualified resolver output must already be committed before the fixed Release resolver")
+    if execution.application_mode:
+        require(K.read(execution.source/K.LOCK_PATH,4*MIB,pulse)==execution.release_application.lock_raw,
+                "Whole committed current Application resolver output differs")
     K.exact_ref(request["exportOptions"],pulse,4*MIB)
     K.export_options_check(plistlib.loads(K.read(request["exportOptions"]["path"],4*MIB,pulse)),request)
     signer=module(execution.source/"Tools/MiniApps/owner_signing.py",OWNER_SIGNING_SHA,"release_original_owner_signing")
@@ -290,21 +313,30 @@ def admission(execution,request):
            "rootQualification":request["rootQualification"],"source":source_ref,"ownerDeclaration":owner,
            "nativeBuildEnvironment":bound_native_environment(request),
            "releaseSourceFollowers":qualification["approvedReleaseSourceFollowers"],"originalOwnerVerifier":"76d7873f015e8bc4f242a3499c8a7c27a1713066"}
-    resolution=accepted["custody"].json(accepted["receipt"]["main56Resolution"])
-    original_spec=accepted["custody"].json(resolution["approvedInputSpecification"])
-    helper=module(request["controls"]["appHelper"]["path"],APP_HELPER_SHA,"release_original_full56_helper")
-    helper.SOURCE=execution.source
-    helper.APP_DERIVED=execution.root/"dependency-work"
-    helper.EVIDENCE=execution.root/"original-main56"
-    helper.MAIN56_INPUTS=original_spec
-    helper.RESOLVED_LOCK_SHA=current["files"][K.LOCK_PATH]["sha256"]
-    helper.DEADLINE=execution.budget.deadline
-    # Original whole checkout_proof/package_rows/validate_main56/read_regular/
-    # physical/remaining/write remain unchanged. Only original command transport
-    # is bound to the same sole73bb owner, with original names/argv retained.
-    helper.text_command=lambda name,argv: execution.text(argv,name,60)
-    helper.APP_DERIVED.mkdir(mode=0o700)
-    execution.app_helper=helper
+    if execution.application_mode:
+        K.exact_ref(request["controls"]["appHelper"],pulse)
+        execution.application_module.whole(K.read(request["controls"]["appHelper"]["path"],2*MIB,pulse),
+                                           execution.application_module.HELPER)
+        (execution.root/"dependency-work").mkdir(mode=0o700)
+        proof.update(sourceMode="application-v1",historicalMain56Claimed=False,
+                     originalProductReceipt=accepted["contract"]["app"]["receipt"],
+                     currentApplicationInputDerivation=accepted["releaseInputDerivation"])
+    else:
+        resolution=accepted["custody"].json(accepted["receipt"]["main56Resolution"])
+        original_spec=accepted["custody"].json(resolution["approvedInputSpecification"])
+        helper=module(request["controls"]["appHelper"]["path"],APP_HELPER_SHA,"release_original_full56_helper")
+        helper.SOURCE=execution.source
+        helper.APP_DERIVED=execution.root/"dependency-work"
+        helper.EVIDENCE=execution.root/"original-main56"
+        helper.MAIN56_INPUTS=original_spec
+        helper.RESOLVED_LOCK_SHA=current["files"][K.LOCK_PATH]["sha256"]
+        helper.DEADLINE=execution.budget.deadline
+        # Original whole checkout_proof/package_rows/validate_main56/read_regular/
+        # physical/remaining/write remain unchanged. Only original command transport
+        # is bound to the same sole73bb owner, with original names/argv retained.
+        helper.text_command=lambda name,argv: execution.text(argv,name,60)
+        helper.APP_DERIVED.mkdir(mode=0o700)
+        execution.app_helper=helper
     return write(execution.root/"input-admission.json",proof),current
 
 def preflight(execution,request):
@@ -314,7 +346,10 @@ def preflight(execution,request):
     require(os.environ.get("SSH_CONNECTION") and request["signingSession"]=="existing-pinned-ssh-m1",
             "Actual previously qualified pinned-SSH signing session required; no direct Sentinel signing")
     version=execution.text(["xcodebuild","-version"],"xcode-version")
-    require(version+"\n"==XCODE,"Reviewed installed Xcode identity changed")
+    expected_xcode=request["toolchain"]["xcodeVersion"] if execution.application_mode else XCODE
+    require(version+"\n"==expected_xcode,"Reviewed installed Xcode identity changed")
+    if execution.application_mode:
+        execution.release_application.actual_toolchain(version)
     helplog,_=execution.run(["xcodebuild","-help"],"xcode-help",60)
     helptext=K.read(helplog,2*MIB,pulse).decode()
     for text in ("app-store-connect","provisioningProfiles","signingCertificate","-disableAutomaticPackageResolution",
@@ -364,7 +399,7 @@ def build_settings(execution,request):
         i=argv.index(flag);del argv[i:i+2]
     argv=argv[:-1]+["-showBuildSettings","-json"]
     original_environment=execution.commands.environment
-    allowed=BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)
+    allowed=BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)|({"PYTHONDONTWRITEBYTECODE"} if execution.application_mode else set())
     execution.commands.environment={k:v for k,v in original_environment.items() if k in allowed}
     try: log,_=execution.run(argv,"effective-release-settings",120)
     finally: execution.commands.environment=original_environment
@@ -436,6 +471,8 @@ def verify_bundle(execution,request,app,phase):
 def binding(request):
     fields=("source","ownerDecision","ownerDecisionReceipt","rootQualification","qualifiedProducts",
             "effectiveInputs","nativeBuildEnvironment","qualifiedSourceSnapshot","sdkImporter","exportOptions","profiles","expectedEntitlements","version","build","certificateSHA1")
+    if request.get("sourceMode")=="application-v1":
+        fields+=("sourceMode","toolchain","releaseApplication","controls")
     raw=json.dumps({k:request[k] for k in fields},sort_keys=True,separators=(",",":")).encode()
     return hashlib.sha256(raw).hexdigest()
 
@@ -526,20 +563,33 @@ def complete_internal_delivery(execution,request,receipt,prior):
 def run_phase(execution,request,receipt):
     admission_ref,before=admission(execution,request);receipt["admission"]=admission_ref
     profile_preflight=preflight(execution,request);receipt["profilePreflight"]=profile_preflight
+    if execution.application_mode:
+        receipt.update(sourceMode="application-v1",historicalMain56Claimed=False,
+                       applicationToolchain=execution.release_application.toolchain)
     if request["phase"]=="archive-export":
         require(not (execution.root/"Anytype.xcarchive").exists(),"Fresh archive only; no overwrite/retry")
         execution.run(["xcodebuild","-resolvePackageDependencies","-project",execution.source/"Anytype.xcodeproj",
           "-scheme","Anytype","-clonedSourcePackagesDirPath",execution.root/"dependency-work/SourcePackages",
-          "-onlyUsePackageVersionsFromResolvedFile"],"release-full56-resolve",request["limits"]["resolveSeconds"])
+          "-onlyUsePackageVersionsFromResolvedFile"],
+          "release-application-resolve" if execution.application_mode else "release-full56-resolve",request["limits"]["resolveSeconds"])
         lock=execution.source/K.LOCK_PATH
-        require(K.file_ref(lock)["sha256"]==execution.app_helper.RESOLVED_LOCK_SHA,
-                "Release resolver changed the actual qualified full56 lock; stop before compilation")
-        execution.app_helper.checkout_proof("before-release")
-        receipt["beforeReleaseCheckouts"]=K.file_ref(execution.app_helper.EVIDENCE/"main56-checkouts-before-release.json")
+        lock_sha=execution.release_application.resolved_lock_sha if execution.application_mode else execution.app_helper.RESOLVED_LOCK_SHA
+        require(K.file_ref(lock)["sha256"]==lock_sha,
+                "Release resolver changed the actual qualified lock; stop before compilation")
+        if execution.application_mode:
+            receipt["beforeReleaseCheckouts"]=execution.release_application.checkouts("after-resolve")
+            receipt["packageApprovalsBefore"]=execution.release_application.public_approvals("before-archive")
+        else:
+            execution.app_helper.checkout_proof("before-release")
+            receipt["beforeReleaseCheckouts"]=K.file_ref(execution.app_helper.EVIDENCE/"main56-checkouts-before-release.json")
         receipt["effectiveBuildSettings"]=build_settings(execution,request)
         execution.run(archive_command(execution,request),"archive",request["limits"]["archiveSeconds"])
-        execution.app_helper.checkout_proof("after-release")
-        receipt["afterReleaseCheckouts"]=K.file_ref(execution.app_helper.EVIDENCE/"main56-checkouts-after-release.json")
+        if execution.application_mode:
+            receipt["afterReleaseCheckouts"]=execution.release_application.checkouts("after-app")
+            receipt["packageApprovalsAfter"]=execution.release_application.public_approvals("after-archive")
+        else:
+            execution.app_helper.checkout_proof("after-release")
+            receipt["afterReleaseCheckouts"]=K.file_ref(execution.app_helper.EVIDENCE/"main56-checkouts-after-release.json")
         archive=execution.root/"Anytype.xcarchive"
         info=plistlib.loads(K.read(archive/"Info.plist",4*MIB,execution.budget.pulse))
         properties=info["ApplicationProperties"]
@@ -606,6 +656,14 @@ def main():
     require(hashlib.sha256(original).hexdigest()==args.request_sha256,"Pinned activation request differs")
     request=K.ready_request(json.loads(original))  # Refuses the shipped inactive request before output/locks/children.
     bound_native_environment(request)  # Refuse absent/different selectors before output/locks/children.
+    require(request.get("sourceMode","packages-v1") in ("packages-v1","application-v1"),"Explicit supported Release input mode")
+    application_module=None
+    if request.get("sourceMode")=="application-v1":
+        application_module=module(Path(__file__).with_name("release_application_inputs.py"),APPLICATION_RELEASE_SHA,
+                                  "owner_release_current_application_inputs")
+        application_module.validate_request(request)
+        require(os.environ.get("DEVELOPER_DIR")==request["toolchain"]["developerDir"],
+                "Explicit current Release parent developer selection required before admission")
     if request["phase"]=="asc-internal-delivery":
         post=module(Path(__file__).with_name("asc_internal_delivery.py"),POST_UPLOAD_SHA,"owner_internal_delivery_admission")
         post.selection(request)
@@ -621,6 +679,7 @@ def main():
     os.umask(0o077);root.mkdir(mode=0o700);(root/"temporary").mkdir(mode=0o700)
     budget=Budget(root,limits);owner=module(request["controls"]["owner"]["path"],OWNER_SHA,"owner_release_original73bb")
     execution=Execution(owner,budget,root,source)
+    execution.application_module=application_module
     execution.bind_environment(request)
     receipt={"schema":"pinkha-owner-release-phase-receipt-v1","status":"FAIL","phase":request["phase"],
              "bindingSHA256":binding(request),"archiveSigningAcceptance":False,"testFlightProcessingAccepted":False,

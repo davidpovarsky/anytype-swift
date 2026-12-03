@@ -53,10 +53,10 @@ struct SpaceHubView: View {
                 .navigationTitle(Loc.myChannels)
                 .scrollEdgeEffectStyleIOS26(.soft, for: .top)
                 .toolbar { toolbarItems }
-                .if(!isEmptyState && !FeatureFlags.unifiedSearch) { view in
+                .if(!isEmptyState && !FeatureFlags.unifiedSearch, transform: { view in
                     view.searchable(text: $model.searchText)
-                }
-                .if(!isEmptyState && FeatureFlags.unifiedSearch) { view in
+                })
+                .if(!isEmptyState && FeatureFlags.unifiedSearch, transform: { view in
                     view.safeAreaBarIOS26(edge: .bottom, spacing: 0) {
                         VaultSearchBottomBar(
                             quickCaptureEnabled: FeatureFlags.quickCapture,
@@ -75,7 +75,7 @@ struct SpaceHubView: View {
                     // presented sheet still insets this hierarchy - the bar would ride up
                     // with it and drop back once the sheet is gone
                     .ignoresSafeArea(.keyboard, edges: .bottom)
-                }
+                })
                 .onChange(of: model.searchText) {
                     model.searchTextUpdated()
                 }

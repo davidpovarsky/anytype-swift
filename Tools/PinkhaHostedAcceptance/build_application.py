@@ -43,9 +43,10 @@ MANIFEST_SHA = "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35
 CURRENT_MANIFEST_PATH = "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-manifest.json"
 CURRENT_MODES_PATH = "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-modes.json"
 CURRENT_MODES_SHA = "3fd4ab804dbeaf0538deaa23a3bbe97b773edbca7d872461626628ea5e135239"
-CURRENT_INPUT_HELPER_SHA = "db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d"
+CURRENT_INPUT_HELPER_SHA = "9c18eeb54afc0c24023c803ac2f4269560685dedc7798d66f0c212e7ec3d28fc"
 CURRENT_MEMBERSHIP_PATH = "Tools/PinkhaHostedAcceptance/current-source-membership.json"
 CURRENT_MEMBERSHIP_SHA = "ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f"
+APPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'sdkSelector': 'iphonesimulator'}
 SDK_IMPORTER_SHA = "61de77144b53886136569d916395f61a9fa6a5c9facb5e780f24c97e8c36ff25"
 SDK_SOURCE_SHA = "f15ee2c5f36f23ebf310261e7df8a6f45ba8ef4cbd689ee0b131d696ae34a9b0"
 RUNTIME_HELPER_SHA = "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
@@ -345,7 +346,8 @@ def verify_source_contract():
         CURRENT_MODES_PATH: CURRENT_MODES_SHA,
         CURRENT_MEMBERSHIP_PATH: CURRENT_MEMBERSHIP_SHA,
         APPLICATION_HELPER_PATH: APPLICATION_HELPER_SHA,
-        "Tools/PinkhaHostedAcceptance/current_inputs.py": CURRENT_INPUT_HELPER_SHA,
+        "Tools/PinkhaHostedAcceptance/current_inputs.py": "db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d",
+        "Tools/PinkhaHostedAcceptance/application_current_inputs.py": CURRENT_INPUT_HELPER_SHA,
         "Tools/Hanlin/prepare_sdk.py": SDK_IMPORTER_SHA,
         "Tools/Hanlin/source.json": SDK_SOURCE_SHA,
         "Tools/PinkhaDualEngineRuntime/runtime_identity.py": RUNTIME_HELPER_SHA,
@@ -454,7 +456,7 @@ def original_bytes(row):
 
 
 def load_current_input_reader():
-    helper = SOURCE / "Tools/PinkhaHostedAcceptance/current_inputs.py"
+    helper = SOURCE / "Tools/PinkhaHostedAcceptance/application_current_inputs.py"
     require(sha(helper) == CURRENT_INPUT_HELPER_SHA, "Exact current original-input reader required")
     spec = importlib.util.spec_from_file_location("hosted_current_original_inputs", helper)
     module = importlib.util.module_from_spec(spec)
@@ -1112,6 +1114,100 @@ def a2ui_schema_plugin_approval(stage, original=None):
     return {"approval": approval, "reviewedSources": source_proofs, "evidence": proof}
 
 
+def observe_application_toolchain(expected):
+    """Observe one selected installed Xcode; no aliases or global selection writes."""
+    require(expected == APPLICATION_TOOLCHAIN,
+            "Explicit reviewed Application 27.2 toolchain request required")
+    developer = Path(expected["developerDir"])
+    require(os.environ.get("DEVELOPER_DIR") == str(developer)
+            and ENV["DEVELOPER_DIR"] == str(developer)
+            and developer.is_dir(), "Parent and child must select the installed 27.2 developer directory")
+    developer_physical = developer.resolve(strict=True)
+    require(developer_physical.is_dir(), "Selected physical developer directory absent")
+    version = text_command("xcode-version", ["xcodebuild", "-version"]).strip()
+    require(version == expected["xcodeVersion"], "Exact actual Xcode27.2/27B52 required")
+    sdks = text_command("xcode-sdks", ["xcodebuild", "-showsdks"])
+    swift = text_command("swift-version", ["swift", "--version"])
+    swiftc = text_command("swiftc-version", ["xcrun", "swiftc", "--version"])
+    require(swift == expected["swiftVersion"] and swiftc == expected["swiftCompilerVersion"]
+            and swift == swiftc, "Exact independently observed Swift6.4.2 identities required")
+    tool_suffixes = {
+        "xcodebuild": "usr/bin/xcodebuild",
+        "swift": "Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+        "swiftc": "Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    }
+    tools = {}
+    for name, suffix in tool_suffixes.items():
+        output = text_command("selected-tool-" + name, ["xcrun", "--find", name]).strip()
+        require(output and "\n" not in output and len(output) <= 4096,
+                "One bounded selected tool path required")
+        actual = Path(output)
+        expected_path = developer / suffix
+        physical_path = actual.resolve(strict=True)
+        require(actual.is_absolute() and physical_path == expected_path.resolve(strict=True)
+                and physical_path.is_relative_to(developer_physical)
+                and physical_path.is_file() and os.access(physical_path, os.X_OK),
+                "Selected tool belongs to a different physical Xcode: " + name)
+        metadata = physical_path.stat()
+        tools[name] = {
+            "xcrunPath": output, "selectedPath": str(expected_path), "physicalPath": str(physical_path),
+            "metadata": {key: str(getattr(metadata, key)) for key in (
+                "st_dev", "st_ino", "st_size", "st_mode", "st_uid", "st_gid", "st_nlink",
+                "st_mtime_ns", "st_ctime_ns")},
+        }
+    sdk_path_text = text_command("selected-simulator-sdk-path", [
+        "xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"]).strip()
+    sdk_version = text_command("selected-simulator-sdk-version", [
+        "xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"]).strip()
+    sdk_build = text_command("selected-simulator-sdk-build", [
+        "xcrun", "--sdk", "iphonesimulator", "--show-sdk-build-version"]).strip()
+    require(re.fullmatch(r"27(?:\.[0-9]+){1,2}", sdk_version) is not None
+            and re.fullmatch(r"[A-Za-z0-9.]{1,128}", sdk_build) is not None
+            and sdk_path_text and "\n" not in sdk_path_text and len(sdk_path_text) <= 4096,
+            "Actual selected simulator SDK identity required")
+    sdk_path = Path(sdk_path_text)
+    sdk_physical = sdk_path.resolve(strict=True)
+    sdk_parent = (developer / "Platforms/iPhoneSimulator.platform/Developer/SDKs").resolve(strict=True)
+    require(sdk_path.is_absolute() and sdk_physical.is_dir()
+            and sdk_parent.is_relative_to(developer_physical)
+            and sdk_physical.parent == sdk_parent
+            and sdk_physical.name in ("iPhoneSimulator.sdk", "iPhoneSimulator" + sdk_version + ".sdk")
+            and re.search(r"(?m)\s-sdk\s+iphonesimulator" + re.escape(sdk_version) + r"\s*$", sdks),
+            "Actual SDK path/version must belong to the selected Xcode and its original SDK listing")
+    for row in tools.values():
+        actual = Path(row["xcrunPath"])
+        physical_path = actual.resolve(strict=True)
+        require(str(physical_path) == row["physicalPath"] and all(
+            str(getattr(physical_path.stat(), key)) == value for key, value in row["metadata"].items()),
+            "Selected physical tool changed during identity observation")
+    require(developer.resolve(strict=True) == developer_physical
+            and sdk_path.resolve(strict=True) == sdk_physical,
+            "Selected developer or SDK physical identity changed during observation")
+    labels = ("xcode-version", "xcode-sdks", "swift-version", "swiftc-version",
+              "selected-tool-xcodebuild", "selected-tool-swift", "selected-tool-swiftc",
+              "selected-simulator-sdk-path", "selected-simulator-sdk-version", "selected-simulator-sdk-build")
+    commands = {label: {name: file_ref(EVIDENCE / "commands" / label / filename)
+                       for name, filename in (("command", "command.json"), ("result", "result.json"),
+                                              ("processExit", "process-exit.json"), ("log", "original.log"))}
+                for label in labels}
+    observed = {
+        "schema": "pinkha-actual-application-toolchain-v1",
+        "status": "PASS_ACTUAL_SELECTED_TOOLCHAIN_NOT_COMPILATION",
+        "sourceCommit": EXPECTED, "workflowRun": os.environ["GITHUB_RUN_ID"],
+        "workflowAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+        "developerDir": str(developer), "physicalDeveloperDir": str(developer_physical),
+        "parentDeveloperDir": os.environ["DEVELOPER_DIR"], "childDeveloperDir": ENV["DEVELOPER_DIR"],
+        "xcode": version, "swift": swift, "swiftc": swiftc, "tools": tools,
+        "physicalToolsInSelectedDeveloper": True,
+        "sdk": {"selector": "iphonesimulator", "path": sdk_path_text, "physicalPath": str(sdk_physical),
+                "version": sdk_version, "buildVersion": sdk_build, "physicalPathInSelectedDeveloper": True},
+        "commands": commands, "compilerInvocations": 0, "generationInvocations": 0,
+        "sourceModified": False, "xcodeAliasesCreated": False, "globalSelectionChanged": False,
+        "historical27_0AcceptanceRecredited": False,
+    }
+    return observed, write(EVIDENCE / "application-toolchain.json", observed)
+
+
 def main():
     global SOURCE, ROOT, EVIDENCE, APP_DERIVED, ENV, EXPECTED, INITIAL_FREE, DEADLINE, APPLICATION
     DEADLINE = time.monotonic() + OVERALL_SECONDS
@@ -1145,7 +1241,7 @@ def main():
                              "frameworkExpandedBytes", "frameworkArchiveBytes", "artifacts",
                              "nativeOrigin", "nativeProductsOrigin", "swiftOrigin",
                              "swiftOwnerOrigin", "moduleTrees", "sdkRevision", "applicationInputsSHA256",
-                             "sourceMode", "appBuildAccepted", "releaseAccepted"}, "Closed current build request required")
+                             "sourceMode", "appBuildAccepted", "releaseAccepted", "toolchain"}, "Closed current build request required")
     require(request["schema"] == "pinkha-hosted-original-application-build-request-v1"
             and request["readyForBuild"] is True and isinstance(request["rootWindow"], str)
             and 0 < len(request["rootWindow"]) <= 4096
@@ -1171,7 +1267,10 @@ def main():
             and all(re.fullmatch(r"[1-9][0-9]*", os.environ.get(key, "")) is not None
                     for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")),
             "Actual original hosted App workflow identity required")
-    ENV = dict(os.environ, DEVELOPER_DIR="/Applications/Xcode_27.app/Contents/Developer",
+    require(request["toolchain"] == APPLICATION_TOOLCHAIN
+            and os.environ.get("DEVELOPER_DIR") == APPLICATION_TOOLCHAIN["developerDir"],
+            "Explicit request and parent environment must select reviewed Xcode27.2")
+    ENV = dict(os.environ, DEVELOPER_DIR=APPLICATION_TOOLCHAIN["developerDir"],
                PINKHA_ANY_NATIVE_ARTIFACT="verified-unified-v1", PINKHA_NATIVE_T2_AUTHORIZED_READ_V1="1")
     # The existing Actions credential is used only by the bounded artifact reader;
     # no compiler, resolver, git child or receipt receives it.
@@ -1195,10 +1294,8 @@ def main():
         "sourceCommit": EXPECTED, "requestSHA256": sha(request_path),
         "workflowRun": os.environ.get("GITHUB_RUN_ID"), "workflowAttempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
     })
-    version = text_command("xcode-version", ["xcodebuild", "-version"]).strip()
-    require(version == "Xcode 27.0\nBuild version 27A266a", "Exact Xcode27A266a required")
-    text_command("xcode-sdks", ["xcodebuild", "-showsdks"])
-    actual_swift_version = text_command("swift-version", ["swift", "--version"])
+    observed_toolchain, toolchain_ref = observe_application_toolchain(request["toolchain"])
+    version, actual_swift_version = observed_toolchain["xcode"], observed_toolchain["swift"]
     text_command("host-cpus", ["sysctl", "-n", "hw.ncpu"])
     text_command("host-memory", ["sysctl", "-n", "hw.memsize"])
     before = source_state("before")
@@ -1221,7 +1318,8 @@ def main():
             "Actual native inventory must equal the admitted input allocation")
     current_generated_swift = current_reader.admit_generated_swift(
         swift_evidence, swift_owner, request["swiftOrigin"], request["swiftOwnerOrigin"],
-        read_regular(SOURCE / CURRENT_MANIFEST_PATH), runtime, before, actual_swift_version)
+        read_regular(SOURCE / CURRENT_MANIFEST_PATH), runtime, before, actual_swift_version,
+        current_toolchain=toolchain_ref)
     unpack_native(framework, expected_native)
     bare = ROOT / "canonical-hanlin.git"
     run("sdk-source-init", ["git", "init", "--bare", str(bare)])
@@ -1376,6 +1474,7 @@ def main():
         "originalLockSeedSHA256": LOCK_SHA,
         "nativeIdentity": identity, "controllerSHA256": sha(Path(__file__)),
         "toolchain": {"xcode": version, "swift": actual_swift_version},
+        "currentToolchain": toolchain_ref,
         "commands": COMMANDS, "productsInventory": inventory_ref,
         "equatableMacroApproval": {"beforeApp": macro_approval["evidence"],
                                    "afterApp": macro_after_app["evidence"],

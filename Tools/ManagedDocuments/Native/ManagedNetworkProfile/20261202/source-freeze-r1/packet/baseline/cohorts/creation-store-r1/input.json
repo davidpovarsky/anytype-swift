@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "5a2ab146d7eab2bb4888fa721a3bb629561701f6",
+  "sourceTree": "97392763d9dbd096c6316a207a3cf92bcb26d02f",
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "./internal/pinkha/migrationnative",
+    "-run",
+    "^(TestManagedStructuralActualANYStoreLifecycleAndLegacyFence|TestManagedStructuralModePreservesOrdinaryLargeAssetsOutsideCaptureBudget|TestStructuralEditorServiceActualANYStoreReopensFirstPreparedAndStoredGroup)$",
+    "-count=1",
+    "-v",
+    "-timeout=6m",
+    "-p=2"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-structural-native-20261201/any",
+  "startUTC": "2026-12-01T21:52:04Z",
+  "status": "running",
+  "testSHA256": "d98251b1885b19d8c9c7f379446eff64b1924c4a0226142ad621886a9f406d69"
+}

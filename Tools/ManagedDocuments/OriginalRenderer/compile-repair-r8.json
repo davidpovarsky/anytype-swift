@@ -1,0 +1,32 @@
+{
+  "schema": "pro02-original-renderer-compile-repair/1",
+  "sourceBaseCommit": "c09f80da9a8b6c24b653f5935ab3099612f83e8d",
+  "nativeSourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "failure": {
+    "attempt": "R7",
+    "exitCode": 65,
+    "testCount": 0,
+    "logSHA256": "c2042197fd7c8af8097421af224acdcec4cc1c45b7578f2818cca0a24e34a48b",
+    "resultSHA256": "f0f89e20fd41386b987287d861bc17f86255825a5457c92219515d222581650b",
+    "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+    "line": 88,
+    "diagnostic": "cannot convert value of type '[Any]' to expected argument type 'PropertyListSerialization.ReadOptions' (aka 'Int')"
+  },
+  "change": "Use integer zero for the original property-list parser's no-mutability-options value. Data, decoding, result cast, and caller behavior are unchanged.",
+  "signatureEvidence": {
+    "sdk": "iPhoneSimulator27.0.sdk",
+    "header": "Foundation.framework/Headers/NSPropertyList.h",
+    "readOptions": "typedef NSPropertyListMutabilityOptions NSPropertyListReadOptions;",
+    "method": "propertyListWithData:options:format:error:",
+    "actualCompilerReadOptions": "Int"
+  },
+  "files": [
+    {
+      "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+      "beforeSHA256": "0eee42f7036e43d74d82088b2bd21696dc3b248f4430e4c9dfc887bbbc1a60d9",
+      "afterSHA256": "2a3bae8d19d907dae93550c4573cb1587a7b6c2aa25ae34801d6055f62359d00"
+    }
+  ],
+  "qualification": "SOURCE_ONLY_UNTIL_THE_NEXT_ORIGINAL_FRAMEWORK_COMPILE",
+  "nativeBuildRequired": false
+}

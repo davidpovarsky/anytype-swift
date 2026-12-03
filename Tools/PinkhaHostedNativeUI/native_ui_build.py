@@ -28,7 +28,7 @@ from types import SimpleNamespace
 sys.dont_write_bytecode = True
 PREFIX = "Tools/PinkhaHostedNativeUI/"
 CONTRACT_NAME = "native_ui_build_contract.json"
-CONTRACT_SHA256 = "008d64d8b9ca9fd364294cf8ecd41f9dfda22ebfaeec3e70173d9d1b0973c10b"
+CONTRACT_SHA256 = "54d3c817703a1c9c21b3911d2f6a61a4d225d1bc2426e70c5f3e3c79e352f03d"
 TARGET = "PinkhaAnyNativeUITests"
 PHASE = "native23-ui"
 LOCK = "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"

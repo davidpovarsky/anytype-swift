@@ -15,20 +15,25 @@ final class MentionsViewModel {
     var searchString = ""
     
     private let document: any BaseDocumentProtocol
-    @Injected(\.mentionObjectsService)
-    private var mentionService: any MentionObjectsServiceProtocol
-    @Injected(\.defaultObjectCreationService)
-    private var defaultObjectService: any DefaultObjectCreationServiceProtocol
-    @Injected(\.objectDateByTimestampService)
-    private var objectDateByTimestampService: any ObjectDateByTimestampServiceProtocol
-    @Injected(\.spaceViewsStorage)
-    private var spaceViewsStorage: any SpaceViewsStorageProtocol
+    private let mentionService: any MentionObjectsServiceProtocol
+    private let defaultObjectService: any DefaultObjectCreationServiceProtocol
+    private let objectDateByTimestampService: any ObjectDateByTimestampServiceProtocol
+    private let spaceViewsStorage: (any SpaceViewsStorageProtocol)?
 
     private var searchTask: Task<(), any Error>?
     
     private let router: any EditorRouterProtocol
     
-    init(document: some BaseDocumentProtocol, router: some EditorRouterProtocol) {
+    init(document: some BaseDocumentProtocol, router: some EditorRouterProtocol,
+         serviceDependencies: EditorPageServiceDependencies? = nil) {
+        self.mentionService = serviceDependencies?.mentionObjectsService ?? Container.shared.mentionObjectsService()
+        self.defaultObjectService = serviceDependencies?.defaultObjectCreationService ?? Container.shared.defaultObjectCreationService()
+        self.objectDateByTimestampService = serviceDependencies?.objectDateByTimestampService ?? Container.shared.objectDateByTimestampService()
+        if let serviceDependencies {
+            self.spaceViewsStorage = serviceDependencies.spaceViewsStorage
+        } else {
+            self.spaceViewsStorage = Container.shared.spaceViewsStorage()
+        }
         self.document = document
         self.router = router
     }
@@ -39,6 +44,9 @@ final class MentionsViewModel {
         searchTask = Task { @MainActor [weak self] in
             guard let self else { return }
             
+            guard let spaceViewsStorage else {
+                throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+            }
             var updatedMentions: [MentionDisplayData] = []
 
             let dateMentions = try await mentionService.searchMentions(

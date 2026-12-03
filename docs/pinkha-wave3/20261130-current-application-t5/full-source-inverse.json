@@ -1,0 +1,1258 @@
+{
+  "AST": 0,
+  "allForwardAndInverse": true,
+  "baseCommit": "6dc7b34563acee0b6834e1589870bde57447a4a5",
+  "baseTree": "49c5091e7bf30ef20163cb201093dc3d77a94b6f",
+  "candidateImports": 0,
+  "existingSourceEdited": false,
+  "operationCount": 97,
+  "pairs": [
+    {
+      "addedDeclarations": [],
+      "after": {
+        "bytes": 18899,
+        "gitBlob": "118731f64c2f858648dfefb829c427a9d67a1bfc",
+        "sha256": "6ce9fa4125a55135645bf646050bb584ad7b361e65ab66f86ca65f22a56d787d"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_context.py",
+      "before": {
+        "bytes": 19022,
+        "gitBlob": "9c6bf2d6a04c3540e8f41ed6757d08599d3ae8fd",
+        "sha256": "22ad2ebfd9ab1dc10ddd5c0a33f1d0150358d911b292ebe41ceb92ed52e0c0c6"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/account_context.py",
+      "changedOrRemovedDeclarations": [
+        "manifest",
+        "request_input",
+        "safe_environment",
+        "native_ui_reader",
+        "environment"
+      ],
+      "operations": [
+        {
+          "afterBytes": 128,
+          "afterOffset": 553,
+          "afterSHA256": "0f9bd999cfe92a28c9383d009e8dc46329b3393eae960a183bb09080bf0ef53c",
+          "afterUTF8": "PREFIX = \"Tools/PinkhaDualEngineRuntime/hosted_application_t5\"\nWORKFLOW = \".github/workflows/pinkha-current-application-t5.yml\"\n",
+          "beforeBytes": 154,
+          "beforeOffset": 553,
+          "beforeSHA256": "c574f1d447cfb51611d5af228f510a3594dbbbb8f724f273b96380b4b42e0880",
+          "beforeUTF8": "PREFIX = \"Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime\"\nWORKFLOW = \".github/workflows/pinkha-current-application-account-runtime.yml\"\n"
+        },
+        {
+          "afterBytes": 82,
+          "afterOffset": 1436,
+          "afterSHA256": "952a90413e32ce0750a30534a8ea0f386445675f54c2faae9fd6c68f2a1e0413",
+          "afterUTF8": "MANIFEST_SHA = '8c9ba279064ee3b49f87a0af416cad2456aaa80a930067f7c215f650c11f6395'\n",
+          "beforeBytes": 82,
+          "beforeOffset": 1462,
+          "beforeSHA256": "b5dc7256f233152a308f8824ac20eaf58343da429b8bbbc0d99b4cc1b1ac61ac",
+          "beforeUTF8": "MANIFEST_SHA = \"5b2dc52a8fc2c34917d64f52532eb573b8c284ce8b43aac752c550057a986a1a\"\n"
+        },
+        {
+          "afterBytes": 80,
+          "afterOffset": 5532,
+          "afterSHA256": "7f7c382d866edf1ef51a99a2c547002a714fd64f35f37cb637dfc5bcb793896f",
+          "afterUTF8": "    raw = stable(path, {\"bytes\": 15552, \"sha256\": MANIFEST_SHA}, maximum=2*MIB)\n",
+          "beforeBytes": 80,
+          "beforeOffset": 5558,
+          "beforeSHA256": "2c39e5e619b654c14eb23a57c4ca49f277a3c67392ef8c0ce6dcc48032a36895",
+          "beforeUTF8": "    raw = stable(path, {\"bytes\": 31778, \"sha256\": MANIFEST_SHA}, maximum=2*MIB)\n"
+        },
+        {
+          "afterBytes": 82,
+          "afterOffset": 5636,
+          "afterSHA256": "fa7b278b6954c4e5d8170e43c1cc61ca835b5ba740803789298c563e7c8051f4",
+          "afterUTF8": "    require(value[\"schema\"] == \"pinkha-current-application-t5-source-contract-v1\"\n",
+          "beforeBytes": 87,
+          "beforeOffset": 5662,
+          "beforeSHA256": "dc1b714344985b8abd8a1b3d3a4e0b6eabe953e9378f88744efca41891cf5ddb",
+          "beforeUTF8": "    require(value[\"schema\"] == \"pinkha-current-application-account-source-contract-v1\"\n"
+        },
+        {
+          "afterBytes": 98,
+          "afterOffset": 5894,
+          "afterSHA256": "8dc9819fad77eb07efcecc0677e9b4756cdcd3d188379d0580c6190e6a6d94bf",
+          "afterUTF8": "            and value[\"runtimeTestsExecuted\"] == 0, \"Exact inactive T5 source proposal required\")\n",
+          "beforeBytes": 103,
+          "beforeOffset": 5925,
+          "beforeSHA256": "9767d3c5e8bb334708571f8cf1b9d2f80912af4ac1c93e7b80101cae08dcf730",
+          "beforeUTF8": "            and value[\"runtimeTestsExecuted\"] == 0, \"Exact inactive Account source proposal required\")\n"
+        },
+        {
+          "afterBytes": 316,
+          "afterOffset": 6785,
+          "afterSHA256": "80631e287c1926da5932cf3904a84a43cfc4bcf29f9cbc89e99047317393e585",
+          "afterUTF8": "    require(\"t5-current\" not in result[\"profiles\"], \"Existing Common profile cannot be replaced\")\n    additions = value[\"originalT5ProfileFiles\"]\n    require(all(name not in result[\"sources\"] or result[\"sources\"][name] == row\n                for name,row in additions.items()), \"Original source cannot be replaced\")\n",
+          "beforeBytes": 291,
+          "beforeOffset": 6821,
+          "beforeSHA256": "d4092ea5f8bbf77ae394a72ffaeac275e944437b506f49ca2a14a883d85377c1",
+          "beforeUTF8": "    require(\"account-runtime\" not in result[\"profiles\"], \"Existing Common profile cannot be replaced\")\n    additions = {**value[\"originalAccountProfileFiles\"], **value[\"newRuntimeSource\"]}\n    require(not set(additions).intersection(result[\"sources\"]), \"Original source cannot be replaced\")\n"
+        },
+        {
+          "afterBytes": 145,
+          "afterOffset": 7141,
+          "afterSHA256": "d656813165f28f8b210017ab87d698ac393d3ff974a76a54ff7769024003562d",
+          "afterUTF8": "    result[\"profiles\"][\"t5-current\"] = value[\"scope\"]\n    result[\"executingControls\"] = [*parent[\"executingControls\"], *value[\"t5ControlFiles\"]]\n",
+          "beforeBytes": 155,
+          "beforeOffset": 7152,
+          "beforeSHA256": "5979382d549bad24be331d32974f982a20904a0cc014950d248f2271fb3743f8",
+          "beforeUTF8": "    result[\"profiles\"][\"account-runtime\"] = value[\"scope\"]\n    result[\"executingControls\"] = [*parent[\"executingControls\"], *value[\"accountControlFiles\"]]\n"
+        },
+        {
+          "afterBytes": 100,
+          "afterOffset": 7428,
+          "afterSHA256": "adbd97893df39f415a1504fa909997647be2673c01ffdb787a0ebc18758df426",
+          "afterUTF8": "    result[\"currentT5Manifest\"] = value[\"currentT5Manifest\"]\n    result[\"t5SourceContract\"] = value\n",
+          "beforeBytes": 119,
+          "beforeOffset": 7449,
+          "beforeSHA256": "77e5a7a13e60b6af2b3df323ac0795ef16412e4ff260a81333f9ea2874ef086a",
+          "beforeUTF8": "    result[\"accountTestSourceLineage\"] = value[\"accountTestSourceLineage\"]\n    result[\"accountSourceContract\"] = value\n"
+        },
+        {
+          "afterBytes": 94,
+          "afterOffset": 10303,
+          "afterSHA256": "fca9a77d5dedc562d24eee713432271f0813d2758342861cef4ce3e2cfbdb517",
+          "afterUTF8": "    require(path.parent == controls / PREFIX / \"requests\" and path.name == \"current-t5.json\",\n",
+          "beforeBytes": 99,
+          "beforeOffset": 10343,
+          "beforeSHA256": "13484bfcaa15b21ffb1bec34d2756805d5892c26275b225177ec8db6e1caa89e",
+          "beforeUTF8": "    require(path.parent == controls / PREFIX / \"requests\" and path.name == \"current-account.json\",\n"
+        },
+        {
+          "afterBytes": 207,
+          "afterOffset": 10611,
+          "afterSHA256": "71ed732a636566ab3cd47e8fe202d1cd2f9dc1738d92498d8507f89344b4fafb",
+          "afterUTF8": "    require(value[\"schema\"] == \"pinkha-hosted-application-t5-request-v1\"\n            and value[\"cohort\"] == \"t5-current\" and value[\"cohort\"] in spec[\"profiles\"], \"Explicit finite component cohort required\")\n",
+          "beforeBytes": 225,
+          "beforeOffset": 10656,
+          "beforeSHA256": "2a5baf9a3ae87b6973fdca40df3ab08a86fcf216a7544ab396c4314dce4ccabf",
+          "beforeUTF8": "    require(value[\"schema\"] == \"pinkha-hosted-application-account-runtime-request-v1\"\n            and value[\"cohort\"] == \"account-runtime\" and value[\"cohort\"] in spec[\"profiles\"], \"Explicit finite component cohort required\")\n"
+        },
+        {
+          "afterBytes": 0,
+          "afterOffset": 12558,
+          "afterSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterUTF8": "",
+          "beforeBytes": 115,
+          "beforeOffset": 12621,
+          "beforeSHA256": "51dc17ef6e0a73e1e841836175fee64c3b4868d9374835d750a914e57142475e",
+          "beforeUTF8": "        require(isinstance(value[\"currentSupport\"], dict), \"Current implementation source bindings are mandatory\")\n"
+        },
+        {
+          "afterBytes": 82,
+          "afterOffset": 13025,
+          "afterSHA256": "9a28edb097e72bdc566098a4c9ae2d49ca19aab06290fb73bd490dae2fc415ba",
+          "afterUTF8": "                    \"T5 requires its separate genuine NativeUI compiler product\")\n",
+          "beforeBytes": 65,
+          "beforeOffset": 13203,
+          "beforeSHA256": "c3dbce8f288959bd9ad198612244c4caa1b2280b76f6d97d2ec34c4b6960ee5b",
+          "beforeUTF8": "                    \"Core13 does not claim Native UI admission\")\n"
+        },
+        {
+          "afterBytes": 431,
+          "afterOffset": 13209,
+          "afterSHA256": "d7fb16507a8be8cf560cd0d305101cb42f4a6f20ef32a952b3da412af7eb0d7f",
+          "afterUTF8": "    require(value[\"productContract\"][\"componentSourceWitnesses\"] == scope[\"requiredTestSources\"]\n            and value[\"processContract\"] == spec[\"t5SourceContract\"][\"processContract\"]\n            and value[\"privacy\"] == spec[\"t5SourceContract\"][\"privacy\"],\n            \"Exact original T5 selectors, timeouts and private-custody contract required\")\n    if ready:\n        from t5_profile import activation\n        activation(value)\n",
+          "beforeBytes": 471,
+          "beforeOffset": 13370,
+          "beforeSHA256": "f839dd123e3f252937f339e9f350016c852554352c1296778e84bd1fdf7759b9",
+          "beforeUTF8": "    require(value[\"currentSupport\"] == spec[\"accountSourceContract\"][\"currentSupport\"]\n            and value[\"productContract\"][\"componentSourceWitnesses\"] == scope[\"requiredTestSources\"]\n            and value[\"processContract\"] == spec[\"accountSourceContract\"][\"processContract\"]\n            and value[\"requiredEnvironment\"] == spec[\"accountSourceContract\"][\"requiredEnvironment\"],\n            \"Exact original Account support, selectors and120/180/600 bounds required\")\n"
+        },
+        {
+          "afterBytes": 192,
+          "afterOffset": 14215,
+          "afterSHA256": "72d74c5a2211d563f88bd0834a00476afcfc6b452de3fd4a637ef117b97a2f13",
+          "afterUTF8": "        if (name in (\"GH_TOKEN\", \"GITHUB_TOKEN\", \"ACTIONS_RUNTIME_TOKEN\", \"ACTIONS_ID_TOKEN_REQUEST_TOKEN\", \"NODE_OPTIONS\", \"NODE_PATH\", \"NODE_V8_COVERAGE\", \"OPENSSL_CONF\", \"OPENSSL_MODULES\")\n",
+          "beforeBytes": 108,
+          "beforeOffset": 14416,
+          "beforeSHA256": "eebf260b21a93090d8bfae1d3e0875f0c93fe6999d7234a3036ec235091deed1",
+          "beforeUTF8": "        if (name in (\"GH_TOKEN\", \"GITHUB_TOKEN\", \"ACTIONS_RUNTIME_TOKEN\", \"ACTIONS_ID_TOKEN_REQUEST_TOKEN\")\n"
+        },
+        {
+          "afterBytes": 114,
+          "afterOffset": 14710,
+          "afterSHA256": "34cf80d62c659fb7bd64e9d7b6db9c90aa2da0c20979c87e07949eee70270695",
+          "afterUTF8": "    require(request[\"scope\"][\"currentNativeUIRequired\"] is True, \"Separate current NativeUI is mandatory for T5\")\n",
+          "beforeBytes": 110,
+          "beforeOffset": 14827,
+          "beforeSHA256": "7993703b61949f3bc9bc139c2aa090cc4d70baaa5a91d37ad703de6c1c0fe173",
+          "beforeUTF8": "    require(request[\"scope\"][\"currentNativeUIRequired\"] is True, \"Distinct NativeUI is outside Core13 scope\")\n"
+        },
+        {
+          "afterBytes": 114,
+          "afterOffset": 15886,
+          "afterSHA256": "2c69a55a3d565a9ff117881557885603fe8c9275afe136a4e7b02713d40572bc",
+          "afterUTF8": "            and os.environ.get(\"GITHUB_JOB\") == \"t5-current\", \"Exact Root-owned hosted component route required\")\n",
+          "beforeBytes": 119,
+          "beforeOffset": 15999,
+          "beforeSHA256": "3461f2c246461bb03862433a4c68d855b6b854634f50835bb4009ed857b22ab4",
+          "beforeUTF8": "            and os.environ.get(\"GITHUB_JOB\") == \"account-runtime\", \"Exact Root-owned hosted component route required\")\n"
+        },
+        {
+          "afterBytes": 114,
+          "afterOffset": 17334,
+          "afterSHA256": "1b40b02a75384b539724efaf6fe0e1a99723447d39befeb956e57ce59f7ea0a3",
+          "afterUTF8": "            \"job\": \"t5-current\", \"runnerName\": os.environ.get(\"RUNNER_NAME\"), \"runnerUID\": uid, \"runnerGID\": gid,\n",
+          "beforeBytes": 119,
+          "beforeOffset": 17452,
+          "beforeSHA256": "b152d5e96d44bb69e97744905a9baa4b18f85d938edbe29b6dbde510c7fd5cf4",
+          "beforeUTF8": "            \"job\": \"account-runtime\", \"runnerName\": os.environ.get(\"RUNNER_NAME\"), \"runnerUID\": uid, \"runnerGID\": gid,\n"
+        }
+      ],
+      "reason": "Explicit separate T5 scope over unchanged Common controls.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true,
+      "wholeUnchangedDeclarations": [
+        "require",
+        "sha",
+        "git_blob",
+        "decode",
+        "relative",
+        "physical",
+        "stable",
+        "put",
+        "write",
+        "checked_source",
+        "source_module",
+        "application_control_rows",
+        "mac_memory"
+      ]
+    },
+    {
+      "addedDeclarations": [
+        "selected_originals"
+      ],
+      "after": {
+        "bytes": 30108,
+        "gitBlob": "de1e7d8af13114728c0dbd368335e025ac98f8e8",
+        "sha256": "a14043d564e5bb3ed4c94e19759d6f708405fedd887d6be16c9732a54cbf2fd8"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/run.py",
+      "before": {
+        "bytes": 26627,
+        "gitBlob": "04462486d4b90620e0c27eca04fb2fe09b7edf8d",
+        "sha256": "a66469856b4ccb94c609348f68e98b9643964c695df4806151097904fdd4ed22"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/run.py",
+      "changedOrRemovedDeclarations": [
+        "allocation_envelope",
+        "selected_runtime",
+        "source_contract_for_lane",
+        "inspect",
+        "run",
+        "main"
+      ],
+      "operations": [
+        {
+          "afterBytes": 77,
+          "afterOffset": 23,
+          "afterSHA256": "8eb65b76b917dd4e30ef9a61d425ee06a8eac3052c7c45add17e82ad84bdf747",
+          "afterUTF8": "\"\"\"Original fresh T5 plans on genuine prebuilt current Application products.\n",
+          "beforeBytes": 80,
+          "beforeOffset": 23,
+          "beforeSHA256": "1fb1bc99ac9f3d12d845358fcc86f3c96477ec0f67950dea88c10ceece7456ab",
+          "beforeUTF8": "\"\"\"Original finite component profiles on genuine prebuilt Application products.\n"
+        },
+        {
+          "afterBytes": 0,
+          "afterOffset": 556,
+          "afterSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterUTF8": "",
+          "beforeBytes": 17,
+          "beforeOffset": 559,
+          "beforeSHA256": "8ae7a5d0f1e0c53a417fe87204b17fe9bfb953d02c5e8f1e37f46c563fb46d7e",
+          "beforeUTF8": "import traceback\n"
+        },
+        {
+          "afterBytes": 23,
+          "afterOffset": 892,
+          "afterSHA256": "2670cd5f5d8582d56370bafe1afbfdc4b73c905bbcdab7a3b0ca9e45293e41e4",
+          "afterUTF8": "import t5_context as C\n",
+          "beforeBytes": 28,
+          "beforeOffset": 912,
+          "beforeSHA256": "fa3f46b4d53856cecde268fd9ac18447638b91e397edf8cf205b7d307cad3c6c",
+          "beforeUTF8": "import account_context as C\n"
+        },
+        {
+          "afterBytes": 124,
+          "afterOffset": 1015,
+          "afterSHA256": "c427b3f47646f109528b0319668c3a5ccfa9b9101e8c1e8e78b4dc4a76aa865f",
+          "afterUTF8": "import t5_profile as P\nimport t5_originals\nimport publication\nfrom t5_bridge import T5Commands, consumer_type, crypto_pulse\n",
+          "beforeBytes": 48,
+          "beforeOffset": 1040,
+          "beforeSHA256": "02bb92014d2612fd19ca418ad064e68fb2fa1d36d8198502a21f9a2892b85a66",
+          "beforeUTF8": "from account_profile import ApplicationBindings\n"
+        },
+        {
+          "afterBytes": 74,
+          "afterOffset": 1304,
+          "afterSHA256": "d8fbea24343c5ae918a5fc37020774f6aa706b0e043331a8fdd12d16d1576afa",
+          "afterUTF8": "SUCCESS = \"PASS_ORIGINAL_FRESH_T5_WITH_ENCRYPTED_CUSTODY_RESTORE_PENDING\"\n",
+          "beforeBytes": 70,
+          "beforeOffset": 1253,
+          "beforeSHA256": "74d02e1d0d3609f487cafe30cbe23bb00bb3aef3ad41c701db4451c82973c7fd",
+          "beforeUTF8": "SUCCESS = \"PASS_ORIGINAL_CURRENT_APPLICATION_ACCOUNT_RUNTIME4_CASES5\"\n"
+        },
+        {
+          "afterBytes": 1,
+          "afterOffset": 1730,
+          "afterSHA256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "afterUTF8": "\n",
+          "beforeBytes": 0,
+          "beforeOffset": 1675,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 1,
+          "afterOffset": 1847,
+          "afterSHA256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "afterUTF8": "\n",
+          "beforeBytes": 0,
+          "beforeOffset": 1791,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 1,
+          "afterOffset": 1954,
+          "afterSHA256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "afterUTF8": "\n",
+          "beforeBytes": 0,
+          "beforeOffset": 1897,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 147,
+          "afterOffset": 2293,
+          "afterSHA256": "8ffc0a319eed1e5254e6c0cb7b08300f187adc71f9282f7e03a460172eceb6bb",
+          "afterUTF8": "            \"privateWitnessCaps\", \"sourceAndControlCap\", \"receiptAndTransportCap\", \"currentNativeUIInputs\",\n            \"encryptedPrivateCustody\")\n",
+          "beforeBytes": 108,
+          "beforeOffset": 2235,
+          "beforeSHA256": "796eb2472f9fe81ab1715aec3fff5f58930ed25ea725b93a743890933aeadca4",
+          "beforeUTF8": "            \"privateWitnessCaps\", \"sourceAndControlCap\", \"receiptAndTransportCap\", \"currentNativeUIInputs\")\n"
+        },
+        {
+          "afterBytes": 416,
+          "afterOffset": 5473,
+          "afterSHA256": "3eeaf3018cfe23fd7483b4e034c4f741c9af1e929235c5214899cc60ff1f2994",
+          "afterUTF8": "    C.require(n == 2 and request[\"privacy\"][\"plaintextMaximumBytes\"] == 8*C.GIB\n              and request[\"privacy\"][\"manifestMaximumBytes\"] == 16*C.MIB\n              and request[\"privacy\"][\"cryptoConcurrentReserveBytes\"] == 512*C.MIB\n              and basis[\"encryptedPrivateCustody\"] >= 8*C.GIB+16*C.MIB+65536,\n              \"Original whole private plaintext maximum plus separate ciphertext allocation required\")\n",
+          "beforeBytes": 0,
+          "beforeOffset": 5376,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 1,
+          "afterOffset": 6134,
+          "afterSHA256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "afterUTF8": "\n",
+          "beforeBytes": 0,
+          "beforeOffset": 5621,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 0,
+          "afterOffset": 7211,
+          "afterSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterUTF8": "",
+          "beforeBytes": 1864,
+          "beforeOffset": 6697,
+          "beforeSHA256": "463738a3342812cd56d83994ca5597ab09e039ba5e06acf0e7a714bdba0a2109",
+          "beforeUTF8": "def selected_runtime(controls, spec, scope, pulse):\n    \"\"\"Compile only seven whole original declarations, with explicit new input bindings.\"\"\"\n    raw = C.checked_source(controls, scope[\"originalRoute\"], spec, pulse)\n    tree = ast.parse(raw)\n    module = types.ModuleType(\"current_application_original_component_execution\")\n    module.__file__ = str(controls / scope[\"originalRoute\"])\n    C.require(module.__name__ not in sys.modules, \"Foreign original execution module already exists\")\n    module.__dict__.update(require=C.require, Path=Path, time=time, json=json,\n        LANES=tuple(scope[\"lanes\"]), LANE_SCOPE={k:tuple(v) for k,v in scope[\"laneScope\"].items()},\n        DEVICE_TYPE=\"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB\",\n        profile_binding=types.SimpleNamespace(ORIGINAL_TARGETS=scope[\"originalTargets\"]),\n        admission=types.SimpleNamespace(ref=reference), source_contract_for_lane=source_contract_for_lane)\n    nodes=[]\n    for name in scope[\"runtimeMethods\"]:\n        found=[n for n in tree.body if isinstance(n,(ast.ClassDef,ast.FunctionDef)) and n.name == name]\n        C.require(len(found)==1, \"Exact original runtime declaration missing\")\n        n=found[0]\n        start=min([n.lineno,*[d.lineno for d in n.decorator_list]])\n        body=\"\".join(raw.decode().splitlines(keepends=True)[start-1:n.end_lineno]).encode()\n        C.require({\"bytes\":len(body),\"sha256\":C.sha(body),\"gitBlob\":C.git_blob(body)}\n                  == scope[\"originalRuntimeDeclarations\"][name], \"Whole original runtime declaration changed\")\n        nodes.append(n)\n    exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.ImportFrom(module=\"__future__\",\n        names=[ast.alias(name=\"annotations\")],level=0),*nodes],type_ignores=[])),module.__file__,\"exec\"),module.__dict__)\n    sys.modules[module.__name__]=module\n    return module\n"
+        },
+        {
+          "afterBytes": 2104,
+          "afterOffset": 7212,
+          "afterSHA256": "178097370bd455b353c7c119c306283130869c6c747630e07623bb0afb6cd6dc",
+          "afterUTF8": "def selected_originals(controls, specification, scope, pulse):\n    \"\"\"Execute only pinned original declarations in separate private namespaces.\"\"\"\n    def selected(path, names, expected, role, bindings):\n        raw = C.checked_source(controls, path, specification, pulse)\n        tree = ast.parse(raw, filename=str(controls/path))\n        nodes = []\n        for name in names:\n            found = [n for n in tree.body if isinstance(n, (ast.ClassDef, ast.FunctionDef)) and n.name == name]\n            C.require(len(found) == 1, \"One exact original owner/runtime declaration required\")\n            node = found[0]\n            first = min([node.lineno, *[d.lineno for d in node.decorator_list]])\n            body = \"\".join(raw.decode().splitlines(keepends=True)[first-1:node.end_lineno]).encode()\n            C.require({\"bytes\": len(body), \"sha256\": C.sha(body), \"gitBlob\": C.git_blob(body)} == expected[name],\n                      \"Original owner/runtime declaration changed: \" + name)\n            nodes.append(node)\n        module = types.ModuleType(role)\n        C.require(role not in sys.modules, \"A foreign runtime module already exists\")\n        module.__file__ = str(controls/path)\n        module.__dict__.update(require=C.require, Path=Path, time=time, json=json, **bindings)\n        exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.ImportFrom(module=\"__future__\",\n            names=[ast.alias(name=\"annotations\")], level=0), *nodes], type_ignores=[])), module.__file__, \"exec\"), module.__dict__)\n        sys.modules[role] = module\n        return module\n    lifetime = selected(scope[\"lifetimeSource\"], scope[\"lifetimeMethods\"], scope[\"originalLifetimeDeclarations\"],\n        \"t5_current_original_lifetime\", {\"admission\": types.SimpleNamespace(ref=reference),\n         \"DEVICE_TYPE\": \"com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB\"})\n    runtime = selected(scope[\"originalRoute\"], scope[\"runtimeMethods\"], scope[\"originalRuntimeDeclarations\"],\n        \"t5_current_original_two_plan_execution\", {\"profile\": P, \"publication\": publication})\n    return lifetime, runtime\n\n",
+          "beforeBytes": 375,
+          "beforeOffset": 8562,
+          "beforeSHA256": "5eb36687a032e0c61344be93206fe0463e88476a6e1bf1a89bcafb17566d3489",
+          "beforeUTF8": "def source_contract_for_lane(consumer, lane, originals, producer_pin):\n    C.require(consumer.profile_bindings.originals is originals, \"Exact original component loader required\")\n    return consumer.profile_bindings.source_contract(lane, source_commit=consumer.binding[\"sourceSHA\"],\n                                                     native_compilation_proof=producer_pin)\n"
+        },
+        {
+          "afterBytes": 430,
+          "afterOffset": 9336,
+          "afterSHA256": "118715fa4627bc53a3efa92f5b330715d37276ba1867726e55c9d0b77beef7a8",
+          "afterUTF8": "    observed = C.environment()\n    controls = C.physical(Path(observed[\"workspace\"])/\"controls-source\", True)\n    C.require(Path(__file__).resolve() == controls/C.PREFIX/\"run.py\", \"Exact source-bound T5 entrypoint required\")\n    request, raw, _ = C.request_input(args.request, controls)\n    output = Path(os.environ[\"GITHUB_OUTPUT\"])\n    C.require(output.is_absolute() and output.parent.is_dir(), \"Exact Actions output required\")\n",
+          "beforeBytes": 419,
+          "beforeOffset": 8957,
+          "beforeSHA256": "f158298f3d231c84058f34a6aeb4cd1a9d19dbb8ab9e0be06227985bb2481067",
+          "beforeUTF8": "    observed=C.environment()\n    controls=C.physical(Path(observed[\"workspace\"])/\"controls-source\",True)\n    C.require(Path(__file__).resolve()==controls/C.PREFIX/\"run.py\", \"Exact admitted executable path required\")\n    request,raw,_=C.request_input(args.request,controls)\n    output=Path(os.environ[\"GITHUB_OUTPUT\"])\n    C.require(output.is_absolute() and output.parent.is_dir(), \"Exact Actions output path required\")\n"
+        },
+        {
+          "afterBytes": 284,
+          "afterOffset": 9803,
+          "afterSHA256": "6689974d79f0851dbdaece9d2035fc8b0caf7688fbabef66dab9083ccf5c70d2",
+          "afterUTF8": "        stream.write(\"app-source=\" + request[\"appSource\"][\"commit\"] + \"\\n\")\n    print(json.dumps({\"status\": \"REVIEWED_CURRENT_T5_REQUEST_NO_RUNTIME\", \"requestSHA256\": C.sha(raw),\n                     \"sourceCommit\": request[\"appSource\"][\"commit\"], \"childrenStarted\": 0}), flush=True)\n",
+          "beforeBytes": 298,
+          "beforeOffset": 9413,
+          "beforeSHA256": "866661a5573e3a443717bdb9b920a7fa2db211f929af6c250aaaf4742cfd6d5c",
+          "beforeUTF8": "        stream.write(\"app-source=\"+request[\"appSource\"][\"commit\"]+\"\\n\")\n    print(json.dumps({\"status\":\"REVIEWED_CURRENT_REQUEST_NO_PRODUCT_OR_RUNTIME\", \"requestSHA256\":C.sha(raw),\n        \"sourceCommit\":request[\"appSource\"][\"commit\"], \"cohort\":request[\"cohort\"], \"childrenStarted\":0}),flush=True)\n"
+        },
+        {
+          "afterBytes": 1,
+          "afterOffset": 10101,
+          "afterSHA256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "afterUTF8": "\n",
+          "beforeBytes": 0,
+          "beforeOffset": 9725,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 3424,
+          "afterOffset": 10117,
+          "afterSHA256": "7fb3779c62411f58bb2e18fd35f1f1ef0b88156cb33d114a139f67cb18879898",
+          "afterUTF8": "    observed = C.environment()\n    controls = C.physical(Path(observed[\"workspace\"])/\"controls-source\", True)\n    C.require(Path(__file__).resolve() == controls/C.PREFIX/\"run.py\", \"Exact source-bound T5 entrypoint required\")\n    request, request_raw, specification = C.request_input(args.request, controls)\n    scope = specification[\"profiles\"][request[\"cohort\"]]\n    activation = P.activation(request)\n    fixture = C.physical(Path(observed[\"workspace\"])/\"app-source\", True)\n    C.require(fixture != controls, \"Separate clean actual App fixture and control checkouts required\")\n    root = Path(observed[\"runnerTemp\"])/(\"pinkha-current-application-t5-\"+observed[\"runID\"]+\"-\"+observed[\"runAttempt\"])\n    C.require(root.parent.resolve() == root.parent and not os.path.lexists(root), \"Exclusive fresh hosted T5 owner root required\")\n    maximum = allocation_envelope(request)\n    memory, free = C.mac_memory(), shutil.disk_usage(root.parent).free\n    numeric = {\"freeBytes\": free, \"requiredFreeBytes\": C.FLOOR+512*C.MIB+maximum,\n        \"memory\": memory, \"requiredMemoryBytes\": request[\"resources\"][\"memoryAdmissionBytes\"],\n        \"at\": time.time(), \"downloads\": 0, \"cryptoReserveBytes\": 512*C.MIB}\n    print(json.dumps({\"numericAdmission\": numeric}, sort_keys=True), flush=True)\n    C.require(free >= numeric[\"requiredFreeBytes\"] and memory[\"availableBytes\"] >= numeric[\"requiredMemoryBytes\"],\n              \"Fresh original floors/full T5 encrypted-custody envelope refused before mkdir or download\")\n    original_module = C.source_module(controls, ORIGINALS, specification, \"t5_current_original_loader\")\n    originals = original_module.Originals(fixture)\n    budget_module = C.source_module(controls, BUDGET, specification, \"t5_current_original_mounted_controls\")\n    budget = HostedBudget(budget_module.Budget(root, request[\"resources\"]), observed)\n    root.mkdir(mode=0o700)\n    for name in (\"evidence\", \"private-control\", \"ciphertext\", \"input-custody\"):\n        (root/name).mkdir(mode=0o700)\n    budget.owned.extend([controls, fixture])\n    def pulse(role):\n        return crypto_pulse(budget, role)\n    result = {\"schema\": \"pinkha-current-application-original-fresh-t5-runtime-v1\", \"status\": \"FAIL\",\n        \"context\": observed, \"sourceIdentity\": request[\"appSource\"], \"rootWindow\": request[\"rootWindow\"],\n        \"requestSHA256\": C.sha(request_raw), \"startedAt\": time.time(),\n        \"plans\": {row[0]: {\"status\": \"NOT_RUN\"} for row in P.PLANS},\n        \"uniqueMethods\": 5, \"executionInstances\": 6, \"actualExecutionInstancesPassed\": 0,\n        \"historical36Replayed\": False, \"pending9Replayed\": False,\n        \"appBuilds\": 0, \"nativeBuilds\": 0, \"currentNativeUIRuntimeAccepted\": False,\n        \"legacySameJobReceiptRewritten\": False, \"releaseAccepted\": False, \"testFlightAccepted\": False,\n        \"physicalDevice\": \"NOT_RUN\", \"voiceOver\": \"NOT_RUN\", \"fullSpaceReaderAccepted\": False,\n        \"coverage\": \"indexedTargetsOnly\", \"limitation\": \"indexFreshnessUnverified\"}\n    current = commands = lifetime = runtime_module = writer = t5 = consumer = native_reader = None\n    native_binding = native_before = control_before = public_binding = None\n    built, account_scopes = {}, []\n    receipt_retained = False\n    for number in (signal.SIGTERM, signal.SIGINT): signal.signal(number, interrupted)\n    signal.signal(signal.SIGALRM, deadline)\n    signal.setitimer(signal.ITIMER_REAL, max(1, budget.deadline-time.monotonic()))\n",
+          "beforeBytes": 2949,
+          "beforeOffset": 9740,
+          "beforeSHA256": "62796d1a1358642897dc7ca95f4e66f33004c8fc9b1ddec9ef90b6258ac9e530",
+          "beforeUTF8": "    observed=C.environment()\n    controls=C.physical(Path(observed[\"workspace\"])/\"controls-source\",True)\n    C.require(Path(__file__).resolve()==controls/C.PREFIX/\"run.py\", \"Exact admitted executable path required\")\n    request,request_raw,spec=C.request_input(args.request,controls)\n    scope=spec[\"profiles\"][request[\"cohort\"]]\n    fixture=C.physical(Path(observed[\"workspace\"])/\"app-source\",True)\n    C.require(fixture!=controls,\"Actual original source and executing controls need separate clean checkouts\")\n    root=Path(observed[\"runnerTemp\"])/(\"pinkha-current-account-runtime-\"+observed[\"runID\"]+\"-\"+observed[\"runAttempt\"])\n    C.require(root.parent.resolve()==root.parent and not os.path.lexists(root),\"Fresh exclusive hosted owner root required\")\n    maximum=allocation_envelope(request)\n    memory=C.mac_memory(); free=shutil.disk_usage(root.parent).free\n    numeric={\"freeBytes\":free,\"requiredFreeBytes\":C.FLOOR+C.RESERVE+maximum,\"memory\":memory,\n        \"requiredMemoryBytes\":request[\"resources\"][\"memoryAdmissionBytes\"],\"at\":time.time(),\"downloads\":0}\n    print(json.dumps({\"numericAdmission\":numeric},sort_keys=True),flush=True)\n    C.require(free>=numeric[\"requiredFreeBytes\"] and memory[\"availableBytes\"]>=numeric[\"requiredMemoryBytes\"],\n              \"Fresh original floors/full owned envelope refused before download or mkdir\")\n    original_module=C.source_module(controls,ORIGINALS,spec,\"component_original_loader\")\n    originals=original_module.Originals(fixture)\n    budget_module=C.source_module(controls,BUDGET,spec,\"component_original_mounted_controls\")\n    budget=HostedBudget(budget_module.Budget(root,request[\"resources\"]),observed)\n    root.mkdir(mode=0o700); (root/\"evidence\").mkdir(mode=0o700)\n    budget.owned.extend([controls,fixture])\n    outcome={\"schema\":\"pinkha-current-application-account-runtime-v1\",\"status\":\"FAIL\",\n        \"context\":observed,\"rootWindow\":request[\"rootWindow\"],\"cohort\":request[\"cohort\"],\n        \"requestSHA256\":C.sha(request_raw),\"appSource\":request[\"appSource\"],\"startedAt\":time.time(),\n        \"scope\":request[\"scope\"],\"series\":{lane:{\"status\":\"NOT_RUN\"} for lane in scope[\"lanes\"]},\"errors\":[],\n        \"qualifiedMethodsPassed\":0,\"qualifiedCasesPassed\":0,\"compilerInvocations\":0,\"packageResolution\":0,\n        \"nativeGeneration\":0,\"companionInvocations\":0,\"legacySameJobReceiptClaimed\":False,\n        \"currentNativeUIRuntimeAccepted\":False,\"actualNativeACLAccepted\":False,\"actualNativePersistenceAccepted\":False,\n        \"fullCThroughFOrT2ThroughT6Accepted\":False,\"physicalDeviceAccepted\":False,\"releaseAccepted\":False}\n    current=bindings=commands=runtime_module=native_reader=None\n    native_binding=None\n    control_before=native_before=None\n    built={}; final_verified=False\n    for number in (signal.SIGTERM,signal.SIGINT): signal.signal(number,interrupted)\n    signal.signal(signal.SIGALRM,deadline)\n    signal.setitimer(signal.ITIMER_REAL,max(1,budget.deadline-time.monotonic()))\n"
+        },
+        {
+          "afterBytes": 1029,
+          "afterOffset": 13550,
+          "afterSHA256": "9479ff2759894f2dae147eac1df91665bb4ea64a6156405c6b75c74847ea168c",
+          "afterUTF8": "        C.put(root/\"evidence/request.original.json\", request_raw, pulse)\n        C.write(root/\"evidence/numeric-admission.json\", numeric, pulse)\n        C.write(root/\"owner.json\", {**observed, \"rootWindow\": request[\"rootWindow\"],\n            \"ownerKind\": \"O_EXCL_SAME_RUN_JOB_DIRECTORY\", \"cancelInProgress\": False,\n            \"activeSeconds\": 14400, \"cleanupSeconds\": 600, \"commands\": 256}, pulse)\n        control_before = retained_controls(request, controls, specification, pulse)\n        C.write(root/\"evidence/control-source-before.json\", control_before, pulse)\n        base = C.source_module(controls, A.BASE_PATH, specification, \"t5_current_materialization_original_base\", pulse)\n        owner_pin = request[\"productContract\"][\"controls\"][\"owner\"]\n        owner = base.load_control(dict(owner_pin, path=str(controls/owner_pin[\"repositoryPath\"])),\n            base.OWNER_SHA, \"t5_current_original73bb_materializer\", pulse)\n        input_deadline = min(budget.deadline, time.monotonic()+request[\"resources\"][\"inputSeconds\"])\n",
+          "beforeBytes": 1026,
+          "beforeOffset": 12698,
+          "beforeSHA256": "84ba646618c4f59bfcd1ac54f7c623dc258408e0473ebd54ab0495a75470c020",
+          "beforeUTF8": "        C.put(root/\"evidence/request.original.json\",request_raw,budget.pulse)\n        C.write(root/\"evidence/numeric-admission.json\",numeric,budget.pulse)\n        C.write(root/\"owner.json\",{**observed,\"rootWindow\":request[\"rootWindow\"],\"ownerKind\":\"O_EXCL_SAME_RUN_JOB_DIRECTORY\",\n            \"cancelInProgress\":False,\"activeSeconds\":14400,\"cleanupSeconds\":600,\"commands\":256},budget.pulse)\n        control_before=retained_controls(request,controls,spec,budget.pulse)\n        C.write(root/\"evidence/control-source-before.json\",control_before,budget.pulse)\n        base=C.source_module(controls,A.BASE_PATH,spec,\"component_materialization_original_base\",budget.pulse)\n        owner_pin=request[\"productContract\"][\"controls\"][\"owner\"]\n        owner=base.load_control(dict(owner_pin,path=str(controls/owner_pin[\"repositoryPath\"])),\n                                base.OWNER_SHA,\"component_original73bb_materializer\",budget.pulse)\n        input_deadline=min(budget.deadline,time.monotonic()+request[\"resources\"][\"inputSeconds\"])\n"
+        },
+        {
+          "afterBytes": 2880,
+          "afterOffset": 14610,
+          "afterSHA256": "8b318fdc4d7ab4a4e1f9cbecf994987d5d3e3c84aa7b803f41202f5b9fb58023",
+          "afterUTF8": "            C.require(time.monotonic() < input_deadline, \"Complete current input materialization deadline\")\n            return pulse(role)\n        # Input artifacts have independent original custody. They are not native\n        # account/runtime payload and do not consume the encryptor's8GiB scope.\n        input_root = root/\"input-custody\"\n        M.configure(input_root, input_pulse, input_deadline)\n        contract_ref, materialization = M.materialize(request, controls, fixture, input_root, owner)\n        result[\"materialization\"] = materialization\n        native_binding, native_materialization = N.materialize_current_native_ui(\n            request, controls, fixture, input_root, owner, input_pulse, input_deadline)\n        result[\"currentNativeUIMaterialization\"] = native_materialization\n        result[\"credentialEnvironmentRemovedBeforeAnyChild\"] = C.safe_environment()\n        M.DEADLINE = N.DEADLINE = time.monotonic()\n        current = A.admit(contract_ref[\"path\"], contract_ref[\"sha256\"], pulse, controls, specification, request[\"cohort\"])\n        C.require(current[\"receipt\"][\"sourceCommit\"] == request[\"appSource\"][\"commit\"]\n                  and current[\"receipt\"][\"sourceTree\"] == request[\"appSource\"][\"tree\"], \"Actual whole App source differs\")\n        result[\"productAdmission\"] = C.write(root/\"evidence/current-product-admission.json\", current[\"proof\"], pulse)\n        facts = request[\"allocationEvidence\"]\n        fact = current[\"custody\"].json(facts[\"productAllocationOriginal\"])\n        C.require(fact[\"completeProductsAllocatedBytes\"] == facts[\"observedCompleteProductsAllocatedBytes\"],\n                  \"Original whole App allocation disagrees with the bound numeric envelope\")\n        allocation = facts[\"currentNativeUIAllocationOriginal\"]\n        local = native_binding[\"custody\"][\"entries\"][allocation[\"path\"]][\"local\"]\n        native_fact = C.decode(C.stable(local[\"path\"], allocation, pulse, 2*C.MIB))\n        C.require(native_fact[\"completeProductsAllocatedBytes\"] == facts[\"observedNativeUIProductsAllocatedBytes\"]\n                  and native_fact[\"productsInventory\"] == native_binding[\"productInventory\"]\n                  and native_fact[\"productsArchive\"] == native_binding[\"productsArchive\"]\n                  and native_fact[\"artifactIdentities\"] == facts[\"nativeUIArtifactIdentities\"],\n                  \"Separate actual NativeUI allocation original differs\")\n        native_reader = C.native_ui_reader(request, controls, pulse)\n        native_before = native_reader.admit_current_native_ui(native_binding, current, fixture, pulse)\n        C.require(type(native_before) is dict, \"NativeUI admission is retained proof data, not a plugin\")\n        C.decode(json.dumps(native_before, allow_nan=False).encode())\n        result[\"currentNativeUIAdmission\"] = C.write(root/\"evidence/current-native-ui-admission.json\", native_before, pulse)\n",
+          "beforeBytes": 2964,
+          "beforeOffset": 13755,
+          "beforeSHA256": "41cde3f7d251e7e8b6ca1ad8c24f4381a8568d6fd595e782f5ff2b2d41b433d8",
+          "beforeUTF8": "            C.require(time.monotonic()<input_deadline,\"Complete current input materialization deadline\")\n            return budget.pulse(role)\n        M.configure(root,input_pulse,input_deadline)\n        contract_ref,materialization=M.materialize(request,controls,fixture,root,owner)\n        outcome[\"materialization\"]=materialization\n        if scope[\"currentNativeUIRequired\"]:\n            native_binding,native_materialization=N.materialize_current_native_ui(\n                request,controls,fixture,root,owner,input_pulse,input_deadline)\n            outcome[\"currentNativeUIMaterialization\"]=native_materialization\n        outcome[\"credentialEnvironmentRemovedBeforeAnyChild\"]=C.safe_environment()\n        M.DEADLINE=time.monotonic()\n        N.DEADLINE=time.monotonic()\n        current=A.admit(contract_ref[\"path\"],contract_ref[\"sha256\"],budget.pulse,controls,spec,request[\"cohort\"])\n        C.require(current[\"receipt\"][\"sourceCommit\"]==request[\"appSource\"][\"commit\"]\n                  and current[\"receipt\"][\"sourceTree\"]==request[\"appSource\"][\"tree\"],\"Actual whole product source differs\")\n        outcome[\"productAdmission\"]=C.write(root/\"evidence/current-product-admission.json\",current[\"proof\"],budget.pulse)\n        allocation=request[\"allocationEvidence\"][\"productAllocationOriginal\"]\n        fact=current[\"custody\"].json(allocation)\n        C.require(fact[\"completeProductsAllocatedBytes\"]==request[\"allocationEvidence\"][\"observedCompleteProductsAllocatedBytes\"],\n                  \"Actual allocation receipt disagrees with bound numeric envelope\")\n        if scope[\"currentNativeUIRequired\"]:\n            allocation=request[\"allocationEvidence\"][\"currentNativeUIAllocationOriginal\"]\n            local=native_binding[\"custody\"][\"entries\"][allocation[\"path\"]][\"local\"]\n            native_fact=C.decode(C.stable(local[\"path\"],allocation,budget.pulse,2*C.MIB))\n            C.require(native_fact[\"completeProductsAllocatedBytes\"]\n                      == request[\"allocationEvidence\"][\"observedNativeUIProductsAllocatedBytes\"]\n                      and native_fact[\"productsInventory\"] == native_binding[\"productInventory\"]\n                      and native_fact[\"productsArchive\"] == native_binding[\"productsArchive\"]\n                      and native_fact[\"artifactIdentities\"] == request[\"allocationEvidence\"][\"nativeUIArtifactIdentities\"],\n                      \"Actual separate NativeUI allocation original disagrees with the bound envelope\")\n            native_reader=C.native_ui_reader(request,controls,budget.pulse)\n            native_before=native_reader.admit_current_native_ui(native_binding,current,fixture,budget.pulse)\n            C.require(type(native_before) is dict,\"Current NativeUI admission must return only retained proof data\")\n            C.decode(json.dumps(native_before,allow_nan=False).encode())\n            outcome[\"currentNativeUIAdmission\"]=C.write(root/\"evidence/current-native-ui-admission.json\",native_before,budget.pulse)\n"
+        },
+        {
+          "afterBytes": 2350,
+          "afterOffset": 17518,
+          "afterSHA256": "7301f4bd45f14bf2a508dbb36176d40026c61dc8fb7b879f5fdb734a76af3f8a",
+          "afterUTF8": "        lifetime, runtime_module = selected_originals(controls, specification, scope, pulse)\n        writer = runtime_module.FirstFailure(originals.shared)\n        t5 = t5_originals.install(originals, controls, writer)\n        result[\"finalProductAdmission\"] = P.qualify_final(activation, current, fixture, originals, native_before, pulse)\n        calls = budget_module.Calls(current[\"owner\"], root, budget)\n        adapter = T5Commands(calls, budget, observed, \"t5-current\", fixture, set(), control=controls, activation=activation)\n        commands = lifetime.CommandAdmission(adapter, originals.shared.error)\n        source_before = qualify_fixture(fixture, current, commands, budget)\n        C.write(root/\"evidence/fixture-source-before.json\", source_before, pulse)\n        public_binding = {\"repository\": observed[\"repository\"], \"runID\": observed[\"runID\"],\n            \"runAttempt\": observed[\"runAttempt\"], \"job\": observed[\"job\"],\n            \"sourceCommit\": current[\"receipt\"][\"sourceCommit\"],\n            \"nativeManifestSHA256\": activation[\"finalProducerTuple\"][\"nativeSourceManifestSHA256\"],\n            \"runtimeVersion\": activation[\"finalProducerTuple\"][\"nativeRuntimeVersion\"],\n            \"rootPlanSHA256\": C.sha(request_raw), \"appBuildReceiptSHA256\": current[\"contract\"][\"app\"][\"receipt\"][\"sha256\"],\n            \"native23CompilerReceiptSHA256\": native_before[\"receipt\"][\"sha256\"]}\n        adapter.crypto_phase = \"preflight\"\n        result[\"cryptoPreflight\"] = publication.preflight(controls, root, commands, originals.shared, activation, public_binding)\n        inventory, toolchain = actual_toolchain(current, commands, originals, request[\"runtime\"])\n        runtime, device = lifetime.select_runtime(inventory)\n        C.require(runtime[\"identifier\"] == request[\"runtime\"][\"identifier\"] and runtime[\"version\"] == \"27.0\",\n                  \"Original T5 available runtime differs from its separately bound actual identity\")\n        adapter.initial_devices.update(str(row[\"udid\"]).lower() for rows in inventory[\"devices\"].values() for row in rows)\n        result[\"runtimeDiscovery\"] = {\"runtime\": runtime, \"deviceType\": device, \"actualToolchain\": toolchain}\n        log, _ = commands.run([\"xcodebuild\", \"-help\"], \"xcode-help\", 30)\n        C.require(\"-collect-test-diagnostics\" in Path(log).read_text() and \"never\" in Path(log).read_text(),\n",
+          "beforeBytes": 1261,
+          "beforeOffset": 16747,
+          "beforeSHA256": "cf70b2c884a267d8c7e8053deb3b3edfdae58a4f5484d18fb941bfd420008323",
+          "beforeUTF8": "        runtime_module=selected_runtime(controls,spec,scope,budget.pulse)\n        calls=budget_module.Calls(current[\"owner\"],root,budget)\n        command_adapter=HostedCommands(calls,budget,observed,\"components\",fixture,set())\n        commands=runtime_module.CommandAdmission(command_adapter,fault)\n        source_before=qualify_fixture(fixture,current,commands,budget)\n        inventory,toolchain=actual_toolchain(current,commands,originals,request[\"runtime\"])\n        runtime,device=runtime_module.select_runtime(inventory)\n        C.require(runtime[\"identifier\"]==request[\"runtime\"][\"identifier\"] and runtime[\"version\"]==\"27.0\",\n                  \"Original selected runtime differs from bound current one\")\n        initial={str(row[\"udid\"]) for rows in inventory[\"devices\"].values() for row in rows}\n        command_adapter.initial_devices.update(x.lower() for x in initial)\n        outcome[\"runtimeDiscovery\"]={\"runtime\":runtime,\"deviceType\":device,\"actualToolchain\":toolchain}\n        C.write(root/\"evidence/fixture-source-before.json\",source_before,budget.pulse)\n        log,_=commands.run([\"xcodebuild\",\"-help\"],\"xcode-help\",30)\n        help_text=Path(log).read_text()\n        C.require(\"-collect-test-diagnostics\" in help_text and \"never\" in help_text,\n"
+        },
+        {
+          "afterBytes": 2706,
+          "afterOffset": 19948,
+          "afterSHA256": "b15c87973a13cb1453e0c46607da4c115aa9100497a350605a7b1b28d35cee06",
+          "afterUTF8": "        built, app = clone_current_products(current, root, commands, current[\"owner\"])\n        t5_originals.bind_runtime(originals, t5, runtime, \"io.anytype.app\", activation[\"finalProducerTuple\"][\"nativeRuntimeVersion\"])\n        current_consumer = consumer_type(t5, originals, adapter, budget_module, built)\n        identity = {\"sourceSHA\": current[\"receipt\"][\"sourceCommit\"], \"runID\": observed[\"runID\"],\n                    \"runAttempt\": observed[\"runAttempt\"], \"nonce\": uuid.uuid4().hex}\n        settings = {\"sourceRoot\": str(fixture), \"deviceType\": device[\"identifier\"], \"deviceFamily\": \"ipad\",\n                    \"appLanguage\": \"en\", \"appearance\": \"light\"}\n        consumer = current_consumer(root, settings, commands, built, app, t5[\"helpers\"], identity)\n        consumer.shared_module = originals.shared\n        consumer.t5_containers, consumer.t5_shutdown = {}, {}\n        writer.write(root/\"evidence/original-t5-controller-declarations.json\", originals.proof)\n        for plan_name, lane, action in P.PLANS:\n            C.require(commands.is_open and budget.blocked is None, \"Unresolved ownership blocks the next fresh plan\")\n            adapter.selection = {\"lane\": lane, \"ownedName\": \"F-Combined-\"+identity[\"nonce\"]+\"-\"+lane,\n                \"deviceType\": device[\"identifier\"], \"runtime\": runtime[\"identifier\"], \"appearance\": \"light\",\n                \"clonedApp\": str(app), \"invocationSelectors\": []}\n            actual, account_scope = runtime_module.execute_lane(consumer, lane, action, t5, lifetime, runtime, device, writer)\n            result[\"plans\"][plan_name] = actual\n            if account_scope is not None: account_scopes.append(account_scope)\n            result[\"actualExecutionInstancesPassed\"] = sum(\n                scope[\"laneScope\"][row[\"lane\"]][1] for row in result[\"plans\"].values()\n                if row.get(\"status\") == \"PASS_ORIGINAL_FRESH_T5_PLAN\")\n            C.require(writer.retain(root/\"evidence\"/(lane+\"-checkpoint.json\"), result, \"plan-checkpoint\"),\n                      \"Original first failure/receipt custody failed; no next fresh plan\")\n            C.require(actual[\"status\"] == \"PASS_ORIGINAL_FRESH_T5_PLAN\", \"Original fresh T5 plan failed\")\n        C.require(consumer.current_stage == 5 and len(consumer.current_invocation_proof) == 5\n                  and all(row[\"status\"] == \"PASS_ORIGINAL_STAGE\" for row in consumer.current_invocation_proof)\n                  and result[\"actualExecutionInstancesPassed\"] == 6,\n                  \"All five original invocations and six actual executions must pass\")\n        result[\"currentInvocationAdmission\"] = consumer.current_invocation_proof\n        result[\"status\"] = \"PASS_ORIGINAL_FRESH_T5_RUNTIME_PENDING_CUSTODY\"\n",
+          "beforeBytes": 3484,
+          "beforeOffset": 18088,
+          "beforeSHA256": "ae92798455c7503f25be1961f07f51c909473a2cee3f5f03f950e3d2f7d9ef4a",
+          "beforeUTF8": "        built,app=clone_current_products(current,root,commands,current[\"owner\"])\n        originals.configure_runtime(runtime=runtime,bundle_id=\"io.anytype.app\")\n        shared=DescriptorShared(originals.shared,budget_module,built)\n        bindings=ApplicationBindings(originals,controls,spec,request[\"cohort\"],current,commands,\n                                     request[\"currentSupport\"],shared,budget_module)\n        C.write(root/\"evidence/original-source-binding.json\",bindings.proof,budget.pulse)\n        nonce=uuid.uuid4().hex\n        identity={\"sourceSHA\":current[\"receipt\"][\"sourceCommit\"],\"runID\":observed[\"runID\"],\n                  \"runAttempt\":observed[\"runAttempt\"],\"nonce\":nonce}\n        settings={\"sourceRoot\":str(fixture),\"deviceType\":device[\"identifier\"],\"deviceFamily\":\"ipad\",\n                  \"appLanguage\":\"en\",\"appearance\":\"light\"}\n        consumer=bindings.host.Consumer(root,settings,commands,built,app,originals.helpers,identity)\n        consumer.profile_bindings=bindings; consumer.source_admission=source_before\n        # This is a typed adapter argument containing the literal original ref,\n        # not a rewritten build16/9b producer receipt.\n        original_context={\"schema\":\"CURRENT_APPLICATION_RETAINED_COMPILER_REFERENCE\",\n            \"originalReceipt\":current[\"contract\"][\"app\"][\"receipt\"],\n            \"build\":{\"nativeCompilationProof\":current[\"receipt\"][\"compilerInputRetention\"][\"native\"]}}\n        for lane in scope[\"lanes\"]:\n            C.require(commands.is_open and budget.blocked is None,\"Prior unresolved ownership blocks a later lane\")\n            contract=bindings.source_contract(lane,source_commit=identity[\"sourceSHA\"],\n                                               native_compilation_proof=bindings.native_pin)\n            selectors=contract.get(\"compiled_identifiers\",contract.get(\"expected_compiled_identifiers\"))\n            invocation=bindings.invocation_selectors(selectors,contract)\n            command_adapter.selection={\"lane\":lane,\"ownedName\":\"F-Combined-\"+nonce+\"-\"+lane,\n                \"deviceType\":device[\"identifier\"],\"runtime\":runtime[\"identifier\"],\"appearance\":\"light\",\n                \"clonedApp\":str(app),\"invocationSelectors\":invocation}\n            outcome[\"series\"][lane]={\"status\":\"STARTED\"}; actual=None\n            try:\n                actual=runtime_module.execute_lane(consumer,lane,originals,original_context,runtime,device)\n            finally:\n                outcome[\"series\"][lane]=runtime_module.lane_summary(root/\"evidence/lanes\"/lane,originals,execution=actual)\n                if actual and \"firstFailure\" in actual: outcome.setdefault(\"firstFailure\",{\"lane\":lane,**actual[\"firstFailure\"]})\n                outcome[\"qualifiedMethodsPassed\"]=sum(x.get(\"qualifiedMethods\",0) for x in outcome[\"series\"].values())\n                outcome[\"qualifiedCasesPassed\"]=sum(x.get(\"qualifiedCases\",0) for x in outcome[\"series\"].values())\n                saved=runtime_module.retain_receipt(originals.shared,root/\"evidence\"/(lane+\"-checkpoint.json\"),outcome,\"lane-checkpoint\")\n            C.require(saved and outcome[\"series\"][lane][\"status\"]==scope[\"laneSuccessStatus\"],\n                      \"Original lane or its custody failed; no later lane admitted\")\n        C.require(outcome[\"qualifiedMethodsPassed\"]==scope[\"methods\"] and outcome[\"qualifiedCasesPassed\"]==scope[\"cases\"],\n                  \"Every exact original selected method and literal case must actually pass\")\n        outcome[\"status\"]=SUCCESS\n"
+        },
+        {
+          "afterBytes": 389,
+          "afterOffset": 22689,
+          "afterSHA256": "ed72ec05d8dd141b9bc79dd9243a8a0d50ce352cdfdf2f38adf88a3cfb91e4e1",
+          "afterUTF8": "        if writer is not None:\n            if commands is not None and commands.first_exception is not None:\n                writer.observe(commands.first_exception, \"original-command\")\n            writer.failure(error, \"runtime\")\n            result[\"firstFailure\"] = writer.first\n        else:\n            result.setdefault(\"firstFailure\", fault(error))\n        result[\"status\"] = \"FAIL\"\n",
+          "beforeBytes": 228,
+          "beforeOffset": 21607,
+          "beforeSHA256": "05bcb58fdc735da88d0184461f9e1405351b1420c5b00bcb01970e7c77a71aa6",
+          "beforeUTF8": "        outcome.setdefault(\"firstFailure\",(commands.first_exception if commands else None) or fault(error))\n        if outcome[\"firstFailure\"]!=fault(error): outcome[\"laterFailure\"]=fault(error)\n        outcome[\"status\"]=\"FAIL\"\n"
+        },
+        {
+          "afterBytes": 173,
+          "afterOffset": 23091,
+          "afterSHA256": "52f4304c7a8a69bcebc42a2098d8c25335401473c4741258a9d391f3c94858ec",
+          "afterUTF8": "        signal.setitimer(signal.ITIMER_REAL, max(1, budget.cleanup_deadline-time.monotonic()))\n        cleanup_pulse = lambda role: crypto_pulse(budget, role, cleanup=True)\n",
+          "beforeBytes": 159,
+          "beforeOffset": 21848,
+          "beforeSHA256": "f5a575304cf317a4d0a86bf699c5d3916a521ec88cb39eab21e24777fd2c9e20",
+          "beforeUTF8": "        signal.setitimer(signal.ITIMER_REAL,max(1,budget.cleanup_deadline-time.monotonic()))\n        cleanup_pulse=lambda role:budget.pulse(role,cleanup=True)\n"
+        },
+        {
+          "afterBytes": 475,
+          "afterOffset": 23277,
+          "afterSHA256": "23c14ce585b1176e4c1d006e94b94ababbe2f08b10e391fcecd0f335dff8c3c7",
+          "afterUTF8": "            if commands is not None and t5 is not None:\n                cleanup = t5[\"functions\"].observe_owned_groups(commands)\n                result[\"ownedProcessClosure\"] = cleanup\n                C.require(commands.is_open and cleanup[\"status\"] == \"PASS\" and budget.blocked is None,\n                          \"Unresolved original custody prevents any new command\")\n            else:\n                cleanup = {\"status\": \"NO_RUNTIME_COMMAND_ADMITTED\", \"knownGroups\": []}\n",
+          "beforeBytes": 524,
+          "beforeOffset": 22020,
+          "beforeSHA256": "70bf600babcb41c071ef3b6c1a32836515517f23067a1594cb586b51b49cf56e",
+          "beforeUTF8": "            if commands is not None:\n                cleanup=originals.host_functions.observe_owned_groups(commands)\n                runtime_module.include_lane_cleanup(cleanup,outcome[\"series\"])\n                if commands.blocked is not None:\n                    cleanup[\"status\"]=\"FAIL\"; cleanup[\"errors\"].append({\"phase\":\"owned-admission\",**commands.blocked})\n                outcome[\"cleanup\"]=cleanup\n                C.require(cleanup[\"status\"]==\"PASS\",\"Original owned process/device/private evidence closure failed\")\n"
+        },
+        {
+          "afterBytes": 242,
+          "afterOffset": 23788,
+          "afterSHA256": "8cd3fff6de0d8eeacd5c932cd6b5760890b1be85790ccd31a7c20b0a48ceb829",
+          "afterUTF8": "                current[\"pulse\"] = cleanup_pulse\n                current[\"custody\"].pulse = cleanup_pulse\n                result[\"productReadback\"] = A.recheck(current)\n                result[\"custodyReadback\"] = current[\"custody\"].recheck()\n",
+          "beforeBytes": 341,
+          "beforeOffset": 22580,
+          "beforeSHA256": "70da5abefcbc8240eaa5974d2b05fed50cc826039718faac6e667734770c7688",
+          "beforeUTF8": "                # The rechecks read originals only; no late command can bypass a\n                # failed original owner or consume the active phase allowance.\n                current[\"pulse\"]=cleanup_pulse\n                outcome[\"productReadback\"]=A.recheck(current)\n                outcome[\"custodyReadback\"]=current[\"custody\"].recheck()\n"
+        },
+        {
+          "afterBytes": 114,
+          "afterOffset": 24078,
+          "afterSHA256": "705be0364466fd98c7a84af1e987df181253ce8e64b8163556571516670542e9",
+          "afterUTF8": "                    result.setdefault(\"clonedProductsAfter\", {})[name] = originals.shared.product_integrity(item)\n",
+          "beforeBytes": 112,
+          "beforeOffset": 22969,
+          "beforeSHA256": "2e5b36b1422c14700cfcdc04a6e2074fa566f6c2313150cf421ae58689369401",
+          "beforeUTF8": "                    outcome.setdefault(\"clonedProductsAfter\",{})[name]=originals.shared.product_integrity(item)\n"
+        },
+        {
+          "afterBytes": 153,
+          "afterOffset": 24260,
+          "afterSHA256": "5133671e28ac3d7d3d4591a36a50df9b3a163bf491b99d1725ca8e9c017c07e4",
+          "afterUTF8": "                    C.stable(fixture/name, row, cleanup_pulse, max(row[\"bytes\"],1), keep=False)\n                if t5 is not None: originals.unchanged()\n",
+          "beforeBytes": 130,
+          "beforeOffset": 23149,
+          "beforeSHA256": "dcbbb526002b657c73e0a940e08759c36cf55093f484ae8e4a3ffec8e325f554",
+          "beforeUTF8": "                    C.stable(fixture/name,row,cleanup_pulse,max(row[\"bytes\"],1),keep=False)\n                originals.unchanged()\n"
+        },
+        {
+          "afterBytes": 209,
+          "afterOffset": 24459,
+          "afterSHA256": "cd67742dbeba30d1b46c21bef08b8258f798ef7232a9d614245c67de227d5a09",
+          "afterUTF8": "                    C.require(native_reader.admit_current_native_ui(native_binding,current,fixture,cleanup_pulse) == native_before,\n                              \"Separate genuine NativeUI originals changed\")\n",
+          "beforeBytes": 215,
+          "beforeOffset": 23325,
+          "beforeSHA256": "770d1105f94c385caaa6e9f60440251a109ce5c6f2c7e772d0b1614efa60ddb4",
+          "beforeUTF8": "                    C.require(native_reader.admit_current_native_ui(native_binding,current,fixture,cleanup_pulse)==native_before,\n                              \"Separate genuine current NativeUI originals changed\")\n"
+        },
+        {
+          "afterBytes": 401,
+          "afterOffset": 24711,
+          "afterSHA256": "3b83144a04585e32f90cf5cb9c1f182106b20b5f1441f486ee3383ae2e4a50e5",
+          "afterUTF8": "                control_after = retained_controls(request, controls, specification, cleanup_pulse)\n                C.require(control_after == control_before, \"Whole executing source bytes or metadata changed\")\n                C.write(root/\"evidence/control-source-after.json\", control_after, cleanup_pulse)\n            result[\"finalOriginalInputsRequalified\"] = current is not None and t5 is not None\n",
+          "beforeBytes": 330,
+          "beforeOffset": 23583,
+          "beforeSHA256": "bd6da6e6ba722014a1fd0605dfd38096f4fe5861eee8247f8cc5188b93476841",
+          "beforeUTF8": "                after=retained_controls(request,controls,spec,cleanup_pulse)\n                C.require(after==control_before,\"Executing source bytes or metadata changed\")\n                C.write(root/\"evidence/control-source-after.json\",after,cleanup_pulse)\n            final_verified=current is not None and commands is not None\n"
+        },
+        {
+          "afterBytes": 436,
+          "afterOffset": 25151,
+          "afterSHA256": "c874bc877ea098253c17074e57ca45960287f229c6b0577280fcfa166e6ce24b",
+          "afterUTF8": "            if writer is not None: writer.failure(error, \"final-original-inputs\")\n            result.setdefault(\"firstFailure\", fault(error)); result[\"status\"] = \"FAIL\"\n        if writer is not None:\n            if writer.first is not None: result[\"status\"] = \"FAIL\"\n            result[\"firstFailure\"] = writer.first\n            writer.retain(root/\"evidence/runtime-before-private-custody.json\", result, \"original-pre-custody-receipt\")\n",
+          "beforeBytes": 1036,
+          "beforeOffset": 23952,
+          "beforeSHA256": "8949930edb52bbe717341283f648ffe07d033b1d3979ada375f4c9ebe2ccbcaf",
+          "beforeUTF8": "            outcome[\"errors\"].append({\"phase\":\"original-final-custody\",**fault(error)})\n            outcome.setdefault(\"firstFailure\",fault(error)); outcome[\"status\"]=\"FAIL\"\n        outcome.update(finishedAt=time.time(),activeAndCleanupSeconds=time.monotonic()-budget.started,\n            commands=budget.direct,commandBudget=budget.command_rows,\n            allKnownGroupsClosed=all(set(a.groups)<=set(a.absent_groups) for a in budget.adapters),\n            unresolvedOwner=budget.blocked,maximumAllocatedBytes=budget.max_allocated,minimumFreeBytes=budget.minimum,\n            minimumMemoryAvailableBytes=budget.minimum_memory,actualMemoryObservations=budget.memory_observations,\n            allAdmittedOriginalsRequalified=final_verified,\n            createdBeforeConsumerReturn=commands.original.created if commands else {})\n        if (outcome[\"errors\"] or not outcome[\"allKnownGroupsClosed\"] or budget.blocked is not None\n                or outcome[\"activeAndCleanupSeconds\"]>15000 or not final_verified): outcome[\"status\"]=\"FAIL\"\n"
+        },
+        {
+          "afterBytes": 891,
+          "afterOffset": 25600,
+          "afterSHA256": "9065ea607062e0ff551dd286ccf8efc03bd2fc0aa09266e9b6a693d2b8a811aa",
+          "afterUTF8": "            C.require(commands is not None and t5 is not None and public_binding is not None\n                      and commands.is_open and budget.blocked is None\n                      and result[\"ownedProcessClosure\"][\"status\"] == \"PASS\",\n                      \"Encryption requires closed actual original command ownership\")\n            C.require(consumer is None or consumer.invoked_devices.issubset(consumer.t5_shutdown),\n                      \"All invoked owned simulators must be observed shut down before custody\")\n            adapter.crypto_phase = \"seal\"\n            result[\"privateCiphertext\"] = publication.encrypt_private(\n                controls, root, commands, originals.shared, activation, public_binding, account_scopes)\n            if result[\"status\"] == \"PASS_ORIGINAL_FRESH_T5_RUNTIME_PENDING_CUSTODY\" and writer.first is None:\n                result[\"status\"] = SUCCESS\n",
+          "beforeBytes": 513,
+          "beforeOffset": 25001,
+          "beforeSHA256": "be81392a13797e20fa955d1aafe69ea17831d787dff86431eaa0930dc006baa3",
+          "beforeUTF8": "            outcome[\"originalControlDeclarations\"]=originals.proof\n            receipt=C.write(root/\"receipt.json\",outcome,cleanup_pulse)\n            print(json.dumps({\"status\":outcome[\"status\"],\"receipt\":receipt,\"firstFailure\":outcome.get(\"firstFailure\"),\n                \"qualifiedMethodsPassed\":outcome[\"qualifiedMethodsPassed\"],\"qualifiedCasesPassed\":outcome[\"qualifiedCasesPassed\"],\n                \"allKnownGroupsClosed\":outcome[\"allKnownGroupsClosed\"],\"commands\":budget.direct},sort_keys=True),flush=True)\n"
+        },
+        {
+          "afterBytes": 2649,
+          "afterOffset": 26530,
+          "afterSHA256": "19df6a1061b377c4be5ceadc36bcd8bac113126e197ad57a6c373872493b5b33",
+          "afterUTF8": "            if writer is not None: writer.failure(error, \"private-custody\")\n            result.setdefault(\"firstFailure\", fault(error)); result[\"status\"] = \"FAIL\"\n        if commands is not None and t5 is not None:\n            result[\"finalOwnedProcessClosure\"] = t5[\"functions\"].observe_owned_groups(commands)\n            if not commands.is_open or result[\"finalOwnedProcessClosure\"][\"status\"] != \"PASS\":\n                if writer is not None: writer.observe(commands.blocked or result[\"finalOwnedProcessClosure\"], \"private-custody-process\")\n                result[\"status\"] = \"FAIL\"\n        if writer is not None:\n            result[\"firstFailure\"] = writer.first\n            result[\"receiptFailures\"] = writer.receipt_failures\n        result.update(finishedAt=time.time(), activeAndCleanupSeconds=time.monotonic()-budget.started,\n            commands=budget.direct, commandBudget=budget.command_rows,\n            allKnownGroupsClosed=all(set(a.groups) <= set(a.absent_groups) for a in budget.adapters),\n            unresolvedOwner=budget.blocked, maximumAllocatedBytes=budget.max_allocated,\n            minimumFreeBytes=budget.minimum, minimumMemoryAvailableBytes=budget.minimum_memory,\n            actualMemoryObservations=budget.memory_observations, originalDataDeleted=False,\n            privateCustodyRestoreVerified=False)\n        if (not result[\"allKnownGroupsClosed\"] or budget.blocked is not None\n                or result[\"activeAndCleanupSeconds\"] > 15000 or not result.get(\"finalOriginalInputsRequalified\")):\n            result[\"status\"] = \"FAIL\"\n        try:\n            if writer is not None:\n                receipt_retained = writer.retain(root/\"receipt.json\", result, \"terminal-runtime-receipt\")\n            else:\n                C.write(root/\"receipt.json\", result, cleanup_pulse); receipt_retained = True\n        except BaseException:\n            result[\"status\"] = \"FAIL\"\n        public_status = {\"schema\": result[\"schema\"], \"status\": result[\"status\"],\n            \"sourceCommit\": request[\"appSource\"][\"commit\"], \"privateCiphertextAvailable\": \"privateCiphertext\" in result,\n            \"privateRestoreVerified\": False, \"originalDataDeleted\": False, \"receiptRetained\": receipt_retained,\n            \"originalHistoriesReplayed\": False, \"releaseAccepted\": False, \"testFlightAccepted\": False}\n        if consumer is not None and t5 is not None:\n            try: publication.publish(root, consumer, t5, public_status)\n            except BaseException:\n                public_status[\"publicOriginalEvidence\"] = \"WITHHELD_INCOMPLETE_OR_UNSAFE_CREDENTIAL_INVENTORY\"\n        print(json.dumps(public_status, sort_keys=True), flush=True)\n",
+          "beforeBytes": 275,
+          "beforeOffset": 25553,
+          "beforeSHA256": "36428af456ed3165809d52f589f333adeb24fd27f6b52ac2e5bf460745fb38b3",
+          "beforeUTF8": "            outcome[\"status\"]=\"FAIL\"\n            print(json.dumps({\"status\":\"FAIL_TERMINAL_RETENTION\",\"originalFailure\":outcome.get(\"firstFailure\"),\n                              \"retentionFailure\":fault(error)}),flush=True)\n        if bindings is not None: bindings.close()\n"
+        },
+        {
+          "afterBytes": 245,
+          "afterOffset": 29205,
+          "afterSHA256": "3be1c6af1e8f005c5f7498e8c8eb3249d1aeb75a9b3db1ab4068b7b96030390b",
+          "afterUTF8": "        for module in (lifetime, runtime_module):\n            if module is not None: sys.modules.pop(module.__name__, None)\n        signal.setitimer(signal.ITIMER_REAL, 0)\n    return 0 if result[\"status\"] == SUCCESS and receipt_retained else 1\n\n",
+          "beforeBytes": 182,
+          "beforeOffset": 25854,
+          "beforeSHA256": "fa91a27de8835064682c3ee5f882366caec9d368250b540410201d950de8e3e0",
+          "beforeUTF8": "        if runtime_module is not None: sys.modules.pop(runtime_module.__name__,None)\n        signal.setitimer(signal.ITIMER_REAL,0)\n    return 0 if outcome[\"status\"]==SUCCESS else 1\n"
+        },
+        {
+          "afterBytes": 587,
+          "afterOffset": 29463,
+          "afterSHA256": "16bacea269b6c47caf48d37acbb42d1e7eb0478135cb91e40bafeda50d16fb75",
+          "afterUTF8": "    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--request\", type=Path, required=True)\n    parser.add_argument(\"--inspect-request\", action=\"store_true\")\n    args = parser.parse_args()\n    try:\n        return inspect(args) if args.inspect_request else run(args)\n    except BaseException:\n        # Raw native/account errors and paths remain in private local custody.\n        print(json.dumps({\"status\": \"CLOSED_OR_FAILED_CURRENT_APPLICATION_T5\",\n            \"runtimeAcceptanceClaimed\": False, \"privateDataUploaded\": False}), flush=True)\n        return 1\n",
+          "beforeBytes": 275,
+          "beforeOffset": 26049,
+          "beforeSHA256": "81da3f4376e2a8fe78063a08bed9567e4a585a1f12aa9d879327cebce146a6b6",
+          "beforeUTF8": "    parser=argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--request\",type=Path,required=True)\n    parser.add_argument(\"--inspect-request\",action=\"store_true\")\n    args=parser.parse_args()\n    return inspect(args) if args.inspect_request else run(args)\n"
+        },
+        {
+          "afterBytes": 57,
+          "afterOffset": 30051,
+          "afterSHA256": "791d3b7174ff4b413a1b5c810fdaa026a7c86604929e91f9beb62c098c51d9ac",
+          "afterUTF8": "\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+          "beforeBytes": 302,
+          "beforeOffset": 26325,
+          "beforeSHA256": "c531531e4ab50d1b185661f34111b5db75fe7a97b1d0cc5c5306fbd3cccb429f",
+          "beforeUTF8": "if __name__==\"__main__\":\n    try: raise SystemExit(main())\n    except Exception as error:\n        print(json.dumps({\"status\":\"FAIL_ADMISSION_OR_SETUP\",\"failure\":fault(error),\n                          \"traceback\":traceback.format_exc(),\"compilerInvocations\":0}),flush=True)\n        raise SystemExit(1)\n"
+        }
+      ],
+      "reason": "Current materialization/owner envelope plus exact original T5 two-plan/private custody.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true,
+      "wholeUnchangedDeclarations": [
+        "fault",
+        "interrupted",
+        "deadline",
+        "retained_controls"
+      ]
+    },
+    {
+      "addedDeclarations": [],
+      "after": {
+        "bytes": 12662,
+        "gitBlob": "ea4d6508d1e9037c3f60b2cdaaaf7603fa9ffddc",
+        "sha256": "738b84fac2a5126dc64d330b8adc06e798a1b08e28de164ac17b18b506dd353d"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_profile.py",
+      "before": {
+        "bytes": 8915,
+        "gitBlob": "a9b116b5df2502f3e7afdb152d60f13f6e4ab5cd",
+        "sha256": "910daf1d126bf747ba17b57e675b0a3b9e04855fa4b1cf66d949e602d41ef998"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_t5/profile.py",
+      "changedOrRemovedDeclarations": [
+        "activation",
+        "qualify_final"
+      ],
+      "operations": [
+        {
+          "afterBytes": 89,
+          "afterOffset": 0,
+          "afterSHA256": "929e4543a7055b1cce40f5f2d726dddb1873ebd2e86441ed714b71d9f86600a6",
+          "afterUTF8": "\"\"\"Separate current Application T5 inputs; original legacy T5 stays closed and whole.\"\"\"\n",
+          "beforeBytes": 78,
+          "beforeOffset": 0,
+          "beforeSHA256": "066a5a2d02e63b694529d852ad3b2fdfd9f06f0757f238efa684729a58d364ec",
+          "beforeUTF8": "\"\"\"Finite source-bound T5 successor. No caller flag can open this profile.\"\"\"\n"
+        },
+        {
+          "afterBytes": 496,
+          "afterOffset": 188,
+          "afterSHA256": "611c083036f5705a6a1721f829b2eb64e3cddb753910775b30ce6486a54ccad7",
+          "afterUTF8": "PREFIX = \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/\"\nMANIFEST_SHA256 = '338d7aaf4ef8233560a6fd1693221299dfe9c1e4b52bb2bf7ca89104f5b55963'\nSOURCE_MANIFEST_SHA256 = \"49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35\"\nASSEMBLY_SHA256 = \"50c5c1ab53d41f666520796222fd2703009aef226a3c4e6d40d16205f8c3871d\"\nCAPABILITY_SHA256 = '35cfd4208fad3dee1f181d4ace2b5d81c2f23109826b59a17813b4f9f5d6bb4f'\nCRYPTO_SHA256 = \"469ec4884cb377972265b2b58bc6fd1ef7db757a050b5204019ae00b64f3af0a\"\n",
+          "beforeBytes": 292,
+          "beforeOffset": 177,
+          "beforeSHA256": "1dbfacb28ef5c64b11d4a4a3e518cb9f7cc41476bf3b5181d8b54162fdbb223d",
+          "beforeUTF8": "PREFIX = \"Tools/PinkhaDualEngineRuntime/hosted_t5/\"\nMANIFEST_SHA256 = \"1807a0aab8d76b53691a9e97a58339c251263a8f42377ef6d5f7166ed855df77\"\n# Replaced only by the source-packaging step, not by runtime input.\nACTIVATION_SHA256 = \"78718ca12cc6fb748944cc24d4bb73d47493ebfd6d03b01f0c27921b9b94418b\"\n"
+        },
+        {
+          "afterBytes": 0,
+          "afterOffset": 1714,
+          "afterSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterUTF8": "",
+          "beforeBytes": 801,
+          "beforeOffset": 1499,
+          "beforeSHA256": "ce462f1d97be98268ac83a88fb47e4785fe7e4ad802ade8b2c4c9ca15d9c2c35",
+          "beforeUTF8": "DEPENDENCIES = {\n    \"admission\": (\"Tools/PinkhaDualEngineRuntime/hosted_core13/admission.py\", \"ef6e573cb2a74a6dcb758a572c4de29137f66a847d19b5c180be31a4bb75c66a\"),\n    \"originals\": (\"Tools/PinkhaDualEngineRuntime/hosted_core13/originals.py\", \"adc29fa18b2bd64dce6bca3cf6ded88ae6203246a12fa7e781229fda41b1f326\"),\n    \"hosted_t5_core_lifetime\": (\"Tools/PinkhaDualEngineRuntime/hosted_core13/run.py\", \"cf16f08fefcc0d639e1f924a230c2fefb8bcc7af4f311e9e03191165908a29c8\"),\n    # This exact shared file-only reader is a pending root-reviewed dependency;\n    # it never configures or executes the separate Native23 runner.\n    \"hosted_t5_native23_receipts\": (\"Tools/PinkhaDualEngineRuntime/hosted_property_cache_bin/native23_receipts.py\", \"03bceb3efe94461aecb1765f80a522a24c464c249b3943e5773717546704eaf5\"),\n}\n"
+        },
+        {
+          "afterBytes": 250,
+          "afterOffset": 2253,
+          "afterSHA256": "828e867e75a640d81fd9e5816fbd36e688d968171caad24e682f7c2eb3d9c02a",
+          "afterUTF8": "def activation(request):\n    value = request[\"t5Activation\"]\n    require(isinstance(value, dict) and value[\"schema\"] == \"pinkha-current-application-t5-activation-v1\",\n            \"Distinct source-reviewed current Application T5 activation required\")\n",
+          "beforeBytes": 389,
+          "beforeOffset": 2839,
+          "beforeSHA256": "dbd79e0701729c55adb6f4bda404563d710819e692909b306ef57e161d4a43ac",
+          "beforeUTF8": "def activation(root):\n    path = Path(root) / PREFIX / \"activation.json\"\n    require(path.is_file() and not path.is_symlink() and path.resolve() == path\n            and digest(path) == ACTIVATION_SHA256, \"Exact source-bound T5 activation required\")\n    value = strict_json(path.read_bytes())\n    require(value[\"schema\"] == \"pinkha-hosted-t5-closed-activation-v1\", \"Unknown T5 activation\")\n"
+        },
+        {
+          "afterBytes": 95,
+          "afterOffset": 2815,
+          "afterSHA256": "b9d4cf2a894c828b0b79800461cbfee37bf5e97af94db6e86f46789d72b9cb27",
+          "afterUTF8": "            and value[\"executionCount\"] == 6 and value[\"compiledSourceCounts\"] == [64, 10, 2],\n",
+          "beforeBytes": 95,
+          "beforeOffset": 3540,
+          "beforeSHA256": "912d2dafc92b67406ff713bb649e147d1723bf6a84399ec6481079073f371dc4",
+          "beforeUTF8": "            and value[\"executionCount\"] == 6 and value[\"compiledSourceCounts\"] == [62, 10, 2],\n"
+        },
+        {
+          "afterBytes": 226,
+          "afterOffset": 5448,
+          "afterSHA256": "82de4448414173d7014d74e485e96cf46026ad227c15b6c80511538f71a10499",
+          "afterUTF8": "def qualify_final(value, current, fixture, originals, native_ui, pulse):\n    \"\"\"Join literal current compiler originals; never adapt a build16 receipt.\"\"\"\n    from compiler_witness import verify\n    from context import stable\n",
+          "beforeBytes": 134,
+          "beforeOffset": 6173,
+          "beforeSHA256": "4767ed764f09ac5244c65e97b1572aa5c96cb36cfa9bc3e2377e58bfe3009f58",
+          "beforeUTF8": "def qualify_final(value, plan, context, originals):\n    \"\"\"Runtime admission never substitutes metadata for actual compiled input.\"\"\"\n"
+        },
+        {
+          "afterBytes": 6948,
+          "afterOffset": 5714,
+          "afterSHA256": "1bc872c7cbfee999be1a09cc1722b168b2597838b97e73fdfb5fffa4bc91feab",
+          "afterUTF8": "    receipt, custody = current[\"receipt\"], current[\"custody\"]\n    fixture = Path(fixture)\n    require((receipt[\"sourceCommit\"], receipt[\"sourceTree\"], receipt[\"sdkRevision\"])\n            == (final[\"appSourceSHA\"], final[\"appSourceTree\"], final[\"sdkRevision\"]),\n            \"Actual current Application source/SDK differs from final T5 selection\")\n    require(current[\"before\"][\"commit\"] == final[\"appSourceSHA\"]\n            and current[\"before\"][\"tree\"] == final[\"appSourceTree\"]\n            and receipt[\"currentApplicationMaterialization\"][\"sha256\"] == final[\"sdkReceiptSHA256\"]\n            and receipt[\"lockSHA256\"] == final[\"packageResolvedSHA256\"],\n            \"Genuine Application materialization and generated full graph lock are mandatory\")\n    native = current[\"proof\"][\"nativeAndGenerated\"]\n    require(native[\"nativeIdentity\"][\"slices\"][\"simulator\"][\"binarySHA256\"] == final[\"nativeBinarySHA256\"],\n            \"Actual compiled simulator native library differs from the exact final tuple\")\n    native_input = custody.json(receipt[\"currentNativeInputAdmission\"])\n    require(native_input[\"schema\"] == \"pinkha-current-hosted-app-native-input-admission-v1\"\n            and native_input[\"status\"] == \"PASS_CURRENT_TWO_ARM_ORIGINALS_AND_CONSUMER_IDENTITY_NOT_RUNTIME_ACCEPTANCE\"\n            and native_input[\"currentNativeProduct\"] == receipt[\"currentNativeProduct\"]\n            and native_input[\"nativeIdentity\"] == receipt[\"nativeIdentity\"],\n            \"Original current compiler native-input admission is required\")\n    assembly_ref = native_input[\"phases\"][\"native-assemble\"][\"receipt\"]\n    require(assembly_ref[\"sha256\"] == final[\"assemblyReceiptSHA256\"] == ASSEMBLY_SHA256\n            and assembly_ref[\"bytes\"] == 354352, \"Original qualified49d assembly receipt changed\")\n    assembly_raw = custody.read(assembly_ref)\n    require(hashlib.sha1(b\"blob \" + str(len(assembly_raw)).encode() + b\"\\0\" + assembly_raw).hexdigest()\n            == \"c2cc8af83c206d97113bd4ea372bc6b2a393c83f\", \"Whole original assembly body differs\")\n    assembly = strict_json(assembly_raw)\n    product = custody.json(receipt[\"currentNativeProduct\"])\n    require(assembly[\"schema\"] == \"pinkha-current-hosted-native-phase-receipt-v1\"\n            and assembly[\"status\"] == \"PASS_ASSEMBLED_TWO_QUALIFIED_SLICES_NOT_APP_ACCEPTANCE\"\n            and assembly[\"allKnownGroupsClosed\"] is True and assembly[\"phase\"] == \"native-assemble\"\n            and assembly[\"sourceManifestSHA256\"] == product[\"sourceManifestSHA256\"]\n                == final[\"nativeSourceManifestSHA256\"] == SOURCE_MANIFEST_SHA256\n            and assembly[\"runtimeIdentity\"] == product[\"runtimeIdentity\"]\n            and assembly[\"runtimeIdentity\"][\"sourceManifestSHA256\"] == SOURCE_MANIFEST_SHA256\n            and assembly[\"heartRuntimeVersion\"] == assembly[\"runtimeIdentity\"][\"heartVersion\"]\n                == final[\"nativeRuntimeVersion\"]\n            and assembly[\"fullAnyRuntimeVersion\"] == assembly[\"runtimeIdentity\"][\"anyRuntimeVersion\"]\n            and {\"runId\": str(assembly[\"runId\"]), \"attempt\": str(assembly[\"runAttempt\"]), \"job\": assembly[\"job\"]}\n                == product[\"sameRun\"],\n            \"Actual Heart and full Any versions must retain their separate original meanings\")\n    capability_pin = originals.proof[\"files\"][CAPABILITY]\n    require(capability_pin[\"sha256\"] == final[\"capabilitySourceSHA256\"] == CAPABILITY_SHA256,\n            \"Exact previously promoted current T5 capability source required\")\n    capability_raw = stable(fixture / CAPABILITY, capability_pin, pulse)\n    require(re.findall(r'public static let unifiedRuntimeVersion\\s*=\\s*\"([^\"\\n]+)\"', capability_raw.decode())\n            == [final[\"nativeRuntimeVersion\"]], \"Product capability differs from actual native Heart identity\")\n    for name in (CAPABILITY, T5_UI, PREPARATION, FRESHNESS):\n        expected = {k: originals.proof[\"files\"][name][k] for k in (\"bytes\", \"sha256\")}\n        require(current[\"before\"][\"files\"][name] == current[\"effective\"][\"files\"][name] == expected,\n                \"Whole current T5 source differs from original/effective compiler inputs: \" + name)\n        stable(fixture / name, expected, pulse)\n    native_proof = verify(current, fixture,\n        {p: originals.proof[\"files\"][p][\"sha256\"] for p in (PREPARATION, FRESHNESS)},\n        receipt[\"sourceCommit\"], receipt[\"compilerInputRetention\"][\"native\"], pulse)\n    # The shared complete64/10 gate already authenticates actual swiftc command\n    # lines and every FileList. This explicit target join retains its UI witness.\n    ui_ref = receipt[\"compilerInputRetention\"][\"ui\"]\n    ui = custody.json(ui_ref)\n    require(current[\"proof\"][\"compilerInputs\"][\"ui\"][\"requiredSources\"] == 10\n            and ui[\"target\"] == \"PinkhaStage1AcceptanceUITests\" and ui[\"sourceCommit\"] == receipt[\"sourceCommit\"],\n            \"Actual complete Stage1 compiler target required\")\n    rows = [r for r in ui[\"requiredSources\"] if r[\"repositoryPath\"] == T5_UI]\n    require(len(rows) == 1 and {k: rows[0][k] for k in (\"bytes\", \"sha256\")}\n            == current[\"effective\"][\"files\"][T5_UI] and ui[\"actualCompilerFileLists\"],\n            \"The entire current T5 UI source, including W2 Notes additions, must actually compile\")\n    for item in ui[\"actualCompilerFileLists\"]:\n        require(rows[0][\"compiledPath\"] in item[\"requiredSourcePaths\"]\n                and item[\"compilerInvocations\"]\n                and all(r[\"moduleName\"] == \"PinkhaStage1AcceptanceUITests\" for r in item[\"compilerInvocations\"]),\n                \"Original Stage1 swiftc/FileList witness is missing\")\n    require(native_ui[\"status\"] == \"ADMITTED_ORIGINAL_CURRENT_NATIVE_UI_PRODUCTS_NO_RUNTIME_ACCEPTANCE\"\n            and native_ui[\"producerInputCounts\"] == {\"native\": 64, \"stage1UI\": 10, \"native23UI\": 2},\n            \"Separate genuine current NativeUI admission remains a mandatory original T5 prerequisite\")\n    return {\"status\": \"PASS_EXACT_CURRENT_APPLICATION_T5_PRODUCT_INPUTS_NOT_RUNTIME\",\n        \"tuple\": final, \"originalApplicationReceipt\": current[\"contract\"][\"app\"][\"receipt\"],\n        \"currentGraph\": current[\"proof\"][\"applicationResolution\"], \"sixStageCopies\": current[\"proof\"][\"stageCopies\"],\n        \"originalNativeAdmission\": receipt[\"currentNativeInputAdmission\"], \"originalAssemblyReceipt\": assembly_ref,\n        \"heartRuntimeVersion\": assembly[\"heartRuntimeVersion\"], \"fullAnyRuntimeVersion\": assembly[\"fullAnyRuntimeVersion\"],\n        \"originalNativeSameRun\": product[\"sameRun\"], \"nativeCompilerWitness\": native_proof,\n        \"uiCompilerWitness\": {\"original\": ui_ref, \"selectedWholeSource\": rows[0],\n                              \"actualFileLists\": ui[\"actualCompilerFileLists\"], \"wholeBuildLog\": ui[\"buildLog\"]},\n        \"separateNativeUIReceipt\": native_ui[\"receipt\"], \"freshFixtureRequired\": True,\n        \"oldPreparedFixtureReused\": False, \"legacySameJobBuildReceiptClaimed\": False,\n        \"originalNativeAcceptanceReplayed\": False, \"testsExecutedHere\": 0}\n",
+          "beforeBytes": 2568,
+          "beforeOffset": 6347,
+          "beforeSHA256": "b15521d7c25185271f5b687e2feb714bc74cea9d2bc97e7b345c87821bd7dfd7",
+          "beforeUTF8": "    require((plan[\"appSourceSHA\"], plan[\"appSourceTree\"], plan[\"hanlinRevision\"])\n            == (final[\"appSourceSHA\"], final[\"appSourceTree\"], final[\"sdkRevision\"]), \"Final source/SDK tuple differs\")\n    inputs = context[\"build\"][\"inputs\"]\n    for actual, expected in ((\"nativeSourceManifestSHA256\", \"nativeSourceManifestSHA256\"),\n                             (\"nativeSHA256\", \"nativeBinarySHA256\"), (\"sdkReceiptSHA256\", \"sdkReceiptSHA256\"),\n                             (\"lockSHA256\", \"packageResolvedSHA256\")):\n        require(inputs[actual] == final[expected], \"Actual compiler input differs from final T5 tuple\")\n    assembly_path = context[\"nativeRoot\"] / \"receipt.json\"\n    require(digest(assembly_path) == final[\"assemblyReceiptSHA256\"], \"Final original native assembly changed\")\n    assembly = originals.gate.json_ref({\"path\": str(assembly_path), \"sha256\": digest(assembly_path)})\n    require(assembly[\"sourceManifestSHA256\"] == final[\"nativeSourceManifestSHA256\"]\n            and assembly[\"runtimeIdentity\"][\"sourceManifestSHA256\"] == final[\"nativeSourceManifestSHA256\"]\n            and assembly[\"fullAnyRuntimeVersion\"] == final[\"nativeRuntimeVersion\"], \"Actual native identity differs\")\n    capability = context[\"source\"] / CAPABILITY\n    require(digest(capability) == final[\"capabilitySourceSHA256\"], \"Compiled capability source changed\")\n    matches = re.findall(r'public static let unifiedRuntimeVersion\\s*=\\s*\"([^\"\\n]+)\"', capability.read_text())\n    require(matches == [final[\"nativeRuntimeVersion\"]], \"Product capability must be promoted before compilation\")\n    before = originals.gate.json_ref({\"path\": str(context[\"root\"] / \"build16/source-before.json\"),\n                                     \"sha256\": digest(context[\"root\"] / \"build16/source-before.json\")})\n    require(before[\"files\"][CAPABILITY][\"sha256\"] == final[\"capabilitySourceSHA256\"],\n            \"Actual producer source manifest does not bind the final product capability\")\n    for path in (T5_UI, PREPARATION, FRESHNESS):\n        pin = originals.proof[\"files\"][path]\n        require(before[\"files\"][path][\"sha256\"] == pin[\"sha256\"], \"Actual original T5 source was not bound by the producer\")\n    require(T5_UI in plan[\"compilerInputs\"][\"ui\"] and PREPARATION in plan[\"compilerInputs\"][\"native\"]\n            and FRESHNESS in plan[\"compilerInputs\"][\"native\"], \"Original T5 Swift sources must be selected for compilation\")\n    return {\"status\": \"PASS_EXACT_FINAL_T5_PRODUCT_INPUTS_NOT_RUNTIME\", \"tuple\": final,\n            \"freshFixtureRequired\": True, \"oldPreparedFixtureReused\": False}\n"
+        }
+      ],
+      "reason": "Separate authentic Application/native49d/compiler join; old legacy profile stays whole.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true,
+      "wholeUnchangedDeclarations": [
+        "require",
+        "digest",
+        "strict_json"
+      ]
+    },
+    {
+      "addedDeclarations": [],
+      "after": {
+        "bytes": 6759,
+        "gitBlob": "bc31379d9c66ccd8d5b15434263880ae27aaa9d7",
+        "sha256": "cd4100c8af61119c511346091443d0632d7b2061fa8eebba1a3cc5238e04a3f7"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_originals.py",
+      "before": {
+        "bytes": 6756,
+        "gitBlob": "9c53c65327e568ab5210a1c1c335d86a0d59c19b",
+        "sha256": "6f57f5d4d012f98affd8335312eeff0fea2a71d561f6ea3ba1b160ae1e36a9ac"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_t5/t5_originals.py",
+      "changedOrRemovedDeclarations": [],
+      "operations": [
+        {
+          "afterBytes": 57,
+          "afterOffset": 194,
+          "afterSHA256": "b5331fe3a08bc0b02bce63cb663bbf6681fda363b80a5812f1ba6d23d3fb76d0",
+          "afterUTF8": "from t5_profile import MANIFEST_SHA256, PROFILE, require\n",
+          "beforeBytes": 54,
+          "beforeOffset": 194,
+          "beforeSHA256": "4bd21aa0d53d8458792938086fa29cc1ab19eb99167f215a7a993cf73b39ed40",
+          "beforeUTF8": "from profile import MANIFEST_SHA256, PROFILE, require\n"
+        }
+      ],
+      "reason": "Only import namespace changes; every function body remains whole.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true,
+      "wholeUnchangedDeclarations": [
+        "constants",
+        "install",
+        "bind_runtime"
+      ]
+    },
+    {
+      "addedDeclarations": [],
+      "after": {
+        "bytes": 12178,
+        "gitBlob": "01173a7682e13e66500c6c536d8d0b2821cf46cc",
+        "sha256": "16d3e5acad9170a14d624bd447cf952b68ac47ad55a701f0943baf0f1ee8028e"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/publication.py",
+      "before": {
+        "bytes": 12175,
+        "gitBlob": "bd483c873f9fb4f850c19ee8cb55509bc8cbd796",
+        "sha256": "bbdcb6cd24ea4f0a1629692cd86f74df0dacd47d078efe4d7dbcd1de77e00d5b"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_t5/publication.py",
+      "changedOrRemovedDeclarations": [],
+      "operations": [
+        {
+          "afterBytes": 47,
+          "afterOffset": 162,
+          "afterSHA256": "8b6b378c6534af3e34fc47231125517e4ae1789b2b26249464e1cc1996895c72",
+          "afterUTF8": "from t5_profile import PREFIX, digest, require\n",
+          "beforeBytes": 44,
+          "beforeOffset": 162,
+          "beforeSHA256": "535613dbb30f237033c302aa5872f4ce8fc760e91b3ee5cfc257d9e6a61bba81",
+          "beforeUTF8": "from profile import PREFIX, digest, require\n"
+        }
+      ],
+      "reason": "Only import namespace changes; every publication/crypto-plan function remains whole.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true,
+      "wholeUnchangedDeclarations": [
+        "canonical",
+        "private_json",
+        "preflight",
+        "account_scope",
+        "encrypt_private",
+        "credential_inventory",
+        "original_allowed_files",
+        "publish"
+      ]
+    },
+    {
+      "after": {
+        "bytes": 10986,
+        "gitBlob": "c9f165811fe92a5b6bd26e65cfa96f33fa13a3ee",
+        "sha256": "338d7aaf4ef8233560a6fd1693221299dfe9c1e4b52bb2bf7ca89104f5b55963"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/original_sources.json",
+      "before": {
+        "bytes": 3855,
+        "gitBlob": "4ca46994d65104831c5fb3f1e912b04b73278469",
+        "sha256": "1807a0aab8d76b53691a9e97a58339c251263a8f42377ef6d5f7166ed855df77"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_t5/original_sources.json",
+      "operations": [
+        {
+          "afterBytes": 7131,
+          "afterOffset": 2,
+          "afterSHA256": "6fb3e8d715635b33ecfe668dbad24b0ee38da0de726cf7d87a4f7cd8b471d9d7",
+          "afterUTF8": "  \"currentSourceLineage\": {\n    \"changes\": {\n      \"Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5NativeRelatedLookupCapability.swift\": {\n        \"actualCompiledAfterimageRequired\": true,\n        \"after\": {\n          \"bytes\": 2365,\n          \"gitBlob\": \"01c595f26e10cbcbacab18e7b8a8038f12976a52\",\n          \"sha256\": \"35cfd4208fad3dee1f181d4ace2b5d81c2f23109826b59a17813b4f9f5d6bb4f\"\n        },\n        \"before\": {\n          \"bytes\": 2365,\n          \"gitBlob\": \"0c6a5ff04ab075e4cd13793885e793e70cade516\",\n          \"sha256\": \"9ecbd5acf3be30defe993f591c6114f527152933add2ee5c6eb6b0e1521f4cd3\"\n        },\n        \"operations\": [\n          {\n            \"afterOffset\": 1866,\n            \"afterUTF8\": \"49d16088d17372efa8\",\n            \"beforeOffset\": 1866,\n            \"beforeUTF8\": \"\"\n          },\n          {\n            \"afterOffset\": 1886,\n            \"afterUTF8\": \"26\",\n            \"beforeOffset\": 1868,\n            \"beforeUTF8\": \"\"\n          },\n          {\n            \"afterOffset\": 1889,\n            \"afterUTF8\": \"6\",\n            \"beforeOffset\": 1869,\n            \"beforeUTF8\": \"\"\n          },\n          {\n            \"afterOffset\": 1891,\n            \"afterUTF8\": \"15\",\n            \"beforeOffset\": 1870,\n            \"beforeUTF8\": \"\"\n          },\n          {\n            \"afterOffset\": 1894,\n            \"afterUTF8\": \"13\",\n            \"beforeOffset\": 1871,\n            \"beforeUTF8\": \"7\"\n          },\n          {\n            \"afterOffset\": 1897,\n            \"afterUTF8\": \"6\",\n            \"beforeOffset\": 1873,\n            \"beforeUTF8\": \"7\"\n          },\n          {\n            \"afterOffset\": 1899,\n            \"afterUTF8\": \"fdc6dd8932331\",\n            \"beforeOffset\": 1875,\n            \"beforeUTF8\": \"a4\"\n          },\n          {\n            \"afterOffset\": 1914,\n            \"afterUTF8\": \"\",\n            \"beforeOffset\": 1879,\n            \"beforeUTF8\": \"b\"\n          },\n          {\n            \"afterOffset\": 1917,\n            \"afterUTF8\": \"606fa81d73b\",\n            \"beforeOffset\": 1883,\n            \"beforeUTF8\": \"\"\n          },\n          {\n            \"afterOffset\": 1930,\n            \"afterUTF8\": \"\",\n            \"beforeOffset\": 1885,\n            \"beforeUTF8\": \"9a2f72b3822c44990caedf2351d00d78315de5c96a04b\"\n          }\n        ],\n        \"wholeInverseToOriginal\": true\n      },\n      \"PinkhaStage1Acceptance/Tests/PinkhaT5NativeAcceptanceUITests.swift\": {\n        \"actualCompiledAfterimageRequired\": true,\n        \"after\": {\n          \"bytes\": 38096,\n          \"gitBlob\": \"ca8b7cb767ec7913131be8b6346f3cd6fc2b883f\",\n          \"sha256\": \"2a71529b40bd0ae074bd891ad6b7705cf6372c17ef499b01b00ba2312f51c1a1\"\n        },\n        \"before\": {\n          \"bytes\": 34629,\n          \"gitBlob\": \"d4a15a8c318880c379c83a8ee2631e2fd6fa7568\",\n          \"sha256\": \"b43f97b3c1283f05b728b15cc9871bfecc1692ca55563f1e2c1f1886ecd38d5e\"\n        },\n        \"operations\": [\n          {\n            \"afterOffset\": 10694,\n            \"afterUTF8\": \"\\\")\\n        try nativeBack(to: origin.objectID)\\n        try openRelatedDocuments()\\n        try requireRows(expected: linkedRows)\\n\\n        // Notes rows carry origin association IDs, not related-result IDs.\\n        // Reuse the one Note already created and edited by the original journey.\\n        let notesPicker = app.segmentedControls[\\\"torah-inspector-tools\\\"]\\n        try require(notesPicker.waitForExistence(timeout: 30) && notesPicker.isHittable,\\n                    \\\"The existing Inspector tool picker is unavailable\\\")\\n        let notesChoices = notesPicker.buttons.matching(NSPredicate(format: \\\"label == %@\\\", \\\"Notes\\\"))\\n        try require(notesChoices.count == 1 && notesChoices.element(boundBy: 0).isEnabled\\n                    && notesChoices.element(boundBy: 0).isHittable, \\\"The real Notes tool is not uniquely reachable\\\")\\n        let notesChoice = notesChoices.element(boundBy: 0)\\n        notesChoice.tap()\\n        let notesAdd = app.buttons[\\\"torah-inspector-add-note\\\"]\\n        try require(notesAdd.waitForExistence(timeout: 30) && notesAdd.isEnabled && notesAdd.isHittable,\\n                    \\\"The selected Notes tool did not expose its real Add note action\\\")\\n        try require(notesChoice.isSelected, \\\"The real Notes tool is not selected\\\")\\n        let notesRowPrefix = \\\"torah-inspector-note-\\\"\\n        let notesRows = app.buttons.matching(NSPredicate(\\n            format: \\\"identifier BEGINSWITH %@ AND NOT (identifier BEGINSWITH %@)\\\",\\n            notesRowPrefix, \\\"torah-inspector-note-unlink-\\\"))\\n        try require(notesRows.firstMatch.waitForExistence(timeout: 45) && notesRows.count == 1,\\n                    \\\"The fresh origin must expose exactly the one UI-created Note\\\")\\n        let notesRowIdentifier = notesRows.element(boundBy: 0).identifier\\n        let notesAssociationID = String(notesRowIdentifier.dropFirst(notesRowPrefix.count))\\n        try require(!notesAssociationID.isEmpty, \\\"The actual Notes row has no association identity\\\")\\n        let exactNotesRows = app.buttons.matching(NSPredicate(format: \\\"identifier == %@\\\", notesRowIdentifier))\\n        try require(exactNotesRows.count == 1 && exactNotesRows.element(boundBy: 0).isEnabled\\n                    && exactNotesRows.element(boundBy: 0).isHittable, \\\"The observed Notes row is not uniquely reachable\\\")\\n        let notesObservation: [String: Any] = [\\n            \\\"protocolVersion\\\": 1, \\\"scope\\\": \\\"notes-tool-positive-detour\\\",\\n            \\\"spaceID\\\": fixture.spaceID, \\\"originObjectID\\\": origin.objectID,\\n            \\\"uiCreatedNoteObjectID\\\": noteID, \\\"uiEditedBlockID\\\": editedBlockID,\\n            \\\"actualNotesAssociationID\\\": notesAssociationID,\\n            \\\"actualNotesRowIdentifier\\\": notesRowIdentifier, \\\"actualNotesRowCount\\\": notesRows.count,\\n            \\\"actualSelectedToolLabel\\\": notesChoice.label, \\\"actualNotesToolSelected\\\": notesChoice.isSelected\\n        ]\\n        let notesData = try JSONSerialization.data(withJSONObject: notesObservation, options: [.sortedKeys])\\n        let notesAttachment = XCTAttachment(data: notesData, uniformTypeIdentifier: \\\"public.json\\\")\\n        notesAttachment.name = \\\"t5-notes-tool-positive-observation\\\"\\n        notesAttachment.lifetime = .keepAlways\\n        self.add(notesAttachment)\\n        attachEvidence(\\\"t5-notes-tool-positive-list\\\")\\n        exactNotesRows.element(boundBy: 0).tap()\\n        try requireCurrentDocument(noteID)\\n        try requireBody(editedBlockID, text: bodyText, hittable: true)\\n        attachEvidence(\\\"t5-notes-tool-positive-opened-note\",\n            \"beforeOffset\": 10694,\n            \"beforeUTF8\": \"\"\n          }\n        ],\n        \"wholeInverseToOriginal\": true\n      }\n    },\n    \"currentSourcesCompiledWhole\": true,\n    \"historicalTestsReplayed\": false,\n    \"originalManifest\": {\n      \"bytes\": 3855,\n      \"gitBlob\": \"4ca46994d65104831c5fb3f1e912b04b73278469\",\n      \"sha256\": \"1807a0aab8d76b53691a9e97a58339c251263a8f42377ef6d5f7166ed855df77\"\n    },\n    \"remainingOriginalFilesUnchanged\": 13,\n    \"runtimeAcceptance\": false,\n    \"schema\": \"pinkha-current-t5-whole-source-lineage-v1\",\n    \"selectedSourceBasis\": \"6dc7b34563acee0b6834e1589870bde57447a4a5\"\n  },\n",
+          "beforeBytes": 0,
+          "beforeOffset": 2,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 144,
+          "afterOffset": 7732,
+          "afterSHA256": "36278e5e14934030f4cfd6ec1fd53f78ff4c339d6af7825fda3dc7943e3ceb30",
+          "afterUTF8": "      \"gitBlob\": \"01c595f26e10cbcbacab18e7b8a8038f12976a52\",\n      \"sha256\": \"35cfd4208fad3dee1f181d4ace2b5d81c2f23109826b59a17813b4f9f5d6bb4f\"\n",
+          "beforeBytes": 144,
+          "beforeOffset": 601,
+          "beforeSHA256": "5cadf905105001e6d954911155f29969ebe1b49b4954a67bf655c4949446b29b",
+          "beforeUTF8": "      \"gitBlob\": \"0c6a5ff04ab075e4cd13793885e793e70cade516\",\n      \"sha256\": \"9ecbd5acf3be30defe993f591c6114f527152933add2ee5c6eb6b0e1521f4cd3\"\n"
+        },
+        {
+          "afterBytes": 166,
+          "afterOffset": 7959,
+          "afterSHA256": "544673a71644f77cef3531124e440126e3dda5ded4c4cd631feca53c18c3a5ce",
+          "afterUTF8": "      \"bytes\": 38096,\n      \"gitBlob\": \"ca8b7cb767ec7913131be8b6346f3cd6fc2b883f\",\n      \"sha256\": \"2a71529b40bd0ae074bd891ad6b7705cf6372c17ef499b01b00ba2312f51c1a1\"\n",
+          "beforeBytes": 166,
+          "beforeOffset": 828,
+          "beforeSHA256": "24ebf42d38e235ec9fed407d400e6e158e27f8270db4c39ed4c67f8f4eb1e35b",
+          "beforeUTF8": "      \"bytes\": 34629,\n      \"gitBlob\": \"d4a15a8c318880c379c83a8ee2631e2fd6fa7568\",\n      \"sha256\": \"b43f97b3c1283f05b728b15cc9871bfecc1692ca55563f1e2c1f1886ecd38d5e\"\n"
+        }
+      ],
+      "reason": "Explicit two current whole-source followers and retained complete inverse.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true
+    },
+    {
+      "after": {
+        "bytes": 26407,
+        "gitBlob": "41f0dd2bb2bbafa551ae68369c79906c2dbd3990",
+        "sha256": "469ec4884cb377972265b2b58bc6fd1ef7db757a050b5204019ae00b64f3af0a"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/custody_crypto.mjs",
+      "before": {
+        "bytes": 26407,
+        "gitBlob": "41f0dd2bb2bbafa551ae68369c79906c2dbd3990",
+        "sha256": "469ec4884cb377972265b2b58bc6fd1ef7db757a050b5204019ae00b64f3af0a"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_t5/custody_crypto.mjs",
+      "operations": [],
+      "reason": "Whole exact original encryptor; no cryptographic changes.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true
+    },
+    {
+      "after": {
+        "bytes": 625,
+        "gitBlob": "6639a443c00a1bf74ee7848ff18ae08a7445013f",
+        "sha256": "47a137c28c8564ba8c913b00db9a9e47e5669092b7112e10adfec59949cf6853"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/recipient-public.pem",
+      "before": {
+        "bytes": 625,
+        "gitBlob": "6639a443c00a1bf74ee7848ff18ae08a7445013f",
+        "sha256": "47a137c28c8564ba8c913b00db9a9e47e5669092b7112e10adfec59949cf6853"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_t5/recipient-public.pem",
+      "operations": [],
+      "reason": "Whole exact public recipient; no private key.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true
+    },
+    {
+      "after": {
+        "bytes": 22465,
+        "gitBlob": "aa8ea77d8f1adccb1c2167ef851ece6d87276b7b",
+        "sha256": "9af575a927f41b48854ef2a09d57ce28b8276053ab5e13c112e7accf27811e59"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/requests/current-t5.json",
+      "before": {
+        "bytes": 26924,
+        "gitBlob": "65b179fd6fb21e16f63a661a3af6542dedd48625",
+        "sha256": "115cbcb9dd4dbc8b8a8742c5f9163ac5df98f05f37c60583d677b58ac4ecd0ab"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/requests/current-account.json",
+      "operations": [
+        {
+          "afterBytes": 26,
+          "afterOffset": 620,
+          "afterSHA256": "dc3a72dfab0aca29c3516a9313b31954995da4ccf9d0444a547adc2d6d4f358e",
+          "afterUTF8": "  \"cohort\": \"t5-current\",\n",
+          "beforeBytes": 31,
+          "beforeOffset": 620,
+          "beforeSHA256": "508a93a32fef78abe414f2c2a40e34c0fd118c0bb2bdd7a4d085f319f4ea2c8e",
+          "beforeUTF8": "  \"cohort\": \"account-runtime\",\n"
+        },
+        {
+          "afterBytes": 0,
+          "afterOffset": 687,
+          "afterSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterUTF8": "",
+          "beforeBytes": 1590,
+          "beforeOffset": 692,
+          "beforeSHA256": "c3aad9207e4c78618a3ab11306e4c69e2761271eaf9861e4c6e185de7e864e6f",
+          "beforeUTF8": "    \"Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/account_context.py\": {\n      \"bytes\": 19022,\n      \"gitBlob\": \"9c6bf2d6a04c3540e8f41ed6757d08599d3ae8fd\",\n      \"sha256\": \"22ad2ebfd9ab1dc10ddd5c0a33f1d0150358d911b292ebe41ceb92ed52e0c0c6\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/account_lineage.py\": {\n      \"bytes\": 3544,\n      \"gitBlob\": \"7a6e74a3167ca42b507aa16e96b4e49b61ceff8e\",\n      \"sha256\": \"29c09c0fdf4e8f051dd1a5ae9be5ed1442fc0b0ef431eda1e72e2d5c257bd76d\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/account_profile.py\": {\n      \"bytes\": 17735,\n      \"gitBlob\": \"a78fff92bb53c44c5b98ef750bd3a257b989c2d0\",\n      \"sha256\": \"b649062506bb957bd7815503163374507ffa5b286361615099f8b056e7ec7a76\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/run.py\": {\n      \"bytes\": 26627,\n      \"gitBlob\": \"04462486d4b90620e0c27eca04fb2fe09b7edf8d\",\n      \"sha256\": \"a66469856b4ccb94c609348f68e98b9643964c695df4806151097904fdd4ed22\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/source-contract.json\": {\n      \"bytes\": 31778,\n      \"gitBlob\": \"c49a0e1c9c3453bb20646f6d6e323aa47532570a\",\n      \"sha256\": \"5b2dc52a8fc2c34917d64f52532eb573b8c284ce8b43aac752c550057a986a1a\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/test-source-lineage.json\": {\n      \"bytes\": 2492,\n      \"gitBlob\": \"dc6fe231fc43042200f3085129b5abf8782c085d\",\n      \"sha256\": \"1e9949a3569d05366b9f0356670dcae2c1d0415e66261cb78fe20d54f21a745b\"\n    },\n"
+        },
+        {
+          "afterBytes": 2499,
+          "afterOffset": 3550,
+          "afterSHA256": "e7d0ccdcdb42d8a7b5ad1333ab605737762a5c1435154fabc92ff0724d47ec13",
+          "afterUTF8": "    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/custody_crypto.mjs\": {\n      \"bytes\": 26407,\n      \"gitBlob\": \"41f0dd2bb2bbafa551ae68369c79906c2dbd3990\",\n      \"sha256\": \"469ec4884cb377972265b2b58bc6fd1ef7db757a050b5204019ae00b64f3af0a\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/original_sources.json\": {\n      \"bytes\": 10986,\n      \"gitBlob\": \"c9f165811fe92a5b6bd26e65cfa96f33fa13a3ee\",\n      \"sha256\": \"338d7aaf4ef8233560a6fd1693221299dfe9c1e4b52bb2bf7ca89104f5b55963\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/publication.py\": {\n      \"bytes\": 12178,\n      \"gitBlob\": \"01173a7682e13e66500c6c536d8d0b2821cf46cc\",\n      \"sha256\": \"16d3e5acad9170a14d624bd447cf952b68ac47ad55a701f0943baf0f1ee8028e\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/recipient-public.pem\": {\n      \"bytes\": 625,\n      \"gitBlob\": \"6639a443c00a1bf74ee7848ff18ae08a7445013f\",\n      \"sha256\": \"47a137c28c8564ba8c913b00db9a9e47e5669092b7112e10adfec59949cf6853\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/run.py\": {\n      \"bytes\": 30108,\n      \"gitBlob\": \"de1e7d8af13114728c0dbd368335e025ac98f8e8\",\n      \"sha256\": \"a14043d564e5bb3ed4c94e19759d6f708405fedd887d6be16c9732a54cbf2fd8\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/source-contract.json\": {\n      \"bytes\": 15552,\n      \"gitBlob\": \"699c9012d9a7ae8f54bb4bbb3eaba1832a3c45a6\",\n      \"sha256\": \"8c9ba279064ee3b49f87a0af416cad2456aaa80a930067f7c215f650c11f6395\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_bridge.py\": {\n      \"bytes\": 10200,\n      \"gitBlob\": \"2baa0642990ebc2578fae3c91f8f9b65c4207b2c\",\n      \"sha256\": \"b0b2e9b612881bac3303c3e2d35e873af3e8644a87a936c552beac7eec871c7f\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_context.py\": {\n      \"bytes\": 18899,\n      \"gitBlob\": \"118731f64c2f858648dfefb829c427a9d67a1bfc\",\n      \"sha256\": \"6ce9fa4125a55135645bf646050bb584ad7b361e65ab66f86ca65f22a56d787d\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_originals.py\": {\n      \"bytes\": 6759,\n      \"gitBlob\": \"bc31379d9c66ccd8d5b15434263880ae27aaa9d7\",\n      \"sha256\": \"cd4100c8af61119c511346091443d0632d7b2061fa8eebba1a3cc5238e04a3f7\"\n    },\n    \"Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_profile.py\": {\n      \"bytes\": 12662,\n      \"gitBlob\": \"ea4d6508d1e9037c3f60b2cdaaaf7603fa9ffddc\",\n      \"sha256\": \"738b84fac2a5126dc64d330b8adc06e798a1b08e28de164ac17b18b506dd353d\"\n",
+          "beforeBytes": 0,
+          "beforeOffset": 5145,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 0,
+          "afterOffset": 6087,
+          "afterSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterUTF8": "",
+          "beforeBytes": 6713,
+          "beforeOffset": 5183,
+          "beforeSHA256": "a461eb1c85b0650f7e1759579f103b21a6376c64f19658627d23048300847fea",
+          "beforeUTF8": "  \"currentSupport\": {\n    \"Anytype/Sources/Pinkha/AI/PinkhaHanlinAuthService.swift\": {\n      \"bytes\": 17583,\n      \"gitBlob\": \"d5303686524e0e456affb3b0d93064f2e2195f7d\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"440949c8ef363a9234f2a24057319bff67534dbd1cd72f16e1e00cd9891e9791\"\n    },\n    \"Anytype/Sources/Pinkha/Bootstrap/PinkhaBootstrapHook.swift\": {\n      \"bytes\": 3523,\n      \"gitBlob\": \"fc857448492801e971351bb5c12a096b041a65b1\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"6a7b6f13a4c3473ac05359b8ba3b9ec2c17120909678c21ccadba17e1ea3141c\"\n    },\n    \"Anytype/Sources/Pinkha/Bootstrap/PinkhaBootstrapStateManager.swift\": {\n      \"bytes\": 3147,\n      \"gitBlob\": \"5235e8fec6bc6bda21442751a662291a1c3f68d0\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"286de43200287de39493a6ae7cf66360bc1f609ccc8746a4ab5a88c78b00874d\"\n    },\n    \"Anytype/Sources/Pinkha/Bootstrap/PinkhaSpaceManifestStore.swift\": {\n      \"bytes\": 6599,\n      \"gitBlob\": \"74058e7b343365446b93db12395db7d2f948997a\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"43e21c2ac9d1eadbf0d364d960abd5eb5812ec0850eb7e426b1d7588296d4bcf\"\n    },\n    \"Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteLifetime.swift\": {\n      \"bytes\": 5573,\n      \"gitBlob\": \"02ea72dec1ca4be437a489e8bbc151ec82972725\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"5457cd5c0449d21192c72f43a15d5c8b6bfe7d8ce1c85c21d838fc72494ff167\"\n    },\n    \"Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOperation.swift\": {\n      \"bytes\": 2459,\n      \"gitBlob\": \"fdfa2a427044e6ea395f02dbda43d244b1fbe4af\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"d6a1034809671d7550e21c5da4e46e1065d21ca6438bb66c7e1f9ea869b9dc51\"\n    },\n    \"Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOwner.swift\": {\n      \"bytes\": 50759,\n      \"gitBlob\": \"719b02f1ce8e24d672ab448a592286f97ce78559\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"bf619f8e022c99d6f7f5f8e374b7213989639502801d36b754dcd95aedae9873\"\n    },\n    \"Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/PreparedEditorPageDocument.swift\": {\n      \"bytes\": 1093,\n      \"gitBlob\": \"37ff035f30c0b2f17c2ce75b4c7a7f1acbbb78a2\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"42e595c324e46947d4b964070994a193478d57072931b92be1451f155e2cb32e\"\n    },\n    \"Anytype/Sources/ServiceLayer/Account/AccountManager.swift\": {\n      \"bytes\": 1291,\n      \"gitBlob\": \"8b5d3d362f2c73b248b8b5b68e6ecda9a62f09e2\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"954494a8c39f3c913dccb824a4064fdc1199ea46b0afbd9c54fd35f7105b224b\"\n    },\n    \"Anytype/Sources/ServiceLayer/Account/EditorAccountWriteTransition.swift\": {\n      \"bytes\": 4589,\n      \"gitBlob\": \"aed7b08966fc00ec7d78cd29e907eb86db165e58\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"11eddb8832b7a73b079665562b964073baef7fce3d6594ef3980915a9a429443\"\n    },\n    \"Anytype/Sources/ServiceLayer/ActiveSpaceManager/ActiveSpaceManager.swift\": {\n      \"bytes\": 18152,\n      \"gitBlob\": \"dd2cb3875fcc994592ae15b954760237be6c6743\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"23e3cf522b51c89a8b8c76c741ba687a115951861d7a0f44f932df9620b38e16\"\n    },\n    \"Anytype/Sources/ServiceLayer/Auth/AuthService.swift\": {\n      \"bytes\": 19519,\n      \"gitBlob\": \"41b75d84ae99a78c8cbb8410ca414f610646039b\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"d355b8e912abf2c18b2fde0e3767a16a61a16de1118df8be78da042dc122f1d1\"\n    },\n    \"Anytype/Sources/ServiceLayer/Auth/LoginStateService.swift\": {\n      \"bytes\": 18567,\n      \"gitBlob\": \"4f86624cc4f6c98de39811b818eadf32cf2ddf4a\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"8eaaa4ad9bc5bc757a18dc1c9b982cf4cb9c1af97f0d5a303b4206a993c4afb6\"\n    },\n    \"Anytype/Sources/ServiceLayer/ParticipantStorage/ParticipantsStorage.swift\": {\n      \"bytes\": 21412,\n      \"gitBlob\": \"21085b9a22f05d44ce4199005122a0a7e41e5d05\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"7fc5fc32d5dd7f21d6133f72511ccc133dea9dbe6bdabcbc9a5e435deffa8da1\"\n    },\n    \"Anytype/Sources/ServiceLayer/SpaceStorage/SpaceViewsStorage.swift\": {\n      \"bytes\": 17829,\n      \"gitBlob\": \"57e247b98ef5d8898154794a4121a6b9ff69b931\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"f1570f8cff28d87152ea455ded6bc0bdfeb729e0beb3a70e3a47fb06b4710a57\"\n    },\n    \"Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaBootstrapProtocols.swift\": {\n      \"bytes\": 4878,\n      \"gitBlob\": \"c2e0b92df6fe5912c7e0452a1d866fd58942e676\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"1d3b20b5f88c2415a10ab21ba696bcfd821cca1b42979ffa51ad24c97818b525\"\n    },\n    \"Modules/PinkhaKit/Sources/PinkhaKit/Schema/PinkhaSpaceManifest.swift\": {\n      \"bytes\": 12178,\n      \"gitBlob\": \"d42050a84d5f232d05493c3f1787390c094db0fc\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"d3d55b7b7c2ee1ea060af93ec42921a1634f97fd14254c2dc3ac49582c07f0f1\"\n    },\n    \"Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapRecoveryTests.swift\": {\n      \"bytes\": 5343,\n      \"gitBlob\": \"5f32075e50679890f27dadce5310c7940f8ec495\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"1ce5d2783e19021566da0b3e944d8e643e2d0c4a85b1c375eb68ab21fc17bb83\"\n    },\n    \"Modules/ProtobufMessages/Sources/Invocation.swift\": {\n      \"bytes\": 6233,\n      \"gitBlob\": \"edc1e5ea79a2153068d80f8b7df1d7b906621e64\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"bff284fa8a6c02ad95f39aea0da28660567f47625ec351dcec1d0dce8255836e\"\n    },\n    \"Modules/ProtobufMessages/Sources/InvocationDispatchBinding.swift\": {\n      \"bytes\": 3025,\n      \"gitBlob\": \"7f6862925605de7a15220f6c44dbf4d6d884113d\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"e304f05ed114342795dbc3a603490311142d63f9a6a156bdcdafd68743e710cb\"\n    },\n    \"Modules/Services/Sources/Services/Workspace/WorkspaceService.swift\": {\n      \"bytes\": 12134,\n      \"gitBlob\": \"cdf22c38b3f647bcd83ab89af29ae4d9f5b5c317\",\n      \"mode\": \"100644\",\n      \"origin\": \"current-compiled-source\",\n      \"sha256\": \"284c09888c8cf75b2fa54a0f529e0ac6401fbc9ba9c9a923973edaaace061c21\"\n    }\n  },\n"
+        },
+        {
+          "afterBytes": 436,
+          "afterOffset": 7099,
+          "afterSHA256": "a19a83c41654cdecc6a0b5e4c89e15cd82d9a7a9f145b1abe34f0e602b4bd19d",
+          "afterUTF8": "  \"privacy\": {\n    \"ciphertextRequired\": true,\n    \"cryptoConcurrentReserveBytes\": 536870912,\n    \"manifestMaximumBytes\": 16777216,\n    \"maximumPrivateFiles\": 65536,\n    \"noRawAccountOrXCResultUpload\": true,\n    \"originalCryptoWhole\": true,\n    \"originalDataDeleted\": false,\n    \"plaintextMaximumBytes\": 8589934592,\n    \"recipientPublicOnly\": true,\n    \"restoreVerificationSeparate\": true,\n    \"singleFileMaximumBytes\": 4294967296\n  },\n",
+          "beforeBytes": 0,
+          "beforeOffset": 12908,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 491,
+          "afterOffset": 7558,
+          "afterSHA256": "d79dc1bb713428e22da38501231a3ac02cae4f87a64fd72ba9bc8693f1c12e40",
+          "afterUTF8": "    \"coreUISupervisorSeconds\": 900,\n    \"cryptoPreflightSeconds\": 120,\n    \"cryptoSealSeconds\": 120,\n    \"currentW2NotesBlockCompiledAndExecutedWithinOriginalMethod\": true,\n    \"enumerationSeconds\": 180,\n    \"freshSimulatorAndAccountPerPlan\": true,\n    \"legacySameJobReceiptRewritten\": false,\n    \"nativePerMethodSeconds\": 300,\n    \"newSeparateWorkflowAndInputAdapter\": true,\n    \"originalControllerMethodsWhole\": true,\n    \"originalUIBudgetModule\": \"Tools/PinkhaSimulatorGate/run_ui27.py\",\n",
+          "beforeBytes": 265,
+          "beforeOffset": 12931,
+          "beforeSHA256": "5a008a5bd1898870ce0e1236d5892fec43f34c39d6e2b89cbf0678b15bf6ec00",
+          "beforeUTF8": "    \"caseSignalWaitSeconds\": 20,\n    \"enumerationTimeoutSeconds\": 180,\n    \"existingConsumerOnly\": true,\n    \"newWorkflowOrRuntimeRouteCreated\": false,\n    \"originalCommandBarrierRequiredBeforeCompilerWitness\": true,\n    \"originalRawXCResultAndLogsRequired\": true,\n"
+        },
+        {
+          "afterBytes": 107,
+          "afterOffset": 8086,
+          "afterSHA256": "80bc5af17cdc36f07a58da4ef10c8125b057c3f549d1a866b64445a65c1c69bf",
+          "afterUTF8": "    \"singleNativeSupervisorSeconds\": 600,\n    \"singleR08SupervisorSeconds\": 600,\n    \"startupSeconds\": 120\n",
+          "beforeBytes": 107,
+          "beforeOffset": 13233,
+          "beforeSHA256": "6d93f7db4260c858c41a01e9e6e00a22da3cb2f5b53c4b8356c45a2aaf050bec",
+          "beforeUTF8": "    \"sameValidatorInstanceRequired\": true,\n    \"suiteTimeoutSeconds\": 600,\n    \"testTimeLimitSeconds\": 120\n"
+        },
+        {
+          "afterBytes": 18,
+          "afterOffset": 12895,
+          "afterSHA256": "63ddb0b2494e38e24aaf37714115e75e809f00082de12e5ecb4f0cf5c80b5a40",
+          "afterUTF8": "      \"cases\": 6,\n",
+          "beforeBytes": 18,
+          "beforeOffset": 18042,
+          "beforeSHA256": "9516168e3d4bc7033fc0534e69689f9f1c560224c54f4e928224c82f8957f1da",
+          "beforeUTF8": "      \"cases\": 5,\n"
+        },
+        {
+          "afterBytes": 26,
+          "afterOffset": 12934,
+          "afterSHA256": "b95a4efbf6bd1c2e4040c6a9436e9699b0602f97798af96171c6ef13ac2d8d5f",
+          "afterUTF8": "        \"t5-native-ui\": [\n",
+          "beforeBytes": 47,
+          "beforeOffset": 18081,
+          "beforeSHA256": "f154183c79d61660bdc43a2cc38b0e03db2fba43243af9f1ad6a290b555a7695",
+          "beforeUTF8": "        \"account-startup-stop-retry-hosted\": [\n"
+        },
+        {
+          "afterBytes": 72,
+          "afterOffset": 12985,
+          "afterSHA256": "d70a7f7ac00714f6d3207070c067acdce77d34c5bf2c6e2d04b5538941dcebaf",
+          "afterUTF8": "        ],\n        \"t5-remaining-freshness\": [\n          1,\n          1\n",
+          "beforeBytes": 0,
+          "beforeOffset": 18153,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 57,
+          "afterOffset": 13093,
+          "afterSHA256": "30bddc390be994e614eb1b45362db84bc691965a68f073fd63c779a23ae04c1e",
+          "afterUTF8": "        \"t5-native-ui\",\n        \"t5-remaining-freshness\"\n",
+          "beforeBytes": 44,
+          "beforeOffset": 18189,
+          "beforeSHA256": "0d1167a7fe366043c52c52dfb8e691ab2401564752f31e7b9c9942d60403a05c",
+          "beforeUTF8": "        \"account-startup-stop-retry-hosted\"\n"
+        },
+        {
+          "afterBytes": 19,
+          "afterOffset": 13159,
+          "afterSHA256": "55c1ff9242fbdde2096c320fde3a15babbce0239ab760cb239300501b19bdba9",
+          "afterUTF8": "      \"methods\": 5\n",
+          "beforeBytes": 19,
+          "beforeOffset": 18242,
+          "beforeSHA256": "6c82097949cb30c10bc0e446ca2e457916c0f15b8c8a26d019035f81d64f0e8d",
+          "beforeUTF8": "      \"methods\": 4\n"
+        },
+        {
+          "afterBytes": 409,
+          "afterOffset": 13219,
+          "afterSHA256": "2d529c2a01d29698c08286777f689a41cd70a57086266857b37ff89354ced84f",
+          "afterUTF8": "      \"AnyTypeTests/Pinkha/TorahT5RuntimePairTests.swift\": \"04a559bdba3cfd5427870780ce18b91540be68fa444fda94554f6c88f2534f31\",\n      \"AnyTypeTests/Pinkha/TorahT5UIAcceptancePreparationTests.swift\": \"4df2de4b4c1345b7a02e01c4d8b21e2cc632a37f85a1732616148186102b185e\",\n      \"PinkhaStage1Acceptance/Tests/PinkhaT5NativeAcceptanceUITests.swift\": \"2a71529b40bd0ae074bd891ad6b7705cf6372c17ef499b01b00ba2312f51c1a1\"\n",
+          "beforeBytes": 135,
+          "beforeOffset": 18302,
+          "beforeSHA256": "213f0f55084e7dfb3934182067db60d957a2c594f9a050fca87c966bb0e556ce",
+          "beforeUTF8": "      \"AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift\": \"ad220f6e26175308251b11efb892bc9ce0fd2bf05ad84fe6dfd1433d41cf44fc\"\n"
+        },
+        {
+          "afterBytes": 29,
+          "afterOffset": 17510,
+          "afterSHA256": "712cc22ba84ac54bf63eb6a850b6162153c5cda3155bab0209160a51b0764924",
+          "afterUTF8": "    \"profile\": \"t5-current\",\n",
+          "beforeBytes": 34,
+          "beforeOffset": 22319,
+          "beforeSHA256": "23befaf37f393fdd136fa2f51bb7e83948149642374befb0ea63ec61ff7abc2d",
+          "beforeUTF8": "    \"profile\": \"account-runtime\",\n"
+        },
+        {
+          "afterBytes": 0,
+          "afterOffset": 19280,
+          "afterSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterUTF8": "",
+          "beforeBytes": 464,
+          "beforeOffset": 24094,
+          "beforeSHA256": "9a494d7702e103996ddf64c6e9b6885b3909cd846a00b4c2c99c4d889436b4aa",
+          "beforeUTF8": "  \"requiredEnvironment\": {\n    \"PINKHA_HANLIN_NATIVE_PREPARATION\": \"0\",\n    \"PINKHA_NATIVE_DERIVED_ACCEPTANCE\": \"0\",\n    \"PINKHA_PREPARE_HANLIN_SELECTION_UI\": \"0\",\n    \"PINKHA_PREPARE_TYPE_PRESERVATION\": \"0\",\n    \"PINKHA_PROPERTIES_PREPARE\": \"0\",\n    \"PINKHA_SIMULATOR_ACCEPTANCE_PREPARATION\": \"0\",\n    \"PINKHA_SIMULATOR_UI_DISPOSABLE\": \"0\",\n    \"PINKHA_T5_APPLE_PAIR\": \"0\",\n    \"PINKHA_T5_UI_PREPARATION\": \"0\",\n    \"PINKHA_TYPE_PRESERVATION_POSTFLIGHT\": \"0\"\n  },\n"
+        },
+        {
+          "afterBytes": 76,
+          "afterOffset": 19365,
+          "afterSHA256": "5c8788f747ad89893685a8a863625751ab2a25ef316f3b5a22e717b9e3d934e1",
+          "afterUTF8": "      \"currentNativeUIInputs\": null,\n      \"encryptedPrivateCustody\": null,\n",
+          "beforeBytes": 34,
+          "beforeOffset": 24643,
+          "beforeSHA256": "3ebb7955852be7890212610457c3a03329914f70d7f456b82e9fa6712cd6f860",
+          "beforeUTF8": "      \"currentNativeUIInputs\": 0,\n"
+        },
+        {
+          "afterBytes": 189,
+          "afterOffset": 19820,
+          "afterSHA256": "1f8f9e5271d33011c5b7522c54ead65087e410b05e008951673e98390596338c",
+          "afterUTF8": "    \"allocationStatus\": \"All actual input products, per-lane caps and ciphertext allocation remain unbound. The original crypto8GiB cap is not an observed payload size or capacity claim.\",\n",
+          "beforeBytes": 153,
+          "beforeOffset": 25056,
+          "beforeSHA256": "ca36b0a64ac3744df8681ecf451719413ce05d98f3c56c9ae84e021825c5add6",
+          "beforeUTF8": "    \"allocationStatus\": \"All observations/caps remain unbound; original per-lane maxima must fit. Earlier editor/Mac capacity does not admit this job.\",\n"
+        },
+        {
+          "afterBytes": 55,
+          "afterOffset": 20622,
+          "afterSHA256": "9f4982827bfb8738ffb4a5fb1393ede423147c82b578c67f88c14ce287623daf",
+          "afterUTF8": "  \"schema\": \"pinkha-hosted-application-t5-request-v1\",\n",
+          "beforeBytes": 68,
+          "beforeOffset": 25822,
+          "beforeSHA256": "699468ce3f67b5340e1c6c1467be4ab5a021db044dd899d84d833ceb8df112b8",
+          "beforeUTF8": "  \"schema\": \"pinkha-hosted-application-account-runtime-request-v1\",\n"
+        },
+        {
+          "afterBytes": 144,
+          "afterOffset": 20690,
+          "afterSHA256": "272debcac0f949cf8a35b90ade8f0d9f721b5983c422304d3b5e489c68616828",
+          "afterUTF8": "    \"appLanguage\": \"en-plus-original-he-r08\",\n    \"appearance\": \"original-light-and-dark\",\n    \"cases\": 6,\n    \"currentNativeUIRequired\": true,\n",
+          "beforeBytes": 106,
+          "beforeOffset": 25903,
+          "beforeSHA256": "a8f7fc26297d9e3aa93f11eb2c88deed1070a74b7e632356ed28c5e98f359c6f",
+          "beforeUTF8": "    \"appLanguage\": \"en\",\n    \"appearance\": \"light\",\n    \"cases\": 5,\n    \"currentNativeUIRequired\": false,\n"
+        },
+        {
+          "afterBytes": 24,
+          "afterOffset": 20881,
+          "afterSHA256": "5035d44f07385e0242d4f3c759c19333cf1af4f3f6851a0b6e15a40dddf5af50",
+          "afterUTF8": "      \"t5-native-ui\": [\n",
+          "beforeBytes": 45,
+          "beforeOffset": 26056,
+          "beforeSHA256": "6758f4add17f84f559a5a215b6ca14b859aecb71465e3523361e7eb766c1740e",
+          "beforeUTF8": "      \"account-startup-stop-retry-hosted\": [\n"
+        },
+        {
+          "afterBytes": 64,
+          "afterOffset": 20926,
+          "afterSHA256": "26f8fe10e87473ae2d4f4dd2cfce20dfd53ef41a74ba3358f77d5af05a0e0db2",
+          "afterUTF8": "      ],\n      \"t5-remaining-freshness\": [\n        1,\n        1\n",
+          "beforeBytes": 0,
+          "beforeOffset": 26122,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beforeUTF8": ""
+        },
+        {
+          "afterBytes": 53,
+          "afterOffset": 21020,
+          "afterSHA256": "2d52c471818ba0d9f2ef04cdc44a04aad426cfce40d4307b26dccd9a499034fc",
+          "afterUTF8": "      \"t5-native-ui\",\n      \"t5-remaining-freshness\"\n",
+          "beforeBytes": 42,
+          "beforeOffset": 26152,
+          "beforeSHA256": "c80a850926fcf0845bc16fc5cdcb499377daa00214335b70e55164f5fd74d1c7",
+          "beforeUTF8": "      \"account-startup-stop-retry-hosted\"\n"
+        },
+        {
+          "afterBytes": 72,
+          "afterOffset": 21080,
+          "afterSHA256": "981133c4deab454b13c3a3d37c8a2e4a8e2d53f240762ee0d347369294842840",
+          "afterUTF8": "    \"methods\": 5,\n    \"selectedTarget\": \"ORIGINAL_NATIVE_AND_STAGE1_UI\"\n",
+          "beforeBytes": 55,
+          "beforeOffset": 26201,
+          "beforeSHA256": "1c52c09bff7c613c1206e1764fc184b1ec4c660c722e82e8d78121ffd90dee9c",
+          "beforeUTF8": "    \"methods\": 4,\n    \"selectedTarget\": \"AnytypeTests\"\n"
+        },
+        {
+          "afterBytes": 806,
+          "afterOffset": 21157,
+          "afterSHA256": "36cb746db2cac9fc5f6895bbea444e397994762b2f4319f6ee62d59dcdbadeee",
+          "afterUTF8": "  \"sourceProposal\": \"6dc7b34563acee0b6834e1589870bde57447a4a5\",\n  \"status\": \"INACTIVE_CURRENT_APPLICATION_T5_FIVE_UNIQUE_SIX_EXECUTIONS_NO_RUNTIME_CREDIT\",\n  \"t5Activation\": {\n    \"actualNodeRuntimeIdentity\": null,\n    \"compiledSourceCounts\": [\n      64,\n      10,\n      2\n    ],\n    \"executionCount\": 6,\n    \"finalProducerTuple\": null,\n    \"methodCount\": 5,\n    \"plans\": [\n      \"t5-native-ui-only\",\n      \"t5-remaining-freshness-only\"\n    ],\n    \"readyForRuntime\": false,\n    \"recipient\": {\n      \"publicPEMSHA256\": \"47a137c28c8564ba8c913b00db9a9e47e5669092b7112e10adfec59949cf6853\",\n      \"spkiDERSHA256\": \"f101e91b46c3389438f69ca00aaf3608f829a34219d84453ff3b36c518361c6a\"\n    },\n    \"runtimeTestsExecuted\": 0,\n    \"schema\": \"pinkha-current-application-t5-activation-v1\",\n    \"startupSeconds\": 120\n  },\n",
+          "beforeBytes": 161,
+          "beforeOffset": 26261,
+          "beforeSHA256": "aac23d2535d94e01045b7a0d88ac9712d8320bc9d30cdc50610bc5b722b3c72b",
+          "beforeUTF8": "  \"sourceProposal\": \"202d977d536f23aa90cf691c530ec26b510570cd\",\n  \"status\": \"INACTIVE_CURRENT_APPLICATION_ACCOUNT_RUNTIME4_CASES5_NO_PRODUCT_OR_RUNTIME_CREDIT\",\n"
+        }
+      ],
+      "reason": "Inactive separate T5 request; every actual product/allocation/Node tuple remains unbound.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true
+    },
+    {
+      "after": {
+        "bytes": 2642,
+        "gitBlob": "d4ccda2eace123fc9e8badc716b6704d20d25a86",
+        "sha256": "9cb4c7a0dfed29fe7903a4e8686fb2912a67f48f09d402be564e6ef626d6b3fa"
+      },
+      "afterRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/registration/pinkha-current-application-t5.yml.inactive",
+      "before": {
+        "bytes": 3270,
+        "gitBlob": "8ad6076be7ea756bbfa1e1e0306085c65a80ecf2",
+        "sha256": "2f490b3cd6bd471f75806fb8ffe6b8d59fbdaa57d93765831a6854e77f2d41f5"
+      },
+      "beforeRepositoryPath": "Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/registration/pinkha-current-application-account-runtime.yml.inactive",
+      "operations": [
+        {
+          "afterBytes": 45,
+          "afterOffset": 0,
+          "afterSHA256": "cf89ece0430ab5c6b10a1baf23a0352b58ccb20812aed6baa0e6ac37361c5731",
+          "afterUTF8": "name: Pinkha Current Application Original T5\n",
+          "beforeBytes": 49,
+          "beforeOffset": 0,
+          "beforeSHA256": "0f6500d44071eb910cf4586c5fc9b9722fcf022c715b63eeedc8a2c7f88bb5b3",
+          "beforeUTF8": "name: Pinkha Current Application AccountRuntime4\n"
+        },
+        {
+          "afterBytes": 90,
+          "afterOffset": 110,
+          "afterSHA256": "c8082223701391987f57f123446f26335893855cdd9890bbd73c77125bcdfc71",
+          "afterUTF8": "    paths: [Tools/PinkhaDualEngineRuntime/hosted_application_t5/requests/current-t5.json]\n",
+          "beforeBytes": 108,
+          "beforeOffset": 114,
+          "beforeSHA256": "7d88a7aeb9b4ca2a8bf00da2511c6ff83fb168de4e6cc218338725079b0b19e4",
+          "beforeUTF8": "    paths: [Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/requests/current-account.json]\n"
+        },
+        {
+          "afterBytes": 57,
+          "afterOffset": 245,
+          "afterSHA256": "0327291958f79ee50b49ff748af43bc94a58725c154b3144dc499037e7130b1a",
+          "afterUTF8": "  group: pinkha-current-application-t5-${{ github.ref }}\n",
+          "beforeBytes": 70,
+          "beforeOffset": 267,
+          "beforeSHA256": "fe489df4d9ece01fbecb3ffe329612bcd3a4ca71fad85436befaffc7ce0e8418",
+          "beforeUTF8": "  group: pinkha-current-application-account-runtime-${{ github.ref }}\n"
+        },
+        {
+          "afterBytes": 14,
+          "afterOffset": 337,
+          "afterSHA256": "726248ea7442a4e36a3a6ad78330bd448ad6af4a1ee3cec6c4f62cd567e41512",
+          "afterUTF8": "  t5-current:\n",
+          "beforeBytes": 19,
+          "beforeOffset": 372,
+          "beforeSHA256": "3a14a44d69ffa6f47cb5c78ab561dbbeb3d0e8856fd53ee7b2328cafdf9b13d3",
+          "beforeUTF8": "  account-runtime:\n"
+        },
+        {
+          "afterBytes": 232,
+          "afterOffset": 1056,
+          "afterSHA256": "7dbcf9cd5cd1e414d613e6a6c9cb42c44596fc6730bb382d2bd0894868a29d55",
+          "afterUTF8": "          python3 controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_t5/run.py\n          --request \"${{ github.workspace }}/controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_t5/requests/current-t5.json\"\n",
+          "beforeBytes": 263,
+          "beforeOffset": 1096,
+          "beforeSHA256": "72e82f0676e8a17cf021de076d19ec055250e921d37c0fff9e216861204a2a0a",
+          "beforeUTF8": "          python3 controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/run.py\n          --request \"${{ github.workspace }}/controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/requests/current-account.json\"\n"
+        },
+        {
+          "afterBytes": 71,
+          "afterOffset": 1609,
+          "afterSHA256": "a8d0b089fd0e2a420dadde8784c7d323173fab16acb160774f081ed186d0696c",
+          "afterUTF8": "      - name: Run the original two fresh T5 plans with private custody\n",
+          "beforeBytes": 63,
+          "beforeOffset": 1680,
+          "beforeSHA256": "0ce4020886c956b41f51014d43a1d5712f190173e59aecf4122126f7560198ba",
+          "beforeUTF8": "      - name: Run the exact original prebuilt component cohort\n"
+        },
+        {
+          "afterBytes": 302,
+          "afterOffset": 1749,
+          "afterSHA256": "0ecd1f32c1da651839055be25a74e1e42114f12e457f737f36d3ebed25d44b94",
+          "afterUTF8": "          python3 controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_t5/run.py\n          --request \"${{ github.workspace }}/controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_t5/requests/current-t5.json\"\n      - name: Preserve original allowlisted and encrypted T5 evidence\n",
+          "beforeBytes": 331,
+          "beforeOffset": 1812,
+          "beforeSHA256": "51333a794513fef4a918e635a79f669eedf7b855ed30d8be5957df5e67ac138c",
+          "beforeUTF8": "          python3 controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/run.py\n          --request \"${{ github.workspace }}/controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/requests/current-account.json\"\n      - name: Preserve original component evidence on every outcome\n"
+        },
+        {
+          "afterBytes": 93,
+          "afterOffset": 2165,
+          "afterSHA256": "5db9b7057a07fe40cd12ed79cb1dde09c802a4dde1c7dcdf5f66d6839bf2efb6",
+          "afterUTF8": "          name: pinkha-current-application-t5-${{ github.run_id }}-${{ github.run_attempt }}\n",
+          "beforeBytes": 106,
+          "beforeOffset": 2257,
+          "beforeSHA256": "65b2f906abe2da48c22727ff45b2b4f8f165ac9be09ce9c18de971c8ad1917e5",
+          "beforeUTF8": "          name: pinkha-current-application-account-runtime-${{ github.run_id }}-${{ github.run_attempt }}\n"
+        },
+        {
+          "afterBytes": 234,
+          "afterOffset": 2276,
+          "afterSHA256": "0274a7465a76c3617431a81f514c1545a971551457b6648413b5f232e4097c80",
+          "afterUTF8": "            ${{ runner.temp }}/pinkha-current-application-t5-${{ github.run_id }}-${{ github.run_attempt }}/public\n            ${{ runner.temp }}/pinkha-current-application-t5-${{ github.run_id }}-${{ github.run_attempt }}/ciphertext\n",
+          "beforeBytes": 757,
+          "beforeOffset": 2381,
+          "beforeSHA256": "3c1dd690509b48c3ed6db909aeaec344df28e3275282ba199f889eb915b5f524",
+          "beforeUTF8": "            ${{ runner.temp }}/pinkha-current-account-runtime-${{ github.run_id }}-${{ github.run_attempt }}/owner.json\n            ${{ runner.temp }}/pinkha-current-account-runtime-${{ github.run_id }}-${{ github.run_attempt }}/receipt.json\n            ${{ runner.temp }}/pinkha-current-account-runtime-${{ github.run_id }}-${{ github.run_attempt }}/evidence\n            !${{ runner.temp }}/pinkha-current-account-runtime-${{ github.run_id }}-${{ github.run_attempt }}/evidence/input-artifacts\n            ${{ runner.temp }}/pinkha-current-account-runtime-${{ github.run_id }}-${{ github.run_attempt }}/commands\n            ${{ runner.temp }}/pinkha-current-account-runtime-${{ github.run_id }}-${{ github.run_attempt }}/inputs/product-contract.bound.json\n"
+        }
+      ],
+      "reason": "Separate inactive registration; only public and ciphertext outputs uploaded.",
+      "selectedMode": "100644",
+      "wholeForwardAndInverse": true
+    }
+  ],
+  "schema": "pinkha-t5-current-application-whole-source-inverse-v1",
+  "tests": 0,
+  "wholeAdditions": [
+    {
+      "bytes": 15552,
+      "gitBlob": "699c9012d9a7ae8f54bb4bbb3eaba1832a3c45a6",
+      "inverse": "remove only this added namespace leaf",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/source-contract.json",
+      "sha256": "8c9ba279064ee3b49f87a0af416cad2456aaa80a930067f7c215f650c11f6395"
+    },
+    {
+      "bytes": 10200,
+      "gitBlob": "2baa0642990ebc2578fae3c91f8f9b65c4207b2c",
+      "inverse": "remove only this added namespace leaf",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_bridge.py",
+      "sha256": "b0b2e9b612881bac3303c3e2d35e873af3e8644a87a936c552beac7eec871c7f"
+    }
+  ]
+}

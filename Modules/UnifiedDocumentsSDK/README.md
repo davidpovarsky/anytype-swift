@@ -119,3 +119,35 @@ The package has focused protocol/adapter tests and actual Darwin protected-journ
 reopen tests. Their fixture nature is explicit in the test source.
 Native engine, HTTP/network peers and full mounted application acceptance remain
 separate evidence. See `EVIDENCE.md` for the exact validated source and commands.
+
+
+## Structural managed assets (0.1.5, source integration)
+
+`nativeStructuralAssetReadCapabilities`, `nativeStructuralAssetAppendCapabilities`,
+and `nativeStructuralAssetReferenceCapabilities` expose independent native
+contracts. `readNativeStructuralAssetReferences(_:epochCID:)` uses the existing
+workspace owner directly and remains available with all mutation flags false
+when the exact native read service is available. It constructs no writer Store
+or structural journal. Existing `readAsset(_:in:)` retrieves content through the
+original native ACL, size and digest checks. `withNativeStructuralAssets` borrows the original document Store and
+protected journal. The Store can retain a bounded local file selection, explicitly
+prepare/resume/commit its native asset append, read typed references, and perform a
+separate reference operation. No capability or Apple/runtime qualification is
+activated by this source API. The retained request and bytes survive uncertainty;
+status never becomes an inferred absent operation and explicit prepare resume
+never recaptures the document or changes an operation ID.
+
+See [STRUCTURAL-ASSETS-V1.md](STRUCTURAL-ASSETS-V1.md) for the nine closed routes,
+independent ACKs, original-journal capacity reservation, source/ACL boundaries,
+and the supported-reference versus whole-block-editability distinction. The new
+focused tests require their own actual execution; this source is not that result.
+# SDK 0.1.6 additive table and relation APIs
+
+The source-only 0.1.6 additions bind one original ANY table-source replacement
+and one current synced relation-property value to the existing native owner,
+Store, protected journal and bound HTTP client. Independent window/property
+reads use the original public workspace owner with mutation activation false.
+Write capabilities remain dynamically gated; this source revision enables no
+production native flag. See [TABLES-RELATIONS-V1.md](TABLES-RELATIONS-V1.md) for
+the exact public APIs, native wire identities, immutable replay, signed-ACK vs
+current-value semantics, retained full-row accounting and unrun test scope.

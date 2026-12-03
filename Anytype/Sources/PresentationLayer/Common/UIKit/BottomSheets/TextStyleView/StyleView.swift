@@ -57,6 +57,15 @@ private extension StyleView {
 // MARK: - StyleViewController
 
 final class StyleView: UIView {
+    private var capturedRichCommands: (any EditorCapturedRichCommandHandling)? {
+        guard let route = actionHandler as? any EditorCapturedRichCommandHandling,
+              route.usesCapturedRichCommands else { return nil }
+        return route
+    }
+
+    private func permitsRichStyle(_ style: BlockText.Style) -> Bool {
+        capturedRichCommands?.permitsRichCommand(.style(style), blockIDs: blockIds) ?? true
+    }
 
     // MARK: - Views
 
@@ -217,7 +226,7 @@ final class StyleView: UIView {
             let button = ButtonsFactory.roundedBorderуButton(image: item.icon)
 
             if item.kind != self.style {
-                let isEnabled = restrictions.turnIntoStyles.contains(.text(item.kind))
+                let isEnabled = restrictions.turnIntoStyles.contains(.text(item.kind)) && permitsRichStyle(item.kind)
                 button.isEnabled = isEnabled
             }
             listStackView.addArrangedSubview(button)
@@ -232,7 +241,7 @@ final class StyleView: UIView {
         highlightedButton.setImageTintColor(.Text.secondary, state: .disabled)
         setupAction(for: highlightedButton, with: .quote)
 
-        let isCalloutEnabled = style == .callout ? true : restrictions.turnIntoStyles.contains(.text(.callout))
+        let isCalloutEnabled = (style == .callout ? true : restrictions.turnIntoStyles.contains(.text(.callout))) && permitsRichStyle(.callout)
         let calloutImage = UIImage.imageWithText(
             Loc.callout,
             textColor: isCalloutEnabled ? .Text.primary : .Control.tertiary,
@@ -247,7 +256,7 @@ final class StyleView: UIView {
         calloutButton.isEnabled = isCalloutEnabled
 
         if .quote != self.style {
-            highlightedButton.isEnabled = restrictions.turnIntoStyles.contains(.text(.quote))
+            highlightedButton.isEnabled = restrictions.turnIntoStyles.contains(.text(.quote)) && permitsRichStyle(.quote)
         }
 
         let colorButton = ButtonsFactory.roundedBorderуButton(image: UIImage(asset: .StyleBottomSheet.color))
@@ -264,6 +273,9 @@ final class StyleView: UIView {
         
         moreButton.addAction(UIAction(handler: { [weak self, weak moreButton] _ in
             guard let self = self else { return }
+            if let route = capturedRichCommands {
+                route.refuseRichCommand("formattingRequiresActualTextSelection"); return
+            }
             moreButton?.isSelected = true
 
             // show markup view
@@ -299,6 +311,10 @@ final class StyleView: UIView {
         otherStyleStackView.addArrangedSubview(highlightedButton)
         otherStyleStackView.addArrangedSubview(calloutButton)
         otherStyleStackView.addArrangedSubview(containerForColorAndMoreView)
+        if capturedRichCommands != nil {
+            calloutButton.isHidden = true
+            containerForColorAndMoreView.isHidden = true
+        }
     }
 
     private func setupAction(for button: UIControl, with style: BlockText.Style) {
@@ -313,7 +329,7 @@ final class StyleView: UIView {
 
         let action =  UIAction(
             handler: { [weak self, weak button] _ in
-                button?.isSelected = true
+                if self?.capturedRichCommands == nil { button?.isSelected = true }
 
                 self?.selectStyle(style) {
                     button?.isSelected = false
@@ -342,7 +358,8 @@ final class StyleView: UIView {
             content.isToggle = item.isToggle
 
             if item.kind != self?.style {
-                let isDisabled = !(self?.restrictions.turnIntoStyles.contains(.text(item.kind)) ?? false)
+                let isDisabled = !(self?.restrictions.turnIntoStyles.contains(.text(item.kind)) ?? false) ||
+                    !(self?.permitsRichStyle(item.kind) ?? false)
                 cell.isUserInteractionEnabled = !isDisabled
                 content.isDisabled = isDisabled
             }
@@ -358,7 +375,8 @@ final class StyleView: UIView {
         // initial data
         var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()
         snapshot.appendSections([.main])
-        snapshot.appendItems(Item.all(selectedStyle: style))
+        let items = Item.all(selectedStyle: style)
+        snapshot.appendItems(capturedRichCommands == nil ? items : items.filter { !$0.isToggle })
         styleDataSource?.apply(snapshot, animatingDifferences: false)
     }
 
@@ -366,6 +384,20 @@ final class StyleView: UIView {
 
     private func selectStyle(_ style: BlockText.Style, deselectAction: @escaping () -> Void) {
         guard style != self.style else { return }
+        if let route = capturedRichCommands {
+            do {
+                let submission = try route.captureRichCommand(.style(style), blockIDs: blockIds, visibleInput: nil)
+                let task = Task { @MainActor [weak self] in
+                    guard try await submission.perform(), let self else { return }
+                    self.style = style
+                    currentDeselectAction?()
+                    currentDeselectAction = deselectAction
+                    configureStyleDataSource()
+                }
+                route.trackRichCommandTask(task)
+            } catch { route.refuseRichCommand("styleSelectionRefused"); deselectAction() }
+            return
+        }
         self.style = style
 
         currentDeselectAction?()
@@ -378,6 +410,9 @@ final class StyleView: UIView {
     }
 
     @objc private func colorActionHandler(button: UIControl) {
+        if let route = capturedRichCommands {
+            route.refuseRichCommand("richColorUnsupported"); return
+        }
         guard let viewControllerForPresenting = viewControllerForPresenting else { return }
 
         button.isSelected = true

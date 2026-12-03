@@ -56,11 +56,11 @@ public struct PinkhaWritingDirectionDecision: Sendable, Equatable {
 
 /// App-wide writing presentation rules.
 ///
-/// The effective application direction owns the default visual alignment for every document.
-/// Non-empty content may still establish its natural base writing direction, while an explicit
-/// user alignment always wins. Historical marker-less left/right values are ambiguous, so they
-/// are treated as old defaults and adapted for display only; center and justified values are
-/// unambiguous formatting choices and remain unchanged. This policy never requests persistence.
+/// Recognized non-empty content owns automatic alignment and its natural base writing direction.
+/// Empty or unresolved content uses the effective application direction. Explicit user alignment
+/// always wins. Historical marker-less left/right values are ambiguous, so they are treated as
+/// old defaults and adapted for display only; center and justified values are unambiguous
+/// formatting choices and remain unchanged. This policy never requests persistence.
 public enum PinkhaWritingDirectionPolicy {
     public static func resolve(
         _ input: PinkhaWritingDirectionInput
@@ -70,8 +70,8 @@ public enum PinkhaWritingDirectionPolicy {
         } else {
             input.detectedTextDirection ?? input.interfaceDirection
         }
-        let applicationDefaultAlignment: PinkhaParagraphAlignment =
-            input.interfaceDirection == .rightToLeft ? .right : .left
+        let automaticAlignment: PinkhaParagraphAlignment =
+            contentDirection == .rightToLeft ? .right : .left
 
         let alignment: PinkhaParagraphAlignment
         if input.alignmentWasExplicit, let persistedAlignment = input.persistedAlignment {
@@ -79,9 +79,9 @@ public enum PinkhaWritingDirectionPolicy {
         } else {
             switch input.persistedAlignment {
             case .center, .justified:
-                alignment = input.persistedAlignment ?? applicationDefaultAlignment
+                alignment = input.persistedAlignment ?? automaticAlignment
             case .left, .right, .natural, nil:
-                alignment = applicationDefaultAlignment
+                alignment = automaticAlignment
             }
         }
 

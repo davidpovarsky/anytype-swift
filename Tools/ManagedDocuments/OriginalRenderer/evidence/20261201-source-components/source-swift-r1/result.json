@@ -1,0 +1,168 @@
+{
+  "schema": "pro02-source-swift-components/v1",
+  "sourceCommit": "842131109b43bcdeb14027a7355a13dc44de681c",
+  "sourceContract": "a5b2b2e200089a594670aba6e9b009b2864ead36",
+  "sourceTests": "e709d4d8eae1b028cc21bbc0c2242c2a3b6fb35a",
+  "targetedQueue": "fc23328172ab601eac0f2ce838c980044d1a46bf",
+  "sourceQueue": "4e34b07468762484d9bb4e3a62df56501d0ae727",
+  "nativeBuildInvocations": 0,
+  "nativeRuntimeInvocations": 0,
+  "oldTestMethodsExecuted": 0,
+  "status": "FAILED",
+  "phase": "host-source-contract",
+  "jobs": 4,
+  "startedUTC": "2026-12-01T19:03:26.801916+00:00",
+  "runnerSHA256": "0790a48f3eeb5915fd4c22a0dce57a9ac8a50df1a5e69cc252c61826e45cb7f2",
+  "preflight": {
+    "utc": "2026-12-01T19:03:26.802344+00:00",
+    "loadDiagnosticOnly": [
+      71.8330078125,
+      129.171875,
+      211.39794921875
+    ],
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291206260 139316924    68% 3541275 1393169240    0%   /System/Volumes/Data",
+    "swap": "vm.swapusage: total = 9216.00M  used = 8124.62M  free = 1091.38M  (encrypted)",
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 45%"
+  },
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sourceArchiveSHA256": "7cf0414dbd8e922a0cf2e60c4b932160157420a01cf20a176adf00dbf39811ef",
+  "sourceFiles": 489,
+  "phases": {
+    "engine-source-route": {
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pro02-unified-documents-sdk-20261201/Modules/PinkhaAnyEngine",
+        "--scratch-path",
+        "/Users/m1/builds/pro02-unified-documents-sdk-20261201/.build-sdk",
+        "--jobs",
+        "4",
+        "--skip-update",
+        "--force-resolved-versions",
+        "--filter",
+        "ManagedSourceRouteTests"
+      ],
+      "pid": 96018,
+      "exitCode": 0,
+      "seconds": 30.393131832999998,
+      "expectedCount": 1,
+      "passed": [
+        "-[PinkhaAnyEngineTests.ManagedSourceRouteTests testSourceRoutesAreExactAndKeepOriginalBoundRoutes]"
+      ],
+      "failed": [],
+      "logSHA256": "a4be48bcf29a46dd718ba14c7dd9259a3e3905473bde855e66a8a15f7d83a241",
+      "preflight": {
+        "utc": "2026-12-01T19:03:27.485010+00:00",
+        "loadDiagnosticOnly": [
+          71.8330078125,
+          129.171875,
+          211.39794921875
+        ],
+        "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291206752 139316432    68% 3541289 1393164320    0%   /System/Volumes/Data",
+        "swap": "vm.swapusage: total = 9216.00M  used = 8124.62M  free = 1091.38M  (encrypted)",
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 45%"
+      },
+      "resources": [
+        {
+          "utc": "2026-12-01T19:03:27.506879+00:00",
+          "loadDiagnosticOnly": [
+            71.8330078125,
+            129.171875,
+            211.39794921875
+          ],
+          "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291206752 139316432    68% 3541290 1393164320    0%   /System/Volumes/Data",
+          "swap": "vm.swapusage: total = 9216.00M  used = 8124.62M  free = 1091.38M  (encrypted)",
+          "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 45%"
+        },
+        {
+          "utc": "2026-12-01T19:03:37.558814+00:00",
+          "loadDiagnosticOnly": [
+            68.5498046875,
+            126.5810546875,
+            209.517578125
+          ],
+          "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291202600 139320584    68% 3541346 1393205840    0%   /System/Volumes/Data",
+          "swap": "vm.swapusage: total = 9216.00M  used = 8116.62M  free = 1099.38M  (encrypted)",
+          "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%"
+        },
+        {
+          "utc": "2026-12-01T19:03:47.714997+00:00",
+          "loadDiagnosticOnly": [
+            77.80517578125,
+            126.57958984375,
+            208.54345703125
+          ],
+          "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291231428 139291756    68% 3541686 1392917560    0%   /System/Volumes/Data",
+          "swap": "vm.swapusage: total = 9216.00M  used = 8092.62M  free = 1123.38M  (encrypted)",
+          "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%"
+        }
+      ],
+      "status": "PASS",
+      "resolvedSHA256": "50ddc3fc5398afb197e62f3cd8aa251315dbdd8d9d1d67e0dc665862ef3258af"
+    },
+    "host-source-contract": {
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pro02-unified-documents-sdk-20261201/Modules/PinkhaAnyHost",
+        "--scratch-path",
+        "/Users/m1/builds/pro02-unified-documents-sdk-20261201/.build-sdk",
+        "--jobs",
+        "4",
+        "--skip-update",
+        "--force-resolved-versions",
+        "--filter",
+        "ManagedSourceContractTests"
+      ],
+      "pid": 96446,
+      "exitCode": 1,
+      "seconds": 10.213984625000002,
+      "expectedCount": 5,
+      "passed": [],
+      "failed": [],
+      "logSHA256": "5a1351a7db3bb2728afd39d15f2b5426d8a811f09c396168cc8e438011e76e92",
+      "preflight": {
+        "utc": "2026-12-01T19:03:57.928006+00:00",
+        "loadDiagnosticOnly": [
+          76.66845703125,
+          124.71875,
+          206.92431640625
+        ],
+        "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291272792 139250392    68% 3541706 1392503920    0%   /System/Volumes/Data",
+        "swap": "vm.swapusage: total = 9216.00M  used = 8076.62M  free = 1139.38M  (encrypted)",
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%"
+      },
+      "resources": [
+        {
+          "utc": "2026-12-01T19:03:58.432578+00:00",
+          "loadDiagnosticOnly": [
+            76.66845703125,
+            124.71875,
+            206.92431640625
+          ],
+          "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291272824 139250360    68% 3541707 1392503600    0%   /System/Volumes/Data",
+          "swap": "vm.swapusage: total = 9216.00M  used = 8076.62M  free = 1139.38M  (encrypted)",
+          "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%"
+        }
+      ],
+      "status": "FAILED",
+      "resolvedSHA256": "71498aacdd54f0614f65508e85519f78bcdf2350f1dc198e797f5d6782af6942"
+    }
+  },
+  "finishedUTC": "2026-12-01T19:04:08.647992+00:00",
+  "after": {
+    "utc": "2026-12-01T19:04:08.648123+00:00",
+    "loadDiagnosticOnly": [
+      74.30078125,
+      122.63525390625,
+      205.22412109375
+    ],
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291347196 139175988    68% 3541751 1391759880    0%   /System/Volumes/Data",
+    "swap": "vm.swapusage: total = 9216.00M  used = 8076.62M  free = 1139.38M  (encrypted)",
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%"
+  }
+}

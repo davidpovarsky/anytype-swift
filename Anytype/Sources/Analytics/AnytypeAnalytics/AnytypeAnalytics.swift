@@ -26,10 +26,12 @@ final class AnytypeAnalytics: @unchecked Sendable {
     private var userProperties: [String: Any] = [:]
     private var amplitude: Amplitude?
     
+#if !PINKHA_PREPARED_EDITOR_SDK
     @Injected(\.participantSpacesStorage)
     private var participantSpacesStorage: any ParticipantSpacesStorageProtocol
     @Injected(\.activeSpaceManager)
     private var activeSpaceManager: any ActiveSpaceManagerProtocol
+#endif
     
     private init() {
         userProperties[Keys.interfaceLang] = Locale.current.language.languageCode?.identifier
@@ -52,6 +54,11 @@ final class AnytypeAnalytics: @unchecked Sendable {
     }
 
     func initializeApiKey(_ apiKey: String) {
+#if PINKHA_PREPARED_EDITOR_SDK
+        // The embedded renderer has no original app analytics/account owner.
+        // Security and native runtime diagnostics are unaffected.
+        return
+#else
         guard amplitude.isNil else {
             anytypeAssertionFailure("Try to setup amplitude multiple times")
             return
@@ -64,9 +71,15 @@ final class AnytypeAnalytics: @unchecked Sendable {
             minTimeBetweenSessionsMillis: 5 * 60 * 1000,
             autocapture: [.sessions, .appLifecycles]
         ))
+    #endif
     }
 
     func setUserId(_ userId: String) {
+#if PINKHA_PREPARED_EDITOR_SDK
+        // The embedded renderer has no original app analytics/account owner.
+        // Security and native runtime diagnostics are unaffected.
+        return
+#else
         guard isEnabled else { return }
         
         guard let amplitude else {
@@ -74,6 +87,7 @@ final class AnytypeAnalytics: @unchecked Sendable {
             return
         }
         amplitude.setUserId(userId: userId)
+    #endif
     }
 
     func setNetworkId(_ networkId: String) {
@@ -86,6 +100,11 @@ final class AnytypeAnalytics: @unchecked Sendable {
     }
     
     func logEvent(_ eventType: String, spaceId: String, withEventProperties eventProperties: [String : Any] = [:]) {
+#if PINKHA_PREPARED_EDITOR_SDK
+        // The embedded renderer has no original app analytics/account owner.
+        // Security and native runtime diagnostics are unaffected.
+        return
+#else
         var eventProperties = eventProperties
         let participantSpaceView = participantSpacesStorage.participantSpaceView(spaceId: spaceId)
 
@@ -104,19 +123,31 @@ final class AnytypeAnalytics: @unchecked Sendable {
         }
         
         logRawEvent(eventType, withEventProperties: eventProperties)
+    #endif
     }
     
     func logEvent(_ eventType: String, addActiveSpaceInfo: Bool = true, withEventProperties eventProperties: [String : Any] = [:]) {
+#if PINKHA_PREPARED_EDITOR_SDK
+        // The embedded renderer has no original app analytics/account owner.
+        // Security and native runtime diagnostics are unaffected.
+        return
+#else
         if addActiveSpaceInfo, let workspaceInfo = activeSpaceManager.workspaceInfo {
             logEvent(eventType, spaceId: workspaceInfo.accountSpaceId, withEventProperties: eventProperties)
         } else {
             logRawEvent(eventType, withEventProperties: eventProperties)
         }
+    #endif
     }
     
     // MARK: - Private
     
     private func logRawEvent(_ eventType: String, withEventProperties eventProperties: [String : Any] = [:]) {
+#if PINKHA_PREPARED_EDITOR_SDK
+        // The embedded renderer has no original app analytics/account owner.
+        // Security and native runtime diagnostics are unaffected.
+        return
+#else
         let eventConfiguration = eventsConfiguration[eventType]
 
         if case .notInRow = eventConfiguration?.threshold, lastEvents == eventType {
@@ -140,5 +171,6 @@ final class AnytypeAnalytics: @unchecked Sendable {
           userProperties: userProperties
         )
         amplitude.track(event: event)
+    #endif
     }
 }

@@ -1,0 +1,61 @@
+{
+  "schema": "pro02-bound-native-policy-input-v1",
+  "sourceCommit": "0e6879f101e8900af8fc14dcf8f4c5bcf5780889",
+  "sourceTree": "a162dc3ea43719d0d696b5335a84150885012aab",
+  "runnerSHA256": "2aa88a4c9c5d7a194ad67e01384bb62df3e6d90d7e3881de08bcd6cb090c7012",
+  "sourceManifestSHA256": "32699653a45d6f4080d5db43722c5f0936226acc16acb77f29143b64206bb91e",
+  "toolchainSHA256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "-tags=mobile,gomobile",
+    "-race",
+    "-mod=readonly",
+    "-p=2",
+    "-count=1",
+    "-json",
+    "-timeout=6m",
+    "-run",
+    "^(TestBoundManagedReadPolicyLifecycle)$",
+    "./mobile/android"
+  ],
+  "cwd": "/mnt/development/projects/pro02-managed-native-policy-lifecycle-20261202/any",
+  "environmentOverrides": {
+    "GOTOOLCHAIN": "local",
+    "GOPATH": "/home/ubuntu/go",
+    "GOMODCACHE": "/home/ubuntu/go/pkg/mod",
+    "GOCACHE": "/home/ubuntu/.cache/go-build",
+    "GOWORK": "/mnt/development/projects/pro02-managed-native-policy-lifecycle-20261202/go.work",
+    "GOPROXY": "off",
+    "GOMAXPROCS": "2"
+  },
+  "moduleLocks": {
+    "go.work": "865cb1c5300767b9849ad3d2d669af239b66a50aeda717e4c4bda47e991a2672",
+    "go.work.sum": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+    "sync/go.mod": "96983c2f5049da7d3498911edab02509fb2f29a7314951224b9f4095f70ece85",
+    "sync/go.sum": "e9a0cde84666cc9b41ef668b6e4960e892864704c44ad72b8370061c7679ab71",
+    "heart/go.mod": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661",
+    "heart/go.sum": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80",
+    "any/go.mod": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+    "any/go.sum": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948",
+    "any/.runtime-artifacts/sdk-source/go.mod": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+    "any/.runtime-artifacts/sdk-source/go.sum": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052"
+  },
+  "selectedMethods": [
+    "TestBoundManagedReadPolicyLifecycle"
+  ],
+  "sourceCount": 5258,
+  "freeDiskBytes": 32782934016,
+  "scope": "one original bound-start/auth/native secured-peer lifecycle; unknown refusal, legacy-seven off, explicit-eight V1, drain and sameDB restart",
+  "excluded": [
+    "local raw ACL cohort",
+    "local NodeConf cohort",
+    "transport19 cohort",
+    "two passed managed content peer cohorts",
+    "live coordinator consensus",
+    "generated Apple ABI",
+    "Swift host selection",
+    "three-application acceptance",
+    "global remote ACK"
+  ]
+}

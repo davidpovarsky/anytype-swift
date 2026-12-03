@@ -35,7 +35,7 @@ struct SettingsRow<Content: View>: View {
         content
             .frame(height: 48)
             .padding(.horizontal, 16)
-            .if(showDivider) { $0.newDivider(leadingPadding: leadingPadding) }
+            .if(showDivider, transform: { $0.newDivider(leadingPadding: leadingPadding) })
     }
 }
 

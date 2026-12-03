@@ -46,6 +46,10 @@ final class PinkhaHanlinSelectionControls: UIStackView {
         hanlinButton.isHidden = !available
     }
 
+    func setMiniAppsAvailable(_ available: Bool) {
+        miniAppsButton.isHidden = !available
+    }
+
     func setSelectionPresent(_ present: Bool) {
         hanlinButton.isEnabled = present
         miniAppsButton.isEnabled = present

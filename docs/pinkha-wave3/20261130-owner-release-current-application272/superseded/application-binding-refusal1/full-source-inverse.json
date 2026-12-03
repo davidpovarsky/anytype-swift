@@ -1,0 +1,118 @@
+{
+  "schema": "pinkha-owner-release-application-source-inverse-v1",
+  "basisCommit": "9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+  "pairs": [
+    {
+      "path": "Tools/OwnerRelease/run_owner_release.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 46621,
+        "sha256": "cb3da8fd37e19bd5df15aaa315c3f6d884c9a4e139d1f4b2294a7be0bfc411f4",
+        "gitBlob": "7040a81769e34becf082b124d0eaf8364196fb01"
+      },
+      "after": {
+        "bytes": 50871,
+        "sha256": "b66763c3cfc9dda1e9275e73515619f56f89a80ec551b9d54ad1de35b0283af2",
+        "gitBlob": "6b93903da0c8193952c6198291253eb6b8418f14"
+      },
+      "operations": [
+        {
+          "before": "XCODE=\"Xcode 27.0\\nBuild version 27A266a\\n\"\n",
+          "after": "XCODE=\"Xcode 27.0\\nBuild version 27A266a\\n\"\nAPPLICATION_RELEASE_SHA=\"12e5128b926870453fc34097185aa6d16d7c8e82d33deadaf0a40f44cfe45fb2\"\n",
+          "purpose": "Keep historical Xcode literal and pin one current Application input seam"
+        },
+        {
+          "before": "        self.commands.environment.update(self.native_build_environment)\n",
+          "after": "        self.commands.environment.update(self.native_build_environment)\n        self.application_mode=request.get(\"sourceMode\")==\"application-v1\"\n        if self.application_mode:\n            require(os.environ.get(\"DEVELOPER_DIR\")==request[\"toolchain\"][\"developerDir\"],\n                    \"Explicit current Release parent developer selection required\")\n            self.commands.environment.update(DEVELOPER_DIR=request[\"toolchain\"][\"developerDir\"],\n                                             PYTHONDONTWRITEBYTECODE=\"1\")\n",
+          "purpose": "Explicit current-only parent/child developer and no-bytecode environment"
+        },
+        {
+          "before": "        if Path(str(argv[0])).name==\"xcodebuild\":\n",
+          "after": "        if self.application_mode:\n            require(self.commands.environment.get(\"DEVELOPER_DIR\")==self.application_module.TOOLCHAIN[\"developerDir\"]\n                    and self.commands.environment.get(\"PYTHONDONTWRITEBYTECODE\")==\"1\",\n                    \"Current Release command environment changed\")\n        if Path(str(argv[0])).name==\"xcodebuild\":\n",
+          "purpose": "Retain fixed environment on every current-mode command"
+        },
+        {
+          "before": "and set(self.commands.environment).issubset(BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)),",
+          "after": "and set(self.commands.environment).issubset(BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)\n                        |({\"PYTHONDONTWRITEBYTECODE\"} if self.application_mode else set())),",
+          "purpose": "Only current-mode no-bytecode environment key is added"
+        },
+        {
+          "before": "    execution.run([sys.executable,importer,\"--check\"],label+\"-sdk-check\",90)\n",
+          "after": "    if execution.application_mode:\n        execution.release_application.check_sdk(label)\n    else:\n        execution.run([sys.executable,importer,\"--check\"],label+\"-sdk-check\",90)\n",
+          "purpose": "Use original application-v1 --check on exact physical SDK; keep packages-v1 intact"
+        },
+        {
+          "before": "    admission=module(request[\"controls\"][\"currentProductAdmission\"][\"path\"],ADMISSION_SHA,\"release_existing_product_admission\")\n    raw_contract=request[\"qualifiedProducts\"][\"contract\"]\n    K.exact_ref(raw_contract,pulse)\n    accepted=admission.admit(raw_contract[\"path\"],raw_contract[\"sha256\"],pulse)\n",
+          "after": "    raw_contract=request[\"qualifiedProducts\"][\"contract\"]\n    K.exact_ref(raw_contract,pulse)\n    if execution.application_mode:\n        accepted=execution.application_module.admit(sys.modules[__name__],execution,request)\n    else:\n        admission=module(request[\"controls\"][\"currentProductAdmission\"][\"path\"],ADMISSION_SHA,\"release_existing_product_admission\")\n        accepted=admission.admit(raw_contract[\"path\"],raw_contract[\"sha256\"],pulse)\n",
+          "purpose": "Keep historical product gate, add exact Common Application-only input admission"
+        },
+        {
+          "before": "    require(current[\"files\"][K.LOCK_PATH][\"sha256\"]==accepted[\"proof\"][\"main56\"][\"generatedLock\"][\"sha256\"],\n            \"Genuine qualified Main56 output must already be committed before the fixed Release resolver\")\n",
+          "after": "    generated_lock=(accepted[\"proof\"][\"applicationResolution\"][\"generatedLock\"] if execution.application_mode\n                    else accepted[\"proof\"][\"main56\"][\"generatedLock\"])\n    require(current[\"files\"][K.LOCK_PATH][\"sha256\"]==generated_lock[\"sha256\"],\n            \"Genuine qualified resolver output must already be committed before the fixed Release resolver\")\n    if execution.application_mode:\n        require(K.read(execution.source/K.LOCK_PATH,4*MIB,pulse)==execution.release_application.lock_raw,\n                \"Whole committed current Application resolver output differs\")\n",
+          "purpose": "Explicit genuine Application lock branch, no Main56 relabel or authored seed"
+        },
+        {
+          "before": "    resolution=accepted[\"custody\"].json(accepted[\"receipt\"][\"main56Resolution\"])\n    original_spec=accepted[\"custody\"].json(resolution[\"approvedInputSpecification\"])\n    helper=module(request[\"controls\"][\"appHelper\"][\"path\"],APP_HELPER_SHA,\"release_original_full56_helper\")\n    helper.SOURCE=execution.source\n    helper.APP_DERIVED=execution.root/\"dependency-work\"\n    helper.EVIDENCE=execution.root/\"original-main56\"\n    helper.MAIN56_INPUTS=original_spec\n    helper.RESOLVED_LOCK_SHA=current[\"files\"][K.LOCK_PATH][\"sha256\"]\n    helper.DEADLINE=execution.budget.deadline\n    # Original whole checkout_proof/package_rows/validate_main56/read_regular/\n    # physical/remaining/write remain unchanged. Only original command transport\n    # is bound to the same sole73bb owner, with original names/argv retained.\n    helper.text_command=lambda name,argv: execution.text(argv,name,60)\n    helper.APP_DERIVED.mkdir(mode=0o700)\n    execution.app_helper=helper\n",
+          "after": "    if execution.application_mode:\n        K.exact_ref(request[\"controls\"][\"appHelper\"],pulse)\n        execution.application_module.whole(K.read(request[\"controls\"][\"appHelper\"][\"path\"],2*MIB,pulse),\n                                           execution.application_module.HELPER)\n        (execution.root/\"dependency-work\").mkdir(mode=0o700)\n        proof.update(sourceMode=\"application-v1\",historicalMain56Claimed=False,\n                     originalProductReceipt=accepted[\"contract\"][\"app\"][\"receipt\"],\n                     currentApplicationInputDerivation=accepted[\"releaseInputDerivation\"])\n    else:\n        resolution=accepted[\"custody\"].json(accepted[\"receipt\"][\"main56Resolution\"])\n        original_spec=accepted[\"custody\"].json(resolution[\"approvedInputSpecification\"])\n        helper=module(request[\"controls\"][\"appHelper\"][\"path\"],APP_HELPER_SHA,\"release_original_full56_helper\")\n        helper.SOURCE=execution.source\n        helper.APP_DERIVED=execution.root/\"dependency-work\"\n        helper.EVIDENCE=execution.root/\"original-main56\"\n        helper.MAIN56_INPUTS=original_spec\n        helper.RESOLVED_LOCK_SHA=current[\"files\"][K.LOCK_PATH][\"sha256\"]\n        helper.DEADLINE=execution.budget.deadline\n        # Original whole checkout_proof/package_rows/validate_main56/read_regular/\n        # physical/remaining/write remain unchanged. Only original command transport\n        # is bound to the same sole73bb owner, with original names/argv retained.\n        helper.text_command=lambda name,argv: execution.text(argv,name,60)\n        helper.APP_DERIVED.mkdir(mode=0o700)\n        execution.app_helper=helper\n",
+          "purpose": "Preserve whole Main56 setup only in legacy branch; call unchanged Application checkout method separately"
+        },
+        {
+          "before": "    require(version+\"\\n\"==XCODE,\"Reviewed installed Xcode identity changed\")\n",
+          "after": "    expected_xcode=request[\"toolchain\"][\"xcodeVersion\"] if execution.application_mode else XCODE\n    require(version+\"\\n\"==expected_xcode,\"Reviewed installed Xcode identity changed\")\n    if execution.application_mode:\n        execution.release_application.actual_toolchain(version)\n",
+          "purpose": "Observe actual current 27.2/Swift6.4.2/physical tools/device SDK; preserve historical gate"
+        },
+        {
+          "before": "    allowed=BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)\n",
+          "after": "    allowed=BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)|({\"PYTHONDONTWRITEBYTECODE\"} if execution.application_mode else set())\n",
+          "purpose": "Preserve current-only no-bytecode selector through effective settings read"
+        },
+        {
+          "before": "    raw=json.dumps({k:request[k] for k in fields},sort_keys=True,separators=(\",\",\":\")).encode()\n",
+          "after": "    if request.get(\"sourceMode\")==\"application-v1\":\n        fields+=(\"sourceMode\",\"toolchain\",\"releaseApplication\",\"controls\")\n    raw=json.dumps({k:request[k] for k in fields},sort_keys=True,separators=(\",\",\":\")).encode()\n",
+          "purpose": "Bind all Application source/toolchain/relocation/control identity across Release phases"
+        },
+        {
+          "before": "    profile_preflight=preflight(execution,request);receipt[\"profilePreflight\"]=profile_preflight\n",
+          "after": "    profile_preflight=preflight(execution,request);receipt[\"profilePreflight\"]=profile_preflight\n    if execution.application_mode:\n        receipt.update(sourceMode=\"application-v1\",historicalMain56Claimed=False,\n                       applicationToolchain=execution.release_application.toolchain)\n",
+          "purpose": "Retain actual current Release toolchain separately from historical generation"
+        },
+        {
+          "before": "          \"-onlyUsePackageVersionsFromResolvedFile\"],\"release-full56-resolve\",request[\"limits\"][\"resolveSeconds\"])\n        lock=execution.source/K.LOCK_PATH\n        require(K.file_ref(lock)[\"sha256\"]==execution.app_helper.RESOLVED_LOCK_SHA,\n                \"Release resolver changed the actual qualified full56 lock; stop before compilation\")\n        execution.app_helper.checkout_proof(\"before-release\")\n        receipt[\"beforeReleaseCheckouts\"]=K.file_ref(execution.app_helper.EVIDENCE/\"main56-checkouts-before-release.json\")\n",
+          "after": "          \"-onlyUsePackageVersionsFromResolvedFile\"],\n          \"release-application-resolve\" if execution.application_mode else \"release-full56-resolve\",request[\"limits\"][\"resolveSeconds\"])\n        lock=execution.source/K.LOCK_PATH\n        lock_sha=execution.release_application.resolved_lock_sha if execution.application_mode else execution.app_helper.RESOLVED_LOCK_SHA\n        require(K.file_ref(lock)[\"sha256\"]==lock_sha,\n                \"Release resolver changed the actual qualified lock; stop before compilation\")\n        if execution.application_mode:\n            receipt[\"beforeReleaseCheckouts\"]=execution.release_application.checkouts(\"after-resolve\")\n            receipt[\"packageApprovalsBefore\"]=execution.release_application.public_approvals(\"before-archive\")\n        else:\n            execution.app_helper.checkout_proof(\"before-release\")\n            receipt[\"beforeReleaseCheckouts\"]=K.file_ref(execution.app_helper.EVIDENCE/\"main56-checkouts-before-release.json\")\n",
+          "purpose": "Same fixed resolver argv; genuine 78/1 physical checkouts and existing precise public trust"
+        },
+        {
+          "before": "        execution.app_helper.checkout_proof(\"after-release\")\n        receipt[\"afterReleaseCheckouts\"]=K.file_ref(execution.app_helper.EVIDENCE/\"main56-checkouts-after-release.json\")\n",
+          "after": "        if execution.application_mode:\n            receipt[\"afterReleaseCheckouts\"]=execution.release_application.checkouts(\"after-app\")\n            receipt[\"packageApprovalsAfter\"]=execution.release_application.public_approvals(\"after-archive\")\n        else:\n            execution.app_helper.checkout_proof(\"after-release\")\n            receipt[\"afterReleaseCheckouts\"]=K.file_ref(execution.app_helper.EVIDENCE/\"main56-checkouts-after-release.json\")\n",
+          "purpose": "Retain original post-archive whole graph check and current public-approval recheck"
+        },
+        {
+          "before": "    bound_native_environment(request)  # Refuse absent/different selectors before output/locks/children.\n",
+          "after": "    bound_native_environment(request)  # Refuse absent/different selectors before output/locks/children.\n    require(request.get(\"sourceMode\",\"packages-v1\") in (\"packages-v1\",\"application-v1\"),\"Explicit supported Release input mode\")\n    application_module=None\n    if request.get(\"sourceMode\")==\"application-v1\":\n        application_module=module(Path(__file__).with_name(\"release_application_inputs.py\"),APPLICATION_RELEASE_SHA,\n                                  \"owner_release_current_application_inputs\")\n        application_module.validate_request(request)\n        require(os.environ.get(\"DEVELOPER_DIR\")==request[\"toolchain\"][\"developerDir\"],\n                \"Explicit current Release parent developer selection required before admission\")\n",
+          "purpose": "Current-mode source/identity gate before output, locks or children"
+        },
+        {
+          "before": "    execution=Execution(owner,budget,root,source)\n    execution.bind_environment(request)\n",
+          "after": "    execution=Execution(owner,budget,root,source)\n    execution.application_module=application_module\n    execution.bind_environment(request)\n",
+          "purpose": "Bind exact helper without replacing original process owner"
+        }
+      ]
+    }
+  ],
+  "additions": [
+    {
+      "path": "Tools/OwnerRelease/release_application_inputs.py",
+      "mode": "100644",
+      "bytes": 21875,
+      "sha256": "12e5128b926870453fc34097185aa6d16d7c8e82d33deadaf0a40f44cfe45fb2",
+      "gitBlob": "c19c6a08bf63aa16cdcd48ce712c213710a81824"
+    }
+  ],
+  "qualification": {
+    "forwardWhole": true,
+    "reverseWhole": true,
+    "AST": "PASS_SOURCE_PARSE_ONLY",
+    "candidateImports": 0,
+    "runtime": "NOT_RUN"
+  }
+}

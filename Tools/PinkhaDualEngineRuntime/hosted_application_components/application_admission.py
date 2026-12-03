@@ -1,6 +1,6 @@
 """Current Application products for original C–F component profiles.
 
-This explicit path consumes the literal 15b0/d82f receipt and six stage copies.
+This explicit path consumes the literal 6dfc/d82f receipt and six stage copies.
 It does not turn that receipt into build16, 9b, packages-v1 or a NativeUI build.
 """
 from __future__ import annotations
@@ -95,6 +95,7 @@ def admit(contract_path, expected_sha, pulse, controls, specification, cohort):
         "appOrigin": origin, "sourceCommit": receipt["sourceCommit"], "sourceTree": receipt["sourceTree"],
         "moduleTrees": modules["moduleTrees"], "sourceMode": "application-v1", "applicationResolution": resolution,
         "stageCopies": state["stageCopies"], "compilerInputs": compiler, "nativeAndGenerated": native,
+        "toolchain": state["toolchain"],
         "sdk": {"revision": receipt["sdkRevision"], "originalInputJoin": state["inputJoin"],
                 "materialization": receipt["currentApplicationMaterialization"],
                 "originalOwnedCommands": state["originalOwnedCommands"]},

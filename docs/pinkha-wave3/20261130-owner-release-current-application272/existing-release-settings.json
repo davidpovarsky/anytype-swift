@@ -1,0 +1,143 @@
+{
+  "schema": "pinkha-existing-owner-release-settings-source-v1",
+  "sourceBasis": "9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+  "sourceUnchangedSincePrimaryReadAt": "709c30f05300fa7778ca4acb5cac329badcc091b",
+  "sourceContinuityAuthority": "Root explicitly confirmed product/SDK/.github/fastlane roots unchanged at9b2d",
+  "pbxPath": "Anytype.xcodeproj/project.pbxproj",
+  "pbx": {
+    "bytes": 164434,
+    "sha256": "f4da3e7e6885c6a943bdd92d3aca3774011b92e80188ca0903c0a894a5aa9891",
+    "gitBlob": "a680f42634ae298369a63733bccbba94b0a55292"
+  },
+  "releaseTargets": [
+    {
+      "target": "Anytype",
+      "configurationID": "FAB500022F112300006805CC",
+      "values": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "CODE_SIGN_IDENTITY": "\"iPhone Distribution\"",
+        "PROVISIONING_PROFILE_SPECIFIER": "\"\"",
+        "CURRENT_PROJECT_VERSION": "0",
+        "MARKETING_VERSION": "0.49.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "\"$(PINKHA_OWNER_APP_BUNDLE_ID)\"",
+        "DEVELOPMENT_TEAM": "\"$(PINKHA_OWNER_TEAM_ID)\"",
+        "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+        "CODE_SIGN_ENTITLEMENTS": "Config/Signing/AnytypeOwnerRelease.entitlements",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "\"$(inherited) PINKHA_DUAL_ENGINE_RUNTIME PINKHA_NATIVE_DERIVED PINKHA_NATIVE_T5_LOOKUP_V1 PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1\"",
+        "TARGETED_DEVICE_FAMILY": "\"1,2\""
+      },
+      "wholeBlock": "\t\tFAB500022F112300006805CC /* Release-MiniAppsOwner */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;\n\t\t\t\tASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;\n\t\t\t\tBUILD_APP_URL_SCHEME = \"prod-anytype\";\n\t\t\t\tBUNDLE_NAME = \"$(TARGET_NAME)\";\n\t\t\t\tCODE_SIGN_ENTITLEMENTS = Config/Signing/AnytypeOwnerRelease.entitlements;\n\t\t\t\tCODE_SIGN_IDENTITY = \"iPhone Distribution\";\n\t\t\t\tCODE_SIGN_STYLE = Automatic;\n\t\t\t\tCURRENT_PROJECT_VERSION = 0;\n\t\t\t\tDEVELOPMENT_ASSET_PATHS = \"Anytype/Resources/Preview\\\\ Content\";\n\t\t\t\tDEVELOPMENT_TEAM = \"$(PINKHA_OWNER_TEAM_ID)\";\n\t\t\t\tENABLE_BITCODE = NO;\n\t\t\t\tENABLE_PREVIEWS = YES;\n\t\t\t\tENABLE_TESTING_SEARCH_PATHS = NO;\n\t\t\t\tFRAMEWORK_SEARCH_PATHS = (\n\t\t\t\t\t\"$(inherited)\",\n\t\t\t\t\t\"$(PROJECT_DIR)\",\n\t\t\t\t\t\"$(PROJECT_DIR)/Dependencies/Middleware\",\n\t\t\t\t);\n\t\t\t\tGOOGLE_SERVICE_INFO_PLIST = \"$(SRCROOT)/$(PROJECT_NAME)/Supporting files/GoogleServices/GoogleService-Info-Anytype-Release.plist\";\n\t\t\t\tHEADER_SEARCH_PATHS = \"$(inherited)\";\n\t\t\t\tINFOPLIST_FILE = \"Anytype/Supporting files/Info.plist\";\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 27.0;\n\t\t\t\tLD_RUNPATH_SEARCH_PATHS = (\n\t\t\t\t\t\"$(inherited)\",\n\t\t\t\t\t\"@executable_path/Frameworks\",\n\t\t\t\t);\n\t\t\t\tMARKETING_VERSION = 0.49.0;\n\t\t\t\tOTHER_LDFLAGS = \"-ObjC\";\n\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = \"$(PINKHA_OWNER_APP_BUNDLE_ID)\";\n\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = \"\";\n\t\t\t\tSENTRY_ENV = production;\n\t\t\t\tSUPPORTS_MACCATALYST = NO;\n\t\t\t\tSUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;\n\t\t\t\tSWIFT_APPROACHABLE_CONCURRENCY = NO;\n\t\t\t\tSWIFT_USE_INTEGRATED_DRIVER = YES;\n\t\t\t\tTARGETED_DEVICE_FAMILY = \"1,2\";\n\t\t\t\tVERSIONING_SYSTEM = \"apple-generic\";\n\t\t\t\tSWIFT_ACTIVE_COMPILATION_CONDITIONS = \"$(inherited) PINKHA_DUAL_ENGINE_RUNTIME PINKHA_NATIVE_DERIVED PINKHA_NATIVE_T5_LOOKUP_V1 PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1\";\n\t\t\t};\n\t\t\tname = \"Release-MiniAppsOwner\";\n\t\t};",
+      "blockPin": {
+        "bytes": 1927,
+        "sha256": "7dc24e0136d40e3b46bec11c402bdcdaa2fcd7deed23c488866cbc139a88021e",
+        "gitBlob": "9ff3979159e035c3a9a107d9ddf644a6c4a54b13"
+      }
+    },
+    {
+      "target": "AnytypeNotificationServiceExtension",
+      "configurationID": "FAB500042F112300006805CC",
+      "values": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "CODE_SIGN_IDENTITY": "\"iPhone Distribution\"",
+        "PROVISIONING_PROFILE_SPECIFIER": "\"\"",
+        "CURRENT_PROJECT_VERSION": "0",
+        "MARKETING_VERSION": "0.49.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "\"$(PINKHA_OWNER_NOTIFICATION_BUNDLE_ID)\"",
+        "DEVELOPMENT_TEAM": "\"$(PINKHA_OWNER_TEAM_ID)\"",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
+        "CODE_SIGN_ENTITLEMENTS": "Config/Signing/AnytypeNotificationOwner.entitlements",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS": null,
+        "TARGETED_DEVICE_FAMILY": "\"1,2\""
+      },
+      "wholeBlock": "\t\tFAB500042F112300006805CC /* Release-MiniAppsOwner */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tALWAYS_SEARCH_USER_PATHS = NO;\n\t\t\t\tASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;\n\t\t\t\tCLANG_ANALYZER_NONNULL = YES;\n\t\t\t\tCLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;\n\t\t\t\tCLANG_CXX_LANGUAGE_STANDARD = \"gnu++20\";\n\t\t\t\tCLANG_ENABLE_MODULES = YES;\n\t\t\t\tCLANG_ENABLE_OBJC_ARC = YES;\n\t\t\t\tCLANG_ENABLE_OBJC_WEAK = YES;\n\t\t\t\tCLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;\n\t\t\t\tCLANG_WARN_BOOL_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_COMMA = YES;\n\t\t\t\tCLANG_WARN_CONSTANT_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;\n\t\t\t\tCLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;\n\t\t\t\tCLANG_WARN_DOCUMENTATION_COMMENTS = YES;\n\t\t\t\tCLANG_WARN_EMPTY_BODY = YES;\n\t\t\t\tCLANG_WARN_ENUM_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_INFINITE_RECURSION = YES;\n\t\t\t\tCLANG_WARN_INT_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;\n\t\t\t\tCLANG_WARN_OBJC_LITERAL_CONVERSION = YES;\n\t\t\t\tCLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;\n\t\t\t\tCLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;\n\t\t\t\tCLANG_WARN_RANGE_LOOP_ANALYSIS = YES;\n\t\t\t\tCLANG_WARN_STRICT_PROTOTYPES = YES;\n\t\t\t\tCLANG_WARN_SUSPICIOUS_MOVE = YES;\n\t\t\t\tCLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;\n\t\t\t\tCLANG_WARN_UNREACHABLE_CODE = YES;\n\t\t\t\tCLANG_WARN__DUPLICATE_METHOD_MATCH = YES;\n\t\t\t\tCODE_SIGN_ENTITLEMENTS = Config/Signing/AnytypeNotificationOwner.entitlements;\n\t\t\t\tCODE_SIGN_IDENTITY = \"iPhone Distribution\";\n\t\t\t\tCODE_SIGN_STYLE = Automatic;\n\t\t\t\tCOPY_PHASE_STRIP = NO;\n\t\t\t\tCURRENT_PROJECT_VERSION = 0;\n\t\t\t\tDEBUG_INFORMATION_FORMAT = \"dwarf-with-dsym\";\n\t\t\t\tDEVELOPMENT_TEAM = \"$(PINKHA_OWNER_TEAM_ID)\";\n\t\t\t\tENABLE_NS_ASSERTIONS = NO;\n\t\t\t\tENABLE_STRICT_OBJC_MSGSEND = YES;\n\t\t\t\tENABLE_USER_SCRIPT_SANDBOXING = YES;\n\t\t\t\tGCC_C_LANGUAGE_STANDARD = gnu17;\n\t\t\t\tGCC_NO_COMMON_BLOCKS = YES;\n\t\t\t\tGCC_WARN_64_TO_32_BIT_CONVERSION = YES;\n\t\t\t\tGCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;\n\t\t\t\tGCC_WARN_UNDECLARED_SELECTOR = YES;\n\t\t\t\tGCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;\n\t\t\t\tGCC_WARN_UNUSED_FUNCTION = YES;\n\t\t\t\tGCC_WARN_UNUSED_VARIABLE = YES;\n\t\t\t\tGENERATE_INFOPLIST_FILE = YES;\n\t\t\t\tINFOPLIST_FILE = AnytypeNotificationServiceExtension/Info.plist;\n\t\t\t\tINFOPLIST_KEY_CFBundleDisplayName = AnytypeNotificationServiceExtension;\n\t\t\t\tINFOPLIST_KEY_NSHumanReadableCopyright = \"Copyright \u00a9 2025 Anytype. All rights reserved.\";\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 17.0;\n\t\t\t\tLD_RUNPATH_SEARCH_PATHS = (\n\t\t\t\t\t\"$(inherited)\",\n\t\t\t\t\t\"@executable_path/Frameworks\",\n\t\t\t\t\t\"@executable_path/../../Frameworks\",\n\t\t\t\t);\n\t\t\t\tLOCALIZATION_PREFERS_STRING_CATALOGS = YES;\n\t\t\t\tMARKETING_VERSION = 0.49.0;\n\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = \"$(PINKHA_OWNER_NOTIFICATION_BUNDLE_ID)\";\n\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = \"\";\n\t\t\t\t\"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]\" = \"\";\n\t\t\t\tSDKROOT = iphoneos;\n\t\t\t\tSKIP_INSTALL = YES;\n\t\t\t\tSWIFT_COMPILATION_MODE = wholemodule;\n\t\t\t\tSWIFT_EMIT_LOC_STRINGS = YES;\n\t\t\t\tTARGETED_DEVICE_FAMILY = \"1,2\";\n\t\t\t\tVALIDATE_PRODUCT = YES;\n\t\t\t};\n\t\t\tname = \"Release-MiniAppsOwner\";\n\t\t};",
+      "blockPin": {
+        "bytes": 3151,
+        "sha256": "5453e0eb0fb1884c3a7ffd7929bea35a719bcd8d016cf2ae815f5f1d7a639668",
+        "gitBlob": "5d4f2081a3583e30c9142f4213fd170fc7595da5"
+      }
+    },
+    {
+      "target": "AnytypeShareExtension",
+      "configurationID": "FAB500052F112300006805CC",
+      "values": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "CODE_SIGN_IDENTITY": "\"iPhone Distribution\"",
+        "PROVISIONING_PROFILE_SPECIFIER": "\"\"",
+        "CURRENT_PROJECT_VERSION": "0",
+        "MARKETING_VERSION": "0.49.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "\"$(PINKHA_OWNER_SHARE_BUNDLE_ID)\"",
+        "DEVELOPMENT_TEAM": "\"$(PINKHA_OWNER_TEAM_ID)\"",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
+        "CODE_SIGN_ENTITLEMENTS": "Config/Signing/AnytypeShareOwner.entitlements",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS": null,
+        "TARGETED_DEVICE_FAMILY": "\"1,2\""
+      },
+      "wholeBlock": "\t\tFAB500052F112300006805CC /* Release-MiniAppsOwner */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tCLANG_CXX_LANGUAGE_STANDARD = \"gnu++20\";\n\t\t\t\tCODE_SIGN_ENTITLEMENTS = Config/Signing/AnytypeShareOwner.entitlements;\n\t\t\t\tCODE_SIGN_IDENTITY = \"iPhone Distribution\";\n\t\t\t\tCODE_SIGN_STYLE = Automatic;\n\t\t\t\tCURRENT_PROJECT_VERSION = 0;\n\t\t\t\tDEVELOPMENT_TEAM = \"$(PINKHA_OWNER_TEAM_ID)\";\n\t\t\t\tGENERATE_INFOPLIST_FILE = YES;\n\t\t\t\tINFOPLIST_FILE = AnytypeShareExtension/Info.plist;\n\t\t\t\tINFOPLIST_KEY_CFBundleDisplayName = AnytypeShareExtension;\n\t\t\t\tINFOPLIST_KEY_NSHumanReadableCopyright = \"Copyright \u00a9 2023 Anytype. All rights reserved.\";\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 17.0;\n\t\t\t\tLD_RUNPATH_SEARCH_PATHS = (\n\t\t\t\t\t\"$(inherited)\",\n\t\t\t\t\t\"@executable_path/Frameworks\",\n\t\t\t\t\t\"@executable_path/../../Frameworks\",\n\t\t\t\t);\n\t\t\t\tMARKETING_VERSION = 0.49.0;\n\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = \"$(PINKHA_OWNER_SHARE_BUNDLE_ID)\";\n\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = \"\";\n\t\t\t\t\"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]\" = \"\";\n\t\t\t\tSKIP_INSTALL = YES;\n\t\t\t\tSWIFT_EMIT_LOC_STRINGS = YES;\n\t\t\t\tTARGETED_DEVICE_FAMILY = \"1,2\";\n\t\t\t};\n\t\t\tname = \"Release-MiniAppsOwner\";\n\t\t};",
+      "blockPin": {
+        "bytes": 1196,
+        "sha256": "363355f85811bfdf0151dacd939f3654cb82cffcffa13c42233c585614caaa30",
+        "gitBlob": "024270533c32511213e0ad1ebb76e5fbeb57bcb5"
+      }
+    },
+    {
+      "target": "AnytypeWidgetExtension",
+      "configurationID": "FAB500062F112300006805CC",
+      "values": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "CODE_SIGN_IDENTITY": "\"iPhone Distribution\"",
+        "PROVISIONING_PROFILE_SPECIFIER": "\"\"",
+        "CURRENT_PROJECT_VERSION": "0",
+        "MARKETING_VERSION": "0.49.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "\"$(PINKHA_OWNER_WIDGET_BUNDLE_ID)\"",
+        "DEVELOPMENT_TEAM": "\"$(PINKHA_OWNER_TEAM_ID)\"",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
+        "CODE_SIGN_ENTITLEMENTS": null,
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS": null,
+        "TARGETED_DEVICE_FAMILY": "\"1,2\""
+      },
+      "wholeBlock": "\t\tFAB500062F112300006805CC /* Release-MiniAppsOwner */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;\n\t\t\t\tASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;\n\t\t\t\tCLANG_CXX_LANGUAGE_STANDARD = \"gnu++20\";\n\t\t\t\tCODE_SIGN_IDENTITY = \"iPhone Distribution\";\n\t\t\t\tCODE_SIGN_STYLE = Automatic;\n\t\t\t\tCURRENT_PROJECT_VERSION = 0;\n\t\t\t\tDEVELOPMENT_TEAM = \"$(PINKHA_OWNER_TEAM_ID)\";\n\t\t\t\tGENERATE_INFOPLIST_FILE = YES;\n\t\t\t\tINFOPLIST_FILE = AnytypeWidget/Info.plist;\n\t\t\t\tINFOPLIST_KEY_CFBundleDisplayName = AnytypeWidget;\n\t\t\t\tINFOPLIST_KEY_NSHumanReadableCopyright = \"Copyright \u00a9 2022 Anytype. All rights reserved.\";\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 17.0;\n\t\t\t\tLD_RUNPATH_SEARCH_PATHS = (\n\t\t\t\t\t\"$(inherited)\",\n\t\t\t\t\t\"@executable_path/Frameworks\",\n\t\t\t\t\t\"@executable_path/../../Frameworks\",\n\t\t\t\t);\n\t\t\t\tMARKETING_VERSION = 0.49.0;\n\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = \"$(PINKHA_OWNER_WIDGET_BUNDLE_ID)\";\n\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = \"\";\n\t\t\t\tSKIP_INSTALL = YES;\n\t\t\t\tSUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;\n\t\t\t\tSWIFT_EMIT_LOC_STRINGS = YES;\n\t\t\t\tTARGETED_DEVICE_FAMILY = \"1,2\";\n\t\t\t};\n\t\t\tname = \"Release-MiniAppsOwner\";\n\t\t};",
+      "blockPin": {
+        "bytes": 1236,
+        "sha256": "1215fe9b23aa2496f8bb55732aae894d2d2be05c801de0e1a36a11dae7b48948",
+        "gitBlob": "a33dcf2f29bbf8036f2850880381f09eb57bcfc1"
+      }
+    }
+  ],
+  "ownerDeclaration": {
+    "path": "Tools/MiniApps/owner-signing.json",
+    "bytes": 770,
+    "sha256": "5af50c83629bbf718a64642045ac40680a302a74543ed55dcd0bba4d6752ef0f",
+    "gitBlob": "c6df224ea7bacc3665a2f70475e081ed22ecb394",
+    "body": {
+      "schema_version": 1,
+      "status": "PENDING_APPLE_GRANT",
+      "configuration": "Debug-MiniAppsOwner",
+      "team_id": "NA6HPWARQ2",
+      "bundle_ids": {
+        "Anytype": "io.anytype.app.NA6HPWARQ2",
+        "AnytypeShareExtension": "io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+        "AnytypeNotificationServiceExtension": "io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+        "AnytypeWidgetExtension": "io.anytype.app.NA6HPWARQ2.homewidget"
+      },
+      "native_app_group": "group.io.anytype.app.NA6HPWARQ2",
+      "shared_app_group": "group.com.itorah.shared",
+      "registration_audit_run_id": "45279009510",
+      "profile_evidence_run_id": null,
+      "release_configuration": "Release-MiniAppsOwner",
+      "simulator_qualification": "AD_HOC_ENTITLEMENTS_AND_REAL_OS_CONTAINERS_REQUIRED"
+    }
+  },
+  "upstreamExportOptions": {
+    "path": "Distribution/ExportOptions.plist",
+    "bytes": 279,
+    "sha256": "4af09b7aa1aa96887524b2a983e5f57377f7e1b25c03182d86c5e3b43b2563df",
+    "gitBlob": "b8650f1a916667d00c038a744e075344850d8161",
+    "usableForOwnerActivation": false,
+    "reason": "Literal MyTeam/app-store upstream template; original OwnerRelease requires owner team, manual four-profile UUID map and app-store-connect."
+  },
+  "newVersionSelected": null,
+  "newBuildSelected": null,
+  "manualProfilesApplied": false,
+  "candidateBundleIsFinal": false,
+  "runtime": "NOT_RUN"
+}

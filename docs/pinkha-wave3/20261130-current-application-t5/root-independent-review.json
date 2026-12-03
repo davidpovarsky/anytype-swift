@@ -1,0 +1,449 @@
+{
+  "schema": "root-current-application-t5-review-v1",
+  "status": "PASS_SOURCE_ONLY_CURRENT_APPLICATION_T5",
+  "indexGitBlob": "2e18c41c5fa6bfa7858f92469a13bb402a3de4fb",
+  "payloads": 77,
+  "payloadBytes": 1570533,
+  "sourcePairs": [
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/account_context.py",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_context.py",
+      "before": {
+        "bytes": 19022,
+        "gitBlob": "9c6bf2d6a04c3540e8f41ed6757d08599d3ae8fd",
+        "sha256": "22ad2ebfd9ab1dc10ddd5c0a33f1d0150358d911b292ebe41ceb92ed52e0c0c6"
+      },
+      "after": {
+        "bytes": 18899,
+        "gitBlob": "118731f64c2f858648dfefb829c427a9d67a1bfc",
+        "sha256": "6ce9fa4125a55135645bf646050bb584ad7b361e65ab66f86ca65f22a56d787d"
+      },
+      "splices": 17,
+      "wholeForwardReverse": true,
+      "declarations": {
+        "whole": [
+          "application_control_rows",
+          "checked_source",
+          "decode",
+          "git_blob",
+          "mac_memory",
+          "physical",
+          "put",
+          "relative",
+          "require",
+          "sha",
+          "source_module",
+          "stable",
+          "write"
+        ],
+        "changed": [
+          "environment",
+          "manifest",
+          "native_ui_reader",
+          "request_input",
+          "safe_environment"
+        ],
+        "removed": [],
+        "added": []
+      }
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/run.py",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/run.py",
+      "before": {
+        "bytes": 26627,
+        "gitBlob": "04462486d4b90620e0c27eca04fb2fe09b7edf8d",
+        "sha256": "a66469856b4ccb94c609348f68e98b9643964c695df4806151097904fdd4ed22"
+      },
+      "after": {
+        "bytes": 30108,
+        "gitBlob": "de1e7d8af13114728c0dbd368335e025ac98f8e8",
+        "sha256": "a14043d564e5bb3ed4c94e19759d6f708405fedd887d6be16c9732a54cbf2fd8"
+      },
+      "splices": 35,
+      "wholeForwardReverse": true,
+      "declarations": {
+        "whole": [
+          "deadline",
+          "fault",
+          "interrupted",
+          "retained_controls"
+        ],
+        "changed": [
+          "allocation_envelope",
+          "inspect",
+          "main",
+          "run"
+        ],
+        "removed": [
+          "selected_runtime",
+          "source_contract_for_lane"
+        ],
+        "added": [
+          "selected_originals"
+        ]
+      }
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_t5/profile.py",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_profile.py",
+      "before": {
+        "bytes": 8915,
+        "gitBlob": "a9b116b5df2502f3e7afdb152d60f13f6e4ab5cd",
+        "sha256": "910daf1d126bf747ba17b57e675b0a3b9e04855fa4b1cf66d949e602d41ef998"
+      },
+      "after": {
+        "bytes": 12662,
+        "gitBlob": "ea4d6508d1e9037c3f60b2cdaaaf7603fa9ffddc",
+        "sha256": "738b84fac2a5126dc64d330b8adc06e798a1b08e28de164ac17b18b506dd353d"
+      },
+      "splices": 7,
+      "wholeForwardReverse": true,
+      "declarations": {
+        "whole": [
+          "digest",
+          "require",
+          "strict_json"
+        ],
+        "changed": [
+          "activation",
+          "qualify_final"
+        ],
+        "removed": [],
+        "added": []
+      }
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_t5/t5_originals.py",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_originals.py",
+      "before": {
+        "bytes": 6756,
+        "gitBlob": "9c53c65327e568ab5210a1c1c335d86a0d59c19b",
+        "sha256": "6f57f5d4d012f98affd8335312eeff0fea2a71d561f6ea3ba1b160ae1e36a9ac"
+      },
+      "after": {
+        "bytes": 6759,
+        "gitBlob": "bc31379d9c66ccd8d5b15434263880ae27aaa9d7",
+        "sha256": "cd4100c8af61119c511346091443d0632d7b2061fa8eebba1a3cc5238e04a3f7"
+      },
+      "splices": 1,
+      "wholeForwardReverse": true,
+      "declarations": {
+        "whole": [
+          "bind_runtime",
+          "constants",
+          "install"
+        ],
+        "changed": [],
+        "removed": [],
+        "added": []
+      }
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_t5/publication.py",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/publication.py",
+      "before": {
+        "bytes": 12175,
+        "gitBlob": "bd483c873f9fb4f850c19ee8cb55509bc8cbd796",
+        "sha256": "bbdcb6cd24ea4f0a1629692cd86f74df0dacd47d078efe4d7dbcd1de77e00d5b"
+      },
+      "after": {
+        "bytes": 12178,
+        "gitBlob": "01173a7682e13e66500c6c536d8d0b2821cf46cc",
+        "sha256": "16d3e5acad9170a14d624bd447cf952b68ac47ad55a701f0943baf0f1ee8028e"
+      },
+      "splices": 1,
+      "wholeForwardReverse": true,
+      "declarations": {
+        "whole": [
+          "account_scope",
+          "canonical",
+          "credential_inventory",
+          "encrypt_private",
+          "original_allowed_files",
+          "preflight",
+          "private_json",
+          "publish"
+        ],
+        "changed": [],
+        "removed": [],
+        "added": []
+      }
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_t5/original_sources.json",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/original_sources.json",
+      "before": {
+        "bytes": 3855,
+        "gitBlob": "4ca46994d65104831c5fb3f1e912b04b73278469",
+        "sha256": "1807a0aab8d76b53691a9e97a58339c251263a8f42377ef6d5f7166ed855df77"
+      },
+      "after": {
+        "bytes": 10986,
+        "gitBlob": "c9f165811fe92a5b6bd26e65cfa96f33fa13a3ee",
+        "sha256": "338d7aaf4ef8233560a6fd1693221299dfe9c1e4b52bb2bf7ca89104f5b55963"
+      },
+      "splices": 3,
+      "wholeForwardReverse": true,
+      "declarations": {}
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_t5/custody_crypto.mjs",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/custody_crypto.mjs",
+      "before": {
+        "bytes": 26407,
+        "gitBlob": "41f0dd2bb2bbafa551ae68369c79906c2dbd3990",
+        "sha256": "469ec4884cb377972265b2b58bc6fd1ef7db757a050b5204019ae00b64f3af0a"
+      },
+      "after": {
+        "bytes": 26407,
+        "gitBlob": "41f0dd2bb2bbafa551ae68369c79906c2dbd3990",
+        "sha256": "469ec4884cb377972265b2b58bc6fd1ef7db757a050b5204019ae00b64f3af0a"
+      },
+      "splices": 0,
+      "wholeForwardReverse": true,
+      "declarations": {}
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_t5/recipient-public.pem",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/recipient-public.pem",
+      "before": {
+        "bytes": 625,
+        "gitBlob": "6639a443c00a1bf74ee7848ff18ae08a7445013f",
+        "sha256": "47a137c28c8564ba8c913b00db9a9e47e5669092b7112e10adfec59949cf6853"
+      },
+      "after": {
+        "bytes": 625,
+        "gitBlob": "6639a443c00a1bf74ee7848ff18ae08a7445013f",
+        "sha256": "47a137c28c8564ba8c913b00db9a9e47e5669092b7112e10adfec59949cf6853"
+      },
+      "splices": 0,
+      "wholeForwardReverse": true,
+      "declarations": {}
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/requests/current-account.json",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/requests/current-t5.json",
+      "before": {
+        "bytes": 26924,
+        "gitBlob": "65b179fd6fb21e16f63a661a3af6542dedd48625",
+        "sha256": "115cbcb9dd4dbc8b8a8742c5f9163ac5df98f05f37c60583d677b58ac4ecd0ab"
+      },
+      "after": {
+        "bytes": 22465,
+        "gitBlob": "aa8ea77d8f1adccb1c2167ef851ece6d87276b7b",
+        "sha256": "9af575a927f41b48854ef2a09d57ce28b8276053ab5e13c112e7accf27811e59"
+      },
+      "splices": 24,
+      "wholeForwardReverse": true,
+      "declarations": {}
+    },
+    {
+      "beforePath": "Tools/PinkhaDualEngineRuntime/hosted_application_account_runtime/registration/pinkha-current-application-account-runtime.yml.inactive",
+      "afterPath": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/registration/pinkha-current-application-t5.yml.inactive",
+      "before": {
+        "bytes": 3270,
+        "gitBlob": "8ad6076be7ea756bbfa1e1e0306085c65a80ecf2",
+        "sha256": "2f490b3cd6bd471f75806fb8ffe6b8d59fbdaa57d93765831a6854e77f2d41f5"
+      },
+      "after": {
+        "bytes": 2642,
+        "gitBlob": "d4ccda2eace123fc9e8badc716b6704d20d25a86",
+        "sha256": "9cb4c7a0dfed29fe7903a4e8686fb2912a67f48f09d402be564e6ef626d6b3fa"
+      },
+      "splices": 9,
+      "wholeForwardReverse": true,
+      "declarations": {}
+    }
+  ],
+  "wholeAuthoredAdditions": [
+    {
+      "bytes": 15552,
+      "gitBlob": "699c9012d9a7ae8f54bb4bbb3eaba1832a3c45a6",
+      "inverse": "remove only this added namespace leaf",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/source-contract.json",
+      "sha256": "8c9ba279064ee3b49f87a0af416cad2456aaa80a930067f7c215f650c11f6395"
+    },
+    {
+      "bytes": 10200,
+      "gitBlob": "2baa0642990ebc2578fae3c91f8f9b65c4207b2c",
+      "inverse": "remove only this added namespace leaf",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_bridge.py",
+      "sha256": "b0b2e9b612881bac3303c3e2d35e873af3e8644a87a936c552beac7eec871c7f"
+    }
+  ],
+  "selected": [
+    {
+      "bytes": 26407,
+      "gitBlob": "41f0dd2bb2bbafa551ae68369c79906c2dbd3990",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/custody_crypto.mjs",
+      "sha256": "469ec4884cb377972265b2b58bc6fd1ef7db757a050b5204019ae00b64f3af0a",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 10986,
+      "gitBlob": "c9f165811fe92a5b6bd26e65cfa96f33fa13a3ee",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/original_sources.json",
+      "sha256": "338d7aaf4ef8233560a6fd1693221299dfe9c1e4b52bb2bf7ca89104f5b55963",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 12178,
+      "gitBlob": "01173a7682e13e66500c6c536d8d0b2821cf46cc",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/publication.py",
+      "sha256": "16d3e5acad9170a14d624bd447cf952b68ac47ad55a701f0943baf0f1ee8028e",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 625,
+      "gitBlob": "6639a443c00a1bf74ee7848ff18ae08a7445013f",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/recipient-public.pem",
+      "sha256": "47a137c28c8564ba8c913b00db9a9e47e5669092b7112e10adfec59949cf6853",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 2642,
+      "gitBlob": "d4ccda2eace123fc9e8badc716b6704d20d25a86",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/registration/pinkha-current-application-t5.yml.inactive",
+      "sha256": "9cb4c7a0dfed29fe7903a4e8686fb2912a67f48f09d402be564e6ef626d6b3fa",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 22465,
+      "gitBlob": "aa8ea77d8f1adccb1c2167ef851ece6d87276b7b",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/requests/current-t5.json",
+      "sha256": "9af575a927f41b48854ef2a09d57ce28b8276053ab5e13c112e7accf27811e59",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 30108,
+      "gitBlob": "de1e7d8af13114728c0dbd368335e025ac98f8e8",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/run.py",
+      "sha256": "a14043d564e5bb3ed4c94e19759d6f708405fedd887d6be16c9732a54cbf2fd8",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 15552,
+      "gitBlob": "699c9012d9a7ae8f54bb4bbb3eaba1832a3c45a6",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/source-contract.json",
+      "sha256": "8c9ba279064ee3b49f87a0af416cad2456aaa80a930067f7c215f650c11f6395",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 10200,
+      "gitBlob": "2baa0642990ebc2578fae3c91f8f9b65c4207b2c",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_bridge.py",
+      "sha256": "b0b2e9b612881bac3303c3e2d35e873af3e8644a87a936c552beac7eec871c7f",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 18899,
+      "gitBlob": "118731f64c2f858648dfefb829c427a9d67a1bfc",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_context.py",
+      "sha256": "6ce9fa4125a55135645bf646050bb584ad7b361e65ab66f86ca65f22a56d787d",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 6759,
+      "gitBlob": "bc31379d9c66ccd8d5b15434263880ae27aaa9d7",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_originals.py",
+      "sha256": "cd4100c8af61119c511346091443d0632d7b2061fa8eebba1a3cc5238e04a3f7",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    },
+    {
+      "bytes": 12662,
+      "gitBlob": "ea4d6508d1e9037c3f60b2cdaaaf7603fa9ffddc",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_t5/t5_profile.py",
+      "sha256": "738b84fac2a5126dc64d330b8adc06e798a1b08e28de164ac17b18b506dd353d",
+      "wholePrimaryReadback": true,
+      "type": "blob"
+    }
+  ],
+  "peerGitBlob": "3641cea8136ab58a2ddd64a71597701d881d1ec3",
+  "runtimeExecuted": false,
+  "testsExecuted": 0,
+  "candidateImports": 0,
+  "ASTParsing": "Root parsed complete selected Python and derived declaration spans; no candidate code executed",
+  "SwiftEdits": 0,
+  "actualProducts": null,
+  "selectedOriginalDeclarationsVerified": [
+    {
+      "source": "Tools/PinkhaDualEngineRuntime/hosted_core13/run.py",
+      "declaration": "CommandAdmission",
+      "bytes": 1902,
+      "sha256": "0f32018057529e88ecff5373d893bfccd0f8ad0e17e60ad10382c85e3fc962a3",
+      "gitBlob": "941eeece6ede65e433302d116102b15356824e56"
+    },
+    {
+      "source": "Tools/PinkhaDualEngineRuntime/hosted_core13/run.py",
+      "declaration": "select_runtime",
+      "bytes": 1607,
+      "sha256": "36132229859cd49b156db5b2db7d96ad18904a49aa6fe3e569768d265944fbd7",
+      "gitBlob": "764dae2b1e554bc59f4a955519e00a8e587525af"
+    },
+    {
+      "source": "Tools/PinkhaDualEngineRuntime/hosted_core13/run.py",
+      "declaration": "verify_created_device",
+      "bytes": 1227,
+      "sha256": "0ef1ce6d530dd57b6c672d3546828f96499f5624b949f770b80cfe4309837385",
+      "gitBlob": "426c2dd68ec9c1e2e79c299dcd5ae73f7903cb82"
+    },
+    {
+      "source": "Tools/PinkhaDualEngineRuntime/hosted_t5/run.py",
+      "declaration": "FirstFailure",
+      "bytes": 1656,
+      "sha256": "c096521a7303ee03d1db472dc0b03a7abc7e87c30fa2b445506393059af216af",
+      "gitBlob": "8aba15ce2a23896a812b8d6291d79c7094bb7627"
+    },
+    {
+      "source": "Tools/PinkhaDualEngineRuntime/hosted_t5/run.py",
+      "declaration": "execute_lane",
+      "bytes": 4360,
+      "sha256": "2ddc6ad44e35f4858c7c69c4b61fcdb1e3f5eb69e1a2d46edf4dd7de825d7e18",
+      "gitBlob": "e8672cbe8fcf0818bcbe06d6023c705197b50911"
+    }
+  ],
+  "semanticReview": {
+    "sourceIdentity": "Whole77payload1570533B matches freshprimaryindex,10completepairs97literal forward+reverse operations,12selectedadditivepaths. Entire selectedPython parsed and new logic reviewed without imports/execution. Alloriginalsources stayinplace.",
+    "sharedControls": "ExactcurrentCommon11,9612Appreader,db690sixstagecustody andfixedNativeUIreader preserved. Context adds originalT5 source rows onlyifabsent or exactlyidentical; no sharedsourceoverride. Appsource/control checkouts separate.",
+    "compilerIdentity": "ActualCurrentApplication fullgraph+lock+SDK9e,currentnativeassembly andfull64native/10Stage1UI compilerwitness required. ActualheartVersion andfullAnyVersion explicitlydifferentfields. Originalassembly354352B/c2cc8af83c206d97113bd4ea372bc6b2a393c83f boundwhole. WholecurrentW2 NotesUI38096Bca8b7 andcapability01c595mustactuallycompile; nooldsourceprojection.",
+    "originalExecution": "Exactthree lifetime declarations andFirstFailure/execute_lane span identities independently verified. Consumer original methods retained; small wrappersadmitexactordered preparation,coreUI2,R08Hebrewlight,R08Hebrewdark,freshness. Twofreshdevice/accountplans,5methods6executions; no unrelatedacceptancecredit.",
+    "custody": "Originalpublication8functions,encryptor26407B41f0dd,publicrecipient625B6639whole. Exactsingle120sNodepreflight/seal; globalsandboxenvcleared; noarbitraryNodeflags. Encryption onlyafteroriginalprocess/deviceclosure. Inputartifactcustody keptseparatefrom8GiBprivateaccount/runtime scope; ciphertextallocationdistinct and512MiBreserve.",
+    "failure": "OriginalFirstFailure preserves earliestcause andmarksreceiptrefusalFAIL. Successrequiresbothplans,originalrechecks,encryptedcustody,closedgroupsandretainedterminalreceipt. Private restore remainsseparatepending. Workflowonlyuploadsallowlistedpublic+ciphertext.",
+    "limits": "Original120startup/180enumeration/300nativepermethod/600native+R08/900coreUI and14400active+600cleanup/256commands preserved. Allactualproduct/NativeUI/Node/allocation/finaltuplesnull; requestinactive/workflowproposaloutside.github.",
+    "peer": "Whole77payloadpacket containsApple3641cea8136ab58a2ddd64a71597701d881d1ec3, finitePASS ofbridge/run originals,privacyandfirstfailure. Root broadenedsource review; neitherreviewconfersruntimeacceptance."
+  },
+  "remaining": [
+    "GenuinecurrentApplication andseparateNativeUIproductswithwholeoriginalsource/compiler/SDKcustody",
+    "Actualfinalnative/Heart/Any tupleandNodeidentity",
+    "Actualwholeallocationandfreecapacity",
+    "Rootactivationoftheexacttwooriginalfreshplans",
+    "OriginalXCResult/logs/ciphertextandseparateprivaterestoreverification"
+  ],
+  "timeQualification": "Source review completed in this session; an exact completion clock was not sampled. Git commit timestamps are authoritative publication times."
+}

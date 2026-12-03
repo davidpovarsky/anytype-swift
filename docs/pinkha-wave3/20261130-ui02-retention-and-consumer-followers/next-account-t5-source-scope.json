@@ -1,0 +1,553 @@
+{
+  "schema": "pinkha-account-runtime4-and-t5-next-source-scope-v1",
+  "sourceCommit": "f7ce4474e94c9afe9456c5a51f64f03d7347f6d5",
+  "sourceOnly": true,
+  "implementationAuthored": false,
+  "runtimeExecuted": false,
+  "account": {
+    "prefix": "Tools/PinkhaDualEngineRuntime/hosted_account_runtime",
+    "primaryTree": {
+      "sha": "0f8fb7a0419d3e8fecf9de21eea9eb18fbcf57a8",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/0f8fb7a0419d3e8fecf9de21eea9eb18fbcf57a8",
+      "tree": [
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "37f7b04c4d121629e6ff97182756457dcb22a65a",
+          "size": 8112,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/37f7b04c4d121629e6ff97182756457dcb22a65a"
+        },
+        {
+          "path": "activation.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8c4bc0bf720a96b335afae0e4d6c23e0076d2a18",
+          "size": 517,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/8c4bc0bf720a96b335afae0e4d6c23e0076d2a18"
+        },
+        {
+          "path": "profile-dependency.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2452ff803bbe56e5c12c6920d1e886a5cbeb2238",
+          "size": 2462,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/2452ff803bbe56e5c12c6920d1e886a5cbeb2238"
+        },
+        {
+          "path": "profile.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "710c5a02674a1021afc74289d45d6aae00f44bae",
+          "size": 15175,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/710c5a02674a1021afc74289d45d6aae00f44bae"
+        },
+        {
+          "path": "profile.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eb21bea02c35f651baf2bad72efc903c42a5ea7f",
+          "size": 18715,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/eb21bea02c35f651baf2bad72efc903c42a5ea7f"
+        },
+        {
+          "path": "profile_binding.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "60e5f18a2f80751aa7db5863f2c2a62b47500ad8",
+          "size": 11938,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/60e5f18a2f80751aa7db5863f2c2a62b47500ad8"
+        },
+        {
+          "path": "source-inverse.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c008d8039675bed8bbb33c43196526da2320ec14",
+          "size": 853,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/c008d8039675bed8bbb33c43196526da2320ec14"
+        }
+      ],
+      "truncated": false
+    },
+    "methods": 4,
+    "cases": 5,
+    "selectors": [
+      "AnytypeTests/PinkhaAccountRuntimeTests/accountReplacementRejectsPendingSelectionAndLateBootstrap()",
+      "AnytypeTests/PinkhaAccountRuntimeTests/cachedSameSpaceFailedBootstrapRetriesOnceWithoutWorkspaceReopen()",
+      "AnytypeTests/PinkhaAccountRuntimeTests/queuedPublicationCannotReopenOwnersAfterStop(holdSharing:)",
+      "AnytypeTests/PinkhaAccountRuntimeTests/startupStopRetiresOriginalAttemptAndDrainsBeforeReplacement()"
+    ],
+    "requiredEnvironment": {
+      "PINKHA_HANLIN_NATIVE_PREPARATION": "0",
+      "PINKHA_NATIVE_DERIVED_ACCEPTANCE": "0",
+      "PINKHA_PREPARE_HANLIN_SELECTION_UI": "0",
+      "PINKHA_PREPARE_TYPE_PRESERVATION": "0",
+      "PINKHA_PROPERTIES_PREPARE": "0",
+      "PINKHA_SIMULATOR_ACCEPTANCE_PREPARATION": "0",
+      "PINKHA_SIMULATOR_UI_DISPOSABLE": "0",
+      "PINKHA_T5_APPLE_PAIR": "0",
+      "PINKHA_T5_UI_PREPARATION": "0",
+      "PINKHA_TYPE_PRESERVATION_POSTFLIGHT": "0"
+    },
+    "processContract": {
+      "caseSignalWaitSeconds": 20,
+      "enumerationTimeoutSeconds": 180,
+      "existingConsumerOnly": true,
+      "newWorkflowOrRuntimeRouteCreated": false,
+      "originalCommandBarrierRequiredBeforeCompilerWitness": true,
+      "originalRawXCResultAndLogsRequired": true,
+      "parallelTestingEnabled": false,
+      "sameValidatorInstanceRequired": true,
+      "suiteTimeoutSeconds": 600,
+      "testTimeLimitSeconds": 120
+    },
+    "existingProductSources": {
+      "expectedNative": 62,
+      "expectedUI": 10,
+      "currentApplicationNative": 64,
+      "currentApplicationUI": 10,
+      "separateNativeUIRequired": false
+    },
+    "controlledEffectsScope": "Actual App wrapper/attempt/account/selection/claim code with controlled protocol and DEBUG boundary effects",
+    "notAccepted": [
+      "native account lifecycle",
+      "native middleware dispatch or transport drain",
+      "SDK execution",
+      "real dual-engine replacement",
+      "real native account replacement",
+      "SpaceView/Participant authority",
+      "native persistence",
+      "application UI",
+      "physical device"
+    ],
+    "supportRows": [
+      {
+        "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinAuthService.swift",
+        "gitBlob": "d5303686524e0e456affb3b0d93064f2e2195f7d",
+        "bytes": 17583,
+        "sha256": "440949c8ef363a9234f2a24057319bff67534dbd1cd72f16e1e00cd9891e9791",
+        "legacyGitBlob": "d5303686524e0e456affb3b0d93064f2e2195f7d",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaBootstrapHook.swift",
+        "gitBlob": "fc857448492801e971351bb5c12a096b041a65b1",
+        "bytes": 3523,
+        "sha256": "6a7b6f13a4c3473ac05359b8ba3b9ec2c17120909678c21ccadba17e1ea3141c",
+        "legacyGitBlob": "fc857448492801e971351bb5c12a096b041a65b1",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaBootstrapStateManager.swift",
+        "gitBlob": "5235e8fec6bc6bda21442751a662291a1c3f68d0",
+        "bytes": 3147,
+        "sha256": "286de43200287de39493a6ae7cf66360bc1f609ccc8746a4ab5a88c78b00874d",
+        "legacyGitBlob": "5235e8fec6bc6bda21442751a662291a1c3f68d0",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaSpaceManifestStore.swift",
+        "gitBlob": "74058e7b343365446b93db12395db7d2f948997a",
+        "bytes": 6599,
+        "sha256": "43e21c2ac9d1eadbf0d364d960abd5eb5812ec0850eb7e426b1d7588296d4bcf",
+        "legacyGitBlob": "74058e7b343365446b93db12395db7d2f948997a",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteLifetime.swift",
+        "gitBlob": "02ea72dec1ca4be437a489e8bbc151ec82972725",
+        "bytes": 5573,
+        "sha256": "5457cd5c0449d21192c72f43a15d5c8b6bfe7d8ce1c85c21d838fc72494ff167",
+        "legacyGitBlob": "02ea72dec1ca4be437a489e8bbc151ec82972725",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOperation.swift",
+        "gitBlob": "fdfa2a427044e6ea395f02dbda43d244b1fbe4af",
+        "bytes": 2459,
+        "sha256": "d6a1034809671d7550e21c5da4e46e1065d21ca6438bb66c7e1f9ea869b9dc51",
+        "legacyGitBlob": "fdfa2a427044e6ea395f02dbda43d244b1fbe4af",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOwner.swift",
+        "gitBlob": "719b02f1ce8e24d672ab448a592286f97ce78559",
+        "bytes": 50759,
+        "sha256": "bf619f8e022c99d6f7f5f8e374b7213989639502801d36b754dcd95aedae9873",
+        "legacyGitBlob": "719b02f1ce8e24d672ab448a592286f97ce78559",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/PreparedEditorPageDocument.swift",
+        "gitBlob": "37ff035f30c0b2f17c2ce75b4c7a7f1acbbb78a2",
+        "bytes": 1093,
+        "sha256": "42e595c324e46947d4b964070994a193478d57072931b92be1451f155e2cb32e",
+        "legacyGitBlob": "37ff035f30c0b2f17c2ce75b4c7a7f1acbbb78a2",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Account/AccountManager.swift",
+        "gitBlob": "8b5d3d362f2c73b248b8b5b68e6ecda9a62f09e2",
+        "bytes": 1291,
+        "sha256": "954494a8c39f3c913dccb824a4064fdc1199ea46b0afbd9c54fd35f7105b224b",
+        "legacyGitBlob": "8b5d3d362f2c73b248b8b5b68e6ecda9a62f09e2",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Account/EditorAccountWriteTransition.swift",
+        "gitBlob": "aed7b08966fc00ec7d78cd29e907eb86db165e58",
+        "bytes": 4589,
+        "sha256": "11eddb8832b7a73b079665562b964073baef7fce3d6594ef3980915a9a429443",
+        "legacyGitBlob": "aed7b08966fc00ec7d78cd29e907eb86db165e58",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/ActiveSpaceManager/ActiveSpaceManager.swift",
+        "gitBlob": "dd2cb3875fcc994592ae15b954760237be6c6743",
+        "bytes": 18152,
+        "sha256": "23e3cf522b51c89a8b8c76c741ba687a115951861d7a0f44f932df9620b38e16",
+        "legacyGitBlob": "dd2cb3875fcc994592ae15b954760237be6c6743",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Auth/AuthService.swift",
+        "gitBlob": "41b75d84ae99a78c8cbb8410ca414f610646039b",
+        "bytes": 19519,
+        "sha256": "d355b8e912abf2c18b2fde0e3767a16a61a16de1118df8be78da042dc122f1d1",
+        "legacyGitBlob": "41b75d84ae99a78c8cbb8410ca414f610646039b",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Auth/LoginStateService.swift",
+        "gitBlob": "4f86624cc4f6c98de39811b818eadf32cf2ddf4a",
+        "bytes": 18567,
+        "sha256": "8eaaa4ad9bc5bc757a18dc1c9b982cf4cb9c1af97f0d5a303b4206a993c4afb6",
+        "legacyGitBlob": "4f86624cc4f6c98de39811b818eadf32cf2ddf4a",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantStorage/ParticipantsStorage.swift",
+        "gitBlob": "21085b9a22f05d44ce4199005122a0a7e41e5d05",
+        "bytes": 21412,
+        "sha256": "7fc5fc32d5dd7f21d6133f72511ccc133dea9dbe6bdabcbc9a5e435deffa8da1",
+        "legacyGitBlob": "21085b9a22f05d44ce4199005122a0a7e41e5d05",
+        "unchanged": true
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/SpaceStorage/SpaceViewsStorage.swift",
+        "gitBlob": "57e247b98ef5d8898154794a4121a6b9ff69b931",
+        "bytes": 17829,
+        "sha256": "f1570f8cff28d87152ea455ded6bc0bdfeb729e0beb3a70e3a47fb06b4710a57",
+        "legacyGitBlob": "57e247b98ef5d8898154794a4121a6b9ff69b931",
+        "unchanged": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaBootstrapProtocols.swift",
+        "gitBlob": "c2e0b92df6fe5912c7e0452a1d866fd58942e676",
+        "bytes": 4878,
+        "sha256": "1d3b20b5f88c2415a10ab21ba696bcfd821cca1b42979ffa51ad24c97818b525",
+        "legacyGitBlob": "c2e0b92df6fe5912c7e0452a1d866fd58942e676",
+        "unchanged": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Schema/PinkhaSpaceManifest.swift",
+        "gitBlob": "d42050a84d5f232d05493c3f1787390c094db0fc",
+        "bytes": 12178,
+        "sha256": "d3d55b7b7c2ee1ea060af93ec42921a1634f97fd14254c2dc3ac49582c07f0f1",
+        "legacyGitBlob": "d42050a84d5f232d05493c3f1787390c094db0fc",
+        "unchanged": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapRecoveryTests.swift",
+        "gitBlob": "5f32075e50679890f27dadce5310c7940f8ec495",
+        "bytes": 5343,
+        "sha256": "1ce5d2783e19021566da0b3e944d8e643e2d0c4a85b1c375eb68ab21fc17bb83",
+        "legacyGitBlob": "5f32075e50679890f27dadce5310c7940f8ec495",
+        "unchanged": true
+      },
+      {
+        "path": "Modules/ProtobufMessages/Sources/Invocation.swift",
+        "gitBlob": "edc1e5ea79a2153068d80f8b7df1d7b906621e64",
+        "bytes": 6233,
+        "sha256": "bff284fa8a6c02ad95f39aea0da28660567f47625ec351dcec1d0dce8255836e",
+        "legacyGitBlob": "edc1e5ea79a2153068d80f8b7df1d7b906621e64",
+        "unchanged": true
+      },
+      {
+        "path": "Modules/ProtobufMessages/Sources/InvocationDispatchBinding.swift",
+        "gitBlob": "7f6862925605de7a15220f6c44dbf4d6d884113d",
+        "bytes": 3025,
+        "sha256": "e304f05ed114342795dbc3a603490311142d63f9a6a156bdcdafd68743e710cb",
+        "legacyGitBlob": "7f6862925605de7a15220f6c44dbf4d6d884113d",
+        "unchanged": true
+      },
+      {
+        "path": "Modules/Services/Sources/Services/Workspace/WorkspaceService.swift",
+        "gitBlob": "cdf22c38b3f647bcd83ab89af29ae4d9f5b5c317",
+        "bytes": 12134,
+        "sha256": "284c09888c8cf75b2fa54a0f529e0ac6401fbc9ba9c9a923973edaaace061c21",
+        "legacyGitBlob": "cdf22c38b3f647bcd83ab89af29ae4d9f5b5c317",
+        "unchanged": true
+      }
+    ],
+    "testSourceCurrent": {
+      "path": "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift",
+      "gitBlob": "b8cd5f02d0bd0833f65a24debea01a56d2d7fa8c",
+      "bytes": 32664,
+      "sha256": "ad220f6e26175308251b11efb892bc9ce0fd2bf05ad84fe6dfd1433d41cf44fc",
+      "legacyGitBlob": "421aabecc0e1686ff62a1096b2c0b937c9b9ae81",
+      "unchanged": false
+    },
+    "testSourceDifference": {
+      "beforeGitBlob": "421aabecc0e1686ff62a1096b2c0b937c9b9ae81",
+      "afterGitBlob": "b8cd5f02d0bd0833f65a24debea01a56d2d7fa8c",
+      "difference": {
+        "offset": 14798,
+        "before": "",
+        "after": ".statusType"
+      },
+      "commonWholePrefixCharacters": 14798,
+      "commonWholeSuffixCharacters": 17855,
+      "selectedMethodBodiesChanged": false,
+      "sourceOnly": true
+    },
+    "exactSelectedMethodProof": [
+      {
+        "name": "accountReplacementRejectsPendingSelectionAndLateBootstrap",
+        "beforeOffset": 7779,
+        "afterOffset": 7779,
+        "bytes": 2650,
+        "sha256": "ade53a2a8abfe3319a1ede1f727bad8949c070acf38642a5321315ca8a22adbb",
+        "wholeIdentical": true
+      },
+      {
+        "name": "cachedSameSpaceFailedBootstrapRetriesOnceWithoutWorkspaceReopen",
+        "beforeOffset": 10430,
+        "afterOffset": 10430,
+        "bytes": 2290,
+        "sha256": "f0e7834616860cb4b6b70e3fc7fa24e1890e92f948ce095aefb29325187b24da",
+        "wholeIdentical": true
+      },
+      {
+        "name": "queuedPublicationCannotReopenOwnersAfterStop",
+        "beforeOffset": 5337,
+        "afterOffset": 5337,
+        "bytes": 2441,
+        "sha256": "f537f10f05ba4f244c225820a8d724c99e8656c0e9fc4abd1149975a061c0471",
+        "wholeIdentical": true
+      },
+      {
+        "name": "startupStopRetiresOriginalAttemptAndDrainsBeforeReplacement",
+        "beforeOffset": 2366,
+        "afterOffset": 2366,
+        "bytes": 2970,
+        "sha256": "c2a667b448e01c8dbc4d96acbc9ead0e61cccef641c6f1dd092df330d91ca8dd",
+        "wholeIdentical": true
+      }
+    ],
+    "reuse": "Reuse fixed_contract(), original exact selector/enumeration/result validators, same-validator instance and original Consumer/owner. Add an explicit Common Application cohort with current compiler witness and one declaration-only inverse for the statusType fixture correction; compile the whole current source.",
+    "remaining": "No Account Application cohort is implemented yet. Existing original profile and 62/10 same-job receipt route must stay literal; current full Application/64+10 and actual enumeration/results remain mandatory."
+  },
+  "t5": {
+    "prefix": "Tools/PinkhaDualEngineRuntime/hosted_t5",
+    "primaryTree": {
+      "sha": "626fc5b527e9bf2ab056996ff6c0e6d61dd18397",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/626fc5b527e9bf2ab056996ff6c0e6d61dd18397",
+      "tree": [
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6dc24cd594925d286402b584b95f32fd92defed6",
+          "size": 10782,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/6dc24cd594925d286402b584b95f32fd92defed6"
+        },
+        {
+          "path": "activation.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0d8a83898333cdfd07fbd23e0c591f41d9a20358",
+          "size": 690,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/0d8a83898333cdfd07fbd23e0c591f41d9a20358"
+        },
+        {
+          "path": "custody_crypto.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "41f0dd2bb2bbafa551ae68369c79906c2dbd3990",
+          "size": 26407,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/41f0dd2bb2bbafa551ae68369c79906c2dbd3990"
+        },
+        {
+          "path": "custody_crypto.test.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bf5f2d9d43f4d02c35bd72b154fc175c26097ed4",
+          "size": 4970,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/bf5f2d9d43f4d02c35bd72b154fc175c26097ed4"
+        },
+        {
+          "path": "job_binding.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6c211f039269c1c2466699d32fbef6a213e4ffe5",
+          "size": 2045,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/6c211f039269c1c2466699d32fbef6a213e4ffe5"
+        },
+        {
+          "path": "original_sources.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ca46994d65104831c5fb3f1e912b04b73278469",
+          "size": 3855,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/4ca46994d65104831c5fb3f1e912b04b73278469"
+        },
+        {
+          "path": "profile.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9b116b5df2502f3e7afdb152d60f13f6e4ab5cd",
+          "size": 8915,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/a9b116b5df2502f3e7afdb152d60f13f6e4ab5cd"
+        },
+        {
+          "path": "promote_identity.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "57d3cd98b9876a20b9a77fa59386c3a33ba805e9",
+          "size": 6568,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/57d3cd98b9876a20b9a77fa59386c3a33ba805e9"
+        },
+        {
+          "path": "publication.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd483c873f9fb4f850c19ee8cb55509bc8cbd796",
+          "size": 12175,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/bd483c873f9fb4f850c19ee8cb55509bc8cbd796"
+        },
+        {
+          "path": "recipient-public.pem",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6639a443c00a1bf74ee7848ff18ae08a7445013f",
+          "size": 625,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/6639a443c00a1bf74ee7848ff18ae08a7445013f"
+        },
+        {
+          "path": "run.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a5baab80ca541057b369994b01cd35c8cb736777",
+          "size": 23922,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/a5baab80ca541057b369994b01cd35c8cb736777"
+        },
+        {
+          "path": "run_controls.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e5a85f2c542095416ebe3c7c1d2c840b7b648d34",
+          "size": 14578,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/e5a85f2c542095416ebe3c7c1d2c840b7b648d34"
+        },
+        {
+          "path": "t5_originals.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c53c65327e568ab5210a1c1c335d86a0d59c19b",
+          "size": 6756,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/9c53c65327e568ab5210a1c1c335d86a0d59c19b"
+        },
+        {
+          "path": "test_control.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "779f59adb7b7877bc881be9814db79ba52e01c34",
+          "size": 6145,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/779f59adb7b7877bc881be9814db79ba52e01c34"
+        }
+      ],
+      "truncated": false
+    },
+    "methods": 5,
+    "executionInstances": 6,
+    "plans": [
+      "t5-native-ui-only",
+      "t5-remaining-freshness-only"
+    ],
+    "selectors": [
+      "AnytypeTests/TorahT5UIAcceptancePreparationTests/prepareFreshNativeUIFixture()",
+      "PinkhaStage1AcceptanceUITests/PinkhaT5NativeAcceptanceUITests/testCurrentSpaceRowsAndExactBlockNavigation",
+      "PinkhaStage1AcceptanceUITests/PinkhaT5NativeAcceptanceUITests/testAddNoteEditOpenUnlinkAndRetainAfterRelaunch",
+      "PinkhaStage1AcceptanceUITests/PinkhaT5NativeAcceptanceUITests/testHebrewRelatedRowsLongTitlesAndReadOnlyNavigation",
+      "AnytypeTests/TorahT5RemainingFreshnessTests/nativeQuoteMoveAndBlockDeletion()"
+    ],
+    "repeatedCase": "The same Hebrew related-row method in light/dark at Large; separate native freshness plan uses a fresh account.",
+    "originalManifest": {
+      "gitBlob": "4ca46994d65104831c5fb3f1e912b04b73278469",
+      "sha256": "1807a0aab8d76b53691a9e97a58339c251263a8f42377ef6d5f7166ed855df77"
+    },
+    "currentSourceRows": [
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5NativeRelatedLookupCapability.swift",
+        "gitBlob": "0c6a5ff04ab075e4cd13793885e793e70cade516",
+        "bytes": 2365,
+        "sha256": "9ecbd5acf3be30defe993f591c6114f527152933add2ee5c6eb6b0e1521f4cd3",
+        "legacyGitBlob": null,
+        "unchanged": null
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaT5NativeAcceptanceUITests.swift",
+        "gitBlob": "ca8b7cb767ec7913131be8b6346f3cd6fc2b883f",
+        "bytes": 38096,
+        "sha256": "2a71529b40bd0ae074bd891ad6b7705cf6372c17ef499b01b00ba2312f51c1a1",
+        "legacyGitBlob": null,
+        "unchanged": null
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahT5UIAcceptancePreparationTests.swift",
+        "gitBlob": "d4045c4faeab9ccb1cef226fbca66cc631458cd6",
+        "bytes": 37826,
+        "sha256": "4df2de4b4c1345b7a02e01c4d8b21e2cc632a37f85a1732616148186102b185e",
+        "legacyGitBlob": null,
+        "unchanged": null
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahT5RuntimePairTests.swift",
+        "gitBlob": "f70d2e7fabf39a6d055149d9819acc1a9e0016ca",
+        "bytes": 58532,
+        "sha256": "04a559bdba3cfd5427870780ce18b91540be68fa444fda94554f6c88f2534f31",
+        "legacyGitBlob": null,
+        "unchanged": null
+      }
+    ],
+    "currentSourceDifferences": [
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaT5NativeAcceptanceUITests.swift",
+        "originalGitBlob": "d4a15a8c318880c379c83a8ee2631e2fd6fa7568",
+        "currentGitBlob": "ca8b7cb767ec7913131be8b6346f3cd6fc2b883f",
+        "status": "Exact additional source lineage review needed before the new adapter; no assertion change is proposed here."
+      }
+    ],
+    "exactRuntimeGap": {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5NativeRelatedLookupCapability.swift",
+      "gitBlob": "0c6a5ff04ab075e4cd13793885e793e70cade516",
+      "currentUnifiedRuntimeVersion": "pinkha-dual-runtime-v1-8ac407e75a4bfb42c359a2f72b3822c44990caedf2351d00d78315de5c96a04b",
+      "nativeManifest": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+      "promotionControl": {
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_t5/promote_identity.py",
+        "gitBlob": "57d3cd98b9876a20b9a77fa59386c3a33ba805e9"
+      },
+      "action": "Root requested a separate original-proof/ownership audit and minimal proposal before App3. No capability is promoted by this packet."
+    },
+    "preservedControls": [
+      "Original Consumer native_ui/freshness methods",
+      "Original exact selectors/result validators/receipts",
+      "Original first-failure and per-lane shutdown/account separation",
+      "Exact Node executable and full image closure/public recipient/private ciphertext gates",
+      "Original 120s startup and per-method budgets"
+    ],
+    "remaining": "Explicit full Application/64+10 + separate genuine NativeUI admission and materialization; current T5 Swift source lineage; exact runtime capability promotion if original native proof authorizes it; actual Node/input custody. Preserve build16/old receipt route and indexedTargetsOnly/indexFreshnessUnverified limitations."
+  },
+  "productRefs": null
+}

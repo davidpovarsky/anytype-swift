@@ -45,8 +45,41 @@ struct AnyNativeWritingPolicyTests {
         let result = AnyNativeWritingPolicy.resolve(block: value, visibleText: "English",
             interfaceDirection: .rightToLeft, detectedTextDirection: .leftToRight)
         #expect(result.baseWritingDirection == .leftToRight)
-        #expect(result.alignment == .right)
+        #expect(result.alignment == .left)
+        let hebrew = AnyNativeWritingPolicy.resolve(block: value, visibleText: "עברית",
+            interfaceDirection: .leftToRight, detectedTextDirection: .rightToLeft)
+        #expect(hebrew.baseWritingDirection == .rightToLeft)
+        #expect(hebrew.alignment == .right)
         #expect(value.native == original)
+    }
+    @Test("Explicit native base direction does not choose automatic alignment", arguments: [false, true])
+    func nativeBaseDirectionAndAutomaticAlignmentRemainSeparate(contentIsRTL: Bool) throws {
+        let value = try block(alignment: contentIsRTL ? "left" : "right",
+            direction: contentIsRTL ? "leftToRight" : "rightToLeft")
+        let original = value.native
+        let result = AnyNativeWritingPolicy.resolve(block: value,
+            visibleText: contentIsRTL ? "עברית" : "English",
+            interfaceDirection: contentIsRTL ? .leftToRight : .rightToLeft,
+            detectedTextDirection: contentIsRTL ? .rightToLeft : .leftToRight)
+
+        #expect(result.baseWritingDirection == (contentIsRTL ? .leftToRight : .rightToLeft))
+        #expect(result.alignment == (contentIsRTL ? .right : .left))
+        #expect(value.native == original)
+    }
+    @Test("Empty and unresolved native text use interface alignment without storage writes", arguments: [false, true])
+    func emptyAndUnresolvedNativeTextUseInterfaceAlignment(interfaceIsRTL: Bool) throws {
+        let value = try block(alignment: interfaceIsRTL ? "left" : "right",
+            direction: interfaceIsRTL ? "leftToRight" : "rightToLeft")
+        let original = value.native
+        for visibleText in ["", "123 😀"] {
+            let result = AnyNativeWritingPolicy.resolve(block: value, visibleText: visibleText,
+                interfaceDirection: interfaceIsRTL ? .rightToLeft : .leftToRight,
+                detectedTextDirection: nil)
+
+            #expect(result.baseWritingDirection == (interfaceIsRTL ? .leftToRight : .rightToLeft))
+            #expect(result.alignment == (interfaceIsRTL ? .right : .left))
+            #expect(value.native == original)
+        }
     }
     @Test func explicitAlignmentAndUnambiguousCenterSurviveLocaleChanges() throws {
         let explicit = AnyNativeWritingPolicy.resolve(block: try block(alignment: "left", explicit: true),

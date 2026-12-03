@@ -1,0 +1,171 @@
+{
+  "schema": "owner-release272-finite-source-preservation-v1",
+  "method": "Whole text identity and lexical declaration comparison; no AST/import/tests",
+  "files": [
+    {
+      "path": "Tools/OwnerRelease/run_owner_release.py",
+      "after": {
+        "bytes": 50871,
+        "sha256": "2124a8bd0b835e05e7872c0b0d30e8adae1565e59608610dbcee8ceee0ddf1a7",
+        "gitBlob": "2a2a24d50c60eecbebdf8dc9a643b98c580d9696"
+      },
+      "before": {
+        "bytes": 46621,
+        "sha256": "cb3da8fd37e19bd5df15aaa315c3f6d884c9a4e139d1f4b2294a7be0bfc411f4",
+        "gitBlob": "7040a81769e34becf082b124d0eaf8364196fb01"
+      },
+      "unchangedDeclarations": [
+        "require",
+        "bound_native_environment",
+        "module",
+        "write",
+        "metadata",
+        "Budget",
+        "closure",
+        "source_snapshot",
+        "archive_command",
+        "verify_bundle",
+        "qualify_prior",
+        "asc_command",
+        "complete_internal_delivery"
+      ],
+      "changedDeclarations": [
+        "Execution",
+        "source_input_maps",
+        "admission",
+        "preflight",
+        "build_settings",
+        "binding",
+        "run_phase",
+        "main"
+      ],
+      "addedDeclarations": [],
+      "deletedDeclarations": [],
+      "declarationLines": {
+        "require": 47,
+        "bound_native_environment": 50,
+        "module": 56,
+        "write": 76,
+        "metadata": 82,
+        "Budget": 86,
+        "Execution": 120,
+        "closure": 179,
+        "source_snapshot": 194,
+        "source_input_maps": 223,
+        "admission": 250,
+        "preflight": 342,
+        "archive_command": 383,
+        "build_settings": 395,
+        "verify_bundle": 409,
+        "binding": 471,
+        "qualify_prior": 479,
+        "asc_command": 500,
+        "complete_internal_delivery": 509,
+        "run_phase": 563,
+        "main": 649
+      }
+    },
+    {
+      "path": "Tools/OwnerRelease/release_application_inputs.py",
+      "after": {
+        "bytes": 21875,
+        "sha256": "12e5128b926870453fc34097185aa6d16d7c8e82d33deadaf0a40f44cfe45fb2",
+        "gitBlob": "c19c6a08bf63aa16cdcd48ce712c213710a81824"
+      },
+      "declarationLines": {
+        "require": 49,
+        "whole": 54,
+        "validate_request": 61,
+        "admit": 83,
+        "Application": 139
+      }
+    },
+    {
+      "path": "Tools/OwnerRelease/asc_internal_delivery.py",
+      "after": {
+        "bytes": 40691,
+        "sha256": "0b5ca37ee27a3621861db5753adbb00f389b7d957fac9a7198084c0038e923ed",
+        "gitBlob": "d1a7a97ecea7f7095c8989182bbd7b5f6eee3132"
+      },
+      "before": {
+        "bytes": 40564,
+        "sha256": "589b53bbecdd75466f7ea33afffe6b7802976d832622133d9c05601cadd1902c",
+        "gitBlob": "82f31c092487271f5aeb34279f7b08f788ec14fc"
+      },
+      "unchangedDeclarations": [
+        "require",
+        "resource_id",
+        "utc",
+        "whole",
+        "ref",
+        "read_ref",
+        "json_ref",
+        "write",
+        "resource",
+        "related",
+        "included",
+        "complete_collection",
+        "selection",
+        "parent_admission",
+        "original_altool",
+        "upload_facts",
+        "validate_app",
+        "validate_build",
+        "discover_build",
+        "validate_group",
+        "validate_declaration",
+        "compliance_patch",
+        "check_compliance_readback",
+        "member_ids",
+        "internal_state",
+        "operation",
+        "PendingDelivery",
+        "Polls",
+        "complete_delivery",
+        "Apple",
+        "load_original_auth",
+        "main"
+      ],
+      "changedDeclarations": [
+        "release_binding"
+      ],
+      "addedDeclarations": [],
+      "deletedDeclarations": [],
+      "declarationLines": {
+        "require": 57,
+        "resource_id": 60,
+        "utc": 64,
+        "whole": 70,
+        "ref": 84,
+        "read_ref": 87,
+        "json_ref": 93,
+        "write": 96,
+        "resource": 102,
+        "related": 109,
+        "included": 117,
+        "complete_collection": 122,
+        "selection": 135,
+        "release_binding": 172,
+        "parent_admission": 181,
+        "original_altool": 197,
+        "upload_facts": 201,
+        "validate_app": 260,
+        "validate_build": 265,
+        "discover_build": 287,
+        "validate_group": 293,
+        "validate_declaration": 304,
+        "compliance_patch": 317,
+        "check_compliance_readback": 332,
+        "member_ids": 338,
+        "internal_state": 341,
+        "operation": 349,
+        "PendingDelivery": 383,
+        "Polls": 386,
+        "complete_delivery": 397,
+        "Apple": 452,
+        "load_original_auth": 525,
+        "main": 535
+      }
+    }
+  ]
+}

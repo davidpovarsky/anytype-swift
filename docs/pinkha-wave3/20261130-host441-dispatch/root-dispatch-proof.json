@@ -1,0 +1,138 @@
+{
+  "schema": "pinkha-root-host441-dispatch-proof-v1",
+  "sourceRepository": "davidpovarsky/hanlin-ai",
+  "sourceSha": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+  "control": {
+    "branch": "codex/chatgpt-wave3-dispatch-host441-20261130",
+    "commit": "9ea7c7eda2a25a0ac6daae7fd2f0ff7817adfb5e",
+    "tree": "052de28f5840236d51c2feebd727842a89b8ced7",
+    "blob": "69b62fddcfc6cf6d478c968b7c009908fbf476db",
+    "bodyBytes": 9340,
+    "bodySHA256": "d02f1e5d39b6a05f618b1c1b8c8cbfc1ea43a22bd750f73736e0b8280e2e6744",
+    "soleParent": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "wholeInverseTree": "07ef07fb106c7f17ecdccf4c70ba9c7dcc8c4c51",
+    "exactCompare": "1A174lines",
+    "workflowRun": 46464140968,
+    "job": 142008069063,
+    "attempt": 1,
+    "result": "success",
+    "lease": true,
+    "force": false
+  },
+  "peerReview": {
+    "agent": "sdk_hanlin",
+    "status": "PASS_SOURCE_ONLY",
+    "bytes": 9340,
+    "sha256": "d02f1e5d39b6a05f618b1c1b8c8cbfc1ea43a22bd750f73736e0b8280e2e6744",
+    "gitBlob": "69b62fddcfc6cf6d478c968b7c009908fbf476db",
+    "inputsMatch": true,
+    "otherSevenJobsExcluded": true,
+    "tokenPrinted": false,
+    "requestsMax": 4,
+    "sourceReads": 2,
+    "wallSeconds": 40,
+    "diskFloorMiB": 256,
+    "responseMiB": 1,
+    "runtime": false,
+    "afterPOSTTimeoutRequiresPrimaryRunReconciliation": true
+  },
+  "actual": {
+    "capacity": [
+      {
+        "availableMemoryBytes": 15598313472,
+        "freeBytes": 94387666944,
+        "phase": "fresh"
+      },
+      {
+        "availableMemoryBytes": 15598313472,
+        "freeBytes": 94387666944,
+        "phase": "GET /repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/chatgpt-wave3-companion-diagnostics-20261130"
+      },
+      {
+        "availableMemoryBytes": 15600381952,
+        "freeBytes": 94387666944,
+        "phase": "GET /repos/davidpovarsky/hanlin-ai/actions/workflows/419196373/runs"
+      },
+      {
+        "availableMemoryBytes": 15600381952,
+        "freeBytes": 94387666944,
+        "phase": "GET /repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/chatgpt-wave3-companion-diagnostics-20261130"
+      },
+      {
+        "availableMemoryBytes": 15600381952,
+        "freeBytes": 94387666944,
+        "phase": "POST /repos/davidpovarsky/hanlin-ai/actions/workflows/419196373/dispatches"
+      }
+    ],
+    "checkout": false,
+    "childProcesses": 0,
+    "elapsedSeconds": 1.9789250439999932,
+    "inputs": {
+      "audit_release_resources": "false",
+      "foreground_proof_run_id": "",
+      "host_proof_run_id": "",
+      "native_test_scope": "baseline",
+      "paired_product_acceptance": "true",
+      "paired_test_scope": "sdk_mini_composition_cross_product",
+      "prepare_miniapps_registration": "false",
+      "runtime_bundle_artifact_run_id": "",
+      "signed_release_archives": "false",
+      "signing_preflight_only": "false",
+      "unsigned_release_archives": "false"
+    },
+    "nativeAcceptance": "PENDING_ACTUAL_RUN",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/chatgpt-wave3-companion-diagnostics-20261130",
+        "requestId": "1334:34D8FB:163221C:4686EDC:6B0DA66F",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/repos/davidpovarsky/hanlin-ai/actions/workflows/419196373/runs",
+        "requestId": "1CA8:360748:16444A8:46C87B9:6B0DA670",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/chatgpt-wave3-companion-diagnostics-20261130",
+        "requestId": "456F:1729A9:167DE63:476D913:6B0DA670",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/repos/davidpovarsky/hanlin-ai/actions/workflows/419196373/dispatches",
+        "requestId": "7C63:DF0B3:168A563:47B265B:6B0DA670",
+        "status": 204
+      }
+    ],
+    "sourceBranch": "codex/chatgpt-wave3-companion-diagnostics-20261130",
+    "sourceSha": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "status": "DISPATCH_ACCEPTED_HTTP_204",
+    "workflowId": 419196373
+  },
+  "nativeRun": {
+    "id": 46464161362,
+    "workflowId": 419196373,
+    "attempt": 1,
+    "sourceSha": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868",
+    "createdAt": "2026-11-30T16:38:09Z",
+    "initialObservedState": "queued",
+    "observer": "sdk_hanlin",
+    "runtimeAcceptance": "NOT_OBTAINED"
+  },
+  "guards": {
+    "existingWorkflowTriggersRead": 22,
+    "otherPushTrigger": "main only",
+    "sourceBranchNotMoved": true,
+    "noLocalAuthenticationCopied": true,
+    "noCheckout": true,
+    "noNativeCommandsInControl": true,
+    "noAutomaticRetry": true
+  },
+  "controlLog": {
+    "bytes": 17367,
+    "sha256": "3087c15ff82488edbb41d72931608e714e7ea346969c199408813b37ee5d3a18"
+  }
+}

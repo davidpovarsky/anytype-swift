@@ -1,0 +1,772 @@
+{
+  "schema": "pinkha-current-acceptance-coverage-map-v1",
+  "status": "SOURCE_COVERAGE_MAP_ONLY",
+  "repository": "davidpovarsky/anytype-swift",
+  "currentKnownFinal": "8eec48246e91fd717b35014e73c00de25d735888",
+  "currentCommonPublication": "e8d6a83ef292b31a9f3c5de7efff3bbb87860393",
+  "scope": "Retained source/plans only; no host, workflow, artifact, test, compiler, API or run observation performed",
+  "countingRules": [
+    "Unique methods, parameterized cases, matrix invocations and preparation are separate units; no grand total conflates them",
+    "A source declaration/test-compiler success is not execution acceptance",
+    "Retain old aggregate FAIL even when a scoped original method receipt passed",
+    "Reuse prior pass only with complete current source, dependencies, toolchain/runtime, fixture and native/product identity joins"
+  ],
+  "common": [
+    {
+      "cohort": "core13",
+      "methods": 22,
+      "cases": 26,
+      "lanes": [
+        "native-properties-hosted",
+        "native-block-creation-hosted",
+        "native-typography-hosted",
+        "native-renderer-hosted",
+        "rtl-hosted"
+      ],
+      "request": {
+        "bytes": 19876,
+        "mode": "100644",
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_application_components/requests/core13.inactive.json",
+        "sha": "a3fdcd39c333818d9af79c6cdcf7a85a04537b93",
+        "sha256": "43c149723736153ce5e82333211f9fd6214a50ec227bbc7208576a26478dcc93",
+        "type": "blob"
+      },
+      "requiresCurrentNativeUI": false,
+      "target": "AnytypeTests",
+      "cell": "iPad / English / light; ARM64 iOS 27.0, actual runtime build/device type must be bound",
+      "phaseSeconds": 14400,
+      "cleanupSeconds": 600,
+      "maximumDirectCommands": 256,
+      "currentRuntimeStatus": "NOT_EXECUTED_BY_THIS_REVIEW"
+    },
+    {
+      "cohort": "core24",
+      "methods": 24,
+      "cases": 28,
+      "lanes": [
+        "native-properties-hosted",
+        "native-block-creation-hosted",
+        "native-typography-hosted",
+        "native-renderer-hosted",
+        "rtl-hosted"
+      ],
+      "request": {
+        "bytes": 21929,
+        "mode": "100644",
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_application_components/requests/core24.inactive.json",
+        "sha": "c65e186a8b38107063ba6323fe4201562e43f7d9",
+        "sha256": "dff076882c4c24df8e89ec46b131cb92d12e56a984c54d19aea37736b8466e34",
+        "type": "blob"
+      },
+      "requiresCurrentNativeUI": true,
+      "target": "AnytypeTests",
+      "cell": "iPad / English / light; ARM64 iOS 27.0, actual runtime build/device type must be bound",
+      "phaseSeconds": 14400,
+      "cleanupSeconds": 600,
+      "maximumDirectCommands": 256,
+      "currentRuntimeStatus": "NOT_EXECUTED_BY_THIS_REVIEW"
+    },
+    {
+      "cohort": "property-cache",
+      "methods": 10,
+      "cases": 18,
+      "lanes": [
+        "product-g05-readonly-hosted",
+        "product-g05-revision-hosted",
+        "product-g07-drop-authority-hosted",
+        "product-bin-read-publication-hosted"
+      ],
+      "request": {
+        "bytes": 20424,
+        "mode": "100644",
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_application_components/requests/property-cache.inactive.json",
+        "sha": "194bac0e4155c93888f1e10abfec1d9f46a0ab4d",
+        "sha256": "c4bfa56e798ddfcb2a0e70668edd02a35c4a7f076741d7915c5a9653d6bb99c1",
+        "type": "blob"
+      },
+      "requiresCurrentNativeUI": true,
+      "target": "AnytypeTests",
+      "cell": "iPad / English / light; ARM64 iOS 27.0, actual runtime build/device type must be bound",
+      "phaseSeconds": 14400,
+      "cleanupSeconds": 600,
+      "maximumDirectCommands": 256,
+      "currentRuntimeStatus": "NOT_EXECUTED_BY_THIS_REVIEW"
+    },
+    {
+      "cohort": "attachment",
+      "methods": 8,
+      "cases": 28,
+      "lanes": [
+        "attachment-intent-store-hosted",
+        "attachment-metadata-hosted"
+      ],
+      "request": {
+        "bytes": 20100,
+        "mode": "100644",
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_application_components/requests/attachment.inactive.json",
+        "sha": "0887d5f6294225d3d36ef040e3ae724988e43121",
+        "sha256": "e55740293e01dfffb9ce4e9fa18e71b7d82ffbe0ea8d50fcf84188dbe0047c0b",
+        "type": "blob"
+      },
+      "requiresCurrentNativeUI": true,
+      "target": "AnytypeTests",
+      "cell": "iPad / English / light; ARM64 iOS 27.0, actual runtime build/device type must be bound",
+      "phaseSeconds": 14400,
+      "cleanupSeconds": 600,
+      "maximumDirectCommands": 256,
+      "currentRuntimeStatus": "NOT_EXECUTED_BY_THIS_REVIEW"
+    },
+    {
+      "cohort": "hanlin",
+      "methods": 23,
+      "cases": 23,
+      "lanes": [
+        "hanlin-viewport21-hosted",
+        "hanlin-observation2-hosted"
+      ],
+      "request": {
+        "bytes": 21363,
+        "mode": "100644",
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_application_components/requests/hanlin.inactive.json",
+        "sha": "4d10467d8e90a52417224d8cd068ee1df9e46c2e",
+        "sha256": "c5fa63dee74abb375897fbd1ded25789b851ff8846af022c0f6874f488171afe",
+        "type": "blob"
+      },
+      "requiresCurrentNativeUI": true,
+      "target": "AnytypeTests",
+      "cell": "iPad / English / light; ARM64 iOS 27.0, actual runtime build/device type must be bound",
+      "phaseSeconds": 14400,
+      "cleanupSeconds": 600,
+      "maximumDirectCommands": 256,
+      "currentRuntimeStatus": "NOT_EXECUTED_BY_THIS_REVIEW"
+    },
+    {
+      "cohort": "inspector",
+      "methods": 2,
+      "cases": 14,
+      "lanes": [
+        "inspector-queued-requests-hosted"
+      ],
+      "request": {
+        "bytes": 21020,
+        "mode": "100644",
+        "path": "Tools/PinkhaDualEngineRuntime/hosted_application_components/requests/inspector.inactive.json",
+        "sha": "6b089e78c7b4de6b0234550019a0f0de0d67c44a",
+        "sha256": "ce90ba3f0ffa4627a4e36ff60a5a87d87833d1e6549a76ea94b2f3824c0e883c",
+        "type": "blob"
+      },
+      "requiresCurrentNativeUI": true,
+      "target": "AnytypeTests",
+      "cell": "iPad / English / light; ARM64 iOS 27.0, actual runtime build/device type must be bound",
+      "phaseSeconds": 14400,
+      "cleanupSeconds": 600,
+      "maximumDirectCommands": 256,
+      "currentRuntimeStatus": "NOT_EXECUTED_BY_THIS_REVIEW"
+    }
+  ],
+  "minimalCommon": {
+    "choose": "core24",
+    "omitAlternative": "core13",
+    "requests": [
+      "core24",
+      "property-cache",
+      "attachment",
+      "hanlin",
+      "inspector"
+    ],
+    "methods": 67,
+    "cases": 111,
+    "lanes": 14,
+    "earlierCore13Option": "If only App exists, core13 22/26 can run first; later overlap requires explicit qualified continuation, not automatic replay"
+  },
+  "editor": {
+    "preparation": "AnytypeTests/PinkhaStage1AcceptancePreparationTests/prepareRealApplicationState()",
+    "methods": [
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testAppWideDirectionPersistenceAndInteractiveBack",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testMultiBlockEnterCreationAndTypingLifecycle",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testDocumentSourcesEntryOpensExistingSearch",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen"
+    ],
+    "cells": [
+      {
+        "deviceFamily": "iphone",
+        "language": "en",
+        "appearance": "light"
+      },
+      {
+        "deviceFamily": "iphone",
+        "language": "en",
+        "appearance": "dark"
+      },
+      {
+        "deviceFamily": "iphone",
+        "language": "he",
+        "appearance": "light"
+      },
+      {
+        "deviceFamily": "iphone",
+        "language": "he",
+        "appearance": "dark"
+      },
+      {
+        "deviceFamily": "ipad",
+        "language": "en",
+        "appearance": "light"
+      },
+      {
+        "deviceFamily": "ipad",
+        "language": "en",
+        "appearance": "dark"
+      },
+      {
+        "deviceFamily": "ipad",
+        "language": "he",
+        "appearance": "light"
+      },
+      {
+        "deviceFamily": "ipad",
+        "language": "he",
+        "appearance": "dark"
+      }
+    ],
+    "uniqueUIMethods": 4,
+    "UIInstances": 32,
+    "preparationCalls": 8,
+    "jobs": 4,
+    "jobShape": "Two sequential two-cell EN then HE jobs per device family; each job keeps two appearance cells",
+    "phaseSecondsPerJob": 14400,
+    "cleanupSecondsPerJob": 600,
+    "maximumCommandsPerJob": 128,
+    "maximumAggregateCommandsPerFamily": 256,
+    "maximumAggregateSecondsPerFamily": 30000,
+    "scope": "Heart/editor plus actual Any startup/switch only; no Any account CRUD or MiniApps"
+  },
+  "native": {
+    "native23": {
+      "plans": [
+        {
+          "plan": "sharing-owner",
+          "suite": "NativeLaunchTests",
+          "method": "testNativeSharingInvitationConfirmationCancellationAndColdReopen",
+          "timeoutSeconds": 900
+        },
+        {
+          "plan": "archive",
+          "suite": "NativeLaunchTests",
+          "method": "testCanonicalArchiveFilesRoundtripPreservesMappingAndBodies",
+          "timeoutSeconds": 1800
+        },
+        {
+          "plan": "rtl",
+          "suite": "NativeLaunchTests",
+          "method": "testExplicitHebrewDirectionAndAlignmentSurviveColdReopen",
+          "timeoutSeconds": 360
+        },
+        {
+          "plan": "library-search",
+          "suite": "NativeLaunchTests",
+          "method": "testLibrarySearchReplacementAndColdReopenUseCurrentQuery",
+          "timeoutSeconds": 900
+        },
+        {
+          "plan": "source-drag",
+          "suite": "NativeLaunchTests",
+          "method": "testSourceDragIntoNativeEditorPreservesTargetAndColdReopens",
+          "timeoutSeconds": 360
+        },
+        {
+          "plan": "styled-blocks",
+          "suite": "NativeLaunchTests",
+          "method": "testTypedBlockMenusPersistAllNineKindsAndColdReopen",
+          "timeoutSeconds": 1800
+        },
+        {
+          "plan": "styled-live-type",
+          "suite": "NativeLaunchTests",
+          "method": "testNativeStyledTypographyRefreshesLiveAtAccessibilitySize",
+          "timeoutSeconds": 900
+        },
+        {
+          "plan": "accessibility-audit-large",
+          "suite": "NativeLaunchTests",
+          "method": "testNativeLibraryAndEditorAccessibilityAuditAtRequestedContentSize",
+          "timeoutSeconds": 900
+        },
+        {
+          "plan": "accessibility-audit-expanded",
+          "suite": "NativeLaunchTests",
+          "method": "testNativeLibraryAndEditorAccessibilityAuditAtRequestedContentSize",
+          "timeoutSeconds": 900
+        },
+        {
+          "plan": "accessibility-voiceover-large",
+          "suite": "NativeLaunchTests",
+          "method": "testNativeVoiceOverTraversalSpeaksCurrentNativeContent",
+          "timeoutSeconds": 900
+        }
+      ],
+      "planVariants": 10,
+      "uniqueMethods": 9,
+      "cellExecutionCount": null,
+      "cellBindingRequired": "Original profile exact rtl/styled/accessibility session and requested cell/content size; current runtime adapter remains unfrozen",
+      "runtimeGit": "17a3b501e028485256d2db4b46235ea23fe9dadf",
+      "profileGit": "41eb76744f47539248cdce717fd54c20d7649513"
+    },
+    "native25": {
+      "plans": [
+        {
+          "plan": "unicode-latin",
+          "method": "NativeLaunchTests/testCanonicallyEquivalentLatinTypingPreservesNativeAnchorAndColdReopen",
+          "timeoutSeconds": 1800
+        },
+        {
+          "plan": "unicode-hebrew",
+          "method": "NativeLaunchTests/testCanonicallyEquivalentHebrewTypingPreservesNativeAnchorAndColdReopen",
+          "timeoutSeconds": 1800
+        }
+      ],
+      "uniqueMethods": 2,
+      "cellExecutionCount": null
+    },
+    "native26": {
+      "plans": [
+        {
+          "plan": "properties-undo",
+          "method": "NativeLaunchTests/testNativePropertyValueCancelAndUndoSurviveColdReopen",
+          "timeoutSeconds": 900
+        }
+      ],
+      "uniqueMethods": 1,
+      "cellExecutionCount": null
+    },
+    "currentRuntimeAdapter": "Apple-owned source preparation; no frozen current Native23 runtime handoff or accepted execution retained",
+    "doNotRunUnselectedCurrent27": "Whole current 27+1 source compilation preserves added methods; it does not authorize arbitrary suite execution"
+  },
+  "miniapps": {
+    "profiles": [
+      {
+        "profile": "mounted-eight",
+        "invocations": 8,
+        "selection": [
+          {
+            "label": "heart-prepare",
+            "target": "AnytypeTests",
+            "method": "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+            "timeoutSeconds": 600
+          },
+          {
+            "label": "heart-return-ui",
+            "target": "PinkhaStage1AcceptanceUITests",
+            "method": "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+            "timeoutSeconds": 600
+          },
+          {
+            "label": "heart-replay-ui",
+            "target": "PinkhaStage1AcceptanceUITests",
+            "method": "MiniAppsNativeAcceptanceUITests/testDuplicateCallbackDoesNotInsertAgain",
+            "timeoutSeconds": 600
+          },
+          {
+            "label": "heart-native-readback",
+            "target": "AnytypeTests",
+            "method": "PinkhaMiniAppsNativePreparationTests/verifyReturnedNativeDocument",
+            "timeoutSeconds": 600
+          },
+          {
+            "label": "heart-native-adapter",
+            "target": "AnytypeTests",
+            "method": "PinkhaMiniAppsNativePreparationTests/applySelectedTextAndPreserveNewerNativeContent",
+            "timeoutSeconds": 600
+          },
+          {
+            "label": "any-mounted-r2",
+            "target": "AnytypeTests",
+            "method": "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+            "timeoutSeconds": 300
+          },
+          {
+            "label": "any-mounted-pending",
+            "target": "AnytypeTests",
+            "method": "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+            "timeoutSeconds": 300
+          },
+          {
+            "label": "any-real-warm-cold",
+            "target": "PinkhaStage1AcceptanceUITests",
+            "method": "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen",
+            "timeoutSeconds": 1200
+          }
+        ],
+        "scope": "Heart TextStudio warm/cold/replay/native readback and original adapter; two true mounted UIKit+native R1/R2 tests supplied only producer-boundary records; real Any companion warm/cold with manual account/Space reopening and native result/dedup.",
+        "fixture": "Fresh separate device/App/companion install and original preparation; cannot continue mutated installed FileWorkshop state",
+        "cell": "iPad Pro 13-inch M5 / ARM64 iOS 27.0; no language/appearance override or matrix acceptance claimed",
+        "phaseSeconds": 19800,
+        "cleanupSeconds": 600,
+        "maximumDirectCommands": 256,
+        "requiresCompanion": true
+      },
+      {
+        "profile": "heart-files-and-isolation",
+        "invocations": 5,
+        "selection": [
+          {
+            "label": "heart-prepare",
+            "target": "AnytypeTests",
+            "method": "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+            "timeoutSeconds": 600
+          },
+          {
+            "label": "heart-return-ui",
+            "target": "PinkhaStage1AcceptanceUITests",
+            "method": "MiniAppsNativeAcceptanceUITests/testNativeEditorPickerTextStudioReturnAndColdReopen",
+            "timeoutSeconds": 600
+          },
+          {
+            "label": "heart-file-ui",
+            "target": "PinkhaStage1AcceptanceUITests",
+            "method": "MiniAppsNativeAcceptanceUITests/testNativeFilesRoundTripColdReopenCancelAndReplay",
+            "timeoutSeconds": 720
+          },
+          {
+            "label": "isolation-ui",
+            "target": "PinkhaStage1AcceptanceUITests",
+            "method": "MiniAppsNativeAcceptanceUITests/testPendingReturnsRespectEngineAndAccountAcrossColdReopen",
+            "timeoutSeconds": 1620
+          },
+          {
+            "label": "isolation-native",
+            "target": "AnytypeTests",
+            "method": "PinkhaMiniAppsNativePreparationTests/verifyEngineAccountIsolationNativeHeartReadback",
+            "timeoutSeconds": 600
+          }
+        ],
+        "scope": "Original fresh Heart native preparation and warm/cold source, actual original FileWorkshop installation/files/cancel/replay, real engine/two-Any-account pending return, then independent Heart native readback.",
+        "fixture": "Fresh separate device/App/companion install and original preparation; cannot continue mutated installed FileWorkshop state",
+        "cell": "iPad Pro 13-inch M5 / ARM64 iOS 27.0; no language/appearance override or matrix acceptance claimed",
+        "phaseSeconds": 19800,
+        "cleanupSeconds": 600,
+        "maximumDirectCommands": 256,
+        "requiresCompanion": true
+      },
+      {
+        "profile": "any-files-and-account-isolation",
+        "invocations": 2,
+        "selection": [
+          {
+            "label": "heart-prepare",
+            "target": "AnytypeTests",
+            "method": "PinkhaMiniAppsNativePreparationTests/prepareMiniAppsDocument",
+            "timeoutSeconds": 600
+          },
+          {
+            "label": "any-file-ui",
+            "target": "PinkhaStage1AcceptanceUITests",
+            "method": "MiniAppsNativeAcceptanceUITests/testAnyFileWorkshopRoundTripKeepsPendingForeignAccountAndNativeFiles",
+            "timeoutSeconds": 1620
+          }
+        ],
+        "scope": "Fresh original Heart preparation only supplies the genuine source fixture; the actual Any FileWorkshop UI creates two independent accounts/documents through ordinary UI, writes two native files, reads their original bytes after cancel/replay/reopen, and preserves the foreign account.",
+        "fixture": "Fresh separate device/App/companion install and original preparation; cannot continue mutated installed FileWorkshop state",
+        "cell": "iPad Pro 13-inch M5 / ARM64 iOS 27.0; no language/appearance override or matrix acceptance claimed",
+        "phaseSeconds": 19800,
+        "cleanupSeconds": 600,
+        "maximumDirectCommands": 256,
+        "requiresCompanion": true
+      }
+    ],
+    "totalInvocationInstances": 15,
+    "distinctMethodNames": 12,
+    "repeatedSetup": "prepare three times and Heart warm-return twice are required independent fresh-fixture prerequisites",
+    "currentLocaleAppearanceMatrix": false,
+    "originalEightNotExpanded": true
+  },
+  "additionalOriginalSelections": {
+    "t5": {
+      "methods": [
+        "AnytypeTests/TorahT5UIAcceptancePreparationTests/prepareFreshNativeUIFixture()",
+        "PinkhaStage1AcceptanceUITests/PinkhaT5NativeAcceptanceUITests/testCurrentSpaceRowsAndExactBlockNavigation",
+        "PinkhaStage1AcceptanceUITests/PinkhaT5NativeAcceptanceUITests/testAddNoteEditOpenUnlinkAndRetainAfterRelaunch",
+        "PinkhaStage1AcceptanceUITests/PinkhaT5NativeAcceptanceUITests/testHebrewRelatedRowsLongTitlesAndReadOnlyNavigation",
+        "AnytypeTests/TorahT5RemainingFreshnessTests/nativeQuoteMoveAndBlockDeletion()"
+      ],
+      "uniqueMethods": 5,
+      "invocationInstances": 6,
+      "extraInstance": "Hebrew related rows runs independently in light and dark at Large; separate original PIDs and retained-note state",
+      "freshness": "Six queries / three genuine native mutations in independent fresh account",
+      "currentApplicationAdapter": "NOT_IN_CURRENT_COMMON_SIX; existing legacy same-job build16/57+10 route cannot be relabeled"
+    },
+    "accountRuntime": {
+      "suite": "PinkhaAccountRuntimeTests",
+      "methods": [
+        "startupStopRetiresOriginalAttemptAndDrainsBeforeReplacement()",
+        "queuedPublicationCannotReopenOwnersAfterStop(holdSharing:)",
+        "accountReplacementRejectsPendingSelectionAndLateBootstrap()",
+        "cachedSameSpaceFailedBootstrapRetriesOnceWithoutWorkspaceReopen()"
+      ],
+      "uniqueMethods": 4,
+      "cases": 5,
+      "currentApplicationAdapter": "NOT_IN_CURRENT_COMMON_SIX; original 61+10 source/controlled effects require explicit current 64+10 admission",
+      "exclusions": [
+        "Native AccountSelect/Stop/SSE",
+        "Actual SpaceView authority",
+        "Persistence",
+        "Device UI"
+      ]
+    }
+  },
+  "canonicalTasks": [
+    {
+      "gid": "1219604675985609",
+      "name": "[P0][IN PROGRESS] T2 architecture — choose/verify sync-safe native primitive or minimal Heart extension",
+      "statusAuthority": "Literal retained task title only; not a fresh runtime result"
+    },
+    {
+      "gid": "1219604770636937",
+      "name": "[P0][IN PROGRESS] T2 full — multi-client idempotent, sync-safe immutable storage (separate from working single-device trial)",
+      "statusAuthority": "Literal retained task title only; not a fresh runtime result"
+    },
+    {
+      "gid": "1219604672452040",
+      "name": "[P0][IN PROGRESS] T2 — בדיקת שני לקוחות/Spaces חד־פעמיים עם middleware אמיתי",
+      "statusAuthority": "Literal retained task title only; not a fresh runtime result"
+    },
+    {
+      "gid": "1219610263458741",
+      "name": "[P0][PARTIAL] T2-L native single-writer — doc/block race fixed in CI, real-device acceptance OPEN",
+      "statusAuthority": "Literal retained task title only; not a fresh runtime result"
+    },
+    {
+      "gid": "1219604675985547",
+      "name": "[P0][PARTIAL] T3 Inspector UI — iPad search-layout PASS; wider Inspector QA OPEN",
+      "statusAuthority": "Literal retained task title only; not a fresh runtime result"
+    },
+    {
+      "gid": "1219604770637161",
+      "name": "[P0][PARTIAL] T4 Quote/drop — locale-safe new quote CI PASS; iPad drop/Undo/focus OPEN",
+      "statusAuthority": "Literal retained task title only; not a fresh runtime result"
+    },
+    {
+      "gid": "1219610263566419",
+      "name": "[P0][CI+DEVICE PARTIAL] T2-L–T5-L QA — two iPad defects fixed; other gates OPEN",
+      "statusAuthority": "Literal retained task title only; not a fresh runtime result"
+    },
+    {
+      "gid": "1219604717617397",
+      "name": "[P0][IN PROGRESS] T6 — iPad search-layout PASS; broad device acceptance OPEN",
+      "statusAuthority": "Literal retained task title only; not a fresh runtime result"
+    },
+    {
+      "gid": "1219604672452265",
+      "name": "[P1][OPEN] T5 — הערות תורה + חיפוש מסמכים מכל המרחב לפי מקור קנוני (Heart/Inspector)",
+      "statusAuthority": "Literal retained task title only; not a fresh runtime result"
+    }
+  ],
+  "CtoFTasks": {
+    "C": "1220709844846577",
+    "D": "1220709922704118",
+    "E": "1220709844622733",
+    "F": "1220709808645143",
+    "parent": "1220709693515208",
+    "HQ": "1220972745449584"
+  },
+  "prerequisites": {
+    "application": {
+      "successfulFullBuildRequired": true,
+      "builderGit": "15b0f09c7b9560ee363934d567b88719aac53f49",
+      "inputHelperGit": "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+      "installedCommonApplicationReaderGit": "a95894cc29bf412bdf550217cfc7e29d2d0e8534",
+      "stageReaderGit": "5a19ca213aec7787f2d187027bfbd5257d2df87d",
+      "applicationSDK": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "actualProducts": null,
+      "mandatory": [
+        "Genuine full Application and Stage1 UI products, actual source/tree and exact complete App/UI inventory, modes and descriptors",
+        "64 native / 10 UI compiler membership and complete FileLists/logs/owned command closures; all current source bodies compiled",
+        "All 29 module roots and full installed Application SDK inventory; actual approved 78 remote / 1 local graph, source-specific genuine full lock",
+        "Six distinct whole workspace/lock copies after resolve/App/UI, linked to original live-origin metadata; no duplicate physical alias waiver",
+        "Native49d actual two ARM product/ABI and committed split-origin generated Swift source; no x86_64 or NativeHTTP acceptance inferred",
+        "Actual allocated-product/simulator/XCResult/private-witness sizes and fresh resource admission; no tar-size capacity estimate"
+      ]
+    },
+    "nativeUI": {
+      "compilerHandoff": "e530ebfae53c45fd39bb8da4925465f72e698d12",
+      "compilerIndex": "6b6126e9a4d5189fd7c13dbe83c05835174117f7",
+      "schema": "pinkha-hosted-application-native-ui-compiler-v1",
+      "statusRequired": "PASS_ORIGINAL_NATIVE_UI_RUNNER_BUILD_NOT_RUNTIME_ACCEPTANCE",
+      "currentCompiledDeclarations": {
+        "NativeLaunchTests": 27,
+        "NativeHistoryTests": 1
+      },
+      "runtimeAcceptedByCompilation": false,
+      "addedBookmarkRuntime": "Explicitly refused for combined-App until separate standalone host mapping is qualified",
+      "materializerGit": "9d00a8ce63461ddf9f77d4f93184b063ac6aacd6",
+      "readerPath": "Tools/PinkhaDualEngineRuntime/hosted_native23/current_application_receipts.py",
+      "actualProduct": null,
+      "mandatory": [
+        "Separate authenticated nativeUIEvidence and nativeUIProducts from one compiler/control run",
+        "Original two-source current UI-only projection and 30 fixture / 2 executing-control source census",
+        "One native-ui/derived/Build/Products family, original inventory/modes/links, unmodified compiler receipt and controlSource distinct from compilerSource",
+        "Exact Application originals and real third-product/compiler/toolchain/runtime identity before/after"
+      ]
+    },
+    "companion": {
+      "actualProduct": null,
+      "mandatory": [
+        "Successful genuine MiniApps build/export and raw paired aggregate/UI status preserved, even if a later UI step failed",
+        "Current selected exact source compatibility: 18 Application rows, 16 paired physical rows plus two explicitly scoped primary-only roles, with any Root-selected exact shared-validator/diagnostic follower; no global ABI/source equality claim",
+        "Original reusable unmodified five proof and actual source/runtime/six-pin joins, plus real full Xcode resolve; no five-test replay",
+        "Exact artifact origin separate from byte-download capability; dedicated expiring read capability stays unbound until actual artifact and explicit authority",
+        "Complete bundle/signature/SDK/manifest/source and byte inventory, installed fresh per Mini profile"
+      ]
+    }
+  },
+  "executionDAG": [
+    {
+      "step": 1,
+      "action": "Qualify one genuine current full Application + Stage1 UI product and its complete originals; actual allocations and input identities mandatory",
+      "buildsReusedAcrossLanes": true
+    },
+    {
+      "step": 2,
+      "action": "Compile/qualify separate current NativeUI product against that admitted Application; no native runtime accepted by this build"
+    },
+    {
+      "step": 3,
+      "action": "Use five Common requests (core24 plus four distinct cohorts) and four Editor jobs; fresh owned lane/device state, same immutable built products",
+      "arbitraryConcurrencyGranted": false
+    },
+    {
+      "step": 4,
+      "action": "After current native runtime adapter and exact cells are sealed, original Native23 ten plans, Native25 two, Native26 one; preserve all original timeouts/fixture scopes",
+      "cellsRemainExplicit": true
+    },
+    {
+      "step": 5,
+      "action": "After genuine companion and exact source/transport binding, execute three separate Mini fresh profiles (8/5/2) using same immutable products",
+      "cannotAppendIsolationToMini8": true
+    },
+    {
+      "step": 6,
+      "action": "Close separately owned T5/account/W1/physical/cloud/Release gaps with their authentic routes; never infer them from the selected counts"
+    }
+  ],
+  "uncoveredRequirements": [
+    {
+      "id": "C_STORAGE_T2",
+      "requirements": [
+        "Native immutable-operation idempotency",
+        "Concurrent replace and observed-remove convergence",
+        "Complete body/block/file/type/property migration and no-loss recovery",
+        "Real two-client/multi-process/cloud/ACL behavior"
+      ],
+      "selectedCoverage": "Common properties/cache/drop and Mini CAS/replay are scoped; they do not close this requirement",
+      "owner": "W1 original engine/journal/GNU/current source cohorts; do not duplicate",
+      "gate": "Exact current W1 handoff/receipt and resource/host grant; old component/native proof only on full input identity"
+    },
+    {
+      "id": "D_T3_INSPECTOR",
+      "requirements": [
+        "Full Inspector mounted UI, Sefaria selection/navigation and wider layouts"
+      ],
+      "selectedCoverage": "Inspector2/14 is queued/cancelled source access; editor document-source entry plus original native source-drag are partial",
+      "gate": "Existing wider Inspector UI/current product selectors; no substitute full QA claim"
+    },
+    {
+      "id": "D_T4_QUOTE_DROP",
+      "requirements": [
+        "Real quote/source drag, Undo/focus and exact document/selection attribution"
+      ],
+      "selectedCoverage": "Common property restrictions/renderer and Native23 source-drag are partial; editor typing does not replace quote/drop UI",
+      "gate": "Current original T4 journey and physical/iPad QA; UI02 source correction may change selected direction expectations and must be bound before using product"
+    },
+    {
+      "id": "D_T5",
+      "requirements": [
+        "Native notes/backlinks/related rows and genuine indexed-source freshness",
+        "Space-wide canonical source search"
+      ],
+      "selectedCoverage": "Original T5 five methods/six invocations remains separate; selected indexedTargetsOnly explicitly does not close full-space search",
+      "gate": "Current Application T5 adapter, nativeUI and fresh original fixture/Node private-evidence contract"
+    },
+    {
+      "id": "D_ACCOUNT",
+      "requirements": [
+        "Startup-stop/retry/publication cancellation",
+        "Real native account/Space authority"
+      ],
+      "selectedCoverage": "Account4/5 not selected by Common6; Mini covers specific real account isolation only",
+      "gate": "Explicit current account component adapter plus original native account/Space acceptance"
+    },
+    {
+      "id": "D_HANLIN",
+      "requirements": [
+        "Full model/provider/credential ownership",
+        "Old-schema disk migration",
+        "Native script action state persistence",
+        "Consent/revocation/recovery and full application use"
+      ],
+      "selectedCoverage": "Hanlin UIKit23 is viewport/observation only; unmodified lifetime5 and package/Host proofs remain literal separate scopes",
+      "gate": "Original full AI_Hanlin old4f writer and candidate migrate/reopen three-process carrier, genuine two build products and closed old disk store; full Application-specific actions separately"
+    },
+    {
+      "id": "F_PHYSICAL_T6",
+      "requirements": [
+        "Actual iPhone and iPad",
+        "HE/EN and light/dark on required surfaces",
+        "Rotation/windows/keyboard/VoiceOver and realistic Dynamic Type",
+        "Performance, stability, leaks and energy"
+      ],
+      "selectedCoverage": "Editor32 covers four methods on simulator eight cells only; Common iPad EN light; Native exact cells pending; Mini no locale/appearance matrix",
+      "gate": "Real connected devices and explicit original sessions; no device observation made by this review"
+    },
+    {
+      "id": "E_FORCED_COLD",
+      "requirements": [
+        "Abrupt process death during pending native write/ACK/journal",
+        "Restart with actual persisted records",
+        "Recovery from interrupted file/save/sync operations"
+      ],
+      "selectedCoverage": "Existing OS termination/relaunch/cold reopen and explicit de-dup are genuine but not power-loss/crash atomicity",
+      "gate": "Original W1 journal/engine crash/recovery receipts with current source; no inference from XCUIApplication terminate"
+    },
+    {
+      "id": "F_MULTICAST_RELEASE",
+      "requirements": [
+        "Final owner Bundle identity",
+        "Multicast-qualified current main profile",
+        "Per-target MinimumOS compatibility",
+        "Owner Release archive/export/IPA/ASC processing/export declaration/internal group readback"
+      ],
+      "selectedCoverage": "All remain separate Release gates; prepared offline checks and native two ARM build are not signed product delivery",
+      "gate": "Owner identity/capability decisions and genuine accepted source/product before Root activation; do not raise supported OS or invent legal classification"
+    },
+    {
+      "id": "OTZARIA_EXTERNAL",
+      "requirements": [
+        "External Otzaria/Maktabah adoption and complete 5000 migration acceptance"
+      ],
+      "selectedCoverage": "Exact external adapter source proof and same bridge protocol are preserved; Anytype Mini return is not external migration/runtime acceptance",
+      "owner": "Original external Otzaria/SDK agents",
+      "gate": "Their current qualified exact source/product/receipt; no duplicate 5000 run"
+    }
+  ],
+  "existingProofsToRetainWithoutReplay": [
+    "CurrentAnySwift original13 + later8 + final1 =22 qualified methods; preserve literal failed workflow/process status alongside successful scoped receipts; not full App/UI",
+    "Native49d two ARM build/ABI, separate split-origin Swift generation/full Protocol typecheck; not native HTTP, x86_64 or App acceptance",
+    "Hanlin original Host191/lifecycle7/CLI1 and unmodified lifetime5 remain exact source-bound scopes, not current Application/companion proof",
+    "Common6, Editor Application5, transport6 and other offline new-boundary passes are source-controller tests only",
+    "W1 native117/Swift23/Native11 and GNU/journal/current-engine cohorts remain with their original owners; this map grants no count credit without exact receipt joins"
+  ],
+  "changedSourceConsiderations": [
+    "HE18 current catalog is source-published; prior App products cannot be relabeled to include it",
+    "Root requested a separate UI02 automatic-alignment policy proposal after this map; any adopted policy/current tests require new source/product binding, not reuse of old direction assertions"
+  ],
+  "implementation": {
+    "sourceEdits": 0,
+    "refsChanged": 0,
+    "runtimeInvocations": 0,
+    "newTests": 0,
+    "existingTestsReplayed": 0,
+    "artifactsRead": 0,
+    "hostObservations": 0
+  }
+}

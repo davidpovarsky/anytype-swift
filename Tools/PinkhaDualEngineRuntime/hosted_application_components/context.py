@@ -24,17 +24,13 @@ REPOSITORY = "davidpovarsky/anytype-swift"
 PREFIX = "Tools/PinkhaDualEngineRuntime/hosted_application_components"
 WORKFLOW = ".github/workflows/pinkha-current-application-components.yml"
 BRANCH = "refs/heads/codex/chatgpt-wave15-final-20261125"
-DEVELOPER = "/Applications/Xcode_27.app/Contents/Developer"
+DEVELOPER = "/Applications/Xcode_27.2.app/Contents/Developer"
+APPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'sdkSelector': 'iphonesimulator'}
 PROTECTED = "2F225B23-3149-4384-906F-8865483CBE41"
 NATIVE_UI_READER = "Tools/PinkhaDualEngineRuntime/hosted_native23/current_application_receipts.py"
-MANIFEST_SHA = "2ca4934a60d4ceb3cbcd4bf3e8040ff357a8a0ba213ab593ed3b172a3255aaea"
-APPLICATION_CONTROLS = {
- "Tools/PinkhaHostedMiniApps/application_product_admission.py": {
-  "bytes": 51493, "sha256": "65ef57a32d07444c341679ff64cd0b0c99c843206d9a9b2b4bf9f46875caa023",
-  "gitBlob": "a95894cc29bf412bdf550217cfc7e29d2d0e8534"},
- "Tools/PinkhaHostedMiniApps/application_stage_custody.py": {
-  "bytes": 7366, "sha256": "0172b78e14ddddfa28935656426e6ed4fbe9d3791c05866881a34165399abc97",
-  "gitBlob": "5a19ca213aec7787f2d187027bfbd5257d2df87d"}}
+MANIFEST_SHA = "52cd264d93d3fbc8cc35b43c2b900a69c479f0c7feb898e2a9eb5937774d7962"
+APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 61434, 'sha256': '3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa', 'gitBlob': '9612e8076847075914d1ba6332e3f8afff5680b0'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': 'ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa', 'gitBlob': 'db690e00c67ff5a4275223c3de84f25710710cfd'}}
+
 
 def require(value, reason):
     if not value:
@@ -172,6 +168,7 @@ def request_input(path, controls, *, ready=True):
     value = decode(raw); spec = manifest(controls)
     require(value["schema"] == "pinkha-hosted-application-components-request-v1"
             and value["cohort"] in spec["profiles"], "Explicit finite component cohort required")
+    require(value.get("toolchain") == APPLICATION_TOOLCHAIN, "Explicit current 27.2 Application consumer toolchain required")
     scope = spec["profiles"][value["cohort"]]
     require(value["scope"] == {k: scope[k] for k in ("lanes", "laneScope", "methods", "cases", "selectedTarget",
             "deviceFamily", "appLanguage", "appearance", "currentNativeUIRequired")}, "Original component scope differs")
@@ -252,6 +249,7 @@ def environment():
     require(home == physical(Path.home(), True) and all(p.stat().st_uid == uid for p in (home, workspace, temporary)),
             "Actual hosted owner/root identity differs")
     developer = physical(DEVELOPER, True)
+    require(os.environ.get("DEVELOPER_DIR") == DEVELOPER, "Parent must select the exact 27.2 developer directory")
     return {"repository": REPOSITORY, "workflowPath": WORKFLOW, "workflowSourceCommit": os.environ["GITHUB_SHA"],
             "runID": os.environ["GITHUB_RUN_ID"], "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
             "job": "components", "runnerName": os.environ.get("RUNNER_NAME"), "runnerUID": uid, "runnerGID": gid,

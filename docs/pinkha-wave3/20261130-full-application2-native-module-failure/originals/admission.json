@@ -1,0 +1,33 @@
+{
+  "admissionRequiredBytes": 34896609280,
+  "allocationEstimateBytes": {
+    "coldAppCompilationAndProducts": 21474836480,
+    "evidenceAndProductTransport": 2147483648,
+    "nativeDownloadAndExtraction": 2147483648,
+    "originalApplicationSDKAndSourcePackagesShared": 5368709120,
+    "uiCompilation": 1073741824
+  },
+  "applicationPhaseBudgets": {
+    "fourOriginalChecksSecondsEach": 300,
+    "originalInstallationSeconds": 1800,
+    "overallCapUnchanged": true,
+    "sharedSDKAndResolverAllowanceBytes": 5368709120
+  },
+  "basis": "Fresh runner: no restored-cache or COW credit. Original App15 shared free-space drop was about 13.283 GB, not an exclusive own peak. The 20 GiB compiler allowance includes a cold-build margin; total 30 GiB is an explicit estimate, not an observed peak.",
+  "cleanupAndUploadHeadroomSeconds": 1200,
+  "coldWorkspaceAllowanceBytes": 32212254720,
+  "concurrentReserveBytes": 536870912,
+  "initialFreeBytes": 47364116480,
+  "liveFloorBytes": 2147483648,
+  "overallDeadlineSeconds": 20400,
+  "requestSHA256": "df1a4dd525ff02c2924501dcc9961a78b10ea5e81aae5490067fcf019296f906",
+  "scheduling": {
+    "jobs": 2,
+    "reason": "Existing standard xcode-27 arm64 runner has 3 cores and 7 GB RAM; two jobs retain all targets, flags and tests."
+  },
+  "sourceCommit": "2a989413bf5f5c85c90c00a1d0f290e19dcf560e",
+  "terminalEvidenceSeconds": 300,
+  "workflowAttempt": "1",
+  "workflowDeadlineSeconds": 21600,
+  "workflowRun": "46437443045"
+}

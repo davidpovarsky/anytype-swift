@@ -1,0 +1,186 @@
+﻿2026-11-30T16:38:06.2154469Z Current runner version: '2.338.2'
+2026-11-30T16:38:06.2175687Z ##[group]Runner Image Provisioner
+2026-11-30T16:38:06.2176473Z Hosted Compute Agent
+2026-11-30T16:38:06.2176901Z Version: 20261111.635
+2026-11-30T16:38:06.2177635Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T16:38:06.2178220Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T16:38:06.2178731Z Worker ID: {d64b88ef-66f3-46f4-a43e-163612426567}
+2026-11-30T16:38:06.2179234Z Region: us-east-1
+2026-11-30T16:38:06.2179640Z Cloud: AWS
+2026-11-30T16:38:06.2180024Z ##[endgroup]
+2026-11-30T16:38:06.2181092Z ##[group]Operating System
+2026-11-30T16:38:06.2181594Z Ubuntu
+2026-11-30T16:38:06.2182244Z 24.04.5
+2026-11-30T16:38:06.2182630Z LTS
+2026-11-30T16:38:06.2183025Z ##[endgroup]
+2026-11-30T16:38:06.2183447Z ##[group]Runner Image
+2026-11-30T16:38:06.2183965Z Image: ubuntu-24.04
+2026-11-30T16:38:06.2184372Z Version: 20261122.23.1
+2026-11-30T16:38:06.2185467Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T16:38:06.2186627Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T16:38:06.2187542Z ##[endgroup]
+2026-11-30T16:38:06.2188479Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T16:38:06.2190373Z Actions: write
+2026-11-30T16:38:06.2190831Z Contents: read
+2026-11-30T16:38:06.2191245Z Metadata: read
+2026-11-30T16:38:06.2191664Z ##[endgroup]
+2026-11-30T16:38:06.2193281Z Secret source: Actions
+2026-11-30T16:38:06.2193896Z Cache mode: write
+2026-11-30T16:38:06.2194631Z Prepare workflow directory
+2026-11-30T16:38:06.2438872Z Prepare all required actions
+2026-11-30T16:38:06.2513855Z Complete job name: dispatch
+2026-11-30T16:38:06.3287612Z ##[group]Run python3 -I -B - <<'PY'
+2026-11-30T16:38:06.3289069Z [36;1mpython3 -I -B - <<'PY'[0m
+2026-11-30T16:38:06.3289651Z [36;1mimport json[0m
+2026-11-30T16:38:06.3290104Z [36;1mimport os[0m
+2026-11-30T16:38:06.3290534Z [36;1mimport resource[0m
+2026-11-30T16:38:06.3290987Z [36;1mimport shutil[0m
+2026-11-30T16:38:06.3291675Z [36;1mimport signal[0m
+2026-11-30T16:38:06.3292097Z [36;1mimport time[0m
+2026-11-30T16:38:06.3292515Z [36;1mimport urllib.error[0m
+2026-11-30T16:38:06.3292952Z [36;1mimport urllib.parse[0m
+2026-11-30T16:38:06.3293371Z [36;1mimport urllib.request[0m
+2026-11-30T16:38:06.3293822Z [36;1m[0m
+2026-11-30T16:38:06.3294201Z [36;1mMIB = 1024 * 1024[0m
+2026-11-30T16:38:06.3294676Z [36;1mREPOSITORY = "davidpovarsky/hanlin-ai"[0m
+2026-11-30T16:38:06.3295363Z [36;1mSOURCE_BRANCH = "codex/chatgpt-wave3-companion-diagnostics-20261130"[0m
+2026-11-30T16:38:06.3296121Z [36;1mSOURCE_SHA = "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868"[0m
+2026-11-30T16:38:06.3296939Z [36;1mCONTROL_BRANCH = "codex/chatgpt-wave3-dispatch-host441-20261130"[0m
+2026-11-30T16:38:06.3297765Z [36;1mWORKFLOW_ID = 419196373[0m
+2026-11-30T16:38:06.3298303Z [36;1mORIGIN = "https://api.github.com"[0m
+2026-11-30T16:38:06.3298805Z [36;1mROOT = "/repos/" + REPOSITORY[0m
+2026-11-30T16:38:06.3299295Z [36;1mSTART = time.monotonic()[0m
+2026-11-30T16:38:06.3299755Z [36;1mREQUESTS = [][0m
+2026-11-30T16:38:06.3300179Z [36;1mCAPACITY = [][0m
+2026-11-30T16:38:06.3300602Z [36;1mLIMIT_BYTES = MIB[0m
+2026-11-30T16:38:06.3301114Z [36;1mresource.setrlimit(resource.RLIMIT_CPU, (12, 12))[0m
+2026-11-30T16:38:06.3301806Z [36;1mresource.setrlimit(resource.RLIMIT_AS, (512 * MIB, 512 * MIB))[0m
+2026-11-30T16:38:06.3302500Z [36;1mresource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))[0m
+2026-11-30T16:38:06.3303125Z [36;1mresource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))[0m
+2026-11-30T16:38:06.3303648Z [36;1m[0m
+2026-11-30T16:38:06.3304030Z [36;1mdef require(condition, message):[0m
+2026-11-30T16:38:06.3304512Z [36;1m    if not condition:[0m
+2026-11-30T16:38:06.3305060Z [36;1m        raise RuntimeError(message)[0m
+2026-11-30T16:38:06.3305582Z [36;1m[0m
+2026-11-30T16:38:06.3305965Z [36;1mdef expired(signum, frame):[0m
+2026-11-30T16:38:06.3306515Z [36;1m    raise TimeoutError("40-second control deadline expired")[0m
+2026-11-30T16:38:06.3307418Z [36;1m[0m
+2026-11-30T16:38:06.3307948Z [36;1msignal.signal(signal.SIGALRM, expired)[0m
+2026-11-30T16:38:06.3308454Z [36;1msignal.alarm(40)[0m
+2026-11-30T16:38:06.3308858Z [36;1m[0m
+2026-11-30T16:38:06.3309224Z [36;1mdef capacity(phase):[0m
+2026-11-30T16:38:06.3309710Z [36;1m    free = shutil.disk_usage(os.getcwd()).free[0m
+2026-11-30T16:38:06.3310358Z [36;1m    with open("/proc/meminfo", "r", encoding="ascii") as stream:[0m
+2026-11-30T16:38:06.3311222Z [36;1m        info = stream.read(16385)[0m
+2026-11-30T16:38:06.3311817Z [36;1m    require(len(info) <= 16384, "Memory observation exceeds bound")[0m
+2026-11-30T16:38:06.3312589Z [36;1m    memory = [line for line in info.splitlines() if line.startswith("MemAvailable:")][0m
+2026-11-30T16:38:06.3313372Z [36;1m    require(len(memory) == 1, "Available memory is unobserved")[0m
+2026-11-30T16:38:06.3313984Z [36;1m    available = int(memory[0].split()[1]) * 1024[0m
+2026-11-30T16:38:06.3314746Z [36;1m    CAPACITY.append({"phase": phase, "freeBytes": free, "availableMemoryBytes": available})[0m
+2026-11-30T16:38:06.3315607Z [36;1m    require(free >= 256 * MIB, "Original 256 MiB source-control disk floor not met")[0m
+2026-11-30T16:38:06.3316359Z [36;1m    require(available >= 256 * MIB, "256 MiB control memory floor not met")[0m
+2026-11-30T16:38:06.3317268Z [36;1m    require(time.monotonic() - START < 39, "Control deadline exhausted")[0m
+2026-11-30T16:38:06.3317883Z [36;1m[0m
+2026-11-30T16:38:06.3318343Z [36;1mclass NoRedirect(urllib.request.HTTPRedirectHandler):[0m
+2026-11-30T16:38:06.3319037Z [36;1m    def redirect_request(self, req, fp, code, msg, headers, newurl):[0m
+2026-11-30T16:38:06.3319726Z [36;1m        return None[0m
+2026-11-30T16:38:06.3320168Z [36;1m[0m
+2026-11-30T16:38:06.3320610Z [36;1mopener = urllib.request.build_opener(NoRedirect())[0m
+2026-11-30T16:38:06.3321177Z [36;1mtoken = os.environ.pop("GH_TOKEN")[0m
+2026-11-30T16:38:06.3321727Z [36;1mrequire(bool(token), "No ephemeral workflow token")[0m
+2026-11-30T16:38:06.3322435Z [36;1mrequire(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY, "Repository differs")[0m
+2026-11-30T16:38:06.3323355Z [36;1mrequire(os.environ.get("GITHUB_REF") == "refs/heads/" + CONTROL_BRANCH, "Control branch differs")[0m
+2026-11-30T16:38:06.3324296Z [36;1mrequire(os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "This control action cannot be rerun")[0m
+2026-11-30T16:38:06.3325262Z [36;1mrequire(os.environ.get("GITHUB_EVENT_NAME") == "push", "Unexpected control event")[0m
+2026-11-30T16:38:06.3326165Z [36;1mrequire(os.environ.get("CONTROL_BEFORE") == SOURCE_SHA, "Control branch is not a direct successor")[0m
+2026-11-30T16:38:06.3326871Z [36;1m[0m
+2026-11-30T16:38:06.3327408Z [36;1mdef api(method, path, payload=None):[0m
+2026-11-30T16:38:06.3328116Z [36;1m    require(path.startswith(ROOT + "/"), "API repository differs")[0m
+2026-11-30T16:38:06.3328834Z [36;1m    require(len(REQUESTS) < 4, "Four-request bound exhausted")[0m
+2026-11-30T16:38:06.3329446Z [36;1m    capacity(method + " " + path.split("?")[0])[0m
+2026-11-30T16:38:06.3330238Z [36;1m    request_body = None if payload is None else json.dumps(payload, separators=(",", ":")).encode("utf-8")[0m
+2026-11-30T16:38:06.3331175Z [36;1m    require(request_body is None or len(request_body) < 4096, "Request exceeds bound")[0m
+2026-11-30T16:38:06.3331844Z [36;1m    request = urllib.request.Request([0m
+2026-11-30T16:38:06.3332449Z [36;1m        ORIGIN + path, data=request_body, method=method,[0m
+2026-11-30T16:38:06.3333052Z [36;1m        headers={"Authorization": "Bearer " + token,[0m
+2026-11-30T16:38:06.3333655Z [36;1m                 "Accept": "application/vnd.github+json",[0m
+2026-11-30T16:38:06.3334219Z [36;1m                 "X-GitHub-Api-Version": "2022-11-28",[0m
+2026-11-30T16:38:06.3334758Z [36;1m                 "Content-Type": "application/json",[0m
+2026-11-30T16:38:06.3335377Z [36;1m                 "User-Agent": "pinkha-reviewed-host441-dispatch"})[0m
+2026-11-30T16:38:06.3336094Z [36;1m    entry = {"method": method, "path": path.split("?")[0]}[0m
+2026-11-30T16:38:06.3336700Z [36;1m    REQUESTS.append(entry)[0m
+2026-11-30T16:38:06.3337246Z [36;1m    try:[0m
+2026-11-30T16:38:06.3337950Z [36;1m        with opener.open(request, timeout=min(9, max(1, 39 - (time.monotonic() - START)))) as response:[0m
+2026-11-30T16:38:06.3338698Z [36;1m            entry["status"] = response.status[0m
+2026-11-30T16:38:06.3339366Z [36;1m            entry["requestId"] = response.headers.get("X-GitHub-Request-Id", "")[:128][0m
+2026-11-30T16:38:06.3340073Z [36;1m            raw = response.read(LIMIT_BYTES + 1)[0m
+2026-11-30T16:38:06.3340618Z [36;1m    except urllib.error.HTTPError as error:[0m
+2026-11-30T16:38:06.3341169Z [36;1m        entry["status"] = error.code[0m
+2026-11-30T16:38:06.3341941Z [36;1m        raise RuntimeError("GitHub rejected bounded control request with status " + str(error.code)) from None[0m
+2026-11-30T16:38:06.3342811Z [36;1m    require(len(raw) <= LIMIT_BYTES, "Response exceeds one MiB bound")[0m
+2026-11-30T16:38:06.3343637Z [36;1m    require(entry["status"] == (204 if method == "POST" else 200), "Unexpected API response")[0m
+2026-11-30T16:38:06.3344301Z [36;1m    if method == "POST":[0m
+2026-11-30T16:38:06.3344828Z [36;1m        require(raw == b"", "Unexpected dispatch response body")[0m
+2026-11-30T16:38:06.3345514Z [36;1m        return None[0m
+2026-11-30T16:38:06.3345927Z [36;1m    return json.loads(raw)[0m
+2026-11-30T16:38:06.3346398Z [36;1m[0m
+2026-11-30T16:38:06.3346766Z [36;1mdef current_source():[0m
+2026-11-30T16:38:06.3347591Z [36;1m    path = ROOT + "/git/ref/heads/" + urllib.parse.quote(SOURCE_BRANCH, safe="/")[0m
+2026-11-30T16:38:06.3348253Z [36;1m    result = api("GET", path)[0m
+2026-11-30T16:38:06.3348890Z [36;1m    require(result.get("ref") == "refs/heads/" + SOURCE_BRANCH, "Source ref differs")[0m
+2026-11-30T16:38:06.3349699Z [36;1m    require(result.get("object", {}).get("type") == "commit", "Source is not a commit")[0m
+2026-11-30T16:38:06.3350574Z [36;1m    require(result["object"].get("sha") == SOURCE_SHA, "Source changed; no dispatch allowed")[0m
+2026-11-30T16:38:06.3351236Z [36;1m[0m
+2026-11-30T16:38:06.3351581Z [36;1mtry:[0m
+2026-11-30T16:38:06.3351958Z [36;1m    capacity("fresh")[0m
+2026-11-30T16:38:06.3352404Z [36;1m    current_source()[0m
+2026-11-30T16:38:06.3353087Z [36;1m    query = urllib.parse.urlencode({"head_sha": SOURCE_SHA, "event": "workflow_dispatch", "per_page": 20})[0m
+2026-11-30T16:38:06.3353994Z [36;1m    runs = api("GET", ROOT + "/actions/workflows/" + str(WORKFLOW_ID) + "/runs?" + query)[0m
+2026-11-30T16:38:06.3354894Z [36;1m    require(isinstance(runs.get("workflow_runs"), list), "Workflow run collection missing")[0m
+2026-11-30T16:38:06.3355730Z [36;1m    require(type(runs.get("total_count")) is int, "Workflow run count missing")[0m
+2026-11-30T16:38:06.3356623Z [36;1m    require(runs["total_count"] == len(runs["workflow_runs"]) <= 20, "Workflow run collection incomplete")[0m
+2026-11-30T16:38:06.3357490Z [36;1m    for run in runs["workflow_runs"]:[0m
+2026-11-30T16:38:06.3358175Z [36;1m        require(run.get("workflow_id") == WORKFLOW_ID and run.get("head_sha") == SOURCE_SHA[0m
+2026-11-30T16:38:06.3359071Z [36;1m                and run.get("head_branch") == SOURCE_BRANCH and run.get("event") == "workflow_dispatch",[0m
+2026-11-30T16:38:06.3359816Z [36;1m                "Workflow run filter differs")[0m
+2026-11-30T16:38:06.3360631Z [36;1m    require(runs["total_count"] == 0, "An actual run already exists for Host441; no duplicate dispatch")[0m
+2026-11-30T16:38:06.3361527Z [36;1m    current_source()[0m
+2026-11-30T16:38:06.3362049Z [36;1m    inputs = {[0m
+2026-11-30T16:38:06.3362540Z [36;1m        "prepare_miniapps_registration": "false",[0m
+2026-11-30T16:38:06.3363116Z [36;1m        "signed_release_archives": "false",[0m
+2026-11-30T16:38:06.3363701Z [36;1m        "unsigned_release_archives": "false",[0m
+2026-11-30T16:38:06.3364285Z [36;1m        "signing_preflight_only": "false",[0m
+2026-11-30T16:38:06.3365055Z [36;1m        "audit_release_resources": "false",[0m
+2026-11-30T16:38:06.3365781Z [36;1m        "paired_product_acceptance": "true",[0m
+2026-11-30T16:38:06.3366464Z [36;1m        "host_proof_run_id": "",[0m
+2026-11-30T16:38:06.3367309Z [36;1m        "foreground_proof_run_id": "",[0m
+2026-11-30T16:38:06.3368071Z [36;1m        "runtime_bundle_artifact_run_id": "",[0m
+2026-11-30T16:38:06.3368812Z [36;1m        "native_test_scope": "baseline",[0m
+2026-11-30T16:38:06.3369728Z [36;1m        "paired_test_scope": "sdk_mini_composition_cross_product"[0m
+2026-11-30T16:38:06.3370481Z [36;1m    }[0m
+2026-11-30T16:38:06.3371300Z [36;1m    api("POST", ROOT + "/actions/workflows/" + str(WORKFLOW_ID) + "/dispatches",[0m
+2026-11-30T16:38:06.3372215Z [36;1m        {"ref": SOURCE_BRANCH, "inputs": inputs})[0m
+2026-11-30T16:38:06.3373110Z [36;1m    print(json.dumps({"status": "DISPATCH_ACCEPTED_HTTP_204", "sourceSha": SOURCE_SHA,[0m
+2026-11-30T16:38:06.3374245Z [36;1m                      "sourceBranch": SOURCE_BRANCH, "workflowId": WORKFLOW_ID,[0m
+2026-11-30T16:38:06.3375241Z [36;1m                      "inputs": inputs, "requests": REQUESTS, "capacity": CAPACITY,[0m
+2026-11-30T16:38:06.3376228Z [36;1m                      "elapsedSeconds": time.monotonic() - START,[0m
+2026-11-30T16:38:06.3377043Z [36;1m                      "childProcesses": 0, "checkout": False,[0m
+2026-11-30T16:38:06.3378217Z [36;1m                      "nativeAcceptance": "PENDING_ACTUAL_RUN"}, sort_keys=True))[0m
+2026-11-30T16:38:06.3379120Z [36;1mexcept Exception as error:[0m
+2026-11-30T16:38:06.3380180Z [36;1m    print(json.dumps({"status": "CONTROL_FAILED", "errorType": type(error).__name__,[0m
+2026-11-30T16:38:06.3381400Z [36;1m                      "sourceSha": SOURCE_SHA, "requests": REQUESTS, "capacity": CAPACITY,[0m
+2026-11-30T16:38:06.3382369Z [36;1m                      "elapsedSeconds": time.monotonic() - START,[0m
+2026-11-30T16:38:06.3383356Z [36;1m                      "automaticRetry": False, "nativeAcceptance": "NOT_OBTAINED"}, sort_keys=True))[0m
+2026-11-30T16:38:06.3384204Z [36;1m    raise SystemExit(1) from None[0m
+2026-11-30T16:38:06.3384753Z [36;1mfinally:[0m
+2026-11-30T16:38:06.3385365Z [36;1m    signal.alarm(0)[0m
+2026-11-30T16:38:06.3385791Z [36;1mPY[0m
+2026-11-30T16:38:07.8726177Z shell: /usr/bin/bash -e {0}
+2026-11-30T16:38:07.8726971Z env:
+2026-11-30T16:38:07.8729624Z   GH_TOKEN: ***
+2026-11-30T16:38:07.8729975Z   CONTROL_BEFORE: 441b0cb4ca01e4bbd4db477cb5ca9e68a514f868
+2026-11-30T16:38:07.8730371Z   PYTHONUNBUFFERED: 1
+2026-11-30T16:38:07.8730663Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T16:38:07.8731369Z ##[endgroup]
+2026-11-30T16:38:09.9043369Z {"capacity": [{"availableMemoryBytes": 15598313472, "freeBytes": 94387666944, "phase": "fresh"}, {"availableMemoryBytes": 15598313472, "freeBytes": 94387666944, "phase": "GET /repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/chatgpt-wave3-companion-diagnostics-20261130"}, {"availableMemoryBytes": 15600381952, "freeBytes": 94387666944, "phase": "GET /repos/davidpovarsky/hanlin-ai/actions/workflows/419196373/runs"}, {"availableMemoryBytes": 15600381952, "freeBytes": 94387666944, "phase": "GET /repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/chatgpt-wave3-companion-diagnostics-20261130"}, {"availableMemoryBytes": 15600381952, "freeBytes": 94387666944, "phase": "POST /repos/davidpovarsky/hanlin-ai/actions/workflows/419196373/dispatches"}], "checkout": false, "childProcesses": 0, "elapsedSeconds": 1.9789250439999932, "inputs": {"audit_release_resources": "false", "foreground_proof_run_id": "", "host_proof_run_id": "", "native_test_scope": "baseline", "paired_product_acceptance": "true", "paired_test_scope": "sdk_mini_composition_cross_product", "prepare_miniapps_registration": "false", "runtime_bundle_artifact_run_id": "", "signed_release_archives": "false", "signing_preflight_only": "false", "unsigned_release_archives": "false"}, "nativeAcceptance": "PENDING_ACTUAL_RUN", "requests": [{"method": "GET", "path": "/repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/chatgpt-wave3-companion-diagnostics-20261130", "requestId": "1334:34D8FB:163221C:4686EDC:6B0DA66F", "status": 200}, {"method": "GET", "path": "/repos/davidpovarsky/hanlin-ai/actions/workflows/419196373/runs", "requestId": "1CA8:360748:16444A8:46C87B9:6B0DA670", "status": 200}, {"method": "GET", "path": "/repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/chatgpt-wave3-companion-diagnostics-20261130", "requestId": "456F:1729A9:167DE63:476D913:6B0DA670", "status": 200}, {"method": "POST", "path": "/repos/davidpovarsky/hanlin-ai/actions/workflows/419196373/dispatches", "requestId": "7C63:DF0B3:168A563:47B265B:6B0DA670", "status": 204}], "sourceBranch": "codex/chatgpt-wave3-companion-diagnostics-20261130", "sourceSha": "441b0cb4ca01e4bbd4db477cb5ca9e68a514f868", "status": "DISPATCH_ACCEPTED_HTTP_204", "workflowId": 419196373}
+2026-11-30T16:38:09.9233572Z Cleaning up orphan processes

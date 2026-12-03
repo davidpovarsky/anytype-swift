@@ -19,9 +19,9 @@ struct ListSectionHeaderView<Content>: View where Content: View {
     
     var body: some View {
         SectionHeaderView<Content>(title: title, titleColor: titleColor, increasedTopPadding: increasedTopPadding, bottomPadding: bottomPadding, rightContent: rightContent)
-            .if(hasRightContent) {
+            .if(hasRightContent, transform: {
                 $0.divider(spacing: 0, alignment: .leading)
-            }
+            })
     }
 }
 

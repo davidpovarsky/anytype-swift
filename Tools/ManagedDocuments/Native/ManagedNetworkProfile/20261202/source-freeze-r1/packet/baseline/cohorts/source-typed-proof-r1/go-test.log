@@ -1,0 +1,40 @@
+=== RUN   TestManagedSourceStructuralSignedControlsPreserveIdentityAndHistoricalReceipt
+--- PASS: TestManagedSourceStructuralSignedControlsPreserveIdentityAndHistoricalReceipt (0.13s)
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/no_source_bootstrap
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/omitted_source_parent
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/foreign_signed_control
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/epoch_without_seed
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/mismatched_seed_hash
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/competing_epochs
+=== RUN   TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/group_without_epoch
+--- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof (0.51s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/no_source_bootstrap (0.05s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/omitted_source_parent (0.07s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/foreign_signed_control (0.07s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/epoch_without_seed (0.07s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/mismatched_seed_hash (0.07s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/competing_epochs (0.09s)
+    --- PASS: TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof/group_without_epoch (0.08s)
+=== RUN   TestManagedSourceStructuralRejectsSourceUpdateAfterControl
+--- PASS: TestManagedSourceStructuralRejectsSourceUpdateAfterControl (0.10s)
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/cancelled
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/revoked
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/ACL_advanced
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/truncated
+=== RUN   TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/corrupt
+--- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL (0.34s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/cancelled (0.07s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/revoked (0.08s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/ACL_advanced (0.06s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/truncated (0.06s)
+    --- PASS: TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL/corrupt (0.07s)
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/object	1.191s
+testing: warning: no tests to run
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/spaceobjects	0.109s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/anyproto/any-sync-sdk/internal/spaceimpl	0.083s [no tests to run]

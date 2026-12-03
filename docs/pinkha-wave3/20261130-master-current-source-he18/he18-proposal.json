@@ -1,0 +1,956 @@
+{
+  "schema": "pinkha-chat-activity-he18-proposal-v1",
+  "status": "PREPARED_NOT_INTEGRATED_NOT_RUNTIME_TESTED",
+  "sourceCommit": "a0f052d0c744b40276c248799e61bd9c057b1ac1",
+  "applicableEvidenceOnlySuccessor": "e8d6a83ef292b31a9f3c5de7efff3bbb87860393",
+  "repositoryPath": "Modules/Loc/Sources/Loc/Resources/Workspace.xcstrings",
+  "mode": "100644",
+  "before": {
+    "gitBlob": "8e8054aa2ff6e0e034b09c213a0623e877ea2038",
+    "bytes": 2199016,
+    "sha256": "131b268c26bc4b1244e1dff111542c2e84a6c9ea7b0301db746e89e2697a1ce4"
+  },
+  "after": {
+    "gitBlob": "88765ebbd7b5f66cbfa3746235c5d7922c73fb36",
+    "bytes": 2203334,
+    "sha256": "3e7aa6c585b1269268a40acd77cfbe1ed58975e2ec0b77fa89e0fcb7753c6f96"
+  },
+  "entryCount": 18,
+  "leafCount": 23,
+  "commentsByRole": {
+    "counts": {
+      "sourcePath": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/ChatActivityText.swift",
+      "sourceGit": "80a5052bc210f4279b5d0dce95f96c91251b344e",
+      "lines": [
+        62,
+        74,
+        131,
+        144
+      ],
+      "meaning": "Run summary/title count segments; keep count argument and do not translate summary.latestText."
+    },
+    "announcements": {
+      "sourcePath": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/ChatActivityText.swift",
+      "sourceGit": "80a5052bc210f4279b5d0dce95f96c91251b344e",
+      "lines": [
+        111,
+        123
+      ],
+      "meaning": "Spoken once on actual completed/failed state; %@ is joined names, not a saved-data promise."
+    },
+    "typing": {
+      "sourcePath": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/ChatActivityText.swift",
+      "sourceGit": "80a5052bc210f4279b5d0dce95f96c91251b344e",
+      "lines": [
+        39,
+        50
+      ],
+      "meaning": "One uses a name; several combines two names or name plus others(count-1), keeping both arguments in the original order."
+    },
+    "default": {
+      "sourcePath": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/ChatActivityText.swift",
+      "sourceGit": "80a5052bc210f4279b5d0dce95f96c91251b344e",
+      "lines": [
+        34,
+        53,
+        59
+      ],
+      "meaning": "Agent-supplied text and JSON keys remain raw. This label is used only when text is nil."
+    },
+    "status": {
+      "sourcePath": "Anytype/Sources/PresentationLayer/Modules/Chat/Activity/ChatActivityText.swift",
+      "sourceGit": "80a5052bc210f4279b5d0dce95f96c91251b344e",
+      "lines": [
+        77,
+        108
+      ],
+      "meaning": "Accessibility run status and per-call status; no badge for absent lifecycle."
+    }
+  },
+  "entries": [
+    {
+      "key": "Chat.Activity.Activities",
+      "baselineLine": 2097,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d activity"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d activities"
+              }
+            }
+          }
+        }
+      },
+      "he": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "פעילויות: %d"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "פעילויות: %d"
+              }
+            }
+          }
+        }
+      },
+      "forms": [
+        {
+          "form": "one",
+          "en": "%d activity",
+          "he": "פעילויות: %d",
+          "placeholders": [
+            "%d"
+          ]
+        },
+        {
+          "form": "other",
+          "en": "%d activities",
+          "he": "פעילויות: %d",
+          "placeholders": [
+            "%d"
+          ]
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "9504820ddb4c98018600fd10276f5bfd4aea4a82",
+        "bytes": 571,
+        "sha256": "98e580bde21071ad0cd6e5db5d48033971cc3193d6c53f201b32aeb5b75d2dea"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": "Count-label style in both plural categories retains the numeric placeholder without an unnatural Hebrew singular numeric phrase."
+    },
+    {
+      "key": "Chat.Activity.Announcement.Completed",
+      "baselineLine": 2120,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "%@ finished"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "הפעילות של %@ הסתיימה"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "%@ finished",
+          "he": "הפעילות של %@ הסתיימה",
+          "placeholders": [
+            "%@"
+          ]
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "851b8c34a2cea123e066dbfeeec1a2c561c25649",
+        "bytes": 261,
+        "sha256": "19f83bc1f4e719fb5bcd0c4892e9882d5d8995cbd7a444ebf9ef9e82d840d24d"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": "Reports existing completion/failure only; no saving, safety or retry promise."
+    },
+    {
+      "key": "Chat.Activity.Announcement.Failed",
+      "baselineLine": 2131,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "%@: a tool call failed"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "%@: הפעלת כלי נכשלה"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "%@: a tool call failed",
+          "he": "%@: הפעלת כלי נכשלה",
+          "placeholders": [
+            "%@"
+          ]
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "54fd32c6ec6a9e0982d9e504e96fb1ae575e6be6",
+        "bytes": 269,
+        "sha256": "4debca6c8a81548e5aa7373654de66ec204a7220d7be58d6c50f218acd7414b4"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": "Reports existing completion/failure only; no saving, safety or retry promise."
+    },
+    {
+      "key": "Chat.Activity.CopyAsJson",
+      "baselineLine": 2142,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Copy as JSON"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "העתקה כ־JSON"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "Copy as JSON",
+          "he": "העתקה כ־JSON",
+          "placeholders": []
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "820cc8fda5f4a5f3d3ef76272d4702c3a1aa603f",
+        "bytes": 250,
+        "sha256": "12f5cba6f40cdea5a48d61fa99d16039d662d46bc6ee957b8ae89f37e5d35705"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.DefaultText",
+      "baselineLine": 2153,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Typing"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "בהקלדה"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "Typing",
+          "he": "בהקלדה",
+          "placeholders": []
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "b0a206e78eb817c2bf2c25637e22c17355c9086d",
+        "bytes": 245,
+        "sha256": "554e5039e05e04fd7ec5182a954ebb67121cbdf257885fbf5d7b39f3c3ec0aa6"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.Failed",
+      "baselineLine": 2164,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d failed"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d failed"
+              }
+            }
+          }
+        }
+      },
+      "he": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "נכשלו: %d"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "נכשלו: %d"
+              }
+            }
+          }
+        }
+      },
+      "forms": [
+        {
+          "form": "one",
+          "en": "%d failed",
+          "he": "נכשלו: %d",
+          "placeholders": [
+            "%d"
+          ]
+        },
+        {
+          "form": "other",
+          "en": "%d failed",
+          "he": "נכשלו: %d",
+          "placeholders": [
+            "%d"
+          ]
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "1e56f814177a8cdafd09be5be3982c9f36654dc0",
+        "bytes": 561,
+        "sha256": "4d4f8fe78e9249bbd0d253c8b408e561203816e36168dc00e787aca4a9130182"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.Running",
+      "baselineLine": 2187,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d running"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d running"
+              }
+            }
+          }
+        }
+      },
+      "he": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "בביצוע: %d"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "בביצוע: %d"
+              }
+            }
+          }
+        }
+      },
+      "forms": [
+        {
+          "form": "one",
+          "en": "%d running",
+          "he": "בביצוע: %d",
+          "placeholders": [
+            "%d"
+          ]
+        },
+        {
+          "form": "other",
+          "en": "%d running",
+          "he": "בביצוע: %d",
+          "placeholders": [
+            "%d"
+          ]
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "f79031a52602b13a920e82f7d0875a703da6ccdb",
+        "bytes": 564,
+        "sha256": "8eca5aa4321f2df78ca4a93335db6e2c298ed6a1e7a484263af0359446b43ad0"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.Settings.ShowTyping",
+      "baselineLine": 2210,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Show others when I'm typing"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "להציג לאחרים כשאני בהקלדה"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "Show others when I'm typing",
+          "he": "להציג לאחרים כשאני בהקלדה",
+          "placeholders": []
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "0e6631203f78c9f1bf3fcf49a74158b0ebf2b052",
+        "bytes": 274,
+        "sha256": "4c96ff4727e72a729564a697bb11e999e832af2133f16844c4fa9bcba3bf27dd"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": "Gender-neutral typing state; several keeps the original two-argument order and composes with the remaining-people phrase."
+    },
+    {
+      "key": "Chat.Activity.ShowDetails",
+      "baselineLine": 2221,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Show details"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "הצגת פרטים"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "Show details",
+          "he": "הצגת פרטים",
+          "placeholders": []
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "15f5b2c44d22e9ca91c7082a5deec9874425e983",
+        "bytes": 251,
+        "sha256": "386eaebde07d47b85b9e5d3b3ba65688a15e5545bdd219fcbada464052096dfb"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.Status.Completed",
+      "baselineLine": 2232,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Completed"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "הושלמה"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "Completed",
+          "he": "הושלמה",
+          "placeholders": []
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "26d963251d4a06e47c31220ee93cebc2559d54eb",
+        "bytes": 253,
+        "sha256": "e5dcf1ed4d5ea06d11d5a82ab826415c211423cfcf9b7634c6d9c3bb14cbe357"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.Status.Failed",
+      "baselineLine": 2243,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Failed"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "נכשלה"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "Failed",
+          "he": "נכשלה",
+          "placeholders": []
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "35eef7df4a67bd50862c29996b1506a9b839111c",
+        "bytes": 247,
+        "sha256": "d7d7875dae7f77b116ae9b9253e443845a1271810be7af765aba1f5ed25e7405"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.Status.NoRecentUpdates",
+      "baselineLine": 2254,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "No recent updates"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "אין עדכונים אחרונים"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "No recent updates",
+          "he": "אין עדכונים אחרונים",
+          "placeholders": []
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "dd70c680031c3c6648e5b80d82c2e5eb0088df2a",
+        "bytes": 267,
+        "sha256": "d2683d15212ea9fddb681bd852d4a5b4d1b1f8ca400fb72f64295a85e628af1f"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.Status.Running",
+      "baselineLine": 2265,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Running"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "בביצוע"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "Running",
+          "he": "בביצוע",
+          "placeholders": []
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "9252da95b269002dc270dfe8bdfbc733061dac45",
+        "bytes": 249,
+        "sha256": "374b330954326e5a38b94e94108619a82f4e08ec3436de1e8a1c5fb6db3a606e"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.ToolCall",
+      "baselineLine": 2276,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Tool call"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "הפעלת כלי"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "Tool call",
+          "he": "הפעלת כלי",
+          "placeholders": []
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "598b81ec9f4fd6dfc1848f22e8852b6ac9f2fcad",
+        "bytes": 245,
+        "sha256": "7f6141bc0a28eaf595e7119e6e1e2d3f64f1154581d191c98b44ffab8d6a2adb"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": null
+    },
+    {
+      "key": "Chat.Activity.ToolCalls",
+      "baselineLine": 2287,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d tool call"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d tool calls"
+              }
+            }
+          }
+        }
+      },
+      "he": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "הפעלות כלים: %d"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "הפעלות כלים: %d"
+              }
+            }
+          }
+        }
+      },
+      "forms": [
+        {
+          "form": "one",
+          "en": "%d tool call",
+          "he": "הפעלות כלים: %d",
+          "placeholders": [
+            "%d"
+          ]
+        },
+        {
+          "form": "other",
+          "en": "%d tool calls",
+          "he": "הפעלות כלים: %d",
+          "placeholders": [
+            "%d"
+          ]
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "1e81dc252db8e9acabbc1d30a1e3dce706ad93df",
+        "bytes": 571,
+        "sha256": "0fb3fe02888986dea2bd46ac5bb9e902882c0faaa0e81c3a6fed74c341937672"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": "Count-label style in both plural categories retains the numeric placeholder without an unnatural Hebrew singular numeric phrase."
+    },
+    {
+      "key": "Chat.Activity.Typing.One",
+      "baselineLine": 2310,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "%@ is typing"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "%@ בהקלדה"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "%@ is typing",
+          "he": "%@ בהקלדה",
+          "placeholders": [
+            "%@"
+          ]
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "be6b59f75d8348d9904fc9a351e6067ba2b112a1",
+        "bytes": 250,
+        "sha256": "a9c2bef9a523ed58248c2473724638054802eada638f12025db049a25ddd4062"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": "Gender-neutral typing state; several keeps the original two-argument order and composes with the remaining-people phrase."
+    },
+    {
+      "key": "Chat.Activity.Typing.Others",
+      "baselineLine": 2321,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d other"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d others"
+              }
+            }
+          }
+        }
+      },
+      "he": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d נוסף"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "%d נוספים"
+              }
+            }
+          }
+        }
+      },
+      "forms": [
+        {
+          "form": "one",
+          "en": "%d other",
+          "he": "%d נוסף",
+          "placeholders": [
+            "%d"
+          ]
+        },
+        {
+          "form": "other",
+          "en": "%d others",
+          "he": "%d נוספים",
+          "placeholders": [
+            "%d"
+          ]
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "7be8debb877d34df74beefabd6538f5f7a6023da",
+        "bytes": 567,
+        "sha256": "816416924b4944fb673dcf846950abecc602e80a53085d607c5f2102ec11cba7"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": "Gender-neutral typing state; several keeps the original two-argument order and composes with the remaining-people phrase."
+    },
+    {
+      "key": "Chat.Activity.Typing.Several",
+      "baselineLine": 2344,
+      "extractionState": "manual",
+      "catalogComment": null,
+      "priorLocales": [
+        "en"
+      ],
+      "english": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "%@ and %@ are typing"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "%@ וגם %@ בהקלדה"
+        }
+      },
+      "forms": [
+        {
+          "form": "simple",
+          "en": "%@ and %@ are typing",
+          "he": "%@ וגם %@ בהקלדה",
+          "placeholders": [
+            "%@",
+            "%@"
+          ]
+        }
+      ],
+      "englishWholeEntry": {
+        "gitBlob": "3e14fffb87ba5798746525462dd382bd22bd903d",
+        "bytes": 262,
+        "sha256": "58089b0a863cfcdae753ada7a355b3469f5e8701d1c94557518b4db190b483dd"
+      },
+      "heLocalizationState": "translated",
+      "wordingNote": "Gender-neutral typing state; several keeps the original two-argument order and composes with the remaining-people phrase."
+    }
+  ],
+  "scope": {
+    "addedLocale": "he",
+    "existingKeys": 616,
+    "existingHE": 598,
+    "afterHE": 616,
+    "newKeys": 0,
+    "otherLocalesChanged": 0,
+    "generatedSwiftChanged": false,
+    "localeMechanismChanged": false,
+    "biDiControlsAdded": false,
+    "productRuntimeExecuted": false
+  },
+  "originalContextComments": [
+    {
+      "line": 25,
+      "text": "/// One compact row: typing, a text-only agent status, or a run summary."
+    },
+    {
+      "line": 34,
+      "text": "/// Localized labels. The agent's own `text` and JSON keys are never translated."
+    },
+    {
+      "line": 39,
+      "text": "    /// \"Anna is typing\", \"Anna and Ben are typing\", \"Anna and 3 others are typing\"."
+    },
+    {
+      "line": 53,
+      "text": "    /// \"Agent · Searching docs\"; missing text reads \"Typing\"."
+    },
+    {
+      "line": 62,
+      "text": "    /// \"Agent · 3 tool calls · 1 running · 1 failed · Reading the timetable\"."
+    },
+    {
+      "line": 71,
+      "text": "    /// Sheet title: \"Agent · 3 tool calls\"."
+    },
+    {
+      "line": 76,
+      "text": "    /// The glyph's meaning is spoken too: a check or a quiet run is otherwise invisible to VoiceOver."
+    },
+    {
+      "line": 97,
+      "text": "    /// Status label for one call; nil shows no badge."
+    },
+    {
+      "line": 111,
+      "text": "    /// Spoken once when a run finishes or fails."
+    }
+  ],
+  "wordingDecisions": [
+    "Count labels retain the original %d parameter in both one/other forms; category-style Hebrew avoids invented grammatical gender and does not remove a parameter from singular rendering.",
+    "Typing labels use the state 'בהקלדה' to avoid assuming the name's gender. 'וגם' composes with both a second name and a numeric 'נוספים' fragment without a Hebrew conjunction attached directly to a numeral.",
+    "Completed announcement says the activity ended; it does not claim data was saved. Failed announcement preserves the specific tool-call failure and name placeholder.",
+    "Tool call is presented as 'הפעלת כלי'. Completed/failed badges use the corresponding feminine noun and are also appropriate for 'פעילות'.",
+    "JSON remains literal JSON. Agent-provided text, names, user content, JSON keys, placeholders and locale selection are unchanged."
+  ]
+}

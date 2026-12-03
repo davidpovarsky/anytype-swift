@@ -1,0 +1,121 @@
+{
+  "schema": "pro02-source-swift-opaque-workspace/v1",
+  "sourceCommit": "247c9dd79b6a66c93f0c7d512319dcec1a046312",
+  "upstreamCommit": "4cd9e68390b32ca54a789289f258d568be1e53ef",
+  "status": "PASS",
+  "phase": "sdk-opaque-workspace",
+  "startedUTC": "2026-12-01T19:27:59.361276+00:00",
+  "nativeBuildInvocations": 0,
+  "nativeRuntimeInvocations": 0,
+  "earlierEightTestsExecuted": 0,
+  "runnerSHA256": "3305d1d54e5ea36a69a1f0bc3e0e859c3d39566198790f48948fa2dfbab63230",
+  "changedFiles": {
+    "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/DocumentContract.swift": {
+      "bytes": 18819,
+      "sha256": "36711584213dd78c34147e2bbe15570ef56e04be468dfb77e899a931974c116a",
+      "previousSHA256": "2ad6b03ec0549a002c39829496c288433df1118ff02c0d41d366a84da8e33dcb"
+    },
+    "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/UnifiedDocumentScopeTests.swift": {
+      "bytes": 5266,
+      "sha256": "e3cda19ed38299f0a79fa29276073f30e89df8c509a13cac0c39091d3af99508",
+      "previousSHA256": null
+    }
+  },
+  "before": {
+    "utc": "2026-12-01T19:27:59.531061+00:00",
+    "loadDiagnosticOnly": [
+      55.2880859375,
+      54.49267578125,
+      88.2099609375
+    ],
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296249188 133225388    69% 3602369 1332253880    0%   /System/Volumes/Data",
+    "swap": "vm.swapusage: total = 10240.00M  used = 8841.75M  free = 1398.25M  (encrypted)",
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 25%"
+  },
+  "outcome": {
+    "command": [
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/pro02-unified-documents-sdk-20261201/Modules/UnifiedDocumentsSDK",
+      "--scratch-path",
+      "/Users/m1/builds/pro02-unified-documents-sdk-20261201/.build-sdk",
+      "--jobs",
+      "4",
+      "--skip-update",
+      "--force-resolved-versions",
+      "--filter",
+      "UnifiedDocumentScopeTests/testOpaqueWorkspacePreservesExactUTF8ThroughScopeHashingAndSourceIdentityAdmission"
+    ],
+    "pid": 10678,
+    "exitCode": 0,
+    "seconds": 30.217480166999998,
+    "expectedCount": 1,
+    "passed": [
+      "-[UnifiedDocumentsSDKPublicAPITests.UnifiedDocumentScopeTests testOpaqueWorkspacePreservesExactUTF8ThroughScopeHashingAndSourceIdentityAdmission]"
+    ],
+    "failed": [],
+    "logSHA256": "bdfa06d53594ef1bf106e8d06d70ff957f78942c184628cf03d693101d141898",
+    "preflight": {
+      "utc": "2026-12-01T19:27:59.549079+00:00",
+      "loadDiagnosticOnly": [
+        55.2880859375,
+        54.49267578125,
+        88.2099609375
+      ],
+      "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296249192 133225384    69% 3602370 1332253840    0%   /System/Volumes/Data",
+      "swap": "vm.swapusage: total = 10240.00M  used = 8841.75M  free = 1398.25M  (encrypted)",
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 25%"
+    },
+    "resources": [
+      {
+        "utc": "2026-12-01T19:27:59.587679+00:00",
+        "loadDiagnosticOnly": [
+          55.2880859375,
+          54.49267578125,
+          88.2099609375
+        ],
+        "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296249192 133225384    69% 3602371 1332253840    0%   /System/Volumes/Data",
+        "swap": "vm.swapusage: total = 10240.00M  used = 8841.75M  free = 1398.25M  (encrypted)",
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 25%"
+      },
+      {
+        "utc": "2026-12-01T19:28:09.622376+00:00",
+        "loadDiagnosticOnly": [
+          57.27099609375,
+          54.92529296875,
+          87.96826171875
+        ],
+        "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296252740 132173216    70% 3602392 1321732160    0%   /System/Volumes/Data",
+        "swap": "vm.swapusage: total = 11264.00M  used = 10076.44M  free = 1187.56M  (encrypted)",
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 41%"
+      },
+      {
+        "utc": "2026-12-01T19:28:19.662230+00:00",
+        "loadDiagnosticOnly": [
+          65.146484375,
+          56.7021484375,
+          88.21337890625
+        ],
+        "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296228304 132197652    70% 3602413 1321976520    0%   /System/Volumes/Data",
+        "swap": "vm.swapusage: total = 11264.00M  used = 10004.44M  free = 1259.56M  (encrypted)",
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 51%"
+      }
+    ],
+    "status": "PASS",
+    "resolvedSHA256": "e8b31fc102e9db604e29d4e3b9cf580d2ce200e2b46a9a4d92f666e73b9b34f7"
+  },
+  "finishedUTC": "2026-12-01T19:28:29.800898+00:00",
+  "after": {
+    "utc": "2026-12-01T19:28:29.803248+00:00",
+    "loadDiagnosticOnly": [
+      65.18115234375,
+      56.9775390625,
+      87.94189453125
+    ],
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296255500 132170456    70% 3602417 1321704560    0%   /System/Volumes/Data",
+    "swap": "vm.swapusage: total = 11264.00M  used = 9940.44M  free = 1323.56M  (encrypted)",
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 54%"
+  }
+}

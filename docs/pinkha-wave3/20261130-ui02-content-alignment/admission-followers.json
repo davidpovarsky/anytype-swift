@@ -1,0 +1,244 @@
+{
+  "schema": "pinkha-ui02-required-source-followers-v1",
+  "status": "EXACT_PROPOSAL_ROOT_INTEGRATION_REQUIRED",
+  "currentMap": {
+    "path": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+    "gitBlob": "6ecac5c7c4e97eb531668d965c558aea26a25189",
+    "rows": 153,
+    "baselineCommit": "586c98bcc17dee425664224e508fc0e8df277678",
+    "authorModified": false
+  },
+  "paths": [
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+      "before": {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+        "gitBlob": "3a502235a2337e9a3cc61a363dcaf4362322c407",
+        "bytes": 47567,
+        "sha256": "2ce86ed514569dfb5a838df0e78731b98233f71f1dfbeb2d1125f1a31a984efa"
+      },
+      "after": {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "13b395e3cca9086a73401c5c2b63be85c564c62a",
+        "bytes": 47708,
+        "sha256": "7de1dd4e42c4c5c552622586b8bcc4a5c11dc53940a1a6c3b1d6d42124da0c8a"
+      },
+      "currentMapMatches": [
+        {
+          "r": {
+            "kind": "refactor",
+            "from": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+            "to": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+            "baselineBlob": "964c291053ac7aabb67ea759171967198ae45b50",
+            "replacementBlob": "3a502235a2337e9a3cc61a363dcaf4362322c407",
+            "inheritedSourceCommit": "a05088b98844bba30f90b794effb8cf579e2ef08",
+            "inheritedSourceBlob": "3a502235a2337e9a3cc61a363dcaf4362322c407",
+            "reason": "Retain the exact old-engine UIKit, fixture, runtime-pair or shared dependency correction from its active work lane.",
+            "sharedSources": [],
+            "validation": [
+              "Git blob comparison proves byte-identical retention from a05088b98844bba30f90b794effb8cf579e2ef08.",
+              "The merge keeps both engine histories; no old-lane source or acceptance fixture is replaced by the earlier Any branch.",
+              "This mapping establishes preservation/provenance only. Historical test claims retain their original source/run and scope; no new semantic or product acceptance is inferred."
+            ]
+          },
+          "index": 5
+        }
+      ],
+      "baseline": {
+        "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+        "gitBlob": "964c291053ac7aabb67ea759171967198ae45b50",
+        "source": "EXISTING_WHOLE_PRIMARY_MAP_ROW"
+      },
+      "requiredIntegration": "Replace only this exact current replacementBlob with the selected afterimage and retain historical provenance plus explicit UI02 note"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+      "before": {
+        "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+        "gitBlob": "4556a53309c4d4cd8dc38c5c19a12d9aa274ef60",
+        "bytes": 17965,
+        "sha256": "d54027f7afa1e5dde24f65d1f9ee4116753402467b6c1ce199dad1b3c0afcb10"
+      },
+      "after": {
+        "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "22ccafec61d99a2f02006a33dfe5a94f425f9ce1",
+        "bytes": 17966,
+        "sha256": "d5499ee44d7e4c91f77bf7b242aaad7519d0fb5691064cebb391ccd6d45cb8ed"
+      },
+      "currentMapMatches": [
+        {
+          "r": {
+            "kind": "refactor",
+            "from": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+            "to": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+            "baselineBlob": "e87be1d0635a15cf8988b847cadcf72b7b51d78b",
+            "replacementBlob": "4556a53309c4d4cd8dc38c5c19a12d9aa274ef60",
+            "reason": "Restore only empty, unmarked, nonexplicit typing direction through the shared UIKit adapter. Preserve explicit alignment, fonts, attributes and stored content. Restore the existing empty-paragraph policy after the native selection callback, with focused/attached/non-composing/empty storage guards and a per-view reentrancy fence.",
+            "sharedSources": [],
+            "validation": [
+              "Reviewed original source diff against the protected baseline on 2026-11-25; no capability removed. Current App/native and UI runner compiled in 45535451242 at406fd73. That run stopped in controller selection before F product tests.",
+              "Affected product acceptance remains separately tracked; source provenance is not a substitute for UI execution.",
+              "Original recovered source406fd73 Return3 passed; prepareRealApplicationState failed three unchanged pre-insertion RTL assertions. Product candidate modifies no test body or storage/caret/focus behavior; actual Apple compilation and original preparation remain required. See docs/validation/20261125-f-native-selection-direction."
+            ]
+          },
+          "index": 100
+        }
+      ],
+      "baseline": {
+        "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+        "gitBlob": "e87be1d0635a15cf8988b847cadcf72b7b51d78b",
+        "source": "EXISTING_WHOLE_PRIMARY_MAP_ROW"
+      },
+      "requiredIntegration": "Replace only this exact current replacementBlob with the selected afterimage and retain historical provenance plus explicit UI02 note"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeWritingPolicy.swift",
+      "before": {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeWritingPolicy.swift",
+        "gitBlob": "096cfb6ffef2bf3b3d2996056d71f97c9f2ced68",
+        "bytes": 1529,
+        "sha256": "dbe723700b6d30960249f053ae8dbb5a2ea63d4cd8c7b2c29dea76877eb2e545"
+      },
+      "after": {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeWritingPolicy.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5386c0bb6c9d2f84b00f705ce2e095999aacef5f",
+        "bytes": 1666,
+        "sha256": "6f77bd3dfe9c665be83c9934fc30890cc9feaa28093339e7ab7c15cf2bae9791"
+      },
+      "currentMapMatches": [],
+      "baseline": {
+        "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+        "entryAbsent": true,
+        "primaryErrorCode": "NOT_FOUND",
+        "status": 404
+      },
+      "requiredIntegration": "Newer-than-baseline native source remains covered by the exact current module/source join; do not fabricate an old baseline row"
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeWritingPolicyTests.swift",
+      "before": {
+        "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeWritingPolicyTests.swift",
+        "gitBlob": "4090c7e93c7b94a2de12c49d8f9ff75ab1f0a9ca",
+        "bytes": 3528,
+        "sha256": "55ac2115107643e45c49788a5630239081b76820265cba2f205e20ba9c7aa870"
+      },
+      "after": {
+        "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeWritingPolicyTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98890a34bd73b618e057d3e35af777dac5d00783",
+        "bytes": 5581,
+        "sha256": "a1b591d02237a7a38caa67224ebb6c57457ae633981b39ad8b0463943fd86e45"
+      },
+      "currentMapMatches": [],
+      "baseline": {
+        "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+        "entryAbsent": true,
+        "primaryErrorCode": "NOT_FOUND",
+        "status": 404
+      },
+      "requiredIntegration": "Newer-than-baseline native source remains covered by the exact current module/source join; do not fabricate an old baseline row"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift",
+      "before": {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift",
+        "gitBlob": "a2cbf6045e2276f96ddb18de3743d32ca4482b8e",
+        "bytes": 3312,
+        "sha256": "e9df376edef7276bf45706d140617901602fb2b8b94670daf87762680ccab67a"
+      },
+      "after": {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2afd860b5918fcf2a62bfcd4ada7db1fdf864abc",
+        "bytes": 3268,
+        "sha256": "ed97bf466abbeaab71f9ecd48c29eeede220c6faf0056236f9c2ea12b7fbb6d3"
+      },
+      "currentMapMatches": [],
+      "baseline": {
+        "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+        "gitBlob": "a2cbf6045e2276f96ddb18de3743d32ca4482b8e",
+        "wholeContentRead": true
+      },
+      "requiredIntegration": "Add an explicit retained-baseline mapping for this exact body change; do not claim old/current byte identity"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift",
+      "before": {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift",
+        "gitBlob": "a121f49c730378ec9347e379dc30de6f67c1de24",
+        "bytes": 5677,
+        "sha256": "6f5f6f7bc20a898359bef3d4bb491f079f72d5dca4305af62f1624dc40d49852"
+      },
+      "after": {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "905f8b838f199f1ae9993f1a26f06286c9206624",
+        "bytes": 7597,
+        "sha256": "39a3373b62a956e198eaef9c86ff4af324af5428f2e79f5e5812a0172048423d"
+      },
+      "currentMapMatches": [],
+      "baseline": {
+        "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+        "gitBlob": "a121f49c730378ec9347e379dc30de6f67c1de24",
+        "wholeContentRead": true
+      },
+      "requiredIntegration": "Add an explicit retained-baseline mapping for this exact body change; do not claim old/current byte identity"
+    },
+    {
+      "path": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+      "before": {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+        "gitBlob": "9e1766d81529f1716f13ffb8a5f146dc4ade8e43",
+        "bytes": 103720,
+        "sha256": "c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906"
+      },
+      "after": {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f1c652879662a21f8f2f275830a499afb133c09",
+        "bytes": 104568,
+        "sha256": "4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f"
+      },
+      "currentMapMatches": [],
+      "baseline": {
+        "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+        "gitBlob": "4160938d504811ed130e53c78993f084d9815e36",
+        "wholeContentRead": true
+      },
+      "requiredIntegration": "Add an explicit retained-baseline mapping for this exact body change; do not claim old/current byte identity"
+    }
+  ],
+  "modules": [
+    "Modules/PinkhaKit",
+    "Modules/PinkhaAnyUI"
+  ],
+  "compiledMembership": {
+    "existingNative": 64,
+    "existingUI": 10,
+    "newFiles": 0,
+    "changedTestFileMembership": false,
+    "allCurrentBodiesMustCompile": true
+  },
+  "currentProductBindings": {
+    "actualAfterProducts": null,
+    "prohibited": "No previous App/UI/current22/NativeUI/Editor receipt may be relabeled after this policy change.",
+    "required": [
+      "Root constructs exact two module-tree identities and any new source-contract literal followers from the selected current commit.",
+      "Update original Stage1 source witness from 9e1766 to the exact new 8f1c body; preserve the old original and this full inverse as an explicit UI02 source change.",
+      "Any controller validating the old whole UIKit/shared policy test file must bind this exact successor; use all original selectors and current full source, with no generic source/descriptor waiver.",
+      "Keep empty-row Common/native selectors and original UI suite/timeouts/ownership whole. No runtime execution is authorized by these identities."
+    ]
+  },
+  "activeMapModified": false,
+  "profileOrWorkflowModified": false
+}

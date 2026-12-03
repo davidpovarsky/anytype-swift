@@ -48,6 +48,7 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
     private(set) var triggerSymbolPosition: UITextPosition?
     
     private let document: any BaseDocumentProtocol
+    private let hostInteraction: EditorHostInteraction?
     private let switcher: AccessoryViewSwitcher
     private let markupChanger: any BlockMarkupChangerProtocol
     
@@ -63,9 +64,11 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
         cursorModeViewModel: CursorModeAccessoryViewModel,
         slashMenuViewModel: SlashMenuViewModel,
         mentionsViewModel: MentionsViewModel,
-        markupAccessoryViewModel: MarkupAccessoryViewModel
+        markupAccessoryViewModel: MarkupAccessoryViewModel,
+        hostInteraction: EditorHostInteraction? = nil
     ) {
         self.document = document
+        self.hostInteraction = hostInteraction
         self.switcher = switcher
         self.markupChanger = markupChanger
         
@@ -73,14 +76,21 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
         self.slashMenuViewModel = slashMenuViewModel
         self.mentionsViewModel = mentionsViewModel
         self.markupAccessoryViewModel = markupAccessoryViewModel
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR && DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+        (document as? ManagedAnyCompleteDocument)?.observeMountedRichMarkup(markupAccessoryViewModel)
+        #endif
         
         markupAccessoryViewModel.onMarkupTap = { [weak self] markup in
+            if self?.captureRichMarkup(markup) == true { return }
             Task { @MainActor in
                 try await self?.handle(markup)
             }
         }
         
         markupAccessoryViewModel.onColorSelection = { [weak self] selectedColor in
+            if let route = self?.richAccessory {
+                route.refuseCapturedRichAccessory("richColorUnsupported"); return
+            }
             Task { @MainActor in
                 try await self?.handle(selectedColor)
             }
@@ -93,6 +103,21 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
         slashMenuViewModel.onSlashAction = { [weak self] action in
             self?.handle(action)
         }
+    }
+
+    private var richAccessory: (any EditorCapturedRichAccessoryHandling)? {
+        guard let route = configuration?.output as? any EditorCapturedRichAccessoryHandling,
+              route.usesCapturedRichAccessory else { return nil }
+        return route
+    }
+
+    private func captureRichMarkup(_ markup: MarkupAccessoryViewModel.MarkupKind) -> Bool {
+        guard let route = richAccessory, let configuration else { return false }
+        guard hostInteraction?.permits(.richTextFormatting) ?? true else { return true }
+        if case .fontStyle(let font) = markup {
+            route.enqueueCapturedRichMarkup(font.markupType, textView: configuration.textView)
+        } else { route.refuseCapturedRichAccessory("richMarkupUnsupported") }
+        return true
     }
     
     // MARK: - AccessoryViewStateManager
@@ -205,6 +230,7 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
     // MARK: - View Delegate
 
     func showSlashMenuView() {
+        guard hostInteraction?.permits(.insertBlock) ?? true else { return }
         guard let textView = configuration?.textView else { return }
         triggerSymbolPosition = textView.caretPosition
         slashMenuViewModel.setFilterText(filterText: "")
@@ -213,6 +239,7 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
     }
     
     func showMentionsView() {
+        guard hostInteraction?.permits(.mention) ?? true else { return }
         guard let textView = configuration?.textView else { return }
         triggerSymbolPosition = textView.caretPosition
         mentionsViewModel.setFilterString("")
@@ -291,10 +318,12 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
         let carretOffset = configuration.textView.offsetFromBegining(caretPosition)
         let prependSpace = carretOffset > 1 // We need whitespace before / or @ if it is not 1st symbol
 
-        if textBeforeCaret.hasSuffix(TextTriggerSymbols.slashMenu) && configuration.usecase != .simpleTable {
+        if textBeforeCaret.hasSuffix(TextTriggerSymbols.slashMenu) && configuration.usecase != .simpleTable
+            && (hostInteraction?.permits(.insertBlock) ?? true) {
             showSlashMenuView()
             AnytypeAnalytics.instance().logScreenSlashMenu(route: .slash)
-        } else if textBeforeCaret.hasSuffix(TextTriggerSymbols.mention(prependSpace: prependSpace)) {
+        } else if textBeforeCaret.hasSuffix(TextTriggerSymbols.mention(prependSpace: prependSpace))
+            && (hostInteraction?.permits(.mention) ?? true) {
             showMentionsView()
         } else {
             return
@@ -331,10 +360,12 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
 extension AccessoryViewStateManagerImpl {
     func handle(_ action: SlashAction){
         Task { @MainActor in
+            guard hostInteraction?.permits(.insertBlock) ?? true else { return }
             guard let (attrString, index) = attributedStringWithoutSearchSymbols(),
                   let configuration else { return }
             
             try await configuration.output?.setNewText(attributedString: attrString.sendable())
+            guard hostInteraction?.permits(.insertBlock) ?? true else { return }
             
             guard let triggerSymbolPosition,
                   configuration.textView.textRange(
@@ -365,10 +396,12 @@ extension AccessoryViewStateManagerImpl {
 // MARK: - MentionViewDelegate
 extension AccessoryViewStateManagerImpl: MentionViewDelegate {
     func selectMention(_ mention: MentionObject) {
+        guard hostInteraction?.permits(.mention) ?? true else { return }
         guard let (attrString, index) = attributedStringWithoutSearchSymbols(),
               let configuration else { return }
         
         Task { @MainActor in
+            guard hostInteraction?.permits(.mention) ?? true else { return }
             try await configuration.output?.didSelectAddMention(mention, at: index, attributedString: attrString.sendable())
             
             switcher.showDefaultView()
@@ -386,6 +419,11 @@ extension AccessoryViewStateManagerImpl: MentionViewDelegate {
 // MARK: - Markup Action handler
 extension AccessoryViewStateManagerImpl {
     func handle(_ markup: MarkupAccessoryViewModel.MarkupKind) async throws {
+        if let route = richAccessory {
+            route.refuseCapturedRichAccessory("richMarkupRequiresSynchronousCapture")
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
+        guard hostInteraction?.permits(.richTextFormatting) ?? true else { return }
         guard let configuration else { return }
         
         switch markup {
@@ -409,6 +447,11 @@ extension AccessoryViewStateManagerImpl {
     }
     
     func handle(_ colorItem: ColorView.ColorItem) async throws {
+        if let route = richAccessory {
+            route.refuseCapturedRichAccessory("richColorUnsupported")
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
+        guard hostInteraction?.permits(.richTextFormatting) ?? true else { return }
         guard let configuration else { return }
         let markup: MarkupType
         
@@ -433,6 +476,7 @@ extension AccessoryViewStateManagerImpl {
 // MARK: - CursorMode Action handler
 extension AccessoryViewStateManagerImpl {
     func handle(_ action: CursorModeAccessoryViewAction) {
+        guard hostInteraction?.permits(action.hostToolbarCommand) ?? true else { return }
         logEvent(for: action)
 
         switch action {

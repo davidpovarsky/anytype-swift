@@ -1,0 +1,13 @@
+{
+  "status": "READ_ONLY_QUALIFICATION_REFUSED_BEFORE_OUTPUTS",
+  "source": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/qualify_full_application2_originals.dense-index-before.py",
+    "bytes": 14086,
+    "sha256": "2fcce680104b202598a0fa0900f97e3bba8e3272b1f0373538a248365e25d2ea"
+  },
+  "literalException": "KeyError: There is no item named commands/application-after-resolve-23-head/original.log in the archive",
+  "cause": "Analysis used a dense checkout index; original producer preserves workspace enumeration positions including the local package. Correct successor joins each original git -C operand to its actual checkout path.",
+  "artifactUnchanged": true,
+  "newDownload": false,
+  "compilerOrProductMutation": false
+}

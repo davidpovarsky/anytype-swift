@@ -126,13 +126,13 @@ struct GlobalSearchView: View {
                 .fixTappableArea()
         }
         .buttonStyle(.plain)
-        .if(rowModel.canArchive) {
+        .if(rowModel.canArchive, transform: {
             $0.swipeActions {
                 Button(Loc.delete, role: .destructive) {
                     model.onRemove(objectId: rowModel.id)
                 }
             }
-        }
+        })
     }
     
     private var emptyState: some View {

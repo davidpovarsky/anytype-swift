@@ -33,7 +33,7 @@ struct PublishingPreview: View {
             RoundedRectangle(cornerRadius: 8)
                 .stroke(Color.Shape.secondary, lineWidth: 1)
         )
-        .if(isPublished) { view in
+        .if(isPublished, transform: { view in
             Button {
                 output?.onPreviewOpenWebPage()
             } label: {
@@ -43,7 +43,7 @@ struct PublishingPreview: View {
             .contextMenu {
                 contextMenuContent
             }
-        }
+        })
     }
     
     private var browserHeader: some View {

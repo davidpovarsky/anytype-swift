@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/usr/sbin/lsof",
+    "-nP",
+    "-F",
+    "pcuftn",
+    "/Users/m1/caches/.scaleway-cache-maintenance.lock"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "FAIL_COMMAND",
+  "cwd": "/Users/m1",
+  "exitCode": 1,
+  "finishedAt": 1796061513.210233,
+  "freeBytesBefore": 3164999680,
+  "logBytes": 0,
+  "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimumFreeBytes": 3164995584,
+  "ownedGroupObservationStatus": "ABSENT_ESRCH",
+  "ownedGroupObservations": [
+    {
+      "at": 1796061513.212472,
+      "status": "ABSENT_ESRCH"
+    }
+  ],
+  "ownedGroupPresentAfterExit": false,
+  "pgid": 72205,
+  "pid": 72205,
+  "processExitReceipt": {
+    "bytes": 599,
+    "path": "/Users/m1/builds/pinkha-app15-cache-lock-readonly-20261130-1/maintenance-lock-holder/process-exit.json",
+    "sha256": "cc92b4d43b9e13c091394c95436e05c84a6dd16b10eeed4828acb0263216f730"
+  },
+  "startedAt": 1796061512.057788,
+  "status": "FAIL_COMMAND",
+  "termination": [],
+  "timeoutSeconds": 10
+}

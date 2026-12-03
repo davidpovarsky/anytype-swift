@@ -1,6 +1,7 @@
 #if canImport(UIKit)
 import Foundation
 import HanlinHostContracts
+import PinkhaHanlinCore
 
 /// The original authenticated host injects its canonical execution store and
 /// the revoker for the EXACT access lease bound to that store. This composes
@@ -20,8 +21,19 @@ public struct PinkhaHanlinConversationPersistence {
         self.revokeAccess = revokeAccess
     }
 
+    /// The exact original SQLite lease is retained by this consumer binding.
+    /// The caller must supply the authenticated identity and admitted database;
+    /// this initializer never reconstructs either from a saved conversation.
+    public init(sharedBinding: PinkhaHanlinSharedConversationBinding) {
+        self.init(session: sharedBinding.session, store: sharedBinding,
+                  revokeAccess: { sharedBinding.revoke() })
+    }
+
     func validate(for original: HanlinHostSession) throws {
         guard session == original else { throw HanlinHostError.staleContext }
+        if let binding = store as? PinkhaHanlinSharedConversationBinding {
+            try binding.validate(for: original)
+        }
     }
 
     func revoke() { revokeAccess() }

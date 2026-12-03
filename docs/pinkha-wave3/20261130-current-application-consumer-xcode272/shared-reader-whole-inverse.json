@@ -1,0 +1,122 @@
+{
+  "pairs": [
+    {
+      "after": {
+        "bytes": 7366,
+        "gitBlob": "db690e00c67ff5a4275223c3de84f25710710cfd",
+        "sha256": "ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa"
+      },
+      "before": {
+        "bytes": 7366,
+        "gitBlob": "5a19ca213aec7787f2d187027bfbd5257d2df87d",
+        "sha256": "0172b78e14ddddfa28935656426e6ed4fbe9d3791c05866881a34165399abc97"
+      },
+      "operations": [
+        {
+          "after": "APP_CALLER_SHA256 = \"e11d86e69b302acbe798190ae9437e9cdf3aeaaa4721681ed1898673c0d9d6b8\"",
+          "before": "APP_CALLER_SHA256 = \"a36a39bc0eb80e485129ffe6063f1da4ff8d44deae76ea16037e27586e4dd4d8\"",
+          "label": "exact-current-caller-only",
+          "offset": 691
+        }
+      ],
+      "path": "Tools/PinkhaHostedMiniApps/application_stage_custody.py"
+    },
+    {
+      "after": {
+        "bytes": 61434,
+        "gitBlob": "9612e8076847075914d1ba6332e3f8afff5680b0",
+        "sha256": "3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa"
+      },
+      "before": {
+        "bytes": 51493,
+        "gitBlob": "a95894cc29bf412bdf550217cfc7e29d2d0e8534",
+        "sha256": "65ef57a32d07444c341679ff64cd0b0c99c843206d9a9b2b4bf9f46875caa023"
+      },
+      "operations": [
+        {
+          "after": "import re\nimport stat\nimport types\n",
+          "before": "import re\nimport types\n",
+          "label": "metadata-type-only-import",
+          "offset": 486
+        },
+        {
+          "after": "CALLER = (87363, \"e11d86e69b302acbe798190ae9437e9cdf3aeaaa4721681ed1898673c0d9d6b8\",\n          \"6dfcc96ff0ceeb2650a96f664fd60695f04e81c9\")\nGENERATED_INPUT_READER = (83768, \"9c18eeb54afc0c24023c803ac2f4269560685dedc7798d66f0c212e7ec3d28fc\",\n                          \"ff2a763cb5380af894a8e3543e4a09522388c17e\")\nAPPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'sdkSelector': 'iphonesimulator'}",
+          "before": "CALLER = (80232, \"a36a39bc0eb80e485129ffe6063f1da4ff8d44deae76ea16037e27586e4dd4d8\",\n          \"15b0f09c7b9560ee363934d567b88719aac53f49\")",
+          "label": "exact-application-caller-reader-toolchain",
+          "offset": 635
+        },
+        {
+          "after": "STAGE_CUSTODY_SHA = \"ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa\"",
+          "before": "STAGE_CUSTODY_SHA = \"0172b78e14ddddfa28935656426e6ed4fbe9d3791c05866881a34165399abc97\"",
+          "label": "six-copy-caller-follower",
+          "offset": 1569
+        },
+        {
+          "after": "def actual_application_toolchain(custody, contract, receipt, base):\n    \"\"\"Join literal 27.2 identity originals; do not recredit the old typecheck.\"\"\"\n    app = contract[\"app\"]\n    root, source = app[\"originalEvidenceRoot\"], app[\"originalSourceRoot\"]\n    reference = receipt[\"currentToolchain\"]\n    require(set(reference) == {\"path\", \"bytes\", \"sha256\"}\n            and reference[\"path\"] == root + \"/application-toolchain.json\"\n            and type(reference[\"bytes\"]) is int and 0 < reference[\"bytes\"] <= 65536,\n            \"Literal current Application toolchain original required\")\n    observed = custody.json(reference, 65536)\n    require(set(observed) == {\"schema\", \"status\", \"sourceCommit\", \"workflowRun\", \"workflowAttempt\",\n                \"developerDir\", \"physicalDeveloperDir\", \"parentDeveloperDir\", \"childDeveloperDir\",\n                \"xcode\", \"swift\", \"swiftc\", \"tools\", \"physicalToolsInSelectedDeveloper\", \"sdk\", \"commands\",\n                \"compilerInvocations\", \"generationInvocations\", \"sourceModified\", \"xcodeAliasesCreated\",\n                \"globalSelectionChanged\", \"historical27_0AcceptanceRecredited\"}\n            and observed[\"schema\"] == \"pinkha-actual-application-toolchain-v1\"\n            and observed[\"status\"] == \"PASS_ACTUAL_SELECTED_TOOLCHAIN_NOT_COMPILATION\"\n            and observed[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n            and observed[\"workflowRun\"] == receipt[\"workflowRun\"]\n            and observed[\"workflowAttempt\"] == receipt[\"workflowAttempt\"]\n            and observed[\"developerDir\"] == observed[\"parentDeveloperDir\"] == observed[\"childDeveloperDir\"]\n                == APPLICATION_TOOLCHAIN[\"developerDir\"]\n            and observed[\"xcode\"] == receipt[\"toolchain\"][\"xcode\"] == APPLICATION_TOOLCHAIN[\"xcodeVersion\"]\n            and observed[\"swift\"] == observed[\"swiftc\"] == receipt[\"toolchain\"][\"swift\"]\n                == APPLICATION_TOOLCHAIN[\"swiftVersion\"] == APPLICATION_TOOLCHAIN[\"swiftCompilerVersion\"]\n            and observed[\"physicalToolsInSelectedDeveloper\"] is True\n            and type(observed[\"compilerInvocations\"]) is int and observed[\"compilerInvocations\"] == 0\n            and type(observed[\"generationInvocations\"]) is int and observed[\"generationInvocations\"] == 0\n            and all(observed[key] is False for key in (\"sourceModified\", \"xcodeAliasesCreated\",\n                \"globalSelectionChanged\", \"historical27_0AcceptanceRecredited\")),\n            \"Exact independently observed Application 27.2 compiler provenance differs\")\n    selected = PurePosixPath(base[\"original_path\"](observed[\"developerDir\"]))\n    physical = PurePosixPath(base[\"original_path\"](observed[\"physicalDeveloperDir\"]))\n    tool_suffixes = {\"xcodebuild\": \"usr/bin/xcodebuild\",\n                    \"swift\": \"Toolchains/XcodeDefault.xctoolchain/usr/bin/swift\",\n                    \"swiftc\": \"Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\"}\n    query_argv = {\n        \"xcode-version\": [\"xcodebuild\", \"-version\"],\n        \"xcode-sdks\": [\"xcodebuild\", \"-showsdks\"],\n        \"swift-version\": [\"swift\", \"--version\"],\n        \"swiftc-version\": [\"xcrun\", \"swiftc\", \"--version\"],\n        **{\"selected-tool-\" + name: [\"xcrun\", \"--find\", name] for name in tool_suffixes},\n        \"selected-simulator-sdk-path\": [\"xcrun\", \"--sdk\", \"iphonesimulator\", \"--show-sdk-path\"],\n        \"selected-simulator-sdk-version\": [\"xcrun\", \"--sdk\", \"iphonesimulator\", \"--show-sdk-version\"],\n        \"selected-simulator-sdk-build\": [\"xcrun\", \"--sdk\", \"iphonesimulator\", \"--show-sdk-build-version\"],\n    }\n    require(set(observed[\"commands\"]) == set(query_argv), \"All ten original identity queries are required\")\n    initial_fields = (\"name\", \"argv\", \"cwd\", \"sourceCommit\", \"pid\", \"pgid\", \"startedAt\", \"timeoutSeconds\",\n                      \"overallRemainingSecondsAtAdmission\", \"admissionFreeBytes\", \"phaseAllowanceBytes\", \"environment\")\n    output = {}\n    for name, argv in query_argv.items():\n        originals = observed[\"commands\"][name]\n        require(set(originals) == {\"command\", \"result\", \"processExit\", \"log\"},\n                \"Every identity query must retain its four whole original files\")\n        directory = root + \"/commands/\" + name\n        for role, filename in ((\"command\", \"command.json\"), (\"result\", \"result.json\"),\n                               (\"processExit\", \"process-exit.json\"), (\"log\", \"original.log\")):\n            pin = originals[role]\n            require(set(pin) == {\"path\", \"bytes\", \"sha256\"} and pin[\"path\"] == directory + \"/\" + filename\n                    and type(pin[\"bytes\"]) is int and 0 <= pin[\"bytes\"] <= 65536,\n                    \"Original identity file path or bounded body differs\")\n        row = base[\"command\"](custody, receipt, name, root, exact=argv)\n        require(row == custody.json(originals[\"result\"], 65536)\n                and row[\"sourceCommit\"] == receipt[\"sourceCommit\"] and row[\"cwd\"] == source\n                and row[\"timeoutSeconds\"] == 60 and row[\"phaseAllowanceBytes\"] == 64 * MIB\n                and row[\"termination\"] == []\n                and row[\"environment\"] == {\"DEVELOPER_DIR\": str(selected),\n                    \"PINKHA_ANY_NATIVE_ARTIFACT\": \"verified-unified-v1\", \"PINKHA_NATIVE_T2_AUTHORIZED_READ_V1\": \"1\"},\n                \"Original identity command scope, source, environment or closure differs\")\n        require(custody.json(originals[\"command\"], 65536) == {key: row[key] for key in initial_fields}\n                and custody.json(originals[\"processExit\"], 65536) == {\n                    key: value for key, value in row.items()\n                    if key not in (\"logBytes\", \"logSHA256\", \"processExitReceiptSHA256\")},\n                \"The complete original command or terminal record was rewritten\")\n        raw = custody.read(originals[\"log\"], 65536)\n        require(len(raw) == row[\"logBytes\"] and base[\"digest\"](raw) == row[\"logSHA256\"]\n                and originals[\"processExit\"][\"sha256\"] == row[\"processExitReceiptSHA256\"],\n                \"Whole original identity logs or terminal receipt differ\")\n        output[name] = raw.decode(\"utf-8\")\n    require(output[\"xcode-version\"].strip() == observed[\"xcode\"]\n            and output[\"swift-version\"] == observed[\"swift\"]\n            and output[\"swiftc-version\"] == observed[\"swiftc\"],\n            \"Reported compiler versions differ from the literal original query outputs\")\n    metadata_fields = {\"st_dev\", \"st_ino\", \"st_size\", \"st_mode\", \"st_uid\", \"st_gid\", \"st_nlink\",\n                       \"st_mtime_ns\", \"st_ctime_ns\"}\n    require(set(observed[\"tools\"]) == set(tool_suffixes), \"All three selected physical tools are required\")\n    for name, suffix in tool_suffixes.items():\n        tool = observed[\"tools\"][name]\n        require(set(tool) == {\"xcrunPath\", \"selectedPath\", \"physicalPath\", \"metadata\"}\n                and tool[\"xcrunPath\"] == output[\"selected-tool-\" + name].strip()\n                and tool[\"selectedPath\"] == str(selected / suffix),\n                \"Reported selected tool differs from its original xcrun result\")\n        base[\"original_path\"](tool[\"xcrunPath\"])\n        actual = PurePosixPath(base[\"original_path\"](tool[\"physicalPath\"]))\n        metadata = tool[\"metadata\"]\n        require(actual.is_relative_to(physical) and actual != physical\n                and set(metadata) == metadata_fields\n                and all(isinstance(value, str) and re.fullmatch(r\"[0-9]+\", value) for value in metadata.values())\n                and stat.S_ISREG(int(metadata[\"st_mode\"])) and int(metadata[\"st_mode\"]) & 0o111\n                and int(metadata[\"st_ino\"]) > 0 and int(metadata[\"st_size\"]) > 0 and int(metadata[\"st_nlink\"]) > 0,\n                \"Original observed physical tool metadata is incomplete or outside selected Xcode\")\n    sdk = observed[\"sdk\"]\n    require(set(sdk) == {\"selector\", \"path\", \"physicalPath\", \"version\", \"buildVersion\", \"physicalPathInSelectedDeveloper\"}\n            and sdk[\"selector\"] == APPLICATION_TOOLCHAIN[\"sdkSelector\"]\n            and sdk[\"physicalPathInSelectedDeveloper\"] is True\n            and sdk[\"path\"] == output[\"selected-simulator-sdk-path\"].strip()\n            and sdk[\"version\"] == output[\"selected-simulator-sdk-version\"].strip()\n            and sdk[\"buildVersion\"] == output[\"selected-simulator-sdk-build\"].strip()\n            and re.fullmatch(r\"27(?:\\.[0-9]+){1,2}\", sdk[\"version\"])\n            and re.fullmatch(r\"[A-Za-z0-9.]{1,128}\", sdk[\"buildVersion\"]),\n            \"Actual original simulator SDK version/build/path evidence differs\")\n    base[\"original_path\"](sdk[\"path\"])\n    sdk_physical = PurePosixPath(base[\"original_path\"](sdk[\"physicalPath\"]))\n    require(sdk_physical.is_relative_to(physical) and sdk_physical != physical\n            and sdk_physical.name in (\"iPhoneSimulator.sdk\", \"iPhoneSimulator\" + sdk[\"version\"] + \".sdk\")\n            and re.search(r\"(?m)\\s-sdk\\s+iphonesimulator\" + re.escape(sdk[\"version\"]) + r\"\\s*$\", output[\"xcode-sdks\"]),\n            \"Original physical SDK is outside selected Xcode or absent from its actual SDK listing\")\n    return {\"reference\": reference, \"observation\": observed}\n\n\ndef begin(custody, contract, receipt, pulse, base):\n",
+          "before": "def begin(custody, contract, receipt, pulse, base):\n",
+          "label": "independent-original-toolchain-reader",
+          "offset": 3029
+        },
+        {
+          "after": "    whole(custody.read(app[\"builderSource\"], 2 * MIB), CALLER)\n    whole(custody.read(app[\"inputReaderSource\"], 2 * MIB), GENERATED_INPUT_READER)\n",
+          "before": "    whole(custody.read(app[\"builderSource\"], 2 * MIB), CALLER)\n",
+          "label": "read-whole-application-generation-helper",
+          "offset": 12967
+        },
+        {
+          "after": "            and app[\"inputReaderSource\"][\"repositoryPath\"] == \"Tools/PinkhaHostedAcceptance/application_current_inputs.py\"\n            and app[\"inputReaderSource\"][\"sha256\"] == GENERATED_INPUT_READER[1]\n",
+          "before": "            and app[\"inputReaderSource\"][\"sha256\"] == base[\"APP_READER_SHA\"]\n            and base[\"digest\"](custody.read(app[\"inputReaderSource\"])) == base[\"APP_READER_SHA\"]\n",
+          "label": "explicit-application-reader-role",
+          "offset": 13470
+        },
+        {
+          "after": "            \"Exact Application producer, separate generation-provenance reader and workflow required\")\n",
+          "before": "            \"Exact Application producer, unchanged current-input reader and workflow required\")\n",
+          "label": "application-reader-scope-description",
+          "offset": 13859
+        },
+        {
+          "after": "    generation(custody, receipt, app, specification, materialization, base)\n    toolchain = actual_application_toolchain(custody, contract, receipt, base)\n    return {\"helper\": helper, \"specification\": specification, \"sourceContract\": source_contract,\n            \"materialization\": materialization, \"inputJoin\": joined, \"stageCopies\": copies, \"toolchain\": toolchain}\n",
+          "before": "    generation(custody, receipt, app, specification, materialization, base)\n    return {\"helper\": helper, \"specification\": specification, \"sourceContract\": source_contract,\n            \"materialization\": materialization, \"inputJoin\": joined, \"stageCopies\": copies}\n",
+          "label": "return-literal-current-toolchain",
+          "offset": 19850
+        }
+      ],
+      "path": "Tools/PinkhaHostedMiniApps/application_product_admission.py"
+    },
+    {
+      "after": {
+        "bytes": 78184,
+        "gitBlob": "03b9791b7cd4337189ffbd42b080454a57554e5a",
+        "sha256": "146018d291c90ddd5abb7c3577d2d460bc794365491bf2e0a8bc3acbea6b066e"
+      },
+      "before": {
+        "bytes": 74627,
+        "gitBlob": "3c0fbc3d76e59ef7f52ff878bf2a273c008844a7",
+        "sha256": "c7eb5eca56ed581477e09b4c3fd5a940f4e1a03bab24eefbc890924a42912387"
+      },
+      "operations": [
+        {
+          "after": "APPLICATION_ADMISSION_SHA = \"3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa\"\nAPPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'sdkSelector': 'iphonesimulator'}\nHISTORICAL_SWIFT = 'swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\\nTarget: arm64-apple-macosx27.0.0\\n'",
+          "before": "APPLICATION_ADMISSION_SHA = \"65ef57a32d07444c341679ff64cd0b0c99c843206d9a9b2b4bf9f46875caa023\"",
+          "label": "application-admission-pin",
+          "offset": 2124
+        },
+        {
+          "after": "    if contract[\"app\"].get(\"sourceMode\") == \"application-v1\":\n        # The old typecheck is retained source provenance. Only the independently\n        # authenticated current Application receipt can establish its new compile.\n        require(gen[\"generationOrigin\"] == phase[\"generationOrigin\"] == admission[\"generationOrigin\"]\n                and gen[\"completedGeneration\"] == phase[\"completedGeneration\"]\n                and gen[\"sourceManifestSHA256\"] == phase[\"sourceManifestSHA256\"] == job[\"sourceManifestSHA256\"] == NATIVE_SHA\n                and gen[\"toolchain\"][\"xcode\"].strip() == \"Xcode 27.0\\nBuild version 27A266a\"\n                and gen[\"toolchain\"][\"swift\"] == HISTORICAL_SWIFT,\n                \"Literal historical 27.0 generation/typecheck source provenance differs\")\n        reference = receipt[\"currentToolchain\"]\n        require(reference[\"path\"] == contract[\"app\"][\"originalEvidenceRoot\"] + \"/application-toolchain.json\",\n                \"This Application run's original toolchain record is required\")\n        observed = custody.json(reference, 65536)\n        require(observed[\"schema\"] == \"pinkha-actual-application-toolchain-v1\"\n                and observed[\"status\"] == \"PASS_ACTUAL_SELECTED_TOOLCHAIN_NOT_COMPILATION\"\n                and observed[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n                and observed[\"workflowRun\"] == receipt[\"workflowRun\"]\n                and observed[\"workflowAttempt\"] == receipt[\"workflowAttempt\"]\n                and observed[\"developerDir\"] == APPLICATION_TOOLCHAIN[\"developerDir\"]\n                and observed[\"xcode\"] == receipt[\"toolchain\"][\"xcode\"] == APPLICATION_TOOLCHAIN[\"xcodeVersion\"]\n                and observed[\"swift\"] == observed[\"swiftc\"] == receipt[\"toolchain\"][\"swift\"] == APPLICATION_TOOLCHAIN[\"swiftVersion\"]\n                and observed[\"physicalToolsInSelectedDeveloper\"] is True\n                and observed[\"sdk\"][\"physicalPathInSelectedDeveloper\"] is True,\n                \"Independent current 27.2 Application compiler provenance differs\")\n        require(admission[\"compilerScope\"] == {\n            \"historicalGenerationAndTypecheck\": {\n                \"status\": \"SOURCE_PROVENANCE_REUSED\", \"toolchain\": gen[\"toolchain\"],\n                \"typecheckRunId\": str(contract[\"swift\"][\"actualTypecheckRunID\"]),\n                \"acceptanceOnConsumerCompilerClaimed\": False},\n            \"currentApplicationCompiler\": {\n                \"status\": \"IDENTITY_OBSERVED_FULL_APP_COMPILATION_PENDING\", \"observation\": reference,\n                \"generatedSourceBytesAndDependenciesChanged\": False, \"historicalTypecheckRecredited\": False,\n                \"generatorInvocations\": 0}},\n            \"Original generation-admission scope cannot become new-compiler typecheck acceptance\")\n    else:\n        require(gen[\"generationOrigin\"] == phase[\"generationOrigin\"] == admission[\"generationOrigin\"]\n                and gen[\"completedGeneration\"] == phase[\"completedGeneration\"]\n                and gen[\"sourceManifestSHA256\"] == phase[\"sourceManifestSHA256\"] == job[\"sourceManifestSHA256\"] == NATIVE_SHA\n                and gen[\"toolchain\"][\"xcode\"].strip() == receipt[\"toolchain\"][\"xcode\"].strip()\n                and gen[\"toolchain\"][\"swift\"] == receipt[\"toolchain\"][\"swift\"],\n                \"Genuine generation/typecheck/App compiler identity differs\")",
+          "before": "    require(gen[\"generationOrigin\"] == phase[\"generationOrigin\"] == admission[\"generationOrigin\"]\n            and gen[\"completedGeneration\"] == phase[\"completedGeneration\"]\n            and gen[\"sourceManifestSHA256\"] == phase[\"sourceManifestSHA256\"] == job[\"sourceManifestSHA256\"] == NATIVE_SHA\n            and gen[\"toolchain\"][\"xcode\"].strip() == receipt[\"toolchain\"][\"xcode\"].strip()\n            and gen[\"toolchain\"][\"swift\"] == receipt[\"toolchain\"][\"swift\"],\n            \"Genuine generation/typecheck/App compiler identity differs\")",
+          "label": "application-only-historical-source-current-compiler-split",
+          "offset": 35762
+        },
+        {
+          "after": "            \"protectedCurrentCount\": 19, \"runtimeProfileFollower\": follower,\n            **({\"compilerScope\": admission[\"compilerScope\"]} if contract[\"app\"].get(\"sourceMode\") == \"application-v1\" else {})},\n",
+          "before": "            \"protectedCurrentCount\": 19, \"runtimeProfileFollower\": follower},\n",
+          "label": "retain-explicit-compiler-scope-only-for-application",
+          "offset": 42520
+        }
+      ],
+      "path": "Tools/PinkhaHostedMiniApps/current_mounted_admission.py"
+    }
+  ],
+  "schema": "whole-utf8-source-splices-v1"
+}

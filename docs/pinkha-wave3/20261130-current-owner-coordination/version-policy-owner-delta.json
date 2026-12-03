@@ -1,0 +1,182 @@
+{
+  "schema": "pinkha-release-version-policy-owner-delta-v1",
+  "conclusion": "KEEP_VERSION_AND_BUILD_NULL_IN_INACTIVE_APPLICATION_REQUESTS",
+  "status": "READ_ONLY_SOURCE_AND_ASANA_SCOPE_CLOSED",
+  "sourceBasis": {
+    "commit": "9b2d9f1e49812fb3cbdb64fac7dd2d7cfd7148bd",
+    "path": "Anytype.xcodeproj/project.pbxproj",
+    "gitBlob": "a680f42634ae298369a63733bccbba94b0a55292",
+    "bytes": 164434,
+    "sha256": "f4da3e7e6885c6a943bdd92d3aca3774011b92e80188ca0903c0a894a5aa9891",
+    "wholePrimaryRead": true,
+    "targets": [
+      {
+        "target": "Anytype",
+        "configurationID": "FAB500022F112300006805CC",
+        "firstLine": 2525,
+        "marketingVersion": "0.49.0",
+        "build": "0",
+        "signingStyle": "Automatic",
+        "profileSpecifier": "\"\""
+      },
+      {
+        "target": "AnytypeNotificationServiceExtension",
+        "configurationID": "FAB500042F112300006805CC",
+        "firstLine": 2595,
+        "marketingVersion": "0.49.0",
+        "build": "0",
+        "signingStyle": "Automatic",
+        "profileSpecifier": "\"\""
+      },
+      {
+        "target": "AnytypeShareExtension",
+        "configurationID": "FAB500052F112300006805CC",
+        "firstLine": 2671,
+        "marketingVersion": "0.49.0",
+        "build": "0",
+        "signingStyle": "Automatic",
+        "profileSpecifier": "\"\""
+      },
+      {
+        "target": "AnytypeWidgetExtension",
+        "configurationID": "FAB500062F112300006805CC",
+        "firstLine": 2701,
+        "marketingVersion": "0.49.0",
+        "build": "0",
+        "signingStyle": "Automatic",
+        "profileSpecifier": "\"\""
+      }
+    ]
+  },
+  "policy": {
+    "contracts": {
+      "path": "Tools/OwnerRelease/release_contracts.py",
+      "gitBlob": "f3e51b6567a5624deb026deb5505937c5b89bb2b",
+      "function": "ready_request",
+      "lines": [
+        140,
+        141,
+        142,
+        155,
+        156
+      ]
+    },
+    "runner": {
+      "path": "Tools/OwnerRelease/run_owner_release.py",
+      "originalGit": "7040a81769e34becf082b124d0eaf8364196fb01",
+      "currentPeerGit": "2a2a24d50c60eecbebdf8dc9a643b98c580d9696",
+      "unchangedFunctions": [
+        "archive_command",
+        "qualify_prior",
+        "asc_command",
+        "complete_internal_delivery"
+      ]
+    },
+    "findings": [
+      "All four committed owner Release targets declare MARKETING_VERSION=0.49.0 and CURRENT_PROJECT_VERSION=0. Those are source defaults, not an observed final owner Release selection.",
+      "The original request policy requires an explicit numeric marketing version and numeric build string and rejects the literal build '0'. Automatic versioning remains false.",
+      "The unchanged archive command supplies MARKETING_VERSION and CURRENT_PROJECT_VERSION from the explicitly bound request, and subsequent build/archive/IPA checks require the same identities.",
+      "Before upload the original runner requires a VERIFIED_ABSENT qualification no more than 900 seconds old for the exact Apple app, Bundle, version and build, with no open delivery and the whole original Apple response.",
+      "No new final Bundle, marketing version or build selection was found in the scoped new owner updates. Preserve both null fields until an exact authorized selection and current duplicate-build proof are bound; do not inherit another project's TestFlight version."
+    ],
+    "inactiveRequests": [
+      {
+        "path": "Tools/OwnerRelease/request.application.inactive.json",
+        "gitBlob": "ad121089ffe66c1fe4a261138f078788c950b44b",
+        "version": null,
+        "build": null,
+        "ready": false
+      },
+      {
+        "path": "Tools/OwnerRelease/request.application.internal-delivery.inactive.json",
+        "gitBlob": "07ee675d31c2a99e130f5d12b615f1c66efe1956",
+        "version": null,
+        "build": null,
+        "ready": false
+      }
+    ],
+    "codeOrDataChangeRequired": false
+  },
+  "scan": {
+    "since": "2026-11-30T18:28:40.000Z",
+    "observationClosed": "2026-11-30T19:01:28Z",
+    "previousScan": "391b2e0bc965e2361a4d062a67225bfd89c2ebd3",
+    "originalStructuredResponsesGit": "9b2ab151372026818a6100e4f61ea21ee57b9ac6",
+    "directTasks": 6,
+    "modifiedSinceProjects": [
+      {
+        "gid": "1219604672449660",
+        "returned": 3
+      },
+      {
+        "gid": "1219602719070493",
+        "returned": 3
+      },
+      {
+        "gid": "1219603102275846",
+        "returned": 0
+      }
+    ],
+    "limitation": "Bounded named-task and three-project returned scope only; no whole-workspace absence claim. Notes and comments are owner reports, not independent host, Apple or workflow observation.",
+    "observations": [
+      {
+        "task": "1220972745449584",
+        "comment": "1221031170233418",
+        "at": "2026-11-30T18:28:56.444Z",
+        "fact": "Root reports Account4/T5 and evidence-only publication at current9b2d; product/SDK roots preserved, all new runtime requests inactive. No Release/IPA/TestFlight acceptance.",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1220972745449584"
+      },
+      {
+        "task": "1220709808645143",
+        "comment": "1221031447976715",
+        "at": "2026-11-30T18:41:21.268Z",
+        "fact": "F explicitly retains unresolved final Pinkha Bundle, unverified Multicast XQ2TUWC284, no 30-GiB Mac+lock window and no accessible physical iPhone/iPad. OwnerRelease27.2 is source preparation, not a new Release execution.",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1220709808645143"
+      },
+      {
+        "task": "1220934194215218",
+        "comment": "1221031754238859",
+        "at": "2026-11-30T18:45:17.686Z",
+        "fact": "Capacity handoff preserves the original App15 receipt and refusal before traversal: native lock acquired, maintenance lock busy errno35, entries0. The single lsof exit1/empty result does not prove lease release. Last retained free count3,164,971,008 B remains29,047,283,712 B below30GiB; no new qualified reclamation candidate. MASTER owns cleanup coordination.",
+        "evidencePrefix": "docs/pinkha-wave3/20261130-app15-debug-resource-readonly",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220934194215218"
+      },
+      {
+        "task": "1220709693515208",
+        "comment": "1221031944510856",
+        "at": "2026-11-30T18:47:05.972Z",
+        "fact": "Parent reiterates W3 as sole integration/build owner, current9b2d source, and source-only OwnerRelease follow-up. It confirms Oracle offline/user-disabled reporting and no alternate SSH or canonical worktree update.",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1220709693515208"
+      },
+      {
+        "task": "1221006210489998",
+        "modifiedAt": "2026-11-30T18:50:47.384Z",
+        "noteSection": "30.11.2026 20:50 Israel time",
+        "fact": "The external owner reports3,443,187,712 B observed before a separate18:48UTC R6 source-only operation (126,207,453 logical bytes,192MiB allocation cap,2GiB system floor, two-lock recheck). It stops before dependencies/compiler/simulator/signing and its completion is not yet reported in this snapshot. This is not Release capacity allocation or a returned lock window.",
+        "additionalFact": "A separate encrypted Hanlin cleanup attempt retained the source and deleted zero items because its final in-use check timed out; three Git caches remain unapproved. Oracle remains explicitly disabled by the user. No new TestFlight result is reported.",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221006210489998"
+      },
+      {
+        "task": "1220996313512546",
+        "modifiedAt": "2026-11-30T18:51:04.693Z",
+        "noteSection": "18:49UTC",
+        "fact": "External dedicated-runner proposal is reported source-only on review branch6f5bf8e2/source6819405f, with no runner registration, descriptor activation or native build. This does not qualify or allocate a Release host; no Git/job observation was made here.",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220996313512546"
+      }
+    ],
+    "newFinalBundleOrVersionBuildDecisionFound": false,
+    "qualifiedReleaseCapacityOrLockWindowReturned": false
+  },
+  "noActions": {
+    "sourceEdits": 0,
+    "tests": 0,
+    "hostCalls": 0,
+    "appleAPIRequests": 0,
+    "workflowOrJobReads": 0,
+    "artifactDownloads": 0,
+    "archiveOrCleanupActions": 0,
+    "asanaWrites": 0,
+    "refMutations": 0
+  },
+  "recommendation": "Leave inactive version/build null and retain current observed defaults only as source metadata. Root can integrate the source-reviewed Release follower now while keeping its activation gated on exact owner selection, genuine product/acceptance, profiles/Multicast and separately qualified physical capacity/lease."
+}

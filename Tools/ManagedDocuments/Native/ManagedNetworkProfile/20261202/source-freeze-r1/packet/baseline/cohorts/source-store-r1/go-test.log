@@ -1,0 +1,436 @@
+=== RUN   TestManagedSourceStructuralActualANYStoreLifecycleAndReopen
+2026-12-01T22:51:08.285Z	INFO	common.nodeconf	net configuration applied	{"netId": "N4N1wDHFpFpovXBqdbq2TDXE9tXdXbtV1eTJFpKJW4YeaJqR", "id": "64384a038e697b7fce2f447e"}
+2026-12-01T22:51:08.286Z	INFO	common.net.secure	secure service init	{"peerId": "12D3KooWLENPCTs1ZKXfs5yEgUUWvDWXbsf2b8HWHx3ELXesmXJ2"}
+2026-12-01T22:51:08.287Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.287Z	DEBUG	app	all components started	{"common.nodeconf": 0, "net.transport.quic": 0, "common.net.streampool": 0, "common.net.pool": 0, "sdk.p2p.server": 0, "common.util.syncqueues": 0, "common.inboxclient": 0, "net.transport.yamux": 0, "net.transport.webtransport": 0, "common.object.treemanager": 0, "common.subscribeclient": 0, "common.commonspace.pubsub": 0, "sdk.p2p.discovery": 0, "common.debugstat": 0, "total": 0}
+2026-12-01T22:51:08.288Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.288Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.288Z	WARN	common.nodeconf	periodic call error	{"error": "unable to connect"}
+2026-12-01T22:51:08.288Z	INFO	common.subscribeclient	streamWatcher: open inbox stream
+2026-12-01T22:51:08.288Z	WARN	common.subscribeclient	streamWatcher: trying to connect
+2026-12-01T22:51:08.289Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.289Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.289Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.289Z	WARN	common.subscribeclient	streamWatcher: pool error	{"error": "unable to connect"}
+2026-12-01T22:51:08.307Z	DEBUG	sdk.spacejoin	skip join pass: space list	{"error": "techspace: service not open"}
+2026-12-01T22:51:08.417Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.417Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.417Z	DEBUG	common.commonspace.settings	space settings id	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq"}
+2026-12-01T22:51:08.417Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.417Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq", "trees": 1}
+2026-12-01T22:51:08.417Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.418Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.418Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.418Z	DEBUG	common.commonspace.settings	building settings tree	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq", "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:08.419Z	DEBUG	common.commonspace.headsync	setting acl	{"aclId": "bafyreigluyoubxohtuqiyfizwcgs57i7flkgropnggge7lbhuv57ueano4", "headId": "bafyreigluyoubxohtuqiyfizwcgs57i7flkgropnggge7lbhuv57ueano4"}
+2026-12-01T22:51:08.419Z	DEBUG	app	all components started	{"common.object.treemanager": 0, "common.commonspace.deletionmanager": 0, "common.object.treesyncer": 0, "common.commonspace.objecttreebuilder": 0, "common.commonspace.headsync": 0, "common.commonspace.peermanager": 0, "common.commonspace.spacestorage": 0, "common.commonspace.sync": 0, "common.acl.syncacl": 0, "common.object.keyvalue": 0, "common.commonspace.deletionstate": 0, "common.commonspace.settings": 1, "total": 1}
+2026-12-01T22:51:08.419Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.420Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.420Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.420Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.420Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.421Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.421Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.421Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.421Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.421Z	WARN	common.commonspace.headsync	periodic call error	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "error": "unable to connect"}
+2026-12-01T22:51:08.422Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa", "trees": 2}
+2026-12-01T22:51:08.423Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa", "head": "bafyreichl4rpnwsoqya3c6eis53x55q4qvhmtwfptnssqttxxcy43hpe2q"}
+2026-12-01T22:51:08.423Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.423Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.424Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.424Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.424Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.424Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.425Z	DEBUG	sdk.collectiongc	skip sweep: empty space list
+2026-12-01T22:51:08.425Z	INFO	sdk.readsync	readsync: starting	{"selfPeerId": "12D3KooWLENPCTs1ZKXfs5yEgUUWvDWXbsf2b8HWHx3ELXesmXJ2"}
+2026-12-01T22:51:08.428Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.429Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.429Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.429Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.429Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.429Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.429Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.430Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.430Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.430Z	DEBUG	sdk.inbox	inbox pass deferred: replay guard	{"error": "tech space head-sync: unable to connect"}
+2026-12-01T22:51:08.460Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa", "head": "bafyreidqe2tvblgq3qlm7ye7kr7v2ezmocjhnd3cukel7zfbnfbrlvnw5a"}
+2026-12-01T22:51:08.460Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.460Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.460Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.461Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.461Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.461Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.472Z	DEBUG	common.commonspace.settings	space settings id	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy"}
+2026-12-01T22:51:08.473Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy", "trees": 1}
+2026-12-01T22:51:08.473Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.473Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.473Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.473Z	DEBUG	common.commonspace.settings	building settings tree	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy", "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:08.473Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.473Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.473Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.474Z	DEBUG	common.commonspace.headsync	setting acl	{"aclId": "bafyreielm7h7tkjmri4m2pziy5yzec4f6yasuoh572eagchuqzrbt3xrgu", "headId": "bafyreielm7h7tkjmri4m2pziy5yzec4f6yasuoh572eagchuqzrbt3xrgu"}
+2026-12-01T22:51:08.474Z	DEBUG	app	all components started	{"common.object.treemanager": 0, "common.commonspace.objecttreebuilder": 0, "common.acl.syncacl": 0, "common.object.keyvalue": 0, "common.commonspace.deletionstate": 0, "common.commonspace.deletionmanager": 0, "common.commonspace.settings": 1, "common.object.treesyncer": 0, "common.commonspace.headsync": 0, "common.commonspace.peermanager": 0, "common.commonspace.spacestorage": 0, "common.commonspace.sync": 0, "total": 1}
+2026-12-01T22:51:08.475Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.475Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.475Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.475Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.476Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.476Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.476Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.476Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.476Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.476Z	WARN	common.commonspace.headsync	periodic call error	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "error": "unable to connect"}
+2026-12-01T22:51:08.478Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u", "trees": 3}
+2026-12-01T22:51:08.478Z	DEBUG	sdk.accountmirror	mirror starting	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "carrierId": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u"}
+2026-12-01T22:51:08.479Z	DEBUG	sdk.accountmirror	reconcile pass	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "carrierRecords": 0}
+2026-12-01T22:51:08.480Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "id": "bafyreidrbmttbvgj7j6xzxdbhzdmavx6wiy3cqrhixf36rbpp6pwupirji", "trees": 2}
+2026-12-01T22:51:08.481Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreidrbmttbvgj7j6xzxdbhzdmavx6wiy3cqrhixf36rbpp6pwupirji"}
+2026-12-01T22:51:08.481Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreidrbmttbvgj7j6xzxdbhzdmavx6wiy3cqrhixf36rbpp6pwupirji", "trees": 1, "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:08.481Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreidrbmttbvgj7j6xzxdbhzdmavx6wiy3cqrhixf36rbpp6pwupirji"}
+2026-12-01T22:51:08.481Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "id": "bafyreidrbmttbvgj7j6xzxdbhzdmavx6wiy3cqrhixf36rbpp6pwupirji", "trees": 2}
+2026-12-01T22:51:08.483Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreidrbmttbvgj7j6xzxdbhzdmavx6wiy3cqrhixf36rbpp6pwupirji", "head": "bafyreihtjg4nw4o4gljxpwbcclrhacfr4anqpg65n22me6yn35gadhtava"}
+2026-12-01T22:51:08.483Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.484Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.484Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.484Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.484Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.484Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.497Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "trees": 3}
+2026-12-01T22:51:08.512Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "head": "bafyreigfhz4vjeeekte7kzxwxpn5i34r2gbnqxbm522j3uzcz6x4jrfmba"}
+2026-12-01T22:51:08.513Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.513Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.514Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.514Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.514Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.514Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.531Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "head": "bafyreifbcicjtrzkcguzczqxmiijhyjp7tz2wcdp6ytqjzpjobbksv6uxe"}
+2026-12-01T22:51:08.531Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.532Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.532Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.532Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.532Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.532Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.553Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "head": "bafyreihnu3ijzy5z2utfib6o4jc5egbtjwhbuvu7j66fqwbalqt5zvchny"}
+2026-12-01T22:51:08.553Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.553Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.553Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.554Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.554Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.554Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.567Z	DEBUG	common.commonspace.objecttree	finished adding content	{"treeId": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "head": "bafyreiatqa7v4hfrqbbe7fjnbcag4uchn7amd6uontqeawlkj5bhvzd53q"}
+2026-12-01T22:51:08.567Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.568Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.568Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.568Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.568Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.568Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.617Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.618Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.618Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.618Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.618Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.618Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.673Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.674Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.674Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.674Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:08.674Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:08.674Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.118Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.118Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.118Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.118Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.119Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.119Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.174Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.174Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.174Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.174Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.174Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.174Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.216Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreidrbmttbvgj7j6xzxdbhzdmavx6wiy3cqrhixf36rbpp6pwupirji"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreidrbmttbvgj7j6xzxdbhzdmavx6wiy3cqrhixf36rbpp6pwupirji", "trees": 2, "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreidrbmttbvgj7j6xzxdbhzdmavx6wiy3cqrhixf36rbpp6pwupirji"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "trees": 1, "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u", "trees": 2, "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa", "trees": 1, "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace	space is closing	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.217Z	DEBUG	app	close components...
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy", "trees": 0, "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.217Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy"}
+2026-12-01T22:51:09.226Z	DEBUG	app	all components have been closed	{"common.commonspace.settings": 0, "common.object.keyvalue": 0, "common.acl.syncacl": 0, "common.commonspace.peermanager": 0, "common.object.treesyncer": 0, "common.commonspace.deletionmanager": 0, "common.commonspace.deletionstate": 0, "common.commonspace.sync": 0, "common.commonspace.spacestorage": 8, "common.commonspace.headsync": 0, "common.commonspace.objecttreebuilder": 0, "common.object.treemanager": 0, "total": 8}
+2026-12-01T22:51:09.226Z	DEBUG	common.commonspace	space closed	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.226Z	DEBUG	common.commonspace	space is closing	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.226Z	DEBUG	app	close components...
+2026-12-01T22:51:09.226Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq"}
+2026-12-01T22:51:09.226Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq", "trees": 0, "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.226Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq"}
+2026-12-01T22:51:09.235Z	DEBUG	app	all components have been closed	{"common.commonspace.objecttreebuilder": 0, "common.object.treesyncer": 0, "common.commonspace.settings": 0, "common.commonspace.deletionstate": 0, "common.object.keyvalue": 0, "common.acl.syncacl": 0, "common.commonspace.sync": 0, "common.commonspace.spacestorage": 8, "common.commonspace.headsync": 0, "common.object.treemanager": 0, "common.commonspace.deletionmanager": 0, "common.commonspace.peermanager": 0, "total": 8}
+2026-12-01T22:51:09.235Z	DEBUG	common.commonspace	space closed	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.235Z	DEBUG	app	close components...
+2026-12-01T22:51:09.235Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.235Z	INFO	common.subscribeclient	streamWatcher: ctx.Done, closing	{"error": "unable to connect"}
+2026-12-01T22:51:09.235Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.235Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.235Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.236Z	DEBUG	app	all components have been closed	{"common.subscribeclient": 0, "net.transport.yamux": 0, "common.nodeconf": 0, "common.debugstat": 0, "common.inboxclient": 0, "common.util.syncqueues": 0, "common.object.treemanager": 0, "sdk.p2p.server": 0, "common.net.pool": 0, "common.net.streampool": 0, "net.transport.webtransport": 0, "net.transport.quic": 0, "sdk.p2p.discovery": 0, "common.commonspace.pubsub": 0, "total": 0}
+2026-12-01T22:51:09.236Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.236Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.236Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.236Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.261Z	INFO	common.nodeconf	net configuration applied	{"netId": "N4N1wDHFpFpovXBqdbq2TDXE9tXdXbtV1eTJFpKJW4YeaJqR", "id": "64384a038e697b7fce2f447e"}
+2026-12-01T22:51:09.262Z	INFO	common.net.secure	secure service init	{"peerId": "12D3KooWLENPCTs1ZKXfs5yEgUUWvDWXbsf2b8HWHx3ELXesmXJ2"}
+2026-12-01T22:51:09.263Z	DEBUG	app	all components started	{"common.nodeconf": 0, "net.transport.yamux": 0, "net.transport.quic": 0, "net.transport.webtransport": 0, "common.net.streampool": 0, "common.net.pool": 0, "sdk.p2p.server": 0, "common.object.treemanager": 0, "common.debugstat": 0, "common.util.syncqueues": 0, "common.subscribeclient": 0, "common.inboxclient": 0, "common.commonspace.pubsub": 0, "sdk.p2p.discovery": 0, "total": 0}
+2026-12-01T22:51:09.263Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.264Z	INFO	common.subscribeclient	streamWatcher: open inbox stream
+2026-12-01T22:51:09.264Z	WARN	common.subscribeclient	streamWatcher: trying to connect
+2026-12-01T22:51:09.264Z	DEBUG	sdk.spacejoin	skip join pass: space list	{"error": "techspace: service not open"}
+2026-12-01T22:51:09.265Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.265Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.265Z	WARN	common.nodeconf	periodic call error	{"error": "unable to connect"}
+2026-12-01T22:51:09.265Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.265Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.265Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.265Z	WARN	common.subscribeclient	streamWatcher: pool error	{"error": "unable to connect"}
+2026-12-01T22:51:09.280Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.281Z	DEBUG	common.commonspace.settings	space settings id	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq"}
+2026-12-01T22:51:09.281Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq", "trees": 1}
+2026-12-01T22:51:09.281Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.281Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.282Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.282Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.282Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.282Z	DEBUG	common.commonspace.settings	building settings tree	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq", "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.283Z	DEBUG	common.commonspace.headsync	setting acl	{"aclId": "bafyreigluyoubxohtuqiyfizwcgs57i7flkgropnggge7lbhuv57ueano4", "headId": "bafyreigluyoubxohtuqiyfizwcgs57i7flkgropnggge7lbhuv57ueano4"}
+2026-12-01T22:51:09.284Z	DEBUG	app	all components started	{"common.commonspace.peermanager": 0, "common.object.keyvalue": 0, "common.commonspace.deletionmanager": 0, "common.object.treemanager": 0, "common.commonspace.headsync": 0, "common.commonspace.spacestorage": 0, "common.commonspace.sync": 0, "common.acl.syncacl": 0, "common.commonspace.deletionstate": 0, "common.commonspace.settings": 2, "common.object.treesyncer": 0, "common.commonspace.objecttreebuilder": 0, "total": 2}
+2026-12-01T22:51:09.285Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.285Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.285Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.286Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.286Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.286Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.286Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.286Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.286Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.286Z	WARN	common.commonspace.headsync	periodic call error	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "error": "unable to connect"}
+2026-12-01T22:51:09.287Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa", "trees": 2}
+2026-12-01T22:51:09.290Z	INFO	sdk.readsync	readsync: starting	{"selfPeerId": "12D3KooWLENPCTs1ZKXfs5yEgUUWvDWXbsf2b8HWHx3ELXesmXJ2"}
+2026-12-01T22:51:09.290Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.291Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.292Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.292Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.292Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.292Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.292Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.292Z	DEBUG	sdk.spacedeletion	status check failed	{"error": "anysyncx: StatusCheckMany: unable to connect"}
+2026-12-01T22:51:09.292Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.292Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.292Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.292Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.292Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.292Z	DEBUG	sdk.inbox	inbox pass deferred: replay guard	{"error": "tech space head-sync: unable to connect"}
+2026-12-01T22:51:09.311Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.311Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.311Z	DEBUG	common.commonspace.settings	space settings id	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy"}
+2026-12-01T22:51:09.312Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.312Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy", "trees": 1}
+2026-12-01T22:51:09.312Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.312Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.312Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.312Z	DEBUG	common.commonspace.settings	building settings tree	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy", "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.313Z	DEBUG	common.commonspace.headsync	setting acl	{"aclId": "bafyreielm7h7tkjmri4m2pziy5yzec4f6yasuoh572eagchuqzrbt3xrgu", "headId": "bafyreielm7h7tkjmri4m2pziy5yzec4f6yasuoh572eagchuqzrbt3xrgu"}
+2026-12-01T22:51:09.313Z	DEBUG	app	all components started	{"common.commonspace.peermanager": 0, "common.commonspace.sync": 0, "common.object.keyvalue": 0, "common.commonspace.deletionmanager": 0, "common.commonspace.settings": 1, "common.object.treemanager": 0, "common.commonspace.spacestorage": 0, "common.acl.syncacl": 0, "common.commonspace.deletionstate": 0, "common.object.treesyncer": 0, "common.commonspace.objecttreebuilder": 0, "common.commonspace.headsync": 0, "total": 1}
+2026-12-01T22:51:09.313Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.314Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.314Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.314Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.314Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.314Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.314Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.314Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.314Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.314Z	WARN	common.commonspace.headsync	periodic call error	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "error": "unable to connect"}
+2026-12-01T22:51:09.326Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u", "trees": 3}
+2026-12-01T22:51:09.327Z	DEBUG	sdk.accountmirror	mirror starting	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "carrierId": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u"}
+2026-12-01T22:51:09.328Z	DEBUG	sdk.accountmirror	reconcile pass	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "carrierRecords": 0}
+2026-12-01T22:51:09.329Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "trees": 2}
+2026-12-01T22:51:09.481Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.481Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.481Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.482Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.482Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.482Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.511Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.512Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.512Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.512Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.512Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.512Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "trees": 1, "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u", "trees": 2, "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa", "trees": 1, "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace	space is closing	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.618Z	DEBUG	app	close components...
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq", "trees": 0, "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.618Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq"}
+2026-12-01T22:51:09.626Z	DEBUG	app	all components have been closed	{"common.commonspace.spacestorage": 8, "common.commonspace.peermanager": 0, "common.commonspace.objecttreebuilder": 0, "common.object.treesyncer": 0, "common.object.treemanager": 0, "common.commonspace.settings": 0, "common.commonspace.deletionstate": 0, "common.object.keyvalue": 0, "common.acl.syncacl": 0, "common.commonspace.sync": 0, "common.commonspace.headsync": 0, "common.commonspace.deletionmanager": 0, "total": 8}
+2026-12-01T22:51:09.626Z	DEBUG	common.commonspace	space closed	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.626Z	DEBUG	common.commonspace	space is closing	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.626Z	DEBUG	app	close components...
+2026-12-01T22:51:09.627Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy"}
+2026-12-01T22:51:09.627Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy", "trees": 0, "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.627Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy"}
+2026-12-01T22:51:09.637Z	DEBUG	app	all components have been closed	{"common.commonspace.deletionmanager": 0, "common.commonspace.deletionstate": 0, "common.commonspace.peermanager": 0, "common.commonspace.objecttreebuilder": 0, "common.object.keyvalue": 0, "common.acl.syncacl": 0, "common.commonspace.sync": 0, "common.commonspace.spacestorage": 9, "common.commonspace.headsync": 0, "common.object.treesyncer": 0, "common.object.treemanager": 0, "common.commonspace.settings": 0, "total": 9}
+2026-12-01T22:51:09.637Z	DEBUG	common.commonspace	space closed	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.637Z	DEBUG	app	close components...
+2026-12-01T22:51:09.637Z	INFO	common.subscribeclient	streamWatcher: ctx.Done, closing	{"error": "unable to connect"}
+2026-12-01T22:51:09.637Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.637Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.637Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.637Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.637Z	DEBUG	app	all components have been closed	{"common.object.treemanager": 0, "net.transport.yamux": 0, "common.nodeconf": 0, "common.debugstat": 0, "sdk.p2p.discovery": 0, "common.commonspace.pubsub": 0, "common.subscribeclient": 0, "sdk.p2p.server": 0, "common.net.pool": 0, "common.net.streampool": 0, "net.transport.webtransport": 0, "net.transport.quic": 0, "common.inboxclient": 0, "common.util.syncqueues": 0, "total": 0}
+2026-12-01T22:51:09.637Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.637Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.637Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.637Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.669Z	INFO	common.nodeconf	net configuration applied	{"netId": "N4N1wDHFpFpovXBqdbq2TDXE9tXdXbtV1eTJFpKJW4YeaJqR", "id": "64384a038e697b7fce2f447e"}
+2026-12-01T22:51:09.670Z	INFO	common.net.secure	secure service init	{"peerId": "12D3KooWLENPCTs1ZKXfs5yEgUUWvDWXbsf2b8HWHx3ELXesmXJ2"}
+2026-12-01T22:51:09.671Z	DEBUG	app	all components started	{"net.transport.quic": 0, "common.net.streampool": 0, "sdk.p2p.server": 0, "common.inboxclient": 0, "common.commonspace.pubsub": 0, "sdk.p2p.discovery": 0, "common.debugstat": 0, "common.nodeconf": 0, "net.transport.yamux": 0, "net.transport.webtransport": 0, "common.net.pool": 0, "common.object.treemanager": 0, "common.util.syncqueues": 0, "common.subscribeclient": 0, "total": 0}
+2026-12-01T22:51:09.672Z	INFO	common.subscribeclient	streamWatcher: open inbox stream
+2026-12-01T22:51:09.672Z	WARN	common.subscribeclient	streamWatcher: trying to connect
+2026-12-01T22:51:09.672Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.673Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.673Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.673Z	WARN	common.subscribeclient	streamWatcher: pool error	{"error": "unable to connect"}
+2026-12-01T22:51:09.673Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.673Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.673Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.673Z	WARN	common.nodeconf	periodic call error	{"error": "unable to connect"}
+2026-12-01T22:51:09.674Z	DEBUG	sdk.spacejoin	skip join pass: space list	{"error": "techspace: service not open"}
+2026-12-01T22:51:09.687Z	DEBUG	common.commonspace.settings	space settings id	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq"}
+2026-12-01T22:51:09.687Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq", "trees": 1}
+2026-12-01T22:51:09.687Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.687Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.687Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.688Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.688Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.688Z	DEBUG	common.commonspace.settings	building settings tree	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq", "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.688Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.689Z	DEBUG	common.commonspace.headsync	setting acl	{"aclId": "bafyreigluyoubxohtuqiyfizwcgs57i7flkgropnggge7lbhuv57ueano4", "headId": "bafyreigluyoubxohtuqiyfizwcgs57i7flkgropnggge7lbhuv57ueano4"}
+2026-12-01T22:51:09.689Z	DEBUG	app	all components started	{"common.object.treemanager": 0, "common.object.treesyncer": 0, "common.commonspace.peermanager": 0, "common.commonspace.deletionmanager": 0, "common.commonspace.objecttreebuilder": 0, "common.commonspace.headsync": 0, "common.commonspace.spacestorage": 0, "common.commonspace.sync": 0, "common.acl.syncacl": 0, "common.object.keyvalue": 0, "common.commonspace.deletionstate": 0, "common.commonspace.settings": 1, "total": 1}
+2026-12-01T22:51:09.690Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.690Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.690Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.690Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.691Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.691Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.691Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.691Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.691Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.691Z	WARN	common.commonspace.headsync	periodic call error	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "error": "unable to connect"}
+2026-12-01T22:51:09.692Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa", "trees": 2}
+2026-12-01T22:51:09.694Z	INFO	sdk.readsync	readsync: starting	{"selfPeerId": "12D3KooWLENPCTs1ZKXfs5yEgUUWvDWXbsf2b8HWHx3ELXesmXJ2"}
+2026-12-01T22:51:09.695Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.696Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.696Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKLCajM89S8unbt3tgGbRLgmiWnFZT3adn9A5pQciBSLa", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.696Z	DEBUG	sdk.spacedeletion	status check failed	{"error": "anysyncx: StatusCheckMany: unable to connect"}
+2026-12-01T22:51:09.698Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.699Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.699Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.699Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.699Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.699Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.699Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.699Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.699Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.699Z	DEBUG	sdk.inbox	inbox pass deferred: replay guard	{"error": "tech space head-sync: unable to connect"}
+2026-12-01T22:51:09.711Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.711Z	DEBUG	common.commonspace.settings	space settings id	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy"}
+2026-12-01T22:51:09.711Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy", "trees": 1}
+2026-12-01T22:51:09.711Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.711Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.712Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.712Z	DEBUG	common.commonspace.settings	building settings tree	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy", "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.712Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.712Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.712Z	DEBUG	common.commonspace.headsync	setting acl	{"aclId": "bafyreielm7h7tkjmri4m2pziy5yzec4f6yasuoh572eagchuqzrbt3xrgu", "headId": "bafyreielm7h7tkjmri4m2pziy5yzec4f6yasuoh572eagchuqzrbt3xrgu"}
+2026-12-01T22:51:09.713Z	DEBUG	app	all components started	{"common.commonspace.deletionmanager": 0, "common.commonspace.settings": 1, "common.object.treemanager": 0, "common.object.treesyncer": 0, "common.commonspace.peermanager": 0, "common.commonspace.spacestorage": 0, "common.commonspace.sync": 0, "common.acl.syncacl": 0, "common.object.keyvalue": 0, "common.commonspace.deletionstate": 0, "common.commonspace.objecttreebuilder": 0, "common.commonspace.headsync": 0, "total": 1}
+2026-12-01T22:51:09.713Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.714Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.714Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.714Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.715Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.715Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.715Z	DEBUG	net.peerservice	dial	{"rootOp": "periodicCall", "peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.715Z	INFO	net.peerservice	can't connect to host	{"rootOp": "periodicCall", "addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.715Z	DEBUG	common.net.pool	unable to connect	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.715Z	WARN	common.commonspace.headsync	periodic call error	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "error": "unable to connect"}
+2026-12-01T22:51:09.718Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8", "id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u", "trees": 3}
+2026-12-01T22:51:09.720Z	DEBUG	sdk.accountmirror	mirror starting	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "carrierId": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u"}
+2026-12-01T22:51:09.720Z	DEBUG	sdk.accountmirror	reconcile pass	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "carrierRecords": 0}
+2026-12-01T22:51:09.721Z	DEBUG	common.commonspace.objecttreebuilder	incrementing counter	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8", "id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "trees": 2}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m", "trees": 1, "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreia4z7ytnnnmhywmxdbh3atlwpo7nxqofxcjjyunmstc3ll6whnb6m"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u", "trees": 2, "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreigmtsi2cgcmmm2uw6rs22p4rk6ggosyyn237pniulvrrdoylraj2u"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa", "trees": 1, "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreifr7hexpdvlqsi2ji4wjrdmktaekjw7bd2772ahzsy4ynd5sudwqa"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace	space is closing	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.833Z	DEBUG	app	close components...
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq", "trees": 0, "spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.833Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreiepcmcdogray2bwjgnu5rej25expekkhgk33ososoj4kvrdrkqxeq"}
+2026-12-01T22:51:09.888Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.888Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.888Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.888Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.889Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.889Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.911Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWCUPYuMnQhu9yREJgQyjcz8zWY83rZGmDLwb9YR6QkbZX", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.911Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKgVN2kW8xw5Uvm2sLUnkeUNQYAvcWvF58maTzev7FjPi", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.912Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.911Z	DEBUG	net.peerservice	dial	{"peerId": "12D3KooWKnXTtbveMDUFfeSqR5dt9a4JW66tZQXG7C7PdDh3vqGu", "addrs": ["127.0.0.1:45087"]}
+2026-12-01T22:51:09.912Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.912Z	INFO	net.peerservice	can't connect to host	{"addr": "127.0.0.1:45087", "error": "dial tcp 127.0.0.1:45087: connect: connection refused"}
+2026-12-01T22:51:09.958Z	DEBUG	app	all components have been closed	{"common.commonspace.peermanager": 0, "common.object.treesyncer": 0, "common.object.treemanager": 0, "common.commonspace.settings": 0, "common.commonspace.deletionstate": 0, "common.object.keyvalue": 0, "common.acl.syncacl": 0, "common.commonspace.headsync": 0, "common.commonspace.objecttreebuilder": 0, "common.commonspace.deletionmanager": 0, "common.commonspace.sync": 0, "common.commonspace.spacestorage": 125, "total": 125}
+2026-12-01T22:51:09.958Z	DEBUG	common.commonspace	space closed	{"spaceId": "bafyreieclb7dr3xhsl7xocfvx3mfhes3rk3wiz3ithg5whn3pg373h6kxu.14ze45najbje8"}
+2026-12-01T22:51:09.958Z	DEBUG	common.commonspace	space is closing	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.958Z	DEBUG	app	close components...
+2026-12-01T22:51:09.959Z	DEBUG	common.commonspace.synctree	closing sync tree	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy"}
+2026-12-01T22:51:09.959Z	DEBUG	common.commonspace.objecttreebuilder	decrementing counter	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy", "trees": 0, "spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.959Z	DEBUG	common.commonspace.synctree	closed sync tree	{"id": "bafyreiekujnn6cotbak4wbjg4l7elpn7xfuf2uqteryz437lww4i6sqeiy"}
+2026-12-01T22:51:09.965Z	DEBUG	app	all components have been closed	{"common.commonspace.settings": 0, "common.commonspace.deletionmanager": 0, "common.commonspace.deletionstate": 0, "common.commonspace.headsync": 0, "common.object.treesyncer": 0, "common.object.treemanager": 0, "common.object.keyvalue": 0, "common.acl.syncacl": 0, "common.commonspace.sync": 0, "common.commonspace.spacestorage": 6, "common.commonspace.peermanager": 0, "common.commonspace.objecttreebuilder": 0, "total": 6}
+2026-12-01T22:51:09.965Z	DEBUG	common.commonspace	space closed	{"spaceId": "bafyreihsvxfqmnhdj6i4pmxl2gwwpqno4sombfjjturpd55m5ivnmgxdle.14ze45najbje8"}
+2026-12-01T22:51:09.965Z	DEBUG	app	close components...
+2026-12-01T22:51:09.965Z	INFO	common.subscribeclient	streamWatcher: ctx.Done, closing	{"error": "unable to connect"}
+2026-12-01T22:51:09.965Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.965Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.966Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.966Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.966Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.966Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.966Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.966Z	DEBUG	common.net.streampool	close send loop	{"error": "context canceled"}
+2026-12-01T22:51:09.966Z	DEBUG	app	all components have been closed	{"common.net.pool": 0, "net.transport.yamux": 0, "common.nodeconf": 0, "common.debugstat": 0, "sdk.p2p.discovery": 0, "common.inboxclient": 0, "common.subscribeclient": 0, "common.util.syncqueues": 0, "common.object.treemanager": 0, "common.net.streampool": 0, "net.transport.webtransport": 0, "net.transport.quic": 0, "common.commonspace.pubsub": 0, "sdk.p2p.server": 0, "total": 0}
+--- PASS: TestManagedSourceStructuralActualANYStoreLifecycleAndReopen (1.70s)
+PASS
+ok  	github.com/anyproto/any/internal/pinkha/migrationnative	1.847s

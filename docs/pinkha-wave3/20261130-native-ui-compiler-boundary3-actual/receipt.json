@@ -1,0 +1,130 @@
+{
+  "schema": "pinkha-native-ui-compiler-offline-three-actual-v1",
+  "status": "PASS_THREE_NEW_NATIVE_UI_COMPILER_SOURCE_BOUNDARIES_ONLY",
+  "startedAt": 1796054200.2347302,
+  "pid": 2,
+  "ppid": 1,
+  "policy": {
+    "wallSeconds": 60,
+    "cpuSeconds": 20,
+    "addressSpaceBytes": 536870912,
+    "fileBytes": 8388608,
+    "ownedBytes": 8388608,
+    "maximumOwnedEntries": 512,
+    "freshFreeBytes": 1224736768,
+    "liveFreeBytes": 1207959552,
+    "openFiles": 64,
+    "expectedMethods": 3,
+    "candidateChildren": 0,
+    "networkOperations": 0
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "selectedMethods": [
+    "test_one_family_archive_preserves_real_inventory_and_retained_headers",
+    "test_new_archive_refuses_a_link_outside_its_exact_product_family",
+    "test_new_allocation_envelope_keeps_complete_inputs_and_original_compiler_cap"
+  ],
+  "productAcceptance": false,
+  "swiftTests": 0,
+  "simulatorTests": 0,
+  "remoteCalls": 0,
+  "fixtureScope": "Three new pure Native UI one-family archive/header, escaping-link refusal and allocation-envelope boundaries only. Original frozen tests and 73bb inventory; no real products, downloads, compiler, simulator or prior editor/transport test execution.",
+  "controllerOriginal": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/native-ui-compiler-boundary3-prepared1/controller.prepared.py",
+    "bytes": 19984,
+    "sha256": "5759044c20450d7d6f8747f0667a4b2eb874a83e302f0c2c49d53b8e810c1330",
+    "gitBlob": "05976f5833f5fe0e57720789e93f374a8a30c3d2",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 524295,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 19984,
+      "st_mtime_ns": 1796053576939528337,
+      "st_ctime_ns": 1796053576939528337
+    }
+  },
+  "validationPlan": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/hosted-native-ui-compiler-prepared1/after/Tools/PinkhaHostedNativeUI/validation-plan.json",
+    "bytes": 4190,
+    "sha256": "7740651c57e7f2f061c7bced309867bdb5ef544c4463edf688c2c3ff389cb78c",
+    "gitBlob": "857e531175ffa1678d2c998e8a31d157eff42221",
+    "metadata": {
+      "st_dev": 65040,
+      "st_ino": 399217,
+      "st_mode": 33188,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_nlink": 1,
+      "st_size": 4190,
+      "st_mtime_ns": 1796050629763401766,
+      "st_ctime_ns": 1796050629763401766
+    }
+  },
+  "freeBefore": 5747019776,
+  "childrenBefore": [],
+  "result": {
+    "path": "/workspace/scratch/ae335eba85e3/apple_release/native-ui-compiler-boundary3-actual1/result.json",
+    "bytes": 1381,
+    "sha256": "8d68125c8727df448cad741e07b38d13baf6a965e064310be2d111855f08a432",
+    "gitBlob": "8b7248e70344f5fb181ae1765eefde1520c12542"
+  },
+  "sourceUnchanged": true,
+  "childrenAfter": [],
+  "owned": {
+    "allocatedBytes": 262144,
+    "entries": 17
+  },
+  "closedEmptySetupScaffold": "/workspace/scratch/ae335eba85e3/apple_release/native-ui-compiler-boundary3-actual1/tmp/native-ui-fixtures",
+  "fixtureDirectoriesRemaining": [],
+  "audit": {
+    "denied": [],
+    "writeChecks": 50,
+    "processAttempts": 0,
+    "networkAttempts": 0,
+    "allowedFixtureLinks": [
+      {
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/native-ui-compiler-boundary3-actual1/tmp/native-ui-fixtures/tmpns0gep3b/products/Runner.app/current",
+        "target": "Runner"
+      },
+      {
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/native-ui-compiler-boundary3-actual1/tmp/native-ui-fixtures/tmp39wwwn04/products/Runner.app/current",
+        "target": "Runner"
+      },
+      {
+        "path": "/workspace/scratch/ae335eba85e3/apple_release/native-ui-compiler-boundary3-actual1/tmp/native-ui-fixtures/tmp39wwwn04/products/Runner.app/current",
+        "target": "../../outside"
+      }
+    ]
+  },
+  "childObservations": [
+    {
+      "pid": 2,
+      "at": 1796054200.2362185,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    },
+    {
+      "pid": 2,
+      "at": 1796054200.3227122,
+      "interface": "waitid(P_ALL,0,WEXITED|WSTOPPED|WCONTINUED|WNOHANG|WNOWAIT)",
+      "reapingRequested": false,
+      "status": "NO_CHILDREN_ECHILD",
+      "errno": 10
+    }
+  ],
+  "durationSeconds": 0.08908860999508761,
+  "freeAfter": 5746757632,
+  "rusage": {
+    "userCPUSeconds": 0.107248,
+    "systemCPUSeconds": 0.03875,
+    "maximumRSSKiB": 21440
+  },
+  "exitCode": 0,
+  "finishedAt": 1796054200.3238423
+}

@@ -173,6 +173,8 @@ def release_binding(request):
     fields=("source","ownerDecision","ownerDecisionReceipt","rootQualification","qualifiedProducts",
             "effectiveInputs","nativeBuildEnvironment","qualifiedSourceSnapshot","sdkImporter","exportOptions",
             "profiles","expectedEntitlements","version","build","certificateSHA1")
+    if request.get("sourceMode")=="application-v1":
+        fields+=("sourceMode","toolchain","releaseApplication","controls")
     raw=json.dumps({k:request[k] for k in fields},sort_keys=True,separators=(",",":")).encode()
     return hashlib.sha256(raw).hexdigest()
 

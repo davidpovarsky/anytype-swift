@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2e37af6a7ea2117505225b6a74bc5baaec332a4d",
+  "selection": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "./internal/object",
+    "./internal/spaceobjects",
+    "./internal/spaceimpl",
+    "-run",
+    "^TestManagedSourceStructural(SignedControlsPreserveIdentityAndHistoricalReceipt|ControlLinkageRefusesIncompleteOrForeignProof|RejectsSourceUpdateAfterControl|ObservationRechecksNativeCompletionAndACL)$",
+    "-count=1",
+    "-v",
+    "-timeout=5m",
+    "-p=2"
+  ],
+  "cwd": "/mnt/development/projects/pro02-source-structural-native-20261201/any/.runtime-artifacts/sdk-source",
+  "startedAt": "2026-12-01T21:53:03.734767+00:00",
+  "pid": 1360196,
+  "scope": "new source structural proof cohort; no accepted baseline replay",
+  "sourceSHA256": "511afcf1bb1cd6d111bf99ffb6881924f656534a65c53854a03082ea2d87a858",
+  "finishedAt": "2026-12-01T21:54:01.347112+00:00",
+  "wallSeconds": 57.6123429829895,
+  "exitCode": 0,
+  "errorType": null,
+  "logPath": "/mnt/development/projects/evidence/pro02-source-structural-native-20261201/source-structural-r1.log",
+  "logSHA256": "302839a076141266d36a074000f2d8767573ee6af060105a88a62785b9891eba"
+}

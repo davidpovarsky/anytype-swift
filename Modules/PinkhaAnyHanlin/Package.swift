@@ -2,7 +2,7 @@
 import PackageDescription
 import Foundation
 
-let combinedRuntime = ["verified-unified-v1", "verified-unified-managed-v1"].contains(
+let combinedRuntime = ["verified-unified-v1", "verified-unified-managed-v1", "verified-unified-managed-source-v1", "verified-unified-managed-structural-v1", "verified-unified-managed-network-v1", "verified-unified-managed-complete-v1", "verified-unified-managed-complete-rich-v1"].contains(
     ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] ?? "")
 
 // Same package identity and exact revision used by PinkhaTorahPresentation and
@@ -16,7 +16,7 @@ if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_
     inspectorDependency = .package(name: "TorahInspectorKit", path: inspectorRoot)
 } else {
     inspectorDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-        revision: "968893c1eb902b7a78e227cb6df9aa26980f96f2")
+        revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea")
 }
 
 let package = Package(
@@ -43,6 +43,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "PinkhaHanlinCore", dependencies: [
+            .product(name: "HanlinPersistenceAdapters", package: "HanlinSDK", condition: .when(platforms: [.iOS, .macOS])),
             .product(name: "HanlinTorahTools", package: "HanlinSDK"),
             .product(name: "HanlinAgentCore", package: "HanlinSDK"),
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
@@ -81,6 +82,7 @@ let package = Package(
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK")
         ]),
         .testTarget(name: "PinkhaAnyHanlinTests", dependencies: [
+            .product(name: "HanlinPersistenceAdapters", package: "HanlinSDK", condition: .when(platforms: [.iOS, .macOS])),
             .product(name: "HanlinExternalBridge", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinAgentCore", package: "HanlinSDK"),
