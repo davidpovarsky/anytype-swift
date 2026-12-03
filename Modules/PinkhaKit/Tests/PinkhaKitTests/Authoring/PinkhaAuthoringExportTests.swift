@@ -90,6 +90,25 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         XCTAssertNoThrow(try PinkhaDOCXExport.parts(for: value))
     }
 
+    func testNavigationRestrictionNeverAllowsPartialExportOrForeignAnchor() throws {
+        let a = try anchor()
+        let text = try PinkhaSemanticText(text: "source").capturing(a, range: .init(location: 0, length: 6)).after
+        let value = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document", title: "Mixed native document",
+            localeIdentifier: "he", blocks: [.init(id: "body", text: text), try note(a)],
+            exportRestrictions: ["native table block table-1"])
+        XCTAssertEqual(try PinkhaFootnoteProjection(snapshot: value).entries.count, 1)
+        XCTAssertThrowsError(try value.validated())
+        XCTAssertThrowsError(try PinkhaDOCXExport.parts(for: value))
+        #if canImport(CoreText) && canImport(CoreGraphics)
+        XCTAssertThrowsError(try PinkhaPDFExport.data(for: value))
+        #endif
+        let foreign = try PinkhaSemanticTextAnchor(spaceID: "other-space", objectID: "document")
+        let invalid = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document", title: "Invalid scope",
+            localeIdentifier: "he", blocks: [try note(foreign)], exportRestrictions: ["table"])
+        XCTAssertThrowsError(try invalid.validated(requireExportable: false))
+        XCTAssertThrowsError(try PinkhaFootnoteProjection(snapshot: invalid))
+    }
+
     func testFormatterPreservesCanonicalIdentityAndVerifiedLabels() throws {
         let item = source()
         let original = item
@@ -150,6 +169,7 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         XCTAssertTrue(text.contains("explanation"))
         XCTAssertTrue(text.unicodeScalars.contains { $0.value == 0x05E2 })
         XCTAssertTrue(text.unicodeScalars.contains { $0.value == 0x05B0 })
+        XCTAssertTrue(text.contains("בְּרָכָה"), "the actual pointed source word remains selectable")
         XCTAssertTrue(text.contains("109"), "last paragraph retained")
         if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
             let directory = URL(fileURLWithPath: root)
@@ -196,7 +216,7 @@ final class PinkhaAuthoringExportTests: XCTestCase {
             ], citations: [source()])
         ]
         for number in 0..<paragraphs {
-            blocks.append(try .init(id: "paragraph-\(number)", text: .init(text: "פסקה \(number): שָׁלוֹם וברכה. English text with Hebrew, numbers 15/16, and precise citations. עיון ושאלות נוספות בלימוד הסוגיה.")))
+            blocks.append(try .init(id: "paragraph-\(number)", text: .init(text: "פסקה \(number): שָׁלוֹם ובְּרָכָה. English text with Hebrew, numbers 15/16, and precise citations. עיון ושאלות נוספות בלימוד הסוגיה.")))
         }
         blocks.append(try note(a))
         return snapshot(blocks)

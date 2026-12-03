@@ -38,7 +38,7 @@ public struct PinkhaFootnoteProjection: Sendable {
     public let bodyBlockIDs: Set<String>
 
     public init(snapshot: PinkhaDocumentExportSnapshot) throws {
-        let snapshot = try snapshot.validated()
+        let snapshot = try snapshot.validated(requireExportable: false)
         let indexed = Dictionary(uniqueKeysWithValues: snapshot.blocks.map { ($0.id, $0) })
         var bodyOwners: [String: PinkhaSemanticTextAnchor] = [:]
         func include(_ id: String, anchor: PinkhaSemanticTextAnchor, ancestry: Set<String>) throws {

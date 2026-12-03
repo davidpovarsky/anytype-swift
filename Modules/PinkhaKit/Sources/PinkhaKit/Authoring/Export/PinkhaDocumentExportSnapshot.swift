@@ -9,20 +9,25 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
     public let localeIdentifier: String
     public let blocks: [PinkhaAuthoringBlock]
     public let citationStyle: TorahReferenceFormatStyle
+    /// Unsupported native content retained for navigation. Export must reject it,
+    /// so a navigation projection can never silently become a partial export.
+    public let exportRestrictions: [String]
 
     public init(spaceID: String, objectID: String, title: String, localeIdentifier: String,
-                blocks: [PinkhaAuthoringBlock], citationStyle: TorahReferenceFormatStyle = .localized) {
+                blocks: [PinkhaAuthoringBlock], citationStyle: TorahReferenceFormatStyle = .localized,
+                exportRestrictions: [String] = []) {
         self.spaceID = spaceID
         self.objectID = objectID
         self.title = title
         self.localeIdentifier = localeIdentifier
         self.blocks = blocks
         self.citationStyle = citationStyle
+        self.exportRestrictions = exportRestrictions
     }
 
     public var locale: Locale { Locale(identifier: localeIdentifier) }
 
-    public func validated() throws -> Self {
+    public func validated(requireExportable: Bool = true) throws -> Self {
         guard !spaceID.isEmpty, !objectID.isEmpty,
               Set(blocks.map(\.id)).count == blocks.count else {
             throw PinkhaDocumentExportError.invalidSnapshot
@@ -45,6 +50,9 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
             for mark in block.text.marks where !mark.anchor.belongsTo(spaceID: spaceID, objectID: objectID) {
                 throw PinkhaSemanticTextAnchorError.wrongDocument
             }
+        }
+        if requireExportable, !exportRestrictions.isEmpty {
+            throw PinkhaDocumentExportError.unsupportedBlock(exportRestrictions.joined(separator: "; "))
         }
         return self
     }

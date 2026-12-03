@@ -147,19 +147,8 @@ public enum PinkhaPDFExport {
             case .heading(let level): size = CGFloat(max(13, 21 - level))
             default: size = footnote ? 9.5 : 12
             }
-            let paragraph = NSMutableParagraphStyle()
             let rtl = block.direction.isRightToLeft(locale: snapshot.locale)
-            paragraph.baseWritingDirection = rtl ? .rightToLeft : .leftToRight
-            switch block.alignment {
-            case .automatic: paragraph.alignment = rtl ? .right : .left
-            case .left: paragraph.alignment = .left
-            case .right: paragraph.alignment = .right
-            case .center: paragraph.alignment = .center
-            case .justified: paragraph.alignment = .justified
-            }
-            paragraph.paragraphSpacing = footnote ? 5 : 8
-            paragraph.lineSpacing = footnote ? 1.5 : 3
-            if block.style == .quote { paragraph.headIndent = 18; paragraph.tailIndent = -18 }
+            let paragraph = paragraphStyle(rtl: rtl, alignment: block.alignment, footnote: footnote, quote: block.style == .quote)
             let prefix = listPrefix(block.style)
             let baseStyles: PinkhaAuthoringInlineStyle
             switch block.style {
@@ -169,7 +158,7 @@ public enum PinkhaPDFExport {
             default: baseStyles = []
             }
             let text = NSMutableAttributedString(string: prefix + block.text.text, attributes: [
-                fontKey: font(size: size, styles: baseStyles), .paragraphStyle: paragraph,
+                fontKey: font(size: size, styles: baseStyles), paragraphKey: paragraph,
                 colorKey: CGColor(gray: 0, alpha: 1)
             ])
             var boundaries = Set([0, block.text.text.utf16.count])
@@ -189,10 +178,47 @@ public enum PinkhaPDFExport {
             }
             if !block.citations.isEmpty {
                 let citations = block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ")
-                text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), .paragraphStyle: paragraph]))
+                text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph]))
             }
-            text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), .paragraphStyle: paragraph]))
+            text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph]))
             return text
+        }
+
+        func paragraphStyle(rtl: Bool, alignment: PinkhaAuthoringAlignment, footnote: Bool, quote: Bool) -> CTParagraphStyle {
+            var direction: CTWritingDirection = rtl ? .rightToLeft : .leftToRight
+            var textAlignment: CTTextAlignment
+            switch alignment {
+            case .automatic: textAlignment = rtl ? .right : .left
+            case .left: textAlignment = .left
+            case .right: textAlignment = .right
+            case .center: textAlignment = .center
+            case .justified: textAlignment = .justified
+            }
+            var spacing: CGFloat = footnote ? 5 : 8
+            var lineSpacing: CGFloat = footnote ? 1.5 : 3
+            var head: CGFloat = quote ? 18 : 0
+            var tail: CGFloat = quote ? -18 : 0
+            return withUnsafePointer(to: &direction) { directionPtr in
+                withUnsafePointer(to: &textAlignment) { alignmentPtr in
+                    withUnsafePointer(to: &spacing) { spacingPtr in
+                        withUnsafePointer(to: &lineSpacing) { linePtr in
+                            withUnsafePointer(to: &head) { headPtr in
+                                withUnsafePointer(to: &tail) { tailPtr in
+                                    let settings = [
+                                        CTParagraphStyleSetting(spec: .baseWritingDirection, valueSize: MemoryLayout<CTWritingDirection>.size, value: directionPtr),
+                                        CTParagraphStyleSetting(spec: .alignment, valueSize: MemoryLayout<CTTextAlignment>.size, value: alignmentPtr),
+                                        CTParagraphStyleSetting(spec: .paragraphSpacing, valueSize: MemoryLayout<CGFloat>.size, value: spacingPtr),
+                                        CTParagraphStyleSetting(spec: .lineSpacingAdjustment, valueSize: MemoryLayout<CGFloat>.size, value: linePtr),
+                                        CTParagraphStyleSetting(spec: .headIndent, valueSize: MemoryLayout<CGFloat>.size, value: headPtr),
+                                        CTParagraphStyleSetting(spec: .tailIndent, valueSize: MemoryLayout<CGFloat>.size, value: tailPtr)
+                                    ]
+                                    return CTParagraphStyleCreate(settings, settings.count)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         func makeFrame(_ text: NSAttributedString, range: CFRange, box: CGRect) -> CTFrame {
@@ -257,6 +283,7 @@ public enum PinkhaPDFExport {
 
     private static let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
     private static let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
+    private static let paragraphKey = NSAttributedString.Key(kCTParagraphStyleAttributeName as String)
 
     private static func font(size: CGFloat, styles: PinkhaAuthoringInlineStyle = []) -> CTFont {
         let base = CTFontCreateWithName((styles.contains(.code) ? "Menlo" : "Arial") as CFString, size, nil)

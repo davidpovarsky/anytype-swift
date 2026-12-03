@@ -5,9 +5,9 @@ import ZIPFoundation
 /// The host obtains a fresh, ACL-checked native snapshot before invoking this
 /// adapter. Temporary exports never become another document persistence path.
 enum PinkhaNativeDocumentExporter {
-    enum Format { case docx, pdf }
+    enum Format: Sendable { case docx, pdf }
 
-    static func export(_ snapshot: PinkhaDocumentExportSnapshot, format: Format) throws -> URL {
+    nonisolated static func export(_ snapshot: PinkhaDocumentExportSnapshot, format: Format) throws -> URL {
         try Task.checkCancellation()
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("pinkha-export-" + UUID().uuidString, isDirectory: true)
