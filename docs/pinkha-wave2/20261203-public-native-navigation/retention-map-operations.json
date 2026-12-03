@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "sourceBaseline": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+  "protectedBaseline": "586c98bcc17dee425664224e508fc0e8df277678",
+  "mapPath": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+  "instructions": "Apply these narrow operations to the current shared map; preserve all concurrent Properties rows, inheritedSourceCommit/Blob fields and prior validation. Do not replace the whole map.",
+  "updateRows": [
+    {
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift"
+      },
+      "expectReplacementBlob": "69fba4c0e3c08a5a5648daeda094ddbd53f41de3",
+      "replacementBlob": "1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e",
+      "appendValidation": "2026-12-03 FINAL02 source-only continuation: content markers follow the shared paragraph direction while manual alignment, active IME, original editor actions and app-navigation fallback are retained. Exact source/patch roundtrip verified; Apple compile, UIKit execution and actual UI acceptance remain NOT_RUN pending the shared runner. Earlier evidence retains its original input/run scope.",
+      "sha256": "3b41546368a0df0136b82afc1d1955f05dd31b81518186d528b5c8509f94fbbc"
+    },
+    {
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView+TextViewDelegate.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView+TextViewDelegate.swift"
+      },
+      "expectReplacementBlob": "3da236ac47747409114d91e96bacdec89e23ca0b",
+      "replacementBlob": "ef341d836b67774abe16acf731e58dde406ad322",
+      "appendValidation": "2026-12-03 FINAL02 source-only continuation: content markers follow the shared paragraph direction while manual alignment, active IME, original editor actions and app-navigation fallback are retained. Exact source/patch roundtrip verified; Apple compile, UIKit execution and actual UI acceptance remain NOT_RUN pending the shared runner. Earlier evidence retains its original input/run scope.",
+      "sha256": "94c75c8e0cbf2319e6004ee4540abbe9cca363eb59296b2364477fd5c0cf5367"
+    },
+    {
+      "match": {
+        "from": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+        "to": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift"
+      },
+      "expectReplacementBlob": "22ccafec61d99a2f02006a33dfe5a94f425f9ce1",
+      "replacementBlob": "b298aefc51f3914e51152944e3a3997950972240",
+      "appendValidation": "2026-12-03 FINAL02 source-only continuation: content markers follow the shared paragraph direction while manual alignment, active IME, original editor actions and app-navigation fallback are retained. Exact source/patch roundtrip verified; Apple compile, UIKit execution and actual UI acceptance remain NOT_RUN pending the shared runner. Earlier evidence retains its original input/run scope.",
+      "sha256": "8a0098556cb692868c21bc18a2ffe79eff67609d0a1a1c08cae212068d910ece"
+    },
+    {
+      "match": {
+        "from": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
+        "to": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift"
+      },
+      "expectReplacementBlob": "0931b7c4c65e521378387ac2f9a4f41fa8ef2605",
+      "replacementBlob": "5b488af3a43cb8bb4d9e9a63c2ccb89f0b02ce27",
+      "appendValidation": "2026-12-03 FINAL02 source-only continuation: content markers follow the shared paragraph direction while manual alignment, active IME, original editor actions and app-navigation fallback are retained. Exact source/patch roundtrip verified; Apple compile, UIKit execution and actual UI acceptance remain NOT_RUN pending the shared runner. Earlier evidence retains its original input/run scope.",
+      "sha256": "8549e1eb47d952beb81159a5631bdcf5d533819cf7bc825e3a423b031539b4ee"
+    }
+  ],
+  "updateSharedSources": [
+    {
+      "match": {
+        "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Stylers/TextBlockLeadingView.swift",
+        "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Stylers/TextBlockLeadingView.swift"
+      },
+      "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
+      "expectGitBlob": "0931b7c4c65e521378387ac2f9a4f41fa8ef2605",
+      "gitBlob": "5b488af3a43cb8bb4d9e9a63c2ccb89f0b02ce27",
+      "appendValidation": "The unchanged original leading view now delegates to the FINAL02 shared content-direction marker policy; this dependency pointer is provenance only."
+    }
+  ],
+  "appendRows": [
+    {
+      "kind": "refactor",
+      "from": "AnyTypeTests/Pinkha/PinkhaTextBlockLeadingMarkerAdapterTests.swift",
+      "to": "AnyTypeTests/Pinkha/PinkhaTextBlockLeadingMarkerAdapterTests.swift",
+      "baselineBlob": "a252939092ea015f167a853e11c4eca285c10fc2",
+      "replacementBlob": "b792145799f6376c269f93209c25a6b3a845e0ed",
+      "reason": "Extend original mounted marker component controls for content direction opposite to app language, empty fallback, native quote rule geometry, reused rows and active marked text. The former app-driven marker assertion now follows the requested per-block content policy; ordinary Anytype context-nil behavior remains covered.",
+      "sharedSources": [],
+      "validation": [
+        "2026-12-03 FINAL02 source-only continuation: content markers follow the shared paragraph direction while manual alignment, active IME, original editor actions and app-navigation fallback are retained. Exact source/patch roundtrip verified; Apple compile, UIKit execution and actual UI acceptance remain NOT_RUN pending the shared runner. Earlier evidence retains its original input/run scope."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/Common/SwiftUI/NavigationView/FullScreenSwipeNavigationController.swift",
+      "to": "Anytype/Sources/PresentationLayer/Common/SwiftUI/NavigationView/FullScreenSwipeNavigationController.swift",
+      "baselineBlob": "2c03bc0ac9e11918d61eaa042ee4453aaaed5db2",
+      "replacementBlob": "df40a9e6acd1565fea2b09ea0d40e65f323077f8",
+      "reason": "Use UIKit's documented iOS26 content-pop recognizer and existing public edge recognizer, observing progress and cancellation without replacing system delegates, enabled state or transition machinery. Earlier systems retain the public edge gesture. Remove private handleNavigationTransition target invocation. Root owns real hidden-bar, RTL/LTR content/edge cancellation/completion acceptance.",
+      "sharedSources": [],
+      "validation": [
+        "Protected586 baseline and exactdfed source are byte-identical for this file. Apple API availability verified at https://developer.apple.com/documentation/uikit/uinavigationcontroller/interactivecontentpopgesturerecognizer.md (iOS26.0). Source/patch roundtrip verified only; compile, native gesture runtime and UI parity remain NOT_RUN. Existing application acceptance methods and assertions are unchanged."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "AnyTypeTests/Pinkha/PinkhaNavigationGestureBridgeTests.swift",
+      "to": "AnyTypeTests/Pinkha/PinkhaNavigationGestureBridgeTests.swift",
+      "baselineBlob": "57e2719cc55d7045e867bdf57bf49f4250ebba59",
+      "replacementBlob": "de91ed785f4bfa556c89d16d3de94592dc791c3e",
+      "reason": "Retain component selector names and normalized progress controls; migrate obsolete private-pan predicate expectations to real UIKit recognizer identity/delegate ownership, observer reconfiguration and hidden-bar stack lifecycle. Remove synthetic TranslationPanGestureRecognizer. Keep touch-driven full-screen/edge cancellation and completion in the unchanged Stage1 application acceptance journey.",
+      "sharedSources": [],
+      "validation": [
+        "Protected586 baseline and exactdfed source are byte-identical for this test file. Component tests are NOT_RUN and cannot establish actual touch gesture acceptance. PinkhaStage1AcceptanceUITests.testAppWideDirectionPersistenceAndInteractiveBack remains unchanged, including original full-screen+edge and cold-reopen assertions."
+      ]
+    }
+  ]
+}
