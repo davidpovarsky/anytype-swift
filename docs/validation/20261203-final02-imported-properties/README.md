@@ -10,8 +10,10 @@ section labels the four historical author/time roles as **Original imported
 values**, with Hebrew and English text. It distinguishes an absent captured
 field, explicit null, false, zero, empty text and empty structured values.
 
-Every production read calls the existing mount's `withDocument`, obtains that
-document's exact `sourceObjectID` and `sourceFactsDirectory`, and invokes
+The saved-import browser calls the existing mount's `withDocument`; the
+ordinary Library Properties reader calls the original context owner's
+`withDocument` directly. Both obtain the admitted document's exact
+`sourceObjectID` and `sourceFactsDirectory`, and invoke
 `AnyNativeImportedSourceFactsStore.read(..., lease:)`. The original owner checks
 the current account, Space, native run, membership, original mapping and document
 before and after the callback; the store checks native source-fact records and
@@ -51,16 +53,38 @@ to them is checked under current native authority.
 
 ## Scope and ownership
 
-This delta edits only the existing imported mount and Properties View, adds one
-downstream read/presentation file and one focused test file. It does not edit
+The consumer edits the existing imported mount and Properties View, adds
+downstream read/presentation/resolver files and focused tests, and injects the
+ordinary reader at the existing App Scene. It does not edit
 FINAL03's `AnyNativeDocumentView`, `AnyDocumentPresentation`,
 `AnyLibraryPresentation` or shared `TorahEditorSession`.
 
-The ordinary Library's direct document route does not yet supply this imported
-mount context. That route remains an explicit integration gap pending the
-original C14/session owner accessor; this delta does not infer imported identity
-from a title, catalog carrier, xKey or an arbitrary path. The already-present
-saved-import browser is the concrete production entry for this section.
+The ordinary Library's existing document route now inherits a stable resolver
+from `PinkhaEngineSceneOwner`. It keeps the same cached editor and original
+current-property operations. `PinkhaImportedPropertiesReader` selects a saved
+locator using FINAL01's original `completedSelection(for:networkID:client:session:)`,
+then opens a separate original imported read context. That context is admitted
+through `openContent` and `withDocument(destinationObjectID:)`, reads only the
+exact source-facts record and is closed/drained before success or error returns.
+A late successful opening after cancellation is also retained and drained.
+
+Selection uses the currently selected native network/account/Space and the
+current editor's actual client/session. Scene identity is checked around the
+awaits; the UI additionally checks the current mounted editor and returned
+facts' workspace/generation. No context is installed into the ordinary editor,
+and no title, catalog carrier, xKey or source-ID guess supplies identity.
+The existing imported-browser mount takes precedence over this resolver.
+
+The selector's original public commit is
+`f52f577d7db5813997889b79d4b07e6cfd1209cc`; its complete two-path tree
+delta and history are retained by merge
+`642bf8ca8e17068dd739cda295391fc030694e71`.
+Its SelectionStore blob is `63974712a41adb7f8eda2bab95a06563c744aa33`,
+SHA256 `cb18e3d0576e5d8c014f63726cb3e14322f9d0e82f366ec82bf901a2796bb4b5`.
+The original `TYPECHECK.json` receipt proves only that selector's successful
+Swift 6 typecheck against actual compiled Host modules. It does not qualify
+the new App consumer, ordinary Library rendering, native migration or C14
+product acceptance.
 
 ## Ordinary Properties read seam and cancellation
 
@@ -86,9 +110,11 @@ before it returns or throws. A successful nil result hides the section for an
 ordinary document with no completed import. A thrown admission/read failure
 remains an explicit error and is never changed into that nil result.
 
-The App's Scene adapter is a separate dependent leaf: FINAL01 owns the additive
-exact destination selector in the existing `PinkhaMigrationSelectionStore`.
-No ordinary Library connection is claimed from this resolver seam alone.
+The App's Scene adapter now consumes FINAL01's retained exact destination
+selector in the existing `PinkhaMigrationSelectionStore`. Ambiguous matches,
+changed checkpoints, denied access and other lookup failures propagate as
+errors. Only a successful no-match returns nil. The separate App reader never
+creates another persistence store, editor, writer or migration execution.
 
 ## Focused verification
 
