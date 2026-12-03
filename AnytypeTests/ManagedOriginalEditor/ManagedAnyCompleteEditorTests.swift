@@ -135,6 +135,68 @@ final class ManagedAnyCompleteEditorTests: XCTestCase {
         XCTAssertFalse(hidden.permits(.richTextFormatting))
     }
 
+    /// Real UIKit capture plus the existing queue's structural segment. This
+    /// exercises no native provider and supplies no ACK or capability evidence.
+    func testCapturedKeyboardRetainsUTF16AndMandatoryQueueOrder() async throws {
+        let view = UITextView(frame: .zero)
+        let text = "א😀ב e\u{0301}"
+        view.attributedText = NSAttributedString(string: text)
+        view.selectedRange = NSRange(location: 1, length: 2)
+        let returnAction = try XCTUnwrap(CustomTextView.KeyboardAction.build(
+            attributedText: view.attributedText, range: view.selectedRange, replacement: "\n"))
+        let captured = try EditorCapturedKeyboardInput.capture(contextID: "captured-key-context",
+            blockID: "captured-key-native-row", action: returnAction, textView: view)
+        XCTAssertEqual(captured.action, .returnKey)
+        XCTAssertEqual(Data(captured.input.value.text.utf8), Data(text.utf8))
+        XCTAssertEqual(captured.input.selection, NSRange(location: 1, length: 2))
+        XCTAssertFalse(captured.input.isComposing)
+        try ManagedAnyCompleteEvidence.validateVisibleInput(captured.input, allowComposition: false)
+        view.text = "a reused view"
+        view.selectedRange = NSRange(location: 0, length: 0)
+        XCTAssertThrowsError(try EditorCapturedKeyboardInput.capture(contextID: "captured-key-context",
+            blockID: "captured-key-native-row", action: returnAction, textView: view))
+        XCTAssertEqual(Data(captured.input.value.text.utf8), Data(text.utf8))
+
+        let queue = PinkhaSerialTextEditQueue()
+        var received: [String] = []
+        let previous = queue.enqueue { received.append("previous-body"); return true }
+        let keyboard = EditorCapturedTextSubmission(input: captured.input) {
+            XCTAssertEqual(captured.input.selection, NSRange(location: 1, length: 2))
+            received.append("captured-return"); return true
+        }
+        let keyTask = queue.enqueue(mode: .mandatory) { try await keyboard.dispatchAcceptedInput() }
+        let superseded = queue.enqueue { received.append("superseded-body"); return true }
+        let latest = queue.enqueue { received.append("latest-body"); return true }
+        try await latest.value
+        try await previous.value; try await keyTask.value; try await superseded.value
+        try await queue.drain()
+        XCTAssertEqual(received, ["previous-body", "captured-return", "latest-body"])
+        XCTAssertFalse(queue.hasPendingChanges)
+
+        let deleteAction = try XCTUnwrap(CustomTextView.KeyboardAction.build(
+            attributedText: view.attributedText, range: view.selectedRange, replacement: ""))
+        let deletion = try EditorCapturedKeyboardInput.capture(contextID: "captured-key-context",
+            blockID: "captured-key-native-row", action: deleteAction, textView: view)
+        XCTAssertEqual(deletion.action, .backspace)
+        XCTAssertEqual(deletion.input.selection, NSRange(location: 0, length: 0))
+
+        view.text = "אב"
+        view.selectedRange = NSRange(location: 1, length: 0)
+        view.setMarkedText("文", selectedRange: NSRange(location: 1, length: 0))
+        XCTAssertNotNil(view.markedTextRange)
+        let composingAction = try XCTUnwrap(CustomTextView.KeyboardAction.build(
+            attributedText: view.attributedText, range: view.selectedRange, replacement: "\n"))
+        let composing = try EditorCapturedKeyboardInput.capture(contextID: "captured-key-context",
+            blockID: "captured-key-native-row", action: composingAction, textView: view)
+        XCTAssertTrue(composing.input.isComposing)
+        var entered = false
+        let deferred = EditorCapturedTextSubmission(input: composing.input) { entered = true; return true }
+        let deferredTask = queue.enqueue(mode: .mandatory) { try await deferred.dispatchAcceptedInput() }
+        try await deferredTask.value
+        XCTAssertFalse(entered, "A structural key cannot force a marked buffer through dispatch")
+        XCTAssertTrue(queue.hasPendingChanges)
+    }
+
     func testActualUIKitCapturePreservesSelectionAndDefersMarkedInput() async throws {
         let corpus = try ManagedAnyCompleteVectorCorpus()
         let item = try XCTUnwrap(corpus.cases.first)
@@ -254,8 +316,8 @@ final class ManagedAnyCompleteEditorTests: XCTestCase {
             XCTAssertNotEqual(newEffect.quoteUTF8, Data(try XCTUnwrap(f.after.editor.block(blockID)).rawText.utf8))
             XCTAssertEqual(AnyManagedCompleteOriginalEditorMount.capabilities.editableNativeBlockKinds,
                 ["paragraph", "quote"])
-            XCTAssertFalse(AnyManagedCompleteOriginalEditorMount.supportsParagraphReturn)
-            XCTAssertFalse(AnyManagedCompleteOriginalEditorMount.supportsBlockMerge)
+            XCTAssertTrue(AnyManagedCompleteOriginalEditorMount.supportsParagraphReturn)
+            XCTAssertTrue(AnyManagedCompleteOriginalEditorMount.supportsBlockMerge)
             XCTAssertFalse(AnyManagedCompleteOriginalEditorMount.supportsRichBodyEditing)
         }
     }

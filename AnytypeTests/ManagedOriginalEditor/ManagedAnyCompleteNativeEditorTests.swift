@@ -234,6 +234,198 @@ final class ManagedAnyCompleteNativeEditorTests: XCTestCase {
         }
     }
 
+    /// Uses only the actual original UITextInput key route and the original
+    /// protected native fixture. All six declarations remain false. NOT_RUN
+    /// until the matching artifact and the separate exact Debug action guard
+    /// are admitted; local source checks cannot credit this journey.
+    func testActualOriginalCompleteParagraphReturnAndBackspace() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previousKey = scene.windows.first(where: \.isKeyWindow)
+        var window: UIWindow?
+        var fixture: ManagedAnyCompleteNativeAcceptance?
+        var mount: AnyManagedCompleteOriginalEditorMount?
+        var saved: [AnyManagedCompleteEditorSaved] = []
+        var hostErrors: [String] = [], unsupported: [String] = []
+        var stage = "keyboard-fresh-original-owner"
+        defer { window?.isHidden = true; previousKey?.makeKeyAndVisible() }
+        do {
+            let actual = try await ManagedAnyCompleteNativeAcceptance.create()
+            fixture = actual
+            let seed = try XCTUnwrap(actual.seed)
+            let host = AnyManagedOriginalEditorHost(onCloseRequested: { unsupported.append("unexpectedClose") },
+                onUnsupportedAction: { unsupported.append($0) }, onMessage: { _ in },
+                onOpenURL: { _ in unsupported.append("unexpectedURL") },
+                onError: { hostErrors.append(String(reflecting: type(of: $0))) })
+            try await actual.requirePublicMountRefusal(host: host)
+            let original = try await actual.openEditor(host: host, onSaved: { saved.append($0) })
+            mount = original
+            XCTAssertTrue(original.viewController is EditorPageController)
+            let actualWindow = UIWindow(windowScene: scene)
+            actualWindow.frame = scene.coordinateSpace.bounds
+            actualWindow.rootViewController = UINavigationController(rootViewController: original.viewController)
+            actualWindow.makeKeyAndVisible(); window = actualWindow
+            original.viewController.loadViewIfNeeded(); actualWindow.layoutIfNeeded()
+            try await waitUntil("Original paragraph did not mount for Return") {
+                actualWindow.layoutIfNeeded()
+                guard let row = Self.row(in: original.viewController.view, id: seed.paragraphID) else { return false }
+                return row.window === actualWindow && row.textView.textView.isEditable
+            }
+            let before = try await actual.currentRead()
+            let paragraph = try XCTUnwrap(before.editor.block(seed.paragraphID))
+            XCTAssertEqual(paragraph.type, "paragraph")
+            XCTAssertTrue(paragraph.supportsPlainKeyboard)
+            let bindingValue = try XCTUnwrap(before.editor.original["Bindings"])
+            let bindings: [AnyJSON] = bindingValue == .null ? [] : try XCTUnwrap(bindingValue.array)
+            for binding in bindings {
+                let targetValue = try XCTUnwrap(binding["Targets"])
+                let targets: [AnyJSON] = targetValue == .null ? [] : try XCTUnwrap(targetValue.array)
+                XCTAssertFalse(targets.contains(.string(seed.paragraphID)),
+                    "The actual fixture must expose an unbound paragraph; no bypass is permitted")
+            }
+            let row = try XCTUnwrap(Self.row(in: original.viewController.view, id: seed.paragraphID))
+            let input = row.textView.textView
+            XCTAssertTrue(input.becomeFirstResponder())
+            let selection = (paragraph.rawText as NSString).range(of: "😀")
+            XCTAssertNotEqual(selection.location, NSNotFound)
+            XCTAssertEqual(selection.length, 2)
+            input.selectedRange = selection
+            stage = "actual-captured-paragraph-return"
+            input.insertText("\n")
+            XCTAssertEqual(Data(input.text.utf8), Data(paragraph.rawText.utf8),
+                "The original UIKit buffer is not a local split or native ACK")
+            let queued = try original.retainedState()
+            let firstCapture = try XCTUnwrap(queued.drafts.first)
+            XCTAssertEqual(firstCapture.action, .returnKey)
+            XCTAssertEqual(firstCapture.selectionUTF16, selection)
+            XCTAssertEqual(Data(firstCapture.text.utf8), Data(paragraph.rawText.utf8))
+            // A second real key and actual defocus cannot replace the retained
+            // first intent or recapture its pre-split buffer as a body edit.
+            input.insertText("\n")
+            _ = input.resignFirstResponder()
+            let stillQueued = try original.retainedState()
+            XCTAssertEqual(stillQueued.drafts.count, 1)
+            XCTAssertEqual(stillQueued.drafts.first?.revision, firstCapture.revision)
+            XCTAssertEqual(stillQueued.drafts.first?.action, .returnKey)
+            XCTAssertEqual(unsupported, ["completeBodyWrite.keyboardRowNotReady"])
+            try await waitUntil("Captured Return did not produce a verified native save") {
+                if !hostErrors.isEmpty { throw JourneyFailure.hostError }
+                return saved.count == 1 && original.pendingOperationID == nil && !original.hasUndispatchedDraft
+            }
+            let splitSaved = saved[0]
+            let splitWitness = try await actual.savedWitness(splitSaved)
+            try assertKeyboardSaved(splitSaved, witness: splitWitness, action: "return")
+            let splitRequest = try XCTUnwrap(splitWitness.retained.request["Request"])
+            XCTAssertEqual(splitRequest["SelectionUTF16"]?.integer, Int64(selection.location))
+            XCTAssertEqual(splitRequest["SelectionLengthUTF16"]?.integer, Int64(selection.length))
+            XCTAssertEqual(Data(try splitRequest.requireString("DraftText").utf8), Data(paragraph.rawText.utf8))
+            let bornID = try XCTUnwrap(splitWitness.observation.focusID)
+            XCTAssertNotEqual(Data(bornID.utf8), Data(seed.paragraphID.utf8))
+            let splitProposal = try XCTUnwrap(splitWitness.retained.proposal)
+            XCTAssertEqual(splitProposal["FocusBirth"]?.integer, 0)
+            XCTAssertEqual(splitProposal["FocusUTF16"]?.integer, 0)
+            let nativeIDs = try XCTUnwrap(splitSaved.nativeReceipt["Record"]?["NativeRecordIDs"]?.array)
+            XCTAssertGreaterThan(nativeIDs.count, 1)
+            XCTAssertEqual(nativeIDs.dropFirst().first?.string, bornID,
+                "Only the actual signed native birth record supplies the new row ID")
+            let full = paragraph.rawText as NSString
+            let expectedLeft = full.substring(to: selection.location)
+            let expectedRight = full.substring(from: selection.location + selection.length)
+            XCTAssertEqual(Data(try XCTUnwrap(splitSaved.currentRead.editor.block(seed.paragraphID)).rawText.utf8),
+                           Data(expectedLeft.utf8))
+            XCTAssertEqual(Data(try XCTUnwrap(splitSaved.currentRead.editor.block(bornID)).rawText.utf8),
+                           Data(expectedRight.utf8))
+            assertEffect(before, retainedIn: splitSaved.currentRead)
+            try await waitUntil("Actual native birth did not receive the original cursor focus") {
+                actualWindow.layoutIfNeeded()
+                guard let born = Self.row(in: original.viewController.view, id: bornID) else { return false }
+                return born.textView.textView.isFirstResponder && born.textView.textView.isEditable &&
+                    born.textView.textView.selectedRange == NSRange(location: 0, length: 0)
+            }
+            let born = try XCTUnwrap(Self.row(in: original.viewController.view, id: bornID))
+            stage = "actual-captured-paragraph-backspace"
+            born.textView.textView.deleteBackward()
+            let merging = try original.retainedState()
+            XCTAssertEqual(merging.drafts.count, 1)
+            XCTAssertEqual(merging.drafts.first?.action, .backspace)
+            XCTAssertEqual(merging.drafts.first?.selectionUTF16, NSRange(location: 0, length: 0))
+            try await waitUntil("Captured Backspace did not produce a verified native merge") {
+                if !hostErrors.isEmpty { throw JourneyFailure.hostError }
+                return saved.count == 2 && original.pendingOperationID == nil && !original.hasUndispatchedDraft
+            }
+            let mergedSaved = saved[1]
+            let mergedWitness = try await actual.savedWitness(mergedSaved)
+            try assertKeyboardSaved(mergedSaved, witness: mergedWitness, action: "backspace")
+            let mergeRequest = try XCTUnwrap(mergedWitness.retained.request["Request"])
+            XCTAssertEqual(mergeRequest["BlockID"]?.string, bornID)
+            XCTAssertEqual(mergeRequest["PreviousID"]?.string, seed.paragraphID)
+            XCTAssertEqual(Data(try mergeRequest.requireString("PreviousRawText").utf8), Data(expectedLeft.utf8))
+            XCTAssertEqual(Data(try mergeRequest.requireString("PreviousDraftText").utf8), Data(expectedLeft.utf8))
+            XCTAssertEqual(mergedWitness.observation.focusID, seed.paragraphID)
+            XCTAssertEqual(mergedWitness.observation.focusUTF16, expectedLeft.utf16.count)
+            XCTAssertNil(mergedSaved.currentRead.editor.block(bornID))
+            XCTAssertEqual(Data(try XCTUnwrap(mergedSaved.currentRead.editor.block(seed.paragraphID)).rawText.utf8),
+                           Data((expectedLeft + expectedRight).utf8))
+            XCTAssertNotEqual(splitSaved.operationID, mergedSaved.operationID)
+            XCTAssertNotEqual(splitSaved.historicalChangeID, mergedSaved.historicalChangeID)
+            try await waitUntil("Original cursor did not return to the actual previous paragraph") {
+                actualWindow.layoutIfNeeded()
+                guard let previous = Self.row(in: original.viewController.view, id: seed.paragraphID) else { return false }
+                return previous.textView.textView.isFirstResponder &&
+                    previous.textView.textView.selectedRange == NSRange(location: expectedLeft.utf16.count, length: 0)
+            }
+            let finalRead = try await actual.currentRead()
+            assertEffect(before, retainedIn: finalRead)
+            for old in before.editor.blocks where old.id != seed.paragraphID {
+                let retained = try XCTUnwrap(finalRead.editor.block(old.id))
+                XCTAssertEqual(retained.canonicalContent, old.canonicalContent)
+                XCTAssertEqual(try ManagedAnyCompleteNativeAcceptance.json(retained.original),
+                               try ManagedAnyCompleteNativeAcceptance.json(old.original))
+            }
+            let finalState = try original.retainedState()
+            XCTAssertNil(finalState.pendingRequest); XCTAssertTrue(finalState.drafts.isEmpty)
+            try ManagedAnyCompleteNativeAdmission.requireFalseDeclarations(
+                try XCTUnwrap(finalState.nativeCapabilities).original)
+            try await actual.verifyAssetsAndClosedPhase()
+            try await actual.requirePublicMountRefusal(host: host)
+            XCTAssertTrue(hostErrors.isEmpty)
+            XCTAssertEqual(unsupported, ["completeBodyWrite.keyboardRowNotReady"])
+            try screenshot(actualWindow, name: "original-complete-native-keyboard", directory: actual.directory)
+            try await original.close(); mount = nil
+            try await actual.stopAndRetain()
+            guard let run = testRun, run.totalFailureCount == 0 else { throw JourneyFailure.assertions }
+            stage = "keyboard-passed-synthetic-only-retained"
+            attach(try actual.receipt(stage: stage, passed: true, assertionCount: run.totalFailureCount,
+                                     saved: saved, errorType: nil))
+        } catch {
+            if let fixture {
+                try? await fixture.stopAndRetain()
+                if let receipt = try? fixture.receipt(stage: stage, passed: false,
+                    assertionCount: testRun?.totalFailureCount ?? 0, saved: saved,
+                    errorType: String(reflecting: type(of: error))) { attach(receipt) }
+            }
+            _ = mount
+            XCTFail("Original complete keyboard journey failed at \(stage); private owner retained")
+            throw JourneyFailure.failedRetained
+        }
+    }
+
+    private func assertKeyboardSaved(_ saved: AnyManagedCompleteEditorSaved,
+        witness: ManagedAnyCompleteNativeSavedWitness, action: String
+    ) throws {
+        XCTAssertEqual(witness.observation.phase, .verifiedProvisional)
+        XCTAssertNil(witness.observation.nativeFailure)
+        XCTAssertNil(witness.observation.currentReadError)
+        let proposal = try XCTUnwrap(witness.retained.proposal)
+        let changeID = try ManagedAnyCompleteEvidence.requireRecordReadback(
+            request: witness.retained.request, proposal: proposal, receipt: saved.nativeReceipt,
+            read: saved.currentRead, reference: saved.reference, focusID: witness.observation.focusID)
+        XCTAssertEqual(changeID, saved.historicalChangeID)
+        XCTAssertEqual(witness.retained.operationID, saved.operationID)
+        XCTAssertEqual(witness.retained.request["Request"]?["Action"]?.string, action)
+        XCTAssertFalse(witness.retained.nativeObservations.isEmpty)
+        XCTAssertFalse(saved.hasUndispatchedInput)
+    }
+
     private func assertSaved(_ saved: AnyManagedCompleteEditorSaved,
         witness: ManagedAnyCompleteNativeSavedWitness, blockID: String, text: String, selection: NSRange
     ) throws {

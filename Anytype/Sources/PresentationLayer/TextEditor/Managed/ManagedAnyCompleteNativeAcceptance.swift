@@ -75,7 +75,7 @@ struct ManagedAnyCompleteNativeAdmission: Sendable {
         guard permit.isActive else { throw ManagedAnyCompleteNativeAcceptanceFailure.retired }
     }
 
-    /// The production validator remains unchanged. This closed Debug branch
+    /// The production capability guard remains unchanged. This closed Debug branch
     /// reuses its exact DATA/receipt/readback joins and requires the actual six
     /// declarations to remain false instead of fabricating qualified DATA.
     func requireSaved(_ value: ManagedAnyCompleteWriteObservation, request: AnyJSON,
@@ -93,7 +93,8 @@ struct ManagedAnyCompleteNativeAdmission: Sendable {
         }
         try requireCapabilities(current.capabilities, reference: reference)
         let changeID = try ManagedAnyCompleteEvidence.requireRecordReadback(
-            request: request, proposal: proposal, receipt: receipt, read: current.read, reference: reference)
+            request: request, proposal: proposal, receipt: receipt, read: current.read,
+            reference: reference, focusID: value.native.focusID)
         guard value.native.historicalChangeID.map({ ManagedAnyCompleteEvidence.exact($0, changeID) }) == true,
               let expectedOutcome = try current.read.editor.outcome(changeID),
               let observed = value.native.outcome,

@@ -87,6 +87,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     private let displayTitle: String
     private let updates = PassthroughSubject<[BaseDocumentUpdate], Never>()
     @MainActor private let onSaved: (AnyManagedCompleteEditorSaved) -> Void
+    @MainActor private var onVerifiedKeyboardFocus: (@MainActor (String, NSRange) throws -> Void)?
     @MainActor private var invalidationSequence: UInt64 = 0
     private struct AdmittedRead {
         let id: UUID
@@ -149,7 +150,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     @MainActor
     func isTextRowReadOnly(_ blockID: String) -> Bool {
         !permissions.canEditBlocks || !editableBlockIDs.contains(blockID) ||
-            withState { $0.pending != nil || $0.operation.isDispatching || $0.operation.isReconciling }
+            withState { $0.pending != nil || $0.operation.isDispatching || $0.operation.isReconciling ||
+                $0.drafts.values.contains { $0.action != .edit } }
     }
 
     var syncPublisher: AnyPublisher<[BaseDocumentUpdate], Never> {
@@ -166,7 +168,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     @MainActor func update() async throws { try await refreshFromNative() }
 
     @MainActor
-    func capture(_ input: EditorCapturedTextInput) throws -> ManagedAnyCompleteCapture {
+    func capture(_ input: EditorCapturedTextInput,
+                 action: AnyStructuralKeyboardAction = .edit) throws -> ManagedAnyCompleteCapture {
         guard ManagedAnyCompleteEvidence.exact(input.contextID, objectId) else {
             throw AnyManagedCompleteEditorFailure.wrongDocument
         }
@@ -175,17 +178,52 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
               try input.value.marks.serializedData().count <= 1 << 20 else {
             throw AnyManagedCompleteEditorFailure.inputLimit
         }
+        if action != .edit {
+            try ManagedAnyCompleteEvidence.validateVisibleInput(input, allowComposition: false)
+            guard readTask == nil else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+        }
         let capture = try withState { value -> ManagedAnyCompleteCapture in
+            // An accepted structural key cannot be coalesced away by another
+            // row, a second key or a defocus callback carrying pre-split text.
+            guard !value.drafts.values.contains(where: { $0.action != .edit }),
+                  value.pending?.request["Request"]?["Action"]?.string != "return",
+                  value.pending?.request["Request"]?["Action"]?.string != "backspace" else {
+                throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+            }
             guard let current = value.observation,
                   current.read.editor.block(input.blockID) != nil,
                   value.revision < UInt64(Int64.max) - 1 else {
                 throw AnyManagedCompleteEditorFailure.unavailable
             }
-            value.revision += 1
             // The first unsent draft's actual base is immutable. A later UI value
             // does not silently receive a different CAS after an older ACK.
             let base = value.drafts[input.blockID]?.base ?? current
-            let capture = ManagedAnyCompleteCapture(input: input, base: base, revision: value.revision)
+            if action != .edit {
+                guard value.opened, !value.retired, !value.refreshRequired, !value.resolutionRequired,
+                      value.pending == nil, !value.operation.isDispatching, !value.operation.isReconciling,
+                      value.drafts.keys.allSatisfy({ ManagedAnyCompleteEvidence.exact($0, input.blockID) }),
+                      value.editableIDs.contains(input.blockID),
+                      try ManagedAnyCompleteEvidence.sameBase(base.read, current.read),
+                      let block = base.read.editor.block(input.blockID), block.type == "paragraph" else {
+                    throw AnyManagedCompleteEditorFailure.unsupportedAction("completeParagraphKeyboard")
+                }
+                if action == .backspace {
+                    guard input.selection == NSRange(location: 0, length: 0),
+                          let index = base.read.editor.blocks.firstIndex(where: {
+                              ManagedAnyCompleteEvidence.exact($0.id, input.blockID)
+                          }), index > 0 else {
+                        throw AnyManagedCompleteEditorFailure.unsupportedAction("completeParagraphBoundary")
+                    }
+                    let previous = base.read.editor.blocks[index - 1]
+                    guard previous.type == "paragraph", previous.supportsPlainKeyboard,
+                          value.editableIDs.contains(previous.id) else {
+                        throw AnyManagedCompleteEditorFailure.unsupportedAction("completeParagraphBoundary")
+                    }
+                }
+            }
+            value.revision += 1
+            let capture = ManagedAnyCompleteCapture(input: input, base: base,
+                revision: value.revision, action: action)
             value.drafts[input.blockID] = capture
             return capture
         }
@@ -231,14 +269,11 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         guard let block = base.read.editor.block(capture.input.blockID) else {
             throw AnyManagedCompleteEditorFailure.wrongDocument
         }
-        if ManagedAnyCompleteEvidence.exact(block.rawText, capture.input.value.text) {
+        if capture.action == .edit, ManagedAnyCompleteEvidence.exact(block.rawText, capture.input.value.text) {
             // A local no-op can clear only this exact retained draft, never an ACK.
             return .unchanged(capture)
         }
-        let input = try AnyStructuralCompleteKeyboardInput(read: capture.base.read,
-            objectID: objectId, blockID: capture.input.blockID, action: .edit,
-            draft: capture.input.value.text, selection: capture.input.selection,
-            revision: capture.revision, isComposing: capture.input.isComposing)
+        let input = try capture.keyboardInput(objectID: objectId)
         try withState { value in
             guard !value.retired, value.pending == nil,
                   value.drafts[capture.input.blockID]?.revision == capture.revision else {
@@ -335,6 +370,26 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         }
         // Keep every later draft; its original base is not changed to this read.
         let hasLater = withState { !$0.drafts.isEmpty }
+        // Store focus is derived from its immutable proposal and actual native
+        // receipt (including a real birth ID), never a locally allocated row.
+        var keyboardFocus: (String, NSRange)?
+        if !hasLater, pending.request["Request"]?["Action"]?.string != AnyStructuralKeyboardAction.edit.rawValue {
+            guard let blockID = observed.native.focusID, let offset = observed.native.focusUTF16,
+                  let block = currentRead.editor.block(blockID), offset >= 0,
+                  offset <= block.displayText.utf16.count else {
+                throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
+            }
+            let range = NSRange(location: offset, length: 0)
+            _ = try AnyInlineMarkdown(literal: block.displayText).sourceRange(for: range)
+            keyboardFocus = (blockID, range)
+        }
+        if let keyboardFocus {
+            // Keep the original pending row through focus delivery: synchronous
+            // defocus must not recapture the old pre-split buffer as a new edit.
+            try onVerifiedKeyboardFocus?(keyboardFocus.0, keyboardFocus.1)
+        }
+        try Task.checkCancellation()
+        guard !withState({ $0.retired }) else { throw AnyManagedCompleteEditorFailure.retired }
         try install(current, resolving: operationID, publish: !hasLater)
         withState { value in
             value.pending = nil
@@ -344,6 +399,11 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
             historicalChangeID: changeID, nativeReceipt: receipt, currentRead: currentRead,
             hasUndispatchedInput: hasLater))
         return !hasLater
+    }
+
+    @MainActor
+    func setVerifiedKeyboardFocus(_ handler: @escaping @MainActor (String, NSRange) throws -> Void) {
+        onVerifiedKeyboardFocus = handler
     }
 
     @MainActor

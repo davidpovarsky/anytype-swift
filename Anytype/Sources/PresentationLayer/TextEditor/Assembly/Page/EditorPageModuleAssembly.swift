@@ -138,6 +138,14 @@ final class EditorPageModuleAssembly: EditorPageModuleAssemblyProtocol {
             focusSubjectHolder: focusSubjectHolder,
             focusPolicy: configuration.quickCapture ? .continueWriting : .firstEmptyTextBlock
         )
+        if let captured = serviceDependencies?.localTextDrafts as? any EditorCapturedTextInputHandling {
+            captured.setVerifiedKeyboardFocus { [weak cursorManager] blockID, range in
+                // Preserve the original pending-focus path for a just-born row
+                // whose view has not subscribed when the native ACK arrives.
+                cursorManager?.blockFocus = BlockFocus(id: blockID, position: .at(range))
+                cursorManager?.applyCurrentFocus(shouldInvalidateFocus: false)
+            }
+        }
         let forkRebinder = BlockForkRebinder(
             modelsHolder: modelsHolder,
             rowIdentityMap: rowIdentityMap,

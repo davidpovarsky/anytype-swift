@@ -52,8 +52,10 @@ private final class ManagedAnyCompleteLifetime {
 /// window after a Torah compound. This mount never starts an engine or creates a
 /// second account/session/journal. The caller retains its original workspace.
 ///
-/// Initial mutations are plain body edits only. Exact editable row IDs narrow
-/// the static type list further (including forced-direction/marked refusals).
+/// Supports plain paragraph/quote body edits, paragraph Return and Backspace
+/// across an eligible adjacent paragraph boundary. Native capture independently
+/// refuses protected lineage, bindings, children and incompatible opaque fields.
+/// Exact editable IDs and actual UTF-16/IME validation narrow the static types.
 /// Every unsupported block and opaque field remains in retainedState.currentRead.
 /// Opening requires the REAL native production qualification/activation gates;
 /// a source profile or DATA vector cannot enable this mount.
@@ -64,8 +66,9 @@ public final class AnyManagedCompleteOriginalEditorMount {
         editableNativeBlockKinds: ["paragraph", "quote"],
         readableFormats: ["native-blocks", "inline-markdown"],
         preservesOpaquePayloads: true)
-    public static let supportsParagraphReturn = false
-    public static let supportsBlockMerge = false
+    /// Source-supported grammar, not native qualification or activation.
+    public static let supportsParagraphReturn = true
+    public static let supportsBlockMerge = true
     public static let supportsRichBodyEditing = false
 
     public let reference: UnifiedDocumentReference
@@ -240,6 +243,12 @@ public final class AnyManagedCompleteOriginalEditorMount {
 
     /// Uses only the original journal's retained request/proposal and native
     /// status. A captured/refused/absent operation remains unresolved.
+    public func reconcilePendingKeyboard(operationID: String) async throws {
+        try await reconcilePendingBodyEdit(operationID: operationID)
+    }
+
+    /// Retained for compatibility; status applies to the exact captured action,
+    /// including Return/Backspace. It never recaptures or refreshes the CAS.
     public func reconcilePendingBodyEdit(operationID: String) async throws {
         try requireCurrent(); try lifetime.owner.validateDocument(lifetime.document)
         let document = lifetime.document

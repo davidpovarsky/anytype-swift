@@ -1,5 +1,6 @@
 #if PINKHA_MANAGED_ORIGINAL_EDITOR
 import Foundation
+import PinkhaAnyHost
 import Services
 
 /// Original UI input route only. The legacy flat TextService has no selection
@@ -17,8 +18,40 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
     }
 
     func captureAcceptedText(_ input: EditorCapturedTextInput) throws -> EditorCapturedTextSubmission {
-        let capture = try document.capture(input)
-        return .init(input: input) { [document, owner, host] in
+        try submission(for: document.capture(input))
+    }
+
+    func captureKeyboardAction(_ input: EditorCapturedKeyboardInput) throws -> EditorCapturedTextSubmission {
+        if input.input.isComposing {
+            // Retain the real marked buffer as a deferred body draft, never as
+            // a structural intent. Only a later actual unmarked event may save.
+            host.onUnsupportedAction("completeKeyboard.composition")
+            return try captureAcceptedText(input.input)
+        }
+        let action: AnyStructuralKeyboardAction
+        switch input.action {
+        case .returnKey: action = .returnKey
+        case .backspace: action = .backspace
+        }
+        do {
+            return try submission(for: document.capture(input.input, action: action))
+        } catch {
+            host.onUnsupportedAction("completeKeyboard.requiresEligibleParagraph")
+            throw error
+        }
+    }
+
+    func setVerifiedKeyboardFocus(_ handler: @escaping @MainActor (String, NSRange) -> Void) {
+        document.setVerifiedKeyboardFocus { [weak self] blockID, range in
+            guard let self else { throw AnyManagedCompleteEditorFailure.retired }
+            try owner.validateDocument(document)
+            handler(blockID, range)
+            try owner.validateDocument(document)
+        }
+    }
+
+    private func submission(for capture: ManagedAnyCompleteCapture) -> EditorCapturedTextSubmission {
+        .init(input: capture.input) { [document, owner, host] in
             if capture.input.isComposing { return false }
             let attempt = ManagedAnyCompleteOperationAdmission.Attempt(.dispatch)
             var failed = true
@@ -27,7 +60,7 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
                 // Coalescing belongs to the original row queue. Do not reserve
                 // a one-use scheduled write for each superseded keystroke: its
                 // destructor would correctly record abandonment as a failure.
-                let result = try await owner.performMutation(contextId: input.contextID) {
+                let result = try await owner.performMutation(contextId: capture.input.contextID) {
                     try await document.dispatch(capture, attempt: attempt)
                 }
                 try owner.validateDocument(document)

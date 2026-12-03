@@ -743,7 +743,28 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func handleKeyboardAction(action: CustomTextView.KeyboardAction, textView: UITextView) {
-        if refuseUncapturedMutation("structuralKeyboardAction") { return }
+        if let capturedTextInput {
+            guard capturedTextInput.permitsAcceptedText(contextID: document.objectId, blockID: info.id) else {
+                capturedTextInput.refuseTextAction("keyboardRowNotReady")
+                return
+            }
+            let input = Result { try EditorCapturedKeyboardInput.capture(
+                contextID: document.objectId, blockID: info.id, action: action, textView: textView) }
+            let submission = input.flatMap { keyboard in
+                Result { try capturedTextInput.captureKeyboardAction(keyboard) }
+            }
+            let task = textEditQueue.enqueue(mode: .mandatory) { [weak self] in
+                guard let self else { return false }
+                let keyboard = try input.get()
+                guard document.objectId.utf8.elementsEqual(keyboard.input.contextID.utf8),
+                      info.id.utf8.elementsEqual(keyboard.input.blockID.utf8) else {
+                    throw EditorDocumentWriteError.rejected(.documentChanged)
+                }
+                return try await submission.get().dispatchAcceptedInput()
+            }
+            capturedTextInput.trackAcceptedTextTask(task)
+            return
+        }
         if textEditQueue.hasPendingChanges, textView.attributedText.length > 0 {
             // Snapshot in the delegate's turn, before this view could be reused.
             // A structural key explicitly commits a deferred composition/search buffer.
@@ -834,6 +855,11 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     /// also resume old snapshots out of order after the same native fork.
     private func enqueueTextChange(textView: UITextView, allowDeferral: Bool) {
         if let capturedTextInput {
+            // A verified structural save can defocus/remove this original row.
+            // Its old UIKit buffer is not a new accepted edit. The existing
+            // pending/row readiness gate retains the first input instead.
+            if !allowDeferral, !capturedTextInput.permitsAcceptedText(
+                contextID: document.objectId, blockID: info.id) { return }
             let input = EditorCapturedTextInput.capture(contextID: document.objectId,
                 blockID: info.id, textView: textView)
             let submission = Result { try capturedTextInput.captureAcceptedText(input) }

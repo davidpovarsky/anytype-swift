@@ -22,10 +22,11 @@ public struct AnyManagedCompleteEditorDraft: Sendable {
     public let originalMarks: Data
     public let selectionUTF16: NSRange
     public let isComposing: Bool
+    public let action: AnyStructuralKeyboardAction
     public let revision: UInt64
 }
 
-/// A current verified local-native body save. It does not claim remote/global
+/// A current verified local-native keyboard save. It does not claim remote/global
 /// convergence or that a later visible draft has also been saved.
 public struct AnyManagedCompleteEditorSaved: Sendable {
     public let reference: UnifiedDocumentReference
@@ -67,11 +68,18 @@ struct ManagedAnyCompleteCapture: Sendable {
     let input: EditorCapturedTextInput
     let base: ManagedAnyCompleteReadObservation
     let revision: UInt64
+    let action: AnyStructuralKeyboardAction
+
+    func keyboardInput(objectID: String) throws -> AnyStructuralCompleteKeyboardInput {
+        try .init(read: base.read, objectID: objectID, blockID: input.blockID,
+            action: action, draft: input.value.text, selection: input.selection,
+            revision: revision, isComposing: input.isComposing)
+    }
 
     func publicDraft() throws -> AnyManagedCompleteEditorDraft {
         .init(base: base.read, nativeBlockID: input.blockID, text: input.value.text,
               originalMarks: try input.value.marks.serializedData(),
-              selectionUTF16: input.selection, isComposing: input.isComposing, revision: revision)
+              selectionUTF16: input.selection, isComposing: input.isComposing, action: action, revision: revision)
     }
 }
 
@@ -155,7 +163,7 @@ enum ManagedAnyCompleteEvidence {
         guard let operation = request["Request"]?["OperationID"]?.string,
               request["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
               request["Request"]?["Contract"]?.string == AnyStructuralContract.keyboard,
-              request["Request"]?["Action"]?.string == AnyStructuralKeyboardAction.edit.rawValue,
+              request["Request"]?["Action"]?.string.flatMap(AnyStructuralKeyboardAction.init(rawValue:)) != nil,
               exact(operation, retained.operationID),
               try same(retained.request, request) else {
             throw AnyManagedCompleteEditorFailure.staleCapture
@@ -177,11 +185,11 @@ enum ManagedAnyCompleteEvidence {
     /// proposal and current native read. No synthetic transport envelope is made.
     static func requireRecordReadback(request: AnyJSON, proposal: AnyJSON,
                                       receipt: AnyJSON, read: AnyTorahQuoteRead,
-                                      reference: UnifiedDocumentReference) throws -> String {
+                                      reference: UnifiedDocumentReference, focusID: String? = nil) throws -> String {
         guard request["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
               let keyboard = request["Request"],
               keyboard["Contract"]?.string == AnyStructuralContract.keyboard,
-              keyboard["Action"]?.string == AnyStructuralKeyboardAction.edit.rawValue,
+              let action = keyboard["Action"]?.string.flatMap(AnyStructuralKeyboardAction.init(rawValue:)),
               let operation = keyboard["OperationID"]?.string,
               proposal["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
               let echoed = proposal["Request"], try same(echoed, request),
@@ -202,7 +210,7 @@ enum ManagedAnyCompleteEvidence {
               let outcome = try read.editor.outcome(changeID),
               outcome["Status"]?.string == "applied-provisionally",
               try AnyStructuralKeyboardInput.matchesReadback(read.editor, request: keyboard,
-                  focusID: keyboard["BlockID"]?.string) else {
+                  focusID: action == .edit ? keyboard["BlockID"]?.string : focusID) else {
             throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
         }
         return changeID
@@ -223,7 +231,7 @@ enum ManagedAnyCompleteEvidence {
         }
         try requireWriter(current.capabilities)
         let changeID = try requireRecordReadback(request: request, proposal: proposal,
-            receipt: receipt, read: current.read, reference: reference)
+            receipt: receipt, read: current.read, reference: reference, focusID: value.native.focusID)
         guard value.native.historicalChangeID.map({ exact($0, changeID) }) == true,
               let expected = try current.read.editor.outcome(changeID),
               let observed = value.native.outcome, try same(expected, observed) else {

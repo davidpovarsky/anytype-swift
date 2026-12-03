@@ -19,6 +19,45 @@ struct EditorCapturedTextInput: Sendable {
     }
 }
 
+/// A structural key observed before UIKit changes the buffer. The value owns
+/// no native ID or authority; native capture still validates the complete base.
+struct EditorCapturedKeyboardInput: Sendable {
+    enum Action: Sendable, Equatable { case returnKey, backspace }
+    let input: EditorCapturedTextInput
+    let action: Action
+
+    @MainActor
+    static func capture(contextID: String, blockID: String,
+                        action: CustomTextView.KeyboardAction, textView: UITextView) throws -> Self {
+        let input = EditorCapturedTextInput.capture(
+            contextID: contextID, blockID: blockID, textView: textView)
+        let capturedAction: Action
+        switch action {
+        case .enterForEmpty:
+            guard input.value.text.isEmpty, input.selection == NSRange(location: 0, length: 0) else {
+                throw EditorDocumentWriteError.rejected(.documentChanged)
+            }
+            capturedAction = .returnKey
+        case .enterAtTheBegining:
+            guard input.selection.location == 0 else {
+                throw EditorDocumentWriteError.rejected(.documentChanged)
+            }
+            capturedAction = .returnKey
+        case let .enterInside(text, range), let .enterAtTheEnd(text, range):
+            guard text.string.utf8.elementsEqual(input.value.text.utf8), range == input.selection else {
+                throw EditorDocumentWriteError.rejected(.documentChanged)
+            }
+            capturedAction = .returnKey
+        case .delete:
+            guard input.selection == NSRange(location: 0, length: 0) else {
+                throw EditorDocumentWriteError.rejected(.documentChanged)
+            }
+            capturedAction = .backspace
+        }
+        return .init(input: input, action: capturedAction)
+    }
+}
+
 /// A typed adapter can retain a richer native intent without changing the
 /// legacy text service. The closure borrows no native Store or journal.
 @MainActor
@@ -36,6 +75,8 @@ struct EditorCapturedTextSubmission {
 @MainActor
 protocol EditorCapturedTextInputHandling: EditorLocalTextDraftReceiving {
     func captureAcceptedText(_ input: EditorCapturedTextInput) throws -> EditorCapturedTextSubmission
+    func captureKeyboardAction(_ input: EditorCapturedKeyboardInput) throws -> EditorCapturedTextSubmission
+    func setVerifiedKeyboardFocus(_ handler: @escaping @MainActor (String, NSRange) -> Void)
     func trackAcceptedTextTask(_ task: Task<Void, any Error>)
     func permitsAcceptedText(contextID: String, blockID: String) -> Bool
     func refuseTextAction(_ action: String)
