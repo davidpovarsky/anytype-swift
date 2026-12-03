@@ -1,0 +1,135 @@
+import Foundation
+
+/// A read-only projection of an authorized, current native block snapshot.
+/// This is deliberately not Codable and is never a second document store.
+public struct PinkhaDocumentExportSnapshot: Sendable {
+    public let spaceID: String
+    public let objectID: String
+    public let title: String
+    public let localeIdentifier: String
+    public let blocks: [PinkhaAuthoringBlock]
+    public let citationStyle: TorahReferenceFormatStyle
+
+    public init(spaceID: String, objectID: String, title: String, localeIdentifier: String,
+                blocks: [PinkhaAuthoringBlock], citationStyle: TorahReferenceFormatStyle = .localized) {
+        self.spaceID = spaceID
+        self.objectID = objectID
+        self.title = title
+        self.localeIdentifier = localeIdentifier
+        self.blocks = blocks
+        self.citationStyle = citationStyle
+    }
+
+    public var locale: Locale { Locale(identifier: localeIdentifier) }
+
+    public func validated() throws -> Self {
+        guard !spaceID.isEmpty, !objectID.isEmpty,
+              Set(blocks.map(\.id)).count == blocks.count else {
+            throw PinkhaDocumentExportError.invalidSnapshot
+        }
+        let ids = Set(blocks.map(\.id))
+        for block in blocks {
+            guard !block.id.isEmpty, block.children.allSatisfy(ids.contains) else {
+                throw PinkhaDocumentExportError.invalidSnapshot
+            }
+            for span in block.inlineStyles {
+                try PinkhaSemanticText.validate(span.range, in: block.text.text, nonempty: true)
+                if let url = span.link, !["https", "http", "mailto", "anytype", "pinkha-anchor"].contains(url.scheme?.lowercased() ?? "") {
+                    throw PinkhaDocumentExportError.unsupportedLink
+                }
+            }
+            if let anchor = block.footnoteAnchor,
+               !anchor.belongsTo(spaceID: spaceID, objectID: objectID) {
+                throw PinkhaSemanticTextAnchorError.wrongDocument
+            }
+            for mark in block.text.marks where !mark.anchor.belongsTo(spaceID: spaceID, objectID: objectID) {
+                throw PinkhaSemanticTextAnchorError.wrongDocument
+            }
+        }
+        return self
+    }
+}
+
+public enum PinkhaDocumentExportError: Error, Sendable, Equatable {
+    case invalidSnapshot
+    case unresolvedFootnotes
+    case unsupportedLink
+    case unsupportedBlock(String)
+    case emptyDocument
+    case exportFailed
+}
+
+public enum PinkhaAuthoringBlockStyle: Sendable, Equatable {
+    case paragraph
+    case title
+    case heading(Int)
+    case bullet
+    case numbered(Int)
+    case quote
+    case code
+    case divider
+}
+
+public enum PinkhaAuthoringDirection: Sendable, Equatable {
+    case automatic
+    case rightToLeft
+    case leftToRight
+
+    public func isRightToLeft(locale: Locale) -> Bool {
+        switch self {
+        case .automatic: TorahAssociationDisplayFormatter.prefersHebrew(locale)
+        case .rightToLeft: true
+        case .leftToRight: false
+        }
+    }
+}
+
+/// Paragraph alignment is independent from the bidi base direction.
+public enum PinkhaAuthoringAlignment: Sendable, Equatable {
+    case automatic
+    case left
+    case center
+    case right
+    case justified
+}
+
+public struct PinkhaAuthoringInlineStyle: OptionSet, Sendable, Hashable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let bold = Self(rawValue: 1 << 0)
+    public static let italic = Self(rawValue: 1 << 1)
+    public static let underline = Self(rawValue: 1 << 2)
+    public static let strikethrough = Self(rawValue: 1 << 3)
+    public static let code = Self(rawValue: 1 << 4)
+}
+
+public struct PinkhaAuthoringSpan: Sendable, Equatable {
+    public let range: NSRange
+    public let styles: PinkhaAuthoringInlineStyle
+    public let link: URL?
+    public init(range: NSRange, styles: PinkhaAuthoringInlineStyle = [], link: URL? = nil) {
+        self.range = range; self.styles = styles; self.link = link
+    }
+}
+
+public struct PinkhaAuthoringBlock: Sendable {
+    public let id: String
+    public let text: PinkhaSemanticText
+    public let style: PinkhaAuthoringBlockStyle
+    public let inlineStyles: [PinkhaAuthoringSpan]
+    public let children: [String]
+    public let direction: PinkhaAuthoringDirection
+    public let alignment: PinkhaAuthoringAlignment
+    public let footnoteAnchor: PinkhaSemanticTextAnchor?
+    public let citations: [TorahAssociationItem]
+
+    public init(id: String, text: PinkhaSemanticText, style: PinkhaAuthoringBlockStyle = .paragraph,
+                inlineStyles: [PinkhaAuthoringSpan] = [], children: [String] = [],
+                direction: PinkhaAuthoringDirection = .automatic,
+                alignment: PinkhaAuthoringAlignment = .automatic,
+                footnoteAnchor: PinkhaSemanticTextAnchor? = nil, citations: [TorahAssociationItem] = []) {
+        self.id = id; self.text = text; self.style = style; self.inlineStyles = inlineStyles
+        self.children = children; self.direction = direction; self.alignment = alignment; self.footnoteAnchor = footnoteAnchor
+        self.citations = citations
+    }
+}
