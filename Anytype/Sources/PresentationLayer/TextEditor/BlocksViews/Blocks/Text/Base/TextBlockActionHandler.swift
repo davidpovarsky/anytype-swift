@@ -74,6 +74,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     private let localTextDrafts: (any EditorLocalTextDraftReceiving)?
     private let permitsEmptyBlockIdentityFork: Bool
     private let onUnsupportedAction: ((String) -> Void)?
+    private let hostInteraction: EditorHostInteraction?
     
     weak var viewModel: TextBlockViewModel?
     
@@ -140,6 +141,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             onUnsupportedAction = nil
         }
         localTextDrafts = serviceDependencies?.localTextDrafts
+        hostInteraction = serviceDependencies?.hostInteraction
         permitsEmptyBlockIdentityFork = serviceDependencies?.permitsEmptyBlockIdentityFork ?? true
         self.document = document
         self.info = info
@@ -784,10 +786,12 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     private func textViewDidChangeText(textView: UITextView) {
         if capturedTextInput != nil {
             enqueueTextChange(textView: textView, allowDeferral: true)
+            publishHostSelection(textView: textView, range: textView.selectedRange)
             return
         }
         changeType.map { accessoryViewStateManager.textDidChange(changeType: $0) }
         enqueueTextChange(textView: textView, allowDeferral: true)
+        publishHostSelection(textView: textView, range: textView.selectedRange)
     }
 
     /// Capture the real native base before either of the original serial queues
@@ -885,6 +889,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     private func textViewDidBeginEditing(textView: UITextView) {
         accessoryViewStateManager.didBeginEdition(with: accessoryConfiguration(using: textView))
         collectionController.textBlockDidBeginEditing(firstResponderView: textView)
+        publishHostSelection(textView: textView, range: textView.selectedRange, began: true)
     }
 
     @MainActor
@@ -901,6 +906,8 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
 
         collectionController.blockDidFinishEditing()
         accessoryViewStateManager.didEndEditing(with: configuration)
+        hostInteraction?.textSelectionEnded(contextID: document.objectId,
+            nativeBlockID: info.id, textView: textView)
     }
 
     @MainActor
@@ -911,6 +918,18 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         // Selection is observed state, not a pending focus command. A native echo consumes
         // blockFocus during reconfiguration and would replay this old offset while typing.
         cursorManager.didChangeCursorPosition(at: info.id, position: .at(range))
+        publishHostSelection(textView: textView, range: range)
+    }
+
+    private func publishHostSelection(textView: UITextView, range: NSRange, began: Bool = false) {
+        guard !isVirtualUnmaterialized else { return }
+        if began {
+            hostInteraction?.textSelectionBegan(contextID: document.objectId,
+                nativeBlockID: info.id, textView: textView, rangeUTF16: range)
+        } else {
+            hostInteraction?.textSelectionChanged(contextID: document.objectId,
+                nativeBlockID: info.id, textView: textView, rangeUTF16: range)
+        }
     }
 
     private func toggleCheckBox() {

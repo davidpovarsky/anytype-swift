@@ -2,6 +2,21 @@
 import Foundation
 import UIKit
 import Services
+import UnifiedDocumentsSDK
+
+/// An observed selection in one actual original renderer owner. This is not a
+/// permission, a saved event, a source quotation or a programmatic selection command.
+public struct AnyManagedOriginalEditorSelection: Sendable {
+    public enum State: Sendable {
+        case text(nativeBlockID: String, rangeUTF16: NSRange, markedRangeUTF16: NSRange?)
+        case blocks(nativeBlockIDs: [String])
+        case cleared
+    }
+
+    public let reference: UnifiedDocumentReference
+    public let ownerGeneration: UUID
+    public let state: State
+}
 
 /// Real host UI callbacks. None of these callbacks supplies account, native
 /// object, participant, annotation or document-write authority.
@@ -12,17 +27,23 @@ public struct AnyManagedOriginalEditorHost {
     public let onMessage: (String) -> Void
     public let onOpenURL: (URL) -> Void
     public let onError: (any Error) -> Void
+    public let onSelectionChanged: ((AnyManagedOriginalEditorSelection) -> Void)?
+    public let toolbarConfiguration: AnyManagedOriginalEditorToolbarConfiguration
 
     public init(onCloseRequested: @escaping () -> Void,
                 onUnsupportedAction: @escaping (String) -> Void,
                 onMessage: @escaping (String) -> Void,
                 onOpenURL: @escaping (URL) -> Void,
-                onError: @escaping (any Error) -> Void) {
+                onError: @escaping (any Error) -> Void,
+                onSelectionChanged: ((AnyManagedOriginalEditorSelection) -> Void)? = nil,
+                toolbarConfiguration: AnyManagedOriginalEditorToolbarConfiguration = .original) {
         self.onCloseRequested = onCloseRequested
         self.onUnsupportedAction = onUnsupportedAction
         self.onMessage = onMessage
         self.onOpenURL = onOpenURL
         self.onError = onError
+        self.onSelectionChanged = onSelectionChanged
+        self.toolbarConfiguration = toolbarConfiguration
     }
 }
 
@@ -42,6 +63,22 @@ final class ManagedAnyHostUI: NavigationContextProtocol, TemplatesCoordinatorPro
     private var presented: [Presented] = []
 
     init(host: AnyManagedOriginalEditorHost) { self.host = host }
+
+    func makeInteraction(reference: UnifiedDocumentReference, ownerGeneration: UUID,
+                         isCurrent: @escaping @MainActor () -> Bool) -> EditorHostInteraction {
+        let callback = host.onSelectionChanged
+        return EditorHostInteraction(contextID: reference.nativeObjectID,
+            toolbarConfiguration: host.toolbarConfiguration, isCurrent: isCurrent) { observed in
+                let state: AnyManagedOriginalEditorSelection.State
+                switch observed {
+                case let .text(blockID, range, markedRange):
+                    state = .text(nativeBlockID: blockID, rangeUTF16: range, markedRangeUTF16: markedRange)
+                case let .blocks(blockIDs): state = .blocks(nativeBlockIDs: blockIDs)
+                case .cleared: state = .cleared
+                }
+                callback?(.init(reference: reference, ownerGeneration: ownerGeneration, state: state))
+            }
+    }
 
     private func unsupported(_ route: String) { host.onUnsupportedAction(route) }
     func report(_ error: any Error) { host.onError(error) }

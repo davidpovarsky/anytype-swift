@@ -284,8 +284,9 @@ final class EditorPageModuleAssembly: EditorPageModuleAssemblyProtocol {
             serviceDependencies: serviceDependencies
         )
 
-        accessoryState.1.onTypeSelected = { [weak viewModel] typeSelection in
+        accessoryState.1.onTypeSelected = { [weak viewModel, hostInteraction = serviceDependencies?.hostInteraction] typeSelection in
             Task {
+                guard hostInteraction?.permits(.changeObjectType) ?? true else { return }
                 try await viewModel?.onChangeType(typeSelection: typeSelection)
             }
         }

@@ -16,6 +16,125 @@ import UnifiedDocumentsSDK
 /// separately admitted production-mount/native-artifact gate.
 @MainActor
 final class ManagedAnyCompleteEditorTests: XCTestCase {
+    /// Exercises the production callback/capture boundary with actual UIKit
+    /// ranges. The local validity closure supplies no native writer or ACK.
+    func testOriginalHostSelectionKeepsUTF16AndRejectsStaleRowLifetime() throws {
+        let corpus = try ManagedAnyCompleteVectorCorpus()
+        let item = try XCTUnwrap(corpus.cases.first)
+        let f = try CompleteRendererCase(item: item, gateInput: corpus.gateInputSHA256)
+        let firstID = try XCTUnwrap(f.before.editor.blocks.first?.id)
+        let secondID = try XCTUnwrap(f.before.editor.blocks.dropFirst().first?.id)
+        let generation = UUID()
+        var current = true
+        var events: [AnyManagedOriginalEditorSelection] = []
+        let host = AnyManagedOriginalEditorHost(onCloseRequested: {}, onUnsupportedAction: { _ in },
+            onMessage: { _ in }, onOpenURL: { _ in }, onError: { _ in },
+            onSelectionChanged: { events.append($0) })
+        let interaction = ManagedAnyHostUI(host: host).makeInteraction(
+            reference: f.reference, ownerGeneration: generation, isCurrent: { current })
+        let first = UITextView(frame: .zero)
+        first.text = "א😀ב e\u{0301}"
+        first.selectedRange = NSRange(location: 1, length: 2)
+        interaction.textSelectionBegan(contextID: f.objectID, nativeBlockID: firstID,
+            textView: first, rangeUTF16: first.selectedRange)
+        let observed = try XCTUnwrap(events.last)
+        XCTAssertEqual(Data(observed.reference.nativeObjectID.utf8), Data(f.objectID.utf8))
+        XCTAssertEqual(observed.ownerGeneration, generation)
+        guard case let .text(blockID, range, marked) = observed.state else {
+            return XCTFail("Expected original text selection")
+        }
+        XCTAssertEqual(Data(blockID.utf8), Data(firstID.utf8))
+        XCTAssertEqual(range, NSRange(location: 1, length: 2))
+        XCTAssertNil(marked)
+
+        first.selectedRange = NSRange(location: 4, length: 0)
+        first.setMarkedText("文", selectedRange: NSRange(location: 1, length: 0))
+        let actualMarked = try XCTUnwrap(first.markedTextRange)
+        let actualStart = first.offset(from: first.beginningOfDocument, to: actualMarked.start)
+        let actualLength = first.offset(from: actualMarked.start, to: actualMarked.end)
+        interaction.textSelectionChanged(contextID: f.objectID, nativeBlockID: firstID,
+            textView: first, rangeUTF16: first.selectedRange)
+        guard case let .text(_, composingSelection, composingRange) = try XCTUnwrap(events.last).state else {
+            return XCTFail("Expected actual marked selection")
+        }
+        XCTAssertEqual(composingSelection, first.selectedRange)
+        XCTAssertEqual(composingRange, NSRange(location: actualStart, length: actualLength))
+
+        let second = UITextView(frame: .zero)
+        second.text = "second"
+        second.selectedRange = NSRange(location: 2, length: 0)
+        interaction.textSelectionBegan(contextID: f.objectID, nativeBlockID: secondID,
+            textView: second, rangeUTF16: second.selectedRange)
+        let beforeStaleEnd = events.count
+        interaction.textSelectionChanged(contextID: f.objectID, nativeBlockID: firstID,
+            textView: first, rangeUTF16: first.selectedRange)
+        interaction.textSelectionEnded(contextID: f.objectID, nativeBlockID: firstID, textView: first)
+        XCTAssertEqual(events.count, beforeStaleEnd, "An old row cannot clear the current row")
+        interaction.blockSelectionChanged(contextID: f.objectID, nativeBlockIDs: [firstID, secondID])
+        guard case let .blocks(blocks) = try XCTUnwrap(events.last).state else {
+            return XCTFail("Expected original block selection")
+        }
+        XCTAssertEqual(blocks.map { Data($0.utf8) }, [firstID, secondID].map { Data($0.utf8) })
+        let beforeLateTextEnd = events.count
+        interaction.textSelectionEnded(contextID: f.objectID, nativeBlockID: secondID, textView: second)
+        XCTAssertEqual(events.count, beforeLateTextEnd)
+        interaction.endBlockSelection()
+        guard case .cleared = try XCTUnwrap(events.last).state else { return XCTFail("Expected clear") }
+
+        current = false
+        interaction.textSelectionBegan(contextID: f.objectID, nativeBlockID: secondID,
+            textView: second, rangeUTF16: second.selectedRange)
+        let afterRetirement = events.count
+        XCTAssertFalse(interaction.permits(.textStyle))
+        interaction.retire()
+        interaction.blockSelectionChanged(contextID: f.objectID, nativeBlockIDs: [firstID])
+        interaction.textSelectionEnded(contextID: f.objectID, nativeBlockID: secondID, textView: second)
+        XCTAssertEqual(events.count, afterRetirement, "No event escapes a retired generation")
+    }
+
+    func testOriginalAccessoryRestrictionRemovesControlsAndDispatchWithoutGrantingCommands() {
+        let legacy = CursorModeAccessoryViewModel()
+        let original = CursorModeAccessoryViewModel(hostInteraction: EditorHostInteraction(
+            contextID: "local-toolbar-test", toolbarConfiguration: .original,
+            isCurrent: { true }, onSelectionChanged: { _ in }))
+        let textView = UITextView(frame: .zero)
+        let configuration = TextViewAccessoryConfiguration(textView: textView,
+            contentType: .text(.text), usecase: .editor, output: nil)
+        legacy.update(with: configuration)
+        original.update(with: configuration)
+        XCTAssertEqual(original.items, legacy.items, "Default keeps the original control set")
+
+        var current = true
+        let interaction = EditorHostInteraction(contextID: "local-toolbar-test",
+            toolbarConfiguration: .init(disabledCommands: [.insertBlock, .mention, .textStyle]),
+            isCurrent: { current }, onSelectionChanged: { _ in })
+        let restricted = CursorModeAccessoryViewModel(hostInteraction: interaction)
+        restricted.update(with: configuration)
+        XCTAssertFalse(restricted.items.contains(.slash))
+        XCTAssertFalse(restricted.items.contains(.mention))
+        XCTAssertFalse(restricted.items.contains(.style))
+        XCTAssertTrue(restricted.items.contains(.actions))
+        var delivered = 0
+        restricted.onActionHandler = { _ in delivered += 1 }
+        restricted.handle(.slashMenu)
+        restricted.handle(.mention)
+        restricted.handle(.showStyleMenu)
+        XCTAssertEqual(delivered, 0, "A retained disabled button cannot dispatch")
+        restricted.handle(.editingMode)
+        XCTAssertEqual(delivered, 1)
+        current = false
+        restricted.handle(.editingMode)
+        restricted.handle(.keyboardDismiss)
+        XCTAssertEqual(delivered, 1, "Original lifetime validation precedes dispatch")
+
+        let hidden = EditorHostInteraction(contextID: "local-toolbar-test",
+            toolbarConfiguration: .init(showsKeyboardAccessory: false),
+            isCurrent: { true }, onSelectionChanged: { _ in })
+        XCTAssertFalse(hidden.showsKeyboardAccessory)
+        XCTAssertFalse(hidden.permits(.changeObjectType))
+        XCTAssertFalse(hidden.permits(.richTextFormatting))
+    }
+
     func testActualUIKitCapturePreservesSelectionAndDefersMarkedInput() async throws {
         let corpus = try ManagedAnyCompleteVectorCorpus()
         let item = try XCTUnwrap(corpus.cases.first)

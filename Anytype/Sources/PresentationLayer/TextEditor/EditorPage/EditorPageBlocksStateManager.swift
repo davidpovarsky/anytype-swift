@@ -72,6 +72,7 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     
     private let blockService: any BlockServiceProtocol
     private let onUnsupportedAction: ((String) -> Void)?
+    private let hostInteraction: EditorHostInteraction?
     private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
     private let destinationDocument: @MainActor (String, String) throws -> any BaseDocumentProtocol
     private let objectActionsService: any ObjectActionsServiceProtocol
@@ -104,6 +105,7 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     ) {
         self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.onUnsupportedAction = serviceDependencies?.presentation.onUnsupportedAction
+        self.hostInteraction = serviceDependencies?.hostInteraction
         if let serviceDependencies {
             self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
         } else {
@@ -267,6 +269,14 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
                 break
             case let .simpleTablesSelection(_,  blocks, model):
                 blocksSelectionOverlayViewModel?.state = .simpleTableMenu(selectedBlocksCount: blocks.count, model: model)
+            }
+            switch state {
+            case let .selecting(blocks, _), let .simpleTablesSelection(_, blocks, _):
+                hostInteraction?.blockSelectionChanged(contextID: document.objectId, nativeBlockIDs: blocks)
+            case .moving:
+                hostInteraction?.blockSelectionChanged(contextID: document.objectId, nativeBlockIDs: movingBlocksIds)
+            case .editing, .readonly, .loading:
+                hostInteraction?.endBlockSelection()
             }
         }.store(in: &cancellables)
 

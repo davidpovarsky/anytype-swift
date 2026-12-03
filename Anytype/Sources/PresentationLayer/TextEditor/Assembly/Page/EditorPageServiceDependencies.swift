@@ -46,6 +46,8 @@ struct EditorPageServiceDependencies {
     let permitsEmptyBlockIdentityFork: Bool
     let permitsBlockCreation: Bool
     let textRowObjectLinks: EditorTextRowObjectLinkServices?
+    // Nil preserves the ordinary original renderer routes and accessory.
+    var hostInteraction: EditorHostInteraction? = nil
 }
 
 /// Qualified original object-link routing is separate from ordinary web links.

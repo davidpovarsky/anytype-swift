@@ -47,6 +47,7 @@ private final class ManagedAnyStructuralPreviewLifetime {
     weak var viewController: UIViewController?
     private(set) var retired = false
     var observationTask: Task<Void, Never>?
+    var hostInteraction: EditorHostInteraction?
 
     init(document: ManagedAnyStructuralDocument, owner: EditorDocumentWriteOwner,
          drained: ManagedAnyStructuralPreviewDrain) {
@@ -59,6 +60,7 @@ private final class ManagedAnyStructuralPreviewLifetime {
         guard !retired else { return }
         retired = true
         observationTask?.cancel()
+        hostInteraction?.retire()
         viewController?.viewIfLoaded?.isUserInteractionEnabled = false
         owner.retire()
         document.retire()
@@ -153,6 +155,13 @@ public final class AnyManagedOriginalStructuralPreviewMount {
             try Task.checkCancellation()
             try owner.validateDocument(document)
             let ui = ManagedAnyHostUI(host: host)
+            let interaction = ui.makeInteraction(reference: reference,
+                ownerGeneration: workspace.scope.generation) { [weak lifetime] in
+                    guard let lifetime, !lifetime.retired, workspace.isCurrent,
+                          lifetime.document.isOpened else { return false }
+                    return (try? lifetime.owner.validateDocument(lifetime.document)) != nil
+                }
+            lifetime.hostInteraction = interaction
             let unavailable = ManagedAnyUnavailableServices()
             let readOnly = ManagedAnyStructuralPreviewServices(document: document, host: host)
             let presentation = EditorPreparedPresentation(
@@ -203,7 +212,7 @@ public final class AnyManagedOriginalStructuralPreviewMount {
                 blockPublicationLifetime: document.editorWriteLifetime,
                 permitsEmptyBlockIdentityFork: false,
                 permitsBlockCreation: false,
-                textRowObjectLinks: nil)
+                textRowObjectLinks: nil, hostInteraction: interaction)
             let state = try EditorPageModuleAssembly().buildStateModel(
                 data: data, preparedDocument: document, owner: owner,
                 serviceDependencies: services, output: ui,

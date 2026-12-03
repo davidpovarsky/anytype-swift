@@ -20,7 +20,8 @@ struct AccessoryViewBuilder {
             mentionsView?.dismissHandler?()
         }
         
-        let cursorModeAccessoryViewModel = CursorModeAccessoryViewModel()
+        let cursorModeAccessoryViewModel = CursorModeAccessoryViewModel(
+            hostInteraction: serviceDependencies?.hostInteraction)
         
         let markupViewModel = MarkupAccessoryViewModel()
         
@@ -65,7 +66,8 @@ struct AccessoryViewBuilder {
             slashMenuView: slashMenuView,
             cursorModeAccessoryView: cursorModeAccessoryView,
             markupAccessoryView: markupModeAccessoryView,
-            changeTypeView: changeTypeView
+            changeTypeView: changeTypeView,
+            hostInteraction: serviceDependencies?.hostInteraction
         )
         
         slashMenuViewModel.resetSlashMenuHandler = { [weak accessoryViewSwitcher] in
@@ -79,7 +81,8 @@ struct AccessoryViewBuilder {
             cursorModeViewModel: cursorModeAccessoryViewModel,
             slashMenuViewModel: slashMenuViewModel,
             mentionsViewModel: mentionsModule.1,
-            markupAccessoryViewModel: markupViewModel
+            markupAccessoryViewModel: markupViewModel,
+            hostInteraction: serviceDependencies?.hostInteraction
         )
         
         mentionsModule.1.onSelect = { [weak stateManager] in

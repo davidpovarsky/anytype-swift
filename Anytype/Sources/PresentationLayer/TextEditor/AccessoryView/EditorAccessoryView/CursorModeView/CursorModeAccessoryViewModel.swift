@@ -25,7 +25,11 @@ enum CursorModeAccessoryViewAction {
 }
 
 
+@MainActor
 final class CursorModeAccessoryViewModel {
+    private let hostInteraction: EditorHostInteraction?
+
+    init(hostInteraction: EditorHostInteraction? = nil) { self.hostInteraction = hostInteraction }
     @Published var items = [CursorModeAccessoryView.Item]()
     
     var onActionHandler: ((CursorModeAccessoryViewAction) -> Void)?
@@ -43,10 +47,27 @@ final class CursorModeAccessoryViewModel {
             }
         }
 
-        self.items = actions
+        self.items = actions.filter { hostInteraction?.permits($0.action.hostToolbarCommand) ?? true }
     }
     
     func handle(_ action: CursorModeAccessoryViewAction) {
+        guard hostInteraction?.permits(action.hostToolbarCommand) ?? true else { return }
         onActionHandler?(action)
+    }
+}
+
+extension CursorModeAccessoryViewAction {
+    var hostToolbarCommand: AnyManagedOriginalEditorToolbarCommand? {
+        switch self {
+        case .slashMenu: return .insertBlock
+        case .showStyleMenu: return .textStyle
+        case .editingMode: return .blockSelection
+        case .mention: return .mention
+        case .undoRedo: return .undoRedo
+        case .deleteBlock: return .deleteBlock
+        case .indentLeft: return .outdent
+        case .indentRight: return .indent
+        case .keyboardDismiss: return nil
+        }
     }
 }
