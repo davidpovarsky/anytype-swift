@@ -13,7 +13,7 @@ Its complete immediate membership must be precisely:
 - `go-build2861654113`
 - `gomobile-work-1628639125`
 
-The control accepts only owned UID501/GID20, same-device, non-symlink directories and single-link regular files within those children. It records every node before action. The maximum is 4,096 nodes, depth 16, 1,024 encoded bytes per relative path and 2 GiB allocated temporary bytes. Historical observation counted 3,147 members and 1,285,173,248 allocated bytes. A bound is a refusal ceiling, not a claim about a future inventory.
+The control accepts only owned UID501/GID20, same-device, non-symlink directories and single-link regular files within those children. It records every node before action. The maximum is 4,096 nodes, depth 16, 1,024 encoded bytes per relative path and 2 GiB allocated temporary bytes. Historical observation counted 3,147 regular files and 1,285,173,248 allocated bytes; it did not count directories. The 4,096 total-node ceiling is unchanged and may refuse a larger actual inventory. A bound is a refusal ceiling, not a claim about a future inventory.
 
 After a separately reviewed successful retirement, a separate `map` phase makes exactly one same-filesystem exclusive rename:
 
@@ -94,3 +94,7 @@ Fresh output is exactly `BASE/r4-tmp-{phase}-v1`. Root verifies both output file
 After an actual successful retirement, root may write the separate retirement qualification at the exact R5 `reuse-proofs/r4-temporary-retirement-root-review.json`. After an actual successful rename/postcheck, root may qualify the returned mapping candidate and the current 25-file inventory. `root-proof-templates.json` preserves the exact required R5 schemas and target paths with null authority/actual fields. The root-qualified mapping is written and hashed before its digest is put in the prepared inventory. The inventory's `observedUTC` retains the genuine observation time and must be no more than 900 seconds old when original R5 reads it; no timestamp refresh is allowed.
 
 This source preparation has no actual Mac observation, retirement, rename, recovery release, producer rerun, Apple artifact, UIKit or application acceptance.
+
+## Exact-integer source correction
+
+The retained 16df source is blocked because its JavaScript metadata projection rounded 40 of the 41 nanosecond timestamps. This child copies all 41 dictionaries directly from the exact 37,022-byte d39e custody JSON using Python integer parsing and serialization. The full strict dictionary equality, every function body, all original inputs and the node ceiling remain unchanged. No controller was executed and no original receipt was rewritten.
