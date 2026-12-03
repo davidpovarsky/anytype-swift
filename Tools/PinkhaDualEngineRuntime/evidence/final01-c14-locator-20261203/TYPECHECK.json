@@ -1,0 +1,51 @@
+{
+  "schema": "pinkha-c14-locator-source-check-v1",
+  "base": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+  "source": {
+    "path": "Anytype/Sources/Pinkha/Migration/PinkhaMigrationSelectionStore.swift",
+    "bytes": 41978,
+    "sha256": "cb18e3d0576e5d8c014f63726cb3e14322f9d0e82f366ec82bf901a2796bb4b5"
+  },
+  "actual": {
+    "path": "/Users/m1/builds/pinkha-final01-migration-journal-20261203/c14-typecheck-result.json",
+    "bytes": 1253,
+    "sha256": "bd7a175e6e3c540c1eb3cb9a7f21f7953614493e8e6bd6c8e15f5a105015bd7a",
+    "receipt": {
+      "startedAt": "2026-12-03T22:24:40.026378+00:00",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-typecheck",
+        "-swift-version",
+        "6",
+        "-D",
+        "PINKHA_DUAL_ENGINE_RUNTIME",
+        "-target",
+        "arm64-apple-macos14.0",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-I",
+        "/Users/m1/builds/pinkha-final01-migration-journal-20261203/build/out/Products/Debug",
+        "-F",
+        "/Users/m1/builds/pinkha-final01-migration-journal-20261203/build/out/Products/Debug/PackageFrameworks",
+        "-module-cache-path",
+        "/Users/m1/builds/pinkha-final01-migration-journal-20261203/build/out/ModuleCache.noindex",
+        "/Users/m1/builds/pinkha-final01-migration-journal-20261203/consumer-source/PinkhaMigrationSelectionStore.swift"
+      ],
+      "sourceSHA256": "cb18e3d0576e5d8c014f63726cb3e14322f9d0e82f366ec82bf901a2796bb4b5",
+      "scope": "Original C14 App selection source standalone typecheck against actual compiled Host modules; no UI/native acceptance",
+      "exit": 0,
+      "finishedAt": "2026-12-03T22:24:45.757028+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "independent_source_review": {
+    "agent": "/root/native_producer",
+    "blocking_issues": 0,
+    "scope": "Source review only"
+  },
+  "grants_native_authority": false,
+  "migration_replay": false,
+  "new_persistence": false,
+  "full_app_acceptance": false,
+  "read_semantics": "The locator must be admitted through the original ContextOwner.openContent/withDocument before source facts are read. FINAL02 owns the Properties-only adapter and context close/drain; Library/current editor ownership remains unchanged."
+}

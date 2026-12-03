@@ -397,6 +397,73 @@ actor PinkhaMigrationSelectionStore {
         return result
     }
 
+    /// Locate an imported document from the ordinary Library's exact native
+    /// destination ID. This returns only the retained locator: the original
+    /// ContextOwner must still openContent/withDocument before reading source
+    /// facts. Never install this historical checkpoint into the current editor.
+    func completedSelection(for destinationObjectID: String, networkID: String,
+                            client: AnyHTTPClient, session: AnyApplicationSession) async throws -> CompletedSelection? {
+        guard Self.validOpaque(destinationObjectID, maximum: 4096),
+              Self.validOpaque(networkID, maximum: 4096),
+              Self.same(client.expectedAccountID, session.workspace.accountID) else {
+            throw PinkhaMigrationSelectionError.invalidIdentity
+        }
+        return try await session.perform { lease in
+            try Task.checkCancellation()
+            let run = try await client.nativeAccountRunBinding(expectedNetworkID: networkID)
+            guard Self.same(run.accountID, lease.workspace.accountID) else {
+                throw AnyHostError.wrongWorkspace
+            }
+            let requireRead: @Sendable () async throws -> Void = {
+                try Task.checkCancellation()
+                try await lease.validate()
+                let member = try await client.requestJSON(method: "GET",
+                    path: ["v1", "spaces", lease.workspace.spaceID, "members", "me"])
+                try AnyHTTPTorahTargetAccess.validateMember(member,
+                    workspace: lease.workspace, intent: .read)
+                guard try await client.nativeAccountRunBinding(expectedNetworkID: networkID) == run else {
+                    throw AnyHostError.engineRestarted
+                }
+                try await lease.validate()
+                try Task.checkCancellation()
+            }
+            try await requireRead()
+            let selection = try await self.matchCompletedSelection(for: destinationObjectID,
+                networkID: networkID, workspace: lease.workspace)
+            try await requireRead()
+            return selection
+        }
+    }
+
+    private func matchCompletedSelection(for destinationObjectID: String, networkID: String,
+                                         workspace: AnyTorahWorkspace) throws -> CompletedSelection? {
+        let selections = try savedSelections(networkID: networkID, workspace: workspace)
+        var match: CompletedSelection?
+        for saved in selections {
+            try Task.checkCancellation()
+            guard let completed = saved.completed else { continue }
+            let binding = try completed.contentReference.binding(preservation: completed.preservationReference)
+            let checkpoint = try AnyDestinationMigrationExecutor.readCompletedCheckpoint(
+                journalDirectory: completed.journalParent, binding: binding)
+            guard checkpoint.checkpointSHA256 == completed.contentReference.contentCheckpointSHA256 else {
+                throw PinkhaMigrationSelectionError.invalidCompletion
+            }
+            // Property and body receipts also name their owning object. Only
+            // the original object operation can provide a document locator.
+            let objects = checkpoint.mappings.filter {
+                Self.same($0.kind, "object") && Self.same($0.objectID, destinationObjectID)
+            }
+            guard objects.count <= 1 else { throw PinkhaMigrationSelectionError.changedSelection }
+            if !objects.isEmpty {
+                guard match == nil else { throw PinkhaMigrationSelectionError.changedSelection }
+                match = completed
+            }
+        }
+        try root.validate()
+        try Task.checkCancellation()
+        return match
+    }
+
     private func requireHeld(_ operation: Operation) throws -> Held {
         guard let held = active, held.operation.id == operation.id,
               held.operation.destinationKey == operation.destinationKey,
