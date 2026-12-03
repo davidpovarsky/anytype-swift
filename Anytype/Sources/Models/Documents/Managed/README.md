@@ -6,6 +6,119 @@ Unified Documents SDK. It is an in-memory rendering projection over the same
 native Any document. It does not construct a Go engine, Heart session, native
 account, storage owner, journal or second document.
 
+## Explicit managed-asset original-view mode
+
+The separate `AnyManagedCompleteOriginalEditorMount.openAssets` entry uses the
+existing EditorPage and original file, image and QuickLook views. Its input is
+the caller's actual `AnyNativeManagedWorkspace`, exact `UnifiedDocumentReference`
+and genuine native `epochCID`. Its default policy is `.readOnly`. The existing
+`open` and `openRich` entries and their native acceptance profiles are unchanged.
+
+```swift
+let mount = try await AnyManagedCompleteOriginalEditorMount.openAssets(
+    workspace: originalWorkspace, reference: currentReference,
+    epochCID: currentNativeEpoch, host: originalHost, displayTitle: title,
+    policy: .readOnly,
+    onAssetEvent: observeAssetOperation,
+    onSaved: observeVerifiedReferenceSave,
+    onChange: observeRetainedAssetState
+)
+```
+
+The asset-reference side table is joined to the complete native window by its
+original decoder. A supported row retains its exact block ID, native asset
+witness, canonical content and presentation (`file`, `image` or `pdf`). The
+original `BlockInformation` remains an unsupported carrier for those bytes;
+the view-model builder selects the original media view through the separate
+typed row. No native asset ID is put into a Heart `targetObjectId`, FilesV2
+identity, document cache, Markdown image or replacement renderer. Other rows
+remain visible/read-only through the existing complete projection.
+
+Content reads use `ManagedDocumentsAdapter.readAsset(_:in:)` and the existing
+managed-document content reader, account/run binding and reader ACL. They run
+through the same original document owner, recheck current reference/generation
+and exact row identity, and verify the native size and SHA256 before delivery.
+At most two bounded content reads can be in flight. Image decoding produces only
+a display thumbnail of at most 2,048 pixels; the native bytes are unchanged.
+
+QuickLook receives at most one verified private presentation copy per mount at
+a time, bounded by the original 4 MiB content limit. Its basename is random;
+only a bounded system MIME-derived extension is used. Native names are titles,
+never paths. The directory is private, the file uses complete protection, and
+editing is disabled. Retirement cancels view/read tasks, hides the preview,
+drains original work and dismisses its actual controller. Cleanup removes only
+the owned unchanged regular-file identity and an empty private directory.
+Changed or unknown files are retained and prevent another preview copy in that
+mount. There is no recursive cleanup or removal of the original selected file.
+
+### Separate byte append and document reference
+
+`.originalNativeCapabilities` is a UI policy selection, not permission. It uses
+the ordinary SDK Store entry and independently discovered native append and
+reference capabilities, with the original writer, protected journal, capacity,
+sequence, account, ACL and lifetime checks. False or missing qualification never
+falls back to a Heart service or a native acceptance exception.
+
+`appendAsset(fileURL:name:mime:consent:)` reads a selected regular file once with
+the existing bounded source reader. The exact source bytes, metadata, base and
+operation ID are retained before I/O. The original document picker is available
+only for a qualified append, with its existing single-file import semantics;
+camera/transcoded media and unsupported actions refuse. An append has no
+placeholder/reference insertion and **never emits `onSaved`**. Its actual
+`storedUnreferenced` event requires the original retained append input, native
+record and verified original content readback. An uncertain append stays pending.
+
+`insertAssetReference(record:presentation:relativeTo:placement:)` is a later explicit
+action with a fresh actual anchor. `moveAssetReference` and
+`removeAssetReference` capture a single current native leaf. The original
+selection/move/delete routes use the same captured submission; unsupported or
+multi-block actions refuse before entering a mutating owner operation. Native
+identity, position, binding, protected lineage and nonfinal-leaf rules still
+decide admissibility. The UI never invents a birth ID or expands one gesture
+into several native Groups.
+
+A reference `onSaved` needs the exact retained capture/proposal, positive native
+record, matching current outcome and full typed current window, plus
+operation-specific insertion/move/removal readback and the original owner's
+postflight. `verifiedProvisional` alone is insufficient. The public retained
+state exposes the original pending asset input and latest append/reference
+observations. `recoverAsset(operationID:action:)` explicitly selects
+status, prepare resumption or commit for that same retained operation; it never
+reopens the source URL, captures a new ID or retries automatically. Existing
+failed-write protection is not reset. A cold reopened reference receipt remains
+history and cannot impersonate a lost in-memory UI draft or generate its save
+callback. Read-only mode does not borrow a writable Store to inspect the journal;
+`assetJournalInspected == false` states that limit explicitly.
+
+### Asset verification and remaining native prerequisite
+
+`ManagedAnyCompleteAssetEditorTests` adds six focused component selectors for
+the original file/image view models, image revocation, actual original owner
+read/drain, immutable selection, original QuickLook cleanup, and exact
+scope/window/generation joins. Synthetic presentation DTOs are labelled as unit
+DATA, with every mutation capability false. These tests are **NOT RUN** in the
+source authoring lane. No mocked Store, ACK or capability is counted as native
+asset acceptance.
+
+There is intentionally no always-skipped asset native test and no reuse of the
+7fa complete-rich fixture. Actual native asset UIKit acceptance is **NOT RUN**.
+It first needs a separately qualified Apple artifact for the native assets plus
+A/C source, its exact profile/manifest and ordinary authenticated writer
+capabilities. `ManagedAnyCompleteNativeAcceptance.swift` and
+`ManagedAnyCompleteNativeEditorTests.swift` still bind their historical
+keyboard/rich fixtures; their DEBUG Store exceptions do not admit assets.
+The future actual test must enter `openAssets` with an already authenticated
+workspace, real managed document and observed epoch, then exercise original
+selection/append, explicit reference insertion, content preview, move/remove,
+same-journal reopen/status and retirement. It must retain original external
+terminal, byte/record/current-read evidence and distinguish append from save.
+No source profile, test DTO or current 7fa binary supplies those prerequisites.
+
+The required Heart table topology adapter remains separate: A's raw ANY table
+source replacement is not a row/column/cell bridge. Original stable IDs,
+nonmutating snapshot and same-owner table commands must be established before
+host table actions can be enabled; no Markdown flattening is introduced here.
+
 ## Source closure and integration
 
 The new files are based on `fab3f66c778a72e8c3a5264ecc7b899468c02859`. They require

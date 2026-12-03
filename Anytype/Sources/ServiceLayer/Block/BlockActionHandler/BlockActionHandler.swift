@@ -44,6 +44,9 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     private let localTextDrafts: (any EditorLocalTextDraftReceiving)?
     private let permitsEmptyBlockIdentityFork: Bool
     private let onUnsupportedAction: ((String) -> Void)?
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    private let managedAssets: (any EditorManagedAssetMediaServices)?
+    #endif
 
     init(
         document: some BaseDocumentProtocol,
@@ -51,6 +54,9 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
         service: some BlockActionServiceProtocol,
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        managedAssets = serviceDependencies?.managedAssets
+        #endif
         self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.blockTableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
         self.fileService = serviceDependencies?.fileActionsService ?? Container.shared.fileActionsService()
@@ -77,11 +83,22 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
 
     // MARK: - Service proxy
 
+    private func permitsOriginalAction(_ action: String) -> Bool {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedAssets { managedAssets.refuse(action); return false }
+        #endif
+        return true
+    }
+
     func turnIntoObject(blockId: String) async throws -> String? {
-        try await service.turnIntoObject(blockId: blockId, spaceId: document.spaceId)
+        guard permitsOriginalAction("turnIntoObject") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
+        return try await service.turnIntoObject(blockId: blockId, spaceId: document.spaceId)
     }
     
     func turnInto(_ style: BlockText.Style, blockId: String, route: AnalyticsEventsRouteKind?) async throws {
+        guard permitsOriginalAction("turnInto") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         if usesCapturedRichCommands {
             refuseRichCommand("styleMustCaptureBeforeTask")
             throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
@@ -100,17 +117,23 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func upload(blockId: String, filePath: String) async throws {
+        guard permitsOriginalAction("upload") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         try await service.upload(blockId: blockId, filePath: filePath)
     }
     
     @MainActor
     func setObjectType(type: ObjectType) async throws {
+        guard permitsOriginalAction("setObjectType") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         HomeCreateObjectTip.objectTypeChanged = true
         try await service.setObjectType(type: type)
     }
     
     @discardableResult
     func turnIntoBookmark(url: AnytypeURL) async throws -> ObjectType {
+        guard permitsOriginalAction("turnIntoBookmark") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         guard let objectTypeProvider else {
             throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
         }
@@ -121,18 +144,26 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
 
     func setObjectSetType() async throws {
+        guard permitsOriginalAction("setObjectSetType") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         try await service.setObjectSetType()
     }
     
     func setObjectCollectionType() async throws {
+        guard permitsOriginalAction("setObjectCollectionType") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         try await service.setObjectCollectionType()
     }
     
     func applyTemplate(objectId: String, templateId: String) async throws {
+        guard permitsOriginalAction("applyTemplate") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         try await objectService.applyTemplate(objectId: objectId, templateId: templateId)
     }
     
     func setTextColor(_ color: BlockColor, blockIds: [String], route: AnalyticsEventsRouteKind? = nil) {
+        guard permitsOriginalAction("setTextColor") else { return }
+
         AnytypeAnalytics.instance().logChangeBlockColor(route: route)
         Task {
             try await blockService.setBlockColor(objectId: document.objectId, blockIds: blockIds, color: color.middleware)
@@ -140,31 +171,43 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func setBackgroundColor(_ color: BlockBackgroundColor, blockIds: [String], route: AnalyticsEventsRouteKind?) {
+        guard permitsOriginalAction("setBackgroundColor") else { return }
+
         AnytypeAnalytics.instance().logChangeBlockBackground(color: color.middleware, route: route)
         service.setBackgroundColor(blockIds: blockIds, color: color)
     }
     
     func duplicate(blockId: String) {
+        guard permitsOriginalAction("duplicate") else { return }
+
         AnytypeAnalytics.instance().logDuplicateBlock()
         service.duplicate(blockId: blockId)
     }
     
     func fetch(url: AnytypeURL, blockId: String) {
+        guard permitsOriginalAction("fetch") else { return }
+
         service.bookmarkFetch(blockId: blockId, url: url)
     }
     
     func checkbox(selected: Bool, blockId: String) {
+        guard permitsOriginalAction("checkbox") else { return }
+
         if startRichCommand(.checked(selected), blockIDs: [blockId]) { return }
         service.checked(blockId: blockId, newValue: selected)
     }
     
     func toggle(blockId: String) {
+        guard permitsOriginalAction("toggle") else { return }
+
         Task {
             await localEvents.send(contextId: document.objectId, localEvents: [.setToggled(blockId: blockId)])
         }
     }
     
     func setAlignment(_ alignment: LayoutAlignment, blockIds: [String], route: AnalyticsEventsRouteKind?) {
+        guard permitsOriginalAction("setAlignment") else { return }
+
         if startRichCommand(.alignment(alignment), blockIDs: blockIds) { return }
         AnytypeAnalytics.instance().logSetAlignment(alignment, isBlock: blockIds.isNotEmpty, route: route)
         Task {
@@ -179,6 +222,16 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func delete(blockIds: [String]) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedAssets {
+            do {
+                let submission = try managedAssets.captureRemove(blockIDs: blockIds)
+                let task = Task { @MainActor in _ = try await submission.perform() }
+                managedAssets.trackTask(task)
+            } catch { managedAssets.refuse("removeRequiresSingleCurrentAsset"); managedAssets.report(error) }
+            return
+        }
+        #endif
         if startRichCommand(.remove, blockIDs: blockIds) { return }
         service.delete(blockIds: blockIds)
     }
@@ -214,12 +267,16 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func moveToPage(blockIds: [String], pageId: String) async throws {
+        guard permitsOriginalAction("moveToPage") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         AnytypeAnalytics.instance().logMoveBlock()
         try await blockService.moveToPage(objectId: document.objectId, blockIds: blockIds, pageId: pageId)
     }
 
 
     func createEmptyBlock(parentId: String) {
+        guard permitsOriginalAction("createEmptyBlock") else { return }
+
         Task {
             let emptyBlock = BlockInformation.emptyText
             AnytypeAnalytics.instance().logCreateBlock(type: emptyBlock.content.type, spaceId: document.spaceId)
@@ -228,6 +285,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func addLink(targetDetails: ObjectDetails, blockId: String, position: BlockPosition, route: AnalyticsEventsRouteKind) async throws {
+        guard permitsOriginalAction("addLink") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         let isBookmarkType = targetDetails.resolvedLayoutValue == .bookmark
         AnytypeAnalytics.instance().logCreateLink(
             objectType: targetDetails.objectType.analyticsType,
@@ -241,6 +300,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func changeMarkup(blockIds: [String], markType: MarkupType, route: AnalyticsEventsRouteKind?) {
+        guard permitsOriginalAction("changeMarkup") else { return }
+
         Task {
             AnytypeAnalytics.instance().logChangeBlockStyle(markType, route: route)
             try await blockService.changeMarkup(objectId: document.objectId, blockIds: blockIds, markType: markType)
@@ -254,6 +315,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
         info: BlockInformation,
         route: AnalyticsEventsRouteKind?
     ) async throws -> SafeNSAttributedString? {
+        guard permitsOriginalAction("toggleWholeBlockMarkup") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         guard let textContent = info.textContent, let attributedString else { return nil }
         AnytypeAnalytics.instance().logChangeBlockStyle(markup, route: route)
         
@@ -275,6 +338,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
         currentText: SafeNSAttributedString,
         contentType: BlockContentType
     ) async throws -> SafeNSAttributedString {
+        guard permitsOriginalAction("setTextStyle") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         
         let newText = markupChanger.setMarkup(
             attribute,
@@ -320,6 +385,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     // two clients filling the same empty block concurrently end up with two blocks instead of
     // one last-writer-wins text.
     func replaceEmptyBlock(replacement: BlockInformation, replacingBlockId: String) async throws {
+        guard permitsOriginalAction("replaceEmptyBlock") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         let newBlockId = try await service.replaceBlock(info: replacement, blockId: replacingBlockId)
         if newBlockId != replacement.id {
             anytypeAssertionFailure(
@@ -330,10 +397,14 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
 
     func changeText(_ text: SafeNSAttributedString, blockId: String) async throws {
+        guard permitsOriginalAction("changeText") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         try await changeText(text, blockId: blockId, observeDraft: true)
     }
 
     func changeCapturedText(_ text: SafeNSAttributedString, blockId: String) async throws {
+        guard permitsOriginalAction("changeCapturedText") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         guard localTextDrafts != nil else {
             throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
         }
@@ -342,6 +413,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
 
     private func changeText(_ text: SafeNSAttributedString, blockId: String,
                             observeDraft: Bool) async throws {
+        guard permitsOriginalAction("changeText") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         let value = AttributedTextConverter.asMiddleware(attributedText: text.value)
         let currentContent = document.infoContainer.get(id: blockId)?.textContent
         let modelMatches = currentContent.map {
@@ -415,6 +488,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
 
     // MARK: - Public methods
     func uploadMediaFile(uploadingSource: FileUploadingSource, type: MediaPickerContentType, blockId: String, route: UploadMediaRoute) {
+        guard permitsOriginalAction("uploadMediaFile") else { return }
+
         
         Task {
             await localEvents.send(
@@ -429,6 +504,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func uploadImage(image: UIImage, type: String, blockId: String, route: UploadMediaRoute) {
+        guard permitsOriginalAction("uploadImage") else { return }
+
         Task {
             guard let fileData = try? fileService.createFileData(image: image, type: type) else {
                 return
@@ -446,6 +523,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func uploadFileAt(localPath: String, blockId: String, route: UploadMediaRoute) {
+        guard permitsOriginalAction("uploadFileAt") else { return }
+
         AnytypeAnalytics.instance().logUploadMedia(type: .file, route: route)
         
         Task {
@@ -459,6 +538,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func createPage(targetId: String, spaceId: String, typeUniqueKey: ObjectTypeUniqueKey, templateId: String) async throws -> String? {
+        guard permitsOriginalAction("createPage") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         guard let info = document.infoContainer.get(id: targetId) else { return nil }
         var position: BlockPosition
         if case .text(let blockText) = info.content, blockText.text.isEmpty {
@@ -475,6 +556,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
         columnsCount: Int,
         blockText: SafeNSAttributedString?
     ) async throws -> String {
+        guard permitsOriginalAction("createTable") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         guard let isTextAndEmpty = blockText?.value.string.isEmpty
                 ?? document.infoContainer.get(id: blockId)?.isTextAndEmpty else { return "" }
         
@@ -493,6 +576,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
 
 
     func addBlock(_ type: BlockContentType, blockId: String, blockText: SafeNSAttributedString?, position: BlockPosition?) async throws -> String {
+        guard permitsOriginalAction("addBlock") else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+
         guard type != .smartblock(.page) else {
             anytypeAssertionFailure("Use createPage func instead")
             throw CommonError.undefined
@@ -514,6 +599,8 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
         position: BlockPosition,
         url: AnytypeURL
     ) {
+        guard permitsOriginalAction("createAndFetchBookmark") else { return }
+
         service.createAndFetchBookmark(
             contextID: document.objectId,
             targetID: targetID,
@@ -523,12 +610,16 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
 
     func setAppearance(blockId: String, appearance: BlockLink.Appearance) {
+        guard permitsOriginalAction("setAppearance") else { return }
+
         Task {
             try await blockService.setLinkAppearance(objectId: document.objectId, blockIds: [blockId], appearance: appearance)
         }
     }
     
     func pasteContent() {
+        guard permitsOriginalAction("pasteContent") else { return }
+
         guard let pasteboardBlockService else {
             onUnsupportedAction?("richPasteboard")
             return

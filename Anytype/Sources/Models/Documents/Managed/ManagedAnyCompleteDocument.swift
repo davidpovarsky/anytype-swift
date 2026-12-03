@@ -72,6 +72,9 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         var editableIDs: Set<String> = []
         var drafts: [String: ManagedAnyCompleteCapture] = [:]
         var richDraft: ManagedAnyCompleteRichCapture?
+        var assetDraft: ManagedAnyCompleteAssetCapture?
+        var lastAssetAppend: AnyStructuralManagedAssetAppendObservation?
+        var lastAssetReference: AnyStructuralManagedAssetReferenceObservation?
         var lastRichObservation: AnyStructuralRichOperationObservation?
         var revision: UInt64 = 0
         var pending: ManagedAnyCompletePending?
@@ -84,12 +87,15 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     private var state = State()
     private let provider: ManagedAnyCompleteOperationProvider
     let isRichMode: Bool
+    let isAssetMode: Bool
+    let assetPolicy: AnyManagedOriginalAssetPolicy
     #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
     private let completeNativeAdmission: ManagedAnyCompleteNativeAdmission?
     #endif
     private let displayTitle: String
     private let updates = PassthroughSubject<[BaseDocumentUpdate], Never>()
     @MainActor private let onSaved: (AnyManagedCompleteEditorSaved) -> Void
+    @MainActor private let onAssetEvent: (AnyManagedOriginalAssetEvent) -> Void
     @MainActor private var onVerifiedKeyboardFocus: (@MainActor (String, NSRange) throws -> Void)?
     @MainActor private var invalidationSequence: UInt64 = 0
     private struct AdmittedRead {
@@ -125,11 +131,14 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     @MainActor
     init(reference: UnifiedDocumentReference, provider: ManagedAnyCompleteOperationProvider,
-         displayTitle: String, onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void) throws {
+         displayTitle: String, onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+         onAssetEvent: @escaping @MainActor (AnyManagedOriginalAssetEvent) -> Void = { _ in }) throws {
         guard provider.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
         guard displayTitle.utf8.count <= 16_384 else { throw AnyManagedCompleteEditorFailure.inputLimit }
         self.reference = reference; self.provider = provider; self.displayTitle = displayTitle
         isRichMode = provider.mode == .rich
+        isAssetMode = provider.mode == .assets; assetPolicy = provider.assetPolicy
+        self.onAssetEvent = onAssetEvent
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
         completeNativeAdmission = provider.completeNativeAdmission
         #endif
@@ -148,9 +157,232 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     var isEmpty: Bool { withState { $0.observation?.read.editor.blocks.isEmpty ?? true } }
     var editableBlockIDs: Set<String> { withState { $0.editableIDs } }
     var pendingOperationID: String? { withState { $0.pending?.operationID } }
-    var hasDrafts: Bool { withState { !$0.drafts.isEmpty || $0.richDraft != nil } }
+    var hasDrafts: Bool { withState { !$0.drafts.isEmpty || $0.richDraft != nil || $0.assetDraft != nil } }
     var hasRefreshFailure: Bool { withState { $0.refreshRequired } }
     var boundNetworkID: String? { withState { $0.observation?.networkID } }
+
+    @MainActor
+    func assetReadObservation() throws -> ManagedAnyCompleteReadObservation {
+        try Task.checkCancellation()
+        return try withState { value in
+            guard isAssetMode, value.opened, !value.retired, !value.refreshRequired,
+                  let observed = value.observation, observed.assetRead != nil else {
+                throw AnyManagedCompleteEditorFailure.staleCapture
+            }
+            return observed
+        }
+    }
+
+    @MainActor
+    func assetSelectionBase(append: Bool) throws -> ManagedAnyCompleteReadObservation {
+        guard isAssetMode, assetPolicy == .originalNativeCapabilities, readTask == nil else {
+            throw AnyManagedCompleteEditorFailure.unavailable
+        }
+        return try withState { value in
+            guard value.opened, !value.retired, !value.refreshRequired, !value.resolutionRequired,
+                  value.pending == nil, value.assetDraft == nil, value.richDraft == nil, value.drafts.isEmpty,
+                  !value.operation.isDispatching, !value.operation.isReconciling,
+                  let observed = value.observation, observed.assetRead != nil,
+                  observed.assetJournalInspected,
+                  (append ? observed.assetAppendCapabilities?.mutationQualified == true
+                          : observed.assetReferenceCapabilities?.mutationQualified == true) else {
+                throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+            }
+            return observed
+        }
+    }
+
+    @MainActor
+    func captureAssetAppend(source: AnyManagedAssetSource, name: String, mime: String, consent: Bool,
+                            base: ManagedAnyCompleteReadObservation) throws -> ManagedAnyCompleteAssetCapture {
+        let current = try assetSelectionBase(append: true)
+        guard let original = base.assetRead else { throw AnyManagedCompleteEditorFailure.staleCapture }
+        try original.requireSameWindow(current.read)
+        let input = try AnyStructuralManagedAssetAppendCapture(read: base.read, objectID: objectId,
+            source: source, name: name, mime: mime, consent: consent)
+        return try captureAsset(.append(input, source), base: base)
+    }
+
+    @MainActor
+    func captureAssetReference(_ operation: AnyStructuralManagedAssetReferenceOperation) throws
+        -> ManagedAnyCompleteAssetCapture {
+        let base = try assetSelectionBase(append: false)
+        let input = try AnyStructuralManagedAssetReferenceCapture(read: base.read,
+            objectID: objectId, operation: operation)
+        if operation.kind != .insert {
+            let key = operation.kind == .move ? "Move" : "Remove"
+            guard let id = operation.original[key]?["BlockID"]?.string,
+                  base.assetRead?.reference(for: id)?.supported == true else {
+                throw AnyManagedCompleteEditorFailure.unsupportedAction("managedAssetSingleLeaf")
+            }
+        }
+        return try captureAsset(.reference(input), base: base)
+    }
+
+    @MainActor
+    private func captureAsset(_ input: ManagedAnyCompleteAssetCapture.Input,
+                              base: ManagedAnyCompleteReadObservation) throws -> ManagedAnyCompleteAssetCapture {
+        try withState { value in
+            guard value.opened, !value.retired, !value.refreshRequired, !value.resolutionRequired,
+                  value.pending == nil, value.assetDraft == nil, value.richDraft == nil, value.drafts.isEmpty,
+                  !value.operation.isDispatching, !value.operation.isReconciling,
+                  value.revision < UInt64(Int64.max) - 1,
+                  let current = value.observation, let read = base.assetRead,
+                  base.reference == reference, base.ownerGeneration == current.ownerGeneration,
+                  ManagedAnyCompleteEvidence.exact(base.engineStartedAt, current.engineStartedAt) else {
+                throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+            }
+            try read.requireSameWindow(current.read)
+            value.revision += 1
+            let capture = ManagedAnyCompleteAssetCapture(base: base, revision: value.revision, input: input)
+            value.assetDraft = capture
+            return capture
+        }
+    }
+
+    @MainActor
+    func dispatchAsset(_ capture: ManagedAnyCompleteAssetCapture,
+                       attempt: ManagedAnyCompleteOperationAdmission.Attempt) async throws
+        -> ManagedAnyCompleteAssetWriteObservation {
+        guard isAssetMode, attempt.kind == .dispatch, readTask == nil else {
+            throw AnyManagedCompleteEditorFailure.unavailable
+        }
+        let admission = try admit(); defer { admission.cancel() }
+        try Task.checkCancellation()
+        try withState { value in
+            guard value.opened, !value.retired, !value.refreshRequired, !value.resolutionRequired,
+                  value.pending == nil, value.assetDraft?.revision == capture.revision,
+                  value.richDraft == nil, value.drafts.isEmpty,
+                  let current = value.observation, let read = capture.base.assetRead else {
+                throw AnyManagedCompleteEditorFailure.unresolvedInput
+            }
+            try read.requireSameWindow(current.read)
+            try value.operation.admit(attempt, sequence: invalidationSequence)
+            value.pending = .init(request: capture.request, capture: nil, assetCapture: capture)
+            value.assetDraft = nil
+        }
+        do {
+            let observed = try await provider.saveAsset(capture)
+            try retainAsset(observed, attempt: attempt)
+            return observed
+        } catch {
+            withState { if $0.operation.owns(attempt) { $0.resolutionRequired = true } }
+            throw error
+        }
+    }
+
+    @MainActor
+    private func retainAsset(_ observed: ManagedAnyCompleteAssetWriteObservation,
+                             attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws {
+        try withState { value in
+            _ = try value.operation.sequence(for: attempt)
+            guard var pending = value.pending else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+            try ManagedAnyCompleteAssetEvidence.requireRetained(observed.retained, request: pending.request)
+            pending.assetRetained = observed.retained
+            switch observed {
+            case .append(let native, _): pending.assetAppend = native; value.lastAssetAppend = native
+            case .reference(let native, _, _): pending.assetReference = native; value.lastAssetReference = native
+            }
+            value.pending = pending
+        }
+    }
+
+    /// Runs only after the original owner's awaited postflight. Appended bytes
+    /// remain unreferenced until a separate user action captures a fresh anchor.
+    @MainActor
+    func acceptAsset(_ observed: ManagedAnyCompleteAssetWriteObservation,
+                     attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws -> Bool {
+        try Task.checkCancellation()
+        let pending = try withState { value -> ManagedAnyCompletePending in
+            guard value.opened, !value.retired, let pending = value.pending else {
+                throw AnyManagedCompleteEditorFailure.retired
+            }
+            _ = try value.operation.sequence(for: attempt)
+            return pending
+        }
+        switch observed {
+        case .append(let native, let retained):
+            let stored = try ManagedAnyCompleteAssetEvidence.storedAppend(native, retained: retained,
+                request: pending.request, reference: reference)
+            if stored != nil {
+                withState { $0.pending = nil; $0.resolutionRequired = false; $0.refreshRequired = true }
+            } else { withState { $0.resolutionRequired = true } }
+            onAssetEvent(.init(reference: reference, operationID: retained.operationID,
+                append: native, referenceOperation: nil, storedUnreferenced: stored))
+            updates.send([.permissions])
+            return stored != nil // Explicitly no onSaved, no placeholder row.
+        case .reference(let native, let retained, let current):
+            guard native.phase == .verifiedProvisional, native.nativeFailure == nil,
+                  native.currentReadError == nil else {
+                withState { $0.resolutionRequired = true }
+                onAssetEvent(.init(reference: reference, operationID: retained.operationID,
+                    append: nil, referenceOperation: native, storedUnreferenced: nil))
+                return false
+            }
+            guard let capture = pending.assetCapture, let current else {
+                // Reopened history is status DATA, not a lost UI draft/ACK.
+                throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+            }
+            try withState { value in
+                if try value.operation.sequence(for: attempt) != invalidationSequence {
+                    guard let invalidated = value.invalidationFrontier,
+                          try ManagedAnyCompleteEvidence.frontier(invalidated) ==
+                              ManagedAnyCompleteEvidence.frontier(current.read.editor.frontier) else {
+                        throw AnyManagedCompleteEditorFailure.staleCapture
+                    }
+                }
+            }
+            let verified = try ManagedAnyCompleteAssetEvidence.requireSaved(native, retained: retained,
+                current: current, capture: capture, reference: reference)
+            try install(current, resolving: retained.operationID, publish: true)
+            withState { $0.pending = nil; $0.resolutionRequired = false }
+            onSaved(.init(reference: reference, operationID: retained.operationID,
+                historicalChangeID: verified.0, nativeReceipt: verified.1,
+                currentRead: verified.2, hasUndispatchedInput: false))
+            if isOpened {
+                onAssetEvent(.init(reference: reference, operationID: retained.operationID,
+                    append: nil, referenceOperation: native, storedUnreferenced: nil))
+            }
+            return true
+        }
+    }
+
+    @MainActor
+    func beginAssetRecovery(operationID: String, attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws {
+        guard isAssetMode, assetPolicy == .originalNativeCapabilities, attempt.kind == .reconciliation,
+              readTask == nil else { throw AnyManagedCompleteEditorFailure.unavailable }
+        try withState { value in
+            guard value.opened, !value.retired, let pending = value.pending,
+                  pending.operationID == operationID,
+                  [AnyStructuralManagedAssetContract.append, AnyStructuralManagedAssetContract.reference]
+                    .contains(pending.request["Contract"]?.string ?? ""),
+                  value.assetDraft == nil, value.richDraft == nil, value.drafts.isEmpty else {
+                throw AnyManagedCompleteEditorFailure.unresolvedInput
+            }
+            try value.operation.admit(attempt, sequence: invalidationSequence)
+        }
+    }
+
+    @MainActor
+    func recoverAsset(operationID: String, action: AnyManagedOriginalAssetRecovery,
+                      attempt: ManagedAnyCompleteOperationAdmission.Attempt) async throws
+        -> ManagedAnyCompleteAssetWriteObservation {
+        guard isAssetMode, assetPolicy == .originalNativeCapabilities, attempt.kind == .reconciliation else {
+            throw AnyManagedCompleteEditorFailure.unavailable
+        }
+        let admission = try admit(); defer { admission.cancel() }
+        let request = try withState { value -> AnyJSON in
+            guard let pending = value.pending, pending.operationID == operationID,
+                  value.assetDraft == nil, value.richDraft == nil, value.drafts.isEmpty else {
+                throw AnyManagedCompleteEditorFailure.unresolvedInput
+            }
+            _ = try value.operation.sequence(for: attempt)
+            return pending.request
+        }
+        let observed = try await provider.recoverAsset(request: request, action: action)
+        try retainAsset(observed, attempt: attempt)
+        return observed
+    }
 
     private func requireWriter(_ capabilities: AnyStructuralCompleteWindowCapabilities) throws {
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
@@ -163,6 +395,14 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     }
 
     private func requireObservationWriter(_ observed: ManagedAnyCompleteReadObservation) throws {
+        if isAssetMode {
+            guard assetPolicy == .originalNativeCapabilities, observed.assetRead != nil,
+                  observed.assetAppendCapabilities?.mutationQualified == true ||
+                    observed.assetReferenceCapabilities?.mutationQualified == true else {
+                throw AnyStructuralEditorError.unqualifiedRuntime
+            }
+            return
+        }
         guard isRichMode else { return try requireWriter(observed.capabilities) }
         guard let rich = observed.richCapabilities, observed.richRead != nil else {
             throw AnyManagedCompleteEditorFailure.unavailable
@@ -404,7 +644,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     var permissions: ObjectPermissions {
         let ready = withState { value in
-            value.opened && !value.retired && !value.editableIDs.isEmpty &&
+            value.opened && !value.retired && (isAssetMode || !value.editableIDs.isEmpty) &&
                 (value.operation.isDispatching || value.operation.isReconciling ||
                     (!value.refreshRequired && !value.resolutionRequired && value.pending == nil)) &&
                 value.observation.map { (try? requireObservationWriter($0)) != nil } == true
@@ -416,7 +656,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     @MainActor
     func isTextRowReadOnly(_ blockID: String) -> Bool {
-        !permissions.canEditBlocks || !editableBlockIDs.contains(blockID) ||
+        isAssetMode || !permissions.canEditBlocks || !editableBlockIDs.contains(blockID) ||
             withState { $0.pending != nil || $0.operation.isDispatching || $0.operation.isReconciling ||
                 $0.richDraft.map { !$0.isBodyInput } == true ||
                 $0.drafts.values.contains { $0.action != .edit } }
@@ -438,7 +678,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     @MainActor
     func capture(_ input: EditorCapturedTextInput,
                  action: AnyStructuralKeyboardAction = .edit) throws -> ManagedAnyCompleteCapture {
-        guard !isRichMode else { throw AnyManagedCompleteEditorFailure.unsupportedAction("richKeyboardGrammar") }
+        guard !isRichMode, !isAssetMode else { throw AnyManagedCompleteEditorFailure.unsupportedAction("separateCapturedGrammar") }
         guard ManagedAnyCompleteEvidence.exact(input.contextID, objectId) else {
             throw AnyManagedCompleteEditorFailure.wrongDocument
         }
@@ -718,7 +958,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     @MainActor
     func refreshFromNative() async throws {
-        guard withState({ $0.pending == nil && $0.drafts.isEmpty && $0.richDraft == nil && !$0.operation.isDispatching && !$0.operation.isReconciling }) else {
+        guard withState({ $0.pending == nil && $0.drafts.isEmpty && $0.richDraft == nil && $0.assetDraft == nil && !$0.operation.isDispatching && !$0.operation.isReconciling }) else {
             throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
         }
         while true {
@@ -736,7 +976,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                         let observed = try await provider.read()
                         try Task.checkCancellation()
                         guard sequence == invalidationSequence else { return }
-                        guard withState({ $0.pending == nil && $0.drafts.isEmpty && $0.richDraft == nil }) else {
+                        guard withState({ $0.pending == nil && $0.drafts.isEmpty && $0.richDraft == nil && $0.assetDraft == nil }) else {
                             throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
                         }
                         try install(observed, resolving: nil, publish: true)
@@ -775,7 +1015,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         let mayRead = withState { value -> Bool in
             value.refreshRequired = true
             value.invalidationFrontier = observed.nativeFrontier
-            return value.pending == nil && value.drafts.isEmpty && value.richDraft == nil && !value.operation.isDispatching && !value.operation.isReconciling
+            return value.pending == nil && value.drafts.isEmpty && value.richDraft == nil && value.assetDraft == nil && !value.operation.isDispatching && !value.operation.isReconciling
         }
         if mayRead { try await refreshFromNative() }
         else { updates.send([.permissions]) }
@@ -813,7 +1053,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     @MainActor
     func close() async throws {
-        guard withState({ $0.pending == nil && $0.drafts.isEmpty && $0.richDraft == nil }) else {
+        guard withState({ $0.pending == nil && $0.drafts.isEmpty && $0.richDraft == nil && $0.assetDraft == nil }) else {
             throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
         }
         retire(); readTask?.task.cancel()
@@ -838,7 +1078,11 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                         originalMarks: try capture.visibleInput?.value.marks.serializedData(),
                         selectionUTF16: capture.visibleInput?.selection, isComposing: capture.isComposing)
                 }, retainedRichInput: value.pending?.richRetained,
-                lastRichObservation: value.lastRichObservation)
+                lastRichObservation: value.lastRichObservation,
+                assetRead: value.observation?.assetRead, assetDraft: value.assetDraft?.publicDraft,
+                retainedAssetInput: value.pending?.assetRetained,
+                lastAssetAppend: value.lastAssetAppend, lastAssetReference: value.lastAssetReference,
+                assetJournalInspected: value.observation?.assetJournalInspected ?? false)
         }
     }
 
@@ -856,7 +1100,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                          resolving operationID: String?, publish: Bool) throws {
         guard observed.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
         let projection = try ManagedAnyCompleteProjection(read: observed.read,
-            reference: reference, title: displayTitle, richRead: observed.richRead)
+            reference: reference, title: displayTitle, richRead: observed.richRead, assetRead: observed.assetRead)
         try withState { value in
             guard !value.retired else { throw AnyManagedCompleteEditorFailure.retired }
             if let old = value.observation {
@@ -870,6 +1114,9 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                 guard value.pending?.operationID == operationID else {
                     throw AnyManagedCompleteEditorFailure.unresolvedInput
                 }
+            } else if let retained = observed.assetPending {
+                value.pending = .init(request: retained.capture, capture: nil, assetRetained: retained)
+                value.resolutionRequired = true
             } else if let retained = observed.richPending {
                 value.pending = .init(request: retained.request, capture: nil, richRetained: retained)
                 value.resolutionRequired = true
@@ -878,7 +1125,9 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                 value.resolutionRequired = true
             }
             value.observation = observed
-            value.editableIDs = projection.editableIDs
+            value.editableIDs = isAssetMode
+                ? (observed.assetReferenceCapabilities?.mutationQualified == true ? projection.assetIDs : [])
+                : projection.editableIDs
             value.opened = true; value.refreshRequired = false; value.invalidationFrontier = nil
             if publish {
                 let ids = Set(projection.information.map(\.id))

@@ -10,8 +10,8 @@ struct BlockFileMediaData: Hashable {
 
 final class BlockFileView: UIView, BlockContentView {
 
-    @Injected(\.openedDocumentProvider)
-    private var documentService: any OpenedDocumentsProviderProtocol
+    // Resolve only when an actual legacy configuration is delivered.
+    private var documentService: any OpenedDocumentsProviderProtocol { Container.shared.openedDocumentProvider() }
     
     private var document: (any BaseDocumentProtocol)?
     private var targetObjectId: String?
@@ -28,13 +28,23 @@ final class BlockFileView: UIView, BlockContentView {
     }
 
     func update(with configuration: BlockFileConfiguration) {
-       if document?.objectId != configuration.data.documentId {
-           document = documentService.document(objectId: configuration.data.documentId, spaceId: configuration.data.spaceId)
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let row = configuration.managedRow {
+            cancellable?.cancel(); cancellable = nil; document = nil; targetObjectId = nil
+            titleView.text = row.name
+            imageView.image = UIImage(asset: FileIconBuilder.convert(mime: row.mime, fileName: row.name))
+            sizeView.text = ByteCountFormatter.fileFormatter.string(fromByteCount: row.size)
+            return
+        }
+        #endif
+        guard let data = configuration.data else { return }
+        if document?.objectId != data.documentId {
+           document = documentService.document(objectId: data.documentId, spaceId: data.spaceId)
         }
         
-        if targetObjectId != configuration.data.targetObjectId {
-            targetObjectId = configuration.data.targetObjectId
-            cancellable = document?.targetDetailsPublisher(targetObjectId: configuration.data.targetObjectId)
+        if targetObjectId != data.targetObjectId {
+            targetObjectId = data.targetObjectId
+            cancellable = document?.targetDetailsPublisher(targetObjectId: data.targetObjectId)
                 .sinkOnMain { [weak self] fileDetails in
                     self?.handle(fileDetails: fileDetails)
                 }

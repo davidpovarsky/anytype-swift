@@ -7,8 +7,20 @@ import AnytypeCore
 final class BlockImageViewModel: BlockViewModelProtocol {
     typealias Action<T> = (_ arg: T) -> Void
     
-    @Injected(\.openedDocumentProvider)
-    private var documentService: any OpenedDocumentsProviderProtocol
+    private var documentService: any OpenedDocumentsProviderProtocol { Container.shared.openedDocumentProvider() }
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    private var managedMedia: (any EditorManagedAssetMediaServices)?
+    private var managedPreview: ((ManagedAnyAssetRow, UIImageView?) -> Void)?
+
+    init(documentId: String, spaceId: String, blockInformationProvider: BlockModelInfomationProvider,
+         managedMedia: any EditorManagedAssetMediaServices,
+         onPreview: @escaping (ManagedAnyAssetRow, UIImageView?) -> Void) {
+        self.documentId = documentId; self.spaceId = spaceId
+        self.blockInformationProvider = blockInformationProvider
+        self.managedMedia = managedMedia; managedPreview = onPreview
+        showIconPicker = { _ in }; onImageOpen = nil
+    }
+    #endif
     
     let className = "BlockImageViewModel"
     
@@ -47,6 +59,17 @@ final class BlockImageViewModel: BlockViewModelProtocol {
     }
     
     func makeContentConfiguration(maxWidth: CGFloat) -> any UIContentConfiguration {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedMedia {
+            guard let row = managedMedia.row(blockID: info.id), row.value.presentation == .image else {
+                return UnsupportedBlockViewModel(info: info).makeContentConfiguration(maxWidth: maxWidth)
+            }
+            return BlockImageConfiguration(blockId: info.id, maxWidth: maxWidth, alignment: info.horizontalAlignment,
+                managedRow: row, managedMedia: managedMedia, imageViewTapHandler: didTapOpenImage).cellBlockConfiguration(
+                    dragConfiguration: .init(id: info.id),
+                    styleConfiguration: CellStyleConfiguration(backgroundColor: info.backgroundColor?.backgroundColor.color))
+        }
+        #endif
         guard let fileData else {
             anytypeAssertionFailure("UnsupportedBlockViewModel has wrong content type")
             return UnsupportedBlockViewModel(info: info).makeContentConfiguration(maxWidth: maxWidth)
@@ -84,6 +107,12 @@ final class BlockImageViewModel: BlockViewModelProtocol {
     }
 
     func didSelectRowInTableView(editorEditingState: EditorEditingState) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedMedia {
+            guard let row = managedMedia.row(blockID: info.id) else { managedMedia.refuse("staleImageRow"); return }
+            managedPreview?(row, nil); return
+        }
+        #endif
         guard let fileData else { return }
         switch fileData.state {
         case .empty, .error:
@@ -95,6 +124,12 @@ final class BlockImageViewModel: BlockViewModelProtocol {
     }
     
     private func didTapOpenImage(_ sender: UIImageView) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedMedia {
+            guard let row = managedMedia.row(blockID: info.id) else { managedMedia.refuse("staleImageRow"); return }
+            managedPreview?(row, sender); return
+        }
+        #endif
         guard let fileData else { return }
         let document = documentService.document(objectId: documentId, spaceId: spaceId)
         guard let fileDetails = document.targetFileDetails(targetObjectId: fileData.metadata.targetObjectId) else {

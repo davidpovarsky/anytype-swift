@@ -24,6 +24,15 @@ final class AnytypePreviewController: QLPreviewController {
     
     private var observation: NSKeyValueObservation?
     private var previewItemIndexInitialOpen = true
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    private var managedItem: ManagedAnyAssetPreviewItem?
+
+    convenience init(managedItem: ManagedAnyAssetPreviewItem, sourceView: UIView?) {
+        self.init(with: [], sourceView: sourceView, route: nil)
+        self.managedItem = managedItem
+        managedItem.controller = self
+    }
+    #endif
 
     init(
         with items: [PreviewRemoteItem],
@@ -99,11 +108,17 @@ extension AnytypePreviewController: QLPreviewControllerDataSource, @preconcurren
     }
 
     func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if managedItem != nil { return 1 }
+        #endif
         return items.count
     }
 
     func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> any QLPreviewItem {
-        items[index]
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedItem { return managedItem }
+        #endif
+        return items[index]
     }
 
     // MARK: - QLPreviewControllerDelegate
@@ -113,14 +128,26 @@ extension AnytypePreviewController: QLPreviewControllerDataSource, @preconcurren
     }
 
     func previewController(_ controller: QLPreviewController, didUpdateContentsOf previewItem: any QLPreviewItem) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        guard managedItem == nil else { return }
+        #endif
         previewItem.previewItemURL.map(onContentChanged)
     }
 
     func previewController(_ controller: QLPreviewController, didSaveEditedCopyOf previewItem: any QLPreviewItem, at modifiedContentsURL: URL) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        guard managedItem == nil else { return }
+        #endif
         onContentChanged(modifiedContentsURL)
     }
 
     func previewController(_ controller: QLPreviewController, transitionViewFor item: any QLPreviewItem) -> UIView? {
         sourceView
     }
+
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    func previewControllerDidDismiss(_ controller: QLPreviewController) {
+        managedItem?.finish()
+    }
+    #endif
 }

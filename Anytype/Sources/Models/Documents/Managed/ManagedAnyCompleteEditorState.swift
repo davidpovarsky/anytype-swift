@@ -26,7 +26,8 @@ public struct AnyManagedCompleteEditorDraft: Sendable {
     public let revision: UInt64
 }
 
-/// A current verified local-native keyboard save. It does not claim remote/global
+/// A current verified local-native document save. Asset byte append alone is
+/// never a document save. It does not claim remote/global
 /// convergence or that a later visible draft has also been saved.
 public struct AnyManagedCompleteEditorSaved: Sendable {
     public let reference: UnifiedDocumentReference
@@ -51,6 +52,13 @@ public struct AnyManagedCompleteEditorRetainedState: Sendable {
     public let richDraft: AnyManagedCompleteRichEditorDraft?
     public let retainedRichInput: AnyStructuralRichRetainedInput?
     public let lastRichObservation: AnyStructuralRichOperationObservation?
+    public let assetRead: AnyStructuralManagedAssetReferenceRead?
+    public let assetDraft: AnyManagedCompleteAssetDraft?
+    public let retainedAssetInput: AnyStructuralManagedAssetRetainedInput?
+    public let lastAssetAppend: AnyStructuralManagedAssetAppendObservation?
+    public let lastAssetReference: AnyStructuralManagedAssetReferenceObservation?
+    /// False in read-only mode: no writable Store was borrowed to inspect it.
+    public let assetJournalInspected: Bool
 }
 
 struct ManagedAnyCompleteReadObservation: Sendable {
@@ -64,17 +72,30 @@ struct ManagedAnyCompleteReadObservation: Sendable {
     let richRead: AnyStructuralRichReadObservation?
     let richCapabilities: AnyStructuralRichCapabilities?
     let richPending: AnyStructuralRichRetainedInput?
+    let assetRead: AnyStructuralManagedAssetReferenceRead?
+    let assetAppendCapabilities: AnyStructuralManagedAssetAppendCapabilities?
+    let assetReferenceCapabilities: AnyStructuralManagedAssetReferenceCapabilities?
+    let assetPending: AnyStructuralManagedAssetRetainedInput?
+    let assetJournalInspected: Bool
 
     init(reference: UnifiedDocumentReference, ownerGeneration: UUID, engineStartedAt: String,
          networkID: String, capabilities: AnyStructuralCompleteWindowCapabilities,
          read: AnyTorahQuoteRead, pending: AnyStructuralCompleteRetainedInput?,
          richRead: AnyStructuralRichReadObservation? = nil,
          richCapabilities: AnyStructuralRichCapabilities? = nil,
-         richPending: AnyStructuralRichRetainedInput? = nil) {
+         richPending: AnyStructuralRichRetainedInput? = nil,
+         assetRead: AnyStructuralManagedAssetReferenceRead? = nil,
+         assetAppendCapabilities: AnyStructuralManagedAssetAppendCapabilities? = nil,
+         assetReferenceCapabilities: AnyStructuralManagedAssetReferenceCapabilities? = nil,
+         assetPending: AnyStructuralManagedAssetRetainedInput? = nil,
+         assetJournalInspected: Bool = false) {
         self.reference = reference; self.ownerGeneration = ownerGeneration
         self.engineStartedAt = engineStartedAt; self.networkID = networkID
         self.capabilities = capabilities; self.read = read; self.pending = pending
         self.richRead = richRead; self.richCapabilities = richCapabilities; self.richPending = richPending
+        self.assetRead = assetRead; self.assetAppendCapabilities = assetAppendCapabilities
+        self.assetReferenceCapabilities = assetReferenceCapabilities; self.assetPending = assetPending
+        self.assetJournalInspected = assetJournalInspected
     }
 }
 
@@ -111,9 +132,14 @@ struct ManagedAnyCompletePending: Sendable {
     var richCapture: ManagedAnyCompleteRichCapture?
     var richRetained: AnyStructuralRichRetainedInput?
     var richObservation: AnyStructuralRichOperationObservation?
+    var assetCapture: ManagedAnyCompleteAssetCapture?
+    var assetRetained: AnyStructuralManagedAssetRetainedInput?
+    var assetAppend: AnyStructuralManagedAssetAppendObservation?
+    var assetReference: AnyStructuralManagedAssetReferenceObservation?
 
     var operationID: String? {
-        request["Contract"]?.string == AnyStructuralRichContract.contract
+        [AnyStructuralRichContract.contract, AnyStructuralManagedAssetContract.append,
+         AnyStructuralManagedAssetContract.reference].contains(request["Contract"]?.string ?? "")
             ? request["OperationID"]?.string : request["Request"]?["OperationID"]?.string
     }
 }

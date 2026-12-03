@@ -14,8 +14,20 @@ final class BlockFileViewModel: BlockViewModelProtocol {
     let showFilePicker: (String) -> ()
     let onFileOpen: (ScreenData) -> ()
     
-    @Injected(\.openedDocumentProvider)
-    private var documentService: any OpenedDocumentsProviderProtocol
+    private var documentService: any OpenedDocumentsProviderProtocol { Container.shared.openedDocumentProvider() }
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    private var managedMedia: (any EditorManagedAssetMediaServices)?
+    private var managedPreview: ((ManagedAnyAssetRow) -> Void)?
+
+    init(informationProvider: BlockModelInfomationProvider, documentId: String, spaceId: String,
+         managedMedia: any EditorManagedAssetMediaServices,
+         onPreview: @escaping (ManagedAnyAssetRow) -> Void) {
+        self.informationProvider = informationProvider; self.documentId = documentId; self.spaceId = spaceId
+        self.managedMedia = managedMedia; managedPreview = onPreview
+        showFilePicker = { _ in }; onFileOpen = { _ in }
+        // No Heart document/provider resolution in this constructor.
+    }
+    #endif
     
     private var document: (any BaseDocumentProtocol)?
     
@@ -35,6 +47,12 @@ final class BlockFileViewModel: BlockViewModelProtocol {
     }
 
     func didSelectRowInTableView(editorEditingState: EditorEditingState) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedMedia {
+            guard let row = managedMedia.row(blockID: info.id) else { managedMedia.refuse("staleFileRow"); return }
+            managedPreview?(row); return
+        }
+        #endif
         guard case let .file(fileData) = info.content else { return }
         switch fileData.state {
         case .done:
@@ -52,6 +70,16 @@ final class BlockFileViewModel: BlockViewModelProtocol {
     }
     
     func makeContentConfiguration(maxWidth width: CGFloat) -> any UIContentConfiguration {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedMedia {
+            guard let row = managedMedia.row(blockID: info.id) else {
+                return UnsupportedBlockViewModel(info: info).makeContentConfiguration(maxWidth: width)
+            }
+            return BlockFileConfiguration(managedRow: row).cellBlockConfiguration(
+                dragConfiguration: .init(id: info.id),
+                styleConfiguration: CellStyleConfiguration(backgroundColor: info.backgroundColor?.backgroundColor.color))
+        }
+        #endif
         guard case let .file(fileData) = info.content else {
             anytypeAssertionFailure("BlockFileViewModel has wrong info.content")
             return UnsupportedBlockViewModel(info: info).makeContentConfiguration(maxWidth: width)

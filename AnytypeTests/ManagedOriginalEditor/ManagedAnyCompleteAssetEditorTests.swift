@@ -1,0 +1,380 @@
+#if PINKHA_MANAGED_ORIGINAL_EDITOR
+import Combine
+import Foundation
+import QuickLook
+import UIKit
+import XCTest
+import PinkhaAnyEngine
+@testable import PinkhaAnyHost
+import Services
+import UnifiedDocumentsSDK
+@testable import PinkhaAnyOriginalEditor
+
+/// Component tests of the actual original view models, view/preview lifecycle,
+/// immutable selection, and original document owner. The typed rows below are
+/// explicitly synthetic presentation DATA. No engine, Store, native ACK, writer
+/// capability or document-saved event is supplied by this test fixture.
+@MainActor
+final class ManagedAnyCompleteAssetEditorTests: XCTestCase {
+    func testOriginalFileAndImageModelsUseTypedRowsWithoutHeartFileIdentities() throws {
+        for presentation in [AnyStructuralManagedAssetPresentation.file, .pdf, .image] {
+            let f = try AssetViewData(presentation: presentation)
+            let document = AssetViewDocument(reference: f.observed.reference)
+            let owner = try EditorDocumentWriteOwner(data: .init(objectId: document.objectId,
+                spaceId: document.spaceId), lifetimeDocument: document)
+            let media = AssetPresentationServices(row: f.row, document: document, owner: owner)
+            let projection = try ManagedAnyCompleteProjection(read: f.read.window,
+                reference: f.observed.reference, title: "Asset component", assetRead: f.read)
+            let info = try XCTUnwrap(projection.children.first { $0.id == f.row.blockID })
+            XCTAssertEqual(info.content, .unsupported, "Do not impersonate a Heart BlockFile")
+            XCTAssertEqual(projection.assetIDs, [f.row.blockID])
+            XCTAssertTrue(projection.editableIDs.isEmpty)
+            XCTAssertEqual(projection.retainedRead.editor.blocks.map(\.canonicalContent),
+                           f.read.window.editor.blocks.map(\.canonicalContent))
+            let provider = BlockModelInfomationProvider(document: document, info: info,
+                                                        publicationLifetime: document.editorWriteLifetime)
+            var previews: [ManagedAnyAssetRow] = []
+            if presentation == .image {
+                let model = BlockImageViewModel(documentId: document.objectId, spaceId: document.spaceId,
+                    blockInformationProvider: provider, managedMedia: media,
+                    onPreview: { row, _ in previews.append(row) })
+                XCTAssertNil(model.fileData)
+                _ = model.makeContentConfiguration(maxWidth: 320)
+                model.didSelectRowInTableView(editorEditingState: .readonly)
+                XCTAssertEqual(previews, [f.row])
+                document.editorWriteLifetime.markUnavailable()
+                model.didSelectRowInTableView(editorEditingState: .readonly)
+            } else {
+                let model = BlockFileViewModel(informationProvider: provider, documentId: document.objectId,
+                    spaceId: document.spaceId, managedMedia: media, onPreview: { previews.append($0) })
+                _ = model.makeContentConfiguration(maxWidth: 320)
+                model.didSelectRowInTableView(editorEditingState: .readonly)
+                XCTAssertEqual(previews, [f.row])
+                let configuration = BlockFileConfiguration(managedRow: f.row)
+                XCTAssertNil(configuration.data)
+                let view = BlockFileView(frame: .zero)
+                view.update(with: configuration)
+                XCTAssertEqual(Data((view.titleView.text ?? "").utf8), Data(f.row.name.utf8))
+                XCTAssertEqual(view.sizeView.text, ByteCountFormatter.fileFormatter.string(fromByteCount: f.row.size))
+                document.editorWriteLifetime.markUnavailable()
+                model.didSelectRowInTableView(editorEditingState: .readonly)
+            }
+            XCTAssertEqual(previews.count, 1, "The retained row cannot open after owner revocation")
+            XCTAssertEqual(media.refusals.count, 1)
+            XCTAssertTrue(owner.isRetired)
+            XCTAssertEqual(owner.pendingOperationCount, 0)
+            XCTAssertFalse(media.canAppend)
+        }
+    }
+
+    func testOriginalImageViewRejectsLateContentAfterOwnerRevocation() async throws {
+        let f = try AssetViewData(presentation: .image)
+        let document = AssetViewDocument(reference: f.observed.reference)
+        let owner = try EditorDocumentWriteOwner(data: .init(objectId: document.objectId,
+            spaceId: document.spaceId), lifetimeDocument: document)
+        let media = AssetPresentationServices(row: f.row, document: document, owner: owner)
+        let started = expectation(description: "Original image view requested content")
+        media.imageStarted = started
+        let view = BlockImageContentView(frame: .zero)
+        let configuration = BlockImageConfiguration(blockId: f.row.blockID, maxWidth: 320,
+            alignment: .left, managedRow: f.row, managedMedia: media, imageViewTapHandler: { _ in })
+        XCTAssertNil(configuration.fileData)
+        view.update(with: configuration)
+        await fulfillment(of: [started], timeout: 1)
+        let imageView = try XCTUnwrap(view.subviews.compactMap { $0 as? UIImageView }.first)
+        document.editorWriteLifetime.markUnavailable()
+        media.invalidation.send(())
+        let returned = expectation(description: "Admitted presentation read returned")
+        media.imageReturned = returned
+        media.finishImage(UIImage())
+        await fulfillment(of: [returned], timeout: 1)
+        await Task.yield()
+        XCTAssertTrue(media.imageFinished)
+        XCTAssertNil(imageView.image)
+        XCTAssertNil(media.row(blockID: f.row.blockID))
+        XCTAssertTrue(view.gestureRecognizers?.allSatisfy { !$0.isEnabled } ?? false)
+        XCTAssertTrue(media.errors.isEmpty, "Cancellation is not a fabricated saved failure")
+    }
+
+    func testOriginalOwnerDrainsAdmittedReadButRejectsPostRevocationDelivery() async throws {
+        let f = try AssetViewData(presentation: .pdf)
+        let document = AssetViewDocument(reference: f.observed.reference)
+        let owner = try EditorDocumentWriteOwner(data: .init(objectId: document.objectId,
+            spaceId: document.spaceId), lifetimeDocument: document)
+        let entered = expectation(description: "Original owner admitted the read")
+        let gate = AssetReadGate(entered: entered)
+        let task = Task { @MainActor in
+            try await owner.performRead(contextId: document.objectId, spaceId: document.spaceId) {
+                await gate.read()
+            }
+        }
+        await fulfillment(of: [entered], timeout: 1)
+        XCTAssertEqual(owner.pendingOperationCount, 1)
+        let closing = document.editorWriteLifetime.beginClosing()
+        XCTAssertThrowsError(try owner.validateDocument(document))
+        XCTAssertFalse(owner.isDrained, "Revocation does not erase admitted original work")
+        gate.finish(Data("late content".utf8))
+        do { _ = try await task.value; XCTFail("A retired owner must reject content delivery") }
+        catch { XCTAssertEqual(error as? EditorDocumentWriteError, .completedWithoutOwnership(.retired)) }
+        XCTAssertTrue(owner.isDrained)
+        XCTAssertEqual(owner.pendingOperationCount, 0)
+        closing.cancel()
+        XCTAssertThrowsError(try owner.validateDocument(document), "Closing completion cannot revive the old generation")
+    }
+
+    func testOriginalSelectionIsRetainedOnceAndAppendRemainsSeparateFromReference() async throws {
+        let f = try AssetViewData(presentation: .pdf)
+        let directory = try privateDirectory(); defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("selected.pdf")
+        let original = Data("first selected bytes\u{0}e\u{301}".utf8)
+        try original.write(to: url, options: .withoutOverwriting)
+        let source = try await AnyManagedAssetSource.read(fileURL: url)
+        let input = try AnyStructuralManagedAssetAppendCapture(read: f.read.window,
+            objectID: f.observed.reference.nativeObjectID, source: source,
+            name: "מסמך e\u{301}.pdf", mime: "application/pdf", consent: true)
+        let capture = ManagedAnyCompleteAssetCapture(base: f.observed, revision: 7, input: .append(input, source))
+        try Data("later file contents".utf8).write(to: url)
+        XCTAssertEqual(source.copyContents(), original)
+        XCTAssertEqual(capture.publicDraft.contentSize, Int64(original.count))
+        XCTAssertEqual(capture.publicDraft.contentSHA256, AnyContentDigest.sha256(original))
+        XCTAssertEqual(capture.publicDraft.request, input.request)
+        XCTAssertEqual(capture.publicDraft.request["Contract"]?.string, AnyStructuralManagedAssetContract.append)
+        XCTAssertNil(capture.publicDraft.request["Operation"], "Appending has no implicit editor reference")
+        XCTAssertEqual(capture.publicDraft.revision, 7)
+        let reference = try AnyStructuralManagedAssetReferenceOperation.insert(f.row.value.assetRecord,
+            presentation: .pdf, relativeTo: f.otherBlockID, placement: .after)
+        let separate = try AnyStructuralManagedAssetReferenceCapture(read: f.read.window,
+            objectID: f.observed.reference.nativeObjectID, operation: reference)
+        XCTAssertNotEqual(separate.operationID, input.operationID)
+        XCTAssertEqual(separate.request["Contract"]?.string, AnyStructuralManagedAssetContract.reference)
+        XCTAssertFalse(f.observed.capabilities.runtimeQualified)
+        XCTAssertFalse(f.observed.capabilities.keyboardActivated)
+        XCTAssertFalse(f.observed.assetJournalInspected)
+    }
+
+    func testPreviewUsesOriginalQuickLookAndRemovesOnlyItsUnchangedPrivateCopy() async throws {
+        let directory = try privateDirectory(); defer { try? FileManager.default.removeItem(at: directory) }
+        let original = Data("bounded presentation bytes".utf8)
+        let url = directory.appendingPathComponent(UUID().uuidString + ".pdf")
+        try original.write(to: url, options: .withoutOverwriting)
+        let item = try ManagedAnyAssetPreviewItem(url: url, directory: directory,
+            title: "מסמך e\u{301}.pdf", digest: AnyContentDigest.sha256(original))
+        var finishes = 0; item.onFinish = { finishes += 1 }
+        let controller = AnytypePreviewController(managedItem: item, sourceView: nil)
+        XCTAssertEqual(controller.numberOfPreviewItems(in: controller), 1)
+        XCTAssertTrue(controller.previewController(controller, previewItemAt: 0) === item)
+        XCTAssertEqual(item.previewItemURL, url)
+        XCTAssertEqual(item.previewItemTitle, "מסמך e\u{301}.pdf")
+        XCTAssertEqual(controller.previewController(controller, editingModeFor: item), .disabled)
+        controller.previewControllerDidDismiss(controller)
+        await item.close()
+        XCTAssertEqual(finishes, 1)
+        XCTAssertNil(item.previewItemURL)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
+
+        let changedURL = directory.appendingPathComponent(UUID().uuidString + ".pdf")
+        try original.write(to: changedURL, options: .withoutOverwriting)
+        let changed = try ManagedAnyAssetPreviewItem(url: changedURL, directory: directory,
+            title: "retained", digest: AnyContentDigest.sha256(original))
+        let replacement = Data("changed bytes must remain".utf8)
+        try replacement.write(to: changedURL)
+        changed.finish()
+        XCTAssertEqual(try Data(contentsOf: changedURL), replacement)
+        XCTAssertNil(changed.previewItemURL)
+
+        let replacedURL = directory.appendingPathComponent(UUID().uuidString + ".pdf")
+        try original.write(to: replacedURL, options: .withoutOverwriting)
+        let replaced = try ManagedAnyAssetPreviewItem(url: replacedURL, directory: directory,
+            title: "original inode", digest: AnyContentDigest.sha256(original))
+        let retainedOld = directory.appendingPathComponent(UUID().uuidString + ".retained")
+        try FileManager.default.moveItem(at: replacedURL, to: retainedOld)
+        try original.write(to: replacedURL, options: .withoutOverwriting)
+        replaced.finish()
+        XCTAssertEqual(try Data(contentsOf: replacedURL), original,
+                       "Equal bytes on another inode are not the owned presentation copy")
+        XCTAssertEqual(try Data(contentsOf: retainedOld), original)
+    }
+
+    func testTypedAssetPresentationRequiresExactWindowScopeAndGeneration() throws {
+        let f = try AssetViewData(presentation: .pdf)
+        let actual = try XCTUnwrap(f.read.reference(for: f.row.blockID))
+        var wrong = try XCTUnwrap(actual.original.object)
+        wrong["BlockID"] = .string(f.otherBlockID)
+        XCTAssertThrowsError(try AnyStructuralManagedAssetReferenceReadRow(.object(wrong),
+            block: XCTUnwrap(f.read.window.editor.block(f.row.blockID)),
+            workspace: f.workspace, objectID: f.observed.reference.nativeObjectID))
+        let anotherGeneration = ManagedAnyCompleteReadObservation(reference: f.observed.reference,
+            ownerGeneration: UUID(), engineStartedAt: f.observed.engineStartedAt,
+            networkID: f.observed.networkID, capabilities: f.observed.capabilities,
+            read: f.read.window, pending: nil, assetRead: f.read)
+        let later = try ManagedAnyAssetRow(observed: anotherGeneration, row: actual)
+        XCTAssertNotEqual(later, f.row)
+        XCTAssertNotEqual(later.identity, f.row.identity)
+        XCTAssertEqual(Data(later.blockID.utf8), Data(f.row.blockID.utf8))
+        let wrongScope = try UnifiedDocumentScope(accountID: "other-account", workspaceID: "component",
+                                                  spaceID: f.workspace.spaceID)
+        let wrongReference = try UnifiedDocumentReference(scope: wrongScope, logicalID: UUID(),
+            nativeObjectID: f.observed.reference.nativeObjectID)
+        XCTAssertThrowsError(try ManagedAnyCompleteAssetEvidence.requireScope(f.row.value.assetRecord,
+                                                                             reference: wrongReference))
+    }
+
+    private func privateDirectory() throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("asset-view-unit-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
+                                                 attributes: [.posixPermissions: 0o700])
+        return url
+    }
+}
+
+/// Test presentation dependency only. It cannot construct or invoke a Store,
+/// append, reference command, transport, journal or native success observation.
+@MainActor
+private final class AssetPresentationServices: EditorManagedAssetMediaServices {
+    let selected: ManagedAnyAssetRow
+    let document: AssetViewDocument
+    let owner: EditorDocumentWriteOwner
+    let invalidation = PassthroughSubject<Void, Never>()
+    var invalidated: AnyPublisher<Void, Never> { invalidation.eraseToAnyPublisher() }
+    let canAppend = false
+    var refusals: [String] = []
+    var errors: [any Error] = []
+    var imageStarted: XCTestExpectation?
+    var imageReturned: XCTestExpectation?
+    var imageFinished = false
+    private var imageContinuation: CheckedContinuation<UIImage, Never>?
+    init(row: ManagedAnyAssetRow, document: AssetViewDocument, owner: EditorDocumentWriteOwner) {
+        selected = row; self.document = document; self.owner = owner
+    }
+    func row(blockID: String) -> ManagedAnyAssetRow? {
+        guard (try? owner.validateDocument(document)) != nil,
+              ManagedAnyCompleteEvidence.exact(blockID, selected.blockID) else { return nil }
+        return selected
+    }
+    func image(for row: ManagedAnyAssetRow) async throws -> UIImage {
+        defer { imageFinished = true; imageReturned?.fulfill() }
+        return await withCheckedContinuation { continuation in
+            imageContinuation = continuation; imageStarted?.fulfill()
+        }
+    }
+    func finishImage(_ value: UIImage) { let next = imageContinuation; imageContinuation = nil; next?.resume(returning: value) }
+    func preview(for row: ManagedAnyAssetRow) async throws -> ManagedAnyAssetPreviewItem { throw AnyManagedCompleteEditorFailure.unavailable }
+    func append(fileURL: URL, name: String, mime: String, consent: Bool) async throws { throw AnyManagedCompleteEditorFailure.unavailable }
+    func captureRemove(blockIDs: [String]) throws -> EditorCapturedAssetSubmission { throw AnyManagedCompleteEditorFailure.unavailable }
+    func captureMove(blockIDs: [String], targetContextID: String, targetID: String,
+                     position: BlockPosition) throws -> EditorCapturedAssetSubmission { throw AnyManagedCompleteEditorFailure.unavailable }
+    func trackTask(_ task: Task<Void, any Error>) { task.cancel() }
+    func refuse(_ action: String) { refusals.append(action) }
+    func report(_ error: any Error) { errors.append(error) }
+}
+
+@MainActor
+private final class AssetReadGate {
+    let entered: XCTestExpectation
+    private var continuation: CheckedContinuation<Data, Never>?
+    init(entered: XCTestExpectation) { self.entered = entered }
+    func read() async -> Data {
+        await withCheckedContinuation { continuation in self.continuation = continuation; entered.fulfill() }
+    }
+    func finish(_ value: Data) { let next = continuation; continuation = nil; next?.resume(returning: value) }
+}
+
+/// No service or engine: only the original owner's BaseDocument contract. The
+/// real lifetime/owner classes above perform admission, retirement and drain.
+private final class AssetViewDocument: BaseDocumentProtocol, EditorDocumentWriteLifetimeProviding, @unchecked Sendable {
+    let objectId: String, spaceId: String
+    let mode: DocumentMode = .handling
+    let infoContainer: any InfoContainerProtocol = InfoContainer()
+    let detailsStorage = ObjectDetailsStorage()
+    let editorWriteLifetime = EditorDocumentWriteLifetime()
+    let children: [BlockInformation] = []
+    var parsedProperties: ParsedProperties { .empty }
+    var isLocked: Bool { true }
+    var isEmpty: Bool { false }
+    var isOpened: Bool { true }
+    var details: ObjectDetails? { nil }
+    var permissions: ObjectPermissions { .init() }
+    var syncStatus: SpaceSyncStatus? { nil }
+    var syncPublisher: AnyPublisher<[BaseDocumentUpdate], Never> { Empty().eraseToAnyPublisher() }
+    init(reference: UnifiedDocumentReference) { objectId = reference.nativeObjectID; spaceId = reference.scope.spaceID }
+    func subscibeFor(update: [BaseDocumentUpdate]) -> AnyPublisher<[BaseDocumentUpdate], Never> { syncPublisher }
+    @MainActor func open() async throws { }
+    @MainActor func update() async throws { }
+    @MainActor func close() async throws { editorWriteLifetime.markUnavailable() }
+}
+
+/// Closed synthetic decoder input for component coverage only. Digest/identity
+/// fields deliberately name unit data; opaque canonical bytes are never parsed
+/// or used as a native signature, capability, receipt or runtime qualification.
+private struct AssetViewData {
+    let workspace: AnyTorahWorkspace
+    let read: AnyStructuralManagedAssetReferenceRead
+    let observed: ManagedAnyCompleteReadObservation
+    let row: ManagedAnyAssetRow
+    let otherBlockID = "component-other-row"
+
+    init(presentation: AnyStructuralManagedAssetPresentation) throws {
+        let account = "component-account", space = "component-space", object = "component-object"
+        let id = "component-asset-e\u{301}", birth = "component-birth"
+        workspace = try .init(accountID: account, spaceID: space)
+        let reference = try UnifiedDocumentReference(scope: .init(accountID: account,
+            workspaceID: "component-workspace", spaceID: space), logicalID: UUID(), nativeObjectID: object)
+        let mime = presentation == .image ? "image/png" : "application/pdf"
+        let content = Data("opaque unit asset \u{0} canonical".utf8)
+        let otherContent = Data("opaque unsupported unit row".utf8)
+        func block(_ id: String, type: String, position: String, content: Data) -> AnyJSON {
+            .object(["ID": .string(id), "OriginID": .string(id), "BirthCID": .string(birth), "StateWriter": .string(birth),
+                "Type": .string(type), "ParentID": .string(""), "Position": .string(position),
+                "RawText": .string(""), "DisplayText": .string(""), "Editable": .bool(false), "Literal": .bool(false),
+                "Marks": .null, "StyleProjectionContract": .string("pinkha-structural-paragraph-style-v1"), "Style": .null,
+                "CanonicalContent": .string(content.base64EncodedString()), "ContentSHA256": .string(AnyContentDigest.sha256(content)),
+                "ParentCapturedID": .string(""), "ParentOriginID": .string("")])
+        }
+        let blocks = [block(id, type: "managed_asset", position: "PPPP", content: content),
+                      block(otherBlockID, type: "opaque", position: "PPQY", content: otherContent)]
+        let editor: AnyJSON = .object(["Contract": .string(AnyStructuralContract.service), "Grammar": .string(AnyTorahQuoteContract.contract),
+            "SpaceID": .string(space), "ObjectID": .string(object), "Dataset": .string("editor_blocks"),
+            "EpochCID": .string("component-epoch"), "SeedActivationCID": .string("component-seed"),
+            "SeedSHA256": .string(String(repeating: "a", count: 64)), "HistorySHA256": .string(String(repeating: "b", count: 64)),
+            "ProjectionSHA256": .string(String(repeating: "c", count: 64)), "NativeFrontier": .array([.string(birth)]),
+            "LocalAddSeq": .integer(1), "LocalApplySeq": .integer(1), "Blocks": .array(blocks), "Bindings": .null,
+            "Lineage": .array([id, otherBlockID].map { .object(["ID": .string($0), "OriginID": .string($0),
+                "BirthCID": .string(birth), "StateWriter": .string(birth), "Active": .bool(true), "PermanentlyDeleted": .bool(false)]) }),
+            "Outcomes": .array([]), "RetiredMarkers": .null, "UnavailableMarkers": .null,
+            "CurrentSignedFrontierVerified": .bool(true), "WholeGroupSemanticsVerified": .bool(true),
+            "AtomicallyPublished": .bool(true), "Provisional": .bool(true), "CurrentWriterLeaseGranted": .bool(false)])
+        let metadata: AnyJSON = .object(["fileId": .string(String(repeating: "d", count: 64)), "objectId": .string(object),
+            "name": .string("מסמך e\u{301}.pdf"), "mime": .string(mime), "size": .integer(5),
+            "sha256": .string(AnyContentDigest.sha256(Data("bytes".utf8)))])
+        let record: AnyJSON = .object(["Contract": .string(AnyStructuralManagedAssetContract.assetRecord),
+            "AccountID": .string(account), "SpaceID": .string(space), "ObjectID": .string(object),
+            "ChangeID": .string("component-asset-change"), "RawSHA256": .string(String(repeating: "e", count: 64)),
+            "PayloadSHA256": .string(String(repeating: "f", count: 64)), "NativeDataType": .string("managed_document_assets"),
+            "NativeDataVersion": .string("managed-asset-v2"), "Asset": metadata])
+        let value: AnyJSON = .object(["Contract": .string(AnyStructuralManagedAssetContract.reference),
+            "AssetRecord": record, "Presentation": .string(presentation.rawValue)])
+        let rows: [AnyJSON] = blocks.enumerated().map { index, block in .object([
+            "BlockID": block["ID"]!, "Type": block["Type"]!, "ContentSHA256": block["ContentSHA256"]!,
+            "Supported": .bool(index == 0), "Reference": index == 0 ? value : .null]) }
+        let body: AnyJSON = .object(["Contract": .string(AnyStructuralManagedAssetContract.read),
+            "Window": .object(["Contract": .string(AnyTorahQuoteContract.contract), "Editor": editor,
+                "Effects": .null, "CompleteOperationClosureVerified": .bool(true)]), "References": .array(rows)])
+        read = try .init(body, workspace: workspace, objectID: object, expectedEpoch: "component-epoch")
+        let capabilities = try AnyStructuralCompleteWindowCapabilities(.object([
+            "contract": .string(AnyStructuralContract.transport), "serviceContract": .string(AnyStructuralContract.service),
+            "groupGrammar": .string(AnyStructuralContract.grammar), "keyboardContract": .string(AnyStructuralContract.keyboard),
+            "completeWindowContract": .string(AnyStructuralCompleteWindowContract.contract),
+            "completeWindowGroupGrammar": .string(AnyStructuralCompleteWindowContract.groupGrammar),
+            "completeWindowReadGrammar": .string(AnyStructuralCompleteWindowContract.readGrammar),
+            "torahQuoteContract": .string(AnyTorahQuoteContract.contract), "torahQuoteGrammar": .string(AnyTorahQuoteContract.contract),
+            "torahQuoteRuntimeQualified": .bool(false), "torahQuoteActivated": .bool(false),
+            "completeWindowServiceAvailable": .bool(true), "completeWindowRuntimeQualified": .bool(false),
+            "completeWindowActivated": .bool(false), "runtimeQualified": .bool(false), "keyboardActivated": .bool(false),
+            "torahQuoteServiceAvailable": .bool(true)]))
+        observed = .init(reference: reference, ownerGeneration: UUID(), engineStartedAt: "component-run",
+            networkID: "component-network", capabilities: capabilities, read: read.window,
+            pending: nil, assetRead: read)
+        row = try .init(observed: observed, row: XCTUnwrap(read.reference(for: id)))
+    }
+}
+#endif

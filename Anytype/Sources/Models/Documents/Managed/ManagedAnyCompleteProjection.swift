@@ -17,10 +17,22 @@ struct ManagedAnyCompleteProjection {
     let children: [BlockInformation]
     let details: ObjectDetails
     let editableIDs: Set<String>
+    let assetIDs: Set<String>
 
     init(read: AnyTorahQuoteRead, reference: UnifiedDocumentReference, title: String,
-         richRead: AnyStructuralRichReadObservation? = nil) throws {
-        if let richRead {
+         richRead: AnyStructuralRichReadObservation? = nil,
+         assetRead: AnyStructuralManagedAssetReferenceRead? = nil) throws {
+        if let assetRead {
+            try assetRead.requireSameWindow(read)
+            // Assets have their own native typed side table. No Heart BlockFile
+            // targetObjectId or native content is invented for presentation.
+            let base = try Self(plainRead: read, reference: reference, title: title)
+            retainedRead = read; information = base.information; children = base.children
+            details = base.details; editableIDs = []
+            assetIDs = Set(assetRead.references.compactMap { row in
+                row.supported && row.reference != nil ? row.blockID : nil
+            })
+        } else if let richRead {
             try richRead.requireSameWindow(read)
             try self.init(richRead: richRead, reference: reference, title: title)
         } else {
@@ -81,7 +93,7 @@ struct ManagedAnyCompleteProjection {
         }
         guard let root = base.information.first else { throw ManagedAnyEditorError.invalidHierarchy }
         retainedRead = read; information = [root] + rows; children = rows
-        details = base.details; editableIDs = editable
+        details = base.details; editableIDs = editable; assetIDs = []
     }
 
     private init(richRead: AnyStructuralRichReadObservation,
@@ -113,7 +125,7 @@ struct ManagedAnyCompleteProjection {
         }
         guard let root = base.information.first else { throw ManagedAnyEditorError.invalidHierarchy }
         retainedRead = richRead.window; information = [root] + rows; children = rows
-        details = base.details; editableIDs = editable
+        details = base.details; editableIDs = editable; assetIDs = []
     }
 
     static func richText(_ block: AnyStructuralBlock, style: [String: AnyJSON],

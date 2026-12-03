@@ -73,6 +73,9 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     private let blockService: any BlockServiceProtocol
     private let onUnsupportedAction: ((String) -> Void)?
     private let hostInteraction: EditorHostInteraction?
+    #if PINKHA_MANAGED_ORIGINAL_EDITOR
+    private let managedAssets: (any EditorManagedAssetMediaServices)?
+    #endif
     private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
     private let destinationDocument: @MainActor (String, String) throws -> any BaseDocumentProtocol
     private let objectActionsService: any ObjectActionsServiceProtocol
@@ -112,6 +115,9 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
         self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.onUnsupportedAction = serviceDependencies?.presentation.onUnsupportedAction
         self.hostInteraction = serviceDependencies?.hostInteraction
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        managedAssets = serviceDependencies?.managedAssets
+        #endif
         if let serviceDependencies {
             self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
         } else {
@@ -390,6 +396,20 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     }
     
     private func moveSync(position: BlockPosition, targetId: String, dropTargetId: String, blocksIds: [String]) {
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedAssets {
+            do {
+                let submission = try managedAssets.captureMove(blockIDs: blocksIds, targetContextID: targetId,
+                    targetID: dropTargetId, position: position)
+                let task = Task { @MainActor [weak self] in
+                    guard try await submission.perform() else { return }
+                    self?.movingBlocksIds.removeAll(); self?.editingState = .editing
+                }
+                managedAssets.trackTask(task)
+            } catch { managedAssets.refuse("moveRequiresSingleCurrentAsset"); managedAssets.report(error) }
+            return
+        }
+        #endif
         if let route = capturedRichCommands {
             do {
                 let submission = try route.captureRichCommand(
@@ -489,6 +509,19 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
             modelsHolder.blockViewModel(at: $0.row)
         }
         AnytypeAnalytics.instance().logBlockAction(type: item.analyticsEventValue)
+
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR
+        if let managedAssets {
+            switch item {
+            case .delete, .move:
+                guard elements.count == 1, let id = elements.first?.blockId, managedAssets.row(blockID: id) != nil else {
+                    managedAssets.refuse("singleCurrentAssetSelection"); return
+                }
+            default:
+                managedAssets.refuse("unsupportedSelectionAction"); return
+            }
+        }
+        #endif
 
         if let route = capturedRichCommands {
             switch item {

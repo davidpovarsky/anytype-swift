@@ -9,9 +9,11 @@ import UnifiedDocumentsSDK
 /// resolves the complete logical reference and borrows its existing Store.
 @MainActor
 final class ManagedAnyCompleteOperationProvider {
-    enum Mode: Sendable, Equatable { case keyboard, rich }
+    enum Mode: Sendable, Equatable { case keyboard, rich, assets }
     let reference: UnifiedDocumentReference
     let mode: Mode
+    let assetPolicy: AnyManagedOriginalAssetPolicy
+    private let assetEpochCID: String?
     private let workspace: AnyNativeManagedWorkspace
     private let generation: UUID
     private let startedAt: String
@@ -20,8 +22,14 @@ final class ManagedAnyCompleteOperationProvider {
     #endif
 
     init(workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference,
-         mode: Mode = .keyboard) throws {
+         mode: Mode = .keyboard, assetEpochCID: String? = nil,
+         assetPolicy: AnyManagedOriginalAssetPolicy = .readOnly) throws {
         self.mode = mode
+        self.assetEpochCID = assetEpochCID; self.assetPolicy = assetPolicy
+        if mode == .assets {
+            guard let assetEpochCID, !assetEpochCID.isEmpty, assetEpochCID.utf8.count <= 1024,
+                  !assetEpochCID.utf8.contains(0) else { throw AnyManagedCompleteEditorFailure.unavailable }
+        } else if assetEpochCID != nil { throw AnyManagedCompleteEditorFailure.unavailable }
         self.workspace = workspace; self.reference = reference
         generation = workspace.scope.generation; startedAt = workspace.scope.engineStartedAt
         try requireCurrent()
@@ -43,6 +51,7 @@ final class ManagedAnyCompleteOperationProvider {
     }
 
     func read() async throws -> ManagedAnyCompleteReadObservation {
+        if mode == .assets { return try await readAssets() }
         if mode == .rich { return try await readRich() }
         try requireCurrent()
         let reference = reference, generation = generation, startedAt = startedAt
@@ -259,6 +268,185 @@ final class ManagedAnyCompleteOperationProvider {
             engineStartedAt: original.engineStartedAt, networkID: original.networkID,
             capabilities: original.capabilities, read: original.read, pending: nil,
             richRead: read, richCapabilities: rich, richPending: pending)
+    }
+
+    private func readAssets() async throws -> ManagedAnyCompleteReadObservation {
+        try requireCurrent()
+        guard let epoch = assetEpochCID else { throw AnyManagedCompleteEditorFailure.unavailable }
+        let reference = reference, generation = generation, startedAt = startedAt, policy = assetPolicy
+        let result: ManagedAnyCompleteReadObservation = try await workspace.performEditorOperation { service, journal in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
+            let before = try await adapter.editorMode(reference)
+            try Self.requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
+            let complete = try await service.structuralCompleteWindowCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            // This is the mutation-independent SDK entry, not Store.connect.
+            let read = try await adapter.readNativeStructuralAssetReferences(reference, epochCID: epoch)
+            var append: AnyStructuralManagedAssetAppendCapabilities?
+            var references: AnyStructuralManagedAssetReferenceCapabilities?
+            var pending: AnyStructuralManagedAssetRetainedInput?
+            var inspected = false
+            if policy == .originalNativeCapabilities {
+                append = try await adapter.nativeStructuralAssetAppendCapabilities(reference)
+                references = try await adapter.nativeStructuralAssetReferenceCapabilities(reference)
+                if append?.mutationQualified == true || references?.mutationQualified == true {
+                    pending = try await adapter.withNativeStructuralAssets(reference, journal: journal) { store in
+                        guard let id = try await store.retainedPendingOperation() else { return nil }
+                        if let retained = try? await store.retainedAssetInput(operationID: id) { return retained }
+                        // A different journal kind remains a refusal, never a
+                        // fabricated asset pending row or a journal reset.
+                        return try await store.retainedAssetReferenceInput(operationID: id)
+                    }
+                    inspected = true
+                }
+            }
+            let after = try await adapter.editorMode(reference)
+            return try Self.joinAssets(read: read, pending: pending, complete: complete,
+                append: append, references: references, inspected: inspected,
+                before: before, after: after, reference: reference, generation: generation,
+                startedAt: startedAt, networkID: service.networkID, requiresSameBefore: true)
+        }
+        try requireCurrent(); return result
+    }
+
+    private nonisolated static func joinAssets(
+        read: AnyStructuralManagedAssetReferenceRead, pending: AnyStructuralManagedAssetRetainedInput?,
+        complete: AnyStructuralCompleteWindowCapabilities,
+        append: AnyStructuralManagedAssetAppendCapabilities?, references: AnyStructuralManagedAssetReferenceCapabilities?,
+        inspected: Bool, before: UnifiedDocumentEditorModeObservation, after: UnifiedDocumentEditorModeObservation,
+        reference: UnifiedDocumentReference, generation: UUID, startedAt: String,
+        networkID: String, requiresSameBefore: Bool
+    ) throws -> ManagedAnyCompleteReadObservation {
+        let original = try join(read: read.window, pending: nil, capabilities: complete,
+            before: before, after: after, reference: reference, generation: generation,
+            startedAt: startedAt, networkID: networkID, requiresSameBefore: requiresSameBefore)
+        if let pending {
+            guard pending.capture["ObjectID"]?.string.map({ ManagedAnyCompleteEvidence.exact($0, reference.nativeObjectID) }) == true else {
+                throw UnifiedDocumentFailure.wrongOwner
+            }
+            try ManagedAnyCompleteAssetEvidence.requireRetained(pending, request: pending.capture)
+        }
+        return .init(reference: reference, ownerGeneration: generation, engineStartedAt: startedAt,
+            networkID: original.networkID, capabilities: complete, read: read.window, pending: nil,
+            assetRead: read, assetAppendCapabilities: append, assetReferenceCapabilities: references,
+            assetPending: pending, assetJournalInspected: inspected)
+    }
+
+    func readAssetContent(_ record: AnyStructuralManagedAssetRecord) async throws -> Data {
+        try requireCurrent()
+        guard mode == .assets else { throw AnyManagedCompleteEditorFailure.unavailable }
+        let reference = reference
+        try ManagedAnyCompleteAssetEvidence.requireScope(record, reference: reference)
+        let result: Data = try await workspace.performEditorOperation { service, _ in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
+            return try await adapter.readAsset(record.asset, in: reference)
+        }
+        try requireCurrent()
+        guard Int64(result.count) == record.asset.size, AnyContentDigest.sha256(result) == record.asset.sha256 else {
+            throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
+        }
+        return result
+    }
+
+    func saveAsset(_ capture: ManagedAnyCompleteAssetCapture) async throws -> ManagedAnyCompleteAssetWriteObservation {
+        try await assetObservation(request: capture.request, capture: capture, recovery: nil)
+    }
+
+    func recoverAsset(request: AnyJSON, action: AnyManagedOriginalAssetRecovery) async throws
+        -> ManagedAnyCompleteAssetWriteObservation {
+        try await assetObservation(request: request, capture: nil, recovery: action)
+    }
+
+    private func assetObservation(request: AnyJSON, capture: ManagedAnyCompleteAssetCapture?,
+                                  recovery: AnyManagedOriginalAssetRecovery?) async throws
+        -> ManagedAnyCompleteAssetWriteObservation {
+        try requireCurrent()
+        guard mode == .assets, assetPolicy == .originalNativeCapabilities,
+              let operationID = request["OperationID"]?.string,
+              let contract = request["Contract"]?.string,
+              [AnyStructuralManagedAssetContract.append, AnyStructuralManagedAssetContract.reference].contains(contract) else {
+            throw AnyManagedCompleteEditorFailure.unavailable
+        }
+        let reference = reference, generation = generation, startedAt = startedAt
+        if let capture {
+            guard capture.base.reference == reference, capture.base.ownerGeneration == generation,
+                  ManagedAnyCompleteEvidence.exact(capture.base.engineStartedAt, startedAt),
+                  capture.base.assetRead != nil else { throw UnifiedDocumentFailure.wrongOwner }
+        }
+        let result: ManagedAnyCompleteAssetWriteObservation = try await workspace.performEditorOperation { service, journal in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
+            let before = try await adapter.editorMode(reference)
+            try Self.requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
+            if let capture {
+                guard ManagedAnyCompleteEvidence.exact(service.networkID, capture.base.networkID),
+                      try ManagedAnyCompleteEvidence.frontier(before.nativeFrontier) ==
+                          ManagedAnyCompleteEvidence.frontier(capture.base.read.editor.frontier) else {
+                    throw AnyStructuralEditorError.staleInput
+                }
+            }
+            let complete = try await service.structuralCompleteWindowCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            let append = try await adapter.nativeStructuralAssetAppendCapabilities(reference)
+            let references = try await adapter.nativeStructuralAssetReferenceCapabilities(reference)
+            let value: ManagedAnyCompleteAssetWriteObservation = try await adapter.withNativeStructuralAssets(reference, journal: journal) { store in
+                if contract == AnyStructuralManagedAssetContract.append {
+                    let observed: AnyStructuralManagedAssetAppendObservation
+                    if let capture, case .append(let input, let source) = capture.input {
+                        let prepared = try await store.prepareAssetAppend(capture: input, source: source)
+                        if prepared.state == "prepared", !prepared.nativeRecordObserved, prepared.nativeFailure == nil {
+                            observed = try await store.commitAssetAppend(operationID: operationID)
+                        } else { observed = prepared }
+                    } else {
+                        let retained = try await store.retainedAssetInput(operationID: operationID)
+                        try ManagedAnyCompleteAssetEvidence.requireRetained(retained, request: request)
+                        switch recovery {
+                        case .status: observed = try await store.assetAppendStatus(operationID: operationID)
+                        case .resumePreparation: observed = try await store.resumeAssetPrepare(operationID: operationID)
+                        case .commit: observed = try await store.commitAssetAppend(operationID: operationID)
+                        case nil: throw AnyManagedCompleteEditorFailure.unresolvedInput
+                        }
+                    }
+                    let retained = try await store.retainedAssetInput(operationID: operationID)
+                    try ManagedAnyCompleteAssetEvidence.requireRetained(retained, request: request)
+                    return .append(observed, retained)
+                }
+                let observed: AnyStructuralManagedAssetReferenceObservation
+                if let capture, case .reference(let input) = capture.input {
+                    let prepared = try await store.prepareAssetReference(input)
+                    if prepared.phase == .prepared { observed = try await store.commitAssetReference(operationID: operationID) }
+                    else { observed = prepared }
+                } else {
+                    let retained = try await store.retainedAssetReferenceInput(operationID: operationID)
+                    try ManagedAnyCompleteAssetEvidence.requireRetained(retained, request: request)
+                    switch recovery {
+                    case .status: observed = try await store.assetReferenceStatus(operationID: operationID)
+                    case .resumePreparation: observed = try await store.resumeAssetReferencePrepare(operationID: operationID)
+                    case .commit: observed = try await store.commitAssetReference(operationID: operationID)
+                    case nil: throw AnyManagedCompleteEditorFailure.unresolvedInput
+                    }
+                }
+                let retained = try await store.retainedAssetReferenceInput(operationID: operationID)
+                try ManagedAnyCompleteAssetEvidence.requireRetained(retained, request: request)
+                let current: ManagedAnyCompleteReadObservation?
+                if let nativeCurrent = observed.current {
+                    let read = try await store.readAssetReferences(epochCID: nativeCurrent.editor.epochCID)
+                    try read.requireSameWindow(nativeCurrent)
+                    let after = try await adapter.editorMode(reference)
+                    current = try Self.joinAssets(read: read, pending: retained, complete: complete,
+                        append: append, references: references, inspected: true, before: before, after: after,
+                        reference: reference, generation: generation, startedAt: startedAt,
+                        networkID: service.networkID, requiresSameBefore: false)
+                } else { current = nil }
+                return .reference(observed, retained, current)
+            }
+            let after = try await adapter.editorMode(reference)
+            try Self.requireMode(after, reference: reference, generation: generation, startedAt: startedAt)
+            return value
+        }
+        try requireCurrent(); return result
     }
 
     func save(_ input: AnyStructuralCompleteKeyboardInput,
