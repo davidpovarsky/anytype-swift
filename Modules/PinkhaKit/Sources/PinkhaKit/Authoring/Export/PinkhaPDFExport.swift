@@ -87,7 +87,7 @@ public enum PinkhaPDFExport {
                     let frame = makeFrame(pending, range: CFRange(location: 0, length: 0), box: content)
                     let consumed = CTFrameGetVisibleStringRange(frame).length
                     guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    draw(frame, in: context)
+                    draw(frame, text: pending, in: context)
                     pendingNotes = consumed < pending.length ? pending.attributedSubstring(from: NSRange(location: consumed, length: pending.length - consumed)) : nil
                 } else {
                     let initial = makeFrame(framesetter, range: CFRange(location: offset, length: 0), box: content)
@@ -99,7 +99,7 @@ public enum PinkhaPDFExport {
                     let bodyFrame = makeFrame(framesetter, range: CFRange(location: offset, length: 0), box: bodyBox)
                     let visible = CTFrameGetVisibleStringRange(bodyFrame)
                     guard visible.length > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    draw(bodyFrame, in: context)
+                    draw(bodyFrame, text: body, in: context)
                     let actualNotes = noteText(in: visible)
                     if actualNotes.length > 0 {
                         let noteBox = CGRect(x: content.minX, y: content.maxY - reserve,
@@ -114,7 +114,7 @@ public enum PinkhaPDFExport {
                         let noteFrame = makeFrame(actualNotes, range: CFRange(location: 0, length: 0), box: noteBox)
                         let consumed = CTFrameGetVisibleStringRange(noteFrame).length
                         guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                        draw(noteFrame, in: context)
+                        draw(noteFrame, text: actualNotes, in: context)
                         if consumed < actualNotes.length {
                             pendingNotes = actualNotes.attributedSubstring(from: NSRange(location: consumed, length: actualNotes.length - consumed))
                         }
@@ -236,15 +236,25 @@ public enum PinkhaPDFExport {
                                                                     CGSize(width: width, height: .greatestFiniteMagnitude), nil).height)
         }
 
-        func draw(_ frame: CTFrame, in context: CGContext) {
+        func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext) {
             context.saveGState()
             context.textMatrix = .identity
-            CTFrameDraw(frame, context)
             let lines = CTFrameGetLines(frame) as! [CTLine]
             var origins = [CGPoint](repeating: .zero, count: lines.count)
             CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
             let box = CTFrameGetPath(frame).boundingBox
+            let logicalText = text.string as NSString
             for (index, line) in lines.enumerated() {
+                // CoreText emits RTL glyphs in visual order. Public tagged-PDF
+                // ActualText retains the original logical Unicode, including
+                // combining marks, for selection and accessible extraction.
+                let range = CTLineGetStringRange(line)
+                let actual = logicalText.substring(with: NSRange(location: range.location, length: range.length))
+                let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
+                CGPDFContextBeginTag(context, .span, properties as CFDictionary)
+                context.textPosition = CGPoint(x: box.minX + origins[index].x, y: box.minY + origins[index].y)
+                CTLineDraw(line, context)
+                CGPDFContextEndTag(context)
                 for run in CTLineGetGlyphRuns(line) as! [CTRun] {
                     let attrs = CTRunGetAttributes(run) as NSDictionary
                     let url = attrs[NSAttributedString.Key.link] as? URL
