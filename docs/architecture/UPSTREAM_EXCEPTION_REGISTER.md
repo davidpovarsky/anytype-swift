@@ -837,3 +837,11 @@ Apply the narrow map operations at `docs/pinkha-wave2/20261203-public-native-nav
 
 Both source patches round-trip exactly to their authenticated preimages. Apple compilation, UIKit component execution, original app gesture cancellation/completion, visual parity, accessibility, devices and final UI acceptance are NOT_RUN at this source publication. The unchanged `PinkhaStage1AcceptanceUITests.testAppWideDirectionPersistenceAndInteractiveBack` remains the actual full-content/edge, opposite-language, cancel/complete and cold-reopen gate. Hidden-navigation-bar behavior and the native content recognizer's progress delivery must be observed there; component ownership checks do not replace that gate. No historical receipt, assertion, SDK/native pin or release control is removed or relabelled.
 
+
+## 2026-12-03 — FINAL02 original qualified writer access for authoring
+
+The user explicitly requests original-editor hooks for FINAL04 without a second writer. The existing EditorPageViewModelProtocol did not expose the original EditorDocumentWriteOwner. A downstream-only adapter cannot access an owner that the model does not publish.
+
+The original model now retains only a weak reference to the provider-owned qualified writer. Binding first validates the same original document and its existing childSourceBinding. Replacement is rejected while a previous different owner is live or undrained. A retired owner is never returned; absent/nonproduction conformers return nil and reject binding. The provider remains responsible for construction, retirement and native draining. This does not turn a bare owner, first-responder resignation, pending draft or cached offset into native write/save authority.
+
+Update only the existing model map row and append the protected586 byte-identical protocol preimage. Preserve all prior map entries and original product logic. The producer must attach its actual qualified owner at its original editor factory; until then authoring must remain read-only/refused at that boundary. Source publication is not native dispatch, atomic save, App/UI or release acceptance. Full App source and the active frozen build are unchanged by publishing this separate integration continuation.
