@@ -9,6 +9,8 @@ import PinkhaEngineHost
 import PinkhaHanlinCore
 import PinkhaSharing
 import PinkhaAnyEngine
+import PinkhaAnyHost
+import PinkhaAnyUI
 
 enum PinkhaAppEngine: String, CaseIterable, Identifiable {
     case heart, any
@@ -107,6 +109,7 @@ final class PinkhaEngineSceneOwner {
     @ObservationIgnored private var migrationRun: PinkhaMigrationRunOwner?
     @ObservationIgnored private var migrationTask: Task<PinkhaMigrationSelectionStore.CompletedSelection, Error>?
     @ObservationIgnored private var importedOpenTicket: UUID?
+    @ObservationIgnored private let importedPropertiesResolverID = UUID()
 
     var sourceSpaceName: String { sourceBinding?.spaceName ?? "" }
     var sourceAccountID: String { sourceBinding?.accountID ?? "" }
@@ -118,6 +121,35 @@ final class PinkhaEngineSceneOwner {
             privateDirectory: PinkhaMigrationSelectionStore.privateDirectory())
         migrationSelections = store
         return store
+    }
+
+    /// Stable across SwiftUI renders. All reads use the current editor's own
+    /// session and re-enter native imported-context admission through its reader.
+    func importedPropertiesResolver(for scene: String) -> AnyNativeImportedPropertiesResolver {
+        .init(id: importedPropertiesResolverID) { [weak self] objectID, workspace, client, session in
+            guard let self, !self.switching, self.engine == .any, self.anyWindow == scene,
+                  self.visibleScenes.contains(scene), let presentation = self.anyPresentation else {
+                throw AnyHostError.sessionClosed
+            }
+            let destination = try await presentation.selectedDestination()
+            guard !self.switching, self.engine == .any, self.anyWindow == scene,
+                  self.visibleScenes.contains(scene), self.anyPresentation === presentation,
+                  Data(destination.accountID.utf8) == Data(workspace.accountID.utf8),
+                  Data(destination.spaceID.utf8) == Data(workspace.spaceID.utf8) else {
+                throw AnyHostError.wrongWorkspace
+            }
+            let facts = try await PinkhaImportedPropertiesReader.read(
+                destinationObjectID: objectID, networkID: destination.networkID,
+                selections: try self.selectionStore(), client: client, session: session)
+            try Task.checkCancellation()
+            let current = try await presentation.selectedDestination()
+            guard !self.switching, self.engine == .any, self.anyWindow == scene,
+                  self.visibleScenes.contains(scene), self.anyPresentation === presentation,
+                  Self.sameDestination(destination, current) else {
+                throw AnyHostError.sessionClosed
+            }
+            return facts
+        }
     }
 
     /// This is the only engine transition that retains an explicitly reviewed
@@ -815,6 +847,7 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
             if owner.engine == .any {
                 if owner.anyWindow == scene, let presentation = owner.anyPresentation {
                     PinkhaEmbeddedAnyRootView(session: presentation)
+                        .environment(\.anyNativeImportedPropertiesResolver, owner.importedPropertiesResolver(for: scene))
                 } else {
                     ContentUnavailableView {
                         Label(PinkhaMigrationText.text("This Space is open in another window"), systemImage: "rectangle.on.rectangle")

@@ -907,7 +907,7 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView+TextViewDelegate.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView+TextViewDelegate.swift",
       "baselineBlob": "9a4544a8be50e8cd096a67970fb3ef0472660fad",
-      "replacementBlob": "3da236ac47747409114d91e96bacdec89e23ca0b",
+      "replacementBlob": "ef341d836b67774abe16acf731e58dde406ad322",
       "inheritedSourceCommit": "a05088b98844bba30f90b794effb8cf579e2ef08",
       "inheritedSourceBlob": "3da236ac47747409114d91e96bacdec89e23ca0b",
       "reason": "Retain the exact old-engine UIKit, fixture, runtime-pair or shared dependency correction from its active work lane.",
@@ -915,7 +915,8 @@
       "validation": [
         "Git blob comparison proves byte-identical retention from a05088b98844bba30f90b794effb8cf579e2ef08.",
         "The merge keeps both engine histories; no old-lane source or acceptance fixture is replaced by the earlier Any branch.",
-        "This mapping establishes preservation/provenance only. Historical test claims retain their original source/run and scope; no new semantic or product acceptance is inferred."
+        "This mapping establishes preservation/provenance only. Historical test claims retain their original source/run and scope; no new semantic or product acceptance is inferred.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
@@ -923,7 +924,7 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
       "baselineBlob": "05e3e4c43a7cb8c75e17472c2ec03a058ca4b1f2",
-      "replacementBlob": "69fba4c0e3c08a5a5648daeda094ddbd53f41de3",
+      "replacementBlob": "1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e",
       "reason": "Use the common text-render policy while respecting composing/pending input; a different handler or explicit user reset replaces stale row contents without delivering them to the incoming handler. Candidate Page154 continuation: Expose the current block and input-owner identity only while no local text changes are pending, preventing a stale selection from addressing a recycled input. Expose the original configured native block identity for MiniApps, including table cells; all input owner, direction and semantic anchor behavior remains. Retain the same editor request until its inserted input becomes visible; coalesce owned layout/attachment callbacks and preserve native refusal without a repeated-layout loop. Reviewed2026-11-27 Wave3 source preservation: Deliver the existing current request after UIKit layout, retaining lifetime/cursor/window/visibility/editability checks. Mark native attempt once, forbid layout-driven native-refusal replay, retain original diagnostics.",
       "sharedSources": [
         {
@@ -942,7 +943,8 @@
         "Reviewed candidate diffs 5316f036 and mounted observation 27deb7d; root verified 706 original copied inputs, 18 metadata inputs, 7 original evidence files, 9 preserved products and exactly 19 Client starts/passes. Eleven unchanged Wire results are retained separately (30 current distinct controls). Host controls do not compile these App consumers. Actual Apple App typecheck, native boundary XCTest and mounted/cold UI remain separate NOT_RUN gates. See docs/validation/20261123-semantic-heart-swift/root-publication-mounted-review.json.",
         "2026-11-25 final integration: reviewed additive original-source diff, shared UI extraction and exact replacement blobs. Five Swift grammar checks and original 32 owner configuration hashes pass; native app, current MiniApps five methods and genuine device profile grants remain required. Source retention does not establish UI/product parity.",
         "2026-11-25 App13 original preparation failed before typing because the input focus attempt preceded visible layout. Source-only independent review accepted this candidate and three new UIKit cases; actual current UIKit/F acceptance is still pending. See docs/validation/20261125-f-app13-visible-focus.",
-        "Exact mapped-to-a089ff29 source delta reviewed by integration owner. Source provenance only; current Apple/runtime/UI acceptance remains separate. Original failed receipts retained. See docs/validation/20261127-wave3-upstream-integration/source-map-review.json."
+        "Exact mapped-to-a089ff29 source delta reviewed by integration owner. Source provenance only; current Apple/runtime/UI acceptance remains separate. Original failed receipts retained. See docs/validation/20261127-wave3-upstream-integration/source-map-review.json.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
@@ -995,12 +997,13 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
       "baselineBlob": "8baf1dbe2cb71db66589b0f2ac6f74908124cab3",
-      "replacementBlob": "64d649921aa27e0704a57bb557be83742409de29",
-      "reason": "Carry the Page154 owner through the existing Combine main delivery and require the same open mounted editor before consuming fenced updates. G07 additionally delegates both existing source-insertion guards to the same downstream predicate used by the COPY preview, preserving their exact boolean authority.",
+      "replacementBlob": "a563a8983d08c72d642959811adf92b8f57063fe",
+      "reason": "Carry the Page154 owner through the existing Combine main delivery and require the same open mounted editor before consuming fenced updates. G07 additionally delegates both existing source-insertion guards to the same downstream predicate used by the COPY preview, preserving their exact boolean authority. FINAL02 exposes only the already-qualified original write owner through a weak binding for the existing downstream authoring consumer; document identity and native source binding are validated, and an overlapping live or undrained owner cannot replace it.",
       "sharedSources": [],
       "validation": [
         "Reviewed candidate diffs 5316f036 and mounted observation 27deb7d; root verified 706 original copied inputs, 18 metadata inputs, 7 original evidence files, 9 preserved products and exactly 19 Client starts/passes. Eleven unchanged Wire results are retained separately (30 current distinct controls). Host controls do not compile these App consumers. Actual Apple App typecheck, native boundary XCTest and mounted/cold UI remain separate NOT_RUN gates. See docs/validation/20261123-semantic-heart-swift/root-publication-mounted-review.json.",
-        "2026-11-27 Wave2 G07: exact2207 source audit demonstrates that native .details restriction retains block editing but denies relation values. Reuse one downstream source-insertion predicate in the existing COPY preview and both original insertion guards. Two additive App-hosted regression methods cover four real ObjectPermissions restriction states and three actual/absent readonly-detail states. Original methods and internal MOVE behavior retained. Apple compilation/UI/Native execution remain NOT_RUN; see docs/validation/20261127-wave2-quote-drop-authority."
+        "2026-11-27 Wave2 G07: exact2207 source audit demonstrates that native .details restriction retains block editing but denies relation values. Reuse one downstream source-insertion predicate in the existing COPY preview and both original insertion guards. Two additive App-hosted regression methods cover four real ObjectPermissions restriction states and three actual/absent readonly-detail states. Original methods and internal MOVE behavior retained. Apple compilation/UI/Native execution remain NOT_RUN; see docs/validation/20261127-wave2-quote-drop-authority.",
+        "2026-12-03 FINAL02 source seam: provider must attach its existing qualified owner through bindPinkhaOriginalWriteOwner. No owner is constructed, no pending text is declared saved, and a retired or absent owner remains unavailable. Original provider attachment, App compilation, native writes/drains and authoring acceptance remain separate pending gates."
       ]
     },
     {
@@ -1791,14 +1794,15 @@
       "from": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
       "to": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
       "baselineBlob": "e87be1d0635a15cf8988b847cadcf72b7b51d78b",
-      "replacementBlob": "22ccafec61d99a2f02006a33dfe5a94f425f9ce1",
+      "replacementBlob": "b298aefc51f3914e51152944e3a3997950972240",
       "reason": "Restore only empty, unmarked, nonexplicit typing direction through the shared UIKit adapter. Preserve explicit alignment, fonts, attributes and stored content. Restore the existing empty-paragraph policy after the native selection callback, with focused/attached/non-composing/empty storage guards and a per-view reentrancy fence.",
       "sharedSources": [],
       "validation": [
         "Reviewed original source diff against the protected baseline on 2026-11-25; no capability removed. Current App/native and UI runner compiled in 45535451242 at406fd73. That run stopped in controller selection before F product tests.",
         "Affected product acceptance remains separately tracked; source provenance is not a substitute for UI execution.",
         "Original recovered source406fd73 Return3 passed; prepareRealApplicationState failed three unchanged pre-insertion RTL assertions. Product candidate modifies no test body or storage/caret/focus behavior; actual Apple compilation and original preparation remain required. See docs/validation/20261125-f-native-selection-direction.",
-        "UI02 source-only follower: the immediately preceding replacement 4556a53309c4d4cd8dc38c5c19a12d9aa274ef60 at f7ce4474e94c9afe9456c5a51f64f03d7347f6d5 is preserved whole by inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c; the selected replacement is 22ccafec61d99a2f02006a33dfe5a94f425f9ce1. Earlier provenance and runtime statements above retain their original source/run scope. No new Swift or UI execution is claimed."
+        "UI02 source-only follower: the immediately preceding replacement 4556a53309c4d4cd8dc38c5c19a12d9aa274ef60 at f7ce4474e94c9afe9456c5a51f64f03d7347f6d5 is preserved whole by inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c; the selected replacement is 22ccafec61d99a2f02006a33dfe5a94f425f9ce1. Earlier provenance and runtime statements above retain their original source/run scope. No new Swift or UI execution is claimed.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
@@ -2070,7 +2074,7 @@
         },
         {
           "path": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaPropertyPickerSelection.swift",
-          "gitBlob": "d17b88a15e92f3b5d8c82ef97b18ffd0afd877bd"
+          "gitBlob": "1f6002a303ce2fe13bf4d39a0dfc842a847e4589"
         },
         {
           "path": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahNativePropertyCatalog.swift",
@@ -2086,7 +2090,7 @@
         },
         {
           "path": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahPropertyPolicy.swift",
-          "gitBlob": "41579bf6f087784ea6d328d8b51358997563f612"
+          "gitBlob": "bb2947c2b603f527f7467033cf5024ea11be0446"
         }
       ],
       "validation": [
@@ -2097,7 +2101,9 @@
         "Source-map/source-retention qualification proves source provenance only; actual Properties/Set native and UI acceptance and physical-device checks remain pending.",
         "Late-success cancellation keeps the completed native outcome true but suppresses the shared synchronous UI publication closure. Suspended-success regression written; Apple execution NOT_RUN.",
         "G05 adds a picker-specific read-only manifest and descriptor lookup, including the selection policy guard. Explicit initialization/bootstrap entry points are preserved. Three new production-loader methods/seven cases are written; original nine search methods and six selection methods remain unchanged. Swift/XCTest/UI/native/device execution is NOT_RUN for this delta.",
-        "G05 native descriptor observations now bind cache/Space generations and publish descriptors/diagnostics atomically; the read-only picker consumes per-call failures. A superseded provider read cannot overwrite a retry or authorize empty/error completion. Three appended production-boundary methods/six cases are written and NOT_RUN; legacy catalog/Type/initialization APIs and the original12 search methods/16 cases remain preserved."
+        "G05 native descriptor observations now bind cache/Space generations and publish descriptors/diagnostics atomically; the read-only picker consumes per-call failures. A superseded provider read cannot overwrite a retry or authorize empty/error completion. Three appended production-boundary methods/six cases are written and NOT_RUN; legacy catalog/Type/initialization APIs and the original12 search methods/16 cases remain preserved.",
+        "PINKHA-FINAL-02 (2026-12-03): picker appearance now owns pending UI publication and lookups; identity-cache tasks publish only under their current per-Space token. Original property mutations, canonical identities and three separate document Types are preserved. Five new hosted methods/ten cases are authored; native/UI/device acceptance remains NOT_RUN pending matching product execution.",
+        "2026-12-03 FINAL02 creation follow-up: original weak coordinator output uses a retained per-request downstream relay, retired on picker deactivation/replacement. Current native create-confirm remains valid after immediate child-sheet dismissal. Two additive production-VM/coordinator methods (three cases) cover inactive callbacks, same-presentation replacement, deactivate/reactivate and duplicate confirmation. Seven new methods/thirteen cases total across FINAL02 properties delta; native execution remains NOT_RUN."
       ]
     },
     {
@@ -2105,7 +2111,7 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/RelationsSettings/RelationCreation/PropertyCreationView.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/RelationsSettings/RelationCreation/PropertyCreationView.swift",
       "baselineBlob": "0682b7e7549fb2f5e0c34d2cbb1a599f97551b18",
-      "replacementBlob": "8e61add3043f863396314485eefa76e5c07bf001",
+      "replacementBlob": "899f630bf849143fb3e0ce93f52bc97d131cabc9",
       "reason": "Use the original SearchView and Anytype typography for separate catalog/search/add failure and explicit retry; preserve native picker selection routes and disable overlapping pending selections.",
       "sharedSources": [
         {
@@ -2114,7 +2120,7 @@
         },
         {
           "path": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaPropertyPickerSelection.swift",
-          "gitBlob": "d17b88a15e92f3b5d8c82ef97b18ffd0afd877bd"
+          "gitBlob": "1f6002a303ce2fe13bf4d39a0dfc842a847e4589"
         },
         {
           "path": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahNativePropertyCatalog.swift",
@@ -2130,7 +2136,7 @@
         },
         {
           "path": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahPropertyPolicy.swift",
-          "gitBlob": "41579bf6f087784ea6d328d8b51358997563f612"
+          "gitBlob": "bb2947c2b603f527f7467033cf5024ea11be0446"
         }
       ],
       "validation": [
@@ -2141,7 +2147,9 @@
         "Source-map/source-retention qualification proves source provenance only; actual Properties/Set native and UI acceptance and physical-device checks remain pending.",
         "Late-success cancellation keeps the completed native outcome true but suppresses the shared synchronous UI publication closure. Suspended-success regression written; Apple execution NOT_RUN.",
         "G05 adds a picker-specific read-only manifest and descriptor lookup, including the selection policy guard. Explicit initialization/bootstrap entry points are preserved. Three new production-loader methods/seven cases are written; original nine search methods and six selection methods remain unchanged. Swift/XCTest/UI/native/device execution is NOT_RUN for this delta.",
-        "G05 native descriptor observations now bind cache/Space generations and publish descriptors/diagnostics atomically; the read-only picker consumes per-call failures. A superseded provider read cannot overwrite a retry or authorize empty/error completion. Three appended production-boundary methods/six cases are written and NOT_RUN; legacy catalog/Type/initialization APIs and the original12 search methods/16 cases remain preserved."
+        "G05 native descriptor observations now bind cache/Space generations and publish descriptors/diagnostics atomically; the read-only picker consumes per-call failures. A superseded provider read cannot overwrite a retry or authorize empty/error completion. Three appended production-boundary methods/six cases are written and NOT_RUN; legacy catalog/Type/initialization APIs and the original12 search methods/16 cases remain preserved.",
+        "PINKHA-FINAL-02 (2026-12-03): picker appearance now owns pending UI publication and lookups; identity-cache tasks publish only under their current per-Space token. Original property mutations, canonical identities and three separate document Types are preserved. Five new hosted methods/ten cases are authored; native/UI/device acceptance remains NOT_RUN pending matching product execution.",
+        "2026-12-03 FINAL02 creation follow-up: original weak coordinator output uses a retained per-request downstream relay, retired on picker deactivation/replacement. Current native create-confirm remains valid after immediate child-sheet dismissal. Two additive production-VM/coordinator methods (three cases) cover inactive callbacks, same-presentation replacement, deactivate/reactivate and duplicate confirmation. Seven new methods/thirteen cases total across FINAL02 properties delta; native execution remains NOT_RUN."
       ]
     },
     {
@@ -2149,7 +2157,7 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/RelationsSettings/RelationCreation/PropertyCreationViewModel.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/RelationsSettings/RelationCreation/PropertyCreationViewModel.swift",
       "baselineBlob": "1e898ca01827f33ebae58dd5a8eae7a7ee4fd021",
-      "replacementBlob": "403721c54d1430938c0e654eb8af01a831452032",
+      "replacementBlob": "249c75603fe4b01d5454ac9e23dced3d3cb9bda7",
       "reason": "Route property query ownership/cancellation and mutation serialization through isolated downstream helpers. Keep original object/type/dataview operations byte-identical; publish selection/dismiss only for a live consumer after successful mutation.",
       "sharedSources": [
         {
@@ -2158,7 +2166,7 @@
         },
         {
           "path": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaPropertyPickerSelection.swift",
-          "gitBlob": "d17b88a15e92f3b5d8c82ef97b18ffd0afd877bd"
+          "gitBlob": "1f6002a303ce2fe13bf4d39a0dfc842a847e4589"
         },
         {
           "path": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahNativePropertyCatalog.swift",
@@ -2174,7 +2182,7 @@
         },
         {
           "path": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahPropertyPolicy.swift",
-          "gitBlob": "41579bf6f087784ea6d328d8b51358997563f612"
+          "gitBlob": "bb2947c2b603f527f7467033cf5024ea11be0446"
         }
       ],
       "validation": [
@@ -2185,7 +2193,9 @@
         "Source-map/source-retention qualification proves source provenance only; actual Properties/Set native and UI acceptance and physical-device checks remain pending.",
         "Late-success cancellation keeps the completed native outcome true but suppresses the shared synchronous UI publication closure. Suspended-success regression written; Apple execution NOT_RUN.",
         "G05 adds a picker-specific read-only manifest and descriptor lookup, including the selection policy guard. Explicit initialization/bootstrap entry points are preserved. Three new production-loader methods/seven cases are written; original nine search methods and six selection methods remain unchanged. Swift/XCTest/UI/native/device execution is NOT_RUN for this delta.",
-        "G05 native descriptor observations now bind cache/Space generations and publish descriptors/diagnostics atomically; the read-only picker consumes per-call failures. A superseded provider read cannot overwrite a retry or authorize empty/error completion. Three appended production-boundary methods/six cases are written and NOT_RUN; legacy catalog/Type/initialization APIs and the original12 search methods/16 cases remain preserved."
+        "G05 native descriptor observations now bind cache/Space generations and publish descriptors/diagnostics atomically; the read-only picker consumes per-call failures. A superseded provider read cannot overwrite a retry or authorize empty/error completion. Three appended production-boundary methods/six cases are written and NOT_RUN; legacy catalog/Type/initialization APIs and the original12 search methods/16 cases remain preserved.",
+        "PINKHA-FINAL-02 (2026-12-03): picker appearance now owns pending UI publication and lookups; identity-cache tasks publish only under their current per-Space token. Original property mutations, canonical identities and three separate document Types are preserved. Five new hosted methods/ten cases are authored; native/UI/device acceptance remains NOT_RUN pending matching product execution.",
+        "2026-12-03 FINAL02 creation follow-up: original weak coordinator output uses a retained per-request downstream relay, retired on picker deactivation/replacement. Current native create-confirm remains valid after immediate child-sheet dismissal. Two additive production-VM/coordinator methods (three cases) cover inactive callbacks, same-presentation replacement, deactivate/reactivate and duplicate confirmation. Seven new methods/thirteen cases total across FINAL02 properties delta; native execution remains NOT_RUN."
       ]
     },
     {
@@ -2242,13 +2252,14 @@
       "sharedSources": [
         {
           "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
-          "gitBlob": "0931b7c4c65e521378387ac2f9a4f41fa8ef2605"
+          "gitBlob": "5b488af3a43cb8bb4d9e9a63c2ccb89f0b02ce27"
         }
       ],
       "validation": [
         "Exact original fifteen-line additive lifecycle seam and original shared adapter diff reviewed by Wave3. No native or text mutation path changed.",
         "Original UIKit tests PinkhaTextBlockLeadingMarkerTests:2methods/4cases are written and NOT_RUN. Native empty paragraph4methods/6cases and original focus22methods/34cases require the shared Apple build.",
-        "Source provenance only; no runtime, visual, physical-device or Release acceptance is claimed. See docs/validation/20261127-wave2-numbered-marker and docs/validation/20261127-wave2-editor-rtl."
+        "Source provenance only; no runtime, visual, physical-device or Release acceptance is claimed. See docs/validation/20261127-wave2-numbered-marker and docs/validation/20261127-wave2-editor-rtl.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
@@ -2256,13 +2267,14 @@
       "from": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
       "to": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
       "baselineBlob": "66bbab551ad611e557cc69758d699d4f1d17ae1e",
-      "replacementBlob": "0931b7c4c65e521378387ac2f9a4f41fa8ef2605",
+      "replacementBlob": "5b488af3a43cb8bb4d9e9a63c2ccb89f0b02ce27",
       "reason": "Retain original large-number left/natural and small-number center policy. Install a weak numbered-marker callback so the same UIKit label is refreshed on actual window attachment and layout; clear it on non-numbered reuse and assign alignment only when changed. No original text/font/color or native write path is replaced.",
       "sharedSources": [],
       "validation": [
         "Wave3 reviewed the complete original4d3e2a8c adapter delta and the paired TextBlockLeadingView lifecycle seam.",
         "The first prospective gate correctly identified this separately protected original adapter; its failed receipt is retained at /tmp/pinkha-wave3-editor-rtl-retention.json.",
-        "Two original UIKit methods/four cases are written and NOT_RUN. Source retention is provenance only; shared App compile/runtime/visual acceptance remains required."
+        "Two original UIKit methods/four cases are written and NOT_RUN. Source retention is provenance only; shared App compile/runtime/visual acceptance remains required.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
@@ -2270,7 +2282,7 @@
       "from": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahPropertyPolicy.swift",
       "to": "Anytype/Sources/Pinkha/Torah/Properties/PinkhaTorahPropertyPolicy.swift",
       "baselineBlob": "8a5abc0a225ab9ca2d3db9fe9670b5f35753886e",
-      "replacementBlob": "41579bf6f087784ea6d328d8b51358997563f612",
+      "replacementBlob": "bb2947c2b603f527f7467033cf5024ea11be0446",
       "reason": "Keep Add Property lookup and its pre-add identity guard read-only: verify existing same-Space canonical/order identities and share original document/Type predicates, without optional native provisioning during typing or Retry. Retain all legacy IdentityStore, bootstrap and generic policy APIs.",
       "sharedSources": [
         {
@@ -2283,7 +2295,7 @@
         },
         {
           "path": "AnyTypeTests/Pinkha/PropertyCreationSearchTests.swift",
-          "gitBlob": "09db06bbadaf418dd39d88d4d4d17b71f8125a31"
+          "gitBlob": "2d6d9fe251eda770c36a252e02c12315983bca07"
         },
         {
           "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaSpaceManifestStore.swift",
@@ -2300,7 +2312,9 @@
         "Read-only manifest validates Space/schema/completion plus both internal ID/key pairs; missing identity stays an explicit failure, never a guess by label or format. Ordinary properties with the same Hebrew display name remain selectable after positive identity verification.",
         "Production-loader regression suite PropertyPickerReadOnlyLookupTests has3 methods/7 cases, with injected original service boundaries and zero-policy/catalog-bootstrap assertions. Apple compilation/execution and real UI/native/physical-device acceptance remain NOT_RUN.",
         "Global IdentityStore invalidation race is outside this isolated picker path and is not claimed fixed. No Native engine/protocol/schema, document-type or persisted storage change.",
-        "G05 native descriptor observations now bind cache/Space generations and publish descriptors/diagnostics atomically; the read-only picker consumes per-call failures. A superseded provider read cannot overwrite a retry or authorize empty/error completion. Three appended production-boundary methods/six cases are written and NOT_RUN; legacy catalog/Type/initialization APIs and the original12 search methods/16 cases remain preserved."
+        "G05 native descriptor observations now bind cache/Space generations and publish descriptors/diagnostics atomically; the read-only picker consumes per-call failures. A superseded provider read cannot overwrite a retry or authorize empty/error completion. Three appended production-boundary methods/six cases are written and NOT_RUN; legacy catalog/Type/initialization APIs and the original12 search methods/16 cases remain preserved.",
+        "PINKHA-FINAL-02 (2026-12-03): picker appearance now owns pending UI publication and lookups; identity-cache tasks publish only under their current per-Space token. Original property mutations, canonical identities and three separate document Types are preserved. Five new hosted methods/ten cases are authored; native/UI/device acceptance remains NOT_RUN pending matching product execution.",
+        "2026-12-03 FINAL02 creation follow-up: original weak coordinator output uses a retained per-request downstream relay, retired on picker deactivation/replacement. Current native create-confirm remains valid after immediate child-sheet dismissal. Two additive production-VM/coordinator methods (three cases) cover inactive callbacks, same-presentation replacement, deactivate/reactivate and duplicate confirmation. Seven new methods/thirteen cases total across FINAL02 properties delta; native execution remains NOT_RUN."
       ]
     },
     {
@@ -2686,6 +2700,54 @@
         "The exact baseline 586c98bcc17dee425664224e508fc0e8df277678 body and current preimage 9e1766d81529f1716f13ffb8a5f146dc4ade8e43 are retained separately. A differing baseline/current body is not claimed byte-identical.",
         "UI02 whole-source inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c restores the complete immediately preceding body; all original declarations and unrelated current additions remain present.",
         "Source-only mechanical reconstruction passed. Swift/compiler/UI/runtime tests were not run; current product compilation and affected original acceptance remain separate."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "AnyTypeTests/Pinkha/PinkhaTextBlockLeadingMarkerAdapterTests.swift",
+      "to": "AnyTypeTests/Pinkha/PinkhaTextBlockLeadingMarkerAdapterTests.swift",
+      "baselineBlob": "a252939092ea015f167a853e11c4eca285c10fc2",
+      "replacementBlob": "b792145799f6376c269f93209c25a6b3a845e0ed",
+      "reason": "Extend original mounted marker component controls for content direction opposite to app language, empty fallback, native quote rule geometry, reused rows and active marked text. The former app-driven marker assertion now follows the requested per-block content policy; ordinary Anytype context-nil behavior remains covered.",
+      "sharedSources": [],
+      "validation": [
+        "2026-12-03 FINAL02 source-only continuation: content markers follow the shared paragraph direction while manual alignment, active IME, original editor actions and app-navigation fallback are retained. Exact source/patch roundtrip verified; Apple compile, UIKit execution and actual UI acceptance remain NOT_RUN pending the shared runner. Earlier evidence retains its original input/run scope."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/Common/SwiftUI/NavigationView/FullScreenSwipeNavigationController.swift",
+      "to": "Anytype/Sources/PresentationLayer/Common/SwiftUI/NavigationView/FullScreenSwipeNavigationController.swift",
+      "baselineBlob": "2c03bc0ac9e11918d61eaa042ee4453aaaed5db2",
+      "replacementBlob": "df40a9e6acd1565fea2b09ea0d40e65f323077f8",
+      "reason": "Use UIKit's documented iOS26 content-pop recognizer and existing public edge recognizer, observing progress and cancellation without replacing system delegates, enabled state or transition machinery. Earlier systems retain the public edge gesture. Remove private handleNavigationTransition target invocation. Root owns real hidden-bar, RTL/LTR content/edge cancellation/completion acceptance.",
+      "sharedSources": [],
+      "validation": [
+        "Protected586 baseline and exactdfed source are byte-identical for this file. Apple API availability verified at https://developer.apple.com/documentation/uikit/uinavigationcontroller/interactivecontentpopgesturerecognizer.md (iOS26.0). Source/patch roundtrip verified only; compile, native gesture runtime and UI parity remain NOT_RUN. Existing application acceptance methods and assertions are unchanged."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "AnyTypeTests/Pinkha/PinkhaNavigationGestureBridgeTests.swift",
+      "to": "AnyTypeTests/Pinkha/PinkhaNavigationGestureBridgeTests.swift",
+      "baselineBlob": "57e2719cc55d7045e867bdf57bf49f4250ebba59",
+      "replacementBlob": "de91ed785f4bfa556c89d16d3de94592dc791c3e",
+      "reason": "Retain component selector names and normalized progress controls; migrate obsolete private-pan predicate expectations to real UIKit recognizer identity/delegate ownership, observer reconfiguration and hidden-bar stack lifecycle. Remove synthetic TranslationPanGestureRecognizer. Keep touch-driven full-screen/edge cancellation and completion in the unchanged Stage1 application acceptance journey.",
+      "sharedSources": [],
+      "validation": [
+        "Protected586 baseline and exactdfed source are byte-identical for this test file. Component tests are NOT_RUN and cannot establish actual touch gesture acceptance. PinkhaStage1AcceptanceUITests.testAppWideDirectionPersistenceAndInteractiveBack remains unchanged, including original full-screen+edge and cold-reopen assertions."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModelProtocol.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModelProtocol.swift",
+      "baselineBlob": "572da6de0af976bafccbc52605f47309aa51f5f8",
+      "replacementBlob": "b59422338668113cff2fd9f9703820ac74c9f7e0",
+      "reason": "Expose the original qualified document write owner to downstream original-editor authoring through the existing view-model protocol. Default conformers return no owner and reject qualification; no second writer or lifetime owner is created.",
+      "sharedSources": [],
+      "validation": [
+        "Protected586 and currentf5 protocol preimages are byte-identical. The production model requires exact original document validation and childSourceBinding before binding, and rejects replacement until the previous owner is both retired and drained. This is a source contract, not evidence of actual provider attachment, native dispatch or save acknowledgement."
       ]
     }
   ],
