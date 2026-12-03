@@ -14,7 +14,9 @@ import ProtobufMessages
 /// operates on that editor's original account, Space, object and native services.
 @MainActor
 enum PinkhaAuthoringCoordinator {
-    static func present(from editor: EditorPageController) {
+    static var menuTitle: String { PinkhaAuthoringStrings.text("כתיבה ולימוד", "Writing & study") }
+
+    static func present(from editor: EditorPageController, pageNavigation: PageNavigation? = nil) {
         guard editor.presentedViewController == nil, editor.viewIfLoaded?.window != nil,
               let model = editor.viewModel, model.document.isOpened,
               model.document.mode.isHandling else { return }
@@ -22,7 +24,10 @@ enum PinkhaAuthoringCoordinator {
         // End native editing through its existing delegate. Snapshot generation
         // still refuses a visible text/native-model mismatch; this is not an ack.
         editor.view.endEditing(true)
-        let host = UIHostingController(rootView: PinkhaAuthoringWorkspaceView(controller: controller))
+        let content = PinkhaAuthoringWorkspaceView(controller: controller, hasLibraryNavigation: pageNavigation != nil)
+        let host: UIViewController
+        if let pageNavigation { host = UIHostingController(rootView: content.pageNavigation(pageNavigation)) }
+        else { host = UIHostingController(rootView: content) }
         host.modalPresentationStyle = .pageSheet
         if let sheet = host.sheetPresentationController {
             sheet.detents = [.large()]
@@ -52,8 +57,12 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
-    private final class SelectedExcerpt {
+    @MainActor private final class SelectedExcerpt {
         weak var input: UITextView?
+        weak var content: TextBlockContentView?
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+        let nativeInputOwner: ObjectIdentifier?
+#endif
         let block: BlockInformation
         let text: String
         let range: NSRange
@@ -65,6 +74,10 @@ final class PinkhaAuthoringController: ObservableObject {
             guard input.markedTextRange == nil, range.location != NSNotFound,
                   range.length > 0, Range(range, in: text) != nil else { throw Failure.selectExcerpt }
             self.input = input; self.block = block; self.text = text; self.range = range
+            content = PinkhaAuthoringController.containingTextContent(input)
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+            nativeInputOwner = content?.pinkhaSemanticAnchorContext?.owner
+#endif
             // This UUID identifies a frozen UI observation, never a native CAS/revision.
             selection = .init(spaceID: spaceID, objectID: objectID, blockID: block.id,
                 revision: UUID().uuidString, text: (text as NSString).substring(with: range))
@@ -146,6 +159,11 @@ final class PinkhaAuthoringController: ObservableObject {
               document.infoContainer.get(id: excerpt.block.id) == excerpt.block,
               let editor, Self.blockID(input: input, editor: editor) == excerpt.block.id,
               input.window === editor.viewIfLoaded?.window else { return nil }
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+        guard let originalOwner = excerpt.nativeInputOwner,
+              let binding = excerpt.content?.pinkhaSemanticAnchorContext,
+              binding.owner == originalOwner, binding.blockID == excerpt.block.id else { return nil }
+#endif
         return excerpt.selection
     }
 
@@ -165,6 +183,7 @@ final class PinkhaAuthoringController: ObservableObject {
         if let anchor = selectedAnchor() { return anchor }
         guard currentSelection() != nil, let excerpt, let input = excerpt.input,
               input.isEditable, let text = excerpt.block.textContent,
+              (input as? TextViewWithPlaceholder)?.isLockedForEditing != true,
               BlockRestrictionsBuilder.build(textContentType: text.contentType).canApplyOtherMarkup,
               text.contentType != .title, text.contentType != .description else { throw Failure.selectExcerpt }
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
@@ -185,12 +204,14 @@ final class PinkhaAuthoringController: ObservableObject {
 #endif
     }
 
-    func snapshot(locale: Locale = .current, style: TorahReferenceFormatStyle = .localized) async throws -> PinkhaDocumentExportSnapshot {
+    func snapshot(locale: Locale = .current, style: TorahReferenceFormatStyle = .localized,
+                  forNavigation: Bool = false) async throws -> PinkhaDocumentExportSnapshot {
         try authorizeRead()
         if let excerpt, let native = document.infoContainer.get(id: excerpt.block.id)?.textContent,
            !native.text.utf8.elementsEqual(excerpt.text.utf8) { throw Failure.unsavedText }
         let snapshot = try await PinkhaNativeExportSnapshot.capture(document: document,
-            locale: locale, citationStyle: style, associations: associations, accountStorage: accountStorage)
+            locale: locale, citationStyle: style, associations: associations, accountStorage: accountStorage,
+            forNavigation: forNavigation)
         try authorizeRead()
         return snapshot
     }
@@ -237,6 +258,28 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
+    func showOriginalLibrary() {
+        performAfterDismiss { [self] in editor?.viewModel.showWidgets() }
+    }
+
+    func linkExistingWriting() {
+        performAfterDismiss { [self] in
+            guard let editor else { return }
+            PinkhaLinkedWriting.presentPicker(from: editor,
+                authorize: { [self] in try authorizeWrite() },
+                report: { [self] in showNativeMessage($0) })
+        }
+    }
+
+    private func showNativeMessage(_ text: String) {
+        message = text
+        guard let editor, editor.presentedViewController == nil,
+              (try? authorizeRead()) != nil else { return }
+        let alert = UIAlertController(title: PinkhaAuthoringCoordinator.menuTitle, message: text, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: PinkhaAuthoringStrings.text("סגור", "Close"), style: .default))
+        editor.present(alert, animated: true)
+    }
+
     func openObject(_ objectID: String, spaceID: String, blockID: String? = nil) {
         guard spaceID == document.spaceId, !objectID.isEmpty else { return }
         performAfterDismiss { [weak self] in
@@ -250,19 +293,51 @@ final class PinkhaAuthoringController: ObservableObject {
         performAfterDismiss { [weak self] in self?.editor?.revealBlock(blockId: blockID) }
     }
 
+    /// The range comes from a fresh canonical-anchor resolution, never storage.
+    /// Original UIKit selection is applied only if the complete native text is
+    /// still byte-identical after dismissal/layout of the original editor.
+    func navigateReference(_ blockID: String, range: NSRange) {
+        guard let expected = document.infoContainer.get(id: blockID)?.textContent?.text,
+              Range(range, in: expected) != nil else { return }
+        performAfterDismiss { [self] in
+            guard let editor,
+                  document.infoContainer.get(id: blockID)?.textContent?.text.utf8.elementsEqual(expected.utf8) == true else { return }
+            editor.revealBlock(blockId: blockID)
+            editor.collectionView.layoutIfNeeded()
+            for cell in editor.collectionView.visibleCells {
+                guard let content = Self.textContent(in: cell, blockID: blockID) else { continue }
+                let input = content.textView.textView
+                guard input.markedTextRange == nil,
+                      input.textStorage.string.utf8.elementsEqual(expected.utf8) else { return }
+                input.selectedRange = range
+                input.scrollRangeToVisible(range)
+                UIAccessibility.post(notification: .layoutChanged, argument: input)
+                return
+            }
+        }
+    }
+
     private func openQuestion(_ question: PinkhaOpenQuestion) {
         guard question.spaceID == document.spaceId, question.objectID == document.objectId else { return }
         guard let anchor = question.anchor else { navigate(question.blockID); return }
         Task { @MainActor [weak self] in
             guard let self else { return }
             do {
-                let current = try await self.snapshot()
+                try self.authorizeRead()
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+                let lease = try PinkhaNativeReadLifetime.shared.lease(forOpenedSpaceID: self.document.spaceId)
+                let result = try await AnytypeHeartSemanticAnchorService().resolve(anchor, lease: lease)
+                try lease.validate()
+#else
+                let current = try await self.snapshot(forNavigation: true)
                 let result = try PinkhaSemanticTextAnchorResolver.resolve(anchor, spaceID: current.spaceID,
                     objectID: current.objectID, blocks: current.blocks.map { .init(id: $0.id, content: $0.text) })
+#endif
+                try self.authorizeRead()
                 switch result {
                 case .resolved(let fragments):
                     guard let fragment = fragments.first else { throw Failure.missingAnchor }
-                    self.navigate(fragment.blockID)
+                    self.navigateReference(fragment.blockID, range: fragment.range)
                 case .missing: throw Failure.missingAnchor
                 case .ambiguous: throw Failure.ambiguousAnchor
                 }
@@ -281,11 +356,31 @@ final class PinkhaAuthoringController: ObservableObject {
     private static func blockID(input: UIView, editor: EditorPageController) -> String? {
         var parent: UIView? = input
         while let current = parent {
+            // Native text components know their exact identity, including a
+            // text cell inside a table. The outer table row is not that identity.
+            if let content = current as? TextBlockContentView { return content.pinkhaMiniAppsBlockID }
             if let cell = current as? UICollectionViewCell,
                let index = editor.collectionView.indexPath(for: cell),
                let item = editor.dataSource.itemIdentifier(for: index),
                case .block(let block) = item { return block.blockId }
             parent = current.superview
+        }
+        return nil
+    }
+
+    private static func textContent(in view: UIView, blockID: String) -> TextBlockContentView? {
+        if let content = view as? TextBlockContentView, content.pinkhaMiniAppsBlockID == blockID { return content }
+        for child in view.subviews {
+            if let content = textContent(in: child, blockID: blockID) { return content }
+        }
+        return nil
+    }
+
+    private static func containingTextContent(_ input: UIView) -> TextBlockContentView? {
+        var parent: UIView? = input
+        while let view = parent {
+            if let content = view as? TextBlockContentView { return content }
+            parent = view.superview
         }
         return nil
     }
@@ -298,6 +393,7 @@ private enum PinkhaAuthoringDestination: String, Identifiable {
 
 private struct PinkhaAuthoringWorkspaceView: View {
     @StateObject var controller: PinkhaAuthoringController
+    let hasLibraryNavigation: Bool
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State private var destination: PinkhaAuthoringDestination?
@@ -315,6 +411,11 @@ private struct PinkhaAuthoringWorkspaceView: View {
                 }
                 Section(tr("כתיבה", "Writing")) {
                     item(.footnotes, "הערות שוליים", "Footnotes", "text.append")
+                    Button { controller.linkExistingWriting() } label: {
+                        Label(tr("שלב חידוש או מסמך קיים", "Link existing writing"), systemImage: "link")
+                    }
+                    .disabled(!controller.canEdit)
+                    .accessibilityIdentifier("pinkha.authoring.linkExisting")
                     item(.history, "מהדורות והשוואת נוסחים", "Editions and revision comparison", "clock.arrow.circlepath")
                     item(.quickIdeas, "תיבת רעיונות", "Quick ideas", "square.and.pencil")
                     item(.sidebar, "ספרייה ותוכן עניינים", "Library and outline", "sidebar.leading")
@@ -368,12 +469,21 @@ private struct PinkhaAuthoringWorkspaceView: View {
         case .footnotes:
             PinkhaNativeFootnotesView(model: PinkhaNativeFootnotesController(
                 objectID: controller.document.objectId, spaceID: controller.document.spaceId,
-                snapshot: { try await controller.snapshot() }, createAnchor: { try await controller.createAnchor() },
+                snapshot: { try await controller.snapshot(forNavigation: true) }, createAnchor: { try await controller.createAnchor() },
                 selectedBlockID: { controller.selectedBlockID }, navigate: { controller.navigate($0) },
-                authorize: { try controller.authorizeWrite() }))
+                authorize: { try controller.authorizeWrite() },
+                navigateReference: { controller.navigateReference($0, range: $1) }))
         case .sidebar:
             PinkhaAuthoringSidebarView(model: controller.sidebar) {
-                HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: controller.document.spaceId), context: .navigation)
+                if hasLibraryNavigation {
+                    HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: controller.document.spaceId), context: .navigation)
+                } else {
+                    Button { controller.showOriginalLibrary() } label: {
+                        Label(tr("פתח ספרייה", "Open library"), systemImage: "books.vertical")
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                    .accessibilityIdentifier("pinkha.authoring.openNativeLibrary")
+                }
             }
         case .export:
             PinkhaAuthoringExportView(controller: controller)
@@ -392,6 +502,7 @@ private struct PinkhaAuthoringExportView: View {
     @State private var busy = false
     @State private var url: URL?
     @State private var message: String?
+    @State private var operation: Task<Void, Never>?
 
     var body: some View {
         NavigationStack {
@@ -419,18 +530,32 @@ private struct PinkhaAuthoringExportView: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("סגור", "Close")) { dismiss() } } }
             .onAppear { language = locale.language.languageCode?.identifier == "he" ? "he" : "en" }
         }
+        .onDisappear { operation?.cancel() }
     }
 
     private func export(_ format: PinkhaNativeDocumentExporter.Format) {
         guard !busy else { return }
         busy = true; message = nil; url = nil
-        Task { @MainActor in
+        operation = Task { @MainActor in
             defer { busy = false }
+            var produced: URL?
             do {
                 let snapshot = try await controller.snapshot(locale: Locale(identifier: language), style: style)
                 // Formatting reads the immutable snapshot; canonical source data is never rewritten.
-                url = try PinkhaNativeDocumentExporter.export(snapshot, format: format)
-            } catch { message = error.localizedDescription }
+                let work = Task.detached(priority: .userInitiated) {
+                    try PinkhaNativeDocumentExporter.export(snapshot, format: format)
+                }
+                let output = try await withTaskCancellationHandler {
+                    try await work.value
+                } onCancel: { work.cancel() }
+                produced = output
+                try Task.checkCancellation()
+                try controller.authorizeRead()
+                url = output
+            } catch {
+                if let produced { try? FileManager.default.removeItem(at: produced.deletingLastPathComponent()) }
+                if !(error is CancellationError) { message = error.localizedDescription }
+            }
         }
     }
 

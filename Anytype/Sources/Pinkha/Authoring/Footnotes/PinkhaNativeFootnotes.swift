@@ -1,0 +1,327 @@
+import Foundation
+import SwiftUI
+import Observation
+import Factory
+import Services
+import AnytypeCore
+import SwiftProtobuf
+import PinkhaKit
+
+enum PinkhaNativeFootnoteError: Error {
+    case emptyBody, invalidSelection, wrongDocument, nestedFootnote
+    case saveUnconfirmed, referenceUnresolved, noteUnavailable
+}
+
+/// Native note bodies remain ordinary text blocks. Only the existing canonical
+/// anchor marker is attached; the projection owns ordering and numbering.
+@MainActor
+@Observable
+final class PinkhaNativeFootnotesController {
+    @ObservationIgnored @Injected(\.blockService) private var blocks: any BlockServiceProtocol
+    @ObservationIgnored @Injected(\.objectLifecycleService) private var lifecycle: any ObjectLifecycleServiceProtocol
+
+    let objectID: String
+    let spaceID: String
+    private(set) var projection: PinkhaFootnoteProjection?
+    private(set) var isSaving = false
+    private(set) var lastCreatedBlockID: String?
+    private(set) var hasUnconfirmedSave = false
+
+    @ObservationIgnored private let snapshot: @MainActor () async throws -> PinkhaDocumentExportSnapshot
+    @ObservationIgnored private let createAnchor: @MainActor () async throws -> PinkhaSemanticTextAnchor
+    @ObservationIgnored private let selectedBlockID: @MainActor () -> String?
+    @ObservationIgnored private let navigate: @MainActor (String) -> Void
+    @ObservationIgnored private let navigateReference: (@MainActor (String, NSRange) -> Void)?
+    @ObservationIgnored private let authorize: @MainActor () throws -> Void
+    @ObservationIgnored private var pendingCreation: PendingCreation?
+
+    private struct PendingCreation {
+        let blockID: String
+        let body: String
+        let anchor: PinkhaSemanticTextAnchor
+    }
+
+    init(objectID: String, spaceID: String,
+         snapshot: @escaping @MainActor () async throws -> PinkhaDocumentExportSnapshot,
+         createAnchor: @escaping @MainActor () async throws -> PinkhaSemanticTextAnchor,
+         selectedBlockID: @escaping @MainActor () -> String?,
+         navigate: @escaping @MainActor (String) -> Void,
+         authorize: @escaping @MainActor () throws -> Void,
+         navigateReference: (@MainActor (String, NSRange) -> Void)? = nil) {
+        self.objectID = objectID; self.spaceID = spaceID
+        self.snapshot = snapshot; self.createAnchor = createAnchor
+        self.selectedBlockID = selectedBlockID; self.navigate = navigate
+        self.authorize = authorize; self.navigateReference = navigateReference
+    }
+
+    var entries: [PinkhaFootnoteProjection.Entry] { projection?.entries ?? [] }
+    var issues: [PinkhaFootnoteProjection.Issue] { projection?.issues ?? [] }
+
+    func refresh() async throws {
+        let value = try await currentSnapshot()
+        try Task.checkCancellation()
+        projection = try PinkhaFootnoteProjection(snapshot: value)
+    }
+
+    @discardableResult
+    func add(body: String) async throws -> PinkhaFootnoteProjection.Entry {
+        guard !isSaving, !hasUnconfirmedSave else { throw PinkhaNativeFootnoteError.saveUnconfirmed }
+        guard !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              body.utf16.count <= 65_536 else { throw PinkhaNativeFootnoteError.emptyBody }
+        try authorize()
+        guard let selected = selectedBlockID() else { throw PinkhaNativeFootnoteError.invalidSelection }
+        isSaving = true
+        defer { isSaving = false }
+
+        let initial = try await currentSnapshot()
+        let initialProjection = try PinkhaFootnoteProjection(snapshot: initial)
+        guard initial.blocks.contains(where: { $0.id == selected }) else {
+            throw PinkhaNativeFootnoteError.invalidSelection
+        }
+        guard !initialProjection.bodyBlockIDs.contains(selected) else { throw PinkhaNativeFootnoteError.nestedFootnote }
+        try Task.checkCancellation()
+        try authorize()
+        // The native anchor coordinator owns the actual link marks and their Undo.
+        let anchor = try await createAnchor()
+        guard anchor.belongsTo(spaceID: spaceID, objectID: objectID) else { throw PinkhaNativeFootnoteError.wrongDocument }
+        let anchored = try await currentSnapshot()
+        let anchoredProjection = try PinkhaFootnoteProjection(snapshot: anchored)
+        guard !anchoredProjection.entries.contains(where: { $0.anchor == anchor }),
+              !anchoredProjection.issues.contains(where: { $0.anchor == anchor }) else {
+            throw PinkhaNativeFootnoteError.nestedFootnote
+        }
+        let referenceBlocks = anchored.blocks.filter { !anchoredProjection.bodyBlockIDs.contains($0.id) }
+        guard case .resolved = try PinkhaSemanticTextAnchorResolver.resolve(anchor,
+            spaceID: spaceID, objectID: objectID,
+            blocks: referenceBlocks.map { .init(id: $0.id, content: $0.text) }) else {
+            throw PinkhaNativeFootnoteError.referenceUnresolved
+        }
+
+        let target = try await blocks.lastBlockId(from: objectID, spaceId: spaceID)
+        try Task.checkCancellation()
+        try authorize()
+        let requestedID = UUID().uuidString
+        let info = BlockInformation.empty(id: requestedID, content: .text(.plain(body, contentType: .text)))
+            .addFields([PinkhaFootnoteMetadata.key: Google_Protobuf_Value(stringValue: anchor.markerString)])
+        // Attach the marker before the single native block-create operation.
+        // An uncertain write is checked in place; the UI never silently creates a second note.
+        pendingCreation = PendingCreation(blockID: requestedID, body: body, anchor: anchor)
+        lastCreatedBlockID = requestedID
+        hasUnconfirmedSave = true
+        let createdID = try await blocks.add(contextId: objectID, targetId: target, info: info, position: .bottom)
+        guard !createdID.isEmpty else { throw PinkhaNativeFootnoteError.saveUnconfirmed }
+        pendingCreation = PendingCreation(blockID: createdID, body: body, anchor: anchor)
+        lastCreatedBlockID = createdID
+        return try await confirmPendingCreation()
+    }
+
+    /// Read-only reconciliation after a failed response or a delayed native snapshot.
+    /// It does not retry the native create operation.
+    @discardableResult
+    func checkPendingSave() async throws -> PinkhaFootnoteProjection.Entry {
+        guard !isSaving else { throw PinkhaNativeFootnoteError.saveUnconfirmed }
+        isSaving = true
+        defer { isSaving = false }
+        return try await confirmPendingCreation()
+    }
+
+    func openBody(blockID: String) async throws {
+        let current = try await currentSnapshot()
+        guard current.blocks.contains(where: { $0.id == blockID }) else { throw PinkhaNativeFootnoteError.noteUnavailable }
+        navigate(blockID)
+    }
+
+    func returnToReference(anchor: PinkhaSemanticTextAnchor) async throws {
+        let current = try PinkhaFootnoteProjection(snapshot: await currentSnapshot())
+        projection = current
+        guard let entry = current.entries.first(where: { $0.anchor == anchor }),
+              let fragment = entry.fragments.last else { throw PinkhaNativeFootnoteError.referenceUnresolved }
+        if let navigateReference { navigateReference(fragment.blockID, fragment.range) }
+        else { navigate(fragment.blockID) }
+    }
+
+    private func confirmPendingCreation() async throws -> PinkhaFootnoteProjection.Entry {
+        guard let pending = pendingCreation else { throw PinkhaNativeFootnoteError.saveUnconfirmed }
+        // The host's authorization checks captured account, Space, object and write permissions.
+        // Recheck before native readback too, so a dismissed or changed account cannot receive stale state.
+        try authorize()
+        let native = try await lifecycle.openForPreview(contextId: objectID, spaceId: spaceID)
+        guard native.rootID == objectID,
+              let block = native.blocks.first(where: { $0.id == pending.blockID }),
+              case .text(let text) = block.content,
+              text.text.utf8.elementsEqual(pending.body.utf8),
+              let storedMarker = block.fields.fields[PinkhaFootnoteMetadata.key]?.stringValue,
+              storedMarker.utf8.elementsEqual(pending.anchor.markerString.utf8) else {
+            throw PinkhaNativeFootnoteError.saveUnconfirmed
+        }
+        let value = try await currentSnapshot()
+        let refreshed = try PinkhaFootnoteProjection(snapshot: value)
+        projection = refreshed
+        guard let entry = refreshed.entries.first(where: {
+            $0.anchor == pending.anchor && $0.bodyBlocks.contains(where: { $0.id == pending.blockID })
+        }) else { throw PinkhaNativeFootnoteError.saveUnconfirmed }
+        pendingCreation = nil
+        hasUnconfirmedSave = false
+        return entry
+    }
+
+    private func currentSnapshot() async throws -> PinkhaDocumentExportSnapshot {
+        let value = try await snapshot()
+        guard value.spaceID == spaceID, value.objectID == objectID else { throw PinkhaNativeFootnoteError.wrongDocument }
+        return try value.validated(requireExportable: false)
+    }
+}
+
+/// Editing and deletion open the original note block. Its original editor owns
+/// rich text, split/merge/move/delete, history and Undo.
+struct PinkhaNativeFootnotesView: View {
+    let model: PinkhaNativeFootnotesController
+    @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
+    @State private var bodyText = ""
+    @State private var message: String?
+    @State private var lastNumber: Int?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if let message { Section { Text(message).foregroundStyle(.secondary) } }
+                Section(title("הוסף הערת שוליים לבחירה", "Add a footnote to the selection")) {
+                    TextEditor(text: $bodyText)
+                        .frame(minHeight: 100)
+                        .accessibilityLabel(title("תוכן ההערה", "Footnote text"))
+                        .accessibilityIdentifier("pinkha.footnotes.body")
+                    Button(title("שמור הערת שוליים", "Save footnote")) { addNote() }
+                        .disabled(model.isSaving || model.hasUnconfirmedSave || bodyText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .accessibilityIdentifier("pinkha.footnotes.create")
+                    if model.hasUnconfirmedSave {
+                        Button(title("בדוק את השמירה הקודמת", "Check the previous save")) {
+                            Task { @MainActor in
+                                do {
+                                    let entry = try await model.checkPendingSave()
+                                    bodyText = ""; lastNumber = entry.number; message = nil
+                                } catch { show(error) }
+                            }
+                        }
+                        .disabled(model.isSaving)
+                    }
+                    if let lastNumber {
+                        Label(title("נשמרה הערה \(lastNumber)", "Footnote \(lastNumber) saved"), systemImage: "checkmark.circle")
+                    }
+                    Text(title("ההפניה נשמרת בבחירה שבעורך. מספרי ההערות מתעדכנים לפי מיקומן במסמך.",
+                               "The reference is anchored to the editor selection. Numbers follow the current document order."))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                if model.isSaving { ProgressView() }
+                Section(title("הערות שוליים", "Footnotes")) {
+                    if model.entries.isEmpty && model.issues.isEmpty {
+                        Text(title("אין הערות שוליים במסמך", "This document has no footnotes")).foregroundStyle(.secondary)
+                    }
+                    ForEach(model.entries, id: \.anchor.id) { entry in
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("\(entry.number). " + entry.bodyBlocks.map(\.text.text).joined(separator: "\n"))
+                                .textSelection(.enabled)
+                            HStack {
+                                if let first = entry.bodyBlocks.first {
+                                    Button(title("ערוך בעורך", "Edit in document")) { openBody(first.id) }
+                                }
+                                Spacer()
+                                Button(title("חזור להפניה", "Return to reference")) {
+                                    Task { @MainActor in
+                                        do { try await model.returnToReference(anchor: entry.anchor); dismiss() }
+                                        catch { show(error) }
+                                    }
+                                }
+                            }
+                            .font(.subheadline)
+                        }
+                        .accessibilityIdentifier("pinkha.footnotes.note.\(entry.anchor.id.uuidString)")
+                    }
+                }
+                if !model.issues.isEmpty {
+                    Section(title("הערות הדורשות בדיקה", "Notes needing review")) {
+                        ForEach(model.issues, id: \.anchor.id) { issue in
+                            VStack(alignment: .leading, spacing: 6) {
+                                Label(issueTitle(issue.reason), systemImage: "exclamationmark.triangle")
+                                Text(title("הגוף המקורי נשמר. אפשר לפתוח אותו, או לשחזר את ההפניה באמצעות ביטול בעורך.",
+                                           "The original note body is preserved. Open it, or restore its reference with Undo in the editor."))
+                                    .font(.caption).foregroundStyle(.secondary)
+                                ForEach(issue.bodyBlockIDs, id: \.self) { blockID in
+                                    Button(title("פתח את ההערה", "Open note")) { openBody(blockID) }
+                                }
+                            }
+                        }
+                    }
+                }
+                Section {
+                    Text(title("עריכה, פיצול, העברה ומחיקה נעשים בבלוקים המקוריים ומשתמשים בביטול של העורך.",
+                               "Edit, split, move and delete the original blocks using the editor and its Undo."))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle(title("הערות שוליים", "Footnotes"))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(title("סגור", "Close")) { dismiss() } }
+                ToolbarItem(placement: .primaryAction) {
+                    Button { Task { await refresh() } } label: { Image(systemName: "arrow.clockwise") }
+                        .accessibilityLabel(title("רענן הערות", "Refresh footnotes"))
+                        .disabled(model.isSaving)
+                }
+            }
+            .task { await refresh() }
+            .refreshable { await refresh() }
+        }
+    }
+
+    private var isHebrew: Bool { locale.language.languageCode?.identifier == "he" }
+    private func title(_ he: String, _ en: String) -> String { isHebrew ? he : en }
+
+    private func refresh() async {
+        do { try await model.refresh(); message = nil }
+        catch is CancellationError { return }
+        catch { show(error) }
+    }
+
+    private func addNote() {
+        Task { @MainActor in
+            do {
+                let entry = try await model.add(body: bodyText)
+                bodyText = ""; lastNumber = entry.number; message = nil
+            } catch { show(error) }
+        }
+    }
+
+    private func openBody(_ blockID: String) {
+        Task { @MainActor in
+            do { try await model.openBody(blockID: blockID); dismiss() }
+            catch { show(error) }
+        }
+    }
+
+    private func issueTitle(_ reason: PinkhaFootnoteProjection.Issue.Reason) -> String {
+        switch reason {
+        case .missingAnchor: title("ההפניה אינה קיימת כעת", "Reference is currently missing")
+        case .ambiguousAnchor: title("ההפניה אינה חד־משמעית", "Reference is ambiguous")
+        case .emptyNote: title("תוכן ההערה ריק", "Note body is empty")
+        case .nestedFootnote: title("נמצאה הפניה בתוך הערה", "A reference is nested inside a note")
+        }
+    }
+
+    private func show(_ error: Error) {
+        switch error {
+        case PinkhaNativeFootnoteError.invalidSelection:
+            message = title("בחר טקסט במסמך ופתח שוב את הערות השוליים.", "Select text in the document and reopen Footnotes.")
+        case PinkhaNativeFootnoteError.nestedFootnote:
+            message = title("בחר טקסט בגוף המסמך עבור הפניה חדשה.", "Select text in the document body for a new reference.")
+        case PinkhaNativeFootnoteError.saveUnconfirmed:
+            message = title("השמירה עדיין לא אומתה. בדוק את השמירה הקודמת לפני יצירת הערה נוספת.",
+                            "The save is not yet verified. Check the previous save before creating another note.")
+        case PinkhaNativeFootnoteError.referenceUnresolved:
+            message = title("לא ניתן לאתר כרגע את ההפניה המדויקת. גוף ההערה נשמר.",
+                            "The exact reference could not be located. The note body is preserved.")
+        default:
+            message = title("לא ניתן להשלים את הפעולה כרגע. הטקסט נשמר בטופס והבלוקים הקיימים נשמרים במסמך.",
+                            "The action could not finish. Your form text and existing document blocks are preserved.")
+        }
+    }
+}

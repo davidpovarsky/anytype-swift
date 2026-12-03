@@ -1,0 +1,134 @@
+import Foundation
+import TorahInspectorCore
+
+/// The original canonical relation remains source authority. Display/grouping never rewrites it.
+public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable {
+    public let id: UUID
+    public let association: TorahAssociationItem
+    public let excerpt: TorahSourceTransfer?
+    public var group: String
+    public let collectedAt: Date
+
+    public init(id: UUID = UUID(), association: TorahAssociationItem,
+                excerpt: TorahSourceTransfer? = nil, permitsExcerptRetention: Bool = false,
+                group: String = "", collectedAt: Date = Date()) throws {
+        guard association.kind == .ref, !association.providerID.isEmpty,
+              !association.canonicalKey.isEmpty, !association.externalID.isEmpty else {
+            throw PinkhaResearchError.invalidSource
+        }
+        if let excerpt {
+            guard permitsExcerptRetention else { throw PinkhaResearchError.excerptRetentionNotAllowed }
+            guard excerpt.providerID == association.providerID,
+                  excerpt.canonicalRef == association.canonicalKey else {
+                throw PinkhaResearchError.invalidSource
+            }
+        }
+        self.id = id
+        self.association = association
+        self.excerpt = excerpt
+        self.group = group
+        self.collectedAt = collectedAt
+    }
+
+    /// Distinct excerpts or versions of one source remain distinct basket selections.
+    public func representsSameCapture(as other: Self) -> Bool {
+        association.providerID == other.association.providerID
+            && association.canonicalKey == other.association.canonicalKey
+            && excerpt?.versionTitle == other.excerpt?.versionTitle
+            && excerpt?.text == other.excerpt?.text
+    }
+
+    public func title(prefersHebrew: Bool) -> String {
+        if prefersHebrew && !association.labelHe.isEmpty { return association.labelHe }
+        return association.labelEn.flatMap { $0.isEmpty ? nil : $0 } ?? association.canonicalKey
+    }
+
+    public var selection: TorahInspectorSelection {
+        TorahInspectorSelection(providerID: association.providerID,
+                                canonicalRef: excerpt?.sectionRef ?? association.canonicalKey,
+                                preferredSegmentRef: excerpt?.canonicalRef,
+                                displayMetadata: .init(english: association.labelEn, hebrew: association.labelHe))
+    }
+
+    /// A captured version is displayed from its actual licensed excerpt. Refetching the
+    /// default provider version here would silently compare the wrong edition.
+    public var capturedDocument: TorahTextDocument? {
+        guard let excerpt else { return nil }
+        return TorahTextDocument(providerID: excerpt.providerID, requestedRef: excerpt.canonicalRef,
+            canonicalRef: excerpt.canonicalRef, hebrewRef: excerpt.hebrewRef,
+            sectionRef: excerpt.sectionRef ?? excerpt.canonicalRef,
+            segments: [.init(canonicalRef: excerpt.canonicalRef, hebrewRef: excerpt.hebrewRef,
+                             text: excerpt.text, ordinal: 0)],
+            version: .init(language: "", versionTitle: excerpt.versionTitle ?? "",
+                           license: excerpt.license, direction: excerpt.direction),
+            rawProviderPayload: excerpt.rawProviderPayload)
+    }
+}
+
+public enum PinkhaQuestionKind: String, Codable, Sendable, CaseIterable {
+    case question, proofToCheck, unfinishedAnswer, needsStudy
+}
+
+public enum PinkhaQuestionState: String, Codable, Sendable, CaseIterable {
+    case open, resolved
+}
+
+/// Stored on its real native block. There are no persisted UTF-16 offsets.
+public struct PinkhaOpenQuestion: Codable, Sendable, Equatable, Identifiable {
+    public let id: UUID
+    public let spaceID: String
+    public let objectID: String
+    public var blockID: String
+    public let anchor: PinkhaSemanticTextAnchor?
+    public var text: String
+    public var kind: PinkhaQuestionKind
+    public var state: PinkhaQuestionState
+    public var resolution: String
+    public let createdAt: Date
+    public var updatedAt: Date
+
+    public init(id: UUID = UUID(), spaceID: String, objectID: String, blockID: String,
+                anchor: PinkhaSemanticTextAnchor? = nil, text: String,
+                kind: PinkhaQuestionKind = .needsStudy, state: PinkhaQuestionState = .open,
+                resolution: String = "", createdAt: Date = Date(), updatedAt: Date? = nil) throws {
+        guard !spaceID.isEmpty, !objectID.isEmpty, !blockID.isEmpty,
+              !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw PinkhaResearchError.invalidScope
+        }
+        guard anchor == nil || anchor!.belongsTo(spaceID: spaceID, objectID: objectID) else {
+            throw PinkhaResearchError.invalidScope
+        }
+        self.id = id
+        self.spaceID = spaceID
+        self.objectID = objectID
+        self.blockID = blockID
+        self.anchor = anchor
+        self.text = text
+        self.kind = kind
+        self.state = state
+        self.resolution = resolution
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt ?? createdAt
+    }
+}
+
+/// A view over the same original objects, not a research document store.
+public struct PinkhaResearchBoardProjection: Sendable {
+    public let sources: [PinkhaCollectedSource]
+    public let questions: [PinkhaOpenQuestion]
+    public let documents: [TorahRelatedDocument]
+    public let coverage: TorahRelatedDocumentsCoverage?
+    public let limitations: [TorahRelatedDocumentsLimitation]
+
+    public init(spaceID: String, sources: [PinkhaCollectedSource],
+                questions: [PinkhaOpenQuestion], related: TorahRelatedDocumentsSnapshot?) {
+        self.sources = sources
+        self.questions = questions.filter { $0.spaceID == spaceID }
+        var seen = Set<String>()
+        self.documents = (related?.documents ?? []).filter {
+            $0.spaceID == spaceID && seen.insert($0.id).inserted
+        }
+        self.coverage = related?.coverage
+        self.limitations = related?.limitations ?? []
+    }
+}

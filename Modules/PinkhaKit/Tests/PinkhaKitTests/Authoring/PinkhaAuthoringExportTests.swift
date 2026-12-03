@@ -1,0 +1,224 @@
+import Foundation
+import XCTest
+@testable import PinkhaKit
+#if canImport(FoundationXML)
+import FoundationXML
+#endif
+#if canImport(PDFKit)
+import PDFKit
+#endif
+
+final class PinkhaAuthoringExportTests: XCTestCase {
+    private func anchor(_ value: String = "00000000-0000-0000-0000-000000000001") throws -> PinkhaSemanticTextAnchor {
+        try .init(spaceID: "space", objectID: "document", id: UUID(uuidString: value)!)
+    }
+
+    private func snapshot(_ blocks: [PinkhaAuthoringBlock]) -> PinkhaDocumentExportSnapshot {
+        .init(spaceID: "space", objectID: "document", title: "עיון בסוגיה — Hebrew / English", localeIdentifier: "he-IL", blocks: blocks)
+    }
+
+    private func note(_ anchor: PinkhaSemanticTextAnchor, id: String = "note", text: String = "הערת שׁוּלַיִם — explanation") throws -> PinkhaAuthoringBlock {
+        try .init(id: id, text: .init(text: text), footnoteAnchor: anchor)
+    }
+
+    func testRenumberAfterMoveDeleteAndNativeUndo() throws {
+        let a = try anchor(), b = try anchor("00000000-0000-0000-0000-000000000002")
+        let first = try PinkhaSemanticText(text: "ראשון").capturing(a, range: NSRange(location: 0, length: 5)).after
+        let second = try PinkhaSemanticText(text: "second").capturing(b, range: NSRange(location: 0, length: 6)).after
+        let left = PinkhaAuthoringBlock(id: "a", text: first), right = PinkhaAuthoringBlock(id: "b", text: second)
+        let notes = try [note(a, id: "na"), note(b, id: "nb")]
+        XCTAssertEqual(try PinkhaFootnoteProjection(snapshot: snapshot([left, right] + notes)).entries.map(\.anchor), [a,b])
+        let moved = try PinkhaFootnoteProjection(snapshot: snapshot([right, left] + notes))
+        XCTAssertEqual(moved.entries.map(\.anchor), [b,a])
+        XCTAssertEqual(moved.entries.map(\.number), [1,2])
+        let deletion = try first.replacing(NSRange(location: 0, length: 5), with: "")
+        let deleted = try PinkhaFootnoteProjection(snapshot: snapshot([.init(id: "a", text: deletion.after), right] + notes))
+        XCTAssertEqual(deleted.entries.map(\.anchor), [b])
+        XCTAssertEqual(deleted.issues.map(\.reason), [.missingAnchor])
+        let restored = try deletion.inverse(current: deletion.after).after
+        XCTAssertEqual(try PinkhaFootnoteProjection(snapshot: snapshot([.init(id: "a", text: restored), right] + notes)).entries.map(\.anchor), [a,b])
+    }
+
+    func testNativeSplitMergeAndAmbiguityUseSameMarker() throws {
+        let a = try anchor()
+        let content = try PinkhaSemanticText(text: "עברית English").capturing(a, range: NSRange(location: 0, length: 13)).after
+        let split = try content.split(at: 6)
+        let divided = snapshot(try [.init(id: "left", text: split.before), .init(id: "right", text: split.after), note(a)])
+        let projection = try PinkhaFootnoteProjection(snapshot: divided)
+        XCTAssertTrue(projection.issues.isEmpty)
+        XCTAssertEqual(projection.entries.count, 1)
+        XCTAssertEqual(projection.entries[0].referenceBlockID, "right")
+        let merged = try split.before.merging(split.after)
+        XCTAssertEqual(merged, content)
+        XCTAssertEqual(try PinkhaFootnoteProjection(snapshot: snapshot([.init(id: "merged", text: merged), try note(a)])).entries.count, 1)
+        let separated = snapshot(try [.init(id: "left", text: split.before), .init(id: "gap", text: .init(text: "gap")), .init(id: "right", text: split.after), note(a)])
+        XCTAssertEqual(try PinkhaFootnoteProjection(snapshot: separated).issues.map(\.reason), [.ambiguousAnchor])
+        XCTAssertThrowsError(try PinkhaDOCXExport.parts(for: separated))
+    }
+
+    func testForeignMarkersAndMissingBodiesNeverReattachByText() throws {
+        let foreign = try PinkhaSemanticTextAnchor(spaceID: "another", objectID: "document")
+        XCTAssertThrowsError(try PinkhaFootnoteMetadata.decode(foreign.markerString, spaceID: "space", objectID: "document"))
+        let a = try anchor()
+        let unresolved = snapshot(try [.init(id: "same-word", text: .init(text: "ראשון")), note(a)])
+        XCTAssertEqual(try PinkhaFootnoteProjection(snapshot: unresolved).issues.map(\.reason), [.missingAnchor])
+        XCTAssertThrowsError(try PinkhaDOCXExport.parts(for: unresolved))
+    }
+
+    func testNativeNoteDescendantsStayInFootnote() throws {
+        let a = try anchor()
+        let native = try PinkhaSemanticText(text: "source").capturing(a, range: NSRange(location: 0, length: 6)).after
+        let value = snapshot(try [
+            .init(id: "source", text: native),
+            .init(id: "note-parent", text: .init(text: "first note paragraph"), children: ["note-child"], footnoteAnchor: a),
+            .init(id: "note-child", text: .init(text: "second note paragraph"))
+        ])
+        let projection = try PinkhaFootnoteProjection(snapshot: value)
+        XCTAssertEqual(projection.bodyBlockIDs, Set(["note-parent", "note-child"]))
+        XCTAssertEqual(projection.entries[0].bodyBlocks.map(\.id), ["note-parent", "note-child"])
+        let parts = try PinkhaDOCXExport.parts(for: value)
+        XCTAssertTrue(String(decoding: parts["word/footnotes.xml"]!, as: UTF8.self).contains("second note paragraph"))
+        XCTAssertFalse(String(decoding: parts["word/document.xml"]!, as: UTF8.self).contains("second note paragraph"))
+    }
+
+    func testOrdinarySourceAnchorInsideNoteIsNotTreatedAsNestedFootnote() throws {
+        let a = try anchor(), sourceAnchor = try anchor("00000000-0000-0000-0000-000000000003")
+        let body = try PinkhaSemanticText(text: "source").capturing(a, range: .init(location: 0, length: 6)).after
+        let noteText = try PinkhaSemanticText(text: "reference").capturing(sourceAnchor, range: .init(location: 0, length: 9)).after
+        let value = snapshot([.init(id: "body", text: body), .init(id: "note", text: noteText, footnoteAnchor: a, citations: [source()])])
+        XCTAssertTrue(try PinkhaFootnoteProjection(snapshot: value).issues.isEmpty)
+        XCTAssertNoThrow(try PinkhaDOCXExport.parts(for: value))
+    }
+
+    func testNavigationRestrictionNeverAllowsPartialExportOrForeignAnchor() throws {
+        let a = try anchor()
+        let text = try PinkhaSemanticText(text: "source").capturing(a, range: .init(location: 0, length: 6)).after
+        let value = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document", title: "Mixed native document",
+            localeIdentifier: "he", blocks: [.init(id: "body", text: text), try note(a)],
+            exportRestrictions: ["native table block table-1"])
+        XCTAssertEqual(try PinkhaFootnoteProjection(snapshot: value).entries.count, 1)
+        XCTAssertThrowsError(try value.validated())
+        XCTAssertThrowsError(try PinkhaDOCXExport.parts(for: value))
+        #if canImport(CoreText) && canImport(CoreGraphics)
+        XCTAssertThrowsError(try PinkhaPDFExport.data(for: value))
+        #endif
+        let foreign = try PinkhaSemanticTextAnchor(spaceID: "other-space", objectID: "document")
+        let invalid = PinkhaDocumentExportSnapshot(spaceID: "space", objectID: "document", title: "Invalid scope",
+            localeIdentifier: "he", blocks: [try note(foreign)], exportRestrictions: ["table"])
+        XCTAssertThrowsError(try invalid.validated(requireExportable: false))
+        XCTAssertThrowsError(try PinkhaFootnoteProjection(snapshot: invalid))
+    }
+
+    func testFormatterPreservesCanonicalIdentityAndVerifiedLabels() throws {
+        let item = source()
+        let original = item
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: .init(identifier: "he")), "ברכות כ״ז ע״ב")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: .init(identifier: "en")), "Berakhot 27b")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: item, locale: .init(identifier: "he"), style: .canonical), "Berakhot 27b")
+        XCTAssertEqual(item, original)
+        XCTAssertEqual(TorahAssociationDisplayFormatter.hebrewNumber(15), "ט״ו")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.hebrewNumber(16), "ט״ז")
+        XCTAssertEqual(TorahAssociationDisplayFormatter.hebrewNumber(115), "קט״ו")
+        var missing = item; missing.labelHe = ""; missing.labelEn = nil
+        XCTAssertEqual(TorahAssociationDisplayFormatter.label(for: missing, locale: .init(identifier: "he")), item.canonicalKey)
+    }
+
+    func testExplicitLeftAlignmentRemainsIndependentFromHebrewDirection() throws {
+        let value = snapshot(try [.init(id: "left-hebrew", text: .init(text: "עברית"), direction: .rightToLeft, alignment: .left)])
+        let parts = try PinkhaDOCXExport.parts(for: value)
+        let document = String(decoding: parts["word/document.xml"]!, as: UTF8.self)
+        XCTAssertTrue(document.contains("<w:bidi/><w:jc w:val=\"left\"/>"))
+    }
+
+    func testDOCXContainsRealFootnotesRichRunsRTLAndCanonicalAttribution() throws {
+        let value = try exportFixture(paragraphs: 4)
+        let parts = try PinkhaDOCXExport.parts(for: value)
+        for (path, data) in parts where path.hasSuffix("xml") || path.hasSuffix("rels") {
+            let parser = XMLParser(data: data)
+            XCTAssertTrue(parser.parse(), "\(path): \(String(describing: parser.parserError))")
+        }
+        let document = String(decoding: parts["word/document.xml"]!, as: UTF8.self)
+        let notes = String(decoding: parts["word/footnotes.xml"]!, as: UTF8.self)
+        XCTAssertTrue(document.contains("<w:footnoteReference w:id=\"1\"/>"))
+        XCTAssertTrue(notes.contains("<w:footnote w:id=\"1\">"))
+        XCTAssertTrue(notes.contains("<w:footnoteRef/>"))
+        XCTAssertTrue(notes.contains("הערת שׁוּלַיִם"))
+        XCTAssertFalse(document.contains("הערת שׁוּלַיִם"))
+        XCTAssertTrue(document.contains("<w:bidi/>"))
+        XCTAssertTrue(document.contains("<w:b/><w:bCs/>"))
+        XCTAssertTrue(document.contains("<w:hyperlink"))
+        XCTAssertTrue(String(decoding: parts["customXml/item1.xml"]!, as: UTF8.self).contains("canonicalKey=\"Berakhot 27b\""))
+        if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
+            let directory = URL(fileURLWithPath: root).appendingPathComponent("docx-parts")
+            for (path, data) in parts {
+                let target = directory.appendingPathComponent(path)
+                try FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try data.write(to: target)
+            }
+        }
+    }
+
+    #if canImport(PDFKit)
+    func testActualPDFHasSelectableHebrewNikudNotesAndMultiplePages() throws {
+        let value = try exportFixture(paragraphs: 110)
+        let bytes = try PinkhaPDFExport.data(for: value)
+        let pdf = try XCTUnwrap(PDFDocument(data: bytes))
+        XCTAssertGreaterThan(pdf.pageCount, 2)
+        let text = try XCTUnwrap(pdf.string)
+        XCTAssertTrue(text.contains("English"))
+        XCTAssertTrue(text.contains("explanation"))
+        XCTAssertTrue(text.unicodeScalars.contains { $0.value == 0x05E2 })
+        XCTAssertTrue(text.unicodeScalars.contains { $0.value == 0x05B0 })
+        XCTAssertTrue(text.contains("בְּרָכָה"), "the actual pointed source word remains selectable")
+        XCTAssertTrue(text.contains("109"), "last paragraph retained")
+        if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
+            let directory = URL(fileURLWithPath: root)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try bytes.write(to: directory.appendingPathComponent("pinkha-hebrew-long-document.pdf"))
+        }
+    }
+    #endif
+
+    func testThousandNativeBlocksAndHundredFootnotesRemainOrdered() throws {
+        var blocks: [PinkhaAuthoringBlock] = []
+        for index in 0..<1000 {
+            let text = "סוגיה \(index) English שָׁלוֹם 😀"
+            let anchor = try PinkhaSemanticTextAnchor(spaceID: "space", objectID: "document")
+            let body = try PinkhaSemanticText(text: text)
+            if index % 10 == 0 {
+                let marked = try body.capturing(anchor, range: NSRange(location: 0, length: 5)).after
+                blocks.append(.init(id: "p\(index)", text: marked))
+                blocks.append(try note(anchor, id: "n\(index)"))
+            } else { blocks.append(.init(id: "p\(index)", text: body)) }
+        }
+        let start = Date()
+        let projection = try PinkhaFootnoteProjection(snapshot: snapshot(blocks))
+        let elapsed = Date().timeIntervalSince(start)
+        XCTAssertEqual(projection.entries.count, 100)
+        XCTAssertEqual(projection.entries.map(\.number), Array(1...100))
+        XCTAssertTrue(projection.issues.isEmpty)
+        XCTAssertLessThan(elapsed, 5, "A bounded regression budget; measured elapsed=\(elapsed)")
+        print("AUTHORING_PERFORMANCE blocks=1100 notes=100 seconds=\(elapsed)")
+    }
+
+    private func source() -> TorahAssociationItem {
+        .init(id: "source", kind: .ref, role: .sourceQuote, providerID: "sefaria", externalID: "Berakhot 27b", canonicalKey: "Berakhot 27b", labelHe: "ברכות כ״ז ע״ב", labelEn: "Berakhot 27b")
+    }
+
+    private func exportFixture(paragraphs: Int) throws -> PinkhaDocumentExportSnapshot {
+        let a = try anchor()
+        let initial = "עִיּוּן בסוגיה English 😀 — מקור מדויק"
+        let text = try PinkhaSemanticText(text: initial).capturing(a, range: NSRange(location: 0, length: 7)).after
+        var blocks: [PinkhaAuthoringBlock] = [
+            .init(id: "main", text: text, inlineStyles: [
+                .init(range: NSRange(location: 0, length: 7), styles: [.bold]),
+                .init(range: (initial as NSString).range(of: "English"), link: URL(string: "https://www.sefaria.org/Berakhot.27b"))
+            ], citations: [source()])
+        ]
+        for number in 0..<paragraphs {
+            blocks.append(try .init(id: "paragraph-\(number)", text: .init(text: "פסקה \(number): שָׁלוֹם ובְּרָכָה. English text with Hebrew, numbers 15/16, and precise citations. עיון ושאלות נוספות בלימוד הסוגיה.")))
+        }
+        blocks.append(try note(a))
+        return snapshot(blocks)
+    }
+}
