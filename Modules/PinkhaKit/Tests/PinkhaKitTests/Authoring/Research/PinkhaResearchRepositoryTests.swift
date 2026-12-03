@@ -1,0 +1,359 @@
+import XCTest
+@testable import PinkhaKit
+import TorahInspectorCore
+
+/// Component tests for metadata behavior. Native Object.Show/Undo/ACL acceptance is separate.
+@MainActor
+final class PinkhaResearchRepositoryTests: XCTestCase {
+    private func source(_ ref: String = "Genesis 1:1", title: String = "בראשית א׳ א׳") -> TorahAssociationItem {
+        .init(id: ref, kind: .ref, role: .context, providerID: "sefaria",
+              externalID: ref, canonicalKey: ref, labelHe: title, labelEn: ref)
+    }
+
+    private func environment() throws -> (ResearchTestStore, ResearchTestAssociations, PinkhaResearchRepository) {
+        let store = ResearchTestStore()
+        let associations = ResearchTestAssociations()
+        return (store, associations,
+                try PinkhaResearchRepository(spaceID: "space", objectID: "doc", store: store, associations: associations))
+    }
+
+    func testBasketPersistsOnlyCanonicalRelationIdentityAndRemovalKeepsRelation() async throws {
+        let (store, associations, repository) = try environment()
+        let entry = try PinkhaCollectedSource(association: source())
+        _ = try await repository.collect(entry)
+        let raw = try XCTUnwrap(store.values["doc"]?[PinkhaResearchRepository.basketKey])
+        XCTAssertFalse(raw.contains("canonicalKey"))
+        XCTAssertFalse(raw.contains("labelHe"))
+        let count = await associations.count
+        XCTAssertEqual(count, 1)
+        var changed = source(title: "כותרת מעודכנת")
+        changed.unknownFields["future"] = .string("retained")
+        _ = try await associations.updateAssociation(changed, target: .object(objectId: "doc"), spaceId: "space")
+        let loaded = try await repository.sources()
+        XCTAssertEqual(loaded.first?.association.labelHe, "כותרת מעודכנת")
+        XCTAssertEqual(loaded.first?.association.unknownFields["future"], .string("retained"))
+        try await repository.removeSource(id: entry.id)
+        let remaining = try await repository.sources()
+        let relationCount = await associations.count
+        XCTAssertTrue(remaining.isEmpty)
+        XCTAssertEqual(relationCount, 1)
+    }
+
+    func testBasketDeduplicatesAndReopensWithNativeOrderAndGroups() async throws {
+        let (store, associations, repository) = try environment()
+        let first = try PinkhaCollectedSource(association: source())
+        let second = try PinkhaCollectedSource(association: source("Genesis 1:2"))
+        _ = try await repository.collect(first)
+        _ = try await repository.collect(try PinkhaCollectedSource(association: source()))
+        _ = try await repository.collect(second)
+        try await repository.moveSource(id: second.id, to: 0)
+        try await repository.groupSource(id: second.id, group: "בריאת העולם")
+        let reopened = try PinkhaResearchRepository(spaceID: "space", objectID: "doc", store: store, associations: associations)
+        let loaded = try await reopened.sources()
+        XCTAssertEqual(loaded.map(\.id), [second.id, first.id])
+        XCTAssertEqual(loaded.first?.group, "בריאת העולם")
+    }
+
+    func testBasketFromBlockQuoteKeepsOriginalLocationAndDoesNotRetainDeniedText() async throws {
+        let (store, associations, repository) = try environment()
+        var quote = source()
+        quote.id = "native-block-quote"
+        quote.role = .sourceQuote
+        quote.providerPayload = "provider excerpt requiring retention permission"
+        quote.customMetadata = ["snapshotText": "private excerpt requiring retention permission", "license": "restricted"]
+        quote.unknownFields["futureText"] = .string("future provider text")
+        _ = try await associations.addAssociation(quote, target: .block(objectId: "doc", blockId: "p1"), spaceId: "space")
+        let collected = try await repository.collect(PinkhaCollectedSource(association: quote))
+        XCTAssertEqual(collected.association.role, .context)
+        XCTAssertNotEqual(collected.association.id, quote.id)
+        XCTAssertEqual(collected.association.providerID, quote.providerID)
+        XCTAssertEqual(collected.association.canonicalKey, quote.canonicalKey)
+        XCTAssertNil(collected.excerpt)
+        XCTAssertNil(collected.association.providerPayload)
+        XCTAssertNil(collected.association.customMetadata)
+        XCTAssertTrue(collected.association.unknownFields.isEmpty)
+        let original = try await associations.listBlockAssociations(objectId: "doc", blockId: "p1", spaceId: "space")
+        XCTAssertEqual(original, [quote])
+        let raw = try XCTUnwrap(store.values["doc"]?[PinkhaResearchRepository.basketKey])
+        XCTAssertFalse(raw.contains("retention permission"))
+        XCTAssertFalse(raw.contains("future provider text"))
+
+        var existingContext = collected.association
+        existingContext.labelHe = "original label"
+        existingContext.unknownFields["future"] = .string("preserved")
+        _ = try await associations.updateAssociation(existingContext, target: .object(objectId: "doc"), spaceId: "space")
+        let permitted = TorahSourceTransfer(providerID: quote.providerID, canonicalRef: quote.canonicalKey,
+            hebrewRef: nil, text: "permitted captured edition", versionTitle: "Edition", license: "CC-BY")
+        _ = try await repository.collect(PinkhaCollectedSource(association: quote, excerpt: permitted,
+            permitsExcerptRetention: true))
+        let unchanged = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
+        XCTAssertEqual(unchanged, [existingContext])
+        let stillOriginal = try await associations.listBlockAssociations(objectId: "doc", blockId: "p1", spaceId: "space")
+        XCTAssertEqual(stillOriginal, [quote])
+    }
+
+    func testExcerptRequiresExplicitRetentionAndExactCanonicalSource() throws {
+        let transfer = TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
+                                           hebrewRef: "בראשית א׳ א׳", text: "בְּרֵאשִׁית", license: "CC-BY")
+        XCTAssertThrowsError(try PinkhaCollectedSource(association: source(), excerpt: transfer)) {
+            XCTAssertEqual($0 as? PinkhaResearchError, .excerptRetentionNotAllowed)
+        }
+        let captured = try PinkhaCollectedSource(association: source(), excerpt: transfer, permitsExcerptRetention: true)
+        XCTAssertEqual(captured.excerpt, transfer)
+        XCTAssertThrowsError(try PinkhaCollectedSource(association: source("Genesis 1:2"), excerpt: transfer,
+                                                       permitsExcerptRetention: true)) {
+            XCTAssertEqual($0 as? PinkhaResearchError, .invalidSource)
+        }
+    }
+
+    func testQuestionRejectsForeignSpaceAnchor() throws {
+        let anchor = try PinkhaSemanticTextAnchor(spaceID: "other", objectID: "doc")
+        XCTAssertThrowsError(try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+                                                   anchor: anchor, text: "קושיה")) {
+            XCTAssertEqual($0 as? PinkhaResearchError, .invalidScope)
+        }
+    }
+
+    func testCapturedVersionsKeepTheirActualTextAndDoNotDeduplicate() async throws {
+        let (_, _, repository) = try environment()
+        let firstTransfer = TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
+            hebrewRef: "בראשית א׳ א׳", text: "נוסח ראשון", versionTitle: "Edition A", license: "CC-BY", direction: "rtl")
+        let secondTransfer = TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
+            hebrewRef: "בראשית א׳ א׳", text: "נוסח שני", versionTitle: "Edition B", license: "CC-BY", direction: "rtl")
+        let first = try PinkhaCollectedSource(association: source(), excerpt: firstTransfer, permitsExcerptRetention: true)
+        let second = try PinkhaCollectedSource(association: source(), excerpt: secondTransfer, permitsExcerptRetention: true)
+        _ = try await repository.collect(first)
+        _ = try await repository.collect(second)
+        let loaded = try await repository.sources()
+        XCTAssertEqual(loaded.count, 2)
+        XCTAssertEqual(loaded[0].capturedDocument?.segments.first?.text, "נוסח ראשון")
+        XCTAssertEqual(loaded[1].capturedDocument?.segments.first?.text, "נוסח שני")
+        XCTAssertEqual(loaded[1].capturedDocument?.version.versionTitle, "Edition B")
+        XCTAssertEqual(loaded[1].capturedDocument?.version.license, "CC-BY")
+    }
+
+    func testCaptureKeepsExactNiqqudBytesAndLicenseProvenance() async throws {
+        let (_, _, repository) = try environment()
+        let firstText = "א\u{05B7}\u{05BC}"
+        let secondText = "א\u{05BC}\u{05B7}"
+        // Swift equality normalizes combining marks; source preservation must not.
+        XCTAssertEqual(firstText, secondText)
+        XCTAssertNotEqual(Data(firstText.utf8), Data(secondText.utf8))
+        for (text, license) in [(firstText, "CC-BY"), (secondText, "CC-BY"), (firstText, "CC0")] {
+            let transfer = TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
+                hebrewRef: nil, text: text, versionTitle: "Original", license: license)
+            _ = try await repository.collect(PinkhaCollectedSource(association: source(),
+                excerpt: transfer, permitsExcerptRetention: true))
+        }
+        let loaded = try await repository.sources()
+        XCTAssertEqual(loaded.count, 3)
+        XCTAssertEqual(loaded.compactMap { $0.excerpt.map { Data($0.text.utf8) } },
+                       [Data(firstText.utf8), Data(secondText.utf8), Data(firstText.utf8)])
+        XCTAssertEqual(loaded.compactMap { $0.excerpt?.license }, ["CC-BY", "CC-BY", "CC0"])
+    }
+
+    func testQuestionResolveReopenAndStaleEditConflictPreserveResolution() async throws {
+        let (_, _, repository) = try environment()
+        let initial = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+                                             text: "כיצד מתיישבים המקורות?", createdAt: Date(timeIntervalSince1970: 1234))
+        try await repository.addQuestion(initial)
+        var resolved = initial
+        resolved.state = .resolved
+        resolved.resolution = "יישוב ראשון"
+        resolved.updatedAt = Date(timeIntervalSince1970: 1235)
+        try await repository.updateQuestion(resolved, expected: initial)
+        var stale = initial
+        stale.text = "stale overwrite"
+        do {
+            try await repository.updateQuestion(stale, expected: initial)
+            XCTFail("Stale edit must not overwrite the resolved question.")
+        } catch {
+            XCTAssertEqual(error as? PinkhaResearchError, .writeConflict)
+        }
+        var reopened = resolved
+        reopened.state = .open
+        reopened.updatedAt = Date(timeIntervalSince1970: 1236)
+        try await repository.updateQuestion(reopened, expected: resolved)
+        let questions = try await repository.questions()
+        XCTAssertEqual(questions, [reopened])
+        XCTAssertEqual(questions.first?.resolution, "יישוב ראשון")
+    }
+
+    func testQuestionRetryAcknowledgesExactCommittedDraftWithoutDuplicateOrOverwrite() async throws {
+        let (store, _, repository) = try environment()
+        let draft = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",
+            text: "קושיה שנשמרה", createdAt: Date(timeIntervalSince1970: 4000))
+        store.throwAfterNextWrite = true
+        do {
+            try await repository.addQuestion(draft)
+            XCTFail("The first receipt is deliberately interrupted after persistence.")
+        } catch is ResearchTestStore.InterruptedReceipt {}
+        try await repository.addQuestion(draft)
+        let acknowledged = try await repository.questions()
+        XCTAssertEqual(acknowledged, [draft])
+        var changed = draft
+        changed.text = "changed uncertain draft"
+        do {
+            try await repository.addQuestion(changed)
+            XCTFail("A retry must not overwrite the committed payload with changed text.")
+        } catch {
+            XCTAssertEqual(error as? PinkhaResearchError, .writeConflict)
+        }
+        var resolved = draft
+        resolved.state = .resolved
+        resolved.updatedAt = Date(timeIntervalSince1970: 4001)
+        store.throwAfterNextWrite = true
+        do {
+            try await repository.updateQuestion(resolved, expected: draft)
+            XCTFail("An updated receipt can also be interrupted.")
+        } catch is ResearchTestStore.InterruptedReceipt {}
+        try await repository.updateQuestion(resolved, expected: draft)
+        let final = try await repository.questions()
+        XCTAssertEqual(final, [resolved])
+    }
+
+    func testDeletedBlockIsAbsentAndRestoredNativeFieldsRecoverQuestion() async throws {
+        let (store, _, repository) = try environment()
+        let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1", text: "למה?")
+        try await repository.addQuestion(question)
+        let saved = store.values["p1"]
+        store.live.remove("p1")
+        store.values.removeValue(forKey: "p1")
+        let deleted = try await repository.questions()
+        XCTAssertTrue(deleted.isEmpty)
+        store.live.insert("p1")
+        store.values["p1"] = saved
+        let restored = try await repository.questions()
+        XCTAssertEqual(restored, [question])
+    }
+
+    func testNativeStructuralMoveUsesLiveBlockLocation() async throws {
+        let (store, _, repository) = try environment()
+        let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1", text: "צריך עיון")
+        try await repository.addQuestion(question)
+        store.values["p2"] = store.values.removeValue(forKey: "p1")
+        store.live.remove("p1")
+        store.live.insert("p2")
+        let loaded = try await repository.questions()
+        XCTAssertEqual(loaded.first?.id, question.id)
+        XCTAssertEqual(loaded.first?.blockID, "p2")
+        var updated = try XCTUnwrap(loaded.first)
+        updated.state = .resolved
+        try await repository.updateQuestion(updated, expected: try XCTUnwrap(loaded.first))
+    }
+
+    func testLongDocumentQuestionsUseOneBatchRead() async throws {
+        let (store, _, repository) = try environment()
+        store.live.formUnion((0..<2_000).map { "block-\($0)" })
+        let result = try await repository.questions()
+        XCTAssertTrue(result.isEmpty)
+        XCTAssertEqual(store.batchReads, 1)
+        XCTAssertEqual(store.reads, 0)
+    }
+
+    func testUnknownMetadataVersionAndReadOnlyAreNotReportedSaved() async throws {
+        let (store, _, repository) = try environment()
+        store.values["doc"] = [PinkhaResearchRepository.basketKey: "{\"version\":2,\"value\":[]}"]
+        do {
+            _ = try await repository.sources()
+            XCTFail("An unknown schema must not be silently rewritten.")
+        } catch {
+            XCTAssertEqual(error as? PinkhaResearchError, .unsupportedVersion(2))
+        }
+        store.values["doc"] = [:]
+        store.readOnly = true
+        let question = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1", text: "קושיה")
+        do {
+            try await repository.addQuestion(question)
+            XCTFail("Read-only metadata must not be written.")
+        } catch {
+            XCTAssertEqual(error as? PinkhaResearchError, .readOnly)
+        }
+        XCTAssertNil(store.values["p1"]?[PinkhaResearchRepository.questionsKey])
+    }
+
+    func testBoardPreservesCoverageAndFiltersForeignSpaceWithoutIndex() throws {
+        let local = TorahRelatedDocument(id: "local", spaceID: "space", objectID: "linked",
+                                         title: "מאמר", sourceReference: "Genesis 1:1", blockID: "p1")
+        let other = TorahRelatedDocument(id: "foreign", spaceID: "other", objectID: "linked",
+                                         title: "private", sourceReference: "Genesis 1:1")
+        let snapshot = TorahRelatedDocumentsSnapshot(documents: [local, local, other], coverage: .indexedTargetsOnly,
+                                                     limitations: [.indexFreshnessUnverified])
+        let board = PinkhaResearchBoardProjection(spaceID: "space", sources: [], questions: [], related: snapshot)
+        XCTAssertEqual(board.documents, [local])
+        XCTAssertEqual(board.coverage, .indexedTargetsOnly)
+        XCTAssertEqual(board.limitations, [.indexFreshnessUnverified])
+    }
+}
+
+@MainActor
+private final class ResearchTestStore: PinkhaResearchBatchMetadataStore {
+    struct InterruptedReceipt: Error {}
+    var throwAfterNextWrite = false
+    var values: [String: [String: String]] = [:]
+    var live: Set<String> = ["doc", "p1"]
+    var readOnly = false
+    var reads = 0
+    var batchReads = 0
+
+    func read(blockID: String, key: String) async throws -> String? {
+        reads += 1
+        guard live.contains(blockID) else { throw PinkhaResearchError.missingBlock }
+        return values[blockID]?[key]
+    }
+
+    func compareAndSet(blockID: String, key: String, expected: String?, replacement: String?) async throws {
+        guard !readOnly else { throw PinkhaResearchError.readOnly }
+        guard live.contains(blockID) else { throw PinkhaResearchError.missingBlock }
+        guard values[blockID]?[key] == expected else { throw PinkhaResearchError.writeConflict }
+        values[blockID, default: [:]][key] = replacement
+        if throwAfterNextWrite {
+            throwAfterNextWrite = false
+            throw InterruptedReceipt()
+        }
+    }
+
+    func liveBlockIDs() async throws -> Set<String> { live }
+
+    func readMetadataForLiveBlocks(key: String) async throws -> [String: String] {
+        batchReads += 1
+        return values.reduce(into: [:]) { result, entry in
+            if live.contains(entry.key), let raw = entry.value[key] { result[entry.key] = raw }
+        }
+    }
+}
+
+private actor ResearchTestAssociations: TorahAssociationRepository {
+    var payload = TorahCanonicalAssociationsPayload(records: [])
+    var count: Int { payload.records.count }
+    func listDocumentAssociations(objectId: String, spaceId: String) async throws -> [TorahAssociationItem] {
+        TorahCanonicalAssociationCollectionPolicy.items(in: payload,
+            at: .init(spaceId: spaceId, target: .object(objectId: objectId)))
+    }
+    func listBlockAssociations(objectId: String, blockId: String, spaceId: String) async throws -> [TorahAssociationItem] {
+        TorahCanonicalAssociationCollectionPolicy.items(in: payload,
+            at: .init(spaceId: spaceId, target: .block(objectId: objectId, blockId: blockId)))
+    }
+    func addAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String) async throws -> TorahAssociationItem {
+        let result = TorahCanonicalAssociationCollectionPolicy.adding(item, to: payload,
+            at: .init(spaceId: spaceId, target: target))
+        payload = result.payload
+        return result.item
+    }
+    func upsertAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String) async throws -> TorahAssociationItem {
+        let result = TorahCanonicalAssociationCollectionPolicy.upserting(item, into: payload,
+            at: .init(spaceId: spaceId, target: target))
+        payload = result.payload
+        return result.item
+    }
+    func updateAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String) async throws -> TorahAssociationItem {
+        let result = try TorahCanonicalAssociationCollectionPolicy.updating(item, in: payload,
+            at: .init(spaceId: spaceId, target: target))
+        payload = result.payload
+        return result.item
+    }
+    func removeAssociation(associationId: String, target: TorahAssociationTarget, spaceId: String) async throws {
+        payload = TorahCanonicalAssociationCollectionPolicy.removing(id: associationId, from: payload,
+            at: .init(spaceId: spaceId, target: target))
+    }
+}

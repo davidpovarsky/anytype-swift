@@ -899,3 +899,21 @@ table or a test that mirrors the one-line call. Actual original native navigatio
 title observation and full Properties UI remain NOT_RUN. All prior test and
 source evidence retains its original scope. Rollback reverses only this line and
 its appended map/register evidence.
+
+## 2026-12-03 — Original document menu entry for advanced authoring
+
+The current owner requests FINAL02's minimal original-editor hook for FINAL04's
+downstream workspace. EditorNavigationBarHelper's existing
+ObjectSettingsMenuContainer.additionalMenuItems gains one native SwiftUI Button,
+calling PinkhaAuthoringCoordinator.present(from:) and its localized menuTitle.
+The original parent controller is weakly captured and must still be loaded in a
+window. The downstream coordinator retains responsibility for current document,
+account/Space, selection, pending edit and permission checks. No extra Home,
+folder hierarchy, toolbar replacement, editor or persistence owner is introduced.
+
+Source baseline blob139f54ba151cfe496daa46c09b5a2fb0400f473e is preserved by
+removing only the nine added lines. Replacement blobcd4cf2eb7079fc28c7dbfb14900e65ac38e6d7c4
+is recorded in existing map row108. The composed FINAL04 provider must be present
+before typecheck. Compilation, actual menu presentation, VoiceOver and UIKit
+acceptance remain separate pending gates. Rollback removes this one action and
+reverses only its map/register record; other menu entries remain exact.

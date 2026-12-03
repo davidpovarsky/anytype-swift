@@ -92,6 +92,15 @@ final class EditorNavigationBarHelper {
                 Label(PinkhaMiniAppsStrings.title, systemImage: "square.grid.2x2")
             }
             .accessibilityIdentifier("pinkha.miniapps.menu")
+
+            Button(action: { [weak parentViewController] in
+                guard let editor = parentViewController as? EditorPageController,
+                      editor.isViewLoaded, editor.view.window != nil else { return }
+                PinkhaAuthoringCoordinator.present(from: editor)
+            }) {
+                Label(PinkhaAuthoringCoordinator.menuTitle, systemImage: "square.and.pencil")
+            }
+            .accessibilityIdentifier("pinkha.authoring.menu")
         }
         let hostingController = UIHostingController(rootView: menuContainer)
         // Retain and contain the original SwiftUI menu. Keeping only its view

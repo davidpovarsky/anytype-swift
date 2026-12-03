@@ -1,0 +1,310 @@
+#if canImport(CoreText) && canImport(CoreGraphics)
+import Foundation
+import CoreText
+import CoreGraphics
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
+
+/// Selectable vector text, native CoreText shaping and real page footnotes.
+/// The same authorized snapshot feeds DOCX and PDF; no rasterized document.
+public enum PinkhaPDFExport {
+    public static func data(for snapshot: PinkhaDocumentExportSnapshot) throws -> Data {
+        let snapshot = try snapshot.validated()
+        let projection = try PinkhaFootnoteProjection(snapshot: snapshot)
+        guard projection.issues.isEmpty else { throw PinkhaDocumentExportError.unresolvedFootnotes }
+        var writer = Writer(snapshot: snapshot, projection: projection)
+        return try writer.render()
+    }
+
+    private struct Reference { let offset: Int; let number: Int }
+
+    private struct Writer {
+        let snapshot: PinkhaDocumentExportSnapshot
+        let projection: PinkhaFootnoteProjection
+        let page = CGRect(x: 0, y: 0, width: 595.28, height: 841.89)
+        let content = CGRect(x: 54, y: 60, width: 487.28, height: 721.89)
+        var references: [Reference] = []
+        var notes: [Int: NSAttributedString] = [:]
+
+        mutating func render() throws -> Data {
+            let body = NSMutableAttributedString(string: "")
+            let blocks = snapshot.blocks.filter { !projection.bodyBlockIDs.contains($0.id) }
+            if !snapshot.title.isEmpty && !blocks.contains(where: { $0.style == .title }) {
+                let title = try PinkhaAuthoringBlock(id: "export-title", text: PinkhaSemanticText(text: snapshot.title), style: .title)
+                body.append(attributed(title, footnote: false))
+            }
+            for block in blocks {
+                try Task.checkCancellation()
+                let text = attributed(block, footnote: false)
+                let matching = projection.entries.filter { $0.referenceBlockID == block.id }.sorted { $0.referenceUTF16Offset < $1.referenceUTF16Offset }
+                // PDF list prefixes are layout only and do not mutate source.
+                let prefix = listPrefix(block.style).utf16.count
+                var shift = 0
+                for entry in matching {
+                    references.append(.init(offset: body.length + prefix + entry.referenceUTF16Offset + shift, number: entry.number))
+                    shift += String(entry.number).utf16.count
+                }
+                for entry in matching.reversed() {
+                    let marker = NSAttributedString(string: String(entry.number), attributes: [
+                        fontKey: font(size: 8), .baselineOffset: 5,
+                        colorKey: CGColor(gray: 0, alpha: 1)
+                    ])
+                    text.insert(marker, at: prefix + entry.referenceUTF16Offset)
+                }
+                body.append(text)
+            }
+            guard body.length > 0 else { throw PinkhaDocumentExportError.emptyDocument }
+            for entry in projection.entries {
+                try Task.checkCancellation()
+                let first = attributed(entry.bodyBlocks[0], footnote: true)
+                let text = NSMutableAttributedString(string: "\(entry.number). ", attributes: first.attributes(at: 0, effectiveRange: nil))
+                for block in entry.bodyBlocks { text.append(attributed(block, footnote: true)) }
+                notes[entry.number] = text
+            }
+            let output = NSMutableData()
+            guard let consumer = CGDataConsumer(data: output as CFMutableData) else { throw PinkhaDocumentExportError.exportFailed }
+            var mediaBox = page
+            let canonicalSources = snapshot.blocks.flatMap(\.citations).map { "\($0.providerID):\($0.canonicalKey)" }.joined(separator: "; ")
+            let metadata: [CFString: Any] = [
+                kCGPDFContextTitle: snapshot.title,
+                kCGPDFContextCreator: "Pinkha",
+                kCGPDFContextSubject: "Native document export",
+                kCGPDFContextKeywords: canonicalSources
+            ]
+            guard let context = CGContext(consumer: consumer, mediaBox: &mediaBox, metadata as CFDictionary) else {
+                throw PinkhaDocumentExportError.exportFailed
+            }
+            let framesetter = CTFramesetterCreateWithAttributedString(body)
+            var offset = 0
+            var pendingNotes: NSAttributedString?
+            var pageNumber = 0
+            while offset < body.length || (pendingNotes?.length ?? 0) > 0 {
+                try Task.checkCancellation()
+                pageNumber += 1
+                context.beginPDFPage(nil)
+                if let pending = pendingNotes, pending.length > 0 {
+                    let frame = makeFrame(pending, range: CFRange(location: 0, length: 0), box: content)
+                    let consumed = CTFrameGetVisibleStringRange(frame).length
+                    guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
+                    draw(frame, text: pending, in: context)
+                    pendingNotes = consumed < pending.length ? pending.attributedSubstring(from: NSRange(location: consumed, length: pending.length - consumed)) : nil
+                } else {
+                    let initial = makeFrame(framesetter, range: CFRange(location: offset, length: 0), box: content)
+                    let initialRange = CTFrameGetVisibleStringRange(initial)
+                    let candidateNotes = noteText(in: initialRange)
+                    let reserve = candidateNotes.length == 0 ? 0 : min(content.height * 0.45, height(candidateNotes, width: content.width) + 8)
+                    let bodyBox = CGRect(x: content.minX, y: content.minY, width: content.width,
+                                         height: content.height - (reserve > 0 ? reserve + 18 : 0))
+                    let bodyFrame = makeFrame(framesetter, range: CFRange(location: offset, length: 0), box: bodyBox)
+                    let visible = CTFrameGetVisibleStringRange(bodyFrame)
+                    guard visible.length > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
+                    draw(bodyFrame, text: body, in: context)
+                    let actualNotes = noteText(in: visible)
+                    if actualNotes.length > 0 {
+                        let noteBox = CGRect(x: content.minX, y: content.maxY - reserve,
+                                             width: content.width, height: reserve)
+                        context.saveGState()
+                        context.setStrokeColor(CGColor(gray: 0.5, alpha: 1))
+                        context.setLineWidth(0.5)
+                        context.move(to: CGPoint(x: content.minX, y: page.height - noteBox.minY + 6))
+                        context.addLine(to: CGPoint(x: content.maxX, y: page.height - noteBox.minY + 6))
+                        context.strokePath()
+                        context.restoreGState()
+                        let noteFrame = makeFrame(actualNotes, range: CFRange(location: 0, length: 0), box: noteBox)
+                        let consumed = CTFrameGetVisibleStringRange(noteFrame).length
+                        guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
+                        draw(noteFrame, text: actualNotes, in: context)
+                        if consumed < actualNotes.length {
+                            pendingNotes = actualNotes.attributedSubstring(from: NSRange(location: consumed, length: actualNotes.length - consumed))
+                        }
+                    }
+                    offset += visible.length
+                }
+                let number = NSAttributedString(string: String(pageNumber), attributes: [fontKey: font(size: 9), colorKey: CGColor(gray: 0.4, alpha: 1)])
+                let line = CTLineCreateWithAttributedString(number)
+                context.textPosition = CGPoint(x: page.midX - CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil)) / 2, y: 28)
+                CTLineDraw(line, context)
+                context.endPDFPage()
+            }
+            context.closePDF()
+            guard output.length > 0 else { throw PinkhaDocumentExportError.exportFailed }
+            return output as Data
+        }
+
+        func noteText(in range: CFRange) -> NSAttributedString {
+            let output = NSMutableAttributedString(string: "")
+            for reference in references where reference.offset >= range.location && reference.offset < range.location + range.length {
+                if let note = notes[reference.number] { output.append(note) }
+            }
+            return output
+        }
+
+        func attributed(_ block: PinkhaAuthoringBlock, footnote: Bool) -> NSMutableAttributedString {
+            let size: CGFloat
+            switch block.style {
+            case .title: size = 23
+            case .heading(let level): size = CGFloat(max(13, 21 - level))
+            default: size = footnote ? 9.5 : 12
+            }
+            let rtl = block.direction.isRightToLeft(locale: snapshot.locale)
+            let paragraph = paragraphStyle(rtl: rtl, alignment: block.alignment, footnote: footnote, quote: block.style == .quote)
+            let directions = [NSNumber(value: rtl ? CTWritingDirection.rightToLeft.rawValue : CTWritingDirection.leftToRight.rawValue)]
+            let prefix = listPrefix(block.style)
+            let baseStyles: PinkhaAuthoringInlineStyle
+            switch block.style {
+            case .heading, .title: baseStyles = [.bold]
+            case .quote: baseStyles = [.italic]
+            case .code: baseStyles = [.code]
+            default: baseStyles = []
+            }
+            let text = NSMutableAttributedString(string: prefix + block.text.text, attributes: [
+                fontKey: font(size: size, styles: baseStyles), paragraphKey: paragraph, writingDirectionKey: directions,
+                colorKey: CGColor(gray: 0, alpha: 1)
+            ])
+            var boundaries = Set([0, block.text.text.utf16.count])
+            for span in block.inlineStyles { boundaries.insert(span.range.location); boundaries.insert(NSMaxRange(span.range)) }
+            let offsets = boundaries.sorted()
+            for (start, end) in zip(offsets, offsets.dropFirst()) {
+                let source = NSRange(location: start, length: end - start)
+                let target = NSRange(location: start + prefix.utf16.count, length: end - start)
+                let spans = block.inlineStyles.filter { NSIntersectionRange($0.range, source).length == source.length }
+                let styles = spans.reduce(into: baseStyles) { $0.formUnion($1.styles) }
+                text.addAttribute(fontKey, value: font(size: size, styles: styles), range: target)
+                if styles.contains(.underline) { text.addAttribute(.underlineStyle, value: NSUnderlineStyle.single.rawValue, range: target) }
+                if styles.contains(.strikethrough) { text.addAttribute(.strikethroughStyle, value: NSUnderlineStyle.single.rawValue, range: target) }
+                if let url = spans.compactMap(\.link).first, !PinkhaSemanticTextAnchor.isReservedMarkerURL(url) {
+                    text.addAttribute(.link, value: url, range: target)
+                }
+            }
+            if !block.citations.isEmpty {
+                let citations = block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ")
+                text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph, writingDirectionKey: directions]))
+            }
+            text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph, writingDirectionKey: directions]))
+            return text
+        }
+
+        func paragraphStyle(rtl: Bool, alignment: PinkhaAuthoringAlignment, footnote: Bool, quote: Bool) -> CTParagraphStyle {
+            var direction: CTWritingDirection = rtl ? .rightToLeft : .leftToRight
+            var textAlignment: CTTextAlignment
+            switch alignment {
+            case .automatic: textAlignment = rtl ? .right : .left
+            case .left: textAlignment = .left
+            case .right: textAlignment = .right
+            case .center: textAlignment = .center
+            case .justified: textAlignment = .justified
+            }
+            var spacing: CGFloat = footnote ? 5 : 8
+            var lineSpacing: CGFloat = footnote ? 1.5 : 3
+            var head: CGFloat = quote ? 18 : 0
+            var tail: CGFloat = quote ? -18 : 0
+            return withUnsafePointer(to: &direction) { directionPtr in
+                withUnsafePointer(to: &textAlignment) { alignmentPtr in
+                    withUnsafePointer(to: &spacing) { spacingPtr in
+                        withUnsafePointer(to: &lineSpacing) { linePtr in
+                            withUnsafePointer(to: &head) { headPtr in
+                                withUnsafePointer(to: &tail) { tailPtr in
+                                    let settings = [
+                                        CTParagraphStyleSetting(spec: .baseWritingDirection, valueSize: MemoryLayout<CTWritingDirection>.size, value: directionPtr),
+                                        CTParagraphStyleSetting(spec: .alignment, valueSize: MemoryLayout<CTTextAlignment>.size, value: alignmentPtr),
+                                        CTParagraphStyleSetting(spec: .paragraphSpacing, valueSize: MemoryLayout<CGFloat>.size, value: spacingPtr),
+                                        CTParagraphStyleSetting(spec: .lineSpacingAdjustment, valueSize: MemoryLayout<CGFloat>.size, value: linePtr),
+                                        CTParagraphStyleSetting(spec: .headIndent, valueSize: MemoryLayout<CGFloat>.size, value: headPtr),
+                                        CTParagraphStyleSetting(spec: .tailIndent, valueSize: MemoryLayout<CGFloat>.size, value: tailPtr)
+                                    ]
+                                    return CTParagraphStyleCreate(settings, settings.count)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        func makeFrame(_ text: NSAttributedString, range: CFRange, box: CGRect) -> CTFrame {
+            makeFrame(CTFramesetterCreateWithAttributedString(text), range: range, box: box)
+        }
+
+        func makeFrame(_ framesetter: CTFramesetter, range: CFRange, box: CGRect) -> CTFrame {
+            let rect = CGRect(x: box.minX, y: page.height - box.maxY, width: box.width, height: box.height)
+            return CTFramesetterCreateFrame(framesetter, range, CGPath(rect: rect, transform: nil), nil)
+        }
+
+        func height(_ text: NSAttributedString, width: CGFloat) -> CGFloat {
+            let setter = CTFramesetterCreateWithAttributedString(text)
+            return ceil(CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: 0, length: 0), nil,
+                                                                    CGSize(width: width, height: .greatestFiniteMagnitude), nil).height)
+        }
+
+        func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext) {
+            context.saveGState()
+            context.textMatrix = .identity
+            let lines = CTFrameGetLines(frame) as! [CTLine]
+            var origins = [CGPoint](repeating: .zero, count: lines.count)
+            CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
+            let box = CTFrameGetPath(frame).boundingBox
+            let logicalText = text.string as NSString
+            for (index, line) in lines.enumerated() {
+                // CoreText emits RTL glyphs in visual order. Public tagged-PDF
+                // ActualText retains the original logical Unicode, including
+                // combining marks, for selection and accessible extraction.
+                let range = CTLineGetStringRange(line)
+                let actual = logicalText.substring(with: NSRange(location: range.location, length: range.length))
+                let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
+                CGPDFContextBeginTag(context, .span, properties as CFDictionary)
+                context.textPosition = CGPoint(x: box.minX + origins[index].x, y: box.minY + origins[index].y)
+                CTLineDraw(line, context)
+                CGPDFContextEndTag(context)
+                for run in CTLineGetGlyphRuns(line) as! [CTRun] {
+                    let attrs = CTRunGetAttributes(run) as NSDictionary
+                    let url = attrs[NSAttributedString.Key.link] as? URL
+                    let struck = (attrs[NSAttributedString.Key.strikethroughStyle] as? NSNumber)?.intValue ?? 0
+                    guard url != nil || struck != 0 else { continue }
+                    let range = CTRunGetStringRange(run)
+                    var ascent: CGFloat = 0, descent: CGFloat = 0
+                    let width = CGFloat(CTRunGetTypographicBounds(run, CFRange(location: 0, length: 0), &ascent, &descent, nil))
+                    let start = CTLineGetOffsetForStringIndex(line, range.location, nil)
+                    let end = CTLineGetOffsetForStringIndex(line, range.location + range.length, nil)
+                    let rect = CGRect(x: box.minX + origins[index].x + min(start, end),
+                                      y: box.minY + origins[index].y - descent, width: width, height: ascent + descent)
+                    if let url { context.setURL(url as CFURL, for: rect) }
+                    if struck != 0 {
+                        context.setStrokeColor(CGColor(gray: 0, alpha: 1))
+                        context.setLineWidth(0.6)
+                        let y = box.minY + origins[index].y + ascent * 0.35
+                        context.move(to: CGPoint(x: rect.minX, y: y))
+                        context.addLine(to: CGPoint(x: rect.maxX, y: y))
+                        context.strokePath()
+                    }
+                }
+            }
+            context.restoreGState()
+        }
+
+        func listPrefix(_ style: PinkhaAuthoringBlockStyle) -> String {
+            switch style {
+            case .bullet: "• "
+            case .numbered(let number): "\(number). "
+            case .divider: "────────────────────────"
+            default: ""
+            }
+        }
+    }
+
+    private static let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
+    private static let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
+    private static let paragraphKey = NSAttributedString.Key(kCTParagraphStyleAttributeName as String)
+    private static let writingDirectionKey = NSAttributedString.Key(kCTWritingDirectionAttributeName as String)
+
+    private static func font(size: CGFloat, styles: PinkhaAuthoringInlineStyle = []) -> CTFont {
+        let base = CTFontCreateWithName((styles.contains(.code) ? "Menlo" : "Arial") as CFString, size, nil)
+        var traits: CTFontSymbolicTraits = []
+        if styles.contains(.bold) { traits.insert(.boldTrait) }
+        if styles.contains(.italic) { traits.insert(.italicTrait) }
+        return CTFontCreateCopyWithSymbolicTraits(base, size, nil, traits, traits) ?? base
+    }
+}
+#endif
