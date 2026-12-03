@@ -52,7 +52,13 @@ final class PinkhaNativeDocumentExporterTests: XCTestCase {
         XCTAssertEqual(main.components(separatedBy: "<w:footnoteReference ").count - 1, 3)
         XCTAssertEqual(footnotes.components(separatedBy: "<w:footnoteRef/>").count - 1, 3)
         XCTAssertFalse(main.contains("הערת שׁוּלַיִם"))
-        XCTAssertTrue(main.contains("פסקה 39"))
+        // Bold and ordinary text live in distinct OOXML runs. Verify their
+        // actual joined text rather than expecting contiguous XML markup.
+        let textReader = DocumentTextReader()
+        let mainParser = XMLParser(data: Data(main.utf8))
+        mainParser.delegate = textReader
+        XCTAssertTrue(mainParser.parse())
+        XCTAssertTrue(textReader.text.contains("פסקה 39"))
         XCTAssertTrue(main.contains("בְּרָכָה"))
         XCTAssertTrue(main.contains("<w:hyperlink"))
         XCTAssertTrue(footnotes.contains("הערת שׁוּלַיִם 32"))
@@ -67,6 +73,13 @@ final class PinkhaNativeDocumentExporterTests: XCTestCase {
             let directory = URL(fileURLWithPath: root)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try FileManager.default.copyItem(at: output, to: directory.appendingPathComponent("pinkha-native-export.docx"))
+        }
+    }
+
+    private final class DocumentTextReader: NSObject, XMLParserDelegate {
+        var text = ""
+        func parser(_ parser: XMLParser, foundCharacters string: String) {
+            text += string
         }
     }
 }

@@ -109,6 +109,22 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         XCTAssertThrowsError(try PinkhaFootnoteProjection(snapshot: invalid))
     }
 
+    func testCancelledProjectionExitsBeforeResolvingAnchors() async throws {
+        let a = try anchor()
+        let text = try PinkhaSemanticText(text: "source").capturing(a, range: .init(location: 0, length: 6)).after
+        let value = snapshot([.init(id: "body", text: text), try note(a)])
+        let task = Task.detached {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try PinkhaFootnoteProjection(snapshot: value)
+        }
+        do {
+            _ = try await task.value
+            XCTFail("A cancelled projection must not publish a result")
+        } catch is CancellationError {
+            // The original caller's cancellation is propagated unchanged.
+        }
+    }
+
     func testFormatterPreservesCanonicalIdentityAndVerifiedLabels() throws {
         let item = source()
         let original = item
