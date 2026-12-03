@@ -1,0 +1,848 @@
+{
+  "a2ui": {
+    "consumedProducts": [
+      "A2UISwiftCore",
+      "A2UISwiftUI",
+      "BasicCatalog",
+      "BasicCatalogSwiftUI"
+    ],
+    "identity": "a2ui",
+    "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+    "rootManifests": [
+      {
+        "bytes": 4198,
+        "path": "Package.swift",
+        "sha256": "28501404ddc90b9b9f6d753584e055a0a052b6d867b5688c6bc37d30ffbe55bb"
+      }
+    ],
+    "sourceSubtreeManifests": [],
+    "sourceSubtreeRoot": "swift/core",
+    "witnesses": [
+      {
+        "bytes": 9086,
+        "path": "specification/v0_9_1/json/common_types.json",
+        "sha256": "a13897d7dbe14c37512c5cbc9b8561782fc3b01e3a6ff114c1f12c82275b5884"
+      },
+      {
+        "bytes": 5905,
+        "path": "specification/v0_9_1/json/server_to_client.json",
+        "sha256": "b586dfffbb23220e881f4563e58b879ceb5d2ad7f65419552d10ba35c9f3a00f"
+      },
+      {
+        "bytes": 3089,
+        "path": "specification/v0_9_1/json/client_to_server.json",
+        "sha256": "5d245e8581b07d2b5beb2863175896b8ac7f66f96715c70358dfc02cdca8fd06"
+      },
+      {
+        "bytes": 3441,
+        "path": "specification/v0_9_1/json/client_capabilities.json",
+        "sha256": "917ff302b883c8c50475f0fafa836c17620078e7e2089392b322dc5df01de78f"
+      },
+      {
+        "bytes": 46328,
+        "path": "specification/v0_9_1/catalogs/basic/catalog.json",
+        "sha256": "8cc94d0a482e67048f9fc989964ca5da56fe42f531d919315a508989fb22e13e"
+      },
+      {
+        "bytes": 13111,
+        "path": "specification/v1_0/json/common_types.json",
+        "sha256": "c4e78305be1de73eecb37f8179ba169730250611703683af291b18135a6430dc"
+      },
+      {
+        "bytes": 9997,
+        "path": "specification/v1_0/json/catalog_definition.json",
+        "sha256": "836a48b2deb7ae76c3b68cb4e79c2faa24cba36d4d5396474894796797364d44"
+      },
+      {
+        "bytes": 8968,
+        "path": "specification/v1_0/json/agent_to_renderer.json",
+        "sha256": "2f575f783fdda0e4d175fe5d331661655e4a4901613262322792dae7e823761d"
+      },
+      {
+        "bytes": 5653,
+        "path": "specification/v1_0/json/renderer_to_agent.json",
+        "sha256": "58ecde02101f0f37566b5e238dc6ef6af628c3ff312fce0e17ab7670b7215465"
+      },
+      {
+        "bytes": 1349,
+        "path": "specification/v1_0/json/renderer_capabilities.json",
+        "sha256": "3ebd2889764d892df16d034643ecd9e3a3fc02f298fa05577b95d9e287e703de"
+      },
+      {
+        "bytes": 41967,
+        "path": "catalogs/basic/v1/catalog.json",
+        "sha256": "d4ce11f8fff2da8d5fd0b2793db524f6aa7eef541eefb6fe2b71f0efc17cbfa9"
+      },
+      {
+        "bytes": null,
+        "path": "swift/core/Plugins/A2UISchemaGeneratorPlugin/A2UISchemaGeneratorPlugin.swift",
+        "sha256": "91601e8696f428eb2a088a8dc897ce7c30a2c843377b4822b2bd0b5b491e5a6a"
+      },
+      {
+        "bytes": null,
+        "path": "swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift",
+        "sha256": "0d39e7e6ebdf922847bb82679250dc2ac67132d0515002055e3a0563b1bea972"
+      }
+    ]
+  },
+  "declaredInputs": [
+    {
+      "bytes": 798,
+      "path": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedRuntimeProfile.swift",
+      "sha256": "274a10412da56d36a609e08d43dc6cd49cd735b5a976bfc653fa841970a756b8"
+    },
+    {
+      "bytes": 164434,
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "sha256": "f4da3e7e6885c6a943bdd92d3aca3774011b92e80188ca0903c0a894a5aa9891"
+    },
+    {
+      "bytes": 798,
+      "path": "Anytype/Sources/ApplicationLayer/AppScene.swift",
+      "sha256": "7fd3b1cd8239fbed48453229eb99bf134988bb26d25ea8fe3a379edf4efd10a0"
+    },
+    {
+      "bytes": 437,
+      "path": "NativeApp/TestHost/NativeTestHost.entitlements",
+      "sha256": "7148596996a53442a38f2b73d5db5e47b072334ad0a27b874657d319f6a84406"
+    },
+    {
+      "bytes": 1088,
+      "path": "NativeApp/Info.plist",
+      "sha256": "0e5194a520aa3c40478d71244a80702f401823965b6c422dfb9e9e9ebfdb6c1d"
+    },
+    {
+      "bytes": 1818,
+      "path": "Tools/ManagedDocuments/OriginalRenderer/ProbeHost/ProbeAppDelegate.swift",
+      "sha256": "489555270110db50d747350373cbe777665dbdf5cea13786f9e2fa85b5618bb1"
+    },
+    {
+      "bytes": 30238,
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyProjectionTests.swift",
+      "sha256": "a121fe630d5d2a1aea3cde014053fa197c61ef28add3d194109709eeee2eed22"
+    },
+    {
+      "bytes": 21226,
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyOriginalNativeEditorTests.swift",
+      "sha256": "2b33125a59c70cab8df63973037a81992ea3c71cf52cebb93371bea03a050d70"
+    },
+    {
+      "bytes": 11172,
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyStructuralProjectionTests.swift",
+      "sha256": "f1908e33f7fb03f546d63f1fa955ed98375d0e3065a70becf6e702e0f948f312"
+    },
+    {
+      "bytes": 11471,
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyStructuralOperationProviderTests.swift",
+      "sha256": "b624e2829c130e0408e868797ae020cbb2039ff79db814099cb99fe2b5664b5b"
+    },
+    {
+      "bytes": 15183,
+      "path": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f"
+    }
+  ],
+  "generatedProjectFiles": [
+    "PinkhaAnyOriginalEditor.xcodeproj/ProbeHost-Info.plist",
+    "PinkhaAnyOriginalEditor.xcodeproj/pro02-input.json",
+    "PinkhaAnyOriginalEditor.xcodeproj/project.pbxproj",
+    "PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "PinkhaAnyOriginalEditor.xcodeproj/xcshareddata/xcschemes/PinkhaAnyOriginalEditor.xcscheme"
+  ],
+  "generatedProjectSHA256": "9e89d3d60cdae93746f34828400c2b182f1b9a7c49a51ee5db439c8e8543d81e",
+  "hanlinSnapshot": {
+    "contractSHA256": "ee17f604cbec9b93cad1a785d06281764a8ea0a935442f1dfb10a46190ee8ec1",
+    "effectiveSnapshotSHA256": "d5baa798378bd512e37862fb64e045a471152ac99292ecea978772d61bb97e77",
+    "exactCounts": {
+      "directories": 3063,
+      "entries": 27164,
+      "fileBytes": 938029588,
+      "files": 24098,
+      "symlinks": 3
+    },
+    "verifierSHA256": "d2675724bc9d3aa66ccd5a3a6d8ba2bc32405990636aad324886c026454b368c"
+  },
+  "independentReviewSHA256": "d44d3168a669e1a014e6e47f92031b1ca28122fb7af8faa5d5ded21039e5a1c9",
+  "localModuleManifests": [
+    {
+      "bytes": 982,
+      "path": "Modules/AnytypeCore/Package.swift",
+      "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a"
+    },
+    {
+      "bytes": 545,
+      "path": "Modules/AppTarget/Package.swift",
+      "sha256": "db2098d5ec84d7bbf19871929b0b86706bb06a956aa77b097ab9c72796d19cf1"
+    },
+    {
+      "bytes": 963,
+      "path": "Modules/Assets/Package.swift",
+      "sha256": "e586457e420050ecc931cf090767fd295a87d6aabdf9086c2b7d78a0cf246926"
+    },
+    {
+      "bytes": 994,
+      "path": "Modules/AsyncTools/Package.swift",
+      "sha256": "d28ae15ce917f24bc4cfd8452e582dfcc904f7d03184229dfc46da6d9abcd3bd"
+    },
+    {
+      "bytes": 730,
+      "path": "Modules/DeepLinks/Package.swift",
+      "sha256": "b31ae9aade5ec2293c3b766251cc5a82da10623c06de899a2916642b902c8906"
+    },
+    {
+      "bytes": 1265,
+      "path": "Modules/DesignKit/Package.swift",
+      "sha256": "bea8e98b1f3020316c8d8e296812ff333f19a4a0aa6ce3063790e94ac0cbbb1c"
+    },
+    {
+      "bytes": 766,
+      "path": "Modules/LayoutKit/Package.swift",
+      "sha256": "13a6f123b3afe74db70925db9625d5fba1dc844f9a01959c20042ae2a7af593d"
+    },
+    {
+      "bytes": 569,
+      "path": "Modules/Loc/Package.swift",
+      "sha256": "26fde2fce32fb87a6534fa4ef5e62d8643d36684adc18f05d983ed99441fee42"
+    },
+    {
+      "bytes": 1403,
+      "path": "Modules/Logger/Package.swift",
+      "sha256": "9698e55cd9c0aa0c69119471eed50b48119b4f27e2fa295ad5fa24245af9ed62"
+    },
+    {
+      "bytes": 1165,
+      "path": "Modules/NotificationsCore/Package.swift",
+      "sha256": "dafbea232d1892c19113b748fc76d14ef1d5cd7bd021df586817354ff3f9fb22"
+    },
+    {
+      "bytes": 773,
+      "path": "Modules/PinkhaAnyEngine/Package.swift",
+      "sha256": "2bfbf014cbfb6ce37764a2900743783fe3af2535ad4809aa4fc9ea67d16d2e5f"
+    },
+    {
+      "bytes": 4492,
+      "path": "Modules/PinkhaAnyHanlin/Package.swift",
+      "sha256": "36242568e0fc9ddda9aaff9f668ecec09e1a396864908c04477fb8f19ca34515"
+    },
+    {
+      "bytes": 1035,
+      "path": "Modules/PinkhaAnyHost/Package.swift",
+      "sha256": "3c3971b43f68fea71c3fb759bb1f26cc6feb6d22fbb09625f8d6c9aabaf6128e"
+    },
+    {
+      "bytes": 779,
+      "path": "Modules/PinkhaAnyIntegration/Package.swift",
+      "sha256": "be8e1cc5638cbd9becc1cc4792bb39d35325439a524f595317089722d19bdab4"
+    },
+    {
+      "bytes": 2680,
+      "path": "Modules/PinkhaAnyNative/Package.swift",
+      "sha256": "0cbc9883fa04a5986acd7f52da728dd3b47d1426b4bb5d1fbe39f227f3594ebe"
+    },
+    {
+      "bytes": 6330,
+      "path": "Modules/PinkhaAnyRuntime/Package.swift",
+      "sha256": "bfbebc4a6fa1f70913fe5a4d61e91e896ad1c2cc3a0a6958130a052672c382fb"
+    },
+    {
+      "bytes": 2600,
+      "path": "Modules/PinkhaAnyUI/Package.swift",
+      "sha256": "232e5f5084727adb72c500e16b04f64f6b492c2412039bfb23ab35a5b613e97e"
+    },
+    {
+      "bytes": 1367,
+      "path": "Modules/PinkhaEngineHost/Package.swift",
+      "sha256": "c7f03e4b4ec27f8eb857bc5132d580ecd03baa0d079da4cf3c6c1f6491502efe"
+    },
+    {
+      "bytes": 868,
+      "path": "Modules/PinkhaHeartEngine/Package.swift",
+      "sha256": "bd4096e6d3599473d79e1da2960178359b84c5adb9cf2efac73c638b02e4e3f9"
+    },
+    {
+      "bytes": 876,
+      "path": "Modules/PinkhaHeartNative/Package.swift",
+      "sha256": "750e07eba4d96229c3f68bde6e4ed0041049f5434af4ad4df3907a3dcef5b61c"
+    },
+    {
+      "bytes": 1326,
+      "path": "Modules/PinkhaKit/Package.swift",
+      "sha256": "ae573c48f9614937c320b4221e749ce48956d329f63ba04cd9491fc6cdcf95d3"
+    },
+    {
+      "bytes": 415,
+      "path": "Modules/PinkhaManagedIdentity/Package.swift",
+      "sha256": "d51563f34f03f2d8cfa270b5ca578041f267df70cd6e9173dc4b90f52f7a641c"
+    },
+    {
+      "bytes": 436,
+      "path": "Modules/PinkhaSharing/Package.swift",
+      "sha256": "7ba971ad0048edf17e458aa9b7a32b904f9729fed36a58e745f329840f5c26aa"
+    },
+    {
+      "bytes": 1106,
+      "path": "Modules/PinkhaTorahPresentation/Package.swift",
+      "sha256": "be4ffbc308a35c0028d18a716d7f9cddf6d89077b0987a7ab49cff90249424e2"
+    },
+    {
+      "bytes": 2883,
+      "path": "Modules/ProtobufMessages/Package.swift",
+      "sha256": "9b807ffb16e79349a7c51c9f3d48e78ce23a6e8a387f5d28a61a5531a06a5f17"
+    },
+    {
+      "bytes": 496,
+      "path": "Modules/SecureService/Package.swift",
+      "sha256": "bbd52baf4b445791c886a72a855114c35748f50160b8e34020aa2f4ed4b88a00"
+    },
+    {
+      "bytes": 1126,
+      "path": "Modules/Services/Package.swift",
+      "sha256": "c03e6eed0ecf33fe29d7edb71b9af51b0a2b7c9059a51d6763de87d3035f7021"
+    },
+    {
+      "bytes": 629,
+      "path": "Modules/SharedContentManager/Package.swift",
+      "sha256": "4416fa8d5d7ee2ac243821e281beee608ed1b07098dbfd471244a298bb8d48fb"
+    },
+    {
+      "bytes": 2055,
+      "path": "Modules/StoredHashMacro/Package.swift",
+      "sha256": "c155c6ab8b1031a0ea327e2d14f702cdfa9cb182064f36d695658fba2cdcd30e"
+    },
+    {
+      "bytes": 818,
+      "path": "Modules/UnifiedDocumentsMigration/Package.swift",
+      "sha256": "61144028dd89978217235bdb87d70315d9a18d536c4aef23f246f8f2eb8495f9"
+    },
+    {
+      "bytes": 773,
+      "path": "Modules/UnifiedDocumentsSDK/Package.swift",
+      "sha256": "138f16641b3d483cded10b621cf06c311724d15d427a9f6c336490d6d3048633"
+    }
+  ],
+  "localProjectReferences": [
+    "Modules/PinkhaAnyNative",
+    "Modules/PinkhaAnyUI",
+    "Modules/PinkhaAnyRuntime",
+    "Modules/PinkhaAnyEngine",
+    "Modules/PinkhaAnyIntegration",
+    "Dependencies/Hanlin",
+    "Modules/PinkhaAnyHanlin",
+    "Modules/PinkhaTorahPresentation",
+    "Modules/PinkhaSharing",
+    "Modules/PinkhaEngineHost",
+    "Modules/PinkhaAnyHost",
+    "Modules/UnifiedDocumentsSDK"
+  ],
+  "macExecution": null,
+  "missingPaths": [
+    "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output/A2UIJSON/A2UISchemaGeneratorPlugin/GeneratedA2UIJSONSchemas.swift",
+    "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output/BasicCatalog/A2UISchemaGeneratorPlugin/GeneratedBasicCatalogComponents.swift",
+    "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/ProtobufMessages.build/Debug-iphonesimulator/ProtobufMessages-t.build/Objects-normal/arm64/ProtobufMessages.SwiftFileList",
+    "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/ProtobufMessages.build/Debug-iphonesimulator/ProtobufMessages-t.build/Objects-normal/arm64/ProtobufMessages.swiftmodule",
+    "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Intermediates.noindex/XCBuildData/build.db"
+  ],
+  "noRootAdmission": true,
+  "originalWitnesses": {
+    "a2uiReceiptSHA256": "300a674c0f61755c268f27917fcfb9e946d2671fe9451b37eb8e59422ffb45ab",
+    "a2uiRestoreArchive": {
+      "bytes": 36891,
+      "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/original-r14-r15-evidence-r1/r14-preflight-and-exact-restore.zip",
+      "sha256": "553ea2308b2bad51e06bc15742bf4fea5c5656c24797a4316bb5d7ae8c05648d"
+    },
+    "actualResolvedLock": {
+      "archive": "/mnt/development/projects/evidence/pro02-native-editor-20261201/original-framework-r15-custody/r15-build-only-evidence.zip",
+      "archiveSHA256": "9ee05f33c5b94648a8abbda59ffd7449363cd0c694c0e9147a670ef282d3cb5a",
+      "bytes": 20821,
+      "member": "original-framework-r15/Package.resolved",
+      "sha256": "12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1"
+    },
+    "derivedArchive": {
+      "bytes": 28741,
+      "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/original-framework-r15-input/derived-project-c629be5.zip",
+      "sha256": "d29e1b911d4af9a9970a634498238e0bc6f5ecb637e6ef29539db09fd78a8d5a"
+    },
+    "transfer": {
+      "bytes": 3696,
+      "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/original-framework-r15-input/transfer.json",
+      "sha256": "9f52d4265c1ff7ca6e859c2787a083d281728e1521fd6d631d0eedf70db20d19"
+    }
+  },
+  "packagePins": [
+    {
+      "identity": "a2ui",
+      "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+    },
+    {
+      "identity": "abseil-cpp-binary",
+      "revision": "194a6706acbd25e4ef639bcaddea16e8758a3e27"
+    },
+    {
+      "identity": "amplitude-swift",
+      "revision": "227c2bbc578e9e03bc7b2033da02937c06e476c6"
+    },
+    {
+      "identity": "amplitudecore-swift",
+      "revision": "13fd0eb0aa080816ffa409669758b2e8787322b2"
+    },
+    {
+      "identity": "analytics-connector-ios",
+      "revision": "4adbfe85486e6dcdcdca5fa9362097ffe5ec712b"
+    },
+    {
+      "identity": "any-crypto-swift",
+      "revision": "0d7429888f8ec60d1730341ff1122d5ddf0ff1ab"
+    },
+    {
+      "identity": "app-check",
+      "revision": "61b85103a1aeed8218f17c794687781505fbbef5"
+    },
+    {
+      "identity": "bigint",
+      "revision": "d013a2b66ee468aade6da1f26c6d55cb6cd2e9ad"
+    },
+    {
+      "identity": "bitbytedata",
+      "revision": "e1a5443be67daf0833cbb5f4fa3a06a265ca3105"
+    },
+    {
+      "identity": "cache",
+      "revision": "24e47109e31b2031cb26e25cc1b81b607496066c"
+    },
+    {
+      "identity": "confettiswiftui",
+      "revision": "f45961f97bbae6fff6e2e64546fea0189425ad92"
+    },
+    {
+      "identity": "corexlsx",
+      "revision": "1391f3832ea2eeee5186ea8abb81ea49ed0609cc"
+    },
+    {
+      "identity": "devicekit",
+      "revision": "fe41d18eccd92a115cffaa35dfff03018c67e635"
+    },
+    {
+      "identity": "equatable",
+      "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa"
+    },
+    {
+      "identity": "eventsource",
+      "revision": "c3c9534a38895f13a6fd929ea18619c97f889631"
+    },
+    {
+      "identity": "factory",
+      "revision": "8ca11a7bd1ede031e8e6d7a912bb116e2e43961b"
+    },
+    {
+      "identity": "firebase-ios-sdk",
+      "revision": "6318278e8e64d21f0fdcc69004395e4d34048aaf"
+    },
+    {
+      "identity": "floatingpanel",
+      "revision": "22d46c526084724a718b8c39ab77f12452712cc7"
+    },
+    {
+      "identity": "googleappmeasurement",
+      "revision": "be0881ff728eca210ccb628092af400c086abda3"
+    },
+    {
+      "identity": "googledatatransport",
+      "revision": "617af071af9aa1d6a091d59a202910ac482128f9"
+    },
+    {
+      "identity": "googleutilities",
+      "revision": "53156c7ec267db846e6b64c9f4c4e31ba4cf75eb"
+    },
+    {
+      "identity": "grpc-binary",
+      "revision": "f56d8fc3162de9a498377c7b6cea43431f4f5083"
+    },
+    {
+      "identity": "gtm-session-fetcher",
+      "revision": "3cdb78efb79b4a5383c3911488d8025bfc545b5e"
+    },
+    {
+      "identity": "hanlin-streaming-markdown",
+      "revision": "3233b4965317b73f68567b08e8509e4b7205da67"
+    },
+    {
+      "identity": "highlightr",
+      "revision": "fa483d37c692961ecc2391eac568ba3d3935e663"
+    },
+    {
+      "identity": "highlightswift",
+      "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53"
+    },
+    {
+      "identity": "interop-ios-for-google-sdks",
+      "revision": "2d12673670417654f08f5f90fdd62926dc3a2648"
+    },
+    {
+      "identity": "ios-spm",
+      "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a"
+    },
+    {
+      "identity": "iosmath",
+      "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+    },
+    {
+      "identity": "kingfisher",
+      "revision": "3db26ab625d194c38e68c1a40e43d1bc12743fe0"
+    },
+    {
+      "identity": "latexswiftui",
+      "revision": "c45e0fd45f64923c49c5904a9f9626bc8939f05f"
+    },
+    {
+      "identity": "leveldb",
+      "revision": "a0bc79961d7be727d258d33d5a6b2f1023270ba1"
+    },
+    {
+      "identity": "llm.swift",
+      "revision": "4b2517839f24498bea0695bae8967b359b9a35c4"
+    },
+    {
+      "identity": "lrucache",
+      "revision": "f0570e943ea4445d258113ba73f50cb2b7e564ac"
+    },
+    {
+      "identity": "markdownui",
+      "revision": "5f613358148239d0292c0cef674a3c2314737f9e"
+    },
+    {
+      "identity": "mathjaxswift",
+      "revision": "00e9c3df6b1c82031c7fe3785028f3d21c0d73ba"
+    },
+    {
+      "identity": "nanopb",
+      "revision": "b7e1104502eca3a213b46303391ca4d3bc8ddec1"
+    },
+    {
+      "identity": "networkimage",
+      "revision": "2849f5323265386e200484b0d0f896e73c3411b9"
+    },
+    {
+      "identity": "opentelemetry-swift-core",
+      "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605"
+    },
+    {
+      "identity": "promises",
+      "revision": "540318ecedd63d883069ae7f1ed811a2df00b6ac"
+    },
+    {
+      "identity": "pulse",
+      "revision": "c102aaa266ac69a26d08ee6861da710283988e3b"
+    },
+    {
+      "identity": "qrcode",
+      "revision": "ea4047a7777bae470adc140cd94bfa5396a96202"
+    },
+    {
+      "identity": "richtextkit",
+      "revision": "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b"
+    },
+    {
+      "identity": "sentry-cocoa",
+      "revision": "cf44aa8cb4147f39e698c1f28be0b6b2c89f79d2"
+    },
+    {
+      "identity": "shimmerswift",
+      "revision": "f1a4366f74329c313e9528bcbe5286eacc750c05"
+    },
+    {
+      "identity": "swcompression",
+      "revision": "c729f0baa49e91bafef3921fea663db2b75acc46"
+    },
+    {
+      "identity": "swift-ai-sdk",
+      "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+    },
+    {
+      "identity": "swift-argument-parser",
+      "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382"
+    },
+    {
+      "identity": "swift-asn1",
+      "revision": "a54383ada6cecde007d374f58f864e29370ba5c3"
+    },
+    {
+      "identity": "swift-async-algorithms",
+      "revision": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97"
+    },
+    {
+      "identity": "swift-atomics",
+      "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34"
+    },
+    {
+      "identity": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a"
+    },
+    {
+      "identity": "swift-collections",
+      "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e"
+    },
+    {
+      "identity": "swift-crypto",
+      "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed"
+    },
+    {
+      "identity": "swift-html-entities",
+      "revision": "d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b"
+    },
+    {
+      "identity": "swift-json-schema",
+      "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb"
+    },
+    {
+      "identity": "swift-log",
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+    },
+    {
+      "identity": "swift-markdown",
+      "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94"
+    },
+    {
+      "identity": "swift-nio",
+      "revision": "7b21dca05cdb80b9806b3000ccc375d3306544e5"
+    },
+    {
+      "identity": "swift-protobuf",
+      "revision": "c6fe6442e6a64250495669325044052e113e990c"
+    },
+    {
+      "identity": "swift-qrcode-generator",
+      "revision": "2b1980b825f08a81ccc762b0c4d17fcde9d5e953"
+    },
+    {
+      "identity": "swift-sdk",
+      "revision": "a0ae212ebf6eab5f754c3129608bc5557637e605"
+    },
+    {
+      "identity": "swift-syntax",
+      "revision": "0687f71944021d616d34d922343dcef086855920"
+    },
+    {
+      "identity": "swift-system",
+      "revision": "640e5755b5826f4437eaeedd366fd776737db62c"
+    },
+    {
+      "identity": "swift-tree-sitter",
+      "revision": "08ef81eb8620617b55b08868126707ad72bf754f"
+    },
+    {
+      "identity": "swiftdraw",
+      "revision": "184372f0b9ca3f2b416e51e869ca93cfaed5c8a9"
+    },
+    {
+      "identity": "swiftentrykit",
+      "revision": "5ad36cccf0c4b9fea32f4e9b17a8e38f07563ef0"
+    },
+    {
+      "identity": "swiftimagereadwrite",
+      "revision": "42ace2412279f18bc264bc306e96b51c36e12a33"
+    },
+    {
+      "identity": "swiftsoup",
+      "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+    },
+    {
+      "identity": "swiftui-shimmer",
+      "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f"
+    },
+    {
+      "identity": "swiftyjson",
+      "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07"
+    },
+    {
+      "identity": "torahinspectorkit",
+      "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+    },
+    {
+      "identity": "tree-sitter",
+      "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+    },
+    {
+      "identity": "tree-sitter-bash",
+      "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+    },
+    {
+      "identity": "wrappinghstack",
+      "revision": "3300f68b6bf5f8a75ee7ca8a40f136a558053d10"
+    },
+    {
+      "identity": "xmlcoder",
+      "revision": "ca932442d7481700f5434a7b138c47dd42d9902b"
+    },
+    {
+      "identity": "yams",
+      "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279"
+    },
+    {
+      "identity": "zipfoundation",
+      "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0"
+    }
+  ],
+  "packageResolved": {
+    "bytes": 20821,
+    "path": "PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "sha256": "12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1"
+  },
+  "peerRemainingGrowth": null,
+  "retainedFiles": [
+    {
+      "bytes": 39796016,
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/ProtobufMessages.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "sha256": "c7cb364ddaba425ba18033ebb01d791ee1518f78297a3b2378ae70d4c8b34696"
+    },
+    {
+      "bytes": 171168,
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug/A2UISchemaGenerator",
+      "sha256": "4345dd46db23f9b60f26965aaea53bd284b0eaf5b28184bb2649f1f31dd8ea38"
+    },
+    {
+      "bytes": null,
+      "path": "/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239/Build/Products/Debug-iphonesimulator/PinkhaAnyOriginalEditor.framework/PinkhaAnyOriginalEditor",
+      "sha256": null
+    }
+  ],
+  "routeFiles": [
+    {
+      "bytes": 120,
+      "expectedMode": 493,
+      "expectedUID": 501,
+      "path": "/Users/m1/.local/bin/mac-storage",
+      "sha256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530"
+    },
+    {
+      "bytes": 33379,
+      "path": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+    },
+    {
+      "bytes": 12061,
+      "path": "/Users/m1/.local/share/mac-storage/storage_pressure_v4.py",
+      "sha256": "565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c"
+    },
+    {
+      "bytes": 13112,
+      "path": "/Users/m1/.local/share/mac-storage/storage_retire_v4.py",
+      "sha256": "7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a"
+    }
+  ],
+  "schema": "pro02-original-renderer-r17-readonly-inventory-static-inputs/2",
+  "sourceCommit": "c629be50c471258497f9f166a47d159beaf99486",
+  "sourceControllerBaseCommit": "6c707882c09a8ee5f4c61ab903783fa60273e03c",
+  "sourceControllerIndexSHA256": "f6ea0dd9b69d24474abbc89b21e839cb85446ac283aab7ac787d0a19609e6b53",
+  "sourceControllerSHA256": "0f9889be97f70290b6151f1d81b9eebf42341b195606fcf01b7f68706622f5d8",
+  "sourceDelta": [
+    {
+      "bytes": 11172,
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyStructuralProjectionTests.swift",
+      "sha256": "f1908e33f7fb03f546d63f1fa955ed98375d0e3065a70becf6e702e0f948f312"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "bytes": 164434,
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "sha256": "f4da3e7e6885c6a943bdd92d3aca3774011b92e80188ca0903c0a894a5aa9891"
+    },
+    {
+      "bytes": 15183,
+      "path": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f"
+    },
+    {
+      "bytes": 798,
+      "path": "Anytype/Sources/ApplicationLayer/AppScene.swift",
+      "sha256": "7fd3b1cd8239fbed48453229eb99bf134988bb26d25ea8fe3a379edf4efd10a0"
+    },
+    {
+      "bytes": 21226,
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyOriginalNativeEditorTests.swift",
+      "sha256": "2b33125a59c70cab8df63973037a81992ea3c71cf52cebb93371bea03a050d70"
+    },
+    {
+      "bytes": 30238,
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyProjectionTests.swift",
+      "sha256": "a121fe630d5d2a1aea3cde014053fa197c61ef28add3d194109709eeee2eed22"
+    },
+    {
+      "bytes": 11471,
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyStructuralOperationProviderTests.swift",
+      "sha256": "b624e2829c130e0408e868797ae020cbb2039ff79db814099cb99fe2b5664b5b"
+    },
+    {
+      "bytes": 11172,
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyStructuralProjectionTests.swift",
+      "sha256": "f1908e33f7fb03f546d63f1fa955ed98375d0e3065a70becf6e702e0f948f312"
+    },
+    {
+      "bytes": null,
+      "path": "Dependencies/ManagedMiddleware/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib",
+      "sha256": "e7c3a6e29d7b5a88fe9ab17ddb2290bde89db806d7efcdd30d304d04e5546756"
+    },
+    {
+      "bytes": 798,
+      "path": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedRuntimeProfile.swift",
+      "sha256": "274a10412da56d36a609e08d43dc6cd49cd735b5a976bfc653fa841970a756b8"
+    },
+    {
+      "bytes": 1088,
+      "path": "NativeApp/Info.plist",
+      "sha256": "0e5194a520aa3c40478d71244a80702f401823965b6c422dfb9e9e9ebfdb6c1d"
+    },
+    {
+      "bytes": 437,
+      "path": "NativeApp/TestHost/NativeTestHost.entitlements",
+      "sha256": "7148596996a53442a38f2b73d5db5e47b072334ad0a27b874657d319f6a84406"
+    },
+    {
+      "bytes": 8075,
+      "path": "PinkhaAnyOriginalEditor.xcodeproj/pro02-input.json",
+      "sha256": "9e89d3d60cdae93746f34828400c2b182f1b9a7c49a51ee5db439c8e8543d81e"
+    },
+    {
+      "bytes": 1514,
+      "path": "PinkhaAnyOriginalEditor.xcodeproj/ProbeHost-Info.plist",
+      "sha256": "19ea1cf0a8141639c07f27a6b678d366f0b09d00a2af56d92cc79e78e90778c0"
+    },
+    {
+      "bytes": 199806,
+      "path": "PinkhaAnyOriginalEditor.xcodeproj/project.pbxproj",
+      "sha256": "79749aa47c7c64233a9b61effcfbee06d7f7bf7a533db4647cb778891ba4b16e"
+    },
+    {
+      "bytes": 103,
+      "path": "PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "d6149a9e0b2a55db374fba8625bf521e274d7b9426a0045ce35e7ac195883bf8"
+    },
+    {
+      "bytes": 20821,
+      "path": "PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1"
+    },
+    {
+      "bytes": 2823,
+      "path": "PinkhaAnyOriginalEditor.xcodeproj/xcshareddata/xcschemes/PinkhaAnyOriginalEditor.xcscheme",
+      "sha256": "07cc9b74ab123c2399375f79957eea9174b7186d5b436d7d3d66b519704717a1"
+    },
+    {
+      "bytes": 32617,
+      "path": "Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "sha256": "fcfc024e6de95450a441710cc304fc22bf560f002ea7c696e47221a1431cf813"
+    },
+    {
+      "bytes": 1818,
+      "path": "Tools/ManagedDocuments/OriginalRenderer/ProbeHost/ProbeAppDelegate.swift",
+      "sha256": "489555270110db50d747350373cbe777665dbdf5cea13786f9e2fa85b5618bb1"
+    }
+  ],
+  "state": "SOURCE_ONLY_COLLECTOR_NOT_EXECUTED",
+  "toolchain": {
+    "sdkVersion": "27.0",
+    "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcodeVersion": "Xcode 27.0\nBuild version 27A266a"
+  }
+}
