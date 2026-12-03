@@ -1,0 +1,104 @@
+{
+  "actualPhysicalReclaimBytes": null,
+  "allParentDependencyArchivesProtected": true,
+  "capacityLimit": "Source061 intermediates and the failed temp can share framework extents. Logical/allocation rows are not additive physical reclaim. Only actual measured filesystem delta may be reported, with concurrent activity caveat.",
+  "currentMetadataRecovery": null,
+  "encryptedQualification": {
+    "bytes": 17486,
+    "path": "/mnt/development/projects/evidence/pro02-owned-native-storage-candidates-20261203/encrypted-custody-r1/qualification.json",
+    "sha256": "8dfc77cc479435d813cec6e9becc1d67ed64399ff240fad2c439bee5aa6ccd52"
+  },
+  "freshObservation": null,
+  "originalCOW": {
+    "actualOperation": {
+      "bytes": 1621,
+      "path": "/workspace/scratch/0b786099f86d/pro02-control/cow_r3_actual_operation.json",
+      "sha256": "c92545b2b91f16614fabde25a2c8efc963838d5c52b97f6012cf243370577ce6"
+    },
+    "originalFailedTempDiagnosis": {
+      "bytes": 7413,
+      "path": "/workspace/scratch/0b786099f86d/pro02-control/cow_r2_failure_diagnosis_actual.json",
+      "sha256": "7e6644a8e368044209fee830c68bbb1b391075dd9818c925c391d809cc075775"
+    },
+    "result": {
+      "bytes": 7845,
+      "path": "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/old-native-intermediate-cow-r2/result.json",
+      "sha256": "2b1360c3e7ad11dff5b975aa875cd2cf2e60d0195a10177a53c0c941e0aea0a5"
+    }
+  },
+  "paths": [
+    {
+      "encryptedRemote": "dev_archive_crypt:builds/PRO02/old-native-061-5807-20261203-r1-447b5501/source061-simulator.xcframework.zip",
+      "observedFreshIdentity": null,
+      "path": "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201/slices/simulator/Lib-with-tantivy.a",
+      "recoveryLibraryEntry": "Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib",
+      "requiredBytes": 360826384,
+      "requiredSHA256": "c6e0074584ce4af223c787beb7deaa1bf908f218817386160c2c03d205392ce2",
+      "restorationMetadata": null,
+      "role": "source061-simulator-intermediate",
+      "sourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1"
+    },
+    {
+      "encryptedRemote": "dev_archive_crypt:builds/PRO02/old-native-061-5807-20261203-r1-447b5501/source061-macos.xcframework.zip",
+      "observedFreshIdentity": null,
+      "path": "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201-macos/slices/macos/Lib-with-tantivy.a",
+      "recoveryLibraryEntry": "Lib.xcframework/macos-arm64/Lib.framework/Versions/A/Lib",
+      "requiredBytes": 370996632,
+      "requiredSHA256": "52af1597a757926eb4916c64a4d30b196f866ddc53d38ade539c0c35d9a80ef6",
+      "restorationMetadata": null,
+      "role": "source061-macos-intermediate",
+      "sourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1"
+    },
+    {
+      "encryptedRemote": "dev_archive_crypt:builds/PRO02/old-native-061-5807-20261203-r1-447b5501/structural5807-simulator.xcframework.zip",
+      "observedFreshIdentity": null,
+      "path": "/Users/m1/builds/notebook-managed-structural-v1-f25296ba-20261202/slices/simulator/Lib-with-tantivy.a",
+      "recoveryLibraryEntry": "Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib",
+      "requiredBytes": 361241760,
+      "requiredSHA256": "540dee2a2c47668977664d44ad54f3fa98367ddab7ffa07802c927350229212e",
+      "restorationMetadata": null,
+      "role": "structural5807-simulator-intermediate",
+      "sourceCommit": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7"
+    },
+    {
+      "encryptedRemote": "dev_archive_crypt:builds/PRO02/old-native-061-5807-20261203-r1-447b5501/structural5807-macos.xcframework.zip",
+      "observedFreshIdentity": null,
+      "path": "/Users/m1/builds/notebook-managed-structural-v1-f25296ba-20261202-macos/slices/macos/Lib-with-tantivy.a",
+      "recoveryLibraryEntry": "Lib.xcframework/macos-arm64/Lib.framework/Versions/A/Lib",
+      "requiredBytes": 371444776,
+      "requiredSHA256": "68f8cf2ab0e3472f63a291886a828094e6177c671e343ac44a24c1e496bdce76",
+      "restorationMetadata": null,
+      "role": "structural5807-macos-intermediate",
+      "sourceCommit": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7"
+    },
+    {
+      "encryptedRemote": "dev_archive_crypt:builds/PRO02/old-native-061-5807-20261203-r1-447b5501/source061-simulator.xcframework.zip",
+      "history": "Original R2 failure stopped before replacements. This is that retained temporary, not a successful current artifact. Its own current metadata must be captured/restored; do not use the .a's metadata as a substitute.",
+      "observedFreshIdentity": null,
+      "path": "/Users/m1/builds/notebook-managed-source-v1-bb18b8ef-20261201/slices/simulator/Lib-with-tantivy.pro02-cow-r1.tmp",
+      "recoveryLibraryEntry": "Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib",
+      "requiredBytes": 360826384,
+      "requiredSHA256": "c6e0074584ce4af223c787beb7deaa1bf908f218817386160c2c03d205392ce2",
+      "restorationMetadata": null,
+      "role": "source061-simulator-failed-cow-temporary",
+      "sourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1"
+    }
+  ],
+  "recoveryMap": {
+    "bytes": 3443,
+    "path": "/mnt/development/projects/evidence/pro02-owned-native-storage-candidates-20261203/encrypted-custody-r1/recovery-map.json",
+    "sha256": "ceb211b30e405b110857897b50d688a96e850f07471a276828a8bba144dab6b2"
+  },
+  "requiredFutureProofs": [
+    "Fresh exact five-path UID/device/inode/nlink/mode/flags/bytes/hash/xattrs/ACL/timestamps and no observed handles under original owner lock",
+    "Explicit current owner terminal/reference/retention release for these five paths separately",
+    "Exact mapping of each fresh file hash to the already encrypted framework member and successful actual Darwin body+own-metadata restore",
+    "Root review of failed-COW temporary provenance; preserve original COW failure and all original result evidence",
+    "Separate root admission; these paths cannot be added to the original eight control or its80nodes"
+  ],
+  "rootRelease": null,
+  "schema": "pro02-optional-five-old-native-intermediate-proposal-v1",
+  "separateFromOriginalEight": true,
+  "state": "SOURCE_PROPOSAL_ONLY_NOT_ADMITTED",
+  "thirdUnified33cfRootExcluded": true
+}
