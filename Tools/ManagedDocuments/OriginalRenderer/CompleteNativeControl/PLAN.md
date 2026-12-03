@@ -233,3 +233,37 @@ Validation performed for this source checkpoint is limited to AST/data parsing,
 immutable Git/body/mode/lock comparisons and archive integrity. No controller was
 imported; no generator, toolchain, compiler, test, native runtime or Mac action
 was executed. Both selectors remain **NOT_RUN**.
+
+
+## Final cancellation receipt correction
+
+The source-only review of frozen control `5ad39a5c25551c44257575e7531d4ca3d22d0a61`
+identified `UIKIT-FINAL-CANCELLATION-001`: the parent copied its signal latch
+before the final resource observation. A signal delivered during that observation
+could therefore leave a PASS status and a stale `controllerSignal`. This was
+an immutable source finding; no controller or UIKit execution established it.
+
+This successor changes only the thin adapter's `main()` and its source metadata.
+The existing first-signal handler immediately latches FAILED, clears
+`sourceCompileAccepted`, and records the signal using existing result keys.
+It performs no file I/O and does not start another phase. Final resource sampling
+remains under the original absolute deadline, followed by a cancellation refresh.
+Every existing receipt persistence refreshes that latch. If the first signal
+arrives while the original atomic writer is serializing or replacing the receipt,
+one additional write records cancellation; the first-signal latch prevents a
+retry loop. The terminal summary also includes the recorded signal.
+
+A committed receipt is a snapshot, not an atomic guarantee about later process
+termination. A signal observed after the last completed write still makes the
+in-memory status FAILED and the controller's normal return nonzero; a signal
+after restoration of the original handlers is reflected in the actual process
+terminal result. Root qualification must join that actual terminal result with
+the receipt and refuse cancellation or nonzero/unknown exit. No receipt-alone
+acceptance, automatic retry, new allocation, or owned-drain claim is introduced.
+
+The exact 401d donor and original engine remain unchanged, including both locks,
+all phase commands, selectors, resource bounds and common absolute deadlines.
+The 70b product trees and 27 lock witnesses, staged-source archive, null future
+Lib/admission fields and both NOT_RUN methods retain their original attribution.
+Validation here is source/AST comparison only; the controller was not imported
+or executed, and no Mac, compiler, generator, test or runtime action occurred.

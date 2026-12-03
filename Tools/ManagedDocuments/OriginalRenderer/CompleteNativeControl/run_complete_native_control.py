@@ -582,18 +582,33 @@ def main():
         'runnerPID': os.getpid(), 'buildInvocations': 0, 'testInvocations': 0, 'verificationInvocations': 0,
         'nativeProducerInvocations': 0, 'generatorInvocations': 0, 'resolverInvocations': 0,
         'sourceWrites': 0, 'cleanupInvocations': 0, 'roleReceipts': {}, 'ownedDrainKnown': True,
+        'controllerSignal': None,
         'originalOwnerLocks': [str(BASE / 'original-framework-compile.lock'), str(r.WORKSPACE_LOCK)],
         'sourceCompileAccepted': False, 'originalRendererUIAccepted': False,
         'publicProductionMountQualified': False, 'nativeDeclarationsChanged': False,
         'newNativeArtifactCreated': False, 'historicalTestsRerun': 0,
         'retention': 'All raw logs, xcresult, synthetic private app state, journal and evidence retained; no cleanup or automatic retry.'}
     budget = None; stop = {'signal': None}; old_handlers = {}
+    def record_cancellation():
+        # Only existing keys change; the signal handler never performs I/O.
+        result['controllerSignal'] = stop['signal']
+        if stop['signal'] is not None:
+            result['status'] = 'FAILED'
+            result['sourceCompileAccepted'] = False
     def receive(sig, frame):
         if stop['signal'] is None:
             stop['signal'] = sig
+            record_cancellation()
             signal.alarm(0)
     def persist():
+        record_cancellation()
+        observed_signal = stop['signal']
         r.write(evidence / 'result.json', result)
+        if stop['signal'] != observed_signal:
+            # The first signal can arrive while the atomic writer serializes or
+            # replaces its file. The first-signal latch permits one rewrite.
+            record_cancellation()
+            r.write(evidence / 'result.json', result)
     def invoke(role, argv, seconds, reserve):
         require(stop['signal'] is None, 'controller-stop-requested')
         receipt = r.wait_owned_build(argv, evidence / (role + '.log'), result, budget, allowed,
@@ -676,7 +691,6 @@ def main():
             except BaseException as post_error:
                 result['postflightError'] = {'type': type(post_error).__name__, 'message': str(post_error)[:2000]}
     finally:
-        result['controllerSignal'] = stop['signal']
         if budget is not None and time.monotonic() < whole_deadline - 15:
             result['finalResourceObservation'] = r.resources(budget, None, 'final-observation',
                 budget.maximum_rss, min(whole_deadline - 15, time.monotonic() + 32))
@@ -686,6 +700,7 @@ def main():
                 result['status'] = 'FAILED'; result['finalResourceError'] = str(error)[:1200]
         else:
             result['status'] = 'FAILED'; result['finalResourceObservation'] = {'state': 'DEADLINE_OR_BASELINE_UNAVAILABLE'}
+        record_cancellation()
         result['ownedPhaseDrained'] = result.get('ownedDrainKnown', False)
         result['remainingPhaseGrowthBytes'] = 0 if result['ownedPhaseDrained'] else None
         result['remainingGrowthState'] = 'TERMINAL_OWNED_PHASE_DRAINED' if result['ownedPhaseDrained'] else 'UNKNOWN_RECONCILIATION_REQUIRED'
@@ -694,7 +709,7 @@ def main():
         try:
             persist()
             print(json.dumps({key: result.get(key) for key in ('status', 'phaseKind', 'sourceCommit',
-                'buildInvocations', 'testInvocations', 'ownedPhaseDrained', 'error')}), flush=True)
+                'buildInvocations', 'testInvocations', 'ownedPhaseDrained', 'controllerSignal', 'error')}), flush=True)
         finally:
             for sig, handler in old_handlers.items(): signal.signal(sig, handler)
             for lease in reversed(leases): lease.close()
