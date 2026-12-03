@@ -24,13 +24,13 @@ ROOT = Path('/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3'
 SLICE = ROOT / 'slices/simulator'
 RETAINED = ROOT / 'slices/simulator-r4-failed'
 TMP = SLICE / 'tmp'
-CONTROL = BASE / 'r4-compiler-tmp-control-v2'
-INPUT = BASE / 'r4-compiler-tmp-input-v2'
-SPEC_SHA256 = '36fb01f05e2b05f90a4d90e0b4440be4174497fcf4b3e1dff58f5b52cd70c4b6'
+CONTROL = BASE / 'r4-compiler-tmp-control-v3'
+INPUT = BASE / 'r4-compiler-tmp-input-v3'
+SPEC_SHA256 = '76913217bfbe61f73d68bd0d058067a2ae9e2e2be26b574b36f74e1e5fc361a0'
 PHASES = ('observe', 'retire', 'map')
 OBSERVATION_ENV = {'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LC_ALL': 'C'}
 MAX_JSON = 8 * 1024 * 1024
-MAX_NODES = 4096
+MAX_NODES = 4470
 MAX_LSOF_PATHS = 80
 MAX_LSOF_ARG_BYTES = 32768
 RECEIPT_RESERVE = 15
@@ -578,7 +578,7 @@ def main():
             if phase == 'observe':
                 require(admission['priorObservation'] is None, 'observation-has-no-predecessor')
             else:
-                previous = pinned_json(admission['priorObservation'], deadline, BASE / 'r4-tmp-observe-v2/result.json', True)
+                previous = pinned_json(admission['priorObservation'], deadline, BASE / 'r4-tmp-observe-v3/result.json', True)
                 require(previous.get('state') == 'OBSERVED_ONLY_REQUIRES_ROOT_REVIEW' and previous.get('phase') == 'observe' and
                         previous.get('errors') == [] and previous.get('controllerSignal') is None and
                         previous.get('controller') == self_pin and previous.get('sourceSpec') == admission['sourceSpec'] and
@@ -590,7 +590,7 @@ def main():
                 require(not os.path.lexists(TMP), 'temporary-root-survived')
         else:
             require(admission['priorObservation'] is None and not os.path.lexists(TMP), 'map-only-after-tmp-absent')
-            previous = pinned_json(admission['priorRetirement'], deadline, BASE / 'r4-tmp-retire-v2/result.json', True)
+            previous = pinned_json(admission['priorRetirement'], deadline, BASE / 'r4-tmp-retire-v3/result.json', True)
             require(previous.get('state') == 'RETIRED_ONLY_REQUIRES_ROOT_REVIEW' and previous.get('errors') == [] and
                     previous.get('controllerSignal') is None and previous.get('controller') == self_pin and
                     previous.get('sourceSpec') == admission['sourceSpec'] and previous.get('renameCompleted') is False and
