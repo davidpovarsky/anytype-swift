@@ -117,5 +117,51 @@ final class AnyNativeMarkedTextTests: XCTestCase {
         XCTAssertEqual(ended, 1)
         input.resignFirstResponder()
     }
+
+    func testMarkedProposalRejectsHalfSurrogateRangesBeforeRetainingADraft() {
+        let input = AnyNativeTextView()
+        let original = "א🌱שָ"
+        input.text = original
+        var proposals: [String] = []
+        input.onMarkedProposal = { _, text, _ in proposals.append(text); return true }
+
+        XCTAssertFalse(input.preflightReplacing(NSRange(location: 2, length: 0), with: "x"))
+        XCTAssertFalse(input.preflightReplacing(NSRange(location: 1, length: 1), with: "x"))
+        XCTAssertFalse(input.preflightReplacing(NSRange(location: 2, length: 1), with: "x"))
+        XCTAssertFalse(input.preflightReplacing(NSRange(location: 3, length: 0), with: "",
+            selection: NSRange(location: 2, length: 0)))
+        XCTAssertTrue(proposals.isEmpty, "Invalid UTF-16 must not enter the retained draft")
+        XCTAssertEqual(Array(input.text.utf8), Array(original.utf8))
+
+        // A combining mark is its own scalar. Editing it must not require a
+        // grapheme boundary or normalize the surrounding Hebrew/emoji bytes.
+        XCTAssertTrue(input.preflightReplacing(NSRange(location: 4, length: 1), with: "ְ"))
+        XCTAssertEqual(proposals.map { Array($0.utf8) }, [Array("א🌱שְ".utf8)])
+    }
+
+    func testMarkedEmojiRejectsInvalidRelativeSelectionBeforeUIKitMutation() {
+        let (window, input) = mounted("א")
+        defer { input.resignFirstResponder(); window.isHidden = true }
+        input.selectedRange = NSRange(location: 1, length: 0)
+        var proposals = 0, endings: [Bool] = []
+        input.onMarkedBegin = { _ in true }
+        input.onMarkedProposal = { _, _, _ in proposals += 1; return true }
+        input.onMarkedEnd = { _, allowed in endings.append(allowed) }
+
+        input.setMarkedText("🌱", selectedRange: NSRange(location: 1, length: 0))
+        XCTAssertEqual(Array(input.text.utf8), Array("א".utf8))
+        XCTAssertNil(input.markedTextRange)
+        XCTAssertFalse(input.isComposingMarkedText)
+        XCTAssertEqual(proposals, 0)
+        XCTAssertEqual(endings, [false])
+
+        input.setMarkedText("🌱", selectedRange: NSRange(location: 2, length: 0))
+        XCTAssertEqual(Array(input.text.utf8), Array("א🌱".utf8))
+        XCTAssertNotNil(input.markedTextRange)
+        XCTAssertTrue(input.isComposingMarkedText)
+        XCTAssertEqual(proposals, 1)
+        input.unmarkText()
+        XCTAssertEqual(endings, [false, true])
+    }
 }
 #endif

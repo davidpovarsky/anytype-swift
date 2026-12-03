@@ -1,0 +1,43 @@
+name: PinkhaOriginalNavigationComponent
+options:
+  bundleIdPrefix: io.pinkha.component
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    CODE_SIGNING_ALLOWED: NO
+    ENABLE_TESTABILITY: YES
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  Anytype:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: HostInfo.plist
+        PRODUCT_BUNDLE_IDENTIFIER: io.pinkha.component.navigation.302960f9
+  AnyTypeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Anytype
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Anytype.app/Anytype"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        PRODUCT_BUNDLE_IDENTIFIER: io.pinkha.component.navigation.302960f9.tests
+schemes:
+  NativeNavigation:
+    build:
+      targets:
+        Anytype: all
+        AnyTypeTests: [test]
+    test:
+      targets:
+        - AnyTypeTests

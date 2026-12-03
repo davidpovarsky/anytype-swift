@@ -1,0 +1,94 @@
+{
+  "schema": "pinkha-final02-native-navigation-source-closure-v1",
+  "sourceCommit": "302960f9148519905f2a26315d5ace87fc298e08",
+  "compiledProduction": [
+    "Sources/FullScreenSwipeNavigationController.swift",
+    "Sources/PinkhaNavigationGestureBridge.swift"
+  ],
+  "compiledOriginalDiagnosticDeclarations": "Sources/OriginalNavigationDiagnostics.swift",
+  "originalDiagnostics": {
+    "originalGitBlob": "3bab6829c720cbb28a4cb26b7cd9936f5848d72d",
+    "originalPath": "Anytype/Sources/Pinkha/Diagnostics/PinkhaStage1AcceptanceState.swift",
+    "slices": [
+      {
+        "startUTF16": 345,
+        "endUTF16Exclusive": 2445,
+        "startLine": 9,
+        "endLine": 71,
+        "content": "struct PinkhaStage1AcceptanceState: Codable, Equatable, Sendable {\n    enum DocumentKind: String, CaseIterable, Codable, Sendable {\n        case pinkha\n        case note\n        case page\n    }\n\n    static let environmentKey = \"PINKHA_STAGE1_ACCEPTANCE\"\n    static let documentKindEnvironmentKey = \"PINKHA_ACCEPTANCE_DOCUMENT_KIND\"\n    static let deviceLanguageEnvironmentKey = \"PINKHA_ACCEPTANCE_DEVICE_LANGUAGE\"\n    static let pinkhaDocumentTitle = \"בדיקת RTL Stage 1\"\n    static let noteDocumentTitle = \"RTL Acceptance Ordinary Note\"\n    static let pageDocumentTitle = \"RTL Acceptance Ordinary Page\"\n    static let spaceName = \"Pinkha Stage 1 RTL Acceptance\"\n\n    let spaceId: String\n    let pinkhaObjectId: String\n    let noteObjectId: String\n    let pageObjectId: String\n\n    static var isEnabled: Bool {\n        ProcessInfo.processInfo.environment[environmentKey] == \"1\"\n    }\n\n    static var requestedDocumentKind: DocumentKind {\n        guard let rawValue = ProcessInfo.processInfo.environment[documentKindEnvironmentKey],\n              let kind = DocumentKind(rawValue: rawValue) else {\n            return .pinkha\n        }\n        return kind\n    }\n\n    func objectId(for kind: DocumentKind) -> String {\n        switch kind {\n        case .pinkha: pinkhaObjectId\n        case .note: noteObjectId\n        case .page: pageObjectId\n        }\n    }\n\n    static func load() throws -> PinkhaStage1AcceptanceState {\n        try JSONDecoder().decode(\n            PinkhaStage1AcceptanceState.self,\n            from: Data(contentsOf: fileURL())\n        )\n    }\n\n    func save() throws {\n        let url = try Self.fileURL(createDirectory: true)\n        try JSONEncoder().encode(self).write(to: url, options: .atomic)\n    }\n\n    private static func fileURL(createDirectory: Bool = false) throws -> URL {\n        let base = try FileManager.default.url(\n            for: .applicationSupportDirectory,\n            in: .userDomainMask,\n            appropriateFor: nil,\n            create: createDirectory\n        )\n        return base.appendingPathComponent(\"pinkha-stage1-acceptance-state.json\")\n    }\n}\n"
+      },
+      {
+        "startUTF16": 2577,
+        "endUTF16Exclusive": 2775,
+        "startLine": 74,
+        "endLine": 78,
+        "content": "@MainActor\nenum PinkhaStage1AcceptanceDiagnostics {\n    private static var swiftUILayoutDirection: LayoutDirection?\n    private static var navigationLayoutDirection: UIUserInterfaceLayoutDirection?\n"
+      },
+      {
+        "startUTF16": 12983,
+        "endUTF16Exclusive": 13300,
+        "startLine": 275,
+        "endLine": 283,
+        "content": "    static func record(\n        layoutDirection: LayoutDirection,\n        navigationView: UIView\n    ) {\n        guard PinkhaStage1AcceptanceState.isEnabled else { return }\n        swiftUILayoutDirection = layoutDirection\n        navigationLayoutDirection = navigationView.effectiveUserInterfaceLayoutDirection\n    }\n"
+      }
+    ],
+    "assembly": "Foundation/SwiftUI/UIKit imports + exact State struct + exact Diagnostics declaration/two stored navigation fields + exact record method + closing brace. No replacement logic or stub."
+  },
+  "testFile": "Tests/PinkhaNavigationGestureBridgeTests.swift",
+  "testOnlyHost": [
+    "Sources/NativeNavigationComponentHost.swift",
+    "project.yml",
+    "HostInfo.plist"
+  ],
+  "files": [
+    {
+      "path": "Sources/FullScreenSwipeNavigationController.swift",
+      "sha256": "d9c3e0d36bf3f0d84db5f5c9ab2fc4c5c7eed76ce7d233550be6c6ee887483a7",
+      "gitBlob": "df40a9e6acd1565fea2b09ea0d40e65f323077f8",
+      "sourcePath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/NavigationView/FullScreenSwipeNavigationController.swift"
+    },
+    {
+      "path": "Sources/PinkhaNavigationGestureBridge.swift",
+      "sha256": "a70ab05f50a0977788c2b9365e65ee7ab0a6c2130ea26d469ae4dc403df8440f",
+      "gitBlob": "d6524f2344322fd713aedbcd2190e54db773e406",
+      "sourcePath": "Anytype/Sources/Pinkha/RTL/PinkhaNavigationGestureBridge.swift"
+    },
+    {
+      "path": "Tests/PinkhaNavigationGestureBridgeTests.swift",
+      "sha256": "02bccff283b9ea6c68c9e8749b408474b6b476ef1e970f43dbf11d61b7bd3b28",
+      "gitBlob": "de91ed785f4bfa556c89d16d3de94592dc791c3e",
+      "sourcePath": "AnyTypeTests/Pinkha/PinkhaNavigationGestureBridgeTests.swift"
+    },
+    {
+      "path": "Evidence/PinkhaStage1AcceptanceState.original.swift",
+      "sha256": "e0976d931a2e3299c6cf74e1fad60e0ad65ea4c769f71610692993755378944f",
+      "gitBlob": "3bab6829c720cbb28a4cb26b7cd9936f5848d72d",
+      "sourcePath": "Anytype/Sources/Pinkha/Diagnostics/PinkhaStage1AcceptanceState.swift"
+    },
+    {
+      "path": "Sources/OriginalNavigationDiagnostics.swift",
+      "sha256": "94d843b1f97af6c4da84c17c549610940882aaed690172326a25c9c8f155a9b8",
+      "gitBlob": null,
+      "sourcePath": null
+    },
+    {
+      "path": "Sources/NativeNavigationComponentHost.swift",
+      "sha256": "44832bbf02b85d5d98d65ea4e3241d89257918677f861b058354f0c5079912c5",
+      "gitBlob": null,
+      "sourcePath": null
+    },
+    {
+      "path": "project.yml",
+      "sha256": "3a0b3375fb38932c918b5ff122365cf07ad10bf3a110ed33b9071dc3fc72add4",
+      "gitBlob": null,
+      "sourcePath": null
+    },
+    {
+      "path": "HostInfo.plist",
+      "sha256": "7e148b19656be8be6c5c81438c91812ac66b0a2528f923151e8f8f07498cb8ec",
+      "gitBlob": null,
+      "sourcePath": null
+    }
+  ],
+  "note": "The full diagnostic file is retained as an authenticated reference. Only the exact navigation state declarations and record method are compiled in this isolated component; no stub replaces their logic. Full editor diagnostics/App ownership remain outside this scope."
+}

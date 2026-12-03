@@ -209,6 +209,37 @@ public final class AnyNativeImportedDocumentMount: Sendable {
         return value
     }
 
+    var importedPropertiesSource: AnyNativeImportedPropertiesSource {
+        .init(id: id, requireCurrent: { [weak self] in
+            guard let self else { throw AnyHostError.sessionClosed }
+            try self.requireCurrent()
+            guard let editor = self.presentation else { throw AnyHostError.sessionClosed }
+            try editor.requireMounted(editor.mountedOwnerID)
+        }, read: { [weak self] in
+            guard let self else { throw AnyHostError.sessionClosed }
+            return try await self.readImportedProperties()
+        })
+    }
+
+    private func readImportedProperties() async throws -> AnyNativeImportedPropertiesSnapshot {
+        try requireCurrent()
+        guard let editor = presentation else { throw AnyHostError.sessionClosed }
+        let mountedOwner = editor.mountedOwnerID
+        try editor.requireMounted(mountedOwner)
+        let client = library.client
+        let value = try await withDocument { entry, context, lease in
+            let facts = try await AnyNativeImportedSourceFactsStore(
+                client: client, workspace: lease.workspace).read(
+                    sourceObjectID: entry.sourceObjectID,
+                    directory: context.sourceFactsDirectory, lease: lease)
+            return try AnyNativeImportedPropertiesSnapshot(
+                facts: facts, sourceObjectID: entry.sourceObjectID)
+        }
+        try requireCurrent()
+        try editor.requireMounted(mountedOwner)
+        return value
+    }
+
     /// Revocation is synchronous. The retained cleanup task is also joined by
     /// the parent lifetime and by an explicit Scene replacement.
     public func requestClose() {
@@ -284,6 +315,7 @@ public struct AnyNativeImportedDocumentView: View {
         Group {
             if let presentation = mount.presentation, !mount.isClosed {
                 AnyNativeDocumentView(presentation: presentation)
+                    .environment(\.anyNativeImportedPropertiesSource, mount.importedPropertiesSource)
             }
         }
         .id(mount.id)

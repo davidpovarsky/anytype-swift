@@ -734,3 +734,168 @@ does not force a native RPC to stop and does not diagnose the old T2-L relaunch
 storage timeout. Rollback restores only the whole original helper, removes
 this one new test file, and reverses this exact register append. Existing
 histories and acceptance receipts remain retained.
+
+
+## 2026-12-03 — Properties picker and canonical identity lifetime
+
+PINKHA-FINAL-02 continues the owner's explicitly authorized execution from
+`dfed8b31e11e0358d8199032fb2fc2fc14a541ac`. Fresh upstream `develop` was read as
+`7f4faf14b1d14274564a182c223d408527ce028f`. The original upstream-owned
+RelationCreation/`PropertyCreationView.swift` and `PropertyCreationViewModel.swift`
+remain the actual picker and actions. Their current upstream blobs are
+`eccb0a091dc85495c394dd4b53c234c687a8aa5d` and
+`ced751ce229c212cca4c69bd37d467732233ead9`, respectively.
+
+The two narrow original hooks bind appearance/disappearance to the existing
+downstream selection owner and invalidate retired search publication. An external
+wrapper cannot observe this picker's pending action owner or its private query
+token. No replacement sheet, editor, styling, property mutations, Type behavior,
+canonical storage or SDK is introduced. The original nested new-property
+coordinator remains unchanged.
+
+The downstream `PinkhaPropertyPickerSelection` keeps an unsettled native mutation
+serialized across retirement/reappearance while suppressing its retired callback,
+dismissal and error. Completing that mutation is not described as rollback.
+`PinkhaTorahPropertyPolicy.IdentityStore` now associates each asynchronous lookup
+with its token; invalidation or a current cached manifest retires the old token and
+cancels its task outside the lock. A noncooperative old provider cannot publish
+obsolete canonical IDs, remove a newer task, or return its obsolete result as a
+current known identity. Existing synchronous public APIs, source lookup and
+manifest identity rules are retained.
+
+Only existing source-map rows 121, 122, 123 and 129 (zero based) receive current
+replacement/dependency hashes and an appended validation note; all 156 rows and
+their historical evidence remain. Five new hosted test methods / ten cases are
+appended to the two existing test files without changing their prior bodies.
+They cover closed/reopened picker success/error/search, per-Space and global
+identity invalidation in both completion orders, and a cached manifest overtaking
+an outstanding provider.
+
+Source implementation and immutable publication are separate from actual hosted
+compilation, simulator UI, persistence and physical-device acceptance. Those
+results remain NOT_RUN at source publication. The exact files/selectors and the
+retained C14 and Properties postflight obligations are recorded in
+`docs/validation/20261203-final02-properties-lifecycle/README.md`.
+
+Rollback reverses this scoped commit and the four corresponding map changes;
+it does not discard current parallel work, erase user data or relabel prior
+Properties/T4 failures.
+
+## 2026-12-03 — Original paragraph content direction and marker reuse
+
+PINKHA-FINAL-02 integrates the isolated RTL commit
+`2d9dd1a45bdfe9b21cbf5209e75331a978153c11` with the original Properties
+lifetime correction. The current user explicitly authorizes these original UIKit
+hooks. The original TextBlockContentView and its existing delegate remain the
+actual input. Their paragraph container follows the resolved block content
+while the outer application direction remains independently resolved by the
+existing PinkhaTextDirectionUIKitAdapter. The existing leading-marker adapter
+handles the same native marker and quote rule; empty reuse and explicit user
+alignment preserve the pre-existing policy. Composition guards and UI02/HE18 are
+retained. No editor, navigation hierarchy, native write or storage is replaced.
+
+An external wrapper cannot update the private original paragraph container after
+its content/language changes. These narrow lifecycle hooks are therefore kept in
+the original class, with the policy in downstream adapters. Source-map rows
+51, 52, 100, 127 and 128 retain their histories and receive only the reviewed
+replacement/dependency blobs plus a scoped validation note. All 156 source-map
+rows remain. The new PinkhaParagraphContentDirectionTests and existing marker
+checks must run on UIKit; original preparation/UI4 and real app geometry remain
+separate acceptance gates. At this integration, those results are NOT_RUN.
+
+Rollback reverts this source delta and those five map updates without overwriting
+the independently integrated Properties, anchor, structural or peer changes.
+
+### FINAL02 property creation confirmation ownership follow-up
+
+The original `PropertyInfoView` calls `didTapAddButton()` and immediately
+`dismiss()`; its async view model later calls the coordinator's weak output.
+Therefore sheet-item presence is not a valid completion requirement. The native
+coordinator signature and creation/write paths remain unchanged. The original
+picker retains one downstream `PinkhaPropertyPickerConfirmation` per request,
+passes it to the existing sheet, and retires its UUID owner on picker deactivation
+or replacement by another creation/selection. An active current confirmation is
+published once even after the inner sheet has dismissed; an old owner cannot
+publish after reopening. The direct model output also rejects an inactive picker.
+
+Two additive real VM/coordinator tests (three cases) preserve the initial five
+methods/ten cases, for seven new methods/thirteen cases total. Execution remains
+NOT_RUN pending the shared original App test target. This does not establish
+native write persistence, C14 admission, runtime sheet lifecycle or physical-device
+acceptance. No original creation coordinator files were modified.
+
+
+## 2026-12-03 — FINAL02 original paragraph markers and public native back gestures
+
+The current user execution instruction authorizes completion of the original Anytype RTL/editor experience, preservation of native Home/navigation, and use of public Apple APIs. This focused continuation starts from verified `dfed8b31e11e0358d8199032fb2fc2fc14a541ac`, which includes the existing UI02/HE18 source commit `202d977d536f23aa90cf691c530ec26b510570cd`. Those policy/translation corrections are retained.
+
+UI04 adds a downstream paragraph-content container in the existing marker adapter, with two narrow original TextBlockContentView hooks. The original block, text view, actions, persistence, focus and structural editing remain in place. Marker/container direction uses the shared content policy, caches its result, defers while native marked text exists, and keeps the outer application direction as the empty-content fallback. The original direction adapter skips only this presentation container when finding that fallback. Manual alignment remains separate. Mounted component controls cover mixed app/content languages, original list/quote markers, empty/reused rows and marked text; they are not a real keyboard journey.
+
+The navigation continuation removes the old private UIKit transition selector from the original FullScreenSwipeNavigationController. It observes the public edge recognizer and, on iOS26+, the documented native content-pop recognizer, preserving UIKit ownership of delegates, recognizer state and transition machinery. Progress/cancellation callbacks remain attached to the original navigation coordinator. Older systems retain UIKit's public edge gesture; full-content parity on older systems is not claimed. No alternate Home, custom transition animator, editor or navigation model is introduced.
+
+Apply the narrow map operations at `docs/pinkha-wave2/20261203-public-native-navigation/retention-map-operations.json` to the current composed retention map, preserving concurrent Properties changes and every historical provenance/validation entry. The protected586 baseline was read for all three added rows; original navigation and both test blobs are exact matches to the dfed preimages. The unchanged leading-view row receives only its shared marker-adapter blob update.
+
+Both source patches round-trip exactly to their authenticated preimages. Apple compilation, UIKit component execution, original app gesture cancellation/completion, visual parity, accessibility, devices and final UI acceptance are NOT_RUN at this source publication. The unchanged `PinkhaStage1AcceptanceUITests.testAppWideDirectionPersistenceAndInteractiveBack` remains the actual full-content/edge, opposite-language, cancel/complete and cold-reopen gate. Hidden-navigation-bar behavior and the native content recognizer's progress delivery must be observed there; component ownership checks do not replace that gate. No historical receipt, assertion, SDK/native pin or release control is removed or relabelled.
+
+
+## 2026-12-03 — FINAL02 original qualified writer access for authoring
+
+The user explicitly requests original-editor hooks for FINAL04 without a second writer. The existing EditorPageViewModelProtocol did not expose the original EditorDocumentWriteOwner. A downstream-only adapter cannot access an owner that the model does not publish.
+
+The original model now retains only a weak reference to the provider-owned qualified writer. Binding first validates the same original document and its existing childSourceBinding. Replacement is rejected while a previous different owner is live or undrained. A retired owner is never returned; absent/nonproduction conformers return nil and reject binding. The provider remains responsible for construction, retirement and native draining. This does not turn a bare owner, first-responder resignation, pending draft or cached offset into native write/save authority.
+
+Update only the existing model map row and append the protected586 byte-identical protocol preimage. Preserve all prior map entries and original product logic. The producer must attach its actual qualified owner at its original editor factory; until then authoring must remain read-only/refused at that boundary. Source publication is not native dispatch, atomic save, App/UI or release acceptance. Full App source and the active frozen build are unchanged by publishing this separate integration continuation.
+
+## 2026-12-03 — FINAL02 UI01 original property-name alignment
+
+The owner explicitly requested completion of the original Properties UI and the
+UI01 audit finding. The existing row mirrors its original name column in RTL,
+but AnytypeLabel receives a paragraph explicitly aligned left by the original
+UIKitAnytypeText. A downstream wrapper cannot reach that private native label.
+
+The sole original product edit is fifteen additive lines in PropertyBlockView:
+apply the interface's semantic-leading alignment to that name label after each
+normal/deleted configuration and when its layout direction changes. The original
+40-percent name column, 12-point spacing, native values, action callbacks, fonts,
+icons, property metadata, sheet and document alignment remain unchanged.
+UIKitAnytypeText and AnytypeLabel are not changed globally.
+
+The entire preimage is byte-identical at protected baseline 586c98b, original
+upstream 7f4faf1 and immediate current 10ddb2d. Its immutable blob is
+9d7ecfe9d35aefc2da79251283daf6e002c59ad3. The retained complete preimage and three
+literal inverse hunks in `docs/validation/20261203-final02-ui01-property-name` recover every original byte. The source
+map appends exactly one row; it retains all preceding rows and their evidence.
+
+Two new original-App test methods / three parameterized cases exercise actual
+PropertyBlockView, AnytypeLabel, native PropertyItemModel, value renderers and
+fonts. Tests inspect the actual UILabel's paragraph and rendered glyph margins,
+as well as original column geometry, tags/URL/empty/read-only fixtures, Hebrew,
+English, reuse, deleted names and live direction changes. This native component
+raster is a test observation, not a full application screenshot or UI acceptance.
+
+Tests and current UI01 screenshot parity remain NOT_RUN at publication. The real
+original App graph is required; no substitute markup/font/value classes or
+competing component build is authorized by this entry. Physical-device, eight
+language/theme/device cells, accessibility and complete Properties acceptance
+remain independently open. Rollback reverses only this leaf and its new map row,
+preserving all parallel UI, storage, SDK and source-evidence work.
+
+## 2026-12-03 — FINAL02 native Torah property picker title
+
+The original downstream TorahNativePropertyEditorView displayed the schema's
+fixed Hebrew name in its navigation title even when the shared picker interface
+was English. A one-line original UI hook now uses the same existing localized
+SearchScope title as that shared picker. Stored property metadata and the three
+native חידוש / מאמר / מחקר Type names remain byte-identical. No source/topic/word
+identity, search, repository, Inspector, model or callback changes.
+
+Protected baseline586c98, currentd012 and FINAL03 peer0eab all contain the same
+complete preimage60c5d0027a257bae83d99bfa7b296ee8d966e8ed. The one-line inverse and
+retained preimage are in `docs/validation/20261203-final02-property-picker-title`. Ownership coordination is recorded in
+continuation comment1221151128571166; FINAL02 root authorized the narrow hook.
+
+This reuses established localized strings rather than creating a second title
+table or a test that mirrors the one-line call. Actual original native navigation
+title observation and full Properties UI remain NOT_RUN. All prior test and
+source evidence retains its original scope. Rollback reverses only this line and
+its appended map/register evidence.

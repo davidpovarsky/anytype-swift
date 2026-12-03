@@ -1,0 +1,625 @@
+{
+  "observedUtc": "2026-12-03T22:40:19.334262+00:00",
+  "groups": {
+    "lorvexGsd": {
+      "verificationExit": 0,
+      "observations": {
+        "observed_at": "2026-12-03T22:40:18.198606+00:00",
+        "host": "development-server",
+        "workloads": [
+          {
+            "project": "Lorvex",
+            "status": "PASS",
+            "runtime_pid": 2655453,
+            "runtime_in_proc": false,
+            "supervisor_in_proc": false,
+            "source": "4a1f2418e3b364a6343b95f89ae961cdf501beb9",
+            "reported_latest": "2026-12-03T21:27:13.855Z",
+            "completed_cycles": 5760,
+            "verified_groups": 80640,
+            "raw_last_cycle": {
+              "cycle": 5759,
+              "startMs": 86385008.140013,
+              "delayMs": 8.140012994408607,
+              "endMs": 86385843.773986,
+              "attempted": 80640,
+              "passed": 80640,
+              "failed": 0,
+              "cycles": 5760,
+              "changesVerified": 34560,
+              "restarts": 2
+            },
+            "milestones": {
+              "2h": {
+                "status": "PASS",
+                "sha256": "c73b8b056f55239d4a36513d2d556677887802e8563f3dc2b0467aace5419183",
+                "elapsed_s": 7201.694282013999,
+                "cycles": 480,
+                "verified_groups": 6720,
+                "integrity_reopens": 1
+              },
+              "8h": {
+                "status": "PASS",
+                "sha256": "fdcc8ea46515d9683da5f5f694c2f49c3374e08624b9dbbd15a39f5766c6a4ab",
+                "elapsed_s": 28806.220803487,
+                "cycles": 1920,
+                "verified_groups": 26880,
+                "integrity_reopens": 2
+              },
+              "24h": {
+                "status": "PASS",
+                "sha256": "66145bbb1d332b4c2c34e98c2b1b5567d0d0243fe5009cb016dd2749a62ac8f9",
+                "elapsed_s": 86427.029985719,
+                "cycles": 5760,
+                "verified_groups": 80640,
+                "integrity_reopens": 3
+              }
+            },
+            "terminal_sha256": "f603de4c1af381c92a3b4fc4a559772faedf76bd3ca1aa54a66029a464b64285",
+            "folder": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/lorvex-endurance-4a1f2418-r1/campaign-r2"
+          },
+          {
+            "project": "GSD",
+            "status": "PASS",
+            "runtime_pid": 2670133,
+            "runtime_in_proc": false,
+            "supervisor_in_proc": false,
+            "source": "36208eb1303a23d5b5d9dbe6f3ba0369c7af6d38",
+            "reported_latest": "2026-12-03T21:34:21.719Z",
+            "completed_cycles": 5760,
+            "verified_groups": 46080,
+            "raw_last_cycle": {
+              "cycle": 5759,
+              "at": "2026-12-03T21:34:00.632Z",
+              "delay_s": 0.00018879497656598687,
+              "completed_offset_s": 86385.04123806302,
+              "verified": 46080
+            },
+            "milestones": {
+              "2h": {
+                "status": "PASS",
+                "sha256": "40e3476629880c0c2f9608a0e4c0861cbf257c60a2bcbd9fd9bdc02a9bf69054",
+                "elapsed_s": 7201.284846158,
+                "cycles": 480,
+                "verified_groups": 3840,
+                "integrity_reopens": 1
+              },
+              "8h": {
+                "status": "PASS",
+                "sha256": "21a62350deb498336eb0ca05b245f4f6a4e4b379f835845c1d96ef5ba9a1b286",
+                "elapsed_s": 28802.342725744995,
+                "cycles": 1920,
+                "verified_groups": 15360,
+                "integrity_reopens": 2
+              },
+              "24h": {
+                "status": "PASS",
+                "sha256": "bbd6d1e68452a4a9205bc96fa6ed93de736ad7fe82d44f158836d1bdb97d545c",
+                "elapsed_s": 86406.11000564997,
+                "cycles": 5760,
+                "verified_groups": 46080,
+                "integrity_reopens": 3
+              }
+            },
+            "terminal_sha256": "3b7eb3bf86f940cc9f829a2ed8f93d8ad0cef0ae24d0a6c7dc852a4ccbe04d0d",
+            "folder": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/gsd-endurance-36208eb1-r1/campaign-r3"
+          }
+        ]
+      }
+    },
+    "unifiedTorah": {
+      "verificationExit": 0,
+      "observations": [
+        {
+          "observedUtc": "2026-12-03T22:40:18.385697+00:00",
+          "mode": "unified",
+          "run": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/unified-documents-cross-process-62231ff8-r1/campaign-r1",
+          "sourceSha": "62231ff834534a9743d3fda751c99c082587b21c",
+          "binarySha256": "c6969c2165281df7b71a688850efaf1b2952d0d5ccdff672ebe13042afe1e90f",
+          "supervisorPid": 2760795,
+          "supervisorRunning": false,
+          "workersRunning": {
+            "4131499": false,
+            "4131500": false,
+            "4131502": false
+          },
+          "state": "pass",
+          "cycles": 5761,
+          "counts": {
+            "wirePublications": 5761,
+            "independentReadbacks": 11522
+          },
+          "checkpoints": {
+            "28800": {
+              "elapsedSeconds": 28801.105194876,
+              "sequence": 1921,
+              "counts": {
+                "wirePublications": 1921,
+                "independentReadbacks": 3842
+              },
+              "sha256": "7fbb61ad7c0e3794b3a8c75876822dcbabc7dca9518e07081c2d9516f77601cd"
+            },
+            "7200": {
+              "elapsedSeconds": 7201.766370956,
+              "sequence": 481,
+              "counts": {
+                "wirePublications": 481,
+                "independentReadbacks": 962
+              },
+              "sha256": "0d3ca4ac1c4af17ef878b84b794617f039d476d0dd3abe60a8fcef04faf6046d"
+            },
+            "86400": {
+              "elapsedSeconds": 86402.55432724103,
+              "sequence": 5761,
+              "counts": {
+                "wirePublications": 5761,
+                "independentReadbacks": 11522
+              },
+              "sha256": "0fb631317278b06edb44c96cee6a44e1b6a6a37b17e72acc812383af67fd3ce8"
+            }
+          },
+          "terminalSha256": "a7f6d502a03df731cf8a8710220cd545e0e90b85cdf21d14473e796795467073",
+          "terminalTiming": {
+            "atomicWriterMs": {
+              "samples": 5761,
+              "p50": 4.501618,
+              "p95": 10.068262,
+              "max": 1541.785837
+            },
+            "readerMs": {
+              "samples": 11522,
+              "p50": 1.010882,
+              "p95": 3.446295,
+              "max": 42.870084
+            },
+            "wholeCycleMs": {
+              "samples": 5761,
+              "p50": 7.233658980112523,
+              "p95": 20.085361000383273,
+              "max": 1544.1633670125157
+            }
+          }
+        },
+        {
+          "observedUtc": "2026-12-03T22:40:19.269832+00:00",
+          "mode": "torah",
+          "run": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/torah-lease-endurance-96c94e6d-r1/campaign-r1",
+          "sourceSha": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+          "binarySha256": "04daf636241497fa39abdfdbd1b06fa0052aa5358b85a10591f24e3436bacb21",
+          "supervisorPid": 2743071,
+          "supervisorRunning": false,
+          "workersRunning": {
+            "4105004": false,
+            "4105007": false,
+            "4105008": false,
+            "4105009": false
+          },
+          "state": "pass",
+          "cycles": 5761,
+          "counts": {
+            "writerGenerations": 5761,
+            "sharedReadbacks": 46088,
+            "earlyExclusiveDenials": 23044,
+            "typedReaderBusy": 23044,
+            "exclusiveAcquisitions": 23044
+          },
+          "checkpoints": {
+            "28800": {
+              "elapsedSeconds": 28801.02833910202,
+              "sequence": 1921,
+              "counts": {
+                "writerGenerations": 1921,
+                "sharedReadbacks": 15368,
+                "earlyExclusiveDenials": 7684,
+                "typedReaderBusy": 7684,
+                "exclusiveAcquisitions": 7684
+              },
+              "sha256": "c8d76e028d2ca26de437b49b10db135e21bb3809eac3cd0e10168176be32a5f7"
+            },
+            "7200": {
+              "elapsedSeconds": 7200.758189657005,
+              "sequence": 481,
+              "counts": {
+                "writerGenerations": 481,
+                "sharedReadbacks": 3848,
+                "earlyExclusiveDenials": 1924,
+                "typedReaderBusy": 1924,
+                "exclusiveAcquisitions": 1924
+              },
+              "sha256": "1ccfaac67c3a4f61e5330f16a309a4e430302690d1666f5c5367287b5fe7543b"
+            },
+            "86400": {
+              "elapsedSeconds": 86401.97335779498,
+              "sequence": 5761,
+              "counts": {
+                "writerGenerations": 5761,
+                "sharedReadbacks": 46088,
+                "earlyExclusiveDenials": 23044,
+                "typedReaderBusy": 23044,
+                "exclusiveAcquisitions": 23044
+              },
+              "sha256": "2802e6daca1488dcfb724aa89617e35fa18919e1cd826126bdc96e0b72dcdae2"
+            }
+          },
+          "terminalSha256": "94f144efe4a9e9b1005f04a4e7cab8a86fe6df4beda9e79c583bc6787472e8a1",
+          "terminalTiming": {
+            "readerMs": {
+              "samples": 46088,
+              "p50": 0.256467,
+              "p95": 0.590722,
+              "max": 36.599986
+            },
+            "typedBusyMs": {
+              "samples": 23044,
+              "p50": 75.744246,
+              "p95": 77.438457,
+              "max": 117.161838
+            },
+            "writerLockToPublicationMs": {
+              "samples": 5761,
+              "p50": 85.478425,
+              "p95": 99.229391,
+              "max": 731.630539
+            },
+            "wholeCycleMs": {
+              "samples": 5761,
+              "p50": 93.28888298477978,
+              "p95": 128.83334900834598,
+              "max": 745.8014000148978
+            }
+          }
+        }
+      ]
+    },
+    "maktabah": {
+      "verificationExit": 0,
+      "observations": {
+        "observedUtc": "2026-12-03T22:40:19.251325+00:00",
+        "sourceSha": "0fb345999ded39a2d68e91e348d449bd06b2408c",
+        "binarySha256": "a0b2785957457d98e51fc9351918ec766bdf7aee5e043f28bf5b7504b8f36012",
+        "supervisorPid": 2767436,
+        "supervisorRunning": false,
+        "workersRunning": {
+          "4143465": false,
+          "4143466": false,
+          "4143467": false,
+          "4143468": false
+        },
+        "state": "pass",
+        "cycles": 5761,
+        "counts": {
+          "pairedReaderTransitions": 23044,
+          "queryGroups": 184352,
+          "catalogChecks": 46088,
+          "tocChecks": 46088,
+          "pageChecks": 46088,
+          "emptyPageChecks": 46088,
+          "returnedLinesValidated": 517926,
+          "distinctSelectedBooks": 36
+        },
+        "checkpoints": {
+          "28800": {
+            "cycles": 1921,
+            "counts": {
+              "pairedReaderTransitions": 7684,
+              "queryGroups": 61472,
+              "catalogChecks": 15368,
+              "tocChecks": 15368,
+              "pageChecks": 15368,
+              "emptyPageChecks": 15368,
+              "returnedLinesValidated": 172756,
+              "distinctSelectedBooks": 36
+            },
+            "elapsedSeconds": 28800.72684754402,
+            "sha256": "1be39d8d323ba5cde51fbcb2eb0dcde9582919c49978d2a972dafe1e55bcdfd6"
+          },
+          "7200": {
+            "cycles": 481,
+            "counts": {
+              "pairedReaderTransitions": 1924,
+              "queryGroups": 15392,
+              "catalogChecks": 3848,
+              "tocChecks": 3848,
+              "pageChecks": 3848,
+              "emptyPageChecks": 3848,
+              "returnedLinesValidated": 43346,
+              "distinctSelectedBooks": 36
+            },
+            "elapsedSeconds": 7200.472153488023,
+            "sha256": "5659e8bae06f41f146b1f8b8e0e779fda0bd712c23c8bfd06c92a8ce7bc5adb3"
+          },
+          "86400": {
+            "cycles": 5761,
+            "counts": {
+              "pairedReaderTransitions": 23044,
+              "queryGroups": 184352,
+              "catalogChecks": 46088,
+              "tocChecks": 46088,
+              "pageChecks": 46088,
+              "emptyPageChecks": 46088,
+              "returnedLinesValidated": 517926,
+              "distinctSelectedBooks": 36
+            },
+            "elapsedSeconds": 86401.49779884002,
+            "sha256": "78dbe62eca7ea1748effc4526880fe572075fb060f61570292d65338bb647e85"
+          }
+        },
+        "terminalSha256": "6973fe6875a019be39a86520bd79783f228de3d2920b00beb93a019d17f0638a",
+        "terminalTimingMs": {
+          "libraryMs": {
+            "samples": 46088,
+            "p50": 0.568185,
+            "p95": 3.190632,
+            "max": 66.466794
+          },
+          "tocMs": {
+            "samples": 46088,
+            "p50": 1.084833,
+            "p95": 4.764378,
+            "max": 154.82572
+          },
+          "pageMs": {
+            "samples": 46088,
+            "p50": 0.149056,
+            "p95": 2.240436,
+            "max": 49.992859
+          },
+          "emptyMs": {
+            "samples": 46088,
+            "p50": 0.135508,
+            "p95": 2.039687,
+            "max": 30.489236
+          },
+          "cycleMs": {
+            "samples": 5761,
+            "p50": 15.620099002262577,
+            "p95": 51.172076986404136,
+            "max": 1301.3964060228318
+          }
+        }
+      }
+    },
+    "zayitTransit": {
+      "verificationExit": 0,
+      "observations": [
+        {
+          "observedUtc": "2026-12-03T22:40:18.587888+00:00",
+          "project": "zayit",
+          "sourceSha": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5",
+          "supervisorPid": 2780734,
+          "supervisorRunning": true,
+          "workersRunning": {
+            "3162972": true,
+            "3162992": true,
+            "3163011": true
+          },
+          "state": "running",
+          "cycles": 5741,
+          "counts": {
+            "deltaPatches": 5741,
+            "deleteRowsApplied": 5741,
+            "upsertRowsApplied": 11482,
+            "isolatedPriorSnapshots": 11482,
+            "freshSnapshots": 11482,
+            "cancellationsAfterProviderEntry": 11482,
+            "queryPages": 45928
+          },
+          "milestones": {
+            "28800": {
+              "sequence": 1921,
+              "elapsedSeconds": 28812.120224013022,
+              "counts": {
+                "deltaPatches": 1921,
+                "deleteRowsApplied": 1921,
+                "upsertRowsApplied": 3842,
+                "isolatedPriorSnapshots": 3842,
+                "freshSnapshots": 3842,
+                "cancellationsAfterProviderEntry": 3842,
+                "queryPages": 15368
+              },
+              "sha256": "2f37272eab5042a2e5c41299f65d8866626326a4a699dfff91231dca1f881858"
+            },
+            "7200": {
+              "sequence": 481,
+              "elapsedSeconds": 7214.612168856023,
+              "counts": {
+                "deltaPatches": 481,
+                "deleteRowsApplied": 481,
+                "upsertRowsApplied": 962,
+                "isolatedPriorSnapshots": 962,
+                "freshSnapshots": 962,
+                "cancellationsAfterProviderEntry": 962,
+                "queryPages": 3848
+              },
+              "sha256": "b1fb5b57a466bb515f98d8fd3093c48864b318714b420d9756132bfc91f35fb4"
+            }
+          },
+          "terminalSha256": null
+        },
+        {
+          "observedUtc": "2026-12-03T22:40:19.292497+00:00",
+          "project": "transit",
+          "sourceSha": "74f831e5f63fb87e2595f856e979bfd2ecaaf865",
+          "supervisorPid": 2787951,
+          "supervisorRunning": true,
+          "workersRunning": {
+            "3164762": true,
+            "3164770": true,
+            "3164778": true
+          },
+          "state": "running",
+          "cycles": 5725,
+          "counts": {
+            "syntheticTripsSaved": 5725,
+            "currentTripChecks": 11450,
+            "lastMillisecondLiveChecks": 11450,
+            "expiryBoundaryChecks": 11450,
+            "afterExpiryChecks": 11450,
+            "expiredRowsPhysicallyRetained": 5725
+          },
+          "milestones": {
+            "28800": {
+              "sequence": 1921,
+              "elapsedSeconds": 28801.802117332,
+              "counts": {
+                "syntheticTripsSaved": 1921,
+                "currentTripChecks": 3842,
+                "lastMillisecondLiveChecks": 3842,
+                "expiryBoundaryChecks": 3842,
+                "afterExpiryChecks": 3842,
+                "expiredRowsPhysicallyRetained": 1921
+              },
+              "sha256": "efbe648b4d76770df090d8fef64904a52d070e0fd8651b2ab4dfc0eb7a8c6106"
+            },
+            "7200": {
+              "sequence": 481,
+              "elapsedSeconds": 7201.5287312800065,
+              "counts": {
+                "syntheticTripsSaved": 481,
+                "currentTripChecks": 962,
+                "lastMillisecondLiveChecks": 962,
+                "expiryBoundaryChecks": 962,
+                "afterExpiryChecks": 962,
+                "expiredRowsPhysicallyRetained": 481
+              },
+              "sha256": "f5f8fbc1ef12273aa55c609360316b9ce9a364fd8459428249d11f6eda5f7e9f"
+            }
+          },
+          "terminalSha256": null
+        }
+      ]
+    },
+    "stdio": {
+      "verificationExit": 0,
+      "observations": {
+        "observedUtc": "2026-12-03T22:40:18.865146+00:00",
+        "sourceSha": "9ec7abd87c4eb7f2afdfd525c0c71893ff72b719",
+        "state": "running",
+        "supervisorPid": 2831300,
+        "supervisorRunning": true,
+        "workers": [
+          {
+            "mode": "curlbus",
+            "cliPid": 4083383,
+            "serverPid": 4083416,
+            "handshakeMs": 369.8151250137016,
+            "toolCount": 4,
+            "cliAlive": true,
+            "serverAlive": true
+          },
+          {
+            "mode": "busnearby",
+            "cliPid": 4083384,
+            "serverPid": 4083409,
+            "handshakeMs": 309.49516902910545,
+            "toolCount": 2,
+            "cliAlive": true,
+            "serverAlive": true
+          },
+          {
+            "mode": "openbus",
+            "cliPid": 4083387,
+            "serverPid": 4083410,
+            "handshakeMs": 342.3827619990334,
+            "toolCount": 7,
+            "cliAlive": true,
+            "serverAlive": true
+          }
+        ],
+        "cycles": 5647,
+        "counts": {
+          "ordinaryCycles": 5647,
+          "ordinaryRequests": 22588,
+          "ordinaryProviderCalls": 16941,
+          "ordinaryOfflineLinks": 5647,
+          "cleanProcessRestarts": 23,
+          "restartProbeRequests": 92,
+          "restartProbeProviderCalls": 69,
+          "synthetic503": 120
+        },
+        "milestones": {
+          "7200": {
+            "sequence": 481,
+            "elapsedSeconds": 7207.007779646985,
+            "counts": {
+              "ordinaryCycles": 481,
+              "ordinaryRequests": 1924,
+              "ordinaryProviderCalls": 1443,
+              "ordinaryOfflineLinks": 481,
+              "cleanProcessRestarts": 2,
+              "restartProbeRequests": 8,
+              "restartProbeProviderCalls": 6,
+              "synthetic503": 10
+            },
+            "sha256": "61669c25382738b40346ae3e9bc5c2701079fe0a9ce6ea4db9972a9924493afa"
+          },
+          "28800": {
+            "sequence": 1920,
+            "elapsedSeconds": 28809.533322425996,
+            "counts": {
+              "ordinaryCycles": 1920,
+              "ordinaryRequests": 7680,
+              "ordinaryProviderCalls": 5760,
+              "ordinaryOfflineLinks": 1920,
+              "cleanProcessRestarts": 8,
+              "restartProbeRequests": 32,
+              "restartProbeProviderCalls": 24,
+              "synthetic503": 41
+            },
+            "sha256": "28eb783013fbce8fa4322088e286f0e70bfb69c759acc6a74070877fac028fb0"
+          }
+        },
+        "terminalSha256": null
+      }
+    },
+    "cherri": {
+      "verificationExit": 0,
+      "observations": {
+        "observedUtc": "2026-12-03T22:40:19.014025+00:00",
+        "sourceSha": "69af0c7809511e6ef052ecbae7ce653fc21c22e9",
+        "binarySha256": "6efac755a2b703ca8193a465209f3ea61f9e26b1203710bda6daaf93ccd5fac7",
+        "state": "running",
+        "supervisorPid": 2844476,
+        "supervisorRunning": true,
+        "cycles": 5620,
+        "counts": {
+          "compileCycles": 5620,
+          "compilerInvocations": 39340,
+          "exactPlistMatches": 39340,
+          "legacyCompiles": 16860,
+          "v2Compiles": 22480,
+          "generatedUuidReferenceChecks": 5620
+        },
+        "milestones": {
+          "28800": {
+            "sequence": 1921,
+            "elapsedSeconds": 28801.294116503996,
+            "counts": {
+              "compileCycles": 1921,
+              "compilerInvocations": 13447,
+              "exactPlistMatches": 13447,
+              "legacyCompiles": 5763,
+              "v2Compiles": 7684,
+              "generatedUuidReferenceChecks": 1921
+            },
+            "sha256": "adb1a8937d0ae7d5ce8eada9245c3d93be9743dbafa875492fdcd4f8ed9b78be"
+          },
+          "7200": {
+            "sequence": 481,
+            "elapsedSeconds": 7201.061159414996,
+            "counts": {
+              "compileCycles": 481,
+              "compilerInvocations": 3367,
+              "exactPlistMatches": 3367,
+              "legacyCompiles": 1443,
+              "v2Compiles": 1924,
+              "generatedUuidReferenceChecks": 481
+            },
+            "sha256": "ecf8b57d3f1539568d7425bdcf8dd1121078d6fc7aadf044781fb058c10f1fd7"
+          }
+        },
+        "terminalSha256": null
+      }
+    }
+  }
+}

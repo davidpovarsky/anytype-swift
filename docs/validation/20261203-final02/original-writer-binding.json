@@ -1,0 +1,31 @@
+{
+  "scope": "Original UIKit editor's same qualified writer access; no second owner",
+  "base": "f5c9bfc772bb350e2e234e7c4672584b4fe70d4a",
+  "producerAttachment": "PENDING: original PRO02 provider must bind its existing qualified owner at the prepared original editor factory",
+  "source": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
+      "preimage": "64d649921aa27e0704a57bb557be83742409de29",
+      "replacement": "a563a8983d08c72d642959811adf92b8f57063fe"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModelProtocol.swift",
+      "preimage": "572da6de0af976bafccbc52605f47309aa51f5f8",
+      "replacement": "b59422338668113cff2fd9f9703820ac74c9f7e0"
+    }
+  ],
+  "contract": [
+    "validateDocument(document)",
+    "childSourceBinding() must already be qualified",
+    "weak ownership; producer alone retires/drains",
+    "different prior owner must be retired AND drained",
+    "no owner / retired owner yields nil",
+    "protocol fallback rejects unqualifiedDispatch"
+  ],
+  "acceptance": {
+    "appCompile": "NOT_RUN",
+    "providerAttachment": "NOT_RUN",
+    "nativeAtomicSave": "NOT_RUN",
+    "ui": "NOT_RUN"
+  }
+}

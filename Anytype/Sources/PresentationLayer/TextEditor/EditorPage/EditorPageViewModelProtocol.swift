@@ -14,6 +14,8 @@ protocol EditorPageViewModelProtocol: AnyObject {
     
     var router: any EditorRouterProtocol { get }
     var torahSession: TorahEditorSession? { get }
+    var pinkhaOriginalWriteOwner: EditorDocumentWriteOwner? { get }
+    func bindPinkhaOriginalWriteOwner(_ owner: EditorDocumentWriteOwner) throws
     
     func viewDidLoad()
     func viewWillAppear()
@@ -42,4 +44,13 @@ protocol EditorPageViewModelProtocol: AnyObject {
 
     func torahDropTargetBlockId(at indexPath: IndexPath?) -> String?
     func makeExternalTorahDropInsertion(targetBlockId: String?) -> TorahSourceInsertionAction?
+}
+
+extension EditorPageViewModelProtocol {
+    // Existing non-production conformers have no qualified native writer.
+    var pinkhaOriginalWriteOwner: EditorDocumentWriteOwner? { nil }
+
+    func bindPinkhaOriginalWriteOwner(_ owner: EditorDocumentWriteOwner) throws {
+        throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+    }
 }

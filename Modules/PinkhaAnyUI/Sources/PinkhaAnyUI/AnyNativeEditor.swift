@@ -1092,10 +1092,13 @@ final class AnyNativeTextView: UITextView {
     func preflightReplacing(_ range: NSRange, with replacement: String,
                             selection: NSRange? = nil) -> Bool {
         let current = self.text ?? ""
-        guard range.location >= 0, range.length >= 0, range.location <= current.utf16.count,
-              range.length <= current.utf16.count - range.location else { return false }
+        // UITextInput offsets are UTF-16. Length checks alone would allow an
+        // input method to replace half of a surrogate pair before the draft
+        // owner can reject it. Combining marks remain valid scalar boundaries.
+        guard (try? PinkhaSemanticText.validate(range, in: current)) != nil else { return false }
         let next = (current as NSString).replacingCharacters(in: range, with: replacement)
         let selection = selection ?? NSRange(location: range.location + replacement.utf16.count, length: 0)
+        guard (try? PinkhaSemanticText.validate(selection, in: next)) != nil else { return false }
         return onMarkedProposal?(self, next, selection) ?? true
     }
 

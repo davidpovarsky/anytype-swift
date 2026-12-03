@@ -75,9 +75,14 @@ public final class PinkhaTorahPropertyPolicy: Sendable {
     public static let canonicalIdentityDidChangeNotification = Notification.Name("PinkhaTorahPropertyPolicy.canonicalIdentityDidChangeNotification")
 
     private final class IdentityStore: @unchecked Sendable {
+        private struct Lookup {
+            let token: UUID
+            let task: Task<InternalIdentityStatus, Never>
+        }
+
         private let lock = NSLock()
         private var statuses: [String: InternalIdentityStatus] = [:]
-        private var inFlightTasks: [String: Task<InternalIdentityStatus, Never>] = [:]
+        private var inFlightTasks: [String: Lookup] = [:]
 
         func getStatus(_ spaceId: String) -> InternalIdentityStatus? {
             lock.lock()
@@ -87,34 +92,46 @@ public final class PinkhaTorahPropertyPolicy: Sendable {
 
         func setStatus(_ spaceId: String, status: InternalIdentityStatus) {
             lock.lock()
-            defer { lock.unlock() }
             statuses[spaceId] = status
+            let retired = inFlightTasks.removeValue(forKey: spaceId)
+            lock.unlock()
+            retired?.task.cancel()
         }
 
         func invalidate(_ spaceId: String?) {
             lock.lock()
-            defer { lock.unlock() }
+            let retired: [Lookup]
             if let spaceId {
                 statuses.removeValue(forKey: spaceId)
-                inFlightTasks.removeValue(forKey: spaceId)
+                retired = inFlightTasks.removeValue(forKey: spaceId).map { [$0] } ?? []
             } else {
                 statuses.removeAll()
+                retired = Array(inFlightTasks.values)
                 inFlightTasks.removeAll()
             }
+            lock.unlock()
+            // Cancellation is cooperative. The token below also rejects a late
+            // provider that returns normally after this owner was retired.
+            for lookup in retired { lookup.task.cancel() }
         }
 
-        func getOrStartTask(spaceId: String, work: @escaping () async -> InternalIdentityStatus) -> Task<InternalIdentityStatus, Never> {
+        func getOrStartTask(spaceId: String, work: @escaping @Sendable () async -> InternalIdentityStatus) -> Task<InternalIdentityStatus, Never> {
             lock.lock()
             defer { lock.unlock() }
             if let existing = inFlightTasks[spaceId] {
-                return existing
+                return existing.task
             }
+            let token = UUID()
             let task = Task {
-                let result = await work()
-                lock.lock()
-                statuses[spaceId] = result
-                inFlightTasks.removeValue(forKey: spaceId)
-                lock.unlock()
+                let result: InternalIdentityStatus
+                if Task.isCancelled {
+                    result = .unavailable("Superseded identity resolution")
+                } else {
+                    result = await work()
+                }
+                guard complete(spaceId: spaceId, token: token, result: result) else {
+                    return InternalIdentityStatus.unavailable("Superseded identity resolution")
+                }
                 NotificationCenter.default.post(
                     name: PinkhaTorahPropertyPolicy.canonicalIdentityDidChangeNotification,
                     object: nil,
@@ -122,9 +139,18 @@ public final class PinkhaTorahPropertyPolicy: Sendable {
                 )
                 return result
             }
-            inFlightTasks[spaceId] = task
+            inFlightTasks[spaceId] = Lookup(token: token, task: task)
             statuses[spaceId] = .loading
             return task
+        }
+
+        private func complete(spaceId: String, token: UUID, result: InternalIdentityStatus) -> Bool {
+            lock.lock()
+            defer { lock.unlock() }
+            guard inFlightTasks[spaceId]?.token == token else { return false }
+            statuses[spaceId] = result
+            inFlightTasks.removeValue(forKey: spaceId)
+            return true
         }
     }
 

@@ -15,7 +15,21 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
     private var rows: [AnyStructuralBlock] = []
     private var rendering = false
     private weak var activeInput: AnyNativeTextView?
-    private var pendingFocus: (String, NSRange)?
+    private lazy var focus = AnyNativeFocusCoordinator(validate: { [weak self] intent in
+        guard let self, model.id == intent.ownerID, model.canType,
+              let block = model.read?.block(intent.blockID), block.supportsPlainKeyboard else { return false }
+        return intent.nativeVersion == focusVersion(block) &&
+            model.source(block).utf8.elementsEqual(intent.source.utf8)
+    }, resolve: { [weak self] intent in
+        guard let self, !rendering, focusPresentationIsVisible,
+              let index = rows.firstIndex(where: { $0.id == intent.blockID }) else { return nil }
+        let path = IndexPath(row: index, section: 0)
+        table.scrollToRow(at: path, at: .middle, animated: false)
+        table.layoutIfNeeded()
+        guard let cell = table.cellForRow(at: path) as? AnyStructuralBlockCell,
+              cell.input.blockID == intent.blockID, !cell.input.isComposingMarkedText else { return nil }
+        return cell.input
+    })
     private var saveButton: UIButton!
     private var activateButton: UIButton!
     private var checkButton: UIButton!
@@ -73,7 +87,7 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
         ])
         model.captureComposition = { [weak self] in self?.captureComposition() }
         model.onFocus = { [weak self] id, range in
-            self?.pendingFocus = (id, range); self?.render()
+            self?.requestFocus(id, selection: range); self?.render()
         }
         render()
     }
@@ -115,32 +129,53 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
             table.beginUpdates(); table.endUpdates()
         }
         table.layoutIfNeeded()
-        applyPendingFocus()
+        focus.readinessChangedAfterUIUpdate(.layout)
     }
 
-    override func viewDidLayoutSubviews() { super.viewDidLayoutSubviews(); applyPendingFocus() }
-
-    private func applyPendingFocus() {
-        guard let (id, range) = pendingFocus, model.canType, !model.isComposing,
-              view.window?.windowScene?.activationState == .foregroundActive,
-              let index = rows.firstIndex(where: { $0.id == id }) else { return }
-        let path = IndexPath(row: index, section: 0)
-        table.scrollToRow(at: path, at: .middle, animated: false); table.layoutIfNeeded()
-        guard let cell = table.cellForRow(at: path) as? AnyStructuralBlockCell,
-              cell.input.blockID == id, cell.input.window != nil, !cell.input.isComposingMarkedText,
-              (try? AnyInlineMarkdown(literal: cell.input.text ?? "").sourceRange(for: range)) != nil else { return }
-        guard cell.input.becomeFirstResponder() else { return }
-        cell.input.selectedRange = range; activeInput = cell.input; pendingFocus = nil
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        focus.readinessChangedAfterUIUpdate(.layout)
     }
 
-    func captureComposition() { activeInput?.captureCompositionForRecovery() }
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        focus.cancel()
+    }
+
+    private var focusPresentationIsVisible: Bool {
+        guard isViewLoaded, view.window?.windowScene?.activationState == .foregroundActive,
+              !isMovingFromParent, !isBeingDismissed else { return false }
+        var current: UIViewController? = self
+        while let controller = current {
+            if controller.presentedViewController != nil { return false }
+            current = controller.parent
+        }
+        return true
+    }
+
+    private func focusVersion(_ block: AnyStructuralBlock) -> AnyJSON {
+        .object(["epoch": .string(model.read?.epochCID ?? ""),
+                 "projection": .string(model.read?.projectionSHA256 ?? ""),
+                 "writer": .string(block.stateWriter), "content": .string(block.contentSHA256)])
+    }
+
+    private func requestFocus(_ id: String, selection: NSRange) {
+        guard model.active, let block = model.read?.block(id), block.supportsPlainKeyboard else {
+            focus.cancel(); return
+        }
+        focus.request(.init(blockID: id, ownerID: model.id, nativeVersion: focusVersion(block),
+                            source: model.source(block), selection: selection), attemptImmediately: false)
+        focus.readinessChangedAfterUIUpdate(.layout)
+    }
+
+    func captureComposition() { focus.cancel(); activeInput?.captureCompositionForRecovery() }
     func isBlockVisible(_ id: String) -> Bool {
         guard let index = rows.firstIndex(where: { $0.id == id }) else { return false }
         return table.indexPathsForVisibleRows?.contains(IndexPath(row: index, section: 0)) == true
     }
     func reveal(_ id: String, selection: NSRange?) {
         guard let index = rows.firstIndex(where: { $0.id == id }) else { return }
-        if let selection { pendingFocus = (id, selection); applyPendingFocus() }
+        if let selection { requestFocus(id, selection: selection) }
         else { table.scrollToRow(at: IndexPath(row: index, section: 0), at: .middle, animated: false) }
     }
 
@@ -156,6 +191,7 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
         let input = cell.input
         guard !input.isComposingMarkedText else { return }
         input.blockID = block.id; input.delegate = self
+        input.onAttachmentReadiness = { [weak self] in self?.focus.readinessChangedAfterUIUpdate(.attachment) }
         input.accessibilityIdentifier = "any-structural-block-" + block.id
         input.isEditable = block.supportsPlainKeyboard && model.canType
         input.isSelectable = true
@@ -198,6 +234,7 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
     }
 
     private func boundary(_ input: AnyNativeTextView, action: AnyStructuralKeyboardAction, selection: NSRange? = nil) {
+        focus.userInteraction()
         guard model.canType, !input.isComposingMarkedText, input.markedTextRange == nil, let id = input.blockID else { return }
         do {
             let capturedSelection = selection ?? input.selectedRange
@@ -207,12 +244,20 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
     }
     private func saveActive() { if let activeInput { boundary(activeInput, action: .edit) } }
 
-    func textViewDidBeginEditing(_ textView: UITextView) { activeInput = textView as? AnyNativeTextView; render() }
+    func textViewDidBeginEditing(_ textView: UITextView) {
+        focus.userInteraction()
+        activeInput = textView as? AnyNativeTextView; render()
+    }
+    func textViewDidChangeSelection(_ textView: UITextView) {
+        guard !rendering, !model.isComposing else { return }
+        focus.userInteraction()
+    }
     func textViewDidEndEditing(_ textView: UITextView) {
         if activeInput === textView { activeInput = nil }
         render()
     }
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        focus.userInteraction()
         guard let input = textView as? AnyNativeTextView, let id = input.blockID else { return false }
         if input.isComposingMarkedText { return true } // The original marked proposal callback owns validation.
         guard model.canType else { return false }
@@ -263,6 +308,7 @@ private final class AnyStructuralBlockCell: UITableViewCell {
         super.prepareForReuse()
         input.captureCompositionForRecovery(); input.editHistory.removeAllActions()
         input.blockID = nil; input.delegate = nil
+        input.onAttachmentReadiness = nil
         input.onPlainReturn = nil; input.onPlainBackspace = nil
         input.onMarkedBegin = nil; input.onMarkedProposal = nil; input.onMarkedChanged = nil; input.onMarkedEnd = nil
     }

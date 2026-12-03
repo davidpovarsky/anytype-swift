@@ -13,7 +13,7 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     
     // MARK: - Views
     private let contentView = UIView()
-    private let textContainerView = UIView()
+    private let textContainerView = PinkhaTextBlockContentContainer()
     private(set) lazy var textView = CustomTextView()
     private(set) lazy var createEmptyBlockButton = EmptyToggleButtonBuilder.create { [weak self] in
         self?.actions?.createEmptyBlock()
@@ -77,6 +77,10 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
     func update(with configuration: TextBlockContentConfiguration) {
         actions = configuration.actions
         applyNewConfiguration(configuration: configuration)
+    }
+
+    func refreshParagraphDirection() {
+        textContainerView.refreshDirection()
     }
 
     override func willMove(toWindow newWindow: UIWindow?) {
@@ -368,11 +372,14 @@ final class TextBlockContentView: UIView, BlockContentView, DynamicHeightView, F
             hasPendingLocalChanges: configuration.hasPendingLocalTextChanges?() ?? false,
             forceReplacement: !sameInputOwner || configuration.isExplicitTextReplacement)
 
+        textContainerView.updateWritingContext(configuration.pinkhaWritingContext,
+                                               input: textView.textView)
         textBlockLeadingView.update(blockId: configuration.blockId, style: TextBlockLeadingStyle(with: configuration))
         PinkhaTextBlockLeadingMarkerAdapter.applyNumberAlignment(
             context: configuration.pinkhaWritingContext,
             content: configuration.content,
-            to: textBlockLeadingView
+            to: textBlockLeadingView,
+            input: textView.textView
         )
     
         let restrictions = BlockRestrictionsBuilder.build(textContentType: configuration.content.contentType)
