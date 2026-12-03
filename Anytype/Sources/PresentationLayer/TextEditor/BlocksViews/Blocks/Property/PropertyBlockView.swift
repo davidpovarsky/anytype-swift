@@ -21,16 +21,31 @@ final class PropertyBlockView: UIView, BlockContentView {
         setupLayout()
     }
 
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        updateRelationNameAlignment()
+    }
+
     func update(with configuration: PropertyBlockContentConfiguration) {
         if !configuration.property.isDeleted {
             setupRelationState(property: configuration.property, action: configuration.actionOnValue)
         } else {
             setupDeletedState()
         }
+        updateRelationNameAlignment()
     }
 
     // MARK: - Setup view
     
+    private func updateRelationNameAlignment() {
+        // Property names follow the interface column, independently of the value's text direction.
+        // setText replaces the attributed paragraph, so reapply after updates and direction changes.
+        let alignment: NSTextAlignment = effectiveUserInterfaceLayoutDirection == .rightToLeft ? .right : .left
+        if relationNameView.textAlignment != alignment {
+            relationNameView.textAlignment = alignment
+        }
+    }
+
     private func setupDeletedState() {
         relationNameView.setText(Loc.Relation.deleted)
         relationIcon.image = UIImage(asset: .ghost)

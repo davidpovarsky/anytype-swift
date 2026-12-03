@@ -798,3 +798,37 @@ methods/ten cases, for seven new methods/thirteen cases total. Execution remains
 NOT_RUN pending the shared original App test target. This does not establish
 native write persistence, C14 admission, runtime sheet lifecycle or physical-device
 acceptance. No original creation coordinator files were modified.
+
+## 2026-12-03 — FINAL02 UI01 original property-name alignment
+
+The owner explicitly requested completion of the original Properties UI and the
+UI01 audit finding. The existing row mirrors its original name column in RTL,
+but AnytypeLabel receives a paragraph explicitly aligned left by the original
+UIKitAnytypeText. A downstream wrapper cannot reach that private native label.
+
+The sole original product edit is fifteen additive lines in PropertyBlockView:
+apply the interface's semantic-leading alignment to that name label after each
+normal/deleted configuration and when its layout direction changes. The original
+40-percent name column, 12-point spacing, native values, action callbacks, fonts,
+icons, property metadata, sheet and document alignment remain unchanged.
+UIKitAnytypeText and AnytypeLabel are not changed globally.
+
+The entire preimage is byte-identical at protected baseline 586c98b, original
+upstream 7f4faf1 and immediate current 10ddb2d. Its immutable blob is
+9d7ecfe9d35aefc2da79251283daf6e002c59ad3. The retained complete preimage and three
+literal inverse hunks in `docs/validation/20261203-final02-ui01-property-name` recover every original byte. The source
+map appends exactly one row; it retains all preceding rows and their evidence.
+
+Two new original-App test methods / three parameterized cases exercise actual
+PropertyBlockView, AnytypeLabel, native PropertyItemModel, value renderers and
+fonts. Tests inspect the actual UILabel's paragraph and rendered glyph margins,
+as well as original column geometry, tags/URL/empty/read-only fixtures, Hebrew,
+English, reuse, deleted names and live direction changes. This native component
+raster is a test observation, not a full application screenshot or UI acceptance.
+
+Tests and current UI01 screenshot parity remain NOT_RUN at publication. The real
+original App graph is required; no substitute markup/font/value classes or
+competing component build is authorized by this entry. Physical-device, eight
+language/theme/device cells, accessibility and complete Properties acceptance
+remain independently open. Rollback reverses only this leaf and its new map row,
+preserving all parallel UI, storage, SDK and source-evidence work.

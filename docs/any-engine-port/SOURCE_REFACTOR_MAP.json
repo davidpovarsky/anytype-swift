@@ -2695,6 +2695,22 @@
         "UI02 whole-source inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c restores the complete immediately preceding body; all original declarations and unrelated current additions remain present.",
         "Source-only mechanical reconstruction passed. Swift/compiler/UI/runtime tests were not run; current product compilation and affected original acceptance remain separate."
       ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Property/PropertyBlockView.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Property/PropertyBlockView.swift",
+      "baselineBlob": "9d7ecfe9d35aefc2da79251283daf6e002c59ad3",
+      "replacementBlob": "1e248e9bc525de3493f703452d1ae7c2e1d4a25b",
+      "inheritedSourceCommit": "10ddb2d153923ba273333b458b182306da323f7a",
+      "inheritedSourceBlob": "9d7ecfe9d35aefc2da79251283daf6e002c59ad3",
+      "reason": "Keep the original PropertyBlockView, models, 40-percent name column, 12-point spacing, native values and callbacks. Apply semantic-leading paragraph alignment only to the original property-name label after attributed-text replacement and layout-direction changes; do not alter global typography or document alignment.",
+      "sharedSources": [],
+      "validation": [
+        "The complete protected-baseline, original-upstream and immediate current preimages are the same immutable blob 9d7ecfe9d35aefc2da79251283daf6e002c59ad3; SHA-256 f0b0026b65259ddc2c02f79c1bd029e7fec01ed5731a811d4907357265c6a49c. Three literal inverse hunks restore every original byte. See docs/validation/20261203-final02-ui01-property-name/source-inverse.json and retained PropertyBlockView.before.swift.",
+        "New original-App PropertyBlockNameAlignmentTests has two methods/three parameterized cases with real UILabel glyph raster margins, paragraph attributes, original columns, mixed metadata/value fixtures, reuse and live direction changes. All collaborators remain production classes; no stubbed property/font/markup closure.",
+        "Source publication only: original App tests, current eight-cell screenshot parity and physical-device acceptance remain NOT_RUN. This does not credit unchanged or historical UI01/Properties/T4 gates."
+      ]
     }
   ],
   "integration": {
