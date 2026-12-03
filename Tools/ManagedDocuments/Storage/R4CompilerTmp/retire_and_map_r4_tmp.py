@@ -541,7 +541,7 @@ def main():
         pinned_json(admission[name], deadline, CONTROL / 'proofs' / leaf, True)
     require(all(metadata(canonical(ROOT, True))[k] == v for k, v in spec['historicalRoot'].items()),
             'original-native-root-identity-changed')
-    output = BASE / ('r4-tmp-' + phase + '-v2')
+    output = BASE / ('r4-tmp-' + phase + '-v3')
     canonical(BASE, True)
     require(not os.path.lexists(output), 'fresh-one-use-output-required-no-retry')
     output.mkdir(mode=0o700)
