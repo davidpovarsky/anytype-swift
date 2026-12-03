@@ -1199,13 +1199,15 @@ public final class TorahEditorSession {
         let requestEpoch = noteActionEpoch
         let inspectorSelectionID = self.selection?.id
         do {
-            guard let objectId = try await notesService.noteObjectId(noteId: note.id, for: selection) else {
+            guard let target = try await notesService.noteTarget(noteId: note.id, for: selection),
+                  !target.objectID.isEmpty,
+                  target.blockID.map({ !$0.isEmpty && $0 != target.objectID }) ?? true else {
                 throw SessionError.staleDocument
             }
             try Task.checkCancellation()
             guard isActiveDocument, noteActionEpoch == requestEpoch,
                   self.selection?.id == inspectorSelectionID else { return }
-            openObjectHandler?(objectId, nil)
+            openObjectHandler?(target.objectID, target.blockID)
         } catch {
             if isCurrentNoteAction(epoch: requestEpoch, selectionID: inspectorSelectionID) {
                 recordAssociationError(error)

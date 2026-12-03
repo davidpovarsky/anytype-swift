@@ -12,11 +12,15 @@ import Loc
 
 public struct AnyNativeDocumentView: View {
     @Bindable private var presentation: AnyDocumentPresentation
+    @State private var hanlin: AnyNativeTorahHanlinEmbedding
     @State private var documentChildReserved = false
     @State private var history: AnyNativeHistoryPresentation?
     @State private var attachments: AnyNativeAttachmentsPresentation?
     @State private var showsAttachments = false
-    public init(presentation: AnyDocumentPresentation) { self.presentation = presentation }
+    public init(presentation: AnyDocumentPresentation) {
+        self.presentation = presentation
+        _hanlin = State(initialValue: AnyNativeTorahHanlinEmbedding(document: presentation))
+    }
 
     public var body: some View {
         VStack(spacing: 0) {
@@ -55,6 +59,10 @@ public struct AnyNativeDocumentView: View {
         }
         .navigationTitle(presentation.title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : presentation.title)
         .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: ObjectIdentifier(presentation)) { _, _ in
+            hanlin.invalidate()
+            hanlin = AnyNativeTorahHanlinEmbedding(document: presentation)
+        }
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
@@ -188,8 +196,9 @@ public struct AnyNativeDocumentView: View {
                     .disabled(!presentation.isMounted || presentation.read == nil || presentation.hasPendingEdits || !canPresentDocumentChild)
             }
         }
-        .modifier(AnyTorahInspectorLayer(session: presentation.torah, host: .editor,
+        .modifier(AnyTorahInspectorLayer(session: presentation.torah, host: .editor, ai: hanlin.capability,
             onInspectorDismissed: { [ownerID = presentation.mountedOwnerID] in
+                hanlin.containingSurfaceDidDismiss()
                 releaseDocumentChildIfAbsent()
                 presentation.ownedPresentationDidDismiss(.editorInspector, ownerID: ownerID)
             }, onSearchDismissed: { [ownerID = presentation.mountedOwnerID] in
@@ -439,6 +448,7 @@ public struct AnyNativeDocumentView: View {
 struct AnyTorahInspectorLayer: ViewModifier {
     @Bindable var session: TorahEditorSession
     let host: TorahEditorSession.PresentationHost
+    var ai: TorahInspectorAICapability? = nil
     var onInspectorDismissed: (() -> Void)?
     var onSearchDismissed: (() -> Void)?
     @Environment(\.locale) private var locale
@@ -453,13 +463,18 @@ struct AnyTorahInspectorLayer: ViewModifier {
     }
     private var actions: TorahInspectorHostActions {
         var value = session.hostActions
+        if let ai { value.ai = ai }
         let close = value.onClose
         let didDismiss = onInspectorDismissed
         // The pinned Kit calls this only from its real sheet onDismiss. Its
         // close button separately clears the selection binding first.
         value.onClose = { close?(); didDismiss?() }
-        value.search = TorahInspectorSearchCapability { navigation in
-            AnyNativeSourceSearchView(session: session, navigation: navigation)
+        if session.repository.sourceRegistry != nil {
+            value.search = session.unifiedSourceSearch()
+        } else {
+            value.search = TorahInspectorSearchCapability { navigation in
+                AnyNativeSourceSearchView(session: session, navigation: navigation)
+            }
         }
         return value
     }
