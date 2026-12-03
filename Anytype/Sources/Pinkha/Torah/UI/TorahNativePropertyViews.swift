@@ -157,7 +157,7 @@ struct TorahNativePropertyEditorView: View {
                     .foregroundStyle(Color.Text.secondary)
             }
         }
-        .navigationTitle(definition.name)
+        .navigationTitle(definition.kind.searchScope.title)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("torah-native-property-editor")
     }

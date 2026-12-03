@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scope": "source-provenance-only",
+  "sourcePath": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Property/PropertyBlockView.swift",
+  "protectedBaseline": {
+    "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+    "blob": "9d7ecfe9d35aefc2da79251283daf6e002c59ad3",
+    "sha256": "f0b0026b65259ddc2c02f79c1bd029e7fec01ed5731a811d4907357265c6a49c"
+  },
+  "upstreamPreimage": {
+    "commit": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "blob": "9d7ecfe9d35aefc2da79251283daf6e002c59ad3",
+    "sha256": "f0b0026b65259ddc2c02f79c1bd029e7fec01ed5731a811d4907357265c6a49c"
+  },
+  "currentPreimage": {
+    "commit": "10ddb2d153923ba273333b458b182306da323f7a",
+    "blob": "9d7ecfe9d35aefc2da79251283daf6e002c59ad3",
+    "sha256": "f0b0026b65259ddc2c02f79c1bd029e7fec01ed5731a811d4907357265c6a49c"
+  },
+  "replacement": {
+    "blob": "1e248e9bc525de3493f703452d1ae7c2e1d4a25b",
+    "sha256": "edc61b1fac7c00de6547a806d1372aa663f519b20d10bb1190137270c8497186"
+  },
+  "literalInverseHunks": [
+    {
+      "remove": "    override func layoutSubviews() {\n        super.layoutSubviews()\n        updateRelationNameAlignment()\n    }\n\n",
+      "replace": ""
+    },
+    {
+      "remove": "            setupDeletedState()\n        }\n        updateRelationNameAlignment()\n",
+      "replace": "            setupDeletedState()\n        }\n"
+    },
+    {
+      "remove": "    private func updateRelationNameAlignment() {\n        // Property names follow the interface column, independently of the value's text direction.\n        // setText replaces the attributed paragraph, so reapply after updates and direction changes.\n        let alignment: NSTextAlignment = effectiveUserInterfaceLayoutDirection == .rightToLeft ? .right : .left\n        if relationNameView.textAlignment != alignment {\n            relationNameView.textAlignment = alignment\n        }\n    }\n\n",
+      "replace": ""
+    }
+  ],
+  "wholeFileRestored": true,
+  "retainedPreimage": "PropertyBlockView.before.swift",
+  "tests": {
+    "path": "AnyTypeTests/Pinkha/PropertyBlockNameAlignmentTests.swift",
+    "methods": 2,
+    "parameterizedCases": 3,
+    "blob": "0641320b56281e6cfaaabf793a9bae7044ec9966",
+    "sha256": "769f15b85d55189cd7394c1aa4db3afcd9ef995551a6eef4bd884998ff355abc",
+    "status": "NOT_RUN"
+  },
+  "nativeAppStatus": "NOT_RUN",
+  "screenshotsStatus": "NOT_RUN",
+  "physicalDeviceStatus": "NOT_RUN"
+}
