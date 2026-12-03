@@ -270,7 +270,7 @@ def verify_prepared_reuse(admission, inputs, controller, deadline):
             after.get("originalResourceHandbackEligible") is False and
             after.get("newProducerAdmitted") is False, "separate-exact-post-failure-source-proof-required")
     for name, leaf in (("retentionMapping", "root-r4-retention-mapping.json"),
-                       ("preparationInventory", "r4-preparation-current-inventory.json")):
+                       ("preparationInventory", "r4-preparation-current-inventory-r2.json")):
         require(reuse[name]["path"] == str(INPUT / "reuse-proofs" / leaf),
                 "closed-r4-reuse-proof-location:" + name)
         verify_pin(reuse[name], deadline)
@@ -437,7 +437,7 @@ def verification_worker(args):
             admission["producerCommit"] == PRODUCER_COMMIT and admission["nativeCommit"] == NATIVE_COMMIT
             and admission["sourceManifestSHA256"] == MANIFEST_SHA and admission["profileSHA256"] == PROFILE_SHA,
             "verification-worker-source-identity-changed")
-    inputs_path = own.with_name("source-inputs.json")
+    inputs_path = own.with_name("source-inputs-inventory-r2.json")
     require(sha(inputs_path, deadline) == admission["sourceInputsSHA256"], "worker-input-pin-changed")
     inputs = read_json(inputs_path)
     verify_tools(controller, inputs, deadline)
@@ -493,7 +493,7 @@ def main():
             and admission["slice"] == "simulator", "exact-producer-source-role-required")
     own = Path(__file__).resolve()
     require(sha(own) == admission["runnerSHA256"], "outer-controller-changed")
-    inputs_path = own.with_name("source-inputs.json")
+    inputs_path = own.with_name("source-inputs-inventory-r2.json")
     require(sha(inputs_path) == admission["sourceInputsSHA256"], "control-source-inputs-changed")
     inputs = read_json(inputs_path)
     guard_path = own.with_name("owned_producer_guard.py")
