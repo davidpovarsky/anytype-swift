@@ -24,11 +24,14 @@ public struct AnyTorahNoteCreationPlan: Codable, Sendable, Equatable {
     public let selectionID: String
     public let title: String
     public let createdAt: Date
+    /// Absent on original durable plans; existing JSON and phase identities remain valid.
+    public let sourceIdentityMetadata: String?
 
     public init(workspace: AnyTorahWorkspace,
                 planID: String = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased(),
                 originObjectID: String, providerID: String, canonicalReference: String,
-                selectionID: String, title: String? = nil, createdAt: Date = Date()) throws {
+                selectionID: String, title: String? = nil, createdAt: Date = Date(),
+                sourceIdentity: TorahNoteSourceIdentity? = nil) throws {
         let source = T5SourceIdentity(providerID: providerID, canonicalReference: canonicalReference)
         let title = title ?? "הערה על \(source.canonicalReference)"
         guard planID.utf8.count == 32,
@@ -40,6 +43,10 @@ public struct AnyTorahNoteCreationPlan: Codable, Sendable, Equatable {
               (-62_135_596_800...253_402_300_799).contains(createdAt.timeIntervalSince1970) else {
             throw AnyEngineError.invalidIdentity("note creation plan")
         }
+        if let sourceIdentity, sourceIdentity.originalSource != source {
+            throw AnyEngineError.invalidIdentity("note source identity")
+        }
+        self.sourceIdentityMetadata = try sourceIdentity?.encodedMetadata()
         self.workspace = workspace
         self.planID = planID
         self.originObjectID = originObjectID
@@ -53,6 +60,15 @@ public struct AnyTorahNoteCreationPlan: Codable, Sendable, Equatable {
     public var source: T5SourceIdentity {
         .init(providerID: providerID, canonicalReference: canonicalReference)
     }
+    public var noteSourceIdentity: TorahNoteSourceIdentity {
+        get throws {
+            if let sourceIdentityMetadata {
+                return try Self.decodeSourceIdentity(providerID: providerID,
+                    canonicalReference: canonicalReference, metadata: sourceIdentityMetadata)
+            }
+            return try .init(unversionedProviderID: providerID, canonicalReference: canonicalReference)
+        }
+    }
     public var sourceLine: String { "מקור: \(canonicalReference)" }
     public var objectIntentID: String { phaseID("note-object") }
     public var sourceLineMutationID: String { phaseID("source-line") }
@@ -63,9 +79,13 @@ public struct AnyTorahNoteCreationPlan: Codable, Sendable, Equatable {
 
     /// Bind a durable host receipt to the entire immutable intent.
     public var fingerprint: String {
-        digest(["pinkha-any-note-plan-v1", workspace.accountID, workspace.spaceID,
-                planID, originObjectID, providerID, canonicalReference, selectionID,
-                title, String(createdAt.timeIntervalSinceReferenceDate.bitPattern)])
+        let fields = [workspace.accountID, workspace.spaceID, planID, originObjectID,
+                      providerID, canonicalReference, selectionID, title,
+                      String(createdAt.timeIntervalSinceReferenceDate.bitPattern)]
+        if let sourceIdentityMetadata {
+            return digest(["pinkha-any-note-plan-v2"] + fields + [sourceIdentityMetadata])
+        }
+        return digest(["pinkha-any-note-plan-v1"] + fields)
     }
 
     private func phaseID(_ phase: String) -> String {
@@ -76,18 +96,35 @@ public struct AnyTorahNoteCreationPlan: Codable, Sendable, Equatable {
         AnyContentDigest.sha256(Data(parts.map { "\($0.utf8.count):\($0)" }.joined(separator: "|").utf8))
     }
     private enum CodingKeys: String, CodingKey {
-        case workspace, planID, originObjectID, providerID, canonicalReference, selectionID, title, createdAt
+        case workspace, planID, originObjectID, providerID, canonicalReference, selectionID, title, createdAt, sourceIdentityMetadata
     }
     public init(from decoder: any Decoder) throws {
         let value = try decoder.container(keyedBy: CodingKeys.self)
+        let providerID = try value.decode(String.self, forKey: .providerID)
+        let reference = try value.decode(String.self, forKey: .canonicalReference)
+        let metadata = try value.decodeIfPresent(String.self, forKey: .sourceIdentityMetadata)
+        let identity = try metadata.map {
+            try Self.decodeSourceIdentity(providerID: providerID, canonicalReference: reference, metadata: $0)
+        }
         try self.init(workspace: value.decode(AnyTorahWorkspace.self, forKey: .workspace),
                       planID: value.decode(String.self, forKey: .planID),
                       originObjectID: value.decode(String.self, forKey: .originObjectID),
-                      providerID: value.decode(String.self, forKey: .providerID),
-                      canonicalReference: value.decode(String.self, forKey: .canonicalReference),
+                      providerID: providerID, canonicalReference: reference,
                       selectionID: value.decode(String.self, forKey: .selectionID),
                       title: value.decode(String.self, forKey: .title),
-                      createdAt: value.decode(Date.self, forKey: .createdAt))
+                      createdAt: value.decode(Date.self, forKey: .createdAt), sourceIdentity: identity)
+    }
+
+    private static func decodeSourceIdentity(providerID: String, canonicalReference: String,
+                                             metadata: String) throws -> TorahNoteSourceIdentity {
+        let source = T5SourceIdentity(providerID: providerID, canonicalReference: canonicalReference)
+        var item = source.item
+        item.customMetadata = [TorahNoteSourceIdentity.metadataKey: metadata]
+        guard let identity = try TorahNoteSourceIdentity.recorded(in: item),
+              identity.originalSource == source else {
+            throw AnyEngineError.invalidIdentity("note source identity")
+        }
+        return identity
     }
 }
 
@@ -100,6 +137,16 @@ public final class AnyTorahNotesService {
     private let associations: AnyTorahAssociationRepository
     private let documents: any AnyTorahNoteDocumentEditing
     private let access: any AnyTorahTargetAccess
+    private struct UnlinkKey: Hashable {
+        let originObjectID: String
+        let associationID: String
+    }
+    private struct PendingUnlink {
+        let identity: TorahNoteSourceIdentity
+        let match: TorahNoteSourceMatch
+    }
+    private var pendingUnlinks: [UnlinkKey: PendingUnlink] = [:]
+    private var unlinking = Set<UnlinkKey>()
 
     public init(workspace: AnyTorahWorkspace, associations: AnyTorahAssociationRepository,
                 documents: any AnyTorahNoteDocumentEditing, access: any AnyTorahTargetAccess) throws {
@@ -144,6 +191,8 @@ public final class AnyTorahNotesService {
         return outcome
     }
 
+    /// Compatibility for old phase-bound native plans. Mounted clients use the
+    /// canonical identity overload below, independent of their current UI ID.
     public func noteItems(originObjectID: String, selectionID: String) async throws -> [TorahAssociationItem] {
         let items = try await associations.listDocumentAssociations(
             objectId: originObjectID, spaceId: workspace.spaceID)
@@ -160,34 +209,123 @@ public final class AnyTorahNotesService {
         return result
     }
 
-    /// Unlinks the requested source and origin association; never deletes the note.
-    /// A partial failure throws and is safe to resume from the remaining live link.
+    /// Resolves the original links afresh, including the note-side association.
+    /// An old UI selection ID, missing source, deleted note or another edition
+    /// cannot stand in for the requested canonical identity.
+    public func noteItems(originObjectID: String,
+                          sourceIdentity: TorahNoteSourceIdentity) async throws -> [TorahNoteSourceMatch] {
+        try await matchedNotes(originObjectID: originObjectID, identity: sourceIdentity)
+    }
+
+    private func matchedNotes(originObjectID: String, identity: TorahNoteSourceIdentity,
+                              onlyAssociationID: String? = nil,
+                              requireLiveSource: Bool = true) async throws -> [TorahNoteSourceMatch] {
+        try Task.checkCancellation()
+        let origins = try await associations.listDocumentAssociations(
+            objectId: originObjectID, spaceId: workspace.spaceID)
+        var result: [TorahNoteSourceMatch] = []
+        var seen = Set<String>()
+        for origin in origins where onlyAssociationID == nil || origin.id == onlyAssociationID {
+            try Task.checkCancellation()
+            guard seen.insert(origin.id).inserted else {
+                throw TorahAssociationRepositoryError.malformedCanonicalData
+            }
+            guard try identity.admitsOriginCandidate(origin),
+                  let noteID = try TorahNoteSourceIdentity.noteObjectID(in: origin) else { continue }
+            let sourceItems: [TorahAssociationItem]
+            do {
+                sourceItems = try await associations.listDocumentAssociations(
+                    objectId: noteID, spaceId: workspace.spaceID)
+            } catch TorahAssociationRepositoryError.targetNotFound { continue }
+            try Task.checkCancellation()
+            if let match = try identity.match(origin: origin, noteAssociations: sourceItems),
+               !requireLiveSource || !match.sourceAssociations.isEmpty {
+                try await access.validate(.object(objectId: noteID), intent: .read)
+                result.append(match)
+            }
+        }
+        try Task.checkCancellation()
+        try await access.validate(.object(objectId: originObjectID), intent: .read)
+        return result
+    }
+
+    /// Legacy entry point retains its original plan selection gate, then uses the
+    /// same canonical unlink path. No note object or document body is deleted.
     public func unlinkNote(associationID: String, originObjectID: String, selectionID: String,
                            source: T5SourceIdentity,
                            authorize: @escaping AnyTorahNoteAuthorization = {}) async throws {
         try await authorize()
-        guard let link = try await noteItems(originObjectID: originObjectID, selectionID: selectionID)
-            .first(where: { $0.id == associationID }),
-              let noteID = link.customMetadata?["anytypeNoteObjectId"] else { return }
+        let key = UnlinkKey(originObjectID: originObjectID, associationID: associationID)
+        if pendingUnlinks[key] == nil {
+            guard try await noteItems(originObjectID: originObjectID, selectionID: selectionID)
+                .contains(where: { $0.id == associationID }) else { return }
+        }
+        let identity = try TorahNoteSourceIdentity(unversionedProviderID: source.providerID,
+                                                   canonicalReference: source.canonicalReference)
+        try await unlinkNote(associationID: associationID, originObjectID: originObjectID,
+                             sourceIdentity: identity, authorize: authorize)
+    }
+
+    /// A retry removes only the association IDs admitted by the original request.
+    /// Later links, changed metadata and another source/edition stay untouched.
+    public func unlinkNote(associationID: String, originObjectID: String,
+                           sourceIdentity: TorahNoteSourceIdentity,
+                           authorize: @escaping AnyTorahNoteAuthorization = {}) async throws {
+        try Task.checkCancellation()
+        try await authorize()
+        let key = UnlinkKey(originObjectID: originObjectID, associationID: associationID)
+        guard unlinking.insert(key).inserted else {
+            throw TorahAssociationRepositoryError.writeConflict("This note unlink is already in progress")
+        }
+        defer { unlinking.remove(key) }
+        let match: TorahNoteSourceMatch
+        if let pending = pendingUnlinks[key] {
+            guard pending.identity == sourceIdentity else {
+                throw TorahAssociationRepositoryError.writeConflict("The pending note source changed")
+            }
+            match = pending.match
+        } else {
+            guard let admitted = try await matchedNotes(originObjectID: originObjectID,
+                identity: sourceIdentity, onlyAssociationID: associationID, requireLiveSource: false).first else { return }
+            try Task.checkCancellation()
+            try await authorize()
+            match = admitted
+            pendingUnlinks[key] = .init(identity: sourceIdentity, match: admitted)
+        }
         try await access.validate(.object(objectId: originObjectID), intent: .write)
-        try await access.validate(.object(objectId: noteID), intent: .write)
+        try await access.validate(.object(objectId: match.noteObjectID), intent: .write)
+        let origins = try await associations.listDocumentAssociations(
+            objectId: originObjectID, spaceId: workspace.spaceID)
+        let currentOrigins = origins.filter { $0.id == associationID }
+        guard currentOrigins.count <= 1 else { throw TorahAssociationRepositoryError.malformedCanonicalData }
+        if let current = currentOrigins.first { try match.validateOrigin(current) }
         let sourceItems = try await associations.listDocumentAssociations(
-            objectId: noteID, spaceId: workspace.spaceID)
-        for item in sourceItems where source.matches(item) {
+            objectId: match.noteObjectID, spaceId: workspace.spaceID)
+        try Task.checkCancellation()
+        try await authorize()
+        for item in try match.remainingSourceAssociations(in: sourceItems) {
+            try Task.checkCancellation()
+            try await authorize()
             try await associations.removeAssociation(
-                associationId: item.id, target: .object(objectId: noteID),
+                associationId: item.id, target: .object(objectId: match.noteObjectID),
                 spaceId: workspace.spaceID, authorize: authorize)
         }
-        try await associations.removeAssociation(
-            associationId: link.id, target: .object(objectId: originObjectID),
-            spaceId: workspace.spaceID, authorize: authorize)
+        try Task.checkCancellation()
+        try await authorize()
+        if !currentOrigins.isEmpty {
+            try await associations.removeAssociation(
+                associationId: associationID, target: .object(objectId: originObjectID),
+                spaceId: workspace.spaceID, authorize: authorize)
+        }
         try await authorize()
         let sourceAfter = try await associations.listDocumentAssociations(
-            objectId: noteID, spaceId: workspace.spaceID)
+            objectId: match.noteObjectID, spaceId: workspace.spaceID)
         let originAfter = try await associations.listDocumentAssociations(
             objectId: originObjectID, spaceId: workspace.spaceID)
-        guard !sourceAfter.contains(where: source.matches),
-              !originAfter.contains(where: { $0.id == link.id }) else { throw AnyEngineError.unverifiedWrite }
+        let capturedIDs = Set(match.sourceAssociations.map(\.id))
+        guard !sourceAfter.contains(where: { capturedIDs.contains($0.id) }),
+              !originAfter.contains(where: { $0.id == associationID }) else { throw AnyEngineError.unverifiedWrite }
+        pendingUnlinks.removeValue(forKey: key)
     }
 
     private func ensureSourceAssociation(plan: AnyTorahNoteCreationPlan, noteID: String,
@@ -195,15 +333,18 @@ public final class AnyTorahNotesService {
         try await authorize()
         try await access.validate(.object(objectId: noteID), intent: .write)
         let before = try await associations.listDocumentAssociations(objectId: noteID, spaceId: workspace.spaceID)
-        if before.contains(where: plan.source.matches) { return }
+        if try hasSourceAssociation(plan: plan, in: before) { return }
         var item = plan.source.item
         item.id = plan.sourceAssociationID
         item.createdAt = plan.createdAt
+        if let metadata = plan.sourceIdentityMetadata {
+            item.customMetadata = [TorahNoteSourceIdentity.metadataKey: metadata]
+        }
         _ = try await associations.apply(
             item, target: .object(objectId: noteID), spaceId: workspace.spaceID,
             operationID: plan.sourceOperationID, authorize: authorize)
         let after = try await associations.listDocumentAssociations(objectId: noteID, spaceId: workspace.spaceID)
-        guard after.contains(where: plan.source.matches) else { throw AnyEngineError.unverifiedWrite }
+        guard try hasSourceAssociation(plan: plan, in: after) else { throw AnyEngineError.unverifiedWrite }
     }
 
     private func ensureOriginAssociation(plan: AnyTorahNoteCreationPlan, noteID: String,
@@ -216,11 +357,16 @@ public final class AnyTorahNotesService {
         guard !before.contains(where: { $0.id == plan.originAssociationID }) else {
             throw TorahAssociationRepositoryError.writeConflict("Note origin identity changed")
         }
+        var metadata = [TorahNoteSourceIdentity.noteObjectIDKey: noteID,
+                        TorahNoteSourceIdentity.legacySelectionIDKey: plan.selectionID]
+        if let identity = plan.sourceIdentityMetadata {
+            metadata[TorahNoteSourceIdentity.metadataKey] = identity
+        }
         let item = TorahAssociationItem(
             id: plan.originAssociationID, kind: .ref, role: .context,
             providerID: plan.providerID, externalID: noteID, canonicalKey: "anytype-note:" + noteID,
             labelHe: plan.title, labelEn: "Note on " + plan.canonicalReference, createdAt: plan.createdAt,
-            customMetadata: ["anytypeNoteObjectId": noteID, "torahSelectionId": plan.selectionID])
+            customMetadata: metadata)
         _ = try await associations.apply(
             item, target: .object(objectId: plan.originObjectID), spaceId: workspace.spaceID,
             operationID: plan.originOperationID, authorize: authorize)
@@ -236,7 +382,7 @@ public final class AnyTorahNotesService {
         let source = try await associations.listDocumentAssociations(objectId: noteID, spaceId: workspace.spaceID)
         let origin = try await associations.listDocumentAssociations(
             objectId: plan.originObjectID, spaceId: workspace.spaceID)
-        guard source.contains(where: plan.source.matches),
+        guard try hasSourceAssociation(plan: plan, in: source),
               origin.contains(where: { matchesOrigin($0, plan: plan, noteID: noteID) }) else {
             throw AnyEngineError.unverifiedWrite
         }
@@ -246,6 +392,21 @@ public final class AnyTorahNotesService {
         item.kind == .ref && item.role == .context && item.providerID == plan.providerID &&
         item.externalID == noteID && item.canonicalKey == "anytype-note:" + noteID &&
         item.customMetadata?["anytypeNoteObjectId"] == noteID &&
-        item.customMetadata?["torahSelectionId"] == plan.selectionID
+        item.customMetadata?["torahSelectionId"] == plan.selectionID &&
+        sameMetadata(item.customMetadata?[TorahNoteSourceIdentity.metadataKey], plan.sourceIdentityMetadata)
+    }
+
+    private func hasSourceAssociation(plan: AnyTorahNoteCreationPlan,
+                                      in items: [TorahAssociationItem]) throws -> Bool {
+        guard plan.sourceIdentityMetadata != nil else { return items.contains(where: plan.source.matches) }
+        return try plan.noteSourceIdentity.hasCompatibleSourceLink(in: items)
+    }
+
+    private func sameMetadata(_ lhs: String?, _ rhs: String?) -> Bool {
+        switch (lhs, rhs) {
+        case (.none, .none): true
+        case (.some(let lhs), .some(let rhs)): lhs.utf8.elementsEqual(rhs.utf8)
+        default: false
+        }
     }
 }

@@ -143,37 +143,44 @@ public struct AnySessionTorahAssociationRepository: TorahAssociationSnapshotRepo
 /// immutable plan for an explicit retry during this mounted editor lifetime.
 @MainActor
 public final class AnySessionTorahNotesService: TorahEditorNotesService {
+    public typealias ResolveSource = @MainActor @Sendable (TorahInspectorSelection) async throws -> TorahSourceReference
     public let workspace: AnyTorahWorkspace
     public let objectID: String
     private let session: AnyApplicationSession
     private let notes: AnyTorahNotesService
     private let related: AnyTorahRelatedDocumentsService?
     private let nativeRelated: AnyNativeTorahRelatedPresentation?
-    private var pending: [String: AnyTorahNoteCreationPlan] = [:]
+    private let resolveSource: ResolveSource?
+    private var pending: [TorahNoteSourceIdentity: AnyTorahNoteCreationPlan] = [:]
+    private var creating = Set<TorahNoteSourceIdentity>()
 
     public init(session: AnyApplicationSession, objectID: String, notes: AnyTorahNotesService,
-                related: AnyTorahRelatedDocumentsService) throws {
+                related: AnyTorahRelatedDocumentsService, resolveSource: ResolveSource? = nil) throws {
         guard !objectID.isEmpty, notes.workspace == session.workspace,
               related.workspace == session.workspace else { throw AnyHostError.wrongWorkspace }
         self.workspace = session.workspace; self.objectID = objectID
         self.session = session; self.notes = notes; self.related = related; self.nativeRelated = nil
+        self.resolveSource = resolveSource
     }
 
     public init(session: AnyApplicationSession, objectID: String, notes: AnyTorahNotesService,
-                nativeRelated: AnyNativeTorahRelatedPresentation) throws {
+                nativeRelated: AnyNativeTorahRelatedPresentation, resolveSource: ResolveSource? = nil) throws {
         guard !objectID.isEmpty, notes.workspace == session.workspace,
               nativeRelated.workspace == session.workspace else { throw AnyHostError.wrongWorkspace }
         self.workspace = session.workspace; self.objectID = objectID
         self.session = session; self.notes = notes; self.related = nil; self.nativeRelated = nativeRelated
+        self.resolveSource = resolveSource
     }
 
     public func notes(for selection: TorahInspectorSelection) async throws -> [TorahInspectorNote] {
-        let service = notes, objectID = objectID
+        let identity = try await sourceIdentity(for: selection)
+        let service = notes, objectID = objectID, unversionedLabel = unversionedLabel
         return try await session.perform { lease in
-            let items = try await service.noteItems(originObjectID: objectID, selectionID: selection.id)
+            let items = try await service.noteItems(originObjectID: objectID, sourceIdentity: identity)
             try await lease.validate()
-            return items.map { .init(id: $0.id, selectedText: selection.relationshipRef,
-                                     note: $0.labelHe, tag: "Anytype") }
+            return items.map { .init(id: $0.origin.id, selectedText: selection.relationshipRef,
+                note: $0.origin.labelHe,
+                tag: $0.isUnversioned ? "Anytype · " + unversionedLabel : "Anytype") }
         }
     }
 
@@ -216,14 +223,23 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
 
     public func createNote(for selection: TorahInspectorSelection,
                            authorize: @escaping TorahAssociationWriteAuthorization) async throws -> T5NoteCreationOutcome {
+        try Task.checkCancellation()
         try authorize()
+        let identity = try await sourceIdentity(for: selection)
+        try Task.checkCancellation()
+        try authorize()
+        guard creating.insert(identity).inserted else {
+            throw TorahAssociationRepositoryError.writeConflict("This note creation is already in progress")
+        }
+        defer { creating.remove(identity) }
         let plan: AnyTorahNoteCreationPlan
-        if let previous = pending[selection.id] { plan = previous }
+        if let previous = pending[identity] { plan = previous }
         else {
             plan = try .init(workspace: workspace, originObjectID: objectID,
                              providerID: selection.providerID, canonicalReference: selection.relationshipRef,
-                             selectionID: selection.id, title: "הערה על \(selection.relationshipRef)")
-            pending[selection.id] = plan
+                             selectionID: selection.id, title: "הערה על \(selection.relationshipRef)",
+                             sourceIdentity: identity)
+            pending[identity] = plan
         }
         let notes = notes
         let outcome = try await session.perform { lease in
@@ -232,26 +248,31 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
                 try await authorize()
             }
         }
-        if outcome.recoveryError == nil { pending.removeValue(forKey: selection.id) }
+        if outcome.recoveryError == nil, pending[identity] == plan {
+            pending.removeValue(forKey: identity)
+        }
         return outcome
     }
 
     public func noteObjectId(noteId: String, for selection: TorahInspectorSelection) async throws -> String? {
+        let identity = try await sourceIdentity(for: selection)
         let notes = notes, objectID = objectID
         return try await session.perform { lease in
-            let items = try await notes.noteItems(originObjectID: objectID, selectionID: selection.id)
+            let items = try await notes.noteItems(originObjectID: objectID, sourceIdentity: identity)
             try await lease.validate()
-            return items.first { $0.id == noteId }?.customMetadata?["anytypeNoteObjectId"]
+            return items.first { $0.origin.id == noteId }?.noteObjectID
         }
     }
 
     public func unlink(noteId: String, for selection: TorahInspectorSelection,
                        authorize: @escaping TorahAssociationWriteAuthorization) async throws {
+        try Task.checkCancellation()
+        try authorize()
+        let identity = try await sourceIdentity(for: selection)
         let notes = notes, objectID = objectID
-        let source = T5SourceIdentity(providerID: selection.providerID, canonicalReference: selection.relationshipRef)
         try await session.perform { lease in
             try await notes.unlinkNote(associationID: noteId, originObjectID: objectID,
-                                       selectionID: selection.id, source: source) {
+                                       sourceIdentity: identity) {
                 try await lease.validate(); try await authorize()
             }
         }
@@ -276,5 +297,21 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
                 try await lease.validate(); try await authorize()
             }
         }
+    }
+
+    private func sourceIdentity(for selection: TorahInspectorSelection) async throws -> TorahNoteSourceIdentity {
+        try Task.checkCancellation()
+        let resolved: TorahSourceReference?
+        if selection.requiresExactSource {
+            guard let resolveSource else { throw TorahProviderError.capabilityUnavailable(selection.providerID) }
+            resolved = try await resolveSource(selection)
+            try Task.checkCancellation()
+        } else { resolved = nil }
+        return try .capturing(selection: selection, resolvedSource: resolved)
+    }
+
+    private var unversionedLabel: String {
+        let language = Locale.autoupdatingCurrent.language.languageCode?.identifier
+        return language == "he" || language == "iw" ? "מהדורה לא תועדה" : "Edition not recorded"
     }
 }
