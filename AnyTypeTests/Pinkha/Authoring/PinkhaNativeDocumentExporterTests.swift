@@ -1,0 +1,85 @@
+import Foundation
+import XCTest
+import PinkhaKit
+import ZIPFoundation
+#if canImport(FoundationXML)
+import FoundationXML
+#endif
+#if canImport(Anytype)
+@testable import Anytype
+#endif
+
+/// Runs the original app export adapter and the original pinned ZIPFoundation.
+/// The input is a component fixture, not evidence of native storage acceptance.
+final class PinkhaNativeDocumentExporterTests: XCTestCase {
+    func testActualDOCXArchivePreservesFootnotesAndCanonicalSource() async throws {
+        let space = "acceptance-space", object = "original-export-api"
+        let source = TorahAssociationItem(id: "source", kind: .ref, role: .sourceQuote,
+            providerID: "sefaria", externalID: "Berakhot 27b", canonicalKey: "Berakhot 27b",
+            labelHe: "ברכות כ״ז ע״ב", labelEn: "Berakhot 27b")
+        var blocks: [PinkhaAuthoringBlock] = []
+        var notes: [PinkhaAuthoringBlock] = []
+        for index in 0..<40 {
+            let value = "פסקה \(index): עִיּוּן ובְּרָכָה — English text, 15/16. כתיבה תורנית עם הערות שוליים, מקור מדויק ועיצוב הנשמר במסמך הניתן לעריכה."
+            var text = try PinkhaSemanticText(text: value)
+            if index % 16 == 0 {
+                let anchor = try PinkhaSemanticTextAnchor(spaceID: space, objectID: object)
+                text = try text.capturing(anchor, range: NSRange(location: 0, length: 5)).after
+                notes.append(try .init(id: "note-\(index)", text: .init(text: "הערת שׁוּלַיִם \(index) — exact source attribution, ברכות כ״ז ע״ב."),
+                    direction: .rightToLeft, footnoteAnchor: anchor, citations: [source]))
+            }
+            blocks.append(.init(id: "paragraph-\(index)", text: text,
+                inlineStyles: [
+                    .init(range: NSRange(location: 0, length: 5), styles: [.bold]),
+                    .init(range: (value as NSString).range(of: "English"), styles: [.italic, .underline], link: URL(string: "https://www.sefaria.org/Berakhot.27b"))
+                ], direction: .rightToLeft, citations: index == 0 ? [source] : []))
+        }
+        let snapshot = PinkhaDocumentExportSnapshot(spaceID: space, objectID: object,
+            title: "בדיקת ייצוא מקורית — Pinkha", localeIdentifier: "he-IL", blocks: blocks + notes)
+        let output = try await Task.detached { () throws -> URL in
+            XCTAssertFalse(Thread.isMainThread)
+            return try PinkhaNativeDocumentExporter.export(snapshot, format: .docx)
+        }.value
+        let temporary = output.deletingLastPathComponent()
+        defer { try? FileManager.default.removeItem(at: temporary) }
+        XCTAssertGreaterThan(try Data(contentsOf: output).count, 1000)
+        let extracted = temporary.appendingPathComponent("readback", isDirectory: true)
+        try FileManager.default.createDirectory(at: extracted, withIntermediateDirectories: true)
+        try FileManager.default.unzipItem(at: output, to: extracted)
+        let main = try String(contentsOf: extracted.appendingPathComponent("word/document.xml"), encoding: .utf8)
+        let footnotes = try String(contentsOf: extracted.appendingPathComponent("word/footnotes.xml"), encoding: .utf8)
+        let sourcePayload = try String(contentsOf: extracted.appendingPathComponent("customXml/item1.xml"), encoding: .utf8)
+        XCTAssertEqual(main.components(separatedBy: "<w:footnoteReference ").count - 1, 3)
+        XCTAssertEqual(footnotes.components(separatedBy: "<w:footnoteRef/>").count - 1, 3)
+        XCTAssertFalse(main.contains("הערת שׁוּלַיִם"))
+        // Bold and ordinary text live in distinct OOXML runs. Verify their
+        // actual joined text rather than expecting contiguous XML markup.
+        let textReader = DocumentTextReader()
+        let mainParser = XMLParser(data: Data(main.utf8))
+        mainParser.delegate = textReader
+        XCTAssertTrue(mainParser.parse())
+        XCTAssertTrue(textReader.text.contains("פסקה 39"))
+        XCTAssertTrue(main.contains("בְּרָכָה"))
+        XCTAssertTrue(main.contains("<w:hyperlink"))
+        XCTAssertTrue(footnotes.contains("הערת שׁוּלַיִם 32"))
+        XCTAssertTrue(sourcePayload.contains("canonicalKey=\"Berakhot 27b\""))
+        XCTAssertTrue(sourcePayload.contains("<payload encoding=\"json\">"))
+        for path in ["word/document.xml", "word/footnotes.xml", "word/_rels/document.xml.rels", "customXml/item1.xml"] {
+            let data = try Data(contentsOf: extracted.appendingPathComponent(path))
+            let parser = XMLParser(data: data)
+            XCTAssertTrue(parser.parse(), "\(path): \(String(describing: parser.parserError))")
+        }
+        if let root = ProcessInfo.processInfo.environment["PINKHA_AUTHORING_ARTIFACTS"] {
+            let directory = URL(fileURLWithPath: root)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try FileManager.default.copyItem(at: output, to: directory.appendingPathComponent("pinkha-native-export.docx"))
+        }
+    }
+
+    private final class DocumentTextReader: NSObject, XMLParserDelegate {
+        var text = ""
+        func parser(_ parser: XMLParser, foundCharacters string: String) {
+            text += string
+        }
+    }
+}
