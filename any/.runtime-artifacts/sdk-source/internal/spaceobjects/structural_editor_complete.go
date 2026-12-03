@@ -69,10 +69,19 @@ func (s *Store) CaptureStructuralEditorCompletePreparation(ctx context.Context, 
 // worker. Only immutable admission/whole-window preflight are selected here.
 func (s *Store) withStructuralEditorComplete(ctx context.Context, request object.StructuralEditorGroupRequest,
 	action func(*object.Object, *migrationintent.Store, object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error)) (*object.StructuralEditorGroupReceipt, error) {
+	return s.withStructuralEditorCompleteAdmission(ctx, request, nil, action)
+}
+
+// Closed additive operation mode; both callers use this original lock/journal/worker path.
+func (s *Store) withStructuralEditorCompleteAdmission(ctx context.Context, request object.StructuralEditorGroupRequest,
+	rich *structural.CompleteRichOperation,
+	action func(*object.Object, *migrationintent.Store, object.StructuralEditorGroupRequest) (*object.StructuralEditorGroupReceipt, error)) (*object.StructuralEditorGroupReceipt, error) {
 	if ctx == nil || s == nil || action == nil || !structuralEditorStoreBudgets(request.HistoryLimits, request.SeedLimits, request.Limits) {
 		return nil, ErrStructuralEditorStore
 	}
-	owned, err := object.OwnStructuralEditorCompleteGroupRequest(request)
+	var owned object.StructuralEditorGroupRequest
+	var err error
+	if rich == nil { owned, err = object.OwnStructuralEditorCompleteGroupRequest(request) } else { owned, err = object.OwnStructuralEditorRichGroupRequest(request, *rich) }
 	if err != nil {
 		return nil, err
 	}
@@ -95,7 +104,9 @@ func (s *Store) withStructuralEditorComplete(ctx context.Context, request object
 	}
 	value, callError := action(native, journal, owned)
 	if value != nil {
-		if !value.CompleteWindowRecordEvidence() || value.Binding != binding || value.EpochCID != owned.EpochCID ||
+		admitted := value.CompleteWindowRecordEvidence()
+		if rich != nil { admitted = value.CompleteRichRecordEvidence() }
+		if !admitted || value.Binding != binding || value.EpochCID != owned.EpochCID ||
 			value.SeedActivationCID != owned.SeedActivationCID || value.SeedSHA256 != owned.ExpectedSeedSHA256 ||
 			value.ExpectedProjectionSHA256 != owned.ExpectedProjectionSHA256 || value.ProjectionQualified ||
 			value.CurrentWriterLeaseGranted || value.GlobalConflictAcceptanceFinal {

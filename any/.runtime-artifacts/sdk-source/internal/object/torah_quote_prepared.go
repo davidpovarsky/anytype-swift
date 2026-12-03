@@ -19,10 +19,11 @@ const (
 	originalEditorGroup structuralEditorGroupGrammar = iota
 	torahQuoteEditorGroup
 	completeWindowEditorGroup
+	completeRichEditorGroup
 )
 
 func (g structuralEditorGroupGrammar) valid() bool {
-	return g == originalEditorGroup || g == torahQuoteEditorGroup || g == completeWindowEditorGroup
+	return g == originalEditorGroup || g == torahQuoteEditorGroup || g == completeWindowEditorGroup || g == completeRichEditorGroup
 }
 func (g structuralEditorGroupGrammar) dataVersion() string {
 	if g == torahQuoteEditorGroup {
@@ -37,6 +38,7 @@ func (g structuralEditorGroupGrammar) dataType() string {
 	return structural.EditorLifecycleNativeDataType
 }
 func (g structuralEditorGroupGrammar) journalContract() string {
+	if g == completeRichEditorGroup { return migrationintent.StructuralEditorRichJournalContract }
 	if g == completeWindowEditorGroup {
 		return migrationintent.StructuralEditorCompleteJournalContract
 	}
@@ -49,6 +51,9 @@ func (g structuralEditorGroupGrammar) fingerprint(journal *migrationintent.Store
 	entry *migrationintent.PreparedStructuralEditorGroup) (string, error) {
 	if !g.valid() {
 		return "", ErrStructuralEditorGroupRecord
+	}
+	if g == completeRichEditorGroup {
+		return journal.StructuralEditorRichFingerprint(entry.Binding, entry.EpochCID, entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload, entry.Intent)
 	}
 	if g == completeWindowEditorGroup {
 		return journal.StructuralEditorCompleteFingerprint(entry.Binding, entry.EpochCID, entry.SeedActivationCID,
@@ -66,6 +71,7 @@ func (g structuralEditorGroupGrammar) load(ctx context.Context, journal *migrati
 	if !g.valid() {
 		return nil, ErrStructuralEditorGroupRecord
 	}
+	if g == completeRichEditorGroup { return journal.LoadStructuralEditorRich(ctx, binding) }
 	if g == completeWindowEditorGroup {
 		return journal.LoadStructuralEditorComplete(ctx, binding)
 	}
@@ -79,6 +85,7 @@ func (g structuralEditorGroupGrammar) reserve(ctx context.Context, journal *migr
 	if !g.valid() {
 		return nil, ErrStructuralEditorGroupRecord
 	}
+	if g == completeRichEditorGroup { return journal.ReserveStructuralEditorRich(ctx, entry) }
 	if g == completeWindowEditorGroup {
 		return journal.ReserveStructuralEditorComplete(ctx, entry)
 	}
@@ -103,7 +110,7 @@ func (o *Object) structuralEditorRequestOwnerLocked(ctx context.Context, tree ob
 	if !request.grammar.valid() {
 		return ErrStructuralEditorGroupRecord
 	}
-	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup {
+	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup || request.grammar == completeRichEditorGroup {
 		if err := o.torahQuoteManagedOwnerLocked(ctx, tree); err != nil {
 			return err
 		}
@@ -162,6 +169,9 @@ func structuralEditorGroupEncodeIntent(request StructuralEditorGroupRequest) ([]
 		}
 		return structural.EncodeTorahQuoteRecords(scope, *q, request.Limits)
 	}
+	if request.grammar == completeRichEditorGroup {
+		if _, err := structuralRichIntentOperation(request.richIntent); err != nil { return nil, err }
+	} else if len(request.richIntent) != 0 { return nil, ErrStructuralEditorGroupRecord }
 	if request.quote != nil {
 		return nil, ErrStructuralEditorGroupRecord
 	}

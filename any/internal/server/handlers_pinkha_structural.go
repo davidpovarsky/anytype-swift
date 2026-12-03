@@ -37,6 +37,8 @@ type structuralHTTPEnvelope struct {
 
 func structuralHTTPRoute(path string) bool {
 	switch path {
+	case "/v1"+structuralHTTPPrefix+"/complete-rich/capture", "/v1"+structuralHTTPPrefix+"/complete-rich/prepare", "/v1"+structuralHTTPPrefix+"/complete-rich/commit", "/v1"+structuralHTTPPrefix+"/complete-rich/status":
+		return true
     case "/v1"+structuralHTTPPrefix+"/complete/capture",
         "/v1"+structuralHTTPPrefix+"/complete/keyboard",
         "/v1"+structuralHTTPPrefix+"/complete/prepare",
@@ -72,6 +74,7 @@ func structuralHTTPRoute(path string) bool {
 }
 
 func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
+	for _, role := range []string{"capture", "prepare", "commit", "status"} { g.POST(structuralHTTPPrefix+"/complete-rich/"+role, d.structuralRichHTTPCall) }
     for _,role:=range []string{"capture","keyboard","prepare","commit","status"} {
         g.POST(structuralHTTPPrefix+"/complete/"+role,d.structuralCompleteHTTPCall)
     }
@@ -89,6 +92,7 @@ func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
 // Use only the Space from the already captured account/run gate. The optional
 // interface belongs to that Space's actual object service and parent Store.
 type structuralHTTPServiceSet struct {
+	rich space.StructuralEditorCompleteRichService
     complete space.StructuralEditorCompleteService
     torahQuote space.TorahQuoteInsertionService
 	editor space.StructuralEditorService
@@ -110,7 +114,8 @@ func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet
 	inverse,_:=sp.Objects().(space.StructuralEditorInverseService)
     torahQuote,_:=sp.Objects().(space.TorahQuoteInsertionService)
     complete,_:=sp.Objects().(space.StructuralEditorCompleteService)
-	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote,complete:complete},nil,false
+	rich,_:=sp.Objects().(space.StructuralEditorCompleteRichService)
+	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote,complete:complete,rich:rich},nil,false
 }
 
 func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
@@ -118,6 +123,12 @@ func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
 	if done { return response }
 	return c.JSON(http.StatusOK,map[string]any{
 		"contract":structuralHTTPContract,
+		"completeRichContract":space.StructuralEditorCompleteRichContract,
+		"completeRichOperations":[]string{"set-inline", "set-style", "insert", "move", "remove"},
+		"completeRichServiceAvailable":services.rich!=nil,
+		"completeRichRuntimeQualified":false,
+		"completeRichActivated":false,
+		"completeRichSemanticMarkerEditing":false,
 		"serviceContract":space.StructuralEditorServiceContract,
 		"activationContract":space.StructuralActivationRecordServiceContract,
 		"discoveryContract":space.StructuralEditorDiscoveryContract,

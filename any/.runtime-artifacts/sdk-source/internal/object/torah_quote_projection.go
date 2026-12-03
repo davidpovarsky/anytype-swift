@@ -427,7 +427,7 @@ func torahQuoteVerifiedBatch(ctx context.Context, epoch *structuralVerifiedEdito
 
 func structuralEditorRequestBatch(ctx context.Context, epoch *structuralVerifiedEditorEpoch, request StructuralEditorGroupRequest) (
 	*structuralEditorLifecycleData, []structural.TorahQuoteEffect, crdt.StructuralProjectionBatch, error) {
-	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup {
+	if request.grammar == torahQuoteEditorGroup || request.grammar == completeWindowEditorGroup || request.grammar == completeRichEditorGroup {
 		return torahQuoteVerifiedBatch(ctx, epoch, request.SeedLimits, request.Limits)
 	}
 	data, batch, err := structuralEditorVerifiedBatch(epoch, request.SeedLimits, request.Limits)

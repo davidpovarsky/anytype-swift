@@ -19,6 +19,7 @@ var ErrStructuralEditorCompleteUnsupported = errors.New("object: complete-window
 type structuralEditorCapturedSource struct {
 	source *StructuralEditorGroupSource
 	window *TorahQuoteAssociationRead
+	data *structuralEditorLifecycleData
 }
 
 type StructuralEditorCompleteSource struct {
@@ -48,7 +49,7 @@ func structuralEditorAdmissionForEntry(entry *migrationintent.PreparedStructural
 	if entry == nil {
 		return originalEditorGroup, ErrStructuralEditorGroupRecord
 	}
-	for _, mode := range []structuralEditorGroupGrammar{originalEditorGroup, torahQuoteEditorGroup, completeWindowEditorGroup} {
+	for _, mode := range []structuralEditorGroupGrammar{originalEditorGroup, torahQuoteEditorGroup, completeWindowEditorGroup, completeRichEditorGroup} {
 		if entry.Contract == mode.journalContract() && entry.Grammar == mode.dataVersion() {
 			return mode, nil
 		}

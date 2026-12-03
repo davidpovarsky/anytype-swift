@@ -34,6 +34,7 @@ var (
 type StructuralEditorGroupRequest struct {
 	grammar structuralEditorGroupGrammar
 	quote *structural.TorahQuoteGroup
+	richIntent []byte
 	Binding migrationintent.StructuralEditorGroupBinding
 	EpochCID,SeedActivationCID,ExpectedSeedSHA256,ExpectedProjectionSHA256 string
 	ExpectedNativeParents []string
@@ -108,6 +109,7 @@ func structuralEditorGroupOwnIntent(request StructuralEditorGroupRequest) (
 		return StructuralEditorGroupRequest{},nil,err
 	}
 	request.ExpectedNativeParents=append([]string(nil),request.ExpectedNativeParents...)
+	request.richIntent=bytes.Clone(request.richIntent)
 	request.Group=structural.Group{} // the owned encoded bytes are the sole subsequent intent
 	request.quote=nil
 	return request,payload,nil
@@ -159,7 +161,7 @@ func structuralEditorGroupReceipt(entry *migrationintent.PreparedStructuralEdito
 	contract:=StructuralEditorGroupRecordContract
     if entry.Grammar==structural.TorahQuoteDataVersion {contract=structural.TorahQuoteDataVersion}
 	completeAdmission:=""
-	if entry.Contract==migrationintent.StructuralEditorCompleteJournalContract && entry.Grammar==structural.EditorLifecycleDataVersion {
+	if (entry.Contract==migrationintent.StructuralEditorCompleteJournalContract || entry.Contract==migrationintent.StructuralEditorRichJournalContract) && entry.Grammar==structural.EditorLifecycleDataVersion {
 		completeAdmission=entry.Contract
 	}
 	return &StructuralEditorGroupReceipt{
@@ -210,7 +212,7 @@ func (o *Object) structuralEditorGroupVerifyPreparedLocked(ctx context.Context,
 		len(entry.Payload)==0 || len(entry.Payload)>migrationintent.StructuralEditorGroupPayloadBytes ||
 		len(entry.NativeParents)>request.Limits.Parents ||
 		!structuralHistorySameSet(entry.NativeParents,request.ExpectedNativeParents) ||
-		!bytes.Equal(entry.Payload,payload) ||
+		!bytes.Equal(entry.Payload,payload) || !bytes.Equal(entry.Intent,request.richIntent) ||
 		entry.RawSHA256!=migrationintent.Digest(entry.Raw) ||
 		entry.PayloadSHA256!=migrationintent.Digest(entry.Payload) {
 		return nil,migrationintent.ErrStructuralEditorGroupCollision
@@ -339,6 +341,7 @@ func structuralEditorGroupPreflight(current *structuralEditorGroupCurrent,
 		request.HistoryLimits);err!=nil { return err }
     if request.grammar==torahQuoteEditorGroup { return torahQuotePreparedPreflight(current,entry,native,request) }
 	if request.grammar==completeWindowEditorGroup { return structuralEditorCompletePreflight(current,entry,native,request) }
+	if request.grammar==completeRichEditorGroup { return structuralEditorRichPreflight(current,entry,native,request) }
 	validate:=func(view structural.NativeStateView) error {
 		materialized,err:=structuralMaterializeEditorData(epoch.seed,view.Rows,
 			request.SeedLimits,request.Limits)
@@ -437,6 +440,7 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 		NativeParents:append([]string(nil),request.ExpectedNativeParents...),
 		ChangeID:raw.Id,Raw:bytes.Clone(raw.RawChange),RawSHA256:migrationintent.Digest(raw.RawChange),
 		Payload:bytes.Clone(payload),PayloadSHA256:migrationintent.Digest(payload),Timestamp:timestamp,
+		Intent:bytes.Clone(request.richIntent),
 	}
 	entry.Fingerprint,err=request.grammar.fingerprint(journal,entry)
 	if err!=nil { return nil,err }

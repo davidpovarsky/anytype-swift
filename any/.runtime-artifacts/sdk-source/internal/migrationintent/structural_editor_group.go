@@ -63,6 +63,8 @@ type PreparedStructuralEditorGroup struct {
 	Payload []byte `json:"payload"`
 	PayloadSHA256 string `json:"payloadSHA256"`
 	Timestamp int64 `json:"timestamp"`
+	// Omitted for all old admissions, preserving their canonical journal bytes.
+	Intent []byte `json:"intent,omitempty"`
 }
 
 func structuralEditorGroupID(value string) bool {
@@ -133,6 +135,9 @@ func (s *Store) structuralEditorGroupFingerprint(format structuralGroupJournalFo
 
 func (s *Store) validateStructuralEditorGroupForFormat(format structuralGroupJournalFormat, entry *PreparedStructuralEditorGroup) error {
 	if !format.valid() || entry == nil { return ErrStructuralEditorGroupJournal }
+	if format == structuralEditorRichFormat() {
+		if !structuralEditorRichIntentValid(entry.Intent) { return ErrStructuralEditorGroupJournal }
+	} else if len(entry.Intent) != 0 { return ErrStructuralEditorGroupJournal }
 	if err := s.CheckStructuralEditorGroupBinding(entry.Binding); err != nil { return err }
 	// Every caller-controlled vector, identity and hash is bounded before
 	// canonical encoding or any copy of caller buffers.
@@ -157,6 +162,9 @@ func (s *Store) validateStructuralEditorGroupForFormat(format structuralGroupJou
 	fp, err := s.structuralEditorGroupFingerprint(format, entry.Binding, entry.EpochCID,
 		entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256,
 		entry.NativeParents, entry.Payload)
+	if format == structuralEditorRichFormat() {
+		fp, err = s.StructuralEditorRichFingerprint(entry.Binding, entry.EpochCID, entry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256, entry.NativeParents, entry.Payload, entry.Intent)
+	}
 	if err != nil || fp != entry.Fingerprint { return ErrStructuralEditorGroupJournal }
 	return nil
 }
@@ -245,7 +253,7 @@ func (s *Store) reserveStructuralEditorGroup(ctx context.Context, format structu
 		stored.SeedActivationCID != owned.SeedActivationCID || stored.SeedSHA256 != owned.SeedSHA256 ||
 		stored.ExpectedProjectionSHA256 != owned.ExpectedProjectionSHA256 ||
 		stored.PayloadSHA256 != owned.PayloadSHA256 ||
-		!bytes.Equal(stored.Payload, owned.Payload) ||
+		!bytes.Equal(stored.Payload, owned.Payload) || !bytes.Equal(stored.Intent, owned.Intent) ||
 		!structuralEditorGroupSameParents(stored.NativeParents, owned.NativeParents) {
 		return nil, ErrStructuralEditorGroupCollision
 	}

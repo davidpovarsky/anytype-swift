@@ -44,7 +44,7 @@ func (o *Object) CaptureStructuralEditorGroupSource(ctx context.Context,epochCID
 func (o *Object) captureStructuralEditorGroupSource(ctx context.Context,epochCID string,
 	rowIDs []string,historyLimits StructuralHistoryLimits,seedLimits crdt.StructuralSeedLimits,
 	limits structural.Limits,admission structuralEditorGroupGrammar) (*structuralEditorCapturedSource,error) {
-	if admission!=originalEditorGroup && admission!=completeWindowEditorGroup {
+	if admission!=originalEditorGroup && admission!=completeWindowEditorGroup && admission!=completeRichEditorGroup {
 		return nil,ErrStructuralEditorGroupSource
 	}
 	if ctx==nil || o==nil || o.tree==nil || !structuralHistoryID(epochCID) ||
@@ -71,7 +71,7 @@ func (o *Object) captureStructuralEditorGroupSource(ctx context.Context,epochCID
 	}
 	if err:=o.GuardReadyLocked(ctx);err!=nil { return nil,err }
 	completeACLHead:=""
-	if admission==completeWindowEditorGroup {
+	if admission==completeWindowEditorGroup || admission==completeRichEditorGroup {
 		var err error
 		completeACLHead,err=o.torahQuoteReaderFenceLocked(ctx,tree,"")
 		if err!=nil { return nil,err }
@@ -130,7 +130,7 @@ func (o *Object) captureStructuralEditorGroupSource(ctx context.Context,epochCID
 	if err!=nil { return nil,err }
 	var read *StructuralEditorProjectionRead
 	var window *TorahQuoteAssociationRead
-	if admission==completeWindowEditorGroup {
+	if admission==completeWindowEditorGroup || admission==completeRichEditorGroup {
 		window,err=torahQuoteReadObservation(epoch,data,effects,snapshot)
 		if err!=nil { return nil,err }
 		read=window.Editor
@@ -148,13 +148,13 @@ func (o *Object) captureStructuralEditorGroupSource(ctx context.Context,epochCID
 		return nil,ErrStructuralEditorEpoch
 	}
     if _,sourceACLErr=o.structuralSourceReaderFenceLocked(ctx,tree,sourceACLHead);sourceACLErr!=nil{return nil,sourceACLErr}
-	if admission==completeWindowEditorGroup {
+	if admission==completeWindowEditorGroup || admission==completeRichEditorGroup {
 		if _,err=o.torahQuoteReaderFenceLocked(ctx,tree,completeACLHead);err!=nil { return nil,err }
 	}
 	return &structuralEditorCapturedSource{source:&StructuralEditorGroupSource{
 		Contract:StructuralEditorGroupSourceContract,Read:read,Guards:guards,
 		GuardLogicalBytes:logicalBytes,
-	},window:window},nil
+	},window:window,data:data},nil
 }
 
 
@@ -163,7 +163,7 @@ func (o *Object) captureStructuralEditorGroupSource(ctx context.Context,epochCID
 // each actual Object method independently re-encodes and verifies this intent.
 func OwnStructuralEditorGroupRequest(request StructuralEditorGroupRequest) (
 	StructuralEditorGroupRequest,error) {
-    if request.grammar!=originalEditorGroup || request.quote!=nil{return StructuralEditorGroupRequest{},ErrStructuralEditorGroupRecord}
+    if request.grammar!=originalEditorGroup || request.quote!=nil || len(request.richIntent)!=0{return StructuralEditorGroupRequest{},ErrStructuralEditorGroupRecord}
 	owned,_,err:=structuralEditorGroupOwnIntent(request)
 	if err!=nil { return StructuralEditorGroupRequest{},err }
 	// The original encoder above has already checked every count/value and
