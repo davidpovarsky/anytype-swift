@@ -19,9 +19,9 @@ os.umask(0o077)
 SOURCE = pathlib.Path("/mnt/development/projects/pro02-complete-http-prefix-native-20261202")
 BASE = pathlib.Path("/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202")
 COMPILE = BASE / "compile-r2"
-EVIDENCE = BASE / "native-runtime-r1"
-INPUT_ROOT = BASE / "native-runtime-r1-input"
-PRIVATE = BASE / "native-runtime-r1-private"
+EVIDENCE = BASE / "native-runtime-r2"
+INPUT_ROOT = BASE / "native-runtime-r2-input"
+PRIVATE = BASE / "native-runtime-r2-private"
 BRIDGE = PRIVATE / "bridge"
 NATIVE_EVIDENCE = PRIVATE / "native"
 ROOT_REVIEW = pathlib.Path("/mnt/development/projects/evidence/unified-documents-pro-20261201/pro02-complete-status-drain-native-compile-20261202-r2.json")
