@@ -153,6 +153,16 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
     private let resolveSource: ResolveSource?
     private var pending: [TorahNoteSourceIdentity: AnyTorahNoteCreationPlan] = [:]
     private var creating = Set<TorahNoteSourceIdentity>()
+    private var pendingSpaceUnlinks: [String: TorahSpaceNoteReference] = [:]
+    private var unlinkingSpaceNotes = Set<String>()
+    private struct PresentedNote: Sendable {
+        let id: String
+        let objectID: String
+        let blockID: String?
+        let title: String
+        let isUnversioned: Bool
+        let spaceReference: TorahSpaceNoteReference?
+    }
 
     public init(session: AnyApplicationSession, objectID: String, notes: AnyTorahNotesService,
                 related: AnyTorahRelatedDocumentsService, resolveSource: ResolveSource? = nil) throws {
@@ -174,13 +184,33 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
 
     public func notes(for selection: TorahInspectorSelection) async throws -> [TorahInspectorNote] {
         let identity = try await sourceIdentity(for: selection)
-        let service = notes, objectID = objectID, unversionedLabel = unversionedLabel
+        return try await presentedNotes(for: selection, identity: identity).map {
+            .init(id: $0.id, selectedText: selection.relationshipRef, note: $0.title,
+                  tag: $0.isUnversioned ? "Anytype · " + unversionedLabel : "Anytype")
+        }
+    }
+
+    private func presentedNotes(for selection: TorahInspectorSelection,
+                                identity: TorahNoteSourceIdentity) async throws -> [PresentedNote] {
+        let candidates = try await relatedDocuments(for: selection)
+        let service = notes, objectID = objectID
         return try await session.perform { lease in
-            let items = try await service.noteItems(originObjectID: objectID, sourceIdentity: identity)
+            let local = try await service.noteItems(originObjectID: objectID, sourceIdentity: identity)
+            let acrossSpace = try await service.spaceNotes(documents: candidates.documents, sourceIdentity: identity)
             try await lease.validate()
-            return items.map { .init(id: $0.origin.id, selectedText: selection.relationshipRef,
-                note: $0.origin.labelHe,
-                tag: $0.isUnversioned ? "Anytype · " + unversionedLabel : "Anytype") }
+            var localObjectIDs = Set<String>()
+            var result: [PresentedNote] = []
+            for item in local where localObjectIDs.insert(item.noteObjectID).inserted {
+                let currentTitle = acrossSpace.first { $0.document.objectID == item.noteObjectID }?.document.title
+            result.append(.init(id: item.origin.id, objectID: item.noteObjectID, blockID: nil,
+                                title: currentTitle ?? item.origin.labelHe,
+                                    isUnversioned: item.isUnversioned, spaceReference: nil))
+            }
+            for item in acrossSpace where !localObjectIDs.contains(item.document.objectID) {
+                result.append(.init(id: item.id, objectID: item.document.objectID, blockID: item.document.blockID, title: item.document.title,
+                                    isUnversioned: item.isUnversioned, spaceReference: item))
+            }
+            return result
         }
     }
 
@@ -255,13 +285,16 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
     }
 
     public func noteObjectId(noteId: String, for selection: TorahInspectorSelection) async throws -> String? {
+        try await noteTarget(noteId: noteId, for: selection)?.objectID
+    }
+
+    public func noteTarget(noteId: String, for selection: TorahInspectorSelection) async throws
+        -> (objectID: String, blockID: String?)? {
         let identity = try await sourceIdentity(for: selection)
-        let notes = notes, objectID = objectID
-        return try await session.perform { lease in
-            let items = try await notes.noteItems(originObjectID: objectID, sourceIdentity: identity)
-            try await lease.validate()
-            return items.first { $0.origin.id == noteId }?.noteObjectID
+        guard let note = try await presentedNotes(for: selection, identity: identity).first(where: { $0.id == noteId }) else {
+            return nil
         }
+        return (note.objectID, note.blockID)
     }
 
     public func unlink(noteId: String, for selection: TorahInspectorSelection,
@@ -269,6 +302,32 @@ public final class AnySessionTorahNotesService: TorahEditorNotesService {
         try Task.checkCancellation()
         try authorize()
         let identity = try await sourceIdentity(for: selection)
+        if noteId.hasPrefix(TorahSpaceNoteReference.idPrefix) {
+            guard unlinkingSpaceNotes.insert(noteId).inserted else {
+                throw TorahAssociationRepositoryError.writeConflict("This note unlink is already in progress")
+            }
+            defer { unlinkingSpaceNotes.remove(noteId) }
+            let admitted: TorahSpaceNoteReference
+            if let pending = pendingSpaceUnlinks[noteId] {
+                guard pending.sourceIdentity == identity else {
+                    throw TorahAssociationRepositoryError.writeConflict("The pending note source changed")
+                }
+                admitted = pending
+            } else {
+                guard let found = try await presentedNotes(for: selection, identity: identity)
+                    .first(where: { $0.id == noteId })?.spaceReference else { return }
+                admitted = found
+                pendingSpaceUnlinks[noteId] = found
+            }
+            let notes = notes
+            try await session.perform { lease in
+                try await notes.unlinkSpaceNote(admitted, sourceIdentity: identity) {
+                    try await lease.validate(); try await authorize()
+                }
+            }
+            pendingSpaceUnlinks.removeValue(forKey: noteId)
+            return
+        }
         let notes = notes, objectID = objectID
         try await session.perform { lease in
             try await notes.unlinkNote(associationID: noteId, originObjectID: objectID,

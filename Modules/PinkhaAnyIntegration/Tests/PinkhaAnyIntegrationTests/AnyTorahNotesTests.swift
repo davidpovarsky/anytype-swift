@@ -343,6 +343,81 @@ struct AnyTorahNotesTests {
         }
     }
 
+    @Test func legacyPlanCannotAdoptAnExactSourceAfterConcurrentEditionChange() async throws {
+        let (workspace, _, _, _, repository, service) = try fixture()
+        let exact = try exactIdentity(edition: "later-edition")
+        var item = exact.originalSource.item
+        item.id = "later-exact-source"
+        item.customMetadata = [TorahNoteSourceIdentity.metadataKey: try exact.encodedMetadata()]
+        _ = try await repository.addAssociation(item, target: .object(objectId: "note"), spaceId: "space")
+        let outcome = try await service.createNote(plan: plan(workspace))
+        #expect(outcome.recoveryError != nil)
+        #expect(try await repository.listDocumentAssociations(objectId: "note", spaceId: "space") == [item])
+        #expect(try await repository.listDocumentAssociations(objectId: "origin", spaceId: "space").isEmpty)
+    }
+
+    @Test func spaceNotesDiscoverOriginalSourceWithoutOriginBacklink() async throws {
+        let (_, _, _, _, repository, service) = try fixture()
+        let identity = try exactIdentity()
+        var item = identity.originalSource.item
+        item.id = "remote-note-source"
+        item.customMetadata = [TorahNoteSourceIdentity.metadataKey: try identity.encodedMetadata()]
+        _ = try await repository.addAssociation(item, target: .object(objectId: "note"), spaceId: "space")
+        #expect(try await service.noteItems(originObjectID: "origin", sourceIdentity: identity).isEmpty)
+        let row = TorahSpaceNoteCandidate(id: "original-t5-row", spaceID: "space", objectID: "note",
+            title: "Written elsewhere", sourceReference: "Genesis 1:1", kind: .note, canUnlink: true)
+        let actual = try await service.spaceNotes(documents: [row], sourceIdentity: identity)
+        #expect(actual.count == 1)
+        #expect(actual.first?.document.id == row.id)
+        #expect(actual.first?.sourceAssociations == [item])
+        try await repository.removeAssociation(associationId: item.id,
+            target: .object(objectId: "note"), spaceId: "space")
+        #expect(try await service.spaceNotes(documents: [row], sourceIdentity: identity).isEmpty)
+    }
+
+    @Test func spaceNoteUnlinkPreservesBodyOtherSourcesAndLaterLinks() async throws {
+        let (workspace, _, _, documents, repository, service) = try fixture()
+        let plan = try exactPlan(workspace, identity: exactIdentity())
+        let identity = try plan.noteSourceIdentity
+        #expect(try await service.createNote(plan: plan).recoveryError == nil)
+        var unrelated = T5SourceIdentity(providerID: "sefaria", canonicalReference: "Exodus 1:1").item
+        unrelated.id = "other-source"
+        _ = try await repository.addAssociation(unrelated, target: .object(objectId: "note"), spaceId: "space")
+        let row = TorahSpaceNoteCandidate(id: "original-t5-row", spaceID: "space", objectID: "note",
+            title: "Written elsewhere", sourceReference: "Genesis 1:1", kind: .note, canUnlink: true)
+        let admitted = try #require(try await service.spaceNotes(documents: [row], sourceIdentity: identity).first)
+        try await service.unlinkSpaceNote(admitted, sourceIdentity: identity)
+        var later = identity.originalSource.item
+        later.id = "new-source-link"
+        later.customMetadata = [TorahNoteSourceIdentity.metadataKey: try identity.encodedMetadata()]
+        _ = try await repository.addAssociation(later, target: .object(objectId: "note"), spaceId: "space")
+        try await service.unlinkSpaceNote(admitted, sourceIdentity: identity)
+        let after = try await repository.listDocumentAssociations(objectId: "note", spaceId: "space")
+        #expect(Set(after.map(\.id)) == ["other-source", "new-source-link"])
+        #expect(try await repository.listDocumentAssociations(objectId: "origin", spaceId: "space").count == 1)
+        #expect(await documents.counts().objects == 1)
+        #expect(await documents.counts().lines == 1)
+    }
+
+    @Test func spaceNoteReadAndUnlinkEnforceCurrentAuthority() async throws {
+        let (_, _, access, _, repository, service) = try fixture()
+        let identity = try exactIdentity()
+        var item = identity.originalSource.item
+        item.id = "space-source"
+        item.customMetadata = [TorahNoteSourceIdentity.metadataKey: try identity.encodedMetadata()]
+        _ = try await repository.addAssociation(item, target: .object(objectId: "note"), spaceId: "space")
+        let row = TorahSpaceNoteCandidate(id: "row", spaceID: "space", objectID: "note",
+            title: "Read only", sourceReference: "Genesis 1:1", kind: .note, canUnlink: false)
+        let admitted = try #require(try await service.spaceNotes(documents: [row], sourceIdentity: identity).first)
+        await #expect(throws: TorahAssociationRepositoryError.permissionDenied) {
+            try await service.unlinkSpaceNote(admitted, sourceIdentity: identity)
+        }
+        await access.revoke()
+        await #expect(throws: TorahAssociationRepositoryError.permissionDenied) {
+            _ = try await service.spaceNotes(documents: [row], sourceIdentity: identity)
+        }
+    }
+
     private func exactIdentity(edition: String = "edition-a", generation: String = "generation-a") throws -> TorahNoteSourceIdentity {
         try .init(source: .init(providerID: "sefaria", stableBookID: "Genesis", editionID: edition,
             generationID: generation, canonicalRef: "Genesis 1:1", sectionRef: "Genesis 1", startLine: 1, endLine: 1))

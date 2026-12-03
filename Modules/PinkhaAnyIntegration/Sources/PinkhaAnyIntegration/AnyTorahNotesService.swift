@@ -328,6 +328,55 @@ public final class AnyTorahNotesService {
         pendingUnlinks.removeValue(forKey: key)
     }
 
+    /// Project Notes from the SAME admitted native T5 results used by In Documents.
+    /// This reads the original associations and never builds a second index.
+    public func spaceNotes(documents: [TorahSpaceNoteCandidate],
+                           sourceIdentity: TorahNoteSourceIdentity) async throws -> [TorahSpaceNoteReference] {
+        try await TorahSpaceNotesProjection.resolve(spaceID: workspace.spaceID, identity: sourceIdentity,
+                                                    documents: documents) { [self] target in
+            let values = try await readSourceAssociations(target: target)
+            try await access.validate(target, intent: .read)
+            return values
+        }
+    }
+
+    /// Removing a Space note link preserves its object, body, other sources and
+    /// unrelated origin links. The caller retains this admission on a retry.
+    public func unlinkSpaceNote(_ note: TorahSpaceNoteReference, sourceIdentity: TorahNoteSourceIdentity,
+                                authorize: @escaping AnyTorahNoteAuthorization = {}) async throws {
+        try Task.checkCancellation()
+        guard note.document.spaceID == workspace.spaceID, note.sourceIdentity == sourceIdentity else {
+            throw TorahAssociationRepositoryError.targetOutsideSpace
+        }
+        guard note.canUnlink else { throw TorahAssociationRepositoryError.permissionDenied }
+        try await authorize()
+        try await access.validate(note.target, intent: .write)
+        let current = try await readSourceAssociations(target: note.target)
+        try Task.checkCancellation()
+        try await authorize()
+        for item in try note.remainingSourceAssociations(in: current) {
+            try Task.checkCancellation()
+            try await authorize()
+            try await associations.removeAssociation(associationId: item.id, target: note.target,
+                                                       spaceId: workspace.spaceID, authorize: authorize)
+        }
+        try Task.checkCancellation()
+        try await authorize()
+        let after = try await readSourceAssociations(target: note.target)
+        let capturedIDs = Set(note.sourceAssociations.map(\.id))
+        guard !after.contains(where: { capturedIDs.contains($0.id) }) else { throw AnyEngineError.unverifiedWrite }
+        try await access.validate(note.target, intent: .read)
+    }
+
+    private func readSourceAssociations(target: TorahAssociationTarget) async throws -> [TorahAssociationItem] {
+        if let blockID = target.blockId {
+            return try await associations.listBlockAssociations(
+                objectId: target.objectId, blockId: blockID, spaceId: workspace.spaceID)
+        }
+        return try await associations.listDocumentAssociations(
+            objectId: target.objectId, spaceId: workspace.spaceID)
+    }
+
     private func ensureSourceAssociation(plan: AnyTorahNoteCreationPlan, noteID: String,
                                          authorize: @escaping AnyTorahNoteAuthorization) async throws {
         try await authorize()
@@ -398,7 +447,6 @@ public final class AnyTorahNotesService {
 
     private func hasSourceAssociation(plan: AnyTorahNoteCreationPlan,
                                       in items: [TorahAssociationItem]) throws -> Bool {
-        guard plan.sourceIdentityMetadata != nil else { return items.contains(where: plan.source.matches) }
         return try plan.noteSourceIdentity.hasCompatibleSourceLink(in: items)
     }
 
