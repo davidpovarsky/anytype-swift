@@ -32,6 +32,28 @@
       },
       "role": "r3",
       "state": "PASS"
+    },
+    {
+      "goExitCode": 1,
+      "qualificationScope": "R1 actual Store/HTTP/corruption remain attributed to R1 source; R2 only the corrected numeric display projection. No lifecycle replay.",
+      "result": {
+        "bytes": 2137,
+        "path": "/mnt/development/projects/evidence/pro02-complete-rich-read-native-20261203/focused-tests-r1/result.json",
+        "sha256": "76fa97e48e489e8b5c461ebf89fd0a6694988c053782f63f6303bf0ffd250405"
+      },
+      "role": "rich-read-r1",
+      "state": "FAIL_RETAINED"
+    },
+    {
+      "goExitCode": 0,
+      "qualificationScope": "R1 actual Store/HTTP/corruption remain attributed to R1 source; R2 only the corrected numeric display projection. No lifecycle replay.",
+      "result": {
+        "bytes": 924,
+        "path": "/mnt/development/projects/evidence/pro02-complete-rich-read-native-20261203/focused-tests-r2/result.json",
+        "sha256": "0fb2fd5383f7f10b420cc8713bd85ec8f25b6a652a9e993cdeb10300d9b2e981"
+      },
+      "role": "rich-read-r2",
+      "state": "PASS"
     }
   ],
   "baseline": {
@@ -57,214 +79,182 @@
   },
   "changedFiles": [
     {
-      "before": {
-        "bytes": 12678,
-        "sha256": "f2a5fb7b8eaa5089ec78a54e791b9abef075679db376c443264403c6bb035a72"
-      },
       "bytes": 13309,
       "change": "M",
-      "gitBlob": "81d2dd271ecb12ecc00d226e0da28d39bc713c6c",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/migrationintent/structural_editor_group.go",
       "sha256": "361e36567066e7429cfc5eebd159891fce968383c9aefb3ef50fa828034dace9"
     },
     {
       "bytes": 2110,
       "change": "A",
-      "gitBlob": "3a0b881285c8b1d318dacf28f12733bba1c907d5",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/migrationintent/structural_editor_rich.go",
       "sha256": "d992cfd494f711f27d489ed3b5e328571f2628de408db8c13a24814bfafa7909"
     },
     {
       "bytes": 2756,
       "change": "A",
-      "gitBlob": "98ceac2cb86a9edd2055cb504e1667f99509ec4e",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/migrationintent/structural_editor_rich_test.go",
       "sha256": "6063707fdd4380d77fbc056f96511c05956cd32eb9b6822b6a6b9820acb5631f"
     },
     {
-      "before": {
-        "bytes": 3301,
-        "sha256": "17ffb56e5e994603c74f31f3f97a8725a5fe9355e6aa50c764519703a265ede3"
-      },
       "bytes": 3338,
       "change": "M",
-      "gitBlob": "3d764a91f16cee9f9634071307ca40a2d9f805e5",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/migrationintent/torah_quote.go",
       "sha256": "68d8eecb72546c26ae62db4a3d778727f3946ba4b8f49ce62775298af86d0de4"
     },
     {
-      "before": {
-        "bytes": 16336,
-        "sha256": "6864a167623537f3d84a974c4fdfd958902ef87247e941a413fab8dfc59ff64a"
-      },
       "bytes": 16398,
       "change": "M",
-      "gitBlob": "d3edea5d2b110afc218701d75927808a834dfa22",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_complete.go",
       "sha256": "c40949fd66d14ef09e6c70b9187f1b82c77fa06508daeb00d81f0978fc2a7309"
     },
     {
-      "before": {
-        "bytes": 29841,
-        "sha256": "37bc46684962a366e381b0259df452e1b9db9ad8e500e15d0a8cb12a5247cba7"
-      },
       "bytes": 30192,
       "change": "M",
-      "gitBlob": "fed712de910cefdcb6381bb3cd6c1e31bbb81fe4",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared.go",
       "sha256": "ce13a45bde7b5d6c6ce4d37d2f20e15b018fc25a21a9b40f8a6281aad4403ed4"
     },
     {
-      "before": {
-        "bytes": 8051,
-        "sha256": "64eec2ba6012146dfac377970107fa1e12d4bf3bbc697c497bde97e072416813"
-      },
       "bytes": 8243,
       "change": "M",
-      "gitBlob": "6d3c1ef3063cf938683d3375da1e5196ae8d24c8",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_source.go",
       "sha256": "09a8da89667dad4d079f8a13343ea87077d68a340054afd8d1e6c01eab42e429"
     },
     {
       "bytes": 32627,
       "change": "A",
-      "gitBlob": "d19bfe4b803dd42bc558d565c3be2f482af4574d",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_rich.go",
       "sha256": "f3f0f307028f61099d5f05e184f3ba913ec5df519201ed4683b03ba0dc8d6dad"
     },
     {
+      "bytes": 3781,
+      "change": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_rich_read.go",
+      "sha256": "73f295ec67b2355a038b1453ffe6747c7800e63ece9fa94c14cc7484b5c598c9"
+    },
+    {
+      "bytes": 6746,
+      "change": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_rich_read_test.go",
+      "sha256": "d0d310c8d981ca06a2b4af2c20a8245019bfc52f825bc1857ead1a1b33bf2f45"
+    },
+    {
       "bytes": 13775,
       "change": "A",
-      "gitBlob": "ac01524cc781a4ed442c44a189d385c3ccd213f1",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_rich_test.go",
       "sha256": "32ff491021493e83bdfaf517675b6b89dc647eba16338c87cffb74941d669573"
     },
     {
-      "before": {
-        "bytes": 8280,
-        "sha256": "191a7919c5884617ca6f8fdd640830ff7086c239c2a78f4071e725e5e478c84a"
-      },
       "bytes": 9138,
       "change": "M",
-      "gitBlob": "38a40c1a67f5cead860a3e1f5538a11a2574db73",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_prepared.go",
       "sha256": "6ecd3e9f671e4e1f054e123296cac864aadcea71734046475309a32195db4dc4"
     },
     {
-      "before": {
-        "bytes": 17052,
-        "sha256": "d82f99b11d700560ac4749f1eaaedb341c6a94ff7175bbc7126139b922a6c5b6"
-      },
       "bytes": 17098,
       "change": "M",
-      "gitBlob": "8b62060a45807cec175e991cb1ba1c8e53e1ce9b",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/object/torah_quote_projection.go",
       "sha256": "b8a31e3ce4936743e61702b70479bee57230f6a419751db7a3ac8044164c8082"
     },
     {
       "bytes": 4854,
       "change": "A",
-      "gitBlob": "4b39991baae7c6eb44af19cb8c112f54c9a63e4f",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor_rich.go",
       "sha256": "5be2fb3b6be20e96187b98c7218d46ddfeb00c5ca5551bd87655961e613ebfe4"
     },
     {
-      "before": {
-        "bytes": 6063,
-        "sha256": "282a3d0e8508bdf2c7a42cffe2672f9a8659f42cc69933811e854784dde8df96"
-      },
+      "bytes": 2004,
+      "change": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor_rich_read.go",
+      "sha256": "1114c30f2a75daee0d2acae2bb841bf38f896acd37d1273884dc57e3cc5cf085"
+    },
+    {
       "bytes": 6830,
       "change": "M",
-      "gitBlob": "3d9095f72798aeffee4cf34275ca819c0b9312aa",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor_complete.go",
       "sha256": "9b2a9d017a10f140202d14d3439a89fbc75e00136c9e9e55e1dd0625f6dd5f36"
     },
     {
       "bytes": 4105,
       "change": "A",
-      "gitBlob": "36b286348b3c1d9d84bb913c3ea809ac50f87a1c",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor_rich.go",
       "sha256": "ff9cbfe243cd88cab20877a2f5d7a4c8f5a0dfaf2b562961492a00696a4933d9"
     },
     {
       "bytes": 1079,
       "change": "A",
-      "gitBlob": "9f8d34fdfa3621c2c1caf577febbd8b7872c227d",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/structural/editor_rich.go",
       "sha256": "20ba24fa65a5e52841a1e6acb9a2151729518bfc71b1098c03d58c96f13fc2a9"
     },
     {
       "bytes": 3098,
       "change": "A",
-      "gitBlob": "87d7942a072d41c419a6be22eb382cac8099cdeb",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/internal/structural/editor_rich_absence_test.go",
       "sha256": "064b7c504145748eceb7cd7158941b46d0683d6572e12b20e8adc8bb2bc8591f"
     },
     {
       "bytes": 2127,
       "change": "A",
-      "gitBlob": "5b537c1edbd988c1aeb6220b025c31810c192546",
-      "mode": "100644",
       "path": "any/.runtime-artifacts/sdk-source/space/structural_editor_rich.go",
       "sha256": "c2c6787ee31be4ca1f61cd3a9d14bc1459fed310e1cc9980733340d0d1233288"
     },
     {
+      "bytes": 1350,
+      "change": "A",
+      "path": "any/.runtime-artifacts/sdk-source/space/structural_editor_rich_read.go",
+      "sha256": "63abaf0b023c542bb389794d0bb7b0422532222d5e11ec880135628ca05e9b18"
+    },
+    {
+      "bytes": 3999,
+      "change": "A",
+      "path": "any/docs/pinkha-structural-complete-rich-read-v1.md",
+      "sha256": "463d5e016a4afa2c114d7564cdda28cd94cdad7242d1c35700425e96b1cc85ba"
+    },
+    {
       "bytes": 8192,
       "change": "A",
-      "gitBlob": "66060b3b556343d2482c0579d4f334aa6591200c",
-      "mode": "100644",
       "path": "any/docs/pinkha-structural-complete-rich-v1.md",
       "sha256": "d45592082cd61861bf170fa31d4141e2cb2b61e293934bce392d8d2fc4f50c9c"
     },
     {
+      "bytes": 4531,
+      "change": "A",
+      "path": "any/internal/pinkha/migrationnative/structural_editor_rich_read_store_test.go",
+      "sha256": "7c5f59df1bfebe1a8851ceed31a9ed9c517f3c65a8175db245a220bf33f210b7"
+    },
+    {
       "bytes": 14006,
       "change": "A",
-      "gitBlob": "e4d95ab9f54631a2e0afa1739a3a81a7fcde49ea",
-      "mode": "100644",
       "path": "any/internal/pinkha/migrationnative/structural_editor_rich_store_test.go",
       "sha256": "449fcd4c961e166d43db5ef71b296b927b15e73bd998c7b88a1689b48c2d4442"
     },
     {
-      "before": {
-        "bytes": 17263,
-        "sha256": "f87701a0c9e51d5bcc6dd536f98c85568c054e4c6524b28cfa360d3e582b8bc4"
-      },
-      "bytes": 18104,
+      "bytes": 18613,
       "change": "M",
-      "gitBlob": "c07216cee6a1f66aa4cf53b1f434872519db879d",
-      "mode": "100644",
       "path": "any/internal/server/handlers_pinkha_structural.go",
-      "sha256": "6c9bce3bc6a779a5371964e2addbff36e50022e4576c89d05d918c84747a7925"
+      "sha256": "f680e1f98e6f6c91a49caed47ab71a993d1a4d786db770dbd03624eba8aeec5f"
     },
     {
       "bytes": 2617,
       "change": "A",
-      "gitBlob": "e269e313fe798d2b81bdb00f1e362da5173996ac",
-      "mode": "100644",
       "path": "any/internal/server/handlers_pinkha_structural_rich.go",
       "sha256": "1b85f2ffd3f41559f56a48c1b77d3c2d73c7e5688dbf3d6cf9fe6fec839332f8"
     },
     {
+      "bytes": 1190,
+      "change": "A",
+      "path": "any/internal/server/handlers_pinkha_structural_rich_read.go",
+      "sha256": "09528932715257bce8e5ca64e194141f46f487822f05bbd396cbe3488fe00fd8"
+    },
+    {
+      "bytes": 2092,
+      "change": "A",
+      "path": "any/internal/server/handlers_pinkha_structural_rich_read_test.go",
+      "sha256": "bd287b34db91cccc200b088baa2dd73d05fdf14e17fdcfe02b6f1cc97b0f9c82"
+    },
+    {
       "bytes": 1531,
       "change": "A",
-      "gitBlob": "d90183a47391fef043c534b98e63364916c66f88",
-      "mode": "100644",
       "path": "any/internal/server/handlers_pinkha_structural_rich_test.go",
       "sha256": "ac7fe210e9dd84394f34b700cbdc5c91e0f66b96923e119758e1f5c7cc2dc6d7"
     }
@@ -274,6 +264,11 @@
       "bytes": 15236,
       "path": "/mnt/development/projects/evidence/pro02-complete-rich-native-20261203/source-r1/focused-results.json",
       "sha256": "f5102f65fcda9f46af9afb55b81429bec570467297777cd6ea1fb48dbf87eab3"
+    },
+    "nativeEmittedRichReadFixture": {
+      "bytes": 4949,
+      "path": "/mnt/development/projects/evidence/pro02-complete-rich-read-native-20261203/focused-tests-r1/native-rich-read.json",
+      "sha256": "10aae2a23a557272156950c468cb30b32cb7abe3079ee6a0402ab0dac15d7407"
     },
     "nativeIndependentSourceReview": {
       "bytes": 5640,
@@ -290,10 +285,40 @@
       "path": "/mnt/development/projects/evidence/pro02-complete-rich-native-20261203/source-r1/index.json",
       "sha256": "684fc93cbe1e87401205d2b78dcbc51f6b7444b83cc79b884def53f9752a9bdc"
     },
+    "previousRichAppleSourceIndex": {
+      "bytes": 5830,
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-rich-apple-source-20261203/source-r1/index.json",
+      "sha256": "7b0cfad750551c1d73a5456c18883bf4a8df80f4be4923822404d4f07e33883b"
+    },
     "requiredAbsenceGuardAddendum": {
       "bytes": 2056,
       "path": "/mnt/development/projects/evidence/pro02-complete-rich-native-20261203/source-r1/contracts/complete-rich-v1-contract-addendum-r2.json",
       "sha256": "637f462b83e994612453d81b68fc96e678986cd9a686bdd66236ebc570ed31b8"
+    },
+    "richReadFocusedResults": {
+      "bytes": 17633,
+      "path": "/mnt/development/projects/evidence/pro02-complete-rich-read-native-20261203/source-r1/focused-results.json",
+      "sha256": "1361cd4609ec1c7f44dac6010fa4ddba7f65d516a374ecf334e10aab9e391a3f"
+    },
+    "richReadIndependentReview": {
+      "bytes": 6222,
+      "path": "/mnt/development/projects/evidence/pro02-complete-rich-read-native-20261203/contracts-audit-source-review-r1/review.json",
+      "sha256": "81b6b4d7397c22ec23b7dd0d3056e125889f4fb5436d7d802680a97fb9a8652a"
+    },
+    "richReadSourceDelta": {
+      "bytes": 11037,
+      "path": "/mnt/development/projects/evidence/pro02-complete-rich-read-native-20261203/source-r1/native-build-input-delta.json",
+      "sha256": "29df9fb787666315078aaea97259b2e4c355fd68fde9307f3f4a9f29a55c09cc"
+    },
+    "richReadSourceIndex": {
+      "bytes": 8954,
+      "path": "/mnt/development/projects/evidence/pro02-complete-rich-read-native-20261203/source-r1/index.json",
+      "sha256": "7ba04355e3b7e06e11e8d4e9503f3b7c30b052c64c8d5a23c64f675025b92932"
+    },
+    "richReadWireContract": {
+      "bytes": 5531,
+      "path": "/mnt/development/projects/evidence/pro02-complete-rich-read-native-20261203/contract-r1/complete-rich-read-v1-contract.json",
+      "sha256": "46cf31a0b0aca70231598585394861d0ee006aab378da5055e0ba0f54a4a96f6"
     },
     "richWireContract": {
       "bytes": 11901,
@@ -324,6 +349,27 @@
     "runtime_managed_network_go.py": "541d3e1b52493f4e4cd5c7d31c6b033ff7055c0e4da3f29c488a15979e670953"
   },
   "originalProducerCommit": "f466fb5e9544327c8a748e1ddb5336a23cde1412",
+  "predecessorRichTools": {
+    "commit": "07ad7d54da4f96a3084abae1248f4d8d815c2445",
+    "manifest": {
+      "bytes": 1058672,
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-rich-apple-source-20261203/source-r1/source-manifest.json",
+      "sha256": "8b03575c5b3c54cb4d0f493825a774458ff508126c567585525de0192d1e7158"
+    },
+    "nativeCommit": "c13a80dd699e229f39c46d69147f7513ea461cef",
+    "profile": {
+      "bytes": 6111,
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-rich-apple-source-20261203/source-r1/source/managed-complete-rich-profile.json",
+      "sha256": "dd6d74b810611df16b35715c6ec73b69bb79d37c6a3abddf8e78db228c0307e4"
+    }
+  },
+  "richRead": {
+    "activationGranted": false,
+    "contract": "pinkha-structural-editor-complete-rich-read-v1",
+    "oldParagraphGrammarAndMutationsUnchanged": true,
+    "sameOriginalRead": true,
+    "styleContract": "pinkha-structural-rich-style-v1"
+  },
   "schema": "pinkha-managed-complete-rich-source-freeze-input-v1",
   "scope": {
     "AppleBuildAccepted": false,
@@ -335,15 +381,15 @@
     "threeApplicationAcceptance": false
   },
   "source": {
-    "bytes": 106063203,
-    "commit": "c13a80dd699e229f39c46d69147f7513ea461cef",
-    "files": 5491,
-    "nativePrefixFiles": 5318,
+    "bytes": 106089405,
+    "commit": "7fa218901fd30d56931903bb315c35dce34517b5",
+    "files": 5499,
+    "nativePrefixFiles": 5326,
     "parents": [
-      "884f17a5450f3d2a384a9572fafb6a0f2a36ad61"
+      "c13a80dd699e229f39c46d69147f7513ea461cef"
     ],
-    "sdkTree": "f9245749448a762cc777650adde1934e8e0779ea",
-    "tree": "0b1f3044f050c95a51b4177329996d308a3c1696"
+    "sdkTree": "9c362ff208fbe99da79bb2483d8fd69daac5d39d",
+    "tree": "c07c907cc3cfd2d389a90f37ec3be18480799ea8"
   },
   "unchangedModuleLocks": {
     "any/.runtime-artifacts/sdk-source/go.mod": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",

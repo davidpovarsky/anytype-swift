@@ -10,12 +10,12 @@ import materialize_managed_complete as retained
 import materialize_source as logical
 from materialize_source import digest, require, write_json
 
-PROFILE_SHA = "dd6d74b810611df16b35715c6ec73b69bb79d37c6a3abddf8e78db228c0307e4"
+PROFILE_SHA = "ef29d0c74faec4d3b95cdf4bbc207461a593627a5e84943d53898447a87839c6"
 profile_path = Path(__file__).with_name("managed-complete-rich-profile.json")
 require(digest(profile_path) == PROFILE_SHA, "managed_complete_profile_changed")
 profile = json.loads(profile_path.read_bytes())
 require(profile["schema"] == "pinkha-managed-complete-rich-native-source-profile-v1"
-        and profile["aggregateGitCommit"] == "c13a80dd699e229f39c46d69147f7513ea461cef"
+        and profile["aggregateGitCommit"] == "7fa218901fd30d56931903bb315c35dce34517b5"
         and profile["selector"] == "verified-unified-managed-complete-rich-v1"
         and profile["vendor"] == "Dependencies/ManagedCompleteMiddleware/Lib.xcframework"
         and profile["buildRootPrefix"] == "notebook-managed-complete-rich-v1-"
