@@ -22,11 +22,11 @@ INPUT = BASE / 'managed-complete-884-producer-input-r5'
 ROOT = Path('/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3')
 RETAINED = ROOT / 'slices/simulator-r4-failed'
 SLICE = ROOT / 'slices/simulator'
-OUTPUT = BASE / 'r5-prepared-inventory-r2-evidence'
-CONTROL = INPUT / 'root-controls/observe_prepared_inventory_r2.py'
-ADMISSION = INPUT / 'root-controls/observe-prepared-inventory-r2.admission.json'
-NEW_INVENTORY = INPUT / 'reuse-proofs/r4-preparation-current-inventory-r2.json'
-OLD_INVENTORY = INPUT / 'reuse-proofs/r4-preparation-current-inventory.json'
+OUTPUT = BASE / 'r5-prepared-inventory-r3-evidence'
+CONTROL = INPUT / 'root-controls/observe_prepared_inventory_r3.py'
+ADMISSION = INPUT / 'root-controls/observe-prepared-inventory-r3.admission.json'
+NEW_INVENTORY = INPUT / 'reuse-proofs/r4-preparation-current-inventory-r3.json'
+OLD_INVENTORY = INPUT / 'reuse-proofs/r4-preparation-current-inventory-r2.json'
 MAPPING = INPUT / 'reuse-proofs/root-r4-retention-mapping.json'
 DONOR = BASE / 'r4-compiler-tmp-control-v3/retire_and_map_r4_tmp.py'
 DONOR_BYTES = 37255
@@ -168,8 +168,8 @@ def main():
     spec = d.pinned_json(admission['sourceSpec'], deadline, SPEC, True)
     self_pin, unused = d.file_pin(CONTROL, deadline, 65536, True)
     require(self_pin == admission['observer'], 'new-observer-source-pin-required')
-    for role, leaf in (('rootSourceReview', 'r5-inventory-observer-root-review.json'),
-                       ('independentSourceReview', 'r5-inventory-observer-independent-review.json')):
+    for role, leaf in (('rootSourceReview', 'r5-inventory-observer-root-review-r3.json'),
+                       ('independentSourceReview', 'r5-inventory-observer-independent-review-r3.json')):
         d.pinned_json(admission[role], deadline, INPUT / 'source-proofs' / leaf, True)
     mapping = d.pinned_json(admission['retentionMapping'], deadline, MAPPING, True)
     previous = d.pinned_json(admission['previousPreparedInventory'], deadline, OLD_INVENTORY, True)

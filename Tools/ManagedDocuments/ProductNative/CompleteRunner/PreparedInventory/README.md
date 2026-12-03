@@ -19,3 +19,34 @@ The runner changes only that one inventory basename and two sibling source-input
 ## New changed-input DATA evidence
 
 Three pure DATA methods ran once: valid lossless current rows, expiry/future/interval refusals, and prepared/original hash, identity, mapping, handle-coverage and mutation drift refusals. Only three AST-extracted pure validation definitions ran; no controller import/main, product tests, Mac/SSH or native execution occurred. These tests qualify serialization/intake validation only. No future actual observation/root qualification/R5 artifact is supplied.
+
+
+## Immutable R3 inventory supersession
+
+This source child preserves the actual R2 observation, its qualified 10,705-byte
+115985af inventory, both failed root dispatcher terminals and all old I5 metadata.
+Both root dispatchers stopped at the original maintenance shared-lock gate before
+controller or producer entry. The R2 observedUTC remains 09:27:21.719822 UTC and
+its 900-second interval expired at 09:42:21.719822; it is never relabelled.
+
+The new observer uses r5-prepared-inventory-r3-evidence, the r3 observer/grant
+aliases and r4-preparation-current-inventory-r3.json. The immutable R2 inventory
+is the previous receipt. Observer/qualifier DATA validation, three original locks,
+41 original bodies, 25 prepared bodies, exact handle/identity fences, 120/15-second
+observation budget and both 900-second producer checks are unchanged.
+
+Before the root caller creates the unchanged eleven-key observer admission, root
+must close both genuine failed dispatcher terminals (job_bed43647e0f6 and
+job_dffaa1724912), prove controller/producer entry zero, and freshly establish no
+R5 native output, root-dispatch.json or canonical slices/simulator. All source,
+proof copies, caller/qualifier and six preparation-metadata aliases must be ready
+before beginning the new observation window. Root owns each actual grant. There
+is no automatic dispatch, retry, source preparation, MAP or cache creation here.
+
+Runner admission is accepted only inside original I5; it has no fixed basename.
+Its worker source-input filename and prepared-inventory filename now name r3.
+The native output, root-dispatch.json and canonical simulator launch barriers,
+54 original producer files, a82 guard, ten locks, native884/f466, one job,
+4 GiB own / 4 GiB OS / separately reconciled 2 GiB peer, 3000/125-second bounds
+remain unchanged. New root reviews, observations, terminals and admissions are
+pending; prior passed DATA checks retain their original input scope, with no replay.
