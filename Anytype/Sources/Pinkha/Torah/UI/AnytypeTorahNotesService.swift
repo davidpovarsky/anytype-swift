@@ -26,6 +26,15 @@ final class AnytypeTorahNotesService: TorahEditorNotesService {
     private var creating = Set<TorahNoteSourceIdentity>()
     private var pendingUnlinks: [String: PendingUnlink] = [:]
     private var unlinking = Set<String>()
+    private var pendingSpaceUnlinks: [String: TorahSpaceNoteReference] = [:]
+    private struct PresentedNote {
+        let id: String
+        let objectID: String
+        let blockID: String?
+        let title: String
+        let isUnversioned: Bool
+        let spaceReference: TorahSpaceNoteReference?
+    }
 
     @Injected(\.objectActionsService)
     private var objectActionsService: any ObjectActionsServiceProtocol
@@ -46,14 +55,36 @@ final class AnytypeTorahNotesService: TorahEditorNotesService {
     }
 
     func notes(for selection: TorahInspectorSelection) async throws -> [TorahInspectorNote] {
-        try await noteItems(for: selection).map { match in
-            TorahInspectorNote(
-                id: match.origin.id,
-                selectedText: selection.relationshipRef,
-                note: match.origin.labelHe,
-                tag: match.isUnversioned ? "Anytype · \(unversionedLabel)" : "Anytype"
-            )
+        let identity = try await sourceIdentity(for: selection)
+        return try await presentedNotes(for: selection, identity: identity).map {
+            TorahInspectorNote(id: $0.id, selectedText: selection.relationshipRef, note: $0.title,
+                tag: $0.isUnversioned ? "Anytype · \(unversionedLabel)" : "Anytype")
         }
+    }
+
+    private func presentedNotes(for selection: TorahInspectorSelection,
+                                identity: TorahNoteSourceIdentity) async throws -> [PresentedNote] {
+        let candidates = try await relatedDocuments(for: selection)
+        let local = try await matchedNotes(identity: identity, requireLiveSource: true)
+        let acrossSpace = try await TorahSpaceNotesProjection.resolve(
+            spaceID: spaceId, identity: identity, documents: candidates.documents
+        ) { [self] target in
+            try await readSourceAssociations(target: target)
+        }
+        try Task.checkCancellation()
+        var localObjectIDs = Set<String>()
+        var result: [PresentedNote] = []
+        for item in local where localObjectIDs.insert(item.noteObjectID).inserted {
+            let currentTitle = acrossSpace.first { $0.document.objectID == item.noteObjectID }?.document.title
+            result.append(.init(id: item.origin.id, objectID: item.noteObjectID, blockID: nil,
+                                title: currentTitle ?? item.origin.labelHe,
+                                isUnversioned: item.isUnversioned, spaceReference: nil))
+        }
+        for item in acrossSpace where !localObjectIDs.contains(item.document.objectID) {
+            result.append(.init(id: item.id, objectID: item.document.objectID, blockID: item.document.blockID, title: item.document.title,
+                                isUnversioned: item.isUnversioned, spaceReference: item))
+        }
+        return result
     }
 
     func relatedDocuments(
@@ -119,8 +150,16 @@ final class AnytypeTorahNotesService: TorahEditorNotesService {
     }
 
     func noteObjectId(noteId: String, for selection: TorahInspectorSelection) async throws -> String? {
+        try await noteTarget(noteId: noteId, for: selection)?.objectID
+    }
+
+    func noteTarget(noteId: String, for selection: TorahInspectorSelection) async throws
+        -> (objectID: String, blockID: String?)? {
         let identity = try await sourceIdentity(for: selection)
-        return try await matchedNotes(identity: identity, onlyAssociationID: noteId).first?.noteObjectID
+        guard let note = try await presentedNotes(for: selection, identity: identity).first(where: { $0.id == noteId }) else {
+            return nil
+        }
+        return (note.objectID, note.blockID)
     }
 
     func unlink(
@@ -136,6 +175,10 @@ final class AnytypeTorahNotesService: TorahEditorNotesService {
             throw TorahAssociationRepositoryError.writeConflict("This note unlink is already in progress")
         }
         defer { unlinking.remove(noteId) }
+        if noteId.hasPrefix(TorahSpaceNoteReference.idPrefix) {
+            try await unlinkSpaceNote(noteId: noteId, selection: selection, identity: identity, authorize: authorize)
+            return
+        }
         let match: TorahNoteSourceMatch
         if let pending = pendingUnlinks[noteId] {
             guard pending.identity == identity else {
@@ -184,6 +227,53 @@ final class AnytypeTorahNotesService: TorahEditorNotesService {
         )
     }
 
+    private func unlinkSpaceNote(noteId: String, selection: TorahInspectorSelection,
+                                 identity: TorahNoteSourceIdentity,
+                                 authorize: @escaping TorahAssociationWriteAuthorization) async throws {
+        let admitted: TorahSpaceNoteReference
+        if let pending = pendingSpaceUnlinks[noteId] {
+            guard pending.sourceIdentity == identity else {
+                throw TorahAssociationRepositoryError.writeConflict("The pending note source changed")
+            }
+            admitted = pending
+        } else {
+            guard let found = try await presentedNotes(for: selection, identity: identity)
+                .first(where: { $0.id == noteId })?.spaceReference else { return }
+            admitted = found
+            pendingSpaceUnlinks[noteId] = found
+        }
+        guard admitted.document.spaceID == spaceId, admitted.canUnlink else {
+            throw TorahAssociationRepositoryError.permissionDenied
+        }
+        try Task.checkCancellation()
+        try authorize()
+        let current = try await readSourceAssociations(target: admitted.target)
+        try Task.checkCancellation()
+        try authorize()
+        for item in try admitted.remainingSourceAssociations(in: current) {
+            try Task.checkCancellation()
+            try authorize()
+            try await associations.removeAssociation(associationId: item.id, target: admitted.target,
+                                                       spaceId: spaceId, authorize: authorize)
+        }
+        try Task.checkCancellation()
+        try authorize()
+        let currentAfter = try await readSourceAssociations(target: admitted.target)
+        let capturedIDs = Set(admitted.sourceAssociations.map(\.id))
+        guard !currentAfter.contains(where: { capturedIDs.contains($0.id) }) else {
+            throw TorahAssociationRepositoryError.writeConflict("The note source unlink could not be verified")
+        }
+        pendingSpaceUnlinks.removeValue(forKey: noteId)
+    }
+
+    private func readSourceAssociations(target: TorahAssociationTarget) async throws -> [TorahAssociationItem] {
+        if let blockID = target.blockId {
+            return try await associations.listBlockAssociations(
+                objectId: target.objectId, blockId: blockID, spaceId: spaceId)
+        }
+        return try await associations.listDocumentAssociations(objectId: target.objectId, spaceId: spaceId)
+    }
+
     private func sourceIdentity(for selection: TorahInspectorSelection) async throws -> TorahNoteSourceIdentity {
         try Task.checkCancellation()
         let resolved: TorahSourceReference?
@@ -195,13 +285,9 @@ final class AnytypeTorahNotesService: TorahEditorNotesService {
         return try .capturing(selection: selection, resolvedSource: resolved)
     }
 
-    private func noteItems(for selection: TorahInspectorSelection) async throws -> [TorahNoteSourceMatch] {
-        let identity = try await sourceIdentity(for: selection)
-        return try await matchedNotes(identity: identity)
-    }
-
     private func matchedNotes(identity: TorahNoteSourceIdentity,
-                              onlyAssociationID: String? = nil) async throws -> [TorahNoteSourceMatch] {
+                              onlyAssociationID: String? = nil,
+                              requireLiveSource: Bool = false) async throws -> [TorahNoteSourceMatch] {
         try Task.checkCancellation()
         let origins = try await associations.listDocumentAssociations(objectId: objectId, spaceId: spaceId)
         try Task.checkCancellation()
@@ -214,7 +300,8 @@ final class AnytypeTorahNotesService: TorahEditorNotesService {
             do { noteSources = try await associations.listDocumentAssociations(objectId: noteID, spaceId: spaceId) }
             catch TorahAssociationRepositoryError.targetNotFound { continue }
             try Task.checkCancellation()
-            if let match = try identity.match(origin: origin, noteAssociations: noteSources) { matches.append(match) }
+            if let match = try identity.match(origin: origin, noteAssociations: noteSources),
+               !requireLiveSource || !match.sourceAssociations.isEmpty { matches.append(match) }
         }
         return matches
     }
