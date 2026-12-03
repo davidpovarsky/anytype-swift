@@ -113,15 +113,21 @@ public actor AnyDestinationMigrationExecutor {
             prerequisiteDriver = candidate
         } else { prerequisiteDriver = nil }
         let journal = try AnyDestinationMigrationJournal(parent: journalDirectory, plan: plan)
+        let writerAdmit: AnyDestinationAuthorization = {
+            try journal.requireWritableOwnership()
+            try await admit()
+            try journal.requireWritableOwnership()
+        }
         let driver: any AnyDestinationNativeDriving
         if let prerequisiteDriver { driver = prerequisiteDriver }
-        else { driver = try await factory(plan, admit) }
+        else { driver = try await factory(plan, writerAdmit) }
         let operationAdmit: AnyDestinationAuthorization
         if let namespace = plan.importedPropertyNamespace {
             operationAdmit = {
-                try await namespace.observe(using: driver, authorize: admit)
+                try await namespace.observe(using: driver, authorize: writerAdmit)
+                try journal.requireWritableOwnership()
             }
-        } else { operationAdmit = admit }
+        } else { operationAdmit = writerAdmit }
         var mappings: [Data: AnyDestinationMigrationMapping] = [:]
         var ordered: [AnyDestinationMigrationMapping] = []
         var entries: [AnyDestinationJournalEntry] = []
@@ -344,6 +350,7 @@ public actor AnyDestinationMigrationExecutor {
 
     private static func record(_ receipt: AnyJSON, in entry: inout AnyDestinationJournalEntry,
                                intent: AnyDestinationNativeIntent, journal: AnyDestinationMigrationJournal) throws {
+        try journal.requireWritableOwnership()
         try intent.validateReceipt(receipt)
         if let previous = entry.receipts.last { try compare(previous, receipt, sourceKey: entry.sourceKey) }
         let bytes = try AnyDestinationMigrationJournal.encoded(receipt)

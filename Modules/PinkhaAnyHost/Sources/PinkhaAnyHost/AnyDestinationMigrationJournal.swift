@@ -45,6 +45,8 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
     private let plan: AnyDestinationMigrationPlan
     private let readOnly: Bool
     private var readOnlyBytes = 0
+    private let ownershipLock = NSLock()
+    private var ownershipInvalidated = false
     private static let maximumReadOnlyBytes = 128 * 1024 * 1024
 
     private struct Envelope: Codable {
@@ -87,12 +89,14 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
             try Self.requireDirectoryIdentity(directoryFD, path: directory)
             try Self.requireFile(lockFD, maximum: 0)
             guard flock(lockFD, LOCK_EX | LOCK_NB) == 0 else { throw AnyDestinationMigrationError.alreadyExecuting }
+            try Self.requireOwnership(directory: directory, directoryFD: directoryFD, lockFD: lockFD)
             for path in [directory, root, parent] {
                 let fd = open(path.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
                 guard fd >= 0 else { throw AnyDestinationMigrationError.journalUnavailable }
                 let status = fsync(fd); close(fd)
                 guard status == 0 else { throw AnyDestinationMigrationError.journalUnavailable }
             }
+            try Self.requireOwnership(directory: directory, directoryFD: directoryFD, lockFD: lockFD)
         } catch { close(lockFD); close(directoryFD); throw error }
         self.directory = directory; self.directoryFD = directoryFD; self.lockFD = lockFD; self.plan = plan; self.readOnly = false
         do {
@@ -136,7 +140,7 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
             guard flock(lockFD, LOCK_SH | LOCK_NB) == 0 else {
                 throw AnyDestinationMigrationError.alreadyExecuting
             }
-            try Self.requireReadLockIdentity(lockFD, directoryFD: directoryFD)
+            try Self.requireOwnership(directory: directory, directoryFD: directoryFD, lockFD: lockFD)
             guard let bytes = try Self.readExisting(directoryFD: directoryFD, directory: directory,
                 name: "plan.json", maximum: AnyDestinationMigrationPlan.maximumPlanBytes),
                   AnyContentDigest.sha256(bytes) == expectedBinding.planSHA256 else {
@@ -153,6 +157,7 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
                 throw AnyDestinationMigrationError.changedPlan
             }
             original = bytes
+            try Self.requireOwnership(directory: directory, directoryFD: directoryFD, lockFD: lockFD)
         } catch { close(lockFD); close(directoryFD); throw error }
         self.directory = directory; self.directoryFD = directoryFD
         self.lockFD = lockFD; self.plan = plan; self.readOnly = true
@@ -167,12 +172,11 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
     /// were parsed. A changed plan or replaced lock path cannot be delivered.
     func finishReadOnly() throws {
         guard readOnly else { throw AnyDestinationMigrationError.journalUnavailable }
-        try Self.requireReadLockIdentity(lockFD, directoryFD: directoryFD)
+        try requireOwnership()
         guard try read(name: "plan.json", maximum: AnyDestinationMigrationPlan.maximumPlanBytes) ==
             plan.canonicalBytes else { throw AnyDestinationMigrationError.changedPlan }
         try validateNames()
-        try Self.requireDirectoryIdentity(directoryFD, path: directory)
-        try Self.requireReadLockIdentity(lockFD, directoryFD: directoryFD)
+        try requireOwnership()
     }
 
     private static func sameBinding(_ a: AnyPreparedMigrationPlanBinding,
@@ -181,6 +185,35 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
         Data(a.workspace.spaceID.utf8) == Data(b.workspace.spaceID.utf8) &&
         Data(a.storeID.utf8) == Data(b.storeID.utf8) &&
         Data(a.planID.utf8) == Data(b.planID.utf8) && a.planSHA256 == b.planSHA256
+    }
+
+    /// Revalidate the original filesystem owner across native authorization
+    /// suspension. Observed ownership loss permanently retires this instance.
+    func requireWritableOwnership() throws {
+        guard !readOnly else { throw AnyDestinationMigrationError.journalUnavailable }
+        try requireOwnership()
+    }
+
+    private func requireOwnership() throws {
+        ownershipLock.lock()
+        defer { ownershipLock.unlock() }
+        guard !ownershipInvalidated else { throw AnyDestinationMigrationError.journalUnavailable }
+        do {
+            try Self.requireOwnership(directory: directory, directoryFD: directoryFD, lockFD: lockFD)
+        } catch {
+            ownershipInvalidated = true
+            throw error
+        }
+    }
+
+    private static func requireOwnership(directory: URL, directoryFD: Int32, lockFD: Int32) throws {
+        let root = directory.deletingLastPathComponent()
+        try requireDirectory(root.deletingLastPathComponent(), privateMode: false)
+        try requireDirectory(root, privateMode: true)
+        try requireDirectoryIdentity(directoryFD, path: directory)
+        // flock protects the opened inode. A replacement owner.lock may already
+        // belong to another process, even while the original descriptor is live.
+        try requireReadLockIdentity(lockFD, directoryFD: directoryFD)
     }
 
     private static func requireReadLockIdentity(_ fd: Int32, directoryFD: Int32) throws {
@@ -246,6 +279,7 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
     deinit { _ = flock(lockFD, LOCK_UN); close(lockFD); close(directoryFD) }
 
     func load(index: Int) throws -> AnyDestinationJournalEntry? {
+        try requireOwnership()
         let item = plan.items[index]
         guard let data = try read(name: name(index: index), maximum: Self.maximumEntryBytes) else { return nil }
         let envelope = try JSONDecoder().decode(Envelope.self, from: data)
@@ -265,11 +299,12 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
               try Self.encoded(entry) == envelope.content else {
             throw AnyDestinationMigrationError.journalCorrupt
         }
+        try requireOwnership()
         return entry
     }
 
     func save(_ entry: AnyDestinationJournalEntry) throws {
-        guard !readOnly else { throw AnyDestinationMigrationError.journalUnavailable }
+        try requireWritableOwnership()
         guard entry.index >= 0, entry.index < plan.items.count,
               Data(entry.sourceKey.utf8) == Data(plan.items[entry.index].sourceKey.utf8) else {
             throw AnyDestinationMigrationError.journalCorrupt
@@ -290,7 +325,7 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
     }
 
     private func validateNames() throws {
-        try Self.requireDirectoryIdentity(directoryFD, path: directory)
+        try requireOwnership()
         let names = try FileManager.default.contentsOfDirectory(atPath: directory.path)
         guard names.count <= plan.items.count + 128 else { throw AnyDestinationMigrationError.journalCorrupt }
         let expected = Set(plan.items.indices.map { name(index: $0) })
@@ -303,50 +338,32 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
             }
             _ = try read(name: name, maximum: max(Self.maximumEntryBytes, AnyDestinationMigrationPlan.maximumPlanBytes))
         }
-        try Self.requireDirectoryIdentity(directoryFD, path: directory)
+        try requireOwnership()
     }
 
     private func read(name: String, maximum: Int) throws -> Data? {
+        try requireOwnership()
+        let data = try Self.readExisting(directoryFD: directoryFD, directory: directory,
+                                         name: name, maximum: maximum)
+        try requireOwnership()
         if readOnly {
-            let data = try Self.readExisting(directoryFD: directoryFD, directory: directory,
-                                              name: name, maximum: maximum)
             guard (data?.count ?? 0) <= Self.maximumReadOnlyBytes - readOnlyBytes else {
                 throw AnyEngineError.readLimit
             }
             readOnlyBytes += data?.count ?? 0
-            return data
-        }
-        try Self.requireDirectoryIdentity(directoryFD, path: directory)
-        let fd = openat(directoryFD, name, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
-        if fd < 0 {
-            if errno == ENOENT { return nil }
-            throw AnyDestinationMigrationError.journalCorrupt
-        }
-        let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
-        defer { try? handle.close() }
-        let expected = try Self.requireFile(fd, maximum: maximum)
-        var data = Data()
-        while data.count <= maximum {
-            let part = try handle.read(upToCount: min(1_048_576, maximum + 1 - data.count)) ?? Data()
-            if part.isEmpty { break }
-            data.append(part)
-        }
-        guard data.count == expected, data.count <= maximum,
-              try Self.requireFile(fd, maximum: maximum) == expected else {
-            throw AnyDestinationMigrationError.journalCorrupt
         }
         return data
     }
 
     private func write(name: String, bytes: Data, maximum: Int) throws {
-        guard !readOnly else { throw AnyDestinationMigrationError.journalUnavailable }
-        try Self.requireDirectoryIdentity(directoryFD, path: directory)
+        try requireWritableOwnership()
         guard !bytes.isEmpty, bytes.count <= maximum, !name.contains("/"), !name.contains("\\") else {
             throw AnyDestinationMigrationError.journalUnavailable
         }
         // Existing files must also be owned regular files, not an alternate
         // path or hard link. renameat replaces only this owned directory entry.
         _ = try read(name: name, maximum: maximum)
+        try requireOwnership()
         let temporary = ".pending-" + UUID().uuidString
         let fd = openat(directoryFD, temporary, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, mode_t(0o600))
         guard fd >= 0 else { throw AnyDestinationMigrationError.journalUnavailable }
@@ -361,12 +378,14 @@ final class AnyDestinationMigrationJournal: @unchecked Sendable {
         #if canImport(Darwin)
         guard fcntl(fd, F_FULLFSYNC) == 0 else { throw AnyDestinationMigrationError.journalUnavailable }
         #endif
+        try requireOwnership()
         guard try Self.requireFile(fd, maximum: maximum) == bytes.count,
               renameat(directoryFD, temporary, directoryFD, name) == 0,
               fsync(directoryFD) == 0 else { throw AnyDestinationMigrationError.journalUnavailable }
         #if canImport(Darwin)
         guard fcntl(fd, F_FULLFSYNC) == 0 else { throw AnyDestinationMigrationError.journalUnavailable }
         #endif
+        try requireOwnership()
     }
 
     private static func requireDirectory(_ url: URL, privateMode: Bool) throws {
