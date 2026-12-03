@@ -13,7 +13,7 @@ struct PinkhaNativeRevision: Identifiable, Equatable {
 @MainActor
 @Observable
 final class PinkhaNativeRevisionController {
-    struct RestorePlan {
+    struct RestorePlan: Sendable {
         let targetID: String
         let currentID: String
         fileprivate let current: ObjectViewModel
@@ -30,19 +30,26 @@ final class PinkhaNativeRevisionController {
     let spaceID: String
     @ObservationIgnored private let bookmarks: PinkhaRevisionBookmarkStore
     @ObservationIgnored private let canEdit: @MainActor () -> Bool
+    @ObservationIgnored private weak var nativeOwner: EditorDocumentWriteOwner?
     @ObservationIgnored @Injected(\.historyVersionsService)
     private var history: any HistoryVersionsServiceProtocol
     @ObservationIgnored @Injected(\.objectLifecycleService)
     private var lifecycle: any ObjectLifecycleServiceProtocol
 
     init(objectID: String, spaceID: String, metadata: any PinkhaResearchMetadataStore,
-         canEdit: @escaping @MainActor () -> Bool) {
+         canEdit: @escaping @MainActor () -> Bool,
+         nativeOwner: EditorDocumentWriteOwner? = nil) {
         self.objectID = objectID; self.spaceID = spaceID; self.canEdit = canEdit
+        self.nativeOwner = nativeOwner
         self.bookmarks = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: objectID)
     }
 
     func refresh() async throws {
-        let page = try await history.getVersions(objectId: objectID, lastVersionId: "")
+        let owner = try requiredNativeOwner()
+        let page = try await owner.performRead(contextId: objectID, spaceId: spaceID,
+                                               rpcNames: ["HistoryGetVersions"]) { @MainActor [self] in
+            try await history.getVersions(objectId: objectID, lastVersionId: "")
+        }
         try Task.checkCancellation()
         versions = page.map { PinkhaNativeRevision(id: $0.id, date: Date(timeIntervalSince1970: TimeInterval($0.time))) }
         editions = try await bookmarks.list()
@@ -58,7 +65,7 @@ final class PinkhaNativeRevisionController {
 
     func nameEdition(_ revisionID: String, name: String) async throws {
         try requireEditing()
-        let snapshot = try await history.showVersion(objectId: objectID, versionId: revisionID)
+        let snapshot = try await readVersion(revisionID)
         guard snapshot.rootID == objectID else { throw PinkhaRevisionError.missingNativeRevision }
         try requireEditing()
         _ = try await bookmarks.save(nativeRevisionID: revisionID, name: name)
@@ -67,19 +74,23 @@ final class PinkhaNativeRevisionController {
 
     func compare(previous: String, current: String) async throws {
         guard !previous.isEmpty, !current.isEmpty, previous != current else { throw PinkhaRevisionError.invalidRevision }
-        // The native diff call validates/loads native revision lineage; text below is a display projection only.
-        _ = try await history.diffVersions(objectId: objectID, spaceId: spaceID,
-                                          currentVersionId: current, previousVersionId: previous)
-        let before = try await history.showVersion(objectId: objectID, versionId: previous)
-        let after = try await history.showVersion(objectId: objectID, versionId: current)
-        guard before.rootID == objectID, after.rootID == objectID else { throw PinkhaRevisionError.invalidRevision }
-        changes = try PinkhaRevisionComparison.changes(before: orderedText(before), after: orderedText(after))
+        let owner = try requiredNativeOwner()
+        changes = try await owner.performRead(contextId: objectID, spaceId: spaceID,
+                                              rpcNames: ["HistoryDiffVersions", "HistoryShowVersion"]) { @MainActor [self] in
+            // Native lineage and snapshots; the text comparison is display only.
+            _ = try await history.diffVersions(objectId: objectID, spaceId: spaceID,
+                                              currentVersionId: current, previousVersionId: previous)
+            let before = try await history.showVersion(objectId: objectID, versionId: previous)
+            let after = try await history.showVersion(objectId: objectID, versionId: current)
+            guard before.rootID == objectID, after.rootID == objectID else { throw PinkhaRevisionError.invalidRevision }
+            return try PinkhaRevisionComparison.changes(before: orderedText(before), after: orderedText(after))
+        }
     }
 
     func prepareRestore(_ targetID: String) async throws -> RestorePlan {
         try requireEditing()
         let current = try await durableCurrent()
-        let target = try await history.showVersion(objectId: objectID, versionId: targetID)
+        let target = try await readVersion(targetID)
         guard target.rootID == objectID, targetID != current.id else { throw PinkhaRevisionError.invalidRevision }
         try requireEditing()
         return RestorePlan(targetID: targetID, currentID: current.id, current: current.snapshot, target: target)
@@ -88,6 +99,15 @@ final class PinkhaNativeRevisionController {
     /// Must be invoked only after the native confirmation dialog for this exact plan.
     /// Checks again after suspension; a concurrent edit cancels restoration rather than being overwritten.
     func restoreConfirmed(_ plan: RestorePlan, recoveryName: String) async throws {
+        let owner = try requiredNativeOwner()
+        try requireEditing()
+        try await owner.performMutation(contextId: objectID,
+                                        requiredPermissions: [.restoreVersionHistory]) { @MainActor [self] in
+            try await restoreWithOriginalOwner(plan, recoveryName: recoveryName)
+        }
+    }
+
+    private func restoreWithOriginalOwner(_ plan: RestorePlan, recoveryName: String) async throws {
         try requireEditing()
         let current = try await durableCurrent()
         guard current.id == plan.currentID, sameContent(current.snapshot, plan.current) else {
@@ -109,19 +129,38 @@ final class PinkhaNativeRevisionController {
 
     private func requireEditing() throws {
         try Task.checkCancellation()
+        _ = try requiredNativeOwner()
         guard canEdit() else { throw PinkhaRevisionError.permissionDenied }
     }
 
     private func durableCurrent() async throws -> (id: String, snapshot: ObjectViewModel) {
-        guard let latest = try await history.getVersions(objectId: objectID, lastVersionId: "").first,
-              !latest.id.isEmpty else { throw PinkhaRevisionError.currentRevisionNotDurable }
-        let saved = try await history.showVersion(objectId: objectID, versionId: latest.id)
-        let live = try await lifecycle.openForPreview(contextId: objectID, spaceId: spaceID)
-        guard saved.rootID == objectID, live.rootID == objectID, sameContent(saved, live) else {
-            // Native history has not materialized the current edits yet; never label an older revision as current.
-            throw PinkhaRevisionError.currentRevisionNotDurable
+        let owner = try requiredNativeOwner()
+        return try await owner.performRead(contextId: objectID, spaceId: spaceID,
+                                            rpcNames: ["HistoryGetVersions", "HistoryShowVersion", "ObjectShow"]) { @MainActor [self] in
+            guard let latest = try await history.getVersions(objectId: objectID, lastVersionId: "").first,
+                  !latest.id.isEmpty else { throw PinkhaRevisionError.currentRevisionNotDurable }
+            let saved = try await history.showVersion(objectId: objectID, versionId: latest.id)
+            let live = try await lifecycle.openForPreview(contextId: objectID, spaceId: spaceID)
+            guard saved.rootID == objectID, live.rootID == objectID, sameContent(saved, live) else {
+                // Never label an older native revision as the current unsaved content.
+                throw PinkhaRevisionError.currentRevisionNotDurable
+            }
+            return (latest.id, live)
         }
-        return (latest.id, live)
+    }
+
+    private func readVersion(_ revisionID: String) async throws -> ObjectViewModel {
+        let owner = try requiredNativeOwner()
+        return try await owner.performRead(contextId: objectID, spaceId: spaceID,
+                                           rpcNames: ["HistoryShowVersion"]) { @MainActor [self] in
+            try await history.showVersion(objectId: objectID, versionId: revisionID)
+        }
+    }
+
+    private func requiredNativeOwner() throws -> EditorDocumentWriteOwner {
+        guard let nativeOwner else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+        try nativeOwner.validateOwnership()
+        return nativeOwner
     }
 
     private func sameContent(_ lhs: ObjectViewModel, _ rhs: ObjectViewModel) -> Bool {

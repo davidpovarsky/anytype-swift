@@ -40,11 +40,14 @@ enum PinkhaNativeFootnoteNavigationError: Error, LocalizedError {
 enum PinkhaNativeFootnoteNavigation {
     static func open(anchor: PinkhaSemanticTextAnchor, from editor: EditorPageController) async throws -> Bool {
         let model = try mountedModel(editor)
+        guard let owner = model.pinkhaOriginalWriteOwner else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         let objectID = model.document.objectId
         let spaceID = model.document.spaceId
         let note = try await entry(anchor: anchor, from: editor)
         try Task.checkCancellation()
-        try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID)
+        try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
         guard let note else { return false }
         guard let body = note.bodyBlocks.first else { throw PinkhaNativeFootnoteNavigationError.bodyUnavailable }
         // revealBlock intentionally does nothing for absent rows. Do not claim the
@@ -61,6 +64,9 @@ enum PinkhaNativeFootnoteNavigation {
     static func entry(anchor: PinkhaSemanticTextAnchor,
                       from editor: EditorPageController) async throws -> PinkhaFootnoteProjection.Entry? {
         let model = try mountedModel(editor)
+        guard let owner = model.pinkhaOriginalWriteOwner else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         let document = model.document
         let objectID = document.objectId
         let spaceID = document.spaceId
@@ -68,9 +74,10 @@ enum PinkhaNativeFootnoteNavigation {
             throw PinkhaNativeFootnoteNavigationError.wrongDocument
         }
         try Task.checkCancellation()
-        let snapshot = try await PinkhaNativeExportSnapshot.capture(document: document, forNavigation: true)
+        let snapshot = try await PinkhaNativeExportSnapshot.capture(document: document, forNavigation: true,
+                                                                     nativeOwner: owner)
         try Task.checkCancellation()
-        try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID)
+        try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
         guard snapshot.spaceID == spaceID, snapshot.objectID == objectID else {
             throw PinkhaNativeFootnoteNavigationError.wrongDocument
         }
@@ -95,8 +102,9 @@ enum PinkhaNativeFootnoteNavigation {
     }
 
     private static func ensureMounted(_ editor: EditorPageController, model: any EditorPageViewModelProtocol,
-                                      objectID: String, spaceID: String) throws {
+                                      objectID: String, spaceID: String, owner: EditorDocumentWriteOwner) throws {
         guard editor.viewIfLoaded?.window != nil, editor.viewModel === model,
+              editor.viewModel.pinkhaOriginalWriteOwner === owner,
               editor.viewModel.document.objectId == objectID,
               editor.viewModel.document.spaceId == spaceID else {
             throw PinkhaNativeFootnoteNavigationError.detachedEditor
