@@ -51,6 +51,13 @@ final class EditorPageModuleAssembly: EditorPageModuleAssemblyProtocol {
         let state = buildStateModel(data: data, document: preparedDocument,
             serviceDependencies: serviceDependencies, output: output,
             showHeader: showHeader, torahSession: torahSession)
+        do {
+            try state.model.bindPinkhaOriginalWriteOwner(owner)
+        } catch EditorDocumentWriteError.rejected(.unqualifiedDispatch) {
+            // The managed provider can own its native lifetime without an
+            // original RPC source binding. Keep its original renderer usable;
+            // downstream authoring remains unavailable for that writer.
+        }
         try owner.validateDocument(preparedDocument)
         return state
     }
