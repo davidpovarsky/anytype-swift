@@ -17,6 +17,7 @@ final class PinkhaResearchWorkspaceModel {
     let insertSource: (TorahSourceTransfer) async throws -> Void
     let openQuestion: (PinkhaOpenQuestion) -> Void
     let openDocument: (TorahRelatedDocument) -> Void
+    private let retentionPolicy: ((TorahSourceTransfer) -> Bool)?
 
     private(set) var sources: [PinkhaCollectedSource] = []
     private(set) var questions: [PinkhaOpenQuestion] = []
@@ -30,7 +31,10 @@ final class PinkhaResearchWorkspaceModel {
     var searchText = ""
     var groupFilter = ""
     var showsResolved = false
+    var pendingTransfer: TorahSourceTransfer?
     private var loadGeneration = UUID()
+    private var dropGeneration = UUID()
+    private var relatedGeneration = UUID()
 
     init(repository: PinkhaResearchRepository, inspectorRepository: TorahInspectorRepository,
          canEdit: @escaping () -> Bool, availableSources: @escaping () -> [TorahAssociationItem],
@@ -39,7 +43,8 @@ final class PinkhaResearchWorkspaceModel {
          openRelated: @escaping (TorahInspectorSelection) -> Void,
          insertSource: @escaping (TorahSourceTransfer) async throws -> Void,
          openQuestion: @escaping (PinkhaOpenQuestion) -> Void,
-         openDocument: @escaping (TorahRelatedDocument) -> Void) {
+         openDocument: @escaping (TorahRelatedDocument) -> Void,
+         retentionPolicy: ((TorahSourceTransfer) -> Bool)? = nil) {
         self.repository = repository
         self.inspectorRepository = inspectorRepository
         self.canEdit = canEdit
@@ -51,6 +56,7 @@ final class PinkhaResearchWorkspaceModel {
         self.insertSource = insertSource
         self.openQuestion = openQuestion
         self.openDocument = openDocument
+        self.retentionPolicy = retentionPolicy
     }
 
     var groups: [String] { Array(Set(sources.map(\.group).filter { !$0.isEmpty })).sorted() }
@@ -79,6 +85,19 @@ final class PinkhaResearchWorkspaceModel {
         sources.first { $0.id == selectedSourceID } ?? sources.first
     }
 
+    func prepareSourceDrop() -> UUID? {
+        guard canEdit(), !isSaving, pendingTransfer == nil else { return nil }
+        dropGeneration = UUID()
+        return dropGeneration
+    }
+
+    func receiveSourceDrop(_ transfer: TorahSourceTransfer, generation: UUID) {
+        guard dropGeneration == generation, canEdit(), pendingTransfer == nil else { return }
+        pendingTransfer = transfer
+    }
+
+    func cancelPendingSourceDrop() { dropGeneration = UUID() }
+
     func reload() async {
         let generation = UUID()
         loadGeneration = generation
@@ -101,16 +120,21 @@ final class PinkhaResearchWorkspaceModel {
     }
 
     func reloadRelated(force: Bool = false) async {
-        guard let source = activeSource else { related = nil; relatedError = nil; return }
+        let generation = UUID()
+        relatedGeneration = generation
+        guard let source = activeSource else {
+            related = nil; relatedError = nil; relatedIsLoading = false
+            return
+        }
         let sourceID = source.id
         related = nil
         relatedError = nil
         relatedIsLoading = true
-        defer { if activeSource?.id == sourceID { relatedIsLoading = false } }
+        defer { if relatedGeneration == generation { relatedIsLoading = false } }
         do {
             let snapshot = try await inspectorRepository.relatedDocuments(for: source.selection, forceRefresh: force)
             try Task.checkCancellation()
-            guard activeSource?.id == sourceID else { return }
+            guard relatedGeneration == generation, activeSource?.id == sourceID else { return }
             // A current-Space view never expands another Space's results.
             guard snapshot.documents.allSatisfy({ $0.spaceID == repository.spaceID }) else {
                 throw PinkhaResearchError.invalidScope
@@ -118,19 +142,25 @@ final class PinkhaResearchWorkspaceModel {
             related = snapshot
         } catch is CancellationError {
         } catch {
-            guard activeSource?.id == sourceID else { return }
+            guard relatedGeneration == generation, activeSource?.id == sourceID else { return }
             relatedError = error
         }
     }
 
     func collect(_ item: TorahAssociationItem) async {
         await mutate {
-            _ = try await self.repository.collect(PinkhaCollectedSource(association: item))
+            let retained = self.retainedExcerpt(from: item)
+            let excerpt = retained.flatMap { self.canRetainExcerpt($0) ? $0 : nil }
+            _ = try await self.repository.collect(PinkhaCollectedSource(association: item,
+                excerpt: excerpt, permitsExcerptRetention: excerpt != nil))
         }
     }
 
     func collect(_ transfer: TorahSourceTransfer, permitsExcerptRetention: Bool) async {
         await mutate {
+            guard !permitsExcerptRetention || self.canRetainExcerpt(transfer) else {
+                throw PinkhaResearchError.excerptRetentionNotAllowed
+            }
             let item = TorahAssociationItem(kind: .ref, role: .context,
                 providerID: transfer.providerID, externalID: transfer.canonicalRef,
                 canonicalKey: transfer.canonicalRef, labelHe: transfer.hebrewRef ?? "",
@@ -139,6 +169,35 @@ final class PinkhaResearchWorkspaceModel {
                 association: item, excerpt: permitsExcerptRetention ? transfer : nil,
                 permitsExcerptRetention: permitsExcerptRetention))
         }
+    }
+
+    /// Provider policy can explicitly permit or deny retention. Until the host
+    /// supplies that capability, only an exact excerpt already retained by the
+    /// original native quote action may be retained again. Consent alone is not
+    /// treated as a provider permission, and a license label is never guessed.
+    func canRetainExcerpt(_ transfer: TorahSourceTransfer) -> Bool {
+        if let retentionPolicy { return retentionPolicy(transfer) }
+        return availableSources().contains { item in
+            guard let stored = retainedExcerpt(from: item) else { return false }
+            return stored.providerID.utf8.elementsEqual(transfer.providerID.utf8)
+                && stored.canonicalRef.utf8.elementsEqual(transfer.canonicalRef.utf8)
+                && stored.text.utf8.elementsEqual(transfer.text.utf8)
+                && Data((stored.versionTitle ?? "").utf8) == Data((transfer.versionTitle ?? "").utf8)
+                && Data((stored.license ?? "").utf8) == Data((transfer.license ?? "").utf8)
+        }
+    }
+
+    private func retainedExcerpt(from item: TorahAssociationItem) -> TorahSourceTransfer? {
+        guard item.kind == .ref, item.role == .sourceQuote,
+              let metadata = item.customMetadata, let text = metadata["snapshotText"], !text.isEmpty else {
+            return nil
+        }
+        func value(_ key: String) -> String? { metadata[key].flatMap { $0.isEmpty ? nil : $0 } }
+        return TorahSourceTransfer(providerID: item.providerID, canonicalRef: item.canonicalKey,
+            hebrewRef: item.labelHe.isEmpty ? nil : item.labelHe, sectionRef: value("sectionRef"),
+            text: text, versionTitle: value("versionTitle"), license: value("license"),
+            direction: value("direction"), rawProviderPayload: item.providerPayload ?? "{}",
+            retrievedAt: item.createdAt ?? item.updatedAt ?? Date())
     }
 
     func remove(_ source: PinkhaCollectedSource) async {

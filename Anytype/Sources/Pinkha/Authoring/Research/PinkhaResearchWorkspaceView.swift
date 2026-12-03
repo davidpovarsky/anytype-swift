@@ -1,6 +1,7 @@
 import SwiftUI
 import PinkhaKit
 import TorahInspectorCore
+import UniformTypeIdentifiers
 
 /// Presented from the existing editor. Home, Spaces, collections and object types remain native.
 struct PinkhaResearchWorkspaceView: View {
@@ -49,6 +50,15 @@ struct PinkhaResearchWorkspaceView: View {
                     await model.reload()
                     await model.reloadRelated(force: true)
                 }
+                .onDrop(of: [UTType.torahSource.identifier], isTargeted: nil) { providers in
+                    guard let generation = model.prepareSourceDrop() else { return false }
+                    TorahSourceTransfer.decode(providers) { [weak model] transfer in
+                        Task { @MainActor [weak model] in
+                            model?.receiveSourceDrop(transfer, generation: generation)
+                        }
+                    }
+                    return true
+                }
             }
             .background(Color.Background.primary)
             .navigationTitle(tr("לימוד וכתיבה", "Study workspace"))
@@ -87,8 +97,12 @@ struct PinkhaResearchWorkspaceView: View {
                 PinkhaSourceComparisonView(sources: model.sources, repository: model.inspectorRepository,
                                           openSource: model.openSource)
             }
+            .sheet(item: $model.pendingTransfer) { transfer in
+                PinkhaResearchSourceCaptureView(transfer: transfer, model: model)
+            }
             .task { await model.reload() }
             .task(id: model.activeSource?.id) { await model.reloadRelated() }
+            .onDisappear { model.cancelPendingSourceDrop() }
             .accessibilityIdentifier("pinkha-research-workspace")
         }
     }
@@ -264,17 +278,22 @@ struct PinkhaResearchWorkspaceView: View {
 
     private var sourcePicker: some View {
         NavigationStack {
-            List(model.availableSources().filter { $0.kind == .ref }) { source in
-                Button {
-                    Task {
-                        await model.collect(source)
-                        if model.error == nil { showsSourcePicker = false }
-                    }
-                } label: {
-                    AnytypeText(he && !source.labelHe.isEmpty ? source.labelHe : source.labelEn ?? source.canonicalKey,
-                                style: .bodyRegular)
+            List {
+                if let error = model.error {
+                    Section { researchError(error) }
                 }
-                .disabled(!model.canEdit() || model.isSaving)
+                ForEach(model.availableSources().filter { $0.kind == .ref }) { source in
+                    Button {
+                        Task {
+                            await model.collect(source)
+                            if model.error == nil { showsSourcePicker = false }
+                        }
+                    } label: {
+                        AnytypeText(he && !source.labelHe.isEmpty ? source.labelHe : source.labelEn ?? source.canonicalKey,
+                                    style: .bodyRegular)
+                    }
+                    .disabled(!model.canEdit() || model.isSaving)
+                }
             }
             .navigationTitle(tr("איסוף מקור", "Collect a source"))
             .toolbar {
