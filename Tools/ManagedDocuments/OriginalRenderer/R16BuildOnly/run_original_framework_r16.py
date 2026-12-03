@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """SOURCE ONLY: one root-admitted reconstruction of the original c629 build.
 
-Only the exact two retained A2UI bodies may be restored after admission. No source
-checkout, resolver, test, Simulator, cleanup, retry, or native producer.
+The historical main remains build-only. Its deadline-aware original ownership,
+inventory and resource helpers are also reused by the closed complete UIKit
+adapter. Only the two exact retained A2UI bodies may be restored after admission;
+neither entry performs a source checkout, resolver, cleanup or native producer.
 """
 from pathlib import Path, PurePosixPath
 import argparse, datetime, fcntl, hashlib, json, os, platform, plistlib, pwd, resource, shutil, signal, stat, subprocess, time, traceback, zipfile
@@ -25,14 +27,27 @@ ENV['CFFIXED_USER_HOME'] = '/Users/m1/validation/pinkha-managed-p1-a1076ca/packa
 ENV['PINKHA_ANY_NATIVE_ARTIFACT'] = 'verified-unified-managed-v1'
 ENV['GIT_OPTIONAL_LOCKS'] = '0'
 
+# Explicit source bindings; original CLI defaults remain the retained c629 route.
+PROJECT_DIRECTORY = 'PinkhaAnyOriginalEditor.xcodeproj'
+NATIVE_LIBRARY_RELATIVE_PATH = 'Dependencies/ManagedMiddleware/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib'
+ACTIVE_DEADLINE = None
+OBSERVATION_ENV = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C"}
+FINAL_RECEIPT_RESERVE_SECONDS = 15
+MAX_DRAIN_SECONDS = 30
+POST_DRAIN_OBSERVATION_SECONDS = 32
+
+
 def utc():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 def sha(path):
+    require_time(ACTIVE_DEADLINE)
     h = hashlib.sha256()
     with path.open('rb') as stream:
         for data in iter(lambda: stream.read(1 << 20), b''):
+            require_time(ACTIVE_DEADLINE)
             h.update(data)
+    require_time(ACTIVE_DEADLINE)
     return h.hexdigest()
 
 def write(path, value):
@@ -41,7 +56,9 @@ def write(path, value):
     temporary.replace(path)
 
 def command(argv, timeout=30, cwd=ROOT):
-    p = subprocess.run(argv, cwd=cwd, env=ENV, capture_output=True, text=True, timeout=timeout)
+    require_time(ACTIVE_DEADLINE)
+    p = subprocess.run(argv, cwd=cwd, env=ENV, capture_output=True, text=True, timeout=bounded_timeout(ACTIVE_DEADLINE, timeout))
+    require_time(ACTIVE_DEADLINE)
     if p.returncode:
         raise RuntimeError(f'{argv[0]} exited {p.returncode}: {p.stderr[-2000:]}')
     return p.stdout
@@ -142,6 +159,90 @@ def verify_file_row(row, roots, owners=(501,)):
     return str(p)
 
 
+class OwnedDeadlineExpired(RuntimeError):
+    pass
+
+
+def require_time(deadline):
+    if deadline is not None and time.monotonic() >= deadline:
+        raise OwnedDeadlineExpired("owned-absolute-deadline-exhausted")
+
+
+def bounded_timeout(deadline, maximum):
+    if deadline is None:
+        return maximum
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise OwnedDeadlineExpired("owned-absolute-deadline-exhausted")
+    return min(maximum, remaining)
+
+
+def earlier_deadline(first, second):
+    return second if first is None else first if second is None else min(first, second)
+
+
+def resources(budget, tracker, reason, maximum_rss, deadline=None):
+    """Original bounded OS observations; only owned live PIDs enter RSS totals."""
+    result = {"utc": utc(), "ownedDiskBudget": budget.observe(reason, deadline),
+              "absoluteDeadlineMonotonic": deadline, "observationComplete": True}
+    for name, argv in (
+        ("memory", ["/usr/bin/memory_pressure", "-Q"]),
+        ("swap", ["/usr/sbin/sysctl", "vm.swapusage"]),
+    ):
+        try:
+            p = subprocess.run(argv, capture_output=True, text=True, timeout=bounded_timeout(deadline, 5),
+                               env=OBSERVATION_ENV)
+            require_time(deadline)
+            result[name] = {"exit": p.returncode, "output": p.stdout[-1500:]}
+        except Exception as error:
+            result[name] = {"error": type(error).__name__}
+            result["observationComplete"] = False
+    result["ownedRSSBytes"] = 0
+    if tracker is not None:
+        try:
+            _, live = tracker.observe(deadline)
+            if live:
+                pids = {r["pid"] for r in live}
+                p = subprocess.run(["/bin/ps", "-o", "pid=,rss=", "-p",
+                                    ",".join(str(n) for n in sorted(pids))],
+                                   capture_output=True, text=True, timeout=bounded_timeout(deadline, 5),
+                                   env=OBSERVATION_ENV)
+                require_time(deadline)
+                # A process may exit between identity and RSS observations.
+                require(p.returncode in (0, 1), "owned-rss-observation-unavailable")
+                seen = set()
+                total = 0
+                for line in p.stdout.splitlines():
+                    require_time(deadline)
+                    fields = line.split()
+                    require(len(fields) == 2 and all(x.isdecimal() for x in fields),
+                            "owned-rss-row-unparseable")
+                    pid, rss = map(int, fields)
+                    require(pid in pids and pid not in seen, "owned-rss-scope-changed")
+                    seen.add(pid)
+                    total += rss * 1024
+                result["ownedRSSBytes"] = total
+                result["ownedRSSPIDs"] = sorted(seen)
+        except BaseException as error:
+            result["ownedRSSObservationError"] = {"type": type(error).__name__, "message": str(error)[:1200]}
+            result["observationComplete"] = False
+    result["deadlineExpired"] = deadline is not None and time.monotonic() >= deadline
+    result["maximumOwnedRSSBytes"] = maximum_rss
+    return result
+
+
+def require_resources(value):
+    require(value.get("observationComplete", True) and not value.get("deadlineExpired", False),
+            "resource-observation-incomplete-or-deadline-exhausted")
+    require(value["ownedDiskBudget"]["state"] == "WITHIN_ADMITTED_BOUNDS",
+            "owned-disk-observation-or-budget-refused")
+    require(value["memory"].get("exit") == 0 and value["swap"].get("exit") == 0,
+            "current-memory-or-swap-observation-unavailable")
+    require(value["ownedRSSBytes"] <= value["maximumOwnedRSSBytes"],
+            "owned-process-family-memory-ceiling-exceeded")
+
+
+
 def read_admission():
     parser = argparse.ArgumentParser()
     parser.add_argument('--admission', required=True)
@@ -198,17 +299,23 @@ def read_admission():
     return a, inventory, hashlib.sha256(raw).hexdigest()
 
 
-def process_snapshot():
+def process_snapshot(deadline=None):
     # Only identity, parent/group, state and basename; never arguments or env.
-    env = dict(ENV, LC_ALL='C')
+    env = dict(OBSERVATION_ENV, LC_ALL='C')
     p = subprocess.run(['/bin/ps', '-axo', 'pid=,ppid=,pgid=,uid=,lstart=,stat=,comm='],
-                       capture_output=True, text=True, timeout=5, env=env)
+                       capture_output=True, text=True, timeout=bounded_timeout(deadline, 5), env=env)
+    require_time(deadline)
     require(p.returncode == 0 and len(p.stdout.encode()) <= 4 * 1024 * 1024,
             'bounded-process-observation-unavailable')
     rows = {}
     for line in p.stdout.splitlines():
+        require_time(deadline)
         f = line.split(None, 10)
-        require(len(f) == 11 and all(x.isdecimal() for x in f[:4]), 'process-row-unparseable')
+        # Darwin can render unrelated system UIDs as signed decimal (for example -2).
+        # Parsing is observation only; owned groups and descendants still require UID501.
+        require(len(f) == 11 and all(x.isdecimal() for x in f[:3]) and
+                (f[3].isdecimal() or (f[3].startswith('-') and f[3][1:].isdecimal())),
+                'process-row-unparseable')
         pid, ppid, pgid, uid = map(int, f[:4])
         rows[pid] = {'pid': pid, 'ppid': ppid, 'pgid': pgid, 'uid': uid,
                      'start': ' '.join(f[4:9]), 'state': f[9], 'basename': Path(f[10]).name}
@@ -226,7 +333,7 @@ def build_rows(rows):
 
 class OwnedBuildProcesses:
     """Retain observed descendants of this newly created session, including reparenting."""
-    def __init__(self, child, started_utc):
+    def __init__(self, child, started_utc, deadline=None):
         self.child = child
         self.pgid = child.pid
         self.started = datetime.datetime.fromisoformat(started_utc).timestamp()
@@ -236,14 +343,19 @@ class OwnedBuildProcesses:
         self.origins = {}
         self.observation_count = 0
         self.omitted_observations = 0
+        self.deadline = deadline
+        require_time(deadline)
         require(os.getpgid(child.pid) == self.pgid, 'original-new-session-not-observed')
 
-    def observe(self):
-        rows = process_snapshot()
+    def observe(self, deadline=None):
+        deadline = earlier_deadline(self.deadline, deadline)
+        require_time(deadline)
+        rows = process_snapshot(deadline)
         live = {pid: rows[pid] for pid, old in self.known.items()
                 if pid in rows and process_identity(rows[pid]) == process_identity(old)}
         # Popen's start_new_session is original ownership evidence for this group.
         for row in rows.values():
+            require_time(deadline)
             if row['pgid'] == self.pgid:
                 parts = row['start'].split()
                 month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].index(parts[1]) + 1
@@ -257,6 +369,7 @@ class OwnedBuildProcesses:
         while changed:
             changed = False
             for row in rows.values():
+                require_time(deadline)
                 if row['pid'] not in live and row['ppid'] in live:
                     require(row['uid'] == 501, 'owned-descendant-uid-changed')
                     live[row['pid']] = row
@@ -264,10 +377,12 @@ class OwnedBuildProcesses:
                         'parent': live[row['ppid']]})
                     changed = True
         for pid, row in live.items():
+            require_time(deadline)
             if pid in self.known and process_identity(self.known[pid]) != process_identity(row):
                 raise RuntimeError('owned-pid-start-identity-changed')
             self.known.setdefault(pid, row)
         current = [x for x in live.values() if not x['state'].startswith('Z')]
+        require_time(deadline)
         self.observation_count += 1
         observation = {'utc': utc(), 'live': current}
         if len(self.observations) >= 64:
@@ -277,56 +392,92 @@ class OwnedBuildProcesses:
         require(len(self.known) <= 2048 and len(current) <= 256, 'owned-process-receipt-bound')
         return rows, current
 
-    def signal_live(self, sig, label):
-        rows, live = self.observe()
+    def signal_live(self, sig, label, deadline=None):
+        deadline = earlier_deadline(self.deadline, deadline)
+        rows, live = self.observe(deadline)
         group = [x for x in live if x['pgid'] == self.pgid]
         if group:
             require(all(x['pid'] in self.known and
                         process_identity(x) == process_identity(self.known[x['pid']]) for x in group),
                     'unowned-session-member')
             try:
+                require_time(deadline)
                 os.killpg(self.pgid, sig)
                 self.actions.append({'signal': label, 'processGroup': self.pgid, 'members': group})
             except ProcessLookupError:
                 pass
         for old in live:
+            require_time(deadline)
             if old['pgid'] == self.pgid:
                 continue
             # An observed child may detach/reparent. It remains eligible only
             # while its retained PID+UID+start tuple still matches right now.
-            current = process_snapshot().get(old['pid'])
+            current = process_snapshot(deadline).get(old['pid'])
             if current is None or process_identity(current) != process_identity(old):
                 continue
             require(current['pid'] != os.getpid() and current['uid'] == 501,
                     'foreign-or-runner-process-refused')
             try:
+                require_time(deadline)
                 os.kill(current['pid'], sig)
                 self.actions.append({'signal': label, 'retainedDescendant': current})
             except ProcessLookupError:
                 pass
 
     def drain(self):
-        # Original bounded TERM20/KILL10 sequence, including after leader exit.
-        for sig, seconds, label in ((signal.SIGTERM, 20, 'TERM'), (signal.SIGKILL, 10, 'KILL')):
-            self.child.poll()
-            _, live = self.observe()
-            if not live:
-                break
-            self.signal_live(sig, label)
-            until = time.monotonic() + seconds
-            while time.monotonic() < until:
+        # Both passes, every final identity snapshot, and sleeps consume ONE
+        # absolute window. Expiry never triggers an extra confirming snapshot.
+        began = time.monotonic()
+        deadline = earlier_deadline(self.deadline, began + MAX_DRAIN_SECONDS)
+        live = list(self.known.values())
+        errors = []
+        cleared = False
+        try:
+            require(self.deadline is not None, 'absolute-drain-deadline-required')
+            require_time(deadline)
+            for sig, end_offset, label in ((signal.SIGTERM, 20, 'TERM'), (signal.SIGKILL, 30, 'KILL')):
+                until = min(deadline, began + end_offset)
+                require_time(until)
                 self.child.poll()
-                _, live = self.observe()
+                _, live = self.observe(until)
                 if not live:
+                    cleared = self.child.returncode is not None
                     break
-                time.sleep(0.2)
-        self.child.poll()
-        _, live = self.observe()
-        return {'ownedGroupAndObservedDescendantsGone': not live and self.child.returncode is not None,
+                self.signal_live(sig, label, until)
+                while time.monotonic() < until:
+                    self.child.poll()
+                    _, live = self.observe(until)
+                    if not live:
+                        cleared = self.child.returncode is not None
+                        break
+                    remaining = until - time.monotonic()
+                    if remaining > 0:
+                        time.sleep(min(0.2, remaining))
+                if cleared:
+                    break
+            if not cleared:
+                require_time(deadline)
+                self.child.poll()
+                _, live = self.observe(deadline)
+                cleared = not live and self.child.returncode is not None
+        except BaseException as error:
+            errors.append({'type': type(error).__name__, 'message': str(error)[:1200]})
+            cleared = False
+        expired = time.monotonic() >= deadline
+        if expired:
+            cleared = False
+            if not errors:
+                errors.append({'type': 'OwnedDeadlineExpired', 'message': 'Final drain observation deadline exhausted.'})
+        return {'ownedGroupAndObservedDescendantsGone': cleared,
                 'remaining': live, 'known': list(self.known.values()),
                 'observations': self.observations, 'observationCount': self.observation_count,
                 'omittedIntermediateObservations': self.omitted_observations,
                 'origins': self.origins, 'actions': self.actions,
+                'absoluteDeadlineMonotonic': deadline,
+                'deadlineExpired': expired,
+                'remainingIdentityUnresolved': not cleared,
+                'errors': errors,
+                'resourceHandbackEligible': cleared and not errors,
                 'ownershipLimit': 'Original new session and directly observed descendant chains only; no daemon-name ownership inference'}
 
 
@@ -388,16 +539,16 @@ def verify_current_inventory(inventory, include_cache=False, *, snapshot_deadlin
             'bounded-current-input-inventory-required')
     for row in files:
         verify_file_row(row, [ROOT])
-    generated = json.loads((ROOT / 'PinkhaAnyOriginalEditor.xcodeproj/pro02-input.json').read_text())
+    generated = json.loads((ROOT / (PROJECT_DIRECTORY + '/pro02-input.json')).read_text())
     minimum = {str(ROOT / x['path']) for x in generated['declaredInputFiles']}
-    minimum |= {str(ROOT / 'PinkhaAnyOriginalEditor.xcodeproj' / x) for x in
+    minimum |= {str(ROOT / PROJECT_DIRECTORY / x) for x in
                 ['pro02-input.json', 'project.pbxproj', 'ProbeHost-Info.plist',
                  'project.xcworkspace/contents.xcworkspacedata',
                  'xcshareddata/xcschemes/PinkhaAnyOriginalEditor.xcscheme',
                  'project.xcworkspace/xcshareddata/swiftpm/Package.resolved']}
-    minimum.add(str(ROOT / 'Dependencies/ManagedMiddleware/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib'))
+    minimum.add(str(ROOT / NATIVE_LIBRARY_RELATIVE_PATH))
     require(minimum <= {x['path'] for x in files}, 'declared-original-input-missing-from-inventory')
-    pins = json.loads((ROOT / 'PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved').read_text())['pins']
+    pins = json.loads((ROOT / (PROJECT_DIRECTORY + '/project.xcworkspace/xcshareddata/swiftpm/Package.resolved')).read_text())['pins']
     wanted = {x['identity']: x['state']['revision'] for x in pins}
     checkouts = inventory['packageCheckouts']
     require({x['identity'] for x in checkouts} == set(wanted) and len(checkouts) == len(wanted),
@@ -590,8 +741,8 @@ def restore_exact_a2ui(result, persist):
     require(generator.resolve() == generator and generator.is_file() and
             generator.stat().st_uid == 501 and generator.stat().st_size == 171168 and
             sha(generator) == A2UI_GENERATOR_SHA, 'original-a2ui-generator-body-changed')
-    require(sha(ROOT / 'PinkhaAnyOriginalEditor.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') == LOCK and
-            sha(ROOT / 'Dependencies/ManagedMiddleware/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib') == NATIVE,
+    require(sha(ROOT / (PROJECT_DIRECTORY + '/project.xcworkspace/xcshareddata/swiftpm/Package.resolved')) == LOCK and
+            sha(ROOT / NATIVE_LIBRARY_RELATIVE_PATH) == NATIVE,
             'original-lock-or-native-changed-before-restoration')
     outputs = {item['output']['path']: item['output'] for item in old['commands']}
     require(set(outputs) == {str(a2ui_destination(row)) for row in A2UI_OUTPUTS},
@@ -647,126 +798,146 @@ def restore_exact_a2ui(result, persist):
         raise
 
 
-def wait_owned_build(argv, log, result, budget, allowed_foreign):
-    """One original build, with the original bounded owned drain after every exit."""
-    child = None
-    tracker = None
+def wait_owned_build(argv, log, result, budget, allowed_foreign, *,
+                     maximum_work_seconds=1800, role='build',
+                     work_reserve_seconds=DRAIN_RESERVE_SECONDS, stop=None):
+    """One closed original phase; original534 absolute drain semantics."""
+    require(role in ('build', 'test', 'preflight', 'postflight'), 'closed-original-phase-required')
+    limit = {'build': 1800, 'test': 900, 'preflight': 180, 'postflight': 180}[role]
+    require(0 < maximum_work_seconds <= limit and work_reserve_seconds >= DRAIN_RESERVE_SECONDS,
+            'original-phase-work-or-drain-bound')
+    absolute_deadline = budget.absolute_deadline
+    observation_deadline = absolute_deadline - FINAL_RECEIPT_RESERVE_SECONDS
+    child = tracker = None
     errors, samples = [], []
     timed_out = False
-    began = time.monotonic()
-    stop = {'signal': None}
+    phase_began = time.monotonic()
+    command_began = None
+    if stop is None:
+        stop = {'signal': None}
     old_handlers = {}
-    process_receipt = None
+    previous_drains_known = result.get('ownedDrainKnown', True)
 
     def receive(sig, frame):
-        stop['signal'] = sig
+        if stop['signal'] is None:
+            stop['signal'] = sig
+            signal.alarm(0)
 
     def sample(reason):
-        value = observed_resources(health, budget, reason)
-        samples.append(value)
-        require_resource_observation(value)
-        require('processObservationError' not in value and
-                value.get('memory', {}).get('exit') == 0 and value.get('swap', {}).get('exit') == 0,
-                'current-original-resource-observation-unavailable')
-        rows = process_snapshot()
+        deadline = min(observation_deadline, time.monotonic() + POST_DRAIN_OBSERVATION_SECONDS)
+        require_time(deadline)
+        rows = process_snapshot(deadline)
         owned = tracker.known if tracker is not None else {}
         foreign = [x for x in build_rows(rows) if x['pid'] not in owned or
                    process_identity(x) != process_identity(owned[x['pid']])]
         require(all(process_identity(x) in allowed_foreign for x in foreign),
                 'new-unreviewed-peer-build-phase')
-        if log.exists():
-            with log.open('r', errors='replace') as stream:
-                broad = [line.strip() for line in stream
-                         if line.startswith('SwiftCompile ') and "in target 'PinkhaAnyOriginalEditor'" in line]
-            # Missing original intermediates are the explicit admitted mode.
-            # Record actual rebuilding; never convert it into a passed test.
-            result['originalFrameworkCompileLinesObserved'] = len(broad)
-            result['originalFrameworkRecompileObserved'] = bool(broad)
+        value = resources(budget, tracker, reason, budget.maximum_rss, deadline)
+        samples.append(value)
+        require_resources(value)
+        require_time(deadline)
         result['lastResourceObservation'] = value
         result['ownedGrowthBytes'] = value['ownedDiskBudget'].get('ownedGrowthBytes')
         write(EVIDENCE / 'result.json', result)
 
     try:
-        for sig in (signal.SIGTERM, signal.SIGINT):
+        for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP, signal.SIGALRM):
             old_handlers[sig] = signal.signal(sig, receive)
-        sample('before-owned-build')
-        remaining = budget.deadline - time.time() - DRAIN_RESERVE_SECONDS
-        require(remaining > 0, 'owned-deadline-exhausted-before-build')
-        maximum = min(1800, remaining)  # Original R15 command bound is unchanged.
+        sample('before-owned-' + role)
+        require(stop['signal'] is None, 'cancelled-before-original-phase')
+        remaining = absolute_deadline - time.monotonic() - work_reserve_seconds
+        maximum = min(maximum_work_seconds, remaining)
+        require(maximum > 0, 'owned-deadline-exhausted-before-original-phase')
+        require(role not in result.get('roleInvocations', {}), 'original-phase-may-not-be-retried')
         with log.open('xb') as stream:
             started = utc()
+            command_began = time.monotonic()
             child = subprocess.Popen(argv, cwd=ROOT, env=ENV, stdin=subprocess.DEVNULL,
                                      stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
-            result['ownedBuildStarted'] = True
+            result.setdefault('roleInvocations', {})[role] = {
+                'pid': child.pid, 'startedUTC': started, 'commandTimeoutSeconds': maximum}
             result['ownedDrainKnown'] = False
-            result['compilePID'] = child.pid
-            tracker = OwnedBuildProcesses(child, started)
+            if role == 'build':
+                result['ownedBuildStarted'] = True
+                result['compilePID'] = child.pid
+                result['compileStartedUTC'] = started
+                result['buildInvocations'] = result.get('buildInvocations', 0) + 1
+            elif role == 'test':
+                result['ownedTestStarted'] = True
+                result['testPID'] = child.pid
+                result['testStartedUTC'] = started
+                result['testInvocations'] = result.get('testInvocations', 0) + 1
+            else:
+                result['verificationInvocations'] = result.get('verificationInvocations', 0) + 1
+            tracker = OwnedBuildProcesses(child, started, observation_deadline)
             tracker.observe()
             result['ownedProcessGroup'] = child.pid
-            result['compileStartedUTC'] = started
             write(EVIDENCE / 'result.json', result)
             next_resource = time.monotonic() + 10
             while True:
                 tracker.observe()
                 code = child.poll()
-                if code is not None:
-                    break
                 if stop['signal'] is not None:
                     raise RuntimeError('owned-controller-stop-requested:' + str(stop['signal']))
-                if time.monotonic() - began > maximum:
+                if time.monotonic() - command_began > maximum:
                     timed_out = True
-                    raise RuntimeError('bounded-build-only-phase-timeout')
+                    raise RuntimeError('bounded-original-phase-timeout:' + role)
+                if code is not None:
+                    break
                 if time.monotonic() >= next_resource:
-                    sample('during-owned-build')
+                    sample('during-owned-' + role)
                     next_resource = time.monotonic() + 10
                 time.sleep(1)
             stream.flush(); os.fsync(stream.fileno())
     except BaseException as error:
-        errors.append({'stage': 'owned-build', 'type': type(error).__name__, 'message': str(error)[:1200]})
+        errors.append({'stage': 'owned-' + role, 'type': type(error).__name__,
+                       'message': str(error)[:1200]})
     finally:
-        drain = {'ownedGroupAndObservedDescendantsGone': child is None, 'remaining': [], 'actions': []}
+        drain = {'ownedGroupAndObservedDescendantsGone': child is None,
+                 'remaining': [], 'actions': [], 'errors': [],
+                 'resourceHandbackEligible': child is None}
         if tracker is not None:
-            try:
-                drain = tracker.drain()
-            except BaseException as error:
-                drain.update(ownedGroupAndObservedDescendantsGone=False, known=list(tracker.known.values()),
-                             origins=tracker.origins, observations=tracker.observations, actions=tracker.actions,
-                             remainingIdentityUnresolved=True)
-                errors.append({'stage': 'owned-drain', 'type': type(error).__name__, 'message': str(error)[:1200]})
+            drain = tracker.drain()
         elif child is not None:
-            # No unproven PID/name fallback. A missing identity is a failed
-            # handback requiring root reconciliation, never a successful drain.
-            drain['ownedGroupAndObservedDescendantsGone'] = False
-            drain['remainingIdentityUnresolved'] = True
+            drain.update(ownedGroupAndObservedDescendantsGone=False,
+                         resourceHandbackEligible=False, remainingIdentityUnresolved=True)
             errors.append({'stage': 'owned-drain', 'type': 'IdentityUnavailable',
-                           'message': 'new child created but owned identity tracker unavailable'})
+                           'message': 'Original child exists without verified identity; no PID/name fallback.'})
         try:
-            sample('after-owned-drain')
+            sample('after-owned-' + role + '-drain')
         except BaseException as error:
-            errors.append({'stage': 'post-drain-observation', 'type': type(error).__name__, 'message': str(error)[:1200]})
+            errors.append({'stage': 'post-drain-observation', 'type': type(error).__name__,
+                           'message': str(error)[:1200]})
         for sig, handler in old_handlers.items():
             signal.signal(sig, handler)
-        result['ownedDrainKnown'] = drain['ownedGroupAndObservedDescendantsGone']
+        result['ownedDrainKnown'] = previous_drains_known and drain['ownedGroupAndObservedDescendantsGone']
+        result.setdefault('ownedPhaseDrains', {})[role] = drain
         result['ownedProcessDrain'] = drain
-        process_receipt = {'schema': 'pro02-original-renderer-reconstruction-owned-build/1',
+        receipt = {'schema': 'pro02-original-renderer-owned-phase/1', 'role': role,
             'command': argv, 'pid': child.pid if child is not None else None,
             'processGroup': tracker.pgid if tracker is not None else None,
             'exitCode': child.poll() if child is not None else None,
-            'seconds': time.monotonic() - began, 'timedOut': timed_out,
+            'seconds': time.monotonic() - phase_began, 'timedOut': timed_out,
             'controllerSignal': stop['signal'], 'errors': errors, 'drain': drain,
-            'resourceSamples': samples, 'logSHA256': sha(log) if log.is_file() else None}
-        write(EVIDENCE / 'owned-build-process.json', process_receipt)
-    return process_receipt
-
+            'absoluteDeadlineMonotonic': absolute_deadline,
+            'resourceSamples': samples, 'logPath': str(log),
+            'logHashPendingOwnedPostflight': True}
+        write(EVIDENCE / ('owned-' + role + '-process.json'), receipt)
+    return receipt
 
 class OwnedDiskBudget:
     """One allocation baseline for the exact original cache paths and fresh evidence."""
-    def __init__(self, reservation, evidence):
+    def __init__(self, reservation, evidence, candidates=None, charge_in_full=None, absolute_deadline=None):
+        candidates = [DERIVED, SOURCES, PACKAGES, evidence] if candidates is None else candidates
+        charge_in_full = [evidence] if charge_in_full is None else charge_in_full
+        self.maximum_rss = reservation["memoryForecastBytes"]
         self.deadline = datetime.datetime.fromisoformat(reservation['deadlineUTC']).timestamp()
+        self.absolute_deadline = (time.monotonic() + self.deadline - time.time()
+                                  if absolute_deadline is None else absolute_deadline)
         self.cap = reservation['incrementalDiskBytes']
         self.floor = reservation['systemMarginBytes'] + reservation['remainingPeerGrowthBytes']
         self.evidence = evidence
-        candidates = [DERIVED, SOURCES, PACKAGES, evidence]
+        self.charge_in_full = set(str(p) for p in charge_in_full)
         self.paths = []
         for p in candidates:
             if any(p == kept or kept in p.parents for kept in self.paths):
@@ -775,19 +946,23 @@ class OwnedDiskBudget:
             self.paths.append(p)
         self.baseline = None
 
-    def observe(self, reason):
+    def observe(self, reason, deadline=None):
         # Measurement failure is DATA retained in the receipt. It cannot escape
         # a caller's finally and erase an earlier process error or violation.
         result = {'reason': reason, 'atUTC': utc(), 'incrementalDiskBytes': self.cap,
                   'systemAndPeerFloorBytes': self.floor, 'receiptReserveBytes': RECEIPT_RESERVE_BYTES,
                   'scopedPaths': [str(p) for p in self.paths]}
         try:
+            deadline = earlier_deadline(self.absolute_deadline, deadline)
+            require_time(deadline)
             require(all(p.resolve() == p and p.is_dir() and p.stat().st_uid == 501 for p in self.paths),
                     'owned-budget-path-missing-symlink-or-owner-change')
             output = subprocess.check_output(['/usr/bin/du', '-sk', *(str(p) for p in self.paths)],
-                text=True, stderr=subprocess.PIPE, timeout=MEASUREMENT_TIMEOUT)
+                text=True, stderr=subprocess.PIPE, timeout=bounded_timeout(deadline, MEASUREMENT_TIMEOUT))
+            require_time(deadline)
             current = {}
             for line in output.splitlines():
+                require_time(deadline)
                 count, path = line.split('\t', 1)
                 require(count.isdecimal() and path in result['scopedPaths'] and path not in current,
                         'owned-budget-du-output-mismatch')
@@ -795,10 +970,13 @@ class OwnedDiskBudget:
             require(set(current) == set(result['scopedPaths']), 'owned-budget-incomplete-measurement')
             if self.baseline is None:
                 self.baseline = dict(current)
-                # The new evidence directory is charged in full, including its
-                # initial directory allocation and every output written later.
-                self.baseline[str(self.evidence)] = 0
+                # New source/input/evidence paths are charged in full, including
+                # their initial allocation and every output written later.
+                for path in self.charge_in_full:
+                    require(path in current, 'fully-charged-path-not-in-deduplicated-scope')
+                    self.baseline[path] = 0
             free = shutil.disk_usage('/System/Volumes/Data').free
+            require_time(deadline)
             growth = max(0, sum(current.values()) - sum(self.baseline.values()))
             violations = []
             if growth + RECEIPT_RESERVE_BYTES > self.cap:
@@ -1180,3 +1358,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
