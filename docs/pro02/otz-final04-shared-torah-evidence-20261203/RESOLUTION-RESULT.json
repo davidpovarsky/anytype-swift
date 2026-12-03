@@ -1,0 +1,55 @@
+{
+  "provider_sha": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "source_worktree": "/mnt/development/projects/agent-workspaces/anytype-final04-shared-torah-resolver-20261203",
+  "original_corpus_path": "/mnt/development/projects/agent-workspaces/Maktabah-final04-inspector-fc4-20261203",
+  "corpus_source_sha": "a7ec5db73ae0af1233f6e02b38218c74d5ff3bf9",
+  "compiler": "Swift6.4.3Linux; resolution only",
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "env",
+    "-u",
+    "OTZARIA_COMPONENT_SHARED_ROOT",
+    "OTZARIA_SHARED_CORPUS_ROOT=/mnt/development/projects/agent-workspaces/Maktabah-final04-inspector-fc4-20261203",
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/mnt/development/projects/agent-workspaces/anytype-final04-shared-torah-resolver-20261203/Modules/PinkhaSharedTorah",
+    "--scratch-path",
+    "/mnt/development/projects/evidence/otz-final04-shared-torah-20261203/resolver-scratch",
+    "resolve"
+  ],
+  "started": 1796334562.9487321,
+  "scope": "Actual original package graph resolution, no Apple build or runtime acceptance",
+  "resolve_exit": 0,
+  "describe_exit": 0,
+  "resolved_sha256": "b799a312a9df324280a3f74216195827a7eb9bbf0362993a0e3a9ac766e2f49c",
+  "resolved": {
+    "originHash": "ce4a94522ca73d41c2145df32a8904a959e589344c3ecd91fde8c89652e27470",
+    "pins": [
+      {
+        "identity": "torahinspectorkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "state": {
+          "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+        }
+      },
+      {
+        "identity": "zstd",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/facebook/zstd.git",
+        "state": {
+          "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "version": "1.5.7"
+        }
+      }
+    ],
+    "version": 3
+  },
+  "closed": 1796334585.5571358,
+  "log_sha256": "577dc080310e02826740142affe6f5d8c7271adc425b93b1658a794bfa380d00",
+  "result": "PASS"
+}
