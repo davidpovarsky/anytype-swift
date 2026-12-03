@@ -125,6 +125,9 @@ struct PinkhaSourceComparisonView: View {
                 }
                 .padding(.horizontal)
                 VStack(alignment: .leading, spacing: 2) {
+                    if source?.excerpt != nil {
+                        AnytypeText(tr("הקטע שנאסף", "Collected excerpt"), style: .caption1Regular)
+                    }
                     AnytypeText(he ? document.version.versionTitleInHebrew ?? document.version.versionTitle
                                 : document.version.versionTitle, style: .caption1Regular)
                     if let license = document.version.license, !license.isEmpty {
@@ -181,10 +184,8 @@ struct PinkhaSourceComparisonView: View {
         defer { if requestID == generation { isLoading = false } }
         do {
             // The original repository coalesces identical references across both panes.
-            async let first = repository.document(for: left.association.canonicalKey,
-                                                  providerID: left.association.providerID)
-            async let second = repository.document(for: right.association.canonicalKey,
-                                                   providerID: right.association.providerID)
+            async let first = document(for: left)
+            async let second = document(for: right)
             let documents = try await (first, second)
             try Task.checkCancellation()
             guard requestID == generation else { return }
@@ -198,5 +199,11 @@ struct PinkhaSourceComparisonView: View {
             guard requestID == generation else { return }
             self.error = error
         }
+    }
+
+    private func document(for source: PinkhaCollectedSource) async throws -> TorahTextDocument {
+        if let captured = source.capturedDocument { return captured }
+        return try await repository.document(for: source.association.canonicalKey,
+                                             providerID: source.association.providerID)
     }
 }

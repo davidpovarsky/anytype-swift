@@ -76,6 +76,24 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         }
     }
 
+    func testCapturedVersionsKeepTheirActualTextAndDoNotDeduplicate() async throws {
+        let (_, _, repository) = try environment()
+        let firstTransfer = TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
+            hebrewRef: "בראשית א׳ א׳", text: "נוסח ראשון", versionTitle: "Edition A", license: "CC-BY", direction: "rtl")
+        let secondTransfer = TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
+            hebrewRef: "בראשית א׳ א׳", text: "נוסח שני", versionTitle: "Edition B", license: "CC-BY", direction: "rtl")
+        let first = try PinkhaCollectedSource(association: source(), excerpt: firstTransfer, permitsExcerptRetention: true)
+        let second = try PinkhaCollectedSource(association: source(), excerpt: secondTransfer, permitsExcerptRetention: true)
+        _ = try await repository.collect(first)
+        _ = try await repository.collect(second)
+        let loaded = try await repository.sources()
+        XCTAssertEqual(loaded.count, 2)
+        XCTAssertEqual(loaded[0].capturedDocument?.segments.first?.text, "נוסח ראשון")
+        XCTAssertEqual(loaded[1].capturedDocument?.segments.first?.text, "נוסח שני")
+        XCTAssertEqual(loaded[1].capturedDocument?.version.versionTitle, "Edition B")
+        XCTAssertEqual(loaded[1].capturedDocument?.version.license, "CC-BY")
+    }
+
     func testQuestionResolveReopenAndStaleEditConflictPreserveResolution() async throws {
         let (_, _, repository) = try environment()
         let initial = try PinkhaOpenQuestion(spaceID: "space", objectID: "doc", blockID: "p1",

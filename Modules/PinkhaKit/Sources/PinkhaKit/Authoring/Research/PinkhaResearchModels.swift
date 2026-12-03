@@ -49,6 +49,20 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
                                 preferredSegmentRef: excerpt?.canonicalRef,
                                 displayMetadata: .init(english: association.labelEn, hebrew: association.labelHe))
     }
+
+    /// A captured version is displayed from its actual licensed excerpt. Refetching the
+    /// default provider version here would silently compare the wrong edition.
+    public var capturedDocument: TorahTextDocument? {
+        guard let excerpt else { return nil }
+        return TorahTextDocument(providerID: excerpt.providerID, requestedRef: excerpt.canonicalRef,
+            canonicalRef: excerpt.canonicalRef, hebrewRef: excerpt.hebrewRef,
+            sectionRef: excerpt.sectionRef ?? excerpt.canonicalRef,
+            segments: [.init(canonicalRef: excerpt.canonicalRef, hebrewRef: excerpt.hebrewRef,
+                             text: excerpt.text, ordinal: 0)],
+            version: .init(language: "", versionTitle: excerpt.versionTitle ?? "",
+                           license: excerpt.license, direction: excerpt.direction),
+            rawProviderPayload: excerpt.rawProviderPayload)
+    }
 }
 
 public enum PinkhaQuestionKind: String, Codable, Sendable, CaseIterable {
