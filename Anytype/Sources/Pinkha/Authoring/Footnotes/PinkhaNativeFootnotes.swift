@@ -149,8 +149,9 @@ final class PinkhaNativeFootnotesController {
         guard native.rootID == objectID,
               let block = native.blocks.first(where: { $0.id == pending.blockID }),
               case .text(let text) = block.content,
-              text.text == pending.body,
-              block.fields.fields[PinkhaFootnoteMetadata.key]?.stringValue == pending.anchor.markerString else {
+              text.text.utf8.elementsEqual(pending.body.utf8),
+              let storedMarker = block.fields.fields[PinkhaFootnoteMetadata.key]?.stringValue,
+              storedMarker.utf8.elementsEqual(pending.anchor.markerString.utf8) else {
             throw PinkhaNativeFootnoteError.saveUnconfirmed
         }
         let value = try await currentSnapshot()
@@ -167,7 +168,7 @@ final class PinkhaNativeFootnotesController {
     private func currentSnapshot() async throws -> PinkhaDocumentExportSnapshot {
         let value = try await snapshot()
         guard value.spaceID == spaceID, value.objectID == objectID else { throw PinkhaNativeFootnoteError.wrongDocument }
-        return try value.validated()
+        return try value.validated(requireExportable: false)
     }
 }
 
