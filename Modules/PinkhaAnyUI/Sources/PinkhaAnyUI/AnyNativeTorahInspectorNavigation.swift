@@ -72,7 +72,7 @@ public final class AnyNativeTorahInspectorNavigation {
         defer {
             if !published { sourceFence.revoke(); catalog.retire() }
         }
-        try document.installSourceInvalidator { sourceFence.revoke() }
+        try document.installSourceInvalidator { [weak sourceFence] in sourceFence?.revoke() }
         let validate: @MainActor () throws -> Void = {
             [weak self, weak document, weak surface, weak root, weak probe, weak window] in
             try Task.checkCancellation()
@@ -118,18 +118,12 @@ public final class AnyNativeTorahInspectorNavigation {
                 throw TorahInspectorNavigationError.staleSource
             }
         }
-        do {
-            try validate()
-            try catalog.validate()
-            let result = Catalog(owner: self, panel: panel, probe: probe, window: window,
-                original: catalog, fence: sourceFence, validate: validate)
-            published = true
-            return result
-        } catch {
-            sourceFence.revoke()
-            catalog.retire()
-            throw error
-        }
+        try validate()
+        try catalog.validate()
+        let result = Catalog(owner: self, panel: panel, probe: probe, window: window,
+            original: catalog, fence: sourceFence, validate: validate)
+        published = true
+        return result
     }
 
     @MainActor
