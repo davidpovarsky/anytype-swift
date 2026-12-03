@@ -1,0 +1,124 @@
+{
+  "binaryControls": 12,
+  "failed": 0,
+  "generatedSourceCommit": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+  "jsonBoundaryControls": 6,
+  "jsonLimitation": "Binary unknown fields survive only the verified binary paths. Current JSON projection and ignoreUnknownFields decoding discard the new field; default JSON decoding rejects its unknown name. JSON is not an unknown-field preserving migration format.",
+  "messages": [
+    {
+      "checks": [
+        {
+          "category": "binary-retention",
+          "name": "UnknownStorageRetainsExactFutureField",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "BinaryDecodeReencodePreservesExactBytesAndKnownIdentity",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "KnownFieldMutationPreservesFutureFieldAndOriginalValue",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "FreshGeneratedMessageReopenPreservesFutureField",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "RepeatedFutureFieldOccurrencesRemainByteExact",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "ExplicitEmptyFutureFieldRemainsByteExact",
+          "passed": true
+        },
+        {
+          "category": "observed-json-limit",
+          "name": "JSONProjectionDropsUnknownBinaryField",
+          "passed": true
+        },
+        {
+          "category": "observed-json-limit",
+          "name": "DefaultJSONDecoderRejectsFutureNamedField",
+          "passed": true
+        },
+        {
+          "category": "observed-json-limit",
+          "name": "PermissiveJSONDecoderDropsFutureNamedField",
+          "passed": true
+        }
+      ],
+      "fixtureHex": "0a10666978747572653ad79ed7a7d795d7a83a1ed790d795d7a6d7a8d799d790202f20696e746567726174696f6e20e29c85",
+      "futureFieldNumber": 7,
+      "jsonProjection": "{\"id\":\"fixture:מקור\"}",
+      "message": "anytype.Rpc.History.Version",
+      "reencodedHex": "0a10666978747572653ad79ed7a7d795d7a83a1ed790d795d7a6d7a8d799d790202f20696e746567726174696f6e20e29c85",
+      "strictJSONError": "unknownField(integrationName)",
+      "unknownFieldHex": "3a1ed790d795d7a6d7a8d799d790202f20696e746567726174696f6e20e29c85"
+    },
+    {
+      "checks": [
+        {
+          "category": "binary-retention",
+          "name": "UnknownStorageRetainsExactFutureField",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "BinaryDecodeReencodePreservesExactBytesAndKnownIdentity",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "KnownFieldMutationPreservesFutureFieldAndOriginalValue",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "FreshGeneratedMessageReopenPreservesFutureField",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "RepeatedFutureFieldOccurrencesRemainByteExact",
+          "passed": true
+        },
+        {
+          "category": "binary-retention",
+          "name": "ExplicitEmptyFutureFieldRemainsByteExact",
+          "passed": true
+        },
+        {
+          "category": "observed-json-limit",
+          "name": "JSONProjectionDropsUnknownBinaryField",
+          "passed": true
+        },
+        {
+          "category": "observed-json-limit",
+          "name": "DefaultJSONDecoderRejectsFutureNamedField",
+          "passed": true
+        },
+        {
+          "category": "observed-json-limit",
+          "name": "PermissiveJSONDecoderDropsFutureNamedField",
+          "passed": true
+        }
+      ],
+      "fixtureHex": "0a10666978747572653ad79ed7a7d795d7a89a011ed790d795d7a6d7a8d799d790202f20696e746567726174696f6e20e29c85",
+      "futureFieldNumber": 19,
+      "jsonProjection": "{\"id\":\"fixture:מקור\"}",
+      "message": "anytype.ChatMessage",
+      "reencodedHex": "0a10666978747572653ad79ed7a7d795d7a89a011ed790d795d7a6d7a8d799d790202f20696e746567726174696f6e20e29c85",
+      "strictJSONError": "unknownField(integrationName)",
+      "unknownFieldHex": "9a011ed790d795d7a6d7a8d799d790202f20696e746567726174696f6e20e29c85"
+    }
+  ],
+  "scope": "Actual full current generated ProtobufMessages with real SwiftProtobuf. Wire fixtures only; not native migration, database downgrade, transport or product acceptance.",
+  "status": "BINARY_PASS_WITH_JSON_LIMITATIONS",
+  "upstreamFutureFieldCommit": "7f4faf14b1d14274564a182c223d408527ce028f"
+}
