@@ -1,269 +1,120 @@
-# Original complete UIKit control continuation
+# Original UIKit Kit96 resolver and first build
 
-Status: **SOURCE ONLY, NOT ADMITTED, NOT RUN.** The actual 884 Apple library,
-its producer result and root qualification, generated project, fresh source
-intake, build products, Simulator owner and both phase admissions remain null.
-The retained d527 library is not a substitute. This source does not schedule a
-Mac action, change native declarations or qualify the original editor.
+This is source preparation only. No Mac operation, generator, resolver, compiler, test, Simulator, native producer, cleanup or publication was performed for this checkpoint. Every actual native artifact, resolver result, generated project, build result, test result and root admission remains unset.
 
-## Exact ownership and ancestry
+## Exact inputs and the graph correction
 
-Product source is `70b14019f7c71f9aac58455caa06dd7fb55bdc6e`, tree
-`50ff85c9fe2506b8d170288311853753c2d95093`. The isolated control branch starts at
-`241a04fc376a370d5eb62d609994ae0018195dbb`, whose parents are exact 70b and the
-original R17 control source `79289a9f65c3007e72fabc9c85c9cf982caf798b`.
-That composition adds only thirteen original Tools leaves. All product trees
-stay byte-identical to 70b. The new control is staged outside the product
-checkout; the future product HEAD is still exact 70b, not the control commit.
+The product source is `2985edb9b1a9fbea6077b1eea0bf6236c9331fa8`, tree `c59456853621464e13d0c4559a3b970cd609e7ea`. Its parent is the isolated Kit96 proposal `46434c97f83c3be50efdb50ff537fe1f959d167e`, whose parent is original `70b14019f7c71f9aac58455caa06dd7fb55bdc6e`.
 
-The canonical existing R17 module is adapted in place on this isolated branch.
-Its old defaults and historical main remain retained. The new entry calls its
-original inventory, Hanlin, retention, restore, process, resource and owned-wait
-helpers; it does not call the c629 historical main. R5 supplies the original
-`test-without-building` argument pattern and XCTest result concepts. Its old
-maintenance-capable launcher, one-lock admission, fixed seven product hashes,
-one-method PASS predicate and leader-only cleanup are not a 70b admission.
+The four Package.swift revision declarations and four tracked lock proposals from46434 are preserved. The only2985 change is `Anytype.xcodeproj/project.pbxproj:2997`, original remote package object `FA1000002F000001006805CC`: revision6da changes to exact `96c94e6d730516982fc51bbdaaf78a0a2ce46963`. This corrects the remaining original renderer requirement. All other project objects, generated-project code, Swift/test bodies and other dependencies are unchanged. The nine source bodies have identical lengths to their70b preimages.
 
-## Native identity and source-only boundary
+The controls are a separate Tools-only child of `c482ae8e08fbb5628be91e850e19cce267bd9058`. Do not check out the control commit as application source. Copy its exact control payload into the three private input directories; the actual original renderer workspace must remain clean at2985. This preserves both source lineages without silently combining their commit identities.
 
-The selected source is native `884f17a5450f3d2a384a9572fafb6a0f2a36ad61`, manifest
-`9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f`, profile
-`8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba` and selector
-`verified-unified-managed-complete-v1`. The sole binary owner is
-`ProtobufMessages.Lib`, from `Dependencies/ManagedCompleteMiddleware/Lib.xcframework`.
-The unchanged bridge uses `MobileStartBoundWithManagedReadPolicy` with eight
-arguments and explicit `pinkha-managed-read-acl-v1` consent. Full version strings
-are retained in `source-expectations.json`; no prefix-only version comparison is
-used. The six actual native declarations must remain false:
+Native input stays `884f17a5450f3d2a384a9572fafb6a0f2a36ad61`, manifest `9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f`, profile `8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba`, selector `verified-unified-managed-complete-v1`. Kit96 does not alter Go source, ABI, one-Lib ownership or the eight-input managed-policy entry. A real matching Apple Lib and its root qualification are required before the generator or any controller phase. No old d527/e7c3 or R7 Foundation artifact substitutes for it.
 
-- `runtimeQualified` and `keyboardActivated`;
-- `torahQuoteRuntimeQualified` and `torahQuoteActivated`;
-- `completeWindowRuntimeQualified` and `completeWindowActivated`.
+## Why an explicit resolver phase is required
 
-The original test checks the live declarations and public production-mount
-refusal. This controller never constructs a native client, replaces a sender,
-sets capability values, observes an invented ACK or changes a qualification
-constructor. The source flag only compiles the already-reviewed closed Debug
-synthetic route. Public production enablement and a later declaration/artifact
-successor are separate work.
+The c482 control intentionally requires the old effective20821-byte `12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1` lock and records zero resolver invocations. Those predicates cannot truthfully accept a96 graph. The new control has three separately admitted phases: `resolve`, `build`, `test`. It never chains them automatically.
 
-## Exact finite selection
+The tracked original Xcode lock is15183-byte `a4637ba6ccb50ef99672be68a286f601a3a82bbc84378617d5818f92d1851874`. It and the three small package locks remain source proposals with historical originHash metadata. No manually edited lock is called resolver output.
 
-| Selector | Actual claim if it passes |
-| --- | --- |
-| `PinkhaAnyOriginalEditorTests/ManagedAnyCompleteNativeEditorTests/testActualOriginalCompleteBodyIMEAndProtectedOwnerReopen` | Genuine original UIKit paragraph/quote body journey through the same native owner, Store, protected journal, row queue and writer; two verified saved callbacks; retained synthetic state and same-process owner/runtime reopen. |
-| `PinkhaAnyOriginalEditorTests/ManagedAnyCompleteEditorTests/testRejectedCleanupPreservesCompleteOperationAdmission` | Local b588 token/kind/sequence cleanup ownership; rejected or stale completion cannot clear another admitted operation. It supplies no native ACK or UI credit. |
+Before the resolver, the generated workspace uses the exact retained12a body as a historical seed, with its existing78 checkout revisions. The generator's own manifest continues to record the tracked a463 input. The source-intake receipt explicitly records this distinction. The controller does not create or edit either lock. Root's separately reviewed staging must supply the seed and its copied input witness, then stop.
 
-Exactly three existing test leaves are compiled: those two test classes and
-`ManagedAnyCompleteVectorCorpus.swift`. Neither selected method loads the DATA
-corpus. No DATA8, Foundation, old R3/R4/R5 or other native cohort is selected.
-All earlier actual results and their source attribution remain historical.
+The original Xcode resolver is the only writer of the future effective graph. Its actual output must retain the same78 identities and every field of the77 unrelated pins. Only the original TorahInspectorKit revision may become96. Schema version must remain exact; actual originHash is retained as output metadata and is never supplied by this source checkpoint. Any missing checkout, resolver error or other graph drift is a retained failure requiring a specific follow-up, with no automatic fix or retry.
 
-The test controller requires both exact class-and-method identities to start
-once and pass once, zero failed/skipped identities and exit zero. It retains the
-raw log and original xcresult summary. It stops at
-`PASS_TWO_METHOD_EXECUTION_PENDING_NATIVE_ATTACHMENT_REVIEW`; it never grants
-UI qualification automatically. Root must read the actual attachment named
-`original-complete-native-ui-public-receipt`, join native/source identity,
-assertionFailures=0, two saved operation/change IDs, two distinct runtime and
-owner generations, retained private directory, owner shutdown and all false
-public qualification fields. An unfamiliar log/xcresult format is a refusal,
-not a zero-test pass. The unchanged fixture's UIKit/IME and current-read
-assertions are the authority, not the controller's status text.
+The unchanged Kit96 Package.swift has no new third-party dependencies. This supports the narrow expected-pin comparison; it does not prove that the current resolver or cache will satisfy it. Actual source manifests,78 checkout HEADs and clean tracked states,141 dependency files,13 A2UI source/JSON witnesses and the entire original Hanlin snapshot are verified by the original bounded verifier. The four changed local Package.swift hashes are the only changes to the141-file expected dependency set.
 
-## Source intake before any build
+## Source intake before allocation
 
-The Google-only source preparation is already complete at
-`/mnt/development/projects/pro02-original-complete-uikit-source-intake-20261203`.
-It is a separate detached exact-70b worktree. Six scoped source roots contain
-6,369 original Git blobs, 57,189,128 logical bytes; all 21 generator-declared
-inputs are present. `source70b-scoped.zip` is 28,389,144 bytes, SHA256
-`b583e43f860b7f2cf0ad97e69f87c4a28c5d374b0622c240008c9619fd13291d`.
-All members, Git modes, body hashes and CRC were verified. No generator ran.
+Reuse the already closed original archive; do not create another full source copy:
 
-The sealed materialization receipt is 2,383,053 bytes, SHA256
-`94b567ca330bbdec5cc5b5d2b9ad117736e6d341ca20a2a698d018a4d3c45f4a`, under
-`/mnt/development/projects/evidence/pro02-managed-complete-apple-source-20261202/original-uikit-controls-source-r1/`.
-Do not recreate those artifacts or infer a Mac source intake from them.
+- `source70b-scoped.zip`:28,389,144 bytes, SHA256 `b583e43f860b7f2cf0ad97e69f87c4a28c5d374b0622c240008c9619fd13291d`.
+- `source-materialization.json`:2,383,053 bytes, SHA256 `94b567ca330bbdec5cc5b5d2b9ad117736e6d341ca20a2a698d018a4d3c45f4a`.
+- Original scope:6,369 entries,57,189,128 logical bytes. The new scope has the same membership and total bytes. Apply only the nine exact2985 bodies from the additional source delta, and require each old70b preimage or already-correct final body. Never overwrite divergent inputs.
 
-Source-only staging can precede Lib. A future root-owned intake first places
-the exact archive and manifest in a fresh private staging directory and
-verifies paths, counts, modes and every body before any promotion. Keeping both
-archive and expanded source costs 85,578,272 logical bytes, plus filesystem,
-Git-object and evidence overhead; allocated bytes must be measured. This is not
-a capacity reservation or permission to overwrite the current checkout.
+Import the already available exact Git objects/refs and record actual clean2985 HEAD/tree and every scoped Git body/mode. The archive alone is not Git custody. Retain c629/R15/R17 and the old source archive as historical evidence. Source intake can precede the native Lib; generator/resolve/build cannot. No source operation touches the separate R7 Foundation workspace, protected R12 Products or Hanlin supplier files.
 
-The archive intentionally does not contain `.git`, native libraries, compiled
-products, the copied Hanlin vendor, package caches or private app state. Root
-must join the existing published 70b Git objects, verify the exact current c629
-preimage and the already-reviewed 81-path delta, preserve old history, and
-explicitly admit promotion of only the PRO02 original-renderer checkout under
-both original locks. No Foundation/R7 workspace or consumer checkout is touched.
-If exact Git objects or a preimage differ, stop before source promotion; do not
-construct a mixed tree from the archive alone. The full current source is
-rehashed against all 6,369 Git blob IDs before and after each future phase,
-including absent/sparse-checkout detection.
+The existing original workspace is `/Users/m1/builds/pro02-original-renderer-20261201`. It is reused sequentially only after root admits its exact promotion under the two existing locks. There is no new full Hanlin/vendor copy and no deletion. All staged Lib files require their actual future body/mode inventory.
 
-The 27 lock witnesses remain byte-exact. The seven changed package manifests
-are explicit 70b bindings among the original 141 dependency rows; the other
-dependency rows and all 78 package revisions remain the original closure.
-The copied Hanlin snapshot is independently revalidated by the unchanged
-`d2675724...` helper and `ee17f604...` contract: 24,098 current file bodies,
-938,029,588 bytes, the two original overlays, three literal symlinks and exact
-membership. Its c629 source label describes the unchanged vendor provenance;
-it is not a claim that the new product HEAD is c629. Existing pinned metadata
-and original `Tools/Hanlin` witnesses are retained in their original locations.
+After the matching Lib is qualified, use the unchanged generator (`5f63cca967e4a3362b2332b5013a1e0eafc270c61611b60569b027f320425cb4`) with exact source2985, project `PinkhaAnyOriginalEditorCompleteNative`, and these three original compile leaves:
 
-Generation remains a separately admitted future source step, after the real
-Lib prerequisites. The original generator remains SHA256
-`5f63cca967e4a3362b2332b5013a1e0eafc270c61611b60569b027f320425cb4`.
-Use the exact handoff-v2 argv: complete selector, explicit acceptance flag `1`,
-exact 70b HEAD, distinct project `PinkhaAnyOriginalEditorCompleteNative`, and the
-three test-source arguments above. The framework/scheme/probe/test product names
-remain original. No generator executes in these build/test controls.
+- `AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift`
+- `AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteEditorTests.swift`
+- `AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteVectorCorpus.swift`
 
-Preserve the original lock distinction: the declared tracked generator input is
-15,183 bytes / `01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f`;
-the effective 78-pin derived lock is 20,821 bytes /
-`12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1`.
-Reuse the original R12 exact effective-lock intake and record it explicitly.
-Do not edit the tracked lock, run resolution, or claim the two files are equal.
+Set only the existing selector `PINKHA_ANY_NATIVE_ARTIFACT=verified-unified-managed-complete-v1` and original Debug acceptance flag `PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE=1`. The generator's21 input rows and six generated outputs must be retained. Its original native/generator/UI qualification booleans stay false. This control does not run the generator.
 
-## Separate original build and test admissions
+The later original generator argv is the pinned normal-m1 Python followed by:
 
-The original source/cache owner is unchanged:
+```text
+Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py
+  --repo /Users/m1/builds/pro02-original-renderer-20261201
+  --source-commit 2985edb9b1a9fbea6077b1eea0bf6236c9331fa8
+  --project-name PinkhaAnyOriginalEditorCompleteNative
+  --test-source AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift
+  --test-source AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteEditorTests.swift
+  --test-source AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteVectorCorpus.swift
+```
 
-| Role | Exact path |
-| --- | --- |
-| Product workspace | `/Users/m1/builds/pro02-original-renderer-20261201` |
-| Derived data | `/Users/m1/caches/managed/derived/18941c25cfa2838a07d20239` |
-| Source package cache | `/Users/m1/caches/managed/sources/18941c25cfa2838a07d20239` |
-| Package cache | `/Users/m1/caches/managed/packages/77404701492c1775f316e0d0` |
-| First lock | `/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-compile.lock` |
-| Second lock | `/Users/m1/.local/state/mac-storage/locks/76c6f45835e630794208a188.workspace.lock` |
+## Exact original resolver command
 
-Both existing lock files are opened without creation or symlink following,
-verified UID501/regular and acquired nonblocking in that order. They remain
-held through all postflight checks and result persistence. Normal user `m1`
-UID/EUID501 is required. The original historical R12 protected product clone
-and custody receipt remain present; no retirement eligibility is created.
+Working directory is the original workspace. The shared original environment and package home are retained. The new phase invokes once:
 
-The build phase uses one direct original `xcodebuild build-for-testing`, Debug,
-generic iOS Simulator, arm64, iOS27, jobs1 and disabled automatic resolution,
-with the original D/S/P paths. The existing owner and guard operations are reused
-from the original engine. The generated project must have exactly the three
-original targets and eighteen configuration rows; the synthetic flag is present
-only in Debug framework/test rows. The exact two A2UI generated bodies may be
-restored only when both are absent and the root explicitly admits that original
-186,711-byte restoration. A mixed or divergent preimage refuses. No generator,
-global cache maintenance, source checkout or resolver is invoked.
+```text
+/usr/bin/xcodebuild -resolvePackageDependencies
+  -project PinkhaAnyOriginalEditorCompleteNative.xcodeproj
+  -scheme PinkhaAnyOriginalEditor -configuration Debug
+  -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/18941c25cfa2838a07d20239
+  -packageCachePath /Users/m1/caches/managed/packages/77404701492c1775f316e0d0
+  -derivedDataPath /Users/m1/caches/managed/derived/18941c25cfa2838a07d20239
+```
 
-The test phase is never an automatic build follow-on. A separate root review
-must bind the new `PASS_BUILD_FOR_TESTING_ONLY` result, actual seven product
-roles, generated arm64/iOS27 xctestrun, compiled scene manifest, strict ad-hoc
-bundle seal and original private entitlement identity. The historical d527/R12
-hashes are never substituted. Actual xctestrun layout and native ABI/profile
-qualification are explicit root review prerequisites; no future compiler
-metadata schema is invented here.
+This is a distinct resolver invocation, not a claim that R12 had the same explicit command. R12's retained controller used the original build route and `-disableAutomaticPackageResolution`; its known compatible cache paths and original owner are reused. No resolver command is executed by authoring or static syntax validation.
 
-The test phase invokes direct original `xcodebuild test-without-building` once,
-using the exact new xctestrun and a separately admitted existing, parked iOS27
-Simulator. Parallel testing is off, one destination, two `-only-testing` flags.
-The controller neither creates, boots, shuts down nor deletes a Simulator.
-Xcode's launched test processes are tracked only by original session/observed
-descendant identity; existing Simulator daemons are not claimed by name.
+The resolver phase retains its raw log, exact actual Package.resolved bytes, output pin comparison, observed clean78 checkout closure, unchanged source/Hanlin proof and owned process/drain receipts. The resulting inventory joins the post-resolver file/checkout verification to the final resource measurement. It is still an observation until root separately reviews the actual terminal result and gives the build a new admission.
 
-## Bounded owner, resources and drain
+The resolve controller cannot supply its own qualification: its template's resolver result, effective output and root graph qualification are null/false; its success state is only `PASS_RESOLVE_ONLY_NOT_BUILD_OR_TEST`. Subsequent build/test require the actual same-source resolver receipt and a separately pinned root qualification. Future effectivelock bytes/hash are never hardcoded from a guessed serialization.
 
-R17's former per-descendant fresh five-second ps limits and independent drain
-clocks did not establish a total cleanup bound. This source adopts exact reviewed
-401d/a82 process identity, signed foreign UID parsing, observed descendants and
-absolute-deadline helpers from the original 534 correction. UID501 remains a
-mandatory ownership predicate. No foreign PID is signaled, no daemon name is
-treated as ownership, and expired identity observation is unresolved rather than
-a successful handback. The original new-foreign-build-driver refusal remains;
-a peer phase change may interrupt our phase even if the initial allowance fits.
+## Original owner, time and resource boundaries
 
-One shared monotonic deadline covers preflight, the work command, cleanup,
-postflight and final metadata. Work maxima remain build1800s / test900s; total
-ceilings are build2250s / test1325s. Before work the adapter reserves the
-postflight180s plus the original125s cleanup allowance. Slow earlier checks
-reduce the work allowance; no automatic extension occurs. The final15s is
-reserved for the terminal receipt. Exact401d drain observes at most its shared
-30s TERM20/KILL10 window, subject to the common earlier deadline; exhaustion
-can leave unresolved descendants and does not promise an extra KILL or census.
+Both existing flocks are held in the original order through final source, native, Hanlin, resource and result checks:
 
-Potentially expensive Git, source, native-body, Hanlin, product and result reads
-run as owned, hash-pinned preflight/postflight workers, each at most180s, under
-the same parent-held locks and process guard. They are not new build or test
-engines. Postflight never replays the compiler or XCTest. Source verification
-also checks the deadline inside each body loop and original subprocess call.
-An interrupted or failed check retains its result and refuses qualification.
-Raw log hashing occurs in the bounded postflight worker; if it cannot finish,
-the private raw log remains available for later root data-only custody review.
+1. `/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/original-framework-compile.lock`
+2. `/Users/m1/.local/state/mac-storage/locks/76c6f45835e630794208a188.workspace.lock`
 
-There is one allocation baseline per admitted phase. The 6GiB maximum is a
-ceiling, not a forecast; the actual root may admit less. Both phases preserve
-10GiB system floor plus all current peer growth, jobs1, memory2GiB and a separate
-receipt reserve. The measured scope includes D/S/P, the existing product
-workspace, original package-home, fresh evidence, and for test the exact admitted
-Simulator device directory. This adds necessary coverage for local package and
-synthetic app-state growth. Stage/Lib placement occurs before this baseline and
-requires its own actual capacity proof. Resource or identity uncertainty refuses
-the phase; no cleanup or automatic expansion follows.
+The original engine changes only `wait_owned_build`: add the closed role `resolve`, its300-second work ceiling and its separate invocation counter. Every other engine definition, including signed UID parsing, observed PID/UID/start identity, descendants, signalling, absolute deadlines, resource sampler and the original historical main, remains byte-exact. There is no per-descendant fresh deadline and no PID/name fallback. Unresolved drain never grants handback.
 
-## Remaining concrete prerequisites
+| Phase | Work ceiling | Whole admission ceiling | Proposed maximum charged growth | Stop |
+|---|---:|---:|---:|---|
+| Resolve |300 seconds|900 seconds|1 GiB|Root reviews actual resolver output; no build|
+| Build for testing |1800 seconds|2250 seconds|6 GiB|Root reviews actual products/xctestrun; no test|
+| Test without building |900 seconds|1325 seconds|6 GiB|Root reviews two outcomes plus genuine native attachment|
 
-The non-admitted templates enumerate each required hash and receipt. Root must
-fill actual control/source reviews, 884 producer and artifact qualification,
-full native artifact members, fresh generated input and source-intake receipts,
-current source/dependency/toolchain/peer inventory and Python identity. Build
-and test use fresh private input/output directories. The two unchanged Hanlin
-helper/contract files must be adjacent to the staged original engine; the
-contract's existing nine metadata locators remain exact. Test additionally
-requires the actual build qualification, exact products and Simulator custody.
+All phases retain jobs1, the original2 GiB memory forecast, actual admitted RSS bound,10 GiB OS floor, current peer-growth term,16 MiB receipt reserve, shared125-second drain reserve and15-second final-receipt reserve. The1 GiB resolver cap is a finite planning ceiling for the existing78 checkouts plus the small Kit transition, not an observed peak or guarantee. It cannot trigger automatic growth or lower the existing UIKit floor. Root must independently admit each phase from fresh allocated bytes, owner/process scope and current peer evidence. The separate compact native producer's3/4 GiB policy does not change this controller.
 
-All raw logs, xcresult, synthetic native databases, vault/journal state and
-screenshots remain private. The controller prints only the short terminal
-state. Root publication may use allowlisted actual receipt fields and hashes;
-it must not publish raw app state or infer remote/network, physical-device,
-process-crash, whole Torah insertion UI, or installed-host acceptance.
+ROOT, D, S, P, the original package-home and evidence are in the single allocation census; the exact admitted Simulator device directory is additionally included for the test. The original foreign-driver predicate stays strict: newly observed foreign build identities can interrupt the phase. No other owner's process is signalled.
 
-Validation performed for this source checkpoint is limited to AST/data parsing,
-immutable Git/body/mode/lock comparisons and archive integrity. No controller was
-imported; no generator, toolchain, compiler, test, native runtime or Mac action
-was executed. Both selectors remain **NOT_RUN**.
+The c482 first-signal latch and bounded final serialization correction remain intact. Actual process terminal must still be reviewed after the committed snapshot; no file can prove a future signal did not arrive after that snapshot.
 
+## Build/test are the original two selections
 
-## Final cancellation receipt correction
+Build retains the original direct `xcodebuild build-for-testing` argv, disabled automatic package resolution, generic arm64 iOS27 destination, exact product and xctestrun checks, and Debug-only synthetic activation. No passed historical cohort is rerun.
 
-The source-only review of frozen control `5ad39a5c25551c44257575e7531d4ca3d22d0a61`
-identified `UIKIT-FINAL-CANCELLATION-001`: the parent copied its signal latch
-before the final resource observation. A signal delivered during that observation
-could therefore leave a PASS status and a stale `controllerSignal`. This was
-an immutable source finding; no controller or UIKit execution established it.
+The later test phase retains exactly:
 
-This successor changes only the thin adapter's `main()` and its source metadata.
-The existing first-signal handler immediately latches FAILED, clears
-`sourceCompileAccepted`, and records the signal using existing result keys.
-It performs no file I/O and does not start another phase. Final resource sampling
-remains under the original absolute deadline, followed by a cancellation refresh.
-Every existing receipt persistence refreshes that latch. If the first signal
-arrives while the original atomic writer is serializing or replacing the receipt,
-one additional write records cancellation; the first-signal latch prevents a
-retry loop. The terminal summary also includes the recorded signal.
+1. `PinkhaAnyOriginalEditorTests/ManagedAnyCompleteNativeEditorTests/testActualOriginalCompleteBodyIMEAndProtectedOwnerReopen`
+2. `PinkhaAnyOriginalEditorTests/ManagedAnyCompleteEditorTests/testRejectedCleanupPreservesCompleteOperationAdmission`
 
-A committed receipt is a snapshot, not an atomic guarantee about later process
-termination. A signal observed after the last completed write still makes the
-in-memory status FAILED and the controller's normal return nonzero; a signal
-after restoration of the original handlers is reflected in the actual process
-terminal result. Root qualification must join that actual terminal result with
-the receipt and refuse cancellation or nonzero/unknown exit. No receipt-alone
-acceptance, automatic retry, new allocation, or owned-drain claim is introduced.
+Both remain NOT_RUN at this source seal. The unchanged vector corpus leaf is compiled, not selected as a third test. The actual build can establish ordinary Kit96 Core/UI imports; no Foundation16 or previous Kit/Core test result is relabelled as96.
 
-The exact 401d donor and original engine remain unchanged, including both locks,
-all phase commands, selectors, resource bounds and common absolute deadlines.
-The 70b product trees and 27 lock witnesses, staged-source archive, null future
-Lib/admission fields and both NOT_RUN methods retain their original attribution.
-Validation here is source/AST comparison only; the controller was not imported
-or executed, and no Mac, compiler, generator, test or runtime action occurred.
+One original runtime, application owner, managed consent/ACL/session, native signing/CAS, Store, protected journal, row queue and verified ACK/current-read joins remain. All six production declarations remain false and must be reported false by the Debug synthetic route. No test result enables the public production mount automatically. Root reviews the native attachment and actual lifetime/drain separately; the controller reports pending native/UI qualification after the two exact XCTest outcomes.
+
+Original A2UI restoration stays a separate build-only, root-approved restoration of the two exact retained bodies. Resolver neither restores those bodies nor runs the generator/plugin as a build. R12 cold Products custody stays protected; missing build.db/intermediates are not assumed restored. No cache retirement, archive action, signing-policy change, source mutation, broad test or consumer edit is authorized by this packet.
+
+## Future input paths and null prerequisites
+
+The three fresh pairs under the existing validation BASE are `original-complete-kit96-resolve-r1-input` / `original-complete-kit96-resolve-r1`, `original-complete-kit96-build-r1-input` / `original-complete-kit96-build-r1`, and `original-complete-kit96-tests-r1-input` / `original-complete-kit96-tests-r1`. Each input contains the exact new adapter, its exact engine, source expectations, the unchanged shared Hanlin verifier/contract, the copied retained12a seed and that phase's independent admission.
+
+Do not dispatch the templates. Root must first fill actual native Lib and full artifact inventory, producer/root qualification, original source/generator/intake receipts, actual toolchain/Python identity, current input/dependency/Hanlin/resource/peer inventory, fresh dates and private paths. Build/test additionally require actual resolver output and root review; test also requires actual new build products, xctestrun, root build review and the existing owned Simulator identity. All source-only records keep these unknowns null.
+
+The already retained91,449,269 logical bytes for old source/archive/manifest and two old control sets are historical planning data, not a current free-space observation. The new nine-file overlay and current control payload have exact sizes in the new source packet. The actual Lib, generated six files, resolver metadata and filesystem allocation remain future measured quantities. Never add the already-staged native-source bytes twice to a charged cap.

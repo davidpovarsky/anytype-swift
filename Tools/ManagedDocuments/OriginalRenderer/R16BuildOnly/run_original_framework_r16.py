@@ -802,8 +802,8 @@ def wait_owned_build(argv, log, result, budget, allowed_foreign, *,
                      maximum_work_seconds=1800, role='build',
                      work_reserve_seconds=DRAIN_RESERVE_SECONDS, stop=None):
     """One closed original phase; original534 absolute drain semantics."""
-    require(role in ('build', 'test', 'preflight', 'postflight'), 'closed-original-phase-required')
-    limit = {'build': 1800, 'test': 900, 'preflight': 180, 'postflight': 180}[role]
+    require(role in ('resolve', 'build', 'test', 'preflight', 'postflight'), 'closed-original-phase-required')
+    limit = {'resolve': 300, 'build': 1800, 'test': 900, 'preflight': 180, 'postflight': 180}[role]
     require(0 < maximum_work_seconds <= limit and work_reserve_seconds >= DRAIN_RESERVE_SECONDS,
             'original-phase-work-or-drain-bound')
     absolute_deadline = budget.absolute_deadline
@@ -867,6 +867,8 @@ def wait_owned_build(argv, log, result, budget, allowed_foreign, *,
                 result['testPID'] = child.pid
                 result['testStartedUTC'] = started
                 result['testInvocations'] = result.get('testInvocations', 0) + 1
+            elif role == 'resolve':
+                result['resolverInvocations'] = result.get('resolverInvocations', 0) + 1
             else:
                 result['verificationInvocations'] = result.get('verificationInvocations', 0) + 1
             tracker = OwnedBuildProcesses(child, started, observation_deadline)

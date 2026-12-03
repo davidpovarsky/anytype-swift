@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""SOURCE ONLY. Closed 70b adapter over the original R17 owner and R5 test argv.
+"""SOURCE ONLY. Closed Kit96 adapter over the original R17 owner and R5 test argv.
 
-Build and test require distinct root admissions. No source intake, generator,
-resolver, native producer, Simulator management, automatic retry or cleanup.
+Resolve, build and test require distinct root admissions. The one original
+resolver stops for root review. No source intake, generator, native producer,
+Simulator management, automatic retry or cleanup.
 """
 from pathlib import Path
 import argparse, collections, datetime, fcntl, hashlib, json, os, platform
@@ -10,8 +11,8 @@ import plistlib, pwd, re, signal, stat, subprocess, sys, time
 
 ROOT = Path('/Users/m1/builds/pro02-original-renderer-20261201')
 BASE = Path('/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor')
-SOURCE = '70b14019f7c71f9aac58455caa06dd7fb55bdc6e'
-SOURCE_TREE = '50ff85c9fe2506b8d170288311853753c2d95093'
+SOURCE = '2985edb9b1a9fbea6077b1eea0bf6236c9331fa8'
+SOURCE_TREE = 'c59456853621464e13d0c4559a3b970cd609e7ea'
 NATIVE = '884f17a5450f3d2a384a9572fafb6a0f2a36ad61'
 NATIVE_MANIFEST = '9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f'
 PROFILE = '8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba'
@@ -22,8 +23,10 @@ HOST = MODULE + 'Probe'
 TESTS = MODULE + 'Tests'
 NATIVE_RELATIVE = 'Dependencies/ManagedCompleteMiddleware/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib'
 GENERATOR_SHA = '5f63cca967e4a3362b2332b5013a1e0eafc270c61611b60569b027f320425cb4'
-LOCK_SHA = '12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1'
-DECLARED_LOCK_SHA = '01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f'
+RETAINED_LOCK_SHA = '12a373f4654336df9a6d7f04535551db60b67f63273750e114fbaab2e12e9bb1'
+KIT_IDENTITY = 'torahinspectorkit'
+KIT_REVISION = '96c94e6d730516982fc51bbdaaf78a0a2ce46963'
+DECLARED_LOCK_SHA = 'a4637ba6ccb50ef99672be68a286f601a3a82bbc84378617d5818f92d1851874'
 TEST_SOURCES = (
     'AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift',
     'AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteEditorTests.swift',
@@ -35,13 +38,15 @@ SELECTION = (
 )
 FALSE_FLAGS = ('runtimeQualified', 'keyboardActivated', 'torahQuoteRuntimeQualified',
                'torahQuoteActivated', 'completeWindowRuntimeQualified', 'completeWindowActivated')
-ENGINE_SHA256 = '7b54e498573207a944bed152bbddc689041e9de36c2129a6e3f18097fa38df61'
-EXPECTATIONS_SHA256 = '4cbc5ddc3c227ee62c02d1241dca4bb643dabe8bff6b56952938501362286072'
+ENGINE_SHA256 = '4fcb5c31dbf5a1493641d36b8649dc4c631671a4075df84f804952761fdbda2d'
+EXPECTATIONS_SHA256 = '72a55937df335ef45457f1327e157190cc86459bc60aa0b4528b109408ac12d4'
 MAX_INPUT = 8 * 1024 * 1024
 MAX_LOG = 64 * 1024 * 1024
-WHOLE_SECONDS = {'build': 2250, 'test': 1325}
-WORK_SECONDS = {'build': 1800, 'test': 900}
-PHASE_NAMES = {'build': 'original-complete-native-build-r1', 'test': 'original-complete-native-tests-r1'}
+WHOLE_SECONDS = {'resolve': 900, 'build': 2250, 'test': 1325}
+WORK_SECONDS = {'resolve': 300, 'build': 1800, 'test': 900}
+PHASE_NAMES = {'resolve': 'original-complete-kit96-resolve-r1',
+               'build': 'original-complete-kit96-build-r1',
+               'test': 'original-complete-kit96-tests-r1'}
 PRODUCT_NAMES = (
     'Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/Info.plist',
     'Debug-iphonesimulator/PinkhaAnyOriginalEditorProbe.app/PinkhaAnyOriginalEditorProbe.debug.dylib',
@@ -138,7 +143,7 @@ def read_admission(args):
             not stat.S_IMODE(input_root.stat().st_mode) & 0o077, 'fresh-private-input-required')
     raw = pinned({'path': str(p), 'bytes': p.stat().st_size, 'sha256': args.admission_sha256})
     a = json.loads(raw)
-    require(a['schema'] == 'pro02-original-complete-uikit-phase-admission/1' and
+    require(a['schema'] == 'pro02-original-complete-uikit-phase-admission/2' and
             a['state'] == 'ROOT_ADMITTED_SINGLE_' + args.phase.upper() and a['phase'] == args.phase and
             a['sourceCommit'] == SOURCE and a['sourceTree'] == SOURCE_TREE and
             a['workspace'] == str(ROOT) and a['project'] == PROJECT and
@@ -148,14 +153,15 @@ def read_admission(args):
             a['nativeSourceCommit'] == NATIVE and a['nativeSourceManifestSHA256'] == NATIVE_MANIFEST and
             a['nativeProfileSHA256'] == PROFILE and a['nativeSelector'] == SELECTOR and
             a['requiredNativeDeclarations'] == {name: False for name in FALSE_FLAGS} and
-            a['sourceWritesApproved'] is False and a['dependencyResolutionApproved'] is False and
+            a['sourceWritesApproved'] is False and
+            a['dependencyResolutionApproved'] is (args.phase == 'resolve') and
             a['nativeProducerApproved'] is False and a['retryApproved'] is False and
             a['directOriginalRouteApproved'] is True, 'source-template-is-not-phase-admission')
     for role in ('rootControlReview', 'rootNativeArtifactQualification', 'nativeProducerResult',
                  'sourceIntakeReceipt', 'ownerCoordinationReceipt', 'inventory', 'generatorReceipt'):
         pinned(a[role])
     require(a['rootNativeArtifactQualifiedForThisExactProfile'] is True and
-            a['sourceIntakeQualifiedForThisExact70b'] is True,
+            a['sourceIntakeQualifiedForThisExactSource'] is True,
             'root-actual-native-and-source-intake-required')
     require(a['nativeLibrary']['path'] == str(ROOT / NATIVE_RELATIVE), 'one-original-lib-path-required')
     require(type(a['nativeLibrary']['bytes']) is int and 0 < a['nativeLibrary']['bytes'] <= 1024 * 1024 * 1024 and
@@ -164,6 +170,24 @@ def read_admission(args):
             len({row['path'] for row in a['nativeArtifactFiles']}) == len(a['nativeArtifactFiles']) and
             any(all(row.get(k) == a['nativeLibrary'][k] for k in ('path', 'bytes', 'sha256'))
                 for row in a['nativeArtifactFiles']), 'actual-full-native-artifact-inventory-required')
+    seed = a['retainedResolvedSeed']
+    require(seed['path'] == str(input_root / 'retained-original-12a.Package.resolved') and
+            seed['bytes'] == 20821 and seed['sha256'] == RETAINED_LOCK_SHA,
+            'exact-retained-original-resolver-seed-required')
+    pinned(seed)
+    if args.phase != 'resolve':
+        pinned(a['rootResolverQualification']); pinned(a['resolverResult'])
+        require(a['rootResolvedGraphQualifiedForThisExactSource'] is True,
+                'separate-root-resolver-review-required')
+        require(a['effectiveResolved']['path'] == str(ROOT / PROJECT /
+                'project.xcworkspace/xcshareddata/swiftpm/Package.resolved'),
+                'one-original-effective-resolved-path')
+        pinned(a['effectiveResolved'])
+    else:
+        require(a['rootResolverQualification'] is None and a['resolverResult'] is None and
+                a['effectiveResolved'] is None and
+                a['rootResolvedGraphQualifiedForThisExactSource'] is False,
+                'resolver-cannot-predeclare-success')
     reservation = a['reservation']
     now = datetime.datetime.now(datetime.timezone.utc)
     dates = [datetime.datetime.fromisoformat(reservation[key]) for key in
@@ -176,7 +200,7 @@ def read_admission(args):
             125 < (deadline - now).total_seconds() <= WHOLE_SECONDS[args.phase] and
             reservation['systemMarginBytes'] == 10 * (1 << 30) and
             type(reservation['remainingPeerGrowthBytes']) is int and reservation['remainingPeerGrowthBytes'] >= 0 and
-            type(reservation['incrementalDiskBytes']) is int and 0 < reservation['incrementalDiskBytes'] <= 6 * (1 << 30) and
+            type(reservation['incrementalDiskBytes']) is int and 0 < reservation['incrementalDiskBytes'] <= (1 if args.phase == 'resolve' else 6) * (1 << 30) and
             reservation['memoryForecastBytes'] == 2 * (1 << 30) and
             reservation['jobs'] == 1 and reservation['workTimeoutSeconds'] == WORK_SECONDS[args.phase] and
             reservation['drainReserveSeconds'] == 125 and reservation['automaticExpansion'] is False,
@@ -196,7 +220,7 @@ def read_admission(args):
 def verify_source_scope(r, expectations):
     require(r.command(['git', 'rev-parse', 'HEAD']).strip() == SOURCE and
             r.command(['git', 'rev-parse', 'HEAD^{tree}']).strip() == SOURCE_TREE and
-            r.command(['git', 'status', '--porcelain', '--untracked-files=no']) == '', 'exact-clean-70b-required')
+            r.command(['git', 'status', '--porcelain', '--untracked-files=no']) == '', 'exact-clean-kit96-source-required')
     roots = expectations['sourceRoots']
     require(r.command(['git', 'ls-files', '--others', '--exclude-standard', '--', *roots]) == '',
             'untracked-original-source-refused')
@@ -225,7 +249,97 @@ def verify_source_scope(r, expectations):
             'scopedGitEntriesVerified': len(expectations['gitScopeEntries']), 'trackedStatus': ''}
 
 
-def verify_generated(r, a, inventory, expectations):
+def read_resolved_graph(r, a, *, resolved):
+    # This is an expected pin-set comparison, never a fabricated resolver output.
+    # The retained 12a body is historical input; only the actual file is output.
+    seed = json.loads(pinned(a['retainedResolvedSeed']))
+    require(set(seed) <= {'pins', 'version', 'originHash'} and
+            isinstance(seed['pins'], list) and len(seed['pins']) == 78,
+            'original-78-pin-seed-required')
+    original = {row['identity']: row for row in seed['pins']}
+    require(len(original) == 78 and KIT_IDENTITY in original and
+            original[KIT_IDENTITY]['kind'] == 'remoteSourceControl' and
+            original[KIT_IDENTITY]['location'] ==
+                'https://github.com/davidpovarsky/TorahInspectorKit.git',
+            'original-kit-identity-required')
+    path = ROOT / PROJECT / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+    s = path.lstat()
+    require(stat.S_ISREG(s.st_mode) and s.st_uid == 501 and s.st_nlink == 1 and
+            not stat.S_IMODE(s.st_mode) & 0o022 and 0 < s.st_size <= MAX_INPUT and
+            path.resolve() == path, 'actual-resolved-file-scope')
+    actual_pin = {'path': str(path), 'bytes': s.st_size, 'sha256': r.sha(path)}
+    raw = pinned(actual_pin)
+    current = json.loads(raw)
+    require(set(current) == set(seed) and isinstance(current['pins'], list) and
+            len(current['pins']) == 78, 'unexpected-resolver-metadata-or-pin-count')
+    actual = {row['identity']: row for row in current['pins']}
+    require(len(actual) == 78 and set(actual) == set(original), 'resolver-identity-set-changed')
+    expected = json.loads(json.dumps(original))
+    if resolved:
+        expected[KIT_IDENTITY]['state']['revision'] = KIT_REVISION
+    else:
+        require(actual_pin['bytes'] == 20821 and actual_pin['sha256'] == RETAINED_LOCK_SHA,
+                'pre-resolver-seed-body-changed')
+    require(actual == expected and current['version'] == seed['version'],
+            'resolver-changed-unrelated-pin-or-missed-exact-kit96')
+    if 'originHash' in current:
+        require(isinstance(current['originHash'], str) and
+                re.fullmatch('[0-9a-f]{64}', current['originHash']),
+                'actual-resolver-origin-hash-shape')
+    return {'schema': 'pro02-original-kit96-resolved-graph/1',
+            'state': 'ACTUAL_RESOLVER_OUTPUT_VERIFIED' if resolved else 'HISTORICAL_PRE_RESOLVE_SEED',
+            'effectiveResolved': actual_pin, 'retainedSeedSHA256': RETAINED_LOCK_SHA,
+            'packageCount': 78, 'kitIdentity': KIT_IDENTITY,
+            'kitRevision': actual[KIT_IDENTITY]['state']['revision'],
+            'unrelated77PinsExact': True, 'actualOriginHash': current.get('originHash'),
+            'rootQualification': False}
+
+
+def require_resolver_receipt(a, graph):
+    proof = json.loads(pinned(a['resolverResult']))
+    require(proof['schema'] == 'pro02-original-complete-uikit-phase/2' and
+            proof['status'] == 'PASS_RESOLVE_ONLY_NOT_BUILD_OR_TEST' and proof['phaseKind'] == 'resolve' and
+            proof['sourceCommit'] == SOURCE and proof['sourceTree'] == SOURCE_TREE and
+            proof['nativeSourceCommit'] == NATIVE and proof['nativeSourceManifestSHA256'] == NATIVE_MANIFEST and
+            proof['nativeProfileSHA256'] == PROFILE and proof['nativeLibrarySHA256'] == a['nativeLibrary']['sha256'] and
+            proof['runnerSHA256'] == a['runnerSHA256'] and proof['engineSHA256'] == ENGINE_SHA256 and
+            proof['resolverInvocations'] == 1 and proof['buildInvocations'] == proof['testInvocations'] == 0 and
+            proof['nativeProducerInvocations'] == proof['generatorInvocations'] == proof['sourceWrites'] == 0 and
+            proof['controllerSignal'] is None and proof['ownedPhaseDrained'] is True and
+            proof['postflight']['resolverGraph'] == graph and
+            graph['effectiveResolved'] == a['effectiveResolved'], 'actual-exact-resolver-receipt-required')
+    for name in ('preflight', 'resolve', 'postflight'):
+        role = proof['roleReceipts'][name]
+        require(role['exitCode'] == 0 and role['timedOut'] is False and role['controllerSignal'] is None and
+                not role['errors'] and role['drain']['ownedGroupAndObservedDescendantsGone'] is True and
+                not role['drain']['actions'], 'prior-resolver-phase-or-drain-refused:' + name)
+    pinned(proof['resolvedInventory'])
+    return {'resolverResultSHA256': a['resolverResult']['sha256'],
+            'rootResolverQualificationSHA256': a['rootResolverQualification']['sha256']}
+
+
+def resolver_inventory(r, a, inventory):
+    # Preserve the original preflight inventory. The new expected rows are
+    # validated against actual bodies and original Git checkouts immediately.
+    graph = read_resolved_graph(r, a, resolved=True)
+    candidate = json.loads(json.dumps(inventory))
+    effective = graph['effectiveResolved']
+    rows = [row for row in candidate['sourceFiles'] if row['path'] == effective['path']]
+    require(len(rows) == 1, 'one-generated-lock-in-inventory-required')
+    rows[0].update(bytes=effective['bytes'], sha256=effective['sha256'])
+    checkouts = [row for row in candidate['packageCheckouts'] if row['identity'] == KIT_IDENTITY]
+    require(len(checkouts) == 1, 'one-original-kit-checkout-required')
+    checkouts[0]['revision'] = KIT_REVISION
+    candidate['observedUTC'] = utc()
+    candidate['kit96ResolverDerivation'] = {
+        'preflightInventorySHA256': a['inventory']['sha256'],
+        'effectiveResolved': effective, 'onlyCheckoutRevisionChange': KIT_IDENTITY,
+        'actualBodiesAndGitRecheckedByOriginalVerifier': False,
+        'resourceSnapshotAfterResolver': False}
+    return candidate, graph
+
+
+def verify_generated(r, a, inventory, expectations, *, stage):
     generated_path = ROOT / PROJECT / 'pro02-input.json'
     require(a['generatorReceipt']['path'] == str(generated_path), 'original-generator-receipt-path')
     g = json.loads(pinned(a['generatorReceipt']))
@@ -247,18 +361,21 @@ def verify_generated(r, a, inventory, expectations):
                 'generated-declared-input-mismatch:' + path)
     require(g['testSources'] == list(TEST_SOURCES) and
             g['selectedNativeProfile'] == expectations['selectedNativeProfile'], 'original-test-or-profile-selection')
-    effective = ROOT / PROJECT / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
-    require(r.sha(effective) == LOCK_SHA and effective.stat().st_size == 20821 and
-            r.sha(ROOT / expectations['trackedLock']['path']) == DECLARED_LOCK_SHA,
-            'tracked01be-and-effective12a-lock-join')
+    resolved = a['phase'] != 'resolve' or stage == 'postflight'
+    graph = read_resolved_graph(r, a, resolved=resolved)
+    require(r.sha(ROOT / expectations['trackedLock']['path']) == DECLARED_LOCK_SHA,
+            'exact-tracked-kit96-source-proposal')
+    if a['phase'] != 'resolve':
+        require_resolver_receipt(a, graph)
     intake = json.loads(pinned(a['sourceIntakeReceipt']))
-    require(intake['schema'] == 'pro02-original-complete-uikit-source-intake/1' and
-            intake['state'] == 'ROOT_REVIEWED_EXACT_SOURCE_AND_GENERATED_INPUTS' and
+    require(intake['schema'] == 'pro02-original-complete-uikit-source-intake/2' and
+            intake['state'] == 'ROOT_REVIEWED_EXACT_SOURCE_AND_GENERATED_PRE_RESOLVE_INPUTS' and
             intake['sourceCommit'] == SOURCE and intake['sourceTree'] == SOURCE_TREE and
             intake['workspace'] == str(ROOT) and intake['generatedProject'] == PROJECT and
             intake['generatorReceiptSHA256'] == a['generatorReceipt']['sha256'] and
-            intake['trackedResolvedSHA256'] == DECLARED_LOCK_SHA and intake['effectiveResolvedSHA256'] == LOCK_SHA and
-            intake['effectiveResolvedReusedFromOriginalR12'] is True and intake['resolverInvocations'] == 0 and
+            intake['trackedResolvedSHA256'] == DECLARED_LOCK_SHA and
+            intake['preResolveSeedSHA256'] == RETAINED_LOCK_SHA and
+            intake['preResolveSeedIsHistoricalOnly'] is True and intake['resolverInvocations'] == 0 and
             intake['sourceBodiesVerifiedAgainstGit'] is True and
             intake['scopedGitEntriesVerified'] == len(expectations['gitScopeEntries']), 'actual-exact-source-intake-join')
     require(r.sha(ROOT / PROJECT / 'project.pbxproj') == g['generatedProjectSHA256'] and
@@ -290,7 +407,8 @@ def verify_generated(r, a, inventory, expectations):
             settings_rows.append({'target': target['name'], 'configuration': config['name'], 'conditions': conditions})
     require(len(settings_rows) == 18, 'original-18-target-configurations')
     return {'generatedReceiptSHA256': a['generatorReceipt']['sha256'], 'targetSettings': settings_rows,
-            'trackedResolvedSHA256': DECLARED_LOCK_SHA, 'effectiveResolvedSHA256': LOCK_SHA}
+            'trackedResolvedSHA256': DECLARED_LOCK_SHA,
+            'effectiveResolvedSHA256': graph['effectiveResolved']['sha256'], 'resolvedGraph': graph}
 
 
 def verify_toolchain(r, inventory):
@@ -308,7 +426,7 @@ def verify_toolchain(r, inventory):
 
 
 def verify_history(r):
-    # Historical failure/pass attribution stays unchanged; none authorizes 70b.
+    # Historical failure/pass attribution stays unchanged; none authorizes the Kit96 source.
     rows = (
         ('original-framework-r15/result.json', r.R15_RESULT_SHA),
         ('original-framework-r15-custody/owned-descendant-drain.json', r.R15_DRAIN_SHA),
@@ -377,14 +495,17 @@ def verify_products(r):
 
 def verify_build_receipt(r, a):
     build = json.loads(pinned(a['buildResult']))
-    require(build['schema'] == 'pro02-original-complete-uikit-phase/1' and
+    require(build['schema'] == 'pro02-original-complete-uikit-phase/2' and
             build['status'] == 'PASS_BUILD_FOR_TESTING_ONLY' and build['phaseKind'] == 'build' and
-            build['sourceCommit'] == SOURCE and build['nativeSourceCommit'] == NATIVE and
+            build['sourceCommit'] == SOURCE and build['sourceTree'] == SOURCE_TREE and
+            build['runnerSHA256'] == a['runnerSHA256'] and build['engineSHA256'] == ENGINE_SHA256 and
+            build['postflight']['generated']['effectiveResolvedSHA256'] == a['effectiveResolved']['sha256'] and
+            build['nativeSourceCommit'] == NATIVE and
             build['nativeLibrarySHA256'] == a['nativeLibrary']['sha256'] and
             build['sourceCompileAccepted'] is True and build['testInvocations'] == 0 and
             build['buildInvocations'] == 1 and build['ownedPhaseDrained'] is True and
             build['roleReceipts']['build']['exitCode'] == 0 and
-            build['postflight']['sourceVerified'] is True, 'fresh-reviewed-70b-build-required')
+            build['postflight']['sourceVerified'] is True, 'fresh-reviewed-kit96-build-required')
     proof = build['postflight']['products']
     require({row['path'] for row in proof['products']} == {str(r.PRODUCTS / x) for x in PRODUCT_NAMES}, 'exact-product-roles')
     for row in proof['products']:
@@ -449,20 +570,35 @@ def worker(args):
         expectations = json.loads(pinned({'path': str(input_root / 'source-expectations.json'),
             'bytes': (input_root / 'source-expectations.json').stat().st_size, 'sha256': EXPECTATIONS_SHA256}))
         result['sourceScope'] = verify_source_scope(r, expectations)
+        if args.phase == 'resolve' and request['stage'] == 'postflight':
+            effective = ROOT / PROJECT / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+            if effective.is_file() and 0 < effective.stat().st_size <= MAX_INPUT:
+                observed = {'path': str(effective), 'bytes': effective.stat().st_size, 'sha256': r.sha(effective)}
+                raw = pinned(observed)
+                fd = os.open(r.EVIDENCE / 'Package.resolved.actual',
+                             os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                with os.fdopen(fd, 'wb') as stream:
+                    stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+                result['actualResolverLockObservation'] = observed
+            inventory, result['resolverGraph'] = resolver_inventory(r, a, inventory)
         minimum = {str(ROOT / row['path']): row for row in expectations['minimumSourceRows']}
         observed_rows = {row['path']: row for row in inventory['sourceFiles']}
         require(len(observed_rows) == len(inventory['sourceFiles']) and set(minimum) <= set(observed_rows),
                 'complete-original-source-minimum-missing')
         for path, row in minimum.items():
             require(observed_rows[path]['bytes'] == row['bytes'] and observed_rows[path]['sha256'] == row['sha256'],
-                    'source-minimum-wrong-70b-body:' + path)
+                    'source-minimum-wrong-kit96-body:' + path)
         result['originalInventory'] = r.verify_current_inventory(inventory, include_cache=False,
             snapshot_deadline=deadline, snapshot_phase=request['stage'])
         require(len(inventory['dependencyFiles']) == len(expectations['dependencyFiles']) == 141 and
                 {row['path']: row for row in inventory['dependencyFiles']} ==
                 {row['path']: row for row in expectations['dependencyFiles']},
-                'original-141-dependency-contract-or-seven70b-package-bindings-changed')
-        result['generated'] = verify_generated(r, a, inventory, expectations)
+                'original-141-dependency-contract-or-kit96-package-bindings-changed')
+        result['generated'] = verify_generated(r, a, inventory, expectations, stage=request['stage'])
+        if args.phase == 'resolve' and request['stage'] == 'postflight':
+            inventory['hanlinSnapshot']['proof'] = result['originalInventory']['hanlinSnapshot']
+            inventory['kit96ResolverDerivation']['actualBodiesAndGitRecheckedByOriginalVerifier'] = True
+            result['resolvedSourceInventory'] = write_once(r.EVIDENCE / 'resolved-source-inventory.json', inventory)
         result['toolchain'] = verify_toolchain(r, inventory)
         result['historicalCustody'] = verify_history(r)
         for row in a['nativeArtifactFiles']:
@@ -479,7 +615,7 @@ def worker(args):
                     result['exactGeneratedRestore'] = r.restore_exact_a2ui(result, lambda: None)
                 else:
                     require(all(present), 'mixed-original-a2ui-preimage-refused')
-            else:
+            elif args.phase == 'test':
                 result['buildReceipt'] = {'sha256': a['buildResult']['sha256']}
                 verify_build_receipt(r, a)
                 result['cacheRetention'] = json.loads(pinned(a['buildResult']))['preflight']['cacheRetention']
@@ -487,8 +623,9 @@ def worker(args):
                 result['simulator'] = verify_simulator(r, a, required_state='Shutdown')
         else:
             preflight = json.loads(pinned(request['preflightResult']))
-            r.verify_cache_retention(preflight['cacheRetention'])
-            result['cacheRetention'] = preflight['cacheRetention']
+            if args.phase != 'resolve':
+                r.verify_cache_retention(preflight['cacheRetention'])
+                result['cacheRetention'] = preflight['cacheRetention']
             if args.phase == 'build' and request['primaryExitCode'] == 0:
                 result['products'] = verify_products(r)
             if args.phase == 'test':
@@ -510,9 +647,10 @@ def worker(args):
                     require(path.stat().st_size <= MAX_LOG, 'retained-raw-phase-log-bound')
                     result['rawPhaseLogs'].append({'path': str(path), 'bytes': path.stat().st_size,
                                                   'sha256': r.sha(path)})
-        for row in r.A2UI_OUTPUTS:
-            path = r.a2ui_destination(row)
-            require(path.stat().st_size == row['bytes'] and r.sha(path) == row['sha256'], 'exact-original-a2ui-body-required')
+        if args.phase != 'resolve':
+            for row in r.A2UI_OUTPUTS:
+                path = r.a2ui_destination(row)
+                require(path.stat().st_size == row['bytes'] and r.sha(path) == row['sha256'], 'exact-original-a2ui-body-required')
         result['sourceVerified'] = True
         result['status'] = 'PASS_SOURCE_AND_PHASE_CUSTODY_ONLY'
     except BaseException as error:
@@ -525,6 +663,11 @@ def worker(args):
 
 
 def phase_argv(r, a):
+    if a['phase'] == 'resolve':
+        return ['/usr/bin/xcodebuild', '-resolvePackageDependencies', '-project', PROJECT,
+            '-scheme', MODULE, '-configuration', 'Debug',
+            '-clonedSourcePackagesDirPath', str(r.SOURCES),
+            '-packageCachePath', str(r.PACKAGES), '-derivedDataPath', str(r.DERIVED)]
     if a['phase'] == 'build':
         return ['/usr/bin/xcodebuild', '-project', PROJECT, '-scheme', MODULE, '-configuration', 'Debug',
             '-destination', 'generic/platform=iOS Simulator', '-jobs', '1', 'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES',
@@ -541,7 +684,7 @@ def phase_argv(r, a):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--phase', choices=('build', 'test'), required=True)
+    parser.add_argument('--phase', choices=('resolve', 'build', 'test'), required=True)
     parser.add_argument('--admission', required=True)
     parser.add_argument('--admission-sha256', required=True)
     parser.add_argument('--worker-request')
@@ -574,7 +717,7 @@ def main():
     except BaseException:
         for lease in reversed(leases): lease.close()
         raise
-    result = {'schema': 'pro02-original-complete-uikit-phase/1', 'status': 'RUNNING', 'phaseKind': args.phase,
+    result = {'schema': 'pro02-original-complete-uikit-phase/2', 'status': 'RUNNING', 'phaseKind': args.phase,
         'sourceCommit': SOURCE, 'sourceTree': SOURCE_TREE, 'nativeSourceCommit': NATIVE,
         'nativeSourceManifestSHA256': NATIVE_MANIFEST, 'nativeProfileSHA256': PROFILE,
         'nativeLibrarySHA256': a['nativeLibrary']['sha256'], 'admissionSHA256': args.admission_sha256,
@@ -668,7 +811,14 @@ def main():
         result['command'] = argv; persist()
         primary = invoke(args.phase, argv, WORK_SECONDS[args.phase], 180 + 125)
         verify('postflight', primary['exitCode'])
-        if args.phase == 'build':
+        if args.phase == 'resolve':
+            require(result['resolverInvocations'] == 1 and
+                    result['buildInvocations'] == result['testInvocations'] == 0 and
+                    'resolvedSourceInventory' in result['postflight'],
+                    'one-resolver-without-build-or-test-required')
+            result['status'] = 'PASS_RESOLVE_ONLY_NOT_BUILD_OR_TEST'
+            result['resolvedGraphRequiresSeparateRootReview'] = True
+        elif args.phase == 'build':
             require('products' in result['postflight'], 'actual-products-not-qualified')
             result['status'] = 'PASS_BUILD_FOR_TESTING_ONLY'
             result['sourceCompileAccepted'] = True
@@ -700,6 +850,19 @@ def main():
                 result['status'] = 'FAILED'; result['finalResourceError'] = str(error)[:1200]
         else:
             result['status'] = 'FAILED'; result['finalResourceObservation'] = {'state': 'DEADLINE_OR_BASELINE_UNAVAILABLE'}
+        if args.phase == 'resolve' and result['status'] == 'PASS_RESOLVE_ONLY_NOT_BUILD_OR_TEST':
+            try:
+                current = json.loads(pinned(result['postflight']['resolvedSourceInventory']))
+                allocated = result['finalResourceObservation']['ownedDiskBudget']['allocatedBytesByPath']
+                paths = set(current['ownedAllocatedBytesByPath'])
+                require(paths <= set(allocated), 'resolved-current-resource-inventory-incomplete')
+                current['ownedAllocatedBytesByPath'] = {path: allocated[path] for path in sorted(paths)}
+                current['observedUTC'] = utc()
+                current['kit96ResolverDerivation']['resourceSnapshotAfterResolver'] = True
+                result['resolvedInventory'] = write_once(evidence / 'resolved-current-inventory.json', current)
+            except BaseException as error:
+                result['status'] = 'FAILED'
+                result['resolvedInventoryError'] = {'type': type(error).__name__, 'message': str(error)[:1200]}
         record_cancellation()
         result['ownedPhaseDrained'] = result.get('ownedDrainKnown', False)
         result['remainingPhaseGrowthBytes'] = 0 if result['ownedPhaseDrained'] else None
