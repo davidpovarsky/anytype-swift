@@ -1,0 +1,63 @@
+{
+  "status": "PASS_ORIGINAL_RUNTIME3",
+  "tests": 3,
+  "failures": 0,
+  "skips": 0,
+  "sourceCommit": "5bb472148373a018774353314f5766e899c2e014",
+  "testSourceSHA256": "046b38dd0a14b2eb60939f9f5fede6b3f52c3b6d9a5ef8177f8c626360e45568",
+  "lockSHA256": "4ebe498bf5b3442c91fdadbdcd33a5e8dd2da008489617676ffae2213a4db230",
+  "finalLockSHA256": "4ebe498bf5b3442c91fdadbdcd33a5e8dd2da008489617676ffae2213a4db230",
+  "lockUnchanged": true,
+  "cases": [
+    {
+      "name": "testInvalidConfigurationCannotSelectProductionByAccident",
+      "seconds": 0.017
+    },
+    {
+      "name": "testRealManagedRuntimeLifecycleAndControlBoundary",
+      "seconds": 0.643
+    },
+    {
+      "name": "testWrongNativeBuildContractCannotStart",
+      "seconds": 0.001
+    }
+  ],
+  "deniedReadRoutesObserved": [
+    {
+      "route": "health",
+      "status": 403,
+      "returnedBodyByteCount": 131
+    },
+    {
+      "route": "auth",
+      "status": 403,
+      "returnedBodyByteCount": 131
+    },
+    {
+      "route": "spaces",
+      "status": 403,
+      "returnedBodyByteCount": 131
+    },
+    {
+      "route": "pinkha/capabilities",
+      "status": 403,
+      "returnedBodyByteCount": 131
+    }
+  ],
+  "assertionCoverage": {
+    "missingTokenReadRoutes": 4,
+    "wrongTokenHealthRead": 1,
+    "unauthorizedShutdown": 1,
+    "totalDenials": 6,
+    "assertions": "Original assertions retained without relaxation",
+    "passiveMetrics": "Four missing-token reads observed as403"
+  },
+  "nativeSourceManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+  "fullBuildLog": "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime3-r1.log",
+  "fullBuildLogSHA256": "f03a6fab8e6334336ecce13fe009e2a7847f3b820d6828ea52013615c7fe43f4",
+  "xcresult": "/Users/m1/builds/pinkha-final01-native-runtime-20261203/runtime3-r1.xcresult",
+  "observedAtUTC": "2026-12-03T23:03:01.366992+00:00",
+  "applicationAcceptance": "NOT_RUN",
+  "physicalDevice": "NOT_RUN",
+  "appleXCResultVerified": true
+}
