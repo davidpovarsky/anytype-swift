@@ -83,7 +83,7 @@ final class PinkhaResearchRepositoryTests: XCTestCase {
         existingContext.unknownFields["future"] = .string("preserved")
         _ = try await associations.updateAssociation(existingContext, target: .object(objectId: "doc"), spaceId: "space")
         let permitted = TorahSourceTransfer(providerID: quote.providerID, canonicalRef: quote.canonicalKey,
-            text: "permitted captured edition", versionTitle: "Edition", license: "CC-BY")
+            hebrewRef: nil, text: "permitted captured edition", versionTitle: "Edition", license: "CC-BY")
         _ = try await repository.collect(PinkhaCollectedSource(association: quote, excerpt: permitted,
             permitsExcerptRetention: true))
         let unchanged = try await associations.listDocumentAssociations(objectId: "doc", spaceId: "space")
