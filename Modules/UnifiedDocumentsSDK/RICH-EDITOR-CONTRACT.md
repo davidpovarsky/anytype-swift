@@ -13,6 +13,16 @@ The exact DATA contract is [Contracts/complete-rich-v1.json](Contracts/complete-
 Its original frozen bytes are 11,901 bytes, SHA-256
 `dfdd4b2b9f342f761606c95863df8b1a2d24734979bd36d245a24934526f02a8`.
 The native contract identifier is `pinkha-structural-editor-complete-rich-v1`.
+
+The unchanged r1 DATA has an explicit [R2 guard addendum](Contracts/complete-rich-v1-addendum-r2.json)
+(2,056 bytes, SHA-256 `637f462b83e994612453d81b68fc96e678986cd9a686bdd66236ebc570ed31b8`).
+When a rich style operation creates a previously absent field, original v2 requires
+its per-field guard form: every captured field and StateWriter remain compared,
+with an explicit absent-field comparison for the new key. This form makes no exact
+row-cardinality claim and retains concurrent unknown fields through the original
+field-only reducer. Whole guards remain required for their existing operations;
+old modes, CAS/frontier checks, journal worker and reducer are unchanged. The
+native implementation and actual Store tests must independently qualify this form.
 The source base is native `884f17a5450f3d2a384a9572fafb6a0f2a36ad61`;
 the Swift base is `2985edb9b1a9fbea6077b1eea0bf6236c9331fa8`.
 

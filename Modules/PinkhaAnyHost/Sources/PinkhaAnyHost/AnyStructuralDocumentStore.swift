@@ -1710,7 +1710,9 @@ extension AnyStructuralDocumentStore {
                 guard let request,
                       request["Contract"]?.string == AnyStructuralCompleteWindowContract.contract,
                       request["Request"]?["Contract"]?.string == AnyStructuralContract.keyboard,
-                      request["Request"]?["Action"]?.string == AnyStructuralKeyboardAction.edit.rawValue,
+                      let action = request["Request"]?["Action"]?.string,
+                      [AnyStructuralKeyboardAction.edit.rawValue, AnyStructuralKeyboardAction.returnKey.rawValue,
+                       AnyStructuralKeyboardAction.backspace.rawValue].contains(action),
                       request["Request"]?["ObjectID"]?.string.map({
                           AnyStructuralContract.exact($0, objectID)
                       }) == true else {
