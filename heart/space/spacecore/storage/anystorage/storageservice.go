@@ -222,7 +222,12 @@ func (s *storageService) openDb(ctx context.Context, id string) (db anystore.DB,
 		if !proven {
 			return nil, fmt.Errorf("open space store: %w", err)
 		}
-		code, _ := anystorehelper.IsCorruptedError(err)
+		code := sqlite.ErrCode(err)
+		if code == sqlite.ResultError {
+			// Preserve diagnostics for errors recognized only by the v2 helper.
+			sharedCode, _ := anystorehelper.IsCorruptedError(err)
+			code = sqlite.ResultCode(sharedCode)
+		}
 		log.With(zap.Error(err), zap.String("spaceId", id), zap.String("reason", reason)).
 			With(zap.String("code", code.String()), zap.String("desc", code.Message())).
 			With(zap.Int64("tookMs", time.Since(start).Milliseconds())).
@@ -255,10 +260,11 @@ func (s *storageService) openDb(ctx context.Context, id string) (db anystore.DB,
 // mismatch, a populated store written by a newer build included. Neither says
 // anything about the store, so neither may cost the user their data.
 func provenUnusable(ctx context.Context, err error, dbPath string) (reason string, proven bool) {
+	code := sqlite.ErrCode(err).ToPrimary()
 	// the caller gave up, or SQLite was interrupted on its way out: an
 	// interrupted step surfaces with no context error anywhere in the chain
 	if ctx.Err() != nil || errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) ||
-		sqlite.ErrCode(err) == sqlite.ResultInterrupt {
+		code == sqlite.ResultInterrupt {
 		return "", false
 	}
 	if errors.Is(err, anystore.ErrIncompatibleVersion) {
@@ -266,6 +272,12 @@ func provenUnusable(ctx context.Context, err error, dbPath string) (reason strin
 			return "DB_UNINITIALIZED", true
 		}
 		return "", false
+	}
+	// The v1 space store returns this driver's private SQLite error type.
+	// The v2 object-index helper uses another driver and cannot decode it.
+	// Only proven corruption permits moving the original space aside.
+	if code == sqlite.ResultCorrupt || code == sqlite.ResultNotADB {
+		return "DB_CORRUPTION", true
 	}
 	if _, isCorrupted := anystorehelper.IsCorruptedError(err); isCorrupted {
 		return "DB_CORRUPTION", true
