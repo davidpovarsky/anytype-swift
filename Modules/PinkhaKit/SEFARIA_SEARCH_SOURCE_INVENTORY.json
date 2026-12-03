@@ -1,0 +1,49 @@
+{
+  "base_commit": "aaade3aa0c28d722c91f4bd89739448de610c204",
+  "branch": "pro02/sefaria-search-20261202",
+  "scope": "Original Sefaria client/provider and shared registry search",
+  "validation": "NOT_RUN: parent owns Native; no live API calls",
+  "required_kit_api": [
+    "TorahReadRequest.sourceContext",
+    "TorahSearchHit.editionDisplayName"
+  ],
+  "source_files": [
+    {
+      "path": "Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md",
+      "bytes": 12458,
+      "sha256": "5a623d6acf4cd35f51172f95efabe108136205a8f52d52921961bf48828e0c99"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift",
+      "bytes": 10355,
+      "sha256": "38bae3f054a68a2230a67ea665b25c7f9d3957764a474d23f27ce14067e7bb5f"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift",
+      "bytes": 17943,
+      "sha256": "598fcc3cb63187df1c164318872e8fb45bd16ab7b41355d05dcb9c87c23170ea"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift",
+      "bytes": 13564,
+      "sha256": "c7a85d4786bf231970e93be73ca53836c6ed4b5f64dd4f03ec341e8e32874623"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift",
+      "bytes": 6289,
+      "sha256": "70f2a5685fa22ee7dd9400c68b53134b7442ded7cd1735ea13a33c145fc903fe"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift",
+      "bytes": 17248,
+      "sha256": "6f7ee5b1de42bc9bbc4b37d3cc3258bb073180f1bb016ca1927a8bc8eb33603a"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift",
+      "bytes": 8900,
+      "sha256": "c14678d9ca153953d247d31cf9aa8246da24f051b9b50388a067f9fdd9352c7a"
+    }
+  ],
+  "native_intake_kit_revision": "2421b58f0aec4a82a12cd3deacfa6827060ee66e",
+  "native_intake_note": "Original TORAH_INSPECTOR_KIT_ROOT seam supplies the exact qualified original Kit checkout; default consumer pin remains owner-coordinated. Twelve new methods/twenty-one parameterized invocations remain NOT_RUN."
+}

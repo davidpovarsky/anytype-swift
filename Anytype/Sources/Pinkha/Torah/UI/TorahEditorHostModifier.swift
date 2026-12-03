@@ -5,6 +5,12 @@ import TorahInspectorUI
 struct TorahEditorHostModifier: ViewModifier {
     let session: TorahEditorSession?
     var presentationHost: TorahEditorSession.PresentationHost = .editor
+    /// Supplied by the original canonical Hanlin mount owner. Nil keeps the
+    /// existing Inspector without an AI tab or a second chat presentation.
+    var ai: TorahInspectorAICapability? = nil
+    /// Invoked by the original Kit Sheet's actual onDismiss, after the original
+    /// session callback. Source/tab retirement is not a dismissal receipt.
+    var onInspectorDidDismiss: (() -> Void)? = nil
     @Environment(\.locale) private var locale
     @State private var routeIsMounted = false
 
@@ -105,11 +111,18 @@ struct TorahEditorHostModifier: ViewModifier {
 
     private func inspectorActions(for session: TorahEditorSession) -> TorahInspectorHostActions {
         var actions = session.hostActions
-        actions.search = TorahInspectorSearchCapability { navigation in
-            TorahInspectorEmbeddedSearchView(
-                session: session,
-                navigation: navigation
-            )
+        let originalClose = actions.onClose
+        actions.onClose = {
+            originalClose?()
+            onInspectorDidDismiss?()
+        }
+        actions.ai = ai
+        if session.repository.sourceRegistry != nil {
+            actions.search = session.unifiedSourceSearch(theme: .anytype)
+        } else {
+            actions.search = TorahInspectorSearchCapability { navigation in
+                TorahInspectorEmbeddedSearchView(session: session, navigation: navigation)
+            }
         }
         return actions
     }
@@ -118,8 +131,11 @@ struct TorahEditorHostModifier: ViewModifier {
 extension View {
     func torahEditorHost(
         session: TorahEditorSession?,
-        presentationHost: TorahEditorSession.PresentationHost = .editor
+        presentationHost: TorahEditorSession.PresentationHost = .editor,
+        ai: TorahInspectorAICapability? = nil,
+        onInspectorDidDismiss: (() -> Void)? = nil
     ) -> some View {
-        modifier(TorahEditorHostModifier(session: session, presentationHost: presentationHost))
+        modifier(TorahEditorHostModifier(session: session, presentationHost: presentationHost,
+            ai: ai, onInspectorDidDismiss: onInspectorDidDismiss))
     }
 }

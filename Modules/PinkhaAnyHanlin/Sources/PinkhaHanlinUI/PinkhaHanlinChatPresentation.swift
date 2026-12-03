@@ -29,9 +29,13 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     private(set) var activities: [UUID: PinkhaHanlinMessageActivity] = [:]
 
     @ObservationIgnored private let host: any PinkhaHanlinPresentationHost
+    @ObservationIgnored private let conversationPersistence: PinkhaHanlinConversationPersistence?
     @ObservationIgnored public let appearance: PinkhaHanlinAppearance
     @ObservationIgnored private let hooks: PinkhaHanlinPresentationHooks
     @ObservationIgnored private weak var controller: PinkhaHanlinChatController?
+    @ObservationIgnored private var embeddedMount: PinkhaHanlinEmbeddedMount?
+    @ObservationIgnored private weak var sourceWindow: UIWindow?
+    @ObservationIgnored private var validatingNativeMount = false
     @ObservationIgnored private weak var scene: UIWindowScene?
     @ObservationIgnored private var agent: HanlinAgentSession?
     @ObservationIgnored private var modelReference: HanlinModelReference?
@@ -72,17 +76,29 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     }
     public var hasSource: Bool { session.context.objectReference != nil }
 
-    public init(host: any PinkhaHanlinPresentationHost, presenter: UIViewController,
+    public convenience init(host: any PinkhaHanlinPresentationHost, presenter: UIViewController,
                 appearance: PinkhaHanlinAppearance = .system,
                 hooks: PinkhaHanlinPresentationHooks = .init()) throws {
+        try self.init(host: host, presenter: presenter, appearance: appearance, hooks: hooks,
+                      conversationPersistence: nil)
+    }
+
+    public init(host: any PinkhaHanlinPresentationHost, presenter: UIViewController,
+                appearance: PinkhaHanlinAppearance = .system,
+                hooks: PinkhaHanlinPresentationHooks = .init(),
+                conversationPersistence: PinkhaHanlinConversationPersistence?) throws {
+        try conversationPersistence?.validate(for: host.session)
+        self.conversationPersistence = conversationPersistence
         self.host = host
         self.session = host.session
         self.receiptState = .init(session: host.session)
         self.messageSaveIntents = .init(session: host.session)
         self.scene = presenter.viewIfLoaded?.window?.windowScene
+        self.sourceWindow = presenter.viewIfLoaded?.window
         self.appearance = appearance
         self.hooks = hooks
-        try PinkhaHanlinAccountOwner.shared.register(self)
+        do { try PinkhaHanlinAccountOwner.shared.register(self) }
+        catch { conversationPersistence?.revoke(); throw error }
         host.observeInvalidation { [weak self] in
             guard let self else { return }
             self.hooks.invalidated(self.session.id, "nativeAuthorityChanged")
@@ -91,7 +107,15 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     }
 
     public func didMount(_ controller: PinkhaHanlinChatController) {
-        guard !closed else { controller.dismiss(animated: false); return }
+        guard !closed else {
+            if embeddedMount == nil { controller.dismiss(animated: false) }
+            else { embeddedMount?.retire() }
+            return
+        }
+        guard controller.presentation === self, self.controller == nil || self.controller === controller else {
+            invalidate()
+            return
+        }
         self.controller = controller
         do {
             try host.install(self, controller: controller)
@@ -100,12 +124,68 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         catch { invalidate() }
     }
 
+    /// One explicit containment mode, fixed before the first native mount.
+    /// The canonical host/session and every native source guard remain in place.
+    func prepareEmbeddedMount(controller: PinkhaHanlinChatController, parent: UIViewController,
+                              scopeID: UUID, validateScope: @escaping @MainActor () throws -> Void,
+                              requestClose: @escaping @MainActor () -> Void) throws {
+        guard !closed, self.controller == nil, embeddedMount == nil,
+              controller.presentation === self, scene != nil else { throw HanlinHostError.staleContext }
+        let mount = try PinkhaHanlinEmbeddedMount(scopeID: scopeID, parent: parent, child: controller,
+            validateScope: validateScope, requestClose: requestClose)
+        embeddedMount = mount
+        self.controller = controller
+    }
+
+    func validateNativeMount(_ controller: PinkhaHanlinChatController) throws {
+        guard !closed, !validatingNativeMount, controller.presentation === self, self.controller === controller,
+              let scene else { throw HanlinHostError.staleContext }
+        validatingNativeMount = true
+        defer { validatingNativeMount = false }
+        if let embeddedMount {
+            guard let sourceWindow else { throw HanlinHostError.staleContext }
+            try embeddedMount.validate(child: controller, scene: scene, window: sourceWindow)
+        } else {
+            guard controller.presentingViewController != nil else { throw HanlinHostError.staleContext }
+        }
+    }
+
+    func embeddedChildDidDetach(_ controller: PinkhaHanlinChatController) {
+        guard self.controller === controller else { return }
+        embeddedMount?.didDetach()
+    }
+
+    func embeddedSurfaceDidDismiss(_ controller: PinkhaHanlinChatController) {
+        guard self.controller === controller else { return }
+        embeddedMount?.containingSurfaceDidDismiss()
+    }
+
+    /// Validate the retained original source independently of UI containment.
+    /// Used to compose a mount; all tool entry points still use their full
+    /// original source, mount, consent, catalog and operation checks.
+    public func validateOriginalSource() throws {
+        guard !closed, PinkhaHanlinAccountOwner.shared.owns(self),
+              PinkhaHanlinAccountOwner.shared.isAvailable(namespace: session.context.namespace) else {
+            throw HanlinHostError.staleContext
+        }
+        try host.validateOriginalSource()
+    }
+
+    /// Attach to the original host catalog before its first mounted session.
+    /// This does not grant read consent; the original router rechecks it on
+    /// every contributor call and retains its existing call/receipt ledger.
+    public func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        guard controller == nil, agent == nil else { throw HanlinHostError.staleContext }
+        try validateOriginalSource()
+        try host.installReadOnlyTorah(installation)
+    }
+
     public func validateInstallation(for session: HanlinHostSession) throws {
         guard !closed, self.session == session,
               PinkhaHanlinAccountOwner.shared.owns(self),
               PinkhaHanlinAccountOwner.shared.isAvailable(namespace: session.context.namespace),
               let scene, let controller, controller.presentation === self,
-              controller.presentingViewController != nil,
+              controller.hasValidNativeMount,
               controller.viewIfLoaded?.window?.windowScene === scene,
               scene.activationState == .foregroundActive,
               !controller.isBeingDismissed else { throw HanlinHostError.staleContext }
@@ -205,7 +285,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         guard !closed, !isConfigured, !isStreaming, !isStopping, agent == nil else { throw HanlinHostError.staleContext }
         try validateInstallation(for: session)
         let agent = HanlinAgentSession(identity: session, host: host.integration, engine: engine,
-            store: HanlinInMemoryConversationStore())
+            store: conversationPersistence?.store ?? HanlinInMemoryConversationStore())
         agent.onHostResult = { [weak self] event in self?.receive(event) }
         agent.onSessionInvalidated = { [weak self] _ in self?.invalidate() }
         self.agent = agent
@@ -685,6 +765,17 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         await closing?.value
     }
 
+    /// A successor requires both the original native receipt barrier and the
+    /// canonical SDK persistence barrier. Ordinary dismissal still uses the
+    /// existing nonthrowing API; it never serves as a handoff receipt.
+    public func revokeAndDrainForHandoff() async throws {
+        close(completion: nil)
+        guard let closing else { throw HanlinHostError.unresolvedWrite }
+        await closing.value
+        try await host.invalidateAndDrainForHandoff()
+        guard !receiptState.requiresReconciliation else { throw HanlinHostError.unresolvedWrite }
+    }
+
     /// UIKit/its coordinator has already started dismissing this owned host.
     /// Revoke synchronously before any queued Allow action without another dismiss.
     public func observedInvalidation(_ cause: String) {
@@ -699,6 +790,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         guard !closed else { return }
         hooks.invalidated(session.id, "explicitCloseOrOwner")
         closed = true
+        conversationPersistence?.revoke()
         catalogSelectionGeneration = UUID()
         let modelPreparation = catalogSelectionTask
         modelPreparation?.cancel()
@@ -734,7 +826,12 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         currentSaveMessageID = nil
         receiptMessages.removeAll()
         isConfigured = false
-        if dismissController { controller?.dismiss(animated: true, completion: completion) }
+        if let embeddedMount {
+            embeddedMount.retire()
+            if dismissController { embeddedMount.close(completion: completion) }
+        } else if dismissController {
+            controller?.dismiss(animated: true, completion: completion)
+        }
         closing = Task { [host] in
             // Account/engine closure must still find and join this retiring owner.
             defer {
@@ -778,4 +875,3 @@ public enum PinkhaHanlinModelConfiguration {
 }
 
 #endif
-

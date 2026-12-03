@@ -1,0 +1,58 @@
+{
+  "sourceSHA": "5f4f10977bafb82d56c673bb8df11d5349f4d1e0",
+  "integratedGuideAndNativeTestSHA": "d0873990aa8d51c2607f95ffb6732649bf7adcb3",
+  "componentTests": 8,
+  "componentFailures": 0,
+  "nativeGate": "owned by native_editor; separate original-hosted test, not claimed by package evidence",
+  "files": {
+    "package-r1-input.json": {
+      "sha256": "d6cac56a29c5119fb2a3a1f087082642bbab424b8497a4fdc701c68e12afe656",
+      "bytes": 758
+    },
+    "package-r1-result.json": {
+      "sha256": "99eba8e9739b2d9caa8a4e2220ee04e6ef3ace26eca5437c7924aa1bb537549b",
+      "bytes": 891
+    },
+    "package-r1-swift-test.log": {
+      "sha256": "0eb4a6a2dfee9bd269a437a00625bd4247fe71c75ed2ef24da6e74c67c41e405",
+      "bytes": 12520
+    },
+    "package-r2-input.json": {
+      "sha256": "ef061b82c2df75a0aaae2192b9b5ca405d52b5c1371b6674199666a49613349c",
+      "bytes": 1378
+    },
+    "package-r2-result.json": {
+      "sha256": "31b7a514f9175f25feee8a752a4dad37ca6c7cff6bf4ab4dca686eed149871bc",
+      "bytes": 1510
+    },
+    "package-r2-swift-test.log": {
+      "sha256": "c9ffc1559df6b2e1164d2af1ad90af15ca59ab9a02f169b861e99b686e5bc268",
+      "bytes": 5368
+    },
+    "package-r2-Package.resolved.json": {
+      "sha256": "ea6fa76fa07ddc3a40bbeadf6066464cda5a8c8ae70a020f12c2713d413aa008",
+      "bytes": 915
+    },
+    "package-r3-input.json": {
+      "sha256": "b2d5e2ce9eac3f9f9ec099cb315dee85e2476c8f2677ffef278c511caf3758e8",
+      "bytes": 1412
+    },
+    "package-r3-result.json": {
+      "sha256": "ddc4b80ac86c0e5a8c1902e35ca868432ff35eaf87bb096c19ca97a343c204a3",
+      "bytes": 1544
+    },
+    "package-r3-swift-test.log": {
+      "sha256": "2b0ee62453cb51fecd4f649ed9b710c0d98a3b53cd265382357c1947a2ccd431",
+      "bytes": 2346
+    }
+  },
+  "supplementalDynamicAdmission": {
+    "sourceSHA": "382c46deea46e576176ad10a54bb6c8c61277b14",
+    "tests": 1,
+    "failures": 0,
+    "test": "ManagedMigrationTests.testOriginalDynamicEditorSchemaPreservesClosedParagraphAdmission",
+    "reusesUnchangedPackageR2": 8,
+    "logSHA256": "2b0ee62453cb51fecd4f649ed9b710c0d98a3b53cd265382357c1947a2ccd431",
+    "sourceReason": "Original editor datasetSchema Dynamic:true is preserved through compiledToDatasetDef and datasetDefToAPI; actual object/block graph admission remains closed."
+  }
+}

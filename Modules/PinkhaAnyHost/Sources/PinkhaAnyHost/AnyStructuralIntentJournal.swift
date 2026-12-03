@@ -30,7 +30,8 @@ struct AnyStructuralJournalEntry: Codable, Sendable {
 /// Private, protected caller intentions. The native Store remains authoritative.
 /// Every complete original input is durable before prepare/commit; unknown
 /// replies retain the same operation for status, including after process death.
-/// Run tokens and managed authorization are deliberately never serialized.
+/// Credentials, run authorization tokens and managed authorization are never serialized.
+/// A managed intention may retain its non-secret original CAS run timestamp.
 ///
 /// Safety: the lock covers every mutable field and every descriptor operation;
 /// synchronous ACK retention can run before AnyApplicationSession's next await.
@@ -120,6 +121,38 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
         return active.first
     }
 
+    /// Additive managed-document view over the same protected journal.
+    func managedEntries() throws -> [AnyStructuralJournalEntry] {
+        lock.lock(); defer { lock.unlock() }
+        guard !poisoned else { throw AnyStructuralEditorError.journalUnavailable }
+        return entries.values.filter { $0.kind == "managed-document-text-v1" }
+    }
+
+    /// State and first native request/receipt are fsynced together. This avoids
+    /// a crash gap between retaining the dispatch input and claiming ownership.
+    func transitionManaged(operationID: String, expectedState: String, state: String,
+                           input: AnyJSON? = nil, observation: AnyJSON? = nil) throws {
+        lock.lock(); defer { lock.unlock() }
+        guard !poisoned, var value = entries[operationID] else {
+            throw AnyStructuralEditorError.journalUnavailable
+        }
+        guard value.kind == "managed-document-text-v1", value.state == expectedState else {
+            throw AnyManagedDocumentOutboxError.invalidTransition
+        }
+        if let input {
+            guard value.inputs["managed-native-request"] == nil else {
+                throw AnyManagedDocumentOutboxError.invalidTransition
+            }
+            value.inputs["managed-native-request"] = input
+        }
+        if let observation {
+            value.observations.append(.init(role: state == "conflict" ? "managed-conflict" : "managed-ack",
+                                            body: observation))
+        }
+        value.state = state
+        try append(value)
+    }
+
     func entry(_ operationID: String) throws -> AnyStructuralJournalEntry {
         lock.lock(); defer { lock.unlock() }
         guard !poisoned, let value = entries[operationID] else { throw AnyStructuralEditorError.journalUnavailable }
@@ -171,10 +204,28 @@ public final class AnyStructuralIntentJournal: @unchecked Sendable {
 
     private func validate(_ value: AnyStructuralJournalEntry, previous: AnyStructuralJournalEntry?) throws {
         _ = try AnyStructuralContract.id(value.objectID); _ = try AnyStructuralContract.digest(value.operationID)
-        guard ["activation","keyboard","inverse"].contains(value.kind),
+        guard ["activation","keyboard","inverse","managed-document-text-v1","managed-content-migration-v1"].contains(value.kind),
               value.inputs.count <= 4, value.observations.count <= 64,
               ["captured","pending","verified-provisional","conflict","refused-before-prepare"].contains(value.state) else {
             throw AnyStructuralEditorError.journalUnavailable
+        }
+        if value.kind == "managed-document-text-v1" {
+            let allowed: Set<String>
+            switch previous?.state {
+            case nil: allowed = ["captured"]
+            case "captured": allowed = ["captured", "pending", "conflict", "refused-before-prepare"]
+            case "pending": allowed = ["pending", "verified-provisional", "conflict"]
+            case "verified-provisional": allowed = ["verified-provisional"]
+            case "conflict": allowed = ["conflict"]
+            case "refused-before-prepare": allowed = ["refused-before-prepare"]
+            default: allowed = []
+            }
+            guard allowed.contains(value.state),
+                  value.inputs.keys.allSatisfy({ $0 == "managed-native-request" }),
+                  !["pending", "verified-provisional"].contains(value.state) ||
+                    value.inputs["managed-native-request"] != nil else {
+                throw AnyManagedDocumentOutboxError.invalidTransition
+            }
         }
         if let old = previous {
             if ["verified-provisional","conflict","refused-before-prepare"].contains(old.state) {

@@ -10,6 +10,7 @@ final class PinkhaHanlinReadRace: @unchecked Sendable {
     private var completed = false
     private var dispatched = false
     private var ended = false
+    private var endWaiters: [CheckedContinuation<Void, Never>] = []
     private var worker: Task<Void, Never>?
     private var timer: Task<Void, Never>?
 
@@ -46,7 +47,26 @@ final class PinkhaHanlinReadRace: @unchecked Sendable {
         }
     }
 
-    func operationEnded() { lock.withLock { ended = true } }
+    /// Handoff alone joins the ORIGINAL native callback. Normal read cancellation
+    /// and timeout keep their existing immediate-return semantics.
+    func waitUntilEnded() async {
+        await withCheckedContinuation { continuation in
+            lock.lock()
+            if ended { lock.unlock(); continuation.resume(); return }
+            endWaiters.append(continuation)
+            lock.unlock()
+        }
+    }
+
+    func operationEnded() {
+        let waiters = lock.withLock {
+            ended = true
+            let waiters = endWaiters
+            endWaiters.removeAll()
+            return waiters
+        }
+        for waiter in waiters { waiter.resume() }
+    }
     func cancel() { finish(.failure(HanlinHostError.cancelled)) }
 
     func finish(_ result: Result<PinkhaHanlinTextSnapshot, any Error>) {

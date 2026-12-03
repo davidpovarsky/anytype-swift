@@ -4,21 +4,45 @@ import TorahInspectorCore
 public struct SefariaTextProvider: TextProvider {
     public let providerID = "sefaria"
     private let client: SefariaClient
+    private let searchProvider: SefariaSearchProvider
 
     public init(client: SefariaClient = SefariaClient()) {
         self.client = client
+        self.searchProvider = SefariaSearchProvider(client: client)
     }
 
     public func fetchText(
         reference: String,
         request: TorahTextRequest = TorahTextRequest()
     ) async throws -> TorahTextDocument {
+        try await fetchDocument(reference: reference, request: request, exactEdition: nil)
+    }
+
+    /// Reopens a metadata-backed search hit or an existing exact source. Unlike
+    /// the legacy reader, this path never asks for a fallback source version.
+    public func fetchText(reference: String, exactEdition: SefariaTextEdition) async throws -> TorahTextDocument {
+        try exactEdition.validate()
+        guard let family = exactEdition.family else { throw TorahProviderError.staleSource }
+        return try await fetchDocument(reference: reference,
+            request: .init(language: family + "|" + exactEdition.title, fillInMissingSegments: false),
+            exactEdition: exactEdition)
+    }
+
+    /// Uses the same retained client and cursor scope as this text provider.
+    public func search(_ request: TorahProviderSearchRequest) async throws -> SefariaSearchPage {
+        try await searchProvider.search(request)
+    }
+
+    private func fetchDocument(reference: String, request: TorahTextRequest,
+                               exactEdition: SefariaTextEdition?) async throws -> TorahTextDocument {
         try Task.checkCancellation()
-        async let metadataCall = client.get(pathSegments: ["api", "ref", reference])
+        async let metadataCall = client.get(pathSegments: ["api", "ref", reference],
+            maximumResponseBytes: exactEdition == nil ? Int.max : 262_144)
         async let requestedTextCall = fetchPayload(
             reference: reference,
             version: request.language,
-            fillInMissingSegments: request.fillInMissingSegments
+            fillInMissingSegments: request.fillInMissingSegments,
+            maximumResponseBytes: exactEdition == nil ? Int.max : 4_194_304
         )
 
         let ((metadataData, metadataResponse), requestedText) = try await (metadataCall, requestedTextCall)
@@ -30,7 +54,7 @@ public struct SefariaTextProvider: TextProvider {
         guard metadata["is_ref"] as? Bool == true else { throw TorahError.invalidReference }
 
         var selectedText = requestedText
-        if !Self.hasUsableVersion(requestedText.root), request.language.lowercased() != "source" {
+        if exactEdition == nil, !Self.hasUsableVersion(requestedText.root), request.language.lowercased() != "source" {
             selectedText = try await fetchPayload(
                 reference: reference,
                 version: "source",
@@ -38,6 +62,29 @@ public struct SefariaTextProvider: TextProvider {
             )
         }
         try Task.checkCancellation()
+        if let exactEdition {
+            // Strict reads already carry a canonical provider reference. Ref
+            // metadata supplies the decoder's segment indexes/navigation, so it
+            // must describe the same request and index as the returned v3 text.
+            // The legacy alias-normalizing path deliberately does not use this
+            // gate. No reference or index name is parsed or reconstructed here.
+            guard let normalized = metadata["normalized"] as? String,
+                  normalized.utf8.elementsEqual(reference.utf8),
+                  let returnedReference = selectedText.root["ref"] as? String,
+                  returnedReference.utf8.elementsEqual(normalized.utf8),
+                  let metadataIndex = metadata["index_title"] as? String,
+                  SefariaTextEdition.isIdentity(metadataIndex),
+                  let returnedIndex = (selectedText.root["indexTitle"] as? String)
+                    ?? (selectedText.root["book"] as? String),
+                  returnedIndex.utf8.elementsEqual(metadataIndex.utf8),
+                  let versions = selectedText.root["versions"] as? [[String: Any]],
+                  versions.count == 1, let version = versions.first,
+                  exactEdition.matches(version),
+                  selectedText.root["warnings"] == nil
+                    || (selectedText.root["warnings"] as? [Any])?.isEmpty == true else {
+                throw TorahProviderError.staleSource
+            }
+        }
         return try Self.decode(
             requestedReference: reference,
             root: selectedText.root,
@@ -48,7 +95,8 @@ public struct SefariaTextProvider: TextProvider {
     private func fetchPayload(
         reference: String,
         version: String,
-        fillInMissingSegments: Bool
+        fillInMissingSegments: Bool,
+        maximumResponseBytes: Int = Int.max
     ) async throws -> (root: [String: Any], payload: String) {
         let (data, response) = try await client.get(
             pathSegments: ["api", "v3", "texts", reference],
@@ -56,7 +104,8 @@ public struct SefariaTextProvider: TextProvider {
                 URLQueryItem(name: "version", value: version),
                 URLQueryItem(name: "fill_in_missing_segments", value: fillInMissingSegments ? "1" : "0"),
                 URLQueryItem(name: "return_format", value: "text_only")
-            ]
+            ],
+            maximumResponseBytes: maximumResponseBytes
         )
         try SefariaJSON.requireSuccess(response, operation: "text request")
         guard let root = try SefariaJSON.object(from: data) as? [String: Any] else {

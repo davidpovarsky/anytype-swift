@@ -1,0 +1,29 @@
+Building for debugging...
+[1 / 5]
+[2 / 6] PinkhaManagedIdentity
+[3 / 7] PinkhaManagedIdentity
+[8 / 12] PinkhaManagedIdentity
+[11 / 15] PinkhaManagedIdentityTests-product
+[13 / 17] PinkhaManagedIdentityTests-product
+/Users/m1/builds/pro02-managed-identity-c94-20261201/PinkhaManagedIdentity/Tests/PinkhaManagedIdentityTests/ManagedIdentityTests.swift:94:9: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m92 |[0;0m         let scope = try scope(), record = try credential(scope), provider = Provider()
+ [0;36m93 |[0;0m         _ = try await AnyManagedIdentityRecovery.enroll(record, consent: consent(scope), provider: provider)
+ [0;36m94 |[0;0m         try await provider.revoke(record.binding)
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m95 |[0;0m         await expect(.revoked) {
+ [0;36m96 |[0;0m             _ = try await AnyManagedIdentityRecovery.enroll(record, consent: self.consent(scope), provider: provider)
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[19 / 21] PinkhaManagedIdentityTests-product
+Build complete! (3,81 secs)
+Test Suite 'Selected tests' started at 2026-12-01 15:51:49.876.
+Test Suite 'PinkhaManagedIdentityTests.xctest' started at 2026-12-01 15:51:49.877.
+Test Suite 'ManagedIdentityTests' started at 2026-12-01 15:51:49.877.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testJSONEscapeExpansionIsRejectedBeforeProviderDispatch]' started.
+Test Case '-[PinkhaManagedIdentityTests.ManagedIdentityTests testJSONEscapeExpansionIsRejectedBeforeProviderDispatch]' passed (0.009 seconds).
+Test Suite 'ManagedIdentityTests' passed at 2026-12-01 15:51:49.886.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'PinkhaManagedIdentityTests.xctest' passed at 2026-12-01 15:51:49.886.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'Selected tests' passed at 2026-12-01 15:51:49.886.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.009 (0.010) seconds

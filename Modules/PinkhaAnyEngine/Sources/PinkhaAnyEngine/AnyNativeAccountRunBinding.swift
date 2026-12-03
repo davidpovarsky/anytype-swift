@@ -83,7 +83,9 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
             && Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"]
             && path[5] == "properties" && path[7] == "set" && path[8] == "any"
         guard settings || localProperty || isRenditionRoute(method: method, path: path)
-            || isStructuralRoute(method: method, path: path) else {
+            || isStructuralRoute(method: method, path: path)
+            || isManagedDocumentRoute(method: method, path: path)
+            || isManagedSourceRoute(method: method, path: path) else {
             throw AnyEngineError.invalidOperation("native bound mutation route")
         }
     }
@@ -123,6 +125,67 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
                 "epoch/prepare", "epoch/commit", "epoch/status",
                 "keyboard/capture", "group/prepare", "group/commit", "group/status",
                 "inverse/read", "inverse/capture"].contains(role)
+    }
+
+
+    static func isManagedDocumentRoute(method: String, path: [String]) -> Bool {
+        guard path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." &&
+            $0.utf8.count <= 1024 && $0.utf8.allSatisfy({ $0 >= 0x21 && $0 <= 0x7e }) &&
+            !$0.contains("/") && !$0.contains("\\") && !$0.contains("?") &&
+            !$0.contains("#") && !$0.contains("%") }),
+            (6...11).contains(path.count),
+            Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
+            path[5] == "managed-documents" else { return false }
+        if path.count == 6 { return method == "POST" }
+        if path.count == 7 {
+            return method == "GET" || (method == "POST" && ["query", "creations"].contains(path[6]))
+        }
+        if path[7] == "assets" && path[6] != "creations" {
+            if path.count == 8 { return method == "GET" || method == "POST" }
+            return method == "GET" && path.count == 10 && path[9] == "content" &&
+                AnyManagedAssetReference.isDigest(path[8])
+        }
+        if path.count == 8 {
+            if path[6] == "creations" {
+                return method == "GET" && canonicalManagedCreationUUID(path[7])
+            }
+            return (method == "GET" && ["object", "identity"].contains(path[7])) ||
+                (method == "POST" && ["query", "mutations"].contains(path[7]))
+        }
+        if path.count == 9, path[6] == "creations", path[8] == "resume" {
+            return method == "POST" && canonicalManagedCreationUUID(path[7])
+        }
+        // Additive native v1 routes retain the same captured account/run
+        // binding. No generic modify or unbound history route is admitted.
+        if path.count == 9, path[6] != "creations", path[7] == "history" {
+            return method == "POST" && ["query", "view"].contains(path[8])
+        }
+        guard path.count >= 10, path[7] == "editor", path[8] == "editor_blocks" else { return false }
+        if path.count == 10 {
+            return (method == "GET" && path[9] == "markdown") ||
+                (method == "POST" && path[9] == "blocks")
+        }
+        return method == "PATCH" && path[9] == "blocks"
+    }
+
+
+    /// Source-derived roots use their own exact native contract and routes.
+    /// These paths do not admit ordinary unbound writes or wildcard operations.
+    static func isManagedSourceRoute(method: String, path: [String]) -> Bool {
+        guard path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." &&
+            $0.utf8.count <= 1024 && $0.utf8.allSatisfy({ $0 >= 0x21 && $0 <= 0x7e }) &&
+            !$0.contains("/") && !$0.contains("\\") && !$0.contains("?") &&
+            !$0.contains("#") && !$0.contains("%") }),
+            (7...8).contains(path.count),
+            Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
+            path[5] == "managed-sources" else { return false }
+        if path.count == 7 { return method == "POST" && ["commit", "recover", "resolve"].contains(path[6]) }
+        return method == "GET" && path[7] == "identity"
+    }
+
+    private static func canonicalManagedCreationUUID(_ value: String) -> Bool {
+        guard let id = UUID(uuidString: value), value != "00000000-0000-0000-0000-000000000000" else { return false }
+        return value.utf8.elementsEqual(id.uuidString.lowercased().utf8)
     }
 
     private static func validIdentity(_ value: String) -> Bool {

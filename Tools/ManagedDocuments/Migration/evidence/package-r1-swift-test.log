@@ -1,0 +1,122 @@
+Fetching https://github.com/davidpovarsky/TorahInspectorKit.git from cache
+Fetched https://github.com/davidpovarsky/TorahInspectorKit.git from cache (0.53s)
+Fetching https://github.com/apple/swift-crypto.git from cache
+Fetched https://github.com/apple/swift-crypto.git from cache (0.40s)
+Computing version for https://github.com/apple/swift-crypto.git
+Computed https://github.com/apple/swift-crypto.git at 3.12.3 (1.28s)
+Fetching https://github.com/apple/swift-asn1.git from cache
+Fetched https://github.com/apple/swift-asn1.git from cache (0.47s)
+Computing version for https://github.com/apple/swift-asn1.git
+Computed https://github.com/apple/swift-asn1.git at 1.7.6 (1.20s)
+Creating working copy for https://github.com/davidpovarsky/TorahInspectorKit.git
+Working copy of https://github.com/davidpovarsky/TorahInspectorKit.git resolved at 6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 3.12.3
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.6
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 363]
+[Planning deferred tasks]
+[87 / 182]
+[99 / 182]
+[101 / 184] Crypto
+[106 / 277]
+[112 / 277]
+[117 / 277]
+[120 / 277]
+[125 / 277]
+[130 / 277]
+[135 / 277]
+[137 / 277]
+[140 / 277]
+[147 / 277]
+[149 / 277]
+[153 / 277]
+[158 / 277]
+[163 / 277]
+[164 / 277]
+[165 / 277]
+[166 / 277]
+[169 / 277]
+[171 / 277]
+[178 / 277] TorahInspectorCore
+[179 / 277] Crypto
+[180 / 277] TorahInspectorCore
+[182 / 277] TorahInspectorCore
+[190 / 277] Crypto
+[196 / 277] PinkhaKit
+[200 / 277] Crypto
+[201 / 277] TorahInspectorCore
+[205 / 277] Crypto-product
+[210 / 278] PinkhaKit
+[211 / 279] Crypto
+[213 / 279] PinkhaAnyEngine
+[220 / 304] PinkhaKit
+[221 / 304] PinkhaAnyEngine
+[222 / 304] PinkhaKit
+[231 / 304] PinkhaAnyEngine
+[237 / 304] PinkhaKit-product
+[239 / 304] PinkhaKit
+[241 / 304] PinkhaAnyEngine
+[242 / 304] PinkhaAnyEngine
+[243 / 304] PinkhaKit
+[244 / 304] PinkhaAnyEngine
+[247 / 304] PinkhaAnyEngine-product
+[248 / 304] PinkhaAnyIntegration
+[249 / 304] PinkhaAnyIntegration
+[251 / 304] PinkhaAnyEngine
+[251 / 304]
+[253 / 305]
+[253 / 305] PinkhaAnyIntegration
+[258 / 316] PinkhaAnyIntegration
+[260 / 316] PinkhaAnyIntegration
+[267 / 316] PinkhaAnyIntegration-product
+[269 / 316] PinkhaAnyIntegration-product
+[270 / 316] PinkhaAnyHost
+[273 / 317]
+[276 / 328] PinkhaAnyHost
+[277 / 328] PinkhaAnyHost
+[278 / 328] PinkhaAnyHost
+[279 / 328] PinkhaAnyHost
+[281 / 328] PinkhaAnyHost
+[288 / 328] PinkhaAnyIntegration
+[291 / 328] PinkhaAnyHost
+/Users/m1/builds/pro02-managed-migration-20261201/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift:92:9: [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m90 |[0;0m         let current = try Self.openJournalDirectories(journalFD, parent: journalParent,
+ [0;36m91 |[0;0m             scope: journalScope, captured: capturedDirectories)
+ [0;36m92 |[0;0m         defer { for (_, fd) in current.reversed() { _ = close(fd) } }
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m93 |[0;0m     }
+ [0;36m94 |[0;0m 
+[292 / 328] PinkhaAnyHost
+[292 / 328]
+[293 / 329]
+[293 / 329] UnifiedDocumentsSDK
+[296 / 338] UnifiedDocumentsSDK
+[303 / 338] UnifiedDocumentsSDK
+[305 / 338] UnifiedDocumentsSDK-product
+[306 / 338] UnifiedDocumentsSDK-product
+[308 / 338] UnifiedDocumentsMigration
+[309 / 339]
+[309 / 339] UnifiedDocumentsMigration
+[312 / 343] UnifiedDocumentsMigration
+error: SwiftCompile normal arm64 /Users/m1/builds/pro02-managed-migration-20261201/Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/OriginalNativeMigration.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pro02-managed-migration-20261201/Modules
+    builtin-SwiftPerFileCompile OriginalNativeMigration.swift
+/Users/m1/builds/pro02-managed-migration-20261201/Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/OriginalNativeMigration.swift:20:75: [1;31merror: [1;39m'validComponent' is inaccessible due to 'internal' protection level[0;0m
+ [0;36m18 |[0;0m         guard session.workspace == store.workspace, store.dataset == "editor_blocks",
+ [0;36m19 |[0;0m               client.expectedAccountID.utf8.elementsEqual(session.workspace.accountID.utf8),
+ [0;36m20 |[0;0m               client.hasManagedAuthorization, AnyManagedDocumentTransport.[4;39mvalidComponent[0;0m(networkID) else {
+    [0;36m|[0;0m                                                                           `- [1;31merror: [1;39m'validComponent' is inaccessible due to 'internal' protection level[0;0m
+ [0;36m21 |[0;0m             throw UnifiedManagedMigrationFailure.wrongScope
+ [0;36m22 |[0;0m         }
+
+PinkhaAnyHost.AnyManagedDocumentTransport.validComponent:2:22: [1;39mnote: [1;39m'validComponent' declared here[0;0m
+[0;36m1 |[0;0m struct AnyManagedDocumentTransport {
+[0;36m2 |[0;0m internal static func validComponent(_ value: String) -> Bool}
+  [0;36m|[0;0m                      `- [1;39mnote: [1;39m'validComponent' declared here[0;0m
+[0;36m3 |[0;0m 
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/pro02-managed-migration-20261201/Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/ManagedMigrationCoordinator.swift /Users/m1/builds/pro02-managed-migration-20261201/Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/MigrationContract.swift -primary-file /Users/m1/builds/pro02-managed-migration-20261201/Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/OriginalNativeMigration.swift -emit-dependencies-path /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/Objects-normal/arm64/OriginalNativeMigration.d -emit-const-values-path /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/Objects-normal/arm64/OriginalNativeMigration.swiftconstvalues -emit-reference-dependencies-path /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/Objects-normal/arm64/OriginalNativeMigration.swiftdeps -serialize-diagnostics-path /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/Objects-normal/arm64/OriginalNativeMigration.dia -target arm64-apple-macos14.0 -disable-cross-import-overlay-search -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/Objects-normal/arm64/UnifiedDocumentsMigration-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/pro02-managed-migration-20261201/Modules -enable-anonymous-context-mangled-names -file-compilation-dir /Users/m1/builds/pro02-managed-migration-20261201/Modules -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Products/Debug/include -Xcc -I/Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name UnifiedDocumentsMigration -package-name unifieddocumentsmigration -const-gather-protocols-file /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/Objects-normal/arm64/UnifiedDocumentsMigration_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/Objects-normal/arm64/OriginalNativeMigration.o -debug-module-path /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out/Intermediates.noindex/UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/Objects-normal/arm64/UnifiedDocumentsMigration.swiftmodule -index-unit-output-path /UnifiedDocumentsMigration.build/Debug/UnifiedDocumentsMigration-t.build/Objects-normal/arm64/OriginalNativeMigration.o -index-store-path /Users/m1/builds/pro02-managed-migration-20261201/.build-migration/out -index-system-modules
+error: Build failed
+error: fatalError

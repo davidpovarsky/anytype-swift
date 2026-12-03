@@ -82,6 +82,81 @@ public enum AnyHanlinPresentation {
     }
     #endif
 
+    /// Creates genuine child-controller containment for the original canonical
+    /// chat. The caller mounts this in its owned Inspector and supplies its live
+    /// source lifetime; the existing native host remains the tool authority.
+    public static func embedded(
+        from presenter: UIViewController, native: AnyApplicationSession,
+        documents: AnyEditorDocumentStore,
+        sourceOwner: any AnyHanlinSourcePresentationOwner,
+        conversationID: UUID, scopeID: UUID, locale: Locale = .autoupdatingCurrent,
+        creation: AnyHanlinCreationServices? = nil,
+        persistenceFactory: PinkhaHanlinConversationPersistence.Factory? = nil,
+        validateScope: @escaping @MainActor () throws -> Void,
+        requestClose: @escaping @MainActor () -> Void
+    ) throws -> PinkhaHanlinEmbeddedChatController {
+        try makeEmbedded(from: presenter, sourceOwner: sourceOwner, scopeID: scopeID,
+                         persistenceFactory: persistenceFactory, validateScope: validateScope, requestClose: requestClose) { owner in
+            try AnyHanlinHost(native: native, documents: documents, owner: owner,
+                conversationID: conversationID, locale: locale, creation: creation)
+        }
+    }
+
+    /// The same original durable-save composition as the modal entry. No
+    /// Inspector scope or source quotation grants save/create permission.
+    public static func embeddedForSavingMessages(
+        from presenter: UIViewController, native: AnyApplicationSession,
+        documents: AnyEditorDocumentStore, client: AnyHTTPClient,
+        sourceOwner: any AnyHanlinSourcePresentationOwner,
+        conversationID: UUID, scopeID: UUID, locale: Locale = .autoupdatingCurrent,
+        creation: AnyHanlinCreationServices,
+        hooks: PinkhaHanlinPresentationHooks = .init(),
+        persistenceFactory: PinkhaHanlinConversationPersistence.Factory? = nil,
+        validateScope: @escaping @MainActor () throws -> Void,
+        requestClose: @escaping @MainActor () -> Void
+    ) throws -> PinkhaHanlinEmbeddedChatController {
+        let services = AnyHanlinSaveMessageServices(client: client) {
+            try await PinkhaHanlinOriginalMarkdownSavePlanner.convert($0)
+        }
+        return try makeEmbedded(from: presenter, sourceOwner: sourceOwner, scopeID: scopeID,
+            hooks: hooks, persistenceFactory: persistenceFactory, validateScope: validateScope, requestClose: requestClose) { owner in
+            try AnyHanlinHost.makeForSavingMessages(native: native, documents: documents,
+                owner: owner, conversationID: conversationID, locale: locale,
+                creation: creation, saveServices: services)
+        }
+    }
+
+    private static func makeEmbedded(from presenter: UIViewController,
+        sourceOwner: any AnyHanlinSourcePresentationOwner, scopeID: UUID,
+        hooks: PinkhaHanlinPresentationHooks = .init(),
+        persistenceFactory: PinkhaHanlinConversationPersistence.Factory? = nil,
+        validateScope: @escaping @MainActor () throws -> Void,
+        requestClose: @escaping @MainActor () -> Void,
+        makeHost: @MainActor (AnyHanlinUIKitOwner) throws -> AnyHanlinHost
+    ) throws -> PinkhaHanlinEmbeddedChatController {
+        guard let scene = presenter.viewIfLoaded?.window?.windowScene,
+              scene.activationState == .foregroundActive,
+              !presenter.isBeingDismissed, !presenter.isMovingFromParent else {
+            throw HanlinHostError.staleContext
+        }
+        try validateScope()
+        let owner = AnyHanlinUIKitOwner(source: sourceOwner, presenter: presenter, scene: scene)
+        let host = try makeHost(owner)
+        do {
+            let adapter = AnyHanlinUIPresentationHost(host: host, owner: owner)
+            try adapter.validateOriginalSource()
+            let persistence = try persistenceFactory?(host.session)
+            let presentation = try PinkhaHanlinChatPresentation(host: adapter, presenter: presenter, hooks: hooks,
+                                                              conversationPersistence: persistence)
+            return try PinkhaHanlinEmbeddedChatController(presentation: presentation, scopeID: scopeID,
+                validateScope: validateScope, requestClose: requestClose)
+        } catch {
+            host.invalidate()
+            Task { await host.close() }
+            throw error
+        }
+    }
+
     private static func present(from presenter: UIViewController,
         sourceOwner: any AnyHanlinSourcePresentationOwner,
         hooks: PinkhaHanlinPresentationHooks = .init(),
@@ -120,6 +195,10 @@ private final class AnyHanlinUIPresentationHost: PinkhaHanlinPresentationHost {
     }
     var session: HanlinHostSession { host.session }
     var integration: any HanlinHostIntegration { host }
+    func validateOriginalSource() throws { try host.access.validate(host.session.context) }
+    func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        try host.installReadOnlyTorah(installation)
+    }
     func install(_ presentation: PinkhaHanlinChatPresentation,
                  controller: PinkhaHanlinChatController) throws {
         try owner.attach(presentation: presentation, controller: controller)
@@ -135,6 +214,7 @@ private final class AnyHanlinUIPresentationHost: PinkhaHanlinPresentationHost {
     }
     func revokePresentation() { host.invalidate() }
     func invalidate() async { await host.close() }
+    func invalidateAndDrainForHandoff() async throws { try await host.invalidateAndDrainForHandoff() }
 }
 
 /// Owns only UIKit presentation and per-sheet completion. The shared native
@@ -188,7 +268,7 @@ private final class AnyHanlinUIKitOwner: AnyHanlinSaveMessagePresentationOwner {
               controller.presentation === presentation, presentation.session == session,
               PinkhaHanlinAccountOwner.shared.owns(presentation),
               PinkhaHanlinAccountOwner.shared.isAvailable(namespace: session.context.namespace),
-              controller.presentingViewController != nil,
+              controller.hasValidNativeMount,
               controller.viewIfLoaded?.window?.windowScene === scene,
               !controller.isBeingDismissed else { throw HanlinHostError.staleContext }
         try presentation.validateInstallation(for: session)

@@ -5,13 +5,27 @@ import AnytypeCore
 struct ApplicationCoordinatorView: View {
     
     @State private var model = ApplicationCoordinatorViewModel()
+    @State private var hanlinBridge = PinkhaHanlinBridgeWindowOwner()
     @Environment(\.dismissAllPresented) private var dismissAllPresented
+    @Environment(\.scenePhase) private var scenePhase
     
     var body: some View {
         ZStack {
             applicationView
         }
+        .background(PinkhaHanlinBridgeWindowAnchor(owner: hanlinBridge))
+        .onChange(of: model.applicationState, initial: true) { _, state in
+            hanlinBridge.setHome(state == .home)
+        }
+        .onChange(of: hanlinBridge.configurationGeneration) { _, _ in
+            hanlinBridge.configurationChanged()
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            hanlinBridge.recordVisibility(phase == .active)
+        }
+        .onDisappear { hanlinBridge.recordVisibility(false) }
         .onAppear {
+            hanlinBridge.recordVisibility(scenePhase == .active)
             model.setDismissAllPresented(dismissAllPresented: dismissAllPresented)
         }
         .task {
@@ -49,7 +63,7 @@ struct ApplicationCoordinatorView: View {
         case .launch:
             LaunchView()
         case .home:
-            SpaceHubCoordinatorView()
+            SpaceHubCoordinatorView(bridgeOwner: hanlinBridge)
         case .delete:
             model.deleteAccount()
         }

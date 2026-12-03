@@ -94,6 +94,54 @@ final class NativeCreationTests: XCTestCase {
             dispatch: { intent, authorize in try await native.create(intent, authorize: authorize) },
             inspect: { try await native.read($0) })
     }
+
+    func testManagedIntentHasSeparateFingerprintAndExplicitWireFlag() throws {
+        let ordinary = try intent()
+        let managed = try AnyNativeObjectCreationIntent(workspace: ordinary.workspace,
+            mutationID: ordinary.mutationID, typeID: "page",
+            initialProperties: ordinary.initialProperties, managedPlaintext: true)
+        XCTAssertNil(ordinary.body["managedPlaintext"])
+        XCTAssertEqual(managed.body["managedPlaintext"]?.bool, true)
+        XCTAssertNotEqual(ordinary.fingerprint, managed.fingerprint)
+        XCTAssertEqual(ordinary.identity.key, managed.identity.key)
+        XCTAssertEqual(try JSONDecoder().decode(AnyNativeObjectCreationIntent.self,
+            from: JSONEncoder().encode(managed)), managed)
+        XCTAssertEqual(try JSONDecoder().decode(AnyNativeObjectCreationIntent.self,
+            from: JSONEncoder().encode(ordinary)), ordinary)
+        XCTAssertThrowsError(try AnyNativeObjectCreationIntent(workspace: ordinary.workspace,
+            mutationID: ordinary.mutationID, typeID: "page", collections: ["wiki"],
+            initialProperties: ordinary.initialProperties, managedPlaintext: true))
+    }
+
+    func testManagedCreationDoesNotVerifyUntilNativeRootIsConfirmed() async throws {
+        let journal = CreationMemoryJournal(try workspace()), native = CreationNativeFixture()
+        let ordinary = try intent()
+        let plan = try AnyNativeObjectCreationIntent(workspace: ordinary.workspace,
+            mutationID: ordinary.mutationID, typeID: "page",
+            initialProperties: ordinary.initialProperties, managedPlaintext: true)
+        let unavailable = try creator(journal, native)
+        do {
+            _ = try await unavailable.ensureObject(plan, authorize: {})
+            XCTFail("Unverified managed storage must fail closed")
+        } catch {
+            XCTAssertEqual(error as? AnyNativeCreationError, .createdObjectIncomplete("created-object"))
+        }
+        let stored = try await journal.lookup(plan.identity)
+        XCTAssertEqual(stored, .created("created-object"))
+        let verified = AnyNativeObjectCreator(workspace: try workspace(), journal: journal,
+            dispatch: { try await native.create($0, authorize: $1) },
+            inspect: { try await native.read($0) },
+            validateManagedStorage: { id in
+                guard id == "created-object" else { throw AnyNativeCreationError.createdObjectIncomplete(id) }
+            })
+        let id = try await verified.ensureObject(plan, authorize: {})
+        XCTAssertEqual(id, "created-object")
+        let count = await native.calls
+        XCTAssertEqual(count, 1)
+        let final = try await journal.lookup(plan.identity)
+        XCTAssertEqual(final, .verified(id))
+    }
+
     func testOptionalEmptyCollectionsAreNativeValid() async throws {
         let journal = CreationMemoryJournal(try workspace()), native = CreationNativeFixture()
         let creator = try creator(journal, native), plan = try intent()

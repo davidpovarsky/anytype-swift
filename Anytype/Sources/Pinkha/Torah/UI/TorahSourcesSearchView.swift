@@ -82,6 +82,7 @@ struct TorahSourcesSearchContentView: View {
                 )
                 .accessibilityIdentifier("torah-sources-search-field")
             }
+            if presenter.availableProviderIDs.count > 1 { providerPicker }
             if !presenter.fixedScope { scopePicker }
             if !presenter.isSelectionOnly && TorahAssociationPreviewStrip.shouldShow(
                 items: presenter.visibleAssociations,
@@ -103,7 +104,7 @@ struct TorahSourcesSearchContentView: View {
         }
         .onChange(of: presenter.searchScope) { presenter.categoryDidChange() }
         .onChange(of: presenter.canonicalSnapshot) { presenter.synchronizeSnapshot() }
-        .task(id: SearchTaskID(scope: presenter.searchScope, query: presenter.searchQuery)) {
+        .task(id: SearchTaskID(scope: presenter.searchScope, query: presenter.searchQuery, providerID: presenter.providerID)) {
             await searchRequest()
         }
         .task(id: presenter.context.id) { await refreshRequest() }
@@ -118,7 +119,7 @@ struct TorahSourcesSearchContentView: View {
 
     private var scopePicker: some View {
         Picker(Loc.Pinkha.Torah.searchType, selection: $presenter.searchScope) {
-            ForEach(TorahEditorSession.SearchScope.allCases) { scope in
+            ForEach(presenter.availableSearchScopes) { scope in
                 Text(scope.title).tag(scope)
             }
         }
@@ -126,6 +127,29 @@ struct TorahSourcesSearchContentView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .divider()
+    }
+
+    private var providerPicker: some View {
+        Picker(Loc.Pinkha.Torah.sources, selection: Binding(
+            get: { presenter.providerID }, set: presenter.selectProvider
+        )) {
+            ForEach(presenter.availableProviderIDs, id: \.self) { providerID in
+                Text(providerTitle(providerID)).tag(providerID)
+            }
+        }
+        .pickerStyle(.segmented)
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .accessibilityIdentifier("torah-sources-provider-picker")
+    }
+
+    private func providerTitle(_ providerID: String) -> String {
+        let hebrew = TorahAssociationDisplayFormatter.prefersHebrew(locale)
+        switch providerID {
+        case "otzaria": return hebrew ? "אוצריא · במכשיר" : "Otzaria · On device"
+        case "sefaria": return hebrew ? "ספריא · מקוון" : "Sefaria · Online"
+        default: return providerID
+        }
     }
 
     private var associationPreview: some View {
@@ -191,7 +215,7 @@ struct TorahSourcesSearchContentView: View {
             }
             .scrollIndicators(.never)
             .scrollPosition(id: $presenter.resultListScrollAnchor)
-            .id(SearchTaskID(scope: presenter.searchScope, query: presenter.searchQuery))
+            .id(SearchTaskID(scope: presenter.searchScope, query: presenter.searchQuery, providerID: presenter.providerID))
         }
     }
 
@@ -514,4 +538,5 @@ enum TorahSourcesSearchCopy {
 private struct SearchTaskID: Equatable, Hashable {
     let scope: TorahEditorSession.SearchScope
     let query: String
+    let providerID: String
 }

@@ -1,0 +1,1384 @@
+diff --git a/.runtime-artifacts/sdk-source/internal/commitguard/guard.go b/.runtime-artifacts/sdk-source/internal/commitguard/guard.go
+index 90a30bc..989f151 100644
+--- a/.runtime-artifacts/sdk-source/internal/commitguard/guard.go
++++ b/.runtime-artifacts/sdk-source/internal/commitguard/guard.go
+@@ -54,7 +54,8 @@ type Guard struct {
+ 	// of the original-inline-file parser or the ordinary encrypted mode.
+ 	file *FileEnvelope
+ 	// Renditions have a separate strict parser; original modes stay closed.
+-	rendition *RenditionEnvelope
++	rendition       *RenditionEnvelope
++	managedDocument bool
+ }
+ 
+ func boundNativeCommitStorage(tree objecttree.ObjectTree) (*nativeCommitStorage, error) {
+@@ -197,7 +198,12 @@ func (s *nativeCommitStorage) AddAll(ctx context.Context, changes []objecttree.S
+ 		(guard.rendition != nil && (guard.inlineFile != nil || guard.file != nil)) {
+ 		return ErrNativeCommitGuard
+ 	}
+-	if guard.inlineFile == nil && guard.file == nil && guard.rendition == nil {
++	if guard.managedDocument {
++		if guard.preparedRaw != nil || guard.inlineFile != nil || guard.file != nil || guard.rendition != nil ||
++			!managedDocumentHeader(s.header) || !managedDocumentChange(change) {
++			return ErrNativeCommitGuard
++		}
++	} else if guard.inlineFile == nil && guard.file == nil && guard.rendition == nil {
+ 		if change.ReadKeyId == "" {
+ 			return ErrNativeCommitGuard
+ 		}
+diff --git a/.runtime-artifacts/sdk-source/internal/commitguard/managed_document.go b/.runtime-artifacts/sdk-source/internal/commitguard/managed_document.go
+new file mode 100644
+index 0000000..d084ad2
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/commitguard/managed_document.go
+@@ -0,0 +1,49 @@
++package commitguard
++
++import (
++	"context"
++
++	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
++	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
++	"github.com/anyproto/any-sync/util/crypto"
++)
++
++// ManagedDocumentChangeType is immutable and never applied to existing roots.
++const ManagedDocumentChangeType = "itorah-managed-document-v1"
++
++func managedDocumentHeader(header *treechangeproto.RawTreeChangeWithId) bool {
++	if header == nil {
++		return false
++	}
++	signed, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), header).Unmarshall(header, true)
++	if err != nil || signed.IsDerived {
++		return false
++	}
++	envelope := &treechangeproto.RawTreeChange{}
++	if envelope.UnmarshalVT(header.RawChange) != nil {
++		return false
++	}
++	root := &treechangeproto.RootChange{}
++	return root.UnmarshalVT(envelope.Payload) == nil && !root.IsDerived &&
++		root.ParentId == "" && root.ChangeType == ManagedDocumentChangeType
++}
++
++// ManagedDocumentContext retains the ordinary single-use author, current ACL
++// and durable-storage fence, with plaintext limited to the explicit root class.
++func ManagedDocumentContext(ctx context.Context, tree objecttree.ObjectTree, author crypto.PubKey) (context.Context, *Guard, error) {
++	storage, err := boundNativeCommitStorage(tree)
++	if err != nil || !managedDocumentHeader(storage.header) {
++		return nil, nil, ErrNativeCommitGuard
++	}
++	bound, guard, err := Context(ctx, tree, author)
++	if err != nil {
++		return nil, nil, err
++	}
++	guard.managedDocument = true
++	return bound, guard, nil
++}
++
++func managedDocumentChange(change *objecttree.Change) bool {
++	return change.ReadKeyId == "" &&
++		(change.DataType == "objects" || change.DataType == "editor_blocks")
++}
+diff --git a/.runtime-artifacts/sdk-source/internal/commitguard/managed_document_test.go b/.runtime-artifacts/sdk-source/internal/commitguard/managed_document_test.go
+new file mode 100644
+index 0000000..00bff09
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/commitguard/managed_document_test.go
+@@ -0,0 +1,128 @@
++package commitguard
++
++import (
++	"bytes"
++	"context"
++	"testing"
++	"time"
++
++	"github.com/anyproto/any-sync/commonspace/object/accountdata"
++	"github.com/anyproto/any-sync/commonspace/object/acl/list"
++	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
++	"github.com/anyproto/any-sync/commonspace/object/tree/treestorage"
++	"github.com/anyproto/any-sync/consensus/consensusproto"
++	"github.com/stretchr/testify/require"
++)
++
++func newManagedFixture(t *testing.T) *fixture {
++	t.Helper()
++	f := newFixture(t)
++	root, err := objecttree.CreateObjectTreeRoot(objecttree.ObjectTreeCreatePayload{
++		PrivKey: f.keys.SignKey, SpaceId: f.space.Id(), ChangeType: ManagedDocumentChangeType,
++		IsEncrypted: false, Seed: bytes.Repeat([]byte{11}, 32), Timestamp: time.Now().Unix(),
++	}, f.acl)
++	require.NoError(t, err)
++	storage, err := f.space.CreateTreeStorage(context.Background(),
++		treestorage.TreeStorageCreatePayload{RootRawChange: root, Heads: []string{root.Id}})
++	require.NoError(t, err)
++	tree, err := Builder(nil)(storage, f.acl)
++	require.NoError(t, err)
++	tree.Lock()
++	t.Cleanup(func() { tree.Unlock(); require.NoError(t, tree.Close()) })
++	f.tree = tree
++	return f
++}
++
++func TestManagedDocumentCommitGuardBoundaries(t *testing.T) {
++	for _, tc := range []struct {
++		name, dataset                        string
++		encrypted, ordinaryContext, accepted bool
++	}{
++		{"properties", "objects", false, false, true},
++		{"editor", "editor_blocks", false, false, true},
++		{"foreign-dataset", "private", false, false, false},
++		{"encrypted-managed", "objects", true, false, false},
++		{"ordinary-context", "objects", false, true, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			f := newManagedFixture(t)
++			makeContext := ManagedDocumentContext
++			if tc.ordinaryContext {
++				makeContext = Context
++			}
++			ctx, guard, err := makeContext(context.Background(), f.tree, f.keys.SignKey.GetPublic())
++			require.NoError(t, err)
++			result, err := f.tree.AddContent(ctx, objecttree.SignableChangeContent{
++				Key: f.keys.SignKey, Data: []byte("synthetic managed payload"),
++				DataType: tc.dataset, ShouldBeEncrypted: tc.encrypted})
++			if tc.accepted {
++				require.NoError(t, err)
++				require.Len(t, result.Added, 1)
++				require.NotNil(t, guard.committed)
++				_, err = f.tree.AddContent(ctx, objecttree.SignableChangeContent{
++					Key: f.keys.SignKey, Data: []byte("token reuse"), DataType: tc.dataset})
++				require.ErrorIs(t, err, ErrNativeCommitGuard)
++			} else {
++				require.ErrorIs(t, err, ErrNativeCommitGuard)
++				require.Nil(t, guard.committed)
++			}
++		})
++	}
++	t.Run("ordinary-root", func(t *testing.T) {
++		f := newFixture(t)
++		_, _, err := ManagedDocumentContext(context.Background(), f.tree, f.keys.SignKey.GetPublic())
++		require.ErrorIs(t, err, ErrNativeCommitGuard)
++	})
++}
++
++func TestManagedDocumentCurrentACLCommitFence(t *testing.T) {
++	for _, mode := range []string{"revocation", "head advance", "cancellation", "readonly"} {
++		t.Run(mode, func(t *testing.T) {
++			f := newManagedFixture(t)
++			writer := f.addWriter(t)
++			if mode == "readonly" {
++				reader, err := accountdata.NewRandom()
++				require.NoError(t, err)
++				aclRecord(t, f.acl, func() (*consensusproto.RawRecord, error) {
++					return f.acl.RecordBuilder().BuildAccountsAdd(list.AccountsAddPayload{
++						Additions: []list.AccountAdd{{Identity: reader.SignKey.GetPublic(),
++							Permissions: list.AclPermissionsReader, Metadata: []byte("synthetic reader")}}})
++				})
++				writer = reader.SignKey
++			}
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			bound, guard, err := ManagedDocumentContext(ctx, f.tree, writer.GetPublic())
++			require.NoError(t, err)
++			var prepared string
++			_, err = f.tree.AddContentWithValidator(bound, objecttree.SignableChangeContent{
++				Key: writer, Data: []byte("signed managed change"), DataType: "editor_blocks"},
++				func(change objecttree.StorageChange) error {
++					prepared = change.Id
++					switch mode {
++					case "revocation":
++						f.remove(t, writer)
++					case "head advance":
++						_ = f.addWriter(t)
++					case "cancellation":
++						cancel()
++					}
++					return nil
++				})
++			switch mode {
++			case "cancellation":
++				require.ErrorIs(t, err, context.Canceled)
++			case "head advance":
++				require.ErrorIs(t, err, ErrNativeACLChanged)
++			default:
++				require.ErrorIs(t, err, list.ErrInsufficientPermissions)
++			}
++			require.Nil(t, guard.committed)
++			if prepared != "" {
++				has, readErr := f.tree.Storage().Has(context.Background(), prepared)
++				require.NoError(t, readErr)
++				require.False(t, has)
++			}
++		})
++	}
++}
+diff --git a/.runtime-artifacts/sdk-source/internal/object/managed_document_writer_test.go b/.runtime-artifacts/sdk-source/internal/object/managed_document_writer_test.go
+new file mode 100644
+index 0000000..6049bd4
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/object/managed_document_writer_test.go
+@@ -0,0 +1,99 @@
++package object
++
++import (
++	"context"
++	"testing"
++
++	"github.com/anyproto/any-sync-sdk/internal/commitguard"
++	"github.com/anyproto/any-sync/commonspace/object/acl/list"
++	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
++	"github.com/stretchr/testify/require"
++)
++
++func newManagedWriterFixture(t *testing.T) *Object {
++	t.Helper()
++	o := newObjectRowCASFixtureWithClass(t, commitguard.ManagedDocumentChangeType)
++	o.plaintextSpecs = map[string]PlaintextSpec{
++		commitguard.ManagedDocumentChangeType: {Datasets: map[string]struct{}{"objects": {}, "editor_blocks": {}}},
++	}
++	return o
++}
++
++// An ordinary SDK writer (no HTTP CAS/current-writer opt-in) must still use
++// the actual final native storage/ACL fence for this immutable root class.
++func TestManagedDocumentGenericWriteFinalWriterFence(t *testing.T) {
++	for _, mode := range []string{"revocation", "head advance", "cancellation"} {
++		t.Run(mode, func(t *testing.T) {
++			o := newManagedWriterFixture(t)
++			writer := blockAddWriter(t, o)
++			o.signKey = writer
++			_, err := o.LocalWrite(context.Background(), conditionalBlockChange(t, "before", true))
++			require.NoError(t, err)
++			before := append([]string(nil), o.tree.Heads()...)
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			prepared := ""
++			o.tree = &blockCommitInterceptor{ObjectTree: o.tree, prepared: func(change objecttree.StorageChange) error {
++				prepared = change.Id
++				switch mode {
++				case "revocation":
++					blockRemoveWriter(t, o, writer)
++				case "head advance":
++					_ = blockAddWriter(t, o)
++				case "cancellation":
++					cancel()
++				}
++				return nil
++			}}
++			_, err = o.LocalWrite(ctx, conditionalBlockChange(t, "must never commit", false))
++			switch mode {
++			case "revocation":
++				require.ErrorIs(t, err, list.ErrInsufficientPermissions)
++			case "head advance":
++				require.ErrorIs(t, err, commitguard.ErrNativeACLChanged)
++			case "cancellation":
++				require.ErrorIs(t, err, context.Canceled)
++			}
++			require.NotEmpty(t, prepared)
++			require.Equal(t, before, o.tree.Heads())
++			stored, readErr := o.tree.Storage().Has(context.Background(), prepared)
++			require.NoError(t, readErr)
++			require.False(t, stored)
++			require.Equal(t, "before", o.ctrl.Get(context.Background(), "editor_blocks", "stable-native-block").GetString("text"))
++		})
++	}
++}
++
++func TestManagedDocumentGenericNoopChecksCurrentWriter(t *testing.T) {
++	ctx := context.Background()
++	o := newManagedWriterFixture(t)
++	writer := blockAddWriter(t, o)
++	o.signKey = writer
++	_, err := o.LocalWrite(ctx, conditionalBlockChange(t, "before", true))
++	require.NoError(t, err)
++	empty := conditionalBlockChange(t, "", false)
++	empty.Records[0].Ops = nil
++	heads := append([]string(nil), o.tree.Heads()...)
++	result, err := o.LocalWrite(ctx, empty)
++	require.NoError(t, err)
++	require.Empty(t, result.ChangeId)
++	require.Equal(t, heads, o.tree.Heads())
++	blockRemoveWriter(t, o, writer)
++	_, err = o.LocalWrite(ctx, empty)
++	require.ErrorIs(t, err, list.ErrInsufficientPermissions)
++	require.Equal(t, heads, o.tree.Heads())
++}
++
++func TestManagedDocumentGenericWriteRefusesNativeTombstone(t *testing.T) {
++	ctx := context.Background()
++	o := newManagedWriterFixture(t)
++	_, err := o.LocalWrite(ctx, conditionalBlockChange(t, "before", true))
++	require.NoError(t, err)
++	o.tree.Lock()
++	err = o.tree.Delete()
++	o.tree.Unlock()
++	require.NoError(t, err)
++	require.False(t, o.deleted)
++	_, err = o.LocalWrite(ctx, conditionalBlockChange(t, "must never commit", false))
++	require.Error(t, err)
++}
+diff --git a/.runtime-artifacts/sdk-source/internal/object/object.go b/.runtime-artifacts/sdk-source/internal/object/object.go
+index c31aae6..92b1f4a 100644
+--- a/.runtime-artifacts/sdk-source/internal/object/object.go
++++ b/.runtime-artifacts/sdk-source/internal/object/object.go
+@@ -659,6 +659,13 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
+ 	if o.tree == nil {
+ 		return WriteResult{}, ErrTreeNotSet
+ 	}
++	// This immutable root class always requires current native authority.
++	// Generic editor/SDK routes cannot opt out of tombstone, no-op or final
++	// durable-append checks by omitting an HTTP conditional-write flag.
++	if spec := o.plaintextSpecFor(o.tree); spec != nil &&
++		o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType {
++		requireCurrentWriter = true
++	}
+ 	// The no-op marker is never a generic write bypass. Only one explicit
+ 	// existing object row with its captured sequence and native policy may use it.
+ 	if ch.NativeConditionalNoop && (ifObjectUnchangedSince == nil || !ch.NativeObjectPolicy ||
+@@ -893,7 +900,11 @@ func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSi
+ 		if o.signKey == nil {
+ 			return WriteResult{}, errors.New("object: conditional writer identity unavailable")
+ 		}
+-		appendCtx, _, err = commitguard.Context(ctx, o.tree, o.signKey.GetPublic())
++		if spec != nil && o.tree.ChangeInfo().ChangeType == commitguard.ManagedDocumentChangeType {
++			appendCtx, _, err = commitguard.ManagedDocumentContext(ctx, o.tree, o.signKey.GetPublic())
++		} else {
++			appendCtx, _, err = commitguard.Context(ctx, o.tree, o.signKey.GetPublic())
++		}
+ 		if err != nil {
+ 			return WriteResult{}, err
+ 		}
+diff --git a/.runtime-artifacts/sdk-source/internal/object/object_row_cas_test.go b/.runtime-artifacts/sdk-source/internal/object/object_row_cas_test.go
+index efd2497..cdb880f 100644
+--- a/.runtime-artifacts/sdk-source/internal/object/object_row_cas_test.go
++++ b/.runtime-artifacts/sdk-source/internal/object/object_row_cas_test.go
+@@ -26,6 +26,11 @@ import (
+ // This fixture uses actual signed/encrypted native history and both real
+ // stores. A fake AddContent cannot establish the conditional storage fence.
+ func newObjectRowCASFixture(t *testing.T) *Object {
++	t.Helper()
++	return newObjectRowCASFixtureWithClass(t, "object-row-cas")
++}
++
++func newObjectRowCASFixtureWithClass(t *testing.T, changeType string) *Object {
+ 	t.Helper()
+ 	ctx := context.Background()
+ 	keys, err := accountdata.NewRandom()
+@@ -45,7 +50,7 @@ func newObjectRowCASFixture(t *testing.T) *Object {
+ 	require.NoError(t, err)
+ 	acl, err := list.BuildAclListWithIdentity(keys, as, recordverifier.NewValidateFull())
+ 	require.NoError(t, err)
+-	_, root, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), nil).BuildRoot(objecttree.InitialContent{PrivKey: keys.SignKey, AclHeadId: payload.AclWithId.Id, SpaceId: sp.Id(), ChangeType: "object-row-cas", Seed: []byte("disposable ordinary page")})
++	_, root, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), nil).BuildRoot(objecttree.InitialContent{PrivKey: keys.SignKey, AclHeadId: payload.AclWithId.Id, SpaceId: sp.Id(), ChangeType: changeType, Seed: []byte("disposable ordinary page")})
+ 	require.NoError(t, err)
+ 	storage, err := sp.CreateTreeStorage(ctx, treestorage.TreeStorageCreatePayload{RootRawChange: root, Heads: []string{root.Id}})
+ 	require.NoError(t, err)
+diff --git a/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document.go b/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document.go
+new file mode 100644
+index 0000000..aa98c21
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document.go
+@@ -0,0 +1,37 @@
++package spaceimpl
++
++import (
++	"context"
++	"fmt"
++
++	"github.com/anyproto/any-sync-sdk/internal/crdt"
++	"github.com/anyproto/any-sync-sdk/internal/spaceobjects"
++	"github.com/anyproto/any-sync-sdk/space"
++)
++
++// Keep ordinary object creation byte-for-byte equivalent. A managed root is
++// only minted for a new explicit page, not copies or existing encrypted trees.
++// The intentionally narrow bootstrap avoids copying arbitrary private metadata.
++func managedDocumentCreateOpts(opts space.CreateObjectOpts) (spaceobjects.CreateOpts, error) {
++	if !opts.ManagedPlaintext {
++		return spaceobjects.CreateOpts{ChangeType: objectChangeType}, nil
++	}
++	if opts.Type != "page" || opts.From != "" || len(opts.Collections) != 0 {
++		return spaceobjects.CreateOpts{}, fmt.Errorf("%w: managed plaintext requires a new plain page", crdt.ErrValidation)
++	}
++	for owner, patch := range opts.InitialProperties {
++		for field := range patch {
++			if owner != "any" || field != "name" {
++				return spaceobjects.CreateOpts{}, fmt.Errorf("%w: managed plaintext bootstrap allows only the page name", crdt.ErrValidation)
++			}
++		}
++	}
++	return spaceobjects.CreateOpts{ChangeType: spaceobjects.ManagedDocumentChangeType, Unencrypted: true}, nil
++}
++
++func (o *objectService) IsManagedPlaintextDocument(ctx context.Context, id string) (bool, error) {
++	if _, err := o.Get(ctx, id); err != nil {
++		return false, err
++	}
++	return o.parent.store.IsManagedPlaintextDocument(ctx, id)
++}
+diff --git a/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document_test.go b/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document_test.go
+new file mode 100644
+index 0000000..cac751e
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document_test.go
+@@ -0,0 +1,29 @@
++package spaceimpl
++
++import (
++	"testing"
++
++	"github.com/anyproto/any-sync-sdk/internal/spaceobjects"
++	"github.com/anyproto/any-sync-sdk/space"
++)
++
++func TestManagedDocumentCreationPolicy(t *testing.T) {
++	ordinary, err := managedDocumentCreateOpts(space.CreateObjectOpts{Type: "page"})
++	if err != nil || ordinary.Unencrypted || ordinary.ChangeType != objectChangeType {
++		t.Fatalf("ordinary root changed: %+v, %v", ordinary, err)
++	}
++	good, err := managedDocumentCreateOpts(space.CreateObjectOpts{Type: "page", ManagedPlaintext: true, InitialProperties: map[string]map[string]any{"any": {"name": "synthetic"}}})
++	if err != nil || !good.Unencrypted || good.ChangeType != spaceobjects.ManagedDocumentChangeType {
++		t.Fatalf("managed root missing: %+v, %v", good, err)
++	}
++	for _, opts := range []space.CreateObjectOpts{
++		{Type: "other", ManagedPlaintext: true},
++		{Type: "page", ManagedPlaintext: true, From: "existing-private"},
++		{Type: "page", ManagedPlaintext: true, Collections: []string{"private"}},
++		{Type: "page", ManagedPlaintext: true, InitialProperties: map[string]map[string]any{"any": {"description": "private"}}},
++	} {
++		if _, err := managedDocumentCreateOpts(opts); err == nil {
++			t.Fatalf("unexpected allowed bootstrap: %+v", opts)
++		}
++	}
++}
+diff --git a/.runtime-artifacts/sdk-source/internal/spaceimpl/object_create_current_writer.go b/.runtime-artifacts/sdk-source/internal/spaceimpl/object_create_current_writer.go
+index 3c4d06c..274f17a 100644
+--- a/.runtime-artifacts/sdk-source/internal/spaceimpl/object_create_current_writer.go
++++ b/.runtime-artifacts/sdk-source/internal/spaceimpl/object_create_current_writer.go
+@@ -7,7 +7,6 @@ import (
+ 	"github.com/anyproto/any-sync-sdk/internal/bookmarkcreate"
+ 	"github.com/anyproto/any-sync-sdk/internal/crdt"
+ 	"github.com/anyproto/any-sync-sdk/internal/properties"
+-	"github.com/anyproto/any-sync-sdk/internal/spaceobjects"
+ 	"github.com/anyproto/any-sync-sdk/space"
+ )
+ 
+@@ -31,7 +30,14 @@ func (o *objectService) createCurrentWriter(ctx context.Context, opts space.Crea
+ 			return result, err
+ 		}
+ 	}
+-	_, state, err := o.parent.store.CreateCurrentWriter(ctx, spaceobjects.CreateOpts{ChangeType: objectChangeType})
++	if opts.ManagedPlaintext && bookmarkFrame != nil {
++		return result, fmt.Errorf("%w: managed plaintext cannot carry a Bookmark frame", crdt.ErrValidation)
++	}
++	treeOpts, err := managedDocumentCreateOpts(opts)
++	if err != nil {
++		return result, err
++	}
++	_, state, err := o.parent.store.CreateCurrentWriter(ctx, treeOpts)
+ 	result.ObjectID = state.ObjectID
+ 	if state.ObjectID != "" {
+ 		result.CreationStage = "root-prepared"
+diff --git a/.runtime-artifacts/sdk-source/internal/spaceimpl/objects.go b/.runtime-artifacts/sdk-source/internal/spaceimpl/objects.go
+index 888b1b5..6077bbf 100644
+--- a/.runtime-artifacts/sdk-source/internal/spaceimpl/objects.go
++++ b/.runtime-artifacts/sdk-source/internal/spaceimpl/objects.go
+@@ -108,6 +108,9 @@ func newObjectService(parent *spaceImpl) *objectService { return &objectService{
+ // bootstrap modify (membership + InitialProperties) in one extra
+ // change, and returns the new objectId.
+ func (o *objectService) Create(ctx context.Context, opts space.CreateObjectOpts) (string, error) {
++	if opts.ManagedPlaintext {
++		return "", fmt.Errorf("%w: managed plaintext requires the native current-writer route", crdt.ErrValidation)
++	}
+ 	var src *copySource
+ 	if opts.From != "" {
+ 		var err error
+diff --git a/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document.go b/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document.go
+new file mode 100644
+index 0000000..4698cb3
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document.go
+@@ -0,0 +1,46 @@
++package spaceobjects
++
++import (
++	"context"
++	"errors"
++
++	"github.com/anyproto/any-sync-sdk/space"
++)
++
++// Classify the immutable verified native root, not an editable property.
++func (s *Store) IsManagedPlaintextDocument(ctx context.Context, id string) (bool, error) {
++	entry, err := s.TreeEntry(ctx, id)
++	if err != nil {
++		return false, err
++	}
++	if entry.Deleted {
++		return false, space.ErrObjectDeleted
++	}
++	if !entry.Present {
++		return false, space.ErrObjectNotFound
++	}
++	handle, err := s.app.GetSpace(ctx, s.spaceId)
++	if err != nil {
++		return false, err
++	}
++	storage := handle.Inner().Storage()
++	if storage == nil {
++		return false, errors.New("spaceobjects: space storage unavailable")
++	}
++	tree, err := storage.TreeStorage(ctx, id)
++	if err != nil {
++		return false, err
++	}
++	change, err := tree.Root(ctx)
++	if err != nil {
++		return false, err
++	}
++	root, err := parseVerifiedRoot(change.RawTreeChangeWithId())
++	if err != nil {
++		return false, err
++	}
++	if root.SpaceId != s.spaceId || root.IsDerived || root.ParentId != "" {
++		return false, nil
++	}
++	return root.ChangeType == ManagedDocumentChangeType, nil
++}
+diff --git a/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document_test.go b/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document_test.go
+new file mode 100644
+index 0000000..20387d1
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document_test.go
+@@ -0,0 +1,24 @@
++package spaceobjects
++
++import "testing"
++
++func TestManagedDocumentPlaintextRegistration(t *testing.T) {
++	spec, ok := plaintextSpecs[ManagedDocumentChangeType]
++	if !ok || len(spec.Datasets) != 2 {
++		t.Fatal("managed class must have exactly two permitted datasets")
++	}
++	for _, dataset := range []string{"objects", "editor_blocks"} {
++		if _, ok := spec.Datasets[dataset]; !ok {
++			t.Fatalf("missing dataset %s", dataset)
++		}
++	}
++	if _, ok := plaintextSpecs["object"]; ok {
++		t.Fatal("ordinary objects became plaintext")
++	}
++	if validateEncryptionClass("object", false) != nil || validateEncryptionClass("object", true) == nil {
++		t.Fatal("ordinary encryption policy changed")
++	}
++	if validateEncryptionClass(ManagedDocumentChangeType, true) != nil || validateEncryptionClass(ManagedDocumentChangeType, false) == nil {
++		t.Fatal("managed encryption flag mismatch")
++	}
++}
+diff --git a/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document_wire_test.go b/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document_wire_test.go
+new file mode 100644
+index 0000000..c417eea
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document_wire_test.go
+@@ -0,0 +1,143 @@
++package spaceobjects
++
++import (
++	"bytes"
++	"context"
++	"path/filepath"
++	"testing"
++	"time"
++
++	anystore "github.com/anyproto/any-store"
++	"github.com/anyproto/any-store/v2/anyenc"
++	"github.com/anyproto/any-sync-sdk/internal/crdt"
++	"github.com/anyproto/any-sync-sdk/internal/object"
++	"github.com/anyproto/any-sync/commonspace/object/accountdata"
++	"github.com/anyproto/any-sync/commonspace/object/acl/list"
++	"github.com/anyproto/any-sync/commonspace/object/acl/recordverifier"
++	"github.com/anyproto/any-sync/commonspace/object/tree/objecttree"
++	"github.com/anyproto/any-sync/commonspace/object/tree/treechangeproto"
++	"github.com/anyproto/any-sync/commonspace/object/tree/treestorage"
++	"github.com/anyproto/any-sync/commonspace/spacepayloads"
++	"github.com/anyproto/any-sync/commonspace/spacestorage"
++	"github.com/anyproto/any-sync/util/crypto"
++	"github.com/stretchr/testify/require"
++)
++
++// Real signed trees and independent persistent stores exercise the wire/ACL
++// boundary. This is not an authenticated app or network acceptance test.
++func TestManagedDocumentSignedWireRoundtrip(t *testing.T) {
++	for _, managed := range []bool{true, false} {
++		name, changeType := "managed", ManagedDocumentChangeType
++		if !managed {
++			name, changeType = "ordinary-encrypted", "object"
++		}
++		t.Run(name, func(t *testing.T) {
++			ctx := context.Background()
++			require.NoError(t, validateEncryptionClass(changeType, managed))
++			keys, err := accountdata.NewRandom()
++			require.NoError(t, err)
++			master, _, err := crypto.GenerateRandomEd25519KeyPair()
++			require.NoError(t, err)
++			metadata, _, err := crypto.GenerateRandomEd25519KeyPair()
++			require.NoError(t, err)
++			payload, err := spacepayloads.StoragePayloadForSpaceCreate(spacepayloads.SpaceCreatePayload{
++				SigningKey: keys.SignKey, SpaceType: "space", ReplicationKey: 10,
++				MasterKey: master, ReadKey: crypto.NewAES(), MetadataKey: metadata,
++				Metadata: []byte("synthetic managed document acceptance"),
++			})
++			require.NoError(t, err)
++			open := func(file string) spacestorage.SpaceStorage {
++				db, err := anystore.Open(ctx, filepath.Join(t.TempDir(), file), &anystore.Config{ReadConnections: 2})
++				require.NoError(t, err)
++				t.Cleanup(func() { require.NoError(t, db.Close()) })
++				sp, err := spacestorage.Create(ctx, db, payload)
++				require.NoError(t, err)
++				return sp
++			}
++			writerSpace, receiverSpace := open("writer.db"), open("receiver.db")
++			aclStorage, err := writerSpace.AclStorage()
++			require.NoError(t, err)
++			acl, err := list.BuildAclListWithIdentity(keys, aclStorage, recordverifier.NewValidateFull())
++			require.NoError(t, err)
++			root, err := objecttree.CreateObjectTreeRoot(objecttree.ObjectTreeCreatePayload{
++				PrivKey: keys.SignKey, ChangeType: changeType, SpaceId: writerSpace.Id(),
++				IsEncrypted: !managed, Seed: bytes.Repeat([]byte{7}, 32), Timestamp: time.Now().Unix(),
++			}, acl)
++			require.NoError(t, err)
++			verifiedRoot, err := parseVerifiedRoot(root)
++			require.NoError(t, err)
++			require.Equal(t, changeType, verifiedRoot.ChangeType)
++			require.False(t, verifiedRoot.IsDerived)
++			create := func(sp spacestorage.SpaceStorage) objecttree.ObjectTree {
++				st, err := sp.CreateTreeStorage(ctx, treestorage.TreeStorageCreatePayload{
++					RootRawChange: root, Heads: []string{root.Id},
++				})
++				require.NoError(t, err)
++				tree, err := objecttree.BuildObjectTree(st, acl)
++				require.NoError(t, err)
++				return tree
++			}
++			writer, receiver := create(writerSpace), create(receiverSpace)
++			t.Cleanup(func() { require.NoError(t, writer.Close()) })
++			t.Cleanup(func() { require.NoError(t, receiver.Close()) })
++			a := &anyenc.Arena{}
++			content := "שלום **Notebook ↔ Pinkha**\n|תא|value|"
++			encoded, err := object.NewCodec().Encode(&crdt.Change{
++				Dataset: "editor_blocks", DataVersion: "test-v1",
++				Records: []crdt.RecordChange{{Id: "paragraph", Upsert: true,
++					Ops: []crdt.Op{{Type: crdt.OpSet, Path: []string{"text"}, Payload: a.NewString(content)}}}},
++			})
++			require.NoError(t, err)
++			writer.Lock()
++			added, err := writer.AddContent(ctx, objecttree.SignableChangeContent{
++				Key: keys.SignKey, Data: encoded, DataType: "editor_blocks", ShouldBeEncrypted: !managed,
++			})
++			writer.Unlock()
++			require.NoError(t, err)
++			require.Len(t, added.Added, 1)
++			raw := added.Added[0].RawTreeChangeWithId()
++			wire, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), root).Unmarshall(raw, true)
++			require.NoError(t, err)
++			require.Equal(t, keys.SignKey.GetPublic().Account(), wire.Identity.Account())
++			require.NotEmpty(t, wire.Signature)
++			if managed {
++				require.Empty(t, wire.ReadKeyId)
++				require.Equal(t, encoded, wire.Data, "node-readable payload must need no content key")
++				decoded, err := object.NewCodec().Decode(wire.Data)
++				require.NoError(t, err)
++				require.Equal(t, content, decoded.Records[0].Ops[0].Payload.GetString())
++			} else {
++				require.NotEmpty(t, wire.ReadKeyId)
++				require.NotEqual(t, encoded, wire.Data, "ordinary document must stay encrypted")
++			}
++			receive := func(raw *treechangeproto.RawTreeChangeWithId) error {
++				receiver.Lock()
++				defer receiver.Unlock()
++				_, err := receiver.AddRawChanges(ctx, objecttree.RawChangesPayload{
++					NewHeads: []string{raw.Id}, RawChanges: []*treechangeproto.RawTreeChangeWithId{raw},
++				})
++				return err
++			}
++			require.NoError(t, receive(raw))
++			require.NoError(t, receive(raw), "replayed signed change must be idempotent")
++			has, err := receiver.Storage().Has(ctx, raw.Id)
++			require.NoError(t, err)
++			require.True(t, has)
++			foreign, err := accountdata.NewRandom()
++			require.NoError(t, err)
++			acl.RLock()
++			aclHead := acl.Head().Id
++			acl.RUnlock()
++			_, forged, err := objecttree.NewChangeBuilder(crypto.NewKeyStorage(), root).Build(objecttree.BuilderContent{
++				TreeHeadIds: []string{raw.Id}, AclHeadId: aclHead, SnapshotBaseId: root.Id,
++				PrivKey: foreign.SignKey, Content: encoded, DataType: "editor_blocks",
++				Timestamp: time.Now().Unix(), Unencrypted: true,
++			})
++			require.NoError(t, err)
++			require.Error(t, receive(forged), "foreign signed identity must not write either document class")
++			has, err = receiver.Storage().Has(ctx, forged.Id)
++			require.NoError(t, err)
++			require.False(t, has, "rejected account must not enter persisted history")
++		})
++	}
++}
+diff --git a/.runtime-artifacts/sdk-source/internal/spaceobjects/store.go b/.runtime-artifacts/sdk-source/internal/spaceobjects/store.go
+index c33f86b..8be2d3d 100644
+--- a/.runtime-artifacts/sdk-source/internal/spaceobjects/store.go
++++ b/.runtime-artifacts/sdk-source/internal/spaceobjects/store.go
+@@ -45,6 +45,7 @@ import (
+ 
+ 	"github.com/anyproto/any-sync-sdk/handler"
+ 	"github.com/anyproto/any-sync-sdk/internal/anysyncx"
++	"github.com/anyproto/any-sync-sdk/internal/commitguard"
+ 	"github.com/anyproto/any-sync-sdk/internal/crdt"
+ 	"github.com/anyproto/any-sync-sdk/internal/fanout"
+ 	"github.com/anyproto/any-sync-sdk/internal/history"
+@@ -88,8 +89,13 @@ var builtinDataVersions = map[string]string{
+ // changes unencrypted and may carry ONLY the payloads dataset —
+ // LocalWrite hard-errors on anything else and inbound replay skips it
+ // (see object.PlaintextSpec).
++// ManagedDocumentChangeType is a separate, immutable tree class. Never use
++// the ordinary object root for unencrypted writes or reclassify existing trees.
++const ManagedDocumentChangeType = commitguard.ManagedDocumentChangeType
++
+ var plaintextSpecs = map[string]object.PlaintextSpec{
+-	payloads.ChangeType: {Datasets: map[string]struct{}{payloads.Dataset: {}}},
++	ManagedDocumentChangeType: {Datasets: map[string]struct{}{properties.Dataset: {}, "editor_blocks": {}}},
++	payloads.ChangeType:       {Datasets: map[string]struct{}{payloads.Dataset: {}}},
+ }
+ 
+ // validateEncryptionClass pins the tree-encryption invariant: a tree
+diff --git a/.runtime-artifacts/sdk-source/space/managed_document.go b/.runtime-artifacts/sdk-source/space/managed_document.go
+new file mode 100644
+index 0000000..75d13f3
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/space/managed_document.go
+@@ -0,0 +1,20 @@
++package space
++
++import "context"
++
++type managedPlaintextDocumentReader interface {
++	IsManagedPlaintextDocument(context.Context, string) (bool, error)
++}
++
++// IsManagedPlaintextDocument reports the signed root class, not inferred
++// encryption state, and fails closed when the candidate runtime is unavailable.
++func IsManagedPlaintextDocument(ctx context.Context, sp Space, objectID string) (bool, error) {
++	if sp == nil {
++		return false, ErrCurrentWriterUnavailable
++	}
++	reader, ok := sp.Objects().(managedPlaintextDocumentReader)
++	if !ok {
++		return false, ErrCurrentWriterUnavailable
++	}
++	return reader.IsManagedPlaintextDocument(ctx, objectID)
++}
+diff --git a/.runtime-artifacts/sdk-source/space/objects.go b/.runtime-artifacts/sdk-source/space/objects.go
+index 31c63ad..d43d93b 100644
+--- a/.runtime-artifacts/sdk-source/space/objects.go
++++ b/.runtime-artifacts/sdk-source/space/objects.go
+@@ -71,6 +71,10 @@ type ObjectService interface {
+ 
+ // CreateObjectOpts is the input to ObjectService.Create.
+ type CreateObjectOpts struct {
++	// ManagedPlaintext explicitly creates a new node-readable page through the
++	// native current-writer route. It is never inferred from an existing page.
++	// The caller must obtain consent for server-readable document content.
++	ManagedPlaintext bool
+ 	// Type is the object's one type (`any.type`). Required: every
+ 	// object has exactly one type (ErrTypeRequired otherwise). A meta
+ 	// id is refused (ErrMetaType).
+diff --git a/internal/api/doc_models.go b/internal/api/doc_models.go
+index 684299f..f9b853c 100644
+--- a/internal/api/doc_models.go
++++ b/internal/api/doc_models.go
+@@ -16,6 +16,9 @@ package api
+ // unknown-field rejection from these json tags — this is the whole
+ // create vocabulary.
+ type ObjectCreateRequest struct {
++	// ManagedPlaintext explicitly opts a newly created plain page into
++	// server-readable content on the native Pinkha current-writer route only.
++	ManagedPlaintext bool `json:"managedPlaintext,omitempty"`
+ 	// Type is the object's one type — what it IS: its parts, its layout
+ 	// and one column group. Required unless `from` is set (400
+ 	// request.missing_field); `page` is the plain document. Nothing is
+diff --git a/internal/editor/api.go b/internal/editor/api.go
+index 6a96b13..dadff7d 100644
+--- a/internal/editor/api.go
++++ b/internal/editor/api.go
+@@ -249,7 +249,15 @@ func Patch(ctx context.Context, sp space.Space, objectId, collection, blockId st
+ 		})
+ 	}
+ 	if len(ops) == 0 && in.IfUnchangedSince == nil {
+-		return space.ModifyResult{RecordIds: []string{blockId}}, nil
++		managed, err := space.IsManagedPlaintextDocument(ctx, sp, objectId)
++		if err != nil {
++			return space.ModifyResult{}, err
++		}
++		if !managed {
++			return space.ModifyResult{RecordIds: []string{blockId}}, nil
++		}
++		// A managed no-op still reaches its native current-writer/tombstone
++		// checks. Ordinary encrypted documents retain the legacy no-op.
+ 	}
+ 
+ 	res, err := sp.Modify(ctx, space.ModifyBatch{
+diff --git a/internal/server/engine_binding.go b/internal/server/engine_binding.go
+index adce5e4..b0c36a3 100644
+--- a/internal/server/engine_binding.go
++++ b/internal/server/engine_binding.go
+@@ -52,7 +52,12 @@ func (g *engineGate) enterEngineBinding(account, run string, expected bool) (*ga
+ }
+ 
+ func engineBindingRoute(path string) bool {
+-	if structuralHTTPRoute(path) { return true }
++	if managedDocumentBindingRoute(path) {
++		return true
++	}
++	if structuralHTTPRoute(path) {
++		return true
++	}
+ 	switch path {
+ 	case "/v1/auth/engine-binding",
+ 		"/v1/pinkha/bound/spaces/:spaceId/settings",
+diff --git a/internal/server/handlers_managed_document.go b/internal/server/handlers_managed_document.go
+new file mode 100644
+index 0000000..7ca92b3
+--- /dev/null
++++ b/internal/server/handlers_managed_document.go
+@@ -0,0 +1,20 @@
++package server
++
++import (
++	"net/http"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/labstack/echo/v4"
++)
++
++func (d *deps) pinkhaManagedDocument(c echo.Context) error {
++	sp, objectID, errResp, done := d.resolveSpaceObject(c)
++	if done {
++		return errResp
++	}
++	managed, err := space.IsManagedPlaintextDocument(c.Request().Context(), sp, objectID)
++	if err != nil {
++		return sdkOpError(c, err, map[string]any{"spaceId": sp.Id(), "objectId": objectID})
++	}
++	return c.JSON(http.StatusOK, map[string]any{"objectId": objectID, "spaceId": sp.Id(), "managedPlaintext": managed})
++}
+diff --git a/internal/server/handlers_managed_document_bound.go b/internal/server/handlers_managed_document_bound.go
+new file mode 100644
+index 0000000..67434d4
+--- /dev/null
++++ b/internal/server/handlers_managed_document_bound.go
+@@ -0,0 +1,197 @@
++package server
++
++import (
++	"bytes"
++	"encoding/json"
++	"errors"
++	"io"
++	"net/http"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/anyproto/any/internal/api"
++	"github.com/labstack/echo/v4"
++)
++
++const managedBoundBase = "/v1/pinkha/bound/spaces/:spaceId/managed-documents"
++
++func managedDocumentBindingRoute(path string) bool {
++	switch path {
++	case managedBoundBase, managedBoundBase + "/:objectId",
++		managedBoundBase + "/:objectId/object", managedBoundBase + "/:objectId/query",
++		managedBoundBase + "/:objectId/editor/:collection/markdown",
++		managedBoundBase + "/:objectId/editor/:collection/blocks",
++		managedBoundBase + "/:objectId/editor/:collection/blocks/:blockId":
++		return true
++	}
++	return false
++}
++
++func registerManagedDocumentBoundRoutes(v1 *echo.Group, d *deps) {
++	const base = "/pinkha/bound/spaces/:spaceId/managed-documents"
++	v1.POST(base, d.boundManagedDocumentCreate)
++	v1.GET(base+"/:objectId", func(c echo.Context) error { return d.managedBoundRead(c, false, d.pinkhaManagedDocument) })
++	v1.GET(base+"/:objectId/object", func(c echo.Context) error { return d.managedBoundRead(c, true, d.objectGet) })
++	v1.GET(base+"/:objectId/editor/:collection/markdown", func(c echo.Context) error { return d.managedBoundRead(c, true, d.markdownGet) })
++	v1.POST(base+"/:objectId/query", d.boundManagedDocumentQuery)
++	v1.POST(base+"/:objectId/editor/:collection/blocks", func(c echo.Context) error {
++		if response, done := d.prepareManagedDocument(c, true); done {
++			return response
++		}
++		return d.pinkhaBlocksCreate(c)
++	})
++	v1.PATCH(base+"/:objectId/editor/:collection/blocks/:blockId", func(c echo.Context) error {
++		if response, done := d.prepareManagedDocument(c, true); done {
++			return response
++		}
++		req, ok := bindBodyStrict[api.BlockPatchRequest](c, "")
++		if !ok {
++			return nil
++		}
++		if req.IfVersion == "" || req.IfStartedAt == "" {
++			return writeError(c, http.StatusBadRequest, "blocks.precondition_required",
++				"managed document edits require ifVersion and ifStartedAt", nil)
++		}
++		canonical, err := json.Marshal(req)
++		if err != nil {
++			return err
++		}
++		c.Request().Body = io.NopCloser(bytes.NewReader(canonical))
++		return d.blocksPatch(c)
++	})
++}
++
++func (d *deps) prepareManagedDocument(c echo.Context, requireManaged bool) (error, bool) {
++	sp, response, done := d.prepareBoundSpace(c)
++	if done {
++		return response, true
++	}
++	if collection := c.Param("collection"); collection != "" && collection != "editor_blocks" {
++		return writeError(c, http.StatusBadRequest, "managed_document.invalid_collection", "managed documents use editor_blocks", nil), true
++	}
++	if requireManaged {
++		_, id, response, done := d.resolveSpaceObject(c)
++		if done {
++			return response, true
++		}
++		managed, err := space.IsManagedPlaintextDocument(c.Request().Context(), sp, id)
++		if err != nil {
++			return sdkOpError(c, err, nil), true
++		}
++		if !managed {
++			return writeError(c, http.StatusConflict, "managed_document.required", "the object is not an explicit managed document", nil), true
++		}
++	}
++	return nil, false
++}
++
++func (d *deps) boundManagedDocumentCreate(c echo.Context) error {
++	if response, done := d.prepareManagedDocument(c, false); done {
++		return response
++	}
++	body, err := readBody(c)
++	if err != nil || len(body) > 1<<20 {
++		return writeError(c, http.StatusBadRequest, "request.bad_json", "invalid managed document request", nil)
++	}
++	var value map[string]json.RawMessage
++	if json.Unmarshal(body, &value) != nil || string(value["managedPlaintext"]) != "true" {
++		return writeError(c, http.StatusBadRequest, "managed_document.explicit_opt_in", "managedPlaintext must be explicitly true", nil)
++	}
++	// Re-encoding prevents duplicate JSON keys from being interpreted differently
++	// by the explicit-opt-in check and the existing native create parser.
++	canonical, err := json.Marshal(value)
++	if err != nil {
++		return err
++	}
++	c.Request().Body = io.NopCloser(bytes.NewReader(canonical))
++	return d.pinkhaObjectCreate(c)
++}
++
++func (d *deps) boundManagedDocumentQuery(c echo.Context) error {
++	body, err := readBody(c)
++	if err != nil || len(body) > 1<<20 {
++		return writeError(c, http.StatusBadRequest, "request.bad_json", "invalid managed document query", nil)
++	}
++	var query struct {
++		ObjectID     string   `json:"objectId"`
++		Dataset      string   `json:"dataset"`
++		Limit        int      `json:"limit"`
++		IncludeTotal bool     `json:"includeTotal"`
++		Sort         []string `json:"sort"`
++	}
++	decoder := json.NewDecoder(bytes.NewReader(body))
++	decoder.DisallowUnknownFields()
++	if decoder.Decode(&query) != nil || query.ObjectID != c.Param("objectId") ||
++		query.Dataset != "editor_blocks" || query.Limit < 1 || query.Limit > 10001 ||
++		!query.IncludeTotal || len(query.Sort) != 2 || query.Sort[0] != "nav.pos" || query.Sort[1] != "id" {
++		return writeError(c, http.StatusBadRequest, "managed_document.invalid_query", "query must name this managed document and its editor blocks", nil)
++	}
++	var extra any
++	if decoder.Decode(&extra) != io.EOF {
++		return writeError(c, http.StatusBadRequest, "request.bad_json", "one query required", nil)
++	}
++	canonical, err := json.Marshal(query)
++	if err != nil {
++		return err
++	}
++	c.Request().Body = io.NopCloser(bytes.NewReader(canonical))
++	return d.managedBoundRead(c, true, d.spaceQuery)
++}
++
++var errManagedReadLimit = errors.New("managed document response exceeds bound")
++
++type managedReadBuffer struct {
++	header http.Header
++	body   bytes.Buffer
++	status int
++	err    error
++}
++
++func (b *managedReadBuffer) Header() http.Header { return b.header }
++func (b *managedReadBuffer) WriteHeader(code int) {
++	if b.status == 0 {
++		b.status = code
++	}
++}
++func (b *managedReadBuffer) Write(data []byte) (int, error) {
++	if b.body.Len()+len(data) > 32<<20 {
++		b.err = errManagedReadLimit
++		return 0, b.err
++	}
++	if b.status == 0 {
++		b.status = http.StatusOK
++	}
++	return b.body.Write(data)
++}
++
++// Only bounded JSON reads are buffered. Recheck current signed read authority
++// before releasing their bytes; mutation acknowledgments retain their native run.
++func (d *deps) managedBoundRead(c echo.Context, requireManaged bool, handler echo.HandlerFunc) error {
++	if response, done := d.prepareManagedDocument(c, requireManaged); done {
++		return response
++	}
++	original := c.Response()
++	buffer := &managedReadBuffer{header: make(http.Header)}
++	c.SetResponse(echo.NewResponse(buffer, c.Echo()))
++	err := handler(c)
++	c.SetResponse(original)
++	if err != nil {
++		return err
++	}
++	if buffer.err != nil {
++		return writeError(c, http.StatusRequestEntityTooLarge, "managed_document.read_limit", "managed document response is too large", nil)
++	}
++	current, ok := boundRequestSpace(c).(space.CurrentReaderAuthority)
++	if !ok {
++		return writeError(c, http.StatusNotImplemented, "auth.binding_unsupported", "current reader unavailable", nil)
++	}
++	if err := current.CheckCurrentReader(c.Request().Context()); err != nil {
++		return sdkOpError(c, err, nil)
++	}
++	for name, values := range buffer.header {
++		original.Header()[name] = append([]string(nil), values...)
++	}
++	if buffer.status == 0 {
++		buffer.status = http.StatusOK
++	}
++	return c.Blob(buffer.status, buffer.header.Get(echo.HeaderContentType), buffer.body.Bytes())
++}
+diff --git a/internal/server/handlers_managed_document_test.go b/internal/server/handlers_managed_document_test.go
+new file mode 100644
+index 0000000..d1a26b1
+--- /dev/null
++++ b/internal/server/handlers_managed_document_test.go
+@@ -0,0 +1,244 @@
++package server
++
++import (
++	"bytes"
++	"context"
++	"encoding/json"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/anyproto/any/internal/api"
++	"github.com/anyproto/any/internal/config"
++	"github.com/stretchr/testify/require"
++)
++
++// Exercise the real HTTP router and SDK on disposable data without joining a
++// network. App editor and multi-device acceptance remain separate.
++func TestManagedDocumentAuthenticatedHTTPRoundtrip(t *testing.T) {
++	managedDocumentHTTPRoundtrip(t, false)
++}
++
++func TestManagedDocumentBoundHTTPRoundtrip(t *testing.T) {
++	managedDocumentHTTPRoundtrip(t, true)
++}
++
++func managedDocumentHTTPRoundtrip(t *testing.T, bound bool) {
++	d := newUnauthorizedDeps(t)
++	d.cfg.Mode = config.ModeManaged
++	d.cfg.Network.NodeconfPath = ""
++	d.cfg.Network.Nodeconf = string(config.NodeconfPlaceholder())
++	d.controlToken = strings.Repeat("a", 64)
++	server := httptest.NewServer(buildEcho(d))
++	defer server.Close()
++	client := server.Client()
++	client.Timeout = 45 * time.Second
++	var binding api.EngineBindingResponse
++
++	call := func(method, path string, value any, want int) []byte {
++		t.Helper()
++		var body []byte
++		var err error
++		if value != nil {
++			body, err = json.Marshal(value)
++			require.NoError(t, err)
++		}
++		req, err := http.NewRequest(method, server.URL+path, bytes.NewReader(body))
++		require.NoError(t, err)
++		req.Header.Set("Content-Type", "application/json")
++		req.Header.Set(api.ControlTokenHeader, d.controlToken)
++		if bound && binding.RunId != "" {
++			req.Header.Set(api.ExpectedAccountHeader, binding.AccountId)
++			req.Header.Set(api.ExpectedRunHeader, binding.RunId)
++		}
++		response, err := client.Do(req)
++		require.NoError(t, err)
++		defer response.Body.Close()
++		data, err := io.ReadAll(io.LimitReader(response.Body, 4<<20))
++		require.NoError(t, err)
++		var failure api.ErrorEnvelope
++		if response.StatusCode != want {
++			_ = json.Unmarshal(data, &failure)
++		}
++		require.Equal(t, want, response.StatusCode, "%s %s error=%s", method, path, failure.Error.Code)
++		return data
++	}
++
++	if pinkhaMobileBuild {
++		for _, token := range []string{"", strings.Repeat("b", 64)} {
++			req, err := http.NewRequest(http.MethodGet, server.URL+"/v1/pinkha/capabilities", nil)
++			require.NoError(t, err)
++			if token != "" {
++				req.Header.Set(api.ControlTokenHeader, token)
++			}
++			res, err := client.Do(req)
++			require.NoError(t, err)
++			res.Body.Close()
++			require.Equal(t, http.StatusForbidden, res.StatusCode)
++		}
++	}
++	call(http.MethodGet, "/v1/pinkha/capabilities", nil, http.StatusUnauthorized)
++	var account api.AuthResponse
++	require.NoError(t, json.Unmarshal(call(http.MethodPost, "/v1/auth", map[string]any{}, http.StatusOK), &account))
++	require.NotEmpty(t, account.AccountId)
++	require.NotEmpty(t, account.Mnemonic)
++	var auth api.AuthStatusResponse
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, "/v1/auth", nil, http.StatusOK), &auth))
++	require.True(t, auth.Authorized)
++	require.Equal(t, account.AccountId, auth.AccountId)
++	if bound {
++		require.NoError(t, json.Unmarshal(call(http.MethodGet, "/v1/auth/engine-binding", nil, http.StatusOK), &binding))
++	}
++
++	var capabilities map[string]any
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, "/v1/pinkha/capabilities", nil, http.StatusOK), &capabilities))
++	require.Equal(t, float64(1), capabilities["managedPlaintextDocuments"])
++	var sp api.SpaceInfo
++	require.NoError(t, json.Unmarshal(call(http.MethodPost, "/v1/spaces", map[string]any{"name": "Synthetic managed acceptance"}, http.StatusCreated), &sp))
++	base := "/v1/spaces/" + sp.Id
++	managedBase := "/v1/pinkha/bound/spaces/" + sp.Id + "/managed-documents"
++	nativeSpace, err := d.sdk.Spaces().Get(context.Background(), sp.Id)
++	require.NoError(t, err)
++	_, err = space.CreateCurrentWriter(context.Background(), nativeSpace, space.CreateObjectOpts{Type: "page", ManagedPlaintext: true})
++	require.NoError(t, err, "native managed bootstrap")
++	create := func(managed bool) string {
++		var created api.ObjectsCreateResponse
++		createPath := base + "/pinkha/objects"
++		if bound && managed {
++			createPath = managedBase
++		}
++		body := map[string]any{"type": "page", "managedPlaintext": managed,
++			"initialProperties": map[string]any{"any": map[string]any{"name": "מסמך בדיקה"}}}
++		require.NoError(t, json.Unmarshal(call(http.MethodPost, createPath, body, http.StatusCreated), &created))
++		require.NotEmpty(t, created.ObjectId)
++		return created.ObjectId
++	}
++	objectID, ordinaryID := create(true), create(false)
++	checkClass := func(id string, expected bool) {
++		classPath := base + "/pinkha/managed-documents/" + id
++		if bound {
++			classPath = managedBase + "/" + id
++		}
++		var root struct {
++			ObjectID string `json:"objectId"`
++			SpaceID  string `json:"spaceId"`
++			Managed  bool   `json:"managedPlaintext"`
++		}
++		require.NoError(t, json.Unmarshal(call(http.MethodGet, classPath, nil, http.StatusOK), &root))
++		require.Equal(t, id, root.ObjectID)
++		require.Equal(t, sp.Id, root.SpaceID)
++		require.Equal(t, expected, root.Managed)
++	}
++	checkClass(objectID, true)
++	checkClass(ordinaryID, false)
++	objectPath := base + "/objects/" + objectID
++	blockPath := base + "/pinkha/objects/" + objectID + "/editor/editor_blocks/blocks"
++	if bound {
++		objectPath = managedBase + "/" + objectID
++		blockPath = objectPath + "/editor/editor_blocks/blocks"
++	}
++	var added api.ModifyResult
++	require.NoError(t, json.Unmarshal(call(http.MethodPost, blockPath,
++		map[string]any{"type": "paragraph", "text": "שלום Notebook ↔ Pinkha"}, http.StatusCreated), &added))
++	require.Len(t, added.RecordIds, 1)
++	require.NotEmpty(t, added.VersionId)
++	metadataPath := base + "/objects/" + objectID
++	queryPath := base + "/query"
++	if bound {
++		metadataPath = objectPath + "/object"
++		queryPath = objectPath + "/query"
++	}
++	var metadata map[string]any
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, metadataPath, nil, http.StatusOK), &metadata))
++	require.Equal(t, objectID, metadata["objectId"])
++	var listing struct {
++		Records []block `json:"records"`
++		Total   int     `json:"total"`
++		HasNext bool    `json:"hasNext"`
++	}
++	query := map[string]any{"objectId": objectID, "dataset": "editor_blocks", "limit": 10001, "includeTotal": true, "sort": []string{"nav.pos", "id"}}
++	require.NoError(t, json.Unmarshal(call(http.MethodPost, queryPath, query, http.StatusOK), &listing))
++	require.Len(t, listing.Records, 1)
++	require.Equal(t, 1, listing.Total)
++	require.False(t, listing.HasNext)
++	require.Equal(t, added.RecordIds[0], listing.Records[0].Id)
++	markdownPath := objectPath + "/editor/editor_blocks/markdown"
++	var before api.MarkdownDocument
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &before))
++	require.Contains(t, before.Content, "שלום Notebook ↔ Pinkha")
++	require.NotEmpty(t, before.Version)
++	if bound {
++		for _, missing := range []map[string]any{
++			{"set": map[string]any{"text": "must not commit"}},
++			{"set": map[string]any{"text": "must not commit"}, "ifVersion": before.Version},
++			{"set": map[string]any{"text": "must not commit"}, "ifStartedAt": d.startedAt.Format(time.RFC3339Nano)},
++			{"set": map[string]any{"text": "must not commit"}, "ifVersion": "", "ifStartedAt": ""},
++			{"set": map[string]any{}, "ifVersion": "", "ifStartedAt": ""},
++		} {
++			call(http.MethodPatch, objectPath+"/editor/editor_blocks/blocks/"+added.RecordIds[0], missing, http.StatusBadRequest)
++			var unchanged api.MarkdownDocument
++			require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &unchanged))
++			require.Equal(t, before, unchanged, "missing CAS must leave content and native editor version unchanged")
++		}
++	}
++	// Alternate legacy routes remain available, but every local managed write
++	// now uses the immutable class's final native writer fence.
++	legacyBlock := base + "/objects/" + objectID + "/editor/editor_blocks/blocks/" + added.RecordIds[0]
++	call(http.MethodPatch, legacyBlock, map[string]any{"set": map[string]any{"text": "legacy route with native managed fence"}}, http.StatusOK)
++	var legacy api.MarkdownDocument
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &legacy))
++	require.NotEqual(t, before.Version, legacy.Version)
++	require.Contains(t, legacy.Content, "legacy route with native managed fence")
++	call(http.MethodPatch, legacyBlock, map[string]any{}, http.StatusOK)
++	var noop api.MarkdownDocument
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &noop))
++	require.Equal(t, legacy, noop, "managed empty patch checks authority without appending")
++	before = legacy
++	patch := map[string]any{"set": map[string]any{"text": "שינוי מאומת"},
++		"ifVersion": before.Version, "ifStartedAt": d.startedAt.Format(time.RFC3339Nano)}
++	var changed api.BlockConditionalPatchResponse
++	require.NoError(t, json.Unmarshal(call(http.MethodPatch, objectPath+"/editor/editor_blocks/blocks/"+added.RecordIds[0],
++		patch, http.StatusOK), &changed))
++	require.Equal(t, added.RecordIds, changed.RecordIds)
++	require.NotEmpty(t, changed.VersionId)
++	require.NotEmpty(t, changed.EditorVersion)
++	call(http.MethodPatch, objectPath+"/editor/editor_blocks/blocks/"+added.RecordIds[0], patch, http.StatusConflict)
++	var after api.MarkdownDocument
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &after))
++	require.Contains(t, after.Content, "שינוי מאומת")
++	require.Equal(t, changed.EditorVersion, after.Version)
++
++	// Ordinary encrypted roots keep their existing unconditional/no-op API.
++	ordinaryPath := base + "/objects/" + ordinaryID
++	var ordinaryBlock api.ModifyResult
++	require.NoError(t, json.Unmarshal(call(http.MethodPost, base+"/pinkha/objects/"+ordinaryID+"/editor/editor_blocks/blocks",
++		map[string]any{"type": "paragraph", "text": "ordinary encrypted before"}, http.StatusCreated), &ordinaryBlock))
++	require.Len(t, ordinaryBlock.RecordIds, 1)
++	ordinaryPatch := ordinaryPath + "/editor/editor_blocks/blocks/" + ordinaryBlock.RecordIds[0]
++	call(http.MethodPatch, ordinaryPatch, map[string]any{"set": map[string]any{"text": "ordinary encrypted after"}}, http.StatusOK)
++	var ordinaryBefore, ordinaryAfter api.MarkdownDocument
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, ordinaryPath+"/editor/editor_blocks/markdown", nil, http.StatusOK), &ordinaryBefore))
++	call(http.MethodPatch, ordinaryPatch, map[string]any{}, http.StatusOK)
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, ordinaryPath+"/editor/editor_blocks/markdown", nil, http.StatusOK), &ordinaryAfter))
++	require.Equal(t, ordinaryBefore, ordinaryAfter)
++	require.Contains(t, ordinaryAfter.Content, "ordinary encrypted after")
++
++	call(http.MethodDelete, "/v1/auth", nil, http.StatusNoContent)
++	call(http.MethodGet, markdownPath, nil, http.StatusUnauthorized)
++	call(http.MethodPost, "/v1/auth", map[string]any{"mnemonic": account.Mnemonic}, http.StatusOK)
++	if bound {
++		call(http.MethodGet, markdownPath, nil, http.StatusConflict)
++		previous := binding.RunId
++		require.NoError(t, json.Unmarshal(call(http.MethodGet, "/v1/auth/engine-binding", nil, http.StatusOK), &binding))
++		require.NotEqual(t, previous, binding.RunId)
++	}
++	checkClass(objectID, true)
++	checkClass(ordinaryID, false)
++	var reopened api.MarkdownDocument
++	require.NoError(t, json.Unmarshal(call(http.MethodGet, markdownPath, nil, http.StatusOK), &reopened))
++	require.Equal(t, after, reopened, "native engine reopen preserves document identity and editor version")
++}
+diff --git a/internal/server/handlers_objects.go b/internal/server/handlers_objects.go
+index aae6b00..0c511f9 100644
+--- a/internal/server/handlers_objects.go
++++ b/internal/server/handlers_objects.go
+@@ -114,6 +114,12 @@ func (d *deps) objectCreateWithWriter(c echo.Context, currentWriter bool) error
+ 			return writeError(c, http.StatusBadRequest, "request.schema",
+ 				"from must be the id of the object to copy", nil)
+ 		}
++		if v := root.Get("managedPlaintext"); v != nil {
++			if v.Type() != fastjson.TypeTrue && v.Type() != fastjson.TypeFalse {
++				return writeError(c, http.StatusBadRequest, "request.schema", "managedPlaintext must be a boolean", nil)
++			}
++			opts.ManagedPlaintext = v.Type() == fastjson.TypeTrue
++		}
+ 		opts.Type = string(root.GetStringBytes("type"))
+ 		opts.From = string(root.GetStringBytes("from"))
+ 		if colls := root.GetArray("collections"); len(colls) > 0 {
+@@ -145,6 +151,10 @@ func (d *deps) objectCreateWithWriter(c echo.Context, currentWriter bool) error
+ 		}
+ 	}
+ 
++	if opts.ManagedPlaintext && (!currentWriter || opts.Type != "page" || opts.From != "" || len(opts.Collections) != 0) {
++		return writeError(c, http.StatusBadRequest, "pinkha.managed_document_requires_new_page", "managed plaintext requires a new page on the current-writer route", nil)
++	}
++
+ 	// Membership is pre-flighted the way the …/type and …/collections
+ 	// routes do it — a wrong slot or an unknown id answers a typed 4xx
+ 	// instead of a refused bootstrap on a minted tree. Every object has
+diff --git a/internal/server/handlers_pinkha.go b/internal/server/handlers_pinkha.go
+index 68ce43a..948863b 100644
+--- a/internal/server/handlers_pinkha.go
++++ b/internal/server/handlers_pinkha.go
+@@ -15,11 +15,13 @@ import (
+ // Clients must explicitly migrate to this versioned bundle; a stock server's
+ // generic schema never implies these native write and replay checks.
+ func registerPinkhaRoutes(v1 *echo.Group, d *deps) {
++	registerManagedDocumentBoundRoutes(v1, d)
+ 	registerPinkhaMigrationRoutes(v1, d)
+ 	v1.GET("/pinkha/capabilities", d.pinkhaCapabilities)
+ 	v1.POST("/spaces/:spaceId/pinkha/install", d.pinkhaInstall)
+ 	v1.POST("/spaces/:spaceId/pinkha/bookmark-create-frame", d.pinkhaBookmarkCreateFrame)
+ 	v1.POST("/spaces/:spaceId/pinkha/objects", d.pinkhaObjectCreate)
++	v1.GET("/spaces/:spaceId/pinkha/managed-documents/:objectId", d.pinkhaManagedDocument)
+ 	v1.POST("/spaces/:spaceId/pinkha/objects/:objectId/editor/:collection/blocks", d.pinkhaBlocksCreate)
+ 	v1.GET("/spaces/:spaceId/pinkha/targets/:objectId", d.pinkhaTarget)
+ 	v1.GET("/spaces/:spaceId/pinkha/document-types/:typeId", d.pinkhaDocumentType)
+@@ -60,6 +62,8 @@ func (d *deps) pinkhaCapabilities(c echo.Context) error {
+ 		"conditionalBlockPatch":              1,
+ 		"conditionalBlockCurrentWriterFence": 1,
+ 		"currentWriterObjectCreate":          1,
++		"managedPlaintextDocuments":          1,
++		"managedDocumentBoundHTTP":           1,
+ 		"nativeBookmarkObjectCreate":         1,
+ 		"currentWriterBlockCreate":           1,
+ 		"mobileManagedTokenGateway":          d.pinkhaMobileManagedGatewayVersion(),

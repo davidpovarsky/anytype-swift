@@ -1,0 +1,79 @@
+{
+  "schema": "pro02-unified-native-source-v1",
+  "baseCommit": "fe2c7b8f8260df70af170dd1842938dda761e444",
+  "sourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeRemote": null,
+  "patch": "source.patch",
+  "patchSHA256": "f9306227a366ca67b3976d8a7819334917148e8f839d5f042cb019c86074ec60",
+  "files": {
+    "any/docs/unified-documents-managed-v1.md": {
+      "beforeSHA256": null,
+      "afterSHA256": "9dd99ec1549fb0cf0bbed1fff0c31848587810e2dd014ed0814bc6fa4883365e"
+    },
+    "any/internal/editor/api.go": {
+      "beforeSHA256": "bb8eb1a4b3051aac3f8122bad0ea487f5f1bf911a6f34d50519e2934a852d34f",
+      "afterSHA256": "e081c82f83e6e0cd5ead8a59113e19117bc07c2c468483ff433e6e566634b6ca"
+    },
+    "any/internal/server/handlers_managed_document_bound.go": {
+      "beforeSHA256": "eac6ef6b05f92aa61790b9ecb39b6234b216554b4f12d27a3e3660955e356891",
+      "afterSHA256": "255a7ccf60e7ade060aa3ba175c811399142d2564235bacdaffe7be373eb99e3"
+    },
+    "any/internal/server/handlers_managed_document_workspace.go": {
+      "beforeSHA256": "c09e098803818b3b1c68357ac31175c0aac3ea39310373a2f8fe6a5a6fb23b59",
+      "afterSHA256": "28ca6d9b0178c6be7bd04ecf0c74d7c5129161b96666c813ca19eaf5eb7ec254"
+    },
+    "any/internal/server/handlers_pinkha.go": {
+      "beforeSHA256": "8c661817b7a5cf2b16978b9b3427ff712fc31e557620d21a57082d8ce1785cf7",
+      "afterSHA256": "23f010054bf26134e41af2e9333cfc28dc6ad08fafa5cd92b9c6e1a45fc62543"
+    },
+    "any/internal/server/handlers_unified_documents.go": {
+      "beforeSHA256": null,
+      "afterSHA256": "f26c77cee114f8242fe1e60e783398dc6907aca4afa92bb0ae9679a0cb057d8f"
+    },
+    "any/internal/server/handlers_unified_documents_test.go": {
+      "beforeSHA256": null,
+      "afterSHA256": "d8581b090fa09e354626e96dc276b7cd88476607a6daaf338147d3d12d73ed8b"
+    },
+    "go.work.sum": {
+      "beforeSHA256": "7d6858a4c4c1fe098b3f4e35647e72ab50b29893ff4a769a94c217f34f670899",
+      "afterSHA256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1"
+    }
+  },
+  "baseProfile": "Tools/ManagedDocuments/ProductNative existing verified fe2 source closure",
+  "bundle": {
+    "path": "/mnt/development/projects/evidence/pro02-managed-native-20261201/unified-native-d5279d963e.bundle",
+    "bytes": 16916,
+    "sha256": "3753b94c3dfed165e13569428636e31f2bd9ab8a32fe957571375c00f3eec445"
+  },
+  "qualification": {
+    "baseline": "fe2c7b8f8260df70af170dd1842938dda761e444",
+    "qualifiedCodeFiles": {
+      "any/internal/editor/api.go": "e081c82f83e6e0cd5ead8a59113e19117bc07c2c468483ff433e6e566634b6ca",
+      "any/internal/server/handlers_managed_document_bound.go": "255a7ccf60e7ade060aa3ba175c811399142d2564235bacdaffe7be373eb99e3",
+      "any/internal/server/handlers_managed_document_workspace.go": "28ca6d9b0178c6be7bd04ecf0c74d7c5129161b96666c813ca19eaf5eb7ec254",
+      "any/internal/server/handlers_pinkha.go": "23f010054bf26134e41af2e9333cfc28dc6ad08fafa5cd92b9c6e1a45fc62543",
+      "any/internal/server/handlers_unified_documents.go": "f26c77cee114f8242fe1e60e783398dc6907aca4afa92bb0ae9679a0cb057d8f",
+      "any/internal/server/handlers_unified_documents_test.go": "d8581b090fa09e354626e96dc276b7cd88476607a6daaf338147d3d12d73ed8b",
+      "any/docs/unified-documents-managed-v1.md": "9dd99ec1549fb0cf0bbed1fff0c31848587810e2dd014ed0814bc6fa4883365e",
+      "go.work.sum": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1"
+    },
+    "focusedNewTests": {
+      "status": "PASSED",
+      "count": 3,
+      "receipt": "native-focused-r9.exit.json",
+      "logSHA256": "436f5190148c97584efb0510fd24f2fcedc3da108923d9df6132814758280a69"
+    },
+    "legacyCASRegression": {
+      "status": "PASSED_REUSED",
+      "count": 5,
+      "receipt": "native-focused-r3.exit.json",
+      "note": "Individual five preexisting TestPinkhaBlockCAS* all passed. The combined r3 command then failed on a new HTTP fixture. Original editor TraceIds plumbing has not changed since those five passed.",
+      "logSHA256": "e6e562fafef9c5c34f516f74c5d0d94260cae250f5a2c8c6e4c9ec0eda4aa703"
+    },
+    "syntheticDataOnly": true,
+    "fullThreeAppAcceptance": "PRO-03_PENDING",
+    "remoteAcknowledgement": false,
+    "sourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4"
+  },
+  "releaseStatus": "isolated experiment; Apple build and PRO-03 three-app acceptance separate"
+}
