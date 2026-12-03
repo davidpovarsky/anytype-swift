@@ -780,3 +780,28 @@ retained C14 and Properties postflight obligations are recorded in
 Rollback reverses this scoped commit and the four corresponding map changes;
 it does not discard current parallel work, erase user data or relabel prior
 Properties/T4 failures.
+
+## 2026-12-03 — Original paragraph content direction and marker reuse
+
+PINKHA-FINAL-02 integrates the isolated RTL commit
+`2d9dd1a45bdfe9b21cbf5209e75331a978153c11` with the original Properties
+lifetime correction. The current user explicitly authorizes these original UIKit
+hooks. The original TextBlockContentView and its existing delegate remain the
+actual input. Their paragraph container follows the resolved block content
+while the outer application direction remains independently resolved by the
+existing PinkhaTextDirectionUIKitAdapter. The existing leading-marker adapter
+handles the same native marker and quote rule; empty reuse and explicit user
+alignment preserve the pre-existing policy. Composition guards and UI02/HE18 are
+retained. No editor, navigation hierarchy, native write or storage is replaced.
+
+An external wrapper cannot update the private original paragraph container after
+its content/language changes. These narrow lifecycle hooks are therefore kept in
+the original class, with the policy in downstream adapters. Source-map rows
+51, 52, 100, 127 and 128 retain their histories and receive only the reviewed
+replacement/dependency blobs plus a scoped validation note. All 156 source-map
+rows remain. The new PinkhaParagraphContentDirectionTests and existing marker
+checks must run on UIKit; original preparation/UI4 and real app geometry remain
+separate acceptance gates. At this integration, those results are NOT_RUN.
+
+Rollback reverts this source delta and those five map updates without overwriting
+the independently integrated Properties, anchor, structural or peer changes.

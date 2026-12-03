@@ -907,7 +907,7 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView+TextViewDelegate.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView+TextViewDelegate.swift",
       "baselineBlob": "9a4544a8be50e8cd096a67970fb3ef0472660fad",
-      "replacementBlob": "3da236ac47747409114d91e96bacdec89e23ca0b",
+      "replacementBlob": "ef341d836b67774abe16acf731e58dde406ad322",
       "inheritedSourceCommit": "a05088b98844bba30f90b794effb8cf579e2ef08",
       "inheritedSourceBlob": "3da236ac47747409114d91e96bacdec89e23ca0b",
       "reason": "Retain the exact old-engine UIKit, fixture, runtime-pair or shared dependency correction from its active work lane.",
@@ -915,7 +915,8 @@
       "validation": [
         "Git blob comparison proves byte-identical retention from a05088b98844bba30f90b794effb8cf579e2ef08.",
         "The merge keeps both engine histories; no old-lane source or acceptance fixture is replaced by the earlier Any branch.",
-        "This mapping establishes preservation/provenance only. Historical test claims retain their original source/run and scope; no new semantic or product acceptance is inferred."
+        "This mapping establishes preservation/provenance only. Historical test claims retain their original source/run and scope; no new semantic or product acceptance is inferred.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
@@ -923,7 +924,7 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
       "baselineBlob": "05e3e4c43a7cb8c75e17472c2ec03a058ca4b1f2",
-      "replacementBlob": "69fba4c0e3c08a5a5648daeda094ddbd53f41de3",
+      "replacementBlob": "1d2e6b5e89bbc6bef31ff892ef67bc4d710c6e6e",
       "reason": "Use the common text-render policy while respecting composing/pending input; a different handler or explicit user reset replaces stale row contents without delivering them to the incoming handler. Candidate Page154 continuation: Expose the current block and input-owner identity only while no local text changes are pending, preventing a stale selection from addressing a recycled input. Expose the original configured native block identity for MiniApps, including table cells; all input owner, direction and semantic anchor behavior remains. Retain the same editor request until its inserted input becomes visible; coalesce owned layout/attachment callbacks and preserve native refusal without a repeated-layout loop. Reviewed2026-11-27 Wave3 source preservation: Deliver the existing current request after UIKit layout, retaining lifetime/cursor/window/visibility/editability checks. Mark native attempt once, forbid layout-driven native-refusal replay, retain original diagnostics.",
       "sharedSources": [
         {
@@ -942,7 +943,8 @@
         "Reviewed candidate diffs 5316f036 and mounted observation 27deb7d; root verified 706 original copied inputs, 18 metadata inputs, 7 original evidence files, 9 preserved products and exactly 19 Client starts/passes. Eleven unchanged Wire results are retained separately (30 current distinct controls). Host controls do not compile these App consumers. Actual Apple App typecheck, native boundary XCTest and mounted/cold UI remain separate NOT_RUN gates. See docs/validation/20261123-semantic-heart-swift/root-publication-mounted-review.json.",
         "2026-11-25 final integration: reviewed additive original-source diff, shared UI extraction and exact replacement blobs. Five Swift grammar checks and original 32 owner configuration hashes pass; native app, current MiniApps five methods and genuine device profile grants remain required. Source retention does not establish UI/product parity.",
         "2026-11-25 App13 original preparation failed before typing because the input focus attempt preceded visible layout. Source-only independent review accepted this candidate and three new UIKit cases; actual current UIKit/F acceptance is still pending. See docs/validation/20261125-f-app13-visible-focus.",
-        "Exact mapped-to-a089ff29 source delta reviewed by integration owner. Source provenance only; current Apple/runtime/UI acceptance remains separate. Original failed receipts retained. See docs/validation/20261127-wave3-upstream-integration/source-map-review.json."
+        "Exact mapped-to-a089ff29 source delta reviewed by integration owner. Source provenance only; current Apple/runtime/UI acceptance remains separate. Original failed receipts retained. See docs/validation/20261127-wave3-upstream-integration/source-map-review.json.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
@@ -1791,14 +1793,15 @@
       "from": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
       "to": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
       "baselineBlob": "e87be1d0635a15cf8988b847cadcf72b7b51d78b",
-      "replacementBlob": "22ccafec61d99a2f02006a33dfe5a94f425f9ce1",
+      "replacementBlob": "b298aefc51f3914e51152944e3a3997950972240",
       "reason": "Restore only empty, unmarked, nonexplicit typing direction through the shared UIKit adapter. Preserve explicit alignment, fonts, attributes and stored content. Restore the existing empty-paragraph policy after the native selection callback, with focused/attached/non-composing/empty storage guards and a per-view reentrancy fence.",
       "sharedSources": [],
       "validation": [
         "Reviewed original source diff against the protected baseline on 2026-11-25; no capability removed. Current App/native and UI runner compiled in 45535451242 at406fd73. That run stopped in controller selection before F product tests.",
         "Affected product acceptance remains separately tracked; source provenance is not a substitute for UI execution.",
         "Original recovered source406fd73 Return3 passed; prepareRealApplicationState failed three unchanged pre-insertion RTL assertions. Product candidate modifies no test body or storage/caret/focus behavior; actual Apple compilation and original preparation remain required. See docs/validation/20261125-f-native-selection-direction.",
-        "UI02 source-only follower: the immediately preceding replacement 4556a53309c4d4cd8dc38c5c19a12d9aa274ef60 at f7ce4474e94c9afe9456c5a51f64f03d7347f6d5 is preserved whole by inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c; the selected replacement is 22ccafec61d99a2f02006a33dfe5a94f425f9ce1. Earlier provenance and runtime statements above retain their original source/run scope. No new Swift or UI execution is claimed."
+        "UI02 source-only follower: the immediately preceding replacement 4556a53309c4d4cd8dc38c5c19a12d9aa274ef60 at f7ce4474e94c9afe9456c5a51f64f03d7347f6d5 is preserved whole by inverse 64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c; the selected replacement is 22ccafec61d99a2f02006a33dfe5a94f425f9ce1. Earlier provenance and runtime statements above retain their original source/run scope. No new Swift or UI execution is claimed.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
@@ -2245,13 +2248,14 @@
       "sharedSources": [
         {
           "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
-          "gitBlob": "0931b7c4c65e521378387ac2f9a4f41fa8ef2605"
+          "gitBlob": "5b488af3a43cb8bb4d9e9a63c2ccb89f0b02ce27"
         }
       ],
       "validation": [
         "Exact original fifteen-line additive lifecycle seam and original shared adapter diff reviewed by Wave3. No native or text mutation path changed.",
         "Original UIKit tests PinkhaTextBlockLeadingMarkerTests:2methods/4cases are written and NOT_RUN. Native empty paragraph4methods/6cases and original focus22methods/34cases require the shared Apple build.",
-        "Source provenance only; no runtime, visual, physical-device or Release acceptance is claimed. See docs/validation/20261127-wave2-numbered-marker and docs/validation/20261127-wave2-editor-rtl."
+        "Source provenance only; no runtime, visual, physical-device or Release acceptance is claimed. See docs/validation/20261127-wave2-numbered-marker and docs/validation/20261127-wave2-editor-rtl.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
@@ -2259,13 +2263,14 @@
       "from": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
       "to": "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
       "baselineBlob": "66bbab551ad611e557cc69758d699d4f1d17ae1e",
-      "replacementBlob": "0931b7c4c65e521378387ac2f9a4f41fa8ef2605",
+      "replacementBlob": "5b488af3a43cb8bb4d9e9a63c2ccb89f0b02ce27",
       "reason": "Retain original large-number left/natural and small-number center policy. Install a weak numbered-marker callback so the same UIKit label is refreshed on actual window attachment and layout; clear it on non-numbered reuse and assign alignment only when changed. No original text/font/color or native write path is replaced.",
       "sharedSources": [],
       "validation": [
         "Wave3 reviewed the complete original4d3e2a8c adapter delta and the paired TextBlockLeadingView lifecycle seam.",
         "The first prospective gate correctly identified this separately protected original adapter; its failed receipt is retained at /tmp/pinkha-wave3-editor-rtl-retention.json.",
-        "Two original UIKit methods/four cases are written and NOT_RUN. Source retention is provenance only; shared App compile/runtime/visual acceptance remains required."
+        "Two original UIKit methods/four cases are written and NOT_RUN. Source retention is provenance only; shared App compile/runtime/visual acceptance remains required.",
+        "2026-12-03 FINAL02: content-directed paragraph/marker presentation from 2d9dd1a45bdfe9b21cbf5209e75331a978153c11 preserves the inherited source above and original UI02/HE18. Current replacement/dependency blobs reflect this additive change. New native tests and original UI4 remain independent runtime gates; no acceptance is inferred from this mapping."
       ]
     },
     {
