@@ -23,6 +23,10 @@ public final class PinkhaResearchRepository {
         let raw = try await store.read(blockID: objectID, key: Self.basketKey)
         let stored = try decode([StoredSource].self, raw: raw, empty: [])
         let canonical = try await associations.listDocumentAssociations(objectId: objectID, spaceId: spaceID)
+        return try sources(stored, canonical: canonical)
+    }
+
+    private func sources(_ stored: [StoredSource], canonical: [TorahAssociationItem]) throws -> [PinkhaCollectedSource] {
         return try stored.compactMap { entry in
             guard let source = canonical.first(where: { $0.id == entry.associationID }) else { return nil }
             return try PinkhaCollectedSource(id: entry.id, association: source, excerpt: entry.excerpt,
@@ -34,10 +38,31 @@ public final class PinkhaResearchRepository {
     public func collect(_ source: PinkhaCollectedSource) async throws -> PinkhaCollectedSource {
         let raw = try await store.read(blockID: objectID, key: Self.basketKey)
         var items = try decode([StoredSource].self, raw: raw, empty: [])
-        let existing = try await sources()
+        let rootAssociations = try await associations.listDocumentAssociations(objectId: objectID, spaceId: spaceID)
+        let existing = try sources(items, canonical: rootAssociations)
         if let match = existing.first(where: { $0.representsSameCapture(as: source) }) { return match }
-        let canonical = try await associations.upsertAssociation(source.association,
-            target: .object(objectId: objectID), spaceId: spaceID)
+        // A selected block quote stays on that original block. The basket has a
+        // normal root context relation, never a second synthetic quote or a copy
+        // of private/provider text hidden in customMetadata or providerPayload.
+        let incoming = source.association
+        let context = TorahAssociationItem(
+            id: incoming.role == .context ? incoming.id : source.id.uuidString,
+            kind: .ref, role: .context, providerID: incoming.providerID,
+            externalID: incoming.externalID, canonicalKey: incoming.canonicalKey,
+            labelHe: incoming.labelHe, labelEn: incoming.labelEn, createdAt: source.collectedAt)
+        let location = TorahAssociationLocation(spaceId: spaceID, target: .object(objectId: objectID))
+        let identity = TorahAssociationIdentity(item: context, location: location)
+        let canonical: TorahAssociationItem
+        if let existing = rootAssociations.first(where: {
+            TorahAssociationIdentity(item: $0, location: location) == identity
+        }) {
+            // Merely collecting another edition must not rewrite original
+            // labels, provenance, semantic anchors or unknown relation fields.
+            canonical = existing
+        } else {
+            canonical = try await associations.upsertAssociation(context,
+                target: location.target, spaceId: spaceID)
+        }
         items.append(StoredSource(id: source.id, associationID: canonical.id, excerpt: source.excerpt,
                                   group: source.group, collectedAt: source.collectedAt))
         try await save(items, blockID: objectID, key: Self.basketKey, expected: raw)
