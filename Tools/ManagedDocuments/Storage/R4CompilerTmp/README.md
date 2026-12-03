@@ -1,6 +1,6 @@
 # Exact R4 compiler temporary retirement and failure mapping
 
-This is an unexecuted, source-only child of `8cf1cf907495b8c0efc79de41d24de01717f10e3`. It adds five control/document leaves. The original R5 producer controller, f466 producer, a82 ownership guard, native 884 source, dependency locks, prepared inputs, and product tests remain unchanged. Root owns all staging, current observations, separate phase admissions, actual terminals and later proof qualification.
+This is an unexecuted source-only successor; original introduction was on `8cf1cf907495b8c0efc79de41d24de01717f10e3`. It adds five control/document leaves. The original R5 producer controller, f466 producer, a82 ownership guard, native 884 source, dependency locks, prepared inputs, and product tests remain unchanged. Root owns all staging, current observations, separate phase admissions, actual terminals and later proof qualification.
 
 ## Closed scope
 
@@ -47,7 +47,7 @@ All three phases hold, in this order, the exact existing locks:
 
 The locks are opened without creation and acquired nonblocking. Their retained device/inode and UID501 identity are checked after acquisition, before mutations and at the final observation. They remain held through final receipt persistence. Their original source/runtime semantics remain unchanged; no synthetic lease is produced.
 
-The original signed-UID `process_snapshot`, `process_identity`, `bounded_timeout` and `require_time` bodies are copied byte-exact from the reviewed a82 guard. A new observation must find none of the 181 exact historical R4 PID/UID/start identities still present. A reused PID with a different start identity is not claimed as owned. No process is signalled. A separate exact-slice `lsof -nP -F pfn +D` must exit 1 with empty stdout and stderr. Errors, warnings, timeout or any handle cause refusal. This is a sampled named-scope no-handle result, not a global absence claim or a guarantee against future noncooperating writers.
+The original signed-UID `process_snapshot`, `process_identity`, `bounded_timeout` and `require_time` bodies are copied byte-exact from the reviewed a82 guard. A new observation must find none of the 181 exact historical R4 PID/UID/start identities still present. A reused PID with a different start identity is not claimed as owned. No process is signalled. The separate full-slice exact-path lsof batches described below must each exit 1 with empty stdout and stderr, with complete no-follow membership/identity equality before and after. Errors, warnings, timeout or any handle cause refusal. This is a sampled named-scope no-handle result, not a global absence claim or a guarantee against future noncooperating writers.
 
 ## Preservation and partial-failure custody
 
@@ -81,20 +81,34 @@ where `G0` is the fully charged existing ROOT and input/output usage. Removing `
 
 `BASE` is `/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor`.
 
-Root may separately stage the exact controller and source spec in fresh `BASE/r4-compiler-tmp-control-v1`, plus exact source reviews at `proofs/root-source-review.json` and `proofs/independent-source-review.json`. No staging is authorized by these templates. Preserve the existing 41 originals. Stage the exact three R5 reuse proof copies named in `source-spec.json` in `managed-complete-884-producer-input-r5/reuse-proofs`; these are proof copies, not rewrites of original receipts.
+Root may separately stage the exact controller and source spec in fresh `BASE/r4-compiler-tmp-control-v2`, plus exact source reviews at `proofs/root-source-review.json` and `proofs/independent-source-review.json`. No staging is authorized by these templates. Preserve the existing 41 originals. Stage the exact three R5 reuse proof copies named in `source-spec.json` in `managed-complete-884-producer-input-r5/reuse-proofs`; these are proof copies, not rewrites of original receipts.
 
-For each phase, root fills only that fresh `BASE/r4-compiler-tmp-input-v1/{phase}.admission.json`, with the exact controller/spec/review pins, genuine current timestamps and the relevant exact prior-result pin. Future reviews, admissions and observations are null in the source templates. Use the already pinned normal-m1 Python interpreter, cwd `BASE` outside the slice, and the sole command:
+For each phase, root fills only that fresh `BASE/r4-compiler-tmp-input-v2/{phase}.admission.json`, with the exact controller/spec/review pins, genuine current timestamps and the relevant exact prior-result pin. Future reviews, admissions and observations are null in the source templates. Use the already pinned normal-m1 Python interpreter, cwd `BASE` outside the slice, and the sole command:
 
 ```text
-<original pinned Python> BASE/r4-compiler-tmp-control-v1/retire_and_map_r4_tmp.py --admission BASE/r4-compiler-tmp-input-v1/{phase}.admission.json
+<original pinned Python> BASE/r4-compiler-tmp-control-v2/retire_and_map_r4_tmp.py --admission BASE/r4-compiler-tmp-input-v2/{phase}.admission.json
 ```
 
-Fresh output is exactly `BASE/r4-tmp-{phase}-v1`. Root verifies both output files and the actual terminal before deciding the next separate phase. No automatic command sequence is supplied.
+Fresh output is exactly `BASE/r4-tmp-{phase}-v2`. Root verifies both output files and the actual terminal before deciding the next separate phase. No automatic command sequence is supplied.
 
 After an actual successful retirement, root may write the separate retirement qualification at the exact R5 `reuse-proofs/r4-temporary-retirement-root-review.json`. After an actual successful rename/postcheck, root may qualify the returned mapping candidate and the current 25-file inventory. `root-proof-templates.json` preserves the exact required R5 schemas and target paths with null authority/actual fields. The root-qualified mapping is written and hashed before its digest is put in the prepared inventory. The inventory's `observedUTC` retains the genuine observation time and must be no more than 900 seconds old when original R5 reads it; no timestamp refresh is allowed.
 
-This source preparation has no actual Mac observation, retirement, rename, recovery release, producer rerun, Apple artifact, UIKit or application acceptance.
+This successor has no actual v2 Mac observation, retirement, rename, recovery release, producer rerun, Apple artifact, UIKit or application acceptance. The failed original v1 observation is preserved below.
 
 ## Exact-integer source correction
 
 The retained 16df source is blocked because its JavaScript metadata projection rounded 40 of the 41 nanosecond timestamps. This child copies all 41 dictionaries directly from the exact 37,022-byte d39e custody JSON using Python integer parsing and serialization. The full strict dictionary equality, every function body, all original inputs and the node ceiling remain unchanged. No controller was executed and no original receipt was rewritten.
+
+## Retained v1 observation failure and exact-path successor
+
+The original a9be v1 observe invocation ran once and failed on recursive lsof +D after its unchanged ten-second timeout. Its raw result is 23,254 bytes, SHA256 9939cc651ec94ae9b1470ec8c265fbe672b1220471fd9355154c14ab7231ce72. All three locks and the protected-before 41/25 checks completed; mutationStarted=false, unlink/rmdir counts zero and renameCompleted=false remain original facts. The failure is not relabeled and its v1 input, output and control paths are retained.
+
+This unexecuted child of a9beac72a342e5f22049fc29c08fca17ec735503 changes only the named handle check and necessary v2 paths/controller pins. It uses /usr/sbin/lsof -nP -Fpcfn -- <paths> from the successful original old-eight metadata collector. That separate retained 80-node observation used collector SHA256 2ec1467444473607d1a49dfa6ab5123a1fd6b14ccfb294201e5472c9dfef8883 and result133265/36d995729cc3805a847e125341d511a5f54ba9231f6170598fd111e668233f60; its lsof exited1 in0.14424179191701114s with empty stdout and stderr. These historical facts establish the command form only, not performance, current handles or success for this different slice.
+
+The unchanged no-follow tree_rows enumerates every member of the entire current slice before lsof. The maximum is4,224 descendants plus the slice root (4,096+128+1); no file or directory is skipped. This does not enlarge the separately enforced4,096-node temporary-tree ceiling. Batches contain at most80 paths and at most32,768 argv bytes including all argument terminators and the fixed command. Their flattened path list must equal the complete inventory exactly.
+
+Every batch retains the original ten-second maximum clipped to the single remaining work deadline, one-MiB output guard, and strict exit1/empty stdout/empty stderr predicate. There is no fallback, recursive lsof, skipped batch, retry or fresh time allowance. Original120-second total and15-second receipt reserve remain unchanged. Incomplete work fails without claiming complete observation.
+
+After all batches, the same full no-follow inventory must equal every original metadata row; the root's complete metadata must also remain equal. The receipt retains path/file/directory counts, exact pre/post membership digests, root metadata and each batch's path digest, count, argv bytes and actual duration. It does not duplicate large tree rows into safety records. This is a complete sampled membership/identity fence, not an atomic global census or a guarantee against future writers. Original process_snapshot and exact PID/UID/start exclusion remain byte-identical.
+
+All phases use fresh r4-compiler-tmp-control-v2, r4-compiler-tmp-input-v2 and r4-tmp-{phase}-v2 paths. Prior observe/retire joins use only those v2 outputs. The original a9be source spec, all41 lossless dictionaries,25 prepared requirements,three lock identities,temporary bounds,action journal,mutation logic,root-proof schemas and R5 intake are unchanged. No wrapper family or execution path is added. Future reviews,grants,clocks and actual v2 results remain unfilled. No controller import,test or Mac action occurred during this source preparation.

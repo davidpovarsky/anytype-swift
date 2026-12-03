@@ -24,13 +24,15 @@ ROOT = Path('/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3'
 SLICE = ROOT / 'slices/simulator'
 RETAINED = ROOT / 'slices/simulator-r4-failed'
 TMP = SLICE / 'tmp'
-CONTROL = BASE / 'r4-compiler-tmp-control-v1'
-INPUT = BASE / 'r4-compiler-tmp-input-v1'
+CONTROL = BASE / 'r4-compiler-tmp-control-v2'
+INPUT = BASE / 'r4-compiler-tmp-input-v2'
 SPEC_SHA256 = '36fb01f05e2b05f90a4d90e0b4440be4174497fcf4b3e1dff58f5b52cd70c4b6'
 PHASES = ('observe', 'retire', 'map')
 OBSERVATION_ENV = {'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LC_ALL': 'C'}
 MAX_JSON = 8 * 1024 * 1024
 MAX_NODES = 4096
+MAX_LSOF_PATHS = 80
+MAX_LSOF_ARG_BYTES = 32768
 RECEIPT_RESERVE = 15
 STOP = {'signal': None}
 
@@ -234,15 +236,59 @@ def no_handles_and_lineage(known, slice_path, deadline):
     current = process_snapshot(deadline)
     live = [r for r in known if r['pid'] in current and process_identity(current[r['pid']]) == process_identity(r)]
     require(not live, 'original-producer-identity-still-present')
-    # Exit 1 with genuinely empty stdout AND stderr is the only accepted no-handle result.
-    p = subprocess.run(['/usr/sbin/lsof', '-nP', '-F', 'pfn', '+D', str(slice_path)],
-                       stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                       timeout=bounded_timeout(deadline, 10), env=OBSERVATION_ENV)
+    # Enumerate the whole closed slice without following links. Every directory,
+    # regular file and the slice root itself is submitted to the exact-path lsof
+    # form already used by the original successful 80-node metadata collector.
+    root_before = metadata(canonical(slice_path, True))
+    before = tree_rows(slice_path, deadline, MAX_NODES + 128)
+    require(metadata(canonical(slice_path, True)) == root_before, 'slice-root-changed-during-handle-inventory')
+    paths = [str(slice_path)] + [str(slice_path / row['relativePath']) for row in before]
+    require(len(paths) == len(set(paths)) == len(before) + 1 and
+            len(paths) <= MAX_NODES + 128 + 1, 'complete-bounded-slice-handle-membership-required')
+    prefix = ['/usr/sbin/lsof', '-nP', '-Fpcfn', '--']
+    prefix_bytes = sum(len(os.fsencode(arg)) + 1 for arg in prefix)
+    batches, batch, argument_bytes = [], [], prefix_bytes
+    for path in paths:
+        check(deadline)
+        size = len(os.fsencode(path)) + 1
+        require(prefix_bytes + size <= MAX_LSOF_ARG_BYTES, 'single-handle-path-argument-bound')
+        if batch and (len(batch) == MAX_LSOF_PATHS or argument_bytes + size > MAX_LSOF_ARG_BYTES):
+            batches.append((batch, argument_bytes))
+            batch, argument_bytes = [], prefix_bytes
+        batch.append(path)
+        argument_bytes += size
+    if batch:
+        batches.append((batch, argument_bytes))
+    require([path for batch, unused in batches for path in batch] == paths,
+            'no-skipped-or-duplicated-handle-paths')
+    observations = []
+    for number, (batch, argument_bytes) in enumerate(batches):
+        check(deadline)
+        require(1 <= len(batch) <= MAX_LSOF_PATHS and argument_bytes <= MAX_LSOF_ARG_BYTES,
+                'closed-handle-batch-bound')
+        began = time.monotonic()
+        p = subprocess.run(prefix + batch, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                           timeout=bounded_timeout(deadline, 10), env=OBSERVATION_ENV)
+        check(deadline)
+        require(len(p.stdout) + len(p.stderr) <= 1 << 20, 'lsof-output-bound')
+        # The existing no-handle predicate is unchanged for every batch.
+        require(p.returncode == 1 and p.stdout == b'' and p.stderr == b'',
+                'handles-or-incomplete-handle-observation:batch-' + str(number))
+        observations.append({'batch': number, 'pathCount': len(batch), 'argvBytes': argument_bytes,
+                             'pathsSHA256': digest(batch), 'seconds': time.monotonic() - began,
+                             'exitCode': 1, 'stdoutBytes': 0, 'stderrBytes': 0})
+    after = tree_rows(slice_path, deadline, MAX_NODES + 128)
+    root_after = metadata(canonical(slice_path, True))
+    require(before == after and root_before == root_after, 'complete-slice-handle-membership-or-identity-changed')
     check(deadline)
-    require(len(p.stdout) + len(p.stderr) <= 1 << 20, 'lsof-output-bound')
-    require(p.returncode == 1 and p.stdout == b'' and p.stderr == b'', 'handles-or-incomplete-handle-observation')
     return {'observedUTC': utc(), 'knownOriginalIdentities': len(known), 'matchingLiveIdentities': [],
-            'handleScope': str(slice_path), 'lsofExitCode': 1, 'stdoutBytes': 0, 'stderrBytes': 0,
+            'handleScope': str(slice_path), 'handleMode': 'EXACT_PATH_BATCHES_COMPLETE_SLICE',
+            'handlePathCount': len(paths), 'fileCount': sum(r['kind'] == 'file' for r in before),
+            'directoryCountIncludingRoot': 1 + sum(r['kind'] == 'directory' for r in before),
+            'sliceRootMetadata': root_before,
+            'membershipBeforeSHA256': digest(before), 'membershipAfterSHA256': digest(after),
+            'completeMembershipAndIdentityFence': True, 'lsofBatches': observations,
+            'lsofExitCode': 1, 'stdoutBytes': 0, 'stderrBytes': 0,
             'globalNoProcessClaim': False, 'futureNoHandleGuarantee': False}
 
 
@@ -495,7 +541,7 @@ def main():
         pinned_json(admission[name], deadline, CONTROL / 'proofs' / leaf, True)
     require(all(metadata(canonical(ROOT, True))[k] == v for k, v in spec['historicalRoot'].items()),
             'original-native-root-identity-changed')
-    output = BASE / ('r4-tmp-' + phase + '-v1')
+    output = BASE / ('r4-tmp-' + phase + '-v2')
     canonical(BASE, True)
     require(not os.path.lexists(output), 'fresh-one-use-output-required-no-retry')
     output.mkdir(mode=0o700)
@@ -532,7 +578,7 @@ def main():
             if phase == 'observe':
                 require(admission['priorObservation'] is None, 'observation-has-no-predecessor')
             else:
-                previous = pinned_json(admission['priorObservation'], deadline, BASE / 'r4-tmp-observe-v1/result.json', True)
+                previous = pinned_json(admission['priorObservation'], deadline, BASE / 'r4-tmp-observe-v2/result.json', True)
                 require(previous.get('state') == 'OBSERVED_ONLY_REQUIRES_ROOT_REVIEW' and previous.get('phase') == 'observe' and
                         previous.get('errors') == [] and previous.get('controllerSignal') is None and
                         previous.get('controller') == self_pin and previous.get('sourceSpec') == admission['sourceSpec'] and
@@ -544,7 +590,7 @@ def main():
                 require(not os.path.lexists(TMP), 'temporary-root-survived')
         else:
             require(admission['priorObservation'] is None and not os.path.lexists(TMP), 'map-only-after-tmp-absent')
-            previous = pinned_json(admission['priorRetirement'], deadline, BASE / 'r4-tmp-retire-v1/result.json', True)
+            previous = pinned_json(admission['priorRetirement'], deadline, BASE / 'r4-tmp-retire-v2/result.json', True)
             require(previous.get('state') == 'RETIRED_ONLY_REQUIRES_ROOT_REVIEW' and previous.get('errors') == [] and
                     previous.get('controllerSignal') is None and previous.get('controller') == self_pin and
                     previous.get('sourceSpec') == admission['sourceSpec'] and previous.get('renameCompleted') is False and
