@@ -1,0 +1,16 @@
+{
+  "schema": "pinkha-authoring-controller-controls/1",
+  "startedAt": 1796340704.688413,
+  "originalSource": "c2ab7fbb5b3e932f7a50cad0baf203903d54f428",
+  "originalBlob": "ebd14014bfbffe0698bec2772899726bd018a325",
+  "candidateBlob": "e796d7b865af04486b731e8812637fb00668b838",
+  "testBlob": "3578efcbcf3c57a5caa4c7a58f679b379d17c840",
+  "dependencyFiles": 67,
+  "dependenciesBytes": 958968,
+  "python": "Python 3.12.16",
+  "prior": "R1/R2 import failures retained; source checkout is sparse and NativeDerived working files absent. R3 reuses original exact Git objects in isolated evidence dependency directory. No mocks or assertions changed.",
+  "scope": "Controller source/plan controls only; no App/native/UI execution.",
+  "exit": 1,
+  "finishedAt": 1796340712.05988,
+  "log": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-final02-20261203/evidence/authoring-controller/r2/test_authoring_selection.py\", line 18, in <module>\n    original = load(\"original_wave15\", original_path)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/builds/pinkha-final02-20261203/evidence/authoring-controller/r2/test_authoring_selection.py\", line 15, in load\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 999, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/Users/m1/builds/pinkha-final02-20261203/source/Tools/PinkhaSimulatorGate/run_wave15_acceptance.py\", line 26, in <module>\n    import shared_editor_existing_build\n  File \"/Users/m1/builds/pinkha-final02-20261203/source/Tools/PinkhaSimulatorGate/shared_editor_existing_build.py\", line 19, in <module>\n    import run_host_tests as host\nModuleNotFoundError: No module named 'run_host_tests'\n"
+}

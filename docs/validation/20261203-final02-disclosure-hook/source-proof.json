@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "kind": "Original native disclosure source receipt",
+  "sourceCommit": "8fcff34cc736edf725ac996c63d96d10dacff039",
+  "upstream": {
+    "repository": "anyproto/anytype-swift",
+    "commit": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "blob": "d825db1fa99d1d85385f3038df23883f51877a4a"
+  },
+  "protectedBaseline": {
+    "commit": "586c98bcc17dee425664224e508fc0e8df277678",
+    "blob": "304aaa7f19f7f05e62ffe437e53c167e5cadfe62"
+  },
+  "authorization": {
+    "asanaRequest": "1221151435791620",
+    "reservation": "1221151733240233",
+    "apiHandoff": "1221152280749626",
+    "owner": "User original-editor instruction and root one-file assignment"
+  },
+  "product": {
+    "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+    "classification": "UPSTREAM_OWNED narrow existing-action exposure",
+    "beforeBlob": "5a2f688d3293f048e3279b7dd0bdbc252a71286c",
+    "afterBlob": "665b5645e418c533cf065753bbd12d82eead5b8a",
+    "beforeSHA256": "fbf913917a330a127d6e9dc54a7d2eaa254256939c64df6a0d749d9af7842b20",
+    "afterSHA256": "f3f82103699f7aa1f5f9d7234eb5265438ed6ecb3af290da09e53d411b34f5c4",
+    "beforeBytes": 10910,
+    "afterBytes": 11836,
+    "addedLines": 20,
+    "removedLines": 0
+  },
+  "api": {
+    "signature": "@MainActor @discardableResult func pinkhaSetDisclosureExpanded(_ expanded: Bool) -> Bool",
+    "meaning": "Idempotent desired native expansion state; original action only when needed, followed by current isToggled readback.",
+    "callerOwns": [
+      "Mounted account/document/owner/window and cancellation checks",
+      "Ancestor traversal",
+      "Waiting for actual rendered row before original revealBlock"
+    ],
+    "doesNotProve": [
+      "Rendered visibility",
+      "Navigation completion",
+      "Native save acknowledgement"
+    ]
+  },
+  "sourceControls": {
+    "inputBlobIdentities": "PASS",
+    "inverseRecoversImmediateParentBytes": "PASS",
+    "singleAdditiveMethod": "PASS",
+    "oneOriginalToggleDispatch": "PASS",
+    "noConfigurationOrCursorConsumption": "PASS",
+    "retainedMappingRows": 163,
+    "unchangedOtherMappingRows": 162,
+    "topLevelMapMetadataUnchanged": "PASS"
+  },
+  "sourceMapping": {
+    "previousDeclaredReplacementBlob": "7c7e18d3ea54eec5ba889d2f726d18e67e5eeec8",
+    "immediateParentBlob": "5a2f688d3293f048e3279b7dd0bdbc252a71286c",
+    "newReplacementBlob": "665b5645e418c533cf065753bbd12d82eead5b8a",
+    "qualification": "Inherited provider changes retained; no new runtime qualification."
+  },
+  "dependencies": {
+    "currentHandlerBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49",
+    "leadingStylesBlob": "3b7c227ff5be0b99cd7005593f37b60f44453383",
+    "actionsBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0",
+    "isToggledStorageBlob": "2d3a8a25f89be442ad39bed5c04410e26af5ef27"
+  },
+  "independentReview": {
+    "agent": "/root/rtl_original_ui",
+    "scope": "Read-only current method and actual bae handler; no obvious Swift/native routing issue; no typecheck/runtime claim."
+  },
+  "validation": {
+    "nativeTypecheck": "NOT_RUN",
+    "originalApp": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "SDKBuild": "NOT_RUN",
+    "screenshots": "NOT_RUN",
+    "remaining": [
+      "Folded/already-expanded toggle and toggle headers",
+      "Refused, empty, removed and non-toggle inputs",
+      "Pending cursor focus retention",
+      "Caller cancellation/rebind/retirement",
+      "Rendered child visibility and original reveal"
+    ]
+  },
+  "rollback": "Remove only exact additive hunk; inverse recovers immediate parent byte-for-byte."
+}

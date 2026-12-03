@@ -196,6 +196,11 @@ public struct AnyNativePropertiesView: View {
                 if !mounted { importedProperties.deactivate() }
             }
             .onAppear { presentation.torah.activatePresentationHost(.properties) }
+            .onChange(of: presentation.torah.isInspectorPending) { _, pending in
+                if !pending {
+                    releasePropertyChildIfAbsent(in: presentation.propertiesPresentationID)
+                }
+            }
             .onDisappear {
                 // Owned child sheets keep this document policy alive.
                 if !presentation.showsProperties {
@@ -252,7 +257,7 @@ public struct AnyNativePropertiesView: View {
         guard let propertiesID = presentation.propertiesPresentationID else { return false }
         return AnyNativeDocumentNavigation.canBeginOwnedPresentation(
             isReserved: propertyChildReservation.isReserved(in: propertiesID),
-            hasInspector: presentation.torah.selection != nil,
+            hasInspector: presentation.torah.selection != nil || presentation.torah.isInspectorPending,
             hasSearch: presentation.torah.isSearchPresented,
             hasNativeChild: presentation.sourceDocumentsTitle != nil || editing != nil || showsCustomization,
             isNavigating: presentation.isNavigating)
@@ -266,6 +271,7 @@ public struct AnyNativePropertiesView: View {
 
     private func releasePropertyChildIfAbsent(in propertiesID: UUID?) {
         guard presentation.torah.selection == nil, !presentation.torah.isSearchPresented,
+              !presentation.torah.isInspectorPending,
               presentation.sourceDocumentsTitle == nil, editing == nil, !showsCustomization else { return }
         propertyChildReservation.release(in: propertiesID, current: presentation.propertiesPresentationID)
     }

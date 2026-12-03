@@ -27,6 +27,7 @@ struct PinkhaResearchWorkspaceView: View {
                     Text(tr("צריך עיון", "Open questions")).tag(2)
                 }
                 .pickerStyle(.segmented)
+                .accessibilityIdentifier("pinkha-research-tabs")
                 .padding(.horizontal)
                 .padding(.vertical, 8)
 
@@ -74,14 +75,17 @@ struct PinkhaResearchWorkspaceView: View {
                             showsSourcePicker = true
                         }
                         .disabled(model.availableSources().filter { $0.kind == .ref }.isEmpty)
+                        .accessibilityIdentifier("pinkha-research-collect")
                         Button(tr("קושיה חדשה", "New question"), systemImage: "questionmark.bubble") {
                             editingQuestion = nil
                             showsQuestionEditor = true
                         }
                         .disabled(model.selectedBlockID() == nil)
+                        .accessibilityIdentifier("pinkha-research-new-question")
                     } label: { Image(systemName: "plus") }
                     .disabled(!model.canEdit() || model.isSaving)
                     .accessibilityLabel(tr("הוספה ללוח", "Add to study board"))
+                    .accessibilityIdentifier("pinkha-research-add")
                 }
             }
             .sheet(isPresented: $showsSourcePicker) {
@@ -185,6 +189,7 @@ struct PinkhaResearchWorkspaceView: View {
         Section {
             Toggle(tr("כולל קושיות שנפתרו", "Include resolved"), isOn: Binding(
                 get: { model.showsResolved }, set: { model.showsResolved = $0 }))
+                .accessibilityIdentifier("pinkha-research-include-resolved")
             if model.filteredQuestions.isEmpty {
                 AnytypeText(tr("אין קושיות פתוחות", "No open questions"), style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
@@ -293,6 +298,7 @@ struct PinkhaResearchWorkspaceView: View {
                                     style: .bodyRegular)
                     }
                     .disabled(!model.canEdit() || model.isSaving)
+                    .accessibilityIdentifier("pinkha-research-source-choice-\(source.id)")
                 }
             }
             .navigationTitle(tr("איסוף מקור", "Collect a source"))

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_NATIVE_NOT_RUN",
+  "baseCommit": "198fb07caa85071a9e80edfa4815a779d5a0789e",
+  "baseTree": "f53af2cb42302c83af43e7834b92a81fd3484330",
+  "producerCommit": "1c9ee5738b18ebf810918213bbf82b788ff0a091",
+  "actualSharedSessionBlob": "03876d6128115943ed547b1daab713a555a23960",
+  "actualAPI": "public var isInspectorPending: Bool { isPreparingInspector || pendingInspectorPresentation != nil }",
+  "productPath": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativePropertiesView.swift",
+  "preimage": {
+    "blob": "97d15906e47a0391b1fba515cf6ec366784224f8",
+    "sha256": "d08a769ff83c5fb0c64f12d21e2d098107db331c387619a21cfa64692057628c",
+    "bytes": 28673
+  },
+  "result": {
+    "blob": "1a2b70120690782f515290a75b4c1bc749a11966",
+    "sha256": "22c4f3625495beca16aa3ef874ab95ae8c0592ef235d8eeef9d338248d896712",
+    "bytes": 29003
+  },
+  "verification": {
+    "actualAPIRead": true,
+    "preimageMatchesShared198": true,
+    "exactHunks": 3,
+    "inverseWholeFileByteEqual": true,
+    "swiftCompilation": "NOT_RUN",
+    "nativeUI": "NOT_RUN"
+  },
+  "inverses": [
+    {
+      "remove": "            hasInspector: presentation.torah.selection != nil || presentation.torah.isInspectorPending,",
+      "restore": "            hasInspector: presentation.torah.selection != nil,"
+    },
+    {
+      "remove": "        guard presentation.torah.selection == nil, !presentation.torah.isSearchPresented,\n              !presentation.torah.isInspectorPending,\n              presentation.sourceDocumentsTitle == nil, editing == nil, !showsCustomization else { return }",
+      "restore": "        guard presentation.torah.selection == nil, !presentation.torah.isSearchPresented,\n              presentation.sourceDocumentsTitle == nil, editing == nil, !showsCustomization else { return }"
+    },
+    {
+      "remove": "            .onAppear { presentation.torah.activatePresentationHost(.properties) }\n            .onChange(of: presentation.torah.isInspectorPending) { _, pending in\n                if !pending {\n                    releasePropertyChildIfAbsent(in: presentation.propertiesPresentationID)\n                }\n            }\n            .onDisappear {",
+      "restore": "            .onAppear { presentation.torah.activatePresentationHost(.properties) }\n            .onDisappear {"
+    }
+  ],
+  "retained": [
+    "propertiesPresentationID reservation ABA ownership",
+    "actual Sheet onDismiss handlers",
+    "existing original model and writable property/Type controls",
+    "C14 imported value source, resolver and cancellation",
+    "same original Inspector and Search presentation layer"
+  ],
+  "requiredRuntimeCoverage": [
+    "During actual source preparation, a second property child cannot open.",
+    "A preparation failure/cancellation with no actual child releases only the current Properties reservation.",
+    "Search closing while pendingInspectorPresentation exists retains the reservation through the actual Inspector handoff.",
+    "A retired Properties presentation cannot release the reopened presentation's reservation."
+  ]
+}
