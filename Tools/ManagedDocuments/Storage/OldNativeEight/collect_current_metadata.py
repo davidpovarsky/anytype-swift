@@ -24,7 +24,7 @@ import sys
 import time
 
 sys.dont_write_bytecode = True
-SPEC_SHA256 = "1d191a861d730b82b09552f737659af04afcafcd758980bb7f2a0c1ba7aa59ce"
+SPEC_SHA256 = "f19c06c0c034ac2edaee24743df5b6b9d7b95bd0a545434150c302e594758c17"
 BASE = Path("/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor")
 OUTPUT = BASE / "old-native-eight-current-inventory-r1"
 MAINTENANCE_LOCK = Path("/Users/m1/caches/.scaleway-cache-maintenance.lock")
@@ -83,6 +83,52 @@ def identity(s):
             s.st_size, s.st_mtime_ns, s.st_ctime_ns, s.st_flags)
 
 
+def read_xattrs(path, deadline, xattr_budget):
+    # Exact installed Darwin sys/xattr.h: ssize_t, position uint32, NOFOLLOW 1.
+    # This is a read-only libc API; Python os xattr functions are absent here.
+    library = ctypes.CDLL("/usr/lib/libSystem.B.dylib", use_errno=True)
+    listing = library.listxattr
+    listing.argtypes = [ctypes.c_char_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
+    listing.restype = ctypes.c_ssize_t
+    reading = library.getxattr
+    reading.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_void_p,
+                        ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
+    reading.restype = ctypes.c_ssize_t
+    encoded = os.fsencode(path)
+    budget(deadline)
+    size = listing(encoded, None, 0, 1)
+    require(0 <= size <= 32 * 128, "xattr-name-list-unavailable-or-bound:" + str(ctypes.get_errno()))
+    if size == 0:
+        budget(deadline)
+        return {}
+    names_buffer = ctypes.create_string_buffer(size)
+    budget(deadline)
+    got = listing(encoded, names_buffer, size, 1)
+    require(got == size, "xattr-name-list-changed-or-unavailable:" + str(ctypes.get_errno()))
+    raw = names_buffer.raw
+    require(raw.endswith(b"\0"), "xattr-name-list-terminator")
+    names = raw[:-1].split(b"\0")
+    require(len(names) <= 32 and len(set(names)) == len(names) and
+            all(0 < len(name) <= 127 for name in names), "xattr-name-count-or-length")
+    attrs = {}
+    for name in sorted(names):
+        budget(deadline)
+        value_size = reading(encoded, name, None, 0, 0, 1)
+        require(0 <= value_size <= 65536, "xattr-value-unavailable-or-bound:" + str(ctypes.get_errno()))
+        xattr_budget["bytes"] += value_size
+        require(xattr_budget["bytes"] <= MAX_XATTR_BYTES, "xattr-total-byte-bound")
+        value_buffer = ctypes.create_string_buffer(max(1, value_size))
+        budget(deadline)
+        value_got = reading(encoded, name, value_buffer, value_size, 0, 1)
+        require(value_got == value_size, "xattr-value-changed-or-unavailable:" + str(ctypes.get_errno()))
+        value = value_buffer.raw[:value_size]
+        attrs[os.fsdecode(name)] = {"nameBytesBase64": base64.b64encode(name).decode("ascii"),
+                                   "bytes": len(value), "sha256": hashlib.sha256(value).hexdigest(),
+                                   "base64": base64.b64encode(value).decode("ascii")}
+    budget(deadline)
+    return attrs
+
+
 def node(path, expected, deadline, xattr_budget):
     budget(deadline)
     before = path.lstat()
@@ -99,25 +145,19 @@ def node(path, expected, deadline, xattr_budget):
     if kind != "directory":
         require(before.st_size == expected["bytes"] and content_hash == expected["sha256"],
                 "original-member-size-or-hash-changed:" + str(path))
-        if expected.get("mode") is not None:
-            require(stat.S_IMODE(before.st_mode) == expected["mode"], "original-member-mode-changed:" + str(path))
+        expected_mode = expected.get("observedMode") if kind == "symlink" else expected.get("mode")
+        if expected_mode is not None:
+            require(stat.S_IMODE(before.st_mode) == expected_mode, "current-member-mode-changed:" + str(path))
+        if kind == "symlink":
+            require(before.st_gid == expected["observedGID"], "current-link-group-changed:" + str(path))
         require(target == expected.get("target"), "original-relative-link-changed:" + str(path))
-    attrs = {}
-    names = sorted(os.listxattr(path, follow_symlinks=False))
-    require(len(names) <= 32, "xattr-count-bound")
-    for name in names:
-        budget(deadline)
-        require(len(name.encode()) <= 256, "xattr-name-bound")
-        value = os.getxattr(path, name, follow_symlinks=False)
-        xattr_budget["bytes"] += len(value)
-        require(len(value) <= 65536 and xattr_budget["bytes"] <= MAX_XATTR_BYTES, "xattr-byte-bound")
-        attrs[name] = {"bytes": len(value), "sha256": hashlib.sha256(value).hexdigest(),
-                       "base64": base64.b64encode(value).decode("ascii")}
+    attrs = read_xattrs(path, deadline, xattr_budget)
     birth = birthtime_ns(path)
     after = path.lstat()
     require(identity(before) == identity(after), "node-changed-during-observation:" + str(path))
     return {"path": str(path), "kind": kind, "device": before.st_dev, "inode": before.st_ino,
             "uid": before.st_uid, "gid": before.st_gid, "mode": stat.S_IMODE(before.st_mode),
+            "archiveSerializedMode": expected.get("mode"),
             "nlink": before.st_nlink, "bytes": before.st_size, "allocatedBytes": before.st_blocks * 512,
             "mtimeNS": before.st_mtime_ns, "ctimeNS": before.st_ctime_ns, "birthtimeNS": birth,
             "atimeBeforeReadNS": before.st_atime_ns, "flags": before.st_flags,
@@ -281,7 +321,10 @@ def main():
         now = MAINTENANCE_LOCK.lstat()
         require((now.st_dev, now.st_ino) == (lock_stat.st_dev, lock_stat.st_ino),
                 "maintenance-lock-path-replaced")
-        result["allOriginalFileLinkBodiesAndModesMatched"] = True
+        result["allOriginalFileLinkBodiesMatched"] = True
+        result["allOriginalRegularFileModesMatched"] = True
+        result["allCurrentSymlinkModesMatched"] = True
+        result["symlinkArchiveModesAreSerializationOnly"] = True
         result["allEightCurrentMembershipsMatched"] = True
         result["state"] = "PASS_CURRENT_METADATA_AND_NO_OBSERVED_HANDLES_ONLY"
     except BaseException as error:

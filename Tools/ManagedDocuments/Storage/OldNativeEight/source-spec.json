@@ -135,6 +135,8 @@
             "bytes": 24,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "2e7459ad2a0fe8f04a961c353c2c65f76a7081836ad76265c47e0cc08ed0a737",
             "target": "Versions/Current/Headers"
           },
@@ -142,6 +144,8 @@
             "bytes": 20,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "b4bf8183bf5fff9d3f1aa2e5bb22be2851c1a8b05616cda7b1b3217a14cb833d",
             "target": "Versions/Current/Lib"
           },
@@ -149,6 +153,8 @@
             "bytes": 24,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "5654ed24a88b2873ef353738bc450794670107f7d13295c2e63f6affd4eb2fd8",
             "target": "Versions/Current/Modules"
           },
@@ -156,6 +162,8 @@
             "bytes": 26,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "59991b51b8ee15b59f07ec45942957a4ce90494257766964f5df60b7c7998e42",
             "target": "Versions/Current/Resources"
           },
@@ -241,6 +249,8 @@
             "bytes": 1,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
             "target": "A"
           }
@@ -379,6 +389,8 @@
             "bytes": 24,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "2e7459ad2a0fe8f04a961c353c2c65f76a7081836ad76265c47e0cc08ed0a737",
             "target": "Versions/Current/Headers"
           },
@@ -386,6 +398,8 @@
             "bytes": 20,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "b4bf8183bf5fff9d3f1aa2e5bb22be2851c1a8b05616cda7b1b3217a14cb833d",
             "target": "Versions/Current/Lib"
           },
@@ -393,6 +407,8 @@
             "bytes": 24,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "5654ed24a88b2873ef353738bc450794670107f7d13295c2e63f6affd4eb2fd8",
             "target": "Versions/Current/Modules"
           },
@@ -400,6 +416,8 @@
             "bytes": 26,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "59991b51b8ee15b59f07ec45942957a4ce90494257766964f5df60b7c7998e42",
             "target": "Versions/Current/Resources"
           },
@@ -485,6 +503,8 @@
             "bytes": 1,
             "kind": "symlink",
             "mode": 511,
+            "observedGID": 20,
+            "observedMode": 493,
             "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
             "target": "A"
           }
@@ -496,6 +516,20 @@
       "sourceManifestSHA256": "f25296bad3cd81466cc809f1267abc40297132549a050f63a215f1fd9e0eb8f8"
     }
   ],
+  "currentSymlinkModeObservation": {
+    "bytes": 3374,
+    "collectorInvocations": 0,
+    "mutations": 0,
+    "path": "/workspace/scratch/0b786099f86d/pro02-control/eight_inventory_portability_actual.json",
+    "sha256": "b983a135e1ffb40b1568bb025ff25c323ad419e0fc44f446ccf9f1f943a6ca84"
+  },
+  "darwinXattrHeaderObservation": {
+    "bytes": 2691,
+    "headerBytes": 3335,
+    "headerSHA256": "60e1518429a9df2501dbec28b09642cc3a67cf1508bef0c6d8e9c1de3e1ef408",
+    "path": "/workspace/scratch/0b786099f86d/pro02-control/darwin_xattr_header_usage_actual.json",
+    "sha256": "4ad30fac6faecff8e6855ed45b9d939e6ffd3b7e7ad4094f5f70e971ae452fc6"
+  },
   "encryptedIndex": {
     "bytes": 1812,
     "path": "/mnt/development/projects/evidence/pro02-owned-native-storage-candidates-20261203/encrypted-custody-r1/index.json",
@@ -519,7 +553,7 @@
     "path": "/mnt/development/projects/evidence/pro02-owned-native-storage-candidates-20261203/google-framework-restore-r1/result.json",
     "sha256": "5acd16889c96278efc25fad48c64e8e56d026d48bf5d49c019032acaa47b3a89"
   },
-  "restorationLimit": "The existing encrypted ZIPs preserve recorded file/link modes, member bytes and relative link targets; original directory/xattr/ACL metadata is not in those old ZIPs. This collector observes that missing metadata privately without granting restoration or retirement qualification.",
+  "restorationLimit": "The existing encrypted ZIPs preserve recorded file/link modes, member bytes and relative link targets; original directory/xattr/ACL metadata is not in those old ZIPs. This collector observes that missing metadata privately without granting restoration or retirement qualification. ZIP symlink mode0777 is serialization provenance; all ten actually observed original Mac links are0755. Recovery of current metadata must preserve0755 without modifying original links.",
   "retentionProtected": [
     "all four enclosing original producer roots except the exact eight candidate children",
     "every parent native-dependencies.tar.gz",

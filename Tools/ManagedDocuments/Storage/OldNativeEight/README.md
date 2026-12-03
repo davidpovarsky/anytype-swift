@@ -44,8 +44,10 @@ match that fixed set; extra/missing nodes refuse.
 For each node it captures actual device, inode, UID, GID, nlink, mode, size,
 allocated blocks, mtime/ctime, exact integer creation time, flags, content hash
 or literal link target, and bounded extended-attribute names/values. UID501,
-regular-file/link nlink1, original file/link bodies and recorded modes are
-mandatory. Link traversal stays inside the exact framework. Directories are
+regular-file/link nlink1 and original file/link bodies are mandatory. Regular
+file modes must match the archive. All ten symlinks must match their observed
+current0755 mode and GID20; the archive's0777 serialization mode is retained
+separately and is not substituted for current Mac metadata. Link traversal stays inside the exact framework. Directories are
 observed honestly: the original ZIP does not provide their original modes.
 
 The creation-time getter is the unchanged read-only getter from the root's
@@ -87,7 +89,9 @@ Those actual proofs preserve their built-in retries and explicitly grant no
 Mac retirement.
 
 The Google restore matched forty files, ten relative links, recorded modes,
-sizes and hashes. The older ZIPs did not record directory modes, xattrs or ACLs.
+sizes and hashes. For symlinks, that Google result proves the ZIP's0777 mode,
+while the original Mac links are actually0755. The older ZIPs did not record
+directory modes, xattrs or ACLs.
 This observation closes the *current data collection* gap only. Root must
 preserve any required current metadata in a separately verified encrypted
 recovery companion and qualify its restoration before any later retirement.
@@ -121,3 +125,32 @@ delete, rename, clone, change an ACL/mode or create a runtime admission.
 The future separate eight-path retirement control will consume the exact
 complete recovery proof plus a fresh root-qualified observation/release; it
 is not implemented or authorized by this read-only collector.
+
+## Narrow Darwin portability successor
+
+The prior c1ad source checkpoint remains unexecuted and blocked. Root's actual
+pinned-Python3.12.16 probe (3,374 B / b983a135e1ffb40b1568bb025ff25c323ad419e0fc44f446ccf9f1f943a6ca84)
+found both os.listxattr and os.getxattr absent and all ten current Mac links0755.
+This successor changes only the xattr reader and those explicit symlink mode
+joins; it does not chmod links or rewrite the original archive proofs.
+
+The reader calls the existing Darwin listxattr/getxattr libc symbols with
+XATTR_NOFOLLOW=1. It checks returned sizes before allocating, allows at most
+32 names of at most127 bytes,64KiB per value and512KiB total, retains raw name
+bytes as base64, and refuses any API error or changed-size result. There are
+no setxattr/removexattr calls or fallback commands. Names are those accessible
+to the normal501 process; this is not a claim about inaccessible attributes.
+
+The exact local SDK header observation is2,691 B /
+4ad30fac6faecff8e6855ed45b9d939e6ffd3b7e7ad4094f5f70e971ae452fc6,
+with sys/xattr.h3,335 B /
+60e1518429a9df2501dbec28b09642cc3a67cf1508bef0c6d8e9c1de3e1ef408.
+It confirms the four/six argument signatures, ssize_t return, uint32 position,
+XATTR_NOFOLLOW and XATTR_MAXNAMELEN127. Apple's public API descriptions agree:
+
+- https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/listxattr.2.html
+- https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/getxattr.2.html
+
+Those are source references, not a collector execution. Current metadata
+recovery must separately preserve actual0755 symlink modes as well as the
+recorded timestamps, ownership, ACLs and xattrs before any retirement.
