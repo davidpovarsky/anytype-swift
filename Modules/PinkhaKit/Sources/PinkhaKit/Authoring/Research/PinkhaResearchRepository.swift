@@ -1,0 +1,180 @@
+import Foundation
+import TorahInspectorCore
+
+@MainActor
+public final class PinkhaResearchRepository {
+    public static let basketKey = "pinkha.authoring.basket.v1"
+    public static let questionsKey = "pinkha.authoring.questions.v1"
+    public let spaceID: String
+    public let objectID: String
+    private let store: any PinkhaResearchMetadataStore
+    private let associations: any TorahAssociationRepository
+
+    public init(spaceID: String, objectID: String, store: any PinkhaResearchMetadataStore,
+                associations: any TorahAssociationRepository) throws {
+        guard !spaceID.isEmpty, !objectID.isEmpty else { throw PinkhaResearchError.invalidScope }
+        self.spaceID = spaceID
+        self.objectID = objectID
+        self.store = store
+        self.associations = associations
+    }
+
+    public func sources() async throws -> [PinkhaCollectedSource] {
+        let raw = try await store.read(blockID: objectID, key: Self.basketKey)
+        let stored = try decode([StoredSource].self, raw: raw, empty: [])
+        let canonical = try await associations.listDocumentAssociations(objectId: objectID, spaceId: spaceID)
+        return try stored.compactMap { entry in
+            guard let source = canonical.first(where: { $0.id == entry.associationID }) else { return nil }
+            return try PinkhaCollectedSource(id: entry.id, association: source, excerpt: entry.excerpt,
+                permitsExcerptRetention: entry.excerpt != nil, group: entry.group, collectedAt: entry.collectedAt)
+        }
+    }
+
+    @discardableResult
+    public func collect(_ source: PinkhaCollectedSource) async throws -> PinkhaCollectedSource {
+        let raw = try await store.read(blockID: objectID, key: Self.basketKey)
+        var items = try decode([StoredSource].self, raw: raw, empty: [])
+        let existing = try await sources()
+        if let match = existing.first(where: { $0.representsSameCapture(as: source) }) { return match }
+        let canonical = try await associations.upsertAssociation(source.association,
+            target: .object(objectId: objectID), spaceId: spaceID)
+        items.append(StoredSource(id: source.id, associationID: canonical.id, excerpt: source.excerpt,
+                                  group: source.group, collectedAt: source.collectedAt))
+        try await save(items, blockID: objectID, key: Self.basketKey, expected: raw)
+        return try PinkhaCollectedSource(id: source.id, association: canonical, excerpt: source.excerpt,
+            permitsExcerptRetention: source.excerpt != nil, group: source.group, collectedAt: source.collectedAt)
+    }
+
+    public func removeSource(id: UUID) async throws {
+        let raw = try await store.read(blockID: objectID, key: Self.basketKey)
+        var items = try decode([StoredSource].self, raw: raw, empty: [])
+        guard let index = items.firstIndex(where: { $0.id == id }) else { throw PinkhaResearchError.missingItem }
+        items.remove(at: index)
+        try await save(items, blockID: objectID, key: Self.basketKey, expected: raw)
+    }
+
+    public func moveSource(id: UUID, to destination: Int) async throws {
+        let raw = try await store.read(blockID: objectID, key: Self.basketKey)
+        var items = try decode([StoredSource].self, raw: raw, empty: [])
+        guard let index = items.firstIndex(where: { $0.id == id }),
+              destination >= 0, destination < items.count else { throw PinkhaResearchError.missingItem }
+        items.insert(items.remove(at: index), at: destination)
+        try await save(items, blockID: objectID, key: Self.basketKey, expected: raw)
+    }
+
+    public func groupSource(id: UUID, group: String) async throws {
+        let raw = try await store.read(blockID: objectID, key: Self.basketKey)
+        var items = try decode([StoredSource].self, raw: raw, empty: [])
+        guard let index = items.firstIndex(where: { $0.id == id }) else { throw PinkhaResearchError.missingItem }
+        items[index].group = group
+        try await save(items, blockID: objectID, key: Self.basketKey, expected: raw)
+    }
+
+    public func questions() async throws -> [PinkhaOpenQuestion] {
+        let values: [String: String]
+        if let batch = store as? any PinkhaResearchBatchMetadataStore {
+            values = try await batch.readMetadataForLiveBlocks(key: Self.questionsKey)
+        } else {
+            let liveIDs = try await store.liveBlockIDs()
+            var result: [String: String] = [:]
+            for id in liveIDs.sorted() {
+                try Task.checkCancellation()
+                if let raw = try await store.read(blockID: id, key: Self.questionsKey) { result[id] = raw }
+            }
+            values = result
+        }
+        var items: [PinkhaOpenQuestion] = []
+        var seen = Set<UUID>()
+        for blockID in values.keys.sorted() {
+            for var item in try decode([PinkhaOpenQuestion].self, raw: values[blockID], empty: []) {
+                guard item.spaceID == spaceID, item.objectID == objectID,
+                      item.anchor == nil || item.anchor!.belongsTo(spaceID: spaceID, objectID: objectID) else {
+                    throw PinkhaResearchError.invalidScope
+                }
+                // Native structural edits may carry fields to a new block. The live block is authoritative.
+                item.blockID = blockID
+                if seen.insert(item.id).inserted { items.append(item) }
+            }
+        }
+        return items.sorted {
+            if $0.updatedAt != $1.updatedAt { return $0.updatedAt > $1.updatedAt }
+            return $0.id.uuidString < $1.id.uuidString
+        }
+    }
+
+    public func addQuestion(_ question: PinkhaOpenQuestion) async throws {
+        try validate(question)
+        let liveIDs = try await store.liveBlockIDs()
+        guard liveIDs.contains(question.blockID) else { throw PinkhaResearchError.missingBlock }
+        let raw = try await store.read(blockID: question.blockID, key: Self.questionsKey)
+        var items = try decode([PinkhaOpenQuestion].self, raw: raw, empty: [])
+        guard !items.contains(where: { $0.id == question.id }) else { throw PinkhaResearchError.writeConflict }
+        items.append(question)
+        try await save(items, blockID: question.blockID, key: Self.questionsKey, expected: raw)
+    }
+
+    /// Revision conflict is surfaced; never overwrite another window's edit silently.
+    public func updateQuestion(_ updated: PinkhaOpenQuestion, expected: PinkhaOpenQuestion) async throws {
+        try validate(updated)
+        guard updated.id == expected.id, updated.blockID == expected.blockID else {
+            throw PinkhaResearchError.invalidScope
+        }
+        let raw = try await store.read(blockID: updated.blockID, key: Self.questionsKey)
+        var items = try decode([PinkhaOpenQuestion].self, raw: raw, empty: [])
+        guard let index = items.firstIndex(where: { $0.id == updated.id }) else { throw PinkhaResearchError.missingItem }
+        var current = items[index]
+        current.blockID = expected.blockID
+        guard current == expected else { throw PinkhaResearchError.writeConflict }
+        items[index] = updated
+        try await save(items, blockID: updated.blockID, key: Self.questionsKey, expected: raw)
+    }
+
+    public func removeQuestion(_ expected: PinkhaOpenQuestion) async throws {
+        try validate(expected)
+        let raw = try await store.read(blockID: expected.blockID, key: Self.questionsKey)
+        var items = try decode([PinkhaOpenQuestion].self, raw: raw, empty: [])
+        guard let index = items.firstIndex(where: { $0.id == expected.id }) else { throw PinkhaResearchError.missingItem }
+        var current = items[index]
+        current.blockID = expected.blockID
+        guard current == expected else { throw PinkhaResearchError.writeConflict }
+        items.remove(at: index)
+        try await save(items, blockID: expected.blockID, key: Self.questionsKey, expected: raw)
+    }
+
+    private func validate(_ item: PinkhaOpenQuestion) throws {
+        guard item.spaceID == spaceID, item.objectID == objectID,
+              !item.blockID.isEmpty, !item.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              item.anchor == nil || item.anchor!.belongsTo(spaceID: spaceID, objectID: objectID) else {
+            throw PinkhaResearchError.invalidScope
+        }
+    }
+
+    private struct StoredSource: Codable {
+        let id: UUID
+        let associationID: String
+        let excerpt: TorahSourceTransfer?
+        var group: String
+        let collectedAt: Date
+    }
+
+    private struct Envelope<Value: Codable>: Codable {
+        let version: Int
+        let value: Value
+    }
+
+    private func decode<Value: Codable>(_ type: Value.Type, raw: String?, empty: Value) throws -> Value {
+        guard let raw else { return empty }
+        guard let bytes = raw.data(using: .utf8) else { throw PinkhaResearchError.malformedMetadata }
+        let envelope = try JSONDecoder().decode(Envelope<Value>.self, from: bytes)
+        guard envelope.version == 1 else { throw PinkhaResearchError.unsupportedVersion(envelope.version) }
+        return envelope.value
+    }
+
+    private func save<Value: Codable>(_ value: Value, blockID: String, key: String, expected: String?) async throws {
+        try Task.checkCancellation()
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let raw = String(decoding: try encoder.encode(Envelope(version: 1, value: value)), as: UTF8.self)
+        try await store.compareAndSet(blockID: blockID, key: key, expected: expected, replacement: raw)
+    }
+}

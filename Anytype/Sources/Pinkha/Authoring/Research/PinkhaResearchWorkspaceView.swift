@@ -1,0 +1,314 @@
+import SwiftUI
+import PinkhaKit
+import TorahInspectorCore
+
+/// Presented from the existing editor. Home, Spaces, collections and object types remain native.
+struct PinkhaResearchWorkspaceView: View {
+    @State var model: PinkhaResearchWorkspaceModel
+    @Environment(\.locale) private var locale
+    @State private var tab = 0
+    @State private var showsSourcePicker = false
+    @State private var showsQuestionEditor = false
+    @State private var editingQuestion: PinkhaOpenQuestion?
+    @State private var groupingSource: PinkhaCollectedSource?
+    @State private var showsComparison = false
+
+    private var he: Bool { locale.language.languageCode?.identifier == "he" }
+    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationStack {
+            VStack(spacing: 0) {
+                Picker(tr("תצוגה", "View"), selection: $tab) {
+                    Text(tr("לוח סוגיה", "Study board")).tag(0)
+                    Text(tr("מקורות", "Sources")).tag(1)
+                    Text(tr("צריך עיון", "Open questions")).tag(2)
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+
+                List {
+                    if let error = model.error {
+                        Section {
+                            researchError(error)
+                            Button(tr("נסה שוב", "Retry")) { Task { await model.reload() } }
+                        }
+                    }
+                    if model.isLoading && model.sources.isEmpty && model.questions.isEmpty {
+                        ProgressView().frame(maxWidth: .infinity)
+                    }
+                    if tab == 0 || tab == 1 { sourcesSection }
+                    if tab == 0 || tab == 2 { questionsSection }
+                    if tab == 0 { relatedSection }
+                }
+                .listStyle(.insetGrouped)
+                .searchable(text: $model.searchText, prompt: tr("חיפוש בלוח", "Search this board"))
+                .refreshable {
+                    await model.reload()
+                    await model.reloadRelated(force: true)
+                }
+            }
+            .background(Color.Background.primary)
+            .navigationTitle(tr("לימוד וכתיבה", "Study workspace"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    Button(tr("השוואת מקורות", "Compare sources"), systemImage: "rectangle.split.2x1") {
+                        showsComparison = true
+                    }
+                    .disabled(model.sources.count < 2)
+                    Menu {
+                        Button(tr("איסוף מקור", "Collect a source"), systemImage: "tray.and.arrow.down") {
+                            showsSourcePicker = true
+                        }
+                        .disabled(model.availableSources().filter { $0.kind == .ref }.isEmpty)
+                        Button(tr("קושיה חדשה", "New question"), systemImage: "questionmark.bubble") {
+                            editingQuestion = nil
+                            showsQuestionEditor = true
+                        }
+                        .disabled(model.selectedBlockID() == nil)
+                    } label: { Image(systemName: "plus") }
+                    .disabled(!model.canEdit() || model.isSaving)
+                    .accessibilityLabel(tr("הוספה ללוח", "Add to study board"))
+                }
+            }
+            .sheet(isPresented: $showsSourcePicker) {
+                sourcePicker
+            }
+            .sheet(isPresented: $showsQuestionEditor) {
+                PinkhaResearchQuestionEditor(model: model, expected: editingQuestion)
+            }
+            .sheet(item: $groupingSource) { source in
+                PinkhaResearchGroupEditor(model: model, source: source)
+            }
+            .sheet(isPresented: $showsComparison) {
+                PinkhaSourceComparisonView(sources: model.sources, repository: model.inspectorRepository,
+                                          openSource: model.openSource)
+            }
+            .task { await model.reload() }
+            .task(id: model.activeSource?.id) { await model.reloadRelated() }
+            .accessibilityIdentifier("pinkha-research-workspace")
+        }
+    }
+
+    private var sourcesSection: some View {
+        Section {
+            if !model.groups.isEmpty {
+                Picker(tr("סוגיה", "Topic"), selection: Binding(get: { model.groupFilter }, set: { model.groupFilter = $0 })) {
+                    Text(tr("הכול", "All")).tag("")
+                    ForEach(model.groups, id: \.self) { Text($0).tag($0) }
+                }
+            }
+            if model.filteredSources.isEmpty {
+                AnytypeText(tr("אין מקורות שנאספו", "No collected sources"), style: .bodyRegular)
+                    .foregroundStyle(Color.Text.secondary)
+            }
+            ForEach(model.filteredSources) { source in
+                sourceRow(source)
+                    .contextMenu {
+                        Button(tr("פתיחת מקור", "Open source")) { model.openSource(source.selection) }
+                        Button(tr("איפה כבר כתבתי על זה?", "Where have I written about this?")) {
+                            model.openRelated(source.selection)
+                        }
+                        if source.excerpt != nil {
+                            Button(tr("הוספת ציטוט למסמך", "Insert quote into document")) {
+                                Task { await model.quote(source) }
+                            }.disabled(!model.canEdit())
+                        }
+                        Button(tr("שיוך לסוגיה", "Group by topic")) { groupingSource = source }
+                            .disabled(!model.canEdit())
+                        Button(tr("הזזה למעלה", "Move up")) { Task { await model.move(source, by: -1) } }
+                            .disabled(!model.canEdit() || model.sources.first?.id == source.id)
+                        Button(tr("הזזה למטה", "Move down")) { Task { await model.move(source, by: 1) } }
+                            .disabled(!model.canEdit() || model.sources.last?.id == source.id)
+                        Button(tr("הסרה מהסל", "Remove from basket"), role: .destructive) {
+                            Task { await model.remove(source) }
+                        }.disabled(!model.canEdit())
+                    }
+            }
+        } header: {
+            AnytypeText(tr("המקורות שאספתי", "Collected sources"), style: .caption1Regular)
+        }
+    }
+
+    @ViewBuilder
+    private func sourceRow(_ source: PinkhaCollectedSource) -> some View {
+        let row = Button {
+            model.selectedSourceID = source.id
+            model.openSource(source.selection)
+        } label: {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "text.book.closed")
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    AnytypeText(source.title(prefersHebrew: he), style: .bodyRegular)
+                    if !source.group.isEmpty {
+                        AnytypeText(source.group, style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                    }
+                    if let text = source.excerpt?.text, !text.isEmpty {
+                        AnytypeText(text, style: .caption1Regular).lineLimit(3)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.forward").font(.caption).accessibilityHidden(true)
+            }
+            .foregroundStyle(Color.Text.primary)
+            .padding(.vertical, 4)
+        }
+        .accessibilityIdentifier("pinkha-source-basket-\(source.id.uuidString)")
+        if let excerpt = source.excerpt {
+            row.onDrag { excerpt.itemProvider }
+        } else {
+            row
+        }
+    }
+
+    private var questionsSection: some View {
+        Section {
+            Toggle(tr("כולל קושיות שנפתרו", "Include resolved"), isOn: Binding(
+                get: { model.showsResolved }, set: { model.showsResolved = $0 }))
+            if model.filteredQuestions.isEmpty {
+                AnytypeText(tr("אין קושיות פתוחות", "No open questions"), style: .bodyRegular)
+                    .foregroundStyle(Color.Text.secondary)
+            }
+            ForEach(model.filteredQuestions) { question in
+                Button { model.openQuestion(question) } label: {
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: question.state == .resolved ? "checkmark.circle" : "questionmark.circle")
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 4) {
+                            AnytypeText(question.text, style: .bodyRegular)
+                            if !question.resolution.isEmpty {
+                                AnytypeText(question.resolution, style: .caption1Regular)
+                                    .foregroundStyle(Color.Text.secondary).lineLimit(3)
+                            }
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.forward").font(.caption).accessibilityHidden(true)
+                    }
+                    .foregroundStyle(Color.Text.primary)
+                }
+                .accessibilityValue(question.state == .resolved ? tr("נפתר", "Resolved") : tr("פתוח", "Open"))
+                .accessibilityIdentifier("pinkha-open-question-\(question.id.uuidString)")
+                .contextMenu {
+                    Button(tr("עריכה", "Edit")) {
+                        editingQuestion = question
+                        showsQuestionEditor = true
+                    }.disabled(!model.canEdit())
+                    Button(question.state == .resolved ? tr("פתיחה מחדש", "Reopen") : tr("סימון כנפתר", "Resolve")) {
+                        Task { await model.toggle(question) }
+                    }.disabled(!model.canEdit())
+                    Button(tr("למקום במסמך", "Go to document location")) { model.openQuestion(question) }
+                }
+            }
+        } header: {
+            AnytypeText(tr("צריך עיון", "Open questions"), style: .caption1Regular)
+        }
+    }
+
+    private var relatedSection: some View {
+        Section {
+            if let source = model.activeSource {
+                Picker(tr("מקור", "Source"), selection: Binding(
+                    get: { model.selectedSourceID ?? source.id },
+                    set: { model.selectedSourceID = $0 })) {
+                    ForEach(model.sources) { Text($0.title(prefersHebrew: he)).tag($0.id) }
+                }
+                if model.relatedIsLoading { ProgressView() }
+                if let error = model.relatedError {
+                    researchError(error)
+                    Button(tr("נסה שוב", "Retry")) { Task { await model.reloadRelated(force: true) } }
+                }
+                if let snapshot = model.related {
+                    if snapshot.coverage != .spaceWide || !snapshot.limitations.isEmpty {
+                        AnytypeText(snapshot.coverage == .currentDocumentOnly
+                            ? tr("תוצאות מהמסמך הנוכחי", "Results from this document")
+                            : tr("מוצגים הקישורים הזמינים כעת", "Currently available links"),
+                            style: .caption1Regular).foregroundStyle(Color.Text.secondary)
+                    }
+                    if model.board.documents.isEmpty && !model.relatedIsLoading {
+                        AnytypeText(tr("לא נמצאו מסמכים מקושרים", "No linked documents found"), style: .bodyRegular)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                    ForEach(model.board.documents) { document in
+                        Button { model.openDocument(document) } label: {
+                            HStack(alignment: .top, spacing: 12) {
+                                if let emoji = document.iconEmoji { Text(emoji).accessibilityHidden(true) }
+                                else { Image(systemName: "doc.text").accessibilityHidden(true) }
+                                VStack(alignment: .leading, spacing: 4) {
+                                    AnytypeText(document.title, style: .bodyRegular)
+                                    if let snippet = document.snippet, !snippet.isEmpty {
+                                        AnytypeText(snippet, style: .caption1Regular)
+                                            .foregroundStyle(Color.Text.secondary).lineLimit(3)
+                                    }
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.forward").font(.caption).accessibilityHidden(true)
+                            }
+                            .foregroundStyle(Color.Text.primary)
+                        }
+                        .accessibilityIdentifier("pinkha-study-related-\(document.id)")
+                    }
+                }
+                Button(tr("כל הקישורים למקור", "All links to source")) { model.openRelated(source.selection) }
+            }
+        } header: {
+            AnytypeText(tr("מסמכים מקושרים", "Linked documents"), style: .caption1Regular)
+        }
+    }
+
+    private var sourcePicker: some View {
+        NavigationStack {
+            List(model.availableSources().filter { $0.kind == .ref }) { source in
+                Button {
+                    Task {
+                        await model.collect(source)
+                        if model.error == nil { showsSourcePicker = false }
+                    }
+                } label: {
+                    AnytypeText(he && !source.labelHe.isEmpty ? source.labelHe : source.labelEn ?? source.canonicalKey,
+                                style: .bodyRegular)
+                }
+                .disabled(!model.canEdit() || model.isSaving)
+            }
+            .navigationTitle(tr("איסוף מקור", "Collect a source"))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("סגירה", "Close")) { showsSourcePicker = false }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func researchError(_ error: Error) -> some View {
+        AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .bodyRegular)
+            .foregroundStyle(Color.Text.secondary)
+            .accessibilityIdentifier("pinkha-research-error")
+    }
+}
+
+enum PinkhaResearchErrorText {
+    static func message(_ error: Error, hebrew: Bool) -> String {
+        if let value = error as? PinkhaResearchError {
+            switch value {
+            case .writeConflict:
+                return hebrew ? "המסמך השתנה. רענן כדי להמשיך." : "The document changed. Refresh to continue."
+            case .readOnly:
+                return hebrew ? "המסמך פתוח לקריאה בלבד." : "This document is read-only."
+            case .missingBlock, .missingItem:
+                return hebrew ? "המקום במסמך השתנה. רענן כדי להמשיך." : "This location changed. Refresh to continue."
+            case .excerptRetentionNotAllowed:
+                return hebrew ? "ניתן לשמור קישור למקור." : "You can save a source link."
+            default:
+                break
+            }
+        }
+        return hebrew ? "לא ניתן להשלים כעת. נסה שוב." : "Unable to complete this now. Try again."
+    }
+}
