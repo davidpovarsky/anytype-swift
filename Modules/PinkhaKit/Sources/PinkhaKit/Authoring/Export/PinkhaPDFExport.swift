@@ -259,7 +259,7 @@ public enum PinkhaPDFExport {
                                       y: box.minY + origins[index].y - descent, width: width, height: ascent + descent)
                     if let url { context.setURL(url as CFURL, for: rect) }
                     if struck != 0 {
-                        context.setStrokeColor((attrs[kCTForegroundColorAttributeName] as? CGColor) ?? CGColor(gray: 0, alpha: 1))
+                        context.setStrokeColor(CGColor(gray: 0, alpha: 1))
                         context.setLineWidth(0.6)
                         let y = box.minY + origins[index].y + ascent * 0.35
                         context.move(to: CGPoint(x: rect.minX, y: y))
