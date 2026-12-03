@@ -1,6 +1,17 @@
 import PinkhaAnyHost
 
 extension ManagedDocumentsAdapter {
+    /// Uses the original read-only service on the already selected owner. It
+    /// does not enter the writable Store scope or require mutation activation.
+    public func readNativeStructuralAssetReferences(_ document: UnifiedDocumentReference,
+        epochCID: String
+    ) async throws -> AnyStructuralManagedAssetReferenceRead {
+        let original = try await structuralAssetBackend(document)
+        let backend = backend
+        return try await original.service.readStructuralAssetReferences(objectID: document.nativeObjectID,
+            epochCID: epochCID, authorize: { try await backend.validate() })
+    }
+
     public func nativeStructuralAssetReadCapabilities(_ document: UnifiedDocumentReference) async throws
         -> AnyStructuralManagedAssetReadCapabilities {
         let original = try await structuralAssetBackend(document)

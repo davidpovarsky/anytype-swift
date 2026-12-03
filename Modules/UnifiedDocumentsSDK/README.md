@@ -125,7 +125,11 @@ separate evidence. See `EVIDENCE.md` for the exact validated source and commands
 
 `nativeStructuralAssetReadCapabilities`, `nativeStructuralAssetAppendCapabilities`,
 and `nativeStructuralAssetReferenceCapabilities` expose independent native
-contracts. `withNativeStructuralAssets` borrows the original document Store and
+contracts. `readNativeStructuralAssetReferences(_:epochCID:)` uses the existing
+workspace owner directly and remains available with all mutation flags false
+when the exact native read service is available. It constructs no writer Store
+or structural journal. Existing `readAsset(_:in:)` retrieves content through the
+original native ACL, size and digest checks. `withNativeStructuralAssets` borrows the original document Store and
 protected journal. The Store can retain a bounded local file selection, explicitly
 prepare/resume/commit its native asset append, read typed references, and perform a
 separate reference operation. No capability or Apple/runtime qualification is

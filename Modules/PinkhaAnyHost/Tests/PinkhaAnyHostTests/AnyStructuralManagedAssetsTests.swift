@@ -129,6 +129,85 @@ final class AnyStructuralManagedAssetsTests: XCTestCase {
     }
 
     #if canImport(Darwin)
+    func testReadOnlyWorkspaceEntryUsesOriginalOwnerWithAllMutationFlagsFalse() async throws {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "native-rich-read", withExtension: "json"))
+        let existing = try JSONDecoder().decode(AnyJSON.self, from: Data(contentsOf: url))
+        let window = try XCTUnwrap(existing["Window"]), editor = try XCTUnwrap(window["Editor"])
+        let objectID = try editor.requireString("ObjectID"), epoch = try editor.requireString("EpochCID")
+        let workspace = try AnyTorahWorkspace(accountID: AssetTestData.account, spaceID: editor.requireString("SpaceID"))
+        let rows: [AnyJSON] = try XCTUnwrap(editor["Blocks"]?.array).map { block in
+            .object(["BlockID": .string(try block.requireString("ID")), "Type": .string(try block.requireString("Type")),
+                "ContentSHA256": .string(try block.requireString("ContentSHA256")), "Supported": .bool(false), "Reference": .null])
+        }
+        let body: AnyJSON = .object(["Contract": .string(AnyStructuralManagedAssetContract.read),
+                                    "Window": window, "References": .array(rows)])
+        let mock = AssetHTTPFixture(proposal: .null, bytes: Data(), referenceRead: body)
+        let (client, http) = try mock.client(managed: true)
+        defer { http.invalidateAndCancel(); AssetProtocol.remove(mock.port) }
+        let parent = try AssetTestData.privateDirectory(); defer { try? FileManager.default.removeItem(at: parent) }
+        // Attach the real workspace service to ONE original application owner.
+        // Its existing creation dependencies are supplied, never invoked.
+        let owner = try await AnyApplicationSession.connect(client: client, workspace: workspace)
+        let journal = try AnyProtectedCreationJournal.openForTesting(workspace: workspace, parent: parent)
+        let objects = try AnyNativeObjectCreator(client: client, workspace: workspace, journal: journal)
+        let blocks = try AnyNativeBlockCreator(client: client, workspace: workspace, journal: journal, allowedTypeIDs: ["page"])
+        let service = try await AnyManagedWorkspaceService.attach(client: client, session: owner,
+            journal: journal, objects: objects, blocks: blocks, expectedNetworkID: "network")
+        XCTAssertTrue(service.documents.owner === owner)
+        XCTAssertEqual(service.scope.generation, owner.generation)
+        let capability = try await service.structuralAssetReadCapabilities(objectID: objectID, authorize: {})
+        for flag in ["runtimeQualified", "keyboardActivated", "structuralManagedAssetRuntimeQualified",
+                     "structuralManagedAssetActivated", "structuralManagedAssetAppendServiceAvailable"] {
+            XCTAssertEqual(capability.original[flag], .bool(false))
+        }
+        let before = mock.readSnapshot()
+        let read = try await service.readStructuralAssetReferences(objectID: objectID, epochCID: epoch, authorize: {})
+        XCTAssertTrue(try AnyStructuralContract.same(read.window.editor.original, editor))
+        XCTAssertEqual(read.window.editor.epochCID, epoch)
+        XCTAssertEqual(read.references.count, rows.count)
+        XCTAssertTrue(read.references.allSatisfy { !$0.supported && $0.reference == nil })
+        XCTAssertEqual(mock.readSnapshot().classifications - before.classifications, 2,
+            "Managed-object/current-read admission is checked before and after the POST")
+        XCTAssertTrue(try AnyStructuralContract.same(XCTUnwrap(mock.readSnapshot().inputs.first), .object([
+            "Contract": .string(AnyStructuralManagedAssetContract.read), "ObjectID": .string(objectID), "EpochCID": .string(epoch)])))
+        XCTAssertEqual(mock.snapshot().phases, ["read"])
+        XCTAssertFalse(FileManager.default.fileExists(atPath: parent.appendingPathComponent("AnyStructuralEditingV1").path))
+
+        do {
+            _ = try await service.readStructuralAssetReferences(objectID: objectID, epochCID: "different-epoch", authorize: {})
+            XCTFail("A valid window for a different epoch cannot be delivered")
+        } catch {}
+        mock.setReadServiceAvailable(false)
+        let unavailableReads = mock.readSnapshot().inputs.count
+        do {
+            _ = try await service.readStructuralAssetReferences(objectID: objectID, epochCID: epoch, authorize: {})
+            XCTFail("A missing read service cannot dispatch the POST")
+        } catch {}
+        XCTAssertEqual(mock.readSnapshot().inputs.count, unavailableReads)
+        mock.setReadServiceAvailable(true)
+        mock.setManagedReadPermission(true, revokeAfterRead: true)
+        do {
+            _ = try await service.readStructuralAssetReferences(objectID: objectID, epochCID: epoch, authorize: {})
+            XCTFail("Current native read permission was revoked before delivery")
+        } catch { XCTAssertEqual(error as? AnyNativeCreationError, .createdObjectIncomplete(objectID)) }
+        mock.setManagedReadPermission(true, revokeAfterRead: false)
+        mock.setWrongRun(true)
+        let previousReads = mock.readSnapshot().inputs.count
+        do {
+            _ = try await service.readStructuralAssetReferences(objectID: objectID, epochCID: epoch, authorize: {})
+            XCTFail("A different bound native run cannot deliver data")
+        } catch {}
+        XCTAssertEqual(mock.readSnapshot().inputs.count, previousReads)
+        mock.setWrongRun(false)
+        await owner.revokeAndDrain()
+        do {
+            _ = try await service.readStructuralAssetReferences(objectID: objectID, epochCID: epoch, authorize: {})
+            XCTFail("The original revoked owner cannot be replaced by the read entry")
+        } catch { XCTAssertEqual(error as? AnyHostError, .sessionClosed) }
+        XCTAssertEqual(mock.readSnapshot().inputs.count, previousReads)
+        XCTAssertTrue(mock.snapshot().phases.allSatisfy { $0 == "read" })
+    }
+
     func testNeverDeliveredAndLostPrepareACKRequireExplicitImmutableColdResume() async throws {
         for loseBeforeNativeReservation in [true, false] {
             let parent = try AssetTestData.privateDirectory(); defer { try? FileManager.default.removeItem(at: parent) }
@@ -435,24 +514,39 @@ private enum AssetTestData {
 private final class AssetHTTPFixture: @unchecked Sendable {
     let proposal: AnyJSON, bytes: Data
     let port: Int
+    private let referenceRead: AnyJSON?
     private let lock = NSLock()
     private var drop: Bool?, wrongRun = false, badStatus = false, hasReservation = false, stored = false
+    private var readServiceAvailable = true, managedReadPermission = true, revokeManagedAfterRead = false
+    private var readInputs: [AnyJSON] = [], classificationCalls = 0
     private var phases: [String] = [], bodies: [Data] = [], inputs: [AnyJSON] = []
     private var prepareCalls = 0, nativeReservations = 0
-    init(proposal: AnyJSON, bytes: Data) {
+    init(proposal: AnyJSON, bytes: Data, referenceRead: AnyJSON? = nil) {
         self.proposal = proposal; self.bytes = bytes; self.port = AssetProtocol.nextPort()
+        self.referenceRead = referenceRead
     }
     func dropFirstPrepare(beforeNativeReservation: Bool) { lock.lock(); defer { lock.unlock() }; drop = beforeNativeReservation }
     func setWrongRun(_ value: Bool) { lock.lock(); defer { lock.unlock() }; wrongRun = value }
     func failStatus(_ value: Bool) { lock.lock(); defer { lock.unlock() }; badStatus = value }
+    func setReadServiceAvailable(_ value: Bool) { lock.lock(); defer { lock.unlock() }; readServiceAvailable = value }
+    func setManagedReadPermission(_ value: Bool, revokeAfterRead: Bool) {
+        lock.lock(); defer { lock.unlock() }; managedReadPermission = value; revokeManagedAfterRead = revokeAfterRead
+    }
+    func readSnapshot() -> (inputs: [AnyJSON], classifications: Int) {
+        lock.lock(); defer { lock.unlock() }; return (readInputs, classificationCalls)
+    }
     func snapshot() -> (phases: [String], bodies: [Data], inputs: [AnyJSON], prepareCalls: Int, nativeReservations: Int) {
         lock.lock(); defer { lock.unlock() }; return (phases, bodies, inputs, prepareCalls, nativeReservations)
     }
-    func client() throws -> (AnyHTTPClient, URLSession) {
+    func client(managed: Bool = false) throws -> (AnyHTTPClient, URLSession) {
         AssetProtocol.install(self)
         let configuration = URLSessionConfiguration.ephemeral; configuration.protocolClasses = [AssetProtocol.self]
         let session = URLSession(configuration: configuration)
-        let validated = try AnyHTTPClient(baseURL: URL(string: "http://127.0.0.1:\(port)")!, expectedAccountID: AssetTestData.account)
+        let authorization: AnyHTTPAuthorization?
+        if managed { authorization = try .init(token: String(repeating: "c", count: 64)) }
+        else { authorization = nil }
+        let validated = try AnyHTTPClient(baseURL: URL(string: "http://127.0.0.1:\(port)")!,
+            expectedAccountID: AssetTestData.account, authorization: authorization)
         return (AnyHTTPClient(testing: validated, session: session), session)
     }
     private func result(observed: Bool) throws -> AnyJSON {
@@ -468,10 +562,54 @@ private final class AssetHTTPFixture: @unchecked Sendable {
             "X-Any-Bound-Account-Id": AssetTestData.account, "X-Any-Bound-Run-Id": wrongRun ? String(repeating: "0", count: 64) : AssetTestData.run]
         let value: AnyJSON
         if path == "/v1/auth" { value = .object(["authorized": .bool(true), "accountId": .string(AssetTestData.account)]) }
+        else if referenceRead != nil, path == "/v1/health" {
+            value = .object(["status": .string("ok"), "account": .string(AssetTestData.account), "startedAt": .string("existing-asset-read-run")])
+        } else if referenceRead != nil, path == "/v1/pinkha/capabilities" {
+            value = .object(["managedPlaintextDocuments": .integer(1), "managedDocumentBoundHTTP": .integer(1),
+                "managedDocumentWorkspace": .integer(1), "managedDocumentCreation": .integer(2),
+                "managedDocumentCreationResume": .integer(1), "managedDocumentLogicalIdentity": .integer(1),
+                "currentWriterObjectCreate": .integer(1), "currentWriterBlockCreate": .integer(1)])
+        }
         else if path == "/v1/auth/engine-binding" {
             value = .object(["contract": .string(AnyNativeAccountRunBinding.contract), "accountId": .string(AssetTestData.account),
                 "networkId": .string("network"), "runId": .string(AssetTestData.run)])
-        } else if path.hasSuffix("/structural/capabilities") { value = .object(AssetTestData.capabilities) }
+        } else if path.hasSuffix("/structural/capabilities") {
+            var fields = AssetTestData.capabilities
+            if referenceRead != nil {
+                for flag in ["runtimeQualified", "keyboardActivated", "structuralManagedAssetRuntimeQualified",
+                             "structuralManagedAssetActivated", "structuralManagedAssetAppendServiceAvailable"] { fields[flag] = .bool(false) }
+                fields["structuralManagedAssetReferenceServiceAvailable"] = .bool(readServiceAvailable)
+            }
+            value = .object(fields)
+        } else if let referenceRead, let editor = referenceRead["Window"]?["Editor"],
+                  path == "/v1/pinkha/bound/spaces/\(try editor.requireString("SpaceID"))/managed-documents/\(try editor.requireString("ObjectID"))" {
+            guard request.httpMethod == "GET",
+                  request.value(forHTTPHeaderField: "X-Any-Expected-Account-Id") == AssetTestData.account,
+                  request.value(forHTTPHeaderField: "X-Any-Expected-Run-Id") == AssetTestData.run else { throw AnyEngineError.accountChanged }
+            classificationCalls += 1
+            value = .object(["objectId": editor["ObjectID"]!, "spaceId": editor["SpaceID"]!, "managedPlaintext": .bool(managedReadPermission)])
+        } else if let referenceRead, let editor = referenceRead["Window"]?["Editor"],
+                  path == "/v1/pinkha/bound/spaces/\(try editor.requireString("SpaceID"))/objects/\(try editor.requireString("ObjectID"))/structural/complete-rich/assets/reference/read" {
+            guard request.httpMethod == "POST",
+                  request.value(forHTTPHeaderField: "X-Any-Expected-Account-Id") == AssetTestData.account,
+                  request.value(forHTTPHeaderField: "X-Any-Expected-Run-Id") == AssetTestData.run else { throw AnyEngineError.accountChanged }
+            let body: Data
+            if let direct = request.httpBody { body = direct }
+            else if let stream = request.httpBodyStream {
+                stream.open(); defer { stream.close() }
+                var data = Data(), buffer = [UInt8](repeating: 0, count: 4096)
+                while true {
+                    let count = stream.read(&buffer, maxLength: buffer.count)
+                    guard count >= 0 else { throw AnyEngineError.writeUncertain }
+                    if count == 0 { break }; data.append(contentsOf: buffer.prefix(count))
+                    guard data.count <= 1 << 20 else { throw AnyEngineError.readLimit }
+                }
+                body = data
+            } else { throw AnyEngineError.invalidOperation("missing synthetic reference-read body") }
+            readInputs.append(try JSONDecoder().decode(AnyJSON.self, from: body)); phases.append("read")
+            if revokeManagedAfterRead { managedReadPermission = false }
+            value = .object(["contract": .string(AnyStructuralContract.transport), "result": referenceRead, "error": .null])
+        }
         else {
             guard request.httpMethod == "POST", request.value(forHTTPHeaderField: "X-Any-Expected-Account-Id") == AssetTestData.account,
                   request.value(forHTTPHeaderField: "X-Any-Expected-Run-Id") == AssetTestData.run else { throw AnyEngineError.accountChanged }

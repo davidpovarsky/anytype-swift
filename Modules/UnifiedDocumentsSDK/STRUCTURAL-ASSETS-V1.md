@@ -20,10 +20,19 @@ runtime qualification and activation. Missing declarations refuse; source
 availability is not qualification. The implemented native flags remain false.
 Existing complete/rich DEBUG fixtures do not admit this new mutation family.
 
-The SDK borrows the original scoped owner and caller-supplied journal. It
-checks the authenticated document identity and structural-required mode;
-every call retains original account/run, current authorization, busy, revoke,
-drain and generation fences. A reference is comparison DATA, never a lease.
+The read-only `readNativeStructuralAssetReferences(_:epochCID:)` entry borrows
+the existing workspace service, owner and native binding directly. It checks
+authenticated document identity, current managed-object classification and the
+independent read capability without constructing a writer Store or structural
+journal. The exact native window must match the requested epoch; current
+classification/ACL, caller authorization, account/run and generation fences are
+checked before delivery. It requires none of the general or asset mutation
+qualification/activation flags.
+
+Writable `withNativeStructuralAssets` still borrows the original scoped owner
+and caller-supplied journal, checks structural-required mode and retains the
+unchanged Store connection gates. Its calls retain the original busy, revoke,
+drain and generation rules. A reference is comparison DATA, never a lease.
 
 ## Two distinct durable operations
 
@@ -113,7 +122,8 @@ unsupported rows remain false/null, preserving all canonical bytes. Supported
 does not mean the whole block is editable, has default text/style, or grants
 future access. Swift does not decode anyenc or discard unknown fields.
 
-Later content retrieval uses the original captured Space asset reader and its
+Later content retrieval uses existing `readAsset(_:in:)`, the original captured
+Space asset reader and its
 current ACL, identity, size and digest checks. It does not use a witness as
 authority or reinterpret an asset ID as a Heart/FilesV2 identifier.
 

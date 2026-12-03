@@ -66,6 +66,8 @@ final class ExternalConsumerAPITests: XCTestCase {
         source: AnyManagedAssetSource, read: AnyTorahQuoteRead, record: AnyStructuralManagedAssetRecord
     ) async throws {
         _ = try await adapter.nativeStructuralAssetReadCapabilities(document)
+        _ = try await adapter.readNativeStructuralAssetReferences(document, epochCID: read.editor.epochCID)
+        _ = try await adapter.readAsset(record.asset, in: document)
         _ = try await adapter.nativeStructuralAssetAppendCapabilities(document)
         _ = try await adapter.nativeStructuralAssetReferenceCapabilities(document)
         let capture = try AnyStructuralManagedAssetAppendCapture(read: read, objectID: document.nativeObjectID,
