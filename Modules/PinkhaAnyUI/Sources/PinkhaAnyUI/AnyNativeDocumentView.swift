@@ -197,8 +197,8 @@ public struct AnyNativeDocumentView: View {
             }
         }
         .modifier(AnyTorahInspectorLayer(session: presentation.torah, host: .editor, ai: hanlin.capability,
-            onInspectorDismissed: { [ownerID = presentation.mountedOwnerID] in
-                hanlin.containingSurfaceDidDismiss()
+            onInspectorDismissed: { [ownerID = presentation.mountedOwnerID, aiOwner = hanlin] in
+                aiOwner.containingSurfaceDidDismiss()
                 releaseDocumentChildIfAbsent()
                 presentation.ownedPresentationDidDismiss(.editorInspector, ownerID: ownerID)
             }, onSearchDismissed: { [ownerID = presentation.mountedOwnerID] in
