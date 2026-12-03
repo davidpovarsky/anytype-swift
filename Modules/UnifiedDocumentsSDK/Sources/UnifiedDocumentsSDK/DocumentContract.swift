@@ -277,11 +277,22 @@ public struct UnifiedDocumentSummary: Sendable {
     public let reference: UnifiedDocumentReference?
     /// Legacy v1 objects remain visible without inventing a logical UUID.
     public let identityMigrationRequired: Bool
+
+    /// A listing observation, not authority to access or migrate the object.
+    public init(nativeObjectID: String, title: String, reference: UnifiedDocumentReference?,
+                identityMigrationRequired: Bool) {
+        self.nativeObjectID = nativeObjectID; self.title = title; self.reference = reference
+        self.identityMigrationRequired = identityMigrationRequired
+    }
 }
 
 public struct UnifiedDocumentPage: Sendable {
     public let documents: [UnifiedDocumentSummary]
     public let nextCursor: String?
+
+    public init(documents: [UnifiedDocumentSummary], nextCursor: String?) {
+        self.documents = documents; self.nextCursor = nextCursor
+    }
 }
 
 public enum UnifiedDocumentStateFilter: String, Codable, Sendable { case active, trash, all }
@@ -320,6 +331,13 @@ public struct UnifiedCreationStatus: Sendable {
     public let nativeObjectID: String?
     public let firstParagraphID: String?
     public var canResumeOriginal: Bool { state.canResumeOriginal }
+
+    /// Carries the original observed recovery state without granting a replay lease.
+    public init(logicalID: UUID, state: AnyManagedWorkspaceCreationRecoveryState,
+                nativeObjectID: String?, firstParagraphID: String?) {
+        self.logicalID = logicalID; self.state = state
+        self.nativeObjectID = nativeObjectID; self.firstParagraphID = firstParagraphID
+    }
 }
 
 public struct UnifiedTextEdit: Sendable {
@@ -343,6 +361,10 @@ public struct UnifiedEditResult: Sendable {
 public struct UnifiedAssetPage: Sendable {
     public let assets: [AnyManagedAssetReference]
     public let nextCursor: String?
+
+    public init(assets: [AnyManagedAssetReference], nextCursor: String?) {
+        self.assets = assets; self.nextCursor = nextCursor
+    }
 }
 
 public enum UnifiedChangeOrigin: String, Codable, Sendable {
