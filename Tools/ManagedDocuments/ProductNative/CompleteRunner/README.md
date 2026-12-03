@@ -77,10 +77,10 @@ deleted or reset.
 
 ## Fixed budget and clock
 
-- Single allocation:5GiB, including the *full* initial new producer root,
+- Single allocation:3GiB, including the *full* initial new producer root,
   input and evidence directories, plus observed retained Go/module cache growth.
   Nested paths are deduplicated. A deletion elsewhere cannot reset the baseline.
-- System floor:10GiB plus a separately supplied current remaining-peer allowance.
+- System floor:4GiB plus a separately supplied current remaining-peer allowance.
   The original16MiB pending-receipt reserve and8MiB individual JSON bound remain.
 - Jobs:1 by proposal, at most2. Original GOMAXPROCS follows jobs and GOMEMLIMIT
   remains2GiB. The declared2GiB memory forecast is not measured aggregate RSS.
@@ -243,3 +243,80 @@ No source materializer or passing product test is replayed merely for staging.
 All process ownership,18 guard definitions,22 outer function bodies, budgets
 and deadlines remain unchanged. Current capacity and root admission are still
 required; there is no execution, public activation or runtime authority here.
+
+
+## Bounded growth forecast successor (fresh R4 input; original R3 source)
+
+This source-only child preserves the exact f466 producer, source884, manifest
+9b780, profile8a4 and a82 owned-process/resource guard. It changes four outer
+module constants: input/output use fresh R4 evidence paths; the total charged
+allocation is 3 GiB and the separate system margin is 4 GiB. The original R3
+source root remains exact and is not copied or materialized again. All 22
+outer function bodies and both existing lock mechanisms remain byte-identical.
+The R3 capacity refusal and every R1/R2 failure remain historical facts.
+
+### Why the figures change
+
+The actual original 5807 simulator receipt records a 2.5 GiB estimated phase
+addition plus a separate 2 GiB free-space admission margin. Their 4.5 GiB sum
+is a minimum-free-space test, not a 4.5 GiB owned-growth measurement. The early
+complete-source plan treated that sum as work and then added a further 0.5 GiB
+staging allowance alongside the 10 GiB outer floor. This successor separates
+those categories: 2.5 GiB original estimated growth plus 0.5 GiB for charged
+source/input/evidence and forecast headroom gives a 3 GiB total charged cap.
+
+Root's separate 4 GiB OS margin is twice the original producer's 2 GiB minimum.
+It is a planning allowance, not a newly measured OS peak. Peer growth is separate
+again: the current planning example uses 2 GiB, but the unadmitted template leaves
+the actual peer number null. Only root's fresh owner reconciliation may fill it.
+The prior precompiled-only policy does not supply this producer's budget.
+
+The unchanged preflight equation is:
+
+    free >= 4 GiB + actual remaining peer growth
+            + max(0, 3 GiB - current already charged allocation)
+
+At the historical 121,380,864-byte initial charge and a 2 GiB peer forecast, this
+is exactly 9,542,295,552 bytes. This example is not a current free-space reading.
+The full current root, new input and evidence remain charged; only growth of
+the original Go and module caches is added. Do not add the copied 105,966,541
+source bytes again. The unchanged guard also keeps its 16 MiB receipt reserve
+inside the cap and above the system/peer floor.
+
+Historical 5807 evidence shows a 1,246,257,152-byte whole-filesystem free-space
+decrease, a 361,241,760-byte library, a 101,557,282-byte ZIP and a 229.797-second
+bind. That filesystem delta is not owned peak temporary/cache growth and cannot
+qualify the latest884 artifact or guarantee completion inside this forecast.
+A cap crossing stops only the owned attempt and retains its failure; there is
+no automatic increase, retry, cache reset, deletion or foreign retirement.
+
+### One smallest existing producer phase
+
+The original CLI selects simulator or device and already runs one simulator
+slice here. It has no prepare-only option. Its same-manifest prepared-root branch
+is for a later independently admitted slice and does not provide a smaller
+public phase for this attempt. The outer still requires a fresh absent simulator
+slice and no preparation/tools/workspace/go-state/dependency archive. It reuses
+only the pinned toolchain, original dependency archive and existing Go/module
+caches after current root-owned custody checks. All three packages still enter
+one original gomobile bind and one Go runtime.
+
+Jobs remain 1 in the template (maximum 2 in the unchanged control), GOMEMLIMIT
+remains 2 GiB, and root must supply the actual aggregate owned-RSS ceiling and
+fresh memory/swap evidence. The 3,600-second dispatch, 3,000-second work, shared
+125-second drain and 15-second final-receipt reserve are unchanged. The absolute
+deadline, UID501 identity, signed foreign-UID parsing, process ancestry, source
+and lock fences, postflight verification and no-foreign-signal rules are exact.
+
+The template now pins this child runner and its exact unchanged guard/source
+metadata, but remains UNADMITTED_SOURCE_TEMPLATE with null deadline, current
+inventory, peer allocation, RSS limit and artifact qualification. No producer,
+compiler, runtime, UIKit test, resolver, generator or Mac call was performed.
+
+### Later UIKit graph remains a separate admission
+
+The existing70b/c482/faca512 source and two never-run selectors remain immutable.
+Root plans to review a separate Kit96 declaration/lock successor before selecting
+the first combined UIKit build. This native producer does not select or rewrite
+that Swift graph. Its actual qualified884 Lib pin remains unavailable until the
+original simulator producer and root artifact review succeed.

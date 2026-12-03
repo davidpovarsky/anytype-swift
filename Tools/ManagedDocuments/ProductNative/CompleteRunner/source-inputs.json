@@ -377,7 +377,7 @@
   },
   "proposedOriginalProducerArgv": [
     "/opt/homebrew/bin/python3.12",
-    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r3/controller/Tools/ManagedDocuments/ProductNative/build_managed_complete_apple.py",
+    "/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor/managed-complete-884-producer-input-r4/controller/Tools/ManagedDocuments/ProductNative/build_managed_complete_apple.py",
     "--root",
     "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3",
     "--slice",
@@ -456,8 +456,8 @@
     "R3 source can be a full verified copy of the retained5478 original source rows, excluding the two dependency extras; the actual copy receipt must disclose reuse and no materializer replay. The original full verifier still runs before/after the producer."
   ],
   "proposedReservation": {
-    "incrementalDiskBytes": 5368709120,
-    "systemMarginBytes": 10737418240,
+    "incrementalDiskBytes": 3221225472,
+    "systemMarginBytes": 4294967296,
     "memoryForecastBytes": 2147483648,
     "dispatchMaximumSeconds": 3600,
     "maximumWorkSeconds": 3000,
@@ -477,7 +477,9 @@
     "all18GuardDefinitionsUnchanged": true,
     "productTestsInvoked": 0,
     "compilerInvocations": 0,
-    "runtimeInvocations": 0
+    "runtimeInvocations": 0,
+    "budgetControlTestsRerun": false,
+    "reasonNoNewProductTests": "Only four module constants and corresponding metadata change; source AST reversal and unchanged helper body proof are sufficient for this preparation. Actual sampling/admission remain root-owned."
   },
   "actualRootAdmission": null,
   "actualMaterializationQualification": null,
@@ -488,7 +490,7 @@
   "actualAppleArtifactQualification": null,
   "runtimeQualified": false,
   "keyboardActivated": false,
-  "baseControlCommit": "f466fb5e9544327c8a748e1ddb5336a23cde1412",
+  "baseControlCommit": "7b694f2d2e9b27e91c515a638e35b21067e667c4",
   "retainedPlanSupersededItems": {
     "sourcePlanUnchanged": true,
     "oldWrapperSeconds": 6300,
@@ -555,6 +557,45 @@
     "why": "Preserve immutable actual failed R1 inputs and output; no same-path retry."
   },
   "producerDispatchChanges": {
+    "freshInputDirectory": "managed-complete-884-producer-input-r4",
+    "freshOutputDirectory": "managed-complete-884-producer-r4",
+    "reusedNativeRoot": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3",
+    "producerCommit": "f466fb5e9544327c8a748e1ddb5336a23cde1412",
+    "retainedOriginalEntryAndEngineBytesUnchanged": true,
+    "all54OriginalProducerBodiesAndModesUnchanged": true,
+    "all22OuterFunctionBodiesUnchanged": true,
+    "cacheAndGoPathsUnchanged": true,
+    "sourceManifestAndNativeModulesUnchanged": true,
+    "onlyArgvChanges": [
+      "original entry relocated into fresh input-r4"
+    ],
+    "reason": "Preserve the refused R3 preparation and all prior attempts; reuse the already verified original884 source without copying it again. No producer has run in that native root."
+  },
+  "retainedPriorExplicitAdaptations": [
+    "Original require/process_identity helpers, identity predicates, ownership chains, signal targets and bounded identity receipts are retained; class/snapshot methods now carry an absolute deadline.",
+    "One monotonic invocation deadline is shared by all roles. Snapshot subprocess timeouts, identity loops, TERM/KILL passes, sleeps and du/memory/swap/RSS observations are clipped to remaining time.",
+    "TERM20/KILL10 share a maximum30-second cleanup window, including their observations. Expiry or observation failure retains known identities/actions/last observations and refuses resource handback.",
+    "The final15seconds are reserved for terminal receipts and lock release. No new observation or worker begins after its remaining window is exhausted.",
+    "Original full source and artifact verification execute in two read-only same-controller workers using the unchanged verifier; the unconditional synchronous finally scan is removed.",
+    "Verifier role counts/process receipts are separate from the one unchanged original producer invocation. All roles use the same process guard/allocation baseline/deadline; no role resets a125-second allowance.",
+    "Original producer argv,54 producer bodies/Git modes, materializer body, native4-module graph and10 lock pins remain unchanged.",
+    "Existing full-scope disk-budget fixture uses a live future timestamp because deadline enforcement now reaches that method; no product test source changes.",
+    "Darwin signed system UIDs are parsed as integer observations. Only PID/PPID/PGID remain unsigned; owned session/descendant UID501 and every identity/signal/deadline/resource predicate are unchanged. Input/output move to a fresh R2 slot; the original producer entry bytes and all arguments after its relocated path are unchanged."
+  ],
+  "retainedPriorBudgetReservation": {
+    "incrementalDiskBytes": 5368709120,
+    "systemMarginBytes": 10737418240,
+    "memoryForecastBytes": 2147483648,
+    "dispatchMaximumSeconds": 3600,
+    "maximumWorkSeconds": 3000,
+    "drainReserveSeconds": 125,
+    "remainingPeerGrowthBytes": null,
+    "maximumOwnedRSSBytes": null,
+    "verificationMaximumSeconds": 60,
+    "finalReceiptReserveSeconds": 15,
+    "maximumDrainSeconds": 30
+  },
+  "retainedPriorProducerDispatchChanges": {
     "freshInputDirectory": "managed-complete-884-producer-input-r3",
     "freshOutputDirectory": "managed-complete-884-producer-r3",
     "freshNativeRoot": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3",
@@ -574,15 +615,71 @@
     ],
     "reason": "Keep failed R1/R2 immutable; use the reviewed exact original init helper pin and a fresh independently verified copy of original884 source."
   },
-  "retainedPriorExplicitAdaptations": [
-    "Original require/process_identity helpers, identity predicates, ownership chains, signal targets and bounded identity receipts are retained; class/snapshot methods now carry an absolute deadline.",
-    "One monotonic invocation deadline is shared by all roles. Snapshot subprocess timeouts, identity loops, TERM/KILL passes, sleeps and du/memory/swap/RSS observations are clipped to remaining time.",
-    "TERM20/KILL10 share a maximum30-second cleanup window, including their observations. Expiry or observation failure retains known identities/actions/last observations and refuses resource handback.",
-    "The final15seconds are reserved for terminal receipts and lock release. No new observation or worker begins after its remaining window is exhausted.",
-    "Original full source and artifact verification execute in two read-only same-controller workers using the unchanged verifier; the unconditional synchronous finally scan is removed.",
-    "Verifier role counts/process receipts are separate from the one unchanged original producer invocation. All roles use the same process guard/allocation baseline/deadline; no role resets a125-second allowance.",
-    "Original producer argv,54 producer bodies/Git modes, materializer body, native4-module graph and10 lock pins remain unchanged.",
-    "Existing full-scope disk-budget fixture uses a live future timestamp because deadline enforcement now reaches that method; no product test source changes.",
-    "Darwin signed system UIDs are parsed as integer observations. Only PID/PPID/PGID remain unsigned; owned session/descendant UID501 and every identity/signal/deadline/resource predicate are unchanged. Input/output move to a fresh R2 slot; the original producer entry bytes and all arguments after its relocated path are unchanged."
-  ]
+  "boundedBudgetRevision": {
+    "schema": "pinkha-managed-complete-bounded-budget-source-v1",
+    "state": "SOURCE_ONLY_FORECAST_NOT_ACTUAL_ADMISSION",
+    "oldTotalChargedCapBytes": 5368709120,
+    "newTotalChargedCapBytes": 3221225472,
+    "oldSystemMarginBytes": 10737418240,
+    "newSystemMarginBytes": 4294967296,
+    "originalEstimatedAdditionalBytes": 2684354560,
+    "originalAdmissionMarginBytes": 2147483648,
+    "originalEmergencyFreeBytes": 2147483648,
+    "newChargedStagingAndHeadroomBytes": 536870912,
+    "originalMarginIsNotOwnedGrowth": true,
+    "systemMarginBasis": "Two times the original 2 GiB producer emergency/free margin; separate from owned growth and from peer commitments. This is root-approved planning policy, not a measured operating-system peak.",
+    "planningPeerGrowthBytes": 2147483648,
+    "planningPeerGrowthIsNotAnAllocationOrRelease": true,
+    "actualPeerGrowthMustBeIndependentlyReconciledAtAdmission": true,
+    "freeRequirementEquation": "systemMarginBytes + remainingPeerGrowthBytes + max(0, incrementalDiskBytes - observedOwnedGrowthBytes)",
+    "historicalInitialChargedBytes": 121380864,
+    "historicalExampleRemainingChargedBytes": 3101079552,
+    "historicalExamplePeerBytes": 2147483648,
+    "historicalExampleMinimumFreeBytes": 9542295552,
+    "historicalInitialIsNotCurrentMeasurement": true,
+    "receiptReserveBytes": 16777216,
+    "receiptReserveTreatment": "Unchanged guard: owned growth plus 16 MiB must stay within the charged cap, and free bytes must stay above system+peer floor plus 16 MiB. Do not add source allocation twice.",
+    "latestNativeArtifactBytes": null,
+    "latestNativeArtifactPeakGrowthBytes": null,
+    "memoryForecastBytes": 2147483648,
+    "maximumOwnedRSSBytes": null,
+    "historicalReceipt": {
+      "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/managed-structural-5807-native-products/simulator/receipt.json",
+      "bytes": 38089,
+      "sha256": "71d6921920f15ff13a31706f7e504cb291e7eee8b4e20bbe6c647e606cbb9abf",
+      "nativeCommit": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7",
+      "freeBeforeBytes": 49067843584,
+      "freeAfterBytes": 47821586432,
+      "filesystemNetDecreaseBytes": 1246257152,
+      "filesystemDeltaIsNotOwnedPeak": true,
+      "binaryBytes": 361241760,
+      "archiveBytes": 101557282,
+      "combinedBindElapsedSeconds": 229.79713582992554,
+      "runtimeAcceptance": "NOT_RUN",
+      "latest884Acceptance": false
+    },
+    "alreadyMaterializedSource": {
+      "root": "/Users/m1/builds/notebook-managed-complete-v1-9b78060c-20261202-r3/source",
+      "files": 5478,
+      "logicalBytes": 105966541,
+      "receiptSHA256": "08b80d720fd095c91cc96b4d00795a0ff835ff7a5c605cf0b3f676a5cfa164ae",
+      "rootReviewPath": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/source-copy-file-only-diagnostic-r1/source-copy-continuation-root-r1/actual-result-r1/root-review.json",
+      "rootReviewSHA256": "3bd946ec0735066ebf3dbfae3dcd4b21c57b1cce3003ea1ec0a900f984818262",
+      "freshOriginalFullVerifierRequired": true
+    },
+    "preservedR3CapacityRefusal": {
+      "path": "/mnt/development/projects/evidence/pro02-managed-complete-producer-guard-20261202/native-r3-preparation-capacity-refusal-r1/root-review.json",
+      "bytes": 1572,
+      "sha256": "16180e9f2f36409756428f34ed7d24658e0b9cc5234f7400da54e1c72d1f84ee",
+      "producerInvocations": 0,
+      "admissionFilesWritten": 0
+    },
+    "phaseScope": "One original simulator slice: tool/dependency preparation, one combined gomobile bind of the same three packages, repack, symbols, original Swift typecheck and archive. No prepare-only CLI or automatic second slice.",
+    "preparedRootReuseLimit": "Original same-manifest prepared branch is not a split-phase CLI. The outer control still requires no managed-preparation/tools/workspace/go-state/dependency archive before this first producer attempt.",
+    "noCleanupOrCapExpansion": true,
+    "futureUIKitGraph": "Current70b/c482 retained. Separate exact Kit96 source and lock closure require their own reviewed input/control successor; not selected by this producer.",
+    "actualAdmission": null,
+    "actualCurrentCapacity": null,
+    "actualProducerResult": null
+  }
 }
