@@ -1,6 +1,7 @@
 import SwiftUI
 import Services
 import PinkhaKit
+import Factory
 
 enum PinkhaIdeaWritingKind: String, CaseIterable, Identifiable {
     case chiddush, article, research
@@ -90,6 +91,99 @@ final class PinkhaQuickIdeaBridge {
         try authorize()
         try await objects.setArchive(objectIds: [capture.objectId], true)
     }
+
+    func title(objectID: String, spaceID: String) async throws -> String {
+        let view = try await lifecycle.openForPreview(contextId: objectID, spaceId: spaceID)
+        guard view.rootID == objectID,
+              let details = view.details.first(where: { $0.id == objectID }) else {
+            throw PinkhaRevisionError.invalidRevision
+        }
+        return ObjectDetails(id: details.id, values: details.details.fields).name
+    }
+}
+
+/// Only native object identities are stored on the current native document.
+/// The original capture service continues to own all draft and document text.
+@MainActor
+private struct PinkhaPendingIdeas {
+    struct Reference: Codable, Equatable, Identifiable {
+        let objectID: String
+        let spaceID: String
+        let createdAt: Date
+        var id: String { objectID }
+        var banner: QuickCaptureCreatedBanner {
+            .init(objectId: objectID, spaceId: spaceID, spaceName: "", typeName: "")
+        }
+    }
+    private struct Envelope: Codable {
+        let schema: Int
+        let parentObjectID: String
+        let spaceID: String
+        let references: [Reference]
+    }
+    static let key = "pinkha.authoring.quickIdeas.v1"
+    let metadata: any PinkhaResearchMetadataStore
+    let parentObjectID: String
+    let spaceID: String
+    let authorize: @MainActor @Sendable () throws -> Void
+
+    func list() async throws -> [Reference] {
+        try decode(await metadata.read(blockID: parentObjectID, key: Self.key))
+    }
+
+    func remember(_ capture: QuickCaptureCreatedBanner) async throws {
+        // A shared document must never gain a reference to a capture in another Space.
+        guard capture.spaceId == spaceID, !capture.objectId.isEmpty,
+              capture.objectId != parentObjectID else { throw PinkhaRevisionError.invalidRevision }
+        try await update { references in
+            if !references.contains(where: { $0.objectID == capture.objectId }) {
+                references.append(.init(objectID: capture.objectId, spaceID: capture.spaceId, createdAt: Date()))
+            }
+        }
+    }
+
+    func remove(objectID: String) async throws {
+        try await update { $0.removeAll { $0.objectID == objectID } }
+    }
+
+    private func update(_ change: (inout [Reference]) -> Void) async throws {
+        try authorize()
+        let raw = try await metadata.read(blockID: parentObjectID, key: Self.key)
+        let original = try decode(raw)
+        var references = original
+        change(&references)
+        guard original != references else { return }
+        guard references.count <= 256 else { throw PinkhaRevisionError.tooManyBookmarks }
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        let replacement = String(decoding: try encoder.encode(Envelope(schema: 1,
+            parentObjectID: parentObjectID, spaceID: spaceID, references: references)), as: UTF8.self)
+        try authorize()
+        try await metadata.compareAndSet(blockID: parentObjectID, key: Self.key,
+                                         expected: raw, replacement: replacement)
+        guard try await metadata.read(blockID: parentObjectID, key: Self.key) == replacement else {
+            throw PinkhaRevisionError.restoreUnconfirmed
+        }
+    }
+
+    private func decode(_ raw: String?) throws -> [Reference] {
+        guard let raw else { return [] }
+        let data = Data(raw.utf8)
+        guard data.count <= 262_144,
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              Set(json.keys) == ["schema", "parentObjectID", "spaceID", "references"],
+              json["schema"] as? Int == 1,
+              let items = json["references"] as? [[String: Any]],
+              items.allSatisfy({ Set($0.keys) == ["objectID", "spaceID", "createdAt"] }),
+              let envelope = try? JSONDecoder().decode(Envelope.self, from: data),
+              envelope.parentObjectID == parentObjectID, envelope.spaceID == spaceID,
+              envelope.references.count <= 256,
+              Set(envelope.references.map(\.objectID)).count == envelope.references.count,
+              envelope.references.allSatisfy({ !$0.objectID.isEmpty && $0.spaceID == spaceID }) else {
+            // Preserve unknown schemas and concurrent writers; do not silently replace the list.
+            throw PinkhaRevisionError.unsupportedMetadata
+        }
+        return envelope.references
+    }
 }
 
 /// Reuses QuickCaptureCoordinatorView, QuickCaptureService and its recoverable native draft storage.
@@ -98,6 +192,7 @@ struct PinkhaQuickIdeaCaptureView: View {
     let parentObjectID: String
     let spaceID: String
     let source: TorahAssociationItem?
+    let metadata: any PinkhaResearchMetadataStore
     let authorize: @MainActor @Sendable () throws -> Void
     let openObject: @MainActor (String, String) -> Void
     @Environment(\.locale) private var locale
@@ -110,6 +205,8 @@ struct PinkhaQuickIdeaCaptureView: View {
     @State private var busy = false
     @State private var message: String?
     @State private var addedToDocument = false
+    @State private var pending: [PinkhaPendingIdeas.Reference] = []
+    @State private var nativeTitles: [String: String] = [:]
 
     var body: some View {
         NavigationStack {
@@ -132,13 +229,46 @@ struct PinkhaQuickIdeaCaptureView: View {
                             openObject(captured.objectId, captured.spaceId); dismiss()
                         }
                         Button(title("הוסף למסמך או ללוח הנוכחי", "Add to current document or board")) {
-                            run { try await bridge.link(captured, into: parentObjectID, spaceID: spaceID); addedToDocument = true }
+                            run {
+                                try await bridge.link(captured, into: parentObjectID, spaceID: spaceID)
+                                addedToDocument = true
+                                try await pendingStore.remove(objectID: captured.objectId)
+                                try await reloadPending()
+                            }
                         }
                         .disabled(captured.spaceId != spaceID || addedToDocument)
                         .accessibilityIdentifier("pinkha.capture.linkToDocument")
                         if addedToDocument { Label(title("נוסף קישור למסמך", "Document link added"), systemImage: "checkmark.circle") }
                         Button(title("העבר לארכיון", "Archive")) {
-                            run { try await bridge.archive(captured); self.captured = nil }
+                            run {
+                                try await bridge.archive(captured)
+                                try await pendingStore.remove(objectID: captured.objectId)
+                                self.captured = nil
+                                try await reloadPending()
+                            }
+                        }
+                    }
+                    .disabled(busy)
+                }
+                if !pending.isEmpty {
+                    Section(title("להמשך עיון", "Ideas to revisit")) {
+                        ForEach(pending) { reference in
+                            Button {
+                                captured = reference.banner; addedToDocument = false
+                            } label: {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(nativeTitles[reference.objectID] ?? title("פתח רעיון שמור", "Open saved idea"))
+                                    Text(reference.createdAt, style: .date).font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                            .accessibilityIdentifier("pinkha.capture.pending.\(reference.objectID)")
+                            .task(id: reference.objectID) {
+                                // Resolve titles only for visible rows through the native objects.
+                                if let name = try? await bridge.title(objectID: reference.objectID, spaceID: reference.spaceID),
+                                   !Task.isCancelled, !name.isEmpty {
+                                    nativeTitles[reference.objectID] = name
+                                }
+                            }
                         }
                     }
                     .disabled(busy)
@@ -155,6 +285,11 @@ struct PinkhaQuickIdeaCaptureView: View {
             }
             .navigationTitle(title("תיבת רעיונות", "Quick ideas"))
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(title("סגור", "Close")) { dismiss() } } }
+            .task {
+                do { try await reloadPending() }
+                catch { message = title("לא ניתן לטעון כרגע את רשימת הרעיונות. התוכן נשמר במסמכים המקוריים.",
+                                        "The idea list could not load. Its contents remain in the original documents.") }
+            }
             .sheet(isPresented: $showNativeCapture, onDismiss: {
                 if let captureModel { Task { await captureModel.onDismiss() } }
             }) {
@@ -164,6 +299,9 @@ struct PinkhaQuickIdeaCaptureView: View {
     }
 
     private var bridge: PinkhaQuickIdeaBridge { PinkhaQuickIdeaBridge(authorize: authorize) }
+    private var pendingStore: PinkhaPendingIdeas {
+        .init(metadata: metadata, parentObjectID: parentObjectID, spaceID: spaceID, authorize: authorize)
+    }
     private var isHebrew: Bool { locale.language.languageCode?.identifier == "he" }
     private func title(_ he: String, _ en: String) -> String { isHebrew ? he : en }
 
@@ -171,8 +309,18 @@ struct PinkhaQuickIdeaCaptureView: View {
         message = nil
         captureModel = QuickCaptureCoordinatorViewModel { banner in
             captured = banner; addedToDocument = false; showNativeCapture = false
+            run {
+                try await pendingStore.remember(banner)
+                try await reloadPending()
+            }
         }
         showNativeCapture = true
+    }
+
+    private func reloadPending() async throws {
+        pending = try await pendingStore.list()
+        let ids = Set(pending.map(\.objectID))
+        nativeTitles = nativeTitles.filter { ids.contains($0.key) }
     }
 
     private func run(_ operation: @escaping @MainActor () async throws -> Void) {
@@ -183,8 +331,8 @@ struct PinkhaQuickIdeaCaptureView: View {
             do { try await operation() }
             catch is CancellationError { return }
             catch {
-                message = title("הרעיון שמור. לא ניתן להשלים את הסיווג או הקישור כרגע; אפשר לפתוח אותו ולנסות שוב.",
-                                "Your idea is saved. Classification or linking could not finish; open it and try again.")
+                message = title("הרעיון שמור. לא ניתן לעדכן כרגע את הרשימה, הסיווג או הקישור; אפשר לפתוח אותו ולנסות שוב.",
+                                "Your idea is saved. The list, classification or link could not update; open it and try again.")
             }
         }
     }
