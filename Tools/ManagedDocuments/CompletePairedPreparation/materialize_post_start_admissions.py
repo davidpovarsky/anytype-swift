@@ -12,41 +12,41 @@ import sys
 import time
 
 M = Path('/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor')
-I, C = M / 'complete-direct-mac-r1-input', M / 'complete-direct-mac-r1-control'
+I, C = M / 'complete-direct-mac-r2-input', M / 'complete-direct-mac-r1-control'
 G = Path('/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202')
-GI = G / 'native-runtime-r1-input'
-PRIVATE = M / 'complete-direct-mac-r1-private'
+GI = G / 'native-runtime-r2-input'
+PRIVATE = M / 'complete-direct-mac-r2-private'
 EXPORT = I / 'google-host-admission-export'
 MAX = 128 << 10
 STOP = None
-PRE_CONTROL = (12494, '886fea62c024b167d50ff4a45acbe7d2f7fb7951975759f63cd1044905a6a681')
+PRE_CONTROL = (12494, 'cca5e6730d23fcf9ff41f4a184a74fdd9ffb7f8f488efc484ea09730d4a098b7')
 NATIVE = '884f17a5450f3d2a384a9572fafb6a0f2a36ad61'
 SWIFT = '6843cf2a012940d9048c97e52dbc99b5640eb812'
 TEMPLATES = {
-    'nativeRoot': (1784, '45d8214be4a258c8f275c8229aa26ed8241b9f8758d430bb19b0fc29896656d0'),
-    'googleHost': (736, '781aa3c819590bec40a52d82fc92f3db69f083193aa4c8f61fd6cf4bb2bc3c61'),
-    'darwinHost': (666, '58007c28a424055d558ba5bbec65f8a4a0e3f0872479b970c4a00da5173f8f61'),
-    'darwinRuntime': (3310, '2b89df754c5daeac953ec69d7f091d303e1a62b7d93d21e4322e04c3525ac457'),
-    'relay': (3502, 'b6f10bd530a6997fe0c9c6dbfb8edb9d6a35342ba762aa630a8950d8cc8ed909'),
+    'nativeRoot': (1784, 'c4a28667c4421d7bdec3e0680f83e721250ed0758fc236d79cc9a78c9533c493'),
+    'googleHost': (736, 'b637f8c6438255ca5657baa05bc0ee5059255a34a4ecdeecc517e3fede67c8c1'),
+    'darwinHost': (666, 'ba0cac5c8c83ba6a4dfab0392479725b10380555634c5f3369b22b336371e64c'),
+    'darwinRuntime': (3310, 'dd251fc15a30af0a6c3092760656cb8efe3a2eac080fa30c86e3c322ecb32fdb'),
+    'relay': (3500, '1c20ae9259a4491142af459393793d07b8cf217f5d16c8a5c9fb614fd9b49057'),
 }
 CONTROLS = {
-    'relay_darwin_one_hop.py': (44667, '433b567be18bda84d39aa2fbf9d6acd8a6f35cf4f8355a82f0efd7cf5572fb13'),
-    'run_precompiled_darwin.py': (39444, '18dc3cb87180bc36c38862aec6ee2e2eea0e23be32f0c5c2bca4a0f239315539'),
+    'relay_darwin_one_hop.py': (44693, '00c1196a6a2ac9700562e86558ae222013c9a3e7153077264d4e339093d17aa3'),
+    'run_precompiled_darwin.py': (42333, '6d86c308fb0791162622afe08d9386c4c42a9bbc29e9d58e451b84fa07d21136'),
     'private_io.py': (15715, '9ff044fc5f47817e396271961042c89f8328c472f04b7aea39a62685657a5cf1'),
     'owned_producer_guard.py': (25482, 'a82b4be9d0a9f7d696f39d5ec93bcd6e84bff644b81bb64dbad073b83f38198f'),
 }
 # Append-only control/template aliases; original C/I files remain untouched.
 CONTROL_FILENAMES = {
-    'relay_darwin_one_hop.py': 'relay_darwin_one_hop_5gib.py',
-    'run_precompiled_darwin.py': 'run_precompiled_darwin_5gib.py',
+    'relay_darwin_one_hop.py': 'relay_darwin_one_hop_r2.py',
+    'run_precompiled_darwin.py': 'run_precompiled_darwin_r2.py',
 }
 TEMPLATE_FILENAMES = {
-    'darwinRuntime': 'darwinRuntime.5gib.template.json',
-    'relay': 'relay.5gib.template.json',
+    'darwinRuntime': 'darwinRuntime.r2.template.json',
+    'relay': 'relay.r2.template.json',
 }
 # This is the unchanged historical 17-written/42-retained stage receipt.
 # New aliases are checked directly below; it is not new-stage evidence.
-STAGE = {'path': str(I / 'static-stage-receipt.json'), 'bytes': 23624,
+STAGE = {'path': str(M / 'complete-direct-mac-r1-input/static-stage-receipt.json'), 'bytes': 23624,
          'sha256': '739ea5a5e3cbb186835d702f8f471482af1857b695077abe89c5a144f3e91c36'}
 
 
@@ -228,7 +228,7 @@ def main():
                        deadlineUTC=static['deadlineUTC'], gateInputSHA256=gate_pin['sha256'], inputSHA256=sha(data(static)))
     expected_files = {
         'run_native_paired_bridge.py': {'path': str(GI / 'run_native_paired_bridge.py'),
-            'bytes': 43899, 'sha256': '4c400bd9467f40bdd19960a365f885f494815e4ad50af335163478a90e16eed2'},
+            'bytes': 43899, 'sha256': '6578f6fd9d24fe7cc91fe4475d66530b476c6fb26b508d22f036d4ad7abb2b21'},
         'private_io.py': {'path': str(GI / 'private_io.py'), 'bytes': CONTROLS['private_io.py'][0],
             'sha256': CONTROLS['private_io.py'][1]},
         'shared-gate-input.json': gate_pin,
@@ -297,7 +297,7 @@ def main():
     directory(I)
     directory(M, False)
     receipt_path = I / 'post-start-preparation-receipt.json'
-    for path in (PRIVATE, EXPORT, M / 'complete-direct-mac-r1-evidence', M / 'complete-status-drain-runtime-r1',
+    for path in (PRIVATE, EXPORT, M / 'complete-direct-mac-r2-evidence', M / 'complete-status-drain-runtime-r2',
                  receipt_path, *(path for path, _ in payloads)):
         absent(path)
     budget()

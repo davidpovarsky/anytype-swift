@@ -14,13 +14,13 @@ import sys
 import time
 
 B = Path('/Users/m1/validation/pinkha-managed-p1-a1076ca/pro02-native-editor')
-I, C = B/'complete-direct-mac-r1-input', B/'complete-direct-mac-r1-control'
+I, C = B/'complete-direct-mac-r2-input', B/'complete-direct-mac-r1-control'
 G = '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202'
 PY = '/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12'
-POST = C/'materialize_post_start_admissions_5gib.py'
-POST_PIN = (19917, '46d94ccc65231cfecf50bb2134e0b3e0ddb2f20f28b640291af3e0e012814ff3')
-RELAY = C/'relay_darwin_one_hop_5gib.py'
-RELAY_PIN = (44667, '433b567be18bda84d39aa2fbf9d6acd8a6f35cf4f8355a82f0efd7cf5572fb13')
+POST = C/'materialize_post_start_admissions_r2.py'
+POST_PIN = (19938, '2c9f7fff0df6610e8c65cdfb3489001493e8c678baa871c136f54f964a86fed6')
+RELAY = C/'relay_darwin_one_hop_r2.py'
+RELAY_PIN = (44693, '00c1196a6a2ac9700562e86558ae222013c9a3e7153077264d4e339093d17aa3')
 SSH = ['/usr/bin/ssh', '-T', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes',
        '-oUpdateHostKeys=no', '-oExitOnForwardFailure=yes', '-oConnectTimeout=10',
        '-oConnectionAttempts=1', '-oServerAliveInterval=5', '-oServerAliveCountMax=2',
@@ -169,7 +169,7 @@ def main():
         need(type(decode(read(q[key]))) is dict, 'exact-root-proof')
     read({'path': str(POST), 'bytes': POST_PIN[0], 'sha256': POST_PIN[1]})
     read({'path': str(RELAY), 'bytes': RELAY_PIN[0], 'sha256': RELAY_PIN[1]})
-    stage = decode(read({'path': str(I/'static-stage-receipt.json'), 'bytes': 23624,
+    stage = decode(read({'path': str(B/'complete-direct-mac-r1-input/static-stage-receipt.json'), 'bytes': 23624,
                         'sha256': '739ea5a5e3cbb186835d702f8f471482af1857b695077abe89c5a144f3e91c36'}))
     for key in ('python','ssh'):
         s = stage[key]
@@ -187,7 +187,7 @@ def main():
     # This finite read waits only for the separately dispatched original native start; no native launch here.
     fetch = '''import base64,hashlib,json,os,pathlib,stat,time
 assert os.getuid()==os.geteuid()==1000
-d=pathlib.Path(%r)/'native-runtime-r1'
+d=pathlib.Path(%r)/'native-runtime-r2'
 end=time.monotonic()+30
 def candidate(name):
  p=d/name
@@ -224,7 +224,7 @@ print(json.dumps(out,sort_keys=True))
     copies = {}
     for old, name in (('input.json','native-input.json'),('start.json','native-start.json')):
         row = originals[old]
-        need(set(row) == {'path','bytes','sha256','base64'} and row['path'] == G+'/native-runtime-r1/'+old, 'original-google-native-path')
+        need(set(row) == {'path','bytes','sha256','base64'} and row['path'] == G+'/native-runtime-r2/'+old, 'original-google-native-path')
         raw = base64.b64decode(row['base64'],validate=True)
         need(0 < len(raw) == row['bytes'] <= MAX and sha(raw) == row['sha256'], 'unchanged-native-DATA-copy')
         copies[name] = write(I/name, raw)
@@ -249,13 +249,13 @@ print(json.dumps(out,sort_keys=True))
     export = receipt['googleHostAdmissionCopy']
     raw = read(export['localExport'])
     target = export['requiredGoogleDestination']
-    need(target == pin(Path(G)/'native-runtime-r1-input/google-host-admission.json',raw), 'fixed-google-admission-destination')
+    need(target == pin(Path(G)/'native-runtime-r2-input/google-host-admission.json',raw), 'fixed-google-admission-destination')
     install = '''import hashlib,json,os,pathlib,stat,sys
 assert os.getuid()==os.geteuid()==1000
 q=json.loads(sys.stdin.buffer.read(262145));assert set(q)=={'path','bytes','sha256','base64'}
 import base64
 raw=base64.b64decode(q['base64'],validate=True);assert 0<len(raw)==q['bytes']<=131072 and hashlib.sha256(raw).hexdigest()==q['sha256']
-p=pathlib.Path(%r)/'native-runtime-r1-input/google-host-admission.json';assert str(p)==q['path'] and p.resolve()==p
+p=pathlib.Path(%r)/'native-runtime-r2-input/google-host-admission.json';assert str(p)==q['path'] and p.resolve()==p
 s=p.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==1000 and not s.st_mode&0o077
 fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
 with os.fdopen(fd,'wb') as f:f.write(raw);f.flush();os.fsync(f.fileno())

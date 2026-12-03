@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import plistlib
 import re
+import select
 import signal
 import stat
 import sys
@@ -29,6 +30,14 @@ INVENTORY_FORMATS_SHA = "280b3c33cec4e694b435077c827d679f0d899065165b50fdba84e90
 SOURCE_MANIFEST_SHA = "8c782bf95bb94f073c97f971e7bf5b17e628f9e7e22ed5127a926c619413f6fc"
 CONTRACT = "pinkha-complete-darwin-runtime-v1"
 MAX_META = 8 << 20
+PYTHON = ("/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          34640, "ab825fde913c394f6fb8dc57da39108ad98e1827a5404119993de3d3bc6d8fb7")
+# Exec replaces this one owned metadata process; xcrun argv is unchanged.
+# C9 keeps stdout in its original log. Only stderr gets a fresh private file.
+VERSION_STDERR_EXEC = ("import os,sys;"
+    "fd=os.open(sys.argv[1],os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600);"
+    "os.dup2(fd,2);os.close(fd);"
+    "os.execv('/usr/bin/xcrun',['/usr/bin/xcrun','swift','--version'])")
 LOCK = "Modules/PinkhaAnyIntegration/Package.resolved"
 OBJECT_PATHS = {
     "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift": "/Users/m1/builds/pro02-unified-documents-sdk-20261201/.build-sdk/out/Intermediates.noindex/PinkhaAnyHost.build/Debug/PinkhaAnyHost-t.build/Objects-normal/arm64/AnyStructuralDocumentStore.o",
@@ -477,6 +486,41 @@ def write_private(path, value):
         os.fsync(f.fileno())
 
 
+def toolchain_version_command(stderr_path):
+    python = Path(sys.executable).resolve()
+    require(str(python) == PYTHON[0], "same-pinned-runtime-python")
+    body = file_body(python, 1 << 20)
+    require((len(body), sha(body)) == PYTHON[1:], "pinned-runtime-python-drift")
+    return [str(python), "-I", "-c", VERSION_STDERR_EXEC, str(canonical(stderr_path))]
+
+
+def watch_stdin_lease(fd, stopped, deadline, lease_lost):
+    # One reader, no Python buffered stdin lock, no new deadline allowance.
+    try:
+        while not stopped.is_set():
+            left = deadline - time.monotonic()
+            if left <= 0:
+                break
+            ready, _, _ = select.select([fd], [], [], min(0.1, left))
+            if ready:
+                os.read(fd, 1)  # Either EOF or one byte revokes the same lease.
+                break
+    finally:
+        if not stopped.is_set():
+            lease_lost()
+
+
+def stop_stdin_lease(watcher, stopped, deadline):
+    stopped.set()
+    if watcher is None:
+        return True
+    if watcher.ident is None:
+        return False  # A failed/interrupted start is not proven joined.
+    # This join consumes the existing invocation reserve, at most one second.
+    watcher.join(max(0.0, min(1.0, deadline - time.monotonic())))
+    return not watcher.is_alive()
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--admission", required=True)
@@ -542,6 +586,9 @@ def main():
     before = None
     invoked = False
     stopped = threading.Event()
+    watcher = None
+    lease_deadline = time.monotonic() + max(0.0, deadline - time.time())
+    version_stderr = None
     cancellation = {"marked": False, "signal": None, "owned": False, "cleanup": False}
     cancellation_signals = (signal.SIGTERM, signal.SIGHUP, signal.SIGALRM, signal.SIGINT)
     entered_phases = []
@@ -575,18 +622,15 @@ def main():
             cancellation["owned"] = False
         check_cancelled()
         return answer
-    def lease():
-        try:
-            sys.stdin.buffer.read(1)
-        finally:
-            if not stopped.is_set():
-                os.kill(os.getpid(), signal.SIGTERM)
     try:
         for sig in cancellation_signals:
             signal.signal(sig, cancel)
         # Fixed absolute verification/runtime budget; c9 owns the 125s drain reserve.
         signal.setitimer(signal.ITIMER_REAL, deadline - time.time() - 125)
-        threading.Thread(target=lease, daemon=True).start()
+        watcher = threading.Thread(target=watch_stdin_lease,
+            args=(sys.stdin.fileno(), stopped, lease_deadline,
+                  lambda: os.kill(os.getpid(), signal.SIGTERM)), daemon=True)
+        watcher.start()
         c9 = load_original(a["originalC9"], C9_SHA, "original_c9_runtime_helpers")
         r1 = load_original(a["originalR1"], R1_SHA, "original_r1_resources")
         artifact, before = verify_artifact(a, c9)
@@ -612,7 +656,8 @@ def main():
         require(str(resolved) == artifact["toolchain"]["path"], "selected-toolchain-path-drift")
         result["observedSwiftEntryPath"] = str(entry)
         result["resolvedSwiftPath"] = str(resolved)
-        version, _ = owned_phase(["/usr/bin/xcrun", "swift", "--version"],
+        version_stderr = evidence / "original-toolchain-version-stderr.log"
+        version, _ = owned_phase(toolchain_version_command(version_stderr),
             "original-toolchain-version", environment, 15, budget)
         require(version.strip() == artifact["toolchain"]["version"], "selected-toolchain-version-drift")
         invoked = True
@@ -648,6 +693,19 @@ def main():
         cancellation["cleanup"] = True
         stopped.set()
         disarm_cancellation()
+        joined = stop_stdin_lease(watcher, stopped, lease_deadline)
+        result["leaseWatcher"] = {"started": watcher is not None and watcher.ident is not None, "joined": joined,
+                                  "mechanism": "raw-fd-select-stop-join-original-deadline"}
+        if not joined:
+            result["state"] = "FAILED_RETAINED"
+        if version_stderr is not None:
+            try:
+                stderr_raw = file_body(version_stderr, 64 << 10, 501)
+                result["toolchainVersionStderr"] = {"path": str(version_stderr),
+                    "bytes": len(stderr_raw), "sha256": sha(stderr_raw)}
+            except BaseException:
+                result["toolchainVersionStderr"] = {"state": "CUSTODY_UNAVAILABLE"}
+                result["state"] = "FAILED_RETAINED"
         result["cancellation"] = {"marked": cancellation["marked"], "signal": cancellation["signal"],
                                   "mechanism": "one-shot-mark-original-resource-boundary"}
         if cancellation["marked"]:

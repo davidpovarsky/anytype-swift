@@ -13,7 +13,7 @@ import time
 
 G = Path('/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202')
 L = Path('/mnt/development/projects/evidence/pro02-structural-complete-loopback-plan-20261202')
-OUT = G / 'native-runtime-r1-input'
+OUT = G / 'native-runtime-r2-input'
 NATIVE = '884f17a5450f3d2a384a9572fafb6a0f2a36ad61'
 SWIFT = '6843cf2a012940d9048c97e52dbc99b5640eb812'
 REQUEST = 'pro02-root-native-input-preparation-request-v1'
@@ -22,10 +22,10 @@ MAX = 128 << 10
 STOP = None
 
 SOURCES = {
-    'runner': (G / 'native-private-role-path-source-r1/draft/run_native_paired_bridge.py', 43899, '4c400bd9467f40bdd19960a365f885f494815e4ad50af335163478a90e16eed2'),
+    'runner': (G / 'paired-runtime-r2-native-source-r1/draft/run_native_paired_bridge.py', 43899, '6578f6fd9d24fe7cc91fe4475d66530b476c6fb26b508d22f036d4ad7abb2b21'),
     'helper': (G / 'paired-direct-admission-preparation-source-r1/frozen/private_io.py', 15715, '9ff044fc5f47817e396271961042c89f8328c472f04b7aea39a62685657a5cf1'),
-    'input': (G / 'native-private-role-path-source-r1/draft/runtime-input.template.json', 7014, '0cffb097a856a7ed65b7e4179da3e16642096b554f718cffe5d70fe9b2e67074'),
-    'root': (G / 'native-private-role-path-source-r1/draft/root-admission.template.json', 1784, '45d8214be4a258c8f275c8229aa26ed8241b9f8758d430bb19b0fc29896656d0'),
+    'input': (G / 'paired-runtime-r2-native-source-r1/draft/runtime-input.template.json', 7014, '38d05d43b4eeaf0c1b3ef869c2c03ca7333ac018ca24b984a8e7244e2d53f70c'),
+    'root': (G / 'paired-runtime-r2-native-source-r1/draft/root-admission.template.json', 1784, 'c4a28667c4421d7bdec3e0680f83e721250ed0758fc236d79cc9a78c9533c493'),
     'swiftQualification': (G / 'swift-precompile-actual-r7-root-qualification-r1/root-compile-qualification.json', 3196, '290d04a509de100d0665317d7e6feb23ab9441276e54533d2c67134164d114e5'),
     'pairReview': (L / 'paired-private-role-path-root-source-review-r1/review.json', 3961, '301314e4c1bfe0df585823bd302a4c4e3480996614a14ea32da5977afd65e6e2'),
     'staticStage': (G / 'paired-direct-static-stage-actual-r1/original-mac-static-stage-receipt.json', 23624, '739ea5a5e3cbb186835d702f8f471482af1857b695077abe89c5a144f3e91c36'),
@@ -185,8 +185,8 @@ def main():
         'contract': 'pro02-root-paired-one-attempt-custody-v1', 'state': 'FROZEN_INPUT_NOT_RUNTIME_RESULT',
         'nativeSourceCommit': NATIVE, 'swiftSourceCommit': SWIFT,
         'nativeController': fixed(SOURCES['runner']),
-        'relaySHA256': '433b567be18bda84d39aa2fbf9d6acd8a6f35cf4f8355a82f0efd7cf5572fb13',
-        'darwinSHA256': '18dc3cb87180bc36c38862aec6ee2e2eea0e23be32f0c5c2bca4a0f239315539',
+        'relaySHA256': '00c1196a6a2ac9700562e86558ae222013c9a3e7153077264d4e339093d17aa3',
+        'darwinSHA256': '6d86c308fb0791162622afe08d9386c4c42a9bbc29e9d58e451b84fa07d21136',
         'privateIOSHA256': SOURCES['helper'][2],
         'guardSHA256': 'a82b4be9d0a9f7d696f39d5ec93bcd6e84bff644b81bb64dbad073b83f38198f',
         'nativeCompiledPins': inp['compiledPins'], 'swiftCompileQualification': fixed(SOURCES['swiftQualification']),
@@ -214,7 +214,7 @@ def main():
         'shared-gate-input.json': gate_raw, 'runtime-input.json': input_raw, 'root-admission.json': root_raw,
     }
     directory(G, False)
-    for path in (OUT, G / 'native-runtime-r1', G / 'native-runtime-r1-private'):
+    for path in (OUT, G / 'native-runtime-r2', G / 'native-runtime-r2-private'):
         absent(path)
     need(not Path(request_row['path']).is_relative_to(OUT), 'request-must-precede-fresh-input-root')
     budget()

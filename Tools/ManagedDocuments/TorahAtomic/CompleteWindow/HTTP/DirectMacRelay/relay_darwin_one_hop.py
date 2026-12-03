@@ -25,7 +25,7 @@ ADMISSION = "pinkha-complete-direct-mac-relay-admission-v1"
 SWIFT = "6843cf2a012940d9048c97e52dbc99b5640eb812"
 NATIVE = "884f17a5450f3d2a384a9572fafb6a0f2a36ad61"
 PROTOCOL = "pinkha-native-complete-status-drain-http-v1"
-DARWIN_PIN = (39444, "18dc3cb87180bc36c38862aec6ee2e2eea0e23be32f0c5c2bca4a0f239315539")
+DARWIN_PIN = (42333, "6d86c308fb0791162622afe08d9386c4c42a9bbc29e9d58e451b84fa07d21136")
 PRIVATE_PIN = (15715, "9ff044fc5f47817e396271961042c89f8328c472f04b7aea39a62685657a5cf1")
 GUARD_PIN = (25482, "a82b4be9d0a9f7d696f39d5ec93bcd6e84bff644b81bb64dbad073b83f38198f")
 MAX_BODY = 1 << 20
@@ -48,11 +48,11 @@ HELPER_LOADER = ("import hashlib,os,stat,sys;"
                  "assert len(b)==int(sys.argv[2]) and hashlib.sha256(b).hexdigest()==sys.argv[3];"
                  "sys.argv=[p]+sys.argv[4:];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})")
 
-# Exact required fields from the immutable 6a18 native writer; no native input is invented.
+# Exact required fields from the R2 path-only child of the immutable 6a18 native writer; no native input is invented.
 NATIVE_LAUNCH_EXPECTED = {'contract': 'pro02-original-complete-paired-native-runtime-input-v1',
  'sourceCommit': '884f17a5450f3d2a384a9572fafb6a0f2a36ad61',
  'sourceTree': 'cb655344b0a203014767439f1902adb6562920cf',
- 'runnerSHA256': '4c400bd9467f40bdd19960a365f885f494815e4ad50af335163478a90e16eed2',
+ 'runnerSHA256': '6578f6fd9d24fe7cc91fe4475d66530b476c6fb26b508d22f036d4ad7abb2b21',
  'nativeSelector': 'TestStructuralCompleteStatusRealSwiftHTTPBridge',
  'compiledPins': {'binary': '3b2e2f70dff36260144715c64d50dab1bdfd4f16df105a7a821d87903e2acddc',
                   'binaryBytes': 104662032,
@@ -66,9 +66,9 @@ NATIVE_LAUNCH_EXPECTED = {'contract': 'pro02-original-complete-paired-native-run
              '-test.count=1',
              '-test.timeout=15m'],
  'cwd': '/mnt/development/projects/pro02-complete-http-prefix-native-20261202/any',
- 'privateRoles': {'evidenceRoot': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/native',
-                  'handshake': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/native-handshake.json',
-                  'swiftResult': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-private/bridge/swift-result.json'},
+ 'privateRoles': {'evidenceRoot': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r2-private/native',
+                  'handshake': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r2-private/bridge/native-handshake.json',
+                  'swiftResult': '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r2-private/bridge/swift-result.json'},
  'deadlineLimits': {'absoluteMaximumSeconds': 1200,
                     'finalReserveSeconds': 125,
                     'goTestTimeoutSeconds': 900,
@@ -83,8 +83,8 @@ NATIVE_LAUNCH_EXPECTED = {'contract': 'pro02-original-complete-paired-native-run
  'serviceMutationAuthorized': False,
  'realUserData': False,
  'automaticRetry': False}
-NATIVE_INPUT_PATH = '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1/input.json'
-NATIVE_GATE_PATH = '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r1-input/shared-gate-input.json'
+NATIVE_INPUT_PATH = '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r2/input.json'
+NATIVE_GATE_PATH = '/mnt/development/projects/evidence/pro02-structural-complete-status-drain-http-20261202/native-runtime-r2-input/shared-gate-input.json'
 
 
 class Refused(Exception):
