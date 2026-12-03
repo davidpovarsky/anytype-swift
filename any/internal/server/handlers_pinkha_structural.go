@@ -37,6 +37,8 @@ type structuralHTTPEnvelope struct {
 
 func structuralHTTPRoute(path string) bool {
 	switch path {
+	case "/v1"+structuralHTTPPrefix+"/relation-value/capture", "/v1"+structuralHTTPPrefix+"/relation-value/prepare", "/v1"+structuralHTTPPrefix+"/relation-value/commit", "/v1"+structuralHTTPPrefix+"/relation-value/status":
+		return true
 	case "/v1"+structuralHTTPPrefix+"/complete-table/capture", "/v1"+structuralHTTPPrefix+"/complete-table/prepare", "/v1"+structuralHTTPPrefix+"/complete-table/commit", "/v1"+structuralHTTPPrefix+"/complete-table/status":
 		return true
  case "/v1"+structuralAssetHTTPPrefix+"/capture", "/v1"+structuralAssetHTTPPrefix+"/prepare", "/v1"+structuralAssetHTTPPrefix+"/commit", "/v1"+structuralAssetHTTPPrefix+"/status", "/v1"+structuralAssetHTTPPrefix+"/reference/capture", "/v1"+structuralAssetHTTPPrefix+"/reference/prepare", "/v1"+structuralAssetHTTPPrefix+"/reference/commit", "/v1"+structuralAssetHTTPPrefix+"/reference/status", "/v1"+structuralAssetHTTPPrefix+"/reference/read":
@@ -81,6 +83,7 @@ func structuralHTTPRoute(path string) bool {
 
 func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
 	for _, role := range []string{"capture", "prepare", "commit", "status"} { g.POST(structuralHTTPPrefix+"/complete-table/"+role, d.structuralTableHTTPCall) }
+	for _, role := range []string{"capture", "prepare", "commit", "status"} { g.POST(structuralHTTPPrefix+"/relation-value/"+role, d.structuralRelationHTTPCall) }
  for _,role:=range []string{"capture","prepare","commit","status","reference/capture","reference/prepare","reference/commit","reference/status","reference/read"}{g.POST(structuralAssetHTTPPrefix+"/"+role,d.structuralManagedAssetHTTPCall)}
 	g.POST(structuralHTTPPrefix+"/complete-rich/read", d.structuralRichReadHTTPCall)
 	for _, role := range []string{"capture", "prepare", "commit", "status"} { g.POST(structuralHTTPPrefix+"/complete-rich/"+role, d.structuralRichHTTPCall) }
@@ -102,6 +105,7 @@ func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
 // interface belongs to that Space's actual object service and parent Store.
 type structuralHTTPServiceSet struct {
 	table space.StructuralEditorCompleteTableService
+	relation space.StructuralRelationValueService
  managedAssets space.StructuralManagedAssetsService
 	richRead space.StructuralEditorCompleteRichReadService
 	rich space.StructuralEditorCompleteRichService
@@ -127,10 +131,11 @@ func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet
     torahQuote,_:=sp.Objects().(space.TorahQuoteInsertionService)
     complete,_:=sp.Objects().(space.StructuralEditorCompleteService)
 	table,_:=sp.Objects().(space.StructuralEditorCompleteTableService)
+	relation,_:=sp.Objects().(space.StructuralRelationValueService)
 	rich,_:=sp.Objects().(space.StructuralEditorCompleteRichService)
 	managedAssets,_:=sp.Objects().(space.StructuralManagedAssetsService)
 	richRead,_:=sp.Objects().(space.StructuralEditorCompleteRichReadService)
-	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote,complete:complete,table:table,rich:rich,richRead:richRead,managedAssets:managedAssets},nil,false
+	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote,complete:complete,table:table,relation:relation,rich:rich,richRead:richRead,managedAssets:managedAssets},nil,false
 }
 
 func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
@@ -152,6 +157,15 @@ func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
         "structuralManagedAssetRuntimeQualified":false,
         "structuralManagedAssetActivated":false,
 
+		"structuralRelationValueContract":space.StructuralRelationValueContract,
+		"structuralRelationValueOperations":[]string{"set-relation-values"},
+		"structuralRelationValueWritableScopes":[]string{"synced"},
+		"structuralRelationValueServiceAvailable":services.relation!=nil,
+		"structuralRelationValueDefinitionEditing":false,
+		"structuralRelationValueTargetLivenessVerified":false,
+		"structuralRelationValueCrossObjectAtomic":false,
+		"structuralRelationValueRuntimeQualified":false,
+		"structuralRelationValueActivated":false,
 		"completeTableSourceContract":space.StructuralEditorCompleteTableContract,
 		"completeTableSourceOperations":[]string{"replace-source"},
 		"completeTableSourceWritableForms":[]string{"any-markdown-table-v1"},

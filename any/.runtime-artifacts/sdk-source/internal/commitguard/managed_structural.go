@@ -18,6 +18,7 @@ import (
 // creation-v2 tree or a separately bound original source bootstrap. Neither the ordinary encrypted prepared mode nor either
 // generic managed writer gains permission to append this grammar.
 type managedStructuralPrepared struct {
+	relation bool // set only by closed structural relation constructors
 	asset bool // set only by the closed structural managed-asset constructors
 	identity  managedintent.Binding
 	source    *managedSourceStructuralPrepared
@@ -74,6 +75,10 @@ func managedStructuralPayloadLimit(dataset string) int {
 func managedStructuralEnvelope(header *treechangeproto.RawTreeChangeWithId, author crypto.PubKey,
 	raw *treechangeproto.RawTreeChangeWithId, expected managedStructuralPrepared) (*objecttree.Change, error) {
 	limit := managedStructuralPayloadLimit(expected.dataset)
+	if expected.relation {
+		if expected.asset || expected.dataset != "objects" { return nil, ErrNativeCommitGuard }
+		limit = migrationintent.StructuralEditorGroupPayloadBytes
+	}
 	if expected.asset {
 		if expected.dataset != ManagedAssetDataset { return nil, ErrNativeCommitGuard }
 		limit = migrationintent.StructuralEditorGroupPayloadBytes

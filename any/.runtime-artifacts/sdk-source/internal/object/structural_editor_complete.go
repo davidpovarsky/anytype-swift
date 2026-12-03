@@ -49,7 +49,7 @@ func structuralEditorAdmissionForEntry(entry *migrationintent.PreparedStructural
 	if entry == nil {
 		return originalEditorGroup, ErrStructuralEditorGroupRecord
 	}
-	for _, mode := range []structuralEditorGroupGrammar{originalEditorGroup, torahQuoteEditorGroup, completeWindowEditorGroup, completeRichEditorGroup, structuralManagedAssetAppend, structuralManagedAssetReference, completeTableEditorGroup} {
+	for _, mode := range []structuralEditorGroupGrammar{originalEditorGroup, torahQuoteEditorGroup, completeWindowEditorGroup, completeRichEditorGroup, structuralManagedAssetAppend, structuralManagedAssetReference, completeTableEditorGroup, structuralRelationValueGroup} {
 		if entry.Contract == mode.journalContract() && entry.Grammar == mode.dataVersion() {
 			return mode, nil
 		}

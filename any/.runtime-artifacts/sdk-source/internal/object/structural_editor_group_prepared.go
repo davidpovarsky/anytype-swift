@@ -37,6 +37,7 @@ type StructuralEditorGroupRequest struct {
 	quote *structural.TorahQuoteGroup
 	richIntent []byte
 	tableValidator structural.TableSourceValidator
+	relation *structuralRelationAdmission
 	assetPayload []byte // owned native-only bytes, never an RPC input
 	Binding migrationintent.StructuralEditorGroupBinding
 	EpochCID,SeedActivationCID,ExpectedSeedSHA256,ExpectedProjectionSHA256 string
@@ -79,6 +80,7 @@ func (e *StructuralEditorGroupConflict) Unwrap() error { return ErrStructuralEdi
 
 func structuralEditorGroupOwnIntent(request StructuralEditorGroupRequest) (
 	StructuralEditorGroupRequest,[]byte,error) {
+	if (request.grammar == structuralRelationValueGroup) != (request.relation != nil) { return request, nil, ErrStructuralEditorGroupRecord }
 	if (request.grammar == completeTableEditorGroup) != (request.tableValidator != nil) { return request, nil, ErrStructuralEditorGroupRecord }
 	if !structuralHistoryID(request.Binding.AccountID) ||
 		!structuralHistoryID(request.Binding.SpaceID) || !structuralHistoryID(request.Binding.ObjectID) ||
@@ -89,7 +91,7 @@ func structuralEditorGroupOwnIntent(request StructuralEditorGroupRequest) (
 		!migrationintent.ValidID(request.ExpectedSeedSHA256) ||
 		!migrationintent.ValidID(request.ExpectedProjectionSHA256) ||
 		!request.HistoryLimits.valid() || !request.SeedLimits.Valid() ||
-		!structuralSeedCellLimits(request.Limits) || (request.grammar != structuralManagedAssetAppend && request.Group.Epoch!=request.EpochCID) ||
+		!structuralSeedCellLimits(request.Limits) || (request.grammar != structuralManagedAssetAppend && request.grammar != structuralRelationValueGroup && request.Group.Epoch!=request.EpochCID) ||
 		len(request.ExpectedNativeParents)==0 ||
 		len(request.ExpectedNativeParents)>request.HistoryLimits.Parents ||
 		len(request.ExpectedNativeParents)>request.Limits.Parents ||
@@ -167,6 +169,7 @@ func structuralEditorGroupReceipt(entry *migrationintent.PreparedStructuralEdito
 	if (entry.Contract==migrationintent.StructuralEditorCompleteJournalContract || entry.Contract==migrationintent.StructuralEditorRichJournalContract || entry.Contract==migrationintent.StructuralManagedAssetReferenceJournalContract || entry.Contract==migrationintent.StructuralEditorTableJournalContract) && entry.Grammar==structural.EditorLifecycleDataVersion {
 		completeAdmission=entry.Contract
 	}
+	if entry.Contract == migrationintent.StructuralRelationValueJournalContract && entry.Grammar == migrationintent.StructuralRelationValueGrammar { completeAdmission = entry.Contract }
 	return &StructuralEditorGroupReceipt{
 		journalContract:completeAdmission,
 		Contract:contract,Grammar:entry.Grammar,
@@ -234,8 +237,12 @@ func (o *Object) structuralEditorGroupVerifyPreparedLocked(ctx context.Context,
 		!structuralHistorySameSet(change.PreviousIds,entry.NativeParents) {
 		return nil,ErrStructuralEditorGroupRecord
 	}
-	if err=o.structuralCheckPreparedPayload(ctx,o.tree,o.signKey.GetPublic(),raw,entry.Payload,
-		request.grammar.dataType(),entry.Timestamp);err!=nil { return nil,err }
+	if request.grammar == structuralRelationValueGroup {
+		err = o.structuralRelationCheckPayload(ctx,o.tree,o.signKey.GetPublic(),raw,entry.Payload,entry.Timestamp)
+	} else {
+		err = o.structuralCheckPreparedPayload(ctx,o.tree,o.signKey.GetPublic(),raw,entry.Payload,request.grammar.dataType(),entry.Timestamp)
+	}
+	if err != nil { return nil,err }
 	charge,err:=structuralHistoryPayloadCharge(entry.Payload,request.HistoryLimits.RawChangeBytes)
 	if err!=nil { return nil,err }
 	if len(entry.Raw)+len(entry.Payload)+charge>request.HistoryLimits.TotalBytes {
@@ -248,6 +255,7 @@ func (o *Object) structuralEditorGroupVerifyPreparedLocked(ctx context.Context,
 	decoded.PrevIds=append([]string(nil),change.PreviousIds...)
 	decoded.Timestamp=change.Timestamp
 	scope:=structural.Scope{SpaceID:o.spaceId,ObjectID:o.tree.Id(),Dataset:"editor_blocks"}
+	if request.grammar == structuralRelationValueGroup { return structuralRelationVerifyNative(entry, request, decoded, change.Identity.Account(), change.AclHeadId) }
 	if request.grammar == structuralManagedAssetAppend {
 		return structuralManagedAssetVerifyNative(entry, request, decoded, change.Identity.Account(), change.AclHeadId)
 	}
@@ -316,7 +324,7 @@ func (o *Object) structuralEditorGroupCurrentLocked(ctx context.Context,
 		return nil,ErrStructuralEditorGroupChanged
 	}
 	batchRequest := request
-	if request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference || request.grammar == completeTableEditorGroup { batchRequest.grammar = completeRichEditorGroup }
+	if request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference || request.grammar == completeTableEditorGroup || request.grammar == structuralRelationValueGroup { batchRequest.grammar = completeRichEditorGroup }
 	data,effects,batch,err:=structuralEditorRequestBatch(ctx,epoch,batchRequest)
 	if err!=nil { return nil,err }
 	if !data.fold.Checked.FinalStateAccepted || data.materialization==nil {
@@ -350,6 +358,7 @@ func structuralEditorGroupPreflight(current *structuralEditorGroupCurrent,
     if request.grammar==torahQuoteEditorGroup { return torahQuotePreparedPreflight(current,entry,native,request) }
 	if request.grammar==completeWindowEditorGroup { return structuralEditorCompletePreflight(current,entry,native,request) }
 	if request.grammar==completeRichEditorGroup { return structuralEditorRichPreflight(current,entry,native,request) }
+	if request.grammar==structuralRelationValueGroup { return structuralRelationPreflight(current,entry,native,request) }
 	if request.grammar==completeTableEditorGroup { return structuralEditorTablePreflight(current,entry,native,request) }
 	if request.grammar==structuralManagedAssetAppend { return structuralManagedAssetPreflight(current,entry,native,request) }
 	if request.grammar==structuralManagedAssetReference { return structuralManagedAssetReferencePreflight(current,entry,native,request) }
@@ -397,7 +406,7 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 	if err:=ctx.Err();err!=nil { return nil,err }
 	request,payload,err:=structuralEditorGroupOwnIntent(request)
 	if err!=nil { return nil,err }
-	tree:=o.tree;tree.Lock();defer tree.Unlock()
+	tree:=o.tree;unlock:=o.structuralEditorRequestLock(request);defer unlock()
 	if err=o.structuralEditorRequestOwnerLocked(ctx,tree,journal,request);err!=nil { return nil,err }
 	entry,err:=request.grammar.load(ctx,journal,request.Binding)
 	if err==nil {
@@ -418,8 +427,8 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 		current,err:=o.structuralEditorGroupCurrentLocked(ctx,tree,request)
 		if err!=nil { return nil,err }
 		if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
-		if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
-			&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request.HistoryLimits);err!=nil { return nil,err }
+		if _,_,err=o.structuralEditorRequestPreparedContext(ctx,tree,o.signKey.GetPublic(),
+			&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request);err!=nil { return nil,err }
 		if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 			return nil,err
 		}
@@ -460,8 +469,8 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 	if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
 	// New asset admissions must also pass the original source-v1 final
 	// capacity guard before any reservation; the final append repeats it.
-	if request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference {
-		if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),raw,request.HistoryLimits);err!=nil { return nil,err }
+	if request.grammar == structuralManagedAssetAppend || request.grammar == structuralManagedAssetReference || request.grammar == structuralRelationValueGroup {
+		if _,_,err=o.structuralEditorRequestPreparedContext(ctx,tree,o.signKey.GetPublic(),raw,request);err!=nil { return nil,err }
 	}
 	entry,err=request.grammar.reserve(ctx,journal,entry)
 	if err!=nil { return nil,err }
@@ -473,8 +482,8 @@ func (o *Object) PrepareStructuralEditorGroup(ctx context.Context,journal *migra
 	native,err=o.structuralEditorGroupVerifyPreparedLocked(ctx,journal,entry,request,payload)
 	if err!=nil { return nil,err }
 	if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
-	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
-		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request.HistoryLimits);err!=nil { return nil,err }
+	if _,_,err=o.structuralEditorRequestPreparedContext(ctx,tree,o.signKey.GetPublic(),
+		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request);err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 		return nil,err
 	}
@@ -491,7 +500,7 @@ func (o *Object) CommitStructuralEditorGroup(ctx context.Context,journal *migrat
 	if err:=ctx.Err();err!=nil { return nil,err }
 	request,payload,err:=structuralEditorGroupOwnIntent(request)
 	if err!=nil { return nil,err }
-	tree:=o.tree;tree.Lock();defer tree.Unlock()
+	tree:=o.tree;unlock:=o.structuralEditorRequestLock(request);defer unlock()
 	if err=o.structuralEditorRequestOwnerLocked(ctx,tree,journal,request);err!=nil { return nil,err }
 	entry,err:=request.grammar.load(ctx,journal,request.Binding)
 	if err!=nil { return nil,err }
@@ -517,7 +526,7 @@ func (o *Object) CommitStructuralEditorGroup(ctx context.Context,journal *migrat
 		return nil,err
 	}
 	raw:=&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:bytes.Clone(entry.Raw)}
-	appendCtx,_,err:=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),raw, request.HistoryLimits)
+	appendCtx,_,err:=o.structuralEditorRequestPreparedContext(ctx,tree,o.signKey.GetPublic(),raw, request)
 	if err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 		return nil,err
@@ -554,7 +563,7 @@ func (o *Object) StructuralEditorGroupStatus(ctx context.Context,journal *migrat
 	if err:=ctx.Err();err!=nil { return nil,err }
 	request,payload,err:=structuralEditorGroupOwnIntent(request)
 	if err!=nil { return nil,err }
-	tree:=o.tree;tree.Lock();defer tree.Unlock()
+	tree:=o.tree;unlock:=o.structuralEditorRequestLock(request);defer unlock()
 	if err=o.structuralEditorRequestOwnerLocked(ctx,tree,journal,request);err!=nil { return nil,err }
 	entry,err:=request.grammar.load(ctx,journal,request.Binding)
 	if err!=nil { return nil,err }
@@ -577,8 +586,8 @@ func (o *Object) StructuralEditorGroupStatus(ctx context.Context,journal *migrat
 	current,err:=o.structuralEditorGroupCurrentLocked(ctx,tree,request)
 	if err!=nil { return nil,err }
 	if err=structuralEditorGroupPreflight(current,entry,native,request);err!=nil { return nil,err }
-	if _,_,err=o.structuralPreparedContext(ctx,tree,o.signKey.GetPublic(),
-		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request.HistoryLimits);err!=nil { return nil,err }
+	if _,_,err=o.structuralEditorRequestPreparedContext(ctx,tree,o.signKey.GetPublic(),
+		&treechangeproto.RawTreeChangeWithId{Id:entry.ChangeID,RawChange:entry.Raw}, request);err!=nil { return nil,err }
 	if err=o.structuralEditorGroupFenceLocked(ctx,tree,journal,request,current.position);err!=nil {
 		return nil,err
 	}

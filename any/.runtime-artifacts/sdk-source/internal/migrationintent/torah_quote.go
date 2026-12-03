@@ -19,7 +19,7 @@ func torahQuoteGroupFormat() structuralGroupJournalFormat {
 }
 
 func (f structuralGroupJournalFormat) valid() bool {
-	return f == originalStructuralGroupFormat() || f == torahQuoteGroupFormat() || f == structuralEditorCompleteFormat() || f == structuralEditorRichFormat() || f == structuralManagedAssetAppendFormat() || f == structuralManagedAssetReferenceFormat() || f == structuralEditorTableFormat()
+	return f == originalStructuralGroupFormat() || f == torahQuoteGroupFormat() || f == structuralEditorCompleteFormat() || f == structuralEditorRichFormat() || f == structuralManagedAssetAppendFormat() || f == structuralManagedAssetReferenceFormat() || f == structuralEditorTableFormat() || f == structuralRelationValueFormat()
 }
 
 // Keep original package-level helpers available to its existing controls.

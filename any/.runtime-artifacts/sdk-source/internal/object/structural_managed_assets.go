@@ -150,6 +150,8 @@ func OwnStructuralManagedAssetGroupRequest(in space.StructuralManagedAssetAppend
 	return StructuralEditorGroupRequest{grammar: structuralManagedAssetAppend, richIntent: intent, assetPayload: bytes.Clone(payload), Binding: migrationintent.StructuralEditorGroupBinding{StoreID: b.StoreID, AccountID: b.AccountID, SpaceID: b.SpaceID, ObjectID: b.ObjectID, OperationID: b.OperationID}, EpochCID: owned.EpochCID, SeedActivationCID: owned.SeedActivationCID, ExpectedSeedSHA256: owned.ExpectedSeedSHA256, ExpectedProjectionSHA256: owned.ExpectedProjectionSHA256, ExpectedNativeParents: owned.ExpectedNativeParents, HistoryLimits: DefaultStructuralHistoryLimits(), SeedLimits: crdt.DefaultStructuralSeedLimits(), Limits: structural.DefaultLimits()}, nil
 }
 func structuralManagedAssetOrGroupPayload(request StructuralEditorGroupRequest) ([]byte, error) {
+	if request.grammar == structuralRelationValueGroup { return structuralRelationRequestPayload(request) }
+	if request.relation != nil { return nil, ErrStructuralEditorGroupRecord }
 	if request.grammar == structuralManagedAssetAppend {
 		in, err := structuralAssetInputIntent(request.richIntent)
 		if err != nil {
