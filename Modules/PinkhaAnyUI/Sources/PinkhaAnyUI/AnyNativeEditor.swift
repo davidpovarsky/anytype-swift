@@ -49,7 +49,8 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
     private var rendering = false
     private var previousIDs: [String] = []
     private var interfaceDirection: PinkhaLayoutDirection = .leftToRight
-    private let conversationID = UUID()
+    // Shared by the original modal chat and the original Inspector AI slot.
+    let conversationID = UUID()
     private weak var activeTextView: UITextView?
     private var compositionUndo: [ObjectIdentifier: (source: String, selection: NSRange)] = [:]
     private var semanticAnchorInteractionID: UUID?
