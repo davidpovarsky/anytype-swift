@@ -25,7 +25,9 @@ struct EditorPageView: View {
     }
     
     var body: some View {
-        EditorSwiftUIViewContainer(viewController: stateModel.viewController)
+        PinkhaAuthoringNativeHost(editor: stateModel.viewController) {
+            EditorSwiftUIViewContainer(viewController: stateModel.viewController)
+        }
             .anytypeStatusBar(style: .default)
             .onDisappear {
                 PinkhaMiniAppsCoordinator.shared.detach(editor: stateModel.viewController)
