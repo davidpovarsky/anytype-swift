@@ -1,0 +1,438 @@
+import Foundation
+import SwiftUI
+import UIKit
+import Combine
+import Factory
+import Services
+import PinkhaKit
+import TorahInspectorCore
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+import ProtobufMessages
+#endif
+
+/// One downstream entry point from the original editor. Every destination below
+/// operates on that editor's original account, Space, object and native services.
+@MainActor
+enum PinkhaAuthoringCoordinator {
+    static func present(from editor: EditorPageController) {
+        guard editor.presentedViewController == nil, editor.viewIfLoaded?.window != nil,
+              let model = editor.viewModel, model.document.isOpened,
+              model.document.mode.isHandling else { return }
+        let controller = PinkhaAuthoringController(editor: editor)
+        // End native editing through its existing delegate. Snapshot generation
+        // still refuses a visible text/native-model mismatch; this is not an ack.
+        editor.view.endEditing(true)
+        let host = UIHostingController(rootView: PinkhaAuthoringWorkspaceView(controller: controller))
+        host.modalPresentationStyle = .pageSheet
+        if let sheet = host.sheetPresentationController {
+            sheet.detents = [.large()]
+            sheet.prefersGrabberVisible = true
+        }
+        editor.present(host, animated: true)
+    }
+}
+
+@MainActor
+final class PinkhaAuthoringController: ObservableObject {
+    enum Failure: LocalizedError {
+        case staleDocument, permissionDenied, unsavedText, selectExcerpt, nativeAnchorUnavailable
+        case missingAnchor, ambiguousAnchor, insertionUnconfirmed
+
+        var errorDescription: String? {
+            switch self {
+            case .staleDocument: PinkhaAuthoringStrings.text("המסמך או המרחב השתנו. פתח את כלי הכתיבה מחדש.", "The document or Space changed. Reopen the writing tools.")
+            case .permissionDenied: PinkhaAuthoringStrings.text("אין הרשאה לערוך את המסמך הזה.", "You cannot edit this document.")
+            case .unsavedText: PinkhaAuthoringStrings.text("העריכה האחרונה עדיין נשמרת. חזור למסמך ונסה שוב לאחר השמירה.", "The latest edit is still saving. Return to the document and try again after it is saved.")
+            case .selectExcerpt: PinkhaAuthoringStrings.text("בחר תחילה קטע טקסט במסמך, ואז פתח את כלי הכתיבה.", "First select an excerpt in the document, then open the writing tools.")
+            case .nativeAnchorUnavailable: PinkhaAuthoringStrings.text("שירות העוגנים המקורי אינו זמין בבנייה זו.", "The native anchor service is unavailable in this build.")
+            case .missingAnchor: PinkhaAuthoringStrings.text("הקטע שאליו הפנתה ההערה נמחק. אפשר לפתוח את גוף ההערה.", "The referenced excerpt was deleted. The note body is still available.")
+            case .ambiguousAnchor: PinkhaAuthoringStrings.text("נמצאו כמה עותקים של העוגן. יש לבדוק אותם במסמך.", "Multiple copies of this anchor were found. Review them in the document.")
+            case .insertionUnconfirmed: PinkhaAuthoringStrings.text("לא ניתן לאמת את הוספת המקור. בדוק את המסמך לפני ניסיון נוסף.", "The source insertion could not be confirmed. Check the document before retrying.")
+            }
+        }
+    }
+
+    private final class SelectedExcerpt {
+        weak var input: UITextView?
+        let block: BlockInformation
+        let text: String
+        let range: NSRange
+        let selection: PinkhaReferenceSelection
+
+        init(input: UITextView, block: BlockInformation, spaceID: String, objectID: String) throws {
+            let text = input.textStorage.string
+            let range = input.selectedRange
+            guard input.markedTextRange == nil, range.location != NSNotFound,
+                  range.length > 0, Range(range, in: text) != nil else { throw Failure.selectExcerpt }
+            self.input = input; self.block = block; self.text = text; self.range = range
+            // This UUID identifies a frozen UI observation, never a native CAS/revision.
+            selection = .init(spaceID: spaceID, objectID: objectID, blockID: block.id,
+                revision: UUID().uuidString, text: (text as NSString).substring(with: range))
+        }
+    }
+
+    @Published var message: String?
+    let document: any BaseDocumentProtocol
+    let metadata: AnytypePinkhaResearchMetadataStore
+    let session: TorahEditorSession?
+    let sidebar: PinkhaAuthoringSidebarModel
+    private weak var editor: EditorPageController?
+    private weak var originalModel: (any EditorPageViewModelProtocol)?
+    private let accountStorage: any BasicUserInfoStorageProtocol
+    private let accountID: String
+    private let excerpt: SelectedExcerpt?
+    private let blockIDAtEntry: String?
+    private let associations = AnytypeTorahAssociationRepository()
+
+    init(editor: EditorPageController) {
+        self.editor = editor
+        let model = editor.viewModel!
+        originalModel = model
+        document = model.document
+        session = model.torahSession
+        accountStorage = Container.shared.basicUserInfoStorage()
+        accountID = accountStorage.usersId
+        metadata = AnytypePinkhaResearchMetadataStore(document: model.document)
+        let input = editor.firstResponderView as? UITextView
+        let blockID = input.flatMap { Self.blockID(input: $0, editor: editor) }
+            ?? editor.collectionView.indexPathsForSelectedItems?.first.flatMap {
+                guard let item = editor.dataSource.itemIdentifier(for: $0),
+                      case .block(let block) = item else { return nil }
+                return block.blockId
+            }
+        blockIDAtEntry = blockID
+        if let input, let blockID, let block = model.document.infoContainer.get(id: blockID) {
+            excerpt = try? SelectedExcerpt(input: input, block: block,
+                spaceID: model.document.spaceId, objectID: model.document.objectId)
+        } else { excerpt = nil }
+        sidebar = PinkhaAuthoringSidebarModel(document: model.document, accountID: accountID,
+            windowID: editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier ?? UUID().uuidString,
+            jump: { [weak editor] blockID in
+                guard let editor, editor.viewModel?.document.isOpened == true else { return }
+                editor.dismiss(animated: true) { [weak editor] in editor?.revealBlock(blockId: blockID) }
+            })
+    }
+
+    var selectedBlockID: String? {
+        guard (try? authorizeRead()) != nil, let blockIDAtEntry,
+              document.infoContainer.get(id: blockIDAtEntry) != nil else { return nil }
+        return blockIDAtEntry
+    }
+
+    var canEdit: Bool { (try? authorizeWrite()) != nil }
+
+    func authorizeRead() throws {
+        try Task.checkCancellation()
+        guard let editor, let originalModel, editor.viewModel === originalModel,
+              editor.viewIfLoaded?.window != nil, originalModel.document === document,
+              !accountID.isEmpty, accountStorage.usersId == accountID,
+              document.isOpened, document.mode.isHandling, document.details?.isDeleted != true else {
+            throw Failure.staleDocument
+        }
+    }
+
+    func authorizeWrite() throws {
+        try authorizeRead()
+        guard document.permissions.canEditBlocks, !document.isLocked,
+              document.details?.isReadonly == false, document.details?.isArchived != true else {
+            throw Failure.permissionDenied
+        }
+    }
+
+    func currentSelection() -> PinkhaReferenceSelection? {
+        guard (try? authorizeRead()) != nil, let excerpt, let input = excerpt.input,
+              input.markedTextRange == nil, input.selectedRange == excerpt.range,
+              input.textStorage.string.utf8.elementsEqual(excerpt.text.utf8),
+              document.infoContainer.get(id: excerpt.block.id) == excerpt.block,
+              let editor, Self.blockID(input: input, editor: editor) == excerpt.block.id,
+              input.window === editor.viewIfLoaded?.window else { return nil }
+        return excerpt.selection
+    }
+
+    func selectedAnchor() -> PinkhaSemanticTextAnchor? {
+        guard currentSelection() != nil, let excerpt, let input = excerpt.input,
+              let attributed = input.attributedText,
+              excerpt.range.location < attributed.length else { return nil }
+        let value = attributed.attribute(.link, at: excerpt.range.location, effectiveRange: nil)
+        let url = (value as? URL) ?? (value as? String).flatMap(URL.init(string:))
+        guard let url, let anchor = try? PinkhaSemanticTextAnchor(markerURL: url),
+              anchor.belongsTo(spaceID: document.spaceId, objectID: document.objectId) else { return nil }
+        return anchor
+    }
+
+    func createAnchor() async throws -> PinkhaSemanticTextAnchor {
+        try authorizeWrite()
+        if let anchor = selectedAnchor() { return anchor }
+        guard currentSelection() != nil, let excerpt, let input = excerpt.input,
+              input.isEditable, let text = excerpt.block.textContent,
+              BlockRestrictionsBuilder.build(textContentType: text.contentType).canApplyOtherMarkup,
+              text.contentType != .title, text.contentType != .description else { throw Failure.selectExcerpt }
+#if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
+        let anchor = try PinkhaSemanticTextAnchor(spaceID: document.spaceId, objectID: document.objectId)
+        let lease = try PinkhaNativeReadLifetime.shared.lease(forOpenedSpaceID: document.spaceId)
+        let service = AnytypeHeartSemanticAnchorService()
+        let pending = try await service.prepareVisibleSelection(anchor: anchor, blockID: excerpt.block.id,
+            visibleText: excerpt.text, selection: excerpt.range, lease: lease)
+        try authorizeWrite()
+        guard currentSelection() == excerpt.selection else { throw Failure.selectExcerpt }
+        let capture = try await service.apply(pending)
+        try authorizeWrite()
+        try lease.validate()
+        guard capture.generation == lease.generation else { throw Failure.staleDocument }
+        return anchor
+#else
+        throw Failure.nativeAnchorUnavailable
+#endif
+    }
+
+    func snapshot(locale: Locale = .current, style: TorahReferenceFormatStyle = .localized) async throws -> PinkhaDocumentExportSnapshot {
+        try authorizeRead()
+        if let excerpt, let native = document.infoContainer.get(id: excerpt.block.id)?.textContent,
+           !native.text.utf8.elementsEqual(excerpt.text.utf8) { throw Failure.unsavedText }
+        let snapshot = try await PinkhaNativeExportSnapshot.capture(document: document,
+            locale: locale, citationStyle: style, associations: associations, accountStorage: accountStorage)
+        try authorizeRead()
+        return snapshot
+    }
+
+    func researchModel() throws -> PinkhaResearchWorkspaceModel {
+        try authorizeRead()
+        guard let session else { throw Failure.staleDocument }
+        let repository = try PinkhaResearchRepository(spaceID: document.spaceId,
+            objectID: document.objectId, store: metadata, associations: associations)
+        return PinkhaResearchWorkspaceModel(repository: repository, inspectorRepository: session.repository,
+            canEdit: { [weak self] in self?.canEdit == true },
+            availableSources: { [weak session] in
+                var ids = Set<String>()
+                return (session?.associationRecords.map(\.item) ?? []).filter { ids.insert($0.id).inserted }
+            }, selectedBlockID: { [weak self] in self?.selectedBlockID },
+            selectedAnchor: { [weak self] in self?.selectedAnchor() },
+            openSource: { [weak self] in self?.openSource($0, related: false) },
+            openRelated: { [weak self] in self?.openSource($0, related: true) },
+            insertSource: { [weak self] transfer in
+                guard let self, let editor = self.editor else { throw Failure.staleDocument }
+                try self.authorizeWrite()
+                guard let action = editor.viewModel.makeExternalTorahDropInsertion(targetBlockId: self.selectedBlockID) else {
+                    throw Failure.insertionUnconfirmed
+                }
+                await action(transfer)
+                try self.authorizeWrite()
+                guard case .saved? = self.session?.persistenceState else { throw Failure.insertionUnconfirmed }
+            }, openQuestion: { [weak self] in self?.openQuestion($0) },
+            openDocument: { [weak self] in self?.openObject($0.objectID, spaceID: $0.spaceID, blockID: $0.blockID) })
+    }
+
+    func openSource(_ selection: TorahInspectorSelection, related: Bool) {
+        performAfterDismiss { [weak self] in
+            guard let self else { return }
+            self.session?.openResolvedReferenceFromStandaloneSearch(selection)
+            if related { self.session?.selectedTool = .relatedDocuments }
+        }
+    }
+
+    func searchSources() {
+        performAfterDismiss { [weak self] in
+            guard let self else { return }
+            self.session?.presentSearch(scope: self.selectedBlockID.map { .block($0) } ?? .document)
+        }
+    }
+
+    func openObject(_ objectID: String, spaceID: String, blockID: String? = nil) {
+        guard spaceID == document.spaceId, !objectID.isEmpty else { return }
+        performAfterDismiss { [weak self] in
+            self?.editor?.viewModel.router.showEditorScreen(data: .editor(.page(.init(
+                objectId: objectID, spaceId: spaceID, blockId: blockID))))
+        }
+    }
+
+    func navigate(_ blockID: String) {
+        guard document.infoContainer.get(id: blockID) != nil else { return }
+        performAfterDismiss { [weak self] in self?.editor?.revealBlock(blockId: blockID) }
+    }
+
+    private func openQuestion(_ question: PinkhaOpenQuestion) {
+        guard question.spaceID == document.spaceId, question.objectID == document.objectId else { return }
+        guard let anchor = question.anchor else { navigate(question.blockID); return }
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            do {
+                let current = try await self.snapshot()
+                let result = try PinkhaSemanticTextAnchorResolver.resolve(anchor, spaceID: current.spaceID,
+                    objectID: current.objectID, blocks: current.blocks.map { .init(id: $0.id, content: $0.text) })
+                switch result {
+                case .resolved(let fragments):
+                    guard let fragment = fragments.first else { throw Failure.missingAnchor }
+                    self.navigate(fragment.blockID)
+                case .missing: throw Failure.missingAnchor
+                case .ambiguous: throw Failure.ambiguousAnchor
+                }
+            } catch { self.message = error.localizedDescription }
+        }
+    }
+
+    private func performAfterDismiss(_ action: @escaping @MainActor () -> Void) {
+        do { try authorizeRead() } catch { message = error.localizedDescription; return }
+        editor?.dismiss(animated: true) { [self] in
+            guard (try? self.authorizeRead()) != nil else { return }
+            action()
+        }
+    }
+
+    private static func blockID(input: UIView, editor: EditorPageController) -> String? {
+        var parent: UIView? = input
+        while let current = parent {
+            if let cell = current as? UICollectionViewCell,
+               let index = editor.collectionView.indexPath(for: cell),
+               let item = editor.dataSource.itemIdentifier(for: index),
+               case .block(let block) = item { return block.blockId }
+            parent = current.superview
+        }
+        return nil
+    }
+}
+
+private enum PinkhaAuthoringDestination: String, Identifiable {
+    case research, references, history, quickIdeas, footnotes, sidebar, export
+    var id: Self { self }
+}
+
+private struct PinkhaAuthoringWorkspaceView: View {
+    @StateObject var controller: PinkhaAuthoringController
+    @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
+    @State private var destination: PinkhaAuthoringDestination?
+    @State private var research: PinkhaResearchWorkspaceModel?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let message = controller.message { Section { Text(message).foregroundStyle(.secondary) } }
+                Section(tr("לימוד", "Study")) {
+                    item(.research, "לוח סוגיה, מקורות וצריך עיון", "Study board, sources and questions", "rectangle.split.3x1")
+                    Button { controller.searchSources() } label: { Label(tr("חפש מקור תורני", "Find a Torah source"), systemImage: "magnifyingglass") }
+                        .disabled(controller.session == nil)
+                    item(.references, "זיהוי מראי מקומות בקטע שנבחר", "Recognize references in selected text", "text.magnifyingglass")
+                }
+                Section(tr("כתיבה", "Writing")) {
+                    item(.footnotes, "הערות שוליים", "Footnotes", "text.append")
+                    item(.history, "מהדורות והשוואת נוסחים", "Editions and revision comparison", "clock.arrow.circlepath")
+                    item(.quickIdeas, "תיבת רעיונות", "Quick ideas", "square.and.pencil")
+                    item(.sidebar, "ספרייה ותוכן עניינים", "Library and outline", "sidebar.leading")
+                    item(.export, "ייצוא ועיצוב מראי מקומות", "Export and citation format", "square.and.arrow.up")
+                }
+            }
+            .navigationTitle(tr("כתיבה ולימוד", "Writing & study"))
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("סגור", "Close")) { dismiss() } } }
+            .task { await controller.session?.refreshAssociationSnapshot() }
+        }
+        .sheet(item: $destination) { destination in destinationView(destination) }
+    }
+
+    private func item(_ destination: PinkhaAuthoringDestination, _ he: String, _ en: String, _ image: String) -> some View {
+        Button {
+            if destination == .research {
+                do { research = try controller.researchModel() }
+                catch { controller.message = error.localizedDescription; return }
+            }
+            if destination == .references, controller.currentSelection() == nil {
+                controller.message = PinkhaAuthoringController.Failure.selectExcerpt.localizedDescription; return
+            }
+            self.destination = destination
+        } label: { Label(tr(he, en), systemImage: image) }
+        .accessibilityIdentifier("pinkha.authoring.open.\(destination.rawValue)")
+    }
+
+    @ViewBuilder private func destinationView(_ destination: PinkhaAuthoringDestination) -> some View {
+        switch destination {
+        case .research:
+            if let research { PinkhaResearchWorkspaceView(model: research) }
+        case .references:
+            if let selection = controller.currentSelection(), let session = controller.session {
+                PinkhaReferenceRecognitionView(selection: selection,
+                    currentSelection: { controller.currentSelection() }, confirm: { candidate, frozen in
+                        try controller.authorizeWrite()
+                        try await PinkhaReferenceAssociationBridge.confirm(candidate: candidate,
+                            selection: frozen, session: session,
+                            isCurrentSelection: { controller.currentSelection() == frozen })
+                    })
+            }
+        case .history:
+            PinkhaRevisionHistoryView(model: PinkhaNativeRevisionController(
+                objectID: controller.document.objectId, spaceID: controller.document.spaceId,
+                metadata: controller.metadata, canEdit: { controller.canEdit && controller.document.permissions.canRestoreVersionHistory }))
+        case .quickIdeas:
+            PinkhaQuickIdeaCaptureView(parentObjectID: controller.document.objectId,
+                spaceID: controller.document.spaceId, source: controller.session?.currentAssociations.first,
+                metadata: controller.metadata, authorize: { try controller.authorizeWrite() },
+                openObject: { controller.openObject($0, spaceID: $1) })
+        case .footnotes:
+            PinkhaNativeFootnotesView(model: PinkhaNativeFootnotesController(
+                objectID: controller.document.objectId, spaceID: controller.document.spaceId,
+                snapshot: { try await controller.snapshot() }, createAnchor: { try await controller.createAnchor() },
+                selectedBlockID: { controller.selectedBlockID }, navigate: { controller.navigate($0) },
+                authorize: { try controller.authorizeWrite() }))
+        case .sidebar:
+            PinkhaAuthoringSidebarView(model: controller.sidebar) {
+                HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: controller.document.spaceId), context: .navigation)
+            }
+        case .export:
+            PinkhaAuthoringExportView(controller: controller)
+        }
+    }
+
+    private func tr(_ he: String, _ en: String) -> String { PinkhaAuthoringStrings.text(he, en, locale: locale) }
+}
+
+private struct PinkhaAuthoringExportView: View {
+    let controller: PinkhaAuthoringController
+    @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
+    @State private var style: TorahReferenceFormatStyle = .localized
+    @State private var language = "he"
+    @State private var busy = false
+    @State private var url: URL?
+    @State private var message: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section(tr("מראי מקומות", "Citation format")) {
+                    Picker(tr("שפת הייצוא", "Export language"), selection: $language) {
+                        Text("עברית").tag("he"); Text("English").tag("en")
+                    }
+                    Picker(tr("תצוגה", "Display"), selection: $style) {
+                        Text(tr("לפי שפה", "Localized")).tag(TorahReferenceFormatStyle.localized)
+                        Text(tr("מראה מקום קנוני", "Canonical")).tag(TorahReferenceFormatStyle.canonical)
+                        Text(tr("כולל ייחוס", "Qualified")).tag(TorahReferenceFormatStyle.qualified)
+                    }
+                }
+                Section {
+                    Button("DOCX") { export(.docx) }.accessibilityIdentifier("pinkha.authoring.export.docx")
+                    Button("PDF") { export(.pdf) }.accessibilityIdentifier("pinkha.authoring.export.pdf")
+                    if busy { ProgressView() }
+                    if let url { ShareLink(item: url) { Label(tr("שמור או שתף", "Save or share"), systemImage: "square.and.arrow.up") } }
+                    if let message { Text(message).foregroundStyle(.secondary) }
+                }
+                .disabled(busy)
+            }
+            .navigationTitle(tr("ייצוא מסמך", "Export document"))
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("סגור", "Close")) { dismiss() } } }
+            .onAppear { language = locale.language.languageCode?.identifier == "he" ? "he" : "en" }
+        }
+    }
+
+    private func export(_ format: PinkhaNativeDocumentExporter.Format) {
+        guard !busy else { return }
+        busy = true; message = nil; url = nil
+        Task { @MainActor in
+            defer { busy = false }
+            do {
+                let snapshot = try await controller.snapshot(locale: Locale(identifier: language), style: style)
+                // Formatting reads the immutable snapshot; canonical source data is never rewritten.
+                url = try PinkhaNativeDocumentExporter.export(snapshot, format: format)
+            } catch { message = error.localizedDescription }
+        }
+    }
+
+    private func tr(_ he: String, _ en: String) -> String { PinkhaAuthoringStrings.text(he, en, locale: locale) }
+}
