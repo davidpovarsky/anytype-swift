@@ -19,6 +19,21 @@ extension AnyHanlinPresentation {
         conversationID: UUID, locale: Locale = .autoupdatingCurrent,
         creation: AnyHanlinCreationServices? = nil
     ) async throws -> PinkhaHanlinChatController {
+        try await presentFromNativeEditor(from: presenter, native: native, documents: documents,
+            client: client, sourceOwner: sourceOwner, conversationID: conversationID,
+            locale: locale, creation: creation, persistenceFactory: nil)
+    }
+
+    @MainActor
+    @discardableResult
+    public static func presentFromNativeEditor(
+        from presenter: UIViewController, native: AnyApplicationSession,
+        documents: AnyEditorDocumentStore, client: AnyHTTPClient,
+        sourceOwner: any AnyHanlinSourcePresentationOwner,
+        conversationID: UUID, locale: Locale = .autoupdatingCurrent,
+        creation: AnyHanlinCreationServices? = nil,
+        persistenceFactory: PinkhaHanlinConversationPersistence.Factory?
+    ) async throws -> PinkhaHanlinChatController {
         #if DEBUG && targetEnvironment(simulator)
         if let request = try PinkhaHanlinSaveMessageAcceptancePreparation.loadIfRequested(engine: .any) {
             let admission = try await AnyHanlinSaveMessageNativeAdmission.inspect(native: native,
@@ -33,7 +48,8 @@ extension AnyHanlinPresentation {
             // the ordinary create-only host. Close it before supplying the fresh
             // fixture bound to the newly observed process/runtime receipt.
             return try present(from: presenter, native: native, documents: documents,
-                sourceOwner: sourceOwner, conversationID: conversationID, locale: locale, creation: creation)
+                sourceOwner: sourceOwner, conversationID: conversationID, locale: locale, creation: creation,
+                persistenceFactory: persistenceFactory)
         }
         if let fixture = try PinkhaHanlinSaveMessageAcceptanceFixture.loadIfRequested(engine: .any) {
             guard let creation, creation.creator.workspace == native.workspace,
@@ -55,16 +71,18 @@ extension AnyHanlinPresentation {
                         try await admission.verifyCreatedDocument(snapshot, fixture: fixture,
                             native: native, documents: documents, client: client, sourceOwner: sourceOwner)
                     }
-                }))
+                }), persistenceFactory: persistenceFactory)
         }
         #endif
         if let creation {
             return try presentForSavingMessages(from: presenter, native: native,
                 documents: documents, client: client, sourceOwner: sourceOwner,
-                conversationID: conversationID, locale: locale, creation: creation)
+                conversationID: conversationID, locale: locale, creation: creation,
+                persistenceFactory: persistenceFactory)
         }
         return try present(from: presenter, native: native, documents: documents,
-            sourceOwner: sourceOwner, conversationID: conversationID, locale: locale, creation: creation)
+            sourceOwner: sourceOwner, conversationID: conversationID, locale: locale, creation: creation,
+                persistenceFactory: persistenceFactory)
     }
 }
 

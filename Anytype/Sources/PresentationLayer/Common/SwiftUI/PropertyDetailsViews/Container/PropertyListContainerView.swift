@@ -49,11 +49,11 @@ struct PropertyListContainerView<Content>: View where Content: View {
             }
             
             list
-                .if(isEmpty) {
+                .if(isEmpty, transform: {
                     $0.overlay(alignment: .center) {
                         emptyState
                     }
-                }
+                })
         }
         .background(Color.Background.secondary)
     }

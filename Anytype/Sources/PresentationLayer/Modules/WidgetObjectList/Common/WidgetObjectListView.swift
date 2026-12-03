@@ -70,11 +70,11 @@ struct WidgetObjectListView: View {
                 ForEach(section.rows, id: \.id) { row in
                     WidgetObjectListRowView(model: row)
                 }
-                .if(allowDnd) {
+                .if(allowDnd, transform: {
                     $0.onMove { from, to in
                         model.onMove(from: from, to: to)
                     }
-                }
+                })
             }
             AnytypeNavigationSpacer(minHeight: 130)
         }

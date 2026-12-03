@@ -846,6 +846,60 @@ The original model now retains only a weak reference to the provider-owned quali
 
 Update only the existing model map row and append the protected586 byte-identical protocol preimage. Preserve all prior map entries and original product logic. The producer must attach its actual qualified owner at its original editor factory; until then authoring must remain read-only/refused at that boundary. Source publication is not native dispatch, atomic save, App/UI or release acceptance. Full App source and the active frozen build are unchanged by publishing this separate integration continuation.
 
+## 2026-12-03 — FINAL02 UI01 original property-name alignment
+
+The owner explicitly requested completion of the original Properties UI and the
+UI01 audit finding. The existing row mirrors its original name column in RTL,
+but AnytypeLabel receives a paragraph explicitly aligned left by the original
+UIKitAnytypeText. A downstream wrapper cannot reach that private native label.
+
+The sole original product edit is fifteen additive lines in PropertyBlockView:
+apply the interface's semantic-leading alignment to that name label after each
+normal/deleted configuration and when its layout direction changes. The original
+40-percent name column, 12-point spacing, native values, action callbacks, fonts,
+icons, property metadata, sheet and document alignment remain unchanged.
+UIKitAnytypeText and AnytypeLabel are not changed globally.
+
+The entire preimage is byte-identical at protected baseline 586c98b, original
+upstream 7f4faf1 and immediate current 10ddb2d. Its immutable blob is
+9d7ecfe9d35aefc2da79251283daf6e002c59ad3. The retained complete preimage and three
+literal inverse hunks in `docs/validation/20261203-final02-ui01-property-name` recover every original byte. The source
+map appends exactly one row; it retains all preceding rows and their evidence.
+
+Two new original-App test methods / three parameterized cases exercise actual
+PropertyBlockView, AnytypeLabel, native PropertyItemModel, value renderers and
+fonts. Tests inspect the actual UILabel's paragraph and rendered glyph margins,
+as well as original column geometry, tags/URL/empty/read-only fixtures, Hebrew,
+English, reuse, deleted names and live direction changes. This native component
+raster is a test observation, not a full application screenshot or UI acceptance.
+
+Tests and current UI01 screenshot parity remain NOT_RUN at publication. The real
+original App graph is required; no substitute markup/font/value classes or
+competing component build is authorized by this entry. Physical-device, eight
+language/theme/device cells, accessibility and complete Properties acceptance
+remain independently open. Rollback reverses only this leaf and its new map row,
+preserving all parallel UI, storage, SDK and source-evidence work.
+
+## 2026-12-03 — FINAL02 native Torah property picker title
+
+The original downstream TorahNativePropertyEditorView displayed the schema's
+fixed Hebrew name in its navigation title even when the shared picker interface
+was English. A one-line original UI hook now uses the same existing localized
+SearchScope title as that shared picker. Stored property metadata and the three
+native חידוש / מאמר / מחקר Type names remain byte-identical. No source/topic/word
+identity, search, repository, Inspector, model or callback changes.
+
+Protected baseline586c98, currentd012 and FINAL03 peer0eab all contain the same
+complete preimage60c5d0027a257bae83d99bfa7b296ee8d966e8ed. The one-line inverse and
+retained preimage are in `docs/validation/20261203-final02-property-picker-title`. Ownership coordination is recorded in
+continuation comment1221151128571166; FINAL02 root authorized the narrow hook.
+
+This reuses established localized strings rather than creating a second title
+table or a test that mirrors the one-line call. Actual original native navigation
+title observation and full Properties UI remain NOT_RUN. All prior test and
+source evidence retains its original scope. Rollback reverses only this line and
+its appended map/register evidence.
+
 ## 2026-12-03 — Original document menu entry for advanced authoring
 
 The current owner requests FINAL02's minimal original-editor hook for FINAL04's
@@ -863,3 +917,20 @@ is recorded in existing map row108. The composed FINAL04 provider must be presen
 before typecheck. Compilation, actual menu presentation, VoiceOver and UIKit
 acceptance remain separate pending gates. Rollback removes this one action and
 reverses only its map/register record; other menu entries remain exact.
+
+### FINAL02 prepared original factory binding preservation
+
+The existing prepared factory now tries to attach its SAME retained owner through the downstream model seam. Source review showed that the current managed complete mount constructs a document-lifetime owner without an original RPC source binding. The hook catches only unqualifiedDispatch, retaining that original managed renderer and leaving original-RPC authoring unavailable. Every other document/owner error and the final owner validation still propagate. No additional owner, authority, flush, pending-draft acknowledgement or native capability is introduced. This is a forward source hook, not completed provider/runtime acceptance. The ordinary Heart factory remains unchanged until its existing qualified owner is supplied.
+
+
+### FINAL02 coordinated authoring source composition at current provider
+
+Compose the complete FINAL04 ec87 authoring cohort with FINAL03 shared bae1c508. The original settings-menu hook is placed only inside the existing ordinary menu; the prepared provider's settingsMenu route remains byte-identical. The shared TorahEditorSession formatter extraction is a clean three-way merge with exact inverse restoration of both complete parents. Add the original semantic-marker route only with its actual owner-bound FootnoteNavigation and snapshot dependencies. All current UI01/title, source types, provider package/native graph and earlier evidence are retained. The original qualified factory hook tolerates only missing original-RPC qualification and does not synthesize a writer. Sidebar host and folded-row companion hooks remain separate. Full App compilation, current native authoring, UI4, PDF correctness and runtime parity remain open.
+
+## FINAL02 original native authoring host seams — 2026-12-03
+
+- Scope: `EditorPageController.swift` adds only a weak `PinkhaAuthoringNativeHostModel?` presentation reference. `EditorPageView.swift` wraps its unchanged `EditorSwiftUIViewContainer` in the downstream `PinkhaAuthoringNativeHost` using the same `stateModel.viewController`.
+- Purpose: allow FINAL04's existing sidebar to compose the original editor and original HomeWidgetsCoordinatorView with inherited per-window `Environment.pageNavigation`. These seams do not create a document, writer, storage owner, navigation object or global registry.
+- Retention: all current factory, StateObject, controller, focus, MiniApps, Hanlin and lifecycle code remains. The forward 4cf merge retains the PRO02 provider changes and `onNativeEditorChange` callbacks; exact inverse-merge receipts preserve both parents.
+- Dependency: the separately owned FINAL04 host type and view API from Asana story `1221151401194300` must be present in the combined candidate. The two-hook leaf alone is not a build-qualified product.
+- Acceptance: original App typecheck, inline sidebar lifecycle, same-controller identity, real scrolling, per-window Home navigation, cancellation/retirement and current UI parity remain required. No native or visual PASS follows from source/merge verification.

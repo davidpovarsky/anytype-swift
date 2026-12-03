@@ -1,0 +1,52 @@
+CreatedAt supplied to real store constructor calls; assertions unchanged.
+["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift", "test", "--package-path", "/Users/m1/builds/pinkha-final03-hanlin-20261203/package", "--scratch-path", "/Users/m1/builds/pinkha-final03-hanlin-20261203/build", "--cache-path", "/Users/m1/builds/pinkha-final03-hanlin-20261203/cache", "--jobs", "1"]
+warning: 'package': failed to retrieve search paths with pkg-config; maybe pkg-config is not installed
+warning: 'package': couldn't find pc file for sqlite3
+Building for debugging...
+[Planning]
+[Computing dependencies]
+[Provisioning 4 / 8]
+[Provisioning 1 / 8]
+[Using on-disk description]
+[1 / 39]
+[1 / 20] PinkhaHanlinCore
+[1 / 15] PinkhaAnyHanlinTests-product
+[3 / 15] PinkhaAnyHanlinTests-product
+[4 / 15] PinkhaAnyHanlinTests-product
+[6 / 17] PinkhaAnyHanlinTests-product
+[7 / 17] PinkhaAnyHanlinTests-product
+[11 / 17] PinkhaAnyHanlinTests-product
+[14 / 17] AllIncludingTests
+[15 / 17] PinkhaAnyHanlinTests-product
+Build complete! (50,91 secs)
+Test Suite 'All tests' started at 2026-12-03 23:00:32.909.
+Test Suite 'PinkhaAnyHanlinTests.xctest' started at 2026-12-03 23:00:32.910.
+Test Suite 'PinkhaHanlinSharedConversationBindingTests' started at 2026-12-03 23:00:32.910.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testCancelledCallerCannotDispatchSave]' started.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testCancelledCallerCannotDispatchSave]' passed (0.056 seconds).
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testOriginalCASAndDeleteTombstoneArePreserved]' started.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testOriginalCASAndDeleteTombstoneArePreserved]' passed (0.051 seconds).
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testOriginalSQLiteReopensSameConversationAndRevision]' started.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testOriginalSQLiteReopensSameConversationAndRevision]' passed (0.055 seconds).
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRejectsAnotherConversationAndSpaceBeforeDispatch]' started.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRejectsAnotherConversationAndSpaceBeforeDispatch]' passed (0.101 seconds).
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRejectsChangedAuthenticatedContext]' started.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRejectsChangedAuthenticatedContext]' passed (0.030 seconds).
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRejectsEqualButDifferentLeaseWithoutRevokingActualStore]' started.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRejectsEqualButDifferentLeaseWithoutRevokingActualStore]' passed (0.041 seconds).
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRetiredNativeSourceCannotWriteOriginalDatabase]' started.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRetiredNativeSourceCannotWriteOriginalDatabase]' passed (0.110 seconds).
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRetirementAfterOriginalReadDoesNotPublishPayload]' started.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testRetirementAfterOriginalReadDoesNotPublishPayload]' passed (0.028 seconds).
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testSynchronousRevokeDuringValidationClosesExactLease]' started.
+Test Case '-[PinkhaAnyHanlinTests.PinkhaHanlinSharedConversationBindingTests testSynchronousRevokeDuringValidationClosesExactLease]' passed (0.090 seconds).
+Test Suite 'PinkhaHanlinSharedConversationBindingTests' passed at 2026-12-03 23:00:33.477.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.562 (0.567) seconds
+Test Suite 'PinkhaAnyHanlinTests.xctest' passed at 2026-12-03 23:00:33.478.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.562 (0.568) seconds
+Test Suite 'All tests' passed at 2026-12-03 23:00:33.478.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.562 (0.569) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.003 seconds.

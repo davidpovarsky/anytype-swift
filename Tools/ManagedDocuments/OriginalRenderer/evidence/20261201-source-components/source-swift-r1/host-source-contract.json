@@ -1,0 +1,50 @@
+{
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-unified-documents-sdk-20261201/Modules/PinkhaAnyHost",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-unified-documents-sdk-20261201/.build-sdk",
+    "--jobs",
+    "4",
+    "--skip-update",
+    "--force-resolved-versions",
+    "--filter",
+    "ManagedSourceContractTests"
+  ],
+  "pid": 96446,
+  "exitCode": 1,
+  "seconds": 10.213984625000002,
+  "expectedCount": 5,
+  "passed": [],
+  "failed": [],
+  "logSHA256": "5a1351a7db3bb2728afd39d15f2b5426d8a811f09c396168cc8e438011e76e92",
+  "preflight": {
+    "utc": "2026-12-01T19:03:57.928006+00:00",
+    "loadDiagnosticOnly": [
+      76.66845703125,
+      124.71875,
+      206.92431640625
+    ],
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291272792 139250392    68% 3541706 1392503920    0%   /System/Volumes/Data",
+    "swap": "vm.swapusage: total = 9216.00M  used = 8076.62M  free = 1139.38M  (encrypted)",
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%"
+  },
+  "resources": [
+    {
+      "utc": "2026-12-01T19:03:58.432578+00:00",
+      "loadDiagnosticOnly": [
+        76.66845703125,
+        124.71875,
+        206.92431640625
+      ],
+      "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 291272824 139250360    68% 3541707 1392503600    0%   /System/Volumes/Data",
+      "swap": "vm.swapusage: total = 9216.00M  used = 8076.62M  free = 1139.38M  (encrypted)",
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%"
+    }
+  ],
+  "status": "FAILED",
+  "resolvedSHA256": "71498aacdd54f0614f65508e85519f78bcdf2350f1dc198e797f5d6782af6942"
+}

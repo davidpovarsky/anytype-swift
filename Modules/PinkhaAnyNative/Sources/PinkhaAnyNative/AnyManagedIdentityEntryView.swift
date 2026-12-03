@@ -1,0 +1,149 @@
+import SwiftUI
+import PinkhaAnyRuntime
+import PinkhaAnyUI
+import PinkhaManagedIdentity
+
+/// Explicit host configuration. The caller chooses the existing authorized
+/// keychain group and shares this namespace/provider across its managed hosts.
+public struct AnyNativeManagedIdentityConfiguration: Sendable {
+    public let namespace: String
+    public let recovery: any AnyManagedIdentityRecoveryProvider
+    public let providerDisplayName: String
+
+    public init(namespace: String, recovery: any AnyManagedIdentityRecoveryProvider,
+                providerDisplayName: String) throws {
+        guard !namespace.isEmpty, namespace.utf8.count <= 180,
+              !providerDisplayName.isEmpty, providerDisplayName.utf8.count <= 160 else {
+            throw AnyNativeApplicationError.invalidConfiguration
+        }
+        self.namespace = namespace; self.recovery = recovery
+        self.providerDisplayName = providerDisplayName
+    }
+
+    /// Synthetic shared-store launch scopes stay isolated from normal accounts.
+    /// The existing real App Group/keychain entitlement is still required.
+    public static func managedInterop(launch: AnyNativeLaunchConfiguration) throws -> Self {
+        guard launch.usesSharedStore,
+              let id = try AnyManagedInteropDirectory.scopeID(for: launch.credentialService) else {
+            throw AnyNativeApplicationError.invalidConfiguration
+        }
+        let suffix = id.uuidString.lowercased()
+        let provider = try AnyManagedKeychainIdentityRecovery(
+            service: "io.itorah.managed.recovery." + suffix,
+            accessGroup: AnyManagedInteropDirectory.groupID)
+        return try Self(namespace: "io.itorah.managed." + suffix, recovery: provider,
+            providerDisplayName: "iCloud Keychain")
+    }
+}
+
+/// Insert these native Form sections inside the original account root. This
+/// view retains only explicit opt-in state. The original root owns all async
+/// actions, busy state, cancellation, account transitions and native shutdown.
+@MainActor
+public struct AnyManagedIdentityEntryView: View {
+    private let configuration: AnyNativeManagedIdentityConfiguration
+    private let scope: AnyManagedIdentityScope
+    private let recoverableAccounts: [AnyManagedIdentityBinding]
+    private let pendingAccounts: [AnyNativeAccount]
+    private let available: Bool
+    private let busy: Bool
+    private let onCreate: @MainActor (AnyManagedIdentityConsent) -> Void
+    private let onRestore: @MainActor (String, AnyManagedIdentityConsent) -> Void
+    private let onRetry: @MainActor (String, AnyManagedIdentityConsent) -> Void
+    private let onRefresh: @MainActor (AnyManagedIdentityConsent) -> Void
+    @State private var acceptsManagedContent = false
+    @State private var acceptsIdentityRecovery = false
+
+    public init(configuration: AnyNativeManagedIdentityConfiguration,
+                scope: AnyManagedIdentityScope,
+                recoverableAccounts: [AnyManagedIdentityBinding],
+                pendingAccounts: [AnyNativeAccount] = [],
+                available: Bool, busy: Bool,
+                onCreate: @escaping @MainActor (AnyManagedIdentityConsent) -> Void,
+                onRestore: @escaping @MainActor (String, AnyManagedIdentityConsent) -> Void,
+                onRetry: @escaping @MainActor (String, AnyManagedIdentityConsent) -> Void,
+                onRefresh: @escaping @MainActor (AnyManagedIdentityConsent) -> Void) {
+        self.configuration = configuration; self.scope = scope
+        self.recoverableAccounts = recoverableAccounts; self.pendingAccounts = pendingAccounts
+        self.available = available; self.busy = busy
+        self.onCreate = onCreate; self.onRestore = onRestore
+        self.onRetry = onRetry; self.onRefresh = onRefresh
+    }
+
+    public var body: some View {
+        Group {
+            Section {
+                Text(text("מסמכים במצב זה נשמרים באחסון מנוהל. שירות האחסון יכול לקרוא את התוכן.",
+                          "Documents in this mode use managed storage. The storage service can read their content."))
+                Toggle(text("אני מסכים לשמירת תוכן באחסון מנוהל",
+                            "I agree to managed content storage"), isOn: $acceptsManagedContent)
+                    .accessibilityIdentifier("any-managed-content-consent")
+                Toggle(text("הפעלת שחזור זהות מוגן ללא שמירת מילות שחזור",
+                            "Use protected identity recovery without managing a recovery phrase"),
+                       isOn: $acceptsIdentityRecovery)
+                    .accessibilityIdentifier("any-managed-identity-consent")
+                Button(text("יצירת חשבון מנוהל", "Create managed account"),
+                       systemImage: "person.badge.plus") {
+                    if let consent { onCreate(consent) }
+                }
+                .accessibilityIdentifier("any-managed-account-create")
+                .disabled(!canAct || !pendingAccounts.isEmpty)
+            } header: {
+                Text(text("מסמכים משותפים", "Shared documents"))
+            } footer: {
+                Text(text("זהות החשבון נשמרת באופן מוגן ב־", "Your account identity is protected in ")
+                    + configuration.providerDisplayName + ".")
+            }
+
+            if !pendingAccounts.isEmpty {
+                Section(text("השלמת שחזור מוגן", "Finish protected recovery")) {
+                    ForEach(pendingAccounts) { account in
+                        Button {
+                            if let consent { onRetry(account.id, consent) }
+                        } label: {
+                            Label(text("המשך לחשבון ", "Continue account ") + String(account.id.suffix(8)),
+                                  systemImage: "arrow.clockwise")
+                        }
+                        .accessibilityIdentifier("any-managed-account-retry")
+                        .disabled(!canAct)
+                    }
+                }
+            }
+
+            Section {
+                Button(text("חיפוש חשבונות לשחזור", "Find recoverable accounts"),
+                       systemImage: "arrow.clockwise") {
+                    if let consent { onRefresh(consent) }
+                }
+                .accessibilityIdentifier("any-managed-accounts-refresh")
+                .disabled(!canAct)
+                ForEach(recoverableAccounts, id: \.recordID) { binding in
+                    Button {
+                        if let consent { onRestore(binding.accountID, consent) }
+                    } label: {
+                        Label(text("פתיחת חשבון ", "Open account ") + String(binding.accountID.suffix(8)),
+                              systemImage: "person.crop.circle")
+                    }
+                    .accessibilityIdentifier("any-managed-account-restore")
+                    .disabled(!canAct)
+                }
+            } header: {
+                Text(text("שחזור חשבון מנוהל", "Restore managed account"))
+            } footer: {
+                Text(text("החשבונות מופיעים כאשר השחזור המוגן זמין במכשיר הזה. לפתיחה במכשיר נוסף, השחזור המוגן צריך להיות מסונכרן גם אליו.",
+                          "Accounts appear when protected recovery is available on this device. To open an account on another device, protected recovery must also be synchronized there."))
+            }
+        }
+    }
+
+    private var canAct: Bool { available && !busy && consent != nil }
+    private var consent: AnyManagedIdentityConsent? {
+        guard scope.namespace == configuration.namespace else { return nil }
+        return try? AnyManagedIdentityConsent(scope: scope, providerID: configuration.recovery.identifier,
+            serverReadableContentAcknowledged: acceptsManagedContent,
+            protectedIdentityRecoveryAcknowledged: acceptsIdentityRecovery)
+    }
+    private func text(_ hebrew: String, _ english: String) -> String {
+        AnyUIErrorText.text(hebrew, english)
+    }
+}

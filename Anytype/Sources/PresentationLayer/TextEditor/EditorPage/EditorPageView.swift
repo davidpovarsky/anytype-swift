@@ -7,13 +7,16 @@ struct EditorPageView: View {
     @Environment(\.dismiss) private var dismiss
     
     private var model: EditorPageViewModel { stateModel.model }
+    private let onNativeEditorChange: @MainActor (EditorPageController?) -> Void
     
     init(
         data: EditorPageObject,
         output: (any EditorPageModuleOutput)?,
         showHeader: Bool,
-        torahSession: TorahEditorSession? = nil
+        torahSession: TorahEditorSession? = nil,
+        onNativeEditorChange: @escaping @MainActor (EditorPageController?) -> Void = { _ in }
     ) {
+        self.onNativeEditorChange = onNativeEditorChange
         self._stateModel = StateObject(
             wrappedValue: Container.shared.legacyEditorPageModuleAssembly().buildStateModel(
                 data: data,
@@ -25,9 +28,13 @@ struct EditorPageView: View {
     }
     
     var body: some View {
-        EditorSwiftUIViewContainer(viewController: stateModel.viewController)
+        PinkhaAuthoringNativeHost(editor: stateModel.viewController) {
+            EditorSwiftUIViewContainer(viewController: stateModel.viewController)
+        }
             .anytypeStatusBar(style: .default)
+            .onAppear { onNativeEditorChange(stateModel.viewController) }
             .onDisappear {
+                onNativeEditorChange(nil)
                 PinkhaMiniAppsCoordinator.shared.detach(editor: stateModel.viewController)
             }
             .homeBottomPanelHidden(model.bottomPanelHidden, animated: model.bottomPanelHiddenAnimated)

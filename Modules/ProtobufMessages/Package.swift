@@ -2,7 +2,13 @@
 import Foundation
 import PackageDescription
 
-let combinedRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-v1"
+let managedCompleteRichRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-complete-rich-v1"
+let managedCompleteRuntime = managedCompleteRichRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-complete-v1"
+let managedNetworkRuntime = managedCompleteRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-network-v1"
+let managedStructuralRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-structural-v1"
+let managedSourceRuntime = ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-source-v1"
+let managedUnifiedRuntime = managedNetworkRuntime || managedStructuralRuntime || managedSourceRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-managed-v1"
+let combinedRuntime = managedUnifiedRuntime || ProcessInfo.processInfo.environment["PINKHA_ANY_NATIVE_ARTIFACT"] == "verified-unified-v1"
 let authorizedReadCandidate = combinedRuntime || ProcessInfo.processInfo.environment["PINKHA_NATIVE_T2_AUTHORIZED_READ_V1"] == "1"
 // The enabled source directly references the new generated Lib symbol and
 // verifies this exact native runtime before a capture can be dispatched.
@@ -19,6 +25,7 @@ let package = Package(
     defaultLocalization: "en",
     platforms: [
         .iOS(.v17),
+        .macOS(.v14),
     ],
     products: [
         .library(
@@ -43,7 +50,13 @@ let package = Package(
             ] + (authorizedReadCandidate ? [.define("PINKHA_NATIVE_T2_AUTHORIZED_READ_V1")] : [])
               + (authorizedReadFixture ? [.define("PINKHA_NATIVE_T2_AUTHORIZED_READ_FIXTURE")] : [])
               + (semanticAnchorPage154 ? [.define("PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1")] : [])
-              + (combinedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : []),
+              + (combinedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])
+              + (managedUnifiedRuntime ? [.define("PINKHA_MANAGED_UNIFIED_RUNTIME")] : [])
+              + (managedSourceRuntime ? [.define("PINKHA_MANAGED_SOURCE_RUNTIME")] : [])
+              + (managedStructuralRuntime ? [.define("PINKHA_MANAGED_STRUCTURAL_RUNTIME")] : [])
+              + (managedNetworkRuntime ? [.define("PINKHA_MANAGED_NETWORK_RUNTIME")] : [])
+              + (managedCompleteRuntime ? [.define("PINKHA_MANAGED_COMPLETE_RUNTIME")] : [])
+              + (managedCompleteRichRuntime ? [.define("PINKHA_MANAGED_COMPLETE_RICH_RUNTIME")] : []),
             linkerSettings: [
                 .linkedLibrary("c++"),
                 .linkedLibrary("resolv")
@@ -54,6 +67,12 @@ let package = Package(
             dependencies: ["ProtobufMessages"],
             resources: [.copy("Fixtures/NativePage")]
         ),
-        .binaryTarget(name: "Lib", path: "../../Dependencies/Middleware/Lib.xcframework")
+        .binaryTarget(name: "Lib", path: managedCompleteRuntime
+            ? "../../Dependencies/ManagedCompleteMiddleware/Lib.xcframework"
+            : managedNetworkRuntime ? "../../Dependencies/ManagedNetworkMiddleware/Lib.xcframework"
+            : managedStructuralRuntime ? "../../Dependencies/ManagedStructuralMiddleware/Lib.xcframework"
+            : managedSourceRuntime ? "../../Dependencies/ManagedSourceMiddleware/Lib.xcframework"
+            : managedUnifiedRuntime ? "../../Dependencies/ManagedMiddleware/Lib.xcframework"
+            : "../../Dependencies/Middleware/Lib.xcframework")
     ]
 )

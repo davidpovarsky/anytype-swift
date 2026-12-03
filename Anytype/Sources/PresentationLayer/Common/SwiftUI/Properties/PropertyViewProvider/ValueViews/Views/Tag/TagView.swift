@@ -10,12 +10,12 @@ struct TagView: View {
             .padding(.horizontal, config.guidlines.textPadding)
             .background(config.backgroundColor)
             .clipShape(.rect(cornerRadius: config.guidlines.cornerRadius))
-            .if(config.backgroundColor == Color.Light.default) {
+            .if(config.backgroundColor == Color.Light.default, transform: {
                 $0.overlay(
                     RoundedRectangle(cornerRadius: config.guidlines.cornerRadius)
                         .stroke(Color.Shape.primary, lineWidth: 1)
                 )
-            }
+            })
             .frame(height: config.guidlines.tagHeight)
     }
 }

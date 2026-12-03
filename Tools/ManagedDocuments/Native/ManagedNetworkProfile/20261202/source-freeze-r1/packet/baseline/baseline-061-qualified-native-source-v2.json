@@ -1,0 +1,1531 @@
+{
+  "schema": "pinkha-qualified-native-source-v1/1",
+  "schemaVersion": 1,
+  "assembledAtUTC": "2026-12-01T20:19:03.860599+00:00",
+  "sourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+  "baseline": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "sourceTree": "523d4a37945e7e5ee9ea1b808104faed8d524eb7",
+  "baselineTree": "592d3e4eac3be710d8e387de521c0b80ace4ffb4",
+  "embeddedSDK": {
+    "path": "any/.runtime-artifacts/sdk-source",
+    "sourceTree": "e4dea1e38fbc728a7ba78b129ba85b7917661b29"
+  },
+  "qualificationState": "NATIVE_SOURCE_COHORTS_ACCEPTED_APPLE_PENDING",
+  "changedFilePolicy": "Complete Git --no-renames diff from baseline to sourceCommit. SHA-256 is over exact Git blob bytes, including embedded original SDK sources.",
+  "changedFiles": [
+    {
+      "status": "M",
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/guard.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "284cc1164365cda0b52dd27228f80e72edfe9674275b546734d95052ea307de5",
+      "bytes": 12095,
+      "gitBlob": "29d96250997aacebf7a5b74b1b31be4f6ad219d4",
+      "beforeSHA256": "dbf460570ab48c69f7b733ed032f9adcf0a0559c16561c624f2efa7bfb568713",
+      "beforeMode": "100644",
+      "beforeGitBlob": "989f15117ec1d834f0db67a8657a4d1d4016504d"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_source.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "cb99cd680d065f48ee7243af32bc99d1e20a23b7e3bccfcd1b3fd4ec672bc213",
+      "bytes": 860,
+      "gitBlob": "0ca441341e7f5f09e70457a95c77bd6495bc8b49"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_source_root.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "e1d693c781ceed21c1da962a53cdc8e8d4870b2a5b1757de2f6a74a4e0adcc2c",
+      "bytes": 1557,
+      "gitBlob": "16c7ff954bb72ead7c17f7c628ead8c91e090aeb"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_source_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "3471d36c876117c053729681dc912ee1af53e2b2b02789e07e48ec5a1b54284a",
+      "bytes": 5562,
+      "gitBlob": "8cb4f13f8f5d6f0f130e07188e4f38284e07974b"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/contract.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "e295f17b2c060f9ceac49b622400ccff39cefa8992d8e608ed32f0995e20714f",
+      "bytes": 7962,
+      "gitBlob": "b0e14028b07086e6cf3164cae128e0e4d6ac170d"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/contract_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "dc22072b96904675bbf8249ac828846c1ab0407025c0f8347a4bc35cbe6998fb",
+      "bytes": 4297,
+      "gitBlob": "67aaa3a11a3c954bd1fabdede716a5d1a7f130a4"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/local_receipts.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "bbd2a43dfeeca984e5d6c7f91c80454c06ba11c30ab89bc3f3f723dd958adbbb",
+      "bytes": 4108,
+      "gitBlob": "965e0551b20344fafa5092cc6c7c12cded43ee47"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/local_receipts_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "42242ae1e77508b813fcd29d8baa480001af3c99af99309131494bc1aa798b8b",
+      "bytes": 3883,
+      "gitBlob": "feac656c5d536e2a42ea2c86dd40c29435f15b5e"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/pro02_wire_vectors_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "cad2ce614b0317f386789e948b19d896b0b2c59a9fde1be0b8147c251429b8ef",
+      "bytes": 2062,
+      "gitBlob": "63ae23aaff3d425266cc966e69dbbce54d923381"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/root.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "d7106cb6d0f27615f4bdc6b4e760d289496ff32a4effb7451069671d2343258b",
+      "bytes": 3015,
+      "gitBlob": "7517d97a79393a01679a456f466aefe0f02953aa"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/store.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "4773e2cf6a37e2bd971f0e34babafd3f48c24714a614298c9d98495c119ddb14",
+      "bytes": 6684,
+      "gitBlob": "b369b7f557181d16ee08fcbdc9a4d3f55aa531f0"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/managedsource/store_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "10dca426af200424676f3303ce878965d68c97ca7e463103ef08f77b1bd6093d",
+      "bytes": 1609,
+      "gitBlob": "4fb6541aba33c026d3902656b70e20a9c28d79e4"
+    },
+    {
+      "status": "M",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_assets.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "967815ff1553ddf5296b1cc8c8c0e585304503507f672a0849af74ee959b2b83",
+      "bytes": 10790,
+      "gitBlob": "2867818572ae53fd80cc18d0e8fe01b651219e49",
+      "beforeSHA256": "14a5704e6a28abe64dd85d5c65aaf3a860b454fc36e151e48971094e1186d557",
+      "beforeMode": "100644",
+      "beforeGitBlob": "0a5fa3d549e95d3b309964aed9d22155b1411978"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_adoption.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "749a0dced7efe741b0e210e37b4a7e5fce4b525629ba1083fdff3a1806d66059",
+      "bytes": 4796,
+      "gitBlob": "7e8884af5784b6d87b387076d29b1c05c65dee0e"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_adoption_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "beaacd74fda826d37827a46f1091f74da69b584b5c0dd2e6f96b7b9b3e84c91f",
+      "bytes": 1967,
+      "gitBlob": "34b98c88bcee8b7b0be4a20d95b20d9448c73400"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_asset_read.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "f49cad41a2ae358e7bdcc4396277887dba291a717e2586196d41bb2f37cf51b1",
+      "bytes": 4019,
+      "gitBlob": "6b07b408b8b1f820183de8c7afc0ae651aaf398f"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_assets.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "48a3f40ad7c3da6931426c550d6b48fae667890405d7385f7d911d7a5f3d79ab",
+      "bytes": 4020,
+      "gitBlob": "b3756dd455f1cc54e2971c68de6a532da28908af"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_assets_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "9bd1cf12b8db06cd8caf711bdff517310db5aa3773cd0c9e53ce436d664ee5eb",
+      "bytes": 5146,
+      "gitBlob": "96eff8a7fe38c21c7467956f5b89c97c9a874628"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_capacity.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "4dd8707d896c9590ee22012b9540c43768adf791b8170388acc0a2f479f114b5",
+      "bytes": 1712,
+      "gitBlob": "aa7d9175ebfcf5060095e1a091053d63464f5913"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_capacity_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "0ad728075b60215b42344ec51181a3403cb350814e970889235486a574f9bfcb",
+      "bytes": 2553,
+      "gitBlob": "8e38cacca68390f3d1a9c4ab1b18cb8bb6140d21"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_history.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "274fd87d4ffd70b62c36713a413ab5f95e97ef2b30bac94a968ded79f954bbc8",
+      "bytes": 15948,
+      "gitBlob": "92bdd2ae15aaf56faeb8549f73c901a2f4a1469c"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_payload.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "2c45ad65c47a6a55cb0a4cda2d50094f10c34ceada50dc7654e5ebed8bfac27b",
+      "bytes": 1866,
+      "gitBlob": "8c23cf9ef076f0e71b7ad7e409acd4efe71d6648"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_read.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "d7bd375e97528f71edf308ada042da67d544913b21004c214641326da319fd33",
+      "bytes": 14484,
+      "gitBlob": "14fc35d249a3698c4c04867f5d02b6b7c36e443e"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_read_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "c1390472a1c3eebad21185a1e473cdd8fd44b92f3cc015f989a6543c60e705f7",
+      "bytes": 13969,
+      "gitBlob": "2c8478a7ae44ab2532ef781ccc621c7b0afd6f00"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/managed_source_write.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "a55bf900b71c82dbdb0e4ea1949143408f788a88c1c6ebbb699283e363dbd2c0",
+      "bytes": 9099,
+      "gitBlob": "8df99bd9b645e6c3c3c5a32ec148f60f80883a6e"
+    },
+    {
+      "status": "M",
+      "path": "any/.runtime-artifacts/sdk-source/internal/object/object.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "e438286140df249e95c39676e16bea0121fb243fe23b0a3606e23be6b6a2f793",
+      "bytes": 57912,
+      "gitBlob": "b97ad2533e8f8e174c942721e91be156fc5b071b",
+      "beforeSHA256": "cf087989f5467317f81c49fa669e332c09121d6e6d7722c94037c4d2dfe96a64",
+      "beforeMode": "100644",
+      "beforeGitBlob": "7f4b3c3aaa784856c027fd76e2cbe1466339d5f6"
+    },
+    {
+      "status": "M",
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_assets.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "4f381a1a488f465e4e4ace490a38275e32e6059ba2a95a08c2eddbe81a9132d9",
+      "bytes": 3522,
+      "gitBlob": "ad09e91309d33fd63327ec8b0f0770784e3c23f6",
+      "beforeSHA256": "9b16221fbd33ae13d8e6af525ddc8aa19598fb925bb197b7401d821251af4c7b",
+      "beforeMode": "100644",
+      "beforeGitBlob": "f70f7592a0c889a6c39d0c7ee5573e28c734ca44"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_source.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "f1458f3a22272478f69a269e234432249a06863f71dea3008ec48c7527eb2d3f",
+      "bytes": 14559,
+      "gitBlob": "60864a6a1d6f962b01445884f90bb36f3538617b"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_source.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "3111bea054fa5d03a08d02769f5f6fbfc25766c96925486d97104de7a712df90",
+      "bytes": 3117,
+      "gitBlob": "86ab4e32a8d9952fc04c513f127f6fb89403439d"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_source_builder.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "ada016b93317aa4f00cd016950bfa3a9575536e7fc529bcceb5b301370a6236b",
+      "bytes": 2120,
+      "gitBlob": "aec08d91f615eff837751f7c970a733cdb068e5e"
+    },
+    {
+      "status": "M",
+      "path": "any/.runtime-artifacts/sdk-source/internal/spaceobjects/store.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "47e80dce3ae6fa679e78d16cb1f87365850a97ae0e76942dd108217b111c15a3",
+      "bytes": 142489,
+      "gitBlob": "450e4efb3dcfe59b6fadc1f7ebe9ad2e4fecb64a",
+      "beforeSHA256": "f24b6b2bcbcf29b4c1fc35e50e9418f4f5d4da1ea08f6cd5a8e5a2096901da07",
+      "beforeMode": "100644",
+      "beforeGitBlob": "48a5c687b2c7df826fcb24b345a4b9748cbe8559"
+    },
+    {
+      "status": "A",
+      "path": "any/.runtime-artifacts/sdk-source/space/managed_source.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "047462a8f8aa4bf18b82ed19f86422033fd9012685ffa8f6c81aa8a23702363d",
+      "bytes": 4152,
+      "gitBlob": "3d8c3723c58088c227b0127ec63fda95a6f6d373"
+    },
+    {
+      "status": "A",
+      "path": "any/docs/managed-source-documents-v1.md",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "3dcc6c0b05603fc6d00573ee8802ec974e577a6d907018ed9d49eab52546d047",
+      "bytes": 16978,
+      "gitBlob": "884eea7a1cbbdd386c24bb7ea7c3b3c61424508e"
+    },
+    {
+      "status": "M",
+      "path": "any/internal/server/handlers_managed_assets.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "4b06b3ac252a013b107e61a02d1c71013f9158fe33c5f7c3f337c8f29908a834",
+      "bytes": 9761,
+      "gitBlob": "cdb4be46275b15d1e0269df5026cc1508fddfb46",
+      "beforeSHA256": "f450fb1a91ef9c28011c8daf7918a9d0f07e2e88e188dcdd6a18c393d01bafd7",
+      "beforeMode": "100644",
+      "beforeGitBlob": "47ff9d35b6f18ed9234a9e6d785a46292fc0dcf3"
+    },
+    {
+      "status": "M",
+      "path": "any/internal/server/handlers_managed_creation.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "ce89dab62f83c5403651755b3cd1727ebe62e2f27647cbf515237fb6b442fbd4",
+      "bytes": 3738,
+      "gitBlob": "afd71e908f840ce6ff75bb6c10f0bbf857ad8b77",
+      "beforeSHA256": "73b90960bc717470e0af9147670818591706abe429c647b02ef71eea265a1d4f",
+      "beforeMode": "100644",
+      "beforeGitBlob": "bc5dd575afd33f70cd7f4ea06adefe09c056ea3e"
+    },
+    {
+      "status": "M",
+      "path": "any/internal/server/handlers_managed_document.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "37bc0aa77efb1ffa60577375b4a70399e39a977194112ad0cb0140069a18cb49",
+      "bytes": 791,
+      "gitBlob": "754dc87d6c8d826b2851a35aa0e122c144252c7c",
+      "beforeSHA256": "8835d9ccb7df434f5495a1fbfc48a6d928b9493424365800f57e25dbab2f8632",
+      "beforeMode": "100644",
+      "beforeGitBlob": "7ca92b3e348680080bf5a0fe2ace11573c9cfc19"
+    },
+    {
+      "status": "M",
+      "path": "any/internal/server/handlers_managed_document_bound.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "e265edfbd1f647c33f97f334d685e4c69651421c5beaae5a95502e70a43f0f5e",
+      "bytes": 8399,
+      "gitBlob": "78348cbfa33b4b1b027978b65747900b7b983b2f",
+      "beforeSHA256": "255a7ccf60e7ade060aa3ba175c811399142d2564235bacdaffe7be373eb99e3",
+      "beforeMode": "100644",
+      "beforeGitBlob": "be27cf66acd6011d34c5af60032c973bd03cdf4b"
+    },
+    {
+      "status": "M",
+      "path": "any/internal/server/handlers_managed_document_workspace.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "aeb6b300cfa45bf188f521020682a8654e7cb2874ace8af6aee23cc27ee80f5e",
+      "bytes": 4723,
+      "gitBlob": "d3a2bb00ea6f921ea5e029bef6ca95025dcc3fe2",
+      "beforeSHA256": "28ca6d9b0178c6be7bd04ecf0c74d7c5129161b96666c813ca19eaf5eb7ec254",
+      "beforeMode": "100644",
+      "beforeGitBlob": "0a428a516aa5c21c724f0a219e8859f4e95bfac3"
+    },
+    {
+      "status": "A",
+      "path": "any/internal/server/handlers_managed_identity_union.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "807685473c6dffd21c6ca75b58aa45608ef474304bbc2bf6fe27a700ce5b915f",
+      "bytes": 2516,
+      "gitBlob": "989bd6fdebbeede497d23935293bcdc36841b3f5"
+    },
+    {
+      "status": "M",
+      "path": "any/internal/server/handlers_pinkha.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "609b59ef5f0da6189b33c9c737b672c2c5814e2a4b77ad8261b9718e57d328ef",
+      "bytes": 9378,
+      "gitBlob": "0408214ac284c0a90c17cb7e514fb8e685395a01",
+      "beforeSHA256": "23f010054bf26134e41af2e9333cfc28dc6ad08fafa5cd92b9c6e1a45fc62543",
+      "beforeMode": "100644",
+      "beforeGitBlob": "7468b48f698349502e5d5cb4d0b0a276a09b18d3"
+    },
+    {
+      "status": "M",
+      "path": "any/internal/server/handlers_unified_documents.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "90904fc42bc6639ec0e2a18d3a598bf98f07721e8c7b1b67ffc17374239e1098",
+      "bytes": 17484,
+      "gitBlob": "d616de7d40f7a201f11f1d04f9e4e05326c79bb9",
+      "beforeSHA256": "f26c77cee114f8242fe1e60e783398dc6907aca4afa92bb0ae9679a0cb057d8f",
+      "beforeMode": "100644",
+      "beforeGitBlob": "7f543092951b25aca1d6c5af866c9c0aabd28fa3"
+    },
+    {
+      "status": "A",
+      "path": "any/internal/server/handlers_unified_managed_source_assets_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "88c97a61355cbd6a44c4cada3424090ce984219db4be46ab3c2deb7519cbe74e",
+      "bytes": 10188,
+      "gitBlob": "a2fc9bcafa03293bfdf2ae9d517167545e29ea48"
+    },
+    {
+      "status": "A",
+      "path": "any/internal/server/handlers_unified_managed_source_capabilities_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "25185b86ebcae8cffd9b4dfc700fe9f4326007bab197ea15c5f5d221ce621466",
+      "bytes": 3573,
+      "gitBlob": "a13629c50cc860e2b2130d6e8bea0d1312968df1"
+    },
+    {
+      "status": "A",
+      "path": "any/internal/server/handlers_unified_managed_sources.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "7eddc0814af2eb94244d223cbaa918e5023e47fb3ee823207ca30cd6b37c9f94",
+      "bytes": 8134,
+      "gitBlob": "4cc733ebe6851dbdec5607fb75f674b1f2d625b7"
+    },
+    {
+      "status": "A",
+      "path": "any/internal/server/handlers_unified_managed_sources_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "8e39f11792243f433c827bfd4b6e012465870da9039f3f7ed426ca9a801d3c43",
+      "bytes": 13721,
+      "gitBlob": "a20eb068579358ed97434cee46e647cb9756ca8a"
+    },
+    {
+      "status": "A",
+      "path": "any/internal/server/unified_managed_peer_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "f4c54c43bcc88f77e130b35e28c98f213f9b820d56b3cb4a91d6a4f9605a0293",
+      "bytes": 11305,
+      "gitBlob": "7c18c704d629620b0e9e5f54c1eec1dbfce644af"
+    },
+    {
+      "status": "A",
+      "path": "any/internal/server/unified_managed_source_peer_test.go",
+      "mode": "100644",
+      "executable": false,
+      "sha256": "ad0fac19720acff33f36cb6422289334dc07125309629c75c9499a71c4a73856",
+      "bytes": 14153,
+      "gitBlob": "df1bd431fa704d590e199c017e771dbc8468f739"
+    }
+  ],
+  "deletions": [],
+  "renames": [],
+  "sourcePatch": {
+    "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/source-binding-native-freeze/native-source-v1-061dde6.patch",
+    "sha256": "e9850bfb60524664936f5b054404a9b05251c38e7ed8d50fe84ea851f620162d",
+    "bytes": 267933,
+    "baseline": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+    "sourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1"
+  },
+  "baselineQualification": {
+    "reuseOnly": true,
+    "sourceCommit": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+    "manifest": {
+      "path": "/mnt/development/projects/evidence/pro02-managed-native-20261201/qualified-native-source.json",
+      "bytes": 1816,
+      "sha256": "e814a0dbad0b23159e3250f779a5aacef5bc95fd1e27a8948a2ab4ab44feeac2"
+    },
+    "existingThreeTestSchemaUnchanged": true,
+    "baselineNotReexecuted": true,
+    "materializerProfile": {
+      "gitCommit": "2918b61e2fd394eb029513bacc457cdfebda64a7",
+      "path": "Tools/ManagedDocuments/ProductNative/pro02-profile.json",
+      "sha256": "462845419473b5e18e79ea0292d8915923dc85b1bea9e462e41489ae08a0504f"
+    },
+    "materializedBaselineManifestSHA256ReportedBySoleAppleOwner": "33cf4cfc3822cd314033e01c3e20a50e830b4bd4f3f90e051e487cbec6127601"
+  },
+  "cohorts": [
+    {
+      "id": "source-contract-foundation",
+      "sourceCommit": "4e191eb87d68f100817fdb6dfaded154023a3897",
+      "sourceTree": "e3b467b8924fcc7688775fc7f83136985b7b2476",
+      "kind": "native_test",
+      "qualification": "PARTIAL_REUSED",
+      "actualCommandExitCode": 1,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestSourceIdentityIsStableAcrossOperationsAndExactAcrossScopes",
+        "TestSourceRevisionUsesNativeFrontierAndInputOwnsPrevious",
+        "TestSourceIntentIsDurableScopedAndImmutable"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/managedsource",
+        "-run",
+        "^TestSource",
+        "-count=1",
+        "-v",
+        "-timeout=2m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/contract-r2/result.json",
+        "bytes": 1237,
+        "sha256": "9419d382aed4e55ca5d9f6095b1b9516c58162f7c3854a979417eeb209634784"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/contract-r2/input.json",
+        "bytes": 1105,
+        "sha256": "5fd0816ebd69c0d613f5e1e6f35605052c91f09e196c0f133cd4d4bae4326fcf"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/contract-r2/go-test.log",
+        "bytes": 954,
+        "sha256": "feed9b461d46a8161858a9c7e4a4ac7e182cec4fcc9cced5b8214cb407e2fee8"
+      },
+      "recordedResult": {
+        "sourceSHA": "4e191eb87d68f100817fdb6dfaded154023a3897",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/managedsource",
+          "-run",
+          "^TestSource",
+          "-count=1",
+          "-v",
+          "-timeout=2m",
+          "-p=2"
+        ],
+        "cwd": "/mnt/development/projects/pro02-source-binding-native-20261201/any/.runtime-artifacts/sdk-source",
+        "startedAt": 1796144892.7001953,
+        "scope": "new source identity/native-db journal package only; other unfinished source class files are not dependencies of this package",
+        "closure": "original go.work with exact pinned sync+heart",
+        "packageSHA256": {
+          "root.go": "fba7fd4d674de7192d898bf0f082dbbc5ae40156715d13d6118196c0fc8cbd52",
+          "contract.go": "cf5db0419332cc2e5d8e37d92f08018b3f9b446da0c4a3061eb685213484bde3",
+          "contract_test.go": "cc30f6fc28427e2b78910e49b66adc163569317f28208a6edcb3cd70b103e079",
+          "store.go": "551c19c8336e9c1e3106527dc0e9049acd12dbd56e8c4309b91ddf531c16fdfd",
+          "store_test.go": "10dca426af200424676f3303ce878965d68c97ca7e463103ef08f77b1bd6093d"
+        },
+        "exitCode": 1,
+        "endedAt": 1796144905.137359,
+        "logSHA256": "feed9b461d46a8161858a9c7e4a4ac7e182cec4fcc9cced5b8214cb407e2fee8"
+      },
+      "scope": "Only three top-level passing contract/journal functions accepted; escaped-root fixture failed and was corrected in r3.",
+      "fullCommandPassed": false,
+      "negativeSubcasesOfFailedFunctionsAccepted": false,
+      "recordedPackageSHA256": {
+        "root.go": "fba7fd4d674de7192d898bf0f082dbbc5ae40156715d13d6118196c0fc8cbd52",
+        "contract.go": "cf5db0419332cc2e5d8e37d92f08018b3f9b446da0c4a3061eb685213484bde3",
+        "contract_test.go": "cc30f6fc28427e2b78910e49b66adc163569317f28208a6edcb3cd70b103e079",
+        "store.go": "551c19c8336e9c1e3106527dc0e9049acd12dbd56e8c4309b91ddf531c16fdfd",
+        "store_test.go": "10dca426af200424676f3303ce878965d68c97ca7e463103ef08f77b1bd6093d"
+      }
+    },
+    {
+      "id": "source-contract-wrong-root",
+      "sourceCommit": "45d66e7f7797f34126c760da4915169c934ee609",
+      "sourceTree": "7a7e4e7c3093696638eb2d20685c6a425fb98c2e",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestSourceRootIsCanonicalAndDoesNotProveSignedBootstrap",
+        "TestSourceForeignPreviousRootRejectedBeforeReservation"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/managedsource",
+        "-run",
+        "^(TestSourceRootIsCanonicalAndDoesNotProveSignedBootstrap|TestSourceForeignPreviousRootRejectedBeforeReservation)$",
+        "-count=1",
+        "-v",
+        "-timeout=2m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/contract-r3/result.json",
+        "bytes": 1284,
+        "sha256": "48c8739ebee39725e43cffc55c9f3f57ccba13d25ae9e6a8ae512c80ba89b806"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/contract-r3/input.json",
+        "bytes": 1152,
+        "sha256": "722cb23b851fd943e3a2fdf4082899e99b6c6a7c1b16cdae8e9d747ea004f1db"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/contract-r3/go-test.log",
+        "bytes": 351,
+        "sha256": "1daf71ba7237e5ac670097869284c1422f6ee1b586fb829eb7ed67aa31550560"
+      },
+      "recordedResult": {
+        "sourceSHA": "45d66e7f7797f34126c760da4915169c934ee609",
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/managedsource",
+          "-run",
+          "^(TestSourceRootIsCanonicalAndDoesNotProveSignedBootstrap|TestSourceForeignPreviousRootRejectedBeforeReservation)$",
+          "-count=1",
+          "-v",
+          "-timeout=2m",
+          "-p=2"
+        ],
+        "cwd": "/mnt/development/projects/pro02-source-binding-native-20261201/any/.runtime-artifacts/sdk-source",
+        "startedAt": 1796145348.6234946,
+        "scope": "corrected escaped-byte test fixture and new wrong native-root CAS gate; other three accepted contract/journal cases reused from r2",
+        "packageSHA256": {
+          "root.go": "fba7fd4d674de7192d898bf0f082dbbc5ae40156715d13d6118196c0fc8cbd52",
+          "contract.go": "2f69bd2850b56167de9dff1da4cf74cf3f3a7176bed30fde54fd36a5254017a1",
+          "contract_test.go": "dc22072b96904675bbf8249ac828846c1ab0407025c0f8347a4bc35cbe6998fb",
+          "store.go": "551c19c8336e9c1e3106527dc0e9049acd12dbd56e8c4309b91ddf531c16fdfd",
+          "store_test.go": "10dca426af200424676f3303ce878965d68c97ca7e463103ef08f77b1bd6093d"
+        },
+        "exitCode": 0,
+        "endedAt": 1796145365.443396,
+        "logSHA256": "1daf71ba7237e5ac670097869284c1422f6ee1b586fb829eb7ed67aa31550560"
+      },
+      "scope": "Only the corrected root-bound test and new foreign previous-root check selected; accepted earlier three functions were not repeated.",
+      "recordedPackageSHA256": {
+        "root.go": "fba7fd4d674de7192d898bf0f082dbbc5ae40156715d13d6118196c0fc8cbd52",
+        "contract.go": "2f69bd2850b56167de9dff1da4cf74cf3f3a7176bed30fde54fd36a5254017a1",
+        "contract_test.go": "dc22072b96904675bbf8249ac828846c1ab0407025c0f8347a4bc35cbe6998fb",
+        "store.go": "551c19c8336e9c1e3106527dc0e9049acd12dbd56e8c4309b91ddf531c16fdfd",
+        "store_test.go": "10dca426af200424676f3303ce878965d68c97ca7e463103ef08f77b1bd6093d"
+      }
+    },
+    {
+      "id": "source-native-authority-and-journal",
+      "sourceCommit": "968cad592b495de8f204a9d8830623b828ca7d42",
+      "sourceTree": "d217cc4e39dc9bf0109ba4c19593835105727a5d",
+      "kind": "native_test",
+      "qualification": "PARTIAL_REUSED",
+      "actualCommandExitCode": 1,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestSourceOperationManifestBindsAllSourceItems",
+        "TestSourceAdoptionMetadataIsDurableLocalAndImmutable",
+        "TestSourceTitlePreparedEntryUsesOriginalObjectRecord",
+        "TestSourceIntentIsDurableScopedAndImmutable",
+        "TestManagedSourceNativeFinalWriterFence",
+        "TestManagedSourceForeignSignatureAndUnsignedRootDoNotEstablishOwnership",
+        "TestManagedSourceRootUsesActualCurrentACLAndStorageFence"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/managedsource",
+        "./internal/commitguard",
+        "./internal/spaceimpl",
+        "-run",
+        "^(TestSourceIntentIsDurableScopedAndImmutable|TestSourceOperationManifestBindsAllSourceItems|TestSourceAdoptionMetadataIsDurableLocalAndImmutable|TestSourceTitlePreparedEntryUsesOriginalObjectRecord|TestManagedSourceNativeFinalWriterFence|TestManagedSourceForeignSignatureAndUnsignedRootDoNotEstablishOwnership|TestManagedSourceRootUsesActualCurrentACLAndStorageFence)$",
+        "-count=1",
+        "-v",
+        "-timeout=3m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/implementation-r1/result.json",
+        "bytes": 225,
+        "sha256": "5ea2bffe88cb9c485edf44a66deaa8ac741d6777dd31b8bd0151d7e4f7691bba"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/implementation-r1/input.json",
+        "bytes": 876,
+        "sha256": "995249818766a57a93ead7ae296a591ef216891858698167cf5e2a7b4b23d5f8"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/implementation-r1/run.log",
+        "bytes": 2713,
+        "sha256": "1a7f24d116f116d650b131198e052b3fcc840a5b7aa8ab8232f4f48821502099"
+      },
+      "recordedResult": {
+        "source": "968cad592b495de8f204a9d8830623b828ca7d42",
+        "exit": 1,
+        "elapsedSeconds": 109.06080842018127,
+        "ended": 1796147428.7585456,
+        "logSha256": "1a7f24d116f116d650b131198e052b3fcc840a5b7aa8ab8232f4f48821502099"
+      },
+      "scope": "Seven managedsource/commitguard functions passed; separate spaceimpl package compile failed at a Path type and is qualified by implementation-r2.",
+      "fullCommandPassed": false,
+      "negativeSubcasesOfFailedFunctionsAccepted": false
+    },
+    {
+      "id": "source-service-compilation",
+      "sourceCommit": "7d9fc00db0c992398a565ece843c55361dca79f5",
+      "sourceTree": "b3ce09e96b9e892fd3e0980a91924b1e6ff322b3",
+      "kind": "native_compile_only",
+      "qualification": "COMPILE_PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/spaceimpl",
+        "-run",
+        "^$",
+        "-count=1",
+        "-timeout=3m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/implementation-r2/result.json",
+        "bytes": 223,
+        "sha256": "5b8dd3d093013cd8d6bc41584c2c2aaa6956fd236e7ab0be6a15a25556ec3edf"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/implementation-r2/input.json",
+        "bytes": 496,
+        "sha256": "c8ac169a28a1ea711ba626b809412525435f1236b24d8ac32678dfacad5a27b3"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/implementation-r2/run.log",
+        "bytes": 82,
+        "sha256": "a912b6a7338069da55047a0ddbabbaa02c8f9b591d378e03d3fc4a5901227911"
+      },
+      "recordedResult": {
+        "source": "7d9fc00db0c992398a565ece843c55361dca79f5",
+        "exit": 0,
+        "elapsedSeconds": 16.977669715881348,
+        "ended": 1796147598.75249,
+        "logSha256": "a912b6a7338069da55047a0ddbabbaa02c8f9b591d378e03d3fc4a5901227911"
+      },
+      "scope": "Compile-only original spaceimpl after scoped Path type correction; no runtime case claimed."
+    },
+    {
+      "id": "source-native-trace-preservation",
+      "sourceCommit": "06254f91fe26b358432e38b5d10e7e67aec83cd2",
+      "sourceTree": "847a65732dfb5441be3ffcf7f9836de94d0e10c7",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestManagedSourceProjectionPreservesOriginalTraceMetadata"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/object",
+        "-run",
+        "^TestManagedSourceProjectionPreservesOriginalTraceMetadata$",
+        "-count=1",
+        "-v",
+        "-timeout=3m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/adoption-traces-r1/result.json",
+        "bytes": 225,
+        "sha256": "7d38c89f77651b075655e45855503c2136dad09e865897b53df82ff59628d5ee"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/adoption-traces-r1/input.json",
+        "bytes": 508,
+        "sha256": "c11d23ff5866ed9768301e52bb2e30439da77b4c448666dcecd8af81ad8708c9"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/adoption-traces-r1/run.log",
+        "bytes": 210,
+        "sha256": "c14ebfa0c59e324a9faee7b85ce040c52e5871141ad118b3832a2e5417b694b1"
+      },
+      "recordedResult": {
+        "source": "06254f91fe26b358432e38b5d10e7e67aec83cd2",
+        "exit": 0,
+        "elapsedSeconds": 104.38784956932068,
+        "ended": 1796148810.4778311,
+        "logSha256": "c14ebfa0c59e324a9faee7b85ce040c52e5871141ad118b3832a2e5417b694b1"
+      },
+      "scope": "One original native CRDT trace case; exact reserved trace field accepted, unsupported user field refused."
+    },
+    {
+      "id": "source-asset-codec-proof",
+      "sourceCommit": "42b8b8c78c1ef6515ee4442275f0d816058cb96b",
+      "sourceTree": "9f72f2fa7166744e0d1b474805c68fdafe4151e6",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestManagedSourceAssetCodecUsesOriginalFourMiBBinaryTier",
+        "TestManagedSourceAssetProofBindsOriginalIntentMetadataAndBytes"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/object",
+        "./internal/spaceimpl",
+        "./internal/managedsource",
+        "-run",
+        "^(TestManagedSourceAssetCodecUsesOriginalFourMiBBinaryTier|TestManagedSourceAssetProofBindsOriginalIntentMetadataAndBytes)$",
+        "-count=1",
+        "-v",
+        "-timeout=3m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/source-assets-r1/result.json",
+        "bytes": 224,
+        "sha256": "2634d9aa3b632296c3592993077befec8ae8b9e08cbf9b5cc7410d56fb3797b0"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/source-assets-r1/input.json",
+        "bytes": 736,
+        "sha256": "ab38a66375cd9e7108955c54666300ae324571d60b3bb0552d95da8bc0ec3c05"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/source-assets-r1/run.log",
+        "bytes": 1160,
+        "sha256": "015345f88530273dcb281610562a695f68192d9c2d5c6278790e17ee9a6d6256"
+      },
+      "recordedResult": {
+        "source": "42b8b8c78c1ef6515ee4442275f0d816058cb96b",
+        "exit": 0,
+        "elapsedSeconds": 28.771573066711426,
+        "ended": 1796149071.298416,
+        "logSha256": "015345f88530273dcb281610562a695f68192d9c2d5c6278790e17ee9a6d6256"
+      },
+      "scope": "Two focused original signed asset/codec cases; original actual4MiB tier and original ordinary payload bound."
+    },
+    {
+      "id": "source-candidate-capacity",
+      "sourceCommit": "9303a6c984b1c4e9a3359c72f2f5aee979896d17",
+      "sourceTree": "e06632d774fa3eefaf6e3a8d89b5af5e3dd7acd3",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestManagedSourceCapacityNeverCheckpointsAnUnreadableCandidate"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/object",
+        "-run",
+        "^TestManagedSourceCapacityNeverCheckpointsAnUnreadableCandidate$",
+        "-count=1",
+        "-v",
+        "-timeout=3m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/capacity-r1/result.json",
+        "bytes": 225,
+        "sha256": "22929578d20801af9fdbd1669274bffc54c172a8f933c453f19fcceb200a32fb"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/capacity-r1/input.json",
+        "bytes": 608,
+        "sha256": "aeb7cb66eb62e0a4b78ba659ecca0ade8b96e9fdab039084c6d44e2a73daece1"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/capacity-r1/run.log",
+        "bytes": 1350,
+        "sha256": "809cde8fc73e3940be6c04dacded330651b4956d88830585ac4686d117870f1b"
+      },
+      "recordedResult": {
+        "source": "9303a6c984b1c4e9a3359c72f2f5aee979896d17",
+        "exit": 0,
+        "elapsedSeconds": 21.844293355941772,
+        "ended": 1796151662.4857793,
+        "logSha256": "809cde8fc73e3940be6c04dacded330651b4956d88830585ac4686d117870f1b"
+      },
+      "scope": "One function with six subcases; exact local prospective byte/node fence before checkpoint. Not global offline capacity reservation."
+    },
+    {
+      "id": "source-stream-independent-proofs",
+      "sourceCommit": "e9e07afeed296ce3cc169e0048df85c2993b6b44",
+      "sourceTree": "5ee830d578adabdba0c45f1d5013c2a5f239e0ee",
+      "kind": "native_test",
+      "qualification": "PARTIAL_REUSED",
+      "actualCommandExitCode": 1,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestManagedSourceReadStreamRejectsContradictorySignedBootstrap",
+        "TestManagedSourceReadStreamDoesNotStopAtFirstAssetMatch",
+        "TestManagedSourceReadMetadataBoundDoesNotRetryAsHistoryOverflow"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/object",
+        "./internal/spaceimpl",
+        "-run",
+        "^TestManagedSourceRead(Stream|Metadata)",
+        "-count=1",
+        "-v",
+        "-timeout=3m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r1/result.json",
+        "bytes": 224,
+        "sha256": "d21ea7d6c99401cf82e9e25b804871fe1e89201a982856f7c45efe2da6294b1d"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r1/input.json",
+        "bytes": 670,
+        "sha256": "75b88811ff0b74b786be59f7a4d38defce7ce6acea8dc94e63fd743e5f171cdf"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r1/run.log",
+        "bytes": 2603,
+        "sha256": "87b430e9e9cc026857eed20749eb0abb77f5e8a5246a6eadfb7fa04f15df01b4"
+      },
+      "recordedResult": {
+        "source": "e9e07afeed296ce3cc169e0048df85c2993b6b44",
+        "exit": 1,
+        "elapsedSeconds": 31.84985041618347,
+        "ended": 1796152984.8996227,
+        "logSha256": "87b430e9e9cc026857eed20749eb0abb77f5e8a5246a6eadfb7fa04f15df01b4"
+      },
+      "scope": "Only three independent top-level passing stream functions plus service compilation accepted. Main native fixture failed and its negative subcases do not count.",
+      "fullCommandPassed": false,
+      "negativeSubcasesOfFailedFunctionsAccepted": false
+    },
+    {
+      "id": "source-stream-native-authority",
+      "sourceCommit": "e70f66e162df5a1846903b6d9287a172ac36f8d2",
+      "sourceTree": "13fda8623fe22977a1c4d624ba04efeefa5cad87",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestManagedSourceReadStreamNativeSignatureScopeAndCompletion"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/object",
+        "-run",
+        "^TestManagedSourceReadStreamNativeSignatureScopeAndCompletion$",
+        "-count=1",
+        "-v",
+        "-timeout=3m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r2/result.json",
+        "bytes": 224,
+        "sha256": "b96a435ad596f3723467ab3b76c715037f06deae64fbca85f943014f6a4563dd"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r2/input.json",
+        "bytes": 622,
+        "sha256": "cd771461f65ad2b6bb74ea67b074e840edf78c369c3b24955cc94e9c33b8ba81"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-native-20261201/union-read-r2/run.log",
+        "bytes": 1608,
+        "sha256": "b9b71bb47ba05ff3da4025282d96814d46f233624ab76a870f905bf6726aa855"
+      },
+      "recordedResult": {
+        "source": "e70f66e162df5a1846903b6d9287a172ac36f8d2",
+        "exit": 0,
+        "elapsedSeconds": 10.909640550613403,
+        "ended": 1796153153.903634,
+        "logSha256": "b9b71bb47ba05ff3da4025282d96814d46f233624ab76a870f905bf6726aa855"
+      },
+      "scope": "Only the corrected native signature/storage/ACL function rerun, eight subcases. Other accepted functions reused."
+    },
+    {
+      "id": "source-assets-native-peers",
+      "sourceCommit": "46fa911500c961c21e7a3b295f23b6955c58a1af",
+      "sourceTree": "97a32d2643d8334c699830f56bfae48df8d2645c",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestUnifiedManagedSourceAssetsAcrossPeers"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/server",
+        "-run",
+        "^TestUnifiedManagedSourceAssetsAcrossPeers$",
+        "-count=1",
+        "-v",
+        "-timeout=5m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/peer-r2/result.json",
+        "bytes": 223,
+        "sha256": "f495e39eee35674989c61f36fc3762b4b15b2eb2425e26aaf87c0d8913023a0d"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/peer-r2/input.json",
+        "bytes": 787,
+        "sha256": "15292d7b057965d4596130b59c39e1e790e2487b557e6b2479c7a293be6b1fbb"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/peer-r2/run.log",
+        "bytes": 224250,
+        "sha256": "98741459c0d1065985e07dc963ae2e8ebe3c6adea5821d61c564f2c84ecec853"
+      },
+      "recordedResult": {
+        "source": "46fa911500c961c21e7a3b295f23b6955c58a1af",
+        "exit": 0,
+        "elapsedSeconds": 144.102441072464,
+        "ended": 1796151537.2170367,
+        "logSha256": "98741459c0d1065985e07dc963ae2e8ebe3c6adea5821d61c564f2c84ecec853"
+      },
+      "scope": "Actual4MiB original P2P and cold offline reopen, exact replay/no duplicate, capacity refusal before append, structure edit preserves identity/assets, incomplete bootstrap refusal."
+    },
+    {
+      "id": "source-oversized-offline-union",
+      "sourceCommit": "48d485f8a04a58c1db2530d3df312ead739705ee",
+      "sourceTree": "b5cc6f14f973b5abb93067b4f3c76a255ef4e0a2",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestUnifiedManagedSourceOfflineUnionRetainsVerifiedReads"
+      ],
+      "command": [
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "./internal/server",
+        "-run",
+        "^TestUnifiedManagedSourceOfflineUnionRetainsVerifiedReads$",
+        "-count=1",
+        "-v",
+        "-timeout=5m",
+        "-p=2"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/union-peer-r1/result.json",
+        "bytes": 224,
+        "sha256": "38ccd69383e06f72188bff08627aa54b488ba2568f0d76873f064a9f8a02eb4d"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/union-peer-r1/input.json",
+        "bytes": 653,
+        "sha256": "0bd818e054b62d8b9d95c96211f3eb0f7886017fdc1b6c73d32b33b7b2456469"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-assets-peer-20261201/union-peer-r1/run.log",
+        "bytes": 368310,
+        "sha256": "ffc1bab3c02b694411c92a43b537a78ed918ed0e545db7866c608bdea69229cd"
+      },
+      "recordedResult": {
+        "source": "48d485f8a04a58c1db2530d3df312ead739705ee",
+        "exit": 0,
+        "elapsedSeconds": 93.22614598274231,
+        "ended": 1796153429.2642853,
+        "logSha256": "ffc1bab3c02b694411c92a43b537a78ed918ed0e545db7866c608bdea69229cd"
+      },
+      "scope": "Two original offline peers union four4MiB binaries beyond full capture budget; fully verified identity/body/assets survive and full-proof write/recovery refuses."
+    },
+    {
+      "id": "source-deterministic-native-peers",
+      "sourceCommit": "b0a31e1d7fe4f6fd9b40e770aaf96e97e48a9261",
+      "sourceTree": "1ca2d84e5dfdfda7c76fbd1948556cd0230f2fff",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestUnifiedManagedSourceDeterministicPeers"
+      ],
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOPATH=/home/ubuntu/go",
+        "GOMODCACHE=/home/ubuntu/go/pkg/mod",
+        "GOCACHE=/home/ubuntu/.cache/go-build",
+        "GOMAXPROCS=2",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "-p=2",
+        "-count=1",
+        "-run",
+        "^TestUnifiedManagedSourceDeterministicPeers$",
+        "-timeout=6m",
+        "-v",
+        "./internal/server"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-peer-20261201/source-peer-r2-result.json",
+        "bytes": 1117,
+        "sha256": "931c43574a1d4e1c5cb965b05064cad52113a4b372321891f43090db0d1ed827"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-peer-20261201/source-peer-r2-start.json",
+        "bytes": 732,
+        "sha256": "d80837eadff56e87c076775a50def05fc22d8900a72e3f360f11767a49331e16"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-peer-20261201/source-peer-r2.log",
+        "bytes": 306370,
+        "sha256": "de4055218dc67685864f479f7e6ee6b201f084bdbe847fda09cdcf6910a83441"
+      },
+      "recordedResult": {
+        "source": "b0a31e1d7fe4f6fd9b40e770aaf96e97e48a9261",
+        "startedAtUTC": "2026-12-01T18:13:03.857601+00:00",
+        "command": [
+          "sudo",
+          "-n",
+          "-u",
+          "ubuntu",
+          "-H",
+          "env",
+          "GOTOOLCHAIN=local",
+          "GOPATH=/home/ubuntu/go",
+          "GOMODCACHE=/home/ubuntu/go/pkg/mod",
+          "GOCACHE=/home/ubuntu/.cache/go-build",
+          "GOMAXPROCS=2",
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-count=1",
+          "-run",
+          "^TestUnifiedManagedSourceDeterministicPeers$",
+          "-timeout=6m",
+          "-v",
+          "./internal/server"
+        ],
+        "cwd": "/mnt/development/projects/pro02-source-binding-peer-20261201/any",
+        "oldTestsReplayed": false,
+        "state": "PASS",
+        "exitCode": 0,
+        "finishedAtUTC": "2026-12-01T18:14:53.130449+00:00",
+        "wallSeconds": 109.271,
+        "log": "/mnt/development/projects/evidence/pro02-source-binding-peer-20261201/source-peer-r2.log",
+        "logBytes": 306370,
+        "logSHA256": "de4055218dc67685864f479f7e6ee6b201f084bdbe847fda09cdcf6910a83441",
+        "testSHA256": "ad0fac19720acff33f36cb6422289334dc07125309629c75c9499a71c4a73856"
+      },
+      "scope": "Actual independent original peer databases; same/divergent source bootstrap, stable identity, signed recovery, local adoption, original immutable intent and CAS."
+    },
+    {
+      "id": "source-authenticated-mobile-http",
+      "sourceCommit": "a21ad090193aa32c6ecfab18adc533a721575073",
+      "sourceTree": "9888c7251459a4a9a307eb087b591949b2ce8d81",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestUnifiedManagedSourceHTTPAdmission"
+      ],
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOPATH=/home/ubuntu/go",
+        "GOMODCACHE=/home/ubuntu/go/pkg/mod",
+        "GOCACHE=/home/ubuntu/.cache/go-build",
+        "GOMAXPROCS=2",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "-tags=mobile",
+        "-p=2",
+        "-count=1",
+        "-run",
+        "^TestUnifiedManagedSourceHTTPAdmission$",
+        "-timeout=6m",
+        "-v",
+        "./internal/server"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-http-r2-result.json",
+        "bytes": 1130,
+        "sha256": "0e63103688b42e48e044bc568716edf8f678d04592d241973e54cf51d9bcc950"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-http-r2-start.json",
+        "bytes": 747,
+        "sha256": "17a3eee576134b040a3ce4de26765c1e96a8231719e79089e3fac6ae299088a1"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-http-r2.log",
+        "bytes": 25787,
+        "sha256": "7fe0e42974596e4d0cf4d4d50b6c5649ea600e234c79877fa9d52176d2af07fa"
+      },
+      "recordedResult": {
+        "source": "a21ad090193aa32c6ecfab18adc533a721575073",
+        "startedAtUTC": "2026-12-01T18:36:28.828428+00:00",
+        "command": [
+          "sudo",
+          "-n",
+          "-u",
+          "ubuntu",
+          "-H",
+          "env",
+          "GOTOOLCHAIN=local",
+          "GOPATH=/home/ubuntu/go",
+          "GOMODCACHE=/home/ubuntu/go/pkg/mod",
+          "GOCACHE=/home/ubuntu/.cache/go-build",
+          "GOMAXPROCS=2",
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "-tags=mobile",
+          "-p=2",
+          "-count=1",
+          "-run",
+          "^TestUnifiedManagedSourceHTTPAdmission$",
+          "-timeout=6m",
+          "-v",
+          "./internal/server"
+        ],
+        "cwd": "/mnt/development/projects/pro02-source-binding-http-20261201/any",
+        "oldTestsReplayed": false,
+        "state": "PASS",
+        "exitCode": 0,
+        "finishedAtUTC": "2026-12-01T18:36:58.333134+00:00",
+        "wallSeconds": 29.504,
+        "log": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-http-r2.log",
+        "logBytes": 25787,
+        "logSHA256": "7fe0e42974596e4d0cf4d4d50b6c5649ea600e234c79877fa9d52176d2af07fa",
+        "testSHA256": "8e39f11792243f433c827bfd4b6e012465870da9039f3f7ed426ca9a801d3c43"
+      },
+      "scope": "Original authenticated mobile HTTP source/common document admission; actual source input and original native authority."
+    },
+    {
+      "id": "source-assets-authenticated-mobile-http",
+      "sourceCommit": "c6d6f5a36c5bd0349942f22da19fc510c2235cbc",
+      "sourceTree": "08b98a7e8567c6cf1ecd1826c9319a3262dd3436",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "acceptedSelections": [
+        "TestUnifiedManagedSourceAssetHTTPAdmission"
+      ],
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOPATH=/home/ubuntu/go",
+        "GOMODCACHE=/home/ubuntu/go/pkg/mod",
+        "GOCACHE=/home/ubuntu/.cache/go-build",
+        "GOMAXPROCS=2",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "-tags=mobile",
+        "-p=2",
+        "-count=1",
+        "-run",
+        "^TestUnifiedManagedSourceAssetHTTPAdmission$",
+        "-timeout=6m",
+        "-v",
+        "./internal/server"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-assets-http-r4-result.json",
+        "bytes": 1143,
+        "sha256": "10d843c52a74c148980e58a6a48dd1dfe349d12e374dbe6d55af42bc70dfbaa8"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-assets-http-r4-start.json",
+        "bytes": 730,
+        "sha256": "acebab727945b3139213e32c8a26311dcff93beb598de00b4f2ca2655c93fffd"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-assets-http-r4.log",
+        "bytes": 28391,
+        "sha256": "b8adca281385c1d2d6083de2f3855f18eda9a65184414b56f260e786887598f9"
+      },
+      "recordedResult": {
+        "source": "c6d6f5a36c5bd0349942f22da19fc510c2235cbc",
+        "startedAtUTC": "2026-12-01T19:23:38.036631+00:00",
+        "command": [
+          "sudo",
+          "-n",
+          "-u",
+          "ubuntu",
+          "-H",
+          "env",
+          "GOTOOLCHAIN=local",
+          "GOPATH=/home/ubuntu/go",
+          "GOMODCACHE=/home/ubuntu/go/pkg/mod",
+          "GOCACHE=/home/ubuntu/.cache/go-build",
+          "GOMAXPROCS=2",
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "-tags=mobile",
+          "-p=2",
+          "-count=1",
+          "-run",
+          "^TestUnifiedManagedSourceAssetHTTPAdmission$",
+          "-timeout=6m",
+          "-v",
+          "./internal/server"
+        ],
+        "cwd": "/mnt/development/projects/pro02-source-binding-http-20261201/any",
+        "oldTestsReplayed": false,
+        "state": "PASS",
+        "exitCode": 0,
+        "finishedAtUTC": "2026-12-01T19:24:22.812364+00:00",
+        "wallSeconds": 44.775,
+        "log": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-assets-http-r4.log",
+        "logBytes": 28391,
+        "logSHA256": "b8adca281385c1d2d6083de2f3855f18eda9a65184414b56f260e786887598f9",
+        "testSHA256": "88c97a61355cbd6a44c4cada3424090ce984219db4be46ab3c2deb7519cbe74e"
+      },
+      "scope": "Original authenticated mobile HTTP4MiB source asset path; exact lost-ACK replay, foreign-account denial, fourth-candidate capacity refusal preserves prior state."
+    },
+    {
+      "id": "source-host-capability-discovery",
+      "sourceCommit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+      "sourceTree": "523d4a37945e7e5ee9ea1b808104faed8d524eb7",
+      "kind": "native_test",
+      "qualification": "PASS",
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": true,
+      "acceptedSelections": [
+        "TestUnifiedManagedSourceHostCapabilityDiscovery"
+      ],
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "ubuntu",
+        "-H",
+        "env",
+        "GOTOOLCHAIN=local",
+        "GOPATH=/home/ubuntu/go",
+        "GOMODCACHE=/home/ubuntu/go/pkg/mod",
+        "GOCACHE=/home/ubuntu/.cache/go-build",
+        "GOMAXPROCS=2",
+        "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+        "test",
+        "-tags=mobile",
+        "-p=2",
+        "-count=1",
+        "-run",
+        "^TestUnifiedManagedSourceHostCapabilityDiscovery$",
+        "-timeout=4m",
+        "-v",
+        "./internal/server"
+      ],
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-capability-discovery-r1-result.json",
+        "bytes": 1257,
+        "sha256": "ee375585d947425fb663af829c06cc4a2a20841f61265b1aee8e3460a94e34af"
+      },
+      "inputReceipt": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-capability-discovery-r1-start.json",
+        "bytes": 1061,
+        "sha256": "dd61299da70abd0287a2b8441f4be00db370bd0dd95016ba2c4b9cae566df5a2"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/pro02-source-binding-http-20261201/source-capability-discovery-r1.log",
+        "bytes": 5101,
+        "sha256": "2c1619c37df99275eaca6880afe836dcb4df9ddcf2bce69f78838a2de56db073"
+      },
+      "recordedResult": {
+        "schema": "pro02.native-capability-discovery/1",
+        "source": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+        "sourceTree": "523d4a37945e7e5ee9ea1b808104faed8d524eb7",
+        "test": "any/internal/server/handlers_unified_managed_source_capabilities_test.go",
+        "testSHA256": "25185b86ebcae8cffd9b4dfc700fe9f4326007bab197ea15c5f5d221ce621466",
+        "startedAtUTC": "2026-12-01T20:13:28.306076+00:00",
+        "command": [
+          "sudo",
+          "-n",
+          "-u",
+          "ubuntu",
+          "-H",
+          "env",
+          "GOTOOLCHAIN=local",
+          "GOPATH=/home/ubuntu/go",
+          "GOMODCACHE=/home/ubuntu/go/pkg/mod",
+          "GOCACHE=/home/ubuntu/.cache/go-build",
+          "GOMAXPROCS=2",
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "-tags=mobile",
+          "-p=2",
+          "-count=1",
+          "-run",
+          "^TestUnifiedManagedSourceHostCapabilityDiscovery$",
+          "-timeout=4m",
+          "-v",
+          "./internal/server"
+        ],
+        "scope": "Only the new real mobile HTTP public Host global discovery / bound workspace agreement gate; no prior source/asset/peer tests replayed.",
+        "exitCode": 0,
+        "durationSeconds": 48.496424458993715,
+        "finishedAtUTC": "2026-12-01T20:14:16.802858+00:00",
+        "logSHA256": "2c1619c37df99275eaca6880afe836dcb4df9ddcf2bce69f78838a2de56db073"
+      },
+      "scope": "New actual authenticated mobile HTTP gate asserts all four version fields on the exact global route consumed by Host and the bound workspace route with real current account/run headers. Earlier source gates were not replayed."
+    }
+  ],
+  "relatedSwiftQualification": [
+    {
+      "id": "swift_source_wire_owner_queue",
+      "qualification": {
+        "source": "842131109b43bcdeb14027a7355a13dc44de681c",
+        "engineCases": 1,
+        "hostCases": 5,
+        "sdkQueueCases": 2,
+        "status": "PASS",
+        "actualResolverLockCommit": "ea24aaa7d336fcb001d1c244095b8a8335d5b411"
+      },
+      "archive": {
+        "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/source-swift-r1-r2-exact-evidence.zip",
+        "bytes": 105864,
+        "sha256": "6bbd6d519523e9161e029b5814e864d06aea8366df7d8f1ff3788d80dcac90e3"
+      },
+      "isNativeRuntimeExecution": false
+    },
+    {
+      "id": "swift_opaque_workspace",
+      "qualification": {
+        "source": "247c9dd79b6a66c93f0c7d512319dcec1a046312",
+        "newCases": 1,
+        "status": "PASS"
+      },
+      "archive": {
+        "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/source-swift-r3-exact-evidence.zip",
+        "bytes": 39031,
+        "sha256": "88fa84abda03b86e95c3af3490b9259100113cbc0c4e87a66f36c26c6e54724c"
+      },
+      "isNativeRuntimeExecution": false
+    }
+  ],
+  "candidatePacket": {
+    "gitCommit": "2918b61e2fd394eb029513bacc457cdfebda64a7",
+    "manifestPath": "Tools/ManagedDocuments/UnifiedSourceBinding/SourceV1Candidate/manifest.json",
+    "manifestSHA256": "42c9530e06dfc8ebf0cf0868c793edd030510cf129f41e636d9401ddb223a843",
+    "use": "Earlier exact cohort archives and baseline profile only; its bf7729 native candidate is superseded by this freeze."
+  },
+  "unexecutedFreezeDelta": {
+    "commit": "061dde6aa875bd275e1f45ce0763bee6de0d59b1",
+    "parent": "bf7729c1bf10a39371f8faad84ff11604eb216f5",
+    "executionStatus": "GO_FOCUSED_DISCOVERY_PASS_APPLE_PENDING",
+    "paths": [
+      "any/docs/managed-source-documents-v1.md",
+      "any/internal/server/handlers_pinkha.go",
+      "any/internal/server/handlers_unified_managed_source_capabilities_test.go"
+    ],
+    "patchSHA256": "5e5210dc3ae1392bd07eb666ff63cc7e14a654620d7ba44d0617ed6cfdf017d0",
+    "nativeCapabilityFields": {
+      "managedSourceBinding": 1,
+      "managedSourceIdentityAdmission": 1,
+      "managedSourceAssets": 1,
+      "managedSourceOverflowReads": 1
+    },
+    "nativeAdvertisementVerificationCohort": "source-host-capability-discovery",
+    "scope": "No outstanding unexecuted native capability advertisement after the named discovery PASS. Earlier implementation cohorts remain pinned and reused, not rerun at this combined source.",
+    "requiredNextGate": "Fresh original Apple native artifact and public Swift source-v1 runtime acceptance. No old d527/bf artifact substitution.",
+    "appleRuntimeAccepted": false
+  },
+  "evidencePolicy": {
+    "allTestsExecutedAtFrozenCommit": false,
+    "noUnchangedPassingGateReplayed": true,
+    "partialCommandsKeepOriginalExitCode": true,
+    "acceptedSelectionsAreTopLevelPassingFunctionsOnly": true,
+    "componentTestsAreNotNativeAppleOrThreeAppAcceptance": true,
+    "syntheticDataOnly": true,
+    "remoteReplicatedAcknowledgement": false,
+    "fullThreeApplicationAcceptance": "PRO03_PENDING",
+    "identityOnlyOverflowHasNoCurrentReferenceOrOperationACK": true,
+    "fullProofWritesAndRecoveryRemainBounded": true
+  },
+  "independentNativeSourceReview": {
+    "agent": "contracts_audit",
+    "sourceCommit": "e9e07afeed296ce3cc169e0048df85c2993b6b44",
+    "result": "No blocking issue found in inspected streaming identity/asset signature, historical/current ACL, complete storage traversal, conflict and capacity boundaries.",
+    "isExecution": false
+  },
+  "freezeRevision": 2,
+  "supersedes": [
+    {
+      "sourceCommit": "bf7729c1bf10a39371f8faad84ff11604eb216f5",
+      "sourceTree": "15a872284c49a2039cf42f427a2c74017b72b96d",
+      "manifest": {
+        "path": "/mnt/development/projects/evidence/pro02-native-editor-20261201/source-binding-native-freeze/qualified-native-source.json",
+        "bytes": 58414,
+        "sha256": "d39311d44dba6a5433ff06da63b299c00ba47e15bafea8024df15e0a5d4b07a6"
+      },
+      "reason": "Held before new Apple production: the earlier capability advertisement omitted the actual global route consumed by Host. This successor fixes that route and has one new exact actual mobile discovery receipt. The earlier evidence remains immutable."
+    }
+  ],
+  "requiredPublicConsumer": {
+    "sourceTemplateCommit": "c9b3f3518d0fd1919387e110c5b9690d11678e12",
+    "target": "Tools/ManagedDocuments/MacOSSourceAcceptance",
+    "execution": "NOT_RUN",
+    "scope": "Asserts all four global/bound capability versions and source-only runtime/receipt/reopen behavior; retains failed synthetic native evidence."
+  }
+}

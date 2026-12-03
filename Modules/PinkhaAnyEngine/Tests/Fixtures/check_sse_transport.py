@@ -6,16 +6,23 @@ import subprocess
 import threading
 import time
 
+SCENARIOS = ("normal", "utf8", "frame", "window", "eof", "redirect", "generation")
+
 parser = argparse.ArgumentParser()
 parser.add_argument("--probe", required=True)
+parser.add_argument("--scenario", choices=SCENARIOS, action="append",
+                    help="Select one original scenario; repeat for a bounded cohort. Default: all seven, unchanged.")
 args = parser.parse_args()
+selected = tuple(args.scenario) if args.scenario else SCENARIOS
+if len(set(selected)) != len(selected):
+    parser.error("--scenario must not repeat the same scenario")
 checks = []
 
 def frame(event, value):
     return ("event: " + event + "\ndata: " +
             json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n\n").encode("utf-8")
 
-for scenario in ("normal", "utf8", "frame", "window", "eof", "redirect", "generation"):
+for scenario in selected:
     state = {"sink_hits": 0}
     cancelled = threading.Event()
 

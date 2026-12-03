@@ -177,14 +177,14 @@ struct TypePropertiesView: View {
             }
         }
         
-        .if(model.canEditPropertiesList && data.canDrag) {
+        .if(model.canEditPropertiesList && data.canDrag, transform: {
             $0.onDrag {
                 draggedRow = .relation(data)
                 return NSItemProvider()
             } preview: {
                 EmptyView()
             }
-        }
+        })
     }
     
     // MARK: - Local fields

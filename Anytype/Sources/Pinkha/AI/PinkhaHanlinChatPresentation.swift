@@ -13,6 +13,13 @@ typealias PinkhaHanlinModelConfiguration = PinkhaHanlinUI.PinkhaHanlinModelConfi
 extension PinkhaHanlinChatPresentation {
     convenience init(presenter: UIViewController, routeOwner: SpaceHubCoordinatorViewModel,
                      conversationID: UUID, locale: Locale) throws {
+        try self.init(presenter: presenter, routeOwner: routeOwner, conversationID: conversationID,
+                      locale: locale, persistenceFactory: nil)
+    }
+
+    convenience init(presenter: UIViewController, routeOwner: SpaceHubCoordinatorViewModel,
+                     conversationID: UUID, locale: Locale,
+                     persistenceFactory: PinkhaHanlinConversationPersistence.Factory?) throws {
         #if DEBUG && targetEnvironment(simulator)
         let preparation = try PinkhaHanlinSaveMessageAcceptancePreparation.loadIfRequested(engine: .heart)
         let saveFixture = preparation == nil
@@ -56,8 +63,16 @@ extension PinkhaHanlinChatPresentation {
             case .caption: AnyView(AnytypeText(text, style: .caption1Regular))
             }
         }
-        try self.init(host: HeartHanlinPresentationHost(host), presenter: presenter,
-                      appearance: appearance, hooks: hooks)
+        do {
+            try host.validateOriginalSource()
+            let persistence = try persistenceFactory?(host.session)
+            try self.init(host: HeartHanlinPresentationHost(host), presenter: presenter,
+                          appearance: appearance, hooks: hooks, conversationPersistence: persistence)
+        } catch {
+            host.revokePresentation()
+            Task { await host.invalidate() }
+            throw error
+        }
     }
 }
 
@@ -67,6 +82,10 @@ private final class HeartHanlinPresentationHost: PinkhaHanlinPresentationHost {
     init(_ host: PinkhaHanlinReadWriteHost) { self.host = host }
     var session: HanlinHostSession { host.session }
     var integration: any HanlinHostIntegration { host }
+    func validateOriginalSource() throws { try host.validateOriginalSource() }
+    func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        try host.installReadOnlyTorah(installation)
+    }
     func install(_ presentation: PinkhaHanlinChatPresentation,
                  controller: PinkhaHanlinChatController) throws {
         try host.install(presentation, controller: controller)
@@ -79,4 +98,5 @@ private final class HeartHanlinPresentationHost: PinkhaHanlinPresentationHost {
     }
     func revokePresentation() { host.revokePresentation() }
     func invalidate() async { await host.invalidate() }
+    func invalidateAndDrainForHandoff() async throws { try await host.invalidateAndDrainForHandoff() }
 }

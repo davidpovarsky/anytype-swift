@@ -35,8 +35,8 @@ struct ObjectTypesUnifiedRowView: View {
         .buttonStyle(.plain)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .if(showDivider) {
+        .if(showDivider, transform: {
             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
-        }
+        })
     }
 }

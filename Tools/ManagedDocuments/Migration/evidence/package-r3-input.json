@@ -1,0 +1,29 @@
+{
+  "run": "PRO-02 managed migration package-r3",
+  "source": {
+    "sourceSHA": "382c46deea46e576176ad10a54bb6c8c61277b14",
+    "archiveSHA256": "c02e4d4dc652035a265a4edfd93d05650fc7ce273ffa5e38efaa5519e0038c69",
+    "archiveBytes": 5990400,
+    "incrementalFrom": "5f4f10977bafb82d56c673bb8df11d5349f4d1e0",
+    "incrementalSHA256": {
+      "Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/MigrationContract.swift": "666223f8b32df714a48942437be74f33088c39765cecd8632d5e4e2e71b6f4fc",
+      "Modules/UnifiedDocumentsMigration/Sources/UnifiedDocumentsMigration/OriginalNativeMigration.swift": "23ea23cc5e4ae7ec54180ed5ceb7c5a7ff153e9911afe7882c9f8fb88dd388c1",
+      "Modules/UnifiedDocumentsMigration/Tests/UnifiedDocumentsMigrationTests/ManagedMigrationTests.swift": "d7cf2d1c03b7f23e089d2fd1d67e0edbe09fdc76e3051906c5bd64d5e8ba0252"
+    }
+  },
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pro02-managed-migration-20261201/Modules/UnifiedDocumentsMigration",
+    "--scratch-path",
+    "/Users/m1/builds/pro02-managed-migration-20261201/.build-migration",
+    "--jobs",
+    "4",
+    "--filter",
+    "ManagedMigrationTests.testOriginalDynamicEditorSchemaPreservesClosedParagraphAdmission"
+  ],
+  "startedAt": 1796143318.252864,
+  "nativeRuntime": false,
+  "testScope": "one affected original Dynamic schema case; unchanged eight tests reused from r2"
+}

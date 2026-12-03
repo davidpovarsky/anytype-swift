@@ -1,5 +1,18 @@
 // swift-tools-version: 6.2
+import Foundation
 import PackageDescription
+// The native validation job may use the exact original checkout without a second SDK copy.
+let pro02InspectorDependency: Package.Dependency
+if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {
+    guard inspectorRoot.hasPrefix("/"), FileManager.default.fileExists(atPath: inspectorRoot + "/Package.swift") else {
+        fatalError("TORAH_INSPECTOR_KIT_ROOT must name the verified original package checkout.")
+    }
+    pro02InspectorDependency = .package(name: "TorahInspectorKit", path: inspectorRoot)
+} else {
+    pro02InspectorDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea")
+}
+
 let package = Package(
     name: "PinkhaAnyUI",
     platforms: [.iOS("27.0"), .macOS(.v26)],
@@ -12,13 +25,13 @@ let package = Package(
         .package(path: "../PinkhaAnyEngine"),
         .package(path: "../PinkhaAnyIntegration"),
         .package(path: "../PinkhaKit"),
+        .package(path: "../PinkhaSharedTorah"),
         .package(path: "../PinkhaAnyHanlin"),
         .package(path: "../Loc"),
         .package(path: "../DesignKit"),
         .package(path: "../AnytypeCore"),
         .package(path: "../Assets"),
-        .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-                 revision: "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de")
+        pro02InspectorDependency
     ],
     targets: [
         .target(name: "PinkhaAnyUI", dependencies: [
@@ -26,7 +39,8 @@ let package = Package(
             "PinkhaSharing",
             "PinkhaTorahPresentation", "PinkhaAnyHost", "PinkhaAnyHanlin",
             "PinkhaAnyEngine", "PinkhaAnyIntegration", "PinkhaKit",
-            .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin", condition: .when(platforms: [.iOS])),
+            .product(name: "PinkhaSharedTorah", package: "PinkhaSharedTorah"),
+            .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin", condition: .when(platforms: [.iOS, .macOS])),
             .product(name: "PinkhaHanlinUI", package: "PinkhaAnyHanlin", condition: .when(platforms: [.iOS])),
             .product(name: "Loc", package: "Loc", condition: .when(platforms: [.iOS, .macOS])),
             .product(name: "DesignKit", package: "DesignKit", condition: .when(platforms: [.iOS])),
@@ -35,11 +49,12 @@ let package = Package(
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
             .product(name: "TorahInspectorUI", package: "TorahInspectorKit",
                      condition: .when(platforms: [.iOS, .macOS]))
-        ]),
+        ], swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
         .testTarget(name: "PinkhaAnyUITests", dependencies: [
             "PinkhaAnyUI", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
             .product(name: "DesignKit", package: "DesignKit", condition: .when(platforms: [.iOS]))
-        ])
-    ]
+        ], swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))])
+    ],
+    cxxLanguageStandard: .gnucxx20
 )
 

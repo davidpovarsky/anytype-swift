@@ -5,9 +5,31 @@ import Testing
 import TorahInspectorCore
 @testable import PinkhaTorahPresentation
 
-@Suite("Shared related-document owner lifetime")
+@Suite("Shared related-document owner lifetime", .timeLimit(.minutes(1)))
 @MainActor
 struct SharedRelatedDocumentsLifetimeTests {
+    @Test
+    func openingANotePreservesItsOriginalBlockTarget() async throws {
+        let notes = LifetimeRelatedNotes()
+        notes.navigationTarget = (objectID: "other-document", blockID: "original-block")
+        let session = TorahEditorSession(
+            spaceId: "space", objectId: "document",
+            workspace: try AnytypeTorahWorkspace.sefaria(),
+            associations: LifetimeUnusedAssociations(), notesService: notes
+        )
+        let selection = TorahInspectorSelection(providerID: "sefaria", canonicalRef: "Genesis 1")
+        session.selection = selection
+        let open = try #require(session.hostActions.onOpenNote)
+        let destination: (objectID: String, blockID: String?) = await withCheckedContinuation { completion in
+            session.installOpenObjectHandler { objectID, blockID in
+                completion.resume(returning: (objectID, blockID))
+            }
+            open(.init(id: "global-block-note", selectedText: "", note: "Original note"), selection, {})
+        }
+        #expect(destination.objectID == "other-document")
+        #expect(destination.blockID == "original-block")
+    }
+
     @Test
     func documentRetirementFencesRelatedCacheUntilExplicitReactivation() async throws {
         let notes = LifetimeRelatedNotes()
@@ -40,6 +62,7 @@ struct SharedRelatedDocumentsLifetimeTests {
 @MainActor
 private final class LifetimeRelatedNotes: TorahEditorNotesService {
     var calls = 0
+    var navigationTarget: (objectID: String, blockID: String?)?
     func relatedDocuments(for selection: TorahInspectorSelection) async throws -> TorahRelatedDocumentsSnapshot {
         calls += 1
         return .init(documents: [
@@ -53,6 +76,9 @@ private final class LifetimeRelatedNotes: TorahEditorNotesService {
         throw CancellationError()
     }
     func noteObjectId(noteId: String, for selection: TorahInspectorSelection) async throws -> String? { nil }
+    func noteTarget(noteId: String, for selection: TorahInspectorSelection) async throws -> (objectID: String, blockID: String?)? {
+        navigationTarget
+    }
     func unlink(noteId: String, for selection: TorahInspectorSelection,
                 authorize: @escaping TorahAssociationWriteAuthorization) async throws { throw CancellationError() }
     func unlink(document: TorahRelatedDocument, for selection: TorahInspectorSelection,

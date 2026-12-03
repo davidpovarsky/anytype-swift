@@ -5,7 +5,8 @@ import PinkhaAnyEngine
 
 /// Explicit signed native lane. This type cannot be initialized with the generic
 /// records-backed repository, even when account and Space happen to match.
-public struct AnyGuardedTorahOperationStore: AnyTorahObservableOperationStore, AnyTorahObjectOperationObserving, Sendable {
+public struct AnyGuardedTorahOperationStore: AnyTorahObservableOperationStore,
+    AnyTorahObjectOperationObserving, AnyTorahObjectSnapshotObserving, Sendable {
     public let workspace: AnyTorahWorkspace
     public let repository: AnyGuardedTorahClaimsRepository
 
@@ -26,6 +27,12 @@ public struct AnyGuardedTorahOperationStore: AnyTorahObservableOperationStore, A
     public func watchObject(objectID: String, session: AnyStreamSession, limit: Int = 10_000) async throws
         -> AsyncThrowingStream<AnyGuardedTorahObjectLiveSnapshot, Error> {
         try await repository.watchObject(objectID: objectID, session: session, limit: limit)
+    }
+
+    public func observeObject(objectID: String, session: AnyStreamSession, limit: Int = 10_000,
+        onSnapshot: @escaping @Sendable (AnyGuardedTorahObjectLiveSnapshot) async throws -> Void) async throws {
+        try await repository.observeObject(objectID: objectID, session: session,
+                                            limit: limit, onSnapshot: onSnapshot)
     }
 
     public func append(_ operation: AnyTorahOperation,

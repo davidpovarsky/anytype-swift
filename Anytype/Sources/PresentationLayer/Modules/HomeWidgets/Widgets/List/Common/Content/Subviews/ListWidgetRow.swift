@@ -34,9 +34,9 @@ struct ListWidgetRow: View {
             .fixTappableArea()
         }
         .buttonStyle(.plain)
-        .if(showDivider) {
+        .if(showDivider, transform: {
             $0.newDivider(leadingPadding: 16, trailingPadding: 16, color: .Widget.divider)
-        }
+        })
         .id(model.objectId)
     }
 

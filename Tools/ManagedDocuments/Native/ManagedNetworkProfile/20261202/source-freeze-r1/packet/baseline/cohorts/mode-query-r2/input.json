@@ -1,0 +1,29 @@
+{
+  "schema": "pro02.managed-mode-query-r2/1",
+  "sourceCommit": "b9371eaca81e5027418c7a21ebf7af1d24c740e0",
+  "tree": "de365bb07a4b168933645e74f934eeae6c75bcec",
+  "command": [
+    "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+    "test",
+    "-tags",
+    "mobile",
+    "-p",
+    "2",
+    "-count=1",
+    "-timeout=2m",
+    "-run",
+    "^TestManagedEditorModeRejectsRawQueryBeforeObservation$",
+    "-v",
+    "./internal/server"
+  ],
+  "workingDirectory": "/mnt/development/projects/pro02-managed-editor-mode-20261201/any",
+  "newMethods": 1,
+  "syntaxCases": 7,
+  "oldCohortsRepeated": false,
+  "freeBytes": {
+    "/mnt/development/projects/pro02-managed-editor-mode-20261201": 1907122176,
+    "/tmp": 1907122176,
+    "/home/ubuntu/.cache/go-build": 1907122176
+  },
+  "startedAtUTC": "2026-12-01T22:33:00.791621+00:00"
+}

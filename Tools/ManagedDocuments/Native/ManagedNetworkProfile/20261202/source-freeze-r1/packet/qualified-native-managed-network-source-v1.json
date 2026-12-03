@@ -1,0 +1,2678 @@
+{
+  "affectedSDKUnselectedTestOnlyDelta": [
+    "sync/commonspace/sync/objectsync/managed_read_node_configuration_test.go"
+  ],
+  "allEvidenceUsesActualExecutionSource": true,
+  "appleBuildAcceptance": "NOT_RUN",
+  "baseline": {
+    "cohorts": [
+      {
+        "acceptedSelections": [
+          "TestManagedDocumentCommitGuardBoundaries",
+          "TestManagedStructuralGuardExactPreparedNativeDurability",
+          "TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution",
+          "TestManagedStructuralGuardCurrentACLAndCancellation",
+          "TestManagedStructuralGuardLostReplyRetainsExactSignedHistory",
+          "TestPreparedRawNativeDurableStoragePrecedesUpdater",
+          "TestPreparedRawCurrentACLRecheckedAtNativeAppend",
+          "TestStructuralActivationNativeSignedReservationAndStoredObservation",
+          "TestStructuralEditorEpochSignedReservationAndCurrentProjection",
+          "TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay",
+          "TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/commitguard",
+          "./internal/object",
+          "-run",
+          "^(TestManagedStructuralGuardExactPreparedNativeDurability|TestManagedStructuralGuardRefusesIdentityAndEnvelopeSubstitution|TestManagedStructuralGuardCurrentACLAndCancellation|TestManagedStructuralGuardLostReplyRetainsExactSignedHistory|TestPreparedRawNativeDurableStoragePrecedesUpdater|TestPreparedRawCurrentACLRecheckedAtNativeAppend|TestManagedDocumentCommitGuardBoundaries|TestStructuralActivationNativeSignedReservationAndStoredObservation|TestStructuralEditorEpochSignedReservationAndCurrentProjection|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay|TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration)$",
+          "-count=1",
+          "-v",
+          "-timeout=5m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "base": "051616def3f5ad3b4f5c901ccdf9f3aac398f658",
+          "cleanExecutedCommitKnown": false,
+          "files": {
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/guard.go": "4484d8b5a4ac43830942cad167262d757e508a368821d08e8ff93d4611b0b251",
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_document.go": "fbcc66f7fd45dae52c78ca38ca9e8601235b77517bbfec824f28cc8c72cf5279",
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural.go": "eb16b5a5a349e76ecd9113329743e32985c7e3fd32f1bbc9cc624bdc074adb77",
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural_test.go": "578d97e66c9289ab779fe67bbded6f1fdd8ff172e393e60b3b98a916eb15d8f9",
+            "any/.runtime-artifacts/sdk-source/internal/managedintent/class.go": "0fa58609ef7a389617ff2ae969311b11e676984ba99aa34731118c4c6a08753a",
+            "any/.runtime-artifacts/sdk-source/internal/managedintent/root.go": "3c59dd93e89066fe3c37f33673823e2bffd80f5f9b2cc4d1696e4e9769601701",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_record.go": "3744da6ebdec28e5c567506c07fde61842885d35607b7796b2862f7f13a48258",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_epoch_prepared.go": "890ce7bbfbfdab1d73b23cabbc16ebd5d0fb77b51a3ceeb5a3bba05b430a9873",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared.go": "3d52d80cf493666e4f9e3a50c34db6cb0ca9e2b6bd7f0fa594cc065a6513046a",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_history.go": "35024e28bd611261638f0d1d306e0266655b2e96de01123393236ebc2e9e0890",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_managed.go": "6b862f72e9e1c054420666658f87e13c20db00f7c7365bb7d39be57199e51751"
+          },
+          "kind": "base_and_recorded_file_hashes"
+        },
+        "id": "managed-foundation-r1",
+        "inputReceipt": {
+          "bytes": 2798,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/component-r1-input.json",
+          "relativePath": "cohorts/managed-foundation-r1/input.json",
+          "sha256": "6d98be5112ad751c0935180ea352493f82e3f550f631edfa93e721cfdd822023"
+        },
+        "log": {
+          "bytes": 7489,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/component-r1-go-test.log",
+          "relativePath": "cohorts/managed-foundation-r1/go-test.log",
+          "sha256": "2964d7607a04f070039def1d8e3cc25641e4e898133aa7dadb660332bd0fcabe"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 245,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/component-r1-result.json",
+          "relativePath": "cohorts/managed-foundation-r1/result.json",
+          "sha256": "45f784685baa9f83dc6814da0411ee31ec7db00d7ce481dce45c7a0f74da1b3f"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "endUTC": "2026-12-01T21:19:46Z",
+          "exitCode": 0,
+          "inputSHA256": "6d98be5112ad751c0935180ea352493f82e3f550f631edfa93e721cfdd822023",
+          "logSHA256": "2964d7607a04f070039def1d8e3cc25641e4e898133aa7dadb660332bd0fcabe",
+          "seconds": 28.028
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedDocumentCommitGuardBoundaries",
+          "TestManagedDocumentCurrentACLCommitFence",
+          "TestManagedEditorModeObservesControlsAndFencesGenericAppend",
+          "TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader",
+          "TestManagedCreationNativePreparedExactRetry",
+          "TestManagedCreationNativeFinalAuthorityAfterReservation",
+          "TestManagedDocumentGenericNoopChecksCurrentWriter"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/commitguard",
+          "./internal/object",
+          "-run",
+          "^(TestManagedEditorModeObservesControlsAndFencesGenericAppend|TestManagedEditorModeRequiresCompleteOriginalStreamAndCurrentReader|TestManagedDocumentCommitGuardBoundaries|TestManagedDocumentCurrentACLCommitFence|TestManagedDocumentGenericNoopChecksCurrentWriter|TestManagedCreationNativePreparedExactRetry|TestManagedCreationNativeFinalAuthorityAfterReservation)$",
+          "-count=1",
+          "-v",
+          "-timeout=5m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "base": "ea52989a1da753874f16be6d3a90c819155931e2",
+          "cleanExecutedCommitKnown": false,
+          "files": {
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/guard.go": "9846da3f13f8c3ff6097694b09376bc5f06d9dce70660dafbeb74620b3805152",
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_document.go": "b151332094a30b5d0c7ae09f0221e0deac280e6b10ce21f40de0016a9f95bcbe",
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_editor_mode.go": "d2a6120fab042e58425900e20c7ce9b32cc94087a5c38765eedbeca9f793d761",
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_editor_mode_test.go": "bcdf16f2c23b70ea260fc9c713331745bae0c5d18c009662703c9f698ddaff1d",
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural.go": "eb16b5a5a349e76ecd9113329743e32985c7e3fd32f1bbc9cc624bdc074adb77",
+            "any/.runtime-artifacts/sdk-source/internal/commitguard/managed_structural_test.go": "578d97e66c9289ab779fe67bbded6f1fdd8ff172e393e60b3b98a916eb15d8f9",
+            "any/.runtime-artifacts/sdk-source/internal/managedintent/class.go": "0fa58609ef7a389617ff2ae969311b11e676984ba99aa34731118c4c6a08753a",
+            "any/.runtime-artifacts/sdk-source/internal/managedintent/root.go": "3c59dd93e89066fe3c37f33673823e2bffd80f5f9b2cc4d1696e4e9769601701",
+            "any/.runtime-artifacts/sdk-source/internal/object/managed_editor_mode.go": "f89ec582ada44ce7f430a66b1b56762076169f5c5a693ec9cabb301e339c3f27",
+            "any/.runtime-artifacts/sdk-source/internal/object/object.go": "8d36be905446f8c4df50b71f03ca4d5569abb35acfbc4813b4252f1d97b73e15",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_activation_record.go": "3744da6ebdec28e5c567506c07fde61842885d35607b7796b2862f7f13a48258",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_epoch_prepared.go": "890ce7bbfbfdab1d73b23cabbc16ebd5d0fb77b51a3ceeb5a3bba05b430a9873",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared.go": "3d52d80cf493666e4f9e3a50c34db6cb0ca9e2b6bd7f0fa594cc065a6513046a",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_history.go": "35024e28bd611261638f0d1d306e0266655b2e96de01123393236ebc2e9e0890",
+            "any/.runtime-artifacts/sdk-source/internal/object/structural_managed.go": "6b862f72e9e1c054420666658f87e13c20db00f7c7365bb7d39be57199e51751",
+            "any/.runtime-artifacts/sdk-source/space/managed_editor_mode.go": "63b94b889ac348166a0c92be690751786fc4c45a0e57433ea19cd89afda6b0a4"
+          },
+          "kind": "base_and_recorded_file_hashes"
+        },
+        "id": "managed-mode-r2",
+        "inputReceipt": {
+          "bytes": 3245,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/component-r2-input.json",
+          "relativePath": "cohorts/managed-mode-r2/input.json",
+          "sha256": "1b7b3f9a67f84536edb18a88d474971fa8af8748e79f13f7ab68bec43db9d77b"
+        },
+        "log": {
+          "bytes": 6173,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/component-r2-go-test.log",
+          "relativePath": "cohorts/managed-mode-r2/go-test.log",
+          "sha256": "27a45bafa416b0b0f8158f3d420db0a9ba08847c47bf2c7a64262211a0048b7a"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 245,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/component-r2-result.json",
+          "relativePath": "cohorts/managed-mode-r2/result.json",
+          "sha256": "aa5cec9ba98493a17f814569e285c3319d961345de1e1f3eeee273d80e786fac"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "endUTC": "2026-12-01T21:45:22Z",
+          "exitCode": 0,
+          "inputSHA256": "1b7b3f9a67f84536edb18a88d474971fa8af8748e79f13f7ab68bec43db9d77b",
+          "logSHA256": "27a45bafa416b0b0f8158f3d420db0a9ba08847c47bf2c7a64262211a0048b7a",
+          "seconds": 31.335
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedStructuralActualANYStoreLifecycleAndLegacyFence",
+          "TestManagedStructuralModePreservesOrdinaryLargeAssetsOutsideCaptureBudget",
+          "TestStructuralEditorServiceActualANYStoreReopensFirstPreparedAndStoredGroup"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/pinkha/migrationnative",
+          "-run",
+          "^(TestManagedStructuralActualANYStoreLifecycleAndLegacyFence|TestManagedStructuralModePreservesOrdinaryLargeAssetsOutsideCaptureBudget|TestStructuralEditorServiceActualANYStoreReopensFirstPreparedAndStoredGroup)$",
+          "-count=1",
+          "-v",
+          "-timeout=6m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "5a2ab146d7eab2bb4888fa721a3bb629561701f6",
+          "sourceTree": "97392763d9dbd096c6316a207a3cf92bcb26d02f"
+        },
+        "id": "creation-store-r1",
+        "inputReceipt": {
+          "bytes": 801,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/store-r1-input.json",
+          "relativePath": "cohorts/creation-store-r1/input.json",
+          "sha256": "39d0de3ed42783286e24173cd93586e6838910e3f06a87a222d2c6f11f838c05"
+        },
+        "log": {
+          "bytes": 179290,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/store-r1-go-test.log",
+          "relativePath": "cohorts/creation-store-r1/go-test.log",
+          "sha256": "7249b9e46c51a001bce62282f9b9378f059aedc1ac5f07e8d15e73c8bb09b128"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 272,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/store-r1-result.json",
+          "relativePath": "cohorts/creation-store-r1/result.json",
+          "sha256": "03cce1aa0011b0aee0542310a0949095bcdbb3f1d78250c7c60bc1085a06a659"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "endUTC": "2026-12-01T21:52:51Z",
+          "exitCode": 0,
+          "inputSHA256": "39d0de3ed42783286e24173cd93586e6838910e3f06a87a222d2c6f11f838c05",
+          "logSHA256": "7249b9e46c51a001bce62282f9b9378f059aedc1ac5f07e8d15e73c8bb09b128",
+          "seconds": 46.904,
+          "sourceUnchanged": true
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedSourceStructuralSignedControlsPreserveIdentityAndHistoricalReceipt",
+          "TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof",
+          "TestManagedSourceStructuralRejectsSourceUpdateAfterControl",
+          "TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/object",
+          "./internal/spaceobjects",
+          "./internal/spaceimpl",
+          "-run",
+          "^TestManagedSourceStructural(SignedControlsPreserveIdentityAndHistoricalReceipt|ControlLinkageRefusesIncompleteOrForeignProof|RejectsSourceUpdateAfterControl|ObservationRechecksNativeCompletionAndACL)$",
+          "-count=1",
+          "-v",
+          "-timeout=5m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "2e37af6a7ea2117505225b6a74bc5baaec332a4d",
+          "sourceTree": "904d2cc45ee63257c5db20c15df00a37727bdaa3"
+        },
+        "id": "source-typed-proof-r1",
+        "log": {
+          "bytes": 3459,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedSourceStructural/source-structural-r1.log",
+          "relativePath": "cohorts/source-typed-proof-r1/go-test.log",
+          "sha256": "302839a076141266d36a074000f2d8767573ee6af060105a88a62785b9891eba"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 1237,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedSourceStructural/source-structural-r1.result.json",
+          "relativePath": "cohorts/source-typed-proof-r1/result.json",
+          "sha256": "51aa1e784a0f2d9de2a0d0df5cbae821cbdde35991e251fd234d92e1a56cc62e"
+        },
+        "receiptGitCommit": "8aac0bfa08948c06592c1b61d9d28ddfc60a36c0",
+        "recordedResult": {
+          "cwd": "/mnt/development/projects/pro02-source-structural-native-20261201/any/.runtime-artifacts/sdk-source",
+          "errorType": null,
+          "exitCode": 0,
+          "finishedAt": "2026-12-01T21:54:01.347112+00:00",
+          "logPath": "/mnt/development/projects/evidence/pro02-source-structural-native-20261201/source-structural-r1.log",
+          "logSHA256": "302839a076141266d36a074000f2d8767573ee6af060105a88a62785b9891eba",
+          "pid": 1360196,
+          "schemaVersion": 1,
+          "scope": "new source structural proof cohort; no accepted baseline replay",
+          "selection": [
+            "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+            "test",
+            "./internal/object",
+            "./internal/spaceobjects",
+            "./internal/spaceimpl",
+            "-run",
+            "^TestManagedSourceStructural(SignedControlsPreserveIdentityAndHistoricalReceipt|ControlLinkageRefusesIncompleteOrForeignProof|RejectsSourceUpdateAfterControl|ObservationRechecksNativeCompletionAndACL)$",
+            "-count=1",
+            "-v",
+            "-timeout=5m",
+            "-p=2"
+          ],
+          "sourceCommit": "2e37af6a7ea2117505225b6a74bc5baaec332a4d",
+          "sourceSHA256": "511afcf1bb1cd6d111bf99ffb6881924f656534a65c53854a03082ea2d87a858",
+          "startedAt": "2026-12-01T21:53:03.734767+00:00",
+          "wallSeconds": 57.6123429829895
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedSourceStructuralGenericNoopRefusesLegacyProjection"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/object",
+          "-run",
+          "^TestManagedSourceStructuralGenericNoopRefusesLegacyProjection$",
+          "-count=1",
+          "-v",
+          "-timeout=5m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "c17d7ebd950060d452e03a6d056a5303b985465d",
+          "sourceTree": "eb2624350bc0ac1281ca9406ce524bc866bf70e4"
+        },
+        "id": "source-generic-fence-r1",
+        "inputReceipt": {
+          "bytes": 1061,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-generic-fence-r1/input.json",
+          "relativePath": "cohorts/source-generic-fence-r1/input.json",
+          "sha256": "093b5c0cb5690c607b8cb570884745e2df6f2f9c043cb13b4e343934798e7a1b"
+        },
+        "log": {
+          "bytes": 598,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-generic-fence-r1/go-test.log",
+          "relativePath": "cohorts/source-generic-fence-r1/go-test.log",
+          "sha256": "3f182f27e163ffefc2dcd15f82e2ffc426cf284942e216e04d459cef436f63b1"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 299,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-generic-fence-r1/result.json",
+          "relativePath": "cohorts/source-generic-fence-r1/result.json",
+          "sha256": "8149e795c5b5eb782ac00b6c34bd047ef914f98a968c9dc02307877e46901574"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "elapsedSeconds": 10.356,
+          "exitCode": 0,
+          "inputSHA256": "093b5c0cb5690c607b8cb570884745e2df6f2f9c043cb13b4e343934798e7a1b",
+          "logSHA256": "3f182f27e163ffefc2dcd15f82e2ffc426cf284942e216e04d459cef436f63b1",
+          "source": "c17d7ebd950060d452e03a6d056a5303b985465d",
+          "sourceUnchanged": true
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar",
+          "TestManagedSourceStructuralAtTreeCaptureDuringOriginalConstruction",
+          "TestManagedSourceStructuralSignedControlsPreserveIdentityAndHistoricalReceipt",
+          "TestManagedSourceStructuralControlLinkageRefusesIncompleteOrForeignProof",
+          "TestManagedSourceStructuralRejectsSourceUpdateAfterControl",
+          "TestManagedSourceStructuralObservationRechecksNativeCompletionAndACL",
+          "TestCodec_Roundtrip",
+          "TestCodec_DecodeEmpty",
+          "TestCodec_RoundtripDatetime"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/object",
+          "./internal/spaceobjects",
+          "./internal/spaceimpl",
+          "-run",
+          "^(TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar|TestManagedSourceStructuralAtTreeCaptureDuringOriginalConstruction|TestCodec_(Roundtrip|DecodeEmpty|RoundtripDatetime)|TestManagedSourceStructural(SignedControlsPreserveIdentityAndHistoricalReceipt|ControlLinkageRefusesIncompleteOrForeignProof|RejectsSourceUpdateAfterControl|ObservationRechecksNativeCompletionAndACL))$",
+          "-count=1",
+          "-v",
+          "-timeout=5m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "b45bcd540fac9e294af68341ae952d309cd87f71",
+          "sourceTree": "acd0e288d37bfd6ad90dc499a9dfe21a1df9c178"
+        },
+        "id": "source-codec-proof-r2",
+        "log": {
+          "bytes": 6495,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedSourceStructural/source-structural-r2.log",
+          "relativePath": "cohorts/source-codec-proof-r2/go-test.log",
+          "sha256": "42b1113d8bae2df4cb8ca3b064121e8fb9320bfc04d283f8c25a962ba477072c"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 1848,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedSourceStructural/source-structural-r2.result.json",
+          "relativePath": "cohorts/source-codec-proof-r2/result.json",
+          "sha256": "a0258c4966d305cb595cab1312474af0e760d055f3d0339f2300c4c135f57e56"
+        },
+        "receiptGitCommit": "1592616eecefc1d1c714841a646ffb961548b6c7",
+        "recordedResult": {
+          "codecImplementationSHA256": "546fd2a52277a388fb3fad85c9d1b485840afeeb063b110127fe4abb10227911",
+          "cwd": "/mnt/development/projects/pro02-source-structural-native-20261201/any/.runtime-artifacts/sdk-source",
+          "errorType": null,
+          "exitCode": 0,
+          "finishedAt": "2026-12-01T22:10:46.919752+00:00",
+          "logPath": "/mnt/development/projects/evidence/pro02-source-structural-native-20261201/source-structural-r2.log",
+          "logSHA256": "42b1113d8bae2df4cb8ca3b064121e8fb9320bfc04d283f8c25a962ba477072c",
+          "pid": 1383348,
+          "schemaVersion": 1,
+          "scope": "new signed-pair/pre-binding controls plus only directly changed shared-codec/source-proof consumers",
+          "selection": [
+            "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+            "test",
+            "./internal/object",
+            "./internal/spaceobjects",
+            "./internal/spaceimpl",
+            "-run",
+            "^(TestManagedSourceBootstrapPairUsesOriginalCodecAndClosedGrammar|TestManagedSourceStructuralAtTreeCaptureDuringOriginalConstruction|TestCodec_(Roundtrip|DecodeEmpty|RoundtripDatetime)|TestManagedSourceStructural(SignedControlsPreserveIdentityAndHistoricalReceipt|ControlLinkageRefusesIncompleteOrForeignProof|RejectsSourceUpdateAfterControl|ObservationRechecksNativeCompletionAndACL))$",
+            "-count=1",
+            "-v",
+            "-timeout=5m",
+            "-p=2"
+          ],
+          "sourceCommit": "b45bcd540fac9e294af68341ae952d309cd87f71",
+          "startedAt": "2026-12-01T22:10:17.018588+00:00",
+          "testSHA256": {
+            "internal/object/managed_source_bootstrap_test.go": "99dfe58dbe6f49420521e9e7b2a8dc2852af0422d9fc261153571b1b983b9e69",
+            "internal/object/managed_source_structural_test.go": "511afcf1bb1cd6d111bf99ffb6881924f656534a65c53854a03082ea2d87a858",
+            "internal/object/wire_test.go": "c5be81a510de5e713f14eb7ef5be8881e049a4ac5bba8e936132af495be3504d"
+          },
+          "wallSeconds": 29.901155100000324
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedSourceStructuralGuardExactBoundNativeAppend",
+          "TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode",
+          "TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair",
+          "TestManagedSourceStructuralGuardRecoversExactHistoryAfterLostReply",
+          "TestManagedStructuralGuardExactPreparedNativeDurability",
+          "TestPreparedRawNativeDurableStoragePrecedesUpdater"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/commitguard",
+          "./internal/object",
+          "./internal/spaceobjects",
+          "./internal/spaceimpl",
+          "-run",
+          "^(TestManagedSourceStructuralGuardExactBoundNativeAppend|TestManagedSourceStructuralGuardRefusesMissingScopeAndGenericMode|TestManagedSourceStructuralGuardRechecksFinalACLFrontierAndStoredPair|TestManagedSourceStructuralGuardRecoversExactHistoryAfterLostReply|TestManagedStructuralGuardExactPreparedNativeDurability|TestPreparedRawNativeDurableStoragePrecedesUpdater)$",
+          "-count=1",
+          "-v",
+          "-timeout=5m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "da61c410de52e56d38b0a1dcd411313718383968",
+          "sourceTree": "15e56326d16a832bbbe499bc8b402d51730b596b"
+        },
+        "id": "source-prepared-guard-r1",
+        "inputReceipt": {
+          "bytes": 2809,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-prepared-guard-r1/input.json",
+          "relativePath": "cohorts/source-prepared-guard-r1/input.json",
+          "sha256": "0c4d2446f76cf9a8f5411fd583e780ad103a31f1ec88887c42d8883a16e99f17"
+        },
+        "log": {
+          "bytes": 4312,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-prepared-guard-r1/go-test.log",
+          "relativePath": "cohorts/source-prepared-guard-r1/go-test.log",
+          "sha256": "7aac9e45c022d1421d94d8f8e4b943299688f1794bad3e0cd33cd6e31c2ed1a0"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 299,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-prepared-guard-r1/result.json",
+          "relativePath": "cohorts/source-prepared-guard-r1/result.json",
+          "sha256": "2110ba081da1b9df2eea9d327fc8c1999971ea40189654d5b4b5ea8985b9e434"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "elapsedSeconds": 32.388,
+          "exitCode": 0,
+          "inputSHA256": "0c4d2446f76cf9a8f5411fd583e780ad103a31f1ec88887c42d8883a16e99f17",
+          "logSHA256": "7aac9e45c022d1421d94d8f8e4b943299688f1794bad3e0cd33cd6e31c2ed1a0",
+          "source": "da61c410de52e56d38b0a1dcd411313718383968",
+          "sourceUnchanged": true
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedSourceStructuralGuardProspectiveHistoryBounds"
+        ],
+        "actualCommandExitCode": 1,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/commitguard",
+          "./internal/object",
+          "./internal/spaceobjects",
+          "./internal/spaceimpl",
+          "-run",
+          "^(TestManagedSourceStructuralGuardProspectiveHistoryBounds|TestManagedStructuralControlFutureHistoryBoundsBeforeAppend|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay)$",
+          "-count=1",
+          "-v",
+          "-timeout=5m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "correction": "179009b9fdd37e679389f6f62b44474487626383",
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "a61d973ff5897761cbedfacd5819d515b55de903",
+          "sourceTree": "b1f5b120ccdc392932fb541cb018490f1d6f4ce9"
+        },
+        "id": "source-prepared-capacity-r2",
+        "inputReceipt": {
+          "bytes": 2314,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-prepared-capacity-r2/input.json",
+          "relativePath": "cohorts/source-prepared-capacity-r2/input.json",
+          "sha256": "fe713ca6545ee94b10b61e05745bdc079d9d73c9b4e8aba7a45c9641889ba437"
+        },
+        "log": {
+          "bytes": 958,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-prepared-capacity-r2/go-test.log",
+          "relativePath": "cohorts/source-prepared-capacity-r2/go-test.log",
+          "sha256": "7fc5fd4cd88dfc181483262529a91eb3bc4df36fccb00b6d964b2de7c2a6d325"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PARTIAL_REUSED",
+        "receipt": {
+          "bytes": 299,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-prepared-capacity-r2/result.json",
+          "relativePath": "cohorts/source-prepared-capacity-r2/result.json",
+          "sha256": "0a2566ff553d22ea9f466ede0bb8d6fa57978f7e081891cd6a246c50a3518e81"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "elapsedSeconds": 23.855,
+          "exitCode": 1,
+          "inputSHA256": "fe713ca6545ee94b10b61e05745bdc079d9d73c9b4e8aba7a45c9641889ba437",
+          "logSHA256": "7fc5fd4cd88dfc181483262529a91eb3bc4df36fccb00b6d964b2de7c2a6d325",
+          "source": "a61d973ff5897761cbedfacd5819d515b55de903",
+          "sourceUnchanged": true
+        },
+        "retainedFailure": "Object Status referenced an unavailable request variable; Object/Store packages did not compile. Only the native prospective guard method passed. The original exit 1 is preserved."
+      },
+      {
+        "acceptedSelections": [
+          "TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay",
+          "TestManagedStructuralControlFutureHistoryBoundsBeforeAppend"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/object",
+          "./internal/spaceobjects",
+          "./internal/spaceimpl",
+          "-run",
+          "^(TestManagedStructuralControlFutureHistoryBoundsBeforeAppend|TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay)$",
+          "-count=1",
+          "-v",
+          "-timeout=5m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "179009b9fdd37e679389f6f62b44474487626383",
+          "sourceTree": "9a274212398738701c5da10653370bdb2bd3a107"
+        },
+        "id": "source-prepared-capacity-r3",
+        "inputReceipt": {
+          "bytes": 2202,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-prepared-capacity-r3/input.json",
+          "relativePath": "cohorts/source-prepared-capacity-r3/input.json",
+          "sha256": "f89bfe1d0f0b791fda045a333ae74512689ea39448ddc19adda663dcf50a1391"
+        },
+        "log": {
+          "bytes": 1175,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-prepared-capacity-r3/go-test.log",
+          "relativePath": "cohorts/source-prepared-capacity-r3/go-test.log",
+          "sha256": "b9649f212cb9a725c53836e13844ba5c4c96fd26f4e404fa325379b628ce660b"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 298,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-prepared-capacity-r3/result.json",
+          "relativePath": "cohorts/source-prepared-capacity-r3/result.json",
+          "sha256": "2d46cb89618f2c99da0826a6c86eb01cad874c32640d887d5b7b29c2ffec9759"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "elapsedSeconds": 34.32,
+          "exitCode": 0,
+          "inputSHA256": "f89bfe1d0f0b791fda045a333ae74512689ea39448ddc19adda663dcf50a1391",
+          "logSHA256": "b9649f212cb9a725c53836e13844ba5c4c96fd26f4e404fa325379b628ce660b",
+          "source": "179009b9fdd37e679389f6f62b44474487626383",
+          "sourceUnchanged": true
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedSourceStructuralActualANYStoreLifecycleAndReopen"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/pinkha/migrationnative",
+          "-run",
+          "^TestManagedSourceStructuralActualANYStoreLifecycleAndReopen$",
+          "-count=1",
+          "-v",
+          "-timeout=6m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "0c5387ee8af52d7446c8e91621d24f8b1c13a40f",
+          "sourceTree": "5c9d9495ee1b6bea467f4645f2e978d84e20eb7f"
+        },
+        "id": "source-store-r1",
+        "inputReceipt": {
+          "bytes": 798,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-store-r1/input.json",
+          "relativePath": "cohorts/source-store-r1/input.json",
+          "sha256": "8ebd216c0c65e5990b6bbb2d1d922a9cd7a936fea6dc90d439940a349cc1cbc3"
+        },
+        "log": {
+          "bytes": 77250,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-store-r1/go-test.log",
+          "relativePath": "cohorts/source-store-r1/go-test.log",
+          "sha256": "86ca6667e0df90c1cdbe5c6086f8bdee2cbfb2a5101c5f20ea6875dc91546957"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 299,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructural/source-store-r1/result.json",
+          "relativePath": "cohorts/source-store-r1/result.json",
+          "sha256": "43278b15001accc72802a6f05f475cfb4800ad3ac997424e509abcecdfd67e6c"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "elapsedSeconds": 15.906,
+          "exitCode": 0,
+          "inputSHA256": "8ebd216c0c65e5990b6bbb2d1d922a9cd7a936fea6dc90d439940a349cc1cbc3",
+          "logSHA256": "86ca6667e0df90c1cdbe5c6086f8bdee2cbfb2a5101c5f20ea6875dc91546957",
+          "source": "0c5387ee8af52d7446c8e91621d24f8b1c13a40f",
+          "sourceUnchanged": true
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedDocumentBoundHTTPRoundtrip",
+          "TestManagedEditorModeBoundNativeTransition",
+          "TestUnifiedManagedNativeLifecycle"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "-tags",
+          "mobile",
+          "-p",
+          "2",
+          "-count=1",
+          "-timeout",
+          "4m",
+          "-run",
+          "^(TestManagedEditorModeBoundNativeTransition|TestManagedDocumentBoundHTTPRoundtrip|TestUnifiedManagedNativeLifecycle)$",
+          "-v",
+          "./internal/server"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "75e3e9ccb6c477f3dbabe5a30fc169bf52e05f2e",
+          "sourceTree": "2bc092433f3df360a1be57469e3d6e76e615a037"
+        },
+        "id": "mode-http-r1",
+        "inputReceipt": {
+          "bytes": 9453,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedEditorMode/input.json",
+          "relativePath": "cohorts/mode-http-r1/input.json",
+          "sha256": "0bad12a19b7e833d088c42b7ffbf505600b913ca0a789eb54c9fa77e4b713946"
+        },
+        "log": {
+          "bytes": 73792,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedEditorMode/go-test.log",
+          "relativePath": "cohorts/mode-http-r1/go-test.log",
+          "sha256": "252a2ee7c97ae1c0f46a363bdb73c65256ff1c4bae51c66808799b55e3d293a1"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 599,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedEditorMode/result.json",
+          "relativePath": "cohorts/mode-http-r1/result.json",
+          "sha256": "bbef5c2218d0ba5f020a259bf9a58abecd383477892f42fbf599cffa144a5391"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "durationSeconds": 96.45852993799781,
+          "exitCode": 0,
+          "finishedAtUTC": "2026-12-01T21:58:18.228144+00:00",
+          "headAfter": "75e3e9ccb6c477f3dbabe5a30fc169bf52e05f2e",
+          "inputSHA256": "0bad12a19b7e833d088c42b7ffbf505600b913ca0a789eb54c9fa77e4b713946",
+          "logSHA256": "252a2ee7c97ae1c0f46a363bdb73c65256ff1c4bae51c66808799b55e3d293a1",
+          "nativeWireProduced": true,
+          "nativeWireSHA256": "d687392c1b0f356b9e6d1069754a21daa5e229b75c1b1bcf2ff98c1a9df0dd2d",
+          "sourceCommit": "75e3e9ccb6c477f3dbabe5a30fc169bf52e05f2e",
+          "startedAtUTC": "2026-12-01T21:56:41.769624+00:00",
+          "statusAfter": ""
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedEditorModeRejectsRawQueryBeforeObservation"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "-tags",
+          "mobile",
+          "-p",
+          "2",
+          "-count=1",
+          "-timeout=2m",
+          "-run",
+          "^TestManagedEditorModeRejectsRawQueryBeforeObservation$",
+          "-v",
+          "./internal/server"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "b9371eaca81e5027418c7a21ebf7af1d24c740e0",
+          "sourceTree": "de365bb07a4b168933645e74f934eeae6c75bcec"
+        },
+        "id": "mode-query-r2",
+        "inputReceipt": {
+          "bytes": 860,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedEditorMode/query-r2/input.json",
+          "relativePath": "cohorts/mode-query-r2/input.json",
+          "sha256": "2e116eedad4f9ef830f64f6114e4446ea8d52a2d5b42275330ba502a7ffc8169"
+        },
+        "log": {
+          "bytes": 1379,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedEditorMode/query-r2/test.log",
+          "relativePath": "cohorts/mode-query-r2/go-test.log",
+          "sha256": "5a6e32b532e5abe8f88e183942f122fe185f0881b0eb1c4d5940092a9420daba"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 476,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedEditorMode/query-r2/result.json",
+          "relativePath": "cohorts/mode-query-r2/result.json",
+          "sha256": "555f0afce4024beaf95dab652d10ffc422a59a8595d2d58fd25fcc268cc2c79b"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "durationSeconds": 47.17253791000985,
+          "evidence": "/mnt/development/projects/evidence/pro02-managed-editor-mode-20261201/query-r2",
+          "exitCode": 0,
+          "finishedAtUTC": "2026-12-01T22:33:47.965405+00:00",
+          "inputSHA256": "2e116eedad4f9ef830f64f6114e4446ea8d52a2d5b42275330ba502a7ffc8169",
+          "logSHA256": "5a6e32b532e5abe8f88e183942f122fe185f0881b0eb1c4d5940092a9420daba",
+          "sourceCommit": "b9371eaca81e5027418c7a21ebf7af1d24c740e0",
+          "trackedSourceStillClean": true
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestManagedSourceStructuralHTTPOriginalLifecycle"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "-tags",
+          "mobile",
+          "-p",
+          "2",
+          "-count=1",
+          "-timeout",
+          "6m",
+          "-run",
+          "^TestManagedSourceStructuralHTTPOriginalLifecycle$",
+          "-v",
+          "./internal/server"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "691b85bb5590e8b87ab4f821de73494df6db7f86",
+          "sourceTree": "1ff1758cfbccdcec580489957ba699c5a0d47937"
+        },
+        "id": "source-structural-http-r1",
+        "inputReceipt": {
+          "bytes": 10554,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedSourceStructuralHTTP/input.json",
+          "relativePath": "cohorts/source-structural-http-r1/input.json",
+          "sha256": "9cfeb11abeb33a0f4683fde58f921753fd52953aa6d50e7b07e1ae075c5504a1"
+        },
+        "log": {
+          "bytes": 22883,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedSourceStructuralHTTP/go-test.log",
+          "relativePath": "cohorts/source-structural-http-r1/go-test.log",
+          "sha256": "83a85371899b398c8a8a1f0c24ba6a279836c9be36b56b73a1e94d713cb2f32d"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 564,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedSourceStructuralHTTP/result.json",
+          "relativePath": "cohorts/source-structural-http-r1/result.json",
+          "sha256": "0947c34a2e2277519031db1e5ed0e2779cde4ae63ae17bc3cdc2dc4e8487facc"
+        },
+        "receiptGitCommit": "088f1f67c064cd0218b6490150ad098628f802ce",
+        "recordedResult": {
+          "elapsedSeconds": 72.568,
+          "exitCode": 0,
+          "freeBytesAfter": 9331138560,
+          "inputSHA256": "9cfeb11abeb33a0f4683fde58f921753fd52953aa6d50e7b07e1ae075c5504a1",
+          "logSHA256": "83a85371899b398c8a8a1f0c24ba6a279836c9be36b56b73a1e94d713cb2f32d",
+          "source": "691b85bb5590e8b87ab4f821de73494df6db7f86",
+          "sourceUnchanged": true,
+          "verdicts": [
+            "=== RUN   TestManagedSourceStructuralHTTPOriginalLifecycle",
+            "--- PASS: TestManagedSourceStructuralHTTPOriginalLifecycle (1.78s)",
+            "PASS",
+            "ok  \tgithub.com/anyproto/any/internal/server\t1.905s"
+          ]
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption",
+          "TestStructuralParagraphStyleReadUsesCurrentNativeContent",
+          "TestStructuralParagraphStylePublicWireOwnsObjectAndNull"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "./internal/object",
+          "./internal/spaceimpl",
+          "-run",
+          "^(TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption|TestStructuralParagraphStyleReadUsesCurrentNativeContent|TestStructuralParagraphStylePublicWireOwnsObjectAndNull)$",
+          "-count=1",
+          "-v",
+          "-timeout=5m",
+          "-p=2"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "fe19b86dadaa3c5f118476a82b88affcd486b4cb",
+          "sourceTree": "390bd62309315ee03387f1d1278788c8e740a24c"
+        },
+        "id": "paragraph-style-r2",
+        "inputReceipt": {
+          "bytes": 4004,
+          "gitPath": "Tools/ManagedDocuments/StructuralStyleProjection/evidence/native-style/style-r2/input.json",
+          "relativePath": "cohorts/paragraph-style-r2/input.json",
+          "sha256": "78f603fbdd0e571b311405378825bb8b5f9fe8dc16e070058f30369e099a629d"
+        },
+        "log": {
+          "bytes": 3771,
+          "gitPath": "Tools/ManagedDocuments/StructuralStyleProjection/evidence/native-style/style-r2/go-test.log",
+          "relativePath": "cohorts/paragraph-style-r2/go-test.log",
+          "sha256": "a04c69646400e82f26c0e0563178ea3d148cdf99a3ea755e62d9e2c4c77f6452"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 3104,
+          "gitPath": "Tools/ManagedDocuments/StructuralStyleProjection/evidence/native-style/style-r2/result.json",
+          "relativePath": "cohorts/paragraph-style-r2/result.json",
+          "sha256": "739f38fba10c2b686f1f96c6f24f2beba9bd7bcb35a8992ccf8885309e5c673b"
+        },
+        "receiptGitCommit": "10d0338113b89eb744df36468814040e8e7a9997",
+        "recordedResult": {
+          "accepted": true,
+          "elapsedSeconds": 236.848,
+          "error": null,
+          "exitCode": 0,
+          "finishedAtUTC": "2026-12-02T00:25:22.554547+00:00",
+          "freeBytesAfter": 21848150016,
+          "fullSourceBytesUnchanged": true,
+          "inputSHA256": "78f603fbdd0e571b311405378825bb8b5f9fe8dc16e070058f30369e099a629d",
+          "keyboardActivated": false,
+          "logSHA256": "a04c69646400e82f26c0e0563178ea3d148cdf99a3ea755e62d9e2c4c77f6452",
+          "passedMethods": [
+            "TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption",
+            "TestStructuralParagraphStyleReadUsesCurrentNativeContent",
+            "TestStructuralParagraphStylePublicWireOwnsObjectAndNull"
+          ],
+          "runtimeQualified": false,
+          "schema": "pro02-native-style-selected-result-v1",
+          "selectedMethods": [
+            "TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption",
+            "TestStructuralParagraphStyleReadUsesCurrentNativeContent",
+            "TestStructuralParagraphStylePublicWireOwnsObjectAndNull"
+          ],
+          "sourceCommit": "fe19b86dadaa3c5f118476a82b88affcd486b4cb",
+          "sourceUnchanged": true,
+          "testStarted": true,
+          "verdicts": [
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/absent",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/empty",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/rtl",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/escaped64",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/utf8Exactly64",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/unknownEntireStyle",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/utf8Over64",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/invalidUTF8",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/wrongKnownType",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/fourKeys",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/digest",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/codec",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/identity",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/nonobjectStyle",
+            "=== RUN   TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption/rowBound",
+            "--- PASS: TestStructuralParagraphStyleDisplayProjectionBoundsAndCorruption (0.01s)",
+            "=== RUN   TestStructuralParagraphStyleReadUsesCurrentNativeContent",
+            "--- PASS: TestStructuralParagraphStyleReadUsesCurrentNativeContent (0.30s)",
+            "PASS",
+            "ok  \tgithub.com/anyproto/any-sync-sdk/internal/object\t0.438s",
+            "=== RUN   TestStructuralParagraphStylePublicWireOwnsObjectAndNull",
+            "--- PASS: TestStructuralParagraphStylePublicWireOwnsObjectAndNull (0.00s)",
+            "PASS",
+            "ok  \tgithub.com/anyproto/any-sync-sdk/internal/spaceimpl\t0.121s"
+          ]
+        },
+        "runner": {
+          "bytes": 9666,
+          "gitPath": "Tools/ManagedDocuments/StructuralStyleProjection/evidence/native-style/style-r2-runner.py",
+          "relativePath": "cohorts/paragraph-style-r2/runner.py",
+          "sha256": "e76ada766b5a047f861a66dd2624e0db570ce2df2b281a72feeee430ebf513b7"
+        },
+        "sourceManifest": {
+          "bytes": 1403097,
+          "gitPath": "Tools/ManagedDocuments/StructuralStyleProjection/evidence/native-style/style-r2/source-manifest.json",
+          "relativePath": "cohorts/paragraph-style-r2/source-manifest.json",
+          "sha256": "df4ceb58027ee5451d6005789f9331d0b959c9b0ee214d93e63998be8ac646f5"
+        }
+      },
+      {
+        "acceptedSelections": [
+          "TestUnifiedManagedSourceStructuralOfflinePeers"
+        ],
+        "actualCommandExitCode": 0,
+        "command": [
+          "/home/ubuntu/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin/go",
+          "test",
+          "-tags",
+          "mobile",
+          "-p",
+          "2",
+          "-count=1",
+          "-timeout",
+          "7m",
+          "-run",
+          "^TestUnifiedManagedSourceStructuralOfflinePeers$",
+          "-v",
+          "./internal/server"
+        ],
+        "compileOnlyPackagesAreNotTestMethods": true,
+        "executedAtFrozenSource": false,
+        "executionWitness": {
+          "kind": "git_commit",
+          "sourceCommit": "b763c03fb6f435b6e43fefb9c4a0246bfc7f00b7",
+          "sourceTree": "dd934d03cd8eb734a7da8c209fb7ecd69be69235"
+        },
+        "id": "structural-peer-style-r1",
+        "inputReceipt": {
+          "bytes": 7520,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructuralStylePeers/evidence/peer-style-r1/input.json",
+          "relativePath": "cohorts/structural-peer-style-r1/input.json",
+          "sha256": "43044b906ac99df7eb2de322ce9984ced7f6ba66e4d6ab92980be6b690cdaf6d"
+        },
+        "log": {
+          "bytes": 338839,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructuralStylePeers/evidence/peer-style-r1/go-test.log",
+          "relativePath": "cohorts/structural-peer-style-r1/go-test.log",
+          "sha256": "de2040f842769045cef11a40c6973844e43b36b4fbc6320e7af3ad06d92a8df0"
+        },
+        "noNewExecutionByFreezer": true,
+        "qualification": "PASS",
+        "receipt": {
+          "bytes": 995,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructuralStylePeers/evidence/peer-style-r1/result.json",
+          "relativePath": "cohorts/structural-peer-style-r1/result.json",
+          "sha256": "6bafaac238ab48f9b957fe2f88a05a3eeb50540bec04e4220c3f44dc68624fc0"
+        },
+        "receiptGitCommit": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7",
+        "recordedResult": {
+          "accepted": true,
+          "elapsedSeconds": 85.132,
+          "error": null,
+          "exitCode": 0,
+          "finishedAtUTC": "2026-12-02T00:33:40.748695+00:00",
+          "freeBytesAfter": 21865377792,
+          "fullSourceBytesUnchanged": true,
+          "inputSHA256": "43044b906ac99df7eb2de322ce9984ced7f6ba66e4d6ab92980be6b690cdaf6d",
+          "keyboardActivated": false,
+          "logSHA256": "de2040f842769045cef11a40c6973844e43b36b4fbc6320e7af3ad06d92a8df0",
+          "passedMethods": [
+            "TestUnifiedManagedSourceStructuralOfflinePeers"
+          ],
+          "runtimeQualified": false,
+          "schema": "pro02-native-style-peer-selected-result-v1",
+          "selectedMethods": [
+            "TestUnifiedManagedSourceStructuralOfflinePeers"
+          ],
+          "sourceCommit": "b763c03fb6f435b6e43fefb9c4a0246bfc7f00b7",
+          "sourceUnchanged": true,
+          "testStarted": true,
+          "verdicts": [
+            "=== RUN   TestUnifiedManagedSourceStructuralOfflinePeers",
+            "--- PASS: TestUnifiedManagedSourceStructuralOfflinePeers (4.05s)",
+            "PASS",
+            "ok  \tgithub.com/anyproto/any/internal/server\t4.206s"
+          ]
+        },
+        "runner": {
+          "bytes": 10182,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructuralStylePeers/evidence/peer-style-r1-runner.py",
+          "relativePath": "cohorts/structural-peer-style-r1/runner.py",
+          "sha256": "445f6ee9b4a4cfef4e7f3bc5a0cea905b9d1585caa7f4c20e98f2adb5ea58187"
+        },
+        "sourceManifest": {
+          "bytes": 1403380,
+          "gitPath": "Tools/ManagedDocuments/Native/ManagedStructuralStylePeers/evidence/peer-style-r1/source-manifest.json",
+          "relativePath": "cohorts/structural-peer-style-r1/source-manifest.json",
+          "sha256": "b1748ae5bc4c00d507bf0c37519b2b0c14b5094cc11179c865b23d365fd71deb"
+        }
+      }
+    ],
+    "qualification": {
+      "bytes": 130522,
+      "relativePath": "baseline/qualified-native-structural-source-v2.json",
+      "sha256": "9a3efb3d7096661789c46fce79e4a197c8cb2656ec0fee70bf500bc539a057b4"
+    },
+    "retainedFiles": [
+      {
+        "bytes": 64297,
+        "relativePath": "baseline/baseline-061-qualified-native-source-v2.json",
+        "sha256": "490b60039e0068ede98f83481ef08aa52de0c0a8a04a9951db754e590dd4d918"
+      },
+      {
+        "bytes": 82350,
+        "relativePath": "baseline/retained-088-qualified-native-structural-source-v1.json",
+        "sha256": "f16b1c015c2af74ef6132571c45949a2cf12177db238d89712eae4d549e54083"
+      },
+      {
+        "bytes": 29743,
+        "relativePath": "baseline/structural-native-freeze-receipt-v2.json",
+        "sha256": "423e6804e91460ac2ef51376e3408c930b341a1c4b53e54f85067cb397ff6d1e"
+      },
+      {
+        "bytes": 179290,
+        "relativePath": "baseline/cohorts/creation-store-r1/go-test.log",
+        "sha256": "7249b9e46c51a001bce62282f9b9378f059aedc1ac5f07e8d15e73c8bb09b128"
+      },
+      {
+        "bytes": 801,
+        "relativePath": "baseline/cohorts/creation-store-r1/input.json",
+        "sha256": "39d0de3ed42783286e24173cd93586e6838910e3f06a87a222d2c6f11f838c05"
+      },
+      {
+        "bytes": 272,
+        "relativePath": "baseline/cohorts/creation-store-r1/result.json",
+        "sha256": "03cce1aa0011b0aee0542310a0949095bcdbb3f1d78250c7c60bc1085a06a659"
+      },
+      {
+        "bytes": 7489,
+        "relativePath": "baseline/cohorts/managed-foundation-r1/go-test.log",
+        "sha256": "2964d7607a04f070039def1d8e3cc25641e4e898133aa7dadb660332bd0fcabe"
+      },
+      {
+        "bytes": 2798,
+        "relativePath": "baseline/cohorts/managed-foundation-r1/input.json",
+        "sha256": "6d98be5112ad751c0935180ea352493f82e3f550f631edfa93e721cfdd822023"
+      },
+      {
+        "bytes": 245,
+        "relativePath": "baseline/cohorts/managed-foundation-r1/result.json",
+        "sha256": "45f784685baa9f83dc6814da0411ee31ec7db00d7ce481dce45c7a0f74da1b3f"
+      },
+      {
+        "bytes": 6173,
+        "relativePath": "baseline/cohorts/managed-mode-r2/go-test.log",
+        "sha256": "27a45bafa416b0b0f8158f3d420db0a9ba08847c47bf2c7a64262211a0048b7a"
+      },
+      {
+        "bytes": 3245,
+        "relativePath": "baseline/cohorts/managed-mode-r2/input.json",
+        "sha256": "1b7b3f9a67f84536edb18a88d474971fa8af8748e79f13f7ab68bec43db9d77b"
+      },
+      {
+        "bytes": 245,
+        "relativePath": "baseline/cohorts/managed-mode-r2/result.json",
+        "sha256": "aa5cec9ba98493a17f814569e285c3319d961345de1e1f3eeee273d80e786fac"
+      },
+      {
+        "bytes": 73792,
+        "relativePath": "baseline/cohorts/mode-http-r1/go-test.log",
+        "sha256": "252a2ee7c97ae1c0f46a363bdb73c65256ff1c4bae51c66808799b55e3d293a1"
+      },
+      {
+        "bytes": 9453,
+        "relativePath": "baseline/cohorts/mode-http-r1/input.json",
+        "sha256": "0bad12a19b7e833d088c42b7ffbf505600b913ca0a789eb54c9fa77e4b713946"
+      },
+      {
+        "bytes": 599,
+        "relativePath": "baseline/cohorts/mode-http-r1/result.json",
+        "sha256": "bbef5c2218d0ba5f020a259bf9a58abecd383477892f42fbf599cffa144a5391"
+      },
+      {
+        "bytes": 1379,
+        "relativePath": "baseline/cohorts/mode-query-r2/go-test.log",
+        "sha256": "5a6e32b532e5abe8f88e183942f122fe185f0881b0eb1c4d5940092a9420daba"
+      },
+      {
+        "bytes": 860,
+        "relativePath": "baseline/cohorts/mode-query-r2/input.json",
+        "sha256": "2e116eedad4f9ef830f64f6114e4446ea8d52a2d5b42275330ba502a7ffc8169"
+      },
+      {
+        "bytes": 476,
+        "relativePath": "baseline/cohorts/mode-query-r2/result.json",
+        "sha256": "555f0afce4024beaf95dab652d10ffc422a59a8595d2d58fd25fcc268cc2c79b"
+      },
+      {
+        "bytes": 3771,
+        "relativePath": "baseline/cohorts/paragraph-style-r2/go-test.log",
+        "sha256": "a04c69646400e82f26c0e0563178ea3d148cdf99a3ea755e62d9e2c4c77f6452"
+      },
+      {
+        "bytes": 4004,
+        "relativePath": "baseline/cohorts/paragraph-style-r2/input.json",
+        "sha256": "78f603fbdd0e571b311405378825bb8b5f9fe8dc16e070058f30369e099a629d"
+      },
+      {
+        "bytes": 3104,
+        "relativePath": "baseline/cohorts/paragraph-style-r2/result.json",
+        "sha256": "739f38fba10c2b686f1f96c6f24f2beba9bd7bcb35a8992ccf8885309e5c673b"
+      },
+      {
+        "bytes": 9666,
+        "relativePath": "baseline/cohorts/paragraph-style-r2/runner.py",
+        "sha256": "e76ada766b5a047f861a66dd2624e0db570ce2df2b281a72feeee430ebf513b7"
+      },
+      {
+        "bytes": 1403097,
+        "relativePath": "baseline/cohorts/paragraph-style-r2/source-manifest.json",
+        "sha256": "df4ceb58027ee5451d6005789f9331d0b959c9b0ee214d93e63998be8ac646f5"
+      },
+      {
+        "bytes": 6495,
+        "relativePath": "baseline/cohorts/source-codec-proof-r2/go-test.log",
+        "sha256": "42b1113d8bae2df4cb8ca3b064121e8fb9320bfc04d283f8c25a962ba477072c"
+      },
+      {
+        "bytes": 1848,
+        "relativePath": "baseline/cohorts/source-codec-proof-r2/result.json",
+        "sha256": "a0258c4966d305cb595cab1312474af0e760d055f3d0339f2300c4c135f57e56"
+      },
+      {
+        "bytes": 598,
+        "relativePath": "baseline/cohorts/source-generic-fence-r1/go-test.log",
+        "sha256": "3f182f27e163ffefc2dcd15f82e2ffc426cf284942e216e04d459cef436f63b1"
+      },
+      {
+        "bytes": 1061,
+        "relativePath": "baseline/cohorts/source-generic-fence-r1/input.json",
+        "sha256": "093b5c0cb5690c607b8cb570884745e2df6f2f9c043cb13b4e343934798e7a1b"
+      },
+      {
+        "bytes": 299,
+        "relativePath": "baseline/cohorts/source-generic-fence-r1/result.json",
+        "sha256": "8149e795c5b5eb782ac00b6c34bd047ef914f98a968c9dc02307877e46901574"
+      },
+      {
+        "bytes": 958,
+        "relativePath": "baseline/cohorts/source-prepared-capacity-r2/go-test.log",
+        "sha256": "7fc5fd4cd88dfc181483262529a91eb3bc4df36fccb00b6d964b2de7c2a6d325"
+      },
+      {
+        "bytes": 2314,
+        "relativePath": "baseline/cohorts/source-prepared-capacity-r2/input.json",
+        "sha256": "fe713ca6545ee94b10b61e05745bdc079d9d73c9b4e8aba7a45c9641889ba437"
+      },
+      {
+        "bytes": 299,
+        "relativePath": "baseline/cohorts/source-prepared-capacity-r2/result.json",
+        "sha256": "0a2566ff553d22ea9f466ede0bb8d6fa57978f7e081891cd6a246c50a3518e81"
+      },
+      {
+        "bytes": 1175,
+        "relativePath": "baseline/cohorts/source-prepared-capacity-r3/go-test.log",
+        "sha256": "b9649f212cb9a725c53836e13844ba5c4c96fd26f4e404fa325379b628ce660b"
+      },
+      {
+        "bytes": 2202,
+        "relativePath": "baseline/cohorts/source-prepared-capacity-r3/input.json",
+        "sha256": "f89bfe1d0f0b791fda045a333ae74512689ea39448ddc19adda663dcf50a1391"
+      },
+      {
+        "bytes": 298,
+        "relativePath": "baseline/cohorts/source-prepared-capacity-r3/result.json",
+        "sha256": "2d46cb89618f2c99da0826a6c86eb01cad874c32640d887d5b7b29c2ffec9759"
+      },
+      {
+        "bytes": 4312,
+        "relativePath": "baseline/cohorts/source-prepared-guard-r1/go-test.log",
+        "sha256": "7aac9e45c022d1421d94d8f8e4b943299688f1794bad3e0cd33cd6e31c2ed1a0"
+      },
+      {
+        "bytes": 2809,
+        "relativePath": "baseline/cohorts/source-prepared-guard-r1/input.json",
+        "sha256": "0c4d2446f76cf9a8f5411fd583e780ad103a31f1ec88887c42d8883a16e99f17"
+      },
+      {
+        "bytes": 299,
+        "relativePath": "baseline/cohorts/source-prepared-guard-r1/result.json",
+        "sha256": "2110ba081da1b9df2eea9d327fc8c1999971ea40189654d5b4b5ea8985b9e434"
+      },
+      {
+        "bytes": 77250,
+        "relativePath": "baseline/cohorts/source-store-r1/go-test.log",
+        "sha256": "86ca6667e0df90c1cdbe5c6086f8bdee2cbfb2a5101c5f20ea6875dc91546957"
+      },
+      {
+        "bytes": 798,
+        "relativePath": "baseline/cohorts/source-store-r1/input.json",
+        "sha256": "8ebd216c0c65e5990b6bbb2d1d922a9cd7a936fea6dc90d439940a349cc1cbc3"
+      },
+      {
+        "bytes": 299,
+        "relativePath": "baseline/cohorts/source-store-r1/result.json",
+        "sha256": "43278b15001accc72802a6f05f475cfb4800ad3ac997424e509abcecdfd67e6c"
+      },
+      {
+        "bytes": 22883,
+        "relativePath": "baseline/cohorts/source-structural-http-r1/go-test.log",
+        "sha256": "83a85371899b398c8a8a1f0c24ba6a279836c9be36b56b73a1e94d713cb2f32d"
+      },
+      {
+        "bytes": 10554,
+        "relativePath": "baseline/cohorts/source-structural-http-r1/input.json",
+        "sha256": "9cfeb11abeb33a0f4683fde58f921753fd52953aa6d50e7b07e1ae075c5504a1"
+      },
+      {
+        "bytes": 564,
+        "relativePath": "baseline/cohorts/source-structural-http-r1/result.json",
+        "sha256": "0947c34a2e2277519031db1e5ed0e2779cde4ae63ae17bc3cdc2dc4e8487facc"
+      },
+      {
+        "bytes": 3459,
+        "relativePath": "baseline/cohorts/source-typed-proof-r1/go-test.log",
+        "sha256": "302839a076141266d36a074000f2d8767573ee6af060105a88a62785b9891eba"
+      },
+      {
+        "bytes": 1237,
+        "relativePath": "baseline/cohorts/source-typed-proof-r1/result.json",
+        "sha256": "51aa1e784a0f2d9de2a0d0df5cbae821cbdde35991e251fd234d92e1a56cc62e"
+      },
+      {
+        "bytes": 338839,
+        "relativePath": "baseline/cohorts/structural-peer-style-r1/go-test.log",
+        "sha256": "de2040f842769045cef11a40c6973844e43b36b4fbc6320e7af3ad06d92a8df0"
+      },
+      {
+        "bytes": 7520,
+        "relativePath": "baseline/cohorts/structural-peer-style-r1/input.json",
+        "sha256": "43044b906ac99df7eb2de322ce9984ced7f6ba66e4d6ab92980be6b690cdaf6d"
+      },
+      {
+        "bytes": 995,
+        "relativePath": "baseline/cohorts/structural-peer-style-r1/result.json",
+        "sha256": "6bafaac238ab48f9b957fe2f88a05a3eeb50540bec04e4220c3f44dc68624fc0"
+      },
+      {
+        "bytes": 10182,
+        "relativePath": "baseline/cohorts/structural-peer-style-r1/runner.py",
+        "sha256": "445f6ee9b4a4cfef4e7f3bc5a0cea905b9d1585caa7f4c20e98f2adb5ea58187"
+      },
+      {
+        "bytes": 1403380,
+        "relativePath": "baseline/cohorts/structural-peer-style-r1/source-manifest.json",
+        "sha256": "b1748ae5bc4c00d507bf0c37519b2b0c14b5094cc11179c865b23d365fd71deb"
+      },
+      {
+        "bytes": 7500,
+        "relativePath": "baseline/retained/original-peer701/README.md",
+        "sha256": "d22e7ec4ad8999ea8efe07a07dda20343e65dca0dda83462aabebc3f817d1a25"
+      },
+      {
+        "bytes": 3943,
+        "relativePath": "baseline/retained/original-peer701/controllers/peer-r2-runner.py",
+        "sha256": "0f58f00a8b385da1459504689e76d30082d578594debbbb91c98fcbba36250ec"
+      },
+      {
+        "bytes": 4302,
+        "relativePath": "baseline/retained/original-peer701/controllers/peer-r3-runner.py",
+        "sha256": "a6814a121aa8be7d4e40bf1df0143d1a5848dcc0b581cc134547cc4fa8cf4898"
+      },
+      {
+        "bytes": 5040,
+        "relativePath": "baseline/retained/original-peer701/evidence.json",
+        "sha256": "16807c2d63fac25fe53f5dd3d47d11cd4b2e5c919bec65dd3b084dbb8b507cee"
+      },
+      {
+        "bytes": 537,
+        "relativePath": "baseline/retained/original-peer701/peer-r1/preflight.log",
+        "sha256": "13e5bb6df54d2dde4b21801e4756632c8762ad2d77d473320ad60a90ec6bc9b4"
+      },
+      {
+        "bytes": 1170,
+        "relativePath": "baseline/retained/original-peer701/peer-r1/result.json",
+        "sha256": "208fb47428442743af4b0d30c465bf7b04c4523b7ec200f625e058b8a3adec44"
+      },
+      {
+        "bytes": 206,
+        "relativePath": "baseline/retained/original-peer701/peer-r2/go-test.log",
+        "sha256": "f5b03a009d415567ef9a2ffec073ed10460422440a3d995f8b11b38f6931e3af"
+      },
+      {
+        "bytes": 2963,
+        "relativePath": "baseline/retained/original-peer701/peer-r2/input.json",
+        "sha256": "a94eecd7d588774c661024d1b27f3f6d44853c8d03c135e0d68960903fa4bff8"
+      },
+      {
+        "bytes": 479,
+        "relativePath": "baseline/retained/original-peer701/peer-r2/result.json",
+        "sha256": "4169bb7a385961e24ddd05d21338117b110c9a7ca1317836db4fe40a092501e1"
+      },
+      {
+        "bytes": 1165,
+        "relativePath": "baseline/retained/original-peer701/peer-r2/workspace-correction.json",
+        "sha256": "0a9cd8325bbd03f2bfe3a5bf28034a3aeda6321f714584466b09d3173960fad3"
+      },
+      {
+        "bytes": 334206,
+        "relativePath": "baseline/retained/original-peer701/peer-r3/go-test.log",
+        "sha256": "e3b076a260a6f41692a1de8319b92d49c1524764fae58b85491d1b65fae1f287"
+      },
+      {
+        "bytes": 3732,
+        "relativePath": "baseline/retained/original-peer701/peer-r3/input.json",
+        "sha256": "0fa3f95f4a45f9f8cf0bee05d68f365bffcba5151c5243db08508482619b67ad"
+      },
+      {
+        "bytes": 1937,
+        "relativePath": "baseline/retained/original-peer701/peer-r3/result.json",
+        "sha256": "02f1add512722903105020d6e26dd65cd0830f016fcccb49eb70db251740a188"
+      },
+      {
+        "bytes": 28423,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1/dependency-inspection-go.work.sum.after",
+        "sha256": "161b3540da802c569e9a71805c179abebe2e258c9e93f5ba46dadd643c666023"
+      },
+      {
+        "bytes": 27345,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1/dependency-inspection-go.work.sum.before",
+        "sha256": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1"
+      },
+      {
+        "bytes": 3992,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1/dependency-inspection.patch",
+        "sha256": "3ef267795ed7d79d7c8467a1883ad9bae290376055e8f7633ba64c3e3b9981f5"
+      },
+      {
+        "bytes": 269295,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1/module-graph.jsonl",
+        "sha256": "bebb5c58a010fd84b27a398b0886d7a47f7cfeb0c64a219d8f8b87a59cc526ab"
+      },
+      {
+        "bytes": 0,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1/module-graph.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 1223,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1/preparation-delta.json",
+        "sha256": "58b1020326fbbc0102ddfd0c76fa077a7a330a6df52cb057fd76f51f44d9f538"
+      },
+      {
+        "bytes": 656,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1/result.json",
+        "sha256": "c469ceb90c0f1d79d601141d42657d14c618252a8b802dd900454a581293f77b"
+      },
+      {
+        "bytes": 363,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1/running.json",
+        "sha256": "1d87f7ef837c7314835a505e750037bb4c20b8f8317ac5ae2dd0b4b6a62e578d"
+      },
+      {
+        "bytes": 1403097,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1/source-manifest.json",
+        "sha256": "df4ceb58027ee5451d6005789f9331d0b959c9b0ee214d93e63998be8ac646f5"
+      },
+      {
+        "bytes": 394,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1-launch.json",
+        "sha256": "096e5c1220bc5c38e1b7b4f9a123879de1a9a20039c06c38e3cd4eb135fbd16e"
+      },
+      {
+        "bytes": 0,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1-launcher.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 8499,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r1-runner.py",
+        "sha256": "84f1ebf9835bd9e299823b360f751b1e521c631cac2313e2a8d9616f2d797d53"
+      },
+      {
+        "bytes": 3771,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2/go-test.log",
+        "sha256": "a04c69646400e82f26c0e0563178ea3d148cdf99a3ea755e62d9e2c4c77f6452"
+      },
+      {
+        "bytes": 4004,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2/input.json",
+        "sha256": "78f603fbdd0e571b311405378825bb8b5f9fe8dc16e070058f30369e099a629d"
+      },
+      {
+        "bytes": 269295,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2/module-graph.jsonl",
+        "sha256": "bebb5c58a010fd84b27a398b0886d7a47f7cfeb0c64a219d8f8b87a59cc526ab"
+      },
+      {
+        "bytes": 0,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2/module-graph.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 3104,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2/result.json",
+        "sha256": "739f38fba10c2b686f1f96c6f24f2beba9bd7bcb35a8992ccf8885309e5c673b"
+      },
+      {
+        "bytes": 363,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2/running.json",
+        "sha256": "0be8da35d4d5d0d0a652e61abc4aaf841736f145b7287358bd59d638c1125d4b"
+      },
+      {
+        "bytes": 1403097,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2/source-manifest.json",
+        "sha256": "df4ceb58027ee5451d6005789f9331d0b959c9b0ee214d93e63998be8ac646f5"
+      },
+      {
+        "bytes": 394,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2-launch.json",
+        "sha256": "bf6b58741de743de7edd0a0dddc901e7d3b09a3b9605c2463e1926ac1dc56bcf"
+      },
+      {
+        "bytes": 0,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2-launcher.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 9666,
+        "relativePath": "baseline/retained/style-preparation-and-inputs/style-r2-runner.py",
+        "sha256": "e76ada766b5a047f861a66dd2624e0db570ce2df2b281a72feeee430ebf513b7"
+      }
+    ],
+    "reuseOnly": true,
+    "sourceCommit": "5807ad5d23e7c842bb4c92e58dbee44f4823f2d7",
+    "sourceManifestSHA256": "f25296bad3cd81466cc809f1267abc40297132549a050f63a215f1fd9e0eb8f8",
+    "sourceTree": "c4e2308f4019f7ec8110160e0428c02cea28eb10"
+  },
+  "changedFiles": [
+    {
+      "bytes": 2377,
+      "executable": false,
+      "gitBlob": "c0e947f02a9654649af72686b27287b34cd05ada",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/LOCAL-QUALIFICATION.json",
+      "sha256": "0c13f2eac562b2d21772134560e347b854d64049040fcbdd16f03d7d357f3979",
+      "status": "A"
+    },
+    {
+      "bytes": 4039,
+      "executable": false,
+      "gitBlob": "0005ad8d55625c835c9a3d033c53521b26b81fa2",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/NATIVE-FENCE-GATE.md",
+      "sha256": "aa7a3bd970f8aff722162db4d7fd3592d0a1c6134ba29b5239e606823d10b677",
+      "status": "A"
+    },
+    {
+      "bytes": 3104,
+      "executable": false,
+      "gitBlob": "6bea31c88bf402891c6b71c34048433d2306989d",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/NODE-CONFIGURATION-GATE.md",
+      "sha256": "aec8ddeadcaaeb65fbe76d5649ea04758c3bd66aebd7211f1a400f8494328a02",
+      "status": "A"
+    },
+    {
+      "bytes": 6681,
+      "executable": false,
+      "gitBlob": "d761c05e35d2b54d82b8dde335cef0939eb5edda",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/README.md",
+      "sha256": "e398518428e6ff343d10bc95d712459c313ab79e5c6a1981a408da09e639674a",
+      "status": "A"
+    },
+    {
+      "bytes": 2700,
+      "executable": false,
+      "gitBlob": "4e6cb15408dee3b84add634b3e0b8906cb2b1771",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/SDK-PEER-POLICY-GATE.md",
+      "sha256": "cafe66f9cab100dffd46516368c0c420018efb04f29a482081bdf579fe922491",
+      "status": "A"
+    },
+    {
+      "bytes": 1368,
+      "executable": false,
+      "gitBlob": "3584f1bea87fc1a578ede60243239458a9b263da",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/INDEX.json",
+      "sha256": "bcbbccc9d28e9681315ede80ab982d90805680378c599e91e531b7a1c69b1ea1",
+      "status": "A"
+    },
+    {
+      "bytes": 1917,
+      "executable": false,
+      "gitBlob": "77c30f2c7809233d74c773f6529d236404a072ff",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/README.md",
+      "sha256": "558ce7575f411ad7376b78b18027be3a39267bf90e5b32acf83df779bb5b4054",
+      "status": "A"
+    },
+    {
+      "bytes": 134,
+      "executable": false,
+      "gitBlob": "879113b190c76e065f15da85ecc1022341a326f0",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/RUNNING.json",
+      "sha256": "2daecced557e69e2fcbf70c48212d031864c358fdc1614e50cecb2c767fc2048",
+      "status": "A"
+    },
+    {
+      "bytes": 1442,
+      "executable": false,
+      "gitBlob": "c3fa76bf8b998141b553bcb5721664747f184eb1",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/input.json",
+      "sha256": "081f7074c55782f18f0856721aab4c12081496244f6fdb1de61444eb5187ae02",
+      "status": "A"
+    },
+    {
+      "bytes": 3905,
+      "executable": false,
+      "gitBlob": "4ace836e0b7eec023375efe65f91f1391dff0a55",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/preflight.json",
+      "sha256": "6801c1f456e9f3d4c3f07b24845e879f30c33d754e8b494061f668fee8eca1a5",
+      "status": "A"
+    },
+    {
+      "bytes": 879,
+      "executable": false,
+      "gitBlob": "fddbbc5490e001789f1e7ac13a194310168db059",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/result.json",
+      "sha256": "1b46f4adbf79e337c856e3f54fd71b9566c80f466519c59eaa113e330c1e51b0",
+      "status": "A"
+    },
+    {
+      "bytes": 4991,
+      "executable": false,
+      "gitBlob": "17310d3c5f76247cc11e0a61a32f2760dfacead6",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/runner.py",
+      "sha256": "4da720baa7c8701763e16c343b82a7f7eab6809a82529dd1622b669c4199b66a",
+      "status": "A"
+    },
+    {
+      "bytes": 1417263,
+      "executable": false,
+      "gitBlob": "bed87bf6ee167f2698c33ece1c785027d386fd75",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/source-manifest.json",
+      "sha256": "526e1836468ef5948e07dad6d3314cca6b003e1709a77c3d08df4d6d5b2e75c6",
+      "status": "A"
+    },
+    {
+      "bytes": 9632,
+      "executable": false,
+      "gitBlob": "59c78bc5ba28b0016349224d9088ae24d74331cb",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/test.log",
+      "sha256": "6e7ba0e9d03481ef29501b7a45612f668a093214e5af78541f187d5b4b1dd920",
+      "status": "A"
+    },
+    {
+      "bytes": 1350,
+      "executable": false,
+      "gitBlob": "52550b1818afe2dae9cb806136a357a14ed653fc",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/INDEX.json",
+      "sha256": "ed548f1a536949aef0bc6b84fe811e88cb946d5d9330b1b23a6fcfdad482475c",
+      "status": "A"
+    },
+    {
+      "bytes": 2659,
+      "executable": false,
+      "gitBlob": "844aa821b0448a1abc5d4f4163c65ec97a68854b",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/README.md",
+      "sha256": "3b7588a47c5ecd70ba5ac83c149a4cfb165c28bd31ff4fb98159330d7493b48e",
+      "status": "A"
+    },
+    {
+      "bytes": 134,
+      "executable": false,
+      "gitBlob": "cc6d93fd23ecbc3b1e756eb228a6b41e658185f8",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/RUNNING.json",
+      "sha256": "ecdd39f669701baae749ae3677451e4a3e28d324c71cc64f1aa51a801a08a6f8",
+      "status": "A"
+    },
+    {
+      "bytes": 1434,
+      "executable": false,
+      "gitBlob": "69acadd81163d54b240f84a906482f7c3fc307ef",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/input.json",
+      "sha256": "59f1a9214cf147f8b01cf876d7ca80b47fd7391ac08e109e0f9127e7dac8656c",
+      "status": "A"
+    },
+    {
+      "bytes": 3696,
+      "executable": false,
+      "gitBlob": "4c081db886577293e84da208a6319107572c8c80",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/preflight.json",
+      "sha256": "5f73ca9cb65a15eae8fc9a7db55cad0c9276615ec802c6ab8b99bca4e152bf88",
+      "status": "A"
+    },
+    {
+      "bytes": 871,
+      "executable": false,
+      "gitBlob": "83792b7e70343a206e3feae1ad63ddb8354d5f13",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/result.json",
+      "sha256": "ff92de57115cf229388effe3e427bc292c55e75c4511f4f2f3980a19597679f8",
+      "status": "A"
+    },
+    {
+      "bytes": 4965,
+      "executable": false,
+      "gitBlob": "db25ef742c3ebd5084606f6cf159ced71335dd7f",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/runner.py",
+      "sha256": "73f12776b44e7f4bbbf30536d51caa1a9fd276c4ae7924aa13e5cd468080832b",
+      "status": "A"
+    },
+    {
+      "bytes": 1416969,
+      "executable": false,
+      "gitBlob": "f02aed20e9dffd58a4db9b15ce4fad5595d5b64f",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/source-manifest.json",
+      "sha256": "25883a39fd8c7001e2004b5ac5eb44f91c3e612db14b0cf698b1573f118304fe",
+      "status": "A"
+    },
+    {
+      "bytes": 21353,
+      "executable": false,
+      "gitBlob": "af1c70b7f344a6ed07f0943096e6bd0acbbb2257",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/test.log",
+      "sha256": "6d1a38043ac62c72ed1c384777fc818090fd57615f01b5785d6f20d562cca53a",
+      "status": "A"
+    },
+    {
+      "bytes": 1683,
+      "executable": false,
+      "gitBlob": "5336e1ee4afb03add0a7a4ea16dd8839f9e0c42e",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/README.md",
+      "sha256": "2f6de903305f9a263a5a7aaff6911e33f377be0b4409e230c013de1ffad52894",
+      "status": "A"
+    },
+    {
+      "bytes": 790,
+      "executable": false,
+      "gitBlob": "26159acf51f2bd46e596315ace84a4d15c7ab0d7",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/closure.json",
+      "sha256": "7e1fb2c60211b4f1c286160223130a1fa285c7a43b56b5b8a2e57b09678466b7",
+      "status": "A"
+    },
+    {
+      "bytes": 1620,
+      "executable": false,
+      "gitBlob": "95ef8739a92dbe8b597e969246b583109e3028e0",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/index.json",
+      "sha256": "7033649e678196dea78884e263cef6b5b2621ebd5a9c41076e6abe1be0fc8441",
+      "status": "A"
+    },
+    {
+      "bytes": 2744,
+      "executable": false,
+      "gitBlob": "38b3ed9d3c7038e75048d0ca0ddb05e5da1bbee3",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/input.json",
+      "sha256": "a718e0e163ef34240124443c69c0162a09de7c66944c694cec0dd4ed11e47f43",
+      "status": "A"
+    },
+    {
+      "bytes": 1519,
+      "executable": false,
+      "gitBlob": "87f867d1f7fe1f49fd52ceeb81e9b44c7b33ffab",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/result.json",
+      "sha256": "35f74a25793f4afcab8a8c29b189d7e58842216d3b8653a212c27f3102443a7c",
+      "status": "A"
+    },
+    {
+      "bytes": 6025,
+      "executable": false,
+      "gitBlob": "46b0284af844f02c08acd9efa51307557650be94",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/runner.py",
+      "sha256": "48c46c3db8e6887a7131a6475dbfc9d2951cea5a13e9722949364e19091cd319",
+      "status": "A"
+    },
+    {
+      "bytes": 649218,
+      "executable": false,
+      "gitBlob": "38661a90d42027beabe2ea1dd3f7373927109e3d",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/source-manifest.json",
+      "sha256": "269bceffd9925d23ce125e96c8652d5b28186ddcc8e4e4fe5c4a87b044607580",
+      "status": "A"
+    },
+    {
+      "bytes": 1326305,
+      "executable": false,
+      "gitBlob": "63bae743a900428b68367716f5831f03bc0c9357",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/stdout.jsonl",
+      "sha256": "e775ef015112645eaecdcf119bc407f7aee1141fa36c4ea9cb3aeda4df3e117a",
+      "status": "A"
+    },
+    {
+      "bytes": 5739,
+      "executable": false,
+      "gitBlob": "f98bf0d32185651ffd7f81a64be960070029b38a",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/upstream-node/any-sync-node.patch",
+      "sha256": "f1d02e3a824c0697cd0e768e040a8d2c8762a9958327dec32f92575670279ced",
+      "status": "A"
+    },
+    {
+      "bytes": 1148,
+      "executable": false,
+      "gitBlob": "adc857e14ac694fc974f660e42c8883be4ccd567",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/upstream-node/source.json",
+      "sha256": "450c8688587edd99a84dca916506e6265ef5df94460dcfd47c1195586505a1d4",
+      "status": "A"
+    },
+    {
+      "bytes": 2831,
+      "executable": false,
+      "gitBlob": "04f87b945a643783b0c1842935d858e27ac24dca",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedTransportProof/evidence/20261202-r1-r2/README.md",
+      "sha256": "92c90014320959815318f647164042ad3a4bc65c8eecef35188e582ef260b045",
+      "status": "A"
+    },
+    {
+      "bytes": 1145,
+      "executable": false,
+      "gitBlob": "e76b454a78c6c446962bd0e7f1aa56e8c72ec5f5",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedTransportProof/evidence/20261202-r1-r2/custody.json",
+      "sha256": "54ae7940d5a48efae74de41ac62b5a7f67303ce52a8019a0e9853e7b04e296e0",
+      "status": "A"
+    },
+    {
+      "bytes": 2272,
+      "executable": false,
+      "gitBlob": "9abafc4559560ad6a7b0f53b5688c90ae2700ff3",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedTransportProof/evidence/20261202-r1-r2/index.json",
+      "sha256": "945ed58ef11824d482f90eef236ebba7e6e51927ae01e0462cb08f909a672da5",
+      "status": "A"
+    },
+    {
+      "bytes": 6183,
+      "executable": false,
+      "gitBlob": "29031375f274ca2f2037d8491987cab6c91bda58",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedTransportProof/evidence/20261202-r1-r2/input.json",
+      "sha256": "bf8ed8d26ca805d4880277cf279adda95d056cc5842d8b140697ebcfc7078047",
+      "status": "A"
+    },
+    {
+      "bytes": 11006,
+      "executable": false,
+      "gitBlob": "12459112d26193d0939903dacba62471f1060043",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedTransportProof/evidence/20261202-r1-r2/result.json",
+      "sha256": "da0fe3561b43e075543279a597a235095ec0cbb65adc509b479d1c30d57a29f0",
+      "status": "A"
+    },
+    {
+      "bytes": 1258,
+      "executable": false,
+      "gitBlob": "4776b8b42d6a980d2670023bb925b2b09c6fee7b",
+      "mode": "100644",
+      "path": "Tools/ManagedDocuments/Native/ManagedTransportProof/evidence/20261202-r1-r2/setup-failure-r1.json",
+      "sha256": "6d43eb3fe679eb10b0ceb2444b4de7fa68a9022b195a8342add7b11e68e00772",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "7605b889f5920fe8f7a96dde295d50ba8d838b96094d573bd1035cf5f6020338",
+      "bytes": 16055,
+      "executable": false,
+      "gitBlob": "4ab160528da482bc28cd3639af651c1f18487f90",
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/config/config.go",
+      "sha256": "fd3047f25d01d2e8b3021608a23dbd8dc30ca87b598d162a38ea562e71e33edf",
+      "status": "M"
+    },
+    {
+      "bytes": 6689,
+      "executable": false,
+      "gitBlob": "710aec8e11f62c64018a898ccab5393779bb1f16",
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/docs/managed-network-policy.md",
+      "sha256": "74d72c81128e19ede3f1e06f1d1bd3e2662dc82108cffa87b11b76c6fb6125ea",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "f391b404f8302cb611ac553af89458f9b13d9fbdb430bf191b9ebd6cf96c2d0a",
+      "bytes": 6712,
+      "executable": false,
+      "gitBlob": "5a7a500574a4436b130a263cd921e17588151fd3",
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/anysyncx/config.go",
+      "sha256": "96afc68b2bf05d209b48f23d8ac290d5e466964a13baad1707238ec9b0842b68",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "bec1e59ea9b685181ba3de34485b41b6bfe1448a761b95a3e21a6daeecce1b35",
+      "bytes": 22836,
+      "executable": false,
+      "gitBlob": "6802e9127004281f722b3f6ce9a75cae89e3b5f7",
+      "mode": "100644",
+      "path": "any/.runtime-artifacts/sdk-source/internal/anysyncx/spacesync.go",
+      "sha256": "5036ea3f1c2626e4da93780f05fc6035b714a3d49f678d606bfd719f61a0f802",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "5e757236dd4683da54fdd181bda316af4f966875bcfb74dbc8dd64f3b6b7b06e",
+      "bytes": 23953,
+      "executable": false,
+      "gitBlob": "fa78dacde942e946e5220154a858735a726ffb57",
+      "mode": "100644",
+      "path": "any/internal/config/config.go",
+      "sha256": "747969446f927266efa0c5b55ebb9973280ef031c40e0c2bc4dd1baabf1841d8",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "7e04af3c356e2b7596540e69b54b7b1e390d00610e2cf2202e8356b1e17a9154",
+      "bytes": 16877,
+      "executable": false,
+      "gitBlob": "d96626f0aa23e31870f1aa386f7e01e22932c563",
+      "mode": "100644",
+      "path": "any/internal/embedded/embedded.go",
+      "sha256": "dda29970a58c97dcc73f64335ec850d7b92009f110e4dc2d29151154bbbd3b76",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "e407f6d327e1b68eb08b765de161bbb2d502dd95f1222476e2480d64d189306e",
+      "bytes": 17425,
+      "executable": false,
+      "gitBlob": "d5ed8d8e58bef880f8aee6f1f08820f8e6eb5253",
+      "mode": "100644",
+      "path": "any/internal/server/sdk.go",
+      "sha256": "0dcb65ce94405cebf3ede7b654a078f81a7d5496c487810b06cef3ed4a4cab72",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "cf47feb061a5541d38f36b53a82288e1eb19669f93b179669393137e78f7e651",
+      "bytes": 7448,
+      "executable": false,
+      "gitBlob": "83de9dfb2d32be812a0da6c89b448529ad9eeeb4",
+      "mode": "100644",
+      "path": "any/internal/server/server.go",
+      "sha256": "f14794dc549fecfd6f86652ab66dcbed9a5e1963c1400c281a8ccb8930e079c6",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "f4c54c43bcc88f77e130b35e28c98f213f9b820d56b3cb4a91d6a4f9605a0293",
+      "bytes": 11596,
+      "executable": false,
+      "gitBlob": "447a065afc036b8d65f1702b0b624beac27f8a7e",
+      "mode": "100644",
+      "path": "any/internal/server/unified_managed_peer_test.go",
+      "sha256": "a7d4432293f5a7eaeb96499ec94ff54dbf82c6bb0fe9de5ca4b19af73c628059",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "baae3b8516fbd130c6759d4a56339174bd2d8c99c75ecf18ef050a7f131d4c6e",
+      "bytes": 22329,
+      "executable": false,
+      "gitBlob": "f3b494068b4b025c47359151f3cb6869e825af41",
+      "mode": "100644",
+      "path": "any/internal/server/unified_managed_source_structural_peer_test.go",
+      "sha256": "3c0533d9248cd253e82fb57dd7ec00431cc84779f6a8471ae1fb76f62f9d0801",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "6850eb04ff0ae46c7a14da7495047d1f58aa399964d8baf97aa74ec4ef7c3e21",
+      "bytes": 1732,
+      "executable": false,
+      "gitBlob": "e79c90cf2605f51fe0ceab800ba35bcdd38902fe",
+      "mode": "100644",
+      "path": "any/mobile/android/network_binding.go",
+      "sha256": "a206ad6b85d074209d9f2c9a316fa1e3402f470f77cee0410bc795a62c9fa4bb",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "9ec543d57dfd550aedff75c561f55e1297d37d4d43f8a177a6e12e53d3442ec5",
+      "bytes": 3058,
+      "executable": false,
+      "gitBlob": "bedc9873c2503a3d67d7662898743fcd6dd8c9ce",
+      "mode": "100644",
+      "path": "any/mobile/ios/anylib_binding.go",
+      "sha256": "0eb3b814d802f2977b08ca20070e8ba7673c1c66032ce3e39c595aa118251103",
+      "status": "M"
+    },
+    {
+      "bytes": 4415,
+      "executable": false,
+      "gitBlob": "bf12dfee48c486cf95bef3f4e97b90c990fcaa8a",
+      "mode": "100644",
+      "path": "sync/commonspace/object/acl/managedread/managedread.go",
+      "sha256": "70174c80a3f37deb316340a5dcd7e0af00d2622e627755665adb90f9a627e898",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "e2e2eb42b7aefb56510c60e99a867e487221c2f6d059ea86240021168e4bc7f3",
+      "bytes": 1195,
+      "executable": false,
+      "gitBlob": "f2b45b9e970b16206175557e687327fe85c03d43",
+      "mode": "100644",
+      "path": "sync/commonspace/object/acl/syncacl/request.go",
+      "sha256": "8a4416bcd97f242331436797c4790bd282a234ecd15a6438785ee92dec26073e",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "a54f3c35d6db2f2b4b60e6a69ea69d1ee187dc01d71a0b31789f3626ecbc478e",
+      "bytes": 2127,
+      "executable": false,
+      "gitBlob": "d328a396930e646e7f082a41e8b64d34d809bcd8",
+      "mode": "100644",
+      "path": "sync/commonspace/object/tree/synctree/headupdate.go",
+      "sha256": "504fdad4614c3a54ba19eb538a36fff0b0170481d589d845cb9e5f94f55e743f",
+      "status": "M"
+    },
+    {
+      "bytes": 5019,
+      "executable": false,
+      "gitBlob": "f2a339ecb3a81c208d2fcfa7511ee176ea198db5",
+      "mode": "100644",
+      "path": "sync/commonspace/object/tree/synctree/managed_read.go",
+      "sha256": "5fc6c42c623c7637f157cdb02f091dee0c15fbc6e546cfc97ad163e7b85b2483",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "8e16024a13d104f3b3714077d1ea26973e6a1003afafe13fe28c24f1b5398bf1",
+      "bytes": 1777,
+      "executable": false,
+      "gitBlob": "3dc151d8a88d7a82bdda06079391140ea8f871f6",
+      "mode": "100644",
+      "path": "sync/commonspace/object/tree/synctree/request.go",
+      "sha256": "e8ec4377fdeeb518fcfbfbde2d40c4ff72854c82de667601a82dfea880dd17a1",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "b5ed5d8ea2896db9320f7543bfb91f7fe4e4eb43d7771a3a5cda72299c6d80fc",
+      "bytes": 2647,
+      "executable": false,
+      "gitBlob": "a54f8f1b335d38718c61e9002ab81a2b388dee06",
+      "mode": "100644",
+      "path": "sync/commonspace/object/tree/synctree/requestfactory.go",
+      "sha256": "f293a3fe5fb317b6d62ff042228082a82d8cbddea276a884a091453940b9db9d",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "6c448c6323811bd392cc27fd682e9cf268975afb64876934b73cd82c48f46b29",
+      "bytes": 7330,
+      "executable": false,
+      "gitBlob": "7aeae44a480c0601dbac8ae0b7b77edf2a043e32",
+      "mode": "100644",
+      "path": "sync/commonspace/object/tree/synctree/synchandler.go",
+      "sha256": "98125654cd7f4216acc3337869b04aedd90d13efceb270708d92c667f8fc05ee",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "1f8204748efe4c4b8a2d1889339df95fd4e815fc6473f376231a382a0ccaab7f",
+      "bytes": 11565,
+      "executable": false,
+      "gitBlob": "495e93a244c841e700c4bd18a4bc985a02791c8b",
+      "mode": "100644",
+      "path": "sync/commonspace/object/tree/synctree/synctree.go",
+      "sha256": "23a14030d2eb9e63ed0add2a197a8f14be07ebed4e64075615504a07982fa45c",
+      "status": "M"
+    },
+    {
+      "bytes": 31710,
+      "executable": false,
+      "gitBlob": "bfcb878a0bc17c44cde38be58e6f36c986ec0a4b",
+      "mode": "100644",
+      "path": "sync/commonspace/sync/objectsync/managed_read_native_test.go",
+      "sha256": "3b02bc4e7a4ef176f3ada5e779d1d1a31be23dccaad64acf2ee061c21f65450d",
+      "status": "A"
+    },
+    {
+      "bytes": 18060,
+      "executable": false,
+      "gitBlob": "b8749d932bf98ed2181730caef3640a591028ae5",
+      "mode": "100644",
+      "path": "sync/commonspace/sync/objectsync/managed_read_node_configuration_test.go",
+      "sha256": "0df85075279681f9808c248c343edede17cf2289ab3a170e315ad808f345072c",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "e02682b4b8f2563ab0459a4d283a0b2f5ff285484cdb46ba5ab1c13610179454",
+      "bytes": 3761,
+      "executable": false,
+      "gitBlob": "32e4846d190da89dd9f0947740dcc5af74e6ac1e",
+      "mode": "100644",
+      "path": "sync/commonspace/sync/objectsync/objectmessages/headupdate.go",
+      "sha256": "9dc41bbf58d9aabeee966ee8cdb16bde15e9e85ef1f3759648ce7aa4b7bf0ab3",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "9cb1a36f6dbf9f962d4042e1ebc828312cf844ecbbcea467c9954c0bf3e08b65",
+      "bytes": 1804,
+      "executable": false,
+      "gitBlob": "3f83312fbbc765dc04a12487f11f1831832182e2",
+      "mode": "100644",
+      "path": "sync/commonspace/sync/objectsync/objectmessages/request.go",
+      "sha256": "ffd2c329d00544eb0b8eae9f61fa125a717f5c0fcf6d73b3699b0f4af7b002f4",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "00ac0002b944779b4916a8e89c5170e228ef48fae222f481b49bcff2d01714e4",
+      "bytes": 6805,
+      "executable": false,
+      "gitBlob": "608d145b24bc03243be71d8c7df9a49c769deaa3",
+      "mode": "100644",
+      "path": "sync/commonspace/sync/objectsync/synchandler.go",
+      "sha256": "54d1f9fd92605638979d76ba06baa7c44a8cf92809679e91a6b229162d63f5cc",
+      "status": "M"
+    },
+    {
+      "bytes": 7430,
+      "executable": false,
+      "gitBlob": "1625479f896c6c970927815fc76ce700b21ef2b2",
+      "mode": "100644",
+      "path": "sync/net/secureservice/MANAGED-READ-POLICY.md",
+      "sha256": "f1d554288fd7fc34ac5e1b2f708db45216693305065e5f4102130075794b9703",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "2d7fef1bc7bac86431345c741bbdfdc2765f5dc0473b29629a37a0c920fc4241",
+      "bytes": 992,
+      "executable": false,
+      "gitBlob": "78ce6284feb32b2427bd752faeb8570ff135115a",
+      "mode": "100644",
+      "path": "sync/net/secureservice/config.go",
+      "sha256": "d0623022b446477db1526036cba128545808c0b8f94af14d3769501d4e9e2150",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "9d1b7d0780f64e6a7dccd5c0f434c16446fd92ac5ac9d40c536c2543008bf026",
+      "bytes": 5262,
+      "executable": false,
+      "gitBlob": "c668d9952889a961fec366f9e0acaa50acc916da",
+      "mode": "100644",
+      "path": "sync/net/secureservice/credential.go",
+      "sha256": "e3006bc44602469ffc5f6b05ef320b803d82334d1b8c83153559ceed9c7848bd",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "9afa89abc464bfff17ec8d27cda6c8283cf05c2db36a02855f14a1f48c009755",
+      "bytes": 6508,
+      "executable": false,
+      "gitBlob": "86240aeffdba7741b7fe61a9eed48050c9f692c4",
+      "mode": "100644",
+      "path": "sync/net/secureservice/handshake/handshake.go",
+      "sha256": "18e7ce23452e2636aff0f7ce594b393efe235b3d6ed168bd8f177caecc8c042e",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "745a68bb8443d1c00bbc57969e81b21cb5d9236f496f46c32aa686b4f27047df",
+      "bytes": 17810,
+      "executable": false,
+      "gitBlob": "a0e09b97df170815362d33eb59a222632a01002f",
+      "mode": "100644",
+      "path": "sync/net/secureservice/handshake/handshakeproto/handshake.pb.go",
+      "sha256": "6eae8ef693589036a07c0aebd59f9313bd698e61775b0eeb80fcc688ad72a0dc",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "cc610b38c5d28f7a7ea865a8187d18ed81d92b19a9c3f14237bdeef19dcffa7b",
+      "bytes": 17993,
+      "executable": false,
+      "gitBlob": "952d0ca1920a71c0c8f182a4c766e660d93759d1",
+      "mode": "100644",
+      "path": "sync/net/secureservice/handshake/handshakeproto/handshake_vtproto.pb.go",
+      "sha256": "78a25385356c87fb3e08864480a63ab00632e1f2c643f7fd211db80406fe0150",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "d913b82619e90855f1ad087e1070fc73a9f60ff72cdf3834e1f490c4703b03fb",
+      "bytes": 2513,
+      "executable": false,
+      "gitBlob": "5d0ab368945865dcbdb500a087b4073a32dfdc11",
+      "mode": "100644",
+      "path": "sync/net/secureservice/handshake/handshakeproto/protos/handshake.proto",
+      "sha256": "679244fb587e84cb7fe906a34f20871280037a1bc6b3b057da39fd7c93df4814",
+      "status": "M"
+    },
+    {
+      "bytes": 5188,
+      "executable": false,
+      "gitBlob": "66dcf9fb36082627c0cfee10d959698ca1c8abae",
+      "mode": "100644",
+      "path": "sync/net/secureservice/internal/managedtransport/proof.go",
+      "sha256": "e172f6e2e46806fc0abf64492f67371ac05d9aa67ed9789a58f79901a9fbd8b1",
+      "status": "A"
+    },
+    {
+      "bytes": 3256,
+      "executable": false,
+      "gitBlob": "a7e3ea4f8996aed4ffcddf30d69cea43e98c3dc6",
+      "mode": "100644",
+      "path": "sync/net/secureservice/internal/managedtransport/proof_test.go",
+      "sha256": "95ba9aa6ed6cbbad02515108e26f22700b811a24beb96ec37d26123c202babe1",
+      "status": "A"
+    },
+    {
+      "bytes": 819,
+      "executable": false,
+      "gitBlob": "2fc1ac5b9d79461a610e187fcacd6cf8ee7921da",
+      "mode": "100644",
+      "path": "sync/net/secureservice/managed_read_policy.go",
+      "sha256": "a06bf55640b6a43efd532eced755a6ba5f7c321f1f0346bd4cec204b8fb92162",
+      "status": "A"
+    },
+    {
+      "bytes": 19991,
+      "executable": false,
+      "gitBlob": "325273f7bdb8950ad767d7d1bddc669e2264f34d",
+      "mode": "100644",
+      "path": "sync/net/secureservice/managed_read_policy_test.go",
+      "sha256": "9eb2537da5e4592493ddce52fdfa237d17be391dc25911d5906c4f1db4b5e9d9",
+      "status": "A"
+    },
+    {
+      "bytes": 3637,
+      "executable": false,
+      "gitBlob": "496ed73c0d192fefb89f6b291284e02b4a76725c",
+      "mode": "100644",
+      "path": "sync/net/secureservice/managed_stream.go",
+      "sha256": "4b9321c69f4392d187e1e49444b3d7e8be516deb7d2495e6e8e862ac3cdc6794",
+      "status": "A"
+    },
+    {
+      "bytes": 2713,
+      "executable": false,
+      "gitBlob": "efc3805808032bbe0f12c3fae9facfa9c0b393aa",
+      "mode": "100644",
+      "path": "sync/net/secureservice/managediroh/handshake.go",
+      "sha256": "00179b2fcbe065eb00dcd048c068751ced19b35185a8300a69410f3a8854f407",
+      "status": "A"
+    },
+    {
+      "bytes": 2991,
+      "executable": false,
+      "gitBlob": "c09fa5743d6a3d42530463774035bbf6a06e819c",
+      "mode": "100644",
+      "path": "sync/net/secureservice/managedquic/handshake.go",
+      "sha256": "120b18e8b87f6aadd43759b44a861873f9674245aac2ad122e3cff646b6ccc4a",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "9edd4dc9a731677ac22b1102092a48bc6203e705948567a39f8d7e6c731856d7",
+      "bytes": 8374,
+      "executable": false,
+      "gitBlob": "f3b48343be79c5783c2808e65d0a840336b4f6ed",
+      "mode": "100644",
+      "path": "sync/net/secureservice/secureservice.go",
+      "sha256": "84bd53dd767dfeccfbbfd6864d876b5d9e5ce46a008239ba6ed91b2339163d34",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "7159adf6f720d4cb6c250587989bb3016ea67cc3caf883e591b992d1a0e3d9b5",
+      "bytes": 2244,
+      "executable": false,
+      "gitBlob": "08123bd570795249671df4562def9670bcd3e5da",
+      "mode": "100644",
+      "path": "sync/net/streampool/stream.go",
+      "sha256": "6e4704f127dc1815eabde2b5361dd889c24cdf88bcd4e8ba790152cb68734c78",
+      "status": "M"
+    },
+    {
+      "bytes": 517,
+      "executable": false,
+      "gitBlob": "ce030650463b1d9582cfb2a9b6e426a1b2d44ea5",
+      "mode": "100644",
+      "path": "sync/net/streampool/stream_context.go",
+      "sha256": "5052acad2cf3ee11854aab3e6da3bb58f14d12fd5f504a6e0772e5096678451f",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "4c2656e3be7df0f8dcf2b6364d489a15d503aed2abe7d138d5d3610682dfc511",
+      "bytes": 16446,
+      "executable": false,
+      "gitBlob": "461b7b72a1ffd2cd2fff20d7a916d04b8d7bff8b",
+      "mode": "100644",
+      "path": "sync/net/streampool/streampool.go",
+      "sha256": "f63bbf060537fbb5649e83d463df290489522a3704163142e6f1e3dfcde6afac",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "5f85d7b9d007ee9c368c20e482df2398ef1966c85c1127d3a46489e338f152a6",
+      "bytes": 1043,
+      "executable": false,
+      "gitBlob": "85e45e6ae43bd22276c3231ed64af83b692dc718",
+      "mode": "100644",
+      "path": "sync/net/transport/iroh/ident.go",
+      "sha256": "9de0be0b6f057152054252cec2c45757a066fd1f8e042cabbea94ac0184b76dc",
+      "status": "M"
+    },
+    {
+      "beforeSHA256": "825302325f9a1e95eece405ede072a291542d6a9f7ca715da31a3c3629f84300",
+      "bytes": 19874,
+      "executable": false,
+      "gitBlob": "91267193c19e9fe2936dfcf95215c852f2718175",
+      "mode": "100644",
+      "path": "sync/net/transport/iroh/iroh.go",
+      "sha256": "43da882d1410674470904833af863cc60baeaab43f3d0af00fe031516b7a53f0",
+      "status": "M"
+    },
+    {
+      "bytes": 4631,
+      "executable": false,
+      "gitBlob": "43f6cba2201e9997f6dc31ba4fabba4375238851",
+      "mode": "100644",
+      "path": "sync/net/transport/iroh/managed_read_policy_test.go",
+      "sha256": "f2a160383b505ca78f12476f13072c8a15b4ef4611c4224df776b40c47c5c612",
+      "status": "A"
+    },
+    {
+      "bytes": 4092,
+      "executable": false,
+      "gitBlob": "1f47a7aeea6e4210a7d6a0437d72c9a3d0ed2144",
+      "mode": "100644",
+      "path": "sync/net/transport/quic/managed_read_policy_test.go",
+      "sha256": "bcec9ac0a7f15610b64434f66c7f3757cfa1945a4b64ddcd9d6ad86429c39d55",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "4812f6dbd24910e92c5439a17dab7a5d9451209c8fb8f2c1e5cc838d6cd00952",
+      "bytes": 5711,
+      "executable": false,
+      "gitBlob": "a3d125ef7a397127865abe126cce1715350b53fe",
+      "mode": "100644",
+      "path": "sync/net/transport/quic/quic.go",
+      "sha256": "1095569573daf29999cd16d5e7f6984cbe0091758017b440603da5ffe7067477",
+      "status": "M"
+    },
+    {
+      "bytes": 4236,
+      "executable": false,
+      "gitBlob": "2ee85fef5ade87dc0d89aa3cefa38fa99edf5004",
+      "mode": "100644",
+      "path": "sync/net/transport/yamux/managed_read_policy_test.go",
+      "sha256": "7ce8fb78f98bba64da7b7c12b54a28657e8bbf3f480b2f74ded283a151e323ba",
+      "status": "A"
+    },
+    {
+      "beforeSHA256": "8ce4075ceae92022309a9ee1ea8c861227dda1aab6ac6411a7b7a970cc7be564",
+      "bytes": 6075,
+      "executable": false,
+      "gitBlob": "af509fd0255f04060f93f7fb9a9884d69dfa731d",
+      "mode": "100644",
+      "path": "sync/net/transport/yamux/yamux.go",
+      "sha256": "b0591ff0b768a8026d555f0a1c4833ef38d443a2464c0a302746e281d36729a5",
+      "status": "M"
+    }
+  ],
+  "cohorts": [
+    {
+      "acceptedSelections": [
+        "TestManagedReadPolicyOriginalTLSLAN",
+        "TestManagedReadPolicyLegacyTLSLANHasNoPrincipal",
+        "TestPermitBindsSingleStreamAndConnectionLifetime",
+        "TestPermitCannotCompleteWithoutExactPrincipal",
+        "TestManagedReadPolicyOriginalYamuxRetainsNegotiatedStream",
+        "TestYamuxTransport_Dial",
+        "TestManagedReadPolicyStrictTLSStillRejectsLegacy",
+        "TestManagedReadPolicyInvalidSignedNeverDowngrades",
+        "TestManagedReadPolicyOriginalWireRoundTrips",
+        "TestManagedReadPolicyConcurrentCredentialsAreIndependent",
+        "TestManagedReadPolicyCannotExistWithoutPrincipal",
+        "TestManagedReadPolicyGenericClaimedPeerReplayHasNoPolicy",
+        "TestHandshake",
+        "TestHandshakeIncompatibleVersion",
+        "TestManagedReadPolicyOriginalQUICConnection",
+        "TestQuicTransport_Dial",
+        "TestIrohTransport_ExpectedPeerIdMismatch",
+        "TestIrohTransport_ClientsProveIdentity",
+        "TestManagedReadPolicyOriginalIrohConnection"
+      ],
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "id": "transport-r2",
+      "inputReceipt": {
+        "bytes": 6183,
+        "relativePath": "retained/transport/transport-r2.input.json",
+        "sha256": "bf8ed8d26ca805d4880277cf279adda95d056cc5842d8b140697ebcfc7078047"
+      },
+      "log": {
+        "bytes": 137495,
+        "relativePath": "retained/transport/transport-r2.jsonl",
+        "sha256": "7cb624e33dabba09d243d271562032ed7dbbd3154ca7c9f59ba2a941d9c8c929"
+      },
+      "noNewExecutionByFreezer": true,
+      "receipt": {
+        "bytes": 11006,
+        "relativePath": "retained/transport/transport-r2.result.json",
+        "sha256": "da0fe3561b43e075543279a597a235095ec0cbb65adc509b479d1c30d57a29f0"
+      },
+      "scope": "actual original authenticated encrypted transports; no Space/live-node authority claim",
+      "sourceCommit": "297b926fd94e38c9c23d6c139157387aa5397682",
+      "sourceTree": "a59243c84985b39b5c1255a53fcc5142ed14ce24",
+      "status": "PASS_REUSED_AT_RECORDED_INPUT"
+    },
+    {
+      "acceptedSelections": [
+        "TestManagedTreeNativeTransportACLDeliveryFences"
+      ],
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "id": "raw-fence-r1",
+      "inputReceipt": {
+        "bytes": 1434,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/input.json",
+        "relativePath": "cohorts/raw-fence-r1/input.json",
+        "sha256": "59f1a9214cf147f8b01cf876d7ca80b47fd7391ac08e109e0f9127e7dac8656c"
+      },
+      "log": {
+        "bytes": 21353,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/test.log",
+        "relativePath": "cohorts/raw-fence-r1/test.log",
+        "sha256": "6d1a38043ac62c72ed1c384777fc818090fd57615f01b5785d6f20d562cca53a"
+      },
+      "noNewExecutionByFreezer": true,
+      "receipt": {
+        "bytes": 871,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/raw-fence-r1/result.json",
+        "relativePath": "cohorts/raw-fence-r1/result.json",
+        "sha256": "ff92de57115cf229388effe3e427bc292c55e75c4511f4f2f3980a19597679f8"
+      },
+      "receiptGitCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+      "recordedResult": {
+        "changedPaths": [],
+        "controllerErrorType": null,
+        "endedAt": "2026-12-02T03:39:07.027904+00:00",
+        "exitCode": 0,
+        "gitStatusAfter": "",
+        "headAfter": "3a5f43baab4f7dd63b9898e29196b32cf298ce66",
+        "inputSHA256": "59f1a9214cf147f8b01cf876d7ca80b47fd7391ac08e109e0f9127e7dac8656c",
+        "logSHA256": "6d1a38043ac62c72ed1c384777fc818090fd57615f01b5785d6f20d562cca53a",
+        "productionManagedPolicyEnabled": false,
+        "runnerSHA256": "73f12776b44e7f4bbbf30536d51caa1a9fd276c4ae7924aa13e5cd468080832b",
+        "schema": "pro02-managed-native-raw-fence-result-v1",
+        "selectedTestPassed": true,
+        "sourceCommit": "3a5f43baab4f7dd63b9898e29196b32cf298ce66",
+        "sourceManifestSHA256": "25883a39fd8c7001e2004b5ac5eb44f91c3e612db14b0cf698b1573f118304fe",
+        "sourceUnchanged": true,
+        "startedAt": "2026-12-02T03:34:19.735551+00:00",
+        "status": "PASS",
+        "wallSeconds": 287.269496
+      },
+      "sourceCommit": "3a5f43baab4f7dd63b9898e29196b32cf298ce66",
+      "sourceTree": "d327b0916de496c89609b8a972e8012186a3589b",
+      "status": "PASS_REUSED_AT_RECORDED_INPUT"
+    },
+    {
+      "acceptedSelections": [
+        "TestManagedTreeNativeNodeConfigurationFences"
+      ],
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "id": "node-configuration-r1",
+      "inputReceipt": {
+        "bytes": 1442,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/input.json",
+        "relativePath": "cohorts/node-configuration-r1/input.json",
+        "sha256": "081f7074c55782f18f0856721aab4c12081496244f6fdb1de61444eb5187ae02"
+      },
+      "log": {
+        "bytes": 9632,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/test.log",
+        "relativePath": "cohorts/node-configuration-r1/test.log",
+        "sha256": "6e7ba0e9d03481ef29501b7a45612f668a093214e5af78541f187d5b4b1dd920"
+      },
+      "noNewExecutionByFreezer": true,
+      "receipt": {
+        "bytes": 879,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/node-configuration-r1/result.json",
+        "relativePath": "cohorts/node-configuration-r1/result.json",
+        "sha256": "1b46f4adbf79e337c856e3f54fd71b9566c80f466519c59eaa113e330c1e51b0"
+      },
+      "receiptGitCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+      "recordedResult": {
+        "changedPaths": [],
+        "controllerErrorType": null,
+        "endedAt": "2026-12-02T03:54:10.687489+00:00",
+        "exitCode": 0,
+        "gitStatusAfter": "",
+        "headAfter": "3dcb04a223429f8a5b25c7163225a2f89924091e",
+        "inputSHA256": "081f7074c55782f18f0856721aab4c12081496244f6fdb1de61444eb5187ae02",
+        "logSHA256": "6e7ba0e9d03481ef29501b7a45612f668a093214e5af78541f187d5b4b1dd920",
+        "productionManagedPolicyEnabled": false,
+        "runnerSHA256": "4da720baa7c8701763e16c343b82a7f7eab6809a82529dd1622b669c4199b66a",
+        "schema": "pro02-managed-native-node-configuration-result-v1",
+        "selectedTestPassed": true,
+        "sourceCommit": "3dcb04a223429f8a5b25c7163225a2f89924091e",
+        "sourceManifestSHA256": "526e1836468ef5948e07dad6d3314cca6b003e1709a77c3d08df4d6d5b2e75c6",
+        "sourceUnchanged": true,
+        "startedAt": "2026-12-02T03:53:53.740682+00:00",
+        "status": "PASS",
+        "wallSeconds": 16.932507
+      },
+      "sourceCommit": "3dcb04a223429f8a5b25c7163225a2f89924091e",
+      "sourceTree": "663cd58614dfcd2f58d313578750bf30cd0bb921",
+      "status": "PASS_REUSED_AT_RECORDED_INPUT"
+    },
+    {
+      "acceptedSelections": [
+        "TestUnifiedSignedReceiptsAndLargeAssetsAcrossPeers",
+        "TestUnifiedManagedSourceStructuralOfflinePeers"
+      ],
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "id": "sdk-peer-r1",
+      "inputReceipt": {
+        "bytes": 2744,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/input.json",
+        "relativePath": "cohorts/sdk-peer-r1/input.json",
+        "sha256": "a718e0e163ef34240124443c69c0162a09de7c66944c694cec0dd4ed11e47f43"
+      },
+      "log": {
+        "bytes": 1326305,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/stdout.jsonl",
+        "relativePath": "cohorts/sdk-peer-r1/stdout.jsonl",
+        "sha256": "e775ef015112645eaecdcf119bc407f7aee1141fa36c4ea9cb3aeda4df3e117a"
+      },
+      "noNewExecutionByFreezer": true,
+      "receipt": {
+        "bytes": 1519,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/sdk-peer-r1/result.json",
+        "relativePath": "cohorts/sdk-peer-r1/result.json",
+        "sha256": "35f74a25793f4afcab8a8c29b189d7e58842216d3b8653a212c27f3102443a7c"
+      },
+      "receiptGitCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+      "recordedResult": {
+        "controllerPID": 1780677,
+        "endedAt": "2026-12-02T04:07:00.179996+00:00",
+        "exitCode": 0,
+        "failed": [],
+        "gitStatusAfter": "",
+        "goPID": 1780734,
+        "headAfter": "3c5db06f3f262898f6926b1c5dd30b005470ab4e",
+        "inputSHA256": "a718e0e163ef34240124443c69c0162a09de7c66944c694cec0dd4ed11e47f43",
+        "locksUnchanged": true,
+        "logSHA256": "e775ef015112645eaecdcf119bc407f7aee1141fa36c4ea9cb3aeda4df3e117a",
+        "packages": [
+          {
+            "Action": "pass",
+            "Elapsed": 38.41,
+            "Package": "github.com/anyproto/any/internal/server"
+          }
+        ],
+        "passed": [
+          {
+            "package": "github.com/anyproto/any/internal/server",
+            "seconds": 14.47,
+            "test": "TestUnifiedSignedReceiptsAndLargeAssetsAcrossPeers"
+          },
+          {
+            "package": "github.com/anyproto/any/internal/server",
+            "seconds": 22.41,
+            "test": "TestUnifiedManagedSourceStructuralOfflinePeers"
+          }
+        ],
+        "runnerSHA256": "48c46c3db8e6887a7131a6475dbfc9d2951cea5a13e9722949364e19091cd319",
+        "schema": "pro02-explicit-sdk-peer-result-v1",
+        "skipped": [],
+        "sourceChangedPaths": [],
+        "sourceCommit": "3c5db06f3f262898f6926b1c5dd30b005470ab4e",
+        "sourceManifestSHA256": "269bceffd9925d23ce125e96c8652d5b28186ddcc8e4e4fe5c4a87b044607580",
+        "sourceUnchanged": true,
+        "started": [
+          "TestUnifiedSignedReceiptsAndLargeAssetsAcrossPeers",
+          "TestUnifiedManagedSourceStructuralOfflinePeers"
+        ],
+        "startedAt": "2026-12-02T04:00:44.791654+00:00",
+        "status": "PASS",
+        "topLevelPassCount": 2,
+        "wallSeconds": 375.3883933150064
+      },
+      "sourceCommit": "3c5db06f3f262898f6926b1c5dd30b005470ab4e",
+      "sourceTree": "94b20d3b0c8d6abfb0a46f6990939194eb730d76",
+      "status": "PASS_REUSED_AT_RECORDED_INPUT"
+    },
+    {
+      "acceptedSelections": [
+        "TestBoundManagedReadPolicyLifecycle"
+      ],
+      "actualCommandExitCode": 0,
+      "executedAtFrozenSource": false,
+      "id": "native-policy-lifecycle-r2",
+      "inputReceipt": {
+        "bytes": 2711,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/native-policy-lifecycle/native-r2/input.json",
+        "relativePath": "cohorts/native-policy-lifecycle-r2/input.json",
+        "sha256": "fa29337a492f77230da69a566afaa08cfa7a9042ed0b2ee9b8dc63973fe13a1f"
+      },
+      "log": {
+        "bytes": 94988,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/native-policy-lifecycle/native-r2/stdout.jsonl",
+        "relativePath": "cohorts/native-policy-lifecycle-r2/stdout.jsonl",
+        "sha256": "5cd30e993084d7afb708f270aefcecfd384eb2a9b94b2b493202be066b20068e"
+      },
+      "noNewExecutionByFreezer": true,
+      "receipt": {
+        "bytes": 1790,
+        "gitPath": "Tools/ManagedDocuments/Native/ManagedNetworkAuthorization/evidence/native-policy-lifecycle/native-r2/result.json",
+        "relativePath": "cohorts/native-policy-lifecycle-r2/result.json",
+        "sha256": "48df289a43f85c23130b3f38e5cbeaf5c91581db5d293aa5f06d7f286b0e4f1e"
+      },
+      "receiptGitCommit": "8cef4ee92c1cf9b0d8143a398f013810b5b54ec3",
+      "recordedResult": {
+        "controllerPID": 1816856,
+        "endedAt": "2026-12-02T04:25:53.719998+00:00",
+        "exitCode": 0,
+        "failed": [],
+        "gitStatusAfter": "",
+        "goPID": 1816920,
+        "headAfter": "cebf6e653cf00c712c2e665c288688738b33f8c7",
+        "inputSHA256": "fa29337a492f77230da69a566afaa08cfa7a9042ed0b2ee9b8dc63973fe13a1f",
+        "locksUnchanged": true,
+        "logSHA256": "5cd30e993084d7afb708f270aefcecfd384eb2a9b94b2b493202be066b20068e",
+        "packages": [
+          {
+            "Action": "pass",
+            "Elapsed": 3.367,
+            "Package": "github.com/anyproto/any/mobile/android"
+          }
+        ],
+        "passed": [
+          {
+            "package": "github.com/anyproto/any/mobile/android",
+            "seconds": 1.28,
+            "test": "TestBoundManagedReadPolicyLifecycle/legacy-seven-argument-default-off"
+          },
+          {
+            "package": "github.com/anyproto/any/mobile/android",
+            "seconds": 0.69,
+            "test": "TestBoundManagedReadPolicyLifecycle/explicit-eight-argument-v1-restart"
+          },
+          {
+            "package": "github.com/anyproto/any/mobile/android",
+            "seconds": 2,
+            "test": "TestBoundManagedReadPolicyLifecycle"
+          }
+        ],
+        "runnerSHA256": "0cb8d69d69dd1512af9b0edf49d5fe151cf48c67d492cb352cf1e064f874101e",
+        "schema": "pro02-bound-native-policy-result-v1",
+        "skipped": [],
+        "sourceChangedPaths": [],
+        "sourceCommit": "cebf6e653cf00c712c2e665c288688738b33f8c7",
+        "sourceManifestSHA256": "7ef492292d63b3d45366b6fd409ec02a68e5f02cea00dfd88e56518e5ffd452f",
+        "sourceUnchanged": true,
+        "started": [
+          "TestBoundManagedReadPolicyLifecycle",
+          "TestBoundManagedReadPolicyLifecycle/legacy-seven-argument-default-off",
+          "TestBoundManagedReadPolicyLifecycle/explicit-eight-argument-v1-restart"
+        ],
+        "startedAt": "2026-12-02T04:25:28.339476+00:00",
+        "status": "PASS",
+        "topLevelPassCount": 1,
+        "wallSeconds": 25.380563604994677
+      },
+      "sourceCommit": "cebf6e653cf00c712c2e665c288688738b33f8c7",
+      "sourceTree": "d27218510f6b9784d33da245c947e16469ced521",
+      "status": "PASS_REUSED_AT_RECORDED_INPUT"
+    }
+  ],
+  "fourModuleSourceFiles": 5258,
+  "keyboardActivated": false,
+  "lifecycleQualification": {
+    "bytes": 2289,
+    "relativePath": "retained/lifecycle-qualification.json",
+    "sha256": "e23d00faa64771a0b4c636b2a73ed6149b8598153009a6b439f6f854e32552b7"
+  },
+  "liveCoordinatorACLRevocationAcceptance": "NOT_RUN",
+  "nativePolicy": "pinkha-managed-read-acl-v1",
+  "productionDefaultPolicy": "disabled",
+  "remoteAcknowledgementClaim": false,
+  "rootWorkspaceFiles": [
+    "go.work",
+    "go.work.sum"
+  ],
+  "runtimeQualified": false,
+  "schema": "pinkha-managed-network-native-source-qualification-v1",
+  "sourceCandidateOnly": true,
+  "sourceCommit": "2d52239d1e6fce1a76c3eaee5cfd4ec283f8bffb",
+  "sourceFreezePerformsNoTests": true,
+  "sourceTree": "aa0aabccc24d121c776c9d595eb8ea88e4044826",
+  "status": "SOURCE_CANDIDATE_WITH_SCOPED_NATIVE_EVIDENCE",
+  "swiftRuntimeAcceptance": "NOT_RUN",
+  "threeApplicationAcceptance": false,
+  "unchangedOriginalModuleLocks": {
+    "any/.runtime-artifacts/sdk-source/go.mod": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+    "any/.runtime-artifacts/sdk-source/go.sum": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052",
+    "any/go.mod": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+    "any/go.sum": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948",
+    "go.work": "865cb1c5300767b9849ad3d2d669af239b66a50aeda717e4c4bda47e991a2672",
+    "go.work.sum": "400d10fbc5ead0bcd55d9450c791aa3ad6c79415b7aee7fabb501ad0f90587c1",
+    "heart/go.mod": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661",
+    "heart/go.sum": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80",
+    "sync/go.mod": "96983c2f5049da7d3498911edab02509fb2f29a7314951224b9f4095f70ece85",
+    "sync/go.sum": "e9a0cde84666cc9b41ef668b6e4960e892864704c44ad72b8370061c7679ab71"
+  }
+}

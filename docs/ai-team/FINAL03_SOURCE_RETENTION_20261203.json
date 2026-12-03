@@ -1,0 +1,3152 @@
+{
+  "schemaVersion": 1,
+  "conversationID": "conv-aa43e0f2f8004b958da58c13f4cc2b6d",
+  "createdUTC": "2026-12-03T22:45:31.660516+00:00",
+  "baselineCommit": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+  "sourceCommit": "0120ccfcf94afe426580d8a6117e9ff06eefba4e",
+  "sourceTree": "fce7e13b9e0be4f25343abedabc5a7ce952161e8",
+  "purpose": "Exact source provenance handoff for original provider and consumer integration. This is not semantic retention, native, UI or cross-app acceptance.",
+  "referenceMap": {
+    "path": "docs/any-engine-port/SOURCE_REFACTOR_MAP.json",
+    "gitBlob": "383414e63a89f43ad4fe52a4d471871b92aba2fb",
+    "unchangedByThisHandoff": true,
+    "currentOwner": "PINKHA-FINAL-02"
+  },
+  "originalProducerBindings": [
+    "Tools/ManagedDocuments/OriginalRenderer/source-checkpoint.json",
+    "Tools/ManagedDocuments/OriginalRenderer/FRAMEWORK.md",
+    "Tools/ManagedDocuments/OriginalRenderer/CompleteProfile/source-inputs.json",
+    "Tools/ManagedDocuments/OriginalRenderer/CompleteWrites/source-inputs.json"
+  ],
+  "originalSources": {
+    "originalProvider": "e835feb792f7ab87f4847772fe704e22d08c7878",
+    "originalConsumer": "02c9fc7474bb720f95502daf85d458288dc16090",
+    "currentEngine": "6e3d3799ec119de1887baa79cf59b827e96a7a80",
+    "torahDomain": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+    "inspectorConsumer": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+    "hanlinConsumer": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd"
+  },
+  "preservedFinalSource": [
+    {
+      "path": "Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift",
+      "gitBlob": "22ccafec61d99a2f02006a33dfe5a94f425f9ce1",
+      "byteIdenticalToFinalBaseline": true
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeWritingPolicy.swift",
+      "gitBlob": "5386c0bb6c9d2f84b00f705ce2e095999aacef5f",
+      "byteIdenticalToFinalBaseline": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift",
+      "gitBlob": "2afd860b5918fcf2a62bfcd4ada7db1fdf864abc",
+      "byteIdenticalToFinalBaseline": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5NativeRelatedLookupCapability.swift",
+      "gitBlob": "01c595f26e10cbcbacab18e7b8a8038f12976a52",
+      "byteIdenticalToFinalBaseline": true
+    },
+    {
+      "path": "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+      "gitBlob": "7d1de13ee796ccb727e08e473df02223da3387a9",
+      "byteIdenticalToFinalBaseline": true
+    }
+  ],
+  "originalAppDeltas": [
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Analytics/AnytypeAnalytics/AnytypeAnalytics.swift",
+      "baselineBlob": "9d4c38d0e21631d47d4b72e009fa29ccbfc65c6b",
+      "currentBlob": "a2c74fb3fdc11788bd078f48091e43c1a55c7da9",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "a2c74fb3fdc11788bd078f48091e43c1a55c7da9"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "a2c74fb3fdc11788bd078f48091e43c1a55c7da9"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/ApplicationLayer/AppCoordinator/ApplicationCoordinatorView.swift",
+      "baselineBlob": "635249c36d679b823552e8f3d372056d1705db5c",
+      "currentBlob": "b54f1ecf69bcc40b2ded0adc8ca888e819db702b",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "b54f1ecf69bcc40b2ded0adc8ca888e819db702b"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "b54f1ecf69bcc40b2ded0adc8ca888e819db702b"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "b54f1ecf69bcc40b2ded0adc8ca888e819db702b"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "b54f1ecf69bcc40b2ded0adc8ca888e819db702b"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteDocument.swift",
+      "baselineBlob": null,
+      "currentBlob": "12e488700fdeafb8d6ab85199300496af2adb36f",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "12e488700fdeafb8d6ab85199300496af2adb36f"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "12e488700fdeafb8d6ab85199300496af2adb36f"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteEditorState.swift",
+      "baselineBlob": null,
+      "currentBlob": "7e3882ef19f33bc7b10350e118d4c88be5e1b402",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "7e3882ef19f33bc7b10350e118d4c88be5e1b402"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "7e3882ef19f33bc7b10350e118d4c88be5e1b402"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteProjection.swift",
+      "baselineBlob": null,
+      "currentBlob": "8069a252fca38e2a32406991f4d9f95bfa343341",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "8069a252fca38e2a32406991f4d9f95bfa343341"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "8069a252fca38e2a32406991f4d9f95bfa343341"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteRichInput.swift",
+      "baselineBlob": null,
+      "currentBlob": "63fd82938016d2389d2ee2036903133b9df49d72",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "63fd82938016d2389d2ee2036903133b9df49d72"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "63fd82938016d2389d2ee2036903133b9df49d72"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyDocument.swift",
+      "baselineBlob": null,
+      "currentBlob": "7d260bb27ada707daa76a8dcc0553845b853d020",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "7d260bb27ada707daa76a8dcc0553845b853d020"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "7d260bb27ada707daa76a8dcc0553845b853d020"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyEditorOperations.swift",
+      "baselineBlob": null,
+      "currentBlob": "58db36202edfcc5060fb583a0ba5da2601c6f57f",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "58db36202edfcc5060fb583a0ba5da2601c6f57f"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "58db36202edfcc5060fb583a0ba5da2601c6f57f"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyInlineCodec.swift",
+      "baselineBlob": null,
+      "currentBlob": "e83e2638a19cb7bb5bef68d6df10545a7dea0df9",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "e83e2638a19cb7bb5bef68d6df10545a7dea0df9"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "e83e2638a19cb7bb5bef68d6df10545a7dea0df9"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyLocalEvents.swift",
+      "baselineBlob": null,
+      "currentBlob": "1276b6425cc867937087ad1c1d5bd06d71340ede",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "1276b6425cc867937087ad1c1d5bd06d71340ede"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "1276b6425cc867937087ad1c1d5bd06d71340ede"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyStructuralDocument.swift",
+      "baselineBlob": null,
+      "currentBlob": "c47ba2c7db144f9b7424ac2ed558411f9fcec95c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "c47ba2c7db144f9b7424ac2ed558411f9fcec95c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "c47ba2c7db144f9b7424ac2ed558411f9fcec95c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyStructuralProjection.swift",
+      "baselineBlob": null,
+      "currentBlob": "bf0ac677d3265ea2e9d393cd283e8714662cd6bb",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "bf0ac677d3265ea2e9d393cd283e8714662cd6bb"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "bf0ac677d3265ea2e9d393cd283e8714662cd6bb"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyTextService.swift",
+      "baselineBlob": null,
+      "currentBlob": "b7446478daf9357874acd8b6ec0ea35471fad7e5",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "b7446478daf9357874acd8b6ec0ea35471fad7e5"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "b7446478daf9357874acd8b6ec0ea35471fad7e5"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Models/Documents/Managed/README.md",
+      "baselineBlob": null,
+      "currentBlob": "9f8208c84aa45ddae166d2a201e3a9e553cd12c2",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "9f8208c84aa45ddae166d2a201e3a9e553cd12c2"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "9f8208c84aa45ddae166d2a201e3a9e553cd12c2"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeConfiguration.swift",
+      "baselineBlob": null,
+      "currentBlob": "9aa85aab4b343abd27562593f93484272fe19545",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "9aa85aab4b343abd27562593f93484272fe19545"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "9aa85aab4b343abd27562593f93484272fe19545"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "9aa85aab4b343abd27562593f93484272fe19545"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "9aa85aab4b343abd27562593f93484272fe19545"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinBridgeWindowOwner.swift",
+      "baselineBlob": null,
+      "currentBlob": "92ab88f2a8f795832411c59d108c3abe67d30f6d",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "92ab88f2a8f795832411c59d108c3abe67d30f6d"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "92ab88f2a8f795832411c59d108c3abe67d30f6d"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "92ab88f2a8f795832411c59d108c3abe67d30f6d"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "92ab88f2a8f795832411c59d108c3abe67d30f6d"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Pinkha/AI/Bridge/PinkhaHanlinExternalReadSession.swift",
+      "baselineBlob": null,
+      "currentBlob": "208138d28b0316a944fc67a3d1e25cd4afe1a0d3",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "208138d28b0316a944fc67a3d1e25cd4afe1a0d3"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "208138d28b0316a944fc67a3d1e25cd4afe1a0d3"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "208138d28b0316a944fc67a3d1e25cd4afe1a0d3"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "208138d28b0316a944fc67a3d1e25cd4afe1a0d3"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+      "baselineBlob": "99ba54505e1935a2824ca1f43001587d89a201cf",
+      "currentBlob": "eb6bc0a1c05bf716687869fca9c44fcf3e96e6b8",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "eb6bc0a1c05bf716687869fca9c44fcf3e96e6b8"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "eb6bc0a1c05bf716687869fca9c44fcf3e96e6b8"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "eb6bc0a1c05bf716687869fca9c44fcf3e96e6b8"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "eb6bc0a1c05bf716687869fca9c44fcf3e96e6b8"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinFactory.swift",
+      "baselineBlob": "5eb8d83984b9e32037fc0ad9faa3476c7d4a5a40",
+      "currentBlob": "3bcdab805ed5da3219554ad126b73d308505795c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "3bcdab805ed5da3219554ad126b73d308505795c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "3bcdab805ed5da3219554ad126b73d308505795c"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "3bcdab805ed5da3219554ad126b73d308505795c"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "3bcdab805ed5da3219554ad126b73d308505795c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "baselineBlob": "185bdd1cec0418464cdee1ec4959774fc72b3eb1",
+      "currentBlob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "baselineBlob": "c1e3e00b71cca7f1d72ad723bb1a49f68d118fa9",
+      "currentBlob": "500e7748a135859c44372037e22c4043a0860480",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "500e7748a135859c44372037e22c4043a0860480"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "500e7748a135859c44372037e22c4043a0860480"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "500e7748a135859c44372037e22c4043a0860480"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "500e7748a135859c44372037e22c4043a0860480"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinSelectionEntry.swift",
+      "baselineBlob": "e4c8873bf7b4b8227947b488089a6fef1ba415e5",
+      "currentBlob": "443bea10415a4d672bfeff1a86eea4ecd33bbb8b",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "443bea10415a4d672bfeff1a86eea4ecd33bbb8b"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "443bea10415a4d672bfeff1a86eea4ecd33bbb8b"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+      "baselineBlob": "23499875b95265a216ec2c38223a49cbc6894668",
+      "currentBlob": "42d2210cae81aa220f645205ad8a3136311bfd45",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "42d2210cae81aa220f645205ad8a3136311bfd45"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "42d2210cae81aa220f645205ad8a3136311bfd45"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "42d2210cae81aa220f645205ad8a3136311bfd45"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "42d2210cae81aa220f645205ad8a3136311bfd45"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "baselineBlob": "cb77c90a4aeee72a8927cfe8d8d6e117734628a9",
+      "currentBlob": "5a131df466cd4b4a1910ebad2087bf769fa2983b",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "5a131df466cd4b4a1910ebad2087bf769fa2983b"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "5a131df466cd4b4a1910ebad2087bf769fa2983b"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "5a131df466cd4b4a1910ebad2087bf769fa2983b"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "5a131df466cd4b4a1910ebad2087bf769fa2983b"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "baselineBlob": "698dc52075c73cc8f584abd458c3a46cbe075c4a",
+      "currentBlob": "432fdd0539c1bd4996d8d3398b434e57bd39f5ad",
+      "exactSourceOrigins": [
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "432fdd0539c1bd4996d8d3398b434e57bd39f5ad"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHanlinEmbedding.swift",
+      "baselineBlob": null,
+      "currentBlob": "8a0fac8de4d9f3f864d371d0b5d868eca675f42a",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "8a0fac8de4d9f3f864d371d0b5d868eca675f42a"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "8a0fac8de4d9f3f864d371d0b5d868eca675f42a"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "8a0fac8de4d9f3f864d371d0b5d868eca675f42a"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "8a0fac8de4d9f3f864d371d0b5d868eca675f42a"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+      "baselineBlob": "a7d778a5827efd573800f96e14fdc60fd58b5fc7",
+      "currentBlob": "eb5bab72213b01a3357584256e3e514cbc2e7794",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "eb5bab72213b01a3357584256e3e514cbc2e7794"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "eb5bab72213b01a3357584256e3e514cbc2e7794"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "eb5bab72213b01a3357584256e3e514cbc2e7794"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "eb5bab72213b01a3357584256e3e514cbc2e7794"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorNativeHanlinOwner.swift",
+      "baselineBlob": null,
+      "currentBlob": "368dc334a6ba5db110135117120d76b2bc93abfa",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "368dc334a6ba5db110135117120d76b2bc93abfa"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "368dc334a6ba5db110135117120d76b2bc93abfa"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "368dc334a6ba5db110135117120d76b2bc93abfa"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "368dc334a6ba5db110135117120d76b2bc93abfa"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+      "baselineBlob": "640bf7e0074d4db3e7a3cb6bc2c3af41a09b5ca7",
+      "currentBlob": "248097149da5b2639549ad196d593ff90a5450c1",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "248097149da5b2639549ad196d593ff90a5450c1"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "248097149da5b2639549ad196d593ff90a5450c1"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "248097149da5b2639549ad196d593ff90a5450c1"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "248097149da5b2639549ad196d593ff90a5450c1"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahSharedSources.swift",
+      "baselineBlob": null,
+      "currentBlob": "2e458b0f43bf7bcbe4922324908b51af6a266d5f",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "2e458b0f43bf7bcbe4922324908b51af6a266d5f"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "2e458b0f43bf7bcbe4922324908b51af6a266d5f"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "2e458b0f43bf7bcbe4922324908b51af6a266d5f"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "2e458b0f43bf7bcbe4922324908b51af6a266d5f"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+      "baselineBlob": "a0996697e49777c30e75206c9bec8737c92dfedb",
+      "currentBlob": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Auth/Join/JoinView/JoinSelectionView/InfoSelectionView/InfoSelectionView.swift",
+      "baselineBlob": "f375cc525351a4db323426f0f726df7c4a31457f",
+      "currentBlob": "f418e0f69c7006a1f9c3592fd37c7cf094813408",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "f418e0f69c7006a1f9c3592fd37c7cf094813408"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "f418e0f69c7006a1f9c3592fd37c7cf094813408"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/BasicComponents/AnytypeToggle.swift",
+      "baselineBlob": "b5d68471bf68a877e879a0b0d1f0208ae58c3d76",
+      "currentBlob": "cad339ed3d40279e15ff29fc80bc3a8b9e9af102",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "cad339ed3d40279e15ff29fc80bc3a8b9e9af102"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "cad339ed3d40279e15ff29fc80bc3a8b9e9af102"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/IconView/Specific/Object/Modifiers/ObjectIconBackgroundColorModifier.swift",
+      "baselineBlob": "53e67f77373d6a2e43724a02541854bbed9b0e5e",
+      "currentBlob": "8b2821b2d3d3e5f435b66bc34e05d70862f49bc7",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "8b2821b2d3d3e5f435b66bc34e05d70862f49bc7"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "8b2821b2d3d3e5f435b66bc34e05d70862f49bc7"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/List/ListSectionHeaderView.swift",
+      "baselineBlob": "c9abedad1ddcd5ca897ed6e595aba174472c82e7",
+      "currentBlob": "2c0b46ac0fc58dc1c48e9b40c6f3dd70493bf023",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "2c0b46ac0fc58dc1c48e9b40c6f3dd70493bf023"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "2c0b46ac0fc58dc1c48e9b40c6f3dd70493bf023"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/List/SectionHeaderView.swift",
+      "baselineBlob": "64bbf06d6b0106218dcd4a4093d132a32f67ebc2",
+      "currentBlob": "cb40615cefec374c3167496821ed0fb81278cf42",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "cb40615cefec374c3167496821ed0fb81278cf42"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "cb40615cefec374c3167496821ed0fb81278cf42"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Navigation/PageNavigationBackButton.swift",
+      "baselineBlob": "5262c38fcc1d405d7078c1544598b4eacfd4a042",
+      "currentBlob": "68d947f2d3765daf5c6ed4a23e5b6b96ee593856",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "68d947f2d3765daf5c6ed4a23e5b6b96ee593856"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "68d947f2d3765daf5c6ed4a23e5b6b96ee593856"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Properties/PropertyViewProvider/ValueViews/Views/Tag/TagView.swift",
+      "baselineBlob": "310586e93b6abde2185f04b707f0ff561cf329d5",
+      "currentBlob": "ac2eb9e64c0ed1735fbb27f92e6e6637c00162ac",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "ac2eb9e64c0ed1735fbb27f92e6e6637c00162ac"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "ac2eb9e64c0ed1735fbb27f92e6e6637c00162ac"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Container/PropertyListContainerView.swift",
+      "baselineBlob": "0fea514014bdc371d0d56d30fb89c2ad07e5c374",
+      "currentBlob": "9da71f2ba39f2ee7b01503e8e586d3d41f414321",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "9da71f2ba39f2ee7b01503e8e586d3d41f414321"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "9da71f2ba39f2ee7b01503e8e586d3d41f414321"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListView.swift",
+      "baselineBlob": "82477d08b1bb73b4b8be970472bf3ab68e9a39e3",
+      "currentBlob": "65bf1a656e418c6098486695954c6435ebf6079b",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "65bf1a656e418c6098486695954c6435ebf6079b"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "65bf1a656e418c6098486695954c6435ebf6079b"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/Common/SearchView/SearchBar.swift",
+      "baselineBlob": "1880caad2e062f718c6927ad432f48c91296ca5f",
+      "currentBlob": "55488096a06a80fdca8ce6d2935b42126e5dbd67",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "55488096a06a80fdca8ce6d2935b42126e5dbd67"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "55488096a06a80fdca8ce6d2935b42126e5dbd67"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/GlobalSearch/GlobalSearchView.swift",
+      "baselineBlob": "dcc83d832bc58dc9a8edcd03a7000263eeadcb47",
+      "currentBlob": "c1d8084adca9bc2afc3b87fae6705265243e01b4",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "c1d8084adca9bc2afc3b87fae6705265243e01b4"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "c1d8084adca9bc2afc3b87fae6705265243e01b4"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/UnifiedSearch/UnifiedSearchView.swift",
+      "baselineBlob": "4814ff109f5102b5322cc6dc14a43b10b5e611e1",
+      "currentBlob": "bfe36749bc8438658e9de4e8c5fa26aa35203677",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "bfe36749bc8438658e9de4e8c5fa26aa35203677"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "bfe36749bc8438658e9de4e8c5fa26aa35203677"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Settings/SettingsSection.swift",
+      "baselineBlob": "f61e273318a77ede085b38111fe808df48b61f44",
+      "currentBlob": "14953bf0b8f013b9c90e36f59935cc4c4f3ff76e",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "14953bf0b8f013b9c90e36f59935cc4c4f3ff76e"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "14953bf0b8f013b9c90e36f59935cc4c4f3ff76e"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/TemplatePreview/TemplatePreview.swift",
+      "baselineBlob": "e7341da7a9eff3ce7112205fdd725f191f418d9f",
+      "currentBlob": "8c71f10e0bdad8b99fb035e3b056ec8123ddb4de",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "8c71f10e0bdad8b99fb035e3b056ec8123ddb4de"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "8c71f10e0bdad8b99fb035e3b056ec8123ddb4de"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Waiting Views/LoadingAnimationView.swift",
+      "baselineBlob": "2b9564c8f2bab43d3b4a4f04bd7a85290bfd0283",
+      "currentBlob": "270cd897616557aecced2bb52f2cbfb678c35660",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "270cd897616557aecced2bb52f2cbfb678c35660"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "270cd897616557aecced2bb52f2cbfb678c35660"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/BottomSheets/TextStyleView/StyleView.swift",
+      "baselineBlob": "c1822f5b16ce95371b6a8de2bf34c9b55a3f4a20",
+      "currentBlob": "5e4cdbc8a9801cb14be43758a4e813a5dddd97ac",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "5e4cdbc8a9801cb14be43758a4e813a5dddd97ac"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "5e4cdbc8a9801cb14be43758a4e813a5dddd97ac"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Debug/Flows/InternalDebug/DebugMenuView.swift",
+      "baselineBlob": "84de54f657355a99f2dd3fd56dd7ebacee583692",
+      "currentBlob": "bfc7793379d3935cc81fcc022bcb99f59d86518c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "bfc7793379d3935cc81fcc022bcb99f59d86518c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "bfc7793379d3935cc81fcc022bcb99f59d86518c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/FileDownloading flow/FileDownloading screen/FileDownloadingView.swift",
+      "baselineBlob": "b6652afcffa1414c48d60031cfd9591bf72b0c9c",
+      "currentBlob": "e2bd3c5b7f1712749e4dbeca0a19ff82f018d192",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "e2bd3c5b7f1712749e4dbeca0a19ff82f018d192"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "e2bd3c5b7f1712749e4dbeca0a19ff82f018d192"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Flows/EditorPageFlow/EditorPageCoordinatorView.swift",
+      "baselineBlob": "a33fb6ac29c8c5421e7491d11b23053d49359440",
+      "currentBlob": "20fcdcac6496867ee5259d488e9932673ebff78c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "20fcdcac6496867ee5259d488e9932673ebff78c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "20fcdcac6496867ee5259d488e9932673ebff78c"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "20fcdcac6496867ee5259d488e9932673ebff78c"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "20fcdcac6496867ee5259d488e9932673ebff78c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Flows/SpaceHub/SpaceHubCoordinatorView.swift",
+      "baselineBlob": "598cd292a45d786c6138ccd4c4a7ddbf23f7f37d",
+      "currentBlob": "fa4ee7f978b7e007a4b4937db1231b55a1867f57",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "fa4ee7f978b7e007a4b4937db1231b55a1867f57"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "fa4ee7f978b7e007a4b4937db1231b55a1867f57"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "fa4ee7f978b7e007a4b4937db1231b55a1867f57"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "fa4ee7f978b7e007a4b4937db1231b55a1867f57"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/InputPanel/Attachments/ChatLocalBookmarkView.swift",
+      "baselineBlob": "9da9888e66cec5c0344ae6a258b46d90630a05b3",
+      "currentBlob": "aafc2f1b4d7555b564de9c3f66e7d763196d9500",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "aafc2f1b4d7555b564de9c3f66e7d763196d9500"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "aafc2f1b4d7555b564de9c3f66e7d763196d9500"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/Message/Attachments/MessageListAttachmentsViewContainer.swift",
+      "baselineBlob": "9701b531b0c311cbc952ce5256b3c78c0e30ed5d",
+      "currentBlob": "939ffb54475cb7ea26188c7ea6fbfa2a00e85add",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "939ffb54475cb7ea26188c7ea6fbfa2a00e85add"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "939ffb54475cb7ea26188c7ea6fbfa2a00e85add"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/Chat/Subviews/Message/MessageView.swift",
+      "baselineBlob": "788f560d96367a574c80c745db2626782c8c708e",
+      "currentBlob": "66ad994131b915e0255fc424c98cd2bcbea383fd",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "66ad994131b915e0255fc424c98cd2bcbea383fd"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "66ad994131b915e0255fc424c98cd2bcbea383fd"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/Date/DateView.swift",
+      "baselineBlob": "7d1438c9d3565ac4272a620378bfb1305e9032e7",
+      "currentBlob": "1a6df0f9c2376e9f3ac0359cddbfef0344747632",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "1a6df0f9c2376e9f3ac0359cddbfef0344747632"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "1a6df0f9c2376e9f3ac0359cddbfef0344747632"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/Common/LinkWidgetViewContainer.swift",
+      "baselineBlob": "4d17ab50a190674e851d97b39735c97c3707e645",
+      "currentBlob": "e1c9d4aa1bdceef4183990cc611cfc7f55257548",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "e1c9d4aa1bdceef4183990cc611cfc7f55257548"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "e1c9d4aa1bdceef4183990cc611cfc7f55257548"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/List/Common/Content/Subviews/ListWidgetCompactRow.swift",
+      "baselineBlob": "9c6959e1472a2d3e1b27b0638d2310105bc8027b",
+      "currentBlob": "9e240ccd27547691aadfe8165afb4f3c4e32edd0",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "9e240ccd27547691aadfe8165afb4f3c4e32edd0"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "9e240ccd27547691aadfe8165afb4f3c4e32edd0"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/List/Common/Content/Subviews/ListWidgetRow.swift",
+      "baselineBlob": "b992f11686fcf9c2251e7429b9f9d4cd73e11687",
+      "currentBlob": "f243422c44a478981d0429c81e3ddface4166d7a",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "f243422c44a478981d0429c81e3ddface4166d7a"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "f243422c44a478981d0429c81e3ddface4166d7a"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/MyFavorites/MyFavoritesRowInternalView.swift",
+      "baselineBlob": "f3db94aa2b7d9bf2e6e3c41a91e21dda6be4f7f1",
+      "currentBlob": "6befe21032cee77ab411d3dba0fa002b78823e6e",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "6befe21032cee77ab411d3dba0fa002b78823e6e"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "6befe21032cee77ab411d3dba0fa002b78823e6e"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/ObjectTypesUnified/ObjectTypesUnifiedRowView.swift",
+      "baselineBlob": "22973a67eecd906615dd0a9f428c856508a0acd4",
+      "currentBlob": "859f1b7fb05996f31f4355ee8ef0bac799994069",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "859f1b7fb05996f31f4355ee8ef0bac799994069"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "859f1b7fb05996f31f4355ee8ef0bac799994069"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/RecentlyEdited/RecentlyEditedRowView.swift",
+      "baselineBlob": "e4583360b03103b4dd7cb0158c3a54f562079958",
+      "currentBlob": "b79f756b93e53ee35bad20e157abd94cd8c5ed07",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "b79f756b93e53ee35bad20e157abd94cd8c5ed07"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "b79f756b93e53ee35bad20e157abd94cd8c5ed07"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/Tree/Common/Rows/TreeWidgetRowView.swift",
+      "baselineBlob": "b2c7aff72378930822e9fd6e8d40cf95cbde8e4b",
+      "currentBlob": "4b7af7569cc7f8b6700b64b4035fecd7f568841c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "4b7af7569cc7f8b6700b64b4035fecd7f568841c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "4b7af7569cc7f8b6700b64b4035fecd7f568841c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomeWidgets/Widgets/Unread/UnreadRowView.swift",
+      "baselineBlob": "cbd8ad1a6bc4a64e708c11ae6d25f0287c3c6dda",
+      "currentBlob": "0bc00fad8ae8074d98b37313402675457c82a7e0",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "0bc00fad8ae8074d98b37313402675457c82a7e0"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "0bc00fad8ae8074d98b37313402675457c82a7e0"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/PublishToWeb/View/PublishingPreview.swift",
+      "baselineBlob": "9a705ff8a99f8dfe003002d8e5b1a8f5978e5c0e",
+      "currentBlob": "a054f79c87256c0d8ad13457ff0d6468a2b65ade",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "a054f79c87256c0d8ad13457ff0d6468a2b65ade"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "a054f79c87256c0d8ad13457ff0d6468a2b65ade"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/SpaceHub/SpaceHubView.swift",
+      "baselineBlob": "469a98819e78714f08fc8884cbaeee937275addf",
+      "currentBlob": "4119e0c821fdac5c74eaa0200985aa36fa08b4aa",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "4119e0c821fdac5c74eaa0200985aa36fa08b4aa"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "4119e0c821fdac5c74eaa0200985aa36fa08b4aa"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/SpaceJoin/SpaceJoinView.swift",
+      "baselineBlob": "6a10ea70fe14e108db7aaef6a95d809dc210c6af",
+      "currentBlob": "3a060cde5bd5a3a53b57d11392df71c0fe5a4658",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "3a060cde5bd5a3a53b57d11392df71c0fe5a4658"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "3a060cde5bd5a3a53b57d11392df71c0fe5a4658"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/SpaceNotificationsSettings/SpaceNotificationsSettingsView.swift",
+      "baselineBlob": "eee8f9cfc5e46b23bd26d044611c7f24023a31bc",
+      "currentBlob": "3d8e826523107dc481f6cb75f8f58bcccb6ebe87",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "3d8e826523107dc481f6cb75f8f58bcccb6ebe87"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "3d8e826523107dc481f6cb75f8f58bcccb6ebe87"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/SpaceShare/Views/InviteTypePicker.swift",
+      "baselineBlob": "06aa1c65a6d2529388dce8cba8f6a0f87b4d9b28",
+      "currentBlob": "1f000dcf027c99ba58ec84a638137349ee8ac1f1",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "1f000dcf027c99ba58ec84a638137349ee8ac1f1"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "1f000dcf027c99ba58ec84a638137349ee8ac1f1"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Modules/WidgetObjectList/Common/WidgetObjectListView.swift",
+      "baselineBlob": "9f4a8491e2f425f4b793a93322a6fb58ce9354ff",
+      "currentBlob": "f757b39eee4eff132fd26e151523a512dcc92288",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "f757b39eee4eff132fd26e151523a512dcc92288"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "f757b39eee4eff132fd26e151523a512dcc92288"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Selection/EditableView.swift",
+      "baselineBlob": "fb963164e21e16dd6d209ea3e8a099af217c90bd",
+      "currentBlob": "403234bf5dc30972aeabde939bc06440490f564f",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "403234bf5dc30972aeabde939bc06440490f564f"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "403234bf5dc30972aeabde939bc06440490f564f"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/PropertyValueFlow/PropertyValueCoordinator/PropertyValueCoordinatorView.swift",
+      "baselineBlob": "6cfb303eb258adce93f4c8eee07295465a1be359",
+      "currentBlob": "c3a1ff2199c7562afaf81fee425675e32088a024",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "c3a1ff2199c7562afaf81fee425675e32088a024"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "c3a1ff2199c7562afaf81fee425675e32088a024"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Settings/FileStorage/FileStorageView.swift",
+      "baselineBlob": "9c18646397d9655f5d20c8e1fef460f0263e2523",
+      "currentBlob": "476a7e0420f30ab7bc5007ff820bd85207e53350",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "476a7e0420f30ab7bc5007ff820bd85207e53350"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "476a7e0420f30ab7bc5007ff820bd85207e53350"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/Settings/Settings/Sections/SettingsSectionItemView.swift",
+      "baselineBlob": "2e25f2fdb6ad0a565a4488e28bb32494595fae8d",
+      "currentBlob": "de2954502ad751500ca4f877e302ff6a26f77ae1",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "de2954502ad751500ca4f877e302ff6a26f77ae1"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "de2954502ad751500ca4f877e302ff6a26f77ae1"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/SpaceSettings/RemoteStorage/RemoteStorageView.swift",
+      "baselineBlob": "a606adde3e0b8df41bdb98172cce3df0aedc6839",
+      "currentBlob": "4955071e56b06c39c41c0d0597d8bdde7c162527",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "4955071e56b06c39c41c0d0597d8bdde7c162527"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "4955071e56b06c39c41c0d0597d8bdde7c162527"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/AccessoryViewBuilder.swift",
+      "baselineBlob": "39868be7fd1d1e27aacfd02e43c594ffcd1e7603",
+      "currentBlob": "9d26b0f33e9e57eef373b178cfdf4a378401572a",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "9d26b0f33e9e57eef373b178cfdf4a378401572a"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "9d26b0f33e9e57eef373b178cfdf4a378401572a"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/AccessoryViewStateManager.swift",
+      "baselineBlob": "cdd6c8b3ca8a16c92caa08d35894026243db4198",
+      "currentBlob": "2014a089ca0bf1111c82dbb7269fabe51bb51677",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "2014a089ca0bf1111c82dbb7269fabe51bb51677"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "2014a089ca0bf1111c82dbb7269fabe51bb51677"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/AccessoryViewSwitcher.swift",
+      "baselineBlob": "a12bacaa1677f3fafbe595cb7ad15af614f4c8b8",
+      "currentBlob": "534383704481cb80f50a2c17d0207094d69cd239",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "534383704481cb80f50a2c17d0207094d69cd239"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "534383704481cb80f50a2c17d0207094d69cd239"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/EditorAccessoryView/ChangeTypeAccessoryView/ChangeTypeAccessoryViewModel.swift",
+      "baselineBlob": "eb0fcad714634164b03e29b42de7baa9021f1aa9",
+      "currentBlob": "367cdd45796093229bcaf1c28aaf8927ebc47b13",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "367cdd45796093229bcaf1c28aaf8927ebc47b13"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "367cdd45796093229bcaf1c28aaf8927ebc47b13"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/EditorAccessoryView/CursorModeView/CursorModeAccessoryViewModel.swift",
+      "baselineBlob": "81817a688eeaed6cea522d632552ce69318321aa",
+      "currentBlob": "0c3b94859bafef188c4f609a1ddb29898ae1cee0",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "0c3b94859bafef188c4f609a1ddb29898ae1cee0"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "0c3b94859bafef188c4f609a1ddb29898ae1cee0"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/EditorAccessoryView/MarkupModeView/MarkupAccessoryViewModel.swift",
+      "baselineBlob": "44d1602c759f0bcd38a603871e67c1169e7235d5",
+      "currentBlob": "0a12966962bf202a0705d26ac7ab33f0cd18abac",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "0a12966962bf202a0705d26ac7ab33f0cd18abac"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "0a12966962bf202a0705d26ac7ab33f0cd18abac"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/Mention/MentionAssembly.swift",
+      "baselineBlob": "b7a19cf625073613c7585f7fd484e157d308e829",
+      "currentBlob": "66b1a65e419ded02a3a1dafb37ad65751ac22938",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "66b1a65e419ded02a3a1dafb37ad65751ac22938"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "66b1a65e419ded02a3a1dafb37ad65751ac22938"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/Mention/MentionViewController/MentionsViewModel.swift",
+      "baselineBlob": "2e3b352ff2750a430ba016f49591e5c8e645a5ad",
+      "currentBlob": "3c4c44590bb766bcd107c35552927aff5c1096e5",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "3c4c44590bb766bcd107c35552927aff5c1096e5"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "3c4c44590bb766bcd107c35552927aff5c1096e5"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/SlashMenu/Builders/SlashMenuItemsBuilder.swift",
+      "baselineBlob": "179b3591bdb2b0d09630a16f11a21131c71be5a5",
+      "currentBlob": "110462a73f5402461484508f31f7b40cc30bcd3a",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "110462a73f5402461484508f31f7b40cc30bcd3a"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "110462a73f5402461484508f31f7b40cc30bcd3a"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/SlashMenu/Handler/SlashMenuActionHandler.swift",
+      "baselineBlob": "d7070ab4adc6effb6323f04fa51647f99d9f3910",
+      "currentBlob": "0fb3c3d9f8df939637a01f761fe99741620233d2",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "0fb3c3d9f8df939637a01f761fe99741620233d2"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "0fb3c3d9f8df939637a01f761fe99741620233d2"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorCapturedTextInput.swift",
+      "baselineBlob": null,
+      "currentBlob": "ad77f6b6f3cdeba2aa1d0c2b2564c941daaba1a3",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "ad77f6b6f3cdeba2aa1d0c2b2564c941daaba1a3"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "ad77f6b6f3cdeba2aa1d0c2b2564c941daaba1a3"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorHostInteraction.swift",
+      "baselineBlob": null,
+      "currentBlob": "440fcb61e0022b5a83c0174803f0f0919ec0d99f",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "440fcb61e0022b5a83c0174803f0f0919ec0d99f"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "440fcb61e0022b5a83c0174803f0f0919ec0d99f"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorLocalEventPublishing.swift",
+      "baselineBlob": null,
+      "currentBlob": "0f98a1117ae6a8dd68bf1e611f73485f804ba67d",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "0f98a1117ae6a8dd68bf1e611f73485f804ba67d"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "0f98a1117ae6a8dd68bf1e611f73485f804ba67d"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorPageModuleAssembly.swift",
+      "baselineBlob": "5ca6c96dc010a46e08032c33bdaf3d918e0a82a6",
+      "currentBlob": "080b092890140db22b8b4adebd2fce7bf261ae5e",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "080b092890140db22b8b4adebd2fce7bf261ae5e"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "080b092890140db22b8b4adebd2fce7bf261ae5e"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorPageServiceDependencies.swift",
+      "baselineBlob": null,
+      "currentBlob": "4c30e5a9bf8ef4f96b7c084c1274230c3cb7025e",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "4c30e5a9bf8ef4f96b7c084c1274230c3cb7025e"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "4c30e5a9bf8ef4f96b7c084c1274230c3cb7025e"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorPreparedPresentation.swift",
+      "baselineBlob": null,
+      "currentBlob": "fb67042d62ebf9810169c284198922f55a40ab5c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "fb67042d62ebf9810169c284198922f55a40ab5c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "fb67042d62ebf9810169c284198922f55a40ab5c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableCellsBuilder.swift",
+      "baselineBlob": "0e4c05b2690c63c4ae4917687075723b8093a72e",
+      "currentBlob": "9e27d25ffd3826caf66345360945b7e1a2102f54",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "9e27d25ffd3826caf66345360945b7e1a2102f54"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "9e27d25ffd3826caf66345360945b7e1a2102f54"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift",
+      "baselineBlob": "b85547a6b4396edc9261b4d38182e581f725f119",
+      "currentBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/SimpleTableDependenciesBuilder.swift",
+      "baselineBlob": "cf6cbab8f08e81d36b2ea061f5412de7c7afb492",
+      "currentBlob": "9f9c2f46fc41ad5db2daaec498fcdbde00359bb5",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "9f9c2f46fc41ad5db2daaec498fcdbde00359bb5"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "9f9c2f46fc41ad5db2daaec498fcdbde00359bb5"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
+      "baselineBlob": "4d4116a5bd6b9a28f775eb1e7db3b58c5a929fd1",
+      "currentBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+      "baselineBlob": "ab3461aca8bffa1bebbd95c20b63dc1054aac679",
+      "currentBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+      "baselineBlob": "69fba4c0e3c08a5a5648daeda094ddbd53f41de3",
+      "currentBlob": "397b16d897682914873440beb55a5187f6593e79",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "397b16d897682914873440beb55a5187f6593e79"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "397b16d897682914873440beb55a5187f6593e79"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+      "baselineBlob": "7c7e18d3ea54eec5ba889d2f726d18e67e5eeec8",
+      "currentBlob": "5a2f688d3293f048e3279b7dd0bdbc252a71286c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "5a2f688d3293f048e3279b7dd0bdbc252a71286c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "5a2f688d3293f048e3279b7dd0bdbc252a71286c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageBlocksStateManager.swift",
+      "baselineBlob": "f04ddd47117f5c76c14dabdbfeac72862d7034e8",
+      "currentBlob": "9eafafd8193ff8a92d08c664b90aeafee56c6716",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "9eafafd8193ff8a92d08c664b90aeafee56c6716"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "9eafafd8193ff8a92d08c664b90aeafee56c6716"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+      "baselineBlob": "9efd2f80d55832889bdc9e09c8b44368dba183e5",
+      "currentBlob": "d3c629a9dea6d234959398414bd675702cb769ae",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "d3c629a9dea6d234959398414bd675702cb769ae"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "d3c629a9dea6d234959398414bd675702cb769ae"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+      "baselineBlob": "6240f3c7895dcfd94c298f841b0876ea4f4b7932",
+      "currentBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalConsumer",
+          "commit": "02c9fc7474bb720f95502daf85d458288dc16090",
+          "gitBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1"
+        },
+        {
+          "owner": "inspectorConsumer",
+          "commit": "5cf2b64b151bd8dd7792e8cdbc160cc46515673d",
+          "gitBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1"
+        },
+        {
+          "owner": "hanlinConsumer",
+          "commit": "7f9dc22bd35eadcb47d81345a12d5039e2bd59cd",
+          "gitBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel+ChangeType.swift",
+      "baselineBlob": "71ff6b97ae3926635ab84c0d35c5f54367c51554",
+      "currentBlob": "d17e56e834358b2afe7b597edc0aeeae91fcc224",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "d17e56e834358b2afe7b597edc0aeeae91fcc224"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "d17e56e834358b2afe7b597edc0aeeae91fcc224"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
+      "baselineBlob": "64d649921aa27e0704a57bb557be83742409de29",
+      "currentBlob": "0f2dbefba8e528b21e70869a57d55b3423224ebf",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "0f2dbefba8e528b21e70869a57d55b3423224ebf"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "0f2dbefba8e528b21e70869a57d55b3423224ebf"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Models/BlockViewModelBuilder.swift",
+      "baselineBlob": "0aa1767f879863f6602485f3d43a9ee37f9962d9",
+      "currentBlob": "3a93f89dfaa74bbaed380743ea1b70ea16972526",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "3a93f89dfaa74bbaed380743ea1b70ea16972526"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "3a93f89dfaa74bbaed380743ea1b70ea16972526"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Utils/EditorNavigationBarHelper/EditorNavigationBarHelper.swift",
+      "baselineBlob": "139f54ba151cfe496daa46c09b5a2fb0400f473e",
+      "currentBlob": "444e4487204931981e0adb474a164234b912c393",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "444e4487204931981e0adb474a164234b912c393"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "444e4487204931981e0adb474a164234b912c393"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Header/Entities/ObjectHeaderViewModel.swift",
+      "baselineBlob": "a368b37a2e26c9aea245ca3f9145d6072f4ff7e0",
+      "currentBlob": "ebcd6e3e9911bd5e6edcf37ffe363fb3215db938",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "ebcd6e3e9911bd5e6edcf37ffe363fb3215db938"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "ebcd6e3e9911bd5e6edcf37ffe363fb3215db938"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Icon/Common/CustomIcons/CustomIconGridView.swift",
+      "baselineBlob": "2ad271ad7d8e5db3fa2c510b31f160e8de97239c",
+      "currentBlob": "bb5cc0ef8b2f5ea373660895525065c6acab7424",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "bb5cc0ef8b2f5ea373660895525065c6acab7424"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "bb5cc0ef8b2f5ea373660895525065c6acab7424"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/ObjectSettings/ObjectSettingRow.swift",
+      "baselineBlob": "c13e6f02c8da6e881f13dc07dd56d78e3953ff69",
+      "currentBlob": "11842fd140be6a2dc7ae1f81504def3f4effb20a",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "11842fd140be6a2dc7ae1f81504def3f4effb20a"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "11842fd140be6a2dc7ae1f81504def3f4effb20a"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Properties/Views/TypePropertiesView/TypePropertiesView.swift",
+      "baselineBlob": "9ddf67616af1c92ec6e231de04f04f74b9791e30",
+      "currentBlob": "dcb2386768f03854507492f3499a53fba20fbd27",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "dcb2386768f03854507492f3499a53fba20fbd27"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "dcb2386768f03854507492f3499a53fba20fbd27"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedCompleteOriginalEditorMount.swift",
+      "baselineBlob": null,
+      "currentBlob": "76dc3809b0848500d92dab04195def156674e0e9",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "76dc3809b0848500d92dab04195def156674e0e9"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "76dc3809b0848500d92dab04195def156674e0e9"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedOriginalEditorMount.swift",
+      "baselineBlob": null,
+      "currentBlob": "f581f1a4bdebc384aef98c50da32725b54da0cde",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "f581f1a4bdebc384aef98c50da32725b54da0cde"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "f581f1a4bdebc384aef98c50da32725b54da0cde"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedOriginalStructuralPreviewMount.swift",
+      "baselineBlob": null,
+      "currentBlob": "c46af44a5ffc011f4da6b9eb8665eb50fc1c0d1d",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "c46af44a5ffc011f4da6b9eb8665eb50fc1c0d1d"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "c46af44a5ffc011f4da6b9eb8665eb50fc1c0d1d"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteInputReceiver.swift",
+      "baselineBlob": null,
+      "currentBlob": "8693bf4571c1f06680ec8d6491f1dfd3610bc0b3",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "8693bf4571c1f06680ec8d6491f1dfd3610bc0b3"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "8693bf4571c1f06680ec8d6491f1dfd3610bc0b3"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteNativeAcceptance.swift",
+      "baselineBlob": null,
+      "currentBlob": "dabdb5887fe6dd695adb4107b8aa581779692a83",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "dabdb5887fe6dd695adb4107b8aa581779692a83"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "dabdb5887fe6dd695adb4107b8aa581779692a83"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteOperationProvider.swift",
+      "baselineBlob": null,
+      "currentBlob": "f481d3c6580e1ea02519504618c53689fc17a219",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "f481d3c6580e1ea02519504618c53689fc17a219"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "f481d3c6580e1ea02519504618c53689fc17a219"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyEditorOperationProvider.swift",
+      "baselineBlob": null,
+      "currentBlob": "7d73cd3606558de4e8d5f1eac757c914672bcf49",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "7d73cd3606558de4e8d5f1eac757c914672bcf49"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "7d73cd3606558de4e8d5f1eac757c914672bcf49"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyHostUI.swift",
+      "baselineBlob": null,
+      "currentBlob": "42a80385c250c701ca44f7a620f812447d383884",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "42a80385c250c701ca44f7a620f812447d383884"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "42a80385c250c701ca44f7a620f812447d383884"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyOwnedTextService.swift",
+      "baselineBlob": null,
+      "currentBlob": "ec0ceacd3c61704503ea5bfe0b36c85c6fbb8a9c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "ec0ceacd3c61704503ea5bfe0b36c85c6fbb8a9c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "ec0ceacd3c61704503ea5bfe0b36c85c6fbb8a9c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyStructuralOperationProvider.swift",
+      "baselineBlob": null,
+      "currentBlob": "4c93642ff664474fc11ef8c9c8f8e58d3e94419e",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "4c93642ff664474fc11ef8c9c8f8e58d3e94419e"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "4c93642ff664474fc11ef8c9c8f8e58d3e94419e"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyStructuralPreviewServices.swift",
+      "baselineBlob": null,
+      "currentBlob": "6ba6d4f896246458e2963cdceb7c93be97090236",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "6ba6d4f896246458e2963cdceb7c93be97090236"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "6ba6d4f896246458e2963cdceb7c93be97090236"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "A",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyUnavailableServices.swift",
+      "baselineBlob": null,
+      "currentBlob": "5d8dc49c211e885def4380054af5e0921496122f",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "5d8dc49c211e885def4380054af5e0921496122f"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "5d8dc49c211e885def4380054af5e0921496122f"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Routing/Editor/EditorRouter.swift",
+      "baselineBlob": "d6789e13e59fd9739e0a6193ee34d43b9fea114b",
+      "currentBlob": "6e240e8378dca67c064d8dfec2a682a612938c54",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "6e240e8378dca67c064d8dfec2a682a612938c54"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "6e240e8378dca67c064d8dfec2a682a612938c54"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/Filters/Selection/List/SetFiltersSelectionView.swift",
+      "baselineBlob": "5dab9e39ef1207f1c257a77bfb9503c60b9843eb",
+      "currentBlob": "993e63e80a0b36771e5d1cb33a709ad84dcca3d7",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "993e63e80a0b36771e5d1cb33a709ad84dcca3d7"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "993e63e80a0b36771e5d1cb33a709ad84dcca3d7"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/SetViewSettings/SetLayoutSettingsView/SetLayoutSettingsView.swift",
+      "baselineBlob": "ec757f54b2531c8c353513e24834f8426fafcca2",
+      "currentBlob": "c282b3d12a98219aee0cfc9334531c0006397d7c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "c282b3d12a98219aee0cfc9334531c0006397d7c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "c282b3d12a98219aee0cfc9334531c0006397d7c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/SetViewSettings/SetViewSettingsList/SetViewSettingsList.swift",
+      "baselineBlob": "ee7cfcb1f89833041d46475de9332149f58d5621",
+      "currentBlob": "d59a59426d258aaa9f33672f8f71ceadbd090dab",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "d59a59426d258aaa9f33672f8f71ceadbd090dab"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "d59a59426d258aaa9f33672f8f71ceadbd090dab"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ViewPicker/SetViewPicker.swift",
+      "baselineBlob": "41ecf803b668f431ecfdf56c20434f8d5c1558db",
+      "currentBlob": "c1a572b3613cee150df4c189af26b370d268506f",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "c1a572b3613cee150df4c189af26b370d268506f"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "c1a572b3613cee150df4c189af26b370d268506f"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/SetDragAndDropView/SetDragAndDropView.swift",
+      "baselineBlob": "93631dfd91f719c440d825d3ac5d36cdf9c793f1",
+      "currentBlob": "52cd260689b039e5807272e56125e5fb50608e01",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "52cd260689b039e5807272e56125e5fb50608e01"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "52cd260689b039e5807272e56125e5fb50608e01"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+      "baselineBlob": "059f8ff55ad71d595b044e675e384bc7f362cba4",
+      "currentBlob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionService/BlockActionService.swift",
+      "baselineBlob": "0fdb9ad038b8430f00c9798c19002e21a287b68d",
+      "currentBlob": "d33cc40a8b03b1872ea017ae14ee9d76f647dbe0",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "d33cc40a8b03b1872ea017ae14ee9d76f647dbe0"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "d33cc40a8b03b1872ea017ae14ee9d76f647dbe0"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/KeyboardActionHandler/KeyboardActionHandler.swift",
+      "baselineBlob": "9b5a8c36d7f5b766717c436abf0a1b393b023881",
+      "currentBlob": "bba619eab76b7a26e7fd900840f2bdaa8b923db2",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "bba619eab76b7a26e7fd900840f2bdaa8b923db2"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "bba619eab76b7a26e7fd900840f2bdaa8b923db2"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+      "baselineBlob": "e7d115cd681318953bc669a436b72a730114f7ea",
+      "currentBlob": "fd8185decb9bce1a3662c5ecca19bbbe4e68c467",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "fd8185decb9bce1a3662c5ecca19bbbe4e68c467"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "fd8185decb9bce1a3662c5ecca19bbbe4e68c467"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    },
+    {
+      "status": "M",
+      "path": "Anytype/Sources/ServiceLayer/Block/TextServiceHandler/TextServiceHandler.swift",
+      "baselineBlob": "6487f86793af782a1fe09e542d3b1efacefb9c78",
+      "currentBlob": "c2c413be97673b02266bdcbd2a9f2b98ece33d7c",
+      "exactSourceOrigins": [
+        {
+          "owner": "originalProvider",
+          "commit": "e835feb792f7ab87f4847772fe704e22d08c7878",
+          "gitBlob": "c2c413be97673b02266bdcbd2a9f2b98ece33d7c"
+        },
+        {
+          "owner": "torahDomain",
+          "commit": "bcbe6eba8efe0834cfbc1a1a999bdb8fdf8a8893",
+          "gitBlob": "c2c413be97673b02266bdcbd2a9f2b98ece33d7c"
+        }
+      ],
+      "scope": "original source intake or consumer integration; semantic/UI parity not asserted"
+    }
+  ],
+  "mappedReplacementProposals": [
+    {
+      "kind": "move",
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinAccountOwner.swift",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+      "baselineBlob": "78879033beca81fdb03feb272409de8253e99e33",
+      "priorReplacementBlob": "bde96d286c6db0e2c9cde9582156984eea6fcfe2",
+      "proposedReplacementBlob": "f2edd9df6d93554d04fc350be5b586b184b03492",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+      "baselineBlob": "810af73f1ecf45b3ea40827aa7549b12f7f3d1bc",
+      "priorReplacementBlob": "99ba54505e1935a2824ca1f43001587d89a201cf",
+      "proposedReplacementBlob": "eb6bc0a1c05bf716687869fca9c44fcf3e96e6b8",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinAccountOwner.swift",
+          "priorBlob": "bde96d286c6db0e2c9cde9582156984eea6fcfe2",
+          "currentBlob": "f2edd9df6d93554d04fc350be5b586b184b03492"
+        },
+        {
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+          "priorBlob": "7c6d6cc2fee1aa29fd7d9189752ad33f29311b03",
+          "currentBlob": "daa4e513314f4d2974299ef542761d86c80e068d"
+        },
+        {
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinPresentationHost.swift",
+          "priorBlob": "470a3f87c10a08c1d0989c962e0ac8ca39517d83",
+          "currentBlob": "d62f30b65f2fbd253ff0be5d43e1aa3aabc31544"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "move",
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinHostAdapter.swift",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostAdapter.swift",
+      "baselineBlob": "05a8ecc07cef6d8b011067eba86ffb7fd4f8ffa9",
+      "priorReplacementBlob": "862fcdd097fbb11cc9e88a4c9a3c054fc5891ad8",
+      "proposedReplacementBlob": "5dde77071c05195d8e9af2bd2e4aaa432e1532a3",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "import_only",
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+      "baselineBlob": "bbbd048e3d8fcc88d087b9078433617b076957db",
+      "priorReplacementBlob": "185bdd1cec0418464cdee1ec4959774fc72b3eb1",
+      "proposedReplacementBlob": "e5346f8d3637ff93981ccb6397f25b4ea0d2236c",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "import_only",
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadConsent.swift",
+      "baselineBlob": "cb005cde3ce590069742ffd16fb805957bb920d3",
+      "priorReplacementBlob": "c1e3e00b71cca7f1d72ad723bb1a49f68d118fa9",
+      "proposedReplacementBlob": "500e7748a135859c44372037e22c4043a0860480",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "move",
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinReadRace.swift",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinReadRace.swift",
+      "baselineBlob": "355e27e6b0be3483bb432d5a52a0ed776872b7a1",
+      "priorReplacementBlob": "355e27e6b0be3483bb432d5a52a0ed776872b7a1",
+      "proposedReplacementBlob": "fa9ad2a7999d0094e78103a916c3ed61da2a923b",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "move",
+      "from": "Anytype/Sources/Pinkha/AI/Resources/PinkhaHanlin.xcstrings",
+      "to": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/Resources/PinkhaHanlin.xcstrings",
+      "baselineBlob": "52ba2e3fd9bc0709250538541d11154c0bd84707",
+      "priorReplacementBlob": "b54643471bd98fd457e3cf2592e7982b1b1b7218",
+      "proposedReplacementBlob": "beb96ef3fbc9c77fbad05642b24b808629e3f6f9",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+      "to": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinCreatePageContext.swift",
+      "baselineBlob": "70b73f0c411d28e1cf91d3bab214a6e9e3e9c7d0",
+      "priorReplacementBlob": "23499875b95265a216ec2c38223a49cbc6894668",
+      "proposedReplacementBlob": "42d2210cae81aa220f645205ad8a3136311bfd45",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "to": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+      "baselineBlob": "26c4b78b33caf7acf497bef95359fe2764404300",
+      "priorReplacementBlob": "cb77c90a4aeee72a8927cfe8d8d6e117734628a9",
+      "proposedReplacementBlob": "5a131df466cd4b4a1910ebad2087bf769fa2983b",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinHostRouter.swift",
+          "priorBlob": "18f1d0498dd2c1e2935151fc1c1debff20df2a7e",
+          "currentBlob": "7e567faa3b6bfd2af5c0c186eed1a3a77e3d0eb8"
+        },
+        {
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaHanlinCreatePageTool.swift",
+          "priorBlob": "12d78df32355284d582203ad204325717c272d7f",
+          "currentBlob": "12d78df32355284d582203ad204325717c272d7f"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "baselineBlob": "a468f25f991134984ae2963b23b649f0c8018f6f",
+      "priorReplacementBlob": "698dc52075c73cc8f584abd458c3a46cbe075c4a",
+      "proposedReplacementBlob": "432fdd0539c1bd4996d8d3398b434e57bd39f5ad",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahPresentationContracts.swift",
+          "priorBlob": "5181330cf926c366e4dd458dbed5281f1b39bb8d",
+          "currentBlob": "6cdaa7ef22e99d8b11536b28738c7f19a878346c"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorSession.swift",
+      "baselineBlob": "7f758686f68268e36e97f6455105f136204b8068",
+      "priorReplacementBlob": "640bf7e0074d4db3e7a3cb6bc2c3af41a09b5ca7",
+      "proposedReplacementBlob": "248097149da5b2639549ad196d593ff90a5450c1",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaTorahPresentation/Sources/PinkhaTorahPresentation/TorahEditorSession.swift",
+          "priorBlob": "0e9d22b56bca1176a67fa57c055cd9a5f2fb6db5",
+          "currentBlob": "a28633b95b42f5335d817258368565667da2722c"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/TextBlock/SimpleTablesTextBlockActionHandler.swift",
+      "baselineBlob": "2884859133941f7beceed98cb271c94a63af6931",
+      "priorReplacementBlob": "b85547a6b4396edc9261b4d38182e581f725f119",
+      "proposedReplacementBlob": "3ca2348b866e9f4f683c2775f61c81df1a7291c1",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
+          "priorBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418",
+          "currentBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
+      "baselineBlob": "6f91eb88f75a00fb2368041ffef669c7d454ce44",
+      "priorReplacementBlob": "4d4116a5bd6b9a28f775eb1e7db3b58c5a929fd1",
+      "proposedReplacementBlob": "ec2b7aebcf3549da6101ffabf164f367d894ec49",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
+          "priorBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418",
+          "currentBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418"
+        },
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaTextInputRenderPolicy.swift",
+          "priorBlob": "0ec54dca421d293675ccef47f33d6d013e90f271",
+          "currentBlob": "0ec54dca421d293675ccef47f33d6d013e90f271"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+      "baselineBlob": "92e7e878000fb2d6374d44239aa6eb27628fa378",
+      "priorReplacementBlob": "ab3461aca8bffa1bebbd95c20b63dc1054aac679",
+      "proposedReplacementBlob": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
+          "priorBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418",
+          "currentBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418"
+        },
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaTextInputRenderPolicy.swift",
+          "priorBlob": "0ec54dca421d293675ccef47f33d6d013e90f271",
+          "currentBlob": "0ec54dca421d293675ccef47f33d6d013e90f271"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+      "baselineBlob": "05e3e4c43a7cb8c75e17472c2ec03a058ca4b1f2",
+      "priorReplacementBlob": "69fba4c0e3c08a5a5648daeda094ddbd53f41de3",
+      "proposedReplacementBlob": "397b16d897682914873440beb55a5187f6593e79",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
+          "priorBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418",
+          "currentBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418"
+        },
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaTextInputRenderPolicy.swift",
+          "priorBlob": "0ec54dca421d293675ccef47f33d6d013e90f271",
+          "currentBlob": "0ec54dca421d293675ccef47f33d6d013e90f271"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+      "baselineBlob": "304aaa7f19f7f05e62ffe437e53c167e5cadfe62",
+      "priorReplacementBlob": "7c7e18d3ea54eec5ba889d2f726d18e67e5eeec8",
+      "proposedReplacementBlob": "5a2f688d3293f048e3279b7dd0bdbc252a71286c",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
+          "priorBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418",
+          "currentBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418"
+        },
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaTextInputRenderPolicy.swift",
+          "priorBlob": "0ec54dca421d293675ccef47f33d6d013e90f271",
+          "currentBlob": "0ec54dca421d293675ccef47f33d6d013e90f271"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
+      "baselineBlob": "98e3b6cda8a4e40bba0bbc0c320e06ea53302df6",
+      "priorReplacementBlob": "9efd2f80d55832889bdc9e09c8b44368dba183e5",
+      "proposedReplacementBlob": "d3c629a9dea6d234959398414bd675702cb769ae",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModel.swift",
+      "baselineBlob": "8baf1dbe2cb71db66589b0f2ac6f74908124cab3",
+      "priorReplacementBlob": "64d649921aa27e0704a57bb557be83742409de29",
+      "proposedReplacementBlob": "0f2dbefba8e528b21e70869a57d55b3423224ebf",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+      "to": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+      "baselineBlob": "7303378c65854f78919f833b464ad02ed263d86f",
+      "priorReplacementBlob": "059f8ff55ad71d595b044e675e384bc7f362cba4",
+      "proposedReplacementBlob": "6f0a2f750dc488ddef9d21eda4e8c12d7c13b3cc",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
+          "priorBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418",
+          "currentBlob": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionService/BlockActionService.swift",
+      "to": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionService/BlockActionService.swift",
+      "baselineBlob": "3e6bb92c50b550a29a34f479098bdf7c182f5057",
+      "priorReplacementBlob": "0fdb9ad038b8430f00c9798c19002e21a287b68d",
+      "proposedReplacementBlob": "d33cc40a8b03b1872ea017ae14ee9d76f647dbe0",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Modules/PinkhaKit/Package.swift",
+      "to": "Modules/PinkhaKit/Package.swift",
+      "baselineBlob": "eb19331cb8b675b0271f2252a5453463e3f50b88",
+      "priorReplacementBlob": "da8f7c453df4dbca5691589d53b8fa3a820a6038",
+      "proposedReplacementBlob": "39f794e7afc4e4802c0d571d24e82e6f6825681c",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Modules/ProtobufMessages/Package.swift",
+      "to": "Modules/ProtobufMessages/Package.swift",
+      "baselineBlob": "57972496dd061849f48c79d6d147c518dfa39826",
+      "priorReplacementBlob": "b688ee88408f58af27ca2183646ebd160384fe46",
+      "proposedReplacementBlob": "e04c4e34b57012fb230d71012a566e03d5c80043",
+      "sharedSources": [
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAuthorizedOperationRead.swift",
+          "priorBlob": "c63665796d822b3eb0196e2572a500973fb3def8",
+          "currentBlob": "c63665796d822b3eb0196e2572a500973fb3def8"
+        },
+        {
+          "path": "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorClient.swift",
+          "priorBlob": "16deb55422845ddc45ee602f02c70eeaf9272bf9",
+          "currentBlob": "16deb55422845ddc45ee602f02c70eeaf9272bf9"
+        },
+        {
+          "path": "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorJSON.swift",
+          "priorBlob": "31048eeec68b70ecb0c6ec22713273e3bb0a26a4",
+          "currentBlob": "31048eeec68b70ecb0c6ec22713273e3bb0a26a4"
+        },
+        {
+          "path": "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorNative.swift",
+          "priorBlob": "0c23ef5c0f8f7665584be029cba84fa020d430ca",
+          "currentBlob": "0c23ef5c0f8f7665584be029cba84fa020d430ca"
+        },
+        {
+          "path": "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorProtobuf.swift",
+          "priorBlob": "2801f8f7b0d2270cbdf153c8a516bdfdc3740463",
+          "currentBlob": "2801f8f7b0d2270cbdf153c8a516bdfdc3740463"
+        },
+        {
+          "path": "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorWire.swift",
+          "priorBlob": "461b0b6c24cdf462f64738cc78d4cba9944f4714",
+          "currentBlob": "461b0b6c24cdf462f64738cc78d4cba9944f4714"
+        },
+        {
+          "path": "Modules/ProtobufMessages/Sources/PinkhaHeartSemanticAnchorPublication.swift",
+          "priorBlob": "872f2bd952438c3d72a7581cb0f846ecc7859866",
+          "currentBlob": "872f2bd952438c3d72a7581cb0f846ecc7859866"
+        }
+      ],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/Pinkha/AI/PinkhaHanlinSelectionEntry.swift",
+      "to": "Anytype/Sources/Pinkha/AI/PinkhaHanlinSelectionEntry.swift",
+      "baselineBlob": "c4279e388181f0a93c8f01ee756444e07878112f",
+      "priorReplacementBlob": "e4c8873bf7b4b8227947b488089a6fef1ba415e5",
+      "proposedReplacementBlob": "443bea10415a4d672bfeff1a86eea4ecd33bbb8b",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
+      "baselineBlob": "7a32bf7fc6fb8c7fefcc10158abc166011c49c7d",
+      "priorReplacementBlob": "6240f3c7895dcfd94c298f841b0876ea4f4b7932",
+      "proposedReplacementBlob": "ce3fbaed7a9607ee48d256c2dba9866a5ded2bb1",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Utils/EditorNavigationBarHelper/EditorNavigationBarHelper.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Utils/EditorNavigationBarHelper/EditorNavigationBarHelper.swift",
+      "baselineBlob": "c810eab7e0a6cd499e36c046704f7fb94240e65b",
+      "priorReplacementBlob": "139f54ba151cfe496daa46c09b5a2fb0400f473e",
+      "proposedReplacementBlob": "444e4487204931981e0adb474a164234b912c393",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahSourcesSearchView.swift",
+      "baselineBlob": "7ca51ec42fd9d77168ab0b776858910127a204f8",
+      "priorReplacementBlob": "a0996697e49777c30e75206c9bec8737c92dfedb",
+      "proposedReplacementBlob": "d4eb078d09ad3b8952b7e7f853f3e8b2d5035f88",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+      "to": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+      "baselineBlob": "995df1ccf9a3131919d89bb398bed38594cb47f8",
+      "priorReplacementBlob": "e7d115cd681318953bc669a436b72a730114f7ea",
+      "proposedReplacementBlob": "fd8185decb9bce1a3662c5ecca19bbbe4e68c467",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahEditorHostModifier.swift",
+      "baselineBlob": "bf6063cbc59ab5f689486d29c9dd1661b44173bc",
+      "priorReplacementBlob": "a7d778a5827efd573800f96e14fdc60fd58b5fc7",
+      "proposedReplacementBlob": "eb5bab72213b01a3357584256e3e514cbc2e7794",
+      "sharedSources": [],
+      "review": "FINAL02 owns current map/history merge; no automatic semantic acceptance"
+    }
+  ],
+  "remainingGates": [
+    "Original Hanlin Kit96-to-fc4 coherent source handoff",
+    "Actual full application and mounted native UI",
+    "Canonical corpus AppGroup signing and native engine open",
+    "Original NotesSync raw source-ID/native destination binding",
+    "Physical device and cross-app acceptance"
+  ]
+}

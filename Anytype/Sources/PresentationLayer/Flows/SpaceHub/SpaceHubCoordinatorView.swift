@@ -1,22 +1,49 @@
 import SwiftUI
 import AnytypeCore
 import Services
+import HanlinExternalBridgeUI
+import UIKit
 
 
 struct SpaceHubCoordinatorView: View {
     @Environment(\.keyboardDismiss) private var keyboardDismiss
     @Environment(\.dismissAllPresented) private var dismissAllPresented
+    @Environment(\.scenePhase) private var scenePhase
     
-    @State private var model = SpaceHubCoordinatorViewModel()
+    @State private var model: SpaceHubCoordinatorViewModel
+    private let bridgeOwner: PinkhaHanlinBridgeWindowOwner
+
+    /// Production passes the owner retained ABOVE this replaceable Home. The
+    /// default remains useful for an unconfigured Preview without native auth.
+    init(bridgeOwner: PinkhaHanlinBridgeWindowOwner = .init()) {
+        let model = SpaceHubCoordinatorViewModel()
+        _model = State(initialValue: model)
+        self.bridgeOwner = bridgeOwner
+    }
+
+    private struct BridgeSource: Hashable {
+        let space: String?
+        let path: [AnyHashable]
+    }
+    private var bridgeSource: BridgeSource { .init(space: model.currentSpaceId, path: model.navigationPath) }
     
     @Namespace private var namespace
     
     var body: some View {
         content
+            .hanlinBridgeHost(bridgeOwner.scene, settingsPlacement: .topInset)
+            .environment(\.pinkhaHanlinBridgeWindowOwner, bridgeOwner)
+            .onChange(of: bridgeSource) { _, _ in bridgeOwner.suspend() }
+            .task(id: bridgeSource) {
+                await bridgeOwner.sourceChanged(in: model)
+            }
             .onAppear {
+                bridgeOwner.mountHub(model)
+                bridgeOwner.recordVisibility(scenePhase == .active)
                 model.keyboardDismiss = keyboardDismiss
                 model.dismissAllPresented = dismissAllPresented
             }
+            .onDisappear { bridgeOwner.hubDidDisappear(model) }
             .onChange(of: model.navigationPath) { model.onPathChange() }
         
             .taskWithMemoryScope { await model.setup() }

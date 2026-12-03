@@ -103,6 +103,14 @@ public final class PinkhaHanlinHostAdapter: HanlinHostIntegration {
         return catalog
     }
 
+    /// Same native read authority used by the current-document tool. This is
+    /// internal to the original router, not a new grant or a consent shortcut.
+    func validateDomainRead(for session: HanlinHostSession) throws {
+        try validate(session)
+        guard session.context.objectReference != nil else { throw HanlinHostError.denied }
+        try access.validateRead(session.context)
+    }
+
     public func execute(_ invocation: HanlinHostInvocation,
                  progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
         let started = Date()
@@ -212,6 +220,12 @@ public final class PinkhaHanlinHostAdapter: HanlinHostIntegration {
     /// Metadata-only, original-context evidence for host reconciliation/testing; no read authority.
     public func receipt(for invocation: HanlinToolInvocationID) -> HanlinHostExecutionResult? {
         calls[invocation]?.receipt
+    }
+
+    /// Only the revoked router's handoff path uses this join. A cancellation
+    /// receipt can precede the native callback's actual completion.
+    func drainNativeReadForHandoff() async {
+        if let original = pendingRead?.race { await original.waitUntilEnded() }
     }
 
     private func validate(_ session: HanlinHostSession) throws {

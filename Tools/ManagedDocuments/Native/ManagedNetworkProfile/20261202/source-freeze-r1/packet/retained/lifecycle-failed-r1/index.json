@@ -1,0 +1,110 @@
+{
+  "schema": "pro02-native-policy-run-custody-v1",
+  "run": "native-r1",
+  "sourceCommit": "0e6879f101e8900af8fc14dcf8f4c5bcf5780889",
+  "result": {
+    "schema": "pro02-bound-native-policy-result-v1",
+    "sourceCommit": "0e6879f101e8900af8fc14dcf8f4c5bcf5780889",
+    "status": "FAILED",
+    "startedAt": "2026-12-02T04:15:00.449440+00:00",
+    "controllerPID": 1801754,
+    "inputSHA256": "70533ed6fee42b7e67f1f1b4a5ec586b8607165e268775f9993046ff7a1fc98a",
+    "runnerSHA256": "2aa88a4c9c5d7a194ad67e01384bb62df3e6d90d7e3881de08bcd6cb090c7012",
+    "sourceManifestSHA256": "32699653a45d6f4080d5db43722c5f0936226acc16acb77f29143b64206bb91e",
+    "goPID": 1801770,
+    "exitCode": 1,
+    "headAfter": "0e6879f101e8900af8fc14dcf8f4c5bcf5780889",
+    "gitStatusAfter": "",
+    "sourceChangedPaths": [],
+    "locksUnchanged": true,
+    "sourceUnchanged": true,
+    "passed": [],
+    "failed": [
+      {
+        "test": "TestBoundManagedReadPolicyLifecycle/legacy-seven-argument-default-off",
+        "package": "github.com/anyproto/any/mobile/android",
+        "seconds": 0.85
+      },
+      {
+        "test": "TestBoundManagedReadPolicyLifecycle",
+        "package": "github.com/anyproto/any/mobile/android",
+        "seconds": 0.89
+      }
+    ],
+    "skipped": [],
+    "packages": [
+      {
+        "Package": "github.com/anyproto/any/mobile/android",
+        "Action": "fail",
+        "Elapsed": 1.295
+      }
+    ],
+    "started": [
+      "TestBoundManagedReadPolicyLifecycle",
+      "TestBoundManagedReadPolicyLifecycle/legacy-seven-argument-default-off"
+    ],
+    "topLevelPassCount": 0,
+    "endedAt": "2026-12-02T04:16:31.561162+00:00",
+    "wallSeconds": 91.1117590470094,
+    "logSHA256": "11547a254ee0ea37a19a3cbf207e483ee3e48ad0af639599b17abeb8eef58856"
+  },
+  "events": [
+    {
+      "Action": "run",
+      "Package": "github.com/anyproto/any/mobile/android",
+      "Test": "TestBoundManagedReadPolicyLifecycle",
+      "Elapsed": null
+    },
+    {
+      "Action": "run",
+      "Package": "github.com/anyproto/any/mobile/android",
+      "Test": "TestBoundManagedReadPolicyLifecycle/legacy-seven-argument-default-off",
+      "Elapsed": null
+    },
+    {
+      "Action": "fail",
+      "Package": "github.com/anyproto/any/mobile/android",
+      "Test": "TestBoundManagedReadPolicyLifecycle/legacy-seven-argument-default-off",
+      "Elapsed": 0.85
+    },
+    {
+      "Action": "fail",
+      "Package": "github.com/anyproto/any/mobile/android",
+      "Test": "TestBoundManagedReadPolicyLifecycle",
+      "Elapsed": 0.89
+    },
+    {
+      "Action": "fail",
+      "Package": "github.com/anyproto/any/mobile/android",
+      "Test": null,
+      "Elapsed": 1.295
+    }
+  ],
+  "files": [
+    {
+      "path": "runner.py",
+      "bytes": 6053,
+      "sha256": "2aa88a4c9c5d7a194ad67e01384bb62df3e6d90d7e3881de08bcd6cb090c7012"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 649350,
+      "sha256": "32699653a45d6f4080d5db43722c5f0936226acc16acb77f29143b64206bb91e"
+    },
+    {
+      "path": "input.json",
+      "bytes": 2711,
+      "sha256": "70533ed6fee42b7e67f1f1b4a5ec586b8607165e268775f9993046ff7a1fc98a"
+    },
+    {
+      "path": "stdout.jsonl",
+      "bytes": 21658,
+      "sha256": "11547a254ee0ea37a19a3cbf207e483ee3e48ad0af639599b17abeb8eef58856"
+    },
+    {
+      "path": "result.json",
+      "bytes": 1533,
+      "sha256": "af2f3c7d07d66602ddb09ef25429bbc77ea47cc80bfd6fb7c0127a95eb20c4a2"
+    }
+  ]
+}

@@ -1103,6 +1103,60 @@ private final class MountedNavigationContext {
 }
 
 extension AnyNativeTextRendererTests {
+    /// The real mounted document owns invalidation. The controlled continuation
+    /// stands for an in-flight consumer read; this is not Native backend or
+    /// Hanlin UI acceptance.
+    func testCapturedSourceReadCannotReviveAfterSelectionRangeOrFocusReentry() async throws {
+        try await withMountedNavigation { context in
+            let model = context.presentation, fixture = context.fixture
+            model.mount(surface: context.controller)
+            await model.load()
+            try await self.requireNavigationRead(context, expected: "XbeforeY")
+            context.container.attachEditor()
+            XCTAssertTrue(context.controller.isForegroundMounted)
+            let blockID = fixture.blockID
+            let originalRange = NSRange(location: 0, length: 1)
+            model.select(blockIDs: [blockID], focusedBlockID: blockID, range: originalRange)
+
+            for focusOnly in [false, true] {
+                let gate = MountedNavigationGate()
+                try gate.arm(after: 0)
+                var admitted: Bool?
+                let pending = Task { @MainActor in
+                    do {
+                        try await gate.pass(after: 0)
+                        admitted = true
+                    } catch {
+                        admitted = false
+                    }
+                }
+                context.explicitLoads.append(pending)
+                defer { gate.release() }
+                try await self.waitForMountedRefresh(fixture) { gate.isHeld }
+                try model.installSourceInvalidator { gate.release(rejectFurtherReads: true) }
+                let originalOwner = model.mountedOwnerID
+                let originalRevision = model.contentRevision
+
+                model.select(blockIDs: [blockID], focusedBlockID: blockID, range: originalRange)
+                XCTAssertTrue(gate.isHeld, "Repeating an unchanged selection must not retire its consumer")
+                model.select(blockIDs: [blockID], focusedBlockID: focusOnly ? nil : blockID,
+                    range: focusOnly ? originalRange : NSRange(location: 2, length: 1))
+                model.select(blockIDs: [blockID], focusedBlockID: blockID, range: originalRange)
+
+                XCTAssertEqual(model.mountedOwnerID, originalOwner)
+                XCTAssertEqual(model.contentRevision, originalRevision)
+                XCTAssertEqual(model.selectedBlockIDs, [blockID])
+                XCTAssertEqual(model.focusedBlockID, blockID)
+                XCTAssertEqual(model.selectedTextRange, originalRange)
+                XCTAssertFalse(gate.isHeld, "Returning to the same selection must not revive an old source read")
+                gate.release()
+                await pending.value
+                XCTAssertEqual(admitted, false, "The original source invalidator must reject the suspended read")
+            }
+            XCTAssertEqual(fixture.navigationWriteCount, 0)
+        }
+    }
+
     /// The container suppresses appearance forwarding so automatic
     /// viewDidAppear/load cannot hide a missing didBecomeActive consumer hook.
     /// The tested predicate still comes from the actual controller/window/scene.

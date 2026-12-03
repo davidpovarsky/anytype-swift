@@ -8,20 +8,6 @@ import AnyLib
 #endif
 import PinkhaAnyEngine
 
-public enum AnyEmbeddedRuntimeError: Error, Equatable, Sendable {
-    case invalidConfiguration
-    case alreadyRunning
-    case allocationFailed
-    case randomGenerationFailed(Int32)
-    case startFailed(code: Int32, message: String)
-    case invalidBoundAddress
-    case invalidBoundNetwork
-    case unexpectedVersion
-    case notRunning
-    case controlBusy
-    case controlHTTPStatus(Int)
-    case sessionChanged
-}
 
 /// Selects the native code contract, independently of which network is used.
 /// A native application explicitly requests its linked, qualified application build.
@@ -30,16 +16,44 @@ public enum AnyEmbeddedBuild: String, Sendable, Codable {
     case pinkhaNativeV1
     #if PINKHA_DUAL_ENGINE_RUNTIME
     case pinkhaUnifiedV1
+    #if PINKHA_MANAGED_COMPLETE_RICH_RUNTIME
+    case pinkhaUnifiedManagedCompleteRichV1
+    #endif
+    #if PINKHA_MANAGED_COMPLETE_RUNTIME
+    case pinkhaUnifiedManagedCompleteV1
+    #endif
+    #if PINKHA_MANAGED_NETWORK_RUNTIME
+    case pinkhaUnifiedManagedNetworkV1
+    #endif
+    #if PINKHA_MANAGED_STRUCTURAL_RUNTIME
+    case pinkhaUnifiedManagedStructuralV1
+    #endif
+    #if PINKHA_MANAGED_SOURCE_RUNTIME
+    case pinkhaUnifiedManagedSourceV1
+    #endif
     #endif
     case pinkhaPreparedMigrationCandidateV1
     case pinkhaPreparedInlineMigrationCandidateV1
     case pinkhaPreparedFileMigrationCandidateV1
     case pinkhaPreparedComponentsCandidateV1
     case pinkhaPreparedComponentsCandidateV2
+    case pinkhaManagedDocumentCandidateV1
 
     public static var linked: Self {
-        #if PINKHA_DUAL_ENGINE_RUNTIME
+        #if PINKHA_MANAGED_COMPLETE_RICH_RUNTIME
+        return .pinkhaUnifiedManagedCompleteRichV1
+        #elseif PINKHA_MANAGED_COMPLETE_RUNTIME
+        return .pinkhaUnifiedManagedCompleteV1
+        #elseif PINKHA_MANAGED_NETWORK_RUNTIME
+        return .pinkhaUnifiedManagedNetworkV1
+        #elseif PINKHA_MANAGED_STRUCTURAL_RUNTIME
+        return .pinkhaUnifiedManagedStructuralV1
+        #elseif PINKHA_MANAGED_SOURCE_RUNTIME
+        return .pinkhaUnifiedManagedSourceV1
+        #elseif PINKHA_DUAL_ENGINE_RUNTIME
         return .pinkhaUnifiedV1
+        #elseif PINKHA_MANAGED_DOCUMENT_RUNTIME
+        return .pinkhaManagedDocumentCandidateV1
         #elseif PINKHA_PREPARED_COMPONENTS_V2_RUNTIME
         return .pinkhaPreparedComponentsCandidateV2
         #elseif PINKHA_PREPARED_COMPONENTS_RUNTIME
@@ -62,6 +76,21 @@ public enum AnyEmbeddedBuild: String, Sendable, Codable {
         case .pinkhaNativeV1: return true
         #if PINKHA_DUAL_ENGINE_RUNTIME
         case .pinkhaUnifiedV1: return true
+        #if PINKHA_MANAGED_COMPLETE_RICH_RUNTIME
+        case .pinkhaUnifiedManagedCompleteRichV1: return true
+        #endif
+        #if PINKHA_MANAGED_COMPLETE_RUNTIME
+        case .pinkhaUnifiedManagedCompleteV1: return true
+        #endif
+        #if PINKHA_MANAGED_NETWORK_RUNTIME
+        case .pinkhaUnifiedManagedNetworkV1: return true
+        #endif
+        #if PINKHA_MANAGED_STRUCTURAL_RUNTIME
+        case .pinkhaUnifiedManagedStructuralV1: return true
+        #endif
+        #if PINKHA_MANAGED_SOURCE_RUNTIME
+        case .pinkhaUnifiedManagedSourceV1: return true
+        #endif
         #endif
         default: return false
         }
@@ -73,12 +102,33 @@ public enum AnyEmbeddedBuild: String, Sendable, Codable {
         case .pinkhaNativeV1: return "any v0.5.0-pinkha.1 "
         #if PINKHA_DUAL_ENGINE_RUNTIME
         case .pinkhaUnifiedV1: return "any " + PinkhaUnifiedRuntimeProfile.anyVersion + " "
+        #if PINKHA_MANAGED_COMPLETE_RICH_RUNTIME
+        case .pinkhaUnifiedManagedCompleteRichV1:
+            return "any " + PinkhaUnifiedManagedCompleteRichRuntimeProfile.anyVersion + " "
+        #endif
+        #if PINKHA_MANAGED_COMPLETE_RUNTIME
+        case .pinkhaUnifiedManagedCompleteV1:
+            return "any " + PinkhaUnifiedManagedCompleteRuntimeProfile.anyVersion + " "
+        #endif
+        #if PINKHA_MANAGED_NETWORK_RUNTIME
+        case .pinkhaUnifiedManagedNetworkV1:
+            return "any " + PinkhaUnifiedManagedNetworkRuntimeProfile.anyVersion + " "
+        #endif
+        #if PINKHA_MANAGED_STRUCTURAL_RUNTIME
+        case .pinkhaUnifiedManagedStructuralV1:
+            return "any " + PinkhaUnifiedManagedStructuralRuntimeProfile.anyVersion + " "
+        #endif
+        #if PINKHA_MANAGED_SOURCE_RUNTIME
+        case .pinkhaUnifiedManagedSourceV1:
+            return "any " + PinkhaUnifiedManagedSourceRuntimeProfile.anyVersion + " "
+        #endif
         #endif
         case .pinkhaPreparedMigrationCandidateV1: return "any v0.5.0-pinkha.prepared.1 "
         case .pinkhaPreparedInlineMigrationCandidateV1: return "any v0.5.0-pinkha.prepared.inline.1 "
         case .pinkhaPreparedFileMigrationCandidateV1: return "any v0.5.0-pinkha.prepared.file.1 "
         case .pinkhaPreparedComponentsCandidateV1: return "any v0.5.0-pinkha.prepared.components.1 "
         case .pinkhaPreparedComponentsCandidateV2: return "any v0.5.0-pinkha.prepared.components.2 "
+        case .pinkhaManagedDocumentCandidateV1: return "any v0.5.0-pinkha.managed.1 "
         }
     }
 }
@@ -142,6 +192,9 @@ public struct AnyEmbeddedSession: Sendable, CustomStringConvertible, CustomDebug
     /// Resolved by the native parser and captured with this exact successful boot.
     /// Use this independent expectation when admitting an HTTP account/run binding.
     public let expectedNetworkID: String
+    /// The configured policy captured by this successful start. This is neither
+    /// a peer negotiation receipt nor a remote replication acknowledgement.
+    public let managedReadPolicy: AnyEmbeddedManagedReadPolicy
     private let controlToken: String
 
     public enum ControlOperation: Sendable {
@@ -150,10 +203,12 @@ public struct AnyEmbeddedSession: Sendable, CustomStringConvertible, CustomDebug
         case shutdown
     }
 
-    fileprivate init(baseURL: URL, engineVersion: String, expectedNetworkID: String, controlToken: String) {
+    fileprivate init(baseURL: URL, engineVersion: String, expectedNetworkID: String,
+                     managedReadPolicy: AnyEmbeddedManagedReadPolicy, controlToken: String) {
         self.baseURL = baseURL
         self.engineVersion = engineVersion
         self.expectedNetworkID = expectedNetworkID
+        self.managedReadPolicy = managedReadPolicy
         self.controlToken = controlToken
         self.generation = UUID()
     }
@@ -199,6 +254,7 @@ public struct AnyEmbeddedSession: Sendable, CustomStringConvertible, CustomDebug
 /// This is a real iOS embedded runtime binding, not the application's backend switch.
 public actor AnyEmbeddedRuntime {
     public static let shared = AnyEmbeddedRuntime()
+    private var storeLease: AnyManagedInteropLease?
     private var active: AnyEmbeddedSession?
     private var controlGeneration: UUID?
     private init() {}
@@ -206,11 +262,21 @@ public actor AnyEmbeddedRuntime {
     public func currentSession() -> AnyEmbeddedSession? { active }
 
     public func start(dataDirectory: URL, network: AnyEmbeddedNetwork, build: AnyEmbeddedBuild = .upstreamV050) throws -> AnyEmbeddedSession {
-        guard active == nil else { throw AnyEmbeddedRuntimeError.alreadyRunning }
+        try start(dataDirectory: dataDirectory, network: network, build: build, managedReadPolicy: .disabled)
+    }
+
+    /// Additive explicit policy intake. Unsupported linked artifacts refuse
+    /// before the shared-store lease, native reservation or listener is opened.
+    /// There is no fallback to the original seven-input entry for an opt-in.
+    public func start(dataDirectory: URL, network: AnyEmbeddedNetwork,
+                      build: AnyEmbeddedBuild = .upstreamV050,
+                      managedReadPolicy: AnyEmbeddedManagedReadPolicy) throws -> AnyEmbeddedSession {
+        guard active == nil, storeLease == nil else { throw AnyEmbeddedRuntimeError.alreadyRunning }
         guard dataDirectory.isFileURL, dataDirectory.path.hasPrefix("/"),
               dataDirectory.path != "/" else {
             throw AnyEmbeddedRuntimeError.invalidConfiguration
         }
+        try build.requireManagedReadPolicy(managedReadPolicy)
         let (nodeconf, pushPeer, pushAddresses) = try network.arguments
         #if PINKHA_DUAL_ENGINE_RUNTIME
         let version = PinkhaAnyEmbeddedBridge.version()
@@ -235,10 +301,26 @@ public actor AnyEmbeddedRuntime {
         guard strings.allSatisfy({ !$0.utf8.contains(0) }) else {
             throw AnyEmbeddedRuntimeError.invalidConfiguration
         }
+        let lease = try AnyManagedInteropDirectory.leaseIfShared(dataDirectory)
         #if PINKHA_DUAL_ENGINE_RUNTIME
-        guard let result = PinkhaAnyEmbeddedBridge.startBound(dataDirectory: strings[0],
-            listenAddress: strings[1], nodeConfiguration: strings[2], pushPeerID: strings[3],
-            pushAddresses: strings[4], mode: strings[5], controlToken: strings[6]) else {
+        let started: PinkhaAnyEmbeddedBridge.BoundStartResult?
+        switch managedReadPolicy {
+        case .disabled:
+            started = PinkhaAnyEmbeddedBridge.startBound(dataDirectory: strings[0],
+                listenAddress: strings[1], nodeConfiguration: strings[2], pushPeerID: strings[3],
+                pushAddresses: strings[4], mode: strings[5], controlToken: strings[6])
+        case .accountACLv1:
+            #if PINKHA_MANAGED_NETWORK_RUNTIME
+            started = PinkhaAnyEmbeddedBridge.startBoundWithManagedReadPolicy(dataDirectory: strings[0],
+                listenAddress: strings[1], nodeConfiguration: strings[2], pushPeerID: strings[3],
+                pushAddresses: strings[4], mode: strings[5], controlToken: strings[6],
+                managedReadPolicy: managedReadPolicy.rawValue)
+            #else
+            // The earlier preflight refuses this selection before a lease.
+            throw AnyEmbeddedRuntimeError.unsupportedManagedReadPolicy
+            #endif
+        }
+        guard let result = started else {
             throw AnyEmbeddedRuntimeError.allocationFailed
         }
         guard result.code == 0 else {
@@ -274,7 +356,8 @@ public actor AnyEmbeddedRuntime {
             throw AnyEmbeddedRuntimeError.invalidBoundNetwork
         }
         let session = AnyEmbeddedSession(baseURL: url, engineVersion: version,
-            expectedNetworkID: expectedNetworkID, controlToken: token)
+            expectedNetworkID: expectedNetworkID, managedReadPolicy: managedReadPolicy, controlToken: token)
+        storeLease = lease
         active = session
         AnyRuntimeEmergencyRegistry.shared.install(session.generation)
         return session
@@ -319,6 +402,7 @@ public actor AnyEmbeddedRuntime {
         AnyRuntimeEmergencyRegistry.shared.clear(active.generation)
         anyNativeStop()
         self.active = nil
+        storeLease = nil
     }
 
     /// Await this while time remains in a background task. The main app's
@@ -329,7 +413,17 @@ public actor AnyEmbeddedRuntime {
         AnyRuntimeEmergencyRegistry.shared.clear(active.generation)
         anyNativeStopNow()
         self.active = nil
+        if storeLease != nil {
+            // StopNow only signals native cancellation. A different process may
+            // acquire this database only after its native teardown really ends.
+            Task.detached {
+                anyNativeStop()
+                await self.didDrainSharedStore()
+            }
+        }
     }
+
+    private func didDrainSharedStore() { storeLease = nil }
 
     private static func read<T>(_ value: inout T) -> String {
         withUnsafePointer(to: &value) { pointer in

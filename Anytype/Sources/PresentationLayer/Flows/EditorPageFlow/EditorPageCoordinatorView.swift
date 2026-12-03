@@ -5,6 +5,9 @@ import AnytypeCore
 struct EditorPageCoordinatorView: View {
 
     @State private var model: EditorPageCoordinatorViewModel
+    @State private var torahHanlinOwner = TorahEditorNativeHanlinOwner()
+    @Environment(\.pinkhaHanlinRouteOwner) private var hanlinRouteOwner
+    @Environment(\.pinkhaHanlinBridgeWindowOwner) private var hanlinBridgeWindowOwner
     @Environment(\.pageNavigation) private var pageNavigation
     @Environment(\.dismiss) private var dismiss
 
@@ -17,10 +20,15 @@ struct EditorPageCoordinatorView: View {
             data: model.data,
             output: model,
             showHeader: model.showHeader,
-            torahSession: model.torahSession
+            torahSession: model.torahSession,
+            onNativeEditorChange: { editor in
+                torahHanlinOwner.attach(editor: editor, session: model.torahSession, routeOwner: hanlinRouteOwner)
+                hanlinBridgeWindowOwner?.attachSource(editor: editor, owner: torahHanlinOwner, route: hanlinRouteOwner)
+            }
         )
             .ignoresSafeArea()
-            .torahEditorHost(session: model.torahSession)
+            .torahEditorHost(session: model.torahSession, ai: torahHanlinOwner.capability,
+                onInspectorDidDismiss: { torahHanlinOwner.containingSurfaceDidDismiss() })
             .onAppear {
                 model.pageNavigation = pageNavigation
             }

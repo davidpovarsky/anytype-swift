@@ -26,7 +26,7 @@ public struct AnyNativeCreationIdentity: Codable, Equatable, Sendable {
     public init(workspace: AnyTorahWorkspace, mutationID: String,
                 kind: String, fingerprint: String) throws {
         guard Self.isHex(mutationID, count: 32), Self.isHex(fingerprint, count: 64),
-              ["object", "editorBlock", "fileAttachment"].contains(kind) else { throw AnyNativeCreationError.invalidIntent }
+              ["object", "editorBlock", "fileAttachment", "managedDocumentWorkflow", "managedDocumentNativeV2"].contains(kind) else { throw AnyNativeCreationError.invalidIntent }
         self.workspace = workspace; self.mutationID = mutationID
         self.kind = kind; self.fingerprint = fingerprint
     }
@@ -49,6 +49,8 @@ public struct AnyNativeObjectCreationIntent: Codable, Equatable, Sendable {
     public let collections: [String]
     public let initialProperties: AnyJSON
     public let bookmarkDefinitionFrame: String?
+    /// Explicit consent to server-readable content. Nil preserves the legacy encrypted intent.
+    public let managedPlaintext: Bool?
     public let fingerprint: String
     public var identity: AnyNativeCreationIdentity {
         // Every field is checked at construction/decoding.
@@ -56,7 +58,7 @@ public struct AnyNativeObjectCreationIntent: Codable, Equatable, Sendable {
     }
     public init(workspace: AnyTorahWorkspace, mutationID: String, typeID: String,
                 collections: [String] = [], initialProperties: AnyJSON,
-                bookmarkDefinitionFrame: String? = nil) throws {
+                bookmarkDefinitionFrame: String? = nil, managedPlaintext: Bool = false) throws {
         guard AnyNativeCreationIdentity.isHex(mutationID, count: 32),
               AnyEditorBlock.validID(typeID), collections.count <= 128,
               collections.allSatisfy(AnyEditorBlock.validID),
@@ -66,6 +68,13 @@ public struct AnyNativeObjectCreationIntent: Codable, Equatable, Sendable {
               initialProperties["any"]?["type"] == nil,
               initialProperties["any"]?["collections"] == nil else {
             throw AnyNativeCreationError.invalidIntent
+        }
+        if managedPlaintext {
+            guard typeID == "page", collections.isEmpty, bookmarkDefinitionFrame == nil,
+                  groups.keys.allSatisfy({ $0 == "any" }),
+                  (groups["any"]?.object ?? [:]).allSatisfy({ $0.key == "name" && $0.value.string != nil }) else {
+                throw AnyNativeCreationError.invalidIntent
+            }
         }
         if let bookmarkDefinitionFrame {
             try AnyNativeBookmarkCreationFrame.validateToken(bookmarkDefinitionFrame)
@@ -78,21 +87,23 @@ public struct AnyNativeObjectCreationIntent: Codable, Equatable, Sendable {
         // intent has a separate domain and freezes the exact opaque condition;
         // a fresh definition read can never silently replace this intent.
         var canonicalFields: [String: AnyJSON] = [
-            "domain": .string(bookmarkDefinitionFrame == nil
-                ? "pinkha-any-object-intent/v1" : "pinkha-any-object-intent/bookmark-v1"),
+            "domain": .string(managedPlaintext ? "pinkha-any-object-intent/managed-v1" : (bookmarkDefinitionFrame == nil
+                ? "pinkha-any-object-intent/v1" : "pinkha-any-object-intent/bookmark-v1")),
             "account": .string(workspace.accountID), "space": .string(workspace.spaceID),
             "mutationID": .string(mutationID), "type": .string(typeID),
             "collections": .array(collections.map(AnyJSON.string)), "properties": initialProperties]
         if let bookmarkDefinitionFrame {
             canonicalFields["bookmarkDefinitionFrame"] = .string(bookmarkDefinitionFrame)
         }
+        if managedPlaintext { canonicalFields["managedPlaintext"] = .bool(true) }
         self.fingerprint = AnyContentDigest.sha256(try AnyHostCanonical.bytes(.object(canonicalFields)))
         self.workspace = workspace; self.mutationID = mutationID; self.typeID = typeID
         self.collections = collections; self.initialProperties = initialProperties
         self.bookmarkDefinitionFrame = bookmarkDefinitionFrame
+        self.managedPlaintext = managedPlaintext ? true : nil
     }
     private enum CodingKeys: String, CodingKey {
-        case workspace, mutationID, typeID, collections, initialProperties, fingerprint, bookmarkDefinitionFrame
+        case workspace, mutationID, typeID, collections, initialProperties, fingerprint, bookmarkDefinitionFrame, managedPlaintext
     }
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -101,7 +112,8 @@ public struct AnyNativeObjectCreationIntent: Codable, Equatable, Sendable {
             typeID: c.decode(String.self, forKey: .typeID),
             collections: c.decode([String].self, forKey: .collections),
             initialProperties: c.decode(AnyJSON.self, forKey: .initialProperties),
-            bookmarkDefinitionFrame: c.decodeIfPresent(String.self, forKey: .bookmarkDefinitionFrame))
+            bookmarkDefinitionFrame: c.decodeIfPresent(String.self, forKey: .bookmarkDefinitionFrame),
+            managedPlaintext: c.decodeIfPresent(Bool.self, forKey: .managedPlaintext) ?? false)
         guard try c.decode(String.self, forKey: .fingerprint) == fingerprint else {
             throw AnyNativeCreationError.contentConflict
         }
@@ -110,6 +122,7 @@ public struct AnyNativeObjectCreationIntent: Codable, Equatable, Sendable {
         var fields: [String: AnyJSON] = ["type": .string(typeID),
             "collections": .array(collections.map(AnyJSON.string)), "initialProperties": initialProperties]
         if let bookmarkDefinitionFrame { fields["bookmarkDefinitionFrame"] = .string(bookmarkDefinitionFrame) }
+        if managedPlaintext == true { fields["managedPlaintext"] = .bool(true) }
         return .object(fields)
     }
 }
@@ -155,6 +168,7 @@ public actor AnyNativeObjectCreator {
     private let dispatch: @Sendable (AnyNativeObjectCreationIntent, @escaping @Sendable () async throws -> Void) async throws -> String
     private let inspect: @Sendable (String) async throws -> AnyJSON
     private let validateContract: @Sendable (AnyNativeObjectCreationIntent) async throws -> Void
+    private let validateManagedStorage: @Sendable (String) async throws -> Void
     private let bookmarkCreationFrameFactory: (@Sendable () throws -> AnyNativeBookmarkCreationFrameReader)?
     private let fileAttachmentFactory: (@Sendable () throws -> AnyNativeFileAttachmentCreator)?
 
@@ -178,10 +192,21 @@ public actor AnyNativeObjectCreator {
                   value["currentWriterObjectCreate"]?.integer == 1 else {
                 throw AnyEngineError.incompatibleSchema("current-writer native object creation unavailable")
             }
+            if intent.managedPlaintext == true, value["managedPlaintextDocuments"]?.integer != 1 {
+                throw AnyEngineError.incompatibleSchema("managed plaintext documents unavailable")
+            }
             if intent.bookmarkDefinitionFrame != nil {
                 guard value["nativeBookmarkObjectCreate"]?.integer == 1 else {
                     throw AnyEngineError.incompatibleSchema("native Bookmark definition condition unavailable")
                 }
+            }
+        }
+        self.validateManagedStorage = { id in
+            let value = try await client.requestJSON(method: "GET",
+                path: ["v1", "spaces", workspace.spaceID, "pinkha", "managed-documents", id])
+            guard value["objectId"]?.string == id, value["spaceId"]?.string == workspace.spaceID,
+                  value["managedPlaintext"]?.bool == true else {
+                throw AnyNativeCreationError.createdObjectIncomplete(id)
             }
         }
         self.dispatch = { intent, authorize in
@@ -207,9 +232,13 @@ public actor AnyNativeObjectCreator {
     init(workspace: AnyTorahWorkspace, journal: any AnyNativeCreationJournaling,
          dispatch: @escaping @Sendable (AnyNativeObjectCreationIntent, @escaping @Sendable () async throws -> Void) async throws -> String,
          inspect: @escaping @Sendable (String) async throws -> AnyJSON,
-         validateContract: @escaping @Sendable () async throws -> Void = {}) {
+         validateContract: @escaping @Sendable () async throws -> Void = {},
+         validateManagedStorage: @escaping @Sendable (String) async throws -> Void = { id in
+             throw AnyNativeCreationError.createdObjectIncomplete(id)
+         }) {
         self.workspace = workspace; self.journal = journal; self.dispatch = dispatch; self.inspect = inspect
         self.validateContract = { _ in try await validateContract() }
+        self.validateManagedStorage = validateManagedStorage
         self.bookmarkCreationFrameFactory = nil
         self.fileAttachmentFactory = nil
     }
@@ -241,6 +270,43 @@ public actor AnyNativeObjectCreator {
         authorize: @escaping @Sendable () async throws -> Void,
         onNativeConfirmed: @escaping @Sendable (String) async throws -> Void = { _ in }
     ) async throws -> String {
+        try await ensureObjectUsing(intent, authorize: authorize, onNativeConfirmed: onNativeConfirmed,
+            dispatch: dispatch, inspect: inspect, validateContract: validateContract,
+            validateManagedStorage: validateManagedStorage)
+    }
+
+    /// The product workspace reuses this creator and journal. Only the HTTP
+    /// backend changes to the exact captured account/run's dedicated routes.
+    func ensureManagedObject(_ intent: AnyNativeObjectCreationIntent,
+        transport: AnyManagedDocumentTransport,
+        authorize: @escaping @Sendable () async throws -> Void,
+        onNativeConfirmed: @escaping @Sendable (String) async throws -> Void = { _ in }
+    ) async throws -> String {
+        try transport.requireWorkspace(workspace)
+        guard intent.managedPlaintext == true else { throw AnyNativeCreationError.invalidIntent }
+        return try await ensureObjectUsing(intent, authorize: authorize, onNativeConfirmed: onNativeConfirmed,
+            dispatch: { intent, authorize in
+                let value = try await transport.boundRequest(method: "POST", suffix: [],
+                    body: intent.body, authorize: authorize)
+                let id = try value.requireString("objectId")
+                guard AnyManagedDocumentTransport.validComponent(id) else {
+                    throw AnyNativeCreationError.writeUncertain
+                }
+                return id
+            },
+            inspect: { id in try await transport.managedObjectRecord(id: id, authorize: authorize) },
+            validateContract: { _ in try await transport.validate() },
+            validateManagedStorage: { id in try await transport.requireManagedObject(id: id, authorize: authorize) })
+    }
+
+    private func ensureObjectUsing(_ intent: AnyNativeObjectCreationIntent,
+        authorize: @escaping @Sendable () async throws -> Void,
+        onNativeConfirmed: @escaping @Sendable (String) async throws -> Void,
+        dispatch: @escaping @Sendable (AnyNativeObjectCreationIntent, @escaping @Sendable () async throws -> Void) async throws -> String,
+        inspect: @escaping @Sendable (String) async throws -> AnyJSON,
+        validateContract: @escaping @Sendable (AnyNativeObjectCreationIntent) async throws -> Void,
+        validateManagedStorage: @escaping @Sendable (String) async throws -> Void
+    ) async throws -> String {
         guard intent.workspace == workspace else { throw AnyHostError.wrongWorkspace }
         try Task.checkCancellation()
         try await authorize()
@@ -252,6 +318,7 @@ public actor AnyNativeObjectCreator {
             throw AnyNativeCreationError.writeUncertain
         }
         let journal = journal, dispatch = dispatch, inspect = inspect
+        let validateManagedStorage = validateManagedStorage
         // Await this worker even if the caller is cancelled. Its session lease
         // must not drain until the original native/SDK receipts are persisted.
         let fence = AnyCreationDispatchFence()
@@ -301,6 +368,10 @@ public actor AnyNativeObjectCreator {
                   !collections.contains(.string("bin")),
                   Set(intent.collections).isSubset(of: Set(collections.compactMap(\.string))) else {
                 throw AnyNativeCreationError.createdObjectIncomplete(id)
+            }
+            if intent.managedPlaintext == true {
+                do { try await validateManagedStorage(id) }
+                catch { throw AnyNativeCreationError.createdObjectIncomplete(id) }
             }
             if case .created = state {
                 guard Self.containsExpected(record, expected: intent.initialProperties) else {

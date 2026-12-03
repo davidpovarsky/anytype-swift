@@ -17,10 +17,13 @@ enum PinkhaAuthoringCoordinator {
     static var menuTitle: String { PinkhaAuthoringStrings.text("כתיבה ולימוד", "Writing & study") }
 
     static func present(from editor: EditorPageController, pageNavigation: PageNavigation? = nil) {
-        guard editor.presentedViewController == nil, editor.viewIfLoaded?.window != nil,
+        guard editor.presentedViewController == nil,
+              let windowID = editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier,
+              !windowID.isEmpty,
               let model = editor.viewModel, model.document.isOpened,
               model.document.mode.isHandling else { return }
-        let controller = PinkhaAuthoringController(editor: editor)
+        let pageNavigation = pageNavigation ?? editor.pinkhaAuthoringHost?.pageNavigation
+        let controller = PinkhaAuthoringController(editor: editor, windowID: windowID)
         // End native editing through its existing delegate. Snapshot generation
         // still refuses a visible text/native-model mismatch; this is not an ack.
         editor.view.endEditing(true)
@@ -94,12 +97,14 @@ final class PinkhaAuthoringController: ObservableObject {
     private weak var originalModel: (any EditorPageViewModelProtocol)?
     private let accountStorage: any BasicUserInfoStorageProtocol
     private let accountID: String
+    private let windowID: String
     private let excerpt: SelectedExcerpt?
     private let blockIDAtEntry: String?
     private let associations = AnytypeTorahAssociationRepository()
 
-    init(editor: EditorPageController) {
+    init(editor: EditorPageController, windowID: String) {
         self.editor = editor
+        self.windowID = windowID
         let model = editor.viewModel!
         originalModel = model
         document = model.document
@@ -124,27 +129,34 @@ final class PinkhaAuthoringController: ObservableObject {
         let originalAccount = accountStorage
         let originalAccountID = accountID
         let originalOwner = nativeOwner
-        sidebar = PinkhaAuthoringSidebarModel(document: model.document, accountID: accountID,
-            windowID: editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier ?? UUID().uuidString,
-            jump: { [weak editor, weak model] blockID in
-                func isCurrent() -> Bool {
-                    guard let editor, let model, editor.viewModel === model,
-                          model.document === originalDocument, originalDocument.isOpened,
-                          originalDocument.mode.isHandling, editor.viewIfLoaded?.window != nil,
-                          !originalAccountID.isEmpty, originalAccount.usersId == originalAccountID,
-                          originalDocument.infoContainer.get(id: blockID) != nil else { return false }
-                    if let originalOwner {
-                        guard model.pinkhaOriginalWriteOwner === originalOwner,
-                              (try? originalOwner.validateDocument(originalDocument)) != nil else { return false }
+        let isOriginalContextCurrent: () -> Bool = { [weak editor, weak model] in
+            guard let editor, let model, editor.viewModel === model,
+                  model.document === originalDocument, originalDocument.isOpened,
+                  originalDocument.mode.isHandling,
+                  editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == windowID,
+                  !originalAccountID.isEmpty, originalAccount.usersId == originalAccountID else { return false }
+            if let originalOwner {
+                guard model.pinkhaOriginalWriteOwner === originalOwner,
+                      (try? originalOwner.validateDocument(originalDocument)) != nil else { return false }
+            }
+            return true
+        }
+        if let mountedSidebar = editor.pinkhaAuthoringHost?.sidebar {
+            sidebar = mountedSidebar
+        } else {
+            sidebar = PinkhaAuthoringSidebarModel(document: model.document, accountID: accountID,
+                windowID: windowID, isCurrent: isOriginalContextCurrent,
+                canNavigate: { originalDocument.infoContainer.get(id: $0) != nil },
+                jump: { [weak editor] blockID in
+                    guard isOriginalContextCurrent(), let editor,
+                          originalDocument.infoContainer.get(id: blockID) != nil else { return }
+                    editor.dismiss(animated: true) { [weak editor] in
+                        guard isOriginalContextCurrent(),
+                              originalDocument.infoContainer.get(id: blockID) != nil else { return }
+                        editor?.revealBlock(blockId: blockID)
                     }
-                    return true
-                }
-                guard isCurrent(), let editor else { return }
-                editor.dismiss(animated: true) { [weak editor] in
-                    guard isCurrent() else { return }
-                    editor?.revealBlock(blockId: blockID)
-                }
-            })
+                })
+        }
     }
 
     var selectedBlockID: String? {
@@ -158,7 +170,8 @@ final class PinkhaAuthoringController: ObservableObject {
     func authorizeRead() throws {
         try Task.checkCancellation()
         guard let editor, let originalModel, editor.viewModel === originalModel,
-              editor.viewIfLoaded?.window != nil, originalModel.document === document,
+              editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == windowID,
+              originalModel.document === document,
               !accountID.isEmpty, accountStorage.usersId == accountID,
               document.isOpened, document.mode.isHandling, document.details?.isDeleted != true else {
             throw Failure.staleDocument
@@ -183,7 +196,8 @@ final class PinkhaAuthoringController: ObservableObject {
         guard (try? authorizeRead()) != nil, let excerpt, let input = excerpt.input,
               input.markedTextRange == nil, input.selectedRange == excerpt.range,
               input.textStorage.string.utf8.elementsEqual(excerpt.text.utf8),
-              document.infoContainer.get(id: excerpt.block.id) == excerpt.block,
+              let nativeBlock = document.infoContainer.get(id: excerpt.block.id), nativeBlock == excerpt.block,
+              nativeBlock.textContent?.text.utf8.elementsEqual(excerpt.text.utf8) == true,
               let editor, Self.blockID(input: input, editor: editor) == excerpt.block.id,
               input.window === editor.viewIfLoaded?.window else { return nil }
 #if PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 && PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1
@@ -282,6 +296,14 @@ final class PinkhaAuthoringController: ObservableObject {
 
     func showOriginalLibrary() {
         performAfterDismiss { [self] in editor?.viewModel.showWidgets() }
+    }
+
+    /// The mounted host retains the original Library navigation and scene state.
+    /// A detached tools sheet falls back to its existing modal outline.
+    func showInlineSidebar() -> Bool {
+        guard let host = editor?.pinkhaAuthoringHost, host.pageNavigation != nil else { return false }
+        performAfterDismiss { [weak host] in host?.showSidebar() }
+        return true
     }
 
     func linkExistingWriting() {
@@ -463,6 +485,7 @@ private struct PinkhaAuthoringWorkspaceView: View {
 
     private func item(_ destination: PinkhaAuthoringDestination, _ he: String, _ en: String, _ image: String) -> some View {
         Button {
+            if destination == .sidebar, controller.showInlineSidebar() { return }
             if destination == .research {
                 do { research = try controller.researchModel() }
                 catch { controller.message = PinkhaAuthoringMessages.message(for: error); return }

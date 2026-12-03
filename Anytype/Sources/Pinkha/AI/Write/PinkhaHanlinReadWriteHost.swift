@@ -14,6 +14,7 @@ final class PinkhaHanlinReadWriteHost: HanlinHostCancellationDrainSource {
     private let write: PinkhaHanlinCreateBinding?
     private let saveMessage: PinkhaHanlinSaveBinding?
     private let installation: PinkhaHanlinHeartWriteInstallation?
+    private let externalReadAccess: PinkhaHanlinNativeAccess?
 
     static func make(presenter: UIViewController, routeOwner: SpaceHubCoordinatorViewModel,
                      conversationID: UUID, locale: Locale = .autoupdatingCurrent) throws -> PinkhaHanlinReadWriteHost {
@@ -24,10 +25,27 @@ final class PinkhaHanlinReadWriteHost: HanlinHostCancellationDrainSource {
 
     private init(read: PinkhaHanlinHostAdapter, session: HanlinHostSession,
                  installation: PinkhaHanlinHeartWriteInstallation?,
-                 write: PinkhaHanlinCreateBinding?, saveMessage: PinkhaHanlinSaveBinding?) throws {
+                 write: PinkhaHanlinCreateBinding?, saveMessage: PinkhaHanlinSaveBinding?,
+                 externalReadAccess: PinkhaHanlinNativeAccess? = nil) throws {
         self.session = session; self.installation = installation
         self.write = write; self.saveMessage = saveMessage
+        self.externalReadAccess = externalReadAccess
         self.router = try .init(read: read, session: session, write: write, saveMessage: saveMessage)
+    }
+
+    /// A dedicated fresh ORIGINAL session for the receiving window. This has
+    /// the existing source projector, consent and router, with NO write/save
+    /// installation. Local modal/embedded presentation gates are unchanged.
+    static func makeForExternalRead(presenter: EditorPageController,
+        routeOwner: SpaceHubCoordinatorViewModel, conversationID: UUID,
+        mount: PinkhaHanlinNativeAccess.ExternalReadMount,
+        locale: Locale = .autoupdatingCurrent) throws -> PinkhaHanlinReadWriteHost {
+        let access = try PinkhaHanlinNativeAccess(presenter: presenter, routeOwner: routeOwner,
+            conversationID: conversationID, locale: locale, externalReadMount: mount)
+        do {
+            return try .init(read: PinkhaHanlinHostAdapter(access: access), session: access.session,
+                installation: nil, write: nil, saveMessage: nil, externalReadAccess: access)
+        } catch { access.invalidate(); throw error }
     }
 
     private static func make(context: PinkhaHanlinCreatePageContext,
@@ -76,6 +94,21 @@ final class PinkhaHanlinReadWriteHost: HanlinHostCancellationDrainSource {
     }
     #endif
 
+    /// Original source lifetime without mounted-prompt recursion; no tool grant.
+    func validateOriginalSource() throws {
+        try router.validateCurrentSession(session)
+        if let externalReadAccess {
+            try externalReadAccess.validate(session.context)
+            return
+        }
+        guard let installation else { throw HanlinHostError.denied }
+        try installation.context.validateOriginalSource()
+    }
+
+    func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
+        try router.installReadOnlyTorah(installation)
+    }
+
     var missingWriteInstallation: [PinkhaHanlinWriteInstallationRequirement] { router.missingWriteInstallation }
 
     func install(_ owner: PinkhaHanlinChatPresentation, controller: PinkhaHanlinChatController) throws {
@@ -83,8 +116,11 @@ final class PinkhaHanlinReadWriteHost: HanlinHostCancellationDrainSource {
         guard let installation, write != nil else { throw HanlinHostError.denied }
         try installation.install(owner, controller: controller)
     }
-    func observeInvalidation(_ callback: @escaping @MainActor () -> Void) { router.observeInvalidation(callback) }
-    func revokePresentation() { router.revokePresentation() }
+    func observeInvalidation(_ callback: @escaping @MainActor () -> Void) {
+        if let externalReadAccess { externalReadAccess.observeInvalidation(callback) }
+        else { router.observeInvalidation(callback) }
+    }
+    func revokePresentation() { externalReadAccess?.invalidate(); router.revokePresentation() }
     func context(for session: HanlinHostSession) async throws -> HanlinHostContext {
         try await router.context(for: session)
     }
@@ -114,9 +150,19 @@ final class PinkhaHanlinReadWriteHost: HanlinHostCancellationDrainSource {
         guard destination.context == session.context, let write else { throw HanlinHostError.staleContext }
         return try write.makeReturnHandoff(destination, controller: controller)
     }
-    func requestContextReadConsent() async throws { try await router.requestContextReadConsent() }
+    func requestContextReadConsent() async throws {
+        if let externalReadAccess {
+            try router.validateCurrentSession(session)
+            try await externalReadAccess.requestContextReadConsent()
+            try router.validateCurrentSession(session)
+        } else { try await router.requestContextReadConsent() }
+    }
     func metadataReceipt(for id: HanlinToolInvocationID) -> HanlinHostExecutionResult? { router.metadataReceipt(for: id) }
-    func invalidate() async { await router.invalidate() }
+    func invalidate() async { externalReadAccess?.invalidate(); await router.invalidate() }
+    func invalidateAndDrainForHandoff() async throws {
+        externalReadAccess?.invalidate()
+        try await router.invalidateAndDrainForHandoff()
+    }
 }
 
 /// The two concrete native runners delegate execution/cancellation to the ONE

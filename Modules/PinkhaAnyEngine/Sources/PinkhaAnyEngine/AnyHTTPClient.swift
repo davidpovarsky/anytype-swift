@@ -71,6 +71,47 @@ public struct AnyHTTPClient: Sendable, CustomStringConvertible, CustomDebugStrin
         self.session = URLSession(configuration: configuration, delegate: RejectRedirects(), delegateQueue: nil)
     }
 
+
+    #if DEBUG
+    /// Internal fault injection only. Reuses an already validated client tuple;
+    /// it cannot manufacture a native capability, account or successful ACK.
+    init(testing client: AnyHTTPClient, session: URLSession) {
+        self.baseURL = client.baseURL; self.expectedAccountID = client.expectedAccountID
+        self.authorization = client.authorization; self.session = session
+    }
+    #endif
+
+    /// The dedicated managed-document routes retain the captured native engine.
+    /// A successful mutation acknowledgment returns before later lease awaits.
+    public func requestManagedDocumentJSON(
+        method: String, path: [String], body: AnyJSON? = nil,
+        binding: AnyNativeAccountRunBinding,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyJSON {
+        guard (AnyNativeAccountRunBinding.isManagedDocumentRoute(method: method, path: path) ||
+               AnyNativeAccountRunBinding.isManagedSourceRoute(method: method, path: path)),
+              hasManagedAuthorization else {
+            throw AnyEngineError.invalidOperation("managed document route or authorization")
+        }
+        if let body {
+            guard try JSONEncoder().encode(body).count <= 1 << 20 else { throw AnyEngineError.readLimit }
+        }
+        try await requireNativeAccountRun(binding)
+        try await authorize()
+        try Task.checkCancellation()
+        let result = try await rawResponse(method: method, path: path, body: body,
+            maximumResponseBytes: 32 << 20, nativeBinding: binding)
+        let isRead = method == "GET" || (method == "POST" &&
+            (path.last == "query" || (AnyNativeAccountRunBinding.isManagedSourceRoute(method: method, path: path) &&
+             ["resolve", "recover"].contains(path.last ?? ""))))
+        if isRead {
+            try await requireNativeAccountRun(binding)
+            try await authorize()
+            try Task.checkCancellation()
+        }
+        return result.body
+    }
+
     public func requestJSON(
         method: String, path: [String], body: AnyJSON? = nil,
         query: [String: String] = [:], maximumResponseBytes: Int? = nil,
@@ -179,6 +220,39 @@ public struct AnyHTTPClient: Sendable, CustomStringConvertible, CustomDebugStrin
         try await authorize(); try Task.checkCancellation()
         return try await rawResponse(method: method, path: path, body: body,
             maximumResponseBytes: 16 << 20, nativeBinding: binding).body
+    }
+
+    /// The same bound transport, with the original owned bytes as its body.
+    /// The complete closed Input goes in one canonical base64 header. A
+    /// successful bound response returns before any later lifetime await so
+    /// the original structural journal can retain its acknowledgement.
+    public func prepareStructuralManagedAssetJSON(
+        path: [String], input: AnyJSON, bytes: Data,
+        binding: AnyNativeAccountRunBinding,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyJSON {
+        guard AnyNativeAccountRunBinding.isStructuralManagedAssetRoute(method: "POST", path: path),
+              Array(path.suffix(3)) == ["complete-rich", "assets", "prepare"],
+              input["Contract"]?.string == "pinkha-structural-managed-asset-append-v1",
+              let upload = input["Upload"], upload["Consent"]?.bool == true,
+              upload["Size"]?.integer == Int64(bytes.count),
+              bytes.count <= AnyManagedAssetSource.maximumBytes,
+              upload["SHA256"]?.string == AnyContentDigest.sha256(bytes) else {
+            throw AnyEngineError.invalidOperation("structural managed asset body")
+        }
+        let header = try Self.structuralManagedAssetInputHeader(input)
+        try await requireNativeAccountRun(binding)
+        try await authorize(); try Task.checkCancellation()
+        return try await rawResponse(method: "POST", path: path, body: nil,
+            maximumResponseBytes: 16 << 20, nativeBinding: binding,
+            structuralAssetBody: (bytes, header)).body
+    }
+
+    static func structuralManagedAssetInputHeader(_ input: AnyJSON) throws -> String {
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        let header = try encoder.encode(input).base64EncodedString()
+        guard !header.isEmpty, header.utf8.count <= 65_536 else { throw AnyEngineError.readLimit }
+        return header
     }
 
     /// Read or commit one exact prepared-rendition intent against a retained
@@ -375,11 +449,25 @@ public struct AnyHTTPClient: Sendable, CustomStringConvertible, CustomDebugStrin
     private func rawResponse(method: String, path: [String], body: AnyJSON?,
                              query: [String: String] = [:],
                              maximumResponseBytes: Int? = nil,
-                             nativeBinding: AnyNativeAccountRunBinding? = nil) async throws -> AnyHTTPJSONResponse {
+                             nativeBinding: AnyNativeAccountRunBinding? = nil,
+                             structuralAssetBody: (Data, String)? = nil) async throws -> AnyHTTPJSONResponse {
         if let bound = maximumResponseBytes {
             guard (1...64 * 1024 * 1024).contains(bound) else { throw AnyEngineError.readLimit }
         }
         var request = try makeRequest(method: method, path: path, body: body, query: query)
+        if let (bytes, header) = structuralAssetBody {
+            guard body == nil, query.isEmpty, nativeBinding != nil,
+                  AnyNativeAccountRunBinding.isStructuralManagedAssetRoute(method: method, path: path),
+                  Array(path.suffix(3)) == ["complete-rich", "assets", "prepare"],
+                  bytes.count <= AnyManagedAssetSource.maximumBytes,
+                  !header.isEmpty, header.utf8.count <= 65_536 else {
+                throw AnyEngineError.invalidOperation("structural managed asset transport")
+            }
+            request.httpBody = bytes
+            request.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
+            request.setValue(String(bytes.count), forHTTPHeaderField: "Content-Length")
+            request.setValue(header, forHTTPHeaderField: "X-Pinkha-Structural-Asset-Input")
+        }
         if let nativeBinding {
             try AnyNativeAccountRunBinding.requireRoute(method: method, path: path)
             guard nativeBinding.accountID.utf8.elementsEqual(expectedAccountID.utf8) else {

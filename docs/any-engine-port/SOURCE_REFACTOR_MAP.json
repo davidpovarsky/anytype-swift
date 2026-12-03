@@ -976,10 +976,10 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageController.swift",
       "baselineBlob": "98e3b6cda8a4e40bba0bbc0c320e06ea53302df6",
-      "replacementBlob": "9efd2f80d55832889bdc9e09c8b44368dba183e5",
+      "replacementBlob": "eb3a5ca0af4e37a8840dac37a70533f7ae94e98b",
       "inheritedSourceCommit": "a05088b98844bba30f90b794effb8cf579e2ef08",
       "inheritedSourceBlob": "afb652ec7bb3b46aa3012f93d669b7d2ef489809",
-      "reason": "Retain the exact old-engine UIKit, fixture, runtime-pair or shared dependency correction from its active work lane. Candidate Page154 continuation: Bind the candidate coordinator to the real focused UITextView, invalidate on editor ownership changes, and mount only the DEBUG simulator read-only observer. Attach the actual editor to the MiniApps coordinator and expose its existing navigation tap; preserve Hanlin routes, Page154 observer, focus and document lifecycle. Reviewed2026-11-25 final integration: Preserve input only while its actual focused edit menu belongs to this mounted editor; all ordinary presentation still ends editing. Keep existing MiniApps, semantic-anchor, editor and Hanlin hooks. Reviewed 2026-11-25 current source integration: Bind semantic-link actions when text cells are configured/displayed, before first editing, using the same coordinator. Weak editor-model/input identity and attached-window ownership are required at callback. Original focus and mutation paths retained. Reviewed2026-11-27 Wave3 source preservation: Resume retained focus at original diffable completion before invoking unchanged completion; all original editor/MiniApps/Hanlin/semantic callbacks retained.",
+      "reason": "Retain the exact old-engine UIKit, fixture, runtime-pair or shared dependency correction from its active work lane. Candidate Page154 continuation: Bind the candidate coordinator to the real focused UITextView, invalidate on editor ownership changes, and mount only the DEBUG simulator read-only observer. Attach the actual editor to the MiniApps coordinator and expose its existing navigation tap; preserve Hanlin routes, Page154 observer, focus and document lifecycle. Reviewed2026-11-25 final integration: Preserve input only while its actual focused edit menu belongs to this mounted editor; all ordinary presentation still ends editing. Keep existing MiniApps, semantic-anchor, editor and Hanlin hooks. Reviewed 2026-11-25 current source integration: Bind semantic-link actions when text cells are configured/displayed, before first editing, using the same coordinator. Weak editor-model/input identity and attached-window ownership are required at callback. Original focus and mutation paths retained. Reviewed2026-11-27 Wave3 source preservation: Resume retained focus at original diffable completion before invoking unchanged completion; all original editor/MiniApps/Hanlin/semantic callbacks retained. FINAL02 native authoring host seam: add only a weak presentation-state reference to the downstream SwiftUI host; original controller, document, focus, MiniApps, Hanlin and navigation ownership remain unchanged.",
       "sharedSources": [],
       "validation": [
         "Git blob comparison proves byte-identical retention from a05088b98844bba30f90b794effb8cf579e2ef08.",
@@ -989,7 +989,9 @@
         "2026-11-25 final integration: reviewed additive original-source diff, shared UI extraction and exact replacement blobs. Five Swift grammar checks and original 32 owner configuration hashes pass; native app, current MiniApps five methods and genuine device profile grants remain required. Source retention does not establish UI/product parity.",
         "Root reviewed the exact previous-to-current Git delta at9c957c01. Source preservation only: immutable prior receipts retain their own source/closure. App0c5 build12 compiled before MiniApps86 integration; changed original app/Collections1.3, native410b, callback diagnostics and final UI acceptance require their own actual run. No existing assertion, capability gate or ACK is weakened. Current owner expressly authorizes integration and these fixes.",
         "Root reviewed E6586 cold-link product diff. Actual App13 warmlink/mounted passed and coldlink failed due to missing pre-edit binding; next compiled cold/UI run required. No new Apple acceptance inferred from this source change.",
-        "Exact mapped-to-a089ff29 source delta reviewed by integration owner. Source provenance only; current Apple/runtime/UI acceptance remains separate. Original failed receipts retained. See docs/validation/20261127-wave3-upstream-integration/source-map-review.json."
+        "Exact mapped-to-a089ff29 source delta reviewed by integration owner. Source provenance only; current Apple/runtime/UI acceptance remains separate. Original failed receipts retained. See docs/validation/20261127-wave3-upstream-integration/source-map-review.json.",
+        "Exact c2ab7fbb preimage and protected-baseline provenance retained. One weak-property insertion / one container wrapper is the entire source delta. Source-only dependency on FINAL04 PinkhaAuthoringNativeHost implementation; full App/typecheck/native/UI acceptance remains NOT_RUN.",
+        "Clean three-way against 4cf10365 preserves current PRO02 provider and onNativeEditorChange callbacks. Two inverse three-way merges restore every byte of both parents; see docs/validation/20261203-final02-authoring-host-hooks/source-merge-proof.json. This verifies source retention, not upstream provider qualification."
       ]
     },
     {
@@ -1894,11 +1896,13 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageView.swift",
       "baselineBlob": "7a32bf7fc6fb8c7fefcc10158abc166011c49c7d",
-      "replacementBlob": "6240f3c7895dcfd94c298f841b0876ea4f4b7932",
-      "reason": "Detach the real editor from MiniApps lifecycle when its original SwiftUI view disappears; original view modifiers remain intact.",
+      "replacementBlob": "97a723a308c9fe39d7086e4ca9e98f9f777fb18d",
+      "reason": "Detach the real editor from MiniApps lifecycle when its original SwiftUI view disappears; original view modifiers remain intact. FINAL02 native authoring host seam: wrap the same existing EditorSwiftUIViewContainer with the downstream PinkhaAuthoringNativeHost; retain the original StateObject/factory, controller identity and all existing view modifiers/lifecycle callbacks.",
       "sharedSources": [],
       "validation": [
-        "2026-11-25 final integration: reviewed additive original-source diff, shared UI extraction and exact replacement blobs. Five Swift grammar checks and original 32 owner configuration hashes pass; native app, current MiniApps five methods and genuine device profile grants remain required. Source retention does not establish UI/product parity."
+        "2026-11-25 final integration: reviewed additive original-source diff, shared UI extraction and exact replacement blobs. Five Swift grammar checks and original 32 owner configuration hashes pass; native app, current MiniApps five methods and genuine device profile grants remain required. Source retention does not establish UI/product parity.",
+        "Exact c2ab7fbb preimage and protected-baseline provenance retained. One weak-property insertion / one container wrapper is the entire source delta. Source-only dependency on FINAL04 PinkhaAuthoringNativeHost implementation; full App/typecheck/native/UI acceptance remains NOT_RUN.",
+        "Clean three-way against 4cf10365 preserves current PRO02 provider and onNativeEditorChange callbacks. Two inverse three-way merges restore every byte of both parents; see docs/validation/20261203-final02-authoring-host-hooks/source-merge-proof.json. This verifies source retention, not upstream provider qualification."
       ]
     },
     {
@@ -1906,12 +1910,13 @@
       "from": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Utils/EditorNavigationBarHelper/EditorNavigationBarHelper.swift",
       "to": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Utils/EditorNavigationBarHelper/EditorNavigationBarHelper.swift",
       "baselineBlob": "c810eab7e0a6cd499e36c046704f7fb94240e65b",
-      "replacementBlob": "cd4cf2eb7079fc28c7dbfb14900e65ac38e6d7c4",
+      "replacementBlob": "56ee275267b444355088ec7d2bf4905c03018d51",
       "reason": "Add MiniApps to original toolbar, menu and selection controls with existing Hanlin/settings/template actions preserved.",
       "sharedSources": [],
       "validation": [
         "2026-11-25 final integration: reviewed additive original-source diff, shared UI extraction and exact replacement blobs. Five Swift grammar checks and original 32 owner configuration hashes pass; native app, current MiniApps five methods and genuine device profile grants remain required. Source retention does not establish UI/product parity.",
-        "2026-12-03 FINAL02: add one weak-controller action in the original document settings menu to FINAL04's PinkhaAuthoringCoordinator. Original toolbar geometry, Home, navigation, properties and source selection are retained. This integration requires the composed downstream FINAL04 source; native App/UI acceptance remains pending."
+        "2026-12-03 FINAL02: add one weak-controller action in the original document settings menu to FINAL04's PinkhaAuthoringCoordinator. Original toolbar geometry, Home, navigation, properties and source selection are retained. This integration requires the composed downstream FINAL04 source; native App/UI acceptance remains pending.",
+        "2026-12-03 FINAL02 current FINAL03 merge: preserve exact forward preparedPresentation.settingsMenu branch (no Heart settings for a managed source) and add the original authoring action only in the existing original menu. Removing only the added action restores forward blob444e4487204931981e0adb474a164234b912c393. Current App/UI acceptance remains open."
       ]
     },
     {
@@ -2749,6 +2754,57 @@
       "sharedSources": [],
       "validation": [
         "Protected586 and currentf5 protocol preimages are byte-identical. The production model requires exact original document validation and childSourceBinding before binding, and rejects replacement until the previous owner is both retired and drained. This is a source contract, not evidence of actual provider attachment, native dispatch or save acknowledgement."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Property/PropertyBlockView.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Property/PropertyBlockView.swift",
+      "baselineBlob": "9d7ecfe9d35aefc2da79251283daf6e002c59ad3",
+      "replacementBlob": "1e248e9bc525de3493f703452d1ae7c2e1d4a25b",
+      "inheritedSourceCommit": "10ddb2d153923ba273333b458b182306da323f7a",
+      "inheritedSourceBlob": "9d7ecfe9d35aefc2da79251283daf6e002c59ad3",
+      "reason": "Keep the original PropertyBlockView, models, 40-percent name column, 12-point spacing, native values and callbacks. Apply semantic-leading paragraph alignment only to the original property-name label after attributed-text replacement and layout-direction changes; do not alter global typography or document alignment.",
+      "sharedSources": [],
+      "validation": [
+        "The complete protected-baseline, original-upstream and immediate current preimages are the same immutable blob 9d7ecfe9d35aefc2da79251283daf6e002c59ad3; SHA-256 f0b0026b65259ddc2c02f79c1bd029e7fec01ed5731a811d4907357265c6a49c. Three literal inverse hunks restore every original byte. See docs/validation/20261203-final02-ui01-property-name/source-inverse.json and retained PropertyBlockView.before.swift.",
+        "New original-App PropertyBlockNameAlignmentTests has two methods/three parameterized cases with real UILabel glyph raster margins, paragraph attributes, original columns, mixed metadata/value fixtures, reuse and live direction changes. All collaborators remain production classes; no stubbed property/font/markup closure.",
+        "Source publication only: original App tests, current eight-cell screenshot parity and physical-device acceptance remain NOT_RUN. This does not credit unchanged or historical UI01/Properties/T4 gates."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/Pinkha/Torah/UI/TorahNativePropertyViews.swift",
+      "to": "Anytype/Sources/Pinkha/Torah/UI/TorahNativePropertyViews.swift",
+      "baselineBlob": "60c5d0027a257bae83d99bfa7b296ee8d966e8ed",
+      "replacementBlob": "31f6c8c616e9bc88e736bcccc3051eabe27b73f7",
+      "inheritedSourceCommit": "d012ffcba9e0c9ba4701595b0693169de7a38d38",
+      "inheritedSourceBlob": "60c5d0027a257bae83d99bfa7b296ee8d966e8ed",
+      "reason": "Use the existing localized shared SearchScope title for the original native source/topic/word picker navigation title. Retain all stored property names, canonical values, three writing Types, models, original picker/Inspector route and actions.",
+      "sharedSources": [],
+      "validation": [
+        "One literal-line inverse restores the entire protected/current/peer preimage 60c5d0027a257bae83d99bfa7b296ee8d966e8ed, SHA-256 db36e0f904895fb97726ee57312be1fc784db4d8696c96368f7661c694245a5f. Exact evidence: docs/validation/20261203-final02-property-picker-title/source-inverse.json.",
+        "This calls the already-used shared references/topics/words localized title; no new strings, schema names or parallel picker. Original 3-Type schema and native distinct-ID validation remain unchanged.",
+        "Source-only correction after direct ownership coordination; actual native title observation and complete original Properties UI remain NOT_RUN. No passing test rerun or new mock acceptance."
+      ]
+    },
+    {
+      "kind": "refactor",
+      "from": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorPageModuleAssembly.swift",
+      "to": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorPageModuleAssembly.swift",
+      "baselineBlob": "5ca6c96dc010a46e08032c33bdaf3d918e0a82a6",
+      "replacementBlob": "ef26cc9ae9908dcd5abcebd941e6134f01b36c8e",
+      "inheritedSourceCommit": "e52d0d05e4f0e997ce3d6fce244eed89e2741bd0",
+      "inheritedSourceBlob": "080b092890140db22b8b4adebd2fce7bf261ae5e",
+      "reason": "Retain the original provider's prepared document/service route and attach its same retained writer to the existing model only when an original source binding qualifies it. A lifetime-only managed owner remains supported by its existing native renderer, with downstream original-RPC authoring unavailable; no owner or capability is synthesized.",
+      "sharedSources": [
+        {
+          "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageViewModelProtocol.swift",
+          "gitBlob": "b59422338668113cff2fd9f9703820ac74c9f7e0"
+        }
+      ],
+      "validation": [
+        "Protected586 baseline and exacte52 inherited preimage read. Scope adds one bounded do/catch around the existing binder; only unqualifiedDispatch is tolerated, final original document validation and all other failures remain. Current complete managed mount constructs lifetime-only owner without sourceBinding, so unconditional binding would regress that route. Provider-wide source retention, native compiler and runtime acceptance remain pending; no existing gate is weakened."
       ]
     }
   ],

@@ -74,33 +74,40 @@ final class EditorNavigationBarHelper {
         torahSession: TorahEditorSession? = nil,
         onHanlinSelectionTap: @escaping () -> Void = {},
         onMiniAppsTap: @escaping () -> Void = {},
-        onWebBannerTap: @escaping () -> Void
+        onWebBannerTap: @escaping () -> Void,
+        preparedPresentation: EditorPreparedPresentation? = nil
     ) {
         self.navigationBarView = navigationBarView
 
-        let menuContainer = ObjectSettingsMenuContainer(
-            objectId: objectId,
-            spaceId: spaceId,
-            output: output,
-            torahSession: torahSession
-        ) {
-            Image(asset: .X24.more)
-                .foregroundStyle(Color.Text.primary)
-                .accessibilityLabel(Loc.more)
-        } additionalMenuItems: {
-            Button(action: onMiniAppsTap) {
-                Label(PinkhaMiniAppsStrings.title, systemImage: "square.grid.2x2")
-            }
-            .accessibilityIdentifier("pinkha.miniapps.menu")
+        let menuContainer: AnyView
+        if let preparedPresentation {
+            // Do not instantiate the Heart settings model for a managed source.
+            menuContainer = preparedPresentation.settingsMenu
+        } else {
+            menuContainer = AnyView(ObjectSettingsMenuContainer(
+                objectId: objectId,
+                spaceId: spaceId,
+                output: output,
+                torahSession: torahSession
+            ) {
+                Image(asset: .X24.more)
+                    .foregroundStyle(Color.Text.primary)
+                    .accessibilityLabel(Loc.more)
+            } additionalMenuItems: {
+                Button(action: onMiniAppsTap) {
+                    Label(PinkhaMiniAppsStrings.title, systemImage: "square.grid.2x2")
+                }
+                .accessibilityIdentifier("pinkha.miniapps.menu")
 
-            Button(action: { [weak parentViewController] in
-                guard let editor = parentViewController as? EditorPageController,
-                      editor.isViewLoaded, editor.view.window != nil else { return }
-                PinkhaAuthoringCoordinator.present(from: editor)
-            }) {
-                Label(PinkhaAuthoringCoordinator.menuTitle, systemImage: "square.and.pencil")
-            }
-            .accessibilityIdentifier("pinkha.authoring.menu")
+                Button(action: { [weak parentViewController] in
+                    guard let editor = parentViewController as? EditorPageController,
+                          editor.isViewLoaded, editor.view.window != nil else { return }
+                    PinkhaAuthoringCoordinator.present(from: editor)
+                }) {
+                    Label(PinkhaAuthoringCoordinator.menuTitle, systemImage: "square.and.pencil")
+                }
+                .accessibilityIdentifier("pinkha.authoring.menu")
+            })
         }
         let hostingController = UIHostingController(rootView: menuContainer)
         // Retain and contain the original SwiftUI menu. Keeping only its view
@@ -148,7 +155,12 @@ final class EditorNavigationBarHelper {
         )
 
         self.onTemplatesButtonTap = onTemplatesButtonTap
-        self.rightContainerForSelection = PinkhaHanlinSelectionControls(doneButton: doneButton, onOpen: onHanlinSelectionTap, onMiniApps: onMiniAppsTap)
+        let selectionControls = PinkhaHanlinSelectionControls(doneButton: doneButton, onOpen: onHanlinSelectionTap, onMiniApps: onMiniAppsTap)
+        if let preparedPresentation {
+            selectionControls.setAvailable(preparedPresentation.onHanlin != nil)
+            selectionControls.setMiniAppsAvailable(preparedPresentation.onMiniApps != nil)
+        }
+        self.rightContainerForSelection = selectionControls
         self.onTitleTap = onTitleTap
 
         self.fakeNavigationBarBackgroundView.backgroundColor = .Background.primary
@@ -159,7 +171,9 @@ final class EditorNavigationBarHelper {
 
         self.rightContanerForEditing = UIView()
 
-        let backButtonLocal = UIHostingController(rootView: PageNavigationBackButton()).view!
+        let backButtonLocal = UIHostingController(rootView: PageNavigationBackButton(
+            onBack: preparedPresentation?.onBack,
+            onBackToRoot: preparedPresentation?.onBackToRoot)).view!
         backButtonLocal.backgroundColor = .clear
         let backButtonGlassContainerLocal = GlassEffectViewIOS26()
 
@@ -198,7 +212,9 @@ final class EditorNavigationBarHelper {
             syncStatus: syncStatusGlassContainerLocal,
             settings: settingsGlassContainerLocal
         )
-        editingControlsStack.insertArrangedSubview(PinkhaMiniAppsEntry.button(action: onMiniAppsTap), at: 1)
+        if preparedPresentation == nil || preparedPresentation?.onMiniApps != nil {
+            editingControlsStack.insertArrangedSubview(PinkhaMiniAppsEntry.button(action: onMiniAppsTap), at: 1)
+        }
         self.rightContanerForEditing.addSubview(editingControlsStack) {
             $0.pinToSuperview()
         }

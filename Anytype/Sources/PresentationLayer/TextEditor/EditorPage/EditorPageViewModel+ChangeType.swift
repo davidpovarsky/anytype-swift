@@ -4,6 +4,9 @@ import AnytypeCore
 
 extension EditorPageViewModel {
     func onChangeType(typeSelection: TypeSelectionResult) async throws {
+        guard let objectTypeProvider else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         switch typeSelection {
         case .objectType(let type):
             AnytypeAnalytics.instance().logSelectObjectType(type.analyticsType, route: .navigation)

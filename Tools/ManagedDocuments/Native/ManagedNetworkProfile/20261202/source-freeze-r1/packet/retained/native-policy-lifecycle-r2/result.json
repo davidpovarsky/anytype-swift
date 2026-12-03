@@ -1,0 +1,52 @@
+{
+  "schema": "pro02-bound-native-policy-result-v1",
+  "sourceCommit": "cebf6e653cf00c712c2e665c288688738b33f8c7",
+  "status": "PASS",
+  "startedAt": "2026-12-02T04:25:28.339476+00:00",
+  "controllerPID": 1816856,
+  "inputSHA256": "fa29337a492f77230da69a566afaa08cfa7a9042ed0b2ee9b8dc63973fe13a1f",
+  "runnerSHA256": "0cb8d69d69dd1512af9b0edf49d5fe151cf48c67d492cb352cf1e064f874101e",
+  "sourceManifestSHA256": "7ef492292d63b3d45366b6fd409ec02a68e5f02cea00dfd88e56518e5ffd452f",
+  "goPID": 1816920,
+  "exitCode": 0,
+  "headAfter": "cebf6e653cf00c712c2e665c288688738b33f8c7",
+  "gitStatusAfter": "",
+  "sourceChangedPaths": [],
+  "locksUnchanged": true,
+  "sourceUnchanged": true,
+  "passed": [
+    {
+      "test": "TestBoundManagedReadPolicyLifecycle/legacy-seven-argument-default-off",
+      "package": "github.com/anyproto/any/mobile/android",
+      "seconds": 1.28
+    },
+    {
+      "test": "TestBoundManagedReadPolicyLifecycle/explicit-eight-argument-v1-restart",
+      "package": "github.com/anyproto/any/mobile/android",
+      "seconds": 0.69
+    },
+    {
+      "test": "TestBoundManagedReadPolicyLifecycle",
+      "package": "github.com/anyproto/any/mobile/android",
+      "seconds": 2
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "packages": [
+    {
+      "Package": "github.com/anyproto/any/mobile/android",
+      "Action": "pass",
+      "Elapsed": 3.367
+    }
+  ],
+  "started": [
+    "TestBoundManagedReadPolicyLifecycle",
+    "TestBoundManagedReadPolicyLifecycle/legacy-seven-argument-default-off",
+    "TestBoundManagedReadPolicyLifecycle/explicit-eight-argument-v1-restart"
+  ],
+  "topLevelPassCount": 1,
+  "endedAt": "2026-12-02T04:25:53.719998+00:00",
+  "wallSeconds": 25.380563604994677,
+  "logSHA256": "5cd30e993084d7afb708f270aefcecfd384eb2a9b94b2b493202be066b20068e"
+}

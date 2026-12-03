@@ -1,0 +1,1281 @@
+{
+  "admissionPhases": {
+    "body": [
+      "read",
+      "exact object complete keyboard Action=edit prepare/commit/status"
+    ],
+    "bootstrap": [
+      "read",
+      "activation",
+      "Torah capture/prepare/commit/status"
+    ],
+    "unknownOrOtherMutation": "refuse before journal reserve/bind/mark"
+  },
+  "baseline": "b5887f15cf9a5173cec760d66dc3ca49f8639136",
+  "baselineTree": "a7a76f6eb819819f18d60ef915279e4ec5960b70",
+  "claimLimits": [
+    "No native/Swift compiler or generator execution",
+    "No actual UIKit/native/test run",
+    "No flag rewrite, fabricated capability or ACK",
+    "Same-process native database reopen; not OS process restart or journal file-lock reopen",
+    "Offline original native fixture network; no live Tree/peer/network acceptance",
+    "Only original plain paragraph and existing quote body edits; no rich/structural/asset mutation support",
+    "Declaration successor requires separate original source/profile/Lib and later public mount with opt-in off"
+  ],
+  "codePathCount": 10,
+  "compileOptIn": {
+    "allowedValues": [
+      "absent",
+      "0",
+      "1"
+    ],
+    "enabledValue": "1",
+    "name": "PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE",
+    "releaseDefined": false,
+    "requiredSelector": "verified-unified-managed-complete-v1",
+    "targets": [
+      "PinkhaAnyHost Debug",
+      "original renderer Debug",
+      "original renderer test Debug"
+    ]
+  },
+  "documentPathCount": 2,
+  "exactAllowedPaths": [
+    "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteDocument.swift",
+    "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedCompleteOriginalEditorMount.swift",
+    "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteNativeAcceptance.swift",
+    "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteOperationProvider.swift",
+    "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift",
+    "Modules/PinkhaAnyHost/Package.swift",
+    "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyManagedCompleteNativeAcceptance.swift",
+    "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift",
+    "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+    "Tools/ManagedDocuments/OriginalRenderer/CompleteNativeAcceptance/PLAN.md",
+    "Tools/ManagedDocuments/OriginalRenderer/CompleteNativeAcceptance/source-inputs.json",
+    "Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py"
+  ],
+  "implementationCommit": null,
+  "implementationCommitCustody": "Closed immutable commit and tree are supplied by external source-check/index; no self-referential commit hash.",
+  "lockScope": "27 unchanged committed Package.resolved witnesses, including 7 historically named prefix witnesses; source/tree verification, not package resolution.",
+  "nativeCapabilityWitness": {
+    "bytes": 17263,
+    "custody": "Inherited immutable 884 source witness from reviewed CompleteWrites source manifest; no native source edit or runtime observation.",
+    "lines": [
+      {
+        "line": 80,
+        "text": "    }"
+      },
+      {
+        "line": 81,
+        "text": "\tg.GET(structuralHTTPPrefix+\"/capabilities\", d.structuralHTTPCapabilities)"
+      },
+      {
+        "line": 82,
+        "text": "\tfor _, role := range []string{\"discover\",\"activation/capture\",\"activation/prepare\",\"activation/commit\",\"activation/status\","
+      },
+      {
+        "line": 83,
+        "text": "\t\t\"keyboard/capture\",\"read\",\"source\",\"capture\",\"epoch/prepare\",\"epoch/commit\",\"epoch/status\","
+      },
+      {
+        "line": 84,
+        "text": "\t\t\"group/prepare\",\"group/commit\",\"group/status\",\"inverse/read\",\"inverse/capture\"} {"
+      },
+      {
+        "line": 85,
+        "text": "\t\tg.POST(structuralHTTPPrefix+\"/\"+role, d.structuralHTTPCall)"
+      },
+      {
+        "line": 86,
+        "text": "\t}"
+      },
+      {
+        "line": 87,
+        "text": "}"
+      },
+      {
+        "line": 88,
+        "text": ""
+      },
+      {
+        "line": 89,
+        "text": "// Use only the Space from the already captured account/run gate. The optional"
+      },
+      {
+        "line": 90,
+        "text": "// interface belongs to that Space's actual object service and parent Store."
+      },
+      {
+        "line": 91,
+        "text": "type structuralHTTPServiceSet struct {"
+      },
+      {
+        "line": 92,
+        "text": "    complete space.StructuralEditorCompleteService"
+      },
+      {
+        "line": 93,
+        "text": "    torahQuote space.TorahQuoteInsertionService"
+      },
+      {
+        "line": 94,
+        "text": "\teditor space.StructuralEditorService"
+      },
+      {
+        "line": 95,
+        "text": "\tactivation space.StructuralActivationRecordService"
+      },
+      {
+        "line": 96,
+        "text": "\tdiscovery space.StructuralEditorDiscoveryService"
+      },
+      {
+        "line": 97,
+        "text": "\tinverse space.StructuralEditorInverseService"
+      },
+      {
+        "line": 98,
+        "text": "}"
+      },
+      {
+        "line": 99,
+        "text": ""
+      },
+      {
+        "line": 100,
+        "text": "func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet,error,bool) {"
+      },
+      {
+        "line": 101,
+        "text": "\tsp,response,done:=d.prepareBoundSpace(c)"
+      },
+      {
+        "line": 102,
+        "text": "\tif done { return nil,response,true }"
+      },
+      {
+        "line": 103,
+        "text": "\teditor,ok:=sp.Objects().(space.StructuralEditorService)"
+      },
+      {
+        "line": 104,
+        "text": "\tactivation,hasActivation:=sp.Objects().(space.StructuralActivationRecordService)"
+      },
+      {
+        "line": 105,
+        "text": "\tdiscovery,hasDiscovery:=sp.Objects().(space.StructuralEditorDiscoveryService)"
+      },
+      {
+        "line": 106,
+        "text": "\tif !ok || !hasActivation || !hasDiscovery {"
+      },
+      {
+        "line": 107,
+        "text": "\t\treturn nil,writeError(c,http.StatusNotImplemented,\"structural.unavailable\","
+      },
+      {
+        "line": 108,
+        "text": "\t\t\t\"the current object service lacks the complete explicit structural contracts\",nil),true"
+      },
+      {
+        "line": 109,
+        "text": "\t}"
+      },
+      {
+        "line": 110,
+        "text": "\tinverse,_:=sp.Objects().(space.StructuralEditorInverseService)"
+      },
+      {
+        "line": 111,
+        "text": "    torahQuote,_:=sp.Objects().(space.TorahQuoteInsertionService)"
+      },
+      {
+        "line": 112,
+        "text": "    complete,_:=sp.Objects().(space.StructuralEditorCompleteService)"
+      },
+      {
+        "line": 113,
+        "text": "\treturn &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse,torahQuote:torahQuote,complete:complete},nil,false"
+      },
+      {
+        "line": 114,
+        "text": "}"
+      },
+      {
+        "line": 115,
+        "text": ""
+      },
+      {
+        "line": 116,
+        "text": "func (d *deps) structuralHTTPCapabilities(c echo.Context) error {"
+      },
+      {
+        "line": 117,
+        "text": "\tservices,response,done:=d.structuralHTTPServices(c)"
+      },
+      {
+        "line": 118,
+        "text": "\tif done { return response }"
+      },
+      {
+        "line": 119,
+        "text": "\treturn c.JSON(http.StatusOK,map[string]any{"
+      },
+      {
+        "line": 120,
+        "text": "\t\t\"contract\":structuralHTTPContract,"
+      },
+      {
+        "line": 121,
+        "text": "\t\t\"serviceContract\":space.StructuralEditorServiceContract,"
+      },
+      {
+        "line": 122,
+        "text": "\t\t\"activationContract\":space.StructuralActivationRecordServiceContract,"
+      },
+      {
+        "line": 123,
+        "text": "\t\t\"discoveryContract\":space.StructuralEditorDiscoveryContract,"
+      },
+      {
+        "line": 124,
+        "text": "\t\t\"groupGrammar\":\"pinkha-structural-editor-v2\","
+      },
+      {
+        "line": 125,
+        "text": "\t\t\"keyboardContract\":editor.StructuralKeyboardContract,"
+      },
+      {
+        "line": 126,
+        "text": "\t\t\"inverse\":services.inverse!=nil,"
+      },
+      {
+        "line": 127,
+        "text": "\t\t\"requiresExplicitEpoch\":true,"
+      },
+      {
+        "line": 128,
+        "text": "\t\t// Source availability is deliberately separate from accepted native"
+      },
+      {
+        "line": 129,
+        "text": "\t\t// and consumer execution. Root binds a qualified release explicitly."
+      },
+      {
+        "line": 130,
+        "text": "\t\t\"runtimeQualified\":false,"
+      },
+      {
+        "line": 131,
+        "text": "\t\t\"keyboardActivated\":false,"
+      },
+      {
+        "line": 132,
+        "text": "        \"torahQuoteContract\":space.TorahQuoteInsertionContract,"
+      },
+      {
+        "line": 133,
+        "text": "        \"torahQuoteGrammar\":space.TorahQuoteEditorGrammar,"
+      },
+      {
+        "line": 134,
+        "text": "        \"torahQuoteServiceAvailable\":services.torahQuote!=nil,"
+      },
+      {
+        "line": 135,
+        "text": "        \"torahQuoteRuntimeQualified\":false,"
+      },
+      {
+        "line": 136,
+        "text": "        \"torahQuoteActivated\":false,"
+      },
+      {
+        "line": 137,
+        "text": "        \"completeWindowContract\":space.StructuralEditorCompleteWindowContract,"
+      },
+      {
+        "line": 138,
+        "text": "        \"completeWindowGroupGrammar\":\"pinkha-structural-editor-v2\","
+      },
+      {
+        "line": 139,
+        "text": "        \"completeWindowReadGrammar\":space.TorahQuoteEditorGrammar,"
+      },
+      {
+        "line": 140,
+        "text": "        \"completeWindowServiceAvailable\":services.complete!=nil,"
+      },
+      {
+        "line": 141,
+        "text": "        \"completeWindowRuntimeQualified\":false,"
+      },
+      {
+        "line": 142,
+        "text": "        \"completeWindowActivated\":false,"
+      },
+      {
+        "line": 143,
+        "text": "\t})"
+      },
+      {
+        "line": 144,
+        "text": "}"
+      },
+      {
+        "line": 145,
+        "text": ""
+      },
+      {
+        "line": 146,
+        "text": "// Reject duplicate keys before decoding, including nested public Group values."
+      },
+      {
+        "line": 147,
+        "text": "// Requiring the full public struct shape also rejects case-insensitive aliases,"
+      },
+      {
+        "line": 148,
+        "text": "// omitted fields and null substituted for a scalar. No generic ANY mutation is"
+      },
+      {
+        "line": 149,
+        "text": "// used to reconstruct a rejected/unsupported service operation."
+      },
+      {
+        "line": 150,
+        "text": "func structuralUniqueJSON(dec *json.Decoder, depth int) error {"
+      },
+      {
+        "line": 151,
+        "text": "\tif depth > 64 { return fmt.Errorf(\"JSON depth exceeds structural transport bound\") }"
+      },
+      {
+        "line": 152,
+        "text": "\ttoken, err := dec.Token()"
+      },
+      {
+        "line": 153,
+        "text": "\tif err != nil { return err }"
+      },
+      {
+        "line": 154,
+        "text": "\tdelim, container := token.(json.Delim)"
+      },
+      {
+        "line": 155,
+        "text": "\tif !container { return nil }"
+      },
+      {
+        "line": 156,
+        "text": "\tswitch delim {"
+      },
+      {
+        "line": 157,
+        "text": "\tcase '{':"
+      },
+      {
+        "line": 158,
+        "text": "\t\tkeys := map[string]bool{}"
+      },
+      {
+        "line": 159,
+        "text": "\t\tfor dec.More() {"
+      },
+      {
+        "line": 160,
+        "text": "\t\t\tkeyToken, err := dec.Token()"
+      },
+      {
+        "line": 161,
+        "text": "\t\t\tif err != nil { return err }"
+      },
+      {
+        "line": 162,
+        "text": "\t\t\tkey, ok := keyToken.(string)"
+      },
+      {
+        "line": 163,
+        "text": "\t\t\tif !ok || keys[key] { return fmt.Errorf(\"duplicate or invalid structural key\") }"
+      },
+      {
+        "line": 164,
+        "text": "\t\t\tkeys[key] = true"
+      },
+      {
+        "line": 165,
+        "text": "\t\t\tif err = structuralUniqueJSON(dec, depth+1); err != nil { return err }"
+      },
+      {
+        "line": 166,
+        "text": "\t\t}"
+      },
+      {
+        "line": 167,
+        "text": "\t\tend, err := dec.Token()"
+      },
+      {
+        "line": 168,
+        "text": "\t\tif err != nil || end != json.Delim('}') { return fmt.Errorf(\"invalid structural object\") }"
+      },
+      {
+        "line": 169,
+        "text": "\tcase '[':"
+      },
+      {
+        "line": 170,
+        "text": "\t\tfor dec.More() { if err := structuralUniqueJSON(dec, depth+1); err != nil { return err } }"
+      },
+      {
+        "line": 171,
+        "text": "\t\tend, err := dec.Token()"
+      },
+      {
+        "line": 172,
+        "text": "\t\tif err != nil || end != json.Delim(']') { return fmt.Errorf(\"invalid structural array\") }"
+      },
+      {
+        "line": 173,
+        "text": "\tdefault:"
+      },
+      {
+        "line": 174,
+        "text": "\t\treturn fmt.Errorf(\"invalid structural JSON delimiter\")"
+      },
+      {
+        "line": 175,
+        "text": "\t}"
+      },
+      {
+        "line": 176,
+        "text": "\treturn nil"
+      },
+      {
+        "line": 177,
+        "text": "}"
+      },
+      {
+        "line": 178,
+        "text": ""
+      },
+      {
+        "line": 179,
+        "text": "func structuralJSONShape(raw []byte) ([]byte,error) {"
+      },
+      {
+        "line": 180,
+        "text": "\tdec := json.NewDecoder(bytes.NewReader(raw)); dec.UseNumber()"
+      },
+      {
+        "line": 181,
+        "text": "\tvar value any"
+      },
+      {
+        "line": 182,
+        "text": "\tif err := dec.Decode(&value); err != nil { return nil,err }"
+      },
+      {
+        "line": 183,
+        "text": "\treturn json.Marshal(value)"
+      },
+      {
+        "line": 184,
+        "text": "}"
+      },
+      {
+        "line": 185,
+        "text": ""
+      }
+    ],
+    "pin": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+    "sha256": "f87701a0c9e51d5bcc6dd536f98c85568c054e4c6524b28cfa360d3e582b8bc4"
+  },
+  "nativeProfile": {
+    "abi": "MobileStartBoundWithManagedReadPolicy (8 original inputs)",
+    "artifactQualified": false,
+    "libPath": "Dependencies/ManagedCompleteMiddleware/Lib.xcframework",
+    "profileSHA256": "8a4ccc44cecbe0feb25186421b3adcad6785b7ad7dc720a37b580bc5a026c8ba",
+    "selector": "verified-unified-managed-complete-v1",
+    "sourceCommit": "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
+    "sourceManifestSHA256": "9b78060cf3e5ff4163716e17838fbd6af6d7e03840295f0c5c4016f129ab9e3f"
+  },
+  "newSelectors": [
+    {
+      "executed": false,
+      "kind": "genuine original UIKit/native journey",
+      "selector": "ManagedAnyCompleteNativeEditorTests.testActualOriginalCompleteBodyIMEAndProtectedOwnerReopen",
+      "source": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift"
+    }
+  ],
+  "originalBeforeWitnesses": [
+    {
+      "bytes": 25401,
+      "gitMode": "100644",
+      "gitObject": "4396615991ec27d3e6e6600c12c4cfe2894f67a3",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteDocument.swift",
+      "sha256": "7dad7f87b9c12f85d3dd4a7f05dcead5a499bbd47f198c52e3bdaa97fbe3b310"
+    },
+    {
+      "bytes": 12801,
+      "gitMode": "100644",
+      "gitObject": "e030e3b24a2675c231e3fbd77ac15b74e54ad8c9",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedCompleteOriginalEditorMount.swift",
+      "sha256": "418a8d15146c8b362dc8b4aa194fa01d524b77993ba7776dc637bb72274024da"
+    },
+    {
+      "bytes": 13277,
+      "gitMode": "100644",
+      "gitObject": "45bbd3a8ce71a8651763f6a88aff67788a6f28d7",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteOperationProvider.swift",
+      "sha256": "4992aa52898de33ef01acb4795fb5ad44e301895d46befa95dd97b01eb01d5b0"
+    },
+    {
+      "bytes": 2149,
+      "gitMode": "100644",
+      "gitObject": "17106fde80b3f474f126d28bc7dca93265a8de62",
+      "path": "Modules/PinkhaAnyHost/Package.swift",
+      "sha256": "8dc6c3ccab3e19653464e559311582c50a7d5a2e2056cc6d1facc3c5e75fcad3"
+    },
+    {
+      "bytes": 83968,
+      "gitMode": "100644",
+      "gitObject": "fbd66ab9388077854e3b0fe52ad1c4018a08727b",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift",
+      "sha256": "90f5debc48d8b25c9406e9c82e2ec7e45d0b8c0bd5fea59100eeec94027ada0d"
+    },
+    {
+      "bytes": 18463,
+      "gitMode": "100644",
+      "gitObject": "8a7cb3109ff3d6cbdfe083228730b9c6930368c7",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+      "sha256": "cf9ab61b9418621e1cc4e74299242c65a8e8bb87590582f654dfcb0ee67d2e19"
+    },
+    {
+      "bytes": 34856,
+      "gitMode": "100644",
+      "gitObject": "992cb05d49a7d791a00ab22365b96c118b1f424a",
+      "path": "Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "sha256": "6adfb08252b1c20c4eaf0c69ce6124f132cce71ef7ce7dbedea3cd10cc12fab6"
+    }
+  ],
+  "outcomeVisibilityCorrection": {
+    "bodySHA256": "bb5af1c744e7cffaeb2d37573af0a93639833bd8192b50c2cc69d7b0b824f070",
+    "change": "internal to public only",
+    "observedCompilerFailure": false,
+    "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+    "symbol": "AnyStructuralRead.outcome(_:)"
+  },
+  "parentRootSourceReview": {
+    "bytes": 3707,
+    "path": "/mnt/development/projects/evidence/pro02-managed-complete-apple-source-20261202/renderer-complete-cleanup-root-source-review-r1/review.json",
+    "scope": "b588 cleanup ownership source only",
+    "sha256": "5ccb3a5bab07f78a2d08ce925d5264c6200fb5415a6c0308627c71a58df8c523"
+  },
+  "preservedAuthority": [
+    "actual linked 884 full runtime version/profile",
+    "explicit accountACLv1",
+    "original protected application/account/Space owner",
+    "exact native run/network/session/workspace generation",
+    "original managed consent/classification/ACL",
+    "original capture/CAS/prepared group/signing/append",
+    "original protected journal and serial row/write owner",
+    "verified provisional native receipt and exact complete current read",
+    "original pending and b588 token ownership/retirement/drain"
+  ],
+  "previouslyUnrunAffectedSelector": {
+    "bodyUnchanged": true,
+    "executed": false,
+    "kind": "local cleanup ownership only; no native ACK/UI acceptance",
+    "selector": "ManagedAnyCompleteEditorTests.testRejectedCleanupPreservesCompleteOperationAdmission",
+    "source": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteEditorTests.swift"
+  },
+  "priorPassedMethodsRerun": false,
+  "retention": {
+    "cleanupOwner": "root after exact custody review",
+    "noPrivateRuntimeCreatedDuringSourceTask": true,
+    "publicEvidence": "allowlisted stage/hash/ID metadata only",
+    "retainedOnFailureAndSuccess": [
+      "synthetic database",
+      "original protected credentials and journal",
+      "private source/capture/proposal/read and screenshots"
+    ],
+    "syntheticOwner": "fresh private 0700 data dir and unique original protected credential service"
+  },
+  "runtimeQualification": {
+    "artifactQualification": null,
+    "artifactReceipt": null,
+    "buildAdmission": null,
+    "buildResult": null,
+    "defaultProductionMountQualified": false,
+    "nativeUIKitResult": null,
+    "nativeUIKitRun": null,
+    "rootRuntimeQualification": null,
+    "sourceMaterialization": null
+  },
+  "schema": "pinkha-original-complete-native-admission-source-v1",
+  "selfDigest": "This source-inputs.json is excluded from its own digest; external index binds exact bytes.",
+  "sixActualFlagsRequiredFalse": [
+    "runtimeQualified",
+    "keyboardActivated",
+    "torahQuoteRuntimeQualified",
+    "torahQuoteActivated",
+    "completeWindowRuntimeQualified",
+    "completeWindowActivated"
+  ],
+  "sourceFiles": [
+    {
+      "action": "modified",
+      "bytes": 26762,
+      "gitMode": "100644",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteDocument.swift",
+      "posixMode": "0o664",
+      "sha256": "a502191e4034d6d3b98b87cfe574d3d39a857ce09531dead4c937df92c9f87bb"
+    },
+    {
+      "action": "modified",
+      "bytes": 14987,
+      "gitMode": "100644",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedCompleteOriginalEditorMount.swift",
+      "posixMode": "0o664",
+      "sha256": "bfbc04d6c7c889620444a188c7752b36235ace589bb9b02e7ebbcfd4a1a21e34"
+    },
+    {
+      "action": "added",
+      "bytes": 38538,
+      "gitMode": "100644",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteNativeAcceptance.swift",
+      "posixMode": "0o664",
+      "sha256": "2d934a7c9ec079ece40bab965da5bffd05ba110850dcdfbaada042b44d0e8787"
+    },
+    {
+      "action": "modified",
+      "bytes": 16106,
+      "gitMode": "100644",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteOperationProvider.swift",
+      "posixMode": "0o664",
+      "sha256": "9450876d15c55526ef6588d622eb941baba76d33dd063c5c95511927ae2914ad"
+    },
+    {
+      "action": "added",
+      "bytes": 20646,
+      "gitMode": "100644",
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteNativeEditorTests.swift",
+      "posixMode": "0o664",
+      "sha256": "566285dc3e73f7467d3910327ddf119c3c0d13fda0992c3dd03cd1d48cea936f"
+    },
+    {
+      "action": "modified",
+      "bytes": 3125,
+      "gitMode": "100644",
+      "path": "Modules/PinkhaAnyHost/Package.swift",
+      "posixMode": "0o664",
+      "sha256": "ef869e9e4566769f0b12e87c03ec862a6e0e761175417e7932ab7ee5964c0615"
+    },
+    {
+      "action": "added",
+      "bytes": 3927,
+      "gitMode": "100644",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyManagedCompleteNativeAcceptance.swift",
+      "posixMode": "0o664",
+      "sha256": "dfcb6483f8b705158a52c5b51774eac3743e153d746f3519f58acf12b67d49d2"
+    },
+    {
+      "action": "modified",
+      "bytes": 92935,
+      "gitMode": "100644",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift",
+      "posixMode": "0o664",
+      "sha256": "d95bf199762c1c815a4b20d910cd3f5fbed7b1f8bf182595c86d34acacff8993"
+    },
+    {
+      "action": "modified",
+      "bytes": 18470,
+      "gitMode": "100644",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+      "posixMode": "0o664",
+      "sha256": "56f4d9b8f6efa5f875f9418723a0ab51f2c48c374163aa2ffe679491594d436d"
+    },
+    {
+      "action": "added",
+      "bytes": 14650,
+      "gitMode": "100644",
+      "path": "Tools/ManagedDocuments/OriginalRenderer/CompleteNativeAcceptance/PLAN.md",
+      "posixMode": "0o664",
+      "sha256": "b6a8e9f1d3235a61c287e1787e1380bdfcff87e1fa6bba0e0585ecbced43f95c"
+    },
+    {
+      "action": "modified",
+      "bytes": 36818,
+      "gitMode": "100644",
+      "path": "Tools/ManagedDocuments/OriginalRenderer/generate_framework_project.py",
+      "posixMode": "0o664",
+      "sha256": "5f63cca967e4a3362b2332b5013a1e0eafc270c61611b60569b027f320425cb4"
+    }
+  ],
+  "state": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "staticChecks": {
+    "b588LocalCleanupOwnershipBodiesUnchanged": true,
+    "checkerSHA256": "70deae140fd476a39555fb7c127139d97ae699c5f3795f6be75c19207be6f271",
+    "generatorParsedNotExecuted": true,
+    "originalMountAssemblyUnchanged": true,
+    "originalProviderStoreCallbacksUnchanged": true,
+    "performed": "Python source/hash/AST-text and lexical delimiter checks only",
+    "productionRequireSavedBodyUnchanged": true,
+    "publicStoreAndStatusOnlyFactoryBodiesUnchanged": true,
+    "receiptBytes": 19788,
+    "receiptSHA256": "36ac1abc34d96babbea759675f60cff816ba3423eb91afae1d93a3b8487b1e32",
+    "sourceFileCount": 11,
+    "storeChangedFunctions": 13,
+    "storeFlagOffNormalizedSourceEqual": true,
+    "storeUnchangedFunctions": 46,
+    "swiftCompilerOrParserInvoked": false,
+    "testsInvoked": false
+  },
+  "timestampUTC": "2026-12-02T23:27:39.540424+00:00",
+  "unchangedCallees": [
+    {
+      "bytes": 960,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "ebd88df90a7355661c1adaa92000853df0410f9f",
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol.swift",
+      "sha256": "c41dd53747e0f8245aac0c173e0738cbcb8419f717a8f73ae05a6f11479f3b10"
+    },
+    {
+      "bytes": 11762,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "186dbee05e0040264b5e14f572f3b21d44096cdd",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyCompleteEditorState.swift",
+      "sha256": "afbe7a9f4e922b441313d58082d9133bff460d1a3c6fdfcff7eff3dd4466d32f"
+    },
+    {
+      "bytes": 30413,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "7d260bb27ada707daa76a8dcc0553845b853d020",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyDocument.swift",
+      "sha256": "5a40124f522a9963992175378f0131f4d48de78a2113565403a0f98ca1e249f0"
+    },
+    {
+      "bytes": 5897,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "58db36202edfcc5060fb583a0ba5da2601c6f57f",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyEditorOperations.swift",
+      "sha256": "4de14f2f798278add8e65bd81f5afb24151fd351061afc2b38200837bd387f46"
+    },
+    {
+      "bytes": 12713,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "4ad94a954a516acf5285f12a7e06935580f950fd",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyInlineCodec.swift",
+      "sha256": "f210e246cb7739b888487722ca5e918704d3001858373f27361221a027150802"
+    },
+    {
+      "bytes": 11011,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "c47ba2c7db144f9b7424ac2ed558411f9fcec95c",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyStructuralDocument.swift",
+      "sha256": "bf9ee24495470844c3dff641c011d725ea2557496afb00cbc7c74e8814ae121e"
+    },
+    {
+      "bytes": 8419,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "bf0ac677d3265ea2e9d393cd283e8714662cd6bb",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyStructuralProjection.swift",
+      "sha256": "d448f37cdd0ab7b5b9771397138670f63e0e555e5e21c6b21adfe9614c1ae123"
+    },
+    {
+      "bytes": 1961,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "b7446478daf9357874acd8b6ec0ea35471fad7e5",
+      "path": "Anytype/Sources/Models/Documents/Managed/ManagedAnyTextService.swift",
+      "sha256": "5ebc274b20fa5529d21381af5a144f4038d2fff6dd8b32f428fb35e898c66084"
+    },
+    {
+      "bytes": 50759,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "719b02f1ce8e24d672ab448a592286f97ce78559",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOwner.swift",
+      "sha256": "bf619f8e022c99d6f7f5f8e374b7213989639502801d36b754dcd95aedae9873"
+    },
+    {
+      "bytes": 1188,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "0f98a1117ae6a8dd68bf1e611f73485f804ba67d",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorLocalEventPublishing.swift",
+      "sha256": "22d3b03e4230d85e4bae007c22dcb45c82031ff86bfa9921e74491adcdd5fdc2"
+    },
+    {
+      "bytes": 3270,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "4eccf12179aa090e0c0fe9f74aa7029bcb6a9a0e",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorPageServiceDependencies.swift",
+      "sha256": "2e7f614e4ef9a3e72f6d2cb6d7084705da28177a21de773f964b9c84a12fb3f2"
+    },
+    {
+      "bytes": 54672,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "06721bd473eb77a77dee4d8b68732f931630c065",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockActionHandler.swift",
+      "sha256": "104a4024397c7249c1571ab14d5d747c92e5ef3e97d9877f6a8d42fb418720e0"
+    },
+    {
+      "bytes": 6816,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "4aee5ba34aec30ff456a6ee57c0694ff8011a8f0",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentConfiguration.swift",
+      "sha256": "99458b14591dc9fc56b2b5438b356f4c1014bef0eb3704f3db40871e4779c3c9"
+    },
+    {
+      "bytes": 24552,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "397b16d897682914873440beb55a5187f6593e79",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+      "sha256": "49b953087b3a2c4ca5834227dabbb5e2c2a9b0d0a83e0aa78a46d0b113c5ce9d"
+    },
+    {
+      "bytes": 10910,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "5a2f688d3293f048e3279b7dd0bdbc252a71286c",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+      "sha256": "fbf913917a330a127d6e9dc54a7d2eaa254256939c64df6a0d749d9af7842b20"
+    },
+    {
+      "bytes": 16062,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "c679bc28662fab88392cb2c15db0f2b9cbfa5b03",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedOriginalEditorMount.swift",
+      "sha256": "53cbb801ea211e67a62eef425b849e85c251eb2d88a91165c622a73c5760a18e"
+    },
+    {
+      "bytes": 13513,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "4ff258b28ae7ad82a7e218bc7414f3bd4e33fe79",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/AnyManagedOriginalStructuralPreviewMount.swift",
+      "sha256": "3ae016e517051e54e2f5f36bc9bcf2176f22a6390a477ba65cc3d8a794efd355"
+    },
+    {
+      "bytes": 4540,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "15c6128ee0a112ffdfefc1b96f9ba95f62704cb1",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyCompleteInputReceiver.swift",
+      "sha256": "7b4d5ef83fc4e45241897a4bc441273b7db1587f9622eddb8ed16d1d57b9fbfc"
+    },
+    {
+      "bytes": 10357,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "7d73cd3606558de4e8d5f1eac757c914672bcf49",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyEditorOperationProvider.swift",
+      "sha256": "2341f61c33037842c16244bad641d97294463ef4f1aa4c6e21fc976d4353c877"
+    },
+    {
+      "bytes": 9102,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "4c93642ff664474fc11ef8c9c8f8e58d3e94419e",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Managed/ManagedAnyStructuralOperationProvider.swift",
+      "sha256": "9d5d538739ad05ec829e3ee8f0db3a44db28fcffa1a9d6f1488d495d1f1394f1"
+    },
+    {
+      "bytes": 21648,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "e1d8c8cf501973ed038b5989c8fc217163e0f33b",
+      "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/BlockActionHandler.swift",
+      "sha256": "46740707a58f226a036eefb45ae5e643871d5a011408eef1ab5ac2b551ff3d45"
+    },
+    {
+      "bytes": 11653,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "bba619eab76b7a26e7fd900840f2bdaa8b923db2",
+      "path": "Anytype/Sources/ServiceLayer/Block/BlockActionHandler/KeyboardActionHandler/KeyboardActionHandler.swift",
+      "sha256": "82a9da2252f557a68ca028858bc0bc797d4072df669b6e9442fa903dfa1788f7"
+    },
+    {
+      "bytes": 19648,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "54dae2c6a0c7eb8cc95b4d13fa1d44d13d3443bb",
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteEditorTests.swift",
+      "sha256": "05d4ba8b5df87cc5332a61d4df8ed8db545f3a612984737e56b8d760b122cabe"
+    },
+    {
+      "bytes": 10055,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "9720aabf69d16c1a54d8f5cc8f176a44b591fe95",
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyCompleteVectorCorpus.swift",
+      "sha256": "ac42ff93d5ff86945f94999dc7667551bb9e34f7eeb8374c3d4f9aca0d747a73"
+    },
+    {
+      "bytes": 21226,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "743979f36ecd9afe48a4220e45dc67998a4e2e91",
+      "path": "AnytypeTests/ManagedOriginalEditor/ManagedAnyOriginalNativeEditorTests.swift",
+      "sha256": "2b33125a59c70cab8df63973037a81992ea3c71cf52cebb93371bea03a050d70"
+    },
+    {
+      "bytes": 19407,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "36fa23d98dfa920e9949aa4b5902253fd2c583da",
+      "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyTorahQuoteInsertionContract.swift",
+      "sha256": "93aab9a340d46b86b7afb289321d16f1245d362db6c438fbc8c0d7101399d7eb"
+    },
+    {
+      "bytes": 13600,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "0dc878785b449be875b3278ef286744566926efa",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHostTorahQuoteAssociationReader.swift",
+      "sha256": "7006581443081fa4453bfe25825ddceb69f9b05cb3d78164c86841fba84671cc"
+    },
+    {
+      "bytes": 4282,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "ee05750f3962991758906661691b8d3e74d04975",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyManagedWorkspaceStructuralScope.swift",
+      "sha256": "a56a959090e4d6f15de3b6fabd5348d4d7d6df78b9455d09203846ec9a7a6e28"
+    },
+    {
+      "bytes": 6644,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "4c40f0eb2b7dbf2eb011d3702cd177d8dfdc1285",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralCompleteWindow.swift",
+      "sha256": "c637ae6b0670c2f6a9c775021e1a4c1a67219b4eee88b802edf2ad09814a3202"
+    },
+    {
+      "bytes": 27577,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "3a620a6621b537fe9aa1a0562fc869e9df9c81ff",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralIntentJournal.swift",
+      "sha256": "73d476f762f4c3d9d464784b2b48f88f2097c1fee396c6507e7271afd4117267"
+    },
+    {
+      "bytes": 2835,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "76ffe38234eccfaa5237f026555780550889aaeb",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralParagraphStyle.swift",
+      "sha256": "25cddb98442488f18763f8e5634f48cc111f1aaf553213ef08ee723901c85fc6"
+    },
+    {
+      "bytes": 10066,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "73c075bf6d2b6a18468d2053b72d7a0b8a4c19d2",
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeStructuralCompleteVectorCorpus.swift",
+      "sha256": "e7360ffda919ecbc34bf026b65fff0d039721fbf5b3f10895bb72c4f70f8d7ca"
+    },
+    {
+      "bytes": 47121,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "4c98379125c9262c9cebcc3ececd9004f09a04b3",
+      "path": "Modules/PinkhaAnyNative/Sources/PinkhaAnyNative/AnyNativeApplication.swift",
+      "sha256": "f2b407e85fa780255571c68667580bcb6c46b4120cf6d92e012a80a48a942d77"
+    },
+    {
+      "bytes": 10332,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "f32d06d4b552ea26fd342233bd7819818f140172",
+      "path": "Modules/PinkhaAnyNative/Sources/PinkhaAnyNative/AnyNativeManagedWorkspace.swift",
+      "sha256": "14d20685849d3371ebeb64fbb924854698ec575361d58b421de2950efa91dad7"
+    },
+    {
+      "bytes": 38355,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "c74eea41dfd0601065697813996705c90d52f7a1",
+      "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/AnyManagedStructuralNativeTests.swift",
+      "sha256": "ae2e731d4170573ca501595a95f9a8363b7eb0adfee8adfcfb377cb233f35307"
+    },
+    {
+      "bytes": 19957,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "1b405ae4a6b75003147d881d030ab2422aa3c73e",
+      "path": "Modules/PinkhaAnyRuntime/Sources/PinkhaAnyRuntime/AnyEmbeddedRuntime.swift",
+      "sha256": "7110984fbdfe6767bc8a75ca9e86a102a261cc34e418fd840c763f8cff2b55e0"
+    },
+    {
+      "bytes": 15042,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "2dc44f49015e653e92030ef200d0a07da7a18486",
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryRecovery.swift",
+      "sha256": "b1d5ebec63f9fd2d36d88afc0bb5880afd81b4def8d8588024486370a59f9d5a"
+    },
+    {
+      "bytes": 1809,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "45cc719e6aebc1559620589710fa6acf78f7656c",
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyUIPresentationLifetime.swift",
+      "sha256": "43f92a43f956d475a0f87c02c62210a8811da80333b2ec9ccdf554a7fd0b1deb"
+    },
+    {
+      "bytes": 3371,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift",
+      "sha256": "ad5204428350a44aea0cdbebbdb88276340decc37021b03fed79d5d6eaaf53ac"
+    },
+    {
+      "bytes": 15128,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "e9bcec8e147ccd196d6d585bc5d1198b7d023078",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationModels.swift",
+      "sha256": "0007274a78d39fd4c8e0105eb50cec106c807cf53735caa0de1f4a85cd7fbde1"
+    },
+    {
+      "bytes": 975,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "e6abae60a15aafddd63fbdb3316fcdd6d08a5414",
+      "path": "Modules/ProtobufMessages/Sources/PinkhaUnifiedManagedCompleteRuntimeProfile.swift",
+      "sha256": "5511c205806f2badc325bc54f243469174544030d71635b8f5e4ab3b7736cd88"
+    },
+    {
+      "bytes": 435,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "d7a9d7e80eefbff4c2dd49a035d2eabdb361b4c0",
+      "path": "Modules/Services/Sources/Models/MiddlewareString.swift",
+      "sha256": "de5fd680386b140a7a15922be4f8d0cf1f03c5d25863f29943acbf0fc3754494"
+    },
+    {
+      "bytes": 18819,
+      "currentWorkingBodyVerified": false,
+      "gitMode": "100644",
+      "gitObject": "fb693b27b554985309b78ba603f96acd22539638",
+      "path": "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/DocumentContract.swift",
+      "sha256": "36711584213dd78c34147e2bbe15570ef56e04be468dfb77e899a931974c116a"
+    }
+  ],
+  "unchangedCommittedTreeIDs": {
+    "Anytype.xcodeproj": "e587bda500a84a0592723476e1a91c0d5c305807",
+    "Modules/PinkhaAnyEngine": "eb34bb2a97f4e14ea76e4b245c0668a04e298311",
+    "Modules/PinkhaAnyIntegration": "b22fdc276b6b278e396d7e62a2815fac58866e67",
+    "Modules/PinkhaAnyNative": "34d74b7bbbcbd959bea5025a71432c8859ed13a0",
+    "Modules/PinkhaAnyRuntime": "4a161dc132b2b3751b406a846493e9c194bb6dde",
+    "Modules/PinkhaAnyUI": "03fd51bfd1843d9a16e4469ae14bb79bf238d784",
+    "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
+    "Modules/ProtobufMessages": "2047b9d8cbeabe935040ee321d923ae9ccae4879"
+  },
+  "unchangedPackageResolved": [
+    {
+      "bytes": 15183,
+      "gitMode": "100644",
+      "gitObject": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee",
+      "path": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f"
+    },
+    {
+      "bytes": 656,
+      "gitMode": "100644",
+      "gitObject": "1d916453b7ed167a10b7f520d5467f1f40adfecc",
+      "path": "Modules/PinkhaAnyEngine/Package.resolved",
+      "sha256": "50ddc3fc5398afb197e62f3cd8aa251315dbdd8d9d1d67e0dc665862ef3258af"
+    },
+    {
+      "bytes": 2509,
+      "gitMode": "100644",
+      "gitObject": "b5938a8ec5eab12135532dfb2d2e7d427bf350de",
+      "path": "Modules/PinkhaAnyHanlin/Package.resolved",
+      "sha256": "35720ef6d7a4e2da8d380d3967ac3d710232cebf744cf4859a3a9d61a994e8bf"
+    },
+    {
+      "bytes": 915,
+      "gitMode": "100644",
+      "gitObject": "272bc0836220e7d04909881e2302c1c6d90342e7",
+      "path": "Modules/PinkhaAnyHost/Package.resolved",
+      "sha256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec"
+    },
+    {
+      "bytes": 914,
+      "gitMode": "100644",
+      "gitObject": "e39dd3cde02d11b095281ae31e93c49d3aded20c",
+      "path": "Modules/PinkhaAnyIntegration/Package.resolved",
+      "sha256": "246c3e307ff10166c0a678bde4716be84a70be75fefe81a2e684fe587596aa15"
+    },
+    {
+      "bytes": 2509,
+      "gitMode": "100644",
+      "gitObject": "2070fbe461fa3d9a5fb59f7c35725137adfede3e",
+      "path": "Modules/PinkhaAnyUI/Package.resolved",
+      "sha256": "f749a3f7c97ea55df411f74338bb3883253da48cc401c244ff7fcc9bb95bf074"
+    },
+    {
+      "bytes": 379,
+      "gitMode": "100644",
+      "gitObject": "14eb0421ce195d1bbb5d7bfd624b9fa4f955b980",
+      "path": "Modules/PinkhaTorahPresentation/Package.resolved",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b"
+    },
+    {
+      "bytes": 915,
+      "gitMode": "100644",
+      "gitObject": "e2e32858b4ec2eb8764d126ec3d1387de92d9f77",
+      "path": "Modules/UnifiedDocumentsSDK/Package.resolved",
+      "sha256": "e8b31fc102e9db604e29d4e3b9cf580d2ce200e2b46a9a4d92f666e73b9b34f7"
+    },
+    {
+      "bytes": 656,
+      "gitMode": "100644",
+      "gitObject": "1d916453b7ed167a10b7f520d5467f1f40adfecc",
+      "path": "Tools/AnyEngineValidation/evidence/guarded-hierarchy-native-v7-watchdog-v1/provenance/CanonicalSources/Modules/PinkhaAnyEngine/Package.resolved",
+      "sha256": "50ddc3fc5398afb197e62f3cd8aa251315dbdd8d9d1d67e0dc665862ef3258af"
+    },
+    {
+      "bytes": 914,
+      "gitMode": "100644",
+      "gitObject": "c090f33e2dcade793327e50848392e842f76f572",
+      "path": "Tools/AnyEngineValidation/evidence/guarded-hierarchy-native-v7-watchdog-v1/provenance/CanonicalSources/Modules/PinkhaAnyIntegration/Package.resolved",
+      "sha256": "b8540dae4b82c93169772bdd1944d1fdc1d3447757b0ff4319ccc6fef1267228"
+    },
+    {
+      "bytes": 678,
+      "gitMode": "100755",
+      "gitObject": "537f4d3c42a5a86114eb052d363f5c7bad12bb9a",
+      "path": "Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/inputs/swift-originals/Tools/anytype-swift-filesplit/Package.resolved",
+      "sha256": "0f0738b20254fa37d53e97eac643e9b371fedd2787e2ec04d10e09a6b4f78fea"
+    },
+    {
+      "bytes": 678,
+      "gitMode": "100755",
+      "gitObject": "537f4d3c42a5a86114eb052d363f5c7bad12bb9a",
+      "path": "Tools/anytype-swift-filesplit/Package.resolved",
+      "sha256": "0f0738b20254fa37d53e97eac643e9b371fedd2787e2ec04d10e09a6b4f78fea"
+    },
+    {
+      "bytes": 20820,
+      "gitMode": "100644",
+      "gitObject": "8b3d8481536f0267760ed8b3dfe609f0775aefa8",
+      "path": "docs/pinkha-wave3/20261130-original-application-graph-source/authored78/Package.resolved",
+      "sha256": "2d6cc976c6a26fe2cb491a95ec5231c82823c4b89dac8fc39eacfb8c2b0d293b"
+    },
+    {
+      "bytes": 12595,
+      "gitMode": "100644",
+      "gitObject": "9a6aace0adc6e6794afb93696854af37b7565377",
+      "path": "docs/validation/20261122-heart-dependency-resolution/original/generated-Package.resolved",
+      "sha256": "e1f20cfcd191832a49f3f94925aa314968d8ee9e344d6fac9a4aa30f2d90cc4f"
+    },
+    {
+      "bytes": 12595,
+      "gitMode": "100644",
+      "gitObject": "9a6aace0adc6e6794afb93696854af37b7565377",
+      "path": "docs/validation/20261122-heart-dependency-resolution/original/original-Package.resolved",
+      "sha256": "e1f20cfcd191832a49f3f94925aa314968d8ee9e344d6fac9a4aa30f2d90cc4f"
+    },
+    {
+      "bytes": 12595,
+      "gitMode": "100644",
+      "gitObject": "9a6aace0adc6e6794afb93696854af37b7565377",
+      "path": "docs/validation/20261123-sdk06-original-native-continuation/attempt2-originals/attempt2/artifacts/lane-and-first-ui/failed-original30/app/Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "e1f20cfcd191832a49f3f94925aa314968d8ee9e344d6fac9a4aa30f2d90cc4f"
+    },
+    {
+      "bytes": 12595,
+      "gitMode": "100644",
+      "gitObject": "9a6aace0adc6e6794afb93696854af37b7565377",
+      "path": "docs/validation/20261123-sdk06-original-native-continuation/attempt2-originals/attempt2/artifacts/lane-and-first-ui/original-name-collision/app/Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "e1f20cfcd191832a49f3f94925aa314968d8ee9e344d6fac9a4aa30f2d90cc4f"
+    },
+    {
+      "bytes": 12595,
+      "gitMode": "100644",
+      "gitObject": "9a6aace0adc6e6794afb93696854af37b7565377",
+      "path": "docs/validation/20261123-sdk06-original-native-continuation/attempt2-originals/attempt2/artifacts/lane-and-first-ui/synthetic-ui-prerequisites/app/Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "e1f20cfcd191832a49f3f94925aa314968d8ee9e344d6fac9a4aa30f2d90cc4f"
+    },
+    {
+      "bytes": 12595,
+      "gitMode": "100644",
+      "gitObject": "9a6aace0adc6e6794afb93696854af37b7565377",
+      "path": "docs/validation/20261123-sdk06-original-native-continuation/fixtures/original-Package.resolved",
+      "sha256": "e1f20cfcd191832a49f3f94925aa314968d8ee9e344d6fac9a4aa30f2d90cc4f"
+    },
+    {
+      "bytes": 914,
+      "gitMode": "100644",
+      "gitObject": "961e4d05dec31d5d4c1235b9dccf83ec8a29f80d",
+      "path": "docs/validation/20261123-semantic-any-host/originals/Package.resolved",
+      "sha256": "b18871991c6ce371f9a7101533692fc748be23c4bd9b11df75f8d49b762fc48d"
+    },
+    {
+      "bytes": 897,
+      "gitMode": "100644",
+      "gitObject": "dd979c9da5ab5e8df97163f5429f67a38b02fe25",
+      "path": "docs/validation/20261123-semantic-heart-swift/attempt3-controls-pass/HostControls.Package.resolved",
+      "sha256": "3173ca0dd7f4182585a0a7267ad55f1a2141be48a5a05ccea969bbc0536ed2b7"
+    },
+    {
+      "bytes": 1198,
+      "gitMode": "100644",
+      "gitObject": "6a996f133f2840d76de59b02036a2ca1cbe4985d",
+      "path": "docs/validation/20261124-hanlin-host-catalog/actual-mac-comparison/harness-Package.resolved",
+      "sha256": "7882ef847a4aaa1bfa2ee128122393cf718f393485d9658bb93f402f740f2c17"
+    },
+    {
+      "bytes": 1226,
+      "gitMode": "100644",
+      "gitObject": "a8da5f76b5b6e8f901e6e40c5da3a4ba37fa6d79",
+      "path": "docs/validation/20261125-hanlin-final-sdk/original-proof-Package.resolved",
+      "sha256": "94502e6fb2a6c9a406befa7a7c5d3cc9309cfddeaf6bd324857a5bd7e4081d6f"
+    },
+    {
+      "bytes": 15183,
+      "gitMode": "100644",
+      "gitObject": "d5c29f59bb54d2ae3060fe4ad36d16cde30a3486",
+      "path": "docs/validation/20261126-app14-unified-build/original-Package.resolved",
+      "sha256": "e22368e522ac795253935b0a31e39d1b36bd9043ef2ed1014845927914527ccd"
+    },
+    {
+      "bytes": 915,
+      "gitMode": "100644",
+      "gitObject": "7b0bc9123f34742a1336f7520b9060cdc59c43d3",
+      "path": "docs/validation/20261127-wave2-component-cache-custody/originals/Package.resolved",
+      "sha256": "dd338df7aba015276d48f10bba2f6ad2487a21417e4e5b23116db94366926a4e"
+    },
+    {
+      "bytes": 915,
+      "gitMode": "100644",
+      "gitObject": "7b0bc9123f34742a1336f7520b9060cdc59c43d3",
+      "path": "docs/validation/20261127-wave2-native-block-creation/component-attempt1/Package.resolved",
+      "sha256": "dd338df7aba015276d48f10bba2f6ad2487a21417e4e5b23116db94366926a4e"
+    },
+    {
+      "bytes": 915,
+      "gitMode": "100644",
+      "gitObject": "7b0bc9123f34742a1336f7520b9060cdc59c43d3",
+      "path": "docs/validation/20261127-wave2-native-block-creation/component-attempt1/compiled-source/Package.resolved",
+      "sha256": "dd338df7aba015276d48f10bba2f6ad2487a21417e4e5b23116db94366926a4e"
+    }
+  ]
+}

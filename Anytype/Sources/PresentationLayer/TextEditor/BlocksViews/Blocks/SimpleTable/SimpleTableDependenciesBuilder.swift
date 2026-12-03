@@ -20,14 +20,10 @@ final class SimpleTableDependenciesBuilder {
     private let accessoryStateManager: any AccessoryViewStateManager
     private weak var moduleOutput: (any EditorPageModuleOutput)?
     
-    @Injected(\.blockTableService)
-    private var tableService: any BlockTableServiceProtocol
-    @Injected(\.pasteboardBlockDocumentService)
-    private var pasteboardService: any PasteboardBlockDocumentServiceProtocol
-    @Injected(\.defaultObjectCreationService)
-    private var defaultObjectService: any DefaultObjectCreationServiceProtocol
-    @Injected(\.typesService)
-    private var typesService: any TypesServiceProtocol
+    private let tableService: any BlockTableServiceProtocol
+    private let pasteboardService: (any PasteboardBlockDocumentServiceProtocol)?
+    private let defaultObjectService: any DefaultObjectCreationServiceProtocol
+    private let typesService: any TypesServiceProtocol
     
     weak var mainEditorSelectionManager: (any SimpleTableSelectionHandler)?
     
@@ -40,8 +36,17 @@ final class SimpleTableDependenciesBuilder {
         mainEditorSelectionManager: (any SimpleTableSelectionHandler)?,
         responderScrollViewHelper: ResponderScrollViewHelper,
         accessoryStateManager: some AccessoryViewStateManager,
-        moduleOutput: (any EditorPageModuleOutput)?
+        moduleOutput: (any EditorPageModuleOutput)?,
+        serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.tableService = serviceDependencies?.blockTableService ?? Container.shared.blockTableService()
+        if let serviceDependencies {
+            self.pasteboardService = serviceDependencies.pasteboardBlockDocumentService
+        } else {
+            self.pasteboardService = Container.shared.pasteboardBlockDocumentService()
+        }
+        self.defaultObjectService = serviceDependencies?.defaultObjectCreationService ?? Container.shared.defaultObjectCreationService()
+        self.typesService = serviceDependencies?.typesService ?? Container.shared.typesService()
         self.document = document
         self.router = router
         self.handler = handler

@@ -30,8 +30,18 @@ public protocol TorahEditorNotesService: AnyObject, Sendable {
     func createNote(for selection: TorahInspectorSelection,
                     authorize: @escaping TorahAssociationWriteAuthorization) async throws -> T5NoteCreationOutcome
     func noteObjectId(noteId: String, for selection: TorahInspectorSelection) async throws -> String?
+    func noteTarget(noteId: String, for selection: TorahInspectorSelection) async throws -> (objectID: String, blockID: String?)?
     func unlink(noteId: String, for selection: TorahInspectorSelection,
                 authorize: @escaping TorahAssociationWriteAuthorization) async throws
     func unlink(document: TorahRelatedDocument, for selection: TorahInspectorSelection,
                 authorize: @escaping TorahAssociationWriteAuthorization) async throws
+}
+
+public extension TorahEditorNotesService {
+    /// Existing engines can keep document-only note links. Providers with an
+    /// original block-level T5 target return it without inventing another route.
+    func noteTarget(noteId: String, for selection: TorahInspectorSelection) async throws -> (objectID: String, blockID: String?)? {
+        guard let objectID = try await noteObjectId(noteId: noteId, for: selection) else { return nil }
+        return (objectID, nil)
+    }
 }

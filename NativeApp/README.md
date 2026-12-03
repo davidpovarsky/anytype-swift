@@ -232,3 +232,88 @@ runtime replacement. Every recovered draft obtains a fresh native snapshot;
 a late matching native confirmation is reconciled without another write, and
 remaining changes require review. This is not process-persistent unsaved-draft
 storage.
+
+## Embedding the existing managed document editor (PRO-02)
+
+The iOS SDK exposes AnyNativePresentationSession.mountManagedDocument with
+expected account, Space, native object ID and logical UUID arguments.
+It borrows the already mounted account, Space, original session and native
+runtime. The host retains one presentation session for the process. The signed
+native root must prove that the physical object locator matches the stable
+logical UUID; a copied title, a UUID from another document or a stale owner cannot
+establish admission.
+
+The returned AnyNativeManagedDocumentMount owns only one editor presentation.
+Display AnyNativeManagedDocumentView inside the host's navigation container.
+It is the same AnyNativeDocumentView/AnyNativeEditor used by Pinkha, including its
+original toolbar, text selection, block UI, properties, history, MiniApps and
+managed attachments. The mount does not convert, flatten, clone or recreate
+the document.
+
+The existing native library schema must be available. Opening a mount may read
+that schema through AnyLibraryPresentation.open; it does not silently install
+or modify a missing schema. If the original library reports setup is required,
+use its existing explicit setup action before embedding. Native editor feature
+availability still follows the runtime's capability contracts.
+
+The onEvent callback provides opened identity, selection changes, original
+editor write-state observations and closure. A saved write state and its native
+version retain the original local readback meaning; they do not acknowledge
+remote delivery. The onOpenDocument callback lets the host route links without
+allowing the editor to launch another engine. Hosts must await closeAndDrain
+before replacing an editor. Parent workspace revocation synchronously retires
+children and drains them before native shutdown.
+
+The ordinary Pinkha shared-document route consumes this same mount. Returning
+to a document creates a fresh presentation under the original native session,
+rather than returning a drained presentation from the library cache.
+
+Focused acceptance: AnyManagedEditorMountTests.
+testOriginalEditorMountVerifiesIdentityAndClosesOnlyItsChild creates a disposable
+native account/Space, verifies UUID admission, renders the actual editor through
+a UIHostingController, observes selection, changes Hebrew text through the
+original editor, verifies its native save event, drains/reopens the child and
+reads the persisted text before checking synchronous parent revocation. It does not assert three installed-app acceptance
+or remote device synchronization.
+
+### Source-bound Hanlin build correction
+
+Tools/Hanlin/apply_managed_host_actor_overlay.py applies one exact-hash-guarded
+MainActor initializer annotation to the pinned Hanlin source. It preserves the
+supplier file and writes a separate before/after receipt. This is an explicit
+consumer-source correction, not unchanged Hanlin-source certification. The
+Hanlin producer must absorb the correction before a clean distribution claim;
+the original source lock and source-integrity metadata are not rewritten.
+
+Tools/Hanlin/apply_managed_script_schema_import_overlay.py separately guards the
+original canonical script adapter and schema validator hashes, adds its missing
+HanlinAgentCore import, and records another original/consumer receipt. AI_Hanlin
+already declares that target dependency. Input and output validation still call
+the original HanlinHostSchemaValidation implementation.
+
+### Explicit managed account entry
+
+A host can pass managedIdentity: AnyNativeManagedIdentityConfiguration when
+creating its existing AnyNativePresentationSession or AnyNativeRootView with
+managedWorkspace: true. The configuration is ignored outside managed mode.
+Use the same authorized namespace/provider across hosts and let the application
+read the active runtime's network binding. Namespace strings do not grant account
+authority.
+
+The original shared-store executable derives this configuration from its scoped
+launch configuration. The account Form shows separate, initially unchecked
+consents for server-readable content and protected identity recovery. Creation,
+provider discovery, restore and interrupted-enrollment retry enter the original
+root operation/cancellation owner. Successful provider readback continues into
+the original account and Space route. It does not attest a remote iCloud copy.
+
+A durable pending managed enrollment stays on that account entry and offers
+same-account retry. It never automatically opens the phrase backup screen.
+A host with a different or missing provider keeps that account closed and
+explains the configuration mismatch. The ordinary encrypted account flow keeps
+its existing phrase acknowledgement and original runtime.
+
+The concrete provider and account lifecycle are documented in
+Modules/PinkhaManagedIdentity/HOST-INTEGRATION.md. Real second-device provider
+replication, distribution signing and the three independently installed apps
+remain separate acceptance gates.

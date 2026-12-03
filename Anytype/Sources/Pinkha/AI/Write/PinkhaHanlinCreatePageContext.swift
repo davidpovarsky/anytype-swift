@@ -107,6 +107,11 @@ final class PinkhaHanlinCreatePageContext {
     /// It still advertises only read capabilities; this does not install a writable SDK catalog.
     func makeReadAdapter() throws -> PinkhaHanlinHostAdapter { try .init(access: authority) }
 
+    func validateOriginalSource() throws {
+        guard !invalidated else { throw HanlinHostError.staleContext }
+        try authority.validateOriginalSource(session.context)
+    }
+
     func requestContextReadConsent() async throws { try await authority.requestContextReadConsent() }
 
     func cancelConfirmation(for id: HanlinToolInvocationID) {

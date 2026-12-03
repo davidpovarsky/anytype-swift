@@ -27,9 +27,9 @@ struct AnytypeToggle: View {
             AnytypeText(title, style: font)
                 .foregroundStyle(Color.Text.primary)
         }
-        .if(title.isEmpty) {
+        .if(title.isEmpty, transform: {
             $0.labelsHidden()
-        }
+        })
         .toggleStyle(SwitchToggleStyle(tint: .Control.accent50))
         
         .onChange(of: model.isOn) { onChange($1) }

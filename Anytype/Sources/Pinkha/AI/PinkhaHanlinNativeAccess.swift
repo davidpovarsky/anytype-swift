@@ -11,7 +11,16 @@ import HanlinHostContracts
 /// Real Anytype authority, scoped to the presenting scene/route/editor, never to a model-supplied target.
 @MainActor
 final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
+    /// Explicit external READ containment. The receiving window owns this
+    /// validator and resolves its real native prompt controller. It grants no
+    /// consent and never satisfies a local ChatPresentation's mount guard.
+    struct ExternalReadMount {
+        let validate: @MainActor () throws -> Void
+        let promptController: @MainActor () throws -> UIViewController
+    }
+
     let session: HanlinHostSession
+    private let externalReadMount: ExternalReadMount?
     private weak var presenter: UIViewController?
     private weak var promptOwner: PinkhaHanlinChatController?
     private weak var scene: UIWindowScene?
@@ -37,7 +46,8 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
     private let lifecycle = Container.shared.objectLifecycleService()
 
     init(presenter: UIViewController, routeOwner: SpaceHubCoordinatorViewModel,
-         conversationID: UUID, locale: Locale) throws {
+         conversationID: UUID, locale: Locale,
+         externalReadMount: ExternalReadMount? = nil) throws {
         guard let scene = presenter.viewIfLoaded?.window?.windowScene,
               let spaceID = routeOwner.currentSpaceId, !spaceID.isEmpty else { throw HanlinHostError.invalidContext }
         let accountID = Container.shared.accountManager().account.id
@@ -50,6 +60,7 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
         guard document != nil || selected.isEmpty else { throw HanlinHostError.invalidContext }
         let snapshot = try document.map { try Self.project(document: $0, selection: selected) }
         self.presenter = presenter
+        self.externalReadMount = externalReadMount
         self.scene = scene
         self.routeOwner = routeOwner
         self.sourceEditor = editor
@@ -73,7 +84,7 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
             Task { @MainActor in self?.returnHandoff?.cancel() }
         }
         try validate(session.context)
-        editor?.pinkhaHanlinPresentationID = session.id
+        if externalReadMount == nil { editor?.pinkhaHanlinPresentationID = session.id }
         installInvalidation(document: document, selection: selection, routeOwner: routeOwner, scene: scene)
     }
 
@@ -85,6 +96,7 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
     }
 
     func installPromptOwner(_ controller: PinkhaHanlinChatController) throws {
+        guard externalReadMount == nil else { throw HanlinHostError.denied }
         try validate(session.context)
         guard controller.presentation.session == session,
               controller.viewIfLoaded?.window?.windowScene === scene else { throw HanlinHostError.staleContext }
@@ -93,8 +105,14 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
 
     func requestContextReadConsent() async throws {
         try validate(session.context)
-        guard objectWasBound, let presenter = promptOwner else { throw HanlinHostError.denied }
-        try await readConsent.request(from: presenter, locale: Locale(identifier: session.context.localeIdentifier)) { [weak self] in
+        guard objectWasBound else { throw HanlinHostError.denied }
+        let presenter: UIViewController
+        if let externalReadMount { presenter = try externalReadMount.promptController() }
+        else if let promptOwner { presenter = promptOwner }
+        else { throw HanlinHostError.denied }
+        try validate(session.context)
+        try await readConsent.request(from: presenter, locale: Locale(identifier: session.context.localeIdentifier),
+                                      externalRead: externalReadMount != nil) { [weak self] in
             guard let self else { throw HanlinHostError.staleContext }
             try self.validate(self.session.context)
         }
@@ -106,9 +124,103 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
         guard objectWasBound, readConsent.authorized else { throw HanlinHostError.denied }
     }
 
-    func validate(_ context: HanlinHostContext) throws {
+    /// Source lifetime only, for composing a real embedded mount. This grants
+    /// no read/write consent and deliberately does not recurse into the UI.
+    /// Captures the original source BEFORE waiting for an older conversation to
+    /// drain. This witness owns no host session, presentation, consent or grant.
+    /// It reuses this access owner's exact projector and one-way source fences.
+    static func prepareSource(editor: EditorPageController,
+                              routeOwner: SpaceHubCoordinatorViewModel) throws -> SourcePreparation {
+        guard let model = editor.viewModel, let scene = editor.viewIfLoaded?.window?.windowScene,
+              let space = routeOwner.currentSpaceId else { throw HanlinHostError.staleContext }
+        let document = model.document
+        let selection = model.blocksStateManager
+        let selected = selectedIDs(selection)
+        let snapshot = try project(document: document, selection: selected)
+        let originalSource = try sourceFence(document: document, selection: selected)
+        let accounts = Container.shared.accountManager()
+        let account = accounts.account.id
+        let fence = PinkhaHanlinRevocationFence()
+        var subscriptions: [AnyCancellable] = []
+        document.syncPublisher.sink { [weak document] _ in
+            guard let document,
+                  (try? Self.sourceFence(document: document, selection: selected)) == originalSource else {
+                fence.revoke(); return
+            }
+        }.store(in: &subscriptions)
+        observeSelection(selection.editorEditingStatePublisher, expected: selected,
+                         revoke: { fence.revoke() }).store(in: &subscriptions)
+        accounts.accountPublisher.sink { value in
+            if !Self.exact(value.id, account) || value.status != .active { fence.revoke() }
+        }.store(in: &subscriptions)
+        NotificationCenter.default.publisher(for: UIScene.willDeactivateNotification, object: scene)
+            .sink { _ in fence.revoke() }.store(in: &subscriptions)
+        withObservationTracking { _ = routeOwner.currentSpaceId } onChange: { fence.revoke() }
+        let witness = SourcePreparation(fence: fence, subscriptions: subscriptions) {
+            [weak editor, weak routeOwner, weak document, weak selection, weak scene] context in
+            guard let editor, let routeOwner, let document, let selection, let scene,
+                  let model = editor.viewModel, model.document === document,
+                  model.blocksStateManager === selection,
+                  editor.viewIfLoaded?.window?.windowScene === scene,
+                  scene.activationState == .foregroundActive,
+                  !editor.isBeingDismissed, !editor.isMovingFromParent,
+                  Self.exact(accounts.account.id, account), accounts.account.status == .active,
+                  routeOwner.currentSpaceId.map({ Self.exact($0, space) }) == true,
+                  Self.selectedIDs(selection).map({ Data($0.utf8) }) == selected.map({ Data($0.utf8) }),
+                  try Self.sourceFence(document: document, selection: selected) == originalSource else {
+                throw HanlinHostError.staleContext
+            }
+            if let context {
+                guard Self.exact(context.namespace.app, "anytype"),
+                      Self.exact(context.namespace.account, account),
+                      Self.exact(context.namespace.workspace, space), Self.exact(context.namespace.space, space),
+                      context.objectReference.map({ Self.exact($0, snapshot.objectReference) }) == true,
+                      context.sourceRevision.map({ Self.exact($0, snapshot.sourceRevision) }) == true,
+                      context.selectionReferences.map({ Data($0.utf8) }) == selected.map({ Data($0.utf8) }) else {
+                    throw HanlinHostError.staleContext
+                }
+            }
+        }
+        try witness.validate()
+        return witness
+    }
+
+    @MainActor
+    final class SourcePreparation {
+        private let fence: PinkhaHanlinRevocationFence
+        private var subscriptions: [AnyCancellable]
+        private let originalSource: (HanlinHostContext?) throws -> Void
+
+        fileprivate init(fence: PinkhaHanlinRevocationFence, subscriptions: [AnyCancellable],
+                         originalSource: @escaping (HanlinHostContext?) throws -> Void) {
+            self.fence = fence
+            self.subscriptions = subscriptions
+            self.originalSource = originalSource
+        }
+
+        func validate(_ context: HanlinHostContext? = nil) throws {
+            guard !fence.isRevoked else { throw HanlinHostError.staleContext }
+            try originalSource(context)
+            guard !fence.isRevoked else { throw HanlinHostError.staleContext }
+        }
+
+        func retire() { fence.revoke(); subscriptions.removeAll() }
+    }
+
+    func validateOriginalSource(_ context: HanlinHostContext) throws {
         guard !fence.isRevoked else { throw HanlinHostError.staleContext }
         try validateNativeOwner(context)
+    }
+
+    func validate(_ context: HanlinHostContext) throws {
+        try validateOriginalSource(context)
+        // Once the original prompt owner is bound, every read/write/Allow also
+        // requires its current modal or embedded native mount and live scope.
+        if let externalReadMount {
+            try externalReadMount.validate()
+            // A host callback can synchronously revoke the captured source.
+            try validateOriginalSource(context)
+        } else if let promptOwner { try promptOwner.presentation.validateInstallation(for: session) }
     }
 
     /// Native ownership only. The sole post-close caller records a previously authorized UI receipt.

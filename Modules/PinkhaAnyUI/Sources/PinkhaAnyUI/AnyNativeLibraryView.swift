@@ -17,6 +17,7 @@ private struct AnyNativeNameRequest: Identifiable {
     let kind: PinkhaHierarchyNodeKind
     let parentID: String?
     let isNote: Bool
+    var isManaged: Bool = false
 }
 
 private struct AnyNativeBookmarkSubmission {
@@ -31,6 +32,7 @@ private struct AnyNativeNameSubmission {
     let isNote: Bool
     let title: String
     var bookmark: AnyNativeBookmarkSubmission? = nil
+    var isManaged: Bool = false
 }
 
 /// One coherent native Space. Its account/session/creators are supplied by the
@@ -53,10 +55,12 @@ public struct AnyNativeLibraryView: View {
                 onRequestClose: @escaping @MainActor () async -> Void,
                 lifetime: AnyUIPresentationLifetime, recovery: AnyNativeLibraryRecovery,
                 onManageMembers: (@MainActor () -> Void)? = nil,
-                personalNavigation: AnyNativePersonalNavigationStore? = nil) {
+                personalNavigation: AnyNativePersonalNavigationStore? = nil,
+                sharedHanlinConversationForDocument: AnyLibraryPresentation.SharedHanlinConversationProvider? = nil) {
         _model = State(initialValue: AnyLibraryPresentation(client: client, session: session,
             objects: objects, blocks: blocks, capabilities: capabilities, lifetime: lifetime, recovery: recovery,
-            personalNavigation: personalNavigation))
+            personalNavigation: personalNavigation,
+            sharedHanlinConversationForDocument: sharedHanlinConversationForDocument))
         _path = State(initialValue: recovery.workspace == session.workspace ? recovery.navigation : [])
         self.onRequestClose = onRequestClose; self.lifetime = lifetime
         self.onManageMembers = onManageMembers
@@ -107,7 +111,12 @@ public struct AnyNativeLibraryView: View {
         }
         .onDisappear { suspendMiniAppsReturn() }
         .sheet(item: $nameRequest, onDismiss: submitAfterNameDismissal) { request in
-            if let item = request.item {
+            if request.isManaged {
+                AnyNativeNameSheet(title: AnyUIErrorText.text("מסמך ללא הצפנה מקצה לקצה", "New server-readable document"),
+                    initialValue: "", commit: { title in
+                        finishNaming(request, title: title, kind: .writingDocument, isNote: false)
+                    }, cancel: { cancelNaming(request) })
+            } else if let item = request.item {
                 AnyNativeNameSheet(title: AnyUIErrorText.text("שינוי שם", "Rename"),
                     initialValue: item.title, commit: { title in
                         finishNaming(request, title: title, kind: request.kind, isNote: request.isNote)
@@ -158,7 +167,7 @@ public struct AnyNativeLibraryView: View {
             return
         }
         pendingNameSubmission = .init(item: request.item, kind: kind,
-            parentID: request.parentID, isNote: isNote, title: title, bookmark: bookmark)
+            parentID: request.parentID, isNote: isNote, title: title, bookmark: bookmark, isManaged: request.isManaged)
         nameRequest = nil
     }
 
@@ -192,6 +201,8 @@ public struct AnyNativeLibraryView: View {
             guard lifetime.isActive, model.canWrite else { return }
             if let item = submission.item {
                 await model.rename(item, title: submission.title)
+            } else if submission.isManaged {
+                await model.createManagedDocument(title: submission.title)
             } else if let bookmark = submission.bookmark {
                 await model.createBookmark(typeID: bookmark.typeID, sourceURL: bookmark.sourceURL,
                                            parentID: submission.parentID)
@@ -414,10 +425,29 @@ public struct AnyNativeLibraryView: View {
     }
 
     private func documents(notesOnly: Bool) -> some View {
-        List(model.allDocuments.filter { !notesOnly || $0.isNote }) { item in documentRow(item) }
+        List {
+            if !notesOnly && model.managedDocumentsAvailable && model.canWrite {
+                Section {
+                    if model.pendingManagedDocument != nil {
+                        Button(AnyUIErrorText.text("ניסיון חוזר באותה יצירה", "Retry the same document creation")) {
+                            Task { await model.retryManagedDocument() }
+                        }.disabled(model.isCreatingManagedDocument)
+                    } else {
+                        Button(AnyUIErrorText.text("מסמך חדש ללא הצפנה מקצה לקצה", "New document without end-to-end encryption")) {
+                            beginNaming(.init(item: nil, kind: .writingDocument, parentID: nil, isNote: false, isManaged: true))
+                        }.disabled(model.isCreatingManagedDocument || nameRequest != nil || pendingNameSubmission != nil)
+                            .accessibilityIdentifier("any-native-create-managed-document")
+                    }
+                } footer: {
+                    Text(AnyUIErrorText.text("תוכן המסמך יוכל להיקרא בשרת. הרשאות הגישה נשמרות.", "The server can read the document content. Access permissions remain in effect."))
+                }
+            }
+            ForEach(model.allDocuments.filter { !notesOnly || $0.isNote }) { item in documentRow(item) }
+        }
             .navigationTitle(notesOnly ? AnyUIErrorText.text("הערות", "Notes") :
                                         AnyUIErrorText.text("כל המסמכים", "All documents"))
-            .refreshable { await model.refresh() }
+            .task(id: model.isReady) { if !notesOnly { await model.checkManagedDocumentsAvailability() } }
+            .refreshable { await model.refresh(); if !notesOnly { await model.checkManagedDocumentsAvailability() } }
     }
 
     private var bin: some View {

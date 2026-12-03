@@ -1,0 +1,107 @@
+{
+  "schema": "pinkha-original-semantic-marker-footnote-hook/1",
+  "status": "SOURCE_ONLY_NATIVE_ACCEPTANCE_PENDING",
+  "baseCommit": "5c1f2bdd264105b6e7cd19b06f55ad0a86b77aa2",
+  "sourcePath": "Anytype/Sources/Pinkha/Editor/PinkhaSemanticAnchorSelectionCoordinator.swift",
+  "before": {
+    "gitBlob": "f88cc232040ff724099791f2b6111eb0d348b4d1",
+    "bytes": 22765,
+    "sha256": "ba5c2056516da6b4765ffb68f31407be49f45518cf4d32b850470480f2b4bf97"
+  },
+  "after": {
+    "gitBlob": "99af19e595112e1b420e7cfd02e584f099f241d6",
+    "bytes": 26161,
+    "sha256": "dc007b05d4c081fce69f595f5efa336d38009f9c89048adeec2800ea246759af"
+  },
+  "dependency": {
+    "commit": "ea5f3bf20c8e02f116a60d593450e18c5c1f1ed5",
+    "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteNavigation.swift",
+    "gitBlob": "2510c87c4c6678fad7b2c66de2054c6e5de93ff1",
+    "signature": "@MainActor static func open(anchor: PinkhaSemanticTextAnchor, from editor: EditorPageController) async throws -> Bool",
+    "admission": "Merge only with the coherent FINAL04 authoring cohort that includes this helper and its actual owner-bound native snapshot/projection dependencies. The helper is absent from the shared base; this hook alone is not a buildable/admitted feature."
+  },
+  "existingOwnerAPI": {
+    "protocolBlob": "b59422338668113cff2fd9f9703820ac74c9f7e0",
+    "ownerPath": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOwner.swift",
+    "ownerBlob": "719b02f1ce8e24d672ab448a592286f97ce78559",
+    "getter": "pinkhaOriginalWriteOwner",
+    "readValidation": "validateDocument calls validateOwnership with requiresEditing:false/default empty permissions and verifies exact document identity. No additional editing permission is required for read navigation."
+  },
+  "behavior": [
+    "The existing canonical semantic-marker URL callback invokes the existing downstream footnote route.",
+    "No attached qualified original owner preserves the existing Sources route directly.",
+    "A qualified helper result true consumes only a confirmed native footnote; false falls through to the existing Sources path.",
+    "The explicit Sources menu action continues to call the original Inspector directly.",
+    "Coordinator invalidation, a newer marker intent, explicit Sources, or a new capture cancels the pending marker task.",
+    "Request ID, epoch, original model, exact document object and original owner fence late completion and error presentation.",
+    "The original helper checks cancellation and current model/owner/mount after each await and immediately before revealBlock.",
+    "No new gesture, router, editor, writer, anchor format, persisted offset or native mutation is added."
+  ],
+  "originalSelectionEntry": {
+    "input": "EditorPageController.firstResponderView as? TextViewWithPlaceholder",
+    "callback": "pinkhaSemanticAnchorAction: ((NSRange) -> UIMenuElement?)?",
+    "argument": "The actual current input.selectedRange",
+    "preservation": "Existing full-range selection, current model/input owner, lease, original confirmation, prepare/apply and canonical mark handling are unchanged. Offset is transient UI state only."
+  },
+  "validation": {
+    "syntax": {
+      "schema": "pinkha-original-marker-hook-syntax/1",
+      "sourceCommitBase": "5c1f2bdd264105b6e7cd19b06f55ad0a86b77aa2",
+      "sourceSHA256": "dc007b05d4c081fce69f595f5efa336d38009f9c89048adeec2800ea246759af",
+      "sourceGitBlob": "99af19e595112e1b420e7cfd02e584f099f241d6",
+      "path": "/Users/m1/builds/pinkha-final02-footnote-hook-23d3abb4-20261203/PinkhaSemanticAnchorSelectionCoordinator.swift",
+      "host": "host_4b47bdb65d00e49d",
+      "developerDirectory": "/Applications/Xcode.app/Contents/Developer",
+      "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "freeBytesBefore": 47327674368,
+      "observedXcodebuildCount": 0,
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios26.0-simulator",
+        "-swift-version",
+        "6",
+        "-D",
+        "DEBUG",
+        "-D",
+        "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1",
+        "-D",
+        "PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+        "/Users/m1/builds/pinkha-final02-footnote-hook-23d3abb4-20261203/PinkhaSemanticAnchorSelectionCoordinator.swift"
+      ],
+      "startedAt": "2026-12-03T23:02:15.827587+00:00",
+      "finishedAt": "2026-12-03T23:02:16.416848+00:00",
+      "exitCode": 0,
+      "status": "PARSED",
+      "scope": "Swift syntax only with actual Page154 simulator conditions; no typecheck, module build, SDK substitution, simulator or native acceptance.",
+      "stderr": "<unknown>:0: warning: using sysroot for 'macOS 27.0' but targeting 'arm64-apple-ios26.0.0-simulator'\n",
+      "stdout": ""
+    },
+    "peerReview": {
+      "reviewer": "/root/rtl_original_ui",
+      "scope": "Read-only source review of exact coordinator before/after, downstream helper and original owner.",
+      "finding": "No obvious source-level cancellation, lifecycle, added write-permission gate or Sources regression. ID-safe finish and callee checks before UI side effects verified."
+    },
+    "fullAppTypecheck": "NOT_RUN",
+    "nativeFootnoteRouting": "NOT_RUN",
+    "requiredActualCases": [
+      "Confirmed note navigates through original revealBlock",
+      "Ordinary semantic anchor falls through to original Sources",
+      "Missing qualified owner preserves original Sources",
+      "Invalid owned note remains a qualified error",
+      "New tap/capture/invalidation cancels pending navigation",
+      "Detached or rebound editor cannot receive stale navigation or an alert"
+    ]
+  },
+  "owner": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-23d3abb4ad17425299209273e08e5e9e"
+  },
+  "coordination": {
+    "hookClaimStory": "1221151130278570",
+    "separateFINAL04FullRangeSelectionFinding": "1221151465776555"
+  },
+  "noAuthoringFilesModified": true
+}

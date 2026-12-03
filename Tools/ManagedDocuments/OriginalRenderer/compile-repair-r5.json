@@ -1,0 +1,37 @@
+{
+  "schema": "pro02-original-renderer-compile-repair/1",
+  "baseSource": "55f42a9575205174ea71124ec572648c2e09d4ef",
+  "consumerCxxSource": "2d5a27a5a8e1317caa91801a02365d3ecf33f11a",
+  "generatorIntake": [
+    "f0706ae8483f1847edee3f66684aae25a25f85dc",
+    "eb16a12ea636d25f9dd7c89e4c5fc80f972c6cf7",
+    "4ae3c3ee52add0f11979af4c1df7f5bdedfed01a"
+  ],
+  "parentCommit": "e01ddf9c64f69d9cb4850a2227da7f7bbbadf9d4",
+  "owner": "PRO-02 native_editor",
+  "status": "SOURCE_ONLY_PENDING_ORIGINAL_FRAMEWORK_COMPILE",
+  "nativeSourceReused": "d5279d963e2ae43d554956981fd7e484e19bdfe4",
+  "nativeBuildInvocations": 0,
+  "additionalExistingLeaf": {
+    "path": "Anytype/Sources/PresentationLayer/Debug/Flows/InternalDebug/DebugMenuView.swift",
+    "beforeSHA256": "763117abb5eb07b7140d3b8abd5f0f40889742f7ecc026cd1396d0f74d2a648b",
+    "sha256": "dcb12f01a42ae9d8ed4df7caedcb906c317eedd898479fdfb366b57657676bd6"
+  },
+  "compilerEvidence": {
+    "r3LogSHA256": "2e3332c3aa1a1ced9414177d3d29dc73d1d874abc008a88eb773d9e9a51cb545",
+    "r4LogSHA256": "dbb419fcbf79d203277d2df227004a429107338b79f2e2b844278a8e15108ad8",
+    "errors": [
+      "EngineHost imports a Cxx-enabled native module",
+      "Derived original framework imports Cxx-enabled Hanlin and native modules",
+      "Original DebugMenuView URL Identifiable duplicates AI_Hanlin conformance"
+    ]
+  },
+  "supplierConformance": {
+    "path": "Dependencies/Hanlin/AI_HLY/Views/Components/ChatViewComponents.swift",
+    "witness": "extension URL: @retroactive Identifiable { public var id: String { absoluteString } }",
+    "supplierEdited": false
+  },
+  "ordinaryApplicationConformanceUnchanged": true,
+  "preparedOnlyExclusion": true,
+  "originalProjectEdited": false
+}

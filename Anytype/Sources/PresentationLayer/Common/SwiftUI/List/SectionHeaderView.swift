@@ -22,9 +22,9 @@ struct SectionHeaderView<Content>: View where Content: View {
         HStack(spacing: 0) {
             AnytypeText(title, style: .uxTitle2Medium)
                 .foregroundStyle(titleColor)
-                .if(hasRightContent) {
+                .if(hasRightContent, transform: {
                     $0.lineLimit(1)
-                }
+                })
             
             if hasRightContent {
                 Spacer.init(minLength: 16)

@@ -414,6 +414,9 @@ public final class PinkhaHanlinChatController: UIHostingController<PinkhaHanlinC
     @available(*, unavailable)
     public required init?(coder: NSCoder) { return nil }
 
+    /// Tests real modal presentation or the exact registered containment.
+    public var hasValidNativeMount: Bool { (try? presentation.validateNativeMount(self)) != nil }
+
     public func revoke() { presentation.invalidate() }
     public func drain() async { await presentation.revokeAndDrain() }
 
@@ -425,14 +428,14 @@ public final class PinkhaHanlinChatController: UIHostingController<PinkhaHanlinC
 
     public override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        if isBeingDismissed || isMovingFromParent || presentingViewController == nil {
+        if isBeingDismissed || isMovingFromParent || !hasValidNativeMount {
             presentation.ownerWillDisappear()
         }
     }
 
     public override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        if isBeingDismissed || presentingViewController == nil {
+        if isBeingDismissed || !hasValidNativeMount {
             presentation.observedInvalidation("presentationRemoved")
             presentation.invalidate()
         }
