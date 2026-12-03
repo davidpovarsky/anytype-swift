@@ -1,0 +1,85 @@
+{
+  "provider_local_sha": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "provider_public_sha": "e835feb792f7ab87f4847772fe704e22d08c7878",
+  "provider_tree": "26e7b130467e9e3f6f9ad22f6a9b394474b36b7c",
+  "default_Maktabah": "a2a44d34d312fa2eb229a6b4e003ed88b068faad",
+  "local_package_overrides": false,
+  "per_process_Git_submodule_updates_skipped": [
+    "Vendor/SefariaMobile/Upstream",
+    "Vendor/HanlinSDK",
+    "Vendor/NotebookEditorSDK"
+  ],
+  "skip_reason": "Only unrelated original application submodules; all26 actual corpus/Zayit compiler inputs and manifests remain unchanged",
+  "global_Git_config_modified": false,
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "env",
+    "-u",
+    "OTZARIA_COMPONENT_SHARED_ROOT",
+    "-u",
+    "OTZARIA_SHARED_CORPUS_ROOT",
+    "GIT_CONFIG_COUNT=3",
+    "GIT_CONFIG_KEY_0=submodule.Vendor/SefariaMobile/Upstream.update",
+    "GIT_CONFIG_VALUE_0=none",
+    "GIT_CONFIG_KEY_1=submodule.Vendor/HanlinSDK.update",
+    "GIT_CONFIG_VALUE_1=none",
+    "GIT_CONFIG_KEY_2=submodule.Vendor/NotebookEditorSDK.update",
+    "GIT_CONFIG_VALUE_2=none",
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/mnt/development/projects/agent-workspaces/anytype-final04-shared-torah-resolver-20261203/Modules/PinkhaSharedTorah",
+    "--scratch-path",
+    "/mnt/development/projects/evidence/otz-final04-shared-torah-20261203/resolver-scratch",
+    "--skip-update",
+    "resolve"
+  ],
+  "free_bytes_before": 2296578048,
+  "next_phase_estimate_bytes": 1073741824,
+  "peer_allowance_bytes": 268435456,
+  "OS_margin_bytes": 402653184,
+  "started": 1796335484.7531464,
+  "resolve_exit": 0,
+  "duration_seconds": 24.779,
+  "dependencies_exit": 0,
+  "resolved": {
+    "originHash": "ce4a94522ca73d41c2145df32a8904a959e589344c3ecd91fde8c89652e27470",
+    "pins": [
+      {
+        "identity": "maktabah",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/Maktabah.git",
+        "state": {
+          "revision": "a2a44d34d312fa2eb229a6b4e003ed88b068faad"
+        }
+      },
+      {
+        "identity": "torahinspectorkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "state": {
+          "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+        }
+      },
+      {
+        "identity": "zstd",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/facebook/zstd.git",
+        "state": {
+          "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "version": "1.5.7"
+        }
+      }
+    ],
+    "version": 3
+  },
+  "resolved_sha256": "6790df78a08d484602ecc9282ff35d7c47839fa3bffc77097522239ba087e484",
+  "closed": 1796335512.6754262,
+  "free_bytes_after": 1629417472,
+  "log_sha256": "a12b83de2820f30134e42be064dedbfeb24e892dfc6d07162160486611b8e788",
+  "result": "PASS",
+  "native_acceptance": false
+}
