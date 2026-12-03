@@ -39,7 +39,7 @@ let package = Package(
         .package(path: "../PinkhaKit"),
         .package(path: "../PinkhaTorahPresentation"),
         .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-                 revision: "96c94e6d730516982fc51bbdaaf78a0a2ce46963"),
+                 revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"),
         .package(path: "../PinkhaAnyHanlin"),
     ] + (managedStructuralNativeAcceptance ? [
         .package(path: "../UnifiedDocumentsSDK"),
