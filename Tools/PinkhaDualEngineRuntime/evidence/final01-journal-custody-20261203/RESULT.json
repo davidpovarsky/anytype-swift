@@ -1,0 +1,210 @@
+{
+  "schema": "pinkha-final01-journal-custody-acceptance-v1",
+  "owner": {
+    "conversation_id": "conv-14d4cf73eea7407b9bd686f968c96633",
+    "agent_id": "agent-cd061ce950944a27b223bfdb845ecfb9",
+    "role": "PINKHA-FINAL-01"
+  },
+  "base": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+  "test_only_commit": "98eff163c249772cff8aa14580bb8ad70636bd6b",
+  "source_files": [
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeBlockCreator.swift",
+      "sha256": "c8ff251b4c09a87f8f58eaecd1f164ab58fabf350879d6a95f441e3b548b56ca",
+      "bytes": 12129,
+      "role": "production"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeFileAttachmentCreator.swift",
+      "sha256": "c254b794db3688a4b86dd847ad329474990ce114312777a7d1cc6f251dbf9caa",
+      "bytes": 23333,
+      "role": "production"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeObjectCreator.swift",
+      "sha256": "7c3e8edfe7a7056429b3172241cb57408a20218de06260e06e97ab84c21b5cda",
+      "bytes": 20143,
+      "role": "production"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyProtectedCreationJournal.swift",
+      "sha256": "7441f1b5fdfef7f46ebdab9de84c193d292e7d1c00105fe894aa0ba761c15ead",
+      "bytes": 19531,
+      "role": "production"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralIntentJournal.swift",
+      "sha256": "cb2e09c54c5944b3ac9052d8b80d4711ba09924bcc355589f03d80218bb124ce",
+      "bytes": 23543,
+      "role": "production"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyJournalOwnershipTests.swift",
+      "sha256": "19437f37bb3ac2e401ac2680a30189cc3bcf3d4b6ab8e79a2644d6918bb0d2aa",
+      "bytes": 9213,
+      "role": "test"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyCreationDispatchOwnershipTests.swift",
+      "sha256": "fbd139312c4cf5c20e5ef6976d59fb24058a80ea549c7b957164d285b55a566f",
+      "bytes": 6046,
+      "role": "test"
+    }
+  ],
+  "migration_companion_files": [
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationMigrationJournal.swift",
+      "sha256": "e40eb3ca4cf87c0ab03d6afa60ddc9d3209d1f03b33bc7842f6c1649375ddf96"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationMigrationExecutor.swift",
+      "sha256": "c2d4d5ad283b60487a9f4a5c4eb17edb153b3601c4bedec2ca4f8ecb6a125e23"
+    }
+  ],
+  "execution": {
+    "host": "scaleway-mac",
+    "root": "/Users/m1/builds/pinkha-final01-migration-journal-20261203",
+    "baseline": {
+      "tests": 13,
+      "passed": 1,
+      "failed": 12,
+      "expected_assertion_failures": 21,
+      "unexpected_failures": 0,
+      "phase": "baseline-resume02"
+    },
+    "journal_only": {
+      "tests": 18,
+      "passed": 13,
+      "failed": 5,
+      "expected_assertion_failures": 7,
+      "unexpected_failures": 0,
+      "phase": "journal-only-boundary-red"
+    },
+    "fixed": {
+      "tests": 119,
+      "xctest": 103,
+      "swift_testing": 16,
+      "failures": 0,
+      "new_regression_cases": 18,
+      "cold_checkpoint_cases_executed": 7,
+      "phase": "fixed-affected"
+    },
+    "receipts": [
+      {
+        "path": "fixed-affected-result.json",
+        "sha256": "037bb949b6d5836e2c002e9012716052a065c08105631243748185d2ffa51746",
+        "bytes": 1379,
+        "result": {
+          "phase": "fixed-affected",
+          "startedAt": "2026-12-03T22:20:04.354710+00:00",
+          "pid": 15106,
+          "base": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+          "command": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+            "test",
+            "--package-path",
+            "/Users/m1/builds/pinkha-final01-migration-journal-20261203/source/Modules/PinkhaAnyHost",
+            "--scratch-path",
+            "/Users/m1/builds/pinkha-final01-migration-journal-20261203/build",
+            "--cache-path",
+            "/Users/m1/builds/pinkha-final01-migration-journal-20261203/cache",
+            "--skip-update",
+            "--jobs",
+            "2",
+            "--filter",
+            "AnyJournalOwnershipTests|DestinationMigrationJournalOwnershipTests|AnyCreationDispatchOwnershipTests|AnyDestinationMigrationExecutorTests|NativeCreationTests|AnyNativeBlockCreatorTests|AnyNativeFileAttachmentCreatorTests|AnyNativeFileAttachmentPostCloseTests|AnyNativeObjectCreationExactValueTests|AnyNativeBookmarkCreationFrameTests|AnyStructuralIntentJournalTests|NativeImportedCheckpointTests"
+          ],
+          "freeBytesBefore": 26074226688,
+          "sourceManifestSHA256": "a37e0cd2c8b4e9d33475211bfcd0b9e1845cb1d6a05e229f314d0b7cf90e9224",
+          "childPID": 15109,
+          "exit": 0,
+          "finishedAt": "2026-12-03T22:21:02.581396+00:00",
+          "freeBytesAfter": 29642469376,
+          "logSHA256": "165e9261f61c626617d4db57b4651d4817c869ab66149abc73d6de8e9047247f"
+        }
+      },
+      {
+        "path": "journal-only-boundary-red-result.json",
+        "sha256": "e15029c6e685acaf77b3377acb3239c4cb2919f6677124e47473b52659961177",
+        "bytes": 1157,
+        "result": {
+          "phase": "journal-only-boundary-red",
+          "startedAt": "2026-12-03T22:15:14.018039+00:00",
+          "pid": 11485,
+          "base": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+          "command": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+            "test",
+            "--package-path",
+            "/Users/m1/builds/pinkha-final01-migration-journal-20261203/source/Modules/PinkhaAnyHost",
+            "--scratch-path",
+            "/Users/m1/builds/pinkha-final01-migration-journal-20261203/build",
+            "--cache-path",
+            "/Users/m1/builds/pinkha-final01-migration-journal-20261203/cache",
+            "--skip-update",
+            "--jobs",
+            "2",
+            "--filter",
+            "AnyJournalOwnershipTests|DestinationMigrationJournalOwnershipTests|AnyCreationDispatchOwnershipTests|AnyDestinationMigrationExecutorTests.testReplacedJournalOwner"
+          ],
+          "freeBytesBefore": 14625394688,
+          "sourceManifestSHA256": "a5dbeb044dae4afc3888b9382fa6ad9e6d8407a2a52a1118797240e121d21b4b",
+          "childPID": 11505,
+          "exit": 1,
+          "finishedAt": "2026-12-03T22:16:16.401802+00:00",
+          "freeBytesAfter": 15190163456,
+          "logSHA256": "5d1274a9ea923a5bd173bd03ecb365e8b62136fde64be0552b54b166c30d5fb0"
+        }
+      },
+      {
+        "path": "baseline-resume02-result.json",
+        "sha256": "40f4c6fbc4781f3d47d3dee477dbc6ed1854e05736e44b61e2eb4ca1b0f1a5f2",
+        "bytes": 1049,
+        "result": {
+          "phase": "baseline-resume02",
+          "startedAt": "2026-12-03T22:09:14.396276+00:00",
+          "pid": 7423,
+          "base": "dfed8b31e11e0358d8199032fb2fc2fc14a541ac",
+          "command": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+            "test",
+            "--package-path",
+            "/Users/m1/builds/pinkha-final01-migration-journal-20261203/source/Modules/PinkhaAnyHost",
+            "--scratch-path",
+            "/Users/m1/builds/pinkha-final01-migration-journal-20261203/build",
+            "--cache-path",
+            "/Users/m1/builds/pinkha-final01-migration-journal-20261203/cache",
+            "--skip-update",
+            "--jobs",
+            "2",
+            "--filter",
+            "AnyJournalOwnershipTests|DestinationMigrationJournalOwnershipTests"
+          ],
+          "freeBytesBefore": 1808609280,
+          "sourceManifestSHA256": "78d9b772702f2fc84ffbe6cb6184eba17f14cd372310b9c93231a7732d2d0034",
+          "childPID": 7425,
+          "exit": 1,
+          "finishedAt": "2026-12-03T22:13:23.096779+00:00",
+          "freeBytesAfter": 2400800768,
+          "logSHA256": "28662bd6358515ca72125423237c945dbd95d14c302ca14cd244b9ab4194d585"
+        }
+      }
+    ],
+    "final_log": {
+      "path": "/Users/m1/builds/pinkha-final01-migration-journal-20261203/fixed-affected.log",
+      "sha256": "165e9261f61c626617d4db57b4651d4817c869ab66149abc73d6de8e9047247f"
+    }
+  },
+  "scope": {
+    "actual_filesystem_ownership": true,
+    "independent_process_lock_control": true,
+    "authorization_boundary_dispatch_counters": "unit controls, not native RPC",
+    "cold_checkpoint": "original private fixture and explicit driver; no fixture skips",
+    "original_assertions_changed": false,
+    "model_schema_storage_engine_changed": false,
+    "native_rpc_acceptance": false,
+    "multi_client_acceptance": false,
+    "full_app_acceptance": false,
+    "notes": "Existing native/peer evidence remains distinct. Final run includes migration companion fixes and their seven new controls; root leaf alone is not the entire measured source cohort."
+  }
+}
