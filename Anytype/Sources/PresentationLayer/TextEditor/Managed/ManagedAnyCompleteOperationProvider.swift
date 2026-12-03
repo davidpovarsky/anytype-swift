@@ -9,7 +9,9 @@ import UnifiedDocumentsSDK
 /// resolves the complete logical reference and borrows its existing Store.
 @MainActor
 final class ManagedAnyCompleteOperationProvider {
+    enum Mode: Sendable, Equatable { case keyboard, rich }
     let reference: UnifiedDocumentReference
+    let mode: Mode
     private let workspace: AnyNativeManagedWorkspace
     private let generation: UUID
     private let startedAt: String
@@ -17,7 +19,9 @@ final class ManagedAnyCompleteOperationProvider {
     private(set) var completeNativeAdmission: ManagedAnyCompleteNativeAdmission?
     #endif
 
-    init(workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference) throws {
+    init(workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference,
+         mode: Mode = .keyboard) throws {
+        self.mode = mode
         self.workspace = workspace; self.reference = reference
         generation = workspace.scope.generation; startedAt = workspace.scope.engineStartedAt
         try requireCurrent()
@@ -39,6 +43,7 @@ final class ManagedAnyCompleteOperationProvider {
     }
 
     func read() async throws -> ManagedAnyCompleteReadObservation {
+        if mode == .rich { return try await readRich() }
         try requireCurrent()
         let reference = reference, generation = generation, startedAt = startedAt
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
@@ -83,6 +88,177 @@ final class ManagedAnyCompleteOperationProvider {
         }
         try requireCurrent()
         return result
+    }
+
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+    convenience init(workspace: AnyNativeManagedWorkspace, reference: UnifiedDocumentReference,
+                     richNativeAdmission: ManagedAnyCompleteNativeAdmission) throws {
+        try self.init(workspace: workspace, reference: reference, mode: .rich)
+        try richNativeAdmission.requireRichScope(reference: reference, workspace: workspace)
+        completeNativeAdmission = richNativeAdmission
+    }
+    #endif
+
+    private func readRich() async throws -> ManagedAnyCompleteReadObservation {
+        try requireCurrent()
+        let reference = reference, generation = generation, startedAt = startedAt
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+        let nativeAdmission = completeNativeAdmission
+        #endif
+        let result: ManagedAnyCompleteReadObservation = try await workspace.performEditorOperation { service, journal in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
+            let before = try await adapter.editorMode(reference)
+            try Self.requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
+            let complete = try await service.structuralCompleteWindowCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            let rich = try await service.structuralRichCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+            if let nativeAdmission {
+                try nativeAdmission.requireRichCapabilities(rich, complete: complete, reference: reference)
+            } else { try ManagedAnyCompleteRichEvidence.requireWriter(rich) }
+            #else
+            try ManagedAnyCompleteRichEvidence.requireWriter(rich)
+            #endif
+            let operation: @Sendable (AnyStructuralDocumentStore) async throws -> ManagedAnyCompleteReadObservation = { store in
+                let pending: AnyStructuralRichRetainedInput?
+                if let id = try await store.retainedPendingOperation() {
+                    pending = try await store.retainedRichInput(operationID: id)
+                } else { pending = nil }
+                let read = try await store.readRich()
+                let after = try await adapter.editorMode(reference)
+                return try Self.joinRich(read: read, pending: pending, complete: complete, rich: rich,
+                    before: before, after: after, reference: reference, generation: generation,
+                    startedAt: startedAt, networkID: service.networkID, requiresSameBefore: true)
+            }
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+            if let nativeAdmission {
+                return try await nativeAdmission.borrowRich(service: service, journal: journal, operation)
+            }
+            #endif
+            return try await service.withStructuralDocument(objectID: reference.nativeObjectID,
+                journal: journal, authorize: { try await service.validate() }, operation)
+        }
+        try requireCurrent()
+        return result
+    }
+
+    func saveRich(_ input: AnyStructuralRichCaptureRequest,
+                  base: ManagedAnyCompleteReadObservation) async throws -> ManagedAnyCompleteRichWriteObservation {
+        try requireCurrent()
+        guard mode == .rich, base.reference == reference, base.ownerGeneration == generation,
+              ManagedAnyCompleteEvidence.exact(base.engineStartedAt, startedAt), base.richRead != nil,
+              input.request["ObjectID"]?.string.map({ ManagedAnyCompleteEvidence.exact($0, reference.nativeObjectID) }) == true else {
+            throw UnifiedDocumentFailure.wrongOwner
+        }
+        return try await richObservation(request: input.request, preparing: input, base: base)
+    }
+
+    func richStatus(request: AnyJSON) async throws -> ManagedAnyCompleteRichWriteObservation {
+        try requireCurrent()
+        guard mode == .rich else { throw AnyManagedCompleteEditorFailure.unavailable }
+        return try await richObservation(request: request, preparing: nil, base: nil)
+    }
+
+    /// A nil prepare input performs status on the SAME retained native intent.
+    /// It never captures again, allocates a new operation or calls commit.
+    private func richObservation(request: AnyJSON, preparing input: AnyStructuralRichCaptureRequest?,
+                                 base: ManagedAnyCompleteReadObservation?) async throws -> ManagedAnyCompleteRichWriteObservation {
+        guard let operationID = request["OperationID"]?.string,
+              request["Contract"]?.string == AnyStructuralRichContract.contract else {
+            throw AnyManagedCompleteEditorFailure.unresolvedInput
+        }
+        let reference = reference, generation = generation, startedAt = startedAt
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+        let nativeAdmission = completeNativeAdmission
+        #endif
+        let result: ManagedAnyCompleteRichWriteObservation = try await workspace.performEditorOperation { service, journal in
+            let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: reference.scope.workspaceID)
+            guard adapter.scope == reference.scope else { throw UnifiedDocumentFailure.wrongOwner }
+            let before = try await adapter.editorMode(reference)
+            try Self.requireMode(before, reference: reference, generation: generation, startedAt: startedAt)
+            if let base {
+                guard ManagedAnyCompleteEvidence.exact(service.networkID, base.networkID),
+                      try ManagedAnyCompleteEvidence.frontier(before.nativeFrontier) ==
+                          ManagedAnyCompleteEvidence.frontier(base.read.editor.frontier) else {
+                    throw AnyStructuralEditorError.staleInput
+                }
+            }
+            let complete = try await service.structuralCompleteWindowCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            let rich = try await service.structuralRichCapabilities(
+                objectID: reference.nativeObjectID, authorize: { try await service.validate() })
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+            if let nativeAdmission {
+                try nativeAdmission.requireRichCapabilities(rich, complete: complete, reference: reference)
+            } else { try ManagedAnyCompleteRichEvidence.requireWriter(rich) }
+            #else
+            try ManagedAnyCompleteRichEvidence.requireWriter(rich)
+            #endif
+            let operation: @Sendable (AnyStructuralDocumentStore) async throws -> ManagedAnyCompleteRichWriteObservation = { store in
+                let observed: AnyStructuralRichOperationObservation
+                if let input {
+                    let prepared = try await store.prepareRich(input)
+                    if prepared.phase == .prepared {
+                        observed = try await store.commitRich(operationID: operationID)
+                    } else { observed = prepared }
+                } else {
+                    let retained = try await store.retainedRichInput(operationID: operationID)
+                    try ManagedAnyCompleteRichEvidence.requireRetained(retained, request: request)
+                    observed = try await store.richStatus(operationID: operationID)
+                }
+                let retained = try await store.retainedRichInput(operationID: operationID)
+                try ManagedAnyCompleteRichEvidence.requireRetained(retained, request: request)
+                let current: ManagedAnyCompleteReadObservation?
+                if let nativeCurrent = observed.current {
+                    let read = try await store.readRich(epochCID: nativeCurrent.editor.epochCID)
+                    // A second current observation may not silently replace the
+                    // exact snapshot that verified this immutable native record.
+                    try read.requireSameWindow(nativeCurrent)
+                    let after = try await adapter.editorMode(reference)
+                    current = try Self.joinRich(read: read, pending: retained, complete: complete, rich: rich,
+                        before: before, after: after, reference: reference, generation: generation,
+                        startedAt: startedAt, networkID: service.networkID, requiresSameBefore: false)
+                } else {
+                    let after = try await adapter.editorMode(reference)
+                    try Self.requireMode(after, reference: reference, generation: generation, startedAt: startedAt)
+                    current = nil
+                }
+                return .init(native: observed, retained: retained, current: current)
+            }
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+            if let nativeAdmission {
+                return try await nativeAdmission.borrowRich(service: service, journal: journal, operation)
+            }
+            #endif
+            return try await service.withStructuralDocument(objectID: reference.nativeObjectID,
+                journal: journal, authorize: { try await service.validate() }, operation)
+        }
+        try requireCurrent()
+        return result
+    }
+
+    private nonisolated static func joinRich(
+        read: AnyStructuralRichReadObservation, pending: AnyStructuralRichRetainedInput?,
+        complete: AnyStructuralCompleteWindowCapabilities, rich: AnyStructuralRichCapabilities,
+        before: UnifiedDocumentEditorModeObservation, after: UnifiedDocumentEditorModeObservation,
+        reference: UnifiedDocumentReference, generation: UUID, startedAt: String,
+        networkID: String, requiresSameBefore: Bool
+    ) throws -> ManagedAnyCompleteReadObservation {
+        let original = try join(read: read.window, pending: nil, capabilities: complete,
+            before: before, after: after, reference: reference, generation: generation,
+            startedAt: startedAt, networkID: networkID, requiresSameBefore: requiresSameBefore)
+        if let pending {
+            guard pending.request["ObjectID"]?.string.map({ ManagedAnyCompleteEvidence.exact($0, reference.nativeObjectID) }) == true else {
+                throw UnifiedDocumentFailure.wrongOwner
+            }
+            try ManagedAnyCompleteRichEvidence.requireRetained(pending, request: pending.request)
+        }
+        return .init(reference: original.reference, ownerGeneration: original.ownerGeneration,
+            engineStartedAt: original.engineStartedAt, networkID: original.networkID,
+            capabilities: original.capabilities, read: original.read, pending: nil,
+            richRead: read, richCapabilities: rich, richPending: pending)
     }
 
     func save(_ input: AnyStructuralCompleteKeyboardInput,

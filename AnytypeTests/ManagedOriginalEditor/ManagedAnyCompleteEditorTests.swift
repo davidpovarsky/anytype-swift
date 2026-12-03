@@ -322,6 +322,78 @@ final class ManagedAnyCompleteEditorTests: XCTestCase {
         }
     }
 
+    /// Original preserving parser + actual UIKit capture, without a Store,
+    /// acceptance object, native mutation, or fabricated saved observation.
+    func testRichDisplaySourceCapturePreservesRawUTF16AndRefusesAmbiguity() throws {
+        let markedSource = "**bold** _italic_"
+        let expectedMarks = try ManagedAnyInlineCodec.read(source: markedSource, literal: false,
+            spaceID: "local-rich-mapping-space", objectID: "local-rich-mapping-object")
+        var reversedMarks = expectedMarks.marks
+        reversedMarks.marks.reverse()
+        let reordered = MiddlewareString(text: expectedMarks.text, marks: reversedMarks)
+        XCTAssertTrue(try ManagedAnyInlineCodec.equivalent(expectedMarks, reordered,
+            spaceID: "local-rich-mapping-space", objectID: "local-rich-mapping-object"))
+        var unsupportedMarks = expectedMarks.marks
+        unsupportedMarks.marks[0].type = .underscored
+        XCTAssertThrowsError(try ManagedAnyInlineCodec.equivalent(expectedMarks,
+            MiddlewareString(text: expectedMarks.text, marks: unsupportedMarks),
+            spaceID: "local-rich-mapping-space", objectID: "local-rich-mapping-object"))
+        let source = "_left_ 😀 **ימין** e\u{0301}"
+        let parsed = AnyInlineMarkdown(source)
+        XCTAssertTrue(parsed.isEditable)
+        let displayRange = (parsed.display as NSString).range(of: "😀")
+        XCTAssertEqual(displayRange.length, 2)
+        let rawRange = try parsed.sourceRange(for: displayRange)
+        XCTAssertNotEqual(rawRange.location, displayRange.location,
+            "The displayed offset must not become the native raw-source offset")
+        let preserving = try parsed.replacing(displayRange: displayRange, withLiteral: "🌱")
+        XCTAssertEqual(Data(preserving.utf8), Data("_left_ 🌱 **ימין** e\u{0301}".utf8))
+        let splice = ManagedAnyCompleteRichInput.difference(from: source, to: preserving)
+        XCTAssertEqual(splice.0, rawRange)
+        XCTAssertEqual(Data((source as NSString).replacingCharacters(in: splice.0, with: splice.1).utf8),
+                       Data(preserving.utf8))
+        XCTAssertThrowsError(try parsed.sourceRange(for: .init(location: displayRange.location + 1, length: 0)))
+        XCTAssertThrowsError(try ManagedAnyCompleteRichInput.requireSource("x PINKHA-ANCHOR:protected y"))
+        XCTAssertThrowsError(try ManagedAnyCompleteRichInput.trait(.underscored))
+        XCTAssertThrowsError(try ManagedAnyCompleteRichInput.style(.toggleHeader, current: [:]))
+
+        let corpus = try ManagedAnyCompleteVectorCorpus()
+        let item = try XCTUnwrap(corpus.cases.first)
+        let f = try CompleteRendererCase(item: item, gateInput: corpus.gateInputSHA256)
+        let id = try XCTUnwrap(item.value("request")["Request"]?.requireString("BlockID"))
+        let block = try XCTUnwrap(f.before.editor.block(id))
+        XCTAssertEqual(Data(block.rawText.utf8), Data(block.displayText.utf8))
+        let view = UITextView(frame: .init(x: 0, y: 0, width: 320, height: 100))
+        view.attributedText = NSAttributedString(string: block.displayText)
+        view.selectedRange = NSRange(location: 0, length: block.displayText.utf16.count)
+        let captured = EditorCapturedTextInput.capture(contextID: f.objectID, blockID: id, textView: view)
+        let operation = try XCTUnwrap(ManagedAnyCompleteRichInput.inlineOperation(
+            block: block, input: captured, reference: f.reference, formatting: .bold))
+        let inline = try XCTUnwrap(operation.original["Inline"])
+        XCTAssertEqual(inline["SourceInlineMarkdown"]?.string.map { Data($0.utf8) }, Data(block.rawText.utf8))
+        let start = try XCTUnwrap(inline["SourceStartUTF16"]?.integer)
+        let length = try XCTUnwrap(inline["SourceLengthUTF16"]?.integer)
+        let replacement = try inline.requireString("ReplacementInlineMarkdown")
+        let result = (block.rawText as NSString).replacingCharacters(
+            in: NSRange(location: Int(start), length: Int(length)), with: replacement)
+        XCTAssertEqual(Data(result.utf8), Data(try AnyInlineMarkdown(block.rawText).toggling(.bold, to: captured.selection).utf8))
+        view.text = "different reused buffer"
+        XCTAssertEqual(Data(try inline.requireString("SourceInlineMarkdown").utf8), Data(block.rawText.utf8))
+        XCTAssertEqual(Data(captured.value.text.utf8), Data(block.displayText.utf8))
+
+        view.text = block.displayText
+        view.selectedRange = .init(location: 0, length: 0)
+        view.setMarkedText("文", selectedRange: .init(location: 1, length: 0))
+        XCTAssertNotNil(view.markedTextRange)
+        let marked = EditorCapturedTextInput.capture(contextID: f.objectID, blockID: id, textView: view)
+        XCTAssertThrowsError(try ManagedAnyCompleteRichInput.inlineOperation(
+            block: block, input: marked, reference: f.reference, formatting: .bold))
+        XCTAssertFalse(AnyManagedCompleteOriginalEditorMount.supportsRichBodyEditing,
+            "The old default mount has not acquired rich capability")
+        XCTAssertEqual(AnyManagedCompleteOriginalEditorMount.richCapabilities.editorID,
+                       "pinkha.original.complete-window.rich.v1")
+    }
+
     func testOriginalPendingProposalColdReopenAndCurrentReadbackStayBound() throws {
         #if DEBUG && canImport(Darwin)
         let corpus = try ManagedAnyCompleteVectorCorpus()

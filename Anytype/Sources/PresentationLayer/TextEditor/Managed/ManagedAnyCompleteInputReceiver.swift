@@ -7,7 +7,7 @@ import Services
 /// or IME proof, so every such programmatic mutation explicitly refuses here.
 @MainActor
 final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
-    EditorLocalEventPublishing, TextServiceProtocol {
+    EditorLocalEventPublishing, TextServiceProtocol, EditorCapturedRichCommandHandling {
     private let document: ManagedAnyCompleteDocument
     private let owner: EditorDocumentWriteOwner
     private let host: AnyManagedOriginalEditorHost
@@ -18,10 +18,27 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
     }
 
     func captureAcceptedText(_ input: EditorCapturedTextInput) throws -> EditorCapturedTextSubmission {
-        try submission(for: document.capture(input))
+        if document.isRichMode {
+            do {
+                let capture = try document.captureRichBody(input)
+                let submission = richSubmission(for: capture)
+                return .init(input: input, perform: submission.perform)
+            } catch {
+                // Inherent heading font traits are not silently stripped or
+                // treated as native Markdown. Refuse visibly before replacing
+                // the retained revision or reserving a native operation.
+                refuseRichCommand("bodyRequiresExactUnambiguousSourceMapping")
+                throw error
+            }
+        }
+        return try submission(for: document.capture(input))
     }
 
     func captureKeyboardAction(_ input: EditorCapturedKeyboardInput) throws -> EditorCapturedTextSubmission {
+        guard !document.isRichMode else {
+            refuseRichCommand("keyboardUsesOriginalCompleteMode")
+            throw AnyManagedCompleteEditorFailure.unsupportedAction("richKeyboardGrammar")
+        }
         if input.input.isComposing {
             // Retain the real marked buffer as a deferred body draft, never as
             // a structural intent. Only a later actual unmarked event may save.
@@ -80,6 +97,48 @@ final class ManagedAnyCompleteInputReceiver: EditorCapturedTextInputHandling,
     }
 
     func trackAcceptedTextTask(_ task: Task<Void, any Error>) { document.trackTextTask(task) }
+
+    var usesCapturedRichCommands: Bool { document.isRichMode }
+
+    func permitsRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String]) -> Bool {
+        !owner.isRetired && document.permitsRichCommand(command, blockIDs: blockIDs)
+    }
+
+    func captureRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String],
+                            visibleInput: EditorCapturedTextInput?) throws -> EditorCapturedRichSubmission {
+        try owner.validateDocument(document)
+        do {
+            return richSubmission(for: try document.captureRichCommand(command, blockIDs: blockIDs,
+                                                                        visibleInput: visibleInput))
+        } catch {
+            refuseRichCommand("captureRequiresExactCurrentInput")
+            throw error
+        }
+    }
+
+    private func richSubmission(for capture: ManagedAnyCompleteRichCapture) -> EditorCapturedRichSubmission {
+        .init(contextID: document.objectId, blockID: capture.blockID) { [document, owner, host] in
+            if capture.isComposing { return false }
+            let attempt = ManagedAnyCompleteOperationAdmission.Attempt(.dispatch)
+            var failed = true
+            defer { document.finishDispatch(attempt, failed: failed) }
+            do {
+                let observed = try await owner.performMutation(contextId: document.objectId) {
+                    try await document.dispatchRich(capture, attempt: attempt)
+                }
+                try owner.validateDocument(document)
+                let saved = try document.acceptRich(observed, attempt: attempt)
+                failed = false
+                return saved
+            } catch {
+                host.onUnsupportedAction("completeRichWrite.requiresResolution")
+                throw error
+            }
+        }
+    }
+
+    func trackRichCommandTask(_ task: Task<Void, any Error>) { document.trackTextTask(task) }
+    func refuseRichCommand(_ action: String) { host.onUnsupportedAction("completeRichWrite." + action) }
 
     func permitsAcceptedText(contextID: String, blockID: String) -> Bool {
         ManagedAnyCompleteEvidence.exact(contextID, document.objectId) &&

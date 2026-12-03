@@ -71,6 +71,8 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         var modelIDs: Set<String> = []
         var editableIDs: Set<String> = []
         var drafts: [String: ManagedAnyCompleteCapture] = [:]
+        var richDraft: ManagedAnyCompleteRichCapture?
+        var lastRichObservation: AnyStructuralRichOperationObservation?
         var revision: UInt64 = 0
         var pending: ManagedAnyCompletePending?
         var operation = ManagedAnyCompleteOperationAdmission()
@@ -81,6 +83,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     private let stateLock = NSLock()
     private var state = State()
     private let provider: ManagedAnyCompleteOperationProvider
+    let isRichMode: Bool
     #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
     private let completeNativeAdmission: ManagedAnyCompleteNativeAdmission?
     #endif
@@ -96,6 +99,29 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     }
     @MainActor private var readTask: AdmittedRead?
     @MainActor private var textTasks: [UUID: Task<Void, any Error>] = [:]
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+    // Observation-only references to the original mounted owners. These do not
+    // construct controls, dispatch commands or grant native write authority.
+    @MainActor private weak var mountedRichMarkup: MarkupAccessoryViewModel?
+    @MainActor private weak var mountedRichSelection: SelectionOptionsViewModel?
+
+    @MainActor func observeMountedRichMarkup(_ model: MarkupAccessoryViewModel?) {
+        guard isRichMode, isOpened else { return }
+        mountedRichMarkup = model
+    }
+    @MainActor func observeMountedRichSelection(_ model: SelectionOptionsViewModel?) {
+        guard isRichMode, isOpened else { return }
+        mountedRichSelection = model
+    }
+    @MainActor func mountedRichControls() throws
+        -> (markup: MarkupAccessoryViewModel, selection: SelectionOptionsViewModel) {
+        guard isRichMode, isOpened, let markup = mountedRichMarkup,
+              let selection = mountedRichSelection else {
+            throw AnyManagedCompleteEditorFailure.retired
+        }
+        return (markup, selection)
+    }
+    #endif
 
     @MainActor
     init(reference: UnifiedDocumentReference, provider: ManagedAnyCompleteOperationProvider,
@@ -103,6 +129,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         guard provider.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
         guard displayTitle.utf8.count <= 16_384 else { throw AnyManagedCompleteEditorFailure.inputLimit }
         self.reference = reference; self.provider = provider; self.displayTitle = displayTitle
+        isRichMode = provider.mode == .rich
         #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
         completeNativeAdmission = provider.completeNativeAdmission
         #endif
@@ -121,7 +148,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     var isEmpty: Bool { withState { $0.observation?.read.editor.blocks.isEmpty ?? true } }
     var editableBlockIDs: Set<String> { withState { $0.editableIDs } }
     var pendingOperationID: String? { withState { $0.pending?.operationID } }
-    var hasDrafts: Bool { withState { !$0.drafts.isEmpty } }
+    var hasDrafts: Bool { withState { !$0.drafts.isEmpty || $0.richDraft != nil } }
     var hasRefreshFailure: Bool { withState { $0.refreshRequired } }
     var boundNetworkID: String? { withState { $0.observation?.networkID } }
 
@@ -135,12 +162,252 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         try ManagedAnyCompleteEvidence.requireWriter(capabilities)
     }
 
+    private func requireObservationWriter(_ observed: ManagedAnyCompleteReadObservation) throws {
+        guard isRichMode else { return try requireWriter(observed.capabilities) }
+        guard let rich = observed.richCapabilities, observed.richRead != nil else {
+            throw AnyManagedCompleteEditorFailure.unavailable
+        }
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+        if let completeNativeAdmission {
+            try completeNativeAdmission.requireRichCapabilities(rich, complete: observed.capabilities,
+                                                               reference: reference)
+            return
+        }
+        #endif
+        try ManagedAnyCompleteRichEvidence.requireWriter(rich)
+    }
+
+    @MainActor
+    func permitsRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String]) -> Bool {
+        guard isRichMode, blockIDs.count == 1, let id = blockIDs.first,
+              !isTextRowReadOnly(id), !hasDrafts, readTask == nil,
+              let current = withState({ $0.observation }), let rich = current.richRead,
+              let block = current.read.editor.block(id) else { return false }
+        if case .format(let markup) = command { return (try? ManagedAnyCompleteRichInput.trait(markup)) != nil }
+        return (try? ManagedAnyCompleteRichInput.operation(command, block: block,
+            base: rich, reference: reference, visible: nil)) != nil
+    }
+
+    @MainActor
+    func captureRichBody(_ input: EditorCapturedTextInput) throws -> ManagedAnyCompleteRichCapture {
+        try ManagedAnyCompleteRichInput.requireVisible(input)
+        return try captureRich(blockID: input.blockID, visible: input, command: nil)
+    }
+
+    @MainActor
+    func captureRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String],
+                            visibleInput: EditorCapturedTextInput?) throws -> ManagedAnyCompleteRichCapture {
+        guard blockIDs.count == 1, let blockID = blockIDs.first else {
+            throw AnyManagedCompleteEditorFailure.unsupportedAction("richSingleBlockOnly")
+        }
+        if let visibleInput {
+            try ManagedAnyCompleteRichInput.requireVisible(visibleInput)
+            guard !visibleInput.isComposing else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+        }
+        return try captureRich(blockID: blockID, visible: visibleInput, command: command)
+    }
+
+    @MainActor
+    private func captureRich(blockID: String, visible: EditorCapturedTextInput?,
+                             command: EditorCapturedRichCommand?) throws -> ManagedAnyCompleteRichCapture {
+        guard isRichMode, readTask == nil else { throw AnyManagedCompleteEditorFailure.unavailable }
+        if let visible {
+            guard ManagedAnyCompleteEvidence.exact(visible.contextID, objectId),
+                  ManagedAnyCompleteEvidence.exact(visible.blockID, blockID) else {
+                throw AnyManagedCompleteEditorFailure.wrongDocument
+            }
+        }
+        let isBodyInput = command.map { _ in false } ?? true
+        return try withState { value in
+            guard value.opened, !value.retired, !value.refreshRequired, !value.resolutionRequired,
+                  value.pending == nil, !value.operation.isDispatching, !value.operation.isReconciling,
+                  value.drafts.isEmpty, value.editableIDs.contains(blockID),
+                  let current = value.observation, current.richRead != nil,
+                  value.revision < UInt64(Int64.max) - 1 else {
+                throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+            }
+            // A mandatory command must never supersede a queued body. Only
+            // coalescing input on that same actual row may replace its draft.
+            if let retained = value.richDraft {
+                guard isBodyInput, retained.isBodyInput,
+                      ManagedAnyCompleteEvidence.exact(retained.blockID, blockID) else {
+                    throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+                }
+            }
+            let base = value.richDraft?.base ?? current
+            guard let rich = base.richRead, let block = base.read.editor.block(blockID) else {
+                throw AnyManagedCompleteEditorFailure.wrongDocument
+            }
+            try requireObservationWriter(base)
+            try rich.requireSameWindow(current.read)
+            let operation: AnyStructuralRichOperation?
+            if let command {
+                if let visible {
+                    let actual = try ManagedAnyInlineCodec.read(source: block.rawText, literal: block.literal,
+                        spaceID: reference.scope.spaceID, objectID: objectId)
+                    guard try ManagedAnyCompleteRichInput.sameVisible(actual, visible.value, reference: reference) else {
+                        throw AnyManagedCompleteEditorFailure.staleCapture
+                    }
+                }
+                operation = try ManagedAnyCompleteRichInput.operation(command, block: block,
+                    base: rich, reference: reference, visible: visible)
+            } else if let visible, !visible.isComposing {
+                guard !(try ManagedAnyCompleteRichInput.protectedIDs(base.read)).contains(Data(block.id.utf8)) ||
+                    block.type == "quote" else {
+                    throw AnyManagedCompleteEditorFailure.unsupportedAction("richProtectedBody")
+                }
+                operation = try ManagedAnyCompleteRichInput.inlineOperation(block: block, input: visible,
+                                                                           reference: reference)
+            } else { operation = nil }
+            let request = try operation.map { try AnyStructuralRichCaptureRequest(read: base.read,
+                objectID: objectId, operation: $0) }
+            // All synchronous refusal paths above precede revision/draft mutation.
+            value.revision += 1
+            let capture = ManagedAnyCompleteRichCapture(base: base, revision: value.revision,
+                blockID: blockID, visibleInput: visible, isBodyInput: isBodyInput, request: request)
+            value.richDraft = capture
+            return capture
+        }
+    }
+
+    @MainActor
+    func dispatchRich(_ capture: ManagedAnyCompleteRichCapture,
+                      attempt: ManagedAnyCompleteOperationAdmission.Attempt) async throws -> ManagedAnyCompleteRichDispatch {
+        guard isRichMode, attempt.kind == .dispatch else { throw AnyManagedCompleteEditorFailure.unavailable }
+        if capture.isComposing { return .deferred }
+        let admission = try admit(); defer { admission.cancel() }
+        try Task.checkCancellation()
+        let base = try withState { value -> ManagedAnyCompleteReadObservation in
+            guard !value.retired, value.opened, !value.refreshRequired, !value.resolutionRequired,
+                  value.pending == nil, !value.operation.isDispatching, !value.operation.isReconciling,
+                  value.drafts.isEmpty, value.richDraft?.revision == capture.revision,
+                  let current = value.observation else {
+                throw AnyManagedCompleteEditorFailure.unresolvedInput
+            }
+            return current
+        }
+        guard readTask == nil, let capturedRead = capture.base.richRead else {
+            throw AnyManagedCompleteEditorFailure.staleCapture
+        }
+        try capturedRead.requireSameWindow(base.read)
+        guard let request = capture.request else { return .unchanged(capture) }
+        try withState { value in
+            guard value.pending == nil, value.richDraft?.revision == capture.revision else {
+                throw AnyManagedCompleteEditorFailure.staleCapture
+            }
+            try value.operation.admit(attempt, sequence: invalidationSequence)
+            value.pending = .init(request: request.request, capture: nil, richCapture: capture)
+            value.richDraft = nil
+        }
+        do {
+            let observed = try await provider.saveRich(request, base: capture.base)
+            try retainRich(observed, attempt: attempt)
+            return .observed(observed)
+        } catch {
+            withState { if $0.operation.owns(attempt) { $0.resolutionRequired = true } }
+            throw error
+        }
+    }
+
+    @MainActor
+    private func retainRich(_ observed: ManagedAnyCompleteRichWriteObservation,
+                            attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws {
+        try withState { value in
+            _ = try value.operation.sequence(for: attempt)
+            guard var pending = value.pending else { throw AnyManagedCompleteEditorFailure.unresolvedInput }
+            try ManagedAnyCompleteRichEvidence.requireRetained(observed.retained, request: pending.request)
+            pending.richRetained = observed.retained; pending.richObservation = observed.native
+            value.pending = pending; value.lastRichObservation = observed.native
+        }
+    }
+
+    @MainActor
+    func acceptRich(_ delivery: ManagedAnyCompleteRichDispatch,
+                    attempt: ManagedAnyCompleteOperationAdmission.Attempt) throws -> Bool {
+        try Task.checkCancellation()
+        guard !withState({ $0.retired }) else { throw AnyManagedCompleteEditorFailure.retired }
+        switch delivery {
+        case .deferred: return false
+        case .unchanged(let capture):
+            try withState { value in
+                guard value.pending == nil, value.richDraft?.revision == capture.revision,
+                      let current = value.observation, let rich = capture.base.richRead else {
+                    throw AnyManagedCompleteEditorFailure.staleCapture
+                }
+                try rich.requireSameWindow(current.read)
+                value.richDraft = nil
+            }
+            return true // local no-op, never onSaved
+        case .observed(let observed):
+            let capture = try withState { value -> ManagedAnyCompleteRichCapture in
+                guard !value.retired, let pending = value.pending, let capture = pending.richCapture else {
+                    // Reopened historical pending input stays visible/status-only.
+                    // It cannot synthesize a lost UIKit draft or saved callback.
+                    throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
+                }
+                let sequence = try value.operation.sequence(for: attempt)
+                if sequence != invalidationSequence {
+                    guard let invalidated = value.invalidationFrontier, let current = observed.current,
+                          try ManagedAnyCompleteEvidence.frontier(invalidated) ==
+                              ManagedAnyCompleteEvidence.frontier(current.read.editor.frontier) else {
+                        throw AnyManagedCompleteEditorFailure.staleCapture
+                    }
+                }
+                return capture
+            }
+            let verified: (String, AnyJSON, AnyTorahQuoteRead)
+            #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+            if let completeNativeAdmission {
+                verified = try completeNativeAdmission.requireRichSaved(observed,
+                    capture: capture, reference: reference)
+            } else {
+                verified = try ManagedAnyCompleteRichEvidence.requireSaved(observed,
+                    capture: capture, reference: reference)
+            }
+            #else
+            verified = try ManagedAnyCompleteRichEvidence.requireSaved(observed,
+                capture: capture, reference: reference)
+            #endif
+            guard let current = observed.current, let request = capture.request,
+                  !withState({ $0.retired || $0.richDraft != nil || !$0.drafts.isEmpty }) else {
+                throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
+            }
+            // The current native row identities/positions are installed directly.
+            // Rich native focus has no UTF16 offset; none is fabricated here.
+            try install(current, resolving: request.operationID, publish: true)
+            withState { $0.pending = nil; $0.resolutionRequired = false }
+            onSaved(.init(reference: reference, operationID: request.operationID,
+                historicalChangeID: verified.0, nativeReceipt: verified.1,
+                currentRead: verified.2, hasUndispatchedInput: false))
+            return true
+        }
+    }
+
+    @MainActor
+    func reconcilePendingRich(operationID: String, attempt: ManagedAnyCompleteOperationAdmission.Attempt)
+        async throws -> ManagedAnyCompleteRichWriteObservation {
+        guard isRichMode, attempt.kind == .reconciliation else { throw AnyManagedCompleteEditorFailure.unavailable }
+        let admission = try admit(); defer { admission.cancel() }
+        let request = try withState { value -> AnyJSON in
+            guard !value.operation.isDispatching, !value.operation.isReconciling, let pending = value.pending,
+                  pending.operationID.map({ ManagedAnyCompleteEvidence.exact($0, operationID) }) == true,
+                  pending.request["Contract"]?.string == AnyStructuralRichContract.contract else {
+                throw AnyManagedCompleteEditorFailure.unresolvedInput
+            }
+            try value.operation.admit(attempt, sequence: invalidationSequence)
+            return pending.request
+        }
+        let observed = try await provider.richStatus(request: request)
+        try retainRich(observed, attempt: attempt)
+        return observed
+    }
+
     var permissions: ObjectPermissions {
         let ready = withState { value in
             value.opened && !value.retired && !value.editableIDs.isEmpty &&
                 (value.operation.isDispatching || value.operation.isReconciling ||
                     (!value.refreshRequired && !value.resolutionRequired && value.pending == nil)) &&
-                value.observation.map { (try? requireWriter($0.capabilities)) != nil } == true
+                value.observation.map { (try? requireObservationWriter($0)) != nil } == true
         }
         var result = ObjectPermissions()
         if ready { result.canEditBlocks = true; result.editBlocks = .edit }
@@ -151,6 +418,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     func isTextRowReadOnly(_ blockID: String) -> Bool {
         !permissions.canEditBlocks || !editableBlockIDs.contains(blockID) ||
             withState { $0.pending != nil || $0.operation.isDispatching || $0.operation.isReconciling ||
+                $0.richDraft.map { !$0.isBodyInput } == true ||
                 $0.drafts.values.contains { $0.action != .edit } }
     }
 
@@ -170,6 +438,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
     @MainActor
     func capture(_ input: EditorCapturedTextInput,
                  action: AnyStructuralKeyboardAction = .edit) throws -> ManagedAnyCompleteCapture {
+        guard !isRichMode else { throw AnyManagedCompleteEditorFailure.unsupportedAction("richKeyboardGrammar") }
         guard ManagedAnyCompleteEvidence.exact(input.contextID, objectId) else {
             throw AnyManagedCompleteEditorFailure.wrongDocument
         }
@@ -449,7 +718,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     @MainActor
     func refreshFromNative() async throws {
-        guard withState({ $0.pending == nil && $0.drafts.isEmpty && !$0.operation.isDispatching && !$0.operation.isReconciling }) else {
+        guard withState({ $0.pending == nil && $0.drafts.isEmpty && $0.richDraft == nil && !$0.operation.isDispatching && !$0.operation.isReconciling }) else {
             throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
         }
         while true {
@@ -467,7 +736,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                         let observed = try await provider.read()
                         try Task.checkCancellation()
                         guard sequence == invalidationSequence else { return }
-                        guard withState({ $0.pending == nil && $0.drafts.isEmpty }) else {
+                        guard withState({ $0.pending == nil && $0.drafts.isEmpty && $0.richDraft == nil }) else {
                             throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
                         }
                         try install(observed, resolving: nil, publish: true)
@@ -506,7 +775,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
         let mayRead = withState { value -> Bool in
             value.refreshRequired = true
             value.invalidationFrontier = observed.nativeFrontier
-            return value.pending == nil && value.drafts.isEmpty && !value.operation.isDispatching && !value.operation.isReconciling
+            return value.pending == nil && value.drafts.isEmpty && value.richDraft == nil && !value.operation.isDispatching && !value.operation.isReconciling
         }
         if mayRead { try await refreshFromNative() }
         else { updates.send([.permissions]) }
@@ -533,6 +802,9 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     @MainActor
     func drain() async {
+        #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+        if !isOpened { mountedRichMarkup = nil; mountedRichSelection = nil }
+        #endif
         let queued = Array(textTasks.values), read = readTask
         for task in queued { _ = await task.result }
         if let read { _ = await read.task.result }
@@ -541,7 +813,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
 
     @MainActor
     func close() async throws {
-        guard withState({ $0.pending == nil && $0.drafts.isEmpty }) else {
+        guard withState({ $0.pending == nil && $0.drafts.isEmpty && $0.richDraft == nil }) else {
             throw AnyManagedCompleteEditorFailure.retainedInputRequiresResolution
         }
         retire(); readTask?.task.cancel()
@@ -558,7 +830,15 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                 pendingRequest: value.pending?.request, retainedNativeInput: value.pending?.retained,
                 lastNativeObservation: value.lastNativeObservation,
                 drafts: try value.drafts.values.sorted { $0.revision < $1.revision }.map { try $0.publicDraft() },
-                refreshRequired: value.refreshRequired)
+                refreshRequired: value.refreshRequired, richRead: value.observation?.richRead,
+                richCapabilities: value.observation?.richCapabilities,
+                richDraft: try value.richDraft.map { capture in
+                    .init(base: capture.base.read, nativeBlockID: capture.blockID, revision: capture.revision,
+                        request: capture.request?.request, displayedText: capture.visibleInput?.value.text,
+                        originalMarks: try capture.visibleInput?.value.marks.serializedData(),
+                        selectionUTF16: capture.visibleInput?.selection, isComposing: capture.isComposing)
+                }, retainedRichInput: value.pending?.richRetained,
+                lastRichObservation: value.lastRichObservation)
         }
     }
 
@@ -576,7 +856,7 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                          resolving operationID: String?, publish: Bool) throws {
         guard observed.reference == reference else { throw AnyManagedCompleteEditorFailure.wrongDocument }
         let projection = try ManagedAnyCompleteProjection(read: observed.read,
-            reference: reference, title: displayTitle)
+            reference: reference, title: displayTitle, richRead: observed.richRead)
         try withState { value in
             guard !value.retired else { throw AnyManagedCompleteEditorFailure.retired }
             if let old = value.observation {
@@ -590,6 +870,9 @@ final class ManagedAnyCompleteDocument: BaseDocumentProtocol,
                 guard value.pending?.operationID == operationID else {
                     throw AnyManagedCompleteEditorFailure.unresolvedInput
                 }
+            } else if let retained = observed.richPending {
+                value.pending = .init(request: retained.request, capture: nil, richRetained: retained)
+                value.resolutionRequired = true
             } else if let retained = observed.pending {
                 value.pending = .init(request: retained.request, capture: nil, retained: retained)
                 value.resolutionRequired = true

@@ -73,6 +73,13 @@ public final class AnyManagedCompleteOriginalEditorMount {
     public static let supportsParagraphReturn = true
     public static let supportsBlockMerge = true
     public static let supportsRichBodyEditing = false
+    /// Explicit rich grammar selection. These source capabilities do not grant
+    /// native qualification; ordinary openRich still requires the real gates.
+    public static let richCapabilities = UnifiedEditorCapabilities(
+        editorID: "pinkha.original.complete-window.rich.v1",
+        editableNativeBlockKinds: ["paragraph", "heading", "list_item", "check_list_item", "quote"],
+        readableFormats: ["native-blocks", "inline-markdown"], preservesOpaquePayloads: true)
+    public var usesRichEditing: Bool { lifetime.document.isRichMode }
 
     public let reference: UnifiedDocumentReference
     public var viewController: UIViewController { state.viewController }
@@ -116,6 +123,50 @@ public final class AnyManagedCompleteOriginalEditorMount {
         return try await assemble(reference: reference, workspace: workspace, provider: provider,
             host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: onChange)
     }
+
+    public static func openRich(
+        reference: UnifiedDocumentReference, workspace: AnyNativeManagedWorkspace,
+        host: AnyManagedOriginalEditorHost, displayTitle: String,
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void,
+        onChange: @escaping @MainActor (UnifiedDocumentEditorModeObservation) -> Void = { _ in }
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace,
+            reference: reference, mode: .rich)
+        return try await assemble(reference: reference, workspace: workspace, provider: provider,
+            host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: onChange)
+    }
+
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+    static func openForManagedCompleteRichNativeAcceptance(
+        reference: UnifiedDocumentReference, workspace: AnyNativeManagedWorkspace,
+        admission: ManagedAnyCompleteNativeAdmission,
+        host: AnyManagedOriginalEditorHost, displayTitle: String,
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        var created: AnyManagedCompleteOriginalEditorMount?
+        do {
+            try admission.requireRichScope(reference: reference, workspace: workspace)
+            try await admission.validate()
+            let provider = try ManagedAnyCompleteOperationProvider(workspace: workspace,
+                reference: reference, richNativeAdmission: admission)
+            let mount = try await assemble(reference: reference, workspace: workspace, provider: provider,
+                host: host, displayTitle: displayTitle, onSaved: onSaved, onChange: { _ in })
+            created = mount
+            try await admission.validate()
+            return mount
+        } catch {
+            admission.retire()
+            if let created {
+                created.lifetime.revoke(); await created.lifetime.drain()
+                if let registration = created.registration {
+                    workspace.unregister(registration); created.registration = nil
+                }
+                created.closed = true
+            }
+            throw error
+        }
+    }
+    #endif
 
     #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
     static func openForManagedCompleteNativeAcceptance(
@@ -238,6 +289,23 @@ public final class AnyManagedCompleteOriginalEditorMount {
         try lifetime.document.retainedState()
     }
 
+    #if DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+    /// Read-only witness of the ACTUAL original control models. The caller can
+    /// exercise their existing action methods; this is not a hit-tested SwiftUI
+    /// button tap, a replacement model, or an alternate mutation entry point.
+    func mountedRichControlsForNativeAcceptance() async throws
+        -> (markup: MarkupAccessoryViewModel, selection: SelectionOptionsViewModel) {
+        try requireCurrent()
+        guard let admission = provider.completeNativeAdmission else {
+            throw AnyManagedCompleteEditorFailure.unavailable
+        }
+        try admission.requireRichScope(reference: reference, workspace: workspace)
+        try await admission.validate()
+        try requireCurrent(); try lifetime.owner.validateDocument(lifetime.document)
+        return try lifetime.document.mountedRichControls()
+    }
+    #endif
+
     #if DEBUG && PINKHA_MANAGED_COMPLETE_EDITOR_NATIVE_ACCEPTANCE
     /// Regression observation only: the unchanged original owner must drain
     /// and accept an exclusive read. No native RPC, mutation or save is supplied.
@@ -286,6 +354,20 @@ public final class AnyManagedCompleteOriginalEditorMount {
         }
         try requireCurrent(); try lifetime.owner.validateDocument(document)
         _ = try document.accept(.observed(observed), attempt: attempt)
+    }
+
+    public func reconcilePendingRichOperation(operationID: String) async throws {
+        try requireCurrent(); try lifetime.owner.validateDocument(lifetime.document)
+        let document = lifetime.document
+        let attempt = ManagedAnyCompleteOperationAdmission.Attempt(.reconciliation)
+        defer { document.finishReconciliation(attempt) }
+        let observed = try await lifetime.owner.performRead(
+            contextId: reference.nativeObjectID, spaceId: reference.scope.spaceID
+        ) {
+            try await document.reconcilePendingRich(operationID: operationID, attempt: attempt)
+        }
+        try requireCurrent(); try lifetime.owner.validateDocument(document)
+        _ = try document.acceptRich(.observed(observed), attempt: attempt)
     }
 
     public func resumeObservationAfterReconnect() async throws {

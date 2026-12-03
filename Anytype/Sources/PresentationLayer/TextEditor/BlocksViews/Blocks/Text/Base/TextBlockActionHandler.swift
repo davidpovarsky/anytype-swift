@@ -384,6 +384,33 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         localTextDrafts as? any EditorCapturedTextInputHandling
     }
 
+    private var capturedRichCommands: (any EditorCapturedRichCommandHandling)? {
+        guard let route = localTextDrafts as? any EditorCapturedRichCommandHandling,
+              route.usesCapturedRichCommands else { return nil }
+        return route
+    }
+
+    private func enqueueCapturedRich(_ command: EditorCapturedRichCommand, textView: UITextView?) {
+        guard let route = capturedRichCommands, !isVirtualUnmaterialized else { return }
+        let contextID = document.objectId, blockID = info.id
+        let input = textView.map { EditorCapturedTextInput.capture(contextID: contextID,
+            blockID: blockID, textView: $0) }
+        do {
+            // Synchronous capture/refusal precedes the original mandatory row
+            // queue. Rejection cannot supersede a preceding body capture.
+            let submission = try route.captureRichCommand(command, blockIDs: [blockID], visibleInput: input)
+            let task = textEditQueue.enqueue(mode: .mandatory) { [weak self] in
+                guard let self else { return false }
+                guard document.objectId.utf8.elementsEqual(contextID.utf8),
+                      info.id.utf8.elementsEqual(blockID.utf8) else {
+                    throw EditorDocumentWriteError.rejected(.documentChanged)
+                }
+                return try await submission.perform()
+            }
+            route.trackRichCommandTask(task)
+        } catch { route.refuseRichCommand("rowCommandRefused") }
+    }
+
     /// The optional complete-window route narrows this original UI. Callers
     /// without it retain every existing callback and queue below.
     private func refuseUncapturedMutation(_ action: String) -> Bool {
@@ -959,6 +986,11 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 
     private func toggleCheckBox() {
+        if capturedRichCommands != nil {
+            guard let content = info.textContent else { return }
+            enqueueCapturedRich(.checked(!content.checked), textView: nil)
+            return
+        }
         if refuseUncapturedMutation("checked") { return }
         guard !isVirtualUnmaterialized else { return }
         guard let content = info.textContent else { return }
@@ -1015,7 +1047,22 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     }
 }
 
-extension TextBlockActionHandler: AccessoryViewOutput {
+extension TextBlockActionHandler: AccessoryViewOutput, EditorCapturedRichAccessoryHandling {
+    var usesCapturedRichAccessory: Bool { capturedRichCommands != nil }
+
+    func permitsCapturedRichMarkup(_ markup: MarkupType) -> Bool {
+        (hostInteraction?.permits(.richTextFormatting) ?? true) &&
+            (capturedRichCommands?.permitsRichCommand(.format(markup), blockIDs: [info.id]) ?? false)
+    }
+
+    func enqueueCapturedRichMarkup(_ markup: MarkupType, textView: UITextView) {
+        guard permitsCapturedRichMarkup(markup) else {
+            capturedRichCommands?.refuseRichCommand("markupRowNotReady"); return
+        }
+        enqueueCapturedRich(.format(markup), textView: textView)
+    }
+
+    func refuseCapturedRichAccessory(_ action: String) { capturedRichCommands?.refuseRichCommand(action) }
     @MainActor
     func showLinkToSearch(range: NSRange, text: NSAttributedString) {
         if refuseUncapturedMutation("objectLink") { return }
@@ -1158,6 +1205,15 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func didSelectShowStyleMenu() {
+        if let route = capturedRichCommands {
+            guard !isVirtualUnmaterialized,
+                  route.permitsRichCommand(.style(.text), blockIDs: [info.id]) ||
+                    route.permitsRichCommand(.style(.header), blockIDs: [info.id]) else {
+                route.refuseRichCommand("styleRowNotReady"); return
+            }
+            onShowStyleMenu(info)
+            return
+        }
         if refuseUncapturedMutation("style") { return }
         if isVirtualUnmaterialized {
             Task { @MainActor in
@@ -1175,6 +1231,10 @@ extension TextBlockActionHandler: AccessoryViewOutput {
     }
 
     func didSelectDeleteBlock() {
+        if capturedRichCommands != nil {
+            enqueueCapturedRich(.remove, textView: nil)
+            return
+        }
         if refuseUncapturedMutation("deleteBlock") { return }
         if isVirtualUnmaterialized {
             virtualBlockSession?.dismissAndFocusPreviousBlock()

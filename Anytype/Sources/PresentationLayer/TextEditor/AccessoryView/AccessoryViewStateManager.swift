@@ -76,14 +76,21 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
         self.slashMenuViewModel = slashMenuViewModel
         self.mentionsViewModel = mentionsViewModel
         self.markupAccessoryViewModel = markupAccessoryViewModel
+        #if PINKHA_MANAGED_ORIGINAL_EDITOR && DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+        (document as? ManagedAnyCompleteDocument)?.observeMountedRichMarkup(markupAccessoryViewModel)
+        #endif
         
         markupAccessoryViewModel.onMarkupTap = { [weak self] markup in
+            if self?.captureRichMarkup(markup) == true { return }
             Task { @MainActor in
                 try await self?.handle(markup)
             }
         }
         
         markupAccessoryViewModel.onColorSelection = { [weak self] selectedColor in
+            if let route = self?.richAccessory {
+                route.refuseCapturedRichAccessory("richColorUnsupported"); return
+            }
             Task { @MainActor in
                 try await self?.handle(selectedColor)
             }
@@ -96,6 +103,21 @@ final class AccessoryViewStateManagerImpl: AccessoryViewStateManager, CursorMode
         slashMenuViewModel.onSlashAction = { [weak self] action in
             self?.handle(action)
         }
+    }
+
+    private var richAccessory: (any EditorCapturedRichAccessoryHandling)? {
+        guard let route = configuration?.output as? any EditorCapturedRichAccessoryHandling,
+              route.usesCapturedRichAccessory else { return nil }
+        return route
+    }
+
+    private func captureRichMarkup(_ markup: MarkupAccessoryViewModel.MarkupKind) -> Bool {
+        guard let route = richAccessory, let configuration else { return false }
+        guard hostInteraction?.permits(.richTextFormatting) ?? true else { return true }
+        if case .fontStyle(let font) = markup {
+            route.enqueueCapturedRichMarkup(font.markupType, textView: configuration.textView)
+        } else { route.refuseCapturedRichAccessory("richMarkupUnsupported") }
+        return true
     }
     
     // MARK: - AccessoryViewStateManager
@@ -397,6 +419,10 @@ extension AccessoryViewStateManagerImpl: MentionViewDelegate {
 // MARK: - Markup Action handler
 extension AccessoryViewStateManagerImpl {
     func handle(_ markup: MarkupAccessoryViewModel.MarkupKind) async throws {
+        if let route = richAccessory {
+            route.refuseCapturedRichAccessory("richMarkupRequiresSynchronousCapture")
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         guard hostInteraction?.permits(.richTextFormatting) ?? true else { return }
         guard let configuration else { return }
         
@@ -421,6 +447,10 @@ extension AccessoryViewStateManagerImpl {
     }
     
     func handle(_ colorItem: ColorView.ColorItem) async throws {
+        if let route = richAccessory {
+            route.refuseCapturedRichAccessory("richColorUnsupported")
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         guard hostInteraction?.permits(.richTextFormatting) ?? true else { return }
         guard let configuration else { return }
         let markup: MarkupType

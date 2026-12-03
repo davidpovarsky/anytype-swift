@@ -39,6 +39,16 @@ enum ManagedAnyInlineCodec {
         return .init(text: parsed.display, marks: projected)
     }
 
+    /// Read-only semantic comparison of the ORIGINAL strict mark maps. This
+    /// ignores enumeration order, not unknown fields, links, ranges or traits.
+    /// It never formats, rewrites or reconstructs a Markdown source.
+    static func equivalent(_ first: MiddlewareString, _ second: MiddlewareString,
+                           spaceID: String, objectID: String) throws -> Bool {
+        guard first.text.utf8.elementsEqual(second.text.utf8) else { return false }
+        return try styleMap(first, spaceID: spaceID, objectID: objectID) ==
+            styleMap(second, spaceID: spaceID, objectID: objectID)
+    }
+
     static func replacing(source: String, literal: Bool, with value: MiddlewareString,
                           spaceID: String, objectID: String) throws -> String {
         let parsed = try parse(source, literal: literal, spaceID: spaceID, objectID: objectID)

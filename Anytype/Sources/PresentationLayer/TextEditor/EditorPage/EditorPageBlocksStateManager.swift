@@ -85,7 +85,13 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     private let bottomNavigationManager: any EditorBottomNavigationManagerProtocol
     private weak var torahSession: TorahEditorSession?
     
-    weak var blocksOptionViewModel: SelectionOptionsViewModel?
+    weak var blocksOptionViewModel: SelectionOptionsViewModel? {
+        didSet {
+            #if PINKHA_MANAGED_ORIGINAL_EDITOR && DEBUG && PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+            (document as? ManagedAnyCompleteDocument)?.observeMountedRichSelection(blocksOptionViewModel)
+            #endif
+        }
+    }
     weak var blocksSelectionOverlayViewModel: BlocksSelectionOverlayViewModel?
     weak var viewInput: (any EditorPageViewInput)?
 
@@ -384,9 +390,29 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     }
     
     private func moveSync(position: BlockPosition, targetId: String, dropTargetId: String, blocksIds: [String]) {
+        if let route = capturedRichCommands {
+            do {
+                let submission = try route.captureRichCommand(
+                    .move(targetContextID: targetId, targetID: dropTargetId, position: position),
+                    blockIDs: blocksIds, visibleInput: nil)
+                let task = Task { @MainActor [weak self] in
+                    guard try await submission.perform() else { return }
+                    self?.movingBlocksIds.removeAll()
+                    self?.editingState = .editing
+                }
+                route.trackRichCommandTask(task)
+            } catch { route.refuseRichCommand("selectionMoveRefused") }
+            return
+        }
         Task {
             try await move(position: position, targetId: targetId, dropTargetId: dropTargetId, blocksIds: blocksIds)
         }
+    }
+
+    private var capturedRichCommands: (any EditorCapturedRichCommandHandling)? {
+        guard let route = actionHandler as? any EditorCapturedRichCommandHandling,
+              route.usesCapturedRichCommands else { return nil }
+        return route
     }
     
     private func move(
@@ -463,6 +489,26 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
             modelsHolder.blockViewModel(at: $0.row)
         }
         AnytypeAnalytics.instance().logBlockAction(type: item.analyticsEventValue)
+
+        if let route = capturedRichCommands {
+            switch item {
+            case .addBlockBelow:
+                do {
+                    let submission = try route.captureRichCommand(.insertParagraph,
+                        blockIDs: elements.map(\.blockId), visibleInput: nil)
+                    let task = Task { @MainActor in _ = try await submission.perform() }
+                    route.trackRichCommandTask(task)
+                } catch { route.refuseRichCommand("selectionInsertRefused") }
+                return
+            case .delete, .style, .move:
+                guard elements.count == 1 else {
+                    route.refuseRichCommand("multipleSelectedBlocks"); return
+                }
+            case .duplicate, .turnInto, .moveTo, .paste:
+                route.refuseRichCommand("unsupportedSelectionMutation"); return
+            default: break
+            }
+        }
 
         switch item {
         case .delete:

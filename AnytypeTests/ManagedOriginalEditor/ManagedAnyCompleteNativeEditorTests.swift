@@ -466,6 +466,265 @@ final class ManagedAnyCompleteNativeEditorTests: XCTestCase {
         }
     }
 
+    #if PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+    /// Actual original UIKit text input plus mounted original view-model and
+    /// UIKit control/delegate actions. The SwiftUI actions below are NOT claimed
+    /// as hit-tested button taps. Every save is joined to the native journal,
+    /// signed record and matching complete typed read; no observation is injected.
+    func testActualOriginalCompleteRichCommandsAndProtectedOwnerReopen() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previousKey = scene.windows.first(where: \.isKeyWindow)
+        var window: UIWindow?, fixture: ManagedAnyCompleteNativeAcceptance?
+        var mount: AnyManagedCompleteOriginalEditorMount?
+        var saved: [AnyManagedCompleteEditorSaved] = []
+        var errors: [String] = [], unsupported: [String] = []
+        var stage = "rich-fresh-original-owner"
+        defer { window?.isHidden = true; previousKey?.makeKeyAndVisible() }
+        do {
+            let actual = try await ManagedAnyCompleteNativeAcceptance.create(); fixture = actual
+            let seed = try XCTUnwrap(actual.seed)
+            let host = AnyManagedOriginalEditorHost(onCloseRequested: { unsupported.append("close") },
+                onUnsupportedAction: { unsupported.append($0) }, onMessage: { _ in },
+                onOpenURL: { _ in unsupported.append("URL") },
+                onError: { errors.append(String(reflecting: type(of: $0))) })
+            try await actual.requirePublicRichMountRefusal(host: host)
+            let original = try await actual.openRichEditor(host: host, onSaved: { saved.append($0) })
+            mount = original
+            let controller = try XCTUnwrap(original.viewController as? EditorPageController)
+            let manager = try XCTUnwrap(controller.viewModel.blocksStateManager as? EditorPageBlocksStateManager)
+            let actualWindow = UIWindow(windowScene: scene)
+            actualWindow.frame = scene.coordinateSpace.bounds
+            actualWindow.rootViewController = UINavigationController(rootViewController: controller)
+            actualWindow.makeKeyAndVisible(); window = actualWindow
+            controller.loadViewIfNeeded(); actualWindow.layoutIfNeeded()
+            XCTAssertTrue(original.usesRichEditing)
+            XCTAssertEqual(original.reference, seed.reference)
+            let initial = try await actual.currentRichRead()
+            try initial.requireSameWindow(seed.read)
+            try ManagedAnyCompleteNativeAdmission.requireFalseDeclarations(
+                try XCTUnwrap(original.retainedState().nativeCapabilities).original)
+            XCTAssertFalse(try XCTUnwrap(original.retainedState().richCapabilities).mutationQualified)
+            try await waitUntil("Original rich paragraph did not mount") {
+                actualWindow.layoutIfNeeded()
+                return Self.row(in: controller.view, id: seed.paragraphID)?.textView.textView.isEditable == true
+            }
+
+            func savedAction(_ kind: String, _ action: () throws -> Void) async throws
+                -> ManagedAnyCompleteRichNativeSavedWitness {
+                let count = saved.count
+                try action()
+                try await waitUntil("Original rich action did not save: " + kind) {
+                    if !errors.isEmpty { throw JourneyFailure.hostError }
+                    return saved.count == count + 1 && original.pendingOperationID == nil &&
+                        !original.hasUndispatchedDraft
+                }
+                let record = saved[count]
+                XCTAssertFalse(record.hasUndispatchedInput)
+                let witness = try await actual.richSavedWitness(record)
+                XCTAssertEqual(witness.retained.request["Operation"]?["Kind"]?.string, kind)
+                XCTAssertEqual(witness.retained.operationID, record.operationID)
+                XCTAssertFalse(witness.retained.nativeObservations.isEmpty)
+                XCTAssertEqual(witness.observation.phase, .verifiedProvisional)
+                XCTAssertNil(witness.observation.nativeFailure)
+                XCTAssertNil(witness.observation.currentReadError)
+                try witness.read.requireSameWindow(record.currentRead)
+                assertEffect(seed.read, retainedIn: witness.read.window)
+                _ = try await original.retainedStateThroughExclusiveNativeAcceptanceRead()
+                return witness
+            }
+            func select(_ id: String) async throws -> SelectionOptionsViewModel {
+                controller.view.endEditing(true)
+                try await waitUntil("Original text queue did not drain before block selection") {
+                    original.pendingOperationID == nil && !original.hasUndispatchedDraft
+                }
+                let row = try XCTUnwrap(controller.viewModel.modelsHolder.items.firstIndex(blockId: id))
+                let index = IndexPath(row: row, section: 1)
+                manager.didLongTap(at: index)
+                manager.didUpdateSelectedIndexPaths([index], allSelected: false)
+                return try await original.mountedRichControlsForNativeAcceptance().selection
+            }
+            func item(_ model: SelectionOptionsViewModel, _ kind: BlocksOptionItem) throws
+                -> SelectionOptionsItemViewModel {
+                try XCTUnwrap(model.items.first(where: { $0.id == "\(kind.hashValue)" }))
+            }
+            func styleSheet(_ id: String) async throws -> StyleView {
+                let options = try await select(id)
+                try item(options, .style).action()
+                try await waitUntil("Original rich style sheet did not mount") {
+                    !Self.richSubviews(StyleView.self, in: actualWindow).isEmpty
+                }
+                return try XCTUnwrap(Self.richSubviews(StyleView.self, in: actualWindow).last)
+            }
+            func dismissStyle() async throws {
+                controller.dismiss(animated: false)
+                try await waitUntil("Original style sheet did not dismiss") {
+                    Self.richSubviews(StyleView.self, in: actualWindow).isEmpty
+                }
+                manager.didSelectEditingMode()
+            }
+
+            stage = "rich-real-uikit-ime"
+            let first = try XCTUnwrap(Self.row(in: controller.view, id: seed.paragraphID)).textView.textView
+            XCTAssertTrue(first.becomeFirstResponder())
+            let emoji = (first.text as NSString).range(of: "😀")
+            XCTAssertNotEqual(emoji.location, NSNotFound); XCTAssertEqual(emoji.length, 2)
+            first.selectedRange = emoji
+            first.setMarkedText("文", selectedRange: NSRange(location: 1, length: 0))
+            XCTAssertNotNil(first.markedTextRange)
+            let composing = try XCTUnwrap(original.retainedState().richDraft)
+            XCTAssertTrue(composing.isComposing); XCTAssertNil(composing.request)
+            for _ in 0..<4 { try await Task.sleep(for: .milliseconds(50)) }
+            XCTAssertTrue(saved.isEmpty); XCTAssertNil(original.pendingOperationID)
+            let markedRead = try await actual.currentRichRead()
+            try markedRead.requireSameWindow(initial.window)
+            let body = try await savedAction("set-inline") { first.insertText("文") }
+            XCTAssertNil(first.markedTextRange)
+            XCTAssertEqual(Data(try XCTUnwrap(body.read.window.editor.block(seed.paragraphID)).displayText.utf8),
+                           Data(first.text.utf8))
+
+            stage = "mounted-original-markup-action"
+            let formatInput = try XCTUnwrap(Self.row(in: controller.view, id: seed.paragraphID)).textView.textView
+            XCTAssertTrue(formatInput.becomeFirstResponder())
+            let selected = (formatInput.text as NSString).range(of: "文")
+            formatInput.selectedRange = selected
+            let controls = try await original.mountedRichControlsForNativeAcceptance()
+            let bold = try XCTUnwrap(controls.markup.markupItems.first { item in
+                if case .fontStyle(let font) = item.markupItem { return font.markupType == .bold }
+                return false
+            })
+            let formatted = try await savedAction("set-inline") { controls.markup.action(bold.markupItem) }
+            let formattedBlock = try XCTUnwrap(formatted.read.window.editor.block(seed.paragraphID))
+            XCTAssertTrue(formattedBlock.rawText.contains("**文**"))
+            XCTAssertFalse(formattedBlock.displayText.contains("**文**"))
+            XCTAssertTrue(AnyInlineMarkdown(formattedBlock.rawText).runs.contains { $0.traits.contains(.bold) })
+            let inline = try XCTUnwrap(formatted.retained.request["Operation"]?["Inline"])
+            XCTAssertEqual(Data(try inline.requireString("SourceInlineMarkdown").utf8),
+                           Data(try XCTUnwrap(body.read.window.editor.block(seed.paragraphID)).rawText.utf8))
+            XCTAssertTrue(unsupported.isEmpty)
+
+            stage = "mounted-original-insert-action"
+            let options = try await select(seed.paragraphID)
+            let inserted = try await savedAction("insert") { try item(options, .addBlockBelow).action() }
+            let newID = try XCTUnwrap(inserted.observation.focusID)
+            XCTAssertFalse(seed.read.editor.blocks.contains { $0.id == newID })
+            XCTAssertEqual(inserted.retained.proposal?["FocusBirth"]?.integer, 0)
+            XCTAssertEqual(inserted.observation.receipt?["Record"]?["NativeRecordIDs"]?.array?[1].string, newID)
+            manager.didSelectEditingMode()
+
+            stage = "original-heading-style-control"
+            let headingSheet = try await styleSheet(newID)
+            let headingCollection = try XCTUnwrap(Self.richSubviews(UICollectionView.self, in: headingSheet).first)
+            let heading = try await savedAction("set-style") {
+                headingCollection.delegate?.collectionView?(headingCollection,
+                    didSelectItemAt: IndexPath(item: 1, section: 0))
+            }
+            XCTAssertEqual(heading.read.window.editor.block(newID)?.type, "heading")
+            XCTAssertEqual(heading.read.style(for: newID)?.style?["level"]?.integer, 2)
+            try await dismissStyle()
+
+            stage = "original-list-and-checkbox-controls"
+            let listSheet = try await styleSheet(newID)
+            let listButtons = try XCTUnwrap(Self.richSubviews(UIStackView.self, in: listSheet).first {
+                $0.arrangedSubviews.count == 4 && $0.arrangedSubviews.allSatisfy { $0 is UIButton }
+            }).arrangedSubviews.compactMap { $0 as? UIButton }
+            XCTAssertEqual(listButtons.count, 4); XCTAssertTrue(listButtons[2].isEnabled)
+            let numbered = try await savedAction("set-style") { listButtons[2].sendActions(for: .touchUpInside) }
+            XCTAssertEqual(numbered.read.window.editor.block(newID)?.type, "list_item")
+            XCTAssertEqual(numbered.read.style(for: newID)?.style?["ordered"]?.bool, true)
+            XCTAssertEqual(numbered.read.style(for: newID)?.style?["number"]?.integer, 1)
+            try await dismissStyle()
+            let checkSheet = try await styleSheet(newID)
+            let checkButtons = try XCTUnwrap(Self.richSubviews(UIStackView.self, in: checkSheet).first {
+                $0.arrangedSubviews.count == 4 && $0.arrangedSubviews.allSatisfy { $0 is UIButton }
+            }).arrangedSubviews.compactMap { $0 as? UIButton }
+            XCTAssertTrue(checkButtons[0].isEnabled)
+            let checkbox = try await savedAction("set-style") { checkButtons[0].sendActions(for: .touchUpInside) }
+            XCTAssertEqual(checkbox.read.window.editor.block(newID)?.type, "check_list_item")
+            XCTAssertEqual(checkbox.read.style(for: newID)?.style?["checked"]?.bool, false)
+            try await dismissStyle()
+            // Invoke the same original row action used by its checkbox view.
+            try await waitUntil("Original checkbox row did not mount") {
+                actualWindow.layoutIfNeeded(); return Self.row(in: controller.view, id: newID) != nil
+            }
+            let checkRow = try XCTUnwrap(Self.row(in: controller.view, id: newID))
+            let checkActions = try XCTUnwrap(checkRow.actions)
+            let checked = try await savedAction("set-style") { checkActions.toggleCheckBox() }
+            XCTAssertEqual(checked.read.style(for: newID)?.style?["checked"]?.bool, true)
+
+            stage = "original-selection-move-and-remove"
+            let moveOptions = try await select(newID)
+            try item(moveOptions, .move).action()
+            let targetRow = try XCTUnwrap(controller.viewModel.modelsHolder.items.firstIndex(blockId: seed.paragraphID))
+            XCTAssertTrue(manager.canPlaceDividerAtIndexPath(IndexPath(row: targetRow, section: 1)))
+            let moved = try await savedAction("move") { manager.startMoving() }
+            let nativeOrder = moved.read.window.editor.blocks.map(\.id)
+            XCTAssertEqual(try XCTUnwrap(nativeOrder.firstIndex(of: newID)) + 1,
+                           try XCTUnwrap(nativeOrder.firstIndex(of: seed.paragraphID)))
+            let removeOptions = try await select(newID)
+            let removed = try await savedAction("remove") { try item(removeOptions, .delete).action() }
+            XCTAssertNil(removed.read.window.editor.block(newID))
+            XCTAssertNil(removed.observation.focusID)
+            XCTAssertEqual(removed.read.window.editor.blocks.map(\.id), seed.read.editor.blocks.map(\.id))
+            for old in seed.read.editor.blocks where old.id != seed.paragraphID {
+                let current = try XCTUnwrap(removed.read.window.editor.block(old.id))
+                XCTAssertEqual(current.canonicalContent, old.canonicalContent)
+                for key in ["ID", "OriginID", "BirthCID", "StateWriter", "Type", "ParentID", "Position"] {
+                    XCTAssertEqual(try ManagedAnyCompleteNativeAcceptance.json(old.original[key] ?? .null),
+                                   try ManagedAnyCompleteNativeAcceptance.json(current.original[key] ?? .null))
+                }
+            }
+            XCTAssertTrue(unsupported.isEmpty); XCTAssertTrue(errors.isEmpty)
+            XCTAssertEqual(saved.count, 9)
+            XCTAssertEqual(Set(saved.map(\.operationID)).count, saved.count)
+            try await actual.verifyAssetsAndClosedPhase()
+            let beforeClose = try await actual.currentRichRead()
+            try screenshot(actualWindow, name: "original-rich-verified-commands", directory: actual.directory)
+            try await original.close(); mount = nil
+            do {
+                _ = try await original.mountedRichControlsForNativeAcceptance()
+                XCTFail("A retired original control witness remained readable")
+            } catch AnyManagedCompleteEditorFailure.retired { }
+            // A retained original model still runs its ordinary lifetime checks.
+            let retiredCount = saved.count
+            controls.markup.action(bold.markupItem)
+            for _ in 0..<4 { try await Task.sleep(for: .milliseconds(50)) }
+            XCTAssertEqual(saved.count, retiredCount)
+            stage = "rich-protected-owner-reopen"
+            try await actual.reopen()
+            let reopened = try await actual.openRichEditor(host: host, onSaved: { saved.append($0) })
+            mount = reopened
+            let afterReopen = try await actual.currentRichRead()
+            XCTAssertEqual(try Self.stableWindow(beforeClose.window), try Self.stableWindow(afterReopen.window))
+            XCTAssertEqual(try ManagedAnyCompleteNativeAcceptance.json(.array(beforeClose.styles.map(\.original))),
+                           try ManagedAnyCompleteNativeAcceptance.json(.array(afterReopen.styles.map(\.original))))
+            try await actual.requirePublicRichMountRefusal(host: host)
+            try await reopened.close(); mount = nil
+            try await actual.stopAndRetain()
+            XCTAssertEqual(actual.runtimeGenerations.count, 2)
+            XCTAssertEqual(Set(actual.runtimeGenerations).count, 2)
+            XCTAssertEqual(Set(actual.ownerGenerations).count, 2)
+            let failures = testRun?.failureCount ?? 1
+            attach(try actual.receipt(stage: "rich-original-model-actions-native-record-readback-reopened",
+                passed: failures == 0, assertionCount: failures, saved: saved, errorType: nil))
+            if failures != 0 { throw JourneyFailure.assertions }
+        } catch {
+            if let fixture {
+                try? await fixture.stopAndRetain()
+                attach(try fixture.receipt(stage: stage, passed: false,
+                    assertionCount: testRun?.failureCount ?? 1, saved: saved,
+                    errorType: String(reflecting: type(of: error))))
+            }
+            _ = mount
+            XCTFail("Original rich native journey failed at " + stage)
+            throw error
+        }
+    }
+
+    private static func richSubviews<T: UIView>(_ type: T.Type, in view: UIView) -> [T] {
+        ((view as? T).map { [$0] } ?? []) + view.subviews.flatMap { richSubviews(type, in: $0) }
+    }
+    #endif
+
     private func assertKeyboardSaved(_ saved: AnyManagedCompleteEditorSaved,
         witness: ManagedAnyCompleteNativeSavedWitness, action: String
     ) throws {

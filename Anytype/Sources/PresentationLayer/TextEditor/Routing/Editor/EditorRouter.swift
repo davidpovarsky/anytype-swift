@@ -160,7 +160,8 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
         didShow: @escaping (UIView) -> Void,
         onDismiss: @escaping () -> Void
     ) {
-        if rejectPrepared("showStyleMenu") { return }
+        let rich = (viewController as? EditorPageController)?.viewModel.actionHandler as? any EditorCapturedRichCommandHandling
+        if rich?.usesCapturedRichCommands != true, rejectPrepared("showStyleMenu") { return }
         let infos = informations.compactMap { document.infoContainer.get(id: $0.id) }
         guard
             let controller = viewController,
@@ -179,6 +180,10 @@ final class EditorRouter: NSObject, EditorRouterProtocol, ObjectSettingsCoordina
             showMarkupMenu: { [weak controller, weak self] styleView, viewDidClose in
                 guard let self = self else { return }
                 guard let controller = controller else { return }
+                if rich?.usesCapturedRichCommands == true {
+                    rich?.refuseRichCommand("formattingRequiresActualTextSelection")
+                    return
+                }
 
                 BottomSheetsFactory.showMarkupBottomSheet(
                     parentViewController: controller,

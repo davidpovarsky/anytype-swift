@@ -88,3 +88,44 @@ protocol EditorCapturedTextInputHandling: EditorLocalTextDraftReceiving {
 protocol EditorTextRowReadOnlyProviding: AnyObject {
     func isTextRowReadOnly(_ blockID: String) -> Bool
 }
+
+/// A command selected by the original UI. These values contain no native
+/// request/Group, caller-provided receipt, writer lease or new block identifier.
+enum EditorCapturedRichCommand: Sendable {
+    case format(MarkupType)
+    case style(BlockText.Style)
+    case checked(Bool)
+    case alignment(LayoutAlignment)
+    case insertParagraph
+    case move(targetContextID: String, targetID: String, position: BlockPosition)
+    case remove
+}
+
+@MainActor
+struct EditorCapturedRichSubmission {
+    let contextID: String
+    let blockID: String
+    let perform: @MainActor () async throws -> Bool
+}
+
+/// Optional route used only by the explicitly selected original rich mount.
+/// Nil/default callers keep the original services and callback behavior.
+@MainActor
+protocol EditorCapturedRichCommandHandling: AnyObject {
+    var usesCapturedRichCommands: Bool { get }
+    func permitsRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String]) -> Bool
+    func captureRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String],
+                            visibleInput: EditorCapturedTextInput?) throws -> EditorCapturedRichSubmission
+    func trackRichCommandTask(_ task: Task<Void, any Error>)
+    func refuseRichCommand(_ action: String)
+}
+
+/// The accessory invokes this synchronously in its real UITextView action turn;
+/// the original row queue, not a later Task, receives the immutable submission.
+@MainActor
+protocol EditorCapturedRichAccessoryHandling: AnyObject {
+    var usesCapturedRichAccessory: Bool { get }
+    func permitsCapturedRichMarkup(_ markup: MarkupType) -> Bool
+    func enqueueCapturedRichMarkup(_ markup: MarkupType, textView: UITextView)
+    func refuseCapturedRichAccessory(_ action: String)
+}

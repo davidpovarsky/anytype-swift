@@ -46,6 +46,11 @@ public struct AnyManagedCompleteEditorRetainedState: Sendable {
     public let lastNativeObservation: AnyStructuralCompleteOperationObservation?
     public let drafts: [AnyManagedCompleteEditorDraft]
     public let refreshRequired: Bool
+    public let richRead: AnyStructuralRichReadObservation?
+    public let richCapabilities: AnyStructuralRichCapabilities?
+    public let richDraft: AnyManagedCompleteRichEditorDraft?
+    public let retainedRichInput: AnyStructuralRichRetainedInput?
+    public let lastRichObservation: AnyStructuralRichOperationObservation?
 }
 
 struct ManagedAnyCompleteReadObservation: Sendable {
@@ -56,6 +61,21 @@ struct ManagedAnyCompleteReadObservation: Sendable {
     let capabilities: AnyStructuralCompleteWindowCapabilities
     let read: AnyTorahQuoteRead
     let pending: AnyStructuralCompleteRetainedInput?
+    let richRead: AnyStructuralRichReadObservation?
+    let richCapabilities: AnyStructuralRichCapabilities?
+    let richPending: AnyStructuralRichRetainedInput?
+
+    init(reference: UnifiedDocumentReference, ownerGeneration: UUID, engineStartedAt: String,
+         networkID: String, capabilities: AnyStructuralCompleteWindowCapabilities,
+         read: AnyTorahQuoteRead, pending: AnyStructuralCompleteRetainedInput?,
+         richRead: AnyStructuralRichReadObservation? = nil,
+         richCapabilities: AnyStructuralRichCapabilities? = nil,
+         richPending: AnyStructuralRichRetainedInput? = nil) {
+        self.reference = reference; self.ownerGeneration = ownerGeneration
+        self.engineStartedAt = engineStartedAt; self.networkID = networkID
+        self.capabilities = capabilities; self.read = read; self.pending = pending
+        self.richRead = richRead; self.richCapabilities = richCapabilities; self.richPending = richPending
+    }
 }
 
 struct ManagedAnyCompleteWriteObservation: Sendable {
@@ -88,8 +108,14 @@ struct ManagedAnyCompletePending: Sendable {
     let capture: ManagedAnyCompleteCapture?
     var retained: AnyStructuralCompleteRetainedInput?
     var observation: AnyStructuralCompleteOperationObservation?
+    var richCapture: ManagedAnyCompleteRichCapture?
+    var richRetained: AnyStructuralRichRetainedInput?
+    var richObservation: AnyStructuralRichOperationObservation?
 
-    var operationID: String? { request["Request"]?["OperationID"]?.string }
+    var operationID: String? {
+        request["Contract"]?.string == AnyStructuralRichContract.contract
+            ? request["OperationID"]?.string : request["Request"]?["OperationID"]?.string
+    }
 }
 
 enum ManagedAnyCompleteDispatch: Sendable {

@@ -13,7 +13,8 @@ protocol EditorCapturedTextActionHandling: AnyObject {
 }
 
 @MainActor
-final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextActionHandling, Sendable {
+final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextActionHandling,
+    EditorCapturedRichCommandHandling, Sendable {
     private let document: any BaseDocumentProtocol
     
     private let service: any BlockActionServiceProtocol
@@ -81,6 +82,10 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func turnInto(_ style: BlockText.Style, blockId: String, route: AnalyticsEventsRouteKind?) async throws {
+        if usesCapturedRichCommands {
+            refuseRichCommand("styleMustCaptureBeforeTask")
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         switch style {
         case .toggle, .toggleHeader, .toggleHeader2, .toggleHeader3:
             if let blockInformation = document.infoContainer.get(id: blockId),
@@ -149,6 +154,7 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func checkbox(selected: Bool, blockId: String) {
+        if startRichCommand(.checked(selected), blockIDs: [blockId]) { return }
         service.checked(blockId: blockId, newValue: selected)
     }
     
@@ -159,6 +165,7 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func setAlignment(_ alignment: LayoutAlignment, blockIds: [String], route: AnalyticsEventsRouteKind?) {
+        if startRichCommand(.alignment(alignment), blockIDs: blockIds) { return }
         AnytypeAnalytics.instance().logSetAlignment(alignment, isBlock: blockIds.isNotEmpty, route: route)
         Task {
             try await blockService.setAlign(objectId: document.objectId, blockIds: blockIds, alignment: alignment)
@@ -172,7 +179,38 @@ final class BlockActionHandler: BlockActionHandlerProtocol, EditorCapturedTextAc
     }
     
     func delete(blockIds: [String]) {
+        if startRichCommand(.remove, blockIDs: blockIds) { return }
         service.delete(blockIds: blockIds)
+    }
+
+    private var capturedRichCommands: (any EditorCapturedRichCommandHandling)? {
+        guard let route = localTextDrafts as? any EditorCapturedRichCommandHandling,
+              route.usesCapturedRichCommands else { return nil }
+        return route
+    }
+
+    var usesCapturedRichCommands: Bool { capturedRichCommands != nil }
+    func permitsRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String]) -> Bool {
+        capturedRichCommands?.permitsRichCommand(command, blockIDs: blockIDs) ?? false
+    }
+    func captureRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String],
+                            visibleInput: EditorCapturedTextInput?) throws -> EditorCapturedRichSubmission {
+        guard let route = capturedRichCommands else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+        return try route.captureRichCommand(command, blockIDs: blockIDs, visibleInput: visibleInput)
+    }
+    func trackRichCommandTask(_ task: Task<Void, any Error>) { capturedRichCommands?.trackRichCommandTask(task) }
+    func refuseRichCommand(_ action: String) { capturedRichCommands?.refuseRichCommand(action) }
+
+    /// Capture before starting the original block action's Task. The receiver
+    /// enters the same write owner and retains this task through owner drain.
+    private func startRichCommand(_ command: EditorCapturedRichCommand, blockIDs: [String]) -> Bool {
+        guard let route = capturedRichCommands else { return false }
+        do {
+            let submission = try route.captureRichCommand(command, blockIDs: blockIDs, visibleInput: nil)
+            let task = Task { @MainActor in _ = try await submission.perform() }
+            route.trackRichCommandTask(task)
+        } catch { route.refuseRichCommand("blockCommandRefused") }
+        return true
     }
     
     func moveToPage(blockIds: [String], pageId: String) async throws {

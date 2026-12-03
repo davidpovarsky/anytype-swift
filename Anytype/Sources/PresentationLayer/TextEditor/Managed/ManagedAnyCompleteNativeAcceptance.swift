@@ -4,13 +4,23 @@ import CoreGraphics
 import ImageIO
 import PinkhaAnyEngine
 import PinkhaAnyIntegration
+#if PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+@_spi(ManagedCompleteNativeAcceptance) @_spi(ManagedCompleteRichNativeAcceptance) import PinkhaAnyHost
+#else
 @_spi(ManagedCompleteNativeAcceptance) import PinkhaAnyHost
+#endif
 import PinkhaAnyNative
 import PinkhaAnyRuntime
 import PinkhaAnyUI
 import PinkhaKit
 import ProtobufMessages
 import UnifiedDocumentsSDK
+
+#if PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+private typealias ManagedCompleteFixtureProfile = PinkhaUnifiedManagedCompleteRichRuntimeProfile
+#else
+private typealias ManagedCompleteFixtureProfile = PinkhaUnifiedManagedCompleteRuntimeProfile
+#endif
 
 enum ManagedAnyCompleteNativeAcceptanceFailure: Error {
     case profile, occupiedRuntime, scope, retired, bootstrap, productionGateOpened
@@ -34,11 +44,13 @@ struct ManagedAnyCompleteNativeAdmission: Sendable {
     private let nonce: String
     private let permit: ManagedAnyCompleteNativePermit
     private let fence: ManagedAnyCompleteNativeFence
+    private let rich: Bool
 
     fileprivate init(reference: UnifiedDocumentReference,
                      phase: AnyManagedCompleteNativeAcceptancePhase,
-                     fence: ManagedAnyCompleteNativeFence) {
+                     fence: ManagedAnyCompleteNativeFence, rich: Bool = false) {
         self.reference = reference; self.phase = phase; self.fence = fence
+        self.rich = rich
         nonce = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
         permit = ManagedAnyCompleteNativePermit()
     }
@@ -49,7 +61,7 @@ struct ManagedAnyCompleteNativeAdmission: Sendable {
     @MainActor
     func requireScope(reference expected: UnifiedDocumentReference,
                       workspace: AnyNativeManagedWorkspace) throws {
-        guard phase == .body, permit.isActive, expected == reference,
+        guard !rich, phase == .body, permit.isActive, expected == reference,
               workspace.isCurrent, workspace.scope.generation == fence.ownerGeneration,
               Data(workspace.scope.engineStartedAt.utf8) == Data(fence.engineStartedAt.utf8),
               Data(workspace.scope.accountID.utf8) == Data(reference.scope.accountID.utf8),
@@ -62,7 +74,7 @@ struct ManagedAnyCompleteNativeAdmission: Sendable {
     /// declaration remains false; it is never rewritten or reported as true.
     func requireCapabilities(_ actual: AnyStructuralCompleteWindowCapabilities,
                              reference expected: UnifiedDocumentReference) throws {
-        guard permit.isActive, phase == .body, expected == reference,
+        guard !rich, permit.isActive, phase == .body, expected == reference,
               actual.serviceAvailable, actual.quoteReadServiceAvailable else {
             throw ManagedAnyCompleteNativeAcceptanceFailure.retired
         }
@@ -108,6 +120,7 @@ struct ManagedAnyCompleteNativeAdmission: Sendable {
         journal: AnyStructuralIntentJournal,
         _ body: @escaping @Sendable (AnyStructuralDocumentStore) async throws -> Value
     ) async throws -> Value {
+        guard !rich else { throw ManagedAnyCompleteNativeAcceptanceFailure.scope }
         try await validate()
         guard service.scope.generation == fence.ownerGeneration,
               Data(service.scope.engineStartedAt.utf8) == Data(fence.engineStartedAt.utf8),
@@ -122,6 +135,65 @@ struct ManagedAnyCompleteNativeAdmission: Sendable {
             objectID: reference.nativeObjectID, journal: journal, nonce: nonce, phase: phase,
             authorize: { try await service.validate(); try await self.validate() }, body)
     }
+
+    #if PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+    @MainActor
+    func requireRichScope(reference expected: UnifiedDocumentReference,
+                          workspace: AnyNativeManagedWorkspace) throws {
+        guard rich, phase == .body, permit.isActive, expected == reference,
+              workspace.isCurrent, workspace.scope.generation == fence.ownerGeneration,
+              Data(workspace.scope.engineStartedAt.utf8) == Data(fence.engineStartedAt.utf8),
+              Data(workspace.scope.accountID.utf8) == Data(reference.scope.accountID.utf8),
+              Data(workspace.scope.spaceID.utf8) == Data(reference.scope.spaceID.utf8) else {
+            throw ManagedAnyCompleteNativeAcceptanceFailure.scope
+        }
+    }
+
+    func requireRichCapabilities(_ actual: AnyStructuralRichCapabilities,
+                                 complete: AnyStructuralCompleteWindowCapabilities,
+                                 reference expected: UnifiedDocumentReference) throws {
+        guard rich, permit.isActive, phase == .body, expected == reference,
+              actual.serviceAvailable, complete.serviceAvailable, complete.quoteReadServiceAvailable,
+              !actual.runtimeQualified, !actual.activated, !actual.semanticMarkerEditing,
+              actual.original["completeRichReadServiceAvailable"]?.bool == true,
+              actual.original["completeRichReadContract"]?.string == "pinkha-structural-editor-complete-rich-read-v1",
+              actual.original["completeRichStyleContract"]?.string == "pinkha-structural-rich-style-v1" else {
+            throw ManagedAnyCompleteNativeAcceptanceFailure.profile
+        }
+        try Self.requireFalseDeclarations(actual.original)
+        try Self.requireFalseDeclarations(complete.original)
+    }
+
+    func requireRichSaved(_ value: ManagedAnyCompleteRichWriteObservation,
+                          capture: ManagedAnyCompleteRichCapture,
+                          reference expected: UnifiedDocumentReference) throws -> (String, AnyJSON, AnyTorahQuoteRead) {
+        guard let current = value.current, let capabilities = current.richCapabilities else {
+            throw AnyManagedCompleteEditorFailure.invalidSavedEvidence
+        }
+        try requireRichCapabilities(capabilities, complete: current.capabilities, reference: expected)
+        return try ManagedAnyCompleteRichEvidence.requireSavedRecord(value, capture: capture, reference: expected)
+    }
+
+    func borrowRich<Value: Sendable>(service: AnyManagedWorkspaceService,
+        journal: AnyStructuralIntentJournal,
+        _ body: @escaping @Sendable (AnyStructuralDocumentStore) async throws -> Value
+    ) async throws -> Value {
+        guard rich, phase == .body else { throw ManagedAnyCompleteNativeAcceptanceFailure.scope }
+        try await validate()
+        guard service.scope.generation == fence.ownerGeneration,
+              Data(service.scope.engineStartedAt.utf8) == Data(fence.engineStartedAt.utf8),
+              Data(service.scope.accountID.utf8) == Data(reference.scope.accountID.utf8),
+              Data(service.scope.spaceID.utf8) == Data(reference.scope.spaceID.utf8),
+              Data(service.networkID.utf8) == Data(fence.runtime.expectedNetworkID.utf8),
+              journal.workspace == fence.owner.workspace,
+              Data(journal.networkID.utf8) == Data(service.networkID.utf8) else {
+            throw ManagedAnyCompleteNativeAcceptanceFailure.scope
+        }
+        return try await service.withManagedCompleteRichNativeAcceptance(
+            objectID: reference.nativeObjectID, journal: journal, nonce: nonce,
+            authorize: { try await service.validate(); try await self.validate() }, body)
+    }
+    #endif
 
     static func requireFalseDeclarations(_ value: AnyJSON) throws {
         for key in ["runtimeQualified", "keyboardActivated", "torahQuoteRuntimeQualified",
@@ -175,6 +247,14 @@ struct ManagedAnyCompleteNativeSavedWitness: Sendable {
     let retained: AnyStructuralCompleteRetainedInput
     let observation: AnyStructuralCompleteOperationObservation
 }
+
+#if PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+struct ManagedAnyCompleteRichNativeSavedWitness: Sendable {
+    let retained: AnyStructuralRichRetainedInput
+    let observation: AnyStructuralRichOperationObservation
+    let read: AnyStructuralRichReadObservation
+}
+#endif
 
 /// One fresh synthetic application, protected credential service and account.
 /// It can only create its own original source/Space. Reopen uses that same
@@ -413,6 +493,91 @@ final class ManagedAnyCompleteNativeAcceptance {
             host: host, displayTitle: "עורך מקורי — בדיקה סינתטית", onSaved: onSaved)
     }
 
+    #if PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+    private func richAdmission() throws -> ManagedAnyCompleteNativeAdmission {
+        guard let seed else { throw ManagedAnyCompleteNativeAcceptanceFailure.bootstrap }
+        let fence = try currentFence()
+        guard seed.reference.scope.accountID.utf8.elementsEqual(accountID.utf8),
+              seed.reference.scope.spaceID.utf8.elementsEqual(spaceID.utf8) else {
+            throw ManagedAnyCompleteNativeAcceptanceFailure.scope
+        }
+        let value = ManagedAnyCompleteNativeAdmission(reference: seed.reference,
+            phase: .body, fence: fence, rich: true)
+        admissions.append(value)
+        return value
+    }
+
+    func openRichEditor(host: AnyManagedOriginalEditorHost,
+        onSaved: @escaping @MainActor (AnyManagedCompleteEditorSaved) -> Void
+    ) async throws -> AnyManagedCompleteOriginalEditorMount {
+        guard let workspace, let seed else { throw ManagedAnyCompleteNativeAcceptanceFailure.bootstrap }
+        let admission = try richAdmission()
+        return try await AnyManagedCompleteOriginalEditorMount.openForManagedCompleteRichNativeAcceptance(
+            reference: seed.reference, workspace: workspace, admission: admission,
+            host: host, displayTitle: "עורך עשיר מקורי — בדיקה סינתטית", onSaved: onSaved)
+    }
+
+    func currentRichRead() async throws -> AnyStructuralRichReadObservation {
+        guard let workspace else { throw ManagedAnyCompleteNativeAcceptanceFailure.bootstrap }
+        let admission = try richAdmission(); defer { admission.retire() }
+        return try await workspace.performEditorOperation { service, journal in
+            try await admission.borrowRich(service: service, journal: journal) { store in
+                try await store.readRich()
+            }
+        }
+    }
+
+    func requirePublicRichMountRefusal(host: AnyManagedOriginalEditorHost) async throws {
+        guard let workspace, let seed else { throw ManagedAnyCompleteNativeAcceptanceFailure.bootstrap }
+        do {
+            let mount = try await AnyManagedCompleteOriginalEditorMount.openRich(
+                reference: seed.reference, workspace: workspace, host: host,
+                displayTitle: "Synthetic rich refusal control", onSaved: { _ in })
+            try await mount.close()
+        } catch AnyStructuralEditorError.unqualifiedRuntime { return }
+        throw ManagedAnyCompleteNativeAcceptanceFailure.productionGateOpened
+    }
+
+    /// Read-only proof for a save already delivered by the actual UI. The
+    /// fixture cannot prepare/commit or supply a synthetic native observation.
+    func richSavedWitness(_ saved: AnyManagedCompleteEditorSaved) async throws -> ManagedAnyCompleteRichNativeSavedWitness {
+        guard let workspace, let seed, saved.reference == seed.reference else {
+            throw ManagedAnyCompleteNativeAcceptanceFailure.scope
+        }
+        let admission = try richAdmission(); defer { admission.retire() }
+        return try await workspace.performEditorOperation { service, journal in
+            try await admission.borrowRich(service: service, journal: journal) { store in
+                let before = try await store.retainedRichInput(operationID: saved.operationID)
+                let observed = try await store.richStatus(operationID: saved.operationID)
+                let after = try await store.retainedRichInput(operationID: saved.operationID)
+                let read = try await store.readRich(epochCID: saved.currentRead.editor.epochCID)
+                guard before.operationID == after.operationID,
+                      try Self.json(before.request) == Self.json(after.request),
+                      try Self.json(before.proposal ?? .null) == Self.json(after.proposal ?? .null),
+                      observed.phase == .verifiedProvisional,
+                      observed.historicalChangeID == saved.historicalChangeID,
+                      observed.nativeFailure == nil, observed.currentReadError == nil,
+                      let current = observed.current, let receipt = observed.receipt,
+                      receipt["Contract"] == saved.nativeReceipt["Contract"],
+                      receipt["Record"]?["NativeRecordObserved"]?.bool == true else {
+                    throw ManagedAnyCompleteNativeAcceptanceFailure.incompleteReceipt
+                }
+                try read.requireSameWindow(current)
+                try read.requireSameWindow(saved.currentRead)
+                for key in ["Contract", "Grammar", "Binding", "EpochCID", "SeedActivationCID", "SeedSHA256",
+                            "ExpectedProjectionSHA256", "ChangeID", "RawSHA256", "PayloadSHA256",
+                            "NativeParents", "NativeRecordIDs"] {
+                    guard let actual = receipt["Record"]?[key], let original = saved.nativeReceipt["Record"]?[key],
+                          try Self.json(actual) == Self.json(original) else {
+                        throw ManagedAnyCompleteNativeAcceptanceFailure.incompleteReceipt
+                    }
+                }
+                return .init(retained: after, observation: observed, read: read)
+            }
+        }
+    }
+    #endif
+
     func currentRead() async throws -> AnyTorahQuoteRead {
         guard let workspace, let seed else { throw ManagedAnyCompleteNativeAcceptanceFailure.bootstrap }
         let admission = try admission(reference: seed.reference, phase: .body)
@@ -542,8 +707,8 @@ final class ManagedAnyCompleteNativeAcceptance {
             "status": passed ? "passed-synthetic-only" : "failed-retained",
             "stage": stage, "assertionFailures": assertionCount, "shutdownStage": shutdownStage,
             "privateDirectoryExists": FileManager.default.fileExists(atPath: directory.path),
-            "nativeSourceCommit": PinkhaUnifiedManagedCompleteRuntimeProfile.anyCommit,
-            "sourceManifestSHA256": PinkhaUnifiedManagedCompleteRuntimeProfile.sourceManifestSHA256,
+            "nativeSourceCommit": ManagedCompleteFixtureProfile.anyCommit,
+            "sourceManifestSHA256": ManagedCompleteFixtureProfile.sourceManifestSHA256,
             "runtimeGenerations": runtimeGenerations.map(\.uuidString),
             "ownerGenerations": ownerGenerations.map(\.uuidString),
             "accountIDSHA256": AnyContentDigest.sha256(Data(accountID.utf8)),
@@ -578,6 +743,25 @@ final class ManagedAnyCompleteNativeAcceptance {
     }
 
     private nonisolated static func requireLinkedProfile() throws {
+        #if PINKHA_MANAGED_COMPLETE_RICH_EDITOR_NATIVE_ACCEPTANCE
+        // Distinct source tuple; this assertion supplies no Apple artifact or
+        // runtime qualification. Every actual borrow rechecks linked identity.
+        guard AnyEmbeddedBuild.linked == .pinkhaUnifiedManagedCompleteRichV1,
+              ManagedCompleteFixtureProfile.anyCommit == "7fa218901fd30d56931903bb315c35dce34517b5",
+              ManagedCompleteFixtureProfile.sourceManifestSHA256 ==
+                "1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7",
+              ManagedCompleteFixtureProfile.heartVersion ==
+                "pinkha-unified-managed-complete-rich-v1-1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7",
+              ManagedCompleteFixtureProfile.anyVersion ==
+                "v0.6.0-pinkha.unified.managed.complete.rich.1-1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7",
+              ManagedCompleteFixtureProfile.anyBuildDate == "2026-12-03",
+              ManagedCompleteFixtureProfile.anyRuntimeVersion ==
+                "any v0.6.0-pinkha.unified.managed.complete.rich.1-1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7 (commit 7fa218901fd30d56931903bb315c35dce34517b5, built 2026-12-03)",
+              ManagedCompleteFixtureProfile.nativeEntryPoint == "MobileStartBoundWithManagedReadPolicy",
+              ManagedCompleteFixtureProfile.managedReadPolicy == "pinkha-managed-read-acl-v1" else {
+            throw ManagedAnyCompleteNativeAcceptanceFailure.profile
+        }
+        #else
         guard AnyEmbeddedBuild.linked == .pinkhaUnifiedManagedCompleteV1,
               PinkhaUnifiedManagedCompleteRuntimeProfile.anyCommit == "884f17a5450f3d2a384a9572fafb6a0f2a36ad61",
               PinkhaUnifiedManagedCompleteRuntimeProfile.sourceManifestSHA256 ==
@@ -586,12 +770,13 @@ final class ManagedAnyCompleteNativeAcceptance {
               PinkhaUnifiedManagedCompleteRuntimeProfile.managedReadPolicy == "pinkha-managed-read-acl-v1" else {
             throw ManagedAnyCompleteNativeAcceptanceFailure.profile
         }
+        #endif
     }
 
     fileprivate nonisolated static func currentRuntime() async throws -> AnyEmbeddedSession {
         try requireLinkedProfile()
         guard let runtime = await AnyEmbeddedRuntime.shared.currentSession(),
-              runtime.engineVersion == PinkhaUnifiedManagedCompleteRuntimeProfile.anyRuntimeVersion,
+              runtime.engineVersion.utf8.elementsEqual(ManagedCompleteFixtureProfile.anyRuntimeVersion.utf8),
               runtime.managedReadPolicy == .accountACLv1,
               runtime.expectedNetworkID == offlineNetworkID,
               runtime.baseURL.scheme == "http", runtime.baseURL.host == "127.0.0.1",

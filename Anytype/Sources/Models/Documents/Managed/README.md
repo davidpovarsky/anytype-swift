@@ -127,3 +127,99 @@ dispatch is held for the single original-renderer build owner. Static source
 review and `git diff --check` are recorded separately. Existing SDK/native R12
 acceptance remains valid for its unchanged inputs; it does not qualify this new
 projection or the genuine original renderer integration.
+
+## Explicit complete rich original-editor mode
+
+`AnyManagedCompleteOriginalEditorMount.openRich` adds an explicit source grammar
+selection over the same original EditorPage, workspace, session, protected Store,
+journal and worker. `open` retains the complete keyboard mode and its existing
+Return/Backspace rules. The original public production capability checks remain
+strict. The rich source does not qualify a native runtime or change any of the six
+false production declarations.
+
+The rich provider borrows `readRich` from the same Store. Each style observation is
+joined by the native decoder to the complete original window's row order, block
+ID, type and canonical-content hash. Canonical anyenc is retained, never decoded
+or rebuilt by this UI. Unknown style, unsupported type/direction, heading levels
+5/6, code-body/language editing and unrepresentable inline mapping remain refused
+as a whole. The full native window and opaque payloads remain available in
+`retainedState`; unsupported rows remain in the original renderer's read-only
+projection. No heading level is collapsed into a different level.
+
+Supported original routes are:
+
+| Original control | Captured native operation | Scope |
+| --- | --- | --- |
+| UITextView accepted text / IME commit | `set-inline` | One scalar-safe raw-source splice verified against the exact original displayed input and marks |
+| Mounted markup accessory | `set-inline` | Bold, italic, strike and inline code through the original preserving Markdown formatter |
+| Original style sheet | `set-style` | Paragraph, heading 1–4, bullet/numbered item, checkbox and quote; explicit known-field patches |
+| Original checkbox / alignment action | `set-style` | Actual checkbox state or explicit alignment, with all other known style keys preserved |
+| Original single-block selection insert | `insert` | Empty paragraph after the actual selected native block; no locally generated block ID |
+| Original single-block move | `move` | Same document and native placement; protected lineage, bindings and subtrees refuse |
+| Original single-block delete | `remove` | Native nonfinal leaf policy; protected/unknown rows refuse |
+
+`level`, `ordered`, `number`, `checked`, `pinkhaTextAlignment` and
+`pinkhaAlignmentWasExplicit` can be displayed and changed only through these
+closed routes. `pinkhaWritingDirection` is supported for absent/natural direction;
+forced direction is refused, not guessed. `lang` is retained in native DATA but
+has no captured original code-row mutation route in this tranche. A missing
+native style key is not materialized into a native default by reading. Choosing
+a new numbered-list style explicitly requests ordinal 1; an existing ordinal is
+preserved. There is no automatic sibling renumbering.
+
+The UI captures before launching its existing row queue or block-action Task.
+Commands cannot replace a pending body/IME draft; concurrent rows and multiselect
+mutations refuse instead of splitting into multiple native operations. Ordinary
+text stays in the original coalescing row queue. A command in that row uses its
+original mandatory segment. The original owner is acquired only at dispatch;
+all tasks remain in its existing drain. Neither failed-write protection nor
+attempt-token cleanup ownership is weakened. Rich-mode Return/Backspace is
+explicitly refused; the separate complete keyboard mode retains its previously
+reviewed captured grammar. Refused gestures are not automatically replayed.
+
+A rich saved callback requires the actual retained request/proposal, verified
+native signed record, original binding, successful current outcome, and a new
+typed read matching the Store's exact current editor snapshot. An operation-
+specific readback verifies the raw inline splice, exact style patch, native
+relative placement, signed birth ID or consumed row, plus unchanged opaque rows.
+Transport completion, local preview and `verifiedProvisional` alone cannot save.
+A reopened pending operation keeps its immutable input/status; it cannot invent
+a lost UIKit capture or deliver a historical receipt as a new UI save. Native
+rich focus identifies a block but supplies no caret offset; this route never
+invents a UTF-16 focus or native block/position identifier.
+
+The explicit rich DEBUG fixture uses the distinct Host rich SPI, the same actual
+fresh synthetic application and protected owner, and requires false declarations.
+Common bootstrap and complete-keyboard SPI scopes stay separate. Source identity:
+
+- Native source: `7fa218901fd30d56931903bb315c35dce34517b5`.
+- Manifest: `1c6acffd0185350a20be86e2d1c0991fc976336b70ec074899fd47623e40e1d7`.
+- Profile file SHA256: `ef29d0c74faec4d3b95cdf4bbc207461a593627a5e84943d53898447a87839c6`.
+- Selector: `verified-unified-managed-complete-rich-v1`.
+- Swift read/SPI prerequisite: `5d33d91bbcb96db434b09e1f0ad304a641a4ce65`.
+
+The new selectors are source only, **NOT_RUN**:
+
+- `ManagedAnyCompleteEditorTests.testRichDisplaySourceCapturePreservesRawUTF16AndRefusesAmbiguity`.
+- `ManagedAnyCompleteNativeEditorTests.testActualOriginalCompleteRichCommandsAndProtectedOwnerReopen`.
+
+The native selector uses real UIKit input plus actual mounted original view-model
+and UIKit control/delegate actions, native records/readback and protected owner
+reopen. It does not claim hit-tested SwiftUI button taps. Its DEBUG witness holds
+only weak references registered by the existing view-model owners, validates the
+current mount/document/owner generation on read, and expires on retirement. It
+has no constructor for a replacement model, native client, Store, receipt or
+mutation authority. No Apple artifact, original UI execution, process-crash,
+remote-convergence or production-activation acceptance is supplied by this source.
+
+The additional `ManagedAnyInlineCodec.equivalent` helper is read-only: it calls
+the codec's original strict per-UTF-16 mark validators and compares their maps.
+It permits different dictionary/set enumeration order, while retaining every
+original captured mark and refusing unknown fields/types or invalid ranges. All
+original codec parser, writer and reconstruction bodies remain unchanged; the
+rich writer never calls the reconstruction method. Ambient heading font bold
+is not stripped or equated with raw Markdown. Where the original displayed mark
+semantics cannot be mapped exactly, accepted-body capture reports the explicit
+`bodyRequiresExactUnambiguousSourceMapping` refusal before replacing the retained
+revision or allocating a native intent. This is a source limitation, not a saved
+heading-body claim.
