@@ -35,6 +35,15 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     private var scrollSubscriptions = Set<AnyCancellable>()
     private var overlayPresented = false
     private var toolsAfterOverlayDismissal = false
+    private var navigationTask: Task<Void, Never>?
+    private var navigationEpoch: UInt64 = 0
+    private struct NavigationRequest {
+        let blockID: String
+        let expanded: Bool?
+        let epoch: UInt64
+        let context: PinkhaNativeBlockNavigation.Context
+    }
+    private var pendingNavigation: NavigationRequest?
 
     init(accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage(),
          preferences: UserDefaults = .standard) {
@@ -54,7 +63,8 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
 
     var inspectorPresented: Bool {
         guard scopeIsCurrent(), let session = originalModel?.torahSession else { return false }
-        return session.presentationHost == .editor && (session.selection != nil || session.isSearchPresented)
+        return session.presentationHost == .editor
+            && (session.selection != nil || session.isSearchPresented || session.isInspectorPending)
     }
 
     var sidebarPresented: Bool {
@@ -96,19 +106,32 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     /// Invoked by the actual SwiftUI sheet dismissal completion, never a delay.
     func overlayDidDismiss() {
         overlayPresented = false
-        guard toolsAfterOverlayDismissal else { return }
-        toolsAfterOverlayDismissal = false
-        presentToolsIfCurrent()
+        if toolsAfterOverlayDismissal {
+            toolsAfterOverlayDismissal = false
+            pendingNavigation = nil
+            presentToolsIfCurrent()
+        } else if let request = pendingNavigation {
+            pendingNavigation = nil
+            guard !inspectorPresented else { return }
+            startNavigation(request)
+        }
     }
 
     func openTools() {
         guard scopeIsCurrent(), !inspectorPresented else { return }
+        navigationTask?.cancel(); navigationEpoch &+= 1; pendingNavigation = nil
         if overlayPresented {
             toolsAfterOverlayDismissal = true
             hideSidebar()
         } else {
             presentToolsIfCurrent()
         }
+    }
+
+    func inspectorDidChange(_ presented: Bool) {
+        guard presented else { return }
+        navigationTask?.cancel(); navigationEpoch &+= 1
+        pendingNavigation = nil; toolsAfterOverlayDismissal = false
     }
 
     private func presentToolsIfCurrent() {
@@ -173,6 +196,9 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
                 windowID: windowID, preferences: preferences,
                 isCurrent: { [weak self] in self?.scopeIsCurrent() == true },
                 canNavigate: { [weak self] in self?.canNavigate($0) == true },
+                changeChapter: { [weak self] blockID, expanded in
+                    self?.navigate(blockID, expanded: expanded)
+                },
                 jump: { [weak self] in self?.reveal($0) })
             mountedSidebar = sidebar
             editor.pinkhaAuthoringHost = self
@@ -206,17 +232,60 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     }
 
     private func canNavigate(_ blockID: String) -> Bool {
-        guard scopeIsCurrent(), let editor, document?.infoContainer.get(id: blockID) != nil,
-              let item = editor.dataSourceItem(for: blockID),
-              editor.dataSource.indexPath(for: item) != nil else { return false }
-        return true
+        scopeIsCurrent() && document?.infoContainer.get(id: blockID) != nil
     }
 
     private func reveal(_ blockID: String) {
+        navigate(blockID, expanded: nil)
+    }
+
+    private func navigate(_ blockID: String, expanded: Bool?) {
         guard canNavigate(blockID), let editor else { return }
-        // Original reveal only; no synthetic focus/selection or native folding.
-        editor.revealBlock(blockId: blockID)
-        updateActiveHeading()
+        navigationTask?.cancel()
+        navigationEpoch &+= 1
+        pendingNavigation = nil; toolsAfterOverlayDismissal = false
+        do {
+            let request = NavigationRequest(blockID: blockID, expanded: expanded, epoch: navigationEpoch,
+                context: try PinkhaNativeBlockNavigation.Context(editor: editor))
+            if overlayPresented, expanded == nil {
+                pendingNavigation = request
+                hideSidebar()
+            } else {
+                startNavigation(request)
+            }
+        } catch {
+            mountedSidebar?.reportNavigationFailure(error)
+        }
+    }
+
+    private func startNavigation(_ request: NavigationRequest) {
+        guard scopeIsCurrent(), navigationEpoch == request.epoch,
+              let editor = try? request.context.validate() else { return }
+        navigationTask = Task { @MainActor [weak self, weak editor] in
+            guard !Task.isCancelled, let self, let editor,
+                  self.navigationEpoch == request.epoch, self.scopeIsCurrent(), self.editor === editor else { return }
+            do {
+                try request.context.validate()
+                if let expanded = request.expanded {
+                    try await PinkhaNativeBlockNavigation.setDisclosure(expanded: expanded,
+                        blockID: request.blockID, from: editor)
+                } else {
+                    try await PinkhaNativeBlockNavigation.reveal(blockID: request.blockID, from: editor)
+                }
+                try request.context.validate()
+                guard !Task.isCancelled, self.navigationEpoch == request.epoch, self.scopeIsCurrent() else { return }
+                self.updateActiveHeading()
+            } catch {
+                guard !Task.isCancelled, !(error is CancellationError), self.navigationEpoch == request.epoch,
+                      self.scopeIsCurrent(), (try? request.context.validate()) != nil else { return }
+                self.mountedSidebar?.reportNavigationFailure(error)
+                if !self.inspectorPresented, editor.presentedViewController == nil {
+                    // A failed compact jump returns to its existing sidebar so
+                    // the real failure is visible, rather than hidden offscreen.
+                    self.showSidebar()
+                }
+            }
+        }
     }
 
     private func updateActiveHeading() {
@@ -237,6 +306,8 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     }
 
     private func detach() {
+        navigationTask?.cancel(); navigationTask = nil; navigationEpoch &+= 1
+        pendingNavigation = nil
         subscriptions.removeAll(); scrollSubscriptions.removeAll()
         sidebarSubscription = nil
         if editor?.pinkhaAuthoringHost === self { editor?.pinkhaAuthoringHost = nil }
@@ -293,6 +364,7 @@ struct PinkhaAuthoringNativeHost<Content: View>: View {
             }
             .onAppear { model.appear() }
             .onDisappear { model.disappear() }
+            .onChange(of: model.inspectorPresented) { _, presented in model.inspectorDidChange(presented) }
     }
 }
 

@@ -39,6 +39,7 @@ enum PinkhaNativeFootnoteNavigationError: Error, LocalizedError {
 @MainActor
 enum PinkhaNativeFootnoteNavigation {
     static func open(anchor: PinkhaSemanticTextAnchor, from editor: EditorPageController) async throws -> Bool {
+        let context = try PinkhaNativeBlockNavigation.Context(editor: editor)
         let model = try mountedModel(editor)
         guard let owner = model.pinkhaOriginalWriteOwner else {
             throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
@@ -47,15 +48,13 @@ enum PinkhaNativeFootnoteNavigation {
         let spaceID = model.document.spaceId
         let note = try await entry(anchor: anchor, from: editor)
         try Task.checkCancellation()
+        try context.validate()
         try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
         guard let note else { return false }
         guard let body = note.bodyBlocks.first else { throw PinkhaNativeFootnoteNavigationError.bodyUnavailable }
-        // revealBlock intentionally does nothing for absent rows. Do not claim the
-        // tap was opened if the original editor has not materialized that native row.
-        guard editor.dataSourceItem(for: body.id) != nil else {
-            throw PinkhaNativeFootnoteNavigationError.bodyNotVisible
-        }
-        editor.revealBlock(blockId: body.id)
+        try await PinkhaNativeBlockNavigation.reveal(blockID: body.id, from: editor)
+        try context.validate()
+        try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
         return true
     }
 
@@ -63,6 +62,7 @@ enum PinkhaNativeFootnoteNavigation {
     /// This result is ephemeral and must never be persisted as a second note model.
     static func entry(anchor: PinkhaSemanticTextAnchor,
                       from editor: EditorPageController) async throws -> PinkhaFootnoteProjection.Entry? {
+        let context = try PinkhaNativeBlockNavigation.Context(editor: editor)
         let model = try mountedModel(editor)
         guard let owner = model.pinkhaOriginalWriteOwner else {
             throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
@@ -77,6 +77,7 @@ enum PinkhaNativeFootnoteNavigation {
         let snapshot = try await PinkhaNativeExportSnapshot.capture(document: document, forNavigation: true,
                                                                      nativeOwner: owner)
         try Task.checkCancellation()
+        try context.validate()
         try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
         guard snapshot.spaceID == spaceID, snapshot.objectID == objectID else {
             throw PinkhaNativeFootnoteNavigationError.wrongDocument
@@ -86,6 +87,7 @@ enum PinkhaNativeFootnoteNavigation {
         guard snapshot.blocks.contains(where: { $0.footnoteAnchor == anchor }) else { return nil }
         let projection = try await PinkhaNativeFootnoteProjection.make(snapshot)
         try Task.checkCancellation()
+        try context.validate()
         try ensureMounted(editor, model: model, objectID: objectID, spaceID: spaceID, owner: owner)
         try owner.validateOwnership()
         if let issue = projection.issues.first(where: { $0.anchor == anchor }) {
