@@ -42,7 +42,7 @@ struct AnyNativeImportedPropertiesSnapshot: Sendable {
 struct AnyNativeImportedPropertiesSource: Sendable {
     let id: UUID
     let requireCurrent: @MainActor @Sendable () throws -> Void
-    let read: @MainActor @Sendable () async throws -> AnyNativeImportedPropertiesSnapshot
+    let read: @MainActor @Sendable () async throws -> AnyNativeImportedPropertiesSnapshot?
 }
 
 private struct AnyNativeImportedPropertiesSourceKey: EnvironmentKey {
@@ -66,6 +66,7 @@ final class AnyNativeImportedPropertiesPresentation {
     @ObservationIgnored private var epoch = UUID()
     @ObservationIgnored private var requestID: UUID?
     @ObservationIgnored private var isActive = false
+    @ObservationIgnored private var reads: [UUID: Task<AnyNativeImportedPropertiesSnapshot?, Error>] = [:]
 
     func activate(_ source: AnyNativeImportedPropertiesSource) {
         guard !isActive || self.source?.id != source.id else { return }
@@ -75,6 +76,7 @@ final class AnyNativeImportedPropertiesPresentation {
     }
 
     func deactivate() {
+        for read in reads.values { read.cancel() }
         isActive = false
         epoch = UUID()
         requestID = nil
@@ -92,11 +94,18 @@ final class AnyNativeImportedPropertiesPresentation {
         failed = false
         isLoading = true
         defer {
+            reads.removeValue(forKey: request)
             if owns(owner, request: request, sourceID: source.id) { isLoading = false }
         }
         do {
             try source.requireCurrent()
-            let value = try await source.read()
+            let work = Task { try await source.read() }
+            reads[request] = work
+            let value = try await withTaskCancellationHandler {
+                try await work.value
+            } onCancel: {
+                work.cancel()
+            }
             try Task.checkCancellation()
             try source.requireCurrent()
             guard owns(owner, request: request, sourceID: source.id) else { return }

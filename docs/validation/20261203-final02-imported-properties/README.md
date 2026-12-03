@@ -62,6 +62,34 @@ original C14/session owner accessor; this delta does not infer imported identity
 from a title, catalog carrier, xKey or an arbitrary path. The already-present
 saved-import browser is the concrete production entry for this section.
 
+## Ordinary Properties read seam and cancellation
+
+A public `AnyNativeImportedPropertiesResolver` environment value now supports
+the existing ordinary Library editor without replacing its navigation or cached
+presentation. The resolver is absent by default. Its caller must supply the
+current original persistence/context admission; it is not an authority grant.
+It receives the real current editor's object, workspace, client and native
+session. The UI rechecks the exact mounted editor and returned facts'
+workspace/generation around that read.
+
+The resolver ID belongs to the live presentation owner and must remain stable
+across body renders. The sheet task additionally keys the mounted editor and
+Properties presentation identities. Closed/reopened child requests cannot
+reuse an earlier provider closure. An original imported mount's provider takes
+precedence when it is present.
+
+The presentation retains each actual read Task. Deactivation synchronously
+cancels all retained work; each outstanding load joins its read before ending.
+This includes reads started from Retry, which are not SwiftUI task children.
+The original context consumer is responsible for awaiting `closeAndDrain`
+before it returns or throws. A successful nil result hides the section for an
+ordinary document with no completed import. A thrown admission/read failure
+remains an explicit error and is never changed into that nil result.
+
+The App's Scene adapter is a separate dependent leaf: FINAL01 owns the additive
+exact destination selector in the existing `PinkhaMigrationSelectionStore`.
+No ordinary Library connection is claimed from this resolver seam alone.
+
 ## Focused verification
 
 New suite:
@@ -74,8 +102,10 @@ New suite:
 | revokedReadCannotPublishCapturedValues | 1 | Original owner unavailable after await |
 | closedSourceDoesNotRead | 1 | No read when owner already closed |
 | preservesOriginalValueStates | 1 | Value presence/scalars and Hebrew/English display |
+| absentImportIsNotAReadFailure | 1 | Captured values, no matching import, denied read |
+| retirementCancelsTheOwnedRead | 1 | Cancellation reaches the actual retained read Task |
 
-These five methods/seven cases exercise the actual UI presentation model's
+These seven methods/nine cases exercise the actual UI presentation model's
 publication boundary and value rendering. Suspended inputs are explicit
 component test controls, not a replacement for the original native source-facts
 store or C14 acceptance. Existing native source/admission tests are not rewritten.
@@ -85,3 +115,8 @@ native migration/import/cold reopen, sheet rendering and physical iPad acceptanc
 are **NOT_RUN** for this delta. FINAL02 root owns the shared original App/UIKit
 cohort and must retain actual results before changing that status. Original
 UseDestinationArtifacts rejection and all previous failed receipts remain intact.
+
+The first attempted original PinkhaAnyUI package resolution timed out after its
+existing 600-second wrapper before executing any test. Its raw failure remains
+with FINAL02 Native QA. No Host/SDK substitute was used; the seven methods/nine
+cases above are still NOT_RUN on this forward leaf.
