@@ -103,7 +103,7 @@ struct TorahInspectorRepositoryBridgeTests {
     func registryValidation() throws {
         let provider = BridgeFixtureProvider(recorder: BridgeFetchRecorder())
         #expect(throws: TorahProviderRegistryConfigurationError.defaultProviderNotRegistered("missing")) {
-            _ = try TorahProviderRegistry(
+            _ = try PinkhaKit.TorahProviderRegistry(
                 referenceProviders: [provider],
                 topicProviders: [],
                 lexicalProviders: [],
@@ -111,7 +111,7 @@ struct TorahInspectorRepositoryBridgeTests {
             )
         }
         #expect(throws: TorahProviderRegistryConfigurationError.duplicateProviderID(provider.providerID)) {
-            _ = try TorahProviderRegistry(
+            _ = try PinkhaKit.TorahProviderRegistry(
                 referenceProviders: [provider, provider],
                 topicProviders: [],
                 lexicalProviders: [],
@@ -205,8 +205,8 @@ struct TorahInspectorRepositoryBridgeTests {
         }
     }
 
-    private func makeRegistry(_ provider: BridgeFixtureProvider) throws -> TorahProviderRegistry {
-        try TorahProviderRegistry(
+    private func makeRegistry(_ provider: BridgeFixtureProvider) throws -> PinkhaKit.TorahProviderRegistry {
+        try PinkhaKit.TorahProviderRegistry(
             referenceProviders: [provider],
             topicProviders: [provider],
             lexicalProviders: [provider],

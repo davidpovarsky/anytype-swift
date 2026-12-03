@@ -19,6 +19,10 @@ public struct TorahProviderRegistry: Sendable {
 
     public let defaultProviderID: String
 
+    public var referenceProviderIDs: [String] { references.keys.sorted() }
+    public var topicProviderIDs: [String] { topics.keys.sorted() }
+    public var lexicalProviderIDs: [String] { lexicons.keys.sorted() }
+
     public init(
         referenceProviders: [any ReferenceProvider],
         topicProviders: [any TopicProvider],

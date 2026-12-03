@@ -49,7 +49,9 @@ let package = Package(
         .package(path: "../PinkhaAnyEngine"),
         .package(path: "../PinkhaAnyIntegration"),
         .package(path: "../PinkhaKit"),
-        .package(url: "https://github.com/apple/swift-crypto.git", exact: "3.12.3")
+        .package(url: "https://github.com/apple/swift-crypto.git", exact: "3.12.3"),
+        // Root constraints survive SwiftPM product-based pruning of transitive packages.
+        .package(url: "https://github.com/apple/swift-asn1.git", exact: "1.7.6")
     ],
     targets: [
         .target(name: "PinkhaAnyHost", dependencies: [
