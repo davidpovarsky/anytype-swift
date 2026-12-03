@@ -228,7 +228,7 @@ public final class TorahSourcesSearchPresenter {
               session.canOpenAssociation(current) else { return }
         do {
             try session.validateSearchContext(context)
-            onOpenSelection(TorahEditorSession.inspectorSelection(for: current))
+            onOpenSelection(try TorahEditorSession.inspectorSelection(for: current))
         } catch {
             session.reportSearchError(error)
         }
