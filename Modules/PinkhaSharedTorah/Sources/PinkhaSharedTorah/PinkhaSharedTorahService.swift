@@ -1,0 +1,1 @@
+../../../PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift
