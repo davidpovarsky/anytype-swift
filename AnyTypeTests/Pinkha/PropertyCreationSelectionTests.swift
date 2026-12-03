@@ -153,3 +153,66 @@ private final class SuspendedPropertySelection {
         operation = nil
     }
 }
+
+@MainActor
+extension PropertyCreationSelectionTests {
+    @Test("Closing or reopening the picker retires UI publication without releasing an unsettled write", arguments: [false, true])
+    func retiredPickerKeepsPendingWriteSerialized(reopen: Bool) async {
+        let selection = PinkhaPropertyPickerSelection()
+        let probe = SuspendedPropertySelection()
+        var publications = 0
+        var completedMutations = 0
+        let pending = Task {
+            await selection.perform(
+                spaceID: "space", objectID: "object", propertyID: "property",
+                publishSuccess: { publications += 1 }
+            ) {
+                try await probe.run()
+                completedMutations += 1
+            }
+        }
+        await probe.waitUntilStarted()
+        selection.deactivate()
+        if reopen { selection.activate() }
+        #expect(!pending.isCancelled) // Real unstructured UI tasks can outlive the view.
+        #expect(selection.isRunning)
+        var overlappingWrite = false
+        let overlap = await selection.perform(spaceID: "space", objectID: "object", propertyID: "second") {
+            overlappingWrite = true
+        }
+        #expect(!overlap && !overlappingWrite)
+
+        probe.finish()
+        #expect(await pending.value)
+        #expect(completedMutations == 1)
+        #expect(publications == 0)
+        #expect(!selection.failed && !selection.isRunning)
+
+        var nextWrite = false
+        let next = await selection.perform(
+            spaceID: "space", objectID: "object", propertyID: "current",
+            publishSuccess: { publications += 1 }
+        ) {
+            nextWrite = true
+        }
+        #expect(next == reopen && nextWrite == reopen)
+        #expect(publications == (reopen ? 1 : 0))
+    }
+
+    @Test("A retired picker cannot publish a provider error into a new presentation")
+    func retiredPickerIgnoresLateFailure() async {
+        let selection = PinkhaPropertyPickerSelection()
+        let probe = SuspendedPropertySelection()
+        let pending = Task {
+            await selection.perform(spaceID: "space", objectID: "object", propertyID: "property") {
+                try await probe.run()
+            }
+        }
+        await probe.waitUntilStarted()
+        selection.deactivate()
+        selection.activate()
+        probe.finish(error: SelectionProbeFailure.native)
+        #expect(!(await pending.value))
+        #expect(!selection.failed && !selection.isRunning)
+    }
+}

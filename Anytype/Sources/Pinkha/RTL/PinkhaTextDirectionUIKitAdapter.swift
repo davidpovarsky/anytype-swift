@@ -96,6 +96,12 @@ enum PinkhaTextDirectionUIKitAdapter {
         // The editor row inherits it once attached; never consult a last-used global window.
         var ancestor = textView.superview
         while let view = ancestor {
+            // This native content grouping mirrors the paragraph's marker and
+            // text. Its forced direction is not an application-language change.
+            if view is PinkhaTextBlockContentContainer {
+                ancestor = view.superview
+                continue
+            }
             switch view.semanticContentAttribute {
             case .forceRightToLeft: return .rightToLeft
             case .forceLeftToRight: return .leftToRight

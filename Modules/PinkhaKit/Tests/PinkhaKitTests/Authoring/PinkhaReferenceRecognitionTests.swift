@@ -49,6 +49,45 @@ final class PinkhaReferenceRecognitionTests: XCTestCase {
         XCTAssertEqual(count, 0)
     }
 
+    func testCanonicalUnicodeEquivalenceCannotReuseConsentOrCachedOffsets() async throws {
+        let nfc = "\u{00e9}"
+        let nfd = "e\u{0301}"
+        let original = PinkhaReferenceSelection(spaceID: nfc, objectID: nfc, blockID: nfc,
+                                               revision: nfc, text: nfc + " Genesis 1:1")
+        let changed = PinkhaReferenceSelection(spaceID: nfc, objectID: nfc, blockID: nfc,
+                                              revision: nfc, text: nfd + " Genesis 1:1")
+        XCTAssertEqual(original.text, changed.text, "Swift considers NFC and NFD canonically equivalent")
+        XCTAssertNotEqual(original.text.utf16.count, changed.text.utf16.count)
+        let variants = [
+            PinkhaReferenceSelection(spaceID: nfd, objectID: nfc, blockID: nfc, revision: nfc, text: original.text),
+            PinkhaReferenceSelection(spaceID: nfc, objectID: nfd, blockID: nfc, revision: nfc, text: original.text),
+            PinkhaReferenceSelection(spaceID: nfc, objectID: nfc, blockID: nfd, revision: nfc, text: original.text),
+            PinkhaReferenceSelection(spaceID: nfc, objectID: nfc, blockID: nfc, revision: nfd, text: original.text),
+            changed
+        ]
+        XCTAssertEqual(Set([original] + variants).count, 6, "Each identity and text field is byte-exact")
+        let transport = RecordingRecognitionTransport(replies: [
+            (200, response(citation: "Genesis 1:1", start: 2, end: 13, refs: ["Genesis 1:1"])),
+            (200, response(citation: "Genesis 1:1", start: 3, end: 14, refs: ["Genesis 1:1"]))
+        ])
+        let service = PinkhaReferenceRecognitionService(transport: transport)
+        let consent = PinkhaReferenceConsent.userApproved(original)
+        let first = try await service.recognize(original, consent: consent)
+        XCTAssertEqual(first.first?.utf16Range.location, 2)
+        for variant in variants {
+            do {
+                _ = try await service.recognize(variant, consent: consent)
+                XCTFail("A changed byte sequence must never reuse consent, even if Swift considers its text equal")
+            } catch { XCTAssertEqual(error as? PinkhaRecognitionError, .consentRequired) }
+        }
+        let countBeforeNewConsent = await transport.count
+        XCTAssertEqual(countBeforeNewConsent, 1)
+        let second = try await service.recognize(changed, consent: .userApproved(changed))
+        XCTAssertEqual(second.first?.utf16Range.location, 3, "New consent must not reuse the NFC cache's UTF-16 offset")
+        let countAfterNewConsent = await transport.count
+        XCTAssertEqual(countAfterNewConsent, 2)
+    }
+
     func testOversizedSelectionNeverUploads() async throws {
         let value = selection(String(repeating: "x", count: 2_049))
         let transport = RecordingRecognitionTransport(replies: [])

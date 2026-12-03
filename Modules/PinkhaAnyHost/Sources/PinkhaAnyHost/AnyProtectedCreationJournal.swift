@@ -143,6 +143,11 @@ public actor AnyProtectedCreationJournal: AnyNativeCreationJournaling {
     private func requireAvailable(_ identity: AnyNativeCreationIdentity) throws {
         guard !poisoned else { throw AnyNativeCreationError.journalUnavailable }
         guard identity.workspace == workspace else { throw AnyHostError.wrongWorkspace }
+        do { try files.requireOwnership() }
+        catch {
+            poisoned = true
+            throw AnyNativeCreationError.journalUnavailable
+        }
     }
     private func append(_ entry: Entry) throws {
         do {
@@ -217,6 +222,7 @@ private final class AnyCreationMetadataFiles: Sendable {
                 let ok = fsync(fd) == 0; Darwin.close(fd)
                 guard ok else { throw AnyNativeCreationError.journalUnavailable }
             }
+            try Self.requireOwnership(directory: directory, directoryFD: dir, lockFD: lock)
         } catch { Darwin.close(lock); Darwin.close(dir); throw error }
         self.directory = directory; self.directoryFD = dir; self.lockFD = lock
         #else
@@ -233,11 +239,19 @@ private final class AnyCreationMetadataFiles: Sendable {
         _ = flock(lockFD, LOCK_UN)
         #endif
     }
+    func requireOwnership() throws {
+        #if canImport(Darwin)
+        try Self.requireOwnership(directory: directory, directoryFD: directoryFD, lockFD: lockFD)
+        #else
+        throw AnyNativeCreationError.journalUnavailable
+        #endif
+    }
     func readAll(maximumFiles: Int) throws -> [(String, Data)] {
         #if canImport(Darwin)
+        try requireOwnership()
         let urls = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
         guard urls.count <= maximumFiles + 1 else { throw AnyNativeCreationError.journalFull }
-        return try urls.filter { $0.lastPathComponent != "owner.lock" }.map { url in
+        let result = try urls.filter { $0.lastPathComponent != "owner.lock" }.map { url in
             let name = url.lastPathComponent
             guard !name.contains("/"), !name.contains("\\") else { throw AnyNativeCreationError.corruptJournal }
             let fd = Darwin.openat(directoryFD, name, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
@@ -251,12 +265,15 @@ private final class AnyCreationMetadataFiles: Sendable {
             }
             return (name, bytes)
         }
+        try requireOwnership()
+        return result
         #else
         throw AnyNativeCreationError.journalUnavailable
         #endif
     }
     func append(name: String, bytes: Data) throws {
         #if canImport(Darwin)
+        try requireOwnership()
         guard !name.isEmpty, !name.contains("/"), !name.contains("\\"), !bytes.isEmpty, bytes.count <= 16_384 else {
             throw AnyNativeCreationError.journalUnavailable
         }
@@ -271,12 +288,40 @@ private final class AnyCreationMetadataFiles: Sendable {
         try handle.synchronize()
         guard Darwin.fcntl(fd, F_FULLFSYNC) == 0, fsync(directoryFD) == 0,
               Darwin.fcntl(fd, F_FULLFSYNC) == 0 else { throw AnyNativeCreationError.journalUnavailable }
+        try requireOwnership()
         #else
         throw AnyNativeCreationError.journalUnavailable
         #endif
     }
 
     #if canImport(Darwin)
+    /// flock belongs to an inode, not its pathname. A moved directory or a
+    /// replaced lock must invalidate even cached/idempotent acknowledgements.
+    private static func requireOwnership(directory: URL, directoryFD: Int32, lockFD: Int32) throws {
+        let root = directory.deletingLastPathComponent()
+        try requireDirectory(root.deletingLastPathComponent(), checkMode: false)
+        try requireDirectory(root, checkMode: true)
+        try requireDirectory(directory, checkMode: true)
+        var openedDirectory = stat(), namedDirectory = stat()
+        guard fstat(directoryFD, &openedDirectory) == 0,
+              lstat(directory.path, &namedDirectory) == 0,
+              openedDirectory.st_dev == namedDirectory.st_dev,
+              openedDirectory.st_ino == namedDirectory.st_ino else {
+            throw AnyNativeCreationError.journalUnavailable
+        }
+        try requireFile(lockFD, maximumBytes: 16_384, allowEmpty: true)
+        var openedLock = stat(), namedLock = stat()
+        guard fstat(lockFD, &openedLock) == 0,
+              fstatat(directoryFD, "owner.lock", &namedLock, AT_SYMLINK_NOFOLLOW) == 0,
+              (namedLock.st_mode & S_IFMT) == S_IFREG,
+              openedLock.st_dev == namedLock.st_dev,
+              openedLock.st_ino == namedLock.st_ino else {
+            throw AnyNativeCreationError.journalUnavailable
+        }
+        try requireProtection(directory)
+        try requireProtection(directory.appendingPathComponent("owner.lock"))
+    }
+
     static func removeAccountData(_ accountID: String, parent: URL) throws {
         let root = parent.appendingPathComponent("AnyNativeCreationMetadataV1", isDirectory: true)
         guard FileManager.default.fileExists(atPath: root.path) else { return }

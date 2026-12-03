@@ -37,6 +37,7 @@ public enum PinkhaPDFExport {
                 body.append(attributed(title, footnote: false))
             }
             for block in blocks {
+                try Task.checkCancellation()
                 let text = attributed(block, footnote: false)
                 let matching = projection.entries.filter { $0.referenceBlockID == block.id }.sorted { $0.referenceUTF16Offset < $1.referenceUTF16Offset }
                 // PDF list prefixes are layout only and do not mutate source.
@@ -57,6 +58,7 @@ public enum PinkhaPDFExport {
             }
             guard body.length > 0 else { throw PinkhaDocumentExportError.emptyDocument }
             for entry in projection.entries {
+                try Task.checkCancellation()
                 let first = attributed(entry.bodyBlocks[0], footnote: true)
                 let text = NSMutableAttributedString(string: "\(entry.number). ", attributes: first.attributes(at: 0, effectiveRange: nil))
                 for block in entry.bodyBlocks { text.append(attributed(block, footnote: true)) }
@@ -87,7 +89,7 @@ public enum PinkhaPDFExport {
                     let frame = makeFrame(pending, range: CFRange(location: 0, length: 0), box: content)
                     let consumed = CTFrameGetVisibleStringRange(frame).length
                     guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    draw(frame, in: context)
+                    draw(frame, text: pending, in: context)
                     pendingNotes = consumed < pending.length ? pending.attributedSubstring(from: NSRange(location: consumed, length: pending.length - consumed)) : nil
                 } else {
                     let initial = makeFrame(framesetter, range: CFRange(location: offset, length: 0), box: content)
@@ -99,7 +101,7 @@ public enum PinkhaPDFExport {
                     let bodyFrame = makeFrame(framesetter, range: CFRange(location: offset, length: 0), box: bodyBox)
                     let visible = CTFrameGetVisibleStringRange(bodyFrame)
                     guard visible.length > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                    draw(bodyFrame, in: context)
+                    draw(bodyFrame, text: body, in: context)
                     let actualNotes = noteText(in: visible)
                     if actualNotes.length > 0 {
                         let noteBox = CGRect(x: content.minX, y: content.maxY - reserve,
@@ -114,7 +116,7 @@ public enum PinkhaPDFExport {
                         let noteFrame = makeFrame(actualNotes, range: CFRange(location: 0, length: 0), box: noteBox)
                         let consumed = CTFrameGetVisibleStringRange(noteFrame).length
                         guard consumed > 0 else { context.endPDFPage(); throw PinkhaDocumentExportError.exportFailed }
-                        draw(noteFrame, in: context)
+                        draw(noteFrame, text: actualNotes, in: context)
                         if consumed < actualNotes.length {
                             pendingNotes = actualNotes.attributedSubstring(from: NSRange(location: consumed, length: actualNotes.length - consumed))
                         }
@@ -149,6 +151,7 @@ public enum PinkhaPDFExport {
             }
             let rtl = block.direction.isRightToLeft(locale: snapshot.locale)
             let paragraph = paragraphStyle(rtl: rtl, alignment: block.alignment, footnote: footnote, quote: block.style == .quote)
+            let directions = [NSNumber(value: rtl ? CTWritingDirection.rightToLeft.rawValue : CTWritingDirection.leftToRight.rawValue)]
             let prefix = listPrefix(block.style)
             let baseStyles: PinkhaAuthoringInlineStyle
             switch block.style {
@@ -158,7 +161,7 @@ public enum PinkhaPDFExport {
             default: baseStyles = []
             }
             let text = NSMutableAttributedString(string: prefix + block.text.text, attributes: [
-                fontKey: font(size: size, styles: baseStyles), paragraphKey: paragraph,
+                fontKey: font(size: size, styles: baseStyles), paragraphKey: paragraph, writingDirectionKey: directions,
                 colorKey: CGColor(gray: 0, alpha: 1)
             ])
             var boundaries = Set([0, block.text.text.utf16.count])
@@ -178,9 +181,9 @@ public enum PinkhaPDFExport {
             }
             if !block.citations.isEmpty {
                 let citations = block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ")
-                text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph]))
+                text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph, writingDirectionKey: directions]))
             }
-            text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph]))
+            text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph, writingDirectionKey: directions]))
             return text
         }
 
@@ -236,15 +239,25 @@ public enum PinkhaPDFExport {
                                                                     CGSize(width: width, height: .greatestFiniteMagnitude), nil).height)
         }
 
-        func draw(_ frame: CTFrame, in context: CGContext) {
+        func draw(_ frame: CTFrame, text: NSAttributedString, in context: CGContext) {
             context.saveGState()
             context.textMatrix = .identity
-            CTFrameDraw(frame, context)
             let lines = CTFrameGetLines(frame) as! [CTLine]
             var origins = [CGPoint](repeating: .zero, count: lines.count)
             CTFrameGetLineOrigins(frame, CFRange(location: 0, length: 0), &origins)
             let box = CTFrameGetPath(frame).boundingBox
+            let logicalText = text.string as NSString
             for (index, line) in lines.enumerated() {
+                // CoreText emits RTL glyphs in visual order. Public tagged-PDF
+                // ActualText retains the original logical Unicode, including
+                // combining marks, for selection and accessible extraction.
+                let range = CTLineGetStringRange(line)
+                let actual = logicalText.substring(with: NSRange(location: range.location, length: range.length))
+                let properties: [CFString: Any] = [CGPDFTagProperty.actualText.rawValue: actual]
+                CGPDFContextBeginTag(context, .span, properties as CFDictionary)
+                context.textPosition = CGPoint(x: box.minX + origins[index].x, y: box.minY + origins[index].y)
+                CTLineDraw(line, context)
+                CGPDFContextEndTag(context)
                 for run in CTLineGetGlyphRuns(line) as! [CTRun] {
                     let attrs = CTRunGetAttributes(run) as NSDictionary
                     let url = attrs[NSAttributedString.Key.link] as? URL
@@ -259,7 +272,7 @@ public enum PinkhaPDFExport {
                                       y: box.minY + origins[index].y - descent, width: width, height: ascent + descent)
                     if let url { context.setURL(url as CFURL, for: rect) }
                     if struck != 0 {
-                        context.setStrokeColor((attrs[kCTForegroundColorAttributeName] as? CGColor) ?? CGColor(gray: 0, alpha: 1))
+                        context.setStrokeColor(CGColor(gray: 0, alpha: 1))
                         context.setLineWidth(0.6)
                         let y = box.minY + origins[index].y + ascent * 0.35
                         context.move(to: CGPoint(x: rect.minX, y: y))
@@ -284,6 +297,7 @@ public enum PinkhaPDFExport {
     private static let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
     private static let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
     private static let paragraphKey = NSAttributedString.Key(kCTParagraphStyleAttributeName as String)
+    private static let writingDirectionKey = NSAttributedString.Key(kCTWritingDirectionAttributeName as String)
 
     private static func font(size: CGFloat, styles: PinkhaAuthoringInlineStyle = []) -> CTFont {
         let base = CTFontCreateWithName((styles.contains(.code) ? "Menlo" : "Arial") as CFString, size, nil)

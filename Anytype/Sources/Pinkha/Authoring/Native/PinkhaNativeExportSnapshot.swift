@@ -58,7 +58,29 @@ enum PinkhaNativeExportSnapshot {
         citationStyle: TorahReferenceFormatStyle = .localized,
         associations: AnytypeTorahAssociationRepository = .init(),
         accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage(),
-        forNavigation: Bool = false
+        forNavigation: Bool = false,
+        nativeOwner: EditorDocumentWriteOwner? = nil
+    ) async throws -> PinkhaDocumentExportSnapshot {
+        guard let nativeOwner else { throw Failure.unavailableDocument }
+        try nativeOwner.validateDocument(document)
+        let operation: @MainActor @Sendable () async throws -> PinkhaDocumentExportSnapshot = {
+            try await captureBound(document: document, locale: locale, citationStyle: citationStyle,
+                associations: associations, accountStorage: accountStorage, forNavigation: forNavigation,
+                nativeOwner: nativeOwner)
+        }
+        let allowed: Set<String> = ["ObjectShow", "ObjectSearch", "ObjectSearchWithMeta"]
+        if forNavigation {
+            return try await nativeOwner.performRead(contextId: document.objectId, spaceId: document.spaceId,
+                rpcNames: allowed, operation: operation)
+        }
+        return try await nativeOwner.withExclusiveRead(contextId: document.objectId, spaceId: document.spaceId,
+            rpcNames: allowed, operation: operation)
+    }
+
+    private static func captureBound(
+        document: any BaseDocumentProtocol, locale: Locale, citationStyle: TorahReferenceFormatStyle,
+        associations: AnytypeTorahAssociationRepository, accountStorage: any BasicUserInfoStorageProtocol,
+        forNavigation: Bool, nativeOwner: EditorDocumentWriteOwner
     ) async throws -> PinkhaDocumentExportSnapshot {
         let scope = Scope(accountID: accountStorage.usersId,
                           spaceID: document.spaceId, objectID: document.objectId)
@@ -71,7 +93,7 @@ enum PinkhaNativeExportSnapshot {
         let links: [String: LinkedDocument]
         if forNavigation { links = [:] }
         else { links = try await linkedDocuments(in: before, document: document,
-                                                 scope: scope, accounts: accountStorage) }
+            scope: scope, accounts: accountStorage, nativeOwner: nativeOwner) }
         let after = try await read(document, scope: scope, accounts: accountStorage)
         guard before.fence == after.fence,
               visibleBefore == (try visibleFence(document)) else { throw Failure.changedDocument }
@@ -151,7 +173,8 @@ enum PinkhaNativeExportSnapshot {
     }
 
     private static func linkedDocuments(in state: NativeState, document: any BaseDocumentProtocol,
-                                        scope: Scope, accounts: any BasicUserInfoStorageProtocol)
+                                        scope: Scope, accounts: any BasicUserInfoStorageProtocol,
+                                        nativeOwner: EditorDocumentWriteOwner)
         async throws -> [String: LinkedDocument] {
         let targets = Set(state.blocks.flatMap { block -> [String] in
             switch block.content {
@@ -173,11 +196,15 @@ enum PinkhaNativeExportSnapshot {
             } else {
                 // Native Object.Show enforces the original reader's access.
                 // Read each distinct linked title once; never copy its body.
-                let response = try await ClientCommands.objectShow(.with {
-                    $0.contextID = target
-                    $0.objectID = target
-                    $0.spaceID = scope.spaceID
-                }).invoke()
+                let source = try nativeOwner.childSourceBinding()
+                let spaceID = scope.spaceID
+                let response = try await source.performRead(rpcNames: ["ObjectShow"]) {
+                    try await ClientCommands.objectShow(.with {
+                        $0.contextID = target
+                        $0.objectID = target
+                        $0.spaceID = spaceID
+                    }).invoke()
+                }
                 try validate(document, scope: scope, accounts: accounts)
                 guard exact(response.objectView.rootID, target),
                       let row = response.objectView.details.first(where: { exact($0.id, target) }) else {

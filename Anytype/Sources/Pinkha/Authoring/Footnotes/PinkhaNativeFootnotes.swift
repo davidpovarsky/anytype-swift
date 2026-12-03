@@ -12,6 +12,27 @@ enum PinkhaNativeFootnoteError: Error {
     case saveUnconfirmed, referenceUnresolved, noteUnavailable
 }
 
+/// Only immutable native projections cross this task boundary. Native reads,
+/// writes and authorization remain with the original MainActor owner.
+enum PinkhaNativeFootnoteProjection {
+    nonisolated static func make(_ snapshot: PinkhaDocumentExportSnapshot) async throws -> PinkhaFootnoteProjection {
+        try Task.checkCancellation()
+        let work = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            let result = try PinkhaFootnoteProjection(snapshot: snapshot)
+            try Task.checkCancellation()
+            return result
+        }
+        return try await withTaskCancellationHandler {
+            let result = try await work.value
+            try Task.checkCancellation()
+            return result
+        } onCancel: {
+            work.cancel()
+        }
+    }
+}
+
 /// Native note bodies remain ordinary text blocks. Only the existing canonical
 /// anchor marker is attached; the projection owns ordering and numbering.
 @MainActor
@@ -33,6 +54,7 @@ final class PinkhaNativeFootnotesController {
     @ObservationIgnored private let navigate: @MainActor (String) -> Void
     @ObservationIgnored private let navigateReference: (@MainActor (String, NSRange) -> Void)?
     @ObservationIgnored private let authorize: @MainActor () throws -> Void
+    @ObservationIgnored private weak var nativeOwner: EditorDocumentWriteOwner?
     @ObservationIgnored private var pendingCreation: PendingCreation?
 
     private struct PendingCreation {
@@ -47,11 +69,13 @@ final class PinkhaNativeFootnotesController {
          selectedBlockID: @escaping @MainActor () -> String?,
          navigate: @escaping @MainActor (String) -> Void,
          authorize: @escaping @MainActor () throws -> Void,
-         navigateReference: (@MainActor (String, NSRange) -> Void)? = nil) {
+         navigateReference: (@MainActor (String, NSRange) -> Void)? = nil,
+         nativeOwner: EditorDocumentWriteOwner? = nil) {
         self.objectID = objectID; self.spaceID = spaceID
         self.snapshot = snapshot; self.createAnchor = createAnchor
         self.selectedBlockID = selectedBlockID; self.navigate = navigate
         self.authorize = authorize; self.navigateReference = navigateReference
+        self.nativeOwner = nativeOwner
     }
 
     var entries: [PinkhaFootnoteProjection.Entry] { projection?.entries ?? [] }
@@ -60,7 +84,7 @@ final class PinkhaNativeFootnotesController {
     func refresh() async throws {
         let value = try await currentSnapshot()
         try Task.checkCancellation()
-        projection = try PinkhaFootnoteProjection(snapshot: value)
+        projection = try await project(value)
     }
 
     @discardableResult
@@ -70,11 +94,24 @@ final class PinkhaNativeFootnotesController {
               body.utf16.count <= 65_536 else { throw PinkhaNativeFootnoteError.emptyBody }
         try authorize()
         guard let selected = selectedBlockID() else { throw PinkhaNativeFootnoteError.invalidSelection }
+        let owner = try requiredNativeOwner()
         isSaving = true
         defer { isSaving = false }
+        let entry = try await owner.performMutation(contextId: objectID) { @MainActor [self] in
+            try await addWithOriginalOwner(body: body, selected: selected)
+        }
+        // The owner performs its final lifetime/dispatch acknowledgement after
+        // the closure returns. Keep the uncertain receipt until that also succeeds.
+        try owner.validateOwnership()
+        try authorize()
+        pendingCreation = nil
+        hasUnconfirmedSave = false
+        return entry
+    }
 
+    private func addWithOriginalOwner(body: String, selected: String) async throws -> PinkhaFootnoteProjection.Entry {
         let initial = try await currentSnapshot()
-        let initialProjection = try PinkhaFootnoteProjection(snapshot: initial)
+        let initialProjection = try await project(initial)
         guard initial.blocks.contains(where: { $0.id == selected }) else {
             throw PinkhaNativeFootnoteError.invalidSelection
         }
@@ -85,7 +122,7 @@ final class PinkhaNativeFootnotesController {
         let anchor = try await createAnchor()
         guard anchor.belongsTo(spaceID: spaceID, objectID: objectID) else { throw PinkhaNativeFootnoteError.wrongDocument }
         let anchored = try await currentSnapshot()
-        let anchoredProjection = try PinkhaFootnoteProjection(snapshot: anchored)
+        let anchoredProjection = try await project(anchored)
         guard !anchoredProjection.entries.contains(where: { $0.anchor == anchor }),
               !anchoredProjection.issues.contains(where: { $0.anchor == anchor }) else {
             throw PinkhaNativeFootnoteError.nestedFootnote
@@ -120,9 +157,15 @@ final class PinkhaNativeFootnotesController {
     @discardableResult
     func checkPendingSave() async throws -> PinkhaFootnoteProjection.Entry {
         guard !isSaving else { throw PinkhaNativeFootnoteError.saveUnconfirmed }
+        let owner = try requiredNativeOwner()
         isSaving = true
         defer { isSaving = false }
-        return try await confirmPendingCreation()
+        let entry = try await confirmPendingCreation()
+        try owner.validateOwnership()
+        try authorize()
+        pendingCreation = nil
+        hasUnconfirmedSave = false
+        return entry
     }
 
     func openBody(blockID: String) async throws {
@@ -132,7 +175,8 @@ final class PinkhaNativeFootnotesController {
     }
 
     func returnToReference(anchor: PinkhaSemanticTextAnchor) async throws {
-        let current = try PinkhaFootnoteProjection(snapshot: await currentSnapshot())
+        let value = try await currentSnapshot()
+        let current = try await project(value)
         projection = current
         guard let entry = current.entries.first(where: { $0.anchor == anchor }),
               let fragment = entry.fragments.last else { throw PinkhaNativeFootnoteError.referenceUnresolved }
@@ -145,7 +189,11 @@ final class PinkhaNativeFootnotesController {
         // The host's authorization checks captured account, Space, object and write permissions.
         // Recheck before native readback too, so a dismissed or changed account cannot receive stale state.
         try authorize()
-        let native = try await lifecycle.openForPreview(contextId: objectID, spaceId: spaceID)
+        let owner = try requiredNativeOwner()
+        let native = try await owner.performRead(contextId: objectID, spaceId: spaceID,
+                                                rpcNames: ["ObjectShow"]) { @MainActor [self] in
+            try await lifecycle.openForPreview(contextId: objectID, spaceId: spaceID)
+        }
         guard native.rootID == objectID,
               let block = native.blocks.first(where: { $0.id == pending.blockID }),
               case .text(let text) = block.content,
@@ -155,13 +203,11 @@ final class PinkhaNativeFootnotesController {
             throw PinkhaNativeFootnoteError.saveUnconfirmed
         }
         let value = try await currentSnapshot()
-        let refreshed = try PinkhaFootnoteProjection(snapshot: value)
+        let refreshed = try await project(value)
         projection = refreshed
         guard let entry = refreshed.entries.first(where: {
             $0.anchor == pending.anchor && $0.bodyBlocks.contains(where: { $0.id == pending.blockID })
         }) else { throw PinkhaNativeFootnoteError.saveUnconfirmed }
-        pendingCreation = nil
-        hasUnconfirmedSave = false
         return entry
     }
 
@@ -169,6 +215,24 @@ final class PinkhaNativeFootnotesController {
         let value = try await snapshot()
         guard value.spaceID == spaceID, value.objectID == objectID else { throw PinkhaNativeFootnoteError.wrongDocument }
         return try value.validated(requireExportable: false)
+    }
+
+    private func requiredNativeOwner() throws -> EditorDocumentWriteOwner {
+        guard let nativeOwner else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+        try nativeOwner.validateOwnership()
+        return nativeOwner
+    }
+
+    private func project(_ value: PinkhaDocumentExportSnapshot) async throws -> PinkhaFootnoteProjection {
+        let owner = try requiredNativeOwner()
+        guard value.objectID.utf8.elementsEqual(objectID.utf8), value.spaceID.utf8.elementsEqual(spaceID.utf8) else {
+            throw PinkhaNativeFootnoteError.wrongDocument
+        }
+        let result = try await PinkhaNativeFootnoteProjection.make(value)
+        try Task.checkCancellation()
+        guard nativeOwner === owner else { throw EditorDocumentWriteError.rejected(.documentChanged) }
+        try owner.validateOwnership()
+        return result
     }
 }
 

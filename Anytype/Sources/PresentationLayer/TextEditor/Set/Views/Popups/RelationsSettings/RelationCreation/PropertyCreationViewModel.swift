@@ -16,8 +16,13 @@ final class PropertyCreationViewModel: PropertyInfoCoordinatorViewOutput {
     var hasLookupFailure: Bool { nativeLookupFailed || existingLookupFailed }
     private var lastSearchText = ""
     private var activeSearch: UUID?
+    private var isActive = true
     let propertySelection = PinkhaPropertyPickerSelection()
     private var retryProperty: PropertyDetails?
+    @ObservationIgnored
+    private var creationRequestID: UUID?
+    @ObservationIgnored
+    private(set) var newPropertyOutput: (any PropertyInfoCoordinatorViewOutput)?
 
     @ObservationIgnored
     private let searchLoader: any PinkhaPropertyPickerSearchLoading
@@ -49,12 +54,31 @@ final class PropertyCreationViewModel: PropertyInfoCoordinatorViewOutput {
         self.searchLoader = searchLoader ?? PinkhaPropertyPickerSearchLoader()
     }
 
+    func activate() {
+        isActive = true
+        propertySelection.activate()
+    }
+
+    func deactivate() {
+        isActive = false
+        activeSearch = nil
+        rows = []
+        nativeLookupFailed = false
+        existingLookupFailed = false
+        isSearching = true
+        retryProperty = nil
+        creationRequestID = nil
+        newPropertyOutput = nil
+        propertySelection.deactivate()
+        dismiss = nil
+    }
+
     func isInstalledButHidden(_ relationId: String) -> Bool {
         data.hiddenRelationsIds.contains(relationId)
     }
     
     func search(text: String) async {
-        guard !Task.isCancelled else { return }
+        guard isActive, !Task.isCancelled else { return }
         let request = UUID()
         activeSearch = request
         lastSearchText = text
@@ -105,14 +129,17 @@ final class PropertyCreationViewModel: PropertyInfoCoordinatorViewOutput {
     }
     
     func retryNativeLookup() async {
+        guard isActive, !Task.isCancelled else { return }
         searchLoader.invalidate(spaceId: data.spaceId)
         await search(text: lastSearchText)
     }
 
     func onRowTap(_ row: PropertySearchData) async {
-        guard !propertySelection.isRunning else { return }
+        guard isActive, !propertySelection.isRunning, !Task.isCancelled else { return }
         switch row {
         case .existing(let details):
+            creationRequestID = nil
+            newPropertyOutput = nil
             retryProperty = details
             _ = await propertySelection.perform(
                 spaceID: data.spaceId, objectID: data.objectId, propertyID: details.id,
@@ -132,14 +159,14 @@ final class PropertyCreationViewModel: PropertyInfoCoordinatorViewOutput {
         case .new(let format):
             propertySelection.clearFailure()
             retryProperty = nil
-            newPropertyData = PropertyInfoData(
+            beginPropertyCreation(PropertyInfoData(
                 name: "",
                 objectId: data.objectId,
                 spaceId: data.spaceId,
                 target: data.target,
                 mode: .create(format: format),
                 isReadOnly: false
-            )
+            ))
         }
     }
 
@@ -149,27 +176,40 @@ final class PropertyCreationViewModel: PropertyInfoCoordinatorViewOutput {
     }
     
     func onNewPropertyTap(name: String) {
-        guard !propertySelection.isRunning else { return }
+        guard isActive, !propertySelection.isRunning else { return }
         propertySelection.clearFailure()
         retryProperty = nil
-        newPropertyData = PropertyInfoData(
+        beginPropertyCreation(PropertyInfoData(
             name: name,
             objectId: data.objectId,
             spaceId: data.spaceId,
             target: data.target,
             mode: .create(format: .text),
             isReadOnly: false
-        )
+        ))
     }
     
     // MARK: - PropertyInfoCoordinatorViewOutput
     func didPressConfirm(_ relation: PropertyDetails) {
+        guard isActive else { return }
+        creationRequestID = nil
+        newPropertyOutput = nil
         data.onRelationSelect(relation, true) // isNew = true
         dismiss?()
     }
     
     // MARK: - Private
     
+    private func beginPropertyCreation(_ propertyData: PropertyInfoData) {
+        let requestID = UUID()
+        creationRequestID = requestID
+        newPropertyOutput = PinkhaPropertyPickerConfirmation { [weak self] relation in
+            guard let self, self.creationRequestID == requestID else { return }
+            self.didPressConfirm(relation)
+        }
+        newPropertyData = propertyData
+    }
+
     private func onExistingPropertyTap(_ details: PropertyDetails) async throws {
         switch data.target {
         case let .type(typeData):

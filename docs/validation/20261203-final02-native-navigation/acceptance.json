@@ -1,0 +1,314 @@
+{
+  "schema": "pinkha-final02-original-navigation-component-acceptance-v1",
+  "status": "PASS_COMPONENT_ONLY",
+  "sourceCommit": "302960f9148519905f2a26315d5ace87fc298e08",
+  "canonicalMain": "9f953bbc4245c8d8faec4c0b7fd54d00d9ff5c5c",
+  "canonicalMainInputBinding": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/NavigationView/FullScreenSwipeNavigationController.swift",
+      "expected": "df40a9e6acd1565fea2b09ea0d40e65f323077f8",
+      "actual": "df40a9e6acd1565fea2b09ea0d40e65f323077f8",
+      "match": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/RTL/PinkhaNavigationGestureBridge.swift",
+      "expected": "d6524f2344322fd713aedbcd2190e54db773e406",
+      "actual": "d6524f2344322fd713aedbcd2190e54db773e406",
+      "match": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Diagnostics/PinkhaStage1AcceptanceState.swift",
+      "expected": "3bab6829c720cbb28a4cb26b7cd9936f5848d72d",
+      "actual": "3bab6829c720cbb28a4cb26b7cd9936f5848d72d",
+      "match": true
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaNavigationGestureBridgeTests.swift",
+      "expected": "de91ed785f4bfa556c89d16d3de94592dc791c3e",
+      "actual": "de91ed785f4bfa556c89d16d3de94592dc791c3e",
+      "match": true
+    }
+  ],
+  "reporter": {
+    "conversation_id": "conv-f931f7eba54641b19f21fe164692c345",
+    "agent_id": "agent-3f207138a47e451d920578e7d22b2bda",
+    "run": "chat-ce20bf8dd1664b8998c41a14e0dea8df"
+  },
+  "host": "Mac1 (scaleway-mac)",
+  "jobId": "job_76342cc29319",
+  "startedAt": "2026-12-03T22:25:51.920650+00:00",
+  "finishedAt": "2026-12-03T22:28:26.197967+00:00",
+  "toolchain": {
+    "xcode": "27.0",
+    "xcodeBuild": "27A266a",
+    "developerDir": "/Applications/Xcode.app/Contents/Developer",
+    "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "returncode": 0,
+    "version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "sdkSettings": {
+      "CanonicalName": "iphonesimulator27.0",
+      "DisplayName": "Simulator - iOS 27.0",
+      "Version": "27.0",
+      "ProductBuildVersion": null
+    },
+    "compileDeploymentTarget": "iOS 26.0"
+  },
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+    "deviceName": "Pinkha-Final02-Navigation-302960f9-Mac1",
+    "modelName": "iPhone 18 Pro",
+    "osBuildNumber": "24A434",
+    "osVersion": "27.0",
+    "platform": "iOS Simulator"
+  },
+  "result": {
+    "exitCode": 0,
+    "methodCount": 3,
+    "caseCount": 3,
+    "totalTestCount": 3,
+    "passedTests": 3,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "expectedFailures": 0,
+    "runtimeWarnings": []
+  },
+  "tests": [
+    {
+      "nodeIdentifier": "PinkhaNavigationGestureBridgeTests/applicationDirectionPreservesOriginalRecognizers()",
+      "name": "Application direction and observer setup preserve UIKit's public recognizers and delegates",
+      "result": "Passed",
+      "durationInSeconds": 0.13572025299072266
+    },
+    {
+      "nodeIdentifier": "PinkhaNavigationGestureBridgeTests/liveStackAndDirectionDecideEligibility()",
+      "name": "Native hidden-bar stack changes retain UIKit's ownership of gesture eligibility",
+      "result": "Passed",
+      "durationInSeconds": 0.0048449039459228516
+    },
+    {
+      "nodeIdentifier": "PinkhaNavigationGestureBridgeTests/progressFollowsEffectiveDirection()",
+      "name": "Progress follows effective application direction without document gates",
+      "result": "Passed",
+      "durationInSeconds": 0.0013120174407958984
+    }
+  ],
+  "command": [
+    "xcodebuild",
+    "test",
+    "-project",
+    "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/PinkhaOriginalNavigationComponent.xcodeproj",
+    "-scheme",
+    "NativeNavigation",
+    "-destination",
+    "platform=iOS Simulator,id=48B7719C-518C-431F-A7EF-C0DFAF4F9927",
+    "-derivedDataPath",
+    "/Users/m1/caches/DerivedData/pinkha-final02-navigation-302960f9-mac1",
+    "-resultBundlePath",
+    "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/Navigation-r3.xcresult",
+    "-only-testing:AnyTypeTests/PinkhaNavigationGestureBridgeTests",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "2",
+    "-disableAutomaticPackageResolution",
+    "CODE_SIGNING_ALLOWED=NO",
+    "OTHER_SWIFT_FLAGS=-j2"
+  ],
+  "sourceInputs": [
+    {
+      "path": "Sources/FullScreenSwipeNavigationController.swift",
+      "sha256": "d9c3e0d36bf3f0d84db5f5c9ab2fc4c5c7eed76ce7d233550be6c6ee887483a7",
+      "gitBlob": "df40a9e6acd1565fea2b09ea0d40e65f323077f8",
+      "sourcePath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/NavigationView/FullScreenSwipeNavigationController.swift"
+    },
+    {
+      "path": "Sources/PinkhaNavigationGestureBridge.swift",
+      "sha256": "a70ab05f50a0977788c2b9365e65ee7ab0a6c2130ea26d469ae4dc403df8440f",
+      "gitBlob": "d6524f2344322fd713aedbcd2190e54db773e406",
+      "sourcePath": "Anytype/Sources/Pinkha/RTL/PinkhaNavigationGestureBridge.swift"
+    },
+    {
+      "path": "Tests/PinkhaNavigationGestureBridgeTests.swift",
+      "sha256": "02bccff283b9ea6c68c9e8749b408474b6b476ef1e970f43dbf11d61b7bd3b28",
+      "gitBlob": "de91ed785f4bfa556c89d16d3de94592dc791c3e",
+      "sourcePath": "AnyTypeTests/Pinkha/PinkhaNavigationGestureBridgeTests.swift"
+    },
+    {
+      "path": "Evidence/PinkhaStage1AcceptanceState.original.swift",
+      "sha256": "e0976d931a2e3299c6cf74e1fad60e0ad65ea4c769f71610692993755378944f",
+      "gitBlob": "3bab6829c720cbb28a4cb26b7cd9936f5848d72d",
+      "sourcePath": "Anytype/Sources/Pinkha/Diagnostics/PinkhaStage1AcceptanceState.swift"
+    },
+    {
+      "path": "Sources/OriginalNavigationDiagnostics.swift",
+      "sha256": "94d843b1f97af6c4da84c17c549610940882aaed690172326a25c9c8f155a9b8",
+      "gitBlob": null,
+      "sourcePath": null
+    },
+    {
+      "path": "Sources/NativeNavigationComponentHost.swift",
+      "sha256": "44832bbf02b85d5d98d65ea4e3241d89257918677f861b058354f0c5079912c5",
+      "gitBlob": null,
+      "sourcePath": null
+    },
+    {
+      "path": "project.yml",
+      "sha256": "3a0b3375fb38932c918b5ff122365cf07ad10bf3a110ed33b9071dc3fc72add4",
+      "gitBlob": null,
+      "sourcePath": null
+    },
+    {
+      "path": "HostInfo.plist",
+      "sha256": "7e148b19656be8be6c5c81438c91812ac66b0a2528f923151e8f8f07498cb8ec",
+      "gitBlob": null,
+      "sourcePath": null
+    }
+  ],
+  "productionClosure": "Two complete original navigation source files, exact original test file, original passive diagnostic declarations extracted with recorded boundaries, and a test-only UIScene host. No replacement UIKit, models, editor, engine or assertions.",
+  "diagnosticExtractionManifest": "source-closure.json",
+  "originalTestFileUnchangedDuringRuns": true,
+  "rawFiles": [
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/result-r3.json",
+      "bytes": 1732,
+      "sha256": "27b63eda20be2576f4c80dab4cfe48affb2e08dd83abacd8e1f12906a4bcdc2b"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/command-r3.json",
+      "bytes": 1661,
+      "sha256": "72b7e197d03cf2b5d4b046b6ee85cbb0a37db56b0bc179900e45b8d2cc4bb5dd"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/xcodebuild-r3.log",
+      "bytes": 120548,
+      "sha256": "158b8bbcbbfebea15c82e3cc9dcdb4acdc872b2eb24403c37aaf44f825e1d2c5"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/xcresult-summary-r3.json",
+      "bytes": 1038,
+      "sha256": "273a844a053ee7333709d656f8fce7a454ff04c505f6a32c1d4f27d3e803617d"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/xcresult-tests-r3.json",
+      "bytes": 3159,
+      "sha256": "bf1d9bb239b0498698d958e8483c9c80d5cb69238e33a7c5a23de764885af62e"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/source-inputs-r3.json",
+      "bytes": 41015,
+      "sha256": "21bc9e1060dd6d641fa35f14880c8b2783aaf881a7774b2c9a3d87caab73b1be"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/test-events-r3.log",
+      "bytes": 2114,
+      "sha256": "8ecadd9c70ff5b7d7d16da369a3722dec8335baa7eb39509b52aa763e9acfa7c"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/xcresult-tree-manifest-r3.json",
+      "bytes": 7012,
+      "sha256": "c02c95ac99e7ccf80889c51fc6cd864b947015a27bed41fcb21068fa51c91c1f"
+    }
+  ],
+  "rawXCResult": {
+    "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/Navigation-r3.xcresult",
+    "fileCount": 36,
+    "totalFileBytes": 287093,
+    "manifest": {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-mac1-20261203/evidence/xcresult-tree-manifest-r3.json",
+      "bytes": 7012,
+      "sha256": "c02c95ac99e7ccf80889c51fc6cd864b947015a27bed41fcb21068fa51c91c1f"
+    },
+    "fingerprintDefinition": "SHA256 of canonical sorted relative-file path, byte length and SHA256 records; raw directory retained unchanged"
+  },
+  "priorFailedRuns": [
+    {
+      "host": "Mac2",
+      "run": "R1",
+      "jobId": "job_a4db2387ef81",
+      "status": "NOT_RUN_HOST_LAUNCH_FAILED",
+      "exitCode": -15,
+      "reason": "SDK27.2 requires UIScene lifecycle; isolated host launch failed before tests, then owned runner stopped after retained failure.",
+      "startedAt": "2026-12-03T21:56:46.097259+00:00",
+      "finishedAt": "2026-12-03T22:12:49.934839+00:00"
+    },
+    {
+      "host": "Mac2",
+      "run": "R2",
+      "jobId": "job_1fa9661b09e1",
+      "status": "NOT_RUN_SIMULATOR_PREPARATION_FAILED",
+      "exitCode": 65,
+      "reason": "Failed to prepare the owned simulator for impending launch: Invalid connectionUUID specified (NSPOSIXErrorDomain Code 22).",
+      "startedAt": "2026-12-03T22:14:34.903536+00:00",
+      "finishedAt": "2026-12-03T22:21:22.951953+00:00"
+    }
+  ],
+  "priorRawFiles": [
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-20261203/evidence/result.json",
+      "bytes": 1020,
+      "sha256": "f2af8c87fb7bd7219936fe453ef796f7006acbe4e906ecf7983c117f20344400"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-20261203/evidence/result-r2.json",
+      "bytes": 2597,
+      "sha256": "d7a27a93fb29b5147967f6d9160a7e1801a86e290d6bd3010f31b50569789804"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-20261203/evidence/xcodebuild.log",
+      "bytes": 216158,
+      "sha256": "f19bfe0e84fcdc4f242607211f1c16294446de619bb02ae1679c028331d76619"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-20261203/evidence/xcodebuild-r2.log",
+      "bytes": 68559,
+      "sha256": "9fee3383206c70b5300689040b665851a11cd538ea845e7cd06119e8eeb06282"
+    },
+    {
+      "path": "/Users/m1/builds/pinkha-final02-navigation-302960f9-20261203/evidence/native-device-observation-r2.json",
+      "bytes": 9658,
+      "sha256": "b5c18c58779d08cd5c31b5dd4ee7099607c449544f9bb6b8e178b1c1efa6e47a"
+    }
+  ],
+  "archives": [
+    {
+      "host": "Mac1",
+      "remote": "dev_archive_crypt:evidence/anytype-pinkha/chat-ce20bf8dd1664b8998c41a14e0dea8df/pinkha-final02-navigation-302960f9-mac1-r3/pinkha-final02-navigation-302960f9-mac1-r3-evidence.zip",
+      "bytes": 119880,
+      "sha256": "23e01e5073fcb89ac46a9251d15dd38b14c72108c019d41d2ec2e5145780a386",
+      "restoredSha256": "23e01e5073fcb89ac46a9251d15dd38b14c72108c019d41d2ec2e5145780a386",
+      "offload": "VERIFIED_OFFLOAD_OK",
+      "restore": "VERIFIED_RESTORE_OK",
+      "fileRecordsVerified": 72,
+      "modeAndSymlinkDifferences": [],
+      "xattrsVerified": true,
+      "restoreVerified": true,
+      "localDeleted": false,
+      "finishedAt": "2026-12-03T22:41:42.203011+00:00",
+      "quotaStatus": "Original bounded helper retry recovered from RATE_LIMIT_EXCEEDED/defaultPerMinutePerProject"
+    },
+    {
+      "host": "Mac2",
+      "remote": "dev_archive_crypt:evidence/anytype-pinkha/chat-ce20bf8dd1664b8998c41a14e0dea8df/pinkha-final02-navigation-302960f9-mac2-r1-r2/pinkha-final02-navigation-302960f9-mac2-r1-r2-evidence.zip",
+      "bytes": 94481018,
+      "sha256": "c225cb04abb2d7efc1c48900f8f26d83e8b08d62017636deede5aa34fbc5931f",
+      "restoredSha256": "c225cb04abb2d7efc1c48900f8f26d83e8b08d62017636deede5aa34fbc5931f",
+      "offload": "VERIFIED_OFFLOAD_OK",
+      "restore": "VERIFIED_RESTORE_OK",
+      "fileRecordsVerified": 1464,
+      "modeAndSymlinkDifferences": [],
+      "xattrsVerified": true,
+      "restoreVerified": true,
+      "localDeleted": false,
+      "finishedAt": "2026-12-03T22:42:47.746908+00:00",
+      "quotaStatus": "No quota failure in this object operation"
+    }
+  ],
+  "notEstablished": [
+    "Original full Application or UI4 acceptance",
+    "Touch-driven hidden-bar full-content/edge pop eligibility, cancellation and completion",
+    "Native gesture callback pan subclass/progress delivery",
+    "UI02/UI04 text editor geometry and UI01 Properties row acceptance",
+    "Physical iPad/iPhone, Dynamic Type, VoiceOver, multitasking and release acceptance"
+  ]
+}

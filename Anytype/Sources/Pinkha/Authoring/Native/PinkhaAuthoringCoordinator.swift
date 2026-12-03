@@ -87,6 +87,7 @@ final class PinkhaAuthoringController: ObservableObject {
     @Published var message: String?
     let document: any BaseDocumentProtocol
     let metadata: AnytypePinkhaResearchMetadataStore
+    let nativeOwner: EditorDocumentWriteOwner?
     let session: TorahEditorSession?
     let sidebar: PinkhaAuthoringSidebarModel
     private weak var editor: EditorPageController?
@@ -102,10 +103,11 @@ final class PinkhaAuthoringController: ObservableObject {
         let model = editor.viewModel!
         originalModel = model
         document = model.document
+        nativeOwner = model.pinkhaOriginalWriteOwner
         session = model.torahSession
         accountStorage = Container.shared.basicUserInfoStorage()
         accountID = accountStorage.usersId
-        metadata = AnytypePinkhaResearchMetadataStore(document: model.document)
+        metadata = AnytypePinkhaResearchMetadataStore(document: model.document, writeOwner: nativeOwner)
         let input = editor.firstResponderView as? UITextView
         let blockID = input.flatMap { Self.blockID(input: $0, editor: editor) }
             ?? editor.collectionView.indexPathsForSelectedItems?.first.flatMap {
@@ -118,11 +120,30 @@ final class PinkhaAuthoringController: ObservableObject {
             excerpt = try? SelectedExcerpt(input: input, block: block,
                 spaceID: model.document.spaceId, objectID: model.document.objectId)
         } else { excerpt = nil }
+        let originalDocument = model.document
+        let originalAccount = accountStorage
+        let originalAccountID = accountID
+        let originalOwner = nativeOwner
         sidebar = PinkhaAuthoringSidebarModel(document: model.document, accountID: accountID,
             windowID: editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier ?? UUID().uuidString,
-            jump: { [weak editor] blockID in
-                guard let editor, editor.viewModel?.document.isOpened == true else { return }
-                editor.dismiss(animated: true) { [weak editor] in editor?.revealBlock(blockId: blockID) }
+            jump: { [weak editor, weak model] blockID in
+                func isCurrent() -> Bool {
+                    guard let editor, let model, editor.viewModel === model,
+                          model.document === originalDocument, originalDocument.isOpened,
+                          originalDocument.mode.isHandling, editor.viewIfLoaded?.window != nil,
+                          !originalAccountID.isEmpty, originalAccount.usersId == originalAccountID,
+                          originalDocument.infoContainer.get(id: blockID) != nil else { return false }
+                    if let originalOwner {
+                        guard model.pinkhaOriginalWriteOwner === originalOwner,
+                              (try? originalOwner.validateDocument(originalDocument)) != nil else { return false }
+                    }
+                    return true
+                }
+                guard isCurrent(), let editor else { return }
+                editor.dismiss(animated: true) { [weak editor] in
+                    guard isCurrent() else { return }
+                    editor?.revealBlock(blockId: blockID)
+                }
             })
     }
 
@@ -142,10 +163,16 @@ final class PinkhaAuthoringController: ObservableObject {
               document.isOpened, document.mode.isHandling, document.details?.isDeleted != true else {
             throw Failure.staleDocument
         }
+        if let nativeOwner {
+            guard originalModel.pinkhaOriginalWriteOwner === nativeOwner else { throw Failure.staleDocument }
+            try nativeOwner.validateDocument(document)
+        }
     }
 
     func authorizeWrite() throws {
         try authorizeRead()
+        guard let nativeOwner else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+        try nativeOwner.validateDocument(document)
         guard document.permissions.canEditBlocks, !document.isLocked,
               document.details?.isReadonly == false, document.details?.isArchived != true else {
             throw Failure.permissionDenied
@@ -171,11 +198,8 @@ final class PinkhaAuthoringController: ObservableObject {
         guard currentSelection() != nil, let excerpt, let input = excerpt.input,
               let attributed = input.attributedText,
               excerpt.range.location < attributed.length else { return nil }
-        let value = attributed.attribute(.link, at: excerpt.range.location, effectiveRange: nil)
-        let url = (value as? URL) ?? (value as? String).flatMap(URL.init(string:))
-        guard let url, let anchor = try? PinkhaSemanticTextAnchor(markerURL: url),
-              anchor.belongsTo(spaceID: document.spaceId, objectID: document.objectId) else { return nil }
-        return anchor
+        return PinkhaSemanticAnchorUI.selectedAnchor(in: attributed, range: excerpt.range,
+            spaceID: document.spaceId, objectID: document.objectId)
     }
 
     func createAnchor() async throws -> PinkhaSemanticTextAnchor {
@@ -211,7 +235,7 @@ final class PinkhaAuthoringController: ObservableObject {
            !native.text.utf8.elementsEqual(excerpt.text.utf8) { throw Failure.unsavedText }
         let snapshot = try await PinkhaNativeExportSnapshot.capture(document: document,
             locale: locale, citationStyle: style, associations: associations, accountStorage: accountStorage,
-            forNavigation: forNavigation)
+            forNavigation: forNavigation, nativeOwner: nativeOwner)
         try authorizeRead()
         return snapshot
     }
@@ -231,16 +255,14 @@ final class PinkhaAuthoringController: ObservableObject {
             openSource: { [weak self] in self?.openSource($0, related: false) },
             openRelated: { [weak self] in self?.openSource($0, related: true) },
             insertSource: { [weak self] transfer in
-                guard let self, let editor = self.editor else { throw Failure.staleDocument }
+                guard let self, let editor = self.editor, let nativeOwner = self.nativeOwner else { throw Failure.staleDocument }
                 try self.authorizeWrite()
-                guard let action = editor.viewModel.makeExternalTorahDropInsertion(targetBlockId: self.selectedBlockID) else {
-                    throw Failure.insertionUnconfirmed
-                }
-                await action(transfer)
+                _ = try await PinkhaSourceInsertionReceipt.insert(transfer: transfer, from: editor,
+                    nativeOwner: nativeOwner, targetBlockID: self.selectedBlockID)
                 try self.authorizeWrite()
-                guard case .saved? = self.session?.persistenceState else { throw Failure.insertionUnconfirmed }
             }, openQuestion: { [weak self] in self?.openQuestion($0) },
-            openDocument: { [weak self] in self?.openObject($0.objectID, spaceID: $0.spaceID, blockID: $0.blockID) })
+            openDocument: { [weak self] in self?.openObject($0.objectID, spaceID: $0.spaceID, blockID: $0.blockID) },
+            nativeOwner: nativeOwner)
     }
 
     func openSource(_ selection: TorahInspectorSelection, related: Bool) {
@@ -269,6 +291,16 @@ final class PinkhaAuthoringController: ObservableObject {
                 authorize: { [self] in try authorizeWrite() },
                 report: { [self] in showNativeMessage($0) })
         }
+    }
+
+    func refreshSources() async {
+        do {
+            guard let nativeOwner else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+            try await nativeOwner.performRead(contextId: document.objectId, spaceId: document.spaceId,
+                rpcNames: ["ObjectShow", "ObjectSearch", "ObjectSearchWithMeta"]) { [self] in
+                    await session?.refreshAssociationSnapshot()
+                }
+        } catch { message = PinkhaAuthoringMessages.message(for: error) }
     }
 
     private func showNativeMessage(_ text: String) {
@@ -341,12 +373,12 @@ final class PinkhaAuthoringController: ObservableObject {
                 case .missing: throw Failure.missingAnchor
                 case .ambiguous: throw Failure.ambiguousAnchor
                 }
-            } catch { self.message = error.localizedDescription }
+            } catch { self.message = PinkhaAuthoringMessages.message(for: error) }
         }
     }
 
     private func performAfterDismiss(_ action: @escaping @MainActor () -> Void) {
-        do { try authorizeRead() } catch { message = error.localizedDescription; return }
+        do { try authorizeRead() } catch { message = PinkhaAuthoringMessages.message(for: error); return }
         editor?.dismiss(animated: true) { [self] in
             guard (try? self.authorizeRead()) != nil else { return }
             action()
@@ -424,7 +456,7 @@ private struct PinkhaAuthoringWorkspaceView: View {
             }
             .navigationTitle(tr("כתיבה ולימוד", "Writing & study"))
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("סגור", "Close")) { dismiss() } } }
-            .task { await controller.session?.refreshAssociationSnapshot() }
+            .task { await controller.refreshSources() }
         }
         .sheet(item: $destination) { destination in destinationView(destination) }
     }
@@ -433,7 +465,7 @@ private struct PinkhaAuthoringWorkspaceView: View {
         Button {
             if destination == .research {
                 do { research = try controller.researchModel() }
-                catch { controller.message = error.localizedDescription; return }
+                catch { controller.message = PinkhaAuthoringMessages.message(for: error); return }
             }
             if destination == .references, controller.currentSelection() == nil {
                 controller.message = PinkhaAuthoringController.Failure.selectExcerpt.localizedDescription; return
@@ -452,27 +484,34 @@ private struct PinkhaAuthoringWorkspaceView: View {
                 PinkhaReferenceRecognitionView(selection: selection,
                     currentSelection: { controller.currentSelection() }, confirm: { candidate, frozen in
                         try controller.authorizeWrite()
-                        try await PinkhaReferenceAssociationBridge.confirm(candidate: candidate,
-                            selection: frozen, session: session,
-                            isCurrentSelection: { controller.currentSelection() == frozen })
+                        guard let owner = controller.nativeOwner else {
+                            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+                        }
+                        try await owner.performMutation(contextId: controller.document.objectId,
+                            requiredPermissions: [.editRelationValues]) {
+                                try await PinkhaReferenceAssociationBridge.confirm(candidate: candidate,
+                                    selection: frozen, session: session,
+                                    isCurrentSelection: { controller.currentSelection() == frozen })
+                            }
                     })
             }
         case .history:
             PinkhaRevisionHistoryView(model: PinkhaNativeRevisionController(
                 objectID: controller.document.objectId, spaceID: controller.document.spaceId,
-                metadata: controller.metadata, canEdit: { controller.canEdit && controller.document.permissions.canRestoreVersionHistory }))
+                metadata: controller.metadata, canEdit: { controller.canEdit && controller.document.permissions.canRestoreVersionHistory },
+                nativeOwner: controller.nativeOwner))
         case .quickIdeas:
             PinkhaQuickIdeaCaptureView(parentObjectID: controller.document.objectId,
                 spaceID: controller.document.spaceId, source: controller.session?.currentAssociations.first,
                 metadata: controller.metadata, authorize: { try controller.authorizeWrite() },
-                openObject: { controller.openObject($0, spaceID: $1) })
+                openObject: { controller.openObject($0, spaceID: $1) }, nativeOwner: controller.nativeOwner)
         case .footnotes:
             PinkhaNativeFootnotesView(model: PinkhaNativeFootnotesController(
                 objectID: controller.document.objectId, spaceID: controller.document.spaceId,
                 snapshot: { try await controller.snapshot(forNavigation: true) }, createAnchor: { try await controller.createAnchor() },
                 selectedBlockID: { controller.selectedBlockID }, navigate: { controller.navigate($0) },
                 authorize: { try controller.authorizeWrite() },
-                navigateReference: { controller.navigateReference($0, range: $1) }))
+                navigateReference: { controller.navigateReference($0, range: $1) }, nativeOwner: controller.nativeOwner))
         case .sidebar:
             PinkhaAuthoringSidebarView(model: controller.sidebar) {
                 if hasLibraryNavigation {
@@ -554,7 +593,7 @@ private struct PinkhaAuthoringExportView: View {
                 url = output
             } catch {
                 if let produced { try? FileManager.default.removeItem(at: produced.deletingLastPathComponent()) }
-                if !(error is CancellationError) { message = error.localizedDescription }
+                if !(error is CancellationError) { message = PinkhaAuthoringMessages.message(for: error) }
             }
         }
     }

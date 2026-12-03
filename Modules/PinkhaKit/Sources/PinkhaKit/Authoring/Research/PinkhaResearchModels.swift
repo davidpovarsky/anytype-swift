@@ -18,8 +18,8 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
         }
         if let excerpt {
             guard permitsExcerptRetention else { throw PinkhaResearchError.excerptRetentionNotAllowed }
-            guard excerpt.providerID == association.providerID,
-                  excerpt.canonicalRef == association.canonicalKey else {
+            guard excerpt.providerID.utf8.elementsEqual(association.providerID.utf8),
+                  excerpt.canonicalRef.utf8.elementsEqual(association.canonicalKey.utf8) else {
                 throw PinkhaResearchError.invalidSource
             }
         }
@@ -32,10 +32,13 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
 
     /// Distinct excerpts or versions of one source remain distinct basket selections.
     public func representsSameCapture(as other: Self) -> Bool {
-        association.providerID == other.association.providerID
-            && association.canonicalKey == other.association.canonicalKey
-            && excerpt?.versionTitle == other.excerpt?.versionTitle
-            && excerpt?.text == other.excerpt?.text
+        func bytes(_ value: String?) -> Data? { value.map { Data($0.utf8) } }
+        return bytes(association.providerID) == bytes(other.association.providerID)
+            && bytes(association.canonicalKey) == bytes(other.association.canonicalKey)
+            && bytes(excerpt?.versionTitle) == bytes(other.excerpt?.versionTitle)
+            && bytes(excerpt?.text) == bytes(other.excerpt?.text)
+            && bytes(excerpt?.license) == bytes(other.excerpt?.license)
+            && bytes(excerpt?.sectionRef) == bytes(other.excerpt?.sectionRef)
     }
 
     public func title(prefersHebrew: Bool) -> String {

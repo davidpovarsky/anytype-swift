@@ -16,6 +16,25 @@ public struct PinkhaReferenceSelection: Hashable, Sendable {
         self.revision = revision; self.text = text
     }
 
+    // Swift String equality normalizes canonically equivalent Unicode. Consent
+    // and cached native offsets must instead bind to the exact selected bytes:
+    // NFC and NFD can have different UTF-16 lengths and citation locations.
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.spaceID.utf8.elementsEqual(rhs.spaceID.utf8)
+            && lhs.objectID.utf8.elementsEqual(rhs.objectID.utf8)
+            && lhs.blockID.utf8.elementsEqual(rhs.blockID.utf8)
+            && lhs.revision.utf8.elementsEqual(rhs.revision.utf8)
+            && lhs.text.utf8.elementsEqual(rhs.text.utf8)
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(Data(spaceID.utf8))
+        hasher.combine(Data(objectID.utf8))
+        hasher.combine(Data(blockID.utf8))
+        hasher.combine(Data(revision.utf8))
+        hasher.combine(Data(text.utf8))
+    }
+
     public func validate() throws {
         guard !spaceID.isEmpty, !objectID.isEmpty, !blockID.isEmpty, !revision.isEmpty,
               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {

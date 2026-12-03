@@ -30,11 +30,26 @@ final class PinkhaQuickIdeaBridge {
     @Injected(\.blockService) private var blocks: any BlockServiceProtocol
     @Injected(\.pinkhaBootstrapService) private var bootstrap: any PinkhaSpaceBootstrapServiceProtocol
     private let authorize: @MainActor @Sendable () throws -> Void
+    private weak var nativeOwner: EditorDocumentWriteOwner?
+    private let createdObjectOwner: @MainActor (String, String) -> EditorDocumentWriteOwner?
 
-    init(authorize: @escaping @MainActor @Sendable () throws -> Void) { self.authorize = authorize }
+    init(authorize: @escaping @MainActor @Sendable () throws -> Void,
+         createdObjectOwner: @escaping @MainActor (String, String) -> EditorDocumentWriteOwner? = { _, _ in nil },
+         nativeOwner: EditorDocumentWriteOwner? = nil) {
+        self.authorize = authorize; self.createdObjectOwner = createdObjectOwner; self.nativeOwner = nativeOwner
+    }
 
     func classify(_ capture: QuickCaptureCreatedBanner, kind: PinkhaIdeaWritingKind,
                   source: TorahAssociationItem?) async throws {
+        let owner = try captureOwner(objectID: capture.objectId, spaceID: capture.spaceId)
+        try await owner.performMutation(spaceId: capture.spaceId, createdInContext: capture.objectId,
+                                        requiredPermissions: [.changeType]) { @MainActor [self] in
+            try await classifyWithOriginalOwner(capture, kind: kind, source: source)
+        }
+    }
+
+    private func classifyWithOriginalOwner(_ capture: QuickCaptureCreatedBanner, kind: PinkhaIdeaWritingKind,
+                                           source: TorahAssociationItem?) async throws {
         try authorize()
         guard let manifest = bootstrap.manifest(forSpaceId: capture.spaceId),
               let typeID = manifest.registeredDocumentTypes[kind.schemaRole] else {
@@ -74,6 +89,14 @@ final class PinkhaQuickIdeaBridge {
 
     /// Original link block: the capture remains a native object, with original backlinks and navigation.
     func link(_ capture: QuickCaptureCreatedBanner, into targetObjectID: String, spaceID: String) async throws {
+        guard let nativeOwner else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+        try await nativeOwner.performMutation(spaceId: spaceID, createdInContext: targetObjectID) { @MainActor [self] in
+            try await linkWithOriginalOwner(capture, into: targetObjectID, spaceID: spaceID)
+        }
+    }
+
+    private func linkWithOriginalOwner(_ capture: QuickCaptureCreatedBanner, into targetObjectID: String,
+                                      spaceID: String) async throws {
         try authorize()
         guard capture.spaceId == spaceID, capture.objectId != targetObjectID else { throw PinkhaRevisionError.invalidRevision }
         let target = try await lifecycle.openForPreview(contextId: targetObjectID, spaceId: spaceID)
@@ -88,17 +111,35 @@ final class PinkhaQuickIdeaBridge {
     }
 
     func archive(_ capture: QuickCaptureCreatedBanner) async throws {
-        try authorize()
-        try await objects.setArchive(objectIds: [capture.objectId], true)
+        let owner = try captureOwner(objectID: capture.objectId, spaceID: capture.spaceId)
+        try await owner.performMutation(spaceId: capture.spaceId, createdInContext: capture.objectId,
+                                        requiredPermissions: [.archive]) { @MainActor [self] in
+            try authorize()
+            try await objects.setArchive(objectIds: [capture.objectId], true)
+        }
     }
 
     func title(objectID: String, spaceID: String) async throws -> String {
-        let view = try await lifecycle.openForPreview(contextId: objectID, spaceId: spaceID)
-        guard view.rootID == objectID,
-              let details = view.details.first(where: { $0.id == objectID }) else {
-            throw PinkhaRevisionError.invalidRevision
+        let owner = try captureOwner(objectID: objectID, spaceID: spaceID)
+        return try await owner.performRead(contextId: objectID, spaceId: spaceID,
+                                           rpcNames: ["ObjectShow"]) { @MainActor [self] in
+            let view = try await lifecycle.openForPreview(contextId: objectID, spaceId: spaceID)
+            guard view.rootID == objectID,
+                  let details = view.details.first(where: { $0.id == objectID }) else {
+                throw PinkhaRevisionError.invalidRevision
+            }
+            return ObjectDetails(id: details.id, values: details.details.fields).name
         }
-        return ObjectDetails(id: details.id, values: details.details.fields).name
+    }
+
+    private func captureOwner(objectID: String, spaceID: String) throws -> EditorDocumentWriteOwner {
+        // The original capture/factory host must provide its actual attached owner.
+        // A parent-document owner cannot authorize writes to this different object.
+        guard let owner = createdObjectOwner(objectID, spaceID) else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
+        try owner.validateOwnership()
+        return owner
     }
 }
 
@@ -195,6 +236,8 @@ struct PinkhaQuickIdeaCaptureView: View {
     let metadata: any PinkhaResearchMetadataStore
     let authorize: @MainActor @Sendable () throws -> Void
     let openObject: @MainActor (String, String) -> Void
+    let createdObjectOwner: @MainActor (String, String) -> EditorDocumentWriteOwner?
+    let nativeOwner: EditorDocumentWriteOwner?
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State private var showNativeCapture = false
@@ -207,6 +250,17 @@ struct PinkhaQuickIdeaCaptureView: View {
     @State private var addedToDocument = false
     @State private var pending: [PinkhaPendingIdeas.Reference] = []
     @State private var nativeTitles: [String: String] = [:]
+
+    init(parentObjectID: String, spaceID: String, source: TorahAssociationItem?,
+         metadata: any PinkhaResearchMetadataStore,
+         authorize: @escaping @MainActor @Sendable () throws -> Void,
+         openObject: @escaping @MainActor (String, String) -> Void,
+         createdObjectOwner: @escaping @MainActor (String, String) -> EditorDocumentWriteOwner? = { _, _ in nil },
+         nativeOwner: EditorDocumentWriteOwner? = nil) {
+        self.parentObjectID = parentObjectID; self.spaceID = spaceID; self.source = source
+        self.metadata = metadata; self.authorize = authorize; self.openObject = openObject
+        self.createdObjectOwner = createdObjectOwner; self.nativeOwner = nativeOwner
+    }
 
     var body: some View {
         NavigationStack {
@@ -298,7 +352,9 @@ struct PinkhaQuickIdeaCaptureView: View {
         }
     }
 
-    private var bridge: PinkhaQuickIdeaBridge { PinkhaQuickIdeaBridge(authorize: authorize) }
+    private var bridge: PinkhaQuickIdeaBridge {
+        PinkhaQuickIdeaBridge(authorize: authorize, createdObjectOwner: createdObjectOwner, nativeOwner: nativeOwner)
+    }
     private var pendingStore: PinkhaPendingIdeas {
         .init(metadata: metadata, parentObjectID: parentObjectID, spaceID: spaceID, authorize: authorize)
     }
@@ -330,6 +386,10 @@ struct PinkhaQuickIdeaCaptureView: View {
             defer { busy = false }
             do { try await operation() }
             catch is CancellationError { return }
+            catch EditorDocumentWriteError.rejected(.unqualifiedDispatch) {
+                message = title("הרעיון שמור. פתח את המסמך המקורי כדי לסווג או להעביר לארכיון; ההקשר המאושר של מסמך זה אינו זמין כרגע.",
+                                "Your idea is saved. Open its original document to classify or archive it; its authorized editing context is not currently available.")
+            }
             catch {
                 message = title("הרעיון שמור. לא ניתן לעדכן כרגע את הרשימה, הסיווג או הקישור; אפשר לפתוח אותו ולנסות שוב.",
                                 "Your idea is saved. The list, classification or link could not update; open it and try again.")

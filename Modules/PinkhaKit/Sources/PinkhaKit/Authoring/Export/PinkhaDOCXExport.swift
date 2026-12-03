@@ -14,12 +14,16 @@ public enum PinkhaDOCXExport {
         if !snapshot.title.isEmpty && !blocks.contains(where: { $0.style == .title }) {
             body += writer.plainParagraph(snapshot.title, style: "Title", rtl: TorahAssociationDisplayFormatter.prefersHebrew(snapshot.locale))
         }
-        for block in blocks { body += try writer.paragraph(block) }
+        for block in blocks {
+            try Task.checkCancellation()
+            body += try writer.paragraph(block)
+        }
         let section = "<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"567\" w:footer=\"567\"/><w:footnotePr><w:numFmt w:val=\"decimal\"/><w:numRestart w:val=\"continuous\"/></w:footnotePr></w:sectPr>"
         let document = declaration + "<w:document \(namespaces)><w:body>\(body)\(section)</w:body></w:document>"
         var notes = "<w:footnote w:type=\"separator\" w:id=\"-1\"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>"
         notes += "<w:footnote w:type=\"continuationSeparator\" w:id=\"0\"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>"
         for entry in footnotes.entries {
+            try Task.checkCancellation()
             var paragraphs = ""
             for (index, block) in entry.bodyBlocks.enumerated() {
                 paragraphs += try writer.paragraph(block, isFootnote: true, noteMarker: index == 0)
@@ -51,6 +55,7 @@ public enum PinkhaDOCXExport {
         """ + relationships + "</Relationships>"
         let rootRelationships = rels + "<Relationship Id=\"document\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/></Relationships>"
         let provenanceBlocks = try snapshot.blocks.map { block in
+            try Task.checkCancellation()
             let sources = try block.citations.map { item in
                 // Retain the existing Codable association payload, including
                 // provenance and unknown fields. No parallel source codec.

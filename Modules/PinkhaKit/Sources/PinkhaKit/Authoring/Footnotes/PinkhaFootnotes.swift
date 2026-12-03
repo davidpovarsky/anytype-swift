@@ -38,10 +38,12 @@ public struct PinkhaFootnoteProjection: Sendable {
     public let bodyBlockIDs: Set<String>
 
     public init(snapshot: PinkhaDocumentExportSnapshot) throws {
+        try Task.checkCancellation()
         let snapshot = try snapshot.validated(requireExportable: false)
         let indexed = Dictionary(uniqueKeysWithValues: snapshot.blocks.map { ($0.id, $0) })
         var bodyOwners: [String: PinkhaSemanticTextAnchor] = [:]
         func include(_ id: String, anchor: PinkhaSemanticTextAnchor, ancestry: Set<String>) throws {
+            try Task.checkCancellation()
             guard !ancestry.contains(id), let block = indexed[id] else { throw PinkhaDocumentExportError.invalidSnapshot }
             if let explicit = block.footnoteAnchor, explicit != anchor { throw PinkhaDocumentExportError.invalidSnapshot }
             if let owner = bodyOwners[id] {
@@ -53,6 +55,7 @@ public struct PinkhaFootnoteProjection: Sendable {
             for child in block.children { try include(child, anchor: anchor, ancestry: next) }
         }
         for block in snapshot.blocks {
+            try Task.checkCancellation()
             if let anchor = block.footnoteAnchor { try include(block.id, anchor: anchor, ancestry: []) }
         }
         bodyBlockIDs = Set(bodyOwners.keys)
@@ -63,6 +66,7 @@ public struct PinkhaFootnoteProjection: Sendable {
         var resolved: [(anchor: PinkhaSemanticTextAnchor, bodies: [PinkhaAuthoringBlock], fragments: [PinkhaSemanticTextAnchorResolver.Fragment])] = []
         var issues: [Issue] = []
         for (anchor, bodies) in grouped {
+            try Task.checkCancellation()
             let reason: Issue.Reason?
             if bodies.allSatisfy({ $0.text.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
                 reason = .emptyNote

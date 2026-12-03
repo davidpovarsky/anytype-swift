@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "TaskStream.swift": true,
+    "Endurance.swift": true,
+    "source-manifest.json": true,
+    "resident": true,
+    "resident.py": true,
+    "raw_prefix": true,
+    "terminal_raw": true
+  },
+  "allMatch": true,
+  "terminal": {
+    "status": "PASS",
+    "scope": "One persistent AsyncStream resident, original producer/consumer cancellation, ordered emissions, and zero retained captures after each cohort. Native sync and app UI remain separate.",
+    "source": "9e189f2263e1f5eef6802102179ad85e8814b6e4",
+    "start": "2026-12-02T22:08:24.783743+00:00",
+    "at": "2026-12-03T22:08:24.816157+00:00",
+    "uptime_s": 86400.03246470698,
+    "resident_pid": 2731372,
+    "supervisor": 2731370,
+    "cycles": 1441,
+    "validated": {
+      "cancellations": 17292,
+      "capture_drains": 1441,
+      "ordered_values": 51876
+    },
+    "failures": 0,
+    "cadence_s": 60,
+    "milestones": [
+      2,
+      8,
+      24
+    ],
+    "p95_ms": 21.73240898991935,
+    "exit": 0,
+    "raw_sha256": "651df09a3f154e5f1b89b0fa9d8b480be083aef5b2bd8969d43394d2d7c32d4f"
+  },
+  "milestoneSHA256": "7a6b87a7f940d2da52d92431d6c4160a52ca510e4e545743b14fde3d0a051d75",
+  "terminalSHA256": "a94b7f0e5e72bde2c67e534ae7e37892281c007ffc3e68c23a1745fc4341bcb2",
+  "verification": {
+    "readOnly": true,
+    "currentSource": "950ed879088e1556f7e8fb914057a512f6b076af",
+    "currentTaskStreamGitBlob": "7d1de13ee796ccb727e08e473df02223da3387a9",
+    "matchesSealedOriginal": true,
+    "wholeModuleCompiled": false,
+    "nativeSyncAccepted": false,
+    "appUIAccepted": false,
+    "originalDirectory": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/resident-components-r1/pinkha"
+  }
+}

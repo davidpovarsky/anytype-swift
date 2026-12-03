@@ -12,6 +12,7 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
     enum Failure: Error {
         case closedDocument, permissionDenied, wrongScope, missingBlock
         case malformedValue, unsupportedKey, conflict, mutationInProgress, readbackFailed
+        case unqualifiedWriter, writeUncertain
     }
 
     private struct Scope: Hashable {
@@ -28,11 +29,14 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
     private let document: any BaseDocumentProtocol
     private let blockService: any BlockServiceProtocol
     private let accountStorage: any BasicUserInfoStorageProtocol
+    private weak var writeOwner: EditorDocumentWriteOwner?
 
     init(document: some BaseDocumentProtocol,
+         writeOwner: EditorDocumentWriteOwner? = nil,
          blockService: any BlockServiceProtocol = Container.shared.blockService(),
          accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage()) {
         self.document = document
+        self.writeOwner = writeOwner
         self.spaceID = document.spaceId
         self.objectID = document.objectId
         self.blockService = blockService
@@ -66,6 +70,14 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
     /// reentrancy across scenes; expected-value + fresh readback detects a
     /// conflict. It is not claimed to be a cross-client atomic transaction.
     func compareAndSet(blockID: String, key: String, expected: String?, replacement: String?) async throws {
+        guard let writeOwner else { throw Failure.unqualifiedWriter }
+        try writeOwner.validateDocument(document)
+        try await writeOwner.performMutation(contextId: objectID) { [self] in
+            try await applyMutation(blockID: blockID, key: key, expected: expected, replacement: replacement)
+        }
+    }
+
+    private func applyMutation(blockID: String, key: String, expected: String?, replacement: String?) async throws {
         try validateKey(key)
         try validateScope(writing: true)
         let scope = Scope(accountID: accountID, spaceID: spaceID, objectID: objectID, blockID: blockID)
@@ -80,14 +92,25 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
         var fields = block.fields.fields
         if let replacement { fields[key] = .with { $0.stringValue = replacement } }
         else { fields.removeValue(forKey: key) }
-        try await blockService.setFields(objectId: objectID, blockId: blockID, fields: fields)
+        var writeFailed = false
+        do { try await blockService.setFields(objectId: objectID, blockId: blockID, fields: fields) }
+        catch { writeFailed = true }
         // Do not return success from an RPC receipt alone. Read the live original
         // object, including after an uncertain cancellation at the write boundary.
-        try validateScope(writing: true, checkCancellation: false)
-        let after = try await readBlocks(writing: true, checkCancellation: false)
-        guard let written = after.first(where: { $0.id == blockID }),
-              exact(try value(written.fields.fields[key]), replacement),
-              written.fields.fields == fields else { throw Failure.readbackFailed }
+        do {
+            try validateScope(writing: true, checkCancellation: false)
+            let after = try await readBlocks(writing: true, checkCancellation: false)
+            guard let written = after.first(where: { $0.id == blockID }),
+                  exact(try value(written.fields.fields[key]), replacement),
+                  try encodedFields(written.fields.fields) == encodedFields(fields) else {
+                throw Failure.readbackFailed
+            }
+        } catch {
+            // Do not retry a possibly applied native write or detach it from its
+            // original owner after cancellation/retirement.
+            if writeFailed { throw Failure.writeUncertain }
+            throw error
+        }
     }
 
     private func validateScope(writing: Bool, checkCancellation: Bool = true) throws {
@@ -95,10 +118,19 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
         guard !accountID.isEmpty, accountStorage.usersId == accountID,
               document.spaceId == spaceID, document.objectId == objectID else { throw Failure.wrongScope }
         guard document.isOpened, document.mode.isHandling else { throw Failure.closedDocument }
+        guard let writeOwner else { throw Failure.unqualifiedWriter }
+        try writeOwner.validateDocument(document)
         if writing, document.isLocked || !document.permissions.canEditBlocks { throw Failure.permissionDenied }
     }
 
     private func readBlocks(writing: Bool, checkCancellation: Bool = true) async throws -> [Anytype_Model_Block] {
+        guard let writeOwner else { throw Failure.unqualifiedWriter }
+        return try await writeOwner.performRead(contextId: objectID, spaceId: spaceID, rpcNames: ["ObjectShow"]) { [self] in
+            try await readNativeBlocks(writing: writing, checkCancellation: checkCancellation)
+        }
+    }
+
+    private func readNativeBlocks(writing: Bool, checkCancellation: Bool) async throws -> [Anytype_Model_Block] {
         try validateScope(writing: writing, checkCancellation: checkCancellation)
         let response = try await ClientCommands.objectShow(.with {
             $0.contextID = objectID
@@ -106,7 +138,8 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
             $0.spaceID = spaceID
         }).invoke()
         try validateScope(writing: writing, checkCancellation: checkCancellation)
-        guard let raw = response.objectView.details.first(where: { $0.id == objectID })?.details else {
+        guard response.objectView.rootID == objectID,
+              let raw = response.objectView.details.first(where: { $0.id == objectID })?.details else {
             throw Failure.wrongScope
         }
         let details = try ObjectDetails(protobufStruct: raw)
@@ -121,6 +154,13 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
         let blocks = response.objectView.blocks
         guard Set(blocks.map(\.id)).count == blocks.count,
               blocks.contains(where: { $0.id == objectID }) else { throw Failure.malformedValue }
+        let indexed = Dictionary(uniqueKeysWithValues: blocks.map { ($0.id, $0) })
+        var pending = [objectID], reached = Set<String>()
+        while let id = pending.popLast() {
+            guard reached.insert(id).inserted, let block = indexed[id] else { throw Failure.malformedValue }
+            pending.append(contentsOf: block.childrenIds)
+        }
+        guard reached.count == blocks.count else { throw Failure.malformedValue }
         return blocks
     }
 
@@ -145,5 +185,11 @@ final class AnytypePinkhaResearchMetadataStore: PinkhaResearchBatchMetadataStore
         case let (.some(lhs), .some(rhs)): return lhs.utf8.elementsEqual(rhs.utf8)
         default: return false
         }
+    }
+
+    private func encodedFields(_ fields: BlockFields) throws -> Data {
+        var options = BinaryEncodingOptions()
+        options.useDeterministicOrdering = true
+        return try Google_Protobuf_Struct.with { $0.fields = fields }.serializedData(options: options)
     }
 }

@@ -23,6 +23,10 @@ public final class PinkhaResearchRepository {
         let raw = try await store.read(blockID: objectID, key: Self.basketKey)
         let stored = try decode([StoredSource].self, raw: raw, empty: [])
         let canonical = try await associations.listDocumentAssociations(objectId: objectID, spaceId: spaceID)
+        return try sources(stored, canonical: canonical)
+    }
+
+    private func sources(_ stored: [StoredSource], canonical: [TorahAssociationItem]) throws -> [PinkhaCollectedSource] {
         return try stored.compactMap { entry in
             guard let source = canonical.first(where: { $0.id == entry.associationID }) else { return nil }
             return try PinkhaCollectedSource(id: entry.id, association: source, excerpt: entry.excerpt,
@@ -34,10 +38,31 @@ public final class PinkhaResearchRepository {
     public func collect(_ source: PinkhaCollectedSource) async throws -> PinkhaCollectedSource {
         let raw = try await store.read(blockID: objectID, key: Self.basketKey)
         var items = try decode([StoredSource].self, raw: raw, empty: [])
-        let existing = try await sources()
+        let rootAssociations = try await associations.listDocumentAssociations(objectId: objectID, spaceId: spaceID)
+        let existing = try sources(items, canonical: rootAssociations)
         if let match = existing.first(where: { $0.representsSameCapture(as: source) }) { return match }
-        let canonical = try await associations.upsertAssociation(source.association,
-            target: .object(objectId: objectID), spaceId: spaceID)
+        // A selected block quote stays on that original block. The basket has a
+        // normal root context relation, never a second synthetic quote or a copy
+        // of private/provider text hidden in customMetadata or providerPayload.
+        let incoming = source.association
+        let context = TorahAssociationItem(
+            id: incoming.role == .context ? incoming.id : source.id.uuidString,
+            kind: .ref, role: .context, providerID: incoming.providerID,
+            externalID: incoming.externalID, canonicalKey: incoming.canonicalKey,
+            labelHe: incoming.labelHe, labelEn: incoming.labelEn, createdAt: source.collectedAt)
+        let location = TorahAssociationLocation(spaceId: spaceID, target: .object(objectId: objectID))
+        let identity = TorahAssociationIdentity(item: context, location: location)
+        let canonical: TorahAssociationItem
+        if let existing = rootAssociations.first(where: {
+            TorahAssociationIdentity(item: $0, location: location) == identity
+        }) {
+            // Merely collecting another edition must not rewrite original
+            // labels, provenance, semantic anchors or unknown relation fields.
+            canonical = existing
+        } else {
+            canonical = try await associations.upsertAssociation(context,
+                target: location.target, spaceId: spaceID)
+        }
         items.append(StoredSource(id: source.id, associationID: canonical.id, excerpt: source.excerpt,
                                   group: source.group, collectedAt: source.collectedAt))
         try await save(items, blockID: objectID, key: Self.basketKey, expected: raw)
@@ -108,7 +133,13 @@ public final class PinkhaResearchRepository {
         guard liveIDs.contains(question.blockID) else { throw PinkhaResearchError.missingBlock }
         let raw = try await store.read(blockID: question.blockID, key: Self.questionsKey)
         var items = try decode([PinkhaOpenQuestion].self, raw: raw, empty: [])
-        guard !items.contains(where: { $0.id == question.id }) else { throw PinkhaResearchError.writeConflict }
+        if let existing = items.first(where: { $0.id == question.id }) {
+            // A native write may have committed before its acknowledgement was
+            // interrupted. Retrying the same draft acknowledges that exact value;
+            // a changed payload with the same id is a conflict, never an upsert.
+            guard try exactQuestion(existing, question) else { throw PinkhaResearchError.writeConflict }
+            return
+        }
         items.append(question)
         try await save(items, blockID: question.blockID, key: Self.questionsKey, expected: raw)
     }
@@ -124,7 +155,8 @@ public final class PinkhaResearchRepository {
         guard let index = items.firstIndex(where: { $0.id == updated.id }) else { throw PinkhaResearchError.missingItem }
         var current = items[index]
         current.blockID = expected.blockID
-        guard current == expected else { throw PinkhaResearchError.writeConflict }
+        if try exactQuestion(current, updated) { return }
+        guard try exactQuestion(current, expected) else { throw PinkhaResearchError.writeConflict }
         items[index] = updated
         try await save(items, blockID: updated.blockID, key: Self.questionsKey, expected: raw)
     }
@@ -136,7 +168,7 @@ public final class PinkhaResearchRepository {
         guard let index = items.firstIndex(where: { $0.id == expected.id }) else { throw PinkhaResearchError.missingItem }
         var current = items[index]
         current.blockID = expected.blockID
-        guard current == expected else { throw PinkhaResearchError.writeConflict }
+        guard try exactQuestion(current, expected) else { throw PinkhaResearchError.writeConflict }
         items.remove(at: index)
         try await save(items, blockID: expected.blockID, key: Self.questionsKey, expected: raw)
     }
@@ -147,6 +179,12 @@ public final class PinkhaResearchRepository {
               item.anchor == nil || item.anchor!.belongsTo(spaceID: spaceID, objectID: objectID) else {
             throw PinkhaResearchError.invalidScope
         }
+    }
+
+    private func exactQuestion(_ lhs: PinkhaOpenQuestion, _ rhs: PinkhaOpenQuestion) throws -> Bool {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return try encoder.encode(lhs) == encoder.encode(rhs)
     }
 
     private struct StoredSource: Codable {
