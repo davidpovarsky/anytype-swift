@@ -6,25 +6,26 @@ import UIKit
 @Suite("Pinkha navigation gesture bridge", .serialized)
 @MainActor
 struct PinkhaNavigationGestureBridgeTests {
-    @Test("Application direction is the only bridge input and preserves original recognizers")
+    @Test("Application direction and observer setup preserve UIKit's public recognizers and delegates")
     func applicationDirectionPreservesOriginalRecognizers() throws {
         let controller = FullScreenSwipeNavigationController()
         controller.loadViewIfNeeded()
         controller.setViewControllers([UIViewController(), UIViewController()], animated: false)
 
-        let edgeRecognizer = try #require(controller.interactivePopGestureRecognizer)
-        let originalEdgeEnabled = edgeRecognizer.isEnabled
-        let originalEdgeDelegate = edgeRecognizer.delegate
-        let originalFullScreenRecognizer = try #require(fullScreenRecognizer(in: controller))
-        let originalContentRecognizer: UIGestureRecognizer?
-        let originalContentEnabled: Bool?
-        if #available(iOS 26.0, *) {
-            originalContentRecognizer = controller.interactiveContentPopGestureRecognizer
-            originalContentEnabled = originalContentRecognizer?.isEnabled
-        } else {
-            originalContentRecognizer = nil
-            originalContentEnabled = nil
+        let recognizers = try systemRecognizers(in: controller)
+        let originalDelegates = recognizers.map(\.delegate)
+        let originalEnabled = recognizers.map(\.isEnabled)
+        let originalIdentities = Set((controller.view.gestureRecognizers ?? []).map(ObjectIdentifier.init))
+        for recognizer in recognizers {
+            #expect(recognizer.delegate != nil, "UIKit must retain ownership of gesture eligibility")
+            #expect(recognizer.delegate !== controller)
+            #expect(controller.view.gestureRecognizers?.contains { $0 === recognizer } == true)
         }
+
+        controller.setupFullScreenSwipe()
+        controller.setupFullScreenSwipe()
+        #expect(Set((controller.view.gestureRecognizers ?? []).map(ObjectIdentifier.init)) == originalIdentities,
+                "Observing native gestures must not install a competing full-screen recognizer")
 
         PinkhaNavigationGestureBridge.update(
             controller: controller,
@@ -33,18 +34,10 @@ struct PinkhaNavigationGestureBridgeTests {
 
         #expect(controller.view.semanticContentAttribute == .forceRightToLeft)
         #expect(controller.view.effectiveUserInterfaceLayoutDirection == .rightToLeft)
-        #expect(edgeRecognizer.isEnabled == originalEdgeEnabled)
-        #expect(edgeRecognizer.delegate === originalEdgeDelegate)
-        #expect(controller.view.gestureRecognizers?.contains {
-            $0 === originalFullScreenRecognizer
-        } == true)
-        if #available(iOS 26.0, *) {
-            if let originalContentRecognizer {
-                #expect(controller.interactiveContentPopGestureRecognizer === originalContentRecognizer)
-            } else {
-                #expect(controller.interactiveContentPopGestureRecognizer == nil)
-            }
-            #expect(controller.interactiveContentPopGestureRecognizer?.isEnabled == originalContentEnabled)
+        for (index, recognizer) in recognizers.enumerated() {
+            #expect(recognizer.isEnabled == originalEnabled[index])
+            #expect(recognizer.delegate === originalDelegates[index])
+            #expect(try systemRecognizers(in: controller)[index] === recognizer)
         }
 
         PinkhaNavigationGestureBridge.update(
@@ -54,36 +47,43 @@ struct PinkhaNavigationGestureBridgeTests {
 
         #expect(controller.view.semanticContentAttribute == .forceLeftToRight)
         #expect(controller.view.effectiveUserInterfaceLayoutDirection == .leftToRight)
-        #expect(edgeRecognizer.isEnabled == originalEdgeEnabled)
-        #expect(controller.view.gestureRecognizers?.contains {
-            $0 === originalFullScreenRecognizer
-        } == true)
+        for (index, recognizer) in recognizers.enumerated() {
+            #expect(recognizer.isEnabled == originalEnabled[index])
+            #expect(recognizer.delegate === originalDelegates[index])
+            #expect(try systemRecognizers(in: controller)[index] === recognizer)
+        }
     }
 
-    @Test("Live stack depth and effective direction decide original full-screen eligibility")
-    func liveStackAndDirectionDecideEligibility() {
+    @Test("Native hidden-bar stack changes retain UIKit's ownership of gesture eligibility")
+    func liveStackAndDirectionDecideEligibility() throws {
         let controller = FullScreenSwipeNavigationController()
+        controller.setNavigationBarHidden(true, animated: false)
         controller.loadViewIfNeeded()
-        let rightwardPan = TranslationPanGestureRecognizer(translation: CGPoint(x: 32, y: 0))
-        let leftwardPan = TranslationPanGestureRecognizer(translation: CGPoint(x: -32, y: 0))
+        let root = UIViewController()
+        controller.setViewControllers([root], animated: false)
+        let recognizers = try systemRecognizers(in: controller)
+        let delegates = recognizers.map(\.delegate)
 
-        controller.setViewControllers([UIViewController()], animated: false)
-        PinkhaNavigationGestureBridge.update(
-            controller: controller,
-            layoutDirection: .leftToRight
-        )
-        #expect(!controller.gestureRecognizerShouldBegin(rightwardPan))
-
-        controller.pushViewController(UIViewController(), animated: false)
-        #expect(controller.gestureRecognizerShouldBegin(rightwardPan))
-        #expect(!controller.gestureRecognizerShouldBegin(leftwardPan))
-
-        PinkhaNavigationGestureBridge.update(
-            controller: controller,
-            layoutDirection: .rightToLeft
-        )
-        #expect(!controller.gestureRecognizerShouldBegin(rightwardPan))
-        #expect(controller.gestureRecognizerShouldBegin(leftwardPan))
+        // This checks real UIKit stack/ownership behavior. Touch-driven cancellation
+        // and completion remain in the unchanged application acceptance journey.
+        for direction in [LayoutDirection.leftToRight, .rightToLeft] {
+            PinkhaNavigationGestureBridge.update(controller: controller, layoutDirection: direction)
+            #expect(controller.popViewController(animated: false) == nil)
+            let destination = UIViewController()
+            controller.pushViewController(destination, animated: false)
+            #expect(controller.topViewController === destination)
+            #expect(controller.viewControllers.count == 2)
+            #expect(controller.isNavigationBarHidden)
+            for (index, recognizer) in recognizers.enumerated() {
+                #expect(try systemRecognizers(in: controller)[index] === recognizer)
+                #expect(recognizer.delegate != nil)
+                #expect(recognizer.delegate === delegates[index])
+                #expect(recognizer.delegate !== controller)
+            }
+            #expect(controller.popViewController(animated: false) === destination)
+            #expect(controller.topViewController === root)
+            #expect(controller.viewControllers.count == 1)
+        }
     }
 
     @Test("Progress follows effective application direction without document gates")
@@ -112,31 +112,15 @@ struct PinkhaNavigationGestureBridgeTests {
         ) == 0.25)
     }
 
-    private func fullScreenRecognizer(
+    private func systemRecognizers(
         in controller: FullScreenSwipeNavigationController
-    ) -> UIPanGestureRecognizer? {
-        controller.view.gestureRecognizers?.first {
-            $0 !== controller.interactivePopGestureRecognizer &&
-            $0.delegate === controller &&
-            $0 is UIPanGestureRecognizer
-        } as? UIPanGestureRecognizer
-    }
-}
-
-private final class TranslationPanGestureRecognizer: UIPanGestureRecognizer {
-    private let reportedTranslation: CGPoint
-
-    init(translation: CGPoint) {
-        reportedTranslation = translation
-        super.init(target: nil, action: nil)
-    }
-
-    @available(*, unavailable)
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-
-    override func translation(in view: UIView?) -> CGPoint {
-        reportedTranslation
+    ) throws -> [UIGestureRecognizer] {
+        var recognizers = [try #require(controller.interactivePopGestureRecognizer)]
+        if #available(iOS 26.0, *) {
+            let content = try #require(controller.interactiveContentPopGestureRecognizer)
+            #expect(content !== recognizers[0])
+            recognizers.append(content)
+        }
+        return recognizers
     }
 }

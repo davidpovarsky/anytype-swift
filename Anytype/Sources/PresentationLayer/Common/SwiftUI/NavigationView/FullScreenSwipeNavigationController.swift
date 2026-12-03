@@ -1,6 +1,6 @@
 import UIKit
 
-final class FullScreenSwipeNavigationController: UINavigationController, UIGestureRecognizerDelegate {
+final class FullScreenSwipeNavigationController: UINavigationController {
 
     /// Fraction of the screen width the in-flight back swipe has covered.
     var onInteractivePopProgress: ((CGFloat) -> Void)?
@@ -14,32 +14,32 @@ final class FullScreenSwipeNavigationController: UINavigationController, UIGestu
     }
 
     func setupFullScreenSwipe() {
-        // The system edge swipe drives the same transition, so it has to report progress too.
-        interactivePopGestureRecognizer?.addTarget(self, action: #selector(handleBackSwipe))
-
-        guard let target = interactivePopGestureRecognizer?.delegate else { return }
-
-        let selector = NSSelectorFromString("handleNavigationTransition:")
-        if target.responds(to: selector) {
-            let panGestureRecognizer = UIPanGestureRecognizer(
-                target: target,
-                action: selector
-            )
-            // Added after UIKit's own target, so by the time this runs the transition has begun.
-            panGestureRecognizer.addTarget(self, action: #selector(handleBackSwipe))
-            panGestureRecognizer.delegate = self
-            self.view.addGestureRecognizer(panGestureRecognizer)
+        // UIKit owns recognition, gesture arbitration and the interactive transition.
+        // Its public content recognizer follows the app's leading-to-trailing direction.
+        // Earlier systems retain their original public edge gesture.
+        observeInteractivePop(interactivePopGestureRecognizer)
+        if #available(iOS 26.0, *) {
+            observeInteractivePop(interactiveContentPopGestureRecognizer)
         }
     }
 
-    @objc private func handleBackSwipe(_ recognizer: UIPanGestureRecognizer) {
+    private func observeInteractivePop(_ recognizer: UIGestureRecognizer?) {
+        guard let recognizer else { return }
+        // Reconfiguration must not duplicate progress/cancellation notifications.
+        // Remove only our observer, preserving UIKit's target and delegate.
+        recognizer.removeTarget(self, action: #selector(handleBackSwipe))
+        recognizer.addTarget(self, action: #selector(handleBackSwipe))
+    }
+
+    @objc private func handleBackSwipe(_ recognizer: UIGestureRecognizer) {
         switch recognizer.state {
         case .began, .changed:
+            guard let panRecognizer = recognizer as? UIPanGestureRecognizer else { return }
             let width = view.bounds.width
             guard width > 0 else { return }
             onInteractivePopProgress?(PinkhaNavigationGestureBridge.normalizedProgress(
                 controller: self,
-                translationX: recognizer.translation(in: view).x,
+                translationX: panRecognizer.translation(in: view).x,
                 containerWidth: width
             ))
         case .ended, .cancelled, .failed:
@@ -52,19 +52,4 @@ final class FullScreenSwipeNavigationController: UINavigationController, UIGestu
         }
     }
 
-    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        guard viewControllers.count > 1 else { return false }
-
-        guard let panGestureRecognizer = gestureRecognizer as? UIPanGestureRecognizer else { return false }
-
-        let translationX = panGestureRecognizer.translation(in: panGestureRecognizer.view).x
-        switch view.effectiveUserInterfaceLayoutDirection {
-        case .leftToRight:
-            return translationX > 0
-        case .rightToLeft:
-            return translationX < 0
-        @unknown default:
-            return false
-        }
-    }
 }

@@ -805,3 +805,35 @@ separate acceptance gates. At this integration, those results are NOT_RUN.
 
 Rollback reverts this source delta and those five map updates without overwriting
 the independently integrated Properties, anchor, structural or peer changes.
+
+### FINAL02 property creation confirmation ownership follow-up
+
+The original `PropertyInfoView` calls `didTapAddButton()` and immediately
+`dismiss()`; its async view model later calls the coordinator's weak output.
+Therefore sheet-item presence is not a valid completion requirement. The native
+coordinator signature and creation/write paths remain unchanged. The original
+picker retains one downstream `PinkhaPropertyPickerConfirmation` per request,
+passes it to the existing sheet, and retires its UUID owner on picker deactivation
+or replacement by another creation/selection. An active current confirmation is
+published once even after the inner sheet has dismissed; an old owner cannot
+publish after reopening. The direct model output also rejects an inactive picker.
+
+Two additive real VM/coordinator tests (three cases) preserve the initial five
+methods/ten cases, for seven new methods/thirteen cases total. Execution remains
+NOT_RUN pending the shared original App test target. This does not establish
+native write persistence, C14 admission, runtime sheet lifecycle or physical-device
+acceptance. No original creation coordinator files were modified.
+
+
+## 2026-12-03 — FINAL02 original paragraph markers and public native back gestures
+
+The current user execution instruction authorizes completion of the original Anytype RTL/editor experience, preservation of native Home/navigation, and use of public Apple APIs. This focused continuation starts from verified `dfed8b31e11e0358d8199032fb2fc2fc14a541ac`, which includes the existing UI02/HE18 source commit `202d977d536f23aa90cf691c530ec26b510570cd`. Those policy/translation corrections are retained.
+
+UI04 adds a downstream paragraph-content container in the existing marker adapter, with two narrow original TextBlockContentView hooks. The original block, text view, actions, persistence, focus and structural editing remain in place. Marker/container direction uses the shared content policy, caches its result, defers while native marked text exists, and keeps the outer application direction as the empty-content fallback. The original direction adapter skips only this presentation container when finding that fallback. Manual alignment remains separate. Mounted component controls cover mixed app/content languages, original list/quote markers, empty/reused rows and marked text; they are not a real keyboard journey.
+
+The navigation continuation removes the old private UIKit transition selector from the original FullScreenSwipeNavigationController. It observes the public edge recognizer and, on iOS26+, the documented native content-pop recognizer, preserving UIKit ownership of delegates, recognizer state and transition machinery. Progress/cancellation callbacks remain attached to the original navigation coordinator. Older systems retain UIKit's public edge gesture; full-content parity on older systems is not claimed. No alternate Home, custom transition animator, editor or navigation model is introduced.
+
+Apply the narrow map operations at `docs/pinkha-wave2/20261203-public-native-navigation/retention-map-operations.json` to the current composed retention map, preserving concurrent Properties changes and every historical provenance/validation entry. The protected586 baseline was read for all three added rows; original navigation and both test blobs are exact matches to the dfed preimages. The unchanged leading-view row receives only its shared marker-adapter blob update.
+
+Both source patches round-trip exactly to their authenticated preimages. Apple compilation, UIKit component execution, original app gesture cancellation/completion, visual parity, accessibility, devices and final UI acceptance are NOT_RUN at this source publication. The unchanged `PinkhaStage1AcceptanceUITests.testAppWideDirectionPersistenceAndInteractiveBack` remains the actual full-content/edge, opposite-language, cancel/complete and cold-reopen gate. Hidden-navigation-bar behavior and the native content recognizer's progress delivery must be observed there; component ownership checks do not replace that gate. No historical receipt, assertion, SDK/native pin or release control is removed or relabelled.
+

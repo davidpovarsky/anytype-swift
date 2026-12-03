@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import Services
 import OSLog
 
 /// Serializes a picker selection until the native operation has settled.
@@ -66,4 +67,19 @@ final class PinkhaPropertyPickerSelection {
 
 enum PinkhaPropertyPickerSelectionError: Error {
     case propertyUnavailable
+}
+
+/// The original native creation coordinator keeps a weak output. Retain one
+/// relay for the owning request so a later callback cannot target a new sheet.
+@MainActor
+final class PinkhaPropertyPickerConfirmation: PropertyInfoCoordinatorViewOutput {
+    private let confirm: (PropertyDetails) -> Void
+
+    init(_ confirm: @escaping (PropertyDetails) -> Void) {
+        self.confirm = confirm
+    }
+
+    func didPressConfirm(_ relation: PropertyDetails) {
+        confirm(relation)
+    }
 }
