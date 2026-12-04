@@ -16,6 +16,9 @@ struct PinkhaRevisionHistoryView: View {
     @State private var previous = ""
     @State private var current = ""
     @State private var message: String?
+    @State private var comparison = PinkhaRevisionComparisonPresentation()
+    @State private var comparisonTask: Task<Void, Never>?
+    @State private var comparisonMessage: String?
 
     init(model: PinkhaNativeRevisionController) { _model = State(initialValue: model) }
 
@@ -49,23 +52,26 @@ struct PinkhaRevisionHistoryView: View {
                     revisionPicker(title("לפני", "Before"), selection: $previous)
                     revisionPicker(title("אחרי", "After"), selection: $current)
                     Button(title("השווה", "Compare")) {
-                        run { try await model.compare(previous: previous, current: current) }
+                        compareSelectedRevisions()
                     }
                     .disabled(model.busy || previous.isEmpty || current.isEmpty || previous == current)
                     .accessibilityIdentifier("pinkha.history.compare")
-                    ForEach(model.changes) { change in
-                        VStack(alignment: .leading, spacing: 8) {
-                            if let before = change.before {
-                                Label(title("לפני", "Before"), systemImage: "minus.circle").font(.caption)
-                                Text(before).textSelection(.enabled)
+                    comparisonStatus
+                    if let changes = comparison.changes(for: comparisonPair) {
+                        ForEach(changes) { change in
+                            VStack(alignment: .leading, spacing: 8) {
+                                if let before = change.before {
+                                    Label(title("לפני", "Before"), systemImage: "minus.circle").font(.caption)
+                                    Text(before).textSelection(.enabled)
+                                }
+                                if let after = change.after {
+                                    Label(title("אחרי", "After"), systemImage: "plus.circle").font(.caption)
+                                    Text(after).textSelection(.enabled)
+                                }
+                                if change.moved { Label(title("המיקום השתנה", "Position changed"), systemImage: "arrow.up.arrow.down").font(.caption) }
                             }
-                            if let after = change.after {
-                                Label(title("אחרי", "After"), systemImage: "plus.circle").font(.caption)
-                                Text(after).textSelection(.enabled)
-                            }
-                            if change.moved { Label(title("המיקום השתנה", "Position changed"), systemImage: "arrow.up.arrow.down").font(.caption) }
+                            .accessibilityIdentifier("pinkha.history.change.\(change.id)")
                         }
-                        .accessibilityIdentifier("pinkha.history.change.\(change.id)")
                     }
                 }
                 Section(title("היסטוריה מקורית", "Native history")) {
@@ -140,8 +146,10 @@ struct PinkhaRevisionHistoryView: View {
                 }
             }
         }
+        .onDisappear { retireComparison() }
         .task {
             guard !model.busy else { return }
+            retireComparison()
             model.busy = true
             defer { model.busy = false }
             do {
@@ -157,10 +165,13 @@ struct PinkhaRevisionHistoryView: View {
         let byteSelection = Binding<Data>(
             get: { Data(selection.wrappedValue.utf8) },
             set: { key in
-                if key.isEmpty { selection.wrappedValue = "" }
-                else if let choice = choices.first(where: { $0.byteID == key }) {
-                    selection.wrappedValue = choice.id
-                }
+                let value: String
+                if key.isEmpty { value = "" }
+                else if let choice = choices.first(where: { $0.byteID == key }) { value = choice.id }
+                else { return }
+                guard !selection.wrappedValue.utf8.elementsEqual(value.utf8) else { return }
+                retireComparison()
+                selection.wrappedValue = value
             })
         return Picker(label, selection: byteSelection) {
             Text(title("בחר מהדורה", "Choose a revision")).tag(Data())
@@ -177,6 +188,66 @@ struct PinkhaRevisionHistoryView: View {
             return Text(date, format: .dateTime.year().month().day().hour().minute())
         }
         return Text(choice.id)
+    }
+
+    private var comparisonPair: PinkhaRevisionComparisonPresentation.Pair {
+        .init(previous: previous, current: current)
+    }
+
+    @ViewBuilder
+    private var comparisonStatus: some View {
+        switch comparison.phase(for: comparisonPair) {
+        case .notCompared:
+            Text(title("בחר שתי מהדורות ולחץ על השווה.", "Choose two revisions, then Compare."))
+                .font(.caption).foregroundStyle(.secondary)
+                .accessibilityIdentifier("pinkha.history.comparison.notCompared")
+        case .loading:
+            Text(title("משווה את המהדורות שנבחרו…", "Comparing the selected revisions…"))
+                .font(.caption).foregroundStyle(.secondary)
+        case .completed:
+            if comparison.changes(for: comparisonPair)?.isEmpty == true {
+                Text(title("לא נמצאו הבדלי טקסט או סדר בלוקים בין המהדורות שנבחרו.",
+                           "No text or block-order differences were found between the selected revisions."))
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("pinkha.history.comparison.noChanges")
+            }
+        case .failed:
+            Text(comparisonMessage ?? title("ההשוואה לא הושלמה. נסה שוב.", "Comparison did not complete. Try again."))
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("pinkha.history.comparison.failed")
+        }
+    }
+
+    private func compareSelectedRevisions() {
+        guard !model.busy, let request = comparison.begin(for: comparisonPair) else { return }
+        model.busy = true
+        message = nil
+        comparisonMessage = nil
+        comparisonTask = Task { @MainActor in
+            defer {
+                model.busy = false
+                comparisonTask = nil
+            }
+            do {
+                try Task.checkCancellation()
+                try await model.compare(previous: request.pair.previous, current: request.pair.current)
+                try Task.checkCancellation()
+                _ = comparison.complete(request, changes: model.changes, selected: comparisonPair)
+            } catch is CancellationError {
+                _ = comparison.cancel(request)
+            } catch {
+                if comparison.fail(request, selected: comparisonPair) {
+                    comparisonMessage = errorMessage(error)
+                }
+            }
+        }
+    }
+
+    private func retireComparison() {
+        comparisonTask?.cancel()
+        comparison.invalidate()
+        comparisonMessage = nil
+        // The original operation keeps busy until its read actually settles.
     }
 
     private func prepareRestore(_ id: String) {
