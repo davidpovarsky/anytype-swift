@@ -80,9 +80,14 @@ public enum PinkhaSidebarPage: String, Sendable, Codable, CaseIterable {
     case library, document
 }
 
+public enum PinkhaSidebarDocumentFacet: String, Sendable, Codable, CaseIterable {
+    case outline, tasks, attachments
+}
+
 /// Presentation preferences only: no manuscript text or document hierarchy.
 public struct PinkhaSidebarState: Codable, Sendable, Equatable {
     public var page: PinkhaSidebarPage
+    public var documentFacet: PinkhaSidebarDocumentFacet
     public var collapsedHeadingIDs: Set<String>
     public var lastVisitedBlockID: String?
     public var isPresented: Bool
@@ -90,8 +95,9 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
 
     public init(page: PinkhaSidebarPage = .document, collapsedHeadingIDs: Set<String> = [],
                 lastVisitedBlockID: String? = nil, isPresented: Bool = false,
-                outlineScrollAnchorID: String? = nil) {
+                outlineScrollAnchorID: String? = nil, documentFacet: PinkhaSidebarDocumentFacet = .outline) {
         self.page = page
+        self.documentFacet = documentFacet
         self.collapsedHeadingIDs = collapsedHeadingIDs
         self.lastVisitedBlockID = lastVisitedBlockID
         self.isPresented = isPresented
@@ -99,13 +105,14 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case page, collapsedHeadingIDs, lastVisitedBlockID, isPresented, outlineScrollAnchorID
+        case page, documentFacet, collapsedHeadingIDs, lastVisitedBlockID, isPresented, outlineScrollAnchorID
     }
 
     /// Preserve preferences already written by the v1 outline-only surface.
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         page = try values.decodeIfPresent(PinkhaSidebarPage.self, forKey: .page) ?? .document
+        documentFacet = try values.decodeIfPresent(PinkhaSidebarDocumentFacet.self, forKey: .documentFacet) ?? .outline
         collapsedHeadingIDs = try values.decodeIfPresent(Set<String>.self, forKey: .collapsedHeadingIDs) ?? []
         lastVisitedBlockID = try values.decodeIfPresent(String.self, forKey: .lastVisitedBlockID)
         isPresented = try values.decodeIfPresent(Bool.self, forKey: .isPresented) ?? false
