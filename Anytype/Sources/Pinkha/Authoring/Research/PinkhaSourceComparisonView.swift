@@ -5,37 +5,41 @@ import TorahInspectorCore
 /// Uses the same Inspector repository and its request cache as the editor's reader.
 struct PinkhaSourceComparisonView: View {
     let sources: [PinkhaCollectedSource]
-    let repository: TorahInspectorRepository
     let openSource: (TorahInspectorSelection) -> Void
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State private var leftID: UUID?
     @State private var rightID: UUID?
-    @State private var leftDocument: TorahTextDocument?
-    @State private var rightDocument: TorahTextDocument?
+    @State private var leftPane: PinkhaSourceComparisonPane
+    @State private var rightPane: PinkhaSourceComparisonPane
     @State private var leftVisibleSegment: String?
     @State private var rightVisibleSegment: String?
     @State private var synchronizesScroll = false
-    @State private var error: Error?
-    @State private var isLoading = false
-    @State private var retryGeneration = 0
-    @State private var loadedRequestID: String?
+    @State private var navigationError: Error?
+    @State private var leftRetryGeneration = 0
+    @State private var rightRetryGeneration = 0
 
     init(sources: [PinkhaCollectedSource], repository: TorahInspectorRepository,
          openSource: @escaping (TorahInspectorSelection) -> Void) {
         self.sources = sources
-        self.repository = repository
         self.openSource = openSource
         _leftID = State(initialValue: sources.first?.id)
         _rightID = State(initialValue: sources.dropFirst().first?.id)
+        _leftPane = State(initialValue: PinkhaSourceComparisonPane(repository: repository))
+        _rightPane = State(initialValue: PinkhaSourceComparisonPane(repository: repository))
     }
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
     private var left: PinkhaCollectedSource? { sources.first { $0.id == leftID } }
     private var right: PinkhaCollectedSource? { sources.first { $0.id == rightID } }
-    private var requestID: String {
-        "\(leftID?.uuidString ?? "")|\(rightID?.uuidString ?? "")|\(retryGeneration)"
+    private var leftRequestID: String { "\(leftID?.uuidString ?? "")|\(leftRetryGeneration)" }
+    private var rightRequestID: String { "\(rightID?.uuidString ?? "")|\(rightRetryGeneration)" }
+    private var leftDocument: TorahTextDocument? {
+        leftPane.sourceID == leftID ? leftPane.document : nil
+    }
+    private var rightDocument: TorahTextDocument? {
+        rightPane.sourceID == rightID ? rightPane.document : nil
     }
     private var hasAlignedSegments: Bool {
         guard let leftDocument, let rightDocument,
@@ -53,25 +57,32 @@ struct PinkhaSourceComparisonView: View {
                     sourcePicker(selection: $rightID, label: tr("מקור שני", "Second source"))
                 }
                 .padding()
-                if isLoading { ProgressView().padding() }
-                if let error {
+                if let navigationError {
                     VStack {
-                        Text(PinkhaResearchErrorText.message(error, hebrew: he))
-                        Button(tr("נסה שוב", "Retry")) { retryGeneration += 1 }
+                        Text(PinkhaResearchErrorText.message(navigationError, hebrew: he))
+                        Button(tr("סגירה", "Dismiss")) { self.navigationError = nil }
                     }.padding()
                 }
                 GeometryReader { geometry in
                     if geometry.size.width >= 700 {
                         HStack(spacing: 0) {
-                            pane(document: leftDocument, source: left, visible: $leftVisibleSegment)
+                            pane(state: leftPane, source: left, visible: $leftVisibleSegment, id: "first") {
+                                leftRetryGeneration += 1
+                            }
                             Divider()
-                            pane(document: rightDocument, source: right, visible: $rightVisibleSegment)
+                            pane(state: rightPane, source: right, visible: $rightVisibleSegment, id: "second") {
+                                rightRetryGeneration += 1
+                            }
                         }
                     } else {
                         VStack(spacing: 0) {
-                            pane(document: leftDocument, source: left, visible: $leftVisibleSegment)
+                            pane(state: leftPane, source: left, visible: $leftVisibleSegment, id: "first") {
+                                leftRetryGeneration += 1
+                            }
                             Divider()
-                            pane(document: rightDocument, source: right, visible: $rightVisibleSegment)
+                            pane(state: rightPane, source: right, visible: $rightVisibleSegment, id: "second") {
+                                rightRetryGeneration += 1
+                            }
                         }
                     }
                 }
@@ -88,7 +99,16 @@ struct PinkhaSourceComparisonView: View {
                         .accessibilityLabel(tr("גלילה מתואמת", "Synchronized scrolling"))
                 }
             }
-            .task(id: requestID) { await load() }
+            // Tasks live outside the adaptive layout so rotation does not refetch.
+            .task(id: leftRequestID) { await loadLeft() }
+            .task(id: rightRequestID) { await loadRight() }
+            .onDisappear {
+                leftPane.invalidate()
+                rightPane.invalidate()
+            }
+            .onChange(of: hasAlignedSegments) { _, aligned in
+                if !aligned { synchronizesScroll = false }
+            }
             .onChange(of: leftVisibleSegment) { _, id in
                 if synchronizesScroll, let id, rightDocument?.segments.contains(where: { $0.id == id }) == true,
                    rightVisibleSegment != id { rightVisibleSegment = id }
@@ -112,12 +132,13 @@ struct PinkhaSourceComparisonView: View {
     }
 
     @ViewBuilder
-    private func pane(document: TorahTextDocument?, source: PinkhaCollectedSource?,
-                      visible: Binding<String?>) -> some View {
+    private func pane(state: PinkhaSourceComparisonPane, source: PinkhaCollectedSource?,
+                      visible: Binding<String?>, id: String, retry: @escaping () -> Void) -> some View {
+        let document = state.sourceID == source?.id ? state.document : nil
         if let document {
             VStack(alignment: .leading, spacing: 8) {
                 Button {
-                    open(document: document, source: source, segmentRef: visible.wrappedValue)
+                    open(document: document, pane: state, source: source, segmentRef: visible.wrappedValue)
                 } label: {
                     AnytypeText(he ? document.hebrewRef ?? document.canonicalRef : document.canonicalRef,
                                 style: .uxTitle2Semibold)
@@ -151,7 +172,7 @@ struct PinkhaSourceComparisonView: View {
                             .id(segment.id)
                             .contextMenu {
                                 Button(tr("פתיחת קטע", "Open segment")) {
-                                    open(document: document, source: source, segmentRef: segment.canonicalRef)
+                                    open(document: document, pane: state, source: source, segmentRef: segment.canonicalRef)
                                 }
                             }
                         }
@@ -164,56 +185,62 @@ struct PinkhaSourceComparisonView: View {
             }
             .padding(.vertical)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if let source {
+            VStack(spacing: 12) {
+                AnytypeText(source.title(prefersHebrew: he), style: .uxTitle2Semibold)
+                if state.sourceID != source.id || state.isLoading {
+                    ProgressView(tr("טוען מקור", "Loading source"))
+                        .accessibilityIdentifier("pinkha-source-comparison-\(id)-loading")
+                } else if let error = state.error {
+                    Text(PinkhaResearchErrorText.message(error, hebrew: he))
+                        .accessibilityIdentifier("pinkha-source-comparison-\(id)-error")
+                    Button(tr("נסה שוב", "Retry"), action: retry)
+                        .accessibilityLabel("\(tr("נסה שוב", "Retry")): \(source.title(prefersHebrew: he))")
+                        .accessibilityIdentifier("pinkha-source-comparison-\(id)-retry")
+                }
+            }
+            .padding()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityHidden(true)
         }
     }
 
-    private func load() async {
-        guard let left, let right else { return }
-        let generation = requestID
-        isLoading = true
-        loadedRequestID = nil
-        error = nil
-        leftDocument = nil
-        rightDocument = nil
-        defer { if requestID == generation { isLoading = false } }
-        do {
-            // The original repository coalesces identical references across both panes.
-            async let first = document(for: left)
-            async let second = document(for: right)
-            let documents = try await (first, second)
-            try Task.checkCancellation()
-            guard requestID == generation else { return }
-            leftDocument = documents.0
-            rightDocument = documents.1
-            loadedRequestID = generation
-            leftVisibleSegment = left.excerpt?.canonicalRef ?? documents.0.segments.first?.id
-            rightVisibleSegment = right.excerpt?.canonicalRef ?? documents.1.segments.first?.id
-            if !hasAlignedSegments { synchronizesScroll = false }
-        } catch is CancellationError {
-        } catch {
-            guard requestID == generation else { return }
-            self.error = error
-        }
+    private func loadLeft() async {
+        let request = leftRequestID
+        let source = left
+        navigationError = nil
+        leftVisibleSegment = nil
+        await leftPane.load(source)
+        guard !Task.isCancelled, leftRequestID == request,
+              leftPane.sourceID == source?.id else { return }
+        leftVisibleSegment = source?.excerpt?.canonicalRef ?? leftPane.document?.segments.first?.id
     }
 
-    private func open(document: TorahTextDocument, source: PinkhaCollectedSource?,
-                      segmentRef: String?) {
+    private func loadRight() async {
+        let request = rightRequestID
+        let source = right
+        navigationError = nil
+        rightVisibleSegment = nil
+        await rightPane.load(source)
+        guard !Task.isCancelled, rightRequestID == request,
+              rightPane.sourceID == source?.id else { return }
+        rightVisibleSegment = source?.excerpt?.canonicalRef ?? rightPane.document?.segments.first?.id
+    }
+
+    private func open(document: TorahTextDocument, pane: PinkhaSourceComparisonPane,
+                      source: PinkhaCollectedSource?, segmentRef: String?) {
         do {
-            guard loadedRequestID == requestID, let source else {
+            let currentID = pane === leftPane ? leftID : rightID
+            guard let source, currentID == source.id, pane.sourceID == source.id,
+                  pane.document == document, !pane.isLoading else {
                 throw PinkhaResearchError.missingItem
             }
             let selection = try source.readingSelection(document: document,
                                                        preferredSegmentRef: segmentRef)
             openSource(selection)
             dismiss()
-        } catch { self.error = error }
-    }
-
-    private func document(for source: PinkhaCollectedSource) async throws -> TorahTextDocument {
-        if let captured = source.capturedDocument { return captured }
-        return try await repository.document(for: source.selection)
+        } catch { navigationError = error }
     }
 }
