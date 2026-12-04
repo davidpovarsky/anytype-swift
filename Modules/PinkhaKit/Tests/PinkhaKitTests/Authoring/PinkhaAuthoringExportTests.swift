@@ -209,7 +209,8 @@ final class PinkhaAuthoringExportTests: XCTestCase {
         let text = Array(repeating: "פסקה שָׁלוֹם ובְּרָכָה. English עיון בסוגיה.", count: 300).joined(separator: " ")
         let value = snapshot(try [.init(id: "long-native-paragraph", text: .init(text: text))])
         do {
-            let pdf = try XCTUnwrap(PDFDocument(data: PinkhaPDFExport.data(for: value)))
+            let bytes = try PinkhaPDFExport.data(for: value)
+            let pdf = try XCTUnwrap(PDFDocument(data: bytes))
             let extracted = try XCTUnwrap(pdf.string)
             XCTAssertTrue(extracted.contains("פסקה"), "A native paragraph must retain Hebrew order when the platform accepts it")
         } catch PinkhaDocumentExportError.unsupportedBlock(let reason) {

@@ -152,10 +152,12 @@ public enum PinkhaPDFExport {
                     shift += String(entry.number).utf16.count
                 }
                 for entry in matching.reversed() {
-                    let marker = NSAttributedString(string: String(entry.number), attributes: [
-                        fontKey: font(size: 8), .baselineOffset: 5,
-                        colorKey: CGColor(gray: 0, alpha: 1)
-                    ])
+                    let position = prefix + entry.referenceUTF16Offset
+                    var attributes = text.attributes(at: min(position, text.length - 1), effectiveRange: nil)
+                    attributes[fontKey] = font(size: 8)
+                    attributes[.baselineOffset] = 5
+                    attributes[.link] = nil
+                    let marker = NSAttributedString(string: String(entry.number), attributes: attributes)
                     text.insert(marker, at: prefix + entry.referenceUTF16Offset)
                 }
                 body.append(text)
@@ -256,7 +258,6 @@ public enum PinkhaPDFExport {
             }
             let rtl = block.direction.isRightToLeft(locale: snapshot.locale)
             let paragraph = paragraphStyle(rtl: rtl, alignment: block.alignment, footnote: footnote, quote: block.style == .quote)
-            let directions = [NSNumber(value: rtl ? CTWritingDirection.rightToLeft.rawValue : CTWritingDirection.leftToRight.rawValue)]
             let prefix = listPrefix(block.style)
             let baseStyles: PinkhaAuthoringInlineStyle
             switch block.style {
@@ -266,7 +267,7 @@ public enum PinkhaPDFExport {
             default: baseStyles = []
             }
             let text = NSMutableAttributedString(string: prefix + block.text.text, attributes: [
-                fontKey: font(size: size, styles: baseStyles), paragraphKey: paragraph, writingDirectionKey: directions,
+                fontKey: font(size: size, styles: baseStyles), paragraphKey: paragraph,
                 colorKey: CGColor(gray: 0, alpha: 1)
             ])
             var boundaries = Set([0, block.text.text.utf16.count])
@@ -286,9 +287,9 @@ public enum PinkhaPDFExport {
             }
             if !block.citations.isEmpty {
                 let citations = block.citations.map { TorahAssociationDisplayFormatter.label(for: $0, locale: snapshot.locale, style: snapshot.citationStyle) }.joined(separator: "; ")
-                text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph, writingDirectionKey: directions]))
+                text.append(NSAttributedString(string: " (\(citations))", attributes: [fontKey: font(size: size, styles: [.italic]), paragraphKey: paragraph]))
             }
-            text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph, writingDirectionKey: directions]))
+            text.append(NSAttributedString(string: "\n", attributes: [fontKey: font(size: size), paragraphKey: paragraph]))
             return text
         }
 
@@ -391,7 +392,6 @@ public enum PinkhaPDFExport {
     private static let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
     private static let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
     private static let paragraphKey = NSAttributedString.Key(kCTParagraphStyleAttributeName as String)
-    private static let writingDirectionKey = NSAttributedString.Key(kCTWritingDirectionAttributeName as String)
 
     private static func font(size: CGFloat, styles: PinkhaAuthoringInlineStyle = []) -> CTFont {
         // Helvetica's native Hebrew fallback preserves pointed-word geometry
