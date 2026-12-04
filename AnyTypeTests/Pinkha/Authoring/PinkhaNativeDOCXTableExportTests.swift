@@ -192,6 +192,68 @@ final class PinkhaNativeDOCXTableExportTests: XCTestCase {
         }
     }
 
+    func testAdjacentOriginalTablesStaySeparateInDocumentAndFootnote() async throws {
+        func matrix(_ id: String, _ cellID: String) -> PinkhaAuthoringTable {
+            .init(columnIDs: [id + "-column"], rows: [
+                .init(id: id + "-row", isHeader: false, cellBlockIDs: [cellID])
+            ])
+        }
+        let anchor = try PinkhaSemanticTextAnchor(spaceID: "table-space", objectID: "table-document",
+            id: UUID(uuidString: "00000000-0000-0000-0000-000000000083")!)
+        let referenceText = "ראשית"
+        let reference = try PinkhaSemanticText(text: referenceText).capturing(anchor,
+            range: .init(location: 0, length: (referenceText as NSString).length)).after
+        let blocks: [PinkhaAuthoringBlock] = [
+            .init(id: "reference", text: reference),
+            try root("body-first", matrix("body-first", "body-cell-first")),
+            try cell("body-cell-first", "טבלה ראשונה", direction: .rightToLeft),
+            try root("body-second", matrix("body-second", "body-cell-second")),
+            try cell("body-cell-second", "Second table", direction: .leftToRight),
+            try cell("between", "פסקה מקורית בין טבלאות", direction: .rightToLeft),
+            try root("body-third", matrix("body-third", "body-cell-third")),
+            try cell("body-cell-third", "טבלה שלישית", direction: .rightToLeft),
+            .init(id: "note-root", text: try .init(text: "הקדמת הערה"),
+                  children: ["note-first", "note-second"], footnoteAnchor: anchor),
+            try root("note-first", matrix("note-first", "note-cell-first")),
+            try cell("note-cell-first", "הערה א", direction: .rightToLeft),
+            try root("note-second", matrix("note-second", "note-cell-second")),
+            try cell("note-cell-second", "Note B", direction: .leftToRight)
+        ]
+        let value = snapshot(blocks)
+        let parts = try await verified(value, name: "adjacent-original-tables")
+        let document = try xml(try XCTUnwrap(parts["word/document.xml"]))
+        let body = try XCTUnwrap(document.descendants("w:body").first)
+        XCTAssertEqual(body.children.map(\.name),
+                       ["w:p", "w:tbl", "w:p", "w:tbl", "w:p", "w:tbl", "w:sectPr"],
+                       "Word merges adjacent same-style tables unless an intervening paragraph separates them")
+        XCTAssertEqual(body.descendants("w:tbl").map(\.wordText),
+                       ["טבלה ראשונה", "Second table", "טבלה שלישית"])
+        XCTAssertEqual(body.wordText, referenceText + "טבלה ראשונהSecond tableפסקה מקורית בין טבלאותטבלה שלישית")
+        XCTAssertEqual(body.descendants("w:footnoteReference").map { $0.attributes["w:id"] }, ["1"])
+        if body.children.map(\.name) == ["w:p", "w:tbl", "w:p", "w:tbl", "w:p", "w:tbl", "w:sectPr"] {
+            XCTAssertEqual(body.children[2].wordText, "")
+            XCTAssertTrue(body.children[2].descendants("w:r").isEmpty,
+                          "The structural separator must not fabricate source text")
+            XCTAssertEqual(body.children[4].wordText, "פסקה מקורית בין טבלאות")
+        }
+
+        let footnotes = try xml(try XCTUnwrap(parts["word/footnotes.xml"]))
+        let note = try XCTUnwrap(footnotes.descendants("w:footnote").first { $0.attributes["w:id"] == "1" })
+        XCTAssertEqual(note.children.map(\.name), ["w:p", "w:tbl", "w:p", "w:tbl"],
+                       "Independent original tables remain separate inside a single native footnote")
+        XCTAssertEqual(note.descendants("w:tbl").map(\.wordText), ["הערה א", "Note B"])
+        XCTAssertEqual(note.wordText, " הקדמת הערההערה אNote B")
+        XCTAssertEqual(note.descendants("w:footnoteRef").count, 1)
+        if note.children.map(\.name) == ["w:p", "w:tbl", "w:p", "w:tbl"] {
+            XCTAssertEqual(note.children[2].wordText, "")
+            XCTAssertTrue(note.children[2].descendants("w:r").isEmpty)
+        }
+        let provenance = try xml(try XCTUnwrap(parts["customXml/item1.xml"]))
+        XCTAssertEqual(provenance.descendants("block").compactMap { $0.attributes["id"] },
+                       blocks.map(\.id), "Structural separators are not invented native blocks")
+        XCTAssertEqual(provenance.descendants("table").count, 5)
+    }
+
     private func snapshot(_ blocks: [PinkhaAuthoringBlock], locale: String = "he-IL") -> PinkhaDocumentExportSnapshot {
         .init(spaceID: "table-space", objectID: "table-document", title: "",
               localeIdentifier: locale, blocks: blocks)
