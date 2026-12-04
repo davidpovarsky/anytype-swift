@@ -1,0 +1,45 @@
+{
+  "startedUTC": "2026-12-04T03:58:31.341395+00:00",
+  "deviceUDID": "A46DD32D-882E-459A-940A-8F403B43053D",
+  "scope": "Appearance change only on this owned stock reference Simulator",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "ui",
+        "A46DD32D-882E-459A-940A-8F403B43053D",
+        "appearance"
+      ],
+      "exitCode": 0,
+      "stdout": "light\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "ui",
+        "A46DD32D-882E-459A-940A-8F403B43053D",
+        "appearance",
+        "dark"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "ui",
+        "A46DD32D-882E-459A-940A-8F403B43053D",
+        "appearance"
+      ],
+      "exitCode": 0,
+      "stdout": "dark\n",
+      "stderr": ""
+    }
+  ],
+  "finishedUTC": "2026-12-04T03:58:31.968747+00:00"
+}

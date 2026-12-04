@@ -1,0 +1,770 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/TestProducts/stock-842c4dd520174379adfdca11ea3e6b7d.xctestrun -destination "platform=iOS Simulator,id=A46DD32D-882E-459A-940A-8F403B43053D" -destination-timeout 90 -jobs 1 -parallel-testing-enabled NO -resultBundlePath /Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/evidence/stock-842c4dd520174379adfdca11ea3e6b7d.xcresult "-only-testing:StockReferenceUITests/StockReferenceUITests/testInteractiveSession" test-without-building
+
+Writing result bundle at path:
+	/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/evidence/stock-842c4dd520174379adfdca11ea3e6b7d.xcresult
+
+2026-12-04 04:46:48.255808+0100 StockReferenceUITests-Runner[61279:2882965] [Default] Running tests...
+2026-12-04 04:46:48.312092+0100 StockReferenceUITests-Runner[61279:2882965] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+objc[61279]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x102bd4398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1060c0310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-04 04:46:55.346.
+Test Suite 'StockReferenceUITests.xctest' started at 2026-12-04 04:46:55.349.
+Test Suite 'StockReferenceUITests' started at 2026-12-04 04:46:55.349.
+Test Case '-[StockReferenceUITests.StockReferenceUITests testInteractiveSession]' started.
+    t =     0.02s Start Test at 2026-12-04 04:46:55.370
+    t =     0.45s Set Up
+    t =     0.46s Open io.anytype.app.dev
+    t =     0.46s     Launch io.anytype.app.dev
+    t =     0.67s         Setting up automation session
+    t =     3.30s         Wait for io.anytype.app.dev to idle
+    t =     9.15s Wait for io.anytype.app.dev to become Running Foreground
+STOCK_REFERENCE_SESSION_READY /Users/m1/Library/Developer/CoreSimulator/Devices/A46DD32D-882E-459A-940A-8F403B43053D/data/Containers/Data/Application/104103CF-D6A7-44EE-972F-9B00F4B1691B/Documents/StockReferenceSession-stock-842c4dd520174379adfdca11ea3e6b7d
+STOCK_REFERENCE_SESSION_ACTION 000-welcome inspect
+    t =    41.71s Find the Application 'io.anytype.app.dev'
+    t =    41.82s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    41.87s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    41.89s Find the Application 'io.anytype.app.dev'
+    t =    42.03s Added attachment named 'official-ipad-welcome'
+STOCK_REFERENCE_SESSION_COMPLETED 000-welcome
+STOCK_REFERENCE_SESSION_ACTION 001-open-network tap
+    t =    49.88s Waiting 20.0s for Button (Element at index 0) to exist
+    t =    50.95s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =    50.95s         Checking existence of `Button (Element at index 0)`
+    t =    50.97s Find the Button (Element at index 0)
+    t =    51.03s Tap "x24/Space settings" Button
+    t =    51.03s     Wait for io.anytype.app.dev to idle
+    t =    51.03s     Find the "x24/Space settings" Button
+    t =    51.04s     Check for interrupting elements affecting "x24/Space settings" Button
+    t =    51.10s         Wait for com.apple.springboard to idle
+    t =    51.25s     Synthesize event
+    t =    51.67s     Wait for io.anytype.app.dev to idle
+    t =    52.20s Find the Application 'io.anytype.app.dev'
+    t =    52.23s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    52.32s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    52.34s Find the Application 'io.anytype.app.dev'
+    t =    52.47s Added attachment named 'official-ipad-network-settings'
+STOCK_REFERENCE_SESSION_COMPLETED 001-open-network
+STOCK_REFERENCE_SESSION_ACTION 002-local-only-alert tap
+    t =    57.90s Waiting 20.0s for Button (Element at index 0) to exist
+    t =    58.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =    58.98s         Checking existence of `Button (Element at index 0)`
+    t =    59.03s Find the Button (Element at index 0)
+    t =    59.06s Tap "Local-only" Button
+    t =    59.06s     Wait for io.anytype.app.dev to idle
+    t =    59.06s     Find the "Local-only" Button
+    t =    59.08s     Check for interrupting elements affecting "Local-only" Button
+    t =    59.10s         Wait for com.apple.springboard to idle
+    t =    59.11s     Synthesize event
+    t =    59.41s     Wait for io.anytype.app.dev to idle
+    t =    59.79s Find the Application 'io.anytype.app.dev'
+    t =    59.83s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    59.91s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    59.94s Find the Application 'io.anytype.app.dev'
+    t =    60.08s Added attachment named 'official-ipad-local-only-confirmation'
+STOCK_REFERENCE_SESSION_COMPLETED 002-local-only-alert
+STOCK_REFERENCE_SESSION_ACTION 003-confirm-local-only tap
+    t =    68.30s Waiting 20.0s for Button (Element at index 0) to exist
+    t =    69.38s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =    69.38s         Checking existence of `Button (Element at index 0)`
+    t =    69.53s Find the Button (Element at index 0)
+    t =    69.59s Tap "Yes, I accept risks" Button
+    t =    69.59s     Wait for io.anytype.app.dev to idle
+    t =    69.59s     Find the "Yes, I accept risks" Button
+    t =    69.61s     Check for interrupting elements affecting "Yes, I accept risks" Button
+    t =    69.72s         Wait for com.apple.springboard to idle
+    t =    69.81s     Synthesize event
+    t =    70.12s     Wait for io.anytype.app.dev to idle
+    t =    70.18s Find the Application 'io.anytype.app.dev'
+    t =    70.21s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    70.31s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    70.33s Find the Application 'io.anytype.app.dev'
+    t =    70.52s Added attachment named 'official-ipad-selected-local-network'
+STOCK_REFERENCE_SESSION_COMPLETED 003-confirm-local-only
+STOCK_REFERENCE_SESSION_ACTION 004-dismiss-network drag
+    t =    80.25s Press Application 'io.anytype.app.dev'[0.50, 0.23] for 0.1 seconds, then drag to Application 'io.anytype.app.dev'[0.50, 0.82] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    80.25s     Wait for io.anytype.app.dev to idle
+    t =    80.25s     Find the Application 'io.anytype.app.dev'
+    t =    80.27s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =    80.29s         Wait for com.apple.springboard to idle
+    t =    80.30s     Synthesize event
+    t =    80.30s         Find the Application 'io.anytype.app.dev'
+    t =    80.31s         Find the Application 'io.anytype.app.dev'
+    t =    80.33s         Find the Application 'io.anytype.app.dev'
+    t =    80.34s         Find the Application 'io.anytype.app.dev'
+    t =    80.35s         Find the Application 'io.anytype.app.dev'
+    t =    82.12s     Wait for io.anytype.app.dev to idle
+    t =    82.54s Find the Application 'io.anytype.app.dev'
+    t =    82.59s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    82.63s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =    82.65s Find the Application 'io.anytype.app.dev'
+    t =    82.76s Added attachment named 'official-ipad-network-sheet-dismiss'
+STOCK_REFERENCE_SESSION_COMPLETED 004-dismiss-network
+STOCK_REFERENCE_SESSION_ACTION 005-new-local-account tap
+    t =    91.69s Waiting 20.0s for Button (Element at index 0) to exist
+    t =    92.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =    92.77s         Checking existence of `Button (Element at index 0)`
+    t =    92.80s Find the Button (Element at index 0)
+    t =    92.82s Tap "I am new here" Button
+    t =    92.82s     Wait for io.anytype.app.dev to idle
+    t =    92.83s     Find the "I am new here" Button
+    t =    92.84s     Check for interrupting elements affecting "I am new here" Button
+    t =    92.85s         Wait for com.apple.springboard to idle
+    t =    92.87s     Synthesize event
+    t =    93.17s     Wait for io.anytype.app.dev to idle
+    t =    93.17s Waiting 30.0s for Any (First Match) to exist
+    t =    94.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    94.25s         Checking existence of `Any (First Match)`
+    t =    94.26s         Capturing element debug description
+    t =    95.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    95.22s         Checking existence of `Any (First Match)`
+    t =    95.25s Find the Application 'io.anytype.app.dev'
+STOCK_REFERENCE_SESSION_COMPLETED 005-new-local-account
+STOCK_REFERENCE_SESSION_ACTION 006-skip-key-display tap
+    t =   103.13s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   104.21s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   104.21s         Checking existence of `Button (Element at index 0)`
+    t =   104.23s Find the Button (Element at index 0)
+    t =   104.25s Tap "Not now" Button
+    t =   104.25s     Wait for io.anytype.app.dev to idle
+    t =   104.25s     Find the "Not now" Button
+    t =   104.26s     Check for interrupting elements affecting "Not now" Button
+    t =   104.27s         Wait for com.apple.springboard to idle
+    t =   104.29s     Synthesize event
+    t =   104.58s     Wait for io.anytype.app.dev to idle
+    t =   104.58s Find the Application 'io.anytype.app.dev'
+STOCK_REFERENCE_SESSION_COMPLETED 006-skip-key-display
+STOCK_REFERENCE_SESSION_ACTION 007-persona inspect
+    t =   116.29s Find the Application 'io.anytype.app.dev'
+    t =   116.31s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   116.40s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   116.42s Find the Application 'io.anytype.app.dev'
+    t =   116.54s Added attachment named 'official-ipad-persona'
+STOCK_REFERENCE_SESSION_COMPLETED 007-persona
+STOCK_REFERENCE_SESSION_ACTION 008-skip-persona tap
+    t =   123.53s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   124.60s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   124.60s         Checking existence of `Button (Element at index 0)`
+    t =   124.63s Find the Button (Element at index 0)
+    t =   124.66s Tap "Skip" Button
+    t =   124.66s     Wait for io.anytype.app.dev to idle
+    t =   124.66s     Find the "Skip" Button
+    t =   124.73s     Check for interrupting elements affecting "Skip" Button
+    t =   124.77s         Wait for com.apple.springboard to idle
+    t =   124.81s     Synthesize event
+    t =   125.16s     Wait for io.anytype.app.dev to idle
+    t =   125.16s Find the Application 'io.anytype.app.dev'
+    t =   125.21s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   125.49s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   125.55s Find the Application 'io.anytype.app.dev'
+    t =   125.71s Added attachment named 'official-ipad-use-case'
+STOCK_REFERENCE_SESSION_COMPLETED 008-skip-persona
+STOCK_REFERENCE_SESSION_ACTION 009-skip-use-case tap
+    t =   132.67s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   133.75s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   133.75s         Checking existence of `Button (Element at index 0)`
+    t =   133.78s Find the Button (Element at index 0)
+    t =   133.82s Tap "Skip" Button
+    t =   133.82s     Wait for io.anytype.app.dev to idle
+    t =   133.82s     Find the "Skip" Button
+    t =   133.83s     Check for interrupting elements affecting "Skip" Button
+    t =   133.89s         Wait for com.apple.springboard to idle
+    t =   133.93s     Synthesize event
+    t =   134.24s     Wait for io.anytype.app.dev to idle
+    t =   134.60s Find the Application 'io.anytype.app.dev'
+    t =   134.61s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   135.17s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   135.20s Find the Application 'io.anytype.app.dev'
+    t =   135.33s Added attachment named 'official-ipad-first-home'
+STOCK_REFERENCE_SESSION_COMPLETED 009-skip-use-case
+STOCK_REFERENCE_SESSION_ACTION 010-open-first-space tapPoint
+    t =   143.67s Tap Application 'io.anytype.app.dev'[0.25, 0.15]
+    t =   143.68s     Wait for io.anytype.app.dev to idle
+    t =   143.68s     Find the Application 'io.anytype.app.dev'
+    t =   143.69s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   143.71s         Wait for com.apple.springboard to idle
+    t =   143.73s     Synthesize event
+    t =   143.73s         Find the Application 'io.anytype.app.dev'
+    t =   143.74s         Find the Application 'io.anytype.app.dev'
+    t =   143.76s         Find the Application 'io.anytype.app.dev'
+    t =   144.06s     Wait for io.anytype.app.dev to idle
+    t =   144.78s Find the Application 'io.anytype.app.dev'
+    t =   144.83s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   146.15s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   146.29s Find the Application 'io.anytype.app.dev'
+    t =   146.47s Added attachment named 'official-ipad-original-space-home'
+STOCK_REFERENCE_SESSION_COMPLETED 010-open-first-space
+STOCK_REFERENCE_SESSION_ACTION 011-create-object tap
+    t =   167.47s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   168.55s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   168.55s         Checking existence of `Button (Element at index 0)`
+    t =   168.64s Find the Button (Element at index 0)
+    t =   168.72s Tap "x32/Island/create" Button
+    t =   168.72s     Wait for io.anytype.app.dev to idle
+    t =   168.72s     Find the "x32/Island/create" Button
+    t =   168.79s     Check for interrupting elements affecting "x32/Island/create" Button
+    t =   168.86s         Wait for com.apple.springboard to idle
+    t =   168.88s     Synthesize event
+    t =   169.18s     Wait for io.anytype.app.dev to idle
+    t =   170.41s Find the Application 'io.anytype.app.dev'
+    t =   170.49s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   171.15s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   171.30s Find the Application 'io.anytype.app.dev'
+    t =   171.48s Added attachment named 'official-ipad-object-types'
+STOCK_REFERENCE_SESSION_COMPLETED 011-create-object
+STOCK_REFERENCE_SESSION_ACTION 012-new-page tap
+    t =   178.74s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   179.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   179.82s         Checking existence of `Button (Element at index 0)`
+    t =   179.92s Find the Button (Element at index 0)
+    t =   180.01s Tap "doc.text" Button
+    t =   180.01s     Wait for io.anytype.app.dev to idle
+    t =   180.01s     Find the "doc.text" Button
+    t =   180.08s     Check for interrupting elements affecting "doc.text" Button
+    t =   180.15s         Wait for com.apple.springboard to idle
+    t =   180.17s     Synthesize event
+    t =   180.46s     Wait for io.anytype.app.dev to idle
+    t =   181.86s Find the Application 'io.anytype.app.dev'
+    t =   182.03s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   182.45s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   182.51s Find the Application 'io.anytype.app.dev'
+    t =   182.65s Added attachment named 'official-ipad-new-page'
+STOCK_REFERENCE_SESSION_COMPLETED 012-new-page
+STOCK_REFERENCE_SESSION_ACTION 013-type-title typeFocused
+    t =   190.81s Type 'Pinkha iPad Refere...' into Application 'io.anytype.app.dev'
+    t =   190.81s     Wait for io.anytype.app.dev to idle
+    t =   190.81s     Find the Application 'io.anytype.app.dev'
+    t =   190.87s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   190.90s         Wait for com.apple.springboard to idle
+    t =   190.95s     Synthesize event
+    t =   190.96s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   191.54s     Wait for io.anytype.app.dev to idle
+    t =   191.54s Find the Application 'io.anytype.app.dev'
+    t =   191.57s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   191.84s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   191.90s Find the Application 'io.anytype.app.dev'
+    t =   192.05s Added attachment named 'official-ipad-title'
+STOCK_REFERENCE_SESSION_COMPLETED 013-type-title
+STOCK_REFERENCE_SESSION_ACTION 014-return-to-body typeFocused
+    t =   200.15s Type '
+' into Application 'io.anytype.app.dev'
+    t =   200.15s     Wait for io.anytype.app.dev to idle
+    t =   200.16s     Find the Application 'io.anytype.app.dev'
+    t =   200.20s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   200.24s         Wait for com.apple.springboard to idle
+    t =   200.26s     Synthesize event
+    t =   200.27s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   200.51s     Wait for io.anytype.app.dev to idle
+    t =   200.62s Find the Application 'io.anytype.app.dev'
+    t =   200.65s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   200.98s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   201.05s Find the Application 'io.anytype.app.dev'
+    t =   201.20s Added attachment named 'official-ipad-native-return'
+STOCK_REFERENCE_SESSION_COMPLETED 014-return-to-body
+STOCK_REFERENCE_SESSION_ACTION 015-type-hebrew typeFocused
+    t =   215.81s Type 'שָׁלוֹם עולם 👩🏽‍💻...' into Application 'io.anytype.app.dev'
+    t =   215.81s     Wait for io.anytype.app.dev to idle
+    t =   215.82s     Find the Application 'io.anytype.app.dev'
+    t =   215.85s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   215.88s         Wait for com.apple.springboard to idle
+    t =   215.90s     Synthesize event
+    t =   215.91s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   216.56s     Wait for io.anytype.app.dev to idle
+    t =   216.56s Find the Application 'io.anytype.app.dev'
+    t =   216.59s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   216.89s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   216.96s Find the Application 'io.anytype.app.dev'
+    t =   217.11s Added attachment named 'official-ipad-hebrew-native-body'
+STOCK_REFERENCE_SESSION_COMPLETED 015-type-hebrew
+STOCK_REFERENCE_SESSION_ACTION 016-return-second-block typeFocused
+    t =   233.49s Type '
+' into Application 'io.anytype.app.dev'
+    t =   233.49s     Wait for io.anytype.app.dev to idle
+    t =   233.49s     Find the Application 'io.anytype.app.dev'
+    t =   233.52s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   233.56s         Wait for com.apple.springboard to idle
+    t =   233.58s     Synthesize event
+    t =   233.58s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   233.83s     Wait for io.anytype.app.dev to idle
+    t =   234.06s Find the Application 'io.anytype.app.dev'
+    t =   234.10s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   234.45s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   234.52s Find the Application 'io.anytype.app.dev'
+    t =   234.68s Added attachment named 'official-ipad-second-native-block'
+STOCK_REFERENCE_SESSION_COMPLETED 016-return-second-block
+STOCK_REFERENCE_SESSION_ACTION 017-type-english typeFocused
+    t =   245.75s Type 'English block 123 ...' into Application 'io.anytype.app.dev'
+    t =   245.86s     Wait for io.anytype.app.dev to idle
+    t =   245.88s     Find the Application 'io.anytype.app.dev'
+    t =   246.30s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   246.49s         Wait for com.apple.springboard to idle
+    t =   246.59s     Synthesize event
+    t =   246.60s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   247.45s     Wait for io.anytype.app.dev to idle
+    t =   247.95s Find the Application 'io.anytype.app.dev'
+    t =   248.01s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   248.37s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   248.45s Find the Application 'io.anytype.app.dev'
+    t =   248.63s Added attachment named 'official-ipad-english-native-body'
+STOCK_REFERENCE_SESSION_COMPLETED 017-type-english
+STOCK_REFERENCE_SESSION_ACTION 018-return-empty-block typeFocused
+    t =   263.29s Type '
+' into Application 'io.anytype.app.dev'
+    t =   263.29s     Wait for io.anytype.app.dev to idle
+    t =   263.30s     Find the Application 'io.anytype.app.dev'
+    t =   263.34s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   263.38s         Wait for com.apple.springboard to idle
+    t =   263.40s     Synthesize event
+    t =   263.40s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   263.65s     Wait for io.anytype.app.dev to idle
+    t =   263.65s Find the Application 'io.anytype.app.dev'
+    t =   263.68s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   264.41s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   264.50s Find the Application 'io.anytype.app.dev'
+    t =   264.67s Added attachment named 'official-ipad-empty-native-block'
+STOCK_REFERENCE_SESSION_COMPLETED 018-return-empty-block
+STOCK_REFERENCE_SESSION_ACTION 019-empty-block-ready inspect
+    t =   273.75s Find the Application 'io.anytype.app.dev'
+    t =   273.80s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   274.14s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   274.22s Find the Application 'io.anytype.app.dev'
+    t =   274.38s Added attachment named 'official-ipad-settled-empty-native-block'
+STOCK_REFERENCE_SESSION_COMPLETED 019-empty-block-ready
+STOCK_REFERENCE_SESSION_ACTION 020-native-backspace typeFocused
+    t =   328.51s Type '' into Application 'io.anytype.app.dev'
+    t =   328.51s     Wait for io.anytype.app.dev to idle
+    t =   328.53s     Find the Application 'io.anytype.app.dev'
+    t =   328.72s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   328.85s         Wait for com.apple.springboard to idle
+    t =   329.00s     Synthesize event
+    t =   329.01s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   329.32s     Wait for io.anytype.app.dev to idle
+    t =   330.08s Find the Application 'io.anytype.app.dev'
+    t =   330.16s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   330.76s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   330.86s Find the Application 'io.anytype.app.dev'
+    t =   331.10s Added attachment named 'official-ipad-native-backspace-after-split'
+STOCK_REFERENCE_SESSION_COMPLETED 020-native-backspace
+STOCK_REFERENCE_SESSION_ACTION 021-open-block-actions tap
+    t =   338.85s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   339.88s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   339.88s         Checking existence of `Button (Element at index 0)`
+    t =   339.95s Find the Button (Element at index 0)
+    t =   340.02s Tap "Actions" Button
+    t =   340.02s     Wait for io.anytype.app.dev to idle
+    t =   340.02s     Find the "Actions" Button
+    t =   340.08s     Check for interrupting elements affecting "Actions" Button
+    t =   340.13s         Wait for com.apple.springboard to idle
+    t =   340.18s     Synthesize event
+    t =   340.50s     Wait for io.anytype.app.dev to idle
+    t =   340.67s Find the Application 'io.anytype.app.dev'
+    t =   340.72s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   341.18s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   341.23s Find the Application 'io.anytype.app.dev'
+    t =   341.38s Added attachment named 'official-ipad-native-block-actions'
+STOCK_REFERENCE_SESSION_COMPLETED 021-open-block-actions
+STOCK_REFERENCE_SESSION_ACTION 022-select-all-blocks tap
+    t =   348.19s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   349.27s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   349.27s         Checking existence of `Button (Element at index 0)`
+    t =   349.30s Find the Button (Element at index 0)
+    t =   349.34s Tap "Select all" Button
+    t =   349.34s     Wait for io.anytype.app.dev to idle
+    t =   349.34s     Find the "Select all" Button
+    t =   349.37s     Check for interrupting elements affecting "Select all" Button
+    t =   349.40s         Wait for com.apple.springboard to idle
+    t =   349.42s     Synthesize event
+    t =   349.72s     Wait for io.anytype.app.dev to idle
+    t =   350.36s Find the Application 'io.anytype.app.dev'
+    t =   350.39s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   350.61s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   350.67s Find the Application 'io.anytype.app.dev'
+    t =   350.81s Added attachment named 'official-ipad-native-block-selection'
+STOCK_REFERENCE_SESSION_COMPLETED 022-select-all-blocks
+STOCK_REFERENCE_SESSION_ACTION 023-copy-native-blocks tap
+    t =   358.45s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   359.47s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   359.48s         Checking existence of `Button (Element at index 0)`
+    t =   359.53s Find the Button (Element at index 0)
+    t =   359.57s Tap "Copy" Button
+    t =   359.57s     Wait for io.anytype.app.dev to idle
+    t =   359.57s     Find the "Copy" Button
+    t =   359.60s     Check for interrupting elements affecting "Copy" Button
+    t =   359.63s         Wait for com.apple.springboard to idle
+    t =   359.65s     Synthesize event
+    t =   359.95s     Wait for io.anytype.app.dev to idle
+    t =   360.33s Find the Application 'io.anytype.app.dev'
+    t =   360.38s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   360.62s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   360.67s Find the Application 'io.anytype.app.dev'
+    t =   360.80s Added attachment named 'official-ipad-native-copy'
+STOCK_REFERENCE_SESSION_COMPLETED 023-copy-native-blocks
+STOCK_REFERENCE_SESSION_ACTION 024-editor-more tap
+    t =   370.19s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   371.20s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   371.21s         Checking existence of `Button (Element at index 0)`
+    t =   371.26s Find the Button (Element at index 0)
+    t =   371.30s Tap "x24/More" Button
+    t =   371.30s     Wait for io.anytype.app.dev to idle
+    t =   371.30s     Find the "x24/More" Button
+    t =   371.33s     Check for interrupting elements affecting "x24/More" Button
+    t =   371.36s         Wait for com.apple.springboard to idle
+    t =   371.37s     Synthesize event
+    t =   371.67s     Wait for io.anytype.app.dev to idle
+    t =   372.95s Find the Application 'io.anytype.app.dev'
+    t =   373.00s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   373.35s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   373.43s Find the Application 'io.anytype.app.dev'
+    t =   373.58s Added attachment named 'official-ipad-original-editor-menu'
+STOCK_REFERENCE_SESSION_COMPLETED 024-editor-more
+STOCK_REFERENCE_SESSION_ACTION 025-original-properties tap
+    t =   382.19s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   383.27s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   383.27s         Checking existence of `Button (Element at index 0)`
+    t =   383.34s Find the Button (Element at index 0)
+    t =   383.40s Tap "Properties" Button
+    t =   383.40s     Wait for io.anytype.app.dev to idle
+    t =   383.40s     Find the "Properties" Button
+    t =   383.44s     Check for interrupting elements affecting "Properties" Button
+    t =   383.48s         Wait for com.apple.springboard to idle
+    t =   383.50s     Synthesize event
+    t =   383.79s     Wait for io.anytype.app.dev to idle
+    t =   385.10s Find the Application 'io.anytype.app.dev'
+    t =   385.16s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   385.44s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   385.50s Find the Application 'io.anytype.app.dev'
+    t =   385.64s Added attachment named 'official-ipad-original-properties-sheet'
+STOCK_REFERENCE_SESSION_COMPLETED 025-original-properties
+STOCK_REFERENCE_SESSION_ACTION 026-property-settings tap
+    t =   392.63s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   393.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   393.70s         Checking existence of `Button (Element at index 0)`
+    t =   393.75s Find the Button (Element at index 0)
+    t =   393.79s Tap "x24/Settings" Button
+    t =   393.79s     Wait for io.anytype.app.dev to idle
+    t =   393.80s     Find the "x24/Settings" Button
+    t =   393.83s     Check for interrupting elements affecting "x24/Settings" Button
+    t =   393.87s         Wait for com.apple.springboard to idle
+    t =   393.88s     Synthesize event
+    t =   394.18s     Wait for io.anytype.app.dev to idle
+    t =   394.54s Find the Application 'io.anytype.app.dev'
+    t =   394.71s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   395.14s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   395.23s Find the Application 'io.anytype.app.dev'
+    t =   395.39s Added attachment named 'official-ipad-property-settings'
+STOCK_REFERENCE_SESSION_COMPLETED 026-property-settings
+STOCK_REFERENCE_SESSION_ACTION 027-add-property tap
+    t =   410.49s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   411.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   411.57s         Checking existence of `Button (Element at index 0)`
+    t =   411.65s Find the Button (Element at index 0)
+    t =   411.71s Tap "x24/Plus" Button
+    t =   411.71s     Wait for io.anytype.app.dev to idle
+    t =   411.72s     Find the "x24/Plus" Button
+    t =   411.77s     Check for interrupting elements affecting "x24/Plus" Button
+    t =   411.82s         Wait for com.apple.springboard to idle
+    t =   411.84s     Synthesize event
+    t =   412.13s     Wait for io.anytype.app.dev to idle
+    t =   412.28s Find the Application 'io.anytype.app.dev'
+    t =   412.35s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   413.02s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   413.16s Find the Application 'io.anytype.app.dev'
+    t =   413.34s Added attachment named 'official-ipad-add-property'
+STOCK_REFERENCE_SESSION_COMPLETED 027-add-property
+STOCK_REFERENCE_SESSION_ACTION 028-text-property-type tap
+    t =   426.99s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   428.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   428.10s         Checking existence of `Button (Element at index 0)`
+    t =   428.41s Find the Button (Element at index 0)
+    t =   428.55s Tap "Text" Button
+    t =   428.55s     Wait for io.anytype.app.dev to idle
+    t =   428.55s     Find the "Text" Button
+    t =   428.63s     Check for interrupting elements affecting "Text" Button
+    t =   428.74s         Wait for com.apple.springboard to idle
+    t =   428.85s     Synthesize event
+    t =   429.16s     Wait for io.anytype.app.dev to idle
+    t =   430.40s Find the Application 'io.anytype.app.dev'
+    t =   430.49s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   431.22s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   431.34s Find the Application 'io.anytype.app.dev'
+    t =   431.57s Added attachment named 'official-ipad-original-text-property'
+STOCK_REFERENCE_SESSION_COMPLETED 028-text-property-type
+STOCK_REFERENCE_SESSION_ACTION 029-name-property type
+    t =   446.55s Waiting 20.0s for TextField (Element at index 1) to exist
+    t =   447.62s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 1)`
+    t =   447.62s         Checking existence of `TextField (Element at index 1)`
+    t =   447.72s Tap TextField (Element at index 1)
+    t =   447.72s     Wait for io.anytype.app.dev to idle
+    t =   447.72s     Find the TextField (Element at index 1)
+    t =   447.80s     Check for interrupting elements affecting "Untitled" TextField
+    t =   447.86s         Wait for com.apple.springboard to idle
+    t =   447.87s     Synthesize event
+    t =   448.17s     Wait for io.anytype.app.dev to idle
+    t =   448.68s Type 'Reference Input' into "Untitled" TextField
+    t =   448.68s     Wait for io.anytype.app.dev to idle
+    t =   448.68s     Find the "Untitled" TextField
+    t =   448.76s     Check for interrupting elements affecting "Untitled" TextField
+    t =   448.84s         Wait for com.apple.springboard to idle
+    t =   448.86s     Synthesize event
+    t =   449.32s     Wait for io.anytype.app.dev to idle
+    t =   449.32s Find the Application 'io.anytype.app.dev'
+    t =   449.39s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   450.05s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   450.19s Find the Application 'io.anytype.app.dev'
+    t =   450.38s Added attachment named 'official-ipad-name-property'
+STOCK_REFERENCE_SESSION_COMPLETED 029-name-property
+STOCK_REFERENCE_SESSION_ACTION 030-create-property tap
+    t =   459.81s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   460.83s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   460.83s         Checking existence of `Button (Element at index 0)`
+    t =   460.94s Find the Button (Element at index 0)
+    t =   461.03s Tap "Create" Button
+    t =   461.03s     Wait for io.anytype.app.dev to idle
+    t =   461.03s     Find the "Create" Button
+    t =   461.11s     Check for interrupting elements affecting "Create" Button
+    t =   461.18s         Wait for com.apple.springboard to idle
+    t =   461.20s     Synthesize event
+    t =   461.50s     Wait for io.anytype.app.dev to idle
+    t =   462.53s Find the Application 'io.anytype.app.dev'
+    t =   462.61s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   463.40s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   463.49s Find the Application 'io.anytype.app.dev'
+    t =   463.65s Added attachment named 'official-ipad-created-native-property'
+STOCK_REFERENCE_SESSION_COMPLETED 030-create-property
+STOCK_REFERENCE_SESSION_ACTION 031-dismiss-property-settings drag
+    t =   477.45s Press Application 'io.anytype.app.dev'[0.50, 0.24] for 0.1 seconds, then drag to Application 'io.anytype.app.dev'[0.50, 0.82] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   477.46s     Wait for io.anytype.app.dev to idle
+    t =   477.46s     Find the Application 'io.anytype.app.dev'
+    t =   477.53s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   477.59s         Wait for com.apple.springboard to idle
+    t =   477.60s     Synthesize event
+    t =   477.60s         Find the Application 'io.anytype.app.dev'
+    t =   477.64s         Find the Application 'io.anytype.app.dev'
+    t =   477.69s         Find the Application 'io.anytype.app.dev'
+    t =   477.73s         Find the Application 'io.anytype.app.dev'
+    t =   477.77s         Find the Application 'io.anytype.app.dev'
+    t =   479.56s     Wait for io.anytype.app.dev to idle
+    t =   479.89s Find the Application 'io.anytype.app.dev'
+    t =   479.94s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   480.22s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   480.28s Find the Application 'io.anytype.app.dev'
+    t =   480.42s Added attachment named 'official-ipad-property-settings-dismiss'
+STOCK_REFERENCE_SESSION_COMPLETED 031-dismiss-property-settings
+STOCK_REFERENCE_SESSION_ACTION 032-open-reference-input tap
+    t =   488.26s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   489.33s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   489.33s         Checking existence of `Button (Element at index 0)`
+    t =   489.38s Find the Button (Element at index 0)
+    t =   489.42s Tap "Enter text" Button
+    t =   489.42s     Wait for io.anytype.app.dev to idle
+    t =   489.42s     Find the "Enter text" Button
+    t =   489.46s     Check for interrupting elements affecting "Enter text" Button
+    t =   489.49s         Wait for com.apple.springboard to idle
+    t =   489.51s     Synthesize event
+    t =   489.81s     Wait for io.anytype.app.dev to idle
+    t =   490.33s Find the Application 'io.anytype.app.dev'
+    t =   490.39s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   490.80s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   490.90s Find the Application 'io.anytype.app.dev'
+    t =   491.06s Added attachment named 'official-ipad-native-property-entry'
+STOCK_REFERENCE_SESSION_COMPLETED 032-open-reference-input
+STOCK_REFERENCE_SESSION_ACTION 033-native-paste tap
+    t =   498.86s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   499.94s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   499.94s         Checking existence of `Button (Element at index 0)`
+    t =   500.00s Find the Button (Element at index 0)
+    t =   500.05s Tap "Paste" Button
+    t =   500.05s     Wait for io.anytype.app.dev to idle
+    t =   500.05s     Find the "Paste" Button
+    t =   500.10s     Check for interrupting elements affecting "Paste" Button
+    t =   500.15s         Wait for com.apple.springboard to idle
+    t =   500.17s     Synthesize event
+    t =   500.47s     Wait for io.anytype.app.dev to idle
+    t =   503.83s Find the Application 'io.anytype.app.dev'
+    t =   503.87s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   504.28s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   504.37s Find the Application 'io.anytype.app.dev'
+    t =   504.55s Added attachment named 'official-ipad-native-paste-full-body'
+STOCK_REFERENCE_SESSION_COMPLETED 033-native-paste
+STOCK_REFERENCE_SESSION_ACTION 034-clear-reference-input tap
+    t =   537.85s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   538.93s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   538.93s         Checking existence of `Button (Element at index 0)`
+    t =   539.01s Find the Button (Element at index 0)
+    t =   539.06s Tap "Clear" Button
+    t =   539.06s     Wait for io.anytype.app.dev to idle
+    t =   539.06s     Find the "Clear" Button
+    t =   539.11s     Check for interrupting elements affecting "Clear" Button
+    t =   539.16s         Wait for com.apple.springboard to idle
+    t =   539.18s     Synthesize event
+    t =   539.47s     Wait for io.anytype.app.dev to idle
+    t =   540.20s Find the Application 'io.anytype.app.dev'
+    t =   540.24s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   540.64s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   540.73s Find the Application 'io.anytype.app.dev'
+    t =   540.89s Added attachment named 'official-ipad-native-property-clear'
+STOCK_REFERENCE_SESSION_COMPLETED 034-clear-reference-input
+STOCK_REFERENCE_SESSION_ACTION 035-type-full-hebrew-property typeFocused
+    t =   548.16s Type 'שָׁלוֹם עולם 👩🏽‍💻...' into Application 'io.anytype.app.dev'
+    t =   548.16s     Wait for io.anytype.app.dev to idle
+    t =   548.16s     Find the Application 'io.anytype.app.dev'
+    t =   548.28s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   548.34s         Wait for com.apple.springboard to idle
+    t =   548.37s     Synthesize event
+    t =   548.37s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   549.04s     Wait for io.anytype.app.dev to idle
+    t =   549.04s Find the Application 'io.anytype.app.dev'
+    t =   549.09s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   549.53s Requesting snapshot of accessibility hierarchy for app with pid 61323
+    t =   549.63s Find the Application 'io.anytype.app.dev'
+    t =   549.84s Added attachment named 'official-ipad-full-hebrew-property-control'
+STOCK_REFERENCE_SESSION_COMPLETED 035-type-full-hebrew-property
+STOCK_REFERENCE_SESSION_ACTION 036-cold-relaunch-he-request relaunch
+    t =   568.67s Terminate io.anytype.app.dev:61323
+    t =   569.70s Open io.anytype.app.dev
+    t =   569.70s     Launch io.anytype.app.dev
+    t =   570.82s         Setting up automation session
+    t =   572.69s         Wait for io.anytype.app.dev to idle
+    t =   575.53s Wait for io.anytype.app.dev to become Running Foreground
+    t =   575.53s Find the Application 'io.anytype.app.dev'
+    t =   575.71s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   576.31s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   576.46s Find the Application 'io.anytype.app.dev'
+    t =   576.63s Added attachment named 'official-ipad-cold-launch-he-request-light'
+STOCK_REFERENCE_SESSION_COMPLETED 036-cold-relaunch-he-request
+STOCK_REFERENCE_SESSION_ACTION 037-home-after-cold-launch inspect
+    t =   605.16s Find the Application 'io.anytype.app.dev'
+    t =   605.19s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   605.29s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   605.32s Find the Application 'io.anytype.app.dev'
+    t =   605.45s Added attachment named 'official-ipad-home-after-cold-launch'
+STOCK_REFERENCE_SESSION_COMPLETED 037-home-after-cold-launch
+STOCK_REFERENCE_SESSION_ACTION 038-home-search tapPoint
+    t =   613.82s Tap Application 'io.anytype.app.dev'[0.46, 0.96]
+    t =   613.82s     Wait for io.anytype.app.dev to idle
+    t =   613.83s     Find the Application 'io.anytype.app.dev'
+    t =   613.84s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   613.87s         Wait for com.apple.springboard to idle
+    t =   613.89s     Synthesize event
+    t =   613.89s         Find the Application 'io.anytype.app.dev'
+    t =   613.90s         Find the Application 'io.anytype.app.dev'
+    t =   613.92s         Find the Application 'io.anytype.app.dev'
+    t =   614.22s     Wait for io.anytype.app.dev to idle
+    t =   615.35s Find the Application 'io.anytype.app.dev'
+    t =   615.47s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   616.07s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   616.19s Find the Application 'io.anytype.app.dev'
+    t =   616.37s Added attachment named 'official-ipad-original-home-search'
+STOCK_REFERENCE_SESSION_COMPLETED 038-home-search
+STOCK_REFERENCE_SESSION_ACTION 039-reopen-exact-page tap
+    t =   626.82s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   627.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   627.90s         Checking existence of `Button (Element at index 0)`
+    t =   627.97s Find the Button (Element at index 0)
+    t =   628.05s Tap "Pinkha iPad Reference, Page, ·, in My First Space" Button
+    t =   628.05s     Wait for io.anytype.app.dev to idle
+    t =   628.06s     Find the "Pinkha iPad Reference, Page, ·, in My First Space" Button
+    t =   628.13s     Check for interrupting elements affecting "Pinkha iPad Reference, Page, ·, in My First Space" Button
+    t =   628.19s         Wait for com.apple.springboard to idle
+    t =   628.21s     Synthesize event
+    t =   628.51s     Wait for io.anytype.app.dev to idle
+    t =   628.52s Find the Application 'io.anytype.app.dev'
+    t =   628.60s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   629.15s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   629.27s Find the Application 'io.anytype.app.dev'
+    t =   629.44s Added attachment named 'official-ipad-reopened-page-light'
+STOCK_REFERENCE_SESSION_COMPLETED 039-reopen-exact-page
+STOCK_REFERENCE_SESSION_ACTION 040-reopened-page-ready inspect
+    t =   637.58s Find the Application 'io.anytype.app.dev'
+    t =   637.66s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   638.20s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   638.32s Find the Application 'io.anytype.app.dev'
+    t =   638.50s Added attachment named 'official-ipad-settled-reopened-page-light'
+STOCK_REFERENCE_SESSION_COMPLETED 040-reopened-page-ready
+STOCK_REFERENCE_SESSION_ACTION 041-open-visible-page-title tapPoint
+    t =   669.62s Tap Application 'io.anytype.app.dev'[0.27, 0.09]
+    t =   669.62s     Wait for io.anytype.app.dev to idle
+    t =   669.63s     Find the Application 'io.anytype.app.dev'
+    t =   669.85s     Check for interrupting elements affecting "Anytype Dev" Application
+    t =   669.97s         Wait for com.apple.springboard to idle
+    t =   670.06s     Synthesize event
+    t =   670.06s         Find the Application 'io.anytype.app.dev'
+    t =   670.12s         Find the Application 'io.anytype.app.dev'
+    t =   670.18s         Find the Application 'io.anytype.app.dev'
+    t =   670.55s     Wait for io.anytype.app.dev to idle
+    t =   671.20s Find the Application 'io.anytype.app.dev'
+    t =   671.26s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   672.81s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   672.88s Find the Application 'io.anytype.app.dev'
+    t =   673.02s Added attachment named 'official-ipad-open-visible-page-title'
+STOCK_REFERENCE_SESSION_COMPLETED 041-open-visible-page-title
+STOCK_REFERENCE_SESSION_ACTION 042-cold-page-settled inspect
+    t =   681.09s Find the Application 'io.anytype.app.dev'
+    t =   681.12s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   681.30s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   681.34s Find the Application 'io.anytype.app.dev'
+    t =   681.47s Added attachment named 'official-ipad-cold-page-settled-light'
+STOCK_REFERENCE_SESSION_COMPLETED 042-cold-page-settled
+STOCK_REFERENCE_SESSION_ACTION 043-cold-page-dark inspect
+    t =   702.77s Find the Application 'io.anytype.app.dev'
+    t =   702.79s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   702.98s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   703.02s Find the Application 'io.anytype.app.dev'
+    t =   703.17s Added attachment named 'official-ipad-cold-page-dark'
+STOCK_REFERENCE_SESSION_COMPLETED 043-cold-page-dark
+STOCK_REFERENCE_SESSION_ACTION 044-reopened-editor-more tap
+    t =   712.01s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   713.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   713.09s         Checking existence of `Button (Element at index 0)`
+    t =   713.11s Find the Button (Element at index 0)
+    t =   713.14s Tap "x24/More" Button
+    t =   713.14s     Wait for io.anytype.app.dev to idle
+    t =   713.15s     Find the "x24/More" Button
+    t =   713.17s     Check for interrupting elements affecting "x24/More" Button
+    t =   713.19s         Wait for com.apple.springboard to idle
+    t =   713.21s     Synthesize event
+    t =   713.51s     Wait for io.anytype.app.dev to idle
+    t =   714.58s Find the Application 'io.anytype.app.dev'
+    t =   714.62s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   714.88s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   714.94s Find the Application 'io.anytype.app.dev'
+    t =   715.10s Added attachment named 'official-ipad-reopened-editor-menu-dark'
+STOCK_REFERENCE_SESSION_COMPLETED 044-reopened-editor-more
+STOCK_REFERENCE_SESSION_ACTION 045-reopened-property-dark tap
+    t =   722.35s Waiting 20.0s for Button (Element at index 0) to exist
+    t =   723.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   723.42s         Checking existence of `Button (Element at index 0)`
+    t =   723.46s Find the Button (Element at index 0)
+    t =   723.50s Tap "Properties" Button
+    t =   723.50s     Wait for io.anytype.app.dev to idle
+    t =   723.50s     Find the "Properties" Button
+    t =   723.53s     Check for interrupting elements affecting "Properties" Button
+    t =   723.57s         Wait for com.apple.springboard to idle
+    t =   723.58s     Synthesize event
+    t =   723.87s     Wait for io.anytype.app.dev to idle
+    t =   725.79s Find the Application 'io.anytype.app.dev'
+    t =   726.10s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   726.43s Requesting snapshot of accessibility hierarchy for app with pid 65517
+    t =   726.49s Find the Application 'io.anytype.app.dev'
+    t =   726.71s Added attachment named 'official-ipad-reopened-properties-dark'
+STOCK_REFERENCE_SESSION_COMPLETED 045-reopened-property-dark
+STOCK_REFERENCE_SESSION_ACTION 099-finish-ipad finish
+STOCK_REFERENCE_SESSION_FINISHED
+    t =   755.68s Tear Down
+Test Case '-[StockReferenceUITests.StockReferenceUITests testInteractiveSession]' passed (756.193 seconds).
+Test Suite 'StockReferenceUITests' passed at 2026-12-04 04:59:31.562.
+	 Executed 1 test, with 0 failures (0 unexpected) in 756.193 (756.213) seconds
+Test Suite 'StockReferenceUITests.xctest' passed at 2026-12-04 04:59:31.564.
+	 Executed 1 test, with 0 failures (0 unexpected) in 756.193 (756.215) seconds
+Test Suite 'Selected tests' passed at 2026-12-04 04:59:31.564.
+	 Executed 1 test, with 0 failures (0 unexpected) in 756.193 (756.218) seconds
+2026-12-04 04:59:32.050 xcodebuild[61187:2881420] [MT] IDETestOperationsObserverDebug: 766.964 elapsed -- Testing started completed.
+2026-12-04 04:59:32.050 xcodebuild[61187:2881420] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-04 04:59:32.050 xcodebuild[61187:2881420] [MT] IDETestOperationsObserverDebug: 766.964 sec, +766.964 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/pinkha-final02-stock-ipad-7f4-ce20bf8d-20261204/evidence/stock-842c4dd520174379adfdca11ea3e6b7d.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
