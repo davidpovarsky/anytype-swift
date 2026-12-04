@@ -74,3 +74,11 @@ The admission checks recorded complete `ps -axo pid=,comm=` output and classifie
 The closed packet is 140,781 bytes, with 16 regular members and 15 indexed inputs. The exact packet and every indexed member were read back on the Mac and development server; an independent second development-server read at 20:34:56 UTC verified the packet, receipt, member bytes and three compiler admissions. Private process records and operational paths remain outside the public repository. The encrypted archive was not retried after the known shared quota failure; both verified host copies are retained.
 
 Independent source review accepted the canonical projection/read envelope and the final cached-input delta. Mounted App reads, real owner/permission/account/window transitions, accessibility and iPhone/iPad product acceptance remain open. No provider, native producer, persistence, canonical identity, original save/CAS or release gate is certified by this component result.
+
+## Source review correction — accepted empty question snapshot
+
+After the native cutoff above, root review found that the Model's cached-input assignment used nil for a successfully loaded empty question snapshot. With a topic still selected after deleting the last question, the consumer then showed an unavailable-topic message even though the question read had succeeded.
+
+The bounded correction constructs the same exact input for every accepted question snapshot, including an empty one. This still triggers the original association read and requires its actual acknowledgement; it does not invent empty association records or infer read success. The selected topic, snapshot generation, cancellation, original ownership validation and read envelope are unchanged.
+
+Only the App Model changes. The Core projection, seven native test methods, Coordinator and View retain their exact qualified bytes. Their historical receipts remain at the original cutoff without a replay. The changed Model's own syntax qualification is NOT_RUN at this source-only follow-up.

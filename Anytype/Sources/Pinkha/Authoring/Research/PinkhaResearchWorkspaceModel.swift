@@ -166,7 +166,7 @@ final class PinkhaResearchWorkspaceModel {
             questions = newQuestions
             // Build the exact location input once per accepted native question
             // snapshot, not on every SwiftUI body or row read in a long document.
-            questionTopicInput = newQuestions.isEmpty ? nil : .init(
+            questionTopicInput = .init(
                 spaceID: repository.spaceID, objectID: repository.objectID,
                 questions: newQuestions, questionSnapshotID: generation)
             if !groupFilter.isEmpty && !sources.contains(where: { $0.group == groupFilter }) {
