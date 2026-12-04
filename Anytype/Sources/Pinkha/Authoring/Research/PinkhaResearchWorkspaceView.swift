@@ -341,7 +341,7 @@ struct PinkhaResearchWorkspaceView: View {
                     Button {
                         collectSource(source)
                     } label: {
-                        AnytypeText(he && !source.labelHe.isEmpty ? source.labelHe : source.labelEn ?? source.canonicalKey,
+                        AnytypeText(TorahAssociationDisplayFormatter.label(for: source, locale: locale),
                                     style: .bodyRegular)
                     }
                     .disabled(!model.canEdit() || model.isSaving || sourcePickerSaving)

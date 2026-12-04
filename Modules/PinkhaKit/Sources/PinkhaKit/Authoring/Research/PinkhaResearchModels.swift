@@ -62,8 +62,8 @@ public struct PinkhaCollectedSource: Codable, Sendable, Equatable, Identifiable 
     }
 
     public func title(prefersHebrew: Bool) -> String {
-        if prefersHebrew && !association.labelHe.isEmpty { return association.labelHe }
-        return association.labelEn.flatMap { $0.isEmpty ? nil : $0 } ?? association.canonicalKey
+        TorahAssociationDisplayFormatter.label(for: association,
+            locale: Locale(identifier: prefersHebrew ? "he" : "en"))
     }
 
     public var selection: TorahInspectorSelection {
@@ -207,8 +207,11 @@ public struct PinkhaResearchBoardProjection: Sendable {
         topicSources = Self.sources(inTopic: group, from: sources)
         // Keep the basket's original native order, including distinct captures.
         self.sources = topicSources.filter {
-            Self.matches([$0.association.labelHe, $0.association.labelEn ?? "",
-                          $0.association.canonicalKey, $0.group, $0.excerpt?.text ?? ""], terms: terms)
+            // Empty searches retain native order without parsing display metadata.
+            guard !terms.isEmpty else { return true }
+            return Self.matches([$0.title(prefersHebrew: true), $0.title(prefersHebrew: false),
+                                 $0.association.labelHe, $0.association.labelEn ?? "",
+                                 $0.association.canonicalKey, $0.group, $0.excerpt?.text ?? ""], terms: terms)
         }
         self.questions = questions.filter {
             $0.spaceID == spaceID && (includesResolved || $0.state == .open)
