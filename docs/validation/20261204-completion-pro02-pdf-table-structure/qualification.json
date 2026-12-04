@@ -3,7 +3,29 @@
   "baselineWriterSHA256": "159127bc0ae8ef32d58d05a6284446950b3104d0b20ebdd5ec72c42f16e6094f",
   "candidateScope": "Original modern CoreGraphics Table/TR/TH/TD metadata with original shaped Span content; existing availability guard only",
   "emptyCellScope": "Absent native cells remain structural TH/TD with zero content spans; shared empty-row grid vectors retain their original Document-level content ownership; no source text or identity is invented",
-  "formatVersion": 1,
+  "evidenceCustody": {
+    "archiveStatus": "Cold archive upload pending previous quota failure; read-only READY is not treated as quota recovery",
+    "baselineAndCandidateClosedPackets": "SHA256 and all45 regular members verified on both hosts; source bindings reconstructed and verified against the retained original graph",
+    "baselineGCPReadbackUTC": "2026-12-04T20:49:50.412327+00:00",
+    "candidateGCPReadbackUTC": "2026-12-04T20:51:48.915885+00:00",
+    "privateEvidenceInPublicRepository": false
+  },
+  "fidelityComparison": {
+    "comparedFields": [
+      "Every rendered page pixel SHA256",
+      "PDFKit extracted UTF8 and its SHA256",
+      "Physical marked-content ActualText",
+      "Annotation rectangles, URL and destination page/point, selected text"
+    ],
+    "comparisonSHA256": "5b996f204fa670b3d3797e7d3883ea043bf185512e2813985d00feaa9af93e56",
+    "emptyModernAndLegacyFidelitySHA256": "6063d7f4bf0bbc54c87781f9909a7979876de4bf5a0ac71398ad7a1e339d3349",
+    "fourFilesByteIdentical": true,
+    "pagedModernAndLegacyFidelitySHA256": "e748876546964ef48a925bb23569ea20401042f33f677451149383039b35c311",
+    "recomparedOnBothHosts": true,
+    "twoLegacyStructureFilesByteIdentical": true,
+    "wholePDFBytesClaimedIdentical": false
+  },
+  "formatVersion": 2,
   "independentSourceReview": "CLEAR for exact candidate9baa and fixture6f415; source review is not native acceptance",
   "legacyHelperSHA256": "d459840d1936c883094120a732356a99ba68481bd052f873358da129d2fc6b6c",
   "nativeAPIProbe": {
@@ -22,23 +44,89 @@
       "reason": "Unchanged admission observed five foreign compiler/build processes before any native execution",
       "sourceFixtureSHA256": "6f4152e080e0bb925da9d1acacf574ddf59578c0509a47baf9ca93b6f6c928c0",
       "status": "NOT_RUN_RESOURCE"
+    },
+    {
+      "atUTC": "2026-12-04T20:17:18.556+00:00",
+      "attempt": "r3-product-baseline",
+      "executedMethods": 0,
+      "includedInClosedEvidenceSHA256": "58e09b4b99387be901250c965cdd811f00a065a8983914f15b69995b18950ee3",
+      "reason": "Unchanged full-comm admission observed foreign build/compiler processes; earlier external zero-process observation used a truncated middle comm column and was explicitly withdrawn",
+      "refusalCapsuleSHA256": "82ea948a04a98de29d2870009a7e6883851f93685b9d0f36c23dcdec1bc0ac8b",
+      "status": "NOT_RUN_RESOURCE"
+    },
+    {
+      "assertionFailures": 16,
+      "attempt": "r4-product-baseline",
+      "closedEvidenceBytes": 98859,
+      "closedEvidenceRegularMembers": 22,
+      "closedEvidenceSHA256": "58e09b4b99387be901250c965cdd811f00a065a8983914f15b69995b18950ee3",
+      "endUTC": "2026-12-04T20:33:20.242442+00:00",
+      "executedMethods": 1,
+      "fixtureSHA256": "6f4152e080e0bb925da9d1acacf574ddf59578c0509a47baf9ca93b6f6c928c0",
+      "inputCount": 94,
+      "inputsStable": true,
+      "logSHA256": "0e08d4f804a476eb45335330fe5b82e56d76d915a153641deae085cca5c13f25",
+      "startUTC": "2026-12-04T20:33:14.146553+00:00",
+      "status": "EXPECTED_HIERARCHY_FAILURE",
+      "unexpectedFailures": 0,
+      "writerSHA256": "159127bc0ae8ef32d58d05a6284446950b3104d0b20ebdd5ec72c42f16e6094f"
+    },
+    {
+      "assertionFailures": 0,
+      "attempt": "r5-product-candidate",
+      "closedEvidenceBytes": 98077,
+      "closedEvidenceRegularMembers": 23,
+      "closedEvidenceSHA256": "6813e38d282c146ebcd75cc50247f2a462572cb9309da141d8dedf1de9732744",
+      "endUTC": "2026-12-04T20:50:05.159820+00:00",
+      "executedMethods": 1,
+      "fixtureSHA256": "6f4152e080e0bb925da9d1acacf574ddf59578c0509a47baf9ca93b6f6c928c0",
+      "inputCount": 94,
+      "inputsStable": true,
+      "logSHA256": "936337d3e23a754728e098374f7c99d23b7ea938e7143ebd9fd18fddff3b38fd",
+      "startUTC": "2026-12-04T20:49:58.239978+00:00",
+      "status": "PASS",
+      "unexpectedFailures": 0,
+      "writerSHA256": "9baa63b77a202b718ba2f1cf3be74631f913c70a3711e1187ccdf8eb6b11a34c"
     }
   ],
-  "nextRequiredGate": "Run original Writer159 baseline and candidate9baa on unchanged fixture6f415 after genuine capacity recovery; compare every saved pixel, physical ActualText, PDFKit UTF8 and annotation/destination signature exactly",
+  "nativeProductQualification": {
+    "actualMethod": "testModernNativeTableHierarchyPreservesSourceAndPaintAcrossPages",
+    "all188CapturedSourceBindingsVerifiedOnBothHosts": true,
+    "checks": [
+      "Real modern Table/TR/TH/TD and materialized cell Span hierarchy across two pages",
+      "Parent links and ParentTree page/MCID content ownership",
+      "Exact source cell ActualText and original surrounding structure order",
+      "Nil-cell structural nodes without invented text or IDs",
+      "Original flat legacy control preserved"
+    ],
+    "fixtureSHA256": "6f4152e080e0bb925da9d1acacf574ddf59578c0509a47baf9ca93b6f6c928c0",
+    "formatCasesPerPhase": 4,
+    "onlyChangedInput": "Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+    "original93InputBasisSHA256": "06ea3c799b759485f8056cfc1b5d73cbd85ee5fcb3002b398b8b7f048fa896be",
+    "sameFixtureCases": [
+      "Two-page 2x2 table with header row, Hebrew niqqud/Latin/numbers, inline marks, source link, footnote, checkbox and numbered cell",
+      "One-page all-nil 2x2 table with header row"
+    ],
+    "sourceInputCountPerPhase": 94
+  },
+  "nextRequiredGate": "Reviewed exact source intake; legacy table hierarchy and real device accessibility remain independent open requirements",
   "openGates": [
-    "Actual modern product hierarchy/fidelity qualification",
     "Legacy Table/TR/TH/TD hierarchy",
     "Mixed Hebrew/Latin/numeric PDFKit copy",
     "Device VoiceOver and PDF-UA",
-    "Whole App acceptance"
+    "Whole App acceptance",
+    "Cell-specific ownership of shared grid vectors",
+    "Uncovered note-table arrangements"
   ],
-  "recordedAtUTC": "2026-12-04T20:13:46.734653+00:00",
-  "sharedIntakeAllowed": false,
+  "recordedAtUTC": "2026-12-04T20:52:47.460152+00:00",
+  "sharedIntakeAllowed": true,
+  "sharedIntakeScope": "Only this availability-gated modern metadata source and its truthful qualification; no broad export, legacy hierarchy, accessibility certification or full-App completion",
   "source": {
     "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift": "9baa63b77a202b718ba2f1cf3be74631f913c70a3711e1187ccdf8eb6b11a34c",
     "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableStructureTests.swift": "6f4152e080e0bb925da9d1acacf574ddf59578c0509a47baf9ca93b6f6c928c0"
   },
-  "status": "NOT_RUN_RESOURCE",
+  "sourceCheckpointCommit": "f84cf8cae822845403a03b48b436830bc7e1c3f0",
+  "status": "PASS_MODERN_TABLE_HIERARCHY_WITH_EXACT_FIDELITY",
   "unchangedRendererSections": {
     "originalCTFrameGlyphAnnotationStrikeRenderer": {
       "bytes": 4768,
