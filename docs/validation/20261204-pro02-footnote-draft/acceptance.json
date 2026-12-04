@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "source_base": "9022ff4972af5caeea0e90b620ebaa9522456671",
+  "change": "Preserve the current footnote draft when an earlier native save or confirmation finishes. Disable dismissal only while the operation is active.",
+  "source_sha256": {
+    "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnotes.swift": "55f32dbe4f3bb3f26705db4032ef8c047527779cf8b0639d61c46224eef01cf9",
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnoteDraft.swift": "bb05034e90d9e1934b1c8582cf50832539a5fab320fa4e8a0a6db541f2cc83f9",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDraftTests.swift": "32eb9f7106c123057ba630b1fe50b002aaac18e31d9b3a370c8342b02fd90eb3"
+  },
+  "native_producer_prefix": {
+    "unchanged_bytes": 12558,
+    "sha256": "6df700ae161e51d842b402509fe1cb2293b7b02b8ffa6393bfd35bbafff5e1aa"
+  },
+  "validation": {
+    "package": "Original Modules/PinkhaKit; unchanged manifest and dependency pins",
+    "selected_suite": "PinkhaFootnoteDraftTests",
+    "selected_methods": [
+      "testAcknowledgedOriginalDraftClearsAndReleasesDismissal",
+      "testCheckingPreviousSaveDoesNotClearANewerDraft",
+      "testConfirmationWithoutOriginalSubmissionDoesNotClearForm",
+      "testNewTextTypedDuringSaveSurvivesPreviousAcknowledgement",
+      "testStaleCompletionCannotClearOrReleaseAnotherSubmission",
+      "testSubmissionAdmissionIsSynchronousBeforeAnyTaskStarts",
+      "testUncertainSaveAndFailedReadbackKeepDraftAndAllowDismissal",
+      "testUnicodeEquivalentButByteDifferentDraftIsRetained"
+    ],
+    "passed": 8,
+    "failed": 0,
+    "started_utc": "2026-12-04T15:15:38.647562+00:00",
+    "duration_seconds": 53.765,
+    "jobs": 1,
+    "input_files_stable": 172,
+    "input_manifest_sha256": "d03cb68bd9a3ced4756584e8ea84960592731854085a06708cfd1424695ea4ee",
+    "raw_log_sha256": "965c73a5bba7a17692146520c2832e44024d64e9137446f50b6e2120c87914b1",
+    "private_receipt_sha256": "06c94181f7ebea9c4072cf7d0e83200120e9bfa9e65a22fa3d916896da0010b2",
+    "native_app_source_parse_exit_code": 0
+  },
+  "not_run": [
+    "Original Anytype App typecheck and mounted editor tests",
+    "Live native save and pending-save confirmation",
+    "Physical iPhone/iPad, keyboard and VoiceOver acceptance",
+    "Original SDK and release acceptance"
+  ],
+  "private_evidence_custody": {
+    "gcp_and_mac_sha256_readback": "verified",
+    "gcp_verified_utc": "2026-12-04T15:23:51.667720+00:00"
+  },
+  "scope_limits": "No native controller, Journal, SDK, save receipt, authorization, revision, dependency pin, or editor dispatcher change."
+}
