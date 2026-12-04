@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual Apple Combine operator diagnostic; no original App/native document or mounted UI acceptance",
+  "sourceCommit": "d0c0840b3c5072273687e61ea5efb9a41e68ce08",
+  "sourceInputs": {
+    "CombineThrottleDiagnostic.swift": "d3a3d0108896646bb2ff6e40b18dd327f1457620aea6cf01b0c38eb4b1d7f352",
+    "diagnostic-bindings.json": "7f59f68065d18c95e52b93a3fddc64295c414b25d9d5f531616fba58b2849c92"
+  },
+  "sourceInputsStable": true,
+  "runnerSHA256": "df9af83981caf342dc97dd1eb1a14345e804fb8e89541f7376d0a11f4b3bb63e",
+  "startedUTC": "2026-12-04T20:50:41.861765+00:00",
+  "finishedUTC": "2026-12-04T20:50:43.773231+00:00",
+  "compilation": {
+    "exit_code": 0
+  },
+  "executionExitCode": 0,
+  "runtimeMetadata": {
+    "compiler": {
+      "exit_code": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    },
+    "selectedDeveloperDirectory": {
+      "exit_code": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+      "stderr": ""
+    },
+    "operatingSystem": {
+      "exit_code": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+      "stderr": ""
+    }
+  },
+  "result": "REPRODUCED",
+  "diagnostic": {
+    "currentLostPendingUpdate": true,
+    "currentOutput": [
+      {
+        "seconds": 0.007842666673241183,
+        "signals": [
+          "general"
+        ]
+      }
+    ],
+    "currentReceived": [
+      {
+        "seconds": 0.007495708327041939,
+        "signals": [
+          "general"
+        ]
+      },
+      {
+        "seconds": 0.007926041667815298,
+        "signals": [
+          "block"
+        ]
+      },
+      {
+        "seconds": 0.007981791670317762,
+        "signals": [
+          "syncStatus"
+        ]
+      }
+    ],
+    "intervalMilliseconds": 80,
+    "latest": true,
+    "receivedWithinOriginalWindow": true,
+    "reorderedOutput": [
+      {
+        "seconds": 0.007855958334403113,
+        "signals": [
+          "general"
+        ]
+      },
+      {
+        "seconds": 0.23629595832608175,
+        "signals": [
+          "block"
+        ]
+      }
+    ],
+    "reorderedReceived": [
+      {
+        "seconds": 0.007760791660984978,
+        "signals": [
+          "general"
+        ]
+      },
+      {
+        "seconds": 0.007972874998813495,
+        "signals": [
+          "block"
+        ]
+      },
+      {
+        "seconds": 0.007984416661201976,
+        "signals": [
+          "syncStatus"
+        ]
+      }
+    ],
+    "reorderedRetainedPendingUpdate": true,
+    "result": "REPRODUCED",
+    "scope": "Real Apple Combine operator diagnostic; opaque labels, no App/native document or mounted UI acceptance",
+    "sent": [
+      {
+        "seconds": 0.0037735833320766687,
+        "signals": [
+          "general"
+        ]
+      },
+      {
+        "seconds": 0.007901541670435108,
+        "signals": [
+          "block"
+        ]
+      },
+      {
+        "seconds": 0.007913416673545726,
+        "signals": [
+          "syncStatus"
+        ]
+      }
+    ]
+  },
+  "receiptSHA256": "74820dd9001df5d0e8fdbcfeb83e35400fe63403cb80a42fd1d781bcdc8d2709",
+  "rawOutputSHA256": "0336b873048d4964112f7b4d611f5b7e5c4315755f8a3e6afa503a899ef72ccd",
+  "compileLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binarySHA256": "ee394961ef6a6e59a9ab3a06c7c5bfaa54569e7b7714cafe535f70f9cab2050f",
+  "originalAppFixtureExecution": "NOT_RUN",
+  "originalAppTypecheck": "NOT_RUN",
+  "mountedUI": "NOT_RUN",
+  "historicalAttempts": {
+    "r2": "INCONCLUSIVE_TIMING retained unchanged",
+    "r3": "NOT_RUN_RESOURCE; no compiler or diagnostic launched",
+    "resourceObservation": "Corrected full final-comm parser; earlier truncated-middle-column empty observation remains withdrawn"
+  },
+  "notes": [
+    "Both event pairs arrived within their measured original 80 ms windows; the actual output distinguishes event retention.",
+    "Observed scheduler delivery latency is recorded; this is not a frame-latency or mounted responsiveness acceptance claim."
+  ]
+}

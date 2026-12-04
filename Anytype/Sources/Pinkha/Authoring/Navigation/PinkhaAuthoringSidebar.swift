@@ -56,17 +56,10 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             .flatMap { try? JSONDecoder().decode(PinkhaSidebarState.self, from: $0) } ?? .init()
         rebuild()
         // One native stream, no per-heading subscriptions or additional search index.
-        document.syncPublisher.receiveOnMain()
-            .throttle(for: .milliseconds(80), scheduler: RunLoop.main, latest: true)
-            .sink { [weak self] updates in
-            guard updates.contains(where: {
-                switch $0 {
-                case .general, .children, .block, .details, .permissions, .unhandled: return true
-                default: return false
-                }
-            }) else { return }
-            self?.rebuild()
-        }.store(in: &subscriptions)
+        PinkhaSidebarUpdatePublisher.coalesced(document.syncPublisher)
+            .sink { [weak self] _ in
+                self?.rebuild()
+            }.store(in: &subscriptions)
     }
 
 

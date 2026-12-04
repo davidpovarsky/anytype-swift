@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "task": "1221184427086242",
+  "baseCommit": "d0c0840b3c5072273687e61ea5efb9a41e68ce08",
+  "scope": "Three original downstream Swift paths; native event predicate moved ahead of unchanged coalescing",
+  "originalSidebarSHA256": "b391eb66d2aafaaa5f9223f22bace9b61d215de68b753e2be6bd9be2b83483d3",
+  "sourceFiles": {
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift": {
+      "sha256": "774787cd8f8d605291cd09a9499ec62a914353dbcca08e0084937d4edddcfdb1",
+      "bytes": 49851
+    },
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaSidebarUpdatePublisher.swift": {
+      "sha256": "10f24e6cf2a5f48810b9d77c92ca896fb7128a3579da8287b338693708073c15",
+      "bytes": 912
+    },
+    "AnyTypeTests/Pinkha/PinkhaSidebarUpdatePublisherTests.swift": {
+      "sha256": "787b4a41dbf43050f8ae42d797aa62b4600eaa298c45889f69c561ca68b566ff",
+      "bytes": 1706
+    }
+  },
+  "preservation": {
+    "fullSidebarInverseRestoresOriginal": true,
+    "originalDocumentStream": true,
+    "originalReceiveOnMain": true,
+    "originalRunLoopMain": true,
+    "originalIntervalMilliseconds": 80,
+    "originalLatest": true,
+    "originalRelevantCases": [
+      "general",
+      "children",
+      "block",
+      "details",
+      "permissions",
+      "unhandled"
+    ],
+    "originalRebuildAndNavigationAndContextAndSearchBodiesUnchanged": true,
+    "noOriginalProducerOrEngineChanges": true,
+    "noCoreReplacement": true
+  },
+  "originalBindings": {
+    "nativeEventEnumBlob": "37a989eb67a2ae9d49df6813d532f8de921a68ba",
+    "receiveOnMainBlob": "bd4174db18647d08e2f92ab9a5a147f710676f43",
+    "nativeProducerBlob": "7ba871812e4e02277a980401789d5467f749ac4f",
+    "publisherType": "AnyPublisher<[BaseDocumentUpdate], Never>"
+  },
+  "qualification": {
+    "operatorDiagnostic": "REPRODUCED",
+    "operatorReceiptSHA256": "74820dd9001df5d0e8fdbcfeb83e35400fe63403cb80a42fd1d781bcdc8d2709",
+    "originalAppRegression": "NOT_RUN",
+    "newAppGrammar": "NOT_RUN",
+    "originalAppTypecheck": "NOT_RUN",
+    "mountedUI": "NOT_RUN"
+  },
+  "ownershipAudit": {
+    "readUTC": "2026-12-04T20:52:06.924751+00:00",
+    "actualWorktrees": 94,
+    "bareRecords": 1,
+    "scopedDirty": 0,
+    "statusErrors": 0,
+    "sharedHead": "e23f112a009f69c563c3d1614293cd6d7f2fe426",
+    "existingNativeAppAndProducerOwnershipRetained": true
+  },
+  "limits": [
+    "The component diagnostic uses opaque event labels and does not execute BaseDocumentUpdate, a native document or the original App fixture.",
+    "The original App regression uses the production helper and native event enum; it remains unrun until the original owner graph admits it.",
+    "The task and broader UI/device acceptance remain OPEN."
+  ]
+}
