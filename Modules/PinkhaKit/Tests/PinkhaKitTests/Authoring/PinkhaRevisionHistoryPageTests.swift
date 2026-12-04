@@ -138,4 +138,43 @@ final class PinkhaRevisionHistoryPageTests: XCTestCase {
         try history.replace(with: [row("replacement")], preservingSelection: [])
         XCTAssertFalse(history.choices(bookmarks: [], selectedIDs: [older.id]).contains { $0.id == older.id })
     }
+
+    func testDistinctIDBytesRemainSeparateInPagesCursorsNamesAndSelections() throws {
+        // This display projection does not assert that a backend accepts Unicode
+        // revision IDs. It must not coalesce the opaque bytes it receives.
+        let composed = "revision-\u{00E9}"
+        let decomposed = "revision-e\u{0301}"
+        XCTAssertEqual(composed, decomposed, "Fixture demonstrates Swift canonical String equality")
+        let first = row(composed, time: 10)
+        let second = row(decomposed, time: 20)
+        XCTAssertNotEqual(row(composed, time: 10), row(decomposed, time: 10))
+        var history = PinkhaRevisionHistoryPage()
+        try history.replace(with: [first, second])
+        XCTAssertEqual(history.entries.map { Data($0.id.utf8) }, [Data(composed.utf8), Data(decomposed.utf8)])
+        XCTAssertEqual(history.nextCursor.map { Data($0.utf8) }, Data(decomposed.utf8))
+
+        XCTAssertFalse(try history.append([row("older")], after: composed))
+        XCTAssertEqual(history.entries.map { Data($0.id.utf8) }, [Data(composed.utf8), Data(decomposed.utf8)])
+        let bookmarks = [
+            PinkhaRevisionBookmark(id: "first-name", nativeRevisionID: composed, name: "שם ראשון"),
+            PinkhaRevisionBookmark(id: "second-name", nativeRevisionID: decomposed, name: "שם שני")
+        ]
+        let choices = history.choices(bookmarks: bookmarks)
+        XCTAssertEqual(Set(choices.map { Data($0.id.utf8) }).count, 2)
+        let firstChoice = choices.first { Data($0.id.utf8) == Data(composed.utf8) }
+        let secondChoice = choices.first { Data($0.id.utf8) == Data(decomposed.utf8) }
+        XCTAssertEqual(firstChoice?.names, ["שם ראשון"])
+        XCTAssertEqual(secondChoice?.names, ["שם שני"])
+        XCTAssertEqual(firstChoice?.nativeDate, first.date)
+        XCTAssertEqual(secondChoice?.nativeDate, second.date)
+        XCTAssertNotEqual(firstChoice, secondChoice)
+
+        try history.replace(with: [row("latest")], preservingSelection: [decomposed])
+        let retained = history.choices(bookmarks: [], selectedIDs: [composed, decomposed])
+        XCTAssertFalse(retained.contains { Data($0.id.utf8) == Data(composed.utf8) })
+        XCTAssertEqual(retained.first { Data($0.id.utf8) == Data(decomposed.utf8) }?.nativeDate, second.date)
+        XCTAssertTrue(try history.append([first, second], after: "latest"))
+        XCTAssertEqual(history.entries.map { Data($0.id.utf8) }, [Data("latest".utf8), Data(first.id.utf8), Data(second.id.utf8)])
+        XCTAssertEqual(history.nextCursor.map { Data($0.utf8) }, Data(second.id.utf8))
+    }
 }

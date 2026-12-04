@@ -69,7 +69,7 @@ struct PinkhaRevisionHistoryView: View {
                     }
                 }
                 Section(title("היסטוריה מקורית", "Native history")) {
-                    ForEach(model.versions) { revision in
+                    ForEach(model.versions, id: \.byteID) { revision in
                         HStack {
                             Button { previewRevision = PinkhaRevisionPreview(id: revision.id) } label: {
                                 Text(revision.date, format: .dateTime.year().month().day().hour().minute())
@@ -153,10 +153,19 @@ struct PinkhaRevisionHistoryView: View {
     }
 
     private func revisionPicker(_ label: String, selection: Binding<String>) -> some View {
-        Picker(label, selection: selection) {
-            Text(title("בחר מהדורה", "Choose a revision")).tag("")
-            ForEach(model.comparisonChoices(selectedIDs: [previous, current])) { choice in
-                revisionLabel(choice).tag(choice.id)
+        let choices = model.comparisonChoices(selectedIDs: [previous, current])
+        let byteSelection = Binding<Data>(
+            get: { Data(selection.wrappedValue.utf8) },
+            set: { key in
+                if key.isEmpty { selection.wrappedValue = "" }
+                else if let choice = choices.first(where: { $0.byteID == key }) {
+                    selection.wrappedValue = choice.id
+                }
+            })
+        return Picker(label, selection: byteSelection) {
+            Text(title("בחר מהדורה", "Choose a revision")).tag(Data())
+            ForEach(choices, id: \.byteID) { choice in
+                revisionLabel(choice).tag(choice.byteID)
             }
         }
         .disabled(model.busy)

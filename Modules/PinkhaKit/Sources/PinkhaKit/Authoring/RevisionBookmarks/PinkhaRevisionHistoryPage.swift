@@ -5,10 +5,15 @@ import Foundation
 public struct PinkhaRevisionHistoryEntry: Identifiable, Equatable, Sendable {
     public let id: String
     public let date: Date
+    public var byteID: Data { Data(id.utf8) }
 
     public init(id: String, date: Date) {
         self.id = id
         self.date = date
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.id.utf8.elementsEqual(rhs.id.utf8) && lhs.date == rhs.date
     }
 }
 
@@ -17,6 +22,13 @@ public struct PinkhaRevisionHistoryChoice: Identifiable, Equatable, Sendable {
     public let names: [String]
     /// Only a timestamp returned for this exact native revision may appear here.
     public let nativeDate: Date?
+    public var byteID: Data { Data(id.utf8) }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.id.utf8.elementsEqual(rhs.id.utf8) && lhs.nativeDate == rhs.nativeDate
+            && lhs.names.count == rhs.names.count
+            && zip(lhs.names, rhs.names).allSatisfy { $0.utf8.elementsEqual($1.utf8) }
+    }
 }
 
 /// A transient display projection over native pages and existing bookmarks.
@@ -33,10 +45,10 @@ public struct PinkhaRevisionHistoryPage: Sendable {
     public mutating func replace(with page: [PinkhaRevisionHistoryEntry],
                                  preservingSelection selectedIDs: [String] = []) throws {
         let incoming = try Self.unique(page)
-        let incomingIDs = Set(incoming.map(\.id))
-        let selected = Set(selectedIDs)
+        let incomingIDs = Set(incoming.map(\.byteID))
+        let selected = Set(selectedIDs.map { Data($0.utf8) })
         let retained = try Self.unique(entries + retainedSelections).filter {
-            selected.contains($0.id) && !incomingIDs.contains($0.id)
+            selected.contains($0.byteID) && !incomingIDs.contains($0.byteID)
         }
         entries = incoming
         retainedSelections = retained
@@ -47,16 +59,17 @@ public struct PinkhaRevisionHistoryPage: Sendable {
     /// pages end pagination without discarding previously accepted native rows.
     @discardableResult
     public mutating func append(_ page: [PinkhaRevisionHistoryEntry], after cursor: String) throws -> Bool {
-        guard nextCursor == cursor else { return false }
+        guard let expectedCursor = nextCursor,
+              expectedCursor.utf8.elementsEqual(cursor.utf8) else { return false }
         let incoming = try Self.unique(page)
-        let existingIDs = Set(entries.map(\.id))
-        let additions = incoming.filter { !existingIDs.contains($0.id) }
+        let existingIDs = Set(entries.map(\.byteID))
+        let additions = incoming.filter { !existingIDs.contains($0.byteID) }
         entries.append(contentsOf: additions)
-        let addedIDs = Set(additions.map(\.id))
-        retainedSelections.removeAll { addedIDs.contains($0.id) }
+        let addedIDs = Set(additions.map(\.byteID))
+        retainedSelections.removeAll { addedIDs.contains($0.byteID) }
 
         if let last = incoming.last, !additions.isEmpty,
-           last.id != cursor, !existingIDs.contains(last.id) {
+           !last.id.utf8.elementsEqual(cursor.utf8), !existingIDs.contains(last.byteID) {
             nextCursor = last.id
         } else {
             nextCursor = nil
@@ -69,31 +82,33 @@ public struct PinkhaRevisionHistoryPage: Sendable {
     public func choices(bookmarks: [PinkhaRevisionBookmark],
                         selectedIDs: [String] = []) -> [PinkhaRevisionHistoryChoice] {
         var ids: [String] = []
-        var seen = Set<String>()
-        var names: [String: [String]] = [:]
+        var seen = Set<Data>()
+        var names: [Data: [String]] = [:]
         for bookmark in bookmarks where !bookmark.nativeRevisionID.isEmpty {
-            if seen.insert(bookmark.nativeRevisionID).inserted { ids.append(bookmark.nativeRevisionID) }
-            names[bookmark.nativeRevisionID, default: []].append(bookmark.name)
+            let key = Data(bookmark.nativeRevisionID.utf8)
+            if seen.insert(key).inserted { ids.append(bookmark.nativeRevisionID) }
+            names[key, default: []].append(bookmark.name)
         }
 
-        var dates: [String: Date] = [:]
+        var dates: [Data: Date] = [:]
         for entry in entries {
-            dates[entry.id] = entry.date
-            if seen.insert(entry.id).inserted { ids.append(entry.id) }
+            dates[entry.byteID] = entry.date
+            if seen.insert(entry.byteID).inserted { ids.append(entry.id) }
         }
-        let selected = Set(selectedIDs)
-        for entry in retainedSelections where selected.contains(entry.id) {
-            dates[entry.id] = entry.date
-            if seen.insert(entry.id).inserted { ids.append(entry.id) }
+        let selected = Set(selectedIDs.map { Data($0.utf8) })
+        for entry in retainedSelections where selected.contains(entry.byteID) {
+            dates[entry.byteID] = entry.date
+            if seen.insert(entry.byteID).inserted { ids.append(entry.id) }
         }
         return ids.map {
-            PinkhaRevisionHistoryChoice(id: $0, names: names[$0] ?? [], nativeDate: dates[$0])
+            let key = Data($0.utf8)
+            return PinkhaRevisionHistoryChoice(id: $0, names: names[key] ?? [], nativeDate: dates[key])
         }
     }
 
     private static func unique(_ page: [PinkhaRevisionHistoryEntry]) throws -> [PinkhaRevisionHistoryEntry] {
         guard page.allSatisfy({ !$0.id.isEmpty }) else { throw PinkhaRevisionError.invalidRevision }
-        var ids = Set<String>()
-        return page.filter { ids.insert($0.id).inserted }
+        var ids = Set<Data>()
+        return page.filter { ids.insert($0.byteID).inserted }
     }
 }
