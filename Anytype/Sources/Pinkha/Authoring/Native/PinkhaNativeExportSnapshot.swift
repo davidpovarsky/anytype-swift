@@ -334,7 +334,7 @@ enum PinkhaNativeExportSnapshot {
         return (blocks, Array(Set(restrictions)).sorted())
     }
 
-    private static func style(_ text: Anytype_Model_Block.Content.Text,
+    static func style(_ text: Anytype_Model_Block.Content.Text,
                               info: BlockInformation,
                               requireExportSupport: (String) throws -> Void) throws -> PinkhaAuthoringBlockStyle {
         switch text.style {
@@ -350,7 +350,8 @@ enum PinkhaNativeExportSnapshot {
         case .numbered:
             guard case .text(let value) = info.content else { throw Failure.invalidStructure }
             return .numbered(value.number)
-        case .checkbox, .callout, .UNRECOGNIZED:
+        case .checkbox: return .checkbox(text.checked)
+        case .callout, .UNRECOGNIZED:
             try requireExportSupport(String(describing: text.style))
             return .paragraph
         }

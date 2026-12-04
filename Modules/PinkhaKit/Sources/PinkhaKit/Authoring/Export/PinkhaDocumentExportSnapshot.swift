@@ -73,6 +73,8 @@ public enum PinkhaAuthoringBlockStyle: Sendable, Equatable {
     case heading(Int)
     case bullet
     case numbered(Int)
+    /// Original native task completion, independent from text and inline formatting.
+    case checkbox(Bool)
     case quote
     case code
     case divider
