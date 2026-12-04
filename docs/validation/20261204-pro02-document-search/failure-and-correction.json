@@ -1,0 +1,40 @@
+{
+  "source_parent": "0d03c451bc0c0e5b3a3bf042d473321a10946065",
+  "historical_source_receipt": "implementation.json",
+  "failed_native_gate": {
+    "finished_utc": "2026-12-04T18:11:15.448949+00:00",
+    "methods_executed": 6,
+    "methods_passed": 5,
+    "methods_failed": 1,
+    "assertion_failures": 1,
+    "unexpected_failures": 0,
+    "inputs": 197,
+    "changed_inputs": [],
+    "raw_log_sha256": "d693b5ae0a71748a19816ac47262b00de92b2e36b5bf6448e16596845cacc644",
+    "raw_receipt_sha256": "01d61fa381f6d86165ce366d874f628ba3e2797b92ba472a5759eb582d58a28d",
+    "failed_test": "testUTF16RangesRejectSurrogateSplitsAndInvalidBoundsWhileRetainingPointedHebrew",
+    "observed_ranges": "{0,7}, {8,7}, {16,5}, {8,1}, {9,1}",
+    "expected_ranges": "{0,7}, {8,7}, {16,5}",
+    "app_grammar": "NOT_REACHED",
+    "app_fixture_methods": 2,
+    "app_fixture_status": "NOT_RUN"
+  },
+  "correction": {
+    "utf16": "Reject a boundary between a UTF16 high/low surrogate pair before existing String range conversion; six new tests remain byte-identical.",
+    "native_read": "Use original EditorDocumentWriteOwner.performRead(contextId:spaceId:rpcNames:operation:) with only ObjectSearchWithMeta. Context validates original editor and current native owner; original RPC service, Context, owner implementation, suppliers, host hooks, tree/result validation and App fixtures are unchanged.",
+    "original_owner_path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOwner.swift",
+    "original_owner_blob": "719b02f1ce8e24d672ab448a592286f97ce78559"
+  },
+  "test_sha256": "0efe32852ca767ff4fa6599691c4b9e20e0a4d99072a312a3f78b35e0badd697",
+  "candidate_gate": "NOT_RUN; a fresh coordinated rerun of only the same six current-scope methods and five App grammar inputs remains required.",
+  "limitations": [
+    "No original App fixture execution, real engine RPC or mounted Search acceptance.",
+    "No whole App typecheck, device/VoiceOver/keyboard, SDK or release claim.",
+    "Historical source-only review did not establish the original RPC read envelope."
+  ],
+  "prepared_utc": "2026-12-04T18:22:31.651150+00:00",
+  "source_sha256": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSearchState.swift": "b83ca0b958dbd11cbdd2bde6288b85fa745b590f5694b84563f4be6a98fc1f5a",
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentSearch.swift": "2399c733249668c97b131a3079a7f29e6904c886987da861f414481c017ee79d"
+  }
+}

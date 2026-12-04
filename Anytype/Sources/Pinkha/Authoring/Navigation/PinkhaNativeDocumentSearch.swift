@@ -8,7 +8,7 @@ import PinkhaKit
 @MainActor
 enum PinkhaNativeDocumentSearch {
     enum Failure: LocalizedError {
-        case unavailable, invalidQuery, unexpectedResult
+        case unavailable, unavailableReadAuthority, invalidQuery, unexpectedResult
 
         var errorDescription: String? {
             switch self {
@@ -16,6 +16,10 @@ enum PinkhaNativeDocumentSearch {
                 PinkhaAuthoringStrings.text(
                     "חיפוש במסמך אינו זמין במנוע של המסמך הנוכחי.",
                     "Document search is unavailable for the current document's engine.")
+            case .unavailableReadAuthority:
+                PinkhaAuthoringStrings.text(
+                    "הרשאת הקריאה של העורך אינה זמינה. פתח מחדש את המסמך.",
+                    "The editor's read authority is unavailable. Reopen the document.")
             case .invalidQuery:
                 PinkhaAuthoringStrings.text("הזן טקסט לחיפוש.", "Enter text to search.")
             case .unexpectedResult:
@@ -26,7 +30,7 @@ enum PinkhaNativeDocumentSearch {
         }
     }
 
-    struct Response {
+    struct Response: Sendable {
         let candidates: [PinkhaDocumentSearchState.Candidate]
         let liveTextBlockIDs: Set<String>
     }
@@ -49,29 +53,42 @@ enum PinkhaNativeDocumentSearch {
     static func search(query: String, document: any BaseDocumentProtocol,
                        context: PinkhaNativeBlockNavigation.Context) async throws -> Response {
         guard supports(document) else { throw Failure.unavailable }
-        _ = try context.validate()
+        let editor = try context.validate()
         guard context.document === document else { throw PinkhaNativeBlockNavigationError.staleContext }
+        guard let nativeOwner = editor.viewModel?.pinkhaOriginalWriteOwner else {
+            throw Failure.unavailableReadAuthority
+        }
+        try nativeOwner.validateDocument(document)
         let nativeRequest = try request(spaceID: document.spaceId, objectID: document.objectId, query: query)
         let objectID = document.objectId
-        let results = try await Container.shared.searchWithMetaMiddleService().search(data: nativeRequest)
-        _ = try context.validate()
-        guard context.document === document,
-              document.spaceId.utf8.elementsEqual(nativeRequest.spaceId.utf8),
-              document.objectId.utf8.elementsEqual(objectID.utf8),
-              results.count <= 1 else { throw Failure.unexpectedResult }
-        for result in results {
-            guard result.objectDetails.id.utf8.elementsEqual(objectID.utf8),
-                  result.objectDetails.spaceId.utf8.elementsEqual(nativeRequest.spaceId.utf8),
-                  result.objectDetails.isDeleted != true else { throw Failure.unexpectedResult }
+        let operation: @MainActor @Sendable () async throws -> Response = {
+            _ = try context.validate()
+            try nativeOwner.validateDocument(document)
+            let results = try await Container.shared.searchWithMetaMiddleService().search(data: nativeRequest)
+            _ = try context.validate()
+            guard context.document === document,
+                  document.spaceId.utf8.elementsEqual(nativeRequest.spaceId.utf8),
+                  document.objectId.utf8.elementsEqual(objectID.utf8),
+                  results.count <= 1 else { throw Failure.unexpectedResult }
+            for result in results {
+                guard result.objectDetails.id.utf8.elementsEqual(objectID.utf8),
+                      result.objectDetails.spaceId.utf8.elementsEqual(nativeRequest.spaceId.utf8),
+                      result.objectDetails.isDeleted != true else { throw Failure.unexpectedResult }
+            }
+            let blocks = try PinkhaNativeBlockTraversal(rootID: document.objectId,
+                container: document.infoContainer).orderedBlocks
+            let liveIDs = Set(blocks.compactMap { block -> String? in
+                guard case .text = block.content else { return nil }
+                return block.id
+            })
+            _ = try context.validate()
+            return Response(candidates: candidates(from: results.flatMap(\.meta)), liveTextBlockIDs: liveIDs)
         }
-        let blocks = try PinkhaNativeBlockTraversal(rootID: document.objectId,
-            container: document.infoContainer).orderedBlocks
-        let liveIDs = Set(blocks.compactMap { block -> String? in
-            guard case .text = block.content else { return nil }
-            return block.id
-        })
+        let response = try await nativeOwner.performRead(
+            contextId: objectID, spaceId: nativeRequest.spaceId,
+            rpcNames: ["ObjectSearchWithMeta"], operation: operation)
         _ = try context.validate()
-        return Response(candidates: candidates(from: results.flatMap(\.meta)), liveTextBlockIDs: liveIDs)
+        return response
     }
 
     /// Original Meta.highlightRanges uses UTF-16, not Swift Character offsets.

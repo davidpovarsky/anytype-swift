@@ -80,10 +80,12 @@ public struct PinkhaDocumentSearchState: Sendable, Equatable {
             guard !candidate.blockID.isEmpty, !candidate.excerpt.isEmpty,
                   let live = liveTextBlockIDs.firstIndex(of: candidate.blockID),
                   liveTextBlockIDs[live].utf8.elementsEqual(candidate.blockID.utf8) else { return nil }
-            let utf16Count = candidate.excerpt.utf16.count
+            let utf16 = Array(candidate.excerpt.utf16)
             let ranges = candidate.highlights.filter { range in
-                guard range.location >= 0, range.location <= utf16Count,
-                      range.length > 0, range.length <= utf16Count - range.location else { return false }
+                guard range.location >= 0, range.location <= utf16.count,
+                      range.length > 0, range.length <= utf16.count - range.location,
+                      Self.isScalarBoundary(range.location, in: utf16),
+                      Self.isScalarBoundary(range.location + range.length, in: utf16) else { return false }
                 return Range(range, in: candidate.excerpt) != nil
             }
             // Preserve repeated excerpts for one block; the provider does not
@@ -120,5 +122,13 @@ public struct PinkhaDocumentSearchState: Sendable, Equatable {
         activeRequest = nil
         matches = []
         phase = .idle
+    }
+
+    /// String range conversion can retain an offset within a UTF-16 surrogate
+    /// pair. Native highlight offsets must also begin and end on scalar boundaries.
+    private static func isScalarBoundary(_ offset: Int, in utf16: [UInt16]) -> Bool {
+        guard offset > 0, offset < utf16.count else { return true }
+        return !(0xD800...0xDBFF).contains(utf16[offset - 1])
+            || !(0xDC00...0xDFFF).contains(utf16[offset])
     }
 }
