@@ -161,9 +161,15 @@ func TestStructuralHTTPExperimentalAdmissionActualBoundFixture(t *testing.T) {
 		for k, v := range headers {
 			bad[k] = v
 		}
-		bad[field] = strings.Repeat("0", 64)
+		// Use a different tuple that passes both original syntax validators,
+		// so this request reaches the actual account/run mismatch fence.
+		bad[field] = strings.Repeat("1", 64)
+		require.NotEqual(t, headers[field], bad[field])
+		require.True(t, validExpectedAccount(bad[api.ExpectedAccountHeader]))
+		require.True(t, validExpectedRun(bad[api.ExpectedRunHeader]))
 		r := doJSONH(t, router, http.MethodGet, path, "", bad)
 		require.Equal(t, http.StatusConflict, r.Code, r.Body.String())
+		require.Contains(t, r.Body.String(), `"code":"auth.binding_mismatch"`)
 		require.NotContains(t, r.Body.String(), "managedExperimentalStructuralWriterAdmitted")
 	}
 	if pinkhaMobileBuild {
